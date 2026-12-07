@@ -1,0 +1,136 @@
+# Shared-docs cloud discovery
+
+Discovery is the step before both cloud-content proposal layers. Layer 1 only sees pages with
+declared `transforms`, and layer 2 only sees `cloud-source.yaml` watchers; a new SDK has neither,
+so without discovery it can never produce a cloud proposal. This lane answers "what does this SDK
+expose that Zilliz Cloud only has?" and, for an unconfigured group, opens the smallest config PR
+that makes the answer visible to layer 2.
+
+## What it scans
+
+- **Upstream pages** at the group's `lock.next` pin: the full page body plus `manual.yaml`
+  metadata, through the shared `cloud-param-lexicon.yaml`. Pages already excluded, transformed or
+  registered as `cloud_pages` are not candidates.
+- **SDK source** at the default-branch HEAD (recorded as a full SHA): files carrying an explicit
+  `Zilliz Cloud only` marker (case-insensitive) are the high-precision signal. The marker's file
+  identity, the declarations in the file and the module name produce the semantic anchors. A file
+  that merely contains cloud-looking identifiers shows up in the lexicon-gap list instead; it never
+  enters a config proposal by itself.
+- **Lexicon gaps**: identifiers the scanner does not classify yet, for a human to add to
+  `packages/docs-tooling/src/shared-docs/core/cloud-param-lexicon.yaml` through a reviewed PR.
+
+The report is read-only. If a scan changes any of the group's files, the command fails; it writes
+only into `--out`.
+
+Only files with the explicit marker can produce a config proposal. An SDK that encodes Cloud-only
+surface without that phrase (the node SDK's module families, for example) reports page candidates
+and lexicon gaps only; its `cloud-source.yaml` stays a human-authored surface. A future SDK can
+adopt the marker convention to opt into automatic proposals, or a human can point a watcher at its
+modules after reading the report.
+
+## Running it
+
+Local, against checkouts you already have:
+
+```bash
+pnpm docs-tooling shared-docs cloud-discover \
+  --shared-docs shared-docs/rust \
+  --repo /path/to/web-content \
+  --source-repo /path/to/milvus-sdk-rust \
+  --source-track main \
+  --source-repository milvus-io/milvus-sdk-rust \
+  --out /tmp/rust-discovery \
+  --emit-config
+```
+
+- `--repo` is a docs checkout containing the group's `lock.yaml` pins; a blobless clone is enough.
+- `--source-repo` is the SDK checkout; `--source-ref` defaults to `HEAD`. The report records the
+  resolved commit and marks it `unpinned` because no `cloud-source.lock.yaml` exists yet.
+- `--source-repository` is the `owner/repo` slug written into the proposal. It defaults to the
+  registry convention (`sdkRepositoryFor`), so the scheduled lane does not pass it.
+- `--emit-config` writes `proposed/cloud-source.yaml` and `proposed/cloud-source.lock.yaml` under
+  `--out`. It never writes the group.
+
+Scheduled / on demand:
+
+```bash
+gh workflow run shared-docs-cloud-discovery.yml -f group=rust -f open_pr=false
+```
+
+`open_pr=false` is the safe first look: the job uploads the report and opens nothing. The default
+`open_pr=true` opens one Draft PR per group that has a proposal and no existing config; an open
+discovery PR for the same group suppresses a second one until it merges or closes.
+
+## Reading the report
+
+`cloud-discovery.md` has four sections:
+
+1. **Page candidates** — upstream pages whose prose carries cloud vocabulary but that no configured
+   surface owns. For a page that exists upstream the actionable path is a `manual.yaml` transform or
+   an upstream edit; registering it as a `cloud_pages` entry would collide with the upstream
+   identity (`CONFIG_SLUG_DUPLICATE`).
+2. **Source surfaces** — one row per SDK file with the explicit marker. `already-documented` means
+   the declaration already appears in an upstream page; `new-cloud-page` means no page names it.
+3. **Lexicon gaps** — review candidates for the lexicon, never an automatic edit.
+4. **Proposed config** — the exact YAML a PR would add, plus `file:line` anchor evidence.
+
+## Reviewing the config PR
+
+The Draft PR adds exactly two files:
+
+- `shared-docs/<group>/cloud-source.yaml`: one source (repository, default branch, the smallest
+  common scope) and one watcher per new page, with the semantic anchors the lexicon proved in the
+  same files and `discovery: true`.
+- `shared-docs/<group>/cloud-source.lock.yaml`: each watcher pinned to the exact SDK commit the
+  scan read — or, for a group with no config yet, a **bootstrap pin** before the watched files
+  existed. The first layer-2 refresh then diffs the whole surface and can draft the page
+  immediately; after a staged page the pin advances to the reviewed head. Those bootstrap
+  watchers are **path-only**: `symbols` are omitted because the layer-2 anchor gate probes at the
+  pin, where the files do not exist yet, so the first draft is attributed by `paths` (T2). A
+  reviewer can add anchors in a later change once the files exist at a pin. The workflow keeps
+  the SDK history (blobs on demand) only for unconfigured groups; a configured group is cloned at
+  its head. If history is unavailable (a shallow boundary, or a file introduced by the root
+  commit), the pin falls back to the scanned head and the first draft waits for the next change
+  to those files.
+
+It adds **no** page body, no `content/` file and no `manual.yaml` registration. Merging it means
+"watch this surface". The next layer-2 refresh drafts the page as `new_page: true`; a human still
+decides the published slug and registers the page in `manual.yaml`. Closing the PR is a complete
+reject: nothing else changed.
+
+If the proposed page path is wrong for product reasons, edit the `cloud_pages` keys in the PR before
+merging. The logical path becomes the page identity, so a rename after merge is a different page.
+
+## Failure modes
+
+- **No SDK repository known**: the group has no `sdkRepositoryFor` answer (`guides`) or the group is
+  not registered; the matrix job skips it.
+- **SDK clone or ref unavailable**: that group's job fails alone (`fail-fast: false`); other groups
+  continue, and the artifact is retained.
+- **Pins unreadable**: page presence degrades to `unknown`, so no config proposal is emitted for a
+  page whose absence is unproven.
+- **Scan cap reached**: the report sets `truncated`; treat it as "not an all-clear", not as "no
+  cloud surfaces".
+- **A validation dispatch fails after the PR is opened**: the PR exists, but a bot-authored PR
+  gets no native `pull_request` runs. Re-run
+  `node scripts/docs-workflow/dispatch-pr-validation.js --pr <number> --repo <owner/repo> --execute`
+  and the `localized-docs-validate.yml` dispatch. Do not re-dispatch the discovery job: the
+  single-flight gate skips it, and a job re-run would attempt a second push.
+- **The delivery token cannot write**: the report is retained and the step fails loudly; nothing
+  is pushed.
+
+## Delivery identity
+
+The config PR is opened with the built-in `GITHUB_TOKEN`, so its author is
+`github-actions[bot]` — the same identity as the translation and REST refresh lanes. A
+bot-authored PR triggers no `pull_request` workflows, so the delivery step dispatches
+`site-validation`, `shared-docs-validate` and `localized-docs-validate` explicitly. This lane
+only reads public SDK repositories; a private SDK would need its own read-only credential (D9),
+never the delivery token.
+
+## Boundaries
+
+- Discovery never writes `manual.yaml`, `content/`, an authored `cloud-source.yaml`, or the lexicon.
+- The model is not involved: the scan and the config bytes are deterministic, so a proposal can be
+  reproduced from the report.
+- An already-configured group is reported, never rewritten. Its config is a human-owned surface.

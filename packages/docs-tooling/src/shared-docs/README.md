@@ -219,7 +219,27 @@ asserts declared transform target blocks still exist at the upstream head.
 
 ## Onboarding a new SDK (cloud-content agent)
 
-The cloud-content agent has two independent layers, and a new SDK enters them separately.
+The cloud-content agent has two proposal layers plus a discovery step that feeds them, and a new
+SDK enters them separately.
+
+**Layer 0 — automatic: discovery reports what the SDK exposes.** A manual group with neither
+`transforms` nor `cloud-source.yaml` is invisible to both proposal layers, which is every new SDK
+before its first cloud page exists. `shared-docs-cloud-discovery.yml` (weekly, and on demand)
+enumerates every registered manual group through `discover-manual-groups.js`, scans the pinned
+upstream pages with the shared cloud lexicon, and scans the SDK default branch for explicit
+`Zilliz Cloud only` markers. The SDK repository is resolved without per-group configuration:
+`milvus-io/milvus-sdk-<group>` by convention, with `milvus-io/pymilvus` as the one override;
+`guides` has no SDK repository and is skipped. The run writes a read-only report
+(`cloud-discovery.json` / `.md`). For a group with no `cloud-source.yaml`, an unambiguous new-page
+candidate (marked Cloud-only and named by no upstream page) also produces **one Draft PR adding
+exactly `cloud-source.yaml` + `cloud-source.lock.yaml`**; merging that PR is the adoption decision
+(D4). The lock uses a bootstrap pin (the commit before the watched files were introduced) so the
+next layer-2 refresh sees the whole surface and can draft the page instead of waiting for an
+unrelated SDK change. Bootstrap watchers are path-only (`symbols` omitted) because the layer-2
+anchor gate probes at the pin; the first draft is attributed by `paths`. The PR is delivered with
+the built-in `GITHUB_TOKEN` (author `github-actions[bot]`), and the validation workflows are
+dispatched explicitly because a bot-authored PR does not trigger them. See
+[runbook/shared-docs-cloud-discovery.md](../../../../runbook/shared-docs-cloud-discovery.md).
 
 **Layer 1 — required: a manual group.** Create `shared-docs/<sdk>/manual.yaml` as
 described in [Manual layout](#manual-layout-whole-manual-groups) and register the
