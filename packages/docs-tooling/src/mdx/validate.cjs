@@ -388,24 +388,108 @@ function findUnnormalizedCodeTags(content) {
     return findings;
 }
 
+function fencedCodeStatePerLine(content) {
+    const lines = content.split('\n');
+    const fence = createFenceTracker();
+    const insideFence = [];
+    for (const line of lines) {
+        insideFence.push(fence.inCodeBlock);
+        // The shared tracker requires the closing fence to end the line; strip the
+        // CR so CRLF sources close their fences instead of masking the rest of the file.
+        fence.update(line.replace(/\r$/, ''));
+    }
+    return {lines, insideFence};
+}
+
+function proceduresBlockReasons(body) {
+    const reasons = [];
+    if (body.trim() === '') {
+        reasons.push('empty-block');
+        return reasons;
+    }
+    // MDX only turns the body into an ordered list when both tags start their own
+    // line. Tags glued to the content either crash the compiler or leave the
+    // component without an <ol> child; verified against the Docusaurus MDX pipeline.
+    if (!/^[ \t]*\r?\n/.test(body)) reasons.push('opening-tag-not-on-own-line');
+    if (!/\r?\n[ \t]*$/.test(body)) reasons.push('closing-tag-not-on-own-line');
+    const {lines, insideFence} = fencedCodeStatePerLine(body);
+    const firstContentIndex = lines.findIndex(line => line.trim() !== '');
+    const firstContentLine = firstContentIndex === -1 ? '' : lines[firstContentIndex];
+    if (!/^\s*1\.\s+/.test(firstContentLine)) {
+        reasons.push('missing-leading-ordered-list');
+        return reasons;
+    }
+    // The component renders `children` as a single <ol>; any top-level block after
+    // the list (prose, heading, bullet, blockquote, a ')'-style marker that starts
+    // a second list, a thematic break, or a column-0 fence) makes children an array
+    // and throws. Lazy paragraph continuations stay inside the <ol>, and a
+    // blank-line separated `1. ` marker just extends the same list, so neither is
+    // reported. Block starts that can interrupt a paragraph (headings, quotes,
+    // bullets, `)` markers, thematic breaks, fences) are reported even without a
+    // blank line; `--- text`, `-dash`, `**bold**` and a bare `1.` stay lazy text.
+    const interruptsParagraph = /^(?:#{1,6}[ \t]|>|[-*+](?:[ \t]|$)|\d+\)(?:[ \t]|$)|```|~~~|(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$)/;
+    for (let index = firstContentIndex + 1; index < lines.length; index += 1) {
+        const line = lines[index];
+        if (line.trim() === '') continue;
+        if (insideFence[index]) continue;
+        if (!/^[^\s]/.test(line)) continue;
+        if (/^\d+\.\s+/.test(line)) continue;
+        const previousBlank = lines[index - 1].trim() === '';
+        if (!previousBlank && !interruptsParagraph.test(line)) continue;
+        reasons.push('content-after-ordered-list');
+        break;
+    }
+    return reasons;
+}
+
+function lineIndexAt(content, offset) {
+    let line = 0;
+    for (let index = 0; index < offset; index += 1) {
+        if (content[index] === '\n') line += 1;
+    }
+    return line;
+}
+
 function findMalformedProceduresBlocks(content) {
     const findings = [];
-
-    transformOutsideFencedCodeBlocks(content, segment => {
-        const blockPattern = /<Procedures(?:\s[^>]*)?>\s*\n([\s\S]*?)\n\s*<\/Procedures>/g;
-        let match;
-        while ((match = blockPattern.exec(segment)) !== null) {
-            const body = match[1];
-            const firstContentLine = body.split('\n').find(line => line.trim() !== '');
-            if (!firstContentLine || !/^\s*1\.\s+/.test(firstContentLine)) {
+    // Pair the tags before masking fenced code: a Procedures body may legitimately
+    // contain an indented fenced example, and masking the fences first would split
+    // the opening and closing tags into different segments so the block vanished
+    // from the audit entirely. Tags that sit inside a fence are still examples and
+    // stay skipped. Known limitation: inline code spans are not masked, so prose
+    // that shows the tag literally can still be paired; mask inline spans before
+    // the audit flips to fail-closed.
+    const {insideFence} = fencedCodeStatePerLine(content);
+    const tagPattern = /<Procedures(?:\s[^>]*?)?(?<!\/)>|<\/Procedures\s*>|<Procedures(?:\s[^>]*?)?\/>/g;
+    let pending = null;
+    let match;
+    while ((match = tagPattern.exec(content)) !== null) {
+        if (insideFence[lineIndexAt(content, match.index)]) continue;
+        const tag = match[0];
+        if (/^<\/Procedures/.test(tag)) {
+            if (!pending) continue;
+            const body = content.slice(pending.end, match.index);
+            const reasons = proceduresBlockReasons(body);
+            if (reasons.length > 0) {
                 findings.push({
                     snippet: body.trim().split('\n').slice(0, 3).join(' ').slice(0, 120),
+                    reason: reasons.join(','),
                 });
             }
+            pending = null;
+            continue;
         }
-
-        return segment;
-    });
+        if (/\/\s*>$/.test(tag)) {
+            // A self-closing <Procedures /> has no children at all, so the component
+            // throws on `children.type` exactly like an empty block.
+            findings.push({
+                snippet: tag.replace(/\s+/g, ' ').slice(0, 120),
+                reason: 'self-closing-block',
+            });
+            continue;
+        }
+        pending = {end: match.index + tag.length};
+    }
 
     return findings;
 }
@@ -906,12 +990,12 @@ function validateMdxStructure(content) {
         errors.push(`unnormalized JSX <code> tag(s) found (${unnormalizedCodeTags.length} span(s) with nested tags or unescaped braces)`);
     }
 
-    // Check 5: <Procedures> must wrap an ordered list. The React component can
-    // tolerate MDX whitespace wrappers, but prose before the list still breaks
-    // the intended procedure layout and should be retranslated/repaired.
+    // Check 5: <Procedures> must wrap an ordered list. The React component
+    // requires an <ol> child and rejects prose, empty, or tag-glued bodies; any
+    // of those either fails the render or silently breaks the procedure layout.
     const malformedProceduresBlocks = findMalformedProceduresBlocks(content);
     if (malformedProceduresBlocks.length > 0) {
-        errors.push(`<Procedures> block(s) without a leading ordered list found (${malformedProceduresBlocks.length} block(s))`);
+        errors.push(`<Procedures> block(s) that cannot render an ordered list found (${malformedProceduresBlocks.length} block(s))`);
     }
 
     // Check 6: tag balance for <Tabs> and <TabItem> (outside code blocks)

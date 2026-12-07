@@ -328,12 +328,44 @@ function sharedPublicationNote({directory} = {}) {
       ...(lag.length > 5 ? [`- ...and ${lag.length - 5} more`] : [])] : [])].join('\n')
 }
 
+function mdxStructureNote({ directory, label, site, artifactUrl } = {}) {
+  const prefix = site ? `guides-${site}-mdx-structure-audit` : 'guides-mdx-structure-audit'
+  const jsonFile = guidesReportFile(directory, `${prefix}.json`)
+  const mdFile = guidesReportFile(directory, `${prefix}.md`)
+  const report = freshJsonReport(jsonFile)
+  if (!report) {
+    const fallback = reportStartedAt() ? '' : readIfExists(mdFile)
+    return fallback ? `${compactMarkdown(fallback, 40)}\n\n${reportFileLine(mdFile)}` : null
+  }
+
+  const summary = report.summary || {}
+  const findings = Array.isArray(report.findings) ? report.findings : []
+  const examples = findings.slice(0, 5).map(finding =>
+    `- ${finding.slug || '(unknown slug)'}: ${finding.file || '(unknown file)'} [${finding.reason || finding.rule || 'procedures-ordered-list'}]`)
+  return [
+    guidesHeading(label, 'MDX structure audit'),
+    '',
+    `Generated: ${report.generated_at || '(unknown)'}`,
+    `Roots: ${(report.roots || []).join(', ') || '(unknown)'}`,
+    '',
+    '## Summary',
+    '',
+    `- Scanned files: ${summary.scanned_files || 0}`,
+    `- Findings: ${summary.findings || findings.length || 0}`,
+    ...(examples.length ? ['', '## Findings', '', ...examples] : []),
+    findings.length > examples.length ? `- ...and ${findings.length - examples.length} more` : null,
+    '',
+    site ? runtimeReportFileLine(`${prefix}.md`, artifactUrl) : reportFileLine(mdFile, artifactUrl),
+  ].filter(Boolean).join('\n')
+}
+
 const GUIDES_REPORTS = Object.freeze([
   { key: 'shared-publication', optional: true, title: 'Shared publication report', collect: sharedPublicationNote },
   { key: 'media-prefetch', title: 'Guides media prefetch report', collect: mediaPrefetchNote },
   { key: 'cache-generation', title: 'Guides cache persistence report', collect: cacheGenerationNote },
   { key: 'content-links', title: 'Canonical content links audit', collect: brokenContentLinksNote },
   { key: 'canonical-links', title: 'Canonical link audit', collect: canonicalLinkNote },
+  { key: 'mdx-structure', optional: true, title: 'MDX structure audit', collect: mdxStructureNote },
   { key: 'incremental-plan', title: 'Incremental fetch plan', collect: incrementalPlanNote },
   { key: 'assembly', title: 'Guides assembly decision and result', collect: assemblyIdentityNote },
 ])
@@ -343,6 +375,7 @@ const CURRENT_GUIDES_REPORTS = Object.freeze([
   { key: 'media-prefetch', title: 'media prefetch report', collect: mediaPrefetchNote },
   { key: 'cache-generation', title: 'cache persistence report', collect: cacheGenerationNote },
   { key: 'canonical-links', title: 'canonical link audit', collect: canonicalLinkNote },
+  { key: 'mdx-structure', optional: true, title: 'MDX structure audit', collect: mdxStructureNote },
   { key: 'incremental-plan', title: 'incremental fetch plan', collect: incrementalPlanNote },
   { key: 'assembly', title: 'assembly decision and result', collect: assemblyIdentityNote },
 ])
@@ -483,5 +516,6 @@ module.exports = {
   githubFileUrl,
   isFreshGeneratedAt,
   mediaPrefetchNote,
+  mdxStructureNote,
   reportFileLine,
 }
