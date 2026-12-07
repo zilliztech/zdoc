@@ -54,23 +54,6 @@ pub struct StructFieldSchema
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `new()` - SDK のデフォルト値で初期化された値を作成します。
-- `name(value)` / `set_name(value)` / `get_name()` - 構造体フィールド名を設定または返します。
-- `description(value)` / `set_description(value)` / `get_description()` - 説明を設定または返します。
-- `max_capacity(value)` / `set_max_capacity(value)` / `get_max_capacity()` - 最大容量を設定または返します。
-- `fields(value)` / `set_fields(value)` / `get_fields()` - サブフィールドを設定または返します。
-- `add_field(field)` - 既存の値にサブフィールドを1つ追加します。
-- `nullable(value)` / `set_nullable(value)` / `is_nullable()` - 構造体フィールドが null 値を受け入れるかどうかを設定または返します。
-- `type_params(value)` / `set_type_params(value)` / `get_type_params()` - 型パラメーターを設定または返します。
-- `type_param(key, value)` - 型パラメーターを1つ設定します。
-- `external_field(value)` / `set_external_field(value)` / `get_external_field()` - 外部フィールドのマッピング名を設定または返します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     SDK のデフォルト値で初期化された値を作成します。
@@ -110,8 +93,6 @@ pub struct StructFieldSchema
 - `external_field(value)` / `set_external_field(value)` / `get_external_field()`
 
     外部フィールドのマッピング名を設定または返します。
-
-</NextChannel>
 
 ## 例\{#example}
 

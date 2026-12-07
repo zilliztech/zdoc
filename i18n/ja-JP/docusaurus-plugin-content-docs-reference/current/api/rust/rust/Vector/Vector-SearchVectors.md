@@ -81,20 +81,6 @@ pub struct EmbeddingList
 
 **メソッド:**
 
-<NextChannel action="exclude">
-
-- `new()` - SDK のデフォルト値で初期化された値を作成します。
-- `vectors(value)` / `set_vectors(value)` / `get_vectors()` - 浮動小数点ベクトルを設定または返します。
-- `add_vector(value)` - 既存の値に浮動小数点ベクトルを 1 つ追加します。
-- `binary_vectors(value)` / `set_binary_vectors(value)` / `get_binary_vectors()` - バイナリベクトル（パックされたバイト）を設定または返します。`get_binary_vectors()` は、リストがバイナリ型でない場合に `None` を返します。
-- `add_binary_vector(value)` - 既存の値にバイナリベクトルを 1 つ追加します。
-- `int8_vectors(value)` / `set_int8_vectors(value)` / `get_int8_vectors()` - int8 ベクトルを設定または返します。`get_int8_vectors()` は、リストが int8 型でない場合に `None` を返します。
-- `add_int8_vector(value)` - 既存の値に int8 ベクトルを 1 つ追加します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     SDK のデフォルト値で初期化された値を作成します。
@@ -122,8 +108,6 @@ pub struct EmbeddingList
 - `add_int8_vector(value)`
 
     既存の値に int8 ベクトルを 1 つ追加します。
-
-</NextChannel>
 
 ## EmbeddingListValues\{#embeddinglistvalues}
 

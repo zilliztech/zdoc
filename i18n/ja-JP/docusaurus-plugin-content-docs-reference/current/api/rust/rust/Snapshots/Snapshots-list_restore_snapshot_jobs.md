@@ -55,21 +55,9 @@ ListRestoreSnapshotJobsResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `jobs()` (*&[RestoreSnapshotJobInfo]*) -
-
-    復元ジョブです。[RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo) を参照してください。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `jobs()` (*&[RestoreSnapshotJobInfo]*)
 
     復元ジョブです。[RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo) を参照してください。
-
-</NextChannel>
 
 ## 例\{#example}
 

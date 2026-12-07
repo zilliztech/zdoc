@@ -59,21 +59,9 @@ GetFlushAllStateResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `is_flushed()` (*bool*) -
-
-    すべてのデータがフラッシュされたかどうかを示します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `is_flushed()` (*bool*)
 
     すべてのデータがフラッシュされたかどうかを示します。
-
-</NextChannel>
 
 ## 例\{#example}
 

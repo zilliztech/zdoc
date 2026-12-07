@@ -34,16 +34,6 @@ pub struct OrderByField
 
 **メソッド:**
 
-<NextChannel action="exclude">
-
-- `new()` - SDK のデフォルト値で初期化された値を作成します。
-- `field_name(value)` / `set_field_name(value)` / `get_field_name()` - フィールド名を設定または返します。
-- `direction(value)` / `set_direction(value)` / `get_direction()` - 並べ替え方向を設定または返します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     SDK のデフォルト値で初期化された値を作成します。
@@ -55,8 +45,6 @@ pub struct OrderByField
 - `direction(value)` / `set_direction(value)` / `get_direction()`
 
     並べ替え方向を設定または返します。
-
-</NextChannel>
 
 ## 例\{#example}
 

@@ -55,44 +55,6 @@ ListCollectionsResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `collection_names()` (*&[String]*) -
-
-    コレクションの名前です。
-
-- `collections()` (*&[CollectionInfo]*) -
-
-    各コレクションの詳細情報です。
-
-    - `get_name()` (*&str*) -
-
-        コレクションの名前です。
-
-    - `get_id()` (*i64*) -
-
-        コレクションの ID です。
-
-    - `get_created_timestamp()` (*u64*) -
-
-        コレクションの作成タイムスタンプです。
-
-    - `get_created_utc_timestamp()` (*u64*) -
-
-        コレクションの UTC 作成タイムスタンプです。
-
-    - `get_query_service_available()` (*Option&lt;bool&gt;*) -
-
-        クエリサービスが利用可能かどうかを示します。
-
-    - `get_shard_count()` (*Option&lt;i32&gt;*) -
-
-        コレクション内のシャード数です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `collection_names()` (*&[String]*)
 
     コレクションの名前です。
@@ -124,8 +86,6 @@ ListCollectionsResponse
     - `get_shard_count()` (*Option&lt;i32&gt;*)
 
         コレクション内のシャード数です。
-
-</NextChannel>
 
 ## 例\{#example}
 

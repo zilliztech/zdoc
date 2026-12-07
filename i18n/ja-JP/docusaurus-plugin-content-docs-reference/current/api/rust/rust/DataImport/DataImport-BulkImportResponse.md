@@ -24,44 +24,6 @@ pub struct BulkImportResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `code()` (*i64*) -
-
-    レスポンスのステータスコードです。
-
-- `message()` (*&str*) -
-
-    レスポンスのメッセージです。
-
-- `data()` (*&Value*) -
-
-    未加工のレスポンスデータペイロードです。
-
-- `get_data_field()` (*Option&lt;&Value&gt;*) -
-
-    存在する場合、レスポンスデータ内の名前付きフィールドです。
-
-- `job_id()` (*Option&lt;&str&gt;*) -
-
-    存在する場合、エンドポイントから報告されるジョブ ID です。
-
-- `state()` (*Option&lt;&str&gt;*) -
-
-    存在する場合、エンドポイントから報告されるジョブ状態です。
-
-- `progress()` (*Option&lt;i64&gt;*) -
-
-    存在する場合、エンドポイントから報告されるジョブの進捗状況です。
-
-- `reason()` (*Option&lt;&str&gt;*) -
-
-    存在する場合、エンドポイントから報告される失敗理由です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `code()` (*i64*)
 
     レスポンスのステータスコードです。
@@ -93,8 +55,6 @@ pub struct BulkImportResponse
 - `reason()` (*Option&lt;&str&gt;*)
 
     存在する場合、エンドポイントから報告される失敗理由です。
-
-</NextChannel>
 
 ## 例\{#example}
 

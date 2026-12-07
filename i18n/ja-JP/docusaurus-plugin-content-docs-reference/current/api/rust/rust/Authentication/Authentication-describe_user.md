@@ -55,28 +55,6 @@ DescribeUserResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `users()` (*&[UserDescription]*) -
-
-    ロールと権限を含むユーザーの詳細です。
-
-    - `get_username()` (*&str*) -
-
-        ユーザーの名前です。
-
-    - `get_description()` (*&str*) -
-
-        ユーザーの説明です。
-
-    - `get_roles()` (*&[String]*) -
-
-        ユーザーに割り当てられたロールです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `users()` (*&[UserDescription]*)
 
     ロールと権限を含むユーザーの詳細です。
@@ -92,8 +70,6 @@ DescribeUserResponse
     - `get_roles()` (*&[String]*)
 
         ユーザーに割り当てられたロールです。
-
-</NextChannel>
 
 ## 例\{#example}
 

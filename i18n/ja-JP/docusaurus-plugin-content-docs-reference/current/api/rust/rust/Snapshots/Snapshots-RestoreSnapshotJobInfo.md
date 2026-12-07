@@ -20,48 +20,6 @@ displayed_sidebar: rustSidebar
 
 **メソッド:**
 
-<NextChannel action="exclude">
-
-- `get_job_id()` (*i64*) -
-
-    復元ジョブの識別子です。
-
-- `get_snapshot_name()` (*&str*) -
-
-    復元するスナップショットの名前です。
-
-- `get_database_name()` (*&str*) -
-
-    スナップショットが属するデータベースの名前です。
-
-- `get_collection_name()` (*&str*) -
-
-    復元するコレクションの名前です。
-
-- `get_state()` (*RestoreSnapshotStateCode*) -
-
-    復元ジョブの現在の状態です。詳細については、[RestoreSnapshotStateCode](./Snapshots-RestoreSnapshotStateCode) を参照してください。
-
-- `get_progress()` (*i32*) -
-
-    復元の進行状況（0〜100%）です。
-
-- `get_reason()` (*&str*) -
-
-    復元ジョブの失敗理由です。ジョブが失敗していない場合は空です。
-
-- `get_start_time()` (*u64*) -
-
-    復元ジョブの開始タイムスタンプです。
-
-- `get_time_cost()` (*u64*) -
-
-    復元ジョブの経過時間です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `get_job_id()` (*i64*)
 
     復元ジョブの識別子です。
@@ -97,8 +55,6 @@ displayed_sidebar: rustSidebar
 - `get_time_cost()` (*u64*)
 
     復元ジョブの経過時間です。
-
-</NextChannel>
 
 ## 例\{#example}
 

@@ -46,24 +46,6 @@ ListFileResourcesResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `resources()` (*&[FileResourceInfo]*) -
-
-    登録済みのファイルリソースです。
-
-    - `get_name()` (*&str*) -
-
-        ファイルリソースの名前です。
-
-    - `get_path()` (*&str*) -
-
-        ファイルリソースのストレージパスです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `resources()` (*&[FileResourceInfo]*)
 
     登録済みのファイルリソースです。
@@ -75,8 +57,6 @@ ListFileResourcesResponse
     - `get_path()` (*&str*)
 
         ファイルリソースのストレージパスです。
-
-</NextChannel>
 
 ## 例\{#example}
 

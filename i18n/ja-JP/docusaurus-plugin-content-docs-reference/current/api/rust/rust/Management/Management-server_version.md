@@ -54,32 +54,6 @@ GetServerVersionResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `version()` (*&str*) -
-
-    サーバーのバージョン文字列です。
-
-- `build_time()` (*Option&lt;&str&gt;*) -
-
-    報告される場合のサーバーのビルド時刻です。
-
-- `git_commit()` (*Option&lt;&str&gt;*) -
-
-    報告される場合のサーバービルドの git コミットです。
-
-- `go_version()` (*Option&lt;&str&gt;*) -
-
-    報告される場合の、サーバーのビルドに使用された Go バージョンです。
-
-- `deploy_mode()` (*Option&lt;&str&gt;*) -
-
-    報告される場合のサーバーのデプロイモードです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `version()` (*&str*)
 
     サーバーのバージョン文字列です。
@@ -99,8 +73,6 @@ GetServerVersionResponse
 - `deploy_mode()` (*Option&lt;&str&gt;*)
 
     報告される場合のサーバーのデプロイモードです。
-
-</NextChannel>
 
 ## 例\{#example}
 

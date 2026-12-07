@@ -59,21 +59,9 @@ BatchDescribeCollectionsResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `descriptions()` (*&[CollectionDesc]*) -
-
-    コレクションの説明です。[CollectionDesc](./Collections-CollectionDesc) を参照してください。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `descriptions()` (*&[CollectionDesc]*)
 
     コレクションの説明です。[CollectionDesc](./Collections-CollectionDesc) を参照してください。
-
-</NextChannel>
 
 ## 例\{#example}
 

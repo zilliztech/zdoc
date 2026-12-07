@@ -68,21 +68,9 @@ DescribeIndexResponse
 
 **メソッド:**
 
-<NextChannel action="exclude">
-
-- `indexes()` (*&[IndexDesc]*) -
-
-    インデックスの説明です。[IndexDesc](./Management-IndexDesc) を参照してください。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `indexes()` (*&[IndexDesc]*)
 
     インデックスの説明です。[IndexDesc](./Management-IndexDesc) を参照してください。
-
-</NextChannel>
 
 ## 例\{#example}
 

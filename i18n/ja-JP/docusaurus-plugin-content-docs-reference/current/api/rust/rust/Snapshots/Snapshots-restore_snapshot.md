@@ -71,21 +71,9 @@ RestoreSnapshotResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `job_id()` (*i64*) -
-
-    復元ジョブの ID です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `job_id()` (*i64*)
 
     復元ジョブの ID です。
-
-</NextChannel>
 
 ## 例\{#example}
 

@@ -57,24 +57,6 @@ ListAliasesResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `database_name()` (*&str*) -
-
-    エイリアスが設定されたコレクションを格納するデータベースです。
-
-- `collection_name()` (*&str*) -
-
-    エイリアスが参照するコレクションです。
-
-- `aliases()` (*&[String]*) -
-
-    コレクションのエイリアスです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_name()` (*&str*)
 
     エイリアスが設定されたコレクションを格納するデータベースです。
@@ -86,8 +68,6 @@ ListAliasesResponse
 - `aliases()` (*&[String]*)
 
     コレクションのエイリアスです。
-
-</NextChannel>
 
 ## 例\{#example}
 

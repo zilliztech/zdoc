@@ -65,24 +65,6 @@ GetPartitionStatsResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `name()` (*&str*) -
-
-    統計情報の対象となるパーティションの名前です。
-
-- `row_count()` (*Option&lt;i64&gt;*) -
-
-    存在する場合は、サーバーが報告した行数です。
-
-- `statistics()` (*&HashMap&lt;String, String&gt;*) -
-
-    キーと値の統計情報を完全に含むマップです。存在する場合は、サーバーが報告した行数も含まれます。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `name()` (*&str*)
 
     統計情報の対象となるパーティションの名前です。
@@ -94,8 +76,6 @@ GetPartitionStatsResponse
 - `statistics()` (*&HashMap&lt;String, String&gt;*)
 
     キーと値の統計情報を完全に含むマップです。存在する場合は、サーバーが報告した行数も含まれます。
-
-</NextChannel>
 
 ## 例\{#example}
 

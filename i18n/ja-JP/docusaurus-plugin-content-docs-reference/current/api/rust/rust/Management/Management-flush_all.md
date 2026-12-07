@@ -54,21 +54,9 @@ FlushAllResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `flush_all_timestamp()` (*u64*) -
-
-    flush-all 操作のタイムスタンプです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `flush_all_timestamp()` (*u64*)
 
     flush-all 操作のタイムスタンプです。
-
-</NextChannel>
 
 ## 例\{#example}
 

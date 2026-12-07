@@ -57,24 +57,6 @@ DescribeAliasResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `database_name()` (*&str*) -
-
-    エイリアスを保持するデータベースです。
-
-- `alias()` (*&str*) -
-
-    エイリアス名です。
-
-- `collection_name()` (*&str*) -
-
-    エイリアスが参照するコレクションです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_name()` (*&str*)
 
     エイリアスを保持するデータベースです。
@@ -86,8 +68,6 @@ DescribeAliasResponse
 - `collection_name()` (*&str*)
 
     エイリアスが参照するコレクションです。
-
-</NextChannel>
 
 ## 例\{#example}
 

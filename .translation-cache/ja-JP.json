@@ -9836,14 +9836,14 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Authentication/Authentication-describe_role.md": {
-      "sourceHash": "a03bbaacb15b6d6503d58035aa2f96f07d7668352cc849a08249ec85b1ba21a2",
+      "sourceHash": "9375f3562576175245d8f435197bd4cb458806240f853a5ef8bf3e6a5ca0d6af",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Authentication/Authentication-describe_role.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Authentication/Authentication-describe_user.md": {
-      "sourceHash": "d7185d04f988c4fbad3e1996163c68ea8e0f4f3c5926214b3c1a2decc02c9866",
+      "sourceHash": "d5984e8b53b6ce1f4ef1f6e1ba1d665ed7aa390ce20ef8e94299fda02a721891",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Authentication/Authentication-describe_user.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Authentication/Authentication-drop_privilege_group.md": {
       "sourceHash": "ea524af69d7a1d808017f60a4ed0d3c51dc568d45819bbcd523c8b04834bdfa4",
@@ -9871,19 +9871,19 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Authentication/Authentication-list_privilege_groups.md": {
-      "sourceHash": "a833b4e764fc4340e797b3cbea6c1f99a3e557e858630c83cb9048de19e1e533",
+      "sourceHash": "2fcc697209c51ae23a05a639fde0480b2d38292b9ebd7655eb34464cd614fe1a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Authentication/Authentication-list_privilege_groups.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Authentication/Authentication-list_roles.md": {
-      "sourceHash": "c9b90bf0a2664fc18d994fc44b6f28ce0197bff9a6aad2c12d5b63d7066dccc4",
+      "sourceHash": "a44615437f60c0edc4ee668b558015dd777d278fd983b0d3277a1e4e1552dd7b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Authentication/Authentication-list_roles.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Authentication/Authentication-list_users.md": {
-      "sourceHash": "1e555a16b084be1774d63b8c3789adbfdb37c0a1c7eee19001f58b01ec88f121",
+      "sourceHash": "e4f3b1c8eaacb2078172800304298e60f431111ed93fab3bbcd8b32e6a8bc7b0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Authentication/Authentication-list_users.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Authentication/Authentication-remove_privileges_from_group.md": {
       "sourceHash": "b34699f2dd3499bd203687a2d2efdbbc50892af23e37e50e588d226ad5428006",
@@ -9916,9 +9916,9 @@
       "translatedAt": "2026-12-04T12:47:51.473Z"
     },
     "content/en/reference/api/rust/rust/Client/Client-ConnectConfig.md": {
-      "sourceHash": "ac861580985dc0520ab337d60461e638481d212394ddff9f701b74940760c680",
+      "sourceHash": "061e067fe9c0a3099a6df948d64e5f1a68f15a7c3a850dbd36eacfb12666b0e5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Client/Client-ConnectConfig.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Client/Client-MilvusClientV2.md": {
       "sourceHash": "15f361830ffbcf948529a89d2ccfcb9b0620bca387a9316ddddc9dbeb6597362",
@@ -9926,24 +9926,24 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Client/Client-RetryConfig.md": {
-      "sourceHash": "c3250f1ac6722a3f6509e0d258e4088d598dc787ccda26854b04f45ec3a274bb",
+      "sourceHash": "47ee777ab64adc20229cb930312ca871ff832146c7907f1940bbe4e7b55b75dc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Client/Client-RetryConfig.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Client/Client-TelemetryConfig.md": {
-      "sourceHash": "3f2a10c7a07811b8d59120a9b54e6d08180237936449519dba95148e5c3a9002",
+      "sourceHash": "d33d3e34b7af4ff5fa09e7fa3020b506f3fb78ee6dfc5891955c656433303d17",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Client/Client-TelemetryConfig.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-CollectionDesc.md": {
-      "sourceHash": "3ae46ff013d9ce4fc8fd7bbc78b1cc4974cd1d71b6af0bb153ba7de36401f87d",
+      "sourceHash": "2442742118c66654544177805be87614deae3fdce3f1a6567b9c41b3fff2135d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-CollectionDesc.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-CollectionSchema.md": {
-      "sourceHash": "6a229869709fd61e2bc475a0d2dd340957d7f73643a6cd827beb11e8d9e8a177",
+      "sourceHash": "6e17dc79499d886da6f4c709a0d2d9b2bf64c029cbcb9d6f83730cbc4fe441f7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-CollectionSchema.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-ConsistencyLevel.md": {
       "sourceHash": "50ea696a3f1a459f059ec1087b97ab77e9f67280a6b5b4ef1e2c95b4d759e791",
@@ -9956,9 +9956,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-FieldSchema.md": {
-      "sourceHash": "517abb83724c6b506fdfc71d0b1aef767340ac21d5a2cfc4e9da1e942d4b260a",
+      "sourceHash": "99fda981efdc15568eb7e175555cb2523ce0fc24686b6fc479f2831377835a46",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-FieldSchema.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-FunctionType.md": {
       "sourceHash": "96e81bc4e1ce7b180354f788726d98fcc7e92cc11ed5021b4694c0449169b6de",
@@ -9966,14 +9966,14 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-IndexParam.md": {
-      "sourceHash": "c3e378625b312135a4ac88ab605c903c721292dd491fee9ba318064b16d5dff5",
+      "sourceHash": "93078328e0eb718c25d3c19481272a15b28d1b412595013559b7da300423f0cf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-IndexParam.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-StructFieldSchema.md": {
-      "sourceHash": "ebaa689bcfa98c5127d17983ee257dd12191e72ec5fe122d83bf58b2b7d7b877",
+      "sourceHash": "ab82ecfca56c24128b74fddb3179c82906c4d9bc64ff83b44c839c8c8918731b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-StructFieldSchema.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-add_collection_field.md": {
       "sourceHash": "6b1c45384f278704f117f15112eafd7272c7c5b1a70b2e59aac83f6017a84c20",
@@ -10016,9 +10016,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-batch_describe_collections.md": {
-      "sourceHash": "dca8dd6f49ce6eb45380ad5a6c000a58ecd90d6c72e24741cf7548f1f0803614",
+      "sourceHash": "b310af44ddad99515df5c9f536bfa6a12900ca8053db7b12d1935b1046b48dd8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-batch_describe_collections.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-create_alias.md": {
       "sourceHash": "186e788adccd9eb16d1c3ec6d0f2e2238f7b248f57a041c9387b5144b110045d",
@@ -10031,14 +10031,14 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-describe_alias.md": {
-      "sourceHash": "4fa058ecf3d5493de219fc46ffd4bb13a6f75d6f4ceb9bdd1a0a69bcde81658b",
+      "sourceHash": "4419055e005b46709cb330bf7d517c786dba3bd08945b4e28fe0e0d7700036a3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-describe_alias.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-describe_collection.md": {
-      "sourceHash": "f8f884ca72ff99b4b04416829971e5a06ceff7095821ace678a071736d4ad293",
+      "sourceHash": "0b0514ede15e39748df1f350d8e6abb3d5bc0c5ea44c97c1c4627c9d72ebb976",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-describe_collection.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-drop_alias.md": {
       "sourceHash": "dc2c92de1446ef56a99b431642726d5d50a5739dbf57a3daee1b9e2af97203cd",
@@ -10076,29 +10076,29 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-get_collection_stats.md": {
-      "sourceHash": "6632e070a80df83d304e05d38131f4f9ad4f0e288d6e56cf777febd48032e8be",
+      "sourceHash": "2a1846b6c00169b998fd14bd47f80557d44d96bb0863d6d6691304b3b1f97336",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-get_collection_stats.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-get_load_state.md": {
-      "sourceHash": "c15d6ac848f744e66466021ca0c59dd87887ccae242a1c7f4cddacb48db454ac",
+      "sourceHash": "c31dd5b844f349f1b9b6aaf08b296dc0478a6c38421de94831be84eeee7b6d1c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-get_load_state.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-has_collection.md": {
-      "sourceHash": "a222e8c22cb4a905d6cc64371a6fa8471880a26d374b6f8e146bd810ab4ad614",
+      "sourceHash": "1678830d6f532a1706746ea6a408d86fc5ba77e5bc09bb604bf1f7fb8a217069",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-has_collection.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-list_aliases.md": {
-      "sourceHash": "21a7a9e48246d3f8f463c4f9cb98298b5652f31c3cfbc95923802a397863ccd1",
+      "sourceHash": "6bcab8a12f586511517998b8832b3224b8455dc749e2cca1f5c96d2f71449d15",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-list_aliases.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-list_collections.md": {
-      "sourceHash": "4fad97b0db4b4ec53cee6fea65b4bfb3a91fc77d2b42ef1da906399f500360ca",
+      "sourceHash": "2de25e09fe235d041d47b82b98ef04a18dcc5242b353ef7eab1398085813ee2d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-list_collections.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-load_collection.md": {
       "sourceHash": "f2223d7c53be94d419c1daae3fa74711ba10822282efb6ec161135ee979a609b",
@@ -10126,34 +10126,34 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Collections/Function/Function-BoostRerank.md": {
-      "sourceHash": "0702995ae7d8c8d8b649a310eab880fcb09caf0df170fc83290f36f79d57398b",
+      "sourceHash": "341f7eb2fa9c42c8012f7387d92c9d15c924ad7a0f570f3b8465e02edecc93b5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-BoostRerank.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Function/Function-DecayRerank.md": {
-      "sourceHash": "af4c1eeeb8417bec87ea3c03c6ab72924d41e894c26f22e1ea5ffd292ce7e952",
+      "sourceHash": "19f9391253e9725e67c5942c5ae33b9bf4fc99f9bc41c41f0d28a6ad91f87009",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-DecayRerank.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Function/Function-Function.md": {
-      "sourceHash": "58dbc873dbf218a12cd411092c27b7a1b9449b72ea258b997f8de2b3af9abccc",
+      "sourceHash": "b6b8e6af0f1968ad0789d762315c1412bf343fa85b86909051fbe9da434f725b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-Function.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Function/Function-ModelRerank.md": {
-      "sourceHash": "f55f6cb1372628c2ea5f72e58039ebad9ed155951c37919c93e8eef4640c8680",
+      "sourceHash": "342760d3f1073f66ad3e856ba967cecec62138ce5fc5718f5c379022304e76de",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-ModelRerank.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Function/Function-RRFRerank.md": {
-      "sourceHash": "594e1691f12acf6ed7cef8a545fec9e4800829befa6ee98db1fdf313cc1f9bfe",
+      "sourceHash": "8863597c19493fd45d8f896369b5c0c30b09508038e5e46ac123864682663a94",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-RRFRerank.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Collections/Function/Function-WeightedRerank.md": {
-      "sourceHash": "75126f3de5289f95e225183318ab9a614ee525521476297865e61a8203f4c5a5",
+      "sourceHash": "4484b0ac3e23d1829009dc747b8aa36f666700aec634709ccc4204c7a0bb58b5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Function/Function-WeightedRerank.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/DataImport/DataImport-BulkImport.md": {
       "sourceHash": "d102f28b273f115dba07c0be59899dc665e8a972e8ed41ba18a0c47c50b0cc5c",
@@ -10161,9 +10161,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/DataImport/DataImport-BulkImportResponse.md": {
-      "sourceHash": "5c72ac8789342e1e7c08b1f5287f543510ae1610de3c742322bcbd7f84611b1a",
+      "sourceHash": "f96ac2839c94216b3df140731ff5e6ea1fd9922e3455fba3f0384138b6b1df00",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/DataImport/DataImport-BulkImportResponse.md",
-      "translatedAt": "2026-12-06T12:46:35.301Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/DataImport/DataImport-abort_import.md": {
       "sourceHash": "6c2e002238bb7522db47228ec3427a707e77760dc6e3643a27d8a495d7502b8a",
@@ -10196,9 +10196,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Database/Database-describe_database.md": {
-      "sourceHash": "f71767831a1b96f55c16c03a3afd69b3579e6cb80c7903d7b2771c82abd5143e",
+      "sourceHash": "12ae2606596e7a77ee78f1a5e85039d40d8159fd6ea9ca965969463aef222df7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Database/Database-describe_database.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Database/Database-drop_database.md": {
       "sourceHash": "c7793775f7f2b9d11d3b85cfe44a93b796a84120e38a5b4ac392c42c9f8eef48",
@@ -10211,9 +10211,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Database/Database-list_databases.md": {
-      "sourceHash": "b6f76e7e0b591b75c8734573eab91eb0c2b56c3c34e357e12f7dbb6487000079",
+      "sourceHash": "247892f4160cb46871872e8a8b87788947cdeaf203eec9ff09e25a19991a0c4c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Database/Database-list_databases.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Database/Database-use_database.md": {
       "sourceHash": "52864d026a97158044610e0847647ed46f70e18cdf2959a4b84a7f3a1f001a0c",
@@ -10226,9 +10226,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/FileResources/FileResources-list_file_resources.md": {
-      "sourceHash": "57951d33a7ac98e310acad486ecb2d56613b55760b6f55583453beb8c6631198",
+      "sourceHash": "8f5bed4d966bca55fe373e10cba86bd8306c423f31d674fca58a613cdcfaad06",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/FileResources/FileResources-list_file_resources.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/FileResources/FileResources-remove_file_resource.md": {
       "sourceHash": "02fe0621832f669aab2b9727321f8c1e8b484b1b06060f570d3ede6742bf6ff9",
@@ -10236,9 +10236,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-CompactionMerge.md": {
-      "sourceHash": "66c19a9d796e6e7f7f8dd9aaa18889b211b1bb770e8471acbf4eb97c7c1cb1c9",
+      "sourceHash": "504b74c9bb1bfa6048576c93ccba49c2de162d34420a0cd9d0fbb88f6eb5af4d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-CompactionMerge.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-CompactionStateCode.md": {
       "sourceHash": "7e9f9ee0542f262bae17bd96bcad9e95ddef4fbb27b77f8fe9740cee33a9d8d3",
@@ -10246,9 +10246,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-IndexDesc.md": {
-      "sourceHash": "7559fa6ef6fa8ed3503dc09c08d67561f3a97a5741503a5b513f49b47ea56dd8",
+      "sourceHash": "43f4b5d6bf646255baedfb31434c5f76d8159aa4434d9ad05e46a2b609a1b206",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-IndexDesc.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-IndexType.md": {
       "sourceHash": "f63e7922fdd944d45b25f2bb4b1dfc9c8a24334d00de8398ae93d72fa86b0254",
@@ -10261,9 +10261,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-RefreshExternalCollectionJobInfo.md": {
-      "sourceHash": "808c5bba6b3496749c0ea6891ef0d6cf216f5c275dc388af5d6791f7b393f22b",
+      "sourceHash": "ca24a9adc67fc86997c9b70dd355dea003fe81713dc54b02436bbc197c5bfe77",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-RefreshExternalCollectionJobInfo.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-RefreshExternalCollectionStateCode.md": {
       "sourceHash": "f38b6fbcbd808e5b8266ad1fee6bccee02be1ff6f6cc0160a71560b683733a8d",
@@ -10276,14 +10276,14 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-check_health.md": {
-      "sourceHash": "29f76180c46aa9a7f44193f59bcf4e52e1a62fc0bc9a76a0da403103b32340e5",
+      "sourceHash": "0798aa7230168a204a286f35f6cbf652b00febe66d7ecac9433ef93d7b9a3431",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-check_health.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-compact.md": {
-      "sourceHash": "f53d53d40328d19a401387a6a9a0e0a1aa4f790957750ee1bd9cee8f591712b4",
+      "sourceHash": "2a361c85bd7bf013c9e2f010b277fa1ca851493d34ba61f45111713a4a0dd74c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-compact.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-create_index.md": {
       "sourceHash": "e56e9766256c1421d0e991bd3686b2c70da63b03f3588cdd8002a29eaba95065",
@@ -10291,9 +10291,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-describe_index.md": {
-      "sourceHash": "b4c4b1e6d31f5452afbb323491c6d7defc3cedabeb4f497d33a3882ffb2b05a2",
+      "sourceHash": "952a5d5d4718c9a7a24781da8cf4d3eb0e1bd09f5c94439d628a7ecec12a26eb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-describe_index.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-drop_index.md": {
       "sourceHash": "ae4b924c71b3766d69ea883f81b2e69048b405b0690566bd168d31c5b0f9fee3",
@@ -10306,49 +10306,49 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-flush.md": {
-      "sourceHash": "c4637e234cf3d4a5e26872051eebd1d5525fd45667c9e895cd6bd1f2b9100b43",
+      "sourceHash": "5b4d141c9d29f3dbf1c9986d6bb879f45035ae47bbfd5add8466da49f2367c47",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-flush.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-flush_all.md": {
-      "sourceHash": "a00c761990194a041768a5969df1c93c192e410ae1b2aa205475cdc3f12fb951",
+      "sourceHash": "77a64097fee46d1c609dc1802f1f1a3c73248aed20e975544262e34000c0532a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-flush_all.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-get_compaction_plans.md": {
-      "sourceHash": "8d4542ac9b70eff1b127ecdba580024c21b8ade1aee289549365044f09568923",
+      "sourceHash": "0cde4dbe7fece52a696e35c2c27a3e54f89b5f3c8191cd605db9029923b79874",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-get_compaction_plans.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-get_compaction_state.md": {
-      "sourceHash": "dc71a06c940e60751b140ce34ba1064aae3766c720b9b63c121ed40c5db81a66",
+      "sourceHash": "53e57eb2e35c74ec2d75deb64f8afc225a2f769942933ac726ee7540fe4f4f21",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-get_compaction_state.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-get_flush_all_state.md": {
-      "sourceHash": "8deeef4853de9fa491a5042761bbd515eb73c164646256e206ced80304259888",
+      "sourceHash": "c3c89853a8e35d408fa2fed95d4f5200da85afe81dad1cb51188a3c3e55f4b61",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-get_flush_all_state.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-get_refresh_external_collection_progress.md": {
-      "sourceHash": "08f6508dfe280d26a3c5b4eaeb283be3203a3739b51b878d5f37c15fd0e35065",
+      "sourceHash": "76bd083e9c9d1e4d7eb3bf92cd4c5cba958d13cc9babf4c4e8e035f0bd9bef81",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-get_refresh_external_collection_progress.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-list_indexes.md": {
-      "sourceHash": "3b7ce5fd202ac07f24651def66d41e4b477afbe40e4f1b3bcb4e09b4575b11d5",
+      "sourceHash": "4f8eb24b78c2e315cb124fe2a09ca4dec71912376ffd9d1f4ee98cf4b01c86c5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-list_indexes.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-list_refresh_external_collection_jobs.md": {
-      "sourceHash": "f8556fb4fcf15b3bc7eaa8bd4f3dba38adb022b11870258a46e1d8fe52524355",
+      "sourceHash": "c49c0253f24aef761ee185cf1fe1e6bc0d815127f4e02c853c3524e9b150c728",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-list_refresh_external_collection_jobs.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-refresh_external_collection.md": {
-      "sourceHash": "804ba8e9b70b3ee3299bdd15ad8eab2d464572d0e7f508ab8dd71d2131a9d398",
+      "sourceHash": "5db337faefcff4cc95ffa79a6d6b5141998db384dce704dd48bbf756cd813928",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-refresh_external_collection.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-sdk_version.md": {
       "sourceHash": "c4b3b18d862e021c366ec15dfa7072b572b5c719199fa46086b0e672a11a92b2",
@@ -10356,9 +10356,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Management/Management-server_version.md": {
-      "sourceHash": "0dca29aeb9480cf153953f2004fff569f12efb95dfe305e621f2eeee48eaca9f",
+      "sourceHash": "bc620694e61f7ac61eab5918769b34ffe643b0542e1bbc578a66682957c1d52f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Management/Management-server_version.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Partitions/Partitions-create_partition.md": {
       "sourceHash": "9867e5114a855ab89777d5477b81eee3d5949543216df8086a84ce8b8dd5c68f",
@@ -10371,19 +10371,19 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Partitions/Partitions-get_partition_stats.md": {
-      "sourceHash": "a5d7c7d2a1c9b7438cbd33569fbce52bc58279ad46a7d62ba6b5e14e31fb8ba1",
+      "sourceHash": "8bce261a3f6623b58ad993a4e68fd086e5d30f10acd44fa1f8b67fa2c101a81c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Partitions/Partitions-get_partition_stats.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Partitions/Partitions-has_partition.md": {
-      "sourceHash": "7889917b164ab6908af1aa609324ca9acf251d34507f407c725c9b4d82aa4433",
+      "sourceHash": "ed92c6f4c6068c22002d5c20865a8505dd377b20cb6312f56a6012c44c03b08c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Partitions/Partitions-has_partition.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Partitions/Partitions-list_partitions.md": {
-      "sourceHash": "03345a571d76b6df830d2a4fa0bbadcfb7e3710dc2c88751c329c805c25076e5",
+      "sourceHash": "466671e54364c3403544b0620a39797a2e167ba5ad4176c8f8d113457402e4f0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Partitions/Partitions-list_partitions.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Partitions/Partitions-load_partitions.md": {
       "sourceHash": "14da23fad3ed56a474bbf93bff3578e35e8eceedff7d860493ee40336bd83f76",
@@ -10396,9 +10396,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md": {
-      "sourceHash": "f44e2f80f53d8935a7b1f0fb10a11b30c045ce86fa5a786aaa981a9f251121a0",
+      "sourceHash": "3622399ded598a694c05b008d532f64ad7be07cf2da5b2bc10d8cfcc602299db",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
-      "translatedAt": "2026-12-06T12:46:35.301Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-RestoreSnapshotStateCode.md": {
       "sourceHash": "c80dcfc77673f274d183403f712f1179b960d559726d4387d35bc5ef3bcf5a45",
@@ -10411,9 +10411,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-describe_snapshot.md": {
-      "sourceHash": "23cf51cc271fe167cee15b2433d596726804d06955187b7c168e6bd966f254fe",
+      "sourceHash": "115074382f50f1fddd1d880b4d2b9cb81e2bc5ce55a7678f3514432206f17458",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Snapshots/Snapshots-describe_snapshot.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-drop_snapshot.md": {
       "sourceHash": "93d17bc81de7521335190b51332db09256567bf2bcda47cc36e5ac510385df97",
@@ -10421,29 +10421,29 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-get_restore_snapshot_state.md": {
-      "sourceHash": "89f63bead211bf7c273bb2d7b2c10737ca978ba2d1be822c0e9d1270379b3e31",
+      "sourceHash": "064a57c12bab76c99a8f9971575e120ffccf2cc01e8c12a4e3882b72b105302f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Snapshots/Snapshots-get_restore_snapshot_state.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-list_restore_snapshot_jobs.md": {
-      "sourceHash": "76810b109d736c287de69516da4a05ad68d644505483bda5a02323914b8a9e64",
+      "sourceHash": "934c041cb11ac63b7ddea606817a13e333b89ca5b07e2d934416cfe4c76254c1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Snapshots/Snapshots-list_restore_snapshot_jobs.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-list_snapshots.md": {
-      "sourceHash": "334f933875515a9ab6925dd961653b051cd76f9876c013465c2720d2fa65386c",
+      "sourceHash": "394847f3ddad7c9164b644c84624587678f2892c3faaf2f6c1e94a68b0767ccf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Snapshots/Snapshots-list_snapshots.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-pin_snapshot_data.md": {
-      "sourceHash": "f1e53c37d2959484fe28f99ec13fedc2fe601da977c18541312189888ee70376",
+      "sourceHash": "bc201cd8a9029e6757e8a5282d76bc8b2df32bffd491146b10091c63542499c4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Snapshots/Snapshots-pin_snapshot_data.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-restore_snapshot.md": {
-      "sourceHash": "22f953f97152586c3280ec75d556ef42c922fa12499a1fd60732ba344246e844",
+      "sourceHash": "58e584610912261d088c1f8784c96c1f7abb58d945989d460e75406d25aa23b9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Snapshots/Snapshots-restore_snapshot.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Snapshots/Snapshots-unpin_snapshot_data.md": {
       "sourceHash": "46e086023276bb06322b7c56d06822a0254d4971303ecff8c6deaf2d920a50da",
@@ -10471,9 +10471,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-FieldData.md": {
-      "sourceHash": "40af05835299d0b625c419b762358419ffa6dd56d3350f56b2a3ff9054770de1",
+      "sourceHash": "1cd7e6b2afca6d3c81bf05e6934c38e3524be8ec9c5b22f58d897616518d0723",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-FieldData.md",
-      "translatedAt": "2026-12-06T12:46:35.301Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-FilterTemplateValue.md": {
       "sourceHash": "9f97391af3e4178bdefe82fa4b3a86b3c4186a69a41304fe9aa2e8a6f6bdc9bb",
@@ -10481,24 +10481,24 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-FunctionChain.md": {
-      "sourceHash": "463b78b656a12026d4b8043c4331d0dbb7081679b77b005093409520a15f7b39",
+      "sourceHash": "04d2697353bf445c428bed245b4a5e6c7fab9544cdffe22e33d696d7e5426fd1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-FunctionChain.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-FunctionScore.md": {
-      "sourceHash": "8350a66cd26d3ac48e359ce0413144a6142b31fcc123c90c21d02fbfe36148ee",
+      "sourceHash": "8b4fbcd5a3e9d40d9f7cc9527c84b91c561e8dfe5511d861631da01e9909dc53",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-FunctionScore.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-Ids.md": {
-      "sourceHash": "40ce8bbd2096468f223af05ec71145831041d4065309fc18910adfdbf18d4883",
+      "sourceHash": "186a14e28616dc49da7797faa78b0f1ece80e355a5fff60c18024ca8f7991cc5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-Ids.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-OrderByField.md": {
-      "sourceHash": "203cb3c461353e0b4f3737c13c4b8073f259f48d1336cdaab78d4a848263f950",
+      "sourceHash": "8721e5c24b593c67b6e4dc0927d4128d1194853bdb7190cac3df5ca70bcfcb4b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-OrderByField.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-ResultRowIter.md": {
       "sourceHash": "f8c40e6b3f8c2f4bd563e688184cc71b2e5099fc02cc43ba70db50709b6961c7",
@@ -10506,59 +10506,59 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-SearchVectors.md": {
-      "sourceHash": "b3ca4c8924f3b73ccb5f965d5f72ec332ef9e36719bd0ebeadc4050dcdb46bfa",
+      "sourceHash": "bff17a6b5682241840ce5102d065e31a5ef9979d84e73216fa6a3227c535f2a4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-SearchVectors.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-delete.md": {
-      "sourceHash": "e56f28cfb6377e9af215c51d4ac20418fb1048e56c5829ea896bfb2558a41c09",
+      "sourceHash": "33045b9bf4609dbc499865a5a4d847a7a411fca5f9bac56dd5e0fd96cc1f411e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-delete.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-get.md": {
-      "sourceHash": "680507b752cd2b246121d83e14c88da7a5eca8d0c4b9d999e76a4b69209bad1c",
+      "sourceHash": "cfb802f946016085455fe5581d1e8dd4125fc879342e233e909da3ebd1ae7be0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-get.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-hybrid_search.md": {
-      "sourceHash": "f59d12c4a6341c65d35988ac24215d09742e20bf4c5f63fac35ee2e5e5d0b653",
+      "sourceHash": "b8697147f538c0d8ad8ffc3a0878ae0a7512dc0b205a37ebd2239b13c0486c5e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-hybrid_search.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-insert.md": {
-      "sourceHash": "0159f6a57e07c38ff67eb188b6eed4c7a21f8f08834d88f117dc73878bb7719f",
+      "sourceHash": "295d9b9f1f37865e8975f70384ec163b6c86b5905c8de76957729ec8210649eb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-insert.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-query.md": {
-      "sourceHash": "888d5872153796993a10b7478ee7d9f5362346449e753094b7aa6133c2c58d50",
+      "sourceHash": "d73cd6bd165c3b00c76b8b04b8ba064cbbf9a078e32d65dafdae7085b1c2318b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-query.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-query_iterator.md": {
-      "sourceHash": "7be50e0f13cdbfba43eed214da4a593e1cd4573eef0eaf286a5a9bb6cb1c0516",
+      "sourceHash": "0a501658d4c02663b92a65438f643c1f435be9dd3af9df6f0df380814cba5a40",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-query_iterator.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-run_analyzer.md": {
-      "sourceHash": "7f2e38183b3d444eb06cc3b5fb5700333ff9fc5368c59e517929cc3e301d9e40",
+      "sourceHash": "98ac3d533452e579d5dd4c01dbc32e9da0b84390e691400856bc365c1d678034",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-run_analyzer.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-search.md": {
-      "sourceHash": "3921e289959dbc21b56998b51c4350dd450fbf5ecc30ac0a6a2250bf1c0af451",
+      "sourceHash": "cb0ac587b9c60caa48220efeceb10fa0994ae38218232bb913ea00400a749ab2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-search.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-search_iterator.md": {
-      "sourceHash": "0f0ea47e10f452aa6c11600a5e413456060ca21f369547ae9027a437b264f809",
+      "sourceHash": "2345d06bb9e3a832134ee42477965eab4d978013d4b60d928798f8bf903db1ad",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-search_iterator.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/Vector/Vector-upsert.md": {
-      "sourceHash": "dfea1b4cae320db18a986ae9c3a4bc5a3bb7ee960f558fdcc0808bfb610b2f69",
+      "sourceHash": "9734d8ac1491fbddab86d873ddac93ce26c0bca2ae4db3cf618feffd905cee8a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Vector/Vector-upsert.md",
-      "translatedAt": "2026-12-06T10:55:38.876Z"
+      "translatedAt": "2026-12-07T11:42:51.849Z"
     },
     "content/en/reference/api/rust/rust/rust.md": {
       "sourceHash": "58832a113381054f71d2376130b9af8aec3e61c0f94cc4e3f2eb7bb898c7aaaa",

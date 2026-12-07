@@ -92,48 +92,6 @@ DmlResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `ids()` (*&Ids*) -
-
-    変更された行に割り当てられた主キーです。[Ids](./Vector-Ids) を参照してください。
-
-- `succeeded_indices()` (*&[u32]*) -
-
-    成功した行インデックスです。
-
-- `failed_indices()` (*&[u32]*) -
-
-    失敗した行インデックスです。
-
-- `is_acknowledged()` (*bool*) -
-
-    変更がサーバーによって確認されたかどうかです。
-
-- `insert_count()` (*i64*) -
-
-    挿入された行数です。
-
-- `delete_count()` (*i64*) -
-
-    削除された行数です。
-
-- `upsert_count()` (*i64*) -
-
-    アップサートされた行数です。
-
-- `timestamp()` (*u64*) -
-
-    変更のタイムスタンプです。
-
-- `cost()` (*i64*) -
-
-    サーバーから報告された実行コストです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `ids()` (*&Ids*)
 
     変更された行に割り当てられた主キーです。[Ids](./Vector-Ids) を参照してください。
@@ -169,8 +127,6 @@ DmlResponse
 - `cost()` (*i64*)
 
     サーバーから報告された実行コストです。
-
-</NextChannel>
 
 ## 例\{#example}
 

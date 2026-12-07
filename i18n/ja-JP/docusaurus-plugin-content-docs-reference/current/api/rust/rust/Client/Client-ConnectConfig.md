@@ -62,32 +62,6 @@ gRPC メッセージサイズの上限は、Java および C++ SDK と同様に�
 
 各フィールドには、所有権を消費するセッター、可変セッター、ゲッターがあります。
 
-<NextChannel action="exclude">
-
-- `uri(mut self, uri: impl Into<String>) -> Self` — サーバー URI を設定します。`set_uri(&mut self, uri)` および `get_uri() -> &str` も使用できます。
-- `token(mut self, token: impl Into<String>) -> Self` — アクセストークンを設定します。`set_token(&mut self, token)` および `get_token() -> &Option<String>` も使用できます。
-- `username(mut self, username: impl Into<String>) -> Self` — 認証用のユーザー名を設定します。`set_username(&mut self, username)` および `get_username() -> &Option<String>` も使用できます。
-- `password(mut self, password: impl Into<String>) -> Self` — 認証用のパスワードを設定します。`set_password(&mut self, password)` および `get_password() -> &Option<String>` も使用できます。
-- `tls_server_name(mut self, value: impl Into<String>) -> Self` — TLS 証明書の検証名を上書きします。`set_tls_server_name(&mut self, value)` および `get_tls_server_name() -> &Option<String>` も使用できます。
-- `secure(mut self, secure: bool) -> Self` — URI スキームが `http://` の場合や省略されている場合でも TLS を有効にします。`set_secure(&mut self, secure)` および `is_secure() -> bool` も使用できます。
-- `ca_certificate(mut self, value: impl Into<String>) -> Self` — カスタム CA 証明書ファイルのパスを設定します。`set_ca_certificate(&mut self, value)` および `get_ca_certificate() -> &Option<String>` も使用できます。
-- `client_certificate(mut self, value: impl Into<String>) -> Self` — 相互 TLS に使用するクライアント証明書ファイルのパスを設定します。`set_client_certificate(&mut self, value)` および `get_client_certificate() -> &Option<String>` も使用できます。
-- `client_key(mut self, value: impl Into<String>) -> Self` — 相互 TLS に使用するクライアント秘密鍵ファイルのパスを設定します。`set_client_key(&mut self, value)` および `get_client_key() -> &Option<String>` も使用できます。
-- `connect_timeout(mut self, timeout: Duration) -> Self` — 最大接続待機時間を設定します。`set_connect_timeout(&mut self, timeout)` および `get_connect_timeout() -> Duration` も使用できます。
-- `rpc_timeout(mut self, timeout: Duration) -> Self` — RPC ごとのタイムアウトを設定します。`set_rpc_timeout(&mut self, timeout)` および `get_rpc_timeout() -> Duration` も使用できます。
-- `keepalive_time(mut self, value: Duration) -> Self` — keep-alive プローブの間隔を設定します。`set_keepalive_time(&mut self, value)` および `get_keepalive_time() -> Duration` も使用できます。
-- `keepalive_timeout(mut self, value: Duration) -> Self` — keep-alive プローブのタイムアウトを設定します。`set_keepalive_timeout(&mut self, value)` および `get_keepalive_timeout() -> Duration` も使用できます。
-- `keepalive_while_idle(mut self, value: bool) -> Self` — アイドル状態のときに keep-alive プローブを送信するかどうかを設定します。`set_keepalive_while_idle(&mut self, value)` および `get_keepalive_while_idle() -> bool` も使用できます。
-- `zstd_compression(mut self, enabled: bool) -> Self` — 送受信する gRPC メッセージの zstd 圧縮を有効または無効にします。デフォルトでは無効です。`set_zstd_compression(&mut self, enabled)` および `get_zstd_compression() -> bool` も使用できます。この設定は、グローバルクラスターのフェイルオーバー時を含め、クライアントがチャネルを再構築する場合も保持されます。
-- `database(mut self, database: impl Into<String>) -> Self` — 接続時に選択するデータベースを設定します。`set_database(&mut self, database)` および `get_database() -> &str` も使用できます。
-- `retry(mut self, retry: RetryConfig) -> Self` — 再試行ポリシーを設定します。`set_retry(&mut self, retry)` および `get_retry() -> &RetryConfig` も使用できます。
-- `telemetry(mut self, telemetry: TelemetryConfig) -> Self` — テレメトリー設定を設定します。`set_telemetry(&mut self, telemetry)` および `get_telemetry() -> &TelemetryConfig` も使用できます。
-- `username_password(self, username: &str, password: &str) -> Self` — 両方の認証情報を設定し、`token()` が明示的に呼び出されていない限りトークンを導出します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `uri(mut self, uri: impl Into<String>) -> Self`
 
     サーバー URI を設定します。`set_uri(&mut self, uri)` および `get_uri() -> &str` も使用できます。
@@ -163,8 +137,6 @@ gRPC メッセージサイズの上限は、Java および C++ SDK と同様に�
 - `username_password(self, username: &str, password: &str) -> Self`
 
     両方の認証情報を設定し、`token()` が明示的に呼び出されていない限りトークンを導出します。
-
-</NextChannel>
 
 ## 例\{#example}
 

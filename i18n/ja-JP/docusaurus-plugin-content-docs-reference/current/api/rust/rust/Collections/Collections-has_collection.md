@@ -55,21 +55,9 @@ HasCollectionResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `exists()` (*bool*) -
-
-    コレクションが存在するかどうかです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `exists()` (*bool*)
 
     コレクションが存在するかどうかです。
-
-</NextChannel>
 
 ## 例\{#example}
 

@@ -55,32 +55,6 @@ GetCompactionStateResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `state()` (*CompactionStateCode*) -
-
-    Compaction アクションの状態です。[CompactionStateCode](./Management-CompactionStateCode) を参照してください。
-
-- `executing_plans()` (*i64*) -
-
-    現在も実行中の Compaction プランの数です。
-
-- `timed_out_plans()` (*i64*) -
-
-    タイムアウトした Compaction プランの数です。
-
-- `completed_plans()` (*i64*) -
-
-    完了した Compaction プランの数です。
-
-- `failed_plans()` (*i64*) -
-
-    失敗した Compaction プランの数です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `state()` (*CompactionStateCode*)
 
     Compaction アクションの状態です。[CompactionStateCode](./Management-CompactionStateCode) を参照してください。
@@ -100,8 +74,6 @@ GetCompactionStateResponse
 - `failed_plans()` (*i64*)
 
     失敗した Compaction プランの数です。
-
-</NextChannel>
 
 ## 例\{#example}
 

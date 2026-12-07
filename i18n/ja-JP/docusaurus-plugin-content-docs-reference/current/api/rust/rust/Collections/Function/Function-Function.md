@@ -64,24 +64,6 @@ pub struct Function
 
 **メソッド:**
 
-<NextChannel action="exclude">
-
-- `new()` - SDK のデフォルト値で初期化された値を作成します。
-- `name(value)` / `set_name(value)` / `get_name()` - 関数名を設定または返します。
-- `description(value)` / `set_description(value)` / `get_description()` - 説明を設定または返します。
-- `function_type(value)` / `set_function_type(value)` / `get_function_type()` - 関数の型を設定または返します。
-- `input_fields(values)` / `set_input_fields(values)` / `get_input_fields()` - 入力フィールドを設定または返します。
-- `output_fields(values)` / `set_output_fields(values)` / `get_output_fields()` - 出力フィールドを設定または返します。
-- `get_id()` - 関数 ID を返します。
-- `params(value)` / `set_params(value)` / `get_params()` - 関数パラメーターを設定または返します。
-- `add_input_field(value)` - 入力フィールドを1つ追加します。
-- `add_output_field(value)` - 出力フィールドを1つ追加します。
-- `param(key, value)` - 関数パラメーターを1つ設定します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     SDK のデフォルト値で初期化された値を作成します。
@@ -125,8 +107,6 @@ pub struct Function
 - `param(key, value)`
 
     関数パラメーターを1つ設定します。
-
-</NextChannel>
 
 ## 関連する型\{#related-types}
 

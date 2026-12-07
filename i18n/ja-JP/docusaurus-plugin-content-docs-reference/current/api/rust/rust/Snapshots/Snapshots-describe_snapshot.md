@@ -65,36 +65,6 @@ DescribeSnapshotResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `name()` (*&str*) -
-
-    スナップショットの名前です。
-
-- `description()` (*&str*) -
-
-    スナップショットの説明です。
-
-- `collection_name()` (*&str*) -
-
-    スナップショットの取得元のコレクションです。
-
-- `partition_names()` (*&[String]*) -
-
-    スナップショットの対象となるパーティションです。
-
-- `create_ts()` (*i64*) -
-
-    スナップショットが作成されたときのタイムスタンプです。
-
-- `s3_location()` (*&str*) -
-
-    スナップショットデータの S3 ロケーションです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `name()` (*&str*)
 
     スナップショットの名前です。
@@ -118,8 +88,6 @@ DescribeSnapshotResponse
 - `s3_location()` (*&str*)
 
     スナップショットデータの S3 ロケーションです。
-
-</NextChannel>
 
 ## 例\{#example}
 

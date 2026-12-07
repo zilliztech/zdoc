@@ -54,28 +54,6 @@ DescribeDatabaseResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `database_name()` (*&str*) -
-
-    データベースの名前です。
-
-- `database_id()` (*i64*) -
-
-    データベースの ID です。
-
-- `created_timestamp()` (*u64*) -
-
-    データベースが作成されたときのタイムスタンプです。
-
-- `properties()` (*&HashMap&lt;String, String&gt;*) -
-
-    データベースのプロパティです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_name()` (*&str*)
 
     データベースの名前です。
@@ -91,8 +69,6 @@ DescribeDatabaseResponse
 - `properties()` (*&HashMap&lt;String, String&gt;*)
 
     データベースのプロパティです。
-
-</NextChannel>
 
 ## 例\{#example}
 

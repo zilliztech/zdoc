@@ -82,44 +82,6 @@ RunAnalyzerResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `results()` (*&[AnalyzerResult]*) -
-
-    アナライザーの結果です。入力テキストごとに1つずつ返されます。
-
-    - `get_tokens()` (*&[AnalyzerToken]*) -
-
-        アナライザーによって生成されたトークンです。
-
-        - `get_text()` (*&str*) -
-
-            トークンのテキストです。
-
-        - `get_start_offset()` (*i64*) -
-
-            入力テキスト内のトークンの開始オフセットです。
-
-        - `get_end_offset()` (*i64*) -
-
-            入力テキスト内のトークンの終了オフセットです。
-
-        - `get_position()` (*i64*) -
-
-            トークンの位置です。
-
-        - `get_position_length()` (*i64*) -
-
-            トークンがまたがる位置の数です。
-
-        - `get_hash()` (*u32*) -
-
-            トークンのハッシュです。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `results()` (*&[AnalyzerResult]*)
 
     アナライザーの結果です。入力テキストごとに1つずつ返されます。
@@ -151,8 +113,6 @@ RunAnalyzerResponse
         - `get_hash()` (*u32*)
 
             トークンのハッシュです。
-
-</NextChannel>
 
 ## 例\{#example}
 

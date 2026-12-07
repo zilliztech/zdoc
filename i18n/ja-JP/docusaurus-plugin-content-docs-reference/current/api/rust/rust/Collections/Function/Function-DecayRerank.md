@@ -24,21 +24,6 @@ pub struct DecayRerank
 
 **メソッド:**
 
-<NextChannel action="exclude">
-
-- `new()` - SDK のデフォルト値で初期化した値を作成します。
-- `name(value)` - 名前を設定し、更新された値を返します。
-- `decay_function(value)` - 減衰関数を設定し、更新された値を返します。
-- `origin(value)` - 起点を設定し、更新された値を返します。
-- `offset(value)` - オフセットを設定し、更新された値を返します。
-- `scale(value)` - スケールを設定し、更新された値を返します。
-- `decay(value)` - 減衰係数を設定し、更新された値を返します。
-- `function(value)` / `set_function(value)` / `get_function()` - 基になる関数を設定または返します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     SDK のデフォルト値で初期化した値を作成します。
@@ -70,8 +55,6 @@ pub struct DecayRerank
 - `function(value)` / `set_function(value)` / `get_function()`
 
     基になる関数を設定または返します。
-
-</NextChannel>
 
 ## 例\{#example}
 

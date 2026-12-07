@@ -62,27 +62,6 @@ pub struct CollectionSchema
 
 **メソッド:**
 
-<NextChannel action="exclude">
-
-- `new()` - SDK のデフォルト値で初期化された値を作成します。
-- `description(value)` / `set_description(value)` / `get_description()` - 説明を設定または返します。
-- `enable_dynamic_field(value)` / `set_enable_dynamic_field(value)` / `is_dynamic_field_enabled()` - 動的フィールドが有効かどうかを設定または返します。
-- `get_schema_version()` - スキーマバージョンを返します。
-- `fields(value)` / `set_fields(value)` / `get_fields()` - フィールドを設定または返します。
-- `struct_fields(value)` / `set_struct_fields(value)` / `get_struct_fields()` - 構造体フィールドを設定または返します。
-- `functions(value)` / `set_functions(value)` / `get_functions()` - 関数を設定または返します。
-- `properties(value)` / `set_properties(value)` / `get_properties()` - プロパティを設定または返します。
-- `add_field(field)` - 既存の値にフィールドを1つ追加します。
-- `add_struct_field(field)` - 既存の値に構造体フィールドを1つ追加します。
-- `add_function(function)` - 既存の値に関数を1つ追加します。
-- `property(key, value)` - プロパティを1つ設定します。
-- `external_source(value)` / `set_external_source(value)` / `get_external_source()` - 外部ソース名を設定または返します。
-- `external_spec(value)` / `set_external_spec(value)` / `get_external_spec()` - 外部ソース仕様を設定または返します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     SDK のデフォルト値で初期化された値を作成します。
@@ -138,8 +117,6 @@ pub struct CollectionSchema
 - `external_spec(value)` / `set_external_spec(value)` / `get_external_spec()`
 
     外部ソース仕様を設定または返します。
-
-</NextChannel>
 
 ## 例\{#example}
 

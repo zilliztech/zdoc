@@ -164,40 +164,6 @@ pub enum FieldData {
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `name()` (*&str*) -
-
-    コレクションスキーマと共有されるフィールド名を返します。
-
-- `len()` (*usize*) -
-
-    フィールド内の値の数を返します。
-
-- `is_empty()` (*bool*) -
-
-    フィールドに値がないかどうかを示します。
-
-- `is_null(index: usize)` (*bool*) -
-
-    `Nullable` の有効性ビットマップに基づき、指定されたインデックスの値が null かどうかを示します。フィールドが `Nullable` でない場合、またはインデックスが範囲外の場合は `false` を返します。
-
-- `inner()` (*&FieldData*) -
-
-    `Nullable` フィールドのラップされたフィールドデータを返します。
-
-- `valid_data()` (*Option&lt;&[bool]&gt;*) -
-
-    `Nullable` フィールドの行ごとの有効性ビットマップを返します。
-
-- `nullable(data: FieldData, valid_data: Vec<bool>)` / `with_validity(valid_data: Vec<bool>)` -
-
-    有効性ビットマップを持つ `Nullable` フィールドを構築するか、そのフィールドに変換します。どちらも `Result<Self>` を返します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `name()` (*&str*)
 
     コレクションスキーマと共有されるフィールド名を返します。
@@ -226,27 +192,7 @@ pub enum FieldData {
 
     有効性ビットマップを持つ `Nullable` フィールドを構築するか、そのフィールドに変換します。どちらも `Result<Self>` を返します。
 
-</NextChannel>
-
 **型付きアクセサー：**
-
-<NextChannel action="exclude">
-
-- `as_bool()`, `as_int8()`, `as_int16()`, `as_int32()`, `as_int64()`, `as_float()`, `as_double()`, `as_varchar()`, `as_json()`, `as_geometry()`, `as_timestamptz()`, `as_struct()` -
-
-    それぞれ、フィールドが対応するバリアントと一致する場合はスカラー値を保持する `Option<&[...]>` を返し、それ以外の場合は `None` を返します。
-
-- `as_array_bool()`, `as_array_int8()`, `as_array_int16()`, `as_array_int32()`, `as_array_int64()`, `as_array_float()`, `as_array_double()`, `as_array_varchar()` -
-
-    それぞれ、フィールドが対応する配列バリアントと一致する場合は配列値を保持する `Option<&[Vec<...>]>` を返し、それ以外の場合は `None` を返します。
-
-- `as_float_vectors()`, `as_binary_vectors()`, `as_float16_vectors()`, `as_bfloat16_vectors()`, `as_sparse_float_vectors()`, `as_int8_vectors()` -
-
-    それぞれ、フィールドが対応するベクトルバリアントと一致する場合はベクトルを保持する `Option<&[Vec<...>]>` を返し、それ以外の場合は `None` を返します。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - `as_bool()`, `as_int8()`, `as_int16()`, `as_int32()`, `as_int64()`, `as_float()`, `as_double()`, `as_varchar()`, `as_json()`, `as_geometry()`, `as_timestamptz()`, `as_struct()`
 
@@ -259,8 +205,6 @@ pub enum FieldData {
 - `as_float_vectors()`, `as_binary_vectors()`, `as_float16_vectors()`, `as_bfloat16_vectors()`, `as_sparse_float_vectors()`, `as_int8_vectors()`
 
     それぞれ、フィールドが対応するベクトルバリアントと一致する場合はベクトルを保持する `Option<&[Vec<...>]>` を返し、それ以外の場合は `None` を返します。
-
-</NextChannel>
 
 ## 例\{#example}
 

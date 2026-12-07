@@ -68,20 +68,6 @@ ListIndexesResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `index_names()` (*&[String]*) -
-
-    インデックスの名前です。
-
-- `indexes()` (*&[IndexDesc]*) -
-
-    インデックスの説明です。詳細は、[IndexDesc](./Management-IndexDesc) を参照してください。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `index_names()` (*&[String]*)
 
     インデックスの名前です。
@@ -89,8 +75,6 @@ ListIndexesResponse
 - `indexes()` (*&[IndexDesc]*)
 
     インデックスの説明です。詳細は、[IndexDesc](./Management-IndexDesc) を参照してください。
-
-</NextChannel>
 
 ## 例\{#example}
 

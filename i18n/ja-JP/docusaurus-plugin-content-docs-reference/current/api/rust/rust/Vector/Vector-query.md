@@ -124,76 +124,6 @@ QueryResponse
 
 **メソッド：**
 
-<NextChannel action="exclude">
-
-- `results()` (*&QueryResults*) -
-
-    クエリに一致した行です。
-
-    - `get_output_fields()` (*&[FieldData]*) -
-
-        返された行の出力フィールド値です。詳細は、[FieldData](./Vector-FieldData) を参照してください。
-
-    - `get_output_field_names()` (*&[String]*) -
-
-        出力フィールドの名前です。
-
-    - `get_output_field()` (*Option&lt;&FieldData&gt;*) -
-
-        返された行について、指定した出力フィールドの値です（存在する場合）。詳細は、[FieldData](./Vector-FieldData) を参照してください。
-
-    - `get_row_count()` (*u64*) -
-
-        返された行数です。これは、列指向フィールドデータの基になるエンティティ行をカウントします。結果が `element_filter` クエリから得られた場合、行マテリアライザーは代わりに一致した要素ごとに 1 行を生成します。これらの行が対象とする一致要素をカウントするには、`get_element_row_count()` を使用します。
-
-    - `get_element_row_count()` (*u64*) -
-
-        行マテリアライザーによって生成される行数です。`element_filter` の結果では、これは一致した要素数です（各エンティティが複数の要素と一致する場合があります）。それ以外の場合は `get_row_count()` と同じ値になります。
-
-    - `get_element_indices()` (*&[Vec&lt;i64&gt;]*) -
-
-        一致した行の要素インデックスです。`element_filter` イテレーターを使用した場合は、エンティティごとに 1 つの内側リストになります。
-
-    - `is_empty()` (*bool*) -
-
-        行が返されなかったかどうかです。
-
-    - `get_output_rows()` (*Result&lt;Vec&lt;EntityRow&gt;&gt;*) -
-
-        返された行をエンティティ値として表したものです。詳細は、[EntityRow](./Vector-EntityRow) を参照してください。
-
-    - `get_output_row()` (*Result&lt;EntityRow&gt;*) -
-
-        指定したインデックスにある行をエンティティ値として表したものです。詳細は、[EntityRow](./Vector-EntityRow) を参照してください。
-
-    - `rows()` (*Result&lt;ResultRowIter&gt;*) -
-
-        一致した行に対する借用イテレーターを返し、列指向の結果データから値を直接読み取ります。詳細は、[ResultRowIter](./Vector-ResultRowIter) を参照してください。
-
-- `session_timestamp()` (*u64*) -
-
-    クエリのセッションタイムスタンプです。
-
-- `cost()` (*i64*) -
-
-    サーバーによって報告される実行コストです。
-
-- `scanned_remote_bytes()` (*i64*) -
-
-    リモートでスキャンされたバイト数です。
-
-- `scanned_total_bytes()` (*i64*) -
-
-    スキャンされた合計バイト数です。
-
-- `cache_hit_ratio()` (*f32*) -
-
-    スキャンされたバイトのうち、キャッシュから提供された割合です。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `results()` (*&QueryResults*)
 
     クエリに一致した行です。
@@ -257,8 +187,6 @@ QueryResponse
 - `cache_hit_ratio()` (*f32*)
 
     スキャンされたバイトのうち、キャッシュから提供された割合です。
-
-</NextChannel>
 
 ## 例\{#example}
 
