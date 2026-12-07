@@ -36,34 +36,6 @@ await milvusClient.getIndexStatistics({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the database that holds the target collection.
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of an existing collection.
-
-- **field_name** (*string*) -
-
-    The name of an existing field in the collection.
-
-- **index_name** (*string*) -
-
-    The name of the index whose statistics to get.
-
-- **timeout** (*number*) -
-
-    The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the database that holds the target collection.
@@ -86,8 +58,6 @@ await milvusClient.getIndexStatistics({
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise&lt;DescribeIndexResponse&gt;*
@@ -103,40 +73,9 @@ This method returns a promise that resolves to a **DescribeIndexResponse** objec
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **index_descriptions** (*[IndexDescription](./Management-IndexDescription)[]*) -
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **index_descriptions** (*[IndexDescription](./Management-IndexDescription)[]*)
 
-</NextChannel>
-
 A list of index descriptions for the requested index. Each entry includes **indexed_rows** and **total_rows**.
-
-<NextChannel action="exclude">
-
-- **ResStatus**
-A **ResStatus** object.
-
-    - **code** (*number*) -
-
-        A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-    - **error_code** (*string* | *number*) -
-
-        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
-
-    - **reason** (*string*) -
-
-        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **ResStatus**
 A **ResStatus** object.
@@ -153,7 +92,6 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 

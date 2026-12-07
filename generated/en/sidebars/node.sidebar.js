@@ -702,10 +702,7 @@ module.exports = [
         "type": "doc",
         "id": "api/nodejs/nodejs/Vector/Vector-FunctionChain",
         "label": "FunctionChain",
-        "key": "doc:api/nodejs/nodejs/Vector/vector-functionchain",
-        "customProps": {
-          "channel": "next"
-        }
+        "key": "doc:api/nodejs/nodejs/Vector/vector-functionchain"
       },
       {
         "type": "doc",
@@ -759,10 +756,7 @@ module.exports = [
         "type": "doc",
         "id": "api/nodejs/nodejs/Vector/Vector-Highlighter",
         "label": "Highlighter",
-        "key": "doc:api/nodejs/nodejs/Vector/vector-highlighter",
-        "customProps": {
-          "channel": "next"
-        }
+        "key": "doc:api/nodejs/nodejs/Vector/vector-highlighter"
       },
       {
         "type": "doc",

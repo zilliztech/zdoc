@@ -34,16 +34,6 @@ export type OrderByFields = string | OrderByField[];
 
 **FIELDS:**
 
-<NextChannel action="exclude">
-
-- **OrderByField** (*OrderByField*) -
-
-    One order-by field entry.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **OrderByField** (*OrderByField*)
 
     One order-by field entry. It can be either a field name string or an object with the following members:
@@ -55,8 +45,6 @@ export type OrderByFields = string | OrderByField[];
     - **order** (*OrderByOrder*)
 
         The sort order. Possible values are `asc`, `desc`, `ascending`, and `descending`.
-
-</NextChannel>
 
 ## Example\{#example}
 
@@ -75,3 +63,4 @@ const res = await milvusClient.search({
     order_by_fields: [{ field: 'age', order: 'desc' }], // OrderByFields
 });
 ```
+

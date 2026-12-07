@@ -44,20 +44,6 @@ await milvusClient.checkCompatibility({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **checker** (*Function*) -
-
-    A callback function that will be called if the current SDK is compatible.
-
-- **message** (*string*) -  
-
-    The error message to throw if the SDK is incompatible.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **checker** (*Function*)
 
     A callback function that will be called if the current SDK is compatible.
@@ -66,13 +52,12 @@ await milvusClient.checkCompatibility({
 
     The error message to throw if the SDK is incompatible.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise&lt;any&gt;*
 
 A promise that resolves to the result of the specified checker function.
+
 
 **EXCEPTIONS:**
 

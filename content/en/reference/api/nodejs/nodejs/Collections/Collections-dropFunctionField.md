@@ -45,32 +45,6 @@ await milvusClient.dropFunctionField({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the collection that holds the function.
-
-- **function_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the function to drop.
-
-- **db_name** (*string*) -
-
-    The name of the database where the collection resides.
-
-- **timeout** (*number*) -
-
-    The timeout duration in milliseconds for this operation.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[REQUIRED]**
@@ -90,8 +64,6 @@ await milvusClient.dropFunctionField({
 - **timeout** (*number*)
 
     The timeout duration in milliseconds for this operation.
-
-</NextChannel>
 
 **RETURNS:**
 

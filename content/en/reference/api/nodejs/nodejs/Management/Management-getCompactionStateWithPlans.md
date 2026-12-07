@@ -42,22 +42,6 @@ await milvusClient.getCompactionStateWithPlans({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **compactionID** (*number | string*) -
-
-    **[REQUIRED]**
-
-    The ID of the compaction operation returned by `compact()`.
-
-- **timeout** (*number*) -
-
-    RPC timeout in milliseconds. Optional.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **compactionID** (*number | string*)
 
     **[REQUIRED]**
@@ -67,8 +51,6 @@ await milvusClient.getCompactionStateWithPlans({
 - **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
-
-</NextChannel>
 
 **RETURNS:**
 
@@ -86,51 +68,9 @@ This method returns a promise that resolves to a **GetCompactionPlansResponse** 
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **state** (*[CompactionState](./Management-CompactionState)*) -
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **state** (*[CompactionState](./Management-CompactionState)*)
 
-</NextChannel>
-
 The aggregate state of the compaction. Possible values are **UndefiedState**, **Executing**, and **Completed**.
-
-<NextChannel action="exclude">
-
-- **mergeInfos** (*\{ sources: string[], target: string }[]*) -
-A list of merge plans dispatched by the compaction.
-
-    - **sources** (*string[]*) -
-
-        The segment IDs being merged.
-
-    - **target** (*string*) -
-
-        The new segment ID produced by the merge.
-
-- **ResStatus**
-A **ResStatus** object.
-
-    - **code** (*number*) -
-
-        A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-    - **error_code** (*string* | *number*) -
-
-        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
-
-    - **reason** (*string*) -
-
-        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **mergeInfos** (*\{ sources: string[], target: string }[]*)
 A list of merge plans dispatched by the compaction.
@@ -158,7 +98,6 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 

@@ -64,48 +64,9 @@ This method returns a promise that resolves to a **ListPrivilegeGroupsResponse**
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **privilege_groups** (*[PrivelegeGroup](./Authentication-PrivelegeGroup)[]*) -
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **privilege_groups** (*[PrivelegeGroup](./Authentication-PrivelegeGroup)[]*)
 
-</NextChannel>
-
 A list of privilege groups defined in the current Milvus instance.
-
-<NextChannel action="exclude">
-
-    - **group_name** (*string*) -
-
-        The name of the privilege group.
-
-    - **privileges** (*[PrivilegeEntity](./Authentication-PrivilegeEntity)[]*) -
-
-        The privileges contained in the group.
-
-- **ResStatus**
-A **ResStatus** object.
-
-    - **code** (*number*) -
-
-        A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-    - **error_code** (*string* | *number*) -
-
-        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
-
-    - **reason** (*string*) -
-
-        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
 
     - **group_name** (*string*)
 
@@ -130,7 +91,6 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 
@@ -143,3 +103,4 @@ A **ResStatus** object.
 ```javascript
 await milvusClient.listPrivilegeGroups();
 ```
+

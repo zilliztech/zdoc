@@ -42,48 +42,6 @@ export interface RestoreSnapshotJobInfo {
 
 **FIELDS:**
 
-<NextChannel action="exclude">
-
-- **job_id** (*string*) -
-
-    The restore job identifier.
-
-- **snapshot_name** (*string*) -
-
-    The name of the snapshot being restored.
-
-- **db_name** (*string*) -
-
-    The name of the database the snapshot belongs to.
-
-- **collection_name** (*string*) -
-
-    The name of the collection being restored.
-
-- **state** (*RestoreSnapshotState | keyof typeof RestoreSnapshotState*) -
-
-    The restore job state.
-
-- **progress** (*number*) -
-
-    The restore progress percentage.
-
-- **reason** (*string*) -
-
-    The failure reason when the restore failed.
-
-- **start_time** (*string*) -
-
-    The start time of the restore job.
-
-- **time_cost** (*string*) -
-
-    The elapsed time of the restore job.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **job_id** (*string*)
 
     The restore job identifier.
@@ -120,8 +78,6 @@ export interface RestoreSnapshotJobInfo {
 
     The elapsed time of the restore job.
 
-</NextChannel>
-
 ## Example\{#example}
 
 ```javascript
@@ -138,3 +94,4 @@ const res = await milvusClient.listRestoreSnapshotJobs({
 
 console.log(res.jobs); // RestoreSnapshotJobInfo[]
 ```
+

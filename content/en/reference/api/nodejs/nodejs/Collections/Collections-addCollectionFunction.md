@@ -56,32 +56,6 @@ await milvusClient.addCollectionFunction({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the collection to add the function to.
-
-- **function** (*[FunctionObject](./Collections-FunctionObject)*) -
-
-    **[REQUIRED]**
-
-    The function to add to the collection. See [FunctionObject](./Collections-FunctionObject).
-
-- **db_name** (*string*) -
-
-    The name of the database where the collection resides.
-
-- **timeout** (*number*) -
-
-    The timeout duration in milliseconds for this operation.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[REQUIRED]**
@@ -101,8 +75,6 @@ await milvusClient.addCollectionFunction({
 - **timeout** (*number*)
 
     The timeout duration in milliseconds for this operation.
-
-</NextChannel>
 
 **RETURNS:**
 
@@ -138,3 +110,4 @@ const resStatus = await milvusClient.addCollectionFunction({
     },
 });
 ```
+

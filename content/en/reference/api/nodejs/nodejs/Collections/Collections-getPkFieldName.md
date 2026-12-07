@@ -46,30 +46,6 @@ getPkFieldName({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the collection.
-
-- **db_name** (*string*) -
-
-    The name of the database that holds the target collection.
-
-- **cache** (*boolean*) -
-
-    Whether to use the cached description of the collection. Optional.
-
-- **timeout** (*number*) -
-
-    RPC timeout in milliseconds. Optional.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[REQUIRED]**
@@ -88,13 +64,12 @@ getPkFieldName({
 
     RPC timeout in milliseconds. Optional.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise&lt;string&gt;*
 
 The name of the primary key field.
+
 
 **EXCEPTIONS:**
 

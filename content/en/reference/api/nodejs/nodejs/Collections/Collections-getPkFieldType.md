@@ -46,30 +46,6 @@ getPkFieldType({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the collection.
-
-- **db_name** (*string*) -
-
-    The name of the database that holds the target collection.
-
-- **cache** (*boolean*) -
-
-    Whether to use the cached description of the collection. Optional.
-
-- **timeout** (*number*) -
-
-    RPC timeout in milliseconds. Optional.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[REQUIRED]**
@@ -88,13 +64,12 @@ getPkFieldType({
 
     RPC timeout in milliseconds. Optional.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise\<keyof typeof DataType\\>*
 
 The data type of the primary key field (e.g., `"Int64"`, `"VarChar"`). See [DataType](./Collections-DataType).
+
 
 **EXCEPTIONS:**
 
@@ -116,3 +91,4 @@ const pkType = await client.getPkFieldType({
 });
 console.log(pkType); // e.g., "Int64"
 ```
+

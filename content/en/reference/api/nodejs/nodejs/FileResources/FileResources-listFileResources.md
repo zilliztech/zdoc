@@ -42,21 +42,9 @@ await milvusClient.listFileResources({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **timeout** (*number*) -
-
-    The timeout duration in milliseconds for this operation.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **timeout** (*number*)
 
     The timeout duration in milliseconds for this operation.
-
-</NextChannel>
 
 **RETURNS:**
 
@@ -72,44 +60,6 @@ This method returns a promise that resolves to a **ListFileResourcesResponse** o
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **resources** (*FileResourceInfo[]*) -
-
-    A list of file resources registered in Milvus metadata.
-
-    - **id** (*string*) -
-
-        The internal ID of the file resource.
-
-    - **name** (*string*) -
-
-        The name of the file resource.
-
-    - **path** (*string*) -
-
-        The path of the file resource.
-
-- **status** (*ResStatus*) -
-
-    A **ResStatus** object.
-
-    - **code** (*number*) -
-
-        A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-    - **error_code** (*string* | *number*) -
-
-        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
-
-    - **reason** (*string*) -
-
-        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **resources** (*FileResourceInfo[]*)
 
@@ -142,8 +92,6 @@ This method returns a promise that resolves to a **ListFileResourcesResponse** o
     - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
 
 **EXCEPTIONS:**
 

@@ -45,28 +45,6 @@ await milvusClient.describeUser({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **username** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the user to describe.
-
-- **includeRoleInfo** (*boolean*) -
-
-    A boolean value indicating whether to include role information.
-
-- **timeout** (*number*)  
-
-    The timeout duration for this operation. 
-
-    Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **username** (*string*)
 
     **[REQUIRED]**
@@ -83,8 +61,6 @@ await milvusClient.describeUser({
 
     Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise&lt;SelectUserResponse&gt;*
@@ -99,42 +75,6 @@ This method returns a promise that resolves to a **SelectUserResponse** object.
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **results** (*UserResult[]*) -
-A list of **UserResult** objects. For `describeUser()`, this list contains a single entry describing the requested user.
-
-    - **user** (*[User](./Authentication-User)*) -
-
-        A **[User](./Authentication-User)** object identifying the user.
-
-    - **roles** (*[RoleEntity](./Authentication-RoleEntity)[]*) -
-
-        A list of roles assigned to this user.
-
-    - **description** (*string*) -
-
-        The description of the user.
-
-- **ResStatus**
-A **ResStatus** object.
-
-    - **code** (*number*) -
-
-        A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-    - **error_code** (*string* | *number*) -
-
-        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
-
-    - **reason** (*string*) -
-
-        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **results** (*UserResult[]*)
 A list of **UserResult** objects. For `describeUser()`, this list contains a single entry describing the requested user.
@@ -166,7 +106,6 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 
@@ -179,3 +118,4 @@ A **ResStatus** object.
 ```javascript
 milvusClient.describeUser({username: 'name'})
 ```
+

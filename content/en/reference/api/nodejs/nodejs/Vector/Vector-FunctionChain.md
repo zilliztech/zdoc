@@ -23,9 +23,6 @@ keywords:
   - zilliz cloud
   - cloud
   - nodejs30
-channel: next
-sidebar_custom_props:
-  channel: next
 displayed_sidebar: nodeSidebar
 
 ---

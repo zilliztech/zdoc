@@ -45,52 +45,6 @@ await milvusClient.createDatabase({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the database to create.
-
-    There should be no database that has the specified name. Otherwise, exceptions will occur.
-
-- **properties** (*Object*) -
-
-    Properties to set along with database creation. Possible database properties are as follows:
-
-    - **database.replica.number** (*number*) -
-
-        Number of replicas for the database.
-
-    - **database.resource_groups** (*string[]*) -
-
-        Resource groups dedicated to the database.
-
-    - **database.diskQuota.mb** (*number*) -
-
-        Disk quota allocated to the database in megabytes (**MB**).
-
-    - **database.max.collections** (*number*) -
-
-        Maximum number of collections allowed in the database.
-
-    - **database.force.deny.writing** (*boolean*) -
-
-        Whether to deny all write operations in the database.
-
-    - **database.force.deny.reading** (*boolean*) -
-
-        Whether to deny all read operations in the database.
-
-- **timeout** (*number*) -
-
-    The timeout duration for this operation. 
-
-    Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the database to create.
@@ -131,8 +85,6 @@ await milvusClient.createDatabase({
 
     Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise\<ResStatus\>*
@@ -149,24 +101,6 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-- **error_code** (*string* | *number*) -
-
-    An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
-
-- **reason** (*string*) - 
-
-    The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
@@ -179,7 +113,6 @@ This method returns a promise that resolves to a **ResStatus** object.
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 

@@ -62,30 +62,6 @@ This method returns a promise that resolves to a **ListCredUsersResponse** objec
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **usernames** (*string[]*) -
-A list of usernames that exist in the current Milvus instance.
-
-- **ResStatus**
-A **ResStatus** object.
-
-    - **code** (*number*) -
-
-        A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-    - **error_code** (*string* | *number*) -
-
-        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
-
-    - **reason** (*string*) -
-
-        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **usernames** (*string[]*)
 A list of usernames that exist in the current Milvus instance.
 
@@ -104,7 +80,6 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 
@@ -117,3 +92,4 @@ A **ResStatus** object.
 ```javascript
 milvusClient.listUsers()
 ```
+

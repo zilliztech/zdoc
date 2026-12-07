@@ -42,22 +42,6 @@ await milvusClient.getMetric({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **request** (*object*) -
-
-    **[REQUIRED]**
-
-    An object containing `metric_type` which can be `"system_info"`, `"system_statistics"`, or `"system_log"`.
-
-- **timeout** (*number*) -
-
-    RPC timeout in milliseconds. Optional.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **request** (*object*)
 
     **[REQUIRED]**
@@ -67,8 +51,6 @@ await milvusClient.getMetric({
 - **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
-
-</NextChannel>
 
 **RETURNS:**
 
@@ -85,33 +67,6 @@ This method returns a promise that resolves to a **GetMetricsResponse** object.
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **response** (*any*) -
-The metrics payload returned by the targeted component. The shape depends on the requested **metric_type** (for example, **system_info**, **system_statistics**, **system_log**); parse this value as JSON.
-
-- **component_name** (*string*) -
-The component that produced the metrics (for example, **rootcoord**, **querynode**, **datanode**).
-
-- **ResStatus**
-A **ResStatus** object.
-
-    - **code** (*number*) -
-
-        A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-    - **error_code** (*string* | *number*) -
-
-        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
-
-    - **reason** (*string*) -
-
-        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **response** (*any*)
 The metrics payload returned by the targeted component. The shape depends on the requested **metric_type** (for example, **system_info**, **system_statistics**, **system_log**); parse this value as JSON.
@@ -134,7 +89,6 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 

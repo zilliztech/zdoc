@@ -46,30 +46,6 @@ getPkField({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the collection.
-
-- **db_name** (*string*) -
-
-    The name of the database that holds the target collection.
-
-- **cache** (*boolean*) -
-
-    Whether to use the cached description of the collection. Optional.
-
-- **timeout** (*number*) -
-
-    RPC timeout in milliseconds. Optional.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[REQUIRED]**
@@ -88,13 +64,12 @@ getPkField({
 
     RPC timeout in milliseconds. Optional.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise&lt;FieldSchema&gt;*
 
 The complete field schema object for the primary key, including name, data type, field ID, and other properties.
+
 
 **EXCEPTIONS:**
 

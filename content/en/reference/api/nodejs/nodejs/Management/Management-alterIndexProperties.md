@@ -47,42 +47,6 @@ await milvusClient.alterIndexProperties({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the database that holds the target collection.
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of an existing collection.
-
-- **index_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the target index.
-
-- **params** (*Record*\<*string*, *string* | *number* | *boolean*>) -
-
-    **[REQUIRED]**
-
-    The index properties to modify and their expected values. Possible properties are as follows:
-
-    - **mmap.enabled** (*boolean*) -
-
-        Whether to enable mmap for the specified index. Setting this to `True` offloads the specified index onto the disk. For details, refer to [Mmap-enabled Data Storage](https://milvus.io/docs/mmap.md)
-
-- **timeout** (number) -
-
-    The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the database that holds the target collection.
@@ -113,8 +77,6 @@ await milvusClient.alterIndexProperties({
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise\<ResStatus\>*
@@ -131,24 +93,6 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-- **error_code** (*string* | *number*) -
-
-    An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
-
-- **reason** (*string*) - 
-
-    The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
@@ -161,7 +105,6 @@ This method returns a promise that resolves to a **ResStatus** object.
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 
@@ -181,3 +124,4 @@ const alterIndexReq = {
 const res = await milvusClient.alterIndexProperties(alterIndexReq);
 console.log(res);
 ```
+

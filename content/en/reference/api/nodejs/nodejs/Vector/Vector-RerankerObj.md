@@ -36,20 +36,6 @@ export type RerankerObj = {
 
 **FIELDS:**
 
-<NextChannel action="exclude">
-
-- **strategy** (*RANKER_TYPE | string*) -
-
-    The rerank strategy.
-
-- **params** (*keyValueObj*) -
-
-    The rerank parameters.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **strategy** (*RANKER_TYPE | string*)
 
     The rerank strategy.
@@ -57,8 +43,6 @@ export type RerankerObj = {
 - **params** (*keyValueObj*)
 
     The rerank parameters.
-
-</NextChannel>
 
 ## Example\{#example}
 
@@ -83,3 +67,4 @@ const res = await milvusClient.hybridSearch({
     output_fields: ['id', 'text'],
 });
 ```
+

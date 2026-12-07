@@ -47,21 +47,10 @@ This method returns a promise that resolves to a **GetVersionResponse** object.
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **version** (*string*) -
-
-    The semantic version of the Milvus server (for example, **"v3.0.0"**).
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **version** (*string*)
 
     The semantic version of the Milvus server (for example, **"v3.0.0"**).
 
-</NextChannel>
 
 **EXCEPTIONS:**
 

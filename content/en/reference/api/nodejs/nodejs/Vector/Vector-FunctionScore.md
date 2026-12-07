@@ -36,20 +36,6 @@ export interface FunctionScore {
 
 **FIELDS:**
 
-<NextChannel action="exclude">
-
-- **functions** (*FunctionObject[]*) -
-
-    The functions applied to the search results. See [FunctionObject](./Collections-FunctionObject).
-
-- **params** (*keyValueObj*) -
-
-    Extra parameters for the function-score reranking.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **functions** (*FunctionObject[]*)
 
     The functions applied to the search results. See [FunctionObject](./Collections-FunctionObject).
@@ -57,8 +43,6 @@ export interface FunctionScore {
 - **params** (*keyValueObj*)
 
     Extra parameters for the function-score reranking.
-
-</NextChannel>
 
 ## Example\{#example}
 
@@ -88,3 +72,4 @@ const res = await milvusClient.search({
     },
 });
 ```
+

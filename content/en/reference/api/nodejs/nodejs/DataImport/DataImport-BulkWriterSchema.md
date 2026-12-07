@@ -35,22 +35,6 @@ interface BulkWriterSchema
 
 **FIELDS:**
 
-<NextChannel action="exclude">
-
-- **fields** (*FieldType[]*) -
-
-    **[REQUIRED]**
-
-    Specifies collection fields. Fields marked as `autoID` or `is_function_output` are excluded from generated import files.
-
-- **enable_dynamic_field** (*boolean*) -
-
-    Specifies whether dynamic fields are collected into the `$meta` column.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **fields** (*FieldType[]*)
 
     **[REQUIRED]**
@@ -60,8 +44,6 @@ interface BulkWriterSchema
 - **enable_dynamic_field** (*boolean*)
 
     Specifies whether dynamic fields are collected into the `$meta` column.
-
-</NextChannel>
 
 ## Example\{#example}
 

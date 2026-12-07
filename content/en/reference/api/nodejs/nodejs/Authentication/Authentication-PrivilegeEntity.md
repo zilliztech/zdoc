@@ -31,21 +31,9 @@ export type PrivilegeEntity = { name: PrivilegesTypes };
 
 **FIELDS:**
 
-<NextChannel action="exclude">
-
-- **name** (*string*) -
-
-    The privilege name (a `PrivilegesTypes` value, e.g. `Insert`, `Query`).
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **name** (*string*)
 
     The privilege name (a `PrivilegesTypes` value, e.g. `Insert`, `Query`).
-
-</NextChannel>
 
 ## Example\{#example}
 
@@ -61,3 +49,4 @@ const res = await milvusClient.listPrivilegeGroups();
 
 console.log(res.privilege_groups[0]?.privileges); // PrivilegeEntity[]
 ```
+

@@ -50,40 +50,6 @@ await milvusClient.createImportJobs({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **collectionName** (*string*) -
-
-    **[REQUIRED]**
-
-    Specifies the target collection name.
-
-- **files** (*string[][]*) -
-
-    **[REQUIRED]**
-
-    Specifies file groups to import. Each inner array represents files that belong to one import group.
-
-- **dbName** (*string*) -
-
-    Specifies the database name.
-
-- **projectId** (*string*) -
-
-    The ID of the Zilliz Cloud project. Optional.
-
-- **regionId** (*string*) -
-
-    The ID of the Zilliz Cloud region. Optional.
-
-- **options** (*object*) -
-
-    Specifies import options such as timeout.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collectionName** (*string*)
 
     **[REQUIRED]**
@@ -112,8 +78,6 @@ await milvusClient.createImportJobs({
 
     Specifies import options such as timeout.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise&lt;HttpImportCreateResponse&gt;*
@@ -121,24 +85,6 @@ await milvusClient.createImportJobs({
 This method returns a promise that resolves to a **HttpImportCreateResponse** object.
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    Specifies the HTTP API response code.
-
-- **data.jobId** (*string*) -
-
-    Specifies the created import job ID.
-
-- **message** (*string*) -
-
-    Specifies the response message.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **code** (*number*)
 
@@ -152,7 +98,6 @@ This method returns a promise that resolves to a **HttpImportCreateResponse** ob
 
     Specifies the response message.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 

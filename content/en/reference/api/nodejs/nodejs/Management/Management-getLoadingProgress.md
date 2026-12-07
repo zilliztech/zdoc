@@ -46,30 +46,6 @@ await milvusClient.getLoadingProgress({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the database that holds the target collection.
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the target collection.
-
-- **partition_names** (*string[]*) -
-
-    The name of the target partitions.
-
-- **timeout** (number) -
-
-    The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the database that holds the target collection.
@@ -88,8 +64,6 @@ await milvusClient.getLoadingProgress({
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise&lt;GetLoadingProgressResponse&gt;*
@@ -104,30 +78,6 @@ This method returns a promise that resolves to a **GetLoadingProgressResponse** 
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **progress** (*string*) -
-The completion percentage of the load operation as an integer between **"0"** and **"100"**. The collection is fully loaded once this value reaches **"100"**.
-
-- **ResStatus**
-A **ResStatus** object.
-
-    - **code** (*number*) -
-
-        A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-    - **error_code** (*string* | *number*) -
-
-        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
-
-    - **reason** (*string*) -
-
-        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **progress** (*string*)
 The completion percentage of the load operation as an integer between **"0"** and **"100"**. The collection is fully loaded once this value reaches **"100"**.
@@ -147,7 +97,6 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 
@@ -166,3 +115,4 @@ const resStatus = await milvusClient.getLoadingProgress({
     collection_name: 'my_collection',
 });
 ```
+

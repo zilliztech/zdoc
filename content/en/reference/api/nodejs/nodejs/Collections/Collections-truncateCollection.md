@@ -59,26 +59,6 @@ truncateCollection({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the database containing the collection.
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the target collection.
-
-- **timeout** (*number*) -
-
-    RPC timeout in milliseconds.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the database containing the collection.
@@ -93,8 +73,6 @@ truncateCollection({
 
     RPC timeout in milliseconds.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise&lt;\{ status: ResStatus }&gt;*
@@ -108,28 +86,6 @@ This method returns a promise that resolves to an object containing a **ResStatu
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **status** (*ResStatus*) -
-
-    A **ResStatus** object.
-
-    - **code** (*number*) -
-
-        A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-    - **error_code** (*string* | *number*) -
-
-        An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
-
-    - **reason** (*string*) - 
-
-        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **status** (*ResStatus*)
 
@@ -147,7 +103,6 @@ This method returns a promise that resolves to an object containing a **ResStatu
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 

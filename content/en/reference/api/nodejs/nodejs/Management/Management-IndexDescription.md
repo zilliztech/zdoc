@@ -41,48 +41,6 @@ export interface IndexDescription {
 
 **FIELDS:**
 
-<NextChannel action="exclude">
-
-- **index_name** (*string*) -
-
-    The index name.
-
-- **indexID** (*number*) -
-
-    The index ID.
-
-- **params** (*KeyValuePair[]*) -
-
-    The index parameters as key-value pairs.
-
-- **field_name** (*string*) -
-
-    The field the index is built on.
-
-- **indexed_rows** (*string*) -
-
-    The number of rows indexed so far.
-
-- **total_rows** (*string*) -
-
-    The total number of rows to index.
-
-- **state** (*string*) -
-
-    The index build state.
-
-- **index_state_fail_reason** (*string*) -
-
-    The failure reason when the index build failed.
-
-- **pending_index_rows** (*string*) -
-
-    The number of rows pending index build.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **index_name** (*string*)
 
     The index name.
@@ -119,8 +77,6 @@ export interface IndexDescription {
 
     The number of rows pending index build.
 
-</NextChannel>
-
 ## Example\{#example}
 
 ```javascript
@@ -137,3 +93,4 @@ const res = await milvusClient.describeIndex({
 
 console.log(res.index_descriptions); // IndexDescription[]
 ```
+

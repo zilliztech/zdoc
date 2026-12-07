@@ -38,44 +38,6 @@ export type GrantEntity = {
 
 **FIELDS:**
 
-<NextChannel action="exclude">
-
-- **role** (**[RoleEntity](./Authentication-RoleEntity)**) -
-
-    The role the privilege is granted to. See [RoleEntity](./Authentication-RoleEntity).
-
-- **object** (*ObjectEntity*) -
-
-    The protected object type.
-
-    - **name** (*RbacObjects*) -
-
-        The object type (an `RbacObjects` value, e.g. `Collection`, `Global`, `User`).
-
-- **object_name** (*string*) -
-
-    The name of the object the privilege applies to.
-
-- **grantor** (*Grantor*) -
-
-    Who granted the privilege.
-
-    - **user** (**[User](./Authentication-User)**) -
-
-        The grantor. See [User](./Authentication-User).
-
-    - **privilege** (**[PrivilegeEntity](./Authentication-PrivilegeEntity)**) -
-
-        The granted privilege. See [PrivilegeEntity](./Authentication-PrivilegeEntity).
-
-- **db_name** (*string*) -
-
-    The database the object belongs to.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **role** (**[RoleEntity](./Authentication-RoleEntity)**)
 
     The role the privilege is granted to. See [RoleEntity](./Authentication-RoleEntity).
@@ -107,8 +69,6 @@ export type GrantEntity = {
 - **db_name** (*string*)
 
     The database the object belongs to.
-
-</NextChannel>
 
 ## Example\{#example}
 

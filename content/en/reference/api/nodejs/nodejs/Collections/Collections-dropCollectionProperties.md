@@ -46,42 +46,6 @@ await milvusClient.dropCollectionProperties({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the database that holds the target collection.
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the target collection.
-
-- **properties** (*string[]*) -
-
-    **[REQUIRED]**
-
-    The properties to change and their expected values in a TypeScript **Record**. Possible values are as follows:
-
-    - **collection.ttl.seconds** -
-
-        The time-to-live (TTL) of a collection in seconds.
-
-    - **mmap.enabled** -
-
-        Whether to enable mmap for the raw data and indexes of all fields in the collection.
-
-- **timeout** (*number*)  
-
-    The timeout duration for this operation. 
-
-    Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the database that holds the target collection.
@@ -112,8 +76,6 @@ await milvusClient.dropCollectionProperties({
 
     Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-</NextChannel>
-
 **RETURNS:**
 
 *Promise\<ResStatus\>*
@@ -130,24 +92,6 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-- **error_code** (*string* | *number*) -
-
-    An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
-
-- **reason** (*string*) - 
-
-    The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
@@ -160,7 +104,6 @@ This method returns a promise that resolves to a **ResStatus** object.
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 
@@ -180,3 +123,4 @@ const resStatus = await milvusClient.dropCollectionProperties({
     properties: ["collection.ttl.seconds"]
 });
 ```
+

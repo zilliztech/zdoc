@@ -43,25 +43,11 @@ await milvusClient.useDatabase({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    The name of the database to use.
-
-    There should be a database with the specified name. Otherwise, exceptions will occur.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     The name of the database to use.
 
     There should be a database with the specified name. Otherwise, exceptions will occur.
-
-</NextChannel>
 
 **RETURNS:**
 
@@ -78,20 +64,6 @@ This method returns a promise that resolves to an object carrying the result sta
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **error_code** (*string* | *number*) -
-
-    An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
-
-- **reason** (*string*) - 
-
-    The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
@@ -100,7 +72,6 @@ This method returns a promise that resolves to an object carrying the result sta
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 

@@ -44,22 +44,6 @@ await milvusClient.listRoles(
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **includeUserInfo** (*boolean*) -
-
-    A boolean value indicating whether to include user information.
-
-- **timeout** (*number*)  
-
-    The timeout duration for this operation. 
-
-    Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **includeUserInfo** (*boolean*)
 
     A boolean value indicating whether to include user information.
@@ -69,8 +53,6 @@ await milvusClient.listRoles(
     The timeout duration for this operation. 
 
     Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
-
-</NextChannel>
 
 **RETURNS:**
 
@@ -86,30 +68,6 @@ This method returns a promise that resolves to a **SelectRoleResponse** object.
 ```
 
 **PARAMETERS:**
-
-<NextChannel action="exclude">
-
-- **results** (*RoleResult[]*) -
-A list of **RoleResult** objects, one per role defined in the current Milvus instance. For the full **RoleResult** field reference, refer to the `describeRole()` doc.
-
-- **ResStatus**
-A **ResStatus** object.
-
-    - **code** (*number*) -
-
-        A code that indicates the operation result. It remains **0** if this operation succeeds.
-
-    - **error_code** (*string* | *number*) -
-
-        An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
-
-    - **reason** (*string*) -
-
-        The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **results** (*RoleResult[]*)
 A list of **RoleResult** objects, one per role defined in the current Milvus instance. For the full **RoleResult** field reference, refer to the `describeRole()` doc.
@@ -129,7 +87,6 @@ A **ResStatus** object.
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-</NextChannel>
 
 **EXCEPTIONS:**
 
@@ -149,3 +106,4 @@ const milvusClient = new MilvusClient({
 
 const res = await milvusClient.listRoles({ includeUserInfo: true });
 ```
+

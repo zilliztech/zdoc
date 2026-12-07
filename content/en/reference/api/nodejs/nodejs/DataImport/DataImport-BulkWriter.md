@@ -45,56 +45,6 @@ Constructs a **BulkWriter** instance from a **BulkWriterOptions** object that co
 
 **METHODS:**
 
-<NextChannel action="exclude">
-
-- `get totalRowCount(): number`
-
-    The total number of rows appended to this writer.
-
-- `get bufferRowCount(): number`
-
-    The number of rows currently buffered and not yet flushed.
-
-- `get batchFiles(): string[][]`
-
-    The file paths of all chunks generated so far, grouped by chunk.
-
-- `append(row: Record<string, any>): Promise<void>`
-
-    Appends one row and automatically commits when the buffered data reaches `chunkSize`.
-
-- `commit(): Promise<void>`
-
-    Flushes the current buffer to files and stores them through the configured storage adapter.
-
-- `close(): Promise<string[][]>`
-
-    Flushes remaining rows and returns the generated file paths grouped by chunk.
-
-- `writeFrom(source: AsyncIterable<Record<string, any>>): Promise<string[][]>`
-
-    Consumes an async iterable, appends each row, closes the writer, and returns generated file paths.
-
-- `flush` event (*FlushEvent*)
-
-    Emitted each time a chunk is written and stored. The event carries the files generated for the chunk, the row count in that chunk, and the chunk index.
-
-    - **files** (*string[]*) -
-
-        The files generated for the flushed chunk.
-
-    - **rowCount** (*number*) -
-
-        The number of rows flushed.
-
-    - **chunkIndex** (*number*) -
-
-        The zero-based index of the flushed chunk.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `get totalRowCount(): number`
 
     The total number of rows appended to this writer.
@@ -139,8 +89,6 @@ Constructs a **BulkWriter** instance from a **BulkWriterOptions** object that co
 
         The zero-based index of the flushed chunk.
 
-</NextChannel>
-
 **RETURNS:**
 
 *BulkWriter*
@@ -160,34 +108,6 @@ interface BulkWriterOptions {
 ```
 
 **FIELDS:**
-
-<NextChannel action="exclude">
-
-- **schema** (*[BulkWriterSchema](./DataImport-BulkWriterSchema)*) -
-
-    **[REQUIRED]**
-
-    Defines the collection fields and dynamic field setting used to validate rows and serialize files.
-
-- **[storage](./DataImport-Storage)** (*[Storage](./DataImport-Storage)*) -
-
-    Specifies a custom storage adapter. If omitted, `LocalStorage` keeps the generated files on disk.
-
-- **format** (*'json' | 'parquet'*) -
-
-    Specifies the output file format. Defaults to `json`. Parquet output uses `@shanghaikid/parquetjs` in v3.0.3 and later.
-
-- **chunkSize** (*number*) -
-
-    Specifies the approximate buffered byte size that triggers an automatic flush. Defaults to 128 MB.
-
-- **localPath** (*string*) -
-
-    Specifies the base local directory for generated chunks. Defaults to the current working directory.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **schema** (*[BulkWriterSchema](./DataImport-BulkWriterSchema)*)
 
@@ -211,8 +131,6 @@ interface BulkWriterOptions {
 
     Specifies the base local directory for generated chunks. Defaults to the current working directory.
 
-</NextChannel>
-
 ## Formatter\{#formatter}
 
 The interface that serializes a buffered column set into one or more import files. `BulkWriter` selects `JsonFormatter` when `format` is `json` and `ParquetFormatter` when `format` is `parquet`.
@@ -226,53 +144,11 @@ interface Formatter {
 
 **FIELDS:**
 
-<NextChannel action="exclude">
-
-- **extension** (*string*) -
-
-    The file extension of the generated files (for example, `.json` or `.parquet`).
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **extension** (*string*)
 
     The file extension of the generated files (for example, `.json` or `.parquet`).
 
-</NextChannel>
-
 **METHODS:**
-
-<NextChannel action="exclude">
-
-- `persist(columns: Map<string, any[]>, dynamicCol: Record<string, any>[], rowCount: number, dir: string, schema: BulkWriterSchema): Promise<string[]>`
-
-    Serializes the buffered columns and returns the generated local file paths.
-
-    - **columns** (*Map&lt;string, any[]&gt;*) -
-
-        The buffered column data.
-
-    - **dynamicCol** (*Record&lt;string, any&gt;[]*) -
-
-        The dynamic-field rows.
-
-    - **rowCount** (*number*) -
-
-        The number of rows being serialized.
-
-    - **dir** (*string*) -
-
-        The output directory.
-
-    - **schema** (*[BulkWriterSchema](./DataImport-BulkWriterSchema)*) -
-
-        The schema used to interpret the columns.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - `persist(columns: Map<string, any[]>, dynamicCol: Record<string, any>[], rowCount: number, dir: string, schema: BulkWriterSchema): Promise<string[]>`
 
@@ -297,8 +173,6 @@ interface Formatter {
     - **schema** (*[BulkWriterSchema](./DataImport-BulkWriterSchema)*)
 
         The schema used to interpret the columns.
-
-</NextChannel>
 
 **IMPLEMENTATIONS:**
 

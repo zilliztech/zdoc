@@ -47,38 +47,6 @@ await milvusClient.alterCollectionFunction({
 
 **PARAMETERS:**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the collection containing the function to modify.
-
-- **function_name** (*string*) -
-
-    **[REQUIRED]**
-
-    The name of the function to alter.
-
-- **function** (*[FunctionObject](./Collections-FunctionObject)*) -
-
-    **[REQUIRED]**
-
-    The updated function schema. See [FunctionObject](./Collections-FunctionObject).
-
-- **db_name** (*string*) -
-
-    The name of the database where the collection resides.
-
-- **timeout** (*number*) -
-
-    The timeout duration in milliseconds for this operation.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[REQUIRED]**
@@ -104,8 +72,6 @@ await milvusClient.alterCollectionFunction({
 - **timeout** (*number*)
 
     The timeout duration in milliseconds for this operation.
-
-</NextChannel>
 
 **RETURNS:**
 
