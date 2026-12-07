@@ -169,6 +169,12 @@ module.exports = [
           },
           {
             "type": "doc",
+            "id": "tutorials/get-started/release-notes/release-notes-2612",
+            "label": "Dec, 2026",
+            "key": "doc:tutorials/get-started/release-notes/release-notes-2612"
+          },
+          {
+            "type": "doc",
             "id": "tutorials/get-started/release-notes/release-notes-2611",
             "label": "Nov, 2026",
             "key": "doc:tutorials/get-started/release-notes/release-notes-2611"

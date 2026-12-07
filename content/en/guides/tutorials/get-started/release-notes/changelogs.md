@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Last updated Nov 30, 2026 | Cloud"
+description: "Last updated Dec 7, 2026 | Cloud"
 type: origin
 token: MUL3wkn7Yi3YoFkYk59csf8bnNc
 sidebar_position: 1
@@ -22,7 +22,7 @@ import Grid from '@site/src/components/Grid';
 
 # Changelogs
 
-Last updated: Nov 30, 2026
+Last updated: Dec 7, 2026
 
 <Grid columnSize="2" widthRatios="25,74">
 
@@ -46,21 +46,65 @@ Last updated: Nov 30, 2026
 
     <div>
 
+        **[Dec 7, 2026](./release-notes-2612#manage-application-identities-and-api-keys-with-service-accounts)**
+
+    </div>
+
+    <div>
+
+        - 🔑 **[Manage application identities and API keys with Service Accounts](./release-notes-2612#manage-application-identities-and-api-keys-with-service-accounts)**: Give applications and automation their own identities, assign roles to each Service Account, and manage its API keys independently of individual users. Existing customized API keys are linked to a Service Account with their value, expiration date, and access preserved.
+
+        - 🚀 **[Choose the Milvus version when creating a Dedicated cluster](./release-notes-2612#choose-the-milvus-version-when-creating-a-dedicated-cluster)**: Pick Milvus 2.6 (GA) or, where available, Milvus 3.0 (Public Preview) when you create a Dedicated cluster. The GA version is selected by default.
+
+        - 📤 **[Download and forward platform audit logs](./release-notes-2612#download-and-forward-platform-audit-logs)**: Download up to 100,000 matching organization audit records per export (up to 90 days per query), or forward organization-wide events continuously to an Amazon S3, Google Cloud Storage, Azure Blob Storage, or HTTPS Endpoint destination.
+
+        - 📊 **[Monitor Lake-Search activity and usage](./release-notes-2612#monitor-lake-search-activity-and-usage)**: Review cluster activity and request phases, see which requests each compute activation served, and export Query CU or Indexing CU usage for an invoice.
+
+        - 🪆 **[Nested arrays and schema changes for StructArray subfields (Public Preview)](./release-notes-2612#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview)**: Define scalar array subfields, allow null values at the element level, and add or drop nullable subfields on existing StructArray fields in Milvus v3.0.x Dedicated clusters.
+
+        - 🗄️ **[Use a Dedicated collection as an External Collection source (Public Preview)](./release-notes-2612#use-a-dedicated-collection-as-an-external-collection-source-public-preview)**: Query a regular collection in a Dedicated cluster without exporting to object storage. The source cluster and the target Lake-Search database must be in the same project and region.
+
+        - 🔐 **[BYOC encryption, storage, and migration](./release-notes-2612#byoc-encryption-storage-and-migration)**: Assign an existing Azure Blob Storage container per Dedicated BYOC cluster with the Terraform `bucket_info` setting, migrate vector data with Vector Transport Service, and import data from an External Volume.
+
+        - 🛠️ **[Enhancements](./release-notes-2612#enhancements)**:
+
+            - 🌐 Import data into a Global Cluster from the primary cluster.
+
+            - 📂 Upload files to a Managed Volume from the console.
+
+            - ⚙️ Choose Capacity-first, Balanced, or Precision-first index build levels during offline migration.
+
+            - 📈 Compare cluster load and status from the cluster list.
+
+            - ☁️ Request object-storage External Collections on Microsoft Azure.
+
+            - 💰 Lake-Search meters storage and storage requests on Google Cloud and Microsoft Azure.
+
+            - 🕐 Schedule collection snapshots on eligible Dedicated clusters (On Request), with retention up to 30 days.
+
+            - 🔍 Filter by vector availability with `IS NULL` and `IS NOT NULL`.
+
+            - 🧩 Combine vector similarity with signals such as popularity and freshness using Function Chain (Public Preview).
+
+    </div>
+
+</Grid>
+
+<Grid columnSize="2" widthRatios="25,74">
+
+    <div>
+
         **[Nov 30, 2026](./release-notes-2611#lake-search-ga)**
 
     </div>
 
     <div>
 
-        - Lake-search becomes generally available (GA).
+        - 🚀 Lake-search becomes generally available (GA).
 
-            - **External collections.** Build indexes and search Parquet, Lance, and Iceberg datasets in place. Refresh an external collection to reflect changes in the source data. 
+            - 🗄️ **External collections.** Build indexes and search Parquet, Lance, and Iceberg datasets in place. Refresh an external collection to reflect changes in the source data. For details, refer to [Create an External Collection](/docs/create-external-collection).
 
-                For details, refer to [Create an External Collection](/docs/create-external-collection).
-
-            - **Lake-search clusters.** Explore datasets with vector searches and queries. Clusters start automatically when requests arrive and scale to zero after a configurable idle period. 
-
-                For details, refer to the [Lake-search cluster guide](/docs/on-demand-cluster).
+            - 🌊 **Lake-search clusters.** Explore datasets with vector searches and queries. Clusters start automatically when requests arrive and scale to zero after a configurable idle period. For details, refer to the [Lake-search cluster guide](/docs/on-demand-cluster).
 
             For supported regions, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions).
 

@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-07T11:16:16.179Z",
+  "generated_at": "2026-12-07T14:57:45.469Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
   "summary": {
-    "canonical_records": 421,
-    "scanned_sources": 335,
+    "canonical_records": 422,
+    "scanned_sources": 336,
     "skipped_noncanonical_sources": 90,
-    "internal_references": 1929,
-    "valid_references": 1897,
+    "internal_references": 1949,
+    "valid_references": 1917,
     "broken_references": 32
   },
   "files": [
@@ -232,7 +232,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "62132b5092be6ee0ab5d2eca7bed72ad84d12f532038fcba36bb9ef456ef6005",
+                "inputs_sha256": "2bff31ff495ca86830c5b33d4dcc765bf261f34871a3dcff8ca39b270a3b4ede",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -337,7 +337,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "62132b5092be6ee0ab5d2eca7bed72ad84d12f532038fcba36bb9ef456ef6005",
+                "inputs_sha256": "2bff31ff495ca86830c5b33d4dcc765bf261f34871a3dcff8ca39b270a3b4ede",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -505,7 +505,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "a74e311de1a34d2b31916b894bf1d1ab517f780b47e04fdfa159daf6392c23f1",
+                "inputs_sha256": "3e4a86ae0cab7d1c6f6687ddfcc8e5ad6e008a7db887bf107b6616d2cf86dc54",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -528,7 +528,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-filtering-operators",
-                "inputs_sha256": "3073e2d2e93a0f26818a8a8d2f15641ff9ea450ae7dfa000e8baa3c0a0f1e4f7",
+                "inputs_sha256": "bfd2cec878b07a38cd3c3f4512040f9f4a151417aed715d251f4fc4e428ef52b",
                 "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
               },
               "score": 86,
@@ -598,7 +598,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "62132b5092be6ee0ab5d2eca7bed72ad84d12f532038fcba36bb9ef456ef6005",
+                "inputs_sha256": "2bff31ff495ca86830c5b33d4dcc765bf261f34871a3dcff8ca39b270a3b4ede",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -845,7 +845,7 @@
           "source_title": "Changelogs",
           "source_slug": "changelogs",
           "block_id": "B4ThdUQPyofIItxevAbcYTaRn9e",
-          "json_path": "$.blocks.items[59].text.elements[0].text_run.text_element_style.link",
+          "json_path": "$.blocks.items[78].text.elements[0].text_run.text_element_style.link",
           "link_text": "Sept 3",
           "raw_url": "https://zilliverse.feishu.cn/wiki/RiylwqPvoi1mrNk79qOc7M2cnph",
           "url": "https://zilliverse.feishu.cn/wiki/RiylwqPvoi1mrNk79qOc7M2cnph",
@@ -863,7 +863,7 @@
           "source_title": "Changelogs",
           "source_slug": "changelogs",
           "block_id": "B4ThdUQPyofIItxevAbcYTaRn9e",
-          "json_path": "$.blocks.items[59].text.elements[1].text_run.text_element_style.link",
+          "json_path": "$.blocks.items[78].text.elements[1].text_run.text_element_style.link",
           "link_text": ", 2026",
           "raw_url": "https://zilliverse.feishu.cn/wiki/RiylwqPvoi1mrNk79qOc7M2cnph",
           "url": "https://zilliverse.feishu.cn/wiki/RiylwqPvoi1mrNk79qOc7M2cnph",
@@ -899,6 +899,22 @@
               "release_channel": "current",
               "doc_token": "N2XtwwchPi79M7kW1UjcnjC4nzc",
               "doc_link": "https://zilliverse.feishu.cn/wiki/N2XtwwchPi79M7kW1UjcnjC4nzc",
+              "score": 86,
+              "priority": 29,
+              "reason": "substring title",
+              "query": ", 2026",
+              "confidence": "strong"
+            },
+            {
+              "record_id": "reczz28ifmD5o5D0",
+              "table_id": "tbl9BeCMjBmalJVb",
+              "table_name": "Get Started",
+              "title": "December 2026 Release Notes",
+              "labels": "Dec, 2026",
+              "slug": "release-notes-2612",
+              "release_channel": "current",
+              "doc_token": "Z4Oqw0A5sixJf9k8T0zc4B8vnfc",
+              "doc_link": "https://zilliverse.feishu.cn/wiki/Z4Oqw0A5sixJf9k8T0zc4B8vnfc",
               "score": 86,
               "priority": 29,
               "reason": "substring title",
@@ -984,22 +1000,6 @@
               "reason": "substring title",
               "query": ", 2026",
               "confidence": "strong"
-            },
-            {
-              "record_id": "reczz28PFYEuhTjg",
-              "table_id": "tbl9BeCMjBmalJVb",
-              "table_name": "Get Started",
-              "title": "October 2026 Release Notes",
-              "labels": "Oct, 2026",
-              "slug": "release-notes-2610",
-              "release_channel": "current",
-              "doc_token": "A4jhweVMMigHOpkwDlLcKo0SnFe",
-              "doc_link": "https://zilliverse.feishu.cn/wiki/A4jhweVMMigHOpkwDlLcKo0SnFe",
-              "score": 86,
-              "priority": 29,
-              "reason": "substring title",
-              "query": ", 2026",
-              "confidence": "strong"
             }
           ],
           "recommended_action": "Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/KtAgwMSa6iEoFkkEqzAcEJgRnjc."
@@ -1010,7 +1010,7 @@
           "source_title": "Changelogs",
           "source_slug": "changelogs",
           "block_id": "L9i7db9lGoHVuJxx9yqcHIuanVg",
-          "json_path": "$.blocks.items[380].bullet.elements[0].text_run.text_element_style.link",
+          "json_path": "$.blocks.items[399].bullet.elements[0].text_run.text_element_style.link",
           "link_text": "🔐  API keys",
           "raw_url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
           "url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
@@ -1053,7 +1053,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "62132b5092be6ee0ab5d2eca7bed72ad84d12f532038fcba36bb9ef456ef6005",
+                "inputs_sha256": "2bff31ff495ca86830c5b33d4dcc765bf261f34871a3dcff8ca39b270a3b4ede",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1071,7 +1071,7 @@
           "source_title": "Changelogs",
           "source_slug": "changelogs",
           "block_id": "WuxtdPBrko1lT4xF4EecyFwRn07",
-          "json_path": "$.blocks.items[403].bullet.elements[0].text_run.text_element_style.link",
+          "json_path": "$.blocks.items[422].bullet.elements[0].text_run.text_element_style.link",
           "link_text": "Access control",
           "raw_url": "https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV",
           "url": "https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV",
@@ -1122,7 +1122,7 @@
           "source_title": "Changelogs",
           "source_slug": "changelogs",
           "block_id": "IUejdTuhXoTztlx2agCcMzt3nZb",
-          "json_path": "$.blocks.items[438].bullet.elements[1].text_run.text_element_style.link",
+          "json_path": "$.blocks.items[457].bullet.elements[1].text_run.text_element_style.link",
           "link_text": "access control",
           "raw_url": "https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV",
           "url": "https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV",
@@ -1225,7 +1225,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "62132b5092be6ee0ab5d2eca7bed72ad84d12f532038fcba36bb9ef456ef6005",
+                "inputs_sha256": "2bff31ff495ca86830c5b33d4dcc765bf261f34871a3dcff8ca39b270a3b4ede",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1276,7 +1276,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "trie-index-type",
-                "inputs_sha256": "5edd4f1a1052d852c0bc95f43ba4acee70f6073adba61fcf0d4713c35f96a793",
+                "inputs_sha256": "87d9669acb5f6f6672dec120054fb3e103de646c79b4a6c26feb18b38ae31d25",
                 "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
               },
               "score": 86,
@@ -1346,7 +1346,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "62132b5092be6ee0ab5d2eca7bed72ad84d12f532038fcba36bb9ef456ef6005",
+                "inputs_sha256": "2bff31ff495ca86830c5b33d4dcc765bf261f34871a3dcff8ca39b270a3b4ede",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1476,7 +1476,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "62132b5092be6ee0ab5d2eca7bed72ad84d12f532038fcba36bb9ef456ef6005",
+                "inputs_sha256": "2bff31ff495ca86830c5b33d4dcc765bf261f34871a3dcff8ca39b270a3b4ede",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1700,7 +1700,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "62132b5092be6ee0ab5d2eca7bed72ad84d12f532038fcba36bb9ef456ef6005",
+                "inputs_sha256": "2bff31ff495ca86830c5b33d4dcc765bf261f34871a3dcff8ca39b270a3b4ede",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,

@@ -1,17 +1,18 @@
 ---
-title: "Cluster Resource Privileges & Privilege Groups | BYOC"
+title: "Create Privilege Group | BYOC"
 slug: /cluster-privileges
-sidebar_label: "Cluster Privileges & Privilege Groups"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "A privilege refers to the permission of specific operations on certain Zilliz Cloud resources such as clusters, databases, and collections. Privileges are assigned to roles, which are then granted to users, defining the operations users can perform on the resources. An example of a privilege could be the permission to insert data into a collection named `collection01`. | BYOC"
+description: "To streamline the process of granting privileges, it is recommended that you combine multiple privileges into a privilege group. | BYOC"
 type: origin
-token: NitBwKVzzi0hXBkjdDFcfwRsngb
-sidebar_position: 2
 displayed_sidebar: default
+token: shared-cluster-privileges
+sidebar_label: "Cluster Privileges & Privilege Groups"
+sidebar_position: 2
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/adminGuide/privilege_group.md"
 
 ---
 
@@ -19,31 +20,35 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Cluster Resource Privileges & Privilege Groups
+# Create Privilege Group
 
-A **privilege** refers to the permission of specific operations on certain Zilliz Cloud resources such as clusters, databases, and collections. Privileges are assigned to roles, which are then granted to users, defining the operations users can perform on the resources. An example of a privilege could be the permission to insert data into a collection named `collection_01`. 
+To streamline the process of granting privileges, it is recommended that you combine multiple privileges into a privilege group.
 
-A **privilege group** is a combination of individual privileges. You can create a privilege group of commonly used privileges to simplify the role granting process. For ease-of-use, Zilliz Cloud provides a total of 9 built-in privilege groups on the collection, database, and cluster level.
+## Privilege group vs. privileges\{#privilege-group-vs-privileges}
 
-The following figure illustrates the different granting process of privileges and a privilege group.
+A privilege group consists of multiple privileges.
 
-![SsW6w8kaNhz4iQbEMYmcbUzsnOc](https://zdoc-images.s3.us-west-2.amazonaws.com/SsW6w8kaNhz4iQbEMYmcbUzsnOc.png)
+![Privilege Group Illustrated](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/8a0f65a1c0acce5084a60dfa766f91c39380db928e94a29055430aa1e543592b.png)
 
-This topic details the built-in privilege groups and privileges that are available in Zilliz Cloud. 
+As shown in the figure above, suppose you need to grant three different privileges to a role.
 
-## Privilege group\{#privilege-group}
+- If you do not use a privilege group, you need to grant the privileges three times.
 
-### Built-in privilege groups\{#built-in-privilege-groups}
+- If you use a privilege group, you only need to create a privilege group and add the three privileges to this privilege group and grant the privilege group to Role A.
 
-Zilliz Cloud offers a total of 9 built-in privilege groups on the collection, database, and cluster level that you can directly grant when [creating roles](./cluster-roles). 
+By using a privilege group, you can grant multiple privileges in bulk to a role.
 
-<Admonition type="info" title="Notes">
+## Built-in privilege groups\{#built-in-privilege-groups}
+
+Zilliz Cloud offers a total of 9 built-in privilege groups on the collection, database, and cluster level that you can directly grant when [creating roles](./cluster-roles).
+
+<Admonition type="info" icon="📘" title="Notes">
 
 The three levels of built-in privilege groups do not have a cascading relationship. Setting a privilege group at the cluster level does not automatically set permissions for all databases and collections under that instance. Privileges at the database and collection levels need to be set manually.
 
 </Admonition>
 
-#### Collection level privilege groups\{#collection-level-privilege-groups}
+## Collection level privilege groups\{#collection-level-privilege-groups}
 
 - **CollectionReadOnly (COLL_RO)**: includes privileges to read collection data
 
@@ -84,7 +89,7 @@ The table below lists the specific privileges included in the three built-in pri
 | DropAlias | ❌ | ✔️ | ✔️ |
 | AddCollectionField | ❌ | ✔️ | ✔️ |
 
-#### Database level privilege groups\{#database-level-privilege-groups}
+## Database level privilege groups\{#database-level-privilege-groups}
 
 - **DatabaseReadOnly (DB_RO)**: includes privileges to read database data
 
@@ -102,7 +107,7 @@ The table below lists the specific privileges included in the three built-in pri
 | DropCollection | ❌ | ✔️ | ✔️ |
 | AlterDatabase | ❌ | ❌ | ❌ |
 
-#### Cluster level privilege groups\{#cluster-level-privilege-groups}
+## Cluster level privilege groups\{#cluster-level-privilege-groups}
 
 - **ClusterReadOnly (Cluster_RO)**: includes privileges to read instance data
 
@@ -139,17 +144,17 @@ The table below lists the specific privileges included in the three built-in pri
 | ListPrivilegeGroups | ✔️ | ✔️ | ✔️ |
 | OperatePrivilegeGroup | ❌ | ❌ | ❌ |
 
-### Custom privilege groups | PRIVATE\{#custom-privilege-groups}
+## Custom privilege groups | PRIVATE\{#custom-privilege-groups}
 
-If the built-in privileges do not meet your needs, you can create custom privilege groups and add specified privileges to the privilege groups using the SDKs. 
-
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 This is a feature in **Private Preview**. To request this feature, [create a support ticket](http://support.zilliz.com) so we can enable it for you.
 
 </Admonition>
 
-#### Create a custom privilege group\{#create-a-custom-privilege-group}
+You can create a privilege group and then add privileges to the privilege group.
+
+### Create a privilege group\{#create-a-privilege-group}
 
 The following example demonstrates how to create a privilege group named `privilege_group_1`.
 
@@ -253,7 +258,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include "milvus/MilvusClientV2.h"
 
@@ -327,13 +332,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-Once a custom privilege group is created, you can add privileges to the privilege group.
+### Add privileges to a privilege group\{#add-privileges-to-a-privilege-group}
 
-#### Add privileges to a custom privilege group\{#add-privileges-to-a-custom-privilege-group}
-
-The following example demonstrates how to add privileges `PrivilegeBackupRBAC` and `PrivilegeRestoreRBAC` to the privilege group `privilege_group_1` that is just created. For details about all the privileges available in Zilliz Cloud, refer to [All privileges](./cluster-privileges#all-privileges).
+The following example demonstrates how to add privileges `Query` and `Search` to the privilege group `privilege_group_1` that is just created.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -385,7 +389,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto status = client->AddPrivilegesToGroup(milvus::AddPrivilegesToGroupRequest()
                                               .WithGroupName("privilege_group_1")
                                               .WithPrivileges({"Query", "Search"}));
@@ -436,13 +440,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-Once the privileges are added to a privilege group, you can grant the privilege group to a role. For details, refer to [Manage Cluster Roles (SDK)](./cluster-roles-sdk#grant-a-privilege-group-to-a-role).
+### Remove privileges from a privilege group\{#remove-privileges-from-a-privilege-group}
 
-#### Remove privileges from a custom privilege group\{#remove-privileges-from-a-custom-privilege-group}
-
-The following example demonstrates how to remove the privilege `PrivilegeRestoreRBAC` from the privilege group `privilege_group_1`.
+The following example demonstrates how to remove the privilege `Search` from the privilege group `privilege_group_1`.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -493,7 +496,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto status = client->RemovePrivilegesFromGroup(milvus::RemovePrivilegesFromGroupRequest()
                                                     .WithGroupName("privilege_group_1")
                                                     .WithPrivileges({"Search"}));
@@ -544,9 +547,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-#### List privilege groups\{#list-privilege-groups}
+### List privilege groups\{#list-privilege-groups}
 
 The following example demonstrates how to list all existing privilege groups.
 
@@ -599,7 +603,7 @@ for group in resp.groups() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::ListPrivilegeGroupsResponse resp;
 auto status = client->ListPrivilegeGroups(milvus::ListPrivilegeGroupsRequest(), resp);
 if (!status.IsOk()) {
@@ -643,6 +647,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 Below is an example output.
@@ -651,7 +656,8 @@ Below is an example output.
 PrivilegeGroupItem: <privilege_group:privilege_group_1>, <privileges:('Search', 'Query')>
 ```
 
-#### Drop a custom privilege group\{#drop-a-custom-privilege-group}
+
+### Drop a privilege group\{#drop-a-privilege-group}
 
 The following example demonstrates how to drop the privilege group `privilege_group_1`.
 
@@ -702,7 +708,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto status = client->DropPrivilegeGroup(milvus::DropPrivilegeGroupRequest().WithGroupName("privilege_group_1"));
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
@@ -746,11 +752,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## All privileges\{#all-privileges}
 
-The followings are all the privileges available on Zilliz Cloud. 
+The followings are all the privileges available on Zilliz Cloud.
 
 If you need to create your own privilege group with the privileges listed below or create custom roles with privileges, please [contact us](http://support.zilliz.com).
 
@@ -845,4 +852,3 @@ If you need to create your own privilege group with the privileges listed below 
 | DropPrivilegeGroup | Drop a privilege group |
 | ListPrivilegeGroups | View all privilege groups in the current instance |
 | OperatePrivilegeGroup | Add privileges to or remove privileges from a privilege group |
-

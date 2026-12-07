@@ -1483,6 +1483,36 @@
       ],
       "anchors": {},
       "activated_in": "47797812848"
+    },
+    {
+      "page": "use-bulkwriter",
+      "record": "recvlPuenk4aj1",
+      "feishu_token": "QyjpwAaKuihAeJkNBUJcdFesn9e",
+      "feishu_aliases": [
+        "HRtvddLG2oWHM7x9FzUcQVkcnye",
+        "QyjpwAaKuihAeJkNBUJcdFesn9e"
+      ],
+      "anchors": {
+        "Ep3Hdv17JoOQAQxd4FEce5NunCh": "dynamic-schema-support",
+        "UQZidMwQIogA3xx5fwTcIs51nbQ": "verify-the-result"
+      },
+      "activated_in": "47843024210"
+    },
+    {
+      "page": "cluster-privileges",
+      "record": "recvlVZi9Q1725",
+      "feishu_token": "NitBwKVzzi0hXBkjdDFcfwRsngb",
+      "feishu_aliases": [
+        "IXRNdN89eo2ztSxutf6ciVImnah",
+        "NitBwKVzzi0hXBkjdDFcfwRsngb"
+      ],
+      "anchors": {
+        "VNjRdzwYPoHl0ExcqEIc5g1kn8f": "custom-privilege-groups",
+        "Te87d9Sy0oggs0xLjIscntB2nKd": "collection-level-privilege-groups",
+        "JDwcdSbOgoT4duxNEe3cnQOXnrb": "built-in-privilege-groups",
+        "WAbYdCNploRU49xdlcZcbCXxnwh": "all-privileges"
+      },
+      "activated_in": "47843024210"
     }
   ]
 }
