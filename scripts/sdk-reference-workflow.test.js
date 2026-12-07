@@ -93,6 +93,54 @@ test('every workflow that invokes docs-tooling uses its supported Node runtime',
   }
 })
 
+test('every dispatch-pr-validation caller writes a repository-relative plan', () => {
+  // dispatch-pr-validation.js refuses an absolute --out ("--out must be a safe
+  // repository-relative path"), because the plan (and its markdown twin) is a
+  // retained repository artifact. The shared-docs cloud discovery lane copied
+  // the REST refresh invocation but kept $RUNNER_TEMP: run 47765137170 opened
+  // draft PR #1865 for rust and then died before dispatching a single check,
+  // leaving a bot-authored PR with no runs and no way to get them. Pin the
+  // argument in every workflow that calls the dispatcher so the next lane that
+  // copies this recipe fails here instead of in production.
+  const workflowDirectory = path.join(process.cwd(), '.github/workflows')
+  // A shell continuation makes one invocation a single logical line again, so
+  // --out cannot hide behind a newline the way a raw-line regex would. Match the
+  // command rather than the bare script name, so a comment that only mentions
+  // the dispatcher neither joins the caller pin nor satisfies it.
+  const INVOCATION = /^\s*node\s+\S*docs-workflow\/dispatch-pr-validation\.js\b/
+  const invocationsOf = run => (run || '')
+    .replace(/\\\r?\n\s*/g, ' ')
+    .split('\n')
+    .filter(line => INVOCATION.test(line))
+  const callers = fs.readdirSync(workflowDirectory)
+    .filter(file => file.endsWith('.yml'))
+    .sort()
+    .map(file => {
+      const workflow = yaml.load(fs.readFileSync(path.join(workflowDirectory, file), 'utf8'))
+      const invocations = Object.values(workflow.jobs || {})
+        .flatMap(job => job.steps || [])
+        .flatMap(step => invocationsOf(step.run))
+      return { file, invocations }
+    })
+    .filter(entry => entry.invocations.length > 0)
+  assert.deepEqual(callers.map(entry => entry.file), [
+    'rest-upstream-refresh.yml',
+    'shared-docs-cloud-discovery.yml',
+  ])
+  for (const { file, invocations } of callers) {
+    // Every invocation is checked, not just the first: a step that dispatched a
+    // second endpoint later must not be able to smuggle an unsafe --out past the
+    // guard its first line already satisfies.
+    for (const invocation of invocations) {
+      const out = /--out\s+(\S+)/.exec(invocation)
+      assert.ok(out, `${file} must pass --out to the dispatcher: ${invocation.trim()}`)
+      const outPath = out[1]
+      assert.doesNotMatch(outPath, /RUNNER_TEMP|runner\.temp|GITHUB_WORKSPACE|^\//, `${file} must not pass an absolute or runner-temp --out`)
+      assert.match(outPath, /^(?:[A-Za-z0-9_.-]+\/)+[A-Za-z0-9_.-]+\.json$/, `${file} must pass a repository-relative .json --out`)
+    }
+  }
+})
+
 test('root docs-tooling command uses the shared TypeScript launcher', () => {
   const rootPackage = JSON.parse(fs.readFileSync('package.json', 'utf8'))
   assert.equal(rootPackage.scripts['docs-tooling'], 'node scripts/docs-tooling.js')
