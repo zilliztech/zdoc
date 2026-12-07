@@ -1,7 +1,6 @@
 ---
 title: "Elasticsearch クエリから Milvus へ | Cloud"
 slug: /elasticsearch-queries-to-milvus
-sidebar_label: "Elasticsearch クエリから Milvus へ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,32 +8,33 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Apache Lucene を基盤とする Elasticsearch は、主要なオープンソース検索エンジンです。しかし、更新コストの高さ、リアルタイム性能の低さ、非効率なシャード管理、クラウドネイティブでない設計、過剰なリソース需要など、現代の AI アプリケーションでは課題に直面しています。クラウドネイティブのベクトルデータベースである Milvus は、ストレージとコンピューティングの分離、高次元データの効率的なインデックス作成、最新インフラストラクチャとのシームレスな統合により、これらの課題を克服します。AI ワークロード向けに優れたパフォーマンスとスケーラビリティを提供します。 | Cloud"
 type: origin
-token: OFl9wHXpriM8aEkoONScpU1lnIf
-sidebar_position: 17
 displayed_sidebar: default
+token: shared-elasticsearch-queries-to-milvus
+sidebar_label: "Elasticsearch クエリから Milvus へ"
+sidebar_position: 17
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/elasticsearch-queries-to-milvus.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Elasticsearch クエリから Milvus へ
 
-Apache Lucene を基盤とする Elasticsearch は、主要なオープンソース検索エンジンです。しかし、更新コストの高さ、リアルタイム性能の低さ、非効率なシャード管理、クラウドネイティブでない設計、過剰なリソース需要など、現代の AI アプリケーションでは課題に直面しています。クラウドネイティブのベクトルデータベースである Milvus は、ストレージとコンピューティングの分離、高次元データの効率的なインデックス作成、最新インフラストラクチャとのシームレスな統合により、これらの課題を克服します。AI ワークロード向けに優れたパフォーマンスとスケーラビリティを提供します。
+Apache Lucene を基盤とする Elasticsearch は、主要なオープンソース検索エンジンです。しかし、更新コストの高さ、リアルタイム性能の低さ、非効率なシャード管理、クラウドネイティブでない設計、過剰なリソース需要など、現代の AI アプリケーションでは課題に直面しています。クラウドネイティブのベクトルデータベースである Zilliz Cloud は、ストレージとコンピューティングの分離、高次元データの効率的なインデックス作成、最新インフラストラクチャとのシームレスな統合により、これらの課題を克服します。AI ワークロード向けに優れたパフォーマンスとスケーラビリティを提供します。
 
-この記事では、コードベースを Elasticsearch から Milvus へ移行しやすくするため、両者の間でクエリを変換するさまざまな例を紹介します。
+この記事では、Elasticsearch から Zilliz Cloud へのコードベースの移行を容易にするため、両者間でクエリを変換するさまざまな例を紹介します。
 
 ## 概要\{#overview}
 
-Elasticsearch では、クエリコンテキストの操作は関連性スコアを生成しますが、フィルターコンテキストの操作は生成しません。同様に、Milvus の検索は類似度スコアを生成しますが、フィルターに類するクエリは生成しません。コードベースを Elasticsearch から Milvus へ移行する際の重要な原則は、Elasticsearch のクエリコンテキストで使用されるフィールドをベクトルフィールドに変換し、類似度スコアを生成できるようにすることです。
+Elasticsearch では、クエリコンテキストの操作は関連性スコアを生成しますが、フィルターコンテキストの操作は生成しません。同様に、Zilliz Cloud の検索は類似度スコアを生成しますが、フィルターに類するクエリは生成しません。Elasticsearch から Zilliz Cloud へコードベースを移行する際の重要な原則は、Elasticsearch のクエリコンテキストで使用されるフィールドをベクトルフィールドに変換し、類似度スコアを生成できるようにすることです。
 
-次の表は、一部の Elasticsearch クエリパターンと、対応する Milvus の同等機能を示しています。
+次の表では、Elasticsearch のクエリパターンの一部と、Zilliz Cloud における対応する同等機能について概説します。
 
 <table>
    <tr>
      <th><p>Elasticsearch クエリ</p></th>
-     <th><p>Milvus の同等機能</p></th>
+     <th><p>Zilliz Cloud の同等機能</p></th>
      <th><p>備考</p></th>
    </tr>
    <tr>
@@ -84,12 +84,12 @@ Elasticsearch では、クエリコンテキストの操作は関連性スコア
    <tr>
      <td><p><a href="./elasticsearch-queries-to-milvus#knn-query">kNN クエリ</a></p></td>
      <td><p>検索</p></td>
-     <td><p>Milvus はより高度なベクトル検索機能を提供します。</p></td>
+     <td><p>Zilliz Cloud はより高度なベクトル検索機能を提供します。</p></td>
    </tr>
    <tr>
      <td><p><a href="./elasticsearch-queries-to-milvus#reciprocal-rank-fusion">Reciprocal Rank Fusion</a></p></td>
      <td><p>ハイブリッド検索</p></td>
-     <td><p>Milvus は複数の再ランキング戦略をサポートしています。</p></td>
+     <td><p>Zilliz Cloud は複数の再ランキング戦略をサポートしています。</p></td>
    </tr>
 </table>
 
@@ -104,8 +104,6 @@ Elasticsearch では、Match クエリは、指定されたテキスト、数値
 以下は、Match クエリを使用した Elasticsearch 検索リクエストの例です。
 
 ```python
-from pymilvus import AnnSearchRequest, RRFRanker
-
 resp = client.search(
     query={
         "match": {
@@ -115,9 +113,10 @@ resp = client.search(
         }
     },
 )
+
 ```
 
-Milvus は、全文検索機能を通じて同じ機能を提供します。上記の Elasticsearch クエリは、次のように Milvus に変換できます。
+Zilliz Cloud は、全文検索機能によって同じ機能を提供します。上記の Elasticsearch クエリは、次のように Zilliz Cloud のクエリに変換できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -200,7 +199,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::SearchRequest()
     .WithCollectionName("my_collection")
     .WithAnnsField("message_sparse")
@@ -267,15 +266,16 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-上記の例では、`message_sparse` は、`message` という名前の VarChar フィールドから派生したスパースベクトルフィールドです。Milvus は BM25 埋め込みモデルを使用して、`message` フィールドの値をスパースベクトル埋め込みに変換し、`message_sparse` フィールドに格納します。検索リクエストを受信すると、Milvus は同じ BM25 モデルを使用してプレーンテキストのクエリペイロードを埋め込み、スパースベクトル検索を実行し、`id` フィールドと `message` フィールド（`output_fields` パラメーターで指定）を、対応する類似度スコアとともに返します。
+上記の例では、`message_sparse` は、`message` という名前の VarChar フィールドから派生したスパースベクトルフィールドです。Zilliz Cloud は、BM25 埋め込みモデルを使用して `message` フィールドの値をスパースベクトル埋め込みに変換し、`message_sparse` フィールドに保存します。検索リクエストを受信すると、Zilliz Cloud は同じ BM25 モデルを使用してプレーンテキストのクエリペイロードを埋め込み、スパースベクトル検索を実行して、`output_fields` パラメーターで指定された `id` フィールドと `message` フィールドを、対応する類似度スコアとともに返します。
 
-この機能を使用するには、`message` フィールドでアナライザーを有効にし、そこから `message_sparse` フィールドを派生させる関数を定義する必要があります。Milvus でアナライザーを有効にして派生関数を作成する詳細な手順については、[Full Text Search](./full-text-search) を参照してください。
+この機能を使用するには、`message` フィールドでアナライザーを有効にし、このフィールドから `message_sparse` フィールドを導出する関数を定義する必要があります。Zilliz Cloud でアナライザーを有効にして派生関数を作成する詳細な手順については、[全文検索](./full-text-search) を参照してください。
 
 ## タームレベルのクエリ\{#term-level-queries}
 
-Elasticsearch では、タームレベルのクエリは、日付範囲、IP アドレス、価格、製品 ID など、構造化データ内の正確な値に基づいてドキュメントを検索するために使用されます。このセクションでは、一部の Elasticsearch タームレベルクエリに対応する可能性のある Milvus の機能について説明します。このセクションのすべての例は、Milvus の機能に合わせてフィルターコンテキスト内で動作するように調整されています。
+Elasticsearch では、タームレベルのクエリは、日付範囲、IP アドレス、価格、製品 ID など、構造化データ内の完全一致する値に基づいてドキュメントを検索するために使用されます。このセクションでは、Elasticsearch の一部のタームレベルクエリについて、Zilliz Cloud で考えられる同等機能を概説します。このセクションのすべての例は、Zilliz Cloud の機能に合わせてフィルターコンテキスト内で動作するように調整されています。
 
 ### ID\{#ids}
 
@@ -292,14 +292,14 @@ resp = client.search(
                         "4",
                         "100"
                     ]
-                }            
+                }
             }
         }
     },
 )
 ```
 
-Milvus でも、次のように ID に基づいてエンティティを検索できます。
+Zilliz Cloud では、次のようにして、ID に基づいてエンティティを検索することもできます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -390,7 +390,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Use the filter parameter
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
@@ -469,9 +469,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-Elasticsearch の例は[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-ids-query.html)で確認できます。Milvus のクエリ、取得リクエスト、およびフィルター式の詳細については、[Query](./get-and-scalar-query) と [Filtering Explained](./filtering-overview) を参照してください。
+Elasticsearch の例は、[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-ids-query.html) で確認できます。Zilliz Cloud のクエリリクエストと取得リクエスト、およびフィルター式の詳細については、[クエリ](./get-and-scalar-query) と [フィルタリング](./filtering-overview) を参照してください。
 
 ### Prefix クエリ\{#prefix-query}
 
@@ -486,14 +487,15 @@ resp = client.search(
                     "user": {
                         "value": "ki"
                     }
-                }           
+                }
             }
         }
     },
 )
+
 ```
 
-Milvus では、次のように、値が指定されたプレフィックスで始まるエンティティを検索できます。
+Zilliz Cloud では、次のようにして、値が指定されたプレフィックスで始まるエンティティを検索できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -549,7 +551,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
     .WithFilter("user like \"ki%\"")
@@ -602,9 +604,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-Elasticsearch の例は[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-prefix-query.html)で確認できます。Milvus の `like` 演算子の詳細については、[パターンマッチングに ](./basic-filtering-operators#pattern-matching-operators)[`LIKE`](./basic-filtering-operators#pattern-matching-operators)[ を使用する方法](./basic-filtering-operators#pattern-matching-operators) を参照してください。
+Elasticsearch の例は、[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-prefix-query.html) で確認できます。Zilliz Cloud の `like` 演算子の詳細については、[パターン一致に `LIKE` を使用する](./basic-filtering-operators#pattern-matching-operators) を参照してください。
 
 ### Range クエリ\{#range-query}
 
@@ -620,14 +623,15 @@ resp = client.search(
                         "gte": 10,
                         "lte": 20
                     }
-                }           
+                }
             }
         }
     },
 )
+
 ```
 
-Milvus では、次のように、特定のフィールドの値が指定された範囲内にあるエンティティを検索できます。
+Zilliz Cloud では、次のようにして、特定のフィールドの値が指定された範囲内にあるエンティティを検索できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -683,7 +687,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
     .WithFilter("10 <= age <= 20")
@@ -737,9 +741,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-Elasticsearch の例は[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html)で確認できます。Milvus の比較演算子の詳細については、[比較演算子](./basic-filtering-operators#comparison-operators) を参照してください。
+Elasticsearch の例は、[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html) で確認できます。Zilliz Cloud の比較演算子の詳細については、[比較演算子](./basic-filtering-operators#comparison-operators) を参照してください。
 
 ### Term クエリ\{#term-query}
 
@@ -754,14 +759,15 @@ resp = client.search(
                     "status": {
                         "value": "retired"
                     }
-                }            
+                }
             }
         }
     },
 )
+
 ```
 
-Milvus では、次のように、指定されたフィールドの値が指定されたタームと完全に一致するエンティティを検索できます。
+Zilliz Cloud では、次のようにして、指定されたフィールドの値が指定されたタームと完全に一致するエンティティを検索できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -852,7 +858,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // use ==
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
@@ -946,9 +952,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-Elasticsearch の例は[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-term-query.html)で確認できます。Milvus の比較演算子の詳細については、[比較演算子](./basic-filtering-operators#comparison-operators) を参照してください。
+Elasticsearch の例は、[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-term-query.html) で確認できます。Zilliz Cloud の比較演算子の詳細については、[比較演算子](./basic-filtering-operators#comparison-operators) を参照してください。
 
 ### Terms クエリ\{#terms-query}
 
@@ -964,14 +971,15 @@ resp = client.search(
                         "graduate",
                         "post-graduate"
                     ]
-                }        
+                }
             }
         }
     }
 )
+
 ```
 
-Milvus には、これに完全に対応する機能はありません。ただし、次のように、指定されたフィールドの値が指定されたタームのいずれかであるエンティティを検索できます。
+Zilliz Cloud には、これと完全に同等の機能はありません。ただし、次のようにして、指定されたフィールドの値が指定されたタームのいずれかであるエンティティを検索できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1062,7 +1070,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // use in
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
@@ -1156,9 +1164,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-Elasticsearch の例は[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-terms-query.html)で確認できます。Milvus の範囲演算子の詳細については、[範囲演算子](./basic-filtering-operators#range-operators) を参照してください。
+Elasticsearch の例は、[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-terms-query.html) で確認できます。Zilliz Cloud の範囲演算子の詳細については、[範囲演算子](./basic-filtering-operators#range-operators) を参照してください。
 
 ### Wildcard クエリ\{#wildcard-query}
 
@@ -1173,14 +1182,15 @@ resp = client.search(
                     "user": {
                         "value": "ki*y"
                     }
-                }          
+                }
             }
         }
     },
 )
+
 ```
 
-Milvus のフィルター条件ではワイルドカードはサポートされていません。ただし、次のように `like` 演算子を使用して同様の効果を得ることができます。
+Zilliz Cloud は、フィルター条件でワイルドカードをサポートしていません。ただし、次のように `like` 演算子を使用すると、同様の効果を得られます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1236,7 +1246,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
     .WithFilter("user like \"ki%\" AND user like \"%y\"")
@@ -1289,13 +1299,14 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-Elasticsearch の例は[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-wildcard-query.html)で確認できます。Milvus の範囲演算子の詳細については、[範囲演算子](./basic-filtering-operators#range-operators) を参照してください。
+Elasticsearch の例は、[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-wildcard-query.html) で確認できます。Zilliz Cloud の範囲演算子の詳細については、[範囲演算子](./basic-filtering-operators#range-operators) を参照してください。
 
 ## Boolean クエリ\{#boolean-query}
 
-Elasticsearch では、Boolean クエリは、他のクエリのブール値の組み合わせに一致するドキュメントに一致するクエリです。
+Elasticsearch では、ブールクエリは、他のクエリのブール組み合わせに一致するドキュメントを返すクエリです。
 
 次の例は、Elasticsearch ドキュメントの[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-bool-query.html)にある例を基にしています。このクエリは、名前に `kimchy` を含み、`production` タグを持つユーザーを返します。
 
@@ -1316,9 +1327,10 @@ resp = client.search(
         }
     },
 )
+
 ```
 
-Milvus では、次のように同様の操作を実行できます。
+Zilliz Cloud では、次のようにして同様の処理を実行できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1374,7 +1386,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::QueryRequest()
     .WithCollectionName("my_collection")
     .WithFilter("user like \"%kimchy%\" AND ARRAY_CONTAINS(tags, \"production\")")
@@ -1429,6 +1441,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 上記の例は、対象のコレクションに **VarChar** 型の `user` フィールドと **Array** 型の `tags` フィールドがあることを前提としています。このクエリは、名前に `kimchy` を含み、`production` タグを持つユーザーを返します。
@@ -1457,9 +1470,10 @@ resp = client.search(
         }
     },
 )
+
 ```
 
-Milvus は専用のベクトルデータベースとして、ベクトル検索を最適化するためにインデックスタイプを使用します。通常、高次元ベクトルデータには近似最近傍（ANN）検索を優先します。FLAT インデックスタイプを使用した総当たり kNN 検索は正確な結果を提供しますが、時間とリソースの両方が多くかかります。これに対し、AUTOINDEX やその他のインデックスタイプを使用した ANN 検索は速度と精度のバランスを取り、kNN よりも大幅に高速でリソース効率のよいパフォーマンスを提供します。インデックスタイプと AUTOINDEX の詳細については、[インデックス](./indexes) および [AUTOINDEX の説明](./autoindex-explained) を参照してください。
+特化型のベクトルデータベースである Zilliz Cloud は、インデックスタイプを使用してベクトル検索を最適化します。通常、高次元ベクトルデータには近似最近傍（ANN）検索を優先します。FLAT インデックスタイプを使用した総当たり kNN 検索では正確な結果が得られますが、時間とリソースの両方が大量に必要です。これに対し、AUTOINDEX または他のインデックスタイプを使用した ANN 検索は速度と精度のバランスを取り、kNN よりも大幅に高速でリソース効率の高いパフォーマンスを提供します。
 
 上記のベクトルクエリに対応する Milvus の同様の機能は、次のとおりです。
 
@@ -1520,7 +1534,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::SearchRequest()
     .WithCollectionName("my_collection")
     .WithAnnsField("image_vector")
@@ -1576,9 +1590,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-Elasticsearch の例は[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-knn-query.html)で確認できます。Milvus の ANN 検索の詳細については、[Basic ANN Search](./single-vector-search) を参照してください。
+Elasticsearch の例は、[このページ](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-knn-query.html) で確認できます。Zilliz Cloud の ANN 検索の詳細については、[基本的な ANN 検索](./single-vector-search) を参照してください。
 
 ### Reciprocal Rank Fusion\{#reciprocal-rank-fusion}
 
@@ -1628,9 +1643,9 @@ client.search(
 
 各レトリーバーは最大 50 件の上位一致を提供し、それらは RRF によって再ランキングされ、最終的な上位 10 件の結果が返されます。
 
-Milvus では、複数のベクトルフィールドにまたがる検索を組み合わせ、再ランキング戦略を適用し、統合されたリストから上位 K 件の結果を取得することで、同様のハイブリッド検索を実現できます。Milvus は RRF と重み付き再ランカー戦略の両方をサポートしています。詳細については、[Weighted Ranker](./reranking-weighted-reranker) とその関連ページを参照してください。
+Zilliz Cloud では、複数のベクトルフィールドにわたる検索を組み合わせ、再ランキング戦略を適用し、統合されたリストから上位 K 件の結果を取得することで、同様のハイブリッド検索を実現できます。Zilliz Cloud は、RRF と重み付き再ランカー戦略の両方をサポートしています。詳細については、[再ランキング](./reranking-weighted-reranker) を参照してください。
 
-以下は、上記の Elasticsearch の例に厳密には対応しない、Milvus での同等例です。
+以下は、Zilliz Cloud における上記の Elasticsearch の例と完全には等価ではない実装です。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1739,7 +1754,7 @@ let res = client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::HybridSearchResponse response;
 milvus::HybridSearchRequest request;
 request.WithCollectionName("my_collection");
@@ -1829,22 +1844,23 @@ curl --request POST \
       ],
       "rerank": { "strategy": "rrf" },
       "limit": 10
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
-この例では、次を組み合わせた Milvus のハイブリッド検索を示します。
+この例では、次を組み合わせた Zilliz Cloud のハイブリッド検索を示します。
 
-1. **高密度ベクトル検索**: `vector` フィールドに対する近似最近傍（ANN）検索に内積（IP）メトリクスを使用します。
+1. **密ベクトル検索**: `vector` フィールドに対して近似最近傍（ANN）検索を実行するために、`nprobe` を 10 に設定した内積（IP）メトリクスを使用します。
 
 1. **スパースベクトル検索**: `text_sparse` フィールドに対する BM25 類似度メトリクスを使用します。
 
 これらの検索の結果は個別に実行され、統合された後、Reciprocal Rank Fusion（RRF）ランカーを使用して再ランキングされます。ハイブリッド検索は、再ランキングされたリストから上位 10 件のエンティティを返します。
 
-標準的なテキストベースのクエリと kNN 検索の結果を統合する Elasticsearch の RRF ランキングとは異なり、Milvus はスパースベクトル検索と高密度ベクトル検索の結果を組み合わせ、マルチモーダルデータ向けに最適化された独自のハイブリッド検索機能を提供します。
+標準的なテキストベースのクエリと kNN 検索の結果を統合する Elasticsearch の RRF ランキングとは異なり、Zilliz Cloud はスパースベクトル検索と密ベクトル検索の結果を組み合わせ、マルチモーダルデータに最適化された独自のハイブリッド検索機能を提供します。
 
 ## まとめ\{#recap}
 
-この記事では、タームレベルのクエリ、Boolean クエリ、全文クエリ、ベクトルクエリなど、一般的な Elasticsearch クエリを Milvus の同等機能に変換する方法について説明しました。他の Elasticsearch クエリの変換についてさらにご質問がある場合は、お気軽にお問い合わせください。
+この記事では、タームレベルのクエリ、ブールクエリ、全文クエリ、ベクトルクエリを含む、代表的な Elasticsearch クエリから Zilliz Cloud の同等機能への変換について説明しました。他の Elasticsearch クエリの変換についてさらに質問がある場合は、お気軽にお問い合わせください。

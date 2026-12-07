@@ -1,17 +1,18 @@
 ---
 title: "マルチベクトルハイブリッド検索 | Cloud"
 slug: /hybrid-search
-sidebar_label: "ハイブリッド検索"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "多くのアプリケーションでは、オブジェクトをタイトルや説明などの豊富な情報、またはテキスト、画像、音声などの複数のモダリティを使用して検索できます。たとえば、テキストと画像を含むツイートは、テキストまたは画像のいずれかが検索クエリの意味と一致する場合に検索対象とする必要があります。ハイブリッド検索は、これらの多様なフィールドにわたる検索を組み合わせることで検索体験を向上させます。Zilliz Cloud は、複数のベクトルフィールドでの検索を可能にし、複数の近似最近傍（ANN）検索を同時に実行することでこれをサポートします。マルチベクトルハイブリッド検索は、テキストと画像の両方、同じオブジェクトを説明する複数のテキストフィールド、または検索品質を向上させるための密ベクトルと疎ベクトルを検索する場合に特に役立ちます。 | Cloud"
+description: "多くのアプリケーションでは、オブジェクトをタイトルや説明などの豊富な情報で検索したり、テキスト、画像、音声などの複数のモダリティで検索したりできます。たとえば、テキストと画像を含むツイートは、テキストまたは画像のいずれかが検索クエリのセマンティクスに一致する場合に検索対象とする必要があります。ハイブリッド検索は、これらの多様なフィールドをまたぐ検索を組み合わせることで、検索体験を向上させます。Milvus は、複数のベクトルフィールドに対する検索を可能にし、複数の近似最近傍（ANN）検索を同時に実行することで、これをサポートします。マルチベクトルハイブリッド検索は、テキストと画像の両方、同じオブジェクトを説明する複数のテキストフィールド、または検索品質を向上させるための密ベクトルと疎ベクトルを検索する場合に特に有用です。 | Cloud"
 type: origin
-token: WTsmwWdgOiKnwpkdZdScp093njh
-sidebar_position: 9
 displayed_sidebar: default
+token: shared-hybrid-search
+sidebar_label: "ハイブリッド検索"
+sidebar_position: 9
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/multi-vector-search.md"
 
 ---
 
@@ -21,13 +22,13 @@ import TabItem from '@theme/TabItem';
 
 # マルチベクトルハイブリッド検索
 
-多くのアプリケーションでは、オブジェクトをタイトルや説明などの豊富な情報、またはテキスト、画像、音声などの複数のモダリティを使用して検索できます。たとえば、テキストと画像を含むツイートは、テキストまたは画像のいずれかが検索クエリの意味と一致する場合に検索対象とする必要があります。ハイブリッド検索は、これらの多様なフィールドにわたる検索を組み合わせることで検索体験を向上させます。Zilliz Cloud は、複数のベクトルフィールドでの検索を可能にし、複数の近似最近傍（ANN）検索を同時に実行することでこれをサポートします。マルチベクトルハイブリッド検索は、テキストと画像の両方、同じオブジェクトを説明する複数のテキストフィールド、または検索品質を向上させるための密ベクトルと疎ベクトルを検索する場合に特に役立ちます。
+多くのアプリケーションでは、オブジェクトをタイトルや説明などの豊富な情報で検索したり、テキスト、画像、音声などの複数のモダリティで検索したりできます。たとえば、テキストと画像を含むツイートは、テキストまたは画像のいずれかが検索クエリのセマンティクスに一致する場合に検索対象とする必要があります。ハイブリッド検索は、これらの多様なフィールドをまたぐ検索を組み合わせることで、検索体験を向上させます。Zilliz Cloud は、複数のベクトルフィールドに対する検索を可能にし、複数の近似最近傍（ANN）検索を同時に実行することで、これをサポートします。マルチベクトルハイブリッド検索は、テキストと画像の両方、同じオブジェクトを説明する複数のテキストフィールド、または検索品質を向上させるための密ベクトルと疎ベクトルを検索する場合に特に有用です。
 
-![Qx7UwgI6jhrku8bAxZqcYxZMnSe](https://zdoc-images.s3.us-west-2.amazonaws.com/Qx7UwgI6jhrku8bAxZqcYxZMnSe.png)
+![ハイブリッド検索のワークフロー](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/f4fb93cb6340101eeff81fb2e9fdd25fa44865ba7c5f93521928dcfb115574ac.png)
 
 マルチベクトルハイブリッド検索は、異なる検索方法を統合したり、さまざまなモダリティの埋め込みを横断したりします：
 
-- **スパース・デンスベクトル検索**：[密ベクトル](./use-dense-vector) は意味的な関係を捉えるのに優れており、[疎ベクトル](./use-sparse-vector) は正確なキーワード一致に非常に効果的です。ハイブリッド検索はこれらのアプローチを組み合わせ、広範な概念的理解と正確な用語の関連性の両方を提供することで、検索結果を改善します。各方法の強みを活用することで、ハイブリッド検索は個々のアプローチの制限を克服し、複雑なクエリに対して優れたパフォーマンスを提供します。意味検索と全文検索を組み合わせたハイブリッド検索の詳細な[ガイド](https://milvus.io/docs/full_text_search_with_milvus.md)はこちらです。
+- **疎ベクトル・密ベクトル検索**：[密ベクトル](./use-dense-vector) は意味的な関係を捉えるのに優れており、[疎ベクトル](./use-sparse-vector) は正確なキーワードマッチングに非常に効果的です。ハイブリッド検索はこれらのアプローチを組み合わせ、広範な概念理解と正確な用語の関連性の両方を提供して検索結果を改善します。各手法の強みを活かすことで、ハイブリッド検索は個々のアプローチの限界を克服し、複雑なクエリに対してより優れたパフォーマンスを提供します。セマンティック検索と全文検索を組み合わせたハイブリッド取得の詳細については、[ガイド](./full-text-search) を参照してください。
 
 - **マルチモーダルベクトル検索**：マルチモーダルベクトル検索は、テキスト、画像、音声など、さまざまなデータ型を横断して検索できる強力な手法です。このアプローチの主な利点は、異なるモダリティをシームレスで一貫性のある検索体験に統合できることです。たとえば、商品検索では、ユーザーがテキストクエリを入力して、テキストと画像の両方で説明されている商品を探す場合があります。ハイブリッド検索手法を通じてこれらのモダリティを組み合わせることで、検索精度を高めたり、検索結果を充実させたりできます。
 
@@ -49,7 +50,7 @@ import TabItem from '@theme/TabItem';
 
 ### スキーマを定義する\{#define-schema}
 
-マルチベクトルハイブリッド検索では、コレクションスキーマ内に複数のベクトルフィールドを定義する必要があります。コレクション内で許可されるベクトルフィールド数の制限については、[Zilliz Cloud の制限](./limits#fields) を参照してください。
+マルチベクトルハイブリッド検索では、コレクションスキーマ内に複数のベクトルフィールドを定義する必要があります。コレクションで許可されるベクトルフィールド数の制限については、[Zilliz Cloud の制限](./limits) を参照してください。
 
 この例では、次のフィールドをスキーマに組み込みます：
 
@@ -61,9 +62,10 @@ import TabItem from '@theme/TabItem';
 
 - `text_sparse`：テキストの疎ベクトルを格納するために使用します。このフィールドのデータ型は `SPARSE_FLOAT_VECTOR` です。
 
-- `image_dense`：商品画像の密ベクトルを格納するために使用します。このフィールドのデータ型は `FLOAT_VETOR` で、ベクトル次元は 512 です。
+- `image_dense`：商品画像の密ベクトルを格納するために使用します。このフィールドのデータ型は `FLOAT_VECTOR` で、ベクトル次元は 512 です。
 
-テキストフィールドで全文検索を実行するために組み込みの BM25 アルゴリズムを使用するため、Milvus の `Function` をスキーマに追加する必要があります。詳細については、[全文検索](./full-text-search) を参照してください。
+テキストフィールドで全文検索を実行するために組み込みの BM25 アルゴリズムを使用するため、Zilliz Cloud の `Function` をスキーマに追加する必要があります。詳細については、[全文検索](./full-text-search) を参照してください。
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -295,7 +297,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <random>
@@ -460,7 +462,6 @@ export schema='{
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Prerequisite: run `zilliz login` and select your cluster with `zilliz context set`.
 # Save the schema to a file and use it in the next step:
 cat > schema.json << 'EOF'
@@ -487,7 +488,9 @@ EOF
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ### インデックスを作成する\{#create-index}
 
@@ -498,6 +501,9 @@ EOF
 - `text_sparse_index`：テキスト疎ベクトルフィールドには、`BM25` メトリクスタイプの `SPARSE_INVERTED_INDEX` タイプのインデックスが使用されます。
 
 - `image_dense_index`：画像密ベクトルフィールドに対して、`IP` メトリクスタイプの `AUTOINDEX` タイプのインデックスが作成されます。
+
+必要に応じて、ニーズとデータ型に最適に対応する他のインデックスタイプを選択できます。サポートされているインデックスタイプの詳細については、[利用可能なインデックスタイプ](https://milvus.io/docs/index-vector-fields.md) のドキュメントを参照してください。
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -609,7 +615,7 @@ let index_params = vec![
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<milvus::IndexDesc> indexes = {
     milvus::IndexDesc("text_dense", "text_dense_index", milvus::IndexType::AUTOINDEX, milvus::MetricType::IP),
     milvus::IndexDesc("text_sparse", "text_sparse_index", milvus::IndexType::SPARSE_INVERTED_INDEX, milvus::MetricType::BM25),
@@ -689,7 +695,6 @@ export indexParams='[
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 cat > indexes.json << 'EOF'
 [
   {"fieldName": "text_dense", "indexName": "text_dense_index", "indexType": "AUTOINDEX", "metricType": "IP"},
@@ -700,11 +705,14 @@ EOF
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ### コレクションを作成する\{#create-collection}
 
 前の 2 つの手順で構成したコレクションスキーマとインデックスを使用して、`demo` という名前のコレクションを作成します。
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -763,7 +771,7 @@ client.create_collection(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto status = client->CreateCollection(milvus::CreateCollectionRequest()
                                         .WithCollectionName("my_collection")
                                         .WithCollectionSchema(schema)
@@ -824,7 +832,6 @@ curl --request POST \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 cat > collection.json << 'EOF'
 {
   "collectionName": "my_collection",
@@ -853,7 +860,9 @@ zilliz collection create --body file://collection.json
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ## データを挿入する\{#insert-data}
 
@@ -870,6 +879,7 @@ zilliz collection create --body file://collection.json
 各フィールドの密埋め込みを生成するには、同じモデルまたは異なるモデルを使用できます。この例では、2 つの密埋め込みの次元が異なるため、異なるモデルによって生成されたことを示唆しています。後で各検索を定義する際は、対応するモデルを使用して適切なクエリ埋め込みを生成してください。
 
 この例では、組み込みの BM25 関数を使用してテキストフィールドから疎埋め込みを生成するため、疎ベクトルを手動で指定する必要はありません。ただし、BM25 を使用しない場合は、疎埋め込みを事前に計算して指定する必要があります。
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1036,7 +1046,7 @@ let res = client.insert(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto GenerateFloatVector = [](int dimension) {
     std::random_device rd;
     std::mt19937 ran(rd());
@@ -1133,12 +1143,13 @@ curl --request POST \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 zilliz vector insert --collection my_collection --body file://insert.json
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ## ハイブリッド検索を実行する\{#perform-hybrid-search}
 
@@ -1148,7 +1159,7 @@ zilliz vector insert --collection my_collection --body file://insert.json
 
 また、`AnnSearchRequest` の `expr` パラメーターを構成することで、ハイブリッド検索のフィルタリング条件を設定できます。[フィルター検索](./filtered-search) および [フィルタリングの概要](./filtering-overview) を参照してください。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 ハイブリッド検索では、各 `AnnSearchRequest` は 1 つのクエリデータのみをサポートします。
 
@@ -1161,6 +1172,7 @@ zilliz vector insert --collection my_collection --body file://insert.json
 - `text_sparse`：全文検索またはキーワード一致用です。テキスト内の正確な単語またはフレーズの一致に重点を置きます。
 
 - `image_dense`：マルチモーダルなテキストから画像への検索用です。クエリのセマンティックコンテンツに基づいて、関連する商品画像を取得します。
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1288,7 +1300,7 @@ let reqs = vec![request_1, request_2, request_3];
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto query_text = "white headphones, quiet and comfortable";
 auto query_dense_vector = GenerateFloatVector(768);
 auto query_multimodal_vector = GenerateFloatVector(512);
@@ -1319,20 +1331,20 @@ const query_vector = generateDenseVector(768)
 const query_multimodal_vector = generateDenseVector(512)
 
 const search_param_1 = {
-    "data": query_vector, 
-    "anns_field": "text_dense", 
+    "data": query_vector,
+    "anns_field": "text_dense",
     "limit": 2
 }
 
 const search_param_2 = {
-    "data": query_text, 
-    "anns_field": "text_sparse", 
+    "data": query_text,
+    "anns_field": "text_sparse",
     "limit": 2
 }
 
 const search_param_3 = {
-    "data": query_multimodal_vector, 
-    "anns_field": "image_dense", 
+    "data": query_multimodal_vector,
+    "anns_field": "image_dense",
     "limit": 2
 }
 ```
@@ -1400,7 +1412,6 @@ export req='[
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Each sub-request is a JSON object in the --search array. Save it to a file:
 cat > search_requests.json << 'EOF'
 [
@@ -1412,15 +1423,18 @@ EOF
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 パラメーター `limit` が 2 に設定されているため、各 `AnnSearchRequest` は 2 つの検索結果を返します。この例では 3 つの `AnnSearchRequest` インスタンスが作成され、合計 6 つの検索結果になります。
 
 ### ステップ 2：リランキング戦略を構成する\{#step-2-configure-a-reranking-strategy}
 
-ANN 検索結果のセットをマージしてリランキングするには、適切なリランキング戦略を選択することが重要です。Zilliz Cloud は、いくつかのタイプのリランキング戦略を提供しています。これらのリランキングメカニズムの詳細については、[Weighted Ranker](./reranking-weighted-reranker) または [RRF Ranker](./reranking-rrf) を参照してください。
+ANN 検索結果のセットをマージしてリランクするには、適切なリランキング戦略を選択することが不可欠です。Zilliz Cloud は、いくつかの種類のリランキング戦略を提供しています。これらのリランキングメカニズムの詳細については、[Weighted Ranker](./reranking-weighted-reranker) または [RRF Ranker](./reranking-rrf) を参照してください。
 
 この例では、特定の検索クエリを特に重視しないため、RRFRanker 戦略を使用します。
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1431,7 +1445,7 @@ ranker = Function(
     input_field_names=[], # Must be an empty list
     function_type=FunctionType.RERANK,
     params={
-        "reranker": "rrf", 
+        "reranker": "rrf",
         "k": 100  # Optional
     }
 )
@@ -1470,7 +1484,7 @@ let ranker = RRFRerank::new().k(100);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto ranker = std::make_shared<milvus::RRFRerank>(100);
 ```
 
@@ -1485,7 +1499,7 @@ const ranker = {
   type: FunctionType.RERANK,
   input_field_names: [],
   params: {
-      "reranker": "rrf", 
+      "reranker": "rrf",
       "k": 100
   },
 };
@@ -1525,18 +1539,20 @@ export ranker='{
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 cat > rerank.json << 'EOF'
 {"strategy": "rrf", "params": {"k": 100}}
 EOF
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ### ステップ 3：ハイブリッド検索を実行する\{#step-3-perform-a-hybrid-search}
 
 ハイブリッド検索を開始する前に、コレクションがロードされていることを確認してください。コレクション内のベクトルフィールドにインデックスがない場合、またはメモリにロードされていない場合、ハイブリッド検索メソッドの実行時にエラーが発生します。
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1632,7 +1648,7 @@ for result in res.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::HybridSearchRequest()
                 .WithCollectionName("my_collection")
                 .AddSubRequest(std::make_shared<milvus::SubSearchRequest>(std::move(sub_req1)))
@@ -1730,18 +1746,215 @@ curl --request POST \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 zilliz vector hybrid-search --collection my_collection --body file://hybrid.json
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 出力は次のとおりです：
 
-```plaintext
+```text
 ["['id: 1, distance: 0.006047376897186041, entity: {}', 'id: 2, distance: 0.006422005593776703, entity: {}']"]
 ```
 
 ハイブリッド検索に `limit=2` パラメーターを指定すると、Zilliz Cloud は 3 つの検索から得られた 6 つの結果をリランキングします。最終的には、類似度が最も高い上位 2 つの結果のみが返されます。
 
+## 高度な使用方法\{#advanced-usage}
+
+### ハイブリッド検索のタイムゾーンを一時的に設定する\{#temporarily-set-a-timezone-for-a-hybrid-search}
+
+コレクションに `TIMESTAMPTZ` フィールドがある場合は、ハイブリッド検索呼び出しで `timezone` パラメーターを設定することで、1 回の操作に対してデータベースまたはコレクションのデフォルトのタイムゾーンを一時的に上書きできます。これにより、操作中に `TIMESTAMPTZ` 値が表示および比較される方法を制御できます。
+
+`timezone` の値は、有効な [IANA タイムゾーン識別子](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)（たとえば、**Asia/Shanghai**, **America/Chicago**, または **UTC**）である必要があります。`TIMESTAMPTZ` フィールドの使用方法の詳細については、[TIMESTAMPTZ フィールド](./use-timestamptz-field) を参照してください。
+
+次の例では、ハイブリッド検索操作のタイムゾーンを一時的に設定する方法を示します。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+res = client.hybrid_search(
+    collection_name="my_collection",
+    reqs=reqs,
+    ranker=ranker,
+    limit=2,
+    # highlight-next-line
+    timezone="America/Havana",
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+List<AnnSearchReq> tzRequests = new ArrayList<>();
+tzRequests.add(AnnSearchReq.builder()
+        .vectorFieldName("text_dense")
+        .vectors(queryDenseVectors)
+        .params("{\"nprobe\": 10}")
+        .topK(2)
+        // highlight-next-line
+        .timezone("America/Havana")
+        .build());
+tzRequests.add(AnnSearchReq.builder()
+        .vectorFieldName("text_sparse")
+        .vectors(queryTexts)
+        .topK(2)
+        // highlight-next-line
+        .timezone("America/Havana")
+        .build());
+tzRequests.add(AnnSearchReq.builder()
+        .vectorFieldName("image_dense")
+        .vectors(queryMultimodalVectors)
+        .params("{\"nprobe\": 10}")
+        .topK(2)
+        // highlight-next-line
+        .timezone("America/Havana")
+        .build());
+
+HybridSearchReq tzHybridSearchReq = HybridSearchReq.builder()
+        .collectionName("my_collection")
+        .searchRequests(tzRequests)
+        .ranker(ranker)
+        .topK(2)
+        .build();
+
+SearchResp tzSearchResp = client.hybridSearch(tzHybridSearchReq);
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+tzRequest1 := milvusclient.NewAnnRequest("text_dense", 2, entity.FloatVector(queryVector)).
+    WithAnnParam(index.NewIvfAnnParam(10)).
+    // highlight-next-line
+    WithSearchParam("timezone", "America/Havana")
+
+tzRequest2 := milvusclient.NewAnnRequest("text_sparse", 2, queryText).
+    WithAnnParam(annParam).
+    // highlight-next-line
+    WithSearchParam("timezone", "America/Havana")
+
+tzRequest3 := milvusclient.NewAnnRequest("image_dense", 2, entity.FloatVector(queryMultimodalVector)).
+    WithAnnParam(index.NewIvfAnnParam(10)).
+    // highlight-next-line
+    WithSearchParam("timezone", "America/Havana")
+
+resultSets, err = client.HybridSearch(ctx, milvusclient.NewHybridSearchOption(
+    "my_collection",
+    2,
+    tzRequest1,
+    tzRequest2,
+    tzRequest3,
+).WithReranker(reranker))
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto tz_req1 = milvus::SubSearchRequest()
+                   .AddFloatVector(query_dense_vector)
+                   .WithAnnsField("text_dense")
+                   // highlight-next-line
+                   .WithTimezone("America/Havana")
+                   .WithLimit(2);
+tz_req1.AddExtraParam("nprobe", "10");
+
+auto tz_req2 = milvus::SubSearchRequest()
+                   .AddEmbeddedText(query_text)
+                   .WithAnnsField("text_sparse")
+                   // highlight-next-line
+                   .WithTimezone("America/Havana")
+                   .WithLimit(2);
+
+auto tz_req3 = milvus::SubSearchRequest()
+                   .AddFloatVector(query_multimodal_vector)
+                   .WithAnnsField("image_dense")
+                   // highlight-next-line
+                   .WithTimezone("America/Havana")
+                   .WithLimit(2);
+tz_req3.AddExtraParam("nprobe", "10");
+
+auto tz_request = milvus::HybridSearchRequest()
+                      .WithCollectionName("my_collection")
+                      .AddSubRequest(std::make_shared<milvus::SubSearchRequest>(std::move(tz_req1)))
+                      .AddSubRequest(std::make_shared<milvus::SubSearchRequest>(std::move(tz_req2)))
+                      .AddSubRequest(std::make_shared<milvus::SubSearchRequest>(std::move(tz_req3)))
+                      .WithRerank(ranker)
+                      .WithLimit(2);
+
+milvus::SearchResponse tz_response;
+status = client->HybridSearch(tz_request, tz_response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+res = await client.search({
+  collection_name: "my_collection",
+  data: [
+    { ...search_param_1, params: { "nprobe": 10, timezone: "America/Havana" } },
+    { ...search_param_2, params: { timezone: "America/Havana" } },
+    { ...search_param_3, params: { "nprobe": 10, timezone: "America/Havana" } },
+  ],
+  limit: 2,
+  rerank: rerank
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/hybrid_search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "my_collection",
+    "search": [
+        {
+            "data": [[0.3580376395471989, -0.6023495712049978, 0.18414012509913835, ...]],
+            "annsField": "text_dense",
+            "params": {"nprobe": 10, "timezone": "America/Havana"},
+            "limit": 2
+        },
+        {
+            "data": ["white headphones, quiet and comfortable"],
+            "annsField": "text_sparse",
+            "params": {"timezone": "America/Havana"},
+            "limit": 2
+        },
+        {
+            "data": [[0.015829865178701663, 0.5264158340734488, ...]],
+            "annsField": "image_dense",
+            "params": {"nprobe": 10, "timezone": "America/Havana"},
+            "limit": 2
+        }
+    ],
+    "rerank": {
+        "strategy": "rrf",
+        "params": {"k": 100}
+    },
+    "limit": 2
+}'
+```
+
+</TabItem>
+
+</Tabs>

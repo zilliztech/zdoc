@@ -1,17 +1,18 @@
 ---
 title: "mmap の使用 | Cloud"
 slug: /use-mmap
-sidebar_label: "mmap の使用"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "メモリマッピング（Mmap）を使用すると、ディスク上の大きなファイルに直接メモリアクセスできるため、Zilliz Cloud はインデックスとデータをメモリとハードドライブの両方に保存できます。このアプローチは、アクセス頻度に基づいてデータ配置ポリシーを最適化し、検索パフォーマンスに影響を与えずにコレクションのストレージ容量を拡張するのに役立ちます。このページでは、Zilliz Cloud が mmap を使用して、高速で効率的なデータの保存と取得を実現する方法について説明します。 | Cloud"
+description: "メモリマッピング（Mmap）を使用すると、ディスク上の大容量ファイルに直接メモリアクセスできるようになり、Milvus はインデックスとデータをメモリとハードドライブの両方に保存できます。このアプローチは、アクセス頻度に基づいてデータ配置ポリシーを最適化し、検索パフォーマンスに大きな影響を与えずにコレクションのストレージ容量を拡張するのに役立ちます。このページでは、Milvus が mmap を使用して高速かつ効率的なデータの保存と取得を実現する方法について説明します。 | Cloud"
 type: origin
-token: P3wrwSMNNihy8Vkf9p6cTsWYnTb
-sidebar_position: 20
 displayed_sidebar: default
+token: shared-use-mmap
+sidebar_label: "mmap の使用"
+sidebar_position: 20
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/mmap.md"
 
 ---
 
@@ -21,94 +22,46 @@ import TabItem from '@theme/TabItem';
 
 # mmap の使用
 
-メモリマッピング（Mmap）を使用すると、ディスク上の大きなファイルに直接メモリアクセスできるため、Zilliz Cloud はインデックスとデータをメモリとハードドライブの両方に保存できます。このアプローチは、アクセス頻度に基づいてデータ配置ポリシーを最適化し、検索パフォーマンスに影響を与えずにコレクションのストレージ容量を拡張するのに役立ちます。このページでは、Zilliz Cloud が mmap を使用して、高速で効率的なデータの保存と取得を実現する方法について説明します。
-
-<Admonition type="info" title="Notes">
-
-異なるプランのソースクラスターとターゲットクラスター間でデータを移行または復元する場合、ソースコレクションの mmap 設定はターゲットクラスターに移行されません。ターゲットクラスターで mmap 設定を手動で再構成してください。
-
-</Admonition>
-
-Zilliz Cloud では、プログラムまたは Web コンソールから mmap 設定を構成できます。このページでは、プログラムから mmap を設定する方法について説明します。Web コンソールでの操作の詳細については、[コレクションの管理（コンソール）](./manage-collections-console#mmap) を参照してください。
+メモリマッピング（Mmap）を使用すると、ディスク上の大容量ファイルに直接メモリアクセスできるようになり、Zilliz Cloud はインデックスとデータをメモリとハードドライブの両方に保存できます。このアプローチは、アクセス頻度に基づいてデータ配置ポリシーを最適化し、検索パフォーマンスに大きな影響を与えずにコレクションのストレージ容量を拡張するのに役立ちます。このページでは、Zilliz Cloud が mmap を使用して高速かつ効率的なデータの保存と取得を実現する方法について説明します。
 
 ## 概要\{#overview}
 
-Zilliz Cloud では、コレクションを使用してベクトル埋め込みとそのメタデータを整理し、コレクション内の各行はエンティティを表します。以下の左図に示すように、ベクトルフィールドにはベクトル埋め込みが格納され、スカラーフィールドにはそのメタデータが格納されます。特定のフィールドにインデックスを作成してコレクションをロードすると、Zilliz Cloud は作成されたインデックスとすべてのフィールドの生データをメモリにロードします。
+Zilliz Cloud では、コレクションを使用してベクトル埋め込みとそのメタデータを整理し、コレクション内の各行がエンティティを表します。下図の左側に示すように、ベクトルフィールドにはベクトル埋め込みが格納され、スカラーフィールドにはそのメタデータが格納されます。特定のフィールドにインデックスを作成してコレクションをロードすると、Zilliz Cloud は作成されたインデックスとフィールドの生データをメモリにロードします。
 
-![EPNvwAI7hhCppbbKmuxcW5VRnUh](https://zdoc-images.s3.us-west-2.amazonaws.com/EPNvwAI7hhCppbbKmuxcW5VRnUh.png)
+![Mmap の図解](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/297f0df281ee3551dece18f6bf4c28a1d27b4a76fd88f776f8b276f5473a0548.png)
 
-Zilliz Cloud クラスターはメモリを大量に使用するデータベースシステムであり、使用可能なメモリサイズによってコレクションの容量が決まります。大量のデータを含むフィールドをメモリにロードすることは、データサイズがメモリ容量を超える場合は不可能です。これは、AI 駆動型アプリケーションでは通常のことです。
+Zilliz Cloud はメモリを大量に消費するデータベースシステムであり、使用可能なメモリサイズによってコレクションの容量が決まります。データサイズがメモリ容量を超える場合、大量のデータを含むフィールドをメモリにロードすることは不可能です。これは、AI 駆動型アプリケーションでは一般的なケースです。
 
-このような問題を解決するため、Zilliz Cloud は mmap を導入して、コレクション内のホットデータとコールドデータのロードのバランスを取ります。上記の右図に示すように、Capacity-optimized の CU を備えた Zilliz Cloud クラスターを使用している場合、コレクションをロードすると、Zilliz Cloud はベクトルインデックスのみをメモリにロードし、すべてのフィールドの生データとスカラーインデックスをメモリマップします。
+このような問題を解決するため、Zilliz Cloud はコレクション内のホットデータとコールドデータのロードのバランスを取るために mmap を導入しています。上の図の右側に示すように、Zilliz Cloud が特定のフィールドの生データをメモリに完全にロードする代わりにメモリマップするように構成できます。これにより、メモリの問題を気にせずにフィールドに直接メモリアクセスでき、コレクションの容量を拡張できます。
 
 左右の図のデータ配置手順を比較すると、左図のメモリ使用量が右図よりもはるかに多いことがわかります。mmap を有効にすると、本来メモリにロードされるデータがハードドライブにオフロードされ、オペレーティングシステムのページキャッシュにキャッシュされるため、メモリフットプリントが削減されます。ただし、キャッシュヒットに失敗すると、パフォーマンスが低下する可能性があります。詳細については、[この記事](https://en.wikipedia.org/wiki/Mmap) を参照してください。
+
+Zilliz Cloud で mmap を構成する際には、常に次の原則に従ってください。頻繁にアクセスされるデータとインデックスは常にメモリに完全にロードし、残りのフィールドにあるデータとインデックスには mmap を使用します。
 
 ## グローバル mmap 戦略\{#global-mmap-strategy}
 
 次の表に、さまざまな階層のクラスターに対するグローバル mmap 戦略を示します。
 
-<table>
-   <tr>
-     <th rowspan="2"><p>mmap の対象</p></th>
-     <th colspan="3"><p>Dedicated クラスター</p></th>
-     <th rowspan="2"><p>Free クラスター</p><p>Serverless クラスター</p></th>
-   </tr>
-   <tr>
-     <td><p>Performance-optimized</p></td>
-     <td><p>Capacity-optimized</p></td>
-     <td><p>Tiered-storage</p></td>
-   </tr>
-   <tr>
-     <td><p>スカラーフィールドの生データ</p></td>
-     <td><p>無効・変更可能</p></td>
-     <td><p>有効・変更可能</p></td>
-     <td colspan="2"><p>有効・変更不可</p></td>
-   </tr>
-   <tr>
-     <td><p>スカラーフィールドのインデックス</p></td>
-     <td><p>無効・変更可能</p></td>
-     <td><p>有効・変更可能</p></td>
-     <td colspan="2"><p>有効・変更不可</p></td>
-   </tr>
-   <tr>
-     <td><p>ベクトルフィールドの生データ</p></td>
-     <td><p>有効・変更可能</p></td>
-     <td><p>有効・変更可能</p></td>
-     <td colspan="2"><p>有効・変更不可</p></td>
-   </tr>
-   <tr>
-     <td><p>ベクトルフィールドのインデックス</p></td>
-     <td><p>無効・変更不可</p></td>
-     <td><p>無効・変更不可</p></td>
-     <td colspan="2"><p>有効・変更不可</p></td>
-   </tr>
-</table>
+| Mmap の対象 | Performance-optimized（Dedicated） | Capacity-optimized（Dedicated） | Tiered-storage（Dedicated） | 無料 / Serverless（SaaS のみ） |
+| --- | --- | --- | --- | --- |
+| スカラーフィールドの生データ | 無効・変更可能 | 有効・変更可能 | 有効・変更不可 | 有効・変更不可 |
+| スカラーフィールドのインデックス | 無効・変更可能 | 有効・変更可能 | 有効・変更不可 | 有効・変更不可 |
+| ベクトルフィールドの生データ | 有効・変更可能 | 有効・変更可能 | 有効・変更不可 | 有効・変更不可 |
+| ベクトルフィールドのインデックス | 無効・変更不可 | 無効・変更不可 | 有効・変更不可 | 有効・変更不可 |
 
-**Performance-optimized** の CU を使用する Dedicated クラスターでは、Zilliz Cloud はベクトルフィールドの生データに対してのみ mmap を有効にし、スカラーフィールドの生データとすべてのフィールドインデックスをメモリにロードします。検索およびクエリ時のメタデータフィルタリングと取得のパフォーマンスを確保するため、グローバル設定を維持することをお勧めします。ただし、メタデータフィルタリングに関与しないフィールドや出力フィールドとして使用されないフィールドについては、mmap を有効にすることもできます。
+<Admonition type="info" icon="📘" title="Notes">
 
-**Capacity-optimized** の CU を使用する Dedicated クラスターでは、Zilliz Cloud は自動インデックス作成のためにベクトルフィールドのインデックスで mmap を無効にし、スカラーフィールドのインデックスとすべてのフィールドの生データをメモリマップして、最大のストレージ容量を確保します。メタデータフィルタリング条件で使用されるフィールドまたは出力フィールドにリストされるフィールドの生データが大きすぎ、それらをハードドライブに残すことで応答が遅くなったりネットワークジッターが発生したりする場合は、これらのフィールドで mmap を無効にして検索パフォーマンスを改善することを検討できます。
-
-**Free** クラスターおよび **Serverless** クラスター、ならびに **Extended-capacity CUs** を使用する Dedicated クラスターでは、Zilliz Cloud はすべてのフィールドの生データとインデックスに対して mmap を有効にし、システムキャッシュを最大限に活用して、ホットデータのパフォーマンスを改善し、コールドデータのコストを削減します。
-
-## コレクション固有の mmap 設定\{#collection-specific-mmap-settings}
-
-mmap 設定を変更するにはコレクションをリリースし、mmap 設定の変更を反映するにはコレクションを再度ロードする必要があります。mmap は、特定のフィールド、フィールドインデックス、またはコレクションに対して構成できます。
-
-<Admonition type="info" title="Notes">
-
-mmap 設定を変更する際は注意してください。不適切な mmap 設定は、次の問題を引き起こす可能性があります。
-
-- Performance-optimized の Dedicated クラスターでは、検索およびクエリ時にスカラーフィールドを高速に取得できるよう、デフォルトですべてのスカラーフィールドの生データとベクトルインデックスがメモリにロードされます。デフォルトの mmap 設定を変更すると、パフォーマンスが低下する可能性があります。
-
-- Capacity-optimized の Dedicated クラスターでは、最大のストレージ容量を確保するため、デフォルトでベクトルインデックスのみがメモリにロードされます。デフォルトの mmap 設定を変更すると、メモリ不足（OOM）の問題によりロードが失敗する可能性があります。
+異なるプランのソースクラスターとターゲットクラスター間でデータを移行または復元する場合、ソースコレクションの mmap 設定はターゲットクラスターに移行されません。必要に応じて、ターゲットクラスターで mmap 設定を再構成してください。
 
 </Admonition>
 
-### 特定のフィールドの mmap を構成する\{#configure-mmap-for-specific-fields}
+## コレクション固有の mmap 設定\{#collection-specific-mmap-settings}
 
-小さな Performance-optimized の CU を備えた Dedicated クラスターを使用しており、データセット内のフィールドの生データが大きい場合は、そのフィールドを mmap が有効なコレクションに追加することを検討してください。
+### フィールド固有の mmap 設定\{#field-specific-mmap-settings}
 
-次の例では、Performance-optimized の Dedicated クラスターに接続することを前提として、**doc_chunk** という名前の VarChar フィールドの追加時に、そのフィールドで mmap を有効にする方法を示します。
+フィールド固有の mmap を構成するには、フィールドを追加するときに `mmap_enabled` パラメーターを含める必要があります。このパラメーターを `True` に設定すると、この特定のフィールドで mmap を有効にできます。
+
+次の例では、フィールドを追加するときにフィールド固有の mmap を構成する方法を示します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -325,7 +278,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include <memory>
 #include <string>
@@ -517,19 +470,26 @@ curl --request POST \
     "fieldParams":{
         "mmap.enabled": true
     }
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
-上記のスキーマを使用して作成したコレクションをロードすると、Zilliz Cloud は **doc_chunk** フィールドの生データをメモリマップします。フィールドの mmap 設定を変更するにはコレクションをリリースし、変更後にコレクションを再度ロードする必要があることに注意してください。
+<Admonition type="info" icon="📘" title="Notes">
 
-### スカラーインデックスの mmap を構成する\{#configure-mmap-for-scalar-indexes}
+大容量データを保存するフィールドでは、mmap を有効にすることを検討してください。スカラーフィールドとベクトルフィールドの両方がサポートされています。
 
-メタデータフィルタリングに関与する、または出力フィールドとして使用されるスカラーフィールドについては、他のスカラーフィールドをハードドライブに保持したまま、それらをメモリにロードすることを検討してください。
+</Admonition>
 
-次の例では、Capacity-optimized の Dedicated クラスターに接続することを前提として、高速に取得できるよう、**title** という名前の VarChar フィールドのインデックスで mmap を無効にする方法を示します。
+次に、上記で作成したスキーマを使用してコレクションを作成できます。コレクションをロードするリクエストを受信すると、Zilliz Cloud は **doc_chunk** フィールドの生データをメモリマップします。
+
+### インデックス固有の mmap 設定\{#index-specific-mmap-settings}
+
+インデックス固有の mmap を構成するには、インデックスを追加するときにインデックスパラメーターに `mmap.enable` プロパティを含める必要があります。このプロパティを `true` に設定すると、この特定のインデックスで mmap を有効にできます。
+
+次の例では、インデックスを追加するときにインデックス固有の mmap を構成する方法を示します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -539,7 +499,7 @@ curl --request POST \
 schema.add_field(
     field_name="title",
     datatype=DataType.VARCHAR,
-    max_length=512   
+    max_length=512
 )
 
 index_params = MilvusClient.prepare_index_params()
@@ -662,7 +622,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField(milvus::FieldSchema("title", milvus::DataType::VARCHAR).WithMaxLength(512));
 
 milvus::IndexDesc index("title", "", milvus::IndexType::AUTOINDEX);
@@ -765,19 +725,26 @@ curl --request POST \
     "properties": {
         "mmap.enabled": true
     }
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
-上記のインデックスパラメーターを使用して作成したコレクションをロードすると、Zilliz Cloud は **title** フィールドのインデックスをメモリにロードします。フィールドの mmap 設定を変更するにはコレクションをリリースし、変更後にコレクションを再度ロードする必要があることに注意してください。
+<Admonition type="info" icon="📘" title="Notes">
 
-### コレクションで mmap を構成する\{#configure-mmap-in-collection}
+これは、ベクトルフィールドとスカラーフィールドの両方のインデックスに適用されます。
 
-コレクションで mmap 設定を無効にすると、Zilliz Cloud はすべてのフィールドの生データをメモリに完全にロードします。
+</Admonition>
 
-次の例では、Performance-optimized の Dedicated クラスターに接続することを前提として、コレクションの作成時に mmap を無効にする方法を示します。
+次に、コレクションでインデックスパラメーターを参照できます。コレクションをロードするリクエストを受信すると、Zilliz Cloud は **title** フィールドのインデックスをメモリマップします。
+
+### コレクション固有の mmap 設定\{#collection-specific-mmap-settings-1}
+
+コレクション全体の mmap 戦略を構成するには、コレクションを作成するリクエストに `mmap.enabled` プロパティを含める必要があります。このプロパティを `true` に設定すると、コレクションで mmap を有効にできます。
+
+次の例では、作成時に **my_collection** という名前のコレクションで mmap を有効にする方法を示します。コレクションをロードするリクエストを受信すると、Zilliz Cloud はすべてのフィールドの生データをメモリマップします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -838,7 +805,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->CreateCollection(milvus::CreateCollectionRequest()
                                           .WithCollectionName("my_collection")
                                           .WithCollectionSchema(schema)
@@ -894,9 +861,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-既存のコレクションの mmap 設定は、次のように変更することもできます。
+既存のコレクションの mmap 設定を変更することもできます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -905,7 +873,7 @@ curl --request POST \
 # Release collection before change mmap settings
 client.release_collection("my_collection")
 
-# Ensure that the collection has already been released 
+# Ensure that the collection has already been released
 # and run the following
 client.alter_collection_properties(
     collection_name="my_collection",
@@ -985,7 +953,7 @@ client.load_collection(LoadCollectionRequest::builder().collection_name("my_coll
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->ReleaseCollection(milvus::ReleaseCollectionRequest()
                                             .WithCollectionName("my_collection"));
 if (!status.IsOk()) {
@@ -1016,7 +984,7 @@ await client.releaseCollection({
     collection_name: "my_collection"
 });
 
-// Ensure that the collection has already been released 
+// Ensure that the collection has already been released
 // and run the following
 await client.alterCollectionProperties({
     collection_name: "my_collection",
@@ -1094,10 +1062,11 @@ curl --request POST \
 --header "Request-Timeout: 10" \
 -d '{
     "collectionName": "my_collection"
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 コレクションのプロパティを変更するにはコレクションをリリースし、変更を反映するにはコレクションを再ロードする必要があります。

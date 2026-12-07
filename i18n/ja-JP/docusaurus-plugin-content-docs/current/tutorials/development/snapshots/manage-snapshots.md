@@ -1,17 +1,18 @@
 ---
-title: "スナップショットの管理（SDK） | Cloud"
+title: "スナップショットの管理 | Cloud"
 slug: /manage-snapshots
-sidebar_label: "スナップショットの管理（SDK）"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このガイドでは、以下を含むスナップショットの作成と管理の方法について説明します | Cloud"
+description: "スナップショットの作成、一覧表示、詳細表示、ピン留め、復元、削除、および復元ジョブの監視方法について説明します。 | Cloud"
 type: origin
-token: J0jDwYQb8il1biknRo4cazHPn5d
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-manage-snapshots
+sidebar_label: "スナップショットの管理（SDK）"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/manage-snapshots.md"
 
 ---
 
@@ -19,39 +20,33 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# スナップショットの管理（SDK）
+# スナップショットの管理
 
 このガイドでは、スナップショットの作成と管理の方法を、以下を含めて説明します。
 
-- [スナップショットの作成](./manage-snapshots#create-snapshot),
+- [スナップショットの作成](#create-snapshot)、
+- [スナップショットの一覧表示](#list-snapshots)、
+- [スナップショットの詳細表示](#describe-snapshot)、
+- [スナップショットデータのPin/unpin](#pinunpin-snapshot-data)、
+- [スナップショットの復元](#restore-snapshot)、
+- [スナップショットの削除](#drop-snapshot)、
 
-- [スナップショットの一覧表示](./manage-snapshots#list-snapshots),
-
-- [スナップショットの詳細表示](./manage-snapshots#describe-snapshot),
-
-- [スナップショットデータのPin/unpin](./manage-snapshots#pinunpin-snapshot-data),
-
-- [スナップショットの復元](./manage-snapshots#restore-snapshot),
-
-- [スナップショットの削除](./manage-snapshots#drop-snapshot),
-
-- [復元ジョブの一覧表示](./manage-snapshots#list-restoration-jobs)、および
-
-- [復元状態の取得](./manage-snapshots#get-restoration-state)。
-
-<Admonition type="info" title="Note">
-
-この機能は、Dedicated クラスターでのみ利用できます。
-
-</Admonition>
+- [復元ジョブの一覧表示](#list-restoration-jobs)、および
+- [復元状態の取得](#get-restoration-state)。
 
 ## スナップショットの作成\{#create-snapshot}
 
 スナップショットを作成する前に、データ損失の可能性を避けるため、対象コレクションへのデータ書き込みを停止し、`flush()` を呼び出すことをお勧めします。
 
+<Admonition type="info" icon="📘" title="Notes">
+
 `flush()` の呼び出しは必須ではありませんが、データ損失を避けるために強くお勧めします。これを省略した場合、スナップショットにはすでにフラッシュされたデータのみが含まれます。
 
+</Admonition>
+
 スナップショットに名前を付ける際は、`"daily_backup_20240101"` や `"v2.1_production_release"` のような明確で説明的な名前を使用し、`"backup1"` や `"test"` のような一般的な用語は避けてください。スナップショット名を適切に使用して、バージョン、環境、ステージ間でスナップショットを区別します。
+
+オプションの `compactionProtectionSeconds` 値を指定することもできます。作成後、指定した秒数の間、スナップショットが参照するセグメントは Compaction から保護されるため、スナップショットの基盤となるファイルがバックグラウンドの Compaction によってマージされて失われることはありません（例えば、スナップショットをエクスポートする前などに有用です）。デフォルトの `0` では保護が無効になります。
 
 以下のコード例では、`my_collection` という名前のコレクションがすでに存在することを前提としています。
 
@@ -184,7 +179,7 @@ client.create_snapshot(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <memory>
@@ -294,11 +289,14 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## スナップショットの一覧表示\{#list-snapshots}
 
-既存のスナップショットの名前を一覧表示できます。
+コレクション内のスナップショットの名前を一覧表示できます。
+
+スナップショット名はそれぞれのコレクション内で一意であり、複数のコレクションで同じスナップショット名を使用できるため、SDK 呼び出しと RESTful API リクエストのどちらでも、コレクション名が常に必要です。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -353,7 +351,7 @@ println!("{:?}", snapshots);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // List snapshots for collection
 milvus::ListSnapshotsResponse snapshots;
 status = client->ListSnapshots(milvus::ListSnapshotsRequest()
@@ -409,7 +407,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
+
+RESTful API のレスポンスでは、一覧エンドポイントはスナップショット名とともに `snapshotSummaries` 配列も返します。各サマリーには、スナップショットの `name`、`description`、`createTs`（ハイブリッドタイムスタンプ）、および `createUtcTs`（Unix ミリ秒）が含まれ、最新のものから順に並んでいます。これにより、各スナップショットを個別に詳細表示しなくても、スナップショットのメタデータを確認できます。
 
 ## スナップショットの詳細表示\{#describe-snapshot}
 
@@ -477,7 +478,7 @@ println!("{:?}", snapshot_info);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Describe a snapshot
 milvus::DescribeSnapshotResponse snapshot_info;
 status = client->DescribeSnapshot(milvus::DescribeSnapshotRequest()
@@ -537,7 +538,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
+
+スナップショットの詳細には、スナップショットに含まれるパーティションと、スナップショットがエクスポートされた後はスナップショットメタデータのオブジェクトストレージ上の場所（RESTful API レスポンスでは `s3Location` として返されます）が含まれます。
 
 ## スナップショットデータのPin/unpin\{#pinunpin-snapshot-data}
 
@@ -622,7 +626,7 @@ client.unpin_snapshot_data(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Pin snapshot data
 milvus::PinSnapshotDataResponse pin_resp;
 status = client->PinSnapshotData(milvus::PinSnapshotDataRequest()
@@ -706,6 +710,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## スナップショットの復元\{#restore-snapshot}
@@ -715,11 +720,8 @@ curl --request POST \
 復元では、データインポートの代わりに **copy-segment** メカニズムが使用されるため、次の理由でより効率的です。
 
 - スナップショットストレージからセグメントファイル（binlogs、deltalogs、インデックスファイル）を直接コピーします
-
 - フィールド ID とインデックス ID を保持し、既存のデータファイルとの互換性を確保します
-
 - データの書き換えとインデックスの再構築を回避し、復元時間を大幅に短縮します
-
 - 従来のバックアップおよび復元方法と比較して、10〜100 倍のパフォーマンス向上を実現します
 
 スナップショットを復元するには、次の手順に従います。
@@ -786,7 +788,7 @@ println!("job id: {}", job_id);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Restore snapshot to new collection
 milvus::RestoreSnapshotResponse restore_resp;
 status = client->RestoreSnapshot(milvus::RestoreSnapshotRequest()
@@ -846,9 +848,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-復元ジョブの進行状況の監視方法については、復元の進行状況の監視を参照してください。
+復元ジョブの進行状況を監視する方法については、[復元状態の取得](#get-restoration-state) を参照してください。
 
 ## スナップショットの削除\{#drop-snapshot}
 
@@ -905,7 +908,7 @@ client.drop_snapshot(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->DropSnapshot(milvus::DropSnapshotRequest()
                                      .WithCollectionName("my_collection")
                                      .WithSnapshotName("backup_20240101"));
@@ -955,11 +958,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## 復元ジョブの一覧表示\{#list-restoration-jobs}
 
-この API を使用して、対象コレクションに対してすでに作成されたスナップショットの一覧を取得できます。
+この API を使用すると、通常のスナップショット復元と外部スナップショット復元の両方を含む、スナップショット復元ジョブの一覧を取得できます。コレクション名を指定した場合は、そのコレクションを対象とするジョブのみが返されます。指定しない場合は、すべての復元ジョブが一覧表示されます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1026,7 +1030,7 @@ for job in jobs.jobs() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // List all restore jobs
 milvus::ListRestoreSnapshotJobsResponse jobs;
 status = client->ListRestoreSnapshotJobs(milvus::ListRestoreSnapshotJobsRequest()
@@ -1083,6 +1087,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## 復元状態の取得\{#get-restoration-state}
@@ -1157,7 +1162,7 @@ println!("Progress: {}%", state.job_info().get_progress());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Get restoration state
 milvus::GetRestoreSnapshotStateResponse state;
 status = client->GetRestoreSnapshotState(milvus::GetRestoreSnapshotStateRequest()
@@ -1216,4 +1221,5 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>

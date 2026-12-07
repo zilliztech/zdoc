@@ -1,21 +1,21 @@
 ---
 title: "検索アグリゲーション | Cloud"
 slug: /search-aggregation
-sidebar_label: "検索アグリゲーション"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "買い物客が「日常のトレーニング用の黒いランニングシューズ」を検索すると、近似最近傍（ANN）検索はベクトル類似度で商品をランク付けし、フラットな Top-K リストを返します。結果は関連性が高い一方で重複することがあり、以下の例では最初の 6 件の結果のうち 4 件が Brand A の商品で、Brand B と Brand C はそれぞれ 1 回だけ表示されます。 | Cloud"
+description: "ベクトル検索結果をバケットにグループ化し、バケットごとのメトリクスを計算し、バケットを並べ替えて、代表ヒットを返します。 | Cloud"
 type: origin
-token: Fighwx5zFiwaoIkV4q5cAJ1enDg
-sidebar_position: 7
 displayed_sidebar: default
+token: shared-search-aggregation
+sidebar_label: "検索アグリゲーション"
+sidebar_position: 7
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/search-aggregation.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -27,19 +27,19 @@ import TabItem from '@theme/TabItem';
 
 検索アグリゲーションは、保持された ANN 候補を、選択したスカラーフィールドに基づいてバケットに整理します。この例では、各ブランドが個別のバケットになります。Zilliz Cloud は各バケットの統計を計算し、バケットを並べ替え、代表的な商品を関連付けることができます。アプリケーションは、このバケット優先のレスポンスを `result.agg_buckets` を通じて利用します。
 
-![CPHkwKQTRhuEQKbsxdacRZuCnVe](https://zdoc-images.s3.us-west-2.amazonaws.com/CPHkwKQTRhuEQKbsxdacRZuCnVe.png)
+![フラットなランニングシューズの検索結果が、比較可能なブランドバケットのセットになります](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/e061c5e4ebfc4224710bb4ffc87b86e84e4c32c4723d53c1528e993fed3869aa.png)
 
 検索アグリゲーションは、コレクション全体を対象とする正確なアグリゲーションを実行しません。バケットの存在、件数、メトリクス、並べ替え、代表ヒットは、ANN ステージとグループ化ステージで保持された候補に依存します。
 
 ## 仕組み\{#how-it-works}
 
-![Edbbw7oulhszR2baU7BcsjiMntf](https://zdoc-images.s3.us-west-2.amazonaws.com/Edbbw7oulhszR2baU7BcsjiMntf.png)
+![バケットキーでグループ化され、件数、メトリクス、代表ヒットとともに返される ANN 候補](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/ed25d82b1b44f836367b03076c70a59715e6c0f3b8920112802529698d25a235.png)
 
 1. **候補を取得します。** Zilliz Cloud は ANN 検索を実行して、クエリベクトルに最も近いエンティティを検索します。次にグループ化ステージで、完全な複合キーごとに上限付きの候補数を保持します。このキーごとの候補数は、アグリゲーションツリー内のどこかで指定された最大の `TopHits.size`、またはどのレベルでも `top_hits` が設定されていない場合は `1` です。
 
-1. **バケットを構築します。** `SearchAggregation.fields` パラメーターはバケットキーを定義します。フィールド値の一意の組み合わせごとに、個別のキーが作成されます。図では、`fields=["brand"]` によって `(Brand A)`、`(Brand B)`、`(Brand C)` のバケットキーが作成されます。同じキーを持つ保持候補は同じバケットに属し、その `count` に寄与します。`SearchAggregation.size` は、Zilliz Cloud が返すバケット数を制限します。
+2. **バケットを構築します。** `SearchAggregation.fields` はバケットキーを定義します。フィールド値の一意の組み合わせごとに、個別のキーが作成されます。図では、`fields=["brand"]` によって `(Brand A)`、`(Brand B)`、`(Brand C)` というバケットキーが作成されます。同じキーを持つ保持候補は同じバケットに属し、その `count` に寄与します。`SearchAggregation.size` は、Zilliz Cloud が返すバケット数を制限します。
 
-1. **結果を計算して返します。** 返される各バケットには、そのキーと保持候補数が含まれます。Zilliz Cloud は、設定されたメトリクスの計算、バケットの並べ替え、代表エンティティの返却、子バケットの構築も実行できます。`result.agg_buckets` 内の各 `AggregationBucket` は、`key`、`count`、`metrics`、`hits`、`sub_groups` を公開します。検索アグリゲーションが有効な場合、通常の検索ヒットリストは空になります。
+3. **結果を計算して返します。** 返される各バケットには、そのキーと保持候補数が含まれます。Zilliz Cloud は、設定されたメトリクスの計算、バケットの並べ替え、代表エンティティの返却、子バケットの構築も実行できます。`result.agg_buckets` 内の各 `AggregationBucket` は、`key`、`count`、`metrics`、`hits`、`sub_groups` を公開します。検索アグリゲーションが有効な場合、通常の検索ヒットリストは空になります。
 
 図では、`TopHits.size=4` によりキーごとの候補数が 4 に設定されるため、保持された 4 つの Brand A 候補から `count: 4` が生成されます。完了した Brand A カードには、図を簡潔に保つため、返された 4 つの代表ヒットのうち 2 つだけが表示されています。
 
@@ -51,11 +51,11 @@ import TabItem from '@theme/TabItem';
 
 - **ネストされたアグリゲーション:** 1 つのリクエストには、1 つのルート `SearchAggregation` と最大 3 つのネストされた `sub_aggregation` レベルを含めることができ、合計で最大 4 レベルになります。すべてのレベルを通じて、バケットキーの作成に使用できるフィールドは最大 10 個です。
 
-- **バケットキーの作成に使用するフィールド。** `SearchAggregation.fields` パラメーターは、ブール値、整数、`VARCHAR`、`TIMESTAMPTZ` の各フィールドをサポートします。`FLOAT`、`DOUBLE`、`ARRAY`、`JSON`、`GEOMETRY`、`TEXT`、ベクトル、動的フィールドはサポートしません。
+- **バケットキーの作成に使用するフィールド:** `SearchAggregation.fields` は、Boolean、整数、`VARCHAR`、`TIMESTAMPTZ` の各フィールドをサポートします。`FLOAT`、`DOUBLE`、`ARRAY`、`JSON`、`GEOMETRY`、`TEXT`、ベクトル、動的フィールドはサポートしません。
 
-- **メトリクスフィールド。** `count` 操作は `"*"` または `JSON` 以外の非動的フィールドを受け入れ、フィールドが指定されている場合は `NULL` 値をスキップします。`sum` と `avg` は整数および浮動小数点フィールドを受け入れます。`min` と `max` はさらに文字列および `TIMESTAMPTZ` フィールドを受け入れます。
+- **メトリクスフィールド:** `count` は `"*"` または `JSON` 以外の非動的フィールドを受け入れ、フィールドを指定した場合は `NULL` 値をスキップします。`sum` と `avg` は整数および浮動小数点フィールドを受け入れます。`min` と `max` はさらに文字列フィールドと `TIMESTAMPTZ` フィールドを受け入れます。
 
-- **Top Hits の並べ替えフィールド。** `TopHits.sort` パラメーターは、比較可能なブール値、整数、浮動小数点、文字列、`TIMESTAMPTZ` の各フィールドに加えて `_score` を受け入れます。`ARRAY`、`JSON`、`GEOMETRY`、ベクトル、動的フィールドはサポートしません。
+- **Top Hits の並べ替えフィールド:** `TopHits.sort` は、比較可能な Boolean、整数、浮動小数点、文字列、`TIMESTAMPTZ` フィールドに加えて `_score` を受け入れます。`ARRAY`、`JSON`、`GEOMETRY`、ベクトル、動的フィールドはサポートしません。
 
 - **候補数:** アグリゲーションツリー内の最大の `TopHits.size` は、完全な複合キーごとに保持される候補数でもあります。どのレベルでも `top_hits` が設定されていない場合、Zilliz Cloud はキーごとに 1 つの候補を保持します。バケットの `count` とメトリクスはこれらの保持候補から計算されるため、`TopHits.size` を変更すると値が変わる可能性があります。
 
@@ -63,21 +63,27 @@ import TabItem from '@theme/TabItem';
 
 - **繰り返しフィールド:** 同じフィールドを複数の `SearchAggregation.fields` リストに含めることはできません。たとえば、ルートアグリゲーションで `fields=["category"]` を使用する場合、ネストされた `sub_aggregation` でも `fields=["category"]` を使用することはできません。
 
-- **サポートされない組み合わせ:** 検索アグリゲーションは、ゼロ以外の `offset`、Search Iterators、Hybrid Search、Highlighter、Grouping Search と組み合わせることはできません。トップレベルの `offset` 値 `0` は、パラメーターを省略するのと同じです。REST v2 プロトコルレベルでは、`searchAggregation` と `ids` を同時に指定できません。
+- **サポートされない組み合わせ:** 検索アグリゲーションは、0 以外の `offset`、Search Iterators、Hybrid Search、Highlighter、Grouping Search と組み合わせることはできません。トップレベルの `offset` の値 `0` は、パラメーターを省略するのと同じです。REST v2 の検索リクエストでは、`searchAggregation` と `ids` を同時に指定できません。
 
-- **返されるエントリ数。** 計算された結果エントリの最大数を 10,000 以下に保ってください。サーバーは、この最大値を `number of query vectors × product of the effective search_size at every aggregation level × largest TopHits.size at any level` として計算します。
+- **返されるエントリ数:** デフォルトでは、リクエストで計算される結果エントリの最大数が 10,000 を超えると、Zilliz Cloud は検索アグリゲーションリクエストを拒否します。このしきい値は `proxy.maxSearchAggregationResultEntries` で制御されます。このチェックを無効にするには、設定値を `0` または負の数に設定します。
 
-    どのレベルでも `TopHits` が設定されていない場合は、最後の係数に `1` を使用します。たとえば、クエリベクトル 1 つ、ルートバケット 10 個、ルートバケットごとに子バケット 5 個、子バケットごとにヒット 2 個の場合、計算される最大値は `1 × 10 × 5 × 2 = 100` です。
+  Zilliz Cloud は、この最大値を次のように計算します：
+
+  `number of query vectors × product of the effective search_size at every aggregation level × largest TopHits.size at any level`
+
+  このサーバー側の計算では、各レベルの有効な `search_size` は、明示的に設定された `search_size`、または `search_size` が省略された場合はそのレベルの `size` です。このガイドで使用する PyMilvus API は現在 `search_size` を公開していないため、PyMilvus リクエストはこの計算に各レベルの `size` を使用します。どのレベルでも `TopHits` が設定されていない場合は、最後の係数に `1` を使用します。たとえば、クエリベクトル1つ、ルートバケット 10 個、ルートバケットごとに子バケット 5 個、子バケットごとにヒット 2 個の場合、計算される最大値は次のようになります：
+
+  `1 × 10 × 5 × 2 = 100`
 
 ## 検索アグリゲーションの使用方法\{#use-search-aggregation}
 
 目的に応じて例を選択してください：
 
 | 参照先 | 説明 | 主な設定 |
-| --- | --- | --- |
-| [バケットを比較して並べ替える](./search-aggregation#compare-and-sort-buckets) | バケットごとの統計を計算してバケットを比較し、メトリクス、件数、またはキーで返されたバケットを並べ替えます。 | `fields`, `size`, `metrics`, `order` |
-| [各バケットから代表的な結果を表示する](./search-aggregation#show-representative-results-from-each-bucket) | 各バケットから限られた数のエンティティを返し、それらのエンティティをスカラーフィールドまたはベクトルスコアで個別に並べ替えます。 | `top_hits`, `TopHits.size`, `TopHits.sort` |
-| [複数のレベルで結果をグループ化する](./search-aggregation#group-results-at-multiple-levels) | 結果を親と子のバケットレベルに整理し、複数のディメンションを順番に分析します。 | `sub_aggregation` |
+|---|---|---|
+| [バケットを比較して並べ替える](#compare-and-sort-buckets) | バケットごとの統計を計算してバケットを比較し、メトリクス、件数、またはキーで返されたバケットを並べ替えます。 | `fields`, `size`, `metrics`, `order` |
+| [各バケットから代表的な結果を表示する](#show-representative-results-from-each-bucket) | 各バケットから限られた数のエンティティを返し、それらのエンティティをスカラーフィールドまたはベクトルスコアで個別に並べ替えます。 | `top_hits`, `TopHits.size`, `TopHits.sort` |
+| [複数のレベルで結果をグループ化する](#group-results-at-multiple-levels) | 結果を親と子のバケットレベルに整理し、複数のディメンションを順番に分析します。 | `sub_aggregation` |
 
 以下の例では、ブランド、カテゴリ、色、価格、評価のフィールドを持つ商品コレクションを使用します。すべてのブランド名、商品名、価格、評価、検索結果は合成のサンプルデータです。以下のセクションを展開して、コレクションを作成し、共有の検索変数を定義してください。
 
@@ -529,7 +535,7 @@ client.load_collection(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <memory>
@@ -590,7 +596,7 @@ if (!status.IsOk()) {
 import { DataType, MilvusClient } from '@zilliz/milvus2-sdk-node';
 
 const client = new MilvusClient({
-  address: 'YOUR_CLUSTER_ENDPOINT', username: 'root', password: 'Milvus',
+  address: 'YOUR_CLUSTER_ENDPOINT', token: 'YOUR_CLUSTER_TOKEN',
 });
 const collectionName = 'product_search_aggregation';
 
@@ -720,6 +726,7 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" --h
 ```
 
 </TabItem>
+
 </Tabs>
 
 </details>
@@ -808,7 +815,7 @@ let aggregation = SearchAggregation::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchAggregationPtr aggregation = std::make_shared<milvus::SearchAggregation>();
 aggregation->WithFields({"brand"}).
     WithSize(3).
@@ -889,6 +896,7 @@ search "$payload"
 ```
 
 </TabItem>
+
 </Tabs>
 
 オブジェクトを `MilvusClient.search()` の `search_aggregation` パラメーターに渡します：
@@ -998,7 +1006,7 @@ println!("{:?}", result.results().get_agg_buckets());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchResponse search_resp;
 status = client->Search(milvus::SearchRequest()
                             .WithCollectionName("product_search_aggregation")
@@ -1105,6 +1113,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 `search_aggregation` が設定されている場合、PyMilvus は `result[0]` に通常のエンティティヒットを返しません。代わりに、`result.agg_buckets[0]` からバケットレスポンスを読み取ってください。`output_fields` パラメーターは、返される各 `AggregationHit.fields` マッピングに表示されるスカラーフィールドを制御します。Zilliz Cloud は、`output_fields` にリストされていないメトリクスソースフィールドと並べ替えフィールドを引き続き使用できます。
@@ -1113,62 +1122,73 @@ curl --request POST \
 
 <summary>サンプルのバケット出力を表示する</summary>
 
-次の出力は上記のリクエストから取得し、読みやすくするために JSON としてシリアル化したものです。PyMilvus は JSON ではなく `AggregationBucket` オブジェクトを返します。`key` の値は、`fields` に 1 つのフィールドしか含まれていない場合でも、常にキーコンポーネントの順序付きリストです。これにより、複合キーのフィールド順が保持されます。
+以下のレスポンスは、上記のリクエストから取得し、読みやすくするために JSON としてシリアル化したものです。PyMilvus は JSON ではなく `AggregationBucket` オブジェクトを返し、各キーコンポーネントを `field_name`/`field_id`/`value` の辞書として公開します。どちらの場合も、`fields` にフィールドが1つしか含まれていない場合でも、`key` の値は常にキーコンポーネントの順序付きリストです。これにより、複合キーのフィールド順が保持されます。
 
 ```json
-[
-  {
-    "key": [
-      {
-        "field_id": 103,
-        "field_name": "brand",
-        "value": "Brand B"
-      }
-    ],
-    "count": 1,
-    "metrics": {
-      "product_count": 1,
-      "avg_price": 159.99,
-      "min_price": 159.99
-    },
-    "hits": [],
-    "sub_groups": []
-  },
-  {
-    "key": [
-      {
-        "field_id": 103,
-        "field_name": "brand",
-        "value": "Brand A"
-      }
-    ],
-    "count": 1,
-    "metrics": {
-      "product_count": 1,
-      "avg_price": 129.99,
-      "min_price": 129.99
-    },
-    "hits": [],
-    "sub_groups": []
-  },
-  {
-    "key": [
-      {
-        "field_id": 103,
-        "field_name": "brand",
-        "value": "Brand C"
-      }
-    ],
-    "count": 1,
-    "metrics": {
-      "product_count": 1,
-      "avg_price": 119.99,
-      "min_price": 119.99
-    },
-    "hits": [],
-    "sub_groups": []
-  }
-]
+{
+  "aggTopks": [
+    3
+  ],
+  "code": 0,
+  "cost": 0,
+  "data": [
+    {
+      "buckets": [
+        {
+          "count": 1,
+          "hits": [],
+          "key": [
+            {
+              "fieldId": 103,
+              "fieldName": "brand",
+              "value": "Brand B"
+            }
+          ],
+          "metrics": {
+            "avg_price": 159.99,
+            "min_price": 159.99,
+            "product_count": 1
+          },
+          "subGroups": []
+        },
+        {
+          "count": 1,
+          "hits": [],
+          "key": [
+            {
+              "fieldId": 103,
+              "fieldName": "brand",
+              "value": "Brand A"
+            }
+          ],
+          "metrics": {
+            "avg_price": 129.99,
+            "min_price": 129.99,
+            "product_count": 1
+          },
+          "subGroups": []
+        },
+        {
+          "count": 1,
+          "hits": [],
+          "key": [
+            {
+              "fieldId": 103,
+              "fieldName": "brand",
+              "value": "Brand C"
+            }
+          ],
+          "metrics": {
+            "avg_price": 119.99,
+            "min_price": 119.99,
+            "product_count": 1
+          },
+          "subGroups": []
+        }
+      ]
+    }
+  ]
+}
 ```
 
 </details>
@@ -1178,7 +1198,7 @@ curl --request POST \
 設定は次のように読み取ります：
 
 | 設定 | 制御する内容 | この例 |
-| --- | --- | --- |
+|---|---|---|
 | `fields` | Zilliz Cloud がバケットキーを作成する方法 | 個別の `brand` 値ごとに 1 つのバケットを作成します。 |
 | `size` | 返されるバケットの最大数 | 最大 3 つのブランドバケットを返します。 |
 | `metrics` | 各バケットに対して計算される統計 | 商品数、平均価格、最小価格を計算します。 |
@@ -1192,10 +1212,10 @@ curl --request POST \
 
 <summary>メトリクスと並べ替えの規則</summary>
 
-各 `SearchAggregation.metrics` エントリは、ユーザー定義のエイリアスを操作とそのソースにマッピングします：
+`SearchAggregation.metrics` の各エントリは、ユーザー定義のエイリアスを `{operation: source}` にマッピングします：
 
 | ソース | サポートされる操作 | 動作 |
-| --- | --- | --- |
+|---|---|---|
 | `JSON` 以外の非動的フィールド | `count` | ソースフィールドが `NULL` でない保持候補をカウントします。 |
 | 整数または浮動小数点フィールド | `sum`, `avg`, `min`, `max` | null でない保持値に対して計算します。 |
 | 文字列または `TIMESTAMPTZ` フィールド | `min`, `max` | null でない保持値の最小値または最大値を選択します。 |
@@ -1205,7 +1225,7 @@ curl --request POST \
 `SearchAggregation.order` は次のキーを受け入れます：
 
 | 並べ替えキー | 意味 |
-| --- | --- |
+|---|---|
 | メトリクスエイリアス | `avg_price` など、同じアグリゲーションレベルで `metrics` 内で計算された値で並べ替えます。 |
 | `_count` | 各バケット内の保持候補数で並べ替えます。 |
 | `_key` | `_key` という名前のコレクションフィールドではなく、バケットキーで並べ替えます。 |
@@ -1265,7 +1285,7 @@ let aggregation = SearchAggregation::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchAggregationPtr aggregation = std::make_shared<milvus::SearchAggregation>();
 aggregation->WithFields({"brand"}).
     WithSize(3).
@@ -1318,6 +1338,7 @@ search "$payload"
 ```
 
 </TabItem>
+
 </Tabs>
 
 `L2` の場合は、最小の `_score` 値を計算し、メトリクスエイリアスを昇順で並べ替えて、距離が最も小さいバケットが最初に来るようにします。
@@ -1376,7 +1397,7 @@ let aggregation = SearchAggregation::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchAggregationPtr aggregation = std::make_shared<milvus::SearchAggregation>();
 aggregation->WithFields({"brand", "color"}).WithSize(6);
 ```
@@ -1420,13 +1441,14 @@ search "$payload"
 ```
 
 </TabItem>
+
 </Tabs>
 
 この設定では、`(Brand A, black)`、`(Brand A, blue)`、`(Brand B, white)` などのキーを生成できます。2 つのエンティティは、両方の値が一致する場合にのみ同じバケットを共有します。Zilliz Cloud はリストの順序を保持するため、`brand` が最初のキーコンポーネントで、`color` が 2 番目になります。`order` で `_key` を使用すると、Zilliz Cloud は複合キーコンポーネントを同じ順序で比較します。複数の文字列を 1 つのフラットリストで渡してください。ネストされたリストはサポートされません。
 
-`size=6` は、このアグリゲーションレベルで返される複合バケットの最大数です。サンプルデータには 5 つの異なるブランドと色の組み合わせが含まれているため、5 つすべてを返すことができます。[返されるエントリ数の制限](./search-aggregation#limits)では、このリクエストは `1 query vector × 6 buckets × 1 = 6` の設定済み結果エントリに寄与します。
+`size=6` は、このアグリゲーションレベルで返される複合バケットの最大数です。サンプルデータには 5つの異なるブランドと色の組み合わせが含まれているため、5つすべてを返すことができます。[返されるエントリ数の上限](#limits)では、このリクエストは `1 query vector × 6 buckets × 1 = 6` の設定済み結果エントリを加算します。
 
-1 つの `SearchAggregation.fields` リスト内の複数のフィールドは、そのアグリゲーションレベルで複合バケットキーを作成します。親子のバケット階層を作成するには、[ネストされたアグリゲーション](./search-aggregation#group-results-at-multiple-levels)を使用します。
+1つの `SearchAggregation.fields` リストに複数のフィールドを指定すると、そのアグリゲーションレベルで複合バケットキーが作成されます。親子のバケット階層を作成するには、[ネストされたアグリゲーション](#group-results-at-multiple-levels) を使用します。
 
 </details>
 
@@ -1501,7 +1523,7 @@ let aggregation = SearchAggregation::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::AggregationTopHitsPtr top_hits = std::make_shared<milvus::AggregationTopHits>();
 top_hits->WithSize(2).
     WithSorts({
@@ -1570,66 +1592,63 @@ search "$payload"
 ```
 
 </TabItem>
+
 </Tabs>
 
 <details>
 
 <summary>代表的なヒットを含むバケットを表示する</summary>
 
-次の Brand A バケットは、上記のリクエストから取得し、読みやすくするために JSON としてシリアル化したものです。
+以下の Brand A バケットは、上記のリクエストから取得し、読みやすくするために JSON としてシリアル化したものです。REST レスポンスでは、各ヒットには、プライマリキーフィールドの名前（ここでは `id`）に対応するプライマリキー、`distance` としての類似度スコア、およびヒットオブジェクトにフラット化された要求済みの出力フィールドが含まれます。
 
 ```json
 {
+  "count": 2,
+  "hits": [
+    {
+      "brand": "Brand A",
+      "category": "running_shoes",
+      "color": "black",
+      "distance": 0.99976647,
+      "id": 1,
+      "in_stock": true,
+      "name": "Runner A1",
+      "price": 129.99,
+      "rating": 4.7
+    },
+    {
+      "brand": "Brand A",
+      "category": "running_shoes",
+      "color": "blue",
+      "distance": 0.99970484,
+      "id": 2,
+      "in_stock": true,
+      "name": "Trail A2",
+      "price": 139.99,
+      "rating": 4.6
+    }
+  ],
   "key": [
     {
-      "field_id": 103,
-      "field_name": "brand",
+      "fieldId": 103,
+      "fieldName": "brand",
       "value": "Brand A"
     }
   ],
-  "count": 2,
   "metrics": {},
-  "hits": [
-    {
-      "pk": 1,
-      "score": 0.99976646900177,
-      "fields": {
-        "brand": "Brand A",
-        "category": "running_shoes",
-        "color": "black",
-        "in_stock": true,
-        "name": "Runner A1",
-        "price": 129.99,
-        "rating": 4.7
-      }
-    },
-    {
-      "pk": 2,
-      "score": 0.9997048377990723,
-      "fields": {
-        "brand": "Brand A",
-        "category": "running_shoes",
-        "color": "blue",
-        "in_stock": true,
-        "name": "Trail A2",
-        "price": 139.99,
-        "rating": 4.6
-      }
-    }
-  ],
-  "sub_groups": []
+  "subGroups": []
 }
 ```
 
 </details>
 
 | パラメーター | 目的 |
-| --- | --- |
+|---|---|
 | `top_hits` | 任意。このアグリゲーションレベルの代表エンティティを設定します。省略した場合、`bucket.hits` は空になり、キーごとの候補数はデフォルトで 1 になります。 |
 | `TopHits.size` | 選択した各バケットから最大 2 つの代表エンティティを返し、アグリゲーションツリー全体のキーごとの候補数を 2 に設定します。 |
 | `TopHits.sort` | リストされた条件を使用して、各バケット内のエンティティを並べ替えます。 |
 
-アプリケーションで代表エンティティが必要な場合、または件数とメトリクスにより広いキーごとの候補ウィンドウが必要な場合は、`top_hits` を設定します。`TopHits.size` を大きくすると、候補数と [制限事項](./search-aggregation#limits)の最大返却エントリ数の計算値の両方が増加します。
+アプリケーションで代表エンティティが必要な場合、または件数とメトリクスにキーごとにより広い候補の範囲が必要な場合は、`top_hits` を設定します。`TopHits.size` を大きくすると、候補数と、[制限事項](#limits)で計算される最大返却エントリ数の両方が増加します。
 
 `SearchAggregation.order` はバケットを並べ替え、`TopHits.sort` は各バケット内の保持エンティティを並べ替えます。並べ替え順は、`count` とメトリクス用に保持された候補を変更しません。`TopHits.sort` は、サポートされている比較可能なスカラーフィールド名と、ANN の類似度または距離を表す組み込みの `_score` フィールドを受け入れます。Zilliz Cloud は `sort` エントリを最初から最後まで評価します。この例では、商品を `rating` の高い順から低い順に並べ、2 つの評価が等しい場合にのみ `_score` を使用します。セットアップでは `COSINE` を使用しているため、`_score` の降順では類似度の高い商品が最初に配置されます。
 
@@ -1645,7 +1664,7 @@ search "$payload"
 
 次の設定では、キー `(running_shoes)` を持つカテゴリバケットを作成します。その親バケット内で、子アグリゲーションは `(Brand A)`、`(Brand B)`、`(Brand C)` などのキーを持つ個別のブランドバケットを作成します。
 
-```plaintext
+```text
 Parent bucket key:
 (running_shoes)
 
@@ -1751,7 +1770,7 @@ let aggregation = SearchAggregation::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchAggregationPtr sub = std::make_shared<milvus::SearchAggregation>();
 sub->WithFields({"brand"}).
     WithSize(3).
@@ -1856,6 +1875,7 @@ search "$payload"
 ```
 
 </TabItem>
+
 </Tabs>
 
 <details>
@@ -1866,49 +1886,47 @@ search "$payload"
 
 ```json
 {
+  "count": 4,
+  "hits": [],
   "key": [
     {
-      "field_id": 104,
-      "field_name": "category",
+      "fieldId": 104,
+      "fieldName": "category",
       "value": "running_shoes"
     }
   ],
-  "count": 4,
   "metrics": {
     "avg_price": 137.49,
     "product_count": 4
   },
-  "hits": [],
-  "sub_groups": [
+  "subGroups": [
     {
+      "count": 1,
+      "hits": [
+        {
+          "brand": "Brand B",
+          "category": "running_shoes",
+          "color": "white",
+          "distance": 0.99945426,
+          "id": 3,
+          "in_stock": true,
+          "name": "Runner B1",
+          "price": 159.99,
+          "rating": 4.8
+        }
+      ],
       "key": [
         {
-          "field_id": 103,
-          "field_name": "brand",
+          "fieldId": 103,
+          "fieldName": "brand",
           "value": "Brand B"
         }
       ],
-      "count": 1,
       "metrics": {
         "avg_rating": 4.8,
         "brand_count": 1
       },
-      "hits": [
-        {
-          "pk": 3,
-          "score": 0.9994542598724365,
-          "fields": {
-            "brand": "Brand B",
-            "category": "running_shoes",
-            "color": "white",
-            "in_stock": true,
-            "name": "Runner B1",
-            "price": 159.99,
-            "rating": 4.8
-          }
-        }
-      ],
-      "sub_groups": []
+      "subGroups": []
     }
   ]
 }
@@ -1923,9 +1941,7 @@ Zilliz Cloud はまず、`product_count` で並べ替えられた最大 2 つの
 上記の出力では：
 
 - ルートの `running_shoes` バケットには、子の複合キー全体で 4 つの保持候補が含まれています。その `metrics` には、ルートレベルの `avg_price` と `product_count` の値が含まれています。
-
 - ルートバケットの `sub_groups` リストには、子のブランドバケットが含まれています。表示されている Brand B バケットには、1 つの保持候補と、それ自体の `avg_rating` および `brand_count` の値が含まれています。
-
 - ルートアグリゲーションで `top_hits` を設定していないため、ルートバケットの `hits` リストは空です。`sub_aggregation` で `top_hits` が設定されているため、Brand B の子には代表ヒットが含まれています。
 
 ## FAQ\{#faq}
@@ -1947,7 +1963,7 @@ Zilliz Cloud はまず、`product_count` で並べ替えられた最大 2 つの
 アプリケーションの主要な結果形式に基づいて選択してください：
 
 | 主なニーズ | 推奨 | 使用するレスポンス |
-| --- | --- | --- |
+|---|---|---|
 | グループ化フィールド内の値の繰り返しが少ない標準的なランク付きエンティティリストを返す | [Grouping Search](./grouping-search) | 各クエリベクトルのフラットな検索ヒット |
 | キー、件数、メトリクス、並べ替え、代表ヒット、または子バケットを使用して、グループをバケットとして検査または比較する | 検索アグリゲーション | `result.agg_buckets` 内の `AggregationBucket` オブジェクト |
 

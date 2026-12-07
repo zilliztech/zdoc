@@ -1,7 +1,6 @@
 ---
 title: "主キー検索 | Cloud"
 slug: /primary-key-search
-sidebar_label: "主キー検索"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,9 +8,11 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "類似性検索を実行する際は、クエリベクトルが対象コレクションにすでに存在している場合でも、常に 1 つ以上のクエリベクトルを指定する必要があります。検索前にベクトルを取得することを避けるには、代わりに主キーを使用できます。 | Cloud"
 type: origin
-token: U7OvwHP3AiUWlckzIEKclLQQnPr
-sidebar_position: 8
 displayed_sidebar: default
+token: shared-primary-key-search
+sidebar_label: "主キー検索"
+sidebar_position: 8
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/primary-key-search.md"
 
 ---
 
@@ -27,11 +28,11 @@ import TabItem from '@theme/TabItem';
 
 E コマースプラットフォームでは、ユーザーがキーワードを入力すると、そのキーワードに一致する商品を取得できます。ユーザーが商品の詳細ページを表示すると、比較したいユーザーのために、プラットフォームはページ下部に類似商品の一覧も表示します。
 
-おすすめ商品は、キーワードまたは現在の商品との類似度によって並べ替えられます。これを実現するには、プラットフォームの開発者が実際の類似性検索の前に Milvus からキーワードまたは現在の商品のベクトル表現を取得する必要があります。これにより、プラットフォームと Milvus 間のラウンドトリップが増加し、大量の高次元浮動小数点数がネットワーク上で送信されることになります。
+おすすめ商品は、キーワードまたは現在の商品との類似度に基づいて並べ替えられます。これを実現するには、プラットフォーム開発者が実際の類似性検索の前に、キーワードまたは現在の商品のベクトル表現を Zilliz Cloud から取得する必要があります。そのため、プラットフォームと Zilliz Cloud 間のラウンドトリップが増加し、大量の高次元浮動小数点数がネットワーク経由で送信されることになります。
 
-アプリケーションと Milvus 間のインタラクションロジックを簡素化し、ラウンドトリップの回数を減らし、大量の高次元浮動小数点値のネットワーク送信を避けるには、主キー検索の使用を検討してください。
+アプリケーションと Zilliz Cloud の間のインタラクションロジックを簡素化し、ラウンドトリップの数を減らし、大量の高次元浮動小数点値をネットワーク経由で送信することを避けるには、主キー検索の使用を検討してください。
 
-主キー検索では、クエリベクトルを指定する必要はありません。代わりに、クエリベクトルを含むエンティティの主キー（`ids`）を指定します。 
+主キー検索では、クエリベクトルを指定する必要はありません。代わりに、クエリベクトルを含むエンティティの主キー（`ids`）を指定します。
 
 ## 制限と制約\{#limits-and-restrictions}
 
@@ -41,7 +42,9 @@ E コマースプラットフォームでは、ユーザーがキーワードを
 
 - 埋め込みリストを含む類似性検索では、引き続きクエリベクトルを取得し、埋め込みリストに整理してから検索を実行する必要があります。
 
-- 存在しない主キーや形式が正しくない主キーについては、Milvus がエラーを通知します。
+- RESTful API では、クエリベクトルの代わりに主キーを使用できません。
+
+- 存在しない主キーまたは形式が正しくない主キーがある場合、Zilliz Cloud はエラーを表示します。
 
 - 主キーとクエリベクトルは相互に排他的です。両方を指定した場合もエラーになります。
 
@@ -49,7 +52,7 @@ E コマースプラットフォームでは、ユーザーがキーワードを
 
 次の例では、指定したすべての Int64 ID が対象コレクション内に存在することを前提としています。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 主キーはフィルタリングには使用されず、ベクトルの取得にのみ使用されます。
 
@@ -58,6 +61,7 @@ E コマースプラットフォームでは、ユーザーがキーワードを
 ### 例 1: 基本的な主キー検索\{#example-1-basic-primary-key-search}
 
 基本的な主キー検索を実行するには、クエリベクトルを主キーに置き換えるだけです。
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -193,7 +197,7 @@ for result in res.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <vector>
@@ -303,7 +307,6 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/search" \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
 
 zilliz vector search \
@@ -318,11 +321,14 @@ zilliz vector search \
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ### 例 2: 主キーを使用したフィルター検索\{#example-2-filtered-search-using-primary-keys}
 
-次の例では、`color` と `likes` が対象コレクションでスキーマ定義された 2 つのフィールドであることを前提としています。 
+次の例では、color と likes が対象コレクションでスキーマ定義された 2 つのフィールドであることを前提としています。
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -416,7 +422,7 @@ for result in res.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto searchRequest = milvus::SearchRequest()
                          .WithCollectionName("my_collection")
                          // highlight-start
@@ -508,7 +514,6 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/search" \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
 
 zilliz vector search \
@@ -525,9 +530,12 @@ zilliz vector search \
 ```
 
 </TabItem>
+
 </Tabs>
 
+
 ### 例 3: 主キーを使用した範囲検索\{#example-3-range-search-using-primary-keys}
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -636,7 +644,7 @@ for result in res.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto searchRequest = milvus::SearchRequest()
                          .WithCollectionName("my_collection")
                          .WithAnnsField("vector")
@@ -732,7 +740,6 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/search" \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
 
 zilliz vector search \
@@ -753,11 +760,14 @@ zilliz vector search \
 ```
 
 </TabItem>
+
 </Tabs>
+
 
 ### 例 4: 主キーを使用したグループ化検索\{#example-4-grouping-search-using-primary-keys}
 
 次の例では、`docId` が対象コレクションでスキーマ定義されたフィールドであることを前提としています。
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -850,7 +860,7 @@ for result in res.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto searchRequest = milvus::SearchRequest()
                          .WithCollectionName("my_collection")
                          .WithAnnsField("vector")
@@ -941,7 +951,6 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/search" \
 <TabItem value='shell'>
 
 ```shell
-# Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
 
 zilliz vector search \
@@ -958,5 +967,6 @@ zilliz vector search \
 ```
 
 </TabItem>
+
 </Tabs>
 

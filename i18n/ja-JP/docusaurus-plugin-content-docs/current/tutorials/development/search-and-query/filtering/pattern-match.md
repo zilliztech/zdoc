@@ -26,7 +26,7 @@ import TabItem from '@theme/TabItem';
 
 <Admonition type="info" icon="📘" title="Notes">
 
-これらのフィルターは文字列値に一致します。アナライザーのトークンを変更したり、トークンベースの `TEXT_MATCH` や `PHRASE_MATCH` を有効にしたりすることはありません。これらのメカニズムについては、[Regex Analyzer Filter](./regex-filter) および [Text Match](https://milvus.io/docs/keyword-match.md) を参照してください。
+これらのフィルターは文字列値に一致します。アナライザーのトークンを変更したり、トークンベースの `TEXT_MATCH` および `PHRASE_MATCH` を有効にしたりするものではありません。これらのメカニズムについては、[正規表現アナライザーフィルター](./regex-filter) と [テキストマッチ](./text-match) を参照してください。
 
 </Admonition>
 
