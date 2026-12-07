@@ -206,6 +206,14 @@ function writeCurrentLocaleReports(site, { generatedAt = '2026-07-17T01:05:00.00
     removed_tokens: [],
     warnings: [],
   })
+  writeJson(report(`guides-${site}-mdx-structure-audit.json`), {
+    schema_version: 1,
+    generated_at: generatedAt,
+    roots: [`content/${site}`],
+    rules: ['procedures-ordered-list'],
+    summary: { scanned_files: site === 'en' ? 2210 : 2567, findings: 0 },
+    findings: [],
+  })
   const decision = assemblyDecision({ generated_at: generatedAt })
   writeJson(report('guides-assembly-decision.json'), decision)
   writeJson(report('guides-assembly-result.json'), {
@@ -245,9 +253,11 @@ test('collects complete site-qualified English and Chinese Guides report sets', 
     const notes = collectNotes()
     const markdown = notes.join('\n')
 
-    assert.equal(notes.length, 8)
+    assert.equal(notes.length, 10)
     assert.match(markdown, /# English Guides media/)
     assert.match(markdown, /# Chinese Guides media/)
+    assert.match(markdown, /# English Guides MDX structure audit/)
+    assert.match(markdown, /# Chinese Guides MDX structure audit/)
     assert.match(markdown, /# English Guides canonical link audit/)
     assert.match(markdown, /# Chinese Guides canonical link audit/)
     assert.match(markdown, /Broken references: 11/)
@@ -257,7 +267,7 @@ test('collects complete site-qualified English and Chinese Guides report sets', 
   })
 })
 
-test('uses only exact locale artifact links and emits the nine-note Build collection', () => {
+test('uses only exact locale artifact links and emits the eleven-note Build collection', () => {
   withTempCwd(() => {
     process.env.CARD_REPORT_STARTED_AT = '2026-07-17T01:00:00.000Z'
     process.env.CARD_GUIDES_REPORTS_ROOT = 'tmp/card-guides-reports'
@@ -274,7 +284,7 @@ test('uses only exact locale artifact links and emits the nine-note Build collec
     const chinese = notes.filter(note => /# Chinese Guides/.test(note)).join('\n')
     const markdown = notes.join('\n')
 
-    assert.equal(notes.length, 9)
+    assert.equal(notes.length, 11)
     assert.match(english, /actions\/runs\/123\/artifacts\/100/)
     assert.doesNotMatch(english, /artifacts\/101/)
     assert.match(chinese, /actions\/runs\/123\/artifacts\/101/)
@@ -861,5 +871,42 @@ test('shared publication summary ranks upstream pin lag and hides fully caught-u
     assert.match(note, /Max lag: current=5 next=3/);
     assert.match(note, /stale-both: current=5 next=2/);
     assert.doesNotMatch(note, /caught-up/);
+  });
+});
+
+test('MDX structure audit note reports scanned pages and malformed findings', () => {
+  withTempCwd(() => {
+    process.env.CARD_REPORT_STARTED_AT = '2026-07-17T01:00:00.000Z';
+    const directory = 'tmp/mdx-report';
+    fs.mkdirSync(directory, {recursive: true});
+    fs.writeFileSync(path.join(directory, 'guides-en-mdx-structure-audit.json'), JSON.stringify({
+      schema_version: 1,
+      generated_at: '2026-07-17T01:05:00.000Z',
+      roots: ['content/en'],
+      rules: ['procedures-ordered-list'],
+      summary: {scanned_files: 352, findings: 1},
+      findings: [{
+        rule: 'procedures-ordered-list',
+        file: 'content/en/byoc/create-pay-as-you-go-cluster.md',
+        slug: 'byoc/create-pay-as-you-go-cluster',
+        snippet: 'Create a project first.',
+        reason: 'missing-leading-ordered-list',
+      }],
+    }));
+
+    const note = require('./collect-build-card-notes').mdxStructureNote({directory, label: 'English Guides', site: 'en'});
+
+    assert.match(note, /# English Guides MDX structure audit/);
+    assert.match(note, /- Scanned files: 352/);
+    assert.match(note, /- Findings: 1/);
+    assert.match(note, /byoc\/create-pay-as-you-go-cluster: content\/en\/byoc\/create-pay-as-you-go-cluster\.md \[missing-leading-ordered-list\]/);
+    assert.match(note, /guides-en-mdx-structure-audit\.md/);
+  });
+});
+
+test('MDX structure audit note stays silent without a current report', () => {
+  withTempCwd(() => {
+    process.env.CARD_REPORT_STARTED_AT = '2026-07-17T01:00:00.000Z';
+    assert.equal(require('./collect-build-card-notes').mdxStructureNote({directory: 'tmp/missing', site: 'en'}), null);
   });
 });

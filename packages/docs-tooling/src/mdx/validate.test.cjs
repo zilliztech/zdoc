@@ -229,25 +229,30 @@ async function testValidationGuardFlagsUnnormalizedCodeTags() {
 }
 
 async function testValidationGuardFlagsMalformedProceduresBlocks() {
-    const malformed = [
-        '<Procedures>',
-        '',
-        'Intro text that should not be inside Procedures.',
-        '',
-        '1. Do the thing.',
-        '',
-        '</Procedures>',
-    ].join('\n');
-    const valid = [
-        '<Procedures>',
-        '',
-        '1. Do the thing.',
-        '',
-        '</Procedures>',
-    ].join('\n');
+    const cases = [
+        { name: 'multi-line ordered list', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', '', '</Procedures>'].join('\n') },
+        { name: 'tight ordered list', malformed: false, content: ['<Procedures>', '1. Do the thing.', '2. Do the next thing.', '</Procedures>'].join('\n') },
+        { name: 'attributes on the opening tag', malformed: false, content: ['<Procedures active={false}>', '', '1. Do the thing.', '', '</Procedures>'].join('\n') },
+        { name: 'prose before the list', malformed: true, reason: 'missing-leading-ordered-list', content: ['<Procedures>', '', 'Intro text that should not be inside Procedures.', '', '1. Do the thing.', '', '</Procedures>'].join('\n') },
+        { name: 'single-line block', malformed: true, reason: 'opening-tag-not-on-own-line', content: '<Procedures>1. Do the thing.</Procedures>\n' },
+        { name: 'closing tag glued to content', malformed: true, reason: 'closing-tag-not-on-own-line', content: ['<Procedures>', '1. Do the thing.</Procedures>', ''].join('\n') },
+        // MDX reports "Expected a closing tag for <Procedures> before the end of paragraph"
+        // here; the pre-#1874 pattern missed it because the opening tag had no newline.
+        { name: 'opening tag glued to content', malformed: true, reason: 'opening-tag-not-on-own-line', content: ['<Procedures>1. Do the thing.', '</Procedures>', ''].join('\n') },
+        { name: 'empty block', malformed: true, reason: 'empty-block', content: '<Procedures></Procedures>\n' },
+        { name: 'self-closing block', malformed: true, reason: 'self-closing-block', content: '<Procedures />\n' },
+        { name: 'fenced code example', malformed: false, content: ['```mdx', '<Procedures>', '1. Do the thing.</Procedures>', '```', ''].join('\n') },
+        { name: 'fenced self-closing example', malformed: false, content: ['```mdx', '<Procedures />', '```', ''].join('\n') },
+    ];
 
-    assert.equal(findMalformedProceduresBlocks(malformed).length, 1);
-    assert.equal(findMalformedProceduresBlocks(valid).length, 0);
+    for (const testCase of cases) {
+        const findings = findMalformedProceduresBlocks(testCase.content);
+        assert.equal(findings.length, testCase.malformed ? 1 : 0, testCase.name);
+        if (testCase.reason) assert.ok(findings[0].reason.includes(testCase.reason), `${testCase.name}: ${findings[0].reason}`);
+    }
+
+    const malformed = cases.find(testCase => testCase.name === 'prose before the list').content;
+    const valid = cases.find(testCase => testCase.name === 'multi-line ordered list').content;
     assert.ok(validateMdxStructure(malformed).some(error => error.includes('<Procedures> block')));
     assert.ok(!validateMdxStructure(valid).some(error => error.includes('<Procedures> block')));
 }

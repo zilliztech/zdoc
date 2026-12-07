@@ -388,20 +388,47 @@ function findUnnormalizedCodeTags(content) {
     return findings;
 }
 
+function proceduresBlockReasons(body) {
+    const reasons = [];
+    if (body.trim() === '') {
+        reasons.push('empty-block');
+        return reasons;
+    }
+    // MDX only turns the body into an ordered list when both tags start their own
+    // line. Tags glued to the content either crash the compiler or leave the
+    // component without an <ol> child; verified against the Docusaurus MDX pipeline.
+    if (!/^[ \t]*\r?\n/.test(body)) reasons.push('opening-tag-not-on-own-line');
+    if (!/\r?\n[ \t]*$/.test(body)) reasons.push('closing-tag-not-on-own-line');
+    const firstContentLine = body.split('\n').find(line => line.trim() !== '');
+    if (!firstContentLine || !/^\s*1\.\s+/.test(firstContentLine)) reasons.push('missing-leading-ordered-list');
+    return reasons;
+}
+
 function findMalformedProceduresBlocks(content) {
     const findings = [];
 
     transformOutsideFencedCodeBlocks(content, segment => {
-        const blockPattern = /<Procedures(?:\s[^>]*)?>\s*\n([\s\S]*?)\n\s*<\/Procedures>/g;
+        const blockPattern = /<Procedures(?:\s[^>]*?)?(?<!\/)>([\s\S]*?)<\/Procedures\s*>/g;
         let match;
         while ((match = blockPattern.exec(segment)) !== null) {
             const body = match[1];
-            const firstContentLine = body.split('\n').find(line => line.trim() !== '');
-            if (!firstContentLine || !/^\s*1\.\s+/.test(firstContentLine)) {
+            const reasons = proceduresBlockReasons(body);
+            if (reasons.length > 0) {
                 findings.push({
                     snippet: body.trim().split('\n').slice(0, 3).join(' ').slice(0, 120),
+                    reason: reasons.join(','),
                 });
             }
+        }
+
+        // A self-closing <Procedures /> has no children at all, so the component
+        // throws on `children.type` exactly like an empty block.
+        const selfClosingPattern = /<Procedures(?:\s[^>]*?)?\/>/g;
+        while ((match = selfClosingPattern.exec(segment)) !== null) {
+            findings.push({
+                snippet: match[0].replace(/\s+/g, ' ').slice(0, 120),
+                reason: 'self-closing-block',
+            });
         }
 
         return segment;
@@ -906,12 +933,12 @@ function validateMdxStructure(content) {
         errors.push(`unnormalized JSX <code> tag(s) found (${unnormalizedCodeTags.length} span(s) with nested tags or unescaped braces)`);
     }
 
-    // Check 5: <Procedures> must wrap an ordered list. The React component can
-    // tolerate MDX whitespace wrappers, but prose before the list still breaks
-    // the intended procedure layout and should be retranslated/repaired.
+    // Check 5: <Procedures> must wrap an ordered list. The React component
+    // requires an <ol> child and rejects prose, empty, or tag-glued bodies; any
+    // of those either fails the render or silently breaks the procedure layout.
     const malformedProceduresBlocks = findMalformedProceduresBlocks(content);
     if (malformedProceduresBlocks.length > 0) {
-        errors.push(`<Procedures> block(s) without a leading ordered list found (${malformedProceduresBlocks.length} block(s))`);
+        errors.push(`<Procedures> block(s) that cannot render an ordered list found (${malformedProceduresBlocks.length} block(s))`);
     }
 
     // Check 6: tag balance for <Tabs> and <TabItem> (outside code blocks)

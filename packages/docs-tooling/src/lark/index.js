@@ -2,6 +2,7 @@ const docScraper = require('./larkDocScraper.js')
 const docWriter = require('./larkDocWriter.js')
 const driveWriter = require('./larkDriveWriter.js')
 const { runCanonicalLinkAudit, canonicalRecordsFrom } = require('./canonicalLinkAuditor')
+const { runMdxStructureAudit } = require('./mdxStructureAudit')
 const { canonicalAuditRequestForPlan } = require('./incrementalCanonicalAudit')
 const { planIncrementalFetch, writeIncrementalFetchPlanReports, canonicalTokenSet } = require('./incrementalFetchPlanner')
 const {
@@ -40,6 +41,24 @@ function validateOfflineOptions(opts) {
     if (!opts.offline) return
     if (!opts.skipSourceDown) throw new Error('--offline requires --skipSourceDown')
     if (!opts.mediaManifest) throw new Error('--offline requires --mediaManifest')
+}
+
+function validateMdxStructureAuditOptions(opts) {
+    const audit = opts.auditMdxStructure || opts.failOnMalformedMdxStructure
+    if (!audit) {
+        if (opts.mdxStructureRoot !== undefined || opts.mdxStructureReportPrefix !== undefined) {
+            throw new Error('--mdxStructureRoot/--mdxStructureReportPrefix require --auditMdxStructure or --failOnMalformedMdxStructure')
+        }
+        return
+    }
+    const conflicts = ['sidebarOnly', 'sourceOnly', 'incrementalPlanOnly', 'validateLinks', 'guidesBasePreflight', 'requestedSelection', 'requestedPlan']
+        .filter(key => opts[key])
+    if (opts.pubTarget !== undefined) conflicts.push('pubTarget')
+    if (opts.docToken !== undefined) conflicts.push('docToken')
+    if (opts.docTitle !== undefined) conflicts.push('docTitle')
+    if (conflicts.length > 0) {
+        throw new Error(`MDX structure audit is a standalone post-render scan; run it separately from --${conflicts.join(', --')}`)
+    }
 }
 
 function validateRequestedPlanOptions(opts, { manualName, sourceType, base } = {}) {
@@ -543,6 +562,10 @@ function larkDocsPlugin(context, options) {
                 .option('--auditCanonicalLinks', 'Write file-centric canonical mention_doc and Feishu link audit reports')
                 .option('--canonicalLinkReportPrefix <path>', 'Output prefix for canonical link audit reports')
                 .option('--failOnBrokenCanonicalLinks', 'Fail when canonical link audit finds links or mention_docs outside the current Base')
+                .option('--auditMdxStructure', 'Audit rendered MDX structure (Procedures ordered lists) in a content tree')
+                .option('--mdxStructureRoot <paths...>', 'Content root(s) to audit; defaults to the manual content root')
+                .option('--mdxStructureReportPrefix <path>', 'Output prefix for MDX structure audit reports')
+                .option('--failOnMalformedMdxStructure', 'Fail when the MDX structure audit finds malformed Procedures blocks')
                 .option('--incremental', 'Fetch only changed Base docs and cross-reference neighbors when a last-success snapshot exists')
                 .option('--incrementalRender', 'Reuse a recent incremental plan for a validated, seeded publication stage')
                 .option('--incrementalPlanOnly', 'Write the incremental fetch plan and exit without fetching')
@@ -610,6 +633,24 @@ function larkDocsPlugin(context, options) {
                     const { root, base, sourceType, displayedSidebar, docSourceDir, fallbackSourceDir, targets, sidebarPath, overridePath, contentRoot } = manual
 
                     validateRequestedPlanOptions(opts, { manualName, sourceType, base })
+                    validateMdxStructureAuditOptions(opts)
+
+                    if (opts.auditMdxStructure || opts.failOnMalformedMdxStructure) {
+                        // The audit is filesystem-only: scan the exact tree the render
+                        // wrote so a malformed page fails here with its slug and file
+                        // instead of two stages later during Docusaurus SSG.
+                        const reportSite = process.env.ZDOC_SITE === 'zh-CN' || path.basename(docSourceDir) === 'guides-zh-CN' ? 'zh-CN' : 'en'
+                        const roots = opts.mdxStructureRoot && opts.mdxStructureRoot.length > 0 ? opts.mdxStructureRoot : [contentRoot]
+                        const reportPrefix = opts.mdxStructureReportPrefix ||
+                            `packages/docs-tooling/src/lark/meta/reports/${manualName}-${reportSite}-mdx-structure-audit`
+                        await runMdxStructureAudit({
+                            roots,
+                            workspace: process.cwd(),
+                            reportPrefix,
+                            failOnMalformed: !!opts.failOnMalformedMdxStructure,
+                        })
+                        return
+                    }
 
                     // Intialize scraper and writer
                     const scraper = new docScraper(root, base, sourceType, docSourceDir)

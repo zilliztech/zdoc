@@ -309,6 +309,37 @@ Monitor the parent run through these boundaries, in order:
 
 Do not treat a successful parent run as proof that Translation finished. When Translation is requested, open the child run from the parent handoff metadata and wait for its own terminal `aggregate`/`publish_ready` evidence. The final production identity is the reconciled `dev` SHA, not merely the last producer result.
 
+### MDX structure audit for Guides output
+
+Every Guides assembly job scans the published `content/<site>` tree for MDX that would
+fail Docusaurus SSG, before `Validate combined guides output` runs. The audit is
+filesystem-only and reports one line per bad page (`slug=… file=… rule=procedures-ordered-list
+snippet=…`) plus a `scanned=N findings=M` summary, and writes
+`packages/docs-tooling/src/lark/meta/reports/guides-<site>-mdx-structure-audit.{json,md}`
+into the retained Guides reports artifact and the final Feishu card. It runs
+report-only today:
+
+```bash
+node packages/docs-tooling/src/lark/standalone-cli.js fetch-lark-docs \
+  --manual guides --auditMdxStructure \
+  --mdxStructureRoot content/zh-CN \
+  --mdxStructureReportPrefix packages/docs-tooling/src/lark/meta/reports/guides-zh-CN-mdx-structure-audit
+```
+
+`--failOnMalformedMdxStructure` (optionally on top of `--auditMdxStructure`) makes the
+same command exit non-zero. The audit runs standalone; it cannot be combined with
+`--pubTarget`, `--docToken`, `--docTitle`, `--sidebarOnly`, `--sourceOnly`, `--validateLinks`,
+`--incrementalPlanOnly`, `--guidesBasePreflight`, requested fetch modes, or `--requestedBaselineSha`.
+
+Rollout: keep the assembly step report-only until one full fetch cycle (scheduled or
+manual) reports `findings=0` in both sites' cards and artifacts. Then add
+`--failOnMalformedMdxStructure` to the `Audit rendered MDX structure` step in
+[`_assemble-guides.yml`](.github/workflows/_assemble-guides.yml) so a malformed page fails
+the fetch with its slug and file instead of failing `build:*` at SSG with only a route.
+The translation-input guard (`findMalformedProceduresBlocks` inside `validateMdxStructure`)
+enforces the same rule, including the single-line, tag-glued, empty-block, and
+self-closing shapes that used to slip through.
+
 ### Feishu progress cards and the notification kill switch
 
 Fetch and Translation runs report progress through Feishu cards created by `pnpm docs-tooling report-card`, and the scheduled watchdogs (`docs ingestion watchdog`, `external link watchdog`, `broken links report`) post alert cards only when they detect a problem. Card sending is non-essential reporting: every card step is best effort, and monitor jobs start only when a card exists.
