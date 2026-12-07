@@ -1671,19 +1671,19 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/analyzer/built-in-analyzer/thai-analyzer.md": {
-      "sourceHash": "25ba04248df8917f16a1bee65060bfc60870f1679f62d1e66fd9016c01c043d8",
+      "sourceHash": "4d62d94094bd72cd1e8816425a45319d734afb6458f8459187211209dd32b694",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/built-in-analyzer/thai-analyzer.md",
-      "translatedAt": "2026-11-05T11:40:45.651Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case.md": {
-      "sourceHash": "f0e804223f7de7b0a15a4c2f837c5fb91e67939d82ff28ba3a0289cab721a92d",
+      "sourceHash": "0672688616b793e8bda223cebe4741704faf00505ebfd1b9ecc648a554f6945c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case.md",
-      "translatedAt": "2026-11-10T13:19:53.736Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/analyzer/multi-language-analyzers.md": {
-      "sourceHash": "72376a4e789517d20ed78c9b07e566eebaa99d03ff674d541e682ec82ef0dcbf",
+      "sourceHash": "cd9824a68cc337509430283ff6ce9bff26d1483e7b4ab26eb3d7a694bce2aefc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/multi-language-analyzers.md",
-      "translatedAt": "2026-12-03T12:58:33.593Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/anomaly-detection.md": {
       "sourceHash": "f22cdd489d7e81a05b0eba6f62d4813c861864a6e0f267310af085ce31406951",
@@ -1736,9 +1736,9 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/create-external-collection.md": {
-      "sourceHash": "cf2aa13ab8316801b6495f4418bb3384c0d8eebe9b053ec4e0396d59aa1c269e",
+      "sourceHash": "837572a288e9b288d792431a4dffe18afe341541b390f299ffb57ab03e8d9cff",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/external-collection/create-external-collection.md",
-      "translatedAt": "2026-12-01T02:15:40.798Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md": {
       "sourceHash": "2c16ae45e916836deb9d91b16da76202ed4950058f27991eb9f735ba06069e7b",
@@ -1761,14 +1761,14 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/collection/manage-collections-sdks.md": {
-      "sourceHash": "430bd9cdc8eff3d17e6507f9b5d0a876574e68c86c98a9cce811cb4a0fff550b",
+      "sourceHash": "3e4cde6f1fbbfe0f55b4db57416840395a5502d9bc3b95a50ec40c2ed6d8f8e5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/manage-collections-sdks.md",
-      "translatedAt": "2026-12-07T11:51:23.131Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/collection/manage-collections.md": {
-      "sourceHash": "491b3c6ff4fa4790a42d642d5eb17b351591454b6d8a48ef188865c33ee07537",
+      "sourceHash": "9b97cde7d42556facb8345e5991aebac357e9643a0723ede3ae4894004ee9eca",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/manage-collections.md",
-      "translatedAt": "2026-12-07T11:51:23.131Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/collection/manage-partitions.md": {
       "sourceHash": "c3e09afb489d518fc1301bda5a4f7fc8e1f9421f37db8e2839e4683a24bdb706",
@@ -1896,9 +1896,9 @@
       "translatedAt": "2026-11-19T03:42:23.854Z"
     },
     "content/en/guides/tutorials/development/function/minhash-function.md": {
-      "sourceHash": "379f9ecd712c4b9bd863c6263ebec459f7524c859322b9e011128f5561019be3",
+      "sourceHash": "c88de076adcf6e744815bcd4459af9f4fb778070f534a189cab1308e557b83e7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/minhash-function.md",
-      "translatedAt": "2026-12-03T12:58:33.593Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/boost-ranker.md": {
       "sourceHash": "7bc716209026fea616dd6da4272cd077d56e476d0b90dddf2b8c0851d824bca5",
@@ -1926,9 +1926,9 @@
       "translatedAt": "2026-12-01T02:26:47.777Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking.md": {
-      "sourceHash": "d0da572d1cbce475556d80b181af405fbfc5d50280b6c98fd0b091923eff8599",
+      "sourceHash": "f66d93f47c7da3c98d04994a7cba36585a721a0c18f4fc5f15d4719342b51777",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking.md",
-      "translatedAt": "2026-12-03T12:58:33.593Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md": {
       "sourceHash": "5df7dba230cd30aa9c82e6506aeaab374227b8738099fa8a2ffe6fabac128f40",
@@ -1941,39 +1941,39 @@
       "translatedAt": "2026-11-09T13:42:33.325Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/cohere-model-ranker.md": {
-      "sourceHash": "c4616b700dbb786170b2f46fac54c18a685e54fbb699ccc9d2fa6ddbe347bfef",
+      "sourceHash": "7663896ef8bf30ac89abbf0f565332fff4694921f9d7e885ece6e29492b73759",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/cohere-model-ranker.md",
-      "translatedAt": "2026-11-30T16:48:46.984Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/hugging-face-ranker.md": {
-      "sourceHash": "cc18e96df6e022e70e3bbc827cea45e6ac360ffe46e8c6e55dee068c72f2e55e",
+      "sourceHash": "b5c1322a3cdd7287c1835f8c2eff97bc551aeecc3bc68d50ff44ccc019e5501e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/hugging-face-ranker.md",
-      "translatedAt": "2026-11-30T16:56:56.817Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/model-based-rerankers/voyage-ai-model-ranker.md": {
-      "sourceHash": "3e8c0f890d7c6c5a5be1b338a0d76f11b5ac967b9f889d4e485fb3776a9acbb2",
+      "sourceHash": "57e31e041add3cb7f371ae649dd53c4717d3e7fa43a0dbf4fe5ee8a626b61bf9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/model-based-rerankers/voyage-ai-model-ranker.md",
-      "translatedAt": "2026-11-30T16:56:56.817Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/function/text-embedding-funcs/cohere.md": {
-      "sourceHash": "b6f43b1a7eb725762e9fac20c6269546d4668fa79a6602161824c9d50dbbce7a",
+      "sourceHash": "ba51532366d295324ca889e2d1f7e6b867fe95e81fe625e7fbfa07fd6f852c93",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/text-embedding-funcs/cohere.md",
-      "translatedAt": "2026-12-03T13:01:31.344Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/function/text-embedding-funcs/hugging-face.md": {
-      "sourceHash": "dde4a774db1f8ca19567d8914dffb95b0b4fe138a5a9b8701fba74ba5fb81b14",
+      "sourceHash": "fe5df3cc9654111a20f2fe1aa7713c4527021a09bf159edb76a94b4bf3fd5383",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/text-embedding-funcs/hugging-face.md",
-      "translatedAt": "2026-11-09T13:43:52.937Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/function/text-embedding-funcs/openai.md": {
-      "sourceHash": "06e2af21afd871a6f3b9f1a3f31e7d739e27935659bc7425b95684e886dd57e0",
+      "sourceHash": "60a967a6ba4e06e99df285ce764ad949170281bc35f44ab6cabad612a476710e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/text-embedding-funcs/openai.md",
-      "translatedAt": "2026-12-03T13:01:31.344Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/function/text-embedding-funcs/voyage-ai.md": {
-      "sourceHash": "37b913644f35280502bd5b359106b5d510ee834c9938d4c491e3e777b1ef28be",
+      "sourceHash": "325008c5459f4c566f342be5859f10f15cfa02c4541c43438c3d0b5befc1b1a3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/text-embedding-funcs/voyage-ai.md",
-      "translatedAt": "2026-12-03T13:01:31.344Z"
+      "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/index/autoindex-explained.md": {
       "sourceHash": "5a1d144755d3bbb234b8274cefc257aecb6878d70946498c0f30a7e2985f6a5e",

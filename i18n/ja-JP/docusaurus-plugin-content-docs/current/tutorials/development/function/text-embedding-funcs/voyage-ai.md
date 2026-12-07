@@ -1,7 +1,6 @@
 ---
 title: "Voyage AI | Cloud"
 slug: /voyage-ai
-sidebar_label: "Voyage AI"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,36 +8,75 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "このトピックでは、Milvus で Voyage AI 埋め込み関数を構成および使用する方法について説明します。 | Cloud"
 type: origin
-token: P4KNwDdqaivEZFk7RpOcYeyhn2N
-sidebar_position: 2
 displayed_sidebar: default
+token: shared-voyage-ai
+sidebar_label: "Voyage AI"
+sidebar_position: 2
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/embedding-function/voyage-ai.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Voyage AI
 
-このトピックでは、Milvus で Voyage AI 埋め込み関数を構成および使用する方法について説明します。
+このトピックでは、Zilliz Cloud で Voyage AI 埋め込み関数を構成して使用する方法について説明します。
 
-## モデルの選択\{#model-choices}
+## 埋め込みモデルを選択する\{#choose-an-embedding-model}
 
-Milvus は、Voyage AI が提供する埋め込みモデルをサポートしています。現在利用可能な埋め込みモデルの概要は以下の通りです。
+Zilliz Cloud は、Voyage AI が提供する埋め込みモデルをサポートしています。現在利用可能な埋め込みモデルを、簡単な参照用として以下に示します：
 
-| モデル名 | 次元数 | 最大トークン数 | 説明 |
-| --- | --- | --- | --- |
-| `voyage-4-large` | 1024（デフォルト）, 256, 512, 2048 | 32,000 | 汎用および多言語の検索品質が最も優れています。4 シリーズで作成されたすべての埋め込みは相互に互換性があります。詳細については、[ブログ記事](https://blog.voyageai.com/2026/01/15/voyage-4/) を参照してください。 |
-| `voyage-4` | 1024（デフォルト）, 256, 512, 2048 | 32,000 | 汎用および多言語の検索品質向けに最適化されています。4 シリーズで作成されたすべての埋め込みは相互に互換性があります。詳細については、[ブログ記事](https://blog.voyageai.com/2026/01/15/voyage-4/) を参照してください。 |
-| `voyage-4-lite` | 1024（デフォルト）, 256, 512, 2048 | 32,000 | レイテンシとコスト向けに最適化されています。4 シリーズで作成されたすべての埋め込みは相互に互換性があります。詳細については、[ブログ記事](https://blog.voyageai.com/2026/01/15/voyage-4/) を参照してください。 |
-| voyage-3-large | 1,024（デフォルト）, 256, 512, 2,048 | 32,000 | 汎用および多言語の検索品質が最も優れています。 |
-| voyage-3 | 1,024 | 32,000 | 汎用および多言語の検索品質向けに最適化されています。詳細については、[ブログ記事](https://blog.voyageai.com/2024/09/18/voyage-3/) を参照してください。 |
-| voyage-3-lite | 512 | 32,000 | レイテンシとコスト向けに最適化されています。詳細については、[ブログ記事](https://blog.voyageai.com/2024/09/18/voyage-3/) を参照してください。 |
-| voyage-code-3 | 1,024（デフォルト）, 256, 512, 2,048 | 32,000 | コード検索向けに最適化されています。詳細については、[ブログ記事](https://blog.voyageai.com/2024/12/04/voyage-code-3/) を参照してください。 |
-| voyage-finance-2 | 1,024 | 32,000 | 金融検索および RAG 向けに最適化されています。詳細については、[ブログ記事](https://blog.voyageai.com/2024/06/03/domain-specific-embeddings-finance-edition-voyage-finance-2/) を参照してください。 |
-| voyage-law-2 | 1,024 | 16,000 | 法務検索および RAG 向けに最適化されています。また、すべてのドメインでパフォーマンスが向上しています。詳細については、[ブログ記事](https://blog.voyageai.com/2024/04/15/domain-specific-embeddings-and-retrieval-legal-edition-voyage-law-2/) を参照してください。 |
-| voyage-code-2 | 1,536 | 16,000 | コード検索向けに最適化されています（代替手段より 17% 優れています） / 前世代のコード埋め込みです。詳細については、[ブログ記事](https://blog.voyageai.com/2024/01/23/voyage-code-2-elevate-your-code-retrieval/) を参照してください。 |
+<table>
+   <tr>
+     <th><p>モデル名</p></th>
+     <th><p>次元数</p></th>
+     <th><p>最大トークン数</p></th>
+     <th><p>説明</p></th>
+   </tr>
+   <tr>
+     <td><p>voyage-3-large</p></td>
+     <td><p>1,024（デフォルト）、256、512、2,048</p></td>
+     <td><p>32,000</p></td>
+     <td><p>汎用検索と多言語検索で最高の品質を提供します。</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-3</p></td>
+     <td><p>1,024</p></td>
+     <td><p>32,000</p></td>
+     <td><p>汎用検索と多言語検索の品質に最適化されています。詳細については、<a href="https://blog.voyageai.com/2024/09/18/voyage-3/">ブログ記事</a> を参照してください。</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-3-lite</p></td>
+     <td><p>512</p></td>
+     <td><p>32,000</p></td>
+     <td><p>レイテンシとコストに最適化されています。詳細については、<a href="https://blog.voyageai.com/2024/09/18/voyage-3/">ブログ記事</a> を参照してください。</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-code-3</p></td>
+     <td><p>1,024（デフォルト）、256、512、2,048</p></td>
+     <td><p>32,000</p></td>
+     <td><p>コード検索に最適化されています。詳細については、<a href="https://blog.voyageai.com/2024/12/04/voyage-code-3/">ブログ記事</a> を参照してください。</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-finance-2</p></td>
+     <td><p>1,024</p></td>
+     <td><p>32,000</p></td>
+     <td><p>金融検索と RAG に最適化されています。詳細については、<a href="https://blog.voyageai.com/2024/06/03/domain-specific-embeddings-finance-edition-voyage-finance-2/">ブログ記事</a> を参照してください。</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-law-2</p></td>
+     <td><p>1,024</p></td>
+     <td><p>16,000</p></td>
+     <td><p>法務検索と RAG に最適化されています。また、すべてのドメインでパフォーマンスが向上しています。詳細については、<a href="https://blog.voyageai.com/2024/04/15/domain-specific-embeddings-and-retrieval-legal-edition-voyage-law-2/">ブログ記事</a> を参照してください。</p></td>
+   </tr>
+   <tr>
+     <td><p>voyage-code-2</p></td>
+     <td><p>1,536</p></td>
+     <td><p>16,000</p></td>
+     <td><p>コード検索に最適化されています（代替手段より 17% 優れています）。前世代のコード埋め込みです。詳細については、<a href="https://blog.voyageai.com/2024/01/23/voyage-code-2-elevate-your-code-retrieval/">ブログ記事</a> を参照してください。</p></td>
+   </tr>
+</table>
 
 詳細については、[Text embedding models](https://docs.voyageai.com/reference/embeddings-api) を参照してください。
 
@@ -48,7 +86,7 @@ Milvus は、Voyage AI が提供する埋め込みモデルをサポートして
 
 - **埋め込みモデルを選択すること**
 
-    この選択によって埋め込みの動作と出力形式が決まるため、使用する埋め込みモデルを決定します。詳細については、[埋め込みモデルを選択する](./voyage-ai#model-choices) を参照してください。
+    使用する埋め込みモデルを決定します。この選択により、埋め込みの動作と出力形式が決まります。詳細は、[埋め込みモデルを選択する](#choose-an-embedding-model) を参照してください。
 
 - **Voyage AI と統合して統合 ID を取得すること**
 
@@ -86,7 +124,7 @@ Milvus は、Voyage AI が提供する埋め込みモデルをサポートして
 ```python
 from pymilvus import MilvusClient, DataType, Function, FunctionType
 
-# Initialize Milvus client
+# Initialize client
 client = MilvusClient(
     uri="YOUR_CLUSTER_ENDPOINT",
     token="YOUR_CLUSTER_TOKEN"
@@ -232,7 +270,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <memory>
@@ -293,7 +331,7 @@ const schema = [
 using Milvus.Client.V2;
 using Milvus.Client.V2.Types;
 
-// Initialize Milvus client
+// Initialize client
 MilvusClientV2 client = new(new ConnectConfig
 {
     Uri = "YOUR_CLUSTER_ENDPOINT",
@@ -350,6 +388,7 @@ export schema='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### テキスト埋め込み関数を定義する\{#define-the-text-embedding-function}
@@ -358,7 +397,7 @@ export schema='{
 
 次の例では、スカラーフィールド `"document"` を埋め込みに変換し、得られたベクトルを先ほど定義した `"dense"` ベクトルフィールドに格納する Function モジュール（`voya`）を追加します。
 
-埋め込み関数を定義したら、それをコレクションスキーマに追加します。これにより、Milvus は指定された埋め込み関数を使用して、テキストデータから埋め込みを処理および格納するようになります。
+埋め込み関数を定義したら、それをコレクションスキーマに追加します。これにより、指定された埋め込み関数を使用してテキストデータから埋め込みを処理および保存するよう Zilliz Cloud に指示します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -374,7 +413,6 @@ text_embedding_function = Function(
         "provider": "voyageai",                   # Must be set to "voyageai"
         "model_name": "voyage-3-large",                 # Specifies the embedding model to use
         # Zilliz Cloud only: "integration_id": "YOUR_INTEGRATION_ID"
-        # "credential": "apikey_dev",               # Optional: Credential label specified in milvus.yaml
         # "url": "https://api.voyageai.com/v1/embeddings",     # Defaults to the official endpoint if omitted
         # "dim": "1024",                           # Output dimension of the vector embeddings after truncation
         # "truncation": "true",                    # Whether to truncate the input texts to fit within the context length. Defaults to true.
@@ -442,7 +480,7 @@ let schema = schema.add_function(function);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::FunctionPtr function = std::make_shared<milvus::Function>("voya", milvus::FunctionType::TEXTEMBEDDING);
 function->AddInputFieldName("document");
 function->AddOutputFieldName("dense");
@@ -519,6 +557,7 @@ export functionSchema='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### インデックスを構成する\{#configure-the-index}
@@ -536,7 +575,7 @@ index_params = client.prepare_index_params()
 index_params.add_index(
     field_name="dense",
     index_type="AUTOINDEX",
-    metric_type="COSINE" 
+    metric_type="COSINE"
 )
 ```
 
@@ -578,7 +617,7 @@ let index_params = vec![
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<milvus::IndexDesc> indexes = {
     milvus::IndexDesc("dense", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE)
 };
@@ -620,10 +659,11 @@ indexParams='{
   "indexName": "dense_index",
   "indexType": "AUTOINDEX",
   "metricType": "COSINE"
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### コレクションを作成する\{#create-the-collection}
@@ -636,8 +676,8 @@ indexParams='{
 ```python
 # Create collection named "demo"
 client.create_collection(
-    collection_name='demo', 
-    schema=schema, 
+    collection_name='demo',
+    schema=schema,
     index_params=index_params
 )
 ```
@@ -699,7 +739,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->CreateCollection(milvus::CreateCollectionRequest()
                                 .WithCollectionName("demo")
                                 .WithIndexes(std::move(indexes))
@@ -779,10 +819,11 @@ curl --request POST \
         "metricType": "COSINE"
       }
     ]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ステップ 2: データを挿入する\{#step-2-insert-data}
@@ -795,7 +836,7 @@ curl --request POST \
 ```python
 # Insert sample documents
 client.insert('demo', [
-    {'id': 1, 'document': 'Milvus simplifies semantic search through embeddings.'},
+    {'id': 1, 'document': 'Zilliz Cloud simplifies semantic search through embeddings.'},
     {'id': 2, 'document': 'Vector embeddings convert text into searchable numeric data.'},
     {'id': 3, 'document': 'Semantic search helps users find relevant information quickly.'},
 ])
@@ -808,7 +849,7 @@ client.insert('demo', [
 ```java
 Gson gson = new Gson();
 List<JsonObject> rows = Arrays.asList(
-        gson.fromJson("{\"id\": 1, \"document\": \"Milvus simplifies semantic search through embeddings.\"}", JsonObject.class),
+        gson.fromJson("{\"id\": 1, \"document\": \"Zilliz Cloud simplifies semantic search through embeddings.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 2, \"document\": \"Vector embeddings convert text into searchable numeric data.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 3, \"document\": \"Semantic search helps users find relevant information quickly.\"}", JsonObject.class)
 );
@@ -825,7 +866,7 @@ client.insert(InsertReq.builder()
 
 ```go
 _, err = client.Insert(ctx, milvusclient.NewRowBasedInsertOption("demo",
-    map[string]any{"id": int64(1), "document": "Milvus simplifies semantic search through embeddings."},
+    map[string]any{"id": int64(1), "document": "Zilliz Cloud simplifies semantic search through embeddings."},
     map[string]any{"id": int64(2), "document": "Vector embeddings convert text into searchable numeric data."},
     map[string]any{"id": int64(3), "document": "Semantic search helps users find relevant information quickly."},
 ))
@@ -840,7 +881,7 @@ if err != nil {
 
 ```rust
 let rows = vec![
-    json!({"id": 1, "document": "Milvus simplifies semantic search through embeddings."}),
+    json!({"id": 1, "document": "Zilliz Cloud simplifies semantic search through embeddings."}),
     json!({"id": 2, "document": "Vector embeddings convert text into searchable numeric data."}),
     json!({"id": 3, "document": "Semantic search helps users find relevant information quickly."}),
 ];
@@ -859,9 +900,9 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::EntityRows data = {
-    {{"id", 1}, {"document", "Milvus simplifies semantic search through embeddings."}},
+    {{"id", 1}, {"document", "Zilliz Cloud simplifies semantic search through embeddings."}},
     {{"id", 2}, {"document", "Vector embeddings convert text into searchable numeric data."}},
     {{"id", 3}, {"document", "Semantic search helps users find relevant information quickly."}}
 };
@@ -884,7 +925,7 @@ if (!status.IsOk()) {
 await client.insert({
   collection_name: 'demo',
   fields_data: [
-    { id: 1, document: 'Milvus simplifies semantic search through embeddings.' },
+    { id: 1, document: 'Zilliz Cloud simplifies semantic search through embeddings.' },
     { id: 2, document: 'Vector embeddings convert text into searchable numeric data.' },
     { id: 3, document: 'Semantic search helps users find relevant information quickly.' },
   ],
@@ -899,7 +940,7 @@ await client.insert({
 // Insert sample documents
 var rows = new List<IDictionary<string, object?>>
 {
-    new Dictionary<string, object?> { ["id"] = 1L, ["document"] = "Milvus simplifies semantic search through embeddings." },
+    new Dictionary<string, object?> { ["id"] = 1L, ["document"] = "Zilliz Cloud simplifies semantic search through embeddings." },
     new Dictionary<string, object?> { ["id"] = 2L, ["document"] = "Vector embeddings convert text into searchable numeric data." },
     new Dictionary<string, object?> { ["id"] = 3L, ["document"] = "Semantic search helps users find relevant information quickly." },
 };
@@ -923,19 +964,20 @@ curl --request POST \
   --data '{
     "collectionName": "demo",
     "data": [
-      { "id": 1, "document": "Milvus simplifies semantic search through embeddings." },
+      { "id": 1, "document": "Zilliz Cloud simplifies semantic search through embeddings." },
       { "id": 2, "document": "Vector embeddings convert text into searchable numeric data." },
       { "id": 3, "document": "Semantic search helps users find relevant information quickly." }
     ]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ステップ 3: テキストで検索する\{#step-3-search-with-text}
 
-データを挿入したら、生のクエリテキストを使用してセマンティック検索を実行します。Milvus はクエリを自動的に埋め込みベクトルに変換し、類似性に基づいて関連するドキュメントを取得して、最も一致する結果を返します。
+データを挿入した後、生のクエリテキストを使用してセマンティック検索を実行します。Zilliz Cloud は、クエリを自動的に埋め込みベクトルに変換し、類似性に基づいて関連するドキュメントを取得して、一致度の高い上位の結果を返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -943,8 +985,8 @@ curl --request POST \
 ```python
 # Perform semantic search
 results = client.search(
-    collection_name='demo', 
-    data=['How does Milvus handle semantic search?'], # Use text query rather than query vector
+    collection_name='demo',
+    data=['How does Zilliz Cloud handle semantic search?'], # Use text query rather than query vector
     anns_field='dense',   # Use the vector field that stores embeddings
     limit=1,
     output_fields=['document'],
@@ -960,7 +1002,7 @@ print(results)
 ```java
 SearchResp searchResp = client.search(SearchReq.builder()
         .collectionName("demo")
-        .data(Collections.singletonList(new EmbeddedText("How does Milvus handle semantic search?")))
+        .data(Collections.singletonList(new EmbeddedText("How does Zilliz Cloud handle semantic search?")))
         .limit(1)
         .outputFields(Collections.singletonList("document"))
         .build());
@@ -980,7 +1022,7 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 searchResults, err := client.Search(ctx, milvusclient.NewSearchOption(
     "demo",
     1,
-    []entity.Vector{entity.Text("How does Milvus handle semantic search?")},
+    []entity.Vector{entity.Text("How does Zilliz Cloud handle semantic search?")},
 ).
     WithANNSField("dense").
     WithOutputFields("document"))
@@ -1002,7 +1044,7 @@ let response = client
         SearchRequest::builder()
             .collection_name("demo")
             .vector_field("dense")
-            .vectors(SearchVectors::EmbeddedText(vec!["How does Milvus handle semantic search?".into()]))
+            .vectors(SearchVectors::EmbeddedText(vec!["How does Zilliz Cloud handle semantic search?".into()]))
             .limit(1)
             .output_fields(["document"])
             .build()?,
@@ -1014,10 +1056,10 @@ let response = client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::SearchRequest()
                .WithCollectionName("demo")
-               .AddEmbeddedText("How does Milvus handle semantic search?")
+               .AddEmbeddedText("How does Zilliz Cloud handle semantic search?")
                .WithLimit(1)
                .WithAnnsField("dense")
                .AddOutputField("document");
@@ -1036,7 +1078,7 @@ if (!status.IsOk()) {
 ```javascript
 const results = await client.search({
   collection_name: 'demo',
-  data: ['How does Milvus handle semantic search?'],
+  data: ['How does Zilliz Cloud handle semantic search?'],
   anns_field: 'dense',
   limit: 1,
   output_fields: ['document'],
@@ -1054,7 +1096,7 @@ var results = await client.SearchAsync(new SearchReq
 {
     CollectionName = "demo",
     VectorFieldName = "dense",
-    Texts = new[] { "How does Milvus handle semantic search?" }, // Use text query rather than query vector
+    Texts = new[] { "How does Zilliz Cloud handle semantic search?" }, // Use text query rather than query vector
     Limit = 1,
     Parameters = new SearchParameters { OutputFields = { "document" } }
 });
@@ -1073,12 +1115,17 @@ curl --request POST \
   --header "Content-Type: application/json" \
   --data '{
     "collectionName": "demo",
-    "data": ["How does Milvus handle semantic search?"],
+    "data": ["How does Zilliz Cloud handle semantic search?"],
     "annsField": "dense",
     "limit": 1,
     "outputFields": ["document"]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
+
+## 次のステップ\{#next-steps}
+
+埋め込み関数を設定した後は、インデックス設定、データ挿入の例、セマンティック検索操作に関する追加のガイダンスについて、[Function Overview](./function-and-model-inference-overview) を参照してください。

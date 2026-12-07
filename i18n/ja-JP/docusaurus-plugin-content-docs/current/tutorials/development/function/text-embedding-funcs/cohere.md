@@ -1,7 +1,6 @@
 ---
 title: "Cohere | Cloud"
 slug: /cohere
-sidebar_label: "Cohere"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,33 +8,75 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "このトピックでは、Milvus で Cohere 埋め込み関数を構成して使用する方法について説明します。 | Cloud"
 type: origin
-token: WVaVw8J7UiYZ52kaqVUcktqAnAf
-sidebar_position: 3
 displayed_sidebar: default
+token: shared-cohere
+sidebar_label: "Cohere"
+sidebar_position: 3
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/embedding-function/cohere.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Cohere
 
-このトピックでは、Milvus で Cohere 埋め込み関数を構成して使用する方法について説明します。
+このトピックでは、Zilliz Cloud で Cohere 埋め込み関数を構成して使用する方法について説明します。
 
-## モデルの選択肢\{#model-choices}
+## 埋め込みモデルを選択する\{#choose-an-embedding-model}
 
-Milvus は、Cohere が提供する埋め込みモデルをサポートしています。以下は、すぐに参照できるように現在利用可能な埋め込みモデルの一覧です：
+Zilliz Cloud は、Cohere が提供する埋め込みモデルをサポートしています。現在利用可能な埋め込みモデルを、簡単な参照用として以下に示します：
 
-| モデル名 | 次元数 | 最大トークン数 | 説明 |
-| --- | --- | --- | --- |
-| embed-english-v3.0 | 1,024 | 512 | テキストを分類したり埋め込みに変換したりできるモデルです。英語のみに対応しています。 |
-| embed-multilingual-v3.0 | 1,024 | 512 | 多言語の分類と埋め込みをサポートします。[サポートされている言語はこちら](https://docs.cohere.com/docs/supported-languages) を参照してください。 |
-| embed-english-light-v3.0 | 384 | 512 | `embed-english-v3.0` のより小さく高速なバージョンです。ほぼ同等の性能ですが、大幅に高速です。英語のみに対応しています。 |
-| embed-multilingual-light-v3.0 | 384 | 512 | `embed-multilingual-v3.0` のより小さく高速なバージョンです。ほぼ同等の性能ですが、大幅に高速です。複数の言語をサポートします。 |
-| embed-english-v2.0 | 4,096 | 512 | テキストを分類したり埋め込みに変換したりできる旧バージョンの埋め込みモデルです。英語のみに対応しています。 |
-| embed-english-light-v2.0 | 1,024 | 512 | embed-english-v2.0 のより小さく高速なバージョンです。ほぼ同等の性能ですが、大幅に高速です。英語のみに対応しています。 |
-| embed-multilingual-v2.0 | 768 | 256 | 多言語の分類と埋め込みをサポートします。[サポートされている言語はこちら](https://docs.cohere.com/docs/supported-languages) を参照してください。 |
+<table>
+   <tr>
+     <th><p>モデル名</p></th>
+     <th><p>次元数</p></th>
+     <th><p>最大トークン数</p></th>
+     <th><p>説明</p></th>
+   </tr>
+   <tr>
+     <td><p>embed-english-v3.0</p></td>
+     <td><p>1,024</p></td>
+     <td><p>512</p></td>
+     <td><p>テキストを分類したり埋め込みに変換したりできるモデルです。英語のみをサポートします。</p></td>
+   </tr>
+   <tr>
+     <td><p>embed-multilingual-v3.0</p></td>
+     <td><p>1,024</p></td>
+     <td><p>512</p></td>
+     <td><p>多言語の分類および埋め込みをサポートします。<a href="https://docs.cohere.com/docs/supported-languages">サポートされている言語はこちらを参照してください</a>。</p></td>
+   </tr>
+   <tr>
+     <td><p>embed-english-light-v3.0</p></td>
+     <td><p>384</p></td>
+     <td><p>512</p></td>
+     <td><p><code>embed-english-v3.0</code> のより小型で高速なバージョンです。ほぼ同等の性能を持ちながら、大幅に高速です。英語のみをサポートします。</p></td>
+   </tr>
+   <tr>
+     <td><p>embed-multilingual-light-v3.0</p></td>
+     <td><p>384</p></td>
+     <td><p>512</p></td>
+     <td><p><code>embed-multilingual-v3.0</code> のより小型で高速なバージョンです。ほぼ同等の性能を持ちながら、大幅に高速です。複数の言語をサポートします。</p></td>
+   </tr>
+   <tr>
+     <td><p>embed-english-v2.0</p></td>
+     <td><p>4,096</p></td>
+     <td><p>512</p></td>
+     <td><p>テキストを分類したり埋め込みに変換したりできる旧バージョンの埋め込みモデルです。英語のみをサポートします。</p></td>
+   </tr>
+   <tr>
+     <td><p>embed-english-light-v2.0</p></td>
+     <td><p>1,024</p></td>
+     <td><p>512</p></td>
+     <td><p>embed-english-v2.0 のより小型で高速なバージョンです。ほぼ同等の性能を持ちながら、大幅に高速です。英語のみをサポートします。</p></td>
+   </tr>
+   <tr>
+     <td><p>embed-multilingual-v2.0</p></td>
+     <td><p>768</p></td>
+     <td><p>256</p></td>
+     <td><p>多言語の分類および埋め込みをサポートします。<a href="https://docs.cohere.com/docs/supported-languages">サポートされている言語はこちらを参照してください</a>。</p></td>
+   </tr>
+</table>
 
 詳細は、[Cohere の埋め込みモデル](https://docs.cohere.com/docs/cohere-embed) を参照してください。
 
@@ -45,7 +86,7 @@ Milvus は、Cohere が提供する埋め込みモデルをサポートしてい
 
 - **埋め込みモデルを選択する**
 
-    使用する埋め込みモデルを決定します。この選択によって埋め込みの動作と出力形式が決まります。詳細は、[埋め込みモデルの選択](./cohere#model-choices) を参照してください。
+    使用する埋め込みモデルを決定してください。この選択によって、埋め込みの動作と出力形式が決まります。詳細は、[埋め込みモデルを選択する](#choose-an-embedding-model) を参照してください。
 
 - **Cohere と統合して統合 ID を取得する**
 
@@ -83,7 +124,7 @@ Milvus は、Cohere が提供する埋め込みモデルをサポートしてい
 ```python
 from pymilvus import MilvusClient, DataType, Function, FunctionType
 
-# Initialize Milvus client
+# Initialize client
 client = MilvusClient(
     uri="YOUR_CLUSTER_ENDPOINT",
     token="YOUR_CLUSTER_TOKEN"
@@ -182,7 +223,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 
 auto client = milvus::MilvusClientV2::Create();
@@ -227,7 +268,7 @@ const schema = [
 using Milvus.Client.V2;
 using Milvus.Client.V2.Types;
 
-// Initialize Milvus client
+// Initialize client
 MilvusClientV2 client = new(new ConnectConfig
 {
     Uri = "YOUR_CLUSTER_ENDPOINT",
@@ -259,19 +300,20 @@ SCHEMA='{
     { "fieldName": "document", "dataType": "VarChar", "elementTypeParams": { "max_length": "9000" } },
     { "fieldName": "dense", "dataType": "FloatVector", "elementTypeParams": { "dim": "1024" } }
   ]
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### テキスト埋め込み関数を定義する\{#define-the-text-embedding-function}
 
-Milvus の Function モジュールは、スカラーフィールドに格納された生データを自動的に埋め込みに変換し、明示的に定義されたベクトルフィールドに格納します。
+Zilliz Cloud の Function モジュールは、スカラーフィールドに格納された生データを自動的に埋め込みに変換し、明示的に定義されたベクトルフィールドに格納します。
 
 次の例では、スカラーフィールド `"document"` を埋め込みに変換し、生成されたベクトルを先に定義した `"dense"` ベクトルフィールドに格納する Function モジュール（`cohere_func`）を追加します。
 
-埋め込み関数を定義したら、それをコレクションスキーマに追加します。これにより、Milvus は指定された埋め込み関数を使用して、テキストデータから埋め込みを処理して格納するようになります。
+埋め込み関数を定義したら、それをコレクションスキーマに追加します。これにより、Zilliz Cloud は指定された埋め込み関数を使用して、テキストデータの埋め込みを処理および保存するようになります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -353,7 +395,7 @@ schema.add_function(function);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::FunctionPtr function = std::make_shared<milvus::Function>("cohere_func", milvus::FunctionType::TEXTEMBEDDING);
 function->AddInputFieldName("document");
 function->AddOutputFieldName("dense");
@@ -420,10 +462,11 @@ FUNCTION='{
     "model_name": "embed-english-v3.0"
     ,"integration_id": "YOUR_INTEGRATION_ID"
   }
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### インデックスを構成する\{#configure-the-index}
@@ -441,7 +484,7 @@ index_params = client.prepare_index_params()
 index_params.add_index(
     field_name="dense",
     index_type="AUTOINDEX",
-    metric_type="COSINE" 
+    metric_type="COSINE"
 )
 ```
 
@@ -483,7 +526,7 @@ let index_params = vec![
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<milvus::IndexDesc> indexes = {
     milvus::IndexDesc("dense", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE)
 };
@@ -525,10 +568,11 @@ indexParams='{
   "indexName": "dense_index",
   "indexType": "AUTOINDEX",
   "metricType": "COSINE"
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### コレクションを作成する\{#create-the-collection}
@@ -541,8 +585,8 @@ indexParams='{
 ```python
 # Create collection named "demo"
 client.create_collection(
-    collection_name='demo', 
-    schema=schema, 
+    collection_name='demo',
+    schema=schema,
     index_params=index_params
 )
 ```
@@ -604,7 +648,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->CreateCollection(milvus::CreateCollectionRequest()
                                 .WithCollectionName("demo")
                                 .WithIndexes(std::move(indexes))
@@ -684,10 +728,11 @@ curl --request POST \
         "metricType": "COSINE"
       }
     ]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ステップ 2: データを挿入する\{#step-2-insert-data}
@@ -700,7 +745,7 @@ curl --request POST \
 ```python
 # Insert sample documents
 client.insert('demo', [
-    {'id': 1, 'document': 'Milvus simplifies semantic search through embeddings.'},
+    {'id': 1, 'document': 'Zilliz Cloud simplifies semantic search through embeddings.'},
     {'id': 2, 'document': 'Vector embeddings convert text into searchable numeric data.'},
     {'id': 3, 'document': 'Semantic search helps users find relevant information quickly.'},
 ])
@@ -713,7 +758,7 @@ client.insert('demo', [
 ```java
 Gson gson = new Gson();
 List<JsonObject> rows = Arrays.asList(
-        gson.fromJson("{\"id\": 1, \"document\": \"Milvus simplifies semantic search through embeddings.\"}", JsonObject.class),
+        gson.fromJson("{\"id\": 1, \"document\": \"Zilliz Cloud simplifies semantic search through embeddings.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 2, \"document\": \"Vector embeddings convert text into searchable numeric data.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 3, \"document\": \"Semantic search helps users find relevant information quickly.\"}", JsonObject.class)
 );
@@ -730,7 +775,7 @@ client.insert(InsertReq.builder()
 
 ```go
 _, err = client.Insert(ctx, milvusclient.NewRowBasedInsertOption("demo",
-    map[string]any{"id": int64(1), "document": "Milvus simplifies semantic search through embeddings."},
+    map[string]any{"id": int64(1), "document": "Zilliz Cloud simplifies semantic search through embeddings."},
     map[string]any{"id": int64(2), "document": "Vector embeddings convert text into searchable numeric data."},
     map[string]any{"id": int64(3), "document": "Semantic search helps users find relevant information quickly."},
 ))
@@ -745,7 +790,7 @@ if err != nil {
 
 ```rust
 let rows = vec![
-    json!({"id": 1, "document": "Milvus simplifies semantic search through embeddings."}),
+    json!({"id": 1, "document": "Zilliz Cloud simplifies semantic search through embeddings."}),
     json!({"id": 2, "document": "Vector embeddings convert text into searchable numeric data."}),
     json!({"id": 3, "document": "Semantic search helps users find relevant information quickly."}),
 ];
@@ -764,9 +809,9 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::EntityRows data = {
-    {{"id", 1}, {"document", "Milvus simplifies semantic search through embeddings."}},
+    {{"id", 1}, {"document", "Zilliz Cloud simplifies semantic search through embeddings."}},
     {{"id", 2}, {"document", "Vector embeddings convert text into searchable numeric data."}},
     {{"id", 3}, {"document", "Semantic search helps users find relevant information quickly."}}
 };
@@ -789,7 +834,7 @@ if (!status.IsOk()) {
 await client.insert({
   collection_name: 'demo',
   fields_data: [
-    { id: 1, document: 'Milvus simplifies semantic search through embeddings.' },
+    { id: 1, document: 'Zilliz Cloud simplifies semantic search through embeddings.' },
     { id: 2, document: 'Vector embeddings convert text into searchable numeric data.' },
     { id: 3, document: 'Semantic search helps users find relevant information quickly.' },
   ],
@@ -804,7 +849,7 @@ await client.insert({
 // Insert sample documents
 var rows = new List<IDictionary<string, object?>>
 {
-    new Dictionary<string, object?> { ["id"] = 1L, ["document"] = "Milvus simplifies semantic search through embeddings." },
+    new Dictionary<string, object?> { ["id"] = 1L, ["document"] = "Zilliz Cloud simplifies semantic search through embeddings." },
     new Dictionary<string, object?> { ["id"] = 2L, ["document"] = "Vector embeddings convert text into searchable numeric data." },
     new Dictionary<string, object?> { ["id"] = 3L, ["document"] = "Semantic search helps users find relevant information quickly." },
 };
@@ -828,19 +873,20 @@ curl --request POST \
   --data '{
     "collectionName": "demo",
     "data": [
-      { "id": 1, "document": "Milvus simplifies semantic search through embeddings." },
+      { "id": 1, "document": "Zilliz Cloud simplifies semantic search through embeddings." },
       { "id": 2, "document": "Vector embeddings convert text into searchable numeric data." },
       { "id": 3, "document": "Semantic search helps users find relevant information quickly." }
     ]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ステップ 3: テキストで検索する\{#step-3-search-with-text}
 
-データを挿入したら、生のクエリテキストを使用してセマンティック検索を実行します。Milvus はクエリを自動的に埋め込みベクトルに変換し、類似度に基づいて関連するドキュメントを取得して、最も一致する結果を返します。
+データを挿入した後、生のクエリテキストを使用してセマンティック検索を実行します。Zilliz Cloud はクエリを自動的に埋め込みベクトルに変換し、類似性に基づいて関連するドキュメントを取得し、一致度の高い上位の結果を返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -848,8 +894,8 @@ curl --request POST \
 ```python
 # Perform semantic search
 results = client.search(
-    collection_name='demo', 
-    data=['How does Milvus handle semantic search?'], # Use text query rather than query vector
+    collection_name='demo',
+    data=['How does Zilliz Cloud handle semantic search?'], # Use text query rather than query vector
     anns_field='dense',   # Use the vector field that stores embeddings
     limit=1,
     output_fields=['document'],
@@ -865,7 +911,7 @@ print(results)
 ```java
 SearchResp searchResp = client.search(SearchReq.builder()
         .collectionName("demo")
-        .data(Collections.singletonList(new EmbeddedText("How does Milvus handle semantic search?")))
+        .data(Collections.singletonList(new EmbeddedText("How does Zilliz Cloud handle semantic search?")))
         .limit(1)
         .outputFields(Collections.singletonList("document"))
         .build());
@@ -885,7 +931,7 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 searchResults, err := client.Search(ctx, milvusclient.NewSearchOption(
     "demo",
     1,
-    []entity.Vector{entity.Text("How does Milvus handle semantic search?")},
+    []entity.Vector{entity.Text("How does Zilliz Cloud handle semantic search?")},
 ).
     WithANNSField("dense").
     WithOutputFields("document"))
@@ -907,7 +953,7 @@ let response = client
         SearchRequest::builder()
             .collection_name("demo")
             .vector_field("dense")
-            .vectors(SearchVectors::EmbeddedText(vec!["How does Milvus handle semantic search?".into()]))
+            .vectors(SearchVectors::EmbeddedText(vec!["How does Zilliz Cloud handle semantic search?".into()]))
             .limit(1)
             .output_fields(["document"])
             .build()?,
@@ -919,10 +965,10 @@ let response = client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::SearchRequest()
                .WithCollectionName("demo")
-               .AddEmbeddedText("How does Milvus handle semantic search?")
+               .AddEmbeddedText("How does Zilliz Cloud handle semantic search?")
                .WithLimit(1)
                .WithAnnsField("dense")
                .AddOutputField("document");
@@ -941,7 +987,7 @@ if (!status.IsOk()) {
 ```javascript
 const results = await client.search({
   collection_name: 'demo',
-  data: ['How does Milvus handle semantic search?'],
+  data: ['How does Zilliz Cloud handle semantic search?'],
   anns_field: 'dense',
   limit: 1,
   output_fields: ['document'],
@@ -959,7 +1005,7 @@ var results = await client.SearchAsync(new SearchReq
 {
     CollectionName = "demo",
     VectorFieldName = "dense",
-    Texts = new[] { "How does Milvus handle semantic search?" }, // Use text query rather than query vector
+    Texts = new[] { "How does Zilliz Cloud handle semantic search?" }, // Use text query rather than query vector
     Limit = 1,
     Parameters = new SearchParameters { OutputFields = { "document" } }
 });
@@ -978,12 +1024,17 @@ curl --request POST \
   --header "Content-Type: application/json" \
   --data '{
     "collectionName": "demo",
-    "data": ["How does Milvus handle semantic search?"],
+    "data": ["How does Zilliz Cloud handle semantic search?"],
     "annsField": "dense",
     "limit": 1,
     "outputFields": ["document"]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
+
+## 次のステップ\{#next-steps}
+
+埋め込み関数を構成したら、インデックスの構成、データ挿入の例、セマンティック検索の操作に関する追加のガイダンスについて、[Function の概要](./function-and-model-inference-overview) を参照してください。

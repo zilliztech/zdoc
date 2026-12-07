@@ -1,17 +1,18 @@
 ---
 title: "Hugging Face Ranker | Cloud"
 slug: /hugging-face-ranker
-sidebar_label: "Hugging Face Ranker"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "ベクトル検索では結果がベクトル距離に基づいて並べられますが、初期の順序は、各候補のテキストがクエリにどれだけ適切に回答しているかを反映しない場合があります。Hugging Face モデルプロバイダー統合を使用すると、Hugging Face Ranker は、Hugging Face の sentence-similarity タスクによるスコアを使用して、ベクトル検索で返された候補を並べ替えます。 | Cloud"
+description: "このトピックでは、ホスト型の Hugging Face sentence-similarity モデルを使用して Milvus の検索結果を再ランク付けする方法について説明します。 | Cloud"
 type: origin
-token: P4UywHFH2iDFJWk2kwwcs22SnRc
-sidebar_position: 3
 displayed_sidebar: default
+token: shared-hugging-face-ranker
+sidebar_label: "Hugging Face Ranker"
+sidebar_position: 3
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/reranking/hugging-face-ranker.md"
 
 ---
 
@@ -21,45 +22,43 @@ import TabItem from '@theme/TabItem';
 
 # Hugging Face Ranker
 
-ベクトル検索では、結果はベクトル距離に基づいて並べられますが、初期の順序は、各候補のテキストがクエリにどれだけ適切に回答しているかを反映しない場合があります。[Hugging Face モデルプロバイダー統合](./integrate-with-model-providers) を使用すると、Hugging Face Ranker は、Hugging Face の sentence-similarity タスクによるスコアを使用して、ベクトル検索で返された候補を並べ替えます。
+ベクトル検索では結果がベクトル距離に基づいて並べられますが、最初の順序は、各候補のテキストがクエリにどの程度適切に答えているかを反映していない場合があります。Hugging Face Ranker は、クエリと候補のテキストをホスト型の [Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers/index) に送信し、`sentence-similarity` スコアを使用して、Zilliz Cloud から返された候補を並べ替えます。
+
+この統合では、ホスト型の Hugging Face ルーターを使用します。別途デプロイした Text Embeddings Inference（TEI）サービスで再ランク付けする場合は、[TEI Ranker](https://milvus.io/docs/tei-ranker.md) を参照してください。
+
+## 制限\{#limits}
+
+- 関数は、`input_field_names` 内の null を許容しない `VARCHAR` フィールドを正確に 1 つ参照する必要があります。
+- `queries` 内の文字列の数は、検索クエリ（`nq`）の数と等しくなければなりません。
 
 ## 仕組み\{#how-it-works}
 
-Hugging Face Ranker は、ベクトル検索後に候補エンティティを再ランク付けします。次の図は、アプリケーション、Zilliz Cloud、Hugging Face の間の一般的なワークフローを示しています。
+![Hugging Face Ranker のワークフロー](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/66b3ce7f9ab4707d873fbd29e3f215a45be6ec2ef97272230013c8b30939eaf0.png)
 
-![KDOBw9YpBhRHkJbwjL3cmZfWnvf](https://zdoc-images.s3.us-west-2.amazonaws.com/KDOBw9YpBhRHkJbwjL3cmZfWnvf.png)
+Hugging Face Ranker は、最初のベクトル検索の後に実行されます：
 
-一般的なワークフローは、次の 4 つのステップで構成されます。
+1. **候補エンティティを取得します。** Zilliz Cloud は、構成されたベクトルフィールドを検索し、候補エンティティを収集します。
+1. **再ランク付け用のテキストを準備します。** 関数は、`params.queries` からクエリテキストを読み取り、`input_field_names` で指定された `VARCHAR` フィールドから候補テキストを読み取ります。
+1. **類似度スコアを要求します。** Zilliz Cloud は、クエリを `source_sentence` として、候補テキストを `sentences` として、`hf-inference` を介して Hugging Face の `sentence-similarity` パイプラインに送信します。
+1. **候補を再ランク付けします。** Hugging Face は候補ごとに 1 つのスコアを返します。Zilliz Cloud は候補をスコアの降順に並べ替え、再ランク付けされた結果を返します。
 
-1. **候補エンティティを取得します。** Zilliz Cloud は、設定されたベクトルフィールドに対してベクトル検索を実行し、候補エンティティを返します。
+**類似度スコアの計算方法**
 
-1. **再ランク付け用のテキストを準備します。** Ranker は、`params.queries` からクエリテキストを読み取り、`input_field_names` で指定された null を許容しない `VARCHAR` フィールドから候補テキストを読み取ります。
+![Hugging Face Ranker による類似度スコアの計算方法](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/440aca263f8d55cf5dacddbd5a7ef474a888cd6899c6c95f7690e0dc18071c78.png)
 
-1. **再ランク付けスコアをリクエストします。** Zilliz Cloud はクエリと候補テキストを Hugging Face に送信し、候補ごとに新しく計算された類似度スコアを受け取ります。
+Hugging Face モデルは、次の3つの段階でスコアを計算します：
 
-1. **結果を再ランク付けして返します。** Zilliz Cloud はスコアを候補エンティティにマッピングし、スコアの高い順に並べ替えて、再ランク付けされた結果を返します。
+1. **テキスト入力を準備します。** Ranker は、`params.queries` からクエリテキストを読み取り、構成された `VARCHAR` フィールドから候補テキストを読み取ります。
+1. **モデル表現を個別に作成します。** Zilliz Cloud は、クエリを `source_sentence` として、候補テキストを `sentences` として送信します。モデルは内部的に、クエリと各候補を個別にエンコードします。
+1. **比較してスコアを返します。** モデルは、クエリの表現を各候補の表現と比較し、候補ごとに 1 つの類似度スコアを返します。
 
-**再ランク付けスコアの計算方法**
-
-上記の一般的なワークフローは、再ランク付けが行われる場所を示しています。次のプロセスでは、Hugging Face が候補ごとに新しい類似度スコアを計算する方法を説明します。
-
-![L1jQwyef6hP51bb9EYjc6pV6nTd](https://zdoc-images.s3.us-west-2.amazonaws.com/L1jQwyef6hP51bb9EYjc6pV6nTd.png)
-
-1. **テキスト入力を準備します。** Ranker は、`params.queries` からクエリテキストを読み取り、`input_field_names` で指定された `VARCHAR` フィールドから空でない候補テキストを読み取ります。
-
-1. **埋め込みを作成します。** Zilliz Cloud は、クエリテキストを `source_sentence` として、候補テキストを `sentences` として、`hf-inference` を介して Hugging Face に送信し、[Sentence Similarity](https://huggingface.co/docs/huggingface_hub/package_reference/inference_client#huggingface_hub.InferenceClient.sentence_similarity) タスクを実行します。モデルは概念的には、クエリ埋め込みと候補テキスト用の個別の埋め込みを作成します。
-
-1. **スコアを計算して返します。** モデルはクエリ埋め込みを各候補の埋め込みと比較し、候補ごとに 1 つの類似度スコアを返します。
-
-図に示されている埋め込みはモデル処理の中間結果であり、Hugging Face API は類似度スコアのみを返します。ベクトル検索と再ランク付けでは、別々の表現とスコアが使用されます。Hugging Face Ranker は、候補ベクトルや検索スコアを再利用しません。検索ベクトルの作成に使用される埋め込みモデルと、再ランク付けに使用される Hugging Face モデルは独立しており、異なる場合があります。
-
-事前に計算されたベクトルを挿入する場合は、再ランク付け中に Hugging Face Ranker が読み取れるよう、元の候補テキストも `VARCHAR` フィールドに保存してください。
+Hugging Face モデルが使用する埋め込みまたは表現は、モデルによる中間処理です。Hugging Face はベクトルではなくスコアを返します。そのため、初期ベクトル取得とモデルによる再ランク付けでは別々の表現が使用され、異なるモデルが使用される場合もあります。
 
 ## 事前準備\{#before-you-start}
 
 Hugging Face Ranker を使用する前に、以下を確認してください。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 Zilliz Cloud は、[`hf-inference`](https://huggingface.co/docs/inference-providers/providers/hf-inference) を介して Hugging Face に接続し、Hugging Face Ranker に [`sentence-similarity`](https://huggingface.co/tasks/sentence-similarity) タスクを使用します。Zilliz Cloud は、特定のモデルが現在 `hf-inference` によって提供されているか、引き続き利用可能か、または安定性、レイテンシ、出力品質に関する要件を満たしているかを制御できません。選択したモデルを Hugging Face で確認し、本番環境で使用する前にワークロードに対して評価してください。
 
@@ -73,15 +72,11 @@ Zilliz Cloud は、[`hf-inference`](https://huggingface.co/docs/inference-provid
 
 ## Hugging Face Ranker の使用方法\{#use-hugging-face-ranker}
 
-Hugging Face Ranker は、検索時に定義および適用されます。コレクションスキーマを変更せずに、検索リクエストごとに Ranker を有効化、無効化、または変更できます。
+Hugging Face Ranker は検索時に定義および適用されます。コレクションスキーマを変更せずに、検索ごとにランカーを変更または省略できます。
 
-### 準備\{#preparations}
+### ステップ 1: コレクションを準備する\{#step-1-prepare-a-collection}
 
-次の設定では、3 つのフィールドを持つコレクションを作成します。`id` は主キー、`document` は再ランク付けに使用する候補テキストを保存する `VARCHAR` フィールド、`dense` は最初の検索に使用するベクトルフィールドです。また、検索と再ランク付けの例に使用するサンプルデータも挿入します。
-
-<details>
-
-<summary>**サンプルデータを含むコレクションを準備する**</summary>
+次の例では、再ランク付け用のテキストフィールドと、最初の検索用のベクトルフィールドを備えたコレクションを作成します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -315,7 +310,7 @@ client.insert(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <vector>
@@ -492,9 +487,8 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/entities/insert" \
 ```
 
 </TabItem>
-</Tabs>
 
-</details>
+</Tabs>
 
 ### 再ランク関数を定義する\{#define-the-rerank-function}
 
@@ -581,7 +575,7 @@ let hugging_face_ranker = Function::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto hugging_face_ranker = std::make_shared<milvus::ModelRerank>("hugging_face_semantic_ranker");
 hugging_face_ranker->AddInputFieldName("document");
 // Use the text stored in the "document" VARCHAR field for reranking.
@@ -651,6 +645,7 @@ export RANKER='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 この例では、構成を説明する目的でのみ `sentence-transformers/all-MiniLM-L6-v2` を使用しています。このモデルは、Zilliz Cloud による推奨または認定を示すものではありません。
@@ -747,7 +742,7 @@ let response = client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<float> query_vector = {0.12f, 0.21f, 0.29f, 0.41f};
 
 auto function_score = std::make_shared<milvus::FunctionScore>();
@@ -846,22 +841,27 @@ curl -X POST "http://${MILVUS_HOST}/v2/vectordb/entities/search" \
 ```
 
 </TabItem>
+
 </Tabs>
 
 検索では、まず `dense` ベクトルフィールドから候補エンティティを取得します。次に、Hugging Face Ranker は、`queries` のクエリテキストと各候補の `document` テキストを使用して、sentence-similarity タスクを通じて類似度スコアを計算します。Zilliz Cloud は、スコアの降順で候補を返します。
 
 ## トラブルシューティング\{#troubleshooting}
 
-### sentence-similarity タスクでモデルを利用できない場合\{#the-model-is-unavailable-for-the-sentence-similarity-task}
+### sentence similarity に使用できるモデルがない場合\{#the-model-is-unavailable-for-sentence-similarity}
 
-Hugging Face でモデルページを開き、**Inference Providers** セクションを確認します。`hf-inference` が現在そのモデルを提供しており、モデルが `sentence-similarity` をサポートしていることを確認してください。いずれかの要件が満たされていない場合は、別のモデルを選択し、そのモデルページで確認してください。Zilliz Cloud は、Hugging Face モデルのサポート対象モデルカタログを維持していません。
+Hugging Face でモデルのページを開き、**Inference Providers** セクションを確認します。`hf-inference` が `sentence-similarity` タスク用にそのモデルを提供していることを確認してください。そうでない場合は、このタスクをサポートする別のモデルを選択します。
 
-### クエリテキストの数が検索リクエストと一致しない\{#the-number-of-query-texts-does-not-match-the-search-request}
+### クエリ文字列の数が検索リクエストと一致しない場合\{#the-number-of-query-strings-does-not-match-the-search-request}
 
 `queries` 内の文字列の数は、検索クエリ（`nq`）の数と等しくなければなりません。1 つのクエリベクトルを使用する検索では、クエリ文字列を正確に 1 つ指定してください。
 
+### 候補テキストが欠落しているか、null を許容している場合\{#candidate-text-is-missing-or-nullable}
+
+`input_field_names` に null を許容しない `VARCHAR` フィールドが正確に 1 つ含まれ、すべての候補エンティティのそのフィールドにテキストが含まれていることを確認してください。
+
 ## 次のステップ\{#next-steps}
 
-Hugging Face Ranker は、ハイブリッド検索でも使用できます。検索とハイブリッド検索では、同じ方法で Ranker が適用されます。検索時に、`ranker` パラメーターを介して再ランク関数を渡します。
-
-詳細については、[マルチベクトルハイブリッド検索](./hybrid-search) を参照してください。
+- モデルランカーに共通する動作と制限については、[Model Ranker Overview](https://milvus.io/docs/model-ranker-overview.md) を参照してください。
+- ホスト型 Hugging Face Inference Providers を介して埋め込みを生成するには、[Hugging Face](./hugging-face) を参照してください。
+- ランカーをハイブリッド検索に適用するには、[Multi-ベクトル Hybrid Search](./hybrid-search) を参照してください。

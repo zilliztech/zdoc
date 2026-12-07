@@ -1,17 +1,18 @@
 ---
 title: "Cohere Ranker | Cloud"
 slug: /cohere-model-ranker
-sidebar_label: "Cohere Ranker"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Cohere Ranker は Cohere のリランクモデルを活用し、取得した候補にセマンティックなリランキングを適用することで、結果の順序を改善します。 | Cloud"
+description: "Cohere Ranker は、Cohere の強力なリランクモデルを活用し、セマンティックリランキングによって検索の関連性を高めます。堅牢な API インフラストラクチャと本番環境向けに最適化されたパフォーマンスにより、エンタープライズグレードのリランキング機能を提供します。 | Cloud"
 type: origin
-token: Mtxfwvu2fiOLwXkcURCcJxDPnLd
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-cohere-model-ranker
+sidebar_label: "Cohere Ranker"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/reranking/cohere-ranker.md"
 
 ---
 
@@ -21,17 +22,17 @@ import TabItem from '@theme/TabItem';
 
 # Cohere Ranker
 
-Cohere Ranker は、[Cohere](https://cohere.com/) のリランクモデルを活用し、取得した候補にセマンティックなリランキングを適用することで、結果の順序を改善します。
+Cohere Ranker は、[Cohere](https://cohere.com/) の強力なリランクモデルを活用し、セマンティックリランキングによって検索の関連性を高めます。堅牢な API インフラストラクチャと本番環境向けに最適化されたパフォーマンスにより、エンタープライズグレードのリランキング機能を提供します。
 
-検索や埋め込み関数とは異なり、Cohere Ranker は**検索後のステップ**として実行されます。クエリとドキュメントテキスト間のセマンティックな関連性を評価し、それに応じて候補結果を並べ替えます。
+Cohere Ranker は、次のような要件があるアプリケーションに特に役立ちます。
 
-Cohere Ranker は、次のような場合に特に役立ちます。
+- 最先端のリランクモデルによる高品質なセマンティック理解
 
-- 取得された結果は関連性があるものの、理想的な順序になっていない場合
+- 本番ワークロード向けのエンタープライズグレードの信頼性とスケーラビリティ
 
-- ベクトル距離だけよりもセマンティックな関連性が重要な場合
+- 多様なコンテンツタイプにわたる多言語リランキング機能
 
-- 多言語または長いテキストのリランキングが必要な場合
+- 組み込みのレート制限とエラー処理による一貫した API パフォーマンス
 
 ## 事前準備\{#before-you-start}
 
@@ -76,7 +77,7 @@ client = MilvusClient(
 
 collection_name = "cohere_rerank_demo"
 
-# Define collection schema 
+# Define collection schema
 schema = client.create_schema()
 
 schema.add_field("id", DataType.INT64, is_primary=True, auto_id=False)
@@ -298,7 +299,7 @@ client.insert(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include <string>
 #include <vector>
@@ -474,6 +475,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 </details>
@@ -564,7 +566,7 @@ let cohere_ranker = FunctionScore::new().add_function(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto cohere_ranker = std::make_shared<milvus::FunctionScore>();
 auto cohere_function = std::make_shared<milvus::Function>("cohere_semantic_ranker", milvus::FunctionType::RERANK);
 cohere_function->AddInputFieldName("document");
@@ -618,9 +620,10 @@ cohereRanker.Params["integration_id"] = "YOUR_INTEGRATION_ID";
 ```
 
 </TabItem>
+
 </Tabs>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 `queries` 内の文字列数は、検索リクエストで発行されるクエリの数と一致する必要があります。
 
@@ -753,7 +756,7 @@ println!("{:?}", response);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::string collection_name = "cohere_rerank_demo";
 
 auto cohere_ranker = std::make_shared<milvus::FunctionScore>();
@@ -884,6 +887,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 この検索では、次の処理が行われます。

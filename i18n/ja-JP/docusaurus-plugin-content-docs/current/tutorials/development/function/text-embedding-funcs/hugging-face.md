@@ -1,17 +1,18 @@
 ---
 title: "Hugging Face | Cloud"
 slug: /hugging-face
-sidebar_label: "Hugging Face"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Hugging Face の埋め込みモデルを使用するには、通常、アプリケーション側で認証情報を管理し、モデルを個別に呼び出し、挿入データと検索クエリに対して一貫した埋め込みを生成する必要があります。Hugging Face モデルプロバイダーの統合とテキスト埋め込み関数を使用すると、Zilliz Cloud は挿入時と検索時に生のテキストをベクトルに変換します。 | Cloud"
+description: "このトピックでは、Milvus でテキスト埋め込みにホスト型 Hugging Face Inference Providers を使用する方法について説明します。 | Cloud"
 type: origin
-token: ETsNwO7T0iR5GDkvuMxcJG7JnIb
-sidebar_position: 4
 displayed_sidebar: default
+token: shared-hugging-face
+sidebar_label: "Hugging Face"
+sidebar_position: 4
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/embedding-function/hugging-face.md"
 
 ---
 
@@ -21,21 +22,26 @@ import TabItem from '@theme/TabItem';
 
 # Hugging Face
 
-Hugging Face の埋め込みモデルを使用するには、通常、アプリケーション側で認証情報を管理し、モデルを個別に呼び出し、挿入データと検索クエリに対して一貫した埋め込みを生成する必要があります。[Hugging Face モデルプロバイダーの統合](./integrate-with-model-providers)とテキスト埋め込み関数を使用すると、Zilliz Cloud は挿入時と検索時に生のテキストをベクトルに変換します。
+Hugging Face 埋め込みモデルを使用する場合、通常はアプリケーションで認証情報を管理し、モデルを個別に呼び出して、挿入するデータと検索クエリに対して一貫した埋め込みを生成する必要があります。テキスト埋め込み関数を使用すると、Zilliz Cloud が挿入時と検索時にホスト型の [Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers/index) を呼び出し、生のテキストをベクトルに変換します。
+
+この統合では、ホスト型の Hugging Face ルーターを使用します。Zilliz Cloud を別途デプロイした Text Embeddings Inference（TEI）サービスに接続するには、[Hugging Face TEI](https://milvus.io/docs/hugging-face-tei.md) を参照してください。
+
+## 制限\{#limits}
+
+- Function の出力フィールドでは、`FLOAT_VECTOR` データ型を使用する必要があります。Zilliz Cloud の Hugging Face 埋め込みは、`INT8_VECTOR`、`BINARY_VECTOR`、`FLOAT16_VECTOR`、または `BFLOAT16_VECTOR` の出力フィールドをサポートしていません。
+- Function の出力フィールドの次元は、選択したモデルの出力次元と一致する必要があります。
 
 ## 仕組み\{#how-it-works}
 
-![XCxpwN8JvhevN8bAvbzcI72Fngg](https://zdoc-images.s3.us-west-2.amazonaws.com/XCxpwN8JvhevN8bAvbzcI72Fngg.png)
+![Hugging Face テキスト埋め込みワークフロー](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/82efd001c74d8a0edadfbf5a194bd2c1012d9dd5a37e02ebd63844c78ac1f2a3.png)
 
-ワークフローは 3 つのステップで構成されます。
+ワークフローは次の 3 つのステージで構成されます。
 
 1. **生のテキストを送信します。** アプリケーションは、挿入または検索リクエストで生のテキストを提供します。
+1. **埋め込みを生成します。** テキスト埋め込み関数は、`hf-inference` を介してテキストを Hugging Face の `feature-extraction` パイプラインに送信します。Function は `model_name` を使用してモデルを選択し、正規化や切り捨てなどのサポートされている推論オプションを渡すことができます。
+1. **埋め込みを使用します。** Hugging Face は、入力テキストごとに 1 つの浮動小数点の埋め込みを返します。挿入時には、Zilliz Cloud がベクトルを Function の出力フィールドに格納します。検索時には、Zilliz Cloud がそのベクトルをクエリベクトルとして使用します。
 
-1. **埋め込みを生成します。** テキスト埋め込み関数は、`integration_id` を使用して Hugging Face モデルプロバイダーの統合を参照し、`model_name` を使用してモデルを選択します。Zilliz Cloud は、[Feature Extraction](https://huggingface.co/docs/inference-providers/en/tasks/feature-extraction) タスクのために `hf-inference` を通じてテキストを Hugging Face に送信します。
-
-1. **埋め込みを使用します。** Hugging Face は浮動小数点の埋め込みベクトルを返します。挿入時、Zilliz Cloud はベクトルを Function の出力フィールドに格納します。検索時、Zilliz Cloud はベクトルをクエリベクトルとして使用します。
-
-挿入と検索には同じ Function 構成が使用されるため、両方の操作でモデルと推論パラメーターが一貫した状態に保たれます。
+同じ Function 構成で挿入と検索を処理し、両方の操作でモデルと推論パラメーターを一貫して維持します。
 
 ## モデルの互換性\{#model-compatibility}
 
@@ -52,7 +58,7 @@ Hugging Face モデルをテキスト埋め込み関数で使用するには、�
 | [`dragonkue/snowflake-arctic-embed-l-v2.0-ko`](https://huggingface.co/dragonkue/snowflake-arctic-embed-l-v2.0-ko) | Feature Extraction | 1024 | 2026-07-27 |
 | [`upskyy/bge-m3-korean`](https://huggingface.co/upskyy/bge-m3-korean) | Feature Extraction | 1024 | 2026-07-27 |
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 この表は互換性のあるモデルの完全なリストではありません。記載されていないモデルでも、統合と互換性がある場合があります。
 
@@ -203,7 +209,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <vector>
 #include <iostream>
@@ -287,10 +293,11 @@ SCHEMA='{
     { "fieldName": "document", "dataType": "VarChar", "elementTypeParams": { "max_length": "9000" } },
     { "fieldName": "dense", "dataType": "FloatVector", "elementTypeParams": { "dim": "384" } }
   ]
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 #### テキスト埋め込み関数を定義する\{#define-the-text-embedding-function}
@@ -383,7 +390,7 @@ schema.add_function(function);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::FunctionPtr function = std::make_shared<milvus::Function>("hugging_face_embedding", milvus::FunctionType::TEXTEMBEDDING);
 function->AddInputFieldName("document");
 function->AddOutputFieldName("dense");
@@ -442,10 +449,11 @@ FUNCTION='{
     "normalize": "true",
     "truncate": "true"
   }
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 次の表では、`params` でサポートされるすべてのエントリについて説明します。Hugging Face のリクエストオプションは [Feature Extraction API specification](https://huggingface.co/docs/inference-providers/en/tasks/feature-extraction#api-specification) に従います。`provider`、`model_name`、`integration_id`、および `max_client_batch_size` は、Zilliz Cloud 統合を構成します。
@@ -453,7 +461,7 @@ FUNCTION='{
 | パラメーター | 必須 | 説明 |
 | --- | --- | --- |
 | `provider` | はい | Zilliz Cloud のモデルプロバイダーです。この値には `huggingface` を設定します。 |
-| `model_name` | はい | `feature-extraction` タスク用に現在 `hf-inference` を通じて提供されているモデルの Hugging Face モデル ID です。 |
+| `model_name` | はい | `feature-extraction` タスク用に `hf-inference` を通じて提供されるモデルの Hugging Face モデル ID です。 |
 | `integration_id` | はい | Hugging Face モデルプロバイダー統合の ID です。手順については、[モデルプロバイダーとの統合](./integrate-with-model-providers) を参照してください。 |
 | `normalize` | いいえ | 正規化された埋め込みを要求するかどうかです。省略した場合、Zilliz Cloud は Hugging Face リクエストにこのオプションを設定しません。動作は選択したモデルに従います。 |
 | `prompt_name` | いいえ | 選択したモデルの Sentence Transformers 構成で定義されているプロンプトの名前です。Hugging Face はエンコード前に、対応するプロンプトテキストを先頭に付加します。省略した場合、プロンプトは要求されません。 |
@@ -516,7 +524,7 @@ let index_params = vec![
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<milvus::IndexDesc> indexes = {
     milvus::IndexDesc("dense", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE)
 };
@@ -557,10 +565,11 @@ indexParams='{
   "indexName": "dense_index",
   "indexType": "AUTOINDEX",
   "metricType": "COSINE"
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 #### コレクションを作成する\{#create-the-collection}
@@ -635,7 +644,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto status = client->CreateCollection(milvus::CreateCollectionRequest()
                                     .WithCollectionName("hugging_face_demo")
                                     .WithIndexes(std::move(indexes))
@@ -717,10 +726,11 @@ curl --request POST \
         "metricType": "COSINE"
       }
     ]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 コレクションは、384 次元のベクトルを `dense` フィールドに書き込むテキスト埋め込み関数とともに作成されます。
@@ -738,7 +748,7 @@ client.insert(
     data=[
         {
             "id": 1,
-            "document": "Milvus simplifies semantic search through embeddings.",
+            "document": "Zilliz Cloud simplifies semantic search through embeddings.",
         },
         {
             "id": 2,
@@ -759,7 +769,7 @@ client.insert(
 ```java
 Gson gson = new Gson();
 List<JsonObject> rows = Arrays.asList(
-        gson.fromJson("{\"id\": 1, \"document\": \"Milvus simplifies semantic search through embeddings.\"}", JsonObject.class),
+        gson.fromJson("{\"id\": 1, \"document\": \"Zilliz Cloud simplifies semantic search through embeddings.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 2, \"document\": \"Vector embeddings convert text into searchable numeric data.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 3, \"document\": \"Semantic search helps users find relevant information quickly.\"}", JsonObject.class)
 );
@@ -776,7 +786,7 @@ client.insert(InsertReq.builder()
 
 ```go
 _, err = client.Insert(ctx, milvusclient.NewRowBasedInsertOption("hugging_face_demo",
-    map[string]any{"id": int64(1), "document": "Milvus simplifies semantic search through embeddings."},
+    map[string]any{"id": int64(1), "document": "Zilliz Cloud simplifies semantic search through embeddings."},
     map[string]any{"id": int64(2), "document": "Vector embeddings convert text into searchable numeric data."},
     map[string]any{"id": int64(3), "document": "Semantic search helps users find relevant information quickly."},
 ))
@@ -791,7 +801,7 @@ if err != nil {
 
 ```rust
 let rows = vec![
-    json!({"id": 1, "document": "Milvus simplifies semantic search through embeddings."}),
+    json!({"id": 1, "document": "Zilliz Cloud simplifies semantic search through embeddings."}),
     json!({"id": 2, "document": "Vector embeddings convert text into searchable numeric data."}),
     json!({"id": 3, "document": "Semantic search helps users find relevant information quickly."}),
 ];
@@ -810,9 +820,9 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::EntityRows data = {
-    {{"id", 1}, {"document", "Milvus simplifies semantic search through embeddings."}},
+    {{"id", 1}, {"document", "Zilliz Cloud simplifies semantic search through embeddings."}},
     {{"id", 2}, {"document", "Vector embeddings convert text into searchable numeric data."}},
     {{"id", 3}, {"document", "Semantic search helps users find relevant information quickly."}}
 };
@@ -835,7 +845,7 @@ if (!status.IsOk()) {
 await client.insert({
   collection_name: 'hugging_face_demo',
   fields_data: [
-    { id: 1, document: 'Milvus simplifies semantic search through embeddings.' },
+    { id: 1, document: 'Zilliz Cloud simplifies semantic search through embeddings.' },
     { id: 2, document: 'Vector embeddings convert text into searchable numeric data.' },
     { id: 3, document: 'Semantic search helps users find relevant information quickly.' },
   ],
@@ -852,7 +862,7 @@ await client.InsertAsync(new InsertReq
     CollectionName = "hugging_face_demo",
     RowsData = new[]
     {
-        new Dictionary<string, object?> { ["id"] = 1L, ["document"] = "Milvus simplifies semantic search through embeddings." },
+        new Dictionary<string, object?> { ["id"] = 1L, ["document"] = "Zilliz Cloud simplifies semantic search through embeddings." },
         new Dictionary<string, object?> { ["id"] = 2L, ["document"] = "Vector embeddings convert text into searchable numeric data." },
         new Dictionary<string, object?> { ["id"] = 3L, ["document"] = "Semantic search helps users find relevant information quickly." }
     }
@@ -871,14 +881,15 @@ curl --request POST \
   --data '{
     "collectionName": "hugging_face_demo",
     "data": [
-      { "id": 1, "document": "Milvus simplifies semantic search through embeddings." },
+      { "id": 1, "document": "Zilliz Cloud simplifies semantic search through embeddings." },
       { "id": 2, "document": "Vector embeddings convert text into searchable numeric data." },
       { "id": 3, "document": "Semantic search helps users find relevant information quickly." }
     ]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 挿入操作は生のテキストを格納し、各エンティティに対して 1 つの埋め込みを生成します。
@@ -893,7 +904,7 @@ curl --request POST \
 ```python
 results = client.search(
     collection_name="hugging_face_demo",
-    data=["How does Milvus handle semantic search?"],
+    data=["How does Zilliz Cloud handle semantic search?"],
     anns_field="dense",
     limit=3,
     output_fields=["document"],
@@ -909,7 +920,7 @@ print(results)
 ```java
 SearchResp searchResp = client.search(SearchReq.builder()
         .collectionName("hugging_face_demo")
-        .data(Collections.singletonList(new EmbeddedText("How does Milvus handle semantic search?")))
+        .data(Collections.singletonList(new EmbeddedText("How does Zilliz Cloud handle semantic search?")))
         .annsField("dense")
         .limit(3)
         .outputFields(Collections.singletonList("document"))
@@ -930,7 +941,7 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 searchResults, err := client.Search(ctx, milvusclient.NewSearchOption(
     "hugging_face_demo",
     3,
-    []entity.Vector{entity.Text("How does Milvus handle semantic search?")},
+    []entity.Vector{entity.Text("How does Zilliz Cloud handle semantic search?")},
 ).
     WithANNSField("dense").
     WithOutputFields("document"))
@@ -952,7 +963,7 @@ let response = client
         SearchRequest::builder()
             .collection_name("hugging_face_demo")
             .vector_field("dense")
-            .vectors(SearchVectors::EmbeddedText(vec!["How does Milvus handle semantic search?".into()]))
+            .vectors(SearchVectors::EmbeddedText(vec!["How does Zilliz Cloud handle semantic search?".into()]))
             .limit(3)
             .output_fields(["document"])
             .build()?,
@@ -964,10 +975,10 @@ let response = client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto request = milvus::SearchRequest()
                    .WithCollectionName("hugging_face_demo")
-                   .AddEmbeddedText("How does Milvus handle semantic search?")
+                   .AddEmbeddedText("How does Zilliz Cloud handle semantic search?")
                    .WithAnnsField("dense")
                    .WithLimit(3)
                    .AddOutputField("document");
@@ -986,7 +997,7 @@ if (!status.IsOk()) {
 ```javascript
 const results = await client.search({
   collection_name: 'hugging_face_demo',
-  data: ['How does Milvus handle semantic search?'],
+  data: ['How does Zilliz Cloud handle semantic search?'],
   anns_field: 'dense',
   limit: 3,
   output_fields: ['document'],
@@ -1003,7 +1014,7 @@ var results = await client.SearchAsync(new SearchReq
 {
     CollectionName = "hugging_face_demo",
     VectorFieldName = "dense",
-    Texts = new[] { "How does Milvus handle semantic search?" },
+    Texts = new[] { "How does Zilliz Cloud handle semantic search?" },
     Limit = 3,
     Parameters = new SearchParameters { OutputFields = { "document" } }
 });
@@ -1020,30 +1031,30 @@ curl --request POST \
   --header "Content-Type: application/json" \
   --data '{
     "collectionName": "hugging_face_demo",
-    "data": ["How does Milvus handle semantic search?"],
+    "data": ["How does Zilliz Cloud handle semantic search?"],
     "annsField": "dense",
     "limit": 3,
     "outputFields": ["document"]
-  }' 
+  }'
 ```
 
 </TabItem>
+
 </Tabs>
 
 検索結果には、クエリテキストに最も関連するドキュメントがコサイン類似度順に含まれます。
 
 ## トラブルシューティング\{#troubleshooting}
 
-### feature-extraction タスクでモデルを利用できない\{#the-model-is-unavailable-for-the-feature-extraction-task}
+### Feature Extraction にモデルを利用できない\{#the-model-is-unavailable-for-feature-extraction}
 
-Hugging Face でモデルページを開き、**Inference Providers** セクションを確認します。`hf-inference` が現在そのモデルを提供していること、およびモデルが `feature-extraction` をサポートしていることを確認してください。いずれかの要件が満たされていない場合は、別のモデルを選択し、そのモデルページで確認してください。モデルの互換性の表は完全なリストではなく、記載されていないモデルでも互換性がある場合があります。モデルを変更する場合は、Function の出力フィールドの次元が置き換え後のモデルと一致していることを確認してください。
+Hugging Face でモデルのページを開き、**Inference Providers** セクションを確認します。`hf-inference` が `feature-extraction` タスク用にそのモデルを提供していることを確認してください。提供していない場合は、別のモデルを選択し、必要に応じてベクトルフィールドの次元を更新します。
 
-### 返されたベクトルの次元がスキーマと一致しない\{#the-returned-vector-dimension-does-not-match-the-schema}
+### 返されたベクトル次元がフィールドと一致しない\{#the-returned-vector-dimension-does-not-match-the-field}
 
-モデルの出力次元を確認し、Function の `FLOAT_VECTOR` 出力フィールドに構成されている `dim` と比較します。次元が異なるモデルを使用するには、互換性のあるベクトルフィールドまたはコレクションを作成します。カスタム出力次元はサポートされていません。
+モデルの出力次元を確認し、Function の出力フィールドの `dim` と比較します。Zilliz Cloud は、ベクトル次元が `FLOAT_VECTOR` フィールドの次元と異なるレスポンスを拒否します。
 
 ## 次のステップ\{#next-steps}
 
-Functions の一般的な情報については、[Function の概要](./function-and-model-inference-overview) を参照してください。
-
-ベクトル検索の候補を Hugging Face の Sentence Similarity スコアを使用して再ランク付けするには、[Hugging Face Ranker](./hugging-face-ranker) を参照してください。
+- Function の一般的な概念と挿入と検索（insert/search）の動作については、[埋め込み関数の概要](./function-and-model-inference-overview) を参照してください。
+- ホスト型 Hugging Face の sentence-similarity スコアを使用してベクトル検索の候補を再ランク付けするには、[Hugging Face Ranker](./hugging-face-ranker) を参照してください。
