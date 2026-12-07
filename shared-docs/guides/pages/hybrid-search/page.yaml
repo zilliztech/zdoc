@@ -1,0 +1,58 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/search-query-get/multi-vector-search.md
+
+publish:
+  - manual: guides
+    path: tutorials/development/search-and-query/hybrid-search
+  - manual: guides-byoc
+    path: tutorials/development/search-and-query/hybrid-search
+
+transforms:
+  # Self-hosted proxy.maxVectorFieldNum tuning does not apply on Cloud.
+  - operation: remove
+    target:
+      block: hybrid-search-proxy-limit
+  - operation: add
+    target:
+      block: hybrid-search-define-schema
+      language: shell
+    content:
+      file: cloud-cli-define-schema.md
+  - operation: add
+    target:
+      block: hybrid-search-create-index
+      language: shell
+    content:
+      file: cloud-cli-create-index.md
+  - operation: add
+    target:
+      block: hybrid-search-create-collection
+      language: shell
+    content:
+      file: cloud-cli-create-collection.md
+  - operation: add
+    target:
+      block: hybrid-search-insert-data
+      language: shell
+    content:
+      file: cloud-cli-insert-data.md
+  - operation: add
+    target:
+      block: hybrid-search-ann-requests
+      language: shell
+    content:
+      file: cloud-cli-ann-requests.md
+  - operation: add
+    target:
+      block: hybrid-search-reranker
+      language: shell
+    content:
+      file: cloud-cli-reranker.md
+  - operation: add
+    target:
+      block: hybrid-search-run-search
+      language: shell
+    content:
+      file: cloud-cli-run-search.md

@@ -17,12 +17,12 @@ filtered-search-with-structarray.md: filtered-search-with-struct-arrays
 filtering-templating.md: filtering-templating
 grouping-search-with-structarray.md: grouping-search-with-struct-array
 hybrid-search-with-structarray.md: hybrid-search-with-struct-array
-index-explained.md: indexes
+index-explained.md: autoindex-explained
 index-structarray-fields.md: index-struct-array
 insert-data-into-structarray-fields.md: insert-struct-array
 inverted.md: inverted-index-type
 json-operators.md: json-filtering-operators
-keyword-match.md: https://milvus.io/docs/keyword-match.md
+keyword-match.md: text-match
 load-and-release.md: https://milvus.io/docs/load-and-release.md
 manage-file-resources.md: https://milvus.io/docs/manage-file-resources.md
 metric.md: search-metrics-explained
@@ -99,3 +99,49 @@ prepare-source-data.md: import-data-via-sdks
 scalar_index.md: scalar-index-overview
 trie.md: trie-index-type
 full-text-search.md: full-text-search
+
+# Shared search, filtering, metrics, and highlighter pages (Batch S1).
+minhash-lsh.md: minhash-lsh
+membership-match.md: membership-match
+phrase-match.md: phrase-match
+text-highlighter.md: text-highlighter
+
+# Shared search aggregation, primary-key search, hybrid search, ES conversion, consistency, and mmap (Batch S2).
+filtered-search.md: filtered-search
+grouping-search.md: grouping-search
+rrf-ranker.md: reranking-rrf
+weighted-ranker.md: reranking-weighted-reranker
+full_text_search_with_milvus.md: full-text-search
+streaming_service.md: https://milvus.io/docs/streaming_service.md
+search-aggregation.md: search-aggregation
+primary-key-search.md: primary-key-search
+elasticsearch-queries-to-milvus.md: elasticsearch-queries-to-milvus
+
+# Shared schema and data-type pages (Batch S3).
+alter-collection-field.md: alter-collection-field
+
+# Shared analyzer pages and cross-links (Batch S4).
+alphanumonly-filter.md: alphanumonly-filter
+analyzer-overview.md: analyzer-overview
+arabic-analyzer.md: arabic-analyzer
+arabic-normalization-filter.md: arabic-normalization
+ascii-folding-filter.md: ascii-folding-filter
+chinese-analyzer.md: chinese-analyzer
+choose-the-right-analyzer-for-your-use-case.md: choose-the-right-analyzer-for-your-use-case
+cnalphanumonly-filter.md: cnalphanumonly-filter
+cncharonly-filter.md: cncharonly-filter
+decimaldigit-filter.md: https://milvus.io/docs/decimaldigit-filter.md
+english-analyzer.md: english-analyzer
+icu-tokenizer.md: icu-tokenizer
+language-identifier.md: language-identifier-tokenizer
+length-filter.md: length-filter
+lindera-tokenizer.md: lindera-tokenizer
+lowercase-filter.md: lowercase-filter
+migrate-between-clusters.md: migrate-between-clusters
+multi-language-analyzers.md: multi-language-analyzers
+pinyin-filter.md: pinyin-filter
+standard-analyzer.md: standard-analyzer
+stemmer-filter.md: stemmer-filter
+stop-filter.md: stop-filter
+thai-analyzer.md: thai-analyzer
+thai-tokenizer.md: thai-tokenizer

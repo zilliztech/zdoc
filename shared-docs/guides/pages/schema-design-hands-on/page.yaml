@@ -1,0 +1,10 @@
+schema_version: 1
+
+source:
+  file: site/en/getstarted/schema-hands-on.md
+
+publish:
+  - manual: guides
+    path: tutorials/development/schema/schema-best-practices/schema-design-hands-on
+  - manual: guides-byoc
+    path: tutorials/development/schema/schema-best-practices/schema-design-hands-on

@@ -1,0 +1,19 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/schema/analyzer/analyzer-overview.md
+
+publish:
+  - manual: guides
+    path: tutorials/development/analyzer/analyzer-overview
+  - manual: guides-byoc
+    path: tutorials/development/analyzer/analyzer-overview
+
+transforms:
+  # Cloud-only console walkthrough with interactive Supademo.
+  - operation: add
+    target:
+      block: analyzer-overview-whats-next
+    position: before
+    content:
+      file: cloud-console.md

@@ -1,0 +1,19 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/schema/analyzer/choose-the-right-analyzer-for-your-use-case.md
+
+publish:
+  - manual: guides
+    path: tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case
+  - manual: guides-byoc
+    path: tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case
+
+transforms:
+  # Cloud-only console walkthrough with interactive Supademo.
+  - operation: add
+    target:
+      block: choose-analyzer-integrate
+    position: after
+    content:
+      file: cloud-console.md

@@ -45,6 +45,12 @@ allow:
   - Milvus 是一个高性能、可扩展的向量数据库！
   - '[''Milvus'', ''是'', ''一个'', ''高性'', ''性能'', ''高性能'', ''可'', ''扩展'', ''的'', ''向量'', ''数据'', ''据库'', ''数据库'']'
   - Milvus 向量数据库专为大规模应用而设计
+  - ฉันรักการค้นหาข้อความใน Milvus ๑๒๓
+  - สวัสดี! ทดสอบ, ระบบ Milvus ๑๒๓
+  - "['สวัสดี', 'ทดสอบ', 'ระบบ', 'Milvus', '๑๒๓']"
+  - สวัสดี! ทดสอบ, ระบบ Milvus
+  - Milvus simplifies text analysis for search.
+  - Milvus provides flexible, customizable analyzers for robust text processing.
   # Preserve engine-version statements on the JSON indexing pages; the version names the engine, not the product.
   - Starting in Milvus 3.0.0, whole-object JSON indexing (`json_cast_type="JSON"`), also known as JSON flat indexing, is deprecated. Existing indexes and new index-creation requests remain supported for compatibility, but this mode is no longer recommended for new workloads.
   - '| `JSON` | An entire JSON object or sub-object. Whole-object JSON indexing is deprecated starting in Milvus 3.0.0. | `{"supplier": {"country": "USA"}}` |'
@@ -71,3 +77,38 @@ allow:
   - "Milvus 2.6.17+"
   # Preserve the literal sample string and its grams in the NGRAM explanation.
   - 'An n-gram is an overlapping sequence of characters. With `n=3`, `"Milvus"` produces `"Mil"`, `"ilv"`, `"lvu"`, and `"vus"`.'
+
+  # Preserve the sample document text and query term in Text Highlighter (Lexical Highlighter).
+  - 'Milvus supports full text search. Use BM25 for keyword relevance. Filters can narrow results.'
+  - 'This document explains how text filtering works in Milvus.'
+  - '"{text} {filtering} works in Milvus."'
+  - 'my first test doc. Milvus is an open-source vector database built for GenAI applications.'
+  - 'my second test doc. Milvus is an open-source vector database that suits AI applications'
+  - "['{test} doc. Milvus is an open-source vector database built for GenAI applications.']"
+  - "['{test} doc. Milvus is an open-source vector database that suits AI applications"
+  - "['{my} first {test} {doc}. Milvus is an open-source vector database built for GenAI applications.']"
+  - "['{my} second {test} {doc}. Milvus is an open-source vector database that suits AI applications"
+  - 'In this example, the query searches for `"Milvus"` and returns highlight fragments in the following settings:'
+  - 'data=["Milvus"],  # Query term to highlight'
+  - 'new EmbeddedText("Milvus")'
+  - '.vectors(SearchVectors::EmbeddedText(vec!["Milvus".to_string()]))  // Query term'
+  - '.AddEmbeddedText("Milvus")  // Query term to highlight'
+  - 'data: ["Milvus"]'
+  - 'Texts = new[] { "Milvus" }'
+  - "Doc 1: ['my first test doc. {Milvus} is an open-source vector database ']"
+  - "Doc 2: ['my second test doc. {Milvus} is an open-source vector database']"
+  - '- Second query highlights `"Milvus"` in its result set'
+  - 'data=["test", "Milvus"]'
+  - 'query_term = ["test", "Milvus"][nq_idx]'
+  - 'new EmbeddedText("test"), new EmbeddedText("Milvus")'
+  - 'vec!["test".to_string(), "Milvus".to_string()]'
+  - 'data: ["test", "Milvus"]'
+  - 'Texts = new[] { "test", "Milvus" }'
+  - "Query 'Milvus':"
+  - "['{Milvus} is an open-source vector database built for GenAI applications.']"
+  - "['{Milvus} is an open-source vector database that suits AI applications"
+  - '.AddEmbeddedText("Milvus")   // Second query'
+
+  # Preserve the canonical guide title for the Elasticsearch query migration guide.
+  - '# Elasticsearch Queries to Milvus'
+  - 'Elasticsearch Queries to Milvus'
