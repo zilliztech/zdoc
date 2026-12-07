@@ -11,13 +11,11 @@ publish:
 
 transforms:
   - operation: replace
-    channel: next
     target:
       block: json-index-compatibility-intro
     content:
       file: cloud-index-compatibility-intro.md
   - operation: replace
-    channel: next
     target:
       block: json-index-opt-in
     content:
