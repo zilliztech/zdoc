@@ -28,7 +28,7 @@
   "24-backup-and-restore-v2.json": "d43b22a2e1b9",
   "25-metrics-and-alerts-v2.json": "be39d866cd4b",
   "26-cloud-job-v2.json": "5ecd4e640e03",
-  "27-invoices-v2.json": "d970a9473da2",
+  "27-invoices-v2.json": "467d3c1da709",
   "28-usage-v2.json": "846526bc2445",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "6fc8784943c1",
@@ -41,7 +41,7 @@
   "37-file-resource-operations-v2.json": "e72da7299dd3",
   "38-snapshot-operations-v2.json": "645d719b4ab2",
   "39-service-account-operations-v2.json": "f86fd7421414",
-  "40-model-integration-operations-v2.json": "c58a9350db94"
+  "40-model-integration-operations-v2.json": "3db60d0ae709"
  },
  "operationCount": 274,
  "operations": [

@@ -31,7 +31,10 @@ const VOCAB = {
       alwaysOnHeader: 'Always-on compute (serving clusters)',
       freeServerlessHeader: 'Free & Serverless',
       dedicatedHeader: 'Dedicated',
-      onDemandHeader: 'On-demand compute',
+      // Display name after the Lakebase -> Lake-Search rename. The CMS stores
+      // the compute type as "Lake-search clusters", so matching uses that key.
+      onDemandHeader: 'Lake-Search',
+      onDemandMatch: 'Lake-search clusters',
       byocHeader: 'BYOC',
       cellYes: '✅',
       cellNo: 'Not available',
@@ -42,7 +45,7 @@ const VOCAB = {
     regionName: function (attributes) { return attributes.location; },
     computeRows: [
       {cms: 'Serving cluster', label: 'Always-on compute (Serving cluster)', labelHtml: 'Always-on compute (<a href="./manage-cluster">Serving cluster</a>)'},
-      {cms: 'On-demand compute', label: 'On-demand compute', href: './on-demand-cluster'},
+      {cms: 'Lake-search clusters', label: 'Lake-Search', href: './create-lake-search-cluster'},
     ],
     deployRows: [
       {cms: 'Free & Serverless', label: 'SaaS (Free & Serverless)'},
@@ -68,7 +71,10 @@ const VOCAB = {
       alwaysOnHeader: 'Serving 集群',
       freeServerlessHeader: 'Free 和 Serverless',
       dedicatedHeader: 'Dedicated',
-      onDemandHeader: '按需计算',
+      // Display name after the Lakebase -> Lake-Search rename. The zh CMS
+      // stores the compute type as 湖检索型集群, so matching uses that key.
+      onDemandHeader: '湖检索型',
+      onDemandMatch: '湖检索型集群',
       byocHeader: 'BYOC',
       cellYes: '✅',
       cellNo: '暂不支持',
@@ -79,7 +85,7 @@ const VOCAB = {
     regionName: function (attributes) { return attributes.location; },
     computeRows: [
       {cms: 'Serving 集群', label: 'Serving 集群'},
-      {cms: '按需计算', label: '按需计算'},
+      {cms: '湖检索型集群', label: '湖检索型', href: './create-lake-search-cluster'},
     ],
     deployRows: [
       {cms: 'Free 和 Serverless', label: 'SaaS（Free 和 Serverless）'},
