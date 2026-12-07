@@ -84,13 +84,13 @@
                       },
                       "dbName": {
                         "type": "string",
-                        "description": "Name of the database that holds the target collection of this operation.",
+                        "description": "Name of the database that holds the target collection of this operation. Defaults to `default`.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "本操作目标 Collection 所在数据库的名称。"
+                            "description": "本操作目标 Collection 所在数据库的名称。默认为 `default`。"
                           },
                           "ja-JP": {
-                            "description": "この操作の対象 collection を保持する database の名前。"
+                            "description": "この操作の対象 collection を保持する database の名前。デフォルトは `default` です。"
                           }
                         }
                       },
@@ -108,13 +108,13 @@
                       },
                       "destDbName": {
                         "type": "string",
-                        "description": "Name of the database that holds the collection to create.",
+                        "description": "Name of the database that holds the collection to create. Defaults to `default`.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "待创建 Collection 所在数据库的名称。"
+                            "description": "待创建 Collection 所在数据库的名称。默认为 `default`。"
                           },
                           "ja-JP": {
-                            "description": "作成する collection を保持する database の名前。"
+                            "description": "作成する collection を保持する database の名前。デフォルトは `default` です。"
                           }
                         }
                       },
@@ -422,13 +422,13 @@
                       },
                       "dbName": {
                         "type": "string",
-                        "description": "Name of the database that holds the target collection of this operation.",
+                        "description": "Name of the database that holds the target collection of this operation. Defaults to `default`.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "本操作目标 Collection 所在数据库的名称。"
+                            "description": "本操作目标 Collection 所在数据库的名称。默认为 `default`。"
                           },
                           "ja-JP": {
-                            "description": "この操作の対象 collection を保持する database の名前。"
+                            "description": "この操作の対象 collection を保持する database の名前。デフォルトは `default` です。"
                           }
                         }
                       },
@@ -446,13 +446,13 @@
                       },
                       "destDbName": {
                         "type": "string",
-                        "description": "Name of the database that holds the collection to create.",
+                        "description": "Name of the database that holds the collection to create. Defaults to `default`.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "待创建 Collection 所在数据库的名称。"
+                            "description": "待创建 Collection 所在数据库的名称。默认为 `default`。"
                           },
                           "ja-JP": {
-                            "description": "作成する collection を保持する database の名前。"
+                            "description": "作成する collection を保持する database の名前。デフォルトは `default` です。"
                           }
                         }
                       },
