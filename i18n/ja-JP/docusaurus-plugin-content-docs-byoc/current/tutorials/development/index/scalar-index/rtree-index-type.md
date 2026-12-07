@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "RTREE インデックスは、GEOMETRY フィールドに対するクエリを高速化するツリーベースのデータ構造です。コレクションにポイント、ライン、ポリゴンなどのジオメトリオブジェクトを Well-known text（WKT）形式で保存していて、空間フィルタリングを高速化したい場合は、RTREE が最適な選択肢です。 | BYOC"
+description: "RTREE を使用して、GEOMETRY フィールドの空間フィルタリングを高速化します。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-rtree-index-type
@@ -21,38 +21,6 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # RTREE
-
-<NextChannel action="exclude">
-
-`RTREE` インデックスは、Zilliz Cloud の `GEOMETRY` フィールドに対するクエリを高速化するツリーベースのデータ構造です。コレクションにポイント、ライン、ポリゴンなどのジオメトリオブジェクトを [Well-known text（WKT）](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry) 形式で保存していて、空間フィルタリングを高速化したい場合は、`RTREE` が最適な選択肢です。
-
-## 仕組み\{#how-it-works}
-
-Zilliz Cloud は、2 つのフェーズからなるプロセスで `RTREE` インデックスを使用し、ジオメトリデータを効率的に整理およびフィルタリングします。
-
-### フェーズ 1：インデックスを構築する\{#phase-1-build-the-index}
-
-1. **リーフノードを作成：** 各ジオメトリオブジェクトについて、そのオブジェクトを完全に囲む最小の長方形である [Minimum Bounding Rectangle](https://en.wikipedia.org/wiki/Minimum_bounding_rectangle)（MBR）を計算し、リーフノードとして保存します。
-
-1. **より大きなボックスにグループ化：** 近くのリーフノードをまとめてクラスター化し、各グループを新しい MBR で囲んで内部ノードを形成します。たとえば、グループ **B** には **D** と **E** が含まれ、グループ **C** には **F** と **G** が含まれます。
-
-1. **ルートノードを追加：** すべての内部グループを MBR で覆うルートノードを追加します。その結果、高さのバランスが取れたツリー構造になります。
-
-![RTREE の仕組み](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/3c531355142535757c91cd396b45f80beb23425dd634f801adf07460bf9d3a54.png)
-
-### フェーズ 2：クエリを高速化する\{#phase-2-accelerate-queries}
-
-1. **クエリ MBR を作成：** クエリジオメトリの MBR を計算します。
-
-1. **ブランチを枝刈り：** ルートから開始し、クエリ MBR を各内部ノードと比較します。MBR がクエリ MBR と交差しないブランチはスキップします。
-
-1. **候補を収集：** 交差するブランチをたどり、候補のリーフノードを収集します。
-
-1. **完全一致：** 各候補に対して正確な空間述語を実行し、真に一致するかどうかを判定します。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 `RTREE` は、ポイント、ライン、ポリゴンを [Well-known text（WKT）](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry) 形式で格納した `GEOMETRY` フィールドの空間フィルタリングを高速化します。
 
@@ -116,8 +84,6 @@ Zilliz Cloud は、2 つのフェーズからなるプロセスで `RTREE` イ�
 1. **完全一致：** 各候補に対して正確な空間述語を実行し、真に一致するかどうかを判定します。
 
 </details>
-
-</NextChannel>
 
 ## RTREE インデックスを作成する\{#create-an-rtree-index}
 
@@ -344,19 +310,7 @@ curl --request POST \
 
 ## RTREE を使用したクエリ\{#query-with-rtree}
 
-<NextChannel action="exclude">
-
-`filter` 式でジオメトリ演算子を使用してフィルタリングします。対象の `GEOMETRY` フィールドに `RTREE` がある場合、Zilliz Cloud はそれを用いて候補を自動的に枝刈りします。インデックスがない場合、フィルターはフルスキャンにフォールバックします。
-
-利用可能なジオメトリ固有の演算子の一覧については、[ジオメトリ演算子](./geometry-operators) を参照してください。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 次の例では、`geo` という名前のインデックス付き `GEOMETRY` フィールドを使用します。
-
-</NextChannel>
 
 ### 例 1：フィルターのみ\{#example-1-filter-only}
 

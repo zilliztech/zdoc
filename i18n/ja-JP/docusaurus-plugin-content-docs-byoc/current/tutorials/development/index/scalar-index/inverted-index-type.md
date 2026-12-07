@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "データに対して頻繁にフィルタークエリを実行する必要がある場合、INVERTED インデックスはクエリパフォーマンスを大幅に向上させることができます。すべてのドキュメントをスキャンする代わりに、転置インデックスによってフィルター条件に一致する正確なレコードをすばやく特定できます。 | BYOC"
+description: "スカラーフィールド、配列、型付き JSON パスでの値のフィルタリングには、INVERTED インデックスを使用します。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-inverted-index-type
@@ -21,44 +21,6 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # INVERTED
-
-<NextChannel action="exclude">
-
-データに対して頻繁にフィルタークエリを実行する必要がある場合、`INVERTED` インデックスはクエリパフォーマンスを大幅に向上させることができます。すべてのドキュメントをスキャンする代わりに、Zilliz Cloud は転置インデックスを使用して、フィルター条件に一致する正確なレコードをすばやく特定します。
-
-## INVERTED インデックスを使用する場合\{#when-to-use-inverted-indexes}
-
-INVERTED インデックスは、次の場合に使用します：
-
-- **特定の値でフィルターする**：フィールドが特定の値と等しいすべてのレコードを検索します（例：`category == "electronics"`）。
-
-- **テキストコンテンツをフィルターする**：`VARCHAR` フィールドに対して効率的な検索を実行します。
-
-- **JSON フィールドの値をクエリする**：JSON 構造内の特定のキーでフィルターします。
-
-**パフォーマンス上の利点**：INVERTED インデックスは、コレクション全体のスキャンが不要になるため、大規模なデータセットでクエリ時間を数秒からミリ秒に短縮できます。
-
-## INVERTED インデックスの仕組み\{#how-inverted-indexes-work}
-
-Zilliz Cloud の **INVERTED インデックス**は、各一意のフィールド値（ターム）を、その値が出現するドキュメント ID のセットにマッピングします。この構造により、値が繰り返されるフィールドやカテゴリ型のフィールドを高速に検索できます。
-
-図に示すように、このプロセスは 2 つのステップで機能します：
-
-1. **順方向マッピング（ID → ターム）：** 各ドキュメント ID は、それが含むフィールド値を指します。
-
-1. **転置マッピング（ターム → ID）：** Zilliz Cloud は一意のタームを収集し、各タームからそのタームを含むすべての ID への逆マッピングを構築します。
-
-たとえば、値 **"electronics"** は ID **1** と **3** にマッピングされ、**"books"** は ID **2** と **5** にマッピングされます。
-
-![INVERTED インデックスの仕組み](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/b051da6520dabc1f7e1295a22f7a971ac076899887c806655dc8a8088b15c291.png)
-
-特定の値（例：`category == "electronics"`）でフィルターする場合、Zilliz Cloud はインデックス内のタームを検索するだけで、一致する ID を直接取得します。これによりデータセット全体のスキャンが回避され、特にカテゴリ値や繰り返し値に対して高速なフィルタリングが可能になります。
-
-INVERTED インデックスは、**BOOL**、**INT8**、**INT16**、**INT32**、**INT64**、**FLOAT**、**DOUBLE**、**VARCHAR**、**JSON**、**ARRAY** などのすべてのスカラーフィールド型をサポートします。ただし、JSON フィールドにインデックスを作成するためのインデックスパラメーターは、通常のスカラーフィールドとは少し異なります。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 `INVERTED` は、フィールド値をそれを含むエンティティにマッピングし、スカラーフィルタリングを高速化します。
 
@@ -133,8 +95,6 @@ INVERTED インデックスは、**BOOL**、**INT8**、**INT16**、**INT32**、*
 `category == "electronics"` の場合、Zilliz Cloud はすべてのエンティティの category を確認するのではなく、インデックスから ID **1** と **3** を取得します。
 
 </details>
-
-</NextChannel>
 
 ## JSON 以外のフィールドにインデックスを作成する\{#create-indexes-on-non-json-fields}
 
@@ -795,26 +755,8 @@ curl --request POST \
 
 </Tabs>
 
-<NextChannel action="exclude">
-
-## ベストプラクティス\{#best-practices}
-
-- **データの読み込み後にインデックスを作成する**：パフォーマンスを向上させるには、すでにデータが含まれているコレクションにインデックスを構築します。
-
-- **わかりやすいインデックス名を使用する**：フィールドと目的を明確に示す名前を選択します。
-
-- **インデックスのパフォーマンスを監視する**：インデックスを作成する前後でクエリのパフォーマンスを確認します。
-
-- **クエリパターンを考慮する**：頻繁にフィルターするフィールドにインデックスを作成します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <a id="best-practices"></a>
 <a id="Best-practices"></a>
-
-</NextChannel>
 
 ## 次のステップ\{#next-steps}
 

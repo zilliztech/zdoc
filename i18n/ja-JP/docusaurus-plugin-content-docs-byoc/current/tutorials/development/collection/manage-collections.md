@@ -54,6 +54,7 @@ Zilliz Cloud では、データを管理するために複数のコレクショ�
 
 ## インデックス\{#index}
 
+
 特定のフィールドにインデックスを作成すると、検索効率が向上します。サービスが依存するすべてのフィールドにインデックスを作成することをお勧めします。このうち、ベクトルフィールドのインデックスは必須です。
 
 Zilliz Cloud では、コレクションのベクトルフィールドに適用できるインデックスタイプは `AUTOINDEX` のみです。詳細については、[AUTOINDEX の概要](./autoindex-explained) を参照してください。
@@ -104,23 +105,9 @@ Zilliz Cloud では、コレクションのベクトルフィールドに適用�
 
 さらに、Zilliz Cloud は検索パフォーマンスと効率を向上させるための機能強化も提供しています。これらの機能はデフォルトで無効になっており、サービスの要件に応じて有効にして使用できます。これらは次のとおりです。
 
-<NextChannel action="exclude">
-
 - [パーティションキーの使用](./use-partition-key)
 
 - [mmap の使用](./use-mmap)
-
-- [クラスタリング Compaction](https://milvus.io/docs/clustering-compaction.md)
-
-</NextChannel>
-
-<NextChannel action="include">
-
-- [パーティションキーの使用](./use-partition-key)
-
-- [mmap の使用](./use-mmap)
-
-</NextChannel>
 
 ## パーティション\{#partition}
 
@@ -149,6 +136,7 @@ Zilliz Cloud では、コレクションのベクトルフィールドに適用�
 ## 整合性レベル\{#consistency-level}
 
 分散データベースシステムでは通常、整合性レベルを使用して、データノードとレプリカ間のデータの同一性を定義します。コレクションを作成するとき、またはコレクション内で類似検索を実行するときに、個別の整合性レベルを設定できます。適用可能な整合性レベルは、**Strong**、**Bounded Staleness**、**Session**、**Eventually** です。
+
 
 これらの整合性レベルの詳細については、[整合性レベル](./consistency-level) を参照してください。
 

@@ -121,9 +121,9 @@
       "translatedAt": "2026-12-04T03:47:21.003Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure.md": {
-      "sourceHash": "e03f44acc0a694184e839ae06fc5ca383f36a807a88b7141d437a16d1eefe8e5",
+      "sourceHash": "72dbf0b6d46f5008e8d553f58e77b0300dfb737200d7f8e9ddb3ae583ecf86e8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure.md",
-      "translatedAt": "2026-12-04T06:51:37.609Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-i-gcp.md": {
       "sourceHash": "501775c298fbab8861cf2771084f7b3629075135c8df8f7dbb6094ef07ca029c",
@@ -321,14 +321,14 @@
       "translatedAt": "2026-11-09T12:44:47.358Z"
     },
     "content/en/byoc/tutorials/development/collection/manage-collections-sdks.md": {
-      "sourceHash": "61ac2e80293f4870e3a827cafeab8680fb5c3bf762aa2b9c7f8a45514a2681c1",
+      "sourceHash": "4c57e1b4536bcaa020cc235d0fa3a6da99f7865b7d37695354bf39d762b8ad71",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/manage-collections-sdks.md",
-      "translatedAt": "2026-11-18T12:05:06.383Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/collection/manage-collections.md": {
-      "sourceHash": "b9501d4d2d3be907ee299bad45689a7e5f0316e99cba2fb83c7706fc8e7fcf6b",
+      "sourceHash": "828c623e24ccb9e212c3e6965e46e8df01345cd5b0b92ac4faf8b561594da04a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/manage-collections.md",
-      "translatedAt": "2026-12-06T11:01:01.770Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/collection/manage-partitions.md": {
       "sourceHash": "102f1467b0e7fb2f1f66475b5a673697e1ed2a3aa6f8afbb0c19b5425276589a",
@@ -501,39 +501,39 @@
       "translatedAt": "2026-11-30T07:12:09.305Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/bitmap-index-type.md": {
-      "sourceHash": "a4342cb7dde3a663a09d47f363695c9ec0ad30a44635048c6ece5b2bc51f0155",
+      "sourceHash": "d7e44542a6957eb95b6d903144695eb6ed3c420cb3e824aa22950165c47cf108",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/bitmap-index-type.md",
-      "translatedAt": "2026-12-01T02:07:13.781Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/inverted-index-type.md": {
-      "sourceHash": "c6bb24b92e09d6a9fac12284e5ef48f2feabba4eef76de182bef9283b75b7030",
+      "sourceHash": "8d00eb0a613b6c7500efa547789ee7230ef3272db08d5ce8731d292cea6fb37c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/inverted-index-type.md",
-      "translatedAt": "2026-12-01T02:07:13.781Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/ngram-index-type.md": {
-      "sourceHash": "bbefb5ef1445fbbd7109c0e908c2e6af63bb72896c38bed9f8da246eb8eea993",
+      "sourceHash": "2d153fb7e43bc30eac89fd8bed9297e8771d1311ae42e69db266e8b54a3ab9ef",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "translatedAt": "2026-12-01T02:07:13.781Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/rtree-index-type.md": {
-      "sourceHash": "a44bd4df582cae38a145275b69d2b719bd58f021b37fd59c30f45432be085c9e",
+      "sourceHash": "0e95a2f29078fb72b4c724948e07ea7db25fcbced7e813bdcb46005b494d9c1d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/rtree-index-type.md",
-      "translatedAt": "2026-12-01T02:07:13.781Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/scalar-index-overview.mdx": {
-      "sourceHash": "7cb91255fd37a8f443e11705ec5ca6bf6f78735d1572c2357342a485d34909b5",
+      "sourceHash": "29f46e9b1f2b69c436e78cd2589bb0f554fb43ac4de22580482ca7cc2e3fb8a8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
-      "translatedAt": "2026-12-01T02:07:13.781Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/slt-sort-index-type.md": {
-      "sourceHash": "d1d28656a0b9136728c3c0ae46b4caf0dea606f41a8888b64d3c682e85512078",
+      "sourceHash": "470ce72c113a47cbdd281aea6f69072d7f4c310d5d38cd8500ccbaf975cb36c6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/slt-sort-index-type.md",
-      "translatedAt": "2026-12-01T02:07:13.781Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/trie-index-type.mdx": {
-      "sourceHash": "84d0c25f6916a4e1dbccd2b56d6209cd250873e80e835a7d2403f875750a7825",
+      "sourceHash": "4bd1cce4af7732ce4aea6a6c1706a0d55e19978ff8efea5e820bf9cb8df4d91c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/trie-index-type.mdx",
-      "translatedAt": "2026-12-01T02:15:40.798Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/index/vector-index/minhash-lsh.md": {
       "sourceHash": "43ec8baf62f28a872553a243939cb7e261ce18c1f439daea4caae9df0ff24033",
@@ -591,14 +591,14 @@
       "translatedAt": "2026-11-09T12:47:48.664Z"
     },
     "content/en/byoc/tutorials/development/schema/json-fields/json-field-overview.md": {
-      "sourceHash": "d78818e0184c01607bdb354abaf145f4ab39f2ff78877bea92dad3e47edcbea0",
+      "sourceHash": "ea9a298b30cb80bdc75a0c9296462a33424c53b3e078ee5bedf496001b451c25",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/json-fields/json-field-overview.md",
-      "translatedAt": "2026-11-18T12:05:06.383Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/schema/json-fields/json-indexing.md": {
-      "sourceHash": "362367aa84a81ddd92eb2d839772dd05e23b598f71d3044bc4ae7275527259c4",
+      "sourceHash": "39ff1fe6e57835323a0a8bd9ea5358f224e411fc32b8abafdc7d05afce80379f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/json-fields/json-indexing.md",
-      "translatedAt": "2026-11-18T12:05:06.383Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/schema/json-fields/json-shredding.md": {
       "sourceHash": "4699b081a3fa3b243e760b995a46d120dd09620e0a66802467b87191a0c74606",
@@ -641,9 +641,9 @@
       "translatedAt": "2026-11-13T11:48:21.672Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/index-struct-array.md": {
-      "sourceHash": "51350808c0b15cd213c3990ee71d9b6ec8cd7690308903bb82acc24852fcc7bf",
+      "sourceHash": "9e439fdf1c61cbe90e2420235d99670c03c85735783a9f7d9fbc0229396b7842",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/struct-array/index-struct-array.md",
-      "translatedAt": "2026-11-18T12:05:06.383Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/insert-struct-array.md": {
       "sourceHash": "9d3cfbb3d87c17e06a0ffb21b66abd5982d3e76bf60fa26247d1eac98c802449",
@@ -731,9 +731,9 @@
       "translatedAt": "2026-11-13T11:48:21.672Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/basic-filtering-operators.md": {
-      "sourceHash": "3065fac42ed3c98a52126588339ec72b0957a42bb61d07f60962869a3ffe5c98",
+      "sourceHash": "cc6929a5c8add8b1a5b41676d062b1c2961db00f2ea87cef5be6eb9e7ad216fc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
-      "translatedAt": "2026-11-18T12:31:16.860Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/filtering-overview.md": {
       "sourceHash": "9581a196efbdd2ff8d0ce97832eb6ffe13741c723dc57daed2b0af6db1d877cb",
@@ -761,9 +761,9 @@
       "translatedAt": "2026-10-26T07:34:58.623Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/pattern-match.md": {
-      "sourceHash": "8952517d1e0f6a7d0c0bddb41cb466d8189d0fee06096c5630b44cdd66761b99",
+      "sourceHash": "074f71545c663481274f308da1e2d963dd7f6d2c39a2273282928242bc0b0297",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/filtering/pattern-match.md",
-      "translatedAt": "2026-11-18T12:31:16.860Z"
+      "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/ramdom-sampling.md": {
       "sourceHash": "bccd328dd1bc1413293ed98807114d388bd3290530ef8f208875054998ae91ae",
@@ -1044,11 +1044,6 @@
       "sourceHash": "791695831d02ce52190b457ec4e25a4d75ab3bca5ffbc61d680656df4617bf65",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/authentication/email-accounts.md",
       "translatedAt": "2026-11-10T12:54:37.831Z"
-    },
-    "content/en/byoc/tutorials/management/authentication/manage-api-keys-next.md": {
-      "sourceHash": "df2ccad803455b09464c17a2a150cc78bf3516a9d86fcb25487bc1abeeb2ae07",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/authentication/manage-api-keys-next.md",
-      "translatedAt": "2026-12-03T12:58:33.593Z"
     },
     "content/en/byoc/tutorials/management/authentication/manage-api-keys.md": {
       "sourceHash": "54148d4179aaf26c5b7ba06baaed0ab310fec6231fda71ba90da463b7bc4c43c",
@@ -2769,11 +2764,6 @@
       "sourceHash": "3ecdfbb6003419d40905be10fd80247ea6b01144c3af031e398ab4722e14e08a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/email-accounts.md",
       "translatedAt": "2026-11-10T13:30:20.760Z"
-    },
-    "content/en/guides/tutorials/management/authentication/manage-api-keys-next.md": {
-      "sourceHash": "781a8622ee1392951c23d396ba4a9f800a0d5950a7d989de3694dec34d99f814",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/manage-api-keys-next.md",
-      "translatedAt": "2026-12-03T13:01:31.344Z"
     },
     "content/en/guides/tutorials/management/authentication/manage-api-keys.md": {
       "sourceHash": "f2617f9ca370c179f13931356bb6e6c910f135eda45e3a69ef0dddbc9b81ec91",

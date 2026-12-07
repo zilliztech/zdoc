@@ -7,9 +7,6 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: next
-sidebar_custom_props:
-  channel: next
 description: "BYOC プロジェクトでは、同じデータプレーン内のすべての Dedicated クラスターが、デプロイ時にプロビジョニングされた同じオブジェクトストレージバケットを共有します。データガバナンス、コンプライアンス、コスト配分のためにクラスターごとにストレージを分離する場合は、Zilliz Cloud Terraform Provider の `bucketinfo` 設定を通じて、作成時に事前作成済みの Azure ストレージコンテナーを各クラスターにバインドできます。 | BYOC"
 type: origin
 token: DK1WwcuOxipGqBktTPCca8rvnQL
@@ -175,3 +172,4 @@ resource "zillizcloud_cluster" "per_usecase" {
 - [Microsoft Azure への BYOC-I のデプロイ](/docs/byoc/deploy-byoc-i-azure)
 
 - アップストリームガイド：[Configuring a Custom Bucket for BYOC クラスター](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/configure-custom-bucket-for-byoc-cluster)
+
