@@ -10,6 +10,12 @@ import * as evidenceModule from '../../adapters/updates/evidence'
 import { canonicalBytes } from '../../core/updates/canonical'
 import { fixture, installed, originalState, readJson, unit } from './fixtures/local-runner-harness'
 
+// The hosted isolated gate measured the real Git plan phase alone at 15 seconds,
+// so the per-test 15s/45s limits below had no headroom and the phase has flaked.
+// One generous file-level limit keeps it hang-bounded without depending on
+// runner load.
+vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 })
+
 it('strictly rejects unknown and duplicate local request fields before any output acquisition',async()=>{
   const f=await fixture()
   expect(()=>parseLocalUpdateRequest(Buffer.from(JSON.stringify({...f.request,verified:true})))).toThrow('INVALID_LOCAL_REQUEST')
@@ -17,8 +23,8 @@ it('strictly rejects unknown and duplicate local request fields before any outpu
   await expect(f.runner.plan({...f.request,provider:'fixture'},join(f.root,'bad-output'))).rejects.toThrow('INVALID_LOCAL_REQUEST')
 })
 
-// The hosted isolated gate has measured the real Git plan phase alone at 15 seconds.
-// Give both phases time to complete before checking the exact read counts and repository state.
+// The plan and prepare phases each drive a real Git repository; the file-level
+// limit above covers both before the exact read counts and state are checked.
 it('freshly plans and prepares real local material while preserving input repositories',async()=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,'prepared')
   const state=async()=>Promise.all([git(f.repository,'show-ref'),git(f.repository,'count-objects','-v'),git(f.source,'show-ref'),git(f.source,'count-objects','-v')])
@@ -45,7 +51,7 @@ it('freshly plans and prepares real local material while preserving input reposi
   expect(reads.get(snapshot.closure.path)).toBe(5)
   expect(f.counts()).toEqual({collections:4,accessReads:8})
   await f.mark('snapshot-read-observations',{reads:Object.fromEntries(reads),...f.counts()})
-},45_000)
+})
 
 it.each(['sha256','bytes'] as const)('rejects conflicting snapshot ref %s before acquiring prepare output',async field=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,'conflicting-ref'),before=await originalState(f)
@@ -58,7 +64,7 @@ it.each(['sha256','bytes'] as const)('rejects conflicting snapshot ref %s before
   await expect(f.runner.prepare(f.request,plan,unit,output)).rejects.toThrow('BLOB_REF_CONFLICT')
   await expect(stat(output)).rejects.toMatchObject({code:'ENOENT'})
   expect(await originalState(f)).toEqual(before)
-},15_000)
+})
 
 it.each(['missing','tampered'] as const)('rejects %s snapshot bytes on the first verified read',async change=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,'bad-snapshot-bytes'),before=await originalState(f)
@@ -69,7 +75,7 @@ it.each(['missing','tampered'] as const)('rejects %s snapshot bytes on the first
   await expect(f.runner.prepare(f.request,plan,unit,output)).rejects.toThrow(change==='missing'?'ENOENT':'BlobRef raw SHA-256 mismatch')
   await expect(stat(output)).rejects.toMatchObject({code:'ENOENT'})
   expect(await originalState(f)).toEqual(before)
-},15_000)
+})
 
 it('does not merge different snapshot paths with the same hash',async()=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,'missing-distinct-path'),before=await originalState(f)
@@ -80,7 +86,7 @@ it('does not merge different snapshot paths with the same hash',async()=>{
   await expect(f.runner.prepare(f.request,plan,unit,output)).rejects.toThrow('ENOENT')
   await expect(stat(output)).rejects.toMatchObject({code:'ENOENT'})
   expect(await originalState(f)).toEqual(before)
-},15_000)
+})
 
 it.each([
   {phase:'prepared',location:'original'},{phase:'validated',location:'original'},
@@ -96,7 +102,7 @@ it.each([
   expect((await readJson(join(output,'journal.json'))).phase).toBe(phase)
   expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
   expect(await originalState(f)).toEqual(before)
-},15_000)
+})
 
 it('rejects a forward source observation change between the current plan and prepare',async()=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,'changed-source')
@@ -106,7 +112,7 @@ it('rejects a forward source observation change between the current plan and pre
   expect(result).toMatchObject({status:'held',reasons:['PLAN_CHANGED'],operations:[]})
   expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
   expect(await originalState(f)).toEqual(before)
-},15_000)
+})
 
 it.each(['unit','report','pins'] as const)('rejects altered displayed %s evidence before acquiring prepare output',async kind=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,'tampered'),before=await originalState(f)
@@ -116,7 +122,7 @@ it.each(['unit','report','pins'] as const)('rejects altered displayed %s evidenc
   await expect(f.runner.prepare(f.request,plan,unit,output)).rejects.toThrow('PLAN_OUTPUT_CHANGED')
   await expect(stat(output)).rejects.toMatchObject({code:'ENOENT'})
   expect(await originalState(f)).toEqual(before)
-},15_000)
+})
 
 it('keeps deterministic content failure as a local draft-failure with next-only changes',async()=>{
   const f=await fixture('FAIL deterministic content\n'),before=await originalState(f),value=await installed(f)
@@ -125,7 +131,7 @@ it('keeps deterministic content failure as a local draft-failure with next-only 
   expect(await git(scratch,'diff-tree','--no-commit-id','--name-only','-r',f.master,value.result.candidate!)).toBe('shared-docs/fixture/lock.yaml')
   expect((await readdir(value.output)).some(path=>/receipt|publish/i.test(path))).toBe(false)
   expect(await originalState(f)).toEqual(before)
-},15_000)
+})
 
 it('does not overwrite newly observed unit ambiguity with the submitted grouping',async()=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,'grouping-changed')
@@ -135,7 +141,7 @@ it('does not overwrite newly observed unit ambiguity with the submitted grouping
   expect(result).toMatchObject({status:'held',reasons:['PLAN_CHANGED']})
   expect((await readJson(join(output,'journal.json'))).candidate).toBeNull()
   expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
-},15_000)
+})
 
 it('rejects an incidental repository HEAD change within the current prepare invocation',async()=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,'head-moved')
@@ -149,7 +155,7 @@ it('rejects an incidental repository HEAD change within the current prepare invo
   expect(result).toMatchObject({status:'held',reasons:['PLAN_CHANGED']})
   expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
   expect((await readJson(join(output,'journal.json'))).candidate).toBeNull()
-},15_000)
+})
 
 it('rejects a replaced object-store directory even when HEAD and all object bytes still match',async()=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,'object-store-moved'),objects=join(f.repository,'.git/objects')
@@ -166,7 +172,7 @@ it('rejects a replaced object-store directory even when HEAD and all object byte
   expect(result).toMatchObject({status:'held',reasons:['PLAN_CHANGED'],candidate:null,proof:null,operations:[]})
   expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
   expect(await originalState(f)).toEqual(before)
-},15_000)
+})
 
 it('retains a noop plan without creating a candidate or proof',async()=>{
   const f=await fixture(),request={...f.request,sourceTarget:f.current},plan=join(f.root,'noop-plan'),output=join(f.root,'noop-prepare'),before=await originalState(f)
@@ -177,7 +183,7 @@ it('retains a noop plan without creating a candidate or proof',async()=>{
   expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
   await expect(stat(join(output,'proof.json'))).rejects.toMatchObject({code:'ENOENT'})
   expect(await originalState(f)).toEqual(before)
-},15_000)
+})
 
 it('refuses an existing human head without authenticated local origin metadata',async()=>{
   const f=await fixture(),request={...f.request,existing:{head:f.master,donorHeads:[],localEvidence:[]}},output=join(f.root,'unknown-origin'),before=await originalState(f)
@@ -185,4 +191,4 @@ it('refuses an existing human head without authenticated local origin metadata',
   expect(result).toMatchObject({status:'held',reasons:['LOCAL_ORIGIN_UNKNOWN'],candidate:null,proof:null,operations:[]})
   expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
   expect(await originalState(f)).toEqual(before)
-},15_000)
+})

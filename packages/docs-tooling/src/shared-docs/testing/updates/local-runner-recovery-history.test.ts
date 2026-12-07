@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFile, readdir, rename, unlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { git, write } from '../build/demo'
 import { fixtureSubject } from './fixtures/manual-provider'
 import { type LocalUpdateRequest } from '../../adapters/updates/local-runner'
@@ -9,9 +9,12 @@ import { parseRevisionMessage } from '../../core/updates/metadata'
 import { rawSha256 } from '../../adapters/updates/evidence'
 import { fixture, files, installed, originalState, readJson, unit } from './fixtures/local-runner-harness'
 
-// Reviewed case budgets: ordinary plan/prepare 15s, interruption/resume 60s, complete K1/K2 60s.
-// Recovery includes planning, an interrupted prepare and a fully revalidated resume.
-// Give these combined filesystem/Git stages headroom under complete-gate load.
+// Recovery includes planning, an interrupted prepare and a fully revalidated
+// resume. Each stage drives a real Git repository, so one generous file-level
+// limit replaces the hand-tuned 15s/30s/60s budgets that left no headroom under
+// complete-gate load.
+vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 })
+
 it.each(['prepared','created','validated','installed'] as const)('revalidates the %s journal after interruption and reuses existing candidate objects',async phase=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,`resume-${phase}`),before=await originalState(f)
   await f.mark('plan.start');expect((await f.runner.plan(f.request,plan)).status).toBe('planned');await f.mark('plan.complete')
@@ -33,7 +36,7 @@ it.each(['prepared','created','validated','installed'] as const)('revalidates th
   expect((await readJson(join(output,'journal.json'))).phase).toBe('installed')
   expect(await git(join(output,'scratch.git'),'rev-parse',`refs/shared-update/local/${result.planSha256}`)).toBe(result.candidate)
   expect(await originalState(f)).toEqual(before)
-},60_000)
+})
 
 it('revalidates installed K1 at its original target after source advancement and prepares fresh K2',async()=>{
   const f=await fixture(),first=await installed(f),oldFiles=await files(first.output),oldPlan=await files(first.plan)
@@ -64,7 +67,7 @@ it('revalidates installed K1 at its original target after source advancement and
   }
   expect(await files(first.output)).toEqual(oldFiles);expect(await files(first.plan)).toEqual(oldPlan)
   expect(await originalState(f)).toEqual(before)
-},60_000)
+})
 
 it.each(['prepared','validated'] as const)('rechecks current authority after %s before creating or installing K',async phase=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,'revoked'),before=await originalState(f)
@@ -76,7 +79,7 @@ it.each(['prepared','validated'] as const)('rechecks current authority after %s 
   if(phase==='prepared')expect(journal.candidate).toBeNull()
   expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
   expect(await originalState(f)).toEqual(before)
-},15_000)
+})
 
 it.each(['source','authority','runtime','ref'] as const)('refuses created-only recovery after %s changes',async change=>{
   const f=await fixture(),plan=join(f.root,'plan'),output=join(f.root,'changed-resume')
@@ -95,7 +98,7 @@ it.each(['source','authority','runtime','ref'] as const)('refuses created-only r
   expect((await readJson(join(output,'journal.json'))).phase).toBe('created')
   expect(await git(scratch,'for-each-ref','--format=%(objectname)',ref)).toBe(change==='ref'?f.master:'')
   expect(await originalState(f)).toEqual(before)
-},30_000)
+})
 
 it('revalidates and regenerates a missing installed proof without creating another candidate',async()=>{
   const f=await fixture(),first=await installed(f),journal=await readJson(join(first.output,'journal.json')),before=await originalState(f),counts=f.counts()
@@ -106,7 +109,7 @@ it('revalidates and regenerates a missing installed proof without creating anoth
   expect(await readJson(join(first.output,'proof.json'))).toEqual(await readJson(join(first.output,result.proof!.path)))
   expect(f.counts().collections-counts.collections).toBeGreaterThanOrEqual(3)
   expect(await originalState(f)).toEqual(before)
-},30_000)
+})
 
 it.each(['rewind','fork'] as const)('rejects historical source %s even when the original target remains an ancestor',async change=>{
   const f=await fixture(),observed=await f.advance('observed beyond original target\n'),first=await installed(f),old=await files(first.output)
@@ -120,7 +123,7 @@ it.each(['rewind','fork'] as const)('rejects historical source %s even when the 
   expect(result.status).toBe('held');expect(result.reasons.join(';')).toContain('HISTORICAL_SOURCE_REWRITTEN')
   expect(await git(f.source,'merge-base','--is-ancestor',f.target,head)).toBe('')
   expect(await files(first.output)).toEqual(old);expect(await originalState(f)).toEqual(before)
-},30_000)
+})
 
 it.each(['authority','report','objects'] as const)('rejects historical %s changes without rewriting installed evidence',async change=>{
   const f=await fixture(),first=await installed(f)
@@ -137,7 +140,7 @@ it.each(['authority','report','objects'] as const)('rejects historical %s change
   try{result=await f.runner.plan(request,join(f.root,'invalid-history'))}catch(error){expect(error).toBeInstanceOf(Error)}
   if(result)expect(result.status).toBe('held')
   expect(await files(first.output)).toEqual(old)
-},30_000)
+})
 
 it('revalidates historical repository checkout observations and preserves a newly pinned human H',async()=>{
   const f=await fixture(),first=await installed(f),old=await files(first.output)
@@ -161,7 +164,7 @@ it('revalidates historical repository checkout observations and preserves a newl
   expect(validations.length).toBeGreaterThan(0)
   for(const value of validations)for(const role of ['repository','dev'])expect(value.checkoutObservations).toContainEqual({role,before:f.master,after:human})
   expect(await files(first.output)).toEqual(old);expect(await originalState(f)).toEqual(before)
-},60_000)
+})
 
 it('rejects changed explicit D while inspecting a historical K',async()=>{
   const f=await fixture(),first=await installed(f),old=await files(first.output)
@@ -170,7 +173,7 @@ it('rejects changed explicit D while inspecting a historical K',async()=>{
   const before=await originalState(f),result=await f.runner.plan(request,join(f.root,'changed-dev'))
   expect(result).toMatchObject({status:'held',reasons:['HISTORICAL_PINS_CHANGED']})
   expect(await files(first.output)).toEqual(old);expect(await originalState(f)).toEqual(before)
-},30_000)
+})
 
 it('holds missing original source observation objects in the historical scratch instead of guessing from the current track',async()=>{
   const f=await fixture(),observed=await f.advance('old observed source\n'),first=await installed(f),scratch=join(first.output,'scratch.git')
@@ -194,4 +197,4 @@ it('holds missing original source observation objects in the historical scratch 
   expect(result).toMatchObject({status:'held',candidate:null,proof:null,operations:[]})
   expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
   expect(await files(first.output)).toEqual(old);expect(await originalState(f)).toEqual(before)
-},30_000)
+})
