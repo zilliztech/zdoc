@@ -79,11 +79,17 @@ test('master tooling sync validates exact ownership, both sites, and dev identit
   // A dispatched validation is polled to its terminal state. One transient
   // GitHub API 5xx must not fail a sync whose validation succeeded (observed as
   // `failed to get jobs: HTTP 502` from `gh run watch`), while a completed run
-  // and the wait budget still decide the step.
-  assert.doesNotMatch(dispatch.run, /^\s*gh run watch/m);
+  // and the wait budget still decide the step. The comment lines are stripped
+  // first: this step's own comments name the retired command, so an anchored
+  // substring match would let the command come back unnoticed.
+  const dispatchCode = dispatch.run.replace(/^\s*#.*/gm, '');
+  assert.doesNotMatch(dispatchCode, /gh run watch/);
   assert.match(dispatch.run, /Retrying the dispatched run lookup after a transient GitHub API failure/);
   assert.match(dispatch.run, /Retrying the site validation status read after a transient GitHub API failure/);
   assert.match(dispatch.run, /while :; do[\s\S]*gh run view "\$validation_run_id" --json status,conclusion[\s\S]*sleep 15[\s\S]*done/);
+  // Only a completed success may leave the loop; every other terminal
+  // conclusion and the exhausted budget fail the step.
+  assert.match(dispatch.run, /if \[\[ "\$validation_status" == completed \]\]; then[\s\S]*if \[\[ "\$validation_conclusion" == success \]\]; then break; fi/);
   assert.match(dispatch.run, /concluded \$\{validation_conclusion:-unknown\}[\s\S]*exit 1/);
   assert.match(dispatch.run, /did not finish inside the wait budget[\s\S]*exit 1/);
   assert.equal((source.match(/test "\$\(git rev-parse origin\/dev\)" = "\$DEV_SHA"/g) || []).length, 2);
