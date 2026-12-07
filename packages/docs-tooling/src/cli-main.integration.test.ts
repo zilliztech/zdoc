@@ -277,6 +277,8 @@ describe('docs-tooling executable composition root', () => {
     for (let index = 0; index < 70; index += 1) {
       refEntries.push([`content/en/reference/api/python/page-${String(index).padStart(3, '0')}.md`, `# Page ${index}\n`]);
     }
+    // Reference manifests are validated in canonical (manual, sourcePath) order.
+    refEntries.sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0));
     const homeEntries: Array<readonly [string, string]> = [
       ['content/en/byoc/tutorials/home.md', '# English byoc home\n'],
       ['content/en/guides/tutorials/home.md', '# English guides home\n'],
@@ -302,7 +304,7 @@ describe('docs-tooling executable composition root', () => {
       ...refEntries.map(([sourcePath, contents]): readonly [string, string, string, string] => [
         sourcePath,
         sourcePath.replace('content/en/reference/', 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/'),
-        contents,
+        `# JA translation\n${contents}`,
         'python',
       ]),
     ];
