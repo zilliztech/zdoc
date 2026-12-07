@@ -20,6 +20,9 @@ const LANES = Object.freeze({
     prLabel: 'rest-upstream-refresh',
     killSwitchVar: 'REST_UPSTREAM_AUTO_REFRESH_DISABLED',
     patSecret: 'REST_UPSTREAM_REFRESH_PAT',
+    // Refresh PR delivery: the repo-scoped GITHUB_TOKEN makes the author
+    // github-actions[bot]; the PAT above stays watchdog-dispatch only.
+    refreshDeliveryToken: 'github-token',
     // The authoritative fallback chains (design/14 §3.5): the entry point
     // resolves these in order, so a lane registry never hides a narrower set.
     privateTokenEnvs: ['REST_UPSTREAM_GITHUB_TOKEN', 'PRODUCT_DOC_LINKS_GITHUB_TOKEN'],
@@ -45,6 +48,9 @@ const LANES = Object.freeze({
     // is only a shell-level name inside that workflow, so no new secret is
     // needed. The notice text names this secret, not the alias.
     patSecret: 'REST_UPSTREAM_REFRESH_PAT',
+    // The CLI refresh still delivers with the PAT so its native pull_request
+    // checks run; only the REST lane switched to bot delivery.
+    refreshDeliveryToken: 'pat',
     privateTokenEnvs: ['CLI_UPSTREAM_GITHUB_TOKEN', 'REST_UPSTREAM_GITHUB_TOKEN', 'PRODUCT_DOC_LINKS_GITHUB_TOKEN'],
     publicTokenEnvs: ['GITHUB_TOKEN'],
     driftDir: 'tmp/cli-upstream-watchdog',

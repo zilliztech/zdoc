@@ -30,10 +30,14 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
 
 # Unique read-only queue: this workflow writes only its own refresh branch via
-# the PAT, never dev, so it must not reacquire docs-production-dev.
+# the built-in GITHUB_TOKEN, never dev, so it must not reacquire
+# docs-production-dev.
 concurrency:
   group: rest-upstream-refresh-${{ github.event.inputs.source }}
   cancel-in-progress: false
@@ -89,7 +93,7 @@ jobs:
           fetch-depth: 0
           # The decision stage calls an external gateway; do not leave the
           # default checkout token in the workspace git config. The final step
-          # pushes with the PAT URL instead.
+          # pushes with an explicit token URL instead.
           persist-credentials: false
 
       - uses: pnpm/action-setup@v5
@@ -643,21 +647,23 @@ jobs:
             ${{ runner.temp }}/${{ env.APPLIED }}
           if-no-files-found: error
           retention-days: 14
-      # Gate 10: the PR is opened by a deterministic step with a PAT so the
-      # pull_request checks actually run (the GITHUB_TOKEN bot-PR phantom CI
-      # lesson). The agent holds no git credentials at any point.
+      # Gate 10: create the branch and PR with the built-in GITHUB_TOKEN so the
+      # PR author is github-actions[bot]. That token is repo-scoped only; the
+      # private upstream reads above keep using REST_UPSTREAM_GITHUB_TOKEN.
+      # A GITHUB_TOKEN-created PR never triggers pull_request workflows (the
+      # bot-PR phantom CI lesson), so the validation workflows are dispatched
+      # explicitly once the PR exists. The agent holds no git credentials at
+      # any point.
       - name: Open the refresh pull request
         env:
-          REST_UPSTREAM_REFRESH_PAT: ${{ secrets.REST_UPSTREAM_REFRESH_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           SOURCE: ${{ inputs.source }}
           UPSTREAM_COMMIT: ${{ steps.upstream.outputs.commit }}
           DRAFT: ${{ inputs.draft_pr }}
           BASE_REF: ${{ inputs.base_ref }}
         run: |
-          test -n "$REST_UPSTREAM_REFRESH_PAT" || {
-            echo 'REST_UPSTREAM_REFRESH_PAT is not configured; the verified change is committed on this run but was not delivered. Provision the PAT and re-dispatch, or open the PR from the run artifact.' >&2
-            exit 1
-          }
+          set -euo pipefail
           branch="rest-upstream-refresh/$(echo "$SOURCE" | tr '[:upper:]' '[:lower:]')-$(git rev-parse --short 'HEAD~1')"
           # The PR body builder is the unit-tested module
           # scripts/rest-upstream/build-refresh-pr-body.js (extracted from
@@ -666,14 +672,35 @@ jobs:
           # change set never opened its PR). STAGING/APPLIED/SOURCE/
           # UPSTREAM_COMMIT stay in the environment for the module.
           node scripts/rest-upstream/build-refresh-pr-body.js > "$RUNNER_TEMP/pr-body.md"
-          git push "https://x-access-token:${REST_UPSTREAM_REFRESH_PAT}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
-          GH_TOKEN="$REST_UPSTREAM_REFRESH_PAT" gh label create rest-upstream-refresh --color D4C5F9 --description 'Automated REST upstream refresh' 2>/dev/null || true
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
+          gh label create rest-upstream-refresh --color D4C5F9 --description 'Automated REST upstream refresh' 2>/dev/null || true
           draft_args=()
           test "$DRAFT" = 'true' && draft_args+=(--draft)
-          GH_TOKEN="$REST_UPSTREAM_REFRESH_PAT" gh pr create \
+          gh pr create \
             --base "$BASE_REF" \
             --head "$branch" \
             --title "refactor(rest): refresh fragments from ${SOURCE} @ $(echo "$UPSTREAM_COMMIT" | cut -c1-7)" \
             --body-file "$RUNNER_TEMP/pr-body.md" \
             --label 'rest-upstream-refresh' \
             "${draft_args[@]}"
+
+          # A bot-authored PR gets no native pull_request runs: dispatch the
+          # substantive validation plus both required master checks.
+          pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+          test -n "$pr_number" || {
+            echo "the refresh PR for ${branch} could not be queried back after creation" >&2
+            exit 1
+          }
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --out tmp/rest-upstream-dispatch.json \
+            --execute
+          read -r head_sha base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+          gh workflow run localized-docs-validate.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$branch" \
+            -f pr_number="$pr_number" \
+            -f source_sha="$head_sha" \
+            -f base_sha="$base_sha"
+          echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
