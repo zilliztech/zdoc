@@ -48,6 +48,16 @@ const UPSTREAM_COMMENT_KEY = 'x-upstream-comment'
 // would swallow — so its harvest walks the RAW upstream node, and the same
 // defensive stripping applies.
 const UPSTREAM_VALIDATION_KEY = 'x-upstream-validation'
+// Comparison-only terminal markers for the safe resolver. They exist only in
+// in-memory diff views (never in a fragment or a change-set value): a recursive
+// reference cannot be inlined into a self-contained mirror, but the diff still
+// has to answer whether the two recursive shapes drifted. `$cycle` records the
+// reference a resolution path re-entered; `$depth` is the pathological-depth
+// backstop. comparisonProjection canonicalises true cycles (their targets were
+// compared where the recursion re-entered) while keeping depth markers at the
+// depth they hit, so two oversized subtrees only compare equal at the same depth.
+const COMPARISON_CYCLE_KEY = '$cycle'
+const COMPARISON_DEPTH_KEY = '$depth'
 
 function overlayOpaque(upstreamNode, localNode) {
     if (Array.isArray(upstreamNode)) {
@@ -99,6 +109,46 @@ function apiProjection(value) {
         result[key] = apiProjection(child)
     }
     return result
+}
+
+// required is a membership set, not an array: JSON Schema says nothing about
+// its order, and the extractor emits it alphabetically while fragments follow
+// the prose's reading order. Sorting it before comparison keeps an order-only
+// difference from proposing (or re-proposing) a mirror; the mirrored value
+// itself keeps the upstream order.
+function sortRequiredMembers(value) {
+    if (Array.isArray(value)) return value.map(sortRequiredMembers)
+    if (!isPlainObject(value)) return value
+    const result = {}
+    for (const [key, child] of Object.entries(value)) {
+        result[key] = key === 'required' && Array.isArray(child)
+            ? [...child].sort()
+            : sortRequiredMembers(child)
+    }
+    return result
+}
+
+// A true cycle is a terminal state of the comparison, not a value: two
+// recursive subtrees that re-enter at the same position have already had the
+// re-entered node's shape compared one level up, so the target name itself
+// carries no additional truth (fragments may model recursion through their own
+// component names). Depth markers stay distinguishable by depth.
+function canonicalizeComparisonMarkers(value) {
+    if (Array.isArray(value)) return value.map(canonicalizeComparisonMarkers)
+    if (!isPlainObject(value)) return value
+    if (COMPARISON_CYCLE_KEY in value) return {[COMPARISON_CYCLE_KEY]: true}
+    const result = {}
+    for (const [key, child] of Object.entries(value)) result[key] = canonicalizeComparisonMarkers(child)
+    return result
+}
+
+// The equality view for a mirror decision. apiProjection drops doc-owned keys;
+// structure-only sources additionally drop scalar constraints the extractor
+// cannot speak to. required is compared as a set, and comparison-only cycle
+// markers are canonicalised so recursive subtrees can be compared at all.
+function comparisonProjection(value, {structureOnly = false} = {}) {
+    const normalized = structureOnly ? stripScalarConstraints(value) : value
+    return canonicalizeComparisonMarkers(sortRequiredMembers(apiProjection(normalized)))
 }
 
 // Deep-resolve $ref (and allOf merges) at every node of a subtree so a mirror
@@ -169,6 +219,85 @@ function resolveSchemaDeep(document, schema, depth = 0, resolving = new Set()) {
                 result[key] = resolveSchemaDeep(document, child, depth + 1, resolving)
             } else if ((key === 'oneOf' || key === 'anyOf' || key === 'prefixItems') && Array.isArray(child)) {
                 result[key] = child.map(member => resolveSchemaDeep(document, member, depth + 1, resolving))
+            } else {
+                result[key] = child
+            }
+        }
+        return result
+    } finally {
+        if (onPath) resolving.delete(schema.$ref)
+    }
+}
+
+// The comparison-only mirror of resolveSchemaDeep: the same inlining rules
+// (one-member combinator merge, allOf merge, $ref expansion) but a recursive
+// reference becomes a terminal marker instead of failing the whole subtree.
+// Used only when the real deep resolution hit a cycle — the mirror value stays
+// null (no finite inlined form exists), but the drift question is still
+// answerable: the two sides resolve with identical rules, so a recursion that
+// re-enters at the same position compares as an equal marker, while a
+// reference that terminates one level earlier than its counterpart stays a
+// visible structural difference.
+function resolveSchemaDeepSafe(document, schema, depth = 0, resolving = new Set(), shared = null) {
+    if (depth > 16) return {[COMPARISON_DEPTH_KEY]: depth}
+    if (Array.isArray(schema)) return schema.map(item => resolveSchemaDeepSafe(document, item, depth + 1, resolving, shared))
+    if (!isPlainObject(schema)) return schema
+    let effective = schema
+    let onPath = false
+    if (typeof schema.$ref === 'string') {
+        if (!schema.$ref.startsWith('#/')) fail('REST_UPSTREAM_MIRROR_REF_UNSUPPORTED', schema.$ref)
+        if (resolving.has(schema.$ref)) return {[COMPARISON_CYCLE_KEY]: schema.$ref}
+        let target = document
+        for (const token of schema.$ref.slice(2).split('/').map(token => token.replace(/~1/g, '/').replace(/~0/g, '~'))) {
+            target = target === null || typeof target !== 'object' ? undefined : Array.isArray(target) ? target[Number(token)] : target[token]
+        }
+        if (target === undefined && shared) {
+            target = shared
+            for (const token of schema.$ref.slice(2).split('/').map(token => token.replace(/~1/g, '/').replace(/~0/g, '~'))) {
+                target = target === null || typeof target !== 'object' ? undefined : Array.isArray(target) ? target[Number(token)] : target[token]
+            }
+        }
+        if (target === undefined) fail('REST_UPSTREAM_MIRROR_REF_DANGLING', schema.$ref)
+        const {$ref, ...siblings} = schema
+        effective = {...(isPlainObject(target) ? target : {}), ...siblings}
+        resolving.add(schema.$ref)
+        onPath = true
+    }
+    try {
+        for (const combinator of ['oneOf', 'anyOf']) {
+            const members = effective[combinator]
+            if (Array.isArray(members) && members.length === 1 && isPlainObject(members[0])) {
+                const {[combinator]: single, ...rest} = effective
+                effective = {...rest, allOf: [...(Array.isArray(rest.allOf) ? rest.allOf : []), ...single]}
+            }
+        }
+        if (Array.isArray(effective.allOf)) {
+            const merged = {...effective}
+            delete merged.allOf
+            for (const member of effective.allOf) {
+                const resolvedMember = resolveSchemaDeepSafe(document, member, depth + 1, resolving, shared)
+                if (!isPlainObject(resolvedMember)) continue
+                for (const [key, value] of Object.entries(resolvedMember)) {
+                    if (key === 'properties' && isPlainObject(merged.properties) && isPlainObject(value)) {
+                        merged.properties = {...value, ...merged.properties}
+                    } else if (key === 'required' && Array.isArray(merged.required) && Array.isArray(value)) {
+                        merged.required = [...new Set([...value, ...merged.required])]
+                    } else if (!(key in merged)) {
+                        merged[key] = value
+                    }
+                }
+            }
+            effective = merged
+        }
+        const result = {}
+        for (const [key, child] of Object.entries(effective)) {
+            if (key === 'allOf') continue
+            if (key === 'properties' && isPlainObject(child)) {
+                result[key] = Object.fromEntries(Object.entries(child).map(([name, property]) => [name, resolveSchemaDeepSafe(document, property, depth + 1, resolving, shared)]))
+            } else if ((key === 'items' || key === 'additionalProperties') && isPlainObject(child)) {
+                result[key] = resolveSchemaDeepSafe(document, child, depth + 1, resolving, shared)
+            } else if ((key === 'oneOf' || key === 'anyOf' || key === 'prefixItems') && Array.isArray(child)) {
+                result[key] = child.map(member => resolveSchemaDeepSafe(document, member, depth + 1, resolving, shared))
             } else {
                 result[key] = child
             }
@@ -639,4 +768,4 @@ function harvestUpstreamValidation(node) {
     return lines
 }
 
-module.exports = {apiProjection, resolveSchemaDeep, pruneSiblingCoveredOmissions, mergeMirrorProse, droppedLocalFieldPaths, droppedLocalKeys, relaxedRequiredMembers, stripScalarConstraints, overlayOpaque, stripOpaqueMarkers, harvestUpstreamComments, harvestUpstreamValidation, assertMirrorValueBound, mirrorValueMatches, isDocOwnedKey, proseNodes, undescribedNodes, hasDescription, isTranslationComplete, assertSchemaShape}
+module.exports = {apiProjection, comparisonProjection, resolveSchemaDeep, resolveSchemaDeepSafe, pruneSiblingCoveredOmissions, mergeMirrorProse, droppedLocalFieldPaths, droppedLocalKeys, relaxedRequiredMembers, stripScalarConstraints, overlayOpaque, stripOpaqueMarkers, harvestUpstreamComments, harvestUpstreamValidation, assertMirrorValueBound, mirrorValueMatches, isDocOwnedKey, proseNodes, undescribedNodes, hasDescription, isTranslationComplete, assertSchemaShape}
