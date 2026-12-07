@@ -1,17 +1,18 @@
 ---
 title: "テキストフィールド | BYOC"
 slug: /use-text-field
-sidebar_label: "テキストフィールド"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "AI 検索アプリケーションでは、ベクトル検索によって意味的に類似したエンティティを見つけることができますが、アプリケーションは多くの場合、各一致結果の背後にある元のソーステキストも必要とします。LLM またはエージェントは、そのテキストをコンテキストとして使用し、内容の読み取り、引用、要約、またはプロンプトへの結果の埋め込みを行うことができます。 | BYOC"
+description: "TEXT は、ドキュメントテキスト、パッセージ、その他の長いテキストコンテンツを Milvus に保存するためのスカラーフィールド型です。 | BYOC"
 type: origin
-token: GBynwwkyBihIHukvJXfc76dMnth
-sidebar_position: 7
 displayed_sidebar: default
+token: shared-use-text-field
+sidebar_label: "テキストフィールド"
+sidebar_position: 7
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/text.md"
 
 ---
 
@@ -25,9 +26,9 @@ AI 検索アプリケーションでは、ベクトル検索によって意味�
 
 Zilliz Cloud は、長いソーステキストをエンティティと直接保存するための `TEXT` スカラーフィールドタイプを提供します。一般的な値には、パッセージ、長いドキュメント、記事本文、チケット、ログなどがあります。固定の `max_length` を必要とする `VARCHAR` とは異なり、`TEXT` ではコレクションスキーマに最大バイト長を設定する必要はありません。
 
-コレクションスキーマで `TEXT` フィールドを定義するには、`datatype` を `DataType.TEXT` に設定します。
+`TEXT` フィールドを定義するには、`datatype` を `DataType.TEXT` に設定します。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -96,7 +97,7 @@ schema = schema
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::FieldSchema id_field("id", milvus::DataType::INT64, "", true, false);
 milvus::FieldSchema content_field("content", milvus::DataType::TEXT);
 content_field.EnableAnalyzer(true);
@@ -151,52 +152,40 @@ export contentField='{
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
-フィールドを定義した後、各エンティティにはそのフィールドに文字列値を含めることができます。値は他のスカラーフィールドと同様に挿入し、`output_fields` にフィールドを指定することでクエリまたは検索結果から返すことができます。
+フィールドを定義した後、各エンティティにはそのフィールドの文字列値を含めることができます。`TEXT` 値は他のスカラーフィールドと同様に挿入し、`output_fields` にそのフィールドを指定することで、クエリまたは検索結果から取得できます。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
-TEXT フィールドは null 値をサポートします。この機能を有効にするには、nullable を True に設定します。詳細については、[Nullable Fields](./nullable-fields) を参照してください。
-
-Milvus v3.0.x と互換性のあるクラスターでは、`enable_analyzer` と `enable_match` の両方が `True` に設定されている場合、`TEXT` フィールドは `TEXT_MATCH` と `PHRASE_MATCH` をサポートします。詳細については、[Phrase Match](./phrase-match) を参照してください。
+`TEXT` フィールドは null 値をサポートしています。この機能を有効にするには、`nullable` を `True` に設定します。詳細については、[Nullable フィールド](./nullable-fields) を参照してください。
 
 </Admonition>
 
 ## 制限事項\{#limits}
 
-- `TEXT` フィールドはプライマリフィールドにできません。プライマリフィールドは `INT64` と `VARCHAR` をサポートします。
-
+- `TEXT` フィールドは、プライマリフィールド、パーティションキー、またはクラスタリングキーにはできません。
+- `TEXT` は、`StructArray` 内のスカラーサブフィールドを含め、`ARRAY` フィールドの要素タイプとして使用することはできません。
 - `TEXT` フィールドはデフォルト値をサポートしません。
-
-- `TEXT` フィールドはスカラーインデックスをサポートしません。
-
-- `TEXT` は通常のメタデータフィルタリングを目的としたものではありません。短い文字列メタデータでフィルタリングする必要があり、フィールド値が `VARCHAR` の長さ制限内に収まる場合は、`VARCHAR` を使用してください。
-
 - `TEXT` フィールドは外部コレクションではサポートされていません。
+- `TEXT` フィールドにスカラーインデックスを作成することはできません。`enable_match=True` の場合、Zilliz Cloud はテキストマッチング用のシステム管理テキストインデックスを作成します。この内部インデックスは、ユーザーが作成するスカラーインデックスではありません。
+- 一般的なスカラーフィルター演算子は、`TEXT` フィールドに直接適用できません。これには、`==` や `!=` などの比較演算子、`>`、`>=`、`<`、`<=` などの範囲演算子、`IN`、`LIKE`、正規表現演算子（`=~` および `!~`）、`IS NULL` または `IS NOT NULL` が含まれます。分析済みの用語でフィルタリングするには、`enable_analyzer=True` と `enable_match=True` を指定してフィールドを定義し、[`TEXT_MATCH` または `TEXT_MATCH_FUZZY`](./text-match) を使用します。関連度でランク付けされた全文検索には、BM25 を使用します。
+- `TEXT` フィールドを入力として使用する BM25 または MinHash Function は、コレクションの作成時に定義する必要があります。既存のコレクションが空であっても、Zilliz Cloud は保存されている `TEXT` 値から Function の出力をバックフィルできないため、後から `add_function_field` または `AlterCollectionSchema` を使用して追加することはできません。このような Function を既存のコレクションに追加するには、`VARCHAR` 入力フィールドを使用するか、Function をスキーマに含めてコレクションを再作成します。Function とその生成ベクトルフィールドの追加の詳細については、[コレクションスキーマの変更](./add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field-or-milvus-30x) を参照してください。
+- テキスト埋め込み関数も、コレクションの作成時に定義する必要があります。実行時の追加はサポートされていません。
 
 ## TEXT または VARCHAR を選択する\{#choose-text-or-varchar}
 
 `TEXT` と `VARCHAR` はどちらも文字列値を保存しますが、サポートするアプリケーションのニーズが異なります。エンティティの識別、分類、フィルタリングに使用する短く範囲の限られたメタデータには `VARCHAR` を使用します。LLM またはエージェントが読み取り、引用、要約、またはプロンプトの構築を行うための十分なコンテキストを得られる、より長いソースコンテンツには `TEXT` を使用します。
 
-| **観点** | **`VARCHAR`** | **`TEXT`** |
-| --- | --- | --- |
-| 最適な用途 | エンティティの識別、分類、またはフィルタリングに使用する短いメタデータ（`title`、`tag`、`category`、`external_id` など）。 | LLM またはエージェントのワークフローで使用するより長いソースコンテンツ（`content`、`passage`、`article_body`、`log_message` など）。 |
-| 長さの設定 | フィールドが保存できる最大バイト数を定義する `max_length` が必要です。最大値は 65,535 バイトです。値がこの制限を超える可能性がある場合は、`TEXT` を使用してください。 | `max_length` が不要なため、スキーマでテキスト値に固定のバイト制限を設定する必要はありません。 |
-| ストレージの動作 | フィールドに設定された `max_length` の範囲内で各値を保存します。 | より大きなテキスト値には自動ストレージ選択を使用します。 |
-| プライマリフィールドのサポート | プライマリフィールドとして使用できます。 | プライマリフィールドとして使用できません。 |
-| フィルタリング | `category == "news"` や `tag in ["ai", "database"]` など、フィルタ式に含める必要がある短い文字列メタデータに使用します。 | 通常のメタデータフィルタリングを目的としたものではありません。 |
+| 項目                | `VARCHAR`                                                                                                                  | `TEXT`                                                                                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 最適な用途              | エンティティを識別、分類、またはフィルタリングするために使用する短いメタデータ（`title`、`tag`、`category`、`external_id` など）。     | LLM またはエージェントのワークフローで使用する、より長いソースコンテンツ（`content`、`passage`、`article_body`、`log_message` など）。                                  |
+| 長さの設定        | `max_length` が必要です。これはフィールドが保存できる最大バイト数を定義します。最大値は `65,535` バイトです。値がこの制限を超える可能性がある場合は、`TEXT` を使用してください。 | `max_length` が不要なため、スキーマでテキスト値に固定のバイト制限を設定する必要はありません。 |
+| ストレージの動作      | フィールドに設定された `max_length` の範囲内で各値を保存します。                                                              | より大きなテキスト値には、自動ストレージ選択を使用します。                                                                                               |
+| プライマリフィールドのサポート | プライマリフィールドとして使用できます。                                                                                            | プライマリフィールドとして使用できません。                                                                                                                     |
+| フィルタリング             | `category == "news"` や `tag in ["ai", "database"]` など、フィルタ式に含める必要がある短い文字列メタデータに使用します。 | 一般的なスカラーフィルター演算子はサポートしていません。分析済みの用語でフィルタリングするにはマッチ対応のテキスト演算子を、関連度でランク付けされた全文検索には BM25 を使用します。 |
 
-`VARCHAR` フィールドの詳細については、[VARCHAR Field](https://milvus.io/docs/string.md) を参照してください。
-
-`TEXT` の一般的な用途は、BM25 を使用した全文検索です。このパターンでは、`TEXT` フィールドに元のソースコンテンツを保存し、BM25 がテキストを分析して、キーワードベースの一致をランキングするためのスパースベクトルを生成します。検索結果は、LLM またはエージェントのワークフローのコンテキストとして、一致した `TEXT` 値を返すことができます。次の例は、`TEXT` フィールドを BM25 の入力フィールドとして使用する方法を示しています。全文検索の概念とクエリオプションについては、[Full Text Search](./full-text-search) を参照してください。
+`VARCHAR` フィールドの詳細については、[VarChar フィールド](./use-string-field) を参照してください。
 
 ## ステップ 1: TEXT フィールドを含むコレクションを作成する\{#step-1-create-a-collection-with-a-text-field}
 
@@ -204,7 +193,7 @@ Milvus v3.0.x と互換性のあるクラスターでは、`enable_analyzer` と
 
 BM25 全文検索では、入力 `TEXT` フィールドに `enable_analyzer=True` を設定する必要があります。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -412,7 +401,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <memory>
@@ -547,20 +536,13 @@ export schema='{
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
 ## ステップ 2: スパースベクトルインデックスを作成する\{#step-2-create-a-sparse-vector-index}
 
 BM25 関数で生成されたスパースベクトルフィールドにインデックスを作成します。メトリックタイプは `BM25` に設定する必要があります。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -674,7 +656,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::IndexDesc sparse_index("sparse", "sparse_bm25_index", milvus::IndexType::SPARSE_INVERTED_INDEX, milvus::MetricType::BM25);
 sparse_index.AddExtraParam("inverted_index_algo", "DAAT_MAXSCORE");
 sparse_index.AddExtraParam("bm25_k1", "1.2");
@@ -777,27 +759,20 @@ curl --request POST \
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
 ## ステップ 3: TEXT データを挿入する\{#step-3-insert-text-data}
 
-`TEXT` フィールドにテキストを直接挿入します。`sparse` フィールドには値を指定しないでください。Milvus は、`content` に BM25 関数を適用してスパースベクトルを内部的に生成します。
+`TEXT` フィールドにテキストを直接挿入します。`sparse` フィールドには値を指定しないでください。Zilliz Cloud は、`content` に BM25 関数を適用することにより、スパースベクトルを内部的に生成します。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
 data = [
     {
         "id": 1,
-        "content": "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
+        "content": "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
     },
     {
         "id": 2,
@@ -820,7 +795,7 @@ client.load_collection(collection_name=COLLECTION_NAME)
 ```java
 Gson gson = new Gson();
 List<JsonObject> rows = Arrays.asList(
-        gson.fromJson("{\"id\": 1, \"content\": \"Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.\"}", JsonObject.class),
+        gson.fromJson("{\"id\": 1, \"content\": \"Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 2, \"content\": \"Long documents are often split into passages before embedding. Store each passage in a TEXT field so search results can return the source text.\"}", JsonObject.class),
         gson.fromJson("{\"id\": 3, \"content\": \"Operational logs and support tickets often contain long natural-language text. TEXT fields can store these values without a fixed max_length setting.\"}", JsonObject.class)
 );
@@ -843,7 +818,7 @@ client.loadCollection(LoadCollectionReq.builder()
 _, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption("text_bm25_collection").
     WithInt64Column("id", []int64{1, 2, 3}).
     WithColumns(column.NewColumnText("content", []string{
-        "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
+        "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
         "Long documents are often split into passages before embedding. Store each passage in a TEXT field so search results can return the source text.",
         "Operational logs and support tickets often contain long natural-language text. TEXT fields can store these values without a fixed max_length setting.",
     })))
@@ -869,7 +844,7 @@ if err := loadTask.Await(ctx); err != nil {
 
 ```rust
 let rows = [
-    json!({"id": 1, "content": "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."}),
+    json!({"id": 1, "content": "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."}),
     json!({"id": 2, "content": "Long documents are often split into passages before embedding. Store each passage in a TEXT field so search results can return the source text."}),
     json!({"id": 3, "content": "Operational logs and support tickets often contain long natural-language text. TEXT fields can store these values without a fixed max_length setting."}),
 ];
@@ -896,10 +871,10 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::EntityRows rows = {
     {{"id", static_cast<int64_t>(1)},
-     {"content", "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."}},
+     {"content", "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."}},
     {{"id", static_cast<int64_t>(2)},
      {"content", "Long documents are often split into passages before embedding. Store each passage in a TEXT field so search results can return the source text."}},
     {{"id", static_cast<int64_t>(3)},
@@ -929,7 +904,7 @@ if (!status.IsOk()) {
 const data = [
     {
         id: 1,
-        content: "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."
+        content: "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications."
     },
     {
         id: 2,
@@ -958,7 +933,7 @@ await client.loadCollection({ collection_name: "text_bm25_collection" });
 ```csharp
 var contents = new[]
 {
-    "Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
+    "Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.",
     "Long documents are often split into passages before embedding. Store each passage in a TEXT field so search results can return the source text.",
     "Operational logs and support tickets often contain long natural-language text. TEXT fields can store these values without a fixed max_length setting."
 };
@@ -990,7 +965,7 @@ curl --request POST \
     \"data\": [
         {
             \"id\": 1,
-            \"content\": \"Milvus stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.\"
+            \"content\": \"Zilliz Cloud stores vector embeddings and scalar fields in collections. It supports vector search, full text search, and metadata filtering for retrieval applications.\"
         },
         {
             \"id\": 2,
@@ -1006,27 +981,20 @@ curl --request POST \
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
 ## ステップ 4: BM25 全文検索を実行する\{#step-4-perform-bm25-full-text-search}
 
-生のクエリテキストを検索データとして使用し、スパースベクトルフィールドに対して検索します。Milvus はクエリテキストをスパースベクトルに変換し、BM25 で一致をランキングし、要求された `TEXT` フィールドを `output_fields` で返します。
+生のクエリテキストを検索データとして使用し、スパースベクトルフィールドに対して検索します。Zilliz Cloud はクエリテキストをスパースベクトルに変換し、BM25 で一致をランク付けし、`output_fields` で要求された `TEXT` フィールドを返します。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
 results = client.search(
     collection_name=COLLECTION_NAME,
     # highlight-start
-    data=["how does Milvus store source text for retrieval"],
+    data=["how does Zilliz Cloud store source text for retrieval"],
     anns_field="sparse",
     limit=2,
     output_fields=["content"],
@@ -1041,7 +1009,7 @@ results = client.search(
 ```java
 SearchResp searchResp = client.search(SearchReq.builder()
         .collectionName("text_bm25_collection")
-        .data(Collections.singletonList(new EmbeddedText("how does Milvus store source text for retrieval")))
+        .data(Collections.singletonList(new EmbeddedText("how does Zilliz Cloud store source text for retrieval")))
         .annsField("sparse")
         .limit(2)
         .outputFields(Collections.singletonList("content"))
@@ -1056,7 +1024,7 @@ SearchResp searchResp = client.search(SearchReq.builder()
 resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
     "text_bm25_collection",
     2,
-    []entity.Vector{entity.Text("how does Milvus store source text for retrieval")},
+    []entity.Vector{entity.Text("how does Zilliz Cloud store source text for retrieval")},
 ).WithANNSField("sparse").
     WithOutputFields("content"))
 if err != nil {
@@ -1076,7 +1044,7 @@ let response = client
             .collection_name(collection_name)
             .vector_field("sparse")
             .vectors(SearchVectors::EmbeddedText(vec![
-                "how does Milvus store source text for retrieval".into(),
+                "how does Zilliz Cloud store source text for retrieval".into(),
             ]))
             .output_fields(["content"])
             .limit(2)
@@ -1089,8 +1057,8 @@ let response = client
 
 <TabItem value='c++'>
 
-```c++
-std::string query_text = "how does Milvus store source text for retrieval";
+```cpp
+std::string query_text = "how does Zilliz Cloud store source text for retrieval";
 auto request = milvus::SearchRequest()
                    .WithCollectionName("text_bm25_collection")
                    .WithAnnsField("sparse")
@@ -1112,7 +1080,7 @@ if (!status.IsOk()) {
 ```javascript
 const res = await client.search({
     collection_name: "text_bm25_collection",
-    data: ["how does Milvus store source text for retrieval"],
+    data: ["how does Zilliz Cloud store source text for retrieval"],
     anns_field: "sparse",
     limit: 2,
     output_fields: ["content"]
@@ -1129,7 +1097,7 @@ console.log(JSON.stringify(res.results, null, 2));
 SearchResp results = await client.SearchAsync(new SearchReq
 {
     CollectionName = COLLECTION_NAME,
-    Texts = ["how does Milvus store source text for retrieval"],
+    Texts = ["how does Zilliz Cloud store source text for retrieval"],
     VectorFieldName = "sparse",
     Limit = 2,
     Parameters = new SearchParameters
@@ -1151,7 +1119,7 @@ curl --request POST \
 --header "Request-Timeout: 30" \
 -d "{
     \"collectionName\": \"${COLLECTION_NAME}\",
-    \"data\": [\"how does Milvus store source text for retrieval\"],
+    \"data\": [\"how does Zilliz Cloud store source text for retrieval\"],
     \"annsField\": \"sparse\",
     \"limit\": 2,
     \"outputFields\": [\"content\"]
@@ -1160,20 +1128,13 @@ curl --request POST \
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
 ## ステップ 5: 返された TEXT 値を読み取る\{#step-5-read-the-returned-text-values}
 
 各検索ヒットには、BM25 スコアと元の `TEXT` 値が含まれます。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
@@ -1227,7 +1188,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto search_results = search_response.Results();
 for (auto& result : search_results.Results()) {
     milvus::EntityRows output_rows;
@@ -1282,7 +1243,7 @@ curl --request POST \
 --header "Content-Type: application/json" \
 -d "{
     \"collectionName\": \"text_bm25_collection\",
-    \"data\": [\"how does Milvus store source text for retrieval\"],
+    \"data\": [\"how does Zilliz Cloud store source text for retrieval\"],
     \"annsField\": \"sparse\",
     \"limit\": 2,
     \"outputFields\": [\"content\"]
@@ -1291,13 +1252,6 @@ curl --request POST \
 
 </TabItem>
 
-<TabItem value='shell'>
-
-```shell
-# Zilliz CLI 
-```
-
-</TabItem>
 </Tabs>
 
 BM25 関数、スパースベクトルインデックス、および全文検索のクエリ構文の詳細については、[Full Text Search](./full-text-search) を参照してください。

@@ -1,17 +1,18 @@
 ---
 title: "ジオメトリフィールド | BYOC"
 slug: /use-geometry-field
-sidebar_label: "ジオメトリ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "地理情報システム（GIS）、マッピングツール、位置情報サービスなどのアプリケーションを構築する場合、幾何学データを格納し、クエリを実行する必要がよくあります。Milvus の `GEOMETRY` データ型は、柔軟な幾何学データをネイティブに格納およびクエリする方法を提供することで、この課題を解決します。 | BYOC"
+description: "地理情報システム（GIS）、マッピングツール、位置情報サービスなどのアプリケーションを構築する場合、幾何学データを格納およびクエリする必要がよくあります。Milvus の GEOMETRY データ型は、柔軟な幾何学データを格納およびクエリするためのネイティブな方法を提供することで、この課題を解決します。 | BYOC"
 type: origin
-token: H2GHwE8umiuP6WkwjxPcQOfGn0e
-sidebar_position: 12
 displayed_sidebar: default
+token: shared-use-geometry-field
+sidebar_label: "ジオメトリ"
+sidebar_position: 12
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/geometry-field.md"
 
 ---
 
@@ -21,7 +22,7 @@ import TabItem from '@theme/TabItem';
 
 # ジオメトリフィールド
 
-地理情報システム（GIS）、マッピングツール、位置情報サービスなどのアプリケーションを構築する場合、幾何学データを格納し、クエリを実行する必要がよくあります。Milvus の `GEOMETRY` データ型は、柔軟な幾何学データをネイティブに格納およびクエリする方法を提供することで、この課題を解決します。
+地理情報システム（GIS）、マッピングツール、位置情報サービスなどのアプリケーションを構築する場合、幾何学データを格納およびクエリする必要がよくあります。Zilliz Cloud の `GEOMETRY` データ型は、柔軟な幾何学データを格納およびクエリするためのネイティブな方法を提供することで、この課題を解決します。
 
 ベクトルの類似性と空間制約を組み合わせる必要がある場合は、GEOMETRY フィールドを使用します。たとえば、次のような場合です。
 
@@ -31,7 +32,7 @@ import TabItem from '@theme/TabItem';
 
 - 地図と物流:「リージョン**内**のアセット」または「パスと**交差**するルート」
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 GEOMETRY フィールドを使用するには、SDK を最新バージョンにアップグレードしてください。
 
@@ -226,7 +227,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 
@@ -374,9 +375,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 この例では、コレクションスキーマで定義された `GEOMETRY` フィールドは、`nullable=True` により null 値を許可します。詳細は、[Nullable & Default](./nullable-fields) を参照してください。
 
@@ -541,7 +543,7 @@ for i in 0..6 {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 
 milvus::EntityRows data = {{{"id", 1}, {"name", "Shop A"}, {"embeddings", std::vector<float>{0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8}}, {"geo", "POINT(13.399710 52.518010)"}},
                            {{"id", 2}, {"name", "Shop B"}, {"embeddings", std::vector<float>{0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9}}, {"geo", "POINT(13.403934 52.522877)"}},
@@ -691,6 +693,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### ステップ 3: フィルタリング操作\{#step-3-filtering-operations}
@@ -793,7 +796,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 
 milvus::IndexDesc index_vector("embeddings", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::L2);
 
@@ -884,6 +887,7 @@ sleep 3
 ```
 
 </TabItem>
+
 </Tabs>
 
 </details>
@@ -900,7 +904,7 @@ sleep 3
 
 各要素の意味は次のとおりです。
 
-- `operator` は、サポートされているジオメトリ演算子の 1 つです（例: `ST_CONTAINS`、`ST_INTERSECTS`）。演算子名は、すべて大文字またはすべて小文字で指定する必要があります。サポートされている演算子の一覧については、[Supported geometry operators](./geometry-operators) を参照してください。
+- `operator` は、サポートされているジオメトリ演算子の 1 つです（例: `ST_CONTAINS`、`ST_INTERSECTS`）。演算子名は、すべて大文字またはすべて小文字である必要があります。サポートされている演算子の一覧については、[サポートされているジオメトリ演算子](./geometry-operators#supported-geometry-operators) を参照してください。
 
 - `geo_field` は、`GEOMETRY` フィールドの名前です。
 
@@ -1016,7 +1020,7 @@ for row in response.results().rows()? {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 
 std::string filter = "st_within(geo, 'POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))')";
 auto request = milvus::QueryRequest()
@@ -1103,6 +1107,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 #### 例 2: 中心点から 1km 以内のエンティティを検索する\{#example-2-find-entities-within-1km-of-a-central-point}
@@ -1211,7 +1216,7 @@ for row in response.results().rows()? {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 
 std::string filter = "st_dwithin(geo, 'POINT(13.403683 52.520711)', 1000.0)";
 auto request = milvus::QueryRequest()
@@ -1296,6 +1301,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 #### 例 3: ベクトルの類似性と空間フィルターを組み合わせる\{#example-3-combine-vector-similarity-with-a-spatial-filter}
@@ -1411,7 +1417,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 
 std::vector<float> query_vector = {0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8};
 std::string filter = "st_within(geo, 'POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))')";
@@ -1517,11 +1523,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## 次のステップ: クエリを高速化する\{#next-accelerate-queries}
 
-デフォルトでは、インデックスのない `GEOMETRY` フィールドに対するクエリはすべての行のフルスキャンを実行するため、大規模なデータセットでは遅くなる可能性があります。幾何学クエリを高速化するには、GEOMETRY フィールドに `AUTOINDEX` インデックスを作成します。
+デフォルトでは、インデックスのない `GEOMETRY` フィールドに対するクエリはすべての行をフルスキャンするため、大規模なデータセットでは遅くなる可能性があります。ジオメトリクエリを高速化するには、GEOMETRY フィールドに `RTREE` インデックスを作成します。
 
 詳細は、[RTREE](./rtree-index-type) を参照してください。
 
@@ -1533,7 +1540,7 @@ curl --request POST \
 
 ### GEOMETRY フィールドは mmap 機能をサポートしていますか？\{#does-the-geometry-field-support-the-mmap-feature}
 
-はい、`GEOMETRY` フィールドは mmap をサポートしています。詳細は、[Use mmap](./use-mmap) を参照してください。
+はい、`GEOMETRY` フィールドは mmap をサポートしています。詳細は、[mmap の使用](https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb) を参照してください。
 
 ### GEOMETRY フィールドを nullable に設定したり、デフォルト値を設定したりできますか？\{#can-i-define-the-geometry-field-as-nullable-or-set-a-default-value}
 

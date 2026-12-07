@@ -1,21 +1,21 @@
 ---
 title: "ジオメトリ演算子 | BYOC"
 slug: /geometry-operators
-sidebar_label: "ジオメトリ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud は、`GEOMETRY` フィールドに対する空間フィルタリング用の演算子セットをサポートしています。これは、幾何データの管理と分析に不可欠です。これらの演算子を使用すると、オブジェクト間の幾何学的な関係に基づいてエンティティを取得できます。 | BYOC"
+description: "Milvus は、GEOMETRY フィールドに対する空間フィルタリング用の演算子セットをサポートしています。これは、幾何データの管理と分析に不可欠です。これらの演算子を使用すると、オブジェクト間の幾何学的な関係に基づいてエンティティを取得できます。 | BYOC"
 type: origin
-token: SOgiwzPxpisy8MkhtuecZqFbnaf
-sidebar_position: 9
 displayed_sidebar: default
+token: shared-geometry-operators
+sidebar_label: "ジオメトリ"
+sidebar_position: 9
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/boolean/geometry-operators.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -30,17 +30,13 @@ Zilliz Cloud は、`GEOMETRY` フィールドに対する空間フィルタリ�
 `GEOMETRY` フィールドでフィルタリングするには、式の中でジオメトリ演算子を使用します。
 
 - 一般: `{operator}(geo_field, '{wkt}')`
-
 - 距離ベース: `ST_DWITHIN(geo_field, '{wkt}', distance)`
 
 各項目は次のとおりです。
 
-- `operator` は、サポートされているジオメトリ演算子のいずれかです（例: `ST_CONTAINS`、`ST_INTERSECTS`）。演算子名はすべて大文字またはすべて小文字で指定する必要があります。サポートされている演算子の一覧については、[サポートされているジオメトリ演算子](./geometry-operators#supported-geometry-operators) を参照してください。
-
+- `operator` は、サポートされているジオメトリ演算子の 1 つです（例: `ST_CONTAINS`、`ST_INTERSECTS`）。演算子名はすべて大文字またはすべて小文字にする必要があります。サポートされている演算子の一覧については、[サポートされているジオメトリ演算子](#supported-geometry-operators) を参照してください。
 - `geo_field` は、`GEOMETRY` フィールドの名前です。
-
 - `'{wkt}'` は、クエリ対象のジオメトリを WKT で表したものです。
-
 - `distance` は、`ST_DWITHIN` 専用のしきい値です。
 
 Zilliz Cloud の `GEOMETRY` フィールドの詳細については、[ジオメトリフィールド](./use-geometry-field) を参照してください。
@@ -49,22 +45,21 @@ Zilliz Cloud の `GEOMETRY` フィールドの詳細については、[ジオメ
 
 次の表は、Zilliz Cloud で使用できるジオメトリ演算子の一覧です。
 
-<Admonition type="info" title="Notes">
-
-演算子名は**すべて大文字**または**すべて小文字**で指定する必要があります。同じ演算子名内で大文字と小文字を混在させないでください。
-
-</Admonition>
+&lt;callout emoji="📘">
+注意
+演算子名は**すべて大文字**または**すべて小文字**にする必要があります。同じ演算子名の中で大文字と小文字を混在させないでください。
+&lt;/callout&gt;
 
 | 演算子 | 説明 | 例 |
-| --- | --- | --- |
-| `ST_EQUALS(A, B)` / `st_equals(A, B)` | 2つのジオメトリが空間的に同一（同じ点の集合と次元を持つ）である場合に TRUE を返します。 | 2つのジオメトリ（A と B）は空間内で完全に同一ですか？ |
-| `ST_CONTAINS(A, B)` / `st_contains(A, B)` | ジオメトリ A がジオメトリ B を完全に包含し、両者の内部に少なくとも 1つの共通点がある場合に TRUE を返します。 | 都市の境界（A）は特定の公園（B）を包含していますか？ |
-| `ST_CROSSES(A, B)` / `st_crosses(A, B)` | ジオメトリ A と B が部分的に交差するが、互いを完全には包含しない場合に TRUE を返します。 | 2つの道路（A と B）は交差点で交差しますか？ |
-| `ST_INTERSECTS(A, B)` / `st_intersects(A, B)` | ジオメトリ A と B に少なくとも 1つの共通点がある場合に TRUE を返します。これは最も汎用的で広く使用されている空間クエリです。 | 検索エリア（A）は、いずれかの店舗所在地（B）と交差しますか？ |
-| `ST_OVERLAPS(A, B)` / `st_overlaps(A, B)` | ジオメトリ A と B が同じ次元で、部分的に重なり合い、どちらも他方を完全には包含しない場合に TRUE を返します。 | 2つの区画（A と B）は重なり合っていますか？ |
-| `ST_TOUCHES(A, B)` / `st_touches(A, B)` | ジオメトリ A と B が共通の境界を共有するが、両者の内部は交差しない場合に TRUE を返します。 | 隣接する 2つの物件（A と B）は境界を共有していますか？ |
-| `ST_WITHIN(A, B)` / `st_within(A, B)` | ジオメトリ A がジオメトリ B 内に完全に含まれ、両者の内部に少なくとも 1つの共通点がある場合に TRUE を返します。これは `ST_Contains(B, A)` の逆です。 | 特定の関心地点（A）は、定義された検索半径（B）内にありますか？ |
-| `ST_DWITHIN(A, B, distance)` / `st_dwithin(A, B, distance)` | ジオメトリ A とジオメトリ B の距離が、指定された距離以下である場合に TRUE を返します。<br/>**注記**: ジオメトリ B は現在ポイントのみをサポートしています。距離の単位はメートルです。 | 特定のポイント（B）から 5000 メートル以内にあるすべてのポイントを検索します。 |
+|-|-|-|
+| `ST_EQUALS(A, B)` / `st_equals(A, B)` | 2 つのジオメトリが空間的に同一である場合、つまり同じ点の集合と次元を持つ場合に TRUE を返します。 | 2 つのジオメトリ（A と B）は空間内でまったく同じですか？ |
+| `ST_CONTAINS(A, B) `/ `st_contains(A, B)` | ジオメトリ A がジオメトリ B を完全に含み、両者の内部に少なくとも 1 つの共通点がある場合に TRUE を返します。 | 市の境界（A）は特定の公園（B）を含んでいますか？ |
+| `ST_CROSSES(A, B)` / `st_crosses(A, B)` | ジオメトリ A と B が部分的に交差しているが、互いに完全には含んでいない場合に TRUE を返します。 | 2 本の道路（A と B）は交差点で交差していますか？ |
+| `ST_INTERSECTS(A, B)` / `st_intersects(A, B)` | ジオメトリ A と B に少なくとも 1 つの共通点がある場合に TRUE を返します。これは最も一般的で広く使用される空間クエリです。 | 検索エリア（A）は店舗所在地（B）のいずれかと交差していますか？ |
+| `ST_OVERLAPS(A, B)` / `st_overlaps(A, B)` | ジオメトリ A と B が同じ次元で、部分的に重なり、どちらか一方が他方を完全には含まない場合に TRUE を返します。 | 2 つの土地（A と B）は重なっていますか？ |
+| `ST_TOUCHES(A, B)` / `st_touches(A, B)` | ジオメトリ A と B が共通の境界を共有しているが、内部同士は交差していない場合に TRUE を返します。 | 隣接する 2 つの物件（A と B）は境界を共有していますか？ |
+| `ST_WITHIN(A, B)` / `st_within(A, B)` | ジオメトリ A がジオメトリ B 内に完全に含まれ、両者の内部に少なくとも 1 つの共通点がある場合に TRUE を返します。これは `ST_Contains(B, A)` の逆です。 | 特定の関心地点（A）は定義された検索半径（B）内にありますか？ |
+| `ST_DWITHIN(A, B, distance)` / `st_dwithin(A, B, distance)` | ジオメトリ A とジオメトリ B の距離が指定された距離以下である場合に TRUE を返します。  <br/>**注記**: ジオメトリ B は現在ポイントのみをサポートしています。距離の単位はメートルです。 | 特定の地点（B）から 5000 メートル以内にあるすべてのポイントを検索します。 |
 
 ## ST_EQUALS / st_equals\{#stequals-stequals}
 
@@ -113,7 +108,7 @@ let filter = "ST_EQUALS(geo_field, 'POINT(10 20)')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to check if a geometry matches a specific point
 std::string filter = "ST_EQUALS(geo_field, 'POINT(10 20)')";
 ```
@@ -146,6 +141,7 @@ filter="ST_EQUALS(geo_field, 'POINT(10 20)')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_CONTAINS / st_contains\{#stcontains-stcontains}
@@ -195,7 +191,7 @@ let filter = "ST_WITHIN(geo_field, 'POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0))')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries completely within a specific polygon.
 std::string filter = "ST_WITHIN(geo_field, 'POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0))')";
 ```
@@ -228,6 +224,7 @@ filter="ST_WITHIN(geo_field, 'POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0))')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_CROSSES / st_crosses\{#stcrosses-stcrosses}
@@ -277,7 +274,7 @@ let filter = "ST_CROSSES(geo_field, 'LINESTRING(5 0, 5 10)')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries that cross a line string.
 std::string filter = "ST_CROSSES(geo_field, 'LINESTRING(5 0, 5 10)')";
 ```
@@ -310,6 +307,7 @@ filter="ST_CROSSES(geo_field, 'LINESTRING(5 0, 5 10)')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_INTERSECTS / st_intersects\{#stintersects-stintersects}
@@ -359,7 +357,7 @@ let filter = "ST_INTERSECTS(geo_field, 'LINESTRING (1 1, 2 2)')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries that intersect with a specific line string.
 std::string filter = "ST_INTERSECTS(geo_field, 'LINESTRING (1 1, 2 2)')";
 ```
@@ -392,6 +390,7 @@ filter="ST_INTERSECTS(geo_field, 'LINESTRING (1 1, 2 2)')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_OVERLAPS / st_overlaps\{#stoverlaps-stoverlaps}
@@ -441,7 +440,7 @@ let filter = "ST_OVERLAPS(geo_field, 'POLYGON((0 0, 0 10, 10 10, 10 0, 0 0))')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries that partially overlap with a polygon.
 std::string filter = "ST_OVERLAPS(geo_field, 'POLYGON((0 0, 0 10, 10 10, 10 0, 0 0))')";
 ```
@@ -474,6 +473,7 @@ filter="ST_OVERLAPS(geo_field, 'POLYGON((0 0, 0 10, 10 10, 10 0, 0 0))')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_TOUCHES / st_touches\{#sttouches-sttouches}
@@ -523,7 +523,7 @@ let filter = "ST_TOUCHES(geo_field, 'LINESTRING(0 0, 1 1)')";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries that only touch a line string at their boundaries.
 std::string filter = "ST_TOUCHES(geo_field, 'LINESTRING(0 0, 1 1)')";
 ```
@@ -556,6 +556,7 @@ filter="ST_TOUCHES(geo_field, 'LINESTRING(0 0, 1 1)')"
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ST_WITHIN / st_within\{#stwithin-stwithin}
@@ -605,7 +606,7 @@ let filter = "ST_WITHIN(geo_field, 'POLYGON((110 38, 115 38, 115 42, 110 42, 110
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // The filter expression to find geometries that are completely within a larger polygon.
 std::string filter = "ST_WITHIN(geo_field, 'POLYGON((110 38, 115 38, 115 42, 110 42, 110 38))')";
 ```
@@ -638,6 +639,7 @@ filter="ST_WITHIN(geo_field, 'POLYGON((110 38, 115 38, 115 42, 110 42, 110 38))'
 ```
 
 </TabItem>
+
 </Tabs>
 
 `GEOMETRY` フィールドの使用方法の詳細については、[ジオメトリフィールド](./use-geometry-field) を参照してください。
@@ -689,7 +691,7 @@ let filter = "ST_DWITHIN(geo_field, 'POINT(120 30)', 5000)";
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 // Find all stores within 5000 meters of the point (120 30)
 std::string filter = "ST_DWITHIN(geo_field, 'POINT(120 30)', 5000)";
 ```
@@ -722,4 +724,5 @@ filter="ST_DWITHIN(geo_field, 'POINT(120 30)', 5000)"
 ```
 
 </TabItem>
+
 </Tabs>

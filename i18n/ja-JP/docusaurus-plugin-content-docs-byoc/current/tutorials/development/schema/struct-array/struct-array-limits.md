@@ -190,7 +190,7 @@ StructArray のスカラーフィルタリングは、`element_filter` や `MATC
 
 | 制限 | 詳細 |
 | --- | --- |
-| ソースファイル形式 | JSON、JSONL、CSV、Parquet ファイルは StructArray フィールドを保持できます。NumPy ファイルはトップレベルのフィールドごとに 1 ファイルを保持し、StructArray データを提供できません。StructArray フィールドを持つコレクションには、JSON、CSV、または Parquet ファイルを使用してください。ファイルの形式については、[ソースデータの準備](./import-data-via-sdks#structarray-fields-in-source-files) を参照してください。 |
+| ソースファイル形式 | JSON、JSONL、CSV、Parquet ファイルでは StructArray フィールドを格納できます。NumPy ファイルはトップレベルフィールドごとに 1 ファイルを保持し、StructArray データを提供できないため、StructArray フィールドを持つコレクションには JSON、CSV、Parquet ファイルを使用してください。ファイルの形式については、[ソースデータの準備](./use-bulkwriter#structarray-fields-in-source-files) を参照してください。 |
 | バックアップとスナップショットのインポート | バックアップの復元などの Binlog インポート、およびスナップショットソースのインポートは、要素レベルの NULL を許可するサブフィールドまたはスカラー `ARRAY` サブフィールドを持つコレクションでは拒否されます。 |
 
 ## クラスタータイプ別の StructArray 機能\{#structarray-features-across-cluster-types}

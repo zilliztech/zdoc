@@ -1,17 +1,18 @@
 ---
 title: "TIMESTAMPTZ フィールド | BYOC"
 slug: /use-timestamptz-field
-sidebar_label: "TIMSTAMPTZ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "eコマースシステム、コラボレーションツール、分散ログなど、地域をまたいで時刻を追跡するアプリケーションでは、タイムゾーン付きのタイムスタンプを正確に扱う必要があります。Zilliz Cloud の `TIMESTAMPTZ` データ型は、タイムスタンプを関連するタイムゾーンとあわせて格納することで、この機能を提供します。 | BYOC"
+description: "eコマースシステム、コラボレーションツール、分散ログなど、地域をまたいで時刻を追跡するアプリケーションでは、タイムゾーン付きのタイムスタンプを正確に扱う必要があります。Milvus の TIMESTAMPTZ データ型は、タイムスタンプを関連するタイムゾーンとともに保存することで、この機能を提供します。 | BYOC"
 type: origin
-token: RxUiwJ77WiFKZGkC8rEcLeopnTf
-sidebar_position: 13
 displayed_sidebar: default
+token: shared-use-timestamptz-field
+sidebar_label: "TIMSTAMPTZ"
+sidebar_position: 13
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/timestamptz-field.md"
 
 ---
 
@@ -27,31 +28,13 @@ eコマースシステム、コラボレーションツール、分散ログな�
 
 `TIMESTAMPTZ` フィールドは、Zilliz Cloud のスキーマで定義されるデータ型（`DataType.TIMESTAMPTZ`）であり、タイムゾーンを考慮した入力を受け付け、すべての時点を内部的に UTC の絶対時刻として格納します。
 
-- **受け入れ可能な入力形式**: `TIMESTAMPTZ` フィールドは、[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) 互換のタイムスタンプ文字列を受け付けます。例を以下に示します。
-
-    - `"2024-12-31 22:00:00"`
-
-    - `"2024-12-31T22:00:00"`
-
-    - `"2024-12-31T22:00:00+08:00"`
-
-    - `"2024-12-31T22:00:00Z"`
-
-- **タイムスタンプの解析ルール**: タイムスタンプの解釈方法は、入力文字列でタイムゾーンが明示的に指定されているかどうかによって異なります。
-
-    - 入力にタイムゾーンオフセット（たとえば **+08:00** や **Z**）が含まれている場合、その入力は絶対的な時点として扱われます。
-
-    - 入力にタイムゾーンオフセットが含まれていない場合は、コレクションに設定されたタイムゾーンに基づいて解釈されます。たとえば、コレクションのタイムゾーンが **Asia/Shanghai**: の場合、次のとおりです。
-
-        - `"2024-12-31 22:00:00"` は **2024-12-31T22:00:00+08:00** として解釈されます。
-
-        - `"2024-12-31T22:00:00"` は **2024-12-31T22:00:00Z** として解釈され、これは **2025-01-01T06:00:00+08:00** に相当します。
+- **受け付ける入力形式**: タイムゾーンオフセット付きの [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) 文字列です（たとえば、`"2025-05-01T23:59:59+08:00"` は 2025 年 5 月 1 日午後 11:59:59（UTC+08:00）を表します）。
 
 - **内部保存**: すべての `TIMESTAMPTZ` 値は正規化され、[協定世界時](https://en.wikipedia.org/wiki/Coordinated_Universal_Time)（UTC）として格納されます。
 
-- **比較とフィルタリング**: TIMESTAMPTZ フィールドに対するすべての比較、フィルタリング、並べ替え操作は、UTC に正規化された値に対して実行されるため、異なるタイムゾーン間でも一貫した動作が保証されます。
+- **比較とフィルタリング**: すべてのフィルタリングと並べ替え操作は UTC で実行され、異なるタイムゾーン間でも一貫した予測可能な結果が保証されます。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 - `TIMESTAMPTZ` フィールドには `nullable=True` を設定して、値の欠損を許可できます。
 
@@ -138,7 +121,7 @@ String CLUSTER_ENDPOINT = "YOUR_CLUSTER_ENDPOINT";
 String TOKEN = "YOUR_CLUSTER_TOKEN";
 String collectionName = "timestamptz_test123";
 
-// 1. Connect to Milvus server
+// 1. Connect to your cluster
 ConnectConfig connectConfig = ConnectConfig.builder()
         .uri(CLUSTER_ENDPOINT)
         .token(TOKEN)
@@ -296,7 +279,7 @@ println!("Collection '{COLLECTION_NAME}' with a TimestampTz field created succes
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include <string>
 #include <vector>
@@ -424,6 +407,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### ステップ 2: データを挿入する\{#step-2-insert-data}
@@ -566,7 +550,7 @@ println!("Data inserted successfully.");
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const std::string collection_name = "timestamptz_test123";
 
 auto pad = [](int num, int width) {
@@ -668,6 +652,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### ステップ 3: フィルタリング操作\{#step-3-filtering-operations}
@@ -790,7 +775,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const std::string collection_name = "timestamptz_test123";
 
 milvus::IndexDesc index_vector("vec", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE);
@@ -862,21 +847,14 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 </details>
 
 #### タイムスタンプフィルタリングを使用したクエリ\{#query-with-timestamp-filtering}
 
-`==`、`!=`、`<`、`>`、`<=`、`>=` などの算術演算子を使用します。Zilliz Cloud で使用できる算術演算子の完全な一覧については、[算術演算子](./basic-filtering-operators#arithmetic-operators) を参照してください。
-
-<Admonition type="info" title="Notes">
-
-連結した範囲式（たとえば `lower_bound < tsz < upper_bound`）はサポートされていません。
-
-代わりに論理積を使用してください：`tsz > lower_bound AND tsz < upper_bound`。
-
-</Admonition>
+`==`、`!=`、`<`、`>`、`<=`、`>=` などの算術演算子を使用します。Zilliz Cloud で使用できる算術演算子の一覧については、[算術演算子](./basic-filtering-operators#arithmetic-operators) を参照してください。
 
 次の例では、タイムスタンプ（`tsz`）が **2025-01-03T00:00:00+08:00** と等しくないエンティティをフィルタリングします。
 
@@ -978,7 +956,7 @@ for row in response.results().rows()? {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const std::string collection_name = "timestamptz_test123";
 
 std::string filter = "tsz != ISO '2025-01-03T00:00:00+08:00'";
@@ -1039,6 +1017,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 上記の例では、
@@ -1152,7 +1131,7 @@ for row in response.results().rows()? {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const std::string collection_name = "timestamptz_test123";
 
 std::string filter = "tsz + INTERVAL 'P0D' != ISO '2025-01-03T00:00:00+08:00'";
@@ -1213,9 +1192,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 `INTERVAL` 値は [ISO 8601 の期間構文](https://www.w3.org/TR/xmlschema-2/#duration)に従います。例を以下に示します。
 
@@ -1343,7 +1323,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 const std::string collection_name = "timestamptz_test123";
 
 std::string filter = "tsz > ISO '2025-01-05T00:00:00+08:00'";
@@ -1411,9 +1391,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 コレクションに 2 つ以上のベクトルフィールドがある場合は、タイムスタンプフィルタリングを使用したハイブリッド検索を実行できます。詳細は、[マルチベクトルハイブリッド検索](./hybrid-search) を参照してください。
 
@@ -1425,16 +1406,40 @@ curl --request POST \
 
 ### さまざまなレベルでタイムゾーンを管理する\{#manage-time-zones-at-different-levels}
 
-`TIMESTAMPTZ` フィールドのタイムゾーンは、**コレクション** レベルまたは **クエリ/search** レベルで制御できます。
+`TIMESTAMPTZ` フィールドのタイムゾーンは、**データベース**、**コレクション**、または**query/search** レベルで制御できます。
 
-| レベル | パラメーター | スコープ | 優先度 |
-| --- | --- | --- | --- |
-| コレクション | `timezone` | そのコレクションのデータベース既定のタイムゾーン設定を上書きします。 | 中 |
-| クエリ/search/hybrid search | `timezone` | 特定の 1 つの操作に対して一時的に上書きします。 | 最高 |
+<table>
+   <tr>
+     <th><p>レベル</p></th>
+     <th><p>パラメーター</p></th>
+     <th><p>スコープ</p></th>
+     <th><p>優先度</p></th>
+   </tr>
+   <tr>
+     <td><p>データベース</p></td>
+     <td><p><code>timezone</code></p></td>
+     <td><p>データベース内のすべてのコレクションに対するデフォルトです</p></td>
+     <td><p>最低</p></td>
+   </tr>
+   <tr>
+     <td><p>コレクション</p></td>
+     <td><p><code>timezone</code></p></td>
+     <td><p>そのコレクションのデータベースのデフォルトタイムゾーン設定を上書きします</p></td>
+     <td><p>中</p></td>
+   </tr>
+   <tr>
+     <td><p>Query/search/hybrid search</p></td>
+     <td><p><code>timezone</code></p></td>
+     <td><p>特定の 1 回の操作に対する一時的な上書きです</p></td>
+     <td><p>最高</p></td>
+   </tr>
+</table>
 
 手順とコードサンプルについては、それぞれの専用ページを参照してください。
 
-- [コレクションの変更](./modify-collections#example-7-set-collection-time-zone)
+- [コレクションの変更](https://milvus.io/docs/modify-collection.md#Example-7-Set-collection-time-zone)
+
+- [データベース](./database#manage-database-properties)
 
 - [クエリ](./get-and-scalar-query#temporarily-set-a-timezone-for-a-query)
 
@@ -1444,6 +1449,6 @@ curl --request POST \
 
 ### クエリを高速化する\{#accelerate-queries}
 
-デフォルトでは、インデックスのない `TIMESTAMPTZ` フィールドに対するクエリはすべての行をフルスキャンするため、大規模なデータセットでは遅くなる可能性があります。タイムスタンプクエリを高速化するには、`TIMESTAMPTZ` フィールドに AUTOINDEX インデックスを作成します。
+デフォルトでは、インデックスのない `TIMESTAMPTZ` フィールドに対するクエリはすべての行をフルスキャンするため、大規模なデータセットでは遅くなる可能性があります。タイムスタンプクエリを高速化するには、`TIMESTAMPTZ` フィールドに `STL_SORT` インデックスを作成します。
 
 詳細は、[STL_SORT](./slt-sort-index-type) を参照してください。

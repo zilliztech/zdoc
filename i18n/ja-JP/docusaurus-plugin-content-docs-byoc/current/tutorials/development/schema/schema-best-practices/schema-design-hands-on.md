@@ -1,7 +1,6 @@
 ---
 title: "検索のためのデータモデル設計 | BYOC"
 slug: /schema-design-hands-on
-sidebar_label: "データモデル設計"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -9,13 +8,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "情報検索システムは検索エンジンとも呼ばれ、検索拡張生成（RAG）、画像検索、商品レコメンデーションなど、さまざまな AI アプリケーションに不可欠です。こうしたシステムの中核となるのが、情報を整理、インデックス化、検索するための慎重に設計されたデータモデルです。 | BYOC"
 type: origin
-token: PV2bwNENViEjXWkOgzZcXoKHnce
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-schema-design-hands-on
+sidebar_label: "データモデル設計"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/getstarted/schema-hands-on.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 Zilliz Cloud では、コレクションスキーマを通じて検索データモデルを指定でき、非構造化データ、その密ベクトルまたは疎ベクトル表現、構造化メタデータを整理できます。テキスト、画像、その他のデータ型を扱う場合でも、このハンズオンガイドは、主要なスキーマの概念を理解し、実際に検索データモデルを設計するために適用するのに役立ちます。
 
-![Kc3Cweq1AhAmMGbrVgRcTlTKnUf](https://zdoc-images.s3.us-west-2.amazonaws.com/Kc3Cweq1AhAmMGbrVgRcTlTKnUf.png)
+![データモデルの構成](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/50f6835e1a0ba034eae6d78a45a255cbc9dc65d2dff9df8306969ad6096c5fed.png)
 
 ## データモデル\{#data-model}
 
@@ -33,7 +33,7 @@ Zilliz Cloud では、コレクションスキーマを通じて検索データ�
 
 ### ビジネスニーズの分析\{#analyzing-business-needs}
 
-ビジネスニーズに効果的に対応するには、まずユーザーが実行するクエリの種類を分析し、最も適切な検索方法を決定します。
+ビジネスニーズに効果的に対応するには、ユーザーが実行するクエリの種類を分析し、最も適切な検索方法を決定することから始まります。
 
 - **ユーザークエリ:** ユーザーが実行すると想定されるクエリの種類を特定します。これにより、スキーマが実際のユースケースをサポートし、検索パフォーマンスを最適化できるようになります。クエリには次のようなものがあります。
 
@@ -47,7 +47,7 @@ Zilliz Cloud では、コレクションスキーマを通じて検索データ�
 
     - ハイブリッドクエリで複数の条件を組み合わせる（例: 画像検索で、画像とそのキャプションの両方の意味的類似性を考慮する）
 
-- <strong>検索方法:</strong> ユーザーが実行するクエリの種類に合った適切な検索手法を選択します。それぞれの方法は異なる目的を果たし、多くの場合、組み合わせることでより強力な結果を得られます。
+- **検索方法：** ユーザーが実行するクエリの種類に合った適切な検索手法を選択します。手法ごとに目的は異なり、多くの場合、より強力な結果を得るために組み合わせることができます：
 
     - **セマンティック検索**: 密ベクトルの類似性を使用して、意味が類似する項目を検索します。テキストや画像などの非構造化データに適しています。
 
@@ -85,13 +85,13 @@ Zilliz Cloud では、データモデルはコレクションスキーマを通�
 
 ベクトルフィールドには、テキスト、画像、音声などの非構造化データ型の埋め込みが保存されます。これらの埋め込みは、データ型と使用する取得方法に応じて、密、疎、またはバイナリになります。通常、密ベクトルはセマンティック検索に使用され、疎ベクトルは全文一致または字句一致に適しています。バイナリベクトルは、ストレージと計算リソースが限られている場合に役立ちます。コレクションには複数のベクトルフィールドを含めることができ、マルチモーダルまたはハイブリッドな取得戦略を可能にします。このトピックの詳細なガイドについては、[マルチベクトルハイブリッド検索](./hybrid-search) を参照してください。
 
-Zilliz Cloud では、`FLOAT_VECTOR`（[密ベクトル](./use-dense-vector)）、`SPARSE_FLOAT_VECTOR`（[疎ベクトル](./use-sparse-vector)）、`BINARY_VECTOR`（[バイナリベクトル](./use-binary-vector)）のベクトルデータ型をサポートしています。
+Zilliz Cloud は、ベクトルデータ型として、[密ベクトル](./use-dense-vector) 用の `FLOAT_VECTOR`、[疎ベクトル](./use-sparse-vector) 用の `SPARSE_FLOAT_VECTOR`、および [バイナリベクトル](./use-binary-vector) 用の `BINARY_VECTOR` をサポートしています。
 
-### スカラーおよび複合フィールド\{#scalar-and-composite-fields}
+### スカラーフィールド\{#scalar-field}
 
 スカラーフィールドには、数値、文字列、日付などのプリミティブで構造化された値（一般にメタデータと呼ばれます）が保存されます。これらの値はベクトル検索結果とともに返すことができ、フィルタリングと並べ替えに不可欠です。これにより、特定の属性に基づいて検索結果を絞り込めます。たとえば、ドキュメントを特定のカテゴリや定義された期間に限定できます。
 
-Zilliz Cloud では、`BOOL`、`INT8/16/32/64`、`FLOAT`、`DOUBLE`、`VARCHAR` などのスカラー型に加え、`JSON` や `ARRAY` などの複合型をサポートしており、非ベクトルデータの保存とフィルタリングに使用できます。これらの型により、検索操作の精度とカスタマイズ性が向上します。
+Zilliz Cloud は、非ベクトルデータの保存とフィルタリングに使用する `BOOL`、`INT8/16/32/64`、`FLOAT`、`DOUBLE`、`VARCHAR`、`JSON`、`ARRAY` などのスカラー型をサポートしています。これらの型により、検索操作の精度とカスタマイズ性が向上します。
 
 ## スキーマ設計で高度な機能を活用する\{#leverage-advanced-features-in-schema-design}
 
@@ -125,18 +125,75 @@ Zilliz Cloud では、スキーマの一部として組み込み関数を定義�
 
 このセクションでは、上図に示すマルチメディアドキュメント検索アプリケーションのスキーマ設計とコード例を説明します。このスキーマは、記事を含むデータセットを管理するように設計されており、データは次のフィールドにマッピングされます。
 
-| **フィールド** | **データソース** | **検索方法での使用** | **プライマリキー** | **パーティションキー** | **アナライザー** | **関数の入力/Output** |
-| --- | --- | --- | --- | --- | --- | --- |
-| article_id (`INT64`) | `auto_id` を有効にして自動生成 | [Get を使用するクエリ](./get-and-scalar-query) | Y | N | N | N |
-| title (`VARCHAR`) | 記事のタイトル | [テキスト一致](./text-match) | N | N | Y | N |
-| timestamp (`INT32`) | 公開日 | [パーティションキーによるフィルタリング](./use-partition-key) | N | Y | N | N |
-| text (`VARCHAR`) | 記事の生テキスト | [マルチベクトルハイブリッド検索](./hybrid-search) | N | N | Y | 入力 |
-| text_dense_vector (`FLOAT_VECTOR`) | テキスト埋め込みモデルによって生成された密ベクトル | [基本的なベクトル検索](./single-vector-search) | N | N | N | N |
-| text_sparse_vector (`SPARSE_FLOAT_VECTOR`) | 組み込み BM25 関数によって自動生成された疎ベクトル | [全文検索](./full-text-search) | N | N | N | 出力 |
+<table>
+   <tr>
+     <th><p><strong>フィールド</strong></p></th>
+     <th><p><strong>データソース</strong></p></th>
+     <th><p><strong>検索方法での使用</strong></p></th>
+     <th><p><strong>プライマリキー</strong></p></th>
+     <th><p><strong>パーティションキー</strong></p></th>
+     <th><p><strong>アナライザー</strong></p></th>
+     <th><p><strong>関数の Input/Output</strong></p></th>
+   </tr>
+   <tr>
+     <td><p>article_id (<code>INT64</code>)</p></td>
+     <td><p><code>auto_id</code> を有効にして自動生成</p></td>
+     <td><p><a href="./get-and-scalar-query">Get を使用したクエリ</a></p></td>
+     <td><p>Y</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+   </tr>
+   <tr>
+     <td><p>title (<code>VARCHAR</code>)</p></td>
+     <td><p>記事のタイトル</p></td>
+     <td><p><a href="./text-match">テキスト一致</a></p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>Y</p></td>
+     <td><p>N</p></td>
+   </tr>
+   <tr>
+     <td><p>timestamp (<code>INT32</code>)</p></td>
+     <td><p>公開日</p></td>
+     <td><p><a href="./use-partition-key">パーティションキーによるフィルタリング</a></p></td>
+     <td><p>N</p></td>
+     <td><p>Y</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+   </tr>
+   <tr>
+     <td><p>text (<code>VARCHAR</code>)</p></td>
+     <td><p>記事の生テキスト</p></td>
+     <td><p><a href="./hybrid-search">マルチベクトルハイブリッド検索</a></p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>Y</p></td>
+     <td><p>入力</p></td>
+   </tr>
+   <tr>
+     <td><p>text_dense_vector (<code>FLOAT_VECTOR</code>)</p></td>
+     <td><p>テキスト埋め込みモデルによって生成された密ベクトル</p></td>
+     <td><p><a href="./single-vector-search">基本的なベクトル検索</a></p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+   </tr>
+   <tr>
+     <td><p>text_sparse_vector (<code>SPARSE_FLOAT_VECTOR</code>)</p></td>
+     <td><p>組み込み BM25 関数によって自動生成された疎ベクトル</p></td>
+     <td><p><a href="./full-text-search">全文検索</a></p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>N</p></td>
+     <td><p>出力</p></td>
+   </tr>
+</table>
 
 スキーマの詳細と、さまざまな種類のフィールドを追加する方法の詳細なガイダンスについては、[スキーマ Explained](./schema-explained) を参照してください。
 
-### ステップ 1: スキーマを初期化する\{#step-1-initialize-schema}
+### スキーマを初期化する\{#initialize-schema}
 
 まず、空のスキーマを作成する必要があります。このステップでは、データモデルを定義するための基盤構造を確立します。
 
@@ -163,7 +220,7 @@ import io.milvus.common.clientenum.FunctionType;
 import io.milvus.v2.service.collection.request.CreateCollectionReq.Function;
 import java.util.*;
 
-// 1. Connect to Milvus server
+// 1. Connect to your cluster
 ConnectConfig connectConfig = ConnectConfig.builder()
         .uri("YOUR_CLUSTER_ENDPOINT")
         .token("YOUR_CLUSTER_TOKEN")
@@ -201,7 +258,7 @@ let schema = CollectionSchema::new();
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include "milvus/MilvusClientV2.h"
 
@@ -245,9 +302,10 @@ CollectionSchema schema = new();
 ```
 
 </TabItem>
+
 </Tabs>
 
-### ステップ 2: フィールドを追加する\{#step-2-add-fields}
+### フィールドを追加する\{#add-fields}
 
 スキーマを作成したら、次のステップでは、データを構成するフィールドを指定します。各フィールドには、それぞれのデータ型と属性が関連付けられています。
 
@@ -386,7 +444,7 @@ let schema = schema
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema->AddField({"article_id", milvus::DataType::INT64, "", true, true});
 schema->AddField(milvus::FieldSchema("title", milvus::DataType::VARCHAR)
                     .WithMaxLength(200).EnableAnalyzer(true).EnableMatch(true));
@@ -503,17 +561,18 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
 
 この例では、フィールドに次の属性が指定されています。
 
 - プライマリキー: `article_id` がプライマリキーとして使用され、受信するエンティティにプライマリキーを自動的に割り当てられます。
 
-- パーティションキー: `timestamp` がパーティションキーとして割り当てられ、パーティションによるフィルタリングが可能になります。
+- パーティションキー: `timestamp` はパーティションキーとして割り当てられ、パーティションによるフィルタリングを可能にします。これは、〜である可能性があります。
 
 - テキストアナライザー: 2 つの文字列フィールド `title` と `text` にテキストアナライザーが適用され、それぞれテキスト一致と全文検索をサポートします。
 
-### ステップ 3: （オプション）関数を追加する\{#step-3-optional-add-functions}
+### （任意）関数を追加する\{#optional-add-functions}
 
 データクエリ機能を強化するために、関数をスキーマに組み込むことができます。たとえば、特定のフィールドに関連する処理を行う関数を作成できます。
 
@@ -575,7 +634,7 @@ let schema = schema.add_function(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::FunctionPtr function = std::make_shared<milvus::Function>("text_bm25", milvus::FunctionType::BM25);
 function->AddInputFieldName("text");
 function->AddOutputFieldName("text_sparse_vector");
@@ -635,6 +694,7 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
 
 この例では、`text` フィールドを入力として使用し、生成された疎ベクトルを `text_sparse_vector` フィールドに保存する組み込み BM25 関数をスキーマに追加します。
@@ -644,4 +704,3 @@ export schema="{
 - [コレクションを作成する](./manage-collections-sdks)
 
 - [コレクションのフィールドを変更する](./alter-collection-field)
-
