@@ -834,7 +834,7 @@
                   },
                   "plan": {
                     "type": "string",
-                    "description": "Subscription plan of the project to which the cluster belongs. Possible values are `Standard` and `Enterprise`.",
+                    "description": "Subscription plan of the project to which the cluster belongs. Possible values are `Standard` and `Enterprise`. Defaults to the project plan when omitted.",
                     "enum": [
                       "Standard",
                       "Enterprise",
@@ -842,10 +842,10 @@
                     ],
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "待创建集群所在项目的订阅计划。当前仅支持 `Enterprise`。"
+                        "description": "待创建集群所在项目的订阅计划。当前仅支持 `Enterprise`。省略时默认使用项目计划。"
                       },
                       "ja-JP": {
-                        "description": "クラスターが属するプロジェクトのサブスクリプションプラン。指定可能な値は `Standard` および `Enterprise` です。"
+                        "description": "クラスターが属するプロジェクトのサブスクリプションプラン。指定可能な値は `Standard` および `Enterprise` です。省略した場合はプロジェクトのプランが使用されます。"
                       }
                     }
                   },
@@ -868,13 +868,13 @@
                   },
                   "cuSize": {
                     "type": "integer",
-                    "description": "CU size of the cluster.<br/>For free and serverless clusters, the value is always `0`.<br/>For dedicated clusters in Standard plan, the value can be `1` to `32`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32.<br/>For dedicated clusters in Enterprise plan, the value can be `1` to `1,024`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024.<br/>For details on the increment rules for the CU size, refer to the `Deployment` section in [Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment).",
+                    "description": "CU size of the cluster.<br/>For free and serverless clusters, the value is always `0`.<br/>For dedicated clusters in Standard plan, the value can be `1` to `32`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32.<br/>For dedicated clusters in Enterprise plan, the value can be `1` to `1,024`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024.<br/>For details on the increment rules for the CU size, refer to the `Deployment` section in [Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment). Specify either `cuSize` or `autoscaling.cu`, but not both.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "待创建集群使用的 CU 大小。<br/>对于 Free 和 Serverless 集群，该值始终为 `0`。<br/>对于 Standard 计划的 Dedicated 集群，该值取值范围为 `1` 到 `32`，可能的值为1、2、4、8、12、16、20、24、28、32。<br/>对于 Enterprise 计划的 Dedicated 集群，该值取值范围为 `1` 到 `1024`，可能的值为1、2、4、8、12、16、20、24、28、32、...、64、72、80、88、...、256、272、288、...、1024。<br/>关于 CU 大小的增量规则，请参阅 [详细计划对比](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) 中的 `Deployment` 部分。"
+                        "description": "待创建集群使用的 CU 大小。<br/>对于 Free 和 Serverless 集群，该值始终为 `0`。<br/>对于 Standard 计划的 Dedicated 集群，该值取值范围为 `1` 到 `32`，可能的值为1、2、4、8、12、16、20、24、28、32。<br/>对于 Enterprise 计划的 Dedicated 集群，该值取值范围为 `1` 到 `1024`，可能的值为1、2、4、8、12、16、20、24、28、32、...、64、72、80、88、...、256、272、288、...、1024。<br/>关于 CU 大小的增量规则，请参阅 [详细计划对比](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) 中的 `Deployment` 部分。`cuSize` 与 `autoscaling.cu` 只能指定其中一个。"
                       },
                       "ja-JP": {
-                        "description": "クラスターの CU サイズ。<br/>free および serverless クラスターでは、この値は常に `0` です。<br/>Standard プランの Dedicated Cluster では、この値は `1` から `32` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32 です。<br/>Enterprise プランの Dedicated Cluster では、この値は `1` から `1,024` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024 です。<br/>CU サイズの増分ルールの詳細については、[Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) の `Deployment` セクションを参照してください。"
+                        "description": "クラスターの CU サイズ。<br/>free および serverless クラスターでは、この値は常に `0` です。<br/>Standard プランの Dedicated Cluster では、この値は `1` から `32` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32 です。<br/>Enterprise プランの Dedicated Cluster では、この値は `1` から `1,024` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024 です。<br/>CU サイズの増分ルールの詳細については、[Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) の `Deployment` セクションを参照してください。`cuSize` と `autoscaling.cu` のいずれか一方のみを指定してください。"
                       }
                     },
                     "format": "int64"
@@ -1205,7 +1205,7 @@
                   },
                   "version": {
                     "type": "object",
-                    "description": "Version selection for a new empty dedicated cluster. ORIGIN is not supported.",
+                    "description": "Version selection for a new empty dedicated cluster. ORIGIN is not supported. When supplied, `regionId` is required. Omit it to use the existing default selection.",
                     "properties": {
                       "milvusVersion": {
                         "type": "string",
@@ -1244,10 +1244,10 @@
                     ],
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "新建空 Dedicated 集群的版本选择，不支持 ORIGIN。"
+                        "description": "新建空 Dedicated 集群的版本选择，不支持 ORIGIN。指定该字段时必须同时提供 `regionId`；省略时使用现有的默认版本选择。"
                       },
                       "ja-JP": {
-                        "description": "新規の空の専用クラスター向けのバージョン選択。ORIGIN はサポートされません。"
+                        "description": "新規の空の専用クラスター向けのバージョン選択。ORIGIN はサポートされません。指定する場合は `regionId` が必須です。省略した場合は既存のデフォルト選択が使用されます。"
                       }
                     },
                     "x-include-target": [
@@ -3259,15 +3259,15 @@
                   },
                   "description": {
                     "type": "string",
-                    "description": "The new description of the cluster. The value can be an empty string.",
+                    "description": "The new description of the cluster. The value can be an empty string. At most 255 characters.",
                     "maxLength": 255,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "集群的新描述。值可以为空字符串。"
+                        "description": "集群的新描述。值可以为空字符串，最多 255 个字符。"
                       },
                       "ja-JP": {
-                        "description": "クラスターの新しい説明。値は空文字列でもかまいません。"
+                        "description": "クラスターの新しい説明。値は空文字列でもかまいません。最大 255 文字です。"
                       }
                     }
                   },
@@ -4336,15 +4336,15 @@
                   "replica": {
                     "type": "integer",
                     "format": "int64",
-                    "description": "Number of replicas for this cluster after the modification.",
+                    "description": "Number of replicas for this cluster after the modification. Specify either `replica` or `autoscaling.replica`.",
                     "maximum": 8,
                     "minimum": 1,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "修改后的集群副本数量。"
+                        "description": "修改后的集群副本数量。`replica` 与 `autoscaling.replica` 只能指定其中一个。"
                       },
                       "ja-JP": {
-                        "description": "変更後のこのクラスタのレプリカ数。"
+                        "description": "変更後のこのクラスタのレプリカ数。`replica` と `autoscaling.replica` のいずれか一方のみを指定してください。"
                       }
                     }
                   },

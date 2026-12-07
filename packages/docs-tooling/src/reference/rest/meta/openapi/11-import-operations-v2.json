@@ -1439,13 +1439,13 @@
                     "properties": {
                       "clusterId": {
                         "type": "string",
-                        "description": "ID of a specific cluster on Zilliz Cloud.",
+                        "description": "ID of a specific cluster on Zilliz Cloud. Specify either `clusterId` or both `projectId` and `regionId`.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "Zilliz Cloud 上的特定集群的 ID。"
+                            "description": "Zilliz Cloud 上的特定集群的 ID。`clusterId` 与 `projectId` + `regionId` 二选一。"
                           },
                           "ja-JP": {
-                            "description": "Zilliz Cloud 上の特定のクラスターの ID。"
+                            "description": "Zilliz Cloud 上の特定のクラスターの ID。`clusterId` を指定するか、`projectId` と `regionId` の両方を指定してください。"
                           }
                         }
                       },
