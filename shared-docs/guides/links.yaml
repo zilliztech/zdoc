@@ -90,10 +90,9 @@ add-fields-to-an-existing-collection.md: add-fields-to-an-existing-collection
 best-practices-for-array-of-structs.md: schema-design-with-structs
 schema-hands-on.md: schema-design-hands-on
 
-# StructArray element-null docs (#3707/#3819): structarray-limits links to the
-# Milvus source-data page; the zdoc StructArray source-file shapes live on the
-# SDK import page (section anchor published via the guides Base).
-prepare-source-data.md: import-data-via-sdks
+# BulkWriter / Prepare Source Data page onboarded in Batch S5 (carries the
+# StructArray source-file shapes section linked by structarray-limits.md).
+prepare-source-data.md: use-bulkwriter
 
 # Shared scalar-index overview and explicit string index.
 scalar_index.md: scalar-index-overview
@@ -145,3 +144,36 @@ stemmer-filter.md: stemmer-filter
 stop-filter.md: stop-filter
 thai-analyzer.md: thai-analyzer
 thai-tokenizer.md: thai-tokenizer
+
+# Batch S5: MinHash, time-based ranking, snapshots, external collection, BulkWriter, and cluster privileges.
+alter-external-collection-schema.md: alter-external-collection-schema
+cluster-roles.md: cluster-roles
+create-an-external-collection.md: create-external-collection
+create-lake-search-cluster.md: create-lake-search-cluster
+dql-sessions-external-collection.md: dql-sessions-external-collection
+embedding-function-overview.md: function-and-model-inference-overview
+enable-dynamic-field.md: enable-dynamic-field
+external-volume.md: external-volume
+integrate-with-aws-s3.md: integrate-with-aws-s3
+integrate-with-azure-blob-storage.md: integrate-with-azure-blob-storage
+integrate-with-gcp.md: integrate-with-gcp
+manage-api-keys.md: manage-api-keys
+manage-snapshots.md: manage-snapshots
+minhash-function.md: minhash-function
+privilege_group.md: cluster-privileges
+storage-v3.md: https://milvus.io/docs/storage-v3.md
+use-collection-from-a-dedicated-cluster-as-data-source.md: use-collection-from-a-dedicated-cluster-as-data-source
+
+# Batch S6: Model-integration text embedding functions and model-based rankers.
+cohere.md: cohere
+cohere-ranker.md: cohere-model-ranker
+configure-docker.md: https://milvus.io/docs/configure-docker.md
+function-and-model-inference-overview.md: function-and-model-inference-overview
+hugging-face.md: hugging-face
+hugging-face-ranker.md: hugging-face-ranker
+hugging-face-tei.md: https://milvus.io/docs/hugging-face-tei.md
+integrate-with-model-providers.md: integrate-with-model-providers
+openai.md: openai
+tei-ranker.md: https://milvus.io/docs/tei-ranker.md
+voyage-ai.md: voyage-ai
+voyage-ai-ranker.md: voyage-ai-model-ranker

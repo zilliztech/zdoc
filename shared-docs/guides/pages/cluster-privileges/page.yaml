@@ -1,0 +1,31 @@
+schema_version: 1
+
+source:
+  file: site/en/adminGuide/privilege_group.md
+
+publish:
+  - manual: guides
+    path: tutorials/management/access-control/privilege-reference/cluster-privileges
+  - manual: guides-byoc
+    path: tutorials/management/access-control/privilege-reference/cluster-privileges
+
+transforms:
+  # Cloud built-in privilege group matrix reflects Zilliz Cloud managed permission boundaries.
+  - operation: replace
+    target:
+      block: privilege-group-builtin
+    content:
+      file: cloud-builtin.md
+  # Cloud marks custom privilege groups as PRIVATE preview with support-ticket note.
+  - operation: replace
+    target:
+      block: privilege-group-procedures-heading
+    content:
+      file: cloud-procedures-heading.md
+  # Cloud appends the full per-category privilege reference tables.
+  - operation: add
+    target:
+      block: privilege-group-drop
+    position: after
+    content:
+      file: cloud-all-privileges.md
