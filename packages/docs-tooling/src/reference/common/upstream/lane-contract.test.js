@@ -91,8 +91,19 @@ for (const [laneId, lane] of Object.entries(LANES)) {
     assert.match(source, new RegExp(lane.branchPrefix), 'the branch prefix is the single naming source')
     assert.match(source, new RegExp(`--label '?${lane.prLabel}'?`))
     assert.doesNotMatch(source, /git push\s+-f|--force/)
-    // The PAT appears once, in the final delivery step's environment.
-    assert.equal((source.match(new RegExp(`secrets\\.${lane.patSecret}`, 'g')) || []).length, 1)
+    // The delivery credential is part of the lane contract: a PAT-delivered
+    // lane names the secret exactly once, in its final delivery step; the
+    // bot-delivered lane rides the repo-scoped GITHUB_TOKEN and never reads
+    // the PAT (which stays watchdog-dispatch only).
+    const deliverStep = workflow.jobs.refresh.steps.find(step => /gh pr create/.test(String(step.run || '')))
+    assert.ok(deliverStep, 'the refresh workflow must open its PR in a dedicated step')
+    if (lane.refreshDeliveryToken === 'github-token') {
+      assert.equal(deliverStep.env.GITHUB_TOKEN, '${{ github.token }}')
+      assert.doesNotMatch(source, new RegExp(`secrets\\.${lane.patSecret}`))
+    } else {
+      assert.equal((source.match(new RegExp(`secrets\\.${lane.patSecret}`, 'g')) || []).length, 1)
+      assert.ok(Object.values(deliverStep.env || {}).includes(`\${{ secrets.${lane.patSecret} }}`))
+    }
   })
 
   // Untrusted dispatch inputs must reach the shell through env. A run block
