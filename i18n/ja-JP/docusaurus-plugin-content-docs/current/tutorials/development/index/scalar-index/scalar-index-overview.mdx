@@ -13,9 +13,6 @@ token: shared-scalar-index-overview
 sidebar_label: "概要"
 sidebar_position: 1
 custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/reference/scalar_index.md"
-channel: next
-sidebar_custom_props:
-  channel: next
 
 ---
 
@@ -75,7 +72,7 @@ import Admonition from '@theme/Admonition';
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> Lake-Search のコレクションでは、インデックスの削除はサポートされていません。インデックスを作成する前に、この制限を確認してください。サービングクラスターでは、コレクションを解放せずにスカラーインデックスを削除できます。操作要件については、[drop index reference](https://docs.zilliz.com/reference/python/python/Management-drop_index) を参照してください。
+> コレクション for Lake-Search do not support dropping indexes. Check this restriction before creating an index. On serving クラスター, you can drop a スカラー index without releasing the コレクション. See the [drop index reference](https://docs.zilliz.com/reference/python/python/Management-drop_index) for operation requirements.
 
 </Admonition>
 

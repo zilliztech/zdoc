@@ -821,9 +821,9 @@
       "translatedAt": "2026-09-19T13:54:29.135Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/single-vector-search.md": {
-      "sourceHash": "f8bc8fd5e3d1dd31b3351bcd1d56ff9ad2d7408762dc513c1eaad94b34351dda",
+      "sourceHash": "25990124518592bcd8fb6320c520537d462b9c9517b3154fc32b1ebcadbb3b51",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/single-vector-search.md",
-      "translatedAt": "2026-12-06T11:01:01.770Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md": {
       "sourceHash": "eaaec7d2add9fafd173bcf128127f862b900ad1bff7ebcbd6e246e8f57a316b8",
@@ -1756,14 +1756,14 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/collection/manage-collections-sdks.md": {
-      "sourceHash": "64b87021e84387f54756079088ef2aab229efad9fed98c9cb6d8d9a7f4ff61c1",
+      "sourceHash": "430bd9cdc8eff3d17e6507f9b5d0a876574e68c86c98a9cce811cb4a0fff550b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/manage-collections-sdks.md",
-      "translatedAt": "2026-11-18T12:31:16.860Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/collection/manage-collections.md": {
-      "sourceHash": "f8664b72cdf7346b53f89df0d086575a78a0c1cebfa3108e3993255cac805f05",
+      "sourceHash": "491b3c6ff4fa4790a42d642d5eb17b351591454b6d8a48ef188865c33ee07537",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/manage-collections.md",
-      "translatedAt": "2026-12-06T11:01:01.770Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/collection/manage-partitions.md": {
       "sourceHash": "c3e09afb489d518fc1301bda5a4f7fc8e1f9421f37db8e2839e4683a24bdb706",
@@ -1976,39 +1976,39 @@
       "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/bitmap-index-type.md": {
-      "sourceHash": "8a9b14ebe018baeaff6c45007541a0fcdd0d12f6dc46005bd23e732b5bcb8098",
+      "sourceHash": "026ad257965a20bc1ee4eb9170c001cf2d7e22a5a19ebbf4c13ea66c9ac3949a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/bitmap-index-type.md",
-      "translatedAt": "2026-12-01T02:26:47.777Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/inverted-index-type.md": {
-      "sourceHash": "8da82d4653fc1d81f37b49e1a09a6b286c3083118e3aa4a3bb682456293e7160",
+      "sourceHash": "8d04552897e0a67881848260f36f534582702ba2a64d8aa6ac235d6771d7cdae",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/inverted-index-type.md",
-      "translatedAt": "2026-12-01T02:26:47.777Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/ngram-index-type.md": {
-      "sourceHash": "e5911e3ed8c304913a5ad6962c3a7b80fb042a1959432c07eb8fe50c00d0e68d",
+      "sourceHash": "9d244255acfa83ebac1e2a12fce7263aef3b82db3f6743ea543fe0808b1cf161",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "translatedAt": "2026-12-01T02:26:47.777Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/rtree-index-type.md": {
-      "sourceHash": "15a46fa860f767e8a90ea9527c6584ceeeafe42c45f11948cf594732f4ee09ea",
+      "sourceHash": "2cb9ddca61fab12849a5696456c3c2861d7e325c8ccc97ecc0907ef40134d672",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/rtree-index-type.md",
-      "translatedAt": "2026-12-01T02:26:47.777Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/scalar-index-overview.mdx": {
-      "sourceHash": "2473ace310aa9c4b73efaea98ba60786dd74b442a08b1eea0e32812f29f0be96",
+      "sourceHash": "529546eb2af34b8857dc5a4494af34822bb91d8e7a3eab6e0bf5f769a16ab202",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
-      "translatedAt": "2026-12-01T02:26:47.777Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md": {
-      "sourceHash": "40cfc3a5884b6e5ec2c1e4b5506e368a0b636b8bde1fe3ebc6518d85b6aa23a8",
+      "sourceHash": "bc70be04c31dd7e086b687ace0dd5a0a687b72f8a42764cfc03823fa4cf9b412",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/slt-sort-index-type.md",
-      "translatedAt": "2026-12-01T02:26:47.777Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/trie-index-type.mdx": {
-      "sourceHash": "2735b58ebe36611a630f8dee49032769b5aa0f428215d79fec702f4d4eb09013",
+      "sourceHash": "d4b2ca9bce0adf3ddf8f0a7da0857483bfbe684e2e6c01bb7af7781c2840e377",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/trie-index-type.mdx",
-      "translatedAt": "2026-12-01T02:26:47.777Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/vector-index/minhash-lsh.md": {
       "sourceHash": "1768ed8607ad51d015c756f0f872dcd3105cf84d948d3996c7a5e3c519fcc2bf",
@@ -2066,14 +2066,14 @@
       "translatedAt": "2026-11-09T13:46:13.778Z"
     },
     "content/en/guides/tutorials/development/schema/json-fields/json-field-overview.md": {
-      "sourceHash": "b2e201f3f4d930340607bac7d1e6e59c4ab39012bdcc958c8cb43eb1407ec5d4",
+      "sourceHash": "9e2a1b1a2532de2836eff0b7e2c7e41235b8a3c974b1b640efbfbc3f4a0aa7cc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/json-fields/json-field-overview.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/schema/json-fields/json-indexing.md": {
-      "sourceHash": "340b30d1de2596ecffa5065f13320f1afb29116f450a86f5e9d4e502dc1ae26c",
+      "sourceHash": "52de0adf6d20b91a53fb2a7033435fad0980c254e4365f061a5abe53f437af46",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/json-fields/json-indexing.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/schema/json-fields/json-shredding.md": {
       "sourceHash": "157c20cae656d17507a36a69676d0178afaa45de7787af585c50285a059fce33",
@@ -2116,9 +2116,9 @@
       "translatedAt": "2026-11-13T12:00:34.881Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/index-struct-array.md": {
-      "sourceHash": "0bdb272cf3ac86ce8c3dc6124c3ebda0325c91899af0a20adfe9cc342ad06c81",
+      "sourceHash": "70df32c1f975c5fdabb8f6147d01c82e9fcbd2261bd2c8cbbf27003c1b5ede38",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/struct-array/index-struct-array.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/insert-struct-array.md": {
       "sourceHash": "d3ade0f6ec19648971c426cdd4eee730ebb95b7be9faee6d0b51ed55b8f92f49",
@@ -2206,9 +2206,9 @@
       "translatedAt": "2026-11-13T12:00:34.881Z"
     },
     "content/en/guides/tutorials/development/search-and-query/filtering/basic-filtering-operators.md": {
-      "sourceHash": "2eb691ea79381f61a3a7ff84c5d31512a3bd0e55f8b3c43a946a1c36ff3b7483",
+      "sourceHash": "62e8879427da6ebd9ee3cce1a8f23e6eb5762c1aeee2ac1dfb9cc71c3bdb1cf4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/search-and-query/filtering/filtering-overview.md": {
       "sourceHash": "191c0f887feff27b3f8cdf4b6eca859f412f7da4740af6eaa769b4b39273b9b8",
@@ -2236,9 +2236,9 @@
       "translatedAt": "2026-10-26T07:34:58.623Z"
     },
     "content/en/guides/tutorials/development/search-and-query/filtering/pattern-match.md": {
-      "sourceHash": "b7b0d21aabe18d8d2f4fd815ffcf3ed43ea998d0af0a6a30c3d16daf7fca33cc",
+      "sourceHash": "2ba863b3e5d8a8285f70953cc4b5086e15fc0e392e881b6f9a4177bcb9057c61",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/filtering/pattern-match.md",
-      "translatedAt": "2026-11-18T13:09:46.230Z"
+      "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/search-and-query/filtering/ramdom-sampling.md": {
       "sourceHash": "4c9a87bf472b8202c9b8020ad17d42efd4313cd0f01198f0b1fc2c7fe3eb0354",

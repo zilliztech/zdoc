@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "STL_SORT インデックスは、データをソートされた順序で整理することで、数値フィールド（INT8、INT16 など）、VARCHAR フィールド、または TIMESTAMPTZ フィールドのクエリパフォーマンスを向上させるために特別に設計されたインデックスタイプです。 | クラウド"
+description: "互換性のあるフィールドで、値の検索、範囲フィルター、文字列のプレフィックス一致に STL_SORT を使用します。 | クラウド"
 type: origin
 displayed_sidebar: default
 token: shared-slt-sort-index-type
@@ -22,67 +22,17 @@ import TabItem from '@theme/TabItem';
 
 # STL_SORT
 
-<NextChannel action="exclude">
-
-`STL_SORT` インデックスは、データをソートされた順序で整理することで、Zilliz Cloud 内の数値フィールド（INT8、INT16 など）、`VARCHAR` フィールド、または `TIMESTAMPTZ` フィールドのクエリパフォーマンスを向上させるために特別に設計されたインデックスタイプです。
-
-次のようなクエリを頻繁に実行する場合は、`STL_SORT` インデックスを使用してください。
-
-- `==`、`!=`、`>`、`<`、`>=`、`<=` 演算子を使用した比較フィルタリング
-
--  `IN` 演算子と `LIKE` 演算子を使用した範囲フィルタリング
-
-## サポートされるデータ型\{#supported-data-types}
-
-</NextChannel>
-
-<NextChannel action="include">
-
 `STL_SORT` は値をソート順で格納し、値の検索、範囲フィルター、文字列のプレフィックス一致を高速化します。
 
 ## 概要\{#overview}
 
-<a id="supported-data-types"></a>
-
-### サポートされるデータ型\{#supported-data-types-next}
-
-</NextChannel>
+### サポートされるデータ型\{#supported-data-types}
 
 - 数値フィールド（例：`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`）。詳細については、[Boolean & Number](./use-number-field) を参照してください。
 
 - `VARCHAR` フィールド。詳細については、[String Field](./use-string-field) を参照してください。
 
 - `TIMESTAMPTZ` フィールド。詳細については、[TIMESTAMPTZ Field](./use-timestamptz-field) を参照してください。
-
-<NextChannel action="exclude">
-
-## 仕組み\{#how-it-works}
-
-Zilliz Cloud は `STL_SORT` を 2つのフェーズで実装しています。
-
-1. **インデックスを構築する**
-
-    - 取り込み時に、Zilliz Cloud はインデックス対象フィールドのすべての値を収集します。
-
-    - 値は、C++ STL の [std::sort](https://en.cppreference.com/w/cpp/algorithm/sort.html) を使用して昇順にソートされます。
-
-    - 各値はエンティティ ID とペアにされ、ソートされた配列がインデックスとして永続化されます。
-
-1. **クエリを高速化する**
-
-    - クエリ時に、Zilliz Cloud はソートされた配列に対して **二分探索**（[std::lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) と [std::upper_bound](https://en.cppreference.com/w/cpp/algorithm/upper_bound.html)）を使用します。
-
-    - 等価検索の場合、Zilliz Cloud は一致するすべての値をすばやく見つけます。
-
-    - 範囲検索の場合、Zilliz Cloud は開始位置と終了位置を特定し、その間のすべての値を返します。
-
-    - 一致するエンティティ ID は、最終的な結果の組み立てのためにクエリ実行エンジンに渡されます。
-
-これにより、クエリの計算量が **O(n)**（フルスキャン）から **O(log n + m)** に削減されます。ここで、*m* は一致件数です。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 StructArray 内の数値、VARCHAR、または TIMESTAMPTZ サブフィールドについては、[StructArray フィールドのインデックス](./index-struct-array#create-scalar-indexes) を参照してください。通常の ARRAY フィールドは `STL_SORT` をサポートしていません。インデックスの選択肢については、[ARRAY インデックスのサポート](./use-array-fields#Array-index-support) を参照してください。
 
@@ -152,23 +102,9 @@ NULL 値のない数値フィールドおよびタイムスタンプフィール
 
 </details>
 
-</NextChannel>
-
 ## STL_SORT インデックスを作成する\{#create-an-stlsort-index}
 
-<NextChannel action="exclude">
-
-数値、`VARCHAR`、または `TIMESTAMPTZ` フィールドに `STL_SORT` インデックスを作成できます。追加のパラメーターは必要ありません。
-
-次の例では、`TIMESTAMPTZ` フィールドに `STL_SORT` インデックスを作成する方法を示します。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 `index_type` を `STL_SORT` に設定します。追加のインデックスパラメーターは必要ありません。次の例では、`TIMESTAMPTZ` フィールドにインデックスを作成します。
-
-</NextChannel>
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -526,15 +462,3 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
-
-<NextChannel action="exclude">
-
-## 使用上の注意\{#usage-notes}
-
-- **フィールド型:** 数値、`VARCHAR`、`TIMESTAMPTZ` フィールドで動作します。データ型の詳細については、[Boolean & Number](./use-number-field) と [TIMESTAMPTZ Field](./use-timestamptz-field) を参照してください。
-
-- **パラメーター:** インデックスパラメーターは必要ありません。
-
-- **Mmap 非対応:** `STL_SORT` ではメモリマップモードを利用できません。
-
-</NextChannel>

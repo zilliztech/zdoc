@@ -726,236 +726,6 @@ JSON フィールドでフィルタリング操作を実行する前に、次の
 
 - コレクションがメモリにロードされていること。
 
-<NextChannel action="exclude">
-
-<details>
-
-<summary>コードを表示</summary>
-
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
-<TabItem value='python'>
-
-```python
-index_params = client.prepare_index_params()
-index_params.add_index(
-    field_name="vector",
-    index_type="AUTOINDEX",
-    index_name="vector_index",
-    metric_type="COSINE"
-)
-
-client.create_index(collection_name="product_catalog", index_params=index_params)
-
-client.load_collection(collection_name="product_catalog")
-```
-
-</TabItem>
-
-<TabItem value='java'>
-
-```java
-import io.milvus.v2.common.IndexParam;
-import io.milvus.v2.service.collection.request.LoadCollectionReq;
-import io.milvus.v2.service.index.request.CreateIndexReq;
-import java.util.Arrays;
-
-// Create an index on the vector field
-client.createIndex(CreateIndexReq.builder()
-        .collectionName("product_catalog")
-        .indexParams(Arrays.asList(IndexParam.builder()
-                .fieldName("vector")
-                .indexName("vector_index")
-                .indexType(IndexParam.IndexType.AUTOINDEX)
-                .metricType(IndexParam.MetricType.COSINE)
-                .build()))
-        .build());
-
-// Load the collection
-client.loadCollection(LoadCollectionReq.builder()
-        .collectionName("product_catalog")
-        .build());
-```
-
-</TabItem>
-
-<TabItem value='go'>
-
-```go
-import (
-    "log"
-
-    "github.com/milvus-io/milvus/client/v3/entity"
-    "github.com/milvus-io/milvus/client/v3/index"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
-// Create an index on the vector field
-indexTask, err := cli.CreateIndex(ctx, milvusclient.NewCreateIndexOption(
-    "product_catalog", "vector", index.NewAutoIndex(entity.COSINE),
-).WithIndexName("vector_index"))
-if err != nil {
-    log.Fatal(err)
-}
-if err := indexTask.Await(ctx); err != nil {
-    log.Fatal(err)
-}
-
-// Load the collection
-loadTask, err := cli.LoadCollection(ctx, milvusclient.NewLoadCollectionOption("product_catalog"))
-if err != nil {
-    log.Fatal(err)
-}
-if err := loadTask.Await(ctx); err != nil {
-    log.Fatal(err)
-}
-```
-
-</TabItem>
-
-<TabItem value='rust'>
-
-```rust
-// Create an index on the vector field
-client
-    .create_index(
-        CreateIndexRequest::builder()
-            .collection_name("product_catalog")
-            .index_params(vec![
-                IndexParam::new()
-                    .field_name("vector")
-                    .index_name("vector_index")
-                    .index_type(IndexType::AutoIndex)
-                    .metric_type(MetricType::Cosine),
-            ])
-            .build()?,
-    )
-    .await?;
-
-// Load the collection
-client
-    .load_collection(
-        LoadCollectionRequest::builder()
-            .collection_name("product_catalog")
-            .build()?,
-    )
-    .await?;
-```
-
-</TabItem>
-
-<TabItem value='c++'>
-
-```cpp
-#include <utility>
-
-// Create an index on the vector field
-milvus::IndexDesc index("vector", "vector_index", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE);
-auto status = client->CreateIndex(milvus::CreateIndexRequest()
-    .WithCollectionName("product_catalog")
-    .WithIndexes({std::move(index)})
-    .WithSync(true));
-if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
-}
-
-// Load the collection
-status = client->LoadCollection(milvus::LoadCollectionRequest()
-    .WithCollectionName("product_catalog")
-    .WithSync(true));
-if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
-}
-```
-
-</TabItem>
-
-<TabItem value='javascript'>
-
-```javascript
-import { IndexType, MetricType } from "@zilliz/milvus2-sdk-node";
-
-// Create an index on the vector field
-await client.createIndex({
-  collection_name: "product_catalog",
-  field_name: "vector",
-  index_name: "vector_index",
-  index_type: IndexType.AUTOINDEX,
-  metric_type: MetricType.COSINE,
-});
-
-// Load the collection
-await client.loadCollection({
-  collection_name: "product_catalog",
-});
-```
-
-</TabItem>
-
-<TabItem value='csharp'>
-
-```csharp
-using Milvus.Client.V2.Requests.Collection;
-using Milvus.Client.V2.Requests.Index;
-using Milvus.Client.V2.Types;
-
-// Create an index on the vector field
-await client.CreateIndexAsync(new CreateIndexReq
-{
-    CollectionName = "product_catalog",
-    Indexes = [new IndexParam("vector", "vector_index", IndexType.AutoIndex, MetricType.Cosine)]
-});
-
-// Load the collection
-await client.LoadCollectionAsync(new LoadCollectionReq
-{
-    CollectionName = "product_catalog"
-});
-```
-
-</TabItem>
-
-<TabItem value='bash'>
-
-```bash
-# Create an index on the vector field
-curl --request POST \
-  --url "${CLUSTER_ENDPOINT}/v2/vectordb/indexes/create" \
-  --header "Authorization: Bearer ${TOKEN}" \
-  --header "accept: application/json" \
-  --header "content-type: application/json" \
-  --data '{
-    "collectionName": "product_catalog",
-    "indexParams": [
-      {
-        "fieldName": "vector",
-        "indexName": "vector_index",
-        "indexType": "AUTOINDEX",
-        "metricType": "COSINE"
-      }
-    ]
-  }'
-
-# Load the collection
-curl --request POST \
-  --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" \
-  --header "Authorization: Bearer ${TOKEN}" \
-  --header "accept: application/json" \
-  --header "content-type: application/json" \
-  --data '{
-    "collectionName": "product_catalog"
-  }'
-```
-
-</TabItem>
-
-</Tabs>
-
-</details>
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <details>
 
 <summary><strong>コードを表示</strong></summary>
@@ -1179,8 +949,6 @@ curl --request POST \
 </Tabs>
 
 </details>
-
-</NextChannel>
 
 これらの要件を満たしたら、以下の式を使用して、JSON フィールド内の値に基づいてコレクションをフィルタリングできます。これらのフィルター式は、特定の JSON パス構文と専用の演算子を利用します。
 
@@ -1964,59 +1732,6 @@ JSON 固有の演算子の詳細は、[JSON 演算子](./json-filtering-operator
 
 ## 次に: JSON クエリを高速化する\{#next-accelerate-json-queries}
 
-<NextChannel action="exclude">
-
-デフォルトでは、高速化されていない JSON フィールドに対するクエリはすべての行のフルスキャンを実行するため、大規模なデータセットでは低速になる可能性があります。JSON クエリを高速化するために、Zilliz Cloud は高度なインデックス作成機能とストレージ最適化機能を提供しています。
-
-<Admonition type="warning" icon="🚧" title="Warning">
-
-Milvus 3.0.0 以降、オブジェクト全体の JSON インデックス作成（`json_cast_type="JSON"`、JSON フラットインデックスとも呼ばれます）は非推奨です。既存のインデックスと新しいインデックス作成リクエストは互換性のために引き続きサポートされますが、このモードは新しいワークロードには推奨されません。既知のクエリパスには JSON パスインデックスを使用するか、複雑または進化するドキュメント全体のクエリ高速化には [JSON Shredding](./json-shredding) を検討してください。
-
-</Admonition>
-
-次の表に、これらの違いと最適な使用シナリオをまとめます:
-
-<table>
-   <tr>
-     <th><p>手法</p></th>
-     <th><p>最適な用途</p></th>
-     <th><p>配列の高速化</p></th>
-     <th><p>注意</p></th>
-   </tr>
-   <tr>
-     <td><p>JSON インデックス作成</p></td>
-     <td><p>頻繁にアクセスされる少数のキー、特定の配列キー上の配列</p></td>
-     <td><p>はい（インデックス付き配列キー）</p></td>
-     <td><p>キーを事前に選択する必要があり、スキーマの変更時にはメンテナンスが必要です。</p></td>
-   </tr>
-   <tr>
-     <td><p>JSON Shredding</p></td>
-     <td><p>多数のキー全体の一般的な高速化、多様なクエリに柔軟に対応</p></td>
-     <td><p>いいえ（配列内の値は高速化されません）</p></td>
-     <td><p>追加のストレージ設定が必要で、配列には引き続きキーごとのインデックスが必要です。</p></td>
-   </tr>
-   <tr>
-     <td><p>NGRAM インデックス</p></td>
-     <td><p>ワイルドカード検索、テキストフィールド内の部分文字列一致</p></td>
-     <td><p>N/A</p></td>
-     <td><p>numeric/range フィルターには使用できません。</p></td>
-   </tr>
-</table>
-
-**ヒント:** これらのアプローチを組み合わせることができます。たとえば、広範なクエリ高速化には JSON shredding、高頻度の配列キーには JSON インデックス作成、柔軟なテキスト検索には NGRAM インデックスを使用します。
-
-実装の詳細は、次を参照してください:
-
--  [JSON インデックス作成](./json-indexing)
-
-- [JSON Shredding](./json-shredding)
-
-- [NGRAM](./ngram-index-type)
-
-</NextChannel>
-
-<NextChannel action="include">
-
 高速化がない場合、JSON フィルターではデータのスキャンが必要になることがあります。アプリケーションがクエリするパスに応じて、適切なアプローチを選択してください:
 
 | クエリのニーズ | ガイド | 配列値 |
@@ -2025,8 +1740,6 @@ Milvus 3.0.0 以降、オブジェクト全体の JSON インデックス作成�
 | 多数のパスまたは変化するパスにわたる広範な高速化 | [JSON Shredding](./json-shredding) では、必要なストレージ設定について説明します。 | 配列内の値は高速化されません。これらのキーにはパスインデックスを使用してください。 |
 
 頻繁にクエリされるキーに対して、JSON Shredding とパスインデックスを組み合わせることができます。JSON パスに対する文字列パターンフィルターについては、[JSON インデックスの組み合わせ](./json-indexing#Compatibility-reference) と [NGRAM の JSON パス例](./ngram-index-type#example-2-create-on-a-json-path) を参照してください。
-
-</NextChannel>
 
 ## FAQ\{#faq}
 
@@ -2065,3 +1778,4 @@ Zilliz Cloud は、JSON 入力に現れるとおりに文字列値を保存し�
 ```plaintext
 'a"b', 'a\'b'
 ```
+
