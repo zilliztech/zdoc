@@ -231,6 +231,21 @@ applier binds lifecycle change-set values to those suggestions and requires an
 explicit override to deviate. The refresh workflow handles source-tree sources
 end to end (checkout-free GitHub contents fetch, `setup-go` 1.27, vendored
 extractor).
+
+If the delivery step opens the PR but a validation dispatch fails, do not
+re-run the refresh: the open PR trips the single-flight gate, and a job re-run
+attempts a second commit push. Dispatch the missing checks against the
+existing PR instead:
+
+```bash
+node scripts/docs-workflow/dispatch-pr-validation.js --pr <number> --execute
+gh workflow run localized-docs-validate.yml --ref <head-branch> \
+  -f pr_number=<number> -f source_sha=<head-sha> -f base_sha=<base-sha>
+```
+
+The dispatcher reads the head/base SHAs from the GitHub API and skips a
+workflow that already has a run for that head; closing the PR and
+re-dispatching the refresh is the paid last resort.
 The PR body opens with a TL;DR summary (**At a glance** counts of open decisions
 and automatically applied fragment/ledger targets, plus a dynamic review
 checklist tailored to what actually changed in the run), followed by **Decisions

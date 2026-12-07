@@ -95,8 +95,13 @@ test('the refresh workflow dispatches the checks a bot PR never triggers', () =>
   const deliver = stepNamed(refresh.jobs.refresh, 'Open the refresh pull request')
   assert.ok(deliver, 'the delivery step must exist')
   const run = deliver.run
-  // site-validation + shared-docs-validate ride the tested dispatcher.
+  // site-validation + shared-docs-validate ride the tested dispatcher; pin
+  // its full argument contract so a rename cannot pass here and fail only at
+  // production dispatch time.
   assert.match(run, /scripts\/docs-workflow\/dispatch-pr-validation\.js/)
+  assert.match(run, /--pr "\$pr_number"/)
+  assert.match(run, /--repo "\$GITHUB_REPOSITORY"/)
+  assert.match(run, /--out tmp\/rest-upstream-dispatch\.json/)
   assert.match(run, /--execute/)
   // localized-docs-validate is a required master check and is not covered by
   // the dispatcher; it gets its own exact-identity dispatch.
@@ -104,8 +109,21 @@ test('the refresh workflow dispatches the checks a bot PR never triggers', () =>
   assert.match(run, /-f pr_number=/)
   assert.match(run, /-f source_sha="\$head_sha"/)
   assert.match(run, /-f base_sha="\$base_sha"/)
+  // The PR identity comes back from the API, never from the local branch.
+  assert.match(run, /\.\[0\]\.number \/\/ empty/)
+  assert.match(run, /gh pr list --repo "\$GITHUB_REPOSITORY" --head "\$branch" --state open/)
+  assert.match(run, /gh pr view "\$pr_number" --repo "\$GITHUB_REPOSITORY" --json headRefOid,baseRefOid/)
   assert.equal(deliver.env.GITHUB_TOKEN, '${{ github.token }}')
   assert.equal(deliver.env.GH_TOKEN, '${{ github.token }}')
+})
+
+test('the refresh workflow grants exactly the delivery permissions it uses', () => {
+  assert.deepEqual(refresh.permissions, {
+    contents: 'write',
+    'pull-requests': 'write',
+    issues: 'write',
+    actions: 'write',
+  })
 })
 
 // Dispatch inputs are untrusted strings. A run block that substitutes them
