@@ -674,6 +674,83 @@ test('required arrays compare as membership sets, never by order', () => {
     assert.equal(result.entries.filter(entry => entry.field === 'filter').length, 0)
 })
 
+test('a real difference below a matching recursion head stays human review', () => {
+    // Matching first levels are not enough: the fragment resolves the second
+    // level through a different component that carries an extra property, so
+    // the comparison must keep descending and flag the entry (null value; the
+    // recursive shape is still not auto-mirrorable).
+    const upstream = treeUpstream()
+    upstream.components.schemas.Outer = {type: 'object', properties: {
+        kind: {type: 'string'},
+        child: {$ref: '#/components/schemas/Outer'},
+    }}
+    upstream.components.schemas.CollectionNameReq.properties.nested = {$ref: '#/components/schemas/Outer'}
+
+    const fragment = treeFragment()
+    fragment.components = {schemas: {
+        FragOuter: {type: 'object', properties: {kind: {type: 'string'}, child: {$ref: '#/components/schemas/FragInner'}}},
+        FragInner: {type: 'object', properties: {kind: {type: 'string'}, extra: {type: 'string'}, child: {$ref: '#/components/schemas/FragInner'}}},
+    }}
+    fragment.paths['/v2/vectordb/collections/list'].post.requestBody.content['application/json'].schema.properties.nested = {$ref: '#/components/schemas/FragOuter'}
+
+    const result = diffSpecifications({
+        source: TREE_SOURCE,
+        upstreamPin: SHA,
+        upstream,
+        fragments: new Map([['05-collection-operations-v2.json', fragment]]),
+        ledger: EMPTY_LEDGER,
+        ruleset: RULESET,
+    })
+    const mirror = result.entries.find(entry => entry.field === 'nested' && entry.change.kind === 'schema')
+    assert.ok(mirror, 'expected the nested difference to stay a human-review entry')
+    assert.equal(mirror.unresolvableSubtree, true)
+    assert.equal(mirror.change.after, null)
+})
+
+test('branched bodies compare recursive properties per branch', () => {
+    const upstream = treeUpstream()
+    upstream.components.schemas.Agg = {type: 'object', properties: {
+        fields: {type: 'array', items: {type: 'string'}},
+        child: {$ref: '#/components/schemas/Agg'},
+    }}
+    upstream.paths['/v2/vectordb/collections/list'].post.requestBody.content['application/json'].schema = {oneOf: [
+        {'x-tab-label': 'a', type: 'object', properties: {
+            dbName: {type: 'string'}, collectionName: {type: 'string'},
+            searchAggregation: {$ref: '#/components/schemas/Agg'},
+        }},
+        {'x-tab-label': 'b', type: 'object', properties: {
+            collectionName: {type: 'string'},
+            searchAggregation: {$ref: '#/components/schemas/Agg'},
+        }},
+    ]}
+
+    const fragment = treeFragment()
+    fragment.components = {schemas: {FragAgg: {type: 'object', properties: {
+        fields: {type: 'array', items: {type: 'string'}},
+        child: {$ref: '#/components/schemas/FragAgg'},
+    }}}}
+    fragment.paths['/v2/vectordb/collections/list'].post.requestBody.content['application/json'].schema = {oneOf: [
+        {'x-tab-label': 'a', type: 'object', properties: {
+            dbName: {type: 'string'}, collectionName: {type: 'string'},
+            searchAggregation: {$ref: '#/components/schemas/FragAgg'},
+        }},
+        {'x-tab-label': 'b', type: 'object', properties: {
+            collectionName: {type: 'string'},
+            searchAggregation: {$ref: '#/components/schemas/FragAgg'},
+        }},
+    ]}
+
+    const result = diffSpecifications({
+        source: TREE_SOURCE,
+        upstreamPin: SHA,
+        upstream,
+        fragments: new Map([['05-collection-operations-v2.json', fragment]]),
+        ledger: EMPTY_LEDGER,
+        ruleset: RULESET,
+    })
+    assert.equal(result.entries.filter(entry => entry.field === 'searchAggregation').length, 0)
+})
+
 test('opaque pass-through maps are local-authority: hand-authored params are never retired', () => {
     // The real retirement that must never happen again: the skeleton sees
     // `params map[string]interface{}` as a bare object, while the fragment

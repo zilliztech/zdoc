@@ -91,6 +91,11 @@ function stripOpaqueMarkers(node) {
     const result = {}
     for (const [key, child] of Object.entries(node)) {
         if (key === OPAQUE_KEY || key === UPSTREAM_COMMENT_KEY || key === UPSTREAM_VALIDATION_KEY) continue
+        // Comparison-only terminal markers: the fallback views are the only
+        // place they exist, and nothing should ever route those views into a
+        // fragment, but stripping them here keeps that guarantee defensive
+        // rather than incidental.
+        if (key === COMPARISON_CYCLE_KEY || key === COMPARISON_DEPTH_KEY) continue
         result[key] = stripOpaqueMarkers(child)
     }
     return result

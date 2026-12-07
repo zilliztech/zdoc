@@ -257,6 +257,21 @@ test('stripOpaqueMarkers strips both tooling markers from every depth', () => {
     {type: 'object', properties: {ttl: {type: 'integer'}}})
 })
 
+test('stripOpaqueMarkers also strips comparison-only cycle and depth markers', () => {
+    // These markers only exist in the fallback comparison views; stripping
+    // them here keeps the "no tooling marker rides into a fragment" guarantee
+    // defensive if a future caller ever routes such a view into a value.
+    assert.deepEqual(stripOpaqueMarkers({type: 'object', properties: {
+        self: {$cycle: '#/components/schemas/FieldSchema'},
+        deep: {$depth: 16, type: 'object'},
+        plain: {type: 'string'},
+    }}), {type: 'object', properties: {
+        self: {},
+        deep: {type: 'object'},
+        plain: {type: 'string'},
+    }})
+})
+
 test('mirrorValueMatches sanctions the describe overlay: added description on prose-less nodes only', () => {
     const expected = {type: 'object', properties: {params: {type: 'string'}}}
     const described = {type: 'object', properties: {params: {type: 'string', description: 'The parameters.'}}}
