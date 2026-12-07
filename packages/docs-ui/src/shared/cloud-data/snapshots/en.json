@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "site": "en",
-  "generatedAt": "2026-10-27T03:31:50.096Z",
+  "generatedAt": "2026-12-07T02:46:58.035Z",
   "source": "https://cms.zilliz.cc/api/cloud-regions + https://cms.zilliz.cc/api/cloud-features",
   "model": {
     "site": "en",
     "locale": "en",
-    "updatedAt": "2026-10-27T03:26:42.275Z",
+    "updatedAt": "2026-11-17T11:17:42.366Z",
     "providers": [
       {
         "key": "aws",
@@ -23,7 +23,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -37,7 +37,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -51,7 +51,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -65,7 +65,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -80,7 +80,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -94,7 +94,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -108,7 +108,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -122,7 +122,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -136,7 +136,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -150,7 +150,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -169,10 +169,14 @@
             "id": "ap-southeast-7",
             "name": "Thailand",
             "deployments": [
-              "BYOC"
+              "BYOC",
+              "Dedicated"
             ],
-            "computeTypes": [],
-            "byocOnly": true
+            "computeTypes": [
+              "Lake-search clusters",
+              "Serving cluster"
+            ],
+            "byocOnly": false
           },
           {
             "continent": "Oceania",
@@ -184,7 +188,21 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
+            ],
+            "byocOnly": false
+          },
+          {
+            "continent": "Europe",
+            "id": "eu-north-1",
+            "name": "Stockholm, Sweden",
+            "deployments": [
+              "Dedicated",
+              "BYOC"
+            ],
+            "computeTypes": [
+              "Lake-search clusters",
+              "Serving cluster"
             ],
             "byocOnly": false
           }
@@ -275,11 +293,25 @@
             ]
           },
           {
+            "region": "ap-southeast-7",
+            "location": "Thailand",
+            "cidrs": [
+              "43.210.251.254"
+            ]
+          },
+          {
             "region": "ap-southeast-2",
             "location": "Sydney, Australia",
             "cidrs": [
               "13.210.191.123",
               "52.62.215.167"
+            ]
+          },
+          {
+            "region": "eu-north-1",
+            "location": "Stockholm, Sweden",
+            "cidrs": [
+              "13.49.255.216"
             ]
           }
         ]
@@ -299,7 +331,8 @@
               "BYOC"
             ],
             "computeTypes": [
-              "Serving cluster"
+              "Serving cluster",
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -312,7 +345,8 @@
               "BYOC"
             ],
             "computeTypes": [
-              "Serving cluster"
+              "Serving cluster",
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -325,7 +359,8 @@
               "BYOC"
             ],
             "computeTypes": [
-              "Serving cluster"
+              "Serving cluster",
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -338,7 +373,8 @@
               "BYOC"
             ],
             "computeTypes": [
-              "Serving cluster"
+              "Serving cluster",
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -351,7 +387,8 @@
               "BYOC"
             ],
             "computeTypes": [
-              "Serving cluster"
+              "Serving cluster",
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -374,7 +411,8 @@
               "BYOC"
             ],
             "computeTypes": [
-              "Serving cluster"
+              "Serving cluster",
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -387,7 +425,8 @@
               "BYOC"
             ],
             "computeTypes": [
-              "Serving cluster"
+              "Serving cluster",
+              "Lake-search clusters"
             ],
             "byocOnly": false
           }
@@ -473,7 +512,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -487,7 +526,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -501,7 +540,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -515,7 +554,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -529,7 +568,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -543,7 +582,7 @@
             ],
             "computeTypes": [
               "Serving cluster",
-              "On-demand compute"
+              "Lake-search clusters"
             ],
             "byocOnly": false
           },
@@ -556,7 +595,8 @@
               "BYOC"
             ],
             "computeTypes": [
-              "Serving cluster"
+              "Serving cluster",
+              "Lake-search clusters"
             ],
             "byocOnly": false
           }
@@ -646,27 +686,19 @@
             "labelHtml": "Always-on compute (<a href=\"./manage-cluster\">Serving cluster</a>)"
           },
           {
-            "label": "On-demand compute",
+            "label": "Lake-Search",
             "cells": {
               "aws": {
                 "kind": "all"
               },
               "gcp": {
-                "kind": "none"
+                "kind": "all"
               },
               "azure": {
-                "kind": "partial",
-                "regions": [
-                  "Virginia, USA",
-                  "Virginia, USA",
-                  "Iowa, USA",
-                  "Frankfurt, Germany",
-                  "Ireland",
-                  "Pune, India"
-                ]
+                "kind": "all"
               }
             },
-            "href": "./on-demand-cluster"
+            "href": "./create-lake-search-cluster"
           }
         ]
       },
@@ -713,7 +745,7 @@
             "cells": {
               "aws": {
                 "kind": "all",
-                "extra": "ap-east-1 (Hong Kong SAR), ap-southeast-7 (Thailand)"
+                "extra": "ap-east-1 (Hong Kong SAR)"
               },
               "gcp": {
                 "kind": "all",
@@ -742,7 +774,8 @@
               "azure": {
                 "kind": "none"
               }
-            }
+            },
+            "href": "/docs/managed-volume"
           },
           {
             "label": "External Volume",
@@ -756,7 +789,8 @@
               "azure": {
                 "kind": "all"
               }
-            }
+            },
+            "href": "/docs/external-volume"
           },
           {
             "label": "External collection",
@@ -771,7 +805,8 @@
                 "kind": "text",
                 "text": "✅ Available on [request](https://support.zilliz.com/) in all listed regions."
               }
-            }
+            },
+            "href": "/docs/create-external-collection"
           },
           {
             "label": "Global cluster",
@@ -786,7 +821,8 @@
               "azure": {
                 "kind": "none"
               }
-            }
+            },
+            "href": "/docs/global-cluster-explained"
           },
           {
             "label": "Cross-region backup",
@@ -800,7 +836,8 @@
               "azure": {
                 "kind": "none"
               }
-            }
+            },
+            "href": "/docs/backup-to-other-regions"
           },
           {
             "label": "CMEK",

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "site": "zh-CN",
-  "generatedAt": "2026-10-27T05:23:41.280Z",
+  "generatedAt": "2026-12-07T02:50:14.150Z",
   "source": "https://cms-cn.zilliz.cc/api/cloud-regions + https://cms-cn.zilliz.cc/api/cloud-features",
   "model": {
     "site": "zh-CN",
     "locale": "zh-CN",
-    "updatedAt": "2026-10-27T03:41:50.162Z",
+    "updatedAt": "2026-11-25T09:38:49.641Z",
     "providers": [
       {
         "key": "alibaba",
@@ -24,7 +24,7 @@
             ],
             "computeTypes": [
               "Serving 集群",
-              "按需计算"
+              "湖检索型集群"
             ],
             "byocOnly": false
           },
@@ -38,7 +38,7 @@
             ],
             "computeTypes": [
               "Serving 集群",
-              "按需计算"
+              "湖检索型集群"
             ],
             "byocOnly": false
           },
@@ -52,7 +52,7 @@
             ],
             "computeTypes": [
               "Serving 集群",
-              "按需计算"
+              "湖检索型集群"
             ],
             "byocOnly": false
           },
@@ -66,7 +66,7 @@
             ],
             "computeTypes": [
               "Serving 集群",
-              "按需计算"
+              "湖检索型集群"
             ],
             "byocOnly": false
           },
@@ -80,7 +80,7 @@
             ],
             "computeTypes": [
               "Serving 集群",
-              "按需计算"
+              "湖检索型集群"
             ],
             "byocOnly": false
           },
@@ -94,7 +94,7 @@
             ],
             "computeTypes": [
               "Serving 集群",
-              "按需计算"
+              "湖检索型集群"
             ],
             "byocOnly": false
           },
@@ -108,7 +108,7 @@
             ],
             "computeTypes": [
               "Serving 集群",
-              "按需计算"
+              "湖检索型集群"
             ],
             "byocOnly": false
           }
@@ -173,7 +173,7 @@
             ],
             "computeTypes": [
               "Serving 集群",
-              "按需计算"
+              "湖检索型集群"
             ],
             "byocOnly": false
           },
@@ -186,7 +186,8 @@
               "BYOC"
             ],
             "computeTypes": [
-              "Serving 集群"
+              "Serving 集群",
+              "湖检索型集群"
             ],
             "byocOnly": false
           },
@@ -199,7 +200,8 @@
               "BYOC"
             ],
             "computeTypes": [
-              "Serving 集群"
+              "Serving 集群",
+              "湖检索型集群"
             ],
             "byocOnly": false
           }
@@ -243,7 +245,7 @@
             ],
             "computeTypes": [
               "Serving 集群",
-              "按需计算"
+              "湖检索型集群"
             ],
             "byocOnly": false
           }
@@ -288,21 +290,19 @@
             }
           },
           {
-            "label": "按需计算",
+            "label": "湖检索型",
             "cells": {
               "alibaba": {
                 "kind": "all"
               },
               "tencent": {
-                "kind": "partial",
-                "regions": [
-                  "华北地区（北京）"
-                ]
+                "kind": "all"
               },
               "amazon-cn": {
                 "kind": "all"
               }
-            }
+            },
+            "href": "./create-lake-search-cluster"
           }
         ]
       },

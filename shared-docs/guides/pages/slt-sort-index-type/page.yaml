@@ -17,7 +17,6 @@ transforms:
     content:
       file: cloud-drop-note.md
   - operation: replace
-    channel: next
     target:
       block: stl-sort-json-index-requirements
     content:
