@@ -103,8 +103,8 @@ whose properties reuse the shared component's nodes through JSON-pointer
 refs (`#/components/schemas/X/properties/name`), so descriptions, i18n,
 enums, and lifecycle stay single-sourced and an upstream refresh that
 mirrors the shared property updates every consumer at once
-(`CustomCollectionSchema` / `CustomFieldSchema` in
-`05-collection-operations-v2.json` are the reference example).
+(`CustomCollectionSchema` in `05-collection-operations-v2.json` is the
+reference example; its `fields` reuses the shared `FieldSchema` directly).
 
 Three rules keep the narrowing stable across the upstream refresh:
 
