@@ -1814,13 +1814,13 @@
                   },
                   "dbCollections": {
                     "type": "array",
-                    "description": "The collections that need to be backed up. This is mandatory when the `backupType` is set to `COLLECTION`. Note that all collections listed in this field must belong to the same database.",
+                    "description": "The collections that need to be backed up. This is mandatory when the `backupType` is set to `COLLECTION`. Note that all collections listed in this field must belong to the same database; supply exactly one database entry with a non-empty `collectionNames` array.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "需要备份的 Collection 列表。当 `backupType` 设置为 `COLLECTION` 时，该字段为必填项。注意，该字段中列出的所有 Collection 必须属于同一个数据库。"
+                        "description": "需要备份的 Collection 列表。当 `backupType` 设置为 `COLLECTION` 时，该字段为必填项。注意，该字段中列出的所有 Collection 必须属于同一个数据库；请提供恰好一个数据库条目，且其 `collectionNames` 不能为空。"
                       },
                       "ja-JP": {
-                        "description": "バックアップ対象のコレクション。`backupType` が `COLLECTION` に設定されている場合は必須です。このフィールドに記載するすべてのコレクションは、同じデータベースに属している必要がある点に注意してください。"
+                        "description": "バックアップ対象のコレクション。`backupType` が `COLLECTION` に設定されている場合は必須です。このフィールドに記載するすべてのコレクションは、同じデータベースに属している必要がある点に注意してください。`collectionNames` が空でないデータベースエントリを 1 つだけ指定してください。"
                       }
                     },
                     "items": {
@@ -3083,33 +3083,33 @@
                   },
                   "collectionStatus": {
                     "type": "string",
-                    "description": "The status of the collections in the restored cluster.",
+                    "description": "The status of the collections in the restored cluster. Defaults to `RELEASE`.",
                     "enum": [
                       "KEEP",
                       "RELEASE"
                     ],
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "恢复后的集群中 Collection 的状态。"
+                        "description": "恢复后的集群中 Collection 的状态。默认为 `RELEASE`。"
                       },
                       "ja-JP": {
-                        "description": "復元後のクラスター内のコレクションのステータス。"
+                        "description": "復元後のクラスター内のコレクションのステータス。デフォルトは `RELEASE` です。"
                       }
                     }
                   },
                   "restoreVersionPolicy": {
                     "type": "string",
-                    "description": "The policy to select the Milvus version for the restored cluster. Possible values are: <ul><li><b>LATEST</b>: Restores the cluster to the latest compatible GA Milvus version available.</li><li><b>ORIGINAL</b>: Restores the cluster to its original compatible Milvus version.</li></ul>",
+                    "description": "The policy to select the Milvus version for the restored cluster. Possible values are: <ul><li><b>LATEST</b>: Restores the cluster to the latest compatible GA Milvus version available.</li><li><b>ORIGINAL</b>: Restores the cluster to its original compatible Milvus version.</li></ul> Mutually exclusive with `version`.",
                     "enum": [
                       "LATEST",
                       "ORIGINAL"
                     ],
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "恢复后的集群的 Milvus 版本选择策略。可能的值包括：<ul><li><b>LATEST</b>：将集群恢复到最新的兼容 GA Milvus 版本。</li><li><b>ORIGINAL</b>：将集群恢复到原始的兼容 Milvus 版本。</li></ul>"
+                        "description": "恢复后的集群的 Milvus 版本选择策略。可能的值包括：<ul><li><b>LATEST</b>：将集群恢复到最新的兼容 GA Milvus 版本。</li><li><b>ORIGINAL</b>：将集群恢复到原始的兼容 Milvus 版本。</li></ul> 该字段与 `version` 互斥。"
                       },
                       "ja-JP": {
-                        "description": "復元後のクラスターに使用する Milvus バージョンを選択するポリシー。指定可能な値は次のとおりです: <ul><li><b>LATEST</b>: クラスターを利用可能な最新の互換性のある GA Milvus バージョンに復元します。</li><li><b>ORIGINAL</b>: クラスターを元の互換性のある Milvus バージョンに復元します。</li></ul>"
+                        "description": "復元後のクラスターに使用する Milvus バージョンを選択するポリシー。指定可能な値は次のとおりです: <ul><li><b>LATEST</b>: クラスターを利用可能な最新の互換性のある GA Milvus バージョンに復元します。</li><li><b>ORIGINAL</b>: クラスターを元の互換性のある Milvus バージョンに復元します。</li></ul> このフィールドは `version` と同時に指定できません。"
                       }
                     }
                   },

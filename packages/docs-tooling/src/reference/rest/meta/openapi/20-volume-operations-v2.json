@@ -488,16 +488,16 @@
                   },
                   "description": {
                     "type": "string",
-                    "description": "Description of the volume.",
+                    "description": "Description of the volume. At most 255 characters.",
                     "maxLength": 255,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "Volume 描述。",
+                        "description": "Volume 描述。最多 255 个字符。",
                         "example": "Raw import data for recommendation workloads"
                       },
                       "ja-JP": {
-                        "description": "volume の説明。"
+                        "description": "volume の説明。最大 255 文字です。"
                       }
                     },
                     "example": "Raw import data for recommendation workloads"
@@ -1400,15 +1400,15 @@
                 "properties": {
                   "description": {
                     "type": "string",
-                    "description": "The new description of the volume. The value can be an empty string.",
+                    "description": "The new description of the volume. The value can be an empty string. At most 255 characters.",
                     "maxLength": 255,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "Volume 的新描述。值可以为空字符串。"
+                        "description": "Volume 的新描述。值可以为空字符串，最多 255 个字符。"
                       },
                       "ja-JP": {
-                        "description": "ボリュームの新しい説明。値には空文字列を指定できます。"
+                        "description": "ボリュームの新しい説明。値には空文字列を指定できます。最大 255 文字です。"
                       }
                     }
                   }

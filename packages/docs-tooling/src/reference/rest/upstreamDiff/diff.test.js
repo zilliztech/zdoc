@@ -592,6 +592,88 @@ test('recursive upstream subtrees are flagged for human follow-up instead of fai
     assert.equal(added.change.after, null)
 })
 
+// The comparison-only resolver must not re-fire on recursive shapes that are
+// structurally equal: a fragment may model the recursion through its own
+// component name, wrap it in the one-member combinator used to attach prose,
+// and list required members in prose order while the extractor sorts them.
+test('structurally equal recursive subtrees emit no mirror entry', () => {
+    const upstream = treeUpstream()
+    upstream.components.schemas.SearchAggregationReq = {type: 'object', properties: {
+        fields: {type: 'array', items: {type: 'string'}},
+        subAggregation: {$ref: '#/components/schemas/SearchAggregationReq'},
+    }, required: ['fields', 'subAggregation']}
+    upstream.components.schemas.CollectionNameReq.properties.searchAggregation = {$ref: '#/components/schemas/SearchAggregationReq'}
+
+    const fragment = treeFragment()
+    fragment.components = {schemas: {FragmentAggregation: {type: 'object', properties: {
+        fields: {type: 'array', items: {type: 'string'}},
+        subAggregation: {$ref: '#/components/schemas/FragmentAggregation'},
+    }, required: ['subAggregation', 'fields']}}}
+    fragment.paths['/v2/vectordb/collections/list'].post.requestBody.content['application/json'].schema.properties.searchAggregation = {
+        description: 'Aggregation.',
+        oneOf: [{$ref: '#/components/schemas/FragmentAggregation'}],
+    }
+
+    const result = diffSpecifications({
+        source: TREE_SOURCE,
+        upstreamPin: SHA,
+        upstream,
+        fragments: new Map([['05-collection-operations-v2.json', fragment]]),
+        ledger: EMPTY_LEDGER,
+        ruleset: RULESET,
+    })
+    assert.equal(result.entries.filter(entry => entry.field === 'searchAggregation').length, 0)
+    assert.deepEqual(result.summary, {'zdoc-only': 1})
+})
+
+test('opaque pass-through maps stay local-authority inside recursive subtrees', () => {
+    const upstream = treeUpstream()
+    upstream.components.schemas.SearchAggregationReq = {type: 'object', properties: {
+        fields: {type: 'array', items: {type: 'string'}},
+        params: {type: 'object', 'x-milvus-opaque': true},
+        subAggregation: {$ref: '#/components/schemas/SearchAggregationReq'},
+    }}
+    upstream.components.schemas.CollectionNameReq.properties.searchAggregation = {$ref: '#/components/schemas/SearchAggregationReq'}
+
+    const fragment = treeFragment()
+    fragment.components = {schemas: {FragmentAggregation: {type: 'object', properties: {
+        fields: {type: 'array', items: {type: 'string'}},
+        params: {type: 'object', properties: {enableDynamicField: {type: 'boolean'}}},
+        subAggregation: {$ref: '#/components/schemas/FragmentAggregation'},
+    }}}}
+    fragment.paths['/v2/vectordb/collections/list'].post.requestBody.content['application/json'].schema.properties.searchAggregation = {$ref: '#/components/schemas/FragmentAggregation'}
+
+    const result = diffSpecifications({
+        source: TREE_SOURCE,
+        upstreamPin: SHA,
+        upstream,
+        fragments: new Map([['05-collection-operations-v2.json', fragment]]),
+        ledger: EMPTY_LEDGER,
+        ruleset: RULESET,
+    })
+    assert.equal(result.entries.filter(entry => entry.field === 'searchAggregation').length, 0)
+})
+
+test('required arrays compare as membership sets, never by order', () => {
+    const upstream = treeUpstream()
+    upstream.components.schemas.CollectionNameReq.properties.filter = {
+        type: 'object', properties: {a: {type: 'string'}, b: {type: 'string'}}, required: ['a', 'b'],
+    }
+    const fragment = treeFragment()
+    fragment.paths['/v2/vectordb/collections/list'].post.requestBody.content['application/json'].schema.properties.filter = {
+        type: 'object', properties: {a: {type: 'string'}, b: {type: 'string'}}, required: ['b', 'a'],
+    }
+    const result = diffSpecifications({
+        source: TREE_SOURCE,
+        upstreamPin: SHA,
+        upstream,
+        fragments: new Map([['05-collection-operations-v2.json', fragment]]),
+        ledger: EMPTY_LEDGER,
+        ruleset: RULESET,
+    })
+    assert.equal(result.entries.filter(entry => entry.field === 'filter').length, 0)
+})
+
 test('opaque pass-through maps are local-authority: hand-authored params are never retired', () => {
     // The real retirement that must never happen again: the skeleton sees
     // `params map[string]interface{}` as a bare object, while the fragment
