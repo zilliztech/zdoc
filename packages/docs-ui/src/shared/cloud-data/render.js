@@ -104,6 +104,9 @@ function renderRegionsTable(provider, strings, table) {
   const strong = function (text) {
     return table.headerStrong ? '<strong>' + escapeText(text) + '</strong>' : escapeText(text);
   };
+  // The column header is display text; the CMS value it matches may differ
+  // while the CMS still stores the pre-rename compute type name.
+  const onDemandMatch = table.onDemandMatch || table.onDemandHeader;
   const availability = function (list, value) {
     return list.indexOf(value) !== -1 ? table.cellYes : table.cellNo;
   };
@@ -137,7 +140,7 @@ function renderRegionsTable(provider, strings, table) {
       lines.push(bodyCell(region.name));
       lines.push(bodyCell(availability(region.deployments, table.freeServerlessHeader)));
       lines.push(bodyCell(availability(region.deployments, table.dedicatedHeader)));
-      lines.push(bodyCell(availability(region.computeTypes, table.onDemandHeader)));
+      lines.push(bodyCell(availability(region.computeTypes, onDemandMatch)));
       lines.push(bodyCell(availability(region.deployments, table.byocHeader)));
       lines.push('   </tr>');
     }

@@ -16,29 +16,29 @@ function regionRow(continent: string, id: string, name: string, deployments: str
 }
 
 const enAwsRegions = [
-      {continent: 'North America', id: 'us-west-2', name: 'Oregon, USA', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: 'North America', id: 'us-east-1', name: 'N. Virginia, USA', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: 'North America', id: 'us-east-2', name: 'Ohio, USA', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: 'North America', id: 'ca-central-1', name: 'Canada (Central)', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: 'Europe', id: 'eu-central-1', name: 'Frankfurt, Germany', deployments: ['Free & Serverless', 'Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: 'Europe', id: 'eu-west-1', name: 'Ireland', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: 'Europe', id: 'eu-west-2', name: 'London, United Kingdom', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: 'Asia', id: 'ap-northeast-1', name: 'Tokyo, Japan', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: 'Asia', id: 'ap-southeast-1', name: 'Singapore', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: 'Asia', id: 'ap-northeast-2', name: 'Seoul, South Korea', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
+      {continent: 'North America', id: 'us-west-2', name: 'Oregon, USA', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: 'North America', id: 'us-east-1', name: 'N. Virginia, USA', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: 'North America', id: 'us-east-2', name: 'Ohio, USA', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: 'North America', id: 'ca-central-1', name: 'Canada (Central)', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: 'Europe', id: 'eu-central-1', name: 'Frankfurt, Germany', deployments: ['Free & Serverless', 'Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: 'Europe', id: 'eu-west-1', name: 'Ireland', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: 'Europe', id: 'eu-west-2', name: 'London, United Kingdom', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: 'Asia', id: 'ap-northeast-1', name: 'Tokyo, Japan', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: 'Asia', id: 'ap-southeast-1', name: 'Singapore', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: 'Asia', id: 'ap-northeast-2', name: 'Seoul, South Korea', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
       {continent: 'Asia', id: 'ap-east-1', name: 'Hong Kong SAR', deployments: ['BYOC'], computeTypes: [], byocOnly: true},
       {continent: 'Asia', id: 'ap-southeast-7', name: 'Thailand', deployments: ['BYOC'], computeTypes: [], byocOnly: true},
-      {continent: 'Oceania', id: 'ap-southeast-2', name: 'Sydney, Australia', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
+      {continent: 'Oceania', id: 'ap-southeast-2', name: 'Sydney, Australia', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
 ];
 
 const zhAlibabaRegions = [
-      {continent: '中国内地', id: 'cn-hangzhou', name: '华东1（杭州）', deployments: ['Free & Serverless', 'Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: '中国内地', id: 'cn-shanghai', name: '华东2（上海）', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: '中国内地', id: 'cn-beijing', name: '华北2（北京）', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: '中国内地', id: 'cn-shenzhen', name: '华南1（深圳）', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: '北美', id: 'us-east-1', name: '美国（弗吉尼亚）', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: '亚太', id: 'ap-southeast-1', name: '新加坡', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
-      {continent: '中东', id: 'me-central-1', name: '沙特（利雅得-合作伙伴运营）', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'On-demand compute'], byocOnly: false},
+      {continent: '中国内地', id: 'cn-hangzhou', name: '华东1（杭州）', deployments: ['Free & Serverless', 'Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: '中国内地', id: 'cn-shanghai', name: '华东2（上海）', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: '中国内地', id: 'cn-beijing', name: '华北2（北京）', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: '中国内地', id: 'cn-shenzhen', name: '华南1（深圳）', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: '北美', id: 'us-east-1', name: '美国（弗吉尼亚）', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: '亚太', id: 'ap-southeast-1', name: '新加坡', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
+      {continent: '中东', id: 'me-central-1', name: '沙特（利雅得-合作伙伴运营）', deployments: ['Dedicated', 'BYOC'], computeTypes: ['Serving cluster', 'Lake-search clusters'], byocOnly: false},
 ];
 
 const en = {
@@ -48,10 +48,10 @@ const en = {
       {region: 'us-west-2', location: 'Oregon, USA', cidrs: ['54.200.111.111', '34.218.171.123']},
     ]},
     {key: 'gcp', name: 'Google Cloud', anchor: 'google-cloud', regions: [
-      regionRow('North America', 'us-west1', 'Oregon, USA', ['Dedicated', 'BYOC'], ['Serving cluster', 'On-demand compute']),
+      regionRow('North America', 'us-west1', 'Oregon, USA', ['Dedicated', 'BYOC'], ['Serving cluster', 'Lake-search clusters']),
     ], ipRows: []},
     {key: 'azure', name: 'Microsoft Azure', anchor: 'azure', regions: [
-      regionRow('North America', 'East US', 'Virginia, USA', ['Dedicated', 'BYOC'], ['Serving cluster', 'On-demand compute']),
+      regionRow('North America', 'East US', 'Virginia, USA', ['Dedicated', 'BYOC'], ['Serving cluster', 'Lake-search clusters']),
     ], ipRows: []},
   ],
   serviceIps: [{region: 'us-west-2', location: 'Oregon, USA', cidrs: ['54.200.111.111']}],
@@ -60,7 +60,7 @@ const en = {
       key: 'compute-types', rowHeader: 'Compute type',
       rows: [
         {labelHtml: 'Always-on compute (<a href="./manage-cluster">Serving cluster</a>)', label: 'Always-on compute (Serving cluster)', cells: {aws: {kind: 'all'}, gcp: {kind: 'all'}, azure: {kind: 'all'}}},
-        {label: 'On-demand compute', href: './on-demand-cluster', cells: {aws: {kind: 'all'}, gcp: {kind: 'none'}, azure: {kind: 'partial', regions: ['East US']}}},
+        {label: 'Lake-Search', href: './create-lake-search-cluster', cells: {aws: {kind: 'all'}, gcp: {kind: 'none'}, azure: {kind: 'partial', regions: ['East US']}}},
       ],
     },
     'deployment-options': {
@@ -91,7 +91,7 @@ const zh = {
       regionRow('中国内地', 'ap-beijing', '华北地区（北京）', ['Dedicated', 'BYOC'], ['Serving 集群']),
     ], ipRows: []},
     {key: 'amazon-cn', name: '亚马逊云科技', anchor: 'amazon-cn', regions: [
-      regionRow('中国内地', 'cn-northwest-1', '中国（宁夏）', ['Dedicated', 'BYOC'], ['Serving 集群', '按需计算']),
+      regionRow('中国内地', 'cn-northwest-1', '中国（宁夏）', ['Dedicated', 'BYOC'], ['Serving 集群', '湖检索型集群']),
     ], ipRows: []},
   ],
   serviceIps: [{region: 'cn-hangzhou', location: '华东1（杭州）', cidrs: ['114.55.232.32']}],
@@ -100,7 +100,7 @@ const zh = {
       key: 'compute-types', rowHeader: '计算类型',
       rows: [
         {label: 'Serving 集群', cells: {alibaba: {kind: 'all'}, tencent: {kind: 'all'}, 'amazon-cn': {kind: 'all'}}},
-        {label: '按需计算', cells: {alibaba: {kind: 'all'}, tencent: {kind: 'none'}, 'amazon-cn': {kind: 'all'}}},
+        {label: '湖检索型', href: './create-lake-search-cluster', cells: {alibaba: {kind: 'all'}, tencent: {kind: 'none'}, 'amazon-cn': {kind: 'all'}}},
       ],
     },
     'deployment-options': {
@@ -136,7 +136,7 @@ const enRegionsAwsGolden = [
 "   </tr>",
 "   <tr>",
 "     <td colspan=\"2\"><p><strong>Always-on compute (serving clusters)</strong></p></td>",
-"     <td rowspan=\"2\"><p><strong>On-demand compute</strong></p></td>",
+"     <td rowspan=\"2\"><p><strong>Lake-Search</strong></p></td>",
 "   </tr>",
 "   <tr>",
 "     <td><p><strong>Free & Serverless</strong></p></td>",
@@ -264,7 +264,7 @@ const zhRegionsAlibabaGolden = [
 "   </tr>",
 "   <tr>",
 "     <td colspan=\"2\"><p>Serving 集群</p></td>",
-"     <td rowspan=\"2\"><p>按需计算</p></td>",
+"     <td rowspan=\"2\"><p>湖检索型</p></td>",
 "   </tr>",
 "   <tr>",
 "     <td><p>Free 和 Serverless</p></td>",
