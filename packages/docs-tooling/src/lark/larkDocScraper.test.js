@@ -650,23 +650,120 @@ async function testFetchSourceTokensFetchesSelectedTokensWithoutClearingSources(
   scraper.use_all_base_tables = true;
 
   const fetched = [];
+  const events = [];
   let navigationRewrites = 0;
-  scraper.fetch = async (recursive, token) => {
-    fetched.push({ recursive, token });
+  let syncedSweeps = 0;
+  scraper.fetch = async (recursive, token, options) => {
+    fetched.push({ recursive, token, options });
   };
   scraper.__apply_base_navigation = async (opts) => {
     navigationRewrites++;
+    events.push('nav');
     assert.deepEqual(opts, { partialTables: true });
+  };
+  scraper.__replace_reference_synced_blocks = async () => {
+    syncedSweeps++;
+    events.push('sweep');
   };
 
   await scraper.fetch_source_tokens(['a', 'b', 'a']);
 
   assert.deepEqual(fetched, [
-    { recursive: false, token: 'a' },
-    { recursive: false, token: 'b' },
+    { recursive: false, token: 'a', options: { skipSyncedSweep: true } },
+    { recursive: false, token: 'b', options: { skipSyncedSweep: true } },
   ]);
   assert.equal(navigationRewrites, 1);
+  assert.equal(syncedSweeps, 1, 'A token batch must sweep reference_synced blocks exactly once, at the batch boundary');
+  assert.deepEqual(events, ['nav', 'sweep'], 'The boundary sweep must run after the partial Base navigation, as a full fetch does');
+
+  await scraper.fetch_source_tokens([]);
+  assert.equal(syncedSweeps, 1, 'An empty token batch must not sweep');
   assert.equal(fs.existsSync(path.join(tempDir, 'existing.json')), true);
+}
+
+async function testFetchSourceTokensSweepsOnceAtBatchBoundary() {
+  const larkDocScraper = require('./larkDocScraper');
+  const tokenFetcher = require('./larkTokenFetcher.js');
+  const originalFetchToken = tokenFetcher.prototype.fetchToken;
+  const originalToken = tokenFetcher.prototype.token;
+  tokenFetcher.prototype.fetchToken = async function fetchToken() {
+    this.tenantAccessToken = 'tenant-token';
+  };
+  tokenFetcher.prototype.token = async () => 'tenant-token';
+
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-batch-sweep-'));
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = message => warnings.push(String(message));
+  try {
+    const scraper = new larkDocScraper('', '', 'none', tempDir);
+    scraper.routingContext = { aliasesByToken: new Map([['alias-docx-token', 'rec-shared-1']]) };
+    let syncedSweeps = 0;
+    const originalSweep = scraper.__replace_reference_synced_blocks.bind(scraper);
+    scraper.__replace_reference_synced_blocks = async () => {
+      syncedSweeps++;
+      return originalSweep();
+    };
+
+    // One dangling shared-alias synced block in the source dir, as in #1872,
+    // plus a live synced block that must still be replaced at the boundary.
+    fs.writeFileSync(path.join(tempDir, 'dangling.json'), JSON.stringify({
+      obj_type: 'docx',
+      token: 'dangling',
+      title: 'Dangling alias embed',
+      blocks: {
+        items: [
+          { block_id: 'blk-page', block_type: 1, children: ['blk-embed'] },
+          {
+            block_id: 'blk-embed',
+            block_type: 50,
+            parent_id: 'blk-page',
+            reference_synced: { source_document_id: 'alias-docx-token', source_block_id: 'blk-src' },
+          },
+        ],
+      },
+    }));
+    fs.writeFileSync(path.join(tempDir, 'live.json'), JSON.stringify({
+      obj_type: 'docx',
+      token: 'live',
+      title: 'Live embed',
+      blocks: {
+        items: [
+          { block_id: 'live-page', block_type: 1, children: ['live-embed'] },
+          {
+            block_id: 'live-embed',
+            block_type: 50,
+            parent_id: 'live-page',
+            reference_synced: { source_document_id: 'live-docx-token', source_block_id: 'live-src' },
+          },
+        ],
+      },
+    }));
+    scraper.__fetch_blocks = async node => {
+      node.blocks = { items: [{ block_id: 'live-src', block_type: 2, parent_id: 'live-src-page', text: { elements: [] } }], counts: 1 };
+    };
+    const aliasWarnings = () => warnings.filter(message => message.includes('[shared-alias]'));
+
+    // Three real fetch() calls, none of which may sweep on its own.
+    await scraper.fetch_source_tokens(['token-a', 'token-b', 'token-c']);
+    assert.equal(syncedSweeps, 1, 'fetch_source_tokens must sweep once for the whole batch');
+    assert.equal(aliasWarnings().length, 1, 'A token batch must warn once per dangling block, not once per token');
+    const live = JSON.parse(fs.readFileSync(path.join(tempDir, 'live.json'), 'utf8'));
+    assert.equal(live.blocks.items.find(block => block.block_id === 'live-src')?.block_type, 2,
+      'The boundary sweep must still replace live reference_synced blocks');
+
+    // Single-token and full fetches keep the original one-sweep-per-fetch behavior.
+    await scraper.fetch(false, 'token-d');
+    assert.equal(syncedSweeps, 2, 'A direct fetch() must still sweep');
+    await scraper.fetch(true);
+    assert.equal(syncedSweeps, 3, 'A full fetch must still sweep');
+    assert.equal(aliasWarnings().length, 1, 'Repeated sweeps of an already-handled block must stay quiet');
+  } finally {
+    console.warn = originalWarn;
+    tokenFetcher.prototype.fetchToken = originalFetchToken;
+    tokenFetcher.prototype.token = originalToken;
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
 }
 
 async function testFullWikiFetchHydratesBaseCanonicalSources() {
@@ -1907,10 +2004,31 @@ async function testReferencedSyncedSharedAliasSourceSkipsReplacementAndWarns() {
         ],
       },
     }));
+    fs.writeFileSync(path.join(tempDir, 'alias-embed-2.json'), JSON.stringify({
+      obj_type: 'docx',
+      token: 'alias-embed-2',
+      title: 'Second embedding doc',
+      blocks: {
+        items: [
+          { block_id: 'blk-page-2', block_type: 1, children: ['blk-embed-2'] },
+          {
+            block_id: 'blk-embed-2',
+            block_type: 50,
+            parent_id: 'blk-page-2',
+            reference_synced: { source_document_id: 'alias-docx-token', source_block_id: 'blk-src-2' },
+          },
+        ],
+      },
+    }));
 
     // Before the shared-alias guard this crashed with
     // "Cannot read properties of undefined (reading 'items')": __fetch_blocks
     // skips activated aliases, leaving node.blocks undefined.
+    //
+    // A skipped block stays unreplaced, so repeated sweeps keep re-detecting it.
+    // The warning must be emitted once per handled block, not once per sweep.
+    await scraper.__replace_reference_synced_blocks();
+    await scraper.__replace_reference_synced_blocks();
     await scraper.__replace_reference_synced_blocks();
 
     assert.deepEqual(fetchedTokens, [], 'Activated shared aliases must never be refetched from Feishu');
@@ -1922,6 +2040,9 @@ async function testReferencedSyncedSharedAliasSourceSkipsReplacementAndWarns() {
       && message.includes('alias-embed.json')
       && message.includes('alias-docx-token')
       && message.includes('rec-shared-1')).length, 1);
+    assert.equal(warnings.filter(message => message.includes('[shared-alias]')
+      && message.includes('alias-embed-2.json')).length, 1,
+    'Dedupe must key on the handled block, not suppress every alias warning after the first');
   } finally {
     console.warn = originalWarn;
     fs.rmSync(tempDir, { recursive: true, force: true });
@@ -1969,6 +2090,103 @@ async function testReferencedSyncedLiveSourceStillReplaced() {
   }
 }
 
+async function testReferencedSyncedSourcesMemoizedAndUnresolvedSkipped() {
+  const Scraper = require('./larkDocScraper');
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'refsync-memo-'));
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = message => warnings.push(String(message));
+  try {
+    const scraper = new Scraper('', '', 'wiki', tempDir);
+    const fetches = [];
+    scraper.__fetch_blocks = async node => {
+      fetches.push(node.obj_token);
+      node.blocks = {
+        items: [{ block_id: 'src-block', block_type: 2, parent_id: 'src-page', text: { elements: [] } }],
+        counts: 1,
+      };
+    };
+
+    const writeEmbed = (fileName, reference) => {
+      fs.writeFileSync(path.join(tempDir, `${fileName}.json`), JSON.stringify({
+        obj_type: 'docx',
+        token: fileName,
+        title: fileName,
+        blocks: {
+          items: [
+            { block_id: `${fileName}-page`, block_type: 1, children: [reference.block_id] },
+            { ...reference, parent_id: `${fileName}-page` },
+          ],
+        },
+      }));
+    };
+    const reference = (blockId, sourceBlockId) => ({
+      block_id: blockId,
+      block_type: 50,
+      reference_synced: { source_document_id: 'source-doc', source_block_id: sourceBlockId },
+    });
+
+    // Two embeds share one source block; two more point at a block that no
+    // longer exists in the source document.
+    writeEmbed('embed-a', reference('a-ref', 'src-block'));
+    writeEmbed('embed-b', reference('b-ref', 'src-block'));
+    writeEmbed('embed-c', reference('c-ref', 'deleted-block'));
+    writeEmbed('embed-d', reference('d-ref', 'deleted-block'));
+
+    await scraper.__replace_reference_synced_blocks();
+    await scraper.__replace_reference_synced_blocks();
+
+    assert.deepEqual(fetches, ['source-doc'],
+      'A source document is fetched once per run, not once per reference and not again on the next sweep');
+
+    for (const fileName of ['embed-a', 'embed-b']) {
+      const saved = JSON.parse(fs.readFileSync(path.join(tempDir, `${fileName}.json`), 'utf8'));
+      const replaced = saved.blocks.items.find(item => item.block_id === 'src-block');
+      assert.ok(replaced, `${fileName}: reference_synced block must be replaced by the source block`);
+      const page = saved.blocks.items.find(item => item.block_id === `${fileName}-page`);
+      assert.deepEqual(page.children, ['src-block'], `${fileName}: parent children must be repointed at the source block`);
+    }
+
+    for (const fileName of ['embed-c', 'embed-d']) {
+      const saved = JSON.parse(fs.readFileSync(path.join(tempDir, `${fileName}.json`), 'utf8'));
+      const block = saved.blocks.items.find(item => item.block_id === `${fileName.replace('embed-', '')}-ref`);
+      assert.equal(block.block_type, 50, `${fileName}: a missing source block must stay unreplaced`);
+      assert.deepEqual(block.reference_synced, { source_document_id: 'source-doc', source_block_id: 'deleted-block' });
+    }
+
+    for (const fileName of ['embed-c', 'embed-d']) {
+      assert.equal(warnings.filter(message => message.includes('[reference-synced]')
+        && message.includes(`${fileName}.json`)
+        && message.includes('deleted-block')).length, 1,
+      `${fileName}: the unresolvable reference is warned once per file and block`);
+    }
+    assert.equal(warnings.filter(message => message.includes('[reference-synced]')).length, 2,
+      'Repeated sweeps must not re-warn about already unresolved references');
+
+    // A file that first appears after the reference was marked unresolved gets the
+    // skip-path warning (it never re-fetches the source document).
+    writeEmbed('embed-e', reference('e-ref', 'deleted-block'));
+    await scraper.__replace_reference_synced_blocks();
+    assert.equal(fetches.length, 1, 'An already unresolvable reference must not trigger a fetch for a newly seen file');
+    assert.equal(warnings.filter(message => message.includes('[reference-synced]')
+      && message.includes('embed-e.json')
+      && message.includes('unresolved earlier in this run')).length, 1,
+    'A later file must be told the reference was already resolved as missing');
+
+    // A new token batch starts with a fresh memo and unresolved set, so a
+    // mid-run Feishu edit can still be picked up.
+    scraper.fetch = async () => {};
+    await scraper.fetch_source_tokens(['batch-token']);
+    assert.deepEqual(fetches, ['source-doc', 'source-doc'],
+      'A new token batch revalidates the source documents instead of reusing the previous batch memo');
+    assert.equal(warnings.filter(message => message.includes('[reference-synced]')).length, 3,
+      'Warning dedupe stays per process across batches');
+  } finally {
+    console.warn = originalWarn;
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+}
+
 async function run() {
   await testFeishuJsonFetchesAreThrottled();
   await testWikiRootFetchRetriesPrematureClose();
@@ -1985,6 +2203,7 @@ async function run() {
   await testDriveDocSlugifyUsesCompositeParentContext();
   await testValidateContentLinksPreservesLegacyReportShape();
   await testFetchSourceTokensFetchesSelectedTokensWithoutClearingSources();
+  await testFetchSourceTokensSweepsOnceAtBatchBoundary();
   await testFullWikiFetchHydratesBaseCanonicalSources();
   await testBaseNavigationCreatesRootWhenSourceCacheIsEmpty();
   await testChineseBaseNavigationUsesEnglishTableSlug();
@@ -2006,6 +2225,7 @@ async function run() {
   await testGuidesDirectDocxSourceReplacement();
   await testReferencedSyncedSharedAliasSourceSkipsReplacementAndWarns();
   await testReferencedSyncedLiveSourceStillReplaced();
+  await testReferencedSyncedSourcesMemoizedAndUnresolvedSkipped();
   await testDirectDocxFallbackDoesNotMaskSourceFailures();
   console.log('lark-docs scraper tests passed');
 }
