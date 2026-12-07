@@ -1,4 +1,4 @@
-## Custom privilege groups
+## Custom privilege groups | PRIVATE
 
 <div class="alert note">
 
