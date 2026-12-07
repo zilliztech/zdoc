@@ -7,9 +7,6 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: next
-sidebar_custom_props:
-  channel: next
 description: "Lake-Search の使用量の詳細は、請求書に含まれるクエリコンピュートとインデックス構築コンピュートの使用量を理解するのに役立ちます。既存の請求書の使用量の詳細を CSV ファイルとしてダウンロードし、請求書と並べて確認できます。 | BYOC"
 type: origin
 token: EOApwoWKPipHLHk7VKdci4QlnPc

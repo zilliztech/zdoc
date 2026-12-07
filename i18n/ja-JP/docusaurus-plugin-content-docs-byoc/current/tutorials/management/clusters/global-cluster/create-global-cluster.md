@@ -36,29 +36,15 @@ import Procedures from '@site/src/components/Procedures';
 
 このガイドでは、グローバルクラスターの作成方法について説明します。
 
-既存のクラスターでグローバルクラスター機能を有効にする場合は、[クラスターの管理](./manage-cluster#convert-to-a-global-cluster) を参照してください。
+既存のクラスターでグローバルクラスター機能を有効にする必要がある場合は、[クラスターの管理](./manage-cluster#convert-to-a-global-cluster) を参照してください。
 
 ## 事前準備\{#before-you-start}
 
-<NextChannel action="exclude">
-
 - **Project Admin** であることを確認してください。
 
-- 現在、この機能はすべての AWS リージョンおよび Google Cloud の us-central1、us-east4 リージョンで利用できます。Google Cloud リージョンでグローバルクラスターを作成する場合は、[お問い合わせ](http://support.zilliz.com) ください。
+- 現在、この機能はすべての AWS リージョンと Google Cloud の us-central1 および us-east4 リージョンで利用できます。Google Cloud リージョンでグローバルクラスターを作成する場合は、[お問い合わせ](http://support.zilliz.com) ください。
 
-- グローバルクラスターは Milvus 2.6.x にのみ対応しています。
-
-</NextChannel>
-
-<NextChannel action="include">
-
-- **Project Admin** であることを確認してください。
-
-- 現在、この機能はすべての AWS リージョンおよび Google Cloud の us-central1、us-east4 リージョンで利用できます。Google Cloud リージョンでグローバルクラスターを作成する場合は、[お問い合わせ](http://support.zilliz.com) ください。
-
-- グローバルクラスターは Milvus 3.0.x に対応しています。
-
-</NextChannel>
+- グローバルクラスターは Milvus 3.0.x と互換性があります。
 
 ## グローバルクラスターの作成\{#create-a-global-cluster}
 
@@ -68,7 +54,7 @@ import Procedures from '@site/src/components/Procedures';
 
     1. **Cluster Settings** で **Global Cluster** の横にあるスイッチをオンにします。
 
-    1. グローバルクラスターの名前を入力します。
+    1. グローバルクラスターの名前を入力します。 
 
         ![C33Vw8MCshNOoAbDTbjcegOIndd](https://zdoc-images.s3.us-west-2.amazonaws.com/C33Vw8MCshNOoAbDTbjcegOIndd.png)
 
@@ -83,10 +69,10 @@ import Procedures from '@site/src/components/Procedures';
         | クラスター名 | プライマリクラスターの名前です。 |
         | リージョン | プライマリクラスターをデプロイするリージョンです。 |
         | クラスタータイプ | プライマリクラスターのクラスタータイプです。すべてのセカンダリクラスターには、プライマリクラスターと同じクラスタータイプが適用されます。 |
-        | Query CU | 自動スケーリングはデフォルトで有効になっています。入力ボックスに値を入力するかスライダーをドラッグすることで、自動スケーリング時の最小・最大 Query CU 数を設定できます。自動スケーリングの詳細については、[自動スケーリング](./auto-scaling) を参照してください。<br/>自動スケーリングを無効にすることも可能です。<br/>セカンダリクラスターの Query CU 数は、プライマリクラスターの設定に連動します。 |
-        | レプリカ | プライマリクラスターのレプリカ数です。レプリカ数は、プライマリクラスターと各セカンダリクラスターで異なる値を設定できます。 |
+        | Query CU | 自動スケーリングはデフォルトで有効になっています。入力ボックスに値を入力するかスライダーをドラッグして、自動スケーリングの最小および最大 Query CU 数を設定できます。自動スケーリングの詳細については、[自動スケーリング](./auto-scaling) を参照してください。<br/>自動スケーリングを無効にすることもできます。<br/>セカンダリクラスターの Query CU 数はプライマリクラスターに従います。 |
+        | レプリカ | プライマリクラスターのレプリカ数です。レプリカ数は、プライマリクラスターと各セカンダリクラスターで異なる場合があります。 |
 
-    1. セカンダリクラスターを設定します。セカンダリクラスターは **最大 5 つ** まで作成できます。
+    1. セカンダリクラスターを設定します。**最大5つ**のセカンダリクラスターを作成できます。
 
         ![NjNUwjHuKhGRwObLoyQc1FKxnVh](https://zdoc-images.s3.us-west-2.amazonaws.com/NjNUwjHuKhGRwObLoyQc1FKxnVh.png)
 
@@ -96,7 +82,7 @@ import Procedures from '@site/src/components/Procedures';
         | --- | --- |
         | クラスター名 | セカンダリクラスターの名前です。 |
         | リージョン | セカンダリクラスターをデプロイするリージョンです。 |
-        | レプリカ | セカンダリクラスターのレプリカ数です。レプリカ数は、プライマリクラスターと各セカンダリクラスターで異なる値を設定できます。 |
+        | レプリカ | セカンダリクラスターのレプリカ数です。レプリカ数は、プライマリクラスターと各セカンダリクラスターで異なる場合があります。 |
 
     1. **Create** をクリックします。
 
@@ -104,7 +90,7 @@ import Procedures from '@site/src/components/Procedures';
 
     </Procedures>
 
-    グローバルクラスターを作成すると、Zilliz Cloud が以下の処理を実行します。
+    グローバルクラスターを作成すると、Zilliz Cloud は次の処理を実行します。
 
     1. グローバルクラスターと、そのプライマリクラスターおよびセカンダリクラスターをプロビジョニングします。すべてのプライマリクラスターとセカンダリクラスターは **CREATING** ステータスで表示されます。
 
@@ -116,7 +102,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - **RESTful API を使用する場合**
 
-    次の例では、1 つのプライマリクラスターを AWS us-west-2 に、1 つのセカンダリクラスターを AWS eu-west-1 にデプロイしたグローバルクラスターを作成します。API の詳細については、[グローバルクラスターの作成](/reference/restful/create-global-cluster-v2) を参照してください。
+    次の例では、AWS us-west-2 にデプロイされた 1つのプライマリクラスターと、AWS eu-west-1 にデプロイされた 1つのセカンダリクラスターを持つグローバルクラスターを作成します。API の詳細については、[Create Global Cluster](/reference/restful/create-global-cluster-v2) を参照してください。
 
     ```bash
     export API_KEY="YOUR_API_KEY"

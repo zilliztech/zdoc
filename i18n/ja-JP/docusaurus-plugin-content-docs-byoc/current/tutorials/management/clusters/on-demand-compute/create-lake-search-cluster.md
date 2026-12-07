@@ -26,7 +26,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
-この機能は、エンタープライズプラン以上でのみ利用できます。
+この機能は、Enterprise プラン以上でのみ利用できます。
 
 </FeatureNote>
 
@@ -36,7 +36,7 @@ Lake-Search は、Lake-Search での検索とクエリワークロード向け�
 
 Lake-Search クラスターを作成する前に、次の条件を満たしていることを確認してください。
 
-- 対象プロジェクトの **Project Admin** であること。ロールと権限の詳細については、[プラットフォームロールの管理](./manage-platform-roles#predefined-project-roles) を参照してください。
+- 対象プロジェクトで **Project Admin** であること。ロールと権限の詳細については、[プラットフォームロールの管理](./manage-platform-roles#predefined-project-roles) を参照してください。
 
 - Lake-Search を作成するプロジェクトの ID を保有していること。
 
@@ -48,12 +48,12 @@ Lake-Search クラスターを作成する前に、次の条件を満たして�
 
 | 制限 | 説明 |
 | --- | --- |
-| プロジェクトタイプ | Lake-Search クラスターはエンタープライズプロジェクトでのみ利用できます。 |
-| リージョン | 現在、Lake-Search クラスターは AWS us-west-2 でのみ作成できます。 |
-| 権限 | Lake-Search クラスターを管理するには、**Project Admin** である必要があります。 |
+| プロジェクトタイプ | Lake-Search クラスターは、Enterprise プロジェクトでのみ利用できます。 |
+| リージョン | 現在、Lake-Search クラスターを作成できるのは AWS us-west-2 のみです。 |
+| 権限 | Lake-Search クラスターを管理するには、Project Admin である必要があります。 |
 | クラスター数 | 各プロジェクトで最大 20 個の Lake-Search クラスターを保有できます。 |
 | データ量 | Lake-Search は、8 CU ごとに最大 3 TB の生データをクエリできます。この制限を超えるクエリはエラーを返します。 |
-| <NextChannel action="include">Milvus バージョン</NextChannel> | <NextChannel action="include">Lake-Search では Milvus バージョンの選択はサポートされていません。</NextChannel> |
+| Milvus バージョン | Lake-Search では、Milvus のバージョン選択はサポートされていません。 |
 
 ## Lake-Search クラスターを作成する\{#create-a-lake-search-cluster}
 
@@ -89,8 +89,8 @@ curl --request POST \
 | `projectId` | Lake-Search を作成するプロジェクトの ID です。 |
 | `regionId` | Lake-Search をデプロイするリージョンです。リージョンはプロジェクトのリージョンと一致している必要があります。現在は、`aws-us-west-2` を使用してください。 |
 | `clusterName` | 作成する Lake-Search の名前です。 |
-| `cuSize` | 割り当てるクエリ CU 数です。クラスターは、ワークロードに応じて 0 からこの値までの間で自動的にスケールします。最小値は 8 CU、最大値は 256 CU で、値は 8 ずつ増加します。この値は作成後に固定され、変更できません。 |
-| `autoSuspend` | クラスターが自動サスペンドするまでのアイドルタイムアウト（秒）です。この期間内にリクエストを受信しない場合、クラスターはサスペンドしてコンピュートコストの発生を停止します。最小値は 60 秒、デフォルトは 60 秒です。 |
+| `cuSize` | 割り当てるクエリ CU 数です。クラスターは、ワークロードに基づいて 0 からこの値までの間で自動的にスケールします。最小値は 8 CU、最大値は 256 CU で、値は 8 ずつ増加します。この値は作成後に固定され、変更できません。 |
+| `autoSuspend` | クラスターが自動的にサスペンドするまでのアイドルタイムアウト（秒）です。この期間内にリクエストを受信しない場合、クラスターはサスペンドしてコンピュートコストの発生を停止します。最小値は 60 秒で、デフォルトは 60 秒です。 |
 | `description`（任意） | 作成する Lake-Search の説明です。最大 255 文字です。 |
 
 出力例は以下のとおりです。
@@ -124,7 +124,7 @@ curl --request POST \
     | クラスター Name | 作成する Lake-Search の名前です。 |
     | クラスター Description | 作成する Lake-Search の説明です。最大 255 文字です。 |
     | Query CU | 割り当てるクエリ CU 数です。クラスターは、0 からこの値までの間で自動的にスケールします。最小値は 8 CU、最大値は 256 CU で、値は 8 ずつ増加します。この値は作成後に固定され、変更できません。 |
-    | Auto suspend | クラスターが自動サスペンドするまでのアイドル時間（秒）です。デフォルトは 1 分です。 |
+    | Auto suspend | クラスターが自動的にサスペンドするまでのアイドル時間（秒）です。デフォルトは 1 分です。 |
 
 1. **Create** をクリックします。
 
@@ -132,6 +132,6 @@ curl --request POST \
 
 ## 次のステップ\{#next-steps}
 
-クラスターの作成後、Lake-Search での検索用のプロジェクトエンドポイントに接続する際は、クラスター ID を使用します。詳細については、[Lake-Search での検索への接続](./connect-for-lake-search) を参照してください。
+クラスターの作成後、Lake-Search での検索用のプロジェクトエンドポイントに接続する際は、クラスター ID を使用します。詳細については、[Lake-Search での検索のための接続](./connect-for-lake-search) を参照してください。
 
-Lake-Search の一覧表示、確認、削除については、[Lake-Search の管理](./manage-lake-search-clusters) を参照してください。
+Lake-Search の一覧表示、確認、削除を行うには、[Lake-Search の管理](./manage-lake-search-clusters) を参照してください。
