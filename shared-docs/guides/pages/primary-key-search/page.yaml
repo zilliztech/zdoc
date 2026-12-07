@@ -1,0 +1,37 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/search-query-get/primary-key-search.md
+
+publish:
+  - manual: guides
+    path: tutorials/development/search-and-query/primary-key-search
+  - manual: guides-byoc
+    path: tutorials/development/search-and-query/primary-key-search
+
+transforms:
+  # Cloud carries Zilliz CLI examples for all four primary-key search examples.
+  - operation: add
+    target:
+      block: primary-key-search-ex1
+      language: shell
+    content:
+      file: cloud-cli-ex1.md
+  - operation: add
+    target:
+      block: primary-key-search-ex2
+      language: shell
+    content:
+      file: cloud-cli-ex2.md
+  - operation: add
+    target:
+      block: primary-key-search-ex3
+      language: shell
+    content:
+      file: cloud-cli-ex3.md
+  - operation: add
+    target:
+      block: primary-key-search-ex4
+      language: shell
+    content:
+      file: cloud-cli-ex4.md
