@@ -2996,14 +2996,14 @@
       "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md": {
-      "sourceHash": "95b354068e720206d5d35b9aae788a8b3037fe26d70996ed21f26094fb760b65",
+      "sourceHash": "e24ceed2168f17e36b34dbbe1df78eb8b83d857b70de00dc03bc6f2bf3e7d240",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "translatedAt": "2026-12-01T02:26:47.777Z"
+      "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md": {
-      "sourceHash": "903be0e460d4df3343211f391cda9b84276eab5235d85cd050953457dfb4a38a",
+      "sourceHash": "33badc5a32fa4edf00ce61599007f26feeea80b6f5e722230ddfd6d5b70dc7fe",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
-      "translatedAt": "2026-12-01T14:07:40.666Z"
+      "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md": {
       "sourceHash": "01c06215c26c10e776430669affacb1d72c77774ee3b1064b11e9c836acbf895",
@@ -3011,14 +3011,14 @@
       "translatedAt": "2026-12-01T02:28:51.880Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md": {
-      "sourceHash": "d56f49bda329044308cfa82c5bb148d5d1ce37eba2522da7ac29c3d3936ba2e7",
+      "sourceHash": "8d5c4ac203aad543438d85f3d8f71017998c04ce5801312b69553371ed002129",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-      "translatedAt": "2026-12-02T12:09:05.336Z"
+      "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md": {
-      "sourceHash": "f8b5c0d48e754197f037498aca9affa37ae2e4f38a951cf9643d19483cc23807",
+      "sourceHash": "9cd897a0b5cdecf0ad5bdffcad9852a467025585e8d47d4d252893e59c264100",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-      "translatedAt": "2026-12-02T12:09:05.336Z"
+      "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/guides/tutorials/management/cmek/aws-kms.md": {
       "sourceHash": "0e8289e79673034a0ce02f4b218e6b9c6360512c32d77f594872b95acb28af97",
@@ -3081,9 +3081,9 @@
       "translatedAt": "2026-11-30T16:56:56.817Z"
     },
     "content/en/guides/tutorials/management/identity-management/identity-management-overview.md": {
-      "sourceHash": "74492feced7976b7cec9b81933192a82701c8e7642842530d1db69c0f364e7af",
+      "sourceHash": "9f2de9802a9b1d70c06188ceb0e606302d7c7092844f598915baa779fd649cf9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/identity-management-overview.md",
-      "translatedAt": "2026-12-02T17:03:34.779Z"
+      "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md": {
       "sourceHash": "34f6e8ddee9e9f1733da5c49d1a49f8b7062c6fcc944bae4fb289825219e8ec4",
@@ -3096,9 +3096,9 @@
       "translatedAt": "2026-12-04T11:53:46.959Z"
     },
     "content/en/guides/tutorials/management/identity-management/manage-platform-users.md": {
-      "sourceHash": "b1cea9788ce727c379dce17e0da3b2a03aaa1b13f21b57850007c46af41760ed",
+      "sourceHash": "510a38202b5c0a13be6a0f883fba3ee2b2329c7407ac1d63cf3cfd177be88d60",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/identity-management/manage-platform-users.md",
-      "translatedAt": "2026-12-02T17:03:34.779Z"
+      "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/guides/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md": {
       "sourceHash": "1d61b9abae1260c8eb548e2ce668150f817421838b96f6ef571354d7a0f1e7ae",
@@ -3171,9 +3171,9 @@
       "translatedAt": "2026-12-04T11:53:46.959Z"
     },
     "content/en/guides/tutorials/management/limits/limits.md": {
-      "sourceHash": "c65aa5f417db15103d0f2304316dfcd0b2289e32b957aae857952363392740eb",
+      "sourceHash": "f67943a4c2ab28f86ddb2332592a55d80cdf0ddae8b9befd9d0bef66681b18b1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/limits/limits.md",
-      "translatedAt": "2026-12-03T13:01:31.344Z"
+      "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/manage-notification-channels.md": {
       "sourceHash": "d2c31aecd0a69746128078f0a98ab1b6056d4364c7613456bbc58be3d0385efa",
@@ -3371,9 +3371,9 @@
       "translatedAt": "2026-11-30T16:48:46.984Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md": {
-      "sourceHash": "b2659d56a535c0a30d26fcfadf5c0405b5c48926008c70660bd11d91733478b0",
+      "sourceHash": "b93e23a253b2a0544d25c1a2976dc42cbfd2dd343d842ce91d9ae40448cb29a6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md",
-      "translatedAt": "2026-12-01T14:07:40.666Z"
+      "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md": {
       "sourceHash": "03b0616bf88679797d46b5bb483d82361f08137f9009ab26f1fbeca029b763ec",
@@ -3456,9 +3456,9 @@
       "translatedAt": "2026-08-04T05:12:18.789Z"
     },
     "content/en/guides/tutorials/tools/terraform-provider.md": {
-      "sourceHash": "ca624420e1a031a48c8a05968d8ab3ba26295654b219602261555b6cc06b1f4b",
+      "sourceHash": "d7cf30d2f451e169a8f214051dac05ddb00eced29aa23e3617762edb038f63ae",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/terraform-provider.md",
-      "translatedAt": "2026-12-04T03:47:21.003Z"
+      "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/reference/api/cpp/cpp/Authentication/Authentication-AlterRole.md": {
       "sourceHash": "4e751a55b10c35a31c9a22e394dd12fab6e24089481be9abb4612d01b14abcf3",

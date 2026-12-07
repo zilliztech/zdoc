@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Lake-Search は、Lake-Search での検索とクエリワークロードにコンピュートリソースを提供します。リクエストを受信すると起動し、アイドル状態になるとゼロにスケールバックするため、バッチ検索、検証、探索、および常時稼働の提供を必要としないワークロードに適しています。 | Cloud"
+description: "Lake-Search は、Search in Lake-Search とクエリワークロード向けのコンピューティングリソースを提供します。リクエストが到着すると起動し、アイドル時にはゼロまでスケールバックするため、バッチ検索、検証、探索、および常時稼働のサービングを必要としないワークロードに適しています。 | Cloud"
 type: origin
 token: RoxawNJhki1vXXkFsEEc7laMnxe
 sidebar_position: 1
@@ -30,7 +30,7 @@ import Procedures from '@site/src/components/Procedures';
 
 </FeatureNote>
 
-Lake-Search は、Lake-Search での検索とクエリワークロードにコンピュートリソースを提供します。リクエストが到着すると起動し、アイドル状態になるとゼロにスケールバックするため、バッチ検索、検証、探索、常時稼働の提供を必要としないワークロードに適しています。
+Lake-Search は、Search in Lake-Search とクエリワークロード向けのコンピューティングリソースを提供します。リクエストが到着すると起動し、アイドル時にはゼロまでスケールバックするため、バッチ検索、検証、探索、および常時稼働のサービングを必要としないワークロードに適しています。
 
 ## 事前準備\{#prerequisites}
 
@@ -38,28 +38,28 @@ Lake-Search クラスターを作成する前に、以下の条件を満たし�
 
 - 対象プロジェクトで **Project Admin** であること。ロールと権限の詳細については、[プラットフォームロールの管理](./manage-platform-roles#predefined-project-roles) を参照してください。
 
-- Lake-Search を作成するプロジェクトの ID を持っていること。
+- Lake-Search を作成するプロジェクトの ID を保有していること。
 
-- プロジェクト内のリソースを管理する権限を持つ API キーを持っていること。
+- プロジェクト内のリソースを管理する権限を持つ API キーを保有していること。
 
-- プロジェクトが Lake-Search と同じリージョンにあること。現在サポートされているリージョンは `aws-us-west-2` です。
+- プロジェクトが Lake-Search と同じリージョンにあり、現在サポートされているリージョンが `aws-us-west-2` であること。
 
 ## 制限事項\{#limitations}
 
 | 制限 | 説明 |
 | --- | --- |
 | プロジェクトタイプ | Lake-Search クラスターは、Enterprise プロジェクトでのみ利用できます。 |
-| リージョン | 現在、Lake-Search クラスターを作成できるのは AWS us-west-2 のみです。 |
+| リージョン | 現在、Lake-Search クラスターは AWS us-west-2 でのみ作成できます。 |
 | 権限 | Lake-Search クラスターを管理するには、Project Admin である必要があります。 |
-| クラスター数 | 各プロジェクトで最大 20 個の Lake-Search クラスターを作成できます。 |
+| クラスター数 | 各プロジェクトには、最大 20 個の Lake-Search クラスターを作成できます。 |
 | データ量 | Lake-Search は、8 CU ごとに最大 3 TB の生データをクエリできます。この制限を超えるクエリはエラーを返します。 |
-| <NextChannel action="include">Milvus のバージョン</NextChannel> | <NextChannel action="include">Lake-Search では、Milvus のバージョン選択はサポートされていません。</NextChannel> |
+| Milvus バージョン | Lake-Search では、Milvus のバージョン選択はサポートされていません。 |
 
 ## Lake-Search クラスターを作成する\{#create-a-lake-search-cluster}
 
-Lake-Search クラスターは、Zilliz Cloud コンソールから、または RESTful API を呼び出して作成できます。
+Lake-Search クラスターは、Zilliz Cloud コンソールから作成するか、RESTful API を呼び出して作成できます。
 
-### RESTful API を使用する\{#via-restful-api}
+### RESTful API 経由\{#via-restful-api}
 
 次の例では、Lake-Search クラスターを作成します。詳細については、[Create Lake-Search](https://docs-test.cloud-uat3.zilliz.com/reference/restful/create-on-demand-cluster-v2) を参照してください。
 
@@ -82,18 +82,18 @@ curl --request POST \
 }'
 ```
 
-次の表でパラメーターについて説明します。
+次の表では、パラメーターについて説明します。
 
 | パラメーター | 説明 |
 | --- | --- |
 | `projectId` | Lake-Search を作成するプロジェクトの ID です。 |
-| `regionId` | Lake-Search をデプロイするリージョンです。リージョンはプロジェクトのリージョンと一致している必要があります。現在は `aws-us-west-2` を使用してください。 |
+| `regionId` | Lake-Search をデプロイするリージョンです。リージョンはプロジェクトのリージョンと一致する必要があります。現在は、`aws-us-west-2` を使用します。 |
 | `clusterName` | 作成する Lake-Search の名前です。 |
-| `cuSize` | 割り当てるクエリ CU の数です。クラスターはワークロードに基づいてゼロとこの値の間で自動的にスケールします。最小値は 8 CU、最大値は 256 CU で、値は 8 の増分で大きくなります。この値は作成後に固定され、変更できません。 |
-| `autoSuspend` | クラスターが自動的にサスペンドするまでのアイドルタイムアウト（秒）です。この期間内にリクエストを受信しない場合、クラスターはサスペンドしてコンピュートコストの発生を停止します。最小値は 60 秒で、デフォルトは 60 秒です。 |
-| `description`（任意） | 作成する Lake-Search の説明です。最大 255 文字です。 |
+| `cuSize` | 割り当てるクエリ CU の数です。クラスターはワークロードに応じて、ゼロとこの値の間で自動的にスケールします。最小値は 8 CU、最大値は 256 CU で、値は 8 の増分で増加します。この値は作成後に固定され、変更できません。 |
+| `autoSuspend` | クラスターが自動的にサスペンドされるまでのアイドルタイムアウト（秒）です。この期間内にリクエストを受信しない場合、クラスターはサスペンドしてコンピューティングコストの発生を停止します。最小値は 60 秒で、デフォルトは 60 秒です。 |
+| `description`（オプション） | 作成する Lake-Search の説明です。最大 255 文字です。 |
 
-出力例は以下の通りです。
+出力例は以下のとおりです。
 
 ```json
 {
@@ -105,13 +105,13 @@ curl --request POST \
 }
 ```
 
-### Web コンソールを使用する\{#via-web-console}
+### Web コンソール経由\{#via-web-console}
 
 <Supademo id="cmo9gv84436szl2dy975hyhsh" title=""  />
 
 <Procedures>
 
-1. Zilliz Cloud コンソールで、対象のプロジェクトを開きます。
+1. Zilliz Cloud コンソールで、対象プロジェクトを開きます。
 
 1. **Lake-Search > クラスター** に移動します。
 
@@ -123,8 +123,8 @@ curl --request POST \
     | --- | --- |
     | クラスター Name | 作成する Lake-Search の名前です。 |
     | クラスター Description | 作成する Lake-Search の説明です。最大 255 文字です。 |
-    | Query CU | 割り当てるクエリ CU の数です。クラスターはゼロとこの値の間で自動的にスケールします。最小値は 8 CU、最大値は 256 CU で、値は 8 の増分で大きくなります。この値は作成後に固定され、変更できません。 |
-    | Auto suspend | クラスターが自動的にサスペンドするまでのアイドル時間（秒）です。デフォルトは 1 分です。 |
+    | Query CU | 割り当てるクエリ CU の数です。クラスターはゼロとこの値の間で自動的にスケールします。最小値は 8 CU、最大値は 256 CU で、値は 8 の増分で増加します。この値は作成後に固定され、変更できません。 |
+    | Auto suspend | クラスターが自動的にサスペンドされるまでのアイドル時間（秒）です。デフォルトは 1 分です。 |
 
 1. **Create** をクリックします。
 
@@ -132,6 +132,6 @@ curl --request POST \
 
 ## 次のステップ\{#next-steps}
 
-クラスターを作成した後、Lake-Search での検索用のプロジェクトエンドポイントに接続する際は、クラスター ID を使用します。詳細については、[Lake-Search での検索のための接続](./connect-for-lake-search) を参照してください。
+クラスターの作成後、Search in Lake-Search のプロジェクトエンドポイントに接続する際に、クラスター ID を使用します。詳細については、[Search in Lake-Search への接続](./connect-for-lake-search) を参照してください。
 
-Lake-Search の一覧表示、確認、削除を行うには、[Lake-Search の管理](./manage-lake-search-clusters) を参照してください。
+Lake-Search の一覧表示、詳細確認、削除を行うには、[Lake-Search の管理](./manage-lake-search-clusters) を参照してください。
