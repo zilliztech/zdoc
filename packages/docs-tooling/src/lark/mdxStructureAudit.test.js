@@ -83,6 +83,7 @@ test('auditMdxStructure classifies the same Procedures shapes as the shared help
     { name: 'self-closing', malformed: true, content: '<Procedures />\n' },
     { name: 'trailing-prose', malformed: true, content: ['<Procedures>', '', '1. Do the thing.', '', 'Trailing note.', '', '</Procedures>', ''].join('\n') },
     { name: 'glued-heading', malformed: true, content: ['<Procedures>', '', '1. Do the thing.', '# Heading', '', '</Procedures>', ''].join('\n') },
+    { name: 'glued-thematic-break', malformed: true, content: ['<Procedures>', '', '1. Do the thing.', '---', '', '</Procedures>', ''].join('\n') },
     { name: 'lazy-continuation', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', 'continued text', '', '</Procedures>', ''].join('\n') },
     { name: 'indented-fence-step', malformed: false, content: ['<Procedures>', '', '1. Install:', '', '   ```bash', '   npm install', '   ```', '', '2. Run it.', '', '</Procedures>', ''].join('\n') },
     { name: 'fenced-example', malformed: false, content: ['```mdx', '<Procedures>', '1. Do the thing.</Procedures>', '```', ''].join('\n') },

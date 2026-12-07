@@ -421,11 +421,13 @@ function proceduresBlockReasons(body) {
     }
     // The component renders `children` as a single <ol>; any top-level block after
     // the list (prose, heading, bullet, blockquote, a ')'-style marker that starts
-    // a second list, or a column-0 fence) makes children an array and throws.
-    // Lazy paragraph continuations stay inside the <ol>, and a blank-line separated
-    // `1. ` marker just extends the same list, so neither is reported. Block starts
-    // that can interrupt a paragraph (headings, quotes, bullets, `)` markers,
-    // fences) are reported even without a blank line.
+    // a second list, a thematic break, or a column-0 fence) makes children an array
+    // and throws. Lazy paragraph continuations stay inside the <ol>, and a
+    // blank-line separated `1. ` marker just extends the same list, so neither is
+    // reported. Block starts that can interrupt a paragraph (headings, quotes,
+    // bullets, `)` markers, thematic breaks, fences) are reported even without a
+    // blank line; `--- text`, `-dash`, `**bold**` and a bare `1.` stay lazy text.
+    const interruptsParagraph = /^(?:#{1,6}[ \t]|>|[-*+](?:[ \t]|$)|\d+\)(?:[ \t]|$)|```|~~~|(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$)/;
     for (let index = firstContentIndex + 1; index < lines.length; index += 1) {
         const line = lines[index];
         if (line.trim() === '') continue;
@@ -433,7 +435,7 @@ function proceduresBlockReasons(body) {
         if (!/^[^\s]/.test(line)) continue;
         if (/^\d+\.\s+/.test(line)) continue;
         const previousBlank = lines[index - 1].trim() === '';
-        if (!previousBlank && !/^(?:#{1,6}[ \t]|>|[-*+][ \t]|\d+\)[ \t]|```|~~~)/.test(line)) continue;
+        if (!previousBlank && !interruptsParagraph.test(line)) continue;
         reasons.push('content-after-ordered-list');
         break;
     }

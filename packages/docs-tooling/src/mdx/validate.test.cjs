@@ -252,10 +252,14 @@ async function testValidationGuardFlagsMalformedProceduresBlocks() {
         { name: 'marker style change after a blank line', malformed: true, reason: 'content-after-ordered-list', content: ['<Procedures>', '', '1. Do the thing.', '', '1) Do the other thing.', '', '</Procedures>'].join('\n') },
         // Block starts interrupt the item paragraph even without a blank line.
         { name: 'heading glued to the list item', malformed: true, reason: 'content-after-ordered-list', content: ['<Procedures>', '', '1. Do the thing.', '# Heading', '', '</Procedures>'].join('\n') },
+        { name: 'thematic break glued to the list item', malformed: true, reason: 'content-after-ordered-list', content: ['<Procedures>', '', '1. Do the thing.', '---', '', '</Procedures>'].join('\n') },
+        { name: 'bare paren marker glued to the list item', malformed: true, reason: 'content-after-ordered-list', content: ['<Procedures>', '', '1. Do the thing.', '1)', '', '</Procedures>'].join('\n') },
         // Legal shapes that must stay clean: lazy continuation stays inside the
         // item, indented content stays inside the item, and a blank-line separated
         // `1.` marker only extends the same loose list.
         { name: 'lazy continuation at column zero', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', 'continued text', '', '</Procedures>'].join('\n') },
+        { name: 'dashes followed by text stay lazy', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', '--- text', '', '</Procedures>'].join('\n') },
+        { name: 'emphasis and bare dot markers stay lazy', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', '**bold** text', '1.', '', '</Procedures>'].join('\n') },
         { name: 'indented continuation after a blank line', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', '', '   continued paragraph', '', '2. Do the next thing.', '', '</Procedures>'].join('\n') },
         { name: 'blank-line separated list items', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', '', '1. Do the next thing.', '', '</Procedures>'].join('\n') },
         // A fenced example inside a step keeps the block in one piece; pairing the
