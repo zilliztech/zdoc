@@ -1,7 +1,7 @@
 const {isDeepStrictEqual} = require('node:util')
 const {attachLifecycleSuggestion, assertLifecycleSource, parseTrack} = require('./lifecycle')
 const {applicableAdjudications, canonicalKey} = require('./adjudications')
-const {apiProjection, resolveSchemaDeep, pruneSiblingCoveredOmissions, droppedLocalFieldPaths, droppedLocalKeys, relaxedRequiredMembers, stripScalarConstraints, overlayOpaque, stripOpaqueMarkers, harvestUpstreamComments, harvestUpstreamValidation} = require('./mirror')
+const {comparisonProjection, resolveSchemaDeep, resolveSchemaDeepSafe, pruneSiblingCoveredOmissions, droppedLocalFieldPaths, droppedLocalKeys, relaxedRequiredMembers, overlayOpaque, stripOpaqueMarkers, harvestUpstreamComments, harvestUpstreamValidation} = require('./mirror')
 
 // Branch-aware diff between a pinned upstream spec and the zdoc fragments.
 // Truth assignment (2026-10-30 merge model): STRUCTURE follows upstream
@@ -169,6 +169,17 @@ function propertiesOf(document, schema, shared = null) {
     return Object.fromEntries(Object.entries(properties).map(([name, property]) => [name, resolveSchema(document, property, 0, shared)]))
 }
 
+// Same property map without dereferencing the property nodes themselves. The
+// mirror subtree starts its own deep resolution from these raw nodes: an
+// already-dereferenced node has its origin $ref off the resolution path, so a
+// self-reference one level down would expand once more than the fragment side
+// and fabricate a structural difference that is really the same recursion.
+function rawPropertiesOf(document, schema, shared = null) {
+    const effective = resolveSchema(document, schema, 0, shared)
+    const properties = isPlainObject(effective.properties) ? effective.properties : {}
+    return {...properties}
+}
+
 function requiredOf(document, schema, shared = null) {
     const effective = resolveSchema(document, schema, 0, shared)
     return Array.isArray(effective.required) ? effective.required : null
@@ -234,7 +245,15 @@ function makeEntry(parts) {
 // other scenario branches: whatever they document that this branch omits is a
 // deliberate narrowing and is pruned from both the comparison and the value.
 // A sibling too recursive to resolve covers nothing.
-function resolveMirrorSubtree(upstreamDocument, node, fragmentDocument = null, fragmentNode = null, siblingNodes = []) {
+//
+// When the deep resolution hits a cycle, the mirror VALUE stays null (no finite
+// inlined form exists), but the entry is still compared through the
+// comparison-only resolver: if the two recursive shapes are structurally equal
+// (same one-member/allOf normalisation, same opaque-overlay authority, same
+// required sets, recursion re-entering at the same position), no drift entry is
+// emitted at all. Only a real structural difference inside the recursive shape
+// stays a human-review entry.
+function resolveMirrorSubtree(upstreamDocument, node, fragmentDocument = null, fragmentNode = null, siblingNodes = [], fallbackInputs = {}) {
     try {
         const resolvedUpstream = resolveSchemaDeep(upstreamDocument, node)
         const resolvedLocal = fragmentDocument ? resolveSchemaDeep(fragmentDocument, fragmentNode) : null
@@ -258,7 +277,23 @@ function resolveMirrorSubtree(upstreamDocument, node, fragmentDocument = null, f
             unresolvableSubtree: false}
     } catch (error) {
         if (!error.message.startsWith('REST_UPSTREAM_MIRROR_REF_CYCLE:')) throw error
-        return {after: null, unresolvableSubtree: true}
+        // Comparison-only views: the same overlay authority and sibling pruning
+        // as the successful path, with recursion preserved as terminal markers.
+        // Resolution starts from the raw property nodes when the caller has
+        // them: the one-level-resolved views put the property's own $ref off
+        // the path, which would expand a matching recursion one level deeper
+        // on that side and fabricate drift.
+        const shared = fallbackInputs.shared ?? null
+        const upstreamInput = fallbackInputs.upstreamNode ?? node
+        const localInput = fallbackInputs.fragmentNode ?? fragmentNode
+        const siblingInputs = fallbackInputs.siblingNodes ?? siblingNodes
+        const resolvedUpstream = resolveSchemaDeepSafe(upstreamDocument, upstreamInput)
+        const resolvedLocal = fragmentDocument ? resolveSchemaDeepSafe(fragmentDocument, localInput, 0, new Set(), shared) : null
+        const siblingViews = resolvedLocal
+            ? siblingInputs.flatMap(sibling => [resolveSchemaDeepSafe(fragmentDocument, sibling, 0, new Set(), shared)])
+            : []
+        const comparableUpstream = pruneSiblingCoveredOmissions(overlayOpaque(resolvedUpstream, resolvedLocal), resolvedLocal, siblingViews)
+        return {resolvedUpstream, resolvedLocal, comparableUpstream, after: null, unresolvableSubtree: true}
     }
 }
 
@@ -292,6 +327,11 @@ function diffSchemaPair(context) {
     const entries = []
     const upstreamProperties = propertiesOf(upstreamDocument, upstreamSchema)
     const fragmentProperties = propertiesOf(fragmentDocument, fragmentSchema, shared)
+    // Raw (undereferenced) property nodes for the recursive-subtree comparison:
+    // a branched upstream body is a synthetic union whose properties are
+    // already resolved, so the caller supplies their raw counterparts.
+    const upstreamRawProperties = context.upstreamRawProperties || rawPropertiesOf(upstreamDocument, upstreamSchema)
+    const fragmentRawProperties = rawPropertiesOf(fragmentDocument, fragmentSchema, shared)
     const upstreamRequired = requiredOf(upstreamDocument, upstreamSchema)
     const fragmentRequired = requiredOf(fragmentDocument, fragmentSchema, shared)
 
@@ -320,10 +360,16 @@ function diffSchemaPair(context) {
         // inline asymmetries don't fabricate drift; only a pair that is
         // shallow-unequal AND too recursive to resolve stays a flagged entry.
         const siblingNodes = (context.siblingBranchProperties || []).map(properties => properties[name]).filter(isPlainObject)
-        const mirrorPair = resolveMirrorSubtree(upstreamDocument, upstreamProperty, fragmentDocument, fragmentProperty, siblingNodes)
-        const comparableUpstream = mirrorPair.unresolvableSubtree ? upstreamProperty : mirrorPair.comparableUpstream
-        const localView = mirrorPair.unresolvableSubtree ? fragmentProperty : mirrorPair.resolvedLocal
-        const mirrorProjection = schema => apiProjection(context.structureOnly ? stripScalarConstraints(schema) : schema)
+        const siblingRawNodes = (context.siblingBranchRawProperties || []).map(properties => properties[name]).filter(isPlainObject)
+        const mirrorPair = resolveMirrorSubtree(upstreamDocument, upstreamProperty, fragmentDocument, fragmentProperty, siblingNodes, {
+            upstreamNode: upstreamRawProperties[name],
+            fragmentNode: fragmentRawProperties[name],
+            siblingNodes: siblingRawNodes.length > 0 ? siblingRawNodes : undefined,
+            shared,
+        })
+        const comparableUpstream = mirrorPair.comparableUpstream
+        const localView = mirrorPair.resolvedLocal
+        const mirrorProjection = schema => comparisonProjection(schema, {structureOnly: context.structureOnly})
         if (!isDeepStrictEqual(mirrorProjection(localView), mirrorProjection(comparableUpstream))) {
             const localHadRequired = Array.isArray(fragmentRequired) && fragmentRequired.includes(name)
             const requiredMembership = upstreamRequired === null ? null : upstreamRequired.includes(name)
@@ -359,25 +405,28 @@ function diffSchemaPair(context) {
             entries.push(entry)
             continue
         }
+        // The per-leaf lanes compare the same resolved views as the mirror
+        // check: a one-member combinator wrapper is merged in the deep view, so
+        // the effective node (not the wrapper) is what carries the constraints.
         for (const [key, after] of constraintPairs(upstreamDocument, comparableUpstream)) {
-            if (isDeepStrictEqual(fragmentProperty[key], after)) continue
+            if (isDeepStrictEqual(localView[key], after)) continue
             const entry = makeEntry({...context.meta, category: 'upstream-modified', scope: context.scope, branch: context.branch, field: name,
-                change: {kind: 'constraint', key, before: fragmentProperty[key] === undefined ? null : fragmentProperty[key], after},
+                change: {kind: 'constraint', key, before: localView[key] === undefined ? null : localView[key], after},
                 evidence: context.upstreamEvidencePath})
             suggestLifecycle(entry, context.lifecycle, fragmentProperty, upstreamProperty)
             entries.push(entry)
         }
         for (const key of CONSTRAINT_KEYS) {
-            if (key in fragmentProperty && !(key in comparableUpstream)) {
+            if (key in localView && !(key in comparableUpstream)) {
                 entries.push(makeEntry({...context.meta, category: 'zdoc-only', scope: context.scope, branch: context.branch, field: name,
-                    change: {kind: 'constraint', key, before: fragmentProperty[key], after: null}, evidence: context.upstreamEvidencePath}))
+                    change: {kind: 'constraint', key, before: localView[key], after: null}, evidence: context.upstreamEvidencePath}))
             }
         }
         // Structure-only sources carry no extractable prose (design §6: the
         // fragments win prose), so field descriptions are not comparable.
-        if (!context.structureOnly && normalizeText(upstreamProperty.description ?? '') !== normalizeText(fragmentProperty.description ?? '')) {
+        if (!context.structureOnly && normalizeText(comparableUpstream.description ?? '') !== normalizeText(localView.description ?? '')) {
             entries.push(makeEntry({...context.meta, category: 'upstream-modified', scope: context.scope, branch: context.branch, field: name,
-                change: {kind: 'description', before: fragmentProperty.description ?? null, after: upstreamProperty.description ?? null},
+                change: {kind: 'description', before: localView.description ?? null, after: comparableUpstream.description ?? null},
                 evidence: context.upstreamEvidencePath}))
         }
         const inFragmentRequired = Array.isArray(fragmentRequired) && fragmentRequired.includes(name)
@@ -451,8 +500,10 @@ function diffBodied(context, fragmentContent, upstreamContent, scope) {
 
     const upstreamBranches = branchesOf(upstreamDocument, upstreamContent.schema)
     const upstreamUnionProperties = {}
+    const upstreamUnionRawProperties = {}
     for (const branch of upstreamBranches ? upstreamBranches.branches : [upstreamContent.schema]) {
         Object.assign(upstreamUnionProperties, propertiesOf(upstreamDocument, branch))
+        Object.assign(upstreamUnionRawProperties, rawPropertiesOf(upstreamDocument, branch))
     }
     const upstreamUnionRequired = upstreamBranches ? null : requiredOf(upstreamDocument, upstreamContent.schema)
     const upstreamUnionSchema = {type: 'object', properties: upstreamUnionProperties, required: upstreamUnionRequired}
@@ -460,6 +511,7 @@ function diffBodied(context, fragmentContent, upstreamContent, scope) {
     const entries = []
     const coveredNames = new Set()
     const branchPropertySets = fragmentBranches.branches.map(branch => propertiesOf(fragmentDocument, branch, shared))
+    const branchRawPropertySets = fragmentBranches.branches.map(branch => rawPropertiesOf(fragmentDocument, branch, shared))
     for (let index = 0; index < fragmentBranches.branches.length; index++) {
         const branchProperties = branchPropertySets[index]
         for (const name of Object.keys(branchProperties)) coveredNames.add(name)
@@ -467,10 +519,12 @@ function diffBodied(context, fragmentContent, upstreamContent, scope) {
             ...context,
             fragmentSchema: fragmentBranches.branches[index],
             upstreamSchema: upstreamUnionSchema,
+            upstreamRawProperties: upstreamUnionRawProperties,
             branch: fragmentBranches.labels[index],
             scope,
             suppressUpstreamOnlyFields: true,
             siblingBranchProperties: branchPropertySets.filter((_, sibling) => sibling !== index),
+            siblingBranchRawProperties: branchRawPropertySets.filter((_, sibling) => sibling !== index),
         }))
     }
 
