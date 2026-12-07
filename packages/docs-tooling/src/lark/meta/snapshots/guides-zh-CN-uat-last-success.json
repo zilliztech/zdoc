@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-07T11:45:49.966Z",
+  "generated_at": "2026-12-07T14:47:06.583Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -578,7 +578,7 @@
       "doc_token": "JziCwn071iCV1tkX4NZcwGSDnmc",
       "doc_link": "https://zilliverse.feishu.cn/wiki/JziCwn071iCV1tkX4NZcwGSDnmc",
       "source_file": "JziCwn071iCV1tkX4NZcwGSDnmc.json",
-      "source_hash": "e580bc3ae1c66191eec6a8d12adb2e9ec9d803902815333bcb795df731e69d94",
+      "source_hash": "300e26d78bb46759544cba6c2169ff06bd1df5c2c39e176cc4c7e034bd6de46c",
       "node_metadata": {
         "requested_token": "JziCwn071iCV1tkX4NZcwGSDnmc",
         "requested_node_token": "JziCwn071iCV1tkX4NZcwGSDnmc",
@@ -592,15 +592,15 @@
         "parent_node_token": "QxcnwBks8izBAQkjP8Ycl1cEnQh",
         "node_create_time": "1760078491",
         "obj_create_time": "1760078491",
-        "obj_edit_time": "1796038480",
-        "revision_id": "2257"
+        "obj_edit_time": "1796650733",
+        "revision_id": "2262"
       },
       "node_token": "JziCwn071iCV1tkX4NZcwGSDnmc",
       "origin_node_token": "JziCwn071iCV1tkX4NZcwGSDnmc",
       "obj_token": "RRNVdK24loVaN1xo5ZfcbAI7nwh",
       "obj_type": "docx",
-      "obj_edit_time": "1796038480",
-      "revision_id": "2257",
+      "obj_edit_time": "1796650733",
+      "revision_id": "2262",
       "publish_targets": [
         "Zilliz.SaaS"
       ],
@@ -666,6 +666,7 @@
         "LdpTwpzkFinz6lkW3Jpce7QQnJd",
         "LgvSwz0qxiSMbik6BlbcSiTpn6g",
         "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
+        "LxQXw1fDZiyPLLkYNLic9mXInwb",
         "M4cQwZQ0QiqBy6kzZftc0fQPn1f",
         "MAFcwBTqqiR5YZkdkd4cADg0nub",
         "MgXbwjdzeiJRpnkF562cE6cVnCf",
@@ -734,6 +735,57 @@
       "output_paths": []
     },
     {
+      "record_id": "reczz28ifn3LtQ1N",
+      "table_id": "tblsw6S3J0ekcgNB",
+      "table_name": "从这里开始",
+      "placement_type": "canonical",
+      "title": "版本说明书（2026/12）",
+      "slug": "release-notes-2612",
+      "doc_token": "LxQXw1fDZiyPLLkYNLic9mXInwb",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/LxQXw1fDZiyPLLkYNLic9mXInwb",
+      "source_file": "LxQXw1fDZiyPLLkYNLic9mXInwb.json",
+      "source_hash": "45b35d5b25c32f957b5c1172f5305ac5fc37139a8b733ccc663d25ddfb468dcc",
+      "node_metadata": {
+        "requested_token": "LxQXw1fDZiyPLLkYNLic9mXInwb",
+        "requested_node_token": "LxQXw1fDZiyPLLkYNLic9mXInwb",
+        "node_token": "LxQXw1fDZiyPLLkYNLic9mXInwb",
+        "origin_node_token": "LxQXw1fDZiyPLLkYNLic9mXInwb",
+        "obj_token": "FZWzd3zCeoJZ3VxOOavcbda7nh9",
+        "obj_type": "docx",
+        "node_type": "origin",
+        "title": "版本说明书（2026/12）",
+        "space_id": "7167193056431783939",
+        "parent_node_token": "QxcnwBks8izBAQkjP8Ycl1cEnQh",
+        "node_create_time": "1796649331",
+        "obj_create_time": "1796649331",
+        "obj_edit_time": "1796650531",
+        "revision_id": "13"
+      },
+      "node_token": "LxQXw1fDZiyPLLkYNLic9mXInwb",
+      "origin_node_token": "LxQXw1fDZiyPLLkYNLic9mXInwb",
+      "obj_token": "FZWzd3zCeoJZ3VxOOavcbda7nh9",
+      "obj_type": "docx",
+      "obj_edit_time": "1796650531",
+      "revision_id": "13",
+      "publish_targets": [
+        "Zilliz.SaaS"
+      ],
+      "publish_status": "Draft",
+      "release_channel": "current",
+      "outgoing_tokens": [
+        "BMkVdvyLVouxcbx2AkZclSYWnjg",
+        "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
+        "CGlndFRWXoSyL8xz9cYcHbINnNf",
+        "Fjz9wIldqis3VPkrBJncZGmKnRc",
+        "JVtGwoZ0Ni6ZEmkTZvyc58kAnjc",
+        "MAFcwBTqqiR5YZkdkd4cADg0nub",
+        "QoZEwZFxairA43kOHvdcYk1kn0d",
+        "RY1swXlbQilxR3k42SdczdL0ndc",
+        "S3BswPJ4NiKl9okZDoycMvbunMb"
+      ],
+      "output_paths": []
+    },
+    {
       "record_id": "reczz28fs4K619r2",
       "table_id": "tblsw6S3J0ekcgNB",
       "table_name": "从这里开始",
@@ -743,7 +795,7 @@
       "doc_token": "F4J5w8103iNmMikf4cScAlhynkf",
       "doc_link": "https://zilliverse.feishu.cn/wiki/F4J5w8103iNmMikf4cScAlhynkf",
       "source_file": "F4J5w8103iNmMikf4cScAlhynkf.json",
-      "source_hash": "6fb8fb804bc4861ab2d3e59b42b0400d1437172d30b73b92dfb0e2a36cd8308e",
+      "source_hash": "4b092ece6e8feec1a7bab483b81eb54380c5daffc2c03709a8c3d449af2d07e9",
       "node_metadata": {
         "requested_token": "F4J5w8103iNmMikf4cScAlhynkf",
         "requested_node_token": "F4J5w8103iNmMikf4cScAlhynkf",
@@ -790,7 +842,7 @@
       "doc_token": "AmAGw7C78ir35FkC0n6c6cEGnBd",
       "doc_link": "https://zilliverse.feishu.cn/wiki/AmAGw7C78ir35FkC0n6c6cEGnBd",
       "source_file": "AmAGw7C78ir35FkC0n6c6cEGnBd.json",
-      "source_hash": "182d946ed0c0031ed5400787e7cd4fe8ca9f16b36fa7b97db31e60f924496ee5",
+      "source_hash": "8324390441f5ebab2cf35ff0a10f29c6db606b3e24bd5e0886eecd90b8686042",
       "node_metadata": {
         "requested_token": "AmAGw7C78ir35FkC0n6c6cEGnBd",
         "requested_node_token": "AmAGw7C78ir35FkC0n6c6cEGnBd",
@@ -848,7 +900,7 @@
       "doc_token": "ZVtsw12VCipuFNkRdrdcz9U2nKN",
       "doc_link": "https://zilliverse.feishu.cn/wiki/ZVtsw12VCipuFNkRdrdcz9U2nKN",
       "source_file": "ZVtsw12VCipuFNkRdrdcz9U2nKN.json",
-      "source_hash": "e45b05be817a9a52b69ed29106de6832f2924e55570e9c5f579bb4f58560fd4e",
+      "source_hash": "ecf7c9a08b15e6b0ec320a89be97263acd943db78bae6f43a5efbfc005e3835c",
       "node_metadata": {
         "requested_token": "ZVtsw12VCipuFNkRdrdcz9U2nKN",
         "requested_node_token": "ZVtsw12VCipuFNkRdrdcz9U2nKN",
@@ -904,7 +956,7 @@
       "doc_token": "F5GVwlcfjiYBK0kSxfDcpas7n8b",
       "doc_link": "https://zilliverse.feishu.cn/wiki/F5GVwlcfjiYBK0kSxfDcpas7n8b",
       "source_file": "F5GVwlcfjiYBK0kSxfDcpas7n8b.json",
-      "source_hash": "4b7f82ab24c0b1f71cbd22e730e0b61c17e9d246c2536716824ec19a77951d81",
+      "source_hash": "b311d589a80e8c02f83b9e73d4b267ee1bc73ea3b1c84ecd872145a2a485439c",
       "node_metadata": {
         "requested_token": "F5GVwlcfjiYBK0kSxfDcpas7n8b",
         "requested_node_token": "F5GVwlcfjiYBK0kSxfDcpas7n8b",
@@ -959,7 +1011,7 @@
       "doc_token": "IEqzwRohQiApM6kTrMLccyWcncb",
       "doc_link": "https://zilliverse.feishu.cn/wiki/IEqzwRohQiApM6kTrMLccyWcncb",
       "source_file": "IEqzwRohQiApM6kTrMLccyWcncb.json",
-      "source_hash": "6dbd878bff247ad430d6c2230f44acb4907b73c71b7747a9cbec429d51dd085c",
+      "source_hash": "4d4edb7b17bc6afb4ce1abb8ac203354612b0784be11eed4abb5c30ed4001f9b",
       "node_metadata": {
         "requested_token": "IEqzwRohQiApM6kTrMLccyWcncb",
         "requested_node_token": "IEqzwRohQiApM6kTrMLccyWcncb",
@@ -1008,7 +1060,7 @@
       "doc_token": "A2JWwWmori22ZMkvZfEch3wZn5e",
       "doc_link": "https://zilliverse.feishu.cn/wiki/A2JWwWmori22ZMkvZfEch3wZn5e",
       "source_file": "A2JWwWmori22ZMkvZfEch3wZn5e.json",
-      "source_hash": "abfea686110e7b94f4a5510a7b2a7ea21b29bc68c0e71447cad1cd8a56d180ea",
+      "source_hash": "dacc1e38eaaea69bb92b6e7aa4cb974f0b691fd606f76d07e0f518077ae71aa6",
       "node_metadata": {
         "requested_token": "A2JWwWmori22ZMkvZfEch3wZn5e",
         "requested_node_token": "A2JWwWmori22ZMkvZfEch3wZn5e",
@@ -1067,7 +1119,7 @@
       "doc_token": "Ahgkw1upqiFne0kMJBaciMyEnac",
       "doc_link": "https://zilliverse.feishu.cn/wiki/Ahgkw1upqiFne0kMJBaciMyEnac",
       "source_file": "Ahgkw1upqiFne0kMJBaciMyEnac.json",
-      "source_hash": "dfd909240bedf13b304e176dd894389019f0d0363772b024ad0fee4e3f96846f",
+      "source_hash": "de4234e8c5859ab1f568e69f103a4593a7816e442bd272ac1fa0ffd5552ac85c",
       "node_metadata": {
         "requested_token": "Ahgkw1upqiFne0kMJBaciMyEnac",
         "requested_node_token": "Ahgkw1upqiFne0kMJBaciMyEnac",
@@ -1117,7 +1169,7 @@
       "doc_token": "Kw4GwXRaVir8Q5kxl3LcwvXVngf",
       "doc_link": "https://zilliverse.feishu.cn/wiki/Kw4GwXRaVir8Q5kxl3LcwvXVngf",
       "source_file": "Kw4GwXRaVir8Q5kxl3LcwvXVngf.json",
-      "source_hash": "5d497c6318c35901534a4797e59f69c2052f1c5b755b49941a7fddb7b04078bf",
+      "source_hash": "1d97c8b2482640c5209313ca9a39672ac8a43cbd6463310867318e7bb7951ecb",
       "node_metadata": {
         "requested_token": "Kw4GwXRaVir8Q5kxl3LcwvXVngf",
         "requested_node_token": "Kw4GwXRaVir8Q5kxl3LcwvXVngf",
@@ -1160,7 +1212,7 @@
       "doc_token": "QIEew7qWOiHucGkw1qicgPUjnsc",
       "doc_link": "https://zilliverse.feishu.cn/wiki/QIEew7qWOiHucGkw1qicgPUjnsc",
       "source_file": "QIEew7qWOiHucGkw1qicgPUjnsc.json",
-      "source_hash": "5b421da3cba4240e799656ea1242235eeaea2f0ef1062d79eceebaaa6ba5f604",
+      "source_hash": "b5f5bba89fd18d53dcd50aeff69440ab9f43223f046b28c7139fc181e11dba1c",
       "node_metadata": {
         "requested_token": "QIEew7qWOiHucGkw1qicgPUjnsc",
         "requested_node_token": "QIEew7qWOiHucGkw1qicgPUjnsc",
@@ -1213,7 +1265,7 @@
       "doc_token": "RkDPw7UlzivLdbkTSXecdUYEnbe",
       "doc_link": "https://zilliverse.feishu.cn/wiki/RkDPw7UlzivLdbkTSXecdUYEnbe",
       "source_file": "RkDPw7UlzivLdbkTSXecdUYEnbe.json",
-      "source_hash": "6a770b70815c67d076e7d2633ae1e45a1efe207edd0eef4d24dd62dc3aa0ff90",
+      "source_hash": "f7d158ba5e4a6e3f2f79cf7107394928a77326ce64dc4c222e81dac711dca4a8",
       "node_metadata": {
         "requested_token": "RkDPw7UlzivLdbkTSXecdUYEnbe",
         "requested_node_token": "RkDPw7UlzivLdbkTSXecdUYEnbe",
@@ -1259,7 +1311,7 @@
       "doc_token": "OzmBwYXzjiOFXlkqQxYc9Y0knWb",
       "doc_link": "https://zilliverse.feishu.cn/wiki/OzmBwYXzjiOFXlkqQxYc9Y0knWb",
       "source_file": "OzmBwYXzjiOFXlkqQxYc9Y0knWb.json",
-      "source_hash": "2d3551c4b54f3f42104da40247c57f2caddf1628431e67b4b5db5c43dcf432f3",
+      "source_hash": "fb9796af238f633070c50e0a87ab0b3243567960f6762f84439b74a64f91b745",
       "node_metadata": {
         "requested_token": "OzmBwYXzjiOFXlkqQxYc9Y0knWb",
         "requested_node_token": "OzmBwYXzjiOFXlkqQxYc9Y0knWb",
@@ -1308,7 +1360,7 @@
       "doc_token": "T9nXwdrWqinfgCk4BFDcDhf8nOe",
       "doc_link": "https://zilliverse.feishu.cn/wiki/T9nXwdrWqinfgCk4BFDcDhf8nOe",
       "source_file": "T9nXwdrWqinfgCk4BFDcDhf8nOe.json",
-      "source_hash": "f8a65d9eb5b4762c9273f171685cc85b9faac8383dfeb24427a0414a96c44147",
+      "source_hash": "e0c63dfbd897d5d66eb18f0c4a47f999352b40eea6e86b45de0a900cccc01955",
       "node_metadata": {
         "requested_token": "T9nXwdrWqinfgCk4BFDcDhf8nOe",
         "requested_node_token": "T9nXwdrWqinfgCk4BFDcDhf8nOe",
@@ -1363,7 +1415,7 @@
       "doc_token": "RymVwbgxOiSKsDk60xtc8CXOn3c",
       "doc_link": "https://zilliverse.feishu.cn/wiki/RymVwbgxOiSKsDk60xtc8CXOn3c",
       "source_file": "RymVwbgxOiSKsDk60xtc8CXOn3c.json",
-      "source_hash": "e0bc467198bb9cec1d215d12281b0fcf0b401b04f5ae093c75fc345db9f43be2",
+      "source_hash": "dbb91786a817b3cb206c3567333ddce9711fc84182642f1e71bab16d92727843",
       "node_metadata": {
         "requested_token": "RymVwbgxOiSKsDk60xtc8CXOn3c",
         "requested_node_token": "RymVwbgxOiSKsDk60xtc8CXOn3c",
@@ -1406,7 +1458,7 @@
       "doc_token": "QxMewBHpRisntJkA1NncBNSZnQc",
       "doc_link": "https://zilliverse.feishu.cn/wiki/QxMewBHpRisntJkA1NncBNSZnQc",
       "source_file": "QxMewBHpRisntJkA1NncBNSZnQc.json",
-      "source_hash": "69045099abd4f04d2400181e2139a3df6fd31449cc4a609c362a137769d7b0ba",
+      "source_hash": "1110eca62e28caad84de580c78d222c0e47208143f67fcd34e71347914e84f7d",
       "node_metadata": {
         "requested_token": "QxMewBHpRisntJkA1NncBNSZnQc",
         "requested_node_token": "QxMewBHpRisntJkA1NncBNSZnQc",
@@ -1453,7 +1505,7 @@
       "doc_token": "TC2VwH24niqw5wk2S66ccMhxnFe",
       "doc_link": "https://zilliverse.feishu.cn/wiki/TC2VwH24niqw5wk2S66ccMhxnFe",
       "source_file": "TC2VwH24niqw5wk2S66ccMhxnFe.json",
-      "source_hash": "9566a1281c5322f10932ee26c44781608b5c2b721e7f85fbd1b9af129e5d1409",
+      "source_hash": "d1d297677894d89be8b5232648e37b4dafe94a45ab7dc2d0e4b6ebf991758044",
       "node_metadata": {
         "requested_token": "TC2VwH24niqw5wk2S66ccMhxnFe",
         "requested_node_token": "TC2VwH24niqw5wk2S66ccMhxnFe",
@@ -1504,7 +1556,7 @@
       "doc_token": "S53KwdOb8i9D3xkawDXcJnDGnZe",
       "doc_link": "https://zilliverse.feishu.cn/wiki/S53KwdOb8i9D3xkawDXcJnDGnZe",
       "source_file": "S53KwdOb8i9D3xkawDXcJnDGnZe.json",
-      "source_hash": "c3eb4cc5ca655e9189228f607d2b6a1e096b5ef138008961fb71d559c531391c",
+      "source_hash": "7b4c76d79d896c5018068c1c05c8c72a392a314b4b1a9a1441cdc062df171460",
       "node_metadata": {
         "requested_token": "S53KwdOb8i9D3xkawDXcJnDGnZe",
         "requested_node_token": "S53KwdOb8i9D3xkawDXcJnDGnZe",
@@ -1545,7 +1597,7 @@
       "doc_token": "NYaTwrUG1iT6CCkUSnJcCQPqnsb",
       "doc_link": "https://zilliverse.feishu.cn/wiki/NYaTwrUG1iT6CCkUSnJcCQPqnsb",
       "source_file": "NYaTwrUG1iT6CCkUSnJcCQPqnsb.json",
-      "source_hash": "e8d51a688171893f46e957d5c5beb5850ae4f3825bc62db541dec0ef39a9116e",
+      "source_hash": "76b49710705f6988ea0a2398d48d32d9af8788939329d527012cb05b99718c41",
       "node_metadata": {
         "requested_token": "NYaTwrUG1iT6CCkUSnJcCQPqnsb",
         "requested_node_token": "NYaTwrUG1iT6CCkUSnJcCQPqnsb",
@@ -1590,7 +1642,7 @@
       "doc_token": "Jv0uwMRw4iQvOtkCkRNcXeAjnpd",
       "doc_link": "https://zilliverse.feishu.cn/wiki/Jv0uwMRw4iQvOtkCkRNcXeAjnpd",
       "source_file": "Jv0uwMRw4iQvOtkCkRNcXeAjnpd.json",
-      "source_hash": "74008b5bb136d110c230aaff5abb646960b3764585520816d55777e01681d0b2",
+      "source_hash": "2cece6f1e534423bfad85d496b08b5670dc7c5608d86828cebeaadf94aba725f",
       "node_metadata": {
         "requested_token": "Jv0uwMRw4iQvOtkCkRNcXeAjnpd",
         "requested_node_token": "Jv0uwMRw4iQvOtkCkRNcXeAjnpd",
@@ -1633,7 +1685,7 @@
       "doc_token": "YLFKwQdzAiyVxckcvcecQ4DPnKf",
       "doc_link": "https://zilliverse.feishu.cn/wiki/YLFKwQdzAiyVxckcvcecQ4DPnKf",
       "source_file": "YLFKwQdzAiyVxckcvcecQ4DPnKf.json",
-      "source_hash": "3ddeaa27921386c4b777c37535066368ad8cee9553414a4d502b0857d8122f31",
+      "source_hash": "9e037a60642a542d1c4c5fec51953aa279711538f2db10960ea64adfb6bb1fae",
       "node_metadata": {
         "requested_token": "YLFKwQdzAiyVxckcvcecQ4DPnKf",
         "requested_node_token": "YLFKwQdzAiyVxckcvcecQ4DPnKf",
@@ -1679,7 +1731,7 @@
       "doc_token": "FLPuwOsvjiiui0kuvgec2hkonVb",
       "doc_link": "https://zilliverse.feishu.cn/wiki/FLPuwOsvjiiui0kuvgec2hkonVb",
       "source_file": "FLPuwOsvjiiui0kuvgec2hkonVb.json",
-      "source_hash": "575642102f9329427ed1970253204b80ece9d92de1f8a4ce376b4ce5d619f294",
+      "source_hash": "bfdb814203b10c6e87dbc3deea26e7de26a4ffec9c1b5c2d9dae9268a9a5b5e7",
       "node_metadata": {
         "requested_token": "FLPuwOsvjiiui0kuvgec2hkonVb",
         "requested_node_token": "FLPuwOsvjiiui0kuvgec2hkonVb",
@@ -1723,7 +1775,7 @@
       "doc_token": "R8XCwgfEGiPOrLkI03WcdDVAnMg",
       "doc_link": "https://zilliverse.feishu.cn/wiki/R8XCwgfEGiPOrLkI03WcdDVAnMg",
       "source_file": "R8XCwgfEGiPOrLkI03WcdDVAnMg.json",
-      "source_hash": "f38fdefebda6ca48d473e7face5f50e46977fc426535232375c57468857f77ef",
+      "source_hash": "ed34b47d13f6e1fa39185acd71ebaef29d6b3f3f6f5b1fc72a5b8568c983afc0",
       "node_metadata": {
         "requested_token": "R8XCwgfEGiPOrLkI03WcdDVAnMg",
         "requested_node_token": "R8XCwgfEGiPOrLkI03WcdDVAnMg",
@@ -1770,7 +1822,7 @@
       "doc_token": "MgXbwjdzeiJRpnkF562cE6cVnCf",
       "doc_link": "https://zilliverse.feishu.cn/wiki/MgXbwjdzeiJRpnkF562cE6cVnCf",
       "source_file": "MgXbwjdzeiJRpnkF562cE6cVnCf.json",
-      "source_hash": "cc34a80c721ca93d495a97b1049a9aa34334b9dcf23444c570052c22ad143a9e",
+      "source_hash": "452a5394c1e336e20cb968b43fc65e63ff969f5b2eb8a9c05f142a7beec33d0f",
       "node_metadata": {
         "requested_token": "MgXbwjdzeiJRpnkF562cE6cVnCf",
         "requested_node_token": "MgXbwjdzeiJRpnkF562cE6cVnCf",
@@ -1815,7 +1867,7 @@
       "doc_token": "XP0BwhWFFiazrikwL94cJIsSnYb",
       "doc_link": "https://zilliverse.feishu.cn/wiki/XP0BwhWFFiazrikwL94cJIsSnYb",
       "source_file": "XP0BwhWFFiazrikwL94cJIsSnYb.json",
-      "source_hash": "55d83d20dd799fcf05ccc4be2008d15c6dfbf688d6641775c723a308d43332d7",
+      "source_hash": "7937430ea9c891d7c9a44b100ebfe6846e7d73c3ce2ef6a78f4763df2c144e5c",
       "node_metadata": {
         "requested_token": "XP0BwhWFFiazrikwL94cJIsSnYb",
         "requested_node_token": "XP0BwhWFFiazrikwL94cJIsSnYb",
@@ -1864,7 +1916,7 @@
       "doc_token": "Nj7Hw23HBiVgc6kpfehc6r6bnIg",
       "doc_link": "https://zilliverse.feishu.cn/wiki/Nj7Hw23HBiVgc6kpfehc6r6bnIg",
       "source_file": "Nj7Hw23HBiVgc6kpfehc6r6bnIg.json",
-      "source_hash": "55e2c2f9be14e175a83dccda019044a83398be6590abd3888e428e15d3fb1ff9",
+      "source_hash": "be1277603fbd9189ebd7abdffa29af9bfbcce9a01fb088ba2cf3ea7a630b7b12",
       "node_metadata": {
         "requested_token": "Nj7Hw23HBiVgc6kpfehc6r6bnIg",
         "requested_node_token": "Nj7Hw23HBiVgc6kpfehc6r6bnIg",
@@ -1909,7 +1961,7 @@
       "doc_token": "Y9hnwYoyIi9xgZkGG7Ycexl4nlb",
       "doc_link": "https://zilliverse.feishu.cn/wiki/Y9hnwYoyIi9xgZkGG7Ycexl4nlb",
       "source_file": "Y9hnwYoyIi9xgZkGG7Ycexl4nlb.json",
-      "source_hash": "84b68fdac41c8b8bbec3641216819f2c881d22798d69c3ac453c5868f87e5218",
+      "source_hash": "707ac74dc4119712a92cb69cc2c550c7a35abb5d6ba3a151165cdfc7a8ee0d68",
       "node_metadata": {
         "requested_token": "Y9hnwYoyIi9xgZkGG7Ycexl4nlb",
         "requested_node_token": "Y9hnwYoyIi9xgZkGG7Ycexl4nlb",
@@ -1953,7 +2005,7 @@
       "doc_token": "FR9Ww6TbRifhQFk1TV0c3a4tnfg",
       "doc_link": "https://zilliverse.feishu.cn/wiki/FR9Ww6TbRifhQFk1TV0c3a4tnfg",
       "source_file": "FR9Ww6TbRifhQFk1TV0c3a4tnfg.json",
-      "source_hash": "05694da7d0732041b60d214cb3924a3edc3c9069cfa055cc2fc6b12a947084ea",
+      "source_hash": "628c6b179b6b3ea610de3225c3c71690bddfd67351a2908692c2c4ef6fc9ff70",
       "node_metadata": {
         "requested_token": "FR9Ww6TbRifhQFk1TV0c3a4tnfg",
         "requested_node_token": "FR9Ww6TbRifhQFk1TV0c3a4tnfg",
@@ -1998,7 +2050,7 @@
       "doc_token": "GKNPwvWhZi7D6mkag72cIDWqnbf",
       "doc_link": "https://zilliverse.feishu.cn/wiki/GKNPwvWhZi7D6mkag72cIDWqnbf",
       "source_file": "GKNPwvWhZi7D6mkag72cIDWqnbf.json",
-      "source_hash": "f7a248a4d1fd146ac3edbc9c77aeac9c584d87916cc141b35fa111383e817ff9",
+      "source_hash": "f613e5befd3eadd32fd299679a8f0429a1741e6e2c9976e454c3b846d0aad9ac",
       "node_metadata": {
         "requested_token": "GKNPwvWhZi7D6mkag72cIDWqnbf",
         "requested_node_token": "GKNPwvWhZi7D6mkag72cIDWqnbf",
@@ -2042,7 +2094,7 @@
       "doc_token": "BuuSwsbhEiIHDJkB9YSc63xAnrh",
       "doc_link": "https://zilliverse.feishu.cn/wiki/BuuSwsbhEiIHDJkB9YSc63xAnrh",
       "source_file": "BuuSwsbhEiIHDJkB9YSc63xAnrh.json",
-      "source_hash": "2318c9006e7a48c2e3b63f1073852b2ad28be22ea1263375579106c2f1ae8984",
+      "source_hash": "f0ea4762f200748038de6b6a0659373500218b7ef83725ce02b90e5b8c15b881",
       "node_metadata": {
         "requested_token": "BuuSwsbhEiIHDJkB9YSc63xAnrh",
         "requested_node_token": "BuuSwsbhEiIHDJkB9YSc63xAnrh",
@@ -2094,7 +2146,7 @@
       "doc_token": "Ra4qwdd7kicpt6k9Y2tc3OJ5niX",
       "doc_link": "https://zilliverse.feishu.cn/wiki/Ra4qwdd7kicpt6k9Y2tc3OJ5niX",
       "source_file": "Ra4qwdd7kicpt6k9Y2tc3OJ5niX.json",
-      "source_hash": "af3f584072553a83ca8f7ccedbdb9b069d9b8682a6cc14131600fe0471b16140",
+      "source_hash": "afb291d091e3b2d913369cc9bdf869a4764b8eb939cab605cadc7ab86391c8e4",
       "node_metadata": {
         "requested_token": "Ra4qwdd7kicpt6k9Y2tc3OJ5niX",
         "requested_node_token": "Ra4qwdd7kicpt6k9Y2tc3OJ5niX",
@@ -2135,7 +2187,7 @@
       "doc_token": "P1JAwZEf4i1ALqkidS9cYfLZnef",
       "doc_link": "https://zilliverse.feishu.cn/wiki/P1JAwZEf4i1ALqkidS9cYfLZnef",
       "source_file": "P1JAwZEf4i1ALqkidS9cYfLZnef.json",
-      "source_hash": "608b36909a0236c666d0460c5ba31e5ee90e453da4044b91193a9b94155a2204",
+      "source_hash": "03432765b6775eb8e5d280c2451908ff39aaf831d927c567fc470b55c4798531",
       "node_metadata": {
         "requested_token": "P1JAwZEf4i1ALqkidS9cYfLZnef",
         "requested_node_token": "P1JAwZEf4i1ALqkidS9cYfLZnef",
@@ -2179,7 +2231,7 @@
       "doc_token": "DsIxwJXnJiM2k7klUY0cr5dunBh",
       "doc_link": "https://zilliverse.feishu.cn/wiki/DsIxwJXnJiM2k7klUY0cr5dunBh",
       "source_file": "DsIxwJXnJiM2k7klUY0cr5dunBh.json",
-      "source_hash": "5071772220e8096f85e05e36f74e2949ac6c394157534f363f57d6ecfa4d9aed",
+      "source_hash": "f68456aea334fe2f35b447cfadcc51d7c3d47e85e1862e0668a668bbd553f5ef",
       "node_metadata": {
         "requested_token": "DsIxwJXnJiM2k7klUY0cr5dunBh",
         "requested_node_token": "DsIxwJXnJiM2k7klUY0cr5dunBh",
@@ -2222,7 +2274,7 @@
       "doc_token": "X91KwMsQyiAv1Ukze3IcHxQgnic",
       "doc_link": "https://zilliverse.feishu.cn/wiki/X91KwMsQyiAv1Ukze3IcHxQgnic",
       "source_file": "X91KwMsQyiAv1Ukze3IcHxQgnic.json",
-      "source_hash": "686a2f797559a1f8f1dc4b02a8c15ba9b0c3f2b4e35742963da5db9f75bc68be",
+      "source_hash": "8f1a474e51ebed9975799a4dfbe277bb986c7e1b2107727b8fceec4c3059faa6",
       "node_metadata": {
         "requested_token": "X91KwMsQyiAv1Ukze3IcHxQgnic",
         "requested_node_token": "X91KwMsQyiAv1Ukze3IcHxQgnic",
@@ -19976,7 +20028,7 @@
       "ref_target_anchor": null
     },
     {
-      "record_id": "reczz28fs4K619r2",
+      "record_id": "reczz28ifn3LtQ1N",
       "table_id": "tblsw6S3J0ekcgNB",
       "table_name": "从这里开始",
       "placement_type": "canonical",
@@ -19984,6 +20036,28 @@
         "recvqXaR4m3YGf"
       ],
       "order": 15,
+      "title": "版本说明书（2026/12）",
+      "labels": "2026/12",
+      "slug": "release-notes-2612",
+      "targets": [
+        "zilliz.saas"
+      ],
+      "progress": "Draft",
+      "doc_token": "LxQXw1fDZiyPLLkYNLic9mXInwb",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/LxQXw1fDZiyPLLkYNLic9mXInwb",
+      "ref_target": null,
+      "ref_target_token": null,
+      "ref_target_anchor": null
+    },
+    {
+      "record_id": "reczz28fs4K619r2",
+      "table_id": "tblsw6S3J0ekcgNB",
+      "table_name": "从这里开始",
+      "placement_type": "canonical",
+      "parent_record_ids": [
+        "recvqXaR4m3YGf"
+      ],
+      "order": 16,
       "title": "版本说明书（2026/11）",
       "labels": "2026/11",
       "slug": "release-notes-2611",
@@ -20005,7 +20079,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 16,
+      "order": 17,
       "title": "版本说明书（2026/10）",
       "labels": "2026/10",
       "slug": "release-notes-2610",
@@ -20027,7 +20101,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 17,
+      "order": 18,
       "title": "版本说明书（2026/09）",
       "labels": "2026/09",
       "slug": "release-notes-2609",
@@ -20049,7 +20123,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 18,
+      "order": 19,
       "title": "版本说明书（2026/07）",
       "labels": "2026/07",
       "slug": "release-notes-2607",
@@ -20071,7 +20145,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 19,
+      "order": 20,
       "title": "版本说明书（2026/06）",
       "labels": "2026/06",
       "slug": "release-notes-2606",
@@ -20093,7 +20167,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 20,
+      "order": 21,
       "title": "版本说明书（2026/05）",
       "labels": "2026/05",
       "slug": "release-notes-2605",
@@ -20115,7 +20189,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 21,
+      "order": 22,
       "title": "版本说明书（2026/04）",
       "labels": "2026/04",
       "slug": "release-notes-2604",
@@ -20137,7 +20211,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 22,
+      "order": 23,
       "title": "版本说明书（2026/02）",
       "labels": "2026/02",
       "slug": "release-notes-2602",
@@ -20159,7 +20233,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 23,
+      "order": 24,
       "title": "版本说明书（2026/01）",
       "labels": "2026/01",
       "slug": "release-notes-2601",
@@ -20181,7 +20255,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 24,
+      "order": 25,
       "title": "版本说明书（2025/12）",
       "labels": "2025/12",
       "slug": "release-notes-2512",
@@ -20203,7 +20277,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 25,
+      "order": 26,
       "title": "版本说明书（2025/11）",
       "labels": "2025/11",
       "slug": "release-notes-2511",
@@ -20225,7 +20299,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 26,
+      "order": 27,
       "title": "版本说明书（2025/10）",
       "labels": "2025/10",
       "slug": "release-notes-2510",
@@ -20247,7 +20321,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 27,
+      "order": 28,
       "title": "版本说明书（2025/08）",
       "labels": "2025/08",
       "slug": "release-notes-2508",
@@ -20269,7 +20343,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 28,
+      "order": 29,
       "title": "版本说明书（2025/07/15）",
       "labels": "2025/07/15",
       "slug": "release-notes-2180",
@@ -20291,7 +20365,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 29,
+      "order": 30,
       "title": "版本说明书（2025/06/09）",
       "labels": "2025/06/09",
       "slug": "release-notes-2170",
@@ -20313,7 +20387,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 30,
+      "order": 31,
       "title": "版本说明书（2025/04/24）",
       "labels": "2025/04/24",
       "slug": "release-notes-2150",
@@ -20335,7 +20409,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 31,
+      "order": 32,
       "title": "版本说明书（2025/03/27）",
       "labels": "2025/03/27",
       "slug": "release-notes-2140",
@@ -20357,7 +20431,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 32,
+      "order": 33,
       "title": "版本说明书（2025/02/07）",
       "labels": "2025/02/07",
       "slug": "release-notes-2130",
@@ -20379,7 +20453,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 33,
+      "order": 34,
       "title": "版本说明书（2025/01/09）",
       "labels": "2025/01/09",
       "slug": "release-notes-2120",
@@ -20401,7 +20475,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 34,
+      "order": 35,
       "title": "版本说明书（2024/11/20）",
       "labels": "2024/11/20",
       "slug": "release-notes-2110",
@@ -20423,7 +20497,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 35,
+      "order": 36,
       "title": "版本说明书（2024/09/12）",
       "labels": "2024/09/12",
       "slug": "release-notes-2100",
@@ -20445,7 +20519,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 36,
+      "order": 37,
       "title": "版本说明书（2024/07/30）",
       "labels": "2024/07/30",
       "slug": "release-notes-291",
@@ -20467,7 +20541,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 37,
+      "order": 38,
       "title": "版本说明书（2024/07/05）",
       "labels": "2024/07/05",
       "slug": "release-notes-290",
@@ -20489,7 +20563,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 38,
+      "order": 39,
       "title": "版本说明书（2024/05/30）",
       "labels": "2024/05/30",
       "slug": "release-notes-280",
@@ -20511,7 +20585,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 39,
+      "order": 40,
       "title": "版本说明书（2024/04/18）",
       "labels": "2024/04/18",
       "slug": "release-notes-270",
@@ -20533,7 +20607,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 40,
+      "order": 41,
       "title": "版本说明书（2024/02/27）",
       "labels": "2025/02/27",
       "slug": "release-notes-260",
@@ -20555,7 +20629,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 41,
+      "order": 42,
       "title": "版本说明书（2023/12/20）",
       "labels": "2023/12/20",
       "slug": "release-notes-240",
@@ -20577,7 +20651,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 42,
+      "order": 43,
       "title": "版本说明书（2023/11/23）",
       "labels": "2023/11/23",
       "slug": "release-notes-230",
@@ -20599,7 +20673,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 43,
+      "order": 44,
       "title": "版本说明书（2023/10/17）",
       "labels": "2023/10/17",
       "slug": "release-notes-221",
@@ -20621,7 +20695,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 44,
+      "order": 45,
       "title": "版本说明书（2023/09/19）",
       "labels": "2023/09/19",
       "slug": "release-notes-220",
@@ -20643,7 +20717,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 45,
+      "order": 46,
       "title": "版本说明书（2023/08/21）",
       "labels": "2023/08/21",
       "slug": "release-notes-210",
@@ -20665,7 +20739,7 @@
       "parent_record_ids": [
         "recvqXaR4m3YGf"
       ],
-      "order": 46,
+      "order": 47,
       "title": "版本说明书（2023/06/14）",
       "labels": "2023/06/14",
       "slug": "release-notes-200",
@@ -26104,7 +26178,7 @@
     "tbloC4PVprwYo0P0": "e3e2203ffccb340201aebf0a0d0a3e274b4f0492feecdca888cc44d5230b871d",
     "tblr7Zec2ReTfRmw": "12f28bf5a8d3d26dfa5c696b65e1dd8ddac6747a321225cf3ed13464122f1939",
     "tblRaa3JnIhllHb9": "39e4ff2388f265b0445a2dc41871b7ffb386e86013148e447dc0adecfe1b80c7",
-    "tblsw6S3J0ekcgNB": "a115c76bac63febdd493711fbf28260fc5dd823e70341e8e33e327886a5512ba",
+    "tblsw6S3J0ekcgNB": "9eb5a8ebcf4c0247296daf7c1b083b4d1672fbffc03256904e966fa5580b46a6",
     "tblYpqCgevikMomb": "8b8c95d31d929cee0c477e48b693cd1e6853bc5ab9dcd6f3756f3aae6ee8dfb4",
     "tblzcM4ERJ00Wjjx": "692f29609282559b842f26f76ecc85b99d95231614d56b5b8dbaf49b89f20b96"
   }

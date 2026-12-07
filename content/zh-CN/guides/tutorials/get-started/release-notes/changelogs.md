@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "最近更新：2026 年 11 月 30 日 | Cloud"
+description: "最近更新：2026 年 12 月 7 日 | Cloud"
 type: origin
 token: JziCwn071iCV1tkX4NZcwGSDnmc
 sidebar_position: 1
@@ -22,7 +22,7 @@ import Grid from '@site/src/components/Grid';
 
 # 变更日志
 
-**最近更新**：2026 年 11 月 30 日
+**最近更新**：2026 年 12 月 7 日
 
 <Grid columnSize="2" widthRatios="24,75">
 
@@ -46,17 +46,53 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
+        **[2026 年 12 月 7 日](./release-notes-2612#manage-application-identities-and-api-keys-with-service-accounts)**
+
+    </div>
+
+    <div>
+
+        - 🔑 **[使用服务账号管理应用身份和 API 密钥](./release-notes-2612#manage-application-identities-and-api-keys-with-service-accounts)**：为应用和自动化脚本创建服务账号并分配 Role，独立于个人用户管理 API 密钥；现有自定义 API 密钥会关联到服务账号，并保留密钥值、有效期和访问权限。
+
+        - 🚀 **[创建 Dedicated 集群时选择 Milvus 版本](./release-notes-2612#choose-the-milvus-version-when-creating-a-dedicated-cluster)**：创建集群时可选择 Milvus 2.6 正式版或已开放的 Milvus 3.0 公测版，默认选择正式版。
+
+        - 📤 **[下载和自动转发平台审计日志](./release-notes-2612#download-and-forward-platform-audit-logs)**：单次可下载最多 100,000 条匹配记录（单次查询最长 90 天），也可将组织日志持续转发到阿里云 OSS 或 HTTPS Endpoint 等目标。
+
+        - 🪆 **[StructArray 支持标量 Array 和可空子字段（公测版）](./release-notes-2612#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview)**：可为 StructArray 定义标量 Array 子字段、允许单个 Struct 元素的可空子字段包含空值，并可在现有 StructArray 上新增或删除可空子字段。
+
+        - 📊 **[监控湖检索型集群和查看用量](./release-notes-2612#monitor-lake-search-activity-and-usage)**：查看集群活动、排查单次请求的各阶段耗时、查看计算运行轮次，并按账单导出 Query CU 或 Indexing CU 用量。
+
+        - 🛠️ **[功能增强](./release-notes-2612#enhancements)**：
+
+            - 📂 通过控制台向 Managed Volume 上传本地文件或文件夹。
+
+            - ⚙️ 离线迁移时可为已创建 Index 的 FloatVector、Float16Vector 和 BFloat16Vector 字段选择容量优先、平衡型或精度优先。
+
+            - 📈 在 Serving 集群列表中对比各集群的 QPS、延迟（P99）或错误率。
+
+            - 🔍 在 Milvus 3.0.x 集群的查询和搜索过滤表达式中，使用 `IS NULL` 和 `IS NOT NULL` 按向量字段是否为空筛选。
+
+            - 🧩 使用 Function Chain 在同一次搜索请求中结合向量相似度、热度和时效性等信号进行多级重排（公测版）。
+
+    </div>
+
+</Grid>
+
+<Grid columnSize="2" widthRatios="24,75">
+
+    <div>
+
         **[2026 年 11 月 30 日](./release-notes-2611#lake-search-ga)**
 
     </div>
 
     <div>
 
-        - 湖检索型现已在 Zilliz Cloud 支持区域正式开放，适用于企业版及以上套餐的项目。湖检索型最初作为 Vector Lakebase 的一部分用于公测。你可以使用按需计算资源直接在对象存储中搜索数据。
+        - 🚀 湖检索型现已在 Zilliz Cloud 支持区域正式开放，适用于企业版及以上套餐的项目。湖检索型最初作为 Vector Lakebase 的一部分用于公测。你可以使用按需计算资源直接在对象存储中搜索数据。
 
-            - **External Collection**。可直接对 Parquet、Lance 与 Iceberg 数据集构建索引并执行搜索。刷新 External Collection 即可同步源数据的变更。更多内容，可以参考 [创建 External Collection](./create-external-collection)。
+            - 🗄️ **External Collection**。可直接对 Parquet、Lance 与 Iceberg 数据集构建索引并执行搜索。刷新 External Collection 即可同步源数据的变更。更多内容，可以参考 [创建 External Collection](./create-external-collection)。
 
-            - <strong>湖检索型集群。</strong>通过向量搜索和查询来探索数据集。集群会在收到请求时自动启动，并在可配置的空闲时段后自动缩容至零。详情请参阅[创建湖检索型集群](./create-lake-search-cluster)。
+            - 🌊 <strong>湖检索型集群。</strong>通过向量搜索和查询来探索数据集。集群会在收到请求时自动启动，并在可配置的空闲时段后自动缩容至零。详情请参阅[创建湖检索型集群](./create-lake-search-cluster)。
 
             开始使用湖检索，请参阅[快速开始：湖检索（Managed Collection）](./quick-start-to-lake-search)和[快速开始：湖检索（External Collection）](./quick-start-to-external-data-lake-search)。
 
