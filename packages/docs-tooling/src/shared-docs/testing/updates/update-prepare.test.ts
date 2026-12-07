@@ -2,7 +2,7 @@
 import { appendFile, mkdtemp, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir, release } from 'node:os'
 import { basename, join } from 'node:path'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { git, write } from '../build/demo'
 import { fixtureMaterial, fixtureSubject } from './fixtures/manual-provider'
 import { createLocalRunnerWithRuntime, type LocalFaultHooks, type LocalUpdateRequest, type LocalUpdateRuntime } from '../../adapters/updates/local-runner'
@@ -16,6 +16,10 @@ import { captureUnitMaterial } from '../../core/updates/unit-plan'
 import { validateUpdateReportEnvelope } from '../../core/updates/envelope'
 import { runUpdatePlan, type LocalCommandIO } from '../../commands/update-plan'
 import { runUpdatePrepare } from '../../commands/update-prepare'
+
+// Preparing a unit plans and prepares against a real Git repository; the
+// per-test 15s/30s limits left no headroom on a shared hosted runner.
+vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 })
 
 const roots: string[] = []
 afterEach(async context => {
@@ -152,7 +156,7 @@ it('dispatches an actual next-only local candidate and revalidates resume withou
   expect(JSON.parse(f.take().stdout)).toMatchObject({status:'reused',candidate:result.candidate,operations:[]})
   expect(await state(f)).toEqual(before)
   await f.mark('command.resume.complete')
-},30_000)
+})
 it('holds a stale plan with PLAN_CHANGED, no candidate and unchanged input refs',async()=>{
   const f=await commandFixture()
   expect(await runUpdatePlan(f.planArgs,f.io,f.dependencies)).toBe(0);f.take()
@@ -161,7 +165,7 @@ it('holds a stale plan with PLAN_CHANGED, no candidate and unchanged input refs'
   expect(JSON.parse(f.take().stdout)).toMatchObject({status:'held',reasons:['PLAN_CHANGED'],candidate:null,proof:null,operations:[]})
   expect(await git(join(f.output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
   expect(await state(f)).toEqual(before)
-},15_000)
+})
 it('returns exit 2 for an invalid owned output and never replaces existing data',async()=>{
   const f=await commandFixture();await write(f.output,'keep.txt','operator data\n')
   expect(await runUpdatePlan(['--request',f.requestFile,'--out',f.output],f.io,f.dependencies)).toBe(2)
@@ -173,4 +177,4 @@ it('returns a completed content-failure observation without authorizing external
   expect(await runUpdatePlan(f.planArgs,f.io,f.dependencies)).toBe(0);f.take()
   expect(await runUpdatePrepare(f.prepareArgs,f.io,f.dependencies)).toBe(0)
   expect(JSON.parse(f.take().stdout)).toMatchObject({status:'prepared',disposition:'draft-failure',operations:[]})
-},15_000)
+})

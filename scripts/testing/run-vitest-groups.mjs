@@ -295,6 +295,17 @@ export function validateRawReport(raw,expected,root) {
   if(raw.numTotalTests!==cases.length||raw.numPassedTests!==cases.filter(t=>t.status==='passed').length)throw new Error('Raw result count mismatch')
 }
 
+/** The text printed for one reported test error. A framework failure keeps its
+ * cause in the message and an opaque stack, so the message is printed ahead of
+ * a stack that does not already carry it; ordinary stacks start with their own
+ * assertion text and are printed unchanged. */
+export function failureErrorText(error) {
+  const message=String(error?.message??''),stack=error?.stack?String(error.stack):''
+  if(!message)return stack||String(error)
+  if(!stack||stack.includes(message))return stack||message
+  return `${message}\n${stack}`
+}
+
 /** A failed phase must name its failure in the console. Retained evidence alone
  * leaves CI without the failing test, so the detail is printed before the gate
  * decides. The report never changes the gate outcome. */
@@ -306,7 +317,7 @@ async function reportPhaseFailure(phase,completed,directory) {
     const observed=completed.receipt?.observed?.failure
     if(observed) {
       lines.push(`failed: ${observed.file??'(unknown file)'} :: ${observed.name??'(unknown case)'}`)
-      for(const error of observed.errors??[])lines.push(String(error.stack??error.message??error))
+      for(const error of observed.errors??[])lines.push(failureErrorText(error))
     }
     if(completed.error)lines.push(`report error: ${completed.error}`)
     const failed=completed.raw?.testResults?.flatMap(file=>(file.assertionResults??[])
@@ -642,6 +653,14 @@ export async function settleGateVerdict(prepared,{milliseconds=1000,publish=link
   } finally{clearTimeout(timer)}
 }
 
+/** The reason a failed gate must be reported with. An unknown settlement means
+ * vitest was stopped before its JSON report was written, so there is no report
+ * at all; dropping to the settlement reason keeps the failure explainable
+ * instead of raising a TypeError over the missing report. */
+export function gateFailureReason(result) {
+  return result.report?.failure??result.reason??'unknown failure'
+}
+
 export async function runGate(options) {
   const prepared=await withGateDeadline(async budget=>{
     const started=Date.now(),deadline=budget.deadline,step=(name,action)=>budget.step(name,action)
@@ -728,7 +747,7 @@ export async function runGate(options) {
   if(result.settlementStatus==='acknowledged')console.log(`${result.success?'PASS':'FAIL'} grouped ${options.scope}${options.phases?` (${options.phases.join(',')})`:''}: ${report.rawCountsComplete?`${report.numPassedTests} passed, ${report.numFailedTests} failed, ${report.numPendingTests} skipped`:`INCOMPLETE raw counts; at least ${report.observedFailures.length} observed failure event(s)`}; ${report.evidenceRoot}`)
   // The aggregate reason names the failing condition, so it belongs in the log
   // and not only inside the retained report.
-  if(!result.success&&report.failure)console.error(`grouped ${options.scope} failure: ${report.failure}`)
+  if(!result.success)console.error(`grouped ${options.scope} failure: ${gateFailureReason(result)}`)
   return result
 }
 

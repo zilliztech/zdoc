@@ -56,9 +56,11 @@ phases and shared-docs four, including light. Each of these isolated phases
 uses a separate single-worker process; shared-docs has no reference phase.
 The ordinary light phase runs first and alone: when it fails, every later
 file stays unrun instead of spending the remaining gate budget. The isolated
-phases keep their own per-case deadlines and run in order; running them together
-only adds scheduler contention against those measured deadlines.
-Case deadlines are unchanged. Platform-dependent skips must be declared in
+phases run in order, and each of their files sets one 120s limit for all of its
+cases rather than a per-case deadline measured on the hosted runner, whose load
+can exceed that measurement; running them together only adds scheduler
+contention, and the 15-minute gate limit still bounds the run.
+Platform-dependent skips must be declared in
 `scripts/testing/expected-platform-skips.json` per platform and per test file, as
 the maximum skips that file may show there. The gate fails when an undeclared
 file skips or when a file exceeds its declared maximum, so muted coverage cannot

@@ -11,7 +11,7 @@ import {spawn,execFileSync} from 'node:child_process'
 import {createRequire} from 'node:module'
 import {dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {HEAVY_FILES,REFERENCE_FILE,parseOptions,partitionFiles,inspectEvents,validateRawReport,supervise,runPhases,summarizeReports,tempParentPath,createTemporaryRoot,verifyTemporaryRoot,resolveProtectedInputs,withGateDeadline,prepareGateReports,settleGateVerdict,readGateReport,observedPlatformSkips,comparePlatformSkips,readPlatformSkipDeclaration} from './run-vitest-groups.mjs'
+import {HEAVY_FILES,REFERENCE_FILE,parseOptions,partitionFiles,inspectEvents,validateRawReport,supervise,runPhases,summarizeReports,tempParentPath,createTemporaryRoot,verifyTemporaryRoot,resolveProtectedInputs,withGateDeadline,prepareGateReports,settleGateVerdict,readGateReport,observedPlatformSkips,comparePlatformSkips,readPlatformSkipDeclaration,failureErrorText,gateFailureReason} from './run-vitest-groups.mjs'
 import StopReporter from './vitest-stop-reporter.mjs'
 
 const expectedIsolatedFiles=['packages/docs-tooling/src/shared-docs/testing/updates/transactions.test.ts',
@@ -670,6 +670,20 @@ test('lost publication acknowledgment stays command-unknown while the offline re
     assert.equal(result.success,false);assert.equal(result.commandStatus,'unknown');assert.equal(result.settlementStatus,'unknown')
     const offline=await readGateReport(f.paths[0]);assert.equal(offline.success,landed);assert.equal(offline.commandStatus,'not-established-by-artifacts')
   }
+})
+test('a failed gate names its reason even when no report was settled, and a timeout names its budget',()=>{
+  // An unknown settlement means vitest was stopped before writing raw.json, so
+  // there is no report: the settlement reason must replace it instead of the
+  // command raising a TypeError over the missing report.
+  assert.equal(gateFailureReason({success:false,settlementStatus:'unknown',reason:'Terminal settlement deadline exhausted'}),'Terminal settlement deadline exhausted')
+  assert.equal(gateFailureReason({success:false,report:{failure:'Reported test/module failure'}}),'Reported test/module failure')
+  assert.equal(gateFailureReason({success:false}),'unknown failure')
+  // A framework timeout keeps its cause in the message; the stack is a
+  // placeholder and must not hide the budget that was exceeded. An ordinary
+  // assertion stack already opens with its own text and is printed unchanged.
+  assert.equal(failureErrorText({message:'Test timed out in 5000ms.',stack:'Error: STACK_TRACE_ERROR\n    at task (chunk-artifact.js:1784:27)'}),'Test timed out in 5000ms.\nError: STACK_TRACE_ERROR\n    at task (chunk-artifact.js:1784:27)')
+  assert.equal(failureErrorText({message:'expected 1 to be 2',stack:'AssertionError: expected 1 to be 2\n    at case (x.test.ts:9:5)'}),'AssertionError: expected 1 to be 2\n    at case (x.test.ts:9:5)')
+  assert.equal(failureErrorText({stack:'Error: No message'}),'Error: No message')
 })
 test('slow settlement is bounded, attempts publication once and does not run confirmation after expiry',async()=>{
   const f=await terminalFixture(),prepared=await withGateDeadline(b=>prepareGateReports(f.aggregate,f.paths,b),{evidenceRoot:f.root})

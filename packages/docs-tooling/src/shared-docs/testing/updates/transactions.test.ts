@@ -2,7 +2,7 @@
 import { mkdtemp, readFile, realpath, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { git, write } from '../build/demo'
 import { initializeEvidence, rawSha256 } from '../../adapters/updates/evidence'
 import { createScratchTransaction, type CandidateInput } from '../../adapters/updates/transactions'
@@ -10,6 +10,10 @@ import { canonicalBytes, digest } from '../../core/updates/canonical'
 import { patchNextLock } from '../../core/updates/transaction'
 import { encodeRevisionMessage, parseRevisionMessage } from '../../core/updates/metadata'
 import type { UpdateUnitPlan } from '../../core/updates/envelope'
+
+// These cases drive real Git object stores on a shared hosted runner; the 5s
+// default is below their measured runtime and has failed the isolated gate.
+vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 })
 
 const lockPath='shared-docs/fixture/lock.yaml'
 const lock=(current='1'.repeat(40),next='1'.repeat(40))=>`schema_version: 1\ncurrent: '${current}'\nnext: '${next}'\n`
