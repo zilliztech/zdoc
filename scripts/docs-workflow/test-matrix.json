@@ -790,6 +790,7 @@
         "packages/docs-tooling/src/lark/guidesBasePreflight*",
         "packages/docs-tooling/src/lark/sourceSnapshot*",
         "packages/docs-tooling/src/lark/canonicalLinkAuditor*",
+        "packages/docs-tooling/src/lark/mdxStructureAudit*",
         "packages/docs-tooling/src/markdown/accidentalMathSpans*",
         "packages/docs-tooling/src/markdown/renderMarkdownHtml*"
       ],
@@ -800,6 +801,7 @@
         "node --test packages/docs-tooling/src/lark/requestedGuidesFetchPlanner.test.js",
         "pnpm test:guides-workflow",
         "node --test packages/docs-tooling/src/lark/guidesBaseRecordSemantics.test.js packages/docs-tooling/src/lark/guidesBasePreflight.test.js packages/docs-tooling/src/lark/sourceSnapshot.test.js packages/docs-tooling/src/lark/incrementalFetchPlanner.test.js packages/docs-tooling/src/lark/incrementalSharedReceipts.test.js packages/docs-tooling/src/lark/canonicalLinkAuditor.test.js",
+        "node --test packages/docs-tooling/src/lark/mdxStructureAudit.test.js",
         "node packages/docs-tooling/src/lark/larkDocWriter.beta.test.js",
         "node --test packages/docs-tooling/src/lark/larkDocWriter.media-prefetch.test.js",
         "node packages/docs-tooling/src/lark/regression.test.js"
@@ -919,7 +921,8 @@
         "packages/docs-tooling/src/mdx/validate*"
       ],
       "focusedTests": [
-        "node packages/docs-tooling/src/mdx/validate.test.cjs"
+        "node packages/docs-tooling/src/mdx/validate.test.cjs",
+        "node --test packages/docs-tooling/src/lark/mdxStructureAudit.test.js"
       ],
       "harnesses": [
         "pnpm test:replay:all"
@@ -927,7 +930,7 @@
       "gates": [
         "pnpm test:workflow-policy"
       ],
-      "reason": "Shared MDX normalization feeds both Lark Fetch rendering and Translation repair, including math syntax consumed by the Docusaurus renderer."
+      "reason": "Shared MDX normalization feeds both Lark Fetch rendering and Translation repair, including math syntax consumed by the Docusaurus renderer. The <Procedures> guard is shared with the post-render MDX structure audit, so its tests run here too."
     },
     {
       "id": "docs-site-build",

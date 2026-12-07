@@ -200,6 +200,14 @@ jobs:
           if [[ "${{ inputs.site }}" == "zh-CN" && -d tmp/docs-tooling/zh-CN/localized-pages/guides ]]; then
             node scripts/docs-workflow/guides-localized-sources.js --operation finalize --workspace "$GITHUB_WORKSPACE" --candidate packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json --master-sha "${{ inputs.master_sha }}" --dev-baseline-sha "${{ inputs.dev_baseline_sha }}"
           fi
+      - name: Audit rendered MDX structure
+        # Report-only until the audit has stayed clean for a fetch cycle; then add
+        # --failOnMalformedMdxStructure (see README "MDX structure audit for Guides output").
+        run: |
+          node packages/docs-tooling/src/lark/standalone-cli.js fetch-lark-docs \
+            --manual guides --auditMdxStructure \
+            --mdxStructureRoot "content/${{ inputs.site }}" \
+            --mdxStructureReportPrefix "packages/docs-tooling/src/lark/meta/reports/guides-${{ inputs.site }}-mdx-structure-audit"
       - name: Validate combined guides output
         run: |
           [[ -n "$ZDOC_BUILD_COMMAND" ]] || { echo "Unsupported documentation site: $ZDOC_SITE" >&2; exit 2; }
