@@ -217,8 +217,10 @@ T4 ledger accounting, run the canonical bytes check, the change-scoped
 `pnpm test:workflow-policy`, and `git diff --check` — no site builds (a
 master checkout has no dev-owned `generated/`, so site verification happens
 in the sync candidate build on the dev tree right after merge) — and finally
-open the PR with
-`REST_UPSTREAM_REFRESH_PAT` so the pull-request checks actually run. The same
+open the PR with the built-in
+`GITHUB_TOKEN` (author `github-actions[bot]`) and dispatch `site-validation`,
+`shared-docs-validate`, and `localized-docs-validate` explicitly, because a
+`GITHUB_TOKEN`-created PR never triggers `pull_request` workflows. The same
 commit bumps the lock pin to the refreshed upstream commit with its content
 SHA (atomic adoption: the watchdog goes quiet exactly when the PR merges) and
 lands ledger proposals as conservative `deferred` ledger entries so the PR
@@ -413,12 +415,15 @@ Required credentials and variables (all fail closed when missing):
 
 - `REST_UPSTREAM_GITHUB_TOKEN` — contents:read on `zilliztech/zilliz-cloud`
   (falls back to `PRODUCT_DOC_LINKS_GITHUB_TOKEN`).
-- `REST_UPSTREAM_REFRESH_PAT` — a PAT allowed to push a `rest-upstream-refresh/*`
-  branch, open a PR, and run `gh workflow run` against
-  `rest-upstream-refresh.yml` (classic `repo` scope covers all three;
-  a fine-grained PAT additionally needs Actions:write); it must not be the
-  default `GITHUB_TOKEN` (bot-PR CI is phantom by design). Verify the
-  dispatch capability before clearing `REST_UPSTREAM_AUTO_REFRESH_DISABLED`:
+- `REST_UPSTREAM_REFRESH_PAT` — required only by the drift watchdog to
+  `gh workflow run` `rest-upstream-refresh.yml` (classic `repo` scope covers
+  it; a fine-grained PAT additionally needs Actions:write). The refresh
+  workflow itself pushes and opens its PR with the built-in `GITHUB_TOKEN`
+  (author `github-actions[bot]`); that token is scoped to this repository
+  only, so the private upstream reads keep using
+  `REST_UPSTREAM_GITHUB_TOKEN`, and the bot-authored PR gets its checks from
+  the explicit dispatches described above. Verify the watchdog dispatch
+  capability before clearing `REST_UPSTREAM_AUTO_REFRESH_DISABLED`:
   a PAT without it fails the watchdog's dispatch step visibly (fail closed,
   artifact retained).
 - `AGENTIC_PROVIDER_API_KEY` plus `REST_UPSTREAM_AGENT_MODEL` and

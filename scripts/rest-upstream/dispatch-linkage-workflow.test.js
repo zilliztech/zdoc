@@ -84,7 +84,28 @@ test('the refresh workflow gates on one open refresh PR per source before any pa
   // The paid stages sit strictly behind the gate and keep their own shape.
   assert.equal(jobs.refresh['timeout-minutes'], 180)
   assert.doesNotMatch(refreshSource, /git push\s+-f|--force/)
-  assert.match(refreshSource, /git push "https:\/\/x-access-token:\$\{REST_UPSTREAM_REFRESH_PAT\}@github\.com/)
+  // PR delivery rides the built-in token so the author is github-actions[bot];
+  // the refresh PAT is no longer part of this workflow.
+  assert.match(refreshSource, /git push "https:\/\/x-access-token:\$\{GITHUB_TOKEN\}@github\.com/)
+  assert.match(refreshSource, /gh pr create/)
+  assert.doesNotMatch(refreshSource, /REST_UPSTREAM_REFRESH_PAT/)
+})
+
+test('the refresh workflow dispatches the checks a bot PR never triggers', () => {
+  const deliver = stepNamed(refresh.jobs.refresh, 'Open the refresh pull request')
+  assert.ok(deliver, 'the delivery step must exist')
+  const run = deliver.run
+  // site-validation + shared-docs-validate ride the tested dispatcher.
+  assert.match(run, /scripts\/docs-workflow\/dispatch-pr-validation\.js/)
+  assert.match(run, /--execute/)
+  // localized-docs-validate is a required master check and is not covered by
+  // the dispatcher; it gets its own exact-identity dispatch.
+  assert.match(run, /gh workflow run localized-docs-validate\.yml/)
+  assert.match(run, /-f pr_number=/)
+  assert.match(run, /-f source_sha="\$head_sha"/)
+  assert.match(run, /-f base_sha="\$base_sha"/)
+  assert.equal(deliver.env.GITHUB_TOKEN, '${{ github.token }}')
+  assert.equal(deliver.env.GH_TOKEN, '${{ github.token }}')
 })
 
 // Dispatch inputs are untrusted strings. A run block that substitutes them
