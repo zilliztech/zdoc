@@ -5,13 +5,13 @@ publish:
   manual: node
 metadata:
   Authentication/addUserToRole.md:
-    beta: false
+    beta: 'false'
     description: This operation adds a user to a specific role.
     sidebar_position: 2
     type: docx
     token: Qc72dTKgroNdHjxIG2xcwNdmnHb
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -25,13 +25,13 @@ metadata:
       - addUserToRole()
       - nodejs30
   Authentication/createRole.md:
-    beta: false
+    beta: 'false'
     description: This operation creates a custom role.
     sidebar_position: 6
     type: docx
     token: SDoYdccLWo1W3PxkNFncibwDnch
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -45,13 +45,13 @@ metadata:
       - createRole()
       - nodejs30
   Authentication/createUser.md:
-    beta: false
+    beta: 'false'
     description: This operation creates a user.
     sidebar_position: 7
     type: docx
     token: JNZxdKEX3ohBl2xud7Wckhq7nVh
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -65,13 +65,13 @@ metadata:
       - createUser()
       - nodejs30
   Authentication/deleteUser.md:
-    beta: false
+    beta: 'false'
     description: This operation drops a user.
     sidebar_position: 8
     type: docx
     token: Cl5PdhU5jouHnrxyYXLcOQAZneb
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -85,7 +85,7 @@ metadata:
       - deleteUser()
       - nodejs30
   Authentication/describeRole.md:
-    beta: false
+    beta: 'false'
     description: This operation describes a specific role.
     sidebar_position: 9
     type: docx
@@ -105,7 +105,7 @@ metadata:
       - describeRole()
       - nodejs30
   Authentication/describeUser.md:
-    beta: false
+    beta: 'false'
     description: This is a method template.
     sidebar_position: 10
     type: docx
@@ -125,13 +125,13 @@ metadata:
       - describeUser()
       - nodejs30
   Authentication/dropAllRoles.md:
-    beta: false
+    beta: 'false'
     description: This operation drops all roles in Milvus.
     sidebar_position: 11
     type: docx
     token: E5rYdw3EWo2WKZxEyGac049an3e
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -145,13 +145,13 @@ metadata:
       - dropAllRoles()
       - nodejs30
   Authentication/dropPrivilegeGroup.md:
-    beta: false
+    beta: 'false'
     description: This operation adds a user to a specific role.
     sidebar_position: 12
     type: docx
     token: I63tdWAY2ok8V1xrK4tcrkwjncd
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -165,13 +165,13 @@ metadata:
       - dropPrivilegeGroup()
       - nodejs30
   Authentication/dropRole.md:
-    beta: false
+    beta: 'false'
     description: This operation drops a custom role.
     sidebar_position: 13
     type: docx
     token: AnkUdEHXmob3Vwx9GIWcDOQanng
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -185,13 +185,13 @@ metadata:
       - dropRole()
       - nodejs30
   Authentication/grantPrivilegeV2.md:
-    beta: false
+    beta: 'false'
     description: This operation assigns a privilege or a privilege group to a role.
     sidebar_position: 15
     type: docx
     token: R618dfeMYo9GdmxMwe9cQLclncs
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -205,13 +205,13 @@ metadata:
       - grantPrivilegeV2()
       - nodejs30
   Authentication/grantRole.md:
-    beta: false
+    beta: 'false'
     description: This operation grants a role to a user.
     sidebar_position: 16
     type: docx
     token: LPJsdEnvwo6apcxjhZgc3rpDnuc
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -225,7 +225,7 @@ metadata:
       - grantRole()
       - nodejs30
   Authentication/hasRole.md:
-    beta: false
+    beta: 'false'
     description: This operation checks if a role exists in the Milvus cluster.
     sidebar_position: 29
     type: docx
@@ -245,13 +245,13 @@ metadata:
       - hasRole()
       - nodejs30
   Authentication/listGrant.md:
-    beta: false
+    beta: 'false'
     description: This operation lists the privileges granted to the specified role.
     sidebar_position: 17
     type: docx
     token: HSIDdxQGEoPdyaxkMDjcAWGQnpd
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -265,7 +265,7 @@ metadata:
       - listGrant()
       - nodejs30
   Authentication/listGrants.md:
-    beta: false
+    beta: 'false'
     description: This operation lists the privileges granted to the specified role.
     sidebar_position: 18
     type: docx
@@ -285,7 +285,7 @@ metadata:
       - listGrants()
       - nodejs30
   Authentication/listPrivilegeGroups.md:
-    beta: false
+    beta: 'false'
     description: This operation lists all privilege groups.
     sidebar_position: 19
     type: docx
@@ -305,7 +305,7 @@ metadata:
       - listPrivilegeGroups()
       - nodejs30
   Authentication/listRoles.md:
-    beta: false
+    beta: 'false'
     description: This operation lists all custom roles.
     sidebar_position: 20
     type: docx
@@ -325,7 +325,7 @@ metadata:
       - listRoles()
       - nodejs30
   Authentication/listUsers.md:
-    beta: false
+    beta: 'false'
     description: This operation lists currently available users.
     sidebar_position: 21
     type: docx
@@ -345,13 +345,15 @@ metadata:
       - listUsers()
       - nodejs30
   Authentication/removePrivilegesFromGroup.md:
-    beta: false
-    description: This operation removes privileges from a specific privilege group in Milvus.
+    beta: 'false'
+    description: >-
+      This operation removes privileges from a specific privilege group in
+      Milvus.
     sidebar_position: 22
     type: docx
     token: EeAfdukBNoIIgCxX248c6VULnOb
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -365,13 +367,13 @@ metadata:
       - removePrivilegesFromGroup()
       - nodejs30
   Authentication/removeUserFromRole.md:
-    beta: false
+    beta: 'false'
     description: This operation removes a user from a specific role.
     sidebar_position: 23
     type: docx
     token: XmyMdqvDLosr6oxzvhWcw8H2ntg
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -385,13 +387,13 @@ metadata:
       - removeUserFromRole()
       - nodejs30
   Authentication/revokePrivilegeV2.md:
-    beta: false
+    beta: 'false'
     description: This operation revokes a privilege already assigned to a role.
     sidebar_position: 26
     type: docx
     token: UlAUdLNkCo1Mp8xFZYWclSL9n6b
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -405,13 +407,13 @@ metadata:
       - revokePrivilegeV2()
       - nodejs30
   Authentication/revokeRole.md:
-    beta: false
+    beta: 'false'
     description: This operation revokes the role assigned to a user.
     sidebar_position: 27
     type: docx
     token: W7XJdZDHnoFECDxCYoMcrZqrnnd
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -425,13 +427,13 @@ metadata:
       - revokeRole()
       - nodejs30
   Authentication/updateUser.md:
-    beta: false
+    beta: 'false'
     description: This operation updates the password of a specific user.
     sidebar_position: 28
     type: docx
     token: BCGKdCttdotF32xUJTec8UFlndg
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -445,7 +447,7 @@ metadata:
       - updateUser()
       - nodejs30
   Authentication/alterRole.md:
-    beta: false
+    beta: 'false'
     description: This operation alters the description of an existing role.
     sidebar_position: 30
     type: docx
@@ -528,7 +530,9 @@ metadata:
       - restoreRBAC()
       - nodejs30
   Authentication/GrantEntity.md:
-    description: Describes one privilege grant with its object, privilege, role, and grantor.
+    description: >-
+      Describes one privilege grant with its object, privilege, role, and
+      grantor.
     type: origin
     added_since: v3.0.x
     last_modified: v3.0.x
@@ -571,7 +575,9 @@ metadata:
       - cloud
       - nodejs30
   Authentication/RBACMeta.md:
-    description: Describes the full RBAC state carried by privilege backup and restore operations.
+    description: >-
+      Describes the full RBAC state carried by privilege backup and restore
+      operations.
     type: origin
     added_since: v3.0.x
     last_modified: v3.0.x
@@ -614,8 +620,10 @@ metadata:
       - cloud
       - nodejs30
   Client/MilvusClient.md:
-    beta: false
-    description: A MilvusClient instance represents a Node.js client that connects to a specific Zilliz Cloud cluster.
+    beta: 'false'
+    description: >-
+      A MilvusClient instance represents a Node.js client that connects to a
+      specific Zilliz Cloud cluster.
     sidebar_position: 5
     type: docx
     token: DsyLdmJr0o7FAfxwPcNct1Bqnth
@@ -634,13 +642,13 @@ metadata:
       - MilvusClient
       - nodejs30
   Client/checkCompatibility.md:
-    beta: false
+    beta: 'false'
     description: This operation checks the compatibility of the SDK with the Milvus server.
     sidebar_position: 1
     type: docx
     token: Tq1Md4GuIoNbfuxK03ncIa7onMc
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -654,7 +662,7 @@ metadata:
       - checkCompatibility()
       - nodejs30
   Client/checkHealth.md:
-    beta: false
+    beta: 'false'
     description: This operation checks the health status of the Milvus server.
     sidebar_position: 2
     type: docx
@@ -674,13 +682,15 @@ metadata:
       - checkHealth()
       - nodejs30
   Client/close.md:
-    beta: false
-    description: This operation closes a `MilvusClientSession` instance and prevents further session requests.
+    beta: 'false'
+    description: >-
+      This operation closes a `MilvusClientSession` instance and prevents
+      further session requests.
     sidebar_position: 6
     type: docx
     token: Xwg8dMovYoRP94xNDjOc1TSNnsg
     added_since: v3.0.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -694,13 +704,13 @@ metadata:
       - close()
       - nodejs30
   Client/closeConnection.md:
-    beta: false
+    beta: 'false'
     description: This operation closes the current connection to the Milvus server.
     sidebar_position: 3
     type: docx
     token: HtOGdjTpOoG0RcxpGv1cCBcEnAh
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -714,13 +724,15 @@ metadata:
       - closeConnection()
       - nodejs30
   Client/connect.md:
-    beta: false
-    description: This method connects to the Zilliz Cloud cluster using the optionally specified SDK version.
+    beta: 'false'
+    description: >-
+      This method connects to the Zilliz Cloud cluster using the optionally
+      specified SDK version.
     sidebar_position: 4
     type: docx
     token: SkLsdMpB7oiZLMx8T04cCd9Knqf
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -734,8 +746,10 @@ metadata:
       - connect()
       - nodejs30
   Client/getTelemetry.md:
-    beta: false
-    description: This operation returns the telemetry manager attached to this client for inspection and custom command handlers.
+    beta: 'false'
+    description: >-
+      This operation returns the telemetry manager attached to this client for
+      inspection and custom command handlers.
     sidebar_position: 10
     type: docx
     token: LMSCdLflPoeX27xgsbocsSsHn2d
@@ -753,7 +767,7 @@ metadata:
       - getTelemetry()
       - nodejs30
   Client/getVersion.md:
-    beta: false
+    beta: 'false'
     description: This operation returns version information for the Milvus server.
     sidebar_position: 8
     type: docx
@@ -773,13 +787,15 @@ metadata:
       - getVersion()
       - nodejs30
   Client/session.md:
-    beta: false
-    description: This operation creates a lightweight DQL session bound to a target cluster ID. The session injects `clusterid` into search/query/get requests.
+    beta: 'false'
+    description: >-
+      This operation creates a lightweight DQL session bound to a target cluster
+      ID. The session injects `clusterid` into search/query/get requests.
     sidebar_position: 7
     type: docx
     token: LPfrdnntOogNMRxwqvCccBgnnve
     added_since: v3.0.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -793,13 +809,15 @@ metadata:
       - session()
       - nodejs30
   Client/use.md:
-    beta: false
-    description: This operation sets the active database for the gRPC client. After calling this method, all subsequent operations will target the specified database.
+    beta: 'false'
+    description: >-
+      This operation sets the active database for the gRPC client. After calling
+      this method, all subsequent operations will target the specified database.
     sidebar_position: 9
     type: docx
     token: Dc3JdXF5dogLOLxqUPGclM6jn6f
     added_since: v2.6.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -813,7 +831,7 @@ metadata:
       - use()
       - nodejs30
   Collections/DataType.md:
-    beta: false
+    beta: 'false'
     description: This is an enumeration that provides the following constants.
     sidebar_position: 6
     type: docx
@@ -833,7 +851,7 @@ metadata:
       - DataType
       - nodejs30
   Collections/FunctionType.md:
-    beta: false
+    beta: 'false'
     description: This is an enumeration that provides the following constants.
     sidebar_position: 17
     type: docx
@@ -853,13 +871,16 @@ metadata:
       - FunctionType
       - nodejs30
   Collections/addCollectionField.md:
-    beta: false
-    description: This operation adds a new scalar field to an existing collection without recreating it. The field becomes available almost immediately with minimal delay due to internal schema synchronization.
+    beta: 'false'
+    description: >-
+      This operation adds a new scalar field to an existing collection without
+      recreating it. The field becomes available almost immediately with minimal
+      delay due to internal schema synchronization.
     sidebar_position: 19
     type: docx
     token: BKqIdIm0cop2s0xYjtQcSZL5nth
     added_since: v2.6.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -873,13 +894,16 @@ metadata:
       - addCollectionField()
       - nodejs30
   Collections/addCollectionFields.md:
-    beta: false
-    description: This operation adds a list of new scalar fields to an existing collection without recreating it. These fields become available almost immediately with minimal delay due to internal schema synchronization.
+    beta: 'false'
+    description: >-
+      This operation adds a list of new scalar fields to an existing collection
+      without recreating it. These fields become available almost immediately
+      with minimal delay due to internal schema synchronization.
     sidebar_position: 20
     type: docx
     token: FmG6dw3O1ouzgbxnl4jc5T7cnXf
     added_since: v2.6.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -893,13 +917,13 @@ metadata:
       - addCollectionFields()
       - nodejs30
   Collections/addCollectionFunction.md:
-    beta: false
+    beta: 'false'
     description: This operation adds a custom function to an existing collection.
     sidebar_position: 21
     type: docx
     token: SmI4dGF4qoAjbKxamfhcndjxnCc
     added_since: v2.6.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -913,13 +937,13 @@ metadata:
       - addCollectionFunction()
       - nodejs30
   Collections/alterAlias.md:
-    beta: false
+    beta: 'false'
     description: This operation reassigns the alias of one collection to another.
     sidebar_position: 1
     type: docx
     token: DXTLdtFCso7fo6xJHShc7XLpngh
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -933,13 +957,13 @@ metadata:
       - alterAlias()
       - nodejs30
   Collections/alterCollectionFieldProperties.md:
-    beta: false
+    beta: 'false'
     description: This operation modifies the properties of a specified collection field.
     sidebar_position: 2
     type: docx
     token: RQH5dhSenoDGjYxyBb2c3n1rnie
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -953,13 +977,13 @@ metadata:
       - alterCollectionFieldProperties()
       - nodejs30
   Collections/alterCollectionFunction.md:
-    beta: false
+    beta: 'false'
     description: This operation modifies a custom function in an existing collection.
     sidebar_position: 22
     type: docx
     token: DBEFdVorMomen0x4xNEcKkM1n8O
     added_since: v2.6.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -973,13 +997,13 @@ metadata:
       - alterCollectionFunction()
       - nodejs30
   Collections/alterCollectionProperties.md:
-    beta: false
+    beta: 'false'
     description: This operation modifies the properties of a specified collection.
     sidebar_position: 3
     type: docx
     token: EHPGdbCP5o7UzCxlDnRc6y5Pn1c
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -993,8 +1017,10 @@ metadata:
       - alterCollectionProperties()
       - nodejs30
   Collections/batchDescribeCollections.md:
-    beta: false
-    description: This operation retrieves schema and metadata for multiple collections in a single call.
+    beta: 'false'
+    description: >-
+      This operation retrieves schema and metadata for multiple collections in a
+      single call.
     sidebar_position: 23
     type: docx
     token: ByKKdHVcAojjyZxKK3PciOTVnQg
@@ -1013,13 +1039,13 @@ metadata:
       - batchDescribeCollections()
       - nodejs30
   Collections/createAlias.md:
-    beta: false
+    beta: 'false'
     description: This operation creates an alias for an existing collection.
     sidebar_position: 4
     type: docx
     token: MPuIdwujBoXM6rx7Okfc3lhZnUd
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1034,7 +1060,9 @@ metadata:
       - nodejs30
   Collections/addFunctionField.md:
     beta: PUBLIC
-    description: This operation adds a field to the collection schema along with a function.
+    description: >-
+      This operation adds a field to the collection schema along with a
+      function.
     sidebar_position: 29
     type: docx
     token: BjKLdh2SFouRSbxELaqc9b4tnts
@@ -1108,7 +1136,9 @@ metadata:
       - dropFunctionField()
       - nodejs30
   Collections/ConsistencyLevelEnum.md:
-    description: This operation describes the consistency levels supported by the target collection.
+    description: >-
+      This operation describes the consistency levels supported by the target
+      collection.
     type: origin
     added_since: v3.0.x
     last_modified: v3.0.x
@@ -1155,7 +1185,9 @@ metadata:
       - nodejs30
   Collections/RefreshExternalCollectionJobInfo.md:
     beta: PUBLIC
-    description: This operation describes the job information returned by external collection refresh operations.
+    description: >-
+      This operation describes the job information returned by external
+      collection refresh operations.
     type: origin
     added_since: v3.0.x
     last_modified: v3.0.x
@@ -1169,8 +1201,10 @@ metadata:
       - cloud
       - nodejs30
   Collections/createCollection.md:
-    beta: false
-    description: This operation creates a collection either with default or customized settings.
+    beta: 'false'
+    description: >-
+      This operation creates a collection either with default or customized
+      settings.
     sidebar_position: 5
     type: docx
     token: KPZZd2TiAodSeWxUdlJciHGcnbg
@@ -1189,7 +1223,7 @@ metadata:
       - createCollection()
       - nodejs30
   Collections/describeAlias.md:
-    beta: false
+    beta: 'false'
     description: This operation describes a specific alias.
     sidebar_position: 7
     type: docx
@@ -1209,7 +1243,7 @@ metadata:
       - describeAlias()
       - nodejs30
   Collections/describeCollection.md:
-    beta: false
+    beta: 'false'
     description: This operation lists detailed information about a specific collection.
     sidebar_position: 8
     type: docx
@@ -1229,13 +1263,13 @@ metadata:
       - describeCollection()
       - nodejs30
   Collections/dropAlias.md:
-    beta: false
+    beta: 'false'
     description: This operation drops a specified collection alias.
     sidebar_position: 9
     type: docx
     token: FubcdxJ0LoyQiJxmUMjcZnbjnbc
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1249,13 +1283,13 @@ metadata:
       - dropAlias()
       - nodejs30
   Collections/dropCollection.md:
-    beta: false
+    beta: 'false'
     description: This operation drops a collection.
     sidebar_position: 10
     type: docx
     token: KLknda2VtocQSBx7PKVc6F9Nnug
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1269,13 +1303,13 @@ metadata:
       - dropCollection()
       - nodejs30
   Collections/dropCollectionFunction.md:
-    beta: false
+    beta: 'false'
     description: This operation removes a custom function from an existing collection.
     sidebar_position: 24
     type: docx
     token: T6xNdPPtsotGiYxL1WActF3qnxb
     added_since: v2.6.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1289,13 +1323,15 @@ metadata:
       - dropCollectionFunction()
       - nodejs30
   Collections/dropCollectionProperties.md:
-    beta: false
-    description: This operation resets the properties of a specific collection to their default values.
+    beta: 'false'
+    description: >-
+      This operation resets the properties of a specific collection to their
+      default values.
     sidebar_position: 11
     type: docx
     token: EjFMdRFz0ofehXxxCPqc6raSnAg
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1309,7 +1345,7 @@ metadata:
       - dropCollectionProperties()
       - nodejs30
   Collections/getCollectionStatistics.md:
-    beta: false
+    beta: 'false'
     description: This operation lists the statistics collected on a specific collection.
     sidebar_position: 12
     type: docx
@@ -1329,13 +1365,16 @@ metadata:
       - getCollectionStatistics()
       - nodejs30
   Collections/getPkField.md:
-    beta: false
-    description: This operation gets the complete primary field schema of a collection. This is a convenient method that describes the collection and extracts the primary key field.
+    beta: 'false'
+    description: >-
+      This operation gets the complete primary field schema of a collection.
+      This is a convenient method that describes the collection and extracts the
+      primary key field.
     sidebar_position: 25
     type: docx
     token: LmnudtyV5owY2zx5D9WcENcsnFg
     added_since: v2.6.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1349,13 +1388,16 @@ metadata:
       - getPkField()
       - nodejs30
   Collections/getPkFieldName.md:
-    beta: false
-    description: This operation gets the primary key field name of a collection. This is a convenient method that describes the collection and extracts the primary key field name.
+    beta: 'false'
+    description: >-
+      This operation gets the primary key field name of a collection. This is a
+      convenient method that describes the collection and extracts the primary
+      key field name.
     sidebar_position: 26
     type: docx
     token: WiVnd8VXooFQ9PxVgiyc7FkqnAg
     added_since: v2.6.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1369,13 +1411,16 @@ metadata:
       - getPkFieldName()
       - nodejs30
   Collections/getPkFieldType.md:
-    beta: false
-    description: This operation returns the primary key field's data type for a collection. This is a convenient method that describes the collection and extracts the primary key field type.
+    beta: 'false'
+    description: >-
+      This operation returns the primary key field's data type for a collection.
+      This is a convenient method that describes the collection and extracts the
+      primary key field type.
     sidebar_position: 27
     type: docx
     token: AKpldMJPTo6MfuxxrpicBKRInCh
     added_since: v2.6.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1389,8 +1434,10 @@ metadata:
       - getPkFieldType()
       - nodejs30
   Collections/getRefreshExternalCollectionProgress.md:
-    beta: false
-    description: This operation checks the progress of a refresh job for an external collection. Use the jobid returned by refreshExternalCollection().
+    beta: 'false'
+    description: >-
+      This operation checks the progress of a refresh job for an external
+      collection. Use the jobid returned by refreshExternalCollection().
     sidebar_position: 29
     type: docx
     token: E7pZd2Yfzolgiyxcvz8cSFfKnoc
@@ -1409,7 +1456,7 @@ metadata:
       - getRefreshExternalCollectionProgress()
       - nodejs30
   Collections/hasCollection.md:
-    beta: false
+    beta: 'false'
     description: This operation checks whether a specific collection exists.
     sidebar_position: 13
     type: docx
@@ -1429,7 +1476,7 @@ metadata:
       - hasCollection()
       - nodejs30
   Collections/listAliases.md:
-    beta: false
+    beta: 'false'
     description: This is a method template.
     sidebar_position: 14
     type: docx
@@ -1449,7 +1496,7 @@ metadata:
       - listAliases()
       - nodejs30
   Collections/listCollections.md:
-    beta: false
+    beta: 'false'
     description: This operation lists all existing collections.
     sidebar_position: 15
     type: docx
@@ -1469,8 +1516,10 @@ metadata:
       - listCollections()
       - nodejs30
   Collections/listRefreshExternalCollectionJobs.md:
-    beta: false
-    description: This operation lists all refresh jobs for external collections. You can filter by collection name and database name.
+    beta: 'false'
+    description: >-
+      This operation lists all refresh jobs for external collections. You can
+      filter by collection name and database name.
     sidebar_position: 30
     type: docx
     token: AG5zdQCpXoy11MxWgD0ciYBRnJb
@@ -1489,8 +1538,11 @@ metadata:
       - listRefreshExternalCollectionJobs()
       - nodejs30
   Collections/refreshExternalCollection.md:
-    beta: false
-    description: This operation triggers a data refresh for an external collection. Use this when the external data source has been updated and you want Milvus to reload the data.
+    beta: 'false'
+    description: >-
+      This operation triggers a data refresh for an external collection. Use
+      this when the external data source has been updated and you want Milvus to
+      reload the data.
     sidebar_position: 31
     type: docx
     token: JoiWdRIFcojRI4xVXnCclEoVnh2
@@ -1509,13 +1561,13 @@ metadata:
       - refreshExternalCollection()
       - nodejs30
   Collections/renameCollection.md:
-    beta: false
+    beta: 'false'
     description: This operation renames an existing collection.
     sidebar_position: 16
     type: docx
     token: LSwVdMg4SorzZ5xSHHVcQeVDnfh
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1529,7 +1581,7 @@ metadata:
       - renameCollection()
       - nodejs30
   Collections/runAnalyzer.md:
-    beta: false
+    beta: 'false'
     description: This operation runs an analyzer on the provided text for test purposes.
     sidebar_position: 18
     type: docx
@@ -1549,13 +1601,15 @@ metadata:
       - runAnalyzer()
       - nodejs30
   Collections/truncateCollection.md:
-    beta: false
-    description: This operation removes all data from a collection but retains the collection schema and structure.
+    beta: 'false'
+    description: >-
+      This operation removes all data from a collection but retains the
+      collection schema and structure.
     sidebar_position: 28
     type: docx
     token: J0IBdbw3Voyqw9xnInUcn9EonTe
     added_since: v2.6.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1569,13 +1623,17 @@ metadata:
       - truncateCollection()
       - nodejs30
   DataImport/BulkWriter.md:
-    beta: false
-    description: This class generates Milvus-compatible JSON or Parquet files for offline bulk import workflows. Use it when a dataset is too large for normal row-by-row insert operations and should be staged as files before calling `bulkInsert()`.
+    beta: 'false'
+    description: >-
+      This class generates Milvus-compatible JSON or Parquet files for offline
+      bulk import workflows. Use it when a dataset is too large for normal
+      row-by-row insert operations and should be staged as files before calling
+      `bulkInsert()`.
     sidebar_position: 10
     type: docx
     token: RSrRdD4fLoy50Bx5s2xcQ6lMnVd
     added_since: v2.6.12
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1589,13 +1647,16 @@ metadata:
       - BulkWriter
       - nodejs30
   DataImport/BulkWriterOptions.md:
-    beta: false
-    description: This interface configures a `BulkWriter` instance, including schema validation, storage behavior, file format, chunk size, and local output path.
+    beta: 'false'
+    description: >-
+      This interface configures a `BulkWriter` instance, including schema
+      validation, storage behavior, file format, chunk size, and local output
+      path.
     sidebar_position: 11
     type: docx
     token: Q9UUdw8VWojtDtx2h00chPvRnqh
     added_since: v2.6.12
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1609,13 +1670,15 @@ metadata:
       - BulkWriterOptions
       - nodejs30
   DataImport/BulkWriterSchema.md:
-    beta: false
-    description: This interface describes the collection schema used by `BulkWriter` to validate rows and generate JSON or Parquet files that Milvus can import.
+    beta: 'false'
+    description: >-
+      This interface describes the collection schema used by `BulkWriter` to
+      validate rows and generate JSON or Parquet files that Milvus can import.
     sidebar_position: 12
     type: docx
     token: U7w6d4gUioGzw2xmYqvcFz1Jnub
     added_since: v2.6.12
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1629,13 +1692,15 @@ metadata:
       - BulkWriterSchema
       - nodejs30
   DataImport/FlushEvent.md:
-    beta: false
-    description: This interface describes a `BulkWriter` flush event. It reports the files generated for a chunk, the row count in that chunk, and the chunk index.
+    beta: 'false'
+    description: >-
+      This interface describes a `BulkWriter` flush event. It reports the files
+      generated for a chunk, the row count in that chunk, and the chunk index.
     sidebar_position: 13
     type: docx
     token: RC5YdaKIhoRU0ZxU48OcJxn7nS2
     added_since: v2.6.12
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1649,13 +1714,15 @@ metadata:
       - FlushEvent
       - nodejs30
   DataImport/Formatter.md:
-    beta: false
-    description: This interface serializes buffered `BulkWriter` columns into one or more files. The SDK provides JSON and Parquet formatter implementations.
+    beta: 'false'
+    description: >-
+      This interface serializes buffered `BulkWriter` columns into one or more
+      files. The SDK provides JSON and Parquet formatter implementations.
     sidebar_position: 14
     type: docx
     token: CkuWdW6EXo8o9nxZsIrcBiSGn4d
     added_since: v2.6.12
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1669,13 +1736,13 @@ metadata:
       - Formatter
       - nodejs30
   DataImport/HttpImportCreateReq.md:
-    beta: false
+    beta: 'false'
     description: This interface defines the request body for `createImportJobs()`.
     sidebar_position: 3
     type: docx
     token: MUzJdvT3LoZz65xpAPMcnvo2nbb
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1689,13 +1756,13 @@ metadata:
       - HttpImportCreateReq
       - nodejs30
   DataImport/HttpImportCreateResponse.md:
-    beta: false
+    beta: 'false'
     description: This interface describes the response returned by `createImportJobs()`.
     sidebar_position: 4
     type: docx
     token: CZ3DduFXkoyoX9xJs9ic2HkRnqc
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1709,13 +1776,13 @@ metadata:
       - HttpImportCreateResponse
       - nodejs30
   DataImport/HttpImportListResponse.md:
-    beta: false
+    beta: 'false'
     description: This interface describes the response returned by `listImportJobs()`.
     sidebar_position: 5
     type: docx
     token: L709dd1mWo6CFjxi2ygczQmpn9e
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1729,13 +1796,13 @@ metadata:
       - HttpImportListResponse
       - nodejs30
   DataImport/HttpImportProgressReq.md:
-    beta: false
+    beta: 'false'
     description: This interface defines the request body for `getImportJobProgress()`.
     sidebar_position: 6
     type: docx
     token: Yb27dGNgwoXKmHx0yyZc4n45nr9
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1749,13 +1816,15 @@ metadata:
       - HttpImportProgressReq
       - nodejs30
   DataImport/HttpImportProgressResponse.md:
-    beta: false
-    description: This interface describes the response returned by `getImportJobProgress()`.
+    beta: 'false'
+    description: >-
+      This interface describes the response returned by
+      `getImportJobProgress()`.
     sidebar_position: 7
     type: docx
     token: WadbddIBYoC4GcxDzORcjMQYnmW
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1769,13 +1838,16 @@ metadata:
       - HttpImportProgressResponse
       - nodejs30
   DataImport/Storage.md:
-    beta: false
-    description: This interface stores files produced by `BulkWriter`. Use it to upload generated files to object storage or another remote location before calling `bulkInsert()`.
+    beta: 'false'
+    description: >-
+      This interface stores files produced by `BulkWriter`. Use it to upload
+      generated files to object storage or another remote location before
+      calling `bulkInsert()`.
     sidebar_position: 16
     type: docx
     token: DsLHde5AWomjFhxD3K7c4Yklnlh
     added_since: v2.6.12
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1789,7 +1861,7 @@ metadata:
       - Storage
       - nodejs30
   DataImport/bulkInsert.md:
-    beta: false
+    beta: 'false'
     description: This operation imports the data from a specified data file into Milvus.
     sidebar_position: 9
     type: docx
@@ -1809,13 +1881,16 @@ metadata:
       - bulkInsert()
       - nodejs30
   DataImport/createImportJobs.md:
-    beta: false
-    description: This operation creates an HTTP import job from file groups. Use it after preparing files in object storage or another location accessible to the Milvus import service.
+    beta: 'false'
+    description: >-
+      This operation creates an HTTP import job from file groups. Use it after
+      preparing files in object storage or another location accessible to the
+      Milvus import service.
     sidebar_position: 1
     type: docx
     token: PGmQdpQ8roiLJVxJSZrcbnAVn1e
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1829,8 +1904,10 @@ metadata:
       - createImportJobs()
       - nodejs30
   DataImport/getImportState.md:
-    beta: false
-    description: This operation retrieves the current state and metadata of a specific import task. Use this to poll for completion after calling `bulkInsert()`.
+    beta: 'false'
+    description: >-
+      This operation retrieves the current state and metadata of a specific
+      import task. Use this to poll for completion after calling `bulkInsert()`.
     sidebar_position: 17
     type: docx
     token: DJ4NdIIQ4oeA7gx4bDQcxT3gn0c
@@ -1849,13 +1926,15 @@ metadata:
       - getImportState()
       - nodejs30
   DataImport/listImportJobs.md:
-    beta: false
-    description: This operation lists import jobs submitted through the HTTP import job API. Use it to review job IDs, collection names, progress, and state.
+    beta: 'false'
+    description: >-
+      This operation lists import jobs submitted through the HTTP import job
+      API. Use it to review job IDs, collection names, progress, and state.
     sidebar_position: 8
     type: docx
     token: CdK7dr8pyo36PZxpGFKcrZsjnEf
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1869,8 +1948,10 @@ metadata:
       - listImportJobs()
       - nodejs30
   DataImport/listImportTasks.md:
-    beta: false
-    description: List import tasks for a collection, showing the status and details of bulk import operations.
+    beta: 'false'
+    description: >-
+      List import tasks for a collection, showing the status and details of bulk
+      import operations.
     sidebar_position: 15
     type: docx
     token: KX8pd5PnGoo8UAx8QhhcI5YpnHg
@@ -1904,8 +1985,10 @@ metadata:
       - cloud
       - nodejs30
   Database/alterDatabase.md:
-    beta: false
-    description: This operation modifies database properties, such as setting or deleting configuration key-value pairs.
+    beta: 'false'
+    description: >-
+      This operation modifies database properties, such as setting or deleting
+      configuration key-value pairs.
     sidebar_position: 1
     type: docx
     token: HTGgd3icQo2ssuxywUocz02Enhe
@@ -1924,13 +2007,13 @@ metadata:
       - alterDatabase()
       - nodejs30
   Database/alterDatabaseProperties.md:
-    beta: false
+    beta: 'false'
     description: This operation modifies the properties of the specified database.
     sidebar_position: 7
     type: docx
     token: NNWed9Vd1o7vDkxY4pncM4wYnaf
     added_since: v2.5.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -1944,7 +2027,7 @@ metadata:
       - alterDatabaseProperties()
       - nodejs30
   Database/createDatabase.md:
-    beta: false
+    beta: 'false'
     description: This operation creates a database.
     sidebar_position: 2
     type: docx
@@ -1964,8 +2047,10 @@ metadata:
       - createDatabase()
       - nodejs30
   Database/describeDatabase.md:
-    beta: false
-    description: This operation describes a database, returning details such as the database name, ID, creation timestamp, and properties.
+    beta: 'false'
+    description: >-
+      This operation describes a database, returning details such as the
+      database name, ID, creation timestamp, and properties.
     sidebar_position: 8
     type: docx
     token: PzXldcfljoU9rOx9TFUcIoNknt6
@@ -1984,7 +2069,7 @@ metadata:
       - describeDatabase()
       - nodejs30
   Database/dropDatabase.md:
-    beta: false
+    beta: 'false'
     description: This operation drops a database.
     sidebar_position: 3
     type: docx
@@ -2004,13 +2089,13 @@ metadata:
       - dropDatabase()
       - nodejs30
   Database/dropDatabaseProperties.md:
-    beta: false
+    beta: 'false'
     description: This operation drops the setting of the specified properties.
     sidebar_position: 4
     type: docx
     token: GulFdOWMboEK9bxnzMSc8Uf8n8b
     added_since: v2.5.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2024,7 +2109,7 @@ metadata:
       - dropDatabaseProperties()
       - nodejs30
   Database/listDatabases.md:
-    beta: false
+    beta: 'false'
     description: This operation lists all existing databases.
     sidebar_position: 5
     type: docx
@@ -2044,7 +2129,7 @@ metadata:
       - listDatabases()
       - nodejs30
   Database/useDatabase.md:
-    beta: false
+    beta: 'false'
     description: This operation sets the active database for the gRPC client.
     sidebar_position: 6
     type: docx
@@ -2121,7 +2206,7 @@ metadata:
       - removeFileResource()
       - nodejs30
   Management/IndexType.md:
-    beta: false
+    beta: 'false'
     description: This is an enumeration that provides the following constants.
     sidebar_position: 15
     type: docx
@@ -2141,7 +2226,7 @@ metadata:
       - IndexType
       - nodejs30
   Management/MetricType.md:
-    beta: false
+    beta: 'false'
     description: This is an enumeration that provides the following constants.
     sidebar_position: 21
     type: docx
@@ -2161,13 +2246,13 @@ metadata:
       - MetricType
       - nodejs30
   Management/alterIndexProperties.md:
-    beta: false
+    beta: 'false'
     description: This operation modifies the settings of specific index properties.
     sidebar_position: 1
     type: docx
     token: PcQcdDwthoSEZaxI6GncpUpGnBh
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2181,8 +2266,10 @@ metadata:
       - alterIndexProperties()
       - nodejs30
   Management/compact.md:
-    beta: false
-    description: This operation compacts and merges small segments into a larger one to save memory usage and improve search performance.
+    beta: 'false'
+    description: >-
+      This operation compacts and merges small segments into a larger one to
+      save memory usage and improve search performance.
     sidebar_position: 2
     type: docx
     token: DCK5d56UZop0kGxpQu8cLqlvndg
@@ -2201,7 +2288,7 @@ metadata:
       - compact()
       - nodejs30
   Management/createIndex.md:
-    beta: false
+    beta: 'false'
     description: This operation creates an index for a specific collection.
     sidebar_position: 3
     type: docx
@@ -2221,7 +2308,7 @@ metadata:
       - createIndex()
       - nodejs30
   Management/describeIndex.md:
-    beta: false
+    beta: 'false'
     description: This operation describes a specific index.
     sidebar_position: 4
     type: docx
@@ -2241,13 +2328,13 @@ metadata:
       - describeIndex()
       - nodejs30
   Management/dropIndex.md:
-    beta: false
+    beta: 'false'
     description: This operation drops an index from a specific collection.
     sidebar_position: 5
     type: docx
     token: UBbndftiQo2HdOxUNtocIISnnVh
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2261,13 +2348,13 @@ metadata:
       - dropIndex()
       - nodejs30
   Management/dropIndexProperties.md:
-    beta: false
+    beta: 'false'
     description: This operation resets the index properties to their default values.
     sidebar_position: 6
     type: docx
     token: Acvxd7t9poXj6nxb0vMco0wsngh
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2281,8 +2368,11 @@ metadata:
       - dropIndexProperties()
       - nodejs30
   Management/flush.md:
-    beta: false
-    description: This operation manually seals a segment and persists the data on disk. It is recommended that this operation be called after all the data has been inserted into a collection.
+    beta: 'false'
+    description: >-
+      This operation manually seals a segment and persists the data on disk. It
+      is recommended that this operation be called after all the data has been
+      inserted into a collection.
     sidebar_position: 7
     type: docx
     token: E2XJd4ZHvoc7QlxyrEJcrOJOn9f
@@ -2301,8 +2391,10 @@ metadata:
       - flush()
       - nodejs30
   Management/flushAll.md:
-    beta: false
-    description: This operation flushes all collections, sealing all segments and persisting data on disk.
+    beta: 'false'
+    description: >-
+      This operation flushes all collections, sealing all segments and
+      persisting data on disk.
     sidebar_position: 22
     type: docx
     token: Zyi9dGUnQodt7MxIq17cyN54nOd
@@ -2321,8 +2413,11 @@ metadata:
       - flushAll()
       - nodejs30
   Management/flushAllSync.md:
-    beta: false
-    description: This operation flushes all collections and waits until the flush operation is completed. It internally calls flushAll followed by polling getFlushAllState until the flush is complete.
+    beta: 'false'
+    description: >-
+      This operation flushes all collections and waits until the flush operation
+      is completed. It internally calls flushAll followed by polling
+      getFlushAllState until the flush is complete.
     sidebar_position: 23
     type: docx
     token: HoRIdZtHjosja7xOdNPc8CConrb
@@ -2341,8 +2436,12 @@ metadata:
       - flushAllSync()
       - nodejs30
   Management/flushSync.md:
-    beta: false
-    description: This operation manually seals a segment and persists the data on disk. It is recommended that this operation be called after all the data has been inserted into a collection. This is the synchronous function that ensures the flush operation is complete before the function returns.
+    beta: 'false'
+    description: >-
+      This operation manually seals a segment and persists the data on disk. It
+      is recommended that this operation be called after all the data has been
+      inserted into a collection. This is the synchronous function that ensures
+      the flush operation is complete before the function returns.
     sidebar_position: 8
     type: docx
     token: QsTwdUbgyoZPV1xzCBxchX8Fnid
@@ -2361,7 +2460,7 @@ metadata:
       - flushSync()
       - nodejs30
   Management/getCompactionState.md:
-    beta: false
+    beta: 'false'
     description: This operation lists the statistics collected on a specific collection.
     sidebar_position: 9
     type: docx
@@ -2381,7 +2480,7 @@ metadata:
       - getCompactionState()
       - nodejs30
   Management/getFlushAllState.md:
-    beta: false
+    beta: 'false'
     description: This operation checks whether a flush-all operation has completed.
     sidebar_position: 25
     type: docx
@@ -2401,7 +2500,7 @@ metadata:
       - getFlushAllState()
       - nodejs30
   Management/getFlushState.md:
-    beta: false
+    beta: 'false'
     description: This operation returns the flush status of a specific segment.
     sidebar_position: 10
     type: docx
@@ -2421,7 +2520,7 @@ metadata:
       - getFlushState()
       - nodejs30
   Management/getIndexBuildProgress.md:
-    beta: false
+    beta: 'false'
     description: This operation gets the build progress of the specified index.
     sidebar_position: 11
     type: docx
@@ -2441,7 +2540,7 @@ metadata:
       - getIndexBuildProgress()
       - nodejs30
   Management/getIndexState.md:
-    beta: false
+    beta: 'false'
     description: This operation gets the status of the specified index.
     sidebar_position: 12
     type: docx
@@ -2461,8 +2560,10 @@ metadata:
       - getIndexState()
       - nodejs30
   Management/getLoadState.md:
-    beta: false
-    description: This operation displays whether a specified collection or partition is loaded or not.
+    beta: 'false'
+    description: >-
+      This operation displays whether a specified collection or partition is
+      loaded or not.
     sidebar_position: 14
     type: docx
     token: J17ZdPNwqo4nt3x5b8pc0H5Nnph
@@ -2481,7 +2582,7 @@ metadata:
       - getLoadState()
       - nodejs30
   Management/getLoadingProgress.md:
-    beta: false
+    beta: 'false'
     description: This operation gets the loading progress of a specific collection.
     sidebar_position: 13
     type: docx
@@ -2501,8 +2602,10 @@ metadata:
       - getLoadingProgress()
       - nodejs30
   Management/getReplicas.md:
-    beta: false
-    description: This operation gets replicas of a collection, returning information about each replica including its ID, node assignments, and shard details.
+    beta: 'false'
+    description: >-
+      This operation gets replicas of a collection, returning information about
+      each replica including its ID, node assignments, and shard details.
     sidebar_position: 28
     type: docx
     token: XKRWdKvQVolmduxrtrDc0dhjnzc
@@ -2521,7 +2624,7 @@ metadata:
       - getReplicas()
       - nodejs30
   Management/listIndexes.md:
-    beta: false
+    beta: 'false'
     description: This operation lists the indexes of a specific collection
     sidebar_position: 16
     type: docx
@@ -2541,13 +2644,13 @@ metadata:
       - listIndexes()
       - nodejs30
   Management/loadCollection.md:
-    beta: false
+    beta: 'false'
     description: This operation loads the data of a specific collection into memory.
     sidebar_position: 17
     type: docx
     token: LoNvdRK80oWllFxV0H6co0HrnBe
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2561,13 +2664,16 @@ metadata:
       - loadCollection()
       - nodejs30
   Management/loadCollectionAsync.md:
-    beta: false
-    description: This operation loads collection data into query nodes, then you can do vector search on this collection. This is an async function — use `getLoadState()` or `getLoadingProgress()` to check loading status.
+    beta: 'false'
+    description: >-
+      This operation loads collection data into query nodes, then you can do
+      vector search on this collection. This is an async function — use
+      `getLoadState()` or `getLoadingProgress()` to check loading status.
     sidebar_position: 30
     type: docx
     token: SqSZdmSoVoBuiSxe1a1cdOuZnDd
     added_since: v2.6.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2581,13 +2687,16 @@ metadata:
       - loadCollectionAsync()
       - nodejs30
   Management/loadCollectionSync.md:
-    beta: false
-    description: This operation loads the data of a specific collection into memory. This is the synchronous function that helps to ensure that the specified collection has been loaded.
+    beta: 'false'
+    description: >-
+      This operation loads the data of a specific collection into memory. This
+      is the synchronous function that helps to ensure that the specified
+      collection has been loaded.
     sidebar_position: 18
     type: docx
     token: XXUAdI8T2oOmw2x7iITc8vJgnjm
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2601,13 +2710,13 @@ metadata:
       - loadCollectionSync()
       - nodejs30
   Management/refreshLoad.md:
-    beta: false
+    beta: 'false'
     description: This operation refreshes the loading status of a specific collection.
     sidebar_position: 19
     type: docx
     token: Jc43d397doxCRkxal2XcQ1Wyn2g
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2621,13 +2730,13 @@ metadata:
       - refreshLoad()
       - nodejs30
   Management/releaseCollection.md:
-    beta: false
+    beta: 'false'
     description: This operation releases the data of a specific collection from memory.
     sidebar_position: 20
     type: docx
     token: UxOXdeKF1oOIBuxTjPhcKBtPnRb
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2641,7 +2750,9 @@ metadata:
       - releaseCollection()
       - nodejs30
   Management/getCompactionStateWithPlans.md:
-    description: This operation gets the compaction states of a targeted compaction ID, including merge plans showing which segments will be combined.
+    description: >-
+      This operation gets the compaction states of a targeted compaction ID,
+      including merge plans showing which segments will be combined.
     type: origin
     added_since: v3.0.x
     last_modified: v3.0.x
@@ -2671,7 +2782,9 @@ metadata:
       - cloud
       - nodejs30
   Management/IndexDescription.md:
-    description: Describes one index on a collection, as returned by index-description operations.
+    description: >-
+      Describes one index on a collection, as returned by index-description
+      operations.
     type: origin
     added_since: v3.0.x
     last_modified: v3.0.x
@@ -2685,13 +2798,13 @@ metadata:
       - cloud
       - nodejs30
   Partitions/createPartition.md:
-    beta: false
+    beta: 'false'
     description: This operation creates a partition in the target collection.
     sidebar_position: 1
     type: docx
     token: PPLtdSbtfomgF1x5MHncKPgPnSf
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2705,13 +2818,13 @@ metadata:
       - createPartition()
       - nodejs30
   Partitions/dropPartition.md:
-    beta: false
+    beta: 'false'
     description: This operation drops a specified partition from the current collection.
     sidebar_position: 2
     type: docx
     token: BBmsddqZEozxWyxkoADcFfzpncW
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2725,7 +2838,7 @@ metadata:
       - dropPartition()
       - nodejs30
   Partitions/getPartitionStatistics.md:
-    beta: false
+    beta: 'false'
     description: This operation displays the statistics collected on a specific partition.
     sidebar_position: 3
     type: docx
@@ -2745,8 +2858,10 @@ metadata:
       - getPartitionStatistics()
       - nodejs30
   Partitions/hasPartition.md:
-    beta: false
-    description: This operation checks whether the specified partition exists in the specified collection.
+    beta: 'false'
+    description: >-
+      This operation checks whether the specified partition exists in the
+      specified collection.
     sidebar_position: 4
     type: docx
     token: TVWPdTw2WoPAJYxsbGMc7MX6nEf
@@ -2765,7 +2880,7 @@ metadata:
       - hasPartition()
       - nodejs30
   Partitions/listPartitions.md:
-    beta: false
+    beta: 'false'
     description: This operation lists the partitions in a specified collection.
     sidebar_position: 5
     type: docx
@@ -2785,13 +2900,15 @@ metadata:
       - listPartitions()
       - nodejs30
   Partitions/loadPartitions.md:
-    beta: false
-    description: This operation loads a specific set of partitions in a specified collection into memory.
+    beta: 'false'
+    description: >-
+      This operation loads a specific set of partitions in a specified
+      collection into memory.
     sidebar_position: 6
     type: docx
     token: Pyh3dttWKoBqcBx8FGhcArhAnqg
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2805,13 +2922,16 @@ metadata:
       - loadPartitions()
       - nodejs30
   Partitions/loadPartitionsSync.md:
-    beta: false
-    description: This operation loads the data of specific partitions into memory. This is the synchronous function that helps to ensure that the specified partitions have been loaded.
+    beta: 'false'
+    description: >-
+      This operation loads the data of specific partitions into memory. This is
+      the synchronous function that helps to ensure that the specified
+      partitions have been loaded.
     sidebar_position: 7
     type: docx
     token: VGofdSRi0o6EagxNkokc9Iinndf
     added_since: v2.4.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2825,13 +2945,15 @@ metadata:
       - loadPartitionsSync()
       - nodejs30
   Partitions/releasePartitions.md:
-    beta: false
-    description: This operation releases the partitions in a specified collection from memory.
+    beta: 'false'
+    description: >-
+      This operation releases the partitions in a specified collection from
+      memory.
     sidebar_position: 8
     type: docx
     token: Sqoed1lkwo8umixJJO1cvKIxnZc
     added_since: v2.3.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2845,13 +2967,15 @@ metadata:
       - releasePartitions()
       - nodejs30
   Snapshot/createSnapshot.md:
-    beta: false
-    description: This operation creates a snapshot for a collection. A snapshot captures the current state of a collection and its data.
+    beta: 'false'
+    description: >-
+      This operation creates a snapshot for a collection. A snapshot captures
+      the current state of a collection and its data.
     sidebar_position: 1
     type: docx
     token: NeUFdr0OXo90RExodnccqc3OnYU
     added_since: v3.0.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2865,7 +2989,7 @@ metadata:
       - createSnapshot()
       - nodejs30
   Snapshot/describeSnapshot.md:
-    beta: false
+    beta: 'false'
     description: This operation retrieves detailed information about a specific snapshot.
     sidebar_position: 2
     type: docx
@@ -2885,13 +3009,13 @@ metadata:
       - describeSnapshot()
       - nodejs30
   Snapshot/dropSnapshot.md:
-    beta: false
+    beta: 'false'
     description: This operation deletes a snapshot for a collection.
     sidebar_position: 3
     type: docx
     token: DgiOdVOuLoKWFPxzKyucGV8Tnfb
     added_since: v3.0.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -2905,8 +3029,10 @@ metadata:
       - dropSnapshot()
       - nodejs30
   Snapshot/getRestoreSnapshotState.md:
-    beta: false
-    description: This operation checks the state of a snapshot restore job. Use the jobid returned by restoreSnapshot().
+    beta: 'false'
+    description: >-
+      This operation checks the state of a snapshot restore job. Use the jobid
+      returned by restoreSnapshot().
     sidebar_position: 4
     type: docx
     token: IHY0di5uzooBe8xOCJqci9vinNh
@@ -2925,8 +3051,10 @@ metadata:
       - getRestoreSnapshotState()
       - nodejs30
   Snapshot/listRestoreSnapshotJobs.md:
-    beta: false
-    description: This operation lists all snapshot restore jobs. You can filter by target collection name and database name.
+    beta: 'false'
+    description: >-
+      This operation lists all snapshot restore jobs. You can filter by target
+      collection name and database name.
     sidebar_position: 5
     type: docx
     token: TIXDdW1BmoPA3FxX0ONczHFqnKf
@@ -2945,7 +3073,7 @@ metadata:
       - listRestoreSnapshotJobs()
       - nodejs30
   Snapshot/listSnapshots.md:
-    beta: false
+    beta: 'false'
     description: This operation lists all snapshots for a collection.
     sidebar_position: 6
     type: docx
@@ -2965,8 +3093,11 @@ metadata:
       - listSnapshots()
       - nodejs30
   Snapshot/pinSnapshotData.md:
-    beta: false
-    description: This operation pins snapshot data to prevent it from being garbage collected. Use this to ensure a snapshot remains available for restoration.
+    beta: 'false'
+    description: >-
+      This operation pins snapshot data to prevent it from being garbage
+      collected. Use this to ensure a snapshot remains available for
+      restoration.
     sidebar_position: 7
     type: docx
     token: Bx6FdwVlUoqZjVxZwSFcnUr2nDe
@@ -2985,8 +3116,10 @@ metadata:
       - pinSnapshotData()
       - nodejs30
   Snapshot/restoreSnapshot.md:
-    beta: false
-    description: This operation restores a collection from a snapshot to a new or existing collection.
+    beta: 'false'
+    description: >-
+      This operation restores a collection from a snapshot to a new or existing
+      collection.
     sidebar_position: 8
     type: docx
     token: PpuUdB9bLoL1UUxfIH4cxXkXnSb
@@ -3005,13 +3138,15 @@ metadata:
       - restoreSnapshot()
       - nodejs30
   Snapshot/unpinSnapshotData.md:
-    beta: false
-    description: This operation unpins snapshot data, allowing it to be garbage collected when no longer needed.
+    beta: 'false'
+    description: >-
+      This operation unpins snapshot data, allowing it to be garbage collected
+      when no longer needed.
     sidebar_position: 9
     type: docx
     token: IjXedJe6poxhmAx6hFpcpNyJnsb
     added_since: v3.0.x
-    last_modified: "false"
+    last_modified: 'false'
     deprecate_since: false
     notebook: false
     keywords:
@@ -3040,8 +3175,10 @@ metadata:
       - cloud
       - nodejs30
   Vector/count.md:
-    beta: false
-    description: This operation counts the number of entities that match the specified filtering expression.
+    beta: 'false'
+    description: >-
+      This operation counts the number of entities that match the specified
+      filtering expression.
     sidebar_position: 1
     type: docx
     token: NaOadUNSpo1EsIxPMSfc0R4Hnfb
@@ -3060,8 +3197,10 @@ metadata:
       - count()
       - nodejs30
   Volume/VolumeManager.md:
-    beta: false
-    description: This class manages the volumes of a Zilliz Cloud project over the cloud control plane.
+    beta: 'false'
+    description: >-
+      This class manages the volumes of a Zilliz Cloud project over the cloud
+      control plane.
     sidebar_position: 1
     type: origin
     added_since: v3.0.x
@@ -3079,7 +3218,7 @@ metadata:
       - VolumeManager
       - nodejs30
   Vector/delete.md:
-    beta: false
+    beta: 'false'
     description: This operation deletes entities by their IDs or with a boolean expression.
     sidebar_position: 2
     type: docx
@@ -3099,7 +3238,7 @@ metadata:
       - delete()
       - nodejs30
   Vector/get.md:
-    beta: false
+    beta: 'false'
     description: This operation gets specific entities by their IDs.
     sidebar_position: 3
     type: docx
@@ -3119,8 +3258,11 @@ metadata:
       - get()
       - nodejs30
   Vector/hybridSearch.md:
-    beta: false
-    description: This operation conducts a hybrid search across multiple vector fields with an optional scalar filtering expression and returns the merged, reranked results.
+    beta: 'false'
+    description: >-
+      This operation conducts a hybrid search across multiple vector fields with
+      an optional scalar filtering expression and returns the merged, reranked
+      results.
     sidebar_position: 4
     type: docx
     token: Ph9ldBswooKwebxKI9EcqSu4nlc
@@ -3139,7 +3281,7 @@ metadata:
       - hybridSearch()
       - nodejs30
   Vector/insert.md:
-    beta: false
+    beta: 'false'
     description: This operation inserts data into a specific collection.
     sidebar_position: 5
     type: docx
@@ -3159,8 +3301,10 @@ metadata:
       - insert()
       - nodejs30
   Vector/query.md:
-    beta: false
-    description: This operation conducts a scalar filtering with a specified boolean expression.
+    beta: 'false'
+    description: >-
+      This operation conducts a scalar filtering with a specified boolean
+      expression.
     sidebar_position: 6
     type: docx
     token: Nle5dNFMuoy3MgxGIFGcJDWtnpg
@@ -3179,8 +3323,12 @@ metadata:
       - query()
       - nodejs30
   Vector/queryIterator.md:
-    beta: false
-    description: This operation conducts a vector similarity search iteratively and returns results in batches. Use this instead of a single search() call when you need to process large result sets incrementally or when the total result count exceeds what a single query can return.
+    beta: 'false'
+    description: >-
+      This operation conducts a vector similarity search iteratively and returns
+      results in batches. Use this instead of a single search() call when you
+      need to process large result sets incrementally or when the total result
+      count exceeds what a single query can return.
     sidebar_position: 11
     type: docx
     token: YZ3GdmklAolLnux8LRhcw7hxnvd
@@ -3199,8 +3347,10 @@ metadata:
       - queryIterator()
       - nodejs30
   Vector/search.md:
-    beta: false
-    description: This operation conducts a vector similarity search with an optional scalar filtering expression.
+    beta: 'false'
+    description: >-
+      This operation conducts a vector similarity search with an optional scalar
+      filtering expression.
     sidebar_position: 7
     type: docx
     token: HYv3d0NiRoc09Bx4rz0cIhqknb5
@@ -3219,8 +3369,12 @@ metadata:
       - search()
       - nodejs30
   Vector/searchIterator.md:
-    beta: false
-    description: This operation conducts a scalar filtering query iteratively and returns results in batches. Use this instead of a single query() call when you need to process large result sets incrementally or when the total result count exceeds what a single query can return.
+    beta: 'false'
+    description: >-
+      This operation conducts a scalar filtering query iteratively and returns
+      results in batches. Use this instead of a single query() call when you
+      need to process large result sets incrementally or when the total result
+      count exceeds what a single query can return.
     sidebar_position: 9
     type: docx
     token: K5APdBqphoQG7vxU4P2ccr5Wnig
@@ -3239,7 +3393,7 @@ metadata:
       - searchIterator()
       - nodejs30
   Vector/upsert.md:
-    beta: false
+    beta: 'false'
     description: This operation inserts or updates data in a specific collection.
     sidebar_position: 8
     type: docx
@@ -3259,7 +3413,9 @@ metadata:
       - upsert()
       - nodejs30
   Vector/deleteEntities.md:
-    description: This operation deletes entities from a collection using a boolean expression or a filter.
+    description: >-
+      This operation deletes entities from a collection using a boolean
+      expression or a filter.
     type: origin
     added_since: v3.0.x
     last_modified: v3.0.x
@@ -3275,7 +3431,9 @@ metadata:
       - deleteEntities()
       - nodejs30
   Vector/getMetric.md:
-    description: This operation gets metric information from the Milvus system, including system info, statistics, or logs.
+    description: >-
+      This operation gets metric information from the Milvus system, including
+      system info, statistics, or logs.
     type: origin
     added_since: v3.0.x
     last_modified: v3.0.x
@@ -3322,7 +3480,9 @@ metadata:
       - cloud
       - nodejs30
   Vector/OutputTransformers.md:
-    description: Describes the per-datatype transformer functions applied to search results before they are returned.
+    description: >-
+      Describes the per-datatype transformer functions applied to search results
+      before they are returned.
     type: origin
     added_since: v3.0.x
     last_modified: v3.0.x
@@ -3396,7 +3556,9 @@ metadata:
       - cloud
       - nodejs30
   Vector/FunctionChain.md:
-    description: Builds an ordered chain of operations for a Milvus execution stage, passed to search, query, and hybridSearch via function_chains.
+    description: >-
+      Builds an ordered chain of operations for a Milvus execution stage, passed
+      to search, query, and hybridSearch via function_chains.
     sidebar_position: 1
     type: origin
     added_since: v3.0.x
@@ -3416,7 +3578,9 @@ metadata:
       - cloud
       - nodejs30
   Vector/Highlighter.md:
-    description: Defines the Highlighter union for post-processing search results, covering LexicalHighlighter and SemanticHighlighter options.
+    description: >-
+      Defines the Highlighter union for post-processing search results, covering
+      LexicalHighlighter and SemanticHighlighter options.
     sidebar_position: 10
     type: origin
     added_since: v3.0.x
@@ -3435,7 +3599,9 @@ metadata:
       - cloud
       - nodejs30
   Vector/OrderByFields.md:
-    description: Specifies one or more scalar fields and sort directions for ordering search or query results.
+    description: >-
+      Specifies one or more scalar fields and sort directions for ordering
+      search or query results.
     type: origin
     added_since: v3.0.x
     last_modified: v3.0.x
@@ -3497,7 +3663,7 @@ exclude:
   - Snapshot/getExportSnapshotState.md
   - Snapshot/restoreExternalSnapshot.md
 milvus_values:
-  endpoint: "'localhost:19530'"
+  endpoint: '''localhost:19530'''
   token: root:Milvus
   example_endpoint: http://localhost:19530
 cloud_pages:
