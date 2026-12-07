@@ -688,8 +688,12 @@ async function testFetchSourceTokensSweepsOnceAtBatchBoundary() {
   tokenFetcher.prototype.token = async () => 'tenant-token';
 
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lark-batch-sweep-'));
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = message => warnings.push(String(message));
   try {
     const scraper = new larkDocScraper('', '', 'none', tempDir);
+    scraper.routingContext = { aliasesByToken: new Map([['alias-docx-token', 'rec-shared-1']]) };
     let syncedSweeps = 0;
     const originalSweep = scraper.__replace_reference_synced_blocks.bind(scraper);
     scraper.__replace_reference_synced_blocks = async () => {
@@ -697,16 +701,38 @@ async function testFetchSourceTokensSweepsOnceAtBatchBoundary() {
       return originalSweep();
     };
 
+    // One dangling shared-alias synced block in the source dir, as in #1872.
+    fs.writeFileSync(path.join(tempDir, 'dangling.json'), JSON.stringify({
+      obj_type: 'docx',
+      token: 'dangling',
+      title: 'Dangling alias embed',
+      blocks: {
+        items: [
+          { block_id: 'blk-page', block_type: 1, children: ['blk-embed'] },
+          {
+            block_id: 'blk-embed',
+            block_type: 50,
+            parent_id: 'blk-page',
+            reference_synced: { source_document_id: 'alias-docx-token', source_block_id: 'blk-src' },
+          },
+        ],
+      },
+    }));
+    const aliasWarnings = () => warnings.filter(message => message.includes('[shared-alias]'));
+
     // Three real fetch() calls, none of which may sweep on its own.
     await scraper.fetch_source_tokens(['token-a', 'token-b', 'token-c']);
     assert.equal(syncedSweeps, 1, 'fetch_source_tokens must sweep once for the whole batch');
+    assert.equal(aliasWarnings().length, 1, 'A token batch must warn once per dangling block, not once per token');
 
     // Single-token and full fetches keep the original one-sweep-per-fetch behavior.
     await scraper.fetch(false, 'token-d');
     assert.equal(syncedSweeps, 2, 'A direct fetch() must still sweep');
     await scraper.fetch(true);
     assert.equal(syncedSweeps, 3, 'A full fetch must still sweep');
+    assert.equal(aliasWarnings().length, 1, 'Repeated sweeps of an already-handled block must stay quiet');
   } finally {
+    console.warn = originalWarn;
     tokenFetcher.prototype.fetchToken = originalFetchToken;
     tokenFetcher.prototype.token = originalToken;
     fs.rmSync(tempDir, { recursive: true, force: true });
