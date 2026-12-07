@@ -360,8 +360,7 @@
             "summary": "モデル統合の取得",
             "description": "認証情報をマスキングしたモデルプロバイダー統合の詳細を取得します。"
           }
-        },
-        "x-next-channel": "include"
+        }
       },
       "put": {
         "summary": "Update Model Integration",
@@ -705,7 +704,6 @@
             "description": "既存のモデルプロバイダー統合の名前、説明、または認証情報を更新します。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "Fields to update on the model integration.",
           "content": {
@@ -1025,8 +1023,7 @@
             "summary": "モデル統合の削除",
             "description": "ID でモデルプロバイダー統合を削除します。"
           }
-        },
-        "x-next-channel": "include"
+        }
       }
     },
     "/v2/model-integrations": {
@@ -1502,8 +1499,7 @@
             "summary": "モデル統合の一覧表示",
             "description": "プロジェクト内の表示可能なモデルプロバイダー統合を（認証情報をマスキングして）一覧表示します。"
           }
-        },
-        "x-next-channel": "include"
+        }
       },
       "post": {
         "summary": "Create Model Integration",
@@ -1829,7 +1825,6 @@
             "description": "OpenAI、Cohere、Voyage AI、SiliconFlow、Hugging Face 用のプロジェクトスコープのモデルプロバイダー統合を作成します。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "Model integration details and credentials.",
           "content": {
@@ -2180,7 +2175,6 @@
             "description": "保存された統合を作成または変更せずに、モデルプロバイダーの認証情報を検証します。"
           }
         },
-        "x-next-channel": "include",
         "requestBody": {
           "description": "Provider and credentials to validate.",
           "content": {

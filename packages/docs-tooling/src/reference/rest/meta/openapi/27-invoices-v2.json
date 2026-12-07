@@ -1156,8 +1156,7 @@
             "summary": "請求書 PDF のダウンロード",
             "description": "指定した請求書の PDF ファイルを、JSON の `data` フィールドに格納された Base64 エンコード文字列としてダウンロードします。"
           }
-        },
-        "x-next-channel": "include"
+        }
       }
     }
   },
