@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "page_id": "use-geometry-field",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "use-geometry-field",
+    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "en_path": "content/en/guides/tutorials/development/schema/use-geometry-field.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/use-geometry-field.json",
+    "file_sha256": "a047353e29f97f75c1fd4d3df36e3d8b4254e81a7fb8cf764b608a83936810e9",
+    "channels": {
+      "current_sha256": "96f3660d3272e261a71dc580e2be479abc49b1107e5406210698a0cf9839ff7e",
+      "next_sha256": "96f3660d3272e261a71dc580e2be479abc49b1107e5406210698a0cf9839ff7e"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "3d0d3409164325079996c3ec770435c4542597082e372bc610c60c431f6ff7b0",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-07T15:25:07.112Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "83c2b22e95a034d8bc1644c11808b7af8061acf06d4f7eb6c1a279893cf82ed8",
+      "zh_sha256": "2d67ad5791189f77ae9f5a28359648ba1fe19f7c17df4b70735ae759f8f9281d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-is-a-geometry-field",
+      "en_sha256": "85515b489ab1b1d6e06ee712cabc621f31f11b72ba5e8dd4b2d8999d8841af39",
+      "zh_sha256": "cbbbf923e4562b1068efbb2ceb0e9c3f9828985d9ac22449e2b7d4d1d6c40aa5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "basic-operations",
+      "en_sha256": "c9cdda10f1a6f812dbf5d00a6f45108e86d4d5a62736c290460e2af1c7267edd",
+      "zh_sha256": "cf06d61482a1506341faf3c979e15f3b0ea0bac15d8ff69bed85e3790316d2a2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "step-1-define-a-geometry-field",
+      "en_sha256": "51159220184950381092431f13e8418bd17f00b4cdccbaef7538999d3f49ae70",
+      "zh_sha256": "0aef461c3fabcc76b6e6234d88f75750b280f99838b9f8e493a188eb311a4c39",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "7ab92a8d1eb9ffdd0762d8492fa65a9f35790408af42f134b6642610955dcba4"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "bbe3b6099cdd4c39ead9bfedebfbc1091591479f2186ffb2d108c206b8680fa7"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "5ac5eedb08ab6d0a0aced017e53dee2d362febd59f90060d1291f25dcb2440d3"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "ff5cd20cc65acb5c0abf36682438bdbeb05c61409f9892ef2618b09e03c6eabe"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "1986829f7c127f74e626c83f2872eeae852bf4b2d6f15825d4f0144a0dca0216"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "99f53be34eb4e92b04bcc75a3bb9c791874ea75f18e22195ecd69f4164110974"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "9058e2099c26db1f465b60efca801e2f271b9c470e93e8655f42c3322da121d6"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "89e0b8a9eff2667730d0cc8dda5e863c64eae2c2d2c62bec1735074bc631b18c"
+        }
+      ]
+    },
+    {
+      "anchor": "step-2-insert-data",
+      "en_sha256": "3e8227e5841c37e4ed81c79d95fbd685900bfe933c4b4e73dd554e2ca462c9a0",
+      "zh_sha256": "243f7991645b6742f0cfa0e4df3298993f5f59b44f680a4f2f9711a6411dd538",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "07b7a3f929f758ad37344ff56f776cb782442fbc52990aaaf5fb2fcb2656e8d6"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "a4c9697a724ddc593108a54a8ffa753867844d3904b8b6b6aff600aa5680e210"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "5c0db8a93926340e984c9d8e68e20c6f3361c1c850184e189fd29cedf8d93c9c"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "c67cfbb74a0acf4120fda6a009605e423d188da1f05bc2fae65502e02483a818"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "e54dba5c2a9ebbee0ccee196ca6cd0febf538999c8ea05d0a3f02a29a30c89d6"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "9609edf348b341538b2f305b4ddf140bb92da4d0b7e283834ed865d4d0594f4f"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "b1d2698cb6ef3580ba6318107db8f81c5afc5fb23454265b99a8bd47c1794be7"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "b2e7b2a205ee76bdd043af4385a0b59b8677f34cada29cf1276e30228187868c"
+        }
+      ]
+    },
+    {
+      "anchor": "step-3-filtering-operations",
+      "en_sha256": "4787987922020c58b8a98d853d9f714f6c5d12dfed18290abfc12199c50c5143",
+      "zh_sha256": "28d1bb2ab6badecdd6198cb414e42aa391ed36f761ed5c1e9607cb26eed719bf",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "0c8338825a0b00caf61d4960c3e72c068f1f388f1f9e4dee6364f3ecbbcf0ccc"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "8f99e107062ae9c29ff926c1d8ccae282a943aeae61051deb8d0aae937f34b61"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "910783ecd169b757ebdd0641978fe840e53b0ca6034cea23b9b0d47e985e4923"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "74d86e75a3885eb220c521d8d62ba041a1dc5ed16225ab1976ddd48b1bc24228"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "440bc02a3c7bf7ece6ebf02d53ba39dc2e789d7f9559ad7d0cf7afcac4ddf434"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "560f6254f631a5817f7882c4009f1973df468c851725017275f72f6d5b611300"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "4f4c35fd8e7457b90bd3a8e0491d56ef6823155190c09228d6a5609edda60307"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "45a15cb2461084a861b945f8ada7ebcba4199d4ab76cf3e5a07cd59ef09308db"
+        }
+      ]
+    },
+    {
+      "anchor": "define-filter-expressions",
+      "en_sha256": "32243efb79be0e9a55454853dd64dfdf7dcef2ed20dd8c9b4ae99b6488ddc1b2",
+      "zh_sha256": "d776c755936f1a44d90e49cde901a92a80f63d337f68a4956776269824a05b22",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example-1-find-entities-within-a-rectangular-area",
+      "en_sha256": "ffe3e8711fffae0d3b41b6afe36905e769f6fad0fc4f95b5642e04c4d6eb451e",
+      "zh_sha256": "1d54aa4229bd9a70f3a864471f45cb8a853e5957104f436fc1af590adb66c5d5",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "fa1b2dfe8855cd02b42bc092fe1db7bac24536dca48028358e36b2f7d585d410"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "e4176d94375bdd5ac7c8cc4441c92358b39ec1626d90b4f916582b4a16370ec1"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "3365c24fb23de6a8b9ef5e097594a7a5ea054016c45e7e608a40361ff217e7ab"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "0cc895accf4fb78bae9f984f49beeaf6a7e0e63bbd33447f556338e4b1a77498"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "5ad7a31a012fe84427ba1ea551d42c1ca9912b9c848d4f5ece10b459446ce276"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "b175f6767d0967604e4a96c901ce9bb0e265f73893ca80f1c3587bcfe0b2f709"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "ebf92048c667166953a866a3e22d1ca8cea6e5539c08cc7b4f44fe9f0b07b5eb"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "89d9a64f694f61130a70242df1e412f104352ca9cec16bbbf9a905c41b97aaba"
+        }
+      ]
+    },
+    {
+      "anchor": "example-2-find-entities-within-1km-of-a-central-point",
+      "en_sha256": "460ab63582f584546729ebd710d3f3dd04741ecea0f6784aeb7dc9f7cbd6ddf9",
+      "zh_sha256": "5ee5c1516e19e9ccd812f0b5281503e214988f3331528d5faf70fd6bffc72cc5",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "2ae22552203d02b986a4fcc630c1db0000fbd43edc6a4c94cd9a2ed8cd803798"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "a319e8ba1153af780f75bac445b70df6a4166d28a9352875b60f182993c82069"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "aa65b812dc64960a62315a42549e0e296cb85c33816721e70ea8a43c0055492d"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "1b28896586651cdaedf2cecb45f1460ec4706acac0bc0d03a92a26e49578f300"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "07356c2ead25aa6bbc36c695679d6a998cfd7a29cf7907f6c4eb8902e2e4ec2a"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "6b0a55362bc4f4445a27bc21ae8a79bfe4e799c7b0ca84f7e3c30c6201349458"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "ca69ee8de975ef1f0927ac5884965f1060dd4eea7ea023cdec6769a351cb200c"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "d946844f1ace209083a3d1ef2f03d116e533564bb2569a32fea5fd41bdc79183"
+        }
+      ]
+    },
+    {
+      "anchor": "example-3-combine-vector-similarity-with-a-spatial-filter",
+      "en_sha256": "7066a9ed53629ca6d129f714b27c93ecab724f25aff4e40b65ee20c3c24cc275",
+      "zh_sha256": "eb610572968d8381f0b08dda2bd533dd6cb2b0f20b0a7d4e09ca9013db613bec",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "26c8c2fb3560b3442de12d348f4d75300b3715882809158dc1ac426613d01126"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "38b64ea43fbfcc0b945b2f8f587c31620a52a25d6c2c178194c782614bf13fb9"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "1438400d4d939ff7bc4f3e4034853188d8d7160aa30d355211884a9867d7e8dd"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "7c324166234d40777b4a6338ba09c67064134b66dcf1781474c7ccbd830d55ae"
+        },
+        {
+          "lang": "c++",
+          "customized_for_zh": false,
+          "en_sha256": "1ae745d3843cc6acd8f79c9595ae2be0a75152f08162d5bd75ef59bff699c056"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "1c67765966fd3fa714bae5b6e1ab8c9b1e3bd76c5040ee67844312f7f3e1b3c3"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "afd9125a734110a42b2febe95612e4127c43b287b23621caba20711f81b48931"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "2236db2c2bbef9e5e008abe3e4d13834a4df288304a2c79976e1fbcf761f1a3d"
+        }
+      ]
+    },
+    {
+      "anchor": "next-accelerate-queries",
+      "en_sha256": "4344c2ff5d65bc29c1a0d3137caa5f24b54bd9b401e757e3ac04e48b78ae0e50",
+      "zh_sha256": "40d8677b4b45287147fe7d2a8a4b32d2cb73fb4580f9a2fdad4f5eae9e506059",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "0221597ee292ba78e4aaa0781ff7920112ac8f154d86764ff75835a272b1c2ae",
+      "zh_sha256": "26aef60cd764267c9da4ef31641d98dbb481d0989090b362f8e907580d65c29b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "If-Ive-enabled-the-dynamic-field-feature-for-my-collection-can-I-insert-geometric-data-into-a-dynamic-field-key",
+      "en_sha256": "4d62089eb24d7496478a85e38ea39801c57abca20200599a7962033605adaaa1",
+      "zh_sha256": "c0ee0e85f560d0fb375b46e2a66ecb634a9f9afcb5ea17a2d3613d3ecd986e62",
+      "code_blocks": []
+    },
+    {
+      "anchor": "Does-the-GEOMETRY-field-support-the-mmap-feature",
+      "en_sha256": "1ddf01cf990083fc6c0805f16a89594f07865d38f7861c5e794770191c6f6702",
+      "zh_sha256": "2f4f6941375cdafa136bce08140ac5e7a77b7dc4f2538af966b08e81b929fb91",
+      "code_blocks": []
+    },
+    {
+      "anchor": "Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value",
+      "en_sha256": "e4f1bf96344621d1ed0cb3a2bc95c335942d5813d03f4efa1ab2b60664987a7f",
+      "zh_sha256": "4ea54cc42ea942c10d3eae538d5af81a2096e5176146def17c55124f82f01992",
+      "code_blocks": []
+    }
+  ]
+}

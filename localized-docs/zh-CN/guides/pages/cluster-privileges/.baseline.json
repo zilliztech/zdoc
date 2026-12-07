@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "page_id": "cluster-privileges",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "cluster-privileges",
+    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "en_path": "content/en/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/cluster-privileges.json",
+    "file_sha256": "205253095ccc3801a58699a31ad2f73cef66889e6b47ec0e5be71a1e5635f2a7",
+    "channels": {
+      "current_sha256": "bf5696346b17dd4b4ddc1a698176b54bd355bd712cd2772de8ddd6b04123ae13",
+      "next_sha256": "bf5696346b17dd4b4ddc1a698176b54bd355bd712cd2772de8ddd6b04123ae13"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "ed62b6b19d8c723f8a744ab89fa270764568947f7aa2ee094a930d3c62af423b",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-07T15:25:17.743Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "8baf1e9042c0e168d542d99a3bf3e1f121725f1fa4905c986e3cf567914c924f",
+      "zh_sha256": "d8be122a3644c9e6920406b5a1f335a968c8405828fe19dc5790a0b64ad8f4e9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "privilege-group",
+      "en_sha256": "a67f30f49cc879acd12a31e979ac1213ec404b0753462037e2449ba0bf1afd86",
+      "zh_sha256": "5205c7c2a5979cce758abc01d5ea47cd2279622457b44970b47f8b1722eceb72",
+      "code_blocks": []
+    },
+    {
+      "anchor": "built-in-privilege-groups",
+      "en_sha256": "a7637ed17a1ca9241bae8fedb26c3b99dfe48292e76c7bbcde0b801716bb00b3",
+      "zh_sha256": "48455e5441b4e918a6e3dafe5e45ea28987bc0cbba05eceb77ca881d8ae078ca",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection-level-privilege-groups",
+      "en_sha256": "63ca68df6042127b67539ba9b963312a4bcc344862d000e6f30901c4dc9df6d3",
+      "zh_sha256": "ec989960006f5ec23a51512075e434063debeda78e1c62b510a14066f217c7fc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "database-level-privilege-groups",
+      "en_sha256": "e02bd678e4a7313010b32f35bd48e6862d6efd1b5ca4246ab4c4b2ae586901e4",
+      "zh_sha256": "5b667a239771b51080ec282e07b2cacd74d9b26b3ef530e0cd29dd3bdb0e0c75",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cluster-level-privilege-groups",
+      "en_sha256": "833f3e539d4736c25c846257fd4cab378a2a91b9f73de818ee0a08ff1e2663c9",
+      "zh_sha256": "5639f43f0590faac5b486cf58e8e2a8b1fda369dd2977c49b644eecc645f6a5d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "custom-privilege-group",
+      "en_sha256": "a7dfc515818412837cb91fa63c90fceafa4e3cf18817454ae820b62ef8492668",
+      "zh_sha256": "d0714d015703e4e29681c60dcfffc2db98ddbc01e337b752d40fc72c6beaba92",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-custom-privilege-group",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "d109318c0be6c67f11a3ffa3b9fb94782a1913f8e0c672dcb860006179462ed8",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "e9d87bac46163880cc6c53fd5b58d5835e5ca94501f839f17c1d547b6f86bb0e"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "c422b7f9444f2d82a9ba488128a30876c76406975dd888fb776feb96a1233742"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "869214e492030c782dff3bd1bd39a5bfa583f3b5221def3212bbadc7fc70e451"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "35a2b26fd6cf4f350d49f9cb07c6333ff31be12ccce580db6a82e8d22963719b"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "f1a68b85deea19665683bc6db7dfb307c7d14c7a0acf1ac05f886c9552d3f0dc"
+        }
+      ]
+    },
+    {
+      "anchor": "add-privileges-to-a-custom-privilege-group",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "02cd7b2b164d36f9cb89cc1bd1b4d5fda651f8fe48a875315627d0da38ee7c5c",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "ad99b6c4bb2f5f77e85e9fcd208abc8dfd4f84de046b2531371a6a6712ddee41"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "9513dc661a45021c59197f5cbe6138b6e27e0734fad021d3e08ee35feb288566"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "2ce9f9ca9672094d0f157072908d4816704a88d6a50f1355898da292e3cf7f35"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "344128fa2888b6e2a2194d5e2bb79bc32c441caac37f2b01d316b4c8649a1cc6"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "738e2d12f0203f4e1e3b5883946368ee923a25e1adb3a2bc436bc8f29f9691aa"
+        }
+      ]
+    },
+    {
+      "anchor": "remove-privileges-from-a-custom-privilege-group",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "6b447843456c69a3ba68044e057dbb86ed776bf992f313e7edefd6b06301dcb2",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "edf7ac1de6985c7ba9e1d965d7c0f80be9b160b438255be233066315491fe493"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "f678276a27bab2409581ac6a6c73d12a31a3c29c5836e1e95946181436e2a843"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "a10d5886f020db184cd7bebe2ec3c7327405aca3c32c7804fb4924e120dbd3f4"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "d6b30c26c98e61af24e2bbd425ee4efc39cd6b985dfafd165ff3e6ac242c9d0b"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "f9f88ed0f03e6b99afe193abca66e2937aa2b68beaf1cfc9d35ee27f9bda019a"
+        }
+      ]
+    },
+    {
+      "anchor": "list-privilege-groups",
+      "en_sha256": "d1c2b0ed1365316bd5a4e38de30ef9be8109791b5e8dfeb5a8a4d945b70fd6ed",
+      "zh_sha256": "8defca2e3ea091e0782cc687eab48ee9f05ecd4470855e08a18f03f44ba94830",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "4571ff9e9e64c92751ad9c921b5991e5ab5c68c7711f29f0736b2eca610b3312"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "20ac8eaf2880f8c3cbd53ebaa3e1829018cc59353b8f8f112e0fee411cc43127"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "82eb68eadf764caf5a21b3d696aee43f354a7df27292aa5fce2246788a8ab5be"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "95bf0976368a695e8ae787edeaf12f2ee780b832c76ed1601d2b0bb39d04f793"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "eca34e04df4ef6b23eae27ef6f29aa4de4bfb5d943fadcaa9761304ab967ce68"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "9ce623032a5f34982e3be5b25409252c7dafed371a173f4dd53be333481ffa8b"
+        }
+      ]
+    },
+    {
+      "anchor": "drop-a-custom-privilege-group",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "9b6ad635be085d45a4245519095fde8f50e9370012c224e07913d00fad4caca3",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "ac193dcd890ed044db86844c347451fad2b1c0138d66597fde007f9b9f45c024"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "de0d721ee4693c54c315d12df8c3b20331335b892d51976aa6aa9b0e2af5e24c"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "0dac41883df1b4fbd25420c6934d9406f26d14ff788a9be08ff18b1775826f36"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "ffafbaad2a10c5760a9d487b3608f9267f577acae2309be45d5716c4c9d465e2"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "5c6557f5524200035b7e49aeba3258410bbc6a4203d407714c18b96cb096bbed"
+        }
+      ]
+    },
+    {
+      "anchor": "all-privileges",
+      "en_sha256": "28e0557413894025cacb31eba5ce2b8dbf51c5a402115961b7d61c1d5bcab910",
+      "zh_sha256": "0e08ad79ee04bfe88e06507750ec537619a8784b20ad94a41886209f0bd2950c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "database-privileges",
+      "en_sha256": "b146750f2797f03b77785a7fa170639357ca0ce56b643392b9924c4b337ecfd3",
+      "zh_sha256": "d465ea610834e5142f362b52daa2842ac75461fb4950b4a5b2ac91236e98405c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection-privileges",
+      "en_sha256": "0f52920a2c38fe19932d94b19b9fccd4d0523dad138854703380cec6d6638351",
+      "zh_sha256": "8a2ea51b220f095cf0937555ad24faf5bbbc4bf18cb077bf6a0f285dca54edf2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "partition-privileges",
+      "en_sha256": "cef7ce69bd2435ee3d6276b47a4facbcf9ca662c874a33047bba2cb2a4ee5c3e",
+      "zh_sha256": "1491824579ef28e1af2fb5a1b6b5bf59dbf728381ba81f27755a6f7f3dbab1f3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index-privileges",
+      "en_sha256": "0971c2ee08d6f3cec874bdad314fbd6355b16fabc7e0584ab343ded66c108b58",
+      "zh_sha256": "996430cb2d43eea3ee2a4ee93e0de26b463102b6f7b1a5174c6687186145532f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "resource-management-privileges",
+      "en_sha256": "272e66161eb7e6dc57cc8ed0617b27db58dc0063cfd90f3a8fe966681d4990ce",
+      "zh_sha256": "f61d32d28800254c0cf718314c52c84d64bd941a7536fc8cb4fedf0d2e85f6f2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "entity-privileges",
+      "en_sha256": "3704522c32b6aff538cfb59d38c706c46f09c88da362ccd4fb135ceb413bd519",
+      "zh_sha256": "85e6a132c32d0d362d215bf95e1fdce3cabfe8d136432e15f8a381df56df633a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "rbac-privileges",
+      "en_sha256": "8203172aeb51b84c90ef3a8b2c5aa05a7a19caf5bf27aed5ad46ce292d6a65a7",
+      "zh_sha256": "41eeb6b12e11dfa3c00015a76656bba5cff39e634fc46697612d9b0b651f1bbc",
+      "code_blocks": []
+    }
+  ]
+}
