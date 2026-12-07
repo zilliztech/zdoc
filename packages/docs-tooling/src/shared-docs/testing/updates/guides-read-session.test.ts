@@ -221,14 +221,17 @@ it('evicts raw bytes by reachable entry and byte bounds and bypasses oversized v
   expect(await session.readCommitted(root, entry(6000), 'raw')).toEqual(await session.readCommitted(root, entry(6000), 'raw'))
   expect(observation.counts.blob - before).toBe(2); session.dispose()
 }, 120000)
-it('evicts snapshot records and yields to pending timers during fully warm traversal', async () => {
+it('evicts snapshot records and yields to pending immediates during fully warm traversal', async () => {
   await synthetic(200); const session = createGuidesReadSession(retain)
   for (let n = 1; n <= 129; n++) await session.inventory(root, oid(n), ['site/en'])
   const before = observation.counts.inventory; expect(await session.inventory(root, oid(1), ['site/en'])).toEqual([])
   expect(observation.counts.inventory - before).toBe(1)
   await session.history(root, oid(200), [])
-  let fired = false; const timer = setTimeout(() => {fired = true}, 0)
-  try {await session.history(root, oid(200), []); expect(fired).toBe(true)} finally {clearTimeout(timer); session.dispose()}
+  // The traversal yields with setImmediate every 16 nodes, so a pending
+  // immediate queued here runs before its continuation. A setTimeout(0) would
+  // be decided by the timers phase instead and made this case flake.
+  let fired = false; const handle = setImmediate(() => {fired = true})
+  try {await session.history(root, oid(200), []); expect(fired).toBe(true)} finally {clearImmediate(handle); session.dispose()}
 }, 30000)
 it('bypasses oversized parents and snapshots, and reaches snapshot byte eviction before its entry cap', async () => {
   const f = await synthetic(100), session = createGuidesReadSession(retain)
