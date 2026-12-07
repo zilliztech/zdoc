@@ -51,6 +51,10 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // The cloud-pages refresh lane pushes one refresh branch per candidate with a PAT
   // and opens a master PR; it never pushes master or dev.
   ['shared-docs-cloud-pages-refresh.yml', new Set(['lane'])],
+  // Discovery pushes one config-proposal branch per unconfigured group with a PAT and
+  // opens a draft master PR; it never pushes master or dev, and only after a human merges
+  // does the group gain a cloud-source surface.
+  ['shared-docs-cloud-discovery.yml', new Set(['discover'])],
   // The proposal adjudication executor (CA-WP7) applies a human's PR-comment decision and
   // pushes it to that candidate branch only. The push lives in the internal reusable
   // workflow because the per-lane concurrency lock is computed from the PR branch, which
@@ -67,9 +71,13 @@ const publishingWorkflows = new Set([
   'translate-codex.yml',
   'sync-master-tooling-to-dev.yml',
   'repair-fetch-dev.yml',
-  // The refresh pushes its own branch and opens a draft PR with the built-in
+// The refresh pushes its own branch and opens a draft PR with the built-in
   // GITHUB_TOKEN, so it carries a real contents: write ceiling now.
   'rest-upstream-refresh.yml',
+  // Discovery opens its own branch and draft PR with the built-in GITHUB_TOKEN (author
+  // github-actions[bot]) and dispatches the validation workflows explicitly, so it carries a
+  // real contents: write ceiling like the REST refresh lane.
+  'shared-docs-cloud-discovery.yml',
 ])
 
 const minimumNode24ActionMajors = new Map([
