@@ -1,10 +1,10 @@
 # guides Incremental Fetch Plan
 
-Generated: 2026-12-06T13:47:22.341Z
+Generated: 2026-12-06T18:27:17.653Z
 Mode: incremental
 Build env: uat
 Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
-Previous snapshot: 2026-12-06T13:47:22.341Z
+Previous snapshot: 2026-12-06T18:27:17.653Z
 
 ## Summary
 
