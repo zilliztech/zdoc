@@ -487,8 +487,15 @@ class larkDocWriter {
         const result = { nextRefTargetTokens, byRetiredToken, byNextToken }
 
         let allSources = []
-        if (this.sourceIndex && typeof this.sourceIndex.allSources === 'function') {
-            allSources = this.sourceIndex.allSources()
+        if (this.sourceIndex) {
+            // An immutable source index is the writer's only source when one is
+            // supplied: the sidebar contract requires find/findAnyToken/
+            // findBaseSourceMeta, so an index without the allSources() enumeration
+            // surface simply has no pairing data. Re-reading docSourceDir here
+            // would bypass the index (and its frozen snapshot) entirely.
+            if (typeof this.sourceIndex.allSources === 'function') {
+                allSources = this.sourceIndex.allSources()
+            }
         } else if (this.docSourceDir && fs.existsSync(this.docSourceDir)) {
             for (const file of fs.readdirSync(this.docSourceDir)) {
                 if (!file.endsWith('.json')) continue
