@@ -193,14 +193,6 @@ Once the resume operation is successful, a job record will be generated. You can
 
 ## Upgrade cluster for preview features\{#upgrade-cluster-for-preview-features}
 
-<NextChannel action="exclude">
-
-To try the latest preview features, you need to upgrade the compatible Milvus version of your dedicated cluster.
-
-</NextChannel>
-
-<NextChannel action="include">
-
 To try the latest public preview features on an existing Dedicated cluster, upgrade the cluster’s compatible Milvus version by following the demo below.
 
 If you are creating a new Dedicated cluster, you can select a public preview Milvus version during creation without upgrading afterward. For details, see [Create Cluster](/docs/create-cluster).
@@ -214,8 +206,6 @@ If you are creating a new Dedicated cluster, you can select a public preview Mil
 - Before upgrading, check your SDK version and update it if needed. For compatible SDK versions, see [SDK Compatibility](/docs/install-sdks#sdk-compatibility).
 
 </Admonition>
-
-</NextChannel>
 
 ![upgrade-to-preview-version](https://zdoc-images.s3.us-west-2.amazonaws.com/upgrade-to-preview-version.png "upgrade-to-preview-version")
 
@@ -235,25 +225,11 @@ If you are creating a new Dedicated cluster, you can select a public preview Mil
 
 If you need to convert an existing cluster to a [global cluster](./global-cluster-explained), follow the steps below.
 
-<NextChannel action="exclude">
-
-<Admonition type="info" title="Note">
-
-Global clusters are compatible only with Milvus 2.6.x. You cannot convert a regular cluster that is compatible with Milvus 3.0.x to a global cluster.
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <Admonition type="info" title="Note">
 
 Global clusters are compatible with Milvus 3.0.x.
 
 </Admonition>
-
-</NextChannel>
 
 <Supademo id="cmm5p53sh3hogdtfhemesjhv0" title=""  />
 

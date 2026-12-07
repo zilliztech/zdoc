@@ -1901,28 +1901,19 @@ module.exports = [
                 "type": "doc",
                 "id": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
                 "label": "Monitor Lake-Search Clusters",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters"
               },
               {
                 "type": "doc",
                 "id": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
                 "label": "Lake-Search Metrics Reference",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference"
               },
               {
                 "type": "doc",
                 "id": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
                 "label": "Understand Lake-Search Usage",
-                "key": "doc:tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/management/clusters/on-demand-compute/understand-lake-search-usage"
               }
             ]
           }
@@ -2378,10 +2369,7 @@ module.exports = [
             "type": "doc",
             "id": "tutorials/management/access-control/manage-service-accounts",
             "label": "Manage Service Accounts",
-            "key": "doc:tutorials/management/access-control/manage-service-accounts",
-            "customProps": {
-              "channel": "next"
-            }
+            "key": "doc:tutorials/management/access-control/manage-service-accounts"
           }
         ]
       },
@@ -2400,10 +2388,7 @@ module.exports = [
             "type": "doc",
             "id": "tutorials/management/authentication/manage-api-keys",
             "label": "API Keys",
-            "key": "doc:tutorials/management/authentication/manage-api-keys",
-            "customProps": {
-              "channel": "retire-in-next"
-            }
+            "key": "doc:tutorials/management/authentication/manage-api-keys"
           },
           {
             "type": "doc",
@@ -2416,15 +2401,6 @@ module.exports = [
             "id": "tutorials/management/authentication/multi-factor-auth",
             "label": "MFA",
             "key": "doc:tutorials/management/authentication/multi-factor-auth"
-          },
-          {
-            "type": "doc",
-            "id": "tutorials/management/authentication/manage-api-keys-next",
-            "label": "API Keys",
-            "key": "doc:tutorials/management/authentication/manage-api-keys-next",
-            "customProps": {
-              "channel": "next"
-            }
           }
         ]
       },

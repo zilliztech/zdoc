@@ -7,9 +7,6 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: next
-sidebar_custom_props:
-  channel: next
 description: "Use the Zilliz Cloud console to monitor a Lake-Search cluster's activity, investigate individual requests, and review the requests associated with a compute run. These views help you distinguish the time spent preparing resources from the time spent processing a request. | BYOC"
 type: origin
 token: NcIMw9y7Wi8O6BkRc7HcBbbrnPg

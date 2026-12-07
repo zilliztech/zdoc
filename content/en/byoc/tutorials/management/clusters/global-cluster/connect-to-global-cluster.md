@@ -108,19 +108,6 @@ The following table compares SDK connection with RESTful API connection.
 
 ### Check SDK Version\{#check-sdk-version}
 
-<NextChannel action="exclude">
-
-Before you start, ensure you have [installed](./install-sdks) SDKs and also ensure your SDK meets the minimum version requirement.
-
-| SDK | Minimum Version |
-| --- | --- |
-| Python | `2.6.9` |
-| Java | `2.6.14` |
-
-</NextChannel>
-
-<NextChannel action="include">
-
 Before connecting to a global cluster, install an SDK compatible with the cluster’s Milvus version.
 
 For a global cluster compatible with Milvus 3.0.x, the following SDK versions are listed in the [SDK compatibility table](./install-sdks):
@@ -133,8 +120,6 @@ For a global cluster compatible with Milvus 3.0.x, the following SDK versions ar
 | Go | `3.0.0` |
 | C++ | `3.0.4` |
 | Rust | `3.0.3` |
-
-</NextChannel>
 
 ### Connection guide\{#connection-guide}
 

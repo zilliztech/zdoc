@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "This guide introduces the two types of platform users in Zilliz Cloud organization members and project users, and explains how to manage them. | BYOC"
+description: "This guide introduces the two types of platform users inn Zilliz Cloud organization members and project users, and explains how to manage them. | BYOC"
 type: origin
 token: XvTLwH1TEiEHdJksnyIcMCixnic
 sidebar_position: 2
@@ -22,7 +22,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # Manage Platform Users
 
-This guide introduces the two types of platform users in Zilliz Cloud: organization members and project users, and explains how to manage them.
+This guide introduces the two types of platform users inn Zilliz Cloud: organization members and project users, and explains how to manage them.
 
 ## Organization members\{#organization-members}
 
@@ -128,25 +128,11 @@ This is useful when checking why a member can access a project or why they canno
 
 Remove a member when they should no longer belong to the organization. Removing an organization member removes organization membership and direct role assignments in the organization.
 
-<NextChannel action="exclude">
-
-<Admonition type="danger" title="Notes">
-
-Upon removing a member, the corresponding personal API key will be immediately revoked and access will be denied. To prevent service disruption, please ensure that any personal keys utilized in your environments are replaced prior to removal. This action cannot be undone.
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <Admonition type="danger" title="Notes">
 
 Removing a member invalidates their personal API key, preventing applications that use it from authenticating. Before removing the member, update affected applications to use another valid credential. For production applications and automated workloads, use a [service account](./manage-service-accounts) and its API key. Removing a member cannot be undone.
 
 </Admonition>
-
-</NextChannel>
 
 The following image demonstrates how to remove an organization user.
 

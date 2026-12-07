@@ -201,25 +201,11 @@ Once the resume operation is successful, a job record will be generated. You can
 
 If you need to convert an existing cluster to a [global cluster](./global-cluster-explained), follow the steps below.
 
-<NextChannel action="exclude">
-
-<Admonition type="info" title="Note">
-
-Global clusters are compatible only with Milvus 2.6.x. You cannot convert a regular cluster that is compatible with Milvus 3.0.x to a global cluster.
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <Admonition type="info" title="Note">
 
 Global clusters are compatible with Milvus 3.0.x.
 
 </Admonition>
-
-</NextChannel>
 
 <Supademo id="cmm5p53sh3hogdtfhemesjhv0" title=""  />
 

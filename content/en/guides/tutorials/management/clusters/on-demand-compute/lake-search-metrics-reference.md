@@ -7,9 +7,6 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: next
-sidebar_custom_props:
-  channel: next
 description: "This page describes metrics for Lake-Search databases and Lake-Search clusters. Use these metrics to monitor collection activity, compute readiness, request performance, and resource activity. | Cloud"
 type: origin
 token: Yvpwwtoywix0B6k3phVc5pQ0nSf

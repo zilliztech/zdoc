@@ -7,9 +7,6 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: next
-sidebar_custom_props:
-  channel: next
 description: "Lake-Search usage details help you understand the query and indexing compute usage included in an invoice. You can download usage details for an existing invoice as a CSV file and review them alongside the invoice. | BYOC"
 type: origin
 token: EOApwoWKPipHLHk7VKdci4QlnPc

@@ -42,17 +42,9 @@ During restoration, you may also configure the followings:
 
 - Select the Milvus version of the restored new cluster.
 
-    <NextChannel action="include">
-
     - Available options depend on the backup, the source cluster’s region, and backup and feature compatibility. Options may include a stable (GA) version, a public preview version, or the original version recorded in the backup.
 
     - The original version is available only if the backup is within the supported restore window and meets compatibility requirements.
-
-    </NextChannel>
-
-    <NextChannel action="exclude">
-
-    </NextChannel>
 
 - Select whether to enable encryption at rest with CMEK. For details, see [Customer-Managed Encryption Keys](./cmek).
 
@@ -127,7 +119,7 @@ The following table explains the parameters.
    </tr>
    <tr>
      <td><p><code>restoreVersionPolicy</code></p></td>
-     <td><p>The compatible Milvus version of the restored cluster. Available options include:</p><ul><li><p><code>ORIGINAL</code>: restores the cluster to its original compatible Milvus version.</p></li><li><p><code>LATEST</code>: restores the cluster to the latest GA Milvus version available.</p></li></ul> <NextChannel action="include"><p>Mutually exclusive with <code>version</code>. To select a specific Milvus version, see <a href="./restore-from-backup-files#restore-with-a-specific-milvus-version">Restore with a specific Milvus version</a> below.</p> </NextChannel></td>
+     <td><p>The compatible Milvus version of the restored cluster. Available options include:</p><ul><li><p><code>ORIGINAL</code>: restores the cluster to its original compatible Milvus version.</p></li><li><p><code>LATEST</code>: restores the cluster to the latest GA Milvus version available.</p></li></ul><p>Mutually exclusive with <code>version</code>. To select a specific Milvus version, see <a href="./restore-from-backup-files#restore-with-a-specific-milvus-version">Restore with a specific Milvus version</a> below.</p></td>
    </tr>
 </table>
 
@@ -144,8 +136,6 @@ The following is an example output. A restore job is generated and you can check
   }
 }
 ```
-
-<NextChannel action="include">
 
 #### Restore with a specific Milvus version\{#restore-with-a-specific-milvus-version}
 
@@ -187,8 +177,6 @@ The `ORIGIN` channel restores the exact Milvus version recorded in the backup. O
 - Use an SDK version compatible with the restored cluster’s Milvus version. For details, see [SDK Compatibility](/docs/install-sdks#sdk-compatibility).
 
 </Admonition>
-
-</NextChannel>
 
 ## Restore a partial cluster\{#restore-a-partial-cluster}
 
@@ -254,27 +242,5 @@ The following is an example output. A restore job is generated and you can check
 
 **What Milvus version will a restored cluster run?**
 
-<NextChannel action="include">
-
 The restored cluster’s Milvus version depends on the restore policy or explicit version selection. To select a specific version through the API, query the available options for your backup and include the selected option in your restore request. For details, see [Restore a full cluster](./restore-from-backup-files#restore-a-full-cluster).
-
-</NextChannel>
-
-<NextChannel action="exclude">
-
-By default, a full-cluster restore creates the target cluster with the latest GA major version supported by Zilliz Cloud.
-
-- For backup files created within the last 30 days, if the original cluster used an earlier Milvus GA version than the latest available GA version, you can choose the Milvus version for the restored cluster. By default, Zilliz Cloud restores the cluster to the latest GA Milvus version.
-
-- For backup files created more than 30 days ago, or backup files already using the latest Milvus GA version, the target Milvus version cannot be changed.
-
-For example, suppose the latest available Milvus GA version is 2.6.x.
-
-- If you restore from a 2.5.x backup file created within the last 30 days, Zilliz Cloud restores the new cluster to 2.6.x by default, but you can choose to restore it to 2.5.x.
-
-- If you restore from a 2.5.x backup file created more than 30 days ago, Zilliz Cloud restores the new cluster to 2.6.x by default, and you cannot change the target Milvus version.
-
-- If you restore from a 2.6.x backup file, Zilliz Cloud restores the new cluster to 2.6.x, and you cannot change the target Milvus version.
-
-</NextChannel>
 

@@ -1,17 +1,17 @@
 # guides Canonical Link Audit
 
-Generated: 2026-12-07T03:13:03.450Z
+Generated: 2026-12-07T04:20:45.569Z
 Target: (not specified)
 Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 
 ## Summary
 
-- Canonical records: 422
-- Scanned canonical sources: 336
-- Skipped non-canonical sources: 89
-- Internal Feishu references: 1944
-- Valid references: 1919
-- Broken references: 25
+- Canonical records: 421
+- Scanned canonical sources: 335
+- Skipped non-canonical sources: 90
+- Internal Feishu references: 1929
+- Valid references: 1897
+- Broken references: 32
 
 ## Release Notes (Dec 11, 2023)
 - Source file: `A5lpwIZcZiTLqakdt6rcCmPcnEe.json`
@@ -54,27 +54,6 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | exact | 100 | Create Your Account | `register-with-zilliz-cloud` | `recvlPmobt0mM2` | [open](https://zilliverse.feishu.cn/wiki/B3JxwyvmHiI8CZkUFp4cvRp9nrh?from=from_copylink) | exact slug; query: Register with Zilliz Cloud |
 
-## API Keys
-- Source file: `BRsZwqOUTiBbrPk9b5WcvFgTnze.json`
-- Source token: `BRsZwqOUTiBbrPk9b5WcvFgTnze`
-- Source slug: `manage-api-keys`
-- Source doc: [open](https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze)
-- Broken references: 1
-
-### 1. [Access Control Explained](https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze#RUAhd3alvoR46cxFxvAcCyhvn0u)
-- Type: `mention_doc`
-- Block: `RUAhd3alvoR46cxFxvAcCyhvn0u`
-- Source location: [open block](https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze#RUAhd3alvoR46cxFxvAcCyhvn0u)
-- JSON path: `$.blocks.items[13].text.elements[1].mention_doc`
-- Current token: `UDjcwWISuixYjqkQy3GcmBpsnmV`
-- Current URL: https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV
-- Recommended action: Replace the mention_doc with a new Feishu document mention for "Access Control Explained" (https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh).
-
-| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
-| ---: | --- | ---: | --- | --- | --- | --- | --- |
-| 1 | exact | 100 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | exact title; query: Access Control Explained |
-| 2 | strong | 86 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | substring title; query: Access Control Explained |
-
 ## Release Notes (June 11, 2023)
 - Source file: `BcXMwUYQ3iD7mEkWKFhcU5PUnB5.json`
 - Source token: `BcXMwUYQ3iD7mEkWKFhcU5PUnB5`
@@ -96,12 +75,33 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | exact title; query: Access Control Explained |
 | 2 | strong | 86 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | substring title; query: Access Control Explained |
 
+## Connect to Global Cluster
+- Source file: `DknbwaLS3iAAiUk9ifPc1Vmvnze.json`
+- Source token: `DknbwaLS3iAAiUk9ifPc1Vmvnze`
+- Source slug: `connect-to-global-cluster`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/DknbwaLS3iAAiUk9ifPc1Vmvnze)
+- Broken references: 1
+
+### 1. [API key](https://zilliverse.feishu.cn/wiki/DknbwaLS3iAAiUk9ifPc1Vmvnze#CibldM3Slo7nusxSCHgcj9uAnif)
+- Type: `href_link`
+- Block: `CibldM3Slo7nusxSCHgcj9uAnif`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/DknbwaLS3iAAiUk9ifPc1Vmvnze#CibldM3Slo7nusxSCHgcj9uAnif)
+- JSON path: `$.blocks.items[62].ordered.elements[1].text_run.text_element_style.link`
+- Current token: `BRsZwqOUTiBbrPk9b5WcvFgTnze`
+- Current URL: https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
+| 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
+
 ## Set up Cluster IP Allowlist
 - Source file: `FnS1wY0iuia4qgkMycVclZyHnOf.json`
 - Source token: `FnS1wY0iuia4qgkMycVclZyHnOf`
 - Source slug: `setup-whitelist`
 - Source doc: [open](https://zilliverse.feishu.cn/wiki/FnS1wY0iuia4qgkMycVclZyHnOf)
-- Broken references: 1
+- Broken references: 2
 
 ### 1. [Register with Zilliz Cloud](https://zilliverse.feishu.cn/wiki/FnS1wY0iuia4qgkMycVclZyHnOf#ARdddywdvoZpc2xvGk6cELqDnyb)
 - Type: `mention_doc`
@@ -115,6 +115,20 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | exact | 100 | Create Your Account | `register-with-zilliz-cloud` | `recvlPmobt0mM2` | [open](https://zilliverse.feishu.cn/wiki/B3JxwyvmHiI8CZkUFp4cvRp9nrh?from=from_copylink) | exact slug; query: Register with Zilliz Cloud |
+
+### 2. [API Keys](https://zilliverse.feishu.cn/wiki/FnS1wY0iuia4qgkMycVclZyHnOf#KDiHd1KMloAfUjxW3FDcTuHundb)
+- Type: `mention_doc`
+- Block: `KDiHd1KMloAfUjxW3FDcTuHundb`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/FnS1wY0iuia4qgkMycVclZyHnOf#KDiHd1KMloAfUjxW3FDcTuHundb)
+- JSON path: `$.blocks.items[39].bullet.elements[0].mention_doc`
+- Current token: `BRsZwqOUTiBbrPk9b5WcvFgTnze`
+- Current URL: https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "API Keys" (https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
+| 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
 
 ## Email Accounts
 - Source file: `GMdhwQQCRi2QaLkimNOcc3qNnbh.json`
@@ -184,6 +198,27 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | strong | 86 | JSON Field Overview | `json-field-overview` | `recvlPtdaxUufo` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/json-field-overview) | substring title; query: JSON Field |
 | 2 | strong | 86 | JSON Operators | `json-filtering-operators` | `recvlPpsbFNmVH` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/json-filtering-operators) | substring label; query: JSON Field |
+
+## Migrate from Milvus to Zilliz Cloud Via Backup Tool
+- Source file: `IxO5wZ1meiYrTckUPkQca9JOnbS.json`
+- Source token: `IxO5wZ1meiYrTckUPkQca9JOnbS`
+- Source slug: `via-stage`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/IxO5wZ1meiYrTckUPkQca9JOnbS)
+- Broken references: 1
+
+### 1. [API Keys](https://zilliverse.feishu.cn/wiki/IxO5wZ1meiYrTckUPkQca9JOnbS#DoWwdiePColRSoxgN3pc2ePUnof)
+- Type: `mention_doc`
+- Block: `DoWwdiePColRSoxgN3pc2ePUnof`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/IxO5wZ1meiYrTckUPkQca9JOnbS#DoWwdiePColRSoxgN3pc2ePUnof)
+- JSON path: `$.blocks.items[23].text.elements[1].mention_doc`
+- Current token: `BRsZwqOUTiBbrPk9b5WcvFgTnze`
+- Current URL: https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "API Keys" (https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
+| 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
 
 ## MFA
 - Source file: `KHAMwm0HUiU6qdkH2LOcu0FFnug.json`
@@ -299,7 +334,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Source token: `MUL3wkn7Yi3YoFkYk59csf8bnNc`
 - Source slug: `changelogs`
 - Source doc: [open](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc)
-- Broken references: 4
+- Broken references: 5
 
 ### 1. [Sept 3](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#B4ThdUQPyofIItxevAbcYTaRn9e)
 - Type: `href_link`
@@ -329,7 +364,21 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 4 | strong | 86 | July 2026 Release Notes | `release-notes-2607` | `recvoElQfmE1Z8` | [open](https://zilliverse.feishu.cn/wiki/CUuywySLVil4MKkmYZecUl9snLg) | substring title; query: , 2026 |
 | 5 | strong | 86 | June 2026 Release Notes | `release-notes-2606` | `recvocTcHJzib3` | [open](https://zilliverse.feishu.cn/wiki/OZtawoDUci0CKokf9RlchvInnMf) | substring title; query: , 2026 |
 
-### 3. [Access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#WuxtdPBrko1lT4xF4EecyFwRn07)
+### 3. [🔐  API keys](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#L9i7db9lGoHVuJxx9yqcHIuanVg)
+- Type: `href_link`
+- Block: `L9i7db9lGoHVuJxx9yqcHIuanVg`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#L9i7db9lGoHVuJxx9yqcHIuanVg)
+- JSON path: `$.blocks.items[380].bullet.elements[0].text_run.text_element_style.link`
+- Current token: `BRsZwqOUTiBbrPk9b5WcvFgTnze`
+- Current URL: https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
+| 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
+
+### 4. [Access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#WuxtdPBrko1lT4xF4EecyFwRn07)
 - Type: `href_link`
 - Block: `WuxtdPBrko1lT4xF4EecyFwRn07`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#WuxtdPBrko1lT4xF4EecyFwRn07)
@@ -343,7 +392,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | exact title; query: Access control |
 | 2 | strong | 86 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | substring title; query: Access control |
 
-### 4. [access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#IUejdTuhXoTztlx2agCcMzt3nZb)
+### 5. [access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#IUejdTuhXoTztlx2agCcMzt3nZb)
 - Type: `href_link`
 - Block: `IUejdTuhXoTztlx2agCcMzt3nZb`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#IUejdTuhXoTztlx2agCcMzt3nZb)
@@ -356,6 +405,27 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | exact | 100 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | exact title; query: access control |
 | 2 | strong | 86 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | substring title; query: access control |
+
+## Release Notes (Oct 17, 2023)
+- Source file: `MocQwCCItiHYEbkkJtOcROPTnod.json`
+- Source token: `MocQwCCItiHYEbkkJtOcROPTnod`
+- Source slug: `release-notes-230`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/MocQwCCItiHYEbkkJtOcROPTnod)
+- Broken references: 1
+
+### 1. [API Key](https://zilliverse.feishu.cn/wiki/MocQwCCItiHYEbkkJtOcROPTnod#A2JgddCgmo2R2Zxob6xcqVA3n7e)
+- Type: `href_link`
+- Block: `A2JgddCgmo2R2Zxob6xcqVA3n7e`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/MocQwCCItiHYEbkkJtOcROPTnod#A2JgddCgmo2R2Zxob6xcqVA3n7e)
+- JSON path: `$.blocks.items[15].text.elements[1].text_run.text_element_style.link`
+- Current token: `BRsZwqOUTiBbrPk9b5WcvFgTnze`
+- Current URL: https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
+| 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
 
 ## Migrate to a New Embedding Model
 - Source file: `QTdywCXmKi0q10kWnencBLQinuc.json`
@@ -376,6 +446,27 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | strong | 86 | TRIE | `trie-index-type` | `reczz28azxg3CJMK` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/trie-index-type) | substring title; query: multimodal retrieval runbook |
+
+## Create an External Collection
+- Source file: `RsGAwmgAYiE6fgkOiokcijsBnEg.json`
+- Source token: `RsGAwmgAYiE6fgkOiokcijsBnEg`
+- Source slug: `create-external-collection`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/RsGAwmgAYiE6fgkOiokcijsBnEg)
+- Broken references: 1
+
+### 1. [API Keys](https://zilliverse.feishu.cn/wiki/RsGAwmgAYiE6fgkOiokcijsBnEg#MbIbdP7BUopTx3xmU1McHldqnAh)
+- Type: `mention_doc`
+- Block: `MbIbdP7BUopTx3xmU1McHldqnAh`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/RsGAwmgAYiE6fgkOiokcijsBnEg#MbIbdP7BUopTx3xmU1McHldqnAh)
+- JSON path: `$.blocks.items[21].text.elements[1].mention_doc`
+- Current token: `BRsZwqOUTiBbrPk9b5WcvFgTnze`
+- Current URL: https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "API Keys" (https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
+| 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
 
 ## Data Security
 - Source file: `SIhBwKFJri4u2CkyD3ucnO7an3g.json`
@@ -403,9 +494,23 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Source token: `VbjiwU5RYi4bWdkC48Jceltnnpd`
 - Source slug: `release-notes-250`
 - Source doc: [open](https://zilliverse.feishu.cn/wiki/VbjiwU5RYi4bWdkC48Jceltnnpd)
-- Broken references: 1
+- Broken references: 2
 
-### 1. [Access Control Explained](https://zilliverse.feishu.cn/wiki/VbjiwU5RYi4bWdkC48Jceltnnpd#Bx3AdGSyaoYOQwxQbFZcGwaHntc)
+### 1. [API Key](https://zilliverse.feishu.cn/wiki/VbjiwU5RYi4bWdkC48Jceltnnpd#Iwigd4j5coOTvtxXDoJcYl8QnFc)
+- Type: `href_link`
+- Block: `Iwigd4j5coOTvtxXDoJcYl8QnFc`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/VbjiwU5RYi4bWdkC48Jceltnnpd#Iwigd4j5coOTvtxXDoJcYl8QnFc)
+- JSON path: `$.blocks.items[7].text.elements[1].text_run.text_element_style.link`
+- Current token: `BRsZwqOUTiBbrPk9b5WcvFgTnze`
+- Current URL: https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
+| 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
+
+### 2. [Access Control Explained](https://zilliverse.feishu.cn/wiki/VbjiwU5RYi4bWdkC48Jceltnnpd#Bx3AdGSyaoYOQwxQbFZcGwaHntc)
 - Type: `mention_doc`
 - Block: `Bx3AdGSyaoYOQwxQbFZcGwaHntc`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/VbjiwU5RYi4bWdkC48Jceltnnpd#Bx3AdGSyaoYOQwxQbFZcGwaHntc)
@@ -458,6 +563,27 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | strong | 86 | Connect to Clusters | `connect-to-clusters` | `recvlVUCtGcPVF` | [open](https://zilliverse.feishu.cn/wiki/ZWwJwKjeDi7SJGkzUQ0c7XfBnqh) | substring title; query: Connect to Cluster |
 | 2 | possible | 62 | Connect to Global Cluster | `connect-to-global-cluster` | `recvlVU8oclC54` | [open](https://zilliverse.feishu.cn/wiki/DknbwaLS3iAAiUk9ifPc1Vmvnze) | word overlap title; query: Connect to Cluster |
 | 3 | possible | 62 | Connect to Serving Clusters | `connect-to-serving-cluster` | `recvlPnjpHEiSf` | [open](https://zilliverse.feishu.cn/wiki/SFPlwOh8cigh8wkm9xLcXHlfnVh) | word overlap slug; query: Connect to Cluster |
+
+## Import Data (RESTful API)
+- Source file: `ZOikw2pIUiAZj9kuLYRcdhLnnoc.json`
+- Source token: `ZOikw2pIUiAZj9kuLYRcdhLnnoc`
+- Source slug: `import-data-via-restful-api`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/ZOikw2pIUiAZj9kuLYRcdhLnnoc)
+- Broken references: 1
+
+### 1. [API Keys](https://zilliverse.feishu.cn/wiki/ZOikw2pIUiAZj9kuLYRcdhLnnoc#IdjVd5ITuoFiqMxn4kicGyCinio)
+- Type: `mention_doc`
+- Block: `IdjVd5ITuoFiqMxn4kicGyCinio`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/ZOikw2pIUiAZj9kuLYRcdhLnnoc#IdjVd5ITuoFiqMxn4kicGyCinio)
+- JSON path: `$.blocks.items[4].bullet.elements[4].mention_doc`
+- Current token: `BRsZwqOUTiBbrPk9b5WcvFgTnze`
+- Current URL: https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "API Keys" (https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
+| 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
 
 ## Connect to Clusters
 - Source file: `ZWwJwKjeDi7SJGkzUQ0c7XfBnqh.json`

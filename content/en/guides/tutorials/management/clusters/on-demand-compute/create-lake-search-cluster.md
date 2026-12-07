@@ -53,7 +53,7 @@ Before you create a Lake-Search cluster, ensure that:
 | Permission | To manage a Lake-Search cluster, you need to be a Project Admin. |
 | Cluster count | Each project can have up to 20 Lake-Search clusters. |
 | Data volume | A Lake-Search can query up to 3 TB of raw data for every 8 CUs. Queries that exceed this limit return an error. |
-| <NextChannel action="include">Milvus version</NextChannel> | <NextChannel action="include">Milvus version selection is not supported for Lake-Search.</NextChannel> |
+| Milvus version | Milvus version selection is not supported for Lake-Search. |
 
 ## Create a Lake-Search Cluster\{#create-a-lake-search-cluster}
 

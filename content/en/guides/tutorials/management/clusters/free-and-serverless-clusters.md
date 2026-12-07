@@ -37,7 +37,7 @@ Before creating a Free or Serverless cluster, make sure you have registered with
 
 Each organization can have only one Free cluster. For additional vector databases, use Serverless or Dedicated.
 
-<NextChannel action="include">The Milvus version of Free and Serverless clusters is managed by Zilliz Cloud and cannot be selected during creation.</NextChannel>
+The Milvus version of Free and Serverless clusters is managed by Zilliz Cloud and cannot be selected during creation.
 
 </Admonition>
 
@@ -241,15 +241,11 @@ You can manage Free and Serverless clusters from the cluster details page.
 
 When an upgrade creates a new Dedicated cluster, remember to update the cluster endpoint in your application code.
 
-<NextChannel action="include">
-
 <Admonition type="info" title="Note">
 
 When you upgrade a Free or Serverless cluster running Milvus 3.0 to Dedicated, the new Dedicated cluster automatically uses Milvus 3.0. You do not need to select a Milvus version.
 
 </Admonition>
-
-</NextChannel>
 
 ## Drop\{#drop}
 

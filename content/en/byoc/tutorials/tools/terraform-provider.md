@@ -28,28 +28,6 @@ The [Zilliz Cloud Terraform Provider](https://registry.terraform.io/providers/zi
 
 ## Authentication\{#authentication}
 
-<NextChannel action="exclude">
-
-Before you begin a resource deployment using Terraform, you must authenticate Terraform with the Zilliz Cloud platform. You must use a Zilliz Cloud API key with the appropriate permissions to complete authentication before cloud-plane operations with this Terraform provider. To create a Zilliz Cloud API key, follow these steps:
-
-<Procedures>
-
-1. Sign in to the [Zilliz Cloud console](https://cloud.zilliz.com/login).
-
-1. On the right of the top navigation bar, click **API Keys**.
-
-1. Click **+ API Key** in the top right corner on the API Keys page.
-
-1. In the **Create API Key** dialog box that appears, enter an API key name and configure its access privileges, and click **Create** to generate an API key.
-
-</Procedures>
-
-For more information about managing API keys, refer to [API Keys](/docs/byoc/manage-api-keys).
-
-</NextChannel>
-
-<NextChannel action="include">
-
 Before using the Terraform provider, configure it with a Zilliz Cloud API key that has the permissions required for the resources you manage. For applications and automated workflows, use a service account API key.
 
 To obtain a service account API key:
@@ -58,15 +36,13 @@ To obtain a service account API key:
 
 1. [Create a service account](./manage-service-accounts) and assign only the roles required for your Terraform operations.
 
-1. [Create an API key](./manage-api-keys-next) for the service account. Copy or download the key when it is displayed and store it securely.
+1. [Create an API key](./manage-api-keys) for the service account. Copy or download the key when it is displayed and store it securely.
 
 1. Configure the provider to use the API key.
 
 </Procedures>
 
-For API key management and rotation, see [API Keys](./manage-api-keys-next).
-
-</NextChannel>
+For API key management and rotation, see [API Keys](./manage-api-keys).
 
 The provider accepts the following arguments:
 

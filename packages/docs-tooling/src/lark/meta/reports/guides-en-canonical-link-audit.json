@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-07T03:13:03.450Z",
+  "generated_at": "2026-12-07T04:20:45.569Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
   "summary": {
-    "canonical_records": 422,
-    "scanned_sources": 336,
-    "skipped_noncanonical_sources": 89,
-    "internal_references": 1944,
-    "valid_references": 1919,
-    "broken_references": 25
+    "canonical_records": 421,
+    "scanned_sources": 335,
+    "skipped_noncanonical_sources": 90,
+    "internal_references": 1929,
+    "valid_references": 1897,
+    "broken_references": 32
   },
   "files": [
     {
@@ -117,66 +117,6 @@
       ]
     },
     {
-      "source_file": "BRsZwqOUTiBbrPk9b5WcvFgTnze.json",
-      "source_title": "API Keys",
-      "source_token": "BRsZwqOUTiBbrPk9b5WcvFgTnze",
-      "source_slug": "manage-api-keys",
-      "source_doc_url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
-      "broken_references": [
-        {
-          "source_type": "mention_doc",
-          "source_token": "BRsZwqOUTiBbrPk9b5WcvFgTnze",
-          "source_title": "API Keys",
-          "source_slug": "manage-api-keys",
-          "block_id": "RUAhd3alvoR46cxFxvAcCyhvn0u",
-          "json_path": "$.blocks.items[13].text.elements[1].mention_doc",
-          "link_text": "Access Control Explained",
-          "raw_url": "https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV",
-          "url": "https://zilliverse.feishu.cn/wiki/UDjcwWISuixYjqkQy3GcmBpsnmV",
-          "token": "UDjcwWISuixYjqkQy3GcmBpsnmV",
-          "kind": "wiki",
-          "anchor": null,
-          "source_file": "BRsZwqOUTiBbrPk9b5WcvFgTnze.json",
-          "target_source": null,
-          "candidates": [
-            {
-              "record_id": "recvlVYS5vciEa",
-              "table_id": "tblZMzoITXNsyKmQ",
-              "table_name": "Management",
-              "title": "Access Control Explained",
-              "labels": "Access Control Explained",
-              "slug": "access-control-overview",
-              "release_channel": "current",
-              "doc_token": "NmFBwTRj9iFuC8kXno6cqRbmnfh",
-              "doc_link": "https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh",
-              "score": 100,
-              "priority": 29,
-              "reason": "exact title",
-              "query": "Access Control Explained",
-              "confidence": "exact"
-            },
-            {
-              "record_id": "recvlW5aqH4Grd",
-              "table_id": "tblm1SbEPZaZrGZQ",
-              "table_name": "Tools",
-              "title": "Access Control",
-              "labels": "Access Control",
-              "slug": "zilliz-access-control-prompts",
-              "release_channel": "current",
-              "doc_token": "QxYZwB4SKiLz5HkDE9LcISZsnCf",
-              "doc_link": "https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf",
-              "score": 86,
-              "priority": 29,
-              "reason": "substring title",
-              "query": "Access Control Explained",
-              "confidence": "strong"
-            }
-          ],
-          "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"Access Control Explained\" (https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh)."
-        }
-      ]
-    },
-    {
       "source_file": "BcXMwUYQ3iD7mEkWKFhcU5PUnB5.json",
       "source_title": "Release Notes (June 11, 2023)",
       "source_token": "BcXMwUYQ3iD7mEkWKFhcU5PUnB5",
@@ -237,6 +177,76 @@
       ]
     },
     {
+      "source_file": "DknbwaLS3iAAiUk9ifPc1Vmvnze.json",
+      "source_title": "Connect to Global Cluster",
+      "source_token": "DknbwaLS3iAAiUk9ifPc1Vmvnze",
+      "source_slug": "connect-to-global-cluster",
+      "source_doc_url": "https://zilliverse.feishu.cn/wiki/DknbwaLS3iAAiUk9ifPc1Vmvnze",
+      "broken_references": [
+        {
+          "source_type": "href_link",
+          "source_token": "DknbwaLS3iAAiUk9ifPc1Vmvnze",
+          "source_title": "Connect to Global Cluster",
+          "source_slug": "connect-to-global-cluster",
+          "block_id": "CibldM3Slo7nusxSCHgcj9uAnif",
+          "json_path": "$.blocks.items[62].ordered.elements[1].text_run.text_element_style.link",
+          "link_text": "API key",
+          "raw_url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "token": "BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "kind": "wiki",
+          "anchor": null,
+          "source_file": "DknbwaLS3iAAiUk9ifPc1Vmvnze.json",
+          "target_source": {
+            "title": "API Keys",
+            "slug": "manage-api-keys"
+          },
+          "candidates": [
+            {
+              "record_id": "reczz28gZyyTTGZ8",
+              "table_id": "tblZMzoITXNsyKmQ",
+              "table_name": "Management",
+              "title": "API Keys",
+              "labels": "API Keys",
+              "slug": "manage-api-keys",
+              "release_channel": "current",
+              "doc_token": "BUzzwfdtgi026ykbQarcLD0CnrY",
+              "doc_link": "https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY",
+              "score": 100,
+              "priority": 44,
+              "reason": "exact title",
+              "query": "API Keys",
+              "confidence": "exact"
+            },
+            {
+              "record_id": "recvlPsksPcET1",
+              "table_id": "tblWv7PjNDsexddH",
+              "table_name": "Development",
+              "title": "Manage Aliases",
+              "labels": "Aliases",
+              "slug": "manage-aliases",
+              "release_channel": "current",
+              "doc_token": null,
+              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases",
+              "source_kind": "shared-page",
+              "shared_page": {
+                "group": "guides",
+                "page": "manage-aliases",
+                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
+              },
+              "score": 51,
+              "priority": 34,
+              "reason": "similar title",
+              "query": "manage-api-keys",
+              "confidence": "weak"
+            }
+          ],
+          "recommended_action": "Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY."
+        }
+      ]
+    },
+    {
       "source_file": "FnS1wY0iuia4qgkMycVclZyHnOf.json",
       "source_title": "Set up Cluster IP Allowlist",
       "source_token": "FnS1wY0iuia4qgkMycVclZyHnOf",
@@ -277,6 +287,67 @@
             }
           ],
           "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"Create Your Account\" (https://zilliverse.feishu.cn/wiki/B3JxwyvmHiI8CZkUFp4cvRp9nrh?from=from_copylink)."
+        },
+        {
+          "source_type": "mention_doc",
+          "source_token": "FnS1wY0iuia4qgkMycVclZyHnOf",
+          "source_title": "Set up Cluster IP Allowlist",
+          "source_slug": "setup-whitelist",
+          "block_id": "KDiHd1KMloAfUjxW3FDcTuHundb",
+          "json_path": "$.blocks.items[39].bullet.elements[0].mention_doc",
+          "link_text": "API Keys",
+          "raw_url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "token": "BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "kind": "wiki",
+          "anchor": null,
+          "source_file": "FnS1wY0iuia4qgkMycVclZyHnOf.json",
+          "target_source": {
+            "title": "API Keys",
+            "slug": "manage-api-keys"
+          },
+          "candidates": [
+            {
+              "record_id": "reczz28gZyyTTGZ8",
+              "table_id": "tblZMzoITXNsyKmQ",
+              "table_name": "Management",
+              "title": "API Keys",
+              "labels": "API Keys",
+              "slug": "manage-api-keys",
+              "release_channel": "current",
+              "doc_token": "BUzzwfdtgi026ykbQarcLD0CnrY",
+              "doc_link": "https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY",
+              "score": 100,
+              "priority": 44,
+              "reason": "exact title",
+              "query": "API Keys",
+              "confidence": "exact"
+            },
+            {
+              "record_id": "recvlPsksPcET1",
+              "table_id": "tblWv7PjNDsexddH",
+              "table_name": "Development",
+              "title": "Manage Aliases",
+              "labels": "Aliases",
+              "slug": "manage-aliases",
+              "release_channel": "current",
+              "doc_token": null,
+              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases",
+              "source_kind": "shared-page",
+              "shared_page": {
+                "group": "guides",
+                "page": "manage-aliases",
+                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
+              },
+              "score": 51,
+              "priority": 34,
+              "reason": "similar title",
+              "query": "manage-api-keys",
+              "confidence": "weak"
+            }
+          ],
+          "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"API Keys\" (https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY)."
         }
       ]
     },
@@ -434,7 +505,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "3445187ff5c8091cb8eb6c6cec3197214ce3cde15a291e21c8de5dff0c942afd",
+                "inputs_sha256": "85beef2911571b680675453282d5c7ddceefedc446a99238717fe741bfe90e95",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -457,7 +528,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-filtering-operators",
-                "inputs_sha256": "ab62fa788614d22392e0bf4d1abb561daf70a531cb26f0953273bdae1ad0bceb",
+                "inputs_sha256": "30c71b4d654b246293b0bbe1ea857938508c105a9fa71e1dfb3f6f986b1d8934",
                 "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
               },
               "score": 86,
@@ -468,6 +539,76 @@
             }
           ],
           "recommended_action": "Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/json-field-overview and verify whether the old anchor should be recreated on the target."
+        }
+      ]
+    },
+    {
+      "source_file": "IxO5wZ1meiYrTckUPkQca9JOnbS.json",
+      "source_title": "Migrate from Milvus to Zilliz Cloud Via Backup Tool",
+      "source_token": "IxO5wZ1meiYrTckUPkQca9JOnbS",
+      "source_slug": "via-stage",
+      "source_doc_url": "https://zilliverse.feishu.cn/wiki/IxO5wZ1meiYrTckUPkQca9JOnbS",
+      "broken_references": [
+        {
+          "source_type": "mention_doc",
+          "source_token": "IxO5wZ1meiYrTckUPkQca9JOnbS",
+          "source_title": "Migrate from Milvus to Zilliz Cloud Via Backup Tool",
+          "source_slug": "via-stage",
+          "block_id": "DoWwdiePColRSoxgN3pc2ePUnof",
+          "json_path": "$.blocks.items[23].text.elements[1].mention_doc",
+          "link_text": "API Keys",
+          "raw_url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "token": "BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "kind": "wiki",
+          "anchor": null,
+          "source_file": "IxO5wZ1meiYrTckUPkQca9JOnbS.json",
+          "target_source": {
+            "title": "API Keys",
+            "slug": "manage-api-keys"
+          },
+          "candidates": [
+            {
+              "record_id": "reczz28gZyyTTGZ8",
+              "table_id": "tblZMzoITXNsyKmQ",
+              "table_name": "Management",
+              "title": "API Keys",
+              "labels": "API Keys",
+              "slug": "manage-api-keys",
+              "release_channel": "current",
+              "doc_token": "BUzzwfdtgi026ykbQarcLD0CnrY",
+              "doc_link": "https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY",
+              "score": 100,
+              "priority": 44,
+              "reason": "exact title",
+              "query": "API Keys",
+              "confidence": "exact"
+            },
+            {
+              "record_id": "recvlPsksPcET1",
+              "table_id": "tblWv7PjNDsexddH",
+              "table_name": "Development",
+              "title": "Manage Aliases",
+              "labels": "Aliases",
+              "slug": "manage-aliases",
+              "release_channel": "current",
+              "doc_token": null,
+              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases",
+              "source_kind": "shared-page",
+              "shared_page": {
+                "group": "guides",
+                "page": "manage-aliases",
+                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
+              },
+              "score": 51,
+              "priority": 34,
+              "reason": "similar title",
+              "query": "manage-api-keys",
+              "confidence": "weak"
+            }
+          ],
+          "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"API Keys\" (https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY)."
         }
       ]
     },
@@ -868,6 +1009,67 @@
           "source_token": "MUL3wkn7Yi3YoFkYk59csf8bnNc",
           "source_title": "Changelogs",
           "source_slug": "changelogs",
+          "block_id": "L9i7db9lGoHVuJxx9yqcHIuanVg",
+          "json_path": "$.blocks.items[380].bullet.elements[0].text_run.text_element_style.link",
+          "link_text": "🔐  API keys",
+          "raw_url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "token": "BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "kind": "wiki",
+          "anchor": null,
+          "source_file": "MUL3wkn7Yi3YoFkYk59csf8bnNc.json",
+          "target_source": {
+            "title": "API Keys",
+            "slug": "manage-api-keys"
+          },
+          "candidates": [
+            {
+              "record_id": "reczz28gZyyTTGZ8",
+              "table_id": "tblZMzoITXNsyKmQ",
+              "table_name": "Management",
+              "title": "API Keys",
+              "labels": "API Keys",
+              "slug": "manage-api-keys",
+              "release_channel": "current",
+              "doc_token": "BUzzwfdtgi026ykbQarcLD0CnrY",
+              "doc_link": "https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY",
+              "score": 100,
+              "priority": 44,
+              "reason": "exact title",
+              "query": "API Keys",
+              "confidence": "exact"
+            },
+            {
+              "record_id": "recvlPsksPcET1",
+              "table_id": "tblWv7PjNDsexddH",
+              "table_name": "Development",
+              "title": "Manage Aliases",
+              "labels": "Aliases",
+              "slug": "manage-aliases",
+              "release_channel": "current",
+              "doc_token": null,
+              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases",
+              "source_kind": "shared-page",
+              "shared_page": {
+                "group": "guides",
+                "page": "manage-aliases",
+                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
+              },
+              "score": 51,
+              "priority": 34,
+              "reason": "similar title",
+              "query": "manage-api-keys",
+              "confidence": "weak"
+            }
+          ],
+          "recommended_action": "Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY."
+        },
+        {
+          "source_type": "href_link",
+          "source_token": "MUL3wkn7Yi3YoFkYk59csf8bnNc",
+          "source_title": "Changelogs",
+          "source_slug": "changelogs",
           "block_id": "WuxtdPBrko1lT4xF4EecyFwRn07",
           "json_path": "$.blocks.items[403].bullet.elements[0].text_run.text_element_style.link",
           "link_text": "Access control",
@@ -968,6 +1170,76 @@
       ]
     },
     {
+      "source_file": "MocQwCCItiHYEbkkJtOcROPTnod.json",
+      "source_title": "Release Notes (Oct 17, 2023)",
+      "source_token": "MocQwCCItiHYEbkkJtOcROPTnod",
+      "source_slug": "release-notes-230",
+      "source_doc_url": "https://zilliverse.feishu.cn/wiki/MocQwCCItiHYEbkkJtOcROPTnod",
+      "broken_references": [
+        {
+          "source_type": "href_link",
+          "source_token": "MocQwCCItiHYEbkkJtOcROPTnod",
+          "source_title": "Release Notes (Oct 17, 2023)",
+          "source_slug": "release-notes-230",
+          "block_id": "A2JgddCgmo2R2Zxob6xcqVA3n7e",
+          "json_path": "$.blocks.items[15].text.elements[1].text_run.text_element_style.link",
+          "link_text": "API Key",
+          "raw_url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "token": "BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "kind": "wiki",
+          "anchor": null,
+          "source_file": "MocQwCCItiHYEbkkJtOcROPTnod.json",
+          "target_source": {
+            "title": "API Keys",
+            "slug": "manage-api-keys"
+          },
+          "candidates": [
+            {
+              "record_id": "reczz28gZyyTTGZ8",
+              "table_id": "tblZMzoITXNsyKmQ",
+              "table_name": "Management",
+              "title": "API Keys",
+              "labels": "API Keys",
+              "slug": "manage-api-keys",
+              "release_channel": "current",
+              "doc_token": "BUzzwfdtgi026ykbQarcLD0CnrY",
+              "doc_link": "https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY",
+              "score": 100,
+              "priority": 44,
+              "reason": "exact title",
+              "query": "API Keys",
+              "confidence": "exact"
+            },
+            {
+              "record_id": "recvlPsksPcET1",
+              "table_id": "tblWv7PjNDsexddH",
+              "table_name": "Development",
+              "title": "Manage Aliases",
+              "labels": "Aliases",
+              "slug": "manage-aliases",
+              "release_channel": "current",
+              "doc_token": null,
+              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases",
+              "source_kind": "shared-page",
+              "shared_page": {
+                "group": "guides",
+                "page": "manage-aliases",
+                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
+              },
+              "score": 51,
+              "priority": 34,
+              "reason": "similar title",
+              "query": "manage-api-keys",
+              "confidence": "weak"
+            }
+          ],
+          "recommended_action": "Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY."
+        }
+      ]
+    },
+    {
       "source_file": "QTdywCXmKi0q10kWnencBLQinuc.json",
       "source_title": "Migrate to a New Embedding Model",
       "source_token": "QTdywCXmKi0q10kWnencBLQinuc",
@@ -1004,7 +1276,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "trie-index-type",
-                "inputs_sha256": "3c5f5a9e16e5cc6549b913e73e485d97699d92a2675daeb3ed3c3f90e9957453",
+                "inputs_sha256": "5727784b72ed37163f45a94e907e57a1da98ade04108e93915e76e1e22494cdb",
                 "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
               },
               "score": 86,
@@ -1015,6 +1287,76 @@
             }
           ],
           "recommended_action": "Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/trie-index-type."
+        }
+      ]
+    },
+    {
+      "source_file": "RsGAwmgAYiE6fgkOiokcijsBnEg.json",
+      "source_title": "Create an External Collection",
+      "source_token": "RsGAwmgAYiE6fgkOiokcijsBnEg",
+      "source_slug": "create-external-collection",
+      "source_doc_url": "https://zilliverse.feishu.cn/wiki/RsGAwmgAYiE6fgkOiokcijsBnEg",
+      "broken_references": [
+        {
+          "source_type": "mention_doc",
+          "source_token": "RsGAwmgAYiE6fgkOiokcijsBnEg",
+          "source_title": "Create an External Collection",
+          "source_slug": "create-external-collection",
+          "block_id": "MbIbdP7BUopTx3xmU1McHldqnAh",
+          "json_path": "$.blocks.items[21].text.elements[1].mention_doc",
+          "link_text": "API Keys",
+          "raw_url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "token": "BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "kind": "wiki",
+          "anchor": null,
+          "source_file": "RsGAwmgAYiE6fgkOiokcijsBnEg.json",
+          "target_source": {
+            "title": "API Keys",
+            "slug": "manage-api-keys"
+          },
+          "candidates": [
+            {
+              "record_id": "reczz28gZyyTTGZ8",
+              "table_id": "tblZMzoITXNsyKmQ",
+              "table_name": "Management",
+              "title": "API Keys",
+              "labels": "API Keys",
+              "slug": "manage-api-keys",
+              "release_channel": "current",
+              "doc_token": "BUzzwfdtgi026ykbQarcLD0CnrY",
+              "doc_link": "https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY",
+              "score": 100,
+              "priority": 44,
+              "reason": "exact title",
+              "query": "API Keys",
+              "confidence": "exact"
+            },
+            {
+              "record_id": "recvlPsksPcET1",
+              "table_id": "tblWv7PjNDsexddH",
+              "table_name": "Development",
+              "title": "Manage Aliases",
+              "labels": "Aliases",
+              "slug": "manage-aliases",
+              "release_channel": "current",
+              "doc_token": null,
+              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases",
+              "source_kind": "shared-page",
+              "shared_page": {
+                "group": "guides",
+                "page": "manage-aliases",
+                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
+              },
+              "score": 51,
+              "priority": 34,
+              "reason": "similar title",
+              "query": "manage-api-keys",
+              "confidence": "weak"
+            }
+          ],
+          "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"API Keys\" (https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY)."
         }
       ]
     },
@@ -1085,6 +1427,67 @@
       "source_slug": "release-notes-250",
       "source_doc_url": "https://zilliverse.feishu.cn/wiki/VbjiwU5RYi4bWdkC48Jceltnnpd",
       "broken_references": [
+        {
+          "source_type": "href_link",
+          "source_token": "VbjiwU5RYi4bWdkC48Jceltnnpd",
+          "source_title": "Release Notes (Jan 18, 2024)",
+          "source_slug": "release-notes-250",
+          "block_id": "Iwigd4j5coOTvtxXDoJcYl8QnFc",
+          "json_path": "$.blocks.items[7].text.elements[1].text_run.text_element_style.link",
+          "link_text": "API Key",
+          "raw_url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "token": "BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "kind": "wiki",
+          "anchor": null,
+          "source_file": "VbjiwU5RYi4bWdkC48Jceltnnpd.json",
+          "target_source": {
+            "title": "API Keys",
+            "slug": "manage-api-keys"
+          },
+          "candidates": [
+            {
+              "record_id": "reczz28gZyyTTGZ8",
+              "table_id": "tblZMzoITXNsyKmQ",
+              "table_name": "Management",
+              "title": "API Keys",
+              "labels": "API Keys",
+              "slug": "manage-api-keys",
+              "release_channel": "current",
+              "doc_token": "BUzzwfdtgi026ykbQarcLD0CnrY",
+              "doc_link": "https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY",
+              "score": 100,
+              "priority": 44,
+              "reason": "exact title",
+              "query": "API Keys",
+              "confidence": "exact"
+            },
+            {
+              "record_id": "recvlPsksPcET1",
+              "table_id": "tblWv7PjNDsexddH",
+              "table_name": "Development",
+              "title": "Manage Aliases",
+              "labels": "Aliases",
+              "slug": "manage-aliases",
+              "release_channel": "current",
+              "doc_token": null,
+              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases",
+              "source_kind": "shared-page",
+              "shared_page": {
+                "group": "guides",
+                "page": "manage-aliases",
+                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
+              },
+              "score": 51,
+              "priority": 34,
+              "reason": "similar title",
+              "query": "manage-api-keys",
+              "confidence": "weak"
+            }
+          ],
+          "recommended_action": "Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY."
+        },
         {
           "source_type": "mention_doc",
           "source_token": "VbjiwU5RYi4bWdkC48Jceltnnpd",
@@ -1238,6 +1641,76 @@
             }
           ],
           "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"Connect to Clusters\" (https://zilliverse.feishu.cn/wiki/ZWwJwKjeDi7SJGkzUQ0c7XfBnqh)."
+        }
+      ]
+    },
+    {
+      "source_file": "ZOikw2pIUiAZj9kuLYRcdhLnnoc.json",
+      "source_title": "Import Data (RESTful API)",
+      "source_token": "ZOikw2pIUiAZj9kuLYRcdhLnnoc",
+      "source_slug": "import-data-via-restful-api",
+      "source_doc_url": "https://zilliverse.feishu.cn/wiki/ZOikw2pIUiAZj9kuLYRcdhLnnoc",
+      "broken_references": [
+        {
+          "source_type": "mention_doc",
+          "source_token": "ZOikw2pIUiAZj9kuLYRcdhLnnoc",
+          "source_title": "Import Data (RESTful API)",
+          "source_slug": "import-data-via-restful-api",
+          "block_id": "IdjVd5ITuoFiqMxn4kicGyCinio",
+          "json_path": "$.blocks.items[4].bullet.elements[4].mention_doc",
+          "link_text": "API Keys",
+          "raw_url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "url": "https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "token": "BRsZwqOUTiBbrPk9b5WcvFgTnze",
+          "kind": "wiki",
+          "anchor": null,
+          "source_file": "ZOikw2pIUiAZj9kuLYRcdhLnnoc.json",
+          "target_source": {
+            "title": "API Keys",
+            "slug": "manage-api-keys"
+          },
+          "candidates": [
+            {
+              "record_id": "reczz28gZyyTTGZ8",
+              "table_id": "tblZMzoITXNsyKmQ",
+              "table_name": "Management",
+              "title": "API Keys",
+              "labels": "API Keys",
+              "slug": "manage-api-keys",
+              "release_channel": "current",
+              "doc_token": "BUzzwfdtgi026ykbQarcLD0CnrY",
+              "doc_link": "https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY",
+              "score": 100,
+              "priority": 44,
+              "reason": "exact title",
+              "query": "API Keys",
+              "confidence": "exact"
+            },
+            {
+              "record_id": "recvlPsksPcET1",
+              "table_id": "tblWv7PjNDsexddH",
+              "table_name": "Development",
+              "title": "Manage Aliases",
+              "labels": "Aliases",
+              "slug": "manage-aliases",
+              "release_channel": "current",
+              "doc_token": null,
+              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases",
+              "source_kind": "shared-page",
+              "shared_page": {
+                "group": "guides",
+                "page": "manage-aliases",
+                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
+              },
+              "score": 51,
+              "priority": 34,
+              "reason": "similar title",
+              "query": "manage-api-keys",
+              "confidence": "weak"
+            }
+          ],
+          "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"API Keys\" (https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY)."
         }
       ]
     },

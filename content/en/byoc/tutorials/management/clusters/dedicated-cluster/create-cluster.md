@@ -119,11 +119,9 @@ Ensure:
 
 <TabItem value="Bash">
 
-<NextChannel action="exclude">
-
 Your request should resemble the following example, where  `{API_KEY}` is your API key used for authentication. For further details, see [Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2).
 
-```bash
+```json
 export BASE_URL="https://api.cloud.zilliz.com"
 export TOKEN="YOUR_API_KEY"
 
@@ -173,85 +171,12 @@ The following is an example output.
     }
 }
 ```
-
-</NextChannel>
-
-<NextChannel action="include">
-
-Your request should resemble the following example, where  `{API_KEY}` is your API key used for authentication. For further details, see [Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2).
-
-```bash
-export BASE_URL="https://api.cloud.zilliz.com"
-export TOKEN="YOUR_API_KEY"
-
-curl --request POST \
---url "${BASE_URL}/v2/clusters/createDedicated" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Accept: application/json" \
---header "Request-Timeout: 5" \
---header "Content-Type: application/json" \
--d '{
-    "clusterName": "Cluster-05",
-    "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
-    "regionId": "aws-us-west-2",
-    "plan": "Standard",
-    "cuType": "Performance-optimized",
-    "cuSize": 1,
-    "description": "A cluster for vector search workloads."
-}'
-```
-
-In the command above,
-
-- `{API_KEY}`: The credential used to authenticate API requests. Replace the value with your own.
-
-- `clusterName`: The name of the cluster to create.
-
-- `projectId`: The ID of the project in which you want to create a cluster. To list project IDs, call the [List Projects](/reference/restful/list-projects-v2) operation.
-
-- `regionId`: The ID of the cloud region where you want to create a cluster. To obtain available cloud region IDs, call the [List Cloud Regions](/reference/restful/list-cloud-regions-v2) operation.
-
-- `cuType`: The type of the cluster. Valid values: Performance-optimized, Capacity-optimized.
-
-- `cuSize`: The number of query CUs used for the cluster. Value range: 1 to 2,048.
-
-- `description` (optional): Description of the cluster.
-
-The following is an example output.
-
-```json
-{
-    "code": 0,
-    "data": {
-        "clusterId": "inxx-xxxxxxxxxxxxxxx",
-        "username": "db_admin",
-        "password": "****************",
-        "prompt": "successfully submitted, cluster is being created. You can access data about the creation progress and status of your cluster by DescribeCluster API. Once the cluster status is RUNNING, you may access your vector database using the SDK with the admin account and the initial password you specified."
-    }
-}
-```
-
-</NextChannel>
-
-<NextChannel action="include">
-
-</NextChannel>
 
 </TabItem>
 
 </Tabs>
 
 ## FAQ\{#faq}
-
-<NextChannel action="exclude">
-
-**Can I specify the Milvus version when creating a cluster?**
-
-No. Zilliz Cloud automatically provisions clusters on the latest supported Milvus version and keeps them up to date through managed rolling upgrades. If you need a specific version, [contact support](https://support.zilliz.com/hc/en-us/requests/new) and explain your use case.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 **Can I specify the Milvus version when creating a cluster?**
 
@@ -260,6 +185,4 @@ Yes. When multiple Milvus versions are available, you can select a version when 
 Version selection is not available for Free or Serverless clusters.
 
 To upgrade an existing Dedicated cluster for public preview features, see [Manage Cluster](/docs/manage-cluster#upgrade-cluster-for-preview-features).
-
-</NextChannel>
 

@@ -39,33 +39,17 @@ The following table lists the limits on the maximum number of users and roles al
 | Cluster User | 500 | A cluster can have up to 500 users in total. |
 | Cluster Custom Role | 500 | A cluster can have up to 500 custom roles in total. [Contact us](http://support.zilliz.com) to remove this limit. |
 
-<NextChannel action="include">
-
 ## Service Accounts\{#service-accounts}
 
 | Item | Max Number | Remarks |
 | --- | --- | --- |
 | Service accounts | 1000 | Each organization can contain up to 1000 service accounts. |
 
-</NextChannel>
-
 ## API Keys\{#api-keys}
-
-<NextChannel action="exclude">
-
-| **Item** | **Max Number** | **Remarks** |
-| --- | --- | --- |
-| API Key | 100 | Each organization can contain a maximum of 100 customized API keys for optimal resource utilization and security. |
-
-</NextChannel>
-
-<NextChannel action="include">
 
 | Item | Max Number | Remarks |
 | --- | --- | --- |
 | API keys | 2,000 | Each service account can contain up to 2,000 API keys. |
-
-</NextChannel>
 
 ## Console IP Allowlist\{#console-ip-allowlist}
 

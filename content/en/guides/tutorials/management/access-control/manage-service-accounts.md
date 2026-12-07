@@ -7,9 +7,6 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: next
-sidebar_custom_props:
-  channel: next
 description: "This guide explains how to create and manage service accounts in Zilliz Cloud. | Cloud"
 type: origin
 token: UxGmwzyqLiJhkRkSFHNcv0HBnOc
@@ -29,7 +26,7 @@ This guide explains how to create and manage service accounts in Zilliz Cloud.
 
 ## Overview\{#overview}
 
-A service account is a non-human identity for an application or automated workload. Its assigned roles determine its access to Zilliz Cloud resources. API keys authenticate the service account and share its access permissions. For details about creating and rotating keys, see [API Keys](./manage-api-keys-next).
+A service account is a non-human identity for an application or automated workload. Its assigned roles determine its access to Zilliz Cloud resources. API keys authenticate the service account and share its access permissions. For details about creating and rotating keys, see [API Keys](./manage-api-keys).
 
 <Admonition type="info" title="Note">
 

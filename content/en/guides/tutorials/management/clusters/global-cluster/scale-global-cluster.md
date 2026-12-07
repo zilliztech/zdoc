@@ -53,11 +53,7 @@ The following table provides an overview of the supported scaling behavior on a 
 
 Query CU scaling is controlled at the primary cluster level. When you change the number of query CU on the primary, Zilliz Cloud automatically applies the new query CU count to all secondary clusters. You cannot scale a secondary cluster's query CU independently — it always matches the primary.
 
-<NextChannel action="include">
-
 Configure Query CU auto-scaling and scheduled scaling policies at the global cluster level. Changes apply to the primary and are automatically reflected on secondary clusters. For general configuration guidance, see [Auto-scaling](./auto-scaling) and [Scheduled Scaling](./scheduled-scaling).
-
-</NextChannel>
 
 Scaling the query CU of a primary cluster follows the same procedure as a regular Dedicated cluster. For details, see:
 
@@ -81,11 +77,7 @@ Scaling the query CU of a primary cluster follows the same procedure as a regula
 
 Replica scaling is controlled independently per cluster. Each cluster in the global cluster — primary and secondary — can have a different replica count tailored to its regional workload. This allows you to allocate more resources in high-traffic regions without over-provisioning in others. 
 
-<NextChannel action="include">
-
 Configure replica auto-scaling and scheduled scaling policies independently for each primary or secondary cluster. For general configuration guidance, see [Auto-scaling](./auto-scaling) and [Scheduled Scaling](./scheduled-scaling).
-
-</NextChannel>
 
 The following is an example of configuration replicas for each cluster.
 
