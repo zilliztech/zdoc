@@ -11,7 +11,7 @@ import {
   type CloudDiscoveryInput,
 } from '../../core/cloud-discovery'
 import { loadCloudParamLexicon } from '../../core/cloud-param-lexicon'
-import { parseCloudSourceConfig } from '../../core/cloud-source'
+import { parseCloudSourceConfig, planCloudSourceAnchorProbes } from '../../core/cloud-source'
 import { sdkRepositoryFor } from '../../core/groups'
 import type { ManualConfig, PageLock } from '../../core/types'
 
@@ -88,7 +88,6 @@ function input(overrides: Partial<CloudDiscoveryInput> = {}): CloudDiscoveryInpu
       track: 'main',
       ref: 'HEAD',
       sha: 'c'.repeat(40),
-      pin: 'd'.repeat(40),
       pinned: false,
     },
     configPresent: false,
@@ -99,6 +98,13 @@ function input(overrides: Partial<CloudDiscoveryInput> = {}): CloudDiscoveryInpu
     sourceText: file => SOURCE_FILES[file],
     ...overrides,
   }
+}
+
+function bootstrapInput(overrides: Partial<CloudDiscoveryInput> = {}): CloudDiscoveryInput {
+  return input({
+    source: { ...input().source!, pin: 'd'.repeat(40) },
+    ...overrides,
+  })
 }
 
 describe('sdkRepositoryFor', () => {
@@ -130,6 +136,20 @@ describe('page identity helpers', () => {
     expect('errors' in parsed).toBe(false)
     if ('config' in parsed) expect(parsed.config.watchers[0].cloud_pages).toEqual(['Client/GlobalCluster.md'])
   })
+
+  it('quotes path scalars so a round-trip cannot truncate at a YAML comment marker', () => {
+    const text = serializeCloudSourceConfig({
+      schema_version: 1,
+      sources: [{ id: 'sdk', repository: 'milvus-io/milvus-sdk-fixture', track: 'main', paths: ['src/a #b/**'] }],
+      watchers: [{ name: 'page', source: 'sdk', paths: ['src/a #b/page.rs'], discovery: true, cloud_pages: ['Client/Page.md'] }],
+    })
+    const parsed = parseCloudSourceConfig(text, { file: 'cloud-source.yaml' })
+    expect('errors' in parsed).toBe(false)
+    if ('config' in parsed) {
+      expect(parsed.config.sources?.[0].paths).toEqual(['src/a #b/**'])
+      expect(parsed.config.watchers[0].paths).toEqual(['src/a #b/page.rs'])
+    }
+  })
 })
 
 describe('discoverCloudSurfaces', () => {
@@ -157,8 +177,10 @@ describe('discoverCloudSurfaces', () => {
     expect(watcher.page).toBe('Client/GlobalCluster.md')
     expect(watcher.files).toEqual(['src/v2/client/global_cluster.rs', 'src/v2/types/global_cluster.rs'])
     expect(watcher.symbols).toEqual(['cluster'])
-    expect(report.proposal?.lock.watchers['global-cluster']).toEqual({ commit: 'd'.repeat(40) })
-    expect(report.proposal?.watchers[0].pin).toBe('d'.repeat(40))
+    expect(report.proposal?.lock.watchers['global-cluster']).toEqual({ commit: 'c'.repeat(40) })
+    expect(report.proposal?.watchers[0].pin).toBe('c'.repeat(40))
+    expect(report.proposal?.watchers[0].symbols).toEqual(['cluster'])
+    expect(report.proposal?.watchers[0].path_only).toBe(false)
     expect(report.proposal_skipped).toBeNull()
   })
 
@@ -168,10 +190,28 @@ describe('discoverCloudSurfaces', () => {
     expect(report.proposal_skipped).toContain('already declares cloud-source.yaml')
   })
 
-  it('refuses a proposed page whose basename already exists upstream', () => {
-    const report = discoverCloudSurfaces(input({ pages: [...PAGES, 'Something/GlobalCluster.md'], pagePresence: () => 'present' }))
+  it('refuses a proposed page whose basename already exists in the manual or upstream', () => {
+    const report = discoverCloudSurfaces(input({
+      pages: [...PAGES, 'Other/GlobalCluster.md'],
+      pagePresence: page => (page === 'Client/GlobalCluster.md' ? 'absent' : 'present'),
+    }))
     expect(report.proposal).toBeNull()
-    expect(report.proposal_skipped).toContain('not proven absent')
+    expect(report.proposal_skipped).toContain('basename already exists')
+  })
+
+  it('drops symbols for a bootstrap pin so the layer-2 anchor gate cannot fail on the first refresh', () => {
+    const report = discoverCloudSurfaces(bootstrapInput())
+    expect(report.proposal?.watchers[0].pin).toBe('d'.repeat(40))
+    expect(report.proposal?.watchers[0].symbols).toEqual([])
+    expect(report.proposal?.watchers[0].path_only).toBe(true)
+    expect(report.proposal?.configText).not.toContain('symbols:')
+    expect(report.proposal?.lock.watchers['global-cluster']).toEqual({ commit: 'd'.repeat(40) })
+    // The layer-2 gate plans probes from the parsed config; an empty plan is the proof that
+    // the first refresh cannot fail CLOUD_SOURCE_SYMBOL_NOT_FOUND at the bootstrap pin.
+    const parsed = parseCloudSourceConfig(report.proposal!.configText, { file: 'cloud-source.yaml' })
+    expect('config' in parsed).toBe(true)
+    if ('config' in parsed) expect(planCloudSourceAnchorProbes(parsed.config)).toEqual([])
+    expect(renderCloudDiscoveryMarkdown(report)).toContain('These watchers omit `symbols`')
   })
 
   it('keeps only the class the module itself classifies', () => {
@@ -180,6 +220,26 @@ describe('discoverCloudSurfaces', () => {
       sourceText: () => '//! Zilliz Cloud only.\npub struct FixedServerNameVerifier;\n',
     }))
     expect(report.proposal?.watchers[0].symbols).toEqual(['cluster'])
+  })
+
+  it('maps a surface against manual metadata, not only upstream bodies', () => {
+    const report = discoverCloudSurfaces(input({
+      manual: {
+        ...MANUAL,
+        metadata: {
+          ...MANUAL.metadata,
+          'Client/Metadata.md': { description: 'FixedServerNameVerifier configures the global endpoint.' },
+        },
+      },
+      // The page is registered in the manual but has no upstream body; its metadata names the
+      // marker's declaration, so the source surface is already documented.
+      pages: [...PAGES, 'Client/Metadata.md'],
+      pageBody: page => (page === 'Client/Metadata.md' ? undefined : PAGE_BODIES[page]),
+      pagePresence: page => (page === 'Client/GlobalCluster.md' ? 'absent' : 'present'),
+    }))
+    const surfaces = report.surfaces.candidates.filter(surface => surface.file === 'src/v2/client/global_cluster.rs')
+    expect(surfaces[0].mapped_pages).toContain('Client/Metadata.md')
+    expect(surfaces[0].action).toBe('already-documented')
   })
 
   it('renders a review surface with the proposal and its anchor evidence', () => {
@@ -204,6 +264,7 @@ describe('discoverCloudSurfaces', () => {
   it('honors a per-watcher bootstrap pin callback over the source default', () => {
     const report = discoverCloudSurfaces(input({ sourcePin: () => 'e'.repeat(40) }))
     expect(report.proposal?.watchers[0].pin).toBe('e'.repeat(40))
+    expect(report.proposal?.watchers[0].path_only).toBe(true)
     expect(report.proposal?.lock.watchers['global-cluster'].commit).toBe('e'.repeat(40))
   })
 

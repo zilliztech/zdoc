@@ -217,7 +217,7 @@
         ".github/workflows/shared-docs-adopt-variant.yml",
         ".github/workflows/shared-docs-pin-drift-watchdog.yml",
         ".github/workflows/shared-docs-manual-update.yml",
-".github/workflows/shared-docs-cloud-pages-refresh.yml",
+        ".github/workflows/shared-docs-cloud-pages-refresh.yml",
         ".github/workflows/shared-docs-cloud-discovery.yml",
         "scripts/translation/**",
         ".github/workflows/shared-docs-proposals-adjudicate.yml",

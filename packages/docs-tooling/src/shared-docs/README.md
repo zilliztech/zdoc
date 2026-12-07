@@ -235,7 +235,8 @@ candidate (marked Cloud-only and named by no upstream page) also produces **one 
 exactly `cloud-source.yaml` + `cloud-source.lock.yaml`**; merging that PR is the adoption decision
 (D4). The lock uses a bootstrap pin (the commit before the watched files were introduced) so the
 next layer-2 refresh sees the whole surface and can draft the page instead of waiting for an
-unrelated SDK change. See
+unrelated SDK change. Bootstrap watchers are path-only (`symbols` omitted) because the layer-2
+anchor gate probes at the pin; the first draft is attributed by `paths`. See
 [runbook/shared-docs-cloud-discovery.md](../../../../runbook/shared-docs-cloud-discovery.md).
 
 **Layer 1 — required: a manual group.** Create `shared-docs/<sdk>/manual.yaml` as

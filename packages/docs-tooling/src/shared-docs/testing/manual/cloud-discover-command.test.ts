@@ -127,7 +127,7 @@ describe('shared-docs cloud-discover', () => {
     const report = JSON.parse(readFileSync(join(out, 'cloud-discovery.json'), 'utf8')) as {
       read_only: boolean
       source: { sha: string }
-      proposal: { watchers: { name: string; page: string; files: string[]; symbols: string[] }[] }
+      proposal: { watchers: { name: string; page: string; files: string[]; symbols: string[]; path_only: boolean }[] }
     }
     expect(report.read_only).toBe(true)
     expect(report.source.sha).toBe(sdkHead)
@@ -136,12 +136,15 @@ describe('shared-docs cloud-discover', () => {
       name: 'global-cluster',
       page: 'Client/GlobalCluster.md',
       files: ['src/v2/client/global_cluster.rs', 'src/v2/types/global_cluster.rs'],
-      symbols: ['cluster'],
+      // The bootstrap pin precedes the files, so the anchors are omitted and the first
+      // refresh attributes by the watcher paths.
+      symbols: [],
+      path_only: true,
     })
 
     const proposed = readFileSync(join(out, 'proposed', 'cloud-source.yaml'), 'utf8')
-    expect(proposed).toContain('repository: milvus-io/milvus-sdk-fixture')
-    expect(proposed).toContain('semantic:cluster')
+    expect(proposed).toContain('repository: "milvus-io/milvus-sdk-fixture"')
+    expect(proposed).not.toContain('symbols:')
     expect(readFileSync(join(out, 'proposed', 'cloud-source.lock.yaml'), 'utf8')).toContain(`commit: ${sdkBase}`)
 
     expect(readFileSync(join(group, 'manual.yaml'), 'utf8')).toBe(before.manual)

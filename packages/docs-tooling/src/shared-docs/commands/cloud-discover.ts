@@ -231,7 +231,7 @@ export async function runCloudDiscover(
     const key = [...files].sort().join('\n')
     if (pinCache.has(key)) return pinCache.get(key)
     try {
-      const first = execFileSync('git', ['-C', sourceRepo, 'log', '--reverse', '--format=%H', '--diff-filter=A', '--', ...files], {
+      const first = execFileSync('git', ['-C', sourceRepo, 'log', '--reverse', '--format=%H', '--diff-filter=AR', '--', ...files], {
         encoding: 'utf8', maxBuffer: MAX_BUFFER, timeout: 120_000,
       }).split('\n').map(line => line.trim()).find(Boolean)
       if (!first) return undefined

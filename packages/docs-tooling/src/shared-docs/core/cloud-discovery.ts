@@ -108,6 +108,10 @@ export interface CloudDiscoveryProposalWatcher {
   symbols: string[]
   /** Commit the watcher lock starts from; may precede `source.sha` for a bootstrap pin. */
   pin: string
+  /** True when `symbols` was omitted because the pin precedes the files that carry the class:
+   * the layer-2 anchor gate probes at the pin and would fail closed, so the first refresh
+   * attributes by `paths` (T2) instead. */
+  path_only: boolean
   /** `file:line` proof for each symbol, so a reviewer can check the anchor before merging. */
   anchor_evidence: Record<string, string>
 }
@@ -359,8 +363,15 @@ function scanSurfaces(input: CloudDiscoveryInput, limits: CloudDiscoveryLimits):
   if (input.source === null) {
     return { scanned_files: 0, skipped_files: 0, truncated: false, candidates: [], lexiconGaps: [] }
   }
+  // The mapping corpus is what the manual actually claims, not only upstream bodies: a page
+// whose metadata names the symbol (a registered cloud page, for example) already documents it.
+  const mappingPages = uniqueSorted([
+    ...input.pages,
+    ...Object.keys(input.manual.cloud_pages ?? {}),
+    ...Object.keys(input.manual.metadata ?? {}).filter(key => key.endsWith('.md')),
+  ])
   const pageBodies = new Map<string, string | undefined>()
-  for (const page of input.pages) pageBodies.set(page, input.pageBody(page))
+  for (const page of mappingPages) pageBodies.set(page, pageCorpus(page, input.manual, input.pageBody(page)))
   for (const file of input.sourceFiles) {
     if (scannedFiles >= limits.maxSourceFiles || totalBytes >= limits.maxSourceBytes) { skippedFiles += 1; continue }
     if (!isSourceCandidateFile(input.lexicon, file)) continue
@@ -385,7 +396,7 @@ function scanSurfaces(input: CloudDiscoveryInput, limits: CloudDiscoveryLimits):
       const symbolPattern = wordPattern(symbol)
       const modulePattern = wordPattern(pascalCase(baseName(file)))
       const mapped: string[] = []
-      for (const page of input.pages) {
+      for (const page of mappingPages) {
         if (mapped.length >= limits.maxMappedPages) break
         const body = pageBodies.get(page)
         if (body === undefined) continue
@@ -438,20 +449,26 @@ function scanSurfaces(input: CloudDiscoveryInput, limits: CloudDiscoveryLimits):
   }
 }
 
+/** A double-quoted YAML scalar. Plain scalars would turn a path containing " #" into a
+ * comment and a round-trip parse would silently succeed with a truncated path. */
+function yamlScalar(value: string): string {
+  return JSON.stringify(value)
+}
+
 function yamlList(lines: string[], indent: string, values: readonly string[]): void {
-  for (const value of values) lines.push(`${indent}- ${value}`)
+  for (const value of values) lines.push(`${indent}- ${yamlScalar(value)}`)
 }
 
 /** The deterministic v2 config for the unambiguous new-page candidates. */
 export function serializeCloudSourceConfig(config: CloudSourceConfig): string {
   const lines = ['schema_version: 1', 'sources:']
   for (const source of config.sources ?? []) {
-    lines.push(`  - id: ${source.id}`, `    repository: ${source.repository}`, `    track: ${source.track}`, '    paths:')
+    lines.push(`  - id: ${yamlScalar(source.id)}`, `    repository: ${yamlScalar(source.repository)}`, `    track: ${yamlScalar(source.track)}`, '    paths:')
     yamlList(lines, '      ', source.paths)
   }
   lines.push('watchers:')
   for (const watcher of config.watchers) {
-    lines.push(`  - name: ${watcher.name}`, `    source: ${watcher.source ?? ''}`)
+    lines.push(`  - name: ${yamlScalar(watcher.name)}`, `    source: ${yamlScalar(watcher.source ?? '')}`)
     if (watcher.paths !== undefined) {
       lines.push('    paths:')
       yamlList(lines, '      ', watcher.paths)
@@ -498,7 +515,14 @@ export function planCloudSourceProposal(input: CloudDiscoveryInput, surfaces: re
     byModule.set(key, entry)
   }
 
-  const upstreamBasenames = new Set(input.pages.map(page => baseName(page).toLowerCase()))
+  // Every identity the manual already claims, not only upstream pages: a metadata-only or
+// registered cloud page with the same basename must not be shadowed by a new page either.
+  const declaredPages = [
+    ...input.pages,
+    ...Object.keys(input.manual.cloud_pages ?? {}),
+    ...Object.keys(input.manual.metadata ?? {}).filter(key => key.endsWith('.md')),
+  ]
+  const upstreamBasenames = new Set(declaredPages.map(page => baseName(page).toLowerCase()))
   const source = input.source
   const fallbackPin = source.pin !== undefined && /^[0-9a-f]{40}$/.test(source.pin) ? source.pin : source.sha
   const modules = [...byModule.entries()].sort(([left], [right]) => (left < right ? -1 : 1))
@@ -507,12 +531,16 @@ export function planCloudSourceProposal(input: CloudDiscoveryInput, surfaces: re
   for (const [module, entry] of modules) {
     const files = [...entry.files].sort()
     const page = proposeLogicalPage(files)
+    if (input.manual.cloud_pages?.[page] !== undefined) {
+      refused.push(`${page}: already registered as a cloud page`)
+      continue
+    }
     if (input.pagePresence(page) !== 'absent') {
       refused.push(`${page}: not proven absent from both upstream pins`)
       continue
     }
     if (upstreamBasenames.has(baseName(page).toLowerCase())) {
-      refused.push(`${page}: its basename already exists upstream, so a cloud page would collide`)
+      refused.push(`${page}: its basename already exists in the manual or upstream, so a cloud page would collide`)
       continue
     }
     const name = watcherNameFor(page)
@@ -522,13 +550,21 @@ export function planCloudSourceProposal(input: CloudDiscoveryInput, surfaces: re
     }
     const proposedPin = input.sourcePin?.(files)
     const pin = proposedPin !== undefined && /^[0-9a-f]{40}$/.test(proposedPin) ? proposedPin : fallbackPin
+    // The layer-2 anchor gate probes every declared symbol at the lock pin. A bootstrap pin
+    // precedes the files that carry the class, so the gate would fail closed before the first
+    // diff is even attributed. Drop the symbols there and let `paths` (T2) carry the first
+    // draft; a reviewer can add anchors once the files exist at a later pin.
+    const bootstrap = pin !== source.sha
     watchers.push({
       name,
       page,
       files,
-      symbols: [...entry.classes].sort((left, right) => (left < right ? -1 : 1)),
+      symbols: bootstrap ? [] : [...entry.classes].sort((left, right) => (left < right ? -1 : 1)),
       pin,
-      anchor_evidence: Object.fromEntries([...entry.evidence.entries()].sort(([left], [right]) => (left < right ? -1 : 1))),
+      path_only: bootstrap,
+      anchor_evidence: bootstrap
+        ? {}
+        : Object.fromEntries([...entry.evidence.entries()].sort(([left], [right]) => (left < right ? -1 : 1))),
     })
   }
   if (watchers.length === 0) return { proposal: null, skipped: refused.join('; ') }
@@ -589,7 +625,7 @@ export function discoverCloudSurfaces(input: CloudDiscoveryInput): CloudDiscover
   if (input.configPresent) notes.push('cloud-source.yaml exists; discovery reports but never rewrites it')
   if (surfaces.truncated) notes.push('the source scan hit its file/byte cap; the report is not an all-clear')
   if (planned.proposal?.watchers.some(watcher => watcher.pin !== input.source?.sha)) {
-    notes.push('a watcher pin precedes the scanned head so the first refresh sees the files that introduced the surface')
+    notes.push('a watcher pin precedes the scanned head so the first refresh sees the files that introduced the surface; those watchers are path-only (symbols omitted) because the layer-2 anchor gate probes at the pin')
   }
   return {
     kind: CLOUD_DISCOVERY_KIND,
@@ -660,11 +696,12 @@ export function renderCloudDiscoveryMarkdown(report: CloudDiscoveryReport): stri
     lines.push('```yaml', report.proposal.lockText.trimEnd(), '```', '')
     const bootstrapPins = [...new Set(report.proposal.watchers.map(watcher => watcher.pin).filter(pin => pin !== report.source?.sha))]
     if (bootstrapPins.length > 0) {
-      lines.push(`Bootstrap pin(s): ${bootstrapPins.map(pin => `\`${pin.slice(0, 12)}\``).join(', ')} — the first refresh sees the files that introduced the surface, not an empty range.`, '')
+      lines.push(`Bootstrap pin(s): ${bootstrapPins.map(pin => `\`${pin.slice(0, 12)}\``).join(', ')} — the first refresh sees the files that introduced the surface, not an empty range. These watchers omit \`symbols\`: the layer-2 anchor gate probes at the pin, where the files do not exist yet, so the first draft is attributed by \`paths\` (T2).`, '')
     }
     lines.push('Anchor evidence:', '')
     for (const watcher of report.proposal.watchers) {
       lines.push(`- \`${watcher.name}\` → \`${watcher.page}\``)
+      if (watcher.path_only) lines.push('    - path-only: symbols omitted because the bootstrap pin precedes the files')
       for (const [className, evidence] of Object.entries(watcher.anchor_evidence)) lines.push(`    - semantic:${className} at ${evidence}`)
     }
     lines.push('')

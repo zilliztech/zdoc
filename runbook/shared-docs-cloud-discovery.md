@@ -84,11 +84,14 @@ The Draft PR adds exactly two files:
 - `shared-docs/<group>/cloud-source.lock.yaml`: each watcher pinned to the exact SDK commit the
   scan read — or, for a group with no config yet, a **bootstrap pin** before the watched files
   existed. The first layer-2 refresh then diffs the whole surface and can draft the page
-  immediately; after a staged page the pin advances to the reviewed head. The workflow keeps the
-  SDK history (blobs on demand) only for unconfigured groups; a configured group is cloned at its
-  head. If history is unavailable (a shallow boundary, or a file introduced by the root commit),
-  the pin falls back to the scanned head and the first draft waits for the next change to those
-  files.
+  immediately; after a staged page the pin advances to the reviewed head. Those bootstrap
+  watchers are **path-only**: `symbols` are omitted because the layer-2 anchor gate probes at the
+  pin, where the files do not exist yet, so the first draft is attributed by `paths` (T2). A
+  reviewer can add anchors in a later change once the files exist at a pin. The workflow keeps
+  the SDK history (blobs on demand) only for unconfigured groups; a configured group is cloned at
+  its head. If history is unavailable (a shallow boundary, or a file introduced by the root
+  commit), the pin falls back to the scanned head and the first draft waits for the next change
+  to those files.
 
 It adds **no** page body, no `content/` file and no `manual.yaml` registration. Merging it means
 "watch this surface". The next layer-2 refresh drafts the page as `new_page: true`; a human still
