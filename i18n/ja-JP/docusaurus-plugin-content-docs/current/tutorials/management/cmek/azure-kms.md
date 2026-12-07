@@ -7,9 +7,6 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: next
-sidebar_custom_props:
-  channel: next
 description: "Microsoft Azure Key Vault Service は Microsoft Azure のマネージドサービスであり、データの暗号化と署名に使用するキーを簡単に作成・制御できます。 | Cloud"
 type: origin
 token: R6pDwUeXti5GiOkkAHBcKxeJnNQ
@@ -427,3 +424,4 @@ KMS キーを追加すると、次の手順で暗号化されたクラスター�
 - 対象のキーコンテナーのスコープで、コマンドを実行する ID に **Key Vault Crypto Officer** ロールが付与されていることを確認してください。詳細については、[キーコンテナーの作成](./azure-kms#create-a-key-vault) を参照してください。
 
 - Azure のロールの割り当てが反映されるまでに数分かかる場合があります。付与が有効になるのを待ってから、元の ID でコマンドを再実行してください。
+

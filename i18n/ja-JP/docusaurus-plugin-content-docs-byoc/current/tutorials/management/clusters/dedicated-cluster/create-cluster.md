@@ -1,13 +1,13 @@
 ---
-title: "クラスターの作成 | BYOC"
+title: "クラスターを作成 | BYOC"
 slug: /create-cluster
-sidebar_label: "クラスターの作成"
+sidebar_label: "クラスターを作成"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Dedicated クラスターは、一貫性があり予測可能なパフォーマンスを必要とする本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、継続的な高スループットと低レイテンシが重要なアプリケーションに最適です。 | BYOC"
+description: "Dedicated クラスターは、一貫した予測可能なパフォーマンスを必要とする本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、持続的な高スループットとレイテンシに敏感なアプリケーションに最適です。 | BYOC"
 type: origin
 token: KrbjwFhy3iojF3k97XmcvvXMnW7
 sidebar_position: 1
@@ -21,37 +21,37 @@ import TabItem from '@theme/TabItem';
 
 import Procedures from '@site/src/components/Procedures';
 
-# クラスターの作成
+# クラスターを作成
 
-Dedicated クラスターは、一貫性があり予測可能なパフォーマンスを必要とする本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、継続的な高スループットと低レイテンシが重要なアプリケーションに最適です。
+Dedicated クラスターは、一貫した予測可能なパフォーマンスを必要とする本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、持続的な高スループットとレイテンシに敏感なアプリケーションに最適です。
 
 <Admonition type="info" title="Notes">
 
-このトピックでは、Dedicated クラスターを作成する方法について説明します。Free または Serverless クラスターを作成するには、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。
+このトピックでは、Dedicated クラスターを作成する方法について説明します。Free クラスターまたは Serverless クラスターを作成するには、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。
 
 </Admonition>
 
 <Admonition type="info" title="Note">
 
-デフォルトでは、BYOC データプレーン内のすべての Dedicated クラスターは、デプロイ時にプロビジョニングされる同じストレージバケットを共有します。作成時に事前に作成したストレージコンテナーを各クラスターにバインドするには、[カスタムバケットの使用](./use-custom-bucket-azure) を参照してください。
+デフォルトでは、BYOC データプレーン内のすべての Dedicated クラスターは、デプロイ時にプロビジョニングされた同じストレージバケットを共有します。作成時に、事前に作成したストレージコンテナを各クラスターにバインドするには、[カスタムバケットの使用](./use-custom-bucket-azure) を参照してください。
 
 </Admonition>
 
 ## 事前準備\{#prerequisites}
 
-以下を確認してください。
+以下を満たしていることを確認してください。
 
-- BYOC プロジェクトがあること。詳細については、次のページを参照してください。
+- BYOC プロジェクトがあること。詳細については、以下のページを参照してください。
 
-    - [AWS に BYOC をデプロイ](./deploy-byoc-aws)
+    - [AWS で BYOC をデプロイする](./deploy-byoc-aws)
 
-    - [AWS に BYOC-I をデプロイ](./deploy-byoc-i-aws)
+    - [AWS で BYOC-I をデプロイする](./deploy-byoc-i-aws)
 
-    - [GCP に BYOC をデプロイ](./deploy-byoc-gcp)
+    - [GCP で BYOC をデプロイする](./deploy-byoc-gcp)
 
-    - [Microsoft Azure に BYOC-I をデプロイ](./deploy-byoc-i-azure)
+    - [Microsoft Azure で BYOC-I をデプロイする](./deploy-byoc-i-azure)
 
-- クラスターを作成する組織またはプロジェクトの所有権を持っていること。ロールと権限の詳細については、アクセス制御の概要を参照してください。
+- クラスターを確立する組織またはプロジェクトの所有権を持っていること。ロールと権限の詳細については、アクセス制御の説明を参照してください。
 
 ## クラスターを作成する\{#create-a-cluster}
 
@@ -67,11 +67,11 @@ Dedicated クラスターは、一貫性があり予測可能なパフォーマ�
 
 1. **Create クラスター** をクリックします。
 
-    ![create-クラスター-byoc](https://zdoc-images.s3.us-west-2.amazonaws.com/create-cluster-byoc.png "create-クラスター-byoc")
+    ![BYOC クラスターの作成](https://zdoc-images.s3.us-west-2.amazonaws.com/create-cluster-byoc.png "create-クラスター-byoc")
 
 1. **Create New クラスター** ページで、関連するパラメーターを入力します。
 
-    ![クラスター-クラスター-byoc](https://zdoc-images.s3.us-west-2.amazonaws.com/cluster-cluster-byoc.png "クラスター-クラスター-byoc")
+    ![BYOC クラスターの設定](https://zdoc-images.s3.us-west-2.amazonaws.com/cluster-cluster-byoc.png "クラスター-クラスター-byoc")
 
     - **クラスター Name**: クラスターの一意の識別子を割り当てます。
 
@@ -79,39 +79,39 @@ Dedicated クラスターは、一貫性があり予測可能なパフォーマ�
 
     - **クラスター Settings**:
 
-        - **クラスター Type**: クラスターのパフォーマンス要件に合ったクラスタータイプを選択します。詳細については、[適切なクラスタータイプを選択する](./cu-types-explained) を参照してください。
+        - **クラスター Type**: クラスターのパフォーマンス要件に合ったクラスタータイプを選択します。詳細については、[適切な CU の選択](./cu-types-explained) を参照してください。
 
-        - **Query CU**: クラスターの Query CU 数を選択します。
+        - **Query CU**: クラスターのクエリ CU 数を選択します。
 
-        - **Topology**: クラスターの構造を示す図です。これには、各ノードの役割とコンピュートリソースの割り当てが含まれます。
+        - **Topology**: クラスターの構造を示すグラフィカル表示です。これには、さまざまなノードのロールとコンピューティングリソースの指定が含まれます。
 
-            - **Proxy**: ユーザー接続を管理し、ロードバランサーでサービスアドレスを効率化するステートレスノードです。
+            - **Proxy**: ユーザー接続を管理し、ロードバランサーでサービスアドレスを簡素化するステートレスノードです。
 
-            - **Query Node**: ハイブリッドベクトル検索とスカラー検索、および増分データ更新を担当します。
+            - **Query Node**: ベクトル検索とスカラー検索のハイブリッド検索、および増分データ更新を担当します。
 
-            - **Coordinator**: オーケストレーションの中心であり、ワーカーノード全体にタスクを分散します。
+            - **Coordinator**: タスクをワーカーノード全体に分散するオーケストレーションセンターです。
 
-            - **Data Node**: データの変更と、永続化のためのログからスナップショットへの変換を処理します。
+            - **Data Node**: 永続化のためのデータ変更とログからスナップショットへの変換を処理します。
 
     - （任意）**Backup Policy**: 作成するクラスターの自動バックアップポリシーを決定します。バックアップポリシーの詳細については、[自動バックアップのスケジュール](./schedule-automatic-backups) を参照してください。
 
 1. **Create クラスター** をクリックします。
 
-    プロジェクトのリソースクォータを確認するよう求められます。リソースが十分であれば、確認が完了するとダイアログボックスは消えます。そうでない場合は、次のいずれかを実行できます。
+    プロジェクトのリソースクォータを確認するよう求められます。リソースが十分な場合、確認の完了後にダイアログボックスが消えます。そうでない場合は、次のいずれかを実行できます。
 
-    - **Go To Project Resource Settings** をクリックして、プロジェクトのリソース設定を編集する、または
+    - **Go To Project Resource Settings** をクリックしてプロジェクトのリソース設定を編集するか、
 
-    - **Back to Last Step** をクリックして、クラスター設定を変更します。
+    - **Back to Last Step** をクリックしてクラスター設定を変更します。
 
     ![ZHZqbofKioaBqNxkeSYcXgtnnwc](https://zdoc-images.s3.us-west-2.amazonaws.com/zhzqbofkioabqnxkesycxgtnnwc.png "ZHZqbofKioaBqNxkeSYcXgtnnwc")
 
     <Admonition type="info" title="Notes">
 
-    ローリングには追加のリソースが必要になります。これらのリソースは使用後に解放されます。
+    ローリングには、追加のリソースがいくつか必要になります。これらのリソースは使用後に解放されます。
 
     </Admonition>
 
-    その後、クラスターアクセス用のパブリックエンドポイントとトークンを表示するダイアログにリダイレクトされます。これらの情報は安全に保管してください。
+    その後、クラスターアクセス用のパブリックエンドポイントとトークンを表示するダイアログにリダイレクトされます。これらの詳細は安全に保管してください。
 
 </Procedures>
 
@@ -119,11 +119,9 @@ Dedicated クラスターは、一貫性があり予測可能なパフォーマ�
 
 <TabItem value="Bash">
 
-<NextChannel action="exclude">
+リクエストは次の例のようになります。ここで、`{API_KEY}` は認証に使用する API キーです。詳細については、[Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2) を参照してください。
 
-リクエストは、次の例のようになります。ここで、`{API_KEY}` は認証に使用する API キーです。詳細については、[Create Dedicated クラスター](/reference/restful/create-dedicated-cluster-v2) を参照してください。
-
-```bash
+```json
 export BASE_URL="https://api.cloud.zilliz.com"
 export TOKEN="YOUR_API_KEY"
 
@@ -144,9 +142,9 @@ curl --request POST \
 }'
 ```
 
-上記のコマンドでは、次のとおりです。
+上記のコマンドでは、
 
-- `{API_KEY}`: API リクエストの認証に使用する資格情報です。値をご自身の値に置き換えてください。
+- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値を自身の値に置き換えてください。
 
 - `clusterName`: 作成するクラスターの名前です。
 
@@ -154,13 +152,13 @@ curl --request POST \
 
 - `regionId`: クラスターを作成するクラウドリージョンの ID です。利用可能なクラウドリージョン ID を取得するには、[List Cloud Regions](/reference/restful/list-cloud-regions-v2) オペレーションを呼び出します。
 
-- `cuType`: クラスターのタイプです。有効な値: Performance-optimized、Capacity-optimized。
+- `cuType`: クラスターのタイプです。有効な値は Performance-optimized、Capacity-optimized です。
 
-- `cuSize`: クラスターで使用する Query CU 数です。値の範囲: 1 ～ 2,048。
+- `cuSize`: クラスターに使用するクエリ CU 数です。値の範囲は 1〜2,048 です。
 
 - `description`（任意）: クラスターの説明です。
 
-以下は出力例です。
+出力例は以下の通りです。
 
 ```json
 {
@@ -173,69 +171,6 @@ curl --request POST \
     }
 }
 ```
-
-</NextChannel>
-
-<NextChannel action="include">
-
-リクエストは、次の例のようになります。ここで、`{API_KEY}` は認証に使用する API キーです。詳細については、[Create Dedicated クラスター](/reference/restful/create-dedicated-cluster-v2) を参照してください。
-
-```bash
-export BASE_URL="https://api.cloud.zilliz.com"
-export TOKEN="YOUR_API_KEY"
-
-curl --request POST \
---url "${BASE_URL}/v2/clusters/createDedicated" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Accept: application/json" \
---header "Request-Timeout: 5" \
---header "Content-Type: application/json" \
--d '{
-    "clusterName": "Cluster-05",
-    "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
-    "regionId": "aws-us-west-2",
-    "plan": "Standard",
-    "cuType": "Performance-optimized",
-    "cuSize": 1,
-    "description": "A cluster for vector search workloads."
-}'
-```
-
-上記のコマンドでは、次のとおりです。
-
-- `{API_KEY}`: API リクエストの認証に使用する資格情報です。値をご自身の値に置き換えてください。
-
-- `clusterName`: 作成するクラスターの名前です。
-
-- `projectId`: クラスターを作成するプロジェクトの ID です。プロジェクト ID を一覧表示するには、[List Projects](/reference/restful/list-projects-v2) オペレーションを呼び出します。
-
-- `regionId`: クラスターを作成するクラウドリージョンの ID です。利用可能なクラウドリージョン ID を取得するには、[List Cloud Regions](/reference/restful/list-cloud-regions-v2) オペレーションを呼び出します。
-
-- `cuType`: クラスターのタイプです。有効な値: Performance-optimized、Capacity-optimized。
-
-- `cuSize`: クラスターで使用する Query CU 数です。値の範囲: 1 ～ 2,048。
-
-- `description`（任意）: クラスターの説明です。
-
-以下は出力例です。
-
-```json
-{
-    "code": 0,
-    "data": {
-        "clusterId": "inxx-xxxxxxxxxxxxxxx",
-        "username": "db_admin",
-        "password": "****************",
-        "prompt": "successfully submitted, cluster is being created. You can access data about the creation progress and status of your cluster by DescribeCluster API. Once the cluster status is RUNNING, you may access your vector database using the SDK with the admin account and the initial password you specified."
-    }
-}
-```
-
-</NextChannel>
-
-<NextChannel action="include">
-
-</NextChannel>
 
 </TabItem>
 
@@ -243,22 +178,10 @@ curl --request POST \
 
 ## FAQ\{#faq}
 
-<NextChannel action="exclude">
+**クラスターを作成するときに Milvus のバージョンを指定できますか？**
 
-**クラスター作成時に Milvus のバージョンを指定できますか？**
+はい。複数の Milvus バージョンが利用可能な場合は、Dedicated クラスターを作成するときにバージョンを選択できます。デフォルトでは、安定版（GA）が選択されます。
 
-いいえ。Zilliz Cloud は、サポート対象の最新 Milvus バージョンでクラスターを自動的にプロビジョニングし、管理されたローリングアップグレードを通じて最新の状態に保ちます。特定のバージョンが必要な場合は、[サポートに連絡](https://support.zilliz.com/hc/en-us/requests/new) して、ユースケースを説明してください。
+Free クラスターまたは Serverless クラスターでは、バージョンを選択できません。
 
-</NextChannel>
-
-<NextChannel action="include">
-
-**クラスター作成時に Milvus のバージョンを指定できますか？**
-
-はい。複数の Milvus バージョンが利用可能な場合は、Dedicated クラスターを作成するときにバージョンを選択できます。安定版（GA）バージョンがデフォルトで選択されます。
-
-Free または Serverless クラスターでは、バージョンを選択できません。
-
-パブリックプレビュー機能を利用するために既存の Dedicated クラスターをアップグレードするには、[クラスターの管理](/docs/manage-cluster#upgrade-cluster-for-preview-features) を参照してください。
-
-</NextChannel>
+既存の Dedicated クラスターをパブリックプレビュー機能用にアップグレードするには、[クラスターの管理](/docs/manage-cluster#upgrade-cluster-for-preview-features) を参照してください。

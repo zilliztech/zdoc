@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "アプリケーションで、スキーマ管理、insert、upsert、delete、search、query、ハイブリッド検索を含む完全なコレクション API が必要な場合は、Dedicated クラスターのエンドポイントを使用します。 | BYOC"
+description: "アプリケーションで、スキーマ管理、挿入、アップサート、削除、検索、クエリ、ハイブリッド検索を含むコレクション API の全機能が必要な場合は、Dedicated クラスターエンドポイントを使用してください。 | BYOC"
 type: origin
 token: ZWwJwKjeDi7SJGkzUQ0c7XfBnqh
 sidebar_position: 2
@@ -21,25 +21,25 @@ import TabItem from '@theme/TabItem';
 
 # クラスターへの接続
 
-アプリケーションで、スキーマ管理、insert、upsert、delete、search、query、ハイブリッド検索を含む完全なコレクション API が必要な場合は、Dedicated クラスターのエンドポイントを使用します。
+アプリケーションで、スキーマ管理、挿入、アップサート、削除、検索、クエリ、ハイブリッド検索を含むコレクション API の全機能が必要な場合は、Dedicated クラスターエンドポイントを使用してください。
 
 <Admonition type="info" title="Note">
 
-このページでは、Dedicated ベクトルデータベースに接続する方法を説明します。Free または Serverless クラスターに接続するには、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイント経由の Lake-Search については、[Lake-Search での検索用の接続](./connect-for-lake-search) を参照してください。
+このページでは、Dedicated ベクトルデータベースに接続する方法を説明します。Free または Serverless クラスターに接続する場合は、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用の接続](./connect-for-lake-search) を参照してください。
 
 </Admonition>
 
-## エンドポイントの形式\{#endpoint-formats}
+## エンドポイント形式\{#endpoint-formats}
 
-| クラスタータイプ | エンドポイントのパターン | 注記 |
+| クラスタータイプ | エンドポイントパターン | 注記 |
 | --- | --- | --- |
 | Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated クラスターは、ポート `19530` のリアルタイムサービングエンドポイントを使用します。 |
 
 ## 事前準備\{#before-you-begin}
 
-Dedicated クラスターに接続する前に、以下を満たしていることを確認してください。
+Dedicated クラスターに接続する前に、以下の条件を満たしていることを確認してください。
 
-- BYOC プロジェクトをデプロイしていること。詳細については、次を参照してください。
+- BYOC プロジェクトをデプロイ済みであること。詳細については、次を参照してください。
 
     - [AWS での BYOC のデプロイ](./deploy-byoc-aws)
 
@@ -51,31 +51,27 @@ Dedicated クラスターに接続する前に、以下を満たしているこ�
 
 - アプリケーションと BYOC プロジェクト内のクラスター間のネットワーク構成を完了していること。詳細については、[クラスター接続の準備](./prepare-for-cluster-connection) を参照してください。
 
-- クラスターを作成していること。
+- クラスターを作成済みであること。
 
-- ユースケースに合わせた Milvus SDK をインストールしていること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
+- ユースケースに応じた Milvus SDK をインストール済みであること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
 
-- クラスターのパブリックエンドポイントを取得していること。
+- クラスターのパブリックエンドポイントを用意していること。
 
-- 認証トークンを用意していること。対象クラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報を使用できます。
+- 認証トークンがあること。認証トークンは、対象クラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報です。
 
 クラスターのパブリックエンドポイントは、Zilliz Cloud コンソールから取得できます。対象クラスターの **クラスター Details** ページに移動します。**Connect** カードで、クラスターのパブリックエンドポイントをコピーします。
 
-<NextChannel action="include">
-
-本番環境のアプリケーションでは、対象クラスターに必要なアクセス権を持つ[サービスアカウント](./manage-service-accounts)に関連付けられた API キーを使用してください。API キーの作成と保存については、[API Keys](./manage-api-keys-next) の説明に従ってください。BYOC の場合は、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用してください。
-
-</NextChannel>
+本番アプリケーションでは、対象クラスターに必要なアクセス権を持つ [サービスアカウント](./manage-service-accounts) に関連付けられた API キーを使用してください。[API キー](./manage-api-keys) の説明に従って、キーを作成して保存します。BYOC の場合は、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用してください。
 
 <Admonition type="info" title="Note">
 
-SDK ではなく RESTful API を使用する場合、HTTP はリクエストとレスポンスによる通信モデルに従うため、継続的な接続は確立されません。
+SDK の代わりに RESTful API を使用する場合、HTTP はリクエスト・レスポンス型の通信モデルに従うため、継続的な接続は確立されません。
 
 </Admonition>
 
 ## SDK のインストール\{#install-sdks}
 
-アプリケーションの言語に対応する SDK をインストールします。
+アプリケーションで使用する言語に対応する SDK をインストールします。
 
 ```bash
 pip install pymilvus
@@ -217,7 +213,7 @@ curl --request POST \
 
 ## 接続の確認\{#verify-the-connection}
 
-SDK で接続した後、コレクション一覧の取得などの軽量な操作を実行します。
+SDK で接続した後、コレクションの一覧表示などの軽量な操作を実行します。
 
 ```python
 collections = client.list_collections()
@@ -226,6 +222,6 @@ print(collections)
 
 ## 次のステップ\{#next-steps}
 
-接続後は、同じクライアントインスタンスを使用して、コレクションを作成し、データをロードして、Dedicated クラスターに対してリアルタイムの検索またはクエリ操作を実行します。
+接続後は、同じクライアントインスタンスを使用して、Dedicated クラスターに対してコレクションの作成、データのロード、リアルタイム検索またはクエリ操作を実行します。
 
-Free または Serverless ベクトルデータベースについては、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイント経由の Lake-Search については、[Lake-Search での検索用の接続](./connect-for-lake-search) を参照してください。
+Free または Serverless ベクトルデータベースについては、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用の接続](./connect-for-lake-search) を参照してください。
