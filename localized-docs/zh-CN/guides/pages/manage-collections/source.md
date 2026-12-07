@@ -45,6 +45,14 @@ Collection 是一张二维数据表，包含固定列数和可变行数。Collec
 
 与 Milvus 实例不同， Zilliz Cloud 集群中的 Collection 在向量列上仅支持使用 **AUTOINDEX** 索引。更多详情，请阅读 [AUTOINDEX](./autoindex-explained)。
 
+## Entity\{#entity}
+
+Entity 是 Collection 中共享同一组字段的数据记录。同一行中所有字段的值构成一个 Entity。
+
+您可以根据需要向 Collection 中插入任意数量的 Entity。但随着 Entity 数量增加，其占用的内存大小也会随之增加，进而影响搜索性能。
+
+更多信息，请参见 [Schema 说明](./schema-explained)。
+
 ## Entity\{#entities}
 
 Collection 中的 Entity 是指共享相同字段集的数据记录。存储在每个字段中的一条数据组成 1 个 Entity。
@@ -94,6 +102,18 @@ Zilliz Cloud 还提供如下优化搜索效率的高级功能，需要您根据�
 - [使用 Partition Key](./use-partition-key)
 
 - [使用 mmap](./use-mmap)
+
+<NextChannel action="exclude">
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- [使用 Partition Key](./use-partition-key)
+
+- [使用 mmap](./use-mmap)
+
+</NextChannel>
 
 ## Partition\{#partition}
 
