@@ -51,11 +51,12 @@ function validateMdxStructureAuditOptions(opts) {
         }
         return
     }
-    const conflicts = ['sidebarOnly', 'sourceOnly', 'incrementalPlanOnly', 'validateLinks', 'guidesBasePreflight', 'requestedSelection', 'requestedPlan']
+    const conflicts = ['sidebarOnly', 'sourceOnly', 'incrementalPlanOnly', 'validateLinks', 'guidesBasePreflight', 'requestedSelection', 'requestedPlan', 'auditCanonicalLinks', 'failOnBrokenCanonicalLinks']
         .filter(key => opts[key])
     if (opts.pubTarget !== undefined) conflicts.push('pubTarget')
     if (opts.docToken !== undefined) conflicts.push('docToken')
     if (opts.docTitle !== undefined) conflicts.push('docTitle')
+    if (opts.requestedBaselineSha !== undefined) conflicts.push('requestedBaselineSha')
     if (conflicts.length > 0) {
         throw new Error(`MDX structure audit is a standalone post-render scan; run it separately from --${conflicts.join(', --')}`)
     }
@@ -563,7 +564,7 @@ function larkDocsPlugin(context, options) {
                 .option('--canonicalLinkReportPrefix <path>', 'Output prefix for canonical link audit reports')
                 .option('--failOnBrokenCanonicalLinks', 'Fail when canonical link audit finds links or mention_docs outside the current Base')
                 .option('--auditMdxStructure', 'Audit rendered MDX structure (Procedures ordered lists) in a content tree')
-                .option('--mdxStructureRoot <paths...>', 'Content root(s) to audit; defaults to the manual content root')
+                .option('--mdxStructureRoot <paths...>', 'Content root(s) to audit; defaults to content/<site>')
                 .option('--mdxStructureReportPrefix <path>', 'Output prefix for MDX structure audit reports')
                 .option('--failOnMalformedMdxStructure', 'Fail when the MDX structure audit finds malformed Procedures blocks')
                 .option('--incremental', 'Fetch only changed Base docs and cross-reference neighbors when a last-success snapshot exists')
@@ -640,7 +641,9 @@ function larkDocsPlugin(context, options) {
                         // wrote so a malformed page fails here with its slug and file
                         // instead of two stages later during Docusaurus SSG.
                         const reportSite = process.env.ZDOC_SITE === 'zh-CN' || path.basename(docSourceDir) === 'guides-zh-CN' ? 'zh-CN' : 'en'
-                        const roots = opts.mdxStructureRoot && opts.mdxStructureRoot.length > 0 ? opts.mdxStructureRoot : [contentRoot]
+                        const roots = opts.mdxStructureRoot && opts.mdxStructureRoot.length > 0
+                            ? opts.mdxStructureRoot
+                            : [path.join('content', reportSite)]
                         const reportPrefix = opts.mdxStructureReportPrefix ||
                             `packages/docs-tooling/src/lark/meta/reports/${manualName}-${reportSite}-mdx-structure-audit`
                         await runMdxStructureAudit({

@@ -243,6 +243,19 @@ async function testValidationGuardFlagsMalformedProceduresBlocks() {
         { name: 'self-closing block', malformed: true, reason: 'self-closing-block', content: '<Procedures />\n' },
         { name: 'fenced code example', malformed: false, content: ['```mdx', '<Procedures>', '1. Do the thing.</Procedures>', '```', ''].join('\n') },
         { name: 'fenced self-closing example', malformed: false, content: ['```mdx', '<Procedures />', '```', ''].join('\n') },
+        // The component renders one <ol>; a second top-level block makes children an
+        // array and throws even though the leading list itself is well formed.
+        { name: 'trailing prose after the list', malformed: true, reason: 'content-after-ordered-list', content: ['<Procedures>', '', '1. Do the thing.', '', 'Trailing note.', '', '</Procedures>'].join('\n') },
+        { name: 'bullet list after the ordered list', malformed: true, reason: 'content-after-ordered-list', content: ['<Procedures>', '', '1. Do the thing.', '', '- stray bullet', '', '</Procedures>'].join('\n') },
+        { name: 'heading after the list', malformed: true, reason: 'content-after-ordered-list', content: ['<Procedures>', '', '1. Do the thing.', '', '# Heading', '', '</Procedures>'].join('\n') },
+        // A `)`-style marker starts a second list instead of extending the first.
+        { name: 'marker style change after a blank line', malformed: true, reason: 'content-after-ordered-list', content: ['<Procedures>', '', '1. Do the thing.', '', '1) Do the other thing.', '', '</Procedures>'].join('\n') },
+        // Legal shapes that must stay clean: lazy continuation stays inside the
+        // item, indented content stays inside the item, and a blank-line separated
+        // `1.` marker only extends the same loose list.
+        { name: 'lazy continuation at column zero', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', 'continued text', '', '</Procedures>'].join('\n') },
+        { name: 'indented continuation after a blank line', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', '', '   continued paragraph', '', '2. Do the next thing.', '', '</Procedures>'].join('\n') },
+        { name: 'blank-line separated list items', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', '', '1. Do the next thing.', '', '</Procedures>'].join('\n') },
     ];
 
     for (const testCase of cases) {

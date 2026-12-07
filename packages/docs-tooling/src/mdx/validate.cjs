@@ -399,8 +399,27 @@ function proceduresBlockReasons(body) {
     // component without an <ol> child; verified against the Docusaurus MDX pipeline.
     if (!/^[ \t]*\r?\n/.test(body)) reasons.push('opening-tag-not-on-own-line');
     if (!/\r?\n[ \t]*$/.test(body)) reasons.push('closing-tag-not-on-own-line');
-    const firstContentLine = body.split('\n').find(line => line.trim() !== '');
-    if (!firstContentLine || !/^\s*1\.\s+/.test(firstContentLine)) reasons.push('missing-leading-ordered-list');
+    const lines = body.split('\n');
+    const firstContentIndex = lines.findIndex(line => line.trim() !== '');
+    const firstContentLine = firstContentIndex === -1 ? '' : lines[firstContentIndex];
+    if (!/^\s*1\.\s+/.test(firstContentLine)) {
+        reasons.push('missing-leading-ordered-list');
+        return reasons;
+    }
+    // The component renders `children` as a single <ol>; any top-level block after
+    // the list (prose, heading, bullet, blockquote, or a ')'-style marker that
+    // starts a second list) makes children an array and throws. Lazy continuations
+    // directly under a list item stay inside the <ol>, and a blank-line separated
+    // `1. ` marker just extends the same list, so neither is reported.
+    for (let index = firstContentIndex + 1; index < lines.length; index += 1) {
+        const line = lines[index];
+        if (line.trim() === '') continue;
+        if (index > 0 && lines[index - 1].trim() !== '') continue;
+        if (!/^[^\s]/.test(line)) continue;
+        if (/^\d+\.\s+/.test(line)) continue;
+        reasons.push('content-after-ordered-list');
+        break;
+    }
     return reasons;
 }
 
@@ -408,6 +427,10 @@ function findMalformedProceduresBlocks(content) {
     const findings = [];
 
     transformOutsideFencedCodeBlocks(content, segment => {
+        // Known limitation: fenced code is masked, but inline code spans and
+        // 4-space indented examples are not, so prose that shows the tag literally
+        // can be reported. The audit runs report-only until a clean cycle; mask
+        // inline spans before flipping it to fail-closed.
         const blockPattern = /<Procedures(?:\s[^>]*?)?(?<!\/)>([\s\S]*?)<\/Procedures\s*>/g;
         let match;
         while ((match = blockPattern.exec(segment)) !== null) {

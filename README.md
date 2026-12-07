@@ -327,18 +327,23 @@ node packages/docs-tooling/src/lark/standalone-cli.js fetch-lark-docs \
 ```
 
 `--failOnMalformedMdxStructure` (optionally on top of `--auditMdxStructure`) makes the
-same command exit non-zero. The audit runs standalone; it cannot be combined with
-`--pubTarget`, `--docToken`, `--docTitle`, `--sidebarOnly`, `--sourceOnly`, `--validateLinks`,
-`--incrementalPlanOnly`, `--guidesBasePreflight`, requested fetch modes, or `--requestedBaselineSha`.
+same command exit non-zero, and `--mdxStructureRoot` defaults to `content/<site>`. The
+audit runs standalone; it cannot be combined with `--pubTarget`, `--docToken`,
+`--docTitle`, `--sidebarOnly`, `--sourceOnly`, `--validateLinks`, `--incrementalPlanOnly`,
+`--guidesBasePreflight`, requested fetch modes, `--requestedBaselineSha`, or the canonical
+link audit flags (`--auditCanonicalLinks` / `--failOnBrokenCanonicalLinks`), which need
+their own run.
 
 Rollout: keep the assembly step report-only until one full fetch cycle (scheduled or
 manual) reports `findings=0` in both sites' cards and artifacts. Then add
 `--failOnMalformedMdxStructure` to the `Audit rendered MDX structure` step in
 [`_assemble-guides.yml`](.github/workflows/_assemble-guides.yml) so a malformed page fails
 the fetch with its slug and file instead of failing `build:*` at SSG with only a route.
+One known false-positive surface is prose that shows the tag literally in inline code or
+a 4-space indented example (fenced code is skipped); mask it before flipping to fail-closed.
 The translation-input guard (`findMalformedProceduresBlocks` inside `validateMdxStructure`)
-enforces the same rule, including the single-line, tag-glued, empty-block, and
-self-closing shapes that used to slip through.
+enforces the same rule, including the single-line, tag-glued, empty-block, self-closing,
+and top-level-block-after-the-list shapes that used to slip through.
 
 ### Feishu progress cards and the notification kill switch
 

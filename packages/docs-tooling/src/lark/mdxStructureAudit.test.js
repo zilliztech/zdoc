@@ -81,6 +81,8 @@ test('auditMdxStructure classifies the same Procedures shapes as the shared help
     { name: 'opening-glued', malformed: true, content: ['<Procedures>1. Do the thing.', '</Procedures>', ''].join('\n') },
     { name: 'empty', malformed: true, content: '<Procedures></Procedures>\n' },
     { name: 'self-closing', malformed: true, content: '<Procedures />\n' },
+    { name: 'trailing-prose', malformed: true, content: ['<Procedures>', '', '1. Do the thing.', '', 'Trailing note.', '', '</Procedures>', ''].join('\n') },
+    { name: 'lazy-continuation', malformed: false, content: ['<Procedures>', '', '1. Do the thing.', 'continued text', '', '</Procedures>', ''].join('\n') },
     { name: 'fenced-example', malformed: false, content: ['```mdx', '<Procedures>', '1. Do the thing.</Procedures>', '```', ''].join('\n') },
   ]
   const workspace = temporaryRoot()
@@ -155,13 +157,21 @@ test('fetch-lark-docs --auditMdxStructure reports with slug/file and exits zero,
   assert.match(failing.stderr, /1 malformed MDX structure finding/)
 })
 
-test('fetch-lark-docs rejects combining the MDX structure audit with render modes', () => {
+test('fetch-lark-docs rejects combining the MDX structure audit with other audit or render modes', () => {
   const cli = path.join(__dirname, 'standalone-cli.js')
-  const result = spawnSync(process.execPath, [cli, 'fetch-lark-docs', '--manual', 'guides', '--auditMdxStructure', '--pubTarget', 'zilliz.saas'], {
-    cwd: REPOSITORY_ROOT,
-    encoding: 'utf8',
-    env: { ...process.env, ZDOC_SITE: 'en' },
-  })
-  assert.notEqual(result.status, 0)
-  assert.match(result.stderr, /MDX structure audit is a standalone post-render scan/)
+  const conflicting = [
+    ['--pubTarget', 'zilliz.saas'],
+    ['--requestedBaselineSha', 'a'.repeat(40)],
+    ['--auditCanonicalLinks'],
+    ['--failOnBrokenCanonicalLinks'],
+  ]
+  for (const flags of conflicting) {
+    const result = spawnSync(process.execPath, [cli, 'fetch-lark-docs', '--manual', 'guides', '--auditMdxStructure', ...flags], {
+      cwd: REPOSITORY_ROOT,
+      encoding: 'utf8',
+      env: { ...process.env, ZDOC_SITE: 'en' },
+    })
+    assert.notEqual(result.status, 0, flags.join(' '))
+    assert.match(result.stderr, /MDX structure audit is a standalone post-render scan/, flags.join(' '))
+  }
 })
