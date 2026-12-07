@@ -50,46 +50,6 @@ await milvusClient.loadCollectionAsync({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[必需]**
-
-    要加载的 Collection 名称。
-
-- **db_name** (*string*) -
-
-    Database 名称。可选。
-
-- **replica_number** (*number*) -
-
-    要加载的副本数量。可选。
-
-- **resource_groups** (*string[]*) -
-
-    用于负载均衡的资源组名称。可选。
-
-- **refresh** (*boolean*) -
-
-    是否刷新加载以包含新字段。可选。
-
-- **load_fields** (*string[]*) -
-
-    要加载的特定字段名称。可选。
-
-- **skip_load_dynamic_field** (*boolean*) -
-
-    是否跳过加载动态字段。可选。
-
-- **timeout** (*number*) -
-
-    以毫秒为单位的 RPC 超时时间。可选。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[必需]**
@@ -123,8 +83,6 @@ await milvusClient.loadCollectionAsync({
 - **timeout** (*number*)
 
     以毫秒为单位的 RPC 超时时间。可选。
-
-</NextChannel>
 
 **返回：**
 

@@ -46,30 +46,6 @@ await milvusClient.listImportTasks({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[必需]**
-
-    Collection 的名称。
-
-- **db_name** (*string*) -
-
-    包含目标 Collection 的 Database 名称。
-
-- **limit** (*number*) -
-
-    返回任务的最大数量。将其设置为 `0` 可返回所有任务。可选。
-
-- **timeout** (*number*) -
-
-    以毫秒为单位的 RPC 超时时间。可选。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[必需]**
@@ -88,8 +64,6 @@ await milvusClient.listImportTasks({
 
     以毫秒为单位的 RPC 超时时间。可选。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;ListImportTasksResponse&gt;*
@@ -104,62 +78,6 @@ await milvusClient.listImportTasks({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **tasks** (*GetImportStateResponse[]*) -
-一个导入任务描述符列表。每个条目包含任务状态、行数、Segment ID 和创建时间戳。
-
-    - **state** (*[ImportState](./DataImport-ImportState)*) -
-
-        任务状态。可能的值包括 **ImportPending**、**ImportFailed**、**ImportStarted**、**ImportPersisted**、**ImportCompleted** 和 **ImportFailedAndCleaned**。
-
-    - **row_count** (*number*) -
-
-        该任务导入的行数。
-
-    - **id_list** (*number[]*) -
-
-        导入行分配到的自动生成主键（如可用）。
-
-    - **infos** (*KeyValuePair[]*) -
-
-        诊断键值对（例如 **failed_reason**）。
-
-    - **id** (*number*) -
-
-        任务标识符。
-
-    - **collection_id** (*number*) -
-
-        接收此次导入的 Collection。
-
-    - **segment_ids** (*number[]*) -
-
-        该任务生成的 Segment ID。
-
-    - **create_ts** (*number*) -
-
-        任务的创建时间戳。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **tasks** (*GetImportStateResponse[]*)
 一个导入任务描述符列表。每个条目包含任务状态、行数、Segment ID 和创建时间戳。
@@ -211,7 +129,6 @@ await milvusClient.listImportTasks({
 
         表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 

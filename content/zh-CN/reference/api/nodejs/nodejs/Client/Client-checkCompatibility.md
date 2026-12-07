@@ -44,20 +44,6 @@ await milvusClient.checkCompatibility({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **checker** (*Function*) -
-
-    如果当前 SDK 兼容，则会调用此回调函数。
-
-- **message** (*string*) -  
-
-    如果 SDK 不兼容，则抛出的错误消息。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **checker** (*Function*)
 
     如果当前 SDK 兼容，则会调用此回调函数。
@@ -66,13 +52,12 @@ await milvusClient.checkCompatibility({
 
     如果 SDK 不兼容，则抛出的错误消息。
 
-</NextChannel>
-
 **返回值：**
 
 *Promise&lt;any&gt;*
 
 一个 Promise，会解析为指定 checker 函数的结果。
+
 
 **异常：**
 

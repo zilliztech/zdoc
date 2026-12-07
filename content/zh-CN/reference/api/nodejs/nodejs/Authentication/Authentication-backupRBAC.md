@@ -41,25 +41,11 @@ await milvusClient.backupRBAC({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **timeout** (*number*) -  
-
-    此操作的超时持续时间。 
-
-    将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **timeout** (*number*)
 
     此操作的超时持续时间。 
 
     将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
-
-</NextChannel>
 
 **返回：**
 
@@ -76,41 +62,13 @@ await milvusClient.backupRBAC({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **RBAC_meta** (*[RBACMeta](./Authentication-RBACMeta)*) -
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **RBAC_meta** (*[RBACMeta](./Authentication-RBACMeta)*)
-
-</NextChannel>
 
 当前 Milvus 实例中所有 RBAC 元数据的快照。将此值传递给 `restoreRBAC()`，以便在另一个实例中重新创建相同的用户、角色、授权和权限组。有关字段参考，请参见 [RBACMeta](./Authentication-RBACMeta)。
 
 - **ResStatus**
 
 一个 **ResStatus** 对象。
-
-<NextChannel action="exclude">
-
-    - **code** (*number*) -
-
-        用于指示操作结果的代码。如果此操作成功，则该值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        用于指示所发生错误的错误代码。如果此操作成功，则该值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        用于指示所报告错误的原因。如果此操作成功，则该值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
     - **code** (*number*)
 
@@ -124,7 +82,6 @@ await milvusClient.backupRBAC({
 
         用于指示所报告错误的原因。如果此操作成功，则该值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -137,3 +94,4 @@ await milvusClient.backupRBAC({
 ```javascript
 milvusClient.backupRBAC();
 ```
+

@@ -36,20 +36,6 @@ export type RerankerObj = {
 
 **字段：**
 
-<NextChannel action="exclude">
-
-- **strategy**（*RANKER_TYPE | string*）-
-
-    重排策略。
-
-- **params**（*keyValueObj*）-
-
-    重排参数。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **strategy** (*RANKER_TYPE | string*)
 
     重排策略。
@@ -57,8 +43,6 @@ export type RerankerObj = {
 - **params** (*keyValueObj*)
 
     重排参数。
-
-</NextChannel>
 
 ## 示例\{#example}
 
@@ -83,3 +67,4 @@ const res = await milvusClient.hybridSearch({
     output_fields: ['id', 'text'],
 });
 ```
+

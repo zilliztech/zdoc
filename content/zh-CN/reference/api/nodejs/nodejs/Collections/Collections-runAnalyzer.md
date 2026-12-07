@@ -50,44 +50,6 @@ milvusClient.runAnalyzer({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **analyzer_params** (*Record&lt;string, any&gt;*) -
-
-    Analyzer 的参数。
-
-- **text** (*string* | *string[]*) -
-
-    要分析的输入文本或文本列表。
-
-- **with_detail** (*boolean*) -
-
-    可选标志，指示是否返回详细的分析输出。
-
-- **with_hash** (*boolean*) -
-
-    可选标志，指示是否包含基于哈希的处理。
-
-- **db_name** (*string*) -
-
-    定义 Analyzer 的 Database 名称。
-
-- **collection_name** (*string*) -
-
-    使用该 Analyzer 的 Collection 名称。
-
-- **field_name** (*string*) -
-
-    使用该 Analyzer 的字段名称。
-
-- **analyzer_names** (*string[]*) -
-
-    要在输入文本上运行的 Analyzer 名称。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **analyzer_params** (*Record&lt;string, any&gt;*)
 
     Analyzer 的参数。
@@ -120,8 +82,6 @@ milvusClient.runAnalyzer({
 
     要在输入文本上运行的 Analyzer 名称。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;RunAnalyzerResponse&gt;*
@@ -136,58 +96,6 @@ milvusClient.runAnalyzer({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **results** (*AnalyzerResult[]*) -
-分词输出。当 **text** 为单个字符串时，此列表包含一个条目；当 **text** 为数组时，各条目与输入顺序一致。
-
-    - **tokens** (*AnalyzerToken[]*) -
-
-        Analyzer 生成的 token。
-
-        - **token** (*string*) -
-
-        token 文本。
-
-        - **start_offset** (*number*) -
-
-        token 在输入中开始位置的从零开始字符偏移量。
-
-        - **end_offset** (*number*) -
-
-        token 之后紧接位置的从零开始字符偏移量。
-
-        - **position** (*number*) -
-
-        token 在流中的位置，用于短语查询。
-
-        - **position_length** (*number*) -
-
-        token 跨越的流位置数量。
-
-        - **hash** (*number*) -
-
-        token 的哈希值；当请求将 **with_hash** 设置为 **true** 时会填充该字段。
-
-- **ResStatus**
-**ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **results** (*AnalyzerResult[]*)
 分词输出。当 **text** 为单个字符串时，此列表包含一个条目；当 **text** 为数组时，各条目与输入顺序一致。
@@ -234,8 +142,6 @@ milvusClient.runAnalyzer({
     - **reason** (*string*)
 
         表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
 
 **异常：**
 

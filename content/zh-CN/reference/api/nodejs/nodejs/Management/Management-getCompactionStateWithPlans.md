@@ -42,22 +42,6 @@ await milvusClient.getCompactionStateWithPlans({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **compactionID** (*number | string*) -
-
-    **[必需]**
-
-    由 `compact()` 返回的 Compaction 操作 ID。
-
-- **timeout** (*number*) -
-
-    RPC 超时时间，单位为毫秒。可选。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **compactionID** (*number | string*)
 
     **[必需]**
@@ -67,8 +51,6 @@ await milvusClient.getCompactionStateWithPlans({
 - **timeout** (*number*)
 
     RPC 超时时间，单位为毫秒。可选。
-
-</NextChannel>
 
 **返回：**
 
@@ -86,51 +68,9 @@ await milvusClient.getCompactionStateWithPlans({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **state** (*[CompactionState](./Management-CompactionState)*) -
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **state** (*[CompactionState](./Management-CompactionState)*)
 
-</NextChannel>
-
 Compaction 的聚合状态。可能的值包括 **UndefiedState**、**Executing** 和 **Completed**。
-
-<NextChannel action="exclude">
-
-- **mergeInfos** (*\{ sources: string[], target: string }[]*) -
-由 Compaction 分发的合并计划列表。
-
-    - **sources** (*string[]*) -
-
-        正在合并的 Segment ID。
-
-    - **target** (*string*) -
-
-        合并后生成的新 Segment ID。
-
-- **ResStatus**
-**ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        指示操作结果的代码。如果此操作成功，则该值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        指示已发生错误的错误代码。如果此操作成功，则该值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        指示所报告错误原因的原因说明。如果此操作成功，则该值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **mergeInfos** (*\{ sources: string[], target: string }[]*)
 由 Compaction 分发的合并计划列表。
@@ -158,7 +98,6 @@ Compaction 的聚合状态。可能的值包括 **UndefiedState**、**Executing*
 
         指示所报告错误原因的原因说明。如果此操作成功，则该值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 

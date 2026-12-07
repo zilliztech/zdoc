@@ -25,31 +25,6 @@ displayed_sidebar: nodeSidebar
 
 描述 Collection Schema 中的一个字段。
 
-<NextChannel action="exclude">
-
-```typescript
-export type FieldType = {
-  name: string;
-  description?: string;
-  data_type: DataType | keyof typeof DataTypeMap;
-  element_type?: DataType | keyof typeof DataTypeMap;
-  is_primary_key?: boolean;
-  is_partition_key?: boolean;
-  is_function_output?: boolean;
-  is_clustering_key?: boolean;
-  type_params?: Partial<Record<TypeParamKey, TypeParam>>;
-  autoID?: boolean;
-  default_value?: number | string;
-  nullable?: boolean;
-  external_field?: string;
-  fields?: FieldType[];
-} & Partial<Record<TypeParamKey, TypeParam>>;
-```
-
-</NextChannel>
-
-<NextChannel action="include">
-
 ```typescript
 export type FieldType = {
   name: string;
@@ -70,71 +45,7 @@ export type FieldType = {
 } & Partial<Record<TypeParamKey, TypeParam>>;
 ```
 
-</NextChannel>
-
 **字段：**
-
-<NextChannel action="exclude">
-
-- **name** (*string*) -
-
-    字段名称。
-
-- **description** (*string*) -
-
-    字段的可选描述。
-
-- **data_type** (*DataType | keyof typeof DataTypeMap*) -
-
-    字段的数据类型。
-
-- **element_type** (*DataType | keyof typeof DataTypeMap*) -
-
-    数组字段的元素类型。
-
-- **is_primary_key** (*boolean*) -
-
-    该字段是否为主键。
-
-- **is_partition_key** (*boolean*) -
-
-    该字段是否为 Partition 键。
-
-- **is_function_output** (*boolean*) -
-
-    该字段是否由函数填充（例如文本嵌入输出）。
-
-- **is_clustering_key** (*boolean*) -
-
-    该字段是否为聚簇键。
-
-- **type_params** (*Partial&lt;Record&lt;TypeParamKey, TypeParam&gt;&gt;*) -
-
-    维度或最大长度等类型参数。
-
-- **autoID** (*boolean*) -
-
-    主键值是否自动生成。
-
-- **default_value** (*number | string*) -
-
-    字段的默认值。
-
-- **nullable** (*boolean*) -
-
-    该字段是否接受 null 值。
-
-- **external_field** (*string*) -
-
-    外部字段映射名称。
-
-- **fields** (*FieldType[]*) -
-
-    用于 struct 字段的嵌套字段。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **name** (*string*)
 
@@ -196,8 +107,6 @@ export type FieldType = {
 
     用于 struct 字段的嵌套字段。
 
-</NextChannel>
-
 ## 示例\{#example}
 
 ```javascript
@@ -219,3 +128,4 @@ await milvusClient.createCollection({
     fields,
 });
 ```
+

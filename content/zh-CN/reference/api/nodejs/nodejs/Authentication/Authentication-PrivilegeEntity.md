@@ -31,21 +31,9 @@ export type PrivilegeEntity = { name: PrivilegesTypes };
 
 **字段：**
 
-<NextChannel action="exclude">
-
-- **name** （*string*） -
-
-    权限名称（一个 `PrivilegesTypes` 值，例如 `Insert`、`Query`）。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **name** (*string*)
 
     权限名称（一个 `PrivilegesTypes` 值，例如 `Insert`、`Query`）。
-
-</NextChannel>
 
 ## 示例\{#example}
 
@@ -61,3 +49,4 @@ const res = await milvusClient.listPrivilegeGroups();
 
 console.log(res.privilege_groups[0]?.privileges); // PrivilegeEntity[]
 ```
+

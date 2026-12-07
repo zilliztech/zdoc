@@ -50,40 +50,6 @@ await milvusClient.createImportJobs({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **collectionName** (*string*) -
-
-    **[必填]**
-
-    指定目标 Collection 名称。
-
-- **files** (*string[][]*) -
-
-    **[必填]**
-
-    指定要导入的文件组。每个内部数组表示属于一个导入组的文件。
-
-- **dbName** (*string*) -
-
-    指定 Database 名称。
-
-- **projectId** (*string*) -
-
-    Zilliz Cloud 项目的 ID。可选。
-
-- **regionId** (*string*) -
-
-    Zilliz Cloud 区域的 ID。可选。
-
-- **options** (*object*) -
-
-    指定导入选项，例如超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collectionName** (*string*)
 
     **[必填]**
@@ -112,8 +78,6 @@ await milvusClient.createImportJobs({
 
     指定导入选项，例如超时。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;HttpImportCreateResponse&gt;*
@@ -121,24 +85,6 @@ await milvusClient.createImportJobs({
 此方法返回一个 promise，解析为 **HttpImportCreateResponse** 对象。
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    指定 HTTP API 响应代码。
-
-- **data.jobId** (*string*) -
-
-    指定创建的导入作业 ID。
-
-- **message** (*string*) -
-
-    指定响应消息。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **code** (*number*)
 
@@ -152,7 +98,6 @@ await milvusClient.createImportJobs({
 
     指定响应消息。
 
-</NextChannel>
 
 **异常：**
 

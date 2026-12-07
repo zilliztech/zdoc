@@ -45,26 +45,6 @@ await milvusClient.refreshLoad({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    持有目标 Collection 的 Database 名称。
-
-- **collection_name** (*string*) -
-
-    **[必需]**
-
-    Collection 的名称。
-
-- **timeout** (*number*) -
-
-    此操作的超时时长。将其设置为 **None** 表示当返回任意响应或发生错误时，此操作将超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     持有目标 Collection 的 Database 名称。
@@ -78,8 +58,6 @@ await milvusClient.refreshLoad({
 - **timeout** (*number*)
 
     此操作的超时时长。将其设置为 **None** 表示当返回任意响应或发生错误时，此操作将超时。
-
-</NextChannel>
 
 **返回：**
 
@@ -97,24 +75,6 @@ await milvusClient.refreshLoad({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-- **error_code** (*string* | *number*) -
-
-    表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。 
-
-- **reason** (*string*) - 
-
-    表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
@@ -127,7 +87,6 @@ await milvusClient.refreshLoad({
 
     表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -144,3 +103,4 @@ const milvusClient = new MilvusClient({
 });
 const resStatus = await milvusClient.refreshLoad({ collection_name: 'my_collection' });
 ```
+

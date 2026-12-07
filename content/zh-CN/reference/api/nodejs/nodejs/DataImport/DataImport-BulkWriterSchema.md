@@ -35,22 +35,6 @@ interface BulkWriterSchema
 
 **字段：**
 
-<NextChannel action="exclude">
-
-- **fields** (*FieldType[]*) -
-
-    **[必需]**
-
-    指定 Collection 字段。标记为 `autoID` 或 `is_function_output` 的字段将从生成的导入文件中排除。
-
-- **enable_dynamic_field** (*boolean*) -
-
-    指定是否将动态字段收集到 `$meta` 列中。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **fields** (*FieldType[]*)
 
     **[必需]**
@@ -60,8 +44,6 @@ interface BulkWriterSchema
 - **enable_dynamic_field** (*boolean*)
 
     指定是否将动态字段收集到 `$meta` 列中。
-
-</NextChannel>
 
 ## 示例\{#example}
 

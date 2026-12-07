@@ -47,34 +47,6 @@ await milvusClient.getReplicas({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **collectionID** (*number | string*) -
-
-    **[必需]**
-
-    Collection 的 ID。
-
-- **collection_name** (*string*) -
-
-    Collection 的名称。可选。
-
-- **db_name** (*string*) -
-
-    包含目标 Collection 的 Database 名称。可选。
-
-- **with_shard_nodes** (*boolean*) -
-
-    是否在响应中包含分片节点信息。可选。
-
-- **timeout** (*number*) -
-
-    RPC 超时时间，单位为毫秒。可选。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collectionID** (*number | string*)
 
     **[必需]**
@@ -97,8 +69,6 @@ await milvusClient.getReplicas({
 
     RPC 超时时间，单位为毫秒。可选。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;ReplicasResponse&gt;*
@@ -113,74 +83,6 @@ await milvusClient.getReplicas({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **replicas** (*ReplicaInfo[]*) -
-当前为所请求 Collection 提供服务的副本列表。
-
-    - **replicaID** (*string*) -
-
-        副本标识符。
-
-    - **collectionID** (*string*) -
-
-        Collection 标识符。
-
-    - **partition_ids** (*string[]*) -
-
-        此副本所覆盖的 Partition 标识符。
-
-    - **shard_replicas** (*ShardReplica[]*) -
-
-        按分片划分的 leader 和节点分配信息。
-
-        - **leaderID** (*string*) -
-
-        作为分片 leader 的查询节点 ID。
-
-        - **leader_addr** (*string*) -
-
-        leader 查询节点的地址。
-
-        - **dm_channel_name** (*string*) -
-
-        此分片提供服务的 DML 通道。
-
-        - **node_ids** (*string[]*) -
-
-        持有此分片数据的查询节点 ID。
-
-    - **node_ids** (*string[]*) -
-
-        参与此副本的查询节点 ID。
-
-    - **resource_group_name** (*string*) -
-
-        拥有此副本节点的资源组。
-
-    - **num_outbound_node** (*Record&lt;string, number&gt;*) -
-
-        每个资源组的出站节点数量，用于重新均衡期间。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        表示所报告错误原因的原因说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **replicas** (*ReplicaInfo[]*)
 当前为所请求 Collection 提供服务的副本列表。
@@ -244,7 +146,6 @@ await milvusClient.getReplicas({
 
         表示所报告错误原因的原因说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 

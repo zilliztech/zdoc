@@ -47,36 +47,6 @@ await milvusClient.updateUser({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **username** （*string*） -
-
-    **[必需]**
-
-    现有用户的名称。
-
-- **oldPassword** （*string*） -
-
-    用户的原始密码。更改密码时为必需项。
-
-- **newPassword** （*string*） -
-
-    用户的新密码。更改密码时为必需项。
-
-- **description** （*string*） -
-
-    用户的描述。
-
-- **timeout** (*number*) -  
-
-    此操作的超时时长。
-
-    将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **username** (*string*)
 
     **[必需]**
@@ -101,8 +71,6 @@ await milvusClient.updateUser({
 
     将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
 
-</NextChannel>
-
 **返回：**
 
 *Promise\<ResStatus\>*
@@ -119,24 +87,6 @@ await milvusClient.updateUser({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    表示操作结果的代码。如果此操作成功，则该值保持为 **0**。
-
-- **error_code** (*string* | *number*) -
-
-    表示已发生错误的错误码。如果此操作成功，则该值保持为 **Success**。
-
-- **reason** (*string*) - 
-
-    表示所报告错误的原因。如果此操作成功，则该值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     表示操作结果的代码。如果此操作成功，则该值保持为 **0**。
@@ -149,7 +99,6 @@ await milvusClient.updateUser({
 
     表示所报告错误的原因。如果此操作成功，则该值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -166,3 +115,4 @@ await milvusClient.updateUser({
    oldPassword: 'oldPassword',
  })
 ```
+

@@ -47,28 +47,6 @@ listAliases({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    持有目标 Collection 的 Database 名称。
-
-- **collection_name** (*string*) -
-
-    **[必需]**
-
-    现有 Collection 的名称。
-
-- **timeout** (*number*) -
-
-    此操作的超时时长。
-
-    将其设置为 **None** 表示当返回任意响应或发生错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     持有目标 Collection 的 Database 名称。
@@ -84,8 +62,6 @@ listAliases({
     此操作的超时时长。
 
     将其设置为 **None** 表示当返回任意响应或发生错误时，此操作即超时。
-
-</NextChannel>
 
 **返回：**
 
@@ -103,36 +79,6 @@ listAliases({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-持有所列别名的 Database。
-
-- **aliases** (*string[]*) -
-指向所请求 Collection 的所有别名的列表。
-
-- **collection_name** (*string*) -
-所列别名指向的 Collection 名称。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **db_name** (*string*)
 持有所列别名的 Database。
@@ -158,7 +104,6 @@ listAliases({
 
         表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -175,3 +120,4 @@ const milvusClient = new MilvusClient({
 });
 const res = await milvusClient.listAliases({ collection_name: 'my_collection' });
 ```
+

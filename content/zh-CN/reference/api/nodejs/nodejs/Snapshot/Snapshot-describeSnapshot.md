@@ -47,29 +47,6 @@ await milvusClient.describeSnapshot({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-**[必需]**
-快照所属 Collection 的名称。
-
-- **snapshot_name** (*string*) -
-**[必需]**
-要描述的快照名称。
-
-- **db_name** (*string*) -
-Database 的名称。可选。
-
-- **timeout** (*number*) -
-允许 RPC 执行的可选时长，单位为毫秒。如果将其设置为 undefined，客户端会持续等待，直到服务器响应或发生错误。默认值为 undefined。
-
-- **client_request_id** (*string*) -
-用于请求跟踪的追踪 ID。可选。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 **[REQUIRED]**
 快照所属 Collection 的名称。
@@ -86,8 +63,6 @@ Database 的名称。可选。
 
 - **client_request_id** (*string*)
 由调用方提供的可选 ID，用于请求跟踪以及日志或追踪关联。SDK 会将其作为 `client-request-id` gRPC 元数据头发送，且绝不会自动生成该值。请为每个请求使用唯一值，例如 UUID。采用 OpenTelemetry trace-ID 形式的值（由 32 个小写十六进制字符组成）也会被客户端遥测用作 trace ID。
-
-</NextChannel>
 
 **返回：**
 
@@ -108,45 +83,6 @@ Database 的名称。可选。
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **name** (*string*) -
-快照名称。
-
-- **description** (*string*) -
-创建快照时提供的描述；如果未提供，则为空字符串。
-
-- **collection_name** (*string*) -
-拥有该快照的 Collection。
-
-- **partition_names** (*string[]*) -
-快照捕获的 Partition 名称。
-
-- **create_ts** (*string*) -
-创建快照时的混合时间戳。
-
-- **s3_location** (*string*) -
-持久化存储快照数据的对象存储 URI。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        用于说明所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **name** (*string*)
 快照名称。
@@ -181,7 +117,6 @@ Database 的名称。可选。
 
         用于说明所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 

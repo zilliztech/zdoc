@@ -37,28 +37,6 @@ export type OutputTransformers = {
 
 **字段：**
 
-<NextChannel action="exclude">
-
-- **[DataType.BFloat16Vector]** (*(bf16bytes: Uint8Array) => BFloat16Vector*) -
-
-    转换 BFloat16 向量字节。
-
-- **[DataType.Float16Vector]** (*(f16: Uint8Array) => Float16Vector*) -
-
-    转换 Float16 向量字节。
-
-- **[DataType.SparseFloatVector]** (*(sparse: SparseVectorDic) => SparseFloatVector*) -
-
-    转换稀疏向量字典。
-
-- **[DataType.Int8Vector]** (*(int8Vector: Int8Array) => Int8Vector*) -
-
-    转换 Int8 向量数组。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **[DataType.BFloat16Vector]** (*(bf16bytes: Uint8Array) => BFloat16Vector*)
 
     转换 BFloat16 向量字节。
@@ -74,8 +52,6 @@ export type OutputTransformers = {
 - **[DataType.Int8Vector]** (*(int8Vector: Int8Array) => Int8Vector*)
 
     转换 Int8 向量数组。
-
-</NextChannel>
 
 ## 示例\{#example}
 
@@ -96,3 +72,4 @@ const res = await milvusClient.search({
     },
 });
 ```
+

@@ -47,27 +47,6 @@ await milvusClient.getFlushAllState({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **flush_all_ts** (*number*) -
-flush-all 时间戳。可选且已弃用。
-
-- **flush_all_tss** (*Record&lt;string, number&gt;*) -
-一个将 Database 名称映射到 flush-all 时间戳的映射。可选。
-
-- **db_name** (*string*) -
-Database 的名称。可选且已弃用。
-
-- **timeout** (*number*) -
-用于 RPC 的可选时长，单位为毫秒。如果将其设置为 undefined，客户端将一直等待，直到服务器响应或发生错误。该值默认为 undefined。
-
-- **client_request_id** (*string*) -
-用于请求跟踪的 trace ID。可选。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **flush_all_ts** (*number*)
 flush-all 时间戳。可选且已弃用。
 
@@ -83,8 +62,6 @@ Database 的名称。可选且已弃用。
 - **client_request_id** (*string*)
 用于请求跟踪以及日志或跟踪关联的可选调用方提供 ID。SDK 会将其作为 `client-request-id` gRPC 元数据标头发送，且绝不会自行生成。请为每个请求使用唯一值，例如 UUID。OpenTelemetry trace-ID 形式的值（32 个小写十六进制字符）也会被客户端遥测用作 trace ID。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;GetFlushAllStateResponse&gt;*
@@ -99,30 +76,6 @@ Database 的名称。可选且已弃用。
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **flushed** (*boolean*) -
-由所提供时间戳标识的 flush-all 操作是否已完全完成。当每个通道都达到请求的 flush 时间戳时，该值为 **true**；否则为 **false**。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **flushed** (*boolean*)
 由所提供时间戳标识的 flush-all 操作是否已完全完成。当每个通道都达到请求的 flush 时间戳时，该值为 **true**；否则为 **false**。
@@ -142,7 +95,6 @@ Database 的名称。可选且已弃用。
 
         表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 

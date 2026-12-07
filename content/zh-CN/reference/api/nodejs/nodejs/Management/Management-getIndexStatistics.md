@@ -36,34 +36,6 @@ await milvusClient.getIndexStatistics({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name**（*string*）-
-
-    包含目标 Collection 的 Database 的名称。
-
-- **collection_name**（*string*）-
-
-    **[必需]**
-
-    现有 Collection 的名称。
-
-- **field_name**（*string*）-
-
-    Collection 中现有字段的名称。
-
-- **index_name**（*string*）-
-
-    要获取其统计信息的索引的名称。
-
-- **timeout**（*number*）-
-
-    此操作的超时持续时间。将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     包含目标 Collection 的 Database 的名称。
@@ -86,8 +58,6 @@ await milvusClient.getIndexStatistics({
 
     此操作的超时持续时间。将其设置为 **None** 表示当收到任意响应或发生错误时，此操作即超时。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;DescribeIndexResponse&gt;*
@@ -103,40 +73,9 @@ await milvusClient.getIndexStatistics({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **index_descriptions** (*[IndexDescription](./Management-IndexDescription)[]*) -
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **index_descriptions** (*[IndexDescription](./Management-IndexDescription)[]*)
 
-</NextChannel>
-
 请求的索引的索引描述列表。每个条目都包含 **indexed_rows** 和 **total_rows**。
-
-<NextChannel action="exclude">
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code**（*number*）-
-
-        指示操作结果的代码。如果此操作成功，则该值保持为 **0**。
-
-    - **error_code**（*string* | *number*）-
-
-        指示所发生错误的错误代码。如果此操作成功，则该值保持为 **Success**。
-
-    - **reason**（*string*）-
-
-        说明所报告错误的原因。如果此操作成功，则该值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **ResStatus**
 一个 **ResStatus** 对象。
@@ -153,7 +92,6 @@ await milvusClient.getIndexStatistics({
 
         说明所报告错误的原因。如果此操作成功，则该值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 

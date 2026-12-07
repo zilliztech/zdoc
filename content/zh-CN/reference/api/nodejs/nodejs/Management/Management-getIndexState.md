@@ -37,6 +37,7 @@ import Admonition from '@theme/Admonition';
 
 </Admonition>
 
+
 此操作获取指定索引的状态。
 
 ```javascript
@@ -56,34 +57,6 @@ await milvusClient.getIndexState({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    保存目标 Collection 的 Database 名称。
-
-- **collection_name** (*string*) -
-
-    **[必需]**
-
-    现有 Collection 的名称。
-
-- **index_name** (*string*) -
-
-    目标索引的名称。此参数与 `field_name` 互斥。 
-
-- **field_name** (*string*) -
-
-    目标字段的名称。此参数与 `index_name` 互斥。使用此参数时，请确保已在指定字段上构建索引。
-
-- **timeout** (number) -
-
-    此操作的超时时长。将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **db_name** (*string*)
 
@@ -107,8 +80,6 @@ await milvusClient.getIndexState({
 
     此操作的超时时长。将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;GetIndexStateResponse&gt;*
@@ -123,30 +94,6 @@ await milvusClient.getIndexState({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **state** (*IndexState*) -
-索引的当前构建状态。可能的值包括 **IndexStateNone**、**Unissued**、**InProgress**、**Finished** 和 **Failed**。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **state** (*IndexState*)
 索引的当前构建状态。可能的值包括 **IndexStateNone**、**Unissued**、**InProgress**、**Finished** 和 **Failed**。
@@ -166,7 +113,6 @@ await milvusClient.getIndexState({
 
         表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -185,3 +131,4 @@ const getIndexStateReq = {
 const res = await milvusClient.getIndexState(getIndexStateReq);
 console.log(res);
 ```
+

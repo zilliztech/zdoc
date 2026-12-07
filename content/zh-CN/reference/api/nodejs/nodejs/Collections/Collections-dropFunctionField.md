@@ -45,32 +45,6 @@ await milvusClient.dropFunctionField({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **collection_name** （*string*） -
-
-    **[必需]**
-
-    包含该函数的 Collection 的名称。
-
-- **function_name** （*string*） -
-
-    **[必需]**
-
-    要删除的函数的名称。
-
-- **db_name** （*string*） -
-
-    Collection 所在 Database 的名称。
-
-- **timeout** （*number*） -
-
-    此操作的超时时长，单位为毫秒。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[必需]**
@@ -90,8 +64,6 @@ await milvusClient.dropFunctionField({
 - **timeout** (*number*)
 
     此操作的超时时长，单位为毫秒。
-
-</NextChannel>
 
 **返回：**
 

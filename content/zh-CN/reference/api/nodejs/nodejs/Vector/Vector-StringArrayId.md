@@ -34,21 +34,9 @@ export interface StringArrayId {
 
 **字段：**
 
-<NextChannel action="exclude">
-
-- **str_id**（*StringArray*）-
-
-    字符串主键值。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **str_id** (*StringArray*)
 
     字符串主键值。
-
-</NextChannel>
 
 ## 示例\{#example}
 
@@ -67,3 +55,4 @@ const res = await milvusClient.insert({
 
 console.log(res.IDs); // StringArrayId, e.g. { str_id: { data: ['a1'] } }
 ```
+

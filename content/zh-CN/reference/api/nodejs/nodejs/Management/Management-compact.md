@@ -52,56 +52,6 @@ milvusClient.compact({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[必填]**
-
-    要执行 Compaction 的 Collection 名称。
-
-- **db_name** (*string*) -
-
-    包含目标 Collection 的 Database 名称。
-
-- **timetravel** (*number* | *string*) -
-
-    过去的时间戳。Compaction 会丢弃此时间戳之前提交的已删除数据。
-
-- **majorCompaction** (*boolean*) -
-
-    是否运行 major Compaction，同时对该 Collection 的已删除数据执行 Compaction。
-
-- **partition_id** (*number* | *string*) -
-
-    要执行 Compaction 的 Partition ID。
-
-- **channel** (*string*) -
-
-    要执行 Compaction 的 Segment 的消息通道。
-
-- **segment_ids** (*number[]*) -
-
-    要执行 Compaction 的 Segment ID 列表。
-
-- **l0Compaction** (*boolean*) -
-
-    是否运行 L0 级 Compaction。
-
-- **target_size** (*number* | *string*) -
-
-    Compaction 后 Segment 的目标大小。
-
-- **timeout** (*number*)  
-
-    此操作的超时时长。 
-
-    将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[必填]**
@@ -146,8 +96,6 @@ milvusClient.compact({
 
     将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;CompactionResponse&gt;*
@@ -163,33 +111,6 @@ milvusClient.compact({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **compactionID** (*string*) -
-Compaction 操作的标识符。将此值传递给 `getCompactionState()` 或 `getCompactionStateWithPlans()` 以轮询进度。
-
-- **compactionPlanCount** (*number*) -
-为此操作生成的 Compaction 计划数量。
-
-- **ResStatus**
-**ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **compactionID** (*string*)
 Compaction 操作的标识符。将此值传递给 `getCompactionState()` 或 `getCompactionStateWithPlans()` 以轮询进度。
@@ -212,7 +133,6 @@ Compaction 操作的标识符。将此值传递给 `getCompactionState()` 或 `g
 
         表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -231,3 +151,4 @@ const milvusClient = new MilvusClient({
       collection_name: 'my_collection',
  });
 ```
+

@@ -47,42 +47,6 @@ await milvusClient.dropIndexProperties({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    持有目标 Collection 的 Database 名称。
-
-- **collection_name** (*string*) -
-
-    **[必填]**
-
-    现有 Collection 的名称。
-
-- **index_name** (*string*) -
-
-    **[必填]**
-
-    目标索引的名称。
-
-- **properties** (*string[]*) -
-
-    **[必填]**
-
-    要重置的索引属性名称。可选属性如下：
-
-    - **mmap.enabled** -
-
-        是否为指定索引启用 mmap。将其设置为 `True` 会将指定索引卸载到磁盘。详情请参见[支持 mmap 的数据存储](https://milvus.io/docs/mmap.md)。
-
-- **timeout** (number) -
-
-    此操作的超时时长。将其设置为 **None** 表示当收到任意响应或发生任意错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     持有目标 Collection 的 Database 名称。
@@ -113,8 +77,6 @@ await milvusClient.dropIndexProperties({
 
     此操作的超时时长。将其设置为 **None** 表示当收到任意响应或发生任意错误时，此操作即超时。
 
-</NextChannel>
-
 **返回：**
 
 *Promise\<ResStatus\>*
@@ -131,24 +93,6 @@ await milvusClient.dropIndexProperties({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-- **error_code** (*string* | *number*) -
-
-    表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-- **reason** (*string*) - 
-
-    表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
@@ -161,7 +105,6 @@ await milvusClient.dropIndexProperties({
 
     表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -181,3 +124,4 @@ const dropIndexPropertiesReq = {
 const res = await milvusClient.dropIndexProperties(dropIndexPropertiesReq);
 console.log(res);
 ```
+

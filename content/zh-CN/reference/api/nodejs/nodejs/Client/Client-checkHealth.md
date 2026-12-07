@@ -54,20 +54,6 @@ milvusClient.checkHealth()
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **isHealthy** (*boolean*) -
-
-    一个布尔值，用于指示 Milvus 部署中的所有关键组件是否都处于健康状态。
-
-- **reasons** (*string[]*) -
-
-    当 **isHealthy** 为 **false** 时，返回一个人类可读的原因列表，用于说明哪些组件不健康。当 **isHealthy** 为 **true** 时，该列表为空。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **isHealthy** (*boolean*)
 
     一个布尔值，用于指示 Milvus 部署中的所有关键组件是否都处于健康状态。
@@ -76,7 +62,6 @@ milvusClient.checkHealth()
 
     当 **isHealthy** 为 **false** 时，返回一个人类可读的原因列表，用于说明哪些组件不健康。当 **isHealthy** 为 **true** 时，该列表为空。
 
-</NextChannel>
 
 **异常：**
 

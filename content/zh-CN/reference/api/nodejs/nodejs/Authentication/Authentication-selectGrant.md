@@ -36,34 +36,6 @@ await milvusClient.selectGrant({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **roleName** （*string*） -
-
-    **[必需]**
-
-    角色名称。
-
-- **object** （*string*） -
-
-    授予权限的对象类型。可选值包括 **Global**、**Collection** 和 **User**。
-
-- **objectName** （*string*） -
-
-    授予该角色指定权限的对象的名称。
-
-- **db_name** （*string*） -
-
-    可选的 Database 名称。
-
-- **timeout** （*number*） -
-
-    可选的 RPC 超时时长，以毫秒为单位。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **roleName** (*string*)
 
     **[必需]**
@@ -86,8 +58,6 @@ await milvusClient.selectGrant({
 
     可选的 RPC 超时时长，以毫秒为单位。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;SelectGrantResponse&gt;*
@@ -102,32 +72,6 @@ await milvusClient.selectGrant({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **entities** (**[GrantEntity](./Authentication-GrantEntity)[]**) -
-
-    包含授权 Entity 的列表，这些 Entity 描述授予该角色的权限。
-
-- **ResStatus**
-
-    一个 **ResStatus** 对象。
-
-    - **code** （*number*） -
-
-        表示操作结果的代码。如果此操作成功，则该值保持为 **0**。
-
-    - **error_code** （*string* | *number*） -
-
-        表示已发生错误的错误代码。如果此操作成功，则该值保持为 **Success**。
-
-    - **reason** （*string*） -
-
-        表示所报告错误原因的原因。如果此操作成功，则该值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **entities** (**[GrantEntity](./Authentication-GrantEntity)[]**)
 
@@ -149,7 +93,6 @@ await milvusClient.selectGrant({
 
         表示所报告错误原因的原因。如果此操作成功，则该值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 

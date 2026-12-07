@@ -34,16 +34,6 @@ export type OrderByFields = string | OrderByField[];
 
 **字段：**
 
-<NextChannel action="exclude">
-
-- **OrderByField** (*OrderByField*) -
-
-    一个排序字段条目。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **OrderByField** (*OrderByField*)
 
     一个排序字段条目。它可以是字段名字符串，也可以是包含以下成员的对象：
@@ -55,8 +45,6 @@ export type OrderByFields = string | OrderByField[];
     - **order** (*OrderByOrder*)
 
         排序顺序。可选值为 `asc`、`desc`、`ascending` 和 `descending`。
-
-</NextChannel>
 
 ## 示例\{#example}
 
@@ -75,3 +63,4 @@ const res = await milvusClient.search({
     order_by_fields: [{ field: 'age', order: 'desc' }], // OrderByFields
 });
 ```
+

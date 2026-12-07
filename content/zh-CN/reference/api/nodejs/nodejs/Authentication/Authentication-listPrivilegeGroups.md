@@ -64,48 +64,9 @@ await milvusClient.listPrivilegeGroups(data?)
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **privilege_groups** (*[PrivelegeGroup](./Authentication-PrivelegeGroup)[]*) -
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **privilege_groups** (*[PrivelegeGroup](./Authentication-PrivelegeGroup)[]*)
 
-</NextChannel>
-
 当前 Milvus 实例中定义的所有权限组列表。
-
-<NextChannel action="exclude">
-
-    - **group_name** （*string*） -
-
-        权限组的名称。
-
-    - **privileges** (*[PrivilegeEntity](./Authentication-PrivilegeEntity)[]*) -
-
-        组中包含的权限。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** （*number*） -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** （*string* | *number*） -
-
-        表示所发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** （*string*） -
-
-        说明所报告错误的原因。如果此操作成功，则其值为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
     - **group_name** (*string*)
 
@@ -130,7 +91,6 @@ await milvusClient.listPrivilegeGroups(data?)
 
         说明所报告错误的原因。如果此操作成功，则其值为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -143,3 +103,4 @@ await milvusClient.listPrivilegeGroups(data?)
 ```javascript
 await milvusClient.listPrivilegeGroups();
 ```
+

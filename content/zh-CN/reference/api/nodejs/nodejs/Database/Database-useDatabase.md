@@ -43,25 +43,11 @@ await milvusClient.useDatabase({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    要使用的 Database 名称。
-
-    必须存在具有指定名称的 Database。否则会引发异常。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     要使用的 Database 名称。
 
     必须存在具有指定名称的 Database。否则会引发异常。
-
-</NextChannel>
 
 **返回：**
 
@@ -78,20 +64,6 @@ await milvusClient.useDatabase({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **error_code** (*string* | *number*) -
-
-    表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。 
-
-- **reason** (*string*) - 
-
-    表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **error_code** (*string* | *number*)
 
     表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。 
@@ -100,7 +72,6 @@ await milvusClient.useDatabase({
 
     表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 

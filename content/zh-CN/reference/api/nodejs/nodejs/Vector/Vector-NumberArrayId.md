@@ -34,21 +34,9 @@ export interface NumberArrayId {
 
 **字段：**
 
-<NextChannel action="exclude">
-
-- **int_id**（*NumberArray*）-
-
-    数值主键值。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **int_id** (*NumberArray*)
 
     数值主键值。
-
-</NextChannel>
 
 ## 示例\{#example}
 
@@ -67,3 +55,4 @@ const res = await milvusClient.insert({
 
 console.log(res.IDs); // NumberArrayId, e.g. { int_id: { data: [1] } }
 ```
+

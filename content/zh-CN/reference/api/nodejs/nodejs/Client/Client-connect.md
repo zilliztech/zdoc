@@ -41,31 +41,18 @@ connect(sdkVersion: string)
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **sdkVersion** (*string*) -
-
-    **【必填】**
-
-    您的 Node.js SDK 版本。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **sdkVersion** (*string*)
 
     **【必填】**
 
     您的 Node.js SDK 版本。
 
-</NextChannel>
-
 **返回值：**
 
 *void*
 
 此方法不返回任何内容。
+
 
 **异常：**
 
@@ -78,3 +65,4 @@ connect(sdkVersion: string)
 ```javascript
 connect('2.3.5')
 ```
+

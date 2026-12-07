@@ -44,22 +44,6 @@ await milvusClient.describeDatabase({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    **[必需]**
-
-    要描述的 Database 的名称。
-
-- **timeout** (*number*) -
-
-    以毫秒为单位的 RPC 超时时间。可选。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     **[必需]**
@@ -69,8 +53,6 @@ await milvusClient.describeDatabase({
 - **timeout** (*number*)
 
     以毫秒为单位的 RPC 超时时间。可选。
-
-</NextChannel>
 
 **返回：**
 
@@ -89,39 +71,6 @@ await milvusClient.describeDatabase({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-Database 名称。
-
-- **dbID** (*number*) -
-Database 的内部标识符。
-
-- **created_timestamp** (*number*) -
-Database 的创建时间戳，单位为毫秒。
-
-- **properties** (*KeyValuePair[]*) -
-Database 级别的属性（例如 **database.replica.number**、**database.resource_groups**），可在创建时声明，或通过 `alterDatabaseProperties()` 设置。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **db_name** (*string*)
 Database 名称。
@@ -150,7 +99,6 @@ Database 级别的属性（例如 **database.replica.number**、**database.resou
 
         表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 

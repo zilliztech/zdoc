@@ -48,48 +48,6 @@ await milvusClient.addFunctionField({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **collection_name** （*string*） -
-
-    **[必需]**
-
-    要在其中添加由函数支持的字段的 Collection 的名称。
-
-- **field** （*[FieldType](./Collections-FieldType)*） -
-
-    **[必需]**
-
-    函数输出字段的 Schema。请参见 [FieldType](./Collections-FieldType)。
-
-- **function** （*[FunctionObject](./Collections-FunctionObject)*） -
-
-    **[必需]**
-
-    函数 Schema。请参见 [FunctionObject](./Collections-FunctionObject)。
-
-- **index_name** （*string*） -
-
-    新字段绑定索引的名称。
-
-- **extra_params** （*FunctionFieldIndexParams*） -
-
-    **[必需]**
-
-    绑定索引元数据，其中必须显式提供 `index_type`。不支持 `AUTOINDEX`。
-
-- **db_name** （*string*） -
-
-    Collection 所在 Database 的名称。
-
-- **timeout** （*number*） -
-
-    此操作的超时时长，单位为毫秒。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[必需]**
@@ -125,8 +83,6 @@ await milvusClient.addFunctionField({
 - **timeout** (*number*)
 
     此操作的超时时长，单位为毫秒。
-
-</NextChannel>
 
 **返回：**
 

@@ -45,28 +45,6 @@ await milvusClient.getCollectionStatistics({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    包含目标 Collection 的 Database 名称。
-
-- **collection_name** (*string*) -
-
-    **[必需]**
-
-    Collection 名称。
-
-- **timeout** (*number*) -
-
-    此操作的超时时长。 
-
-    将其设置为 **None** 表示此操作会在返回任意响应或发生错误时超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     包含目标 Collection 的 Database 名称。
@@ -83,8 +61,6 @@ await milvusClient.getCollectionStatistics({
 
     将其设置为 **None** 表示此操作会在返回任意响应或发生错误时超时。
 
-</NextChannel>
-
 **返回值：**
 
 *Promise&lt;StatisticsResponse&gt;*
@@ -100,33 +76,6 @@ await milvusClient.getCollectionStatistics({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **stats** (*KeyValuePair[]*) -
-Milvus 返回的原始统计信息列表。每个条目都有一个 **key**（例如 **row_count**）和一个字符串类型的 **value**。
-
-- **data** (*Record&lt;string, any&gt;*) -
-为方便使用，对 **stats** 进行的扁平化、按键索引的视图。例如，`data.row_count` 会以字符串形式返回行数。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **stats** (*KeyValuePair[]*)
 Milvus 返回的原始统计信息列表。每个条目都有一个 **key**（例如 **row_count**）和一个字符串类型的 **value**。
@@ -149,7 +98,6 @@ Milvus 返回的原始统计信息列表。每个条目都有一个 **key**（�
 
         表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -166,3 +114,4 @@ const milvusClient = new MilvusClient({
 });
  const res = await milvusClient.getCollectionStatistics({ collection_name: 'my_collection' });
 ```
+

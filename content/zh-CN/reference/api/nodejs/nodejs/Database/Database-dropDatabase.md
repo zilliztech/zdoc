@@ -44,24 +44,6 @@ await milvusClient.dropDatabase({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    要删除的 Database 名称。
-
-    必须存在具有指定名称的 Database。否则将发生异常。
-
-- **timeout** (*number*) -
-
-    此操作的超时时长。 
-
-    将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     要删除的 Database 名称。
@@ -73,8 +55,6 @@ await milvusClient.dropDatabase({
     此操作的超时时长。 
 
     将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
-
-</NextChannel>
 
 **返回：**
 
@@ -92,24 +72,6 @@ await milvusClient.dropDatabase({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    表示操作结果的代码。如果此操作成功，其值保持为 **0**。
-
-- **error_code** (*string* | *number*) -
-
-    表示已发生错误的错误代码。如果此操作成功，其值保持为 **Success**。 
-
-- **reason** (*string*) - 
-
-    表示所报告错误原因的说明。如果此操作成功，其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     表示操作结果的代码。如果此操作成功，其值保持为 **0**。
@@ -122,7 +84,6 @@ await milvusClient.dropDatabase({
 
     表示所报告错误原因的说明。如果此操作成功，其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -139,3 +100,4 @@ const milvusClient = new MilvusClient({
 });
 const resStatus = await milvusClient.dropDatabase({ db_name: 'db_to_drop' });
 ```
+

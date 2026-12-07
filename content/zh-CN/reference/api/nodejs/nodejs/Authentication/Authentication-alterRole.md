@@ -44,28 +44,6 @@ await milvusClient.alterRole({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **roleName**（*string*） -
-
-    **[必需]**
-
-    要更改的角色名称。
-
-- **description**（*string*） -
-
-    **[必需]**
-
-    角色的新描述。
-
-- **timeout**（*number*） -
-
-    此操作的超时时间，单位为毫秒。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **roleName** (*string*)
 
     **[必需]**
@@ -81,8 +59,6 @@ await milvusClient.alterRole({
 - **timeout** (*number*)
 
     此操作的超时时间，单位为毫秒。
-
-</NextChannel>
 
 **返回：**
 

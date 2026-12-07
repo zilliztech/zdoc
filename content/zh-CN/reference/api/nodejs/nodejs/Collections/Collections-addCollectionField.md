@@ -54,28 +54,6 @@ await milvusClient.addCollectionField({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **collection_name** （*string*） -
-
-    目标 Collection 的名称。
-
-- **db_name** （*string*） -
-
-    目标 Database 的名称。
-
-- **field** （*[FieldType](./Collections-FieldType)*） -
-
-    待添加字段的配置，即一个包含以下字段的 **FieldType** 对象。
-
-- **timeout** （*number*） -  
-
-    此操作的超时时长。将其设置为 **None** 表示当收到任意响应或发生任何错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     目标 Collection 的名称。
@@ -91,8 +69,6 @@ await milvusClient.addCollectionField({
 - **timeout** (*number*)
 
     此操作的超时时长。将其设置为 **None** 表示当收到任意响应或发生任何错误时，此操作即超时。
-
-</NextChannel>
 
 **返回：**
 
@@ -110,24 +86,6 @@ await milvusClient.addCollectionField({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **code** （*number*） -
-
-    指示操作结果的代码。如果此操作成功，则该值保持为 **0**。
-
-- **error_code** （*string* | *number*） -
-
-    指示所发生错误的错误代码。如果此操作成功，则该值保持为 **Success**。
-
-- **reason** （*string*） - 
-
-    指示所报告错误原因的说明。如果此操作成功，则该值为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     指示操作结果的代码。如果此操作成功，则该值保持为 **0**。
@@ -140,7 +98,6 @@ await milvusClient.addCollectionField({
 
     指示所报告错误原因的说明。如果此操作成功，则该值为空字符串。
 
-</NextChannel>
 
 **异常：**
 

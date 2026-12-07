@@ -48,40 +48,6 @@ await milvusClient.loadPartitionsSync({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    持有目标 Collection 的 Database 名称。
-
-- **collection_name** (*string*) -
-
-    **[必需]**
-
-    现有 Collection 的名称。
-
-- **partition_names** (string[]) -
-
-    **[必需]**
-
-    要加载的 Partition 名称列表。
-
-- **replica_number** (*number*) -
-
-    该 Partition 的副本数量。
-
-- **resource_groups** (*string[]*) -
-
-    该 Partition 中的资源组列表。
-
-- **timeout** (*number*)  
-
-    此操作的超时时长。将其设置为 **None** 表示当收到任意响应或发生任意错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     持有目标 Collection 的 Database 名称。
@@ -110,8 +76,6 @@ await milvusClient.loadPartitionsSync({
 
     此操作的超时时长。将其设置为 **None** 表示当收到任意响应或发生任意错误时，此操作即超时。
 
-</NextChannel>
-
 **返回：**
 
 *Promise\<ResStatus\>*
@@ -128,24 +92,6 @@ await milvusClient.loadPartitionsSync({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    表示操作结果的代码。如果此操作成功，则其值为 **0**。
-
-- **error_code** (*string* | *number*) -
-
-    表示已发生错误的错误代码。如果此操作成功，则其值为 **Success**。
-
-- **reason** (*string*) - 
-
-    表示所报告错误原因的说明。如果此操作成功，则其为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     表示操作结果的代码。如果此操作成功，则其值为 **0**。
@@ -158,7 +104,6 @@ await milvusClient.loadPartitionsSync({
 
     表示所报告错误原因的说明。如果此操作成功，则其为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -177,3 +122,4 @@ new MilvusClient({
     partition_names: ['my_partition'],
  });
 ```
+

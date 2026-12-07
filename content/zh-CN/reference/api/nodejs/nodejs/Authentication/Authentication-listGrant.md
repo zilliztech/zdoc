@@ -90,32 +90,6 @@ await milvusClient.listGrant(data)
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **entities** (*[GrantEntity](./Authentication-GrantEntity)[]*) -
-
-    授权 Entity 列表，其中每个 Entity 的结构如下。
-
-- **status** (*ResStatus*) -
-
-    一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。 
-
-    - **reason** (*string*) - 
-
-        表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **entities** (*[GrantEntity](./Authentication-GrantEntity)[]*)
 
     授权 Entity 列表，其中每个 Entity 的结构如下。
@@ -136,7 +110,6 @@ await milvusClient.listGrant(data)
 
         表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -153,3 +126,4 @@ await milvusClient.listGrant(data)
    objectName: '*'
  });
 ```
+

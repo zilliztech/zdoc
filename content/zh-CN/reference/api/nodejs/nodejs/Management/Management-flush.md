@@ -53,28 +53,6 @@ await milvusClient.flush({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    目标 Collection 所属目标 Database 的名称。
-
-- **collection_names** (*string[]*) -
-
-    **[必填]**
-
-    目标 Collection 名称列表。
-
-- **timeout** (*number*)  
-
-    此操作的超时时长。 
-
-    将其设置为 **None** 表示当收到任意响应或发生任意错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     目标 Collection 所属目标 Database 的名称。
@@ -91,26 +69,11 @@ await milvusClient.flush({
 
     将其设置为 **None** 表示当收到任意响应或发生任意错误时，此操作即超时。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;FlushResult&gt;*
 
 此方法返回一个 promise，解析为 **FlushResult** 对象。
-
-<NextChannel action="exclude">
-
-```javascript
-{
-    coll_segIDs: Record<string, { data: number[] }>,
-    status:  ResStatus
-}
-```
-
-</NextChannel>
-
-<NextChannel action="include">
 
 ```javascript
 {
@@ -120,33 +83,7 @@ await milvusClient.flush({
 }
 ```
 
-</NextChannel>
-
 **参数：**
-
-<NextChannel action="exclude">
-
-- **coll_segIDs** (*Record&lt;string, \{ data: number[] }&gt;*) -
-将 Collection 名称映射到此次 flush 所封存的 Segment ID。将返回的 ID 与 `getFlushState()` 一起使用，以确认持久化。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        用于说明所报告错误的原因。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **coll_segIDs** (*Record&lt;string, \{ data: number[] }&gt;*)
 将 Collection 名称映射到此次 flush 所封存的 Segment ID。将返回的 ID 与 `getFlushState()` 一起使用，以确认持久化。
@@ -169,7 +106,6 @@ await milvusClient.flush({
 
         用于说明所报告错误的原因。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -188,3 +124,4 @@ const flushStatus = await milvusClient.flush({
     collection_names: ['my_collection'],
 });
 ```
+

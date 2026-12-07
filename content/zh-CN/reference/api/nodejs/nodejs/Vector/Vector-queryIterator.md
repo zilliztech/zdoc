@@ -58,80 +58,6 @@ await milvusClient.queryIterator({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **collection_name** (*string*) -
-
-    **[必填]**
-
-    现有 Collection 的名称。
-
-- **batchSize** (*number*) -
-
-    **[必填]**
-
-    每次迭代返回的 Entity 数量。不能超过 16,384。
-
-- **filter** (*string*) -
-
-    用于筛选匹配 Entity 的标量过滤条件。将其设置为空字符串可返回所有 Entity。要构建标量过滤条件，请参见布尔表达式规则。
-
-- **expr** (*string*) -
-
-    **filter** 的别名。请提供 **filter** 或 **expr**，不要同时提供两者。
-
-- **exprValues** (*keyValueObj*) -
-
-    如果在过滤表达式中使用占位符，您可以将这些占位符的实际值指定为键值对。
-
-- **params** (*keyValueObj*) -
-
-    以键值对形式提供的其他查询参数。
-
-- **group_by_fields** (*string[]*) -
-
-    用于对聚合结果进行分组的标量字段。
-
-- **order_by_fields** (*[OrderByFields](./Vector-OrderByFields)*) -
-
-    用于对查询结果排序的字段。
-
-- **order_by** (*[OrderByFields](./Vector-OrderByFields)*) -
-
-    **order_by_fields** 的别名。
-
-- **transformers** (*[OutputTransformers](./Vector-OutputTransformers)*) -
-
-    用于针对特定数据类型转换数据的自定义函数。
-
-- **limit** (*number*) -
-
-    所有迭代中返回的 Entity 最大总数。该值默认为匹配 Entity 的总数（无限制）。
-
-- **output_fields** (*string[]*) -
-
-    每个返回的 Entity 中要包含的字段名列表。默认返回所有字段。
-
-- **partition_names** (*string[]*) -
-
-    要查询的 Partition 名称。
-
-- **consistency_level** (*ConsistencyLevelEnum*) -
-
-    此操作的一致性级别。可选值包括 Strong (0)、Session (1)、Bounded (2) 和 Eventually (3)。该值默认为创建 Collection 时设置的一致性级别。请参见 [ConsistencyLevelEnum](./Collections-ConsistencyLevelEnum)。
-
-- **db_name** (*string*) -
-
-    包含该 Collection 的 Database 名称。
-
-- **timeout** (*number*) -
-
-    此操作的超时时间，单位为毫秒。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** (*string*)
 
     **[必填]**
@@ -199,8 +125,6 @@ await milvusClient.queryIterator({
 - **timeout** (*number*)
 
     此操作的超时时间，单位为毫秒。
-
-</NextChannel>
 
 **返回：**
 

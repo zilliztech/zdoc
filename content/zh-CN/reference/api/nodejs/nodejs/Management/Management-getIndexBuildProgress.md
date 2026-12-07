@@ -47,34 +47,6 @@ await milvusClient.getIndexBuildProgress({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    持有目标 Collection 的 Database 名称。
-
-- **collection_name** (*string*) -
-
-    **[必需]**
-
-    现有 Collection 的名称。
-
-- **index_name** (*string*) -
-
-    目标索引的名称。此参数与 `field_name` 互斥；请仅提供其中一个。
-
-- **field_name** (*string*) -
-
-    目标字段的名称。此参数与 `index_name` 互斥；请仅提供其中一个。使用此参数时，请确保已基于指定字段构建索引。
-
-- **timeout** (number) -
-
-    此操作的超时时长。将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     持有目标 Collection 的 Database 名称。
@@ -97,8 +69,6 @@ await milvusClient.getIndexBuildProgress({
 
     此操作的超时时长。将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;GetIndexBuildProgressResponse&gt;*
@@ -114,33 +84,6 @@ await milvusClient.getIndexBuildProgress({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **indexed_rows** (*number*) -
-目前已建立索引的行数。
-
-- **total_rows** (*number*) -
-索引覆盖的总行数。当 **indexed_rows** 等于 **total_rows** 时，构建完成。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **indexed_rows** (*number*)
 目前已建立索引的行数。
@@ -163,7 +106,6 @@ await milvusClient.getIndexBuildProgress({
 
         表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -182,3 +124,4 @@ const getIndexBuildProgressReq = {
 const res = await milvusClient.getIndexBuildProgress(getIndexBuildProgressReq);
 console.log(res);
 ```
+

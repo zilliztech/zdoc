@@ -59,26 +59,6 @@ truncateCollection({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    包含该 Collection 的 Database 名称。
-
-- **collection_name** (*string*) -
-
-    **[必需]**
-
-    目标 Collection 的名称。
-
-- **timeout** (*number*) -
-
-    以毫秒为单位的 RPC 超时时间。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     包含该 Collection 的 Database 名称。
@@ -93,8 +73,6 @@ truncateCollection({
 
     以毫秒为单位的 RPC 超时时间。
 
-</NextChannel>
-
 **返回值：**
 
 *Promise&lt;\{ status: ResStatus }&gt;*
@@ -108,28 +86,6 @@ truncateCollection({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **status** (*ResStatus*) -
-
-    一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，该值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，该值保持为 **Success**。 
-
-    - **reason** (*string*) - 
-
-        表示所报告错误原因的说明。如果此操作成功，该值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **status** (*ResStatus*)
 
@@ -147,7 +103,6 @@ truncateCollection({
 
         表示所报告错误原因的说明。如果此操作成功，该值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 

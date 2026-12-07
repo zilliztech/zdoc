@@ -42,22 +42,6 @@ await milvusClient.getMetric({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **request**（*object*） -
-
-    **[必需]**
-
-    一个包含 `metric_type` 的对象，其值可以是 `"system_info"`、`"system_statistics"` 或 `"system_log"`。
-
-- **timeout**（*number*） -
-
-    RPC 超时时间，单位为毫秒。可选。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **request** (*object*)
 
     **[必需]**
@@ -67,8 +51,6 @@ await milvusClient.getMetric({
 - **timeout** (*number*)
 
     RPC 超时时间，单位为毫秒。可选。
-
-</NextChannel>
 
 **返回：**
 
@@ -85,33 +67,6 @@ await milvusClient.getMetric({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **response**（*any*） -
-由目标组件返回的指标负载。其结构取决于所请求的 **metric_type**（例如 **system_info**、**system_statistics** 和 **system_log**）；请将此值解析为 JSON。
-
-- **component_name**（*string*） -
-生成这些指标的组件（例如 **rootcoord**、**querynode** 和 **datanode**）。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code**（*number*） -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code**（*string* | *number*） -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason**（*string*） -
-
-        表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **response**（*any*）
 由目标组件返回的指标负载。其结构取决于所请求的 **metric_type**（例如 **system_info**、**system_statistics** 和 **system_log**）；请将此值解析为 JSON。
@@ -134,7 +89,6 @@ await milvusClient.getMetric({
 
         表示所报告错误原因的说明。如果此操作成功，则其值保持为空字符串。
 
-</NextChannel>
 
 **异常：**
 

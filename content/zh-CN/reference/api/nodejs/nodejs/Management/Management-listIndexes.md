@@ -47,34 +47,6 @@ await milvusClient.listIndexes({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **db_name** (*string*) -
-
-    持有目标 Collection 的 Database 名称。
-
-- **collection_name** (*string*) -
-
-    **[必需]**
-
-    现有 Collection 的名称。
-
-- **field_name** (*string*) -
-
-    Collection 中现有字段的名称。
-
-- **index_name** (*string*) -
-
-    要描述的索引名称。
-
-- **timeout** (*number*)  
-
-    此操作的超时时长。将此项设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **db_name** (*string*)
 
     持有目标 Collection 的 Database 名称。
@@ -97,8 +69,6 @@ await milvusClient.listIndexes({
 
     此操作的超时时长。将此项设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
 
-</NextChannel>
-
 **返回：**
 
 *Promise&lt;ListIndexResponse&gt;*
@@ -113,30 +83,6 @@ await milvusClient.listIndexes({
 ```
 
 **参数：**
-
-<NextChannel action="exclude">
-
-- **indexes** (*string[]*) -
-所请求 Collection 上定义的索引名称列表。
-
-- **ResStatus**
-一个 **ResStatus** 对象。
-
-    - **code** (*number*) -
-
-        表示操作结果的代码。如果此操作成功，则其值保持为 **0**。
-
-    - **error_code** (*string* | *number*) -
-
-        表示已发生错误的错误代码。如果此操作成功，则其值保持为 **Success**。
-
-    - **reason** (*string*) -
-
-        表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
 
 - **indexes** (*string[]*)
 所请求 Collection 上定义的索引名称列表。
@@ -155,8 +101,6 @@ await milvusClient.listIndexes({
     - **reason** (*string*)
 
         表示所报告错误原因的原因。如果此操作成功，则其值保持为空字符串。
-
-</NextChannel>
 
 **异常：**
 

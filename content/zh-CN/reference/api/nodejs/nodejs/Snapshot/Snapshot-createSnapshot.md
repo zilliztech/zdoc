@@ -49,35 +49,6 @@ await milvusClient.createSnapshot({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **collection_name** （*string*） -
-**[必需]**
-要创建快照的 Collection 的名称。
-
-- **snapshot_name** （*string*） -
-**[必需]**
-快照的名称。
-
-- **description** （*string*） -
-快照的可选描述。
-
-- **compaction_protection_seconds** （*number | string*） -
-用于保护所引用的 Segment 免受 Compaction 影响的时长。可选。
-
-- **db_name** （*string*） -
-Database 的名称。可选。
-
-- **timeout** （*number*） -
-允许 RPC 执行的可选时长，单位为毫秒。如果将其设置为 undefined，客户端会持续等待，直到服务器响应或发生错误。该值默认为 undefined。
-
-- **client_request_id** （*string*） -
-用于请求跟踪的追踪 ID。可选。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **collection_name** （*string*）
 **[必需]**
 要创建快照的 Collection 的名称。
@@ -100,8 +71,6 @@ Database 的名称。可选。
 
 - **client_request_id** （*string*）
 一个可选的、由调用方提供的 ID，用于请求跟踪以及日志或跟踪关联。SDK 会将其作为 `client-request-id` gRPC 元数据标头发送，且不会生成该 ID。每次请求请使用唯一值，例如 UUID。符合 OpenTelemetry 跟踪 ID 形式的值（32 个由小写十六进制字符组成）也会被客户端遥测用作跟踪 ID。
-
-</NextChannel>
 
 **返回：**
 

@@ -47,44 +47,6 @@ await milvusClient.revokePrivilegeV2({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **role** (*string*) -
-
-    **[必需]**
-
-    要从中撤销指定权限的角色名称。
-
-- **privilege** (*string*) -
-
-    **[必需]**
-
-    要授予的权限或权限组名称。 
-
-    详情请参见 [用户和角色](https://milvus.io/docs/users_and_roles.md)。
-
-- **db_name** (*string*) -
-
-    **[必需]**
-
-    此次操作的目标 Database 名称。 
-
-- **collection_name** (*string*) -
-
-    **[必需]**
-
-    此次操作的目标 Collection 名称。 
-
-- **timeout** (*float* | *None*)  
-
-    此次操作的超时时长。 
-
-    将其设置为 **None** 表示，当收到任何响应或发生任何错误时，此操作即超时。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **role** (*string*)
 
     **[必需]**
@@ -117,8 +79,6 @@ await milvusClient.revokePrivilegeV2({
 
     将其设置为 **None** 表示，当收到任何响应或发生任何错误时，此操作即超时。
 
-</NextChannel>
-
 **返回：**
 
 *Promise\<ResStatus\>*
@@ -135,24 +95,6 @@ await milvusClient.revokePrivilegeV2({
 
 **参数：**
 
-<NextChannel action="exclude">
-
-- **code** (*number*) -
-
-    表示操作结果的代码。如果此操作成功，则其值为 **0**。
-
-- **error_code** (*string* | *number*) -
-
-    表示已发生错误的错误代码。如果此操作成功，则其值为 **Success**。 
-
-- **reason** (*string*) - 
-
-    表示所报告错误原因的说明。如果此操作成功，则其为空字符串。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - **code** (*number*)
 
     表示操作结果的代码。如果此操作成功，则其值为 **0**。
@@ -165,7 +107,6 @@ await milvusClient.revokePrivilegeV2({
 
     表示所报告错误原因的说明。如果此操作成功，则其为空字符串。
 
-</NextChannel>
 
 **异常：**
 
@@ -183,3 +124,4 @@ await milvusClient.revokePrivilegeV2({
     collection_name: 'exampleCollection',
 });
 ```
+
