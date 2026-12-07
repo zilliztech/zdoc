@@ -1,0 +1,34 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/data-import/prepare-source-data.md
+
+publish:
+  - manual: guides
+    path: tutorials/development/data-import/prepare-data-import/use-bulkwriter
+  - manual: guides-byoc
+    path: tutorials/development/data-import/prepare-data-import/use-bulkwriter
+
+transforms:
+  # Replace self-hosted local MinIO constants with cloud object storage placeholders in the Java snippet.
+  - operation: replace
+    target:
+      block: bulkwriter-schema-setup
+      language: java
+      lines: |
+        private static final String MINIO_ENDPOINT = CloudStorage.MINIO.getEndpoint("http://127.0.0.1:9000");
+        private static final String BUCKET_NAME = "a-bucket";
+        private static final String ACCESS_KEY = "minioadmin";
+        private static final String SECRET_KEY = "minioadmin";
+    content:
+      lines: |
+        private static final String STORAGE_ENDPOINT = "s3.us-east-1.amazonaws.com";
+        private static final String BUCKET_NAME = "YOUR_BUCKET_NAME";
+        private static final String ACCESS_KEY = "YOUR_ACCESS_KEY";
+        private static final String SECRET_KEY = "YOUR_SECRET_KEY";
+  # Replace self-hosted localhost:9000 MinIO RemoteBulkWriter setup with cloud object storage setup.
+  - operation: replace
+    target:
+      block: bulkwriter-remote-setup
+    content:
+      file: cloud-remote-setup.md

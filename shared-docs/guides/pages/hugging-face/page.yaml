@@ -1,0 +1,35 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/embeddings-reranking/embedding-function/hugging-face.md
+
+metadata:
+  beta: FALSE
+
+publish:
+  - manual: guides
+    path: tutorials/development/function/text-embedding-funcs/hugging-face
+
+transforms:
+  # Cloud uses Model Provider Integration instead of milvus.yaml credentials and includes Model compatibility.
+  - operation: replace
+    target:
+      block: hugging-face-credentials
+    content:
+      file: cloud-before-you-start.md
+  # Cloud Function params require integration_id.
+  - operation: replace
+    target:
+      block: hugging-face-define-function
+    content:
+      file: cloud-define-function.md
+  # Cloud cURL create_collection payload includes integration_id.
+  - operation: replace
+    target:
+      block: hugging-face-create-collection
+    content:
+      file: cloud-create-collection.md
+  # Remove self-hosted milvus.yaml credentials troubleshooting item.
+  - operation: remove
+    target:
+      block: hugging-face-ts-credentials

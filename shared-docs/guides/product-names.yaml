@@ -112,3 +112,10 @@ allow:
   # Preserve the canonical guide title for the Elasticsearch query migration guide.
   - '# Elasticsearch Queries to Milvus'
   - 'Elasticsearch Queries to Milvus'
+
+  # Preserve engine-version availability notes on the BulkWriter / StructArray source-data page.
+  - 'Starting in Milvus 3.0.6, a missing key or a `null` value for an element-nullable subfield imports as a null value for that subfield, and a scalar `ARRAY` subfield can hold a JSON array or `null`.'
+  - 'Starting in Milvus 3.0.6, binlog import, such as a backup restore, and snapshot-source import are rejected for collections that have element-nullable subfields or scalar `ARRAY` subfields.'
+  # Preserve engine-version compatibility wording on the External Collection page.
+  - 'a dedicated cluster compatible with Milvus v3.0.x'
+  - 'another dedicated cluster compatible with Milvus v3.0.x'

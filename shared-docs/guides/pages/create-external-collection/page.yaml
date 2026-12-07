@@ -1,0 +1,27 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/collections/create-an-external-collection.md
+
+metadata:
+  beta: FALSE
+
+publish:
+  - manual: guides
+    path: tutorials/development/collection/external-collection/create-external-collection
+  - manual: guides-byoc
+    path: tutorials/development/collection/external-collection/create-external-collection
+
+transforms:
+  # Cloud uses External Volumes / storage integrations rather than raw AWS AK/SK or Milvus global credentials.
+  - operation: replace
+    target:
+      block: external-collection-step1
+    content:
+      file: cloud-step1.md
+  # Cloud-specific troubleshooting and Lake-Search follow-up links.
+  - operation: replace
+    target:
+      block: external-collection-next-steps
+    content:
+      file: cloud-next-steps.md
