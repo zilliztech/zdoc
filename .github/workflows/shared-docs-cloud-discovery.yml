@@ -230,9 +230,8 @@ jobs:
             echo 'SHARED_DOCS_UPDATE_PAT is not configured; the discovery report is retained as the run artifact but no PR was opened.' >&2
             exit 1
           fi
-          open=$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].head.ref' \
-            | grep -E "^shared-docs-cloud-discovery/${GROUP}-[0-9a-f]{7,40}$" || true)
-          if [ -n "$open" ]; then
+          open=$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].head.ref')
+          if printf '%s\n' "$open" | grep -qE "^shared-docs-cloud-discovery/${GROUP}-[0-9a-f]{7,40}$"; then
             echo "::notice::An open discovery PR already exists for $GROUP; the next candidate opens after it merges."
             exit 0
           fi
