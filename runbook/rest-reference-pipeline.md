@@ -217,8 +217,10 @@ T4 ledger accounting, run the canonical bytes check, the change-scoped
 `pnpm test:workflow-policy`, and `git diff --check` — no site builds (a
 master checkout has no dev-owned `generated/`, so site verification happens
 in the sync candidate build on the dev tree right after merge) — and finally
-open the PR with
-`REST_UPSTREAM_REFRESH_PAT` so the pull-request checks actually run. The same
+open the PR with the built-in
+`GITHUB_TOKEN` (author `github-actions[bot]`) and dispatch `site-validation`,
+`shared-docs-validate`, and `localized-docs-validate` explicitly, because a
+`GITHUB_TOKEN`-created PR never triggers `pull_request` workflows. The same
 commit bumps the lock pin to the refreshed upstream commit with its content
 SHA (atomic adoption: the watchdog goes quiet exactly when the PR merges) and
 lands ledger proposals as conservative `deferred` ledger entries so the PR
@@ -229,6 +231,21 @@ applier binds lifecycle change-set values to those suggestions and requires an
 explicit override to deviate. The refresh workflow handles source-tree sources
 end to end (checkout-free GitHub contents fetch, `setup-go` 1.27, vendored
 extractor).
+
+If the delivery step opens the PR but a validation dispatch fails, do not
+re-run the refresh: the open PR trips the single-flight gate, and a job re-run
+attempts a second commit push. Dispatch the missing checks against the
+existing PR instead:
+
+```bash
+node scripts/docs-workflow/dispatch-pr-validation.js --pr <number> --execute
+gh workflow run localized-docs-validate.yml --ref <head-branch> \
+  -f pr_number=<number> -f source_sha=<head-sha> -f base_sha=<base-sha>
+```
+
+The dispatcher reads the head/base SHAs from the GitHub API and skips a
+workflow that already has a run for that head; closing the PR and
+re-dispatching the refresh is the paid last resort.
 The PR body opens with a TL;DR summary (**At a glance** counts of open decisions
 and automatically applied fragment/ledger targets, plus a dynamic review
 checklist tailored to what actually changed in the run), followed by **Decisions
@@ -413,12 +430,15 @@ Required credentials and variables (all fail closed when missing):
 
 - `REST_UPSTREAM_GITHUB_TOKEN` — contents:read on `zilliztech/zilliz-cloud`
   (falls back to `PRODUCT_DOC_LINKS_GITHUB_TOKEN`).
-- `REST_UPSTREAM_REFRESH_PAT` — a PAT allowed to push a `rest-upstream-refresh/*`
-  branch, open a PR, and run `gh workflow run` against
-  `rest-upstream-refresh.yml` (classic `repo` scope covers all three;
-  a fine-grained PAT additionally needs Actions:write); it must not be the
-  default `GITHUB_TOKEN` (bot-PR CI is phantom by design). Verify the
-  dispatch capability before clearing `REST_UPSTREAM_AUTO_REFRESH_DISABLED`:
+- `REST_UPSTREAM_REFRESH_PAT` — required only by the drift watchdog to
+  `gh workflow run` `rest-upstream-refresh.yml` (classic `repo` scope covers
+  it; a fine-grained PAT additionally needs Actions:write). The refresh
+  workflow itself pushes and opens its PR with the built-in `GITHUB_TOKEN`
+  (author `github-actions[bot]`); that token is scoped to this repository
+  only, so the private upstream reads keep using
+  `REST_UPSTREAM_GITHUB_TOKEN`, and the bot-authored PR gets its checks from
+  the explicit dispatches described above. Verify the watchdog dispatch
+  capability before clearing `REST_UPSTREAM_AUTO_REFRESH_DISABLED`:
   a PAT without it fails the watchdog's dispatch step visibly (fail closed,
   artifact retained).
 - `AGENTIC_PROVIDER_API_KEY` plus `REST_UPSTREAM_AGENT_MODEL` and
