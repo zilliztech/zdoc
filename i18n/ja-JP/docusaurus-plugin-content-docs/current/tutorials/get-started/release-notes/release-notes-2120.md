@@ -10,7 +10,7 @@ notebook: FALSE
 description: "今回のリリースでは、Zilliz Cloud は BYOC ソリューション全体のセキュリティ、パフォーマンス、使いやすさを向上させる大幅な機能強化を導入します。グローバル mmap 戦略が実装され、フィールドレベルとインデックスの両方でカスタマイズ可能な構成を提供することで、検索パフォーマンスを維持しながらコレクション容量を増やすことができます。Milvus を基盤として、Zilliz Cloud はクラスター内でのデータベース作成をサポートし、データ管理とマルチテナンシーを向上させるコレクションレベルのロールベースアクセス制御（RBAC）を提供するようになりました。さらに、検索精度の設定が改良され、これらはリコール率推定機能と組み合わせられるようになったため、検索の精度とパフォーマンスを効果的に最適化できます。 | Cloud"
 type: origin
 token: OJVrwOiE4i3fFjk2J3NcneLznfh
-sidebar_position: 20
+sidebar_position: 21
 displayed_sidebar: releasesSidebar
 
 ---
