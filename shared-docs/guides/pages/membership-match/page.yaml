@@ -1,0 +1,19 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/search-query-get/boolean/membership-match.md
+
+metadata:
+  beta: PUBLIC
+
+publish:
+  - manual: guides
+    path: tutorials/development/search-and-query/filtering/membership-match
+  - manual: guides-byoc
+    path: tutorials/development/search-and-query/filtering/membership-match
+
+transforms:
+  # Self-hosted proxy.* settings in milvus.yaml are operator-managed on Cloud.
+  - operation: remove
+    target:
+      block: membership-match-operational-limits

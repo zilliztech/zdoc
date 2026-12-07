@@ -1,0 +1,13 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/schema/analyzer/analyzer/thai-analyzer.md
+
+metadata:
+  beta: FALSE
+
+publish:
+  - manual: guides
+    path: tutorials/development/analyzer/built-in-analyzer/thai-analyzer
+  - manual: guides-byoc
+    path: tutorials/development/analyzer/built-in-analyzer/thai-analyzer

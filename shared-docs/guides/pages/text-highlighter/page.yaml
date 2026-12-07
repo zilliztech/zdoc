@@ -1,0 +1,21 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/search-query-get/text-highlighter.md
+
+metadata:
+  title: Lexical Highlighter
+
+publish:
+  - manual: guides
+    path: tutorials/development/search-and-query/text-highlighter
+  - manual: guides-byoc
+    path: tutorials/development/search-and-query/text-highlighter
+
+transforms:
+  # Cloud publishes this page under the title "Lexical Highlighter".
+  - operation: replace
+    target:
+      block: text-highlighter-heading
+    content:
+      file: cloud-heading.md

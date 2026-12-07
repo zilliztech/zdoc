@@ -1,0 +1,18 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/search-query-get/mmap.md
+
+publish:
+  - manual: guides
+    path: tutorials/development/search-and-query/use-mmap
+  - manual: guides-byoc
+    path: tutorials/development/search-and-query/use-mmap
+
+transforms:
+  # Cloud replaces self-hosted milvus.yaml global mmap settings with tier-based defaults.
+  - operation: replace
+    target:
+      block: mmap-global-settings
+    content:
+      file: cloud-global-mmap.md
