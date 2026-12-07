@@ -140,15 +140,18 @@ while a fragment records the logical `array`/`object`.
 The watchdog compares the newest published `zilliz-v<semver>` tag on the public
 mirror with the pin (a new release is drift) and reports commits past the pin on
 `vdc/zilliz-cli` as info, never as documentation drift — unreleased work must not
-reach public docs (D2). It **exits nonzero on drift** so the scheduled run goes
-red instead of hiding a shipped release in a green summary; informational
-unreleased commits never fail it. The tag listing follows GitHub's `Link`
-pagination, so a release cannot fall off the first page unnoticed.
+reach public docs (D2). Since design/14 (D15) it writes the shared report v2
+(`lane: "cli"`, ISO `generatedOn`, release facts under `details`) and **exits 0
+on both no-drift and drift**; the drift signal is carried by the report, the
+dispatch plan, and the Draft refresh PR, not by a red scheduled run. Only a real
+scan error exits non-zero. The tag listing follows GitHub's `Link` pagination,
+so a release cannot fall off the first page unnoticed.
 
 ### Refresh lane
 
-The watchdog reports; the refresh lane turns that report into a reviewed draft
-PR (`.github/workflows/cli-upstream-refresh.yml`, dispatch-only):
+The daily watchdog dispatches `cli-upstream-refresh.yml` when a newer release
+appears; a manual dispatch is the fallback (design/14 §3.4). The refresh lane
+turns the signal into one reviewed draft PR:
 
 ```bash
 # report whether a newer release needs a bump (read-only; exit 1 if so)
@@ -159,7 +162,26 @@ node scripts/cli-upstream/refresh.js --apply --out tmp/cli-upstream-refresh
 
 # pin one exact published release instead of the newest
 node scripts/cli-upstream/refresh.js --release 2.0.6 --apply
+
+# What the watchdog's dispatch step runs (plan only unless --execute):
+node scripts/cli-upstream/dispatch-refresh.js \
+  --report tmp/cli-upstream-watchdog/watchdog-report.json \
+  --lock packages/docs-tooling/src/reference/cli/meta/upstream/cli-upstream-lock.json \
+  --out tmp/cli-upstream-watchdog/dispatch-plan.json \
+  --repo zilliztech/zdoc --token-env GH_TOKEN
 ```
+
+The dispatch plan (`dispatch-plan.json` + `.md`, riding the same artifact as the
+report) is the evidence of every decision. A source is dispatched only when the
+report is drifting, no open `cli-upstream-refresh/<slug>-<7-40 hex>` PR exists,
+no refresh run failed in the last 24 hours, and the master lock's
+`release.version` is not already the target. Skips carry a closed-vocabulary
+reason (`no-drift`, `open-refresh-pr`, `recent-refresh-failure`,
+`already-refreshed-at-target`, `unverified-no-token`, `dispatch-failed`). Two
+switches stop the automation without editing code: the repository variable
+`CLI_UPSTREAM_AUTO_REFRESH_DISABLED` (plan still computed) and a missing
+`REST_UPSTREAM_REFRESH_PAT` (the shared PAT; the plan stays `verification:
+partial` and nothing is dispatched).
 
 Resolution maps the target tag to the private monorepo commit that **bumps** the
 version: the oldest commit after the current pin whose
@@ -176,11 +198,13 @@ partial write fail `--verify-skeleton` loudly instead of advertising content
 that was never extracted. Exit codes: `0` current or applied, `1` a refresh is
 available but was not applied, `2` resolution/extraction failure.
 
-The workflow opens one draft PR against `master` whose body is the refresh plan
-plus the gap report (single-flight: an open
-`cli-upstream-refresh/zilliz-cli-*` PR blocks the next dispatch). The content
-impact in that body is the input to the next content batch: new commands and
-parameter drift are triaged there rather than silently landing with the pin.
+The workflow takes the uniform `source` (must equal the lock's source id) and
+`base_ref` (only `master`) inputs plus `release`/`draft_pr`, and opens one draft
+PR against `master` whose body is the refresh plan plus the gap report
+(single-flight: an open `cli-upstream-refresh/zilliz-cli-*` PR blocks the next
+dispatch). The content impact in that body is the input to the next content
+batch: new commands and parameter drift are triaged there rather than silently
+landing with the pin.
 
 Credentials never ride argv or the remote URL: a token, when needed, is passed
 to git as an `http.extraHeader` through the environment (the child also refuses
