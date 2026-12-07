@@ -37,8 +37,10 @@ on:
 
 # The delivery step opens its own branch and draft PR with the built-in GITHUB_TOKEN, so the
 # PR author is `github-actions[bot]` (the same identity as the translation and REST refresh
-# lanes). `contents`/`pull-requests`/`issues` cover branch + PR + label, and `actions` lets the
-# delivery step dispatch the validation workflows a bot-authored PR never triggers natively.
+# lanes). GitHub still creates that PR's `pull_request` runs, but parks them at
+# `action_required` until a maintainer approves them. `contents`/`pull-requests`/`issues` cover
+# branch + PR + label, and `actions` lets the delivery step dispatch the same validations itself
+# so the checks are executable without waiting for an approval click.
 permissions:
   contents: write
   pull-requests: write
@@ -273,15 +275,20 @@ jobs:
             --label 'shared-docs-cloud-discovery' | tee "$RUNNER_TEMP/cloud-discovery-pr-url"
           printf 'Pull request: %s\n' "$(cat "$RUNNER_TEMP/cloud-discovery-pr-url")" >> "$GITHUB_STEP_SUMMARY"
 
-          # A bot-authored PR triggers no pull_request workflows. Dispatch the shared-docs and
-          # site validations explicitly, plus the required localized-docs check the dispatcher
-          # does not cover (same contract as the REST refresh lane).
+          # A bot-authored PR's pull_request runs are created but park at action_required
+          # (triggering actor github-actions[bot]), so only a maintainer approval or an explicit
+          # dispatch makes them execute. Dispatch the shared-docs and site validations explicitly,
+          # plus the required localized-docs check the dispatcher does not cover (same contract as
+          # the REST refresh lane). The dispatcher may find those parked runs first and skip with
+          # run-exists; that is a notice, not a failure. --out is repository-relative by contract
+          # (dispatch-pr-validation.js refuses absolute paths): run 47765137170 opened #1865 and
+          # then failed here with "$RUNNER_TEMP/..." before the dispatcher even planned.
           pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
           test -n "$pr_number" || { echo "the discovery PR for ${branch} could not be queried back after creation" >&2; exit 1; }
           node scripts/docs-workflow/dispatch-pr-validation.js \
             --pr "$pr_number" \
             --repo "$GITHUB_REPOSITORY" \
-            --out "$RUNNER_TEMP/cloud-discovery-dispatch.json" \
+            --out tmp/cloud-discovery-dispatch.json \
             --execute
           read -r head_sha base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
           gh workflow run localized-docs-validate.yml \
