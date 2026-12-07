@@ -1,13 +1,13 @@
 ---
-title: "グローバルクラスターの作成 | Cloud"
+title: "グローバルクラスターを作成する | Cloud"
 slug: /create-global-cluster
-sidebar_label: "グローバルクラスターの作成"
+sidebar_label: "グローバルクラスターを作成する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このガイドでは、グローバルクラスターの作成方法について説明します。 | Cloud"
+description: "このガイドでは、グローバルクラスターを作成する方法について説明します。 | Cloud"
 type: origin
 token: MZ2WwklE5ifX4hkO4ZOcXz0indc
 sidebar_position: 2
@@ -20,83 +20,69 @@ import Admonition from '@theme/Admonition';
 
 import Procedures from '@site/src/components/Procedures';
 
-# グローバルクラスターの作成
+# グローバルクラスターを作成する
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
-この機能は、Business Critical (SaaS) および BYOC デプロイメントでのみ利用できます。
+この機能は、Business Critical（SaaS）および BYOC デプロイでのみ利用できます。
 
 </FeatureNote>
 
 <FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
 
-この機能は、サポートされているすべての AWS リージョンで利用できます。また、リクエストに応じて Google Cloud の `us-central1` および `us-east4` リージョンでも利用できます。この機能は Microsoft Azure では利用できません。
+この機能は、サポートされているすべての AWS リージョンで利用できます。Google Cloud の `us-central1` および `us-east4` リージョンでも、リクエストに応じて利用できます。この機能は Microsoft Azure では利用できません。
 
 </FeatureNote>
 
-このガイドでは、グローバルクラスターの作成方法について説明します。
+このガイドでは、グローバルクラスターを作成する方法について説明します。
 
-既存のクラスターでグローバルクラスター機能を有効にする必要がある場合は、[クラスターの管理](./manage-cluster#convert-to-a-global-cluster) を参照してください。
+既存のクラスターでグローバルクラスター機能を有効にする必要がある場合は、[Manage クラスター](./manage-cluster#convert-to-a-global-cluster) を参照してください。
 
 ## 事前準備\{#before-you-start}
 
-<NextChannel action="exclude">
-
 - **Project Admin** であること。
 
-- 現在、この機能はすべての AWS リージョンと、Google Cloud の us-central1 および us-east4 リージョンで利用できます。Google Cloud リージョンでグローバルクラスターを作成する場合は、[お問い合わせ](http://support.zilliz.com) ください。
+- 現在、この機能はすべての AWS リージョンと Google Cloud の us-central1 および us-east4 リージョンで利用可能であること。Google Cloud リージョンでグローバルクラスターを作成するには、[お問い合わせ](http://support.zilliz.com) ください。
 
-- グローバルクラスターは Milvus 2.6.x とのみ互換性があります。
+- グローバルクラスターは Milvus 3.0.x と互換性があること。
 
-</NextChannel>
-
-<NextChannel action="include">
-
-- **Project Admin** であること。
-
-- 現在、この機能はすべての AWS リージョンと、Google Cloud の us-central1 および us-east4 リージョンで利用できます。Google Cloud リージョンでグローバルクラスターを作成する場合は、[お問い合わせ](http://support.zilliz.com) ください。
-
-- グローバルクラスターは Milvus 3.0.x と互換性があります。
-
-</NextChannel>
-
-## グローバルクラスターの作成\{#create-a-global-cluster}
+## グローバルクラスターを作成する\{#create-a-global-cluster}
 
 - **Web コンソールを使用する場合**
 
     <Procedures>
 
-    1. Turn on the switch next to **Global クラスター** in **クラスター Settings**.
+    1. **クラスター Settings** の **Global クラスター** の横にあるスイッチをオンにします。
 
-    1. グローバルクラスターの名前を入力します。
+    1. グローバルクラスターの名前を指定します。
 
         ![C33Vw8MCshNOoAbDTbjcegOIndd](https://zdoc-images.s3.us-west-2.amazonaws.com/C33Vw8MCshNOoAbDTbjcegOIndd.png)
 
-    1. プライマリクラスターを設定します。
+    1. プライマリクラスターを構成します。
 
         ![MkZTwsJhfhpKzUbCKcRcJscdnXe](https://zdoc-images.s3.us-west-2.amazonaws.com/MkZTwsJhfhpKzUbCKcRcJscdnXe.png)
 
-        以下の表でパラメーターについて説明します。
+        以下の表では、パラメーターについて説明します。
 
         | **パラメーター** | **説明** |
         | --- | --- |
-        | クラスター名 | プライマリクラスターの名前です。 |
-        | リージョン | プライマリクラスターがデプロイされるリージョンです。 |
-        | クラスタータイプ | プライマリクラスターのクラスタータイプです。すべてのセカンダリクラスターは、プライマリクラスターと同じクラスタータイプを使用します。 |
-        | Query CU | 自動スケーリングはデフォルトで有効です。入力ボックスに値を入力するか、スライダーをドラッグして、自動スケーリングの Query CU の最小値と最大値を設定できます。自動スケーリングの詳細については、[自動スケーリング](./auto-scaling) を参照してください。<br/>自動スケーリングを無効にすることもできます。<br/>セカンダリクラスターの Query CU 数は、プライマリクラスターの Query CU 数に従います。 |
-        | レプリカ | プライマリクラスターのレプリカ数です。プライマリクラスターと各セカンダリクラスターのレプリカ数は異なる場合があります。 |
+        | クラスター Name | プライマリクラスターの名前です。 |
+        | Region | プライマリクラスターがデプロイされるリージョンです。 |
+        | Cluster Type | プライマリクラスターのクラスタータイプです。すべてのセカンダリクラスターは、プライマリクラスターと同じクラスタータイプを使用します。 |
+        | Query CU | オートスケーリングはデフォルトで有効になっています。入力ボックスに値を入力するか、スライダーをドラッグして、オートスケーリングの最小および最大 Query CU 数を構成できます。オートスケーリングの詳細については、[オートスケーリング](./auto-scaling) を参照してください。<br/>オートスケーリングを無効にすることもできます。<br/>セカンダリクラスターの Query CU 数は、プライマリクラスターに従います。 |
+        | Replica | プライマリクラスターのレプリカ数です。レプリカ数は、プライマリクラスターと各セカンダリクラスターで異なる場合があります。 |
 
-    1. セカンダリクラスターを設定します。セカンダリクラスターは **最大5つ** 作成できます。
+    1. セカンダリクラスターを構成します。セカンダリクラスターは**最大 5 個**作成できます。
 
         ![NjNUwjHuKhGRwObLoyQc1FKxnVh](https://zdoc-images.s3.us-west-2.amazonaws.com/NjNUwjHuKhGRwObLoyQc1FKxnVh.png)
 
-        以下の表でパラメーターについて説明します。
+        以下の表では、パラメーターについて説明します。
 
         | **パラメーター** | **説明** |
         | --- | --- |
-        | クラスター名 | セカンダリクラスターの名前です。 |
-        | リージョン | セカンダリクラスターがデプロイされるリージョンです。 |
-        | レプリカ | セカンダリクラスターのレプリカ数です。プライマリクラスターと各セカンダリクラスターのレプリカ数は異なる場合があります。 |
+        | Cluster Name | セカンダリクラスターの名前です。 |
+        | Region | セカンダリクラスターがデプロイされるリージョンです。 |
+        | Replica | セカンダリクラスターのレプリカ数です。レプリカ数は、プライマリクラスターと各セカンダリクラスターで異なる場合があります。 |
 
     1. **Create** をクリックします。
 
@@ -104,19 +90,19 @@ import Procedures from '@site/src/components/Procedures';
 
     </Procedures>
 
-    グローバルクラスターを作成すると、Zilliz Cloud は以下の処理を実行します：
+    グローバルクラスターを作成すると、Zilliz Cloud は次の処理を実行します。
 
-    1. グローバルクラスターと、そのプライマリクラスターおよびセカンダリクラスターをプロビジョニングします。すべてのプライマリクラスターとセカンダリクラスターは **CREATING** ステータスで表示されます。
+    1. グローバルクラスターと、そのプライマリクラスターおよびセカンダリクラスターをプロビジョニングします。すべてのプライマリクラスターとセカンダリクラスターは **CREATING** 状態で表示されます。
 
-    1. プライマリクラスターとセカンダリクラスターの両方のプロビジョニングが完了すると、クラスターは **RUNNING** ステータスで表示され、データレプリケーションをサポートします。
+    1. プライマリクラスターとセカンダリクラスターの両方のプロビジョニングが完了すると、クラスターは **RUNNING** 状態で表示され、データレプリケーションをサポートします。
 
-    You can monitor the data synchronization status and lag on the **Global Topology** tab of the **Global クラスター** page.
+    データ同期の状態と遅延は、**Global Cluster** ページの **Global Topology** タブで監視できます。
 
     ![CLpZwH1e3hd3F1bIXisc6u7GnDg](https://zdoc-images.s3.us-west-2.amazonaws.com/CLpZwH1e3hd3F1bIXisc6u7GnDg.png)
 
-- **RESTful API を使用する場合**
+- **RESTful API 経由**
 
-    次の例では、1 つのプライマリクラスターを AWS us-west-2 に、1 つのセカンダリクラスターを AWS eu-west-1 にデプロイしたグローバルクラスターを作成します。API の詳細については、[グローバルクラスターの作成](/reference/restful/create-global-cluster-v2) を参照してください。
+    次の例では、AWS us-west-2 にデプロイされた 1 個のプライマリクラスターと、AWS eu-west-1 にデプロイされた 1 個のセカンダリクラスターを含むグローバルクラスターを作成します。API の詳細については、[Create Global Cluster](/reference/restful/create-global-cluster-v2) を参照してください。
 
     ```bash
     export API_KEY="YOUR_API_KEY"
@@ -158,7 +144,7 @@ import Procedures from '@site/src/components/Procedures';
     }
     ```
 
-    グローバルクラスターの作成時に、Query CU の自動スケーリングを設定し、プライマリクラスターとセカンダリクラスターのレプリカ数を個別に設定することもできます。以下に例を示します。
+    グローバルクラスターを作成する際に、Query CU のオートスケーリングを構成し、プライマリクラスターとセカンダリクラスターのレプリカ数を個別に設定することもできます。以下に例を示します。
 
     ```bash
     curl --request POST \

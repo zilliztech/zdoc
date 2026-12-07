@@ -2701,9 +2701,9 @@
       "translatedAt": "2026-09-15T13:53:02.040Z"
     },
     "content/en/guides/tutorials/management/access-control/access-control-overview.md": {
-      "sourceHash": "d0532b9dbe3794292c6d6dc5f22df7fd743c970eb4acc9446e0ea6cac33e2cd6",
+      "sourceHash": "1ede95c3783df4d422ccc3887a441e32ac6295884fbd62c49f6cccf13e93a51c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-control/access-control-overview.md",
-      "translatedAt": "2026-12-02T16:59:50.942Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md": {
       "sourceHash": "ad9a385594f0c128ae91389f6f01d4fa95eb422ce2e75f68f5366fce43528c5a",
@@ -2716,14 +2716,14 @@
       "translatedAt": "2026-11-10T13:19:53.736Z"
     },
     "content/en/guides/tutorials/management/access-control/manage-platform-roles.md": {
-      "sourceHash": "17c19f382a782f73b3172e3143a1f64e079fa83d72772e2c78f539b1cad437d5",
+      "sourceHash": "7e4b9c19eec7d593a20e51e94cf5215c1002cf6842a38254a7529b3643b6e87e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-control/manage-platform-roles.md",
-      "translatedAt": "2026-12-04T11:53:46.959Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/access-control/manage-service-accounts.md": {
-      "sourceHash": "aa8d3ee7240be7e1d6796b8efff24a662e11f08fa8c3954ea4a71a14470ca2f6",
+      "sourceHash": "70fa3cc12715b156ae845fd928286af99f79dcfb87d1dd320ecb3c872118852a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-control/manage-service-accounts.md",
-      "translatedAt": "2026-12-02T16:59:50.942Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md": {
       "sourceHash": "eb5e5e283b2c028e112f3ac429dac7e1c42d958ec1265c16273f43cbeef84fd1",
@@ -2731,9 +2731,9 @@
       "translatedAt": "2026-11-13T12:00:34.881Z"
     },
     "content/en/guides/tutorials/management/access-control/privilege-reference/platform-privileges.md": {
-      "sourceHash": "0ddb4638c295d21b50bdbd5997cc01e95973948bf21712225ca15ecb74bb6fbe",
+      "sourceHash": "7d2fcaa2e78668ad7a937d6ad9ed182ee63345178849c0cbd49babf54d7186d0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-control/privilege-reference/platform-privileges.md",
-      "translatedAt": "2026-12-01T14:07:40.666Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/access-logs/access-log-overview.md": {
       "sourceHash": "583d82134e9b4272a828ab6145dbfa2d3477db4cc0324eec77f9cea2acbfaea8",
@@ -2776,9 +2776,9 @@
       "translatedAt": "2026-11-10T13:30:20.760Z"
     },
     "content/en/guides/tutorials/management/authentication/manage-api-keys.md": {
-      "sourceHash": "f2617f9ca370c179f13931356bb6e6c910f135eda45e3a69ef0dddbc9b81ec91",
+      "sourceHash": "ad009d718b01c4273661d9588993e73ea82b7659221267f6e2789f2035aa7a19",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/manage-api-keys.md",
-      "translatedAt": "2026-12-02T16:59:50.942Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/authentication/multi-factor-auth.md": {
       "sourceHash": "3629c8a167fabfd88361baf8bd7e7af8ffe22c30fb14695682a71693fadb0cdf",
@@ -2806,9 +2806,9 @@
       "translatedAt": "2026-11-10T13:30:20.760Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "df7aab2a11aad8b2f06f6f9aac8d19ee099fd62b8b9c77c4e8e8ea84b3f39db4",
+      "sourceHash": "bce7710364e5ae6c66f7b4b5fea36579ec8420c47d552d03a05196729cdb2dfb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-12-03T13:01:31.344Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
       "sourceHash": "7ba4ce9c7a6214add749d8cbe0748fb7acd3c9c353f523ed2778761e42ab94e7",
@@ -2911,19 +2911,19 @@
       "translatedAt": "2026-11-03T02:45:36.946Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md": {
-      "sourceHash": "d41f35ad08e471e96e204e5e66848725e42a129f36c93cba6ccf7fe6a9d8fff6",
+      "sourceHash": "557125d0b44eba6afaccd7ee9c3b22c9aa32131f47f017d1ba21499a991aa4d4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "translatedAt": "2026-12-02T17:03:34.779Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
-      "sourceHash": "de43deece5edb8bb09184c3804bacddc68519dd35aed47e0c1a832c6472b286f",
+      "sourceHash": "a9224ee07475b41dff1954f1ec3372bd9d76a2307141862f1374359e2a30a55d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "translatedAt": "2026-12-03T13:01:31.344Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
-      "sourceHash": "fafb439d22bac1bee1c35cfb591f234c002f1c9d22549370e89c2d541afdde92",
+      "sourceHash": "5e58dea15e89fd8b7822e4920b267187a182e4dc2a31d681034b20e46c31e6be",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "translatedAt": "2026-12-02T12:03:50.613Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
       "sourceHash": "bdd887c66c089be52cf01a444b51e710f36fd446cf22526b95e23a681ded52e1",
@@ -2956,24 +2956,24 @@
       "translatedAt": "2026-11-30T08:05:22.976Z"
     },
     "content/en/guides/tutorials/management/clusters/free-and-serverless-clusters.md": {
-      "sourceHash": "51e30b13520931f145d5b67604ba53d1185d36a01df41963461a976c6a373b81",
+      "sourceHash": "cf29eb1c7db28d8f0dabd15a9ac273a23a2f4f7d5eaa713a98e3b5b67127201b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/free-and-serverless-clusters.md",
-      "translatedAt": "2026-11-30T16:28:01.715Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md": {
-      "sourceHash": "2774ba3a2848860a35f0f0a86e287e948115970efcbcfdd439db75e8fd1e3bd7",
+      "sourceHash": "0a0dccf2c6ec03a763e370b5bdef32b0a0dee01dedc7c66d950780069fbc36f9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
-      "translatedAt": "2026-12-02T12:03:50.613Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md": {
-      "sourceHash": "eece1e083fe607bf04ab67d5dca0498e5e166f03cfb2e32e9300fabf8bc8712a",
+      "sourceHash": "ab829d78b9c1a1b35dc40c22c0646e3ebf108d7e74120a8aab4c011dd082adcd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "translatedAt": "2026-12-02T12:03:50.613Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "6c2ee0430db163b97495cfe6bc07dfab1df7740c9f2cb6043777d00289107d68",
+      "sourceHash": "8c1201d00ca86850e0a343c31a0961eb90f999af37909d1642b726a2a42fda29",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-12-02T12:09:05.336Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
       "sourceHash": "b6376229b91d50553fb8083dcc1c57a8947447e1fddef363a35ac485ba96a431",
@@ -2986,14 +2986,14 @@
       "translatedAt": "2026-10-26T11:56:32.471Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md": {
-      "sourceHash": "1d2508b6e1a80fcd6db5c8de6223185847fa38f2c2ee59836fda6c6d44a8cb56",
+      "sourceHash": "6ba7e7b2c2f306575b990b73c7c121f22ff651b5a46f8b2dae6bae10c94e4ea4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-      "translatedAt": "2026-12-02T12:09:05.336Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md": {
-      "sourceHash": "ad9f005834ca64ec0078c37662ac5c235e88e7a9ac47f5d5fd439438fbd4bf19",
+      "sourceHash": "eeec930f3abd95fb22ca1748bb87bdf4977ae88f309c0657a8309efb0531fdd3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "translatedAt": "2026-12-02T12:09:05.336Z"
+      "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md": {
       "sourceHash": "95b354068e720206d5d35b9aae788a8b3037fe26d70996ed21f26094fb760b65",

@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このガイドでは、クラスターのライフサイクルについて説明し、目標を達成するために Zilliz Cloud コンソールを最大限に活用できるようにします。 | Cloud"
+description: "このガイドでは、クラスターのライフサイクルについて説明し、Zilliz Cloud コンソールを最大限に活用して目標を達成できるようにします。 | Cloud"
 type: origin
 token: PharwAysCiBzvgkuqqecmNzunQf
 sidebar_position: 3
@@ -25,15 +25,15 @@ import Procedures from '@site/src/components/Procedures';
 
 # クラスターの管理
 
-このガイドでは、クラスターのライフサイクルについて説明し、目標を達成するために Zilliz Cloud コンソールを最大限に活用できるようにします。
+このガイドでは、クラスターのライフサイクルについて説明し、Zilliz Cloud コンソールを最大限に活用して目標を達成できるようにします。
 
-Dedicated クラスターでは、以下の操作を実行できます。
+Dedicated クラスターでは、次の操作を実行できます。
 
 ## 名前の変更\{#rename}
 
 <Procedures>
 
-1. 対象のクラスターの **クラスター Details** ページに移動します。
+1. 対象クラスターの **クラスター Details** ページに移動します。
 
 1. **Actions** をクリックし、**Rename** を選択します。
 
@@ -49,7 +49,7 @@ Dedicated クラスターでは、以下の操作を実行できます。
 
 <Procedures>
 
-1. 対象のクラスターの **クラスター Details** ページに移動します。
+1. 対象クラスターの **クラスター Details** ページに移動します。
 
 1. クラスターの説明にカーソルを合わせ、**Edit** **description** アイコンをクリックします。
 
@@ -63,11 +63,11 @@ Dedicated クラスターでは、以下の操作を実行できます。
 
 ## 一時停止\{#suspend}
 
-実行中の Dedicated クラスターでは、CU とストレージの両方に対して課金されます。コストを削減するには、クラスターの一時停止を検討してください。Dedicated クラスターが一時停止されている間は、ストレージ料金のみが適用されます。
+実行中の Dedicated クラスターでは、CU とストレージの両方に対して課金されます。コストを削減するには、クラスターの一時停止を検討してください。Dedicated クラスターを一時停止すると、ストレージ料金のみが適用されます。
 
-一時停止中は、クラスターに対して他の操作を実行できない点に注意してください。
+一時停止中は、クラスターに対して他の操作を実行できないことに注意してください。
 
-クラスターは、Web コンソールまたはプログラムから一時停止できます。
+クラスターは、ウェブコンソールまたはプログラムから一時停止できます。
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -77,13 +77,13 @@ Dedicated クラスターでは、以下の操作を実行できます。
 
 <Procedures>
 
-1. 対象のクラスターの **クラスター Details** ページに移動します。
+1. 対象クラスターの **クラスター Details** ページに移動します。
 
 1. **Actions** をクリックします。
 
 1. **Suspend** を選択します。
 
-1. 確認のためにクラスター名を入力し、**Suspend** をクリックします。
+1. 確認のためクラスター名を入力し、**Suspend** をクリックします。
 
 </Procedures>
 
@@ -91,9 +91,9 @@ Dedicated クラスターでは、以下の操作を実行できます。
 
 <TabItem value="Bash">
 
-リクエストは以下の例のようになります。`{API_KEY}` は認証に使用する API キーです。
+認証に使用する API キーを `{API_KEY}` とする場合、リクエストは次の例のようになります。
 
-以下の `POST` リクエストはリクエストボディを受け取り、Dedicated クラスターを一時停止します。
+次の `POST` リクエストはリクエスト本文を受け取り、Dedicated クラスターを一時停止します。
 
 ```bash
 export API_KEY="YOUR_API_KEY"
@@ -113,9 +113,9 @@ curl --request POST \
 # }     
 ```
 
-上記のコマンドでは、
+上記のコマンドの各項目は次のとおりです。
 
-- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値を自身のものに置き換えてください。
+- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値をご自身の値に置き換えてください。
 
 - `{CLUSTER_ID}`: 一時停止する Dedicated クラスターの ID です。
 
@@ -125,15 +125,16 @@ curl --request POST \
 
 </Tabs>
 
-一時停止操作が成功すると、ジョブレコードが生成されます。進行状況は [Jobs](./job-center) ページで確認できます。
+
+一時停止操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](./job-center) ページで確認できます。
 
 ## 再開\{#resume}
 
 **一時停止中の Dedicated クラスター**は、必要に応じて手動で再開できます。
 
-再開中は、クラスターに対して他の操作を実行できない点に注意してください。
+再開中は、クラスターに対して他の操作を実行できないことに注意してください。
 
-クラスターは、Web コンソールまたはプログラムから再開できます。
+クラスターは、ウェブコンソールまたはプログラムから再開できます。
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -143,13 +144,13 @@ curl --request POST \
 
 <Procedures>
 
-1. 対象のクラスターの **クラスター Details** ページに移動します。
+1. 対象クラスターの **クラスター Details** ページに移動します。
 
 1. **Actions** をクリックします。
 
 1. **Resume** を選択します。
 
-1. 確認のためにクラスター名を入力し、**Resume** をクリックします。
+1. 確認のためクラスター名を入力し、**Resume** をクリックします。
 
 </Procedures>
 
@@ -157,9 +158,9 @@ curl --request POST \
 
 <TabItem value="Bash">
 
-リクエストは以下の例のようになります。`{API_KEY}` は認証に使用する API キーです。
+認証に使用する API キーを `{API_KEY}` とする場合、リクエストは次の例のようになります。
 
-以下の `POST` リクエストはリクエストボディを受け取り、クラスターを再開します。
+次の `POST` リクエストはリクエスト本文を受け取り、クラスターを再開します。
 
 ```bash
 curl --request POST \
@@ -177,9 +178,9 @@ curl --request POST \
 # }     
 ```
 
-上記のコマンドでは、
+上記のコマンドの各項目は次のとおりです。
 
-- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値を自身のものに置き換えてください。
+- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値をご自身の値に置き換えてください。
 
 - `{CLUSTER_ID}`: 再開するクラスターの ID です。
 
@@ -189,39 +190,29 @@ curl --request POST \
 
 </Tabs>
 
-再開操作が成功すると、ジョブレコードが生成されます。進行状況は [Jobs](./job-center) ページで確認できます。
+再開操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](./job-center) ページで確認できます。
 
-## プレビュー機能向けにクラスターをアップグレード\{#upgrade-cluster-for-preview-features}
+## プレビュー機能のためにクラスターをアップグレードする\{#upgrade-cluster-for-preview-features}
 
-<NextChannel action="exclude">
+既存の Dedicated クラスターで最新のパブリックプレビュー機能を試すには、以下のデモに従って、そのクラスターと互換性のある Milvus バージョンをアップグレードしてください。
 
-最新のプレビュー機能を試すには、Dedicated クラスターの互換性のある Milvus バージョンをアップグレードする必要があります。
-
-</NextChannel>
-
-<NextChannel action="include">
-
-既存の Dedicated クラスターで最新のパブリックプレビュー機能を試すには、以下のデモに従って、クラスターの互換性のある Milvus バージョンをアップグレードしてください。
-
-新しい Dedicated クラスターを作成する場合は、作成時にパブリックプレビューの Milvus バージョンを選択できるため、後からアップグレードする必要はありません。詳細については、[クラスターの作成](/docs/create-cluster) を参照してください。
+新しい Dedicated クラスターを作成する場合は、作成時にパブリックプレビューの Milvus バージョンを選択できるため、後でアップグレードする必要はありません。詳細については、[クラスターの作成](/docs/create-cluster) を参照してください。
 
 <Admonition type="info" title="Notes">
 
-- パブリックプレビュー機能は、評価および重要度の低い本番ワークロードに適しています。機能は一般提供前に変更される場合があります。
+- パブリックプレビュー機能は、評価および非クリティカルな本番ワークロードに適しています。機能は一般提供前に変更される可能性があります。
 
 - クラスターを以前の Milvus バージョンにダウングレードすることはできません。
 
-- アップグレードする前に、SDK のバージョンを確認し、必要に応じて更新してください。互換性のある SDK バージョンについては、[SDK の互換性](/docs/install-sdks#sdk-compatibility) を参照してください。
+- アップグレードする前に SDK バージョンを確認し、必要に応じて更新してください。互換性のある SDK バージョンについては、[SDK の互換性](/docs/install-sdks#sdk-compatibility) を参照してください。
 
 </Admonition>
 
-</NextChannel>
-
-![upgrade-to-preview-version](https://zdoc-images.s3.us-west-2.amazonaws.com/upgrade-to-preview-version.png "upgrade-to-preview-version")
+![プレビューバージョンへのアップグレード](https://zdoc-images.s3.us-west-2.amazonaws.com/upgrade-to-preview-version.png "upgrade-to-preview-version")
 
 <Procedures>
 
-1. 対象のクラスターの **クラスター Details** タブに移動します。
+1. 対象クラスターの **クラスター Details** タブに移動します。
 
 1. **Try Preview Features** をクリックします。
 
@@ -233,19 +224,7 @@ curl --request POST \
 
 ## グローバルクラスターへの変換\{#convert-to-a-global-cluster}
 
-既存のクラスターを [グローバルクラスター](./global-cluster-explained) に変換する必要がある場合は、以下の手順に従ってください。
-
-<NextChannel action="exclude">
-
-<Admonition type="info" title="Note">
-
-グローバルクラスターは Milvus 2.6.x とのみ互換性があります。Milvus 3.0.x と互換性のある通常のクラスターをグローバルクラスターに変換することはできません。
-
-</Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
+既存のクラスターを [グローバルクラスター](./global-cluster-explained) に変換する必要がある場合は、以下のステップに従ってください。
 
 <Admonition type="info" title="Note">
 
@@ -253,19 +232,17 @@ curl --request POST \
 
 </Admonition>
 
-</NextChannel>
-
 <Supademo id="cmm5p53sh3hogdtfhemesjhv0" title=""  />
 
 <Procedures>
 
-1. 対象のクラスターの **クラスター Details** ページに移動します。
+1. 対象クラスターの **クラスター Details** ページに移動します。
 
 1. **Actions** をクリックします。
 
 1. **Convert to Global クラスター** を選択します。
 
-1. グローバルクラスターの名前とそのセカンダリクラスターを設定します。現在のクラスターがプライマリクラスターになります。
+1. グローバルクラスターの名前とセカンダリクラスターを設定します。現在のクラスターはプライマリクラスターになります。
 
 1. **Create** をクリックします。
 
@@ -273,7 +250,7 @@ curl --request POST \
 
 ## 削除\{#drop}
 
-クラスターが不要になった場合は、削除できます。クラスターは、Web コンソールまたはプログラムから削除できます。
+クラスターが不要になったら、削除できます。クラスターは、ウェブコンソールまたはプログラムから削除できます。
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -283,13 +260,13 @@ curl --request POST \
 
 <Procedures>
 
-1. 対象のクラスターの **クラスター Details** ページに移動します。
+1. 対象クラスターの **クラスター Details** ページに移動します。
 
 1. **Actions** をクリックします。
 
 1. **Drop** を選択します。
 
-1. 確認のためにクラスター名を入力し、**Drop** をクリックします。
+1. 確認のためクラスター名を入力し、**Drop** をクリックします。
 
 </Procedures>
 
@@ -297,9 +274,9 @@ curl --request POST \
 
 <TabItem value="Bash">
 
-リクエストは以下の例のようになります。`{API_KEY}` は認証に使用する API キーです。
+認証に使用する API キーを `{API_KEY}` とする場合、リクエストは次の例のようになります。
 
-以下の `DELETE` リクエストはリクエストボディを受け取り、クラスターを削除します。
+次の `DELETE` リクエストはリクエスト本文を受け取り、クラスターを削除します。
 
 ```bash
 curl --request POST \
@@ -317,9 +294,9 @@ curl --request POST \
 # }     
 ```
 
-上記のコマンドでは、
+上記のコマンドの各項目は次のとおりです。
 
-- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値を自身のものに置き換えてください。
+- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値をご自身の値に置き換えてください。
 
 - `{CLUSTER_ID}`: 削除する Dedicated クラスターの ID です。
 

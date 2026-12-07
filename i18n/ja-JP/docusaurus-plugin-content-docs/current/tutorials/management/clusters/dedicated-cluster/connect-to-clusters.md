@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "アプリケーションで、スキーマ管理、insert、upsert、delete、search、query、hybrid search を含む完全なコレクション API が必要な場合は、Dedicated クラスターのエンドポイントを使用します。 | Cloud"
+description: "アプリケーションでスキーマ管理、insert、upsert、delete、search、query、ハイブリッド検索を含む完全な コレクション API が必要な場合は、Dedicated クラスターエンドポイントを使用します。 | Cloud"
 type: origin
 token: ZWwJwKjeDi7SJGkzUQ0c7XfBnqh
 sidebar_position: 2
@@ -21,11 +21,11 @@ import TabItem from '@theme/TabItem';
 
 # クラスターへの接続
 
-アプリケーションで、スキーマ管理、insert、upsert、delete、search、query、hybrid search を含む完全なコレクション API が必要な場合は、Dedicated クラスターのエンドポイントを使用します。
+アプリケーションでスキーマ管理、insert、upsert、delete、search、query、ハイブリッド検索を含む完全な コレクション API が必要な場合は、Dedicated クラスターエンドポイントを使用します。
 
 <Admonition type="info" title="Note">
 
-このページでは、Dedicated ベクトルデータベースへの接続方法を説明します。Free または Serverless クラスターに接続するには、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索のための接続](./connect-for-lake-search) を参照してください。
+このページでは、Dedicated ベクトルデータベースへの接続方法を説明します。Free または Serverless クラスターに接続するには、[Free および Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用接続](./connect-for-lake-search) を参照してください。
 
 </Admonition>
 
@@ -33,33 +33,29 @@ import TabItem from '@theme/TabItem';
 
 | クラスタータイプ | エンドポイントパターン | 注記 |
 | --- | --- | --- |
-| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated クラスターは、ポート `19530` のリアルタイムサービングエンドポイントを使用します。 |
+| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated クラスターは、ポート `19530` のリアルタイムサービスエンドポイントを使用します。 |
 
 ## 事前準備\{#before-you-begin}
 
-Dedicated クラスターに接続する前に、以下の条件を満たしていることを確認してください。
+Dedicated クラスターに接続する前に、次の条件を満たしていることを確認してください。
 
 - Zilliz Cloud のアカウントを登録していること。詳細については、Zilliz Cloud への登録を参照してください。
 
 - Dedicated クラスターを作成していること。
 
-- ユースケースに合った Milvus SDK をインストールしていること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
+- ユースケースに合わせて Milvus SDK をインストールしていること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
 
-- クラスターのパブリックエンドポイントを取得していること。
+- クラスターのパブリックエンドポイントを保有していること。
 
-- 認証トークンを用意していること。対象クラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報を使用できます。
+- 認証トークンを保有していること。対象クラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報を使用できます。
 
 クラスターのパブリックエンドポイントは、Zilliz Cloud コンソールから取得できます。対象クラスターの **クラスター Details** ページに移動します。**Connect** カードで、クラスターのパブリックエンドポイントをコピーします。
 
-<NextChannel action="include">
-
-本番アプリケーションでは、対象クラスターに必要なアクセス権を持つ [サービスアカウント](./manage-service-accounts) に関連付けられた API キーを使用します。[API キー](./manage-api-keys-next) の説明に従って、キーを作成して保存します。BYOC では、クラスターのデータ操作に `username:password` 形式のクラスター認証情報を使用します。
-
-</NextChannel>
+本番アプリケーションでは、対象クラスターに必要なアクセス権を持つ [サービスアカウント](./manage-service-accounts) に関連付けられた API キーを使用してください。キーは、[API キー](./manage-api-keys) の説明に従って作成し、保存します。BYOC では、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用してください。
 
 <Admonition type="info" title="Note">
 
-SDK ではなく RESTful API を使用する場合、HTTP はリクエストとレスポンスの通信モデルに従うため、継続的な接続は確立されません。
+SDK ではなく RESTful API を使用する場合、HTTP はリクエスト・レスポンス型の通信モデルに従うため、継続的な接続は確立されません。
 
 </Admonition>
 
@@ -71,7 +67,7 @@ SDK ではなく RESTful API を使用する場合、HTTP はリクエストと�
 pip install pymilvus
 ```
 
-Java、Node.js、Go プロジェクトでは、以下の例を使用する前に、プロジェクトに該当する Milvus SDK をインストールしてください。
+Java、Node.js、Go プロジェクトでは、以下の例を使用する前に、プロジェクトに対応する Milvus SDK をインストールしてください。
 
 ## Dedicated クラスターへの接続\{#connect-to-a-dedicated-cluster}
 
@@ -216,6 +212,6 @@ print(collections)
 
 ## 次のステップ\{#next-steps}
 
-接続後は、同じクライアントインスタンスを使用して、Dedicated クラスターに対してコレクションの作成、データの読み込み、リアルタイムの検索またはクエリ操作を実行します。
+接続したら、同じクライアントインスタンスを使用して、コレクションの作成、データの読み込み、および Dedicated クラスターに対するリアルタイムの検索またはクエリ操作を実行します。
 
-Free または Serverless ベクトルデータベースについては、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索のための接続](./connect-for-lake-search) を参照してください。
+Free または Serverless ベクトルデータベースについては、[Free および Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用接続](./connect-for-lake-search) を参照してください。
