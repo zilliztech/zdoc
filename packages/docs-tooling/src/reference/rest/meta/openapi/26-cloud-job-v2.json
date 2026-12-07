@@ -84,6 +84,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "Response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -143,7 +144,10 @@
                                 "FAILOVER_GLOBAL_CLUSTER",
                                 "DELETE_SECONDARY_CLUSTER",
                                 "CREATE_NEW_SECONDARIES",
-                                "CREATE_SPARK_BATCH_JOB"
+                                "CREATE_SPARK_BATCH_JOB",
+                                "CREATE_RAY_CLUSTER",
+                                "DELETE_RAY_CLUSTER",
+                                "MODIFY_AGENTBASE_COMPONENTS"
                               ],
                               "x-i18n": {
                                 "zh-CN": {

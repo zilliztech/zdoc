@@ -27,7 +27,7 @@
   "23-cloud-migration-v2.json": "3b838a159f91",
   "24-backup-and-restore-v2.json": "d43b22a2e1b9",
   "25-metrics-and-alerts-v2.json": "be39d866cd4b",
-  "26-cloud-job-v2.json": "f51f5ae66f49",
+  "26-cloud-job-v2.json": "5ecd4e640e03",
   "27-invoices-v2.json": "d970a9473da2",
   "28-usage-v2.json": "846526bc2445",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
@@ -38530,7 +38530,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -38578,7 +38579,10 @@
             "FAILOVER_GLOBAL_CLUSTER",
             "DELETE_SECONDARY_CLUSTER",
             "CREATE_NEW_SECONDARIES",
-            "CREATE_SPARK_BATCH_JOB"
+            "CREATE_SPARK_BATCH_JOB",
+            "CREATE_RAY_CLUSTER",
+            "DELETE_RAY_CLUSTER",
+            "MODIFY_AGENTBASE_COMPONENTS"
            ]
           },
           {
