@@ -2162,6 +2162,25 @@ async function testReferencedSyncedSourcesMemoizedAndUnresolvedSkipped() {
     }
     assert.equal(warnings.filter(message => message.includes('[reference-synced]')).length, 2,
       'Repeated sweeps must not re-warn about already unresolved references');
+
+    // A file that first appears after the reference was marked unresolved gets the
+    // skip-path warning (it never re-fetches the source document).
+    writeEmbed('embed-e', reference('e-ref', 'deleted-block'));
+    await scraper.__replace_reference_synced_blocks();
+    assert.equal(fetches.length, 1, 'An already unresolvable reference must not trigger a fetch for a newly seen file');
+    assert.equal(warnings.filter(message => message.includes('[reference-synced]')
+      && message.includes('embed-e.json')
+      && message.includes('unresolved earlier in this run')).length, 1,
+    'A later file must be told the reference was already resolved as missing');
+
+    // A new token batch starts with a fresh memo and unresolved set, so a
+    // mid-run Feishu edit can still be picked up.
+    scraper.fetch = async () => {};
+    await scraper.fetch_source_tokens(['batch-token']);
+    assert.deepEqual(fetches, ['source-doc', 'source-doc'],
+      'A new token batch revalidates the source documents instead of reusing the previous batch memo');
+    assert.equal(warnings.filter(message => message.includes('[reference-synced]')).length, 3,
+      'Warning dedupe stays per process across batches');
   } finally {
     console.warn = originalWarn;
     fs.rmSync(tempDir, { recursive: true, force: true });

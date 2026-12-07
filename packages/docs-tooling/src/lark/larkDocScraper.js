@@ -392,13 +392,15 @@ class larkDocScraper {
         // different document and is fetched directly. Memoize it for the run: the
         // same source doc is embedded from many places, and every sweep used to
         // refetch it per reference (22 refs over 6 docs on the zh guides manual).
+        // Hand each reference a deep copy so a replacement can never mutate the
+        // memo (or the next embedding file through it) in place.
         let node = this.referenceSyncedSourceDocs.get(source_document_id)
         if (!node) {
             node = { "obj_type": "docx", obj_token: source_document_id }
             await this.__fetch_blocks(node)
             this.referenceSyncedSourceDocs.set(source_document_id, node)
         }
-        return node
+        return _.cloneDeep(node)
     }
 
     __fetch_block_children(block, node) {
@@ -1484,6 +1486,12 @@ class larkDocScraper {
 
     async fetch_source_tokens(tokens) {
         const uniqueTokens = [...new Set((tokens || []).filter(Boolean))]
+        // The memo and the unresolved set are scoped to one token batch: a later
+        // batch in the same run may follow a mid-run Feishu edit, so it revalidates
+        // its source documents instead of trusting an earlier batch's snapshot.
+        // (Warning dedupe stays per process — the log should not repeat itself.)
+        this.referenceSyncedSourceDocs.clear()
+        this.referenceSyncedUnresolved.clear()
         if (this.activeSharedState || this.routingContext) {
             const sharedRouting = require('./sharedPageRouting')
             const active = this.activeSharedState || null
