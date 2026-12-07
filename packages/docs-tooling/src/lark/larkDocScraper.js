@@ -56,6 +56,12 @@ class larkDocScraper {
         this.doc_source_dir = doc_source_dir
         this.base_tables = null
         this.nodeMetadataByToken = new Map()
+        // Per-run state for reference_synced replacement: the source documents are
+        // fetched once per run, warnings are emitted once per handled block, and a
+        // source block missing from its document is not retried by later sweeps.
+        this.referenceSyncedSourceDocs = new Map()
+        this.referenceSyncedWarnings = new Set()
+        this.referenceSyncedUnresolved = new Set()
         this.limiter = new Bottleneck({
             maxConcurrent: FEISHU_MAX_CONCURRENT,
             minTime: FEISHU_MIN_TIME_MS,
@@ -308,41 +314,45 @@ class larkDocScraper {
                 for (let block of source.blocks.items) {
                     if (block.block_type === 50 && block.reference_synced) {
                         const { source_document_id, source_block_id } = block.reference_synced
-                        const node = { "obj_type": "docx", obj_token: source_document_id }
                         // The source docx of an activated shared record is frozen legacy state:
                         // routing never refetches it, so it cannot hydrate the replacement.
-                        if (this.__is_shared_alias_source(node)) {
+                        if (this.__is_shared_alias_source({ "obj_type": "docx", obj_token: source_document_id })) {
                             // A skipped block stays unreplaced forever, so every sweep re-detects it.
                             // Warn once per handled block per process; the sweep itself is unchanged.
-                            const warningKey = `${json}\u0000${block.block_id}\u0000${source_document_id}\u0000${source_block_id}`
-                            if (!this.referenceSyncedAliasWarnings) this.referenceSyncedAliasWarnings = new Set()
-                            if (!this.referenceSyncedAliasWarnings.has(warningKey)) {
-                                this.referenceSyncedAliasWarnings.add(warningKey)
-                                console.warn(`[shared-alias] Skipped reference_synced replacement in ${json}: source document ${source_document_id} (record ${this.routingContext?.aliasesByToken.get(source_document_id) ?? 'unknown'}) is an activated shared-docs alias; its frozen legacy body is never refetched, so block ${source_block_id} stays unreplaced`)
-                            }
+                            this.__warn_reference_synced_once(json, block, `[shared-alias] Skipped reference_synced replacement in ${json}: source document ${source_document_id} (record ${this.routingContext?.aliasesByToken.get(source_document_id) ?? 'unknown'}) is an activated shared-docs alias; its frozen legacy body is never refetched, so block ${source_block_id} stays unreplaced`)
                             continue
                         }
-                        await this.__fetch_blocks(node)
-                        const source_block = node.blocks.items.find(b => b.block_id == source_block_id)
-                        if (source_block) {
-                            const block_id = block.block_id
-                            const parent_id = block.parent_id
-                            // replace reference_synced block with actual block
-                            Object.keys(block).forEach(key => delete block[key])
-                            Object.keys(source_block).forEach(key => block[key] = source_block[key])
-                            block.parent_id = parent_id
-                            // append child blocks from source document
-                            append_blocks.push(...this.__fetch_block_children(source_block, node))
-
-                            replacements.push({
-                                parent_id,
-                                reference_block_id: block_id,
-                                source_block_id: source_block_id,
-                            })
-                            // save source document if not already saved
-                            console.log(`6. Fetched referenced_synced block ${source_document_id} - ${source_block_id}`)
-                            fs.writeFileSync(`${this.doc_source_dir}/${json}`, JSON.stringify(source, null, 2))
+                        const unresolvedKey = `${source_document_id}\u0000${source_block_id}`
+                        if (this.referenceSyncedUnresolved.has(unresolvedKey)) {
+                            // The source block was absent on an earlier sweep; it cannot appear
+                            // within this run, so retrying the fetch is pure cost.
+                            this.__warn_reference_synced_once(json, block, `[reference-synced] Skipped reference_synced replacement in ${json}: source document ${source_document_id} has no block ${source_block_id} (unresolved earlier in this run)`)
+                            continue
                         }
+                        const node = await this.__referenced_synced_source_node(source_document_id)
+                        const source_block = node.blocks.items.find(b => b.block_id == source_block_id)
+                        if (!source_block) {
+                            this.referenceSyncedUnresolved.add(unresolvedKey)
+                            this.__warn_reference_synced_once(json, block, `[reference-synced] Unresolved reference_synced replacement in ${json}: source document ${source_document_id} has no block ${source_block_id}; it stays unreplaced for the rest of the run`)
+                            continue
+                        }
+                        const block_id = block.block_id
+                        const parent_id = block.parent_id
+                        // replace reference_synced block with actual block
+                        Object.keys(block).forEach(key => delete block[key])
+                        Object.keys(source_block).forEach(key => block[key] = source_block[key])
+                        block.parent_id = parent_id
+                        // append child blocks from source document
+                        append_blocks.push(...this.__fetch_block_children(source_block, node))
+
+                        replacements.push({
+                            parent_id,
+                            reference_block_id: block_id,
+                            source_block_id: source_block_id,
+                        })
+                        // save source document if not already saved
+                        console.log(`6. Fetched referenced_synced block ${source_document_id} - ${source_block_id}`)
+                        fs.writeFileSync(`${this.doc_source_dir}/${json}`, JSON.stringify(source, null, 2))
                     }
                 }
             }
@@ -367,6 +377,28 @@ class larkDocScraper {
                 fs.writeFileSync(`${this.doc_source_dir}/${json}`, JSON.stringify(source, null, 2))
             }
         }
+    }
+
+    __warn_reference_synced_once(json, block, message) {
+        const { source_document_id, source_block_id } = block.reference_synced
+        const key = `${json}\u0000${block.block_id}\u0000${source_document_id}\u0000${source_block_id}`
+        if (this.referenceSyncedWarnings.has(key)) return
+        this.referenceSyncedWarnings.add(key)
+        console.warn(message)
+    }
+
+    async __referenced_synced_source_node(source_document_id) {
+        // A reference_synced block only stores the source ids; the source docx is a
+        // different document and is fetched directly. Memoize it for the run: the
+        // same source doc is embedded from many places, and every sweep used to
+        // refetch it per reference (22 refs over 6 docs on the zh guides manual).
+        let node = this.referenceSyncedSourceDocs.get(source_document_id)
+        if (!node) {
+            node = { "obj_type": "docx", obj_token: source_document_id }
+            await this.__fetch_blocks(node)
+            this.referenceSyncedSourceDocs.set(source_document_id, node)
+        }
+        return node
     }
 
     __fetch_block_children(block, node) {
