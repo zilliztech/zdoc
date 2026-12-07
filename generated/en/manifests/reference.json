@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "2f80823d5e58c48ad31002265f3fa29a307867e5",
+  "sourceCommit": "4df5ef489cd7ebf521520c5892006ac318ee2070",
   "records": [
     {
       "manual": "cli",
@@ -7285,7 +7285,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/add-collection-struct-field-v2.mdx",
-      "sourceHash": "8a8eedae2ef4f1e59ab797a4caaa9146d8bcc07d273b2b56b9bc4092a9403c10"
+      "sourceHash": "5bb77811ffe12de63de6a12a85a5d7a88b3280cd9b7dc1f164ae2285143f4837"
     },
     {
       "manual": "rest",
@@ -7325,7 +7325,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/create-collection-v2.mdx",
-      "sourceHash": "e76ed0d12779c795ee821334bf38b8cd1f0958bf46c1609b68bd87ea91958239"
+      "sourceHash": "7e982e8935ffd0b033c2c33c8a31f79715643ac63539b65cda9c7b2cc4c70534"
     },
     {
       "manual": "rest",

@@ -4,7 +4,7 @@
     "02-collection-operations.json": "ae8c57b09ca4891a59093be41c7ba417393a47a0b5572a0a68b00445789c6306",
     "03-vector-operations.json": "27bc31e809dd503fdb59fbb0e34e928f1e4345f8e8c866bdb7d5baef03ff21f2",
     "04-vector-operations-v2.json": "9e7bbab3ec12dc18d54073c6f4e45c9305fc415600f865d9af530a3c7f9223be",
-    "05-collection-operations-v2.json": "67087d52cb9e6ebf4d1c13c33c6584cf06020e097888614c17cc468171664613",
+    "05-collection-operations-v2.json": "074d491e1e83f2526d0430621fc9d8477696dee9ab6deed02e1b28b17729c5ca",
     "06-database-operations-v2.json": "5a921e66125f5a729d17cf9d72fa6811126d0b935dd5cb79889aee28b1b5f126",
     "07-index-operations-v2.json": "8d97e93cc78afd007d6848286512ff7d4c9e0de4c42211bea5404692b11a9a2a",
     "08-partition-operations-v2.json": "77c60f81b12acef74f4d66608be12e4d3e7326aebe8c001d1beb29b0f0b8aef0",
@@ -41,8 +41,8 @@
     "39-service-account-operations-v2.json": "f86fd7421414f1a3c7b691aeffd77fa2b628a1575c2d57bd220bcccd15f2adea",
     "40-model-integration-operations-v2.json": "3db60d0ae7097a18139067702bdf5339c74de67557fda67d5e7284bda27ba35a"
   },
-  "generatedAt": "2026-12-07T06:19:09.313Z",
+  "generatedAt": "2026-12-07T06:27:14.756Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "c050128a7e2500d4fed78beaef5dfa018ac6060d"
+  "toolingSha": "d742fb33ff37561768364308ff41e536f2c8f4a2"
 }
