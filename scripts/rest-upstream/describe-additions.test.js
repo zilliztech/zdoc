@@ -230,7 +230,9 @@ test('fresh prior adjudications ground the matched entry nodes; stale ones do no
         assert.equal(report.grounding.priorAdjudicationsUsed, 2, 'every node of the governed entry sees the facts')
         for (const item of calls[0].items) {
             assert.deepEqual(item.priorAdjudications, [{
-                key: 'milvus-data-plane|post /v2/x|requestBody||params.ttl',
+                // canonicalKey carries source|opKey|scope|branch|responseStatus|fieldPath;
+                // branch and responseStatus are empty for this request-scope fact.
+                key: 'milvus-data-plane|post /v2/x|requestBody|||params.ttl',
                 decision: 'upstream-truth',
                 facts: ['ttl accepts only {gt, gte} comparators — TtlReq.toProto'],
                 decidedAt: '2026-11-23',
