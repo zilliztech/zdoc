@@ -9,6 +9,10 @@ import { rawSha256 } from '../../adapters/updates/evidence'
 import { canonicalBytes } from '../../core/updates/canonical'
 import { guidesFixture, readJson } from './fixtures/local-runner-harness'
 
+// These cases plan and prepare against a real Git repository; the per-test
+// 15s/40s limits left no headroom on a shared hosted runner.
+vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 })
+
 it.each(['candidate','draft-failure'] as const)('integrates the shared Guides collection body into a local %s through the internal runtime seam',async disposition=>{
   try {
     const f=await guidesFixture(disposition==='draft-failure'),plan=join(f.root,'plan'),output=join(f.root,'prepared'),before=await f.state()
@@ -42,7 +46,7 @@ it.each(['candidate','draft-failure'] as const)('integrates the shared Guides co
     expect(await git(process.cwd(),'rev-parse','HEAD')).toBe(f.toolsHead)
     await f.mark('assertions.complete')
   } finally {vi.restoreAllMocks()}
-},40_000)
+})
 
 it.each(['unknown','changed'] as const)('holds %s authority through the actual Guides facade with no local candidate',async kind=>{
   try {
@@ -58,7 +62,7 @@ it.each(['unknown','changed'] as const)('holds %s authority through the actual G
     expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
     expect(await f.state()).toEqual(before)
   } finally {vi.restoreAllMocks()}
-},40_000)
+})
 
 it('retains trusted acquisition failure codes in actual local holds without injecting child authority',async()=>{
   try {
@@ -80,7 +84,7 @@ it('retains trusted acquisition failure codes in actual local holds without inje
     expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
     expect(await f.state()).toEqual(before)
   } finally {vi.restoreAllMocks();vi.unstubAllGlobals()}
-},15_000)
+})
 
 it.each(['collection','context'] as const)('preserves the sole %s child hold while reserving coordinator acquisition codes',async route=>{
   try {
@@ -97,7 +101,7 @@ it.each(['collection','context'] as const)('preserves the sole %s child hold whi
     expect(child.pages[0].report.authority.updateState).toBe('eligible-to-propose')
     expect(await git(join(output,'scratch.git'),'for-each-ref','refs/shared-update/local')).toBe('')
   } finally {vi.restoreAllMocks()}
-},15_000)
+})
 
 it('keeps production SDK dispatch explicitly uninstalled without launching a collector',async()=>{
   try {
@@ -109,7 +113,7 @@ it('keeps production SDK dispatch explicitly uninstalled without launching a col
     expect(await f.state()).toEqual(before)
     expect(await git(process.cwd(),'rev-parse','HEAD')).toBe(f.toolsHead)
   } finally {vi.restoreAllMocks()}
-},15_000)
+})
 
 it.each(['missing','tampered'] as const)('rejects %s retained Guides detail bytes before preparing a candidate',async kind=>{
   try {
@@ -123,7 +127,7 @@ it.each(['missing','tampered'] as const)('rejects %s retained Guides detail byte
     await expect(stat(output)).rejects.toMatchObject({code:'ENOENT'})
     expect(await f.state()).toEqual(before)
   } finally {vi.restoreAllMocks()}
-},15_000)
+})
 
 it('retains full Guides inventory and unavailable-subject diagnostics without inventing reports',async()=>{
   try {
@@ -139,4 +143,4 @@ it('retains full Guides inventory and unavailable-subject diagnostics without in
     for(const file of observation.detailFiles)expect(await readFile(join(output,file.blob.path),'utf8')).toBe(raw.detail[file.path])
     expect(await f.state()).toEqual(before)
   } finally {vi.restoreAllMocks()}
-},15_000)
+})

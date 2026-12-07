@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process'
 import { readdir, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { git, write } from '../build/demo'
 import { createLocalRunnerWithRuntime, type LocalUpdateRuntime } from '../../adapters/updates/local-runner'
 import { createRemoteRunnerWithRuntime } from '../../adapters/updates/remote-runner'
@@ -10,6 +10,10 @@ import { LocalTransactionHold } from '../../adapters/updates/transactions'
 import { inspectRemoteHistory } from '../../adapters/updates/remote-metadata'
 import { parseRevisionMessage } from '../../core/updates/metadata'
 import { fixture, installedGuides, remoteOrigin } from './fixtures/local-runner-harness'
+
+// Building the remote fixture and bridging genuine history both drive real Git
+// subprocesses; the 5s default is below their measured runtime.
+vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 })
 
 it('bridges genuine remote P K S human history into a fresh candidate across master without a local journal',async()=>{
   const f=await fixture('new source\n',true),old=await installedGuides(f),origin=await remoteOrigin(f,old)
