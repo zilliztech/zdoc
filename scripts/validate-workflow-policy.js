@@ -26,8 +26,8 @@ const TOP_LEVEL_WRITER_INVENTORY = Object.freeze(new Map([
 ]))
 const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   ['fetch-docs.yml', new Set(['reconcile_reference_state'])],
-  // The REST refresh pushes one new refresh branch per dispatch with a PAT and
-  // opens a draft PR; it never pushes master or dev.
+  // The REST refresh pushes one new refresh branch per dispatch with the
+  // built-in GITHUB_TOKEN and opens a draft PR; it never pushes master or dev.
   ['rest-upstream-refresh.yml', new Set(['refresh'])],
   // The CLI upstream refresh follows the same contract: one pin-bump branch per
   // published release, opened as a master PR, never master or dev directly.
@@ -71,6 +71,9 @@ const publishingWorkflows = new Set([
   'translate-codex.yml',
   'sync-master-tooling-to-dev.yml',
   'repair-fetch-dev.yml',
+// The refresh pushes its own branch and opens a draft PR with the built-in
+  // GITHUB_TOKEN, so it carries a real contents: write ceiling now.
+  'rest-upstream-refresh.yml',
   // Discovery opens its own branch and draft PR with the built-in GITHUB_TOKEN (author
   // github-actions[bot]) and dispatches the validation workflows explicitly, so it carries a
   // real contents: write ceiling like the REST refresh lane.
