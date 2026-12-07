@@ -26,7 +26,7 @@
     "24-backup-and-restore-v2.json": "d43b22a2e1b99111aa77f99c346fe88d1e3624169acf3e4150aff337109dc5d8",
     "25-metrics-and-alerts-v2.json": "be39d866cd4be3ad23dbac5a519a6b41c1d49019ae31cfd58e622d6bd9bf000a",
     "26-cloud-job-v2.json": "f51f5ae66f49c9e901cc6b5b5556f64c1654977b17b86077a3c107190774aa5b",
-    "27-invoices-v2.json": "d970a9473da2b759043c68d3f8a1c80f855d4ba0c8b8607ff18481ac062866b9",
+    "27-invoices-v2.json": "467d3c1da70992297ff3e87f8ac1e697df2ad685a47adddc245f891519654165",
     "28-usage-v2.json": "846526bc2445ba058d1ee46b8fd3add656e2222e8066b94c4ba2422e7c17282c",
     "29-on-demand-compute-v2.json": "e4f24317b5b6312ac3756dc41a0331a050f7521fa7e097244c8b09d44b5b8c84",
     "30-global-clusters.json": "6fc8784943c1ff7023b05438cc9fef1fd6709002e9898700073f9b4a0a1e6fbe",
@@ -39,10 +39,10 @@
     "37-file-resource-operations-v2.json": "e72da7299dd3191f280216af8f44ba1900335c033ce18fcfc6f950e1602c3eef",
     "38-snapshot-operations-v2.json": "645d719b4ab206d08055ce686cfb0480a486d79c01cec379cc156a5ffdbedcdf",
     "39-service-account-operations-v2.json": "f86fd7421414f1a3c7b691aeffd77fa2b628a1575c2d57bd220bcccd15f2adea",
-    "40-model-integration-operations-v2.json": "c58a9350db9485f22db5b2dacd2b7b2e5b7bb0aa7e45d143d1c6a31e14e76226"
+    "40-model-integration-operations-v2.json": "3db60d0ae7097a18139067702bdf5339c74de67557fda67d5e7284bda27ba35a"
   },
-  "generatedAt": "2026-12-07T05:41:53.523Z",
+  "generatedAt": "2026-12-07T05:50:04.051Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "dfad8e22b8b1518ddab52156e44bb8db4172bff2"
+  "toolingSha": "a2a8e58c54e4ae97847432c0df8ae3a439521f22"
 }
