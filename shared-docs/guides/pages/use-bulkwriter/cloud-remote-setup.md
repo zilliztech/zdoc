@@ -54,3 +54,37 @@ private static RemoteBulkWriter createRemoteBulkWriter(CreateCollectionReq.Colle
     return new RemoteBulkWriter(bulkWriterParam);
 }
 ```
+
+## Dynamic schema support
+
+When your schema enables dynamic fields (`enable_dynamic_field=True`), you can include undefined scalar fields in each row appended through `BulkWriter`. All undefined fields are automatically stored in the reserved `$meta` JSON field.
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+</div>
+
+```python
+for i in range(10000):
+    writer.append_row({
+        "id": i,
+        "vector": [random.uniform(-1, 1) for _ in range(768)],
+        "dynamic_field_1": random.choice([True, False]),
+        "dynamic_field_2": random.randint(0, 100),
+    })
+
+writer.commit()
+```
+
+```java
+for (int i = 0; i < 10000; i++) {
+    JsonObject row = new JsonObject();
+    row.addProperty("id", Long.valueOf(i));
+    row.add("vector", GSON_INSTANCE.toJsonTree(generateFloatVectors(768)));
+    row.addProperty("dynamic_field_1", new Random().nextBoolean());
+    row.addProperty("dynamic_field_2", new Random().nextInt(100));
+    writer.appendRow(row);
+}
+
+writer.commit(false);
+```

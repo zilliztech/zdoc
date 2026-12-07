@@ -96,8 +96,10 @@ export function headingText(headingMarkdown: string): string {
 export function milvusAnchor(text: string): string {
   return text.replace(/\s+/g, '-').replace(/[^A-Za-z0-9-]/g, '')
 }
+const CLOUD_HEADING_VISIBILITY_SUFFIX = /\s*\|\s*(PRIVATE|ONDEMAND|ON REQUEST|BYOC|CLOUD)\s*$/i
+
 export function cloudAnchor(text: string): string {
-  return slugify(text, { lower: true, strict: true })
+  return slugify(text.replace(CLOUD_HEADING_VISIBILITY_SUFFIX, '').trim(), { lower: true, strict: true })
 }
 export interface Heading { text: string; level: number; line: number; milvus: string; cloud: string }
 export interface ExplicitAnchor { id: string; line: number }

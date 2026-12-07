@@ -19,7 +19,24 @@ function pilotHeadings(dir: string): string[] {
 it('matches the actual Feishu slug helper on all pilot headings and plain special characters', () => {
   const headings = pilotHeadings(fileURLToPath(new URL('../../fixtures/pilots/', import.meta.url)))
   expect(headings.length).toBeGreaterThanOrEqual(21)
-  for (const text of [...headings, 'A & B', 'A < B', 'A | B', '$ value', '50%', 'Hello 👋🏽', 'Café déjà vu', '中文标题', '日本語', 'Phase 1: Ingestion & key classification']) {
+  for (const text of [
+    ...headings,
+    'A & B',
+    'A < B',
+    'A | B',
+    'Custom privilege groups | PRIVATE',
+    'Sort search results by scalar fields | ONDEMAND',
+    'Export dedicated clusters | ON REQUEST',
+    'Deploy clusters | BYOC',
+    'Manage clusters | CLOUD',
+    '$ value',
+    '50%',
+    'Hello 👋🏽',
+    'Café déjà vu',
+    '中文标题',
+    '日本語',
+    'Phase 1: Ingestion & key classification',
+  ]) {
     expect(cloudAnchor(text), text).toBe(writer.__heading_slug(text))
   }
 })
