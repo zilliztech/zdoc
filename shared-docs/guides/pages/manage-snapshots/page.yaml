@@ -1,0 +1,20 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/search-query-get/manage-snapshots.md
+
+metadata:
+  beta: ON REQUEST
+
+publish:
+  - manual: guides
+    path: tutorials/development/snapshots/manage-snapshots
+
+transforms:
+  # Self-hosted snapshot export and external snapshot restoration are not exposed on Cloud.
+  - operation: remove
+    target:
+      block: manage-snapshots-export-toc
+  - operation: remove
+    target:
+      block: manage-snapshots-export

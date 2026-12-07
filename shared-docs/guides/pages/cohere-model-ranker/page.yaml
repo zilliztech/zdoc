@@ -1,0 +1,31 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/embeddings-reranking/reranking/cohere-ranker.md
+
+metadata:
+  beta: FALSE
+
+publish:
+  - manual: guides
+    path: tutorials/development/function/reranking-functions/model-based-rerankers/cohere-model-ranker
+
+transforms:
+  # Cloud configures provider credentials via Console Model Provider Integration.
+  - operation: replace
+    target:
+      block: cohere-model-ranker-prerequisites
+    content:
+      file: cloud-before-you-start.md
+  # Cloud rerank Function requires integration_id in code and parameter table.
+  - operation: replace
+    target:
+      block: cohere-model-ranker-define-function
+    content:
+      file: cloud-define-function.md
+  # Cloud search snippets pass integration_id in the inline rerank Function.
+  - operation: replace
+    target:
+      block: cohere-model-ranker-search
+    content:
+      file: cloud-search.md

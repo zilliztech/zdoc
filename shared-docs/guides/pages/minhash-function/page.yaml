@@ -1,0 +1,13 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/embeddings-reranking/embedding-function/minhash-function.md
+
+metadata:
+  beta: PUBLIC
+
+publish:
+  - manual: guides
+    path: tutorials/development/function/minhash-function
+  - manual: guides-byoc
+    path: tutorials/development/function/minhash-function

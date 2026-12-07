@@ -1,0 +1,25 @@
+schema_version: 1
+
+source:
+  file: site/en/userGuide/embeddings-reranking/embedding-function/cohere.md
+
+metadata:
+  beta: FALSE
+
+publish:
+  - manual: guides
+    path: tutorials/development/function/text-embedding-funcs/cohere
+
+transforms:
+  # Cloud configures model provider credentials via Console integration rather than milvus.yaml.
+  - operation: replace
+    target:
+      block: cohere-credentials
+    content:
+      file: cloud-before-you-start.md
+  # Cloud Function params require integration_id from Model Provider Integration.
+  - operation: replace
+    target:
+      block: cohere-define-function
+    content:
+      file: cloud-define-function.md
