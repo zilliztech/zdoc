@@ -140,10 +140,7 @@ module.exports = [
             "type": "doc",
             "id": "tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure",
             "label": "Use Custom Buckets",
-            "key": "doc:tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure",
-            "customProps": {
-              "channel": "next"
-            }
+            "key": "doc:tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure"
           }
         ]
       },
@@ -963,10 +960,7 @@ module.exports = [
                 "type": "doc",
                 "id": "tutorials/development/index/scalar-index/scalar-index-overview",
                 "label": "Overview",
-                "key": "doc:tutorials/development/index/scalar-index/scalar-index-overview",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/development/index/scalar-index/scalar-index-overview"
               },
               {
                 "type": "doc",
@@ -1002,10 +996,7 @@ module.exports = [
                 "type": "doc",
                 "id": "tutorials/development/index/scalar-index/trie-index-type",
                 "label": "TRIE",
-                "key": "doc:tutorials/development/index/scalar-index/trie-index-type",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/development/index/scalar-index/trie-index-type"
               }
             ]
           }

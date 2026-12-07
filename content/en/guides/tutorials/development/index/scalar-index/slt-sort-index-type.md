@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "The STL_SORT index is an index type specifically designed to enhance query performance on numeric fields (INT8, INT16, etc.), VARCHAR fields, or TIMESTAMPTZ fields by organizing the data in a sorted order. | Cloud"
+description: "Use STL_SORT for value lookups, range filtering, and string prefix matching on compatible fields. | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-slt-sort-index-type
@@ -22,67 +22,17 @@ import TabItem from '@theme/TabItem';
 
 # STL_SORT
 
-<NextChannel action="exclude">
-
-The `STL_SORT` index is an index type specifically designed to enhance query performance on numeric fields (INT8, INT16, etc.), `VARCHAR` fields, or `TIMESTAMPTZ` fields within Zilliz Cloud by organizing the data in a sorted order.
-
-Use the `STL_SORT` index if you frequently run queries with:
-
-- Comparison filtering with `==`, `!=`, `>`, `<`, `>=`, and `<=` operators
-
--  Range filtering with `IN` and `LIKE` operators
-
-## Supported data types\{#supported-data-types}
-
-</NextChannel>
-
-<NextChannel action="include">
-
 `STL_SORT` stores values in sorted order to accelerate value lookups, range filters, and string prefix matching.
 
 ## Overview\{#overview}
 
-<a id="supported-data-types"></a>
-
-### Supported data types\{#supported-data-types-next}
-
-</NextChannel>
+### Supported data types\{#supported-data-types}
 
 - Numeric fields (e.g., `INT8`, `INT16`, `INT32`, `INT64`, `FLOAT`, `DOUBLE`). For details, refer to [Boolean & Number](./use-number-field).
 
 - `VARCHAR` fields. For details, refer to [String Field](./use-string-field).
 
 - `TIMESTAMPTZ` fields. For details, refer to [TIMESTAMPTZ Field](./use-timestamptz-field).
-
-<NextChannel action="exclude">
-
-## How it works\{#how-it-works}
-
-Zilliz Cloud implements `STL_SORT` in two phases:
-
-1. **Build index**
-
-    - During ingestion, Zilliz Cloud collects all values for the indexed field.
-
-    - The values are sorted in ascending order using C++ STL’s [std::sort](https://en.cppreference.com/w/cpp/algorithm/sort.html).
-
-    - Each value is paired with its entity ID, and the sorted array is persisted as the index.
-
-1. **Accelerate queries**
-
-    - At query time, Zilliz Cloud uses **binary search** ([std::lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) and [std::upper_bound](https://en.cppreference.com/w/cpp/algorithm/upper_bound.html)) on the sorted array.
-
-    - For equality, Zilliz Cloud quickly finds all matching values.
-
-    - For ranges, Zilliz Cloud locates the start and end positions and returns all values in between.
-
-    - Matching entity IDs are passed to the query executor for final result assembly.
-
-This reduces query complexity from **O(n)** (full scan) to **O(log n + m)**, where *m* is the number of matches.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 For numeric, VARCHAR, or TIMESTAMPTZ subfields in a StructArray, see [Index StructArray Fields](./index-struct-array#create-scalar-indexes). Ordinary ARRAY fields do not support `STL_SORT`; see [Array index support](./use-array-fields#Array-index-support) for their index choices.
 
@@ -152,23 +102,9 @@ This reduces query complexity from **O(n)** (full scan) to **O(log n + m)**, whe
 
 </details>
 
-</NextChannel>
-
 ## Create an STL_SORT index\{#create-an-stlsort-index}
 
-<NextChannel action="exclude">
-
-You can create an `STL_SORT` index on a numeric, `VARCHAR`, or `TIMESTAMPTZ` field. No extra parameters are required.
-
-The example below shows how to create an `STL_SORT` index on a `TIMESTAMPTZ` field:
-
-</NextChannel>
-
-<NextChannel action="include">
-
 Set `index_type` to `STL_SORT`; no extra index parameters are required. This example indexes a `TIMESTAMPTZ` field:
-
-</NextChannel>
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -526,15 +462,3 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
-
-<NextChannel action="exclude">
-
-## Usage notes\{#usage-notes}
-
-- **Field types:** Works with numeric, `VARCHAR`, and `TIMESTAMPTZ` fields. For more information on data types, refer to [Boolean & Number](./use-number-field) and [TIMESTAMPTZ Field](./use-timestamptz-field).
-
-- **Parameters:** No index parameters are needed.
-
-- **Mmap not supported:** Memory-mapped mode is not available for `STL_SORT`.
-
-</NextChannel>

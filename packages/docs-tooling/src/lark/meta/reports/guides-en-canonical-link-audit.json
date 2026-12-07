@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T04:20:45.569Z",
+  "generated_at": "2026-12-07T07:38:40.010Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
@@ -232,7 +232,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "inputs_sha256": "15d7669be033a4b019d7c3e137ff8aeddd765f6fc88fe9816916aa616e334c32",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -337,7 +337,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "inputs_sha256": "15d7669be033a4b019d7c3e137ff8aeddd765f6fc88fe9816916aa616e334c32",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -505,7 +505,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "85beef2911571b680675453282d5c7ddceefedc446a99238717fe741bfe90e95",
+                "inputs_sha256": "b4af0f289e1c15b4a097fac71dad5a62b2af75bc52a3ce599fea26fd39408cc3",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -528,7 +528,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-filtering-operators",
-                "inputs_sha256": "30c71b4d654b246293b0bbe1ea857938508c105a9fa71e1dfb3f6f986b1d8934",
+                "inputs_sha256": "0cd41f5f78e4852182c2baa5d81d84514478fd196bf1dcd07883a3aa0d34b60b",
                 "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
               },
               "score": 86,
@@ -598,7 +598,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "inputs_sha256": "15d7669be033a4b019d7c3e137ff8aeddd765f6fc88fe9816916aa616e334c32",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1053,7 +1053,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "inputs_sha256": "15d7669be033a4b019d7c3e137ff8aeddd765f6fc88fe9816916aa616e334c32",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1225,7 +1225,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "inputs_sha256": "15d7669be033a4b019d7c3e137ff8aeddd765f6fc88fe9816916aa616e334c32",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1269,14 +1269,14 @@
               "title": "TRIE",
               "labels": "TRIE",
               "slug": "trie-index-type",
-              "release_channel": "next",
+              "release_channel": "current",
               "doc_token": null,
               "doc_link": "https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/trie-index-type",
               "source_kind": "shared-page",
               "shared_page": {
                 "group": "guides",
                 "page": "trie-index-type",
-                "inputs_sha256": "5727784b72ed37163f45a94e907e57a1da98ade04108e93915e76e1e22494cdb",
+                "inputs_sha256": "2495da1981d3d0991b6a0573c8cd84c2e87d2dddf825b4a564ddc8ea76efb513",
                 "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
               },
               "score": 86,
@@ -1346,7 +1346,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "inputs_sha256": "15d7669be033a4b019d7c3e137ff8aeddd765f6fc88fe9816916aa616e334c32",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1476,7 +1476,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "inputs_sha256": "15d7669be033a4b019d7c3e137ff8aeddd765f6fc88fe9816916aa616e334c32",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1700,7 +1700,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "ab066f69e436f5055264374bedcc9c8f5e70c21453c558911b3a7f23c0cf54d2",
+                "inputs_sha256": "15d7669be033a4b019d7c3e137ff8aeddd765f6fc88fe9816916aa616e334c32",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,

@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "When you need to perform frequent filter queries on your data, INVERTED indexes can dramatically improve query performance. Instead of scanning through all documents, an inverted index quickly locates the exact records that match your filter conditions. | BYOC"
+description: "Use INVERTED indexes for value filtering on scalar fields, arrays, and typed JSON paths. | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-inverted-index-type
@@ -21,44 +21,6 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # INVERTED
-
-<NextChannel action="exclude">
-
-When you need to perform frequent filter queries on your data, `INVERTED` indexes can dramatically improve query performance. Instead of scanning through all documents, Zilliz Cloud uses inverted indexes to quickly locate the exact records that match your filter conditions.
-
-## When to use INVERTED indexes\{#when-to-use-inverted-indexes}
-
-Use INVERTED indexes when you need to:
-
-- **Filter by specific values**: Find all records where a field equals a specific value (e.g., `category == "electronics"`)
-
-- **Filter text content**: Perform efficient searches on `VARCHAR` fields
-
-- **Query JSON field values**: Filter on specific keys within JSON structures
-
-**Performance benefit**: INVERTED indexes can reduce query time from seconds to milliseconds on large datasets by eliminating the need for full collection scans.
-
-## How INVERTED indexes work\{#how-inverted-indexes-work}
-
-An **INVERTED index** in Zilliz Cloud maps each unique field value (term) to the set of document IDs where that value occurs. This structure enables fast lookups for fields with repeated or categorical values.
-
-As shown in the diagram, the process works in two steps:
-
-1. **Forward mapping (ID → Term):** Each document ID points to the field value it contains.
-
-1. **Inverted mapping (Term → IDs):** Zilliz Cloud collects unique terms and builds a reverse mapping from each term to all IDs that contain it.
-
-For example, the value **"electronics"** maps to IDs **1** and **3**, while **"books"** maps to IDs **2** and **5**.
-
-![How Inverted Index Works](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/b051da6520dabc1f7e1295a22f7a971ac076899887c806655dc8a8088b15c291.png)
-
-When you filter for a specific value (e.g., `category == "electronics"`), Zilliz Cloud simply looks up the term in the index and retrieves the matching IDs directly. This avoids scanning the full dataset and enables fast filtering, especially for categorical or repeated values.
-
-INVERTED indexes support all scalar field types, such as **BOOL**, **INT8**, **INT16**, **INT32**, **INT64**, **FLOAT**, **DOUBLE**, **VARCHAR**, **JSON**, and **ARRAY**. However, the index parameters for indexing a JSON field are slightly different from regular scalar fields.
-
-</NextChannel>
-
-<NextChannel action="include">
 
 `INVERTED` maps field values to the entities containing them to accelerate scalar filtering.
 
@@ -133,8 +95,6 @@ An inverted index reverses the mapping from entity IDs to field values. In the d
 For `category == "electronics"`, Zilliz Cloud retrieves IDs **1** and **3** from the index rather than checking every entity's category.
 
 </details>
-
-</NextChannel>
 
 ## Create indexes on non-JSON fields\{#create-indexes-on-non-json-fields}
 
@@ -795,26 +755,8 @@ curl --request POST \
 
 </Tabs>
 
-<NextChannel action="exclude">
-
-## Best practices\{#best-practices}
-
-- **Create indexes after loading data**: Build indexes on collections that already contain data for better performance
-
-- **Use descriptive index names**: Choose names that clearly indicate the field and purpose
-
-- **Monitor index performance**: Check query performance before and after creating indexes
-
-- **Consider your query patterns**: Create indexes on fields you frequently filter by
-
-</NextChannel>
-
-<NextChannel action="include">
-
 <a id="best-practices"></a>
 <a id="Best-practices"></a>
-
-</NextChannel>
 
 ## Next steps\{#next-steps}
 

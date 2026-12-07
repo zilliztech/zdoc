@@ -5,7 +5,7 @@
   "inputs": {
     "milvus_docs": {
       "repository": "milvus-io/milvus-docs",
-      "current": "4b52f6f027c88a66f98755eb2859e30f31b5efa2",
+      "current": "fbe45b231358ef50b8096ffc163eb64156c4f6cc",
       "next": "fbe45b231358ef50b8096ffc163eb64156c4f6cc",
       "files": [
         {
@@ -20,12 +20,12 @@
         },
         {
           "path": "site/en/about/milvus_adopters.md",
-          "current": "9009ddcf4ac2b1d2842dd2c653522b36d8396a627da7cc6fa1f30d39cc79875b",
+          "current": "7a99a19b16fdc47ec36be71c07f924ca13d0f584311c3d8004922b89d3ecae75",
           "next": "7a99a19b16fdc47ec36be71c07f924ca13d0f584311c3d8004922b89d3ecae75"
         },
         {
           "path": "site/en/about/overview.md",
-          "current": "1ba3501f242c132e826c49e74aa99770612d8e9b16e7598e90189646cd0a7e83",
+          "current": "1d62c437518fd66ac81a6fb9f0f8319c56dcde46a207dd5dddb6b9c87ef224c1",
           "next": "1d62c437518fd66ac81a6fb9f0f8319c56dcde46a207dd5dddb6b9c87ef224c1"
         },
         {
@@ -40,7 +40,7 @@
         },
         {
           "path": "site/en/adminGuide/authenticate.md",
-          "current": "3c9a4fed4eb120da9269a9381829f5cb05557c5d2d37e85c4a75374ee6bddbd7",
+          "current": "802efcbb4200760f7273dd886849834ed3612387680ccc8d11db1e45d6ab0cab",
           "next": "802efcbb4200760f7273dd886849834ed3612387680ccc8d11db1e45d6ab0cab"
         },
         {
@@ -115,27 +115,27 @@
         },
         {
           "path": "site/en/adminGuide/config_jaeger_tracing.md",
-          "current": "afa993915c341be17e7591f9b0d8fd6d88812845d3cfdce94357d77ab3a1974f",
+          "current": "1972dde03fb0cc7048202bc0f9fc0dc6c319d15f17e38a1ea8a1ccabb34fc33d",
           "next": "1972dde03fb0cc7048202bc0f9fc0dc6c319d15f17e38a1ea8a1ccabb34fc33d"
         },
         {
           "path": "site/en/adminGuide/configure_access_logs.md",
-          "current": "938622ff2098a5820fcfa8700294c59017427fcb96620e42c171d7d9a8a9ca72",
+          "current": "19da3d0bffede9714fcea11d087e092da9432cc64df01924fe67d13e4d52e679",
           "next": "19da3d0bffede9714fcea11d087e092da9432cc64df01924fe67d13e4d52e679"
         },
         {
           "path": "site/en/adminGuide/configure_operator.md",
-          "current": "12dcbbc6805e264e02176e6aeacfea4d8923302e8ea6e2bb037bad55afa25a7f",
+          "current": "5b09722ad04c944fb9603af9e37e649d37bfcf37bd5f3122ee985cb5b7635ff2",
           "next": "5b09722ad04c944fb9603af9e37e649d37bfcf37bd5f3122ee985cb5b7635ff2"
         },
         {
           "path": "site/en/adminGuide/configure-docker.md",
-          "current": "6933173e884286e7bcd85a2f3dcf5515a7101279370146b64e5b97e877d4ca46",
+          "current": "ef17dcac2f2dc0f346c1c71bbad290327bd5273171e3c60e288e120365554ef1",
           "next": "ef17dcac2f2dc0f346c1c71bbad290327bd5273171e3c60e288e120365554ef1"
         },
         {
           "path": "site/en/adminGuide/configure-helm.md",
-          "current": "a57e76f8b647430b46b4db9d3a71725ffa86ca793b1e3878c72229e432b924d0",
+          "current": "ba2073a5ab1cf13c5a7a181699f737273a2e5506cafdab40af9428934ba4a874",
           "next": "ba2073a5ab1cf13c5a7a181699f737273a2e5506cafdab40af9428934ba4a874"
         },
         {
@@ -145,7 +145,7 @@
         },
         {
           "path": "site/en/adminGuide/connect_kafka_ssl.md",
-          "current": "cb898125979adab0675f6e186e6caaf640066e7d1f2aa64bbb54f35dc5c50e32",
+          "current": "5746fb9884bf1d8df045d33807f16ba0535371a3f79682fd2b93f950868c78d5",
           "next": "5746fb9884bf1d8df045d33807f16ba0535371a3f79682fd2b93f950868c78d5"
         },
         {
@@ -160,7 +160,7 @@
         },
         {
           "path": "site/en/adminGuide/deploy_pulsar.md",
-          "current": "243f1187055a2374f4c98f3a6511741d65f446a399b4a26e37274090de60840a",
+          "current": "716fa21c9b68a5afa482462acd925f7a30e39efbd5da3358a4e5b711aa7d5a11",
           "next": "716fa21c9b68a5afa482462acd925f7a30e39efbd5da3358a4e5b711aa7d5a11"
         },
         {
@@ -170,7 +170,7 @@
         },
         {
           "path": "site/en/adminGuide/drop_users_roles.md",
-          "current": "4954ecf0fd51d51561669a04656a5e696e7452fd2c4fae7856e705fedd634138",
+          "current": "00383aa2c88dca5628cb6627c68f2c9ff5d0d3f67de94d82b0af09917bddb857",
           "next": "00383aa2c88dca5628cb6627c68f2c9ff5d0d3f67de94d82b0af09917bddb857"
         },
         {
@@ -185,7 +185,7 @@
         },
         {
           "path": "site/en/adminGuide/grant_privileges.md",
-          "current": "493e5f5b9de7967d4ca29faf0356b374b78ab56a00326fa34ccf04d1cfcc2ed5",
+          "current": "42e7a61e8650d0ef308cad4783389f570a2ac9b752fceaa95e3b901d6d14f027",
           "next": "42e7a61e8650d0ef308cad4783389f570a2ac9b752fceaa95e3b901d6d14f027"
         },
         {
@@ -220,32 +220,32 @@
         },
         {
           "path": "site/en/adminGuide/monitor/alert.md",
-          "current": "3b48a2d11801da154993c3679122c7a61b3d95badca18a3b78e4a66a7824dec3",
+          "current": "ee9636fa5349ff902fc4ac0f1da9c3b5c5b4344c243049508100c8ce26effa48",
           "next": "ee9636fa5349ff902fc4ac0f1da9c3b5c5b4344c243049508100c8ce26effa48"
         },
         {
           "path": "site/en/adminGuide/monitor/configure_grafana_loki.md",
-          "current": "f220458ba799854dcf18d29ed46bb5bccdce252ab70c312558660955b52d390d",
+          "current": "189a271dd35fc83647c4e31b41a68b9ebac57d2c1d3a3d5e1e0da79ff8082969",
           "next": "189a271dd35fc83647c4e31b41a68b9ebac57d2c1d3a3d5e1e0da79ff8082969"
         },
         {
           "path": "site/en/adminGuide/monitor/metrics_dashboard.md",
-          "current": "9cd5b07c019f1000b3575e836223f8ad6869edd0be9aa509f871bb74102161f9",
+          "current": "11e8a3b23cac776582bb60bf58720b89cc13976e4ad1fbd29306db45a5281dd2",
           "next": "11e8a3b23cac776582bb60bf58720b89cc13976e4ad1fbd29306db45a5281dd2"
         },
         {
           "path": "site/en/adminGuide/monitor/monitor_overview.md",
-          "current": "4fe31ca39228d31f2cadbd1c600bbaaeb974e48ecd333761bf597e3a5bee7e6d",
+          "current": "72dcad14db8e5e0f928f4b4179a68a0fd83dc4c14563afd97a39fcb2c92a4b8e",
           "next": "72dcad14db8e5e0f928f4b4179a68a0fd83dc4c14563afd97a39fcb2c92a4b8e"
         },
         {
           "path": "site/en/adminGuide/monitor/monitor.md",
-          "current": "fdf71511afb3ab95785b1309409ac2fcba1d503d8a9d3460f7cfefd64ee031df",
+          "current": "8406ff027225b2ed2023fba90a2f3ab0ad669bc109dc6089cb3152004d028754",
           "next": "8406ff027225b2ed2023fba90a2f3ab0ad669bc109dc6089cb3152004d028754"
         },
         {
           "path": "site/en/adminGuide/monitor/visualize.md",
-          "current": "adaeeb5ebefdea37a17ab2270b2b45e9c2b219ab622b7d78783bc2e022521bd7",
+          "current": "1d690981bacd95c55381bf13f4878067fb937f53cd2cca5dca08286d25830b11",
           "next": "1d690981bacd95c55381bf13f4878067fb937f53cd2cca5dca08286d25830b11"
         },
         {
@@ -285,12 +285,12 @@
         },
         {
           "path": "site/en/adminGuide/privilege_group.md",
-          "current": "3f9609d6c5406cbd09ffd2ae6f3b7a784b5a9de1eef29935b551aab6fe33c0b3",
+          "current": "f555d20491f73efd9590f700633f28e33f89af11b149b3a7200ce70517d3e36e",
           "next": "f555d20491f73efd9590f700633f28e33f89af11b149b3a7200ce70517d3e36e"
         },
         {
           "path": "site/en/adminGuide/rbac.md",
-          "current": "54d0e1103c8ab61de898f14fd6c35b50aee71a5fda4f8b7cf6386926dceab964",
+          "current": "4f3647a02d75b0b756e2dfbaee570068a681e2bcd427412e81bd8de39b86957a",
           "next": "4f3647a02d75b0b756e2dfbaee570068a681e2bcd427412e81bd8de39b86957a"
         },
         {
@@ -340,7 +340,7 @@
         },
         {
           "path": "site/en/adminGuide/tls.md",
-          "current": "e2409183913ec2898cddaf33ed70643a75be22c4da3822796b869d689143785e",
+          "current": "ce177b2f64a15a7242f7b5c8fc8b7d1a8c3380c7e965260f383dcb122c9e795f",
           "next": "ce177b2f64a15a7242f7b5c8fc8b7d1a8c3380c7e965260f383dcb122c9e795f"
         },
         {
@@ -350,12 +350,12 @@
         },
         {
           "path": "site/en/adminGuide/upgrade_milvus_cluster-helm.md",
-          "current": "1644121a88fec737417965ff9686f23774ae9c6bf4e5f19bebd63a3ee98da785",
+          "current": "750a3e18b5b3124ba70f55b5678384ce16ff5a1ed54ce4be52c7276c9b19444c",
           "next": "750a3e18b5b3124ba70f55b5678384ce16ff5a1ed54ce4be52c7276c9b19444c"
         },
         {
           "path": "site/en/adminGuide/upgrade_milvus_cluster-operator.md",
-          "current": "dab467485865bb84d2f43db9074c9f91e694748f857aa8970d9bc4253358d513",
+          "current": "f0ea323831c9ae2ecf7cee3caf634a8fd32828259416060041f825af79a4c048",
           "next": "f0ea323831c9ae2ecf7cee3caf634a8fd32828259416060041f825af79a4c048"
         },
         {
@@ -365,22 +365,22 @@
         },
         {
           "path": "site/en/adminGuide/upgrade_milvus_standalone-docker.md",
-          "current": "45757db07efce0bee28980715771f4c32e655d8e6a376cb1b0e850fb99319fbb",
+          "current": "b721d8f8b50d0c59dccd829ec34314de880f84a0b33aab8a42bd04d35d5d9ef5",
           "next": "b721d8f8b50d0c59dccd829ec34314de880f84a0b33aab8a42bd04d35d5d9ef5"
         },
         {
           "path": "site/en/adminGuide/upgrade_milvus_standalone-helm.md",
-          "current": "a79794e305fee7bcbad35ccb7e1c17c38c775abe80e03ac3270cd7b4b3aa3423",
+          "current": "971dc4dbbfce7707cdf4d1852aa6c3670399d3664bd798218ae1482963ec7b85",
           "next": "971dc4dbbfce7707cdf4d1852aa6c3670399d3664bd798218ae1482963ec7b85"
         },
         {
           "path": "site/en/adminGuide/upgrade_milvus_standalone-operator.md",
-          "current": "940b3f573d5519819d5dc992792da4a8c3677dcef7d66e6a89e024bb8fd70b12",
+          "current": "73e7203e30f844409fc73c90588629b3008cdfcef6f89fae4c86afdda5a38c1b",
           "next": "73e7203e30f844409fc73c90588629b3008cdfcef6f89fae4c86afdda5a38c1b"
         },
         {
           "path": "site/en/adminGuide/upgrade-pulsar-v3.md",
-          "current": "2f7477d20dc611ce0ba3afef31ee83cc78d241e5fc1f43a55b411623cb3352d5",
+          "current": "3a15ce455043f92645ea28ad499fb392cc7377a2d9fef9957afd1222ff0308b3",
           "next": "3a15ce455043f92645ea28ad499fb392cc7377a2d9fef9957afd1222ff0308b3"
         },
         {
@@ -390,27 +390,27 @@
         },
         {
           "path": "site/en/adminGuide/users_and_roles.md",
-          "current": "f37b602044919464b2225767dd63daac1238b597d09793a2b1f3ff123e75968c",
+          "current": "00ad3b65417f244d412debc87c563ec0fd618cf77cc09fd2e15988eae645ea6d",
           "next": "00ad3b65417f244d412debc87c563ec0fd618cf77cc09fd2e15988eae645ea6d"
         },
         {
           "path": "site/en/adminGuide/woodpecker.md",
-          "current": "abb9f76a1e682d8f4cc4c0e83baa7c2f37ef96ec83d77137bfc9277d168e7e50",
+          "current": "fd1f31726a7aeb2c93ed203c72dddcad070dba71523fc2068b2779c2113b5fac",
           "next": "fd1f31726a7aeb2c93ed203c72dddcad070dba71523fc2068b2779c2113b5fac"
         },
         {
           "path": "site/en/aiTools/agents_overview_go.md",
-          "current": null,
+          "current": "1eb1c2ee3fa8ef67695b7dc981882565e625205405b7aebbd5827bda35490f10",
           "next": "1eb1c2ee3fa8ef67695b7dc981882565e625205405b7aebbd5827bda35490f10"
         },
         {
           "path": "site/en/aiTools/agents_overview_nodejs.md",
-          "current": null,
+          "current": "d08ac3adf8d5a6ad16fc1b3627f486811ed179d7ef03da03c8947499761b1af0",
           "next": "d08ac3adf8d5a6ad16fc1b3627f486811ed179d7ef03da03c8947499761b1af0"
         },
         {
           "path": "site/en/aiTools/agents_overview_restful.md",
-          "current": null,
+          "current": "d995f87fbd21556934efc99573909b9d555f3b832feb60f9403c610a0e650f5f",
           "next": "d995f87fbd21556934efc99573909b9d555f3b832feb60f9403c610a0e650f5f"
         },
         {
@@ -420,22 +420,22 @@
         },
         {
           "path": "site/en/aiTools/go_sdk.md",
-          "current": null,
+          "current": "3f6dcfb4e23469f373aac1e890e5e779211a6635e9cc172a99cd696add540233",
           "next": "3f6dcfb4e23469f373aac1e890e5e779211a6635e9cc172a99cd696add540233"
         },
         {
           "path": "site/en/aiTools/index_selection_go.md",
-          "current": null,
+          "current": "ab5861414d5ff5623c75328069fa2f77d0227fc844c8d8d25caa11ae093c8ea1",
           "next": "ab5861414d5ff5623c75328069fa2f77d0227fc844c8d8d25caa11ae093c8ea1"
         },
         {
           "path": "site/en/aiTools/index_selection_nodejs.md",
-          "current": null,
+          "current": "70da4d80ce8135ff9a6856c2acbbf1e994b9ae87166bfcd1f52f0c4b6d8718ca",
           "next": "70da4d80ce8135ff9a6856c2acbbf1e994b9ae87166bfcd1f52f0c4b6d8718ca"
         },
         {
           "path": "site/en/aiTools/index_selection_restful.md",
-          "current": null,
+          "current": "fecb05e38ea528644940ba0a837c4a4df3a960c490ccc49dfc63aa38424a9031",
           "next": "fecb05e38ea528644940ba0a837c4a4df3a960c490ccc49dfc63aa38424a9031"
         },
         {
@@ -445,32 +445,32 @@
         },
         {
           "path": "site/en/aiTools/milvus_for_agents.md",
-          "current": "e068e02586babc179ea817d75c1e59ae8f571e9e7cb60032ab2cc727728a8ef3",
+          "current": "40047331bca673f6b32141f12ca70f78ec9aaf63287ecf729eb55737a0977283",
           "next": "40047331bca673f6b32141f12ca70f78ec9aaf63287ecf729eb55737a0977283"
         },
         {
           "path": "site/en/aiTools/nodejs_sdk.md",
-          "current": null,
+          "current": "c926ffcd492f48d031d4b0fa0967e1cf89c686cae4cbfa1e191cfba8beb63bd8",
           "next": "c926ffcd492f48d031d4b0fa0967e1cf89c686cae4cbfa1e191cfba8beb63bd8"
         },
         {
           "path": "site/en/aiTools/python_sdk.md",
-          "current": "073d6e660cdf0a55343bd4857a73e725aad5f6c385b57a76002139728df30a8c",
+          "current": "4a76a1084cba72661188ad6ed497d22bb8e6e3d81d8c8556c3d71abe39d1f53a",
           "next": "4a76a1084cba72661188ad6ed497d22bb8e6e3d81d8c8556c3d71abe39d1f53a"
         },
         {
           "path": "site/en/aiTools/rag_pipeline_go.md",
-          "current": null,
+          "current": "f4d0ff7d09d506f378d25cdf74e9ddcbeb3c99634325195572105798dc3363aa",
           "next": "f4d0ff7d09d506f378d25cdf74e9ddcbeb3c99634325195572105798dc3363aa"
         },
         {
           "path": "site/en/aiTools/rag_pipeline_nodejs.md",
-          "current": null,
+          "current": "1f4312945cec199ebcffeadeee080c3b00bd1e7f6d8d81072b4ebe9e09f9a3fc",
           "next": "1f4312945cec199ebcffeadeee080c3b00bd1e7f6d8d81072b4ebe9e09f9a3fc"
         },
         {
           "path": "site/en/aiTools/rag_pipeline_restful.md",
-          "current": null,
+          "current": "9d833441bd37ece4da3a7588298780b3ec09003c9a700fa68f6e002250b7f0e6",
           "next": "9d833441bd37ece4da3a7588298780b3ec09003c9a700fa68f6e002250b7f0e6"
         },
         {
@@ -480,42 +480,42 @@
         },
         {
           "path": "site/en/aiTools/restful_api.md",
-          "current": null,
+          "current": "48b566078e7ba8d8b705133f28b86ca381973afeb32c1230525e5fa20f35323a",
           "next": "48b566078e7ba8d8b705133f28b86ca381973afeb32c1230525e5fa20f35323a"
         },
         {
           "path": "site/en/aiTools/schema_design_go.md",
-          "current": null,
+          "current": "61715c6d0e7fff9f072ee0c057347bb9e1e5d49f7ad3a4ff470d4e8ec4581855",
           "next": "61715c6d0e7fff9f072ee0c057347bb9e1e5d49f7ad3a4ff470d4e8ec4581855"
         },
         {
           "path": "site/en/aiTools/schema_design_nodejs.md",
-          "current": null,
+          "current": "837c0b5dab32587f7ea3f1ebc1fecce2b3cc52927df2e23f19b99cedbea556b6",
           "next": "837c0b5dab32587f7ea3f1ebc1fecce2b3cc52927df2e23f19b99cedbea556b6"
         },
         {
           "path": "site/en/aiTools/schema_design_restful.md",
-          "current": null,
+          "current": "b02966f166fc19704c91c365a5130515bc3279a7d7ff3043a6f024101ce0a9aa",
           "next": "b02966f166fc19704c91c365a5130515bc3279a7d7ff3043a6f024101ce0a9aa"
         },
         {
           "path": "site/en/aiTools/schema_design.md",
-          "current": "9af0735831b393ee2c91908ea49ba967af49a1611c73eeb7f2f99c35f39186ca",
+          "current": "33ef1506adb1142073a536f3050c867ecd86e08d52d566575c36294419be646f",
           "next": "33ef1506adb1142073a536f3050c867ecd86e08d52d566575c36294419be646f"
         },
         {
           "path": "site/en/aiTools/search_patterns_go.md",
-          "current": null,
+          "current": "676592c45e92bb535fbd4682de4b34585e6b253648c2a8288e1d80300f31075f",
           "next": "676592c45e92bb535fbd4682de4b34585e6b253648c2a8288e1d80300f31075f"
         },
         {
           "path": "site/en/aiTools/search_patterns_nodejs.md",
-          "current": null,
+          "current": "e31c31f7756ce731eb4794278f490ef5283f878a681c26991bccd2f978b08915",
           "next": "e31c31f7756ce731eb4794278f490ef5283f878a681c26991bccd2f978b08915"
         },
         {
           "path": "site/en/aiTools/search_patterns_restful.md",
-          "current": null,
+          "current": "d6e1c7b0392ccb763516b0843391f7c8761ff3b1e0e6c87f13e1760afcb1ca20",
           "next": "d6e1c7b0392ccb763516b0843391f7c8761ff3b1e0e6c87f13e1760afcb1ca20"
         },
         {
@@ -600,7 +600,7 @@
         },
         {
           "path": "site/en/faq/performance_faq.md",
-          "current": "7c062b72a3094d54f783cfeb50fc66c8bccae182f6b4741ddf4dc09acb0573b8",
+          "current": "defe346158124948f7a43a1319889ccb95e8b7909d7ce94deaf7c4a7421e1251",
           "next": "defe346158124948f7a43a1319889ccb95e8b7909d7ce94deaf7c4a7421e1251"
         },
         {
@@ -610,7 +610,7 @@
         },
         {
           "path": "site/en/faq/troubleshooting.md",
-          "current": "e5eac13d037fa297bf07fd99f33ab15a11a0ceab89a977a97546bf98aa3c4e61",
+          "current": "65e25c2aae064e4f99cba310c3d8474a026257ff6d3f62b153ae5e2d189e7400",
           "next": "65e25c2aae064e4f99cba310c3d8474a026257ff6d3f62b153ae5e2d189e7400"
         },
         {
@@ -680,37 +680,37 @@
         },
         {
           "path": "site/en/fragments/multiple_code.md",
-          "current": "7842bcebbc7e126daa2e7c646760f1f93a57651aa1c1309cea44caacbc2e0e13",
+          "current": "6f67e3fea8daa76fecb9d97b6af42fab1825ad3512a87441c367625387248e00",
           "next": "6f67e3fea8daa76fecb9d97b6af42fab1825ad3512a87441c367625387248e00"
         },
         {
           "path": "site/en/fragments/multiple_sdk.md",
-          "current": "4e78a3339e52655e0ec72c92a2643c83c72d2a53d207e98cadc473df0744ff23",
+          "current": "14a3acb63aec137bbf6ab24df8eb7dfbe87be9d858bacde7f10887a30b617756",
           "next": "14a3acb63aec137bbf6ab24df8eb7dfbe87be9d858bacde7f10887a30b617756"
         },
         {
           "path": "site/en/fragments/scalar-array-index-requirements.md",
-          "current": null,
+          "current": "e4804b1e842aa35337d98f8c37c6cd26249e34144f436bfa51217b90592d6475",
           "next": "e4804b1e842aa35337d98f8c37c6cd26249e34144f436bfa51217b90592d6475"
         },
         {
           "path": "site/en/fragments/scalar-index-drop-compatibility.md",
-          "current": null,
+          "current": "53a30099964bedba47cc80cf14ea6f574a7c11870163d7346ea477bab7057282",
           "next": "53a30099964bedba47cc80cf14ea6f574a7c11870163d7346ea477bab7057282"
         },
         {
           "path": "site/en/fragments/scalar-index-filter-execution.md",
-          "current": null,
+          "current": "c47e5cf0165a253972457d0e96aff25484f38a337c59e445b5e29a652de7030e",
           "next": "c47e5cf0165a253972457d0e96aff25484f38a337c59e445b5e29a652de7030e"
         },
         {
           "path": "site/en/fragments/scalar-index-memory-estimates.md",
-          "current": null,
+          "current": "27e70065a32cc81ea2e4038f53f1b3cdeb7945a27ed1a537809e4ca1da0e1584",
           "next": "27e70065a32cc81ea2e4038f53f1b3cdeb7945a27ed1a537809e4ca1da0e1584"
         },
         {
           "path": "site/en/fragments/sdk_restful.md",
-          "current": "efffa2b5b8c4f3f2c84a0ab57c694a4517558d5e7ab1d20834294819e5329b43",
+          "current": "7298b589ebf525f698af43637801f84fafaa137e7f21c54ce42eb4a011b55c8d",
           "next": "7298b589ebf525f698af43637801f84fafaa137e7f21c54ce42eb4a011b55c8d"
         },
         {
@@ -735,22 +735,22 @@
         },
         {
           "path": "site/en/fragments/vector_null_filter_note.md",
-          "current": null,
+          "current": "7df7a318abd23b0db4cdf2e22066febfa8b2cc5b14c1fc994d0b4276b9693c22",
           "next": "7df7a318abd23b0db4cdf2e22066febfa8b2cc5b14c1fc994d0b4276b9693c22"
         },
         {
           "path": "site/en/getstarted/connect-to-milvus-server.md",
-          "current": "c6eeb98a0b9e90b28697a0e4429717b1b73b9944f45e43cf358a648f9c3c70af",
+          "current": "1990dd81039b635739d5da7d83e0d85dabf494335bce3bd73df07048a0ae1d1d",
           "next": "1990dd81039b635739d5da7d83e0d85dabf494335bce3bd73df07048a0ae1d1d"
         },
         {
           "path": "site/en/getstarted/install_SDKs/install-go.md",
-          "current": "a3263e1954585f8b26ea4eba8701eea7eebc13bd5bc393f7f5c28ab4cf218047",
+          "current": "b47d7f0c1d4fd2eaff17bca8ebdb472bfcb9bb98f7b156b18b1e0c47dd8aaa14",
           "next": "b47d7f0c1d4fd2eaff17bca8ebdb472bfcb9bb98f7b156b18b1e0c47dd8aaa14"
         },
         {
           "path": "site/en/getstarted/install_SDKs/install-java.md",
-          "current": "ef00c2217504bbadf641272e9a1cd95edd89c56da63d6e843e070bb6c5ab28fc",
+          "current": "056b50292a12a0c1d96bdd909c09f9336a5c5d3bad370a4b45e4fab24564af9b",
           "next": "056b50292a12a0c1d96bdd909c09f9336a5c5d3bad370a4b45e4fab24564af9b"
         },
         {
@@ -780,7 +780,7 @@
         },
         {
           "path": "site/en/getstarted/quickstart.md",
-          "current": "01b8203138756e74f3fcd81956858135a69275c72e86faad9df6797bcc64fdc0",
+          "current": "46da2465c06094af8162a1be3c7f0c1c3bf33fad2a9c87ee25e981ab0364ca7d",
           "next": "46da2465c06094af8162a1be3c7f0c1c3bf33fad2a9c87ee25e981ab0364ca7d"
         },
         {
@@ -790,17 +790,17 @@
         },
         {
           "path": "site/en/getstarted/run-milvus-docker/install_standalone-docker-compose.md",
-          "current": "38511f4d306a3769fb39ed2f7ab8c048be7ed0fdfbd0f7cd4021dc86dbbfe7ad",
+          "current": "d1bc92b9da4eccfb6cdb50ea68e6639d30f8a565286849fa1bfbc5b9d4bd8f1a",
           "next": "d1bc92b9da4eccfb6cdb50ea68e6639d30f8a565286849fa1bfbc5b9d4bd8f1a"
         },
         {
           "path": "site/en/getstarted/run-milvus-docker/install_standalone-docker.md",
-          "current": "add82dcbc823b8da12b5a0a0b495f09d4acf5fdc57f2c03fbd61ce6f3efaa5e3",
+          "current": "da5cddded2f83136b2df91d96db4e72835e1ba2398a09c1a2d01a3c0a510f5b2",
           "next": "da5cddded2f83136b2df91d96db4e72835e1ba2398a09c1a2d01a3c0a510f5b2"
         },
         {
           "path": "site/en/getstarted/run-milvus-docker/install_standalone-windows.md",
-          "current": "2b03d26530e9657c474688c437bf6b3b11fa2f2da695b6817054fedabf50c920",
+          "current": "48cfe1591bd91fccb6c54381d0995a78ef495200660a1366b7966431bb910ec6",
           "next": "48cfe1591bd91fccb6c54381d0995a78ef495200660a1366b7966431bb910ec6"
         },
         {
@@ -815,22 +815,22 @@
         },
         {
           "path": "site/en/getstarted/run-milvus-gpu/install_standalone-docker-compose-gpu.md",
-          "current": "c1463b0122ef36f0fb93910dbede1e069d4566b7d7548ec755ee97efe6bb7dbc",
+          "current": "d527d5c9c12379fb6b0df6d57fd13acac7355b3c1c7f6a49c7298ea98571a596",
           "next": "d527d5c9c12379fb6b0df6d57fd13acac7355b3c1c7f6a49c7298ea98571a596"
         },
         {
           "path": "site/en/getstarted/run-milvus-gpu/prerequisite-gpu.md",
-          "current": "630c6e4e884a78ee771151c8830af3176c09e4f6b9f229b192e02bf6a1f4320b",
+          "current": "29603297b6a67e1a4b600dd618b55f42b8d9b774263715bee09af2d2e4b8ca8e",
           "next": "29603297b6a67e1a4b600dd618b55f42b8d9b774263715bee09af2d2e4b8ca8e"
         },
         {
           "path": "site/en/getstarted/run-milvus-k8s/install_cluster-helm.md",
-          "current": "54b8390c3e34aa25f95104c9bf8484a2df4e95a13cb1cba276ce03e974bc1135",
+          "current": "7306a3609191e66a19a7b26615c2f308d0af5c4608cd72189675acfcdb4f83fe",
           "next": "7306a3609191e66a19a7b26615c2f308d0af5c4608cd72189675acfcdb4f83fe"
         },
         {
           "path": "site/en/getstarted/run-milvus-k8s/install_cluster-milvusoperator.md",
-          "current": "396a37bba9caaf5ffbd5af3bc43f340076f32859419abc446ccc36d45ccfa78f",
+          "current": "c892440fa367ef83dbd6a2662d03e217e187c1af57dd6dc8dc04a3f520bf8159",
           "next": "c892440fa367ef83dbd6a2662d03e217e187c1af57dd6dc8dc04a3f520bf8159"
         },
         {
@@ -840,7 +840,7 @@
         },
         {
           "path": "site/en/getstarted/schema-hands-on.md",
-          "current": "f318729e242c19ed6990a5ef72e8eb65727a3a607561a045ec9514d36e0d6389",
+          "current": "20619bbfe875e3a7c093c377f7b03fef06429ace285c0a400a8559a8373a4785",
           "next": "20619bbfe875e3a7c093c377f7b03fef06429ace285c0a400a8559a8373a4785"
         },
         {
@@ -855,7 +855,7 @@
         },
         {
           "path": "site/en/getstarted/standalone/install_standalone-operator.md",
-          "current": "c2faad7a43cdd1fa4f94627b1d6020612bf462c1cd94bb3c6b08eeb613d65fee",
+          "current": "5d38ee0994213d73e377ed72fce25ee9e2bb6fb1da2b104ac6d8d4b454c53208",
           "next": "5d38ee0994213d73e377ed72fce25ee9e2bb6fb1da2b104ac6d8d4b454c53208"
         },
         {
@@ -870,7 +870,7 @@
         },
         {
           "path": "site/en/home/home.md",
-          "current": "0b417dcb9aed215c4bd6e317946dc806bd5927dfacf5f6bdac84eb5bd53f643e",
+          "current": "73061ecc09eafb17e9077cc334fa317e7c57de40761239669230c5fad52e76c9",
           "next": "73061ecc09eafb17e9077cc334fa317e7c57de40761239669230c5fad52e76c9"
         },
         {
@@ -1090,7 +1090,7 @@
         },
         {
           "path": "site/en/integrations/integrate_with_spark.md",
-          "current": "220f38bf483208b17c90d722f0a2deeaeb0a59ee42a30e7964cf99cd790e4ffd",
+          "current": "94508dcfa5079dcae43d383ef391292d431c8f74ff8ebc902941c6833383b88b",
           "next": "94508dcfa5079dcae43d383ef391292d431c8f74ff8ebc902941c6833383b88b"
         },
         {
@@ -1305,7 +1305,7 @@
         },
         {
           "path": "site/en/menuStructure/en.json",
-          "current": "29819131c2d63e5cb7e1ed45aaf50b58812c6028b5a68ec4d2ceb82d1c5a686d",
+          "current": "6431504d03048e9ca3c1ce8d78360178903c40988e67d02c82510940068c98a3",
           "next": "6431504d03048e9ca3c1ce8d78360178903c40988e67d02c82510940068c98a3"
         },
         {
@@ -1360,7 +1360,7 @@
         },
         {
           "path": "site/en/reference/coordinator_ha.md",
-          "current": "c22e68726022cc5760e5428dbbdb0093a445fb58749c0770b877ac4d751f97a6",
+          "current": "f9f184d660d85165b793070b6c67c1a4da7890040494e3c9586b8f0ae930ad15",
           "next": "f9f184d660d85165b793070b6c67c1a4da7890040494e3c9586b8f0ae930ad15"
         },
         {
@@ -1370,7 +1370,7 @@
         },
         {
           "path": "site/en/reference/glossary.md",
-          "current": "2b3022379593466fffa87bb1625b68961c5cf244bc0cb0c16271c425bdaaab4c",
+          "current": "54c8b3bf8dcf43bbd6603cba64cc7603e49223c1337369bc65540301b41c65cb",
           "next": "54c8b3bf8dcf43bbd6603cba64cc7603e49223c1337369bc65540301b41c65cb"
         },
         {
@@ -1380,12 +1380,12 @@
         },
         {
           "path": "site/en/reference/index.md",
-          "current": "97b0dbee31fc81b396787b890b854956506d78d47ffd81a71097a8f2c0d3e214",
+          "current": "64d970ae8fa11198538f9442b4eb43a16b79d10b6b767751de5cf33e245f5fdf",
           "next": "64d970ae8fa11198538f9442b4eb43a16b79d10b6b767751de5cf33e245f5fdf"
         },
         {
           "path": "site/en/reference/knowhere.md",
-          "current": "a9c47005300b779888fc70d39512be588d4aa1a90c17689389592128f9053c7c",
+          "current": "a23b0db5e81869016c941833e9ed58c5802057bd1aa8e3ea17b170ebff9d4bac",
           "next": "a23b0db5e81869016c941833e9ed58c5802057bd1aa8e3ea17b170ebff9d4bac"
         },
         {
@@ -1395,12 +1395,12 @@
         },
         {
           "path": "site/en/reference/replica.md",
-          "current": "331a12a66926b1a6870ca058e0decd23841ff192cbfd43595f3002f5538bcb9f",
+          "current": "f6ca49c4a6d039c692f8c1cff7b6a9f8cfcf1d7fcbc66af972d55031a3e716b7",
           "next": "f6ca49c4a6d039c692f8c1cff7b6a9f8cfcf1d7fcbc66af972d55031a3e716b7"
         },
         {
           "path": "site/en/reference/scalar_index.md",
-          "current": "58a69a125a192aea3924d2e2adaf27fa949c8e0d923da029473308a60a41927c",
+          "current": "a342f84d2c2d0ab246d81faac7695915e2e8d9de4d4e05d609d66ebb083d0778",
           "next": "a342f84d2c2d0ab246d81faac7695915e2e8d9de4d4e05d609d66ebb083d0778"
         },
         {
@@ -1565,12 +1565,12 @@
         },
         {
           "path": "site/en/reference/tune_consistency.md",
-          "current": "99665c2119ea830e329a1427f8ccfa4c2f036766ecada1b39bc6a04630fadbdd",
+          "current": "589c610480636fc8ab9b8c2b8fc582151306c6f8e5b6027d3523b79520747d85",
           "next": "589c610480636fc8ab9b8c2b8fc582151306c6f8e5b6027d3523b79520747d85"
         },
         {
           "path": "site/en/release_notes.md",
-          "current": "c793cd13601254f107e7061e8d918af9930736da884871859bc2133a64de7ee6",
+          "current": "0506424fe645f00def6a121cfa7ea3753d8819a791b3997ccae450e1bec48c0d",
           "next": "0506424fe645f00def6a121cfa7ea3753d8819a791b3997ccae450e1bec48c0d"
         },
         {
@@ -1730,12 +1730,12 @@
         },
         {
           "path": "site/en/userGuide/collections/create-an-external-collection.md",
-          "current": "f1764b0a1c13401c91cf13db0964bdd5311bb333a4d3784eee4056dc31a72f19",
+          "current": "836001bbb7fe64527f591c2271506aa9ccc0bdedb5d8ed084e90b1fd57ddadbd",
           "next": "836001bbb7fe64527f591c2271506aa9ccc0bdedb5d8ed084e90b1fd57ddadbd"
         },
         {
           "path": "site/en/userGuide/collections/create-collection.md",
-          "current": "57d26dc65a1b09c97bb975b18462d27e34a22cf103d0ac950aabcfddd05f83f8",
+          "current": "3e882dace8ea42c5d34e692f6d8de3f0b8cb27e43a06643bc38caf8d0532c479",
           "next": "3e882dace8ea42c5d34e692f6d8de3f0b8cb27e43a06643bc38caf8d0532c479"
         },
         {
@@ -1755,22 +1755,22 @@
         },
         {
           "path": "site/en/userGuide/collections/manage-collections.md",
-          "current": "e540cffeba1b0215b9edd71a3147c75eddc60d4161cbe807790c71998e9e0e0c",
+          "current": "a9a81295c1e8ff832622821c7bf34efaddaacd9e7c40df83b351de2b374a8f6a",
           "next": "a9a81295c1e8ff832622821c7bf34efaddaacd9e7c40df83b351de2b374a8f6a"
         },
         {
           "path": "site/en/userGuide/collections/manage-partitions.md",
-          "current": "c93968241cd6453afb6ff5b9da2ce1816d122f7519290bc0d65657e2d68c8241",
+          "current": "071477d290d02452b876b29ad68faf309bc0cae9c476ba6083de02e63526333d",
           "next": "071477d290d02452b876b29ad68faf309bc0cae9c476ba6083de02e63526333d"
         },
         {
           "path": "site/en/userGuide/collections/modify-collection.md",
-          "current": "66aaa677170dbfb1675c92d4f607e40511aee8b546260aa14d70d0b68d08ee46",
+          "current": "02e2496a16cdb238ed73f6934003be804f1c0a0b278d3d1c53f07c5922b41465",
           "next": "02e2496a16cdb238ed73f6934003be804f1c0a0b278d3d1c53f07c5922b41465"
         },
         {
           "path": "site/en/userGuide/collections/set-collection-ttl.md",
-          "current": "da7427a123b213e4becb1a5ac8e9b2460e9fcc83c9310da10188f94f33424830",
+          "current": "6d199ad7f75aaca902eadaea76bc90d6d5098a1277e13fe67c7de51e87cf05ca",
           "next": "6d199ad7f75aaca902eadaea76bc90d6d5098a1277e13fe67c7de51e87cf05ca"
         },
         {
@@ -1780,17 +1780,17 @@
         },
         {
           "path": "site/en/userGuide/data-import/idempotent-import.md",
-          "current": "e1708c49293750f2763989bebfb0fbe451f3738f941fc162ecb30fb2d1e49a8d",
+          "current": "e61024fddab1bd45e1e871030aea3ac8e3cedbb8fd2e07ec72465480ef9c3ce3",
           "next": "e61024fddab1bd45e1e871030aea3ac8e3cedbb8fd2e07ec72465480ef9c3ce3"
         },
         {
           "path": "site/en/userGuide/data-import/import-data.md",
-          "current": "4826dd9b7030307bc8847a3ba5778e02841dc61b66f5edcfb0156cccfea8c8ad",
+          "current": "0bfaa89fa3ff000177223aa07f8e8969c6c14ceef385d72c89fa1d8143931b60",
           "next": "0bfaa89fa3ff000177223aa07f8e8969c6c14ceef385d72c89fa1d8143931b60"
         },
         {
           "path": "site/en/userGuide/data-import/prepare-source-data.md",
-          "current": "1d2dc2aaa18597b0a416a9bbd33cf5d1e30aeb292f26bfcd38e49ee3daa15324",
+          "current": "b7864edff7a852954199d4deed922c0a1f26765c22ae6fc80df1c1448ebfc834",
           "next": "b7864edff7a852954199d4deed922c0a1f26765c22ae6fc80df1c1448ebfc834"
         },
         {
@@ -1805,7 +1805,7 @@
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/embedding-function/bm25-function.md",
-          "current": "b66096e92d29c2e415c06218efeb7fc583f1313f9fd27ae782101790e579b6f6",
+          "current": "7d9a06c5bfcbe4eca3909f6db96b281036eaf81bc9e31c4877d0df7358f783bc",
           "next": "7d9a06c5bfcbe4eca3909f6db96b281036eaf81bc9e31c4877d0df7358f783bc"
         },
         {
@@ -1820,7 +1820,7 @@
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/embedding-function/embedding-function-overview.md",
-          "current": "61c4a635cdcf41105b9a3e9dde14b4cb98d548f8e21a5de441fc860b8aed0060",
+          "current": "52136f8499537de5fe65129d9fd8d27325fd4c5616c021fb3675a5c60883ff89",
           "next": "52136f8499537de5fe65129d9fd8d27325fd4c5616c021fb3675a5c60883ff89"
         },
         {
@@ -1830,7 +1830,7 @@
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/embedding-function/hugging-face-tei.md",
-          "current": "06fb46c3dcd3324e006e99ff12b26f84550959931fbe56770fe4734d37bab5c7",
+          "current": "535840740e2dd21540cdd5497a3bde4ffaf7109c73e06e18f632b97601d28064",
           "next": "535840740e2dd21540cdd5497a3bde4ffaf7109c73e06e18f632b97601d28064"
         },
         {
@@ -1840,7 +1840,7 @@
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/embedding-function/minhash-function.md",
-          "current": "f701ca4845c6360aeacdf012c40d859a22acb20a1da477db1741a38ee7d5270e",
+          "current": "51a21e69019ca17ea0c96314247cf61fe6dce981a2f18e813f1bfa7ed2360315",
           "next": "51a21e69019ca17ea0c96314247cf61fe6dce981a2f18e813f1bfa7ed2360315"
         },
         {
@@ -1870,32 +1870,32 @@
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/function-chain/choose-between-function-chain-and-rerank-functions.md",
-          "current": null,
+          "current": "5ccce95f360438bbfcda186a085c30944db18a5d57e910738e7cd1f26ad1f029",
           "next": "5ccce95f360438bbfcda186a085c30944db18a5d57e910738e7cd1f26ad1f029"
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/function-chain/function-chain-overview.md",
-          "current": null,
+          "current": "0f6bcf7b5ca24f8567265bcee70d6ed5e8d82bf200f76fb8bde463f9cc48a696",
           "next": "0f6bcf7b5ca24f8567265bcee70d6ed5e8d82bf200f76fb8bde463f9cc48a696"
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/function-chain/function-chain-reference.md",
-          "current": null,
+          "current": "71badfb003253f6577271adf35a06c8b8a5350ca0c11607505d0166a2b0412df",
           "next": "71badfb003253f6577271adf35a06c8b8a5350ca0c11607505d0166a2b0412df"
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/function-chain/get-started-with-function-chain.md",
-          "current": null,
+          "current": "32be0e3cea819fe1d8692482f4164995b2b26bb7638223fc965a45a642a18262",
           "next": "32be0e3cea819fe1d8692482f4164995b2b26bb7638223fc965a45a642a18262"
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/function-chain/rerank-hybrid-search-with-function-chain.md",
-          "current": null,
+          "current": "c5cc8ba81a159c018c29c64b9442537dd2b7280524fad1eb9e02dbb24a5600f9",
           "next": "c5cc8ba81a159c018c29c64b9442537dd2b7280524fad1eb9e02dbb24a5600f9"
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/function-chain/rerank-with-xgboost.md",
-          "current": null,
+          "current": "654073b0a246af3a755756553bcce89979db4416d1ff251137fa5f26a75de8fe",
           "next": "654073b0a246af3a755756553bcce89979db4416d1ff251137fa5f26a75de8fe"
         },
         {
@@ -1905,7 +1905,7 @@
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/reranking/cohere-ranker.md",
-          "current": "4db61378d46a0b974337e5c3eeff549e3a6178167a4a6a1d71b2e559afe38ba6",
+          "current": "3d706db8bc18e5f697c6e2392a27a3d0cdda85b42de5a8f5298cb442a6ba3183",
           "next": "3d706db8bc18e5f697c6e2392a27a3d0cdda85b42de5a8f5298cb442a6ba3183"
         },
         {
@@ -1915,7 +1915,7 @@
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/reranking/decay-ranker-overview.md",
-          "current": "f564b0f848ad96b9972b03af9307456efe4bcf9b227d944d4786fca5343dcbb2",
+          "current": "002f516b78c53f7c458d4ee8f95bdf6e27082826e85f90808291a7165b51ea21",
           "next": "002f516b78c53f7c458d4ee8f95bdf6e27082826e85f90808291a7165b51ea21"
         },
         {
@@ -1940,22 +1940,22 @@
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/reranking/model-ranker-overview.md",
-          "current": "538dbfdf0c3cc76bfd175f5f1c2cde57544bf5dc84530f965e4dac66ecd2064a",
+          "current": "030182a6b76f637a6984a08bdfc8002e69eef8590638de3ffa1e4800d83dbf61",
           "next": "030182a6b76f637a6984a08bdfc8002e69eef8590638de3ffa1e4800d83dbf61"
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/reranking/rrf-ranker.md",
-          "current": "ca462a7d8d4fd32f73ab31577a40db91d83ad898bbb06a738fb21c6d77679fcd",
+          "current": "cb8ca16f7054f52933564759c8121681e77ad4fd8ad456576a69866deb73a0b0",
           "next": "cb8ca16f7054f52933564759c8121681e77ad4fd8ad456576a69866deb73a0b0"
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/reranking/siliconflow-ranker.md",
-          "current": "0b52cfa91ead7aa5734a029c93969f71c63b34b3cdf5416001386e0dba6339ef",
+          "current": "5491d19f4abeceb3a2a3637f07caade9cf998f658c7640c03302fb1b697056d8",
           "next": "5491d19f4abeceb3a2a3637f07caade9cf998f658c7640c03302fb1b697056d8"
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/reranking/tei-ranker.md",
-          "current": "f9eebf495fde6bf36bbda7cb6dc334a6f596b79c480439eeeead7b72874bdb7f",
+          "current": "07ff51e310a9136dc3f14cb6293f58ebe3ddc9f4da0fbf83fe34440d3e64c8c0",
           "next": "07ff51e310a9136dc3f14cb6293f58ebe3ddc9f4da0fbf83fe34440d3e64c8c0"
         },
         {
@@ -1965,12 +1965,12 @@
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/reranking/vllm-ranker.md",
-          "current": "d7eaa1db0563e1c38347aefea952e5c74931691003185799bdf1560f41e6041c",
+          "current": "78a9c2c297cc8bf6bfa28975c2709e14253518f8d2e1dc105c5b1a558468c033",
           "next": "78a9c2c297cc8bf6bfa28975c2709e14253518f8d2e1dc105c5b1a558468c033"
         },
         {
           "path": "site/en/userGuide/embeddings-reranking/reranking/voyage-ai-ranker.md",
-          "current": "b566dfe6ad36028307fb478ad56ab8e61e66c58f812fb46518c131c666eb23cd",
+          "current": "70c66fd4f8d306bb32764b105906338d60d07bb6acc2e5047673dd79dbc45943",
           "next": "70c66fd4f8d306bb32764b105906338d60d07bb6acc2e5047673dd79dbc45943"
         },
         {
@@ -1990,7 +1990,7 @@
         },
         {
           "path": "site/en/userGuide/indexes/binary/minhash-lsh.md",
-          "current": "65640d1c71caf2b44ba44c1f299b6cdefe22f87f84b900d84a0f16bd43a8a94c",
+          "current": "2eafa06cbd627510661a6ef0d4690895e6c342f044d1319081bc157c59643c9f",
           "next": "2eafa06cbd627510661a6ef0d4690895e6c342f044d1319081bc157c59643c9f"
         },
         {
@@ -2005,7 +2005,7 @@
         },
         {
           "path": "site/en/userGuide/indexes/floating-vector/diskann.md",
-          "current": "8ab7b9e1597708c04c4afc0dfbc4a597afea505b3a6e761d77e26763413b5243",
+          "current": "a5a1ed6a54d5b4710710e65ed799f28e9e3974302a012446a6453c0fb986a4c0",
           "next": "a5a1ed6a54d5b4710710e65ed799f28e9e3974302a012446a6453c0fb986a4c0"
         },
         {
@@ -2025,7 +2025,7 @@
         },
         {
           "path": "site/en/userGuide/indexes/floating-vector/hnsw-sq.md",
-          "current": "248cca340c82b811ef2d9cf214a38d9a0f92170e35aecc6623efdf85a4d9f268",
+          "current": "d7b33d66c3eaae61ffd9a9bff7c2deaa0e5dd428739cc23f07188c33ae87c898",
           "next": "d7b33d66c3eaae61ffd9a9bff7c2deaa0e5dd428739cc23f07188c33ae87c898"
         },
         {
@@ -2055,7 +2055,7 @@
         },
         {
           "path": "site/en/userGuide/indexes/floating-vector/ivf-sq8.md",
-          "current": "82cf66994df1bec58928671c24eecb7127dae823209b4483985db434e406f1a7",
+          "current": "eeb1ef003699658510955bc156c7fcfeb6ee58d0bdc6966e26c46a314048928c",
           "next": "eeb1ef003699658510955bc156c7fcfeb6ee58d0bdc6966e26c46a314048928c"
         },
         {
@@ -2095,37 +2095,37 @@
         },
         {
           "path": "site/en/userGuide/indexes/scalar/bitmap.md",
-          "current": "cf7f6c4d8611d05b122e5dd54474624ca96044b0d8d1d4f3036a3934e95522c6",
+          "current": "21538ffa5e3729af77bf656e97d821bd01e8c854c075ec743dac224a0db14a11",
           "next": "21538ffa5e3729af77bf656e97d821bd01e8c854c075ec743dac224a0db14a11"
         },
         {
           "path": "site/en/userGuide/indexes/scalar/fmindex.md",
-          "current": null,
+          "current": "9bda0ce265c8ae91006c58a355f8c738c749efc4a2b9d8afcda7df137e3183e0",
           "next": "9bda0ce265c8ae91006c58a355f8c738c749efc4a2b9d8afcda7df137e3183e0"
         },
         {
           "path": "site/en/userGuide/indexes/scalar/inverted.md",
-          "current": "90bcb26be00e5425eeb142eedc3e3c93466247b3dd4fac035a42fa5e1f50e69a",
+          "current": "2e8209f914cb1166ba03457d6658a7c88ebedbea095e51272a060557806dbff7",
           "next": "2e8209f914cb1166ba03457d6658a7c88ebedbea095e51272a060557806dbff7"
         },
         {
           "path": "site/en/userGuide/indexes/scalar/ngram.md",
-          "current": "83b735140105501ada7a1d0ffd54572574ccd8a9213b5471e3e4c131afa2bccd",
+          "current": "1368bb4573171bbc913a4d087bbe03e87a9410b8f0a7be357573ba42e4ab6527",
           "next": "1368bb4573171bbc913a4d087bbe03e87a9410b8f0a7be357573ba42e4ab6527"
         },
         {
           "path": "site/en/userGuide/indexes/scalar/rtree.md",
-          "current": "c174069fb01ade4c4db908999e640adfe93b5e6f20efee0f042097c50dd307e7",
+          "current": "eb6e17fcfbe957e18010e91fb8ca4cae0e89f9158805f2ec32db04e7a79d98fc",
           "next": "eb6e17fcfbe957e18010e91fb8ca4cae0e89f9158805f2ec32db04e7a79d98fc"
         },
         {
           "path": "site/en/userGuide/indexes/scalar/stl-sort.md",
-          "current": "b940a93eb9a742ed9100409f0ea0e038f4b2ad7d79f7520e935794af78e4d222",
+          "current": "65e0bd825b405e05b72bc28499cf4f646467196ec1c110ebd95dbe5dd87f8e9f",
           "next": "65e0bd825b405e05b72bc28499cf4f646467196ec1c110ebd95dbe5dd87f8e9f"
         },
         {
           "path": "site/en/userGuide/indexes/scalar/trie.md",
-          "current": null,
+          "current": "91486932b02da32b620977697b7d1b1833c04e9d92e69cf2881f9211f5030467",
           "next": "91486932b02da32b620977697b7d1b1833c04e9d92e69cf2881f9211f5030467"
         },
         {
@@ -2145,12 +2145,12 @@
         },
         {
           "path": "site/en/userGuide/insert-and-delete/upsert-entities.md",
-          "current": "b0f84559686c7bf54036ff8656b81ef2e96fe7ef4c43bb622eeb2a7a0137f2fe",
+          "current": "ea03199e8a435aaddf539d07973d48bb5fd65f17165fc89faecab65e1bdc1b47",
           "next": "ea03199e8a435aaddf539d07973d48bb5fd65f17165fc89faecab65e1bdc1b47"
         },
         {
           "path": "site/en/userGuide/load_balance.md",
-          "current": "c28725561a9f08bf33f3eb243b1d4545d37217e2201dc2d59ba229361d19c5f8",
+          "current": "85343576cb3c884efe18f65b5f55f1cebd0abf1212a2c8f40ec50b340c57d85f",
           "next": "85343576cb3c884efe18f65b5f55f1cebd0abf1212a2c8f40ec50b340c57d85f"
         },
         {
@@ -2159,13 +2159,8 @@
           "next": "9baf4aae8b8e1dc55973cbea8ec1bd18ac68b575efc7ec8a681b5be89d662f6e"
         },
         {
-          "path": "site/en/userGuide/manage-indexes/index-scalar-fields.md",
-          "current": "65d54e18b8ba9ce837a0cb6e1c3f07d1b3666b5dde82781c6bebf7efe9b9108f",
-          "next": null
-        },
-        {
           "path": "site/en/userGuide/manage-indexes/index-vector-fields.md",
-          "current": "71b7c06495f9d40f9c18883a2594922d974fa56e025226b1f835455a888ca89c",
+          "current": "8febef578bfd09bb10811dc9fd56b420f9b41f619bf2288bb5401346d7e4bf81",
           "next": "8febef578bfd09bb10811dc9fd56b420f9b41f619bf2288bb5401346d7e4bf81"
         },
         {
@@ -2175,22 +2170,22 @@
         },
         {
           "path": "site/en/userGuide/schema/add-fields-to-an-existing-collection.md",
-          "current": "b4ce8390be212e02d82b0ddd6c4b4910895724ff0d6e7e6d45c164a8dece0c8b",
+          "current": "a599d39f4ee024ed54b7a686c855f68862ef5d2909a13852b6621df2ce60f129",
           "next": "a599d39f4ee024ed54b7a686c855f68862ef5d2909a13852b6621df2ce60f129"
         },
         {
           "path": "site/en/userGuide/schema/alter-collection-field.md",
-          "current": "05ee11b8f87e6dc5e1deac9feb5ae67a270b6867c2f0761d8320caa0889fe0ba",
+          "current": "6fbdb96bdf7194fccfd7e30c1f1d5144bb550d4d220f8e2a7de64a9129015f01",
           "next": "6fbdb96bdf7194fccfd7e30c1f1d5144bb550d4d220f8e2a7de64a9129015f01"
         },
         {
           "path": "site/en/userGuide/schema/alter-external-collection-schema.md",
-          "current": "c4ed82759db5ddeaa3952dfd8f248585a24bf3cdfc60c9d41835af1c0d86f7ca",
+          "current": "3092547617600d9359f6bf2f36b20921743fc8e80a87c1e4d0490e135edb8263",
           "next": "3092547617600d9359f6bf2f36b20921743fc8e80a87c1e4d0490e135edb8263"
         },
         {
           "path": "site/en/userGuide/schema/analyzer/analyzer-overview.md",
-          "current": "2a41af18c1f94377b91c301cc90815ba4ba5fe6d143766ba667d3c61a3188f59",
+          "current": "98333bf35e8ebbbe2724c4f9528a4c84c3266b3f147142f81e8932045ee74c47",
           "next": "98333bf35e8ebbbe2724c4f9528a4c84c3266b3f147142f81e8932045ee74c47"
         },
         {
@@ -2220,7 +2215,7 @@
         },
         {
           "path": "site/en/userGuide/schema/analyzer/choose-the-right-analyzer-for-your-use-case.md",
-          "current": "c54ab1e1fed71b201b1334e620c3afb747791388618989254723f5f00fb0aded",
+          "current": "669a350b4981f111e2274c927b5e6d64ecc94ab084ef00bd3363e39892d60ea9",
           "next": "669a350b4981f111e2274c927b5e6d64ecc94ab084ef00bd3363e39892d60ea9"
         },
         {
@@ -2280,7 +2275,7 @@
         },
         {
           "path": "site/en/userGuide/schema/analyzer/filter/removepunct-filter.md",
-          "current": "86927b4771211133e9985c52dac8706c93d9c019a3a0251f9ff4f9d2cc1a24a2",
+          "current": "68c1029f08bb33ede5374381b9653dc3b3fa8f7f68d12d1f5176942b32a29480",
           "next": "68c1029f08bb33ede5374381b9653dc3b3fa8f7f68d12d1f5176942b32a29480"
         },
         {
@@ -2345,17 +2340,17 @@
         },
         {
           "path": "site/en/userGuide/schema/array_data_type.md",
-          "current": "422a35b2b46e17e4bb388d5da10b46f603861313fa90b1292e31f3aa8feb5af6",
+          "current": "65a2cfd5b1590dc8639b93c8c8e428ea8b3945ca30fa3ec5b1569c029729320a",
           "next": "65a2cfd5b1590dc8639b93c8c8e428ea8b3945ca30fa3ec5b1569c029729320a"
         },
         {
           "path": "site/en/userGuide/schema/array-of-structs.md",
-          "current": "bd7ae7bed38373666ffc76de6811595feb44427f3585838a495e6e4e47712ee1",
+          "current": "4c0f45bfc50340af3add5db786437cdc4a82f17b822d64b98fe16dbb9a42d252",
           "next": "4c0f45bfc50340af3add5db786437cdc4a82f17b822d64b98fe16dbb9a42d252"
         },
         {
           "path": "site/en/userGuide/schema/best-practices-for-array-of-structs.md",
-          "current": "7e3f1b951611f99647af2d6df3cb87a34d0d0218f501662d83e7dc0a5c8e824b",
+          "current": "daee8af5df1cd84b4995982b14a74ccda4da55a2092f1965f2c7473e3699a139",
           "next": "daee8af5df1cd84b4995982b14a74ccda4da55a2092f1965f2c7473e3699a139"
         },
         {
@@ -2365,7 +2360,7 @@
         },
         {
           "path": "site/en/userGuide/schema/create-structarray-field.md",
-          "current": "93937d1ee32fcb100c39b7a59f1ac3f861647c8bd0325728096a791d48464210",
+          "current": "3e02f29197b0341850e5a4b88a5f81b62f2ae3b7ab904f2d9ea77d4c56d07e77",
           "next": "3e02f29197b0341850e5a4b88a5f81b62f2ae3b7ab904f2d9ea77d4c56d07e77"
         },
         {
@@ -2380,32 +2375,32 @@
         },
         {
           "path": "site/en/userGuide/schema/enable-dynamic-field.md",
-          "current": "b5cdb7dbee41de24fb40c210f4446443f8fe65f67a5ac414f6cf3b4f48b85fd5",
+          "current": "707f31976dcb6a353ceab7bd1f21cf76bc9c17a797519eb7e6b6680b82a93e79",
           "next": "707f31976dcb6a353ceab7bd1f21cf76bc9c17a797519eb7e6b6680b82a93e79"
         },
         {
           "path": "site/en/userGuide/schema/geometry-field.md",
-          "current": "0b24efdacd4cdd65b2db657c10fe26788596b7877e5944aa5569ba5abc96adc0",
+          "current": "e0440b70c313aab064867620c6754dff3daab2cbc3e2a02cd9663f7c60b95b49",
           "next": "e0440b70c313aab064867620c6754dff3daab2cbc3e2a02cd9663f7c60b95b49"
         },
         {
           "path": "site/en/userGuide/schema/index-structarray-fields.md",
-          "current": "eead89ae48e1da67622aa21d282a7109b17b4aaecd8b60220dcb92797bd615e6",
+          "current": "c7fe4f19e45692ee9b5b9db4a97c0703c1d7f4885308202f1b15bf091332768a",
           "next": "c7fe4f19e45692ee9b5b9db4a97c0703c1d7f4885308202f1b15bf091332768a"
         },
         {
           "path": "site/en/userGuide/schema/insert-data-into-structarray-fields.md",
-          "current": "ea7aedfe0180b4471989d78ef12e32634788365d8c6d8ecab7d8c64574bc75d8",
+          "current": "b2112575012dbb4ba33ddb09dc6c2668edcec7fccfbf3c2f514bf7f42b09675f",
           "next": "b2112575012dbb4ba33ddb09dc6c2668edcec7fccfbf3c2f514bf7f42b09675f"
         },
         {
           "path": "site/en/userGuide/schema/json-field-overview.md",
-          "current": "4675edff62ee37949f9eb49a3176b2561bf48aa72775ba2f31198420d60089a4",
+          "current": "93ec7a04d921a56790994da79f84a41e95e6f4395ddebaf98238f2534109b903",
           "next": "93ec7a04d921a56790994da79f84a41e95e6f4395ddebaf98238f2534109b903"
         },
         {
           "path": "site/en/userGuide/schema/json-indexing.md",
-          "current": "33735935230ca2735c955225e4695b8417d3b26e1b41f6837bfb9a6ffda8875a",
+          "current": "396cbd5814405c3a61ced29e9667fbd0854f239a667bf2938498c2d87eaf27df",
           "next": "396cbd5814405c3a61ced29e9667fbd0854f239a667bf2938498c2d87eaf27df"
         },
         {
@@ -2415,7 +2410,7 @@
         },
         {
           "path": "site/en/userGuide/schema/nullable-and-default.md",
-          "current": "1d8217338758d5606b827711d81461a240a8c9dac18a36a63a8318c4dfff999e",
+          "current": "16bcc1f8630874d8506f11b6ba7820dc7958686a8f5a73603efad076929c187f",
           "next": "16bcc1f8630874d8506f11b6ba7820dc7958686a8f5a73603efad076929c187f"
         },
         {
@@ -2425,12 +2420,12 @@
         },
         {
           "path": "site/en/userGuide/schema/primary-field.md",
-          "current": "653a274f1a88d035b931a0677aac4f179b28dcf5fb6c9a275324a23babbbf636",
+          "current": "6ea6681578a5a20df752833d29ad0a5a23cf6cc7bf3ad67a3213e0a029e79ab7",
           "next": "6ea6681578a5a20df752833d29ad0a5a23cf6cc7bf3ad67a3213e0a029e79ab7"
         },
         {
           "path": "site/en/userGuide/schema/schema.md",
-          "current": "0fd43153840f0daf997bb4426af358eef45fa0f01b49b15818681dad7dd16dee",
+          "current": "eed74d091cadbfe09e8967826d148463483aa4e80420c382663ab13df29bd4e4",
           "next": "eed74d091cadbfe09e8967826d148463483aa4e80420c382663ab13df29bd4e4"
         },
         {
@@ -2445,7 +2440,7 @@
         },
         {
           "path": "site/en/userGuide/schema/structarray-limits.md",
-          "current": "ab9d7580aef300efbf2909a2a0440bd4f4c3108f16bfed494c3f08ddad4cfb01",
+          "current": "00bc8df40d920f65c4f6cd33950e9a81bdfb3fdca5f5e1f6021e894a8b13dc25",
           "next": "00bc8df40d920f65c4f6cd33950e9a81bdfb3fdca5f5e1f6021e894a8b13dc25"
         },
         {
@@ -2455,12 +2450,12 @@
         },
         {
           "path": "site/en/userGuide/schema/timestamptz-field.md",
-          "current": "3cfcb193b3fab6e030be962272c8c60d1f0718a016adccdc7a98fd5ed639e509",
+          "current": "71ab16f0847d3698e7f8f48aab8f8eb1fff02b8b332be22f7d42fa5567b61762",
           "next": "71ab16f0847d3698e7f8f48aab8f8eb1fff02b8b332be22f7d42fa5567b61762"
         },
         {
           "path": "site/en/userGuide/schema/use-json-fields.md",
-          "current": "7bab159064c526c3737c060e875533f3e66e9e1793d8bc2f595e8052b46aa4e3",
+          "current": "1ad6b630d7b84e91681320f6e8ebc3c3142eb54d578b26074a7ba51a93645f72",
           "next": "1ad6b630d7b84e91681320f6e8ebc3c3142eb54d578b26074a7ba51a93645f72"
         },
         {
@@ -2470,17 +2465,17 @@
         },
         {
           "path": "site/en/userGuide/search-query-get/boolean/array-operators.md",
-          "current": "021ef397fa04161aff47abed3a48ac62878f6696031a14b8ef6ff9d1a213df20",
+          "current": "6dc50e1801d9b2367984495a47b1c094b5ed0a6175f90457fec37720579324e1",
           "next": "6dc50e1801d9b2367984495a47b1c094b5ed0a6175f90457fec37720579324e1"
         },
         {
           "path": "site/en/userGuide/search-query-get/boolean/basic-operators.md",
-          "current": "3bf328013f80c5cebd79dbb4165fbb58ccab98016ff0ce9f6aedb68155540519",
+          "current": "a8797a25dabbf939b014d83b286dbe0ffe44488a3c00380563327fabbe010373",
           "next": "a8797a25dabbf939b014d83b286dbe0ffe44488a3c00380563327fabbe010373"
         },
         {
           "path": "site/en/userGuide/search-query-get/boolean/boolean.md",
-          "current": "be295cffd8a253efab18a4eec1607cc09169e2175cddf2c9ae2ab2bb139c3aff",
+          "current": "01eb0f613c533bbc6f67575120b2747758ba60366cae797a849a536e97a10143",
           "next": "01eb0f613c533bbc6f67575120b2747758ba60366cae797a849a536e97a10143"
         },
         {
@@ -2505,7 +2500,7 @@
         },
         {
           "path": "site/en/userGuide/search-query-get/boolean/pattern-matching.md",
-          "current": "010c04abb1d02ae5d3d6b1f66329e4576e097b7cd6253636e0c0b5431918823c",
+          "current": "ca5b7a34b59ced08e4cc2ebbd01509021adf00a63d1a812602a751d2f7c37c35",
           "next": "ca5b7a34b59ced08e4cc2ebbd01509021adf00a63d1a812602a751d2f7c37c35"
         },
         {
@@ -2515,7 +2510,7 @@
         },
         {
           "path": "site/en/userGuide/search-query-get/boolean/struct-array-operators.md",
-          "current": "441e9d153c3609c1e078efb5e73ef12876576279f445044caf0a78ea7c5c8011",
+          "current": "342e1401b2ec162c172be0dd702ee81a55a2169b1526eeeda64025c4ee3fd971",
           "next": "342e1401b2ec162c172be0dd702ee81a55a2169b1526eeeda64025c4ee3fd971"
         },
         {
@@ -2524,33 +2519,28 @@
           "next": "9a7f61bc207d87002f2b48298d2d4d04f198ea619debc0ab15de1dbf0b4fc897"
         },
         {
-          "path": "site/en/userGuide/search-query-get/clustering-compaction.md",
-          "current": "14c97db94ad4d53451234977d25e79facb45541816f8113bbba2b77ae7869d89",
-          "next": null
-        },
-        {
           "path": "site/en/userGuide/search-query-get/elasticsearch-queries-to-milvus.md",
-          "current": "27a16826666a27e115faa078bb9a59780d6e7a7c2e2c0b00e1f15c64e3ebe49b",
+          "current": "f21828c506a3b5daea0ccd546ba8f778199bb36cda3a60cca3c14abeef3dbf1e",
           "next": "f21828c506a3b5daea0ccd546ba8f778199bb36cda3a60cca3c14abeef3dbf1e"
         },
         {
           "path": "site/en/userGuide/search-query-get/filtered-search-with-structarray.md",
-          "current": "0ebe7e49c06a60c1002d9d23c33bd345db3ad5469d8ecebb5d70dac5ee8b7dc9",
+          "current": "e4d5a1ada8822b689b54a66fc4ae0bc8f786b88885d0df93d470828b06ffc8a4",
           "next": "e4d5a1ada8822b689b54a66fc4ae0bc8f786b88885d0df93d470828b06ffc8a4"
         },
         {
           "path": "site/en/userGuide/search-query-get/filtered-search.md",
-          "current": "015b051379e084a47262e54aeca97627a3cabbf921497eeac6de3aaaeb16e626",
+          "current": "21146b0131ae2cdc359ac8473715aae7600c67c61f49c3eb715ccc05690d7346",
           "next": "21146b0131ae2cdc359ac8473715aae7600c67c61f49c3eb715ccc05690d7346"
         },
         {
           "path": "site/en/userGuide/search-query-get/force-merge.md",
-          "current": "3886131d2aa6496ce1243124f0fdfe85cfc9e21408b6337f24c92468e7f17779",
+          "current": "3deb1349c038a25ad68b11381ecd56ea14302ff02cb48341608e22a43fb0acaa",
           "next": "3deb1349c038a25ad68b11381ecd56ea14302ff02cb48341608e22a43fb0acaa"
         },
         {
           "path": "site/en/userGuide/search-query-get/full-text-search.md",
-          "current": "bd446b77913363b03152f6216b4e04b549dd13d0e10c8ccac5f9a4999a02a96c",
+          "current": "fc83b4dd90dd9982e6f53ec7a041af99b15fdfdac4203639cfd84effcd57b7c2",
           "next": "fc83b4dd90dd9982e6f53ec7a041af99b15fdfdac4203639cfd84effcd57b7c2"
         },
         {
@@ -2580,7 +2570,7 @@
         },
         {
           "path": "site/en/userGuide/search-query-get/manage-snapshots.md",
-          "current": "8a456fcc2f212d8783adb1d4e4b0a3afaed793159aa7fd100aaa2e344c100bce",
+          "current": "763d269bce0947d6eebe36320c7a11fdad8ca803089e2a3ee6b2c5a3df29da33",
           "next": "763d269bce0947d6eebe36320c7a11fdad8ca803089e2a3ee6b2c5a3df29da33"
         },
         {
@@ -2590,17 +2580,17 @@
         },
         {
           "path": "site/en/userGuide/search-query-get/mmap.md",
-          "current": "f6db88a98e3edc53f954ff46776bd8c0959ff2e53d29ea289ddea9e8d542cb94",
+          "current": "0408aad4e114c41c1f247c37240212083f4e3e7cf1b420646ef7cfe049689e86",
           "next": "0408aad4e114c41c1f247c37240212083f4e3e7cf1b420646ef7cfe049689e86"
         },
         {
           "path": "site/en/userGuide/search-query-get/multi-vector-search.md",
-          "current": "33465f2896fb1a1ad209c1e87bca56f814ec40b365be0bd3bc164b5095364a51",
+          "current": "9e4d3c7c84ff0305d5e1420796af54370501af68cace7d525338f138863de39a",
           "next": "9e4d3c7c84ff0305d5e1420796af54370501af68cace7d525338f138863de39a"
         },
         {
           "path": "site/en/userGuide/search-query-get/phrase-match.md",
-          "current": "d1be9edf0a26a283643c7ade24f1ba41a195d91eb96fe90c40a8f2cb4115759b",
+          "current": "17457943233b9f5596bad463b863cd4ee44f53621256d072134609390794bfcb",
           "next": "17457943233b9f5596bad463b863cd4ee44f53621256d072134609390794bfcb"
         },
         {
@@ -2620,7 +2610,7 @@
         },
         {
           "path": "site/en/userGuide/search-query-get/search-aggregation.md",
-          "current": "6ff41c984dabd215f3ab4313790fd174b4906d6eeee01f1c983c9861afcacc63",
+          "current": "1e7111ce8118c881088f4ca1cbfa9224021c753b7d6c798bdcead2e4c1f9eb8d",
           "next": "1e7111ce8118c881088f4ca1cbfa9224021c753b7d6c798bdcead2e4c1f9eb8d"
         },
         {
@@ -2630,22 +2620,22 @@
         },
         {
           "path": "site/en/userGuide/search-query-get/single-vector-search.md",
-          "current": "ae5e685f25b00e415a559c92b4adb5a2a24e0249002398a8cccef93228127495",
+          "current": "eb913a86ff22086ca668328434cf18f6294b16996808508ce9e8c630f57a6372",
           "next": "eb913a86ff22086ca668328434cf18f6294b16996808508ce9e8c630f57a6372"
         },
         {
           "path": "site/en/userGuide/search-query-get/snapshot-use-cases.md",
-          "current": "319e6652eea4079758d861445fd9edd4ee04d997d177c32aaa3ce28db5b7bea6",
+          "current": "9ce167c01184a49b2942615ddd166b7e38bf196e13b5213721c9fafbe3dbac40",
           "next": "9ce167c01184a49b2942615ddd166b7e38bf196e13b5213721c9fafbe3dbac40"
         },
         {
           "path": "site/en/userGuide/search-query-get/snapshots.md",
-          "current": "f865676272d03b610d7eb1113312bda837dfa4b2fbe18c128b277ddf92367548",
+          "current": "2b44b28fd8c3de66c1b1f3086c5f00735e69afe04fba3762e63d5db504f43c32",
           "next": "2b44b28fd8c3de66c1b1f3086c5f00735e69afe04fba3762e63d5db504f43c32"
         },
         {
           "path": "site/en/userGuide/search-query-get/text-highlighter.md",
-          "current": "cd3f46831f46fdf2b8b42254d670af960599bfb8241ffe822c2dbd7dbf4453ae",
+          "current": "023d6fa032fe89be94757a9c4fbc31e86f1ae26b81c5a34623b6c088ca1dab48",
           "next": "023d6fa032fe89be94757a9c4fbc31e86f1ae26b81c5a34623b6c088ca1dab48"
         },
         {
@@ -2685,7 +2675,7 @@
         },
         {
           "path": "site/en/userGuide/tools/birdwatcher_overview.md",
-          "current": "cf91566ce5d6e7adaff7844f19ff6e1c33bb62f04bb481e1414861fcfcf52058",
+          "current": "0c380702a3a907f29a733af53db5eab0659243235ffc9442a14817c9098e86bf",
           "next": "0c380702a3a907f29a733af53db5eab0659243235ffc9442a14817c9098e86bf"
         },
         {
@@ -2710,57 +2700,57 @@
         },
         {
           "path": "site/en/userGuide/tools/milvus-backup/common-cases/cross-bucket-backup-and-restore.md",
-          "current": "d4c737f298b7693df272cd32dbbea0740e1fa52934bf45b36214ed598e2ffeb6",
+          "current": "f20318b04476cd0d0423a777925e32dd46e694048ffc31705e648b96090e83ca",
           "next": "f20318b04476cd0d0423a777925e32dd46e694048ffc31705e648b96090e83ca"
         },
         {
           "path": "site/en/userGuide/tools/milvus-backup/common-cases/multi-storage-backup-and-restore.md",
-          "current": "cee297ecaf07711da079b85dc8e20ffe77aa1ea065434148c92f408af352277d",
+          "current": "b8f2dcef37012b881489bc8f76e8a5461e391a333a70b9eb27d0755471761de2",
           "next": "b8f2dcef37012b881489bc8f76e8a5461e391a333a70b9eb27d0755471761de2"
         },
         {
           "path": "site/en/userGuide/tools/milvus-backup/common-cases/shared-bucket-backup-and-restore.md",
-          "current": "0a4135c4725b53f8d5bda425a0cc07179d97139899b3034fd898a6167b23bad2",
+          "current": "8a8156921fb3296283a848bb28a2dd4650215686f15bf34c5b35c04ab88abc19",
           "next": "8a8156921fb3296283a848bb28a2dd4650215686f15bf34c5b35c04ab88abc19"
         },
         {
           "path": "site/en/userGuide/tools/milvus-backup/common-cases/single-instance-backup-and-restore.md",
-          "current": "c0ba6a1f66ad1a5302241db4e03dd926214e3f5f5b69192adf8333213885001a",
+          "current": "468468cad45795e264270b26346b52cbad7fdb97d5d2d7a72641a006f72a56f9",
           "next": "468468cad45795e264270b26346b52cbad7fdb97d5d2d7a72641a006f72a56f9"
         },
         {
           "path": "site/en/userGuide/tools/milvus-backup/common-cases/snapshot-backup-and-restore.md",
-          "current": null,
+          "current": "bb12258594b2a5b0c685efc056c19dc5125fce238c70a0168346d967f4e31b7c",
           "next": "bb12258594b2a5b0c685efc056c19dc5125fce238c70a0168346d967f4e31b7c"
         },
         {
           "path": "site/en/userGuide/tools/milvus-backup/milvus_backup_0_6_api.md",
-          "current": null,
+          "current": "3e090fab9f2c89ca8a1992fc76d6ff73251b62a362c1467cb35deb47d3ae9608",
           "next": "3e090fab9f2c89ca8a1992fc76d6ff73251b62a362c1467cb35deb47d3ae9608"
         },
         {
           "path": "site/en/userGuide/tools/milvus-backup/milvus_backup_0_6_cli.md",
-          "current": null,
+          "current": "54193999597aed8b515f7f57d681bc12e2fca669fb557da8377b99a3ad0ea3ba",
           "next": "54193999597aed8b515f7f57d681bc12e2fca669fb557da8377b99a3ad0ea3ba"
         },
         {
           "path": "site/en/userGuide/tools/milvus-backup/milvus_backup_api.md",
-          "current": "16435afc384814efc66a2ea096e443bc26b51ef408ded296d789c0c8f5cd8407",
+          "current": "da5a310c8712b7af8218a14b1d8a9b0fc3880d0cf832ccf96d13f37de75a8380",
           "next": "da5a310c8712b7af8218a14b1d8a9b0fc3880d0cf832ccf96d13f37de75a8380"
         },
         {
           "path": "site/en/userGuide/tools/milvus-backup/milvus_backup_cli.md",
-          "current": "35a44998ea37fc534168558d0375484e4a1871de8b0250943a07404f45bb8cfd",
+          "current": "56ba1301c7e4e60ac1301327e5fb0e35b65803263bf975a9c923b22ce2fed6c5",
           "next": "56ba1301c7e4e60ac1301327e5fb0e35b65803263bf975a9c923b22ce2fed6c5"
         },
         {
           "path": "site/en/userGuide/tools/milvus-backup/milvus_backup_overview.md",
-          "current": "ea30eacf2af40b9a5e569607f435be9a324094c9d725f8c5ad8549a44c89b3cb",
+          "current": "4ec02e9fa49a2b136bc3729634d1115328995171e79fee7a8d13c29a421c1b6b",
           "next": "4ec02e9fa49a2b136bc3729634d1115328995171e79fee7a8d13c29a421c1b6b"
         },
         {
           "path": "site/en/userGuide/tools/milvus-backup/milvus_backup_upgrade.md",
-          "current": null,
+          "current": "c03af7605ff3210d2aa7349007917bd917c441eabaed50c4739f46925f5bb9bd",
           "next": "c03af7605ff3210d2aa7349007917bd917c441eabaed50c4739f46925f5bb9bd"
         },
         {
@@ -2805,14 +2795,14 @@
         },
         {
           "path": "site/en/Variables.json",
-          "current": "e35301529baffc9b3af1d4b0e742e9ab0f32383ae46aacc10e33b44c4e5e6c12",
+          "current": "ae3ba18ff4a1092cd7e069f30a6428d8079c96f5fb479f6f310da38e662cd716",
           "next": "ae3ba18ff4a1092cd7e069f30a6428d8079c96f5fb479f6f310da38e662cd716"
         }
       ]
     },
     "zdoc": {
       "repository": "zilliztech/zdoc",
-      "commit": "1a5fbfaf08125203a62a0aedf198a15608b336eb",
+      "commit": "ebead18fec029ad7559380af4c6c9b04fd877728",
       "files": [
         {
           "path": "shared-docs/guides/Variables.json",
@@ -2964,7 +2954,7 @@
         },
         {
           "path": "shared-docs/guides/pages/basic-filtering-operators/lock.yaml",
-          "sha256": "f6f0dd35ec9376d1aee3b39fc364f46fab758010d4f40ac90c50a3b7d92fa7f6"
+          "sha256": "8eb46cbed17985e857b91b16e7730afbf7cfae0529e1ee3ef7f5e7fe84f46599"
         },
         {
           "path": "shared-docs/guides/pages/basic-filtering-operators/page.yaml",
@@ -2976,7 +2966,7 @@
         },
         {
           "path": "shared-docs/guides/pages/bitmap-index-type/lock.yaml",
-          "sha256": "4c2a4d9df552f187f1dc56d117974fd225f980cb6ce757d71c957d57636713e4"
+          "sha256": "8eb46cbed17985e857b91b16e7730afbf7cfae0529e1ee3ef7f5e7fe84f46599"
         },
         {
           "path": "shared-docs/guides/pages/bitmap-index-type/page.yaml",
@@ -3388,7 +3378,7 @@
         },
         {
           "path": "shared-docs/guides/pages/index-struct-array/lock.yaml",
-          "sha256": "f0959e11821d319865f03842e5d33382d167d27831627681eaa94afaa89f1857"
+          "sha256": "8eb46cbed17985e857b91b16e7730afbf7cfae0529e1ee3ef7f5e7fe84f46599"
         },
         {
           "path": "shared-docs/guides/pages/index-struct-array/page.yaml",
@@ -3440,7 +3430,7 @@
         },
         {
           "path": "shared-docs/guides/pages/inverted-index-type/lock.yaml",
-          "sha256": "4c2a4d9df552f187f1dc56d117974fd225f980cb6ce757d71c957d57636713e4"
+          "sha256": "8eb46cbed17985e857b91b16e7730afbf7cfae0529e1ee3ef7f5e7fe84f46599"
         },
         {
           "path": "shared-docs/guides/pages/inverted-index-type/page.yaml",
@@ -3456,7 +3446,7 @@
         },
         {
           "path": "shared-docs/guides/pages/json-field-overview/lock.yaml",
-          "sha256": "46a3d2e643092c8a45d026cb24849f336cf88a2922eddcd9c7ec14a6553c6d43"
+          "sha256": "8eb46cbed17985e857b91b16e7730afbf7cfae0529e1ee3ef7f5e7fe84f46599"
         },
         {
           "path": "shared-docs/guides/pages/json-field-overview/page.yaml",
@@ -3480,11 +3470,11 @@
         },
         {
           "path": "shared-docs/guides/pages/json-indexing/lock.yaml",
-          "sha256": "46a3d2e643092c8a45d026cb24849f336cf88a2922eddcd9c7ec14a6553c6d43"
+          "sha256": "8eb46cbed17985e857b91b16e7730afbf7cfae0529e1ee3ef7f5e7fe84f46599"
         },
         {
           "path": "shared-docs/guides/pages/json-indexing/page.yaml",
-          "sha256": "d987d936209130f7812e7c73c9adfe56a97e6405aaff2903922c3829c5cc4fd5"
+          "sha256": "04117f0e158eef35cd48ef2983134eed5d8bf63f68770b39fdf30901aa7f9835"
         },
         {
           "path": "shared-docs/guides/pages/json-shredding/lock.yaml",
@@ -3572,7 +3562,7 @@
         },
         {
           "path": "shared-docs/guides/pages/manage-collections-sdks/lock.yaml",
-          "sha256": "4c2a4d9df552f187f1dc56d117974fd225f980cb6ce757d71c957d57636713e4"
+          "sha256": "8eb46cbed17985e857b91b16e7730afbf7cfae0529e1ee3ef7f5e7fe84f46599"
         },
         {
           "path": "shared-docs/guides/pages/manage-collections-sdks/page.yaml",
@@ -3588,7 +3578,7 @@
         },
         {
           "path": "shared-docs/guides/pages/manage-collections/lock.yaml",
-          "sha256": "85a39c4f60e485bb0007f7ffcb970b5989ef9d07ddf3ff9e98f6e9e25dc8dd24"
+          "sha256": "b5ea6b5b3275167a964deb5afc371af15feab6345ffca4813974a2c884223ee5"
         },
         {
           "path": "shared-docs/guides/pages/manage-collections/page.yaml",
@@ -3652,7 +3642,7 @@
         },
         {
           "path": "shared-docs/guides/pages/ngram-index-type/lock.yaml",
-          "sha256": "4c2a4d9df552f187f1dc56d117974fd225f980cb6ce757d71c957d57636713e4"
+          "sha256": "8eb46cbed17985e857b91b16e7730afbf7cfae0529e1ee3ef7f5e7fe84f46599"
         },
         {
           "path": "shared-docs/guides/pages/ngram-index-type/page.yaml",
@@ -3708,7 +3698,7 @@
         },
         {
           "path": "shared-docs/guides/pages/pattern-match/lock.yaml",
-          "sha256": "f6f0dd35ec9376d1aee3b39fc364f46fab758010d4f40ac90c50a3b7d92fa7f6"
+          "sha256": "8eb46cbed17985e857b91b16e7730afbf7cfae0529e1ee3ef7f5e7fe84f46599"
         },
         {
           "path": "shared-docs/guides/pages/pattern-match/page.yaml",
@@ -3796,7 +3786,7 @@
         },
         {
           "path": "shared-docs/guides/pages/rtree-index-type/lock.yaml",
-          "sha256": "4c2a4d9df552f187f1dc56d117974fd225f980cb6ce757d71c957d57636713e4"
+          "sha256": "8eb46cbed17985e857b91b16e7730afbf7cfae0529e1ee3ef7f5e7fe84f46599"
         },
         {
           "path": "shared-docs/guides/pages/rtree-index-type/page.yaml",
@@ -3920,7 +3910,7 @@
         },
         {
           "path": "shared-docs/guides/pages/single-vector-search/lock.yaml",
-          "sha256": "80d81fef9707a23247208e04b8a3c8bd9e8234de2dd96789e77af6ced1a01e09"
+          "sha256": "b5ea6b5b3275167a964deb5afc371af15feab6345ffca4813974a2c884223ee5"
         },
         {
           "path": "shared-docs/guides/pages/single-vector-search/page.yaml",
@@ -3936,11 +3926,11 @@
         },
         {
           "path": "shared-docs/guides/pages/slt-sort-index-type/lock.yaml",
-          "sha256": "4c2a4d9df552f187f1dc56d117974fd225f980cb6ce757d71c957d57636713e4"
+          "sha256": "8eb46cbed17985e857b91b16e7730afbf7cfae0529e1ee3ef7f5e7fe84f46599"
         },
         {
           "path": "shared-docs/guides/pages/slt-sort-index-type/page.yaml",
-          "sha256": "89d4a98d62d461fcead08262ff31c5c0733a7c103fb7636afc42f0df5c833b6a"
+          "sha256": "8a2d5056b1cd9dd563b970c0c7580da33e22894806180a84d26c76527b53a5a5"
         },
         {
           "path": "shared-docs/guides/pages/snapshots/cloud-backup-link.md",
@@ -4365,7 +4355,7 @@
       ]
     },
     "dev": {
-      "commit": "6575079f69d347f18f75abdd424adbccda1238cd",
+      "commit": "a44840f05cf2d27e2bf0144bb33ae43bcd2f2fc6",
       "files": [
         {
           "path": "content/en/byoc/.gitkeep",
@@ -5117,7 +5107,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/get-started/faqs/faq-backup-and-restore.md",
-          "sha256": "a6c5ce75d597dc16870e0e25ee87411cca55fb060777aca44a194c6bc8bdcac3"
+          "sha256": "0f00b6f0eebc7c3bbabca3d9c1b96cd05f8ce380520fbe8e41e374210185384d"
         },
         {
           "path": "content/en/byoc/tutorials/get-started/faqs/faq-cluster.md",
@@ -5185,7 +5175,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/access-control/access-control-overview.md",
-          "sha256": "108d59b1d50654c28f468a962f9e88c751b0cf7f3369f1326c33fd44400716a4"
+          "sha256": "9688041d3b8662f13246d4d6521747be316eb1bbde674c3c1abf0814dff65bd1"
         },
         {
           "path": "content/en/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
@@ -5197,11 +5187,11 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/access-control/manage-platform-roles.md",
-          "sha256": "dfbf26310b4d4ef06a324017ba3f3a6bd93eecbf0c414d13be958bfad47ef743"
+          "sha256": "cb8c136d50db6a79e3ce6e57ead0875a63c9245804b42065e8f2342084423726"
         },
         {
           "path": "content/en/byoc/tutorials/management/access-control/manage-service-accounts.md",
-          "sha256": "732af468cd0c1911194d16e6a40b92f8e891effc30fad03bed1375b39f65f09f"
+          "sha256": "b279048bdc7e6bfd1dafea5ffe039add0e3a8b83920d1b0361d4ce250b7dbb10"
         },
         {
           "path": "content/en/byoc/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
@@ -5209,7 +5199,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/access-control/privilege-reference/platform-privileges.md",
-          "sha256": "72e1836f971b52fffbf05d13dfc64df2284f2ca671bca6e780d0d6ad942dcc01"
+          "sha256": "ead75a95a781f746188340a7c05fa6c93ac1145ada807f9e636acc0d7b66bd39"
         },
         {
           "path": "content/en/byoc/tutorials/management/access-logs/access-log-overview.md",
@@ -5244,12 +5234,8 @@
           "sha256": "791695831d02ce52190b457ec4e25a4d75ab3bca5ffbc61d680656df4617bf65"
         },
         {
-          "path": "content/en/byoc/tutorials/management/authentication/manage-api-keys-next.md",
-          "sha256": "df2ccad803455b09464c17a2a150cc78bf3516a9d86fcb25487bc1abeeb2ae07"
-        },
-        {
           "path": "content/en/byoc/tutorials/management/authentication/manage-api-keys.md",
-          "sha256": "54148d4179aaf26c5b7ba06baaed0ab310fec6231fda71ba90da463b7bc4c43c"
+          "sha256": "3c7bf84e17a539efbdf9905a92e9dbd5ec0a44bae4e3ad53ea37b6a64a08494c"
         },
         {
           "path": "content/en/byoc/tutorials/management/authentication/multi-factor-auth.md",
@@ -5265,7 +5251,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-          "sha256": "268cc86f3184846c4360aa4ed6809b1e6047a8de5d5d9112c3430ab05f14e2a3"
+          "sha256": "46d039e283df2d28bdb09c92895a8dbf3deb50f097b6fe9944d7efb26663d968"
         },
         {
           "path": "content/en/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
@@ -5333,15 +5319,15 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-          "sha256": "67ac316ce312f30024ce87a8fcca0ed3dde5d5939c60ec87f26e77e94ca57e1e"
+          "sha256": "407e47b2aabff7a79502e1e76993d3612dac159264f6d5b3ce10253a78d65d5c"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-          "sha256": "49ef06020b3a91c1c912d5e0a0ab07b8584ca09e1828aaceb846d20d1e2d97bb"
+          "sha256": "3430725913791950419380a38c2cf3d072f5a771e6452d2db72ff0b193d8c961"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-          "sha256": "50aef47d38c347d5d8f0c150a6ebf1692ce6d318363aafddbc62fd5e9766a235"
+          "sha256": "775bac63457c4851d159fb49b9bf8aa1e91b8b552a42ab4541a3ed9110ca0820"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
@@ -5369,19 +5355,19 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/free-and-serverless-clusters.md",
-          "sha256": "858a7d040b3ea9d7bfcf4bf9d001826384fabb677776e7a67ffc43114ac1a3b8"
+          "sha256": "4df1fcca862bed776855f808c92aeddbfc3f450f14dc88ce40d40fb0dbe67eff"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
-          "sha256": "88d2be319aa956eb66c4a376c497b11069461e5925f09d6f1b2e1ed0321bb4ab"
+          "sha256": "b29c8de7b1728bf4e8b3f117850bad76742ae686f8386ac72ebac0909c7945cd"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-          "sha256": "0a84b5f4fd0349c2416683c5aa8182fa37b13f39e2b216da60e4914d8c3f38f9"
+          "sha256": "78c57967d3b344e434e08bd946b3a8641da7f963b1af503dee8877cdfb95785a"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-          "sha256": "60badefa77c93c89ae965c95b434e3abdcaa40531224e7a55a977dcfbc3a013f"
+          "sha256": "52c7ded730efc1b8f6a998fb9c310c121922eec26fc77f9d34e148807614bb15"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
@@ -5393,19 +5379,19 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-          "sha256": "a46ffff18712b3b2cbcf7c8f488205356db591d061aea192a388f7a64ea8ac40"
+          "sha256": "31486de0e9f0768b9fcf31f628dde2c4f3cad2a13f1468bf80dfd038d7f3f196"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-          "sha256": "ffe681400453e466b7b3b90268cc1d91bece1702f6c7abf95b8f4cb260ac9771"
+          "sha256": "c70d8e66ed94b0d27d69d8eed8ea700838fdd76fe60b53ba80600a81ba0f71a6"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-          "sha256": "5f7f2f59e7a67e3fe6a0200a645a2a43bf3cd8d7d7ac9e032e7e435c2b0d15a0"
+          "sha256": "e3646fe7f65a82d3989703bfc7c862396eac44f9aa9605384e4ff0d969318c9f"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
-          "sha256": "62e4f097a749a6191f47452cfebb2cbceae9f57ee3da94ca5f901a1f3a728b7b"
+          "sha256": "da79c45c91fc9c45a79a67c2e852acf3345ff456ee62739ebf2abcaf02bd0acb"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
@@ -5413,11 +5399,11 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-          "sha256": "32cba6a1c0e7e531b5daa32307c92154917b1ce98a40cb1c2d07bec01aac6d44"
+          "sha256": "21a76149c1f5e9d4e159030c228dd020287853782d9cdee8f882266edf7ce8c9"
         },
         {
           "path": "content/en/byoc/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-          "sha256": "1b6cc9f921d5c3fbf02c1eb45c68ce33d5986a50f32c22751342fd7c1c8e4a52"
+          "sha256": "1ac3e35801c778cfaa438eeea54ec6cdadcb26e44c0f0a29d12f81a21d712bd0"
         },
         {
           "path": "content/en/byoc/tutorials/management/cmek/aws-kms.md",
@@ -5437,7 +5423,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/identity-management/identity-management-overview.md",
-          "sha256": "1c42354162dd3b86a02a9e6d11b660ad0150dfea963bf9e7d5d04566695c05e0"
+          "sha256": "323ad956ba25cb1d7bae564b4f1b819758b5ecc610c59cd29211af17bd88397e"
         },
         {
           "path": "content/en/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
@@ -5449,7 +5435,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/identity-management/manage-platform-users.md",
-          "sha256": "359f219e3d9e4e492ce964c6daa2b3c2d8bebb0396713d914ccbbaa00f267ef0"
+          "sha256": "878bf03d4fc6c1924a410ab8750cfbcbcd5d53105563970ce31bcad3d943baf5"
         },
         {
           "path": "content/en/byoc/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md",
@@ -5509,7 +5495,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/management/limits/limits.md",
-          "sha256": "5b2fcdf5f38c0572b6c4c2c0f0c40687edc96e4597aca5cb663329afb7911b1c"
+          "sha256": "8b742607a259bfa48afcbdc80730804d96b5bdfe1f512e6ca608b6988394af21"
         },
         {
           "path": "content/en/byoc/tutorials/management/metrics-alerts/manage-notification-channels.md",
@@ -5597,7 +5583,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md",
-          "sha256": "3eecc8a4cd55dc4293f5af84fb86d228957ae448cf4350fe470f3bbc7885465b"
+          "sha256": "04194b87cb4b32ba646e973f73461f426c925f3c00ad6012b4d6dac75bd42b15"
         },
         {
           "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md",
@@ -5657,7 +5643,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/tools/terraform-provider.md",
-          "sha256": "484526e734fad396112fe147bedf9d764523895be4903316938879d91e35bce6"
+          "sha256": "79301ef9f2c675d67eefc391818ddd211fe5f074b05f3613109e40aecadaacb4"
         },
         {
           "path": "content/en/guides/.gitkeep",
@@ -6377,7 +6363,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/volume/managed-volume.md",
-          "sha256": "6423c232faca1a297e981d8dfb374dd1b4585c2438fd44e7eca83495b8a50707"
+          "sha256": "8a2b832a059c6308c78dfd743b622c62b2408bd6ead7f39f7e92b0349a6651d9"
         },
         {
           "path": "content/en/guides/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md",
@@ -6409,7 +6395,7 @@
         },
         {
           "path": "content/en/guides/tutorials/get-started/faqs/faq-backup-and-restore.md",
-          "sha256": "8b3855cd2fb41085a6e603b25cdd13022d56ca51d7b7e1ab577176acf26b0551"
+          "sha256": "af7a504a2bdfc7106b7b1049e5e4b417ff884b1d1b00ff895ff7031b274b6103"
         },
         {
           "path": "content/en/guides/tutorials/get-started/faqs/faq-cluster.md",
@@ -6653,7 +6639,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/access-control/access-control-overview.md",
-          "sha256": "d0532b9dbe3794292c6d6dc5f22df7fd743c970eb4acc9446e0ea6cac33e2cd6"
+          "sha256": "1ede95c3783df4d422ccc3887a441e32ac6295884fbd62c49f6cccf13e93a51c"
         },
         {
           "path": "content/en/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
@@ -6665,11 +6651,11 @@
         },
         {
           "path": "content/en/guides/tutorials/management/access-control/manage-platform-roles.md",
-          "sha256": "17c19f382a782f73b3172e3143a1f64e079fa83d72772e2c78f539b1cad437d5"
+          "sha256": "7e4b9c19eec7d593a20e51e94cf5215c1002cf6842a38254a7529b3643b6e87e"
         },
         {
           "path": "content/en/guides/tutorials/management/access-control/manage-service-accounts.md",
-          "sha256": "aa8d3ee7240be7e1d6796b8efff24a662e11f08fa8c3954ea4a71a14470ca2f6"
+          "sha256": "70fa3cc12715b156ae845fd928286af99f79dcfb87d1dd320ecb3c872118852a"
         },
         {
           "path": "content/en/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
@@ -6677,7 +6663,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/access-control/privilege-reference/platform-privileges.md",
-          "sha256": "0ddb4638c295d21b50bdbd5997cc01e95973948bf21712225ca15ecb74bb6fbe"
+          "sha256": "7d2fcaa2e78668ad7a937d6ad9ed182ee63345178849c0cbd49babf54d7186d0"
         },
         {
           "path": "content/en/guides/tutorials/management/access-logs/access-log-overview.md",
@@ -6712,12 +6698,8 @@
           "sha256": "3ecdfbb6003419d40905be10fd80247ea6b01144c3af031e398ab4722e14e08a"
         },
         {
-          "path": "content/en/guides/tutorials/management/authentication/manage-api-keys-next.md",
-          "sha256": "781a8622ee1392951c23d396ba4a9f800a0d5950a7d989de3694dec34d99f814"
-        },
-        {
           "path": "content/en/guides/tutorials/management/authentication/manage-api-keys.md",
-          "sha256": "f2617f9ca370c179f13931356bb6e6c910f135eda45e3a69ef0dddbc9b81ec91"
+          "sha256": "ad009d718b01c4273661d9588993e73ea82b7659221267f6e2789f2035aa7a19"
         },
         {
           "path": "content/en/guides/tutorials/management/authentication/multi-factor-auth.md",
@@ -6741,7 +6723,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-          "sha256": "df7aab2a11aad8b2f06f6f9aac8d19ee099fd62b8b9c77c4e8e8ea84b3f39db4"
+          "sha256": "bce7710364e5ae6c66f7b4b5fea36579ec8420c47d552d03a05196729cdb2dfb"
         },
         {
           "path": "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
@@ -6825,15 +6807,15 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-          "sha256": "d41f35ad08e471e96e204e5e66848725e42a129f36c93cba6ccf7fe6a9d8fff6"
+          "sha256": "557125d0b44eba6afaccd7ee9c3b22c9aa32131f47f017d1ba21499a991aa4d4"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-          "sha256": "de43deece5edb8bb09184c3804bacddc68519dd35aed47e0c1a832c6472b286f"
+          "sha256": "a9224ee07475b41dff1954f1ec3372bd9d76a2307141862f1374359e2a30a55d"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-          "sha256": "fafb439d22bac1bee1c35cfb591f234c002f1c9d22549370e89c2d541afdde92"
+          "sha256": "5e58dea15e89fd8b7822e4920b267187a182e4dc2a31d681034b20e46c31e6be"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
@@ -6861,19 +6843,19 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/free-and-serverless-clusters.md",
-          "sha256": "51e30b13520931f145d5b67604ba53d1185d36a01df41963461a976c6a373b81"
+          "sha256": "cf29eb1c7db28d8f0dabd15a9ac273a23a2f4f7d5eaa713a98e3b5b67127201b"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
-          "sha256": "2774ba3a2848860a35f0f0a86e287e948115970efcbcfdd439db75e8fd1e3bd7"
+          "sha256": "0a0dccf2c6ec03a763e370b5bdef32b0a0dee01dedc7c66d950780069fbc36f9"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-          "sha256": "eece1e083fe607bf04ab67d5dca0498e5e166f03cfb2e32e9300fabf8bc8712a"
+          "sha256": "ab829d78b9c1a1b35dc40c22c0646e3ebf108d7e74120a8aab4c011dd082adcd"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-          "sha256": "6c2ee0430db163b97495cfe6bc07dfab1df7740c9f2cb6043777d00289107d68"
+          "sha256": "8c1201d00ca86850e0a343c31a0961eb90f999af37909d1642b726a2a42fda29"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
@@ -6885,19 +6867,19 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-          "sha256": "1d2508b6e1a80fcd6db5c8de6223185847fa38f2c2ee59836fda6c6d44a8cb56"
+          "sha256": "6ba7e7b2c2f306575b990b73c7c121f22ff651b5a46f8b2dae6bae10c94e4ea4"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-          "sha256": "ad9f005834ca64ec0078c37662ac5c235e88e7a9ac47f5d5fd439438fbd4bf19"
+          "sha256": "eeec930f3abd95fb22ca1748bb87bdf4977ae88f309c0657a8309efb0531fdd3"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-          "sha256": "95b354068e720206d5d35b9aae788a8b3037fe26d70996ed21f26094fb760b65"
+          "sha256": "e24ceed2168f17e36b34dbbe1df78eb8b83d857b70de00dc03bc6f2bf3e7d240"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
-          "sha256": "903be0e460d4df3343211f391cda9b84276eab5235d85cd050953457dfb4a38a"
+          "sha256": "33badc5a32fa4edf00ce61599007f26feeea80b6f5e722230ddfd6d5b70dc7fe"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
@@ -6905,11 +6887,11 @@
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-          "sha256": "d56f49bda329044308cfa82c5bb148d5d1ce37eba2522da7ac29c3d3936ba2e7"
+          "sha256": "8d5c4ac203aad543438d85f3d8f71017998c04ce5801312b69553371ed002129"
         },
         {
           "path": "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-          "sha256": "f8b5c0d48e754197f037498aca9affa37ae2e4f38a951cf9643d19483cc23807"
+          "sha256": "9cd897a0b5cdecf0ad5bdffcad9852a467025585e8d47d4d252893e59c264100"
         },
         {
           "path": "content/en/guides/tutorials/management/cmek/aws-kms.md",
@@ -6965,7 +6947,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/identity-management/identity-management-overview.md",
-          "sha256": "74492feced7976b7cec9b81933192a82701c8e7642842530d1db69c0f364e7af"
+          "sha256": "9f2de9802a9b1d70c06188ceb0e606302d7c7092844f598915baa779fd649cf9"
         },
         {
           "path": "content/en/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
@@ -6977,7 +6959,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/identity-management/manage-platform-users.md",
-          "sha256": "b1cea9788ce727c379dce17e0da3b2a03aaa1b13f21b57850007c46af41760ed"
+          "sha256": "510a38202b5c0a13be6a0f883fba3ee2b2329c7407ac1d63cf3cfd177be88d60"
         },
         {
           "path": "content/en/guides/tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra.md",
@@ -7041,7 +7023,7 @@
         },
         {
           "path": "content/en/guides/tutorials/management/limits/limits.md",
-          "sha256": "c65aa5f417db15103d0f2304316dfcd0b2289e32b957aae857952363392740eb"
+          "sha256": "f67943a4c2ab28f86ddb2332592a55d80cdf0ddae8b9befd9d0bef66681b18b1"
         },
         {
           "path": "content/en/guides/tutorials/management/metrics-alerts/manage-notification-channels.md",
@@ -7209,7 +7191,7 @@
         },
         {
           "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md",
-          "sha256": "b2659d56a535c0a30d26fcfadf5c0405b5c48926008c70660bd11d91733478b0"
+          "sha256": "b93e23a253b2a0544d25c1a2976dc42cbfd2dd343d842ce91d9ae40448cb29a6"
         },
         {
           "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md",
@@ -7281,11 +7263,11 @@
         },
         {
           "path": "content/en/guides/tutorials/tools/terraform-provider.md",
-          "sha256": "ca624420e1a031a48c8a05968d8ab3ba26295654b219602261555b6cc06b1f4b"
+          "sha256": "d7cf30d2f451e169a8f214051dac05ddb00eced29aa23e3617762edb038f63ae"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/_publication.json",
-          "sha256": "1605a83dd76bbdf7de4fb8551c54937b37555574a88ded42fc0fc0dd42809a89"
+          "sha256": "817d906384405529467530e2e8a5f5d95d94251b7ba741bebfbd14b6b6359006"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/active.json",
@@ -7293,387 +7275,387 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/add-fields-to-an-existing-collection.json",
-          "sha256": "f35a89827b47b445a905768797098ae9969e2d81f7a646cdf09f2bba1a6e30cf"
+          "sha256": "f3666a1d02e93ced954687d0e307751ba0a2023f6063b08c2ce4ac0cbb46f2d8"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alphanumonly-filter.json",
-          "sha256": "29c9599618e202b8599ba2a2d9d45b71b1d11fd6f2c9daa7e9ba7b034e651d26"
+          "sha256": "59a98a6aa7aaaf0398a843b2500248685b7b84a26c4b6c2696510ff42d645611"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alter-collection-field.json",
-          "sha256": "8817b57cecd49a926316078ff2cd9360af2db1d6e444ba1a6a9446e3e5afa537"
+          "sha256": "79ed55b221baef6dfa8d00acf3467487fb303ec4c1064528ed2a2a00e238249c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/alter-external-collection-schema.json",
-          "sha256": "be70bf94bc892a80814395a3597fcf2e2b7a4c49c92002ba72e91c33853960e6"
+          "sha256": "321fc0c4adb944047be39dc276abb24d779df7e3d3d0f7264abcb6cf5e7266f4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/array-filtering-operators.json",
-          "sha256": "fbea2159c0f3f6284f00a94c772ddbd81c14de3f2864c1f44b6061c0bd034264"
+          "sha256": "b072b47cc3d8814d6afe47f73cc961fae3c197ac5a820e59860094b4c609e9ef"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ascii-folding-filter.json",
-          "sha256": "540ff489615fb0ce37c4bb6d4360b297f55765212e82a3af8e0dd6d84889eacd"
+          "sha256": "88e76c8b3c0867ec4d0748650de459e2260e518a987293c01e8e3de12b7142a8"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/basic-filtering-operators.json",
-          "sha256": "36a75935ac503b56c9504fa5f715c646238e89c37e6f30f8ebed6093e9a9c285"
+          "sha256": "dd5398e448a149119c7317c7cae32f66fe53eef35ec60460f5683ff781efe11a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/bitmap-index-type.json",
-          "sha256": "fa9db5b31f26751b475b4f1a2050f78dfd168b92d8a8f2a02e8cafac88e4be0e"
+          "sha256": "4ad61643856624f22bf4fa40d45d4aeb45f54bbf7f065eb557352d139a773490"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/bm25-function.json",
-          "sha256": "d5de85bdf571a7f54b7162bd31c98943dfde555585436732e139c97177f86aed"
+          "sha256": "7f9dd5afbe425aa6fb8dfb1923f918bd86b587421bfc4bc43dcbc4110084bb20"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/boost-ranker.json",
-          "sha256": "2174a3a09dbea73c0cb833127075aa3ac261872a5da164d33cabbe95806387c8"
+          "sha256": "5f4a8525694cf21ddb1d9f1d29e8f699ec24627617b1027017cef71dd813238a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/chinese-analyzer.json",
-          "sha256": "71e8a1d34344b47df2c2c07988b764d9395bd6c62b177c58d4bc81307b0e447d"
+          "sha256": "6cb88d2427c203cfb737fc02f3e3009a957f47959bf785af22c92eba01870165"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/cnalphanumonly-filter.json",
-          "sha256": "2b71a6cc46d033cb4b1a9fee291b354e1b1308270048295a3166cd6f29be653b"
+          "sha256": "f351aa795f09dff585cddfc230b504d47066938329c22ed76f869ba6c2cc3616"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/cncharonly-filter.json",
-          "sha256": "c6ccf52cb180eae29a7a9cf12b54e7471d396cc453f93578658ecb7059eba541"
+          "sha256": "c32142dcdf6e5203ff09ed11b1c9609a5ed5be594fb8d110b07c2a3c0af2115c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/create-struct-array.json",
-          "sha256": "be6722a74c929c046d662087ef15ec60524c2d4c1a4ef8cd9cbd56365cbb5109"
+          "sha256": "be2c859589a9b4e86ab05137dbacec69b96fb57431f2f565a660c41ffb17a6ef"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/database.json",
-          "sha256": "6ea73b1b544912274253acacab5944a197cb4228b07797d0932aa7ae88647ff6"
+          "sha256": "207f69a8f7c249255d3c0ba3fb903c7de65f322b85244cfeb3152cea257247fa"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/decay-ranker-oveview.json",
-          "sha256": "72d1e3e3d5f475286621649a15c3b630ab50b4457788aa70f568188362d7e5bf"
+          "sha256": "a08833c900f18681cf83f93e9d805c3163cc9c6c531471cf81685babe96c201c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/decompounder-filter.json",
-          "sha256": "a5bf57a8cb968b73248f1cfe9d53f6d384f506539522d4f10ee31c63ce5ada01"
+          "sha256": "d4f7aece045754e4893631f4fc8499f8c631a3e47d16deeb5c8d0bffdc4e0837"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/default-fields.json",
-          "sha256": "823693910e190043c89d577b50ce3f5325165c8df75c44865c49b23784ec311c"
+          "sha256": "a02036437598004818b35bc2f611818865281cc2624db412f9fc1710a5d821c5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/delete-entities.json",
-          "sha256": "4f946ad520bfbfd0d349108de148b0a0f650e68c4fb7977392695996b8177029"
+          "sha256": "51d8bc8f3134bab2a2be4e60db22387d6cbf81d6a9cd4392b9155b11e9990ca9"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/drop-collection.json",
-          "sha256": "184ad3b2af4620294ef457532baf117ec197510a6ee4cff1736d9694a87dbd07"
+          "sha256": "18d19124588be5e1aa5d0f34a34fe41aec0244ef1fe002f68f927f6336ba6865"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/enable-dynamic-field.json",
-          "sha256": "a39f8ef832c97cf29ed6c9c73dc6bd208712627e3eeceb215e14f1e89f091600"
+          "sha256": "410ac345741ecbf0b28b5de911d1ad46fbfc626d760a11842d20816f5c3aea04"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/english-analyzer.json",
-          "sha256": "9acf6aeaaf079e5807a2c340286a9896a1ab428abb7cdc5f954d9ba6c0fdf441"
+          "sha256": "3fbaddbb505366c6e570beb11b1277cc90529f844aba374c2d496944a4e6d649"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/exponential-decay.json",
-          "sha256": "453945dc537a8fc7486e746e0f6875515a413a7310383e96e5e9576242504551"
+          "sha256": "220cb8f02fcb53e13831293a0294b8a84a9d567a070409fc6f5a3cde2de7b1d7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtered-search-with-struct-arrays.json",
-          "sha256": "f8471bada3a1024e6ad9370eb7dcb02bc215f733f057280d1826c7e41b119584"
+          "sha256": "7334ee156860fdcaabdeacfa5c825ae4032931ce01f8cd39215c91697776f264"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtered-search.json",
-          "sha256": "096e28f26f12e49e8998e66871ede47a2a675ae727c5bb4d71cf655d7bfd6030"
+          "sha256": "ad3252f82c55db9cca989cf25e59a8e9abe01699ac37e1c017cea657c9506942"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/filtering-templating.json",
-          "sha256": "0a08fccfa46f0ff8622fcd1641b527c959aedebe2eb9d6f2c983441f121e8d6f"
+          "sha256": "f7b5eb641694d7b37b3d50faf93129959d0b316867501b5b7e1bb8c36ce6e2b0"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/full-text-search.json",
-          "sha256": "0a28ef46b6bcfdd2224d72c62f09fc7f5335cb9c8f0ade5b955ddb3692c45487"
+          "sha256": "4b3e3078568a7ebdb4e2e26902c5fd5c756cfbb39c4a459631397e74dd1b629a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/gaussian-decay.json",
-          "sha256": "07227727d3b1dc77f954ab5c381dc0103f0c71561f1b3649fc26e7f76cd72628"
+          "sha256": "903d1bf87e8c180e21512017525607473428f79393a7cceee527d7491e40c95a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/get-and-scalar-query.json",
-          "sha256": "0012d2cd5cd20a9377633019d75d857244c75dc69cc9455e56391a3f87a4ec6f"
+          "sha256": "0594f6eb8297438a3bc6268fc31eaf763c44ec9f55625df526dd3180844a567a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/grouping-search-with-struct-array.json",
-          "sha256": "331d8e82468323164c8894f2b5475bab12b6deb736d4a8884ab44c5e44efc24b"
+          "sha256": "fb47d8675238b9051ed6b72228aada98eddff8e7b1729daca9c025b6782e2a2e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/grouping-search.json",
-          "sha256": "91331e7fdf902fc6aac33d5c79cc7765ad0ebf44f140db15bd9ae420cb38b2d0"
+          "sha256": "79a5de895dde361e0e5360303ba4b4b1902f845f379e496ac697afbfb860d932"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/hybrid-search-with-struct-array.json",
-          "sha256": "9a1fe674c0e224fe7a341dd7dabf28117e206e1ad42463668ea8d87b2edc8360"
+          "sha256": "b08a6506e9d564041f88817e27fae4833d6f01710c25110def2285041bfc9f13"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/icu-tokenizer.json",
-          "sha256": "10900a9eee5a5a62e75d5dba66fd9546187363df40665a872aceeab62ed5ba84"
+          "sha256": "32f029a36068ae2f775492f2cbe98e7ca817a853ffb91cfe8c87f81d6eeae187"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/index-struct-array.json",
-          "sha256": "88993547c45d68cfb03d2ec20c235a5c601175626067f4a67377844885fbfd6f"
+          "sha256": "16c143bef0e9f179f56548489e410fabf6aeb863e045d388e7950f6b81b8d0a1"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/insert-entities.json",
-          "sha256": "be6f90d4d7a0e752ba386c9613ceb8b2ba5bb9dc14f2b1dfc8f972722883a092"
+          "sha256": "5790b911558241dc978635e5d5163f7dc4b6c812a2871c25f118e7e984f1e0b5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/insert-struct-array.json",
-          "sha256": "e63fcc5a5bef6db7fd33a1fb296537b13da443933b322bd83e4cc3348f38c6f7"
+          "sha256": "983bfe3619b21d3986289332ec41e63f6cff2448dfd7bf32b6d459002a5122c2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/inverted-index-type.json",
-          "sha256": "5886d7acc3b60e4f9d126a82e43c62e402ab5aad1b0ce5286841ea146bb56d2d"
+          "sha256": "6b212651487400b99ac6ed9d413eee2f23f4a88c63c5287e5dfe69cb6a6889ec"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/jieba-tokenizer.json",
-          "sha256": "a181fefc2b626539c357590aa1f0e185257e5984025e5b015ebee50c847c3ca5"
+          "sha256": "1194cdca482eaae512c900211b644c6f71b963161aaf32c455a912cb6922bf8f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-field-overview.json",
-          "sha256": "ea2ed2b3f882f20bd2be1ba4883030030c7eb6870e1c7c22b548b4462226fc5f"
+          "sha256": "9348245c81502beb37debc26a5c3429e48d6ac1ccd2474a58949c7f02ed7a2af"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json",
-          "sha256": "0fcba504dd005a5421ff64916275642a559dd5423fddeb94d0a00c36cce67cd6"
+          "sha256": "50ab415f1cf726f8ea89b5ef7063243af737e713902267e5c17a7a73a9ed1f55"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-indexing.json",
-          "sha256": "4a7a99e5fc37830bf770fdeacf21aaf66b1d12cd4cf8d50dec62d7904af0e0c6"
+          "sha256": "65c133c3122ce4ab96e7352f158676556cadd6eb3fb5f3e8e522cd895d2b61b1"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/json-shredding.json",
-          "sha256": "5371ce099a197a4fefc60335d006a9e83b13cccb02a282c6e986714738fb6d23"
+          "sha256": "07f8e7d06e263637ac535036e4608265510bae0866e7589525af394dfd572030"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/language-identifier-tokenizer.json",
-          "sha256": "1f6e976bab603676765b6112b289d2875cad897bf2d2c1fcfa015679997fe552"
+          "sha256": "113ecfeda19c010018e529f754d5cc895fc01d549d639da33137540350858a7a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/length-filter.json",
-          "sha256": "ad543f5efac5bcb7d0f0c7a850ff4825eb3e70738d636401e4f00ce1fce392a0"
+          "sha256": "622a6b72157f012798e651e70b628d8dc26f00a63bc1a730a526158c13d14fda"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/lindera-tokenizer.json",
-          "sha256": "b727033eacf14ad51dd2e48f44e86f7497e47ce4af7b99caf940853b00b9be0f"
+          "sha256": "f79554b3a3f4b23a227299fb9ca52c472564330e6631a51939d5b45b688c706c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/linear-decay.json",
-          "sha256": "bbaed32cb2e192ee0b51de211856dcc125d0428671efab8f397b9caaab09b13e"
+          "sha256": "ce5066bef80f6b423b5ea29ceb9896848a0c851eb75db561f4cb46690b921736"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/load-release-collections.json",
-          "sha256": "8f4f5308e952a1f458002fdcd1c7a56226ec3cf6444362a91c1ad75b5436a13d"
+          "sha256": "87d69ca62120a242a44a6d6f775a9de3a3fd80871842d5f2ce9596a8167fccf4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/lowercase-filter.json",
-          "sha256": "44628c13e8264bb9aac825fe7b8d083bb8596612bc44247296c3cffde267baca"
+          "sha256": "53a4ab7a6e8249abfa8ae523bfd302e18a7ffc793669d344b0e9ae9ff8689423"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-aliases.json",
-          "sha256": "6d7162e680bbf50dcd5e9b82ff4146cfe25ce785b2ee234c177157428e0c3f1f"
+          "sha256": "7e61d928ff7a19cf023569cd2d6abf23b337b61ee5d6a05a709778c2f28b4e1a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-collections-sdks.json",
-          "sha256": "a5cb3c7d46b1c8c84ac4fb0ac817fc2e423e2c942506cabc7a2a7b510ffbd0fb"
+          "sha256": "58d52d7047d02bdf41857e38ee30938afb994725c202cc2ccef4a8c631860558"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-collections.json",
-          "sha256": "78a22893483318ee0eda22fe737bd9a0dfd053865db83c619672857a70e6334f"
+          "sha256": "e33ff6d9caa163279de920173becfaacd0231880473d89485275781bc6a35788"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/manage-partitions.json",
-          "sha256": "41354806b9f8c2d23f7ec7929e8fa59db5b82a6900e915cd4cc7c6a9c52651d9"
+          "sha256": "8a677bbd3970df9b72038f6a65c766d7aed59be13fc5fbbc584f9efdb6433de5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/modify-collections.json",
-          "sha256": "6b02e627954bb1350a69dd2646285ccffc556a3ded280416568e05998ee894ae"
+          "sha256": "62a0026a3709684076159f30240970fb2ea8adbcb769f48555ab7fb647b0a9cf"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/multi-tenancy.json",
-          "sha256": "ea0bc19dc3618ac3800c82dd963a45c2ea45b8a5bd2c73cac5f3878ac1bda82e"
+          "sha256": "c4f746443b072434ce5b1a8d57b1a7a76f3439c81a31f4084fc500cb33e17a16"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ngram-index-type.json",
-          "sha256": "880a92db83096c3e6c4dae265278b66875a64a0955f488e648a5bbc519a255dc"
+          "sha256": "5fbd5a9dd6dd4bf65b7dd314bf0d68cd0a03021aea6f538e41d0228f41a00e97"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/nullable-fields.json",
-          "sha256": "c000de96897e263ec3e9f159d26a758c9b1a13c3adcdc662ea01342efc982ec8"
+          "sha256": "650c573b0eea2159588c0288da3ac58c20a9d4e68b4c084f3e49d1c5655333a7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/pattern-match.json",
-          "sha256": "beba11f05c0bc7226c71b606f5494b6560f69b2762951240fc116f92f969ca45"
+          "sha256": "9c58672be37d50c676935ccbaa8dae1b926f03982606d06cd162a5a18b6be591"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/pinyin-filter.json",
-          "sha256": "5788f532809c7bdb950c88d8208e0f7678c6b0215e5f5f48b0d6c2745e038bea"
+          "sha256": "20ebdbbd44bbb38391348877e6371b0c8f6e6d24f0d35b142c45182a8fbe3f33"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/primary-field-auto-id.json",
-          "sha256": "a557ab91f071f88d5d2b768e45b477b831004c1a29f87371e58eb506319fb0f4"
+          "sha256": "7ab38def146e3d35b574786cb43b442d764f03c45ec77e2a915f125b340ecf63"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/ramdom-sampling.json",
-          "sha256": "1e0a8ecd5972ef785c145ab9c63c6d339437b0c00a033a7d90909dfb6360c675"
+          "sha256": "d078d83441755d089f141b3fb46a283e46af00aee4c5821c7046d9ad9b483832"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/range-search-with-struct-arrays.json",
-          "sha256": "4551bd6062ee3a7f2758dec90bdd05e9795253d3e24c45e77ee3f42e4475eb70"
+          "sha256": "9d52038c8b610d49455b6cfcd25c6595908c3dd8311cf2fff12ac1e633d15279"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/range-search.json",
-          "sha256": "83bf9404ce12ea770d6e6ee83b05e8d136d5b9571a29f4af18c342ff5afd4a64"
+          "sha256": "7b1f10938a60cbed5e5e8bbd0dd39c056339b34ab8b86c9a483f45f191e3b5d2"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/regex-filter.json",
-          "sha256": "2edebcf9512022a81535cfde6cf381b9b34ed26b59767b9d1ef27243fe8c9579"
+          "sha256": "0835333b6302ddf4c8a0c376b338b6d7417851117656b242bfeca488de3080a5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/remove-punct-filter.json",
-          "sha256": "a3ae617aecfd4852fe3caf25373839529b502f8a96f15d90307ab372707641c2"
+          "sha256": "4cd8bfdbcc62d8195382f37ac15795807678a0ebb6569f00b77571fda9838a40"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/reranking-rrf.json",
-          "sha256": "264fb51dd4e8e91c3d3b60eebfcf4b9174f2c593c48ae2eb91f1240661c00a53"
+          "sha256": "fc9fd11e54153a08a10dc4e7a183263c494c5996be57f6e463fadf249d95c969"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/reranking-weighted-reranker.json",
-          "sha256": "cacec33da73a228eae2bfe018206658342a8feb9c210ee717ff3145d66034df4"
+          "sha256": "3ccda2ee2dd29852ecf7a239e7a82b427a295562f59f9ff9c258bb198b4392b1"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/rtree-index-type.json",
-          "sha256": "1d0fd49c4a83bcebb2db12fa04802950ff16264f7c5472a65748ddaecb7e4101"
+          "sha256": "dd358055f74559850a587d03d4ea712d686e8ad827f19641b8c86d8d0dadedda"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json",
-          "sha256": "d87d0cfec6268d458d3c7ebc38cb58fac1eb9daef78728192b91de45285788b8"
+          "sha256": "659fbe636c8369d675c5c1f58a92fde7a8efd1b93355c0712dd3163fd7154520"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/schema-design-with-structs.json",
-          "sha256": "d6bfc6e425db9929e625e052b96e0822de9304e2a8b0be4fb1e982fa57e51fe3"
+          "sha256": "e8cf2e6c8ce3a746b54821eeb27c7a2c7ebce3bf72ef4d192aa17e4b02a28a6d"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/search-with-struct-array.json",
-          "sha256": "682a1e27a028c273f8c524705e8d0dda321f8671de5df153974121387adcd471"
+          "sha256": "badd500be8bdef37789914412402d69ec7af255e6ee5bb5bbbf65601500bf1c9"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/set-collection-ttl.json",
-          "sha256": "29084579f9f1fa2c1805dcce7c2a99ee5b17587fd8e9aa32a1bcd258f19a8a1c"
+          "sha256": "4be54ac2c43bb8d59d213cf97fa661cc52d308d96e34d11c177aa036eaea22e0"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/single-vector-search.json",
-          "sha256": "fdf1338ac17cf79c9d836aa038d24b1827c66aebba8b4eb26092dbd28d9f0781"
+          "sha256": "1da9ed76a6d2d6c605d1821551614f177aa23084002ddf87e7d79df9ce68e3cf"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/slt-sort-index-type.json",
-          "sha256": "b987f0e586c4915b28c5afad5ad956500d663a6ff38ae2a7201f037d6d58e48f"
+          "sha256": "8157e27510fb0ab73e801ff6900ca55481ceaf5087b72f31f425e1eec013b736"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/snapshots.json",
-          "sha256": "66e4e929876d5c6cbcd3ab2652262256c8cf2c6bc40e51ffa8ce05a48e7a747e"
+          "sha256": "894469c7f2124a51c9c07b53757453c57ff92be03ecf692a907a875bbfd7e273"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/standard-analyzer.json",
-          "sha256": "3852c47ccacf0a25716d540a5fd88b58760a90d9acab833dfa543f4589209726"
+          "sha256": "1a330dd6807a55b9450e51290d3ed4836a8fb2c639acf2abfa18e5cf025c9137"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/standard-tokenizer.json",
-          "sha256": "3302e7fe00d13a20fa9f3e917390c6e32310f665b82e1355d8eacd6126633fda"
+          "sha256": "39f5f1862c96abce629b2436f213ee773389c5d224a7b9f766bccbb35944de7c"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/stemmer-filter.json",
-          "sha256": "363096a1894ac4d91cc324222218b79645738a0d7496cd0d612dd6d27ff8da33"
+          "sha256": "d4d9dccf204642308a8683f227aad96166db9fb530337610b56fa5df20273590"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/stop-filter.json",
-          "sha256": "7547d8b236292349299e7c8bed85503a281a23efba40316eda421bdc19de29e5"
+          "sha256": "ec0b6c300605d98696e240f61f7be71bd03c5e62964c068237751bb45d0489c6"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/struct-array-filtering.json",
-          "sha256": "6bb727c71c497e3c36f1d790de0fba52bb2c839ac3e63eb50035edf8be771d5e"
+          "sha256": "c2a735aeeb78ab4c2cd99ffce5e80dd3ef6718ec22f5963633573c52c013cbb1"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/struct-array-limits.json",
-          "sha256": "21f812d610fab9396c67d3bd804c860fde2b4a0a29ef9b5042c487efdd27e7b7"
+          "sha256": "5e844895ee75d137df308c93157736018ca844ce8492f6c113f6a0124ec65e7d"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/text-match.json",
-          "sha256": "71d033cb2df98b1e9abba6381f1ba3b829a0d7c82b1dd5c47e452cec7ff8ec53"
+          "sha256": "93c6040fd14b6cc0846ff5a661617e2cba9f96221c4f4151087f9a7e805c84b4"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/trie-index-type.json",
-          "sha256": "2e523319e2689f5d841fea8a344798a783ad974d1132648a2b7e85e92afb4cdc"
+          "sha256": "f9e66c6e3d8ea720e64a32f2b85bdfa26ecd29b5399bc00fc441bf76eae0e319"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/tutorial-colbert-colpali.json",
-          "sha256": "5f00ef30c765c649594ae0861ad5f4254fb15d4fd897e30559ccb1b00d1b1763"
+          "sha256": "505f7351ce38de6849c2c787c9b2baee19d1d82f7fdb02f77d55b1c5f6194e02"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/upsert-entities.json",
-          "sha256": "98af68338055b85ef0b8c87453929c6cd6d500f51753f1fbda83511060395e4f"
+          "sha256": "effee06611f93d7aff24a0fa7feb1b8731763c69a7af9cf6cd461505d9b421ee"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-array-fields.json",
-          "sha256": "54be8a2d996baad7287fc836790623e59584ff26c8638ae7bf9f5bf5f3f40093"
+          "sha256": "dd98ece3576c1e6a74ad385f2a0887dc9aef6386c40599bcf5678fcefe578a41"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-array-of-structs.json",
-          "sha256": "b7c82af4c929236961a06a222a427552c5b470cb25442861fc1c64506445a397"
+          "sha256": "0c70b14260f2e3893f6e8980611f536f6367120a082072d4e691e0731245b289"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-binary-vector.json",
-          "sha256": "28f04ce0a268c1ae004cd403f62915e4a5136d1e7616c3aa52d8d801d4180186"
+          "sha256": "12a452d77b1ceec20094cf036834f9732d3e876557e6ffbbd395c6ef22a20d7a"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-dense-vector.json",
-          "sha256": "1c8e689321988311ca1711ada542c3782a262fb55ebeb7850151389e23d32c04"
+          "sha256": "f7fcfa9203be93ffdbc6d8ff759af09367da722902d89a04951d64cf4036e4a7"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-number-field.json",
-          "sha256": "2ff7f11a82523a296b108901f5390304aa40c2320185781c6ebb5a59aeb4ebc6"
+          "sha256": "c219e5a1f718ee628addd7a46eed5b95158c1e672e539fcaa50cd2a33ede90db"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-partition-key.json",
-          "sha256": "3f11518f73f7415080950373b17409eb25afadc918ddd8b2e61dbe6f75fefd45"
+          "sha256": "6a2c3c534511fd027bd6fda19ab8c1baa59380e70c21edca1e1811f986b24cf6"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-sparse-vector.json",
-          "sha256": "bf2e5eaf3edf622518664d8413483ccdfda5fd71a2942e7350cc5df47c65e242"
+          "sha256": "49ccfadfff973c821db908c395ddd24b6c79f91d5fcb9ebf5ca22c638854c5c5"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-string-field.json",
-          "sha256": "9a70438eea62f15f36506deb72eb13d3bf256b8c2f262cb2d06bd8f4fcf4fe68"
+          "sha256": "e56565b157ad964c98555ed03ed3ec0720bee771af7c749d37eecc81e0f1085b"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/view-collections.json",
-          "sha256": "f128781a8ac4d595bbbc4118ca90aa2df7a2bfbb6dc933cad8fedc43146deddf"
+          "sha256": "afce16727027ecc151afe96f2b6fe3bd96aee350e43810f44dae84a745b5e2dc"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/whitespace-tokenizer.json",
-          "sha256": "4e1e9dfd653645014d24f5e716bfff36d25f46493d5e1bd314b053903cf439e4"
+          "sha256": "bf9a8f415df768c48f61261152bbecf87cf099319cb5422114951ccf75e0bb29"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/with-iterators.json",
-          "sha256": "93984bcac12ebfc369ade0885183172996a608356c2e685cc12ff2ba4ae6500d"
+          "sha256": "8e77d4d3f5e4b773f616f138524794052c27debf075aaeb05d955be0abffcdd1"
         },
         {
           "path": "packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json",
-          "sha256": "95e086c0fca347e57e5254d5d6458ee8c25187ed7beac48639beea571996f942"
+          "sha256": "664b95ad67daf2a95b948a89025a7e9744e8bddbd70751e833a4537655560e5e"
         }
       ]
     },
@@ -19425,7 +19407,7 @@
       }
     },
     "tools": {
-      "zdoc": "1a5fbfaf08125203a62a0aedf198a15608b336eb",
+      "zdoc": "ebead18fec029ad7559380af4c6c9b04fd877728",
       "md2md": "1.3.0",
       "engine_sha256": "ef9086d57111475020392262fffb5fb4c381961bb901bd912b9741e8c57600f5"
     },
@@ -19441,12 +19423,12 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/collection/manage-collections.md",
-      "sha256": "f8664b72cdf7346b53f89df0d086575a78a0c1cebfa3108e3993255cac805f05"
+      "sha256": "491b3c6ff4fa4790a42d642d5eb17b351591454b6d8a48ef188865c33ee07537"
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/collection/manage-collections.md",
-      "sha256": "b9501d4d2d3be907ee299bad45689a7e5f0316e99cba2fb83c7706fc8e7fcf6b"
+      "sha256": "828c623e24ccb9e212c3e6965e46e8df01345cd5b0b92ac4faf8b561594da04a"
     }
   ],
   "channel": null,

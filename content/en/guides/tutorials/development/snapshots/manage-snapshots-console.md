@@ -7,9 +7,6 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: next
-sidebar_custom_props:
-  channel: next
 description: "Instead of managing snapshots programmatically using SDKs, you can also manage them in the Zilliz Cloud console. In this guide, you will learn how to create a snapshot, restore it to a new collection, drop it, and configure snapshot policies for Zilliz Cloud to create snapshots on a schedule. | Cloud"
 type: origin
 token: PSK1wxf6Qi2EENkCjc2cyNBSn0g

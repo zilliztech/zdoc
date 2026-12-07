@@ -7,9 +7,6 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-channel: next
-sidebar_custom_props:
-  channel: next
 description: "In a BYOC project, all Dedicated clusters within the same data plane share the same object storage bucket provisioned at deployment time. If you want to isolate storage for each cluster — for data governance, compliance, or cost attribution — you can bind a pre-created Azure storage container to each cluster at creation time through the `bucketinfo` setting of the Zilliz Cloud Terraform Provider. | BYOC"
 type: origin
 token: DK1WwcuOxipGqBktTPCca8rvnQL

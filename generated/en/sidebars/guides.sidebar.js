@@ -1084,10 +1084,7 @@ module.exports = [
                 "type": "doc",
                 "id": "tutorials/development/index/scalar-index/scalar-index-overview",
                 "label": "Overview",
-                "key": "doc:tutorials/development/index/scalar-index/scalar-index-overview",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/development/index/scalar-index/scalar-index-overview"
               },
               {
                 "type": "doc",
@@ -1123,10 +1120,7 @@ module.exports = [
                 "type": "doc",
                 "id": "tutorials/development/index/scalar-index/trie-index-type",
                 "label": "TRIE",
-                "key": "doc:tutorials/development/index/scalar-index/trie-index-type",
-                "customProps": {
-                  "channel": "next"
-                }
+                "key": "doc:tutorials/development/index/scalar-index/trie-index-type"
               }
             ]
           }
@@ -1682,10 +1676,7 @@ module.exports = [
             "type": "doc",
             "id": "tutorials/development/snapshots/manage-snapshots-console",
             "label": "Manage Snapshots (Console)",
-            "key": "doc:tutorials/development/snapshots/manage-snapshots-console",
-            "customProps": {
-              "channel": "next"
-            }
+            "key": "doc:tutorials/development/snapshots/manage-snapshots-console"
           }
         ]
       }
@@ -2473,10 +2464,7 @@ module.exports = [
             "type": "doc",
             "id": "tutorials/management/cmek/azure-kms",
             "label": "Microsoft Azure KMS",
-            "key": "doc:tutorials/management/cmek/azure-kms",
-            "customProps": {
-              "channel": "next"
-            }
+            "key": "doc:tutorials/management/cmek/azure-kms"
           }
         ]
       },
