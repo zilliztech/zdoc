@@ -3591,8 +3591,7 @@
             "summary": "クラスターメトリクスのエクスポート",
             "description": "指定したクラスターの Prometheus 形式の生メトリクスをエクスポートします。"
           }
-        },
-        "x-next-channel": "include"
+        }
       }
     }
   },
