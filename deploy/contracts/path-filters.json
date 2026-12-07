@@ -163,6 +163,7 @@
         "scripts/docs-workflow/guides-shared-sources*",
         "scripts/docs-workflow/replay-shared-pages*",
         ".github/workflows/shared-docs-cloud-pages-refresh.yml",
+        ".github/workflows/shared-docs-cloud-discovery.yml",
         "scripts/docs-workflow/shared-docs-cloud-pages-stage*",
         "scripts/docs-workflow/shared-docs-cloud-pages-config*",
         "scripts/docs-workflow/shared-docs-cloud-param-audit*",
@@ -216,7 +217,8 @@
         ".github/workflows/shared-docs-adopt-variant.yml",
         ".github/workflows/shared-docs-pin-drift-watchdog.yml",
         ".github/workflows/shared-docs-manual-update.yml",
-        ".github/workflows/shared-docs-cloud-pages-refresh.yml",
+".github/workflows/shared-docs-cloud-pages-refresh.yml",
+        ".github/workflows/shared-docs-cloud-discovery.yml",
         "scripts/translation/**",
         ".github/workflows/shared-docs-proposals-adjudicate.yml",
         ".github/workflows/_shared-docs-adjudicate-apply.yml"

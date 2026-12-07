@@ -391,7 +391,31 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
         scratch: requiredOption(options, 'scratch')}, text => process.stdout.write(text));
       return true;
     }
-    if (argv[1] !== 'inspect') throw new Error('shared-docs action must be inspect, links-seed, build, lock, adopt-variant, update, promote, upload-images or promote-guides');
+    if (argv[1] === 'cloud-discover') {
+      const options = parseOptions(argv.slice(2));
+      for (const key of Object.keys(options)) {
+        if (!['sharedDocs', 'repo', 'sourceRepo', 'sourceRef', 'sourceTrack', 'sourceRepository', 'out', 'emitConfig', 'json'].includes(key)) {
+          throw new Error(`Unknown cloud-discover option: --${key}`);
+        }
+      }
+      for (const flag of ['emitConfig', 'json']) {
+        if (options[flag] !== undefined && options[flag] !== true) throw new Error(`--${flag.replace(/[A-Z]/gu, letter => `-${letter.toLowerCase()}`)} must be a flag`);
+      }
+      const {runCloudDiscover} = await import('./shared-docs/commands/cloud-discover.ts');
+      process.exitCode = await runCloudDiscover({
+        sharedDocs: requiredOption(options, 'sharedDocs'),
+        repo: requiredOption(options, 'repo'),
+        out: requiredOption(options, 'out'),
+        ...(options.sourceRepo === undefined ? {} : {sourceRepo: requiredOption(options, 'sourceRepo')}),
+        ...(options.sourceRef === undefined ? {} : {sourceRef: requiredOption(options, 'sourceRef')}),
+        ...(options.sourceTrack === undefined ? {} : {sourceTrack: requiredOption(options, 'sourceTrack')}),
+        ...(options.sourceRepository === undefined ? {} : {sourceRepository: requiredOption(options, 'sourceRepository')}),
+        ...(options.emitConfig === true ? {emitConfig: true} : {}),
+        ...(options.json === true ? {json: true} : {}),
+      }, text => process.stdout.write(text), repositoryRoot);
+      return true;
+    }
+    if (argv[1] !== 'inspect') throw new Error('shared-docs action must be inspect, links-seed, build, lock, adopt-variant, update, promote, upload-images, cloud-discover or promote-guides');
     const options = parseOptions(argv.slice(2));
     for (const key of Object.keys(options)) {
       if (!['sharedDocs', 'page', 'repo'].includes(key)) throw new Error(`Unknown inspect option: --${key}`);

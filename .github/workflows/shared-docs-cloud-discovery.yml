@@ -1,0 +1,274 @@
+name: shared docs cloud discovery
+
+# Layer 0 of the SDK cloud-content agent: discover the Cloud-only surfaces of every manual-layout
+# shared-docs group, including groups that have no `cloud-source.yaml` yet. The proposal layers
+# only look where configuration points them, so a new SDK is structurally invisible until this
+# lane reports it. The run is read-only except for one deterministic delivery step that opens a
+# draft config PR for an unconfigured group; a human merging that PR is the adoption decision
+# (D4), and layer 2 drafts the pages afterwards.
+#
+# No model call, no API key: the scan is the shared lexicon plus the explicit `Zilliz Cloud only`
+# marker, and the config bytes are composed from the findings, not chosen by a model.
+
+on:
+  schedule:
+    # Weekly, low peak (D3). A new cloud surface arrives with an SDK release, not by the hour.
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      group:
+        description: 'Manual-layout shared-docs group, or all'
+        required: true
+        default: 'all'
+        type: string
+      open_pr:
+        description: 'Open a draft config PR for an unconfigured group (a human still merges it)'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+      base_ref:
+        description: 'Branch the config PR targets'
+        required: true
+        default: 'master'
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: shared-docs-cloud-discovery-${{ inputs.group || 'all' }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Check out master
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Install tooling
+        run: pnpm install --frozen-lockfile
+
+      - name: Enumerate the groups and their SDK repositories
+        id: plan
+        env:
+          GROUP: ${{ inputs.group || 'all' }}
+        run: |
+          set -euo pipefail
+          [[ "$GROUP" == all || "$GROUP" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo '::error::group must be all or a lowercase slug'; exit 1; }
+          groups_file="$RUNNER_TEMP/discovery-groups.json"
+          if [ "$GROUP" = all ]; then
+            node scripts/docs-workflow/discover-manual-groups.js --out "$groups_file"
+          else
+            node scripts/docs-workflow/discover-manual-groups.js --group "$GROUP" --out "$groups_file"
+          fi
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { loadTypeScript } = require('./scripts/lib/load-typescript');
+          const { sdkRepositoryFor } = loadTypeScript(path.resolve('packages/docs-tooling/src/shared-docs/core/groups.ts'));
+          const groups = JSON.parse(fs.readFileSync(`${process.env.RUNNER_TEMP}/discovery-groups.json`, 'utf8'));
+          const matrix = [];
+          const skipped = [];
+          for (const group of groups) {
+            const repository = sdkRepositoryFor(group);
+            if (repository === undefined) skipped.push(group);
+            else matrix.push({ group, repository });
+          }
+          if (matrix.length === 0) throw new Error(`no manual group has an SDK repository (skipped: ${skipped.join(', ') || 'none'})`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify({ include: matrix })}\n`);
+          console.log(`discovery matrix: ${matrix.map(entry => `${entry.group}→${entry.repository}`).join(', ')}`);
+          if (skipped.length > 0) console.log(`skipped (no SDK repository): ${skipped.join(', ')}`);
+          NODE
+
+  discover:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    concurrency:
+      group: shared-docs-cloud-discovery-${{ matrix.group }}
+      cancel-in-progress: false
+    env:
+      GROUP: ${{ matrix.group }}
+      SDK_REPOSITORY: ${{ matrix.repository }}
+      OPEN_PR: ${{ inputs.open_pr || 'true' }}
+      BASE_REF: ${{ inputs.base_ref || 'master' }}
+    steps:
+      - name: Check out master
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Install tooling
+        run: pnpm install --frozen-lockfile
+
+      - name: Read the public upstream source
+        id: source
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { loadTypeScript } = require('./scripts/lib/load-typescript');
+          const { parseSourceConfig } = loadTypeScript(path.resolve('packages/docs-tooling/src/shared-docs/core/config.ts'));
+          const group = process.env.GROUP;
+          const result = parseSourceConfig(fs.readFileSync(`shared-docs/${group}/source.yaml`, 'utf8'));
+          if ('errors' in result) throw new Error(JSON.stringify(result.errors));
+          const { repository, track } = result.config;
+          if (!/^https:\/\/github\.com\/[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+(?:\.git)?$/.test(repository) || /\/(?:\.|\.\.)(?:\.git)?$/.test(repository)) {
+            throw new Error(`Source repository for ${group} must be a credential-free GitHub HTTPS repository URL`);
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `repository=${repository}\ntrack=${track}\n`);
+          NODE
+
+      - name: Clone the published docs history and the SDK default branch
+        run: |
+          set -euo pipefail
+          [[ "$SDK_REPOSITORY" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9._-]+$ ]] || { echo '::error::SDK repository slug is invalid'; exit 1; }
+          git clone --quiet --filter=blob:none --no-checkout --single-branch --branch "$TRACK" --no-tags "$REPOSITORY" "$RUNNER_TEMP/upstream/$GROUP"
+          git -C "$RUNNER_TEMP/upstream/$GROUP" show-ref --verify "refs/remotes/origin/$TRACK" > /dev/null
+          sdk_url="https://github.com/$SDK_REPOSITORY.git"
+          sdk_track=$(git ls-remote --symref "$sdk_url" HEAD | awk '/^ref:/ {sub("refs/heads/", "", $2); print $2; exit}')
+          [[ "$sdk_track" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo '::error::could not resolve the SDK default branch'; exit 1; }
+          if [ -f "shared-docs/$GROUP/cloud-source.yaml" ]; then
+            # A configured group needs only the head tree; discovery never rewrites its config.
+            git clone --quiet --depth 1 --single-branch --branch "$sdk_track" "$sdk_url" "$RUNNER_TEMP/sdk/$GROUP"
+          else
+            # An unconfigured group needs the commit history: the generated lock pins the parent
+            # of the commit that first added the watched files, so the first layer-2 refresh sees
+            # the whole surface instead of waiting for an unrelated change. Blobs stay on demand.
+            git clone --quiet --filter=blob:none --no-checkout --single-branch --branch "$sdk_track" "$sdk_url" "$RUNNER_TEMP/sdk/$GROUP"
+            git -C "$RUNNER_TEMP/sdk/$GROUP" checkout --quiet
+          fi
+          printf 'sdk_track=%s\n' "$sdk_track" >> "$GITHUB_OUTPUT"
+        id: clone
+        env:
+          REPOSITORY: ${{ steps.source.outputs.repository }}
+          TRACK: ${{ steps.source.outputs.track }}
+
+      - name: Discover the group's cloud surfaces
+        id: discover
+        env:
+          DISCOVERY_OUT: ${{ runner.temp }}/cloud-discovery/${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          pnpm docs-tooling shared-docs cloud-discover \
+            --shared-docs "shared-docs/$GROUP" \
+            --repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --source-repo "$RUNNER_TEMP/sdk/$GROUP" \
+            --source-track "${{ steps.clone.outputs.sdk_track }}" \
+            --source-repository "$SDK_REPOSITORY" \
+            --out "$DISCOVERY_OUT" \
+            --emit-config
+          echo "proposed_config=$(test -f "$DISCOVERY_OUT/proposed/cloud-source.yaml" && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Cloud discovery: $GROUP"
+            echo ''
+            cat "$DISCOVERY_OUT/cloud-discovery.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain the discovery report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: cloud-discovery-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cloud-discovery/${{ matrix.group }}
+          if-no-files-found: warn
+          retention-days: 30
+
+      # The only write step. It adds exactly the two proposed files and nothing else: no
+      # manual.yaml registration (layer 2's new_page flow needs a human for that), no content,
+      # no lock rewrite of an authored group. An open discovery PR for the group suppresses a
+      # second one; the next round re-proposes after it merges or closes.
+      - name: Deliver the config proposal as a draft PR
+        if: inputs.open_pr != 'false' && steps.discover.outputs.proposed_config == 'true'
+        env:
+          SHARED_DOCS_UPDATE_PAT: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}
+          DISCOVERY_OUT: ${{ runner.temp }}/cloud-discovery/${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          test -f "$DISCOVERY_OUT/proposed/cloud-source.yaml"
+          test -f "$DISCOVERY_OUT/proposed/cloud-source.lock.yaml"
+          if [ -f "shared-docs/$GROUP/cloud-source.yaml" ]; then
+            echo "::notice::shared-docs/$GROUP already declares cloud-source.yaml; no config proposal is delivered."
+            exit 0
+          fi
+          if [ -z "$SHARED_DOCS_UPDATE_PAT" ]; then
+            echo 'SHARED_DOCS_UPDATE_PAT is not configured; the discovery report is retained as the run artifact but no PR was opened.' >&2
+            exit 1
+          fi
+          open=$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json headRefName --jq '.[].headRefName' \
+            | grep -E "^shared-docs-cloud-discovery/${GROUP}-[0-9a-f]{7,40}$" || true)
+          if [ -n "$open" ]; then
+            echo "::notice::An open discovery PR already exists for $GROUP; the next candidate opens after it merges."
+            exit 0
+          fi
+          source_sha=$(jq -r '.source.sha' "$DISCOVERY_OUT/cloud-discovery.json")
+          [[ "$source_sha" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::discovery source identity missing'; exit 1; }
+          mkdir -p "shared-docs/$GROUP"
+          cp "$DISCOVERY_OUT/proposed/cloud-source.yaml" "shared-docs/$GROUP/cloud-source.yaml"
+          cp "$DISCOVERY_OUT/proposed/cloud-source.lock.yaml" "shared-docs/$GROUP/cloud-source.lock.yaml"
+          git add "shared-docs/$GROUP/cloud-source.yaml" "shared-docs/$GROUP/cloud-source.lock.yaml"
+          if git diff --cached --quiet; then
+            echo 'The proposal produced no diff against the base; nothing was delivered.'
+            exit 0
+          fi
+          branch="shared-docs-cloud-discovery/${GROUP}-${source_sha:0:12}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$branch"
+          git commit -m "chore(shared-docs): propose cloud-source surface for $GROUP"
+          authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization" \
+            git push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$branch"
+          {
+            echo '## Proposed cloud-source surface'
+            echo ''
+            echo "Group: \`$GROUP\`; SDK: \`$SDK_REPOSITORY\` @ \`${source_sha:0:12}\` (unpinned, recorded by this run)."
+            echo ''
+            echo "This PR adds exactly \`shared-docs/$GROUP/cloud-source.yaml\` and \`shared-docs/$GROUP/cloud-source.lock.yaml\`, both derived from the discovery report. It does not add a page, a content file, or a \`manual.yaml\` registration."
+            echo ''
+            echo "Merging adopts the declared surface. When the lock pin precedes the scanned head it is a bootstrap pin: the next layer-2 refresh sees the files that introduced the surface and drafts the new page(s) as \`new_page\` proposals; a human still decides the published slug and registers the page."
+            echo ''
+            cat "$DISCOVERY_OUT/cloud-discovery.md"
+          } > "$RUNNER_TEMP/cloud-discovery-pr-body.md"
+          GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh label create shared-docs-cloud-discovery --color 0E8A16 --description 'Automated cloud-surface discovery config proposal' --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || true
+          GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr create \
+            --repo "$GITHUB_REPOSITORY" --base "$BASE_REF" --head "$branch" --draft \
+            --title "shared-docs: propose cloud-source surface for $GROUP" \
+            --body-file "$RUNNER_TEMP/cloud-discovery-pr-body.md" \
+            --label 'shared-docs-cloud-discovery' | tee "$RUNNER_TEMP/cloud-discovery-pr-url"
+          printf 'Pull request: %s\n' "$(cat "$RUNNER_TEMP/cloud-discovery-pr-url")" >> "$GITHUB_STEP_SUMMARY"
