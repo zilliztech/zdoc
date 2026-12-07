@@ -1,17 +1,18 @@
 ---
 title: "外部コレクションを作成する | BYOC"
 slug: /create-external-collection
-sidebar_label: "外部コレクションを作成する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "外部コレクションは、AWS S3 や Iceberg などの外部ストレージシステムまたはデータベーステーブルのデータを Zilliz Cloud にコピーせずにアクセスできる、Zilliz Cloud のデータコレクションの一種です。データレイク上のクエリレイヤーとして機能しながら、Zilliz Cloud のクエリインターフェースとの互換性を維持します。 | BYOC"
+description: "外部コレクションは、AWS S3 や Iceberg などの外部ストレージシステムまたはデータベーステーブルからデータを Milvus にコピーせずにアクセスする、Milvus のデータコレクションの一種です。データレイク上のクエリレイヤーとして機能しながら、Milvus のクエリインターフェースとの互換性を維持します。 | BYOC"
 type: origin
-token: RsGAwmgAYiE6fgkOiokcijsBnEg
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-create-external-collection
+sidebar_label: "外部コレクションを作成する"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/collections/create-an-external-collection.md"
 
 ---
 
@@ -23,29 +24,28 @@ import TabItem from '@theme/TabItem';
 
 外部コレクションは、AWS S3 や Iceberg などの外部ストレージシステムまたはデータベーステーブルのデータを Zilliz Cloud にコピーせずにアクセスできる、Zilliz Cloud のデータコレクションの一種です。データレイク上のクエリレイヤーとして機能しながら、Zilliz Cloud のクエリインターフェースとの互換性を維持します。
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
-外部コレクションは、Lake-Search データベースでのみ作成できます。サービング Dedicated クラスターでの外部コレクション作成のサポートは近日提供予定です。
+この機能には Storage V3 が必要です。有効化の手順と互換性に関する考慮事項については、[Storage V3](https://milvus.io/docs/storage-v3.md) を参照してください。
 
 </Admonition>
 
+
 ## 概要\{#overview}
 
-一般的な AI データパイプラインでは、ユーザーが AWS S3 などのストレージシステムに Parquet などの形式でデータをすでに保存している場合があります。Zilliz Cloud でこの外部保存データを利用するには、通常、Extract-Transform-Load（ETL）パイプラインを使用して Zilliz Cloud 独自のストレージにインポートする必要があります。
+一般的な AI データパイプラインでは、ユーザーが AWS S3 などのストレージシステムに Parquet やその他の形式でデータをすでに保存している場合があります。Zilliz Cloud でこの外部保存データを利用するには、通常、Extract-Transform-Load（ETL）パイプラインを使用して Zilliz Cloud 独自のストレージにインポートする必要があります。
 
 このようにデータを Zilliz Cloud に持ち込むワークフローでは、同期が困難な重複データが作成され、データの整合性を確保するためのエンジニアリング保守負担が増加します。
 
-![YQXWwPQ3vheYa4b8398cWoPNnyN](https://zdoc-images.s3.us-west-2.amazonaws.com/YQXWwPQ3vheYa4b8398cWoPNnyN.png)
+![データをコンピューティングに移動するワークフロー](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/7cc29fe0e24e7e4313f0f2e6b8d55154b90e5428eab22a3cab66921df045f361.png)
 
 これらの問題を解決するため、Zilliz Cloud は外部コレクションを提供しています。これにより、データの同期や ETL パイプラインを気にすることなく、Zilliz Cloud から外部保存データにアクセスできます。
 
-![Q6F4wtcd2h3PnKbnMxncw3urn3f](https://zdoc-images.s3.us-west-2.amazonaws.com/Q6F4wtcd2h3PnKbnMxncw3urn3f.png)
+![コンピューティングをデータに移動するワークフロー](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/8d7e054b57e9071441af433351aeb032e3932f76d58f8f242d9d8a32945224dd.png)
 
-作成後、外部コレクションはデータに直接アクセスし、データを保存されている場所にそのまま保持できます。バックグラウンドで、Zilliz Cloud はマニフェストファイルを作成し、Zilliz Cloud メタデータと外部データファイルの行との間のマッピングを記録します。マニフェストファイルの準備ができたら、マネージドコレクションの場合と同様に、外部コレクションにインデックスを作成できます。
+一度作成すると、外部コレクションはデータに直接アクセスでき、データを保存している同じ場所にそのまま保持できます。バックグラウンドでは、Zilliz Cloud がマニフェストファイルを作成して、Zilliz Cloud のメタデータと外部データファイルの行の間のマッピングを記録します。マニフェストファイルの準備ができたら、マネージドコレクションの場合と同様に、外部コレクションにインデックスを作成できます。
 
 データが変更されたときに、1 秒未満で完了するリフレッシュを手動でトリガーするとメタデータが更新され、Zilliz Cloud を常に最新の状態に保つことができます。
-
-外部コレクションは、Lake-Search 用データベースで利用できます。
 
 ## ステップ 1: スキーマを作成する\{#step-1-create-schema}
 
@@ -53,7 +53,7 @@ import TabItem from '@theme/TabItem';
 
 ### 事前準備\{#preparation}
 
-- 十分な権限を持つ **API キー** を取得していること。ユーザー名:パスワード形式のトークンは使用できません。
+- 十分な権限（クロスクラスターソースの場合はターゲットに対する read/write、およびソースに対する読み取り）を持つ **API キー**を取得していること。ユーザー名：パスワード形式のトークンは受け付けられません。
 
     詳細については、[API キー](./manage-api-keys) を参照してください。
 
@@ -62,6 +62,10 @@ import TabItem from '@theme/TabItem';
     詳細については、[AWS](./integrate-with-aws-s3)、[GCP](./integrate-with-gcp)、[Azure](./integrate-with-azure-blob-storage) のドキュメントを参照してください。
 
     詳細については、[外部ボリューム](./external-volume) を参照してください。
+
+- 別の Dedicated クラスターのコレクションの場合、ソースは、ターゲットと同じ**プロジェクトおよびリージョン**にある **Milvus v3.0.x と互換性のある Dedicated クラスター**上の通常のコレクション（別の外部コレクションではありません）であり、ターゲットは、クエリクラスターを備えたプロジェクトエンドポイント経由でアクセスされる Lake-Search の検索用データベースであること。
+
+- クロスクラスターソース（`milvus://`）は、現在のリリースでは SDK および RESTful API を通じてのみ利用できます。コンソールはまだこのソースタイプをサポートしていません。クラウドプロバイダー：**AWS リージョンがサポートされています。**
 
 ### サポートされるデータソース\{#support-data-sources}
 
@@ -90,11 +94,25 @@ Zilliz Cloud は次のデータソースをサポートしており、選択し�
     }
     ```
 
+- `milvus-table`
+
+    `external_source` を `milvus://` URI に設定します。Zilliz Cloud では、`external_source` は `volume://<volume_name>/<path>` と `milvus://<instance_id>/<db_name>/<collection_name>` の 2 つのスキームを受け付けます。`milvus://` スキームは、同じプロジェクトおよびリージョンにある、Milvus v3.0.x と互換性のある別の Dedicated クラスター上のコレクションを指します。スキームは小文字で、3 つのセグメントはすべて必須（データベース名として `default` を含む）であり、末尾のスラッシュは 1 つまで許容されます。
+
+    このソースでは、`external_spec` は省略可能です。これを省略するか、その `format` フィールドを省略した場合、形式はデフォルトで `milvus-table` になります。詳細については、[Serving クラスターのコレクションをデータソースとして使用する](./use-collection-from-a-dedicated-cluster-as-data-source) を参照してください。
+
 ### スキーマを設定する\{#set-up-schema}
 
 対象のデータファイルを含む外部ボリュームを用意したら、コレクションの列を Parquet ファイル（`parquet`）、Lance テーブル（`lance-table`）、Iceberg テーブル（`iceberg-table`）、または 0.56.0 形式の Vortex ファイル（`vortex`）にマッピングするスキーマを作成します。
 
-<Admonition type="info" title="Notes">
+クロスクラスターソースの場合は、代わりに `external_source` を `milvus://` URI に設定します。このようなソースでは、`external_spec` パラメーターは省略可能です。これを省略するか、その `format` フィールドを省略した場合、形式はデフォルトで `milvus-table` になります。`snapshot_id` および `extfs` の設定は、`milvus://` ソースには適用されません。
+
+<NextChannel action="include">
+
+ソースコレクションに StructArray フィールドがある場合、ターゲットの外部コレクションは、ソースの Struct サブフィールドのサブセットを射影できます。これには、ソース行内の NULL の StructArray 値、空のサブフィールド配列、個々の Struct 要素内の null 値（要素で null を許容するサブフィールド）、および Struct 内のネストされた Array サブフィールドが含まれます。
+
+</NextChannel>
+
+<Admonition type="info" icon="📘" title="Notes">
 
 外部ソースの末尾には、フォルダーであることを示すスラッシュ (/) を付ける必要があります。
 
@@ -149,7 +167,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::CollectionSchema schema;
 schema.SetEnableDynamicField(false);
 schema.SetExternalSource("volume://my_volume/path/to/a/folder/");
@@ -194,6 +212,7 @@ export fields='[
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ステップ 2: フィールドを追加する\{#step-2-add-fields}
@@ -310,7 +329,7 @@ let schema = schema
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 schema.AddField(milvus::FieldSchema("product_id", milvus::DataType::INT64, "").WithExternalField("id"));
 schema.AddField(milvus::FieldSchema("product_name", milvus::DataType::VARCHAR, "").WithMaxLength(512).WithExternalField("name"));
 schema.AddField(milvus::FieldSchema("embedding", milvus::DataType::FLOAT_VECTOR, "").WithDimension(768).WithExternalField("vector"));
@@ -341,17 +360,19 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
+
+<Admonition type="info" icon="📘" title="Notes">
+
+- トップレベルのフィールドに加えて、外部コレクションには、要素が外部データソースの Struct 列または Struct のリスト型の列から読み取られる StructArray フィールドを含めることができます。詳細については、[外部コレクションで StructArray フィールドを使用する](./create-struct-array#use-a-structarray-field-in-an-external-collection-or-milvus-307) を参照してください。
+- 動的フィールドは、`milvus-table` 形式を使用する外部コレクションでのみ使用できます。この形式では、非表示の `$meta` 列がソーススナップショットによって提供されます。他の形式の外部コレクションで動的フィールドを有効にすると失敗します。詳細については、[動的フィールドを有効にする](./enable-dynamic-field) を参照してください。
+
+</Admonition>
 
 ## ステップ 3: コレクションを作成する\{#step-3-create-a-collection}
 
 スキーマにすべてのフィールドを追加したら、外部コレクションを作成できます。
-
-<Admonition type="info" title="Notes">
-
-外部コレクションは、通常 Lake-Search に関連付けられているプロジェクトレベルのデータベースで作成できます。
-
-</Admonition>
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -362,8 +383,8 @@ import time
 
 # connect the database
 client = MilvusClient(
-    uri="https://{project-id}.{region}.vectordb.zillizcloud.com",
-    token="YOUR_API_KEY"
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN"
 )
 
 client.use_database(
@@ -398,8 +419,8 @@ import io.milvus.v2.service.utility.response.RefreshExternalCollectionResp;
 import java.util.concurrent.TimeUnit;
 
 ConnectConfig connectConfig = ConnectConfig.builder()
-        .uri("https://{project-id}.{region}.vectordb.zillizcloud.com")
-        .token("YOUR_API_KEY")
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .token("YOUR_CLUSTER_TOKEN")
         .build();
 MilvusClientV2 client = new MilvusClientV2(connectConfig);
 client.useDatabase("my_database");
@@ -427,8 +448,8 @@ import (
 
 ctx, cancel := context.WithCancel(context.Background())
 defer cancel()
-milvusAddr := "https://{project-id}.{region}.vectordb.zillizcloud.com"
-token := "YOUR_API_KEY"
+milvusAddr := "YOUR_CLUSTER_ENDPOINT"
+token := "YOUR_CLUSTER_TOKEN"
 client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
     Address: milvusAddr,
     APIKey: token,
@@ -460,8 +481,8 @@ use serde_json::json;
 
 let client = ClientV2::new(
     &ConnectConfig::new()
-        .uri("https://{project-id}.{region}.vectordb.zillizcloud.com")
-        .token("YOUR_API_KEY"),
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .token("YOUR_CLUSTER_TOKEN"),
 )
 .await?;
 
@@ -481,14 +502,14 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <thread>
 #include <chrono>
 
 auto client = milvus::MilvusClientV2::Create();
-auto status = client->Connect(milvus::ConnectParam("https://{project-id}.{region}.vectordb.zillizcloud.com", "YOUR_API_KEY"));
+auto status = client->Connect(milvus::ConnectParam("YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"));
 status = client->UseDatabase("my_database");
 status = client->CreateCollection(milvus::CreateCollectionRequest()
     .WithCollectionName("test_collection")
@@ -503,8 +524,8 @@ status = client->CreateCollection(milvus::CreateCollectionRequest()
 import { MilvusClient } from "@zilliz/milvus2-sdk-node";
 
 const client = new MilvusClient({
-    address: "https://{project-id}.{region}.vectordb.zillizcloud.com",
-    token: "YOUR_API_KEY",
+    address: "YOUR_CLUSTER_ENDPOINT",
+    token: "YOUR_CLUSTER_TOKEN",
 });
 
 await client.useDatabase({ db_name: "my_database" });
@@ -522,8 +543,8 @@ await client.createCollection({
 <TabItem value='bash'>
 
 ```bash
-export PROJECT_ENDPOINT='https://{project-id}.{region}.vectordb.zillizcloud.com'
-export TOKEN='YOUR_API_KEY'
+export PROJECT_ENDPOINT='YOUR_CLUSTER_ENDPOINT'
+export TOKEN='YOUR_CLUSTER_TOKEN'
 
 curl --request POST \
 --url "${PROJECT_ENDPOINT}/v2/vectordb/collections/create" \
@@ -537,11 +558,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ステップ 4: インデックスを作成する\{#step-4-create-indexes}
 
-マネージドコレクションの場合と同様に、外部コレクションの列にインデックスを作成できます。
+マネージドコレクションの場合と同様に、外部コレクションのフィールドにインデックスを作成できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -646,7 +668,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::CreateIndexRequest indexRequest;
 indexRequest.WithDatabaseName("my_database");
 indexRequest.WithCollectionName("test_collection");
@@ -706,6 +728,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ステップ 5: データをリフレッシュする\{#step-5-refresh-data}
@@ -836,7 +859,7 @@ loop {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::RefreshExternalCollectionRequest refreshRequest;
 refreshRequest.WithDatabaseName("my_database");
 refreshRequest.WithCollectionName("test_collection");
@@ -895,25 +918,34 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 リフレッシュ操作は非同期であるため、進行状況を監視する反復処理を設定する必要があります。
 
-RESTful API を使用する場合は、[Describe External コレクション Refresh Job](/reference/restful/describe-external-collection-refresh-job-v2) でリフレッシュジョブの進行状況を確認するか、[List External コレクション Refresh Jobs](/reference/restful/list-external-collection-refresh-jobs-v2) でリフレッシュジョブを一覧表示します。
-
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 - リフレッシュ操作はデータファイルのメタデータをスキャンし、それに応じてマニフェストファイルを生成します。通常、150-250 ms かかります。
 
-- マニフェストファイルは、Milvus のメタデータと外部ファイルの行との間のマッピングを記録します。
+- マニフェストファイルは、Zilliz Cloud のメタデータと外部ファイルの行の間のマッピングを記録します。
 
 - ソースデータに更新がある場合は、Zilliz Cloud を最新の状態に保つため、リフレッシュを再度手動で呼び出す必要があります。
 
 - すべてのアクティブなメタデータを削除する必要があり、挿入がまったくないリフレッシュは拒否されます。
 
-- Lake-Search 用データベース内の外部コレクションは、手動でロードおよびリリースする必要はありません。
-
 </Admonition>
+
+## トラブルシューティング\{#troubleshooting}
+
+次の表は、ソースが別の Dedicated クラスター（`milvus://`）上のコレクションである外部コレクションを作成またはリフレッシュするときに発生する可能性があるエラーと、その解決方法を示しています。
+
+| シナリオ | エラーメッセージ | 解決方法 |
+| --- | --- | --- |
+| URI の形式が不正、またはセグメントが不足している | `invalid external_source: external_source must be milvus://<instance_id>/<db_name>/<collection_name>` | URI に 3 つのセグメントがすべて含まれるように修正します。 |
+| ソースインスタンスが存在しない、または読み取り権限がない | `Source cluster <id> does not exist or you do not have permission to read it.` | インスタンス ID と API キーの権限を確認します。 |
+| ソースコレクションが存在しない | `Source collection <name> on cluster <id> is unavailable: ... collection not found ...` | データベース名とコレクション名を確認します。 |
+| 形式の競合 | `external_spec.format must be "milvus-table" (or omitted) for a milvus:// source, got "parquet"` | `external_spec` を省略するか、その `format` を `milvus-table` に設定します。 |
+| リフレッシュの同時実行 | `Refresh job <id> is already in progress for collection <name>; wait for it to complete before refreshing again.` | 現在のリフレッシュジョブが完了するまで待ちます。 |
 
 ## フォローアップ\{#follow-ups}
 

@@ -1,21 +1,21 @@
 ---
 title: "タイ語 | BYOC"
 slug: /thai-analyzer
-sidebar_label: "タイ語"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "`thai` アナライザーはタイ語テキスト用の組み込みアナライザーです。Zilliz Cloud でタイ語テキストを単語に分割し、タイ語の数字を正規化し、混在するラテン文字を小文字化し、タイ語のストップワードを削除する必要がある場合に、このアナライザーを使用してください。 | BYOC"
+description: "組み込みのタイ語アナライザーは、タイ語テキストを単語に分割し、Unicode 10 進数字を正規化し、タイ語のストップワードを削除します。 | BYOC"
 type: origin
-token: FOmVwhh1XiHjLpkd4RAczZIEnHe
-sidebar_position: 5
 displayed_sidebar: default
+token: shared-thai-analyzer
+sidebar_label: "タイ語"
+sidebar_position: 5
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/analyzer/thai-analyzer.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 ## 設定\{#configuration}
 
-組み込みアナライザーは、Milvus が提供するアナライザーテンプレートです。組み込みアナライザーを使用するには、`analyzer_params` で `type` を定義済みのアナライザー名に設定します。
+組み込みアナライザーは、Zilliz Cloud が提供するアナライザーテンプレートです。組み込みアナライザーを使用するには、`analyzer_params` の `type` に定義済みのアナライザー名を設定します。
 
 組み込みのタイ語アナライザーを使用するには、`type` を `thai` に設定します。
 
@@ -71,7 +71,7 @@ let analyzer_params = json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "thai"}
 };
@@ -110,13 +110,25 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 `thai` アナライザーは、次のオプションのパラメーターを受け付けます。
 
-| **パラメーター** | **型** | **デフォルト** | **説明** |
-| --- | --- | --- | --- |
-| `stop_words` | `list[str]` | `_thai_` | トークン化から削除する追加のストップワードのリストです。デフォルトでは、`thai` アナライザーは組み込みの `_thai_` 辞書を使用します。デフォルトの辞書を確認するには、Zilliz Cloud の[タイ語ストップワードリスト](https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt)を参照してください。このリストは、Apache Lucene の[タイ語ストップワードファイル](https://github.com/apache/lucene/blob/main/lucene/analysis/common/src/resources/org/apache/lucene/analysis/th/stopwords.txt)から取得されています。 |
+<table>
+   <tr>
+     <th><p>パラメーター</p></th>
+     <th><p>型</p></th>
+     <th><p>デフォルト値</p></th>
+     <th><p>説明</p></th>
+   </tr>
+   <tr>
+     <td><p><code>stop_words</code></p></td>
+     <td><p><code>list[str]</code></p></td>
+     <td><p><code>_thai_</code></p></td>
+     <td><p>トークン化から削除する追加のストップワードのリストです。デフォルトでは、<code>thai</code> アナライザーは組み込みの <code>_thai_</code> ディクショナリを使用します。デフォルトのディクショナリを確認するには、Zilliz Cloud の<a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">タイ語ストップワードリスト</a>を参照してください。このリストは、Apache Lucene の<a href="https://github.com/apache/lucene/blob/main/lucene/analysis/common/src/resources/org/apache/lucene/analysis/th/stopwords.txt">タイ語ストップワードファイル</a>を由来としています。</p></td>
+   </tr>
+</table>
 
 カスタムストップワードを追加するには、`stop_words` を含めます。
 
@@ -165,7 +177,7 @@ let analyzer_params = json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "thai"},
     {"stop_words", {"มิลวัส"}}
@@ -208,6 +220,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 Zilliz Cloud は、組み込みの `_thai_` 辞書に加えてカスタムストップワードを適用します。
@@ -282,7 +295,7 @@ let analyzer_params = json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "thai"},
     {"filter", {
@@ -349,18 +362,15 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 このアナライザーは、次の処理手順を適用します。
 
-- **トークン化**：`thai` トークナイザーを使用して、空白に依存せずにタイ語テキストを単語トークンに分割します。トークナイザーは、空白のみのセグメントと句読点のみのセグメントを除外します。詳細は、[タイ語トークナイザー](./thai-tokenizer)を参照してください。
-
+- **トークン化**: [`thai`](./thai-tokenizer) トークナイザーを使用して、空白に依存せずにタイ語テキストを単語トークンに分割します。トークナイザーは、空白および句読点のみのセグメントを除外します。
 - **大文字と小文字の正規化**：`lowercase` フィルターを使用します。これは、タイ語/English が混在するテキストのラテン文字に影響します。
-
 - **数字の正規化**：`decimaldigit` フィルターを使用して、タイ語の数字およびその他の Unicode の 10 進数字を ASCII 数字に変換します。
-
 - **ストップワードの削除**：組み込みの `_thai_` 辞書で `stop` フィルターを使用します。
-
 - **ステミングなし**：組み込みの `thai` アナライザーは `stemmer` フィルターを適用しません。
 
 `analyzer_params` を定義した後、コレクションスキーマを定義するときにアナライザーを `VARCHAR` フィールドに適用できます。詳細は、[使用例](./analyzer-overview#example-use)を参照してください。
@@ -413,7 +423,7 @@ let analyzer_params = json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"type", "thai"}
 };
@@ -452,6 +462,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### `run_analyzer` を使用した確認\{#verification-using-runanalyzer}
@@ -563,7 +574,7 @@ for result in response.results() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 
 auto client = milvus::MilvusClientV2::Create();
@@ -654,10 +665,11 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### 想定される出力\{#expected-output}
 
-```plaintext
+```
 ['ฉัน', 'รัก', 'ค้นหา', 'ข้อความ', 'milvus', '123']
 ```

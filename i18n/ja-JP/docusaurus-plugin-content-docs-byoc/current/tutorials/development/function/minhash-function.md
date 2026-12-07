@@ -1,21 +1,21 @@
 ---
 title: "MinHash 関数 | BYOC"
 slug: /minhash-function
-sidebar_label: "MinHash 関数"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "MinHash 関数は、生のテキストを、ドキュメント間の Jaccard 類似度を近似するバイナリベクトルに変換します。テキストのシングリングと複数のハッシュ関数を適用して固定長の署名ベクトルを生成し、大規模な近似重複検出とドキュメントの重複排除を高速に実行できます。 | BYOC"
+description: "MinHash を使用して、テキストを、Jaccard ベースの類似性検索と近似重複検出のためのバイナリベクトルに変換します。 | BYOC"
 type: origin
-token: EAwdw2ZbtiBKttk66FTctUebn7f
-sidebar_position: 4
 displayed_sidebar: default
+token: shared-minhash-function
+sidebar_label: "MinHash 関数"
+sidebar_position: 4
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/embeddings-reranking/embedding-function/minhash-function.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -43,7 +43,7 @@ MinHash は組み込み関数として Zilliz Cloud 内で実行され、外部�
 
 ワークフロー全体は、ドキュメントの取り込みとクエリ処理の両方で使用される**共有テキスト処理パイプライン**と、それに続く保存および取得のフェーズ固有の操作で構成されます。
 
-![IaqkbFEh8oQgGSx6NsocFoSOnDo](https://zdoc-images.s3.us-west-2.amazonaws.com/iaqkbfeh8oqggsx6nsocfosondo.png "IaqkbFEh8oQgGSx6NsocFoSOnDo")
+![Iaqkbfeh8oqggsx6nsocfosondo](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/0077448ea7872f2578d5834a3be5598c0f1819dc1d5222d87975326106d9ea9c.png)
 
 ### 共有テキスト処理パイプライン\{#shared-text-processing-pipeline}
 
@@ -214,7 +214,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 
@@ -284,10 +284,11 @@ fields='[
   {"fieldName": "id", "dataType": "Int64", "isPrimary": true},
   {"fieldName": "document_content", "dataType": "VarChar", "elementTypeParams": {"max_length": 9000, "enable_analyzer": true}},
   {"fieldName": "binary_vector", "dataType": "BinaryVector", "elementTypeParams": {"dim": 8192}}
-]' 
+]'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### MinHash 関数を定義する\{#define-the-minhash-function}
@@ -365,7 +366,7 @@ let schema = schema.add_function(
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto function = std::make_shared<milvus::Function>("minhash_function", milvus::FunctionType::MINHASH);
 function->AddInputFieldName("document_content");
 function->AddOutputFieldName("binary_vector");
@@ -422,10 +423,11 @@ function='{
   "inputFieldNames": ["document_content"],
   "outputFieldNames": ["binary_vector"],
   "params": {"num_hashes": 256, "shingle_size": 3}
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 **設定オプション**
@@ -454,14 +456,14 @@ MinHash 関数の `params` ディクショナリは、次のパラメーター�
    <tr>
      <td><p><code>hash_function</code></p></td>
      <td><p>str</p></td>
-     <td><p><code>&quot;xxhash&quot;</code></p></td>
-     <td><p>使用するハッシュ関数です。オプション：</p><ul><li><p><code>&quot;xxhash&quot;</code>（高速）</p></li><li><p><code>&quot;sha1&quot;</code>（低速ですが、衝突耐性が高い）。</p></li></ul></td>
+     <td><p><code>"xxhash"</code></p></td>
+     <td><p>使用するハッシュ関数です。オプションは次のとおりです。</p><ul><li><p><code>"xxhash"</code>（高速）</p></li><li><p><code>"sha1"</code>（低速で、衝突耐性が高い）。</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code>token_level</code></p></td>
      <td><p>str</p></td>
-     <td><p><code>&quot;word&quot;</code></p></td>
-     <td><p>トークン化のレベルです。オプション：</p><ul><li><p><code>&quot;word&quot;</code>：フィールドのアナライザーを使用してトークン化してから、n-gram shingling を適用します。</p></li><li><p><code>&quot;char&quot;</code> / <code>&quot;character&quot;</code>：生の文字に直接 n-gram shingling を適用します（アナライザーは使用しません）。</p></li></ul><p>単語レベルはより強いセマンティクスと高い効率を提供しますが、言語固有のトークン化に依存します。文字レベルは言語に依存しませんが、セマンティクスが弱い高次元の shingle を生成します。</p></td>
+     <td><p><code>"word"</code></p></td>
+     <td><p>トークン化のレベルです。オプションは次のとおりです。</p><ul><li><p><code>"word"</code>：フィールドのアナライザーを使用してトークン化してから、n-gram シングリングを適用します。</p></li><li><p><code>"char"</code> / <code>"character"</code>：生の文字に n-gram シングリングを直接適用します（アナライザーは使用しません）。</p><p>単語レベルでは、より強いセマンティクスと高い効率が得られますが、言語固有のトークン化に依存します。文字レベルは言語に依存しませんが、セマンティクスが弱く、より高次元の shingle が生成されます。</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code>seed</code></p></td>
@@ -542,7 +544,7 @@ let index_param = IndexParam::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::IndexDesc index("binary_vector", "minhash_index", milvus::IndexType::MINHASH_LSH, milvus::MetricType::MHJACCARD);
 index.AddExtraParam("mh_lsh_band", "128");
 index.AddExtraParam("mh_element_bit_width", "32");
@@ -585,10 +587,11 @@ IndexParam indexParam = new("binary_vector", "minhash_index", IndexType.MinHashL
 ```bash
 indexParams='[
   {"fieldName": "binary_vector", "indexType": "MINHASH_LSH", "metricType": "MHJACCARD", "params": {"mh_lsh_band": 128, "mh_element_bit_width": 32, "with_raw_data": true}}
-]' 
+]'
 ```
 
 </TabItem>
+
 </Tabs>
 
 検索で Jaccard リファインメントを使用する場合は、`with_raw_data` を `True` に設定します。LSH ルックアップで返された候補の推定 Jaccard 類似度を計算するには、生の MinHash 署名が必要です。
@@ -649,7 +652,7 @@ client.create_collection(CreateCollectionRequest::builder()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->CreateCollection(milvus::CreateCollectionRequest()
                                  .WithCollectionName("dedup_collection")
                                  .WithCollectionSchema(schema)
@@ -717,10 +720,11 @@ curl --request POST \
     "indexParams": [
         {"fieldName": "binary_vector", "indexType": "MINHASH_LSH", "metricType": "MHJACCARD", "params": {"mh_lsh_band": 128, "mh_element_bit_width": 32, "with_raw_data": true}}
     ]
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ステップ 2: ドキュメントを挿入する\{#step-2-insert-documents}
@@ -803,7 +807,7 @@ client.insert(insert_req).await?;
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::EntityRows rows;
 rows.emplace_back(milvus::EntityRow{{"document_content", "information retrieval is a field of study that helps users find relevant information in large datasets"}});
 rows.emplace_back(milvus::EntityRow{{"document_content", "information retrieval is a research field focused on helping users find relevant data in large collections"}});
@@ -870,10 +874,11 @@ curl --request POST \
         {"document_content": "information retrieval is a research field focused on helping users find relevant data in large collections"},
         {"document_content": "information retrieval is a field of research helping users search for relevant information in large datasets"}
     ]
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## ステップ 3: MinHash で検索する\{#step-3-search-with-minhash}
@@ -979,7 +984,7 @@ println!("{:?}", res.results());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchResponse response;
 status = client->Search(milvus::SearchRequest()
                             .WithCollectionName("dedup_collection")
@@ -1044,10 +1049,11 @@ curl --request POST \
     "limit": 3,
     "outputFields": ["document_content"],
     "searchParams": {"metric_type": "MHJACCARD", "params": {"mh_search_with_jaccard": true, "refine_k": 3}}
-}' 
+}'
 ```
 
 </TabItem>
+
 </Tabs>
 
 Jaccard リファインメントを有効にするには、`mh_search_with_jaccard` を `True` に設定します。`refine_k` は、リファインメントに使用する候補プールの容量を制御します。Zilliz Cloud は `max(refine_k, limit)` を容量として使用しますが、LSH ルックアップで返される一致数が少ない場合は、リファインメント対象の候補が少なくなることがあります。`refine_k` を増やすと、追加の計算コストと引き換えに結果の品質が向上する可能性があります。
@@ -1059,4 +1065,3 @@ Jaccard リファインメントを有効にするには、`mh_search_with_jacca
 - [Analyzer Overview](./analyzer-overview): テキストのトークン化用にカスタムアナライザーを設定します。
 
 - [MINHASH_LSH インデックス](./minhash-lsh): 再現率とパフォーマンスのために LSH パラメーターを調整する方法について説明します。
-

@@ -1,17 +1,18 @@
 ---
 title: "タイ語 | BYOC"
 slug: /thai-tokenizer
-sidebar_label: "タイ語"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "`thai` トークナイザーは、スペースに依存せずにタイ語テキストを単語トークンに分割します。タイ語または Thai/English が混在するテキスト用のカスタムアナライザーパイプラインを構築する必要がある場合に、このトークナイザーを使用します。 | BYOC"
+description: "タイ語トークナイザーは、タイ語テキストを単語トークンに分割し、空白および句読点のみのセグメントを除外します。 | BYOC"
 type: origin
-token: KT4yw9ZWriYDilkhFR7cr00Znfb
-sidebar_position: 7
 displayed_sidebar: default
+token: shared-thai-tokenizer
+sidebar_label: "タイ語"
+sidebar_position: 7
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/tokenizer/thai-tokenizer.md"
 
 ---
 
@@ -25,9 +26,9 @@ import TabItem from '@theme/TabItem';
 
 ## 設定\{#configuration}
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
-タイ語テキストには、ほとんどの場合、組み込みの `thai` アナライザーを使用してください。組み込みアナライザーには、このトークナイザーに加えて、小文字化、10進数字の正規化、およびタイ語のストップワード除去が含まれています。`thai` トークナイザーを直接使用するのは、カスタムアナライザーパイプラインを構築する必要がある場合だけです。詳細については、[タイ語アナライザー](./thai-analyzer) を参照してください。
+タイ語テキストには、ほとんどの場合、組み込みの [`thai`](./thai-analyzer) アナライザーを使用します。組み込みアナライザーには、このトークナイザーと、小文字化、10 進数字の正規化、およびタイ語ストップワードの削除が含まれています。カスタムアナライザーパイプラインを構築する必要がある場合にのみ、`thai` トークナイザーを直接使用します。
 
 </Admonition>
 
@@ -73,7 +74,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "thai"},
 };
@@ -112,11 +113,12 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 `thai` トークナイザーには設定可能なパラメーターはありません。
 
-トークナイザーは 1 つ以上のフィルターと組み合わせて使用できます。たとえば、次の設定では、`thai` トークナイザーと `lowercase` および `decimaldigit` フィルターを使用します。
+トークナイザーは、1 つ以上のフィルターと組み合わせて使用できます。たとえば、次の設定では、`thai` トークナイザーと [`lowercase`](./lowercase-filter) および [`decimaldigit`](https://milvus.io/docs/decimaldigit-filter.md) フィルターを使用します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -164,7 +166,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "thai"},
     {"filter", {"lowercase", "decimaldigit"}},
@@ -210,6 +212,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 このカスタムパイプラインは、組み込みの `_thai_` ストップワード辞書を含まないため、組み込みの `thai` アナライザーと同等ではありません。定義済みの完全なパイプラインを使用するには、`{"type": "thai"}` を使用します。
@@ -217,13 +220,9 @@ analyzerParams='{
 トークナイザーは次のように動作します。
 
 - **タイ語の分割**: スペースに依存せずに、タイ語テキストを単語トークンに分割します。
-
-- **空白と句読点のフィルタリング**: 空白および句読点のみのセグメントを除外します。これは、句読点とスペースをトークンとして保持できる `icu` トークナイザーとは異なります。
-
+- **空白と句読点のフィルタリング**：空白および句読点のみのセグメントを除外します。これは、句読点と空白をトークンとして保持できる [`icu`](./icu-tokenizer) トークナイザーとは異なります。
 - **複数スクリプトが混在するテキスト**: Thai/English が混在するテキスト内のラテン単語トークンを出力します。
-
-- **トークナイザーのみ**: トークンの小文字化、Unicode 数字の正規化、ストップワードの削除は行いません。これらの処理には、フィルターを追加するか、組み込みの `thai` アナライザーを使用してください。
-
+- **トークナイザーのみ**：トークンを小文字化したり、Unicode 数字を正規化したり、ストップワードを削除したりしません。これらの処理には、フィルターを追加するか、組み込みの [`thai`](./thai-analyzer) アナライザーを使用します。
 - **位置のセマンティクス**: スキップされた空白と句読点を含む文字ベースのトークン位置を使用します。これにより、フレーズおよび近接マッチングの動作が他の非ラテン文字用トークナイザーと一貫します。
 
 `analyzer_params` を定義したら、コレクションスキーマを定義する際に、アナライザーを `VARCHAR` フィールドに適用できます。詳細については、[使用例](./analyzer-overview#example-use) を参照してください。
@@ -274,7 +273,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "thai"},
 };
@@ -313,6 +312,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### `run_analyzer` を使用した検証\{#verification-using-runanalyzer}
@@ -428,7 +428,7 @@ println!("{:?}", result.results());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <string>
@@ -519,10 +519,11 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### 想定される出力\{#expected-output}
 
-```plaintext
+```
 ['สวัสดี', 'ทดสอบ', 'ระบบ', 'Milvus', '๑๒๓']
 ```

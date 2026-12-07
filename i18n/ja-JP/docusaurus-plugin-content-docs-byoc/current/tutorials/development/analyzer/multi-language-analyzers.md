@@ -1,17 +1,18 @@
 ---
 title: "多言語アナライザー | BYOC"
 slug: /multi-language-analyzers
-sidebar_label: "多言語アナライザー"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud がテキスト分析を実行するときは、通常、コレクション内のテキストフィールド全体に単一のアナライザーを適用します。そのアナライザーが英語向けに最適化されている場合、中国語、スペイン語、フランス語など他の言語に必要なトークン化やステミングのルールが大きく異なるため対応できず、再現率が低下します。たとえば、スペイン語の「teléfono」（「電話」の意味）を検索すると、英語に特化したアナライザーはアクセント記号を削除し、スペイン語固有のステミングを適用しないため、関連する結果が見落とされる可能性があります。 | BYOC"
+description: "Milvus がテキスト分析を実行するときは、通常、コレクション内のテキストフィールド全体に単一のアナライザーを適用します。このアナライザーが英語向けに最適化されていると、中国語、スペイン語、フランス語など他の言語で必要とされるトークン化やステミングのルールが大きく異なるため、うまく処理できず、再現率が低下します。たとえば、スペイン語の \"teléfono\"（\"電話\" の意味）を検索すると、英語に特化したアナライザーはつまずき、アクセント記号を削除してスペイン語固有のステミングを適用しないため、関連する結果が見落とされる可能性があります。 | BYOC"
 type: origin
-token: BnYLwepruiGNpwkJfBHcdrrOnOh
-sidebar_position: 5
 displayed_sidebar: default
+token: shared-multi-language-analyzers
+sidebar_label: "多言語アナライザー"
+sidebar_position: 5
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/multi-language-analyzers.md"
 
 ---
 
@@ -37,9 +38,9 @@ Zilliz Cloud がテキスト分析を実行するときは、通常、コレク�
 
 次の図は、Zilliz Cloud で多言語アナライザーを構成して使用するワークフローを示しています：
 
-![ZDYIwC1HwhTrdlbfOgNcOZ4OnWg](https://zdoc-images.s3.us-west-2.amazonaws.com/ZDYIwC1HwhTrdlbfOgNcOZ4OnWg.png)
+![多言語アナライザーのワークフロー](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/e7a7a54eb3799146a7fce2103987c10fadc7d224e281b44df981a2e57988f8f9.png)
 
-1. **多言語アナライザーを構成する**: 
+1. **多言語アナライザーを構成する**：
 
     - 次の形式を使用して、複数の言語別アナライザーを設定します：`<analyzer_name>: <analyzer_config>`。各 `analyzer_config` は、[アナライザーの概要](./analyzer-overview#analyzer-types) で説明されている標準の `analyzer_params` 構成に従います。
 
@@ -47,9 +48,9 @@ Zilliz Cloud がテキスト分析を実行するときは、通常、コレク�
 
     - 不明な言語を処理するための `default` アナライザーを構成します。
 
-1. **コレクションを作成する**: 
+1. **コレクションを作成する**：
 
-    - 必須フィールドを備えたスキーマを定義します： 
+    - 必須フィールドを含むスキーマを定義します：
 
         - **primary_key**: 一意のドキュメント識別子です。
 
@@ -166,7 +167,7 @@ let multi_analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json multi_analyzer_params = {
     {"analyzers", {
         {"english", {{"type", "english"}}},
@@ -250,6 +251,7 @@ export multi_analyzer_params='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 <table>
@@ -261,15 +263,23 @@ export multi_analyzer_params='{
    </tr>
    <tr>
      <td><p><code>analyzers</code></p></td>
-     <td><p>はい</p></td>
-     <td><p>Zilliz Cloud がテキストの処理に使用できるすべての言語別アナライザーを一覧表示します。</p><p><code>analyzers</code> 内の各アナライザーは、次の形式に従います：<code>&lt;analyzer_name&gt;: &lt;analyzer_params&gt;</code>。</p></td>
-     <td><ul><li><p>各アナライザーを標準の <code>analyzer_params</code> 構文で定義します（<a href="./analyzer-overview#analyzer-types">アナライザーの概要</a> を参照）。</p></li><li><p>キーが <code>default</code> のエントリを追加します。<code>by_field</code> に保存された値が他のどのアナライザー名とも一致しない場合、Zilliz Cloud はこのアナライザーにフォールバックします。</p></li></ul></td>
+     <td><p>Yes</p></td>
+     <td><p>テキストの処理に Zilliz Cloud が使用できるすべての言語別アナライザーをリストします。
+ <code>analyzers</code> 内の各アナライザーは、<code>&lt;analyzer_name&gt;: &lt;analyzer_params&gt;</code> の形式に従います。</p></td>
+     <td><ul>
+<li>各アナライザーを標準の <code>analyzer_params</code> 構文で定義します（<a href="./analyzer-overview#analyzer-types">アナライザーの概要</a> を参照）。</li>
+<li>キーが <code>default</code> のエントリを追加します。<code>by_field</code> に格納された値が他のどのアナライザー名とも一致しない場合、Zilliz Cloud はこのアナライザーにフォールバックします。</li>
+</ul></td>
    </tr>
    <tr>
      <td><p><code>by_field</code></p></td>
-     <td><p>はい</p></td>
-     <td><p>各ドキュメントに対して Zilliz Cloud が適用する言語（つまりアナライザー名）を保存するフィールドの名前です。</p></td>
-     <td><ul><li><p>コレクションで定義された <code>VARCHAR</code> フィールドである必要があります。</p></li><li><p>各行の値は、<code>analyzers</code> に一覧表示されているアナライザー名（またはエイリアス）のいずれかと正確に一致する必要があります。</p></li><li><p>行の値が欠落しているか見つからない場合、Zilliz Cloud は <code>default</code> アナライザーを自動的に適用します。</p></li></ul></td>
+     <td><p>Yes</p></td>
+     <td><p>各ドキュメントについて Zilliz Cloud が適用すべき言語（アナライザー名）を格納するフィールドの名前です。</p></td>
+     <td><ul>
+<li><p>コレクションで定義された <code>VARCHAR</code> フィールドである必要があります。</p></li>
+<li><p>各行の値は、<code>analyzers</code> にリストされているアナライザー名（またはエイリアス）のいずれかと完全に一致する必要があります。</p></li>
+<li><p>行の値が欠落しているか見つからない場合、Zilliz Cloud は自動的に <code>default</code> アナライザーを適用します。</p></li>
+</ul></td>
    </tr>
    <tr>
      <td><p><code>alias</code></p></td>
@@ -283,7 +293,7 @@ export multi_analyzer_params='{
 
 多言語サポートを備えたコレクションを作成するには、特定のフィールドとインデックスを構成する必要があります：
 
-### ステップ 1: フィールドを追加する\{#step-1-add-fields}
+### フィールドを追加する\{#add-fields}
 
 このステップでは、4 つの必須フィールドを使用してコレクションスキーマを定義します：
 
@@ -467,7 +477,7 @@ let schema = CollectionSchema::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 
@@ -593,9 +603,10 @@ export sparseField='{
 ```
 
 </TabItem>
+
 </Tabs>
 
-### ステップ 2: BM25 関数を定義する\{#step-2-define-bm25-function}
+### BM25 関数を定義する\{#define-bm25-function}
 
 生のテキストデータからスパースベクトル表現を生成する BM25 関数を定義します：
 
@@ -658,7 +669,7 @@ let schema = schema.add_function(function);
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::FunctionPtr function = std::make_shared<milvus::Function>("text_to_vector", milvus::FunctionType::BM25);
 function->AddInputFieldName("text");
 function->AddOutputFieldName("sparse");
@@ -719,11 +730,12 @@ export schema="{
 ```
 
 </TabItem>
+
 </Tabs>
 
 この関数は、言語識別子に基づいて各テキストエントリに適切なアナライザーを自動的に適用します。BM25 ベースのテキスト検索の詳細については、[全文検索](./full-text-search) を参照してください。
 
-### ステップ 3: インデックスパラメーターを構成する\{#step-3-configure-index-params}
+### インデックスパラメーターを構成する\{#configure-index-params}
 
 効率的な検索を可能にするには、スパースベクトルフィールドにインデックスを作成します：
 
@@ -737,7 +749,7 @@ index_params = client.prepare_index_params()
 # Add index for sparse vector field
 index_params.add_index(
     field_name="sparse",        # Field to index (our vector field)
-    index_type="AUTOINDEX",     # Let Milvus choose optimal index type
+    index_type="AUTOINDEX",     # Let Zilliz Cloud choose optimal index type
     metric_type="BM25"          # Must be BM25 for this feature
 )
 ```
@@ -779,7 +791,7 @@ let index_params = vec![IndexParam::new()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::IndexDesc index_vector("sparse", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::BM25);
 ```
 
@@ -824,11 +836,12 @@ export IndexParams='[
 ```
 
 </TabItem>
+
 </Tabs>
 
 インデックスは、効率的な BM25 類似度計算のためにスパースベクトルを整理し、検索パフォーマンスを向上させます。
 
-### ステップ 4: コレクションを作成する\{#step-4-create-the-collection}
+### コレクションを作成する\{#create-the-collection}
 
 この最後の作成ステップでは、これまでのすべての構成をまとめます：
 
@@ -926,7 +939,7 @@ client.load_collection(LoadCollectionRequest::builder()
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 status = client->DropCollection(milvus::DropCollectionRequest()
                                     .WithCollectionName("multilingual_documents"));
 if (!status.IsOk()) {
@@ -1032,6 +1045,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 この時点で、Zilliz Cloud は多言語アナライザーをサポートする空のコレクションを作成し、データを受け取る準備が整います。
@@ -1070,7 +1084,7 @@ documents = [
 result = client.insert(COLLECTION_NAME, documents)
 
 # Print results
-inserted = result["insert_count"]            
+inserted = result["insert_count"]
 print(f"Successfully inserted {inserted} documents")
 print("Documents by language: 2 English, 2 Chinese")
 
@@ -1153,7 +1167,7 @@ println!("inserted: {}", resp.insert_count());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 std::vector<milvus::EntityRow> documents = {
     {{"text", "Artificial intelligence is transforming technology"}, {"language", "english"}},
     {{"text", "Machine learning models require large datasets"}, {"language", "en"}},
@@ -1272,6 +1286,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 挿入時に、Zilliz Cloud は次の処理を行います：
@@ -1284,7 +1299,7 @@ curl --request POST \
 
 1. 元のテキストと生成されたスパースベクトルの両方を保存します
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 スパースベクトルを直接指定する必要はありません。BM25 関数が、テキストと指定されたアナライザーに基づいて自動的に生成します。
 
@@ -1294,7 +1309,7 @@ curl --request POST \
 
 ### 英語アナライザーを使用する\{#use-english-analyzer}
 
-多言語アナライザーで検索する場合、`search_params` には重要な構成が含まれます：
+多言語アナライザーを使用して検索する場合、`search_params` には重要な設定が含まれます：
 
 - `metric_type="BM25"` は、インデックス構成と一致する必要があります。
 
@@ -1415,7 +1430,7 @@ for result in resp.results().iter() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchRequest request =
     milvus::SearchRequest()
         .WithCollectionName("multilingual_documents")
@@ -1511,7 +1526,7 @@ curl --request POST \
   "searchParams": {
     "metric_type": "BM25",
     "analyzer_name": "english",
-    "drop_ratio_search": "0"  
+    "drop_ratio_search": "0"
   },
   "outputFields": ["text", "language"],
   "consistencyLevel": "Strong"
@@ -1519,6 +1534,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### 中国語アナライザーを使用する\{#use-chinese-analyzer}
@@ -1630,7 +1646,7 @@ for result in resp.results().iter() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::SearchRequest request_cn =
     milvus::SearchRequest()
         .WithCollectionName("multilingual_documents")
@@ -1728,4 +1744,5 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>

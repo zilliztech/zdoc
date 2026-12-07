@@ -60,7 +60,7 @@ import TabItem from '@theme/TabItem';
 
 単純なサフィックス（`LIKE "%abc"`）および部分文字列（`LIKE "%abc%"`）フィルターは、より複雑な LIKE パターンがこのインデックスを使用できる場合でも、スキャンパスを使用します。正規表現フィルターは、INVERTED の直接的なパターン検索を使用しません。これらのルールは、[クエリプランニングの簡略化](./pattern-match#accelerate-pattern-matching-with-indexes) の後に適用されます。
 
-スカラー `INVERTED` インデックスでは、トークンベースの `TEXT_MATCH` や `PHRASE_MATCH` は有効になりません。詳細は [テキストマッチ](https://milvus.io/docs/keyword-match.md) を参照してください。
+スカラー `INVERTED` インデックスでは、トークンベースの `TEXT_MATCH` や `PHRASE_MATCH` は有効になりません。詳細は [Text Match](./text-match) を参照してください。
 
 <Admonition type="info" icon="📘" title="Notes">
 

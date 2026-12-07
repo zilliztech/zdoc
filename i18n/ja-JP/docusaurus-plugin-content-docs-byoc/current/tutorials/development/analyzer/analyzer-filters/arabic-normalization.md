@@ -1,17 +1,18 @@
 ---
 title: "アラビア語正規化 | BYOC"
 slug: /arabic-normalization
-sidebar_label: "アラビア語正規化"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "`arabicnormalization` フィルターは、アラビア語テキスト用の組み込みトークンフィルターです。アラビア語固有の文字バリアントを正規化し、テキスト分析時に同等のアラビア語用語が異なって表示される原因となる省略可能な記号を削除します。 | BYOC"
+description: "arabic_normalization フィルターは、アラビア語の文字バリアントを正規化し、発音区別符号とタトウィールを削除します。 | BYOC"
 type: origin
-token: HNE5w9HfNidqWukjovgcrVT0n8e
-sidebar_position: 14
 displayed_sidebar: default
+token: shared-arabic-normalization
+sidebar_label: "アラビア語正規化"
+sidebar_position: 14
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/schema/analyzer/filter/arabic-normalization-filter.md"
 
 ---
 
@@ -25,9 +26,9 @@ import TabItem from '@theme/TabItem';
 
 ## 設定\{#configuration}
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
-アラビア語テキストには、ほとんどの場合、組み込みの [アラビア語アナライザー](./arabic-analyzer) を使用してください。組み込みアナライザーには、このフィルターと、標準のトークン化、小文字化、10 進数字の正規化、アラビア語のステミング、アラビア語のストップワード削除が含まれています。カスタムアナライザーパイプラインを構築する必要がある場合にのみ、`arabic_normalization` を直接使用します。
+アラビア語テキストでは、ほとんどの場合、組み込みの [`arabic`](./arabic-analyzer) アナライザーを使用してください。組み込みアナライザーには、このフィルターと、標準トークン化、小文字化、10 進数字の正規化、アラビア語のステミング、アラビア語のストップワード削除が含まれています。カスタムアナライザーパイプラインを構築する必要がある場合にのみ、`arabic_normalization` を直接使用してください。
 
 </Admonition>
 
@@ -76,7 +77,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "standard"},
     {"filter", {"arabic_normalization"}},
@@ -121,19 +122,45 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 `arabic_normalization` フィルターには、設定可能なパラメーターはありません。
 
 このフィルターは、以下の変換を適用します。
 
-| **変換** | **変換前** | **変換後** |
-| --- | --- | --- |
-| ハムザ + アリフのバリアント | `آ`, `أ`, `إ` | `ا` |
-| テー・マルブータ | `ة` | `ه` |
-| アリフ・マクスーラ | `ى` | `ي` |
-| ハラカート | `U+064B` から `U+065F` | 削除 |
-| タトウィール / カシーダ | `ـ` | 削除 |
+<table>
+   <tr>
+     <th><p>変換</p></th>
+     <th><p>変換前</p></th>
+     <th><p>変換後</p></th>
+   </tr>
+   <tr>
+     <td><p>ハムザ + アリフの異形</p></td>
+     <td><p><code>آ</code>, <code>أ</code>, <code>إ</code></p></td>
+     <td><p><code>ا</code></p></td>
+   </tr>
+   <tr>
+     <td><p>ターマルブータ</p></td>
+     <td><p><code>ة</code></p></td>
+     <td><p><code>ه</code></p></td>
+   </tr>
+   <tr>
+     <td><p>アリフ・マクスーラ</p></td>
+     <td><p><code>ى</code></p></td>
+     <td><p><code>ي</code></p></td>
+   </tr>
+   <tr>
+     <td><p>ハラカート</p></td>
+     <td><p><code>U+064B</code> から <code>U+065F</code> まで</p></td>
+     <td><p>削除</p></td>
+   </tr>
+   <tr>
+     <td><p>タトウィール / カシーダ</p></td>
+     <td><p><code>ـ</code></p></td>
+     <td><p>削除</p></td>
+   </tr>
+</table>
 
 このフィルターは、トークナイザーによって生成されたトークンを処理します。上記の設定は意図的にカスタムアナライザーの例としたものであり、アラビア語処理の完全なパイプラインを含んでいません。
 
@@ -186,7 +213,7 @@ let analyzer_params = serde_json::json!({
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 nlohmann::json analyzer_params = {
     {"tokenizer", "standard"},
     {"filter", {"arabic_normalization"}},
@@ -231,6 +258,7 @@ analyzerParams='{
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### `run_analyzer` を使用した検証\{#verification-using-runanalyzer}
@@ -347,7 +375,7 @@ println!("{:?}", result.results());
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <iostream>
 #include <string>
@@ -441,10 +469,11 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ### 期待される出力\{#expected-output}
 
-```plaintext
+```
 ['ادم', 'احمد', 'اسلام', 'مدرسه', 'كبري', 'كتاب', 'عربي']
 ```

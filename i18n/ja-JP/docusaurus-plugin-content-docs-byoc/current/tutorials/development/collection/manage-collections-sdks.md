@@ -337,9 +337,9 @@ export schema='{
 
 ## （オプション）インデックスパラメーターを設定する\{#optional-set-index-parameters}
 
-以下の例では、スキーマのフィールドのインデックス定義を準備します。ベクトルフィールドのデータ型と互換性のあるベクトルインデックスおよびメトリクスを選択してください。詳細は、[インデックス Explained](./indexes) および [Similarity Metrics](./search-metrics-explained) を参照してください。
+以下の例では、スキーマのフィールドのインデックス定義を準備します。ベクトルフィールドのデータ型と互換性のあるベクトルインデックスとメトリクスを選択してください。詳細は、[インデックスの説明](./autoindex-explained) および [類似度メトリクス](./search-metrics-explained) を参照してください。
 
-ベクトル fields require インデックス before loading. スカラー インデックス are optional; see [スカラー Index](./scalar-index-overview) for field compatibility and explicit or automatic type selection.
+ベクトルフィールドはロード前にインデックスが必要です。スカラーインデックスはオプションです。フィールドの互換性と明示的または自動的なタイプ選択については、[スカラーインデックス](./scalar-index-overview) を参照してください。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
