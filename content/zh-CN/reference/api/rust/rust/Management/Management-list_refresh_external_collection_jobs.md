@@ -55,21 +55,9 @@ ListRefreshExternalCollectionJobsResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `jobs()` （*&[RefreshExternalCollectionJobInfo]*） -
-
-    刷新任务。请参见 [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo)。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `jobs()` (*&[RefreshExternalCollectionJobInfo]*)
 
     刷新任务。请参见 [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo)。
-
-</NextChannel>
 
 ## 示例\{#example}
 

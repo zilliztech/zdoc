@@ -59,21 +59,9 @@ BatchDescribeCollectionsResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `descriptions()` (*&[CollectionDesc]*) -
-
-    这些 Collection 的描述。请参见 [CollectionDesc](./Collections-CollectionDesc)。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `descriptions()` (*&[CollectionDesc]*)
 
     这些 Collection 的描述。请参见 [CollectionDesc](./Collections-CollectionDesc)。
-
-</NextChannel>
 
 ## 示例\{#example}
 

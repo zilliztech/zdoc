@@ -24,20 +24,6 @@ pub struct ModelRerank
 
 **METHODS：**
 
-<NextChannel action="exclude">
-
-- `new()` - 创建一个使用 SDK 默认值初始化的值。
-- `name(value)` - 设置名称并返回更新后的值。
-- `provider(value)` - 设置模型提供商并返回更新后的值。
-- `queries(value)` - 设置查询并返回更新后的值。
-- `endpoint(value)` - 设置模型 Endpoint 并返回更新后的值。
-- `max_client_batch_size(value)` - 设置客户端最大批处理大小并返回更新后的值。
-- `function(value)` / `set_function(value)` / `get_function()` - 设置或返回底层函数。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     创建一个使用 SDK 默认值初始化的值。
@@ -65,8 +51,6 @@ pub struct ModelRerank
 - `function(value)` / `set_function(value)` / `get_function()`
 
     设置或返回底层函数。
-
-</NextChannel>
 
 ## 示例\{#example}
 

@@ -54,21 +54,9 @@ FlushAllResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `flush_all_timestamp()`（*u64*）-
-
-    flush-all 操作的时间戳。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `flush_all_timestamp()` (*u64*)
 
     flush-all 操作的时间戳。
-
-</NextChannel>
 
 ## 示例\{#example}
 

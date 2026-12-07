@@ -93,48 +93,6 @@ DmlResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `ids()` (*&Ids*) -
-
-    分配给变更行的主键。请参见 [Ids](./Vector-Ids)。
-
-- `succeeded_indices()` (*&[u32]*) -
-
-    成功的行索引。
-
-- `failed_indices()` (*&[u32]*) -
-
-    失败的行索引。
-
-- `is_acknowledged()` (*bool*) -
-
-    服务器是否已确认此变更。
-
-- `insert_count()` (*i64*) -
-
-    插入的行数。
-
-- `delete_count()` (*i64*) -
-
-    删除的行数。
-
-- `upsert_count()` (*i64*) -
-
-    执行 upsert 的行数。
-
-- `timestamp()` (*u64*) -
-
-    变更时间戳。
-
-- `cost()` (*i64*) -
-
-    服务器报告的执行成本。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `ids()` (*&Ids*)
 
     分配给变更行的主键。请参见 [Ids](./Vector-Ids)。
@@ -170,8 +128,6 @@ DmlResponse
 - `cost()` (*i64*)
 
     服务器报告的执行成本。
-
-</NextChannel>
 
 ## 示例\{#example}
 

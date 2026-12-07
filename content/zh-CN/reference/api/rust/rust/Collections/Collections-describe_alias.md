@@ -57,24 +57,6 @@ DescribeAliasResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `database_name()` (*&str*) -
-
-    包含该别名的 Database。
-
-- `alias()` (*&str*) -
-
-    别名名称。
-
-- `collection_name()` (*&str*) -
-
-    该别名指向的 Collection。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_name()` (*&str*)
 
     包含该别名的 Database。
@@ -86,8 +68,6 @@ DescribeAliasResponse
 - `collection_name()` (*&str*)
 
     该别名指向的 Collection。
-
-</NextChannel>
 
 ## 示例\{#example}
 

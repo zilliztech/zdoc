@@ -94,40 +94,6 @@ pub struct FieldSchema
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `new()` - 创建一个使用 SDK 默认值初始化的值。
-- `name(value)` / `set_name(value)` / `get_name()` - 设置或返回字段名称。
-- `description(value)` / `set_description(value)` / `get_description()` - 设置或返回描述。
-- `data_type(value)` / `set_data_type(value)` / `get_data_type()` - 设置或返回数据类型。
-- `element_type(value)` / `set_element_type(value)` / `get_element_type()` - 设置或返回元素类型。
-- `primary_key(value)` / `set_primary_key(value)` / `is_primary_key()` - 设置或返回该字段是否为主键。
-- `auto_id(value)` / `set_auto_id(value)` / `is_auto_id()` - 设置或返回主键是否自动生成。
-- `partition_key(value)` / `set_partition_key(value)` / `is_partition_key()` - 设置或返回该字段是否为 Partition 键。
-- `clustering_key(value)` / `set_clustering_key(value)` / `is_clustering_key()` - 设置或返回该字段是否为聚簇键。
-- `nullable(value)` / `set_nullable(value)` / `is_nullable()` - 设置或返回该字段是否接受 null 值。
-- `element_nullable(value)` / `set_element_nullable(value)` / `is_element_nullable()` - 设置或返回该字段的元素是否可以为 null。
-- `default_value(value)` / `set_default_value(value)` / `get_default_value()` - 设置或返回默认值。
-- `type_params(value)` / `set_type_params(value)` / `get_type_params()` - 设置或返回类型参数。
-- `index_params(value)` / `set_index_params(value)` / `get_index_params()` - 设置或返回索引参数。
-- `external_field(value)` / `set_external_field(value)` / `get_external_field()` - 设置或返回外部字段名称。
-- `get_field_id()` - 返回字段 ID。
-- `is_dynamic()` - 返回该字段是否为动态字段。
-- `is_function_output()` - 返回该字段是否为函数输出。
-- `dimension(value)` / `set_dimension(value)` / `get_dimension()` - 设置或返回向量维度。
-- `max_length(value)` / `set_max_length(value)` / `get_max_length()` - 设置或返回 `VarChar` 字段的最大长度。
-- `max_capacity(value)` / `set_max_capacity(value)` / `get_max_capacity()` - 设置或返回 `Array` 字段的最大容量。
-- `enable_analyzer(value)` / `set_enable_analyzer(value)` / `is_analyzer_enabled()` - 设置或返回是否启用 Analyzer。
-- `enable_match(value)` / `set_enable_match(value)` / `is_match_enabled()` - 设置或返回是否启用 BM25 匹配。
-- `analyzer_params(value)` / `set_analyzer_params(value)` / `get_analyzer_params()` - 设置或返回 Analyzer 参数。
-- `multi_analyzer_params(value)` / `set_multi_analyzer_params(value)` / `get_multi_analyzer_params()` - 设置或返回 multi-Analyzer 参数。
-- `type_param(key, value)` - 设置一个类型参数。
-- `index_param(key, value)` - 设置一个索引参数。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     创建一个使用 SDK 默认值初始化的值。
@@ -235,8 +201,6 @@ pub struct FieldSchema
 - `index_param(key, value)`
 
     设置一个索引参数。
-
-</NextChannel>
 
 ## 示例\{#example}
 

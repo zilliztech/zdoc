@@ -46,19 +46,6 @@ pub struct IndexParam
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `new()` - 创建一个使用其 SDK 默认值初始化的值。
-- `field_name(value)` / `set_field_name(value)` / `get_field_name()` - 设置或返回字段名称。
-- `index_name(value)` / `set_index_name(value)` / `get_index_name()` - 设置或返回索引名称。
-- `index_type(value)` / `set_index_type(value)` / `get_index_type()` - 设置或返回索引类型。
-- `metric_type(value)` / `set_metric_type(value)` / `get_metric_type()` - 设置或返回度量类型。
-- `extra_params(value)` / `set_extra_params(value)` / `get_extra_params()` - 设置或返回额外参数。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     创建一个使用其 SDK 默认值初始化的值。
@@ -82,8 +69,6 @@ pub struct IndexParam
 - `extra_params(value)` / `set_extra_params(value)` / `get_extra_params()`
 
     设置或返回额外参数。
-
-</NextChannel>
 
 ## 示例\{#example}
 

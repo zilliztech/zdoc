@@ -48,21 +48,9 @@ ListUsersResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `usernames()` （*&[String]*） -
-
-    用户的名称。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `usernames()` (*&[String]*)
 
     用户的名称。
-
-</NextChannel>
 
 ## 示例\{#example}
 

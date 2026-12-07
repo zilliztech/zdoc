@@ -59,21 +59,9 @@ GetFlushAllStateResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `is_flushed()` （*bool*） -
-
-    是否已刷新所有数据。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `is_flushed()` (*bool*)
 
     是否已刷新所有数据。
-
-</NextChannel>
 
 ## 示例\{#example}
 

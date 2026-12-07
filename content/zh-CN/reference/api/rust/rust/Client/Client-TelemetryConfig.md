@@ -44,18 +44,6 @@ use milvus::v2::types::TelemetryConfig;
 
 每个字段都提供一个消耗式 setter、一个可变 setter 和一个 getter。
 
-<NextChannel action="exclude">
-
-- `enabled(mut self, enabled: bool) -> Self`——在连接启动时启用或禁用遥测。还可使用 `set_enabled(&mut self, enabled)` 和 `is_enabled() -> bool`。
-- `heartbeat_interval(mut self, interval: Duration) -> Self`——设置心跳间隔。还可使用 `set_heartbeat_interval(&mut self, interval)` 和 `get_heartbeat_interval() -> Duration`。
-- `sampling_rate(mut self, rate: f64) -> Self`——设置操作采样率，并将数值限制在 `0.0..=1.0` 范围内。还可使用 `set_sampling_rate(&mut self, rate)` 和 `get_sampling_rate() -> f64`。
-- `error_max_count(mut self, count: usize) -> Self`——设置保留的最近错误的最大数量。还可使用 `set_error_max_count(&mut self, count)` 和 `get_error_max_count() -> usize`。
-- `client_id(mut self, client_id: impl Into<String>) -> Self`——固定客户端标识符，使其保持稳定。还可使用 `set_client_id(&mut self, client_id)` 和 `get_client_id() -> &str`。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `enabled(mut self, enabled: bool) -> Self`
 
     在连接启动时启用或禁用遥测。还可使用 `set_enabled(&mut self, enabled)` 和 `is_enabled() -> bool`。
@@ -75,8 +63,6 @@ use milvus::v2::types::TelemetryConfig;
 - `client_id(mut self, client_id: impl Into<String>) -> Self`
 
     固定客户端标识符，使其保持稳定。还可使用 `set_client_id(&mut self, client_id)` 和 `get_client_id() -> &str`。
-
-</NextChannel>
 
 ## 示例\{#example}
 

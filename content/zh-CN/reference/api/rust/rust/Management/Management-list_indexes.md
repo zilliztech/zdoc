@@ -68,20 +68,6 @@ ListIndexesResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `index_names()` (*&[String]*) -
-
-    索引的名称。
-
-- `indexes()` (*&[IndexDesc]*) -
-
-    索引描述。请参见 [IndexDesc](./Management-IndexDesc)。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `index_names()` (*&[String]*)
 
     索引的名称。
@@ -89,8 +75,6 @@ ListIndexesResponse
 - `indexes()` (*&[IndexDesc]*)
 
     索引描述。请参见 [IndexDesc](./Management-IndexDesc)。
-
-</NextChannel>
 
 ## 示例\{#example}
 

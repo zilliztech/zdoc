@@ -111,20 +111,6 @@ CompactResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `compaction_id()` (*i64*) -
-
-    Compaction 操作的 ID。
-
-- `plan_count()` (*i64*) -
-
-    生成的 Compaction 计划数。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `compaction_id()` (*i64*)
 
     Compaction 操作的 ID。
@@ -132,8 +118,6 @@ CompactResponse
 - `plan_count()` (*i64*)
 
     生成的 Compaction 计划数。
-
-</NextChannel>
 
 ## 示例\{#example}
 

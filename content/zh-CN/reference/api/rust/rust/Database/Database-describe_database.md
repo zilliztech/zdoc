@@ -54,28 +54,6 @@ DescribeDatabaseResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `database_name()` (*&str*) -
-
-    Database 的名称。
-
-- `database_id()` (*i64*) -
-
-    Database 的 ID。
-
-- `created_timestamp()` (*u64*) -
-
-    Database 的创建时间戳。
-
-- `properties()` (*&HashMap&lt;String, String&gt;*) -
-
-    Database 的属性。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_name()` (*&str*)
 
     Database 的名称。
@@ -91,8 +69,6 @@ DescribeDatabaseResponse
 - `properties()` (*&HashMap&lt;String, String&gt;*)
 
     Database 的属性。
-
-</NextChannel>
 
 ## 示例\{#example}
 

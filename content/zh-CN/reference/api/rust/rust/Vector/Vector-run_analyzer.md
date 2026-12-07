@@ -82,44 +82,6 @@ RunAnalyzerResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `results()` (*&[AnalyzerResult]*) -
-
-    Analyzer 结果，每个输入文本对应一个结果。
-
-    - `get_tokens()` (*&[AnalyzerToken]*) -
-
-        Analyzer 生成的 token。
-
-        - `get_text()` (*&str*) -
-
-            token 文本。
-
-        - `get_start_offset()` (*i64*) -
-
-            token 在输入文本中的起始偏移量。
-
-        - `get_end_offset()` (*i64*) -
-
-            token 在输入文本中的结束偏移量。
-
-        - `get_position()` (*i64*) -
-
-            token 的位置。
-
-        - `get_position_length()` (*i64*) -
-
-            token 跨越的位置数。
-
-        - `get_hash()` (*u32*) -
-
-            token 的哈希。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `results()` (*&[AnalyzerResult]*)
 
     Analyzer 结果，每个输入文本对应一个结果。
@@ -151,8 +113,6 @@ RunAnalyzerResponse
         - `get_hash()` (*u32*)
 
             token 的哈希。
-
-</NextChannel>
 
 ## 示例\{#example}
 

@@ -55,44 +55,6 @@ ListCollectionsResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `collection_names()` （*&[String]*） -
-
-    Collection 的名称。
-
-- `collections()` （*&[CollectionInfo]*） -
-
-    每个 Collection 的详细信息。
-
-    - `get_name()` （*&str*） -
-
-        Collection 的名称。
-
-    - `get_id()` （*i64*） -
-
-        Collection 的 ID。
-
-    - `get_created_timestamp()` （*u64*） -
-
-        Collection 的创建时间戳。
-
-    - `get_created_utc_timestamp()` （*u64*） -
-
-        Collection 的 UTC 创建时间戳。
-
-    - `get_query_service_available()` （*Option&lt;bool&gt;*） -
-
-        查询服务是否可用。
-
-    - `get_shard_count()` （*Option&lt;i32&gt;*） -
-
-        Collection 中的分片数。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `collection_names()` (*&[String]*)
 
     Collection 的名称。
@@ -124,8 +86,6 @@ ListCollectionsResponse
     - `get_shard_count()` (*Option&lt;i32&gt;*)
 
         Collection 中的分片数。
-
-</NextChannel>
 
 ## 示例\{#example}
 

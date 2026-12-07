@@ -65,24 +65,6 @@ GetPartitionStatsResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `name()` (*&str*) -
-
-    统计信息所描述的 Partition 名称。
-
-- `row_count()` (*Option&lt;i64&gt;*) -
-
-    服务器报告的行数（如存在）。
-
-- `statistics()` (*&HashMap&lt;String, String&gt;*) -
-
-    完整的键值统计信息映射，包括存在时由服务器报告的行数。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `name()` (*&str*)
 
     统计信息所描述的 Partition 名称。
@@ -94,8 +76,6 @@ GetPartitionStatsResponse
 - `statistics()` (*&HashMap&lt;String, String&gt;*)
 
     完整的键值统计信息映射，包括存在时由服务器报告的行数。
-
-</NextChannel>
 
 ## 示例\{#example}
 

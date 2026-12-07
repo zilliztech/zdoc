@@ -56,52 +56,6 @@ DescribeRoleResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `description()` （*&RoleDescription*） -
-
-    角色说明，包括其授权。
-
-    - `get_role_name()` （*&str*） -
-
-        角色的名称。
-
-    - `get_description()` （*&str*） -
-
-        角色的说明。
-
-    - `get_grant_items()` （*&[GrantItem]*） -
-
-        授予该角色的权限。
-
-        - `get_object_type()` （*&str*） -
-
-            权限适用的对象类型。
-
-        - `get_object_name()` （*&str*） -
-
-            权限适用的对象名称。
-
-        - `get_database_name()` （*&str*） -
-
-            授权的 Database 范围。
-
-        - `get_role_name()` （*&str*） -
-
-            授权所属的角色。
-
-        - `get_privilege()` （*&str*） -
-
-            授予的权限。
-
-        - `get_grantor_name()` （*&str*） -
-
-            授予该权限的用户。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `description()` (*&RoleDescription*)
 
     角色说明，包括其授权。
@@ -141,8 +95,6 @@ DescribeRoleResponse
         - `get_grantor_name()` (*&str*)
 
             授予该权限的用户。
-
-</NextChannel>
 
 ## 示例\{#example}
 

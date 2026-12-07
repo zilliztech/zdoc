@@ -45,19 +45,6 @@ use milvus::v2::types::RetryConfig;
 
 每个字段都有一个消耗型 setter、一个可变 setter 和一个 getter。
 
-<NextChannel action="exclude">
-
-- `max_attempts(mut self, value: u32) -> Self`：设置最大尝试次数。还提供 `set_max_attempts(&mut self, value)` 和 `get_max_attempts() -> u32`。
-- `max_retry_timeout(mut self, value: Duration) -> Self`：设置最长实际重试时间。还提供 `set_max_retry_timeout(&mut self, value)` 和 `get_max_retry_timeout() -> Duration`。
-- `initial_backoff(mut self, value: Duration) -> Self`：设置第二次尝试前的延迟。还提供 `set_initial_backoff(&mut self, value)` 和 `get_initial_backoff() -> Duration`。
-- `max_backoff(mut self, value: Duration) -> Self`：设置各次尝试之间延迟的上限。还提供 `set_max_backoff(&mut self, value)` 和 `get_max_backoff() -> Duration`。
-- `backoff_multiplier(mut self, value: f64) -> Self`：设置延迟乘数。还提供 `set_backoff_multiplier(&mut self, value)` 和 `get_backoff_multiplier() -> f64`。
-- `retry_on_rate_limit(mut self, value: bool) -> Self`：设置是否重试速率限制响应。还提供 `set_retry_on_rate_limit(&mut self, value)` 和 `get_retry_on_rate_limit() -> bool`。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `max_attempts(mut self, value: u32) -> Self`
 
     设置最大尝试次数。还提供 `set_max_attempts(&mut self, value)` 和 `get_max_attempts() -> u32`。
@@ -81,8 +68,6 @@ use milvus::v2::types::RetryConfig;
 - `retry_on_rate_limit(mut self, value: bool) -> Self`
 
     设置是否重试速率限制响应。还提供 `set_retry_on_rate_limit(&mut self, value)` 和 `get_retry_on_rate_limit() -> bool`。
-
-</NextChannel>
 
 ## 示例\{#example}
 

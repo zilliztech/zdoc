@@ -24,16 +24,6 @@ pub struct RRFRerank
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `new()` - 创建一个使用 SDK 默认值初始化的值（即 `k = 60` 的 RRF 重排器）。
-- `k(value)` - 设置 `k` 参数并返回更新后的值。
-- `function(value)` / `set_function(value)` / `get_function()` - 设置或返回底层函数。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     创建一个使用 SDK 默认值初始化的值（即 `k = 60` 的 RRF 重排器）。
@@ -45,8 +35,6 @@ pub struct RRFRerank
 - `function(value)` / `set_function(value)` / `get_function()`
 
     设置或返回底层函数。
-
-</NextChannel>
 
 ## 示例\{#example}
 

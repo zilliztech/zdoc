@@ -75,20 +75,6 @@ SearchIterator
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `next()` (*Result&lt;Option&lt;response::dql::SearchResponse&gt;&gt;*) -
-
-    获取下一批搜索结果；如果已耗尽，则返回 `None`。
-
-- `close()` (*Result&lt;()&gt;*) -
-
-    关闭迭代器并释放服务器资源。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `next()` (*Result&lt;Option&lt;response::dql::SearchResponse&gt;&gt;*)
 
     获取下一批搜索结果；如果已耗尽，则返回 `None`。
@@ -96,8 +82,6 @@ SearchIterator
 - `close()` (*Result&lt;()&gt;*)
 
     关闭迭代器并释放服务器资源。
-
-</NextChannel>
 
 ## 示例\{#example}
 

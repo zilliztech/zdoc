@@ -48,24 +48,6 @@ ListPrivilegeGroupsResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `groups()`（*&[PrivilegeGroupInfo]*） -
-
-    集群中定义的权限组。
-
-    - `get_group_name()`（*&str*） -
-
-        权限组的名称。
-
-    - `get_privileges()`（*&[String]*） -
-
-        组中的权限。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `groups()` (*&[PrivilegeGroupInfo]*)
 
     集群中定义的权限组。
@@ -77,8 +59,6 @@ ListPrivilegeGroupsResponse
     - `get_privileges()` (*&[String]*)
 
         组中的权限。
-
-</NextChannel>
 
 ## 示例\{#example}
 

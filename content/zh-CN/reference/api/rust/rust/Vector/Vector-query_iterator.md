@@ -78,40 +78,6 @@ QueryIterator
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `next()` (*Result&lt;Option&lt;response::dql::QueryResponse&gt;&gt;*) -
-
-    获取下一批查询结果；当结果耗尽时返回 `None`。
-
-- `close()` (*Result&lt;()&gt;*) -
-
-    关闭迭代器并释放服务器资源。
-
-- `cursor()` (*Option&lt;QueryCursor&gt;*) -
-
-    当前游标位置（如果存在）。
-
-    - `get_session_ts()` (*u64*) -
-
-        游标的会话时间戳。
-
-    - `get_pk()` (*&QueryCursorPk*) -
-
-        最后返回行的主键。可能的值包括：
-
-        - **Int64(i64)** - 主键为 Int64 值。
-
-        - **VarChar(String)** - 主键为 VarChar 字符串值。
-
-    - `get_last_element_offset()` (*Option&lt;i64&gt;*) -
-
-        最后返回元素的偏移量（如果存在）。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `next()` (*Result&lt;Option&lt;response::dql::QueryResponse&gt;&gt;*)
 
     获取下一批查询结果；当结果耗尽时返回 `None`。
@@ -143,8 +109,6 @@ QueryIterator
     - `get_last_element_offset()` (*Option&lt;i64&gt;*)
 
         最后返回元素的偏移量（如果存在）。
-
-</NextChannel>
 
 ## 示例\{#example}
 

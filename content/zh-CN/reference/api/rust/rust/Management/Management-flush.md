@@ -61,24 +61,6 @@ FlushResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `database_name()` （*&str*）-
-
-    包含已刷写 Collection 的 Database。
-
-- `segment_ids()` （*&HashMap&lt;String, Vec&lt;i64&gt;&gt;*）-
-
-    为每个已刷写的 Collection 生成的 Segment ID。
-
-- `flush_timestamps()` （*&HashMap&lt;String, u64&gt;*）-
-
-    每个 Collection 的刷写时间戳。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `database_name()` (*&str*)
 
     包含已刷写 Collection 的 Database。
@@ -90,8 +72,6 @@ FlushResponse
 - `flush_timestamps()` (*&HashMap&lt;String, u64&gt;*)
 
     每个 Collection 的刷写时间戳。
-
-</NextChannel>
 
 ## 示例\{#example}
 

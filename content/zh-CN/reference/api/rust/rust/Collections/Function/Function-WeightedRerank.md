@@ -24,16 +24,6 @@ pub struct WeightedRerank
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `new()` - 创建一个使用 SDK 默认值初始化（即权重为空的加权重排序器）的值。
-- `weights(value)` - 设置每个子请求的权重，并返回更新后的值。
-- `function(value)` / `set_function(value)` / `get_function()` - 设置或返回底层函数。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `new()`
 
     创建一个使用 SDK 默认值初始化（即权重为空的加权重排序器）的值。
@@ -45,8 +35,6 @@ pub struct WeightedRerank
 - `function(value)` / `set_function(value)` / `get_function()`
 
     设置或返回底层函数。
-
-</NextChannel>
 
 ## 示例\{#example}
 

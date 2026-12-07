@@ -63,21 +63,9 @@ HasPartitionResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `exists()`（*bool*）-
-
-    Partition 是否存在。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `exists()` (*bool*)
 
     Partition 是否存在。
-
-</NextChannel>
 
 ## 示例\{#example}
 

@@ -71,21 +71,9 @@ RestoreSnapshotResponse
 
 **方法：**
 
-<NextChannel action="exclude">
-
-- `job_id()` （*i64*） -
-
-    恢复任务的 ID。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 - `job_id()` (*i64*)
 
     恢复任务的 ID。
-
-</NextChannel>
 
 ## 示例\{#example}
 
