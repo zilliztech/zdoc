@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "最終更新日 2026年11月30日 | Cloud"
+description: "最終更新日: 2026年12月7日 | Cloud"
 type: origin
 token: MUL3wkn7Yi3YoFkYk59csf8bnNc
 sidebar_position: 1
@@ -22,7 +22,7 @@ import Grid from '@site/src/components/Grid';
 
 # 変更履歴
 
-最終更新日: 2026年11月30日
+最終更新日: 2026年12月7日
 
 <Grid columnSize="2" widthRatios="25,74">
 
@@ -40,8 +40,55 @@ import Grid from '@site/src/components/Grid';
 
 </Grid>
 
-
 ## 2026\{#2026}
+
+<Grid columnSize="2" widthRatios="25,74">
+
+    <div>
+
+        **[2026年12月7日](./release-notes-2612#manage-application-identities-and-api-keys-with-service-accounts)**
+
+    </div>
+
+    <div>
+
+        - 🔑 **[サービスアカウントによるアプリケーション ID と API キーの管理](./release-notes-2612#manage-application-identities-and-api-keys-with-service-accounts)**: アプリケーションと自動化に専用のアイデンティティを付与し、各サービスアカウントにロールを割り当て、個々のユーザーとは独立してその API キーを管理します。既存のカスタマイズ済み API キーは、値、有効期限、アクセス権を保持したままサービスアカウントにリンクされます。
+
+        - 🚀 **[Dedicated クラスターの作成時に Milvus バージョンを選択する](./release-notes-2612#choose-the-milvus-version-when-creating-a-dedicated-cluster)**: Dedicated クラスターの作成時に、Milvus 2.6（GA）または利用可能な場合は Milvus 3.0（Public Preview）を選択します。GA バージョンがデフォルトで選択されます。
+
+        - 📤 **[プラットフォーム監査ログのダウンロードと転送](./release-notes-2612#download-and-forward-platform-audit-logs)**: エクスポートごとに最大 100,000 件の条件に一致する組織監査レコードをダウンロードできます（クエリごとに最大 90 日間）。また、組織全体のイベントを Amazon S3、Google Cloud Storage、Azure Blob Storage、HTTPS エンドポイントのいずれかの宛先に継続的に転送できます。
+
+        - 📊 **[Lake-Search のアクティビティと使用状況を監視する](./release-notes-2612#monitor-lake-search-activity-and-usage)**: クラスターのアクティビティとリクエストフェーズを確認し、各コンピュートアクティベーションが処理したリクエストを把握し、請求書用に Query CU または Indexing CU の使用状況をエクスポートします。
+
+        - 🪆 **[StructArray サブフィールドのネスト配列とスキーマ変更（Public Preview）](./release-notes-2612#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview)**: スカラー配列サブフィールドを定義し、要素レベルで null 値を許可し、Milvus v3.0.x の Dedicated クラスターで既存の StructArray フィールドに null 許容サブフィールドを追加または削除します。
+
+        - 🗄️ **[Dedicated コレクションを外部コレクションのソースとして使用する（Public Preview）](./release-notes-2612#use-a-dedicated-collection-as-an-external-collection-source-public-preview)**: オブジェクトストレージにエクスポートせずに、Dedicated クラスター内の通常のコレクションをクエリします。ソースクラスターとターゲットの Lake-Search データベースは、同じプロジェクトおよびリージョンに存在する必要があります。
+
+        - 🔐 **[BYOC の暗号化、ストレージ、移行](./release-notes-2612#byoc-encryption-storage-and-migration)**: Terraform の `bucket_info` 設定を使用して Dedicated BYOC クラスターごとに既存の Azure Blob Storage コンテナーを割り当て、ベクトル Transport Service でベクトルデータを移行し、外部ボリュームからデータをインポートします。
+
+        - 🛠️ **[機能強化](./release-notes-2612#enhancements)**:
+
+            - 🌐 プライマリクラスターから Global クラスターにデータをインポートします。
+
+            - 📂 コンソールから Managed Volume にファイルをアップロードします。
+
+            - ⚙️ オフライン移行時に、Capacity-first、Balanced、Precision-first のインデックス構築レベルを選択します。
+
+            - 📈 クラスター一覧からクラスターの負荷とステータスを比較します。
+
+            - ☁️ Microsoft Azure でオブジェクトストレージの外部コレクションをリクエストします。
+
+            - 💰 Lake-Search は、Google Cloud と Microsoft Azure でストレージとストレージリクエストを計測します。
+
+            - 🕐 対象となる Dedicated クラスター（On Request）でコレクションスナップショットをスケジュールし、最大 30 日間保持できます。
+
+            - 🔍 `IS NULL` と `IS NOT NULL` を使用してベクトルの可用性でフィルタリングします。
+
+            - 🧩 Function Chain（Public Preview）を使用して、ベクトル類似度と人気度や鮮度などのシグナルを組み合わせます。
+
+    </div>
+
+</Grid>
 
 <Grid columnSize="2" widthRatios="25,74">
 
@@ -53,15 +100,11 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - Lake-Search が一般提供（GA）になりました。
+        - 🚀 Lake-Search が一般提供（GA）になりました。
 
-            - **外部コレクション** — Parquet、Lance、Iceberg データセットのインデックスをその場で構築し、検索できます。ソースデータの変更を反映するには、外部コレクションを更新してください。 
+            - 🗄️ **外部コレクション。** Parquet、Lance、Iceberg データセットに対してその場でインデックスを構築して検索します。外部コレクションを更新して、ソースデータの変更を反映します。詳細については、[外部コレクションの作成](/docs/create-external-collection) を参照してください。
 
-                詳細については、[外部コレクションを作成する](/docs/create-external-collection) を参照してください。
-
-            - **Lake-Search クラスター** — ベクトル検索とクエリを使用してデータセットを探索できます。クラスターはリクエストが到着すると自動的に起動し、設定可能なアイドル期間が経過するとゼロにスケールバックします。 
-
-                詳細については、[Lake-Search クラスターガイド](/docs/on-demand-cluster) を参照してください。
+            - 🌊 **Lake-Search クラスター。** ベクトル検索とクエリを使用してデータセットを探索します。クラスターはリクエストを受信すると自動的に起動し、設定可能なアイドル期間が経過すると 0 にスケールダウンします。詳細については、[Lake-Search クラスターガイド](/docs/on-demand-cluster) を参照してください。
 
             サポートされているリージョンについては、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions) を参照してください。
 

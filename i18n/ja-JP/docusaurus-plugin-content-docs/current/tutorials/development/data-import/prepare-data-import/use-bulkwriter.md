@@ -1,88 +1,59 @@
 ---
-title: "BulkWriter を使用する | Cloud"
+title: "ソースデータを準備する | Cloud"
 slug: /use-bulkwriter
-sidebar_label: "BulkWriter を使用する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "データ形式が要件を満たしていない場合は、pymilvus および Milvus の Java SDK に含まれるデータ処理ツール BulkWriter を使用してデータを準備できます。 | Cloud"
+description: "コレクションへのデータの一括挿入を開始する前に検討すべき事項について説明します。 | Cloud"
 type: origin
-token: QyjpwAaKuihAeJkNBUJcdFesn9e
-sidebar_position: 1
 displayed_sidebar: default
+token: shared-use-bulkwriter
+sidebar_label: "BulkWriter を使用する"
+sidebar_position: 1
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/data-import/prepare-source-data.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# BulkWriter を使用する
+# ソースデータを準備する
 
-データ形式が要件を満たしていない場合は、pymilvus および Milvus の Java SDK に含まれるデータ処理ツール **BulkWriter** を使用してデータを準備できます。
+このページでは、コレクションへのデータの一括挿入を開始する前に検討すべき事項について説明します。
 
-## 概要\{#overview}
+## 事前準備\{#before-you-start}
 
-**BulkWriter** は、生のデータセットを、Zilliz Cloud コンソール、Milvus SDK の **BulkInsert** API、または RESTful 形式の **Import** API など、さまざまな方法でインポートするのに適した形式へ変換するために設計されたスクリプトです。2 種類のライターを提供します。
+ターゲットコレクションでは、ソースデータをそのスキーマにマッピングする必要があります。次の図は、受け入れ可能なソースデータがターゲットコレクションのスキーマにどのようにマッピングされるかを示しています。
 
-- **LocalBulkWriter**: 指定されたデータセットを読み取り、使いやすい形式に変換します。
+![データをスキーマにマッピング](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/ade810a4c612fbaaab864cf1afccd25fac565ba5a59ad061a75b2b9f9e41f6e2.png)
 
-- **RemoteBulkWriter**: **LocalBulkWriter** と同じタスクを実行しますが、さらに変換後のデータファイルを指定したリモートオブジェクトストレージバケットに転送します。
+データを慎重に確認し、それに合わせてターゲットコレクションのスキーマを設計してください。
 
-## 手順\{#procedure}
+上図の JSON データを例にすると、rows リストには2つのエンティティがあり、各行には6つのフィールドがあります。コレクションスキーマには、そのうち **id**、**ベクトル**、**scalar_1**、**scalar_2** の4つが選択的に含まれています。
 
-### 依存関係をセットアップする\{#set-up-dependencies}
+スキーマを設計する際には、さらに2つの点を検討する必要があります。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
+- **AutoID を有効にするか**
 
-<TabItem value='python'>
+    **id** フィールドはコレクションの主キーフィールドとして機能します。主キーフィールドを自動インクリメントにするには、スキーマで **AutoID** を有効にします。この場合、ソースデータの各行から **id** フィールドを除外してください。
 
-以下のコマンドをシェルで実行して、pymilvus をインストールするか、pymilvus を最新バージョンにアップグレードします。
+- **動的フィールドを有効にするか**
 
-```bash
-pip install --upgrade pymilvus
-```
+    スキーマで動的フィールドを有効にすると、ターゲットコレクションは事前定義済みスキーマに含まれていないフィールドも格納できます。**&#36;meta** フィールドは、動的フィールドとその値をキーと値のペアで保持するための予約済み JSON フィールドです。上図では、**dynamic_field_1** と **dynamic_field_2** の各フィールドおよびその値が、**&#36;meta** フィールドにキーと値のペアとして保存されます。
 
-</TabItem>
+次のコードは、上図のコレクションのスキーマを設定する方法を示しています。
 
-<TabItem value='java'>
+- **Python**: 詳細については、SDK リファレンスの [`create_schema()`](https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md) および [`add_field()`](https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md) を参照してください。
+- **Java**: 詳細については、SDK リファレンスの [`CollectionSchema`](https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md) を参照してください。
 
-Apache Maven の場合は、以下を **pom.xml** の依存関係に追加します。
-
-```java
-<dependency>
-  <groupId>io.milvus</groupId>
-  <artifactId>milvus-sdk-java-bulkwriter</artifactId>
-  <version>3.0.10</version>
-</dependency>
-```
-
-- Gradle/Grails, の場合は、以下を実行します
-
-```shell
-compile 'io.milvus:milvus-sdk-java-bulkwriter:3.0.10'
-```
-
-</TabItem>
-
-</Tabs>
-
-### コレクションスキーマをセットアップする\{#set-up-a-collection-schema}
-
-データセットをインポートするコレクションのスキーマを決定します。これには、データセットからどのフィールドを含めるかを選択する作業が含まれます。
-
-以下のコードは、使用可能なすべてのデータ型を含むコレクションスキーマを作成します。さらに、このスキーマではプライマリフィールドの自動インクリメントを無効にし、動的フィールドを有効にしています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
 
 ```python
 from pymilvus import MilvusClient, DataType
-from pymilvus.bulk_writer import LocalBulkWriter, RemoteBulkWriter, BulkFileType
-import random, string, json
-import numpy as np
 
 # You need to work out a collection schema out of your dataset.
 schema = MilvusClient.create_schema(
@@ -92,25 +63,27 @@ schema = MilvusClient.create_schema(
 
 DIM = 512
 
-schema.add_field(field_name="id", datatype=DataType.INT64, is_primary=True)
-schema.add_field(field_name="bool", datatype=DataType.BOOL)
-schema.add_field(field_name="int8", datatype=DataType.INT8)
-schema.add_field(field_name="int16", datatype=DataType.INT16)
-schema.add_field(field_name="int32", datatype=DataType.INT32)
-schema.add_field(field_name="int64", datatype=DataType.INT64)
-schema.add_field(field_name="float", datatype=DataType.FLOAT)
-schema.add_field(field_name="double", datatype=DataType.DOUBLE)
-schema.add_field(field_name="varchar", datatype=DataType.VARCHAR, max_length=512)
-schema.add_field(field_name="json", datatype=DataType.JSON)
+schema.add_field(field_name="id", datatype=DataType.INT64, is_primary=True),
+schema.add_field(field_name="bool", datatype=DataType.BOOL),
+schema.add_field(field_name="int8", datatype=DataType.INT8),
+schema.add_field(field_name="int16", datatype=DataType.INT16),
+schema.add_field(field_name="int32", datatype=DataType.INT32),
+schema.add_field(field_name="int64", datatype=DataType.INT64),
+schema.add_field(field_name="float", datatype=DataType.FLOAT),
+schema.add_field(field_name="double", datatype=DataType.DOUBLE),
+schema.add_field(field_name="varchar", datatype=DataType.VARCHAR, max_length=512),
+schema.add_field(field_name="json", datatype=DataType.JSON),
 schema.add_field(field_name="array_str", datatype=DataType.ARRAY, max_capacity=100, element_type=DataType.VARCHAR, max_length=128)
 schema.add_field(field_name="array_int", datatype=DataType.ARRAY, max_capacity=100, element_type=DataType.INT64)
-schema.add_field(field_name="float_vector", datatype=DataType.FLOAT_VECTOR, dim=DIM)
-schema.add_field(field_name="binary_vector", datatype=DataType.BINARY_VECTOR, dim=DIM)
-schema.add_field(field_name="float16_vector", datatype=DataType.FLOAT16_VECTOR, dim=DIM)
-# schema.add_field(field_name="bfloat16_vector", datatype=DataType.BFLOAT16_VECTOR, dim=DIM)
+schema.add_field(field_name="float_vector", datatype=DataType.FLOAT_VECTOR, dim=DIM),
+schema.add_field(field_name="binary_vector", datatype=DataType.BINARY_VECTOR, dim=DIM),
+schema.add_field(field_name="float16_vector", datatype=DataType.FLOAT16_VECTOR, dim=DIM),
+# schema.add_field(field_name="bfloat16_vector", datatype=DataType.BFLOAT16_VECTOR, dim=DIM),
 schema.add_field(field_name="sparse_vector", datatype=DataType.SPARSE_FLOAT_VECTOR)
 
 schema.verify()
+
+print(schema)
 ```
 
 </TabItem>
@@ -118,389 +91,328 @@ schema.verify()
 <TabItem value='java'>
 
 ```java
-import io.milvus.v2.common.DataType;
-import io.milvus.v2.service.collection.request.AddFieldReq;
-import io.milvus.v2.service.collection.request.CreateCollectionReq;
-import java.nio.ByteBuffer;
-import java.util.Random;
-import io.milvus.bulkwriter.LocalBulkWriter;
-import io.milvus.bulkwriter.LocalBulkWriterParam;
-import io.milvus.bulkwriter.common.clientenum.BulkFileType;
-import io.milvus.bulkwriter.connect.S3ConnectParam;
-import io.milvus.bulkwriter.connect.StorageConnectParam;
-import io.milvus.bulkwriter.connect.AzureConnectParam;
-import io.milvus.bulkwriter.RemoteBulkWriter;
-import io.milvus.bulkwriter.RemoteBulkWriterParam;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import io.milvus.bulkwriter.BulkImport;
+import io.milvus.bulkwriter.RemoteBulkWriter;
+import io.milvus.bulkwriter.RemoteBulkWriterParam;
+import io.milvus.bulkwriter.common.clientenum.BulkFileType;
+import io.milvus.bulkwriter.common.clientenum.CloudStorage;
+import io.milvus.bulkwriter.connect.S3ConnectParam;
+import io.milvus.bulkwriter.connect.StorageConnectParam;
+import io.milvus.bulkwriter.request.describe.MilvusDescribeImportRequest;
+import io.milvus.bulkwriter.request.import_.MilvusImportRequest;
+import io.milvus.bulkwriter.request.list.MilvusListImportJobsRequest;
 import io.milvus.common.utils.Float16Utils;
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.common.DataType;
+import io.milvus.v2.service.collection.request.*;
+
 import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
-import java.util.ArrayList;
-import java.util.List;
 
-private static final int DIM = 512;
+private static final String STORAGE_ENDPOINT = "s3.us-east-1.amazonaws.com";
+private static final String BUCKET_NAME = "YOUR_BUCKET_NAME";
+private static final String ACCESS_KEY = "YOUR_ACCESS_KEY";
+private static final String SECRET_KEY = "YOUR_SECRET_KEY";
 
-CreateCollectionReq.CollectionSchema schema = CreateCollectionReq.CollectionSchema.builder()
-    .enableDynamicField(true)
-    .build();
-schema.addField(AddFieldReq.builder()
+private static final Integer DIM = 512;
+private static final Gson GSON_INSTANCE = new Gson();
+
+private static CreateCollectionReq.CollectionSchema createSchema() {
+    CreateCollectionReq.CollectionSchema schema = CreateCollectionReq.CollectionSchema.builder()
+        .enableDynamicField(true)
+        .build();
+    schema.addField(AddFieldReq.builder()
             .fieldName("id")
-            .dataType(DataType.Int64)
+            .dataType(io.milvus.v2.common.DataType.Int64)
             .isPrimaryKey(Boolean.TRUE)
             .autoID(false)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("bool")
             .dataType(DataType.Bool)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("int8")
             .dataType(DataType.Int8)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("int16")
             .dataType(DataType.Int16)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("int32")
             .dataType(DataType.Int32)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("int64")
             .dataType(DataType.Int64)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("float")
             .dataType(DataType.Float)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("double")
             .dataType(DataType.Double)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("varchar")
             .dataType(DataType.VarChar)
             .maxLength(512)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("json")
-            .dataType(DataType.JSON)
+            .dataType(io.milvus.v2.common.DataType.JSON)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("array_int")
-            .dataType(DataType.Array)
+            .dataType(io.milvus.v2.common.DataType.Array)
             .maxCapacity(100)
-            .elementType(DataType.Int64)
+            .elementType(io.milvus.v2.common.DataType.Int64)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("array_str")
-            .dataType(DataType.Array)
+            .dataType(io.milvus.v2.common.DataType.Array)
             .maxCapacity(100)
-            .elementType(DataType.VarChar)
+            .elementType(io.milvus.v2.common.DataType.VarChar)
             .maxLength(128)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("float_vector")
-            .dataType(DataType.FloatVector)
+            .dataType(io.milvus.v2.common.DataType.FloatVector)
             .dimension(DIM)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("binary_vector")
-            .dataType(DataType.BinaryVector)
+            .dataType(io.milvus.v2.common.DataType.BinaryVector)
             .dimension(DIM)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("float16_vector")
-            .dataType(DataType.Float16Vector)
+            .dataType(io.milvus.v2.common.DataType.Float16Vector)
             .dimension(DIM)
             .build());
-schema.addField(AddFieldReq.builder()
+    schema.addField(AddFieldReq.builder()
             .fieldName("sparse_vector")
-            .dataType(DataType.SparseFloatVector)
+            .dataType(io.milvus.v2.common.DataType.SparseFloatVector)
             .build());
+
+    return schema;
+}
 ```
 
 </TabItem>
+
 </Tabs>
 
-### BulkWriter を作成する\{#create-a-bulkwriter}
 
-利用可能な **BulkWriter** には 2 種類あります。
+## ソースファイル内の StructArray フィールド\{#structarray-fields-in-source-files}
 
-- **LocalBulkWriter**
+[StructArray](./use-array-of-structs) フィールドは、ソースファイルの形式ごとに異なる方法で格納されます。インポートリーダーは、次のいずれかの形式を想定します。
 
-    **LocalBulkWriter** は、ソースデータセットから行を追加し、指定された形式のローカルファイルにコミットします。
+| 形式 | StructArray フィールドの形式 |
+| --- | --- |
+| JSON、JSONL | フィールド値は、サブフィールド名をキーとしたオブジェクトのリストで、Struct 要素ごとに1つのオブジェクトが含まれます：`"chunks": [{"text": "...", "section": "index", "emb": [0.1, 0.2]}, ...]`。 |
+| CSV | セルには、JSON 形式と同じ JSON テキストが格納されます。インポートジョブに設定された `nullkey` または JSON の `null` は、null の StructArray 値を示します。 |
+| Parquet | StructArray フィールドごとに `list<struct<...>>` 型の列が1つあり、サブフィールドごとに struct の子が1つあります。スカラーサブフィールドはスカラーの子、ベクトルサブフィールドはその要素型のリスト（`list<float32>` など）、配列サブフィールド（Zilliz Cloud 3.0.6 以降）は `list<T>` の子です。 |
+| NumPy | サポートされていません。NumPy ファイルではトップレベルフィールドごとに1ファイルが保持され、StructArray フィールドを表現する方法はありません。StructArray フィールドを含むコレクションには、JSON、CSV、または Parquet ファイルを使用してください。 |
 
-    <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
+次のルールは、サポートされているすべての形式の StructArray 値に適用されます。
 
-    <TabItem value='python'>
+- 各 Struct 要素内では、`chunks[text]` のようなパスではなく、サブフィールド名を使用してください。`chunks[text]` という名前のフラットな列またはキーは拒否されます。
 
-    ```python
-    # Use `from pymilvus import LocalBulkWriter, BulkFileType` 
-    # when you use pymilvus earlier than 2.4.2 
-    
-    writer = LocalBulkWriter(
-        schema=schema,
-        local_path='.',
-        chunk_size=1024 * 1024 * 1024,
-        file_type=BulkFileType.PARQUET
-    )
-    ```
+- Struct 要素自体を null にすることはできません（例：`[null, {...}]`）。StructArray 全体の値を null にできるのは、StructArray フィールドが null を許容する場合だけです。Zilliz Cloud 3.0.6 より前は、すべての Struct 要素ですべてのサブフィールドを指定する必要がありました。
 
-    **LocalBulkWriter** を作成する際は、以下を行ってください。
+- コレクションのサブフィールドではないキーや Parquet の子（削除されたサブフィールドを含む）は無視されます。
 
-    - **スキーマ** に作成したスキーマを指定します。
+- Zilliz Cloud 3.0.6 以降、要素単位で null を許容するサブフィールドにキーがない場合や `null` 値がある場合は、その Struct 要素の null 値としてインポートされるため、サブフィールドを追加する前に書き込まれたファイルでも、そのサブフィールドなしでインポートできます。それ以外の場所に `null` があると、インポートは失敗します。配列サブフィールドの場合、`null` は null の内側配列を表し、内側配列内の `null` は、サブフィールドがそれを許容する場合に null の内側値を表します。
 
-    - **local_path** に出力ディレクトリを設定します。
+- Zilliz Cloud 3.0.6 以降、要素単位で null を許容するサブフィールドまたはスカラー配列サブフィールドを持つコレクションでは、バックアップの復元などの binlog インポートとスナップショットソースのインポートは拒否されます。
 
-    - **file_type** に出力ファイル形式を設定します。
+pymilvus の [BulkWriter](#set-up-bulkwriter) は、要素単位で null を許容するサブフィールドと null を許容する StructArray 値を含め、サポートされているすべての形式で上記の StructArray 形式をサポートしています。ライターの `add_row()` 呼び出しでは、同じ行形式を使用してください。
 
-    - データセットに多数のレコードが含まれている場合は、**segment_size** に適切な値を設定してデータを分割することを推奨します。
+スキーマ側の制限については、[StructArray Limits](./struct-array-limits#import-and-storage-limits) を参照してください。
 
-    パラメーター設定の詳細については、SDK リファレンスの **LocalBulkWriter** を参照してください。
+## BulkWriter をセットアップする\{#set-up-bulkwriter}
 
-    <Admonition type="info" title="Notes">
+**BulkWriter** は、生のデータセットを RESTful Import API でインポートするのに適した形式に変換するためのツールです。ライターには次の2種類があります。
 
-    **LocalBulkWriter** を使用して生成した JSON ファイルおよび Parquet ファイルは、Zilliz Cloud コンソールで Zilliz Cloud に直接インポートできます。
-    
-    その他の形式のファイルは、インポートする前にいずれかのバケットにアップロードしてください。ファイルは、対象のクラスターと同じクラウドリージョンにあるバケットにアップロードすることを推奨します。
+- **LocalBulkWriter**: 指定されたデータセットを読み取り、使いやすい形式に変換します。
+- **RemoteBulkWriter**: LocalBulkWriter と同じタスクを実行しますが、さらに変換済みデータファイルを指定されたリモートオブジェクトストレージバケットに転送します。
 
-    </Admonition>
+**RemoteBulkWriter** は、変換済みデータファイルをターゲットオブジェクトストレージバケットに転送する点で **LocalBulkWriter** と異なります。
 
-    </TabItem>
+### LocalBulkWriter をセットアップする\{#set-up-localbulkwriter}
 
-    <TabItem value='java'>
+**LocalBulkWriter** は、ソースデータセットから行を追加し、指定された形式のローカルファイルにコミットします。
 
-    ```java
-    LocalBulkWriterParam localBulkWriterParam = LocalBulkWriterParam.newBuilder()
-        .withCollectionSchema(schema)
-        .withLocalPath(".")
-        .withChunkSize(1024 * 1024 * 1024)
-        .withFileType(BulkFileType.PARQUET)
-        .build();
-    
-    LocalBulkWriter writer = new LocalBulkWriter(localBulkWriterParam);
-    ```
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
+<TabItem value='python'>
 
-    **LocalBulkWriter** を作成する際は、以下を行ってください。 
+```python
+from pymilvus.bulk_writer import LocalBulkWriter, BulkFileType
+# Use `from pymilvus import LocalBulkWriter, BulkFileType`
+# when you use pymilvus earlier than 2.4.2
 
-    - **withCollectionSchema()** に作成したスキーマを指定します。
+writer = LocalBulkWriter(
+    schema=schema,
+    local_path='.',
+    segment_size=512 * 1024 * 1024, # Default value
+    file_type=BulkFileType.PARQUET
+)
+```
 
-    - **withLocalPath()** で出力ディレクトリを設定します。
+</TabItem>
 
-    - **withFileType()** で出力ファイル形式として **BulkFileType.PARQUET** を設定します。
+<TabItem value='java'>
 
-    - データセットに多数のレコードが含まれている場合は、**withChunkSize()** に適切な値を設定してデータを分割することを推奨します。
+```java
+import io.milvus.bulkwriter.LocalBulkWriter;
+import io.milvus.bulkwriter.LocalBulkWriterParam;
+import io.milvus.bulkwriter.common.clientenum.BulkFileType;
 
-    <Admonition type="info" title="Notes">
+LocalBulkWriterParam localBulkWriterParam = LocalBulkWriterParam.newBuilder()
+    .withCollectionSchema(schema)
+    .withLocalPath(".")
+    .withChunkSize(512 * 1024 * 1024)
+    .withFileType(BulkFileType.PARQUET)
+    .build();
 
-    Java SDK の BulkWriter は、現在 Apache Parquet のみを有効な出力ファイル形式として使用します。
+LocalBulkWriter localBulkWriter = new LocalBulkWriter(localBulkWriterParam);
+```
 
-    </Admonition>
+</TabItem>
 
-    </TabItem>
+</Tabs>
 
-    </Tabs>
+**LocalBulkWriter** を作成する際は、次のパラメーターを設定してください。
 
-- **RemoteBulkWriter**
+- **Python**: 作成したスキーマを `schema` で参照し、`local_path` を出力ディレクトリに設定し、`file_type` を出力ファイルの種類に設定します。大きなデータセットを分割する場合は、必要に応じて `segment_size` を設定します。詳細については、SDK リファレンスの [LocalBulkWriter](https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md) を参照してください。
+- **Java**: 作成したスキーマを `CollectionSchema()` で参照し、出力ディレクトリを `withLocalPath()` で設定し、出力ファイルの種類を `withFileType()` で設定します。大きなデータセットを分割する場合は、必要に応じて `withChunkSize()` を設定します。
 
-    **RemoteBulkWriter** は、追加したデータをローカルファイルにコミットする代わりに、リモートバケットにコミットします。そのため、**RemoteBulkWriter** を作成する前に **ConnectParam** オブジェクトをセットアップする必要があります。
+### RemoteBulkWriter をセットアップする\{#set-up-remotebulkwriter}
 
-    <Tabs groupId="provider" defaultValue='aws' values={[{"label":"AWS S3/GCS","value":"aws"},{"label":"Microsoft Azure","value":"azure"}]}>
+`RemoteBulkWriter` は、処理済みデータをリモートオブジェクトストレージバケット（AWS S3、Google Cloud Storage、Azure Blob Storage、Alibaba Cloud OSS など）に直接書き込むので、そのデータを Zilliz Cloud にインポートできます。
 
-    <TabItem value="aws">
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
+<TabItem value='python'>
 
-    <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
-    <TabItem value='python'>
+```python
+from pymilvus.bulk_writer import RemoteBulkWriter, BulkFileType
 
-    ```python
-    # Use `from pymilvus import RemoteBulkWriter` 
-    # when you use pymilvus earlier than 2.4.2 
-    
-    # Third-party constants
-    ACCESS_KEY="bucket-ak"
-    SECRET_KEY="bucket-sk"
-    BUCKET_NAME="a-bucket"
-    REGION_NAME="region-name"
-    
-    # Connections parameters to access the remote bucket
-    conn = RemoteBulkWriter.S3ConnectParam(
-        endpoint="s3.amazonaws.com", # use 'storage.googleapis.com' for Google Cloud Storage
-        access_key=ACCESS_KEY,
-        secret_key=SECRET_KEY,
-        bucket_name=BUCKET_NAME,
-        secure=True,
-        region=REGION_NAME
-    )
-    
-    # Use `from pymilvus import BulkFileType` 
-    # when you use pymilvus earlier than 2.4.2 
-    
-    writer = RemoteBulkWriter(
-        schema=schema,
-        remote_path="/",
-        connect_param=conn,
-        file_type=BulkFileType.PARQUET
-    )
-    
-    print('bulk writer created.')
-    ```
+# Object storage credentials and bucket settings
+ACCESS_KEY = "YOUR_ACCESS_KEY"
+SECRET_KEY = "YOUR_SECRET_KEY"
+BUCKET_NAME = "YOUR_BUCKET_NAME"
 
-    </TabItem>
+# Connection parameters for your remote object storage bucket (for example, AWS S3)
+conn = RemoteBulkWriter.S3ConnectParam(
+    endpoint="s3.us-east-1.amazonaws.com",
+    access_key=ACCESS_KEY,
+    secret_key=SECRET_KEY,
+    bucket_name=BUCKET_NAME,
+    secure=True,
+)
 
-    <TabItem value='java'>
+writer = RemoteBulkWriter(
+    schema=schema,
+    remote_path="/",
+    connect_param=conn,
+    file_type=BulkFileType.PARQUET,
+)
 
-    ```java
-    // Configs for remote bucket
-    String ACCESS_KEY = "";
-    String SECRET_KEY = "";
-    String BUCKET_NAME = "";
-    
-    // Enumeration can refer to CloudStorage
-    String CLOUD_NAME = "";
-    String REGION_NAME = "";
-    
-    // Create a remote bucket writer.
-    StorageConnectParam storageConnectParam = S3ConnectParam.newBuilder()
-            .withEndpoint("s3.amazonaws.com")
+print("bulk writer created.")
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+private static RemoteBulkWriter createRemoteBulkWriter(CreateCollectionReq.CollectionSchema collectionSchema) throws IOException {
+    StorageConnectParam connectParam = S3ConnectParam.newBuilder()
+            .withEndpoint(STORAGE_ENDPOINT)
             .withBucketName(BUCKET_NAME)
             .withAccessKey(ACCESS_KEY)
             .withSecretKey(SECRET_KEY)
-            .withCloudName(CLOUD_NAME)
-            .withRegion(REGION_NAME)
             .build();
-    
-    // Note: The `secure=True` option of pymilvus has no counterpart in
-    // milvus-sdk-java; HTTPS is always used.
-    RemoteBulkWriterParam remoteBulkWriterParam = RemoteBulkWriterParam.newBuilder()
-            .withCollectionSchema(schema)
-            .withRemotePath("/")
-            .withConnectParam(storageConnectParam)
+
+    RemoteBulkWriterParam bulkWriterParam = RemoteBulkWriterParam.newBuilder()
+            .withCollectionSchema(collectionSchema)
+            .withRemotePath("bulk_data")
             .withFileType(BulkFileType.PARQUET)
+            .withChunkSize(128 * 1024 * 1024)
+            .withConnectParam(connectParam)
             .build();
-    
-    @SuppressWarnings("resource")
-    RemoteBulkWriter writer = new RemoteBulkWriter(remoteBulkWriterParam);
-    ```
 
-    </TabItem>
-    </Tabs>
+    return new RemoteBulkWriter(bulkWriterParam);
+}
+```
 
-    </TabItem>
+</TabItem>
 
-    <TabItem value="azure">
+</Tabs>
 
-    <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
-    <TabItem value='python'>
+## 動的スキーマのサポート\{#dynamic-schema-support}
 
-    ```python
-    # Use `from pymilvus import RemoteBulkWriter` 
-    # when you use pymilvus earlier than 2.4.2 
-    
-    # Third-party constants
-    AZURE_CONNECT_STRING = ""
-    
-    conn = RemoteBulkWriter.AzureConnectParam(
-        conn_str=AZURE_CONNECT_STRING,
-        container_name=BUCKET_NAME
-    )
-    
-    # or
-    
-    # Third-party constants
-    AZURE_ACCOUNT_URL = ""
-    AZURE_CREDENTIAL = ""
-    
-    conn = RemoteBulkWriter.AzureConnectParam(
-        conn_str=AZURE_CONNECT_STRING,
-        account_url=AZURE_ACCOUNT_URL,
-        credential=AZURE_CREDENTIAL,
-        container_name=BUCKET_NAME
-    )
-    ```
-
-    </TabItem>
-
-    <TabItem value='java'>
-
-    ```java
-    String AZURE_CONNECT_STRING = "";
-    String AZURE_CONTAINER = "";
-    
-    StorageConnectParam storageConnectParam = AzureConnectParam.newBuilder()
-            .withConnStr(AZURE_CONNECT_STRING)
-            .withContainerName(AZURE_CONTAINER)
-            .build();
-    
-    // or
-    String AZURE_ACCOUNT_URL = "";
-    // Note: The `credential` parameter of pymilvus maps to a
-    // com.azure.core.credential.TokenCredential in milvus-sdk-java;
-    // build one from your account access key via the Azure Identity SDK.
-    storageConnectParam = AzureConnectParam.newBuilder()
-            .withConnStr(AZURE_CONNECT_STRING)
-            .withAccountUrl(AZURE_ACCOUNT_URL)
-            .withContainerName(AZURE_CONTAINER)
-            .build();
-    ```
-
-    </TabItem>
-    </Tabs>
-
-    </TabItem>
-
-    </Tabs>
-
-    接続パラメーターの準備ができたら、以下のように **RemoteBulkWriter** で参照できます。
-
-    <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
-    <TabItem value='python'>
-
-    ```python
-    # Use `from pymilvus import RemoteBulkWriter` 
-    # when you use pymilvus earlier than 2.4.2 
-    
-    writer = RemoteBulkWriter(
-        schema=schema,
-        remote_path="/",
-        connect_param=conn,
-        file_type=BulkFileType.PARQUET
-    )
-    ```
-
-    </TabItem>
-
-    <TabItem value='java'>
-
-    ```java
-    RemoteBulkWriterParam remoteBulkWriterParam = RemoteBulkWriterParam.newBuilder()
-            .withCollectionSchema(schema)
-            .withRemotePath("/")
-            .withConnectParam(storageConnectParam)
-            .withFileType(BulkFileType.PARQUET)
-            .build();
-    
-    RemoteBulkWriter writer = new RemoteBulkWriter(remoteBulkWriterParam);
-    ```
-
-    </TabItem>
-    </Tabs>
-
-    **RemoteBulkWriter** を作成するためのパラメーターは、**connect_param** を除けば **LocalBulkWriter** のものとほぼ同じです。パラメーター設定の詳細については、SDK リファレンスの **RemoteBulkWriter** および **ConnectParam** を参照してください。
-
-### 書き込みを開始する\{#start-writing}
+スキーマで動的フィールドを有効にする（`enable_dynamic_field=True`）と、`BulkWriter` を通じて追加する各行に未定義のスカラーフィールドを含めることができます。未定義のフィールドはすべて、予約済みの `$meta` JSON フィールドに自動的に保存されます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
-
 <TabItem value='python'>
 
-**BulkWriter** には 2 つのメソッドがあります。**append_row()** はソースデータセットから 1 行を追加し、**commit()** は追加した行をローカルファイルまたはリモートバケットにコミットします。
+```python
+for i in range(10000):
+    writer.append_row({
+        "id": i,
+        "vector": [random.uniform(-1, 1) for _ in range(768)],
+        "dynamic_field_1": random.choice([True, False]),
+        "dynamic_field_2": random.randint(0, 100),
+    })
+
+writer.commit()
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+for (int i = 0; i < 10000; i++) {
+    JsonObject row = new JsonObject();
+    row.addProperty("id", Long.valueOf(i));
+    row.add("vector", GSON_INSTANCE.toJsonTree(generateFloatVectors(768)));
+    row.addProperty("dynamic_field_1", new Random().nextBoolean());
+    row.addProperty("dynamic_field_2", new Random().nextInt(100));
+    writer.appendRow(row);
+}
+
+writer.commit(false);
+```
+
+</TabItem>
+
+</Tabs>
+
+## 書き込みを開始する\{#start-writing}
+
+- **Python**: **BulkWriter** は、ソースデータセットから行を追加する `append_row()` と、追加した行をローカルファイルまたはリモートバケットにコミットする `commit()` を提供します。
+- **Java**: **BulkWriter** は、ソースデータセットから行を追加する `appendRow()` と、追加した行をローカルファイルまたはリモートバケットにコミットする `commit()` を提供します。
 
 デモ用として、以下のコードではランダムに生成したデータを追加します。
 
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
+<TabItem value='python'>
+
 ```python
+import random, string, json
+import numpy as np
+import tensorflow as tf
+
 def generate_random_str(length=5):
     letters = string.ascii_uppercase
     digits = string.digits
@@ -581,19 +493,15 @@ for i in range(10000):
     if (i+1)%1000 == 0:
         writer.commit()
         print('committed')
+
+print(writer.batch_files)
 ```
 
 </TabItem>
 
 <TabItem value='java'>
 
-**BulkWriter** には 2 つのメソッドがあります。**appendRow()** はソースデータセットから 1 行を追加し、**commit()** は追加した行をローカルファイルまたはリモートバケットにコミットします。
-
-デモ用として、以下のコードではランダムに生成したデータを追加します。
-
 ```java
-private static final Gson GSON_INSTANCE = new Gson();
-
 private static byte[] genBinaryVector() {
     Random ran = new Random();
     int byteCount = DIM / 8;
@@ -644,126 +552,83 @@ private static List<Long> genIntArray(int length) {
     return arr;
 }
 
-for (int i = 0; i < 10000; ++i) {
-    JsonObject rowObject = new JsonObject();
-    rowObject.addProperty("id", i);
-    rowObject.addProperty("bool", i % 3 == 0);
-    rowObject.addProperty("int8", i % 128);
-    rowObject.addProperty("int16", i % 1000);
-    rowObject.addProperty("int32", i % 100000);
-    rowObject.addProperty("int64", i);
-    rowObject.addProperty("float", i / 3);
-    rowObject.addProperty("double", i / 7);
-    rowObject.addProperty("varchar", "varchar_" + i);
-    rowObject.addProperty("json", String.format("{\"dummy\": %s, \"ok\": \"name_%s\"}", i, i));
-    rowObject.add("array_str", GSON_INSTANCE.toJsonTree(genStringArray(5)));
-    rowObject.add("array_int", GSON_INSTANCE.toJsonTree(genIntArray(10)));
-    rowObject.add("float_vector", GSON_INSTANCE.toJsonTree(genFloatVector()));
-    rowObject.add("binary_vector", GSON_INSTANCE.toJsonTree(genBinaryVector()));
-    rowObject.add("float16_vector", GSON_INSTANCE.toJsonTree(genFloat16Vector()));
-    rowObject.add("sparse_vector", GSON_INSTANCE.toJsonTree(genSparseVector()));
-    rowObject.addProperty("dynamic", "dynamic_" + i);
-    writer.appendRow(rowObject);
-    if ((i+1)%1000 == 0) {
-        writer.commit(false);
+private static RemoteBulkWriter createRemoteBulkWriter(CreateCollectionReq.CollectionSchema collectionSchema) throws IOException {
+    StorageConnectParam connectParam = S3ConnectParam.newBuilder()
+            .withEndpoint(MINIO_ENDPOINT)
+            .withBucketName(BUCKET_NAME)
+            .withAccessKey(ACCESS_KEY)
+            .withSecretKey(SECRET_KEY)
+            .build();
+    RemoteBulkWriterParam bulkWriterParam = RemoteBulkWriterParam.newBuilder()
+            .withCollectionSchema(collectionSchema)
+            .withRemotePath("/")
+            .withConnectParam(connectParam)
+            .withFileType(BulkFileType.PARQUET)
+            .build();
+    return new RemoteBulkWriter(bulkWriterParam);
+}
+
+private static List<List<String>> uploadData() throws Exception {
+    CreateCollectionReq.CollectionSchema collectionSchema = createSchema();
+    try (RemoteBulkWriter remoteBulkWriter = createRemoteBulkWriter(collectionSchema)) {
+        for (int i = 0; i < 10000; ++i) {
+            JsonObject rowObject = new JsonObject();
+
+            rowObject.addProperty("id", i);
+            rowObject.addProperty("bool", i % 3 == 0);
+            rowObject.addProperty("int8", i % 128);
+            rowObject.addProperty("int16", i % 1000);
+            rowObject.addProperty("int32", i % 100000);
+            rowObject.addProperty("int64", i);
+            rowObject.addProperty("float", i / 3);
+            rowObject.addProperty("double", i / 7);
+            rowObject.addProperty("varchar", "varchar_" + i);
+            rowObject.addProperty("json", String.format("{\"dummy\": %s, \"ok\": \"name_%s\"}", i, i));
+            rowObject.add("array_str", GSON_INSTANCE.toJsonTree(genStringArray(5)));
+            rowObject.add("array_int", GSON_INSTANCE.toJsonTree(genIntArray(10)));
+            rowObject.add("float_vector", GSON_INSTANCE.toJsonTree(genFloatVector()));
+            rowObject.add("binary_vector", GSON_INSTANCE.toJsonTree(genBinaryVector()));
+            rowObject.add("float16_vector", GSON_INSTANCE.toJsonTree(genFloat16Vector()));
+            rowObject.add("sparse_vector", GSON_INSTANCE.toJsonTree(genSparseVector()));
+            rowObject.addProperty("dynamic", "dynamic_" + i);
+
+            remoteBulkWriter.appendRow(rowObject);
+
+            if ((i+1)%1000 == 0) {
+                remoteBulkWriter.commit(false);
+            }
+        }
+
+        List<List<String>> batchFiles = remoteBulkWriter.getBatchFiles();
+        System.out.println(batchFiles);
+        return batchFiles;
+    } catch (Exception e) {
+        throw e;
     }
 }
-```
 
-<Admonition type="info" title="Notes">
-
-上記のコードブロックでは、`vector` フィールドと `scalar_1` フィールドの値は、それぞれ `generateFloatVectors()` と `generateString()` という 2 つのプライベート関数によって生成されます。詳細については、**Random data generator** タブのコードを参照してください。
-
-</Admonition>
-
-</TabItem>
-
-</Tabs>
-
-## 動的スキーマのサポート\{#dynamic-schema-support}
-
-[前のセクション](./use-bulkwriter#set-up-a-collection-schema)では、ライターで動的フィールドを許可するスキーマを参照しました。これにより、行を追加する際に未定義のフィールドを含めることができます。
-
-デモ用として、以下のコードではランダムに生成したデータを追加します。
-
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
-<TabItem value='python'>
-
-```python
-def generate_random_string(length=5):
-    letters = string.ascii_uppercase
-    digits = string.digits
-
-    return ''.join(random.choices(letters + digits, k=length))
-
-for i in range(10000):
-    writer.append_row({
-        "id": i, 
-        "vector":[random.uniform(-1, 1) for _ in range(768)],
-        "dynamic_field_1": random.choice([True, False]),
-        "dynamic_field_2": random.randint(0, 100)
-    })
-
-writer.commit()
-```
-
-</TabItem>
-
-<TabItem value='java'>
-
-<Tabs groupId="java" defaultValue='java' values={[{"label":"Main","value":"java"},{"label":"Random data generators","value":"java_1"}]}>
-<TabItem value='java'>
-
-```java
-private static final Gson GSON_INSTANCE = new Gson();
-
-for (int i = 0; i < 10000; i++) {
-    JsonObject row = new JsonObject();
-    row.addProperty("id", Long.valueOf(i));
-    row.add("vector", GSON_INSTANCE.toJsonTree(generateFloatVectors(768)));
-    row.addProperty("dynamic_field_1", new Random().nextBoolean());
-    row.addProperty("dynamic_field_2", new Random().nextInt(100));
-    writer.appendRow(row);
-}
-
-writer.commit(false);
-```
-
-</TabItem>
-<TabItem value='java_1'>
-
-```java
-private static List<Float> generateFloatVectors(int dimension) {
-    List<Float> vector = new ArrayList<>();
-    for (int i = 0; i < dimension; i++) {
-        vector.add(new Random().nextFloat());
-    }
-    return vector;
-}
-
-private static String generateString(int length) {
-    byte[] array = new byte[length];
-    new Random().nextBytes(array);
-    return new String(array, java.nio.charset.StandardCharsets.UTF_8);
+public static void main(String[] args) throws Exception {
+    List<List<String>> batchFiles = uploadData();
 }
 ```
 
 </TabItem>
-</Tabs>
-</TabItem>
+
 </Tabs>
 
 ## 結果を確認する\{#verify-the-result}
 
-結果を確認するには、ライターの **data_path** プロパティを出力して実際の出力パスを取得できます。
+- **Python**: ライターの `batch_files` プロパティを出力して、実際の出力パスを取得します。
+- **Java**: ライターの `getBatchFiles()` メソッドを呼び出して、実際の出力パスを取得します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
 
 ```python
-print(writer.data_path)
+print(writer.batch_files)
 
-# PosixPath('/folder/5868ba87-743e-4d9e-8fa6-e07b39229425')
+# [['d4220a9e-45be-4ccb-8cb5-bf09304b9f23/1.parquet'],
+#  ['d4220a9e-45be-4ccb-8cb5-bf09304b9f23/2.parquet']]
 ```
 
 </TabItem>
@@ -771,93 +636,37 @@ print(writer.data_path)
 <TabItem value='java'>
 
 ```java
-List<List<String>> batchFiles = writer.getBatchFiles();
-System.out.println(batchFiles);
+// localBulkWriter.getBatchFiles();
+remoteBulkWriter.getBatchFiles();
 
-// [["/5868ba87-743e-4d9e-8fa6-e07b39229425/1.parquet"]]
+//
+
+// Close the BulkWriter
+try {
+    localBulkWriter.close();
+    remoteBulkWriter.close();
+} catch (Exception e) {
+    // TODO: handle exception
+    e.printStackTrace();
+}
 ```
 
 </TabItem>
+
 </Tabs>
 
-BulkWriter は UUID を生成し、指定された出力ディレクトリ内にその UUID を使用したサブフォルダーを作成して、生成されたすべてのファイルをそのサブフォルダーに配置します。[準備済みのサンプルデータはこちらからダウンロードできます](https://assets.zilliz.com/bulk_writer.zip)。
+**BulkWriter** は UUID を生成し、指定された出力ディレクトリ内にその UUID を使用したサブフォルダーを作成して、生成したすべてのファイルをそのサブフォルダーに配置します。準備済みのサンプルデータをダウンロードするには、[こちらをクリック](https://assets.zilliz.com/bulk_writer.zip) してください。
 
 考えられるフォルダー構成は以下のとおりです。
 
-- 生成されたファイルが指定されたセグメントサイズを超えない場合
+```
+# JSON
+├── folder
+│   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
+│       └── 1.json
 
-    ```python
-    # JSON
-    ├── folder
-    │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-    │       └── 1.json 
-    
-    # Parquet
-    ├── folder
-    │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-    │       └── 1.parquet 
-    
-    # Numpy
-    ├── folder
-    │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-    │       ├── id.npy
-    │       ├── vector.npy
-    │       ├── scalar_1.npy
-    │       ├── scalar_2.npy
-    │       └── $meta.npy 
-    ```
-
-    | **ファイルタイプ** | **有効なインポートパス** |
-    | --- | --- |
-    | **JSON** | *`s3://remote_bucket/folder/45ae1139-1d87-4aff-85f5-0039111f9e6b/`*<br/>*`s3://remote_bucket/folder/45ae1139-1d87-4aff-85f5-0039111f9e6b/1.json`* |
-    | **Parquet** | *`s3://remote_bucket/folder/45ae1139-1d87-4aff-85f5-0039111f9e6b/`*<br/>*`s3://remote_bucket/folder/45ae1139-1d87-4aff-85f5-0039111f9e6b/1.parquet`* |
-    | **NumPy** | *`s3://remote_bucket/folder/45ae1139-1d87-4aff-85f5-0039111f9e6b/`*<br/>*`s3://remote_bucket/folder/45ae1139-1d87-4aff-85f5-0039111f9e6b/*.npy`* |
-
-- 生成されたファイルが指定されたセグメントサイズを超える場合
-
-    ```python
-    # The following assumes that two segments are generated.
-    
-    # JSON
-    ├── folder
-    │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-    │       ├── 1.json
-    │       └── 2.json 
-    
-    # Parquet
-    ├── folder
-    │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-    │       ├── 1.parquet
-    │       └── 2.parquet 
-    
-    # Numpy
-    ├── folder
-    │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-    │       ├── 1
-    │       │   ├── id.npy
-    │       │   ├── vector.npy
-    │       │   ├── scalar_1.npy
-    │       │   ├── scalar_2.npy
-    │       │   └── $meta.npy 
-    │       └── 2
-    │           ├── id.npy
-    │           ├── vector.npy
-    │           ├── scalar_1.npy
-    │           ├── scalar_2.npy
-    │           └── $meta.npy  
-    ```
-
-    | **ファイルタイプ** | **有効なインポートパス** |
-    | --- | --- |
-    | **JSON** | *`s3://remote_bucket/folder/45ae1139-1d87-4aff-85f5-0039111f9e6b/`* |
-    | **Parquet** | *`s3://remote_bucket/folder/45ae1139-1d87-4aff-85f5-0039111f9e6b/`* |
-    | **NumPy** | *`s3://remote_bucket/folder/45ae1139-1d87-4aff-85f5-0039111f9e6b/`*<br/>*`s3://remote_bucket/folder/45ae1139-1d87-4aff-85f5-0039111f9e6b/*.npy`* |
-
-## 関連トピック\{#related-topics}
-
-- [データのインポート（コンソール）](./import-data-on-web-ui)
-
-- [データのインポート（RESTful API）](./import-data-via-restful-api)
-
-- [データのインポート（SDK）](./import-data-via-sdks)
-
+# Parquet
+├── folder
+│   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
+│       └── 1.parquet
+```

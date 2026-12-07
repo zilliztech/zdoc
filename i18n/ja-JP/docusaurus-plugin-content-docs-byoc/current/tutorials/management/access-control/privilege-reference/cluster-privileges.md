@@ -1,17 +1,18 @@
 ---
-title: "クラスターリソースの権限と権限グループ | BYOC"
+title: "権限グループを作成する | BYOC"
 slug: /cluster-privileges
-sidebar_label: "クラスターの権限と権限グループ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "権限とは、クラスター、データベース、コレクションなどの特定の Zilliz Cloud リソースに対して特定の操作を実行する許可を指します。権限はロールに割り当てられ、そのロールがユーザーに付与されることで、ユーザーがリソースに対して実行できる操作が定義されます。権限の例として、`collection01` という名前のコレクションにデータを挿入する許可が挙げられます。 | BYOC"
+description: "権限の付与を効率化するには、複数の権限を権限グループにまとめることをお勧めします。 | BYOC"
 type: origin
-token: NitBwKVzzi0hXBkjdDFcfwRsngb
-sidebar_position: 2
 displayed_sidebar: default
+token: shared-cluster-privileges
+sidebar_label: "クラスターの権限と権限グループ"
+sidebar_position: 2
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/adminGuide/privilege_group.md"
 
 ---
 
@@ -19,31 +20,35 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# クラスターリソースの権限と権限グループ
+# 権限グループを作成する
 
-**権限**とは、クラスター、データベース、コレクションなどの特定の Zilliz Cloud リソースに対して、特定の操作を実行する許可を指します。権限はロールに割り当てられ、そのロールがユーザーに付与されることで、リソースに対してユーザーが実行できる操作が定義されます。権限の例として、`collection_01` という名前のコレクションにデータを挿入する許可が挙げられます。 
+権限の付与を効率化するには、複数の権限を権限グループにまとめることをお勧めします。
 
-**権限グループ**は、個々の権限を組み合わせたものです。よく使用する権限をまとめた権限グループを作成すると、ロールの付与プロセスを簡素化できます。使いやすさのため、Zilliz Cloud では、コレクション、データベース、クラスターの各レベルで合計 9つの組み込み権限グループを提供しています。
+## 権限グループと権限の違い\{#privilege-group-vs-privileges}
 
-次の図は、権限と権限グループの異なる付与プロセスを示しています。
+権限グループは、複数の権限で構成されます。
 
-![SsW6w8kaNhz4iQbEMYmcbUzsnOc](https://zdoc-images.s3.us-west-2.amazonaws.com/SsW6w8kaNhz4iQbEMYmcbUzsnOc.png)
+![権限グループの図解](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/8a0f65a1c0acce5084a60dfa766f91c39380db928e94a29055430aa1e543592b.png)
 
-このトピックでは、Zilliz Cloud で利用可能な組み込み権限グループと権限について詳しく説明します。 
+上の図に示すように、ロールに 3つの異なる権限を付与する必要があるとします。
 
-## 権限グループ\{#privilege-group}
+- 権限グループを使用しない場合は、権限を 3 回付与する必要があります。
 
-### 組み込み権限グループ\{#built-in-privilege-groups}
+- 権限グループを使用する場合は、権限グループを作成し、その権限グループに 3つの権限を追加して、ロール A に権限グループを付与するだけで済みます。
 
-Zilliz Cloud では、コレクション、データベース、クラスターの各レベルで合計 9つの組み込み権限グループを提供しており、[ロールを作成する](./cluster-roles) ときに直接付与できます。 
+権限グループを使用すると、複数の権限をロールに一括で付与できます。
 
-<Admonition type="info" title="Notes">
+## 組み込み権限グループ\{#built-in-privilege-groups}
+
+Zilliz Cloud では、コレクション、データベース、クラスターレベルの合計9つの組み込み権限グループを提供しており、[ロールを作成する](./cluster-roles)ときに直接付与できます。
+
+<Admonition type="info" icon="📘" title="Notes">
 
 3つのレベルの組み込み権限グループにはカスケード関係はありません。クラスターレベルで権限グループを設定しても、そのインスタンス配下のすべてのデータベースとコレクションに権限が自動的に設定されるわけではありません。データベースレベルとコレクションレベルの権限は手動で設定する必要があります。
 
 </Admonition>
 
-#### コレクションレベルの権限グループ\{#collection-level-privilege-groups}
+## コレクションレベルの権限グループ\{#collection-level-privilege-groups}
 
 - **CollectionReadOnly (COLL_RO)**: コレクションデータを読み取る権限が含まれます。
 
@@ -84,7 +89,7 @@ Zilliz Cloud では、コレクション、データベース、クラスター�
 | DropAlias | ❌ | ✔️ | ✔️ |
 | AddCollectionField | ❌ | ✔️ | ✔️ |
 
-#### データベースレベルの権限グループ\{#database-level-privilege-groups}
+## データベースレベルの権限グループ\{#database-level-privilege-groups}
 
 - **DatabaseReadOnly (DB_RO)**: データベースデータを読み取る権限が含まれます。
 
@@ -102,7 +107,7 @@ Zilliz Cloud では、コレクション、データベース、クラスター�
 | DropCollection | ❌ | ✔️ | ✔️ |
 | AlterDatabase | ❌ | ❌ | ❌ |
 
-#### クラスターレベルの権限グループ\{#cluster-level-privilege-groups}
+## クラスターレベルの権限グループ\{#cluster-level-privilege-groups}
 
 - **ClusterReadOnly (Cluster_RO)**: インスタンスデータを読み取る権限が含まれます。
 
@@ -139,17 +144,17 @@ Zilliz Cloud では、コレクション、データベース、クラスター�
 | ListPrivilegeGroups | ✔️ | ✔️ | ✔️ |
 | OperatePrivilegeGroup | ❌ | ❌ | ❌ |
 
-### カスタム権限グループ | PRIVATE\{#custom-privilege-groups}
+## カスタム権限グループ | PRIVATE\{#custom-privilege-groups}
 
-組み込みの権限でニーズを満たせない場合は、SDK を使用してカスタム権限グループを作成し、指定した権限を権限グループに追加できます。 
-
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
 これは **Private Preview** の機能です。この機能を利用するには、[サポートチケットを作成](http://support.zilliz.com) して、有効化を依頼してください。
 
 </Admonition>
 
-#### カスタム権限グループの作成\{#create-a-custom-privilege-group}
+権限グループを作成し、その権限グループに権限を追加できます。
+
+### 権限グループを作成します。\{#create-a-privilege-group}
 
 次の例では、`privilege_group_1` という名前の権限グループを作成する方法を示します。
 
@@ -253,7 +258,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 #include <iostream>
 #include "milvus/MilvusClientV2.h"
 
@@ -327,13 +332,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-カスタム権限グループを作成したら、その権限グループに権限を追加できます。
+### 権限グループに権限を追加する\{#add-privileges-to-a-privilege-group}
 
-#### カスタム権限グループへの権限の追加\{#add-privileges-to-a-custom-privilege-group}
-
-次の例では、作成したばかりの権限グループ `privilege_group_1` に権限 `PrivilegeBackupRBAC` と `PrivilegeRestoreRBAC` を追加する方法を示します。Zilliz Cloud で利用可能なすべての権限の詳細については、[すべての権限](./cluster-privileges#all-privileges) を参照してください。
+次の例では、作成したばかりの権限グループ `privilege_group_1` に権限 `Query` と `Search` を追加する方法を示します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -385,7 +389,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto status = client->AddPrivilegesToGroup(milvus::AddPrivilegesToGroupRequest()
                                               .WithGroupName("privilege_group_1")
                                               .WithPrivileges({"Query", "Search"}));
@@ -436,13 +440,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-権限グループに権限を追加したら、その権限グループをロールに付与できます。詳細については、[クラスターロールの管理（SDK）](./cluster-roles-sdk#grant-a-privilege-group-to-a-role) を参照してください。
+### 権限グループから権限を削除する\{#remove-privileges-from-a-privilege-group}
 
-#### カスタム権限グループからの権限の削除\{#remove-privileges-from-a-custom-privilege-group}
-
-次の例では、権限グループ `privilege_group_1` から権限 `PrivilegeRestoreRBAC` を削除する方法を示します。
+次の例では、権限グループ `privilege_group_1` から権限 `Search` を削除する方法を示します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -493,7 +496,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto status = client->RemovePrivilegesFromGroup(milvus::RemovePrivilegesFromGroupRequest()
                                                     .WithGroupName("privilege_group_1")
                                                     .WithPrivileges({"Search"}));
@@ -544,9 +547,10 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
-#### 権限グループの一覧表示\{#list-privilege-groups}
+### 権限グループの一覧表示\{#list-privilege-groups}
 
 次の例では、既存のすべての権限グループを一覧表示する方法を示します。
 
@@ -599,7 +603,7 @@ for group in resp.groups() {
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 milvus::ListPrivilegeGroupsResponse resp;
 auto status = client->ListPrivilegeGroups(milvus::ListPrivilegeGroupsRequest(), resp);
 if (!status.IsOk()) {
@@ -643,6 +647,7 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 出力例は以下の通りです。
@@ -651,7 +656,8 @@ curl --request POST \
 PrivilegeGroupItem: <privilege_group:privilege_group_1>, <privileges:('Search', 'Query')>
 ```
 
-#### カスタム権限グループの削除\{#drop-a-custom-privilege-group}
+
+### 権限グループを削除します。\{#drop-a-privilege-group}
 
 次の例では、権限グループ `privilege_group_1` を削除する方法を示します。
 
@@ -702,7 +708,7 @@ client
 
 <TabItem value='c++'>
 
-```c++
+```cpp
 auto status = client->DropPrivilegeGroup(milvus::DropPrivilegeGroupRequest().WithGroupName("privilege_group_1"));
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
@@ -746,11 +752,12 @@ curl --request POST \
 ```
 
 </TabItem>
+
 </Tabs>
 
 ## すべての権限\{#all-privileges}
 
-Zilliz Cloud で利用可能なすべての権限は以下の通りです。 
+Zilliz Cloud で利用可能なすべての権限は次のとおりです。
 
 以下に示す権限を含む独自の権限グループを作成する場合、または権限を持つカスタムロールを作成する場合は、[お問い合わせください](http://support.zilliz.com)。
 
@@ -845,4 +852,3 @@ Zilliz Cloud で利用可能なすべての権限は以下の通りです。
 | DropPrivilegeGroup | 権限グループを削除します。 |
 | ListPrivilegeGroups | 現在のインスタンス内のすべての権限グループを表示します。 |
 | OperatePrivilegeGroup | 権限グループに権限を追加、または権限グループから権限を削除します。 |
-
