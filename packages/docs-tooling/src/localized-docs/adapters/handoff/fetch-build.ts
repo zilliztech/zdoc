@@ -1,7 +1,9 @@
 /**
  * Pinned-Git page build & receipt generation adapter for localized zh-CN Guides Fetch.
  *
- * - Reads `localized-docs/zh-CN/guides/{Variables.json, fragments/, pages/<page>/{page.yaml, source.md, .baseline.json}}`
+ * - Reads `config/guides/zh-CN/{Variables.json, fragments/}` and
+ *   `localized-docs/zh-CN/guides/pages/<page>/{page.yaml, source.md, .baseline.json}`
+ *   (falling back to legacy `localized-docs/zh-CN/guides/{Variables.json, fragments/}` for pre-migration commits)
  *   strictly from the pinned `masterCommit` via Git object commands into an isolated
  *   temporary directory (NEVER reads dirty worktree bytes!).
  * - Optionally applies `promoteLocalizedSource` when a Promote candidate is checked,
@@ -49,6 +51,7 @@ import {
   canonicalJson,
   LOCALIZED_GUIDES_ROOT,
   readPinnedGitBlob,
+  resolvePinnedLocalizedSharedConfigPaths,
 } from './routing.ts'
 
 export interface LocalizedPromoteOption {
@@ -194,8 +197,9 @@ interface ExtractedPinnedTree {
 function listPinnedFragmentEntries(
   repositoryRoot: string,
   masterCommit: string,
+  fragmentsPrefixDir: string,
 ): { path: string; oid: string; mode: string; type: string }[] {
-  const fragmentsPrefix = `${LOCALIZED_GUIDES_ROOT}/fragments`
+  const fragmentsPrefix = fragmentsPrefixDir.replace(/\/$/, '')
   let raw: Buffer
   try {
     raw = execFileSync(
@@ -237,7 +241,8 @@ function extractPinnedLocalizedPageTree(
     })
   }
 
-  const variablesRel = `${LOCALIZED_GUIDES_ROOT}/Variables.json`
+  const sharedConfig = resolvePinnedLocalizedSharedConfigPaths(repositoryRoot, masterCommit)
+  const variablesRel = sharedConfig.variablesPath
   const pageYamlRel = `${LOCALIZED_GUIDES_ROOT}/pages/${page}/page.yaml`
   const sourceMdRel = `${LOCALIZED_GUIDES_ROOT}/pages/${page}/source.md`
   const baselineRel = `${LOCALIZED_GUIDES_ROOT}/pages/${page}/.baseline.json`
@@ -300,8 +305,8 @@ function extractPinnedLocalizedPageTree(
     writeFileSync(join(groupRoot, 'pages', page, 'page.yaml'), pageYamlBytes)
     writeFileSync(join(groupRoot, 'pages', page, 'source.md'), sourceMdBytes)
 
-    const fragmentEntries = listPinnedFragmentEntries(repositoryRoot, masterCommit)
-    const fragmentsPrefix = `${LOCALIZED_GUIDES_ROOT}/fragments/`
+    const fragmentsPrefix = sharedConfig.fragmentsPrefix
+    const fragmentEntries = listPinnedFragmentEntries(repositoryRoot, masterCommit, fragmentsPrefix)
     for (const entry of fragmentEntries) {
       if (entry.mode === '120000') {
         throw Object.assign(
@@ -321,8 +326,8 @@ function extractPinnedLocalizedPageTree(
         ['-C', resolve(repositoryRoot), 'cat-file', 'blob', entry.oid],
         { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024 },
       )
-      const relInsideGroup = entry.path.slice(`${LOCALIZED_GUIDES_ROOT}/`.length)
-      const targetFile = join(groupRoot, relInsideGroup)
+      const relInsideFragments = entry.path.slice(fragmentsPrefix.length)
+      const targetFile = join(groupRoot, 'fragments', relInsideFragments)
       mkdirSync(dirname(targetFile), { recursive: true })
       writeFileSync(targetFile, fragBytes)
       sourceFiles.push({ path: entry.path, sha256: sha256Bytes(fragBytes) })

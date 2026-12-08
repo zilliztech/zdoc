@@ -122,8 +122,11 @@ async function fixture(options: { secondEligible?: boolean; missingTarget?: bool
   writeUpstreamVersion('C')
   const c = commit(upstream, 'Later upstream pages')
   git(upstream, 'branch', 'v3.0.x')
-  for (const file of ['source.yaml', 'Variables.json', 'links.yaml', 'product-names.yaml', 'presentation/cloud-sdk-tabs.yaml']) {
+  for (const file of ['source.yaml', 'links.yaml', 'presentation/cloud-sdk-tabs.yaml']) {
     put(master, `${group}/${file}`, readFileSync(join(toolingRoot, group, file)))
+  }
+  for (const file of ['Variables.json', 'product-names.yaml']) {
+    put(master, `config/guides/en/${file}`, readFileSync(join(toolingRoot, 'config/guides/en', file)))
   }
   for (const page of [...pages, 'inactive']) {
     const yaml = options.cloudOnlyPage === page
@@ -146,7 +149,7 @@ async function fixture(options: { secondEligible?: boolean; missingTarget?: bool
     put(master, file, Buffer.concat([Buffer.from('# invalid Git bytes: '), Buffer.from([0xff]), Buffer.from('\n'), readFileSync(join(master, file))]))
   }
   const acceptedMaster = commit(master, 'Pinned Guides overlay')
-  const overlay = git(master, 'ls-files', group).trim().split('\n').map(path => ({ path, sha256: sha256(readFileSync(join(master, path))) }))
+  const overlay = git(master, 'ls-files', group, 'config/guides/en').trim().split('\n').map(path => ({ path, sha256: sha256(readFileSync(join(master, path))) }))
   const historicalBuilds = new Map<string, Awaited<ReturnType<typeof buildFixture>>>()
   for (const page of pages) {
     const buildTargets = options.cloudOnlyPage === page ? targetsFor(page).slice(0, 1) : targetsFor(page)

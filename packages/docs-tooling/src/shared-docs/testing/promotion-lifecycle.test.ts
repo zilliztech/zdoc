@@ -137,8 +137,11 @@ async function promotionFixture(options: { allPromoted?: boolean; secondEligible
   for (const page of pages) put(upstream, `site/en/${page}.md`, md(page, 'B'))
   const b = commit(upstream, 'Upstream B')
 
-  for (const file of ['source.yaml', 'Variables.json', 'links.yaml', 'product-names.yaml', 'presentation/cloud-sdk-tabs.yaml']) {
+  for (const file of ['source.yaml', 'links.yaml', 'presentation/cloud-sdk-tabs.yaml']) {
     put(master, `${group}/${file}`, readFileSync(join(toolingRoot, group, file)))
+  }
+  for (const file of ['Variables.json', 'product-names.yaml']) {
+    put(master, `config/guides/en/${file}`, readFileSync(join(toolingRoot, 'config/guides/en', file)))
   }
   for (const page of pages) {
     put(master, `${group}/pages/${page}/page.yaml`, pageYaml(page))
@@ -156,7 +159,7 @@ async function promotionFixture(options: { allPromoted?: boolean; secondEligible
     put(master, `${group}/pages/first/new.md`, 'Promoted next content.\n')
   }
   const acceptedMaster = commit(master, 'Pinned Guides overlay')
-  const overlay = git(master, 'ls-files', group).trim().split('\n').map(file => ({ path: file, sha256: sha256(readFileSync(join(master, file))) }))
+  const overlay = git(master, 'ls-files', group, 'config/guides/en').trim().split('\n').map(file => ({ path: file, sha256: sha256(readFileSync(join(master, file))) }))
 
   const active = []
   const records = []

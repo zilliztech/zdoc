@@ -1809,6 +1809,7 @@
         "packages/docs-tooling/src/shared-docs/adapters/cloud-source-diff.ts",
         "packages/docs-tooling/src/shared-docs/testing/manual/cloud-source.test.ts",
         "shared-docs/**",
+        "config/guides/en/**",
         ".github/workflows/shared-docs-cloud-discovery.yml",
         ".github/workflows/shared-docs-lock.yml",
         ".github/workflows/shared-docs-validate.yml",
@@ -2265,7 +2266,8 @@
     {
       "id": "localized-docs-content",
       "paths": [
-        "localized-docs/zh-CN/guides/**"
+        "localized-docs/zh-CN/guides/**",
+        "config/guides/zh-CN/**"
       ],
       "focusedTests": [
         "pnpm docs-tooling localized-docs check --root localized-docs/zh-CN/guides"
@@ -2275,7 +2277,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "Localized zh-CN Guides source inputs (Variables.json and pages/<page-id>/{page.yaml,source.md,.baseline.json}) are master-authored and validated offline by localized-docs check/pr-check before Fetch consumes them."
+      "reason": "Localized zh-CN Guides source inputs (config/guides/zh-CN/Variables.json and pages/<page-id>/{page.yaml,source.md,.baseline.json}) are master-authored and validated offline by localized-docs check/pr-check before Fetch consumes them."
     },
     {
       "id": "localized-pages-fetch-and-replay",

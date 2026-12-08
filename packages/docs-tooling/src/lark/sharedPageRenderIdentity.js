@@ -37,6 +37,9 @@ const ENGINE_PATHS = [
 // these (readSharedDocs' single-page restriction). links.yaml deliberately stays
 // a global component — per-page extraction would risk missed invalidation.
 const OVERLAY_ROOT = 'shared-docs/guides'
+const GUIDES_SHARED_CONFIG_ROOT = 'config/guides/en'
+const GUIDES_OVERLAY_LOCAL = ['links.yaml', 'presentation/cloud-sdk-tabs.yaml', 'source.yaml']
+const GUIDES_SHARED_CONFIG_TOP = ['Variables.json', 'product-names.yaml']
 const OVERLAY_TOP = ['Variables.json', 'links.yaml', 'presentation/cloud-sdk-tabs.yaml',
   'product-names.yaml', 'source.yaml']
 const escapeRegExp = value => value.replace(/[.*+?${}()|[\]\\]/g, '\\$&')
@@ -55,8 +58,17 @@ function filesProjection(files) {
 function overlayInventory(files, page, group = 'guides') {
   const overlayRoot = group === 'guides' ? OVERLAY_ROOT : sharedGroupConfig(group).overlayRoot
   const prefix = `${overlayRoot}/pages/${page}/`
+  if (group === 'guides') {
+    const configPrefix = `${GUIDES_SHARED_CONFIG_ROOT}/`
+    const fragmentsPrefix = `${GUIDES_SHARED_CONFIG_ROOT}/fragments/`
+    return filesProjection((files || []).filter(file =>
+      file.path.startsWith(prefix)
+      || (file.path.startsWith(`${overlayRoot}/`) && GUIDES_OVERLAY_LOCAL.includes(file.path.slice(overlayRoot.length + 1)))
+      || (file.path.startsWith(configPrefix) && GUIDES_SHARED_CONFIG_TOP.includes(file.path.slice(configPrefix.length)))
+      || file.path.startsWith(fragmentsPrefix)))
+  }
   return filesProjection((files || []).filter(file => file.path.startsWith(prefix)
-    || OVERLAY_TOP.includes(file.path.slice(overlayRoot.length + 1))))
+    || (file.path.startsWith(`${overlayRoot}/`) && OVERLAY_TOP.includes(file.path.slice(overlayRoot.length + 1)))))
 }
 function devMdPaths(files, group = 'guides') {
   const devPageIndex = group === 'guides' ? DEV_PAGE_INDEX : devPageIndexFor(group)

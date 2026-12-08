@@ -17,6 +17,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { resolvePinnedGuidesPathsFromTree } from '../../../shared-docs/adapters/guides-config.ts'
 import { validatePageId } from '../../core/config.ts'
 import {
   localizedActiveStatePath,
@@ -297,6 +298,19 @@ export function pinnedLocalizedPages(
   return [...available].sort((a, b) => a.localeCompare(b, 'en'))
 }
 
+export function resolvePinnedLocalizedSharedConfigPaths(
+  repositoryRoot: string,
+  masterCommit: string,
+) {
+  assertPinnedCommitSha(masterCommit)
+  const entries = [
+    ...listGitTree(repositoryRoot, masterCommit, 'config/guides/zh-CN', true),
+    ...listGitTree(repositoryRoot, masterCommit, `${LOCALIZED_GUIDES_ROOT}/Variables.json`, false),
+    ...listGitTree(repositoryRoot, masterCommit, `${LOCALIZED_GUIDES_ROOT}/fragments`, true),
+  ]
+  return resolvePinnedGuidesPathsFromTree('zh-CN', entries.map(entry => entry.path))
+}
+
 /**
  * Computes exact SHA-256 digests of all pinned Git inputs for a localized Chinese
  * Guides page (`Variables.json`, `pages/<page>/page.yaml`, `pages/<page>/source.md`,
@@ -314,8 +328,9 @@ export function computePinnedLocalizedInputDigests(
     throw Object.assign(new Error(idCheck.errors[0].message), { code: 'OWNERSHIP_CONFIG_MISSING' })
   }
 
+  const sharedConfig = resolvePinnedLocalizedSharedConfigPaths(repositoryRoot, masterCommit)
   const requiredPaths = [
-    `${LOCALIZED_GUIDES_ROOT}/Variables.json`,
+    sharedConfig.variablesPath,
     `${LOCALIZED_GUIDES_ROOT}/pages/${page}/page.yaml`,
     `${LOCALIZED_GUIDES_ROOT}/pages/${page}/source.md`,
   ]
@@ -334,7 +349,7 @@ export function computePinnedLocalizedInputDigests(
     fileMap.set(baselineRelPath, sha256Bytes(bytes))
   }
 
-  const fragmentsPrefix = `${LOCALIZED_GUIDES_ROOT}/fragments`
+  const fragmentsPrefix = sharedConfig.fragmentsPrefix.replace(/\/$/, '')
   const fragmentEntries = listGitTree(repositoryRoot, masterCommit, fragmentsPrefix, true)
   for (const entry of fragmentEntries) {
     if (entry.mode === '120000') {

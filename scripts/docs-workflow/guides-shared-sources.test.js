@@ -37,10 +37,11 @@ async function fixture(t, {pages = ['sample'], old = true, active = false, image
   await git(repo, 'add', '.'); await git(repo, 'commit', '--quiet', '-m', 'Pinned synthetic source')
   const upstreamCommit = await git(repo, 'rev-parse', 'HEAD')
   const config = 'shared-docs/guides'
+  const sharedConfig = 'config/guides/en'
   await write(repositoryRoot, `${config}/source.yaml`, 'schema_version: 1\nrepository: https://github.com/milvus-io/milvus-docs\ntrack: release/docs\n')
-  await write(repositoryRoot, `${config}/Variables.json`, JSON.stringify({example_endpoint: 'https://endpoint.example.test', example_token: 'EXAMPLE_TOKEN'}))
+  await write(repositoryRoot, `${sharedConfig}/Variables.json`, JSON.stringify({example_endpoint: 'https://endpoint.example.test', example_token: 'EXAMPLE_TOKEN'}))
   await write(repositoryRoot, `${config}/links.yaml`, '{}\n')
-  await write(repositoryRoot, `${config}/product-names.yaml`, 'check: [Milvus, "localhost:19530"]\nallow: []\n')
+  await write(repositoryRoot, `${sharedConfig}/product-names.yaml`, 'check: [Milvus, "localhost:19530"]\nallow: []\n')
   await write(repositoryRoot, `${config}/presentation/cloud-sdk-tabs.yaml`, fs.readFileSync(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/fixtures/site/cloud-sdk-tabs.yaml')))
   for (const page of pages) {
     const sitePath = realDocParent ? `tutorials/manage-data/schema-best-practices/${page}` : `tutorials/manage-data/${page}`
@@ -337,7 +338,7 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
     assert.equal(fs.readFileSync(path.join(round4.workspace, file)).equals(fs.readFileSync(path.join(round3.workspace, file))), true, file)
   }
   // Round 5: an overlay change flips the identity and forces exactly one rebuild.
-  await write(options.repositoryRoot, 'shared-docs/guides/Variables.json', JSON.stringify({example_endpoint: 'https://changed.example.test', example_token: 'CHANGED'}))
+  await write(options.repositoryRoot, 'config/guides/en/Variables.json', JSON.stringify({example_endpoint: 'https://changed.example.test', example_token: 'CHANGED'}))
   await git(options.repositoryRoot, 'add', '.'); await git(options.repositoryRoot, 'commit', '--quiet', '-m', 'Variables change')
   options.masterCommit = await git(options.repositoryRoot, 'rev-parse', 'HEAD')
   const fifth = await round(5)
@@ -1212,7 +1213,7 @@ test('Cloud-only and lock-only Git changes affect shared input identity with ide
   const fields = JSON.stringify(options.records)
   let prior = options.preparation.inputs.rec0.identity
   for (const [file, bytes] of [
-    ['shared-docs/guides/Variables.json', '{"example_endpoint":"https://changed.example.test","example_token":"TOKEN"}'],
+    ['config/guides/en/Variables.json', '{"example_endpoint":"https://changed.example.test","example_token":"TOKEN"}'],
     ['shared-docs/guides/pages/sample/lock.yaml', JSON.stringify({schema_version: 1, current: options.upstreamCommit, next: 'f'.repeat(40)})],
   ]) {
     await write(options.repositoryRoot, file, bytes)

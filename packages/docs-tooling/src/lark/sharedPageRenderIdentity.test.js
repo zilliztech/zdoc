@@ -11,9 +11,9 @@ const REPOSITORY_ROOT = path.resolve(__dirname, '../../../..')
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
 const overlayFiles = page => [
   {path: 'shared-docs/guides/source.yaml', sha256: sha('source')},
-  {path: 'shared-docs/guides/Variables.json', sha256: sha('variables')},
+  {path: 'config/guides/en/Variables.json', sha256: sha('variables')},
   {path: 'shared-docs/guides/links.yaml', sha256: sha('links')},
-  {path: 'shared-docs/guides/product-names.yaml', sha256: sha('names')},
+  {path: 'config/guides/en/product-names.yaml', sha256: sha('names')},
   {path: 'shared-docs/guides/presentation/cloud-sdk-tabs.yaml', sha256: sha('tabs')},
   {path: `shared-docs/guides/pages/${page}/page.yaml`, sha256: sha(`page-${page}`)},
   {path: `shared-docs/guides/pages/${page}/lock.yaml`, sha256: sha(`lock-${page}`)},
@@ -87,6 +87,28 @@ test('overlay flips are page-local except the global links.yaml component', () =
   assert.notEqual(renderIdentity.renderIdentity({...planningProjection(), overlay: renderIdentity.overlayInventory(ownPage, 'search')}).inputs_sha256, base)
   assert.equal(renderIdentity.renderIdentity({...planningProjection(), overlay: renderIdentity.overlayInventory(otherPage, 'search')}).inputs_sha256, base)
   assert.notEqual(renderIdentity.renderIdentity({...planningProjection(), overlay: renderIdentity.overlayInventory(links, 'search')}).inputs_sha256, base)
+
+  const changedVariables = files.map(file => file.path === 'config/guides/en/Variables.json' ? {...file, sha256: sha('variables-2')} : file)
+  const changedNames = files.map(file => file.path === 'config/guides/en/product-names.yaml' ? {...file, sha256: sha('names-2')} : file)
+  const withFragment = [...files, {path: 'config/guides/en/fragments/tip.md', sha256: sha('frag-1')}]
+  assert.notEqual(renderIdentity.renderIdentity({...planningProjection(), overlay: renderIdentity.overlayInventory(changedVariables, 'search')}).inputs_sha256, base)
+  assert.notEqual(renderIdentity.renderIdentity({...planningProjection(), overlay: renderIdentity.overlayInventory(changedNames, 'search')}).inputs_sha256, base)
+  assert.notEqual(renderIdentity.renderIdentity({...planningProjection(), overlay: renderIdentity.overlayInventory(withFragment, 'search')}).inputs_sha256, base)
+
+  const nodeFiles = [
+    {path: 'shared-docs/node/source.yaml', sha256: sha('node-source')},
+    {path: 'shared-docs/node/Variables.json', sha256: sha('node-vars')},
+    {path: 'shared-docs/node/product-names.yaml', sha256: sha('node-names')},
+    {path: 'config/guides/en/Variables.json', sha256: sha('en-vars-1')},
+    {path: 'config/guides/en/product-names.yaml', sha256: sha('en-names-1')},
+  ]
+  const nodeBase = renderIdentity.overlayInventory(nodeFiles, 'overview', 'node')
+  const nodeUpdatedEn = renderIdentity.overlayInventory(
+    nodeFiles.map(file => file.path.startsWith('config/guides/en/') ? {...file, sha256: sha('en-changed')} : file),
+    'overview',
+    'node',
+  )
+  assert.deepEqual(nodeBase, nodeUpdatedEn)
 })
 
 test('render targets, images and the consumed active entry flip the identity', () => {

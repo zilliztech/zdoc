@@ -112,7 +112,7 @@ describe('localized-docs handoff adapters (routing & fetch-build)', () => {
   it('inspects available pages strictly from pinned master_sha, ignoring dirty worktree and symlinks', () => {
     const repo = makeTempDir('localized-routing-repo-')
     initGitRepo(repo)
-    writeRel(repo, 'localized-docs/zh-CN/guides/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
+    writeRel(repo, 'config/guides/zh-CN/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
     writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/page.yaml', VALID_PAGE_YAML)
     writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/source.md', VALID_SOURCE_MD)
     const sha1 = commitAll(repo, 'initial pinned localized page')
@@ -139,7 +139,7 @@ describe('localized-docs handoff adapters (routing & fetch-build)', () => {
     const repo = makeTempDir('localized-build-repo-')
     initGitRepo(repo)
     const devCommit = 'c'.repeat(40)
-    writeRel(repo, 'localized-docs/zh-CN/guides/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
+    writeRel(repo, 'config/guides/zh-CN/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
     writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/page.yaml', VALID_PAGE_YAML)
     writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/source.md', VALID_SOURCE_MD)
     writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/.baseline.json', makeBaselineJson('delete-entities', VALID_SOURCE_MD, devCommit))
@@ -147,7 +147,7 @@ describe('localized-docs handoff adapters (routing & fetch-build)', () => {
 
     // Mutate dirty worktree — pinned build MUST NOT see dirty bytes
     writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/source.md', '# DIRTY WORKTREE SHOULD NEVER APPEAR\n')
-    writeRel(repo, 'localized-docs/zh-CN/guides/Variables.json', JSON.stringify({ endpoint: 'https://dirty.invalid' }))
+    writeRel(repo, 'config/guides/zh-CN/Variables.json', JSON.stringify({ endpoint: 'https://dirty.invalid' }))
 
     const result = await buildLocalizedFetchPage({
       repositoryRoot: repo,
@@ -178,13 +178,14 @@ describe('localized-docs handoff adapters (routing & fetch-build)', () => {
     expect(result.receipt.inputs.master_commit).toBe(masterSha)
     expect(result.receipt.inputs.dev_commit).toBe(devCommit)
     expect(result.receipt.reference_record_id).toBe('recNEW')
+    expect(result.receipt.inputs.source_files.some(file => file.path === 'config/guides/zh-CN/Variables.json')).toBe(true)
   })
 
   it('changes cache identity when Git Chinese source changes while Feishu record stays unchanged', () => {
     const repo = makeTempDir('localized-digest-repo-')
     initGitRepo(repo)
-    writeRel(repo, 'localized-docs/zh-CN/guides/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
-    writeRel(repo, 'localized-docs/zh-CN/guides/fragments/tip.md', '提示内容 v1\n')
+    writeRel(repo, 'config/guides/zh-CN/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
+    writeRel(repo, 'config/guides/zh-CN/fragments/tip.md', '提示内容 v1\n')
     writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/page.yaml', VALID_PAGE_YAML)
     writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/source.md', VALID_SOURCE_MD)
     const sha1 = commitAll(repo, 'v1')
@@ -200,7 +201,7 @@ describe('localized-docs handoff adapters (routing & fetch-build)', () => {
     })
 
     // Edit fragment only (Feishu record unchanged)
-    writeRel(repo, 'localized-docs/zh-CN/guides/fragments/tip.md', '提示内容 v2\n')
+    writeRel(repo, 'config/guides/zh-CN/fragments/tip.md', '提示内容 v2\n')
     const sha2 = commitAll(repo, 'v2 fragment')
     const d2 = computePinnedLocalizedInputDigests(repo, sha2, 'delete-entities')
     const id2 = computeLocalizedCacheIdentity({
@@ -219,7 +220,7 @@ describe('localized-docs handoff adapters (routing & fetch-build)', () => {
     const repo = makeTempDir('localized-promote-repo-')
     initGitRepo(repo)
     const devCommit = 'e'.repeat(40)
-    writeRel(repo, 'localized-docs/zh-CN/guides/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
+    writeRel(repo, 'config/guides/zh-CN/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
     writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/page.yaml', VALID_PAGE_YAML)
     writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/source.md', VALID_SOURCE_MD)
     writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/.baseline.json', makeBaselineJson('delete-entities', VALID_SOURCE_MD, devCommit))
@@ -309,5 +310,30 @@ describe('localized-docs handoff adapters (routing & fetch-build)', () => {
     // Receipt reader rejects symlinks
     symlinkSync('/etc/passwd', join(baseline, 'generated/zh-CN/manifests/localized-pages/guides/delete-entities.json'))
     expect(() => readLocalizedReceipt(baseline, { page: 'delete-entities' })).toThrow(/symlink/)
+  })
+
+  it('rejects SHARED_CONFIG_LEGACY_DRIFT when pinned commit contains both config/guides/zh-CN/ and legacy files', async () => {
+    const repo = makeTempDir('localized-drift-repo-')
+    initGitRepo(repo)
+    const devCommit = 'f'.repeat(40)
+    writeRel(repo, 'config/guides/zh-CN/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
+    writeRel(repo, 'localized-docs/zh-CN/guides/Variables.json', JSON.stringify({ endpoint: 'https://legacy.invalid' }))
+    writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/page.yaml', VALID_PAGE_YAML)
+    writeRel(repo, 'localized-docs/zh-CN/guides/pages/delete-entities/source.md', VALID_SOURCE_MD)
+    const masterSha = commitAll(repo, 'dual-copy drift commit')
+
+    expect(() => computePinnedLocalizedInputDigests(repo, masterSha, 'delete-entities')).toThrow(/SHARED_CONFIG_LEGACY_DRIFT/)
+    const driftResult = await buildLocalizedFetchPage({
+      repositoryRoot: repo,
+      masterCommit: masterSha,
+      devCommit,
+      page: 'delete-entities',
+      pageUrl: 'tutorials/manage-data/delete-entities',
+      fetchRunId: 'run-drift',
+    })
+    expect(driftResult.ok).toBe(false)
+    if (!driftResult.ok && 'code' in driftResult) {
+      expect(driftResult.code).toBe('SHARED_CONFIG_LEGACY_DRIFT')
+    }
   })
 })

@@ -44,7 +44,7 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
     const master = await resolveCommit(repositoryRoot, options.masterSha)
     pins.master = master
     const masterRoot = join(temporary, 'master'), devRoot = join(temporary, 'dev'), oldRoot = join(temporary, 'previous')
-    await exportTree(repositoryRoot, master, ['shared-docs/guides'], masterRoot)
+    await exportTree(repositoryRoot, master, ['shared-docs/guides', 'config/guides/en'], masterRoot)
     const configuredIds = (await readdir(join(masterRoot, 'shared-docs/guides/pages'), { withFileTypes: true }))
       .filter(entry => entry.isDirectory()).map(entry => entry.name).sort()
     for (const pageId of configuredIds) inventory.push({ pageId, selected: !options.pages || options.pages.split(',').includes(pageId), status: 'analysis-unavailable' })
@@ -61,7 +61,7 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
     const dev = await resolveCommit(options.dev, options.devSha), previous = await resolveCommit(repositoryRoot, options.comparisonMasterSha ?? master)
     Object.assign(pins, { dev, comparisonMaster: previous })
     await exportTree(options.dev, dev, ['content/en/guides', 'content/en/byoc', 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'], devRoot)
-    await exportTree(repositoryRoot, previous, ['shared-docs/guides'], oldRoot)
+    await exportTree(repositoryRoot, previous, ['shared-docs/guides', 'config/guides/en'], oldRoot)
     const oldIds = (await readdir(join(oldRoot, 'shared-docs/guides/pages'), { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort()
     const oldLoaded = await readReportConfiguration(join(oldRoot, 'shared-docs/guides'), oldRoot, oldIds)
     if ('errors' in oldLoaded) throw new ConfigurationContentError(oldLoaded.errors)

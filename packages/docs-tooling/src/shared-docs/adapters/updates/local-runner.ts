@@ -105,7 +105,7 @@ export function createLocalUpdateRuntime(capture:TrustedToolsetCapture,secrets:{
     async dataPaths(transaction,heads) {
       const allowed=new Set<string>()
       for(const head of heads)for(const entry of await transaction.tree(head))
-        if(['shared-docs/guides/','content/en/guides/','content/en/byoc/'].some(root=>entry.path.startsWith(root)))allowed.add(entry.path)
+        if(['shared-docs/guides/','config/guides/en/','content/en/guides/','content/en/byoc/'].some(root=>entry.path.startsWith(root)))allowed.add(entry.path)
       return [...allowed].sort(compareUtf8)
     },
     compare:(transaction,head,paths)=>compareCandidateToolset(capture,{root:transaction.repository,commit:head,dataPaths:[...paths]}),

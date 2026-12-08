@@ -427,6 +427,7 @@ const batchMasterProtectedExact = new Set([
 ])
 const batchMasterProtectedPrefixes = [
   'shared-docs/guides/',
+  'config/guides/en/',
   'packages/docs-tooling/src/shared-docs/',
   'scripts/docs-workflow/shared-guides-update/',
 ]

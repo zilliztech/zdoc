@@ -25,11 +25,11 @@ async function fixture() {
   onTestFinished(() => rm(root, { recursive: true, force: true }))
   const repositoryRoot = join(root, 'master'), baselineRoot = join(root, 'dev'), repo = join(root, 'upstream'), sourceDir = join(root, 'sources')
   for (const path of [repositoryRoot, baselineRoot, repo, sourceDir]) await mkdir(path)
-  const group = 'shared-docs/guides', pages = ['sample', 'sibling']
+  const group = 'shared-docs/guides', sharedConfig = 'config/guides/en', pages = ['sample', 'sibling']
   await write(repositoryRoot, `${group}/source.yaml`, 'schema_version: 1\nrepository: https://github.com/milvus-io/milvus-docs\ntrack: v3.0.x\n')
-  await write(repositoryRoot, `${group}/Variables.json`, '{}')
+  await write(repositoryRoot, `${sharedConfig}/Variables.json`, '{}')
   await write(repositoryRoot, `${group}/links.yaml`, '{}')
-  await write(repositoryRoot, `${group}/product-names.yaml`, 'check: [Milvus]\nallow: []\n')
+  await write(repositoryRoot, `${sharedConfig}/product-names.yaml`, 'check: [Milvus]\nallow: []\n')
   await write(repositoryRoot, `${group}/presentation/cloud-sdk-tabs.yaml`, await readFile(new URL('../../fixtures/site/cloud-sdk-tabs.yaml', import.meta.url), 'utf8'))
   for (const page of pages) {
     await write(repo, `site/en/${page}.md`, `---\nid: ${page}.md\ntitle: Example\nsummary: Local provenance fixture.\n---\n\n# Example\n\n${block('Source paragraph.', 'intro')}\n`)

@@ -201,9 +201,9 @@ test('selector maps shared contracts and recovery changes to focused, replay, an
 test('selector maps grouped shared-docs onboarding inputs before the first page exists', () => {
   const inputs = [
     'shared-docs/guides/source.yaml',
-    'shared-docs/guides/Variables.json',
+    'config/guides/en/Variables.json',
     'shared-docs/guides/links.yaml',
-    'shared-docs/guides/product-names.yaml',
+    'config/guides/en/product-names.yaml',
     'shared-docs/guides/presentation/cloud-sdk-tabs.yaml',
     'shared-docs/guides/pages/delete-entities/page.yaml',
     'shared-docs/guides/pages/delete-entities/lock.yaml',
@@ -221,7 +221,7 @@ test('selector maps grouped shared-docs onboarding inputs before the first page 
 
 test('selector maps localized zh-CN Guides onboarding inputs before the first page exists', () => {
   const inputs = [
-    'localized-docs/zh-CN/guides/Variables.json',
+    'config/guides/zh-CN/Variables.json',
     'localized-docs/zh-CN/guides/pages/multi-tenancy/page.yaml',
     'localized-docs/zh-CN/guides/pages/multi-tenancy/source.md',
     'localized-docs/zh-CN/guides/pages/multi-tenancy/.baseline.json',

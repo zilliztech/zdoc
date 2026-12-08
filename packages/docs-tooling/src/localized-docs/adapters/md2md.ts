@@ -1,6 +1,7 @@
 import { lstatSync, mkdtempSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { inspectFragmentsTree } from '../../shared-docs/adapters/guides-config.ts'
 import { RealMd2md } from '../../shared-docs/adapters/md2md.ts'
 import type { PreprocessAdapter, PreprocessAdapterResult, Variables } from '../core/types.ts'
 
@@ -20,12 +21,11 @@ export function createLocalizedPreprocessAdapter(options: LocalizedMd2mdOptions)
         if (rootStat.isSymbolicLink() || !rootStat.isDirectory()) {
           throw new Error(`Localized docs root must be a regular directory: ${resolvedRoot}`)
         }
-        const fragmentsPath = join(resolvedRoot, 'fragments')
-        const fragStat = lstatSync(fragmentsPath)
-        if (fragStat.isSymbolicLink() || !fragStat.isDirectory()) {
-          throw new Error(`Localized docs fragments must be a regular directory: ${fragmentsPath}`)
-        }
         const realRoot = realpathSync(resolvedRoot)
+        const inspected = inspectFragmentsTree(resolvedRoot, realRoot)
+        if (!inspected.exists) {
+          throw new Error(`Localized docs fragments directory does not exist: ${join(resolvedRoot, 'fragments')}`)
+        }
         return md2md.preprocess({
           content: input.content,
           fragmentRoot: realRoot,

@@ -51,6 +51,7 @@ const { createTurnBudget, MAX_CONCURRENCY: MAX_TURN_CONCURRENCY, runBounded } = 
 
 const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
 const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'load-typescript'))
+const { resolveGuidesSharedConfigSync } = require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'adapters', 'guides-config-paths.cjs'))
 const {
     CloudAdjudicationError,
     adjudication,
@@ -325,15 +326,19 @@ function snapshotSliceForPage(snapshot, page) {
 }
 
 function loadProductNameRules(sharedDocsPath, group) {
-    const file = path.join(sharedDocsPath, 'product-names.yaml')
+    const resolved = group === 'guides'
+        ? resolveGuidesSharedConfigSync({ site: 'en', groupRoot: sharedDocsPath })
+        : { configRoot: sharedDocsPath, configPath: `shared-docs/${group}` }
+    const file = path.join(resolved.configRoot, 'product-names.yaml')
+    const displayFile = resolved.configPath ? `${resolved.configPath}/product-names.yaml` : `shared-docs/${group}/product-names.yaml`
     let text
     try {
         text = fs.readFileSync(file, 'utf8')
     } catch (error) {
         if (error.code !== 'ENOENT') throw error
-        return { rules: undefined, reason: `shared-docs/${group}/product-names.yaml is absent` }
+        return { rules: undefined, reason: `${displayFile} is absent` }
     }
-    const parsed = parseProductNames(text, { file: `shared-docs/${group}/product-names.yaml` })
+    const parsed = parseProductNames(text, { file: displayFile })
     if ('errors' in parsed) return { rules: undefined, reason: `product-names.yaml does not parse: ${parsed.errors.map(error => error.message).join('; ')}` }
     return { rules: parsed.rules }
 }

@@ -3,6 +3,7 @@ import { lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, rmdir, writeFile
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { promisify } from 'node:util'
 import { sharedReceiptPath, validateSharedReceipt } from '../../shared-docs/core/handoff/source-state.ts'
+import { SHARED_CONFIG_LEGACY_DRIFT } from '../../shared-docs/adapters/guides-config.ts'
 import { isCommit } from '../../shared-docs/core/yaml.ts'
 import { loadLocalizedContractSupport } from '../adapters/contract.ts'
 import { readVerifiedEnSnapshot } from '../adapters/en-reader.ts'
@@ -74,6 +75,7 @@ export interface ScheduleOptions {
   updateManualBaselines?: boolean
   styleGuide?: string
   localeContractRoot?: string
+  sharedConfig?: string
   now?: string
   validationWorkflow?: string
   dispatchValidate?: boolean
@@ -626,6 +628,8 @@ export async function runSchedule(
     const group = await readLocalizedGroup({
       root: options.root,
       ...(options.page !== undefined ? { page: options.page } : {}),
+      sharedConfigRoot: options.sharedConfig,
+      repositoryRoot,
     })
 
     if (resolvedOut && pathsOverlap(resolvedOut, group.realRoot)) {
@@ -633,7 +637,7 @@ export async function runSchedule(
     }
 
     const fatalFsErrors = group.errors.filter(
-      e => e.code === 'SYMLINK_FORBIDDEN' || e.code === 'PATH_TRAVERSAL',
+      e => e.code === 'SYMLINK_FORBIDDEN' || e.code === 'PATH_TRAVERSAL' || e.code === SHARED_CONFIG_LEGACY_DRIFT,
     )
     if (fatalFsErrors.length > 0) {
       for (const err of fatalFsErrors) {
@@ -685,7 +689,7 @@ export async function runSchedule(
     })
 
     const preprocessAdapter = createLocalizedPreprocessAdapter({
-      groupRoot: group.realRoot,
+      groupRoot: group.sharedConfigRoot,
       hasFragmentsDir: group.hasFragmentsDir,
     })
 

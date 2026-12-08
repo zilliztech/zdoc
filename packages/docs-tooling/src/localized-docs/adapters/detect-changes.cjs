@@ -9,6 +9,7 @@ const { execFileSync } = require('node:child_process')
 
 const LOCALIZED_DOCS_WATCHED_PATHS = [
   'localized-docs/zh-CN/guides/',
+  'config/guides/zh-CN/',
   'config/translation/zh-CN-common.json',
   'config/translation/zh-CN-guides.json',
 ]

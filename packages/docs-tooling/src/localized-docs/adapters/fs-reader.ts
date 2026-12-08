@@ -1,5 +1,6 @@
 import { lstat, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { resolveGuidesSharedConfigSafe } from '../../shared-docs/adapters/guides-config.ts'
 import { parseLocalizedPageConfig, parseLocalizedVariables, resolvePageLifecycleState, validatePageId } from '../core/config.ts'
 import { parseBaselineJson } from '../core/baseline.ts'
 import type {
@@ -28,6 +29,8 @@ export interface ReadPageEntry {
 export interface ReadLocalizedGroupResult {
   root: string
   realRoot: string
+  sharedConfigRoot: string
+  sharedConfigPath: string
   hasFragmentsDir: boolean
   variablesJsonText: string
   variables: Variables
@@ -162,6 +165,8 @@ async function readRegularFileIfPresent(
 export async function readLocalizedGroup(options: {
   root: string
   page?: string
+  repositoryRoot?: string
+  sharedConfigRoot?: string
 }): Promise<ReadLocalizedGroupResult> {
   const resolvedRoot = resolve(options.root)
   const errors: LocalizedDocsError[] = []
@@ -183,53 +188,82 @@ export async function readLocalizedGroup(options: {
   }
   const realRoot = await realpath(resolvedRoot)
 
+  const resolvedConfig = resolveGuidesSharedConfigSafe({
+    site: 'zh-CN',
+    groupRoot: resolvedRoot,
+    repositoryRoot: options.repositoryRoot,
+    sharedConfigRoot: options.sharedConfigRoot,
+  })
+  let sharedConfigRoot = realRoot
+  let sharedConfigPath = 'Variables.json'
+  let sharedConfigResolved = false
+  let variablesFileLabel = 'Variables.json'
+  let fragmentsFileLabel = 'fragments'
+  if ('errors' in resolvedConfig) {
+    for (const err of resolvedConfig.errors) {
+      errors.push(localizedError(err.code, err.message, { ...(err.file ? { file: err.file } : {}) }, err.line ?? 1))
+    }
+  } else {
+    sharedConfigRoot = resolvedConfig.realConfigRoot
+    sharedConfigPath = resolvedConfig.configPath
+    sharedConfigResolved = true
+    if (resolvedConfig.mode !== 'isolated-fixture') {
+      variablesFileLabel = `${resolvedConfig.configPath}/Variables.json`
+      fragmentsFileLabel = `${resolvedConfig.configPath}/fragments`
+    }
+  }
+
   // Variables.json (required)
-  const varsFile = await readRegularFileIfPresent(join(realRoot, 'Variables.json'), realRoot)
   let variablesJsonText = ''
   let variables: Variables = {}
-  if (!varsFile.exists) {
-    errors.push(
-      localizedError('CONFIG_FIELD_MISSING', 'Required file not found: Variables.json', {
-        file: 'Variables.json',
-      }, 1),
-    )
-  } else {
-    variablesJsonText = varsFile.text
-    const parsedVars = parseLocalizedVariables(variablesJsonText, { file: 'Variables.json' })
-    if ('errors' in parsedVars) {
-      errors.push(...parsedVars.errors)
+  if (sharedConfigResolved) {
+    const varsFile = await readRegularFileIfPresent(join(sharedConfigRoot, 'Variables.json'), sharedConfigRoot)
+    if (!varsFile.exists) {
+      errors.push(
+        localizedError('CONFIG_FIELD_MISSING', `Required file not found: ${variablesFileLabel}`, {
+          file: variablesFileLabel,
+        }, 1),
+      )
     } else {
-      variables = parsedVars.variables
+      variablesJsonText = varsFile.text
+      const parsedVars = parseLocalizedVariables(variablesJsonText, { file: variablesFileLabel })
+      if ('errors' in parsedVars) {
+        errors.push(...parsedVars.errors)
+      } else {
+        variables = parsedVars.variables
+      }
     }
   }
 
   // fragments/ (optional)
   let hasFragmentsDir = false
-  const fragmentsPath = join(realRoot, 'fragments')
-  try {
-    const fragStat = await lstat(fragmentsPath)
-    if (fragStat.isSymbolicLink()) {
-      errors.push(
-        localizedError('SYMLINK_FORBIDDEN', 'fragments/ must not be a symbolic link', { file: 'fragments' }, 1),
-      )
-    } else if (!fragStat.isDirectory()) {
-      errors.push(
-        localizedError('CONFIG_FIELD_INVALID', 'fragments must be a directory when present', { file: 'fragments' }, 1),
-      )
-    } else {
-      await assertSafeFragmentsTree(fragmentsPath, realRoot)
-      hasFragmentsDir = true
-    }
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
-      errors.push(
-        localizedError(
-          'SYMLINK_FORBIDDEN',
-          error instanceof Error ? error.message : String(error),
-          { file: 'fragments' },
-          1,
-        ),
-      )
+  if (sharedConfigResolved) {
+    const fragmentsPath = join(sharedConfigRoot, 'fragments')
+    try {
+      const fragStat = await lstat(fragmentsPath)
+      if (fragStat.isSymbolicLink()) {
+        errors.push(
+          localizedError('SYMLINK_FORBIDDEN', 'fragments/ must not be a symbolic link', { file: fragmentsFileLabel }, 1),
+        )
+      } else if (!fragStat.isDirectory()) {
+        errors.push(
+          localizedError('CONFIG_FIELD_INVALID', 'fragments must be a directory when present', { file: fragmentsFileLabel }, 1),
+        )
+      } else {
+        await assertSafeFragmentsTree(fragmentsPath, sharedConfigRoot)
+        hasFragmentsDir = true
+      }
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+        errors.push(
+          localizedError(
+            'SYMLINK_FORBIDDEN',
+            error instanceof Error ? error.message : String(error),
+            { file: fragmentsFileLabel },
+            1,
+          ),
+        )
+      }
     }
   }
 
@@ -400,6 +434,8 @@ export async function readLocalizedGroup(options: {
   return {
     root: resolvedRoot,
     realRoot,
+    sharedConfigRoot,
+    sharedConfigPath,
     hasFragmentsDir,
     variablesJsonText,
     variables,

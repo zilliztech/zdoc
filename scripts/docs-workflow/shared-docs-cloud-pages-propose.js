@@ -107,6 +107,7 @@ const {
 
 const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
 const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'load-typescript'))
+const { resolveGuidesSharedConfigSync } = require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'adapters', 'guides-config-paths.cjs'))
 const { AGENT_SANDBOX_MODES, DEFAULT_REASONING_EFFORT, runAgentThread } =
     require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'agent-thread'))
 const { defaultScratchRoot, prepareWritingUnit } =
@@ -967,15 +968,19 @@ function buildStyleExemplarMaterial({ upstreamPages, page, cloudPageFiles, repoP
 
 /** Read the group's product-names rules, degrading to the built-in rules when absent. */
 function loadProductNameRules(groupDir, groupName) {
-    const file = path.join(groupDir, 'product-names.yaml')
+    const resolved = groupName === 'guides'
+        ? resolveGuidesSharedConfigSync({ site: 'en', groupRoot: groupDir })
+        : { configRoot: groupDir, configPath: `shared-docs/${groupName}` }
+    const file = path.join(resolved.configRoot, 'product-names.yaml')
+    const displayFile = resolved.configPath ? `${resolved.configPath}/product-names.yaml` : `shared-docs/${groupName}/product-names.yaml`
     let text
     try {
         text = fs.readFileSync(file, 'utf8')
     } catch (error) {
         if (error.code !== 'ENOENT') throw error
-        return { rules: undefined, reason: `${groupName}/product-names.yaml is absent` }
+        return { rules: undefined, reason: `${displayFile} is absent` }
     }
-    const parsed = parseProductNames(text, { file: `shared-docs/${groupName}/product-names.yaml` })
+    const parsed = parseProductNames(text, { file: displayFile })
     if ('errors' in parsed) return { rules: undefined, reason: `product-names.yaml does not parse: ${parsed.errors.map(error => error.message).join('; ')}` }
     return { rules: parsed.rules }
 }

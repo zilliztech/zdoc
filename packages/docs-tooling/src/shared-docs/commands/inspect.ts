@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { manualRegistry } from '../../manuals/registry'
 import { DOC_HEADING_TAGS } from '../../../../docs-ui/src/shared/utils/docHeadingTags'
-import { groupContext, groupManuals } from '../adapters/group-context'
+import { groupContext, groupFile, groupManuals } from '../adapters/group-context'
+import { resolveGuidesSharedConfigSafe } from '../adapters/guides-config'
 import { readGroupLayout } from '../adapters/group-layout'
 import { GitMilvusDocsReader } from '../adapters/git-milvus-docs-reader'
 import { inspectPage } from '../adapters/inspect-page'
@@ -32,9 +33,23 @@ export function formatInspection(page: string, result: InspectionResult): string
   return output.join('\n') + '\n'
 }
 
-export async function runInspect(options: { sharedDocs: string; page: string; repo: string }, write: (text: string) => void, repositoryRoot = process.cwd()): Promise<number> {
+export async function runInspect(options: { sharedDocs: string; page: string; repo: string; sharedConfig?: string }, write: (text: string) => void, repositoryRoot = process.cwd()): Promise<number> {
   const group = groupContext(options.sharedDocs, repositoryRoot)
   if ('errors' in group) { write(formatInspection(options.page, group)); return 1 }
+  let sharedConfigRoot = group.root
+  let sharedConfigPath = group.path
+  if (group.name === 'guides') {
+    const resolved = resolveGuidesSharedConfigSafe({
+      site: 'en',
+      groupRoot: group.root,
+      repositoryRoot,
+      sharedConfigRoot: options.sharedConfig,
+      channel: 'both',
+    })
+    if ('errors' in resolved) { write(formatInspection(options.page, resolved)); return 1 }
+    sharedConfigRoot = resolved.configRoot
+    sharedConfigPath = resolved.configPath
+  }
   const layout = await readGroupLayout(group.root, group.path)
   if ('errors' in layout) { write(formatInspection(options.page, layout)); return 1 }
   if (layout.kind === 'manual') {
@@ -65,10 +80,10 @@ export async function runInspect(options: { sharedDocs: string; page: string; re
     read(join(root, 'source.yaml'), group.file('source.yaml')),
     read(join(pages, options.page, 'page.yaml'), pageFile),
     read(join(pages, options.page, 'lock.yaml'), group.file(`pages/${options.page}/lock.yaml`), true),
-    read(join(root, 'Variables.json'), group.file('Variables.json')),
+    read(join(sharedConfigRoot, 'Variables.json'), groupFile(sharedConfigPath, 'Variables.json')),
   ])
   const result = errors.length ? { errors } : await inspectPage({ pageId: options.page, sourceYaml: sourceYaml!,
-    pageYaml: pageYaml!, lockYaml, sharedDocsPath: group.path, variablesJson: variablesJson!, context: { ...inspectionContext, manuals: groupManuals(group.name), file: pageFile } },
+    pageYaml: pageYaml!, lockYaml, sharedDocsPath: group.path, sharedConfigPath, variablesJson: variablesJson!, context: { ...inspectionContext, manuals: groupManuals(group.name), file: pageFile } },
   new GitMilvusDocsReader(resolve(options.repo)), new RealMd2md())
   write(formatInspection(options.page, result))
   return 'errors' in result ? 1 : 0

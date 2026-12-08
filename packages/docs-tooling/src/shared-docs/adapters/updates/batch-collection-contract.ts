@@ -6,6 +6,7 @@ import {DigestSchema, GitShaSchema, RepoPathSchema} from '../../core/updates/env
 import {BATCH_TREE_VISITS, batchRenderCommitSet, parseBatchGitCommit, parseBatchGitTree} from './batch-git-object'
 import {isMilvusIgnoredPathComponent} from '../../core/links/milvus-page-path'
 import {milvusPageMetadata} from '../../core/links/milvus-page-metadata'
+import { resolvePinnedGuidesPathsFromTree } from '../../core/guides-config'
 import {getHistoricalRenderView, isHistoricalRenderPoint, loadHistoricalRenderRules} from './historical-render'
 
 export const BATCH_BLOB_LIMIT = 64 * 1024 * 1024
@@ -513,7 +514,8 @@ export function validateBatchMaterial(
   const nativeIntervals = new Map(hasEquivalence ? history.interval.filter(row => !row.equivalentTo).map(row => [row.commit, row] as const) : [])
   let equivalentVariables: Buffer | undefined
   if (hasEquivalence) {
-    const variables = config.files.find(file => file.path === 'shared-docs/guides/Variables.json')
+    const pinnedPaths = resolvePinnedGuidesPathsFromTree('en', config.files.map(file => file.path))
+    const variables = config.files.find(file => file.path === pinnedPaths.variablesPath)
     const pageYaml = config.files.find(file => file.path === 'shared-docs/guides/pages/' + header.pageId + '/page.yaml')
     if (!gitInventory || !history.commitProofRef || !pageYaml || !variables) throw Error('BATCH_HISTORY_EQUIVALENCE_INVALID')
     function gitConfigBytes(file: typeof config.files[number]) {
@@ -583,7 +585,8 @@ export function validateBatchMaterial(
           inventoryMetadata.id !== metadata.id || inventoryMetadata.title !== metadata.title ||
           renderedMetadata.id !== metadata.id || renderedMetadata.title !== metadata.title)
         throw Error('BATCH_HISTORICAL_RENDER_UNPROVEN')
-      const variables = config.files.find(file => file.path === 'shared-docs/guides/Variables.json')
+      const pinnedPaths = resolvePinnedGuidesPathsFromTree('en', config.files.map(file => file.path))
+      const variables = config.files.find(file => file.path === pinnedPaths.variablesPath)
       if (!variables) throw Error('BATCH_HISTORICAL_RENDER_UNPROVEN')
       const configBytes = bytes(variables.ref)
       if (createHash('sha1').update(`blob ${configBytes.length}\0`).update(configBytes).digest('hex') !== variables.oid)

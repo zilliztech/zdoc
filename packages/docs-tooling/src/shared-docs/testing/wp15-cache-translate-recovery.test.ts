@@ -142,7 +142,7 @@ describe('WP15 cache invalidation, translation boundary, and recovery', () => {
       // 1. Only Variables.json changes (Feishu unchanged).
       await commitConfigChange(
         options,
-        'shared-docs/guides/Variables.json',
+        'config/guides/en/Variables.json',
         JSON.stringify({ example_endpoint: 'https://t08-vars.example.test', example_token: 'T08_VAR_TOKEN' }),
         'T08 variables only',
       )
@@ -983,7 +983,7 @@ describe('WP15 cache invalidation, translation boundary, and recovery', () => {
       // Publish a later update C2 on dev.
       await commitConfigChange(
         options,
-        'shared-docs/guides/Variables.json',
+        'config/guides/en/Variables.json',
         JSON.stringify({ example_endpoint: 'https://post-cutover-c2.example.test', example_token: 'C2_TOKEN' }),
         'Post-cutover C2 update',
       )

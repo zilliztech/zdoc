@@ -176,7 +176,7 @@ export async function inspectBatchScopePage(options: {pins: Pins; pageId: string
   const temporary = await mkdtemp(join(tmpdir(), 'guides-scope-page-'))
   try {
     const master = join(temporary, 'master'), dev = join(temporary, 'dev')
-    await exportBatchTree(zdocRepository, pins.master, [guidesRegistryRoot], master, temporary)
+    await exportBatchTree(zdocRepository, pins.master, [guidesRegistryRoot, 'config/guides/en'], master, temporary)
     await exportBatchTree(zdocRepository, pins.dev, ['content/en/guides', 'content/en/byoc', guidesSnapshotPath], dev, temporary)
     const registry = join(master, guidesRegistryRoot), ids = (await readdir(join(registry, 'pages'))).sort()
     if (!ids.includes(pageId)) throw Error('SCOPE_PAGE_NOT_REGISTERED')
