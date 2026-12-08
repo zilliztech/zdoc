@@ -134,7 +134,7 @@ export class AliyunOssSharedImageUploader {
     }
     this.mode = mode
     this.baseUrl = validateOssBaseUrl(
-      options.baseUrl ?? process.env.ZH_CN_IMAGE_BED_URL ?? process.env.IMAGE_BED_URL,
+      (options.baseUrl || undefined) ?? (process.env.ZH_CN_IMAGE_BED_URL || undefined),
     )
     this.client = options.client
     this.accessKeyId = options.accessKeyId ?? process.env.OSS_ACCESS_KEY_ID
@@ -302,8 +302,8 @@ export async function uploadImageFiles(options: UploadImageFilesOptions): Promis
 
   if (options.site === 'en') {
     const baseUrl =
-      options.baseUrl ??
-      process.env.IMAGE_BED_URL ??
+      (options.baseUrl || undefined) ??
+      (process.env.IMAGE_BED_URL || undefined) ??
       (dryRun ? DEFAULT_EN_IMAGE_BED_URL : undefined)
 
     if (dryRun) {
@@ -318,7 +318,7 @@ export async function uploadImageFiles(options: UploadImageFilesOptions): Promis
       }))
     }
 
-    const bucket = options.bucket ?? process.env.AWS_BUCKET
+    const bucket = (options.bucket || undefined) ?? (process.env.AWS_BUCKET || undefined)
     if (!bucket && !options.s3Client) {
       throw uploadError(new Error('AWS_BUCKET is required for English S3 image upload'))
     }
@@ -385,9 +385,8 @@ export async function uploadImageFiles(options: UploadImageFilesOptions): Promis
 
   // site === 'zh-CN'
   const ossBaseUrl =
-    options.baseUrl ??
-    process.env.ZH_CN_IMAGE_BED_URL ??
-    process.env.IMAGE_BED_URL ??
+    (options.baseUrl || undefined) ??
+    (process.env.ZH_CN_IMAGE_BED_URL || undefined) ??
     (dryRun ? DEFAULT_ZH_CN_IMAGE_BED_URL : undefined)
 
   if (dryRun) {

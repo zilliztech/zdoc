@@ -63,6 +63,9 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // workflow because the per-lane concurrency lock is computed from the PR branch, which
   // the issue_comment event exposes only after the gate resolves the pull request.
   ['_shared-docs-adjudicate-apply.yml', new Set(['apply'])],
+  // The trusted Stage B PR image offload bot rewrites only same-repo PR branches via
+  // atomic --force-with-lease CAS push with CLOUD_DOCS_IMAGE_BOT_TOKEN; it rejects master/dev.
+  ['cloud-docs-image-offload.yml', new Set(['offload'])],
   ['sync-master-tooling-to-dev.yml', new Set(['sync'])],
 ]))
 const publishingWorkflows = new Set([
@@ -133,11 +136,16 @@ function containsFullValidationCommand(source) {
   })
 }
 
-function containsForcePush(source) {
+function containsForcePush(source, file = '') {
   if (/push_options:\s*(?:[^\n]*\s)?(?:-f\b|--force(?:-with-lease)?\b)/.test(source)) return true
   return executableShellLineEntries(source).some(({trimmed}) => {
-    if (!/\bgit\s+push\b/.test(trimmed)) return false
-    return /(?:^|\s)(?:-f|--force(?:-with-lease)?)(?:=\S+)?(?=\s|$)/.test(trimmed)
+    if (!/\bgit(?:\s+-C\s+\S+)?\s+push\b/.test(trimmed)) return false
+    const forceFlags = [...trimmed.matchAll(/(?:^|\s)(-f|--force(?:-with-lease)?(?:=\S+)?)(?=\s|$)/g)].map(m => m[1])
+    if (!forceFlags.length) return false
+    if (file === 'cloud-docs-image-offload.yml') {
+      return forceFlags.some(flag => flag !== '--force-with-lease="refs/heads/$PR_HEAD_BRANCH:$SOURCE_SHA"')
+    }
+    return true
   })
 }
 
@@ -1068,6 +1076,281 @@ function setupNodePackageManagerErrors(directory, files) {
   return errors
 }
 
+function validateCloudDocsValidateWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: cloud-docs ${message}`)
+  const jobs = workflow.jobs || {}
+  const stepsOf = job => jobs[job]?.steps || []
+  const step = (job, name) => stepsOf(job).find(item => item.name === name)
+  const run = (job, name) => String(step(job, name)?.run || '')
+  const allSteps = Object.values(jobs).flatMap(job => job.steps || [])
+
+  if (workflow.concurrency?.group !== 'cloud-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}' ||
+      workflow.concurrency?.['cancel-in-progress'] !== true ||
+      workflow.concurrency?.queue !== undefined ||
+      Object.values(jobs).some(job => job.concurrency !== undefined)) {
+    fail('must use isolated per-PR and per-event concurrency without the production queue')
+  }
+
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read' }) ||
+      Object.keys(jobs).join(',') !== 'validate' ||
+      jobs.validate?.permissions !== undefined ||
+      /\bsecrets\s*[.[\])]|\btoJSON\s*\(\s*secrets\b|\bgithub\s*(?:\.\s*token|\[\s*['"]token['"]\s*\])|\bGH_TOKEN\b|\bGITHUB_TOKEN\b|git push|report-card/i.test(source)) {
+    fail('must remain strictly read-only without secrets, tokens, or writers')
+  }
+
+  if (jobs.validate?.name !== 'cloud-docs-validate' ||
+      jobs.validate?.if !== undefined ||
+      jobs.validate?.['timeout-minutes'] !== 30) {
+    fail('must define a single stable validate job with a 30-minute timeout')
+  }
+
+  const expectedTypes = ['opened', 'synchronize', 'reopened', 'ready_for_review']
+  if (Object.keys(workflow.on || {}).sort().join(',') !== 'pull_request,workflow_dispatch' ||
+      JSON.stringify(workflow.on?.pull_request?.branches) !== JSON.stringify(['master']) ||
+      workflow.on?.pull_request?.paths !== undefined ||
+      workflow.on?.pull_request?.['paths-ignore'] !== undefined ||
+      JSON.stringify(workflow.on?.pull_request?.types) !== JSON.stringify(expectedTypes)) {
+    fail('must target master without top-level pull_request paths filters (using in-job change detection for required-check safety) with workflow_dispatch')
+  }
+
+  const inputs = workflow.on?.workflow_dispatch?.inputs || {}
+  if (['pr_number', 'source_sha', 'base_sha'].some(name => inputs[name]?.type !== 'string' || inputs[name]?.required !== true) ||
+      inputs.request_id?.type !== 'string' || inputs.request_id?.required !== false ||
+      workflow['run-name'] !== 'cloud-docs-validate ${{ inputs.request_id || github.event.pull_request.number || inputs.pr_number }}') {
+    fail('dispatch must expose immutable identities and a discoverable request ID')
+  }
+
+  if (workflow.env?.GH_TOKEN !== undefined || /secrets\./.test(JSON.stringify(workflow.env || {})) ||
+      Object.values(jobs).some(job => job.env?.GH_TOKEN !== undefined || /secrets\./.test(JSON.stringify(job.env || {}))) ||
+      allSteps.some(item => /\$\{\{/.test(item.run || ''))) {
+    fail('must isolate expressions in env rather than interpolating into shell run blocks')
+  }
+
+  const identityStep = step('validate', 'Validate immutable PR identities')
+  const expectedIdentityEnv = {
+    PR_NUMBER: '${{ github.event.pull_request.number || inputs.pr_number }}',
+    SOURCE_SHA: '${{ github.event.pull_request.head.sha || inputs.source_sha }}',
+    BASE_SHA: '${{ github.event.pull_request.base.sha || inputs.base_sha }}',
+  }
+  const identityRun = run('validate', 'Validate immutable PR identities')
+  if (identityStep?.id !== 'identity' ||
+      Object.entries(expectedIdentityEnv).some(([key, value]) => identityStep.env?.[key] !== value) ||
+      !identityRun.includes('^[1-9][0-9]*$') ||
+      !identityRun.includes('^[0-9a-f]{40}$') ||
+      !identityRun.includes('test "$GITHUB_SHA" = "$SOURCE_SHA"')) {
+    fail('must validate immutable PR/SHA identities and bind dispatch to github.sha')
+  }
+
+  const checkouts = allSteps.filter(item => String(item.uses || '').startsWith('actions/checkout@'))
+  const headCheckout = step('validate', 'Check out exact PR head')
+  const steps = stepsOf('validate')
+  if (checkouts.length !== 1 ||
+      headCheckout?.uses !== 'actions/checkout@v5' ||
+      headCheckout?.with?.ref !== '${{ steps.identity.outputs.source_sha }}' ||
+      headCheckout?.with?.['persist-credentials'] !== false ||
+      steps.indexOf(headCheckout) <= steps.indexOf(identityStep)) {
+    fail('must check out exact immutable PR head after identity validation with persist-credentials disabled')
+  }
+
+  const detectStep = step('validate', 'Detect cloud-docs input changes')
+  const detectRun = run('validate', 'Detect cloud-docs input changes')
+  const unchangedStep = step('validate', 'Report unchanged cloud-docs inputs')
+  const checkStep = step('validate', 'Validate cloud-docs candidate')
+  const checkRun = run('validate', 'Validate cloud-docs candidate')
+  if (detectStep?.id !== 'changes' ||
+      detectStep?.env?.SOURCE_SHA !== '${{ steps.identity.outputs.source_sha }}' ||
+      detectStep?.env?.BASE_SHA !== '${{ steps.identity.outputs.base_sha }}' ||
+      !detectRun.includes('node packages/docs-tooling/src/cloud-docs/adapters/detect-changes.cjs') ||
+      steps.indexOf(detectStep) <= steps.indexOf(headCheckout) ||
+      steps.indexOf(detectStep) >= steps.indexOf(checkStep) ||
+      unchangedStep?.if !== "steps.changes.outputs.changed != 'true'") {
+    fail('must detect cloud-docs input changes via detect-changes.cjs after checkout and short-circuit unchanged PRs cleanly')
+  }
+
+  const guardedNames = ['Install pnpm', 'Set up Node.js', 'Install tooling', 'Validate cloud-docs candidate']
+  if (guardedNames.some(name => step('validate', name)?.if !== "steps.changes.outputs.changed == 'true'")) {
+    fail('must skip install and validation when cloud-docs inputs are unchanged')
+  }
+
+  if (checkStep?.['continue-on-error'] === true ||
+      !checkRun.includes('pnpm docs-tooling cloud-docs pr-check') ||
+      !checkRun.includes('--base "$BASE_SHA"') ||
+      !checkRun.includes('--head "$SOURCE_SHA"') ||
+      !checkRun.includes('--root cloud-docs/guides') ||
+      !checkRun.includes('--preview-out "$RUNNER_TEMP/cloud-docs-preview"') ||
+      !checkRun.includes('exit "$status"') ||
+      !checkRun.includes('GITHUB_STEP_SUMMARY')) {
+    fail('must fail-closed invoke pnpm docs-tooling cloud-docs pr-check with base, head, root, preview-out, and summary')
+  }
+
+  const uploadStep = step('validate', 'Upload dual-channel preview artifact')
+  if (uploadStep?.uses !== 'actions/upload-artifact@v6' ||
+      uploadStep?.if !== "${{ always() && steps.changes.outputs.changed == 'true' }}" ||
+      uploadStep?.with?.path !== '${{ runner.temp }}/cloud-docs-preview' ||
+      uploadStep?.with?.['retention-days'] !== 14) {
+    fail('must upload read-only dual-channel preview artifact with 14-day retention')
+  }
+}
+
+function validateCloudDocsImageOffloadPrepareWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: cloud-docs image-offload prepare ${message}`)
+  const jobs = workflow.jobs || {}
+  const steps = jobs.prepare?.steps || []
+  const step = name => steps.find(item => item.name === name)
+  const run = name => String(step(name)?.run || '')
+
+  if (Object.keys(workflow.on || {}).join(',') !== 'pull_request' ||
+      JSON.stringify(workflow.on?.pull_request?.branches) !== JSON.stringify(['master']) ||
+      JSON.stringify(workflow.on?.pull_request?.types) !== JSON.stringify(['opened', 'synchronize', 'reopened'])) {
+    fail('must trigger only on pull_request targeting master (opened, synchronize, reopened)')
+  }
+
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read' }) ||
+      Object.keys(jobs).join(',') !== 'prepare' ||
+      jobs.prepare?.permissions !== undefined) {
+    fail('must remain strictly read-only with a single prepare job')
+  }
+
+  if (workflow.concurrency?.group !== 'cloud-docs-image-offload-prepare-${{ github.event.pull_request.number }}' ||
+      workflow.concurrency?.['cancel-in-progress'] !== true ||
+      workflow.concurrency?.queue !== undefined ||
+      jobs.prepare?.concurrency !== undefined) {
+    fail('must use isolated per-PR concurrency without the production queue')
+  }
+
+  if (/\bsecrets\s*[.[\])]|\btoJSON\s*\(\s*secrets\b|pnpm\s+install|pnpm\/action-setup|docs-tooling|detect-changes\.cjs|\bgit\s+push\b/i.test(source)) {
+    fail('must never receive secrets, install dependencies, or execute PR-branch scripts')
+  }
+
+  if (steps.some(item => /\$\{\{/.test(item.run || ''))) {
+    fail('must pass GitHub expressions through step env rather than interpolating into shell run blocks')
+  }
+
+  const headCheckout = step('Check out exact PR head')
+  if (headCheckout?.uses !== 'actions/checkout@v5' ||
+      headCheckout?.with?.ref !== '${{ steps.identity.outputs.source_sha }}' ||
+      headCheckout?.with?.['persist-credentials'] !== false) {
+    fail('must check out exact immutable PR head with persist-credentials disabled')
+  }
+
+  const setupNode = step('Set up Node.js')
+  if (setupNode?.uses !== 'actions/setup-node@v5' || setupNode?.with?.['package-manager-cache'] !== false) {
+    fail('must configure setup-node with package-manager-cache: false since pnpm is not installed')
+  }
+
+  const detectRun = run('Detect local images in PR scope')
+  if (!detectRun.includes('CLOUD_FORK_IMAGE_OFFLOAD_UNSUPPORTED') ||
+      !detectRun.includes('cloud-docs-image-offload-request.json')) {
+    fail('must fail fast on fork PRs carrying local images and emit a data-only JSON request')
+  }
+
+  const upload = step('Upload data-only offload request artifact')
+  if (upload?.uses !== 'actions/upload-artifact@v6' ||
+      upload?.if !== "steps.detect.outputs.has_local_images == 'true'" ||
+      upload?.with?.path !== '${{ runner.temp }}/cloud-docs-image-offload-request.json' ||
+      upload?.with?.['if-no-files-found'] !== 'error') {
+    fail('must upload only the data-only JSON request artifact when local images are present')
+  }
+}
+
+function validateCloudDocsImageOffloadWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: cloud-docs image-offload ${message}`)
+  const jobs = workflow.jobs || {}
+  const steps = jobs.offload?.steps || []
+  const step = name => steps.find(item => item.name === name)
+  const run = name => String(step(name)?.run || '')
+
+  if (Object.keys(workflow.on || {}).join(',') !== 'workflow_run' ||
+      JSON.stringify(workflow.on?.workflow_run?.workflows) !== JSON.stringify(['cloud-docs-image-offload-prepare']) ||
+      JSON.stringify(workflow.on?.workflow_run?.types) !== JSON.stringify(['completed']) ||
+      JSON.stringify(workflow.on?.workflow_run?.branches) !== JSON.stringify(['master'])) {
+    fail('must trigger only on completed workflow_run from cloud-docs-image-offload-prepare on master')
+  }
+
+  if (workflow.concurrency?.group !== 'cloud-docs-image-offload-${{ github.event.workflow_run.id }}' ||
+      workflow.concurrency?.['cancel-in-progress'] !== false ||
+      workflow.concurrency?.queue !== undefined ||
+      jobs.offload?.concurrency !== undefined) {
+    fail('must use isolated per-run concurrency without acquiring docs-production-dev')
+  }
+
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read', actions: 'read', 'pull-requests': 'read' }) ||
+      Object.keys(jobs).join(',') !== 'offload' ||
+      jobs.offload?.permissions !== undefined) {
+    fail('must keep GITHUB_TOKEN permissions read-only and isolate writeback to CLOUD_DOCS_IMAGE_BOT_TOKEN')
+  }
+
+  if (steps.some(item => /\$\{\{/.test(item.run || ''))) {
+    fail('must pass GitHub expressions through step env rather than interpolating into shell run blocks')
+  }
+
+  if (/workflow_dispatch|gh workflow run/.test(source)) {
+    fail('must never fall back to github.token + workflow_dispatch')
+  }
+
+  const checkouts = steps.filter(item => String(item.uses || '').startsWith('actions/checkout@'))
+  const masterCheckout = step('Check out trusted master toolchain')
+  if (checkouts.length !== 1 ||
+      masterCheckout?.uses !== 'actions/checkout@v5' ||
+      masterCheckout?.with?.ref !== 'refs/heads/master' ||
+      masterCheckout?.with?.['persist-credentials'] !== false) {
+    fail('must check out trusted refs/heads/master without credential persistence')
+  }
+
+  const downloadStep = step('Download data-only offload request artifact')
+  if (downloadStep?.uses !== 'actions/download-artifact@v7' ||
+      downloadStep?.with?.['run-id'] !== '${{ github.event.workflow_run.id }}') {
+    fail('must download Stage A artifact by exact workflow_run.id')
+  }
+
+  const authStep = step('Authenticate PR state, branch, remote SHA, and bot token')
+  const authRun = run('Authenticate PR state, branch, remote SHA, and bot token')
+  if (authStep?.env?.CLOUD_DOCS_IMAGE_BOT_TOKEN !== '${{ secrets.CLOUD_DOCS_IMAGE_BOT_TOKEN }}' ||
+      !authRun.includes('if [[ -z "$CLOUD_DOCS_IMAGE_BOT_TOKEN" ]]') ||
+      !authRun.includes("pr.state !== 'open'") ||
+      !authRun.includes("pr.base?.ref !== 'master'") ||
+      !authRun.includes('pr.head?.repo?.full_name !== process.env.GITHUB_REPOSITORY') ||
+      !authRun.includes("headRef === 'master' || headRef === 'dev'") ||
+      !authRun.includes('ls-remote')) {
+    fail('must fail fast on missing CLOUD_DOCS_IMAGE_BOT_TOKEN and verify open same-repo non-protected PR and remote SHA')
+  }
+
+  const worktreeRun = run('Check out PR content as data-only worktree')
+  if (!worktreeRun.includes('git worktree add --detach "$pr_worktree" "$SOURCE_SHA"')) {
+    fail('must check out PR content into an isolated data-only worktree')
+  }
+
+  const offloadStep = step('Offload local images using trusted master tooling')
+  const offloadRun = run('Offload local images using trusted master tooling')
+  if (!offloadRun.includes('pnpm docs-tooling cloud-docs offload-images') ||
+      !offloadRun.includes('--repository-root "$PR_WORKTREE"') ||
+      !offloadRun.includes('--site-map auto') ||
+      steps.indexOf(offloadStep) <= steps.indexOf(step('Install trusted master tooling'))) {
+    fail('must execute trusted master offload-images against the isolated PR data worktree')
+  }
+
+  const pushStep = step('Verify staged paths, squash to single commit, and CAS push')
+  const pushRun = run('Verify staged paths, squash to single commit, and CAS push')
+  if (pushStep?.env?.CLOUD_DOCS_IMAGE_BOT_TOKEN !== '${{ secrets.CLOUD_DOCS_IMAGE_BOT_TOKEN }}' ||
+      !pushRun.includes('"$PR_HEAD_BRANCH" == master || "$PR_HEAD_BRANCH" == dev') ||
+      !pushRun.includes('const allowedScope = /^(?:cloud-docs\\/guides|localized-docs\\/zh-CN\\/guides|config\\/guides\\/(?:en|zh-CN)\\/fragments)\\//;') ||
+      !pushRun.includes('100644 ') ||
+      !pushRun.includes('merge-base "$BASE_SHA" "$SOURCE_SHA"') ||
+      !pushRun.includes('git -C "$PR_WORKTREE" reset --soft "$comparison_base"') ||
+      !pushRun.includes('--force-with-lease="refs/heads/$PR_HEAD_BRANCH:$SOURCE_SHA"') ||
+      /(?:^|\s)(?:-f|--force)(?=\s|$)/m.test(pushRun) ||
+      /git\s+(?:-C\s+\S+\s+)?add\s+(?:-A|\.)/.test(pushRun)) {
+    fail('must enforce branch protection, staged-path allowlist, single-commit squash, and atomic CAS push without bare --force')
+  }
+
+  const commentStep = step('Post PR comment with offloaded image summary')
+  const commentRun = run('Post PR comment with offloaded image summary')
+  if (commentStep?.env?.GH_TOKEN !== '${{ secrets.CLOUD_DOCS_IMAGE_BOT_TOKEN }}' ||
+      !commentRun.includes('gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/offload-summary.md"')) {
+    fail('must post PR summary comment using CLOUD_DOCS_IMAGE_BOT_TOKEN')
+  }
+}
+
 function validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors) {
   const fail = message => errors.push(`${file}: shared-docs promote-guides ${message}`)
   const jobs = workflow.jobs || {}
@@ -1274,6 +1557,9 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     }
     if (file === 'shared-docs-lock.yml' || file === 'shared-docs-validate.yml') validateSharedDocsWorkflow(workflow, source, file, errors)
     if (file === 'localized-docs-validate.yml') validateLocalizedDocsWorkflow(workflow, source, file, errors)
+    if (file === 'cloud-docs-validate.yml') validateCloudDocsValidateWorkflow(workflow, source, file, errors)
+    if (file === 'cloud-docs-image-offload-prepare.yml') validateCloudDocsImageOffloadPrepareWorkflow(workflow, source, file, errors)
+    if (file === 'cloud-docs-image-offload.yml') validateCloudDocsImageOffloadWorkflow(workflow, source, file, errors)
     if (file === 'translate-zh-guides.yml') validateTranslateZhGuidesWorkflow(workflow, source, file, errors)
     if (file === 'shared-docs-manual-update.yml') validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors)
     if (file === 'shared-docs-promote-guides.yml') validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
@@ -1287,7 +1573,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (/::set-output\b/.test(source)) {
       errors.push(`${file}: write step outputs through GITHUB_OUTPUT`)
     }
-    if (containsForcePush(source)) {
+    if (containsForcePush(source, file)) {
       errors.push(`${file}: force-pushing generated documentation can discard concurrent updates`)
     }
     if (file === '_fetch-content-group.yml') {

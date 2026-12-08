@@ -1,0 +1,151 @@
+name: cloud docs validate
+run-name: cloud-docs-validate ${{ inputs.request_id || github.event.pull_request.number || inputs.pr_number }}
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number
+        required: true
+        type: string
+      source_sha:
+        description: Exact PR head to validate
+        required: true
+        type: string
+      base_sha:
+        description: Exact PR comparison base
+        required: true
+        type: string
+      request_id:
+        description: Optional caller identity for run discovery
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: cloud-docs-validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate immutable PR identities
+        id: identity
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || inputs.source_sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || inputs.base_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            test "$GITHUB_SHA" = "$SOURCE_SHA"
+          fi
+          printf 'source_sha=%s\nbase_sha=%s\n' "$SOURCE_SHA" "$BASE_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Check out exact PR head
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.identity.outputs.source_sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Detect cloud-docs input changes
+        id: changes
+        env:
+          SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
+          BASE_SHA: ${{ steps.identity.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          if [[ -f packages/docs-tooling/src/cloud-docs/adapters/detect-changes.cjs ]]; then
+            node packages/docs-tooling/src/cloud-docs/adapters/detect-changes.cjs
+            exit 0
+          fi
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+          const { SOURCE_SHA, BASE_SHA, GITHUB_OUTPUT } = process.env;
+          const git = args => execFileSync('git', args, { stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 64 * 1024 * 1024 });
+          if (git(['rev-parse', 'HEAD']).toString('utf8').trim() !== SOURCE_SHA) {
+            throw new Error('Checked-out HEAD must equal the immutable source SHA');
+          }
+          git(['fetch', '--no-tags', 'origin', BASE_SHA]);
+          const comparisonBase = git(['merge-base', BASE_SHA, SOURCE_SHA]).toString('utf8').trim();
+          const changed = git([
+            'diff', '--no-renames', '--name-only', '-z', comparisonBase, SOURCE_SHA, '--',
+            'cloud-docs/guides/',
+            'config/guides/en/',
+          ]).toString('utf8').split('\0').filter(Boolean);
+          fs.appendFileSync(GITHUB_OUTPUT, `changed=${changed.length > 0}\nchanged_count=${changed.length}\n`);
+          NODE
+
+      - name: Report unchanged cloud-docs inputs
+        if: steps.changes.outputs.changed != 'true'
+        run: echo 'No cloud-docs inputs changed; validation passed without dependency installation.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install pnpm
+        if: steps.changes.outputs.changed == 'true'
+        uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Install tooling
+        if: steps.changes.outputs.changed == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate cloud-docs candidate
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
+          BASE_SHA: ${{ steps.identity.outputs.base_sha }}
+          IS_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+          IMAGE_BED_URL: ${{ vars.IMAGE_BED_URL || '' }}
+        run: |
+          set -euo pipefail
+          extra_args=()
+          if [[ "$IS_FORK" == true ]]; then
+            extra_args+=(--fork)
+          fi
+          status=0
+          pnpm docs-tooling cloud-docs pr-check \
+            --base "$BASE_SHA" \
+            --head "$SOURCE_SHA" \
+            --root cloud-docs/guides \
+            --preview-out "$RUNNER_TEMP/cloud-docs-preview" \
+            ${extra_args[@]+"${extra_args[@]}"} > "$RUNNER_TEMP/cloud-docs-validation.log" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/cloud-docs-validation.log"
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const summaryFile = path.join(process.env.RUNNER_TEMP, 'cloud-docs-preview', 'summary.md');
+          if (fs.existsSync(summaryFile)) {
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${fs.readFileSync(summaryFile, 'utf8')}\n`);
+          }
+          const log = fs.readFileSync(`${process.env.RUNNER_TEMP}/cloud-docs-validation.log`, 'utf8');
+          const excerpt = log.split('\n').slice(-200).join('\n').slice(-32000).replace(/```/g, '[code fence]');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Cloud docs validation diagnostics (last 200 lines, up to 32000 characters):\n\n\`\`\`text\n${excerpt}\n\`\`\`\n`);
+          NODE
+          exit "$status"
+
+      - name: Upload dual-channel preview artifact
+        if: ${{ always() && steps.changes.outputs.changed == 'true' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: cloud-docs-preview-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cloud-docs-preview
+          retention-days: 14
+          if-no-files-found: ignore
