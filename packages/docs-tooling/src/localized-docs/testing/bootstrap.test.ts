@@ -225,7 +225,7 @@ import Procedures from '@site/src/components/Procedures';
 from pymilvus import MilvusClient
 
 client = MilvusClient(
-    uri="https://in01-demo.api.gcp-us-west1.zillizcloud.com.cn",
+    uri="https://in01-demo.ali-cn-hangzhou.vectordb.zilliz.com.cn",
     token="YOUR_CLUSTER_TOKEN"
 )
 client.delete(collection_name="quick_setup", filter="id > 0")
@@ -335,7 +335,7 @@ describe('localized-docs core/bootstrap', () => {
       lang: 'python',
       matchKind: 'tier2-mapped',
       customizedForZh: false,
-      appliedRuleIds: ['zilliz-cloud-api-domain'],
+      appliedRuleIds: ['zh-cn-endpoint-hosts', 'zh-cn-endpoint-region'],
     })
     expect(output.codeBlockAnalyses[1]).toMatchObject({
       lang: 'java',
@@ -530,7 +530,7 @@ client = MilvusClient(uri="https://in01-new.api.gcp-us-west1.zillizcloud.com")
     // Drafted missing section is appended with preserved <UI> tag and Tier-2 domain mapped code block
     expect(output.sourceMd).toContain('#advanced-filtering')
     expect(output.sourceMd).toContain('<UI>Query Explorer</UI>')
-    expect(output.sourceMd).toContain('zillizcloud.com.cn')
+    expect(output.sourceMd).toContain('ali-cn-hangzhou.vectordb.zilliz.com.cn')
 
     // Newly drafted code block is marked customized_for_zh: false, while legacy Java remains true
     const advancedSec = output.baseline.sections.find(s => s.anchor === 'advanced-filtering')

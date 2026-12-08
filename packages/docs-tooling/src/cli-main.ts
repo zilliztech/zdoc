@@ -347,12 +347,13 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
     if (argv[1] === 'build') {
       const options = parseOptions(argv.slice(2));
       for (const key of Object.keys(options)) {
-        if (!['sharedDocs', 'repo', 'dev', 'out', 'page', 'imageTimeout'].includes(key)) throw new Error(`Unknown build option: --${key}`);
+        if (!['sharedDocs', 'repo', 'dev', 'out', 'page', 'imageTimeout', 'requireRegisteredContent'].includes(key)) throw new Error(`Unknown build option: --${key}`);
       }
       const {runBuild} = await import('./shared-docs/commands/build.ts');
       process.exitCode = await runBuild({sharedDocs: requiredOption(options, 'sharedDocs'), repo: requiredOption(options, 'repo'),
         dev: requiredOption(options, 'dev'), out: requiredOption(options, 'out'),
         page: options.page === undefined ? undefined : requiredOption(options, 'page'),
+        requireRegisteredContent: options.requireRegisteredContent === true,
         imageTimeout: options.imageTimeout === undefined ? undefined : Number(requiredOption(options, 'imageTimeout'))}, text => process.stdout.write(text), {repositoryRoot});
       return true;
     }
@@ -544,7 +545,18 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
       });
       return true;
     }
-    process.stderr.write('Error: localized-docs action must be check, build, draft, pr-check, bootstrap, or schedule\n');
+    if (argv[1] === 'backfill-code-rules') {
+      let options: import('./localized-docs/commands/backfill-code-rules.ts').BackfillCodeRulesOptions;
+      try {
+        const {parseBackfillCodeRulesArgs} = await import('./localized-docs/commands/backfill-code-rules.ts');
+        options = parseBackfillCodeRulesArgs(argv.slice(2));
+      } catch (error) { process.stderr.write(`${String(error)}\n`); process.exitCode = 2; return true; }
+      const {backfillCodeRules, renderBackfillReport} = await import('./localized-docs/commands/backfill-code-rules.ts');
+      const report = await backfillCodeRules(path.resolve(repositoryRoot, options.root), options.include, options.apply);
+      process.stdout.write(options.json ? `${JSON.stringify(report, null, 2)}\n` : renderBackfillReport(report));
+      return true;
+    }
+    process.stderr.write('Error: localized-docs action must be check, build, draft, pr-check, bootstrap, schedule, or backfill-code-rules\n');
     process.exitCode = 2;
     return true;
   }

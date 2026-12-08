@@ -14,6 +14,7 @@ function context(site: 'en' | 'zh-CN', manual = 'rest'): PublicationContext {
   return {
     site,
     manual,
+    outputDir: 'reference/api/restful',
     publicationRoot: mkdtempSync(path.join(tmpdir(), 'zh-cn-rest-')),
     baselineCommit: 'sha256:baseline',
     sourceIdentity: {type: 'git', repository: 'zilliztech/zdoc', revision: 'abc123'},
@@ -180,8 +181,8 @@ describe('zh-CN REST replacement adapter', () => {
     const expected = [
       'https://api.cloud.zilliz.com.cn/v2/projects?limit=10#page',
       'https://{project-id}.{region}.api.cloud.zilliz.com.cn/v2/jobs?x=1#result',
-      'https://demo.serverless.us-west-2.cloud.zilliz.com.cn/query?x=1#result',
-      'https://demo.us-west-2.vectordb.zilliz.com.cn:19530/path?x=1#result',
+      'https://demo.serverless.ali-cn-hangzhou.cloud.zilliz.com.cn/query?x=1#result',
+      'https://demo.ali-cn-hangzhou.vectordb.zilliz.com.cn:19530/path?x=1#result',
       'https://unrelated.zilliz.com.cn.cn/path',
       'https://vectordb.zilliz.com.cn.cn.evil/path',
     ].join('\n');

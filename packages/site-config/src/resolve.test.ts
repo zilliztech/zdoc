@@ -139,6 +139,7 @@ describe('site profile resolution', () => {
     expect(zhCNProfile.publicationAdapters).toEqual([
       'zh-CN.markdown-normalizer',
       'zh-CN.rest-replacements',
+      'zh-CN.code-locale-guard',
       'zh-CN.aliyun-oss',
     ]);
   });

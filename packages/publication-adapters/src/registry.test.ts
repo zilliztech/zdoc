@@ -15,6 +15,7 @@ function context(publicationRoot: string): PublicationContext {
   return {
     site: 'en',
     manual: 'python',
+    outputDir: 'reference/api/python',
     publicationRoot,
     baselineCommit: 'sha256:baseline',
     sourceIdentity: {type: 'git', repository: 'zilliztech/zdoc', revision: 'abc123'},
@@ -38,6 +39,7 @@ describe('publication adapter registry', () => {
       aliyunOssValidator: {validatePublication: async () => {}},
     }).ids).toEqual([
       'zh-CN.aliyun-oss',
+      'zh-CN.code-locale-guard',
       'zh-CN.markdown-normalizer',
       'zh-CN.rest-replacements',
     ]);
@@ -114,6 +116,19 @@ describe('publication adapter registry', () => {
     symlinkSync(path.join(root, 'missing-target'), path.join(root, 'dangling'));
     const registry = createPublicationAdapterRegistry([adapter('identity')]);
     expect(() => registry.transformDocument(['identity'], {path: 'dangling/page.md', contents: '# page\n'}, context(root))).toThrow(/symlink|escape|ancestor/i);
+  });
+
+  it('rejects an outputDir that escapes the publication root', () => {
+    const registry = createPublicationAdapterRegistry([]);
+    const root = temporaryRoot();
+    expect(() => registry.transformDocument([], {path: 'page.mdx', contents: ''}, {
+      ...context(root),
+      outputDir: '../escape',
+    })).toThrow(/unsafe/i);
+    expect(() => registry.transformDocument([], {path: 'page.mdx', contents: ''}, {
+      ...context(root),
+      outputDir: '/absolute/path',
+    })).toThrow(/unsafe/i);
   });
 
   it('freezes adapter input, context, and source identity and returns a frozen document', () => {
