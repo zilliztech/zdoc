@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "shared-docs-cloud-proposals-snapshot",
+  "group": "rust",
+  "mode": "cloud-pages",
+  "staged": true,
+  "pr_head": "a8bf92b48f87319a52aeb20de9cdeba2cd40f1f5",
+  "base_pin": "ce8818a90106cfbba0964571e11c430d9bbdfbfa",
+  "head_pin": "053074a96813e94f2b0481dfda9c3a366318e295",
+  "proposals_sha256": "c9a6739d98f813f14ed463b88d417945c220df3028c20618cb1c867d57e05c6a",
+  "decisions": [],
+  "items": [
+    {
+      "id": "cp-client-globalcluster-12ec3be0",
+      "page": "Client/GlobalCluster.md",
+      "kind": "update_cloud_page",
+      "target_file": "globalcluster.md",
+      "channel": "next",
+      "new_page": true,
+      "content_sha256": "82627dfeed7d41d83ba6f1cc00de4e0db8fa9c2bf297dc25946ea2580f4c6dee",
+      "matched_by": "discovered: discovered: StdArc @ src/v2/client/global_cluster.rs:975",
+      "summary": "Complete globalcluster.md draft derived from the global-cluster source change.",
+      "evidence": [
+        {
+          "source": "sdk-source",
+          "ref": "src/v2/client/global_cluster.rs:background_refresh_keeps_the_previous_primary_when_the_new_primary_is_unreachable"
+        },
+        {
+          "source": "sdk-source",
+          "ref": "src/v2/types/global_cluster.rs:detects_global_endpoints_case_insensitively"
+        },
+        {
+          "source": "manual-cloud-pages",
+          "ref": "Client/GlobalCluster.md"
+        }
+      ],
+      "gate": "build-proven in the sandbox; content staged, manual.yaml registration pending",
+      "base_pin": "ce8818a90106cfbba0964571e11c430d9bbdfbfa",
+      "head_pin": "053074a96813e94f2b0481dfda9c3a366318e295"
+    }
+  ],
+  "advisory": [],
+  "proposed_content": {
+    "cp-client-globalcluster-12ec3be0": "# GlobalCluster\n\n`GlobalCluster` manages a Zilliz Cloud global-cluster connection. A global-cluster endpoint presents one logical endpoint in front of multiple physical clusters. The SDK uses the endpoint's REST topology to find the writable primary, connects to that member cluster, and keeps the connection pointed at the current primary as the topology changes.\n\nGlobal-cluster state is created and managed internally by the SDK. Application code continues to use the operations on [MilvusClientV2](MilvusClientV2.md); connection, authentication, and TLS options come from [ConnectConfig](ConnectConfig.md).\n\n## Endpoint detection\n\nA non-empty endpoint is treated as a global-cluster endpoint when its URI contains `global-cluster`, case-insensitively. The SDK obtains the topology from:\n\n```text\n<global-endpoint>/global-cluster/topology\n```\n\nTrailing slashes on the global endpoint are removed before the topology path is appended. The request uses the configured token as a bearer token when one is present.\n\nEndpoint schemes follow these rules:\n\n- With TLS enabled, an endpoint without a scheme uses `https`, and an explicit `http://` global endpoint is upgraded to `https://`. A member endpoint returned as `http://` is rejected rather than used, so credentials are not sent over plaintext.\n- With TLS disabled, an endpoint without a scheme and an explicit `http://` endpoint use `http`. An explicit `https://` endpoint remains `https`.\n\nTopology discovery uses the same connection timeout, custom CA certificate, client certificate and key, and TLS server-name override as the gRPC connection.\n\n## Topology response\n\nThe topology REST response has the following fields:\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `code` | integer | `0` indicates success; a non-zero value is returned as an error. |\n| `message` | string | Optional message used when `code` is non-zero. |\n| `data.version` | integer | Version of the topology. |\n| `data.clusters` | array | Member clusters in the topology. |\n| `data.clusters[].clusterId` | string | Identifier of the member cluster. |\n| `data.clusters[].endpoint` | string | Physical endpoint of the member cluster. |\n| `data.clusters[].capability` | integer | Capability bitmask for the member cluster. |\n\nThe capability bitmask uses `0b01` for readable access and `0b10` for writable access. A cluster is selected as the primary when the writable bit is set; it does not need to have the readable bit set as well. If no cluster is writable, the topology has no usable primary and the cached topology is retained.\n\nA missing `data` object, invalid JSON, or another malformed successful response is treated as a malformed response. A well-formed response with a non-zero `code` is treated as a definitive server error.\n\n## Refresh and failover\n\nThe SDK starts a background topology refresh after the initial connection. The first scheduled refresh runs five minutes after startup, and later refreshes run at the same interval. A refresh failure leaves the cached topology and active connection unchanged.\n\nTopology updates use these rules:\n\n- When the primary is unchanged, a topology is committed only if its version is strictly newer than the cached version. This prevents a stale response from overwriting a fresher topology.\n- When the primary endpoint changes, the SDK attempts failover even if the topology version is not newer. This also allows recovery when the topology service or its backing store restarts and resets its version counter.\n- A new primary is used only after the SDK builds a gRPC channel and completes the `Connect` handshake with that member endpoint. If the handshake or channel rebuild fails, the previous primary remains active.\n- Topology updates are applied serially so a concurrent or slower refresh cannot install an older primary over a newer one.\n\nA gRPC `UNAVAILABLE` error also triggers topology discovery. This reactive probe is debounced for five seconds and is skipped while another probe is in flight, preventing a burst of retries from repeatedly fetching the topology. If the reactive fetch fails, the SDK attempts to reconnect to the currently cached primary without changing the topology.\n\n## Connection reset\n\n`reset_connection` rebuilds the channel to the current primary even when the primary has not changed. This makes updated credentials effective on the next request, including after [update_password](update_password.md). The new configuration is stored only after the channel rebuild succeeds; a failed rebuild leaves both the configuration and active channel untouched.\n\n## Retry and timeout behavior\n\nTopology discovery makes at most three attempts. Transport errors, body-read failures, HTTP `5xx` responses, HTTP `429` responses, and malformed successful responses are retried with bounded exponential backoff. Other HTTP client errors, such as a `4xx` response other than `429`, and well-formed responses with a non-zero `code` return immediately.\n\nBackoff starts at one second, doubles up to ten seconds, and adds up to 10 percent jitter. Each HTTP request has a ten-second timeout. The complete discovery operation is also bounded by the `ConnectConfig` connection timeout, unless that timeout is zero.\n\n## Lifetime\n\nThe background refresh task holds only a weak reference to `GlobalCluster`, so it does not keep the client state alive. Dropping the last strong reference cancels the task and stops further topology refreshes.\n"
+  },
+  "not_proposed": []
+}

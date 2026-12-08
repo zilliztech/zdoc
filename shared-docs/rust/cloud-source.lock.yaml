@@ -1,4 +1,4 @@
 schema_version: 1
 watchers:
   global-cluster:
-    commit: ce8818a90106cfbba0964571e11c430d9bbdfbfa
+    commit: 053074a96813e94f2b0481dfda9c3a366318e295
