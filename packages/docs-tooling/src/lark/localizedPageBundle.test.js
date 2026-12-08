@@ -100,7 +100,7 @@ function createEndToEndZhFixture(t) {
   initGit(workspace, 'master')
   writeRel(
     workspace,
-    'localized-docs/zh-CN/guides/Variables.json',
+    'config/guides/zh-CN/Variables.json',
     JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }, null, 2),
   )
   const pilotSources = {

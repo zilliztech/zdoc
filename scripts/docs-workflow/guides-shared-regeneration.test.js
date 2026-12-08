@@ -142,7 +142,7 @@ test('production tool identity rejects a synthetic configuration commit', async 
 })
 test('fresh replay restores Git bytes despite dirty live configuration, upstream and dev files', async t => {
   const value = await candidate(t)
-  fs.writeFileSync(path.join(value.options.repositoryRoot, 'shared-docs/guides/Variables.json'), '{}')
+  fs.writeFileSync(path.join(value.options.repositoryRoot, 'config/guides/en/Variables.json'), '{}')
   fs.writeFileSync(path.join(value.options.repo, 'site/en/sample.md'), 'dirty upstream')
   fs.writeFileSync(path.join(value.options.baselineRoot, 'content/en/guides/existing.md'), 'dirty dev')
   const proof = await replay(value)
@@ -215,7 +215,7 @@ function hydrateFixture(t) {
   t.after(() => fs.rmSync(root, {recursive: true, force: true}))
   git(root, ['init', '--quiet', '--initial-branch=master', '--template='])
   const files = {'shared-docs/guides/source.yaml': 'track: docs/shared-docs-onboard\n',
-    'shared-docs/guides/Variables.json': '{"x": 1}\n',
+    'config/guides/en/Variables.json': '{"x": 1}\n',
     'shared-docs/guides/pages/sample/page.yaml': 'publish:\n  - manual: guides\n    path: tutorials/sample\n',
     'shared-docs/guides/pages/sample/lock.yaml': 'schema_version: 1\n',
     'shared-docs/guides/pages/sample/deep/nested.md': 'utf8 \u2713 \u5185\u5bb9\nline two\n'}
@@ -234,7 +234,7 @@ const writtenFiles = destination => {
 }
 test('hydrate materializes the pinned tree byte-identically through one batched Git read', t => {
   const {root, pinned} = hydrateFixture(t)
-  const inventory = gitInventory(root, pinned, ['shared-docs/guides'])
+  const inventory = gitInventory(root, pinned, ['shared-docs/guides', 'config/guides/en'])
   const destination = hydrateDestination(t)
   regeneration.hydrate(root, pinned, inventory, destination, {page: 'sample'})
   assert.deepEqual(writtenFiles(destination), inventory.map(file => file.path).sort())
@@ -242,14 +242,14 @@ test('hydrate materializes the pinned tree byte-identically through one batched 
 })
 test('[PUBLISH_REGEN_MISMATCH] hydrate rejects pinned digest drift with receipt evidence', t => {
   const {root, pinned} = hydrateFixture(t)
-  const inventory = gitInventory(root, pinned, ['shared-docs/guides'])
+  const inventory = gitInventory(root, pinned, ['shared-docs/guides', 'config/guides/en'])
   const destination = hydrateDestination(t)
   const tampered = structuredClone(inventory)
   tampered.find(row => row.path.endsWith('Variables.json')).sha256 = '0'.repeat(64)
   assert.throws(() => regeneration.hydrate(root, pinned, tampered, destination, {page: 'sample'}), error => {
     assert.equal(error.code, 'PUBLISH_REGEN_MISMATCH')
     assert.equal(error.detail[0].page, 'sample')
-    assert.equal(error.detail[0].file, 'shared-docs/guides/Variables.json')
+    assert.equal(error.detail[0].file, 'config/guides/en/Variables.json')
     assert.equal(error.detail[0].expected, '0'.repeat(64))
     assert.ok(error.detail[0].actual && error.detail[0].actual !== error.detail[0].expected)
     return true
@@ -302,4 +302,57 @@ test('failed pinned reads are never cached; a later valid state at the same root
   const blobs = gitBlobs(root, pinned, ['a.txt'])
   assert.equal(gitBlobs(root, pinned, ['a.txt']), blobs)
   assert.equal(blobs[0].toString(), 'one\n')
+})
+test('dual-period receipts authenticate both pre-migration legacy commits and post-migration canonical commits', async t => {
+  const value = await candidate(t)
+  // Post-migration canonical receipt carries config/guides/en/*
+  assert.ok(value.receipt.inputs.zdoc.files.some(f => f.path === 'config/guides/en/Variables.json'))
+  assert.ok(value.receipt.inputs.zdoc.files.some(f => f.path === 'config/guides/en/product-names.yaml'))
+  const canonicalRecovery = await regeneration.recoverSharedPage({
+    receipt: value.receipt,
+    navigation: value.bundle.navigation,
+    repositoryRoot: value.options.repositoryRoot,
+    baselineRoot: value.options.baselineRoot,
+    repo: value.options.repo,
+    scratch: value.options.scratch,
+    readAcceptedImage: async () => image,
+  }, {assertToolIdentity: () => {}})
+  assert.equal(canonicalRecovery.page, 'sample')
+
+  // Pre-migration legacy commit + receipt (Variables.json & product-names.yaml at shared-docs/guides/)
+  const masterRepo = value.options.repositoryRoot
+  git(masterRepo, ['mv', 'config/guides/en/Variables.json', 'shared-docs/guides/Variables.json'])
+  git(masterRepo, ['mv', 'config/guides/en/product-names.yaml', 'shared-docs/guides/product-names.yaml'])
+  const legacyCommit = commit(masterRepo, 'Pre-migration layout commit')
+
+  const legacyReceipt = structuredClone(value.receipt)
+  legacyReceipt.inputs.zdoc.commit = legacyCommit
+  legacyReceipt.inputs.zdoc.files = legacyReceipt.inputs.zdoc.files.map(file =>
+    file.path.startsWith('config/guides/en/')
+      ? {...file, path: `shared-docs/guides/${file.path.slice('config/guides/en/'.length)}`}
+      : file,
+  )
+
+  const legacyProof = await regeneration.regenerateReceipt({
+    receipt: legacyReceipt,
+    navigation: value.bundle.navigation,
+    repositoryRoot: masterRepo,
+    baselineRoot: value.options.baselineRoot,
+    repo: value.options.repo,
+    scratch: value.options.scratch,
+    outputs: value.outputs,
+    readAcceptedImage: async () => image,
+  }, {assertToolIdentity: () => {}})
+  assert.equal(legacyProof.page, 'sample')
+
+  const legacyRecovery = await regeneration.recoverSharedPage({
+    receipt: legacyReceipt,
+    navigation: value.bundle.navigation,
+    repositoryRoot: masterRepo,
+    baselineRoot: value.options.baselineRoot,
+    repo: value.options.repo,
+    scratch: value.options.scratch,
+    readAcceptedImage: async () => image,
+  }, {assertToolIdentity: () => {}})
+  assert.equal(legacyRecovery.page, 'sample')
 })

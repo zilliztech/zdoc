@@ -11,7 +11,7 @@ export interface ProductNameRules {
 
 export interface ProductNameSource {
   readonly kind: 'content-file' | 'source' | 'fragment' | 'variable'
-  /** Repository-relative path; variables use shared-docs/guides/Variables.json. */
+  /** Repository-relative path; variables use config/guides/en/Variables.json. */
   readonly file: string
   /** Original file text, or the value of an actually used variable. */
   readonly text: string

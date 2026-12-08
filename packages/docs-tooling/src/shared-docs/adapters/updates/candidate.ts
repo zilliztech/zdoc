@@ -32,17 +32,20 @@ export async function readReportConfiguration(directory: string, repositoryRoot:
   }
   // Retain even invalid YAML/replacement bytes as fixed evidence, not just the surviving pages.
   const files: UpdateConfiguration['files'][number][] = []
-  async function walk(path: string) {
-    for (const entry of (await readdir(join(directory, path), { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
+  async function walk(rootDir: string, prefix: string | undefined, path: string) {
+    for (const entry of (await readdir(join(rootDir, path), { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
       const child = path ? `${path}/${entry.name}` : entry.name
-      if (entry.isDirectory()) await walk(child)
+      if (entry.isDirectory()) await walk(rootDir, prefix, child)
       else if (entry.isFile()) {
-        const text = await readFile(join(directory, child), 'utf8')
-        files.push({ file: groupFile(sharedDocsPath, child), text, sha256: createHash('sha256').update(text).digest('hex') })
+        const text = await readFile(join(rootDir, child), 'utf8')
+        files.push({ file: groupFile(prefix, child), text, sha256: createHash('sha256').update(text).digest('hex') })
       } else throw new Error('Expected regular committed configuration files')
     }
   }
-  await walk('')
+  await walk(directory, sharedDocsPath, '')
+  if (global.sharedConfigRoot && global.sharedConfigPath && global.sharedConfigRoot !== directory) {
+    await walk(global.sharedConfigRoot, global.sharedConfigPath, '')
+  }
   return { configuration: { sharedDocs: { ...global, pages }, files }, pageErrors }
 }
 

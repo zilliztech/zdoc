@@ -270,9 +270,15 @@ async function generateSharedSources(options, dependencies = {}) {
         throw Object.assign(new Error(options.upstreamStatus.message), {code: options.upstreamStatus.code})
       }
       assertInventoryOnce(repositoryRoot, input.evidence.files); assertInventoryOnce(baselineRoot, input.evidence.dev_files)
-      const expectedPaths = ['source.yaml', 'Variables.json', 'links.yaml', 'product-names.yaml', 'presentation/cloud-sdk-tabs.yaml', `pages/${page}/page.yaml`, `pages/${page}/lock.yaml`]
-      for (const file of expectedPaths) if (!input.evidence.files.some(entry => entry.path === `${groupPaths.overlayRoot}/${file}`)) {
+      const expectedOverlayPaths = ['source.yaml', 'links.yaml', 'presentation/cloud-sdk-tabs.yaml', `pages/${page}/page.yaml`, `pages/${page}/lock.yaml`]
+      for (const file of expectedOverlayPaths) if (!input.evidence.files.some(entry => entry.path === `${groupPaths.overlayRoot}/${file}`)) {
         throw Object.assign(new Error(`Missing pinned input: ${file}`), file === `pages/${page}/page.yaml` ? {code: 'OWNERSHIP_CONFIG_MISSING'} : {})
+      }
+      const expectedSharedConfigPaths = group === 'guides'
+        ? ['config/guides/en/Variables.json', 'config/guides/en/product-names.yaml']
+        : [`${groupPaths.overlayRoot}/Variables.json`, `${groupPaths.overlayRoot}/product-names.yaml`]
+      for (const filePath of expectedSharedConfigPaths) if (!input.evidence.files.some(entry => entry.path === filePath)) {
+        throw new Error(`Missing pinned input: ${filePath}`)
       }
       const shared = await readSharedDocs(path.join(repositoryRoot, groupPaths.overlayRoot), repositoryRoot, [page])
       if ('errors' in shared) throw Object.assign(new Error('Shared config validation failed'), {detail: shared.errors})

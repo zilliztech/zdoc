@@ -73,7 +73,7 @@ function makeFixture(t) {
   fs.mkdirSync(workspace)
 
   initRepo(master, 'master')
-  writeRel(master, 'localized-docs/zh-CN/guides/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
+  writeRel(master, 'config/guides/zh-CN/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
   writeRel(master, 'localized-docs/zh-CN/guides/pages/alpha/page.yaml', pageYaml('alpha'))
   writeRel(master, 'localized-docs/zh-CN/guides/pages/alpha/source.md', '# Alpha 页面\n\n使用 {{var.endpoint}} 访问 <UI>集群</UI>。\n')
   writeRel(master, 'localized-docs/zh-CN/guides/pages/beta/page.yaml', pageYaml('beta'))

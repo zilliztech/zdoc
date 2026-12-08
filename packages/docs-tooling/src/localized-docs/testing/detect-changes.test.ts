@@ -94,9 +94,9 @@ describe('localized-docs detect-changes.cjs', () => {
     expect(readFileSync(join(runnerTemp, 'localized-docs-changed-paths'), 'utf8')).toBe('')
   })
 
-  it('reports changed=true when localized-docs/zh-CN/guides files change', () => {
+  it('reports changed=true when config/guides/zh-CN/Variables.json changes', () => {
     const { workdir, baseSha, headSha, runnerTemp, githubOutput } = setupRepoWithCommit({
-      'localized-docs/zh-CN/guides/Variables.json': '{"product_name":"Zilliz Cloud"}\n',
+      'config/guides/zh-CN/Variables.json': '{"product_name":"Zilliz Cloud"}\n',
     })
     const res = spawnSync(process.execPath, [DETECT_SCRIPT], {
       cwd: workdir,
@@ -112,7 +112,29 @@ describe('localized-docs detect-changes.cjs', () => {
     expect(res.status).toBe(0)
     expect(readFileSync(githubOutput, 'utf8')).toContain('changed=true\nchanged_count=1\n')
     expect(readFileSync(join(runnerTemp, 'localized-docs-changed-paths'), 'utf8')).toBe(
-      'localized-docs/zh-CN/guides/Variables.json\n',
+      'config/guides/zh-CN/Variables.json\n',
+    )
+  })
+
+  it('reports changed=true when localized-docs/zh-CN/guides files change', () => {
+    const { workdir, baseSha, headSha, runnerTemp, githubOutput } = setupRepoWithCommit({
+      'localized-docs/zh-CN/guides/pages/delete-entities/source.md': '# Demo\n',
+    })
+    const res = spawnSync(process.execPath, [DETECT_SCRIPT], {
+      cwd: workdir,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        SOURCE_SHA: headSha,
+        BASE_SHA: baseSha,
+        RUNNER_TEMP: runnerTemp,
+        GITHUB_OUTPUT: githubOutput,
+      },
+    })
+    expect(res.status).toBe(0)
+    expect(readFileSync(githubOutput, 'utf8')).toContain('changed=true\nchanged_count=1\n')
+    expect(readFileSync(join(runnerTemp, 'localized-docs-changed-paths'), 'utf8')).toBe(
+      'localized-docs/zh-CN/guides/pages/delete-entities/source.md\n',
     )
   })
 

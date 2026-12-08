@@ -139,6 +139,7 @@
       "include": [
         "packages/docs-tooling/src/shared-docs/**",
         "shared-docs/**",
+        "config/guides/en/**",
         "scripts/testing/**",
         ".github/workflows/shared-guides-update.yml",
         ".github/workflows/shared-guides-batch-qualify.yml",

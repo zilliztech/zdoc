@@ -5,7 +5,8 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { promisify } from 'node:util'
 import { manualRegistry } from '../../manuals/registry'
 import { DOC_HEADING_TAGS } from '../../../../docs-ui/src/shared/utils/docHeadingTags'
-import { groupContext, groupManuals } from '../adapters/group-context'
+import { groupContext, groupFile, groupManuals } from '../adapters/group-context'
+import { inspectFragmentsTree, resolveGuidesSharedConfigSafe } from '../adapters/guides-config'
 import { buildPage, createBuildReader, createBuildRuntime } from '../adapters/build-page'
 import type { BuiltPage, SharedDocsInputs, FetchBuildContext } from '../adapters/build-page'
 import { createGuidesSnapshot } from '../adapters/guides-snapshot'
@@ -31,7 +32,7 @@ import { yamlLine } from '../core/yaml'
 import type { ContentFile } from '../core/transforms'
 import { buildManualRecord, manualRecordPath, sha256, validateManualRecord } from '../core/records/manual-record'
 
-export interface BuildOptions { sharedDocs: string; repo: string; dev: string; out: string; page?: string; imageTimeout?: number; imageBaseUrl?: string
+export interface BuildOptions { sharedDocs: string; repo: string; dev: string; out: string; page?: string; imageTimeout?: number; imageBaseUrl?: string; sharedConfig?: string
   /** Manual groups only: fail when `content/` holds a file no declaration owns. The validating
    * build enables it so a staged new page cannot merge before its `manual.yaml` registration
    * (decision D4) lands; the drafting and refresh sandboxes leave it off because they stage the
@@ -108,10 +109,35 @@ async function outputState(path: string): Promise<'absent' | 'empty'> {
   return 'empty'
 }
 
-export async function readSharedDocs(directory: string, repositoryRoot = process.cwd(), selectedPages?: readonly string[]): Promise<SharedDocsInputs | { errors: SharedDocsError[] }> {
+export async function readSharedDocs(directory: string, repositoryRoot = process.cwd(), selectedPages?: readonly string[], sharedConfigOverride?: string): Promise<SharedDocsInputs | { errors: SharedDocsError[] }> {
   const group = groupContext(directory, repositoryRoot)
   if ('errors' in group) return group
   const { root, file } = group
+  let sharedConfigRoot = root
+  let sharedConfigPath: string | undefined
+  let hasFragmentsDir = false
+  if (group.name === 'guides') {
+    const resolved = resolveGuidesSharedConfigSafe({
+      site: 'en',
+      groupRoot: root,
+      repositoryRoot,
+      sharedConfigRoot: sharedConfigOverride,
+      channel: 'both',
+    })
+    if ('errors' in resolved) return resolved
+    sharedConfigRoot = resolved.configRoot
+    if (resolved.configRoot !== root) sharedConfigPath = resolved.configPath
+    try {
+      hasFragmentsDir = inspectFragmentsTree(resolved.configRoot, resolved.realConfigRoot).exists
+    } catch (error) {
+      const err = error as Error & { code?: string; file?: string }
+      if (err.code) {
+        return { errors: [{ code: err.code, message: err.message, file: groupFile(sharedConfigPath ?? group.path, err.file ?? 'fragments'), line: 1, channel: 'both' }] }
+      }
+      throw error
+    }
+  }
+  const configFileLabel = (name: string) => groupFile(sharedConfigPath ?? group.path, name)
   const errors: SharedDocsError[] = []
   async function read(path: string, optional = false) {
     try { return await readFile(join(root, path), 'utf8') }
@@ -122,11 +148,20 @@ export async function readSharedDocs(directory: string, repositoryRoot = process
       return undefined
     }
   }
+  async function readSharedConfigFile(path: string, optional = false) {
+    try { return await readFile(join(sharedConfigRoot, path), 'utf8') }
+    catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+      if (!optional) errors.push({ code: 'CONFIG_FIELD_MISSING', message: `Required file not found: ${configFileLabel(path)}`,
+        file: configFileLabel(path), line: 1, channel: 'both' })
+      return undefined
+    }
+  }
   const context = { manuals: groupManuals(group.name), betaValues: DOC_HEADING_TAGS.filter(tag => tag !== 'BYOC') }
   const sourceYaml = await read('source.yaml')
-  const variablesJson = await read('Variables.json')
+  const variablesJson = await readSharedConfigFile('Variables.json')
   const linksYaml = await read('links.yaml')
-  const productYaml = await read('product-names.yaml')
+  const productYaml = await readSharedConfigFile('product-names.yaml')
   const tabsYaml = await read('presentation/cloud-sdk-tabs.yaml')
   const pages = new Map<string, SharedDocsInputs['pages'] extends ReadonlyMap<string, infer P> ? P : never>()
   let entries: string[] = []
@@ -182,15 +217,15 @@ export async function readSharedDocs(directory: string, repositoryRoot = process
     }
   }
   const source = sourceYaml === undefined ? undefined : parseSourceConfig(sourceYaml, { file: group.file('source.yaml'), channel: 'both' })
-  const variables = variablesJson === undefined ? undefined : parseVariables(variablesJson, { file: group.file('Variables.json') })
+  const variables = variablesJson === undefined ? undefined : parseVariables(variablesJson, { file: configFileLabel('Variables.json') })
   const links = linksYaml === undefined ? undefined : parseLinkMap(linksYaml, { file: group.file('links.yaml'), channel: 'both' })
-  const product = productYaml === undefined ? undefined : parseProductNames(productYaml, { file: group.file('product-names.yaml'), channel: 'both' })
+  const product = productYaml === undefined ? undefined : parseProductNames(productYaml, { file: configFileLabel('product-names.yaml'), channel: 'both' })
   const tabs = tabsYaml === undefined ? undefined : parseTabsRules(tabsYaml, { file: group.file('presentation/cloud-sdk-tabs.yaml'), channel: 'both' })
   for (const parsed of [source, variables, links, product, tabs]) if (parsed && 'errors' in parsed) errors.push(...parsed.errors)
   if (errors.length) return { errors }
   if (!source || 'errors' in source || !variables || 'errors' in variables || !links || 'errors' in links
     || !product || 'errors' in product || !tabs || 'errors' in tabs) throw new Error('Missing shared-docs build input')
-  return { sharedDocsPath: group.path, sourceYaml: sourceYaml!, sourceConfig: source.config, variablesJson: variablesJson!, variables: variables.variables,
+  return { sharedDocsPath: group.path, sharedConfigPath, sharedConfigRoot, hasFragmentsDir, sourceYaml: sourceYaml!, sourceConfig: source.config, variablesJson: variablesJson!, variables: variables.variables,
     pages, linkMap: links.map, productNames: product.rules, tabsRules: tabs.rules, context }
 }
 
@@ -505,7 +540,7 @@ export async function runBuild(options: BuildOptions, write: (text: string) => v
         return 0
       } finally { await manualReader.dispose() }
     }
-    const sharedDocs = await readSharedDocs(group.root, dependencies.repositoryRoot, dependencies.fetchContext ? [dependencies.fetchContext.page] : undefined)
+    const sharedDocs = await readSharedDocs(group.root, dependencies.repositoryRoot, dependencies.fetchContext ? [dependencies.fetchContext.page] : undefined, options.sharedConfig)
     if ('errors' in sharedDocs) { print(sharedDocs.errors); return 1 }
     const selected = [...sharedDocs.pages].filter(([page]) => options.page === undefined || page === options.page)
     if (!selected.length) throw new Error(options.page ? `Unknown shared page: ${options.page}` : 'No shared pages configured')

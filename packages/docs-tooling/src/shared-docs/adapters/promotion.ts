@@ -28,6 +28,7 @@ import { classifyPromotion, decidePromotion, previewNotices, promotionPageId, se
 import type { JenkinsUatPreview, JenkinsUatPromotionResult, PromotionEdit, PromotionNotice, PromotionPage, PromotionPageCheck, PromotionPreview, PromotionResult, PromotionViewCheck, ReplayUatRelease, UatEvidencePreview, UatEvidencePromotionResult, UatPromotionPage } from '../core/promotion'
 import { canonicalBytes, compareUtf8, parseStrictJson } from '../core/updates/canonical'
 import { guidesSnapshotPath } from './guides-snapshot'
+import { detectGuidesLegacyDriftInTree, resolvePinnedGuidesPathsFromTree } from './guides-config'
 import type { JenkinsEvidenceReader } from './jenkins-promotion-evidence'
 import { exportTree, gitEnvironment, gitRead, resolveCommit } from './updates/git'
 
@@ -50,6 +51,7 @@ const releaseChannelRoutes = require('../../../../../apps/docs/plugins/release-c
   siteConfig: { i18n: { defaultLocale: string; locales: string[] } }
 }): Promise<void> }
 const group = 'shared-docs/guides'
+const sharedConfigGroup = 'config/guides/en'
 const site = resolveSiteProfile('en')
 const manuals = ['guides', 'guides-byoc'].map(manual => {
   const publication = resolveManualPublication(manual, 'en').publication
@@ -60,7 +62,11 @@ const manuals = ['guides', 'guides-byoc'].map(manual => {
 const manualRoutes = [...manuals].sort((a, b) => b.route.length - a.route.length)
 const activePath = 'generated/en/manifests/shared-pages/guides/active.json'
 const devRoots = [...manuals.map(manual => manual.root), guidesSnapshotPath, dirname(activePath)]
-const groupInputs = ['source.yaml', 'Variables.json', 'links.yaml', 'product-names.yaml', 'presentation/cloud-sdk-tabs.yaml'].map(file => `${group}/${file}`)
+const groupLocalInputs = ['source.yaml', 'links.yaml', 'presentation/cloud-sdk-tabs.yaml'].map(file => `${group}/${file}`)
+const canonicalSharedConfigInputs = ['Variables.json', 'product-names.yaml'].map(file => `${sharedConfigGroup}/${file}`)
+const legacySharedConfigInputs = ['Variables.json', 'product-names.yaml'].map(file => `${group}/${file}`)
+const groupInputs = [...groupLocalInputs, ...canonicalSharedConfigInputs]
+const overlayScanRoots = [...groupLocalInputs, sharedConfigGroup, ...legacySharedConfigInputs]
 const sha256 = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex')
 const text = (bytes: Uint8Array) => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
 export const promotionError = (error: unknown) => error instanceof Error ? error.message : String(error)
@@ -207,8 +213,18 @@ async function collectPinnedPromotion(
   const pageInputs = (page: string) => `${group}/pages/${page}`
   const idsWithConfig = ids.filter(promotionPageId)
   const overlay = join(scratch, 'master')
-  const selectedInputs = await listTree(input.master, master, [...groupInputs, ...idsWithConfig.map(pageInputs)])
-  await exportTree(input.master, master, [...groupInputs, ...idsWithConfig.map(pageInputs)], overlay)
+  const selectedInputs = await listTree(input.master, master, [...overlayScanRoots, ...idsWithConfig.map(pageInputs)])
+  const pinnedGuides = resolvePinnedGuidesPathsFromTree('en', selectedInputs.map(file => file.path))
+  const masterGroupInputs = [
+    ...groupLocalInputs,
+    pinnedGuides.variablesPath,
+    ...(pinnedGuides.productNamesPath ? [pinnedGuides.productNamesPath] : []),
+  ]
+  const masterExportRoots = [
+    ...groupLocalInputs,
+    ...(pinnedGuides.mode === 'legacy' ? legacySharedConfigInputs : [sharedConfigGroup]),
+  ]
+  await exportTree(input.master, master, [...masterExportRoots, ...idsWithConfig.map(pageInputs)], overlay)
   const globals = await readSharedDocs(join(overlay, group), overlay, [])
   if ('errors' in globals) throw new Error(globals.errors.map(error => error.message).join(', '))
   const upstream = new GitMilvusDocsReader(input.upstream)
@@ -296,18 +312,27 @@ async function collectPinnedPromotion(
         throw new Error('Guides locks are outside the pinned upstream tracking history')
       }
 
-      const relevant = selectedInputs.filter(file => groupInputs.includes(file.path) || file.path.startsWith(`${pageInputs(page)}/`))
+      const relevant = selectedInputs.filter(file => masterGroupInputs.includes(file.path) || file.path.startsWith(pinnedGuides.fragmentsPrefix) || file.path.startsWith(`${pageInputs(page)}/`))
       const inventory = await Promise.all(relevant.map(async file => ({ path: file.path, sha256: await masterBlobSha256(file.oid) })))
       state.inputs = { active: sha256(JSON.stringify(active)), receipt: sha256(receiptBytes),
         overlay: sha256(JSON.stringify(inventory)), snapshot: acceptedSnapshot.sha256 }
-      const historical = receipt.inputs.zdoc.files.filter(file => groupInputs.includes(file.path) || file.path.startsWith(`${pageInputs(page)}/`))
+      const historical = receipt.inputs.zdoc.files.filter(file =>
+        groupLocalInputs.includes(file.path)
+        || canonicalSharedConfigInputs.includes(file.path)
+        || legacySharedConfigInputs.includes(file.path)
+        || file.path.startsWith(`${sharedConfigGroup}/fragments/`)
+        || file.path.startsWith(`${group}/fragments/`)
+        || file.path.startsWith(`${pageInputs(page)}/`),
+      )
       // A page already promoted by a prior release can still carry the previously accepted UAT receipt.
       if (lock.lock.current !== lock.lock.next) {
         if (lock.lock.current !== receipt.inputs.milvus_docs.current) throw new Error('Locked current changed after UAT')
         if (historical.length !== inventory.length || inventory.some(file => !historical.some(item => item.path === file.path && item.sha256 === file.sha256))) {
           throw new Error('Guides configuration or Cloud content changed after UAT')
         }
-        const acceptedOverlay = await listTree(input.master, receipt.inputs.zdoc.commit, [...groupInputs, pageInputs(page)])
+        const acceptedOverlay = await listTree(input.master, receipt.inputs.zdoc.commit, [...masterExportRoots, pageInputs(page)])
+        const acceptedDrift = detectGuidesLegacyDriftInTree('en', acceptedOverlay.map(file => file.path))
+        if (acceptedDrift.drift) throw new Error(acceptedDrift.message)
         if (!isDeepStrictEqual(acceptedOverlay, relevant) || !await isDevAncestor(receipt.inputs.dev.commit)) {
           throw new Error('Receipt history does not match the pinned Guides overlay and dev baseline')
         }

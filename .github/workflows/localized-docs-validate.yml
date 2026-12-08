@@ -84,6 +84,7 @@ jobs:
           const changed = git([
             'diff', '--no-renames', '--name-only', '-z', comparisonBase, SOURCE_SHA, '--',
             'localized-docs/zh-CN/guides/',
+            'config/guides/zh-CN/',
             'config/translation/zh-CN-common.json',
             'config/translation/zh-CN-guides.json',
           ]).toString('utf8').split('\0').filter(Boolean);
