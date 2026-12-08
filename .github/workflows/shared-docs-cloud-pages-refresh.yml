@@ -10,14 +10,15 @@ run-name: shared-docs-cloud-pages-refresh ${{ github.event_name == 'workflow_dis
 # parallel; overlapping runs of the same group queue behind a per-group lock.
 #
 # Delivery rule (the whole point of the lane's safety shape):
-#   - zero staged pages  => no commit, no push, no PR. The `cloud-source.lock.yaml` pin stays
-#     behind (the staging step does not advance it without content), so the next run retries the
-#     same source range instead of silently dropping it.
-#   - one or more staged pages => the staged content files and the advanced
-#     `cloud-source.lock.yaml` are committed together and delivered as a PR. Merging therefore
-#     advances every watcher's pin to its head at once; a draft reported as "not staged" will
-#     not be re-proposed unless its source changes again. Closing the PR without merging is the
-#     retry path.
+#   - nothing written (no update, no new page) => no commit, no push, no PR. The
+#     `cloud-source.lock.yaml` pin stays behind (the staging step does not advance it without
+#     content), so the next run retries the same source range instead of silently dropping it.
+#   - one or more written pages => the staged content files and the advanced
+#     `cloud-source.lock.yaml` are committed together and delivered as a PR. A build-validated
+#     new page's content file counts: it is reviewable in the PR, but its `manual.yaml`
+#     registration is still a human decision. Merging therefore advances every watcher's pin to
+#     its head at once; a draft reported as "not staged" will not be re-proposed unless its
+#     source changes again. Closing the PR without merging is the retry path.
 #
 # Read-only lane: it writes only its own candidate branch through a PAT and never master or dev,
 # so it must not reacquire the production queue (`concurrency.group: docs-production-dev`).
@@ -331,6 +332,10 @@ jobs:
           test -n "$REST_UPSTREAM_AGENT_BASE_URL" || { echo 'REST_UPSTREAM_AGENT_BASE_URL (or AGENTIC_BASE_URL or DEEPSEEK_BASE_URL) var is not configured' >&2; exit 1; }
           out="$RUNNER_TEMP/cloud-pages-out"
           rm -rf "$out" "$RUNNER_TEMP/cloud-pages-sandbox"
+          # A new page drafted from a large added file (its whole-file hunk is the material) is
+          # a longer turn than an update: the real global-cluster draft took over four minutes
+          # with the 120 KB prompt budget spent. Raise the per-turn cap to ten minutes, which
+          # still fits the 30-minute run deadline; a smaller unit is not delayed by the cap.
           node scripts/docs-workflow/shared-docs-cloud-pages-propose.js \
             --shared-docs "shared-docs/$GROUP" \
             --repo "$RUNNER_TEMP/upstream/$GROUP" \
@@ -340,6 +345,7 @@ jobs:
             --base-url "$REST_UPSTREAM_AGENT_BASE_URL" \
             --api-key-env AGENTIC_PROVIDER_API_KEY \
             --model "$REST_UPSTREAM_AGENT_MODEL" \
+            --timeout-ms 600000 \
             --sandbox "$RUNNER_TEMP/cloud-pages-sandbox" 2>&1 | tee "$RUNNER_TEMP/cloud-pages-propose.log"
           jq -e '.schema_version == 1 and .mode == "cloud-pages" and (.items | type == "array")' "$out/cloud-pages-proposals.json" > /dev/null
           jq -e '.kind == "shared-docs-cloud-pages-propose" and (.heads | type == "array")' "$out/cloud-pages-propose-report.json" > /dev/null
@@ -388,9 +394,10 @@ jobs:
           fi
 
       # Deterministic landing: only registered pages whose draft is high-confidence, contract-
-      # validated and build-validated are written, byte for byte. New pages are reported for a
-      # human to register (D4); `manual.yaml` is never written. The lock advances only when at
-      # least one page was staged.
+      # validated and build-validated are written, byte for byte. A build-validated new page is
+      # written to `content/` too, but `manual.yaml` is never written: a human registers it (D4),
+      # or replies `accept` so the adjudication executor inserts the registration and re-proves
+      # the build. The lock advances when any content was written.
       - name: Stage the validated cloud pages
         id: stage
         if: steps.single_flight.outputs.proceed == 'true'
@@ -408,14 +415,19 @@ jobs:
             --out "$out" \
             --stage 2>&1 | tee "$RUNNER_TEMP/cloud-pages-stage.log"
           jq -e '.kind == "shared-docs-cloud-pages-staging"' "$out/cloud-pages-staging.json" > /dev/null
-          printf 'staged=%s\n' "$(jq -r '.counts.staged' "$out/cloud-pages-staging.json")" >> "$GITHUB_OUTPUT"
-          printf 'lock_advanced=%s\n' "$(jq -r '.lock.advanced' "$out/cloud-pages-staging.json")" >> "$GITHUB_OUTPUT"
+          {
+            printf 'staged=%s\n' "$(jq -r '.counts.staged' "$out/cloud-pages-staging.json")"
+            printf 'new_pages=%s\n' "$(jq -r '.counts.new_pages' "$out/cloud-pages-staging.json")"
+            printf 'lock_advanced=%s\n' "$(jq -r '.lock.advanced' "$out/cloud-pages-staging.json")"
+          } >> "$GITHUB_OUTPUT"
 
       # A staged byte change must build in the real group before it can ride a PR. `--dev` is
       # required by the CLI and ignored for manual layouts (node, rust); the repository root
-      # satisfies it.
+      # satisfies it. A new page's content file is orphaned (unregistered) and invisible to the
+      # build, but the tree still has to build around it, and the page itself was build-proven in
+      # the propose sandbox under a temporary registration.
       - name: Prove the integrated tree builds
-        if: steps.single_flight.outputs.proceed == 'true' && steps.stage.outputs.staged != '0'
+        if: steps.single_flight.outputs.proceed == 'true' && (steps.stage.outputs.staged != '0' || steps.stage.outputs.new_pages != '0')
         run: |
           set -euo pipefail
           pnpm docs-tooling shared-docs build \
@@ -439,7 +451,7 @@ jobs:
 
       - name: Deliver the refresh as a PR
         id: deliver
-        if: steps.single_flight.outputs.proceed == 'true' && steps.stage.outputs.staged != '0'
+        if: steps.single_flight.outputs.proceed == 'true' && (steps.stage.outputs.staged != '0' || steps.stage.outputs.new_pages != '0')
         env:
           # This is the only step that sees a write credential (decision D9).
           SHARED_DOCS_UPDATE_PAT: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}
@@ -466,8 +478,13 @@ jobs:
           fi
           branch="shared-docs-cloud-pages/$GROUP-$suffix"
           base_sha=$(git rev-parse HEAD)
-          mapfile -t staged_paths < <(jq -r '.staged[].path' "$out/cloud-pages-staging.json")
-          [ "${#staged_paths[@]}" -gt 0 ] || { echo '::error::no staged path in the staging report'; exit 1; }
+          # Every byte this run wrote: registered-page updates and new-page drafts. Using the
+          # report's own `written` list keeps an already-matching file out of the commit.
+          mapfile -t written_paths < <(jq -r '.written[]' "$out/cloud-pages-staging.json")
+          new_page_count=$(jq -r '.counts.new_pages' "$out/cloud-pages-staging.json")
+          staged_count=$(jq -r '.counts.staged' "$out/cloud-pages-staging.json")
+          [ "${#written_paths[@]}" -gt 0 ] || [ "$new_page_count" != '0' ] \
+            || { echo '::error::the staging report carries neither written paths nor a new page'; exit 1; }
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -b "$branch"
@@ -476,14 +493,18 @@ jobs:
           # a later reply bind to exactly these proposals (CA-WP7).
           adjudication_path="shared-docs/$GROUP/cloud-pages-adjudication.json"
           [ -f "$adjudication_path" ] || { echo "::error::the staging step staged content without writing $adjudication_path"; exit 1; }
-          git add -- "${staged_paths[@]}" "$adjudication_path" "shared-docs/$GROUP/cloud-source.lock.yaml"
+          git add -- "${written_paths[@]}" "$adjudication_path" "shared-docs/$GROUP/cloud-source.lock.yaml"
           if git diff --cached --quiet; then
             echo 'The staged content and lock already match the base; nothing to deliver.'
             echo 'result=no-change' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo 'result=staged' >> "$GITHUB_OUTPUT"
-          git commit -m "chore(shared-docs): refresh $GROUP cloud pages to $suffix"
+          if [ "$staged_count" = '0' ] && [ "$new_page_count" != '0' ]; then
+            git commit -m "chore(shared-docs): propose $new_page_count new $GROUP cloud page(s) at $suffix"
+          else
+            git commit -m "chore(shared-docs): refresh $GROUP cloud pages to $suffix"
+          fi
           [[ "$(git rev-parse HEAD)" =~ ^[0-9a-f]{40}$ ]] || exit 1
           authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
           push_env=(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization")
@@ -503,6 +524,10 @@ jobs:
             echo ''
             echo "This branch stages only drafts that were **high confidence and proven by a full \`shared-docs build\`**; the integrated tree was rebuilt after staging. A draft listed as \"not staged\" below was rejected by the deterministic staging rules and is shown with its diagnostic."
             echo ''
+            if [ "$new_page_count" != '0' ]; then
+              echo "This PR also carries **$new_page_count new page draft(s)** under \`content/\`. Their bytes are the reviewed draft, but the page is **not registered** in \`manual.yaml\`: add the \`cloud_pages\` entry before merging, or reply \`accept\` below and the executor registers it and re-proves the build."
+              echo ''
+            fi
             echo '> **Merging advances every watcher pin** in `shared-docs/'"$GROUP"'/cloud-source.lock.yaml` to its head. A draft reported as "not staged" will therefore **not** be re-proposed unless its source changes again. To retry it, close this PR without merging: the pin then stays behind and the next run re-diffs the same range.'
             echo ''
           } > "$RUNNER_TEMP/cloud-pages-pr-body.md"
@@ -566,16 +591,17 @@ jobs:
         env:
           SINGLE_FLIGHT_PROCEED: ${{ steps.single_flight.outputs.proceed }}
           STAGED: ${{ steps.stage.outputs.staged }}
+          NEW_PAGES: ${{ steps.stage.outputs.new_pages }}
           LOCK_ADVANCED: ${{ steps.stage.outputs.lock_advanced }}
           DELIVERED: ${{ steps.deliver.conclusion }}
         run: |
           set -euo pipefail
           if [ "$SINGLE_FLIGHT_PROCEED" = false ]; then
             echo "Single-flight gate skipped $GROUP: an open cloud-pages refresh PR already exists." >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$STAGED" = 0 ]; then
-            echo "Nothing was staged for $GROUP, so no commit, push, or PR was made and the source pin stays behind; the next run retries the same range. The run artifact carries every rejection and every new page needing manual registration." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$STAGED" = 0 ] && [ "$NEW_PAGES" = 0 ]; then
+            echo "Nothing was staged for $GROUP, so no commit, push, or PR was made and the source pin stays behind; the next run retries the same range. The run artifact carries every rejection." >> "$GITHUB_STEP_SUMMARY"
           elif [ "$DELIVERED" = success ]; then
-            echo "Staged $STAGED page(s) for $GROUP and delivered the refresh PR (lock advanced: $LOCK_ADVANCED)." >> "$GITHUB_STEP_SUMMARY"
+            echo "Staged $STAGED page(s) and $NEW_PAGES new page(s) for $GROUP and delivered the refresh PR (lock advanced: $LOCK_ADVANCED). New page drafts are not registered in manual.yaml; the PR lists them." >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "Lane outcome: staged ${STAGED:-unknown} page(s) but delivery did not succeed (staged: ${DELIVERED:-none}). The run artifact keeps the staged tree and the reports." >> "$GITHUB_STEP_SUMMARY"
+            echo "Lane outcome: staged ${STAGED:-unknown} page(s) and ${NEW_PAGES:-unknown} new page(s) but delivery did not succeed (staged: ${DELIVERED:-none}). The run artifact keeps the staged tree and the reports." >> "$GITHUB_STEP_SUMMARY"
           fi

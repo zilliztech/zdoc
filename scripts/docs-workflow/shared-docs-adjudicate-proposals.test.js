@@ -699,6 +699,28 @@ test('the gate CLI prints a machine-readable verdict', async () => {
         assert.equal(allowed.concurrency_group, 'shared-docs-cloud-pages-lane-node')
     } finally { await cleanup() }
 })
+test('staging-mode reject of a new page whose bytes are in the branch removes the file', async () => {
+    const { root, cleanup } = await temp('adjudicate-newpage-staged-reject-')
+    try {
+        const body = '# VolumeSnapshot\n\nSnapshot API.\n'
+        const newPage = item({ id: 'cp-new', page: 'Volume/VolumeSnapshot.md', new_page: true, target_file: 'VolumeSnapshot.md', channel: 'next' })
+        const fixture = await makeFixture(root, {
+            items: [newPage],
+            bodies: { 'cp-new': body },
+            // The lane writes a new page's bytes into the candidate branch; only the
+            // registration is missing. A reject must take those bytes back out.
+            tipFiles: { 'VolumeSnapshot.md': body },
+        })
+        const manualBefore = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        const target = path.join(fixture.group, 'content', 'VolumeSnapshot.md')
+        assert.equal(fs.existsSync(target), true)
+        const result = await run(fixture, reply(fixture, [{ id: 'cp-new', action: 'reject', reason: 'not needed' }]))
+        assert.equal(resultReport(result).counts.removed, 1, JSON.stringify(resultReport(result).outcomes))
+        assert.equal(fs.existsSync(target), false)
+        assert.equal(await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8'), manualBefore)
+    } finally { await cleanup() }
+})
+
 test('staging-mode defer of a new page records only the ledger', async () => {
     const { root, cleanup } = await temp('adjudicate-newpage-defer-')
     try {
@@ -762,9 +784,9 @@ test('both lanes place the adjudication template before any truncatable appendix
     const cloud = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-cloud-pages-refresh.yml'), 'utf8')
     assert.ok(cloud.includes('--pr-head'), 'the cloud-pages snapshot must bind to the head it is written on top of')
     // The snapshot's `staged` flag is derived from the real flag at the only call site, and the
-    // cloud-pages lane has no report mode: the call site is inside `if (stage && ...)`.
+    // cloud-pages lane writes new-page bytes too, so the call site covers both counters.
     const cloudStage = fs.readFileSync(path.join(__dirname, 'shared-docs-cloud-pages-stage.js'), 'utf8')
-    assert.ok(cloudStage.includes('if (stage && selection.staged.length > 0)'))
+    assert.ok(cloudStage.includes('if (stage && selection.staged.length + selection.newPages.length > 0)'))
     assert.ok(cloudStage.includes('staged: stage'))
     const manualStage = fs.readFileSync(path.join(__dirname, 'shared-docs-manual-stage-cloud-patches.js'), 'utf8')
     assert.ok(manualStage.includes('if ((stage || candidate) && accepted.length > 0)'))

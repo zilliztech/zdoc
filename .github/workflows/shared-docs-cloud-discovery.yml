@@ -263,7 +263,7 @@ jobs:
             echo ''
             echo "This PR adds exactly \`shared-docs/$GROUP/cloud-source.yaml\` and \`shared-docs/$GROUP/cloud-source.lock.yaml\`, both derived from the discovery report. It does not add a page, a content file, or a \`manual.yaml\` registration."
             echo ''
-            echo "Merging adopts the declared surface. When the lock pin precedes the scanned head it is a bootstrap pin: the next layer-2 refresh sees the files that introduced the surface and drafts the new page(s) as \`new_page\` proposals; a human still decides the published slug and registers the page."
+            echo "Merging adopts the declared surface. When the lock pin precedes the scanned head it is a bootstrap pin: the next layer-2 refresh sees the files that introduced the surface, drafts the new page(s) as \`new_page\` proposals, and delivers the proven drafts in a refresh PR; a human still decides the published slug and registers the page."
             echo ''
             cat "$DISCOVERY_OUT/cloud-discovery.md"
           } > "$RUNNER_TEMP/cloud-discovery-pr-body.md"
