@@ -519,8 +519,14 @@ jobs:
           if [ -f "shared-docs/$GROUP/cloud-proposals-adjudication.json" ]; then
             git add -- "shared-docs/$GROUP/cloud-proposals-adjudication.json"
           elif [ "$STAGE_CLOUD_PATCHES" = true ]; then
-            echo '::error::the stage step staged fragments without writing shared-docs/'"$GROUP"'/cloud-proposals-adjudication.json'
-            exit 1
+            # A candidate that proposes nothing stages no fragment and legitimately writes no
+            # snapshot: `cloud-proposals.json` exists with zero items. Only a real staged
+            # fragment without its snapshot is an error.
+            accepted=$(jq -r '.counts.accepted // 0' "$out/cloud-patch-staging.json" 2>/dev/null || echo 0)
+            if [ "$accepted" != '0' ]; then
+              echo '::error::the stage step staged fragments without writing shared-docs/'"$GROUP"'/cloud-proposals-adjudication.json'
+              exit 1
+            fi
           fi
 
       - name: Retain the lane evidence
