@@ -17,13 +17,13 @@ JSON 索引适用于以下场景：
 
 对于查询模式更复杂的 JSON 文档，可以考虑使用 [JSON Shredding](./json-shredding)。
 
-## 索引类型概览\{#json-index-syntax}​
+## 索引类型概览\{#json-index-syntax}
 
 Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用于不同的查询模式。
 
 选择索引类型前，先确定 JSON 路径的 **Cast type**。Cast type 决定 Zilliz Cloud 如何解释该路径上的值，以及可以使用哪些索引类型。
 
-### 理解 Cast type\{#supported-cast-types}​
+### 理解 Cast type\{#understand-cast-types}
 
 `json_cast_type` 是用于解释并索引 `json_path` 上取值的数据类型。它不同于字段的 Schema 类型：字段本身仍然是 `JSON` 字段，但每个被索引的路径会被当作特定的标量、数组或 JSON 对象类型处理。
 
@@ -39,9 +39,9 @@ Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用�
 | `ARRAY_VARCHAR` | 字符串数组 | `["tag1", "tag2"]` |
 | `JSON` | 整个 JSON 对象或子对象 | `{"supplier": {"country": "USA"}}` |
 
-如果同一路径上的值类型不一致，只有与 Cast type 匹配的值会被索引。例如，如果 `metadata["price"]` 同时包含 `99.99` 和 `"99.99"`，以 `DOUBLE` Cast type 创建的索引会包含数值 `99.99`，并跳过字符串 `"99.99"`。如需在建索引时转换字符串值，请使用 `json_cast_function`；参见[示例 5：在建索引时转换数据类型](./json-indexing#example-3-convert-data-type-at-index-time)。
+如果同一路径上的值类型不一致，只有与 Cast type 匹配的值会被索引。例如，如果 `metadata["price"]` 同时包含 `99.99` 和 `"99.99"`，以 `DOUBLE` Cast type 创建的索引会包含数值 `99.99`，并跳过字符串 `"99.99"`。如需在建索引时转换字符串值，请使用 `json_cast_function`；参见[示例 5：在建索引时转换数据类型](./json-indexing#example-5-convert-data-type-at-index-time)。
 
-### 选择索引类型\{#choose-an-index-type}​
+### 选择索引类型\{#choose-an-index-type}
 
 选择 Cast type 后，根据查询模式选择索引类型。
 
@@ -55,7 +55,7 @@ Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用�
 
 不确定时，建议先为标量路径使用 `AUTOINDEX`。对数组 Cast type 和文本匹配查询，请显式使用 `INVERTED`。对整个 JSON 对象建索引时，可以使用 `INVERTED` 或 `AUTOINDEX`。
 
-### AUTOINDEX\{#autoindex}​
+### AUTOINDEX\{#autoindex}
 
 `AUTOINDEX` 的行为取决于指定的 `json_cast_type`。
 
@@ -75,7 +75,7 @@ Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用�
 
 默认的 `BITMAP` 与 `STL_SORT` 分界阈值为 **100 个不同值**。您可以使用 `bitmap_cardinality_limit` 调整该阈值；参见[如何调整 AUTOINDEX 的 BITMAP 与 STL_SORT 分界阈值？](./json-indexing#how-do-i-tune-autoindexs-bitmap-vs-stl_sort-threshold)
 
-### INVERTED\{#inverted}​
+### INVERTED\{#inverted}
 
 当您需要文本匹配查询、数组索引或整个 JSON 对象索引时，`INVERTED` 是最合适的选择。
 
@@ -91,7 +91,7 @@ Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用�
 
 详情请参见 [INVERTED](./inverted-index-type)。
 
-### STL_SORT\{#stl_sort}​
+### STL_SORT\{#stl_sort}
 
 `STL_SORT` 会按排序顺序存储 JSON 路径上的值。它针对数值或可排序字符串上的范围过滤进行了优化。
 
@@ -107,7 +107,7 @@ Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用�
 
 详情请参见 [STL_SORT](./slt-sort-index-type)。
 
-### BITMAP\{#bitmap}​
+### BITMAP\{#bitmap}
 
 `BITMAP` 会为 JSON 路径上的每个不同取值创建紧凑的位图。它针对重复值上的等值和 `IN` 过滤进行了优化。
 
@@ -123,7 +123,7 @@ Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用�
 
 详情请参见 [BITMAP](./bitmap-index-type)。
 
-### 兼容性参考\{#compatibility-reference}​
+### 兼容性参考\{#compatibility-reference}
 
 下表汇总了支持的 `(cast type, index type)` 组合。
 
@@ -139,11 +139,11 @@ Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用�
 
 对于标记为 `—` 的组合，Zilliz Cloud 会在创建索引时报错。对于数组 Cast type，请显式使用 `INVERTED`（`AUTOINDEX` 不支持数组）。
 
-## 创建 JSON 索引\{#create-json-index}​
+## 创建 JSON 索引\{#create-a-json-index}
 
 本节介绍如何为不同形态的 JSON 数据创建索引。所有示例都使用以下样例结构，并假设您已经有一个包含名为 `metadata` 的 `JSON` 字段的 Collection。
 
-### 样例 JSON 结构\{#example-json-structure}​
+### 样例 JSON 结构\{#sample-json-structure}
 
 ```json
 {
@@ -166,7 +166,7 @@ Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用�
 }
 ```
 
-### 基础设置\{#basic-setup}​
+### 基础设置\{#basic-setup}
 
 以下示例假设您已经创建了名为 `client` 的 `MilvusClient`，并已连接到 Zilliz Cloud 部署，同时已有一个包含名为 `metadata` 的 `JSON` 字段的 Collection。如果需要从头创建这些资源，请展开下面的内容。
 
@@ -732,9 +732,9 @@ export indexParams="[]"
 </TabItem>
 </Tabs>
 
-后续每个示例都展示一次 `index_params.add_index(...)` 调用。请选择与您的数据匹配的索引定义，并在同一个 `index_params` 对象上调用这些方法；最后通过一次 `client.create_index(...)` 调用统一应用这些索引（参见[应用索引](./json-indexing#apply-index-configuration)）。
+后续每个示例都展示一次 `index_params.add_index(...)` 调用。请选择与您的数据匹配的索引定义，并在同一个 `index_params` 对象上调用这些方法；最后通过一次 `client.create_index(...)` 调用统一应用这些索引（参见[应用索引](./json-indexing#apply-the-index)）。
 
-### 示例 1：使用 AUTOINDEX 为顶层 Key 建索引\{#example-1-index-a-simple-json-key}​
+### 示例 1：使用 AUTOINDEX 为顶层 Key 建索引\{#example-1-index-a-top-level-key-with-autoindex}
 
 为 `category` 字段建索引，以便按商品类别快速过滤。使用 `AUTOINDEX` 时，Zilliz Cloud 会根据数据中不同类别的数量选择 `BITMAP` 或 `STL_SORT`。
 
@@ -860,7 +860,7 @@ export categoryIndex='{
 </TabItem>
 </Tabs>
 
-### 示例 2：为嵌套 Key 建索引\{#example-2-index-a-nested-key}​
+### 示例 2：为嵌套 Key 建索引\{#example-2-index-a-nested-key}
 
 为深层嵌套的 `email` 字段建索引，以便按供应商联系邮箱查询。`json_path` 参数支持任意深度的方括号表示法。
 
@@ -986,7 +986,7 @@ export emailIndex='{
 </TabItem>
 </Tabs>
 
-### 示例 3：使用 STL_SORT 执行范围查询\{#example-3-range-queries-with-stl_sort}​
+### 示例 3：使用 STL_SORT 执行范围查询\{#example-3-range-queries-with-stlsort}
 
 如果您确定某个路径上的查询主要是范围比较（`>`、`<`、`>=`、`<=`），可以直接选择 `STL_SORT`。这样可以跳过基数测量，并立即构建排序布局。
 
@@ -1114,7 +1114,7 @@ export priceIndex='{
 
 建索引后，类似 `metadata["price"] > 50 AND metadata["price"] < 100` 的范围查询会使用二分查找，而不是全量扫描。
 
-### 示例 4：使用 BITMAP 执行等值查询\{#example-4-equality-queries-with-bitmap}​
+### 示例 4：使用 BITMAP 执行等值查询\{#example-4-equality-queries-with-bitmap}
 
 对于低基数 Key（例如状态码、布尔值、枚举式字符串），可以直接选择 `BITMAP`。等值查询和 `IN` 查询会变成位图操作。
 
@@ -1242,7 +1242,7 @@ export inStockIndex='{
 
 `BITMAP` 也很适合类似 `status` 这类只包含少量不同字符串值的字段。
 
-### 示例 5：在建索引时转换数据类型\{#example-3-convert-data-type-at-index-time}​
+### 示例 5：在建索引时转换数据类型\{#example-5-convert-data-type-at-index-time}
 
 如果数值数据被错误地存储为字符串，可以使用 `STRING_TO_DOUBLE` 在构建索引时将值转换为数值。
 
@@ -1380,7 +1380,7 @@ export stringToDoubleIndex='{
 
 如果某个 Entity 的转换失败（例如值是 `"invalid"` 这样的非数字字符串），该 Entity 会在索引构建时被跳过。
 
-### 示例 6：为整个 JSON 对象建索引\{#example-4-index-entire-objects}​
+### 示例 6：为整个 JSON 对象建索引\{#example-4-index-entire-objects}
 
 设置 `json_cast_type="JSON"` 会为给定路径上的完整结构建索引。Zilliz Cloud 会将嵌套对象扁平化为路径，并自动推断每个值的类型。该路径下的所有 Key 都会变为可搜索。
 
@@ -1636,7 +1636,7 @@ export supplierIndex='{
 
 为整个对象建索引会增加索引大小。对于嵌套较深且查询模式多样的文档，可以考虑使用 JSON Shredding。
 
-### 应用索引\{#apply-index-configuration}​
+### 应用索引\{#apply-the-index}
 
 添加所有索引参数后，将它们应用到 Collection：
 
@@ -1880,9 +1880,9 @@ curl --request POST \
 
 对于 `AUTOINDEX` 条目，该响应中的 `index_type` 字段会显示为 `AUTOINDEX`。Zilliz Cloud 当前不会暴露构建时实际选择的底层布局（`BITMAP` 或 `STL_SORT`）。请将该选择视为内部优化：无论系统选择哪种布局，针对该路径的等值、`IN` 和范围查询都可以正常工作。
 
-## FAQ\{#faq}​
+## FAQ\{#faq}
 
-### 如何在 AUTOINDEX 和显式索引类型之间选择？\{#how-do-i-choose-between-autoindex-and-an-explicit-index-type}​
+### 如何在 AUTOINDEX 和显式索引类型之间选择？\{#how-do-i-choose-between-autoindex-and-an-explicit-index-type}
 
 建议从 `AUTOINDEX` 开始。它会根据数据基数选择合适的布局，并覆盖 JSON 路径上的大多数等值、`IN` 和范围查询。在以下场景中，请选择显式索引类型：
 
@@ -1892,19 +1892,19 @@ curl --request POST \
 
 - 正在索引数组 Cast type 或整个 JSON 对象 → `INVERTED`（整个对象场景也可以使用 `AUTOINDEX`）。
 
-### 如果查询过滤表达式使用的类型不同于索引的 Cast type，会发生什么？\{#what-happens-if-a-querys-filter-expression-uses-a-different-type-than-the-indexed-cast-type}​
+### 如果查询过滤表达式使用的类型不同于索引的 Cast type，会发生什么？\{#what-happens-if-a-querys-filter-expression-uses-a-different-type-than-the-indexed-cast-type}
 
 如果过滤表达式使用的类型不同于索引的 `json_cast_type`，Zilliz Cloud 不会使用该索引；如果数据允许，系统可能会回退到较慢的暴力扫描。为获得最佳性能，请始终让过滤表达式与索引的 Cast type 保持一致。例如，如果使用 `json_cast_type="DOUBLE"` 创建了数值索引，则只有数值过滤条件会利用该索引。
 
-### 如果不同 Entity 中的同一个 JSON Key 存在不一致的数据类型，会发生什么？\{#when-creating-a-JSON-index-what-if-a-JSON-key-has-inconsistent-data-types-across-different-entities}​
+### 如果不同 Entity 中的同一个 JSON Key 存在不一致的数据类型，会发生什么？\{#when-creating-a-JSON-index-what-if-a-JSON-key-has-inconsistent-data-types-across-different-entities}
 
 数据类型不一致可能导致**部分索引**。例如，如果 `metadata["price"]` 既存储为数值（`99.99`）又存储为字符串（`"99.99"`），并且您使用 `json_cast_type="DOUBLE"` 创建索引，则只有数值会被索引。字符串形式的条目会被跳过，也不会出现在过滤结果中。您可以使用 `json_cast_function="STRING_TO_DOUBLE"` 在建索引时将字符串转换为数值，或修正源数据，使所有条目使用同一种类型。
 
-### 可以在同一个 JSON Key 上创建多个索引吗？\{#can-I-create-multiple-indexes-on-the-same-JSON-key}​
+### 可以在同一个 JSON Key 上创建多个索引吗？\{#can-I-create-multiple-indexes-on-the-same-JSON-key}
 
 不可以。Zilliz Cloud 对每个 `(field, json_path)` 组合最多允许创建一个索引，不区分 Cast type 或索引类型。您不能在同一路径上同时创建 `INVERTED` 和 `BITMAP` 索引，也不能在同一路径上使用不同 Cast type 创建两个索引。不过，您可以为整个 JSON 对象创建一个索引，并为该对象中的某个嵌套 Key 另外创建一个索引，因为它们属于不同路径。
 
-### 如何调整 AUTOINDEX 的 BITMAP 与 STL_SORT 分界阈值？\{#how-do-i-tune-autoindexs-bitmap-vs-stl_sort-threshold}​
+### 如何调整 AUTOINDEX 的 BITMAP 与 STL_SORT 分界阈值？\{#how-do-i-tune-autoindexs-bitmap-vs-stl_sort-threshold}
 
 默认情况下，当被索引值的不同取值数量**不超过 100** 时，`AUTOINDEX` 选择 `BITMAP`；否则选择 `STL_SORT`。您可以在索引参数中添加 `"bitmap_cardinality_limit"` 来覆盖该阈值（取值范围：1–1000）：
 

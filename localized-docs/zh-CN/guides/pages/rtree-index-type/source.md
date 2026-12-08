@@ -33,7 +33,7 @@ Zilliz Cloud 使用 RTREE 索引以高效地组织和过滤几何数据，主要
 
 1. **精确匹配**：对候选节点执行精确的空间谓词判断，以确定真正的匹配对象。
 
-## 创建 RTREE 索引 \{#create-rtree-index}
+## 创建 RTREE 索引 \{#create-an-rtree-index}
 
 你可以在 Collection 的 GEOMETRY 字段上创建 RTREE 索引。
 
@@ -371,7 +371,7 @@ EOF
 </TabItem>
 </Tabs>
 
-### 示例 2：向量搜索 + 空间过滤\{#vector-search-and-spatial-filter}
+### 示例 2：向量搜索 + 空间过滤\{#example-2-vector-search-spatial-filter}
 
 查找与指定线段相交的最近向量：
 

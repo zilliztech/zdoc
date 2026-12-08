@@ -45,7 +45,7 @@ description: "在 Zilliz Cloud 中使用 `STLSORT` 索引，可以将如 `INT8` 
 
 上述步骤使得查询复杂度由 **O(n)** 降低到了 **O(logn +m)**，其中 m 是指的匹配 Entity 的数量。
 
-## 创建 STL_SORT 索引\{#create-an-stl_sort-index}
+## 创建 STL_SORT 索引\{#create-an-stlsort-index}
 
 您可以在数值、`VARCHAR` 或 `TIMESTAMPTZ` 字段上直接使用 `STL_SORT` 索引，无需额外参数。如下示例演示了如何在 `TIMESTAMPTZ` 字段上使用 `STL_SORT` 索引。
 
@@ -263,7 +263,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## 删除索引\{#delete-an-index}
+## 删除索引\{#drop-an-index}
 
 您也可以使用 `drop_index()` 从 Collection 中删除指定字段上的索引。
 
