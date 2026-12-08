@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "page_id": "geometry-operators",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "geometry-operators",
+    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "en_path": "content/en/guides/tutorials/development/search-and-query/filtering/geometry-operators.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/geometry-operators.json",
+    "file_sha256": "8befbe036059f9221266099fa617af5b1ca22769a9e8b27269cb34a822e83493",
+    "channels": {
+      "current_sha256": "0ddbb6b56570b756deb2902c75a6707ac0a2b013788fa518957a2bfe6dc43841",
+      "next_sha256": "0ddbb6b56570b756deb2902c75a6707ac0a2b013788fa518957a2bfe6dc43841"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "e37bdb93d0fc7307bd38a07edd52318f160fe3c6e9c669e1dd9db146de193dce",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-07T15:24:58.769Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "827ff9dabad38415adf8016ab3d68cbb75f51b7a720ec6075a5e0d25c127eab3",
+      "zh_sha256": "3225cde15c9732c7372ac5aefbc658a5eb2bcdaa4781fbfa379d8b91ecf80915",
+      "code_blocks": []
+    },
+    {
+      "anchor": "supported-geometry-operators",
+      "en_sha256": "db0c8b98089c783e646ba2cb44bf59fe847d297792021497fe05968cd037195e",
+      "zh_sha256": "e3950519f3ab0a0d0350d6776254c9d7339a2448c0146647c343fbabe7434139",
+      "code_blocks": []
+    },
+    {
+      "anchor": "stequals-stequals",
+      "en_sha256": "d796fb71f484cf8f167e20117af7d8f2ba9b57fab3a88ea4de8dbd83da16d4f8",
+      "zh_sha256": "959ddb1ab5dea2d3a4533affebb22d3cb141072b0af8d07f127875c1ec3de72d",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "44067524769138c51f7a8bc99d933c3c9bcea8ec1e8211261e8c449fbde6b285"
+        }
+      ]
+    },
+    {
+      "anchor": "sttouches-sttouches",
+      "en_sha256": "bf58a16b085b1de34f9cbe1de6840c42e184ff70cd5044594b7a324588ff3fdd",
+      "zh_sha256": "af8ce87c81781a4e41697c38c2ff6efd8f868f44f6c2d6654860c9526ad4069a",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "5aba6698880cdc03cd7a5068fa69adc6b5c3329df919a2123a419caaf860c3fc"
+        }
+      ]
+    },
+    {
+      "anchor": "stoverlaps-stoverlaps",
+      "en_sha256": "93fd406ec397bf69d1c53d95b9ba7a681b504849c9ef56cf741ace15485e525a",
+      "zh_sha256": "d304efd40aba4ec916719036feb60c8b295e47363387b79f49ee6831525aa2ad",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "8e032d4a19bb3e1aa4dfd4c99c8f1063a7909bba9fc37fb34750a5f947785087"
+        }
+      ]
+    },
+    {
+      "anchor": "stcrosses-stcrosses",
+      "en_sha256": "cf0e72eb92d8e90ae9f24843734bd06c9041f85ee4aa3e71db3014bdb2f48e97",
+      "zh_sha256": "0587a7572e869aa8028b47825799448ac2943ec7fe4a323c2d630b61733d34ce",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "7aed901313a554eee0c37eb19e35e278f808f8013adeb4f160052f022a30108d"
+        }
+      ]
+    },
+    {
+      "anchor": "stcontains-stcontains",
+      "en_sha256": "b153487731b1e40270c882ee97e492973bdec7d9dff35f8ed3f933837306ecbb",
+      "zh_sha256": "fd8845eccc88b639201cfb5fb608c73377ffa0911971f1c9ef19dc5529ae1777",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "5479214ca4ea6cbed0299d3bb4662877d7a4eb104c16beb81b3a209168a15019"
+        }
+      ]
+    },
+    {
+      "anchor": "stintersects-stintersects",
+      "en_sha256": "d1b1e8b0c21f17aac88bafd35af20c5d797bc23c0d82dd96a135c6c39ef17f96",
+      "zh_sha256": "bb3913b968c82acb9910a25bfb0397fbe7f657e7b7ba7b0d3e88017ed927d1b5",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "53f418dc86f4c4a7ba42e02e4d43359dbe9521f890cbfca937ef0e05a3b6a2b5"
+        }
+      ]
+    },
+    {
+      "anchor": "stwithin-stwithin",
+      "en_sha256": "66b76d79fca3c20f123afdef2ea700174f6fb63b0738e34f33873d97eb6edecc",
+      "zh_sha256": "c6370068915eff79f272065aa6d50440a43c8a7231f66cbb9323adc24cf432d5",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "26806fae20eb07b03614f8144ee9b4c03cd06129b868a74a8fad8447a034d50a"
+        }
+      ]
+    }
+  ]
+}

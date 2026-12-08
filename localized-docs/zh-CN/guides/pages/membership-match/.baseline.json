@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "page_id": "membership-match",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "membership-match",
+    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "en_path": "content/en/guides/tutorials/development/search-and-query/filtering/membership-match.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/membership-match.json",
+    "file_sha256": "6b655bacc29c976abb55a1762e3ade26ed12488696dac850900d2157d6c1cf4b",
+    "channels": {
+      "current_sha256": "9939e6626d11d30a2057f3cb92a32373205e790358ac26326ade097343e96f6b",
+      "next_sha256": "9939e6626d11d30a2057f3cb92a32373205e790358ac26326ade097343e96f6b"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "1aef5b69ba21031707b8f9211a050453a00f1062642aadbc5312d4e5fa61623d",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-07T15:24:59.326Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "00b8dbaeddf29d87cec811f821f54fd3cd10b22d848993bead21f8577340267d",
+      "zh_sha256": "00b8dbaeddf29d87cec811f821f54fd3cd10b22d848993bead21f8577340267d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "60ff38ef62a0532b0b72e3aaf25585c9de59c9b9916eb87cfb3cb5c8bfc92b39",
+      "zh_sha256": "a1770f42e7a85cdc961301f2aecb917bf97e639bf75bdc7e0a36a0ba7c2959fa",
+      "code_blocks": []
+    },
+    {
+      "anchor": "operational-checklist",
+      "en_sha256": "2e39d95796650a65e90c0575f403c149a1f72ddf761ac8f480ca9f1f5526b815",
+      "zh_sha256": "ff87fd9490451cc80ea73e77949f633e6adfd414749a5cf3d88770a3b59b9510",
+      "code_blocks": []
+    },
+    {
+      "anchor": "expression-syntax",
+      "en_sha256": "46439f7fa9242352988e8c62799302511f1cc99449b9c9d0f56fdb57e31a02ce",
+      "zh_sha256": "a0e3255e3fb5c34e754b5ccb25f72c6714e324a0e676807a90bdccf4c645d6d2",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "64354d39b5a8e9e68bd21718d7d4a572168b0671dda0c5af3342f241b6a4ee47"
+        }
+      ]
+    },
+    {
+      "anchor": "choose-the-encoding",
+      "en_sha256": "29d58a38ba3baeb9f3ecb24c8ea87f8e99230438f858919ee7aa19acb6081460",
+      "zh_sha256": "8a2ad2e81a540e4ca9f044fe855c3b69c7d0b3e86d6cd29bc5827b11f633006b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "sdk-request-patterns",
+      "en_sha256": "f42da82b8c94676f95315b719c8d1309d70858396e6f092c97b5f539e98e1f80",
+      "zh_sha256": "7b021eebef2a8bfa0a9f2bdbed874304ff12302e2ed92004325861993741b2b1",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "acc5e19a35f55453e5ab8c53ad6be53818fb3d3f7d148be1a7355e6ddd88bd35"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "d58ffd610568abbc51495e937a2b0c7f9f84ef4721be14073faf233291230402"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "1005112a4c1ba169dbb2ca89f008c8578b554a6ddfcecb0c7f80981be627d717"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "48ce50f63e400f206e72493603e3919ecbde5ec50cbae23cc94c60ab30f0e9b7"
+        }
+      ]
+    },
+    {
+      "anchor": "delete-with-roaring",
+      "en_sha256": "44dd82717911a94d5a678e2ab18793ed7534d4e9d70342ca7c9664fa38a0dcda",
+      "zh_sha256": "544e4a5eb9a84fd8f5fe22a347aa252bd65109ac475e193738ed221c105a8864",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "03319da5253ff92b5d0628fdd7fb6141aa25c3061986873e711c9406d43b8001"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "c5567ab4dadb952790a828f255756be8ea765a29821be3280bd328085e18657b"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "6c5d282aff60ca68fe1084a823bf80a88b9dcd8ae727bee747355988c1d61e89"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "bfe5ec666acd99e8bbcb0e340a015f49e1e5f42166b285ee5a59fb22c95a73af"
+        }
+      ]
+    }
+  ]
+}
