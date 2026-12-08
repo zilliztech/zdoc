@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "text-match",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
     "en_path": "content/en/guides/tutorials/development/search-and-query/text-match.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/text-match.json",
-    "file_sha256": "796fd4e894db3bf25abc52d1842dd58f237084850359bff95590539f611053ee",
+    "file_sha256": "3642e937f96b5fa840cd5527069946b8dccae6ed5a6d4ccb33888826ef51b0d5",
     "channels": {
-      "current_sha256": "67a4648525fa6e7c4570c1ab07293ca262308f24751d03c0d521700ae2cc5a66",
-      "next_sha256": "67a4648525fa6e7c4570c1ab07293ca262308f24751d03c0d521700ae2cc5a66"
+      "current_sha256": "26b6407bd8e83f94d0788b86bfbe8660de4d84ac1905bcc79f8b24db2dda712f",
+      "next_sha256": "26b6407bd8e83f94d0788b86bfbe8660de4d84ac1905bcc79f8b24db2dda712f"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "1542a5ed28bdcffd36e01a8e7f8c36631ec3e962e2cabf22168d77bb8a6d831c",
+    "source_sha256": "9761490fde2a2b29c2695c8c9040d567e909280ad9d78acfcaa3b42eb7406d17",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:40:35.979Z"
+    "updated_at": "2026-12-08T00:11:38.203Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,8 +28,8 @@
     },
     {
       "anchor": "overview",
-      "en_sha256": "b185868ca334109d0cf069ebc4349d2d2e707524d2423c91b97f6daa8d97a59f",
-      "zh_sha256": "b71a8e396a27f79b62ba48b02c961648ef3d8b3790c80996a77c4c82184430ea",
+      "en_sha256": "1ee5ce22f4d1ce422d587967a227f89dfe1fc85a8aa1724f7d8eced09049301c",
+      "zh_sha256": "a4380189165ae116076532cf5a066d117ba53f5130aac138d488ec4323f4e80f",
       "code_blocks": []
     },
     {
@@ -271,8 +271,70 @@
       ]
     },
     {
-      "anchor": "text-match-fuzzy-expression-syntax",
+      "anchor": "textmatchfuzzy-expression-syntax-or-public",
       "en_sha256": "7a76d72b668f65855deceee897362b86a872359371e0a7e3ee31f8f16cb23c28",
+      "zh_sha256": "36176c592048ed7f09122459585ba19b90e9f45c4e1caf05d088b1ac106a72be",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "35e494e27b096ef5ae71d17e6cb42ac9030641472de9689a192ac85acaa5e6b2"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "3878237702eab76a5044ec28094e61736cee1f8b35e9140ec95987c9da3fb734"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "7107baaa70294753b260ea0ca1f54404861529a152b6d23a5ae2fd90073d9a0f"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "ebb6e3c7175f5c271ae12c67731ca397f6626e526b458aa11ffe379497d3a1e7"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "cc28d08d67ff638dcc315e576984641c04c5a8a1a74ff73d4def9990cc7478fc"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "eeee2cd3f8881d163282ccd9fcb009489ab80778935c23ce345ee06c5beba382"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "22319b92495f1e1114c4d2559117c2772483d74eadbcadaf91f5c671b1dfa060"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "2c181e0abf2b3cd5f280b898046be54e333b011b498a5b8a24b60a98121ff138"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "81d3623b13fb77360497e7274896a80ced4c5c40ede492d24916b8e264304ce3"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "90562fe5d485a3fdab40b5a2344913fe11a6aa4c45b7ad1c0bad3f506e507de7"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": false,
+          "en_sha256": "cd04bf3fe9091fbc216273585564773f01270bab5bbfc93c8ad29c2f0c3c94e7"
+        }
+      ]
+    },
+    {
+      "anchor": "text-match-fuzzy-expression-syntax",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "eada827929261ce0e27a1e1c0b7bdd351650148d726ab15a1ac7ebc2c79a1475",
       "code_blocks": [
         {
