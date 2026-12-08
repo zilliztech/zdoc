@@ -477,7 +477,6 @@ jobs:
             exit 1
           fi
           branch="shared-docs-cloud-pages/$GROUP-$suffix"
-          base_sha=$(git rev-parse HEAD)
           # Every byte this run wrote: registered-page updates and new-page drafts. Using the
           # report's own `written` list keeps an already-matching file out of the commit.
           mapfile -t written_paths < <(jq -r '.written[]' "$out/cloud-pages-staging.json")
@@ -517,18 +516,37 @@ jobs:
             env "${push_env[@]}" git push --delete "https://github.com/$REPOSITORY.git" "$branch"
           fi
           env "${push_env[@]}" git push "https://github.com/$REPOSITORY.git" "HEAD:refs/heads/$branch"
+          base_pin=$(jq -r '.base_pin // empty' "$out/cloud-pages-propose-report.json")
+          lock_advanced=$(jq -r '.lock.advanced' "$out/cloud-pages-staging.json")
+          if [ "$lock_advanced" = true ]; then lock_label='advanced to the head of this run'; else lock_label='unchanged (nothing was written)'; fi
           {
-            echo '## Shared-docs cloud page refresh'
+            echo "## Cloud page proposal · \`$GROUP\` @ \`$suffix\`"
             echo ''
-            echo "Group: \`$GROUP\`; SDK source: \`$SDK_REPOSITORY\`; candidate \`$suffix\`; base \`${base_sha:0:12}\`."
+            if [[ "$base_pin" =~ ^[0-9a-f]{40}$ && "$head_pin" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "- **Range**: \`${base_pin:0:12}..${head_pin:0:12}\` ([view SDK changes](https://github.com/$SDK_REPOSITORY/compare/$base_pin...$head_pin)) · **SDK**: \`$SDK_REPOSITORY\` · **Group**: \`$GROUP\`"
+            else
+              echo "- **Range**: multiple heads (see the run artifact) · **SDK**: \`$SDK_REPOSITORY\` · **Group**: \`$GROUP\`"
+            fi
+            echo "- **Written**: $staged_count page update(s) + $new_page_count new page(s) · **Pin**: $lock_label"
+            echo "- **Gate**: every draft passed a full sandbox \`shared-docs build\`; the integrated tree was rebuilt after staging. Drafts rejected by the staging rules are listed under \`Cloud page staging\` with their diagnostics."
             echo ''
-            echo "This branch stages only drafts that were **high confidence and proven by a full \`shared-docs build\`**; the integrated tree was rebuilt after staging. A draft listed as \"not staged\" below was rejected by the deterministic staging rules and is shown with its diagnostic."
+            echo '### What you need to decide'
             echo ''
             if [ "$new_page_count" != '0' ]; then
-              echo "This PR also carries **$new_page_count new page draft(s)** under \`content/\`. Their bytes are the reviewed draft, but the page is **not registered** in \`manual.yaml\`: add the \`cloud_pages\` entry before merging, or reply \`accept\` below and the executor registers it and re-proves the build."
+              jq -r '.new_pages[] | "- [ ] Register `\(.page)` as `content/\(.content_file)` (channel `\(.channel)`; **the filename is the published slug** — change `content_file` in the decision block to pick another)"' "$out/cloud-pages-staging.json"
               echo ''
+              echo 'Pick one:'
+              echo "- **A (recommended)** Post the decision block below as a **comment** and leave \`accept\`: the executor writes \`manual.yaml\`, re-runs the build and pushes."
+              echo "- **B** Add the \`cloud_pages\` entry to \`shared-docs/$GROUP/manual.yaml\` in this PR's Files changed."
+              echo "- **C** Change the item to \`reject\` (never propose it again) or \`defer\` (next round), or close this PR."
+              echo ''
+              echo "> ⚠️ Until registration is cleared, \`shared-docs-validate\` fails with \`CONTENT_NOT_REGISTERED\` — that is the fail-closed gate, not a fault."
+            else
+              echo '- No new page to register; review the diff and merge as usual.'
+              echo '- To drop one item, reply with a comment as described under "How to adjudicate".'
             fi
-            echo '> **Merging advances every watcher pin** in `shared-docs/'"$GROUP"'/cloud-source.lock.yaml` to its head. A draft reported as "not staged" will therefore **not** be re-proposed unless its source changes again. To retry it, close this PR without merging: the pin then stays behind and the next run re-diffs the same range.'
+            echo ''
+            echo "> **Merging advances the pin**: \`shared-docs/$GROUP/cloud-source.lock.yaml\` moves to the head of this run; a draft reported as \"not staged\" is not re-proposed unless its source changes again. To retry, close this PR without merging and the pin stays behind."
             echo ''
           } > "$RUNNER_TEMP/cloud-pages-pr-body.md"
           # The adjudication reply block and its human template go into the body *before* any
@@ -571,11 +589,13 @@ jobs:
               printf '\n\n> **Truncated**: %s exceeded the PR-body budget; %s byte(s) were cut. The full text is in the %s run artifact.\n' "$file" "$omitted" "$artifact" >> "$body"
             fi
           }
-          append_pr_section "$out/cloud-pages-proposals.md"
+          # The staging report is the reviewable change (counts, new pages, not-staged reasons).
+          # The full proposal report duplicates it and the adjudication template, so it stays in
+          # the run artifact; the coverage audit is useful but long, so it collapses.
           append_pr_section "$out/cloud-pages-staging.md"
-          # The read-only coverage audit (CA-WP9/CA-WP10). Missing when the audit failed; the
-          # staging and proposals sections above are the reviewable change either way.
+          printf '\n<details><summary>Cloud-parameter coverage audit (read-only, CA-WP9)</summary>\n\n' >> "$body"
           append_pr_section "$out/audit/cloud-param-audit.md"
+          printf '\n</details>\n' >> "$body"
           GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh label create shared-docs-cloud-pages --color 0E8A16 --description 'Automated shared-docs cloud-page refresh' --repo "$REPOSITORY" > /dev/null 2>&1 || true
           draft_args=()
           [[ "$DRAFT_PR" == true ]] && draft_args=(--draft)

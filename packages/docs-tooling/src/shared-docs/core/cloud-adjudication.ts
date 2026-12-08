@@ -1029,27 +1029,34 @@ export function renderAdjudicationTemplate(snapshot: AdjudicationSnapshot): stri
     decisions,
   }
 
-  const lines: string[] = ['## Cloud-content proposals — reply to adjudicate', '']
+  const lines: string[] = ['## How to adjudicate', '']
   if (staging) {
     lines.push(
-      "The changes below are **already in this pull request's diff** and already pass a full",
-      '`shared-docs build`. Review them like any other change.',
+      "The changes below are **already in this pull request's diff** and already pass a full `shared-docs build`. Review them like any other change.",
       '',
-      'To drop one, copy the block below into a **comment** and change that item\'s',
-      '`accept` to `reject` (never propose it again) or `defer` (re-propose next round).',
-      'Everything left as `accept` stays in the PR. If you post nothing, the PR ships',
-      'everything it contains — same as any other pull request.',
+      '**Nothing to drop?** Merge as usual — everything below stays.',
+      '**To drop one item:** post the block in the collapsible section as a **comment**, changing that item\'s `accept` to `reject` (never propose it again) or `defer` (re-propose next round). Everything left as `accept` stays.',
     )
   } else {
     lines.push(
       'This run is **report only**: nothing below has been written to the branch yet.',
-      'Copy the block below into a **comment** and set the items you want to land to `accept`.',
-      'The block is pre-filled `defer`, so posting it unchanged publishes nothing — silence',
-      'must never mean "publish".',
+      'Post the block in the collapsible section as a **comment**, setting the items you want to land to `accept`. The block is pre-filled `defer`, so posting it unchanged publishes nothing — silence must never mean "publish".',
     )
   }
-  lines.push('', 'Editing this pull request body does nothing: the executor reads comments only.', '')
-  lines.push(REPLY_BLOCK_BEGIN, JSON.stringify(block, null, 2), REPLY_BLOCK_END, '')
+  lines.push(
+    '',
+    '> Editing this pull request body does nothing: the executor reads comments only.',
+    '',
+    '<details>',
+    '<summary><strong>Decision block</strong> — copy this into a comment (one line per item; change `action` only)</summary>',
+    '',
+    REPLY_BLOCK_BEGIN,
+    JSON.stringify(block, null, 2),
+    REPLY_BLOCK_END,
+    '',
+    '</details>',
+    '',
+  )
 
   if (items.length === 0 && advisory.length === 0) {
     lines.push('No adjudicable cloud-content proposals in this candidate.', '')

@@ -257,6 +257,10 @@ function renderFileList(files) {
 }
 
 function cloudPagesWritingPrompt({ files }) {
+    // A new page has no `current.md` to imitate, so the unit is given one existing reference
+    // page from the same section (`style.md`). Its presence is what makes the style rules below
+    // applicable; an existing page keeps its own structure instead.
+    const hasStyleExemplar = files.some(file => file.path === 'in/style.md')
     return [
         'You are the cloud-pages drafting stage of one shared-docs SDK reference group.',
         'Your working directory is this unit\'s `out/` directory — the only place you may write. Its sibling `../in/` holds the read-only materials.',
@@ -274,6 +278,11 @@ function cloudPagesWritingPrompt({ files }) {
         '- Never write a product-connection value listed in `../in/rules.md`; use the Cloud placeholders that file names.',
         '- Markdown only: no MDX/JSX components, no `<NextChannel>` blocks, no HTML wrappers, and no images.',
         '- Keep the existing structure, vocabulary and section order wherever the diff does not require a change.',
+        ...(hasStyleExemplar ? [
+            '- This is a NEW page: `../in/style.md` is an existing reference page from the same section. Match its shape — one level-1 heading, a one-paragraph definition, then one section per public item, each with its fenced signature and a one-or-two-sentence description — and its heading depth and code-block conventions. Do not turn it into a design or architecture note.',
+            '- Document only what an SDK user can call or configure. Never present an internal item (`pub(crate)`, a private helper, a test) as public API, and do not describe internal control flow as if it were part of the interface.',
+            '- If these changed files expose no public surface for a new reference page, write neither file: a wrong page is worse than no page.',
+        ] : []),
         'flags.json rules:',
         'Output strict JSON: {"items":[...]} where every element has exactly these keys:',
         '{"kind":"<kind>","summary":"<one sentence>","evidence":[{"source":"<source>","ref":"<ref>"}]}',
@@ -924,6 +933,36 @@ function clipSourceText(text, limitBytes) {
     const newline = cut.lastIndexOf('\n')
     if (newline > 0) cut = cut.slice(0, newline)
     return { text: `${cut}${marker}`, clipped: true }
+}
+
+// A new page has no `current.md` to imitate, so it gets one existing reference page from the
+// same section as a structural model. That is the smallest honest way to carry house style
+// into the prompt: a hard-coded template would age badly, and each SDK lays its reference out
+// differently. The exemplar is clipped like any other material and never treated as truth.
+const STYLE_EXEMPLAR_MAX_BYTES = 12 * 1024
+
+function pickStyleExemplar({ upstreamPages, page, cloudPageFiles }) {
+    const slash = page.lastIndexOf('/')
+    const directory = slash >= 0 ? page.slice(0, slash + 1) : ''
+    const candidates = [...upstreamPages]
+        .filter(candidate => candidate.endsWith('.md') && candidate !== page && !cloudPageFiles.has(candidate)
+            && (directory === '' ? !candidate.includes('/') : candidate.startsWith(directory)))
+        .sort()
+    return candidates[0]
+}
+
+function buildStyleExemplarMaterial({ upstreamPages, page, cloudPageFiles, repoPath, sourceDir, commits }) {
+    const exemplar = pickStyleExemplar({ upstreamPages, page, cloudPageFiles })
+    if (exemplar === undefined) return undefined
+    const text = readUpstreamPageText({ repoPath, sourceDir, commits, logical: exemplar })
+    if (text === undefined || text.trim() === '') return undefined
+    const clipped = clipSourceText(text, STYLE_EXEMPLAR_MAX_BYTES)
+    return {
+        name: 'style.md',
+        role: 'skeleton',
+        text: clipped.text,
+        purpose: `an existing reference page from the same section (${exemplar}); mirror its structure, heading depth and code-block conventions${clipped.clipped ? ', clipped to an excerpt' : ''}`,
+    }
 }
 
 /** Read the group's product-names rules, degrading to the built-in rules when absent. */
@@ -1797,6 +1836,20 @@ async function proposeCloudPages({
                     },
                     { name: 'index.md', role: 'skeleton', text: indexText, purpose: 'published pages you may link to' },
                 ]
+                // A page the manual does not publish yet has no body to imitate. Give it one
+                // existing reference page from the same section as a structural model, so the
+                // first draft reads like the rest of the manual instead of like a design note.
+                if (!registered) {
+                    const style = buildStyleExemplarMaterial({
+                        upstreamPages,
+                        page,
+                        cloudPageFiles,
+                        repoPath: docsRepo,
+                        sourceDir: manual.source.dir,
+                        commits: pinnedCommits,
+                    })
+                    if (style !== undefined) materials.push(style)
+                }
                 if (openApi) materials.push({ name: 'openapi.md', role: 'evidence', text: openApi, purpose: 'REST OpenAPI truth for this cloud capability' })
                 materials.push({ name: 'rules.md', role: 'evidence', text: rulesText, purpose: 'product-connection values you must never write' })
                 // The page diff budget can withhold every hunk a page matched — an added file's
