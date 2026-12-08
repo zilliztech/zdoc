@@ -152,4 +152,4 @@ import Admonition from '@theme/Admonition';
 
 - **创建索引：** 请使用 [索引指南](#index-types) 了解参数和创建示例。
 - **规划资源：** 请参阅 [STL_SORT](./slt-sort-index-type#memory-considerations)、[BITMAP](./bitmap-index-type#memory-considerations)、[INVERTED](./inverted-index-type#memory-considerations) 或 [NGRAM](./ngram-index-type#memory-considerations) 的内存指导。使用代表性数据和过滤条件比较内存使用、构建时间和查询延迟。
-- **配置文本搜索：** [文本匹配](https://milvus.io/docs/keyword-match.md) 和 [全文检索](./full-text-search) 涵盖文本分析、BM25、`TEXT_MATCH` 和 `PHRASE_MATCH`。标量 `INVERTED` 索引不会启用这些机制。
+- **配置文本搜索：** [文本匹配](./text-match) 和 [全文检索](./full-text-search) 涵盖文本分析、BM25、`TEXT_MATCH` 和 `PHRASE_MATCH`。标量 `INVERTED` 索引不会启用这些机制。

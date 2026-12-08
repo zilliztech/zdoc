@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "e459c3925b8f965d6a47f31ee9e3cb339042e289e5617b283c2798cc3dc2b9d3",
+  "effective_sha256": "cb2343d38a9d7edc5811bcb68704266dc3542fcc50c7b248771033e3f52325c9",
   "pages": [
     {
       "page": "add-fields-to-an-existing-collection",
@@ -303,7 +303,7 @@
       "page": "manage-collections",
       "page_url": "tutorials/development/collection/manage-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-collections.json",
-      "output_sha256": "205c3d71709e00101ef1d174e1f87448ac449be05896e5cea9281137d98fe8e9"
+      "output_sha256": "6ae291860bfc5d654046f269c46803ecc069c28b528e8155e804b9fef877776e"
     },
     {
       "page": "manage-collections-sdks",
@@ -411,7 +411,7 @@
       "page": "scalar-index-overview",
       "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json",
-      "output_sha256": "f58d2020c23015df9683f762dc870f4266c88193bd1ab27655cdfebdeb32783d"
+      "output_sha256": "86597d69adeb3f054f18c49c10a01ddc7444f4a4199ae8c3e000473234ae25ef"
     },
     {
       "page": "schema-design-with-structs",
@@ -483,13 +483,13 @@
       "page": "struct-array-limits",
       "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/struct-array-limits.json",
-      "output_sha256": "2c47fe251defa56207bed669545fd617ee6a18b202751e5ce4d88f647f727c29"
+      "output_sha256": "b8383774ce6b9e30aee7f1a1e92b8d1eaadc00e2a459cbfc261478900189dc3b"
     },
     {
       "page": "text-match",
       "page_url": "tutorials/development/search-and-query/text-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/text-match.json",
-      "output_sha256": "3e38b1c28f4cc62eb115e4f95c42ae559d5b54f284cfb0ed6dff4467539c7657"
+      "output_sha256": "f48d17d6cb6658619be0febdbc1ab882f16b9d5e20b388c25d8ef69923c00605"
     },
     {
       "page": "trie-index-type",
@@ -513,7 +513,7 @@
       "page": "use-array-fields",
       "page_url": "tutorials/development/schema/use-array-fields",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-array-fields.json",
-      "output_sha256": "1c8bbedd39151501b08dee124bc1eb91f5a108fecc87031903fff5dc79d6bd15"
+      "output_sha256": "89afd323e182fd65e44ead8c49ac7b59172f4681ade8d1720050d7bd4fa939b0"
     },
     {
       "page": "use-array-of-structs",

@@ -5,8 +5,8 @@
   "page": "text-match",
   "page_url": "tutorials/development/search-and-query/text-match",
   "inputs": {
-    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
-    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
+    "dev_commit": "5a76e7884cab0249991e1f93012ff6dea85074f0",
     "source_files": [
       {
         "path": "localized-docs/zh-CN/guides/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/text-match/.baseline.json",
-        "sha256": "eef0f50fe8a5a80e21225d0008a00badf830d0a550434c047397e5f82b5052b1"
+        "sha256": "ab23b678708b92f645df6e62dcad99d0c59c16d3cad2baa1d57fea26c69bcba4"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/text-match/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/text-match/source.md",
-        "sha256": "1542a5ed28bdcffd36e01a8e7f8c36631ec3e962e2cabf22168d77bb8a6d831c"
+        "sha256": "9761490fde2a2b29c2695c8c9040d567e909280ad9d78acfcaa3b42eb7406d17"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/text-match.md",
-    "sha256": "3e38b1c28f4cc62eb115e4f95c42ae559d5b54f284cfb0ed6dff4467539c7657"
+    "sha256": "f48d17d6cb6658619be0febdbc1ab882f16b9d5e20b388c25d8ef69923c00605"
   },
   "channel": null,
-  "fetch_run_id": "47654467139",
+  "fetch_run_id": "47969552102",
   "reference_record_id": "recvmB4DBkuiCh"
 }

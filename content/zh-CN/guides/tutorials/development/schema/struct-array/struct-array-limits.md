@@ -158,6 +158,13 @@ StructArray Scalar Filtering 由 `element_filter` 和 `MATCH_*` family 等 Struc
 
 - 优先使用 `$[has_code] == true` 等显式布尔比较，而不是裸布尔表达式。
 
+## 导入和存储限制\{#import-and-storage-limits}
+
+| 限制 | 详情 |
+| --- | --- |
+| 源文件格式 | JSON、JSONL、CSV 和 Parquet 文件可以携带 StructArray 字段。NumPy 文件会为每个顶层字段保存一个文件，无法提供 StructArray 数据；对于包含 StructArray 字段的 Collection，请使用 JSON、CSV 或 Parquet 文件。有关文件形态，请参见[准备源数据](./use-bulkwriter#structarray-fields-in-source-files)。 |
+| 备份和快照导入 | 对于包含元素可为 null 的子字段或标量 `ARRAY` 子字段的 Collection，Binlog 导入（例如备份恢复）和快照源导入会被拒绝。 |
+
 ## StructArray 特性矩阵\{#structarray-features-across-cluster-types}
 
 下表详细比较了 External Collection 和 Managed Collection 在 StructArray 字段相关操作上的区别。

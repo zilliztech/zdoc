@@ -116,18 +116,6 @@ Zilliz Cloud 还提供如下优化搜索效率的高级功能，需要您根据�
 
 - [使用 mmap](./use-mmap)
 
-<NextChannel action="exclude">
-
-</NextChannel>
-
-<NextChannel action="include">
-
-- [使用 Partition Key](./use-partition-key)
-
-- [使用 mmap](./use-mmap)
-
-</NextChannel>
-
 ## Partition\{#partition}
 
 Partition 是从 Collection 中划分而来，是 Collection 的子集。它们和它们所在的 Collection 保持相同的列数，只包含 Collection 的部分 Entity。

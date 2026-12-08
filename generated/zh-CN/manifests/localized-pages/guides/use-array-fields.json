@@ -5,8 +5,8 @@
   "page": "use-array-fields",
   "page_url": "tutorials/development/schema/use-array-fields",
   "inputs": {
-    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
-    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
+    "dev_commit": "5a76e7884cab0249991e1f93012ff6dea85074f0",
     "source_files": [
       {
         "path": "localized-docs/zh-CN/guides/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-array-fields/.baseline.json",
-        "sha256": "c7b1b94e46c7f132df45acf9bc00d970ae98a592aba26221676827d0702e7902"
+        "sha256": "346449382fe501dca5fd3c11dcc02238fe0d1d082854781327adc95876b7a52e"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-array-fields/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-array-fields/source.md",
-        "sha256": "fc1d234524f7faf911576a610b2da1a223f07ed7aa17f2eed67b30946494132e"
+        "sha256": "95483a3abdb12a1c45fe76506855f02b148ccea464120ebe9080fd4dbebc2ab4"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-array-fields.md",
-    "sha256": "1c8bbedd39151501b08dee124bc1eb91f5a108fecc87031903fff5dc79d6bd15"
+    "sha256": "89afd323e182fd65e44ead8c49ac7b59172f4681ade8d1720050d7bd4fa939b0"
   },
   "channel": null,
-  "fetch_run_id": "47654467139",
+  "fetch_run_id": "47969552102",
   "reference_record_id": "recvmzOt7oanCp"
 }

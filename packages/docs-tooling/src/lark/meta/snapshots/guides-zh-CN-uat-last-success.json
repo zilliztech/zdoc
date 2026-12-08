@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-07T18:24:39.043Z",
+  "generated_at": "2026-12-08T02:32:11.123Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -3263,7 +3263,7 @@
         "group": "guides",
         "page": "text-match",
         "page_url": "tutorials/development/search-and-query/text-match",
-        "inputs_sha256": "ac5bbba3a47c189f301317d5c5756eafb3471ae7e5ba2733d842a958f2013a14",
+        "inputs_sha256": "db53656a8a9b8396a0be396069a515e0c946afe362175590afb82a9a10551a14",
         "record": "generated/zh-CN/manifests/localized-pages/guides/text-match.json"
       },
       "source_file": null,
@@ -4002,7 +4002,7 @@
         "group": "guides",
         "page": "manage-collections",
         "page_url": "tutorials/development/collection/manage-collections",
-        "inputs_sha256": "e026de3302bf54f0a6a2e52cd2506cdcdfbbd59ef5307c4ad8148b5d344c9c64",
+        "inputs_sha256": "c5315d132f61f7dc18a6822bbb77e50af026b3c2a6a7da86b0073a745db3a6d8",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-collections.json"
       },
       "source_file": null,
@@ -5372,7 +5372,7 @@
         "group": "guides",
         "page": "use-array-fields",
         "page_url": "tutorials/development/schema/use-array-fields",
-        "inputs_sha256": "b1536260c4740e8322ffe713d2264db5f774f598948a577b8f55b691e34e3135",
+        "inputs_sha256": "8789d854d7dbb78f89df9067e0b6945bc602a0227740654b8c89c92d08a3a915",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-array-fields.json"
       },
       "source_file": null,
@@ -5486,7 +5486,7 @@
         "group": "guides",
         "page": "struct-array-limits",
         "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
-        "inputs_sha256": "2e776cad5e5381934c61027748e049c0b9a8fba99bda826ec0e6802d5b41235b",
+        "inputs_sha256": "1b3f12e45cd231f3f47c666d9af64f4b7762e3190b2960b7e0015b041c1dd1cd",
         "record": "generated/zh-CN/manifests/localized-pages/guides/struct-array-limits.json"
       },
       "source_file": null,
@@ -9177,7 +9177,7 @@
         "group": "guides",
         "page": "scalar-index-overview",
         "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
-        "inputs_sha256": "613d80e36360d8f195d2a51adbc06233c73320425d5f00820771df70cc8b64fd",
+        "inputs_sha256": "125d7fb1c3977a71822f32a2d14153d134bf1dd0afc988023327a5b583dd5b15",
         "record": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json"
       },
       "source_file": null,
@@ -21459,7 +21459,7 @@
         "group": "guides",
         "page": "text-match",
         "page_url": "tutorials/development/search-and-query/text-match",
-        "inputs_sha256": "ac5bbba3a47c189f301317d5c5756eafb3471ae7e5ba2733d842a958f2013a14",
+        "inputs_sha256": "db53656a8a9b8396a0be396069a515e0c946afe362175590afb82a9a10551a14",
         "record": "generated/zh-CN/manifests/localized-pages/guides/text-match.json"
       }
     },
@@ -22018,7 +22018,7 @@
         "group": "guides",
         "page": "manage-collections",
         "page_url": "tutorials/development/collection/manage-collections",
-        "inputs_sha256": "e026de3302bf54f0a6a2e52cd2506cdcdfbbd59ef5307c4ad8148b5d344c9c64",
+        "inputs_sha256": "c5315d132f61f7dc18a6822bbb77e50af026b3c2a6a7da86b0073a745db3a6d8",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-collections.json"
       }
     },
@@ -23044,7 +23044,7 @@
         "group": "guides",
         "page": "use-array-fields",
         "page_url": "tutorials/development/schema/use-array-fields",
-        "inputs_sha256": "b1536260c4740e8322ffe713d2264db5f774f598948a577b8f55b691e34e3135",
+        "inputs_sha256": "8789d854d7dbb78f89df9067e0b6945bc602a0227740654b8c89c92d08a3a915",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-array-fields.json"
       }
     },
@@ -23160,7 +23160,7 @@
         "group": "guides",
         "page": "struct-array-limits",
         "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
-        "inputs_sha256": "2e776cad5e5381934c61027748e049c0b9a8fba99bda826ec0e6802d5b41235b",
+        "inputs_sha256": "1b3f12e45cd231f3f47c666d9af64f4b7762e3190b2960b7e0015b041c1dd1cd",
         "record": "generated/zh-CN/manifests/localized-pages/guides/struct-array-limits.json"
       }
     },
@@ -25974,7 +25974,7 @@
         "group": "guides",
         "page": "scalar-index-overview",
         "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
-        "inputs_sha256": "613d80e36360d8f195d2a51adbc06233c73320425d5f00820771df70cc8b64fd",
+        "inputs_sha256": "125d7fb1c3977a71822f32a2d14153d134bf1dd0afc988023327a5b583dd5b15",
         "record": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json"
       }
     },
@@ -26179,7 +26179,7 @@
     "tblr7Zec2ReTfRmw": "12f28bf5a8d3d26dfa5c696b65e1dd8ddac6747a321225cf3ed13464122f1939",
     "tblRaa3JnIhllHb9": "39e4ff2388f265b0445a2dc41871b7ffb386e86013148e447dc0adecfe1b80c7",
     "tblsw6S3J0ekcgNB": "9eb5a8ebcf4c0247296daf7c1b083b4d1672fbffc03256904e966fa5580b46a6",
-    "tblYpqCgevikMomb": "8b8c95d31d929cee0c477e48b693cd1e6853bc5ab9dcd6f3756f3aae6ee8dfb4",
+    "tblYpqCgevikMomb": "6c6c8070ec5cdc5fb194b25508f0a3a977e61d6e04d2b49c26ddea0d11fb97e8",
     "tblzcM4ERJ00Wjjx": "692f29609282559b842f26f76ecc85b99d95231614d56b5b8dbaf49b89f20b96"
   }
 }

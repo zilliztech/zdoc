@@ -836,7 +836,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/collection/manage-collections.md",
-      "sha256": "5a8ef87aec02f734027c8c964403d12625f238a6c4675d33ce21046afe0d1ae9",
+      "sha256": "a2db671d7f5256fc53707e3cddb610a8f48ae1df3cbfa845b7617b65ddbdca7a",
       "docToken": "zh-manage-collections",
       "revisionId": null
     },
@@ -1064,7 +1064,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/scalar-index-overview.md",
-      "sha256": "aedbe095b93ce296cbeabee0c84bee494b6336cbf5229aa41c9a3e806daa1932",
+      "sha256": "3944bb8817f383e7db5f3a57c9b8fb9c28ccf33dbfcd4ddf18960301c75859e4",
       "docToken": "zh-scalar-index-overview",
       "revisionId": null
     },
@@ -1088,7 +1088,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "9f9c7fddb80376eaa9af7869fd290b4098936ea95e97fe8af69d020be6639846",
+      "sha256": "08a4e3e604f6e29abd68fc919c21ea4c4c33126ca80af037f44e352a5f55cd57",
       "docToken": "KCIawSSnKiuwBWk0PJ9ci5TYnBS",
       "revisionId": "314"
     },
@@ -1214,7 +1214,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "sha256": "636485441fcfb5321811b2f601ca562d31d6a1dd171c62459c8780c148e48d66",
+      "sha256": "7b36fefe5e3c9b43febd2fe6de8bc85dbe18a628c42360744fb0e71dba3cf236",
       "docToken": "zh-struct-array-limits",
       "revisionId": null
     },
@@ -1226,7 +1226,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/use-array-fields.md",
-      "sha256": "09e380533827cb49f9193126785b1118996e6e8e3fd4a24662a2dfd889f072e9",
+      "sha256": "af76f6739d9c63e8d4597426e0883aa748e215f8cfe9c0c29ec1fb4d5f3b08c7",
       "docToken": "zh-use-array-fields",
       "revisionId": null
     },
@@ -1460,7 +1460,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/text-match.md",
-      "sha256": "4147755463d5bf4d1e26f8cf1473370262a86b71b616f25a6bdba46b18a8426c",
+      "sha256": "e12d0ead73fe60748a3e15ee80098b5e2d216c94faeb45ca49cb54583767e103",
       "docToken": "zh-text-match",
       "revisionId": null
     },
@@ -1790,7 +1790,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "24d7cafc2ceeae2d69695ab502b318d0d9b0756dfec7c9948f40d830b9b20cce",
+      "sha256": "c372894737a919b05221074c14dab0ae054e3984f040124197f8b0781a6746a5",
       "docToken": "M3fWwcqJpimd7YkaoLucY7eBnne",
       "revisionId": "265"
     },
@@ -2456,7 +2456,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/manage-collections.md",
-      "sha256": "205c3d71709e00101ef1d174e1f87448ac449be05896e5cea9281137d98fe8e9",
+      "sha256": "6ae291860bfc5d654046f269c46803ecc069c28b528e8155e804b9fef877776e",
       "docToken": "zh-manage-collections",
       "revisionId": null
     },
@@ -2714,7 +2714,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/scalar-index-overview.md",
-      "sha256": "f58d2020c23015df9683f762dc870f4266c88193bd1ab27655cdfebdeb32783d",
+      "sha256": "86597d69adeb3f054f18c49c10a01ddc7444f4a4199ae8c3e000473234ae25ef",
       "docToken": "zh-scalar-index-overview",
       "revisionId": null
     },
@@ -2738,7 +2738,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "15d2a0d5756ab7af677cc1bd84293236447dcc038e26c5bf24fa948b004d53a0",
+      "sha256": "28e23466c39109a6bb6093346a205b310f4f1d9114fd83335bef7b698c4e96eb",
       "docToken": "KCIawSSnKiuwBWk0PJ9ci5TYnBS",
       "revisionId": "314"
     },
@@ -2864,7 +2864,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "sha256": "2c47fe251defa56207bed669545fd617ee6a18b202751e5ce4d88f647f727c29",
+      "sha256": "b8383774ce6b9e30aee7f1a1e92b8d1eaadc00e2a459cbfc261478900189dc3b",
       "docToken": "zh-struct-array-limits",
       "revisionId": null
     },
@@ -2876,7 +2876,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/use-array-fields.md",
-      "sha256": "1c8bbedd39151501b08dee124bc1eb91f5a108fecc87031903fff5dc79d6bd15",
+      "sha256": "89afd323e182fd65e44ead8c49ac7b59172f4681ade8d1720050d7bd4fa939b0",
       "docToken": "zh-use-array-fields",
       "revisionId": null
     },
@@ -3116,7 +3116,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/text-match.md",
-      "sha256": "3e38b1c28f4cc62eb115e4f95c42ae559d5b54f284cfb0ed6dff4467539c7657",
+      "sha256": "f48d17d6cb6658619be0febdbc1ab882f16b9d5e20b388c25d8ef69923c00605",
       "docToken": "zh-text-match",
       "revisionId": null
     },
@@ -3680,7 +3680,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/monitor-billing-alerts.md",
-      "sha256": "1f6b6ca0af7061c1688d9d716e67bd56439e050775242148a4e74db02372d2de",
+      "sha256": "e1d9b888591830b28e8f8cf542368ac3b583b33e2a371cfd1c4d37cf780efb40",
       "docToken": "VHz6wyqArieXOpkujoRctW0hnng",
       "revisionId": "104"
     },
@@ -3752,7 +3752,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "2cda0f4da3d0babb60fd02338415a1ce159b79f7b9f95d0def9205de342192f1",
+      "sha256": "efc7fb657cb2fc0233e3b2a70fd55f0c08ceeff10c9765d640dc953c79c028fb",
       "docToken": "M3fWwcqJpimd7YkaoLucY7eBnne",
       "revisionId": "265"
     },
@@ -4154,7 +4154,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/projects/manage-projects.md",
-      "sha256": "ced85aa89be0742ef65a3db2094e713128032317e16bc8ea100406f5ad6f28e1",
+      "sha256": "b50ac6f0f667a59b270a63dabced8df92db0343d69b9d5246e542e7c208019b4",
       "docToken": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
       "revisionId": "1075"
     },
