@@ -1,0 +1,13 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: get-started/sample-guide
+  - manual: guides-byoc
+    path: get-started/sample-guide
+metadata:
+  beta: PUBLIC
+  keywords:
+    - sample
+    - cloud
+legacy_feishu:
+  doc_token: doxcnSampleLegacyToken123

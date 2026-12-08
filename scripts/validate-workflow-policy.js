@@ -1421,6 +1421,19 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       if (enReferenceIndex < 0 || enBuildIndex < 0 || enReferenceIndex > enBuildIndex) {
         errors.push(`${file}: English Reference validation must run before the English build`)
       }
+      const cloudDocsJob = workflow.jobs?.cloud_docs_tests
+      const cloudDocsRuns = (cloudDocsJob?.steps || []).map(step => String(step?.run || '').trim()).join('\n')
+      const siteValidationJob = workflow.jobs?.site_validation
+      const siteValidationNeeds = Array.isArray(siteValidationJob?.needs) ? siteValidationJob.needs : []
+      const siteValidationRuns = (siteValidationJob?.steps || []).map(step => String(step?.run || '').trim()).join('\n')
+      if (workflow.jobs?.classify?.outputs?.cloud_docs_tests !== '${{ steps.cloud_docs.outputs.cloud_docs_tests }}' ||
+          cloudDocsJob?.if !== "needs.classify.outputs.cloud_docs_tests == 'true'" ||
+          !/pnpm exec vitest run packages\/docs-tooling\/src\/cloud-docs --pool=forks --isolate --maxWorkers=1/.test(cloudDocsRuns) ||
+          !siteValidationNeeds.includes('cloud_docs_tests') ||
+          siteValidationJob?.env?.CLOUD_DOCS_TESTS_RESULT !== '${{ needs.cloud_docs_tests.result }}' ||
+          !siteValidationRuns.includes('"$CLOUD_DOCS_TESTS_RESULT"')) {
+        errors.push(`${file}: cloud_docs_tests must stay gated by classify.outputs.cloud_docs_tests and wired into site_validation`)
+      }
     }
 
     if (file === 'sync-master-tooling-to-dev.yml') {

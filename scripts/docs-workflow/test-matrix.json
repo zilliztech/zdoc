@@ -2303,6 +2303,24 @@
         "git diff --check"
       ],
       "reason": "Localized zh-CN Guides Fetch routing, pinned-Git assembly, record_id-decoupled active/receipt handoff, Promote unwrapping, and isolated local bare-remote replay preserve strict zh-CN Guides write-boundary isolation and per-page fallback."
+    },
+    {
+      "id": "cloud-docs-core",
+      "paths": [
+        "packages/docs-tooling/src/cloud-docs/**"
+      ],
+      "focusedTests": [
+        "pnpm exec vitest run packages/docs-tooling/src/cloud-docs --pool=forks --isolate --maxWorkers=1"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:typescript-runtime-boundary",
+        "pnpm typecheck",
+        "pnpm test:workflow-matrix",
+        "pnpm test:workflow-policy",
+        "git diff --check"
+      ],
+      "reason": "Cloud-only English guides schema, dual-channel projection/merge compilation, zdoc internal link and zero-image validation, and unified S3/Aliyun OSS image upload CLI."
     }
   ]
 }

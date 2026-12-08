@@ -4043,3 +4043,26 @@ test('shared-docs-promote-guides policy rejects trigger, dry_run, privilege-spli
     fs.rmSync(directory, {recursive: true, force: true})
   }
 })
+
+test('site-validation policy requires the cloud_docs_tests Vitest gate to stay wired into site_validation', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github/workflows')
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'cloud-docs-gate-policy-'))
+  try {
+    fs.cpSync(sourceDirectory, directory, {recursive: true})
+    const file = path.join(directory, 'site-validation.yml')
+    const source = fs.readFileSync(file, 'utf8')
+    const mutated = source.replace(
+      'pnpm exec vitest run packages/docs-tooling/src/cloud-docs --pool=forks --isolate --maxWorkers=1',
+      'echo skipped cloud-docs tests',
+    )
+    assert.notEqual(mutated, source)
+    fs.writeFileSync(file, mutated)
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        'site-validation.yml: cloud_docs_tests must stay gated by classify.outputs.cloud_docs_tests and wired into site_validation',
+      ),
+    )
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
