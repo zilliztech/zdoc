@@ -58,3 +58,11 @@ Zilliz Cloud では、control plane を使用して clusters と関連リソー�
         --header "content-type: application/json" \
         -d '{}'
     ```
+
+{/* openapi-downloads:start */}
+## OpenAPI 仕様
+
+Zilliz Cloud の OpenAPI 仕様（V2）は次のリンクからダウンロードできます。
+
+- [Zilliz Cloud OpenAPI 仕様（V2）](/openapi/zilliz-v2-ja-JP.json)
+{/* openapi-downloads:end */}

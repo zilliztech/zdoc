@@ -91,6 +91,15 @@ const {generateReference: generateCliReference} = requireFromCli('./reference/cl
 const {validateCliDerivationManifest} = requireFromCli('./reference/cli/cliDerivationManifest.js') as {
   validateCliDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
 };
+const {injectOpenApiDownloads, resolveOpenApiDownloadTargets} = requireFromCli('./reference/rest/openapiDownloads.js') as {
+  injectOpenApiDownloads: (content: string, lang: 'en-US' | 'zh-CN' | 'ja-JP') => string;
+  resolveOpenApiDownloadTargets: (options: {
+    site: SiteId;
+    landingPage: string;
+    publication: {contentRoot: string; outputDir: string};
+    localizedTargets?: readonly {lang: string; outputDir: string}[];
+  }) => readonly {relativePath: string; lang: 'zh-CN' | 'ja-JP'}[];
+};
 
 export type DocsToolingCommand = 'fetch' | 'validate' | 'publish';
 
@@ -1221,6 +1230,35 @@ function stagePreservedPublicationFiles(context: CommandContext, replace = false
   }
 }
 
+// The English REST landing page is master-authoritative and carries its
+// download section directly. The Chinese landing page and the docusaurus-i18n
+// Japanese landing page are candidate-derived, so the section is injected into
+// their staged copies on every REST fetch: a source marker is replaced by a
+// sentinel-wrapped block, and a repeated run over an already-injected stage
+// replaces that block instead of appending again.
+function injectStagedRestOpenApiDownloads(context: CommandContext): void {
+  if (context.request.manual !== 'rest') return;
+  const landingPage = context.manual.presentation?.landingPage;
+  if (!landingPage) throw new Error('REST manual presentation is missing its landing page');
+  const publication = context.publication as ManualPublication;
+  const targets = resolveOpenApiDownloadTargets({
+    site: context.request.site,
+    landingPage,
+    publication,
+    localizedTargets: localizedRestTargets(context.request.site, publication),
+  });
+  for (const {relativePath, lang} of targets) {
+    // The preserve-copy step already staged this landing; a miss here is path
+    // drift between the resolver and the publication contract, not a skip.
+    const stagedPath = resolveSecureRepositoryPath(context.stagePath, relativePath, 'Staged REST landing page', {finalKind: 'file'});
+    const content = readSecureFile(context.stagePath, stagedPath, 'Staged REST landing page').toString('utf8');
+    const injected = injectOpenApiDownloads(content, lang);
+    if (injected !== content) {
+      writeSecureAtomicFile(context.stagePath, stagedPath, injected, 'Staged REST landing page', {replace: true});
+    }
+  }
+}
+
 function diagnosticsIdentity(context: CommandContext): PublicationDiagnosticsIdentity {
   return {
     site: context.request.site,
@@ -1392,7 +1430,7 @@ async function validatePublicationFilesystem(
     repository: 'zdoc',
     contentRoots: [publication.outputDir],
     allowedRoutePrefixes: ['/docs', '/img', '/reference'],
-    allowedExactRoutes: ['/'],
+    allowedExactRoutes: ['/', '/openapi/zilliz-v2.json', '/openapi/zilliz-v2-ja-JP.json'],
     allowlist: scopedAllowlist,
   });
   const unreviewed = integrity.findings.filter((finding: {status: string}) => finding.status === 'unreviewed');
@@ -1770,6 +1808,7 @@ async function executeParsedDocsToolingCommand(
     if (publicationDiagnostics) {
       stagePreservedPublicationFiles(fetchContext, true);
       transformStagedMarkdown(fetchContext, selectedAdapters);
+      injectStagedRestOpenApiDownloads(fetchContext);
       await validatePublicationStage(fetchContext, dependencies.integrityAllowlist);
     }
     dependencies.write?.(`fetched ${request.manual}/${request.site} into ${request.stage}`);

@@ -85,3 +85,25 @@ withOverrides({}, (overridePath) => {
 
   assert.deepEqual(result, [])
 }
+
+// Generated reference sidebars start with their landing document. The REST
+// override prepends a category and then flattens the wrappers, which used to
+// push that landing document to the very end of the secondary navigation.
+withOverrides({
+  moveCategory: [{ label: 'Control Plane', prepend: true }],
+  hideCategories: ['V2'],
+  flattenCategories: ['Control Plane'],
+}, (overridePath) => {
+  const result = applyOverrides([
+    { type: 'doc', id: 'api/restful/restful/restful', label: 'RESTful API Reference' },
+    {
+      type: 'category',
+      label: 'V2',
+      items: [
+        { type: 'category', label: 'Control Plane', items: [{ type: 'doc', id: 'cp/a', label: 'A' }] },
+      ],
+    },
+  ], overridePath)
+
+  assert.deepEqual(result.map(item => item.id ?? item.label), ['api/restful/restful/restful', 'cp/a'])
+})

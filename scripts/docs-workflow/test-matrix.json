@@ -7,12 +7,15 @@
         "scripts/build/write-provenance.mjs",
         "scripts/build/write-provenance.test.mjs",
         "scripts/build/localization-input-inventory.test.mjs",
+        "scripts/build/generate-openapi-static-assets.mjs",
+        "scripts/build/generate-openapi-static-assets.test.mjs",
         "packages/docs-tooling/src/validation/localizationInputInventory.mjs",
         ".gitignore"
       ],
       "focusedTests": [
         "node --test scripts/build/write-provenance.test.mjs",
-        "node --test scripts/build/localization-input-inventory.test.mjs"
+        "node --test scripts/build/localization-input-inventory.test.mjs",
+        "node --test scripts/build/generate-openapi-static-assets.test.mjs"
       ],
       "harnesses": [],
       "gates": [
@@ -277,6 +280,12 @@
         "scripts/verify-rest-lifecycle-evidence.mjs",
         "packages/docs-tooling/src/reference/rest/customAttributes.contract.test.js",
         "packages/docs-tooling/src/reference/rest/refGen.next-channel.test.js",
+        "packages/docs-tooling/src/reference/rest/specBundle.js",
+        "packages/docs-tooling/src/reference/rest/specBundle.test.js",
+        "packages/docs-tooling/src/reference/rest/openapiDownloads.js",
+        "packages/docs-tooling/src/reference/rest/openapiDownloads.test.js",
+        "packages/docs-tooling/src/reference/rest/s3Uploader.js",
+        "packages/docs-tooling/src/reference/rest/s3Uploader.test.js",
         "packages/docs-tooling/src/reference/rest/templates/**",
         "packages/docs-tooling/src/reference/rest/templates/reference.mdx",
         "packages/docs-tooling/src/reference/rest/conformance/suites/**",
@@ -287,6 +296,7 @@
       "focusedTests": [
         "node --test packages/docs-tooling/src/reference/rest/integratedSpecBuilder.test.js packages/docs-tooling/src/reference/rest/integratedSpecArtifacts.test.js packages/docs-tooling/src/reference/rest/fragmentCollection.test.js packages/docs-tooling/src/reference/rest/index.integrated-spec.test.js packages/docs-tooling/src/reference/rest/restCompletenessReceipt.test.js packages/docs-tooling/src/reference/rest/restDerivationManifest.test.js packages/docs-tooling/src/reference/rest/refGen.route-scope.test.js packages/docs-tooling/src/reference/rest/specLoader.test.js packages/docs-tooling/src/reference/rest/refGen.next-channel.test.js packages/docs-tooling/src/reference/rest/lifecycle.test.js packages/docs-tooling/src/reference/rest/milvusTargetHygiene.test.js packages/docs-tooling/src/reference/rest/refGen.beta-tier.test.js packages/docs-tooling/src/reference/rest/refGen.availability.test.js",
         "node --test packages/docs-tooling/src/reference/rest/conformance/inventory/inventory.test.mjs",
+        "node --test packages/docs-tooling/src/reference/rest/specBundle.test.js packages/docs-tooling/src/reference/rest/openapiDownloads.test.js packages/docs-tooling/src/reference/rest/s3Uploader.test.js",
         "node --test scripts/rest-upstream/assert-track-projection.test.js",
         "node packages/docs-tooling/src/reference/rest/refGen.plane.test.js",
         "node packages/docs-tooling/src/reference/rest/refGen.lang-filter.test.js",
@@ -936,13 +946,16 @@
       "id": "docs-site-build",
       "paths": [
         "apps/docs/**",
+        "config/applyOverrides.js",
+        "config/applyOverrides.test.js",
         "packages/site-config/**"
       ],
       "focusedTests": [
         "pnpm vitest run apps/docs/src/config/createDocusaurusConfig.test.ts",
         "pnpm vitest run apps/docs/src/config/nginxRedirectRules.test.ts",
         "pnpm test:profiles",
-        "node --test apps/docs/plugins/spa-redirect-map/index.test.js"
+        "node --test apps/docs/plugins/spa-redirect-map/index.test.js",
+        "node --test config/applyOverrides.test.js"
       ],
       "harnesses": [],
       "gates": [],
