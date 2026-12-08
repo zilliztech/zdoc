@@ -1799,10 +1799,37 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       const createIndex = stepIndex('Create Guides v5 generation payload')
       const saveIndex = stepIndex('Save Guides v5 generation')
       const reportIndex = stepIndex('Record Guides cache generation persistence')
-      const publicationStep = steps.find(step => step.name === 'Publish assembled Guides through docs-tooling')
+      const publicationIndex = stepIndex('Publish assembled Guides through docs-tooling')
+      const publicationStep = steps[publicationIndex]
       if (publicationStep?.env?.DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER !== "${{ inputs.site == 'zh-CN' && 'packages/docs-tooling/providers/aliyun-oss-validator.mjs' || '' }}" ||
           publicationStep?.env?.IMAGE_BED_URL !== "${{ inputs.site == 'zh-CN' && vars.ZH_CN_IMAGE_BED_URL || '' }}") {
         errors.push(`${file}: Chinese Guides publication must inject the repository-local Aliyun OSS validator without changing English validation`)
+      }
+      const localizedStageIndex = stepIndex('Stage localized Chinese Guides fallbacks for publication')
+      const normalizeIndex = stepIndex('Normalize Chinese Guides code locale')
+      const normalizeStep = steps[normalizeIndex]
+      const normalizeCommands = executableCommandLines(normalizeStep?.run || '')
+      const normalizeOrdered = commandsAppearInOrder(normalizeCommands, [
+        'set -euo pipefail',
+        'if [[ "$ZDOC_SITE" != "zh-CN" ]]; then',
+        "echo 'Chinese code locale normalization applies to zh-CN only'",
+        'exit 0',
+        'if [[ "$REQUESTED_MODE" == "true" ]]; then',
+        "echo 'Skipping stage-wide code locale normalization for a requested fetch'",
+        'exit 0',
+        'guides_root=tmp/docs-tooling/zh-CN/guides/content/zh-CN',
+        'byoc_root=tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN',
+        'for manual_root in "$guides_root/guides" "$byoc_root/byoc"; do',
+        'pnpm docs-tooling localized-docs backfill-code-rules --root "$guides_root" --include guides --apply',
+        'pnpm docs-tooling localized-docs backfill-code-rules --root "$byoc_root" --include byoc --apply',
+      ])
+      if (normalizeIndex < 0 ||
+          normalizeStep?.if ||
+          normalizeStep?.env?.REQUESTED_MODE !== '${{ inputs.requested_mode }}' ||
+          !normalizeOrdered ||
+          !normalizeCommands.some(line => line.startsWith('[[ -d "$manual_root" ]]')) ||
+          !(localizedStageIndex >= 0 && localizedStageIndex < normalizeIndex && normalizeIndex < publicationIndex)) {
+        errors.push(`${file}: Chinese Guides code locale must be normalized on the assembled stage after every overlay and before publication`)
       }
       if (!(validateIndex >= 0 && validateIndex < selectIndex && selectIndex < createIndex && createIndex < saveIndex && saveIndex < reportIndex)) {
         errors.push(`${file}: Guides v5 generation must follow combined validation and promoted snapshot selection before save and reporting`)
