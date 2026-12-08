@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
+import { cloudReceiptPath } from '../../cloud-docs/core/receipt.ts'
 import { sharedReceiptPath } from '../../shared-docs/core/handoff/source-state.ts'
 import type {
   GitHubPrAdapter,
@@ -707,5 +708,92 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     expect(summary.blocked).toEqual([
       expect.objectContaining({ pageId: 'unverified-page', reason: 'en-provenance-invalid' }),
     ])
+  })
+
+  it('skips zh_only pages with skip-zh-only and schedules cloud_page (guides-byoc + multi-manual publish) via CloudPageReceipt', async () => {
+    const work = await makeTempDir()
+    const root = join(work, 'localized-docs/zh-CN/guides')
+    const devRoot = join(work, 'dev')
+    await seedGroupRoot(root)
+
+    // Page 1: zh_only -> skipped cleanly
+    await mkdir(join(root, 'pages/zh-only-page'), { recursive: true })
+    await writeFile(
+      join(root, 'pages/zh-only-page/page.yaml'),
+      'schema_version: 1\nmode: zh_only\npublish:\n  - manual: guides\n    path: tutorials/zh-only-page\n',
+      'utf8',
+    )
+    await writeFile(join(root, 'pages/zh-only-page/source.md'), '# 仅中文\n\n仅中文说明。\n', 'utf8')
+
+    // Page 2: cloud_page + guides-byoc + dual-manual publish
+    const cloudMdx = makeEnMdx('Cloud BYOC', '# Cloud BYOC\n\n## Overview {#overview}\n\nDeploy BYOC cluster.\n')
+    const strippedCloud = stripEnShell(cloudMdx)
+    if ('errors' in strippedCloud) throw new Error('stripEnShell failed')
+    const cloudChannels = computeChannelDigests(strippedCloud.body)
+    const enPath = 'content/en/byoc/cloud-byoc-guide.md'
+    const receiptRel = cloudReceiptPath('cloud-byoc-guide')
+    const cloudSha = sha256Hex(cloudMdx)
+    await mkdir(dirname(join(devRoot, enPath)), { recursive: true })
+    await mkdir(dirname(join(devRoot, receiptRel)), { recursive: true })
+    await writeFile(join(devRoot, enPath), cloudMdx, 'utf8')
+    await writeFile(
+      join(devRoot, receiptRel),
+      `${JSON.stringify({
+        schema_version: 1,
+        page_id: 'cloud-byoc-guide',
+        master_sha: MASTER_SHA,
+        dev_commit: COMMIT_1,
+        channel: null,
+        source_sha256: sha256Hex('source'),
+        shared_config_sha256: sha256Hex('shared-config'),
+        outputs: [{
+          manual: 'guides-byoc',
+          path: enPath,
+          sha256: cloudSha,
+          channels: { current_sha256: cloudChannels.currentSha256, next_sha256: cloudChannels.nextSha256 },
+        }],
+      }, null, 2)}\n`,
+      'utf8',
+    )
+    await mkdir(join(root, 'pages/cloud-byoc-guide'), { recursive: true })
+    await writeFile(
+      join(root, 'pages/cloud-byoc-guide/page.yaml'),
+      `schema_version: 1
+mode: incremental
+en_source:
+  manual: guides-byoc
+  cloud_page: cloud-byoc-guide
+publish:
+  - manual: guides
+    path: tutorials/cloud-byoc-guide
+  - manual: guides-byoc
+    path: tutorials/byoc/cloud-byoc-guide
+`,
+      'utf8',
+    )
+
+    const fakeGh = new FakeGitHubPrAdapter()
+    const llm = new FakeDraftLlmProvider({
+      responder: unit => unit.maskedEnText.replace('Deploy BYOC cluster.', '部署 BYOC 集群。'),
+    })
+
+    const out = join(work, 'out')
+    const code = await runSchedule(
+      { root, devRoot, out, localeContractRoot: REPO_ROOT, now: '2026-11-27T00:00:00Z' },
+      { write: () => {}, writeError: () => {}, repositoryRoot: work, githubAdapter: fakeGh, llmProvider: llm },
+    )
+    expect(code).toBe(0)
+    expect(fakeGh.pushCalls).toHaveLength(1)
+    expect(fakeGh.createCalls).toHaveLength(1)
+    expect(fakeGh.createCalls[0].headBranch).toBe('translate/zh-guides-cloud-byoc-guide')
+    const summary = JSON.parse(await readFile(join(out, 'schedule-summary.json'), 'utf8')) as ScheduleSummaryFile
+    expect(summary.skipped_pages).toEqual([{ pageId: 'zh-only-page', reason: 'zh-only' }])
+    expect(summary.prs).toHaveLength(1)
+    expect(summary.prs[0]).toMatchObject({ pageId: 'cloud-byoc-guide', action: 'opened' })
+    const baseline = JSON.parse(
+      fakeGh.pushCalls[0].files['localized-docs/zh-CN/guides/pages/cloud-byoc-guide/.baseline.json'],
+    ) as BaselineJson
+    expect(baseline.en_baseline.cloud_page).toBe('cloud-byoc-guide')
+    expect(baseline.en_baseline.manual).toBe('guides-byoc')
   })
 })

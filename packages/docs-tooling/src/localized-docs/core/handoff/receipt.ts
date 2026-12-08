@@ -3,7 +3,7 @@
  * localized zh-CN Guides (`generated/zh-CN/manifests/localized-pages/guides/`).
  */
 import { validatePageId } from '../config.ts'
-import type { PageId } from '../types.ts'
+import type { ManualId, PageId } from '../types.ts'
 import { normalizeLocalizedPageUrl } from './routing.ts'
 import {
   COMMIT_SHA_RE,
@@ -39,6 +39,12 @@ export interface LocalizedReceiptOutput {
   sha256: string
 }
 
+export interface LocalizedReceiptManualOutput {
+  manual: ManualId
+  path: string
+  sha256: string
+}
+
 export interface LocalizedReceipt {
   schema_version: 1
   locale: LocalizedLocale
@@ -47,6 +53,7 @@ export interface LocalizedReceipt {
   page_url: string
   inputs: LocalizedReceiptInputs
   output: LocalizedReceiptOutput
+  outputs?: LocalizedReceiptManualOutput[]
   channel: null | 'next' | 'retire-in-next'
   fetch_run_id: string
   /** Optional reference-only Feishu Base record ID; never used as primary key. */
@@ -61,6 +68,7 @@ export interface LocalizedReceiptExpectation {
 }
 
 const GUIDES_CONTENT_ROOT = 'content/zh-CN/guides/'
+const BYOC_CONTENT_ROOT = 'content/zh-CN/byoc/'
 const FORBIDDEN_GUIDES_HOME_PATHS = new Set([
   'content/zh-CN/guides/home.md',
   'content/zh-CN/guides/home.mdx',
@@ -68,8 +76,19 @@ const FORBIDDEN_GUIDES_HOME_PATHS = new Set([
   'content/zh-CN/guides/index.mdx',
   'content/zh-CN/guides/guides.md',
   'content/zh-CN/guides/guides.mdx',
+  'content/zh-CN/byoc/home.md',
+  'content/zh-CN/byoc/home.mdx',
+  'content/zh-CN/byoc/index.md',
+  'content/zh-CN/byoc/index.mdx',
+  'content/zh-CN/byoc/guides.md',
+  'content/zh-CN/byoc/guides.mdx',
+  'content/zh-CN/byoc/byoc.md',
+  'content/zh-CN/byoc/byoc.mdx',
 ])
-const FORBIDDEN_TOOLS_PREFIX = 'content/zh-CN/guides/tutorials/tools/'
+const FORBIDDEN_TOOLS_PREFIXES = [
+  'content/zh-CN/guides/tutorials/tools/',
+  'content/zh-CN/byoc/tutorials/tools/',
+]
 const SAFE_RUN_ID_RE = /^[^\s\x00-\x1f\x7f]+$/
 
 function assertCondition(condition: unknown, message: string): asserts condition {
@@ -156,18 +175,18 @@ export function localizedReceiptPath(
 }
 
 /**
- * Verifies strict write-boundary isolation for zh-CN Guides localized outputs:
- * - Must be a safe repository-relative `.md` or `.mdx` path under `content/zh-CN/guides/`
- * - Must NOT be the Guides home page (`home.md`, `index.md`, `guides.md`, or `.mdx` variants)
- * - Must NOT fall under `content/zh-CN/guides/tutorials/tools/`
+ * Verifies strict write-boundary isolation for zh-CN Guides / BYOC localized outputs:
+ * - Must be a safe repository-relative `.md` or `.mdx` path under `content/zh-CN/guides/` or `content/zh-CN/byoc/`
+ * - Must NOT be the Guides / BYOC home page (`home.md`, `index.md`, `guides.md`, `byoc.md`, or `.mdx` variants)
+ * - Must NOT fall under `content/zh-CN/{guides,byoc}/tutorials/tools/`
  * - Never permits `content/en/...`, `content/zh-CN/reference/...`, or traversal paths
  */
 export function isAllowedLocalizedGuidesOutputPath(outputPath: unknown): outputPath is string {
   if (!safeHandoffPath(outputPath)) return false
-  if (!outputPath.startsWith(GUIDES_CONTENT_ROOT)) return false
+  if (!outputPath.startsWith(GUIDES_CONTENT_ROOT) && !outputPath.startsWith(BYOC_CONTENT_ROOT)) return false
   if (!/\.mdx?$/.test(outputPath)) return false
   if (FORBIDDEN_GUIDES_HOME_PATHS.has(outputPath)) return false
-  if (outputPath.startsWith(FORBIDDEN_TOOLS_PREFIX)) return false
+  if (FORBIDDEN_TOOLS_PREFIXES.some(prefix => outputPath.startsWith(prefix))) return false
   return true
 }
 
@@ -185,7 +204,7 @@ export function validateLocalizedReceipt(
   assertStrictKeys(
     value,
     ['schema_version', 'locale', 'group', 'page', 'page_url', 'inputs', 'output', 'channel', 'fetch_run_id'],
-    ['reference_record_id'],
+    ['reference_record_id', 'outputs'],
     'LocalizedReceipt',
   )
 
@@ -323,6 +342,42 @@ export function validateLocalizedReceipt(
     typeof output.sha256 === 'string' && SHA256_HEX_RE.test(output.sha256),
     'LocalizedReceipt.output.sha256 must be a 64-char lowercase hex SHA-256',
   )
+
+  if (Object.hasOwn(value, 'outputs') && value.outputs !== undefined) {
+    assertCondition(
+      Array.isArray(value.outputs) && value.outputs.length > 0,
+      'LocalizedReceipt.outputs must be a non-empty array when present',
+    )
+    const seenManuals = new Set<string>()
+    for (const rawEntry of value.outputs) {
+      assertStrictKeys(rawEntry, ['manual', 'path', 'sha256'], [], 'LocalizedReceipt.outputs[]')
+      assertCondition(
+        rawEntry.manual === 'guides' || rawEntry.manual === 'guides-byoc',
+        `LocalizedReceipt.outputs[].manual must be "guides" or "guides-byoc", got "${String(rawEntry.manual)}"`,
+      )
+      assertCondition(
+        !seenManuals.has(rawEntry.manual),
+        `Duplicate manual in LocalizedReceipt.outputs: "${rawEntry.manual}"`,
+      )
+      seenManuals.add(rawEntry.manual)
+      const expectedRoot = rawEntry.manual === 'guides-byoc' ? BYOC_CONTENT_ROOT : GUIDES_CONTENT_ROOT
+      assertCondition(
+        isAllowedLocalizedGuidesOutputPath(rawEntry.path) && rawEntry.path.startsWith(expectedRoot),
+        `LocalizedReceipt.outputs[].path "${String(rawEntry.path)}" must reside under ${expectedRoot}`,
+      )
+      assertCondition(
+        typeof rawEntry.sha256 === 'string' && SHA256_HEX_RE.test(rawEntry.sha256),
+        `LocalizedReceipt.outputs[].sha256 must be a 64-char lowercase hex SHA-256`,
+      )
+    }
+    const primary =
+      (value.outputs as { manual: ManualId; path: string; sha256: string }[]).find(o => o.manual === 'guides') ??
+      (value.outputs as { manual: ManualId; path: string; sha256: string }[])[0]
+    assertCondition(
+      primary.path === output.path && primary.sha256 === output.sha256,
+      'LocalizedReceipt.output must match the primary entry in LocalizedReceipt.outputs',
+    )
+  }
 
   assertCondition(
     value.channel === null || value.channel === 'next' || value.channel === 'retire-in-next',

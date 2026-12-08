@@ -21,9 +21,19 @@ const ROOT_FIELDS = [
   'sections',
 ] as const
 
-const EN_BASELINE_FIELDS = [
+const EN_BASELINE_REQUIRED_FIELDS = [
+  'manual',
+  'dev_commit',
+  'en_path',
+  'manifest_path',
+  'file_sha256',
+  'channels',
+] as const
+
+const EN_BASELINE_ALLOWED_FIELDS = [
   'manual',
   'shared_page',
+  'cloud_page',
   'dev_commit',
   'en_path',
   'manifest_path',
@@ -46,13 +56,14 @@ function checkStrictKeys(
   label: string,
   context: DiagnosticContext,
   errors: LocalizedDocsError[],
+  allowedFields: readonly string[] = requiredFields,
 ): value is Record<string, unknown> {
   if (!isPlainRecord(value)) {
     errors.push(localizedError('BASELINE_INVALID', `${label} must be a JSON object`, context, 1))
     return false
   }
   for (const key of Object.keys(value)) {
-    if (!requiredFields.includes(key)) {
+    if (!allowedFields.includes(key)) {
       errors.push(localizedError('BASELINE_INVALID', `Unknown field in ${label}: ${key}`, context, 1))
     }
   }
@@ -108,19 +119,49 @@ export function parseBaselineJson(
 
   if (Object.hasOwn(parsed, 'en_baseline')) {
     const en = parsed.en_baseline
-    if (checkStrictKeys(en, EN_BASELINE_FIELDS, 'en_baseline', location, errors)) {
-      if (Object.hasOwn(en, 'manual') && en.manual !== 'guides') {
-        errors.push(localizedError('BASELINE_INVALID', 'en_baseline.manual must be "guides"', location, 1))
+    if (checkStrictKeys(en, EN_BASELINE_REQUIRED_FIELDS, 'en_baseline', location, errors, EN_BASELINE_ALLOWED_FIELDS)) {
+      if (Object.hasOwn(en, 'manual') && en.manual !== 'guides' && en.manual !== 'guides-byoc') {
+        errors.push(
+          localizedError('BASELINE_INVALID', 'en_baseline.manual must be "guides" or "guides-byoc"', location, 1),
+        )
       }
-      if (Object.hasOwn(en, 'shared_page')) {
-        if (typeof en.shared_page !== 'string') {
-          errors.push(localizedError('BASELINE_INVALID', 'en_baseline.shared_page must be a string', location, 1))
-        } else {
-          const sharedCheck = validatePageId(en.shared_page, location)
-          if ('errors' in sharedCheck) {
-            errors.push(
-              localizedError('BASELINE_INVALID', `en_baseline.shared_page is invalid: ${sharedCheck.errors[0].message}`, location, 1),
-            )
+      const hasSharedPage = Object.hasOwn(en, 'shared_page')
+      const hasCloudPage = Object.hasOwn(en, 'cloud_page')
+      if (hasSharedPage && hasCloudPage) {
+        errors.push(
+          localizedError(
+            'BASELINE_INVALID',
+            'en_baseline must specify exactly one of "shared_page" or "cloud_page", not both',
+            location,
+            1,
+          ),
+        )
+      } else if (!hasSharedPage && !hasCloudPage) {
+        errors.push(
+          localizedError(
+            'BASELINE_INVALID',
+            'en_baseline must specify either "shared_page" or "cloud_page"',
+            location,
+            1,
+          ),
+        )
+      }
+      for (const sourceField of ['shared_page', 'cloud_page'] as const) {
+        if (Object.hasOwn(en, sourceField)) {
+          if (typeof en[sourceField] !== 'string') {
+            errors.push(localizedError('BASELINE_INVALID', `en_baseline.${sourceField} must be a string`, location, 1))
+          } else {
+            const sourceCheck = validatePageId(en[sourceField], location)
+            if ('errors' in sourceCheck) {
+              errors.push(
+                localizedError(
+                  'BASELINE_INVALID',
+                  `en_baseline.${sourceField} is invalid: ${sourceCheck.errors[0].message}`,
+                  location,
+                  1,
+                ),
+              )
+            }
           }
         }
       }
@@ -303,14 +344,29 @@ export function validateBaselineConsistency(options: {
     )
   }
 
+  if (!pageConfig.en_source) {
+    errors.push(
+      localizedError(
+        'ZH_ONLY_PAGE_HAS_BASELINE',
+        `.baseline.json is forbidden when page.yaml mode is "${pageConfig.mode}"`,
+        location,
+        1,
+      ),
+    )
+    return errors
+  }
+
+  const baselineSourceId = baseline.en_baseline.shared_page ?? baseline.en_baseline.cloud_page
+  const configSourceId = pageConfig.en_source.shared_page ?? pageConfig.en_source.cloud_page
   if (
     baseline.en_baseline.manual !== pageConfig.en_source.manual ||
-    baseline.en_baseline.shared_page !== pageConfig.en_source.shared_page
+    (baseline.en_baseline.shared_page ?? undefined) !== (pageConfig.en_source.shared_page ?? undefined) ||
+    (baseline.en_baseline.cloud_page ?? undefined) !== (pageConfig.en_source.cloud_page ?? undefined)
   ) {
     errors.push(
       localizedError(
         'BASELINE_EN_SOURCE_MISMATCH',
-        `.baseline.json en_baseline (${baseline.en_baseline.manual}/${baseline.en_baseline.shared_page}) does not match page.yaml en_source (${pageConfig.en_source.manual}/${pageConfig.en_source.shared_page})`,
+        `.baseline.json en_baseline (${baseline.en_baseline.manual}/${baselineSourceId}) does not match page.yaml en_source (${pageConfig.en_source.manual}/${configSourceId})`,
         location,
         1,
       ),

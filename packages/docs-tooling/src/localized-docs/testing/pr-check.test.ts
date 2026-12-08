@@ -468,4 +468,178 @@ describe('localized-docs pr-check CLI & command', () => {
       rmSync(dir, { recursive: true, force: true })
     }
   })
+
+  it('validates zh_only pages with dual-manual publish and rejects .baseline.json on zh_only', async () => {
+    const dir = tempDir('localized-zh-only-pr-check-')
+    try {
+      const root = createSampleGroup(dir)
+      const configRoot = root
+      const previewOut = path.join(dir, 'preview')
+      const pageDir = path.join(root, 'pages/aliyun-marketplace')
+      mkdirSync(pageDir, { recursive: true })
+      writeFileSync(
+        path.join(pageDir, 'page.yaml'),
+        `schema_version: 1
+mode: zh_only
+publish:
+  - manual: guides
+    path: tutorials/billing/aliyun-marketplace
+  - manual: guides-byoc
+    path: tutorials/billing/aliyun-marketplace
+metadata:
+  beta: PUBLIC
+`,
+      )
+      writeFileSync(
+        path.join(pageDir, 'source.md'),
+        `# 阿里云市场购买
+
+<include target="saas">
+通过阿里云云市场订阅 SaaS 服务。
+</include>
+
+<include target="paas">
+通过阿里云部署 BYOC 服务。
+</include>
+
+![架构图](https://zdoc-images.zilliz.com.cn/zh-cn/aliyun-arch.png)
+`,
+      )
+
+      let okErr = ''
+      const okCode = await runPrCheck(
+        {
+          root,
+          sharedConfig: configRoot,
+          repositoryRoot: dir,
+          previewOut,
+          imageBedUrl: 'https://zdoc-images.zilliz.com.cn',
+          fetchImpl: async () => new Response(null, { status: 200, headers: { 'content-type': 'image/png' } }),
+        },
+        () => {},
+        text => {
+          okErr += text
+        },
+      )
+      expect(okErr).toBe('')
+      expect(okCode).toBe(0)
+      const report = JSON.parse(readFileSync(path.join(previewOut, 'report.json'), 'utf8'))
+      expect(report.ok).toBe(true)
+      expect(report.pages[0].status).toBe('zh-only-ready')
+      expect(report.checkedImageUrls).toEqual(['https://zdoc-images.zilliz.com.cn/zh-cn/aliyun-arch.png'])
+
+      // Adding forbidden .baseline.json on zh_only fails with ZH_ONLY_PAGE_HAS_BASELINE
+      writeFileSync(path.join(pageDir, '.baseline.json'), makeBaseline('aliyun-marketplace', '# 阿里云市场购买\n'))
+      let errText = ''
+      const badCode = await runPrCheck(
+        {
+          root,
+          sharedConfig: configRoot,
+          repositoryRoot: dir,
+          skipImageReachability: true,
+        },
+        () => {},
+        text => {
+          errText += text
+        },
+      )
+      expect(badCode).toBe(1)
+      expect(errText).toContain('ZH_ONLY_PAGE_HAS_BASELINE')
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('enforces zero-image gate, Amazon S3 rejection, Aliyun OSS allowlist, fork hint, and diff-scoped HEAD reachability', async () => {
+    const dir = tempDir('localized-images-pr-check-')
+    try {
+      const git = (...args: string[]) =>
+        spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8' })
+      expect(git('init', '--quiet', '--initial-branch=master').status).toBe(0)
+      expect(git('config', 'user.name', 'Test').status).toBe(0)
+      expect(git('config', 'user.email', 'test@example.com').status).toBe(0)
+
+      const root = createSampleGroup(dir)
+      const configRoot = root
+      const pageDir = path.join(root, 'pages/aliyun-guide')
+      mkdirSync(pageDir, { recursive: true })
+      writeFileSync(path.join(pageDir, 'page.yaml'), 'schema_version: 1\nmode: zh_only\n')
+      writeFileSync(
+        path.join(pageDir, 'source.md'),
+        '# 阿里云指南\n\n![历史图片](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/legacy.png)\n',
+      )
+      expect(git('add', '.').status).toBe(0)
+      expect(git('commit', '--quiet', '-m', 'base').status).toBe(0)
+      const baseSha = git('rev-parse', 'HEAD').stdout.trim()
+
+      // 1. Add a new Aliyun OSS URL whose HEAD returns 404; unchanged legacy URL must NOT be checked
+      writeFileSync(
+        path.join(pageDir, 'source.md'),
+        '# 阿里云指南\n\n![历史图片](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/legacy.png)\n\n![新图片](https://zdoc-images.zilliz.com.cn/new-missing.png)\n',
+      )
+      expect(git('add', '.').status).toBe(0)
+      expect(git('commit', '--quiet', '-m', 'add-broken-oss').status).toBe(0)
+      const brokenHeadSha = git('rev-parse', 'HEAD').stdout.trim()
+
+      const checkedUrls: string[] = []
+      let jsonOut = ''
+      const unreachableCode = await runPrCheck(
+        {
+          root,
+          sharedConfig: configRoot,
+          repositoryRoot: dir,
+          base: baseSha,
+          head: brokenHeadSha,
+          imageBedUrl: 'https://zdoc-images.zilliz.com.cn',
+          json: true,
+          fetchImpl: async input => {
+            const url = typeof input === 'string' ? input : input.toString()
+            checkedUrls.push(url)
+            return new Response(null, { status: 404 })
+          },
+        },
+        text => {
+          jsonOut += text
+        },
+        () => {},
+      )
+      expect(unreachableCode).toBe(1)
+      expect(checkedUrls).toEqual(['https://zdoc-images.zilliz.com.cn/new-missing.png'])
+      const unreachableReport = JSON.parse(jsonOut)
+      expect(unreachableReport.errors.some((e: { code: string }) => e.code === 'CLOUD_IMAGE_UNREACHABLE')).toBe(true)
+
+      // 2. Reject Amazon S3, relative local image path, and binary image file (+ fork guidance)
+      writeFileSync(
+        path.join(pageDir, 'source.md'),
+        '# 阿里云指南\n\n![S3](https://zdoc-images.s3.us-west-2.amazonaws.com/forbidden.png)\n\n![local](./assets/local.png)\n',
+      )
+      mkdirSync(path.join(pageDir, 'assets'), { recursive: true })
+      writeFileSync(path.join(pageDir, 'assets/local.png'), 'not-really-png')
+
+      let badJson = ''
+      const badCode = await runPrCheck(
+        {
+          root,
+          sharedConfig: configRoot,
+          repositoryRoot: dir,
+          fork: true,
+          imageBedUrl: 'https://zdoc-images.zilliz.com.cn',
+          skipImageReachability: true,
+          json: true,
+        },
+        text => {
+          badJson += text
+        },
+        () => {},
+      )
+      expect(badCode).toBe(1)
+      const badReport = JSON.parse(badJson)
+      const codes = badReport.errors.map((e: { code: string }) => e.code)
+      expect(codes).toContain('CLOUD_UNTRUSTED_IMAGE_URL')
+      expect(codes).toContain('CLOUD_LOCAL_IMAGE_FORBIDDEN')
+      expect(codes).toContain('CLOUD_FORK_IMAGE_OFFLOAD_UNSUPPORTED')
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
 })

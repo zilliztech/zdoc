@@ -4,6 +4,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { filterCodeVariants } from '../adapters/code-variant-filter.ts'
 import { createLocalizedPreprocessAdapter } from '../adapters/md2md.ts'
 import { localizedMdxAdapter } from '../adapters/mdx.ts'
 import { assembleLocalizedPage, detectImportableComponents, extractFirstParagraph, validateChannelTags, validateSourceShell } from '../core/assemble.ts'
@@ -1773,6 +1774,93 @@ https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
       expect(result.preMdxMarkdown).toContain('https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530')
       expect(result.mdx).toContain('in01.ali-cn-hangzhou.vectordb.zilliz.com.cn')
       expect(result.mdx).not.toContain('vectordb.zillizcloud.com')
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('filters <include>/<exclude> and code variants for guides (Cloud) vs guides-byoc (BYOC) and propagates metadata.beta', async () => {
+    const root = tempRoot()
+    try {
+      const sourceMd = `# 计费概览
+
+<include target="saas">
+SaaS 控制台专属说明。
+</include>
+
+<include target="paas">
+BYOC 部署专属说明。
+</include>
+
+\`\`\`python
+# <include target="saas">
+client = "cloud-sdk"
+# </include>
+# <include target="paas">
+client = "byoc-sdk"
+# </include>
+\`\`\`
+`
+      const pageConfig: PageConfig = {
+        schema_version: 1,
+        mode: 'zh_only',
+        publish: [
+          { manual: 'guides', path: 'tutorials/billing-overview' },
+          { manual: 'guides-byoc', path: 'tutorials/billing-overview' },
+        ],
+        metadata: { beta: 'PUBLIC' },
+      }
+      const preprocessAdapter = createLocalizedPreprocessAdapter({ groupRoot: root, hasFragmentsDir: false })
+
+      const saas = await assembleLocalizedPage({
+        pageId: 'billing-overview',
+        sourceMd,
+        groupVariables: {},
+        pageConfig,
+        manual: 'guides',
+        preprocessAdapter,
+        mdxAdapter: localizedMdxAdapter,
+        filterCodeVariants,
+      })
+      expect('errors' in saas).toBe(false)
+      if ('errors' in saas) return
+      expect(saas.mdx).toContain('title: "计费概览 | Cloud"')
+      expect(saas.mdx).toContain('beta: PUBLIC')
+      expect(saas.mdx).toContain('SaaS 控制台专属说明')
+      expect(saas.mdx).not.toContain('BYOC 部署专属说明')
+      expect(saas.mdx).toContain('client = "cloud-sdk"')
+      expect(saas.mdx).not.toContain('client = "byoc-sdk"')
+
+      const byoc = await assembleLocalizedPage({
+        pageId: 'billing-overview',
+        sourceMd,
+        groupVariables: {},
+        pageConfig,
+        manual: 'guides-byoc',
+        preprocessAdapter,
+        mdxAdapter: localizedMdxAdapter,
+        filterCodeVariants,
+      })
+      expect('errors' in byoc).toBe(false)
+      if ('errors' in byoc) return
+      expect(byoc.mdx).toContain('title: "计费概览 | BYOC"')
+      expect(byoc.mdx).toContain('beta: PUBLIC')
+      expect(byoc.mdx).toContain('BYOC 部署专属说明')
+      expect(byoc.mdx).not.toContain('SaaS 控制台专属说明')
+      expect(byoc.mdx).toContain('client = "byoc-sdk"')
+      expect(byoc.mdx).not.toContain('client = "cloud-sdk"')
+
+      const badTags = await assembleLocalizedPage({
+        pageId: 'billing-overview',
+        sourceMd: '# 计费概览\n\n<include target="saas">\n未闭合。\n',
+        groupVariables: {},
+        pageConfig,
+        manual: 'guides',
+        preprocessAdapter,
+        mdxAdapter: localizedMdxAdapter,
+        filterCodeVariants,
+      })
+      expect('errors' in badTags && badTags.errors.some(e => e.code === 'TRANSFORM_CONTENT_MARKUP')).toBe(true)
     } finally {
       rmSync(root, { recursive: true, force: true })
     }

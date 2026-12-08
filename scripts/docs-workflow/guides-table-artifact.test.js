@@ -96,3 +96,63 @@ test('allows an empty en artifact only when all publishable canonical rows in ta
     sourceArtifactSha256: 'c'.repeat(64),
   }), /no files/i)
 })
+
+test('allows an empty zh-CN artifact only when all publishable canonical rows in table/target are cross-path localized-pages', async () => {
+  const workspace = await fs.mkdtemp(path.join(os.tmpdir(), 'guides-table-artifact-localized-'))
+  try {
+    const zhIdentity = {
+      ...identity,
+      site: 'zh-CN',
+      table_name: '工具',
+    }
+    const candidatePath = path.join(workspace, 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json')
+    await fs.mkdir(path.dirname(candidatePath), { recursive: true })
+    await fs.writeFile(candidatePath, JSON.stringify({
+      schema_version: 3,
+      manual: 'guides',
+      records: [
+        {
+          record_id: 'rec-zh-cross',
+          source_kind: 'localized-page',
+          localized_page: {
+            locale: 'zh-CN',
+            group: 'guides',
+            page: 'cross-zh',
+            page_url: 'tutorials/tools/cross-zh',
+            record: 'generated/zh-CN/manifests/localized-pages/guides/cross-zh.json',
+            publish: [{ manual: 'guides', path: 'custom/cross-zh' }],
+          },
+        },
+      ],
+      navigation_records: [
+        {
+          record_id: 'rec-zh-cross',
+          table_id: 'tbl-tools',
+          placement_type: 'canonical',
+          progress: 'Draft',
+          targets: ['zilliz.saas'],
+        },
+      ],
+    }))
+    const output = path.join(workspace, 'artifact')
+    const manifest = await createGuidesTableArtifact({
+      workspace,
+      output,
+      entry: zhIdentity,
+      masterSha: 'a'.repeat(40),
+      devBaselineSha: 'b'.repeat(40),
+      sourceArtifactSha256: 'c'.repeat(64),
+    })
+    assert.equal(manifest.localizedOnlyCrossPath, true)
+    assert.deepEqual(manifest.files, [])
+    await validateGuidesTableArtifact(output, zhIdentity)
+
+    // Non-zh-CN localizedOnlyCrossPath must be rejected
+    manifest.site = 'en'
+    manifest.ownedPath = 'tmp/docs-tooling/en/guides/content/en/guides/tutorials/tools'
+    await fs.writeFile(path.join(output, 'manifest.json'), JSON.stringify(manifest))
+    await assert.rejects(() => validateGuidesTableArtifact(output), /localizedOnlyCrossPath/i)
+  } finally {
+    await fs.rm(workspace, { recursive: true, force: true })
+  }
+})

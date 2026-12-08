@@ -112,6 +112,7 @@ export type PageScheduleDecision =
   | {
       action:
         | 'skip-paused'
+        | 'skip-zh-only'
         | 'skip-manual-silent'
         | 'skip-unchanged'
         | 'skip-pr-up-to-date'
@@ -586,13 +587,21 @@ export function planPageSchedule(input: PageSchedulePlanInput): PageScheduleDeci
   const { pageId, pageConfig, lifecycleState, baseline, newEn, activePr, repo, baseBranch, nowIso } = input
   const branch = translationBranchName(pageId)
 
-  // 1. Paused mode always silently skips
+  // 1. Paused and zh_only modes always silently skip
   if (pageConfig.mode === 'paused') {
     return {
       action: 'skip-paused',
       pageId,
       branch,
       reason: 'paused',
+    }
+  }
+  if (pageConfig.mode === 'zh_only') {
+    return {
+      action: 'skip-zh-only',
+      pageId,
+      branch,
+      reason: 'zh-only',
     }
   }
 
@@ -644,11 +653,13 @@ export function planPageSchedule(input: PageSchedulePlanInput): PageScheduleDeci
 
   // 4. Verify EN provenance
   if (
+    !pageConfig.en_source ||
     !newEn ||
     !newEn.provenance.verified ||
     newEn.provenance.verificationErrors.length > 0 ||
     newEn.provenance.manual !== pageConfig.en_source.manual ||
-    newEn.provenance.sharedPage !== pageConfig.en_source.shared_page ||
+    (newEn.provenance.sharedPage ?? undefined) !== (pageConfig.en_source.shared_page ?? undefined) ||
+    (newEn.provenance.cloudPage ?? undefined) !== (pageConfig.en_source.cloud_page ?? undefined) ||
     sha256Hex(newEn.rawMdx) !== newEn.provenance.fileSha256
   ) {
     const diagnostics = [
@@ -662,7 +673,7 @@ export function planPageSchedule(input: PageSchedulePlanInput): PageScheduleDeci
       reason: 'en-provenance-invalid',
       message:
         diagnostics[0]?.message ??
-        `页面 "${pageId}" 的英文来源凭据（SharedReceipt）缺失或核验失败`,
+        `页面 "${pageId}" 的英文来源凭据（SharedReceipt / CloudPageReceipt）缺失或核验失败`,
       diagnostics,
     }
   }

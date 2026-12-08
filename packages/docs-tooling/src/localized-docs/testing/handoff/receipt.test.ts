@@ -81,23 +81,28 @@ describe('localized-docs handoff receipt & path isolation', () => {
     expect(
       isAllowedLocalizedGuidesOutputPath('content/zh-CN/guides/tutorials/overview.mdx'),
     ).toBe(true)
+    expect(
+      isAllowedLocalizedGuidesOutputPath('content/zh-CN/byoc/tutorials/delete-entities.md'),
+    ).toBe(true)
 
     const forbiddenOutputs = [
       // Cross-site / cross-manual outputs
       'content/en/guides/tutorials/delete-entities.md',
       'content/zh-CN/reference/restful/delete-entities.md',
-      'content/zh-CN/byoc/tutorials/delete-entities.md',
       'i18n/ja-JP/docusaurus-plugin-content-docs/current/guides/delete-entities.md',
-      // Guides home page exclusions
+      // Guides & BYOC home page exclusions
       'content/zh-CN/guides/home.md',
       'content/zh-CN/guides/home.mdx',
       'content/zh-CN/guides/index.md',
       'content/zh-CN/guides/index.mdx',
       'content/zh-CN/guides/guides.md',
       'content/zh-CN/guides/guides.mdx',
+      'content/zh-CN/byoc/home.md',
+      'content/zh-CN/byoc/byoc.mdx',
       // Tools directory exclusion (prevents conflict with zh-CN-reference)
       'content/zh-CN/guides/tutorials/tools/cli.md',
       'content/zh-CN/guides/tutorials/tools/nested/tool.mdx',
+      'content/zh-CN/byoc/tutorials/tools/cli.md',
       // Unsafe / non-markdown paths
       'content/zh-CN/guides/tutorials/delete-entities.json',
       'content/zh-CN/guides/../en/guides/delete-entities.md',
@@ -190,5 +195,33 @@ describe('localized-docs handoff receipt & path isolation', () => {
       validateLocalizedReceipt(makeValidReceipt(), { page_url: 'tutorials/other-page' }),
     ).toThrow(/page_url mismatch/)
     expect(() => parseLocalizedReceipt('{invalid')).toThrow(/Malformed/)
+  })
+
+  it('validates optional multi-manual outputs alongside primary output', () => {
+    const multi = makeValidReceipt({
+      output: { path: 'content/zh-CN/guides/tutorials/delete-entities.md', sha256: SHA_1 },
+      outputs: [
+        { manual: 'guides', path: 'content/zh-CN/guides/tutorials/delete-entities.md', sha256: SHA_1 },
+        { manual: 'guides-byoc', path: 'content/zh-CN/byoc/tutorials/delete-entities.md', sha256: SHA_2 },
+      ],
+    })
+    expect(() => validateLocalizedReceipt(multi)).not.toThrow()
+
+    const wrongPrefix = makeValidReceipt({
+      output: { path: 'content/zh-CN/guides/tutorials/delete-entities.md', sha256: SHA_1 },
+      outputs: [
+        { manual: 'guides', path: 'content/zh-CN/guides/tutorials/delete-entities.md', sha256: SHA_1 },
+        { manual: 'guides-byoc', path: 'content/zh-CN/guides/tutorials/delete-entities.md', sha256: SHA_2 },
+      ],
+    })
+    expect(() => validateLocalizedReceipt(wrongPrefix)).toThrow(/content\/zh-CN\/byoc\//)
+
+    const primaryMismatch = makeValidReceipt({
+      output: { path: 'content/zh-CN/guides/tutorials/other.md', sha256: SHA_1 },
+      outputs: [
+        { manual: 'guides', path: 'content/zh-CN/guides/tutorials/delete-entities.md', sha256: SHA_1 },
+      ],
+    })
+    expect(() => validateLocalizedReceipt(primaryMismatch)).toThrow(/primary entry/)
   })
 })

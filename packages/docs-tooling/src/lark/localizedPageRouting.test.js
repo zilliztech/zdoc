@@ -286,3 +286,49 @@ test('zh-CN Guides preflight permits disjoint SaaS and PaaS Feishu canonical rec
   })
   assert.deepEqual(preflight, { tables: 1, records: 2 })
 })
+
+test('localizedSourceProjection preserves optional publish and validates malformed publish entries', () => {
+  const legacyRecord = {
+    source_kind: 'localized-page',
+    localized_page: {
+      locale: 'zh-CN',
+      group: 'guides',
+      page: 'delete-entities',
+      page_url: 'tutorials/development/delete-entities',
+      inputs_sha256: 'a'.repeat(64),
+      record: 'generated/zh-CN/manifests/localized-pages/guides/delete-entities.json',
+    },
+  }
+  const legacyProjection = localizedRouting.localizedSourceProjection(legacyRecord)
+  assert.equal('publish' in legacyProjection.localized_page, false)
+
+  const publishRecord = {
+    source_kind: 'localized-page',
+    localized_page: {
+      ...legacyRecord.localized_page,
+      publish: [
+        { manual: 'guides', path: 'tutorials/development/delete-entities' },
+        { manual: 'guides-byoc', path: 'tutorials/byoc/delete-entities' },
+      ],
+    },
+  }
+  const publishProjection = localizedRouting.localizedSourceProjection(publishRecord)
+  assert.deepEqual(publishProjection.localized_page.publish, [
+    { manual: 'guides', path: 'tutorials/development/delete-entities' },
+    { manual: 'guides-byoc', path: 'tutorials/byoc/delete-entities' },
+  ])
+
+  for (const badPublish of [
+    [],
+    [{ manual: 'other', path: 'tutorials/a' }],
+    [{ manual: 'guides', path: 'tutorials/a' }, { manual: 'guides', path: 'tutorials/b' }],
+    [{ manual: 'guides', path: '../escape' }],
+  ]) {
+    assert.throws(() =>
+      localizedRouting.validateLocalizedPageIdentity({
+        ...legacyRecord.localized_page,
+        publish: badPublish,
+      }),
+    )
+  }
+})

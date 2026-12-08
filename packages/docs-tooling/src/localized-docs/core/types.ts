@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
 
 export type PageId = string
-export type PageMode = 'incremental' | 'manual' | 'paused'
+export type PageMode = 'incremental' | 'manual' | 'paused' | 'zh_only'
 export type SyncPolicy = 'independent' | 'bilingual_sync'
-export type ManualId = 'guides'
+export type ManualId = 'guides' | 'guides-byoc'
 export type ReleaseChannel = 'current' | 'next' | 'retire-in-next'
 
 export type PageLifecycleState =
@@ -11,6 +11,7 @@ export type PageLifecycleState =
   | 'baseline-missing-error'
   | 'source-missing-error'
   | 'paused'
+  | 'zh-only-ready'
   | 'ready'
 
 export type Variables = Record<string, unknown>
@@ -31,13 +32,28 @@ export interface DiagnosticContext {
   page?: PageId
 }
 
+export interface EnSourceConfig {
+  manual: ManualId
+  shared_page?: string
+  cloud_page?: string
+}
+
+export interface PublishTarget {
+  manual: ManualId
+  path: string
+}
+
+export interface PageConfigMetadata {
+  beta?: string
+}
+
 export interface PageConfig {
   schema_version: 1
   mode: PageMode
-  en_source: {
-    manual: ManualId
-    shared_page: string
-  }
+  en_source?: EnSourceConfig
+  publish?: PublishTarget[]
+  metadata?: PageConfigMetadata
+  bilingual_sync?: boolean
   sync_policy?: SyncPolicy
   notify_on_en_change?: boolean
   pause_reason?: string
@@ -58,21 +74,24 @@ export interface BaselineSection {
   code_blocks: BaselineCodeBlock[]
 }
 
+export interface BaselineEnBaseline {
+  manual: ManualId
+  shared_page?: string
+  cloud_page?: string
+  dev_commit: string
+  en_path: string
+  manifest_path: string
+  file_sha256: string
+  channels: {
+    current_sha256: string
+    next_sha256: string
+  }
+}
+
 export interface BaselineJson {
   schema_version: 1
   page_id: string
-  en_baseline: {
-    manual: ManualId
-    shared_page: string
-    dev_commit: string
-    en_path: string
-    manifest_path: string
-    file_sha256: string
-    channels: {
-      current_sha256: string
-      next_sha256: string
-    }
-  }
+  en_baseline: BaselineEnBaseline
   zh_reviewed: {
     source_sha256: string
     reviewed_pr: number
@@ -165,15 +184,19 @@ export interface AssembleMetadata {
   title_suffix?: string
 }
 
+export type CodeVariantFilterFn = (content: string, targets: string) => string
+
 export interface AssembleInput {
   pageId: PageId
   sourceMd: string
   groupVariables: Variables
   pageConfig: PageConfig
+  manual?: ManualId
   metadata?: AssembleMetadata
   context?: DiagnosticContext
   preprocessAdapter: PreprocessAdapter
   mdxAdapter: MdxAdapter
+  filterCodeVariants?: CodeVariantFilterFn
 }
 
 export interface AssembleOutput {
