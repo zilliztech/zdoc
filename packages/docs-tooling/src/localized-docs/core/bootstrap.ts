@@ -25,6 +25,7 @@ import {
 } from './pr-body.ts'
 import {
   computeChannelDigests,
+  normalizeCodeFenceLang,
   parseStructuredDocument,
   type BlockUnit,
   type ParsedDocStructure,
@@ -594,12 +595,12 @@ function analyzeSectionCodeBlocks(
 
     const findMatchingEnCode = (zhCode: BlockUnit, zhIdx: number): BlockUnit | null => {
       const zhTab = zhCode.tabValue ?? ''
-      const zhLang = zhCode.code?.lang ?? ''
+      const zhLang = normalizeCodeFenceLang(zhCode.code?.lang)
 
-      // 1. Exact tabValue + lang
+      // 1. Exact tabValue + normalized lang
       for (let i = 0; i < enCodes.length; i += 1) {
         if (usedEnIndices.has(i)) continue
-        if ((enCodes[i].tabValue ?? '') === zhTab && (enCodes[i].code?.lang ?? '') === zhLang) {
+        if ((enCodes[i].tabValue ?? '') === zhTab && normalizeCodeFenceLang(enCodes[i].code?.lang) === zhLang) {
           usedEnIndices.add(i)
           return enCodes[i]
         }
@@ -614,11 +615,11 @@ function analyzeSectionCodeBlocks(
           }
         }
       }
-      // 3. Same lang
+      // 3. Same normalized lang
       if (zhLang) {
         for (let i = 0; i < enCodes.length; i += 1) {
           if (usedEnIndices.has(i)) continue
-          if ((enCodes[i].code?.lang ?? '') === zhLang) {
+          if (normalizeCodeFenceLang(enCodes[i].code?.lang) === zhLang) {
             usedEnIndices.add(i)
             return enCodes[i]
           }
