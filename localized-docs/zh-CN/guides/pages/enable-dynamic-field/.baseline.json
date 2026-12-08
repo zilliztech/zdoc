@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "74fffa97f05139a500e82d94ce5421accb2945461942c18ec607761551434ea4",
+    "source_sha256": "85378b8833c403ef9b6c2fcdb7bb12002415c1d87dc808e81072a28ecadd8e5f",
     "reviewed_pr": 1,
     "updated_at": "2026-12-06T07:46:01.818Z"
   },
@@ -166,7 +166,7 @@
     {
       "anchor": "use-json-cast-functions-for-type-conversion",
       "en_sha256": "a102aaa3b8d3fb3871cf9a365256a29d471893b37e7d4a41ea1831898ae07685",
-      "zh_sha256": "4a8e1d0e1f7978c8988b2add44a859c3158cd7c36d136f2f8474304b89ea52ec",
+      "zh_sha256": "9e28a84497203d31af3e4c753d6f50760105f6f83835859e4d2aa4706c510f9b",
       "code_blocks": [
         {
           "lang": "python",

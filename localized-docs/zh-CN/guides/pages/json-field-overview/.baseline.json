@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "0581b24ef651abc329906e7531ee5f0fafb5ecc99409c147fab969c3195ab38f",
+    "source_sha256": "f5c121f875040bf183f7cc66d4ee5945466702e3a4811b96b55e670db7d22878",
     "reviewed_pr": 1,
     "updated_at": "2026-12-06T07:46:06.283Z"
   },
@@ -27,9 +27,9 @@
       "code_blocks": []
     },
     {
-      "anchor": "什么是-json-字段what-is-a-json-field",
+      "anchor": "what-is-a-json-field",
       "en_sha256": "8d60b0c333a0314c5ebd7d54ce930b1cdf2452c5ea0fc1ab7a9bddf0ffe5b4a0",
-      "zh_sha256": "f5ee299013634b81c40562fa92183a620d5eccd8e8968201bbbeaad050d0d808",
+      "zh_sha256": "1b49080c149ca7777c8b17f7446b16c315e0491c6447d9a79226f97da3abb28e",
       "code_blocks": [
         {
           "lang": "json",
@@ -51,9 +51,9 @@
       "code_blocks": []
     },
     {
-      "anchor": "1-define-json-field",
+      "anchor": "define-a-json-field",
       "en_sha256": "7f3820522bc0fa79dd968b68eebcdd5ec974b422c13cfc1e4fa09c2511fa88ef",
-      "zh_sha256": "d30cb6e4f30e0cb53f6966db65b4aa8334e79e612597e81b9bc30ee67b4de367",
+      "zh_sha256": "7b6453210e43ab47d4f1ae0b746f055b282fa2af77811f0181417342772f4a7e",
       "code_blocks": [
         {
           "lang": "python",
@@ -98,9 +98,9 @@
       ]
     },
     {
-      "anchor": "2-insert-data",
+      "anchor": "insert-data",
       "en_sha256": "bb24dcb53e33b1e02599a85e500a4812b72113cf5d296468e7d8a7692789e027",
-      "zh_sha256": "b65d9609fe91a2b1c70b7c6652ce4a7f827ac32b2a2fefa4e27d9c7618d227da",
+      "zh_sha256": "b002e508ece0f40f65f503fe11a772a635064373e1d3e8edb224b4d708648b7e",
       "code_blocks": [
         {
           "lang": "python",
@@ -145,9 +145,9 @@
       ]
     },
     {
-      "anchor": "3-filtering-operations",
+      "anchor": "filtering-operations",
       "en_sha256": "f1f7cdc1e96aaa182048bb702e4d5833aa71feb208217c618e1dddb40b1ff6f5",
-      "zh_sha256": "e075172ffa2a8a2f03c453eeecb36a70ea5b0651922f5bc503d7620dcf0d711d",
+      "zh_sha256": "d10a9c46964850c476473f2f8297573830d45d2605f7b846b4906df42da142d9",
       "code_blocks": [
         {
           "lang": "python",
