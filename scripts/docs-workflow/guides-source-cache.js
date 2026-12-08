@@ -54,11 +54,15 @@ function createSourceCacheManifest({ workspace = process.cwd(), site = 'en', sou
   const snapshot = readSnapshot(snapshotPath)
   const authority = path.join(workspace, 'generated/en/manifests/shared-pages/guides/_publication.json')
   if (site === 'en' && fs.existsSync(authority) && JSON.parse(fs.readFileSync(authority)).cache_eligible !== true) throw new Error('Partial shared publication cannot create a source cache')
+  const cloudAuthority = path.join(workspace, 'generated/en/manifests/cloud-pages/guides/_publication.json')
+  if (site === 'en' && fs.existsSync(cloudAuthority) && JSON.parse(fs.readFileSync(cloudAuthority)).cache_eligible !== true) throw new Error('Partial cloud publication cannot create a source cache')
   const localizedAuthority = path.join(workspace, 'generated/zh-CN/manifests/localized-pages/guides/_publication.json')
   if (site === 'zh-CN' && fs.existsSync(localizedAuthority) && JSON.parse(fs.readFileSync(localizedAuthority)).cache_eligible !== true) throw new Error('Partial localized publication cannot create a source cache')
   const shared = snapshot.records.some(record => record.source_kind === 'shared-page')
+  const cloud = snapshot.records.some(record => record.source_kind === 'cloud-page')
   const localized = snapshot.records.some(record => record.source_kind === 'localized-page')
   let evidence = null
+  let cloudReceipts = null
   let localizedReceipts = null
   if (shared) {
     const publication = require('../../packages/docs-tooling/src/lark/sharedPagePublication')
@@ -89,6 +93,18 @@ function createSourceCacheManifest({ workspace = process.cwd(), site = 'en', sou
       }))
     }
   }
+  if (cloud) {
+    const { loadTypeScript } = require('../lib/load-typescript')
+    const cloudAdapter = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/cloud-docs/adapters/handoff/routing.ts'))
+    const { validateCloudSnapshotRecord } = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/cloud-docs/core/handoff/source-state.ts'))
+    cloudReceipts = new Map()
+    for (const record of snapshot.records) {
+      if (record.source_kind !== 'cloud-page') continue
+      validateCloudSnapshotRecord(record)
+      const pageUrl = record.cloud_page.page_url
+      cloudReceipts.set(pageUrl, cloudAdapter.readCloudReceipt(workspace, record.cloud_page.page, record.cloud_page.publish))
+    }
+  }
   if (evidence?.fallbackIds.size) throw new Error('Partial shared publication cannot create a source cache')
   assertSourceCompleteness({
     manual: 'guides',
@@ -98,6 +114,7 @@ function createSourceCacheManifest({ workspace = process.cwd(), site = 'en', sou
     snapshot,
     sharedReceiptsByRecordId: evidence?.receipts,
     localizedReceiptsByPageUrl: localizedReceipts || undefined,
+    cloudReceiptsByPageUrl: cloudReceipts || undefined,
   })
   const manifest = {
     schemaVersion: 2,
@@ -109,6 +126,7 @@ function createSourceCacheManifest({ workspace = process.cwd(), site = 'en', sou
     files: sourceFiles(sourceDir),
     mediaManifest: mediaManifestFile(mediaManifestPath, sourceDir, snapshot),
     ...(evidence ? {sharedReceipts: Object.fromEntries(evidence.receipts)} : {}),
+    ...(cloudReceipts ? {cloudReceipts: Object.fromEntries(cloudReceipts)} : {}),
     ...(localizedReceipts ? {localizedReceipts: Object.fromEntries(localizedReceipts)} : {}),
   }
   fs.mkdirSync(path.dirname(manifestPath), { recursive: true })
@@ -131,6 +149,7 @@ function validateSourceCache({ site = 'en', sourceDir, snapshotPath, manifestPat
   if (JSON.stringify(actual) !== JSON.stringify(manifest.files)) throw new Error('Source cache is invalid: file manifest mismatch')
   return assertSourceCompleteness({ manual: 'guides', buildEnv: 'uat', rootToken, sourceDir, snapshot,
     sharedReceiptsByRecordId: new Map(Object.entries(manifest.sharedReceipts || {})),
+    cloudReceiptsByPageUrl: new Map(Object.entries(manifest.cloudReceipts || {})),
     localizedReceiptsByPageUrl: new Map(Object.entries(manifest.localizedReceipts || {})) })
 }
 

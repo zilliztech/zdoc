@@ -986,6 +986,155 @@ test('wrapper rejects a replaced output parent and reports recovery debt', () =>
   }
 })
 
+test('wrapper passes --cloudBundle only on EN when the cloud bundle directory exists and includes cloud-pages in sidebars', () => {
+  const cloudBundle = require('../../packages/docs-tooling/src/lark/cloudPageBundle')
+  const fixture = wrapperFixture()
+  try {
+    fs.mkdirSync(path.join(fixture.workspace, cloudBundle.ROOT), { recursive: true })
+    let enArgs = null
+    generateGuidesSidebars({
+      ...fixture,
+      site: 'en',
+      spawnSync(_bin, args) {
+        enArgs = args
+        writeSidebarOutputs(fixture.workspace)
+        return { status: 0, signal: null }
+      },
+    })
+    assert.equal(enArgs.includes('--cloudBundle'), true)
+    assert.equal(enArgs[enArgs.indexOf('--cloudBundle') + 1], cloudBundle.ROOT)
+
+    let zhArgs = null
+    const zhOutputs = sidebarOutputs('zh-CN')
+    generateGuidesSidebars({
+      ...fixture,
+      site: 'zh-CN',
+      spawnSync(_bin, args) {
+        zhArgs = args
+        for (const out of zhOutputs.slice(0, 2)) {
+          fs.mkdirSync(path.join(fixture.workspace, path.dirname(out)), { recursive: true })
+        }
+        fs.writeFileSync(path.join(fixture.workspace, zhOutputs[0]), "module.exports = [{type:'category',key:'category:tutorials/tools',label:'工具',items:[]}]\n")
+        fs.writeFileSync(path.join(fixture.workspace, zhOutputs[1]), 'module.exports = []\n')
+        return { status: 0, signal: null }
+      },
+    })
+    assert.equal(zhArgs.includes('--cloudBundle'), false)
+  } finally {
+    fs.rmSync(fixture.workspace, { recursive: true, force: true })
+  }
+})
+
+test('LarkDocWriter includes cloud-page entries in EN guides and guides-byoc sidebars using publish[].path and active.json links', async () => {
+  const { execFileSync } = require('node:child_process')
+  const cloudBundle = require('../../packages/docs-tooling/src/lark/cloudPageBundle')
+  const DocScraper = require('../../packages/docs-tooling/src/lark/larkDocScraper')
+  const DocWriter = require('../../packages/docs-tooling/src/lark/larkDocWriter')
+  const LarkSourceIndex = require('../../packages/docs-tooling/src/lark/larkSourceIndex')
+  const { createSourceSnapshot } = require('../../packages/docs-tooling/src/lark/sourceSnapshot')
+  const { createRoutingContext } = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
+
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sidebar-writer-'))
+  try {
+    const git = args => execFileSync('git', ['-C', workspace, ...args], { encoding: 'utf8' }).trim()
+    git(['init', '-b', 'master'])
+    git(['config', 'user.email', 'test@example.com'])
+    git(['config', 'user.name', 'Test'])
+
+    const sourceDir = path.join(workspace, 'packages/docs-tooling/src/lark/meta/sources/guides')
+    fs.mkdirSync(sourceDir, { recursive: true })
+    const rootToken = 'root-token'
+    fs.writeFileSync(path.join(sourceDir, `${rootToken}.json`), JSON.stringify({ node_token: rootToken, children: [] }))
+    fs.mkdirSync(path.join(workspace, 'config/guides/en'), { recursive: true })
+    fs.writeFileSync(path.join(workspace, 'config/guides/en/Variables.json'), '{}')
+    fs.mkdirSync(path.join(workspace, 'cloud-docs/guides/pages/cross-cloud'), { recursive: true })
+    fs.writeFileSync(
+      path.join(workspace, 'cloud-docs/guides/pages/cross-cloud/page.yaml'),
+      'schema_version: 1\npublish:\n  - manual: guides\n    path: get-started/cross-cloud\n  - manual: guides-byoc\n    path: tutorials/development/cross-cloud\n',
+    )
+    fs.writeFileSync(
+      path.join(workspace, 'cloud-docs/guides/pages/cross-cloud/source.md'),
+      '---\ntitle: Cross Cloud\nsummary: Cross cloud guide\n---\n\n# Cross Cloud\n\nBody.\n',
+    )
+    git(['add', '.'])
+    git(['commit', '-m', 'init'])
+    const sha = git(['rev-parse', 'HEAD'])
+
+    const cloudUrl = 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cross-cloud'
+    const tables = [{ table_id: 'tbl-dev', name: 'Development' }]
+    const records = [{
+      record_id: 'rec-cloud',
+      base_table_id: 'tbl-dev',
+      base_table_name: 'Development',
+      base_record_index: 0,
+      fields: {
+        Docs: { text: 'Cross Cloud', link: cloudUrl },
+        Slug: 'cross-cloud',
+        Labels: 'Cross Cloud',
+        'Placement Type': 'canonical',
+        Progress: 'Draft',
+      },
+    }]
+    const routingContext = createRoutingContext({
+      site: 'en',
+      records,
+      tables,
+      repositoryRoot: workspace,
+      baselineRoot: workspace,
+      masterCommit: sha,
+      availablePages: [],
+    })
+    const scraper = new DocScraper(rootToken, 'base:*', 'wiki', sourceDir)
+    scraper.records = records
+    scraper.base_tables = tables
+    scraper.routingContext = routingContext
+    const navRoot = scraper.__virtual_source({ nodeToken: rootToken, parentToken: null, title: 'Root', slug: 'root', children: [] })
+    scraper.doc_sources = new Map([[rootToken, navRoot]])
+    fs.writeFileSync(path.join(sourceDir, `${rootToken}.json`), JSON.stringify(navRoot))
+    await scraper.__apply_base_navigation()
+
+    const snapshot = createSourceSnapshot({ manualName: 'guides', buildEnv: 'uat', docSourceDir: sourceDir, baseAppToken: 'app-1', records, routingContext })
+    const snapshotPath = path.join(workspace, 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json')
+    fs.mkdirSync(path.dirname(snapshotPath), { recursive: true })
+    fs.writeFileSync(snapshotPath, JSON.stringify(snapshot, null, 2))
+
+    const { generateCloudSources } = require('./guides-cloud-sources')
+    await generateCloudSources({
+      workspace,
+      baselineRoot: workspace,
+      masterSha: sha,
+      devBaselineSha: sha,
+      snapshotPath,
+      runId: 'sidebar-test',
+    })
+    const handoff = cloudBundle.loadBundle(path.join(workspace, cloudBundle.ROOT), { masterSha: sha, devBaselineSha: sha })
+    const sourceIndex = LarkSourceIndex.load(sourceDir)
+
+    const saasWriter = new DocWriter(rootToken, 'base:*', 'default', sourceDir, null, 'zilliz.saas', true, false, null, null, sourceIndex)
+    saasWriter.cloudBundle = handoff
+    saasWriter.cloudWorkspace = workspace
+    const saasContentRoot = path.join(workspace, 'tmp/docs-tooling/en/guides/content/en/guides')
+    const saasOutDir = path.join(saasContentRoot, 'tutorials')
+    fs.mkdirSync(saasOutDir, { recursive: true })
+    const saasSidebar = await saasWriter.generate_sidebar(saasOutDir, saasContentRoot)
+    saasWriter.destroy()
+
+    const byocWriter = new DocWriter(rootToken, 'base:*', 'default', sourceDir, null, 'zilliz.paas', true, false, null, null, sourceIndex)
+    byocWriter.cloudBundle = handoff
+    byocWriter.cloudWorkspace = workspace
+    const byocContentRoot = path.join(workspace, 'tmp/docs-tooling/en/guides-byoc/content/en/byoc')
+    const byocOutDir = path.join(byocContentRoot, 'tutorials')
+    fs.mkdirSync(byocOutDir, { recursive: true })
+    const byocSidebar = await byocWriter.generate_sidebar(byocOutDir, byocContentRoot)
+    byocWriter.destroy()
+
+    assert.equal(JSON.stringify(saasSidebar).includes('"get-started/cross-cloud"'), true)
+    assert.equal(JSON.stringify(byocSidebar).includes('"tutorials/development/cross-cloud"'), true)
+  } finally {
+    fs.rmSync(workspace, { recursive: true, force: true })
+  }
+})
+
 test('manifest open aggregates a read failure with descriptor close failure', () => {
   const fixture = wrapperFixture()
   const { openManifestIdentity } = require('./generate-guides-sidebars')

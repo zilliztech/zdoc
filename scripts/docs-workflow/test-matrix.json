@@ -2320,7 +2320,7 @@
         "pnpm test:workflow-policy",
         "git diff --check"
       ],
-      "reason": "Cloud-only English guides schema, dual-channel projection/merge compilation, zdoc internal link and zero-image validation, unified S3/Aliyun OSS image upload CLI, PR validation (pr-check), atomic image offload (offload-images), and Feishu import/equivalence verification CLI (import-feishu, verify-migration, SaaS/BYOC diff, faqs H2 splitter, Feishu link rewriter, 5-axis equivalence diff)."
+      "reason": "Cloud-only English guides schema, dual-channel projection/merge compilation, handoff routing/fetch-build, zdoc internal link and zero-image validation, unified S3/Aliyun OSS image upload CLI, PR validation (pr-check), atomic image offload (offload-images), and Feishu import/equivalence verification CLI (import-feishu, verify-migration, SaaS/BYOC diff, faqs H2 splitter, Feishu link rewriter, 5-axis equivalence diff)."
     },
     {
       "id": "cloud-docs-pr-workflows",
@@ -2335,11 +2335,36 @@
       ],
       "harnesses": [],
       "gates": [
+        "pnpm test:typescript-runtime-boundary",
+        "pnpm typecheck",
         "pnpm test:workflow-policy",
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
       "reason": "Two-stage trusted-isolated PR image offload bot (read-only prepare without secrets -> workflow_run on trusted master with CLOUD_DOCS_IMAGE_BOT_TOKEN and atomic --force-with-lease CAS push), read-only cloud-docs-validate required PR check (no top-level paths filter, in-job detect-changes.cjs, zero-image gate, publish[].path warning, 14-day dual-manual x dual-channel preview artifact), and VS Code/Cursor native Cmd+V paste-to-assets settings."
+    },
+    {
+      "id": "cloud-pages-fetch-routing",
+      "paths": [
+        "packages/docs-tooling/src/lark/cloudPageBundle*",
+        "scripts/docs-workflow/guides-cloud-sources*"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/lark/cloudPageBundle.test.js scripts/docs-workflow/guides-cloud-sources.test.js",
+        "pnpm exec vitest run packages/docs-tooling/src/cloud-docs --pool=forks --isolate --maxWorkers=1"
+      ],
+      "harnesses": [
+        "pnpm test:replay:shared-pages",
+        "pnpm test:replay:localized-pages"
+      ],
+      "gates": [
+        "pnpm test:typescript-runtime-boundary",
+        "pnpm typecheck",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Transitional mixed-source EN Guides Fetch routing (`page_url` binding, `page.yaml` `publish` override, `CLOUD_FEISHU_DUPLICATE` fail-closed conflict guard), WP14 write guards (`OWNERSHIP_REVERTED` / `OWNERSHIP_WRITE_DENIED`), pinned masterCommit build, and single-page fallback."
     }
   ]
 }
