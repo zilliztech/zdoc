@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "00f156062cf5f832870051caffc3bd1ff8925d850e36d3f19dc70d943d2a2fd1",
+    "source_sha256": "da4b8ff0ea05d14bf9add52dbec379c73fd445d3a3876e5b9f450162f075557d",
     "reviewed_pr": 1,
     "updated_at": "2026-12-06T07:46:06.831Z"
   },
@@ -27,63 +27,63 @@
       "code_blocks": []
     },
     {
-      "anchor": "索引类型概览json-index-syntax",
+      "anchor": "json-index-syntax",
       "en_sha256": "2982e4844af121a8930042b0e7e96d6ce267fa0ede6ad17c18807bf72f097bc9",
-      "zh_sha256": "797c88bd319bb9dfe415f5aef254302c49b36a1c74c3e700e028152c54b23249",
+      "zh_sha256": "7b4b74f4d55911fa3e346d0792dc935fd2861834803c48cb9f323fc3c4527fea",
       "code_blocks": []
     },
     {
-      "anchor": "理解-cast-typesupported-cast-types",
+      "anchor": "understand-cast-types",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "ef64c8ef66f8cf96cdc884f765efa7323bc2fb090f392be53ad08506171eab6f",
+      "zh_sha256": "2e05a1693606b2d80e09bbe4349cf2b6537e8158d0765e3e61e77f32f70d620d",
       "code_blocks": []
     },
     {
-      "anchor": "选择索引类型choose-an-index-type",
+      "anchor": "choose-an-index-type",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "bb8f3a38d31d7939020a1e316e937007ab4341eace5206ba6502f930d46fbd87",
+      "zh_sha256": "758825af924613616cd797944830e8ee6a4568b04476d3ffd04dc41b913ccb4e",
       "code_blocks": []
     },
     {
-      "anchor": "autoindexautoindex",
+      "anchor": "autoindex",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "ca19cf91beaed356c34e72e6f01ffad0855ef7ec21ea31feabedc8adbd6b63e7",
+      "zh_sha256": "a392e3e8010f60832c5873065366ec72f0b9490ceca0231ebecb9fc2a0bbca44",
       "code_blocks": []
     },
     {
-      "anchor": "invertedinverted",
+      "anchor": "inverted",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "8de80a92890841be677a8309069bd98c44baf78880b24f361334188e74355d42",
+      "zh_sha256": "a6b29d1178eb0c08bd16b8f4485d8b9cdb3e83a5efdd7f7195c8f38ba6c2344a",
       "code_blocks": []
     },
     {
-      "anchor": "stlsortstlsort",
+      "anchor": "stl_sort",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "d2b0fdfd15735ad972ef431cccec669f779fd9ab850219f391c5c500bfaab915",
+      "zh_sha256": "549a320d9d0c8abb2070695cab7fef95725880846dd9704fbdb6678705b1630c",
       "code_blocks": []
     },
     {
-      "anchor": "bitmapbitmap",
+      "anchor": "bitmap",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "830f1fcd1da171faa0134cb3f7e347e980c632824cb8052882cb8baa1edca012",
+      "zh_sha256": "c7390619d031a7b1ebb9fffbdadadd0b1e7d8601a37619d37803427a6f5e1239",
       "code_blocks": []
     },
     {
-      "anchor": "兼容性参考compatibility-reference",
+      "anchor": "compatibility-reference",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "4cb58d7aaa32e46bc444a4e2903664fa7c8fec7ffad17c9a66eb268e51f73733",
+      "zh_sha256": "fd49d9134ef80b5ad8d1969a089ce323ee913f1960e137d873b0c37b3fde815e",
       "code_blocks": []
     },
     {
-      "anchor": "创建-json-索引create-json-index",
+      "anchor": "create-a-json-index",
       "en_sha256": "b1aeb1c00ba32518eb7f7173b6cb5462e16333159e13bfa2f37c6b08e823605a",
-      "zh_sha256": "4b35ad5f10f7b37472eb2e3c3c8b6f7c1d262b2309b4dfc76b0e8178b59f51e8",
+      "zh_sha256": "e3a30f0ef33849a7ecdaeca4ac4a6562e9eae79ba51b36e54ae78777d1a16460",
       "code_blocks": []
     },
     {
-      "anchor": "样例-json-结构example-json-structure",
+      "anchor": "sample-json-structure",
       "en_sha256": "bf4db47a308e911c9a48816f8b84699c09f48a125d63783ada9fe9f97ea14412",
-      "zh_sha256": "2b2e4b362e08baa431c0f08716a25f4c9610d21f646fb8d8c71a39777cab60d6",
+      "zh_sha256": "c9b2cae799c41bdec58654a431c666ede475d4e2a287281ba75bcc0386e9c3a9",
       "code_blocks": [
         {
           "lang": "json",
@@ -93,9 +93,9 @@
       ]
     },
     {
-      "anchor": "基础设置basic-setup",
+      "anchor": "basic-setup",
       "en_sha256": "63c3697bd576867b15255b82b9a4d9c1a370091459c692460f7ae90d4f724812",
-      "zh_sha256": "1244629f6b991aefb8c9c78f01ef2a3f68ec3e9707df193c5032e0598cc933b9",
+      "zh_sha256": "89898da6ca93edef30ec341bd58ca7966203c5afd57b060b801b9ed2de93d1cc",
       "code_blocks": [
         {
           "lang": "python",
@@ -180,9 +180,9 @@
       ]
     },
     {
-      "anchor": "示例-1使用-autoindex-为顶层-key-建索引example-1-index-a-simple-json-key",
+      "anchor": "example-1-index-a-top-level-key-with-autoindex",
       "en_sha256": "90320cf64c0841541eb9b11be41b69307b2feda7d8c21ab603935c48073d6833",
-      "zh_sha256": "c12c702533f6747aa34b2304946f8f5479eecf21a49c68d5039de845af5e5452",
+      "zh_sha256": "a0bea8876eb89517d41b3b26d4a34c7acee7bee1109c4812b2bdd39ddfd018e7",
       "code_blocks": [
         {
           "lang": "python",
@@ -227,9 +227,9 @@
       ]
     },
     {
-      "anchor": "示例-2为嵌套-key-建索引example-2-index-a-nested-key",
+      "anchor": "example-2-index-a-nested-key",
       "en_sha256": "61bcd84fddc7680ccf3b02b7cc18ccf2dcf13474aa0e8bf2d7aea076cd754e1c",
-      "zh_sha256": "7f54be7bc11f7fe139390fe532407b9028a7c6d8bdc2df62241778a89e077672",
+      "zh_sha256": "6ef39268478cded60f42c98d9dccd68775ee179adc9ea2a6fe956ddcfe5ec53d",
       "code_blocks": [
         {
           "lang": "python",
@@ -274,9 +274,9 @@
       ]
     },
     {
-      "anchor": "示例-3使用-stlsort-执行范围查询example-3-range-queries-with-stlsort",
+      "anchor": "example-3-range-queries-with-stlsort",
       "en_sha256": "f78a4ffe9e5dfd3b605fa211c055396ced4686ab13db4fa41bc2e36705adaaf1",
-      "zh_sha256": "b58c206cdf20832ac6fca83bc7da7819485baf88073829270191276060b782e9",
+      "zh_sha256": "373993cd19f11f5fb92ac7d725071e542429643029f399d8ce041254ec46c674",
       "code_blocks": [
         {
           "lang": "python",
@@ -321,9 +321,9 @@
       ]
     },
     {
-      "anchor": "示例-4使用-bitmap-执行等值查询example-4-equality-queries-with-bitmap",
+      "anchor": "example-4-equality-queries-with-bitmap",
       "en_sha256": "c7727899103e3a0b4c85c42784d227fdfb515e227c02398819ead9b70c24b342",
-      "zh_sha256": "6b7f97ac9277f000daa54680dd88b11c467ba37e7ad9bd7d8fd48664d84f7247",
+      "zh_sha256": "f5924d296e369d060a5b907bb562d8ced5b970174d2ee91b986a65e227b965c5",
       "code_blocks": [
         {
           "lang": "python",
@@ -368,9 +368,9 @@
       ]
     },
     {
-      "anchor": "示例-5在建索引时转换数据类型example-3-convert-data-type-at-index-time",
+      "anchor": "example-5-convert-data-type-at-index-time",
       "en_sha256": "abbdc5564d413e88700b4f969130b5c483121f5738f4b12d33ac32e640461073",
-      "zh_sha256": "625809a2a42dfffc76dc7509a6b997bfd48645a971aa0216ffab7502ce0d77de",
+      "zh_sha256": "8dea50cf2bf5c88a4a5f021c2ae5793939aacb17dc7f981bd72f235728e9a00e",
       "code_blocks": [
         {
           "lang": "python",
@@ -415,9 +415,9 @@
       ]
     },
     {
-      "anchor": "示例-6为整个-json-对象建索引example-4-index-entire-objects",
+      "anchor": "example-4-index-entire-objects",
       "en_sha256": "1a27267313e85adfe0db45cc938ba8598746c91782bc270dcfc210d9d7372c23",
-      "zh_sha256": "c1e5359f57f98c6e2a8673c673aca5272a682e2177bab7948faf690b4dd5fcd0",
+      "zh_sha256": "56edaf42d203092dc247dae4e6f6c67943e4f15112f2f38c6017b2592dae4e43",
       "code_blocks": [
         {
           "lang": "python",
@@ -502,9 +502,9 @@
       ]
     },
     {
-      "anchor": "应用索引apply-index-configuration",
+      "anchor": "apply-the-index",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "b047b61f30463a2b1527423a988d11fbbca568aae12eae023aef5da9c0214ada",
+      "zh_sha256": "e77ad340c2e70447dadf480ce53e51ae4a7cd3ff53093dd0cb12848a8cb750e0",
       "code_blocks": [
         {
           "lang": "python",
@@ -594,39 +594,39 @@
       ]
     },
     {
-      "anchor": "faqfaq",
+      "anchor": "faq",
       "en_sha256": "6e06ecef17e9f14f788105308cd0c874168b4f781e770342bd3c5e00ad78e7b6",
-      "zh_sha256": "4d1bb263af4df68961c8e8aeb74f2658d63329d709ab19cbb0f1c3549ada2521",
+      "zh_sha256": "0221597ee292ba78e4aaa0781ff7920112ac8f154d86764ff75835a272b1c2ae",
       "code_blocks": []
     },
     {
-      "anchor": "如何在-autoindex-和显式索引类型之间选择how-do-i-choose-between-autoindex-and-an-explicit-index-type",
+      "anchor": "how-do-i-choose-between-autoindex-and-an-explicit-index-type",
       "en_sha256": "b259a00c6790346d4e18f031f5061b9419517dbcca51860a67e6dbba68b87773",
-      "zh_sha256": "76d01d65840ab64974afcf762a36a4a59686bd9356dbdc92e0b99f478b907d40",
+      "zh_sha256": "d4fd00a1b92fdfeb6c77fb04bbd8a60ebd5b4f7a73878c5ddafa70000914cac3",
       "code_blocks": []
     },
     {
-      "anchor": "如果查询过滤表达式使用的类型不同于索引的-cast-type会发生什么what-happens-if-a-querys-filter-expression-uses-a-different-type-than-the-indexed-cast-type",
+      "anchor": "what-happens-if-a-querys-filter-expression-uses-a-different-type-than-the-indexed-cast-type",
       "en_sha256": "916e0830214d5572b2418c4b18eafdd7a234f12f834a2a6746fd0826e89e62e4",
-      "zh_sha256": "c9d252b1fcaee69b83bd140a043f8c80fbab91412ab110236d5fc0a0fd8e9dc0",
+      "zh_sha256": "7bfc0b801b4c75accc23768b001c9085d87590e25c07142d7efc71d35ae850be",
       "code_blocks": []
     },
     {
-      "anchor": "如果不同-entity-中的同一个-json-key-存在不一致的数据类型会发生什么when-creating-a-json-index-what-if-a-json-key-has-inconsistent-data-types-across-different-entities",
+      "anchor": "when-creating-a-JSON-index-what-if-a-JSON-key-has-inconsistent-data-types-across-different-entities",
       "en_sha256": "12efdc15755bbe65c6e683bc339315c41554f2533cea0a6aabfc3064c9e8f2c1",
-      "zh_sha256": "d246c6bebd77cdb247b1aef2a8b5340030ea20e51fbd4d7d778d2ccccf2f1e7f",
+      "zh_sha256": "30a886bdaedb0df54336fdc324c0ed7ebf1cad46926e04de6c6e877e545cc3ca",
       "code_blocks": []
     },
     {
-      "anchor": "可以在同一个-json-key-上创建多个索引吗can-i-create-multiple-indexes-on-the-same-json-key",
+      "anchor": "can-I-create-multiple-indexes-on-the-same-JSON-key",
       "en_sha256": "558a91d723c41a3b714fb61d9035b9425f2e27d261a2c854d6d448e00be86950",
-      "zh_sha256": "ef95ac242ab95bc4215b15d8e01cc7932e1ea1a26bad507f7b7866d7f000de21",
+      "zh_sha256": "11ace62fff5041a2a17e527910d8aedf234ffb1bd97b1b8173e4075c8d6c5f12",
       "code_blocks": []
     },
     {
-      "anchor": "如何调整-autoindex-的-bitmap-与-stlsort-分界阈值how-do-i-tune-autoindexs-bitmap-vs-stlsort-threshold",
+      "anchor": "how-do-i-tune-autoindexs-bitmap-vs-stl_sort-threshold",
       "en_sha256": "f03d4d1a52f5e011d7af2e5dd5c2ac2bfd8a4f4005f9b8b1fe6a43af5e4067fa",
-      "zh_sha256": "4d8d22481ca7392e6a46a154c0a45ef13cd9502be91b169d44f9639b866bce49",
+      "zh_sha256": "62577fded1688879c2f2ab275ad2b880960b8fb34e8e10863a20502e42efe605",
       "code_blocks": [
         {
           "lang": "python",

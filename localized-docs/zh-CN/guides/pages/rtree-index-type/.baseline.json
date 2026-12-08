@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "0b3bab2baa439fa198d2222a6fd666a25bcabfc85f2c5428b747984e30c9cd8b",
+    "source_sha256": "2b056ea446bd2959eb255474231293b2696087a803f5499d1d019799cfd51dca",
     "reviewed_pr": 1,
     "updated_at": "2026-12-06T01:53:15.194Z"
   },
@@ -45,9 +45,9 @@
       "code_blocks": []
     },
     {
-      "anchor": "create-rtree-index",
+      "anchor": "create-an-rtree-index",
       "en_sha256": "d91b6fadaab369d01e50cce246b353f474abfa53bb4ddf8238dd8cb05592ddcd",
-      "zh_sha256": "b72ea9831d25a2b67c2663826c67e2ccc00751f6edbd7b8e04c7fb2ef89c79f2",
+      "zh_sha256": "a3b53ad4bce957a9eed0214627f7753df33c4ab45b8bca4926f93d6f75c3a33b",
       "code_blocks": [
         {
           "lang": "python",
@@ -135,9 +135,9 @@
       ]
     },
     {
-      "anchor": "vector-search-and-spatial-filter",
+      "anchor": "example-2-vector-search-spatial-filter",
       "en_sha256": "bedc16df0ba3dccac800f26043fdb405d12238b1f0a9351c8cbe5596c0a92e4e",
-      "zh_sha256": "e2a8b349c642b8f72b6f2b06cb9121bdf4fc72cd5bb143c925ce5eb9aa38479b",
+      "zh_sha256": "dd8c223e232b03d7590b8ff5d1ad584f9679d88f19be8191d03bfbb010718b81",
       "code_blocks": [
         {
           "lang": "python",
