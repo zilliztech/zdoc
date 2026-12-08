@@ -39,7 +39,7 @@ let config = ConnectConfig::new()
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `uri` | `String` | `"http://localhost:19530"` | Milvus 服务器的 URI，例如 `http://localhost:19530`。 |
+| `uri` | `String` | `"http://localhost:19530"` | 连接 URI。对于 Zilliz Cloud，请使用以下三个 Cloud Endpoint 之一：`https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`（Dedicated 集群）、`https://{project-id}.{region}.api.zillizcloud.com`（用于按需计算的项目 Endpoint），或 `https://{global-cluster-id}.global-cluster.vectordb.zillizcloud.com`（全球集群）。 |
 | `token` | `Option<String>` | `None` | 形式为 `username:password` 的访问令牌，在作为 gRPC `authorization` 元数据发送前会进行 base64 编码。显式设置的令牌优先于 `username` 和 `password`。 |
 | `username` | `Option<String>` | `None` | 与 `password` 一起构成身份验证凭据的用户名。 |
 | `password` | `Option<String>` | `None` | 与 `username` 一起构成身份验证凭据的密码。 |
