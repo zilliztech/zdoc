@@ -98,6 +98,14 @@ It adds **no** page body, no `content/` file and no `manual.yaml` registration. 
 decides the published slug and registers the page in `manual.yaml`. Closing the PR is a complete
 reject: nothing else changed.
 
+Two guards keep a drafted new page from becoming a silent orphan. The validating build runs with
+`--require-registered-content`, so `content/` may only hold files `cloud_pages` or `transforms`
+declare and a branch with an unregistered new page cannot merge green. If one still merges, the
+`shared-docs-cloud-pages-register` workflow reads the committed `cloud-pages-adjudication.json`
+after the merge and opens a registration PR with the missing `cloud_pages` entries (same file
+name, same channel; it never edits `content/`). Merging that PR is what lets the next publication
+include the page.
+
 If the proposed page path is wrong for product reasons, edit the `cloud_pages` keys in the PR before
 merging. The logical path becomes the page identity, so a rename after merge is a different page.
 

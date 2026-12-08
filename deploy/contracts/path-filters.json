@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "precedence": [
     "japaneseLocalization",
     "canonicalEnglishTools",
@@ -171,6 +171,8 @@
         ".github/workflows/shared-docs-proposals-adjudicate.yml",
         ".github/workflows/_shared-docs-adjudicate-apply.yml",
         "scripts/docs-workflow/shared-docs-adjudicate-proposals*",
+        ".github/workflows/shared-docs-cloud-pages-register.yml",
+        "scripts/docs-workflow/shared-docs-cloud-pages-register*",
         "scripts/lib/cloud-adjudication-state.js"
       ],
       "checks": [
@@ -221,7 +223,8 @@
         ".github/workflows/shared-docs-cloud-discovery.yml",
         "scripts/translation/**",
         ".github/workflows/shared-docs-proposals-adjudicate.yml",
-        ".github/workflows/_shared-docs-adjudicate-apply.yml"
+        ".github/workflows/_shared-docs-adjudicate-apply.yml",
+        ".github/workflows/shared-docs-cloud-pages-register.yml"
       ],
       "checks": [
         "build:en",
