@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "manage-collections",
-    "dev_commit": "084d70306588d3f38073e569daf5ee40711d9097",
+    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
     "en_path": "content/en/guides/tutorials/development/collection/manage-collections.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/manage-collections.json",
-    "file_sha256": "f8664b72cdf7346b53f89df0d086575a78a0c1cebfa3108e3993255cac805f05",
+    "file_sha256": "9b97cde7d42556facb8345e5991aebac357e9643a0723ede3ae4894004ee9eca",
     "channels": {
-      "current_sha256": "242a4e134e3291fa7caba9fafa6f1d672c4adb25f011c5baf4f2e3d4e331a194",
-      "next_sha256": "55ad42aa98fc0407fa14234a0573fb61f98c10bbe3cb860878017eeb3956ee85"
+      "current_sha256": "d6b83251925b847608c7ad776fd44816c7eba3f206376b24045d54e3beae685c",
+      "next_sha256": "d6b83251925b847608c7ad776fd44816c7eba3f206376b24045d54e3beae685c"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "69f7f58afaa2475e166973d82d036a606c30944e8246d9e28d056ba07f7265bf",
+    "source_sha256": "1edd41439901d749df5c4d04c7c405f3d59ab32fbeec9dc532487ab95fd1aae0",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-07T00:12:57.186Z"
+    "updated_at": "2026-12-08T00:11:38.203Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -46,7 +46,7 @@
     },
     {
       "anchor": "index",
-      "en_sha256": "acf622f1e6467554d7e2a5d9f424637de8e3ac5949dc09fe05d3e51ac61a44a5",
+      "en_sha256": "b299bfc79a9e90095fb93bb875587ae0c148e5b0e77a89bf8d7dc0d0a3f7498d",
       "zh_sha256": "b5bf52e3e1ee4ffd469ce6e48b316e5702ad6d884f31ccbf88ce16db276f1abe",
       "code_blocks": []
     },
@@ -70,8 +70,8 @@
     },
     {
       "anchor": "search-and-query",
-      "en_sha256": "64d80b6752a2fedd98a67efd87c2b3f277c723c9972f960300f6908623c20d33",
-      "zh_sha256": "cc3cfa5bee5cc84e8bcd4fd9d7c19b88662186f1523749e28a4864aef2c98175",
+      "en_sha256": "c8d5efa9859a7abe6188b84c7ac42e64f9347134425e476389c31219e99e30b7",
+      "zh_sha256": "3172ff7d17ea4d357edc75a1058664f18b393a9266ffe36557f28db1ab743a6a",
       "code_blocks": []
     },
     {
@@ -100,7 +100,7 @@
     },
     {
       "anchor": "consistency-level",
-      "en_sha256": "b453062c4fecdc404a520a1d7f2b0b5ac7244eb4469d55b99cad498d2a4cb4f8",
+      "en_sha256": "7b12a7095f47b503afe046228e81e1b633e960fbdf836bcc11fa63d609ce8b07",
       "zh_sha256": "ebbce04410984c6ae03c72350e4789529c555b5cc85e40f643b9af7caf39503a",
       "code_blocks": []
     },
