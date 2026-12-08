@@ -4,25 +4,25 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "basic-filtering-operators",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
     "en_path": "content/en/guides/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/basic-filtering-operators.json",
-    "file_sha256": "2eb691ea79381f61a3a7ff84c5d31512a3bd0e55f8b3c43a946a1c36ff3b7483",
+    "file_sha256": "62e8879427da6ebd9ee3cce1a8f23e6eb5762c1aeee2ac1dfb9cc71c3bdb1cf4",
     "channels": {
-      "current_sha256": "88aa981ef9d5fd74b0ed243af47a36edc265cb114a3ac2f336d20be7f5e518ec",
+      "current_sha256": "896a034543cac7f5fa7a84989d6a34cde399372f2afc5eb536d3d32a22ae561a",
       "next_sha256": "896a034543cac7f5fa7a84989d6a34cde399372f2afc5eb536d3d32a22ae561a"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "c36b1f31015cd5db97f83b98680a396bacea76805bcfd112d3638924b819a287",
+    "source_sha256": "5e24336e6536427c01f5f13a13e2e27b7f3dfd936c8d93ab55f5eb11cc65f759",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:48:59.775Z"
+    "updated_at": "2026-12-08T00:11:38.203Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "537a1a4c2251edf4a6c3838b43369b0662d1fbec8e170879c09047813cd50074",
+      "en_sha256": "f87553d51d93a5f28271ff56841adef2ef53930c2a8a848147de0c265759d8b0",
       "zh_sha256": "b174f918eab50ba955704190e0035e4d2cd0f7d40415c8da2e5825e5ed08972b",
       "code_blocks": []
     },
@@ -322,8 +322,8 @@
     },
     {
       "anchor": "range-operators",
-      "en_sha256": "8330ac40d26ebca1cee293386e358f053fe443a4284a870f97578abd1aa330d3",
-      "zh_sha256": "eb8fe39535984cfdacffed421e8b9901f7c1646d92ee170f1030ca8e774f602f",
+      "en_sha256": "279208417546b77aea89cefa1aa287b20c8731860b3cd51b04c8b2916d3a5ad8",
+      "zh_sha256": "16af30976ae355e71a5f4ee75b93fbbc3ec47125bc9a6d067ecb7a5223cc893f",
       "code_blocks": [
         {
           "lang": "python",
@@ -347,6 +347,11 @@
         },
         {
           "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "249b5f69bb7841775764a16645d7bad40a3c6e3366941437e43b0ed5942bc9d5"
+        },
+        {
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "f21a981ba8e4a25af9c8b1689f805a8b6e3d08a92d7d3714730073723e01b050"
         },
@@ -369,8 +374,8 @@
     },
     {
       "anchor": "pattern-matching-operators",
-      "en_sha256": "4a5638ae3a737747a475f421ab67e210fd29fec0ecabe473de663db2a08b1618",
-      "zh_sha256": "79861b819d4da405af2b48618cc3f192e62aec8e124d57f6bc34d518e538ba93",
+      "en_sha256": "4f7142a4cf5d869ea612f7837cc30ecdddeda98075b56351888ac94879836f9d",
+      "zh_sha256": "7d2ebd0f574be6d0163a9eff798e837e4780aab6c580e53111b810b6fbf7c275",
       "code_blocks": [
         {
           "lang": "python",
@@ -394,6 +399,11 @@
         },
         {
           "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "c00b1a29c2b2fd9f7bfa7cfd0b59b74acbbd545a3a43325b0eb06b0977ffa787"
+        },
+        {
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "d570351e7e9e0723484a60833b9be4d672127a9e03c62084c5b88024067a3ea5"
         },
@@ -434,6 +444,11 @@
         },
         {
           "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "b735745f7e0f1002ccc174255159c53681849e5b3a8c1b438121d2dbc04ba9d6"
+        },
+        {
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "fd7906075800eea1a9ed263a3556d90deed96231c8c1f0ab002ada396895d263"
         },
@@ -474,6 +489,11 @@
         },
         {
           "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "a252aa5487dc263366ee9098ebb13b86805a8277859de0185f8d5e7970bbc164"
+        },
+        {
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "c95202ccc1b2c8515804aa05bc0c39a75e44e573ef6e3176a807493fb3ab04fa"
         },
@@ -601,8 +621,14 @@
       ]
     },
     {
-      "anchor": "bitwise-operators",
+      "anchor": "bitwise-operators-or-public",
       "en_sha256": "cd817d08d6f746ada876e7b4c66ebf23636e91fd529577bf16761e4dc171ee9f",
+      "zh_sha256": "9f9070f8519f0334ccc2e23c6f68b19c61be8d03195718d6fb0fb34434ad1d1f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "bitwise-operators",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "7e6bfdba16e63bca291db86ab1ce40b1ef545942618d60f427db800409cc9a37",
       "code_blocks": []
     },
@@ -741,8 +767,8 @@
     },
     {
       "anchor": "logical-operators",
-      "en_sha256": "5451a7ecde8488fa70681f14aaaea429a7cff893c84feb8ee3b41807e79dcc81",
-      "zh_sha256": "c46f99b24c08724b6ec146d59797b9c179c86d861d0a8925c1640773ab1e3887",
+      "en_sha256": "d6b7a40102d3bc64d223fa1c5366c197473e10694ddb11f0a7308bb9c3453074",
+      "zh_sha256": "1748d2e78c3c750df931a53f21a745e5d94be160e3c6050cc60836852bb72e45",
       "code_blocks": []
     },
     {
@@ -947,20 +973,20 @@
     },
     {
       "anchor": "how-field-values-are-treated",
-      "en_sha256": "7848c4019bcdcf71c5bb3a67952e7a599aec7d2cf4c401bcd68df0d6e2763fb1",
-      "zh_sha256": "178a7bea5d075fe8ea119e75d08c5b20f3d3e134e00ebaa4008573fc83e3b017",
+      "en_sha256": "459e461a5c4827b62712f2468ca8529269c42353ac6a32320ba50865fd704142",
+      "zh_sha256": "1eeced43c2aa0c8c8f9c8e32ff56d91ccd93302475a6b097f11d05d550ebde26",
       "code_blocks": []
     },
     {
       "anchor": "use-null-filters-in-vector-search",
-      "en_sha256": "b760aec436be0e84eb77c7e2991060942995541121b3f53f0e7904ac38b60867",
+      "en_sha256": "c35a10acbfbe5a3f79db005e468d08a53582dae83b7ea59d3a43f148ef2bca27",
       "zh_sha256": "adbfdf614e04795e73607349a1b9582908702918766a8f9dec7b960cc7bbe9a1",
       "code_blocks": []
     },
     {
       "anchor": "tips-on-using-basic-operators-with-json-and-array-fields",
-      "en_sha256": "57eed28ca418aa5d082f37abcfb8d708844348ae18b37bd8df7448f887abca54",
-      "zh_sha256": "f17d00dd947c29068c4e32eda7029b91cb789ea34b1727169986fb590ff8262b",
+      "en_sha256": "c609ecfa94b5f1fc6e958837cd3345013905b985b4c1d4c46ec2554fc3b082b0",
+      "zh_sha256": "2fe2896cd38dad63f27dec26d1bd64157594bf6680971be6c19bf564f4468d90",
       "code_blocks": [
         {
           "lang": "python",
@@ -984,6 +1010,11 @@
         },
         {
           "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "d497f92a5d4e22ec05c71cfe05577b1dc130de8289ae87e281f9ca18ee553e77"
+        },
+        {
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "2e223af23dcc065c204a333df2def30df621cd9dea40eaed6d33e0cf672668d2"
         },
@@ -1024,6 +1055,11 @@
         },
         {
           "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "5a4c2683371aa5f366bebf6486f43e32c47fb38849bea119fef287c66a1e042f"
+        },
+        {
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "b27327dc9102d6ad145e41b785b7393bb167d9ace65e40c0aa173103b6598ec2"
         },
@@ -1043,12 +1079,6 @@
           "en_sha256": "d1b08329d5d59b1feedc3d35ce9d80040df0dd65d6a532cc2a426dbe9d6739de"
         }
       ]
-    },
-    {
-      "anchor": "conclusion",
-      "en_sha256": "439af75de697c37f21b5560345610f5454ea326968cb8a6fec7948999d44ed78",
-      "zh_sha256": "ea402f9f249ab83dc222ec7ac8b6eb07481bf85d289cd06490a4cc61f3c87c00",
-      "code_blocks": []
     },
     {
       "anchor": "faq",

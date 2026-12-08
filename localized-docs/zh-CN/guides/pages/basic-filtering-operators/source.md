@@ -498,6 +498,10 @@ let filter = "color in [\"red\", \"green\", \"blue\"]";
 std::string filter = "color in [\"red\", \"green\", \"blue\"]";
 ```
 
+```cpp
+std::string filter = "color in [\"red\", \"green\", \"blue\"]";
+```
+
 </TabItem>
 
 <TabItem value='javascript'>
@@ -578,6 +582,10 @@ let filter = "name LIKE \"Prod%\"";
 std::string filter = "name LIKE \"Prod%\"";
 ```
 
+```cpp
+std::string filter = "name LIKE \"Prod%\"";
+```
+
 </TabItem>
 
 <TabItem value='javascript'>
@@ -646,6 +654,10 @@ let filter = "code =~ \"E[0-9]{4}\"";
 std::string filter = "code =~ \"E[0-9]{4}\"";
 ```
 
+```cpp
+std::string filter = "code =~ \"E[0-9]{4}\"";
+```
+
 </TabItem>
 
 <TabItem value='javascript'>
@@ -711,6 +723,10 @@ let filter = "message !~ \"^DEBUG\"";
 <TabItem value='c++'>
 
 ```c++
+std::string filter = "message !~ \"^DEBUG\"";
+```
+
+```cpp
 std::string filter = "message !~ \"^DEBUG\"";
 ```
 
@@ -900,6 +916,12 @@ filter='price ** 2 > 1000'
 
 </TabItem>
 </Tabs>
+
+## 位运算符 | PUBLIC\{#bitwise-operators-or-public}
+
+当整数字段编码多个标志位（如权限、功能开关或状态位）时，位运算符非常有用。您可以在过滤表达式中使用这些运算符来检查、组合或比较整数值中的各个位。
+
+对于标量字段，位运算符适用于整数字段类型，例如 `INT8`、`INT16`、`INT32` 和 `INT64`。
 
 ## 按位操作符 | PUBLIC\{#bitwise-operators}
 
@@ -1137,6 +1159,10 @@ filter='(permissions ^ 7) == 2'
 ## 逻辑操作符\{#logical-operators}
 
 逻辑操作符用于将多个条件组合成更复杂的过滤表达式，包括 `AND`、`OR` 和 `NOT`。
+
+<Admonition type="info" icon="📘" title="Notes">
+
+</Admonition>
 
 ### 支持的逻辑操作符\{#supported-logical-operators}
 
@@ -1619,6 +1645,10 @@ curl -X 'POST' \
 
 对于定义为 `nullable=False` 的受支持字段，`IS NULL` 不匹配任何实体，`IS NOT NULL` 匹配所有可见实体。过滤表达式中的其他条件仍然生效。
 
+<Admonition type="info" icon="📘" title="Notes">
+
+</Admonition>
+
 ### 在向量搜索中使用 NULL 过滤\{#use-null-filters-in-vector-search}
 
 这两个操作符也可以用于搜索过滤条件。不过，实体只有在被搜索的向量字段中有向量值，才能参与相似性搜索。
@@ -1677,6 +1707,10 @@ let filter = "product[\"price\"] > 1000";
 <TabItem value='c++'>
 
 ```c++
+std::string filter = "product[\"price\"] > 1000";
+```
+
+```cpp
 std::string filter = "product[\"price\"] > 1000";
 ```
 
@@ -1748,6 +1782,10 @@ let filter = "history_temperatures[0] > 30";
 std::string filter = "history_temperatures[0] > 30";
 ```
 
+```cpp
+std::string filter = "history_temperatures[0] > 30";
+```
+
 </TabItem>
 
 <TabItem value='javascript'>
@@ -1775,9 +1813,8 @@ filter='history_temperatures[0] > 30'
 </TabItem>
 </Tabs>
 
-## 总结\{#conclusion}
-
-Zilliz Cloud 提供了多种基本操作符，使您可以灵活地过滤和查询数据。通过组合比较、范围、算术和逻辑操作符，您可以构建功能强大的过滤表达式，缩小搜索结果范围并高效检索所需数据。
+<a id="conclusion"></a>
+<a id="Conclusion"></a>
 
 ## 常见问题\{#faq}
 
