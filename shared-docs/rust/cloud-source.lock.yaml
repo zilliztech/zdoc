@@ -1,4 +1,0 @@
-schema_version: 1
-watchers:
-  global-cluster:
-    commit: ce8818a90106cfbba0964571e11c430d9bbdfbfa
