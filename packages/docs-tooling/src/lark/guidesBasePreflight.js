@@ -102,6 +102,23 @@ function validateGuidesBasePreflight({site, tables, records, routingContext = nu
     if (localizedOwners.has(key)) throw new Error(`Guides Base preflight: multiple canonical records own localized page ${key}`)
     localizedOwners.set(key, record.localized_page.page_url || record.record_id)
   }
+  const cloudOwners = new Map()
+  for (const record of navigation.filter(entry => entry.placement_type === 'canonical' && entry.source_kind === 'cloud-page')) {
+    const key = `${record.cloud_page.group}/${record.cloud_page.page}`
+    if (cloudOwners.has(key)) {
+      const firstId = cloudOwners.get(key)
+      throw Object.assign(
+        new Error(`CLOUD_FEISHU_DUPLICATE: multiple canonical records own cloud page ${key} (${firstId}, ${record.record_id})`),
+        {code: 'CLOUD_FEISHU_DUPLICATE', page: record.cloud_page.page, record_id: record.record_id, conflicting_record_id: firstId},
+      )
+    }
+    cloudOwners.set(key, record.record_id)
+  }
+  const cloudError = (routingContext.errors || []).find(error => error.code === 'CLOUD_FEISHU_DUPLICATE')
+  if (cloudError) {
+    const {message, ...rest} = cloudError
+    throw Object.assign(new Error(`${cloudError.code}: ${message}`), rest)
+  }
   for (const record of navigation) {
     if (record.placement_type !== 'canonical' || !record.doc_token) continue
     if (!canonicalByToken.has(record.doc_token)) canonicalByToken.set(record.doc_token, [])
@@ -114,7 +131,13 @@ function validateGuidesBasePreflight({site, tables, records, routingContext = nu
   for (const [token, ownerKey] of routingContext.aliasesByToken) {
     const record = isLocalized
       ? navigation.find(entry => entry.placement_type === 'canonical' && recordPageUrl(entry, routingContext) === ownerKey)
-      : navigation.find(entry => entry.record_id === ownerKey && entry.placement_type === 'canonical')
+      : navigation.find(entry =>
+          entry.placement_type === 'canonical'
+          && (
+            entry.record_id === ownerKey
+            || (entry.source_kind === 'cloud-page'
+              && (entry.cloud_page?.page_url === ownerKey || routingContext.pageUrlByRecordId?.get(entry.record_id) === ownerKey))
+          ))
     if (!record) continue
     if (!canonicalByToken.has(token)) canonicalByToken.set(token, [])
     canonicalByToken.get(token).push(record)
@@ -176,7 +199,7 @@ function validateGuidesBasePreflight({site, tables, records, routingContext = nu
     if (!record.slug) throw new Error(`Publishable Guides record ${record.record_id} is missing Slug`)
     // Invalid ownership is reported per page; structural Base errors still fail preflight.
     if (record.routing_error) continue
-    if (record.source_kind !== 'shared-page' && record.source_kind !== 'localized-page' && (!record.doc_token || !record.doc_link)) throw new Error(`Publishable Guides record ${record.record_id} is missing a Feishu document link`)
+    if (record.source_kind !== 'shared-page' && record.source_kind !== 'localized-page' && record.source_kind !== 'cloud-page' && (!record.doc_token || !record.doc_link)) throw new Error(`Publishable Guides record ${record.record_id} is missing a Feishu document link`)
   }
 
   return {tables: mappedTables.length, records: navigation.length, ...(routingContext.errors.length ? {routing_errors: routingContext.errors} : {})}

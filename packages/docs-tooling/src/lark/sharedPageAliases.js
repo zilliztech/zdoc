@@ -7,7 +7,7 @@ const {sharedGroupConfig} = require('./sharedGroups')
 const SNAPSHOT = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
-const valid = token => typeof token === 'string' && /^[A-Za-z0-9_-]+$/.test(token) && !/^(?:base_|shared-)/.test(token)
+const valid = token => typeof token === 'string' && /^[A-Za-z0-9_-]+$/.test(token) && !/^(?:base_|shared-|cloud-)/.test(token)
 function tokens(value) {
   return [...new Set([value?.doc_token, value?.node_token, value?.origin_node_token, value?.obj_token,
     value?.feishu_token, ...(value?.feishu_aliases || [])].filter(valid))].sort()
@@ -79,7 +79,7 @@ function verifyProof(item, devCommit, snapshotPath = SNAPSHOT) {
   }
   check(objectHash('blob', Buffer.from(item.content)) === tree, 'unbound snapshot blob proof')
 }
-function legacy(record) {return record && record.source_kind !== 'shared-page' && !record.shared_page}
+function legacy(record) {return record && record.source_kind !== 'shared-page' && !record.shared_page && record.source_kind !== 'cloud-page' && !record.cloud_page}
 function recordAt(snapshot, id) {
   const records = (snapshot.records || []).filter(row => row.record_id === id)
   check(records.length <= 1, `conflicting snapshot owner ${id}`)

@@ -33,11 +33,14 @@ function validateGuidesRenderReadiness(options) {
   }
   let snapshot = options.snapshot || JSON.parse(fs.readFileSync(options.snapshotPath, 'utf8'))
   const sharedBundle = require('../../packages/docs-tooling/src/lark/sharedPageBundle')
+  const cloudBundle = require('../../packages/docs-tooling/src/lark/cloudPageBundle')
   const localizedSources = require('./guides-localized-sources')
   const bundlePath = path.join(workspace, sharedBundle.ROOT)
+  const cloudBundlePath = path.join(workspace, cloudBundle.ROOT)
   let sharedReceiptsByRecordId
+  let cloudReceiptsByPageUrl
   let localizedReceiptsByPageUrl
-  let authenticatedFallbackIds
+  let authenticatedFallbackIds = new Set()
   if (site === 'en' && fs.existsSync(bundlePath)) {
     const handoff = sharedBundle.loadBundle(bundlePath)
     if (handoff.continuation) {
@@ -49,13 +52,20 @@ function validateGuidesRenderReadiness(options) {
       snapshot = require('../../packages/docs-tooling/src/lark/sharedPageFetch').pendingSourceSnapshot(snapshot, handoff.routing)
     }
   }
+  if (site === 'en' && fs.existsSync(cloudBundlePath)) {
+    const cloudHandoff = cloudBundle.loadBundle(cloudBundlePath)
+    const cloudCompleteness = cloudBundle.completenessInputsForSnapshot(cloudHandoff, snapshot)
+    snapshot = cloudCompleteness.snapshot
+    cloudReceiptsByPageUrl = cloudCompleteness.cloudReceiptsByPageUrl
+    for (const id of cloudCompleteness.authenticatedFallbackIds) authenticatedFallbackIds.add(id)
+  }
   const localizedBundlePath = path.join(workspace, localizedSources.LOCALIZED_BUNDLE_ROOT)
   if (site === 'zh-CN' && fs.existsSync(localizedBundlePath)) {
     const localizedHandoff = localizedSources.loadLocalizedBundle(localizedBundlePath)
     const completeness = require('../../packages/docs-tooling/src/lark/localizedPageBundle').completenessInputsForSnapshot(localizedHandoff, snapshot)
     snapshot = completeness.snapshot
     localizedReceiptsByPageUrl = completeness.localizedReceiptsByPageUrl
-    authenticatedFallbackIds = completeness.authenticatedFallbackIds
+    for (const id of completeness.authenticatedFallbackIds) authenticatedFallbackIds.add(id)
   }
   return assertSourceCompleteness({
     manual: 'guides',
@@ -65,6 +75,7 @@ function validateGuidesRenderReadiness(options) {
     snapshot,
     sharedReceiptsByRecordId,
     localizedReceiptsByPageUrl,
+    cloudReceiptsByPageUrl,
     authenticatedFallbackIds,
   })
 }

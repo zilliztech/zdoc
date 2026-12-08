@@ -1348,8 +1348,9 @@ class larkDocScraper {
                 .filter(source => !source.base_nav_virtual && (source.title === title || source.name === title))
             const sharedSource = sourceRoute.kind === 'shared-page'
             const localizedSource = sourceRoute.kind === 'localized-page'
+            const cloudSource = sourceRoute.kind === 'cloud-page'
             const invalidSource = placementType === 'canonical' && sourceRoute.kind === 'invalid'
-            const existingSource = sharedSource || localizedSource || invalidSource || isStructural ? null : (docToken ? sources.get(docToken) : (titleMatches.length === 1 ? titleMatches[0] : null))
+            const existingSource = sharedSource || localizedSource || cloudSource || invalidSource || isStructural ? null : (docToken ? sources.get(docToken) : (titleMatches.length === 1 ? titleMatches[0] : null))
             let source
 
             if (placementType === 'ref') {
@@ -1363,7 +1364,9 @@ class larkDocScraper {
                     || (aliasOwner
                         ? (isLocalizedRoutingContext(this.routingContext)
                             ? this.records.find(row => recordPageUrl(row, this.routingContext) === aliasOwner)
-                            : this.records.find(row => row.record_id === aliasOwner))
+                            : this.records.find(row =>
+                                row.record_id === aliasOwner
+                                || this.routingContext?.pageUrlByRecordId?.get(row.record_id) === aliasOwner))
                         : null)
                     || null) : null
                 if (!targetSource && !targetRecord) {
@@ -1422,7 +1425,7 @@ class larkDocScraper {
                 })
             }
 
-            if (sharedSource || localizedSource || invalidSource) {
+            if (sharedSource || localizedSource || cloudSource || invalidSource) {
                 Object.assign(source, sourceFieldsForRecord(record, this.routingContext))
                 source.base_source_record_id = record.record_id
             }

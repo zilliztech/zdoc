@@ -17,6 +17,44 @@ function allowedPath(ownedPath, relative) {
   return relative === ownedPath || relative.startsWith(`${ownedPath}/`)
 }
 
+async function isCrossPathCloudOnlyTableEntry(workspace, entry, ownedPath) {
+  if (entry?.site !== 'en') return false
+  const snapshotPath = path.join(workspace, 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json')
+  let snapshot
+  try {
+    const stat = await fs.lstat(snapshotPath)
+    if (!stat.isFile() || stat.isSymbolicLink()) return false
+    snapshot = JSON.parse(await fs.readFile(snapshotPath, 'utf8'))
+  } catch (error) {
+    if (error.code === 'ENOENT') return false
+    throw error
+  }
+  const { normalizeTarget } = require('./guides-tables')
+  const { guidesCanonicalIsPublishable, guidesRecordPublishTargets } = require('../../packages/docs-tooling/src/lark/guidesBaseRecordSemantics')
+  const targetManual = entry.target === 'zilliz.paas' ? 'guides-byoc' : 'guides'
+  const physical = entry.target === 'zilliz.paas' ? 'byoc' : 'guides'
+  const matching = (snapshot.navigation_records || []).filter(row => {
+    if (row?.table_id !== entry.table_id || !guidesCanonicalIsPublishable(row)) return false
+    const rawTargets = (row.source_kind === 'cloud-page' && Array.isArray(row.cloud_page?.publish) && row.cloud_page.publish.length > 0
+      ? row.cloud_page.publish.map(item => (item.manual === 'guides-byoc' ? 'zilliz.paas' : 'zilliz.saas'))
+      : guidesRecordPublishTargets(row)
+    ).map(normalizeTarget).filter(t => t === 'zilliz.saas' || t === 'zilliz.paas')
+    const effective = rawTargets.length > 0 ? rawTargets : ['zilliz.paas', 'zilliz.saas']
+    return effective.includes(entry.target)
+  })
+  if (matching.length === 0) return false
+  for (const row of matching) {
+    if (row.source_kind !== 'cloud-page') return false
+    const entries = (row.cloud_page?.publish || []).filter(item => item.manual === targetManual)
+    if (entries.length === 0) return false
+    for (const item of entries) {
+      const stagedPath = path.posix.join('tmp/docs-tooling/en', targetManual, 'content/en', physical, `${item.path}.md`)
+      if (allowedPath(ownedPath, stagedPath)) return false
+    }
+  }
+  return true
+}
+
 async function collectFiles(workspace, ownedPath) {
   const files = []
   const root = path.join(workspace, ownedPath)
@@ -43,7 +81,10 @@ async function createGuidesTableArtifact({ workspace, output, entry, masterSha, 
   if (!SHA.test(masterSha) || !SHA.test(devBaselineSha) || !SHA256.test(sourceArtifactSha256 || '')) throw new Error('Invalid Guides table artifact identity hashes')
   const ownedPath = tableOutputPath(entry)
   const sourceFiles = await collectFiles(workspace, ownedPath)
-  if (!entry.cleanup && sourceFiles.length === 0) throw new Error(`Guides table artifact has no files: ${artifactId(entry)}`)
+  const cloudOnlyCrossPath = !entry.cleanup && sourceFiles.length === 0
+    ? await isCrossPathCloudOnlyTableEntry(workspace, entry, ownedPath)
+    : false
+  if (!entry.cleanup && !cloudOnlyCrossPath && sourceFiles.length === 0) throw new Error(`Guides table artifact has no files: ${artifactId(entry)}`)
   await fs.rm(output, { recursive: true, force: true })
   await fs.mkdir(path.join(output, 'payload'), { recursive: true })
   const files = []
@@ -58,7 +99,9 @@ async function createGuidesTableArtifact({ workspace, output, entry, masterSha, 
     schemaVersion: 1, manual: 'guides', artifactType: 'table', id: artifactId(entry),
     site: entry.site,
     table_id: entry.table_id, table_name: entry.table_name, table_slug: entry.table_slug,
-    target: entry.target, target_name: entry.target_name, cleanup: Boolean(entry.cleanup), ownedPath,
+    target: entry.target, target_name: entry.target_name, cleanup: Boolean(entry.cleanup),
+    ...(cloudOnlyCrossPath ? { cloudOnlyCrossPath: true } : {}),
+    ownedPath,
     masterSha, devBaselineSha, sourceArtifactSha256, files,
   }
   await fs.writeFile(path.join(output, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, { flag: 'wx' })
@@ -86,7 +129,8 @@ async function validateGuidesTableArtifact(directory, expected = null) {
     const bytes = await fs.readFile(full)
     if (bytes.length !== file.size || crypto.createHash('sha256').update(bytes).digest('hex') !== file.sha256) throw new Error(`Table artifact checksum mismatch: ${file.path}`)
   }
-  if (!manifest.cleanup && seen.size === 0) throw new Error(`Guides table artifact has no files: ${manifest.id}`)
+  if (manifest.cloudOnlyCrossPath && manifest.site !== 'en') throw new Error(`Invalid cloudOnlyCrossPath table artifact site: ${manifest.id}`)
+  if (!manifest.cleanup && !manifest.cloudOnlyCrossPath && seen.size === 0) throw new Error(`Guides table artifact has no files: ${manifest.id}`)
   return manifest
 }
 

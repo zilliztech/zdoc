@@ -167,7 +167,16 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
   const recordIds = records.filter(record => guidesCanonicalIsPublishable(record) && routing.classifySourceRoute(routing.recordLink(record), {availablePages}).kind === 'shared-page').map(record => record.record_id)
   const aliasEvidence = recordIds.length ? aliases.collect({baselineRoot, devCommit, active, previousSnapshot, sourceDir, repositoryRoot, rootToken, recordIds, git, regularBytes, group}) : undefined
   const recovered = recordIds.length ? aliases.recover({active, previousSnapshot, evidence: aliasEvidence, recordIds, group}) : {active, aliases: {}}
-  const context = routing.createRoutingContext({records, availablePages, active: recovered.active, previousSnapshot})
+  const context = routing.createRoutingContext({
+    site,
+    records,
+    availablePages,
+    active: recovered.active,
+    previousSnapshot,
+    repositoryRoot,
+    baselineRoot,
+    masterCommit,
+  })
   aliases.index(context, recovered.aliases)
   // Removing an active row that was previously published with RETIRE-IN-NEXT is an
   // authorized retirement (10-2); removing an unretired row, an empty Base scan,
@@ -233,8 +242,9 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
       code: 'RETIRE_DIR_LEFTOVER',
       message: `Base record for retired page "${page}" was deleted; delete leftover directory ${groupConfig.overlayRoot}/pages/${page}/`,
     }))
+  const selectedCloud = records.filter(record => guidesCanonicalIsPublishable(record) && context.routesByRecordId.get(record.record_id)?.kind === 'cloud-page')
   // No config parser, output file or changed legacy payload for an unselected group.
-  if (!selected.length && !context.errors.length && !retired.length && !leftoverDirectories.length) return null
+  if (!selected.length && !selectedCloud.length && !context.errors.length && !(context.cloudActive?.pages?.length) && !retired.length && !leftoverDirectories.length) return null
   const navigation = createGuidesNavigationState(records, {routingContext: context})
   routing.assertNoDuplicatePathOwnership(routing.buildCanonicalPathClaims(navigation.navigationRecords))
   const devRoots = [...devTrees, groupConfig.snapshotPath, groupConfig.manifestDir]
@@ -302,11 +312,30 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
   }
   return {context, data: {schema_version: 1, master_commit: masterCommit, dev_commit: devCommit, records, active, alias_evidence: aliasEvidence, previous_snapshot: previousSnapshot,
     available_pages: availablePages, navigation, dev_files: devFiles, inputs, errors: context.errors,
+    ...(context.cloudActive ? {cloud_active: context.cloudActive} : {}),
+    ...(context.cloudPinned ? {
+      available_cloud_pages: [...context.cloudPinned.availablePages].sort(),
+      publish_by_page_id: Object.fromEntries([...context.cloudPinned.byPageId.entries()].map(([id, entry]) => [id, entry.publish])),
+    } : {}),
+    ...(context.cloudInputsByPageUrl?.size ? {cloud_inputs_by_page_url: Object.fromEntries(context.cloudInputsByPageUrl.entries())} : {}),
+    ...(context.claimedCloudOutputPaths?.size ? {claimed_cloud_output_paths: Object.fromEntries(context.claimedCloudOutputPaths.entries())} : {}),
     ...(retired.length ? {retired} : {}),
     ...(leftoverDirectories.length ? {leftover_directories: leftoverDirectories} : {})}}
 }
 function pendingSourceSnapshot(candidate, context) {
+  const {loadTypeScript} = require('../../../../scripts/lib/load-typescript')
+  const {validateCloudSnapshotRecord} = loadTypeScript(path.resolve(__dirname, '../cloud-docs/core/handoff/source-state.ts'))
   const records = candidate.records.filter(record => {
+    if (record.source_kind === 'cloud-page') {
+      validateCloudSnapshotRecord(record)
+      if (context?.cloudRouting) {
+        const cloudEntry = context.cloudRouting.recordsById?.get(record.record_id)
+        if (!cloudEntry || cloudEntry.route?.kind !== 'cloud-page') {
+          throw new Error('Unauthenticated pending cloud source')
+        }
+      }
+      return false
+    }
     if (record.source_kind !== 'shared-page') return true
     routing.validateSharedSnapshotRecord(record)
     const identity = context?.sharedInputsByRecordId.get(record.record_id)
@@ -320,8 +349,19 @@ function pendingSourceSnapshot(candidate, context) {
 }
 function restoreRouting(data, group = 'guides') {
   const recovered = data.effective_routing ? {active: data.active, aliases: {}} : aliases.recover({active: data.active, previousSnapshot: data.previous_snapshot, evidence: data.alias_evidence, recordIds: Object.keys(data.inputs), group})
-  const context = routing.createRoutingContext({records: data.records, active: recovered.active, previousSnapshot: data.previous_snapshot,
-    availablePages: data.available_pages, sharedInputsByRecordId: new Map(Object.entries(data.inputs).map(([id, input]) => [id, input.identity]))})
+  const context = routing.createRoutingContext({
+    site: 'en',
+    records: data.records,
+    active: recovered.active,
+    previousSnapshot: data.previous_snapshot,
+    availablePages: data.available_pages,
+    sharedInputsByRecordId: new Map(Object.entries(data.inputs).map(([id, input]) => [id, input.identity])),
+    ...(data.cloud_active ? {cloudActive: data.cloud_active} : {}),
+    ...(data.available_cloud_pages ? {availableCloudPages: data.available_cloud_pages} : {}),
+    ...(data.publish_by_page_id ? {publishByPageId: new Map(Object.entries(data.publish_by_page_id))} : {}),
+    ...(data.cloud_inputs_by_page_url ? {cloudInputsByPageUrl: new Map(Object.entries(data.cloud_inputs_by_page_url))} : {}),
+    ...(data.claimed_cloud_output_paths ? {claimedCloudOutputPaths: new Map(Object.entries(data.claimed_cloud_output_paths))} : {}),
+  })
   aliases.index(context, recovered.aliases)
   return context
 }

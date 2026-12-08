@@ -48,6 +48,9 @@ function guidesRecordCreatesNavigation(record, options) {
 }
 
 function guidesRecordPublishTargets(record) {
+  if (record?.source_kind === 'cloud-page' && Array.isArray(record?.cloud_page?.publish) && record.cloud_page.publish.length > 0) {
+    return [...new Set(record.cloud_page.publish.map(item => (item.manual === 'guides-byoc' ? 'zilliz.paas' : 'zilliz.saas')))]
+  }
   const value = record?.base_targets ?? record?.targets ?? fields(record).Targets ?? fields(record)['Publish Targets']
   const values = Array.isArray(value) ? value : value == null ? [] : [value]
   return values.map(item => plain(item)?.trim().toLowerCase()).filter(Boolean)
