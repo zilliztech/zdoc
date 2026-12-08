@@ -1,0 +1,2623 @@
+schema_version: 1
+source:
+  dir: API_Reference/milvus-sdk-cpp/v3.0.x
+publish:
+  manual: cpp
+metadata:
+  Authentication/:
+    sidebar_position: 1
+  Client/:
+    sidebar_position: 2
+  Collections/:
+    sidebar_position: 3
+  DataImport/:
+    title: Data Import
+    sidebar_position: 4
+  Database/:
+    sidebar_position: 5
+  FileResources/:
+    title: File Resources
+    sidebar_position: 6
+  Management/:
+    sidebar_position: 7
+  Partitions/:
+    sidebar_position: 8
+  Snapshots/:
+    sidebar_position: 9
+  Vector/:
+    sidebar_position: 10
+  Authentication/AlterRole.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation updates the description of a role.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: HkRQd5kF5om421xNwSmcoaz3nxb
+    sidebar_position: 2
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AlterRole()
+      - cppv30
+  Authentication/CreateUser.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: Create an user with username and password to login milvus.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: InqLdJ931o15yIxpt1bcfYFinAf
+    sidebar_position: 5
+    keywords:
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CreateUser()
+      - cppv30
+  Authentication/DescribeRole.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation provides the details of the specified role.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: U8KCdu2BRohC5CxZK7vch6TGnrc
+    sidebar_position: 6
+    keywords:
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - Anomaly Detection
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DescribeRole()
+      - cppv30
+  Authentication/DescribeUser.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation provides the details of the specified user, including the roles granted to them.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: WqOudbitToLoSRx9faGctun6nlf
+    sidebar_position: 7
+    keywords:
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DescribeUser()
+      - cppv30
+  Authentication/DropRole.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation drops a role.
+    notebook: false
+    type: docx
+    token: QRNudMVJXoG1flxBkEocI2pynef
+    sidebar_position: 9
+    keywords:
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - Faiss vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropRole()
+      - cppv30
+  Authentication/DropUser.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation drops a user.
+    notebook: false
+    type: docx
+    token: FtGndkY80oH1PNx04hvclmVCnDg
+    sidebar_position: 10
+    keywords:
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropUser()
+      - cppv30
+  Authentication/GrantPrivilege.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation grants a privilege to a role on a specific object.
+    notebook: false
+    type: docx
+    token: FPhDdyJa4oTIAxx6dHAcn9nynld
+    sidebar_position: 24
+    keywords:
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - Knowledge base
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GrantPrivilege()
+      - cppv30
+  Authentication/GrantPrivilegeV2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation grants a privilege or a privilege group to a role.
+    notebook: false
+    type: docx
+    token: RkNpdn17xopIkwxeBxYcmQj0nFg
+    sidebar_position: 11
+    keywords:
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GrantPrivilegeV2()
+      - cppv30
+  Authentication/GrantRole.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation grants a role to a user.
+    notebook: false
+    type: docx
+    token: HTwuddpIBoOKoMxhde4c9BMHnwd
+    sidebar_position: 12
+    keywords:
+      - private llms
+      - nn search
+      - llm eval
+      - Sparse vs Dense
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GrantRole()
+      - cppv30
+  Authentication/ListPrivilegeGroups.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns a list of all privilege groups.
+    notebook: false
+    type: docx
+    token: JzwFd9yZqozzWdxQrHjcm8jynjc
+    sidebar_position: 13
+    keywords:
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListPrivilegeGroups()
+      - cppv30
+  Authentication/ListRoles.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns a list of roles.
+    notebook: false
+    type: docx
+    token: Syt3dskDpo3VcQxMu43cXcBFnre
+    sidebar_position: 14
+    keywords:
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListRoles()
+      - cppv30
+  Authentication/ListUsers.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns a list of user names.
+    notebook: false
+    type: docx
+    token: NSvXdtRoioS4NKxdjANcGFd9nrc
+    sidebar_position: 15
+    keywords:
+      - Dense embedding
+      - Faiss vector database
+      - Chroma vector database
+      - nlp search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListUsers()
+      - cppv30
+  Authentication/RemovePrivilegesFromGroup.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation removes privileges from a privilege group.
+    notebook: false
+    type: docx
+    token: TCfed4TH2o0XkdxkZDPcwPTdnWG
+    sidebar_position: 17
+    keywords:
+      - Deep Learning
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RemovePrivilegesFromGroup()
+      - cppv30
+  Authentication/RevokePrivilege.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation revokes a privilege from a role on a specific object.
+    notebook: false
+    type: docx
+    token: IA1jdFAQ7ooZj5xkQT8cz6H3ndb
+    sidebar_position: 25
+    keywords:
+      - vector search algorithms
+      - Question answering system
+      - llm-as-a-judge
+      - hybrid vector search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RevokePrivilege()
+      - cppv30
+  Authentication/RevokePrivilegeV2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation revokes a privilege or a privilege group from a role.
+    notebook: false
+    type: docx
+    token: RC3FdSxLbov3uixeCBlcWud8nCd
+    sidebar_position: 18
+    keywords:
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RevokePrivilegeV2()
+      - cppv30
+  Authentication/RevokeRole.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation revokes a role from a user.
+    notebook: false
+    type: docx
+    token: EyJ4d9M4joZE3WxIoIac1hTNnng
+    sidebar_position: 19
+    keywords:
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RevokeRole()
+      - cppv30
+  Authentication/UpdatePassword.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation updates a user's password.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Livud2dUIotCQbxD8SFc8oWwnGp
+    sidebar_position: 21
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - UpdatePassword()
+      - cppv30
+  Authentication/UpdateUser.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation updates a user's description.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: XXBwdXvCWo1te0xWjifc19kUnjf
+    sidebar_position: 22
+    keywords:
+      - natural language processing database
+      - cheap vector database
+      - Managed vector database
+      - Pinecone vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - UpdateUser()
+      - cppv30
+  Client/CheckHealth.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation checks the health of the connected Milvus server; the response reports whether the server is healthy and, if not, the reasons.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: H8bEdNoDNoQMojxNEWKc7xIQnPb
+    sidebar_position: 1
+    keywords:
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CheckHealth()
+      - cppv30
+  Client/Connect.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation establishes the connection between the client and the Milvus server using the given connection parameters.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: TuY9d4LfuoEptYxb25HcXmqcncb
+    sidebar_position: 2
+    keywords:
+      - hybrid search
+      - lexical search
+      - nearest neighbor search
+      - Agentic RAG
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Connect()
+      - cppv30
+  Client/Create.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation creates a new MilvusClientV2 instance.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: CfaudoM2CocOHtxYirFcJqbKnof
+    sidebar_position: 4
+    keywords:
+      - knn
+      - Image Search
+      - LLMs
+      - Machine Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Create()
+      - cppv30
+  Client/CurrentUsedDatabase.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the currently used database name. This API is useful in multi-database scenarios.
+    notebook: false
+    type: docx
+    token: ZmS3drufioCOIBxq3PSc26O7nie
+    sidebar_position: 5
+    keywords:
+      - vector databases comparison
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CurrentUsedDatabase()
+      - cppv30
+  Client/Disconnect.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation closes connections between the client and the server.
+    notebook: false
+    type: docx
+    token: Wom0dLES1ojjtKxa8OdckAK3n1C
+    sidebar_position: 6
+    keywords:
+      - Zilliz
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Disconnect()
+      - cppv30
+  Client/GetSDKVersion.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the SDK version.
+    notebook: false
+    type: docx
+    token: ZPS0ddywzo9DObxXS9Rc7yornDc
+    sidebar_position: 7
+    keywords:
+      - k nearest neighbor algorithm
+      - ANNS
+      - Vector search
+      - knn algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetSDKVersion()
+      - cppv30
+  Client/GetServerVersion.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the Zilliz Cloud server version.
+    notebook: false
+    type: docx
+    token: VgZtdAUzyoJplBxYfdMc1OGonng
+    sidebar_position: 8
+    keywords:
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetServerVersion()
+      - cppv30
+  Client/GetServerVersionV2.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation returns the Milvus server version. When the request's `WithDetail(true)` is set, the response also carries the build time, git commit, Go version, and deploy mode of the server.
+    notebook: false
+    type: docx
+    token: EVSGdMtnqoaLzixGFkfcrdCHnNe
+    sidebar_position: 9
+    keywords:
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - rag vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetServerVersionV2()
+      - cppv30
+  Client/GetTelemetry.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation returns the telemetry manager for diagnostics and custom command handlers.
+    notebook: false
+    type: docx
+    token: UxoUdxGonoInL0xixsdcRHNwnll
+    sidebar_position: 14
+    keywords:
+      - Zilliz Cloud
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetTelemetry()
+      - cppv30
+  Client/Session.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: Create a cluster-scoped session exposing DQL interfaces only.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: VTkhdUYKvoYBPRx7EDiczhJhnhe
+    sidebar_position: 15
+    keywords:
+      - rag llm architecture
+      - private llms
+      - nn search
+      - llm eval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Session()
+      - cppv30
+  Client/SetRetryParam.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation resets the retry rules for each RPC call.
+    notebook: false
+    type: docx
+    token: IR7hd6VQcoQPg3xNzL2cBw6Nn7f
+    sidebar_position: 11
+    keywords:
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - SetRetryParam()
+      - cppv30
+  Client/SetRpcDeadlineMs.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation changes the timeout value in milliseconds for each RPC call.
+    notebook: false
+    type: docx
+    token: Ff8gdJFLKoKfACxQXBxcK6mmnNf
+    sidebar_position: 12
+    keywords:
+      - AI Agent
+      - semantic search
+      - Anomaly Detection
+      - sentence transformers
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - SetRpcDeadlineMs()
+      - cppv30
+  Client/UseDatabase.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation switches the client's connection to another database on the same Milvus server.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: G70Odip3yoLDIwxaUGEc2e2Snoh
+    sidebar_position: 13
+    keywords:
+      - Neural Network
+      - Deep Learning
+      - Knowledge base
+      - natural language processing
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - UseDatabase()
+      - cppv30
+  Collections/AddCollectionField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation adds a new field to the schema of an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: KMuzdtwSaoadnbx0caLcHCAGn1b
+    sidebar_position: 1
+    keywords:
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AddCollectionField()
+      - cppv30
+  Collections/AddCollectionFunction.md:
+    beta: false
+    deprecate_since: v3.0.x
+    added_since: v2.6.3
+    description: This operation adds a function to an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: OrRqdvj4yoN2cMxbHUkcEE9Xnbg
+    sidebar_position: 2
+    keywords:
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AddCollectionFunction()
+      - cppv30
+  Collections/AddCollectionStructField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: Add a struct field to an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: GWPxd80BYoQleSxNCPNcFvWsnzb
+    sidebar_position: 34
+    keywords:
+      - Natural language search
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AddCollectionStructField()
+      - cppv30
+  Collections/AddFunctionField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: Add a BM25 sparse-vector or MinHash binary-vector function-backed field to an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: TcF2doHmuoNHsKxRRJbcsYevnph
+    sidebar_position: 35
+    keywords:
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AddFunctionField()
+      - cppv30
+  Collections/AlterAlias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation reassigns an existing alias from its current collection to the collection specified in the request, so that search and query calls using the alias subsequently address the new collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: V2UCd9pXGobxHKxw10HcZBuQn8f
+    sidebar_position: 4
+    keywords:
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AlterAlias()
+      - cppv30
+  Collections/AlterCollectionFieldProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation alters the properties of a specified field in an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: TgEBdtrFron6aCxAE37cqHd3nvc
+    sidebar_position: 5
+    keywords:
+      - Natural language search
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AlterCollectionFieldProperties()
+      - cppv30
+  Collections/AlterCollectionFunction.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.3
+    description: This operation alters a function of an existing collection. The function name carried by the Function object identifies which function is altered.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: YuvidafRvob4HuxnxrGcU7Vsnbh
+    sidebar_position: 6
+    keywords:
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - rag vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AlterCollectionFunction()
+      - cppv30
+  Collections/AlterCollectionProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation alters the properties of an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: P8QFdIyQiojuy1xDQwecMgwRnHg
+    sidebar_position: 7
+    keywords:
+      - Audio similarity search
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AlterCollectionProperties()
+      - cppv30
+  Collections/BatchDescribeCollections.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.3
+    description: This operation fetches the full descriptions of multiple collections in a single call.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: IpztddRkJo1o6JxKNWHcPjO8n8f
+    sidebar_position: 8
+    keywords:
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - Vector index
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - BatchDescribeCollections()
+      - cppv30
+  Collections/CollectionDesc.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.1
+    description: This class represents the full schema and runtime metadata of a collection. It is returned by calling `Desc()` on a `DescribeCollectionResponse` object.
+    notebook: false
+    type: docx
+    token: QZ7hdS2KRofUiYx9c8TcMXkknPc
+    sidebar_position: 9
+    keywords:
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CollectionDesc
+      - cppv30
+  Collections/CollectionSchema.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This class defines the schema of a collection by specifying its fields and dynamic-field settings. An alias `CollectionSchemaPtr` (a `std:sharedptr`) is provided for convenience. Pass the pointer to `CreateCollectionRequest::WithCollectionSchema()` when creating a collection.
+    notebook: false
+    type: docx
+    token: AKq1dk2CLofyBXxCjAIcYdDNnae
+    sidebar_position: 11
+    keywords:
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CollectionSchema
+      - cppv30
+  Collections/ConsistencyLevel.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This enum controls the data-visibility guarantee for search and query operations. You can set the consistency level per-request via `SearchRequest:WithConsistencyLevel()`, `QueryRequest::WithConsistencyLevel()`, or as the collection default via `CreateCollectionRequest::WithConsistencyLevel()`.
+    notebook: false
+    type: docx
+    token: PSxodxjuFo7SZFxP9qZc09ELn5c
+    sidebar_position: 12
+    keywords:
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ConsistencyLevel
+      - cppv30
+  Collections/CreateAlias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation creates an alias for a collection so that search and query calls can address the collection by the alias in place of its name.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Pz42dXmiqoCNScx0MPzcjmXLnib
+    sidebar_position: 13
+    keywords:
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - Managed vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CreateAlias()
+      - cppv30
+  Collections/CreateCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation creates a collection with the given schema and options.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: IQZ6dYY6hoNwfxxOJIjcVRqEn97
+    sidebar_position: 14
+    keywords:
+      - RAG
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CreateCollection()
+      - cppv30
+  Collections/CreateSimpleCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation creates a simple collection with a primary field and a vector field.
+    notebook: false
+    type: docx
+    token: HWQYdK1lIoLiQGxaqMkc2ZeOnge
+    sidebar_position: 15
+    keywords:
+      - Knowledge base
+      - natural language processing
+      - AI chatbots
+      - cosine distance
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CreateSimpleCollection()
+      - cppv30
+  Collections/DataType.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This Enum specifies the data type of a collection field. Pass a `DataType` value when constructing a `FieldSchema` or calling `FieldSchema:WithDataType()`.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: JzFlderJdofWMTxKLpOcTyfon6d
+    sidebar_position: 16
+    keywords:
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - k nearest neighbor algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DataType
+      - cppv30
+  Collections/DescribeAlias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the description of an alias.
+    notebook: false
+    type: docx
+    token: WGXadLPOjobTmnxp0oacSo1znEf
+    sidebar_position: 17
+    keywords:
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DescribeAlias()
+      - cppv30
+  Collections/DescribeCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation fetches the description of a collection, including its schema and properties.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: LwzwdSZkSoV2Nrxsv49cyb4SnZf
+    sidebar_position: 18
+    keywords:
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - vector database tutorial
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DescribeCollection()
+      - cppv30
+  Collections/DropAlias.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation drops an alias so that the name no longer resolves to its collection, while the underlying collection remains unaffected.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: JUcUd5B8QoDmc5xEx0LcmVZHnyN
+    sidebar_position: 19
+    keywords:
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - Annoy vector search
+      - milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropAlias()
+      - cppv30
+  Collections/DropCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation drops a collection together with its data and indexes.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: MjcFdDhKnoUvaCx8QtmclkOKnPn
+    sidebar_position: 20
+    keywords:
+      - Multimodal search
+      - vector search algorithms
+      - Question answering system
+      - llm-as-a-judge
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropCollection()
+      - cppv30
+  Collections/DropCollectionField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: Drop a field from an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Qgmsdk9v3oAOXlxlx0nc1svZn2b
+    sidebar_position: 36
+    keywords:
+      - milvus benchmark
+      - managed milvus
+      - Serverless vector database
+      - milvus open source
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropCollectionField()
+      - cppv30
+  Collections/DropCollectionFieldProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation removes the specified properties from a field of an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: FCj5dkwVqo6Mlsxi6w9c3c9xnZb
+    sidebar_position: 21
+    keywords:
+      - Zilliz database
+      - Unstructured Data
+      - vector database
+      - IVF
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropCollectionFieldProperties()
+      - cppv30
+  Collections/DropCollectionFunction.md:
+    beta: false
+    deprecate_since: v3.0.x
+    added_since: v2.6.3
+    description: This operation drops a function of an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: C6UadudBVopgWOxeZRwcf0uKn6b
+    sidebar_position: 22
+    keywords:
+      - nearest neighbor search
+      - Agentic RAG
+      - rag llm architecture
+      - private llms
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropCollectionFunction()
+      - cppv30
+  Collections/DropCollectionProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation removes the specified properties from an existing collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: BMdudw948onYFzxpJrYc2tlOn7g
+    sidebar_position: 23
+    keywords:
+      - what is semantic search
+      - Embedding model
+      - image similarity search
+      - Context Window
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropCollectionProperties()
+      - cppv30
+  Collections/DropFunctionField.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: Drop a function of an existing collection together with its output field and bound index.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: CC9zdTSe3onmvrxGs5ic0e8inJd
+    sidebar_position: 37
+    keywords:
+      - RAG
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropFunctionField()
+      - cppv30
+  Collections/FieldSchema.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This class describes a single field in a collection schema. Pass `FieldSchema` instances to `CollectionSchema:AddField()` when defining a collection's structure. `FieldSchema` supports a fluent With&ast; builder API so definitions can be chained on a single line.
+    notebook: false
+    type: docx
+    token: CmVxdb9mxoe1UixZ3nxc2fmCnOg
+    sidebar_position: 24
+    keywords:
+      - milvus vector database
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FieldSchema
+      - cppv30
+  Collections/Function/Function.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.1
+    description: This class is the base class for all built-in function objects used in search reranking and full-text search. It is also used as the base for schema-level functions (e.g., BM25 tokenizer). Pass a `FunctionPtr` (a `std:sharedptr`) to `CollectionSchema::AddFunction()` or to `FunctionScore::AddFunction()`.
+    notebook: false
+    type: docx
+    token: MvE4d5F6vovZTUxxLtqcwedbndf
+    sidebar_position: 25
+    keywords:
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Function
+      - cppv30
+  Collections/FunctionType.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: Enumerates the function types supported by collection schema functions.
+    notebook: false
+    type: docx
+    token: InoydNBt1osec5xj0C6cPCsRnTd
+    sidebar_position: 38
+    keywords:
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionType
+      - cppv30
+  Collections/GetCollectionStats.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation fetches statistics of a collection, such as the row count. Currently, only the row count is returned.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: V2TUd3ZWJoiv4LxTUFfc8H3Nnrc
+    sidebar_position: 26
+    keywords:
+      - Serverless vector database
+      - milvus open source
+      - how does milvus work
+      - Zilliz vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetCollectionStats()
+      - cppv30
+  Collections/HasCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation checks whether the specified collection exists.
+    notebook: false
+    type: docx
+    token: ZLfgdRLpXolwPYx2ZOrcDmxGnnw
+    sidebar_position: 27
+    keywords:
+      - LLMs
+      - Machine Learning
+      - RAG
+      - NLP
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - HasCollection()
+      - cppv30
+  Collections/ListAliases.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns a list of all aliases associated with a collection.
+    notebook: false
+    type: docx
+    token: YE0GdEE34oJXt3xyGLZc8H5Inkc
+    sidebar_position: 28
+    keywords:
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListAliases()
+      - cppv30
+  Collections/ListCollections.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns a list of all collections, including brief information for each.
+    notebook: false
+    type: docx
+    token: A5FAdLCowoBG4sxh5vEcRH0Nnkb
+    sidebar_position: 29
+    keywords:
+      - vector database
+      - IVF
+      - knn
+      - Image Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListCollections()
+      - cppv30
+  Collections/RenameCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation renames a collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: WaD1dzpIzohLMKx39p7cGgEEnDh
+    sidebar_position: 31
+    keywords:
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RenameCollection()
+      - cppv30
+  Collections/StructFieldSchema.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.1
+    description: This class describes a struct-type field (multi-vector type) in a collection schema. Pass a `StructFieldSchema` instance to `CollectionSchema:AddStructField()` when building a multi-vector schema. `StructFieldSchema` provides a fluent With/Add builder API.
+    notebook: false
+    type: docx
+    token: E8V0dJNffoNiQHxsYyGcmQbennc
+    sidebar_position: 32
+    keywords:
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - StructFieldSchema
+      - cppv30
+  Collections/TruncateCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: Truncate a collection, removing all data while keeping the collection structure.
+    notebook: false
+    type: docx
+    token: GCNTd5HUkogWVDxUcuLcEusZnlh
+    sidebar_position: 33
+    keywords:
+      - Recommender systems
+      - information retrieval
+      - dimension reduction
+      - hnsw algorithm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - TruncateCollection()
+      - cppv30
+  Database/AlterDatabaseProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation alters a database property.
+    notebook: false
+    type: docx
+    token: XPsfdhNDhopm2Ux7HKncEtZonjh
+    sidebar_position: 1
+    keywords:
+      - milvus benchmark
+      - managed milvus
+      - Serverless vector database
+      - milvus open source
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AlterDatabaseProperties()
+      - cppv30
+  Database/CreateDatabase.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation creates a new database.
+    notebook: false
+    type: docx
+    token: J7vTderKqoQFotxp1RUcLVzenBv
+    sidebar_position: 2
+    keywords:
+      - RAG
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CreateDatabase()
+      - cppv30
+  Database/DescribeDatabase.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation returns the description of a database, including its properties.
+    notebook: false
+    type: docx
+    token: ZNfkd4vqOoG9RexySyicxncBnzf
+    sidebar_position: 3
+    keywords:
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DescribeDatabase()
+      - cppv30
+  Database/DropDatabase.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation drops a database on the connected Milvus server.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: GkzpdbQMGovXFIx0n8pc6aDinfc
+    sidebar_position: 4
+    keywords:
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropDatabase()
+      - cppv30
+  Database/DropDatabaseProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation drops a database's properties.
+    notebook: false
+    type: docx
+    token: LBSwdc3WTo0vbQxTO4uca77EnWd
+    sidebar_position: 5
+    keywords:
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropDatabaseProperties()
+      - cppv30
+  Database/ListDatabases.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation lists all databases.
+    notebook: false
+    type: docx
+    token: Tjohd3KEjoTXkuxX2Kqcs13wnEh
+    sidebar_position: 6
+    keywords:
+      - HNSW
+      - What is unstructured data
+      - Vector embeddings
+      - Vector store
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListDatabases()
+      - cppv30
+  DataImport/AbortImport.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: Abort a 2PC import job created with options.autocommit=false, discarding its staged imported data.
+    notebook: false
+    type: docx
+    token: GUnjd6RiHooH3CxHbjOc81vInBf
+    sidebar_position: 4
+    keywords:
+      - knn
+      - Image Search
+      - LLMs
+      - Machine Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AbortImport()
+      - cppv30
+  DataImport/CommitImport.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: Commit a 2PC import job created with options.autocommit=false, making its staged imported data visible.
+    notebook: false
+    type: docx
+    token: DvRYdqk6qonziIxPQlJcqZN9nBd
+    sidebar_position: 5
+    keywords:
+      - RAG
+      - NLP
+      - Neural Network
+      - Deep Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CommitImport()
+      - cppv30
+  DataImport/CreateImportJobs.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation creates a bulk import job to load data from files stored in object storage into a Milvus collection. It communicates directly with the Milvus server via its RESTful import API and returns a JSON object containing the assigned job ID. Use `GetImportJobProgress()` to monitor progress.
+    notebook: false
+    type: docx
+    token: FdxMdw01eoWnXKx4Q4rcUh0unFf
+    sidebar_position: 1
+    keywords:
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CreateImportJobs()
+      - cppv30
+  DataImport/GetImportJobProgress.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation retrieves the current progress and status of a bulk import job by its job ID. Poll this method after calling `CreateImportJobs()` to determine when the import is complete.
+    notebook: false
+    type: docx
+    token: NmxkduivloqgeXxVxOpcHydEnne
+    sidebar_position: 2
+    keywords:
+      - what is vector db
+      - what are vector databases
+      - vector databases comparison
+      - Faiss
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetImportJobProgress()
+      - cppv30
+  DataImport/ListImportJobs.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation retrieves a list of all bulk import jobs associated with a specific collection. It is useful for auditing past and in-progress import operations.
+    notebook: false
+    type: docx
+    token: Ls7kdwtuJoZfVUx1N3vc5tkznuh
+    sidebar_position: 3
+    keywords:
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListImportJobs()
+      - cppv30
+  FileResources/AddFileResource.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation registers a file resource with Milvus. Use it when server-side features need a named file resource.
+    notebook: false
+    type: docx
+    token: QAmzdvwmEoZP55xwBQicVB0cnwh
+    sidebar_position: 1
+    keywords:
+      - DiskANN
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AddFileResource()
+      - cppv30
+  FileResources/ListFileResources.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation lists registered file resources. Use it to discover resource names and paths available to server-side features.
+    notebook: false
+    type: docx
+    token: LHdcdoz6OoQajtx3SMMcGLjcnFh
+    sidebar_position: 2
+    keywords:
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - managed milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListFileResources()
+      - cppv30
+  FileResources/RemoveFileResource.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation removes a registered file resource. Use it to clean up resources that are no longer referenced.
+    notebook: false
+    type: docx
+    token: Gs0EdiKeEoU5Exxxnb8ckz74nId
+    sidebar_position: 3
+    keywords:
+      - what is a vector database
+      - vectordb
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RemoveFileResource()
+      - cppv30
+  Management/AlterIndexProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation alters the properties of an index.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: HeMDdOpeKoRdCZxxhEkcWpCunDf
+    sidebar_position: 1
+    keywords:
+      - hybrid vector search
+      - Video deduplication
+      - Video similarity search
+      - Vector retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - AlterIndexProperties()
+      - cppv30
+  Management/Compact.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation manually triggers a compaction action. In normal cases, users do not need to run this operation because Milvus automatically triggers compactions internally. It is mainly used for maintenance or debugging purposes.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: A1ePdfCEZo4ZX1xqZtVcKUcxnfE
+    sidebar_position: 2
+    keywords:
+      - What are vector embeddings
+      - vector database tutorial
+      - how do vector databases work
+      - vector db comparison
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Compact()
+      - cppv30
+  Management/CreateIndex.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation creates one or more indexes on vector or scalar fields of a collection. You can specify multiple indexes in a single call, and in sync mode the call waits until the indexes are fully built.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: F2mid3PxKova16x44f8cyyIFnoe
+    sidebar_position: 3
+    keywords:
+      - nn search
+      - llm eval
+      - Sparse vs Dense
+      - Dense vector
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CreateIndex()
+      - cppv30
+  Management/DescribeIndex.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation fetches the description of an index on a collection, including its parameters.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: WjEJdkVfTo20gWx0dWpcRy4Nnzh
+    sidebar_position: 4
+    keywords:
+      - how do vector databases work
+      - vector db comparison
+      - openai vector db
+      - natural language processing database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DescribeIndex()
+      - cppv30
+  Management/DropIndex.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation drops the index from a field.
+    notebook: false
+    type: docx
+    token: JstbdGVJwocHJ0xQ8M8cagZHn2a
+    sidebar_position: 5
+    keywords:
+      - Natural language search
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropIndex()
+      - cppv30
+  Management/DropIndexProperties.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation removes specified properties from an index.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: P03PdoFAHoGTfxxA8AScr9CmnDc
+    sidebar_position: 6
+    keywords:
+      - DiskANN
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropIndexProperties()
+      - cppv30
+  Management/Flush.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation flushes the streaming data and seals segments. It is recommended to call this operation after all the data has been inserted into a collection.
+    notebook: false
+    type: docx
+    token: Ya3cdJkTNoGyqYxTXPMccOd8nun
+    sidebar_position: 7
+    keywords:
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Flush()
+      - cppv30
+  Management/FlushAll.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation flushes insert buffers for all collections in a database. Use it before backup or verification workflows that require persisted writes.
+    notebook: false
+    type: docx
+    token: UbjxdApcFonLD4xmm9fcJI2knKd
+    sidebar_position: 8
+    keywords:
+      - milvus database
+      - milvus lite
+      - milvus benchmark
+      - managed milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FlushAll()
+      - cppv30
+  Management/GetCompactionPlans.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation fetches the current state and merge plans of a compaction job on a collection. Pass the compaction job ID returned by Compact().
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Q9LBd7Mano2Sgyx3wJUcv4YrnLc
+    sidebar_position: 9
+    keywords:
+      - openai vector db
+      - natural language processing database
+      - cheap vector database
+      - Managed vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetCompactionPlans()
+      - cppv30
+  Management/GetCompactionState.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation gets the status of a compaction job.
+    notebook: false
+    type: docx
+    token: G7OGdOxABoDWKMxUZDncelbanEd
+    sidebar_position: 10
+    keywords:
+      - Video similarity search
+      - Vector retrieval
+      - Audio similarity search
+      - Elastic vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetCompactionState()
+      - cppv30
+  Management/GetFlushAllState.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation checks whether a flush-all action has completed. Use it when you need to poll completion separately from the initial flush request.
+    notebook: false
+    type: docx
+    token: TBtpd6bsLoelhbx2iXDccaVDnqe
+    sidebar_position: 11
+    keywords:
+      - Audio similarity search
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetFlushAllState()
+      - cppv30
+  Management/GetLoadState.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation gets the load state of the collection or partitions.
+    notebook: false
+    type: docx
+    token: Vs0rdbqzcoC2ODxjnR3cN1imnPd
+    sidebar_position: 12
+    keywords:
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - Annoy vector search
+      - milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetLoadState()
+      - cppv30
+  Management/GetRefreshExternalCollectionProgress.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation gets progress for a refresh-external-collection job. Use it to poll job completion and inspect failure reasons.
+    notebook: false
+    type: docx
+    token: X9AodAxugobD0Yxt7S9c27z9nNg
+    sidebar_position: 23
+    keywords:
+      - Zilliz Cloud
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetRefreshExternalCollectionProgress()
+      - cppv30
+  Management/IndexDesc.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This class carries the parameters needed to build a vector or scalar index. Pass one or more `IndexDesc` objects to `CreateIndexRequest:AddIndex()`. `DescribeIndex()` also returns `IndexDesc` objects (via `DescribeIndexResponse::Descs()`) that include build-progress and state information.
+    notebook: false
+    type: docx
+    token: C4kSd9x2GobYZGxDTkacZsX2nlc
+    sidebar_position: 13
+    keywords:
+      - Vectorization
+      - k nearest neighbor algorithm
+      - ANNS
+      - Vector search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - IndexDesc
+      - cppv30
+  Management/IndexType.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This enum selects the index algorithm. Pass an `IndexType` value to `IndexDesc` when calling `CreateIndex()`. The valid choices depend on the field's data type.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: WiGbdKAIsoACkixKYHqcVz41npf
+    sidebar_position: 14
+    keywords:
+      - vector database tutorial
+      - how do vector databases work
+      - vector db comparison
+      - openai vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - IndexType
+      - cppv30
+  Management/ListIndexes.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation gets the index names of a collection.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: QO98dfF7qoLAWYxwsy2cfalvntc
+    sidebar_position: 15
+    keywords:
+      - Faiss vector database
+      - Chroma vector database
+      - nlp search
+      - hallucinations llm
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListIndexes()
+      - cppv30
+  Management/ListPersistentSegments.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation retrieves information about persisted segments from data nodes.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: XhwtdeOEmoyc9YxuVpqck1ejnNe
+    sidebar_position: 16
+    keywords:
+      - multimodal RAG
+      - llm hallucinations
+      - hybrid search
+      - lexical search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListPersistentSegments()
+      - cppv30
+  Management/ListQuerySegments.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation retrieves information about loaded segments from query nodes.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: J946dq9upog3BoxXTaucrrqvn4g
+    sidebar_position: 17
+    keywords:
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListQuerySegments()
+      - cppv30
+  Management/ListRefreshExternalCollectionJobs.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation lists refresh jobs for external collections. Use it to inspect historical or in-flight external collection refresh activity.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: M9b1dFp2ioszBwxqFKUcs6gYn2e
+    sidebar_position: 24
+    keywords:
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - what is milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListRefreshExternalCollectionJobs()
+      - cppv30
+  Management/LoadCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation loads collection data into the query node's CPU and memory. If the request is in sync mode, this operation checks the collection's loading progress and waits until the collection is completely loaded into the query node. Otherwise, it will return immediately.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: TqIzdhIkFoR8KYxBXfscml0Ln8c
+    sidebar_position: 18
+    keywords:
+      - nlp search
+      - hallucinations llm
+      - Multimodal search
+      - vector search algorithms
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - LoadCollection()
+      - cppv30
+  Management/MetricType.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This enum specifies the distance metric used to compare vectors. Pass a `MetricType` value to `IndexDesc` when creating an index, and to search request arguments when running a search. The valid choices depend on the vector field's data type.
+    notebook: false
+    type: docx
+    token: Fh1mdjyzRo7LanxIvHqcF9ihnLb
+    sidebar_position: 19
+    keywords:
+      - Faiss
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - MetricType
+      - cppv30
+  Management/Optimize.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.3
+    description: This operation optimizes a collection's segments by waiting for pending index builds, compacting toward the requested target segment size, and refreshing the load state if the collection is loaded. With the async option the work runs in a background task exposed through the OptimizeTask handle, which yields the final result.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: NlpedMAt2of5d6xPHvucRSzjnVe
+    sidebar_position: 20
+    keywords:
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - Faiss vector database
+      - Chroma vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Optimize()
+      - cppv30
+  Management/RefreshExternalCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation starts a refresh job for an external collection. Use it after external data changes and the collection metadata needs to be refreshed.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: BRFNded7LoGTfJxgz9kcq20Vnmg
+    sidebar_position: 25
+    keywords:
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RefreshExternalCollection()
+      - cppv30
+  Management/RefreshLoad.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.3
+    description: This operation refreshes a loaded collection in QueryNode memory. Use it after significant ingestion or compaction when you want the loaded data view to catch up immediately.
+    notebook: false
+    type: docx
+    token: YI1BdnZOMoPSOMxjVMEcrrCwnWh
+    sidebar_position: 21
+    keywords:
+      - vector similarity search
+      - approximate nearest neighbor search
+      - DiskANN
+      - Sparse vector
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RefreshLoad()
+      - cppv30
+  Management/ReleaseCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation releases collection data from the query node.
+    notebook: false
+    type: docx
+    token: RzmYdsC1joL3LuxT765csIbwnCh
+    sidebar_position: 22
+    keywords:
+      - vector similarity search
+      - approximate nearest neighbor search
+      - DiskANN
+      - Sparse vector
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ReleaseCollection()
+      - cppv30
+  Partitions/CreatePartition.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation creates a partition in a collection.
+    notebook: false
+    type: docx
+    token: W65adsrWqolU5Lx7C5Oc19b2ne6
+    sidebar_position: 1
+    keywords:
+      - Zilliz database
+      - Unstructured Data
+      - vector database
+      - IVF
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CreatePartition()
+      - cppv30
+  Partitions/DropPartition.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation drops a partition, with its index and segments.
+    notebook: false
+    type: docx
+    token: SBLUdI6Wworo1oxrfAOcnH7jnFd
+    sidebar_position: 2
+    keywords:
+      - AI Agent
+      - semantic search
+      - Anomaly Detection
+      - sentence transformers
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropPartition()
+      - cppv30
+  Partitions/GetPartitionStatistics.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation gets the partition statistics.
+    notebook: false
+    type: docx
+    token: LaPcdArhDo6aGnxpX8Oc5azCnCe
+    sidebar_position: 3
+    keywords:
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - rag vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetPartitionStatistics()
+      - cppv30
+  Partitions/HasPartition.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation checks whether a partition exists.
+    notebook: false
+    type: docx
+    token: M7O7df6KLoqRS2x6ls0cuSwlnNh
+    sidebar_position: 4
+    keywords:
+      - vector database open source
+      - open source vector db
+      - vector database example
+      - rag vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - HasPartition()
+      - cppv30
+  Partitions/ListPartitions.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation lists the partitions in a collection.
+    notebook: false
+    type: docx
+    token: PwncdGtEvoxsajxmubhc5O6anqc
+    sidebar_position: 5
+    keywords:
+      - knn
+      - Image Search
+      - LLMs
+      - Machine Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListPartitions()
+      - cppv30
+  Partitions/LoadPartitions.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation loads the data of specific partitions in one collection into query nodes.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: AtwgdHq42oYSt7xJrO7c8ZGUnqc
+    sidebar_position: 6
+    keywords:
+      - Neural Network
+      - Deep Learning
+      - Knowledge base
+      - natural language processing
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - LoadPartitions()
+      - cppv30
+  Partitions/ReleasePartitions.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation releases the data of specific partitions from the query nodes.
+    notebook: false
+    type: docx
+    token: JJ28dtdEQo6J3Yx3HXkcnn7OnWh
+    sidebar_position: 7
+    keywords:
+      - Natural language search
+      - Similarity Search
+      - multimodal RAG
+      - llm hallucinations
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ReleasePartitions()
+      - cppv30
+  Snapshots/CreateSnapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation creates a snapshot for a collection. Use it before destructive maintenance or restore testing.
+    notebook: false
+    type: docx
+    token: S39Pd8SZ6oQ5dbxXS40cptWRnSf
+    sidebar_position: 1
+    keywords:
+      - Anomaly Detection
+      - sentence transformers
+      - Recommender systems
+      - information retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - CreateSnapshot()
+      - cppv30
+  Snapshots/DescribeSnapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation describes a snapshot. Use it to inspect snapshot metadata before restore or cleanup.
+    notebook: false
+    type: docx
+    token: MjnKdyOXkoKD3exC7rUcXSCMnxe
+    sidebar_position: 2
+    keywords:
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DescribeSnapshot()
+      - cppv30
+  Snapshots/DropSnapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation drops a snapshot. Use it to remove snapshots that are no longer needed.
+    notebook: false
+    type: docx
+    token: M582dy1WyoYIbuxtun0cEc8ln3d
+    sidebar_position: 3
+    keywords:
+      - Sparse vs Dense
+      - Dense vector
+      - Hierarchical Navigable Small Worlds
+      - Dense embedding
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - DropSnapshot()
+      - cppv30
+  Snapshots/GetRestoreSnapshotState.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation gets restore-snapshot job state. Use it to poll restore progress and failure reasons.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Utu5dQE8Eo1zD0xdoJccCAx0nnf
+    sidebar_position: 4
+    keywords:
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetRestoreSnapshotState()
+      - cppv30
+  Snapshots/ListRestoreSnapshotJobs.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation lists restore-snapshot jobs. Use it to inspect restore history and active restore operations.
+    notebook: false
+    type: docx
+    token: ObE8dlNmooAuRQxQnyEci9RInxH
+    sidebar_position: 5
+    keywords:
+      - Zilliz Cloud
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListRestoreSnapshotJobs()
+      - cppv30
+  Snapshots/ListSnapshots.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation lists snapshots for a collection. Use it to discover available restore points.
+    notebook: false
+    type: docx
+    token: GJDKdgCbpoAxYkxpXygcdfFQnFe
+    sidebar_position: 6
+    keywords:
+      - knn
+      - Image Search
+      - LLMs
+      - Machine Learning
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListSnapshots()
+      - cppv30
+  Snapshots/PinSnapshotData.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation pins snapshot data for a time-to-live window. Use it to keep snapshot data available during restore or external copy workflows.
+    notebook: false
+    type: docx
+    token: Yblkdh1ynoi4Igxu4wac3Jdvn1g
+    sidebar_position: 7
+    keywords:
+      - Anomaly Detection
+      - sentence transformers
+      - Recommender systems
+      - information retrieval
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - PinSnapshotData()
+      - cppv30
+  Snapshots/RestoreSnapshot.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation restores a snapshot into a target collection. Use it to create a restored collection without overwriting the source.
+    notebook: false
+    type: docx
+    token: Ym8fdBWGqobHIhx9NkHcwpmonce
+    sidebar_position: 8
+    keywords:
+      - Audio similarity search
+      - Elastic vector database
+      - Pinecone vs Milvus
+      - Chroma vs Milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RestoreSnapshot()
+      - cppv30
+  Snapshots/UnpinSnapshotData.md:
+    beta: ON REQUEST
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation unpins snapshot data. Use it when pinned data is no longer needed before its TTL expires.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: TfBadHlwqoakz4xzFOEchPpVnVd
+    sidebar_position: 9
+    keywords:
+      - AI Agent
+      - semantic search
+      - Anomaly Detection
+      - sentence transformers
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - UnpinSnapshotData()
+      - cppv30
+  Vector/Delete.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation deletes entities by a filtering expression or an ID array.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: B9XjdA1Cgo0oBRxglOlcrlPan9e
+    sidebar_position: 1
+    keywords:
+      - multimodal vector database retrieval
+      - Retrieval Augmented Generation
+      - Large language model
+      - Vectorization
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Delete()
+      - cppv30
+  Vector/FunctionChain/FunctionChain.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This class builds a function chain that post-processes search results. A function chain runs a pipeline of operations (map, sort, limit, ...) on the result columns of a `Search` call. Pass one or more `FunctionChain` objects to `SearchRequest:WithFunctionChains()` or `SearchRequest::AddFunctionChain()`. Function chains and rerank cannot be used together.
+    notebook: false
+    type: docx
+    token: O5LQdgKNToskGyxVoGUc7Mj1nrb
+    sidebar_position: 11
+    keywords:
+      - Chroma vs Milvus
+      - Annoy vector search
+      - milvus
+      - Zilliz
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - FunctionChain
+      - cppv30
+  Vector/Get.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: This operation issues a query with primary keys and returns a list of records.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: Ve9xdWGNYobA52xfC7kcD4wMnkh
+    sidebar_position: 2
+    keywords:
+      - Video search
+      - AI Hallucination
+      - AI Agent
+      - semantic search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Get()
+      - cppv30
+  Vector/HybridSearch.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: Hybrid search a collection based on the given parameters and return results.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: EHmkdGRrlooizbxSZ8wc9CYgnAb
+    sidebar_position: 3
+    keywords:
+      - AI chatbots
+      - cosine distance
+      - what is a vector database
+      - vectordb
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - HybridSearch()
+      - cppv30
+  Vector/Insert.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: Insert data into a collection. You can input column-based data or row-based data.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: MI1HdCRUbo7J60xbMsic3P9qnIb
+    sidebar_position: 4
+    keywords:
+      - Vector Dimension
+      - ANN Search
+      - What are vector embeddings
+      - vector database tutorial
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Insert()
+      - cppv30
+  Vector/Query.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: Query with a set of criteria, and results in a list of records that match the query exactly.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: LtZhdRryBo4vAwxHJmDcbsKvnhK
+    sidebar_position: 5
+    keywords:
+      - open source vector database
+      - Vector index
+      - vector database open source
+      - open source vector db
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Query()
+      - cppv30
+  Vector/QueryIterator.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: Get QueryIterator object based on scalar field(s) by filtering expression. Don't disconnect the MilvusClientV2 when the iterator is in using. assign the primary key field name to request.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: T4HRdSHCboHtR4xmvxqcekTvnX7
+    sidebar_position: 6
+    keywords:
+      - DiskANN
+      - Sparse vector
+      - Vector Dimension
+      - ANN Search
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - QueryIterator()
+      - cppv30
+  Vector/RunAnalyzer.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: Run analyzer. Return result tokens of analysis.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ACnNdxazbo8zRUx2zeMcmoN2nah
+    sidebar_position: 7
+    keywords:
+      - Pinecone vector database
+      - Audio search
+      - what is semantic search
+      - Embedding model
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RunAnalyzer()
+      - cppv30
+  Vector/Search.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: Search a collection based on the given parameters and return results.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: QAA0daStropumHxwdk2cN4LUnPg
+    sidebar_position: 8
+    keywords:
+      - Vector embeddings
+      - Vector store
+      - open source vector database
+      - Vector index
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Search()
+      - cppv30
+  Vector/SearchIterator.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: Creates an iterator that returns vector-search results in batches. Keep MilvusClientV2 connected while the iterator is in use. Result order is not guaranteed. The request is mutable because the SDK assigns the primary-key field name internally.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: UJArdNCrIoKR78xBrKqcwtgUnQc
+    sidebar_position: 9
+    keywords:
+      - Serverless vector database
+      - milvus open source
+      - how does milvus work
+      - Zilliz vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - SearchIterator()
+      - cppv30
+  Vector/Upsert.md:
+    beta: false
+    deprecate_since: false
+    added_since: v2.6.x
+    description: Upsert entities of a collection. You can input column-based data or row-based data.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: ZOzKddUzaoED8mxB0znc6njxngR
+    sidebar_position: 10
+    keywords:
+      - Annoy vector search
+      - milvus
+      - Zilliz
+      - milvus vector database
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - Upsert()
+      - cppv30
+exclude:
+  - About.md
+  - CDC/
+  - ResourceGroup/
+  # Rust precedent (W0 gate G1): row-level-security and internal segment /
+  # compaction / request introspection pages stay off the Cloud reference.
+  - Authentication/CreateRowPolicy.md
+  - Authentication/DeleteRLSPrincipalTags.md
+  - Authentication/DropRowPolicy.md
+  - Authentication/GetRLSPrincipalTags.md
+  - Authentication/ListRLSPrincipals.md
+  - Authentication/ListRowPolicies.md
+  - Authentication/RowPolicyAction.md
+  - Authentication/RowPolicyType.md
+  - Authentication/SetRLSPrincipalTags.md
+  - Authentication/UpdateRowPolicy.md
+  - Management/CancelRequests.md
+  - Management/ListCompactionTasks.md
+  - Management/ListRunningRequests.md
+  - Management/RunningRequestInfo.md
+  - Management/RunningRequestNodeResult.md
+  - Management/SegmentLevel.md
+  - Management/SegmentState.md
+milvus_values:
+  endpoint: http://localhost:19530
+  token: root:Milvus
