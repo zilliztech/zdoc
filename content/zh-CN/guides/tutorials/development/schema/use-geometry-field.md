@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在构建地理信息系统 (GIS)、地图工具或基于位置的服务 (LBS) 等应用时，通常需要存储和查询几何数据。 | Cloud"
 type: origin
-token: IMamwu8Qyiaad2kbkJjc7p9Snag
-sidebar_position: 12
+token: zh-use-geometry-field
+sidebar_position: 92
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-geometry-field/source.md"
 displayed_sidebar: default
 
 ---

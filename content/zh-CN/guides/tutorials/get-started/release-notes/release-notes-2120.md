@@ -52,7 +52,7 @@ Zilliz Cloud 在 Collection 层级提供了如下权限组：
 
 - **CollectionAdmin (COLL_ADMIN)**：授予指定 Collection 数据的读写权限以及 Collection 的管理权限。
 
-更多内容，可以参考 [Collection 层级权限组](./cluster-privileges#collection-level-privilege-groups)。
+更多内容，可以参考 [Collection 层级权限组](./cluster-privileges)。
 
 ## 高精度向量搜索\{#high-recall-rate}
 

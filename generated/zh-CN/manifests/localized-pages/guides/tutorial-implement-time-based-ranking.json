@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "tutorial-implement-time-based-ranking",
+  "page_url": "tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking",
+  "inputs": {
+    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
+    "dev_commit": "96ed55f3ee8d3b27930054de7a556911b623f1f8",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/tutorial-implement-time-based-ranking/.baseline.json",
+        "sha256": "a1107e47b10f4c9ead3fc4b2697f5ab2f9e77a97180c2c0d966df7b875085c78"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/tutorial-implement-time-based-ranking/page.yaml",
+        "sha256": "51dbb0fdad6db88ebc3be9fb19d7d7d3cbbfcab026008928ed8e03685c3a1271"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/tutorial-implement-time-based-ranking/source.md",
+        "sha256": "fb6e316c7eddbafc59204a44de1878ad189aa0315e7ea285e687a3aa89f1c527"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "fce07c74ba68b57b8d95dae076a58b5cf15135b52ae98b3d5155bc1b3626a458",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking.md",
+    "sha256": "3944eeaf95dd48654cae573c47b4ef601a4039d5a1ec5b356be97aab67a4c863"
+  },
+  "channel": null,
+  "fetch_run_id": "47980832414",
+  "reference_record_id": "recvmzHHzLDTGa"
+}

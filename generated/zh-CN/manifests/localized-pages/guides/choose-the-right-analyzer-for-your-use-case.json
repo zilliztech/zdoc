@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "choose-the-right-analyzer-for-your-use-case",
+  "page_url": "tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case",
+  "inputs": {
+    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
+    "dev_commit": "96ed55f3ee8d3b27930054de7a556911b623f1f8",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/choose-the-right-analyzer-for-your-use-case/.baseline.json",
+        "sha256": "569fb7e164ef8dadf510c5bc0209a707a6d2e96e93432312b23abdbdca6c855a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/choose-the-right-analyzer-for-your-use-case/page.yaml",
+        "sha256": "cfacd3fc5f4254e70395d21d203bbef4b037eef49d0fcab0187d6f7615402da5"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/choose-the-right-analyzer-for-your-use-case/source.md",
+        "sha256": "0fe10d3a41ef735c17cd423d54a3c2d79e63a4480c87fad1c5f85570ced94400"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "d334d39866ea483f966bf3552abab8ad9e39d4d60a7fbf4cda0e2ee02beb2a45",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case.md",
+    "sha256": "55e054423e3829de945755df5c6f4a1fc90b62b6e521bd2d899f178ffd6f12f2"
+  },
+  "channel": null,
+  "fetch_run_id": "47980832414",
+  "reference_record_id": "recvmzC4KLdjvv"
+}

@@ -94,7 +94,7 @@ Zilliz Cloud 将访问控制分为**平台访问**（控制平面）和**数据�
 
 1. **创建角色**：您可以通过 [Web 控制台](./cluster-roles)或 [SDK](./cluster-roles-sdk) 创建自定义角色。角色的具体能力由其所拥有的权限决定。
 
-1. **（可选）创建权限组并添加权限：** 可将多个[权限](./cluster-privileges)组合成一个权限组，以简化向角色授予权限的过程。除了 Zilliz Cloud 提供的内置权限组外，您还可以使用 [SDK ](./cluster-privileges#custom-privilege-group)创建自定义权限组。
+1. **（可选）创建权限组并添加权限：** 可将多个[权限](./cluster-privileges)组合成一个权限组，以简化向角色授予权限的过程。除了 Zilliz Cloud 提供的内置权限组外，您还可以使用 [SDK ](./cluster-privileges)创建自定义权限组。
 
 1. **为角色授予权限或权限组**：通过向角色授予权限或权限组来定义其能力。目前，您只能在 [Web 控制台](./cluster-roles#create-a custom-cluster-role)上为角色授予内置权限组。如需为角色授予特定权限或自定义权限组，请[提交工单](http://support.zilliz.com.cn/)并使用 [SDK](./cluster-roles-sdk#grant-a-privilege-group-to-a-role) 实现。
 

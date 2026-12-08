@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "应用需要在跨区域处理中追踪时间（例如电商系统、协作工具或分布式日志系统），通常必须精确处理带有时区信息的时间戳。`TIMESTAMPTZ` 数据类型在 Zilliz Cloud 中通过存储带有时区的时间戳来提供这一能力。 | Cloud"
 type: origin
-token: E722wYOs1i8YbVkrFrcci3Rynfb
-sidebar_position: 13
+token: zh-use-timestamptz-field
+sidebar_position: 93
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-timestamptz-field/source.md"
 displayed_sidebar: default
 
 ---

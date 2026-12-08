@@ -2,20 +2,20 @@
 title: "MinHash Function | BYOC"
 slug: /minhash-function
 sidebar_label: "MinHash Function"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "MinHash Function 可将原始文本转换为二进制向量，用于近似表示文档之间的 Jaccard 相似度。该 Function 会对文本进行 Shingling，并应用多个哈希函数生成固定长度的签名向量，从而支持大规模近重复检测和文档去重。 | BYOC"
 type: origin
-token: Xz97wLGqdiZXFxke1DlcEefpn7b
-sidebar_position: 4
+token: zh-minhash-function
+sidebar_position: 135
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/minhash-function/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

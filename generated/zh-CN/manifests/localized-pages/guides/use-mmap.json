@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "use-mmap",
+  "page_url": "tutorials/development/search-and-query/use-mmap",
+  "inputs": {
+    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
+    "dev_commit": "96ed55f3ee8d3b27930054de7a556911b623f1f8",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-mmap/.baseline.json",
+        "sha256": "fc307327e286bba4a72dab5b518b749d3de79da9d13b7e60f2cbc10046e029f5"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-mmap/page.yaml",
+        "sha256": "17e12a23797cc44c7c346c8cb3746986db7018f733bef9a86004efda1298660c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-mmap/source.md",
+        "sha256": "6fd286e47dfcac15fa50afcc9dcc69d2edbaaf5660def17b1ff3b1d1b648f2ba"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "775707c0678715cca638c5bcd6a7bd8013827fee7714ecb8787ed82938d1ecef",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/search-and-query/use-mmap.md",
+    "sha256": "60cab0d3560c600a82c84b55cc4159595f9101843ed928b1a528799c03238d8c"
+  },
+  "channel": null,
+  "fetch_run_id": "47980832414",
+  "reference_record_id": "recvmB53sCIu0D"
+}

@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`arabic` Analyzer 是一款用于处理阿拉伯语文本的内置 Analyzer。当您需要 Zilliz Cloud 对阿拉伯字母变体进行规范化、移除变音符号和 Tatweel 延长符、转换阿拉伯-印度数字、执行阿拉伯语词干提取以及移除阿拉伯语停用词时，可使用此 Analyzer。 | Cloud"
 type: origin
-token: B0CwwnxeRiBzu0knv5kch2EDn0d
-sidebar_position: 4
+token: zh-arabic-analyzer
+sidebar_position: 155
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/arabic-analyzer/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

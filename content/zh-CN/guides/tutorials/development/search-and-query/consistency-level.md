@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "作为一款分布式向量数据库，Zilliz Cloud 提供了多种一致性水平来确保在数据读写期间每个节点或副本都能获取到相同的数据。当前，支持使用的一致性水平包括 Strong、Bounded、Eventually 。其中，Bounded 是默认使用的一致性水平。 | Cloud"
 type: origin
-token: IJhRwKG2Qi8m1skZoD7ckUkxnBe
-sidebar_position: 21
+token: zh-consistency-level
+sidebar_position: 39
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/consistency-level/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

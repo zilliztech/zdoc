@@ -9,13 +9,13 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`thai` 分析器是一款用于处理泰语文本的内置分析器。当您需要 Zilliz Cloud 对泰语文本进行分词、规范化泰文数字、将混合文本中的拉丁字母转换为小写，以及移除泰语停用词时，可使用此分析器。 | Cloud"
 type: origin
-token: QWPqwmppOiIPhEkLAEXcZKMznlh
-sidebar_position: 5
+token: zh-thai-analyzer
+sidebar_position: 156
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/thai-analyzer/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

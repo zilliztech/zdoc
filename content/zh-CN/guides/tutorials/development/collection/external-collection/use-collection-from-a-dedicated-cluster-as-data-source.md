@@ -177,7 +177,7 @@ refresh 的本质是将外部 Collection 重新绑定到本次请求传入的 `e
 
 任务状态从 `RefreshInProgress` 变为 `RefreshCompleted` 或 `RefreshFailed`。若已有刷新任务进行中，新请求会被拒绝。Zilliz Cloud 上的 refresh 需等待索引构建完成，耗时随数据量增长——从秒级到小时级。
 
-有关如何提交 refresh 请求及查看进度，请参见创建 External Collection 中的[步骤 5: Refresh 数据](./create-external-collection#step-5-refresh-data)。
+有关如何提交 refresh 请求及查看进度，请参见创建 External Collection 中的[步骤 5: Refresh 数据](./create-external-collection)。
 
 ## 故障排查\{#troubleshooting}
 

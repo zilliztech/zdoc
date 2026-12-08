@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | BYOC"
 type: origin
-token: Sotxw9TeRiM6U1k2aQ7cc3SUn9d
-sidebar_position: 6
+token: zh-choose-the-right-analyzer-for-your-use-case
+sidebar_position: 181
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/choose-the-right-analyzer-for-your-use-case/source.md"
 displayed_sidebar: default
 
 ---
@@ -18,9 +19,7 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 最佳实践：如何选择合适的 Analyzer
@@ -907,7 +906,7 @@ curl --request POST \
 }
 ```
 
-### 中文\{#chinese}
+### 中文\{#chinese-content}
 
 ```json
 {

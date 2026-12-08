@@ -56,7 +56,7 @@ import Admonition from '@theme/Admonition';
 
 ## 控制台支持 mmap 设置\{#ui-support-for-mmap-settings}
 
-Zilliz Cloud 会根据您集群的 CU 类型和订阅计划为您的集群应用[全局的 mmap 设置](./use-mmap#global-mmap-strategy)。从本次发布开始，您可以通过控制台界面直接管理集群中各 Collection 和 Collection 中各字段的 mmap 设置。
+Zilliz Cloud 会根据您集群的 CU 类型和订阅计划为您的集群应用[全局的 mmap 设置](./use-mmap)。从本次发布开始，您可以通过控制台界面直接管理集群中各 Collection 和 Collection 中各字段的 mmap 设置。
 
 - Collection 级别的设置：简便地完成 Collection 原始数据的 mmap 设置。
 

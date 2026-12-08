@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "geometry-operators",
+  "page_url": "tutorials/development/search-and-query/filtering/geometry-operators",
+  "inputs": {
+    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
+    "dev_commit": "96ed55f3ee8d3b27930054de7a556911b623f1f8",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/geometry-operators/.baseline.json",
+        "sha256": "d0f51b352f2f5128ec5015f8094f550611eba5170f038cdb437a1ec45812211d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/geometry-operators/page.yaml",
+        "sha256": "a73124368a05fd4148f7cc5cecd146508d3a78036cd4f24d273fcf13ecee111c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/geometry-operators/source.md",
+        "sha256": "e37bdb93d0fc7307bd38a07edd52318f160fe3c6e9c669e1dd9db146de193dce"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "8541cd60d68613a5721c487f106568a498a962071eae16d7d3712ecfd493f60a",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/geometry-operators.md",
+    "sha256": "5bf557e4e8249f20ddc91d2b0c00236934e38451962ae6968c88aa33c9dd8719"
+  },
+  "channel": null,
+  "fetch_run_id": "47980832414",
+  "reference_record_id": "recvmB4xLY9IGJ"
+}

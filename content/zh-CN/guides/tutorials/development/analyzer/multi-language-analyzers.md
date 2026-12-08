@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "当 Zilliz Cloud 执行文本分析时，通常会在一个 Collection 的整个文本字段上应用单一 Analyzer。如果该 Analyzer 针对英语进行了优化，它在处理其他语言（如中文、西班牙语或法语）所需的分词和词干规则时就会遇到困难，从而导致召回率降低。例如，搜索西班牙语单词 “teléfono”（意为“电话”）时，英文 Analyzer 可能会忽略重音符号，也不会应用西班牙语特有的词干提取，导致相关结果被遗漏。 | Cloud"
 type: origin
-token: Ze9bwp7rJis0HGkYXftcC1k8nic
-sidebar_position: 5
+token: zh-multi-language-analyzers
+sidebar_position: 180
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/multi-language-analyzers/source.md"
 displayed_sidebar: default
 
 ---

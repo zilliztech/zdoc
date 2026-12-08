@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "支持一组用于在 `GEOMETRY` 字段上进行过滤的运算符，这些运算符对于管理和分析几何数据至关重要。这些运算符能够实现有效的空间查询，使您能够根据对象之间的几何关系检索实体。 | BYOC"
 type: origin
-token: U0i0wkfowidG7xkkyercDwvKnMf
-sidebar_position: 9
+token: zh-geometry-operators
+sidebar_position: 22
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/geometry-operators/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Geometry 操作符
 

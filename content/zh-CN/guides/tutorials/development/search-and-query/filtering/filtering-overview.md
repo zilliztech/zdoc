@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 提供了强大的过滤功能，可帮助您精确查询数据。过滤表达式允许您根据字段值筛选实体，并通过不同条件细化搜索结果。本文将介绍如何在 Zilliz Cloud 集群中使用过滤表达式，并提供侧重于查询操作的示例。您还可以在搜索和删除请求中应用这些过滤条件。 | Cloud"
 type: origin
-token: XIhbwrNsoiBfJvkENlFc3H8Xnjb
-sidebar_position: 1
+token: zh-filtering-overview
+sidebar_position: 14
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/filtering-overview/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 过滤表达式概览
 

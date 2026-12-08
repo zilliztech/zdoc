@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "arabic-normalization",
+  "page_url": "tutorials/development/analyzer/analyzer-filters/arabic-normalization",
+  "inputs": {
+    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
+    "dev_commit": "96ed55f3ee8d3b27930054de7a556911b623f1f8",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/arabic-normalization/.baseline.json",
+        "sha256": "6e62b326bea6d709ad8704de82d96dbfd795ae23a83a6ea9eee2b87e6681cab2"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/arabic-normalization/page.yaml",
+        "sha256": "ecb70a9dd43fa614507d0f535197b09c872b161437b55ddc3f0378ab86d569fb"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/arabic-normalization/source.md",
+        "sha256": "f8d7bb3a0d2ceadd41b8b74570a595fdce6c615af876c415bcd65329415ddc04"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "2a2da057df49d6f64b341766243a620a4dbc5d2c3e5521b2003a31719561a448",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/arabic-normalization.md",
+    "sha256": "16c59e19bc46704a5f46bfec7d23267bca07de9065cb62b047aa425b48674988"
+  },
+  "channel": null,
+  "fetch_run_id": "47980832414",
+  "reference_record_id": "recvrvdBNVoxe3"
+}

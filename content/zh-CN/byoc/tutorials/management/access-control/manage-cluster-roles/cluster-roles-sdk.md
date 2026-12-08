@@ -323,9 +323,9 @@ curl --request POST \
 
 在 Zilliz Cloud 中，你可以为一个角色分配如下权限：
 
-- 内置权限组：Zilliz Cloud 提供了九种内置权限组。关于每种内置权限组中包含哪些权限，可以参考[内置权限组](./cluster-privileges#built-in-privilege-groups)。
+- 内置权限组：Zilliz Cloud 提供了九种内置权限组。关于每种内置权限组中包含哪些权限，可以参考[内置权限组](./cluster-privileges)。
 
-- 自定义权限组：如果内置权限组不能满足您的需要，您也可以通过将多个权限组合的方式创建自定义权限组。更多详情，可参考[自定义权限组](./cluster-privileges#custom-privilege-group)。
+- 自定义权限组：如果内置权限组不能满足您的需要，您也可以通过将多个权限组合的方式创建自定义权限组。更多详情，可参考[自定义权限组](./cluster-privileges)。
 
 <Admonition type="info" title="说明">
 

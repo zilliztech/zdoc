@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "search-metrics-explained",
+  "page_url": "tutorials/development/search-and-query/search-metrics-explained",
+  "inputs": {
+    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
+    "dev_commit": "96ed55f3ee8d3b27930054de7a556911b623f1f8",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/search-metrics-explained/.baseline.json",
+        "sha256": "c4b14bfc0da9b8bb75f9e8d0565a88c8eb9ad786df90f4f77dc83ac65602062c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/search-metrics-explained/page.yaml",
+        "sha256": "5bb89e7cfb98ebc91daaf8fa768b9c09f885ec502d2d645b6fee63ab2cd61e70"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/search-metrics-explained/source.md",
+        "sha256": "c1049a0dd9460097a650dd149529aef56a0a9ec1c198d78e857cdfaf7211dcaa"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "70a9471ad6210b43ebef2f0cae919cd9848401019ca12344f2190cf43b2ff7cb",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/search-and-query/search-metrics-explained.md",
+    "sha256": "42bc7c6c077866fafb64a9cce617c9b20096340b4c051ae909584e000b43f5eb"
+  },
+  "channel": null,
+  "fetch_run_id": "47980832414",
+  "reference_record_id": "recvmB5cKB1gEz"
+}

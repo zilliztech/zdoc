@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "use-text-field",
+  "page_url": "tutorials/development/schema/use-text-field",
+  "inputs": {
+    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
+    "dev_commit": "96ed55f3ee8d3b27930054de7a556911b623f1f8",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-text-field/.baseline.json",
+        "sha256": "8ddde7ec520d205cfd1d6c161e51a4a2bb9da2e15a3dfb89608445006d3c1faf"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-text-field/page.yaml",
+        "sha256": "33fce71a369f57ce66425080a9f04cecb0d0a885276cc479f00507545fc4018b"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-text-field/source.md",
+        "sha256": "15e5bf6592ceca400b659a7e113fc3800d04b55934a1e48ee3cf3e059bb577f2"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "11712bc29c87458f26a8ec83bf791ee13dd64bb9ce327a1f58c84b57ad5fe2f9",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/schema/use-text-field.md",
+    "sha256": "da533cbbd6f4f2e68d6a76e7bcd76a0ac153894a200f9470ed73ec1212771ecb"
+  },
+  "channel": null,
+  "fetch_run_id": "47980832414",
+  "reference_record_id": "recvmzOh1c7yck"
+}

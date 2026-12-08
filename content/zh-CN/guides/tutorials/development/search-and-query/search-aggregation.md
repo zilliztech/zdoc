@@ -2,20 +2,20 @@
 title: "搜索聚合 | Cloud"
 slug: /search-aggregation
 sidebar_label: "搜索聚合"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "当购物者搜索“black running shoes for daily training”时，近似最近邻（ANN）搜索会按向量相似度对商品排序，并返回一个扁平的 Top-K 列表。结果可能相关，但也可能重复：在下例中，前六个结果里有四个来自 Brand A，而 Brand B 和 Brand C 各出现一次。 | Cloud"
 type: origin
-token: XdQcwxju1iB4Zbkhrg2cy0wZnJf
-sidebar_position: 7
+token: zh-search-aggregation
+sidebar_position: 9
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/search-aggregation/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

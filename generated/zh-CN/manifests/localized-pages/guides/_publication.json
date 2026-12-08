@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "cb2343d38a9d7edc5811bcb68704266dc3542fcc50c7b248771033e3f52325c9",
+  "effective_sha256": "4d048a692ae2e65edbf201296a837dcb12e6cb49d4a10522b0e74cc85144c465",
   "pages": [
     {
       "page": "add-fields-to-an-existing-collection",
@@ -28,6 +28,24 @@
       "page_url": "tutorials/development/schema/alter-external-collection-schema",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/alter-external-collection-schema.json",
       "output_sha256": "97591c106fa74823429f58ec1184fe4cbc66dc9e21f438f461703a17c97dbef5"
+    },
+    {
+      "page": "analyzer-overview",
+      "page_url": "tutorials/development/analyzer/analyzer-overview",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/analyzer-overview.json",
+      "output_sha256": "146e52faa2347759448e50894ab0c861270267cb712b8257343c8cc8c29f20d5"
+    },
+    {
+      "page": "arabic-analyzer",
+      "page_url": "tutorials/development/analyzer/built-in-analyzer/arabic-analyzer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/arabic-analyzer.json",
+      "output_sha256": "962b1a767e1964e99cf56c0b2a470a117102b2cd217889a131cb82b8987beaf0"
+    },
+    {
+      "page": "arabic-normalization",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/arabic-normalization",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/arabic-normalization.json",
+      "output_sha256": "16c59e19bc46704a5f46bfec7d23267bca07de9065cb62b047aa425b48674988"
     },
     {
       "page": "array-filtering-operators",
@@ -72,6 +90,18 @@
       "output_sha256": "5387586289653c3a8764ccb0ed67980c2fbb1ec344525f5d3cccf4b27099a86f"
     },
     {
+      "page": "choose-the-right-analyzer-for-your-use-case",
+      "page_url": "tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/choose-the-right-analyzer-for-your-use-case.json",
+      "output_sha256": "55e054423e3829de945755df5c6f4a1fc90b62b6e521bd2d899f178ffd6f12f2"
+    },
+    {
+      "page": "cluster-privileges",
+      "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-privileges.json",
+      "output_sha256": "d1a369d28f21e830edc2c5b5af51bc8e0287bf6bedd3c40d7a062c1095487af5"
+    },
+    {
       "page": "cnalphanumonly-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/cnalphanumonly-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cnalphanumonly-filter.json",
@@ -82,6 +112,18 @@
       "page_url": "tutorials/development/analyzer/analyzer-filters/cncharonly-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cncharonly-filter.json",
       "output_sha256": "8c63c66061ae3d66f336a8b28bed8d20261ae84da3a60e59beed5fc39e693756"
+    },
+    {
+      "page": "consistency-level",
+      "page_url": "tutorials/development/search-and-query/consistency-level",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/consistency-level.json",
+      "output_sha256": "e5b9a0c5babe2a28eccf3cddaa87e96f98093d4dc38089bb0c2bbe31b390db46"
+    },
+    {
+      "page": "create-external-collection",
+      "page_url": "tutorials/development/collection/external-collection/create-external-collection",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json",
+      "output_sha256": "89956170883cca91ad096ea4c5954d878578365c533c2e4d8d714f33a736ae4c"
     },
     {
       "page": "create-struct-array",
@@ -126,6 +168,12 @@
       "output_sha256": "f9d0c44889caf117557b1a64c81576a5d84fa2e4335b16acc84a1fbc1b26a5ba"
     },
     {
+      "page": "elasticsearch-queries-to-milvus",
+      "page_url": "tutorials/development/search-and-query/elasticsearch-queries-to-milvus",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/elasticsearch-queries-to-milvus.json",
+      "output_sha256": "707758b535db97b9fff57888acde34828a782e87b6e71ee30c504d20783ee09e"
+    },
+    {
       "page": "enable-dynamic-field",
       "page_url": "tutorials/development/schema/enable-dynamic-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/enable-dynamic-field.json",
@@ -156,6 +204,12 @@
       "output_sha256": "ce44d26e119c36f0d09a65070512cc5ec12c2d8d9d9ce8c09489c2d529c99fe8"
     },
     {
+      "page": "filtering-overview",
+      "page_url": "tutorials/development/search-and-query/filtering/filtering-overview",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/filtering-overview.json",
+      "output_sha256": "42fc7bf37b91f326890f41747d72d68c5b5fb4aea091d5abec6f1dc45b444fe2"
+    },
+    {
       "page": "filtering-templating",
       "page_url": "tutorials/development/search-and-query/filtering/filtering-templating",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/filtering-templating.json",
@@ -174,6 +228,12 @@
       "output_sha256": "f86aa933fdcb9daa6f4c1babe9d60ebbd0e2103574c0c66b18e690e6581a95d3"
     },
     {
+      "page": "geometry-operators",
+      "page_url": "tutorials/development/search-and-query/filtering/geometry-operators",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/geometry-operators.json",
+      "output_sha256": "5bf557e4e8249f20ddc91d2b0c00236934e38451962ae6968c88aa33c9dd8719"
+    },
+    {
       "page": "get-and-scalar-query",
       "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json",
@@ -190,6 +250,12 @@
       "page_url": "tutorials/development/search-and-query/struct-array-search/grouping-search-with-struct-array",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/grouping-search-with-struct-array.json",
       "output_sha256": "3b6a601d6cb416e3cba8ee994e3944394bb91bd1da9709640d95d35e8bdbe97b"
+    },
+    {
+      "page": "hybrid-search",
+      "page_url": "tutorials/development/search-and-query/hybrid-search",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json",
+      "output_sha256": "8a0e517b367185004a0a98f83e4597cb2ea45130303c185d54720528accde978"
     },
     {
       "page": "hybrid-search-with-struct-array",
@@ -318,10 +384,40 @@
       "output_sha256": "7979bade5825321c7ded936040120457a41eb3b056eb15ed606b2088c5c1c766"
     },
     {
+      "page": "manage-snapshots",
+      "page_url": "tutorials/development/snapshots/manage-snapshots",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots.json",
+      "output_sha256": "cdca20b4197aac0ac4aaf7f5f13e4a3b216732e62ed8b70343f81f220c211713"
+    },
+    {
+      "page": "membership-match",
+      "page_url": "tutorials/development/search-and-query/filtering/membership-match",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/membership-match.json",
+      "output_sha256": "35d80cd36933340ec3ae7a41129a358971f80a0a0fe181600ec08f5173f119a0"
+    },
+    {
+      "page": "minhash-function",
+      "page_url": "tutorials/development/function/minhash-function",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/minhash-function.json",
+      "output_sha256": "e099508877acbc7b08f3b2988e2c81b7196bf05d95d1b25047856e715d40757d"
+    },
+    {
+      "page": "minhash-lsh",
+      "page_url": "tutorials/development/index/vector-index/minhash-lsh",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/minhash-lsh.json",
+      "output_sha256": "32b54e3ea2083792e48a1305a5a68a8b3428600b76d7a7e8958a4c7c668a7c9e"
+    },
+    {
       "page": "modify-collections",
       "page_url": "tutorials/development/collection/modify-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/modify-collections.json",
       "output_sha256": "c76713dad84c2f5f7a2b606f86258ce5a196ec7ed096f51f96942c46f200281b"
+    },
+    {
+      "page": "multi-language-analyzers",
+      "page_url": "tutorials/development/analyzer/multi-language-analyzers",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/multi-language-analyzers.json",
+      "output_sha256": "56ce542866b61d7b43a43db59e7b0418c3eb7095599c1e62fa69b5adb0375233"
     },
     {
       "page": "multi-tenancy",
@@ -348,6 +444,12 @@
       "output_sha256": "07ee5a03a99a22d25c86a4e6f5d61b212a3a2b70fedb789cac7fb43861cb9def"
     },
     {
+      "page": "phrase-match",
+      "page_url": "tutorials/development/search-and-query/phrase-match",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/phrase-match.json",
+      "output_sha256": "0b0634dd562cd78170f4927bb0bf3c5d3e66dac5edd054ae59e1243735a8efda"
+    },
+    {
       "page": "pinyin-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/pinyin-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/pinyin-filter.json",
@@ -358,6 +460,12 @@
       "page_url": "tutorials/development/schema/primary-field-auto-id",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/primary-field-auto-id.json",
       "output_sha256": "512b7cc7178ec2cb8b714cbd99e75dd86be1758c7fc291b24eba3ee635a38b18"
+    },
+    {
+      "page": "primary-key-search",
+      "page_url": "tutorials/development/search-and-query/primary-key-search",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/primary-key-search.json",
+      "output_sha256": "eb449cc2c4ce365826696a716eee41169c43cd6c879fc9fe025c233cc139af33"
     },
     {
       "page": "ramdom-sampling",
@@ -414,10 +522,34 @@
       "output_sha256": "86597d69adeb3f054f18c49c10a01ddc7444f4a4199ae8c3e000473234ae25ef"
     },
     {
+      "page": "schema-design-hands-on",
+      "page_url": "tutorials/development/schema/schema-best-practices/schema-design-hands-on",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/schema-design-hands-on.json",
+      "output_sha256": "b79f73eb94edd05caba89a8774ebfbeab4bb1c46598f6e36fb8167e6e9d1db92"
+    },
+    {
       "page": "schema-design-with-structs",
       "page_url": "tutorials/development/schema/schema-best-practices/schema-design-with-structs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/schema-design-with-structs.json",
       "output_sha256": "0a6ba9a8bc2c7f255770fb18ed384d1562c4092dafbc46fb6cebbb76d7b7fc0f"
+    },
+    {
+      "page": "schema-explained",
+      "page_url": "tutorials/development/schema/schema-explained",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/schema-explained.json",
+      "output_sha256": "c27d9098f0d233ff60811a64e74ef498d5843dedc0da6fdf84649802b7ac1165"
+    },
+    {
+      "page": "search-aggregation",
+      "page_url": "tutorials/development/search-and-query/search-aggregation",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/search-aggregation.json",
+      "output_sha256": "afb947f71d1a3a58b79af8f637ad4d4e3e53f104e06a46356eff42f521a3f378"
+    },
+    {
+      "page": "search-metrics-explained",
+      "page_url": "tutorials/development/search-and-query/search-metrics-explained",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/search-metrics-explained.json",
+      "output_sha256": "42bc7c6c077866fafb64a9cce617c9b20096340b4c051ae909584e000b43f5eb"
     },
     {
       "page": "search-with-struct-array",
@@ -486,10 +618,28 @@
       "output_sha256": "b8383774ce6b9e30aee7f1a1e92b8d1eaadc00e2a459cbfc261478900189dc3b"
     },
     {
+      "page": "text-highlighter",
+      "page_url": "tutorials/development/search-and-query/text-highlighter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/text-highlighter.json",
+      "output_sha256": "b29860c04747a46055dd159b493386e3f0cbb9b9d9a3b2f5dfac5b669fa32673"
+    },
+    {
       "page": "text-match",
       "page_url": "tutorials/development/search-and-query/text-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/text-match.json",
       "output_sha256": "f48d17d6cb6658619be0febdbc1ab882f16b9d5e20b388c25d8ef69923c00605"
+    },
+    {
+      "page": "thai-analyzer",
+      "page_url": "tutorials/development/analyzer/built-in-analyzer/thai-analyzer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/thai-analyzer.json",
+      "output_sha256": "7803cf1bac3899a4d60c4f9a42ae70e00f4104c2ed55f3b462618ad2af0f98c8"
+    },
+    {
+      "page": "thai-tokenizer",
+      "page_url": "tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/thai-tokenizer.json",
+      "output_sha256": "13647b21328838669ed6701a582fab46d01cea851281dcba587bbf08d18e5a11"
     },
     {
       "page": "trie-index-type",
@@ -502,6 +652,12 @@
       "page_url": "tutorials/development/search-and-query/struct-array-search/tutorial-colbert-colpali",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/tutorial-colbert-colpali.json",
       "output_sha256": "93d6ed5cd8a8b1b8f0b75a6e501494dc5cc8a87aa43724eddaf0dce462dfd735"
+    },
+    {
+      "page": "tutorial-implement-time-based-ranking",
+      "page_url": "tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/tutorial-implement-time-based-ranking.json",
+      "output_sha256": "3944eeaf95dd48654cae573c47b4ef601a4039d5a1ec5b356be97aab67a4c863"
     },
     {
       "page": "upsert-entities",
@@ -528,10 +684,28 @@
       "output_sha256": "a80a11c5666ad206385efcc963e222928c6933ed29937aa6387f0e66ca210de8"
     },
     {
+      "page": "use-bulkwriter",
+      "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-bulkwriter.json",
+      "output_sha256": "bf621e62a19cff1044afe6fd3029d53d09e5d8a4916ea8e4d8e9ae408d4fdf89"
+    },
+    {
       "page": "use-dense-vector",
       "page_url": "tutorials/development/schema/use-dense-vector",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-dense-vector.json",
       "output_sha256": "442ad95e3a52d755e2cab47a4ddd9ab378a160d25516ed6b3e5f4c5496d70361"
+    },
+    {
+      "page": "use-geometry-field",
+      "page_url": "tutorials/development/schema/use-geometry-field",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-geometry-field.json",
+      "output_sha256": "ad56ef70555cd0a1da9dca6b5d394c7bb6385cdd98d31d8e68059d219a152359"
+    },
+    {
+      "page": "use-mmap",
+      "page_url": "tutorials/development/search-and-query/use-mmap",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-mmap.json",
+      "output_sha256": "60cab0d3560c600a82c84b55cc4159595f9101843ed928b1a528799c03238d8c"
     },
     {
       "page": "use-number-field",
@@ -556,6 +730,18 @@
       "page_url": "tutorials/development/schema/use-string-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-string-field.json",
       "output_sha256": "288df1f41bebb70918d9d19551b5c304c0fe0bb8cb7231ac7525158235b9c313"
+    },
+    {
+      "page": "use-text-field",
+      "page_url": "tutorials/development/schema/use-text-field",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json",
+      "output_sha256": "da533cbbd6f4f2e68d6a76e7bcd76a0ac153894a200f9470ed73ec1212771ecb"
+    },
+    {
+      "page": "use-timestamptz-field",
+      "page_url": "tutorials/development/schema/use-timestamptz-field",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-timestamptz-field.json",
+      "output_sha256": "d0ac14219e49c75c779f7e208cad8c06db14f00b03eec7e926b4ea9feb551744"
     },
     {
       "page": "view-collections",

@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-08T02:32:11.123Z",
+  "generated_at": "2026-12-08T03:57:55.983Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -2638,78 +2638,27 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "搜索聚合",
+      "labels": "搜索聚合",
       "slug": "search-aggregation",
-      "doc_token": "XdQcwxju1iB4Zbkhrg2cy0wZnJf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XdQcwxju1iB4Zbkhrg2cy0wZnJf",
-      "source_file": "XdQcwxju1iB4Zbkhrg2cy0wZnJf.json",
-      "source_hash": "ef985454d5b74cb3c6df2eeeaf9e3e52e61b35a59c883c9b5110526bc657075e",
-      "node_metadata": {
-        "requested_token": "XdQcwxju1iB4Zbkhrg2cy0wZnJf",
-        "requested_node_token": "XdQcwxju1iB4Zbkhrg2cy0wZnJf",
-        "node_token": "XdQcwxju1iB4Zbkhrg2cy0wZnJf",
-        "origin_node_token": "XdQcwxju1iB4Zbkhrg2cy0wZnJf",
-        "obj_token": "NviJdZXqCoDHokxvHbNcM1brngK",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "搜索聚合",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "CqPxwzI0Sim2CqkBF69c0eBNnxf",
-        "node_create_time": "1777179084",
-        "obj_create_time": "1777179084",
-        "obj_edit_time": "1793268725",
-        "revision_id": "605"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/search-aggregation",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "search-aggregation",
+        "page_url": "tutorials/development/search-and-query/search-aggregation",
+        "inputs_sha256": "e54ba32ceba4355dbd7c858d9081571693fc1402a0187e01520c84f38a60dbd6",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/search-aggregation.json"
       },
-      "node_token": "XdQcwxju1iB4Zbkhrg2cy0wZnJf",
-      "origin_node_token": "XdQcwxju1iB4Zbkhrg2cy0wZnJf",
-      "obj_token": "NviJdZXqCoDHokxvHbNcM1brngK",
-      "obj_type": "docx",
-      "obj_edit_time": "1793268725",
-      "revision_id": "605",
-      "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/search-aggregation",
+      "parent_record_ids": [
+        "recvmzypNrN3Oh"
       ],
-      "publish_status": "Draft",
-      "release_channel": "current",
-      "outgoing_tokens": [
-        "CjZpwlRVNilNytkbHdncperpnbf",
-        "NviJdZXqCoDHokxvHbNcM1brngK"
-      ],
-      "output_paths": []
-    },
-    {
-      "record_id": "recvmB4af4gaFG",
-      "table_id": "tblYpqCgevikMomb",
-      "table_name": "开发指南",
-      "placement_type": "canonical",
-      "title": "Primary Key Search",
-      "slug": "primary-key-search",
-      "doc_token": "BkBywFWTzi8uS3k8WjHc5nU9npY",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/BkBywFWTzi8uS3k8WjHc5nU9npY",
-      "source_file": "BkBywFWTzi8uS3k8WjHc5nU9npY.json",
-      "source_hash": "2645fbabe77ebf95ab3fa84389806b7ade4b6c822e00e2400ab74469dc5189be",
-      "node_metadata": {
-        "requested_token": "BkBywFWTzi8uS3k8WjHc5nU9npY",
-        "requested_node_token": "BkBywFWTzi8uS3k8WjHc5nU9npY",
-        "node_token": "BkBywFWTzi8uS3k8WjHc5nU9npY",
-        "origin_node_token": "BkBywFWTzi8uS3k8WjHc5nU9npY",
-        "obj_token": "P1K1dd0y5o4CgfxSvUacZgdcnJg",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Primary Key Search",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "VH6rw9KsFiFlYckN2Ffcvwa1n1b",
-        "node_create_time": "1769669467",
-        "obj_create_time": "1769669467",
-        "obj_edit_time": "1769671178",
-        "revision_id": "815"
-      },
-      "node_token": "BkBywFWTzi8uS3k8WjHc5nU9npY",
-      "origin_node_token": "BkBywFWTzi8uS3k8WjHc5nU9npY",
-      "obj_token": "P1K1dd0y5o4CgfxSvUacZgdcnJg",
-      "obj_type": "docx",
-      "obj_edit_time": "1769671178",
-      "revision_id": "815",
+      "order": 9,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
@@ -2717,7 +2666,47 @@
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/search-aggregation.md"
+      ]
+    },
+    {
+      "record_id": "recvmB4af4gaFG",
+      "table_id": "tblYpqCgevikMomb",
+      "table_name": "开发指南",
+      "placement_type": "canonical",
+      "title": "Primary Key Search",
+      "labels": "Primary Key Search",
+      "slug": "primary-key-search",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/primary-key-search",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "primary-key-search",
+        "page_url": "tutorials/development/search-and-query/primary-key-search",
+        "inputs_sha256": "e68ae5319dabf0355001674810a6ab253d23bbc9b99776c92908c6a06eaf2e5e",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/primary-key-search.json"
+      },
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/primary-key-search",
+      "parent_record_ids": [
+        "recvmzypNrN3Oh"
+      ],
+      "order": 10,
+      "publish_targets": [
+        "Zilliz.PaaS",
+        "Zilliz.SaaS"
+      ],
+      "publish_status": "Draft",
+      "release_channel": "current",
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/primary-key-search.md"
+      ]
     },
     {
       "record_id": "recvmB4bR1WwfL",
@@ -2725,49 +2714,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "多向量混合搜索",
+      "labels": "多向量混合搜索",
       "slug": "hybrid-search",
-      "doc_token": "SU1DwjEeii0p2ik3odJcQ55Unbf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/SU1DwjEeii0p2ik3odJcQ55Unbf",
-      "source_file": "SU1DwjEeii0p2ik3odJcQ55Unbf.json",
-      "source_hash": "767a12de2f764adb108afb3ba585292c291fc25f075ce7d3b412c2e6bd6db021",
-      "node_metadata": {
-        "requested_token": "SU1DwjEeii0p2ik3odJcQ55Unbf",
-        "requested_node_token": "SU1DwjEeii0p2ik3odJcQ55Unbf",
-        "node_token": "SU1DwjEeii0p2ik3odJcQ55Unbf",
-        "origin_node_token": "SU1DwjEeii0p2ik3odJcQ55Unbf",
-        "obj_token": "RorKdhKFUo3QdUxCnpkcwtQanTc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "多向量混合搜索",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "VH6rw9KsFiFlYckN2Ffcvwa1n1b",
-        "node_create_time": "1725950553",
-        "obj_create_time": "1725950553",
-        "obj_edit_time": "1786505166",
-        "revision_id": "3112"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/hybrid-search",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "hybrid-search",
+        "page_url": "tutorials/development/search-and-query/hybrid-search",
+        "inputs_sha256": "3eb5470150b7dfdc1c8780633ba9450b0544b8a7349b2d360de3adfba501a730",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json"
       },
-      "node_token": "SU1DwjEeii0p2ik3odJcQ55Unbf",
-      "origin_node_token": "SU1DwjEeii0p2ik3odJcQ55Unbf",
-      "obj_token": "RorKdhKFUo3QdUxCnpkcwtQanTc",
-      "obj_type": "docx",
-      "obj_edit_time": "1786505166",
-      "revision_id": "3112",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/hybrid-search",
+      "parent_record_ids": [
+        "recvmzypNrN3Oh"
+      ],
+      "order": 11,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "A8UFwSbMniMl6IkpJkNc4HsHnLc",
-        "E722wYOs1i8YbVkrFrcci3Rynfb",
-        "EoJuwLBJEiIeoUktXbRcDXlFnxi",
-        "P7jzwW3PMi1CRvkPt6UcYWsEnNh",
-        "RWKFw1KKWiwCyMk53zqcLx5WnRf",
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "XIhbwrNsoiBfJvkENlFc3H8Xnjb"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/hybrid-search.md"
+      ]
     },
     {
       "record_id": "recvmB4dHZ3hGC",
@@ -2813,49 +2790,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "过滤表达式概览",
+      "labels": "过滤表达式概览",
       "slug": "filtering-overview",
-      "doc_token": "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XIhbwrNsoiBfJvkENlFc3H8Xnjb",
-      "source_file": "XIhbwrNsoiBfJvkENlFc3H8Xnjb.json",
-      "source_hash": "8951ee55a2a7b9e45e150d76b513e1f41914427d75497af7252a92125eb4b74d",
-      "node_metadata": {
-        "requested_token": "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
-        "requested_node_token": "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
-        "node_token": "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
-        "origin_node_token": "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
-        "obj_token": "GhuqdUrFconWpmxU8ILcu3U9nDf",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "过滤表达式概览",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "HTN4w3vUtid1mWkShjmcnYh9nZf",
-        "node_create_time": "1735028661",
-        "obj_create_time": "1735028661",
-        "obj_edit_time": "1791444091",
-        "revision_id": "1305"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/filtering-overview",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "filtering-overview",
+        "page_url": "tutorials/development/search-and-query/filtering/filtering-overview",
+        "inputs_sha256": "0601286cd60a7e1fcbca2f3d0077fa3099ab0d49ba68f5c7d10c1a034b8afa58",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/filtering-overview.json"
       },
-      "node_token": "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
-      "origin_node_token": "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
-      "obj_token": "GhuqdUrFconWpmxU8ILcu3U9nDf",
-      "obj_type": "docx",
-      "obj_edit_time": "1791444091",
-      "revision_id": "1305",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/filtering/filtering-overview",
+      "parent_record_ids": [
+        "recvmB4fktbeyC"
+      ],
+      "order": 14,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "AXhtwvmowicwpskTZCWcNhgOnog",
-        "Cb49wcNhsimyyCkHPOwcg6dTn0b",
-        "CzWlwISZRiHErEkRmEfcqga4nzd",
-        "NqgAwwXOHi0Hm8kUNl1cfV9VnQ9",
-        "OEw6wSUvXiKQKpkOLIAcYk6unbc",
-        "V0Tkw5vEJit4TYkKcEGcAwwanwB",
-        "WWSZwJWLYiRBfckbN58cV85BnQb"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/filtering/filtering-overview.md"
+      ]
     },
     {
       "record_id": "recvmB4n2hM4OM",
@@ -3129,77 +3094,27 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "Geometry 操作符",
+      "labels": "Geometry 操作符",
       "slug": "geometry-operators",
-      "doc_token": "U0i0wkfowidG7xkkyercDwvKnMf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/U0i0wkfowidG7xkkyercDwvKnMf",
-      "source_file": "U0i0wkfowidG7xkkyercDwvKnMf.json",
-      "source_hash": "30dcdcc7cebb9248027a0f0bfe86f7ed19005fe64b7874d7b74620916c2f0c74",
-      "node_metadata": {
-        "requested_token": "U0i0wkfowidG7xkkyercDwvKnMf",
-        "requested_node_token": "U0i0wkfowidG7xkkyercDwvKnMf",
-        "node_token": "U0i0wkfowidG7xkkyercDwvKnMf",
-        "origin_node_token": "U0i0wkfowidG7xkkyercDwvKnMf",
-        "obj_token": "TMgUdB1h1onMTExhi8gcOKtrn46",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Geometry 操作符",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "HTN4w3vUtid1mWkShjmcnYh9nZf",
-        "node_create_time": "1758005447",
-        "obj_create_time": "1758005447",
-        "obj_edit_time": "1787801933",
-        "revision_id": "65"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/geometry-operators",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "geometry-operators",
+        "page_url": "tutorials/development/search-and-query/filtering/geometry-operators",
+        "inputs_sha256": "f5873264e3192cfeae20f9330e4df6c52118376321a718d05060fb922b5dce54",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/geometry-operators.json"
       },
-      "node_token": "U0i0wkfowidG7xkkyercDwvKnMf",
-      "origin_node_token": "U0i0wkfowidG7xkkyercDwvKnMf",
-      "obj_token": "TMgUdB1h1onMTExhi8gcOKtrn46",
-      "obj_type": "docx",
-      "obj_edit_time": "1787801933",
-      "revision_id": "65",
-      "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/filtering/geometry-operators",
+      "parent_record_ids": [
+        "recvmB4fktbeyC"
       ],
-      "publish_status": "Draft",
-      "release_channel": "current",
-      "outgoing_tokens": [
-        "IMamwu8Qyiaad2kbkJjc7p9Snag"
-      ],
-      "output_paths": []
-    },
-    {
-      "record_id": "reczz28TAq54skNk",
-      "table_id": "tblYpqCgevikMomb",
-      "table_name": "开发指南",
-      "placement_type": "canonical",
-      "title": "Membership Match",
-      "slug": "membership-match",
-      "doc_token": "R5W0wfQS3igsPnk4fgNcuvFqnjc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/R5W0wfQS3igsPnk4fgNcuvFqnjc",
-      "source_file": "R5W0wfQS3igsPnk4fgNcuvFqnjc.json",
-      "source_hash": "6fc4af6361cc3b73060e1a34620f78867797fcbb298c975ee3dfc8b344703ab4",
-      "node_metadata": {
-        "requested_token": "R5W0wfQS3igsPnk4fgNcuvFqnjc",
-        "requested_node_token": "R5W0wfQS3igsPnk4fgNcuvFqnjc",
-        "node_token": "R5W0wfQS3igsPnk4fgNcuvFqnjc",
-        "origin_node_token": "R5W0wfQS3igsPnk4fgNcuvFqnjc",
-        "obj_token": "XGWOdsCMZoXnJNxLlvFcE7Qknpc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Membership Match",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "HTN4w3vUtid1mWkShjmcnYh9nZf",
-        "node_create_time": "1793265542",
-        "obj_create_time": "1793265542",
-        "obj_edit_time": "1795429424",
-        "revision_id": "102"
-      },
-      "node_token": "R5W0wfQS3igsPnk4fgNcuvFqnjc",
-      "origin_node_token": "R5W0wfQS3igsPnk4fgNcuvFqnjc",
-      "obj_token": "XGWOdsCMZoXnJNxLlvFcE7Qknpc",
-      "obj_type": "docx",
-      "obj_edit_time": "1795429424",
-      "revision_id": "102",
+      "order": 22,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
@@ -3207,7 +3122,47 @@
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/filtering/geometry-operators.md"
+      ]
+    },
+    {
+      "record_id": "reczz28TAq54skNk",
+      "table_id": "tblYpqCgevikMomb",
+      "table_name": "开发指南",
+      "placement_type": "canonical",
+      "title": "Membership Match",
+      "labels": "",
+      "slug": "membership-match",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/membership-match",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "membership-match",
+        "page_url": "tutorials/development/search-and-query/filtering/membership-match",
+        "inputs_sha256": "f8cfe287861f47f0149b2e269f577caf5886caa90c005058251370fb08f2cb37",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/membership-match.json"
+      },
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/filtering/membership-match",
+      "parent_record_ids": [
+        "recvmB4fktbeyC"
+      ],
+      "order": 23,
+      "publish_targets": [
+        "Zilliz.PaaS",
+        "Zilliz.SaaS"
+      ],
+      "publish_status": "Draft",
+      "release_channel": "current",
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/filtering/membership-match.md"
+      ]
     },
     {
       "record_id": "recvmB4zSZ1R51",
@@ -3291,45 +3246,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "Lexical Highlighter",
+      "labels": "Lexical Highlighter",
       "slug": "text-highlighter",
-      "doc_token": "UAiSwzyTxi8EJ4k45cwcXJ10neb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/UAiSwzyTxi8EJ4k45cwcXJ10neb",
-      "source_file": "UAiSwzyTxi8EJ4k45cwcXJ10neb.json",
-      "source_hash": "7fe18dbcea86dc4ea2a32cb3825d9545781bbc862525d15925109965ea4a09e2",
-      "node_metadata": {
-        "requested_token": "UAiSwzyTxi8EJ4k45cwcXJ10neb",
-        "requested_node_token": "UAiSwzyTxi8EJ4k45cwcXJ10neb",
-        "node_token": "UAiSwzyTxi8EJ4k45cwcXJ10neb",
-        "origin_node_token": "UAiSwzyTxi8EJ4k45cwcXJ10neb",
-        "obj_token": "Kqt3de9NFo3Ja6x0wZ2c8fyIngf",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Lexical Highlighter",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "VH6rw9KsFiFlYckN2Ffcvwa1n1b",
-        "node_create_time": "1768368931",
-        "obj_create_time": "1768368931",
-        "obj_edit_time": "1769063047",
-        "revision_id": "373"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/text-highlighter",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "text-highlighter",
+        "page_url": "tutorials/development/search-and-query/text-highlighter",
+        "inputs_sha256": "709f0a0316520f07cdc3eee82107f95a59631e52c2e546279b494cd5b447af4e",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/text-highlighter.json"
       },
-      "node_token": "UAiSwzyTxi8EJ4k45cwcXJ10neb",
-      "origin_node_token": "UAiSwzyTxi8EJ4k45cwcXJ10neb",
-      "obj_token": "Kqt3de9NFo3Ja6x0wZ2c8fyIngf",
-      "obj_type": "docx",
-      "obj_edit_time": "1769063047",
-      "revision_id": "373",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/text-highlighter",
+      "parent_record_ids": [
+        "recvmzypNrN3Oh"
+      ],
+      "order": 26,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "UAiSwzyTxi8EJ4k45cwcXJ10neb",
-        "WWSZwJWLYiRBfckbN58cV85BnQb"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/text-highlighter.md"
+      ]
     },
     {
       "record_id": "recvmB4EJYAkt4",
@@ -3337,44 +3284,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "Phrase Match",
+      "labels": "Phrase Match",
       "slug": "phrase-match",
-      "doc_token": "AXhtwvmowicwpskTZCWcNhgOnog",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/AXhtwvmowicwpskTZCWcNhgOnog",
-      "source_file": "AXhtwvmowicwpskTZCWcNhgOnog.json",
-      "source_hash": "6980ce0eefb1946709778d2ab09936f03a76791057cacbcb498340a061316d96",
-      "node_metadata": {
-        "requested_token": "AXhtwvmowicwpskTZCWcNhgOnog",
-        "requested_node_token": "AXhtwvmowicwpskTZCWcNhgOnog",
-        "node_token": "AXhtwvmowicwpskTZCWcNhgOnog",
-        "origin_node_token": "AXhtwvmowicwpskTZCWcNhgOnog",
-        "obj_token": "QbSRdfzIfoiD6xxykHvcTdSRnMe",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Phrase Match",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "VH6rw9KsFiFlYckN2Ffcvwa1n1b",
-        "node_create_time": "1758005917",
-        "obj_create_time": "1758005917",
-        "obj_edit_time": "1795759689",
-        "revision_id": "627"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/phrase-match",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "phrase-match",
+        "page_url": "tutorials/development/search-and-query/phrase-match",
+        "inputs_sha256": "881397ab6b70c1604c8a01c9b1c7358877b6ced43e0ea8e73d2c0df03150d807",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/phrase-match.json"
       },
-      "node_token": "AXhtwvmowicwpskTZCWcNhgOnog",
-      "origin_node_token": "AXhtwvmowicwpskTZCWcNhgOnog",
-      "obj_token": "QbSRdfzIfoiD6xxykHvcTdSRnMe",
-      "obj_type": "docx",
-      "obj_edit_time": "1795759689",
-      "revision_id": "627",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/phrase-match",
+      "parent_record_ids": [
+        "recvmzypNrN3Oh"
+      ],
+      "order": 27,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-        "ZdWIwmiQCiKcIlkAHAZc1tDSngs"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/phrase-match.md"
+      ]
     },
     {
       "record_id": "recvmB4NEKQP5R",
@@ -3610,49 +3550,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "Elasticsearch 查询语句转换",
+      "labels": "Elasticsearch 查询语句转换",
       "slug": "elasticsearch-queries-to-milvus",
-      "doc_token": "QOwXwYCBMiR8pQkHDcKcL3z3nDh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QOwXwYCBMiR8pQkHDcKcL3z3nDh",
-      "source_file": "QOwXwYCBMiR8pQkHDcKcL3z3nDh.json",
-      "source_hash": "0e139dec02cc4abb31e2646d8acaabb7de74d6fb54338e89dad2aa3952be7178",
-      "node_metadata": {
-        "requested_token": "QOwXwYCBMiR8pQkHDcKcL3z3nDh",
-        "requested_node_token": "QOwXwYCBMiR8pQkHDcKcL3z3nDh",
-        "node_token": "QOwXwYCBMiR8pQkHDcKcL3z3nDh",
-        "origin_node_token": "QOwXwYCBMiR8pQkHDcKcL3z3nDh",
-        "obj_token": "HcpPdvf4XoyfuOxO7qpcr2WjnYl",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Elasticsearch 查询语句转换",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "VH6rw9KsFiFlYckN2Ffcvwa1n1b",
-        "node_create_time": "1735028498",
-        "obj_create_time": "1735028498",
-        "obj_edit_time": "1786505932",
-        "revision_id": "553"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/elasticsearch-queries-to-milvus",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "elasticsearch-queries-to-milvus",
+        "page_url": "tutorials/development/search-and-query/elasticsearch-queries-to-milvus",
+        "inputs_sha256": "8f6c98cff8957128442992c5cced42b817288b19e35056bf4d492d69da079322",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/elasticsearch-queries-to-milvus.json"
       },
-      "node_token": "QOwXwYCBMiR8pQkHDcKcL3z3nDh",
-      "origin_node_token": "QOwXwYCBMiR8pQkHDcKcL3z3nDh",
-      "obj_token": "HcpPdvf4XoyfuOxO7qpcr2WjnYl",
-      "obj_type": "docx",
-      "obj_edit_time": "1786505932",
-      "revision_id": "553",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/elasticsearch-queries-to-milvus",
+      "parent_record_ids": [
+        "recvmzypNrN3Oh"
+      ],
+      "order": 35,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "GMOpwnUH0iYRN1kbRidcET0cnKg",
-        "HtzdwrGPZi4bvnksR75ccetInrf",
-        "OEw6wSUvXiKQKpkOLIAcYk6unbc",
-        "QOwXwYCBMiR8pQkHDcKcL3z3nDh",
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
-        "YUETwzDssiTUs9kCSn4cgUYLnrd"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/elasticsearch-queries-to-milvus.md"
+      ]
     },
     {
       "record_id": "recvmB52cv9zDq",
@@ -3736,77 +3664,27 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "使用 mmap",
+      "labels": "使用 mmap",
       "slug": "use-mmap",
-      "doc_token": "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/IRH1wYwjXicDLFkRcZwcMJl1n3g",
-      "source_file": "IRH1wYwjXicDLFkRcZwcMJl1n3g.json",
-      "source_hash": "24d39c0b02aa1d601cbfd61c1f96e4ca04f0cd1055221af9f1aef31c662ceff7",
-      "node_metadata": {
-        "requested_token": "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-        "requested_node_token": "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-        "node_token": "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-        "origin_node_token": "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-        "obj_token": "UIggdBpM4oM74CxmUHlctcDXngc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "使用 mmap",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "VH6rw9KsFiFlYckN2Ffcvwa1n1b",
-        "node_create_time": "1727229791",
-        "obj_create_time": "1727229791",
-        "obj_edit_time": "1767751061",
-        "revision_id": "2773"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-mmap",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-mmap",
+        "page_url": "tutorials/development/search-and-query/use-mmap",
+        "inputs_sha256": "d5a2c5e3bb4cd3b799f259670d6cfdf47d4b4ad6dbed90b94235965c1457affc",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-mmap.json"
       },
-      "node_token": "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-      "origin_node_token": "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-      "obj_token": "UIggdBpM4oM74CxmUHlctcDXngc",
-      "obj_type": "docx",
-      "obj_edit_time": "1767751061",
-      "revision_id": "2773",
-      "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/use-mmap",
+      "parent_record_ids": [
+        "recvmzypNrN3Oh"
       ],
-      "publish_status": "Draft",
-      "release_channel": "current",
-      "outgoing_tokens": [
-        "Cy4swPPaeiZgbmkN4wUc9wAdnwd"
-      ],
-      "output_paths": []
-    },
-    {
-      "record_id": "recvmB53VvuEFd",
-      "table_id": "tblYpqCgevikMomb",
-      "table_name": "开发指南",
-      "placement_type": "canonical",
-      "title": "一致性水平",
-      "slug": "consistency-level",
-      "doc_token": "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/IJhRwKG2Qi8m1skZoD7ckUkxnBe",
-      "source_file": "IJhRwKG2Qi8m1skZoD7ckUkxnBe.json",
-      "source_hash": "60483648e6f6b0e2b9844df4310a0dbd0f129835982602355d35d2ff2a5e9174",
-      "node_metadata": {
-        "requested_token": "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
-        "requested_node_token": "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
-        "node_token": "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
-        "origin_node_token": "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
-        "obj_token": "TK6VdShgkoCYPyxrAfTcg2GNnwh",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "一致性水平",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "VH6rw9KsFiFlYckN2Ffcvwa1n1b",
-        "node_create_time": "1727333148",
-        "obj_create_time": "1727333148",
-        "obj_edit_time": "1758069060",
-        "revision_id": "1829"
-      },
-      "node_token": "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
-      "origin_node_token": "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
-      "obj_token": "TK6VdShgkoCYPyxrAfTcg2GNnwh",
-      "obj_type": "docx",
-      "obj_edit_time": "1758069060",
-      "revision_id": "1829",
+      "order": 38,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
@@ -3814,7 +3692,47 @@
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/use-mmap.md"
+      ]
+    },
+    {
+      "record_id": "recvmB53VvuEFd",
+      "table_id": "tblYpqCgevikMomb",
+      "table_name": "开发指南",
+      "placement_type": "canonical",
+      "title": "一致性水平",
+      "labels": "一致性水平",
+      "slug": "consistency-level",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/consistency-level",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "consistency-level",
+        "page_url": "tutorials/development/search-and-query/consistency-level",
+        "inputs_sha256": "dad3cd536b2c7c851fc4031b8dfde05d6800a9ce2c80800daa4146ed693a330d",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/consistency-level.json"
+      },
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/consistency-level",
+      "parent_record_ids": [
+        "recvmzypNrN3Oh"
+      ],
+      "order": 39,
+      "publish_targets": [
+        "Zilliz.PaaS",
+        "Zilliz.SaaS"
+      ],
+      "publish_status": "Draft",
+      "release_channel": "current",
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/consistency-level.md"
+      ]
     },
     {
       "record_id": "recvmB5cKB1gEz",
@@ -3822,43 +3740,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "相似度类型",
+      "labels": "相似度类型",
       "slug": "search-metrics-explained",
-      "doc_token": "U7tHwmHPCikQxWkzoSzcr8Lunmf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/U7tHwmHPCikQxWkzoSzcr8Lunmf",
-      "source_file": "U7tHwmHPCikQxWkzoSzcr8Lunmf.json",
-      "source_hash": "68c48cba51e7657522473608b31d69d8e02e4f5eb66a00e4ae517687b2c3ef28",
-      "node_metadata": {
-        "requested_token": "U7tHwmHPCikQxWkzoSzcr8Lunmf",
-        "requested_node_token": "U7tHwmHPCikQxWkzoSzcr8Lunmf",
-        "node_token": "U7tHwmHPCikQxWkzoSzcr8Lunmf",
-        "origin_node_token": "U7tHwmHPCikQxWkzoSzcr8Lunmf",
-        "obj_token": "CqOEdfHVKo0MLuxH0Gicxt3Lncd",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "相似度类型",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "VH6rw9KsFiFlYckN2Ffcvwa1n1b",
-        "node_create_time": "1726221235",
-        "obj_create_time": "1726221235",
-        "obj_edit_time": "1758069080",
-        "revision_id": "449"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/search-metrics-explained",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "search-metrics-explained",
+        "page_url": "tutorials/development/search-and-query/search-metrics-explained",
+        "inputs_sha256": "912ec5ed5181546f35bc594c89c4d37b23c00af1ad4488d8ac0d9b5ab228a177",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/search-metrics-explained.json"
       },
-      "node_token": "U7tHwmHPCikQxWkzoSzcr8Lunmf",
-      "origin_node_token": "U7tHwmHPCikQxWkzoSzcr8Lunmf",
-      "obj_token": "CqOEdfHVKo0MLuxH0Gicxt3Lncd",
-      "obj_type": "docx",
-      "obj_edit_time": "1758069080",
-      "revision_id": "449",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/search-and-query/search-metrics-explained",
+      "parent_record_ids": [
+        "recvmzypNrN3Oh"
+      ],
+      "order": 40,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/search-and-query/search-metrics-explained.md"
+      ]
     },
     {
       "record_id": "recvmzQx6snNp0",
@@ -4519,49 +4431,36 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "创建 External Collection",
+      "labels": "创建 External Collection",
       "slug": "create-external-collection",
-      "doc_token": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Ksgpw0XJqibTvnkMlPwcHtKinBc",
-      "source_file": "Ksgpw0XJqibTvnkMlPwcHtKinBc.json",
-      "source_hash": "692a6718eea7ff4f68dce8b6edba36096563170c9ee8e19d50d9225402758b98",
-      "node_metadata": {
-        "requested_token": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
-        "requested_node_token": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
-        "node_token": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
-        "origin_node_token": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
-        "obj_token": "F1fadmYyLoV29fxZg27cTvMSnsV",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "创建 External Collection",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "ABQMwN4HLiCUJGkEipvcipinnZc",
-        "node_create_time": "1778138053",
-        "obj_create_time": "1778138053",
-        "obj_edit_time": "1796056671",
-        "revision_id": "577"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/create-external-collection",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "create-external-collection",
+        "page_url": "tutorials/development/collection/external-collection/create-external-collection",
+        "inputs_sha256": "e1c59976323de263b144cd053aaf7fe865b21ad0e109cc82162ccf75726f3e33",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json"
       },
-      "node_token": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
-      "origin_node_token": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
-      "obj_token": "F1fadmYyLoV29fxZg27cTvMSnsV",
-      "obj_type": "docx",
-      "obj_edit_time": "1796056671",
-      "revision_id": "577",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/collection/external-collection/create-external-collection",
+      "parent_record_ids": [
+        "reczz28fgvCXmNzs"
+      ],
+      "order": 61,
       "publish_targets": [
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "Bt3swdJKaigDQgkrzSwcoEEgnV4",
-        "E9QNwMMUbiVDvtkJQKUcuHR0nxc",
-        "H877wYI5hiZybfknCX4c9MBvnNb",
-        "IwAbwxWzQiGVc0khATdcOoCbnCg",
-        "Ksgpw0XJqibTvnkMlPwcHtKinBc",
-        "MwLkwFEC3ioojzkBVygc5lGNnuh",
-        "UGzNwB4TmiqTozkJvarceRdenif",
-        "YVhZw2z0AiuNNnkruztcOAfMnmg"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/collection/external-collection/create-external-collection.md"
+      ]
     },
     {
       "record_id": "reczz28WMfBWbUhp",
@@ -4922,49 +4821,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "了解 Schema",
+      "labels": "了解 Schema",
       "slug": "schema-explained",
-      "doc_token": "L2M6wPhQOic817knYpacZuhJnX2",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/L2M6wPhQOic817knYpacZuhJnX2",
-      "source_file": "L2M6wPhQOic817knYpacZuhJnX2.json",
-      "source_hash": "413c169f8a775760a87532b2378b7f03c9d4e44f9146ab4831c66b4755316ebf",
-      "node_metadata": {
-        "requested_token": "L2M6wPhQOic817knYpacZuhJnX2",
-        "requested_node_token": "L2M6wPhQOic817knYpacZuhJnX2",
-        "node_token": "L2M6wPhQOic817knYpacZuhJnX2",
-        "origin_node_token": "L2M6wPhQOic817knYpacZuhJnX2",
-        "obj_token": "FwWSdmnVHoFCpXxUhv0cB3Dgnrc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "了解 Schema",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "B36qwYtSiitXBpkg54ScNtQZnff",
-        "node_create_time": "1726295870",
-        "obj_create_time": "1726295870",
-        "obj_edit_time": "1787018929",
-        "revision_id": "4361"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/schema-explained",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "schema-explained",
+        "page_url": "tutorials/development/schema/schema-explained",
+        "inputs_sha256": "3bb4191e25e0b75085824a68410763c0530d037c74b3b5bb19f4f221d915c280",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/schema-explained.json"
       },
-      "node_token": "L2M6wPhQOic817knYpacZuhJnX2",
-      "origin_node_token": "L2M6wPhQOic817knYpacZuhJnX2",
-      "obj_token": "FwWSdmnVHoFCpXxUhv0cB3Dgnrc",
-      "obj_type": "docx",
-      "obj_edit_time": "1787018929",
-      "revision_id": "4361",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/schema/schema-explained",
+      "parent_record_ids": [
+        "recvmzyykQsGI5"
+      ],
+      "order": 73,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "AhYhwruK6impy5klHLdcs5Bfndh",
-        "Axmuw0uKmiIwdhk3pH9cGKThn5d",
-        "HpViwuoOai3L9Ok073tcihMGnIg",
-        "LKIuw8JSfice0ek9PvTc2GxXnZz",
-        "QD5jwHBpaiZECQkWZs3ciYemnHb",
-        "W1c9w47DGipPiAkMpr8cKviNnpb",
-        "Z1kKwms8miXdCnkQEzWc9hNyn9f"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/schema/schema-explained.md"
+      ]
     },
     {
       "record_id": "recvmzO89TlzsQ",
@@ -5162,47 +5049,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "Text 类型",
+      "labels": "Text 类型",
       "slug": "use-text-field",
-      "doc_token": "QD5jwHBpaiZECQkWZs3ciYemnHb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QD5jwHBpaiZECQkWZs3ciYemnHb",
-      "source_file": "QD5jwHBpaiZECQkWZs3ciYemnHb.json",
-      "source_hash": "53ec674871774dcfc171bf62ce02a55f6615e918120f2b10d79a90014cfe38a1",
-      "node_metadata": {
-        "requested_token": "QD5jwHBpaiZECQkWZs3ciYemnHb",
-        "requested_node_token": "QD5jwHBpaiZECQkWZs3ciYemnHb",
-        "node_token": "QD5jwHBpaiZECQkWZs3ciYemnHb",
-        "origin_node_token": "QD5jwHBpaiZECQkWZs3ciYemnHb",
-        "obj_token": "KcjMd02MQoOUsQxqeOKcdiLon4d",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Text 类型",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "B36qwYtSiitXBpkg54ScNtQZnff",
-        "node_create_time": "1780901481",
-        "obj_create_time": "1780901481",
-        "obj_edit_time": "1795759665",
-        "revision_id": "194"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-text-field",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-text-field",
+        "page_url": "tutorials/development/schema/use-text-field",
+        "inputs_sha256": "77ee51d843b02736efaa61e54f1e4cf5cff944849d363d937fd154780a1b6495",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json"
       },
-      "node_token": "QD5jwHBpaiZECQkWZs3ciYemnHb",
-      "origin_node_token": "QD5jwHBpaiZECQkWZs3ciYemnHb",
-      "obj_token": "KcjMd02MQoOUsQxqeOKcdiLon4d",
-      "obj_type": "docx",
-      "obj_edit_time": "1795759665",
-      "revision_id": "194",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/schema/use-text-field",
+      "parent_record_ids": [
+        "recvmzyykQsGI5"
+      ],
+      "order": 79,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "AXhtwvmowicwpskTZCWcNhgOnog",
-        "BdZswOSRyiVxWakbGbCceGminNC",
-        "QD5jwHBpaiZECQkWZs3ciYemnHb",
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "Z1kKwms8miXdCnkQEzWc9hNyn9f"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/schema/use-text-field.md"
+      ]
     },
     {
       "record_id": "recvmzOhxjlRDm",
@@ -5590,46 +5467,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "Geometry 类型",
+      "labels": "Geometry 类型",
       "slug": "use-geometry-field",
-      "doc_token": "IMamwu8Qyiaad2kbkJjc7p9Snag",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/IMamwu8Qyiaad2kbkJjc7p9Snag",
-      "source_file": "IMamwu8Qyiaad2kbkJjc7p9Snag.json",
-      "source_hash": "7ece6f90bb3f7470833e33eef9169d2a1d56e2da300be4c23a0da3136408ea75",
-      "node_metadata": {
-        "requested_token": "IMamwu8Qyiaad2kbkJjc7p9Snag",
-        "requested_node_token": "IMamwu8Qyiaad2kbkJjc7p9Snag",
-        "node_token": "IMamwu8Qyiaad2kbkJjc7p9Snag",
-        "origin_node_token": "IMamwu8Qyiaad2kbkJjc7p9Snag",
-        "obj_token": "UYxtd5xhooUCiOxOXrwc9DgUnph",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Geometry 类型",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "B36qwYtSiitXBpkg54ScNtQZnff",
-        "node_create_time": "1758006660",
-        "obj_create_time": "1758006660",
-        "obj_edit_time": "1762449297",
-        "revision_id": "357"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-geometry-field",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-geometry-field",
+        "page_url": "tutorials/development/schema/use-geometry-field",
+        "inputs_sha256": "9ca9dd0f6cf9e9e294556d4a509db145227cc79821b6e53937a05cafda5fdbd3",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-geometry-field.json"
       },
-      "node_token": "IMamwu8Qyiaad2kbkJjc7p9Snag",
-      "origin_node_token": "IMamwu8Qyiaad2kbkJjc7p9Snag",
-      "obj_token": "UYxtd5xhooUCiOxOXrwc9DgUnph",
-      "obj_type": "docx",
-      "obj_edit_time": "1762449297",
-      "revision_id": "357",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/schema/use-geometry-field",
+      "parent_record_ids": [
+        "recvmzyykQsGI5"
+      ],
+      "order": 92,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "BdZswOSRyiVxWakbGbCceGminNC",
-        "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-        "Od2IwGgxIi3UK8k7qIDcQBBVnDe",
-        "U0i0wkfowidG7xkkyercDwvKnMf"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/schema/use-geometry-field.md"
+      ]
     },
     {
       "record_id": "recvmzOMcG2WYk",
@@ -5637,49 +5505,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "TIMESTAMPTZ 类型",
+      "labels": "TIMESTAMPTZ 类型",
       "slug": "use-timestamptz-field",
-      "doc_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/E722wYOs1i8YbVkrFrcci3Rynfb",
-      "source_file": "E722wYOs1i8YbVkrFrcci3Rynfb.json",
-      "source_hash": "64f99e9d6249956a3716cd09b860f466b9c5e8b570647c5fb96ae3de77f14bf1",
-      "node_metadata": {
-        "requested_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
-        "requested_node_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
-        "node_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
-        "origin_node_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
-        "obj_token": "L0Fodydb0ot0i1xZF2tc1frXnph",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "TIMESTAMPTZ 类型",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "B36qwYtSiitXBpkg54ScNtQZnff",
-        "node_create_time": "1758875357",
-        "obj_create_time": "1758875357",
-        "obj_edit_time": "1786504787",
-        "revision_id": "427"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-timestamptz-field",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-timestamptz-field",
+        "page_url": "tutorials/development/schema/use-timestamptz-field",
+        "inputs_sha256": "1f9c2eedea2be660b7bec51ebaa39fd82a2d18d7fa401e9a77a35851ce762b39",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-timestamptz-field.json"
       },
-      "node_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
-      "origin_node_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
-      "obj_token": "L0Fodydb0ot0i1xZF2tc1frXnph",
-      "obj_type": "docx",
-      "obj_edit_time": "1786504787",
-      "revision_id": "427",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/schema/use-timestamptz-field",
+      "parent_record_ids": [
+        "recvmzyykQsGI5"
+      ],
+      "order": 93,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "BdZswOSRyiVxWakbGbCceGminNC",
-        "GMOpwnUH0iYRN1kbRidcET0cnKg",
-        "HtzdwrGPZi4bvnksR75ccetInrf",
-        "OEw6wSUvXiKQKpkOLIAcYk6unbc",
-        "QB61wPMzoik03uk2r3ScJdaEnNf",
-        "SU1DwjEeii0p2ik3odJcQ55Unbf",
-        "VhSHwx56YiKY8VkRCHZcXspznbh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/schema/use-timestamptz-field.md"
+      ]
     },
     {
       "record_id": "recvmzONOsmKmY",
@@ -5915,56 +5771,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "Schema 设计指南",
+      "labels": "Schema 设计指南",
       "slug": "schema-design-hands-on",
-      "doc_token": "AhYhwruK6impy5klHLdcs5Bfndh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/AhYhwruK6impy5klHLdcs5Bfndh",
-      "source_file": "AhYhwruK6impy5klHLdcs5Bfndh.json",
-      "source_hash": "6b60114e6490f2e64cec1eb8693766fd21627824c32794b5f41a054b6462a0f4",
-      "node_metadata": {
-        "requested_token": "AhYhwruK6impy5klHLdcs5Bfndh",
-        "requested_node_token": "AhYhwruK6impy5klHLdcs5Bfndh",
-        "node_token": "AhYhwruK6impy5klHLdcs5Bfndh",
-        "origin_node_token": "AhYhwruK6impy5klHLdcs5Bfndh",
-        "obj_token": "BZuudmrVhonyIax6xkCci0b2nTh",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Schema 设计指南",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "HkjMwquNOiLHGek3vZgckje5n3b",
-        "node_create_time": "1735028099",
-        "obj_create_time": "1735028099",
-        "obj_edit_time": "1758020688",
-        "revision_id": "3216"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/schema-design-hands-on",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "schema-design-hands-on",
+        "page_url": "tutorials/development/schema/schema-best-practices/schema-design-hands-on",
+        "inputs_sha256": "7ebd0ff77ed551f50d829727dde5ef8bb74f66a445799e92b50fe6148f2e72d4",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/schema-design-hands-on.json"
       },
-      "node_token": "AhYhwruK6impy5klHLdcs5Bfndh",
-      "origin_node_token": "AhYhwruK6impy5klHLdcs5Bfndh",
-      "obj_token": "BZuudmrVhonyIax6xkCci0b2nTh",
-      "obj_type": "docx",
-      "obj_edit_time": "1758020688",
-      "revision_id": "3216",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/schema/schema-best-practices/schema-design-hands-on",
+      "parent_record_ids": [
+        "recvmzP0bHg6tt"
+      ],
+      "order": 101,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "EoJuwLBJEiIeoUktXbRcDXlFnxi",
-        "GMOpwnUH0iYRN1kbRidcET0cnKg",
-        "HpViwuoOai3L9Ok073tcihMGnIg",
-        "HtzdwrGPZi4bvnksR75ccetInrf",
-        "L2M6wPhQOic817knYpacZuhJnX2",
-        "P7jzwW3PMi1CRvkPt6UcYWsEnNh",
-        "QT2Vw3FvJiuwzBkeZvicRBlsnae",
-        "QaQRwXyZCiUV5IktNF9craq6nzh",
-        "SQQowEMkwiwYvWkwETbczgj8nUh",
-        "SU1DwjEeii0p2ik3odJcQ55Unbf",
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "WWSZwJWLYiRBfckbN58cV85BnQb",
-        "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-        "ZcogwnZR6iN4fikl98QcjQgQnQe"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md"
+      ]
     },
     {
       "record_id": "recvmzP4kxLyLf",
@@ -6397,7 +6234,7 @@
       "doc_token": "BKs7wBx3KiIvy0kxpE1cVxKNnQp",
       "doc_link": "https://zilliverse.feishu.cn/wiki/BKs7wBx3KiIvy0kxpE1cVxKNnQp",
       "source_file": "BKs7wBx3KiIvy0kxpE1cVxKNnQp.json",
-      "source_hash": "2798c4931c605d8fe6d8c4c13747eb17cffa3ee4b0fac78e49d0f7f6ae44649e",
+      "source_hash": "efc3ad1fba85659ae9f9bf32ca5f61ed5c54838205b6bbce338e6474ef6ed774",
       "node_metadata": {
         "requested_token": "BKs7wBx3KiIvy0kxpE1cVxKNnQp",
         "requested_node_token": "BKs7wBx3KiIvy0kxpE1cVxKNnQp",
@@ -6435,44 +6272,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "使用 BulkWriter",
+      "labels": "使用 BulkWriter",
       "slug": "use-bulkwriter",
-      "doc_token": "B9IdwtZhLi0tB8kb6czce8KXnvb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/B9IdwtZhLi0tB8kb6czce8KXnvb",
-      "source_file": "B9IdwtZhLi0tB8kb6czce8KXnvb.json",
-      "source_hash": "57cd470306cd00c018530920e8b14212b9da4f5522a1976f309776e6be83e513",
-      "node_metadata": {
-        "requested_token": "B9IdwtZhLi0tB8kb6czce8KXnvb",
-        "requested_node_token": "B9IdwtZhLi0tB8kb6czce8KXnvb",
-        "node_token": "B9IdwtZhLi0tB8kb6czce8KXnvb",
-        "origin_node_token": "B9IdwtZhLi0tB8kb6czce8KXnvb",
-        "obj_token": "NJGRdRyTSoPgHaxKCPBc2bden2g",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "使用 BulkWriter",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "BKs7wBx3KiIvy0kxpE1cVxKNnQp",
-        "node_create_time": "1705918764",
-        "obj_create_time": "1705918764",
-        "obj_edit_time": "1759110973",
-        "revision_id": "1621"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-bulkwriter",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-bulkwriter",
+        "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
+        "inputs_sha256": "0bdfb3745a0a4fee81d9dfbc07a0b2c71173c185a744a16394bc9a341fa665f8",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-bulkwriter.json"
       },
-      "node_token": "B9IdwtZhLi0tB8kb6czce8KXnvb",
-      "origin_node_token": "B9IdwtZhLi0tB8kb6czce8KXnvb",
-      "obj_token": "NJGRdRyTSoPgHaxKCPBc2bden2g",
-      "obj_type": "docx",
-      "obj_edit_time": "1759110973",
-      "revision_id": "1621",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
+      "parent_record_ids": [
+        "recvmzKn7Vl6Qc"
+      ],
+      "order": 115,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "HaxowqeGdi8uyakrLc9c6Lb0nEb",
-        "UZDiwkiNtiBjFEkVvo3cgjNLnEb"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/data-import/prepare-data-import/use-bulkwriter.md"
+      ]
     },
     {
       "record_id": "recvmzKoDR8DyH",
@@ -7215,46 +7045,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "MinHash Function",
+      "labels": "MinHash Function",
       "slug": "minhash-function",
-      "doc_token": "Xz97wLGqdiZXFxke1DlcEefpn7b",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Xz97wLGqdiZXFxke1DlcEefpn7b",
-      "source_file": "Xz97wLGqdiZXFxke1DlcEefpn7b.json",
-      "source_hash": "418fd844841289702454f5dc4b0e1e231939c7356678d9efd09f0db274dfb397",
-      "node_metadata": {
-        "requested_token": "Xz97wLGqdiZXFxke1DlcEefpn7b",
-        "requested_node_token": "Xz97wLGqdiZXFxke1DlcEefpn7b",
-        "node_token": "Xz97wLGqdiZXFxke1DlcEefpn7b",
-        "origin_node_token": "Xz97wLGqdiZXFxke1DlcEefpn7b",
-        "obj_token": "KhQydaLPhoR6qfxZgnsc4eNtnEh",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "MinHash Function",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "HVCkwRDAaimh0Ekj3Xdc0FKVnCb",
-        "node_create_time": "1777275310",
-        "obj_create_time": "1777275310",
-        "obj_edit_time": "1786503354",
-        "revision_id": "128"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/minhash-function",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "minhash-function",
+        "page_url": "tutorials/development/function/minhash-function",
+        "inputs_sha256": "ab30794170de3fbd9cf7ba95e59302b65c0265722b0e1758bc0fc166932bf446",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/minhash-function.json"
       },
-      "node_token": "Xz97wLGqdiZXFxke1DlcEefpn7b",
-      "origin_node_token": "Xz97wLGqdiZXFxke1DlcEefpn7b",
-      "obj_token": "KhQydaLPhoR6qfxZgnsc4eNtnEh",
-      "obj_type": "docx",
-      "obj_edit_time": "1786503354",
-      "revision_id": "128",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/function/minhash-function",
+      "parent_record_ids": [
+        "recvmzyQjUTYar"
+      ],
+      "order": 135,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "FVyuwwzfiimAL1keHx8cHbcinUv",
-        "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "XDNVwL0r1iSJgqk0XkkcVQK9nvh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/function/minhash-function.md"
+      ]
     },
     {
       "record_id": "recvmzHlDIEcBu",
@@ -7572,43 +7393,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "教程：实现基于时间的排序",
+      "labels": "教程：实现基于时间的排序",
       "slug": "tutorial-implement-time-based-ranking",
-      "doc_token": "Poidwz97ZiNIRDkvM9Xc68ELnGb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Poidwz97ZiNIRDkvM9Xc68ELnGb",
-      "source_file": "Poidwz97ZiNIRDkvM9Xc68ELnGb.json",
-      "source_hash": "b91f45b878501808d12669993098f1d54e3690a3b265579dd7335fabcfcc015b",
-      "node_metadata": {
-        "requested_token": "Poidwz97ZiNIRDkvM9Xc68ELnGb",
-        "requested_node_token": "Poidwz97ZiNIRDkvM9Xc68ELnGb",
-        "node_token": "Poidwz97ZiNIRDkvM9Xc68ELnGb",
-        "origin_node_token": "Poidwz97ZiNIRDkvM9Xc68ELnGb",
-        "obj_token": "TcdAdnTQcotiALx3mqGcv5cznbc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "教程：实现基于时间的排序",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "WkoSwg4VkiigHqkZEX0conxhnec",
-        "node_create_time": "1758090304",
-        "obj_create_time": "1758090304",
-        "obj_edit_time": "1758241896",
-        "revision_id": "299"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/tutorial-implement-time-based-ranking",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "tutorial-implement-time-based-ranking",
+        "page_url": "tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking",
+        "inputs_sha256": "01a81e59c6843673727ade2a41acef46496f4cf839557ba6e05011473432dfd9",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/tutorial-implement-time-based-ranking.json"
       },
-      "node_token": "Poidwz97ZiNIRDkvM9Xc68ELnGb",
-      "origin_node_token": "Poidwz97ZiNIRDkvM9Xc68ELnGb",
-      "obj_token": "TcdAdnTQcotiALx3mqGcv5cznbc",
-      "obj_type": "docx",
-      "obj_edit_time": "1758241896",
-      "revision_id": "299",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking",
+      "parent_record_ids": [
+        "recvmzHtE4CrRV"
+      ],
+      "order": 148,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "QGEawcZDSiPZ1Mkoz0Zc6ZS0nKh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking.md"
+      ]
     },
     {
       "record_id": "recvmzBl6GSUYp",
@@ -7616,60 +7431,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "Analyzer 概述",
+      "labels": "Analyzer 概述",
       "slug": "analyzer-overview",
-      "doc_token": "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-      "source_file": "XDNVwL0r1iSJgqk0XkkcVQK9nvh.json",
-      "source_hash": "85a483d86ebec867c749508034ba1dce78f155f7f78cc5e3b211acee716f1fba",
-      "node_metadata": {
-        "requested_token": "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-        "requested_node_token": "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-        "node_token": "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-        "origin_node_token": "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-        "obj_token": "WqTcdGO6ooW3ORxIC49cyJpRnzj",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Analyzer 概述",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Pk4AwjEMliKj9zkDq89c3nw4nMb",
-        "node_create_time": "1738902191",
-        "obj_create_time": "1738902191",
-        "obj_edit_time": "1796035650",
-        "revision_id": "1557"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/analyzer-overview",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "analyzer-overview",
+        "page_url": "tutorials/development/analyzer/analyzer-overview",
+        "inputs_sha256": "73a8f576d6b54d86cfa3993eabda163135000c7cf1e0a90cf7a833780daad6d8",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/analyzer-overview.json"
       },
-      "node_token": "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-      "origin_node_token": "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-      "obj_token": "WqTcdGO6ooW3ORxIC49cyJpRnzj",
-      "obj_type": "docx",
-      "obj_edit_time": "1796035650",
-      "revision_id": "1557",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/analyzer/analyzer-overview",
+      "parent_record_ids": [
+        "recvmzySkXcEwQ"
+      ],
+      "order": 150,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "AXhtwvmowicwpskTZCWcNhgOnog",
-        "AsVpwT9MYivO3zkzhVacewpAnPh",
-        "AzqdwhBW5ixVLMk1IRecqHCvnfa",
-        "BkbswA37iiN3zpk8JLHcbPb0ndd",
-        "C1J1w3XqqiSMH9kTTcTcBjVZnOh",
-        "DNLUwvDBWibe0hkIBE2cOixJn7c",
-        "FnxIwZq7wi8N8Kk2GbqcTeHXnsb",
-        "IWMVwdnisijLNGkLUlAcCZCmnWc",
-        "KMNdwKnqkibpRbk6bYDcpa12nih",
-        "NzDwwYOwhiRi22kutJ2c65tVngg",
-        "PcaswIdMjiPOrAkyA0uc5aXOn0b",
-        "S20fwoua2ifNgPkAY9mcihIGnxc",
-        "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "U53cwHbmOiBCf5kyR7McxmE5nkd",
-        "UlMPwmPO5iJBn1kDTLzc5cJVnXO",
-        "WWSZwJWLYiRBfckbN58cV85BnQb",
-        "ZdWIwmiQCiKcIlkAHAZc1tDSngs"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/analyzer/analyzer-overview.md"
+      ]
     },
     {
       "record_id": "recvmzBtDMz5XL",
@@ -7791,43 +7583,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "阿拉伯语 Analyzer",
+      "labels": "",
       "slug": "arabic-analyzer",
-      "doc_token": "B0CwwnxeRiBzu0knv5kch2EDn0d",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/B0CwwnxeRiBzu0knv5kch2EDn0d",
-      "source_file": "B0CwwnxeRiBzu0knv5kch2EDn0d.json",
-      "source_hash": "fa7b2bca06e84554f38a0718af3ab330fee2e9f30887c95ed4926204ed4afcad",
-      "node_metadata": {
-        "requested_token": "B0CwwnxeRiBzu0knv5kch2EDn0d",
-        "requested_node_token": "B0CwwnxeRiBzu0knv5kch2EDn0d",
-        "node_token": "B0CwwnxeRiBzu0knv5kch2EDn0d",
-        "origin_node_token": "B0CwwnxeRiBzu0knv5kch2EDn0d",
-        "obj_token": "TlKcd1PG5oPk7mxSToqcLQIpnsg",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "阿拉伯语 Analyzer",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Z0YXwGdHXizgn5k29rQcLz3fnRh",
-        "node_create_time": "1784185368",
-        "obj_create_time": "1784185368",
-        "obj_edit_time": "1786599244",
-        "revision_id": "61"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/arabic-analyzer",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "arabic-analyzer",
+        "page_url": "tutorials/development/analyzer/built-in-analyzer/arabic-analyzer",
+        "inputs_sha256": "7cb2e2569bb4747e8f87f410d6eb60c7d285b38e462d0c4edc6cb7fc05a05d2b",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/arabic-analyzer.json"
       },
-      "node_token": "B0CwwnxeRiBzu0knv5kch2EDn0d",
-      "origin_node_token": "B0CwwnxeRiBzu0knv5kch2EDn0d",
-      "obj_token": "TlKcd1PG5oPk7mxSToqcLQIpnsg",
-      "obj_type": "docx",
-      "obj_edit_time": "1786599244",
-      "revision_id": "61",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/analyzer/built-in-analyzer/arabic-analyzer",
+      "parent_record_ids": [
+        "recvmzBlQOkQkq"
+      ],
+      "order": 155,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "XDNVwL0r1iSJgqk0XkkcVQK9nvh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/analyzer/built-in-analyzer/arabic-analyzer.md"
+      ]
     },
     {
       "record_id": "recvrp4oAmWzX9",
@@ -7835,44 +7621,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "泰语 Analyzer",
+      "labels": "",
       "slug": "thai-analyzer",
-      "doc_token": "QWPqwmppOiIPhEkLAEXcZKMznlh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QWPqwmppOiIPhEkLAEXcZKMznlh",
-      "source_file": "QWPqwmppOiIPhEkLAEXcZKMznlh.json",
-      "source_hash": "c048a85a926b965e522fd17f8dddc85a13e0111ca5329321c2c377a6c7d8f17f",
-      "node_metadata": {
-        "requested_token": "QWPqwmppOiIPhEkLAEXcZKMznlh",
-        "requested_node_token": "QWPqwmppOiIPhEkLAEXcZKMznlh",
-        "node_token": "QWPqwmppOiIPhEkLAEXcZKMznlh",
-        "origin_node_token": "QWPqwmppOiIPhEkLAEXcZKMznlh",
-        "obj_token": "ETCXdKuqfoG63cxoN5OcPmaJnEc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "泰语 Analyzer",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Z0YXwGdHXizgn5k29rQcLz3fnRh",
-        "node_create_time": "1784185576",
-        "obj_create_time": "1784185576",
-        "obj_edit_time": "1786599381",
-        "revision_id": "65"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/thai-analyzer",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "thai-analyzer",
+        "page_url": "tutorials/development/analyzer/built-in-analyzer/thai-analyzer",
+        "inputs_sha256": "fdde62578707f4285b5b4061383a18deea876a435f5fef90ea2382e15f3ba82d",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/thai-analyzer.json"
       },
-      "node_token": "QWPqwmppOiIPhEkLAEXcZKMznlh",
-      "origin_node_token": "QWPqwmppOiIPhEkLAEXcZKMznlh",
-      "obj_token": "ETCXdKuqfoG63cxoN5OcPmaJnEc",
-      "obj_type": "docx",
-      "obj_edit_time": "1786599381",
-      "revision_id": "65",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/analyzer/built-in-analyzer/thai-analyzer",
+      "parent_record_ids": [
+        "recvmzBlQOkQkq"
+      ],
+      "order": 156,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "QWPqwmppOiIPhEkLAEXcZKMznlh",
-        "XDNVwL0r1iSJgqk0XkkcVQK9nvh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/analyzer/built-in-analyzer/thai-analyzer.md"
+      ]
     },
     {
       "record_id": "recvmzByQ9pcsk",
@@ -8108,44 +7887,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "泰语分词器",
+      "labels": "泰语分词器",
       "slug": "thai-tokenizer",
-      "doc_token": "QBsRwmVohirAJWkD0PgcBsILn6X",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QBsRwmVohirAJWkD0PgcBsILn6X",
-      "source_file": "QBsRwmVohirAJWkD0PgcBsILn6X.json",
-      "source_hash": "0d969eba50b72558862ff697a2c5fc0e695a8a83ca9ddac8ef63f4a108fd36e4",
-      "node_metadata": {
-        "requested_token": "QBsRwmVohirAJWkD0PgcBsILn6X",
-        "requested_node_token": "QBsRwmVohirAJWkD0PgcBsILn6X",
-        "node_token": "QBsRwmVohirAJWkD0PgcBsILn6X",
-        "origin_node_token": "QBsRwmVohirAJWkD0PgcBsILn6X",
-        "obj_token": "W896ddaRpo6gB5xRFqccyOJvnRh",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "泰语分词器",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Sx7dwfH8Mi07B0kSMQfceROlnRh",
-        "node_create_time": "1784185661",
-        "obj_create_time": "1784185661",
-        "obj_edit_time": "1786599421",
-        "revision_id": "47"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/thai-tokenizer",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "thai-tokenizer",
+        "page_url": "tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer",
+        "inputs_sha256": "173b025248b4f942ee0daf4537bc56760e4c00047b55afa04c7737169ceb4d9d",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/thai-tokenizer.json"
       },
-      "node_token": "QBsRwmVohirAJWkD0PgcBsILn6X",
-      "origin_node_token": "QBsRwmVohirAJWkD0PgcBsILn6X",
-      "obj_token": "W896ddaRpo6gB5xRFqccyOJvnRh",
-      "obj_type": "docx",
-      "obj_edit_time": "1786599421",
-      "revision_id": "47",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer",
+      "parent_record_ids": [
+        "recvmzBpU9uyDS"
+      ],
+      "order": 164,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "QWPqwmppOiIPhEkLAEXcZKMznlh",
-        "XDNVwL0r1iSJgqk0XkkcVQK9nvh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer.md"
+      ]
     },
     {
       "record_id": "recvmzBJFUgDtf",
@@ -8609,43 +8381,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "阿拉伯语文本规范化",
+      "labels": "阿拉伯语文本规范化",
       "slug": "arabic-normalization",
-      "doc_token": "D8oFwsLhhif1NhkPOo0cCDNNnhY",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/D8oFwsLhhif1NhkPOo0cCDNNnhY",
-      "source_file": "D8oFwsLhhif1NhkPOo0cCDNNnhY.json",
-      "source_hash": "7dd1e4e8e3374dff9e57491c250952bcf3b2a3277163d4bc7a73267471db227a",
-      "node_metadata": {
-        "requested_token": "D8oFwsLhhif1NhkPOo0cCDNNnhY",
-        "requested_node_token": "D8oFwsLhhif1NhkPOo0cCDNNnhY",
-        "node_token": "D8oFwsLhhif1NhkPOo0cCDNNnhY",
-        "origin_node_token": "D8oFwsLhhif1NhkPOo0cCDNNnhY",
-        "obj_token": "Ez76dynqhokNwaxwgnZcHlVUnef",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "阿拉伯语文本规范化",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "BBJSwhjOwiKrcRk8AT2cocCcnmz",
-        "node_create_time": "1784185448",
-        "obj_create_time": "1784185448",
-        "obj_edit_time": "1786599309",
-        "revision_id": "48"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/arabic-normalization",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "arabic-normalization",
+        "page_url": "tutorials/development/analyzer/analyzer-filters/arabic-normalization",
+        "inputs_sha256": "55164c115ab1a0bec3c8c8246fdb5596781dbff7fea47fa04ddbfae3783033dc",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/arabic-normalization.json"
       },
-      "node_token": "D8oFwsLhhif1NhkPOo0cCDNNnhY",
-      "origin_node_token": "D8oFwsLhhif1NhkPOo0cCDNNnhY",
-      "obj_token": "Ez76dynqhokNwaxwgnZcHlVUnef",
-      "obj_type": "docx",
-      "obj_edit_time": "1786599309",
-      "revision_id": "48",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/analyzer/analyzer-filters/arabic-normalization",
+      "parent_record_ids": [
+        "recvmzBrynBoce"
+      ],
+      "order": 179,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "B0CwwnxeRiBzu0knv5kch2EDn0d"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/analyzer/analyzer-filters/arabic-normalization.md"
+      ]
     },
     {
       "record_id": "recvmzC40wIAjF",
@@ -8653,45 +8419,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "多语言 Analyzer",
+      "labels": "多语言 Analyzer",
       "slug": "multi-language-analyzers",
-      "doc_token": "Ze9bwp7rJis0HGkYXftcC1k8nic",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Ze9bwp7rJis0HGkYXftcC1k8nic",
-      "source_file": "Ze9bwp7rJis0HGkYXftcC1k8nic.json",
-      "source_hash": "3e5a05e3d2cdf92b277eefbf02e7858915a7bde0a244cea3531dc02fd3018794",
-      "node_metadata": {
-        "requested_token": "Ze9bwp7rJis0HGkYXftcC1k8nic",
-        "requested_node_token": "Ze9bwp7rJis0HGkYXftcC1k8nic",
-        "node_token": "Ze9bwp7rJis0HGkYXftcC1k8nic",
-        "origin_node_token": "Ze9bwp7rJis0HGkYXftcC1k8nic",
-        "obj_token": "KTArdp7fDoAebXx4XR4cA7EcnTf",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "多语言 Analyzer",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Pk4AwjEMliKj9zkDq89c3nw4nMb",
-        "node_create_time": "1758095619",
-        "obj_create_time": "1758095619",
-        "obj_edit_time": "1758100910",
-        "revision_id": "364"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/multi-language-analyzers",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "multi-language-analyzers",
+        "page_url": "tutorials/development/analyzer/multi-language-analyzers",
+        "inputs_sha256": "9f0443a19ba3996777ca936bb94046d0dfcf987123f115afacc374cf8c71812b",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/multi-language-analyzers.json"
       },
-      "node_token": "Ze9bwp7rJis0HGkYXftcC1k8nic",
-      "origin_node_token": "Ze9bwp7rJis0HGkYXftcC1k8nic",
-      "obj_token": "KTArdp7fDoAebXx4XR4cA7EcnTf",
-      "obj_type": "docx",
-      "obj_edit_time": "1758100910",
-      "revision_id": "364",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/analyzer/multi-language-analyzers",
+      "parent_record_ids": [
+        "recvmzySkXcEwQ"
+      ],
+      "order": 180,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "EoJuwLBJEiIeoUktXbRcDXlFnxi",
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "XDNVwL0r1iSJgqk0XkkcVQK9nvh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/analyzer/multi-language-analyzers.md"
+      ]
     },
     {
       "record_id": "recvmzC4KLdjvv",
@@ -8699,68 +8457,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "最佳实践：如何选择合适的 Analyzer",
+      "labels": "最佳实践：如何选择合适的 Analyzer",
       "slug": "choose-the-right-analyzer-for-your-use-case",
-      "doc_token": "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-      "source_file": "Sotxw9TeRiM6U1k2aQ7cc3SUn9d.json",
-      "source_hash": "e81764d112a55f4c8108d72920a0bdda6db57ac11c7d06938ad7db4700b252c8",
-      "node_metadata": {
-        "requested_token": "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-        "requested_node_token": "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-        "node_token": "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-        "origin_node_token": "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-        "obj_token": "RHPcdyOC5o9SeBxsHuWclKIwnIj",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "最佳实践：如何选择合适的 Analyzer",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Pk4AwjEMliKj9zkDq89c3nw4nMb",
-        "node_create_time": "1758095645",
-        "obj_create_time": "1758095645",
-        "obj_edit_time": "1794297786",
-        "revision_id": "1132"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/choose-the-right-analyzer-for-your-use-case",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "choose-the-right-analyzer-for-your-use-case",
+        "page_url": "tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case",
+        "inputs_sha256": "05239317660c958183a7a3ff632a966766723e24a2c18565a6724dd8984b87b9",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/choose-the-right-analyzer-for-your-use-case.json"
       },
-      "node_token": "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-      "origin_node_token": "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-      "obj_token": "RHPcdyOC5o9SeBxsHuWclKIwnIj",
-      "obj_type": "docx",
-      "obj_edit_time": "1794297786",
-      "revision_id": "1132",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case",
+      "parent_record_ids": [
+        "recvmzySkXcEwQ"
+      ],
+      "order": 181,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "AXhtwvmowicwpskTZCWcNhgOnog",
-        "AsVpwT9MYivO3zkzhVacewpAnPh",
-        "AzqdwhBW5ixVLMk1IRecqHCvnfa",
-        "BkbswA37iiN3zpk8JLHcbPb0ndd",
-        "C1J1w3XqqiSMH9kTTcTcBjVZnOh",
-        "DNLUwvDBWibe0hkIBE2cOixJn7c",
-        "DUzAwFTRNidwUlkgWSicIeDKndb",
-        "EcNmwuOtTi8VTDk6XtLcJsxznWx",
-        "FI9Lw2JwTimpxikTjtpctKK1nbc",
-        "FnxIwZq7wi8N8Kk2GbqcTeHXnsb",
-        "Hfcrw0GogiQCGwkn9mlcKJVSnSh",
-        "IWMVwdnisijLNGkLUlAcCZCmnWc",
-        "MC6CwYqf6iWuTTk4vLKcRni3nwf",
-        "OokXwlKt9i0gUrkv8YicGJ9Ynad",
-        "PcaswIdMjiPOrAkyA0uc5aXOn0b",
-        "RA2vwGhS9itlQpkgoeXcKHVenpe",
-        "S20fwoua2ifNgPkAY9mcihIGnxc",
-        "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-        "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
-        "U53cwHbmOiBCf5kyR7McxmE5nkd",
-        "UlMPwmPO5iJBn1kDTLzc5cJVnXO",
-        "WWSZwJWLYiRBfckbN58cV85BnQb",
-        "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-        "ZdWIwmiQCiKcIlkAHAZc1tDSngs",
-        "Ze9bwp7rJis0HGkYXftcC1k8nic",
-        "Zy1KwpriziqRlqka3Oxc0W4tnhg"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case.md"
+      ]
     },
     {
       "record_id": "recvmA4h70tY2O",
@@ -8803,42 +8530,36 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "管理 Snapshot（SDK）",
+      "labels": "",
       "slug": "manage-snapshots",
-      "doc_token": "Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
-      "source_file": "Xq0owDgEpiD2aDkfYBGcxt1ZnNe.json",
-      "source_hash": "80c7beef6e46c3cc8ff66f867d0f7a7b4ff1e6c298af473f728da6894a838e59",
-      "node_metadata": {
-        "requested_token": "Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
-        "requested_node_token": "Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
-        "node_token": "Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
-        "origin_node_token": "Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
-        "obj_token": "Fa8qdEh8YoJJD9xc741cg69Anee",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "管理 Snapshot（SDK）",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Km9nwfLWti2GZNkLtbnc8fcVnId",
-        "node_create_time": "1781495222",
-        "obj_create_time": "1781495222",
-        "obj_edit_time": "1795573230",
-        "revision_id": "52"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-snapshots",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-snapshots",
+        "page_url": "tutorials/development/snapshots/manage-snapshots",
+        "inputs_sha256": "2def95bc25a4c950fd1a665a17b4e4e067934da87fe11dde8d5e52230cdb93f3",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots.json"
       },
-      "node_token": "Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
-      "origin_node_token": "Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
-      "obj_token": "Fa8qdEh8YoJJD9xc741cg69Anee",
-      "obj_type": "docx",
-      "obj_edit_time": "1795573230",
-      "revision_id": "52",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/snapshots/manage-snapshots",
+      "parent_record_ids": [
+        "recvmA4h70tY2O"
+      ],
+      "order": 184,
       "publish_targets": [
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "Xq0owDgEpiD2aDkfYBGcxt1ZnNe"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/snapshots/manage-snapshots.md"
+      ]
     },
     {
       "record_id": "reczz28dk9kXR5Pw",
@@ -8889,45 +8610,37 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "MINHASH_LSH",
+      "labels": "MINHASH_LSH",
       "slug": "minhash-lsh",
-      "doc_token": "FVyuwwzfiimAL1keHx8cHbcinUv",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/FVyuwwzfiimAL1keHx8cHbcinUv",
-      "source_file": "FVyuwwzfiimAL1keHx8cHbcinUv.json",
-      "source_hash": "044a4499db5cb2b7b1991237a9f547cc68068a9f11266ecbc8fc50b6e74475e2",
-      "node_metadata": {
-        "requested_token": "FVyuwwzfiimAL1keHx8cHbcinUv",
-        "requested_node_token": "FVyuwwzfiimAL1keHx8cHbcinUv",
-        "node_token": "FVyuwwzfiimAL1keHx8cHbcinUv",
-        "origin_node_token": "FVyuwwzfiimAL1keHx8cHbcinUv",
-        "obj_token": "CRradyTVCob17xxjpjlc0rODnGc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "MINHASH_LSH",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "F33Ewd7beirE3nk6SIucXmXFnye",
-        "node_create_time": "1778550979",
-        "obj_create_time": "1778550979",
-        "obj_edit_time": "1788346292",
-        "revision_id": "271"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/minhash-lsh",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "minhash-lsh",
+        "page_url": "tutorials/development/index/vector-index/minhash-lsh",
+        "inputs_sha256": "0f339be9fed6711cf24989f4c74b4d1acd9ce8384469feca0d6e14dc4048b5ff",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/minhash-lsh.json"
       },
-      "node_token": "FVyuwwzfiimAL1keHx8cHbcinUv",
-      "origin_node_token": "FVyuwwzfiimAL1keHx8cHbcinUv",
-      "obj_token": "CRradyTVCob17xxjpjlc0rODnGc",
-      "obj_type": "docx",
-      "obj_edit_time": "1788346292",
-      "revision_id": "271",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/index/vector-index/minhash-lsh",
+      "parent_record_ids": [
+        "recvmzyznXxTfz"
+      ],
+      "order": 188,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "FVyuwwzfiimAL1keHx8cHbcinUv",
-        "QaQRwXyZCiUV5IktNF9craq6nzh",
-        "Xz97wLGqdiZXFxke1DlcEefpn7b"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/index/vector-index/minhash-lsh.md"
+      ]
     },
     {
       "record_id": "recvmzL103jRMy",
@@ -12251,45 +11964,37 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "集群资源权限与权限组",
+      "labels": "集群权限与权限组",
       "slug": "cluster-privileges",
-      "doc_token": "PTadwccZmiQ6PpkcQYtcH9OAnSe",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/PTadwccZmiQ6PpkcQYtcH9OAnSe",
-      "source_file": "PTadwccZmiQ6PpkcQYtcH9OAnSe.json",
-      "source_hash": "f220f4adb6852bad80fc4b1bbaefe63ad98b352101b827945e493466d8c3b01d",
-      "node_metadata": {
-        "requested_token": "PTadwccZmiQ6PpkcQYtcH9OAnSe",
-        "requested_node_token": "PTadwccZmiQ6PpkcQYtcH9OAnSe",
-        "node_token": "PTadwccZmiQ6PpkcQYtcH9OAnSe",
-        "origin_node_token": "PTadwccZmiQ6PpkcQYtcH9OAnSe",
-        "obj_token": "RoDCdcqQToWIYExjWXQcJBIbngb",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "集群资源权限与权限组",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "EoZvwmbpfiPqIdk0cxocyw9mnlX",
-        "node_create_time": "1735030408",
-        "obj_create_time": "1735030408",
-        "obj_edit_time": "1787021899",
-        "revision_id": "486"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/cluster-privileges",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "cluster-privileges",
+        "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
+        "inputs_sha256": "e07d55d013c73026f1c24abf4425a0f2bb4c2f29356d4d21aae0d9775a61fd03",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-privileges.json"
       },
-      "node_token": "PTadwccZmiQ6PpkcQYtcH9OAnSe",
-      "origin_node_token": "PTadwccZmiQ6PpkcQYtcH9OAnSe",
-      "obj_token": "RoDCdcqQToWIYExjWXQcJBIbngb",
-      "obj_type": "docx",
-      "obj_edit_time": "1787021899",
-      "revision_id": "486",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
+      "parent_record_ids": [
+        "recvsD0PhM4Omg"
+      ],
+      "order": 93,
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-        "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-        "PTadwccZmiQ6PpkcQYtcH9OAnSe"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md"
+      ]
     },
     {
       "record_id": "recvmSFtdkU9AT",
@@ -17722,11 +17427,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "PTadwccZmiQ6PpkcQYtcH9OAnSe",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/PTadwccZmiQ6PpkcQYtcH9OAnSe",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/cluster-privileges",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "cluster-privileges",
+        "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
+        "inputs_sha256": "e07d55d013c73026f1c24abf4425a0f2bb4c2f29356d4d21aae0d9775a61fd03",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-privileges.json"
+      }
     },
     {
       "record_id": "recvmSEKpa0YvY",
@@ -21002,11 +20716,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "XdQcwxju1iB4Zbkhrg2cy0wZnJf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XdQcwxju1iB4Zbkhrg2cy0wZnJf",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/search-aggregation",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "search-aggregation",
+        "page_url": "tutorials/development/search-and-query/search-aggregation",
+        "inputs_sha256": "e54ba32ceba4355dbd7c858d9081571693fc1402a0187e01520c84f38a60dbd6",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/search-aggregation.json"
+      }
     },
     {
       "record_id": "recvmB4af4gaFG",
@@ -21025,11 +20748,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "BkBywFWTzi8uS3k8WjHc5nU9npY",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/BkBywFWTzi8uS3k8WjHc5nU9npY",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/primary-key-search",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "primary-key-search",
+        "page_url": "tutorials/development/search-and-query/primary-key-search",
+        "inputs_sha256": "e68ae5319dabf0355001674810a6ab253d23bbc9b99776c92908c6a06eaf2e5e",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/primary-key-search.json"
+      }
     },
     {
       "record_id": "recvmB4bR1WwfL",
@@ -21048,11 +20780,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "SU1DwjEeii0p2ik3odJcQ55Unbf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/SU1DwjEeii0p2ik3odJcQ55Unbf",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/hybrid-search",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "hybrid-search",
+        "page_url": "tutorials/development/search-and-query/hybrid-search",
+        "inputs_sha256": "3eb5470150b7dfdc1c8780633ba9450b0544b8a7349b2d360de3adfba501a730",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json"
+      }
     },
     {
       "record_id": "recvmB4dHZ3hGC",
@@ -21123,11 +20864,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XIhbwrNsoiBfJvkENlFc3H8Xnjb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/filtering-overview",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "filtering-overview",
+        "page_url": "tutorials/development/search-and-query/filtering/filtering-overview",
+        "inputs_sha256": "0601286cd60a7e1fcbca2f3d0077fa3099ab0d49ba68f5c7d10c1a034b8afa58",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/filtering-overview.json"
+      }
     },
     {
       "record_id": "recvmB4n2hM4OM",
@@ -21370,11 +21120,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "U0i0wkfowidG7xkkyercDwvKnMf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/U0i0wkfowidG7xkkyercDwvKnMf",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/geometry-operators",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "geometry-operators",
+        "page_url": "tutorials/development/search-and-query/filtering/geometry-operators",
+        "inputs_sha256": "f5873264e3192cfeae20f9330e4df6c52118376321a718d05060fb922b5dce54",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/geometry-operators.json"
+      }
     },
     {
       "record_id": "reczz28TAq54skNk",
@@ -21393,11 +21152,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "R5W0wfQS3igsPnk4fgNcuvFqnjc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/R5W0wfQS3igsPnk4fgNcuvFqnjc",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/membership-match",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "membership-match",
+        "page_url": "tutorials/development/search-and-query/filtering/membership-match",
+        "inputs_sha256": "f8cfe287861f47f0149b2e269f577caf5886caa90c005058251370fb08f2cb37",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/membership-match.json"
+      }
     },
     {
       "record_id": "recvmB4zSZ1R51",
@@ -21480,11 +21248,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "UAiSwzyTxi8EJ4k45cwcXJ10neb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/UAiSwzyTxi8EJ4k45cwcXJ10neb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/text-highlighter",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "text-highlighter",
+        "page_url": "tutorials/development/search-and-query/text-highlighter",
+        "inputs_sha256": "709f0a0316520f07cdc3eee82107f95a59631e52c2e546279b494cd5b447af4e",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/text-highlighter.json"
+      }
     },
     {
       "record_id": "recvmB4EJYAkt4",
@@ -21503,11 +21280,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "AXhtwvmowicwpskTZCWcNhgOnog",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/AXhtwvmowicwpskTZCWcNhgOnog",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/phrase-match",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "phrase-match",
+        "page_url": "tutorials/development/search-and-query/phrase-match",
+        "inputs_sha256": "881397ab6b70c1604c8a01c9b1c7358877b6ced43e0ea8e73d2c0df03150d807",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/phrase-match.json"
+      }
     },
     {
       "record_id": "recvmB4F41a0cF",
@@ -21738,11 +21524,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "QOwXwYCBMiR8pQkHDcKcL3z3nDh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QOwXwYCBMiR8pQkHDcKcL3z3nDh",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/elasticsearch-queries-to-milvus",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "elasticsearch-queries-to-milvus",
+        "page_url": "tutorials/development/search-and-query/elasticsearch-queries-to-milvus",
+        "inputs_sha256": "8f6c98cff8957128442992c5cced42b817288b19e35056bf4d492d69da079322",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/elasticsearch-queries-to-milvus.json"
+      }
     },
     {
       "record_id": "recvmB52cv9zDq",
@@ -21825,11 +21620,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/IRH1wYwjXicDLFkRcZwcMJl1n3g",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-mmap",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-mmap",
+        "page_url": "tutorials/development/search-and-query/use-mmap",
+        "inputs_sha256": "d5a2c5e3bb4cd3b799f259670d6cfdf47d4b4ad6dbed90b94235965c1457affc",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-mmap.json"
+      }
     },
     {
       "record_id": "recvmB53VvuEFd",
@@ -21848,11 +21652,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/IJhRwKG2Qi8m1skZoD7ckUkxnBe",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/consistency-level",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "consistency-level",
+        "page_url": "tutorials/development/search-and-query/consistency-level",
+        "inputs_sha256": "dad3cd536b2c7c851fc4031b8dfde05d6800a9ce2c80800daa4146ed693a330d",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/consistency-level.json"
+      }
     },
     {
       "record_id": "recvmB5cKB1gEz",
@@ -21871,11 +21684,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "U7tHwmHPCikQxWkzoSzcr8Lunmf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/U7tHwmHPCikQxWkzoSzcr8Lunmf",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/search-metrics-explained",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "search-metrics-explained",
+        "page_url": "tutorials/development/search-and-query/search-metrics-explained",
+        "inputs_sha256": "912ec5ed5181546f35bc594c89c4d37b23c00af1ad4488d8ac0d9b5ab228a177",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/search-metrics-explained.json"
+      }
     },
     {
       "record_id": "recvmzyrL4T7Xn",
@@ -22424,11 +22246,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Ksgpw0XJqibTvnkMlPwcHtKinBc",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/create-external-collection",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "create-external-collection",
+        "page_url": "tutorials/development/collection/external-collection/create-external-collection",
+        "inputs_sha256": "e1c59976323de263b144cd053aaf7fe865b21ad0e109cc82162ccf75726f3e33",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json"
+      }
     },
     {
       "record_id": "reczz28WMfBWbUhp",
@@ -22679,11 +22510,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "L2M6wPhQOic817knYpacZuhJnX2",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/L2M6wPhQOic817knYpacZuhJnX2",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/schema-explained",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "schema-explained",
+        "page_url": "tutorials/development/schema/schema-explained",
+        "inputs_sha256": "3bb4191e25e0b75085824a68410763c0530d037c74b3b5bb19f4f221d915c280",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/schema-explained.json"
+      }
     },
     {
       "record_id": "recvmzO89TlzsQ",
@@ -22862,11 +22702,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "QD5jwHBpaiZECQkWZs3ciYemnHb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QD5jwHBpaiZECQkWZs3ciYemnHb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-text-field",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-text-field",
+        "page_url": "tutorials/development/schema/use-text-field",
+        "inputs_sha256": "77ee51d843b02736efaa61e54f1e4cf5cff944849d363d937fd154780a1b6495",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json"
+      }
     },
     {
       "record_id": "recvmzOhxjlRDm",
@@ -23245,11 +23094,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "IMamwu8Qyiaad2kbkJjc7p9Snag",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/IMamwu8Qyiaad2kbkJjc7p9Snag",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-geometry-field",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-geometry-field",
+        "page_url": "tutorials/development/schema/use-geometry-field",
+        "inputs_sha256": "9ca9dd0f6cf9e9e294556d4a509db145227cc79821b6e53937a05cafda5fdbd3",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-geometry-field.json"
+      }
     },
     {
       "record_id": "recvmzOMcG2WYk",
@@ -23268,11 +23126,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/E722wYOs1i8YbVkrFrcci3Rynfb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-timestamptz-field",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-timestamptz-field",
+        "page_url": "tutorials/development/schema/use-timestamptz-field",
+        "inputs_sha256": "1f9c2eedea2be660b7bec51ebaa39fd82a2d18d7fa401e9a77a35851ce762b39",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-timestamptz-field.json"
+      }
     },
     {
       "record_id": "recvmzONOsmKmY",
@@ -23503,11 +23370,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "AhYhwruK6impy5klHLdcs5Bfndh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/AhYhwruK6impy5klHLdcs5Bfndh",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/schema-design-hands-on",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "schema-design-hands-on",
+        "page_url": "tutorials/development/schema/schema-best-practices/schema-design-hands-on",
+        "inputs_sha256": "7ebd0ff77ed551f50d829727dde5ef8bb74f66a445799e92b50fe6148f2e72d4",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/schema-design-hands-on.json"
+      }
     },
     {
       "record_id": "recvmzP4kxLyLf",
@@ -23851,11 +23727,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "B9IdwtZhLi0tB8kb6czce8KXnvb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/B9IdwtZhLi0tB8kb6czce8KXnvb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-bulkwriter",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-bulkwriter",
+        "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
+        "inputs_sha256": "0bdfb3745a0a4fee81d9dfbc07a0b2c71173c185a744a16394bc9a341fa665f8",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-bulkwriter.json"
+      }
     },
     {
       "record_id": "recvmzKoDR8DyH",
@@ -24297,11 +24182,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Xz97wLGqdiZXFxke1DlcEefpn7b",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Xz97wLGqdiZXFxke1DlcEefpn7b",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/minhash-function",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "minhash-function",
+        "page_url": "tutorials/development/function/minhash-function",
+        "inputs_sha256": "ab30794170de3fbd9cf7ba95e59302b65c0265722b0e1758bc0fc166932bf446",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/minhash-function.json"
+      }
     },
     {
       "record_id": "recvmzGYkGRovm",
@@ -24646,11 +24540,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Poidwz97ZiNIRDkvM9Xc68ELnGb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Poidwz97ZiNIRDkvM9Xc68ELnGb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/tutorial-implement-time-based-ranking",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "tutorial-implement-time-based-ranking",
+        "page_url": "tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking",
+        "inputs_sha256": "01a81e59c6843673727ade2a41acef46496f4cf839557ba6e05011473432dfd9",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/tutorial-implement-time-based-ranking.json"
+      }
     },
     {
       "record_id": "recvmzySkXcEwQ",
@@ -24687,11 +24590,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XDNVwL0r1iSJgqk0XkkcVQK9nvh",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/analyzer-overview",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "analyzer-overview",
+        "page_url": "tutorials/development/analyzer/analyzer-overview",
+        "inputs_sha256": "73a8f576d6b54d86cfa3993eabda163135000c7cf1e0a90cf7a833780daad6d8",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/analyzer-overview.json"
+      }
     },
     {
       "record_id": "recvmzBlQOkQkq",
@@ -24826,11 +24738,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "B0CwwnxeRiBzu0knv5kch2EDn0d",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/B0CwwnxeRiBzu0knv5kch2EDn0d",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/arabic-analyzer",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "arabic-analyzer",
+        "page_url": "tutorials/development/analyzer/built-in-analyzer/arabic-analyzer",
+        "inputs_sha256": "7cb2e2569bb4747e8f87f410d6eb60c7d285b38e462d0c4edc6cb7fc05a05d2b",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/arabic-analyzer.json"
+      }
     },
     {
       "record_id": "recvrp4oAmWzX9",
@@ -24849,11 +24770,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "QWPqwmppOiIPhEkLAEXcZKMznlh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QWPqwmppOiIPhEkLAEXcZKMznlh",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/thai-analyzer",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "thai-analyzer",
+        "page_url": "tutorials/development/analyzer/built-in-analyzer/thai-analyzer",
+        "inputs_sha256": "fdde62578707f4285b5b4061383a18deea876a435f5fef90ea2382e15f3ba82d",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/thai-analyzer.json"
+      }
     },
     {
       "record_id": "recvmzBpU9uyDS",
@@ -25084,11 +25014,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "QBsRwmVohirAJWkD0PgcBsILn6X",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/QBsRwmVohirAJWkD0PgcBsILn6X",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/thai-tokenizer",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "thai-tokenizer",
+        "page_url": "tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer",
+        "inputs_sha256": "173b025248b4f942ee0daf4537bc56760e4c00047b55afa04c7737169ceb4d9d",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/thai-tokenizer.json"
+      }
     },
     {
       "record_id": "recvmzBrynBoce",
@@ -25534,11 +25473,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "D8oFwsLhhif1NhkPOo0cCDNNnhY",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/D8oFwsLhhif1NhkPOo0cCDNNnhY",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/arabic-normalization",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "arabic-normalization",
+        "page_url": "tutorials/development/analyzer/analyzer-filters/arabic-normalization",
+        "inputs_sha256": "55164c115ab1a0bec3c8c8246fdb5596781dbff7fea47fa04ddbfae3783033dc",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/arabic-normalization.json"
+      }
     },
     {
       "record_id": "recvmzC40wIAjF",
@@ -25557,11 +25505,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Ze9bwp7rJis0HGkYXftcC1k8nic",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Ze9bwp7rJis0HGkYXftcC1k8nic",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/multi-language-analyzers",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "multi-language-analyzers",
+        "page_url": "tutorials/development/analyzer/multi-language-analyzers",
+        "inputs_sha256": "9f0443a19ba3996777ca936bb94046d0dfcf987123f115afacc374cf8c71812b",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/multi-language-analyzers.json"
+      }
     },
     {
       "record_id": "recvmzC4KLdjvv",
@@ -25580,11 +25537,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/choose-the-right-analyzer-for-your-use-case",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "choose-the-right-analyzer-for-your-use-case",
+        "page_url": "tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case",
+        "inputs_sha256": "05239317660c958183a7a3ff632a966766723e24a2c18565a6724dd8984b87b9",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/choose-the-right-analyzer-for-your-use-case.json"
+      }
     },
     {
       "record_id": "recvmzC5kmU6yM",
@@ -25654,11 +25620,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-snapshots",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-snapshots",
+        "page_url": "tutorials/development/snapshots/manage-snapshots",
+        "inputs_sha256": "2def95bc25a4c950fd1a665a17b4e4e067934da87fe11dde8d5e52230cdb93f3",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots.json"
+      }
     },
     {
       "record_id": "reczz28dk9kXR5Pw",
@@ -25737,11 +25712,20 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "FVyuwwzfiimAL1keHx8cHbcinUv",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/FVyuwwzfiimAL1keHx8cHbcinUv",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/minhash-lsh",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "minhash-lsh",
+        "page_url": "tutorials/development/index/vector-index/minhash-lsh",
+        "inputs_sha256": "0f339be9fed6711cf24989f4c74b4d1acd9ce8384469feca0d6e14dc4048b5ff",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/minhash-lsh.json"
+      }
     },
     {
       "record_id": "recvmzL103jRMy",
@@ -26174,12 +26158,12 @@
   ],
   "table_digests": {
     "tblkdIEI58OHEJn0": "d517d72b132c73aa7c9c5b22637f444849ccff91f26ac05891f8fa81993eb92f",
-    "tblMuHkoG4qMugeX": "f454597216191890768d4dc2f40b0480f1ef5ece72b8ffd59f13ee54150d3fc3",
+    "tblMuHkoG4qMugeX": "c27de265852e77af58915670d3ca5816b4f5bc5dd120b4dc36e3d7f120ecee68",
     "tbloC4PVprwYo0P0": "e3e2203ffccb340201aebf0a0d0a3e274b4f0492feecdca888cc44d5230b871d",
     "tblr7Zec2ReTfRmw": "12f28bf5a8d3d26dfa5c696b65e1dd8ddac6747a321225cf3ed13464122f1939",
     "tblRaa3JnIhllHb9": "39e4ff2388f265b0445a2dc41871b7ffb386e86013148e447dc0adecfe1b80c7",
     "tblsw6S3J0ekcgNB": "9eb5a8ebcf4c0247296daf7c1b083b4d1672fbffc03256904e966fa5580b46a6",
-    "tblYpqCgevikMomb": "6c6c8070ec5cdc5fb194b25508f0a3a977e61d6e04d2b49c26ddea0d11fb97e8",
+    "tblYpqCgevikMomb": "990b5fa5c74b1ef06d1c601a50d97eb95ab5160411154ddf870ecf85422ee05f",
     "tblzcM4ERJ00Wjjx": "692f29609282559b842f26f76ecc85b99d95231614d56b5b8dbaf49b89f20b96"
   }
 }

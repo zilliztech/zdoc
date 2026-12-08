@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在文本处理中，Analyzer 是一个关键组件，用于将原始文本转换为结构化、可搜索的格式。每个 Analyzer 通常由两个核心元素组成：分词器和过滤器。它们共同将输入文本拆分为 token、对 token 进行处理，并为高效索引和检索做好准备。 | Cloud"
 type: origin
-token: XDNVwL0r1iSJgqk0XkkcVQK9nvh
-sidebar_position: 1
+token: zh-analyzer-overview
+sidebar_position: 150
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/analyzer-overview/source.md"
 displayed_sidebar: default
 
 ---
@@ -18,9 +19,7 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Analyzer 概述

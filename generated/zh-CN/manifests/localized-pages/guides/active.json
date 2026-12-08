@@ -52,6 +52,42 @@
       "last_seen_record_id": "recvruN5TXJJRs"
     },
     {
+      "page": "analyzer-overview",
+      "page_url": "tutorials/development/analyzer/analyzer-overview",
+      "feishu_token": "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
+      "feishu_aliases": [
+        "XDNVwL0r1iSJgqk0XkkcVQK9nvh",
+        "WqTcdGO6ooW3ORxIC49cyJpRnzj"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzBl6GSUYp"
+    },
+    {
+      "page": "arabic-analyzer",
+      "page_url": "tutorials/development/analyzer/built-in-analyzer/arabic-analyzer",
+      "feishu_token": "B0CwwnxeRiBzu0knv5kch2EDn0d",
+      "feishu_aliases": [
+        "B0CwwnxeRiBzu0knv5kch2EDn0d",
+        "TlKcd1PG5oPk7mxSToqcLQIpnsg"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvrp4lblDV4J"
+    },
+    {
+      "page": "arabic-normalization",
+      "page_url": "tutorials/development/analyzer/analyzer-filters/arabic-normalization",
+      "feishu_token": "D8oFwsLhhif1NhkPOo0cCDNNnhY",
+      "feishu_aliases": [
+        "D8oFwsLhhif1NhkPOo0cCDNNnhY",
+        "Ez76dynqhokNwaxwgnZcHlVUnef"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvrvdBNVoxe3"
+    },
+    {
       "page": "array-filtering-operators",
       "page_url": "tutorials/development/search-and-query/filtering/array-filtering-operators",
       "feishu_token": "Cb49wcNhsimyyCkHPOwcg6dTn0b",
@@ -136,6 +172,30 @@
       "last_seen_record_id": "recvmzBx2hH8GN"
     },
     {
+      "page": "choose-the-right-analyzer-for-your-use-case",
+      "page_url": "tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case",
+      "feishu_token": "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
+      "feishu_aliases": [
+        "Sotxw9TeRiM6U1k2aQ7cc3SUn9d",
+        "RHPcdyOC5o9SeBxsHuWclKIwnIj"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzC4KLdjvv"
+    },
+    {
+      "page": "cluster-privileges",
+      "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
+      "feishu_token": "PTadwccZmiQ6PpkcQYtcH9OAnSe",
+      "feishu_aliases": [
+        "PTadwccZmiQ6PpkcQYtcH9OAnSe",
+        "RoDCdcqQToWIYExjWXQcJBIbngb"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmSFl4OkMMV"
+    },
+    {
       "page": "cnalphanumonly-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/cnalphanumonly-filter",
       "feishu_token": "S20fwoua2ifNgPkAY9mcihIGnxc",
@@ -158,6 +218,30 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzBPRBqAjz"
+    },
+    {
+      "page": "consistency-level",
+      "page_url": "tutorials/development/search-and-query/consistency-level",
+      "feishu_token": "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
+      "feishu_aliases": [
+        "IJhRwKG2Qi8m1skZoD7ckUkxnBe",
+        "TK6VdShgkoCYPyxrAfTcg2GNnwh"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmB53VvuEFd"
+    },
+    {
+      "page": "create-external-collection",
+      "page_url": "tutorials/development/collection/external-collection/create-external-collection",
+      "feishu_token": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
+      "feishu_aliases": [
+        "Ksgpw0XJqibTvnkMlPwcHtKinBc",
+        "F1fadmYyLoV29fxZg27cTvMSnsV"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzPysmtFPz"
     },
     {
       "page": "create-struct-array",
@@ -244,6 +328,18 @@
       "last_seen_record_id": "recvmzPNfEqH2Z"
     },
     {
+      "page": "elasticsearch-queries-to-milvus",
+      "page_url": "tutorials/development/search-and-query/elasticsearch-queries-to-milvus",
+      "feishu_token": "QOwXwYCBMiR8pQkHDcKcL3z3nDh",
+      "feishu_aliases": [
+        "QOwXwYCBMiR8pQkHDcKcL3z3nDh",
+        "HcpPdvf4XoyfuOxO7qpcr2WjnYl"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmB51piZzGS"
+    },
+    {
       "page": "enable-dynamic-field",
       "page_url": "tutorials/development/schema/enable-dynamic-field",
       "feishu_token": "C6tVwPqeBiqNCwkbdCcc9dTpnYe",
@@ -304,6 +400,18 @@
       "last_seen_record_id": "recvmB4Pz48Nai"
     },
     {
+      "page": "filtering-overview",
+      "page_url": "tutorials/development/search-and-query/filtering/filtering-overview",
+      "feishu_token": "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
+      "feishu_aliases": [
+        "XIhbwrNsoiBfJvkENlFc3H8Xnjb",
+        "GhuqdUrFconWpmxU8ILcu3U9nDf"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmB4iIW8Ofn"
+    },
+    {
       "page": "filtering-templating",
       "page_url": "tutorials/development/search-and-query/filtering/filtering-templating",
       "feishu_token": "V0Tkw5vEJit4TYkKcEGcAwwanwB",
@@ -340,6 +448,18 @@
       "last_seen_record_id": "recvmzHD0m1woB"
     },
     {
+      "page": "geometry-operators",
+      "page_url": "tutorials/development/search-and-query/filtering/geometry-operators",
+      "feishu_token": "U0i0wkfowidG7xkkyercDwvKnMf",
+      "feishu_aliases": [
+        "U0i0wkfowidG7xkkyercDwvKnMf",
+        "TMgUdB1h1onMTExhi8gcOKtrn46"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmB4xLY9IGJ"
+    },
+    {
       "page": "get-and-scalar-query",
       "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
       "feishu_token": "GMOpwnUH0iYRN1kbRidcET0cnKg",
@@ -374,6 +494,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmB4SvnT0f5"
+    },
+    {
+      "page": "hybrid-search",
+      "page_url": "tutorials/development/search-and-query/hybrid-search",
+      "feishu_token": "SU1DwjEeii0p2ik3odJcQ55Unbf",
+      "feishu_aliases": [
+        "SU1DwjEeii0p2ik3odJcQ55Unbf",
+        "RorKdhKFUo3QdUxCnpkcwtQanTc"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmB4bR1WwfL"
     },
     {
       "page": "hybrid-search-with-struct-array",
@@ -628,6 +760,54 @@
       "last_seen_record_id": "recvmzPK9zr4hO"
     },
     {
+      "page": "manage-snapshots",
+      "page_url": "tutorials/development/snapshots/manage-snapshots",
+      "feishu_token": "Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
+      "feishu_aliases": [
+        "Xq0owDgEpiD2aDkfYBGcxt1ZnNe",
+        "Fa8qdEh8YoJJD9xc741cg69Anee"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmAaC3BwqNq"
+    },
+    {
+      "page": "membership-match",
+      "page_url": "tutorials/development/search-and-query/filtering/membership-match",
+      "feishu_token": "R5W0wfQS3igsPnk4fgNcuvFqnjc",
+      "feishu_aliases": [
+        "R5W0wfQS3igsPnk4fgNcuvFqnjc",
+        "XGWOdsCMZoXnJNxLlvFcE7Qknpc"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "reczz28TAq54skNk"
+    },
+    {
+      "page": "minhash-function",
+      "page_url": "tutorials/development/function/minhash-function",
+      "feishu_token": "Xz97wLGqdiZXFxke1DlcEefpn7b",
+      "feishu_aliases": [
+        "Xz97wLGqdiZXFxke1DlcEefpn7b",
+        "KhQydaLPhoR6qfxZgnsc4eNtnEh"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzGMHTP2XK"
+    },
+    {
+      "page": "minhash-lsh",
+      "page_url": "tutorials/development/index/vector-index/minhash-lsh",
+      "feishu_token": "FVyuwwzfiimAL1keHx8cHbcinUv",
+      "feishu_aliases": [
+        "FVyuwwzfiimAL1keHx8cHbcinUv",
+        "CRradyTVCob17xxjpjlc0rODnGc"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzL0RbStFo"
+    },
+    {
       "page": "modify-collections",
       "page_url": "tutorials/development/collection/modify-collections",
       "feishu_token": "QB61wPMzoik03uk2r3ScJdaEnNf",
@@ -638,6 +818,18 @@
       "anchors": {},
       "activated_in": "47628802162",
       "last_seen_record_id": "recvmzPDJ4v2JJ"
+    },
+    {
+      "page": "multi-language-analyzers",
+      "page_url": "tutorials/development/analyzer/multi-language-analyzers",
+      "feishu_token": "Ze9bwp7rJis0HGkYXftcC1k8nic",
+      "feishu_aliases": [
+        "Ze9bwp7rJis0HGkYXftcC1k8nic",
+        "KTArdp7fDoAebXx4XR4cA7EcnTf"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzC40wIAjF"
     },
     {
       "page": "multi-tenancy",
@@ -688,6 +880,18 @@
       "last_seen_record_id": "recvmB4osrQ1mk"
     },
     {
+      "page": "phrase-match",
+      "page_url": "tutorials/development/search-and-query/phrase-match",
+      "feishu_token": "AXhtwvmowicwpskTZCWcNhgOnog",
+      "feishu_aliases": [
+        "AXhtwvmowicwpskTZCWcNhgOnog",
+        "QbSRdfzIfoiD6xxykHvcTdSRnMe"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmB4EJYAkt4"
+    },
+    {
       "page": "pinyin-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/pinyin-filter",
       "feishu_token": "KMNdwKnqkibpRbk6bYDcpa12nih",
@@ -710,6 +914,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzO89TlzsQ"
+    },
+    {
+      "page": "primary-key-search",
+      "page_url": "tutorials/development/search-and-query/primary-key-search",
+      "feishu_token": "BkBywFWTzi8uS3k8WjHc5nU9npY",
+      "feishu_aliases": [
+        "BkBywFWTzi8uS3k8WjHc5nU9npY",
+        "P1K1dd0y5o4CgfxSvUacZgdcnJg"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmB4af4gaFG"
     },
     {
       "page": "ramdom-sampling",
@@ -816,6 +1032,18 @@
       "last_seen_record_id": "reczz28i70ruLHKb"
     },
     {
+      "page": "schema-design-hands-on",
+      "page_url": "tutorials/development/schema/schema-best-practices/schema-design-hands-on",
+      "feishu_token": "AhYhwruK6impy5klHLdcs5Bfndh",
+      "feishu_aliases": [
+        "AhYhwruK6impy5klHLdcs5Bfndh",
+        "BZuudmrVhonyIax6xkCci0b2nTh"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzP2qI3gTl"
+    },
+    {
       "page": "schema-design-with-structs",
       "page_url": "tutorials/development/schema/schema-best-practices/schema-design-with-structs",
       "feishu_token": "QvlTw4C2xiMaMMkrJeVcAq4hnae",
@@ -826,6 +1054,42 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzP4kxLyLf"
+    },
+    {
+      "page": "schema-explained",
+      "page_url": "tutorials/development/schema/schema-explained",
+      "feishu_token": "L2M6wPhQOic817knYpacZuhJnX2",
+      "feishu_aliases": [
+        "L2M6wPhQOic817knYpacZuhJnX2",
+        "FwWSdmnVHoFCpXxUhv0cB3Dgnrc"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzLgLfwiza"
+    },
+    {
+      "page": "search-aggregation",
+      "page_url": "tutorials/development/search-and-query/search-aggregation",
+      "feishu_token": "XdQcwxju1iB4Zbkhrg2cy0wZnJf",
+      "feishu_aliases": [
+        "XdQcwxju1iB4Zbkhrg2cy0wZnJf",
+        "NviJdZXqCoDHokxvHbNcM1brngK"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvs333uJDg8S"
+    },
+    {
+      "page": "search-metrics-explained",
+      "page_url": "tutorials/development/search-and-query/search-metrics-explained",
+      "feishu_token": "U7tHwmHPCikQxWkzoSzcr8Lunmf",
+      "feishu_aliases": [
+        "U7tHwmHPCikQxWkzoSzcr8Lunmf",
+        "CqOEdfHVKo0MLuxH0Gicxt3Lncd"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmB5cKB1gEz"
     },
     {
       "page": "search-with-struct-array",
@@ -960,6 +1224,18 @@
       "last_seen_record_id": "recvmzPfo5dwzo"
     },
     {
+      "page": "text-highlighter",
+      "page_url": "tutorials/development/search-and-query/text-highlighter",
+      "feishu_token": "UAiSwzyTxi8EJ4k45cwcXJ10neb",
+      "feishu_aliases": [
+        "UAiSwzyTxi8EJ4k45cwcXJ10neb",
+        "Kqt3de9NFo3Ja6x0wZ2c8fyIngf"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmB4E5RgVNb"
+    },
+    {
       "page": "text-match",
       "page_url": "tutorials/development/search-and-query/text-match",
       "feishu_token": "WWSZwJWLYiRBfckbN58cV85BnQb",
@@ -970,6 +1246,30 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmB4DBkuiCh"
+    },
+    {
+      "page": "thai-analyzer",
+      "page_url": "tutorials/development/analyzer/built-in-analyzer/thai-analyzer",
+      "feishu_token": "QWPqwmppOiIPhEkLAEXcZKMznlh",
+      "feishu_aliases": [
+        "QWPqwmppOiIPhEkLAEXcZKMznlh",
+        "ETCXdKuqfoG63cxoN5OcPmaJnEc"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvrp4oAmWzX9"
+    },
+    {
+      "page": "thai-tokenizer",
+      "page_url": "tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer",
+      "feishu_token": "QBsRwmVohirAJWkD0PgcBsILn6X",
+      "feishu_aliases": [
+        "QBsRwmVohirAJWkD0PgcBsILn6X",
+        "W896ddaRpo6gB5xRFqccyOJvnRh"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvrv0K4PJhVp"
     },
     {
       "page": "trie-index-type",
@@ -990,6 +1290,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmB4WDe8LyN"
+    },
+    {
+      "page": "tutorial-implement-time-based-ranking",
+      "page_url": "tutorials/development/function/reranking-functions/decay-rankers/tutorial-implement-time-based-ranking",
+      "feishu_token": "Poidwz97ZiNIRDkvM9Xc68ELnGb",
+      "feishu_aliases": [
+        "Poidwz97ZiNIRDkvM9Xc68ELnGb",
+        "TcdAdnTQcotiALx3mqGcv5cznbc"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzHHzLDTGa"
     },
     {
       "page": "upsert-entities",
@@ -1040,6 +1352,18 @@
       "last_seen_record_id": "recvmzOb1BPA9R"
     },
     {
+      "page": "use-bulkwriter",
+      "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
+      "feishu_token": "B9IdwtZhLi0tB8kb6czce8KXnvb",
+      "feishu_aliases": [
+        "B9IdwtZhLi0tB8kb6czce8KXnvb",
+        "NJGRdRyTSoPgHaxKCPBc2bden2g"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzKwLYC944"
+    },
+    {
       "page": "use-dense-vector",
       "page_url": "tutorials/development/schema/use-dense-vector",
       "feishu_token": "P7jzwW3PMi1CRvkPt6UcYWsEnNh",
@@ -1050,6 +1374,30 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzO9z06HcH"
+    },
+    {
+      "page": "use-geometry-field",
+      "page_url": "tutorials/development/schema/use-geometry-field",
+      "feishu_token": "IMamwu8Qyiaad2kbkJjc7p9Snag",
+      "feishu_aliases": [
+        "IMamwu8Qyiaad2kbkJjc7p9Snag",
+        "UYxtd5xhooUCiOxOXrwc9DgUnph"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzOHBHEoUv"
+    },
+    {
+      "page": "use-mmap",
+      "page_url": "tutorials/development/search-and-query/use-mmap",
+      "feishu_token": "IRH1wYwjXicDLFkRcZwcMJl1n3g",
+      "feishu_aliases": [
+        "IRH1wYwjXicDLFkRcZwcMJl1n3g",
+        "UIggdBpM4oM74CxmUHlctcDXngc"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmB53sCIu0D"
     },
     {
       "page": "use-number-field",
@@ -1098,6 +1446,30 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzOdJRNZiA"
+    },
+    {
+      "page": "use-text-field",
+      "page_url": "tutorials/development/schema/use-text-field",
+      "feishu_token": "QD5jwHBpaiZECQkWZs3ciYemnHb",
+      "feishu_aliases": [
+        "QD5jwHBpaiZECQkWZs3ciYemnHb",
+        "KcjMd02MQoOUsQxqeOKcdiLon4d"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzOh1c7yck"
+    },
+    {
+      "page": "use-timestamptz-field",
+      "page_url": "tutorials/development/schema/use-timestamptz-field",
+      "feishu_token": "E722wYOs1i8YbVkrFrcci3Rynfb",
+      "feishu_aliases": [
+        "E722wYOs1i8YbVkrFrcci3Rynfb",
+        "L0Fodydb0ot0i1xZF2tc1frXnph"
+      ],
+      "anchors": {},
+      "activated_in": "47980832414",
+      "last_seen_record_id": "recvmzOMcG2WYk"
     },
     {
       "page": "view-collections",

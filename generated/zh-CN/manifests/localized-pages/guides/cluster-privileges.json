@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "cluster-privileges",
+  "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
+  "inputs": {
+    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
+    "dev_commit": "96ed55f3ee8d3b27930054de7a556911b623f1f8",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cluster-privileges/.baseline.json",
+        "sha256": "385a274844212e625c4de892ece700199c812dbb77464901afd2414945a2b3c7"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cluster-privileges/page.yaml",
+        "sha256": "d8254bf7aedd1179b060d40715638306f6a2d7d1f9a3437763b181399765fcd1"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cluster-privileges/source.md",
+        "sha256": "ed62b6b19d8c723f8a744ab89fa270764568947f7aa2ee094a930d3c62af423b"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "9a408a67e1bde3eff86dc433b51bd610326b70d97f518294760584cbd67e6828",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
+    "sha256": "d1a369d28f21e830edc2c5b5af51bc8e0287bf6bedd3c40d7a062c1095487af5"
+  },
+  "channel": null,
+  "fetch_run_id": "47980832414",
+  "reference_record_id": "recvmSFl4OkMMV"
+}

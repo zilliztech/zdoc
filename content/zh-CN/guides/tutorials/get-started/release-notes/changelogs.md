@@ -118,7 +118,7 @@ import Grid from '@site/src/components/Grid';
 
             - 🧮 **查询聚合**：按 `group_by_fields` 分组，并在服务端计算每组的 `count`、`min`、`max`、`sum` 和 `avg`，详见[查询](./get-and-scalar-query)。
 
-            - 🗂️ **[搜索聚合](./search-aggregation#use-search-aggregation)**：按标量字段将候选结果分桶并返回代表性结果，单次请求最多支持四级聚合。
+            - 🗂️ **[搜索聚合](./search-aggregation)**：按标量字段将候选结果分桶并返回代表性结果，单次请求最多支持四级聚合。
 
             - 🔤 **[正则表达式过滤](./pattern-match)**：使用 `=~` 和 `!~` 操作符（RE2 语法）过滤 `VARCHAR` 字段、JSON 字符串路径和数组元素。
 
@@ -564,7 +564,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🚨  [基于策略的告警规则](./manage-project-alerts)
 
-        - ⚙️  控制台支持 [mmap 设置](./use-mmap#global-mmap-strategy)
+        - ⚙️  控制台支持 [mmap 设置](./use-mmap)
 
         - 🤖  重新设计的 AI 助手
 
@@ -626,7 +626,7 @@ import Grid from '@site/src/components/Grid';
 
         - 💾  增加 [mmap](./use-mmap) 支持，扩展 Collection 容量
 
-        - 🔐  增加 [Collection 层级 RBAC](./cluster-privileges#collection-level-privilege-groups)
+        - 🔐  增加 [Collection 层级 RBAC](./cluster-privileges)
 
         - [🎯  高精度向量搜索调优](./tune-recall-rate)
 

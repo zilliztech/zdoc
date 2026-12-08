@@ -2,15 +2,16 @@
 title: "Text 类型 | Cloud"
 slug: /use-text-field
 sidebar_label: "Text 类型"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "在 AI 搜索应用中，向量搜索可帮助您找到语义相似的 Entity，但应用通常还需要获取每个匹配项背后的原始文本。LLM 或 Agent 可将这些文本用作上下文，以便读取、引用、总结结果，或将结果加入 Prompt。 | Cloud"
 type: origin
-token: QD5jwHBpaiZECQkWZs3ciYemnHb
-sidebar_position: 7
+token: zh-use-text-field
+sidebar_position: 79
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-text-field/source.md"
 displayed_sidebar: default
 
 ---

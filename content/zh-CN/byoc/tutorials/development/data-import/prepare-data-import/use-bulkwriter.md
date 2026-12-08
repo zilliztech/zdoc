@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "如果您的数据格式不满足支持的数据格式中列出的各项要求，您可以使用 PyMivus 和 Milvus Java SDK 自带的 BulkWriter 对您的数据进行转换。 | BYOC"
 type: origin
-token: B9IdwtZhLi0tB8kb6czce8KXnvb
-sidebar_position: 1
+token: zh-use-bulkwriter
+sidebar_position: 115
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-bulkwriter/source.md"
 displayed_sidebar: default
 
 ---

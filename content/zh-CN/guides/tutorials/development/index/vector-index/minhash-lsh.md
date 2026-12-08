@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "对于大规模机器学习数据集而言，高效的去重和相似度搜索至关重要，尤其是在清洗用于训练大语言模型（LLM）的语料库等场景中。当面对数百万乃至数十亿规模的文档时，传统的精确匹配方法往往因速度过慢、成本过高而难以适用。 | Cloud"
 type: origin
-token: FVyuwwzfiimAL1keHx8cHbcinUv
-sidebar_position: 1
+token: zh-minhash-lsh
+sidebar_position: 188
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/minhash-lsh/source.md"
 displayed_sidebar: default
 
 ---

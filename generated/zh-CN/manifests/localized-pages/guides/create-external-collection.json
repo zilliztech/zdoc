@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "create-external-collection",
+  "page_url": "tutorials/development/collection/external-collection/create-external-collection",
+  "inputs": {
+    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
+    "dev_commit": "96ed55f3ee8d3b27930054de7a556911b623f1f8",
+    "source_files": [
+      {
+        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-external-collection/.baseline.json",
+        "sha256": "e575ce0d207d9590528d9ba80f6a4eac5c3f956876cf649c6234574a2c2d9d75"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-external-collection/page.yaml",
+        "sha256": "51ede07e787790fc8d5f4889d8534fcee8f4c1e5139a4fddfb91ca1bd3164196"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-external-collection/source.md",
+        "sha256": "4238f227eb314bb2f5c0efed502e37e081ff4580c072c9b5d61387cd4c2a645a"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "6a5df92dfebfefc8378840f5492aeb0ffd0ae0d673831af94a3c80d974094104",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/collection/external-collection/create-external-collection.md",
+    "sha256": "89956170883cca91ad096ea4c5954d878578365c533c2e4d8d714f33a736ae4c"
+  },
+  "channel": null,
+  "fetch_run_id": "47980832414",
+  "reference_record_id": "recvmzPysmtFPz"
+}

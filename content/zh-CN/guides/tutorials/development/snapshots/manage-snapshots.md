@@ -2,15 +2,16 @@
 title: "管理 Snapshot（SDK） | Cloud"
 slug: /manage-snapshots
 sidebar_label: "管理 Snapshot（SDK）"
-beta: ON REQUEST
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "本指南介绍如何创建和管理 Snapshot，包括： | Cloud"
 type: origin
-token: Xq0owDgEpiD2aDkfYBGcxt1ZnNe
-sidebar_position: 1
+token: zh-manage-snapshots
+sidebar_position: 184
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-snapshots/source.md"
 displayed_sidebar: default
 
 ---

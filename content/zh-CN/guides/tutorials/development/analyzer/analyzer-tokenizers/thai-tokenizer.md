@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "`thai` 分词器无需依赖空格即可将泰语文本切分为词元。当您需要为泰语文本或泰语/英语混合文本构建自定义 Analyzer 管道时，请使用此分词器。 | Cloud"
 type: origin
-token: QBsRwmVohirAJWkD0PgcBsILn6X
-sidebar_position: 7
+token: zh-thai-tokenizer
+sidebar_position: 164
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/thai-tokenizer/source.md"
 displayed_sidebar: default
 
 ---

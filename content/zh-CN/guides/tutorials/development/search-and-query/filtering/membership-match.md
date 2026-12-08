@@ -2,20 +2,20 @@
 title: "Membership Match | Cloud"
 slug: /membership-match
 sidebar_label: "Membership Match"
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
 description: "(placeholder) | Cloud"
 type: origin
-token: R5W0wfQS3igsPnk4fgNcuvFqnjc
-sidebar_position: 10
+token: zh-membership-match
+sidebar_position: 23
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/membership-match/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
