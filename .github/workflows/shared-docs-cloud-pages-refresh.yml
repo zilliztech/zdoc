@@ -518,35 +518,35 @@ jobs:
           env "${push_env[@]}" git push "https://github.com/$REPOSITORY.git" "HEAD:refs/heads/$branch"
           base_pin=$(jq -r '.base_pin // empty' "$out/cloud-pages-propose-report.json")
           lock_advanced=$(jq -r '.lock.advanced' "$out/cloud-pages-staging.json")
-          if [ "$lock_advanced" = true ]; then lock_label='已前进到本轮 head'; else lock_label='未前进（没有内容落地时保持原 pin）'; fi
+          if [ "$lock_advanced" = true ]; then lock_label='advanced to the head of this run'; else lock_label='unchanged (nothing was written)'; fi
           {
-            echo "## 云页提案 · \`$GROUP\` @ \`$suffix\`"
+            echo "## Cloud page proposal · \`$GROUP\` @ \`$suffix\`"
             echo ''
             if [[ "$base_pin" =~ ^[0-9a-f]{40}$ && "$head_pin" =~ ^[0-9a-f]{40}$ ]]; then
-              echo "- **范围**：\`${base_pin:0:12}..${head_pin:0:12}\`（[查看 SDK 变更](https://github.com/$SDK_REPOSITORY/compare/$base_pin...$head_pin)） · **SDK**：\`$SDK_REPOSITORY\` · **组**：\`$GROUP\`"
+              echo "- **Range**: \`${base_pin:0:12}..${head_pin:0:12}\` ([view SDK changes](https://github.com/$SDK_REPOSITORY/compare/$base_pin...$head_pin)) · **SDK**: \`$SDK_REPOSITORY\` · **Group**: \`$GROUP\`"
             else
-              echo "- **范围**：多 head（见运行工件） · **SDK**：\`$SDK_REPOSITORY\` · **组**：\`$GROUP\`"
+              echo "- **Range**: multiple heads (see the run artifact) · **SDK**: \`$SDK_REPOSITORY\` · **Group**: \`$GROUP\`"
             fi
-            echo "- **本次写入**：$staged_count 个页面更新 + $new_page_count 个新页 · **pin**：$lock_label"
-            echo "- **校验**：草稿均通过沙箱整组 \`shared-docs build\`；staging 后集成树已重建。未通过 staging 规则的草稿列在下方「Cloud page staging」并附诊断。"
+            echo "- **Written**: $staged_count page update(s) + $new_page_count new page(s) · **Pin**: $lock_label"
+            echo "- **Gate**: every draft passed a full sandbox \`shared-docs build\`; the integrated tree was rebuilt after staging. Drafts rejected by the staging rules are listed under \`Cloud page staging\` with their diagnostics."
             echo ''
-            echo '### 需要你决定'
+            echo '### What you need to decide'
             echo ''
             if [ "$new_page_count" != '0' ]; then
-              jq -r '.new_pages[] | "- [ ] 注册 `\(.page)` → `content/\(.content_file)`（通道 `\(.channel)`；**文件名即发布 slug**，可在裁决块里改 `content_file`）"' "$out/cloud-pages-staging.json"
+              jq -r '.new_pages[] | "- [ ] Register `\(.page)` as `content/\(.content_file)` (channel `\(.channel)`; **the filename is the published slug** — change `content_file` in the decision block to pick another)"' "$out/cloud-pages-staging.json"
               echo ''
-              echo '处理方式（三选一）：'
-              echo "- **A（推荐）** 把下方「如何裁决」里的裁决块整块贴成**评论**（保持 \`accept\`）：执行器会写入 \`manual.yaml\`、重跑 build 并推送。"
-              echo "- **B** 直接在本 PR 的 Files changed 里给 \`shared-docs/$GROUP/manual.yaml\` 加 \`cloud_pages\` 条目。"
-              echo "- **C** 把该项改成 \`reject\`（不再提案）或 \`defer\`（下一轮再说），或直接关掉 PR。"
+              echo 'Pick one:'
+              echo "- **A (recommended)** Post the decision block below as a **comment** and leave \`accept\`: the executor writes \`manual.yaml\`, re-runs the build and pushes."
+              echo "- **B** Add the \`cloud_pages\` entry to \`shared-docs/$GROUP/manual.yaml\` in this PR's Files changed."
+              echo "- **C** Change the item to \`reject\` (never propose it again) or \`defer\` (next round), or close this PR."
               echo ''
-              echo "> ⚠️ 注册清零前 \`shared-docs-validate\` 会报 \`CONTENT_NOT_REGISTERED\` 并保持红色——这是 fail-closed 闸门，不是故障。"
+              echo "> ⚠️ Until registration is cleared, \`shared-docs-validate\` fails with \`CONTENT_NOT_REGISTERED\` — that is the fail-closed gate, not a fault."
             else
-              echo '- 本次没有新页，无需注册；审阅 diff 后直接合并即可。'
-              echo '- 只想剔掉某项时，按下方「如何裁决」回复评论。'
+              echo '- No new page to register; review the diff and merge as usual.'
+              echo '- To drop one item, reply with a comment as described under "How to adjudicate".'
             fi
             echo ''
-            echo '> **合并会推进 pin**：`shared-docs/'"$GROUP"'/cloud-source.lock.yaml` 会前进到本轮 head；被判定「not staged」的草稿在源码未再变化时不会重新提案。要重试，关掉 PR 不合并即可，pin 会留在原处。'
+            echo "> **Merging advances the pin**: \`shared-docs/$GROUP/cloud-source.lock.yaml\` moves to the head of this run; a draft reported as \"not staged\" is not re-proposed unless its source changes again. To retry, close this PR without merging and the pin stays behind."
             echo ''
           } > "$RUNNER_TEMP/cloud-pages-pr-body.md"
           # The adjudication reply block and its human template go into the body *before* any
