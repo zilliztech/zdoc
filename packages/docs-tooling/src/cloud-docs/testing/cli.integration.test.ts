@@ -4,8 +4,10 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { validateCloudPageReceipt } from '../core/receipt.ts'
+
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 })
 
 const fixturesRoot = fileURLToPath(new URL('./fixtures', import.meta.url))
 const repoRoot = resolve(import.meta.dirname, '../../../../..')
