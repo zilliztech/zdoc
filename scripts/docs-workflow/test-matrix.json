@@ -2320,7 +2320,7 @@
         "pnpm test:workflow-policy",
         "git diff --check"
       ],
-      "reason": "Cloud-only English guides schema, dual-channel projection/merge compilation, zdoc internal link and zero-image validation, and unified S3/Aliyun OSS image upload CLI."
+      "reason": "Cloud-only English guides schema, dual-channel projection/merge compilation, zdoc internal link and zero-image validation, unified S3/Aliyun OSS image upload CLI, and Feishu import/equivalence verification CLI (import-feishu, verify-migration, SaaS/BYOC diff, faqs H2 splitter, Feishu link rewriter, 5-axis equivalence diff)."
     }
   ]
 }
