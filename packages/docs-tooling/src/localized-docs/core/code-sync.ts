@@ -1,4 +1,4 @@
-import { ZH_CN_CODE_RULES } from '@zilliz/publication-adapters'
+import { ZH_CN_CODE_RULES } from '@zilliz/publication-adapters/zh-CN/codeReplacements'
 import type { AlignedCodeTriplet, ReviewTodo } from './diff.ts'
 import type { CodeBlockMeta } from './sections.ts'
 import type { BaselineCodeBlock } from './types.ts'
@@ -101,7 +101,8 @@ export function syncCodeBlockTriplet(
     }
   } else if (!baseEn && curZh?.code && newEn?.code) {
     const newTier2 = applyTier2CodeRules(newEn.code.body, rules)
-    if (curZh.code.body !== newEn.code.body && curZh.code.body !== newTier2.transformed) {
+    const newLegacy = applyTier2CodeRules(newEn.code.body, LEGACY_CODE_SYNC_RULES)
+    if (curZh.code.body !== newEn.code.body && curZh.code.body !== newTier2.transformed && curZh.code.body !== newLegacy.transformed) {
       isCustomized = true
     }
   }
@@ -110,7 +111,7 @@ export function syncCodeBlockTriplet(
   if (newEn && baseEn && baseEn.sha256 === newEn.sha256 && curZh) {
     // Upgrade blocks that still carry the legacy domain-only mapping instead of
     // preserving them byte-for-byte forever.
-    if (curZh.code) {
+    if (!isCustomized && curZh.code) {
       const legacy = applyTier2CodeRules(newEn.code!.body, LEGACY_CODE_SYNC_RULES)
       const upgraded = applyTier2CodeRules(newEn.code!.body, rules)
       if (legacy.transformed !== upgraded.transformed && curZh.code.body === legacy.transformed) {

@@ -113,8 +113,8 @@ curl https://cloud.zilliz.com.cn/v1/clusters -H "Host: in01.gcp.vectordb.zilliz.
     expect(res.action).toBe('tier2-mapped')
     expect(res.customizedForZh).toBe(false)
     expect(res.appliedRuleIds).toEqual([
-      'zh-cn-console-domain',
       'zh-cn-bare-endpoint-hosts',
+      'zh-cn-console-domain',
     ])
     expect(res.outputRaw).toContain('https://cloud.zilliz.com.cn/v2/clusters')
     expect(res.outputRaw).toContain('in01.gcp.vectordb.zilliz.com.cn')
@@ -199,6 +199,34 @@ uri = "https://in01-demo.api.gcp-us-west1.zillizcloud.com.cn"
     expect(res.appliedRuleIds).toEqual(['zh-cn-endpoint-hosts', 'zh-cn-endpoint-region'])
     expect(res.outputRaw).toContain('in01-demo.ali-cn-hangzhou.vectordb.zilliz.com.cn')
     expect(res.outputRaw).not.toContain('zillizcloud.com')
+  })
+
+  it('does not auto-upgrade a customized block when EN is unchanged', () => {
+    const code = extractFirstCodeBlock(`# T
+
+\`\`\`json
+{"regionId": "aws-us-west-2"}
+\`\`\`
+`)
+
+    const res = syncCodeBlockTriplet({
+      sectionAnchor: '__h1__',
+      blockId: 'sec:__h1__:b1',
+      channel: 'shared',
+      baseEn: code,
+      newEn: code,
+      curZh: code,
+      baselineCodeMeta: {
+        lang: 'json',
+        customized_for_zh: true,
+        en_sha256: code.sha256,
+      },
+    })
+
+    expect(res.action).toBe('unchanged')
+    expect(res.customizedForZh).toBe(true)
+    expect(res.outputRaw).toBe(code.raw)
+    expect(res.outputRaw).toContain('aws-us-west-2')
   })
 
   it('Tier 3: pauses auto-sync, preserves customized ZH code verbatim, and emits code-conflict ReviewTodo', () => {

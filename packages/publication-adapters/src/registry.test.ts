@@ -118,6 +118,19 @@ describe('publication adapter registry', () => {
     expect(() => registry.transformDocument(['identity'], {path: 'dangling/page.md', contents: '# page\n'}, context(root))).toThrow(/symlink|escape|ancestor/i);
   });
 
+  it('rejects an outputDir that escapes the publication root', () => {
+    const registry = createPublicationAdapterRegistry([]);
+    const root = temporaryRoot();
+    expect(() => registry.transformDocument([], {path: 'page.mdx', contents: ''}, {
+      ...context(root),
+      outputDir: '../escape',
+    })).toThrow(/unsafe/i);
+    expect(() => registry.transformDocument([], {path: 'page.mdx', contents: ''}, {
+      ...context(root),
+      outputDir: '/absolute/path',
+    })).toThrow(/unsafe/i);
+  });
+
   it('freezes adapter input, context, and source identity and returns a frozen document', () => {
     const root = temporaryRoot();
     const mutationResults: boolean[] = [];

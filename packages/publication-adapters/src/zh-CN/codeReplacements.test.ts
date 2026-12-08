@@ -40,11 +40,13 @@ describe('zh-CN code replacement rules', () => {
       'https://in01.gcp-asia-southeast1.vectordb.zillizcloud.com',
       'https://in01.az-eastus.vectordb.zillizcloud.com',
       'https://in01.gcp-europe-west1.vectordb.zillizcloud.com',
+      'https://in01.gcp-asia-southeast1.zillizcloud.com',
       'https://proj-x.aws-us-west-2.vectordb-uat3.zillizcloud.com',
     ].join('\n'))
 
     expect(output.transformed).toContain('in01.ali-cn-hangzhou.vectordb.zilliz.com.cn:19530')
     expect(output.transformed).toContain('in01.ali-cn-hangzhou.vectordb.zilliz.com.cn')
+    expect(output.transformed).not.toContain('gcp-asia-southeast1')
     expect(output.transformed).not.toContain('vectordb-uat3.zillizcloud.com')
     expect(output.transformed).toContain('vectordb-uat3.zilliz.com.cn')
   })

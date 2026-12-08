@@ -56,6 +56,10 @@ const GLOBAL_REGION_VALUE = String.raw`(?:aws|gcp|az|azure)-${GLOBAL_AREA}-${GLO
 const AZURE_REGION_VALUE = String.raw`(?:az|azure)-(?:eastus\d*|westus\d*|centralus|northcentralus|southcentralus|northeurope|westeurope|eastasia|southeastasia|japaneast|japanwest|centralindia|australiaeast|australiasoutheast|uksouth|koreacentral|germanywestcentral|norwayeast|swedencentral|switzerlandnorth|francecentral|canadacentral)`;
 const GLOBAL_PROVIDER_REGION = `(?:${GLOBAL_REGION_VALUE}|${AZURE_REGION_VALUE})`;
 
+// Region-shaped label used by bare `host.<region>.zillizcloud.com` examples,
+// including China regions such as ali-cn-hangzhou.
+const REGION_LABEL = String.raw`(?:(?:aws|gcp|az|azure|ali|tc)-(?:${GLOBAL_AREA}|cn)-[a-z0-9-]+|${AZURE_REGION_VALUE})`;
+
 // A global region segment that sits in the region slot of a Zilliz endpoint
 // host, e.g. `demo.us-west-2.vectordb.zillizcloud.com`,
 // `in01.gcp-us-west1.vectordb.zilliz.com.cn`, or
@@ -137,7 +141,7 @@ export const ZH_CN_ENDPOINT_HOST_RULE = rule(
     [SERVERLESS_ENDPOINT_HOST, 'https://$1.serverless.$2.cloud.zilliz.com.cn'],
     [CURRENT_SERVERLESS_ENDPOINT_HOST, 'https://$1.serverless.$2.cloud.zilliz.com.cn'],
     [legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.(vectordb-[a-z0-9]+)\.zillizcloud\.com(?:\.cn)?`), 'https://$1.$2.$3.zilliz.com.cn'],
-    [legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.((?:aws|gcp|az|azure|ali|tc|cn)-(?:us|eu|ap|ca|sa|me|af|cn)-[a-z0-9-]+)\.zillizcloud\.com(?:\.cn)?`), 'https://$1.$2.vectordb.zilliz.com.cn'],
+    [legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.(${REGION_LABEL})\.zillizcloud\.com(?:\.cn)?`), 'https://$1.$2.vectordb.zilliz.com.cn'],
     [LEGACY_CLUSTER_API_ENDPOINT_HOST, 'https://$1.$2.vectordb.zilliz.com.cn'],
     [LEGACY_CLUSTER_ENDPOINT_HOST, 'https://$1.$2.vectordb.zilliz.com.cn'],
     [TARGET_ENDPOINT_HOST_WITH_CN, '$1.cn'],
@@ -154,7 +158,7 @@ export const ZH_CN_BARE_ENDPOINT_HOST_RULE = rule(
     [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.serverless\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`), '$1.serverless.$2.cloud.zilliz.com.cn'],
     [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.serverless\.([\w{}-]+)\.cloud\.zilliz\.com(?!\.cn)`), '$1.serverless.$2.cloud.zilliz.com.cn'],
     [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.(vectordb-[a-z0-9]+)\.zillizcloud\.com(?:\.cn)?`), '$1.$2.$3.zilliz.com.cn'],
-    [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.((?:aws|gcp|az|azure|ali|tc|cn)-(?:us|eu|ap|ca|sa|me|af|cn)-[a-z0-9-]+)\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
+    [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.(${REGION_LABEL})\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
     [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.api\.([\w{}-]+)\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
     [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
   ],
@@ -200,9 +204,9 @@ export const ZH_CN_ENDPOINT_TOKEN_RULE = endpointTokenRule();
 // code sync. Ordering matters: host families are canonicalized before the
 // region slot is localized.
 export const ZH_CN_CODE_RULES: readonly ZhCnCodeRule[] = Object.freeze([
-  ZH_CN_CONSOLE_DOMAIN_RULE,
   ZH_CN_ENDPOINT_HOST_RULE,
   ZH_CN_BARE_ENDPOINT_HOST_RULE,
+  ZH_CN_CONSOLE_DOMAIN_RULE,
   ZH_CN_ENDPOINT_REGION_RULE,
   ZH_CN_REGION_ASSIGNMENT_RULE,
   ZH_CN_STORAGE_PLACEHOLDER_RULE,

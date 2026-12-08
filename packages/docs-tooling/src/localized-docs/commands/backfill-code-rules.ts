@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { lstat, open, readFile, readdir, rename, unlink } from 'node:fs/promises'
 import { join, relative, resolve } from 'node:path'
-import { applyZhCnCodeRules, transformFencedCodeBlocks } from '@zilliz/publication-adapters'
+import { applyZhCnCodeRules, transformFencedCodeBlocks } from '@zilliz/publication-adapters/zh-CN/codeReplacements'
 
 export const BACKFILL_DEFAULT_INCLUDE = ['guides', 'byoc', 'agents'] as const
 
@@ -93,12 +93,10 @@ async function writeAtomic(path: string, contents: string): Promise<void> {
   const handle = await open(temporary, 'wx', 0o600)
   try {
     await handle.writeFile(contents, 'utf8')
-  } finally {
     await handle.close()
-  }
-  try {
     await rename(temporary, path)
   } catch (error) {
+    await handle.close().catch(() => undefined)
     await unlink(temporary).catch(() => undefined)
     throw error
   }

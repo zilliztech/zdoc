@@ -67,14 +67,14 @@ function formatViolations(root: string, violations: readonly ZhCnCodeLocaleFileV
     `${details}${more}`,
     `Root: ${root}`,
     'Run `pnpm docs-tooling localized-docs backfill-code-rules --root content/zh-CN --apply`',
-    'or add the missing deterministic rule before publishing.',
+    'for a content checkout, or normalize the Lark/localized-docs sources before publishing.',
   ].join('\n');
 }
 
 export const zhCnCodeLocaleGuard: PublicationAdapter = Object.freeze({
   id: ZH_CN_CODE_LOCALE_GUARD_ID,
   transformDocument(document, _context): GeneratedDocument {
-    // Normalization happens in the zh code-locale adapter; the guard validates
+    // Normalization happens in localized-docs code sync / the backfill command;
     // the final staged tree so it also sees files overlaid after the fetch stage.
     return document;
   },
