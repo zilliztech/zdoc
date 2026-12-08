@@ -1029,27 +1029,34 @@ export function renderAdjudicationTemplate(snapshot: AdjudicationSnapshot): stri
     decisions,
   }
 
-  const lines: string[] = ['## Cloud-content proposals — reply to adjudicate', '']
+  const lines: string[] = ['## 如何裁决 · How to adjudicate', '']
   if (staging) {
     lines.push(
-      "The changes below are **already in this pull request's diff** and already pass a full",
-      '`shared-docs build`. Review them like any other change.',
+      "The changes below are **already in this pull request's diff** and already pass a full `shared-docs build`. Review them like any other change.",
       '',
-      'To drop one, copy the block below into a **comment** and change that item\'s',
-      '`accept` to `reject` (never propose it again) or `defer` (re-propose next round).',
-      'Everything left as `accept` stays in the PR. If you post nothing, the PR ships',
-      'everything it contains — same as any other pull request.',
+      '**没有要剔除的？** 直接按普通 PR 合并即可，下面所有内容都会保留。',
+      '**只想剔除某一项？** 把折叠区的裁决块整块贴成一条**评论**，把该项的 `accept` 改成 `reject`（以后不再提案）或 `defer`（下一轮再提）；其余保持 `accept` 的项照常保留。',
     )
   } else {
     lines.push(
       'This run is **report only**: nothing below has been written to the branch yet.',
-      'Copy the block below into a **comment** and set the items you want to land to `accept`.',
-      'The block is pre-filled `defer`, so posting it unchanged publishes nothing — silence',
-      'must never mean "publish".',
+      '把折叠区的裁决块贴成一条**评论**，把要落地的项改成 `accept`。裁决块默认是 `defer`——原样贴出不会发布任何内容，沉默绝不等于「发布」。',
     )
   }
-  lines.push('', 'Editing this pull request body does nothing: the executor reads comments only.', '')
-  lines.push(REPLY_BLOCK_BEGIN, JSON.stringify(block, null, 2), REPLY_BLOCK_END, '')
+  lines.push(
+    '',
+    '> Editing this pull request body does nothing — 修改 PR 描述无效：执行器只读**评论**。',
+    '',
+    '<details>',
+    '<summary><strong>裁决块</strong> — 复制到评论里（每项一行，改 action 即可）</summary>',
+    '',
+    REPLY_BLOCK_BEGIN,
+    JSON.stringify(block, null, 2),
+    REPLY_BLOCK_END,
+    '',
+    '</details>',
+    '',
+  )
 
   if (items.length === 0 && advisory.length === 0) {
     lines.push('No adjudicable cloud-content proposals in this candidate.', '')
