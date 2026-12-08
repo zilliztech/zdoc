@@ -5,11 +5,11 @@
   "page": "trie-index-type",
   "page_url": "tutorials/development/index/scalar-index/trie-index-type",
   "inputs": {
-    "master_commit": "9a8c0911d15e1d948111445ac10ebbe7bea520a3",
-    "dev_commit": "4a7a03cc83b2a7aa0d0d07c759dfcd5955c550f1",
+    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
+    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
     "source_files": [
       {
-        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "path": "config/guides/zh-CN/Variables.json",
         "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
       },
       {
@@ -35,6 +35,6 @@
     "sha256": "0581f35ed6a4b16f406bdd21a10c37d8d02bf8fa5a17ab1abacd2724d3257f3b"
   },
   "channel": null,
-  "fetch_run_id": "47797812848",
+  "fetch_run_id": "48127823336",
   "reference_record_id": "reczz28iTfg19q8x"
 }

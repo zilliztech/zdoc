@@ -5,11 +5,11 @@
   "page": "slt-sort-index-type",
   "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
   "inputs": {
-    "master_commit": "81a708752cbaafda583249f27fc52f311da6150b",
-    "dev_commit": "664d11fec51690419b997e15ba6cf95b4cee42bf",
+    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
+    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
     "source_files": [
       {
-        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "path": "config/guides/zh-CN/Variables.json",
         "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
       },
       {
@@ -35,6 +35,6 @@
     "sha256": "5003a9801a4254a6f3f2b41ebe582f80502d1e8761b1f34abb0f9dc8af7166d8"
   },
   "channel": null,
-  "fetch_run_id": "48037217052",
+  "fetch_run_id": "48127823336",
   "reference_record_id": "recvmzKOO8v7iL"
 }

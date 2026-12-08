@@ -5,11 +5,11 @@
   "page": "choose-the-right-analyzer-for-your-use-case",
   "page_url": "tutorials/development/analyzer/choose-the-right-analyzer-for-your-use-case",
   "inputs": {
-    "master_commit": "023c2bf86caf16d31346ade0d33e130cadced5c2",
-    "dev_commit": "96ed55f3ee8d3b27930054de7a556911b623f1f8",
+    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
+    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
     "source_files": [
       {
-        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "path": "config/guides/zh-CN/Variables.json",
         "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
       },
       {
@@ -35,6 +35,6 @@
     "sha256": "55e054423e3829de945755df5c6f4a1fc90b62b6e521bd2d899f178ffd6f12f2"
   },
   "channel": null,
-  "fetch_run_id": "47980832414",
+  "fetch_run_id": "48127823336",
   "reference_record_id": "recvmzC4KLdjvv"
 }

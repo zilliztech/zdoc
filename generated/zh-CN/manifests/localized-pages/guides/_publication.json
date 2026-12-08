@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "d733bd018d3fce54179dfc79a5d49db79d88a332da048d60d96d3d0d239c1036",
+  "effective_sha256": "ae374ff88d3eb55709a0097c067b59fd5dfe5cd9b4ef7a3023472b5adb3cd683",
   "pages": [
     {
       "page": "add-fields-to-an-existing-collection",
@@ -123,7 +123,7 @@
       "page": "create-external-collection",
       "page_url": "tutorials/development/collection/external-collection/create-external-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json",
-      "output_sha256": "89956170883cca91ad096ea4c5954d878578365c533c2e4d8d714f33a736ae4c"
+      "output_sha256": "8d1a873696a128a412a9cf86e61e9c5ed1cf7f9e333845638553908c5aeb083c"
     },
     {
       "page": "create-struct-array",
@@ -135,7 +135,7 @@
       "page": "database",
       "page_url": "tutorials/development/database/database",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/database.json",
-      "output_sha256": "44d92a703cd174cad066fbe2c1ee60eb1d3d900a8d2093eb23285f52f2b03dcb"
+      "output_sha256": "192b78114edb930e1cbe8b9889389ec49ba278d096bc18489271d16d28b253d4"
     },
     {
       "page": "decay-ranker-oveview",

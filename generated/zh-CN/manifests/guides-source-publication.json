@@ -843,7 +843,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/collection/external-collection/create-external-collection.md",
-      "sha256": "07ac027bc1657cfa73d25caf815033d430601a159dc1ba1335c1793b117e3dda",
+      "sha256": "ea38ab5389b282fe72337416b1a26401cb9189da1969454233fca2957ce9fa58",
       "docToken": "zh-create-external-collection",
       "revisionId": null
     },
@@ -909,7 +909,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/connect-for-lake-search.md",
-      "sha256": "4b369fc9ce723f94d8b37849cd6d17982162b9422cf54923e15d8db35c124447",
+      "sha256": "5e9a05e560937cb67078cb233e7661555a948c3026ff314901149f26f2800168",
       "docToken": "Mj2bw4KFYikkOJkLCOtcDQn0nph",
       "revisionId": "56"
     },
@@ -939,13 +939,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
-      "sha256": "fac315fd009480beb166bb4484a7a96b63305c8204a6b7b5d29698c5703d9329",
+      "sha256": "3519d88a3261c7392aa42dad59e7a9a32148e724d65dec3c36cb515cf9ff92e6",
       "docToken": "QyBEwkTplilK9LksUSjcP2k1nNf",
       "revisionId": "436"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/data-import/data-import-format-options/data-import-parquet.md",
-      "sha256": "395cba58dfeead07b224f04e7e2d5bd252b72cd8b7f40bbcd494ae7c67e72804",
+      "sha256": "d427ac3bfd9b364b4a5776cbb3ff8cdd292ddb09d1cd159ff9105893e9e6c78e",
       "docToken": "Fi1DwQyUXiPVIvk4GNocAB51nNf",
       "revisionId": "960"
     },
@@ -1005,13 +1005,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/database/database.md",
-      "sha256": "d5d5463351a7d2c005855b197ff7e34088f61ab18f0099cdad7d65b380ba4782",
+      "sha256": "b96c8c6fc2ca18d7262e930c80a8616d196d1a9ad2698be4e4188a2c61e4f6cf",
       "docToken": "zh-database",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/database/lake-search-database.md",
-      "sha256": "8c6a55b91112b321c8962300a2ccaacad138caa0a0af94eec3bc2353d42a829b",
+      "sha256": "ade756719c0e1fb9e308e167d58ac7bf96d9e72dff9719313b47a174226bcf33",
       "docToken": "CV70wkhwiiBsplkxFJicEbgEnab",
       "revisionId": "48"
     },
@@ -1335,7 +1335,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/dql-sessions-external-collection.md",
-      "sha256": "4c36e9f2205e25f3a842abb14be0de93c2ca4110a83d9aea9e0f566fd5b42572",
+      "sha256": "b89566c0c5307f80ba4463d9ef16f61fab1ad522dbc4dc6bf57c1b382df946a1",
       "docToken": "H877wYI5hiZybfknCX4c9MBvnNb",
       "revisionId": "29"
     },
@@ -1545,7 +1545,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/volume/external-volume.md",
-      "sha256": "cb529884c668f8e6e2769abc5f61123e37f2eeb63449d0ad16d8c359016bfc17",
+      "sha256": "8e5115fe9ba598b13b2e056d5cc71e52f4e957397392be6f93f56666191ac0a8",
       "docToken": "E9QNwMMUbiVDvtkJQKUcuHR0nxc",
       "revisionId": "587"
     },
@@ -1635,7 +1635,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-security.md",
-      "sha256": "903023d43ea601ca1aeb668c20cf20dda0e40a3b31b9c62564f10a5e59fa982d",
+      "sha256": "0e8b187652260d4b8def1c9653d93f632466a958a8a505bd83a878c8650dbc9c",
       "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
       "revisionId": "4855"
     },
@@ -1653,19 +1653,19 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
-      "sha256": "db010bac1d8b05a8a9347cc1c77dd362354cc63b5c20ef6479868f089711c047",
+      "sha256": "5c9a09f8506f772c6dd3f7b8bd1a5ba81b2596e8a578981f40e19286be2abaa3",
       "docToken": "XweAwx0lriFJXhkMyb1c40v9nNh",
       "revisionId": "413"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
-      "sha256": "85003370b1b79ef79049723d7ee65bdcff360a8fde13de4b64c608b7d5421884",
+      "sha256": "5a53d2aa03afd44b52c501b90d80c8d981d30ab3f98b912fda853b327745235c",
       "docToken": "M4cQwZQ0QiqBy6kzZftc0fQPn1f",
       "revisionId": "2473"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/quickstarts/quick-start.md",
-      "sha256": "3d297dc7bdc5f135900ea34908a2d111a83c4afee9923d4769ef24aa2620e854",
+      "sha256": "9eb826745b8dbafaec15ce8b8b4eb9d8350560f500a6a718dc80f98b587be93d",
       "docToken": "TwqiwuXRli0B1nk43AJcxjewnUc",
       "revisionId": "299"
     },
@@ -1761,7 +1761,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/authentication/cluster-credentials.md",
-      "sha256": "b73c8381016b1b959b587025375b2e015f347261b37ac6b05d81feb2911a77b5",
+      "sha256": "25137aca5788c91bc1d9b9d21c36925a8ae3bde10ede99d7038ebac1fea6f689",
       "docToken": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
       "revisionId": "448"
     },
@@ -1791,13 +1791,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/manage-backup-files.md",
-      "sha256": "936337eb8cc350bce93228d09d854600ae2ba001f75c4158614f53cad9bc0b32",
+      "sha256": "54162314621bd048824fec8934a835db80d597b8bf1a799e05e8cbc6bb2ccec8",
       "docToken": "BQjRwYOyZiDjwfkRav6cpFOTnoe",
       "revisionId": "171"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "ce837637882abed80ed9deab4eea47b52acd242f823e9bd4d15c91f7893e6c25",
+      "sha256": "43ba9c7dfd25715fa7a2634870fcb9611a5eff495895f424568f710fe5fcb22f",
       "docToken": "NtkswF6UEi3kB0k8XSEcOKkhnld",
       "revisionId": "636"
     },
@@ -1875,7 +1875,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
-      "sha256": "f70bf8a443997679b6274a637b95038fde5a6a82b3f911b4ea916db6da471dce",
+      "sha256": "11d97b5a221f9141717cd2bf172298370caf2f1a5ac41c518cabf3fadc6ee001",
       "docToken": "MAFcwBTqqiR5YZkdkd4cADg0nub",
       "revisionId": "2126"
     },
@@ -1887,7 +1887,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "sha256": "573aa5ee5ea3c01fa988047cc8d8262ccee60db88e3bf230cd8c2bcfcc5969c6",
+      "sha256": "2e839ae3d47909359515f902df3ef50a5ea235b61bb22dc35b82689eefda6874",
       "docToken": "CZ2KwDHqki8aPok1p0EcJnlWnKW",
       "revisionId": "129"
     },
@@ -1905,7 +1905,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-      "sha256": "ef5d740673e38055fb5b346e3b5cd867accb4728e4b1d3f10980318a7829f3e3",
+      "sha256": "4347f7d3992821b93c55984fd27d9da7da9f07b07e4f1ecc04dec6b0e2e9f29c",
       "docToken": "I64FwCeMBi2DmokaO2McbxTQn9f",
       "revisionId": "102"
     },
@@ -1917,13 +1917,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
-      "sha256": "ab40f9f125c573f803e52bcc530ff52de569179f994a51cf10d5f2431ab23c42",
+      "sha256": "4a5988a133e7342324cdfbdf72b0b1bf054c7ee77fa904dc95a984f22500cf14",
       "docToken": "Dm7dwQQvxib74AkgoITcfy5Wnfe",
       "revisionId": "59"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/free-and-serverless-clusters.md",
-      "sha256": "4c55d26dbd56b6be28d96fe3b49e35811548c64b9b8cf1b7b3f814ad5ca4a827",
+      "sha256": "d10ae9aa1827647fda5a8916fe9627a3e562ee2882989d37f27648c5d69141c9",
       "docToken": "FDBdwGZooikBcekZgS8cOwmKnnc",
       "revisionId": "73"
     },
@@ -1935,7 +1935,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "sha256": "0e82eda9919817c78415a43c9f781c61f7e1d4de4f04c8ab4ca2ba13f0380445",
+      "sha256": "1e49247d5127ef399141afaf06e008ea6ffc31362ee6e4185a65b8aa6354cb5b",
       "docToken": "SgDzwGKoHiV6flk3OJ9cGFaZnuf",
       "revisionId": "409"
     },
@@ -1947,7 +1947,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
-      "sha256": "85102274c99d1de7484bda3bd1e92143c130f09582d83ce86a0a57cb957120c9",
+      "sha256": "38ed98bc592ffe753496243cb5d4bc6d11e6821656a5b5f74807378fbc6b32ec",
       "docToken": "NpmyweSc9icYKak5XFvcP8iAnXd",
       "revisionId": "397"
     },
@@ -1965,7 +1965,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "sha256": "b3a1b976a9cb344ba775146d89f018c11133553413309f987be068345a2ce540",
+      "sha256": "c10de0832ddef185bd63e79814a59116b22ae22e17055897af2219af6c8dbdec",
       "docToken": "GopSwoGT3iIQSOkD15tcWQ7Dn5e",
       "revisionId": "348"
     },
@@ -1983,7 +1983,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "sha256": "5fcbfc929c8fba207cdcf83a0bcd26a0dbd96b62a068aa8de218fad204a5bbd2",
+      "sha256": "719cdfd7143ddb11ec8dcc446c38d010b89dacba91e4f1fb72cd1a8f8d8536e8",
       "docToken": "ETznwYhvpitgrtk4Y7dcLSv0nLc",
       "revisionId": "342"
     },
@@ -2145,7 +2145,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/projects/manage-projects.md",
-      "sha256": "4b7c3d28063af38da57998d73f5025fb7b65e789eb9c8e44402d176ca4fe1805",
+      "sha256": "4e705a563e77d84087804e6256cabf4f670378b01ef10c15657924a9940bd002",
       "docToken": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
       "revisionId": "1075"
     },
@@ -2247,7 +2247,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts.md",
-      "sha256": "490b62d74b6553794ad4baeef55902d101ec4bd2dc90fc8e07e7dbd50e8faa3b",
+      "sha256": "8bca79901c37e0ecaffd8f0b5846c3d009c821247ba2cdbead00ddb912f58c74",
       "docToken": "LyeJwGXy5iRZaxk1R8rcmjS4n1g",
       "revisionId": "3"
     },
@@ -2493,43 +2493,43 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/anomaly-detection.md",
-      "sha256": "951c8fb3d2b037a6fdcdbc44a8c6c2dfe71cbca7e30670bdba3bebfeefa59aef",
+      "sha256": "b9ab50a7120d8614c1d35843613a902e008bd479be704b4ec6829520bc2f9fd3",
       "docToken": "RDfLw6XYHiELxGkr2pucgQ1Snyh",
       "revisionId": "1118"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/batch-jobs.md",
-      "sha256": "d71384e875297c930517cab975cd0f28bab7cf30b598718142037f1a365e4bce",
+      "sha256": "b68e5498cac1bd2b9f8c70e05d714ed1fc6e5ce43b043567fda4ee629884036c",
       "docToken": "KQT0wFr1TiDE72ksEUDcJ1B8nyc",
       "revisionId": "2783"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/data-backfill.md",
-      "sha256": "582401b901874a4b07f0dcbdd97c8b0536b9056c75357425993f61335088b1db",
+      "sha256": "87852e8e5bbddc1ada6e6982493c93121a8204560c036a48f93d442d3f8ad8e4",
       "docToken": "KYhxw6kczixgIMkFKOlc1srinPw",
       "revisionId": "2185"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/k-means-clustering.md",
-      "sha256": "d4bb993e933bb42b4042793a3bb77ceb802b4832bc63f71dee2a9e7f14189b8a",
+      "sha256": "801b0435a84a028526dd841dd0cb14210f1120f85f67fb7ff4f7971fdf257c79",
       "docToken": "VIyWwOfUFiQaNkkdsqVca9Gqnve",
       "revisionId": "572"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/manage-batch-jobs.md",
-      "sha256": "51a2f80cecd8dbb1a9f15d0de0f50c416294246a9d2f50892d4b69a46eb09f0a",
+      "sha256": "eb13c703e3abea1be1e4e073734c025aa197fe54f91c1f8c307191098d7001ec",
       "docToken": "VOt1wvC7jid1sOkWeFOct55Fn0e",
       "revisionId": "1418"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/primary-key-dedup.md",
-      "sha256": "e0a0740fd483667e9bb9984ebbb1f468d1468470396abf6b52443af003ea0a9d",
+      "sha256": "3a8d6b048c54270c976502ae66bea6bde0b83059259079f39f7c563fd32bf382",
       "docToken": "PLmWwXhMyiUErvkeRtAcL9kJnib",
       "revisionId": "1471"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/vector-similarity-dedup.md",
-      "sha256": "0bff78411d216021e87ebd765a8046a5a6433af694156ccaab8a2c9ce49ab66e",
+      "sha256": "81fdad6ff2ed59391368833d940fca7a311f837103207d10a4532fc1af86d0d2",
       "docToken": "XWOtw0B8zimLDAkc1AQcwIL0n7R",
       "revisionId": "2028"
     },
@@ -2553,7 +2553,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/external-collection/create-external-collection.md",
-      "sha256": "89956170883cca91ad096ea4c5954d878578365c533c2e4d8d714f33a736ae4c",
+      "sha256": "8d1a873696a128a412a9cf86e61e9c5ed1cf7f9e333845638553908c5aeb083c",
       "docToken": "zh-create-external-collection",
       "revisionId": null
     },
@@ -2565,7 +2565,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source.md",
-      "sha256": "cb0eb666d0a47e48eca0cf1bb3d661947b6e8fbcf8b96bb2fb02f638ef1149e3",
+      "sha256": "ac14996e3513a1e3ea0c46bcdacf58f7e21714bbe2cf6a5f78a6c8b9aa417c6b",
       "docToken": "YVhZw2z0AiuNNnkruztcOAfMnmg",
       "revisionId": "56"
     },
@@ -2631,7 +2631,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/connect-for-lake-search.md",
-      "sha256": "0de7a4e517dcd71d0d0c14d2140fbd8235d056dfecf8f3d0e66ea9e4cd64e622",
+      "sha256": "f5272f2e7bc54851e50e27510d7de27f8f0c6d7120f027e1538a7be7bd2880db",
       "docToken": "Mj2bw4KFYikkOJkLCOtcDQn0nph",
       "revisionId": "56"
     },
@@ -2661,13 +2661,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
-      "sha256": "7dcbe36e45c049cb0a26bf860c8aecf1a623d830720d4e3e0b8b622c6ed7a9ba",
+      "sha256": "bb2b7ac3a8595229f3d009d008f15a80635d870d79edc21b50f082127c0b8bdf",
       "docToken": "QyBEwkTplilK9LksUSjcP2k1nNf",
       "revisionId": "436"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/data-import/data-import-format-options/data-import-parquet.md",
-      "sha256": "f7a137e10001e1a709c8576b3fee57c7d7b04442751867dd8cb731f1428f6ead",
+      "sha256": "5a7d8afdbed84fb309a01653a8411e1035bff07aacbed97599ba0e1ed83a193c",
       "docToken": "Fi1DwQyUXiPVIvk4GNocAB51nNf",
       "revisionId": "960"
     },
@@ -2697,7 +2697,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "sha256": "c9b0cb37442563ae24be729b539528e02a8735f7e109e9b60ebceb5c25db6bc1",
+      "sha256": "9fe781830a9a4124141059764f2c3aaafdacde37c69c76802f4aac7361334462",
       "docToken": "Xv4awWJZpiKoJjkPTlic98Mindc",
       "revisionId": "1983"
     },
@@ -2727,13 +2727,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/database/database.md",
-      "sha256": "44d92a703cd174cad066fbe2c1ee60eb1d3d900a8d2093eb23285f52f2b03dcb",
+      "sha256": "192b78114edb930e1cbe8b9889389ec49ba278d096bc18489271d16d28b253d4",
       "docToken": "zh-database",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/database/lake-search-database.md",
-      "sha256": "8a7381c888d539f60fe711c64b7bbd29b1b7bd8d019d4dd023bae614f1fcb871",
+      "sha256": "6d203d6a4ed1edeb31280516ec7f4c187ca3162cfbc9e52b973b798525f183a3",
       "docToken": "CV70wkhwiiBsplkxFJicEbgEnab",
       "revisionId": "48"
     },
@@ -3069,7 +3069,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/dql-sessions-external-collection.md",
-      "sha256": "92524bba7fcebd30df99986abf126e564c64797bb0b861854dbbaf35f2f8df70",
+      "sha256": "5b4f3398d3dac40b335a8ac7e7ce8a96b2bd4a1ef7f89701e8bfed7a804c3062",
       "docToken": "H877wYI5hiZybfknCX4c9MBvnNb",
       "revisionId": "29"
     },
@@ -3297,13 +3297,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/volume/external-volume.md",
-      "sha256": "b91a564eaf254a7cc6df277e61235c6757190ab36fd23b4635c7d69c26158272",
+      "sha256": "3470b1eee16ed631d1d1345908b75d0b2ddbffe46f101eaf66faa7618d4e2f4b",
       "docToken": "E9QNwMMUbiVDvtkJQKUcuHR0nxc",
       "revisionId": "587"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/volume/managed-volume.md",
-      "sha256": "2c69fedbbf508573ae804d0d36aecd1f4f5129406ba663f8858da1be81949d81",
+      "sha256": "bee3652a2d2d0e5017406421bf2c061bdc5b0ff66893bba9a6bab40ee4b0d1ea",
       "docToken": "JVtGwoZ0Ni6ZEmkTZvyc58kAnjc",
       "revisionId": "886"
     },
@@ -3405,7 +3405,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-security.md",
-      "sha256": "f8b8c071bd8ebd299f1e86d8699747cefea85d244ebc7408be547f9be28ff1ce",
+      "sha256": "25b2a29b38cd06dbb7b96535b759b261f3a02f012782292e15f45187ad7d87d5",
       "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
       "revisionId": "4855"
     },
@@ -3429,19 +3429,19 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
-      "sha256": "93bab1d80c20c70064893cae37390b4e93d8f819ae13f47a58c5cef857011c95",
+      "sha256": "941f3d798ed89ac17610133383b3d2ddb10ee7285313e8a07e48a8f64e5223f3",
       "docToken": "XweAwx0lriFJXhkMyb1c40v9nNh",
       "revisionId": "413"
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
-      "sha256": "1b8766ad67a4494bcfe4f0645f4f5feb12f8901458e6bd0410bc783e9cf45380",
+      "sha256": "6d369d097593a0c8f55502c4a90e1ecd0bb97ef356a198382580d3bb34bc438a",
       "docToken": "M4cQwZQ0QiqBy6kzZftc0fQPn1f",
       "revisionId": "2473"
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/quickstarts/quick-start.md",
-      "sha256": "f5a63bbfb68eee2c9a54c1de32edc6d87c96e4c4a49d6e7af430011bd0b5a4bb",
+      "sha256": "3287b11701ac93877c2a75555d4dbd0d0c9ab81aeee69d411793babccbf892a9",
       "docToken": "TwqiwuXRli0B1nk43AJcxjewnUc",
       "revisionId": "299"
     },
@@ -3735,7 +3735,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/authentication/cluster-credentials.md",
-      "sha256": "2eb212230194924d0dbf46552b51b11f3cca3704d2e3733d37d5e4373e829fb7",
+      "sha256": "64eed726b42db5cc6c2726e701d30833d4f4c240a6fce4a98cb7d0de62ee4ed4",
       "docToken": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
       "revisionId": "448"
     },
@@ -3777,13 +3777,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/manage-backup-files.md",
-      "sha256": "b6619a87e26c098c36b3f5a9228c174e19a23f444fa8af485261b3972740aec2",
+      "sha256": "e972dd209b451e43ea778ccc8e95bec7af3de1f709c07e0739e15c6d26b9bca7",
       "docToken": "BQjRwYOyZiDjwfkRav6cpFOTnoe",
       "revisionId": "171"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "3eb062b3de1a61380e99bf2c8237eb0e5b4d654e13e956a8db75aaa8d5d1c35e",
+      "sha256": "adebf79609a233c85670d8b954bf4e03dff7308cad31f725f8f180de9c988c9a",
       "docToken": "NtkswF6UEi3kB0k8XSEcOKkhnld",
       "revisionId": "636"
     },
@@ -3891,7 +3891,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
-      "sha256": "6888c3e162ca41ce55a5587bab860b20a53017d6a9db2878656deceffbfd67c3",
+      "sha256": "84b0677ad3e496e47d3712a4159fd38f970f15a3f38936b34e1ecd97497f9a72",
       "docToken": "MAFcwBTqqiR5YZkdkd4cADg0nub",
       "revisionId": "2126"
     },
@@ -3903,7 +3903,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "sha256": "e3f9da5ae2cc06dc73ec26f4f400afca31d7158274489ad6a9d8ab66ec562396",
+      "sha256": "29693a5b8dafa7b8bcb4a5993de39f224174f63258a1f3a2ac1569bc6f5b80d5",
       "docToken": "CZ2KwDHqki8aPok1p0EcJnlWnKW",
       "revisionId": "129"
     },
@@ -3921,7 +3921,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-      "sha256": "b3e606d0047d4f8f663376453e8bb8a98056d8e4b0f99f73a908324bf889705d",
+      "sha256": "f657f11b2e0016e1743933bf74c2a018a744fd6c5cad3af17c20cdbc2c04da48",
       "docToken": "I64FwCeMBi2DmokaO2McbxTQn9f",
       "revisionId": "102"
     },
@@ -3933,13 +3933,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
-      "sha256": "80a5b812f627d903c35e364ed057f03b14e2c58d56f147c8999c979f3162e901",
+      "sha256": "f2028b645cef596a4c3bbd471501cdb8b3ce9a16276df81e18a366d6dee3643c",
       "docToken": "Dm7dwQQvxib74AkgoITcfy5Wnfe",
       "revisionId": "59"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/free-and-serverless-clusters.md",
-      "sha256": "a42464e39405dde032efc9dce877afbe530c5d49fa223b54446a833bdb90ba75",
+      "sha256": "7058e5ffe04352040e47802a593688d2c9553f6e9858a84159629a882eace2a4",
       "docToken": "FDBdwGZooikBcekZgS8cOwmKnnc",
       "revisionId": "73"
     },
@@ -3951,7 +3951,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "sha256": "24423b6880909d067d418f6bf66f75cd1ad011a7445d67e55004f1f673458639",
+      "sha256": "4d117fa94f5ef63f466ec9b607e523035e89da3f60212d5b9a8327088ad70e05",
       "docToken": "SgDzwGKoHiV6flk3OJ9cGFaZnuf",
       "revisionId": "409"
     },
@@ -3963,7 +3963,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
-      "sha256": "5795071c0e1cad6266659f8e092aa8bc5eeb6b7ca94c0f60d11f044415329e09",
+      "sha256": "6bccd39bff0b4dd69c42128fe07e27fd054ecb47cb357253a88a895be969ca44",
       "docToken": "NpmyweSc9icYKak5XFvcP8iAnXd",
       "revisionId": "397"
     },
@@ -3981,7 +3981,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "sha256": "b37ab28ebdb5c18ce04f574ac34aa2fc7c557eae6954aab6f0e944a22e2cae6d",
+      "sha256": "0b7b21daa5f299957d5a8932236f7d46d3a07a15d717e6dd40384913b5f1ac16",
       "docToken": "GopSwoGT3iIQSOkD15tcWQ7Dn5e",
       "revisionId": "348"
     },
@@ -3999,7 +3999,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "sha256": "3221b6757d25eff731c5bd5d16fbc4bbbffb2abd5bb516f6704bd699313e5eec",
+      "sha256": "07231200998cca7a5ad7c213b5b2673f75ffae28935c6b1fa7db1adc3ab57808",
       "docToken": "ETznwYhvpitgrtk4Y7dcLSv0nLc",
       "revisionId": "342"
     },
@@ -4287,7 +4287,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/projects/manage-projects.md",
-      "sha256": "b50ac6f0f667a59b270a63dabced8df92db0343d69b9d5246e542e7c208019b4",
+      "sha256": "68a2c504231360b5910e0c8f2254de1950e4b3061af93e09838104b6f9fc0d48",
       "docToken": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
       "revisionId": "1075"
     },
@@ -4335,13 +4335,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/solutions/schema-evolution/migrate-to-a-new-embedding-model.md",
-      "sha256": "9107e0a3a0e81b900ee3e726b217677dbbf765e640c3482dd860e5cec2269391",
+      "sha256": "b593ca1026c1d94109fde860fab396e83bc7b62a6e7af01e577b4c13fedf2a11",
       "docToken": "P6jIwvKEOiFdagk2vdZcLjt4nIh",
       "revisionId": "2166"
     },
     {
       "path": "content/zh-CN/guides/tutorials/solutions/schema-evolution/schema-evolution.md",
-      "sha256": "520ac771d919ec6c8d9075727e3d8748108e1291ccf71950e8a5d23d645ead82",
+      "sha256": "2114f275306cecff07215cefbc598270439e342205a71196e9880e707e9fee28",
       "docToken": "Y1wRwPqtgiRnIekew7JcfcbhnUc",
       "revisionId": "1364"
     },
@@ -4401,7 +4401,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts.md",
-      "sha256": "a67b7f60f585f7165e77c24c14203fd2f724853116641941900c6a0ddbe71f23",
+      "sha256": "e36015a97b933afb7610bd3fc7852c07d1f9e2d69e9be8a558bae77222f81b29",
       "docToken": "VvVZwWPV7iwwRbkbiALc0woXnTc",
       "revisionId": "5"
     },
@@ -4419,7 +4419,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts.md",
-      "sha256": "813ce203088ce311d47571c641297b2714a3e2e5403342ff5d090fc15dfb6d43",
+      "sha256": "d2519e5ef6bc99941d87d2ee9d60dbdd787df5c5316cd62ad6797d95aff6daf6",
       "docToken": "LyeJwGXy5iRZaxk1R8rcmjS4n1g",
       "revisionId": "3"
     },

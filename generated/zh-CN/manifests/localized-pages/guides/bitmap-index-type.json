@@ -5,11 +5,11 @@
   "page": "bitmap-index-type",
   "page_url": "tutorials/development/index/scalar-index/bitmap-index-type",
   "inputs": {
-    "master_commit": "4032f24d0460c3664d3b58cd63016ab365a5ad32",
-    "dev_commit": "806140d76585ec7d9b307fa757a864a080f06e1a",
+    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
+    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
     "source_files": [
       {
-        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "path": "config/guides/zh-CN/Variables.json",
         "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
       },
       {
@@ -35,6 +35,6 @@
     "sha256": "71d8d5415a9a8a6e3ad6e4faa05098ac40e7cf9529ed5fd160aaacbc7ee1f609"
   },
   "channel": null,
-  "fetch_run_id": "47628802162",
+  "fetch_run_id": "48127823336",
   "reference_record_id": "recvmzKLxjKXCS"
 }

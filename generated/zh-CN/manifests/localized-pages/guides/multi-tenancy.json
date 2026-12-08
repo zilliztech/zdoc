@@ -5,11 +5,11 @@
   "page": "multi-tenancy",
   "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
   "inputs": {
-    "master_commit": "acb2837a5ba12061b9b6adfcb6055dbfa7612474",
-    "dev_commit": "7109b44aeddfa3b6df7a67e1bca2c0f04324fc9b",
+    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
+    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
     "source_files": [
       {
-        "path": "localized-docs/zh-CN/guides/Variables.json",
+        "path": "config/guides/zh-CN/Variables.json",
         "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
       },
       {
@@ -35,6 +35,6 @@
     "sha256": "28dca02592f66b88b7a4e109f8b49c7ce29389c8c521a050e19fe339fe661883"
   },
   "channel": null,
-  "fetch_run_id": "47616757941",
+  "fetch_run_id": "48127823336",
   "reference_record_id": "recvtoe7yEFaTf"
 }
