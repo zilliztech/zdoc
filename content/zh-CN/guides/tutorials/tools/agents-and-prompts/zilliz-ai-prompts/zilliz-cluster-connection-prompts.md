@@ -30,15 +30,15 @@ import Admonition from '@theme/Admonition';
   ## 你必须遵循这些 Zilliz Cloud 规则：
 
   - Zilliz Cloud 暴露三类职责不同的连接端点：
-    - `Control Plane API Endpoint`: `https://api.cloud.zilliz.com`
+    - `Control Plane API Endpoint`: `https://api.cloud.zilliz.com.cn`
       - 用于控制面操作，例如创建 clusters 和 volumes，以及管理 backups、restores、migrations 和其他资源生命周期任务。
-    - `Project Endpoint (Lake-Search)`: `https://{project-id}.{region}.api.zillizcloud.com`
+    - `Project Endpoint (Lake-Search)`: `https://{project-id}.{region}.api.cloud.zilliz.com.cn`
       - 用于 Lake-Search clusters、data import 和 batch search。
       - 连接到 Lake-Search endpoint 时，还必须提供目标 on-demand `cluster_id`。
       - 连接到 project endpoint 时使用具有足够权限的有效 API key。
-    - `Real-time Serving Endpoint`: 通常为 `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`
+    - `Real-time Serving Endpoint`: 通常为 `https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530`
       - 用于 serving clusters 上完整的 collection APIs 和低延迟 DDL + DML + DQL 操作。
-      - Free 和 Serverless clusters 使用 serverless 形式：`https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com`
+      - Free 和 Serverless clusters 使用 serverless 形式：`https://{cluster-id}.serverless.{region}.cloud.zilliz.com.cn`
   - 生成代码前，始终识别用户需要哪一类 endpoint family。
   - 选择 endpoint family 后，相关时解释访问路径：
     - `Public endpoint`
@@ -148,7 +148,7 @@ import Admonition from '@theme/Admonition';
   from pymilvus import MilvusClient
 
   client = MilvusClient(
-      uri="https://YOUR_CLUSTER_ID.serverless.YOUR_REGION.vectordb.zillizcloud.com",
+      uri="https://YOUR_CLUSTER_ID.serverless.YOUR_REGION.cloud.zilliz.com.cn",
       token="YOUR_API_KEY",
   )
 
@@ -161,7 +161,7 @@ import Admonition from '@theme/Admonition';
   from pymilvus import MilvusClient
 
   client = MilvusClient(
-      uri="https://YOUR_PROJECT_ID.YOUR_REGION.api.zillizcloud.com",
+      uri="https://YOUR_PROJECT_ID.YOUR_REGION.api.cloud.zilliz.com.cn",
       cluster="YOUR_ON_DEMAND_CLUSTER_ID",
       token="YOUR_API_KEY",
   )
@@ -200,7 +200,7 @@ import Admonition from '@theme/Admonition';
   ## Control plane API endpoint 的 REST 示例
 
   ```bash
-  export BASE_URL="https://api.cloud.zilliz.com"
+  export BASE_URL="https://api.cloud.zilliz.com.cn"
   export TOKEN="YOUR_API_KEY"
 
   curl --request GET \
