@@ -3,8 +3,9 @@ run-name: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflo
 
 on:
   schedule:
-    # Leave time for the 10:00 UTC scheduled Fetch to finish.
-    - cron: '37 14 * * *'
+    # Leave time for the 18:00 UTC (02:00 Beijing time) scheduled Fetch to finish
+    # and run before the 02:00 UTC (10:00 Beijing time) Fetch on Beijing workdays (Mon-Fri 06:37 UTC+8).
+    - cron: '37 22 * * 0-4'
   workflow_dispatch:
     inputs:
       scope:
