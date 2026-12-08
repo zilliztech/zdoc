@@ -1,0 +1,337 @@
+name: cloud-docs-image-offload
+run-name: cloud-docs-image-offload run #${{ github.event.workflow_run.id }}
+
+on:
+  workflow_run:
+    workflows: ['cloud-docs-image-offload-prepare']
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: cloud-docs-image-offload-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  offload:
+    name: cloud-docs-image-offload
+    if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check for Stage A offload request artifact
+        id: artifact_check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREPARE_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          artifact_name="cloud-docs-image-offload-request-$PREPARE_RUN_ID"
+          found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREPARE_RUN_ID/artifacts" \
+            --jq "[.artifacts[] | select(.name == \"$artifact_name\" and .expired == false)] | length")
+          if [[ "$found" == 0 ]]; then
+            echo 'has_artifact=false' >> "$GITHUB_OUTPUT"
+            echo 'No offload request artifact found for prepare run; nothing to offload.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ "$found" != 1 ]]; then
+            echo "Expected 1 offload request artifact, found $found" >&2
+            exit 1
+          fi
+          echo 'has_artifact=true' >> "$GITHUB_OUTPUT"
+
+      - name: Check out trusted master toolchain
+        if: steps.artifact_check.outputs.has_artifact == 'true'
+        uses: actions/checkout@v5
+        with:
+          ref: refs/heads/master
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Download data-only offload request artifact
+        if: steps.artifact_check.outputs.has_artifact == 'true'
+        uses: actions/download-artifact@v7
+        with:
+          name: cloud-docs-image-offload-request-${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/offload-request
+
+      - name: Authenticate PR state, branch, remote SHA, and bot token
+        id: auth
+        if: steps.artifact_check.outputs.has_artifact == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUD_DOCS_IMAGE_BOT_TOKEN: ${{ secrets.CLOUD_DOCS_IMAGE_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$CLOUD_DOCS_IMAGE_BOT_TOKEN" ]]; then
+            echo 'Error: CLOUD_DOCS_IMAGE_BOT_TOKEN secret is not configured. Repository administrators must provision CLOUD_DOCS_IMAGE_BOT_TOKEN, or contributors can run `pnpm docs-tooling image upload` locally and paste the returned HTTPS URLs.' >&2
+            exit 1
+          fi
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { execFileSync } = require('node:child_process');
+
+          const requestFile = path.join(process.env.RUNNER_TEMP, 'offload-request', 'cloud-docs-image-offload-request.json');
+          const request = JSON.parse(fs.readFileSync(requestFile, 'utf8'));
+          if (!request || typeof request !== 'object' || request.schema_version !== 1) {
+            throw new Error('Invalid offload request schema');
+          }
+          const prNumber = Number(request.pr_number);
+          const headRef = String(request.head_ref || '');
+          const headSha = String(request.head_sha || '');
+          const baseSha = String(request.base_sha || '');
+          if (!Number.isSafeInteger(prNumber) || prNumber <= 0) {
+            throw new Error(`Invalid pr_number: ${request.pr_number}`);
+          }
+          if (!/^[0-9a-f]{40}$/.test(headSha) || !/^[0-9a-f]{40}$/.test(baseSha)) {
+            throw new Error('head_sha and base_sha must be 40-char lowercase SHA-1 hashes');
+          }
+          if (!/^[A-Za-z0-9._/-]+$/.test(headRef) || headRef === 'master' || headRef === 'dev' || headRef.startsWith('refs/')) {
+            throw new Error(`Refusing protected or unsafe head branch: ${headRef}`);
+          }
+          execFileSync('git', ['check-ref-format', `refs/heads/${headRef}`], { stdio: 'ignore' });
+
+          const allowedPrefixes = [
+            'cloud-docs/guides/',
+            'localized-docs/zh-CN/guides/',
+            'config/guides/en/fragments/',
+            'config/guides/zh-CN/fragments/',
+          ];
+          for (const list of [request.changed_image_paths, request.changed_markdown_paths]) {
+            if (!Array.isArray(list)) throw new Error('Invalid offload request path array');
+            for (const p of list) {
+              if (typeof p !== 'string' || p.includes('..') || p.includes('\\') || !allowedPrefixes.some(pre => p.startsWith(pre))) {
+                throw new Error(`Disallowed offload request path: ${String(p)}`);
+              }
+            }
+          }
+
+          const prJson = execFileSync(
+            'gh',
+            ['api', `repos/${process.env.GITHUB_REPOSITORY}/pulls/${prNumber}`],
+            { encoding: 'utf8' },
+          );
+          const pr = JSON.parse(prJson);
+          if (pr.state !== 'open') {
+            throw new Error(`PR #${prNumber} is no longer open (state=${pr.state})`);
+          }
+          if (pr.base?.ref !== 'master') {
+            throw new Error(`PR #${prNumber} must target master, got ${pr.base?.ref}`);
+          }
+          if (pr.head?.repo?.full_name !== process.env.GITHUB_REPOSITORY) {
+            throw new Error('CLOUD_FORK_IMAGE_OFFLOAD_UNSUPPORTED: Refusing fork PR writeback');
+          }
+          if (pr.head?.ref !== headRef || pr.head?.sha !== headSha) {
+            throw new Error(`PR #${prNumber} moved after Stage A prepare; skipping stale run`);
+          }
+
+          const remoteHead = execFileSync(
+            'git',
+            ['ls-remote', '--exit-code', `https://github.com/${process.env.GITHUB_REPOSITORY}.git`, `refs/heads/${headRef}`],
+            { encoding: 'utf8' },
+          ).trim();
+          if (remoteHead !== `${headSha}\trefs/heads/${headRef}`) {
+            throw new Error(`Remote branch refs/heads/${headRef} no longer matches expected SHA ${headSha}`);
+          }
+
+          fs.appendFileSync(
+            process.env.GITHUB_OUTPUT,
+            `pr_number=${prNumber}\npr_head_branch=${headRef}\nsource_sha=${headSha}\nbase_sha=${baseSha}\n`,
+          );
+          NODE
+
+      - name: Install pnpm
+        if: steps.artifact_check.outputs.has_artifact == 'true'
+        uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        if: steps.artifact_check.outputs.has_artifact == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install trusted master tooling
+        if: steps.artifact_check.outputs.has_artifact == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Check out PR content as data-only worktree
+        id: worktree
+        if: steps.artifact_check.outputs.has_artifact == 'true'
+        env:
+          SOURCE_SHA: ${{ steps.auth.outputs.source_sha }}
+          BASE_SHA: ${{ steps.auth.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "$BASE_SHA" "$SOURCE_SHA"
+          pr_worktree="$RUNNER_TEMP/pr-data-worktree"
+          rm -rf "$pr_worktree"
+          git worktree add --detach "$pr_worktree" "$SOURCE_SHA"
+          test "$(git -C "$pr_worktree" rev-parse HEAD)" = "$SOURCE_SHA"
+          printf 'path=%s\n' "$pr_worktree" >> "$GITHUB_OUTPUT"
+
+      - name: Offload local images using trusted master tooling
+        if: steps.artifact_check.outputs.has_artifact == 'true'
+        env:
+          PR_WORKTREE: ${{ steps.worktree.outputs.path }}
+          BASE_SHA: ${{ steps.auth.outputs.base_sha }}
+          SOURCE_SHA: ${{ steps.auth.outputs.source_sha }}
+          PR_HEAD_BRANCH: ${{ steps.auth.outputs.pr_head_branch }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          AWS_BUCKET: ${{ vars.AWS_BUCKET }}
+          IMAGE_BED_URL: ${{ vars.IMAGE_BED_URL }}
+          OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+          OSS_REGION: ${{ vars.OSS_REGION }}
+          OSS_BUCKET: ${{ vars.OSS_BUCKET }}
+          OSS_ENDPOINT: ${{ vars.OSS_ENDPOINT }}
+          ZH_CN_IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
+        run: |
+          set -euo pipefail
+          pnpm docs-tooling cloud-docs offload-images \
+            --repository-root "$PR_WORKTREE" \
+            --base "$BASE_SHA" \
+            --head "$SOURCE_SHA" \
+            --site-map auto \
+            --branch "$PR_HEAD_BRANCH" \
+            --summary-out "$RUNNER_TEMP/offload-summary.md"
+
+      - name: Verify staged paths, squash to single commit, and CAS push
+        id: push
+        if: steps.artifact_check.outputs.has_artifact == 'true'
+        env:
+          PR_NUMBER: ${{ steps.auth.outputs.pr_number }}
+          PR_WORKTREE: ${{ steps.worktree.outputs.path }}
+          SOURCE_SHA: ${{ steps.auth.outputs.source_sha }}
+          BASE_SHA: ${{ steps.auth.outputs.base_sha }}
+          PR_HEAD_BRANCH: ${{ steps.auth.outputs.pr_head_branch }}
+          CLOUD_DOCS_IMAGE_BOT_TOKEN: ${{ secrets.CLOUD_DOCS_IMAGE_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ "$PR_HEAD_BRANCH" == master || "$PR_HEAD_BRANCH" == dev || ! "$PR_HEAD_BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+            echo "Refusing unsafe or protected target branch: $PR_HEAD_BRANCH" >&2
+            exit 1
+          fi
+          git check-ref-format "refs/heads/$PR_HEAD_BRANCH"
+          test "$(git -C "$PR_WORKTREE" rev-parse HEAD)" = "$SOURCE_SHA"
+          if [[ -z "$CLOUD_DOCS_IMAGE_BOT_TOKEN" ]]; then
+            echo 'CLOUD_DOCS_IMAGE_BOT_TOKEN must be configured for writeback' >&2
+            exit 1
+          fi
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { execFileSync } = require('node:child_process');
+
+          const worktree = process.env.PR_WORKTREE;
+          const git = args => execFileSync('git', ['-C', worktree, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+
+          const allowedScope = /^(?:cloud-docs\/guides|localized-docs\/zh-CN\/guides|config\/guides\/(?:en|zh-CN)\/fragments)\//;
+          const imageExt = /\.(?:png|jpe?g|gif|webp|svg|avif|bmp|ico)$/iu;
+
+          const statusRaw = git(['status', '--porcelain=v1', '-z', '--untracked-files=all']);
+          const entries = statusRaw.split('\0').filter(Boolean);
+          const toStage = [];
+          const toRemove = [];
+
+          for (const entry of entries) {
+            const code = entry.slice(0, 2);
+            const relPath = entry.slice(3);
+            if (!allowedScope.test(relPath) || relPath.includes('..')) {
+              throw new Error(`Refusing out-of-scope mutation: ${entry}`);
+            }
+            if (code === ' M' || code === 'M ') {
+              if (!/\.md$/i.test(relPath)) {
+                throw new Error(`Refusing non-markdown modification: ${relPath}`);
+              }
+              const absPath = path.join(worktree, relPath);
+              const stat = fs.lstatSync(absPath);
+              if (stat.isSymbolicLink() || !stat.isFile()) {
+                throw new Error(`Modified markdown must be a regular non-symlink file: ${relPath}`);
+              }
+              toStage.push(relPath);
+            } else if (code === ' D' || code === 'D ') {
+              if (!imageExt.test(relPath)) {
+                throw new Error(`Refusing non-image deletion: ${relPath}`);
+              }
+              toRemove.push(relPath);
+            } else {
+              throw new Error(`Unexpected working-tree status during offload writeback: ${entry}`);
+            }
+          }
+
+          if (toStage.length) git(['add', '--', ...toStage]);
+          if (toRemove.length) git(['rm', '--', ...toRemove]);
+
+          const staged = git(['diff', '--cached', '--no-renames', '--name-status', '-z']).split('\0');
+          staged.pop();
+          for (let i = 0; i < staged.length; i += 2) {
+            const [st, file] = staged.slice(i, i + 2);
+            if (st === 'M') {
+              if (!allowedScope.test(file) || !/\.md$/i.test(file)) {
+                throw new Error(`Disallowed staged modification: ${file}`);
+              }
+              const modeEntry = git(['ls-files', '--stage', '-z', '--', file]);
+              if (!modeEntry.startsWith('100644 ')) {
+                throw new Error(`Modified markdown must have regular 100644 mode: ${file}`);
+              }
+            } else if (st === 'D') {
+              if (!allowedScope.test(file) || !imageExt.test(file)) {
+                throw new Error(`Disallowed staged deletion: ${file}`);
+              }
+            } else {
+              throw new Error(`Disallowed staged status ${st} for ${file}`);
+            }
+          }
+          NODE
+
+          if git -C "$PR_WORKTREE" diff --cached --quiet; then
+            echo 'pushed=false' >> "$GITHUB_OUTPUT"
+            echo 'No staged changes after offload; skipping rewrite and push.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          comparison_base=$(git -C "$PR_WORKTREE" merge-base "$BASE_SHA" "$SOURCE_SHA")
+          [[ "$comparison_base" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          git -C "$PR_WORKTREE" reset --soft "$comparison_base"
+          git -C "$PR_WORKTREE" config user.name 'cloud-docs-image-bot[bot]'
+          git -C "$PR_WORKTREE" config user.email 'cloud-docs-image-bot[bot]@users.noreply.github.com'
+          git -C "$PR_WORKTREE" commit -m 'chore(cloud-docs): offload PR images to image bed'
+          pushed_sha=$(git -C "$PR_WORKTREE" rev-parse HEAD)
+          [[ "$pushed_sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+
+          authorization=$(printf 'x-access-token:%s' "$CLOUD_DOCS_IMAGE_BOT_TOKEN" | base64 | tr -d '\n')
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization" \
+            git -C "$PR_WORKTREE" push --force-with-lease="refs/heads/$PR_HEAD_BRANCH:$SOURCE_SHA" \
+            "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$PR_HEAD_BRANCH"
+
+          printf 'pushed=true\npushed_sha=%s\n' "$pushed_sha" >> "$GITHUB_OUTPUT"
+          printf 'Rewrote PR #%s to single clean commit %s on %s.\n' \
+            "$PR_NUMBER" "$pushed_sha" "$PR_HEAD_BRANCH" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post PR comment with offloaded image summary
+        if: steps.artifact_check.outputs.has_artifact == 'true' && steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.CLOUD_DOCS_IMAGE_BOT_TOKEN }}
+          PR_NUMBER: ${{ steps.auth.outputs.pr_number }}
+        run: |
+          set -euo pipefail
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/offload-summary.md"
+
+      - name: Clean up temporary worktree
+        if: always() && steps.worktree.outputs.path != ''
+        env:
+          PR_WORKTREE: ${{ steps.worktree.outputs.path }}
+        run: |
+          set -euo pipefail
+          git worktree remove --force "$PR_WORKTREE" || rm -rf "$PR_WORKTREE"

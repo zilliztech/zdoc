@@ -2320,7 +2320,26 @@
         "pnpm test:workflow-policy",
         "git diff --check"
       ],
-      "reason": "Cloud-only English guides schema, dual-channel projection/merge compilation, zdoc internal link and zero-image validation, unified S3/Aliyun OSS image upload CLI, and Feishu import/equivalence verification CLI (import-feishu, verify-migration, SaaS/BYOC diff, faqs H2 splitter, Feishu link rewriter, 5-axis equivalence diff)."
+      "reason": "Cloud-only English guides schema, dual-channel projection/merge compilation, zdoc internal link and zero-image validation, unified S3/Aliyun OSS image upload CLI, PR validation (pr-check), atomic image offload (offload-images), and Feishu import/equivalence verification CLI (import-feishu, verify-migration, SaaS/BYOC diff, faqs H2 splitter, Feishu link rewriter, 5-axis equivalence diff)."
+    },
+    {
+      "id": "cloud-docs-pr-workflows",
+      "paths": [
+        ".vscode/settings.json",
+        ".github/workflows/cloud-docs-image-offload-prepare.yml",
+        ".github/workflows/cloud-docs-image-offload.yml",
+        ".github/workflows/cloud-docs-validate.yml"
+      ],
+      "focusedTests": [
+        "pnpm exec vitest run packages/docs-tooling/src/cloud-docs --pool=forks --isolate --maxWorkers=1"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Two-stage trusted-isolated PR image offload bot (read-only prepare without secrets -> workflow_run on trusted master with CLOUD_DOCS_IMAGE_BOT_TOKEN and atomic --force-with-lease CAS push), read-only cloud-docs-validate required PR check (no top-level paths filter, in-job detect-changes.cjs, zero-image gate, publish[].path warning, 14-day dual-manual x dual-channel preview artifact), and VS Code/Cursor native Cmd+V paste-to-assets settings."
     }
   ]
 }
