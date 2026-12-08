@@ -285,18 +285,25 @@ applies the watcher's declared kind to those refs.
 **New pages (decision D4).** A watcher may name a `cloud_pages` entry the manual
 does not publish yet. The agent still drafts it, marks the proposal
 `new_page: true`, and proves it in a sandbox whose `manual.yaml` temporarily
-registers it — the real `manual.yaml` and `content/` stay byte-unchanged. The
-refresh PR lists it under "New pages needing manual registration" with its
-proposed content filename and `channel: next`. A human adds the `cloud_pages`
-entry (`file:` becomes the published slug) before it can land. A typo'd logical
-path therefore surfaces as a new page, never as an update to an existing one.
+registers it. The staging step writes the proven bytes into `content/` (so the
+refresh PR carries a reviewable page) but never edits the real `manual.yaml`.
+The PR lists it under "New pages needing manual registration" with its content
+filename and `channel: next`; a human adds the `cloud_pages` entry (`file:`
+becomes the published slug) before it can publish, or replies `accept` so the
+adjudication executor inserts the registration and re-proves the build. A
+typo'd logical path therefore surfaces as a new page, never as an update to an
+existing one. A run that writes only new-page drafts still opens a PR; its
+commit contains the new files, the snapshot and the pin advance, and merging
+without the registration leaves the file orphaned (the content exists, but the
+page does not publish).
 
 **Pin advance on merge (the trade-off).** A refresh PR stages the content files
-and the advanced `cloud-source.lock.yaml` in one commit. Merging advances
-**every** watcher's pin to its head, so a draft the PR lists as "not staged"
-will not be re-proposed until that source changes again. To retry it, close the
-PR without merging: the pin stays behind and the next run re-diffs the same
-range. A run that stages nothing opens no PR, pushes nothing, and advances no
+and the advanced `cloud-source.lock.yaml` in one commit. New-page bytes count:
+merging advances **every** watcher's pin to its head, so a draft the PR lists as
+"not staged" will not be re-proposed until that source changes again. To retry
+it, close the PR without merging: the pin stays behind and the next run re-diffs
+the same range. A run that writes nothing opens no PR, pushes nothing, and
+advances no
 pin.
 
 **Private source repositories (decision D9).** Today's sources

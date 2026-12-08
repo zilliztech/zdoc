@@ -94,9 +94,11 @@ The Draft PR adds exactly two files:
   to those files.
 
 It adds **no** page body, no `content/` file and no `manual.yaml` registration. Merging it means
-"watch this surface". The next layer-2 refresh drafts the page as `new_page: true`; a human still
-decides the published slug and registers the page in `manual.yaml`. Closing the PR is a complete
-reject: nothing else changed.
+"watch this surface". The next layer-2 refresh drafts the page as `new_page: true`, proves it in a
+sandbox, and puts the draft in a refresh PR under `content/`; a human still decides the published
+slug and registers the page in `manual.yaml` (or replies `accept` to the PR's adjudication block
+and the executor inserts the registration). Closing the PR is a complete reject: nothing else
+changed.
 
 If the proposed page path is wrong for product reasons, edit the `cloud_pages` keys in the PR before
 merging. The logical path becomes the page identity, so a rename after merge is a different page.
