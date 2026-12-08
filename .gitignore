@@ -66,7 +66,9 @@ skills-lock.json
 .claude/archives/
 .claude/evidence/
 
-# Local-only working artifacts (.claude retains only plans/, specs/, skills/)
+# Local-only working artifacts (new .claude/plans/ and .claude/specs/ content stays local)
+.claude/plans/
+.claude/specs/
 .claude/settings.local.json
 .claude/wp12-guides-batch-qualification/
 .memsearch/
