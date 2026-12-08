@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "struct-array-limits",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
     "en_path": "content/en/guides/tutorials/development/schema/struct-array/struct-array-limits.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/struct-array-limits.json",
-    "file_sha256": "e061353771ef75fd9f4f0ede7ad9dc79fab86a3f48941ca87f0e317d36423654",
+    "file_sha256": "a49b5e3498426698f71ca5a78c765e8ed389145e776319180b4029671ef0114a",
     "channels": {
-      "current_sha256": "ce43b4994c2291331a165599c2e24893ab736fc13c28300ea0e3e6e4f5cb53e2",
-      "next_sha256": "ce43b4994c2291331a165599c2e24893ab736fc13c28300ea0e3e6e4f5cb53e2"
+      "current_sha256": "cd26714ceb93d5964dbc014d3f2257a1d1b823841d97b731c376d963d03a0c00",
+      "next_sha256": "cd26714ceb93d5964dbc014d3f2257a1d1b823841d97b731c376d963d03a0c00"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "2768b72a43114844b30eee9b655f4b1687cec958ddfc5cf8891598931ed26ef6",
+    "source_sha256": "07dabd038dd8bdfae861eb5e8580477a7ff1c268f01e0b34836bf15dbe48c942",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:09.763Z"
+    "updated_at": "2026-12-08T00:11:38.203Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -72,6 +72,12 @@
       "anchor": "filter-and-operator-limits",
       "en_sha256": "b60d14b0aa5feae924eb7a71172c0e277971023aa38f6f11a439b6737679a136",
       "zh_sha256": "6e82b0a9d7398c310bb8fef37600d4c45fa162369c2aade5ff1039d19f60eeea",
+      "code_blocks": []
+    },
+    {
+      "anchor": "import-and-storage-limits",
+      "en_sha256": "c158f908eb8de785f825ebe4c1945a874536cbf434c3fceabaef3a6bc337a5f5",
+      "zh_sha256": "726ad37d7e1cef10bcd972024da3b007963e9ef50d25efa7f6f4b833150d7907",
       "code_blocks": []
     },
     {
