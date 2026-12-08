@@ -2,6 +2,7 @@ import { componentImports, componentOrder, isImportableComponent } from '../../s
 import type { Component } from '../../shared-docs/core/site/types.ts'
 import { markdownLines } from '../../shared-docs/core/blocks.ts'
 import { parseYaml } from '../../shared-docs/core/yaml.ts'
+import { applyZhCnCodeLocale } from './code-locale.ts'
 import { mergeVariables } from './config.ts'
 import { MACHINE_GENERATED_FRONTMATTER_KEYS, matchEsmImportAt } from './strip-en.ts'
 import {
@@ -738,7 +739,9 @@ export async function assembleLocalizedPage(
     ...bodyLines.map((_, idx) => shell.bodyStart + idx + 1),
   ]
 
-  const preMdxMarkdown = outputLines.join('\n')
+  // Customized zh blocks keep their authored code, so apply the locale rules to
+  // every assembled Chinese page before it is converted and hashed.
+  const preMdxMarkdown = applyZhCnCodeLocale(outputLines.join('\n')).transformed
   const mdxResult = await input.mdxAdapter.toMdx(
     {
       markdown: preMdxMarkdown,

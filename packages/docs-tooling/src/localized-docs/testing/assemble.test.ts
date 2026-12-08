@@ -1736,4 +1736,45 @@ import {
       rmSync(root, { recursive: true, force: true })
     }
   })
+
+  it('localizes Global regions and endpoints in customized Chinese code blocks', async () => {
+    const root = tempRoot()
+    try {
+      const varsParsed = parseLocalizedVariables(VALID_GROUP_VARIABLES_JSON)
+      const groupVariables = 'variables' in varsParsed ? varsParsed.variables : {}
+      const sourceMd = `# 创建 Database
+
+\`\`\`python
+from pymilvus import MilvusClient
+
+client = MilvusClient(
+    uri="https://in01.aws-us-west-2.vectordb.zillizcloud.com:19530",
+    token="YOUR_CLUSTER_TOKEN",
+)
+\`\`\`
+
+\`\`\`text
+https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
+\`\`\`
+`
+
+      const result = await assembleLocalizedPage({
+        pageId: 'database',
+        sourceMd,
+        groupVariables,
+        pageConfig: BASE_PAGE_CONFIG,
+        preprocessAdapter: createLocalizedPreprocessAdapter({ groupRoot: root, hasFragmentsDir: false }),
+        mdxAdapter: localizedMdxAdapter,
+      })
+
+      expect('errors' in result).toBe(false)
+      if ('errors' in result) return
+      expect(result.preMdxMarkdown).toContain('in01.ali-cn-hangzhou.vectordb.zilliz.com.cn')
+      expect(result.preMdxMarkdown).toContain('https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530')
+      expect(result.mdx).toContain('in01.ali-cn-hangzhou.vectordb.zilliz.com.cn')
+      expect(result.mdx).not.toContain('vectordb.zillizcloud.com')
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
 })
