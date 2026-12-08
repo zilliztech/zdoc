@@ -1614,7 +1614,8 @@ import {
         expect(validateChannelTags(doc), label).toEqual([])
         expect(extractFirstParagraph(doc), label).toBe('Real paragraph.')
         const elapsed = performance.now() - t0
-        expect(elapsed, `${label} E2E helpers took ${elapsed.toFixed(2)}ms`).toBeLessThan(200)
+        // Calibrated for 2-vCPU CI runners (O(N^2) exceeds 10,000ms)
+        expect(elapsed, `${label} E2E helpers took ${elapsed.toFixed(2)}ms`).toBeLessThan(600)
       }
 
       // Finding 3: blockquote-prefixed 4+-space JSX inside <Tabs>, <Admonition>, <details>
@@ -1709,7 +1710,9 @@ import {
         expect('errors' in validateSourceShell(doc), label).toBe(false)
         expect(validateChannelTags(doc), label).toEqual([])
         expect(extractFirstParagraph(doc), label).toBe(expectedParagraph)
-        expect(performance.now() - t0, label).toBeLessThan(200)
+        const elapsed = performance.now() - t0
+        // Calibrated for 2-vCPU CI runners across 3 sequential 10k-15k-line scans (~215ms measured on GHA; O(N^2) exceeds 10,000ms)
+        expect(elapsed, `${label} E2E helpers took ${elapsed.toFixed(2)}ms`).toBeLessThan(600)
       }
 
       // 3) Fake </span> in inline backticks must not cause preJsxStack divergence bypassing UI_TAG_MALFORMED
@@ -1731,7 +1734,8 @@ import {
       const twoPairsExtract20k = `${Array.from({ length: 10000 }, () => '{ /*').join('\n')}\n*/\n${Array.from({ length: 10000 }, () => '{ /*').join('\n')}\n*/\nReal paragraph.\n`
       const tExtract0 = performance.now()
       const twoPairsPara = extractFirstParagraph(twoPairsExtract20k)
-      expect(performance.now() - tExtract0).toBeLessThan(150)
+      // Calibrated for 2-vCPU CI runners on 20,000-line comment scans (O(N^2) exceeds 10,000ms)
+      expect(performance.now() - tExtract0).toBeLessThan(500)
       expect(twoPairsPara).toBe('{ /*')
     } finally {
       rmSync(root, { recursive: true, force: true })
