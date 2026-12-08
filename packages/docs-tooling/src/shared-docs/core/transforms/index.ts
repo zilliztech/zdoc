@@ -52,9 +52,13 @@ export function planTransforms(input: TransformInput): PlanResult {
       if (/doc:block:/.test(line.text)) invalid.add(i)
       else if (fenced.has(i)) return
       else {
-        const tag = componentTag.exec(line.text)
+        // Inline code renders literally, so a Rust generic such as `Option<String>` in a
+        // table cell is not a component. Scan the line with its code spans removed; an
+        // unpaired backtick leaves the line intact and it is checked as before.
+        const scanned = line.text.replace(/(`+)([\s\S]*?)\1/g, '')
+        const tag = componentTag.exec(scanned)
         if (tag && !isRecognizedContentTag(tag[1])) invalid.add(i)
-        else if (authoredImport.test(line.text.trim())) invalid.add(i)
+        else if (authoredImport.test(scanned.trim())) invalid.add(i)
       }
     })
     for (const image of collectReferences(content.text).images) if (!/^https?:\/\//i.test(image.url)) invalid.add(image.line - 1)
