@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "page_id": "arabic-normalization",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "arabic-normalization",
+    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "en_path": "content/en/guides/tutorials/development/analyzer/analyzer-filters/arabic-normalization.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/arabic-normalization.json",
+    "file_sha256": "152d148eee6e95c14f7585a680d432331fa1e4f02476ee97f04a4b830fee9f68",
+    "channels": {
+      "current_sha256": "b549ae8261ff5b4c7caad40ac8bbd1b535961868fa48efe17c1b2bfb27e77e8b",
+      "next_sha256": "b549ae8261ff5b4c7caad40ac8bbd1b535961868fa48efe17c1b2bfb27e77e8b"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "f8d7bb3a0d2ceadd41b8b74570a595fdce6c615af876c415bcd65329415ddc04",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-07T15:25:10.957Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "c6e87fa333da0311e652dcee8abd7a3bcdcd716705cb527915832d94218d1ed2",
+      "zh_sha256": "f0ac356bce206ccc9aacefd84a53dd588a5bd42c26e96e32de727aa15ca0bffc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "configuration",
+      "en_sha256": "b4a9b1384c658a499a2ff52859dff77d3eb1919827cd471e0e686fbfdbe48781",
+      "zh_sha256": "2aabb5f7aafbcf60ab7d4f85c1c749c56116dae509b503e172b97a70ae8ac9e9",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "732e6d5ecf5fe5e44e18cfa0a4280b193a05e22f4b28718821d66858ce519a9e"
+        }
+      ]
+    },
+    {
+      "anchor": "examples",
+      "en_sha256": "e80e1944583e7143fb4c655e1d06df7df9a9f435bfd003ce0653cc1375c35d48",
+      "zh_sha256": "d12d175746c0f89605399c9bf80667931ee24e43fbde20152a1d663aac9bc1ba",
+      "code_blocks": []
+    },
+    {
+      "anchor": "analyzer-configuration",
+      "en_sha256": "ce922e1dd3c3eab9b32fd2406880f76e5592df67566cdbd79863125b69bad089",
+      "zh_sha256": "5394aaef95ae819f47fafbe0fedb631567a3d86777896340e727b3d2be40163e",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "732e6d5ecf5fe5e44e18cfa0a4280b193a05e22f4b28718821d66858ce519a9e"
+        }
+      ]
+    },
+    {
+      "anchor": "verification-using-runanalyzer",
+      "en_sha256": "35ddf724bc6b1b1fb9d78140e7105e7ce78ba2200e5f137675b456d2533e4f6b",
+      "zh_sha256": "e00d543a2b9a02a6f0f2c20f73a4e3f96169381668a8aa0f32aad423b7bc0ad1",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "12d6aec91dbed1a488e41b09af16f43c51a6985c91d7072113d44e8bc92e1152"
+        }
+      ]
+    },
+    {
+      "anchor": "expected-output",
+      "en_sha256": "f19eba0ae2239648c073abd78efc4aa5266a9115b91b3e015068f2d6fe78a487",
+      "zh_sha256": "748f174bdf3a06c962fbadbd883ac23868f64be5412af4a659a8dd53fc89b342",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "c0e6bbcfe8463a8de7d11b2aa709a1a7292a2900b5c3b5e420911ca7a6e03c76"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "search-metrics-explained",
+  "en_baseline": {
+    "manual": "guides",
+    "shared_page": "search-metrics-explained",
+    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "en_path": "content/en/guides/tutorials/development/search-and-query/search-metrics-explained.md",
+    "manifest_path": "generated/en/manifests/shared-pages/guides/search-metrics-explained.json",
+    "file_sha256": "b03e43c4558bf86e1da74c2a7e2eb06ce9520894f7cf228c760e4aaf1c5e5ed8",
+    "channels": {
+      "current_sha256": "e048ac1a8222fd0e699a89b4ca97e59e4f24b9cdbd7d66ffd118f2f6d00af971",
+      "next_sha256": "e048ac1a8222fd0e699a89b4ca97e59e4f24b9cdbd7d66ffd118f2f6d00af971"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "c1049a0dd9460097a650dd149529aef56a0a9ec1c198d78e857cdfaf7211dcaa",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-07T15:24:59.929Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "5cb0f3e6eeee594c651476f7c43bdf568d47d8312b38c7d31f0901ad92c754b3",
+      "zh_sha256": "8905e99fe9469936b2e3ba6d728e3edb25d770f350cecc9efec0cd432df6988b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "euclidean-distance-l2",
+      "en_sha256": "b985b89c68c27b68eab5efea54bf43295f5ac6d170bbf632386abe7fa09e8217",
+      "zh_sha256": "b9cbaf753dd43caab6531180cad3e88a5ef5bb7465115f427af7c4b6dfc0facf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "inner-product-ip",
+      "en_sha256": "683851c611c28da4ce6480825b379c240debde795a9ab8104907248abc94ab49",
+      "zh_sha256": "f87b22418fd22ea57bd90dfdc0811ceea318b2750ba5bc3120e2511849207308",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cosine-similarity",
+      "en_sha256": "d2d081f49d73787defbf7bcd8965b34eb8c0ab7a1890f610a0922c7c00c0c91b",
+      "zh_sha256": "e8ce7325b99ab684cf9a68185b5f4dd994d7cf200ae6d4339248be26d0a48d6e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "jaccard",
+      "en_sha256": "7acd9906b22a0ea0a3ab51e60a40018f54bb6616bdd099fac778cfa000b62315",
+      "zh_sha256": "a563e81d990575775362a0443a21df35023db79b20e794dedc2d3683eca19036",
+      "code_blocks": []
+    },
+    {
+      "anchor": "hamming",
+      "en_sha256": "4d64cdbb836d79b57f5a4f6950642eeb9eb37ad8e8a4db5a4cb95eeb38a7bead",
+      "zh_sha256": "fa4169145a8e1c0ef63e1fac6fb7b04ac746134867ea95b36bf381f35d280fa8",
+      "code_blocks": []
+    }
+  ]
+}
