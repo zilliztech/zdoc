@@ -657,4 +657,148 @@ Step 1 updated in NEXT.
     expect(todo?.enAfter).toContain('Step 1 updated in NEXT.')
     expect(todo?.zhCurrent).toBe('第一步人工精修（现网可见）。')
   })
+
+  it('aligns equivalent code-fence language aliases (c++ vs cpp) without duplicating code blocks', () => {
+    const baseEn = `# String Field
+
+## Set index params\\{#set-index-params}
+
+Refer to [Index Explained](./indexes).
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"C++","value":"c++"}]}>
+<TabItem value='python'>
+
+\`\`\`python
+index_params.add_index(field_name="varchar_field1", index_type="AUTOINDEX")
+\`\`\`
+
+</TabItem>
+<TabItem value='c++'>
+
+\`\`\`cpp
+std::vector<milvus::IndexDesc> indexes = {
+    milvus::IndexDesc("varchar_field1", "varchar_index", milvus::IndexType::AUTOINDEX)
+};
+\`\`\`
+
+</TabItem>
+</Tabs>
+`
+    const newEnProseOnly = baseEn.replace('./indexes', './autoindex-explained')
+    const curZh = `# 字符串字段
+
+## 设置索引参数\\{#set-index-params}
+
+请参考 [索引说明](./indexes)。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"C++","value":"c++"}]}>
+<TabItem value='python'>
+
+\`\`\`python
+index_params.add_index(field_name="varchar_field1", index_type="AUTOINDEX")
+\`\`\`
+
+</TabItem>
+<TabItem value='c++'>
+
+\`\`\`c++
+std::vector<milvus::IndexDesc> indexes = {
+    milvus::IndexDesc("varchar_field1", "varchar_index", milvus::IndexType::AUTOINDEX)
+};
+\`\`\`
+
+</TabItem>
+</Tabs>
+`
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEnProseOnly),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    const sec = diff.sections.find(s => s.anchor === 'set-index-params')!
+    const cppBlocks = sec.blocks.filter(
+      b => b.kind === 'code' && (b.newEn?.tabValue ?? b.curZh?.tabValue) === 'c++',
+    )
+    expect(cppBlocks).toHaveLength(1)
+    expect(cppBlocks[0].status).toBe('unchanged')
+    expect(cppBlocks[0].curZh?.code?.lang).toBe('c++')
+    expect(cppBlocks[0].newEn?.code?.lang).toBe('cpp')
+
+    // When EN cpp code actually changes, the paired ZH c++ block is marked modified (in-place), not added+preserved.
+    const newEnCodeChanged = baseEn.replace('milvus::IndexType::AUTOINDEX', 'milvus::IndexType::INVERTED')
+    const diffCodeChanged = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEnCodeChanged),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+    const secChanged = diffCodeChanged.sections.find(s => s.anchor === 'set-index-params')!
+    const cppBlocksChanged = secChanged.blocks.filter(
+      b => b.kind === 'code' && (b.newEn?.tabValue ?? b.curZh?.tabValue) === 'c++',
+    )
+    expect(cppBlocksChanged).toHaveLength(1)
+    expect(cppBlocksChanged[0].status).toBe('modified')
+    expect(cppBlocksChanged[0].curZh?.code?.lang).toBe('c++')
+    expect(cppBlocksChanged[0].newEn?.code?.body).toContain('INVERTED')
+  })
+
+  it('keeps distinct Zilliz tab languages bash (cURL) and shell (Zilliz CLI) separate during alignment', () => {
+    const baseEn = `# Query
+
+## Example\\{#example}
+
+<Tabs groupId="code" defaultValue='bash' values={[{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<TabItem value='bash'>
+
+\`\`\`bash
+curl -X POST https://example.com
+\`\`\`
+
+</TabItem>
+<TabItem value='shell'>
+
+\`\`\`shell
+zilliz collection query --collection-name demo
+\`\`\`
+
+</TabItem>
+</Tabs>
+`
+    const newEn = baseEn.replace('demo', 'demo_v2')
+    const curZh = `# 查询
+
+## 示例\\{#example}
+
+<Tabs groupId="code" defaultValue='bash' values={[{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<TabItem value='bash'>
+
+\`\`\`bash
+curl -X POST https://example.com
+\`\`\`
+
+</TabItem>
+<TabItem value='shell'>
+
+\`\`\`shell
+zilliz collection query --collection-name demo
+\`\`\`
+
+</TabItem>
+</Tabs>
+`
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    const sec = diff.sections.find(s => s.anchor === 'example')!
+    const codeBlocks = sec.blocks.filter(b => b.kind === 'code')
+    expect(codeBlocks).toHaveLength(2)
+    expect(codeBlocks.find(b => (b.newEn?.tabValue ?? b.curZh?.tabValue) === 'bash')?.status).toBe('unchanged')
+    expect(codeBlocks.find(b => (b.newEn?.tabValue ?? b.curZh?.tabValue) === 'shell')?.status).toBe('modified')
+  })
 })

@@ -1,5 +1,6 @@
 import { applyTier2CodeRules } from './code-sync.ts'
 import {
+  normalizeCodeFenceLang,
   projectChannelText,
   type BlockUnit,
   type BlockUnitKind,
@@ -172,7 +173,7 @@ function isStructuralAnchorKind(kind: BlockUnitKind): boolean {
 
 function anchorKey(block: BlockUnit): string {
   if (block.kind === 'code') {
-    return `code:${block.tabValue ?? ''}:${block.code?.lang ?? ''}`
+    return `code:${block.tabValue ?? ''}:${normalizeCodeFenceLang(block.code?.lang)}`
   }
   if (block.kind === 'channel-open') {
     return `channel-open:${block.channelAction ?? ''}`
