@@ -1808,13 +1808,25 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       const localizedStageIndex = stepIndex('Stage localized Chinese Guides fallbacks for publication')
       const normalizeIndex = stepIndex('Normalize Chinese Guides code locale')
       const normalizeStep = steps[normalizeIndex]
+      const normalizeCommands = executableCommandLines(normalizeStep?.run || '')
+      const normalizeOrdered = commandsAppearInOrder(normalizeCommands, [
+        'set -euo pipefail',
+        'if [[ "$ZDOC_SITE" != "zh-CN" ]]; then',
+        "echo 'Chinese code locale normalization applies to zh-CN only'",
+        'exit 0',
+        'if [[ "$REQUESTED_MODE" == "true" ]]; then',
+        "echo 'Skipping stage-wide code locale normalization for a requested fetch'",
+        'guides_root=tmp/docs-tooling/zh-CN/guides/content/zh-CN',
+        'byoc_root=tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN',
+        'for manual_root in "$guides_root/guides" "$byoc_root/byoc"; do',
+        'pnpm docs-tooling localized-docs backfill-code-rules --root "$guides_root" --include guides --apply',
+        'pnpm docs-tooling localized-docs backfill-code-rules --root "$byoc_root" --include byoc --apply',
+      ])
       if (normalizeIndex < 0 ||
           normalizeStep?.if ||
-          !/\[\[ "\$ZDOC_SITE" != "zh-CN" \]\]/.test(normalizeStep?.run || '') ||
-          !/tmp\/docs-tooling\/zh-CN\/guides\/content\/zh-CN/.test(normalizeStep?.run || '') ||
-          !/tmp\/docs-tooling\/zh-CN\/guides-byoc\/content\/zh-CN/.test(normalizeStep?.run || '') ||
-          !/localized-docs backfill-code-rules --root "\$guides_root" --include guides --apply/.test(normalizeStep?.run || '') ||
-          !/localized-docs backfill-code-rules --root "\$byoc_root" --include byoc --apply/.test(normalizeStep?.run || '') ||
+          normalizeStep?.env?.REQUESTED_MODE !== '${{ inputs.requested_mode }}' ||
+          !normalizeOrdered ||
+          !normalizeCommands.some(line => line.startsWith('[[ -d "$manual_root" ]]')) ||
           !(localizedStageIndex >= 0 && localizedStageIndex < normalizeIndex && normalizeIndex < publicationIndex)) {
         errors.push(`${file}: Chinese Guides code locale must be normalized on the assembled stage after every overlay and before publication`)
       }

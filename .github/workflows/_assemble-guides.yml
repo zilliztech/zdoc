@@ -191,19 +191,29 @@ jobs:
         # manifest hashes describe the normalized files that actually publish.
         # Like the neighboring overlay steps this stays unconditional so the
         # observe-only assembly interval has no workflow-level conditions.
+        env:
+          REQUESTED_MODE: ${{ inputs.requested_mode }}
         run: |
           set -euo pipefail
           if [[ "$ZDOC_SITE" != "zh-CN" ]]; then
             echo 'Chinese code locale normalization applies to zh-CN only'
             exit 0
           fi
-          guides_root=tmp/docs-tooling/zh-CN/guides/content/zh-CN
-          [[ -d "$guides_root" ]] || { echo "Chinese Guides stage root is missing: $guides_root" >&2; exit 1; }
-          pnpm docs-tooling localized-docs backfill-code-rules --root "$guides_root" --include guides --apply
-          byoc_root=tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN
-          if [[ -d "$byoc_root" ]]; then
-            pnpm docs-tooling localized-docs backfill-code-rules --root "$byoc_root" --include byoc --apply
+          if [[ "$REQUESTED_MODE" == "true" ]]; then
+            # A requested fetch publishes only its requested tables and
+            # guides-requested-scope.js rejects every other baseline change, so a
+            # stage-wide rewrite would fail scope validation. The next full
+            # Chinese Fetch normalizes those pages.
+            echo 'Skipping stage-wide code locale normalization for a requested fetch'
+            exit 0
           fi
+          guides_root=tmp/docs-tooling/zh-CN/guides/content/zh-CN
+          byoc_root=tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN
+          for manual_root in "$guides_root/guides" "$byoc_root/byoc"; do
+            [[ -d "$manual_root" ]] || { echo "Chinese Guides stage manual is missing: $manual_root" >&2; exit 1; }
+          done
+          pnpm docs-tooling localized-docs backfill-code-rules --root "$guides_root" --include guides --apply
+          pnpm docs-tooling localized-docs backfill-code-rules --root "$byoc_root" --include byoc --apply
       - name: Publish assembled Guides through docs-tooling
         run: |
           pnpm docs-tooling publish-group --site "${{ inputs.site }}" --group guides --stage validate

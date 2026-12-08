@@ -79,17 +79,27 @@ describe('localized-docs backfill-code-rules', () => {
     expect(again.changed).toBe(0)
   })
 
-  it('preserves the staged file mode when rewriting', async () => {
+  it('preserves usable staged file modes when rewriting', async () => {
     const root = await makeRoot()
-    const page = join(root, 'guides', 'page.md')
+    const modes = new Map([
+      ['page.md', 0o640],
+      ['executable.md', 0o755],
+      ['readonly.md', 0o444],
+    ])
     await mkdir(join(root, 'guides'), { recursive: true })
-    await writeFile(page, sample, 'utf8')
-    await chmod(page, 0o640)
+    for (const [name, mode] of modes) {
+      const file = join(root, 'guides', name)
+      await writeFile(file, sample, 'utf8')
+      await chmod(file, mode)
+    }
 
     await backfillCodeRules(root, ['guides'], true)
 
-    expect((await stat(page)).mode & 0o777).toBe(0o640)
-    expect(await readFile(page, 'utf8')).toContain('ali-cn-hangzhou.vectordb.zilliz.com.cn')
+    // Keep read/write bits, add owner read/write, and drop execute bits.
+    expect((await stat(join(root, 'guides', 'page.md'))).mode & 0o777).toBe(0o640)
+    expect((await stat(join(root, 'guides', 'executable.md'))).mode & 0o777).toBe(0o644)
+    expect((await stat(join(root, 'guides', 'readonly.md'))).mode & 0o777).toBe(0o644)
+    expect(await readFile(join(root, 'guides', 'page.md'), 'utf8')).toContain('ali-cn-hangzhou.vectordb.zilliz.com.cn')
   })
 
   it('parses defaults and validates root', () => {

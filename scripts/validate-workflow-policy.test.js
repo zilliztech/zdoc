@@ -1311,6 +1311,32 @@ test('workflow validator rejects unsafe Guides cache migration shapes', () => {
       },
       expected: /Chinese Guides code locale must be normalized on the assembled stage/,
     },
+    {
+      mutate(source) {
+        return source
+          .replace('guides_root=tmp/docs-tooling/zh-CN/guides/content/zh-CN', 'guides_root=SWAPPED')
+          .replace('byoc_root=tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN', 'guides_root=tmp/docs-tooling/zh-CN/guides/content/zh-CN')
+          .replace('guides_root=SWAPPED', 'byoc_root=tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN')
+      },
+      expected: /Chinese Guides code locale must be normalized on the assembled stage/,
+    },
+    {
+      mutate(source) {
+        const normalize = source.match(/(      - name: Normalize Chinese Guides code locale[\s\S]*?)(?=      - name: Publish assembled Guides through docs-tooling)/)?.[1] ?? ''
+        const publish = source.match(/(      - name: Publish assembled Guides through docs-tooling[\s\S]*?)(?=      - name: Finalize shared Guides publication)/)?.[1] ?? ''
+        return normalize && publish ? source.replace(`${normalize}${publish}`, `${publish}${normalize}`) : source
+      },
+      expected: /Chinese Guides code locale must be normalized on the assembled stage/,
+    },
+    {
+      mutate(source) {
+        return source.replace(
+          '        env:\n          REQUESTED_MODE: ${{ inputs.requested_mode }}',
+          "        if: ${{ inputs.site == 'zh-CN' }}\n        env:\n          REQUESTED_MODE: ${{ inputs.requested_mode }}",
+        )
+      },
+      expected: /Chinese Guides code locale must be normalized on the assembled stage/,
+    },
   ]
   for (const fixture of assemblyCases) {
     const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'guides-cache-save-policy-'))
