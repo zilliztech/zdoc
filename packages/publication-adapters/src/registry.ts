@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import type {GeneratedDocument, PublicationAdapter, PublicationContext} from './types.ts';
 import {createZhCnAliyunOssAdapter, type AliyunOssValidator} from './zh-CN/aliyunOss.ts';
+import {zhCnCodeLocaleGuard} from './zh-CN/codeLocaleGuard.ts';
 import {zhCnMarkdownNormalizer} from './zh-CN/normalizer.ts';
 import {zhCnRestReplacements} from './zh-CN/restReplacements.ts';
 
@@ -10,6 +11,7 @@ const ADAPTER_ID = /^[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?$/u;
 const ZH_CN_ADAPTER_IDS = new Set([
   'zh-CN.markdown-normalizer',
   'zh-CN.rest-replacements',
+  'zh-CN.code-locale-guard',
   'zh-CN.aliyun-oss',
 ]);
 
@@ -160,6 +162,7 @@ export function createZhCnPublicationAdapterRegistry(options: Readonly<{
   return buildPublicationAdapterRegistry([
     zhCnMarkdownNormalizer,
     zhCnRestReplacements,
+    zhCnCodeLocaleGuard,
     createZhCnAliyunOssAdapter(options.aliyunOssValidator),
   ], ZH_CN_ADAPTER_IDS);
 }

@@ -91,7 +91,7 @@ curl https://cloud.zilliz.com/v2/clusters -H "Host: in01.api.gcp.zillizcloud.com
     const curZhCode = extractFirstCodeBlock(`# T
 
 \`\`\`bash
-curl https://cloud.zilliz.com.cn/v1/clusters -H "Host: in01.api.gcp.zillizcloud.com.cn"
+curl https://cloud.zilliz.com.cn/v1/clusters -H "Host: in01.gcp.vectordb.zilliz.com.cn"
 \`\`\`
 `)
 
@@ -113,17 +113,56 @@ curl https://cloud.zilliz.com.cn/v1/clusters -H "Host: in01.api.gcp.zillizcloud.
     expect(res.action).toBe('tier2-mapped')
     expect(res.customizedForZh).toBe(false)
     expect(res.appliedRuleIds).toEqual([
-      'zilliz-cloud-console-domain',
-      'zilliz-cloud-api-domain',
+      'zh-cn-console-domain',
+      'zh-cn-bare-endpoint-hosts',
     ])
     expect(res.outputRaw).toContain('https://cloud.zilliz.com.cn/v2/clusters')
-    expect(res.outputRaw).toContain('in01.api.gcp.zillizcloud.com.cn')
+    expect(res.outputRaw).toContain('in01.gcp.vectordb.zilliz.com.cn')
     expect(res.outputRaw).not.toContain('.cn.cn')
     expect(res.todo).toBeUndefined()
 
     // Idempotency check
     const second = applyTier2CodeRules(res.outputRaw!)
     expect(second.appliedRuleIds).toEqual([])
+  })
+
+  it('Tier 2 localizes Global region slots, region assignments, and S3 placeholders while keeping China regions', () => {
+    const body = [
+      'region_id="aws-us-west-2"',
+      '"regionId": "gcp-us-west1"',
+      'endpoint = "https://proj-x.aws-us-west-2.vectordb.zillizcloud.com"',
+      'cn_endpoint = "https://proj-x.aws-cn-northwest-1.vectordb.zillizcloud.com"',
+      'STORAGE_PATH = "s3://your/data/path/in/external/storage"',
+    ].join('\n')
+
+    const res = applyTier2CodeRules(body)
+    expect(res.appliedRuleIds).toEqual([
+      'zh-cn-endpoint-hosts',
+      'zh-cn-endpoint-region',
+      'zh-cn-region-assignment',
+      'zh-cn-storage-placeholders',
+    ])
+    expect(res.transformed).toContain('region_id="ali-cn-hangzhou"')
+    expect(res.transformed).toContain('"regionId": "ali-cn-hangzhou"')
+    expect(res.transformed).toContain('https://proj-x.ali-cn-hangzhou.vectordb.zilliz.com.cn')
+    expect(res.transformed).toContain('https://proj-x.aws-cn-northwest-1.vectordb.zilliz.com.cn')
+    expect(res.transformed).toContain('STORAGE_PATH = "oss://{bucket_name}/your/data/in/storage/"')
+
+    const second = applyTier2CodeRules(res.transformed)
+    expect(second.appliedRuleIds).toEqual([])
+    expect(second.transformed).toBe(res.transformed)
+  })
+
+  it('Tier 2 leaves Global-looking prose and non-Zilliz hosts untouched', () => {
+    const body = [
+      '// aws-us-west-2 appears in a comment about a customer cluster',
+      'address: s3.us-west-2.amazonaws.com',
+      'region_hint=gcp-us-west1',
+    ].join('\n')
+
+    const res = applyTier2CodeRules(body)
+    expect(res.appliedRuleIds).toEqual([])
+    expect(res.transformed).toBe(body)
   })
 
   it('Tier 3: pauses auto-sync, preserves customized ZH code verbatim, and emits code-conflict ReviewTodo', () => {

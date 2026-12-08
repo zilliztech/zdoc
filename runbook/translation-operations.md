@@ -82,3 +82,27 @@ sudo systemctl enable --now reconciliation-card-action-consumer
 ```
 
 Adjust `User`, `Group`, `WorkingDirectory`, `ReadWritePaths`, and the env file path for the actual host. The service keeps the `lark-cli` bot identity from the host and never receives Feishu credentials through the unit file.
+
+## Chinese guides code locale
+
+Chinese guides keep code examples byte-for-byte with English unless a deterministic rule rewrites them. The translation agent never edits fenced code; `localized-docs` code sync and the zh-CN publication adapters supply the Chinese values.
+
+Shared rules in `packages/publication-adapters/src/zh-CN/codeReplacements.ts` rewrite, inside fenced code only:
+
+- the Global console domain `cloud.zilliz.com` to `cloud.zilliz.com.cn`;
+- Global endpoint hosts to the `*.zilliz.com.cn` families (`api.cloud.zilliz.com.cn`, `*.vectordb.zilliz.com.cn`, `*.serverless.*.cloud.zilliz.com.cn`);
+- a Global region segment in a Zilliz endpoint host, and `regionId`/`region_id` assignments or table cells, to `ali-cn-hangzhou`;
+- the S3 external-storage placeholder to the OSS placeholder.
+
+China values (`aws-cn-*`, `ali-cn-*`, `tc-*`) are left untouched. Provider fields (`cloudId`/`cloud_id`) and `YOUR_*_ENDPOINT` tokens are localized only for the generated REST reference, so BYOC examples can keep `aws-cn-*` resources.
+
+Backfill existing zh-CN guides, BYOC, and agent pages after the tooling reaches the checkout that owns `content/zh-CN`:
+
+```bash
+pnpm docs-tooling localized-docs backfill-code-rules --root content/zh-CN          # dry run
+pnpm docs-tooling localized-docs backfill-code-rules --root content/zh-CN --apply  # write
+```
+
+The command prints the changed files and the applied rule ids; it is idempotent. Run the dry run first and review the file list. Because code sync treats a zh block that differs from the current rules as `customized_for_zh`, backfill before the next Fetch/Translation draft so old Global values are not preserved as Chinese customizations.
+
+The `zh-CN.code-locale-guard` publication adapter runs for `guides`, `byoc`, and `agents` and fails the Chinese publication when a fenced code block still contains a Global region assignment, a Global region in a Zilliz endpoint, or a Global `zillizcloud.com`/`cloud.zilliz.com` host. The error lists file, line, and the offending snippet; run the backfill to clear it. REST reference pages are transformed by `zh-CN.rest-replacements` and are not gated by this adapter.

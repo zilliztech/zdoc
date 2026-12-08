@@ -38,6 +38,7 @@ describe('publication adapter registry', () => {
       aliyunOssValidator: {validatePublication: async () => {}},
     }).ids).toEqual([
       'zh-CN.aliyun-oss',
+      'zh-CN.code-locale-guard',
       'zh-CN.markdown-normalizer',
       'zh-CN.rest-replacements',
     ]);

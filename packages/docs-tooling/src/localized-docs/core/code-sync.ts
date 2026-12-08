@@ -1,3 +1,4 @@
+import { ZH_CN_CODE_RULES } from '@zilliz/publication-adapters'
 import type { AlignedCodeTriplet, ReviewTodo } from './diff.ts'
 import type { CodeBlockMeta } from './sections.ts'
 import type { BaselineCodeBlock } from './types.ts'
@@ -31,24 +32,11 @@ export interface CodeSyncResult {
   todo?: ReviewTodo
 }
 
-export const DEFAULT_CODE_SYNC_RULES: readonly CodeSyncRule[] = [
-  {
-    id: 'zilliz-cloud-console-domain',
-    description: 'Map Global Zilliz Cloud console domain cloud.zilliz.com to cloud.zilliz.com.cn',
-    apply(codeBody: string) {
-      const transformed = codeBody.replace(/cloud\.zilliz\.com(?!\.cn)/g, 'cloud.zilliz.com.cn')
-      return { transformed, matched: transformed !== codeBody }
-    },
-  },
-  {
-    id: 'zilliz-cloud-api-domain',
-    description: 'Map Global Zilliz Cloud API endpoint domain zillizcloud.com to zillizcloud.com.cn',
-    apply(codeBody: string) {
-      const transformed = codeBody.replace(/zillizcloud\.com(?!\.cn)/g, 'zillizcloud.com.cn')
-      return { transformed, matched: transformed !== codeBody }
-    },
-  },
-]
+// Deterministic Chinese-site rules shared with the REST publication adapter:
+// console/endpoint hosts, the region slot inside Zilliz endpoints, region
+// assignments, and OSS storage placeholders. Provider assignments and endpoint
+// tokens stay REST-only so BYOC examples can target `aws-cn-*`.
+export const DEFAULT_CODE_SYNC_RULES: readonly CodeSyncRule[] = ZH_CN_CODE_RULES
 
 export function applyTier2CodeRules(
   codeBody: string,
