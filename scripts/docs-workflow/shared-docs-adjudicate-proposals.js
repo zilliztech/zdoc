@@ -692,25 +692,8 @@ async function adjudicateProposals({
 
         // reject / defer
         const acceptedEntries = snapshot.decisions.filter(entry => entry.id === item.id && entry.action === 'accept')
-        // A new page is registered only when an accept recorded a content_file; any accept of a
-        // body item (report mode) means the body itself was landed.
-        const previouslyRegistered = acceptedEntries.some(entry => typeof entry.content_file === 'string')
+        // Any accept of a body item (report mode) means the body itself was landed.
         const previouslyAccepted = acceptedEntries.length > 0
-        if (newPage && snapshot.staged === true && !previouslyRegistered) {
-            // Staging mode never wrote a new page's bytes (D4), so there is nothing to revert;
-            // the decision is recorded so the page is not proposed again / is revisited.
-            ledgerEntries.push(entryFor(decision, {
-                ...(item.base_pin !== undefined ? { base_pin: item.base_pin } : {}),
-                ...(item.head_pin !== undefined ? { head_pin: item.head_pin } : {}),
-            }))
-            outcomes.push({
-                id: item.id, page: item.page, kind: item.kind, action: decision.action,
-                target_file: item.target_file, outcome: decision.action === 'defer' ? 'deferred' : 'unchanged',
-                detail: 'staging mode never writes a new page, so there are no bytes to remove',
-                ...(item.matched_by ? { matched_by: item.matched_by } : {}),
-            })
-            continue
-        }
         // Report mode never wrote the proposal, so there is nothing to remove unless an earlier
         // accept in this pull request landed this item's body. Restoring the old bytes would
         // otherwise fail the content-sha precondition for a file the proposal never touched.

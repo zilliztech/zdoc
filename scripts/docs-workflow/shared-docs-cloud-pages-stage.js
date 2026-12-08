@@ -16,16 +16,18 @@
 //     a passing whole-group `shared-docs build` in the drafting stage actually included it. The
 //     workflow runs the integrated build again after staging, so a staged byte change has two
 //     independent green builds behind it.
-//   - a new page (`new_page: true`) is never written and never registered. Decision D4: the
-//     draft is listed with its proposed content filename and channel for a human to add to
-//     `manual.yaml`; the filename decides the published slug, which is a human decision.
+//   - a new page (`new_page: true`) is written but never registered. Its content filename is
+//     host-derived and its draft must clear the same confidence/validation bar as an update;
+//     the bytes land in `content/` so the PR carries a reviewable page, while decision D4 keeps
+//     the `cloud_pages` registration (the published slug) a human decision. A `manual.yaml`
+//     edit here, or an accept reply to the adjudication executor, is what registers it.
 //
 // The lock is the pin each watcher was last reviewed at, so it may only advance together with a
-// round of proposed-and-staged content. `--stage` plus at least one staged page writes
-// `cloud-source.lock.yaml`; without `--stage` (a report-only run) or with nothing staged the
-// pin stays behind, which is what makes the next run retry the same source range. The plan is
-// `planCloudSourceLock({lock, heads})` with no `verifiedAt`: a mechanical bump must not record
-// a human review that did not happen.
+// round of proposed-and-staged content. `--stage` plus at least one written page (an update or a
+// new page) writes `cloud-source.lock.yaml`; without `--stage` (a report-only run) or with
+// nothing written the pin stays behind, which is what makes the next run retry the same source
+// range. The plan is `planCloudSourceLock({lock, heads})` with no `verifiedAt`: a mechanical
+// bump must not record a human review that did not happen.
 //
 // Wiring errors exit non-zero: a missing or unparseable proposals document / report / manual /
 // cloud-source pair / lock, an unsafe `target_file`, a lock plan the core refuses, or a planned
@@ -119,9 +121,9 @@ function displayPath(target) {
 
 /**
  * Classify every proposal item exactly once. Nothing is dropped silently: a staged item lands
- * in `staged`, a new page lands in `new_pages` *and* in `not_staged` with its D4 reason, and
- * every other item lands in `not_staged` with the rule that refused it. Document order is kept
- * so the report is deterministic.
+ * in `staged`, a build-validated new page lands in `new_pages` (its content file is written,
+ * its `manual.yaml` registration is not), and every refused item lands in `not_staged` with the
+ * rule that refused it. Document order is kept so the report is deterministic.
  */
 function selectItems({ document, manual, groupDir }) {
     const staged = []
@@ -130,6 +132,15 @@ function selectItems({ document, manual, groupDir }) {
     const seenPages = new Set()
     const seenFiles = new Set()
     const cloudPages = manual.cloud_pages ?? {}
+    // Content files another declaration already owns. A new page may write the file it derives
+    // for itself, but never a registered page's file or a transform fragment.
+    const declaredContentFiles = new Set(Object.values(cloudPages).map(entry => entry.file))
+    for (const rules of Object.values(manual.transforms ?? {})) {
+        for (const rule of rules ?? []) {
+            const file = rule?.content?.file
+            if (typeof file === 'string' && file.trim() !== '') declaredContentFiles.add(file)
+        }
+    }
     const reject = (item, category, reason) => notStaged.push({
         id: typeof item?.id === 'string' ? item.id : undefined,
         page: typeof item?.page === 'string' ? item.page : undefined,
@@ -138,22 +149,40 @@ function selectItems({ document, manual, groupDir }) {
         category,
         reason,
     })
+    // A new page clears the same bar as an update: only a high-confidence, build-validated
+    // draft may write its bytes. Registration stays a human decision (D4), so `manual.yaml`
+    // is never touched; the PR carries the bytes and the registration note.
+    const stageNewPage = (item) => {
+        if (typeof item.page !== 'string' || item.page.trim() === '') { reject(item, 'new-page', 'a new page needs a logical page path'); return }
+        if (typeof item.target_file !== 'string' || item.target_file.trim() === '') { reject(item, 'new-page', 'a new page needs a content filename'); return }
+        if (item.confidence !== 'high') { reject(item, 'new-page', `confidence ${String(item.confidence)} is not high`); return }
+        if (item.validation?.passed !== true) { reject(item, 'new-page', 'validation.passed is not true'); return }
+        if (typeof item.id !== 'string' || item.id.trim() === '') { reject(item, 'new-page', 'a new page needs a proposal id'); return }
+        if (typeof item.proposed_content !== 'string' || item.proposed_content.trim() === '') { reject(item, 'new-page', 'proposed_content is absent or empty'); return }
+        const target = resolveContentTarget(groupDir, item.target_file)
+        if (target.error) { reject(item, 'new-page', target.error); return }
+        if (seenPages.has(item.page)) { reject(item, 'duplicate', `duplicate staged page ${item.page}`); return }
+        if (seenFiles.has(target.file) || declaredContentFiles.has(target.file)) {
+            reject(item, 'new-page', `content/${target.file} is already owned by another page or transform`)
+            return
+        }
+        seenPages.add(item.page)
+        seenFiles.add(target.file)
+        newPages.push({
+            id: item.id,
+            page: item.page,
+            file: target.file,
+            path: displayPath(target.path),
+            absolute_path: target.path,
+            channel: typeof item.channel === 'string' ? item.channel : 'next',
+            confidence: item.confidence,
+            validation_passed: item.validation.passed,
+            content: item.proposed_content,
+        })
+    }
     for (const item of document.items) {
         if (!isPlainObject(item)) { reject(item, 'invalid', 'item is not a JSON object'); continue }
-        if (item.new_page === true) {
-            // Decision D4: a new page is proposed, never adopted. Listing it here is the whole
-            // hand-off; a human registers it in `manual.yaml` with a channel of their choice.
-            newPages.push({
-                id: typeof item.id === 'string' ? item.id : undefined,
-                page: typeof item.page === 'string' ? item.page : undefined,
-                content_file: typeof item.target_file === 'string' ? item.target_file : undefined,
-                channel: typeof item.channel === 'string' ? item.channel : 'next',
-                confidence: typeof item.confidence === 'string' ? item.confidence : undefined,
-                validation_passed: item.validation?.passed === true,
-            })
-            reject(item, 'new-page', 'a new page is never written or registered by this lane; a human must add it to manual.yaml (decision D4)')
-            continue
-        }
+        if (item.new_page === true) { stageNewPage(item); continue }
         if (item.kind !== STAGEABLE_KIND) {
             reject(item, 'kind', `kind ${String(item.kind)} is not stageable; only ${STAGEABLE_KIND} drafts replace a cloud page`)
             continue
@@ -337,10 +366,14 @@ function writeAdjudication({ groupDir, gitRoot, groupName, document, selection, 
         })
         bodies.set(entry.id, entry.content)
     }
-    for (const item of document.items) {
-        if (!isPlainObject(item) || item.new_page !== true || item.validation?.passed !== true) continue
-        if (typeof item.id !== 'string' || typeof item.page !== 'string' || typeof item.target_file !== 'string') continue
-        if (typeof item.proposed_content !== 'string' || item.proposed_content.trim() === '') continue
+    // Only a new page this run actually wrote may be adjudicated: a rejected new page would
+    // otherwise appear as a proposal whose bytes are absent from the branch.
+    const newPageItems = new Map(document.items
+        .filter(item => isPlainObject(item) && item.new_page === true && typeof item.id === 'string')
+        .map(item => [item.id, item]))
+    for (const entry of selection.newPages) {
+        const item = newPageItems.get(entry.id)
+        if (item === undefined) continue
         items.push({
             id: item.id,
             page: item.page,
@@ -351,7 +384,7 @@ function writeAdjudication({ groupDir, gitRoot, groupName, document, selection, 
             matched_by: matchedByForPage(proposeReport, item.page),
             summary: item.summary ?? 'New Cloud-only page.',
             evidence: Array.isArray(item.evidence) ? item.evidence : [],
-            gate: 'build-proven in the sandbox; not written to this branch',
+            gate: 'build-proven in the sandbox; content staged, manual.yaml registration pending',
             ...pinsForPage(item.page),
         })
         bodies.set(item.id, item.proposed_content)
@@ -426,16 +459,16 @@ function renderStagingMarkdown(report) {
     }
     if (report.new_pages.length > 0) {
         lines.push('### New pages needing manual registration', '')
-        lines.push('These drafts were build-proven in a sandbox only. This lane never writes `manual.yaml` and never creates their content files; a human registers each page (the filename decides its published URL).', '')
+        lines.push('These drafts were build-proven in the sandbox and their content files are in this branch. This lane never writes `manual.yaml`; a human registers each page (the filename decides its published URL) before the draft can publish.', '')
         for (const entry of report.new_pages) {
             const proof = entry.validation_passed ? 'build-validated' : 'not build-validated'
-            lines.push(`- \`${entry.page}\` → propose \`content/${entry.content_file}\`, \`channel: ${entry.channel}\` (${proof}; proposal \`${entry.id}\`)`)
+            lines.push(`- \`${entry.page}\` → \`content/${entry.content_file}\`, \`channel: ${entry.channel}\` (${proof}; proposal \`${entry.id}\`)`)
         }
         lines.push('')
     }
     if (!report.stage) {
         lines.push('No file was written. Re-run with `--stage` once the proposals have been reviewed.', '')
-    } else if (report.counts.staged === 0) {
+    } else if (report.counts.written === 0) {
         lines.push('Nothing was staged, so the source pin stays behind and the next run retries the same range.', '')
     } else if (!report.lock.advanced) {
         lines.push('The source pin was already at the reported head; no lock change was needed.', '')
@@ -535,12 +568,14 @@ async function stageCloudPages({
             originals.set(entry.file, '')
         }
     }
-    const applied = stage ? applyStaged({ staged: selection.staged }) : { written: new Set() }
+    const applied = stage ? applyStaged({ staged: [...selection.staged, ...selection.newPages] }) : { written: new Set() }
 
-    // The adjudication snapshot ships in the same commit set as the staged pages and the lock.
-    // A report-only run, or a run that staged nothing (no commit would carry it), writes nothing.
+    // The adjudication snapshot ships in the same commit set as the written files and the lock.
+    // A report-only run, or a run that wrote nothing (no commit would carry it), writes nothing.
+    // A new page counts as written: its content file is in the branch even though its
+    // `manual.yaml` registration is not.
     let adjudicationResult
-    if (stage && selection.staged.length > 0) {
+    if (stage && selection.staged.length + selection.newPages.length > 0) {
         try {
             adjudicationResult = writeAdjudication({
                 groupDir,
@@ -562,13 +597,16 @@ async function stageCloudPages({
         }
     }
 
-    // A pin may only advance together with content a human will review in this PR. Without a
-    // staged page the pin stays behind, so the identical source range is re-proposed next run.
+    // A pin may only advance together with content a human will review in this PR. A new page's
+    // content file is such content (only its registration is still missing), so it advances the
+    // pin exactly like an update; a run that wrote nothing keeps the pin behind so the identical
+    // source range is re-proposed next run.
     let lockAdvanced = false
     let lockReason
+    const writtenPages = selection.staged.length + selection.newPages.length
     if (!stage) {
         lockReason = wouldAdvance ? 'report only; the pin stays behind' : 'already at the reported head'
-    } else if (selection.staged.length === 0) {
+    } else if (writtenPages === 0) {
         lockReason = 'no cloud page was staged, so the pin stays behind'
     } else if (!wouldAdvance) {
         lockReason = 'already at the reported head'
@@ -603,6 +641,7 @@ async function stageCloudPages({
             staged: selection.staged.length,
             not_staged: selection.notStaged.length,
             new_pages: selection.newPages.length,
+            written: writtenPages,
         },
         staged: selection.staged.map(entry => ({
             id: entry.id,
@@ -613,7 +652,16 @@ async function stageCloudPages({
             already_matching: stage && !applied.written.has(entry.absolute_path),
         })),
         not_staged: selection.notStaged,
-        new_pages: selection.newPages,
+        new_pages: selection.newPages.map(entry => ({
+            id: entry.id,
+            page: entry.page,
+            content_file: entry.file,
+            path: entry.path,
+            channel: entry.channel,
+            confidence: entry.confidence,
+            validation_passed: entry.validation_passed,
+            already_matching: stage && !applied.written.has(entry.absolute_path),
+        })),
         lock: {
             advanced: lockAdvanced,
             would_advance: wouldAdvance,
