@@ -207,6 +207,88 @@ hand-editing bucket URLs in the repo). Rules verified in the 2026-12-04 EN P1 pi
 - When adding or re-recording demos, copy the id from the Supademo dashboard, never from a
   shared link — share links append `?utm_source=link`.
 
+## Supademo step refresh
+
+Replacing a step's screenshot is not a media swap. A Supademo step is **media + hotspot
+geometry (`x`/`y` percentages, plus `size` for `Area`) + copy + chapter ownership**.
+`Replace image` in the editor and `replace_steps_media` in the API deliberately keep the
+old hotspots and text, so a replacement that does not re-author the other three fields
+ships misaligned hotspots, stale copy, or a lost cover/back cover.
+
+### Coordinates and framing
+
+- Hotspot `x`/`y` are percentages of the rendered step image (0–100), not pixels. Replacing
+  the image does not remap them.
+- Keep the replacement on the capture contract: 1280×720 viewport, DSF 2, 2560×1440 output,
+  the same scroll position and chrome as the rest of the demo. A different crop, scroll
+  offset, or aspect ratio moves every target inside the percentage frame.
+- `mediaFitMode: Cover` crops to the player aspect ratio; mixing aspect ratios shifts
+  targets twice (crop plus percentage). Keep 16:9, or switch to `Contain` and recompute
+  against the full image.
+- The `htmlValue` returned by the API is the recorder's DOM snapshot from the original
+  recording. It is not a positioning input; do not use it to place a hotspot on a re-shoot.
+
+### Refresh procedure
+
+1. **Snapshot** — read the demo with steps, hotspots, and chapters included. Record step
+   count, media URL/dimensions, hotspot coordinates, and whether the first/last steps are
+   chapters.
+2. **Map** — build one row per old step: `keep` / `replace` / `split` / `merge` / `delete`,
+   with the new capture, the single action it shows, the new copy, and the target element.
+3. **Capture** — one UI state per image, per the capture rules above. Never bake a
+   multi-state composite; a composite is split across steps (or across the section/step
+   images in the doc).
+4. **Restructure before media** — split/merge/delete/reorder steps first (`copy_steps`,
+   `delete_steps`, `reorder_steps`), then replace media (`replace_steps_media`). Splitting
+   after a media swap makes you redo the geometry twice.
+5. **Replace media** — `replace_steps_media` for a batch in one demo; image and video steps
+   can be mixed. Video replacement duplicates the video project and its timeline hotspots;
+   image replacement clears the video fields and keeps regular hotspots.
+6. **Re-author hotspots** — `update_hotspots` per step: recompute `x`/`y` from the target's
+   bounds in the new image, set `size` for `Area`, and rewrite the text. `create_hotspots`
+   for a target that has no hotspot yet; `delete_hotspots` for ones that do not belong to
+   the step. Do not duplicate a hotspot set across steps.
+7. **Chapters** — the cover and back cover are chapter steps (`chapter.type: Link`), not
+   demo settings, and they have no media. If either is missing, create it with
+   `create_steps` and `chapterType: "Link"`: cover at position 1, back cover appended (omit
+   position), each with heading, description, and button. Keep the demo family's look
+   (cover `Dark`/`Left`, back cover `Dark`/`Center`, CTA to the console or docs). Never
+   target a chapter step with an image replacement, and never delete the cover/back-cover
+   steps during a refresh.
+8. **Verify, then publish** — export every step image, overlay the hotspot coordinates into
+   a contact sheet, and check each point/area against its target. Confirm the step count
+   equals the number of states, every step has media or a chapter, every hotspot is within
+   0–100, copy matches the new labels, and cover/back cover exist. Publish only after this
+   gate.
+
+### One image, several steps
+
+A single screenshot can legitimately back several consecutive steps when it contains
+several targets. Model it as N steps sharing the image, not one step with N hotspots:
+
+1. Count the actions the frame teaches: N.
+2. Keep the first step as the base; duplicate it N−1 times within the same demo
+   (`copy_steps` with `stepIds`; copies are appended), then move the copies into position.
+   Cross-demo copy imports every step and is not a split tool.
+3. Point every copy at its own capture if the new screenshots were split per state;
+   otherwise keep the shared image.
+4. Re-read the demo for the new step and hotspot ids, then set one action's geometry and
+   copy per copy; delete the inherited hotspots that do not belong to that step.
+5. Verify N steps, one primary hotspot per step, no empty media step.
+
+Reference pattern: the Create Project demo (`cmhivxhnz5zctfatifx1jw34l`) steps 3–6 share
+one 2560×1440 image with four hotspots on Name, Description, Region, and Create Project.
+
+### Do not
+
+- Create a new demo or change its id to refresh it. Docs embed by id; in-place is the
+  contract for the G4 campaign.
+- Replace media without re-checking every hotspot and every piece of copy.
+- Collapse a multi-state screenshot into one step.
+- Drop the cover/back-cover chapter steps.
+- Mix aspect ratios under `Cover`.
+- Copy a demo id from a share link (`?utm_source=link`; see embed hygiene above).
+
 ## Pilot-verified pitfalls (2026-11-30, G4 quick-start on UAT)
 
 | Pitfall | Symptom | Rule that prevents it |
