@@ -1754,6 +1754,21 @@
                         "description": "ロールの任意の説明。"
                       }
                     }
+                  },
+                  "force": {
+                    "type": "boolean",
+                    "description": "Controls whether the role is dropped forcefully.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "控制是否强制删除角色。"
+                      },
+                      "ja-JP": {
+                        "description": "ロールを強制的に削除するかどうかを制御します。"
+                      }
+                    },
+                    "x-added-at": "2.6.x",
+                    "x-last-modified": "2.6.x",
+                    "x-deprecated-since": null
                   }
                 },
                 "required": [

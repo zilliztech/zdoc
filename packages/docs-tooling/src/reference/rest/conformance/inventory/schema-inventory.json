@@ -10,7 +10,7 @@
   "06-database-operations-v2.json": "5a921e66125f",
   "07-index-operations-v2.json": "8d97e93cc78a",
   "08-partition-operations-v2.json": "77c60f81b12a",
-  "09-role-operations-v2.json": "7930c706c338",
+  "09-role-operations-v2.json": "c340dcf7b138",
   "10-resource-group-v2.json": "f3d4eac72970",
   "11-import-operations-v2.json": "32726c8642d6",
   "12-alias-operations-v2.json": "ee3a49401ffb",
@@ -15676,6 +15676,12 @@
        "name": "description",
        "in": "body",
        "type": "string",
+       "required": false
+      },
+      {
+       "name": "force",
+       "in": "body",
+       "type": "boolean",
        "required": false
       }
      ],
