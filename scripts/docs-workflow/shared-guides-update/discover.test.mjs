@@ -241,6 +241,9 @@ test('checks the whole batch against open PRs and verifies precisely the changed
   assert.deepEqual(observedLive,{master:nextMaster,dev:nextDev,source:nextSource})
 
   for (const protectedFile of [
+    'config/guides/en/Variables.json',
+    'config/guides/en/product-names.yaml',
+    'config/guides/en/fragments/note.md',
     'packages/docs-tooling/src/shared-docs/adapters/updates/batch-github.ts',
     'packages/docs-tooling/src/shared-docs/adapters/fake/milvus-docs-reader.ts',
   ]) {

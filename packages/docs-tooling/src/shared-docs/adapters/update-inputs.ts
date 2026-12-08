@@ -35,25 +35,35 @@ export interface UpdateConfiguration {
 export async function readUpdateConfiguration(directory: string, repositoryRoot = process.cwd()): Promise<UpdateConfiguration | { errors: SharedDocsError[] }> {
   const shared = await readSharedDocs(directory, repositoryRoot)
   if ('errors' in shared) return shared
-  const paths = ['source.yaml', 'Variables.json', 'links.yaml', 'product-names.yaml', 'presentation/cloud-sdk-tabs.yaml']
+  const sharedConfigDir = shared.sharedConfigRoot ?? directory
+  const sharedConfigPrefix = shared.sharedConfigPath ?? shared.sharedDocsPath
+  const entries: { file: string; diskPath: string }[] = [
+    { file: groupFile(shared.sharedDocsPath, 'source.yaml'), diskPath: join(directory, 'source.yaml') },
+    { file: groupFile(sharedConfigPrefix, 'Variables.json'), diskPath: join(sharedConfigDir, 'Variables.json') },
+    { file: groupFile(shared.sharedDocsPath, 'links.yaml'), diskPath: join(directory, 'links.yaml') },
+    { file: groupFile(sharedConfigPrefix, 'product-names.yaml'), diskPath: join(sharedConfigDir, 'product-names.yaml') },
+    { file: groupFile(shared.sharedDocsPath, 'presentation/cloud-sdk-tabs.yaml'), diskPath: join(directory, 'presentation/cloud-sdk-tabs.yaml') },
+  ]
   for (const [pageId, page] of shared.pages) {
-    paths.push(`pages/${pageId}/page.yaml`)
-    if (page.lockYaml !== undefined) paths.push(`pages/${pageId}/lock.yaml`)
-    for (const name of page.contentFiles?.keys() ?? []) paths.push(`pages/${pageId}/${name}`)
+    entries.push({ file: groupFile(shared.sharedDocsPath, `pages/${pageId}/page.yaml`), diskPath: join(directory, `pages/${pageId}/page.yaml`) })
+    if (page.lockYaml !== undefined) entries.push({ file: groupFile(shared.sharedDocsPath, `pages/${pageId}/lock.yaml`), diskPath: join(directory, `pages/${pageId}/lock.yaml`) })
+    for (const name of page.contentFiles?.keys() ?? []) entries.push({ file: groupFile(shared.sharedDocsPath, `pages/${pageId}/${name}`), diskPath: join(directory, `pages/${pageId}/${name}`) })
   }
+  entries.sort((a, b) => a.file.localeCompare(b.file))
   const files: InputFile[] = []
-  for (const path of paths.sort()) files.push(fileInput(groupFile(shared.sharedDocsPath, path), await readFile(join(directory, path), 'utf8')))
+  for (const entry of entries) files.push(fileInput(entry.file, await readFile(entry.diskPath, 'utf8')))
   const again = await readSharedDocs(directory, repositoryRoot)
   if ('errors' in again) throw new Error('Shared configuration changed during collection')
   const expected = new Map<string, string>([
-    ['source.yaml', shared.sourceYaml], ['Variables.json', shared.variablesJson],
-    ...[...shared.pages].flatMap(([id, page]) => [[`pages/${id}/page.yaml`, page.pageYaml],
-      ...(page.lockYaml === undefined ? [] : [[`pages/${id}/lock.yaml`, page.lockYaml]]),
-      ...[...(page.contentFiles ?? new Map())].map(([name, content]) => [`pages/${id}/${name}`, content.text])] as [string, string][]),
+    [groupFile(shared.sharedDocsPath, 'source.yaml'), shared.sourceYaml],
+    [groupFile(sharedConfigPrefix, 'Variables.json'), shared.variablesJson],
+    ...[...shared.pages].flatMap(([id, page]) => [[groupFile(shared.sharedDocsPath, `pages/${id}/page.yaml`), page.pageYaml],
+      ...(page.lockYaml === undefined ? [] : [[groupFile(shared.sharedDocsPath, `pages/${id}/lock.yaml`), page.lockYaml]]),
+      ...[...(page.contentFiles ?? new Map())].map(([name, content]) => [groupFile(shared.sharedDocsPath, `pages/${id}/${name}`), content.text])] as [string, string][]),
   ])
-  for (const [path, text] of expected) if (files.find(file => file.file === groupFile(shared.sharedDocsPath, path))?.text !== text) throw new Error('Shared configuration changed during collection')
+  for (const [file, text] of expected) if (files.find(candidate => candidate.file === file)?.text !== text) throw new Error('Shared configuration changed during collection')
   if (comparable(shared) !== comparable(again)) throw new Error('Shared configuration changed during collection')
-  for (const path of paths) if (await readFile(join(directory, path), 'utf8') !== files.find(file => file.file === groupFile(shared.sharedDocsPath, path))!.text) throw new Error('Shared configuration changed during collection')
+  for (const entry of entries) if (await readFile(entry.diskPath, 'utf8') !== files.find(candidate => candidate.file === entry.file)!.text) throw new Error('Shared configuration changed during collection')
   return { sharedDocs: structuredClone(shared), files: immutable(files) }
 }
 
@@ -82,8 +92,9 @@ function createPageObserver(input: ObservationServices, page: Pick<UpdatePageReq
       if (!pageInput) throw new Error(`Unknown shared page: ${page.pageId}`)
       const sourceConfig = parseSourceConfig(shared.sourceYaml)
       if ('errors' in sourceConfig) throw new Error('Expected validated source configuration')
+      const sharedConfigPrefix = shared.sharedConfigPath ?? shared.sharedDocsPath
       for (const [file, text] of [[groupFile(shared.sharedDocsPath, 'source.yaml'), shared.sourceYaml],
-        [groupFile(shared.sharedDocsPath, 'Variables.json'), shared.variablesJson],
+        [groupFile(sharedConfigPrefix, 'Variables.json'), shared.variablesJson],
         [groupFile(shared.sharedDocsPath, `pages/${page.pageId}/page.yaml`), pageInput.pageYaml]] as const) {
         if (!configuration.files.some(input => input.file === file && input.text === text)) throw new Error(`Missing exact local input: ${file}`)
       }

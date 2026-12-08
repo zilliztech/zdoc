@@ -36,6 +36,7 @@ const { parseGroupManual } = require('./shared-docs-manual-decide')
 
 const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')
 const { loadTypeScript } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'load-typescript'))
+const { resolveGuidesSharedConfigSync } = require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'adapters', 'guides-config-paths.cjs'))
 const {
     CloudAdjudicationError,
     adjudication,
@@ -237,15 +238,19 @@ function selectCandidates(items, truth, { groupDir } = {}) {
 
 /** Product-name preflight for one fragment, independent of the build's merged-page check. */
 function productNamePreflight({ groupDir, groupName, manual, candidate }) {
-    const rulesFile = path.join(groupDir, 'product-names.yaml')
+    const resolved = groupName === 'guides'
+        ? resolveGuidesSharedConfigSync({ site: 'en', groupRoot: groupDir })
+        : { configRoot: groupDir, configPath: `shared-docs/${groupName}` }
+    const rulesFile = path.join(resolved.configRoot, 'product-names.yaml')
+    const displayRulesFile = resolved.configPath ? `${resolved.configPath}/product-names.yaml` : `shared-docs/${groupName}/product-names.yaml`
     let text
     try {
         text = fs.readFileSync(rulesFile, 'utf8')
     } catch (error) {
         if (error.code !== 'ENOENT') throw error
-        return { ok: false, reason: `shared-docs/${groupName}/product-names.yaml is absent, so product names cannot be verified` }
+        return { ok: false, reason: `${displayRulesFile} is absent, so product names cannot be verified` }
     }
-    const parsed = parseProductNames(text, { file: `shared-docs/${groupName}/product-names.yaml` })
+    const parsed = parseProductNames(text, { file: displayRulesFile })
     if ('errors' in parsed) return { ok: false, reason: `product-names.yaml does not parse: ${parsed.errors.map(error => error.message).join('; ')}` }
     const file = `shared-docs/${groupName}/content/${candidate.file}`
     const checked = checkProductNames({
@@ -253,7 +258,7 @@ function productNamePreflight({ groupDir, groupName, manual, candidate }) {
         rules: parsed.rules,
         manual: manual.publish?.manual ?? groupName,
         sources: [{ kind: 'content-file', file, text: candidate.content }],
-        rulesFile: `shared-docs/${groupName}/product-names.yaml`,
+        rulesFile: displayRulesFile,
         context: { file },
     })
     if (checked.errors.length > 0) {

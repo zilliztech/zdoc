@@ -23,11 +23,16 @@ function detectGroups() {
   git(['fetch', '--no-tags', 'origin', BASE_SHA])
   const comparisonBase = git(['merge-base', BASE_SHA, SOURCE_SHA]).toString('utf8').trim()
   if (!/^[0-9a-f]{40}$/.test(comparisonBase)) throw new Error('Merge base must be a complete lowercase SHA-1 value')
-  const changedPaths = git(['diff', '--no-renames', '--name-only', '-z', comparisonBase, SOURCE_SHA, '--', 'shared-docs/'])
+  const changedPaths = git(['diff', '--no-renames', '--name-only', '-z', comparisonBase, SOURCE_SHA, '--', 'shared-docs/', 'config/guides/en/'])
   fs.writeFileSync(path.join(RUNNER_TEMP, 'shared-docs-paths'), changedPaths)
   const paths = changedPaths.toString('utf8').split('\0').filter(Boolean)
   const groups = new Set()
   for (const file of paths) {
+    const configMatch = /^config\/guides\/en\/([\s\S]+)$/.exec(file)
+    if (configMatch) {
+      groups.add('guides')
+      continue
+    }
     const match = /^shared-docs\/([^/]+)\/([\s\S]+)$/.exec(file)
     if (!match || !SHARED_DOC_GROUPS.includes(match[1])) {
       fs.appendFileSync(GITHUB_OUTPUT, 'failure_class=content\n')

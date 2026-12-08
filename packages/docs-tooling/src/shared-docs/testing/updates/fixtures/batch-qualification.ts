@@ -107,18 +107,19 @@ export async function rawBatchLifecycleFixture(inputRoot: string, executableRoot
   const target = await git(upstream, 'rev-parse', 'HEAD')
   await git(upstream, 'update-ref', 'refs/remotes/origin/v3.0.x', target)
   const overlay = 'shared-docs/guides'
+  const sharedConfig = 'config/guides/en'
   // Only this disposable owned checkout is configured. Never edit the real source.
   await write(tools, `${overlay}/source.yaml`, 'schema_version: 1\nrepository: https://github.com/milvus-io/milvus-docs\ntrack: v3.0.x\n')
-  await write(tools, `${overlay}/Variables.json`, '{}\n')
+  await write(tools, `${sharedConfig}/Variables.json`, '{}\n')
   await write(tools, `${overlay}/links.yaml`, 'json-field-overview.md: json-field-overview\n')
-  await write(tools, `${overlay}/product-names.yaml`, 'check: [Milvus]\nallow: []\n')
+  await write(tools, `${sharedConfig}/product-names.yaml`, 'check: [Milvus]\nallow: []\n')
   await write(tools, `${overlay}/presentation/cloud-sdk-tabs.yaml`, await readFile(new URL('../../../fixtures/site/cloud-sdk-tabs.yaml', import.meta.url)))
   for (const page of pages) {
     await write(tools, `${overlay}/pages/${page}/page.yaml`, pageYaml(`site/en/${page}.md`, `tutorials/manage-data/${page}`, scenario.mixedTargets && page === 'member-b' ? ['guides'] : ['guides', 'guides-byoc']))
     await write(tools, `${overlay}/pages/${page}/lock.yaml`, `schema_version: 1\ncurrent: ${current}\nnext: ${page === 'member-c' && !scenario.allNoop ? target : current}\n`)
   }
   if (!executableRoot) await git(tools, 'init', '-q', '-b', 'master', '--object-format=sha1', '--template=')
-  await git(tools, 'add', 'shared-docs'); await git(tools, 'commit', '-qm', 'Three configured current Guides pages')
+  await git(tools, 'add', 'shared-docs', 'config/guides/en'); await git(tools, 'commit', '-qm', 'Three configured current Guides pages')
   const master = await git(tools, 'rev-parse', 'HEAD')
   const snapshotPath = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
   const baseToken = 'Ac7xbs2k1ad7bjsCXr0ccHe9nMh', sourceDir = 'packages/docs-tooling/src/lark/meta/sources/guides', reports = 'packages/docs-tooling/src/lark/meta/reports/'

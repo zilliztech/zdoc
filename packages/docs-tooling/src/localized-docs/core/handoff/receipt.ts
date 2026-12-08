@@ -264,7 +264,6 @@ export function validateLocalizedReceipt(
   const requiredSourceFiles = [
     `localized-docs/zh-CN/guides/pages/${value.page}/source.md`,
     `localized-docs/zh-CN/guides/pages/${value.page}/page.yaml`,
-    'localized-docs/zh-CN/guides/Variables.json',
   ]
   for (const requiredPath of requiredSourceFiles) {
     assertCondition(
@@ -272,6 +271,23 @@ export function validateLocalizedReceipt(
       `LocalizedReceipt.inputs.source_files must include "${requiredPath}"`,
     )
   }
+
+  const canonicalVariablesPath = 'config/guides/zh-CN/Variables.json'
+  const legacyVariablesPath = 'localized-docs/zh-CN/guides/Variables.json'
+  const hasCanonicalConfig = [...seenSourcePaths].some(
+    filePath => filePath === canonicalVariablesPath || filePath.startsWith('config/guides/zh-CN/fragments/'),
+  )
+  const hasLegacyConfig = [...seenSourcePaths].some(
+    filePath => filePath === legacyVariablesPath || filePath.startsWith('localized-docs/zh-CN/guides/fragments/'),
+  )
+  assertCondition(
+    !(hasCanonicalConfig && hasLegacyConfig),
+    'SHARED_CONFIG_LEGACY_DRIFT: LocalizedReceipt.inputs.source_files cannot combine canonical config/guides/zh-CN/ and legacy localized-docs/zh-CN/guides/ config paths',
+  )
+  assertCondition(
+    seenSourcePaths.has(canonicalVariablesPath) || seenSourcePaths.has(legacyVariablesPath),
+    `LocalizedReceipt.inputs.source_files must include "${canonicalVariablesPath}" or legacy "${legacyVariablesPath}"`,
+  )
 
   assertNonEmptyText(inputs.md2md_version, 'LocalizedReceipt.inputs.md2md_version')
   assertCondition(

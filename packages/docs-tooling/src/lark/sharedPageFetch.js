@@ -17,6 +17,7 @@ const {resolveManualPublication} = loadTypeScript(path.resolve(__dirname, '../ma
 const {analysisMarkdown} = loadTypeScript(path.resolve(__dirname, '../shared-docs/core/links/anchors.ts'))
 const {parseLock} = loadTypeScript(path.resolve(__dirname, '../shared-docs/core/lock.ts'))
 const renderIdentity = require('./sharedPageRenderIdentity')
+const {detectGuidesLegacyDriftInTree} = require('../shared-docs/adapters/guides-config-paths.cjs')
 const {sharedGroupConfig} = require('./sharedGroups')
 const publicationPath = 'generated/en/manifests/shared-pages/guides/_publication.json'
 const snapshotPath = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
@@ -247,7 +248,13 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
   assertInventory(repositoryRoot, engineFiles)
   const engine = {inventory_sha256: renderIdentity.engineDigest(engineFiles), md2md: renderIdentity.resolveMd2mdVersion()}
   const devPagePaths = renderIdentity.devMdPaths(devFiles)
-  const files = selected.length ? gitInventory(repositoryRoot, masterCommit, [groupConfig.overlayRoot]) : []
+  const files = selected.length
+    ? gitInventory(repositoryRoot, masterCommit, group === 'guides' ? [groupConfig.overlayRoot, 'config/guides/en'] : [groupConfig.overlayRoot])
+    : []
+  if (group === 'guides' && files.length) {
+    const drift = detectGuidesLegacyDriftInTree('en', files.map(entry => entry.path))
+    if (drift.drift) throw Object.assign(new Error(drift.message), {code: 'SHARED_CONFIG_LEGACY_DRIFT'})
+  }
   if (selected.length) assertInventory(repositoryRoot, files)
   const filePathSet = new Set(files.map(entry => entry.path))
   let sharedSourceIndex = null

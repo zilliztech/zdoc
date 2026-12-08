@@ -140,10 +140,15 @@ describe('read-only validation shell contracts', () => {
     expect(result.status).toBe(0); expect(result.outputs.changed).toBe('true'); expect(result.outputs.groups).toBe('["guides"]')
   })
   it('[3-3] deduplicates affected groups across page and group configuration changes', () => {
-    const setup = fixture(); put(setup.repo, 'shared-docs/guides/pages/example/page.yaml', 'changed'); put(setup.repo, 'shared-docs/guides/Variables.json', '{}'); const head = commit(setup.repo)
+    const setup = fixture(); put(setup.repo, 'shared-docs/guides/pages/example/page.yaml', 'changed'); put(setup.repo, 'config/guides/en/Variables.json', '{}'); const head = commit(setup.repo)
     const result = execute(validate, 'validate', 'Detect shared input changes', setup, { SOURCE_SHA: head })
     expect(result.status).toBe(0); expect(result.outputs.groups).toBe('["guides"]')
     expect(readFileSync(join(setup.dir, 'shared-docs-groups'), 'utf8')).toBe('guides\n')
+  })
+  it('[3-3] detects config/guides/en changes as guides group without touching non-guides groups', () => {
+    const setup = fixture(); put(setup.repo, 'config/guides/en/product-names.yaml', 'check: [Milvus]\nallow: []\n'); const head = commit(setup.repo)
+    const result = execute(validate, 'validate', 'Detect shared input changes', setup, { SOURCE_SHA: head })
+    expect(result.status).toBe(0); expect(result.outputs.changed).toBe('true'); expect(result.outputs.groups).toBe('["guides"]')
   })
   it('[3-3] detects node pages and sorts mixed affected groups', () => {
     const setup = fixture()
@@ -228,7 +233,7 @@ describe('read-only validation shell contracts', () => {
   })
   it('[3-3] rebuilds the whole group after a configuration-only change', () => {
     const setup = fixture(); put(setup.repo, 'shared-docs/guides/pages/unchanged/page.yaml'); const base = commit(setup.repo)
-    put(setup.repo, 'shared-docs/guides/Variables.json', '{}'); const head = commit(setup.repo)
+    put(setup.repo, 'config/guides/en/Variables.json', '{}'); const head = commit(setup.repo)
     const detected = execute(validate, 'validate', 'Detect shared input changes', setup, { BASE_SHA: base, SOURCE_SHA: head })
     expect(detected.status).toBe(0); expect(detected.outputs.groups).toBe('["guides"]')
     stub(setup, 'pnpm', '#!/bin/sh\nset -eu\ntest "$5" = shared-docs/guides\ntest -f "$5/pages/example/page.yaml"\ntest -f "$5/pages/unchanged/page.yaml"\nprintf "%s\\n" "$*" > "$RUNNER_TEMP/pnpm-args"\n')

@@ -38,10 +38,11 @@ async function fixture(t, {pages = ['sample', 'sibling'], old = true, active = f
   await git(repo, 'add', '.'); await git(repo, 'commit', '--quiet', '-m', 'Pinned synthetic source')
   const upstreamCommit = await git(repo, 'rev-parse', 'HEAD')
   const config = 'shared-docs/guides'
+  const sharedConfig = 'config/guides/en'
   await write(repositoryRoot, `${config}/source.yaml`, 'schema_version: 1\nrepository: https://github.com/milvus-io/milvus-docs\ntrack: release/docs\n')
-  await write(repositoryRoot, `${config}/Variables.json`, JSON.stringify({example_endpoint: 'https://endpoint.example.test', example_token: 'EXAMPLE_TOKEN'}))
+  await write(repositoryRoot, `${sharedConfig}/Variables.json`, JSON.stringify({example_endpoint: 'https://endpoint.example.test', example_token: 'EXAMPLE_TOKEN'}))
   await write(repositoryRoot, `${config}/links.yaml`, '{}\n')
-  await write(repositoryRoot, `${config}/product-names.yaml`, 'check: [Milvus, "localhost:19530"]\nallow: []\n')
+  await write(repositoryRoot, `${sharedConfig}/product-names.yaml`, 'check: [Milvus, "localhost:19530"]\nallow: []\n')
   await write(repositoryRoot, `${config}/presentation/cloud-sdk-tabs.yaml`, fs.readFileSync(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/fixtures/site/cloud-sdk-tabs.yaml')))
   for (const page of pages) {
     const sitePath = realDocParent ? `tutorials/manage-data/schema-best-practices/${page}` : `tutorials/manage-data/${page}`
@@ -404,7 +405,7 @@ async function runReplay({evidenceRoot, exactBaseline = false, comparisonBaselin
     assert.match(reader, /\[Read 1\]\(\.\/sample#current-heading\)/)
   }
   const oldReceipt = fs.readFileSync(path.join(options.baselineRoot, publication.MANIFEST, 'sample.json'))
-  await write(options.repositoryRoot, 'shared-docs/guides/Variables.json', JSON.stringify({example_endpoint: 'https://changed.example.test', example_token: 'CHANGED_TOKEN'}))
+  await write(options.repositoryRoot, 'config/guides/en/Variables.json', JSON.stringify({example_endpoint: 'https://changed.example.test', example_token: 'CHANGED_TOKEN'}))
   await git(options.repositoryRoot, 'add', '.'); await git(options.repositoryRoot, 'commit', '--quiet', '-m', 'Cloud variables only')
   options.masterCommit = await git(options.repositoryRoot, 'rev-parse', 'HEAD')
   await prepare(options, {unknown: true}); await regenerate(options)

@@ -27,6 +27,7 @@ import { createGuidesReadSession, type GitFile } from './guides-read-session'
 import { isMilvusPagePath, milvusPageMetadata } from '../links-input'
 import type { LinkInputReader } from '../links-input'
 import { MilvusDocsReaderError } from '../reader-errors'
+import { resolvePinnedGuidesPathsFromTree } from '../guides-config'
 import { getHistoricalRenderView, isHistoricalRenderPoint, loadHistoricalRenderRules } from './historical-render'
 
 const toolingRoot = fileURLToPath(new URL('../../../../../../', import.meta.url))
@@ -66,8 +67,16 @@ const equal = (a: unknown, b: unknown) => Buffer.from(canonicalBytes(a)).equals(
 const json = (value: unknown) => JSON.stringify(value, null, 2) + '\n'
 const clean = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 const tree = (entries: MaterialFile[]): MaterialTree => ({ entries: entries.sort((a, b) => compareUtf8(a.path, b.path)) })
-function consumedConfigurationPaths(id: string, pageIds: readonly string[], contentNames: Iterable<string>): Set<string> {
-  const paths = new Set(['source.yaml', 'Variables.json', 'links.yaml', 'product-names.yaml', 'presentation/cloud-sdk-tabs.yaml'].map(path => `shared-docs/guides/${path}`))
+function consumedConfigurationPaths(
+  id: string,
+  pageIds: readonly string[],
+  contentNames: Iterable<string>,
+  sharedConfigBase = 'config/guides/en',
+): Set<string> {
+  const paths = new Set([
+    ...['source.yaml', 'links.yaml', 'presentation/cloud-sdk-tabs.yaml'].map(path => `shared-docs/guides/${path}`),
+    ...['Variables.json', 'product-names.yaml'].map(path => `${sharedConfigBase}/${path}`),
+  ])
   // All page mappings seed the registry; only this page's referenced content is otherwise consumed.
   for (const pageId of pageIds) paths.add(`shared-docs/guides/pages/${pageId}/page.yaml`)
   for (const name of contentNames) paths.add(`shared-docs/guides/pages/${id}/${name}`)
@@ -153,19 +162,22 @@ export async function collectGuidesWithDependencies(data: GuidesCollectionReques
     if (measuredPilot) await verifyMeasuredPin()
     else if (await resolveCommit(toolingRoot) !== request.trustedTools) throw new Error('Trusted tools pin differs from executing committed checkout')
     if (b1.pins.master !== request.configSnapshot || b1.pins.dev !== request.dev) throw new Error('B1 execution pins unavailable or mismatched')
-    await exportTree(request.repositoryRoot, request.configSnapshot, ['shared-docs/guides'], temporary)
-    const configFiles = await reads.inventory(request.repositoryRoot, request.configSnapshot, ['shared-docs/guides'])
+    await exportTree(request.repositoryRoot, request.configSnapshot, ['shared-docs/guides', 'config/guides/en'], temporary)
+    const configFiles = await reads.inventory(request.repositoryRoot, request.configSnapshot, ['shared-docs/guides', 'config/guides/en'])
+    const pinnedConfigPaths = resolvePinnedGuidesPathsFromTree('en', configFiles.map(file => file.path))
     const ids = sorted(configFiles.map(file => /^shared-docs\/guides\/pages\/([^/]+)\//.exec(file.path)?.[1]).filter((id): id is string => !!id))
     for (const requested of request.pages.filter(page => !ids.includes(page))) operationHold({ kind: 'guides-page', group: 'guides', pageId: requested }, 'Requested page is absent from the committed configured inventory')
     const loaded = await readReportConfiguration(join(temporary, 'shared-docs/guides'), temporary, ids)
     if ('errors' in loaded) throw new Error(`Committed group configuration unavailable: ${JSON.stringify(loaded.errors)}`)
     let comparisonConfiguration: UpdateConfiguration | null = null
     let comparisonFiles: GitFile[] = [], comparisonIds: string[] = []
+    let comparisonPinnedConfigPaths: ReturnType<typeof resolvePinnedGuidesPathsFromTree> | null = null
     if (request.comparisonConfig !== null) {
       const directory = join(temporary, 'comparison')
-      comparisonFiles = await reads.inventory(request.repositoryRoot, request.comparisonConfig, ['shared-docs/guides'])
+      comparisonFiles = await reads.inventory(request.repositoryRoot, request.comparisonConfig, ['shared-docs/guides', 'config/guides/en'])
+      comparisonPinnedConfigPaths = resolvePinnedGuidesPathsFromTree('en', comparisonFiles.map(file => file.path))
       comparisonIds = sorted(comparisonFiles.map(file => /^shared-docs\/guides\/pages\/([^/]+)\//.exec(file.path)?.[1]).filter((id): id is string => !!id))
-      await exportTree(request.repositoryRoot, request.comparisonConfig, ['shared-docs/guides'], directory)
+      await exportTree(request.repositoryRoot, request.comparisonConfig, ['shared-docs/guides', 'config/guides/en'], directory)
       const previous = await readReportConfiguration(join(directory, 'shared-docs/guides'), directory, comparisonIds)
       if ('errors' in previous) throw new Error(`Committed comparison configuration unavailable: ${JSON.stringify(previous.errors)}`)
       comparisonConfiguration = previous.configuration
@@ -234,7 +246,7 @@ export async function collectGuidesWithDependencies(data: GuidesCollectionReques
           sourceMaterial.push(tree([...materials, { path: 'inventories/guides-source-discovery.json', sha256: discoveryRef.sha256, bytes: discoveryRef.bytes }]))
         }
         const relevantConfig: MaterialFile[] = []
-        const consumedConfig = consumedConfigurationPaths(id, ids, page.contentFiles?.keys() ?? [])
+        const consumedConfig = consumedConfigurationPaths(id, ids, page.contentFiles?.keys() ?? [], pinnedConfigPaths.baseDir)
         for (const file of configFiles.filter(file => consumedConfig.has(file.path))) {
           const bytes = (await reads.readCommitted(request.repositoryRoot, configFiles, file.path))!, ref = retain(bytes)
           relevantConfig.push({ path: file.path, sha256: ref.sha256, bytes: ref.bytes })
@@ -266,7 +278,7 @@ export async function collectGuidesWithDependencies(data: GuidesCollectionReques
         const configurationChanges: UpdateReportEnvelope['configurationChanges'] = []
         if (comparisonConfiguration !== null) {
           const previousPage = comparisonConfiguration.sharedDocs.pages.get(id)
-          const previousConsumed = consumedConfigurationPaths(id, comparisonIds, previousPage?.contentFiles?.keys() ?? [])
+          const previousConsumed = consumedConfigurationPaths(id, comparisonIds, previousPage?.contentFiles?.keys() ?? [], comparisonPinnedConfigPaths?.baseDir ?? pinnedConfigPaths.baseDir)
           for (const path of sorted([...consumedConfig, ...previousConsumed])) {
             const before = await reads.readCommitted(request.repositoryRoot, comparisonFiles, path), after = await reads.readCommitted(request.repositoryRoot, configFiles, path)
             if (before === null && after === null) continue
@@ -535,9 +547,15 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
     await resolveCommit(request.devRepository, request.pins.dev)
     if (!replay && await resolveCommit(toolingRoot) !== request.pins.trustedTools) throw Error('BATCH_TOOLS_PIN_INVALID')
     const configRoot = join(temporary, 'master'), devRoot = join(temporary, 'dev')
-    await exportBatchTree(repositoryRoot, request.pins.master, ['shared-docs/guides'], configRoot, temporary)
-    const configFiles = await reads.inventory(repositoryRoot, request.pins.master, ['shared-docs/guides'])
-    if (!equal(configFiles, await configProof.inventory(request.pins.master, 'shared-docs/guides'))) throw Error('BATCH_CONFIG_INVENTORY_INVALID')
+    await exportBatchTree(repositoryRoot, request.pins.master, ['shared-docs/guides', 'config/guides/en'], configRoot, temporary)
+    const configFiles = (await reads.inventory(repositoryRoot, request.pins.master, ['shared-docs/guides', 'config/guides/en']))
+      .sort((a, b) => compareUtf8(a.path, b.path))
+    const proofConfig = [
+      ...await configProof.inventory(request.pins.master, 'shared-docs/guides'),
+      ...await configProof.inventory(request.pins.master, 'config/guides/en'),
+    ].sort((a, b) => compareUtf8(a.path, b.path))
+    if (!equal(configFiles, proofConfig)) throw Error('BATCH_CONFIG_INVENTORY_INVALID')
+    const pinnedBatchConfig = resolvePinnedGuidesPathsFromTree('en', configFiles.map(file => file.path))
     const ids = sorted(configFiles.map(f => /^shared-docs\/guides\/pages\/([^/]+)\/page.yaml$/.exec(f.path)?.[1]).filter((id): id is string => !!id))
     const loaded = await readReportConfiguration(join(configRoot, 'shared-docs/guides'), configRoot, ids)
     if ('errors' in loaded || loaded.pageErrors.size || !ids.includes(request.pageId)) throw Error('MASTER_REGISTRY_INVALID')
@@ -671,7 +689,7 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
       const entry = configFiles.find(file => file.path === path)
       return entry && configBlobs.get(entry.oid)
     }
-    const variables = configBytesAt('shared-docs/guides/Variables.json')
+    const variables = configBytesAt(pinnedBatchConfig.variablesPath)
     const pageYaml = configBytesAt(`shared-docs/guides/pages/${request.pageId}/page.yaml`)
     const eligibleConfig = pageYaml && variables &&
       contract.batchEquivalentPageConfig(request.pageId, configured.sourceFile, configured.targets, configFiles, pageYaml)
@@ -1034,7 +1052,7 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
     })
     const includeDetail = replay !== undefined || contract.isIsolatedBatchCandidateOrigin(request.origin)
     const detailRef = includeDetail && object(contract.BatchMaterialDetailSchema.parse({kind: 'guides-batch-material-detail-v1', pageId: request.pageId,
-      configPaths: sorted([...consumedConfigurationPaths(request.pageId, ids, loaded.configuration.sharedDocs.pages.get(request.pageId)!.contentFiles?.keys() ?? [])]),
+      configPaths: sorted([...consumedConfigurationPaths(request.pageId, ids, loaded.configuration.sharedDocs.pages.get(request.pageId)!.contentFiles?.keys() ?? [], pinnedBatchConfig.baseDir)]),
       targets: fixed.candidateNext.targets, observations: observations.map((o, i) => ({role: contract.batchRoles[i], commit: o.commit,
         buildLock: o.buildLock, engine: o.engine, localInputs: contract.batchSorted(o.localInputs, f => f.file), blocks: o.blocks,
         diagnosticsRef: object({errors: o.errors.map(normalizeDiagnostic), rawErrors: o.rawErrors.map(normalizeDiagnostic), reasons: []})}))}))

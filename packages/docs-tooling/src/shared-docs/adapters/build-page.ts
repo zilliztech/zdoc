@@ -38,6 +38,9 @@ export interface BuildPageInputFiles { pageYaml: string; lockYaml?: string; conf
   channel?: 'next' | 'retire-in-next' }
 export interface SharedDocsInputs {
   sharedDocsPath?: string
+  sharedConfigPath?: string
+  sharedConfigRoot?: string
+  hasFragmentsDir?: boolean
   sourceYaml: string
   sourceConfig: SourceConfig
   variablesJson: string
@@ -285,7 +288,7 @@ async function productSources(version: InspectedChannel, source: string, shared:
       if (name === undefined) throw new Error(`Missing used variable: ${key}`)
       value = (value as Record<string, unknown>)[name]
     }
-    sources.push({ kind: 'variable', file: groupFile(shared.sharedDocsPath, 'Variables.json'), key, text: String(value) })
+    sources.push({ kind: 'variable', file: groupFile(shared.sharedConfigPath ?? shared.sharedDocsPath, 'Variables.json'), key, text: String(value) })
   }
   return sources
 }
@@ -622,7 +625,7 @@ async function generatePage(input: BuildPageInput, adaptChannel: ChannelAdapter,
     }
     const sources = { current: current.sources, next: next.sources }
     const checked = checkProductNames({ mdx: mdx.mdx, rules: shared.productNames, manual: target.manual,
-      sources: [...sources.current, ...sources.next], rulesFile: groupFile(shared.sharedDocsPath, 'product-names.yaml'), context: location })
+      sources: [...sources.current, ...sources.next], rulesFile: groupFile(shared.sharedConfigPath ?? shared.sharedDocsPath, 'product-names.yaml'), context: location })
     if (checked.errors.length) {
       errors.push(...attributeProductErrors(checked.errors, mdx.mdx, merged, sources, shared.productNames, dev.fetch?.channel, location))
       continue

@@ -31,8 +31,8 @@ function makeValidReceipt(overrides: Partial<LocalizedReceipt> = {}): LocalizedR
       source_files: [
         { path: 'localized-docs/zh-CN/guides/pages/delete-entities/source.md', sha256: SHA_1 },
         { path: 'localized-docs/zh-CN/guides/pages/delete-entities/page.yaml', sha256: SHA_2 },
-        { path: 'localized-docs/zh-CN/guides/Variables.json', sha256: SHA_3 },
-        { path: 'localized-docs/zh-CN/guides/fragments/cn-tip.md', sha256: SHA_4 },
+        { path: 'config/guides/zh-CN/Variables.json', sha256: SHA_3 },
+        { path: 'config/guides/zh-CN/fragments/cn-tip.md', sha256: SHA_4 },
       ],
       md2md_version: '1.3.0',
       navigation_digest: SHA_5,
@@ -145,6 +145,12 @@ describe('localized-docs handoff receipt & path isolation', () => {
       ['missing source.md', r => { r.inputs.source_files = r.inputs.source_files.slice(1) }],
       ['missing page.yaml', r => { r.inputs.source_files.splice(1, 1) }],
       ['missing Variables.json', r => { r.inputs.source_files.splice(2, 1) }],
+      ['mixed canonical and legacy Variables.json (SHARED_CONFIG_LEGACY_DRIFT)', r => {
+        r.inputs.source_files.push({ path: 'localized-docs/zh-CN/guides/Variables.json', sha256: SHA_3 })
+      }],
+      ['mixed canonical Variables.json with legacy fragment (SHARED_CONFIG_LEGACY_DRIFT)', r => {
+        r.inputs.source_files.push({ path: 'localized-docs/zh-CN/guides/fragments/legacy.md', sha256: SHA_4 })
+      }],
       ['duplicate source_files path', r => { r.inputs.source_files.push({ ...r.inputs.source_files[0] }) }],
       ['traversal in source_files', r => { r.inputs.source_files.push({ path: '../secret.md', sha256: SHA_1 }) }],
       ['bad source file sha256', r => { r.inputs.source_files[0].sha256 = 'not-a-sha' }],
@@ -167,6 +173,16 @@ describe('localized-docs handoff receipt & path isolation', () => {
       mutate(candidate)
       expect(() => validateLocalizedReceipt(candidate), label).toThrow()
     }
+
+    // Pre-migration legacy receipts remain valid during dual-period compatibility
+    const legacyReceipt = makeValidReceipt()
+    legacyReceipt.inputs.source_files = [
+      { path: 'localized-docs/zh-CN/guides/pages/delete-entities/source.md', sha256: SHA_1 },
+      { path: 'localized-docs/zh-CN/guides/pages/delete-entities/page.yaml', sha256: SHA_2 },
+      { path: 'localized-docs/zh-CN/guides/Variables.json', sha256: SHA_3 },
+      { path: 'localized-docs/zh-CN/guides/fragments/cn-tip.md', sha256: SHA_4 },
+    ]
+    expect(() => validateLocalizedReceipt(legacyReceipt)).not.toThrow()
 
     // Expectation mismatches
     expect(() => validateLocalizedReceipt(makeValidReceipt(), { page: 'other-page' })).toThrow(/page mismatch/)

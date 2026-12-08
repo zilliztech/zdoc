@@ -12,7 +12,7 @@ function checkSeverity(value: Record<string, unknown>, path: (string | number)[]
 
 export function parseProductNames(yamlText: string, context: DiagnosticContext):
   { rules: ProductNameRules } | { errors: SharedDocsError[] } {
-  const location = { ...context, file: context.file ?? 'shared-docs/guides/product-names.yaml' }
+  const location = { ...context, file: context.file ?? 'config/guides/en/product-names.yaml' }
   const code = 'PRODUCT_NAMES_INVALID'
   const parsed = parseYaml(yamlText, code, location)
   if ('errors' in parsed) return parsed

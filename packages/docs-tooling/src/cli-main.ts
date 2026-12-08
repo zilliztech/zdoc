@@ -347,13 +347,14 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
     if (argv[1] === 'build') {
       const options = parseOptions(argv.slice(2));
       for (const key of Object.keys(options)) {
-        if (!['sharedDocs', 'repo', 'dev', 'out', 'page', 'imageTimeout', 'requireRegisteredContent'].includes(key)) throw new Error(`Unknown build option: --${key}`);
+        if (!['sharedDocs', 'repo', 'dev', 'out', 'page', 'imageTimeout', 'requireRegisteredContent', 'sharedConfig'].includes(key)) throw new Error(`Unknown build option: --${key}`);
       }
       const {runBuild} = await import('./shared-docs/commands/build.ts');
       process.exitCode = await runBuild({sharedDocs: requiredOption(options, 'sharedDocs'), repo: requiredOption(options, 'repo'),
         dev: requiredOption(options, 'dev'), out: requiredOption(options, 'out'),
         page: options.page === undefined ? undefined : requiredOption(options, 'page'),
         requireRegisteredContent: options.requireRegisteredContent === true,
+        sharedConfig: options.sharedConfig === undefined ? undefined : requiredOption(options, 'sharedConfig'),
         imageTimeout: options.imageTimeout === undefined ? undefined : Number(requiredOption(options, 'imageTimeout'))}, text => process.stdout.write(text), {repositoryRoot});
       return true;
     }
@@ -419,11 +420,12 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
     if (argv[1] !== 'inspect') throw new Error('shared-docs action must be inspect, links-seed, build, lock, adopt-variant, update, promote, upload-images, cloud-discover or promote-guides');
     const options = parseOptions(argv.slice(2));
     for (const key of Object.keys(options)) {
-      if (!['sharedDocs', 'page', 'repo'].includes(key)) throw new Error(`Unknown inspect option: --${key}`);
+      if (!['sharedDocs', 'page', 'repo', 'sharedConfig'].includes(key)) throw new Error(`Unknown inspect option: --${key}`);
     }
     const {runInspect} = await import('./shared-docs/commands/inspect.ts');
     process.exitCode = await runInspect({sharedDocs: requiredOption(options, 'sharedDocs'), page: requiredOption(options, 'page'),
-      repo: requiredOption(options, 'repo')}, text => process.stdout.write(text), repositoryRoot);
+      repo: requiredOption(options, 'repo'),
+      sharedConfig: options.sharedConfig === undefined ? undefined : requiredOption(options, 'sharedConfig')}, text => process.stdout.write(text), repositoryRoot);
     return true;
   }
   if (argv[0] === 'localized-docs') {
@@ -432,7 +434,7 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
       try {
         options = parseOptions(argv.slice(2));
         for (const key of Object.keys(options)) {
-          if (!['root', 'page'].includes(key)) throw new Error(`Unknown localized-docs check option: --${key}`);
+          if (!['root', 'page', 'sharedConfig'].includes(key)) throw new Error(`Unknown localized-docs check option: --${key}`);
           requiredOption(options, key);
         }
         requiredOption(options, 'root');
@@ -441,6 +443,8 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
       process.exitCode = await runCheck({
         root: String(options.root),
         ...(options.page !== undefined ? {page: String(options.page)} : {}),
+        ...(options.sharedConfig !== undefined ? {sharedConfig: String(options.sharedConfig)} : {}),
+        repositoryRoot,
       }, text => process.stdout.write(text), text => process.stderr.write(text));
       return true;
     }
@@ -449,7 +453,7 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
       try {
         options = parseOptions(argv.slice(2));
         for (const key of Object.keys(options)) {
-          if (!['root', 'out', 'page'].includes(key)) throw new Error(`Unknown localized-docs build option: --${key}`);
+          if (!['root', 'out', 'page', 'sharedConfig'].includes(key)) throw new Error(`Unknown localized-docs build option: --${key}`);
           requiredOption(options, key);
         }
         requiredOption(options, 'root');
@@ -460,6 +464,8 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
         root: String(options.root),
         out: String(options.out),
         ...(options.page !== undefined ? {page: String(options.page)} : {}),
+        ...(options.sharedConfig !== undefined ? {sharedConfig: String(options.sharedConfig)} : {}),
+        repositoryRoot,
       }, text => process.stdout.write(text), text => process.stderr.write(text));
       return true;
     }
@@ -482,6 +488,7 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
           'updatedAt',
           'styleGuide',
           'localeContractRoot',
+          'sharedConfig',
         ];
         for (const key of Object.keys(options)) {
           if (!allowed.includes(key)) throw new Error(`Unknown localized-docs draft option: --${key}`);
@@ -508,6 +515,7 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
         ...(options.updatedAt !== undefined ? {updatedAt: String(options.updatedAt)} : {}),
         ...(options.styleGuide !== undefined ? {styleGuide: String(options.styleGuide)} : {}),
         ...(options.localeContractRoot !== undefined ? {localeContractRoot: String(options.localeContractRoot)} : {}),
+        ...(options.sharedConfig !== undefined ? {sharedConfig: String(options.sharedConfig)} : {}),
       }, text => process.stdout.write(text), text => process.stderr.write(text), repositoryRoot);
       return true;
     }
@@ -518,7 +526,7 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
         options = parsePrCheckArgs(argv.slice(2));
       } catch (error) { process.stderr.write(`${String(error)}\n`); process.exitCode = 2; return true; }
       const {runPrCheck} = await import('./localized-docs/commands/pr-check.ts');
-      process.exitCode = await runPrCheck(options, text => process.stdout.write(text), text => process.stderr.write(text));
+      process.exitCode = await runPrCheck({...options, repositoryRoot}, text => process.stdout.write(text), text => process.stderr.write(text));
       return true;
     }
     if (argv[1] === 'bootstrap') {

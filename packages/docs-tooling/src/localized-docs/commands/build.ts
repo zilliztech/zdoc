@@ -17,6 +17,8 @@ export interface BuildOptions {
   root: string
   out: string
   page?: string
+  sharedConfig?: string
+  repositoryRoot?: string
 }
 
 export async function runBuild(
@@ -32,14 +34,19 @@ export async function runBuild(
     }
     await validateOutputDirectoryState(resolvedOut)
 
-    const group = await readLocalizedGroup({ root: options.root, page: options.page })
-    if (pathsOverlap(resolvedOut, group.realRoot)) {
+    const group = await readLocalizedGroup({
+      root: options.root,
+      page: options.page,
+      sharedConfigRoot: options.sharedConfig,
+      repositoryRoot: options.repositoryRoot,
+    })
+    if (pathsOverlap(resolvedOut, group.realRoot) || pathsOverlap(resolvedOut, group.sharedConfigRoot)) {
       throw new Error(`Output directory must not overlap localized-docs root: ${resolvedOut}`)
     }
 
     const errors: LocalizedDocsError[] = [...group.errors]
     const preprocessAdapter = createLocalizedPreprocessAdapter({
-      groupRoot: group.realRoot,
+      groupRoot: group.sharedConfigRoot,
       hasFragmentsDir: group.hasFragmentsDir,
     })
 

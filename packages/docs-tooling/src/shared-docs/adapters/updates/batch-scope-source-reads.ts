@@ -55,7 +55,10 @@ export async function observeBatchScopeSourceReads(options: {zdocRepository: str
   const open = (path: string) => BatchGitStore.open(path, budget).catch(() => undefined)
   const zdoc = await open(options.zdocRepository), source = await open(options.sourceRepository)
   if (!zdoc || !source || !await zdoc.rootTree(pins.dev).catch(() => undefined)) return finish()
-  const variablesBlob = await zdoc.file(pins.master, `${guidesRegistryRoot}/Variables.json`).catch(() => undefined)
+  const canonicalVariables = await zdoc.file(pins.master, 'config/guides/en/Variables.json').catch(() => undefined)
+  const legacyVariables = await zdoc.file(pins.master, `${guidesRegistryRoot}/Variables.json`).catch(() => undefined)
+  if (canonicalVariables && legacyVariables) return finish()
+  const variablesBlob = canonicalVariables ?? legacyVariables
   if (!variablesBlob || variablesBlob.bytes.length > maxRootBytes) return finish()
   let variables: ReturnType<typeof parseVariables>
   try { variables = parseVariables(utf8.decode(variablesBlob.bytes)) } catch { return finish() }
