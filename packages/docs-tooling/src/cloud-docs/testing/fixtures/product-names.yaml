@@ -1,0 +1,6 @@
+check:
+  - ForbiddenLegacyProduct
+  - text: NoticeTerm
+    severity: warning
+allow:
+  - Allowed Product Phrase

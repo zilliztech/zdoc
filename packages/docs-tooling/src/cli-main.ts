@@ -568,6 +568,58 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
     process.exitCode = 2;
     return true;
   }
+  if (argv[0] === 'cloud-docs') {
+    if (argv[1] === 'check') {
+      let options: import('./cloud-docs/commands/check.ts').CheckOptions;
+      try {
+        const {parseCloudCheckArgs} = await import('./cloud-docs/commands/check.ts');
+        options = parseCloudCheckArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runCheck} = await import('./cloud-docs/commands/check.ts');
+      process.exitCode = await runCheck(options);
+      return true;
+    }
+    if (argv[1] === 'build') {
+      let options: import('./cloud-docs/commands/build.ts').BuildOptions;
+      try {
+        const {parseCloudBuildArgs} = await import('./cloud-docs/commands/build.ts');
+        options = parseCloudBuildArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runBuild} = await import('./cloud-docs/commands/build.ts');
+      process.exitCode = await runBuild(options);
+      return true;
+    }
+    process.stderr.write('Error: cloud-docs action must be check or build\n');
+    process.exitCode = 2;
+    return true;
+  }
+  if (argv[0] === 'image') {
+    if (argv[1] === 'upload') {
+      let options: import('./cloud-docs/commands/image-upload.ts').ImageUploadCliOptions;
+      try {
+        const {parseImageUploadArgs} = await import('./cloud-docs/commands/image-upload.ts');
+        options = parseImageUploadArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runImageUpload} = await import('./cloud-docs/commands/image-upload.ts');
+      process.exitCode = await runImageUpload(options);
+      return true;
+    }
+    process.stderr.write('Error: image action must be upload\n');
+    process.exitCode = 2;
+    return true;
+  }
   if (argv[0] === 'validate-publication-provider') {
     const options = parseOptions(argv.slice(1));
     const site = requiredOption(options, 'site');
