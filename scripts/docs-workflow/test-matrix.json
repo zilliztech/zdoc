@@ -1179,29 +1179,23 @@
       "paths": [
         "content/en/byoc/tutorials/**",
         "content/en/guides/tutorials/**",
-        "content/en/reference/cli/cli/**",
         "content/en/reference/api/cpp/cpp/**",
         "content/en/reference/api/go/go/v2/**",
         "content/en/reference/api/java/java/v2/**",
-        "content/en/reference/api/nodejs/nodejs/**",
         "content/en/reference/api/python/python/**",
         "content/zh-CN/byoc/tutorials/**",
         "content/zh-CN/guides/tutorials/**",
         "content/zh-CN/onpremise/**",
-        "generated/en/sidebars/cli.sidebar.js",
         "generated/en/sidebars/go.sidebar.js",
-        "generated/en/sidebars/guides.sidebar.js",
         "generated/en/sidebars/guides-byoc.sidebar.js",
+        "generated/en/sidebars/guides.sidebar.js",
         "generated/en/sidebars/java.sidebar.js",
-        "generated/en/sidebars/node.sidebar.js",
         "generated/en/sidebars/python.sidebar.js",
-        "generated/zh-CN/sidebars/guides.sidebar.js",
         "generated/zh-CN/sidebars/guides-byoc.sidebar.js",
-        "generated/en/manifests/lark-revisions/cli.json",
+        "generated/zh-CN/sidebars/guides.sidebar.js",
         "generated/en/manifests/lark-revisions/go.json",
         "generated/en/manifests/lark-revisions/guides.json",
         "generated/en/manifests/lark-revisions/java.json",
-        "generated/en/manifests/lark-revisions/node.json",
         "generated/en/manifests/lark-revisions/python.json",
         "generated/en/manifests/reference.json",
         "generated/zh-CN/manifests/guides-source-publication.json"
@@ -1216,26 +1210,32 @@
         "pnpm build:en",
         "pnpm build:zh-CN"
       ],
-      "reason": "Fetch-group evidence (Lark-fetched English and Chinese Guides, English SDK Reference, Chinese on-premise) is validated through per-site revision inventories and the Chinese Guides source publication manifest; path set mirrors the evidenceGroups authority."
+      "reason": "Fetch-group evidence (Lark-fetched English and Chinese Guides, Chinese on-premise, and the English cpp/go/java/python SDK Reference — node left the Lark family for shared-docs and cli moved to spec-derived) is validated through per-site revision inventories and the Chinese Guides source publication manifest; the path set is the master-side subset of the evidenceGroups authority (dev-only generated cpp/on-premise files do not exist on master)."
     },
     {
       "id": "evidence-rest-derivation",
       "paths": [
         "content/en/reference/api/restful/restful/**",
+        "content/en/reference/cli/cli/**",
         "content/zh-CN/reference/api/restful/restful/**",
+        "content/zh-CN/reference/cli/cli/**",
         "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful/**",
+        "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli/**",
+        "generated/en/sidebars/cli.sidebar.js",
         "generated/en/sidebars/restful.sidebar.js",
+        "generated/zh-CN/sidebars/cli.sidebar.js",
         "generated/zh-CN/sidebars/restful.sidebar.js"
       ],
       "focusedTests": [
-        "pnpm test:rest-publication-contract"
+        "pnpm test:rest-publication-contract",
+        "pnpm test:cli-publication-contract"
       ],
       "harnesses": [],
       "gates": [
         "pnpm build:en",
         "pnpm build:zh-CN"
       ],
-      "reason": "Spec-derived REST output for en, zh-CN, and the docusaurus-i18n ja-JP lane is anchored by per-locale derivation manifests validated through the REST publication contract and build provenance; path set mirrors the evidenceGroups authority."
+      "reason": "Spec-derived REST and CLI output for en, zh-CN, and the docusaurus-i18n ja-JP lane is anchored by per-locale derivation manifests validated through the REST/CLI publication contracts and build provenance; the path set is the master-side subset of the evidenceGroups authority (the derivation manifests are candidate-derived and do not exist on master)."
     },
     {
       "id": "evidence-translation-publication",
@@ -1256,7 +1256,7 @@
         "pnpm build:en",
         "pnpm build:zh-CN"
       ],
-      "reason": "Translation-group state (Chinese Reference, Japanese Guides/SDK Reference, and their manifests) is exercised through the translation suite and localization input inventory; manifest provenance itself is validated on the dev translation baseline through the fastpath precheck because validate-reference requires the declared source snapshot; path set mirrors the evidenceGroups authority."
+      "reason": "Translation-group state (Chinese Reference, Japanese Guides/SDK Reference, and their manifests) is exercised through the translation suite and localization input inventory; manifest provenance itself is validated on the dev translation baseline through the fastpath precheck because validate-reference requires the declared source snapshot; the path set is the master-side subset of the evidenceGroups authority (the ja-JP manifest is produced by the dev Translation lane and never lands on the master tree)."
     },
     {
       "id": "translation-fastpath-precheck",
