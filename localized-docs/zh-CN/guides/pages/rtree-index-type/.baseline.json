@@ -4,49 +4,102 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "rtree-index-type",
-    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/rtree-index-type.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/rtree-index-type.json",
-    "file_sha256": "15a46fa860f767e8a90ea9527c6584ceeeafe42c45f11948cf594732f4ee09ea",
+    "file_sha256": "2cb9ddca61fab12849a5696456c3c2861d7e325c8ccc97ecc0907ef40134d672",
     "channels": {
-      "current_sha256": "e153a2d2f30dcf2e51c486821764fdbf7b60bc940784ec85e56091cbab7c8aea",
+      "current_sha256": "35c058236e836abcf75435777453359e456d5452f547065640bb030704d1136f",
       "next_sha256": "8bed5cdac823a86af8c1f3e79d1476a3f73143768fb572b05ac503750d1a4032"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "0b3bab2baa439fa198d2222a6fd666a25bcabfc85f2c5428b747984e30c9cd8b",
+    "source_sha256": "c02f3f6f16c1e6be20a704cf828852410b9fd43599954976306eb9daa833db78",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T01:53:15.194Z"
+    "updated_at": "2026-12-08T00:11:38.203Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "5a730fadca56e28a3d6c018718f8fcc3103ec90a2617654c34627b982953cb0a",
+      "en_sha256": "5c0d46cbeb4764ac64a0737b067792fe00161dd0ba8bc3894a54d12f577cc26c",
       "zh_sha256": "b7fa21df3bd56930dac990edb7c10622f69eea0758a2d7152a39f7a5d47be78c",
       "code_blocks": []
     },
     {
-      "anchor": "how-it-works",
-      "en_sha256": "fdd7a3d10c9016cc23f8b3cca4642b8f2d765250dd53f6fe3a658b6195814547",
-      "zh_sha256": "35f964f6fbcf7b603169f87d7659566aa4b2accac751e8e05b8f530fe3c1200d",
+      "anchor": "overview",
+      "en_sha256": "d91b6fadaab369d01e50cce246b353f474abfa53bb4ddf8238dd8cb05592ddcd",
+      "zh_sha256": "c265ca31f01e1bc830a4e2d4aa73f1a36ab1a5df566189274e33b90d3c507ecd",
       "code_blocks": []
     },
     {
-      "anchor": "phase-1-build-the-index",
-      "en_sha256": "62ef7bfa9d29020f317adb4043363d7bf39f7a0d7cfefa056f7e07be85537d62",
-      "zh_sha256": "5d1f62b29253ca2880c21dc53e6c2b397b8a70f113983f2bf6080c4d54bdb867",
+      "anchor": "supported-data-types",
+      "en_sha256": "ebc7a605354ae3a445a862c524c9668e6965bc26b7602e6db744ca9a72e61ef9",
+      "zh_sha256": "03f31a818bfc9c4348df735ce2d1aaa5ff0f1923105402bbd55d3963df8ffc5e",
       "code_blocks": []
     },
     {
-      "anchor": "phase-2-accelerate-queries",
-      "en_sha256": "693b2fba6f481824d79df3a91978c20c8193ecbb1b6d32a56783c8a9ddc543cd",
-      "zh_sha256": "df8820fc6860fbaffcec9fb2c5381176d409d21fa86927a2d8e95de0ce5df654",
+      "anchor": "filter-acceleration",
+      "en_sha256": "9845024aee70d22a346e39445ddc7acd3531a3a71a05c235181ed7ce06d76751",
+      "zh_sha256": "7b7edd9613f3072b65a9a8dce888a18aa513552b17343b8a43ad32a8bd130028",
       "code_blocks": []
+    },
+    {
+      "anchor": "how-rtree-works",
+      "en_sha256": "a2b164da4daa84e11ddc4d8a7c4043aba7e01377d743a24f6d2a79f79aa4016c",
+      "zh_sha256": "2f78daf0259550b26e14a0c5f847fb69c72d57b5eff6117169fbeb0308469b24",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-an-rtree-index",
+      "en_sha256": "0124570a77732fc072777a651cab05040c17a559eaf37cc373ae405c5b4429e6",
+      "zh_sha256": "4737ccd43f619130741dd741a0ee00f7599232032ed2ae28bf9052a2a84b2da4",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "9d5144341ba9034905d69c268995bfd81355761d10ff254c723762a74dc5395e"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "4eb888aff15e42bd33e8d1457db58d9162ef3631f1f98627e08bb7fcb3e2f889"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "d19684b6c15daf847ffc830b76ab78c5193ad00be275eb707873eb0161cfe37d"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "c84c01ba660c461f440b04dadb0c57fa36a8bfe8abbe816e3aaf30f5ce680d09"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "15076040ee6176499f236ad30d0eefac92237a34c6fa117bf234d0f9bc1d42b5"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "a265fc6fcd3dfea695bedb81d5ff05cbf19517f94111c6202b19775f8141d067"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "1e6bae7c9868706aff8cfc5693b934dcb164a08be5230b8e974cff52d87fa688"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "b5bfbebb2b9e6083e0dabfeb65e7f06b0bd1fde4797097b76be982bfde4acfe9"
+        }
+      ]
     },
     {
       "anchor": "create-rtree-index",
-      "en_sha256": "d91b6fadaab369d01e50cce246b353f474abfa53bb4ddf8238dd8cb05592ddcd",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "b72ea9831d25a2b67c2663826c67e2ccc00751f6edbd7b8e04c7fb2ef89c79f2",
       "code_blocks": [
         {
@@ -88,7 +141,7 @@
     },
     {
       "anchor": "query-with-rtree",
-      "en_sha256": "bc8e42c674df9223cbe964bc4ca6adaedd71fcaa15629ef68c97455ce2cd3f7a",
+      "en_sha256": "8fd218d59d35929b39ade79e2af6cd886702a77225f2d62e116198da6b0e9824",
       "zh_sha256": "0e1bc2e46e105a69c1b7829fb9637d2e55dbd558954aa6326426d2fac7d676df",
       "code_blocks": []
     },
@@ -135,8 +188,55 @@
       ]
     },
     {
-      "anchor": "vector-search-and-spatial-filter",
+      "anchor": "example-2-vector-search-spatial-filter",
       "en_sha256": "bedc16df0ba3dccac800f26043fdb405d12238b1f0a9351c8cbe5596c0a92e4e",
+      "zh_sha256": "4511bd5af470d6a3fd8dd8485007d4163bd3290c56c137578cf1a92d038ed15a",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "e690afd7abc4fa862cca6c9baef6702311460c3f62b09e782563efc6cde89a02"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "f01f15cc4effbccd7968fcd1061c7f2db946ffc70c37c4f88be69f45633d1e8a"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "75c4344eaa2e2b2da434de233f3a3f65562ff4825545bd32fc93f8e5f6a55123"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "5513ee041a5120b1fee45bff13ccb73649bda469ad791c9f0acb6fb4fb4e2093"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "f84d79d15e25d681a4a7d5fe7fefd564b704c992a49ad953015bab51a790d24a"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "0ef47fa72eecf6d030802371d09d07b831eb4da2d7de85e7761f311808f1da67"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "8193ad74d1b50a8f354270cb2ddf11019c5df6e4d28e8bd09df26b5aaaf40865"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "946116a0ec9af3677c1663199fd9d84d7b6129b0284f3b384ce7eeb14747d2be"
+        }
+      ]
+    },
+    {
+      "anchor": "vector-search-and-spatial-filter",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "e2a8b349c642b8f72b6f2b06cb9121bdf4fc72cd5bb143c925ce5eb9aa38479b",
       "code_blocks": [
         {
