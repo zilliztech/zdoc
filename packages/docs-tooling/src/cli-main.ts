@@ -597,7 +597,35 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
       process.exitCode = await runBuild(options);
       return true;
     }
-    process.stderr.write('Error: cloud-docs action must be check or build\n');
+    if (argv[1] === 'import-feishu') {
+      let options: import('./cloud-docs/commands/import-feishu.ts').ImportFeishuOptions;
+      try {
+        const {parseImportFeishuArgs} = await import('./cloud-docs/commands/import-feishu.ts');
+        options = parseImportFeishuArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runImportFeishu} = await import('./cloud-docs/commands/import-feishu.ts');
+      process.exitCode = await runImportFeishu(options);
+      return true;
+    }
+    if (argv[1] === 'verify-migration') {
+      let options: import('./cloud-docs/commands/verify-migration.ts').VerifyMigrationOptions;
+      try {
+        const {parseVerifyMigrationArgs} = await import('./cloud-docs/commands/verify-migration.ts');
+        options = parseVerifyMigrationArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runVerifyMigration} = await import('./cloud-docs/commands/verify-migration.ts');
+      process.exitCode = await runVerifyMigration(options);
+      return true;
+    }
+    process.stderr.write('Error: cloud-docs action must be check, build, import-feishu, or verify-migration\n');
     process.exitCode = 2;
     return true;
   }
