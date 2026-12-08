@@ -10046,9 +10046,9 @@
       "translatedAt": "2026-12-04T12:47:51.473Z"
     },
     "content/en/reference/api/rust/rust/Client/Client-ConnectConfig.md": {
-      "sourceHash": "061e067fe9c0a3099a6df948d64e5f1a68f15a7c3a850dbd36eacfb12666b0e5",
+      "sourceHash": "b7ec26225d25c85294bf42bed5ab159cf36baf083dc2dd00bfcf2995331f070d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Client/Client-ConnectConfig.md",
-      "translatedAt": "2026-12-07T11:42:51.849Z"
+      "translatedAt": "2026-12-08T19:43:58.322Z"
     },
     "content/en/reference/api/rust/rust/Client/Client-MilvusClientV2.md": {
       "sourceHash": "15f361830ffbcf948529a89d2ccfcb9b0620bca387a9316ddddc9dbeb6597362",

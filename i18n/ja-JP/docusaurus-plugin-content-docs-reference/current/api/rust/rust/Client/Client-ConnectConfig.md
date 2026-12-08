@@ -39,7 +39,7 @@ gRPC メッセージサイズの上限は、Java および C++ SDK と同様に�
 
 | パラメーター | 型 | デフォルト | 説明 |
 | --- | --- | --- | --- |
-| `uri` | `String` | `"http://localhost:19530"` | Milvus サーバーの URI です。たとえば `http://localhost:19530` です。 |
+| `uri` | `String` | `"http://localhost:19530"` | 接続 URI です。Zilliz Cloud では、3 つのクラウドエンドポイントのいずれかを使用します。`https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`（Dedicated クラスター）、`https://{project-id}.{region}.api.zillizcloud.com`（オンデマンドコンピュート用のプロジェクトエンドポイント）、または `https://{global-cluster-id}.global-cluster.vectordb.zillizcloud.com`（グローバルクラスター）。 |
 | `token` | `Option<String>` | `None` | `username:password` 形式のアクセストークンです。gRPC の `authorization` メタデータとして送信される前に base64 エンコードされます。明示的に設定されたトークンは、`username` および `password` より優先されます。 |
 | `username` | `Option<String>` | `None` | `password` と組み合わせて認証情報を構成するユーザー名です。 |
 | `password` | `Option<String>` | `None` | `username` と組み合わせて認証情報を構成するパスワードです。 |
