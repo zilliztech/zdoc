@@ -105,7 +105,7 @@ Free 和 Serverless 集群的 Milvus 版本由 Zilliz Cloud 统一管理，创�
     以下为示例代码，请将 `YOUR_API_KEY` 替换为您自己的 Zilliz Cloud API 密钥。更多详情，请参考[创建 Dedicated 集群](/reference/restful/create-dedicated-cluster-v2)。
 
     ```json
-    export BASE_URL="https://api.cloud.zilliz.com"
+    export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
     
     curl --request POST \
@@ -117,7 +117,7 @@ Free 和 Serverless 集群的 Milvus 版本由 Zilliz Cloud 统一管理，创�
     -d '{
         "clusterName": "Cluster-05",
         "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
-        "regionId": "aws-us-west-2",
+        "regionId": "ali-cn-hangzhou",
         "plan": "Standard",
         "cuType": "Performance-optimized",
         "cuSize": 1,
@@ -153,7 +153,7 @@ Free 和 Serverless 集群的 Milvus 版本由 Zilliz Cloud 统一管理，创�
         export TOKEN="YOUR_API_KEY"
         
         curl --request GET \
-             --url "https://api.cloud.zilliz.com/v2/clusters/versions?regionId=gcp-us-west1" \
+             --url "https://api.cloud.zilliz.com.cn/v2/clusters/versions?regionId=ali-cn-hangzhou" \
              --header "Authorization: Bearer ${TOKEN}" \
              --header "Accept: application/json"
         ```
@@ -162,14 +162,14 @@ Free 和 Serverless 集群的 Milvus 版本由 Zilliz Cloud 统一管理，创�
 
         ```bash
         curl --request POST \
-             --url "https://api.cloud.zilliz.com/v2/clusters/createDedicated" \
+             --url "https://api.cloud.zilliz.com.cn/v2/clusters/createDedicated" \
              --header "Authorization: Bearer ${TOKEN}" \
              --header "Accept: application/json" \
              --header "Content-Type: application/json" \
              --data-raw '{
                "clusterName": "my-preview-cluster",
                "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
-               "regionId": "gcp-us-west1",
+               "regionId": "ali-cn-hangzhou",
                "plan": "Enterprise",
                "cuType": "Performance-optimized",
                "cuSize": 1,

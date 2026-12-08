@@ -343,7 +343,7 @@ export schema="{
 ```python
 # connect the database
 client = MilvusClient(
-    uri="https://{project-id}.{region}.vectordb.zillizcloud.com",
+    uri="https://{project-id}.{region}.vectordb.zilliz.com.cn",
     token="YOUR_API_KEY"
 )
 
@@ -366,7 +366,7 @@ import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
 
 ConnectConfig connectConfig = ConnectConfig.builder()
-        .uri("https://{project-id}.{region}.vectordb.zillizcloud.com")
+        .uri("https://{project-id}.{region}.vectordb.zilliz.com.cn")
         .token("YOUR_API_KEY")
         .build();
 MilvusClientV2 client = new MilvusClientV2(connectConfig);
@@ -390,7 +390,7 @@ import (
 
 ctx, cancel := context.WithCancel(context.Background())
 defer cancel()
-milvusAddr := "https://{project-id}.{region}.vectordb.zillizcloud.com"
+milvusAddr := "https://{project-id}.{region}.vectordb.zilliz.com.cn"
 token := "YOUR_API_KEY"
 client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
     Address: milvusAddr,
@@ -419,7 +419,7 @@ if err != nil {
 <TabItem value='bash'>
 
 ```bash
-export PROJECT_ENDPOINT='https://{project-id}.{region}.vectordb.zillizcloud.com'
+export PROJECT_ENDPOINT='https://{project-id}.{region}.vectordb.zilliz.com.cn'
 curl --request POST \
 --url "${PROJECT_ENDPOINT}/v2/vectordb/collections/create" \
 --header "Authorization: Bearer ${TOKEN}" \

@@ -82,7 +82,7 @@ Zilliz Cloud 提供的恢复功能可用于在发生意外删除、数据损坏�
 
 ```bash
 export API_KEY="YOUR_API_KEY"
-export BASE_URL="https://api.cloud.zilliz.com"
+export BASE_URL="https://api.cloud.zilliz.com.cn"
 export CLUSTER_ID="your-cluster-id"
 export BACKUP_ID="your-backup-id"
 

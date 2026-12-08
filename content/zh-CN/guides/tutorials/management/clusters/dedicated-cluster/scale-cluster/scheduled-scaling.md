@@ -107,7 +107,7 @@ import Procedures from '@site/src/components/Procedures';
 有关如何在高级模式中编写 Cron 表达式，请参阅[了解 Cron 表达式](./cron-expression)。
 
 ```bash
-export BASE_URL="https://api.cloud.zilliz.com"
+export BASE_URL="https://api.cloud.zilliz.com.cn"
 export TOKEN="YOUR_API_KEY"
 export CLUSTER_ID="inxx-xxxxxxxxxxxxxxx"
 

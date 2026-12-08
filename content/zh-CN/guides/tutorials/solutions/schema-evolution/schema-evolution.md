@@ -179,7 +179,7 @@ client.upsert(
 export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
 curl --request POST \
-    --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/backfill" \
+    --url "https://api.cloud.zilliz.com.cn/v2/projects/{projectId}/jobs/backfill" \
     --header "Authorization: Bearer ${API_KEY}" \
     --header "Idempotency-Key: schema-evolution-backfill-001" \
     --header "Content-Type: application/json" \

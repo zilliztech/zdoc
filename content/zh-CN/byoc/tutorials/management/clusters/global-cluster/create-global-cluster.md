@@ -100,7 +100,7 @@ import Procedures from '@site/src/components/Procedures';
     export API_KEY="YOUR_API_KEY"
     
     curl --request POST \
-      --url "https://api.cloud.zilliz.com/v2/globalClusters/create" \
+      --url "https://api.cloud.zilliz.com.cn/v2/globalClusters/create" \
       --header "Authorization: Bearer ${API_KEY}" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
@@ -111,12 +111,12 @@ import Procedures from '@site/src/components/Procedures';
         "cuSize": 4,
         "primaryCluster": {
           "clusterName": "primary-cluster",
-          "regionId": "aws-us-west-2"
+          "regionId": "ali-cn-hangzhou"
         },
         "secondaryClusters": [
           {
             "clusterName": "secondary-cluster-eu",
-            "regionId": "aws-eu-west-1"
+            "regionId": "ali-cn-hangzhou"
           }
         ]
       }'
@@ -140,7 +140,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     curl --request POST \
-      --url "https://api.cloud.zilliz.com/v2/globalClusters/create" \
+      --url "https://api.cloud.zilliz.com.cn/v2/globalClusters/create" \
       --header "Authorization: Bearer ${API_KEY}" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
@@ -156,13 +156,13 @@ import Procedures from '@site/src/components/Procedures';
         },
         "primaryCluster": {
           "clusterName": "primary-cluster",
-          "regionId": "aws-us-west-2",
+          "regionId": "ali-cn-hangzhou",
           "replica": 2
         },
         "secondaryClusters": [
           {
             "clusterName": "secondary-cluster-eu",
-            "regionId": "aws-eu-west-1",
+            "regionId": "ali-cn-hangzhou",
             "replica": 1
           }
         ]

@@ -50,7 +50,7 @@ Spark 批量任务异步执行，并在从提交到完成期间会经过多个�
 export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
 curl --request GET \
-  --url "https://api.cloud.zilliz.com/v2/jobs?type=SPARK&regionId=aws-us-west-2" \
+  --url "https://api.cloud.zilliz.com.cn/v2/jobs?type=SPARK&regionId=ali-cn-hangzhou" \
   --header "Authorization: Bearer ${API_KEY}"
 ```
 
@@ -60,10 +60,10 @@ curl --request GET \
 export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
 curl --request GET \
-  --url "https://api.cloud.zilliz.com/v2/jobs" \
+  --url "https://api.cloud.zilliz.com.cn/v2/jobs" \
   --get \
   --data-urlencode "type=SPARK" \
-  --data-urlencode "regionId=aws-us-west-2" \
+  --data-urlencode "regionId=ali-cn-hangzhou" \
   --data-urlencode "status=RUNNING" \
   --data-urlencode "pageSize=50" \
   --header "Authorization: Bearer ${API_KEY}"
@@ -94,10 +94,10 @@ export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 export NEXT_PAGE_TOKEN="token-returned-by-the-previous-request"
 
 curl --request GET \
-  --url "https://api.cloud.zilliz.com/v2/jobs" \
+  --url "https://api.cloud.zilliz.com.cn/v2/jobs" \
   --get \
   --data-urlencode "type=SPARK" \
-  --data-urlencode "regionId=aws-us-west-2" \
+  --data-urlencode "regionId=ali-cn-hangzhou" \
   --data-urlencode "pageSize=20" \
   --data-urlencode "pageToken=${NEXT_PAGE_TOKEN}" \
   --header "Authorization: Bearer ${API_KEY}"
@@ -119,7 +119,7 @@ curl --request GET \
         "type": "SPARK",
         "description": "backfill product attributes",
         "status": "RUNNING",
-        "regionId": "aws-us-west-2",
+        "regionId": "ali-cn-hangzhou",
         "clusterId": "in-xxxxxxxx",
         "createdAt": "2026-08-21T02:00:00Z",
         "startedAt": "2026-08-21T02:01:00Z",
@@ -154,7 +154,7 @@ export JOB_ID="job-xxxxxxxxxxxxxxxxxxxxxxx"
 export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
 curl --request GET \
-  --url "https://api.cloud.zilliz.com/v2/projects/${PROJECT_ID}/jobs/${JOB_ID}" \
+  --url "https://api.cloud.zilliz.com.cn/v2/projects/${PROJECT_ID}/jobs/${JOB_ID}" \
   --header "Authorization: Bearer ${API_KEY}"
 ```
 
@@ -171,7 +171,7 @@ curl --request GET \
     "type": "SPARK",
     "description": "backfill product attributes",
     "status": "FAILED",
-    "regionId": "aws-us-west-2",
+    "regionId": "ali-cn-hangzhou",
     "clusterId": "in-xxxxxxxx",
     "artifact": null,
     "details": {
@@ -244,7 +244,7 @@ export JOB_ID="job-xxxxxxxxxxxxxxxxxxxxxxx"
 export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
 curl --request POST \
-  --url "https://api.cloud.zilliz.com/v2/projects/${PROJECT_ID}/jobs/${JOB_ID}/cancel" \
+  --url "https://api.cloud.zilliz.com.cn/v2/projects/${PROJECT_ID}/jobs/${JOB_ID}/cancel" \
   --header "Authorization: Bearer ${API_KEY}"
 ```
 

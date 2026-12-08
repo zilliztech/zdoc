@@ -52,7 +52,7 @@ External Collection 操作需要使用 **API 密钥**进行身份验证。此流
 # connect to database
 client = MilvusClient(
     # a project-specific Lake-Search endpoint
-    uri="https://{project-id}.{region}.api.zillizcloud.com.cn",
+    uri="https://{project-id}.{region}.api.cloud.zilliz.com.cn",
     token="YOUR_API_KEY"
 )
 ```
@@ -62,7 +62,7 @@ client = MilvusClient(
 <TabItem value='bash'>
 
 ```bash
-export PROJECT_ENDPOINT="https://{project-id}.{region}.api.zillizcloud.com.cn"
+export PROJECT_ENDPOINT="https://{project-id}.{region}.api.cloud.zilliz.com.cn"
 ```
 
 </TabItem>
@@ -309,7 +309,7 @@ from pymilvus import MilvusClient, DataType
 
 # 使用 API key 和查询集群 ID 连接项目端点
 client = MilvusClient(
-    uri="https://{project-id}.{region}.api.zillizcloud.com.cn",
+    uri="https://{project-id}.{region}.api.cloud.zilliz.com.cn",
     token="YOUR_API_KEY",
     db_name="my_database",
     option={"cluster_id": "<query cluster id>"}

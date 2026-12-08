@@ -35,7 +35,7 @@ import Procedures from '@site/src/components/Procedures';
     export TOKEN="YOUR_API_KEY"
     
     curl --request GET \
-         --url "{BASE_URL}/v2/clusters/onDemandClusters?projectId={PROJECT_ID}&regionId=aws-us-west-2" \
+         --url "{BASE_URL}/v2/clusters/onDemandClusters?projectId={PROJECT_ID}&regionId=ali-cn-hangzhou" \
          --header "Authorization: Bearer ${TOKEN}" \
          --header "Accept: application/json"
     ```
@@ -54,7 +54,7 @@ import Procedures from '@site/src/components/Procedures';
             "regionId": "ali-cn-beijing",
             "cuSize": 8,
             "status": "SUSPENDED",
-            "endpoint": "https://proj-09ee1f4b1151d5dd1edbc5.aws-us-west-2.vectordb-uat3.zillizcloud.com",
+            "endpoint": "https://proj-09ee1f4b1151d5dd1edbc5.ali-cn-hangzhou.vectordb-uat3.zilliz.com.cn",
             "privateLink": "",
             "createdBy": "admin@zilliz.com",
             "createTime": 1745396115000
@@ -103,7 +103,7 @@ import Procedures from '@site/src/components/Procedures';
         "regionId": "ali-cn-beijing",
         "cuSize": 8,
         "status": "RUNNING",
-        "endpoint": "https://proj-09ee1f4b1151d5dd1edbc5.aws-us-west-2.vectordb-uat3.zillizcloud.com",
+        "endpoint": "https://proj-09ee1f4b1151d5dd1edbc5.ali-cn-hangzhou.vectordb-uat3.zilliz.com.cn",
         "privateLink": "",
         "createdBy": "admin@zilliz.com",
         "createTime": 1745396115000
@@ -214,7 +214,7 @@ curl --request POST \
   --header "Content-Type: application/json" \
   -d '{
     "projectId": "proj-xxxxxxxxxxxxxxxxxxx",
-    "regionId": "aws-us-west-2",
+    "regionId": "ali-cn-hangzhou",
     "cuSize": 8,
     "clusterName": "my-lake-search-cluster",
     "autoSuspend": "5m",

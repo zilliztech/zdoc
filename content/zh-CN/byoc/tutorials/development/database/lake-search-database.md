@@ -47,7 +47,7 @@ import Procedures from '@site/src/components/Procedures';
 - **通过 RESTful API**
 
     ```bash
-    export PROJECT_ENDPOINT="https://{project-id}.{region}.api.zillizcloud.com.cn"
+    export PROJECT_ENDPOINT="https://{project-id}.{region}.api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_CLUSTER_TOKEN"
     
     curl --request POST \
@@ -82,7 +82,7 @@ import Procedures from '@site/src/components/Procedures';
 - **通过 RESTful API**
 
     ```bash
-    export PROJECT_ENDPOINT="https://{project-id}.{region}.api.zillizcloud.com.cn"
+    export PROJECT_ENDPOINT="https://{project-id}.{region}.api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
     
     curl --request POST \
@@ -115,7 +115,7 @@ Database 会被立刻删除且无法恢复。该操作不可撤销。
 - **Via RESTful API**
 
     ```bash
-    export PROJECT_ENDPOINT="https://{project-id}.{region}.api.zillizcloud.com"
+    export PROJECT_ENDPOINT="https://{project-id}.{region}.api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
     
     curl --request POST \

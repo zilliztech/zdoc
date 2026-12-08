@@ -157,7 +157,7 @@ import Procedures from '@site/src/components/Procedures';
     export payload = '{
       "jobName": "vector-dedup-demo",
       "projectId": "proj-xxx",
-      "regionId": "aws-us-west-2",
+      "regionId": "ali-cn-hangzhou",
       "input": {
         "type": "volume",
         "volumeId": "volume-xxx",
@@ -239,7 +239,7 @@ import Procedures from '@site/src/components/Procedures';
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     
     curl --request POST \
-        --url "https://api.cloud.zilliz.com/v2/jobs/dedup/vector" \
+        --url "https://api.cloud.zilliz.com.cn/v2/jobs/dedup/vector" \
         --header "Authorization: Bearer ${API_KEY}" \
         --header "Idempotency-Key: batch-job-20260730-001" \
         --header "Content-Type: application/json" \
@@ -257,7 +257,7 @@ import Procedures from '@site/src/components/Procedures';
         "type": "SPARK",
         "jobName": "vector-dedup-demo",
         "status": "PENDING",
-        "regionId": "aws-us-west-2",
+        "regionId": "ali-cn-hangzhou",
         "createdAt": "2026-07-30T00:00:00Z"
       }
     }
