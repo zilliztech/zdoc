@@ -253,3 +253,67 @@ test('requested plans build the matrix from rebuild entries and reject full expa
     /must match the affected table closure exactly/,
   )
 })
+
+test('localized-page currentOwnership derives targets from localized_page.publish rather than raw Feishu Targets', () => {
+  const localizedSnap = {
+    schema_version: 3,
+    manual: 'guides',
+    records: [
+      {
+        record_id: 'rec-zh-byoc',
+        source_kind: 'localized-page',
+        localized_page: {
+          locale: 'zh-CN',
+          group: 'guides',
+          page: 'zh-byoc-only',
+          page_url: 'tutorials/development/zh-byoc-only',
+          record: 'generated/zh-CN/manifests/localized-pages/guides/zh-byoc-only.json',
+          publish: [{ manual: 'guides-byoc', path: 'tutorials/byoc/zh-byoc-only' }],
+        },
+      },
+      {
+        record_id: 'rec-zh-legacy',
+        source_kind: 'localized-page',
+        localized_page: {
+          locale: 'zh-CN',
+          group: 'guides',
+          page: 'zh-legacy',
+          page_url: 'tutorials/ai-models/zh-legacy',
+          record: 'generated/zh-CN/manifests/localized-pages/guides/zh-legacy.json',
+        },
+      },
+    ],
+    navigation_records: [
+      {
+        record_id: 'rec-zh-byoc',
+        table_id: 'tbl-dev',
+        table_name: '开发指南',
+        placement_type: 'canonical',
+        progress: 'Draft',
+        targets: ['zilliz.saas'],
+      },
+      {
+        record_id: 'rec-zh-legacy',
+        table_id: 'tbl-ai',
+        table_name: 'AI 模型',
+        placement_type: 'canonical',
+        progress: 'Draft',
+        targets: ['zilliz.saas'],
+      },
+    ],
+    table_digests: {},
+  }
+  const matrix = buildGuidesTableMatrix({
+    site: 'zh-CN',
+    plan: { mode: 'incremental', affected_tables: ['tbl-dev', 'tbl-ai'] },
+    snapshot: localizedSnap,
+  })
+  assert.deepEqual(
+    matrix.filter(item => item.table_id === 'tbl-dev').map(item => [item.target, item.cleanup]),
+    [['zilliz.paas', false]],
+  )
+  assert.deepEqual(
+    matrix.filter(item => item.table_id === 'tbl-ai').map(item => [item.target, item.cleanup]),
+    [['zilliz.saas', false]],
+  )
+})

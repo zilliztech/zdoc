@@ -1253,3 +1253,290 @@ test('Round-2 P2: initializeLocalizedScraper and guides-localized-sources CLI co
   assert.equal(nextPlan.changed_records.length, 0)
   assert.equal(nextPlan.affected_tables.length, 0)
 })
+
+test('localizedPageBundle emits clean SaaS and BYOC prebuilt outputs from multi-output publish bundles without suffix rewrite', () => {
+  const workspace = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'localized-multi-emit-'))
+  try {
+    const bundleRoot = path.join(workspace, localizedBundle.ROOT)
+    fs.mkdirSync(path.join(bundleRoot, 'pages/multi-page'), { recursive: true })
+    const saasMdx = '---\ntitle: "多手册测试 | Cloud"\nslug: /multi-page\n---\n\n# 多手册测试\n\nSaaS 正文。\n'
+    const byocMdx = '---\ntitle: "多手册测试 | BYOC"\nslug: /multi-page\n---\n\n# 多手册测试\n\nBYOC 正文。\n'
+    const saasBytes = Buffer.from(saasMdx, 'utf8')
+    const byocBytes = Buffer.from(byocMdx, 'utf8')
+    const sha = buf => require('node:crypto').createHash('sha256').update(buf).digest('hex')
+    const saasSha = sha(saasBytes)
+    const byocSha = sha(byocBytes)
+    const srcSha = '1'.repeat(64)
+    const receiptObj = {
+      schema_version: 1,
+      locale: 'zh-CN',
+      group: 'guides',
+      page: 'multi-page',
+      page_url: 'tutorials/billing/multi-page',
+      inputs: {
+        master_commit: 'a'.repeat(40),
+        dev_commit: 'b'.repeat(40),
+        source_files: [
+          { path: 'localized-docs/zh-CN/guides/pages/multi-page/source.md', sha256: srcSha },
+          { path: 'localized-docs/zh-CN/guides/pages/multi-page/page.yaml', sha256: srcSha },
+          { path: 'config/guides/zh-CN/Variables.json', sha256: srcSha },
+        ],
+        md2md_version: '1.0.0',
+        navigation_digest: srcSha,
+        image_base_url: 'https://zdoc-images.zilliz.com.cn',
+        images: [],
+      },
+      output: { path: 'content/zh-CN/guides/tutorials/billing/multi-page.md', sha256: saasSha },
+      outputs: [
+        { manual: 'guides', path: 'content/zh-CN/guides/tutorials/billing/multi-page.md', sha256: saasSha },
+        { manual: 'guides-byoc', path: 'content/zh-CN/byoc/tutorials/billing/multi-page.md', sha256: byocSha },
+      ],
+      channel: null,
+      fetch_run_id: 'run-multi-emit',
+    }
+    const receiptBytes = Buffer.from(JSON.stringify(receiptObj, null, 2), 'utf8')
+    const receiptSha = sha(receiptBytes)
+    fs.writeFileSync(path.join(bundleRoot, 'pages/multi-page/guides.md'), saasBytes)
+    fs.writeFileSync(path.join(bundleRoot, 'pages/multi-page/guides-byoc.md'), byocBytes)
+    fs.writeFileSync(path.join(bundleRoot, 'pages/multi-page/receipt.json'), receiptBytes)
+    const bundle = {
+      schema_version: 1,
+      locale: 'zh-CN',
+      group: 'guides',
+      master_commit: 'a'.repeat(40),
+      dev_commit: 'b'.repeat(40),
+      run_id: 'run-multi-emit',
+      cache_eligible: true,
+      baseline_active: null,
+      effective_active: {
+        schema_version: 1,
+        locale: 'zh-CN',
+        group: 'guides',
+        pages: [
+          {
+            page: 'multi-page',
+            page_url: 'tutorials/billing/multi-page',
+            feishu_token: null,
+            anchors: {},
+            activated_in: 'run-multi-emit',
+          },
+        ],
+      },
+      outcomes: [
+        {
+          status: 'success',
+          page: 'multi-page',
+          page_url: 'tutorials/billing/multi-page',
+          output: {
+            path: 'content/zh-CN/guides/tutorials/billing/multi-page.md',
+            file: 'pages/multi-page/guides.md',
+            sha256: saasSha,
+          },
+          outputs: [
+            {
+              manual: 'guides',
+              path: 'content/zh-CN/guides/tutorials/billing/multi-page.md',
+              file: 'pages/multi-page/guides.md',
+              sha256: saasSha,
+            },
+            {
+              manual: 'guides-byoc',
+              path: 'content/zh-CN/byoc/tutorials/billing/multi-page.md',
+              file: 'pages/multi-page/guides-byoc.md',
+              sha256: byocSha,
+            },
+          ],
+          receipt: {
+            path: 'generated/zh-CN/manifests/localized-pages/guides/multi-page.json',
+            file: 'pages/multi-page/receipt.json',
+            sha256: receiptSha,
+          },
+        },
+      ],
+      errors: [],
+    }
+    fs.writeFileSync(path.join(bundleRoot, 'bundle.json'), JSON.stringify(bundle, null, 2))
+
+    const handoff = localizedBundle.loadBundle(bundleRoot)
+    const saasOutDir = path.join(workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/billing')
+    const byocOutDir = path.join(workspace, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials/billing')
+    fs.mkdirSync(saasOutDir, { recursive: true })
+    fs.mkdirSync(byocOutDir, { recursive: true })
+
+    const makeWriter = targets => ({
+      localizedBundle: handoff,
+      localizedWorkspace: workspace,
+      targets,
+      __fetch_base_source_meta: () => ({
+        source_kind: 'localized-page',
+        localized_page: { page: 'multi-page', page_url: 'tutorials/billing/multi-page' },
+      }),
+    })
+
+    assert.equal(
+      localizedBundle.emitPrebuilt(makeWriter('zilliz.saas'), {
+        path: saasOutDir,
+        page_title: '多手册测试',
+        page_slug: 'multi-page',
+        page_token: 'tok',
+      }),
+      true,
+    )
+    assert.equal(
+      localizedBundle.emitPrebuilt(makeWriter('zilliz.paas'), {
+        path: byocOutDir,
+        page_title: '多手册测试',
+        page_slug: 'multi-page',
+        page_token: 'tok',
+      }),
+      true,
+    )
+    assert.equal(fs.readFileSync(path.join(saasOutDir, 'multi-page.md'), 'utf8'), saasMdx)
+    assert.equal(fs.readFileSync(path.join(byocOutDir, 'multi-page.md'), 'utf8'), byocMdx)
+  } finally {
+    fs.rmSync(workspace, { recursive: true, force: true })
+  }
+})
+
+test('emitPrebuilt and larkDocWriter skip unsubscribed manuals and resolve __localized_doc_id for publish pages', async () => {
+  const workspace = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'zh-publish-writer-')))
+  try {
+    const bundleRoot = path.join(workspace, 'bundle')
+    fs.mkdirSync(path.join(bundleRoot, 'pages/byoc-only'), { recursive: true })
+    const byocMdx = '---\ntoken: zh-byoc-only\n---\n\n# BYOC Only\n'
+    const byocSha = crypto.createHash('sha256').update(byocMdx).digest('hex')
+    const receiptObj = {
+      schema_version: 1,
+      locale: 'zh-CN',
+      group: 'guides',
+      page: 'byoc-only',
+      page_url: 'tutorials/billing/byoc-only',
+      inputs: {
+        master_commit: 'a'.repeat(40),
+        dev_commit: 'b'.repeat(40),
+        source_files: [
+          { path: 'config/guides/zh-CN/Variables.json', sha256: 'c'.repeat(64) },
+          { path: 'localized-docs/zh-CN/guides/pages/byoc-only/page.yaml', sha256: 'c'.repeat(64) },
+          { path: 'localized-docs/zh-CN/guides/pages/byoc-only/source.md', sha256: 'c'.repeat(64) },
+        ],
+        md2md_version: '1.0.0',
+        navigation_digest: 'd'.repeat(64),
+        image_base_url: 'https://zdoc-images.zilliz.com.cn',
+        images: [],
+      },
+      output: { path: 'content/zh-CN/byoc/custom/byoc-only.md', sha256: byocSha },
+      outputs: [{ manual: 'guides-byoc', path: 'content/zh-CN/byoc/custom/byoc-only.md', sha256: byocSha }],
+      channel: null,
+      fetch_run_id: '101',
+    }
+    const receiptText = `${JSON.stringify(receiptObj, null, 2)}\n`
+    const receiptSha = crypto.createHash('sha256').update(receiptText).digest('hex')
+    fs.writeFileSync(path.join(bundleRoot, 'pages/byoc-only/guides-byoc.md'), byocMdx)
+    fs.writeFileSync(path.join(bundleRoot, 'pages/byoc-only/receipt-draft.json'), receiptText)
+    fs.writeFileSync(
+      path.join(bundleRoot, 'bundle.json'),
+      JSON.stringify({
+        schema_version: 1,
+        locale: 'zh-CN',
+        group: 'guides',
+        master_commit: 'a'.repeat(40),
+        dev_commit: 'b'.repeat(40),
+        run_id: '101',
+        cache_eligible: true,
+        baseline_active: { schema_version: 1, locale: 'zh-CN', group: 'guides', pages: [] },
+        effective_active: { schema_version: 1, locale: 'zh-CN', group: 'guides', pages: [] },
+        outcomes: [
+          {
+            status: 'success',
+            page: 'byoc-only',
+            page_url: 'tutorials/billing/byoc-only',
+            record_id: 'rec-byoc-only',
+            identity: {
+              locale: 'zh-CN',
+              group: 'guides',
+              page: 'byoc-only',
+              page_url: 'tutorials/billing/byoc-only',
+              inputs_sha256: 'f'.repeat(64),
+              record: 'generated/zh-CN/manifests/localized-pages/guides/byoc-only.json',
+              publish: [{ manual: 'guides-byoc', path: 'custom/byoc-only' }],
+            },
+            output: {
+              manual: 'guides-byoc',
+              path: 'content/zh-CN/byoc/custom/byoc-only.md',
+              file: 'pages/byoc-only/guides-byoc.md',
+              sha256: byocSha,
+            },
+            outputs: [
+              {
+                manual: 'guides-byoc',
+                path: 'content/zh-CN/byoc/custom/byoc-only.md',
+                file: 'pages/byoc-only/guides-byoc.md',
+                sha256: byocSha,
+              },
+            ],
+            receipt: {
+              path: 'generated/zh-CN/manifests/localized-pages/guides/byoc-only.json',
+              file: 'pages/byoc-only/receipt-draft.json',
+              sha256: receiptSha,
+            },
+          },
+        ],
+        errors: [],
+      }),
+    )
+
+    const handoff = localizedBundle.loadBundle(bundleRoot)
+    const saasDir = path.join(workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/billing')
+    const byocNavDir = path.join(workspace, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials/billing')
+    fs.mkdirSync(saasDir, { recursive: true })
+    fs.mkdirSync(byocNavDir, { recursive: true })
+
+    const baseSource = {
+      source_kind: 'localized-page',
+      title: 'BYOC Only',
+      base_record_id: 'rec-byoc-only',
+      base_status: 'Draft',
+      base_targets: ['zilliz.saas'],
+      localized_page: {
+        page: 'byoc-only',
+        page_url: 'tutorials/billing/byoc-only',
+        publish: [{ manual: 'guides-byoc', path: 'custom/byoc-only' }],
+      },
+    }
+    const LarkDocWriter = require('./larkDocWriter')
+    const docSourceDir = path.join(workspace, 'sources')
+    fs.mkdirSync(docSourceDir, { recursive: true })
+    const makeWriter = targets => Object.assign(Object.create(LarkDocWriter.prototype), {
+      localizedBundle: handoff,
+      localizedWorkspace: workspace,
+      docSourceDir,
+      targets,
+      __fetch_base_source_meta: () => baseSource,
+      __base_source_is_publishable: () => true,
+      __plain_value: v => (v == null ? null : String(v)),
+    })
+
+    const saasWriter = makeWriter('zilliz.saas')
+    assert.equal(localizedBundle.emitPrebuilt(saasWriter, { path: saasDir, page_title: 'BYOC Only', page_slug: 'byoc-only', page_token: 'tok' }), true)
+    assert.equal(fs.existsSync(path.join(saasDir, 'byoc-only.md')), false)
+    assert.equal((await saasWriter.__is_to_publish('BYOC Only', 'byoc-only', 'tok')).publish, false)
+
+    const byocWriter = makeWriter('zilliz.paas')
+    assert.equal(localizedBundle.emitPrebuilt(byocWriter, { path: byocNavDir, page_title: 'BYOC Only', page_slug: 'byoc-only', page_token: 'tok' }), true)
+    const customDest = path.join(workspace, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/custom/byoc-only.md')
+    assert.equal(fs.readFileSync(customDest, 'utf8'), byocMdx)
+    assert.equal(byocWriter.__localized_doc_id(baseSource), 'custom/byoc-only')
+    assert.equal((await byocWriter.__is_to_publish('BYOC Only', 'byoc-only', 'tok')).publish, true)
+
+    // With localizedTableSlug set during a table render, cross-path publish outputs are skipped
+    // so normalizeChineseTableOutput will not double-nest them under <table_slug>/.
+    const tableOnlyDir = path.join(workspace, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials')
+    const tableScopedWriter = Object.assign(makeWriter('zilliz.paas'), { localizedTableSlug: 'billing' })
+    fs.rmSync(customDest, { force: true })
+    assert.equal(localizedBundle.emitPrebuilt(tableScopedWriter, { path: tableOnlyDir, page_title: 'BYOC Only', page_slug: 'byoc-only', page_token: 'tok' }), true)
+    assert.equal(fs.existsSync(customDest), false)
+    assert.equal(fs.existsSync(path.join(tableOnlyDir, 'billing/byoc-only.md')), false)
+  } finally {
+    fs.rmSync(workspace, { recursive: true, force: true })
+  }
+})

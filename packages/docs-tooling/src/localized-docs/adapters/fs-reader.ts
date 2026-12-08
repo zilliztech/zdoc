@@ -1,5 +1,6 @@
 import { lstat, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { findForbiddenImageFiles } from '../../cloud-docs/core/images.ts'
 import { resolveGuidesSharedConfigSafe } from '../../shared-docs/adapters/guides-config.ts'
 import { parseLocalizedPageConfig, parseLocalizedVariables, resolvePageLifecycleState, validatePageId } from '../core/config.ts'
 import { parseBaselineJson } from '../core/baseline.ts'
@@ -40,6 +41,7 @@ export interface ReadLocalizedGroupResult {
 
 export interface BuiltLocalizedPageOutput {
   pageId: string
+  outputFile?: string
   mdx: string
   title: string
   description: string
@@ -71,6 +73,23 @@ export const withinPath = (parent: string, target: string): boolean => {
 }
 
 export const pathsOverlap = (a: string, b: string): boolean => withinPath(a, b) || withinPath(b, a)
+
+async function collectRelativeFilesSafe(dir: string, prefix = ''): Promise<string[]> {
+  const entries = await readdir(dir, { withFileTypes: true })
+  const files: string[] = []
+  for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name, 'en'))) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name
+    const abs = join(dir, entry.name)
+    const st = await lstat(abs)
+    if (st.isSymbolicLink()) continue
+    if (st.isDirectory()) {
+      files.push(...(await collectRelativeFilesSafe(abs, rel)))
+    } else if (st.isFile()) {
+      files.push(rel)
+    }
+  }
+  return files
+}
 
 async function assertNoSymlinkedComponents(targetPath: string, label: string): Promise<'exists' | 'absent'> {
   const resolved = resolve(targetPath)
@@ -357,6 +376,14 @@ export async function readLocalizedGroup(options: {
         continue
       }
 
+      const pageFiles = await collectRelativeFilesSafe(pageRealDir)
+      errors.push(
+        ...findForbiddenImageFiles(
+          pageFiles.map(rel => `pages/${pageId}/${rel}`),
+          { page: pageId },
+        ),
+      )
+
       let pageYamlFile
       let sourceMdFile
       let baselineFile
@@ -399,14 +426,25 @@ export async function readLocalizedGroup(options: {
 
       let parsedBaseline: BaselineJson | undefined
       if (baselineFile.exists) {
-        const baselineResult = parseBaselineJson(baselineFile.text, {
-          file: `pages/${pageId}/.baseline.json`,
-          page: pageId,
-        })
-        if ('errors' in baselineResult) {
-          errors.push(...baselineResult.errors)
+        if (parsedConfig.config.mode === 'zh_only') {
+          errors.push(
+            localizedError(
+              'ZH_ONLY_PAGE_HAS_BASELINE',
+              `.baseline.json is forbidden when page.yaml mode is "zh_only"`,
+              { file: `pages/${pageId}/.baseline.json`, page: pageId },
+              1,
+            ),
+          )
         } else {
-          parsedBaseline = baselineResult.baseline
+          const baselineResult = parseBaselineJson(baselineFile.text, {
+            file: `pages/${pageId}/.baseline.json`,
+            page: pageId,
+          })
+          if ('errors' in baselineResult) {
+            errors.push(...baselineResult.errors)
+          } else {
+            parsedBaseline = baselineResult.baseline
+          }
         }
       }
 
@@ -470,7 +508,7 @@ export async function writeLocalizedBuildOutput(options: {
   const stage = await mkdtemp(join(dirname(resolvedOut), '.localized-docs-build-'))
   try {
     for (const page of options.pages) {
-      const target = join(stage, `${page.pageId}.mdx`)
+      const target = join(stage, page.outputFile ?? `${page.pageId}.mdx`)
       if (!withinPath(stage, target)) {
         throw new Error(`Output escapes staging directory: ${target}`)
       }

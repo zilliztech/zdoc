@@ -1,5 +1,6 @@
 import { lstat, readFile, realpath } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
+import { cloudReceiptPath, validateCloudPageReceipt } from '../../cloud-docs/core/receipt.ts'
 import { sharedReceiptPath, validateSharedReceipt } from '../../shared-docs/core/handoff/source-state.ts'
 import { isCommit, isRepositoryPath } from '../../shared-docs/core/yaml.ts'
 import type { EnProvenanceSummary, VerifiedEnSnapshot } from '../core/draft.ts'
@@ -14,7 +15,8 @@ export interface ReadEnSnapshotOptions {
   manifestPath?: string
   devRoot?: string
   manual: ManualId
-  sharedPage: string
+  sharedPage?: string
+  cloudPage?: string
   devCommit?: string
   requireReceipt?: boolean
 }
@@ -58,7 +60,26 @@ async function readRegularFileSafe(
 export async function readVerifiedEnSnapshot(
   options: ReadEnSnapshotOptions,
 ): Promise<{ snapshot: VerifiedEnSnapshot } | { errors: LocalizedDocsError[] }> {
-  const location = { file: options.filePath ?? options.manifestPath ?? options.sharedPage, page: options.sharedPage }
+  const hasShared = options.sharedPage !== undefined
+  const hasCloud = options.cloudPage !== undefined
+  const pageKey = options.sharedPage ?? options.cloudPage ?? '<missing>'
+  const location = { file: options.filePath ?? options.manifestPath ?? pageKey, page: pageKey }
+
+  if (hasShared === hasCloud) {
+    return {
+      errors: [
+        localizedError(
+          'EN_PROVENANCE_INVALID',
+          'Exactly one of sharedPage or cloudPage must be specified when reading an EN snapshot',
+          location,
+          1,
+        ),
+      ],
+    }
+  }
+
+  const isCloud = hasCloud
+  const expectedManifestRel = isCloud ? cloudReceiptPath(pageKey) : sharedReceiptPath('guides', pageKey)
   const needsReceipt = Boolean(options.manifestPath || options.devRoot || options.requireReceipt)
 
   let realDevRoot: string | undefined
@@ -95,7 +116,6 @@ export async function readVerifiedEnSnapshot(
   }
 
   if (needsReceipt) {
-    const expectedManifestRel = sharedReceiptPath('guides', options.sharedPage)
     const manifestAbs = options.manifestPath
       ? resolve(options.manifestPath)
       : realDevRoot
@@ -107,7 +127,7 @@ export async function readVerifiedEnSnapshot(
         errors: [
           localizedError(
             'EN_PROVENANCE_INVALID',
-            'SharedReceipt manifest path or devRoot is required to verify EN provenance',
+            `${isCloud ? 'CloudPageReceipt' : 'SharedReceipt'} manifest path or devRoot is required to verify EN provenance`,
             location,
             1,
           ),
@@ -119,7 +139,7 @@ export async function readVerifiedEnSnapshot(
     try {
       receiptRaw = await readRegularFileSafe(
         manifestAbs,
-        'EN SharedReceipt manifest',
+        `EN ${isCloud ? 'CloudPageReceipt' : 'SharedReceipt'} manifest`,
         options.manifestPath ? undefined : realDevRoot,
       )
     } catch (error) {
@@ -128,7 +148,7 @@ export async function readVerifiedEnSnapshot(
           localizedError(
             'EN_PROVENANCE_INVALID',
             error instanceof Error ? error.message : String(error),
-            { file: manifestAbs, page: options.sharedPage },
+            { file: manifestAbs, page: pageKey },
             1,
           ),
         ],
@@ -143,41 +163,66 @@ export async function readVerifiedEnSnapshot(
         errors: [
           localizedError(
             'EN_PROVENANCE_INVALID',
-            `Malformed SharedReceipt JSON: ${error instanceof Error ? error.message : String(error)}`,
-            { file: manifestAbs, page: options.sharedPage },
+            `Malformed ${isCloud ? 'CloudPageReceipt' : 'SharedReceipt'} JSON: ${error instanceof Error ? error.message : String(error)}`,
+            { file: manifestAbs, page: pageKey },
             1,
           ),
         ],
       }
     }
 
-    let receipt
+    let output: { manual: string; path: string; sha256: string } | undefined
+    let receiptChannel: null | 'next' | 'retire-in-next' = null
+    let receiptDevCommit: string | null = null
+
     try {
-      receipt = validateSharedReceipt(parsedJson, {
-        group: 'guides',
-        page: options.sharedPage,
-      })
+      if (isCloud) {
+        const receipt = validateCloudPageReceipt(parsedJson, pageKey)
+        output = receipt.outputs.find(o => o.manual === options.manual)
+        receiptChannel = receipt.channel
+        receiptDevCommit = receipt.dev_commit ?? receipt.master_sha
+      } else {
+        const receipt = validateSharedReceipt(parsedJson, {
+          group: 'guides',
+          page: pageKey,
+        })
+        output = receipt.outputs.find(o => o.manual === options.manual)
+        receiptChannel = receipt.channel
+        receiptDevCommit = receipt.inputs.dev.commit
+      }
     } catch (error) {
       return {
         errors: [
           localizedError(
             'EN_PROVENANCE_INVALID',
-            `SharedReceipt validation failed: ${error instanceof Error ? error.message : String(error)}`,
-            { file: manifestAbs, page: options.sharedPage },
+            `${isCloud ? 'CloudPageReceipt' : 'SharedReceipt'} validation failed: ${error instanceof Error ? error.message : String(error)}`,
+            { file: manifestAbs, page: pageKey },
             1,
           ),
         ],
       }
     }
 
-    const output = receipt.outputs.find(o => o.manual === options.manual)
     if (!output) {
       return {
         errors: [
           localizedError(
             'EN_PROVENANCE_INVALID',
-            `SharedReceipt does not contain output for manual "${options.manual}"`,
-            { file: manifestAbs, page: options.sharedPage },
+            `${isCloud ? 'CloudPageReceipt' : 'SharedReceipt'} does not contain output for manual "${options.manual}"`,
+            { file: manifestAbs, page: pageKey },
+            1,
+          ),
+        ],
+      }
+    }
+
+    if (!isRepositoryPath(output.path)) {
+      return {
+        errors: [
+          localizedError(
+            'EN_PROVENANCE_INVALID',
+            `Receipt output path must be a safe repository-relative path: ${output.path}`,
+            { file: manifestAbs, page: pageKey },
             1,
           ),
         ],
@@ -196,7 +241,7 @@ export async function readVerifiedEnSnapshot(
           localizedError(
             'EN_PROVENANCE_INVALID',
             'EN MDX file path or devRoot is required',
-            { file: manifestAbs, page: options.sharedPage },
+            { file: manifestAbs, page: pageKey },
             1,
           ),
         ],
@@ -216,7 +261,7 @@ export async function readVerifiedEnSnapshot(
           localizedError(
             'EN_PROVENANCE_INVALID',
             error instanceof Error ? error.message : String(error),
-            { file: enFileAbs, page: options.sharedPage },
+            { file: enFileAbs, page: pageKey },
             1,
           ),
         ],
@@ -229,29 +274,27 @@ export async function readVerifiedEnSnapshot(
         errors: [
           localizedError(
             'EN_DIGEST_MISMATCH',
-            `EN file SHA-256 (${actualSha}) does not match SharedReceipt output digest (${output.sha256})`,
-            { file: enFileAbs, page: options.sharedPage },
+            `EN file SHA-256 (${actualSha}) does not match ${isCloud ? 'CloudPageReceipt' : 'SharedReceipt'} output digest (${output.sha256})`,
+            { file: enFileAbs, page: pageKey },
             1,
           ),
         ],
       }
     }
 
-    const stripped = stripEnShell(rawMdx, { file: output.path, page: options.sharedPage })
+    const stripped = stripEnShell(rawMdx, { file: output.path, page: pageKey })
     if ('errors' in stripped) {
       return { errors: stripped.errors }
     }
 
-    const devCommit = options.devCommit
-      ? options.devCommit
-      : receipt.inputs.dev.commit
-    if (!isCommit(devCommit)) {
+    const devCommit = options.devCommit ?? receiptDevCommit
+    if (!devCommit || !isCommit(devCommit)) {
       return {
         errors: [
           localizedError(
             'EN_PROVENANCE_INVALID',
-            `Invalid dev_commit SHA: ${devCommit}`,
-            { file: manifestAbs, page: options.sharedPage },
+            `Invalid dev_commit SHA: ${String(devCommit)}`,
+            { file: manifestAbs, page: pageKey },
             1,
           ),
         ],
@@ -260,14 +303,14 @@ export async function readVerifiedEnSnapshot(
 
     const provenance: EnProvenanceSummary = {
       manual: options.manual,
-      sharedPage: options.sharedPage,
+      ...(isCloud ? { cloudPage: pageKey } : { sharedPage: pageKey }),
       devCommit,
       enPath: output.path,
       manifestPath: expectedManifestRel,
       fileSha256: output.sha256,
       channels: computeChannelDigests(stripped.body),
-      receiptChannel: receipt.channel,
-      provenanceMode: 'shared-receipt',
+      receiptChannel,
+      provenanceMode: isCloud ? 'cloud-receipt' : 'shared-receipt',
       verified: true,
       verificationErrors: [],
     }
@@ -304,7 +347,7 @@ export async function readVerifiedEnSnapshot(
         localizedError(
           'EN_PROVENANCE_INVALID',
           error instanceof Error ? error.message : String(error),
-          { file: options.filePath, page: options.sharedPage },
+          { file: options.filePath, page: pageKey },
           1,
         ),
       ],
@@ -318,14 +361,14 @@ export async function readVerifiedEnSnapshot(
         localizedError(
           'EN_PROVENANCE_INVALID',
           `devCommit must be a 40-char lowercase hex SHA, got: ${devCommit}`,
-          { file: options.filePath, page: options.sharedPage },
+          { file: options.filePath, page: pageKey },
           1,
         ),
       ],
     }
   }
 
-  const enPath = `content/en/guides/${options.sharedPage}.md`
+  const enPath = `${options.manual === 'guides-byoc' ? 'content/en/byoc' : 'content/en/guides'}/${pageKey}.md`
   if (!isRepositoryPath(enPath)) {
     return {
       errors: [
@@ -339,17 +382,17 @@ export async function readVerifiedEnSnapshot(
     }
   }
 
-  const stripped = stripEnShell(rawMdx, { file: enPath, page: options.sharedPage })
+  const stripped = stripEnShell(rawMdx, { file: enPath, page: pageKey })
   if ('errors' in stripped) {
     return { errors: stripped.errors }
   }
 
   const provenance: EnProvenanceSummary = {
     manual: options.manual,
-    sharedPage: options.sharedPage,
+    ...(isCloud ? { cloudPage: pageKey } : { sharedPage: pageKey }),
     devCommit,
     enPath,
-    manifestPath: sharedReceiptPath('guides', options.sharedPage),
+    manifestPath: expectedManifestRel,
     fileSha256: sha256Hex(rawMdx),
     channels: computeChannelDigests(stripped.body),
     receiptChannel: null,

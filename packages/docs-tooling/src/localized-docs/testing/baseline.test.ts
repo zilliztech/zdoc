@@ -136,4 +136,64 @@ describe('parseBaselineJson & validateBaselineConsistency', () => {
       ])
     }
   })
+
+  it('supports cloud_page + guides-byoc baselines and rejects baselines on zh_only pages', () => {
+    const cloudBaselineRaw = makeValidBaseline({
+      page_id: 'billing-overview',
+      en_baseline: {
+        manual: 'guides-byoc',
+        cloud_page: 'billing-overview',
+        dev_commit: COMMIT_A,
+        en_path: 'content/en/byoc/tutorials/management/billing-overview.md',
+        manifest_path: 'generated/en/manifests/cloud-pages/guides/billing-overview.json',
+        file_sha256: SHA_A,
+        channels: {
+          current_sha256: SHA_A,
+          next_sha256: SHA_B,
+        },
+      },
+    })
+    const parsedCloud = parseBaselineJson(JSON.stringify(cloudBaselineRaw))
+    expect('baseline' in parsedCloud).toBe(true)
+    if ('baseline' in parsedCloud) {
+      expect(
+        validateBaselineConsistency({
+          baseline: parsedCloud.baseline,
+          dirPageId: 'billing-overview',
+          pageConfig: {
+            schema_version: 1,
+            mode: 'incremental',
+            en_source: { manual: 'guides-byoc', cloud_page: 'billing-overview' },
+          },
+          sourceMdText: SOURCE_MD,
+        }),
+      ).toEqual([])
+
+      const zhOnlyErrs = validateBaselineConsistency({
+        baseline: parsedCloud.baseline,
+        dirPageId: 'billing-overview',
+        pageConfig: { schema_version: 1, mode: 'zh_only' },
+        sourceMdText: SOURCE_MD,
+      })
+      expect(zhOnlyErrs.map(e => e.code)).toEqual(['ZH_ONLY_PAGE_HAS_BASELINE'])
+    }
+
+    const bothSources = parseBaselineJson(
+      JSON.stringify(
+        makeValidBaseline({
+          en_baseline: {
+            manual: 'guides',
+            shared_page: 'delete-entities',
+            cloud_page: 'delete-entities',
+            dev_commit: COMMIT_A,
+            en_path: 'content/en/guides/delete-entities.md',
+            manifest_path: 'generated/en/manifests/cloud-pages/guides/delete-entities.json',
+            file_sha256: SHA_A,
+            channels: { current_sha256: SHA_A, next_sha256: SHA_B },
+          },
+        }),
+      ),
+    )
+    expect('errors' in bothSources && bothSources.errors.some(e => e.code === 'BASELINE_INVALID')).toBe(true)
+  })
 })

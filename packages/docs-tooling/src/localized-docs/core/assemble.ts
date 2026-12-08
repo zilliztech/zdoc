@@ -1,6 +1,8 @@
 import { componentImports, componentOrder, isImportableComponent } from '../../shared-docs/core/site/components.ts'
 import type { Component } from '../../shared-docs/core/site/types.ts'
 import { markdownLines } from '../../shared-docs/core/blocks.ts'
+import { filterContent } from '../../shared-docs/core/transforms/filter.ts'
+import type { MappedLine } from '../../shared-docs/core/transforms/types.ts'
 import { parseYaml } from '../../shared-docs/core/yaml.ts'
 import { applyZhCnCodeLocale } from './code-locale.ts'
 import { mergeVariables } from './config.ts'
@@ -24,6 +26,7 @@ import type {
   AssembleOutput,
   DiagnosticContext,
   LocalizedDocsError,
+  ManualId,
   ReleaseChannel,
 } from './types.ts'
 import { localizedError } from './types.ts'
@@ -668,8 +671,49 @@ export async function assembleLocalizedPage(
   const mergedVars = mergeVariables(input.groupVariables, input.pageConfig.variables, context)
   if ('errors' in mergedVars) return mergedVars
 
+  const manual: ManualId =
+    input.manual ?? input.pageConfig.en_source?.manual ?? input.pageConfig.publish?.[0]?.manual ?? 'guides'
+  const target = manual === 'guides-byoc' ? 'zilliz.paas' : 'zilliz.saas'
+  const sourceFile = context.file ?? `localized-docs/zh-CN/guides/pages/${input.pageId}/source.md`
+
+  const mappedLines: MappedLine[] = markdownLines(shell.bodyText).map((text, index) => ({
+    text,
+    origin: { file: sourceFile, line: shell.bodyStart + index + 1, kind: 'inline' as const },
+  }))
+  const filtered = filterContent(mappedLines, target)
+  if ('errors' in filtered) {
+    return {
+      errors: filtered.errors.map(err => ({
+        ...context,
+        code: err.code,
+        message: err.message,
+        file: err.file ?? sourceFile,
+        line: err.line,
+      })),
+    }
+  }
+
+  const filteredText = filtered.lines.map(line => line.text).join('\n')
+  let variantFilteredText = filteredText
+  if (input.filterCodeVariants) {
+    try {
+      variantFilteredText = input.filterCodeVariants(filteredText, target)
+    } catch (error) {
+      return {
+        errors: [
+          localizedError(
+            'TRANSFORM_CONTENT_MARKUP',
+            error instanceof Error ? error.message : String(error),
+            context,
+            1,
+          ),
+        ],
+      }
+    }
+  }
+
   const preprocessed = await input.preprocessAdapter.preprocess({
-    content: shell.bodyText,
+    content: variantFilteredText,
     variables: mergedVars.variables,
     sourceName: context.file,
   })
@@ -714,12 +758,21 @@ export async function assembleLocalizedPage(
 
   const description = input.metadata?.description ?? shell.sourceDescription ?? extractFirstParagraph(body) ?? ''
   const components = detectImportableComponents(body)
+  const effectiveMetadata = {
+    ...input.metadata,
+    ...(input.metadata?.beta === undefined && input.pageConfig.metadata?.beta !== undefined
+      ? { beta: input.pageConfig.metadata.beta }
+      : {}),
+    ...(input.metadata?.title_suffix === undefined
+      ? { title_suffix: manual === 'guides-byoc' ? 'BYOC' : 'Cloud' }
+      : {}),
+  }
   const frontMatter = buildFrontMatterLines({
     pageId: input.pageId,
     title,
     description,
     keywords: shell.sourceKeywords,
-    metadata: input.metadata,
+    metadata: effectiveMetadata,
   })
 
   const importLines = components.map(

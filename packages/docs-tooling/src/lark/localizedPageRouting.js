@@ -269,6 +269,9 @@ function createLocalizedRoutingContext(input) {
       : {}),
   })
   context.pageUrlByRecordId = pageUrlByRecordId
+  if (input.publishByPageId instanceof Map) {
+    context.publishByPageId = input.publishByPageId
+  }
   return context
 }
 
@@ -337,6 +340,7 @@ function sourceFieldsForLocalizedRecord(record, routingContext = null) {
   }
   const normalizedUrl = routingCore.tryNormalizeLocalizedPageUrl(recordPageUrl(record, routingContext))
   const identity = normalizedUrl ? routingContext?.localizedInputsByPageUrl?.get(normalizedUrl) : null
+  const publish = routingContext?.publishByPageId?.get(route.page)
   return {
     source_kind: 'localized-page',
     localized_page: identity || {
@@ -345,6 +349,7 @@ function sourceFieldsForLocalizedRecord(record, routingContext = null) {
       page: route.page,
       page_url: normalizedUrl || route.page,
       record: receiptCore.localizedReceiptPath(route.locale, route.group, route.page),
+      ...(Array.isArray(publish) && publish.length > 0 ? { publish } : {}),
     },
   }
 }
@@ -436,7 +441,11 @@ async function initializeLocalizedScraper(scraper, options = {}) {
           imageBaseUrl,
           promoteExpectedEnNextSha: null,
         })
-        localizedInputsByPageUrl.set(pageUrl, cacheIdentity)
+        const pinnedPageConfig = fetchBuildAdapter.readPinnedLocalizedPageConfig(repositoryRoot, masterCommit, route.page)
+        const publish = pinnedPageConfig?.publish?.length
+          ? pinnedPageConfig.publish.map(entry => ({ manual: entry.manual, path: entry.path }))
+          : null
+        localizedInputsByPageUrl.set(pageUrl, publish ? { ...cacheIdentity, publish } : cacheIdentity)
       } catch (_) {
         // Leave identity unset if pinned inputs cannot be computed; generateLocalizedSources
         // will emit the per-page fallback outcome without blocking sibling pages.
@@ -526,6 +535,27 @@ function validateLocalizedPageIdentity(identity) {
   if (identity.inputs_sha256 !== undefined && !sourceState.SHA256_HEX_RE.test(identity.inputs_sha256)) {
     throw new Error(`Localized snapshot inputs_sha256 is invalid for "${identity.page}"`)
   }
+  if (identity.publish !== undefined) {
+    if (!Array.isArray(identity.publish) || identity.publish.length === 0) {
+      throw new Error(`Localized snapshot publish must be a non-empty array for "${identity.page}"`)
+    }
+    const seenManuals = new Set()
+    for (const item of identity.publish) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        throw new Error(`Localized snapshot publish entry must be an object for "${identity.page}"`)
+      }
+      if (item.manual !== 'guides' && item.manual !== 'guides-byoc') {
+        throw new Error(`Invalid localized snapshot publish manual "${String(item.manual)}" for "${identity.page}"`)
+      }
+      if (seenManuals.has(item.manual)) {
+        throw new Error(`Duplicate localized snapshot publish manual "${item.manual}" for "${identity.page}"`)
+      }
+      seenManuals.add(item.manual)
+      if (typeof item.path !== 'string' || !item.path.trim() || item.path.startsWith('/') || item.path.includes('..')) {
+        throw new Error(`Invalid localized snapshot publish path "${String(item.path)}" for "${identity.page}"`)
+      }
+    }
+  }
   return identity
 }
 
@@ -563,8 +593,27 @@ function localizedSourceProjection(record) {
       page_url: record.localized_page.page_url,
       inputs_sha256: record.localized_page.inputs_sha256 ?? null,
       record: record.localized_page.record,
+      ...(Array.isArray(record.localized_page.publish) && record.localized_page.publish.length > 0
+        ? {
+            publish: record.localized_page.publish.map(item => ({
+              manual: item.manual,
+              path: item.path,
+            })),
+          }
+        : {}),
     },
   }
+}
+
+function pinnedLocalizedPublishTargets(repositoryRoot, masterCommit, page) {
+  if (!repositoryRoot || !masterCommit || !page) return null
+  const config = fetchBuildAdapter.readPinnedLocalizedPageConfig(repositoryRoot, masterCommit, page)
+  if (!config?.publish?.length) return null
+  return config.publish.map(entry => ({
+    manual: entry.manual,
+    path: entry.path,
+    target: entry.manual === 'guides-byoc' ? 'zilliz.paas' : 'zilliz.saas',
+  }))
 }
 
 module.exports = {
@@ -592,4 +641,5 @@ module.exports = {
   validateLocalizedPageIdentity,
   validateLocalizedSnapshotRecord,
   localizedSourceProjection,
+  pinnedLocalizedPublishTargets,
 }

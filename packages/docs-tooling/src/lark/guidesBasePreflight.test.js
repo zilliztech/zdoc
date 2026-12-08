@@ -153,3 +153,103 @@ test('Guides Base preflight rejects unsupported release channel values with repa
     ],
   }), /Release Channel[\s\S]*Current value: beta[\s\S]*How to fix:/)
 })
+
+test('zh-CN Base preflight rejects duplicate localized_page.publish paths across localized pages and Feishu rows while sparing legacy pages', () => {
+  const { createLocalizedRoutingContext } = require('./localizedPageRouting')
+  const pageUrlA = 'tutorials/get-started/zh-a'
+  const pageUrlB = 'tutorials/get-started/zh-b'
+  const pageA = {
+    record_id: 'rec-zh-a',
+    base_table_id: 'table-1',
+    base_table_name: '从这里开始',
+    base_record_index: 0,
+    fields: {
+      'Placement Type': 'canonical',
+      Progress: 'Draft',
+      Slug: 'zh-a',
+      Targets: ['zilliz.saas'],
+      Docs: { text: 'ZH A', link: 'https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/zh-a' },
+    },
+  }
+  const pageB = {
+    record_id: 'rec-zh-b',
+    base_table_id: 'table-1',
+    base_table_name: '从这里开始',
+    base_record_index: 1,
+    fields: {
+      'Placement Type': 'canonical',
+      Progress: 'Draft',
+      Slug: 'zh-b',
+      Targets: ['zilliz.saas'],
+      Docs: { text: 'ZH B', link: 'https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/zh-b' },
+    },
+  }
+
+  // Two localized pages claiming identical (guides, custom/dup) fail with OWNERSHIP_DUPLICATE_PATH
+  const dupCtx = createLocalizedRoutingContext({
+    site: 'zh-CN',
+    records: [pageA, pageB],
+    availablePages: ['zh-a', 'zh-b'],
+    publishByPageId: new Map([
+      ['zh-a', [{ manual: 'guides', path: 'custom/dup' }]],
+      ['zh-b', [{ manual: 'guides', path: 'custom/dup' }]],
+    ]),
+  })
+  assert.throws(
+    () => validateGuidesBasePreflight({
+      site: 'zh-CN',
+      tables: [{ table_id: 'table-1', name: '从这里开始' }],
+      records: [pageA, pageB],
+      routingContext: dupCtx,
+    }),
+    /OWNERSHIP_DUPLICATE_PATH/,
+  )
+
+  // Localized publish colliding with a Feishu canonical output fails with OWNERSHIP_DUPLICATE_PATH
+  const feishuCollision = canonical({
+    record_id: 'rec-feishu-collision',
+    base_record_index: 1,
+    fields: {
+      'Placement Type': 'canonical',
+      Progress: 'Draft',
+      Slug: 'intro',
+      Targets: ['zilliz.saas'],
+      Docs: { text: 'Intro', link: 'https://zilliverse.feishu.cn/wiki/token-1' },
+    },
+  })
+  const feishuCollisionCtx = createLocalizedRoutingContext({
+    site: 'zh-CN',
+    records: [pageA, feishuCollision],
+    availablePages: ['zh-a'],
+    publishByPageId: new Map([
+      ['zh-a', [{ manual: 'guides', path: 'tutorials/get-started/intro' }]],
+    ]),
+  })
+  assert.throws(
+    () => validateGuidesBasePreflight({
+      site: 'zh-CN',
+      tables: [{ table_id: 'table-1', name: '从这里开始' }],
+      records: [pageA, feishuCollision],
+      routingContext: feishuCollisionCtx,
+    }),
+    /OWNERSHIP_DUPLICATE_PATH/,
+  )
+
+  // Legacy localized pages without publish remain unaffected
+  const legacyCtx = createLocalizedRoutingContext({
+    site: 'zh-CN',
+    records: [pageA, pageB],
+    availablePages: ['zh-a', 'zh-b'],
+  })
+  assert.deepEqual(
+    validateGuidesBasePreflight({
+      site: 'zh-CN',
+      tables: [{ table_id: 'table-1', name: '从这里开始' }],
+      records: [pageA, pageB],
+      routingContext: legacyCtx,
+    }),
+    { tables: 1, records: 2 },
+  )
+  void pageUrlA
+  void pageUrlB
+})

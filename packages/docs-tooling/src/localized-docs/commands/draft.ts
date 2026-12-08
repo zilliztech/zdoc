@@ -1,6 +1,7 @@
 import { mkdir, mkdtemp, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { isCommit } from '../../shared-docs/core/yaml.ts'
+import { filterCodeVariants } from '../adapters/code-variant-filter.ts'
 import { loadLocalizedContractSupport } from '../adapters/contract.ts'
 import { readVerifiedEnSnapshot } from '../adapters/en-reader.ts'
 import {
@@ -28,6 +29,7 @@ import {
 import type {
   LocalizedDocsError,
   PageLifecycleState,
+  PageMode,
 } from '../core/types.ts'
 import { formatDiagnostic, localizedError } from '../core/types.ts'
 
@@ -58,7 +60,7 @@ export interface DraftReportJson {
   status: 'drafted' | 'manual-notify' | 'skipped' | 'blocked'
   reason?: string
   lifecycle_state: PageLifecycleState
-  mode: 'initial' | 'incremental' | 'manual' | 'paused'
+  mode: 'initial' | PageMode
   en_base_sha256: string | null
   en_new_sha256: string
   last_notified_en_sha?: string | null
@@ -276,6 +278,17 @@ export async function runDraft(
       ])
     }
 
+    if (page.config.mode === 'zh_only' || !page.config.en_source) {
+      return await writeBlockedReport('en-provenance-invalid', [
+        localizedError(
+          'ZH_ONLY_DRAFT_FORBIDDEN',
+          `Page "${page.pageId}" has mode="zh_only" without en_source and does not support EN-to-ZH draft`,
+          { file: `pages/${page.pageId}/page.yaml`, page: page.pageId },
+          1,
+        ),
+      ])
+    }
+
     // 4. Read and verify newEn snapshot
     const newEnRes = await readVerifiedEnSnapshot({
       filePath: options.enNew,
@@ -283,6 +296,7 @@ export async function runDraft(
       devRoot: options.devRoot,
       manual: page.config.en_source.manual,
       sharedPage: page.config.en_source.shared_page,
+      cloudPage: page.config.en_source.cloud_page,
       devCommit: options.devCommit,
     })
     if ('errors' in newEnRes) {
@@ -328,6 +342,7 @@ export async function runDraft(
         manifestPath: options.enBaseManifest,
         manual: page.config.en_source.manual,
         sharedPage: page.config.en_source.shared_page,
+        cloudPage: page.config.en_source.cloud_page,
         devCommit: page.baseline?.en_baseline.dev_commit ?? options.devCommit,
       })
       if ('errors' in baseEnRes) {
@@ -344,6 +359,7 @@ export async function runDraft(
         manifestPath: options.enBaseManifest,
         manual: page.config.en_source.manual,
         sharedPage: page.config.en_source.shared_page,
+        cloudPage: page.config.en_source.cloud_page,
         devCommit: page.baseline?.en_baseline.dev_commit ?? options.devCommit,
       })
       if ('snapshot' in baseEnRes) {
@@ -436,22 +452,29 @@ export async function runDraft(
       groupRoot: group.sharedConfigRoot,
       hasFragmentsDir: group.hasFragmentsDir,
     })
-    const assembled = await assembleLocalizedPage({
-      pageId: page.pageId,
-      sourceMd: result.candidateSourceMd,
-      groupVariables: group.variables,
-      pageConfig: page.config,
-      context: { file: `pages/${page.pageId}/source.md`, page: page.pageId },
-      preprocessAdapter,
-      mdxAdapter: localizedMdxAdapter,
-    })
+    const manualsToAssemble = page.config.publish?.length
+      ? page.config.publish.map(target => target.manual)
+      : [page.config.en_source?.manual ?? 'guides']
+    for (const manual of manualsToAssemble) {
+      const assembled = await assembleLocalizedPage({
+        pageId: page.pageId,
+        sourceMd: result.candidateSourceMd,
+        groupVariables: group.variables,
+        pageConfig: page.config,
+        manual,
+        context: { file: `pages/${page.pageId}/source.md`, page: page.pageId },
+        preprocessAdapter,
+        mdxAdapter: localizedMdxAdapter,
+        filterCodeVariants,
+      })
 
-    if ('errors' in assembled) {
-      return await writeBlockedReport(
-        'cur-zh-corrupt-or-conflict',
-        assembled.errors,
-        newEn.provenance.fileSha256,
-      )
+      if ('errors' in assembled) {
+        return await writeBlockedReport(
+          'cur-zh-corrupt-or-conflict',
+          assembled.errors,
+          newEn.provenance.fileSha256,
+        )
+      }
     }
 
     // 10. Render PR body & build draft-report.json

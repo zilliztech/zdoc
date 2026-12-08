@@ -511,4 +511,64 @@ describe('core/schedule renderDailyDigestCardNote', () => {
     expect(digest.markdown).toContain('baseline-missing-error')
     expect(digest.markdown).toContain('conflict-paused')
   })
+
+  it('early-exits zh_only pages as skip-zh-only without reading EN and accepts cloud-receipt EN provenance', () => {
+    const zhOnlyDecision = planPageSchedule({
+      pageId: 'aliyun-marketplace',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'zh_only',
+        publish: [{ manual: 'guides', path: 'tutorials/billing/aliyun-marketplace' }],
+      },
+      lifecycleState: 'zh-only-ready',
+      baseline: null,
+      hasBaselineErrors: false,
+      newEn: null,
+      activePr: null,
+      repo: 'zilliztech/zdoc',
+      baseBranch: 'master',
+      nowIso: '2026-12-08T00:00:00Z',
+    })
+    expect(zhOnlyDecision).toEqual({
+      action: 'skip-zh-only',
+      pageId: 'aliyun-marketplace',
+      branch: 'translate/zh-guides-aliyun-marketplace',
+      reason: 'zh-only',
+    })
+
+    const cloudEn: VerifiedEnSnapshot = {
+      ...makeEnSnapshot('# Billing\n\nOverview.\n', COMMIT_2, 'billing-overview'),
+      provenance: {
+        manual: 'guides-byoc',
+        cloudPage: 'billing-overview',
+        devCommit: COMMIT_2,
+        enPath: 'content/en/byoc/tutorials/billing-overview.md',
+        manifestPath: 'generated/en/manifests/cloud-pages/guides/billing-overview.json',
+        fileSha256: '',
+        channels: computeChannelDigests('# Billing\n\nOverview.\n'),
+        receiptChannel: null,
+        provenanceMode: 'cloud-receipt',
+        verified: true,
+        verificationErrors: [],
+      },
+    }
+    cloudEn.provenance.fileSha256 = sha256Hex(cloudEn.rawMdx)
+    const cloudDecision = planPageSchedule({
+      pageId: 'billing-overview',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'incremental',
+        en_source: { manual: 'guides-byoc', cloud_page: 'billing-overview' },
+      },
+      lifecycleState: 'pending-initial-translation',
+      baseline: null,
+      hasBaselineErrors: false,
+      newEn: cloudEn,
+      activePr: null,
+      repo: 'zilliztech/zdoc',
+      baseBranch: 'master',
+      nowIso: '2026-12-08T00:00:00Z',
+    })
+    expect(cloudDecision.action).toBe('open-pr')
+  })
 })

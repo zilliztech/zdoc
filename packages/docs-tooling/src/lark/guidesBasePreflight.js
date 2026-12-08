@@ -6,7 +6,8 @@ const {
   guidesRecordPublishTargets,
 } = require('./guidesBaseRecordSemantics')
 const {createGuidesNavigationState} = require('./sourceSnapshot')
-const {validateGuidesTableNames} = require('./guidesTableSlugs')
+const {guidesTableSlug, validateGuidesTableNames} = require('./guidesTableSlugs')
+const slugify = require('slugify')
 
 const {createRoutingContext, assertNoDuplicatePathOwnership, buildCanonicalPathClaims} = require('./sharedPageRouting')
 const {createLocalizedRoutingContext, isLocalizedRoutingContext, recordPageUrl} = require('./localizedPageRouting')
@@ -127,6 +128,63 @@ function validateGuidesBasePreflight({site, tables, records, routingContext = nu
   const isLocalized = isLocalizedRoutingContext(routingContext)
   if (!isLocalized && site === 'en') {
     assertNoDuplicatePathOwnership(buildCanonicalPathClaims(navigation))
+  }
+  if (isLocalized || site === 'zh-CN') {
+    const publishClaims = new Map()
+    for (const row of navigation) {
+      if (row.placement_type !== 'canonical' || row.routing_error) continue
+      if (!guidesCanonicalIsPublishable(row)) continue
+      if (row.source_kind !== 'localized-page') continue
+      const publish = row.localized_page?.publish
+      if (!Array.isArray(publish) || publish.length === 0) continue
+      for (const entry of publish) {
+        const target = entry.manual === 'guides-byoc' ? 'zilliz.paas' : 'zilliz.saas'
+        const physical = entry.manual === 'guides-byoc' ? 'byoc' : 'guides'
+        const stem = String(entry.path || '').replace(/\.mdx?$/i, '')
+        const outputPath = `content/zh-CN/${physical}/${stem}`
+        const key = `${target}\0${outputPath}`
+        const prior = publishClaims.get(key)
+        if (prior && prior.record_id !== row.record_id) {
+          throw Object.assign(
+            new Error(`OWNERSHIP_DUPLICATE_PATH: Output path "${outputPath}" (${target}) is claimed by multiple localized pages (${prior.record_id}, ${row.record_id})`),
+            { code: 'OWNERSHIP_DUPLICATE_PATH', path: outputPath, record_id: row.record_id, conflicting_record_id: prior.record_id },
+          )
+        }
+        if (!prior) publishClaims.set(key, { record_id: row.record_id, output_path: outputPath })
+      }
+    }
+    if (publishClaims.size > 0) {
+      const byId = new Map(navigation.map(row => [row.record_id, row]))
+      const segmentFor = row => String(row.slug || '').trim() || slugify(row.title || row.record_id || '', {lower: true, strict: true})
+      for (const row of navigation) {
+        if (row.placement_type !== 'canonical' || row.routing_error) continue
+        if (!guidesCanonicalIsPublishable(row)) continue
+        if (row.source_kind === 'localized-page') continue
+        const segments = []
+        const seen = new Set()
+        let cursor = row
+        while (cursor && !seen.has(cursor.record_id)) {
+          seen.add(cursor.record_id)
+          segments.unshift(segmentFor(cursor))
+          const parentId = (cursor.parent_record_ids || []).find(id => byId.has(id))
+          cursor = parentId ? byId.get(parentId) : null
+        }
+        const tableSlug = guidesTableSlug('zh-CN', row.table_name || row.table_id)
+        const configuredTargets = guidesRecordPublishTargets(row).map(normalizeTarget).filter(t => TARGETS.has(t))
+        const rowTargets = configuredTargets.length > 0 ? [...new Set(configuredTargets)] : ['zilliz.saas', 'zilliz.paas']
+        for (const target of rowTargets) {
+          const physical = target === 'zilliz.paas' ? 'byoc' : 'guides'
+          const feishuPath = `content/zh-CN/${physical}/tutorials/${tableSlug}/${segments.join('/')}`
+          const prior = publishClaims.get(`${target}\0${feishuPath}`)
+          if (prior) {
+            throw Object.assign(
+              new Error(`OWNERSHIP_DUPLICATE_PATH: Output path "${feishuPath}" (${target}) is claimed by both Feishu (${row.record_id}) and Git localized-page (${prior.record_id})`),
+              { code: 'OWNERSHIP_DUPLICATE_PATH', path: feishuPath, record_id: row.record_id, conflicting_record_id: prior.record_id },
+            )
+          }
+        }
+      }
+    }
   }
   for (const [token, ownerKey] of routingContext.aliasesByToken) {
     const record = isLocalized

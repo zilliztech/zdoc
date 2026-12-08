@@ -79,7 +79,11 @@ function renderGuidesTable(options) {
   if (handoff) args.push('--sharedBundle', bundleRoot)
   if (cloudHandoff) args.push('--cloudBundle', cloudBundleRoot)
   if (localizedHandoff) args.push('--localizedBundle', localizedBundleRoot)
-  const result = spawnSync(process.execPath, args, { cwd: workspace, stdio: 'inherit', env: process.env })
+  const result = spawnSync(process.execPath, args, {
+    cwd: workspace,
+    stdio: 'inherit',
+    env: { ...process.env, ZDOC_GUIDES_TABLE_SLUG: options.table_slug },
+  })
   if (result.error) throw new Error(`Guides table render could not start: ${result.error.message}`)
   if (result.status !== 0) throw new Error(`Guides table render failed with status ${result.status}`)
   shared.restoreTableFallbacks(handoff, workspace, outputPath)

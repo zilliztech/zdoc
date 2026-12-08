@@ -596,13 +596,20 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
   if (checkStep?.['continue-on-error'] === true ||
       checkStep?.if !== "steps.changes.outputs.changed == 'true'" ||
       checkStep?.env?.HAS_PR_BODY_FILE !== '${{ steps.pr_body.outputs.has_file }}' ||
+      checkStep?.env?.SOURCE_SHA !== '${{ steps.identity.outputs.source_sha }}' ||
+      checkStep?.env?.BASE_SHA !== '${{ steps.identity.outputs.base_sha }}' ||
+      checkStep?.env?.IS_FORK !== "${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}" ||
+      checkStep?.env?.ZH_CN_IMAGE_BED_URL !== "${{ vars.ZH_CN_IMAGE_BED_URL || '' }}" ||
       !checkRun.includes('pnpm docs-tooling localized-docs pr-check') ||
+      !checkRun.includes('--base "$BASE_SHA"') ||
+      !checkRun.includes('--head "$SOURCE_SHA"') ||
+      !checkRun.includes('--fork') ||
       !checkRun.includes('--root localized-docs/zh-CN/guides') ||
       !checkRun.includes('--preview-out "$RUNNER_TEMP/localized-docs-preview"') ||
       !checkRun.includes('--pr-body-file "$RUNNER_TEMP/localized-docs-pr-body.md"') ||
       !checkRun.includes('exit "$status"') ||
       !checkRun.includes('GITHUB_STEP_SUMMARY')) {
-    fail('must fail-closed invoke pnpm docs-tooling localized-docs pr-check with safe PR body and preview paths')
+    fail('must fail-closed invoke pnpm docs-tooling localized-docs pr-check with safe PR body, Aliyun OSS/fork image checks, and preview paths')
   }
 
   const uploadStep = step('validate', 'Upload dual-channel preview artifact')
@@ -666,6 +673,21 @@ function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
   const checkouts = allSteps.filter(item => String(item.uses || '').startsWith('actions/checkout@'))
   if (checkouts.length < 2 || checkouts.some(item => item.uses !== 'actions/checkout@v5' || item.with?.['persist-credentials'] !== false)) {
     fail('every checkout must use actions/checkout@v5 with persist-credentials: false')
+  }
+  const devCheckout = step('schedule', 'Check out read-only dev snapshot')
+  const sparsePaths = String(devCheckout?.with?.['sparse-checkout'] || '')
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(Boolean)
+  for (const requiredSparsePath of [
+    '/content/en/guides/',
+    '/content/en/byoc/',
+    '/generated/en/manifests/shared-pages/guides/',
+    '/generated/en/manifests/cloud-pages/guides/',
+  ]) {
+    if (!sparsePaths.includes(requiredSparsePath)) {
+      fail(`dev snapshot sparse-checkout must include ${requiredSparsePath}`)
+    }
   }
 
   // 5. No untrusted expression interpolation in shell run blocks & no direct git push to master/dev
@@ -1719,6 +1741,16 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
           siteValidationJob?.env?.CLOUD_DOCS_TESTS_RESULT !== '${{ needs.cloud_docs_tests.result }}' ||
           !siteValidationRuns.includes('"$CLOUD_DOCS_TESTS_RESULT"')) {
         errors.push(`${file}: cloud_docs_tests must stay gated by classify.outputs.cloud_docs_tests and wired into site_validation`)
+      }
+      const localizedDocsJob = workflow.jobs?.localized_docs_tests
+      const localizedDocsRuns = (localizedDocsJob?.steps || []).map(step => String(step?.run || '').trim()).join('\n')
+      if (workflow.jobs?.classify?.outputs?.localized_docs_tests !== '${{ steps.localized_docs.outputs.localized_docs_tests }}' ||
+          localizedDocsJob?.if !== "needs.classify.outputs.localized_docs_tests == 'true'" ||
+          !/pnpm exec vitest run packages\/docs-tooling\/src\/localized-docs --pool=forks --isolate --maxWorkers=1/.test(localizedDocsRuns) ||
+          !siteValidationNeeds.includes('localized_docs_tests') ||
+          siteValidationJob?.env?.LOCALIZED_DOCS_TESTS_RESULT !== '${{ needs.localized_docs_tests.result }}' ||
+          !siteValidationRuns.includes('"$LOCALIZED_DOCS_TESTS_RESULT"')) {
+        errors.push(`${file}: localized_docs_tests must stay gated by classify.outputs.localized_docs_tests and wired into site_validation`)
       }
     }
 

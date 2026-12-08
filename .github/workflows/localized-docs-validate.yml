@@ -138,14 +138,23 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         env:
           HAS_PR_BODY_FILE: ${{ steps.pr_body.outputs.has_file }}
+          SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
+          BASE_SHA: ${{ steps.identity.outputs.base_sha }}
+          IS_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+          ZH_CN_IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL || '' }}
         run: |
           set -euo pipefail
           extra_args=()
           if [[ "$HAS_PR_BODY_FILE" == true ]]; then
             extra_args+=(--pr-body-file "$RUNNER_TEMP/localized-docs-pr-body.md")
           fi
+          if [[ "$IS_FORK" == true ]]; then
+            extra_args+=(--fork)
+          fi
           status=0
           pnpm docs-tooling localized-docs pr-check \
+            --base "$BASE_SHA" \
+            --head "$SOURCE_SHA" \
             --root localized-docs/zh-CN/guides \
             --preview-out "$RUNNER_TEMP/localized-docs-preview" \
             ${extra_args[@]+"${extra_args[@]}"} > "$RUNNER_TEMP/localized-docs-validation.log" 2>&1 || status=$?
