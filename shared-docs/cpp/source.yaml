@@ -1,0 +1,8 @@
+schema_version: 1
+repository: https://github.com/milvus-io/web-content
+track: master
+presentation:
+  cpp:
+    title_suffix: 'C++'
+    slug_prefix: /cpp/cpp
+    displayed_sidebar: cppSidebar

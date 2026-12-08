@@ -131,12 +131,14 @@ describe('manual registry contract', () => {
       expect(source.snapshotPath).toBe(snapshotPath);
     }
     // Node left the Lark snapshot family with its shared-docs cutover and CLI
-    // left it with the fragment cutover: the SDK snapshot updater derives its
-    // groups from this same registry, so neither keeps a Lark snapshot identity.
+    // left it with the fragment cutover; cpp left it with the shared-docs
+    // migration: the SDK snapshot updater derives its groups from this same
+    // registry, so none of them keeps a Lark snapshot identity.
     const snapshotManuals = sdkSnapshotGroupIds();
     expect(snapshotManuals).not.toContain('node');
     expect(snapshotManuals).not.toContain('cli');
-    expect(snapshotManuals).toEqual(['python', 'java', 'go', 'cpp']);
+    expect(snapshotManuals).not.toContain('cpp');
+    expect(snapshotManuals).toEqual(['python', 'java', 'go']);
   });
 
   it('keeps filesystem destinations separate from generator publication targets', () => {

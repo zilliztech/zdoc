@@ -6,7 +6,7 @@ Task recipes for producing source content. The operator runbook and section inde
 
 Reference manuals (SDK/API references such as `python`, `java`, `node`, `go`, `cli`, `cpp`, `rust`, and `rest`) are single-sourced from [`packages/docs-tooling/src/manuals/registry.ts`](../packages/docs-tooling/src/manuals/registry.ts). The package-internal ownership map and registration contract live in [`packages/docs-tooling/src/manuals/README.md`](../packages/docs-tooling/src/manuals/README.md).
 
-This runbook covers the complete end-to-end onboarding sequence for both **whole-manual `shared-docs`** groups (the current default for new SDKs, e.g. `node` and `rust`) and **Lark Drive** groups (e.g. `python`, `java`, `go`, `cpp`, `cli`), distilled from the Rust SDK greenfield rollout (#1515, #1593, #1595, #1599, #1608, #1610) and subsequent consolidation/hardening (#1615–#1650).
+This runbook covers the complete end-to-end onboarding sequence for both **whole-manual `shared-docs`** groups (the current default for new SDKs, e.g. `node`, `rust`, and the migrated `cpp`) and **Lark Drive** groups (e.g. `python`, `java`, `go`, `cli`), distilled from the Rust SDK greenfield rollout (#1515, #1593, #1595, #1599, #1608, #1610) and subsequent consolidation/hardening (#1615–#1650).
 
 > Placeholder convention: `<manual>` is the manual `id` in `registry.ts`; `<sidebar>` is `presentation.sidebar` (usually equal to `<manual>`, such as `rust`, but may differ — for example `rest` uses `restful`).
 
