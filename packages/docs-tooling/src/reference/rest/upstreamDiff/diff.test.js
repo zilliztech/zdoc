@@ -234,6 +234,233 @@ test('responses match the best-overlapping branch and report uncovered fields on
     ])
 })
 
+// springdoc now models a response envelope as a top-level oneOf: the named
+// success schema plus an error alternative. The container owns no properties,
+// so comparing against the container itself retired every local field.
+function topLevelOneOfEnvelopeUpstream() {
+    return downgradeDocument({
+        openapi: '3.1.0',
+        info: {title: 'upstream', version: 'v1'},
+        components: {schemas: {
+            SuccessEnvelope: {type: 'object', required: ['code', 'data'], properties: {
+                code: {type: 'integer', format: 'int32', const: 0},
+                data: {type: ['object', 'null'], const: null},
+                // Upstream-only field: keeps the success tab's overlap below the
+                // error tab's perfect match, so tab selection cannot lean on scores.
+                requestId: {type: 'string'},
+            }},
+            ErrorEnvelope: {type: 'object', required: ['code', 'message'], properties: {
+                code: {type: 'integer', format: 'int32', not: {const: 0}},
+                message: {type: 'string'},
+            }},
+            // Success is the SECOND member: matching must not rely on member order.
+            Envelope: {type: 'object', oneOf: [
+                {$ref: '#/components/schemas/ErrorEnvelope'},
+                {$ref: '#/components/schemas/SuccessEnvelope'},
+            ]},
+        }},
+        paths: {'/v2/things/{thingId}': {delete: {summary: 'Delete Thing', responses: {'200': {description: 'ok',
+            content: {'application/json': {schema: {$ref: '#/components/schemas/Envelope'}}}}}}}},
+    })
+}
+
+test('a top-level oneOf response matches its success tab, not the better-matching failure tab', () => {
+    const fragment = {openapi: '3.0.1', info: {title: 'REST', version: 'v2'}, paths: {
+        '/v2/things/{thingId}': {delete: {summary: 'Delete Thing', responses: {'200': {description: 'ok',
+            content: {'application/json': {schema: {oneOf: [
+                // Failure tab first and perfectly matching the error alternative:
+                // score-only selection would track this tab and silently drop the
+                // success drift.
+                {'x-tab-label': 'error', type: 'object', required: ['code', 'message'], properties: {
+                    code: {type: 'integer', format: 'int32'}, message: {type: 'string'},
+                }},
+                {'x-tab-label': 'success', type: 'object', required: ['code', 'data'], properties: {
+                    // Matches the success alternative exactly; the error alternative's
+                    // `code` differs (not-const-0), so a comparison that drifted onto
+                    // the sibling alternative would fabricate a mirror here.
+                    code: {type: 'integer', format: 'int32', enum: [0]},
+                    data: {type: 'object'},
+                }},
+            ]}}}}}}},
+    }}
+    const result = run({upstream: topLevelOneOfEnvelopeUpstream(), fragments: new Map([['01-things-v2.json', fragment]])})
+    const response = result.entries.filter(entry => entry.scope === 'response')
+    // No retirement on the success envelope, and the untouched error tab is never compared.
+    assert.deepEqual(response.filter(entry => entry.change.kind === 'field-absent-upstream'), [])
+    assert.deepEqual(response.filter(entry => entry.branch === 'error'), [])
+    assert.deepEqual(response.filter(entry => entry.field === 'code'), [])
+    // `type: ["object", "null"]` survives the downgrade as a retained property:
+    // the mirror carries the success alternative's null constraint, proving the
+    // field was compared rather than reported absent.
+    const data = response.find(entry => entry.field === 'data')
+    assert.deepEqual([data.category, data.branch, data.change.kind], ['upstream-modified', 'success', 'schema'])
+    assert.deepEqual(data.change.after, {type: 'object', nullable: true, enum: [null]})
+    // The success alternative's own uncovered field is reported once, not the
+    // error alternative's `message`.
+    assert.deepEqual(response.filter(entry => entry.category === 'upstream-added-field')
+        .map(entry => [entry.field, entry.change.kind, entry.requiredMembership]), [
+        ['requestId', 'field-uncovered', false],
+    ])
+})
+
+test('a success field the success alternative dropped is a retirement, not a sibling mirror', () => {
+    const fragment = {openapi: '3.0.1', info: {title: 'REST', version: 'v2'}, paths: {
+        '/v2/things/{thingId}': {delete: {summary: 'Delete Thing', responses: {'200': {description: 'ok',
+            content: {'application/json': {schema: {oneOf: [
+                {'x-tab-label': 'error', type: 'object', required: ['code', 'message'], properties: {
+                    code: {type: 'integer', format: 'int32'}, message: {type: 'string'},
+                }},
+                {'x-tab-label': 'success', type: 'object', required: ['code', 'data'], properties: {
+                    code: {type: 'integer', format: 'int32', enum: [0]},
+                    data: {type: 'object'},
+                    // The error alternative still documents `message`; the success
+                    // alternative does not, so this is a success retirement rather
+                    // than a field to mirror from the sibling.
+                    message: {type: 'string'},
+                }},
+            ]}}}}}}},
+    }}
+    const result = run({upstream: topLevelOneOfEnvelopeUpstream(), fragments: new Map([['01-things-v2.json', fragment]])})
+    const response = result.entries.filter(entry => entry.scope === 'response')
+    assert.deepEqual(response.filter(entry => entry.branch === 'error'), [])
+    const retirement = response.find(entry => entry.branch === 'success' && entry.field === 'message')
+    assert.deepEqual([retirement.category, retirement.change.kind], ['zdoc-only', 'field-absent-upstream'])
+    // The sibling's `message` schema never rides a success mirror.
+    assert.equal(response.some(entry => entry.branch === 'success' && entry.change.kind === 'schema' && entry.field === 'message'), false)
+})
+
+test('a plain response object compares with its matched alternative, required array intact', () => {
+    const fragment = {openapi: '3.0.1', info: {title: 'REST', version: 'v2'}, paths: {
+        '/v2/things/{thingId}': {delete: {summary: 'Delete Thing', responses: {'200': {description: 'ok',
+            content: {'application/json': {schema: {type: 'object', required: ['code', 'data'], properties: {
+                code: {type: 'integer', format: 'int32', enum: [0]},
+                data: {type: 'object', nullable: true, enum: [null]},
+            }}}}}}}},
+    }}
+    const result = run({upstream: topLevelOneOfEnvelopeUpstream(), fragments: new Map([['01-things-v2.json', fragment]])})
+    const response = result.entries.filter(entry => entry.scope === 'response')
+    assert.deepEqual(response.filter(entry => entry.change.kind === 'field-absent-upstream'), [])
+    // The matched alternative's required array is the truth: no fabricated
+    // required-array-missing-upstream, and the error-only `message` is not
+    // auto-merged into the flat object.
+    assert.deepEqual(response.filter(entry => entry.change.kind === 'required-array-missing-upstream'), [])
+    assert.deepEqual(response.map(entry => [entry.category, entry.field, entry.change.kind]), [
+        ['upstream-added-field', 'requestId', 'field-uncovered'],
+    ])
+})
+
+test('container-level properties beside oneOf stay in every alternative', () => {
+    const upstream = downgradeDocument({
+        openapi: '3.1.0',
+        info: {title: 'upstream', version: 'v1'},
+        components: {schemas: {
+            DataEnvelope: {type: 'object', properties: {data: {type: 'object'}}},
+            ErrorEnvelope: {type: 'object', properties: {message: {type: 'string'}}},
+            Envelope: {type: 'object', required: ['code'],
+                properties: {code: {type: 'integer', format: 'int32'}},
+                oneOf: [
+                    {$ref: '#/components/schemas/DataEnvelope'},
+                    {$ref: '#/components/schemas/ErrorEnvelope'},
+                ]},
+        }},
+        paths: {'/v2/things/{thingId}': {delete: {summary: 'Delete Thing', responses: {'200': {description: 'ok',
+            content: {'application/json': {schema: {$ref: '#/components/schemas/Envelope'}}}}}}}},
+    })
+    const fragment = {openapi: '3.0.1', info: {title: 'REST', version: 'v2'}, paths: {
+        '/v2/things/{thingId}': {delete: {summary: 'Delete Thing', responses: {'200': {description: 'ok',
+            content: {'application/json': {schema: {oneOf: [
+                {'x-tab-label': 'success', type: 'object', required: ['code'], properties: {
+                    code: {type: 'integer', format: 'int32'},
+                    data: {type: 'object'},
+                }},
+                {'x-tab-label': 'error', type: 'object', properties: {
+                    code: {type: 'integer', format: 'int32'}, message: {type: 'string'},
+                }},
+            ]}}}}}}},
+    }}
+    const result = run({upstream, fragments: new Map([['01-things-v2.json', fragment]])})
+    const response = result.entries.filter(entry => entry.scope === 'response')
+    assert.deepEqual(response.filter(entry => entry.change.kind === 'field-absent-upstream'), [])
+    assert.deepEqual(response.filter(entry => entry.field === 'code'), [])
+})
+
+test('a weak failure overlap never reserves the success tab\'s alternative', () => {
+    // Polymorphic success alternatives and no error alternative: the failure tab
+    // shares `code` with SuccessV1, but the success tab matches it perfectly.
+    const upstream = downgradeDocument({
+        openapi: '3.1.0',
+        info: {title: 'upstream', version: 'v1'},
+        components: {schemas: {
+            SuccessV1: {type: 'object', properties: {code: {type: 'integer'}, data: {type: 'object'}}},
+            SuccessV2: {type: 'object', properties: {code: {type: 'integer'}, items: {type: 'array'}}},
+            Envelope: {type: 'object', oneOf: [
+                {$ref: '#/components/schemas/SuccessV1'},
+                {$ref: '#/components/schemas/SuccessV2'},
+            ]},
+        }},
+        paths: {'/v2/things': {get: {summary: 'List Things', responses: {'200': {description: 'ok',
+            content: {'application/json': {schema: {$ref: '#/components/schemas/Envelope'}}}}}}}},
+    })
+    const fragment = {openapi: '3.0.1', info: {title: 'REST', version: 'v2'}, paths: {
+        '/v2/things': {get: {summary: 'List Things', responses: {'200': {description: 'ok',
+            content: {'application/json': {schema: {oneOf: [
+                {'x-tab-label': 'success', type: 'object', properties: {
+                    code: {type: 'integer'}, data: {type: 'object'},
+                }},
+                {'x-tab-label': 'failure', type: 'object', properties: {
+                    code: {type: 'integer'}, message: {type: 'string'},
+                }},
+            ]}}}}}}},
+    }}
+    const result = run({upstream, fragments: new Map([['01-things-v2.json', fragment]])})
+    const response = result.entries.filter(entry => entry.scope === 'response')
+    // The success tab keeps SuccessV1: no retirement on `data`, no failure drift.
+    assert.deepEqual(response.filter(entry => entry.change.kind === 'field-absent-upstream'), [])
+    assert.deepEqual(response.filter(entry => entry.branch === 'failure'), [])
+    assert.deepEqual(response.filter(entry => entry.field === 'data'), [])
+    // SuccessV2's `items` is the only uncovered upstream field.
+    assert.deepEqual(response.map(entry => [entry.category, entry.field, entry.change.kind]), [
+        ['upstream-added-field', 'items', 'field-uncovered'],
+    ])
+})
+
+test('an all-failure response keeps its own matched error alternative', () => {
+    const upstream = downgradeDocument({
+        openapi: '3.1.0',
+        info: {title: 'upstream', version: 'v1'},
+        components: {schemas: {
+            ErrA: {type: 'object', properties: {code: {type: 'integer'}, message: {type: 'string'}}},
+            ErrB: {type: 'object', properties: {code: {type: 'integer'}, detail: {type: 'string'}}},
+            Envelope: {type: 'object', oneOf: [
+                {$ref: '#/components/schemas/ErrA'},
+                {$ref: '#/components/schemas/ErrB'},
+            ]},
+        }},
+        paths: {'/v2/things': {post: {summary: 'Do Thing', responses: {'400': {description: 'bad',
+            content: {'application/json': {schema: {$ref: '#/components/schemas/Envelope'}}}}}}}},
+    })
+    const fragment = {openapi: '3.0.1', info: {title: 'REST', version: 'v2'}, paths: {
+        '/v2/things': {post: {summary: 'Do Thing', responses: {'400': {description: 'bad',
+            content: {'application/json': {schema: {oneOf: [
+                {'x-tab-label': 'failure-a', type: 'object', properties: {
+                    code: {type: 'integer'}, message: {type: 'string'},
+                }},
+                {'x-tab-label': 'failure-b', type: 'object', properties: {
+                    code: {type: 'integer'}, message: {type: 'string'},
+                }},
+            ]}}}}}}},
+    }}
+    const result = run({upstream, fragments: new Map([['01-things-v2.json', fragment]])})
+    const response = result.entries.filter(entry => entry.scope === 'response')
+    // Both tabs match ErrA; without non-failure tabs there is nothing to reserve
+    // and the target tab must not be re-scored onto ErrB.
+    assert.deepEqual(response.filter(entry => entry.change.kind === 'field-absent-upstream'), [])
+    assert.deepEqual(response.filter(entry => entry.change.kind === 'schema'), [])
+    assert.deepEqual(response.map(entry => [entry.category, entry.field, entry.change.kind]), [
+        ['upstream-added-field', 'detail', 'field-uncovered'],
+    ])
+})
+
 test('operation inventory: upstream-added needs a ledger decision, milvus-only fragments are out of scope, in-scope fragment-only ops need a decision', () => {
     const result = run()
     const operations = result.entries.filter(entry => entry.scope === 'operation')

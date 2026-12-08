@@ -185,6 +185,80 @@ function requiredOf(document, schema, shared = null) {
     return Array.isArray(effective.required) ? effective.required : null
 }
 
+// A body container may admit several concrete shapes through a top-level
+// oneOf/anyOf (springdoc refactors a 200 envelope into a named success schema
+// plus an error alternative). The container itself then owns no `properties`,
+// so reading only the container-level map would claim the upstream has no
+// fields and retire every local field as absent. Resolve the container into
+// the alternatives it admits; a plain container is a single shape.
+function bodyShapesOf(document, schema, shared = null) {
+    const branches = branchesOf(document, schema, shared)
+    const effective = resolveSchema(document, schema, 0, shared)
+    if (!branches) {
+        return [{
+            schema: effective,
+            properties: propertiesOf(document, effective, shared),
+            rawProperties: rawPropertiesOf(document, effective, shared),
+            required: requiredOf(document, effective, shared),
+        }]
+    }
+    // A container may keep shared fields beside its alternatives (the envelope
+    // owns `code`, the alternatives own `data`/`message`). They admit with
+    // every alternative; the alternative's own definition wins.
+    const containerProperties = propertiesOf(document, effective, shared)
+    const containerRawProperties = rawPropertiesOf(document, effective, shared)
+    const containerRequired = Array.isArray(effective.required) ? effective.required : []
+    return branches.branches.map(branch => {
+        const properties = {...containerProperties, ...propertiesOf(document, branch, shared)}
+        const rawProperties = {...containerRawProperties, ...rawPropertiesOf(document, branch, shared)}
+        const ownRequired = Array.isArray(branch.required) ? branch.required : null
+        const required = ownRequired === null
+            ? (containerRequired.length > 0 ? containerRequired : null)
+            : [...new Set([...containerRequired, ...ownRequired])]
+        return {
+            schema: {...branch, properties: rawProperties, ...(required === null ? {} : {required})},
+            properties,
+            rawProperties,
+            required,
+        }
+    })
+}
+
+// Union of what several upstream shapes admit, used only to report fields no
+// local tab covers: the comparison target is the matched alternative, never
+// this union (a field removed from the success shape but still present in the
+// error alternative is a retirement, not a success field to mirror).
+function unionShapeProperties(shapes) {
+    const properties = {}
+    const rawProperties = {}
+    for (const shape of shapes) {
+        for (const [name, property] of Object.entries(shape.properties)) {
+            if (name in properties) continue
+            properties[name] = property
+            rawProperties[name] = shape.rawProperties[name]
+        }
+    }
+    return {properties, rawProperties}
+}
+
+// The alternative a local schema overlaps most (ties keep the earlier member).
+// `excluded` reserves alternatives a local failure tab already paired with:
+// the success tab must not drift onto the error shape just because a stale
+// field happens to overlap it.
+function bestShapeMatch(shapes, fragmentProperties, excluded = null) {
+    let best = 0
+    let bestScore = -1
+    shapes.forEach((shape, index) => {
+        if (excluded && excluded.has(index)) return
+        const score = overlapScore(fragmentProperties, shape.properties)
+        if (score > bestScore) {
+            bestScore = score
+            best = index
+        }
+    })
+    return {shapeIndex: best, score: bestScore}
+}
+
 function constraintPairs(document, schema, shared = null) {
     const effective = resolveSchema(document, schema, 0, shared)
     return CONSTRAINT_KEYS.filter(key => key in effective).map(key => [key, effective[key]])
@@ -494,7 +568,20 @@ function diffBodied(context, fragmentContent, upstreamContent, scope) {
     const targetShape = resolveTargetBranches(fragmentDocument, fragmentContent.schema, shared, context.publicationTarget)
     if (targetShape.skip) return []
     if (!targetShape.branches) {
-        return diffSchemaPair({...context, fragmentSchema: targetShape.schema, upstreamSchema: upstreamContent.schema, scope})
+        // A branched upstream body (top-level oneOf/anyOf) has no container-level
+        // field truth: compare against its matched alternative instead, or every
+        // local field would read as absent-upstream.
+        const upstreamShapes = bodyShapesOf(upstreamDocument, upstreamContent.schema)
+        if (upstreamShapes.length === 1) {
+            return diffSchemaPair({...context, fragmentSchema: targetShape.schema, upstreamSchema: upstreamContent.schema, scope})
+        }
+        // A plain local body documents ONE alternative: comparing it with the
+        // union would merge mutually-exclusive sibling fields into the flat
+        // schema and erase the matched alternative's required array. Use the
+        // alternative it overlaps most.
+        const match = bestShapeMatch(upstreamShapes, propertiesOf(fragmentDocument, targetShape.schema, shared))
+        return diffSchemaPair({...context, fragmentSchema: targetShape.schema, scope,
+            upstreamSchema: upstreamShapes[match.shapeIndex].schema})
     }
     const fragmentBranches = targetShape.branches
 
@@ -595,36 +682,71 @@ function diffResponses(context) {
         if (targetShape.skip) continue
         if (targetShape.branches) {
             const fragmentBranches = targetShape.branches
-            // Match the upstream shape to the branch it most overlaps; the remaining
-            // tabs (e.g. failure shapes) are preserved untouched.
-            const upstreamProperties = propertiesOf(upstreamDocument, upstreamContent.schema)
-            const upstreamRequired = requiredOf(upstreamDocument, upstreamContent.schema)
-            let best = -1
-            let bestScore = -1
-            fragmentBranches.branches.forEach((branch, index) => {
-                const score = overlapScore(propertiesOf(fragmentDocument, branch, shared), upstreamProperties)
-                if (score > bestScore) {
-                    bestScore = score
-                    best = index
-                }
+            // An upstream top-level oneOf is a set of alternatives, not a
+            // merged object: score each local tab against every alternative so
+            // the success tab pairs with the success shape and the comparison
+            // target is that shape alone. Comparing against the empty container
+            // retired every local field; comparing against the union would hide
+            // a field the success alternative dropped and mirror it from the
+            // error alternative instead.
+            const upstreamShapes = bodyShapesOf(upstreamDocument, upstreamContent.schema)
+            const upstreamBranched = upstreamShapes.length > 1
+            const tabMatches = fragmentBranches.branches.map((branch, index) => {
+                const properties = propertiesOf(fragmentDocument, branch, shared)
+                return {branch, label: fragmentBranches.labels[index], properties}
             })
-            if (best >= 0) {
-                entries.push(...diffSchemaPair({...statusContext, fragmentSchema: fragmentBranches.branches[best],
-                    upstreamSchema: upstreamContent.schema, branch: fragmentBranches.labels[best],
+            const isSuccessTab = tab => /^success/i.test(tab.label)
+            const isFailureTab = tab => /^(failure|error)/i.test(tab.label)
+            // A failure tab reserves the alternative it pairs with only when it
+            // outmatches EVERY non-failure tab there: a weak overlap (shared
+            // `code`) must not evict the success tab from its own alternative.
+            // Failure tabs themselves are never re-scored with the exclusion.
+            const initialMatches = tabMatches.map(tab => ({...tab, ...bestShapeMatch(upstreamShapes, tab.properties)}))
+            const nonFailureTabs = tabMatches.filter(tab => !isFailureTab(tab))
+            const failureShapes = new Set(upstreamBranched && nonFailureTabs.length > 0
+                ? initialMatches.filter(tab => isFailureTab(tab) && tab.score > 0
+                    && Object.keys(tab.properties).length > 0
+                    && nonFailureTabs.every(other => tab.score
+                        > overlapScore(other.properties, upstreamShapes[tab.shapeIndex].properties)))
+                    .map(tab => tab.shapeIndex)
+                : [])
+            const excluded = failureShapes.size < upstreamShapes.length ? failureShapes : new Set()
+            const matchedTabs = tabMatches.map(tab => ({...tab,
+                ...bestShapeMatch(upstreamShapes, tab.properties, isFailureTab(tab) ? null : excluded)}))
+            // The success tab is the published response contract the diff
+            // tracks; failure/error tabs stay untouched because upstream often
+            // models the failure shape only as an alternative. Matching by
+            // score alone would let a perfectly-matching failure tab outrank a
+            // success tab with real drift once upstream carries an error
+            // alternative.
+            const candidates = upstreamBranched && matchedTabs.some(isSuccessTab)
+                ? matchedTabs.filter(isSuccessTab)
+                : upstreamBranched && matchedTabs.some(tab => !isFailureTab(tab))
+                    ? matchedTabs.filter(tab => !isFailureTab(tab))
+                    : matchedTabs
+            const target = candidates.reduce((best, tab) => (tab.score > best.score ? tab : best), candidates[0])
+            if (target) {
+                entries.push(...diffSchemaPair({...statusContext, fragmentSchema: target.branch,
+                    upstreamSchema: upstreamBranched ? upstreamShapes[target.shapeIndex].schema : upstreamContent.schema,
+                    branch: target.label,
                     scope: 'response', suppressUpstreamOnlyFields: true}))
             }
+            const upstreamProperties = upstreamBranched
+                ? unionShapeProperties(upstreamShapes).properties
+                : upstreamShapes[0].properties
             const coveredNames = new Set()
-            for (const branch of fragmentBranches.branches) {
-                for (const name of Object.keys(propertiesOf(fragmentDocument, branch, shared))) coveredNames.add(name)
+            for (const tab of tabMatches) {
+                for (const name of Object.keys(tab.properties)) coveredNames.add(name)
             }
             for (const name of Object.keys(upstreamProperties)) {
                 if (denylisted(context.ruleset, name) || coveredNames.has(name)) continue
                 const addedSubtree = resolveMirrorSubtree(upstreamDocument, upstreamProperties[name])
+                const owner = upstreamShapes.find(shape => name in shape.properties)
                 const entry = makeEntry({...statusContext.meta, category: 'upstream-added-field', scope: 'response', field: name,
                     change: {kind: 'field-uncovered', before: null, after: addedSubtree.after},
                     ...(addedSubtree.unresolvableSubtree ? {unresolvableSubtree: true} : {}),
                     ...(addedSubtree.upstreamComments && Object.keys(addedSubtree.upstreamComments).length > 0 ? {upstreamComments: addedSubtree.upstreamComments} : {}),
-                    requiredMembership: upstreamRequired === null ? null : upstreamRequired.includes(name),
+                    requiredMembership: owner && Array.isArray(owner.required) ? owner.required.includes(name) : null,
                     evidence: context.upstreamEvidencePath})
                 suggestLifecycle(entry, context.lifecycle, null, upstreamProperties[name])
                 entries.push(entry)
