@@ -126,6 +126,9 @@ it('allows registered components, Cloud-only Supademo and authored NextChannel g
   expect('errors' in allowed('<NextChannel action="include">\n\nCloud\n\n</NextChannel>')).toBe(false)
   const fenced = allowed('```js\n<UnknownWidget>\nimport SomeThing from \'pkg\';\n```')
   expect('errors' in fenced).toBe(false)
+  // Inline code renders literally: a Rust generic in a table cell is not a component.
+  expect('errors' in allowed('| Type |\n| --- |\n| `Option<String>` |')).toBe(false)
+  expect('errors' in allowed('Use `Option<Duration>` and `Result<Self>` here.')).toBe(false)
 })
 
 it('allows globally registered <UI> tags across paragraphs, list items and NextChannel while rejecting unknown tags', () => {
