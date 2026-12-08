@@ -58,3 +58,9 @@ Zilliz Cloud uses the control plane to centralize the management of clusters and
         --header "content-type: application/json" \
         -d '{}'
     ```
+
+## OpenAPI Specification
+
+Download the complete OpenAPI specification (V2):
+
+- [Zilliz Cloud OpenAPI specification (V2)](/openapi/zilliz-v2.json)
