@@ -4115,3 +4115,110 @@ test('site-validation policy requires the cloud_docs_tests Vitest gate to stay w
     fs.rmSync(directory, {recursive: true, force: true})
   }
 })
+
+test('cloud-docs PR validation workflow policy rejects permission, queue, paths-filter, SHA, and command mutations', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'cloud-docs-validate-policy-'))
+  const file = 'cloud-docs-validate.yml'
+  const original = fs.readFileSync(path.join('.github/workflows', file), 'utf8')
+  const objectMutation = mutate => source => {
+    const workflow = yaml.load(source)
+    mutate(workflow)
+    return yaml.dump(workflow, { lineWidth: -1, noRefs: true })
+  }
+  const step = (workflow, job, name) => workflow.jobs[job].steps.find(item => item.name === name)
+  const fixtures = [
+    [objectMutation(w => { w.permissions.contents = 'write' }), 'must remain strictly read-only'],
+    [objectMutation(w => { w.jobs.validate.permissions = { contents: 'write' } }), 'must remain strictly read-only'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate cloud-docs candidate'); target.env = { ...(target.env || {}), MY_TOKEN: '${{ github.token }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate cloud-docs candidate'); target.env = { ...(target.env || {}), MY_SECRET: '${{ secrets.AWS_SECRET_ACCESS_KEY }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
+    [objectMutation(w => { w.concurrency.group = 'docs-production-dev' }), 'only production dev queue owners may use docs-production-dev'],
+    [objectMutation(w => { w.concurrency.queue = 'max' }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.concurrency['cancel-in-progress'] = false }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.on.pull_request.branches = ['master', 'dev'] }), 'must target master'],
+    [objectMutation(w => { w.on.pull_request.paths = ['cloud-docs/guides/**'] }), 'without top-level pull_request paths filters'],
+    [objectMutation(w => { w.on.pull_request['paths-ignore'] = ['README.md'] }), 'without top-level pull_request paths filters'],
+    [objectMutation(w => { w.jobs.validate.name = 'changed-name' }), 'single stable validate job'],
+    [objectMutation(w => { step(w, 'validate', 'Detect cloud-docs input changes').run = 'echo changed=true >> "$GITHUB_OUTPUT"' }), 'detect-changes.cjs'],
+    [objectMutation(w => { delete step(w, 'validate', 'Install tooling').if }), 'skip install and validation'],
+    [objectMutation(w => { w.on.workflow_dispatch.inputs.source_sha.required = false }), 'dispatch must expose immutable identities'],
+    [objectMutation(w => { step(w, 'validate', 'Check out exact PR head').with.ref = '${{ github.head_ref }}' }), 'exact immutable PR head'],
+    [objectMutation(w => { step(w, 'validate', 'Check out exact PR head').with['persist-credentials'] = true }), 'exact immutable PR head'],
+    [s => s.replace('test "$GITHUB_SHA" = "$SOURCE_SHA"', 'true'), 'immutable PR/SHA identities'],
+    [s => s.replace('pnpm docs-tooling cloud-docs pr-check', 'pnpm docs-tooling cloud-docs check'), 'fail-closed invoke pnpm docs-tooling cloud-docs pr-check'],
+    [s => s.replace('exit "$status"', 'exit 0'), 'fail-closed invoke pnpm docs-tooling cloud-docs pr-check'],
+    [objectMutation(w => { step(w, 'validate', 'Validate cloud-docs candidate')['continue-on-error'] = true }), 'fail-closed invoke pnpm docs-tooling cloud-docs pr-check'],
+    [objectMutation(w => { step(w, 'validate', 'Upload dual-channel preview artifact').with['retention-days'] = 7 }), '14-day retention'],
+  ]
+  try {
+    fs.cpSync('.github/workflows', directory, { recursive: true })
+    for (const [mutate, expected] of fixtures) {
+      const changed = mutate(original)
+      assert.notEqual(changed, original, `${file}: ${expected} mutation must change the source`)
+      const destination = path.join(directory, file)
+      fs.writeFileSync(destination, changed)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(
+        errors.some(error => error.includes(expected)),
+        `${file}: expected "${expected}"; got:\n${errors.join('\n')}`,
+      )
+      fs.writeFileSync(destination, original)
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('cloud-docs image-offload two-stage workflows reject isolation, permission, queue, force-push, and token fallback regressions', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'cloud-docs-offload-policy-'))
+  const prepareFile = 'cloud-docs-image-offload-prepare.yml'
+  const offloadFile = 'cloud-docs-image-offload.yml'
+  const prepareOriginal = fs.readFileSync(path.join('.github/workflows', prepareFile), 'utf8')
+  const offloadOriginal = fs.readFileSync(path.join('.github/workflows', offloadFile), 'utf8')
+  const objectMutation = mutate => source => {
+    const workflow = yaml.load(source)
+    mutate(workflow)
+    return yaml.dump(workflow, { lineWidth: -1, noRefs: true })
+  }
+  const step = (workflow, job, name) => workflow.jobs[job].steps.find(item => item.name === name)
+
+  const fixtures = [
+    [prepareFile, objectMutation(w => { w.permissions.contents = 'write' }), 'strictly read-only'],
+    [prepareFile, objectMutation(w => { w.concurrency.group = 'docs-production-dev' }), 'only production dev queue owners may use docs-production-dev'],
+    [prepareFile, objectMutation(w => { step(w, 'prepare', 'Detect local images in PR scope').env.AWS_KEY = '${{ secrets.AWS_ACCESS_KEY_ID }}' }), 'never receive secrets, install dependencies, or execute PR-branch scripts'],
+    [prepareFile, objectMutation(w => { w.jobs.prepare.steps.push({ name: 'Install', run: 'pnpm install --frozen-lockfile' }) }), 'never receive secrets, install dependencies, or execute PR-branch scripts'],
+    [prepareFile, objectMutation(w => { delete step(w, 'prepare', 'Set up Node.js').with['package-manager-cache'] }), 'package-manager-cache: false'],
+    [prepareFile, s => s.replace('CLOUD_FORK_IMAGE_OFFLOAD_UNSUPPORTED', 'FORK_UNSUPPORTED'), 'fail fast on fork PRs'],
+    [prepareFile, objectMutation(w => { step(w, 'prepare', 'Upload data-only offload request artifact').with.path = '${{ runner.temp }}/run.sh' }), 'data-only JSON request artifact'],
+    [offloadFile, objectMutation(w => { w.concurrency.group = 'docs-production-dev' }), 'only production dev queue owners may use docs-production-dev'],
+    [offloadFile, objectMutation(w => { w.permissions.contents = 'write' }), 'keep GITHUB_TOKEN permissions read-only'],
+    [offloadFile, objectMutation(w => { step(w, 'offload', 'Check out trusted master toolchain').with.ref = '${{ github.event.workflow_run.head_sha }}' }), 'trusted refs/heads/master'],
+    [offloadFile, objectMutation(w => { step(w, 'offload', 'Check out trusted master toolchain').with['persist-credentials'] = true }), 'trusted refs/heads/master'],
+    [offloadFile, s => s.replace('gh pr comment', 'gh workflow run site-validation.yml #'), 'never fall back to github.token + workflow_dispatch'],
+    [offloadFile, s => s.replace('if [[ -z "$CLOUD_DOCS_IMAGE_BOT_TOKEN" ]]', 'if false'), 'fail fast on missing CLOUD_DOCS_IMAGE_BOT_TOKEN'],
+    [offloadFile, s => s.replace("headRef === 'master' || headRef === 'dev'", "headRef === 'nonexistent'"), 'fail fast on missing CLOUD_DOCS_IMAGE_BOT_TOKEN'],
+    [offloadFile, s => s.replace('"$PR_HEAD_BRANCH" == master || "$PR_HEAD_BRANCH" == dev', '"$PR_HEAD_BRANCH" == nonexistent'), 'enforce branch protection'],
+    [offloadFile, s => s.replace('--force-with-lease="refs/heads/$PR_HEAD_BRANCH:$SOURCE_SHA"', '--force'), 'force-pushing generated documentation can discard concurrent updates'],
+    [offloadFile, s => s.replace('--force-with-lease="refs/heads/$PR_HEAD_BRANCH:$SOURCE_SHA"', '--force-with-lease'), 'force-pushing generated documentation can discard concurrent updates'],
+    [offloadFile, s => s.replace('git worktree add --detach "$pr_worktree" "$SOURCE_SHA"', 'git checkout "$SOURCE_SHA"'), 'isolated data-only worktree'],
+    [offloadFile, s => s.replaceAll('allowedScope', 'anyScope'), 'staged-path allowlist'],
+  ]
+
+  try {
+    fs.cpSync('.github/workflows', directory, { recursive: true })
+    for (const [file, mutate, expected] of fixtures) {
+      const original = file === prepareFile ? prepareOriginal : offloadOriginal
+      const changed = mutate(original)
+      assert.notEqual(changed, original, `${file}: ${expected} mutation must change the source`)
+      const destination = path.join(directory, file)
+      fs.writeFileSync(destination, changed)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(
+        errors.some(error => error.includes(expected)),
+        `${file}: expected "${expected}"; got:\n${errors.join('\n')}`,
+      )
+      fs.writeFileSync(destination, original)
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})
