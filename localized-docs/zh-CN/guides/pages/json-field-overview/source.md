@@ -8,6 +8,41 @@ description: "在构建产品目录、内容管理系统或用户偏好引擎等
 在构建产品目录、内容管理系统或用户偏好引擎等应用时，你通常需要在向量 Embedding 的同时存储灵活的元数据。产品属性会因品类而异，用户偏好会随时间变化，文档属性可能包含复杂的嵌套结构。
  在 Zilliz Cloud 中，JSON 字段通过支持存储和查询灵活的结构化数据，在不牺牲性能的前提下解决了这一挑战。
 
+## 什么是 JSON 字段？\{#what-is-a-json-field}
+
+JSON 字段是 Zilliz Cloud 中一种由 Schema 定义的数据类型（`DataType.JSON`），用于存储结构化的键值数据。与传统数据库中的固定列不同，JSON 字段可容纳嵌套对象、数组和混合数据类型，并提供多种索引选项以支持快速查询。
+
+JSON 字段结构示例：
+
+```json
+{
+  "metadata": { 
+    "category": "electronics",
+    "brand": "BrandA",
+    "in_stock": true,
+    "price": 99.99,
+    "string_price": "99.99",
+    "tags": ["clearance", "summer_sale"],
+    "supplier": {
+      "name": "SupplierX",
+      "country": "USA",
+      "contact": {
+        "email": "support@supplierx.com",
+        "phone": "+1-800-555-0199"
+      }
+    }
+  }
+}
+```
+
+在本示例中，`metadata` 是一个单独的 JSON 字段，其中包含扁平值（例如 `category`、`in_stock`）、数组（`tags`）以及嵌套对象（`supplier`）的混合内容。
+
+<Admonition type="info" icon="📘" title="Notes">
+
+**命名约定：** JSON 键中仅使用字母、数字和下划线。请避免使用特殊字符、空格或点号，因为它们可能导致查询中出现解析问题。
+
+</Admonition>
+
 ## 什么是 JSON 字段？\{#what-is-a-json-field?}
 
 JSON 字段是 Zilliz Cloud 中一种通过模式定义的数据类型（`DataType.JSON`），用于存储结构化的键值对数据。
@@ -64,6 +99,864 @@ JSON 字段是 Zilliz Cloud 中一种通过模式定义的数据类型（`DataTy
 1. 插入数据
 
 1. 使用特定的过滤表达式进行查询
+
+### 定义 JSON 字段\{#define-a-json-field}
+
+要使用 JSON 字段，请在创建 Collection 时在 Collection Schema 中显式定义该字段。以下示例演示了如何创建一个包含 `metadata` 字段（类型为 `DataType.JSON`）的 Collection：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+from pymilvus import MilvusClient, DataType
+
+client = MilvusClient(uri="YOUR_CLUSTER_ENDPOINT", token="YOUR_CLUSTER_TOKEN")
+
+# Create schema
+schema = client.create_schema(auto_id=False, enable_dynamic_field=True)
+
+schema.add_field(field_name="product_id", datatype=DataType.INT64, is_primary=True) # Primary field
+schema.add_field(field_name="vector", datatype=DataType.FLOAT_VECTOR, dim=5) # Vector field
+# Define a JSON field that allows null values
+# highlight-next-line
+schema.add_field(field_name="metadata", datatype=DataType.JSON, nullable=True)
+
+client.create_collection(
+    collection_name="product_catalog",
+    schema=schema
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.common.DataType;
+import io.milvus.v2.service.collection.request.AddFieldReq;
+import io.milvus.v2.service.collection.request.CreateCollectionReq;
+
+String CLUSTER_ENDPOINT = "YOUR_CLUSTER_ENDPOINT";
+String TOKEN = "YOUR_CLUSTER_TOKEN";
+
+// Set up a Zilliz Cloud client
+ConnectConfig connectConfig = ConnectConfig.builder()
+        .uri(CLUSTER_ENDPOINT)
+        .token(TOKEN)
+        .build();
+MilvusClientV2 client = new MilvusClientV2(connectConfig);
+
+// Create schema
+CreateCollectionReq.CollectionSchema schema = client.createSchema();
+schema.setEnableDynamicField(true);
+
+// Primary field
+schema.addField(AddFieldReq.builder().fieldName("product_id").dataType(DataType.Int64).isPrimaryKey(true).autoID(false).build());
+// Vector field
+schema.addField(AddFieldReq.builder().fieldName("vector").dataType(DataType.FloatVector).dimension(5).build());
+// Define a JSON field that allows null values
+schema.addField(AddFieldReq.builder().fieldName("metadata").dataType(DataType.JSON).isNullable(true).build());
+
+client.createCollection(CreateCollectionReq.builder()
+        .collectionName("product_catalog")
+        .collectionSchema(schema)
+        .build());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "context"
+    "log"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+// Set up a Zilliz Cloud client
+ctx := context.Background()
+cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "YOUR_CLUSTER_ENDPOINT",
+    APIKey:  "YOUR_CLUSTER_TOKEN",
+})
+if err != nil {
+    log.Fatal(err)
+}
+defer cli.Close(ctx)
+
+// Create schema
+schema := entity.NewSchema().WithDynamicFieldEnabled(true)
+
+// Primary field
+schema.WithField(entity.NewField().WithName("product_id").WithDataType(entity.FieldTypeInt64).WithIsPrimaryKey(true))
+// Vector field
+schema.WithField(entity.NewField().WithName("vector").WithDataType(entity.FieldTypeFloatVector).WithDim(5))
+// Define a JSON field that allows null values
+schema.WithField(entity.NewField().WithName("metadata").WithDataType(entity.FieldTypeJSON).WithNullable(true))
+
+if err := cli.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("product_catalog", schema)); err != nil {
+    log.Fatal(err)
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+// Set up a Zilliz Cloud client
+let client = ClientV2::new(
+    &ConnectConfig::new().uri("YOUR_CLUSTER_ENDPOINT").token("YOUR_CLUSTER_TOKEN"),
+)
+.await?;
+
+// Create schema
+let schema = CollectionSchema::new()
+    .enable_dynamic_field(true)
+    // Primary field
+    .add_field(
+        FieldSchema::new()
+            .name("product_id")
+            .data_type(DataType::Int64)
+            .primary_key(true),
+    )
+    // Vector field
+    .add_field(
+        FieldSchema::new()
+            .name("vector")
+            .data_type(DataType::FloatVector)
+            .dimension(5),
+    )
+    // Define a JSON field that allows null values
+    .add_field(
+        FieldSchema::new()
+            .name("metadata")
+            .data_type(DataType::Json)
+            .nullable(true),
+    );
+
+client
+    .create_collection(
+        CreateCollectionRequest::builder()
+            .collection_name("product_catalog")
+            .schema(schema)
+            .build()?,
+    )
+    .await?;
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include <iostream>
+#include "milvus/MilvusClientV2.h"
+
+// Set up a Zilliz Cloud client
+auto client = milvus::MilvusClientV2::Create();
+auto status = client->Connect(milvus::ConnectParam("YOUR_CLUSTER_ENDPOINT").WithToken("YOUR_CLUSTER_TOKEN"));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+// Create schema
+milvus::CollectionSchema schema;
+schema.SetEnableDynamicField(true);
+
+// Primary field
+schema.AddField(milvus::FieldSchema("product_id", milvus::DataType::INT64).WithPrimaryKey(true));
+// Vector field
+schema.AddField(milvus::FieldSchema("vector", milvus::DataType::FLOAT_VECTOR).WithDimension(5));
+// Define a JSON field that allows null values
+schema.AddField(milvus::FieldSchema("metadata", milvus::DataType::JSON).WithNullable(true));
+
+status = client->CreateCollection(milvus::CreateCollectionRequest()
+    .WithCollectionName("product_catalog")
+    .WithCollectionSchema(std::make_shared<milvus::CollectionSchema>(schema)));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";
+
+const CLUSTER_ENDPOINT = "YOUR_CLUSTER_ENDPOINT";
+const TOKEN = "YOUR_CLUSTER_TOKEN";
+
+// Set up a Zilliz Cloud client
+const client = new MilvusClient({ address: CLUSTER_ENDPOINT, token: TOKEN });
+
+// Create schema
+const schema = [
+  {
+    name: "product_id",
+    data_type: DataType.Int64,
+    is_primary_key: true,
+    autoID: false,
+  },
+  {
+    name: "vector",
+    data_type: DataType.FloatVector,
+    dim: 5,
+  },
+  // Define a JSON field that allows null values
+  {
+    name: "metadata",
+    data_type: DataType.JSON,
+    nullable: true,
+  },
+];
+
+await client.createCollection({
+  collection_name: "product_catalog",
+  enableDynamicField: true,
+  schema,
+});
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2;
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Types;
+
+// Set up a Zilliz Cloud client
+MilvusClientV2 client = new(new ConnectConfig
+{
+    Uri = "YOUR_CLUSTER_ENDPOINT",
+    ApiKey = "YOUR_CLUSTER_TOKEN"
+});
+
+// Create schema
+CollectionSchema schema = new()
+{
+    EnableDynamicFields = true,
+    Fields =
+    {
+        new FieldSchema("product_id", DataType.Int64, isPrimaryKey: true), // Primary field
+        new FieldSchema("vector", DataType.FloatVector) { Dimension = 5 }, // Vector field
+        // Define a JSON field that allows null values
+        new FieldSchema("metadata", DataType.Json) { Nullable = true }
+    }
+};
+
+await client.CreateCollectionAsync(new CreateCollectionReq
+{
+    CollectionName = "product_catalog",
+    Schema = schema
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "accept: application/json" \
+  --header "content-type: application/json" \
+  --data '{
+    "collectionName": "product_catalog",
+    "schema": {
+      "autoId": false,
+      "enableDynamicField": true,
+      "fields": [
+        {
+          "fieldName": "product_id",
+          "dataType": "Int64",
+          "isPrimary": true
+        },
+        {
+          "fieldName": "vector",
+          "dataType": "FloatVector",
+          "elementTypeParams": {
+            "dim": 5
+          }
+        },
+        {
+          "fieldName": "metadata",
+          "dataType": "JSON",
+          "nullable": true
+        }
+      ]
+    }
+  }'
+```
+
+</TabItem>
+
+</Tabs>
+
+<Admonition type="info" icon="📘" title="Notes">
+
+在本示例中，Collection Schema 中定义的 JSON 字段通过 `nullable=True` 允许 null 值。如需了解详情，请参见 [可为空与默认值](./nullable-fields)。
+
+</Admonition>
+
+### 插入数据\{#insert-data}
+
+创建 Collection 后，请插入在指定 JSON 字段中包含结构化 JSON 对象的 Entity。您的数据应格式化为字典列表。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+entities = [
+    {
+        "product_id": 1,
+        "vector": [0.1, 0.2, 0.3, 0.4, 0.5],
+        # highlight-start
+        "metadata": { # JSON field
+            "category": "electronics",
+            "brand": "BrandA",
+            "in_stock": True,
+            "price": 99.99,
+            "string_price": "99.99",
+            "tags": ["clearance", "summer_sale"],
+            "supplier": {
+                "name": "SupplierX",
+                "country": "USA",
+                "contact": {
+                    "email": "support@supplierx.com",
+                    "phone": "+1-800-555-0199"
+                }
+            }
+        }
+        # highlight-end
+    }
+]
+
+client.insert(collection_name="product_catalog", data=entities)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import io.milvus.v2.service.vector.request.InsertReq;
+import java.util.Arrays;
+import java.util.List;
+
+// Insert data
+Gson gson = new Gson();
+
+List<JsonObject> data = Arrays.asList(
+    gson.fromJson(
+        "{\"product_id\": 1, \"vector\": [0.1, 0.2, 0.3, 0.4, 0.5], \"metadata\": {\"category\": \"electronics\", \"brand\": \"BrandA\", \"in_stock\": true, \"price\": 99.99, \"string_price\": \"99.99\", \"tags\": [\"clearance\", \"summer_sale\"], \"supplier\": {\"name\": \"SupplierX\", \"country\": \"USA\", \"contact\": {\"email\": \"support@supplierx.com\", \"phone\": \"+1-800-555-0199\"}}}}",
+        JsonObject.class
+    )
+);
+
+InsertReq insertReq = InsertReq.builder()
+        .collectionName("product_catalog")
+        .data(data)
+        .build();
+client.insert(insertReq);
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "encoding/json"
+    "log"
+
+    "github.com/milvus-io/milvus/client/v3/column"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+// Insert data
+metadata, _ := json.Marshal(map[string]any{
+    "category":     "electronics",
+    "brand":        "BrandA",
+    "in_stock":     true,
+    "price":        99.99,
+    "string_price": "99.99",
+    "tags":         []string{"clearance", "summer_sale"},
+    "supplier": map[string]any{
+        "name":    "SupplierX",
+        "country": "USA",
+        "contact": map[string]any{
+            "email": "support@supplierx.com",
+            "phone": "+1-800-555-0199",
+        },
+    },
+})
+
+columns := []column.Column{
+    column.NewColumnInt64("product_id", []int64{1}),
+    column.NewColumnFloatVector("vector", 5, [][]float32{{0.1, 0.2, 0.3, 0.4, 0.5}}),
+    column.NewColumnJSONBytes("metadata", [][]byte{metadata}),
+}
+
+if _, err := cli.Insert(ctx, milvusclient.NewColumnBasedInsertOption("product_catalog", columns...)); err != nil {
+    log.Fatal(err)
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use serde_json::json;
+
+// Insert data
+let entities = vec![
+    json!({
+        "product_id": 1,
+        "vector": [0.1_f32, 0.2_f32, 0.3_f32, 0.4_f32, 0.5_f32],
+        // JSON field
+        "metadata": {
+            "category": "electronics",
+            "brand": "BrandA",
+            "in_stock": true,
+            "price": 99.99,
+            "string_price": "99.99",
+            "tags": ["clearance", "summer_sale"],
+            "supplier": {
+                "name": "SupplierX",
+                "country": "USA",
+                "contact": {
+                    "email": "support@supplierx.com",
+                    "phone": "+1-800-555-0199"
+                }
+            }
+        }
+    }),
+];
+
+client
+    .insert(
+        InsertRequest::builder()
+            .collection_name("product_catalog")
+            .rows(entities)
+            .build()?,
+    )
+    .await?;
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include <utility>
+
+// Insert data
+milvus::EntityRows rows = {
+    {
+        {"product_id", 1},
+        {"vector", {0.1f, 0.2f, 0.3f, 0.4f, 0.5f}},
+        // JSON field
+        {"metadata", {
+            {"category", "electronics"},
+            {"brand", "BrandA"},
+            {"in_stock", true},
+            {"price", 99.99},
+            {"string_price", "99.99"},
+            {"tags", {"clearance", "summer_sale"}},
+            {"supplier", {
+                {"name", "SupplierX"},
+                {"country", "USA"},
+                {"contact", {
+                    {"email", "support@supplierx.com"},
+                    {"phone", "+1-800-555-0199"}
+                }}
+            }}
+        }}
+    }
+};
+
+milvus::InsertResponse insert_resp;
+auto status = client->Insert(milvus::InsertRequest()
+    .WithCollectionName("product_catalog")
+    .WithRowsData(std::move(rows)), insert_resp);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+// Insert data
+const entities = [
+  {
+    product_id: 1,
+    vector: [0.1, 0.2, 0.3, 0.4, 0.5],
+    // JSON field
+    metadata: {
+      category: "electronics",
+      brand: "BrandA",
+      in_stock: true,
+      price: 99.99,
+      string_price: "99.99",
+      tags: ["clearance", "summer_sale"],
+      supplier: {
+        name: "SupplierX",
+        country: "USA",
+        contact: {
+          email: "support@supplierx.com",
+          phone: "+1-800-555-0199",
+        },
+      },
+    },
+  },
+];
+
+await client.insert({
+  collection_name: "product_catalog",
+  data: entities,
+});
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Dml;
+
+// Insert data
+await client.InsertAsync(new InsertReq
+{
+    CollectionName = "product_catalog",
+    RowsData =
+    [
+        new Dictionary<string, object?>
+        {
+            ["product_id"] = 1L,
+            ["vector"] = new[] { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f },
+            ["metadata"] = new Dictionary<string, object?> // JSON field
+            {
+                ["category"] = "electronics",
+                ["brand"] = "BrandA",
+                ["in_stock"] = true,
+                ["price"] = 99.99,
+                ["string_price"] = "99.99",
+                ["tags"] = new[] { "clearance", "summer_sale" },
+                ["supplier"] = new Dictionary<string, object?>
+                {
+                    ["name"] = "SupplierX",
+                    ["country"] = "USA",
+                    ["contact"] = new Dictionary<string, object?>
+                    {
+                        ["email"] = "support@supplierx.com",
+                        ["phone"] = "+1-800-555-0199"
+                    }
+                }
+            }
+        }
+    ]
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/insert" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "accept: application/json" \
+  --header "content-type: application/json" \
+  --data '{
+    "collectionName": "product_catalog",
+    "data": [
+      {
+        "product_id": 1,
+        "vector": [0.1, 0.2, 0.3, 0.4, 0.5],
+        "metadata": {
+          "category": "electronics",
+          "brand": "BrandA",
+          "in_stock": true,
+          "price": 99.99,
+          "string_price": "99.99",
+          "tags": ["clearance", "summer_sale"],
+          "supplier": {
+            "name": "SupplierX",
+            "country": "USA",
+            "contact": {
+              "email": "support@supplierx.com",
+              "phone": "+1-800-555-0199"
+            }
+          }
+        }
+      }
+    ]
+  }'
+```
+
+</TabItem>
+
+</Tabs>
+
+### 过滤操作\{#filtering-operations}
+
+在对 JSON 字段执行过滤操作之前，请确保：
+
+- 您已为每个向量字段创建索引。
+
+- Collection 已加载到内存中。
+
+<details>
+
+<summary><strong>显示代码</strong></summary>
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+index_params = client.prepare_index_params()
+index_params.add_index(
+    field_name="vector",
+    index_type="AUTOINDEX",
+    index_name="vector_index",
+    metric_type="COSINE"
+)
+
+client.create_index(collection_name="product_catalog", index_params=index_params)
+
+client.load_collection(collection_name="product_catalog")
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.common.IndexParam;
+import io.milvus.v2.service.collection.request.LoadCollectionReq;
+import io.milvus.v2.service.index.request.CreateIndexReq;
+import java.util.Arrays;
+
+// Create an index on the vector field
+client.createIndex(CreateIndexReq.builder()
+        .collectionName("product_catalog")
+        .indexParams(Arrays.asList(IndexParam.builder()
+                .fieldName("vector")
+                .indexName("vector_index")
+                .indexType(IndexParam.IndexType.AUTOINDEX)
+                .metricType(IndexParam.MetricType.COSINE)
+                .build()))
+        .build());
+
+// Load the collection
+client.loadCollection(LoadCollectionReq.builder()
+        .collectionName("product_catalog")
+        .build());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "log"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+// Create an index on the vector field
+indexTask, err := cli.CreateIndex(ctx, milvusclient.NewCreateIndexOption(
+    "product_catalog", "vector", index.NewAutoIndex(entity.COSINE),
+).WithIndexName("vector_index"))
+if err != nil {
+    log.Fatal(err)
+}
+if err := indexTask.Await(ctx); err != nil {
+    log.Fatal(err)
+}
+
+// Load the collection
+loadTask, err := cli.LoadCollection(ctx, milvusclient.NewLoadCollectionOption("product_catalog"))
+if err != nil {
+    log.Fatal(err)
+}
+if err := loadTask.Await(ctx); err != nil {
+    log.Fatal(err)
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+// Create an index on the vector field
+client
+    .create_index(
+        CreateIndexRequest::builder()
+            .collection_name("product_catalog")
+            .index_params(vec![
+                IndexParam::new()
+                    .field_name("vector")
+                    .index_name("vector_index")
+                    .index_type(IndexType::AutoIndex)
+                    .metric_type(MetricType::Cosine),
+            ])
+            .build()?,
+    )
+    .await?;
+
+// Load the collection
+client
+    .load_collection(
+        LoadCollectionRequest::builder()
+            .collection_name("product_catalog")
+            .build()?,
+    )
+    .await?;
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include <utility>
+
+// Create an index on the vector field
+milvus::IndexDesc index("vector", "vector_index", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE);
+auto status = client->CreateIndex(milvus::CreateIndexRequest()
+    .WithCollectionName("product_catalog")
+    .WithIndexes({std::move(index)})
+    .WithSync(true));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+// Load the collection
+status = client->LoadCollection(milvus::LoadCollectionRequest()
+    .WithCollectionName("product_catalog")
+    .WithSync(true));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+import { IndexType, MetricType } from "@zilliz/milvus2-sdk-node";
+
+// Create an index on the vector field
+await client.createIndex({
+  collection_name: "product_catalog",
+  field_name: "vector",
+  index_name: "vector_index",
+  index_type: IndexType.AUTOINDEX,
+  metric_type: MetricType.COSINE,
+});
+
+// Load the collection
+await client.loadCollection({
+  collection_name: "product_catalog",
+});
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Requests.Index;
+using Milvus.Client.V2.Types;
+
+// Create an index on the vector field
+await client.CreateIndexAsync(new CreateIndexReq
+{
+    CollectionName = "product_catalog",
+    Indexes = [new IndexParam("vector", "vector_index", IndexType.AutoIndex, MetricType.Cosine)]
+});
+
+// Load the collection
+await client.LoadCollectionAsync(new LoadCollectionReq
+{
+    CollectionName = "product_catalog"
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# Create an index on the vector field
+curl --request POST \
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/indexes/create" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "accept: application/json" \
+  --header "content-type: application/json" \
+  --data '{
+    "collectionName": "product_catalog",
+    "indexParams": [
+      {
+        "fieldName": "vector",
+        "indexName": "vector_index",
+        "indexType": "AUTOINDEX",
+        "metricType": "COSINE"
+      }
+    ]
+  }'
+
+# Load the collection
+curl --request POST \
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "accept: application/json" \
+  --header "content-type: application/json" \
+  --data '{
+    "collectionName": "product_catalog"
+  }'
+```
+
+</TabItem>
+
+</Tabs>
+
+</details>
+
+满足这些要求后，您可以使用以下表达式，根据 JSON 字段中的值对 Collection 进行过滤。这些过滤表达式利用了特定的 JSON 路径语法和专用运算符。
 
 ### 定义 JSON 字段\{#1-define-json-field}
 

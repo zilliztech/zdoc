@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "json-field-overview",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
     "en_path": "content/en/guides/tutorials/development/schema/json-fields/json-field-overview.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/json-field-overview.json",
-    "file_sha256": "b2e201f3f4d930340607bac7d1e6e59c4ab39012bdcc958c8cb43eb1407ec5d4",
+    "file_sha256": "9e2a1b1a2532de2836eff0b7e2c7e41235b8a3c974b1b640efbfbc3f4a0aa7cc",
     "channels": {
-      "current_sha256": "bf1978d3b8fa21e9a3d7e7d33e31dc52c8d69b19887ce7e1510c082d76d3791b",
+      "current_sha256": "2e0fae818ad536ebb6cf12c071699dbb3f31d09480c90d6773c13165bc92e26a",
       "next_sha256": "2e0fae818ad536ebb6cf12c071699dbb3f31d09480c90d6773c13165bc92e26a"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "0581b24ef651abc329906e7531ee5f0fafb5ecc99409c147fab969c3195ab38f",
+    "source_sha256": "c609c4d438e485188ac6669b1e19e8a223861cc3f463f0091c85d27b1d6e80f2",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:06.283Z"
+    "updated_at": "2026-12-08T00:11:38.203Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -27,8 +27,20 @@
       "code_blocks": []
     },
     {
-      "anchor": "什么是-json-字段what-is-a-json-field",
+      "anchor": "what-is-a-json-field",
       "en_sha256": "8d60b0c333a0314c5ebd7d54ce930b1cdf2452c5ea0fc1ab7a9bddf0ffe5b4a0",
+      "zh_sha256": "ea91edd4b599c653b4c0012b4150ef8c72b2bd02f6be00b99636b010b0dfa72f",
+      "code_blocks": [
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "a8529b0dc0023fe610521b7ddec67ff34b86d9a3242459c904b4890dcf625dde"
+        }
+      ]
+    },
+    {
+      "anchor": "什么是-json-字段what-is-a-json-field",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "f5ee299013634b81c40562fa92183a620d5eccd8e8968201bbbeaad050d0d808",
       "code_blocks": [
         {
@@ -51,8 +63,149 @@
       "code_blocks": []
     },
     {
-      "anchor": "1-define-json-field",
+      "anchor": "define-a-json-field",
       "en_sha256": "7f3820522bc0fa79dd968b68eebcdd5ec974b422c13cfc1e4fa09c2511fa88ef",
+      "zh_sha256": "4e3df2c35aa7e413c3c9554f0ee8d98348e8696798eafd39049aab2eed38dc3f",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "175dc733bfa467dffc058efc547e3079f688c1803931b10ec492cb0c08aae291"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "a80539ab039a6ed57e65f0cb6de0b377570c326332ded08384ea7be3ffb308fc"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "de9b1aa7cbdad16f9e2926c38238854208cf9208cae7d42c584390d668565beb"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "c82b1757f51a416d7f70e1985360fb3fe6a0755383f897fd8297bc3ca962af05"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "b39435d15fdd623ca22b939404ceee6aded2d1f5f96776e6c44f2660c4802f3d"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "c1a6a564aa95d333918d1837744e380879998a1d59daf40ace4c07f72d871a8a"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "f25b6ee201b4328d9ed410e520ace3db6f1ec388759637cf5e6be19c123ba5a1"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "0b495b98ab9dd2c8039712577ee755cc348b7bb888ab8f4816c13ff60f252f87"
+        }
+      ]
+    },
+    {
+      "anchor": "insert-data",
+      "en_sha256": "bb24dcb53e33b1e02599a85e500a4812b72113cf5d296468e7d8a7692789e027",
+      "zh_sha256": "72947565a135efee80d5f7976872eb367f131140d220a02ac66507ea3283a187",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "32dbec7dc432051c150201afffef0d29824b08a9a99228f3acea0324f4eace76"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "3e4b79513dc6b56eaf9f5c8307fe3bd7e5ebf877c433aa5674dacaf9416b7bd9"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "181bd5b58ef7d92813c1b110cfe9f31f8ff5eedb47d8ac47f1ea6f846c0e7d61"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "f9b196d4e41e4044745fb7b57021fa2dc4ed2897899feefff3154e0ccb79cdb0"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "6b74f85a7cf762dea0c72789f3d5c3f0ea18eaab4d5452e7841240a6d5cae0fb"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "5b71a51a84fafec0e39b717a77a4f50431b75602ce0da41878a7dfbdda9d0207"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "28194370a4054e8a399ebb9f22f2a24ca9ac8b02d2bcfe45722ca50b1c7ca3e5"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "81a3d9b845fd7aa5864ea6c908f5b5c02cf346213fb430be7884076723860d3d"
+        }
+      ]
+    },
+    {
+      "anchor": "filtering-operations",
+      "en_sha256": "09b7959190c427713df42a9fc6c99bbe922c0cb200b5f16e16605b6fe26bb91e",
+      "zh_sha256": "4cd4ef49c5891235e55915713901869521edc5e29a51dc1d4e193dbf93626de2",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "27a119ab71dc1b336aca0662c17664c76df8f6e55877dc89128fbb39083265cf"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "0bc5e29bab017508b7efcb740c6b92c22940b8fe283f18fdf7841299cea70f8f"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "636b746a24eff13ecf36618903b0e7028b6fcd2f28c645b036f6a0b946caa007"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "63ac2c632588121818ea81f606843c7dcb885844188dd834418c87575191b17d"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "b51a05e1e06906ecf77891bffe9b0b4b338a545453f22af9dc1e3a8f03252424"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "21b272ef8bd263d90233a45582053df319b3fc017f82f75095940e5fcd482b29"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "3409bbda53fdcb604763185f6d90fa7d197ca2db7ed134afb3dc3e147b8e7ce8"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "f6064016bf45f4f87d3677bdbaec6e7663a75af10f65f62ccd696e8e17134cc2"
+        }
+      ]
+    },
+    {
+      "anchor": "1-define-json-field",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "d30cb6e4f30e0cb53f6966db65b4aa8334e79e612597e81b9bc30ee67b4de367",
       "code_blocks": [
         {
@@ -99,7 +252,7 @@
     },
     {
       "anchor": "2-insert-data",
-      "en_sha256": "bb24dcb53e33b1e02599a85e500a4812b72113cf5d296468e7d8a7692789e027",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "b65d9609fe91a2b1c70b7c6652ce4a7f827ac32b2a2fefa4e27d9c7618d227da",
       "code_blocks": [
         {
@@ -146,7 +299,7 @@
     },
     {
       "anchor": "3-filtering-operations",
-      "en_sha256": "f1f7cdc1e96aaa182048bb702e4d5833aa71feb208217c618e1dddb40b1ff6f5",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "e075172ffa2a8a2f03c453eeecb36a70ea5b0651922f5bc503d7620dcf0d711d",
       "code_blocks": [
         {
@@ -367,7 +520,7 @@
     },
     {
       "anchor": "next-accelerate-json-queries",
-      "en_sha256": "43ff0f0e57d1a6be077cb7c14d50409d795f6fa9f1ff7a5d3ab71bafe506d140",
+      "en_sha256": "e86c5c20767aaba33e2c9008c8237597d41dd4d10a6d7a91f223a8f69b01c29d",
       "zh_sha256": "4ce9aab0fe4b45aa57a7a7de7fb3610aab9b4be837522a3b65e329032e1ea9cb",
       "code_blocks": []
     },
@@ -397,7 +550,7 @@
     },
     {
       "anchor": "how-does-zilliz-cloud-handle-string-values-in-json-fields",
-      "en_sha256": "0b2335982d7d1380477d6dcfb6f2513b5cbc0434343ccffeb4883b9e6653451e",
+      "en_sha256": "230f3ce60d602bf420adf2ff8ac1191a6da63939e98a5e36e953dddc84aa9e1c",
       "zh_sha256": "d99933a5c60ab2f7d10f6f853b2940849ce57677f38c0ab862f470ad655d2fe0",
       "code_blocks": [
         {
