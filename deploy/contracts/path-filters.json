@@ -10,6 +10,7 @@
     "siteOwned.en",
     "siteOwned.zh-CN",
     "sharedDocsGate",
+    "cloudDocs",
     "shared"
   ],
   "rules": {
@@ -182,6 +183,15 @@
         "shared-docs:tests"
       ]
     },
+    "cloudDocs": {
+      "include": [
+        "packages/docs-tooling/src/cloud-docs/**"
+      ],
+      "checks": [
+        "build:en",
+        "build:zh-CN"
+      ]
+    },
     "shared": {
       "include": [
         ".github/actions/**",
@@ -208,6 +218,7 @@
         "packages/docs-tooling/src/validation/translation.ts",
         "packages/docs-tooling/src/translation/**",
         "packages/docs-tooling/src/shared-docs/**",
+        "packages/docs-tooling/src/cloud-docs/**",
         "packages/docs-tooling/src/lark/sharedPageFetch*",
         "packages/docs-tooling/src/lark/sharedPageRenderIdentity*",
         "packages/docs-tooling/src/lark/sharedGroups*",

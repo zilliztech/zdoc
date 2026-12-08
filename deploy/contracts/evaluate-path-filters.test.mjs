@@ -239,3 +239,11 @@ test('manual target Check workflows route only through the dedicated shared-docs
     assert.deepEqual(evaluateChangedPaths([file], filters), {checks:['build:en','build:zh-CN','shared-docs:tests'],matchedRules:['sharedDocsGate'],unclassifiedPaths:[]})
   }
 })
+
+test('cloudDocs changes match exclusively cloudDocs without triggering shared-docs heavy suite', () => {
+  assert.deepEqual(evaluateChangedPaths(['packages/docs-tooling/src/cloud-docs/core/compile.ts'], filters), {
+    checks: ['build:en', 'build:zh-CN'],
+    matchedRules: ['cloudDocs'],
+    unclassifiedPaths: [],
+  });
+})
