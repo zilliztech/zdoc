@@ -8,11 +8,11 @@
     "upstream": {
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/milvus-sdk-rust/v3.0.x",
-      "current": "2faadf15bc19c2b48fb88e73b70a52176be4f11c",
-      "next": "2faadf15bc19c2b48fb88e73b70a52176be4f11c"
+      "current": "c23838704240036de2b3d33e9848a9e69881838d",
+      "next": "c23838704240036de2b3d33e9848a9e69881838d"
     },
     "tools": {
-      "zdoc": "81a708752cbaafda583249f27fc52f311da6150b"
+      "zdoc": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95"
     },
     "config": {
       "files": [
@@ -21,8 +21,12 @@
           "sha256": "770a7aa7537339dd84eabea83e191acc6d48c9f7d54cfb10c6b7170fcc653fe3"
         },
         {
+          "path": "content/rust-connectconfig-parameters.md",
+          "sha256": "9f4bbd1f04eb924c42dad4b4652ed062625e1e6fa4a91d0b0d7fd5dbefdba93b"
+        },
+        {
           "path": "manual.yaml",
-          "sha256": "8d19e2e2758280aafa82156f4e91e9186cd2f9fad35a59e293e243bc1b5ccf6b"
+          "sha256": "71178e5d153b2bb7cf3b2b12f1963e617f26cc7cb5986ff363371987d6ba4cad"
         },
         {
           "path": "product-names.yaml",
@@ -320,7 +324,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Client/Client-ConnectConfig.md",
-        "sha256": "061e067fe9c0a3099a6df948d64e5f1a68f15a7c3a850dbd36eacfb12666b0e5"
+        "sha256": "b7ec26225d25c85294bf42bed5ab159cf36baf083dc2dd00bfcf2995331f070d"
       }
     },
     {
@@ -2079,7 +2083,7 @@
     },
     {
       "path": "rust/Client/Client-ConnectConfig.md",
-      "sha256": "061e067fe9c0a3099a6df948d64e5f1a68f15a7c3a850dbd36eacfb12666b0e5"
+      "sha256": "b7ec26225d25c85294bf42bed5ab159cf36baf083dc2dd00bfcf2995331f070d"
     },
     {
       "path": "rust/Client/Client-MilvusClientV2.md",

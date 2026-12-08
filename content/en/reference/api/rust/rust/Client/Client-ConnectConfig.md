@@ -39,7 +39,7 @@ gRPC message-size limits are fixed at 2 GB (`i32::MAX`) per message and are not 
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `uri` | `String` | `"http://localhost:19530"` | URI of the Milvus server, for example `http://localhost:19530`. |
+| `uri` | `String` | `"http://localhost:19530"` | Connection URI. For Zilliz Cloud, use one of the three Cloud endpoints: `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` (Dedicated cluster), `https://{project-id}.{region}.api.zillizcloud.com` (project endpoint for on-demand compute), or `https://{global-cluster-id}.global-cluster.vectordb.zillizcloud.com` (global cluster). |
 | `token` | `Option<String>` | `None` | Access token in the form `username:password`, base64-encoded before being sent as gRPC `authorization` metadata. An explicitly set token takes precedence over `username` and `password`. |
 | `username` | `Option<String>` | `None` | Username used with `password` to form the authentication credential. |
 | `password` | `Option<String>` | `None` | Password used with `username` to form the authentication credential. |
