@@ -32,6 +32,18 @@ module.exports = [
             "id": "tutorials/get-started/quickstarts/quick-start",
             "label": "快速开始：使用 Serving 集群",
             "key": "doc:tutorials/get-started/quickstarts/quick-start"
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/get-started/quickstarts/quick-start-to-lake-search",
+            "label": "快速开始：湖检索（Managed Collection）",
+            "key": "doc:tutorials/get-started/quickstarts/quick-start-to-lake-search"
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search",
+            "label": "快速开始：湖检索（External Collection）",
+            "key": "doc:tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search"
           }
         ]
       },
@@ -152,6 +164,12 @@ module.exports = [
         "key": "doc:tutorials/development/connect-to-serving-cluster"
       },
       {
+        "type": "doc",
+        "id": "tutorials/development/connect-for-lake-search",
+        "label": "连接湖检索型",
+        "key": "doc:tutorials/development/connect-for-lake-search"
+      },
+      {
         "type": "category",
         "label": "搜索与查询",
         "key": "category:tutorials/development/search-and-query",
@@ -161,6 +179,12 @@ module.exports = [
             "id": "tutorials/development/search-and-query/single-vector-search",
             "label": "基本 Vector Search",
             "key": "doc:tutorials/development/search-and-query/single-vector-search"
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/development/search-and-query/dql-sessions-external-collection",
+            "label": "湖检索型 DQL 操作",
+            "key": "doc:tutorials/development/search-and-query/dql-sessions-external-collection"
           },
           {
             "type": "doc",
@@ -398,6 +422,12 @@ module.exports = [
             "id": "tutorials/development/database/database",
             "label": "Serving 集群中的 Database",
             "key": "doc:tutorials/development/database/database"
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/development/database/lake-search-database",
+            "label": "湖检索型中的 Database",
+            "key": "doc:tutorials/development/database/lake-search-database"
           }
         ]
       },
@@ -476,6 +506,12 @@ module.exports = [
                 "id": "tutorials/development/collection/collection-on-console/manage-collections-console",
                 "label": "管理 Collection (控制台)",
                 "key": "doc:tutorials/development/collection/collection-on-console/manage-collections-console"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/collection/collection-on-console/manage-external-collections-console",
+                "label": "管理 External Collection",
+                "key": "doc:tutorials/development/collection/collection-on-console/manage-external-collections-console"
               }
             ]
           },
@@ -483,7 +519,20 @@ module.exports = [
             "type": "category",
             "label": "External Collection",
             "key": "category:tutorials/development/collection/external-collection",
-            "items": []
+            "items": [
+              {
+                "type": "doc",
+                "id": "tutorials/development/collection/external-collection/create-external-collection",
+                "label": "创建 External Collection",
+                "key": "doc:tutorials/development/collection/external-collection/create-external-collection"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/collection/external-collection/external-collection-limits",
+                "label": "External Collection 限制",
+                "key": "doc:tutorials/development/collection/external-collection/external-collection-limits"
+              }
+            ]
           }
         ]
       },
@@ -492,6 +541,12 @@ module.exports = [
         "label": "Volume",
         "key": "category:tutorials/development/volume",
         "items": [
+          {
+            "type": "doc",
+            "id": "tutorials/development/volume/external-volume",
+            "label": "External Volume",
+            "key": "doc:tutorials/development/volume/external-volume"
+          },
           {
             "type": "category",
             "label": "存储集成",
@@ -1367,6 +1422,30 @@ module.exports = [
             "items": [
               {
                 "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster",
+                "label": "创建湖检索型集群",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/create-lake-search-cluster"
+              },
+              {
+                "type": "link",
+                "href": "/docs/byoc/connect-for-lake-search",
+                "label": "连接湖检索型集群",
+                "key": "ref:tutorials/management/clusters/on-demand-compute/connect-for-lake-search"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters",
+                "label": "管理湖检索型集群",
+                "key": "doc:tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters"
+              },
+              {
+                "type": "link",
+                "href": "/docs/byoc/lake-search-database",
+                "label": "Database",
+                "key": "ref:tutorials/management/clusters/on-demand-compute/lake-search-database"
+              },
+              {
+                "type": "doc",
                 "id": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
                 "label": "监控湖检索型集群",
                 "key": "doc:tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters"
@@ -1389,7 +1468,50 @@ module.exports = [
             "type": "category",
             "label": "全球集群",
             "key": "category:tutorials/management/clusters/global-cluster",
-            "items": []
+            "items": [
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/global-cluster/global-cluster-explained",
+                "label": "全球集群概览",
+                "key": "doc:tutorials/management/clusters/global-cluster/global-cluster-explained"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/global-cluster/create-global-cluster",
+                "label": "创建全球集群",
+                "key": "doc:tutorials/management/clusters/global-cluster/create-global-cluster"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/global-cluster/connect-to-global-cluster",
+                "label": "连接全球集群",
+                "key": "doc:tutorials/management/clusters/global-cluster/connect-to-global-cluster"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/global-cluster/switchover-and-failover",
+                "label": "优雅切换和强切",
+                "key": "doc:tutorials/management/clusters/global-cluster/switchover-and-failover"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/global-cluster/scale-global-cluster",
+                "label": "全球集群扩缩容",
+                "key": "doc:tutorials/management/clusters/global-cluster/scale-global-cluster"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/global-cluster/monitor-global-cluster",
+                "label": "监控全球集群",
+                "key": "doc:tutorials/management/clusters/global-cluster/monitor-global-cluster"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/management/clusters/global-cluster/manage-global-cluster",
+                "label": "管理全球集群",
+                "key": "doc:tutorials/management/clusters/global-cluster/manage-global-cluster"
+              }
+            ]
           }
         ]
       },
@@ -1398,6 +1520,12 @@ module.exports = [
         "label": "Volume",
         "key": "category:tutorials/management/volume",
         "items": [
+          {
+            "type": "link",
+            "href": "/docs/byoc/external-volume",
+            "label": "External Volume",
+            "key": "ref:tutorials/management/volume/external-volume"
+          },
           {
             "type": "category",
             "label": "存储集成",
@@ -1838,6 +1966,12 @@ module.exports = [
             "id": "tutorials/management/billing-management/view-invoice",
             "label": "了解账单",
             "key": "doc:tutorials/management/billing-management/view-invoice"
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/management/billing-management/manage-invoice",
+            "label": "开具发票",
+            "key": "doc:tutorials/management/billing-management/manage-invoice"
           }
         ]
       },

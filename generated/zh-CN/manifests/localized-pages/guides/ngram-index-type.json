@@ -5,8 +5,8 @@
   "page": "ngram-index-type",
   "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
   "inputs": {
-    "master_commit": "4032f24d0460c3664d3b58cd63016ab365a5ad32",
-    "dev_commit": "806140d76585ec7d9b307fa757a864a080f06e1a",
+    "master_commit": "81a708752cbaafda583249f27fc52f311da6150b",
+    "dev_commit": "664d11fec51690419b997e15ba6cf95b4cee42bf",
     "source_files": [
       {
         "path": "localized-docs/zh-CN/guides/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/ngram-index-type/.baseline.json",
-        "sha256": "8ab31f7d1b43627b74380a3770e7dd137fe0d162d1080e4f0b0a8f343ccba9f2"
+        "sha256": "99b85d8d689ef7b616b9b15ad154291b3bcffa31dd0dd34ee42eb3143363e8d8"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/ngram-index-type/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/ngram-index-type/source.md",
-        "sha256": "0b8d1822354010fd28ccbe4c8ce2ca2a2b205569c17166399ed3a46c80529b32"
+        "sha256": "0c56729e9242a7ffdc07debf9a84c1fb4381206e3e9f85f745531a3862688f0c"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/ngram-index-type.md",
-    "sha256": "6d2d34277469dffd9be198b5e180960dab1f5ddf76cba49e5b15f35d642ad410"
+    "sha256": "5b47180d1a75e0b0c0ac1e6a666679c316940a0020a439fe07804ed34c901f6a"
   },
   "channel": null,
-  "fetch_run_id": "47628802162",
+  "fetch_run_id": "48037217052",
   "reference_record_id": "recvmzKOvTNeuj"
 }

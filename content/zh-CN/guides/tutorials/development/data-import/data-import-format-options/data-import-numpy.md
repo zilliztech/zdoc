@@ -114,7 +114,7 @@ curl --request POST \
 
 ```bash
 curl --request POST \
-     --url "https://api.cloud.zilliz.com.cn/v2/vectordb/jobs/import/create" \
+     --url "https://api.cloud.zilliz.com/v2/vectordb/jobs/import/create" \
      --header "Authorization: Bearer ${TOKEN}" \
      --header "Accept: application/json" \
      --header "Content-Type: application/json" \

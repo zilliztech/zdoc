@@ -60,7 +60,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     # Initiate a volume manager
     
     volume_manager = VolumeManager(
-        cloud_endpoint="https://api.cloud.zilliz.com.cn",
+        cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
     
@@ -69,7 +69,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     # Create an EXTERNAL volume
     volume_manager.create_volume(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
-        region_id="ali-cn-hangzhou",
+        region_id="aws-us-west-2",
         volume_name=volume_name,
         volume_type="EXTERNAL",
         storage_integration_id="integ-xxxx",
@@ -96,10 +96,10 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     import io.milvus.bulkwriter.response.volume.VolumeInfo;
     import io.milvus.bulkwriter.request.volume.DeleteVolumeRequest;
     
-    String cloudEndpoint = "https://api.cloud.zilliz.com.cn";
+    String cloudEndpoint = "https://api.cloud.zilliz.com";
     String apiKey = "YOUR_API_KEY";
     String projectId = "proj-xxxxxxxxxxxxxxxxxxxxxxx";
-    String regionId = "ali-cn-hangzhou";
+    String regionId = "aws-us-west-2";
     String volumeName = "external_volume";
     
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
@@ -155,13 +155,13 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     import { VolumeManager } from "@zilliz/milvus2-sdk-node";
     
     const volumeManager = new VolumeManager({
-        cloudEndpoint: "https://api.cloud.zilliz.com.cn",
+        cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
     
     const res = await volumeManager.createVolume({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
-        regionId: "ali-cn-hangzhou",
+        regionId: "aws-us-west-2",
         volumeName: "external_volume",
         type: "EXTERNAL",
         storageIntegrationId: "integ-xxxx",
@@ -186,7 +186,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     <TabItem value='bash'>
 
     ```bash
-    export BASE_URL="https://api.cloud.zilliz.com.cn"
+    export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     
     curl --request POST \
@@ -196,7 +196,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     --header "Content-Type: application/json" \
     -d '{
         "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxxx",
-        "regionId": "ali-cn-hangzhou",
+        "regionId": "aws-us-west-2",
         "volumeName": "external_volume",
         "type": "EXTERNAL",
         "storageIntegrationId": "integ-xxxx",
@@ -266,7 +266,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     # Initiate a volume manager
     
     volume_manager = VolumeManager(
-        cloud_endpoint="https://api.cloud.zilliz.com.cn",
+        cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
     
@@ -286,7 +286,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
 
     ```java
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
-            .withCloudEndpoint("https://api.cloud.zilliz.com.cn")
+            .withCloudEndpoint("https://api.cloud.zilliz.com")
             .withApiKey("YOUR_API_KEY")
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
@@ -330,7 +330,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
 
     ```javascript
     const volumeManager = new VolumeManager({
-        cloudEndpoint: "https://api.cloud.zilliz.com.cn",
+        cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
     
@@ -356,7 +356,7 @@ External Volume 映射至您自有云服务对象存储（如阿里云 OSS 或�
     <TabItem value='bash'>
 
     ```bash
-    export BASE_URL="https://api.cloud.zilliz.com.cn"
+    export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     
     curl --request GET \

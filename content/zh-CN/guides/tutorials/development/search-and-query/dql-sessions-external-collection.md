@@ -36,7 +36,7 @@ project endpoint 用于访问集群。你可以使用它管理按需 cluster 和
 
 ```python
 client = MilvusClient(
-    uri="https://{project-id}.{region}.vectordb.zilliz.com.cn",
+    uri="https://{project-id}.{region}.vectordb.zillizcloud.com",
     token="YOUR_API_KEY"
 )
 
@@ -51,7 +51,7 @@ client.has_collection(
 
 ```javascript
 const client = new MilvusClient({
-    address: "https://{project-id}.{region}.vectordb.zilliz.com.cn",
+    address: "https://{project-id}.{region}.vectordb.zillizcloud.com",
     token: "YOUR_API_KEY"
 });
 
@@ -65,7 +65,7 @@ client.has_collection({
 <TabItem value='bash'>
 
 ```bash
-export PROJECT_ENDPOINT='https://{project-id}.{region}.vectordb.zilliz.com.cn'
+export PROJECT_ENDPOINT='https://{project-id}.{region}.vectordb.zillizcloud.com'
 export TOKEN="YOUR_API_KEY"
 
 curl --request POST \

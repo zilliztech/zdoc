@@ -51,7 +51,7 @@ from pymilvus import MilvusClient, DataType
 
 # 使用 API key 和查询集群 ID 连接项目端点
 client = MilvusClient(
-    uri="https://{project-id}.{region}.api.cloud.zilliz.com.cn",
+    uri="https://{project-id}.{region}.api.zillizcloud.com",
     token="YOUR_API_KEY",
     db_name="my_database",
     option={"cluster_id": "<query cluster id>"},
@@ -92,7 +92,7 @@ client.create_collection(
 <TabItem value='bash'>
 
 ```bash
-export PROJECT_ENDPOINT="https://{project-id}.{region}.api.cloud.zilliz.com.cn"
+export PROJECT_ENDPOINT="https://{project-id}.{region}.api.zillizcloud.com"
 export TOKEN="YOUR_API_KEY"
 
 curl --request POST \

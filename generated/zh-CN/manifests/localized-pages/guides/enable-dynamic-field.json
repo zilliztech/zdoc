@@ -5,8 +5,8 @@
   "page": "enable-dynamic-field",
   "page_url": "tutorials/development/schema/enable-dynamic-field",
   "inputs": {
-    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
-    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "master_commit": "81a708752cbaafda583249f27fc52f311da6150b",
+    "dev_commit": "664d11fec51690419b997e15ba6cf95b4cee42bf",
     "source_files": [
       {
         "path": "localized-docs/zh-CN/guides/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/enable-dynamic-field/.baseline.json",
-        "sha256": "b6851994e4f91dacc7e2df74c3914f105e7ed6cd060cf198f59ba1cfdcba7752"
+        "sha256": "5194efed2a36d7818c02f3516c6e50fdb10f67b1a3668781a17b1071d8571460"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/enable-dynamic-field/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/enable-dynamic-field/source.md",
-        "sha256": "74fffa97f05139a500e82d94ce5421accb2945461942c18ec607761551434ea4"
+        "sha256": "85378b8833c403ef9b6c2fcdb7bb12002415c1d87dc808e81072a28ecadd8e5f"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/enable-dynamic-field.md",
-    "sha256": "b5d9374fc6668bb8d1c5b29311bba83b5c3f30b70b3e047e30129c602db5ea61"
+    "sha256": "aef9fff77e642ace86eb88b2a0daa8a71b6ae6ae550c4d19f1ab28139dfcd492"
   },
   "channel": null,
-  "fetch_run_id": "47654467139",
+  "fetch_run_id": "48037217052",
   "reference_record_id": "recvmzONOsmKmY"
 }

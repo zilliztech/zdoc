@@ -120,7 +120,7 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
     以下示例展示了如何执行优雅切换。详情请参考[切换全球集群](/reference/restful/switchover-global-cluster-v2)。
 
     ```bash
-    export BASE_URL="https://api.cloud.zilliz.com.cn"
+    export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     export globalClusterId="glo-xxxxxxxxxxxxxxxx"
     

@@ -88,7 +88,7 @@ import Procedures from '@site/src/components/Procedures';
     export payload='{
       "jobName": "anomaly-detection-demo",
       "projectId": "proj-xxx",
-      "regionId": "ali-cn-hangzhou",
+      "regionId": "aws-us-west-2",
       "input": {
         "type": "volume",
         "volumeId": "volume-xxx",
@@ -128,7 +128,7 @@ import Procedures from '@site/src/components/Procedures';
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     
     curl --request POST \
-        --url "https://api.cloud.zilliz.com.cn/v2/jobs/anomaly-detection" \
+        --url "https://api.cloud.zilliz.com/v2/jobs/anomaly-detection" \
         --header "Authorization: Bearer ${API_KEY}" \
         --header "Idempotency-Key: spark-job-20260730-001" \
         --header "Content-Type: application/json" \
@@ -146,7 +146,7 @@ import Procedures from '@site/src/components/Procedures';
         "type": "SPARK",
         "jobName": "anomaly-detection-demo",
         "status": "PENDING",
-        "regionId": "ali-cn-hangzhou",
+        "regionId": "aws-us-west-2",
         "createdAt": "2026-07-30T00:00:00Z"
       }
     }

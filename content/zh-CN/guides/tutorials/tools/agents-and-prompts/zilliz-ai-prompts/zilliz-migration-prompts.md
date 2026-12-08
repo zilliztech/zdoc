@@ -140,7 +140,7 @@ import Admonition from '@theme/Admonition';
   ```                                                                                                                                                                                                          
   # restore.yaml  
   milvus:
-    address: YOUR_ZILLIZ_CLOUD_ENDPOINT  # e.g., in01-xxx.ali-cn-hangzhou.vectordb.zilliz.com.cn
+    address: YOUR_ZILLIZ_CLOUD_ENDPOINT  # e.g., in01-xxx.aws-us-west-2.vectordb.zillizcloud.com
     port: 19530                                                                                                                                                                                             
     authorizationEnabled: true
     user: db_admin                                                                                                                                                                                          

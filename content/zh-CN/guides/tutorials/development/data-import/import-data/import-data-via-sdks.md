@@ -202,9 +202,9 @@ from pymilvus.bulk_writer import bulk_import
 
 def cloud_bulkinsert():
     # The value of the URL is fixed.
-    # For overseas regions, it is: https://api.cloud.zilliz.com.cn
+    # For overseas regions, it is: https://api.cloud.zilliz.com
     # For regions in China, it is: https://api.cloud.zilliz.com.cn
-    url = "https://api.cloud.zilliz.com.cn"
+    url = "https://api.cloud.zilliz.com"
     api_key = ""
     cluster_id = "inxx-xxxxxxxxxxxxxxx"
     volume_name = "my-first-volume"
@@ -236,7 +236,7 @@ private static String bulkImport() throws InterruptedException {
     /**
      * The value of the URL is fixed.
      */
-    String CLOUD_API_ENDPOINT = "https://api.cloud.zilliz.com.cn";
+    String CLOUD_API_ENDPOINT = "https://api.cloud.zilliz.com";
     String CLUSTER_ID = "inxx-xxxxxxxxxxxxxxx";
     String API_KEY = "";
     String VOLUME_NAME = "my-first-volume";

@@ -99,7 +99,7 @@ import Procedures from '@site/src/components/Procedures';
     以下为示例代码，请将 `YOUR_API_KEY` 替换为您自己的 Zilliz Cloud API 密钥。更多详情，请参考[创建 Dedicated 集群](/reference/restful/create-dedicated-cluster-v2)。
 
     ```json
-    export BASE_URL="https://api.cloud.zilliz.com.cn"
+    export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     
     curl --request POST \
@@ -111,7 +111,7 @@ import Procedures from '@site/src/components/Procedures';
     -d '{
         "clusterName": "Cluster-05",
         "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
-        "regionId": "ali-cn-hangzhou",
+        "regionId": "aws-us-west-2",
         "plan": "Standard",
         "cuType": "Performance-optimized",
         "cuSize": 1,
@@ -147,7 +147,7 @@ import Procedures from '@site/src/components/Procedures';
         export TOKEN="YOUR_API_KEY"
         
         curl --request GET \
-             --url "https://api.cloud.zilliz.com.cn/v2/clusters/versions?regionId=ali-cn-hangzhou" \
+             --url "https://api.cloud.zilliz.com/v2/clusters/versions?regionId=gcp-us-west1" \
              --header "Authorization: Bearer ${TOKEN}" \
              --header "Accept: application/json"
         ```
@@ -156,14 +156,14 @@ import Procedures from '@site/src/components/Procedures';
 
         ```bash
         curl --request POST \
-             --url "https://api.cloud.zilliz.com.cn/v2/clusters/createDedicated" \
+             --url "https://api.cloud.zilliz.com/v2/clusters/createDedicated" \
              --header "Authorization: Bearer ${TOKEN}" \
              --header "Accept: application/json" \
              --header "Content-Type: application/json" \
              --data-raw '{
                "clusterName": "my-preview-cluster",
                "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
-               "regionId": "ali-cn-hangzhou",
+               "regionId": "gcp-us-west1",
                "plan": "Enterprise",
                "cuType": "Performance-optimized",
                "cuSize": 1,

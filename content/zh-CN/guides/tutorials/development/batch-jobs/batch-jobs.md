@@ -238,7 +238,7 @@ import Procedures from '@site/src/components/Procedures';
   "jobName": "my-batch-job",
   "description": "optional description",
   "projectId": "proj-xxx",
-  "regionId": "ali-cn-hangzhou",
+  "regionId": "aws-us-west-2",
   "input": {...},
   "output": {...},
   "clusterSize": "SMALL",
@@ -325,7 +325,7 @@ import Procedures from '@site/src/components/Procedures';
     "type": "SPARK",
     "jobName": "kmeans-demo",
     "status": "PENDING",
-    "regionId": "ali-cn-hangzhou",
+    "regionId": "aws-us-west-2",
     "createdAt": "2026-07-30T00:00:00Z"
   }
 }

@@ -122,7 +122,7 @@ Zilliz Cloud 以两阶段流程实现 NGRAM 索引：
 
 </details>
 
-## 创建 NGRAM 索引\{#create-ngram-index}
+## 创建 NGRAM 索引\{#create-an-ngram-index}
 
 可以在 VARCHAR 字段或 JSON 路径上创建 NGRAM 索引。
 
@@ -328,7 +328,7 @@ curl --request POST \
 
 此配置会为 `text` 字段中的每个字符串生成 2-gram 和 3-gram，并存储到倒排索引中。
 
-### 示例 2：在 JSON 路径上\{#example-2-create-on-a-json-field}
+### 示例 2：在 JSON 路径上\{#example-2-create-on-a-json-path}
 
 对于 `JSON` 字段，除了配置 gram 参数外，还必须指定：
 
@@ -580,7 +580,7 @@ NGRAM 索引会被应用于：
 
 有关更多信息，请参考[模式匹配](./pattern-match)。
 
-## 删除索引\{#delete-an-index}
+## 删除索引\{#drop-an-index}
 
 您也可以使用 `drop_index()` 从 Collection 中删除指定字段上的索引。
 

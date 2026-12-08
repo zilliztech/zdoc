@@ -307,7 +307,7 @@ zilliz vector query --collection log_events --filter 'message =~ "E[0-9]{4}"' --
 
 原始字符串字面量写作 `r"..."` 或 `r'...'`，它会在 Zilliz Cloud 过滤表达式中原样保留反斜杠。对于包含反斜杠的 `LIKE` 和正则表达式模式，建议使用原始字符串。如果不使用原始字符串，普通字符串字面量会在模式求值前处理转义序列，因此可能需要更多反斜杠。
 
-## 使用正则表达式 | PUBLIC\{#use-regex}
+## 使用正则表达式 | PUBLIC\{#use-regex-or-public}
 
 当模式需要字符类、重复、分支、锚点或不区分大小写等正则表达式功能时，请使用正则表达式过滤。Zilliz Cloud 会将 [RE2](https://github.com/google/re2/wiki/syntax) 正则表达式应用于字符串值。
 

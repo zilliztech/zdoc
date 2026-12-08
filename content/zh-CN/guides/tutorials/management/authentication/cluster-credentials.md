@@ -61,7 +61,7 @@ Zilliz Cloud 通过集群身份凭证或 API 密钥认证您的身份。本文�
     ```python
     from pymilvus import MilvusClient
     client = MilvusClient(
-        uri="https://inxx-xxxxxxxxxxxx.ali-cn-hangzhou.vectordb.zilliz.com.cn:19530",
+        uri="https://inxx-xxxxxxxxxxxx.api.gcp-us-west1.zillizcloud.com:19530",
         token="user:password"
     )
     

@@ -5,8 +5,8 @@
   "page": "rtree-index-type",
   "page_url": "tutorials/development/index/scalar-index/rtree-index-type",
   "inputs": {
-    "master_commit": "4032f24d0460c3664d3b58cd63016ab365a5ad32",
-    "dev_commit": "806140d76585ec7d9b307fa757a864a080f06e1a",
+    "master_commit": "81a708752cbaafda583249f27fc52f311da6150b",
+    "dev_commit": "664d11fec51690419b997e15ba6cf95b4cee42bf",
     "source_files": [
       {
         "path": "localized-docs/zh-CN/guides/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/rtree-index-type/.baseline.json",
-        "sha256": "a8185eb8fd3cb5ce2c53af62fcc24ca9a6d57b6dae8c5e35ce9b87d6b65b4e86"
+        "sha256": "b75cbdf9b3d1f0a7a2607f211f69e305eab9d61289cc001f63df1e587895b332"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/rtree-index-type/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/rtree-index-type/source.md",
-        "sha256": "0b3bab2baa439fa198d2222a6fd666a25bcabfc85f2c5428b747984e30c9cd8b"
+        "sha256": "2b056ea446bd2959eb255474231293b2696087a803f5499d1d019799cfd51dca"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/rtree-index-type.md",
-    "sha256": "65ef6b709c0033a96a42ca44a56319661b26483550ad7167093a7d67cd8fd872"
+    "sha256": "ab9d69f7befec008b44027b1bb5e65215506c91afd5cb66c19b7448740d22d15"
   },
   "channel": null,
-  "fetch_run_id": "47628802162",
+  "fetch_run_id": "48037217052",
   "reference_record_id": "recvmzKOG86JE4"
 }

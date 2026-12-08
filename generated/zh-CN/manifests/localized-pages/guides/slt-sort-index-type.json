@@ -5,8 +5,8 @@
   "page": "slt-sort-index-type",
   "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
   "inputs": {
-    "master_commit": "acb2837a5ba12061b9b6adfcb6055dbfa7612474",
-    "dev_commit": "7109b44aeddfa3b6df7a67e1bca2c0f04324fc9b",
+    "master_commit": "81a708752cbaafda583249f27fc52f311da6150b",
+    "dev_commit": "664d11fec51690419b997e15ba6cf95b4cee42bf",
     "source_files": [
       {
         "path": "localized-docs/zh-CN/guides/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/slt-sort-index-type/.baseline.json",
-        "sha256": "6e3318650dee1586a62dc70a5808c7293b750a10064f24f452d8e736098cba1c"
+        "sha256": "d65930c5effbf863c4330beec0cd5a2ca6c5f97181c58c5e449d05eedeb79d42"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/slt-sort-index-type/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/slt-sort-index-type/source.md",
-        "sha256": "c35a841cededf506b36fba8d1416946060ea4c558029ed9cb01323908cfb6780"
+        "sha256": "9bf2a38d8e55b7e52086c2051a3d7b601f35f58ecb4e33639f0aec67ebed7b4c"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md",
-    "sha256": "597b9c2699f68b05a52cf5b97ab7673506c7e19a02e5a2104760453702caea0b"
+    "sha256": "5003a9801a4254a6f3f2b41ebe582f80502d1e8761b1f34abb0f9dc8af7166d8"
   },
   "channel": null,
-  "fetch_run_id": "47616757941",
+  "fetch_run_id": "48037217052",
   "reference_record_id": "recvmzKOO8v7iL"
 }

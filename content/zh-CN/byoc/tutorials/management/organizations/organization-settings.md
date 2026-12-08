@@ -114,7 +114,7 @@ import Procedures from '@site/src/components/Procedures';
 
 在计划维护开始前 7 天，您会在的**集群概览**页面看到通知。
 
-![KqSabXxEuoTueAx6ttWcf7QInie](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/kqsabxxeuotueax6ttwcf7qinie.png "KqSabXxEuoTueAx6ttWcf7QInie")
+![scheduled-maintenance-banner-zh](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/scheduled-maintenance-banner-zh.png "scheduled-maintenance-banner-zh")
 
 - **组织管理员**和**项目管理员**可以选择：
 

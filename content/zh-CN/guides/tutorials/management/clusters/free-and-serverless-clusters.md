@@ -49,14 +49,14 @@ Free 和 Serverless 集群的 Milvus 版本由 Zilliz Cloud 管理，创建时�
 
 ```bash
 curl --request POST \
-     --url "https://api.cloud.zilliz.com.cn/v2/clusters/createFree" \
+     --url "https://api.cloud.zilliz.com/v2/clusters/createFree" \
      --header "Authorization: Bearer ${API_KEY}" \
      --header "Accept: application/json" \
      --header "Content-Type: application/json" \
      --data-raw '{
         "clusterName": "cluster-free",
         "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
-        "regionId": "ali-cn-hangzhou"
+        "regionId": "gcp-us-west1"
     }'
 ```
 
@@ -64,14 +64,14 @@ curl --request POST \
 
 ```bash
 curl --request POST \
-     --url "https://api.cloud.zilliz.com.cn/v2/clusters/createServerless" \
+     --url "https://api.cloud.zilliz.com/v2/clusters/createServerless" \
      --header "Authorization: Bearer ${API_KEY}" \
      --header "Accept: application/json" \
      --header "Content-Type: application/json" \
      --data-raw '{
         "clusterName": "cluster-serverless",
         "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxxx",
-        "regionId": "ali-cn-hangzhou"
+        "regionId": "gcp-us-west1"
     }'
 ```
 
@@ -253,7 +253,7 @@ print(collections)
 
 ```bash
 curl --request POST \
-     --url "https://api.cloud.zilliz.com.cn/v2/clusters/${CLUSTER_ID}/drop" \
+     --url "https://api.cloud.zilliz.com/v2/clusters/${CLUSTER_ID}/drop" \
      --header "Authorization: Bearer ${API_KEY}" \
      --header "Accept: application/json" \
      --header "Content-Type: application/json"

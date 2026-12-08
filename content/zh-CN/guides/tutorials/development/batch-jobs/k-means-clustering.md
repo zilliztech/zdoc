@@ -89,7 +89,7 @@ K-Means 聚类会将嵌入特征相似的记录归入指定数量的聚类中。
     export payload='{
       "jobName": "kmeans-demo",
       "projectId": "proj-xxx",
-      "regionId": "ali-cn-hangzhou",
+      "regionId": "aws-us-west-2",
       "input": {
         "type": "volume",
         "volumeId": "volume-xxx",
@@ -127,7 +127,7 @@ K-Means 聚类会将嵌入特征相似的记录归入指定数量的聚类中。
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     
     curl --request POST \
-        --url "https://api.cloud.zilliz.com.cn/v2/jobs/kmeans" \
+        --url "https://api.cloud.zilliz.com/v2/jobs/kmeans" \
         --header "Authorization: Bearer ${API_KEY}" \
         --header "Idempotency-Key: spark-job-20260730-001" \
         --header "Content-Type: application/json" \
@@ -145,7 +145,7 @@ K-Means 聚类会将嵌入特征相似的记录归入指定数量的聚类中。
         "type": "SPARK",
         "jobName": "kmeans-demo",
         "status": "PENDING",
-        "regionId": "ali-cn-hangzhou",
+        "regionId": "aws-us-west-2",
         "createdAt": "2026-07-30T00:00:00Z"
       }
     }

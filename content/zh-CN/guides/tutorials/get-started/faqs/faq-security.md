@@ -42,7 +42,7 @@ Zilliz Cloud 使用 Let's Encrypt 为托管在阿里云、腾讯云及亚马逊�
 您可以使用如下命令检查您的 Zilliz Cloud 集群证书是否已过期。在如下命令中假设您的集群托管在阿里云上，其实例 ID 为 `inxx-xxxxxxxxxxxxxxxxx`。请确保目标实例 URL 以正确的端口号结尾，如 `:443`。
 
 ```bash
-echo | openssl s_client -showcerts -connect inxx-xxxxxxxxxxxxxxxxx.ali-cn-hangzhou.vectordb.zilliz.com.cn:443 2> /dev/null | openssl x509 -noout -enddate
+echo | openssl s_client -showcerts -connect inxx-xxxxxxxxxxxxxxxxx.ali-cn-hangzhou.vectordb.zillizcloud.com:443 2> /dev/null | openssl x509 -noout -enddate
 ```
 
 命令输出如下：

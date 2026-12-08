@@ -44,7 +44,7 @@ Zilliz Cloud 提供了湖检索型资源，允许您按需运行相似性搜索�
 # connect to database
 client = MilvusClient(
     # a project-specific Lake-Search endpoint
-    uri="https://{project-id}.{region}.api.cloud.zilliz.com.cn",
+    uri="https://{project-id}.{region}.api.zillizcloud.com.cn",
     token="YOUR_API_KEY"
 )
 ```
@@ -54,7 +54,7 @@ client = MilvusClient(
 <TabItem value='bash'>
 
 ```bash
-export PROJECT_ENDPOINT="https://{project-id}.{region}.api.cloud.zilliz.com.cn"
+export PROJECT_ENDPOINT="https://{project-id}.{region}.api.zillizcloud.com.cn"
 ```
 
 </TabItem>

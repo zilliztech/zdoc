@@ -5,8 +5,8 @@
   "page": "pattern-match",
   "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
   "inputs": {
-    "master_commit": "1e487af1e092d04111dd9ea276ca5d351904b65f",
-    "dev_commit": "eaca2f934c08096794d2e829eec7243ecb046ea6",
+    "master_commit": "81a708752cbaafda583249f27fc52f311da6150b",
+    "dev_commit": "664d11fec51690419b997e15ba6cf95b4cee42bf",
     "source_files": [
       {
         "path": "localized-docs/zh-CN/guides/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/pattern-match/.baseline.json",
-        "sha256": "4fea2dfbce774c342040177f9b6d9f5218034ef843711c24981dc0ba4999dc6f"
+        "sha256": "d58f814c58d5e1b2164d1b717703187fdb2caf533adea6cb7d8db3a7abd9ca73"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/pattern-match/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/pattern-match/source.md",
-        "sha256": "d9776c5923b7df5eaebb01b9267ed463a1cde90e34d8ea3ca7db5ab884c01a72"
+        "sha256": "1ce1f4a17a81a6be06765041c45699bd28df24a487340fb4b39eac1a16d96ad6"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/pattern-match.md",
-    "sha256": "07ee5a03a99a22d25c86a4e6f5d61b212a3a2b70fedb789cac7fb43861cb9def"
+    "sha256": "f4150218d0890564195889069290c9615545544957b747e2a1625267af26f184"
   },
   "channel": null,
-  "fetch_run_id": "47654467139",
+  "fetch_run_id": "48037217052",
   "reference_record_id": "recvmB4osrQ1mk"
 }

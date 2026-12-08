@@ -59,7 +59,7 @@ Zilliz Cloud 提供 Bring-Your-Own-Cloud（BYOC）解决方案，使组织能够
 ```python
 from pymilvus import MilvusClient, DataType
 
-SERVING_CLUSTER_ENDPOINT = "https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530"
+SERVING_CLUSTER_ENDPOINT = "https://{cluster-id}.{region}.vectordb.zillizcloud.com.cn:19530"
 TOKEN = "YOUR_CLUSTER_TOKEN" 
 # A valid token could be 
 # 
@@ -78,7 +78,7 @@ client = MilvusClient(
 
 ```bash
 export CLOUD_PLATFORM_ENDPOINT="https://api.cloud.zilliz.com.cn"
-export SERVING_CLUSTER_ENDPOINT="https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530"
+export SERVING_CLUSTER_ENDPOINT="https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530"
 export TOKEN="YOUR_CLUSTER_TOKEN"
 # A valid token could be 
 # 
@@ -335,7 +335,7 @@ from pymilvus.bulk_writer import bulk_import
 
 # The path should be relative to the root 
 # of a zilliz cloud volume or an external storage
-STORAGE_PATH = "oss://{bucket_name}/your/data/in/storage/"
+STORAGE_PATH = "s3://your/data/path/in/external/storage"
 ACCESS_KEY = "YOUR_STORAGE_ACCESS_KEY"
 SECRET_KEY = "YOUR_STORAGE_SECRET_KEY"
 
@@ -345,7 +345,7 @@ res = bulk_import(
     project_id="proj-xxxxxxxxxxxxxxxxxxx",
     region_id="ali-cn-hangzhou",
     collection_name="prod_collection",
-    object_url="oss://{bucket_name}/you/data/in/storage.json",
+    object_url="s3://your/data/path/in/external/storage.json",
     access_key="YOUR_STORAGE_ACCESS_KEY",
     secret_key="YOUR_STORAGE_SECRET_KEY"
 )
@@ -369,7 +369,7 @@ curl --request POST \
      -d '{
         "clusterId": "inxx-xxxxxxxxxxxxxxx",
         "collectionName": "prod_collection",
-        "objectUrl": "oss://{bucket_name}/you/data/in/storage.json",
+        "objectUrl": "s3://your/data/path/in/external/storage.json",
         "accessKey": "YOUR_STORAGE_ACCESS_KEY",
         "secretKey": "YOUR_STORAGE_SECRET_KEY"
     }'
@@ -392,7 +392,7 @@ from pymilvus.bulk_writer import get_import_progress
 # Get bulk-insert job progress
 resp = get_import_progress(
     api_key="YOUR_ZILLIZ_API_KEY",
-    url="https://api.cloud.zilliz.com.cn",
+    url="https://api.cloud.zilliz.com",
     cluster_id="inxx-xxxxxxxxxxxxxxxxxxx",
     job_id="job-xxxxxxxxxxxxxxxxxxxxx",
 )

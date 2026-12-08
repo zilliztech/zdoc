@@ -5,8 +5,8 @@
   "page": "single-vector-search",
   "page_url": "tutorials/development/search-and-query/single-vector-search",
   "inputs": {
-    "master_commit": "bd6d319dddc1507dd74f4fd802fb00f1aa5c6770",
-    "dev_commit": "64bedaae0fcf3653b94e6b3cd57fa2ebb9d03b26",
+    "master_commit": "81a708752cbaafda583249f27fc52f311da6150b",
+    "dev_commit": "664d11fec51690419b997e15ba6cf95b4cee42bf",
     "source_files": [
       {
         "path": "localized-docs/zh-CN/guides/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/single-vector-search/.baseline.json",
-        "sha256": "a3086288c340bf83d5e376da2ac23e02c7e4e4c3559c37d61421318df15ca892"
+        "sha256": "3dff2d3a462d0588f183fc57d4d7c14f3d481332417947eb1be81baae0890b49"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/single-vector-search/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/single-vector-search/source.md",
-        "sha256": "63d0b184f994cb20c20ee79de7b7fcc26ac48d03fc4b22543cc3494289a99da4"
+        "sha256": "0c4196e622b38c7821cddd86b081712019a023707e2ec15903ede8c0cacc7c57"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/single-vector-search.md",
-    "sha256": "a82c022aef45646e8ac0d24089c85a7c35ef378651e9832309b83528d78aa5f8"
+    "sha256": "ec348b8d75ff7b99ca31a9bacf18f5a4c595987239fc36362042f97c2004fc9a"
   },
   "channel": null,
-  "fetch_run_id": "47734630943",
+  "fetch_run_id": "48037217052",
   "reference_record_id": "recvmB3NRVLATc"
 }
