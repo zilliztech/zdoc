@@ -625,7 +625,35 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
       process.exitCode = await runVerifyMigration(options);
       return true;
     }
-    process.stderr.write('Error: cloud-docs action must be check, build, import-feishu, or verify-migration\n');
+    if (argv[1] === 'pr-check') {
+      let options: import('./cloud-docs/commands/pr-check.ts').PrCheckOptions;
+      try {
+        const {parseCloudPrCheckArgs} = await import('./cloud-docs/commands/pr-check.ts');
+        options = parseCloudPrCheckArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runPrCheck} = await import('./cloud-docs/commands/pr-check.ts');
+      process.exitCode = await runPrCheck(options);
+      return true;
+    }
+    if (argv[1] === 'offload-images') {
+      let options: import('./cloud-docs/commands/offload-images.ts').OffloadImagesOptions;
+      try {
+        const {parseOffloadImagesArgs} = await import('./cloud-docs/commands/offload-images.ts');
+        options = parseOffloadImagesArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runOffloadImages} = await import('./cloud-docs/commands/offload-images.ts');
+      process.exitCode = await runOffloadImages(options);
+      return true;
+    }
+    process.stderr.write('Error: cloud-docs action must be check, build, pr-check, offload-images, import-feishu, or verify-migration\n');
     process.exitCode = 2;
     return true;
   }

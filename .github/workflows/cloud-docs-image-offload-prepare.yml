@@ -1,0 +1,230 @@
+name: cloud-docs-image-offload-prepare
+run-name: cloud-docs-image-offload-prepare PR #${{ github.event.pull_request.number }}
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-docs-image-offload-prepare-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    name: cloud-docs-image-offload-prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate immutable PR identities
+        id: identity
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          git check-ref-format "refs/heads/$PR_HEAD_BRANCH"
+          printf 'pr_number=%s\nsource_sha=%s\nbase_sha=%s\nhead_ref=%s\n' \
+            "$PR_NUMBER" "$SOURCE_SHA" "$BASE_SHA" "$PR_HEAD_BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Check out exact PR head
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.identity.outputs.source_sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Detect local images in PR scope
+        id: detect
+        env:
+          PR_NUMBER: ${{ steps.identity.outputs.pr_number }}
+          SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
+          BASE_SHA: ${{ steps.identity.outputs.base_sha }}
+          PR_HEAD_BRANCH: ${{ steps.identity.outputs.head_ref }}
+          IS_SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { execFileSync } = require('node:child_process');
+
+          const {
+            PR_NUMBER,
+            SOURCE_SHA,
+            BASE_SHA,
+            PR_HEAD_BRANCH,
+            IS_SAME_REPO,
+            GITHUB_REPOSITORY,
+            GITHUB_OUTPUT,
+            GITHUB_STEP_SUMMARY,
+            RUNNER_TEMP,
+          } = process.env;
+
+          const WATCHED_SCOPES = [
+            'cloud-docs/guides/',
+            'localized-docs/zh-CN/guides/',
+            'config/guides/en/fragments/',
+            'config/guides/zh-CN/fragments/',
+          ];
+          const IMAGE_EXT_RE = /\.(?:png|jpe?g|gif|webp|svg|avif|bmp|ico)$/iu;
+
+          const git = (args, ignoreError = false) => {
+            try {
+              return execFileSync('git', args, {
+                stdio: ['ignore', 'pipe', ignoreError ? 'ignore' : 'inherit'],
+                maxBuffer: 64 * 1024 * 1024,
+              });
+            } catch (error) {
+              if (ignoreError) return null;
+              throw error;
+            }
+          };
+
+          if (git(['rev-parse', 'HEAD']).toString('utf8').trim() !== SOURCE_SHA) {
+            throw new Error('Checked-out HEAD must equal the immutable source SHA');
+          }
+
+          if (!git(['cat-file', '-e', `${BASE_SHA}^{commit}`], true)) {
+            git(['fetch', '--no-tags', '--filter=blob:none', 'origin', BASE_SHA]);
+          }
+
+          const comparisonBase = git(['merge-base', BASE_SHA, SOURCE_SHA]).toString('utf8').trim();
+          if (!/^[0-9a-f]{40}$/.test(comparisonBase)) {
+            throw new Error('Merge base must be a complete lowercase SHA-1 value');
+          }
+
+          const changedExisting = git([
+            'diff',
+            '--no-renames',
+            '--diff-filter=d',
+            '--name-only',
+            '-z',
+            comparisonBase,
+            SOURCE_SHA,
+            '--',
+            ...WATCHED_SCOPES,
+          ])
+            .toString('utf8')
+            .split('\0')
+            .filter(Boolean);
+
+          const stripFencesAndInline = markdown => {
+            const lines = String(markdown || '').replace(/\r\n|\r/g, '\n').split('\n');
+            const kept = [];
+            let fenceChar = null;
+            let fenceLen = 0;
+            for (const line of lines) {
+              const match = /^[ \t]{0,3}(`{3,}|~{3,})/.exec(line);
+              if (!fenceChar) {
+                if (match) {
+                  fenceChar = match[1][0];
+                  fenceLen = match[1].length;
+                  continue;
+                }
+                kept.push(line.replace(/<!--[\s\S]*?-->/g, ' ').replace(/`+[^`]*`+/g, ' '));
+              } else if (match && match[1][0] === fenceChar && match[1].length >= fenceLen) {
+                fenceChar = null;
+                fenceLen = 0;
+              }
+            }
+            return kept.join('\n');
+          };
+
+          const isLocalDest = raw => {
+            const val = String(raw || '').trim();
+            if (!val) return false;
+            if (/\{\{[^}]+\}\}/.test(val)) return false;
+            if (/^https?:\/\//i.test(val)) return false;
+            return true;
+          };
+
+          const hasLocalImageRef = markdown => {
+            const text = stripFencesAndInline(markdown);
+            for (const match of text.matchAll(/!\[(?:[^\]\\]|\\.)*\]\(\s*(?:<([^>\r\n]+)>|([^\s)\r\n]+))/gu)) {
+              if (isLocalDest(match[1] ?? match[2] ?? '')) return true;
+            }
+            for (const match of text.matchAll(/<img\b[^>]*\bsrc\s*=\s*(?:\{\s*(?:"([^"]*)"|'([^']*)')\s*\}|"([^"]*)"|'([^']*)'|([^\s>]+))/giu)) {
+              if (isLocalDest(match[1] ?? match[2] ?? match[3] ?? match[4] ?? match[5] ?? '')) return true;
+            }
+            return false;
+          };
+
+          const changedImagePaths = [];
+          const changedMarkdownWithLocalImages = [];
+
+          for (const relPath of changedExisting) {
+            if (IMAGE_EXT_RE.test(relPath)) {
+              changedImagePaths.push(relPath);
+              continue;
+            }
+            if (/\.md$/i.test(relPath)) {
+              const stat = fs.lstatSync(relPath);
+              if (stat.isSymbolicLink()) {
+                throw new Error(`Symbolic link is forbidden: ${relPath}`);
+              }
+              if (stat.isFile() && hasLocalImageRef(fs.readFileSync(relPath, 'utf8'))) {
+                changedMarkdownWithLocalImages.push(relPath);
+              }
+            }
+          }
+
+          const hasLocalImages = changedImagePaths.length > 0 || changedMarkdownWithLocalImages.length > 0;
+          if (!hasLocalImages) {
+            fs.appendFileSync(GITHUB_OUTPUT, 'has_local_images=false\n');
+            fs.appendFileSync(
+              GITHUB_STEP_SUMMARY,
+              'No local images or local image references detected in PR scope; skipping image offload.\n',
+            );
+            process.exit(0);
+          }
+
+          if (IS_SAME_REPO !== 'true') {
+            const msg = 'CLOUD_FORK_IMAGE_OFFLOAD_UNSUPPORTED: Fork PRs carrying local images cannot access image-bed upload credentials. Open this PR from a branch in this repository or upload images and paste HTTPS URLs.';
+            console.error(msg);
+            fs.appendFileSync(GITHUB_STEP_SUMMARY, `${msg}\n`);
+            process.exit(1);
+          }
+
+          if (PR_HEAD_BRANCH === 'master' || PR_HEAD_BRANCH === 'dev') {
+            throw new Error(`Refusing image offload on protected branch: ${PR_HEAD_BRANCH}`);
+          }
+
+          const payload = {
+            schema_version: 1,
+            pr_number: Number(PR_NUMBER),
+            head_ref: PR_HEAD_BRANCH,
+            head_sha: SOURCE_SHA,
+            base_sha: BASE_SHA,
+            repository: GITHUB_REPOSITORY,
+            changed_image_paths: changedImagePaths,
+            changed_markdown_paths: changedMarkdownWithLocalImages,
+          };
+
+          const outFile = path.join(RUNNER_TEMP, 'cloud-docs-image-offload-request.json');
+          fs.writeFileSync(outFile, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+          fs.appendFileSync(GITHUB_OUTPUT, 'has_local_images=true\n');
+          NODE
+
+      - name: Upload data-only offload request artifact
+        if: steps.detect.outputs.has_local_images == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: cloud-docs-image-offload-request-${{ github.run_id }}
+          path: ${{ runner.temp }}/cloud-docs-image-offload-request.json
+          retention-days: 7
+          if-no-files-found: error
