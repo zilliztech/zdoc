@@ -41,156 +41,15 @@ description: "在运行 Vector Search 或加速 Scalar Filtering 前，请先在
 
 EmbeddingList Search 会把 StructArray Vector subfield 中的 Vector 视为 EmbeddingList，并返回 Entity 级结果。Element-level Search 会独立搜索每个 Struct 元素，并且可以返回匹配元素的偏移量。
 
-## 创建 Vector Index \{#create-vector-indexes}
+## 为 element-nullable 与新增的向量子字段创建索引 \{#index-element-nullable-and-added-vector-subfields}
 
-以下示例创建两个 Vector Index。第一个 Index 为 EmbeddingList Search 使用 `MAX_SIM*` metric。第二个 Index 为 Element-level Search 使用常规 Vector metric。
+向量子字段可以在创建时带元素级 null（`nullable=True`），也可以被添加到现有 StructArray Field 中。这两种情况会改变子字段的索引方式：
 
-```python
-from pymilvus import MilvusClient
+- element-nullable 向量子字段仅支持元素级搜索。使用常规向量度量（如 `COSINE`、`IP` 或 `L2`）为其创建索引；`MAX_SIM*` 度量和 EmbeddingList 索引在其上会被拒绝，`AUTOINDEX` 也不会为其选择 `MAX_SIM*` 度量。null 向量在索引构建和搜索时都会被跳过。
 
-client = MilvusClient(
-    uri="YOUR_CLUSTER_ENDPOINT",
-    token="YOUR_CLUSTER_TOKEN",
-)
+- Zilliz Cloud 仅在某个数据段持有非 null 向量时，才会为 element-nullable 向量子字段的数据段构建向量索引。
 
-index_params = client.prepare_index_params()
-
-# Index for EmbeddingList search.
-index_params.add_index(
-    field_name="chunks[emb_list_vector]",
-    index_name="chunks_emb_list_max_sim",
-    index_type="HNSW",
-    metric_type="MAX_SIM_COSINE",
-    params={
-        "M": 16,
-        "efConstruction": 200,
-    },
-)
-
-# Index for element-level search.
-index_params.add_index(
-    field_name="chunks[emb]",
-    index_name="chunks_emb_cosine",
-    index_type="HNSW",
-    metric_type="COSINE",
-    params={
-        "M": 16,
-        "efConstruction": 200,
-    },
-)
-
-client.create_index(
-    collection_name="tech_articles",
-    index_params=index_params,
-)
-```
-
-对 StructArray Vector subfield 使用 `AUTOINDEX`。
-
-```python
-index_params = client.prepare_index_params()
-
-index_params.add_index(
-    field_name="chunks[emb_list_vector]",
-    index_name="chunks_emb_list_auto",
-    index_type="AUTOINDEX",
-    metric_type="MAX_SIM_COSINE",
-)
-
-index_params.add_index(
-    field_name="chunks[emb]",
-    index_name="chunks_emb_auto",
-    index_type="AUTOINDEX",
-    metric_type="COSINE",
-)
-
-client.create_index(
-    collection_name="tech_articles",
-    index_params=index_params,
-)
-```
-
-<Admonition type="warning" title="警告">
-
-不要在同一个 Vector subfield 上同时创建 `MAX_SIM*` Index 和常规 Vector-metric Index。如果同时需要两种搜索模式，请将 Vector 写入两个独立的 Vector subfield，并在每个 subfield 上分别创建一个 Index。
-
-</Admonition>
-
-## 创建 Scalar Index \{#create-scalar-indexes}
-
-当你在 Filter 中使用 StructArray Scalar subfield 时，请在这些 subfield 上创建 Scalar Index。使用相同的 `structArray[subfield]` 路径语法。
-
-```python
-index_params = client.prepare_index_params()
-
-index_params.add_index(
-    field_name="chunks[section]",
-    index_name="chunks_section_inverted",
-    index_type="INVERTED",
-)
-
-index_params.add_index(
-    field_name="chunks[has_code]",
-    index_name="chunks_has_code_inverted",
-    index_type="INVERTED",
-)
-
-index_params.add_index(
-    field_name="chunks[quality_score]",
-    index_name="chunks_quality_score_sort",
-    index_type="STL_SORT",
-)
-
-index_params.add_index(
-    field_name="chunks[page]",
-    index_name="chunks_page_sort",
-    index_type="STL_SORT",
-)
-
-client.create_index(
-    collection_name="tech_articles",
-    index_params=index_params,
-)
-```
-
-对 StructArray Scalar subfield 使用 `AUTOINDEX`。
-
-```python
-index_params = client.prepare_index_params()
-
-index_params.add_index(
-    field_name="chunks[section]",
-    index_name="chunks_section_auto",
-    index_type="AUTOINDEX",
-)
-
-index_params.add_index(
-    field_name="chunks[has_code]",
-    index_name="chunks_has_code_auto",
-    index_type="AUTOINDEX",
-)
-
-index_params.add_index(
-    field_name="chunks[quality_score]",
-    index_name="chunks_quality_score_auto",
-    index_type="AUTOINDEX",
-)
-
-index_params.add_index(
-    field_name="chunks[page]",
-    index_name="chunks_page_auto",
-    index_type="AUTOINDEX",
-)
-
-client.create_index(
-    collection_name="tech_articles",
-    index_params=index_params,
-)
-```
-
-Scalar Index 是可选的，但当 StructArray Scalar subfield 经常出现在 Filter 中时很有用，例如 `element_filter(chunks, $[quality_score] > 0.9)` 或 `MATCH_ANY(chunks, $[section] == "index")`。
-
-element-nullable 子字段和标量 array 子字段不支持标量索引。对这些子字段的过滤会在无索引的情况下运行。
+- 添加到现有 StructArray Field 的向量子字段始终是 element-nullable 的，因此适用相同的度量规则。你不能在添加请求中绑定索引；需要在子字段存在后单独创建索引。
 
 ## Index metric 兼容性 \{#index-metric-compatibility}
 
@@ -231,19 +90,7 @@ Element-level Search 使用常规 Vector metric。它会独立搜索每个 Struc
 
 关于特定版本支持和其他限制，请参阅 [StructArray 限制](./struct-array-limits)。
 
-## 为 element-nullable 与新增的向量子字段创建索引 \{#index-element-nullable-and-added-vector-subfields}
-
-向量子字段可以在创建时带元素级 null（`nullable=True`），也可以被添加到现有 StructArray Field 中。这两种情况会改变子字段的索引方式：
-
-- element-nullable 向量子字段仅支持元素级搜索。使用常规向量度量（如 `COSINE`、`IP` 或 `L2`）为其创建索引；`MAX_SIM*` 度量和 EmbeddingList 索引在其上会被拒绝，`AUTOINDEX` 也不会为其选择 `MAX_SIM*` 度量。null 向量在索引构建和搜索时都会被跳过。
-
-- Zilliz Cloud 仅在某个数据段持有非 null 向量时，才会为 element-nullable 向量子字段的数据段构建向量索引。
-
-- 添加到现有 StructArray Field 的向量子字段始终是 element-nullable 的，因此适用相同的度量规则。你不能在添加请求中绑定索引；需要在子字段存在后单独创建索引。
-
 ## 验证 Index \{#verify-indexes}
-
-创建 Index 后，可以 describe Collection 或列出 Index，以确认预期的 subfield path 已创建 Index。
 
 ```python
 indexes = client.list_indexes(
@@ -252,8 +99,6 @@ indexes = client.list_indexes(
 
 print(indexes)
 ```
-
-如果你的 SDK 版本暴露了 Index description API，也可以 describe 某个具体 Index。
 
 ```python
 index = client.describe_index(
@@ -264,16 +109,9 @@ index = client.describe_index(
 print(index)
 ```
 
-## Index 规则 \{#index-rules}
+创建 Index 后，可以 describe Collection 或列出 Index，以确认预期的 subfield path 已创建 Index。
 
-| 规则 | 说明 |
-| --- | --- |
-| 对 subfield Index 使用路径语法。 | 创建 `chunks[emb]` 的 Index，而不是 `emb` 或 `chunks.emb`。 |
-| 一个 Vector subfield 接受一个 Index。 | 如果需要不同 metric 类型族，请使用独立的 Vector subfield。 |
-| 对 EmbeddingList Search 使用 `MAX_SIM*` metric。 | EmbeddingList 查询数据需要使用 `MAX_SIM*` metric 构建的 Index。 |
-| 对 Element-level Search 使用常规 Vector metric。 | Element-level Search 使用常规 Vector 查询数据和 `COSINE`、`IP` 或 `L2` 等 metric。 |
-| 为出现在 Filter 中的 Scalar subfield 创建 Index。 | 使用目标支持的 Scalar Index type。 |
-| 注意 Vector Field 限制。 | Vector Field 和 Vector subfield 的总数有限。在添加多个 Vector subfield 前，请参阅 StructArray 限制。 |
+如果你的 SDK 版本暴露了 Index description API，也可以 describe 某个具体 Index。
 
 ## 常见错误 \{#common-mistakes}
 
