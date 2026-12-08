@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "scalar-index-overview",
-    "dev_commit": "9de635033e3257e52d932c2138cc23289c36920e",
+    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
     "manifest_path": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json",
-    "file_sha256": "2473ace310aa9c4b73efaea98ba60786dd74b442a08b1eea0e32812f29f0be96",
+    "file_sha256": "9f38bc7c7ada1e055d0737762d1bba1584032a046f9776f6477ffb022315cd20",
     "channels": {
-      "current_sha256": "3313dcdafd7eee4801ab2188dd9ec1ccede475149bbc7c733e819905f2358169",
-      "next_sha256": "3313dcdafd7eee4801ab2188dd9ec1ccede475149bbc7c733e819905f2358169"
+      "current_sha256": "723435be636eaa01ee6cacd8e3bf4655779ba26c28b7a39374f28edb5fbebc6c",
+      "next_sha256": "723435be636eaa01ee6cacd8e3bf4655779ba26c28b7a39374f28edb5fbebc6c"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "c138de1a006cbd526eeb12894b64467956a17aa9b6d9255c8ae8d951d4b50e3b",
+    "source_sha256": "66f2961de0d5a179c3f23b5f88f5e4d415b739a8e01dffca900c78a60a17d813",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-02T09:33:36.322Z"
+    "updated_at": "2026-12-08T00:11:38.203Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -46,8 +46,8 @@
     },
     {
       "anchor": "whats-next",
-      "en_sha256": "fded071b68dac3706f2a51b14d5f9710bfc163e62fbc4f99958490b96195980b",
-      "zh_sha256": "c85d995708c208e1817e65a2d24af0d813ec23f1ca46500244dcb80d188d610d",
+      "en_sha256": "f6561a508f8775cdfbd457d94f30454b80e242c96ea3f139cebeb8bba6d4c717",
+      "zh_sha256": "5c72fca9f85f72e059552f0cdc2dd9f6534c6a88e7e0838b6d82d0baf23d291f",
       "code_blocks": []
     }
   ]
