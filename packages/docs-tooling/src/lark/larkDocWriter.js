@@ -205,6 +205,23 @@ class larkDocWriter {
         return `${type}:${keyPath}`
     }
 
+    __cloud_doc_id(source) {
+        if (!source || source.source_kind !== 'cloud-page') return null
+        const target = String(this.targets || '').toLowerCase()
+        const manual = target === 'zilliz.paas' ? 'guides-byoc' : 'guides'
+        const prefix = manual === 'guides-byoc' ? 'content/en/byoc/' : 'content/en/guides/'
+        if (this.cloudBundle) {
+            const outcome = require('./cloudPageBundle').outcomeForSource(this.cloudBundle, source)
+            const outputs = outcome?.status === 'fallback' ? (outcome.baseline?.outputs || []) : (outcome?.outputs || [])
+            const match = outputs.find(out => out.manual === manual || String(out.path || '').startsWith(prefix))
+            if (match?.path) {
+                return match.path.replace(new RegExp(`^${prefix}`), '').replace(/\.mdx?$/i, '')
+            }
+        }
+        const publishEntry = (source.cloud_page?.publish || []).find(entry => entry.manual === manual)
+        return publishEntry?.path || null
+    }
+
     __has_renderable_page(source) {
         const shared = this.sharedBundle?.bundle.outcomes.find(outcome => outcome.record_id === source?.base_record_id)
         if (shared) return ['success', 'reused', 'inherited'].includes(shared.status)
@@ -214,6 +231,13 @@ class larkDocWriter {
         if (localizedOutcome) {
             return ['success', 'reused'].includes(localizedOutcome.status)
                 || (localizedOutcome.status === 'fallback' && Boolean(localizedOutcome.baseline?.output))
+        }
+        const cloudOutcome = this.cloudBundle
+            ? require('./cloudPageBundle').outcomeForSource(this.cloudBundle, source)
+            : null
+        if (cloudOutcome) {
+            return ['success', 'reused'].includes(cloudOutcome.status)
+                || (cloudOutcome.status === 'fallback' && Boolean(cloudOutcome.baseline?.outputs?.length))
         }
         const page = source?.blocks?.items?.find(block => block.block_type === 1)
         return !!(page?.children && page.children.length > 0)
@@ -383,9 +407,10 @@ class larkDocWriter {
                             ...channel_sidebar_props('next', { navOnly: true }),
                         }, childSource || child)
                     } else {
-                        const docId = node_path.join(currentPath, slug, slug)
-                            .replace(/\\/g, '/')
-                            .replace(new RegExp(`^${contentRoot}/`), '')
+                        const docId = this.__cloud_doc_id(childSource)
+                            || node_path.join(currentPath, slug, slug)
+                                .replace(/\\/g, '/')
+                                .replace(new RegExp(`^${contentRoot}/`), '')
                         pushItem({
                             type: 'category',
                             label,
@@ -426,9 +451,10 @@ class larkDocWriter {
                         pairing.nextRefTargetTokens.has(child.node_token) ||
                         pairing.byRetiredToken.has(child.node_token)
                     )
-                    const docId = node_path.join(currentPath, slug)
-                        .replace(/\\/g, '/')
-                        .replace(new RegExp(`^${contentRoot}/`), '')
+                    const docId = this.__cloud_doc_id(leafSource || childSource)
+                        || node_path.join(currentPath, slug)
+                            .replace(/\\/g, '/')
+                            .replace(new RegExp(`^${contentRoot}/`), '')
                     pushItem({
                         type: 'doc',
                         id: docId,
@@ -648,11 +674,25 @@ class larkDocWriter {
             )
             if (localized) return this.__clone_indexed_source(localized)
         }
+        const cloudActive = this.cloudBundle
+            ? require('./cloudPageBundle').activeAliasMatch(this.cloudBundle, token)
+            : null
+        if (cloudActive && this.sourceIndex && typeof this.sourceIndex.allSources === 'function') {
+            const cloud = this.sourceIndex.allSources().find(source =>
+                source.source_kind === 'cloud-page'
+                && (source.cloud_page?.page_url === cloudActive.page_url || source.cloud_page?.page === cloudActive.page)
+            )
+            if (cloud) return this.__clone_indexed_source(cloud)
+        }
         if (this.sourceIndex) return this.__clone_indexed_source(this.sourceIndex.findAnyToken(token))
         const tokenKeys = ['node_token', 'origin_node_token', 'obj_token', 'token']
         const files = fs.readdirSync(this.docSourceDir).filter(file => file.endsWith('.json'))
         for (const file of files) {
             const source = JSON.parse(fs.readFileSync(`${this.docSourceDir}/${file}`, {encoding: 'utf-8', flag: 'r'}))
+            if (cloudActive && source.source_kind === 'cloud-page'
+                && (source.cloud_page?.page_url === cloudActive.page_url || source.cloud_page?.page === cloudActive.page)) {
+                return source
+            }
             if (tokenKeys.some(key => source[key] === token)) {
                 return source
             }
@@ -675,6 +715,8 @@ class larkDocWriter {
         if (source.base_nav_ref && source.base_nav_ref_target_token) {
             return this.__doc_id_for_token(source.base_nav_ref_target_token, contentRoot)
         }
+        const cloudDocId = this.__cloud_doc_id(source)
+        if (cloudDocId) return cloudDocId
         if (!source.slug) return null
 
         const segments = []
@@ -712,6 +754,10 @@ class larkDocWriter {
             || (source.source_kind === 'localized-page'
                 ? this.localizedBundle?.bundle.effective_active.pages.find(entry =>
                     entry.page_url === source.localized_page?.page_url || entry.page === source.localized_page?.page)
+                : null)
+            || (source.source_kind === 'cloud-page'
+                ? this.cloudBundle?.bundle.effective_active.pages.find(entry =>
+                    entry.page_url === source.cloud_page?.page_url || entry.page === source.cloud_page?.page)
                 : null)
         if (active) {
             if (Object.hasOwn(active.anchors, anchor)) return `${href}#${active.anchors[anchor]}`
@@ -846,15 +892,20 @@ class larkDocWriter {
     }
 
     __apply_link_replacement_shim(rawUrl) {
-        if ((!this.linkReplacementShim && !this.sharedBundle && !this.localizedBundle) || !rawUrl) return rawUrl
+        if ((!this.linkReplacementShim && !this.sharedBundle && !this.localizedBundle && !this.cloudBundle) || !rawUrl) return rawUrl
         const original = this.__safe_url(rawUrl)
         if (!original) return rawUrl
 
         const token = this.__link_token(rawUrl)
+        const cloudActive = this.cloudBundle ? require('./cloudPageBundle').activeAliasMatch(this.cloudBundle, token) : null
         const active = this.sharedBundle?.bundle.effective_active.pages.find(entry => require('./sharedPageAliases').matches(entry, token))
             || (this.localizedBundle ? require('./localizedPageBundle').activeAliasMatch(this.localizedBundle, token) : null)
-        const replacement = active ? {replacement_url: `./${active.page}`, anchor_map: active.anchors} :
-            this.linkReplacementShim?.byToken.get(token) || this.linkReplacementShim?.byUrl.get(`${original.origin}${original.pathname}`)
+            || cloudActive
+        const cloudRouteBase = String(this.targets || '').toLowerCase() === 'zilliz.paas' ? '/docs/byoc' : '/docs'
+        const replacement = cloudActive
+            ? {replacement_url: `${cloudRouteBase}/${cloudActive.page}`, anchor_map: cloudActive.anchors}
+            : (active ? {replacement_url: `./${active.page}`, anchor_map: active.anchors} :
+                this.linkReplacementShim?.byToken.get(token) || this.linkReplacementShim?.byUrl.get(`${original.origin}${original.pathname}`))
         if (!replacement) return rawUrl
         if (replacement.anchor_map) {
             const block = original.hash.slice(1), anchor = Object.hasOwn(replacement.anchor_map, block) ? replacement.anchor_map[block] : null
@@ -1096,12 +1147,16 @@ class larkDocWriter {
                 if (match?.[1] !== token) continue
 
                 const activeShared = this.__active_shared_state(entryPath)
-                if (activeShared?.pages?.length) {
+                const activeCloud = this.__active_cloud_state(entryPath)
+                if (activeShared?.pages?.length || activeCloud?.pages?.length) {
                     const sharedRouting = require('./sharedPageRouting')
                     sharedRouting.assertFeishuWriteAllowed({
                         active: activeShared,
+                        cloudActive: activeCloud,
+                        claimedCloudOutputPaths: this.__active_cloud_output_paths(activeCloud),
                         token,
-                        outputPath: sharedRouting.canonicalSharedOutputPath(entryPath, this.sharedWorkspace || process.cwd()),
+                        outputPath: sharedRouting.canonicalSharedOutputPath(entryPath, this.sharedWorkspace || this.cloudWorkspace || process.cwd()),
+                        outputPaths: [sharedRouting.canonicalSharedOutputPath(entryPath, this.sharedWorkspace || this.cloudWorkspace || process.cwd())].filter(Boolean),
                         existingFrontMatterToken: match?.[1],
                         knownOutputPaths: this.__active_shared_output_paths(activeShared),
                         target: this.targets || null,
@@ -1118,8 +1173,40 @@ class larkDocWriter {
         if (this.localizedBundle) return false
         const samplePath = String(candidatePath || this.outputRoot || this.sidebarOutputDir || '').replace(/\\/g, '/')
         if (/(?:^|\/)content\/zh-CN(?:\/|$)/.test(samplePath)) return false
-        if (this.activeSharedState || this.sharedBundle || this.sharedWorkspace) return true
+        if (this.activeSharedState || this.sharedBundle || this.sharedWorkspace || this.activeCloudState || this.cloudBundle || this.cloudWorkspace) return true
         return /(?:^|\/)(?:content\/en\/(?:guides|byoc)|i18n\/ja-JP\/docusaurus-plugin-content-docs(?:-byoc)?)(?:\/|$)/.test(samplePath)
+    }
+
+    __active_cloud_state(candidatePath = null) {
+        if (!this.__is_english_shared_scope(candidatePath)) return null
+        if (this.activeCloudState) return this.activeCloudState
+        const fromBundle = this.cloudBundle?.bundle?.effective_active || this.cloudBundle?.bundle?.baseline_active || null
+        if (fromBundle) return fromBundle
+        const workspace = this.cloudWorkspace || this.sharedWorkspace || process.cwd()
+        if (!this._cachedActiveCloudState || this._cachedActiveCloudState.workspace !== workspace) {
+            let state = null
+            try { state = require('./cloudPageBundle').readCloudActiveState(workspace) } catch { state = null }
+            this._cachedActiveCloudState = { workspace, state }
+        }
+        return this._cachedActiveCloudState.state
+    }
+
+    __active_cloud_output_paths(cloudActive = null) {
+        const workspace = this.cloudWorkspace || this.sharedWorkspace || process.cwd()
+        let claimed = new Map()
+        try {
+            claimed = require('./cloudPageBundle').readAllClaimedCloudOutputPaths(workspace, cloudActive)
+        } catch {
+            claimed = new Map()
+        }
+        for (const outcome of this.cloudBundle?.bundle?.outcomes || []) {
+            for (const output of outcome.outputs || outcome.baseline?.outputs || []) {
+                if (output?.path && !claimed.has(output.path)) {
+                    claimed.set(output.path, { page: outcome.page, page_url: outcome.page_url || outcome.page })
+                }
+            }
+        }
+        return claimed
     }
 
     __active_shared_state(candidatePath = null) {
@@ -1152,25 +1239,32 @@ class larkDocWriter {
         return [...paths]
     }
 
-    __assert_feishu_write_not_shared({ path: dirPath, slug, token, recordId = null }) {
+    __assert_feishu_write_not_shared({ path: dirPath, slug, token, recordId = null, baseMeta = null }) {
         const sharedRouting = require('./sharedPageRouting')
         const cleanDir = dirPath ? String(dirPath).replace(/\\/g, '/').replace(/\/+$/, '') : null
         const rawCandidate = cleanDir && slug ? `${cleanDir}/${slug}.md` : null
         const active = this.__active_shared_state(rawCandidate || cleanDir)
+        const cloudActive = this.__active_cloud_state(rawCandidate || cleanDir)
         const knownOutputPaths = this.__active_shared_output_paths(active)
+        const claimedCloudOutputPaths = this.__active_cloud_output_paths(cloudActive)
         const candidateRelPath = rawCandidate
-            ? sharedRouting.canonicalSharedOutputPath(rawCandidate, this.sharedWorkspace || process.cwd())
+            ? sharedRouting.canonicalSharedOutputPath(rawCandidate, this.cloudWorkspace || this.sharedWorkspace || process.cwd())
             : null
         const existingToken = cleanDir && slug
             ? (sharedRouting.extractFrontMatterToken(`${cleanDir}/${slug}.mdx`) || sharedRouting.extractFrontMatterToken(`${cleanDir}/${slug}.md`))
             : null
-        if (active?.pages?.length) {
+        const pageUrl = baseMeta?.cloud_page?.page_url || baseMeta?.page_url || null
+        if (active?.pages?.length || cloudActive?.pages?.length || claimedCloudOutputPaths.size > 0 || existingToken?.startsWith('cloud-')) {
             sharedRouting.assertFeishuWriteAllowed({
                 active,
+                cloudActive,
+                claimedCloudOutputPaths,
+                pageUrl,
                 token,
                 slug,
                 recordId,
                 outputPath: candidateRelPath,
+                outputPaths: candidateRelPath ? [candidateRelPath] : [],
                 existingFrontMatterToken: existingToken,
                 knownOutputPaths,
                 target: this.targets || null,
@@ -1187,6 +1281,21 @@ class larkDocWriter {
                         throw Object.assign(
                             new Error(`OWNERSHIP_DUPLICATE_PATH: Feishu page "${slug}" collides with shared Git output "${output.path}"`),
                             { code: 'OWNERSHIP_DUPLICATE_PATH', path: output.path, record_id: outcome.record_id, slug },
+                        )
+                    }
+                }
+            }
+        }
+        if (this.cloudBundle && candidateRelPath) {
+            const stem = candidateRelPath.replace(/\.mdx?$/i, '')
+            for (const outcome of this.cloudBundle.bundle.outcomes || []) {
+                const outputs = outcome.outputs || outcome.baseline?.outputs || []
+                for (const output of outputs) {
+                    const outputStem = String(output.path || '').replace(/\.mdx?$/i, '')
+                    if (outputStem && (stem === outputStem || stem.endsWith(`/${outputStem}`))) {
+                        throw Object.assign(
+                            new Error(`OWNERSHIP_WRITE_DENIED: Feishu page "${slug}" collides with cloud Git output "${output.path}"`),
+                            { code: 'OWNERSHIP_WRITE_DENIED', path: output.path, page: outcome.page, page_url: outcome.page_url, slug },
                         )
                     }
                 }
@@ -1230,8 +1339,9 @@ class larkDocWriter {
 
         if (this.sharedBundle && require('./sharedPageBundle').emitPrebuilt(this, {path, page_title, page_slug, page_token, sidebar_position, sidebar_label, page_channel: effectiveChannel})) return
         if (this.localizedBundle && require('./localizedPageBundle').emitPrebuilt(this, {path, page_title, page_slug, page_token, sidebar_position, sidebar_label, page_channel: effectiveChannel})) return
+        if (this.cloudBundle && require('./cloudPageBundle').emitPrebuilt(this, {path, page_title, page_slug, page_token, sidebar_position, sidebar_label, page_channel: effectiveChannel})) return
         const baseMetaForGuard = this.__fetch_base_source_meta(page_title, page_slug, page_token)
-        this.__assert_feishu_write_not_shared({ path, slug: page_slug, token: page_token, recordId: baseMetaForGuard?.base_record_id || null })
+        this.__assert_feishu_write_not_shared({ path, slug: page_slug, token: page_token, recordId: baseMetaForGuard?.base_record_id || null, baseMeta: baseMetaForGuard })
         let obj;
         let blocks;
         if (page_token) {
@@ -1579,6 +1689,30 @@ class larkDocWriter {
                     return {
                         publish: publishableStatus && basePublishable,
                         traverseChildren: localizedOutcome.status === 'fallback' && basePublishable,
+                        title: baseSource.title || title,
+                        slug,
+                        beta: this.__plain_value(baseSource.base_beta) || null,
+                        channel: guidesRecordChannel(baseSource),
+                        labels: this.__plain_value(baseSource.base_labels) || baseSource.title || title,
+                    }
+                }
+                const cloudOutcome = this.cloudBundle
+                    ? require('./cloudPageBundle').outcomeForSource(this.cloudBundle, baseSource)
+                    : null
+                if (cloudOutcome) {
+                    const basePublishable = this.__base_source_is_publishable(baseSource)
+                    const currentTarget = String(this.targets || '').toLowerCase()
+                    const currentManual = currentTarget === 'zilliz.paas' ? 'guides-byoc' : 'guides'
+                    const outputs = cloudOutcome.status === 'fallback'
+                        ? (cloudOutcome.baseline?.outputs || [])
+                        : (cloudOutcome.outputs || [])
+                    const publishesToManual = outputs.some(out => out.manual === currentManual)
+                    const publishableStatus = (['success', 'reused'].includes(cloudOutcome.status)
+                        || (cloudOutcome.status === 'fallback' && Boolean(cloudOutcome.baseline?.outputs?.length)))
+                        && publishesToManual
+                    return {
+                        publish: publishableStatus && basePublishable,
+                        traverseChildren: cloudOutcome.status === 'fallback' && basePublishable && publishesToManual,
                         title: baseSource.title || title,
                         slug,
                         beta: this.__plain_value(baseSource.base_beta) || null,

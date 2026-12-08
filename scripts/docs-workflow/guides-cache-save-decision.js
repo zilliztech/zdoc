@@ -3,7 +3,7 @@
 
 const crypto = require('node:crypto')
 const fs = require('node:fs')
-const {sharedSourceProjection} = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
+const {sharedSourceProjection, cloudSourceProjection} = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
 const {localizedSourceProjection} = require('../../packages/docs-tooling/src/lark/localizedPageRouting')
 
 const RECORD_FIELDS = Object.freeze([
@@ -32,10 +32,11 @@ function semanticGuidesSnapshotProjection(snapshot) {
   }
   const records = snapshot.records.map(record => {
     if (!record || typeof record.record_id !== 'string' || !record.record_id) throw new Error('Stable Guides record identity requires record_id')
-    if (record.source_kind !== undefined && record.source_kind !== 'shared-page' && record.source_kind !== 'localized-page') throw new Error('Unknown Guides cache source kind')
+    if (record.source_kind !== undefined && record.source_kind !== 'shared-page' && record.source_kind !== 'localized-page' && record.source_kind !== 'cloud-page') throw new Error('Unknown Guides cache source kind')
     const projected = Object.fromEntries(RECORD_FIELDS.map(field => [field, valueOrNull(record[field])]))
     if (record.source_kind === 'shared-page') Object.assign(projected, sharedSourceProjection(record))
     if (record.source_kind === 'localized-page') Object.assign(projected, localizedSourceProjection(record))
+    if (record.source_kind === 'cloud-page') Object.assign(projected, cloudSourceProjection(record))
     projected.outgoing_tokens = sortedStrings(record.outgoing_tokens || [], `Guides record ${record.record_id} outgoing_tokens`)
     return projected
   }).sort((left, right) => left.record_id.localeCompare(right.record_id))
@@ -77,6 +78,11 @@ function cacheSaveRequired({ cacheVersion, prefetchMode, candidateSnapshotPath, 
   if (selectionMode === 'requested') return false
   const bundleApi = require('../../packages/docs-tooling/src/lark/sharedPageBundle')
   if (fs.existsSync(bundleApi.ROOT) && bundleApi.loadBundle(bundleApi.ROOT).bundle.outcomes.some(row => row.status === 'fallback')) return false
+  const cloudBundleFile = 'tmp/docs-tooling/en/cloud-pages/guides/bundle.json'
+  if (fs.existsSync(cloudBundleFile)) {
+    const cloudBundle = readJson(cloudBundleFile)
+    if (cloudBundle.cache_eligible === false || (cloudBundle.outcomes || []).some(row => row.status === 'fallback')) return false
+  }
   const localizedBundleFile = 'tmp/docs-tooling/zh-CN/localized-pages/guides/bundle.json'
   if (fs.existsSync(localizedBundleFile)) {
     const localizedBundle = readJson(localizedBundleFile)

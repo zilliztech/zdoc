@@ -5,6 +5,9 @@ const {validateLocalizedSnapshotRecord, validateLocalizedReceipt, recordPageUrl}
 const crypto = require('node:crypto')
 const fs = require('node:fs')
 const path = require('node:path')
+const {loadTypeScript} = require('../../../../scripts/lib/load-typescript')
+const {validateCloudSnapshotRecord} = loadTypeScript(path.resolve(__dirname, '../cloud-docs/core/handoff/source-state.ts'))
+const {validateCloudHandoffReceipt} = loadTypeScript(path.resolve(__dirname, '../cloud-docs/core/handoff/receipt.ts'))
 
 function stable(value) {
   if (Array.isArray(value)) return value.map(stable)
@@ -33,7 +36,7 @@ function isRenderableCanonicalSource(source) {
   return blocks.some(block => block.block_type !== 1)
 }
 
-function validateSourceCompleteness({ manual, buildEnv, rootToken, sourceDir, snapshot, sharedReceiptsByRecordId = new Map(), localizedReceiptsByPageUrl = new Map(), authenticatedFallbackIds = new Set() }) {
+function validateSourceCompleteness({ manual, buildEnv, rootToken, sourceDir, snapshot, sharedReceiptsByRecordId = new Map(), localizedReceiptsByPageUrl = new Map(), cloudReceiptsByPageUrl = new Map(), authenticatedFallbackIds = new Set() }) {
   const result = {
     complete: false,
     snapshotHash: hashSnapshot(snapshot || {}),
@@ -81,6 +84,17 @@ function validateSourceCompleteness({ manual, buildEnv, rootToken, sourceDir, sn
           })
           result.validCanonicalSources++
         } catch (error) { result.identityErrors.push(`localized receipt ${record.localized_page?.page_url || record.record_id}: ${error.message}`) }
+        continue
+      }
+      if (record.source_kind === 'cloud-page') {
+        try {
+          validateCloudSnapshotRecord(record)
+          const pageUrl = record.cloud_page?.page_url || record.page_url
+          const receipt = cloudReceiptsByPageUrl.get(pageUrl) || cloudReceiptsByPageUrl.get(record.cloud_page?.page)
+          if (!receipt) throw new Error('missing cloud receipt')
+          validateCloudHandoffReceipt(receipt, record.cloud_page.page, record.cloud_page.publish)
+          result.validCanonicalSources++
+        } catch (error) { result.identityErrors.push(`cloud receipt ${record.cloud_page?.page_url || record.record_id}: ${error.message}`) }
         continue
       }
       try {

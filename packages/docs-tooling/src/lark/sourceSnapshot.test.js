@@ -390,3 +390,47 @@ test('candidate validation rejects mismatches, duplicate records, and malformed 
   assert.throws(() => validateCandidateSnapshot({ ...base, records: [{ ...base.records[0], publish_status: [] }] }, expected), /publish status/i)
   assert.throws(() => validateCandidateSnapshot({ ...base, records: [] }, expected), /non-empty/i)
 })
+
+test('Guides navigation_records derive targets from cloud_page.publish rather than raw Feishu Targets', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'snapshot-cloud-nav-'))
+  try {
+    const cloudUrl = 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/hello-cloud'
+    const records = [{
+      record_id: 'rec-cloud',
+      base_table_id: 'tbl-1',
+      base_table_name: 'Development',
+      base_record_index: 0,
+      fields: {
+        Docs: { text: 'Hello Cloud', link: cloudUrl },
+        Slug: 'hello-cloud',
+        Targets: ['Zilliz.SaaS'],
+        Progress: 'Draft',
+        'Placement Type': 'canonical',
+      },
+    }]
+    const { createRoutingContext } = require('./sharedPageRouting')
+    const routingContext = createRoutingContext({
+      site: 'en',
+      records,
+      availablePages: [],
+      availableCloudPages: ['hello-cloud'],
+      publishByPageId: new Map([['hello-cloud', [{ manual: 'guides-byoc', path: 'tutorials/hello-cloud' }]]]),
+      cloudInputsByPageUrl: new Map([[
+        'tutorials/development/hello-cloud',
+        {
+          group: 'guides',
+          page: 'hello-cloud',
+          page_url: 'tutorials/development/hello-cloud',
+          record: 'generated/en/manifests/cloud-pages/guides/hello-cloud.json',
+          inputs_sha256: 'a'.repeat(64),
+          publish: [{ manual: 'guides-byoc', path: 'tutorials/hello-cloud' }],
+        },
+      ]]),
+    })
+    const snapshot = createSourceSnapshot({ manualName: 'guides', buildEnv: 'uat', docSourceDir: dir, records, routingContext })
+    assert.deepEqual(snapshot.navigation_records[0].targets, ['zilliz.paas'])
+    assert.deepEqual(snapshot.records[0].publish_targets, ['zilliz.paas'])
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})

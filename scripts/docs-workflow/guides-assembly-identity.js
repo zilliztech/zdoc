@@ -9,7 +9,7 @@ const {
   verifyRequestedStateMergeReceipt,
 } = require('../../packages/docs-tooling/src/lark/requestedGuidesFetchPlanner')
 
-const {sharedSourceProjection} = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
+const {sharedSourceProjection, cloudSourceProjection} = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
 const {localizedSourceProjection} = require('../../packages/docs-tooling/src/lark/localizedPageRouting')
 
 const SHA40 = /^[0-9a-f]{40}$/
@@ -47,13 +47,20 @@ const FINGERPRINT_FILES = Object.freeze([
   'packages/docs-tooling/src/lark/sharedPageAliases.js',
   'packages/docs-tooling/src/lark/localizedPageRouting.js',
   'packages/docs-tooling/src/lark/localizedPageBundle.js',
+  'packages/docs-tooling/src/lark/cloudPageBundle.js',
   'scripts/docs-workflow/guides-localized-sources.js',
+  'scripts/docs-workflow/guides-cloud-sources.js',
   'scripts/docs-workflow/guides-shared-regeneration.js',
   'packages/docs-tooling/src/shared-docs/core/handoff/source-state.ts',
   'packages/docs-tooling/src/shared-docs/core/site/front-matter.ts',
   'packages/docs-tooling/src/shared-docs/adapters/build-page.ts',
   'packages/docs-tooling/src/shared-docs/adapters/mdx.ts',
   'packages/docs-tooling/src/shared-docs/commands/build.ts',
+  'packages/docs-tooling/src/cloud-docs/core/handoff/source-state.ts',
+  'packages/docs-tooling/src/cloud-docs/core/handoff/routing.ts',
+  'packages/docs-tooling/src/cloud-docs/core/handoff/receipt.ts',
+  'packages/docs-tooling/src/cloud-docs/core/compile.ts',
+  'packages/docs-tooling/src/cloud-docs/adapters/handoff/fetch-build.ts',
   'scripts/docs-workflow/guides-shared-sources.js',
   'scripts/docs-workflow/guides-shared-publication.js',
   'scripts/docs-workflow/guides-render-readiness.js',
@@ -157,7 +164,7 @@ function semanticSourceProjection(snapshot) {
     const recordId = nullableString(record.record_id, 'Guides semantic record_id', { required: true })
     if (ids.has(recordId)) throw new Error(`Duplicate Guides semantic record_id: ${recordId}`)
     ids.add(recordId)
-    if (record.source_kind !== undefined && record.source_kind !== 'shared-page' && record.source_kind !== 'localized-page') throw new Error('Unknown Guides semantic source kind')
+    if (record.source_kind !== undefined && record.source_kind !== 'shared-page' && record.source_kind !== 'localized-page' && record.source_kind !== 'cloud-page') throw new Error('Unknown Guides semantic source kind')
     if (record.source_kind === 'shared-page') return canonicalize({
       ...Object.fromEntries(SEMANTIC_FIELDS.map(field => [field, record[field] ?? null])),
       ...sharedSourceProjection(record), outgoing_tokens: [],
@@ -165,6 +172,10 @@ function semanticSourceProjection(snapshot) {
     if (record.source_kind === 'localized-page') return canonicalize({
       ...Object.fromEntries(SEMANTIC_FIELDS.map(field => [field, record[field] ?? null])),
       ...localizedSourceProjection(record), outgoing_tokens: [],
+    })
+    if (record.source_kind === 'cloud-page') return canonicalize({
+      ...Object.fromEntries(SEMANTIC_FIELDS.map(field => [field, record[field] ?? null])),
+      ...cloudSourceProjection(record), outgoing_tokens: [],
     })
     const projected = {}
     for (const field of SEMANTIC_FIELDS) projected[field] = ['node_token', 'origin_node_token', 'obj_token', 'obj_type'].includes(field)
@@ -390,6 +401,12 @@ function decideAssembly(options) {
   if (fsImpl.existsSync(bundlePath)) {
     const handoff = require('../../packages/docs-tooling/src/lark/sharedPageBundle').loadBundle(bundlePath, {masterSha, devBaselineSha})
     effective = require('../../packages/docs-tooling/src/lark/sharedPagePublication').effectiveSnapshot(candidateSnapshot, handoff)
+  }
+  const cloudBundlePath = path.join(repositoryRoot, 'tmp/docs-tooling/en/cloud-pages/guides')
+  if (fsImpl.existsSync(cloudBundlePath)) {
+    const cloudSources = require('./guides-cloud-sources')
+    const cloudHandoff = cloudSources.loadCloudBundle(cloudBundlePath, {masterSha, devBaselineSha})
+    effective = cloudSources.effectiveCloudSnapshot(effective, cloudHandoff)
   }
   const localizedBundlePath = path.join(repositoryRoot, 'tmp/docs-tooling/zh-CN/localized-pages/guides')
   if (fsImpl.existsSync(localizedBundlePath)) {

@@ -3,6 +3,11 @@ const {routeForRecord, validateSharedSnapshotRecord, sourceFieldsForRecord} = re
 const {validateLocalizedSnapshotRecord, recordPageUrl} = require('./localizedPageRouting')
 const fs = require('node:fs')
 const path = require('node:path')
+const {loadTypeScript} = require('../../../../scripts/lib/load-typescript')
+const cloudSourceState = loadTypeScript(path.resolve(__dirname, '../cloud-docs/core/handoff/source-state.ts'))
+const cloudReceipt = loadTypeScript(path.resolve(__dirname, '../cloud-docs/core/handoff/receipt.ts'))
+const validateCloudSnapshotRecord = cloudSourceState.validateCloudSnapshotRecord
+const devOutputPathForCloudTarget = cloudReceipt.devOutputPathForTarget
 const {
   extractContentLinks,
   canonicalRecordsFrom,
@@ -64,8 +69,8 @@ function validateCandidateSnapshot(candidate, expected = {}) {
   const recordIds = new Set(), docTokens = new Set()
   for (const record of candidate.records) {
     if (!record || typeof record !== 'object' || typeof record.record_id !== 'string' || !record.record_id) throw new Error('Candidate snapshot record ID is required')
-    if (record.source_kind === undefined && (record.shared_page !== undefined || record.localized_page !== undefined)) throw new Error('Shared identity requires its snapshot discriminant')
-    if (record.source_kind !== undefined && record.source_kind !== 'shared-page' && record.source_kind !== 'localized-page') throw new Error('Unknown snapshot source kind')
+    if (record.source_kind === undefined && (record.shared_page !== undefined || record.localized_page !== undefined || record.cloud_page !== undefined)) throw new Error('Shared identity requires its snapshot discriminant')
+    if (record.source_kind !== undefined && record.source_kind !== 'shared-page' && record.source_kind !== 'localized-page' && record.source_kind !== 'cloud-page') throw new Error('Unknown snapshot source kind')
     if (record.source_kind === 'shared-page') {
       const sharedCapable = candidate.manual === 'guides' ? candidate.schema_version === 3
         : require('./sharedGroups').sharedGroupConfig(candidate.manual).group === candidate.manual && candidate.schema_version === 2
@@ -78,7 +83,13 @@ function validateCandidateSnapshot(candidate, expected = {}) {
       }
       validateLocalizedSnapshotRecord(record)
     }
-    const isGitSourced = record.source_kind === 'shared-page' || record.source_kind === 'localized-page'
+    if (record.source_kind === 'cloud-page') {
+      if (candidate.manual !== 'guides' || candidate.schema_version !== 3) {
+        throw new Error(`Cloud records require a Guides schema 3 snapshot for ${candidate.manual}`)
+      }
+      validateCloudSnapshotRecord(record)
+    }
+    const isGitSourced = record.source_kind === 'shared-page' || record.source_kind === 'localized-page' || record.source_kind === 'cloud-page'
     if (!isGitSourced && (typeof record.doc_token !== 'string' || !record.doc_token)) throw new Error('Candidate snapshot document token is required')
     if (recordIds.has(record.record_id) || (record.doc_token && docTokens.has(record.doc_token))) throw new Error('Candidate snapshot contains duplicate records')
     recordIds.add(record.record_id); if (record.doc_token) docTokens.add(record.doc_token)
@@ -233,6 +244,7 @@ function createGuidesNavigationState(records, {routingContext = null} = {}) {
     const refTarget = guidesRecordRefTarget(record)
     const refLink = typeof refTarget === 'string' ? refTarget : null
     const chapter = guidesRecordChapter(record)
+    const sourceFields = placementType === 'canonical' ? sourceFieldsForRecord(record, routingContext) : {}
     return {
       record_id: record.record_id,
       table_id: record.base_table_id,
@@ -243,7 +255,7 @@ function createGuidesNavigationState(records, {routingContext = null} = {}) {
       title: docTitle(doc) || plainValue(fields.Labels) || record.record_id,
       labels: plainValue(fields.Labels) || '',
       slug: plainValue(fields.Slug) || '',
-      targets: guidesRecordPublishTargets(record).sort(),
+      targets: guidesRecordPublishTargets({ ...record, ...sourceFields }).sort(),
       progress: plainValue(fields.Progress ?? fields.Status) || '',
       doc_token: sectionOwnsDocs ? recordToken(record, routingContext) : null,
       doc_link: sectionOwnsDocs ? (link || '') : '',
@@ -251,7 +263,7 @@ function createGuidesNavigationState(records, {routingContext = null} = {}) {
       ref_target_token: refTargetToken(refLink),
       ref_target_anchor: refTargetAnchor(refLink),
       ...(chapter ? { chapter } : {}),
-      ...(placementType === 'canonical' ? sourceFieldsForRecord(record, routingContext) : {}),
+      ...sourceFields,
     }
   }).filter(record => record.record_id && record.table_id && record.placement_type)
     .sort((a, b) => a.table_id.localeCompare(b.table_id) || a.order - b.order || a.record_id.localeCompare(b.record_id))
@@ -303,6 +315,7 @@ function createSourceSnapshot({
     records: canonicalRecords.map(record => {
       const shared = record.source_kind === 'shared-page'
       const localized = record.source_kind === 'localized-page'
+      const cloud = record.source_kind === 'cloud-page'
       const source = record.doc_token ? sourceByToken.get(record.doc_token) : null
       const baseRecord = baseRecordById.get(record.record_id)
       const targetField = baseRecord?.fields?.Targets ?? baseRecord?.fields?.['Publish Targets'] ?? []
@@ -323,6 +336,31 @@ function createSourceSnapshot({
           output_paths: [...new Set(outputPathsByRecordId.get(record.record_id) || [])].sort(),
         }
         validateSharedSnapshotRecord(result)
+        return result
+      }
+      if (cloud) {
+        const navigation = guidesNavigation.navigationRecords.find(entry => entry.record_id === record.record_id)
+        const pageUrl = record.cloud_page?.page_url || record.page_url || navigation?.page_url || routingContext?.pageUrlByRecordId?.get(record.record_id) || ''
+        const cloudPublishTargets = Array.isArray(record.cloud_page?.publish) && record.cloud_page.publish.length > 0
+          ? record.cloud_page.publish.map(item => (item.manual === 'guides-byoc' ? 'zilliz.paas' : 'zilliz.saas'))
+          : publishTargets
+        const derivedOutputs = Array.isArray(record.cloud_page?.publish)
+          ? record.cloud_page.publish.map(item => devOutputPathForCloudTarget(item.manual, item.path))
+          : []
+        const result = {
+          ...record, source_file: null, source_hash: null, node_metadata: null,
+          page_url: pageUrl,
+          labels: navigation?.labels ?? '', parent_record_ids: navigation?.parent_record_ids ?? [], order: navigation?.order ?? 0,
+          publish_targets: [...new Set(cloudPublishTargets)].sort(),
+          publish_status: plainValue(baseRecord?.fields?.Status ?? baseRecord?.fields?.Progress) || null,
+          release_channel: guidesRecordChannel(baseRecord), outgoing_tokens: [],
+          output_paths: [...new Set([
+            ...derivedOutputs,
+            ...(outputPathsByPageUrl.get(pageUrl) || []),
+            ...(outputPathsByRecordId.get(record.record_id) || []),
+          ])].sort(),
+        }
+        validateCloudSnapshotRecord(result)
         return result
       }
       if (localized) {

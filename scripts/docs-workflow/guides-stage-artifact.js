@@ -10,6 +10,8 @@ const { validateEntries, validateMediaPrefetchMetrics } = require('./guides-medi
 const { validateAssemblyDecision } = require('./guides-assembly-identity')
 
 const sharedBundle = require('../../packages/docs-tooling/src/lark/sharedPageBundle')
+const cloudBundle = require('../../packages/docs-tooling/src/lark/cloudPageBundle')
+const cloudSources = require('./guides-cloud-sources')
 const localizedSources = require('./guides-localized-sources')
 
 const SHA = /^[0-9a-f]{40}$/
@@ -28,7 +30,7 @@ function stagePaths(site = 'en') {
   const identity = siteIdentity(site)
   return {
   source: [
-    ...(site === 'en' ? [sharedBundle.ROOT] : []),
+    ...(site === 'en' ? [sharedBundle.ROOT, cloudBundle.ROOT] : []),
     ...(site === 'zh-CN' ? [localizedSources.LOCALIZED_BUNDLE_ROOT] : []),
     identity.sourceDir,
     identity.mediaManifest,
@@ -392,6 +394,8 @@ async function assertSourceStageCompleteness({ site = 'en', workspace, snapshotC
   }
   const bundlePath = path.join(workspace, sharedBundle.ROOT)
   const handoff = site === 'en' && require('node:fs').existsSync(bundlePath) ? sharedBundle.loadBundle(bundlePath) : null
+  const cloudBundlePath = path.join(workspace, cloudBundle.ROOT)
+  const cloudHandoff = site === 'en' && require('node:fs').existsSync(cloudBundlePath) ? cloudBundle.loadBundle(cloudBundlePath) : null
   const localizedBundlePath = path.join(workspace, localizedSources.LOCALIZED_BUNDLE_ROOT)
   const localizedHandoff = site === 'zh-CN' && require('node:fs').existsSync(localizedBundlePath)
     ? localizedSources.loadLocalizedBundle(localizedBundlePath)
@@ -399,17 +403,26 @@ async function assertSourceStageCompleteness({ site = 'en', workspace, snapshotC
   const localizedCompleteness = localizedHandoff
     ? require('../../packages/docs-tooling/src/lark/localizedPageBundle').completenessInputsForSnapshot(localizedHandoff, snapshot)
     : null
+  const effectiveSnapshotForShared = handoff && !handoff.continuation
+    ? require('../../packages/docs-tooling/src/lark/sharedPageFetch').pendingSourceSnapshot(snapshot, handoff.routing)
+    : (localizedCompleteness ? localizedCompleteness.snapshot : snapshot)
+  const cloudCompleteness = cloudHandoff
+    ? cloudBundle.completenessInputsForSnapshot(cloudHandoff, effectiveSnapshotForShared)
+    : null
+  const fallbackIds = new Set([
+    ...(localizedCompleteness?.authenticatedFallbackIds || []),
+    ...(cloudCompleteness?.authenticatedFallbackIds || []),
+  ])
   assertSourceCompleteness({
     manual: 'guides',
     buildEnv: 'uat',
     rootToken,
     sourceDir: path.join(workspace, siteIdentity(site).sourceDir),
-    snapshot: handoff && !handoff.continuation
-      ? require('../../packages/docs-tooling/src/lark/sharedPageFetch').pendingSourceSnapshot(snapshot, handoff.routing)
-      : (localizedCompleteness ? localizedCompleteness.snapshot : snapshot),
+    snapshot: cloudCompleteness ? cloudCompleteness.snapshot : effectiveSnapshotForShared,
     sharedReceiptsByRecordId: handoff?.receipts,
     localizedReceiptsByPageUrl: localizedCompleteness?.localizedReceiptsByPageUrl,
-    authenticatedFallbackIds: localizedCompleteness?.authenticatedFallbackIds,
+    cloudReceiptsByPageUrl: cloudCompleteness?.cloudReceiptsByPageUrl,
+    authenticatedFallbackIds: fallbackIds,
   })
 }
 
@@ -443,6 +456,7 @@ async function createGuidesStageArtifact({ site = 'en', stage, workspace, baseli
     if (site === 'en') {
       const handoff = sharedBundle.fromPayload(current, {masterSha, devBaselineSha})
       if (handoff?.continuation) require('../../packages/docs-tooling/src/lark/sharedPagePublication').authenticateContinuation(workspace, handoff, JSON.parse(current.get('packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json')))
+      cloudSources.validateCloudPayload(current, {masterSha, devBaselineSha})
     }
     if (site === 'zh-CN') {
       localizedSources.validateLocalizedPayload(current, {masterSha, devBaselineSha})
@@ -490,7 +504,9 @@ async function loadValidatedGuidesStageArtifact(directory, expected = {}) {
     if (!allowed(manifest.stage, relative, manifest.site) || seen.has(relative)) throw new Error(`Unauthorized deletion: ${relative}`)
   }
   const isBundledHandoffFile = relative =>
-    relative.startsWith(`${sharedBundle.ROOT}/`) || relative.startsWith(`${localizedSources.LOCALIZED_BUNDLE_ROOT}/`)
+    relative.startsWith(`${sharedBundle.ROOT}/`)
+    || relative.startsWith(`${cloudBundle.ROOT}/`)
+    || relative.startsWith(`${localizedSources.LOCALIZED_BUNDLE_ROOT}/`)
   const sharedFiles = manifest.files.filter(file => isBundledHandoffFile(file.path))
   if (sharedFiles.length > 8192 || sharedFiles.some(file => !Number.isSafeInteger(file.size) || file.size < 0 || file.size > sharedBundle.FILE_LIMIT)
     || sharedFiles.reduce((sum, file) => sum + file.size, 0) > sharedBundle.LIMIT) throw new Error('Shared bundle payload limit exceeded')
@@ -514,7 +530,10 @@ async function loadValidatedGuidesStageArtifact(directory, expected = {}) {
   if (manifest.stage === 'source') {
     if (!assemblyDecision) throw new Error('Guides source artifact is missing required assembly decision')
     validatePackagedMediaInventory(mediaManifest, mediaReport)
-    if (manifest.site === 'en') sharedBundle.fromPayload(payloadBytes, {masterSha: manifest.masterSha, devBaselineSha: manifest.devBaselineSha})
+    if (manifest.site === 'en') {
+      sharedBundle.fromPayload(payloadBytes, {masterSha: manifest.masterSha, devBaselineSha: manifest.devBaselineSha})
+      cloudSources.validateCloudPayload(payloadBytes, {masterSha: manifest.masterSha, devBaselineSha: manifest.devBaselineSha})
+    }
     if (manifest.site === 'zh-CN') localizedSources.validateLocalizedPayload(payloadBytes, {masterSha: manifest.masterSha, devBaselineSha: manifest.devBaselineSha})
   }
   return { manifest, payloadBytes }

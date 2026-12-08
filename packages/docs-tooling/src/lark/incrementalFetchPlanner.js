@@ -134,6 +134,7 @@ function compareRecord(record, previous, sourceByToken, currentNodeMetadataByTok
   if (currentKind !== previousKind) reasons.push('source ownership changed')
   if (record.source_kind === 'shared-page' && record.shared_page?.inputs_sha256 !== previous.shared_page?.inputs_sha256) reasons.push('shared inputs changed')
   if (record.source_kind === 'localized-page' && record.localized_page?.inputs_sha256 !== previous.localized_page?.inputs_sha256) reasons.push('localized inputs changed')
+  if (record.source_kind === 'cloud-page' && record.cloud_page?.inputs_sha256 !== previous.cloud_page?.inputs_sha256) reasons.push('cloud inputs changed')
   if (record.routing_error) reasons.push(record.routing_error.code)
   const source = record.doc_token ? sourceByToken.get(record.doc_token) : null
   const currentNode = currentNodeMetadataByToken.get(record.doc_token)
@@ -316,6 +317,7 @@ function planIncrementalFetch({
   const previousByPageUrl = new Map()
   for (const prev of previousSnapshot.records || []) {
     const prevUrl =
+      prev.cloud_page?.page_url ||
       prev.localized_page?.page_url ||
       prev.page_url ||
       (prev.record_id && derivedPrevPageUrls.get(prev.record_id)) ||
@@ -330,20 +332,32 @@ function planIncrementalFetch({
       .map(record => record.localized_page?.page_url || recordPageUrl(record))
       .filter(Boolean),
   )
+  const currentCloudPageUrls = new Set(
+    canonicalRecords
+      .filter(record => record.source_kind === 'cloud-page')
+      .map(record => record.cloud_page?.page_url || record.page_url || routingContext?.pageUrlByRecordId?.get(record.record_id))
+      .filter(Boolean),
+  )
   const changedRecords = []
   const removedRecords = []
 
   for (const record of canonicalRecords) {
     const localizedUrl = record.source_kind === 'localized-page' ? (record.localized_page?.page_url || recordPageUrl(record)) : null
-    const previous = (localizedUrl && previousByPageUrl.get(localizedUrl)) || previousById.get(record.record_id)
+    const cloudUrl = record.source_kind === 'cloud-page'
+      ? (record.cloud_page?.page_url || record.page_url || routingContext?.pageUrlByRecordId?.get(record.record_id))
+      : null
+    const pageUrlKey = localizedUrl || cloudUrl
+    const previous = (pageUrlKey && previousByPageUrl.get(pageUrlKey)) || previousById.get(record.record_id)
     const reasons = compareRecord(record, previous, sourceByToken, currentNodeMetadataByToken)
     if (reasons.length > 0) {
       changedRecords.push({ ...record, reasons })
-      // Shared-page and localized-page records have no doc_token; keep their reasons reportable under
+      // Shared-page, localized-page, and cloud-page records have no doc_token; keep their reasons reportable under
       // a stable scoped key instead of dropping them.
       const fallbackKey = record.source_kind === 'localized-page'
         ? `localized:${localizedUrl || record.record_id}`
-        : `shared:${record.record_id}`
+        : record.source_kind === 'cloud-page'
+          ? `cloud:${cloudUrl || record.record_id}`
+          : `shared:${record.record_id}`
       reasons.forEach(reason => addReason(reasonsByToken, record.doc_token, reason, fallbackKey))
     }
   }
@@ -352,19 +366,31 @@ function planIncrementalFetch({
     const prevLocalizedUrl = previous.source_kind === 'localized-page'
       ? (previous.localized_page?.page_url || previous.page_url || recordPageUrl(previous))
       : null
+    const prevCloudUrl = previous.source_kind === 'cloud-page'
+      ? (previous.cloud_page?.page_url || previous.page_url || derivedPrevPageUrls.get(previous.record_id))
+      : null
     if (prevLocalizedUrl && currentLocalizedPageUrls.has(prevLocalizedUrl)) continue
+    if (prevCloudUrl && currentCloudPageUrls.has(prevCloudUrl)) continue
     if (!currentRecordIds.has(previous.record_id)) {
       warnings.push(`Record removed since last snapshot: ${previous.title || previous.record_id}`)
       removedRecords.push(previous)
-      addReason(reasonsByToken, previous.doc_token, 'record removed', prevLocalizedUrl ? `localized:${prevLocalizedUrl}` : `shared:${previous.record_id}`)
+      const fallbackKey = prevLocalizedUrl
+        ? `localized:${prevLocalizedUrl}`
+        : prevCloudUrl
+          ? `cloud:${prevCloudUrl}`
+          : `shared:${previous.record_id}`
+      addReason(reasonsByToken, previous.doc_token, 'record removed', fallbackKey)
     }
   }
 
   const minimumFullFetchCount = 10
-  // The mode must reflect real Feishu-side drift: shared-page and localized-page records are
+  // The mode must reflect real Feishu-side drift: shared-page, localized-page, and cloud-page records are
   // re-derived from published state every run, so counting them in the
   // threshold votes a full fetch regardless of actual document churn.
-  const isGitSourced = record => record.source_kind === 'shared-page' || record.source_kind === 'localized-page'
+  const isGitSourced = record =>
+    record.source_kind === 'shared-page'
+    || record.source_kind === 'localized-page'
+    || record.source_kind === 'cloud-page'
   const feishuChangedCount = changedRecords.filter(record => !isGitSourced(record)).length
   const feishuRecordCount = canonicalRecords.filter(record => !isGitSourced(record)).length
   const changedLimit = Math.max(minimumFullFetchCount, Math.ceil(feishuRecordCount * fullFetchThreshold))
@@ -388,10 +414,20 @@ function planIncrementalFetch({
   const canonicalTokens = canonicalTokenSet(canonicalRecords, sourceByToken)
   const sharedAliases = new Set()
   const isLocalized = isLocalizedRoutingContext(routingContext)
-  const recordAliasOwner = record => (isLocalized ? (record.localized_page?.page_url || recordPageUrl(record, routingContext)) : record.record_id)
+  const recordAliasOwner = record => {
+    if (isLocalized) return record.localized_page?.page_url || recordPageUrl(record, routingContext)
+    if (record.source_kind === 'cloud-page') {
+      return record.cloud_page?.page_url || record.page_url || routingContext?.pageUrlByRecordId?.get(record.record_id)
+    }
+    return record.record_id
+  }
   const previousForRecord = record => {
     const localizedUrl = record.source_kind === 'localized-page' ? (record.localized_page?.page_url || recordPageUrl(record, routingContext)) : null
-    return (localizedUrl && previousByPageUrl.get(localizedUrl)) || previousById.get(record.record_id)
+    const cloudUrl = record.source_kind === 'cloud-page'
+      ? (record.cloud_page?.page_url || record.page_url || routingContext?.pageUrlByRecordId?.get(record.record_id))
+      : null
+    const pageUrlKey = localizedUrl || cloudUrl
+    return (pageUrlKey && previousByPageUrl.get(pageUrlKey)) || previousById.get(record.record_id)
   }
   for (const record of canonicalRecords.filter(record => !record.doc_token)) {
     const previous = previousForRecord(record)

@@ -313,6 +313,8 @@ function generateGuidesSidebars({ workspace, mediaManifest, site = resolveBootst
     ]
     const bundle = require('../../packages/docs-tooling/src/lark/sharedPageBundle')
     if (site === 'en' && fsImpl.existsSync(path.join(workspace, bundle.ROOT))) args.push('--sharedBundle', bundle.ROOT)
+    const cloudBundle = require('../../packages/docs-tooling/src/lark/cloudPageBundle')
+    if (site === 'en' && fsImpl.existsSync(path.join(workspace, cloudBundle.ROOT))) args.push('--cloudBundle', cloudBundle.ROOT)
     const localizedBundle = require('../../packages/docs-tooling/src/lark/localizedPageBundle')
     if (site === 'zh-CN' && fsImpl.existsSync(path.join(workspace, localizedBundle.ROOT))) args.push('--localizedBundle', localizedBundle.ROOT)
     const result = spawnSync(process.execPath, args, { cwd: workspace, stdio: 'inherit', env: process.env })
