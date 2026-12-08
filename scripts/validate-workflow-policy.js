@@ -1816,6 +1816,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         'exit 0',
         'if [[ "$REQUESTED_MODE" == "true" ]]; then',
         "echo 'Skipping stage-wide code locale normalization for a requested fetch'",
+        'exit 0',
         'guides_root=tmp/docs-tooling/zh-CN/guides/content/zh-CN',
         'byoc_root=tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN',
         'for manual_root in "$guides_root/guides" "$byoc_root/byoc"; do',
