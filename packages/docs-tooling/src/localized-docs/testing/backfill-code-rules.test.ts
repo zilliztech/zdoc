@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { chmod, mkdtemp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -77,6 +77,29 @@ describe('localized-docs backfill-code-rules', () => {
 
     const again = await backfillCodeRules(root, ['guides'], true)
     expect(again.changed).toBe(0)
+  })
+
+  it('preserves usable staged file modes when rewriting', async () => {
+    const root = await makeRoot()
+    const modes = new Map([
+      ['page.md', 0o640],
+      ['executable.md', 0o755],
+      ['readonly.md', 0o444],
+    ])
+    await mkdir(join(root, 'guides'), { recursive: true })
+    for (const [name, mode] of modes) {
+      const file = join(root, 'guides', name)
+      await writeFile(file, sample, 'utf8')
+      await chmod(file, mode)
+    }
+
+    await backfillCodeRules(root, ['guides'], true)
+
+    // Keep read/write bits, add owner read/write, and drop execute bits.
+    expect((await stat(join(root, 'guides', 'page.md'))).mode & 0o777).toBe(0o640)
+    expect((await stat(join(root, 'guides', 'executable.md'))).mode & 0o777).toBe(0o644)
+    expect((await stat(join(root, 'guides', 'readonly.md'))).mode & 0o777).toBe(0o644)
+    expect(await readFile(join(root, 'guides', 'page.md'), 'utf8')).toContain('ali-cn-hangzhou.vectordb.zilliz.com.cn')
   })
 
   it('parses defaults and validates root', () => {

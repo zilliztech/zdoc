@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { lstat, open, readFile, readdir, rename, unlink } from 'node:fs/promises'
 import { join, relative, resolve } from 'node:path'
-import { applyZhCnCodeRules, transformFencedCodeBlocks } from '@zilliz/publication-adapters/zh-CN/codeReplacements'
+import { applyZhCnCodeLocale } from '../core/code-locale.ts'
 
 export const BACKFILL_DEFAULT_INCLUDE = ['guides', 'byoc', 'agents'] as const
 
@@ -79,20 +79,20 @@ export function backfillCodeRulesInMarkdown(markdown: string): {
   transformed: string
   appliedRuleIds: string[]
 } {
-  const applied = new Set<string>()
-  const transformed = transformFencedCodeBlocks(markdown, body => {
-    const result = applyZhCnCodeRules(body, { providers: false, endpointTokens: false })
-    for (const id of result.appliedRuleIds) applied.add(id)
-    return result.transformed
-  })
-  return { transformed, appliedRuleIds: [...applied].sort() }
+  return applyZhCnCodeLocale(markdown)
 }
 
 async function writeAtomic(path: string, contents: string): Promise<void> {
   const temporary = `${path}.backfill-${process.pid}-${randomUUID()}.tmp`
+  // The assembled publication copies the stage tree with the staged file mode,
+  // so a rewritten page must keep the mode it had instead of the temp file's.
+  // lstat avoids following a symlink, and masking strips execute bits while
+  // keeping read/write bits (a read-only or 0600 stage file stays usable).
+  const mode = await lstat(path).then(info => (info.mode & 0o666) | 0o600, () => 0o644)
   const handle = await open(temporary, 'wx', 0o600)
   try {
     await handle.writeFile(contents, 'utf8')
+    await handle.chmod(mode)
     await handle.close()
     await rename(temporary, path)
   } catch (error) {
