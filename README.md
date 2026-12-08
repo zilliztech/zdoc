@@ -476,8 +476,9 @@ Shared Guides final publication evidence and shared Fetch requirement accounting
 ### Scheduled Shared Guides updates
 
 [Shared Guides upstream update](.github/workflows/shared-guides-update.yml) checks
-the Milvus `v3.0.x` tracking branch daily at **14:37 UTC (22:37 Beijing time)**,
-after the 10:00 UTC scheduled Fetch. It qualifies the complete Guides batch
+the Milvus `v3.0.x` tracking branch on Beijing workdays at **22:37 UTC Sun–Thu
+(06:37 Beijing time Mon–Fri)**, after the 18:00 UTC scheduled Fetch and before
+the 02:00 UTC Fetch. It qualifies the complete Guides batch
 against the latest normal Fetch on protected `master` and the outputs on `dev`.
 When the batch has verified changes, the writer opens one Draft PR against
 `master` that advances only the affected pages’ `next` entries in `lock.yaml`.
