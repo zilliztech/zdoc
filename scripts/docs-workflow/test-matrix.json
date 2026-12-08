@@ -2347,13 +2347,15 @@
       "id": "cloud-pages-fetch-routing",
       "paths": [
         "packages/docs-tooling/src/lark/cloudPageBundle*",
-        "scripts/docs-workflow/guides-cloud-sources*"
+        "scripts/docs-workflow/guides-cloud-sources*",
+        "scripts/docs-workflow/replay-cloud-pages*"
       ],
       "focusedTests": [
         "node --test packages/docs-tooling/src/lark/cloudPageBundle.test.js scripts/docs-workflow/guides-cloud-sources.test.js",
         "pnpm exec vitest run packages/docs-tooling/src/cloud-docs --pool=forks --isolate --maxWorkers=1"
       ],
       "harnesses": [
+        "pnpm test:replay:cloud-pages",
         "pnpm test:replay:shared-pages",
         "pnpm test:replay:localized-pages"
       ],
@@ -2364,7 +2366,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "Transitional mixed-source EN Guides Fetch routing (`page_url` binding, `page.yaml` `publish` override, `CLOUD_FEISHU_DUPLICATE` fail-closed conflict guard), WP14 write guards (`OWNERSHIP_REVERTED` / `OWNERSHIP_WRITE_DENIED`), pinned masterCommit build, and single-page fallback."
+      "reason": "Transitional mixed-source EN Guides Fetch routing (`page_url` binding, `page.yaml` `publish` override, `CLOUD_FEISHU_DUPLICATE` fail-closed conflict guard), WP14 write guards (`OWNERSHIP_REVERTED` / `OWNERSHIP_WRITE_DENIED`), pinned masterCommit build, single-page fallback, and the isolated bare-remote Cloud-only Guides replay harness."
     }
   ]
 }

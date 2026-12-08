@@ -118,6 +118,7 @@ Start with the living [docs-workflow code-to-test matrix](.claude/specs/2026-08-
 Use the smallest matching harness while developing, then expand coverage before handoff:
 
 - Fetch selection, scheduler, coordinator, checkpoint publication, reconciliation, or Fetch card evidence: run `pnpm test:replay:fetch`.
+- Cloud-only Guides Fetch, mixed `cloud-docs/` + Feishu routing, localized `cloud_page`/`zh_only` modes, or zero-local-image / WP14 ownership replay: run `pnpm test:replay:cloud-pages`.
 - Recovery planner, retained Translation results/progress, legacy artifact compatibility, or `recover-translation.yml`: run `pnpm test:replay:recovery` together with the relevant focused contract test.
 - Translation FIFO publication, monitor artifact authentication, or Translation card/progress behavior: run `pnpm test:replay:translation`. This is the slower scheduled suite.
 - Cross-boundary changes spanning Fetch, Translation, recovery, shared publication contracts, or harness wiring: run `pnpm test:replay:all` and `pnpm test:workflow-policy`.

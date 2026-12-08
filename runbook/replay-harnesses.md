@@ -91,3 +91,25 @@ node scripts/docs-workflow/replay-localized-pages.js \
 ```
 
 Preserve the generated `localized-pages-replay-report.json` alongside `pnpm build:zh-CN` verification output.
+
+## Cloud-only Guides isolated bare-remote replay
+
+`pnpm test:replay:cloud-pages` runs hermetically against an isolated temporary local bare Git remote (never touching real `origin` or `dev`) using the committed repository assets (`packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json`, `config/guides/{en,zh-CN}/Variables.json`, `config/guides/en/product-names.yaml`, `shared-docs/guides/presentation/cloud-sdk-tabs.yaml`) and exercises all eight Cloud-only Guides scenarios:
+
+1. Cold EN Cloud publish and warm zero-drift reuse (plus `record_id` drift reuse updating `last_seen_record_id`).
+2. Mixed `cloud-docs/` `source.md` + Feishu Bitable atomic publication while ignoring dirty uncommitted worktree edits.
+3. Localized `cloud_page` mode (`en_source.cloud_page` + ZH `Variables.json` + NEXT channel Promote + `PROMOTE_EN_MISMATCH` guard).
+4. Localized `zh_only` mode (`ZH_ONLY_PAGE_HAS_BASELINE` rejection + isolated ZH output without touching EN).
+5. Single-page failure fallback by `page_url` while healthy siblings publish cleanly.
+6. Zero-local-image / external allowlist / URL reachability / SHA-drift image gates (`CLOUD_LOCAL_IMAGE_FORBIDDEN`, `CLOUD_UNTRUSTED_IMAGE_URL`, `CLOUD_ORPHANED_LOCAL_IMAGE`, and CDN hash updates).
+7. Ownership, duplicate-route conflict (`CLOUD_FEISHU_DUPLICATE`), WP14 write-guard (`OWNERSHIP_REVERTED`, `OWNERSHIP_PATH_MISMATCH`, `OWNERSHIP_WRITE_DENIED`), and deletion/rename safety gates.
+8. Real retained `guides-uat-last-success.json` checkpoint preflight and strict EN/ZH write-boundary isolation.
+
+To capture a standalone JSON evidence report for review or rollout sign-off:
+
+```bash
+node scripts/docs-workflow/replay-cloud-pages.js \
+  --evidence-root /absolute/path/to/cloud-pages-evidence
+```
+
+When verifying externally downloaded checkpoint artifacts, optionally pass `--retained-checkpoint-root /absolute/path/to/downloaded-checkpoints` so the harness runs `preflightCheckpointArchive` over every checkpoint `checkpoint.tar.gz` + `manifest.json` and records its verification digest inside `cloud-pages-replay-report.json`. Preserve the generated `cloud-pages-replay-report.json` alongside `pnpm build:en` and `pnpm build:zh-CN` verification output.
