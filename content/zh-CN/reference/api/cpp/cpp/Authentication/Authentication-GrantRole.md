@@ -1,13 +1,13 @@
 ---
-title: "GrantRole() | Cloud"
+title: "GrantRole() | C++"
 slug: /cpp/cpp/Authentication-GrantRole
 sidebar_label: "GrantRole()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作用于向用户授予角色。 | Cloud"
+description: "此操作用于向用户授予角色。 | C++"
 type: docx
 token: HTwuddpIBoOKoMxhde4c9BMHnwd
 sidebar_position: 12
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GrantRole()
 
 此操作用于向用户授予角色。
 
-```c++
+```cpp
 Status GrantRole(const GrantRoleRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = GrantRoleRequest()
     .WithUserName(name)
     .WithRoleName(name);
@@ -50,25 +47,33 @@ auto request = GrantRoleRequest()
 
     设置此操作的目标用户名。
 
+- `SetUserName(const std::string& name)`
+
+    设置用户的名称，并向该用户授予角色。
+
 - `WithRoleName(const std::string& name)`
 
     设置要授予的角色名称。
 
+- `SetRoleName(const std::string& name)`
+
+    设置角色名称。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 检查 `status.IsOk()` 以确认操作是否成功。
 
-**异常：**
+**异常处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

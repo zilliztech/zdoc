@@ -1,5 +1,5 @@
 ---
-title: "QueryIterator() | Cloud"
+title: "QueryIterator() | C++"
 slug: /cpp/cpp/Vector-QueryIterator
 sidebar_label: "QueryIterator()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "根据过滤表达式获取基于一个或多个标量字段的 QueryIterator 对象。迭代器使用期间请勿断开 MilvusClientV2 连接。请在请求中指定主键字段名。 | Cloud"
+description: "根据过滤表达式获取基于一个或多个标量字段的 QueryIterator 对象。迭代器使用期间请勿断开 MilvusClientV2。请在请求中指定主键字段名。 | C++"
 type: docx
 token: T4HRdSHCboHtR4xmvxqcekTvnX7
 sidebar_position: 6
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # QueryIterator()
 
 根据过滤表达式获取基于一个或多个标量字段的 QueryIterator 对象。迭代器使用期间请勿断开 MilvusClientV2 连接。请在请求中指定主键字段名。
 
-```c++
+```cpp
 Status QueryIterator(QueryIteratorRequest& request, QueryIteratorPtr& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = QueryIteratorRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -57,7 +54,9 @@ auto request = QueryIteratorRequest()
     .WithTimezone(timezone)
     .WithOrderByFields(order_by_fields)
     .AddOrderByField(order_by_field)
-    .WithReduceStopForBest(reduce_stop_for_best);
+    .WithReduceStopForBest(reduce_stop_for_best)
+    .WithGroupByFields(group_by_fields)
+    .WithCursor(cursor);
 ```
 
 **请求方法：**
@@ -66,11 +65,23 @@ auto request = QueryIteratorRequest()
 
     设置目标 Database 名称；若其为空，则使用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称；若其为空，则使用默认 Database。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     设置 Collection 名称。
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    设置 Collection 名称。
+
 - `WithPartitionNames(std::set<std::string>&& partition_names)`
+
+    设置 Partition 名称。如果 Partition 名称为空，则会在整个 Collection 中查询。
+
+- `SetPartitionNames(std::set<std::string>&& partition_names)`
 
     设置 Partition 名称。如果 Partition 名称为空，则会在整个 Collection 中查询。
 
@@ -82,15 +93,27 @@ auto request = QueryIteratorRequest()
 
     设置输出字段名。
 
+- `SetOutputFields(std::set<std::string>&& output_field_names)`
+
+    设置输出字段名。
+
 - `AddOutputField(const std::string& output_field)`
 
     添加输出字段。
 
 - `WithConsistencyLevel(ConsistencyLevel consistency_level)`
 
-    设置一致性级别。请参见 [一致性级别](/docs/consistency-level)。
+    设置一致性级别。[一致性级别](https://milvus.io/docs/consistency.md#Consistency-Level)。
+
+- `SetConsistencyLevel(::milvus::ConsistencyLevel consistency_level)`
+
+    设置一致性级别。
 
 - `WithFilter(std::string filter)`
+
+    设置过滤表达式。
+
+- `SetFilter(std::string filter)`
 
     设置过滤表达式。
 
@@ -102,15 +125,31 @@ auto request = QueryIteratorRequest()
 
     替换过滤表达式使用的所有占位符值。键对应 \{age\} 或 \{city\} 等占位符；值可以是布尔值、数值、字符串或数组数据。
 
+- `SetFilterTemplates(std::unordered_map<std::string, nlohmann::json>&& filter_templates)`
+
+    设置过滤模板。更多信息请阅读文档：https://milvus.io/docs/filtering-templating.md#Filter-Templating
+
 - `WithLimit(int64_t limit)`
 
-    设置 limit 值，仅在表达式为空时可用。\n 注意：此值存储在 ExtraParams 中。
+    设置 limit 值，仅在表达式为空时可用。注意：此值存储在 ExtraParams 中。
+
+- `SetLimit(int64_t limit)`
+
+    设置 limit 值，仅在表达式为空时可用。注意：此值存储在 ExtraParams 中。
 
 - `WithOffset(int64_t offset)`
 
-    设置 offset 值，仅在表达式为空时可用。\n 注意：此值存储在 ExtraParams 中。
+    设置 offset 值，仅在表达式为空时可用。注意：此值存储在 ExtraParams 中。
+
+- `SetOffset(int64_t offset)`
+
+    设置 offset 值，仅在表达式为空时可用。注意：此值存储在 ExtraParams 中。
 
 - `WithIgnoreGrowing(bool ignore_growing)`
+
+    设置是否忽略正在增长的 Segment。注意：此值存储在 ExtraParams 中。
+
+- `SetIgnoreGrowing(bool ignore_growing)`
 
     设置是否忽略正在增长的 Segment。注意：此值存储在 ExtraParams 中。
 
@@ -122,7 +161,15 @@ auto request = QueryIteratorRequest()
 
     设置时区，仅对 Timestamptz 字段生效。注意：此值存储在 ExtraParams 中。
 
+- `SetTimezone(const std::string& timezone)`
+
+    设置时区，仅对 Timestamptz 字段生效。注意：此值存储在 ExtraParams 中。
+
 - `WithOrderByFields(std::vector<OrderByField>&& order_by_fields)`
+
+    设置用于对查询结果排序的字段。
+
+- `SetOrderByFields(std::vector<OrderByField>&& order_by_fields)`
 
     设置用于对查询结果排序的字段。
 
@@ -134,52 +181,77 @@ auto request = QueryIteratorRequest()
 
     设置内部检索策略的标志。
 
+- `SetReduceStopForBest(bool reduce_stop_for_best)`
+
+    设置内部检索策略的标志。
+
+- `SetSkipRLS(bool skip_rls)`
+
+    设置此请求是否绕过行级安全策略的强制执行。
+
+- `WithSkipRLS(bool skip_rls)`
+
+    设置此请求是否绕过行级安全策略的强制执行。
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    设置此请求的应用级行级安全主体。
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    设置此请求的应用级行级安全主体。
+
+- `SetGroupByFields(std::vector<std::string>&& group_by_fields)`
+
+    设置用于对查询结果分组的字段。
+
+- `WithGroupByFields(std::vector<std::string>&& group_by_fields)`
+
+    设置用于对查询结果分组的字段。
+
+- `SetExternalFilterFunc(const std::function<Status(SingleResult&)>& func)`
+
+    设置应用于每个返回的命中结果页的客户端页面过滤器。仅 `SearchIterator` 支持此回调；对于查询迭代器，此回调不执行任何操作。
+
+- `SetPkSchema(const FieldSchema& schema)`
+
+    设置用于正确转义迭代器分页值的主键 Schema。
+
+- `SetCollectionID(int64_t id)`
+
+    当服务器端缓存行为需要时，为迭代器分页设置显式 Collection ID。
+
+- `SetBatchSize(int64_t batch_size)`
+
+    设置每个迭代器页请求的记录数。
+
+- `Cursor() (*const QueryIteratorCursor*)`
+
+    获取先前捕获的游标，用于从其位置恢复分页。未设置游标时返回 `nullptr`。
+
+- `SetCursor(const QueryIteratorCursor& cursor)`
+
+    设置先前捕获的游标，以从其位置恢复分页。
+
+- `WithCursor(const QueryIteratorCursor& cursor)`
+
+    设置先前捕获的游标，以从其位置恢复分页。恢复时会忽略请求中的 `Offset`：游标已经定位到已消费行之后。恢复元素过滤迭代器需要重新提供相同的 `element_filter(...)` 表达式，否则游标的元素偏移量会被静默丢弃。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 返回一个状态，指示操作是否成功。
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-这是一个表示单个字段列式数据的模板类。具体别名覆盖所有支持的数据类型。通过 `InsertRequest::WithRowsData()` 插入数据，或通过 `QueryResults::OutputField()` 和 `SingleResult::OutputField()` 读取查询/search结果时，会使用具体类型的实例。
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+字段载荷使用 [FieldData](./Vector-FieldData)、其具体别名和 `FieldDataPtr`。有关模板方法、数组和二进制特化以及支持的载荷形式，请参见该页面。
 
 ### QueryResults\{#queryresults}
 
 此类保存由 `Query()` 调用返回的列式结果数据。可通过 `QueryResponse` 对象的 `Results()` 访问。
 
-```c++
+```cpp
 const QueryResults& results = response.Results();
 ```
 
@@ -209,9 +281,9 @@ const QueryResults& results = response.Results();
 
     返回的行数。当查询使用 `count(*)` 时，返回聚合计数。
 
-### Iterator\{#iterator}
+- `const std::vector<std::vector<int64_t>>& ElementIndices() const`
 
-QueryIterator 是 Iterator&lt;QueryResults&gt; 的别名。当完整结果集大于单次请求限制时，可使用它分批检索查询行。
+    逐行元素索引。每个内部列表保存 Entity 内与 `element_filter` 查询匹配的元素偏移量；普通查询会将此项保留为空。查询迭代器则会将每个 Entity 展开为每个匹配元素一行，并附加 `offset` 列，因此其返回的页不包含元素索引。
 
 ### 输出字段类型\{#output-field-types}
 
@@ -223,38 +295,79 @@ QueryIterator 是 Iterator&lt;QueryResults&gt; 的别名。当完整结果集大
 
 抽象基类。请勿直接实例化；请使用下方的 QueryIterator 别名。
 
-```c++
+```cpp
 template <typename T>
 class Iterator {
  public:
     virtual Status Next(T& results) = 0;
+    virtual Status Cursor(QueryIteratorCursor& cursor) const;
 };
 ```
 
 - `virtual Status Next(T& results) = 0`
 
+- `virtual Status Cursor(QueryIteratorCursor& cursor) const`
+
+    将当前位置捕获为可恢复的游标。仅 QueryIterator 支持此操作；SearchIterator 返回 `StatusCode::NOT_SUPPORTED`。
+
 ### QueryIterator\{#queryiterator}
 
 遍历 `QueryIterator()` 调用产生的 `QueryResults` 批次。每次调用 `Next()` 都会用下一批行填充 `QueryResults`。
 
-```c++
+```cpp
 using QueryIterator    = Iterator<QueryResults>;
 using QueryIteratorPtr = std::shared_ptr<QueryIterator>;
 ```
 
-通过 `MilvusClientV2::QueryIterator(IteratorArguments, QueryIteratorPtr&)` 获取。
+通过 `MilvusClientV2::QueryIterator(QueryIteratorRequest&, QueryIteratorPtr&)` 获取。
+
+### QueryIteratorCursor\{#queryiteratorcursor}
+
+可序列化的 `QueryIterator` 位置快照，用于恢复分页。它会捕获原始迭代器的会话时间戳、最后返回的主键，以及（对于元素过滤迭代器）最后匹配的元素偏移量。通过请求的 `WithCursor()` 将其传回，以从此位置精确恢复。恢复元素过滤迭代器需要重新提供相同的 `element_filter(...)` 表达式；否则游标的元素偏移量会被静默丢弃。
+
+```cpp
+QueryIteratorCursor();
+```
+
+- `uint64_t SessionTs() const` / `Status SetSessionTs(uint64_t session_ts)` / `WithSessionTs(uint64_t session_ts)`
+
+    获取或设置从原始迭代器固定下来的 MVCC 会话时间戳。
+
+- `bool HasIntPk() const`
+
+    是否存在 Int64 主键位置。
+
+- `int64_t IntPk() const` / `Status SetIntPk(int64_t pk)` / `WithIntPk(int64_t pk)`
+
+    获取或设置 Int64 主键位置。
+
+- `bool HasStrPk() const`
+
+    是否存在 VarChar 主键位置。
+
+- `const std::string& StrPk() const` / `Status SetStrPk(const std::string& pk)` / `WithStrPk(const std::string& pk)`
+
+    获取或设置 VarChar 主键位置。
+
+- `bool HasLastElementOffset() const`
+
+    是否存在最后一个主键内的元素位置。
+
+- `int64_t LastElementOffset() const` / `Status SetLastElementOffset(int64_t offset)` / `WithLastElementOffset(int64_t offset)`
+
+    获取或设置最后一个主键内的元素位置。仅对元素过滤迭代器有意义；普通迭代器会将其保留为未设置状态。
 
 **错误处理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    当请求构建、传输或响应处理失败时抛出。请检查异常消息或返回的 Status 以获取失败详情。
+    失败通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。
 
 ## 示例\{#example}
 
 演示如何通过 C++ SDK 使用 QueryIterator()。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 util::CheckStatus(client->Connect(connect_param));

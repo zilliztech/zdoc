@@ -1,5 +1,5 @@
 ---
-title: "HybridSearch() | Cloud"
+title: "HybridSearch() | C++"
 slug: /cpp/cpp/Vector-HybridSearch
 sidebar_label: "HybridSearch()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "根据给定参数对 Collection 执行混合搜索并返回结果。 | Cloud"
+description: "根据给定参数对 Collection 执行混合搜索并返回结果。 | C++"
 type: docx
 token: EHmkdGRrlooizbxSZ8wc9CYgnAb
 sidebar_position: 3
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # HybridSearch()
 
 根据给定参数对 Collection 执行混合搜索并返回结果。
 
-```c++
+```cpp
 Status HybridSearch(const HybridSearchRequest& request, HybridSearchResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = HybridSearchRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -50,11 +47,14 @@ auto request = HybridSearchRequest()
     .WithSubRequests(requests)
     .AddSubRequest(request)
     .WithRerank(rerank)
+    .WithFunctionChains(function_chains)
+    .AddFunctionChain(function_chain)
     .WithLimit(limit)
     .WithOffset(offset)
     .WithRoundDecimal(round_decimal)
     .WithIgnoreGrowing(ignore_growing)
     .AddExtraParam(key, value)
+    .WithTimeFields(time_fields)
     .WithGroupByField(field_name)
     .WithGroupSize(group_size)
     .WithStrictGroupSize(strict_group_size);
@@ -68,13 +68,25 @@ auto request = HybridSearchRequest()
 
     设置目标 Database 名称，如果为空则使用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称，如果为空则使用默认 Database。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     设置 Collection 的名称。
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    设置 Collection 名称。
+
 - `WithPartitionNames(std::set<std::string>&& partition_names)`
 
     设置 Partition 名称。如果 Partition 名称为空，将在整个 Collection 中查询。
+
+- `SetPartitionNames(std::set<std::string>&& partition_names)`
+
+    设置 Partition 名称。如果 Partition 名称为空，则查询整个 Collection。
 
 - `AddPartitionName(const std::string& partition_name)`
 
@@ -84,15 +96,27 @@ auto request = HybridSearchRequest()
 
     设置输出字段名称。
 
+- `SetOutputFields(std::set<std::string>&& output_field_names)`
+
+    设置输出字段名称。
+
 - `AddOutputField(const std::string& output_field)`
 
     添加一个输出字段。
 
 - `WithConsistencyLevel(ConsistencyLevel consistency_level)`
 
-    设置一致性级别。详情请参见 [Consistency Level](/docs/consistency-level)。
+    设置一致性级别。有关详情，请参阅[一致性级别](https://milvus.io/docs/consistency.md#Consistency-Level)。
+
+- `SetConsistencyLevel(::milvus::ConsistencyLevel consistency_level)`
+
+    设置一致性级别。
 
 - `WithSubRequests(std::vector<SubSearchRequestPtr>&& requests)`
+
+    设置子搜索请求。
+
+- `SetSubRequests(std::vector<SubSearchRequestPtr>&& requests)`
 
     设置子搜索请求。
 
@@ -102,9 +126,17 @@ auto request = HybridSearchRequest()
 
 - `WithRerank(const FunctionPtr& rerank)`
 
-    设置重排序，例如 RRF/Weighted 函数。请参见 [Weighted Ranker](/docs/reranking-weighted-reranker) 及其同类页面。
+    设置 rerank，例如 RRF/Weighted 函数。请参阅 [Weighted Ranker](https://milvus.io/docs/weighted-ranker.md) 及其同级页面。
+
+- `SetRerank(const FunctionPtr& rerank)`
+
+    设置 rerank，例如 RRF/Weighted 函数。阅读文档了解更多信息：https://milvus.io/docs/reranking.md
 
 - `WithLimit(int64_t limit)`
+
+    设置搜索数量上限（topk）。
+
+- `SetLimit(int64_t limit)`
 
     设置搜索数量上限（topk）。
 
@@ -112,11 +144,23 @@ auto request = HybridSearchRequest()
 
     设置偏移量。注意：该值存储在 ExtraParams 中。
 
+- `SetOffset(int64_t offset)`
+
+    设置偏移量。注意：该值存储在 ExtraParams 中。
+
 - `WithRoundDecimal(int64_t round_decimal)`
 
     设置舍入小数位数。
 
+- `SetRoundDecimal(int64_t round_decimal)`
+
+    设置舍入小数位数。
+
 - `WithIgnoreGrowing(bool ignore_growing)`
+
+    设置是否忽略 growing 的标志。
+
+- `SetIgnoreGrowing(bool ignore_growing)`
 
     设置是否忽略 growing 的标志。
 
@@ -128,7 +172,15 @@ auto request = HybridSearchRequest()
 
     设置分组字段值。
 
+- `SetGroupByField(const std::string& field_name)`
+
+    设置分组字段值。
+
 - `WithGroupSize(int64_t group_size)`
+
+    设置分组大小值。
+
+- `SetGroupSize(int64_t group_size)`
 
     设置分组大小值。
 
@@ -136,9 +188,25 @@ auto request = HybridSearchRequest()
 
     设置是否启用严格分组大小的标志。
 
+- `SetStrictGroupSize(bool strict_group_size)`
+
+    设置是否启用严格分组大小的标志。
+
+- `TimeFields() const`
+
+    获取要从 Timestamptz 字段中提取的时间戳元素。返回逗号分隔的列表，例如 `"year, month, day"`。注意：该值存储在 ExtraParams 中。
+
+- `SetTimeFields(const std::string& time_fields)`
+
+    设置要从 Timestamptz 字段中提取的时间戳元素，例如 `"year, month, day"`。注意：该值存储在 ExtraParams 中。
+
+- `WithTimeFields(const std::string& time_fields)`
+
+    设置要从 Timestamptz 字段中提取的时间戳元素，例如 `"year, month, day"`。注意：该值存储在 ExtraParams 中。
+
 ### SubSearchRequest\{#subsearchrequest}
 
-```c++
+```cpp
 SubSearchRequest()
     .WithAnnsField(field_name)
     .WithLimit(limit)
@@ -158,6 +226,10 @@ SubSearchRequest()
 - `WithLimit(int64_t limit)`
 
     设置此子搜索的搜索数量上限（topk）。
+
+- `SetLimit(int64_t limit)`
+
+    设置搜索数量上限（topk）。
 
 - `WithFilter(std::string filter)`
 
@@ -201,15 +273,15 @@ SubSearchRequest()
 
     为支持的文本嵌入函数（例如 BM25）追加嵌入文本。
 
-- `AddEmbeddingList(EmbeddingList&& emb_list)` — 用于结构字段 ANN
+- `AddEmbeddingList(EmbeddingList&& emb_list)`
 
     为结构字段 ANN 搜索添加嵌入列表。
 
-- `WithFloatVectors(std::vector<FloatVecFieldData::ElementT>&& vectors)` — 批量
+- `WithFloatVectors(std::vector<FloatVecFieldData::ElementT>&& vectors)`
 
     批量设置稠密浮点向量。
 
-- `WithSparseVectors(...)`, `WithFloat16Vectors(...)`, etc. — 批量变体
+- `WithSparseVectors(...)`、`WithFloat16Vectors(...)` 等。
 
     对应添加方法的批量变体。
 
@@ -217,172 +289,98 @@ SubSearchRequest()
 
 每个 `SubSearchRequest` 接受一种与目标字段的 [数据类型](./Collections-DataType) 相匹配的查询向量表示形式。请使用相应的添加或批量构建器方法；这些是查询输入，而不是 Collection 的列数据负载。
 
-| Schema 数据类型 | 请求方法 | C++ 表示形式 | 说明 |
-| --- | --- | --- | --- |
-| FLOAT_VECTOR | AddFloatVector(), WithFloatVectors() | std::vector&lt;float&gt; | 稠密浮点向量。 |
-| BINARY_VECTOR | AddBinaryVector(), WithBinaryVectors() | 二进制字节或字符串便捷输入 | 使用专用的二进制向量表示形式。 |
-| SPARSE_FLOAT_VECTOR | AddSparseVector(), WithSparseVectors() | std::map\<uint32_t, float> 或支持的 JSON 形式 | 稀疏索引-值对。 |
-| FLOAT16_VECTOR | AddFloat16Vector(), WithFloat16Vectors() | std::vector&lt;uint16_t&gt; 或可转换的浮点向量 | 浮点重载会执行转换。 |
-| BFLOAT16_VECTOR | AddBFloat16Vector(), WithBFloat16Vectors() | std::vector&lt;uint16_t&gt; 或可转换的浮点向量 | 浮点重载会执行转换。 |
-| INT8_VECTOR | AddInt8Vector(), WithInt8Vectors() | std::vector&lt;int8_t&gt; | 稠密有符号字节向量。 |
-| 函数或结构字段输入 | AddEmbeddedText() / WithEmbeddedTexts(); AddEmbeddingList() / WithEmbeddingLists() | std::string 或 EmbeddingList | 对于支持的函数，使用嵌入文本；对于结构字段 ANN 搜索，使用嵌入列表。 |
+<table>
+   <tr>
+     <th><p>Schema [DataType](./Collections-DataType)</p></th>
+     <th><p>请求方法</p></th>
+     <th><p>C++ 表示形式</p></th>
+     <th><p>说明</p></th>
+   </tr>
+   <tr>
+     <td><p>FLOAT_VECTOR</p></td>
+     <td><p>AddFloatVector(), WithFloatVectors()</p></td>
+     <td><p>std::vector&lt;float&gt;</p></td>
+     <td><p>稠密浮点向量。</p></td>
+   </tr>
+   <tr>
+     <td><p>BINARY_VECTOR</p></td>
+     <td><p>AddBinaryVector(), WithBinaryVectors()</p></td>
+     <td><p>二进制字节或字符串便捷输入</p></td>
+     <td><p>使用专用的二进制向量表示形式。</p></td>
+   </tr>
+   <tr>
+     <td><p>SPARSE_FLOAT_VECTOR</p></td>
+     <td><p>AddSparseVector(), WithSparseVectors()</p></td>
+     <td><p>std::map\<uint32_t, float> 或受支持的 JSON 形式</p></td>
+     <td><p>稀疏索引-值对。</p></td>
+   </tr>
+   <tr>
+     <td><p>FLOAT16_VECTOR</p></td>
+     <td><p>AddFloat16Vector(), WithFloat16Vectors()</p></td>
+     <td><p>std::vector&lt;uint16_t&gt; 或可转换的浮点向量</p></td>
+     <td><p>浮点重载会执行转换。</p></td>
+   </tr>
+   <tr>
+     <td><p>BFLOAT16_VECTOR</p></td>
+     <td><p>AddBFloat16Vector(), WithBFloat16Vectors()</p></td>
+     <td><p>std::vector&lt;uint16_t&gt; 或可转换的浮点向量</p></td>
+     <td><p>浮点重载会执行转换。</p></td>
+   </tr>
+   <tr>
+     <td><p>INT8_VECTOR</p></td>
+     <td><p>AddInt8Vector(), WithInt8Vectors()</p></td>
+     <td><p>std::vector&lt;int8_t&gt;</p></td>
+     <td><p>稠密有符号字节向量。</p></td>
+   </tr>
+   <tr>
+     <td><p>[Function](./Function-Function) 或结构字段输入</p></td>
+     <td><p>AddEmbeddedText() / WithEmbeddedTexts(); AddEmbeddingList() / WithEmbeddingLists()</p></td>
+     <td><p>std::string 或 EmbeddingList</p></td>
+     <td><p>对受支持的函数使用嵌入文本，对结构字段 ANN 搜索使用嵌入列表。</p></td>
+   </tr>
+</table>
+
+- `SetSkipRLS(bool skip_rls)`
+
+    设置是否为此请求绕过行级安全强制执行。
+
+- `WithSkipRLS(bool skip_rls)`
+
+    设置是否为此请求绕过行级安全强制执行。
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    设置此请求的应用级行级安全主体。
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    设置此请求的应用级行级安全主体。
+
+- `AddFunctionChain(const FunctionChain& function_chain)`
+
+    添加一个重新排序函数链。函数链和 rerank 不能同时使用。请参阅 [FunctionChain](./FunctionChain-FunctionChain)。
+
+- `SetFunctionChains(std::vector<FunctionChain>&& function_chains)`
+
+    设置应用于混合搜索结果的重新排序函数链。函数链和 rerank 不能同时使用。
+
+- `WithFunctionChains(std::vector<FunctionChain>&& function_chains)`
+
+    设置应用于混合搜索结果的重新排序函数链。函数链和 rerank 不能同时使用。
 
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 返回一个状态，指示操作是否成功。
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-这是一个模板类，表示单个字段的列式数据。具体别名涵盖所有支持的数据类型。通过 `InsertRequest::WithRowsData()` 插入数据，或通过 `QueryResults::OutputField()` 和 `SingleResult::OutputField()` 读取查询/search 结果时，会使用具体类型的实例。
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+字段负载使用 [FieldData](./Vector-FieldData)、其具体别名和 `FieldDataPtr`。有关模板方法、数组和二进制特化以及支持的负载形式，请参阅该页面。
 
 ### EmbeddingList\{#embeddinglist}
 
-此类包含一个或多个相同类型的查询向量，用作 `SearchRequest`、`SubSearchRequest` 或通过 `AddEmbeddingList()` 进行结构字段 ANN 搜索时的目标向量。通过调用 Add*/Set* 方法构建 `EmbeddingList`，然后将其传递给 `SearchRequestBase::AddEmbeddingList()`。
-
-```c++
-EmbeddingList list;
-```
-
-**方法：**
-
-**读取方法：**
-
-- `FieldDataPtr TargetVectors() const`
-
-    返回包含所有向量的底层字段数据。
-
-- `size_t Count() const`
-
-    返回已添加的向量数量。
-
-- `int64_t Dim() const`
-
-    返回向量维度。对于嵌入文本模式，该值为 `0`。
-
-**单向量添加方法：**
-
-- `Status AddFloatVector(const FloatVecFieldData::ElementT& vector)`
-
-    追加一个稠密浮点向量。
-
-- `Status AddBinaryVector(const std::string& vector)`
-
-    追加一个二进制向量。字符串重载会将字符串转换为二进制字节。
-
-- `Status AddBinaryVector(const BinaryVecFieldData::ElementT& vector)`
-
-    追加一个二进制向量。字符串重载会将字符串转换为二进制字节。
-
-- `Status AddSparseVector(const SparseFloatVecFieldData::ElementT& vector)`
-
-    从索引-值数据或支持的 JSON 表示形式追加一个稀疏向量。
-
-- `Status AddSparseVector(const nlohmann::json& vector)`
-
-    从索引-值数据或支持的 JSON 表示形式追加一个稀疏向量。
-
-- `Status AddFloat16Vector(const Float16VecFieldData::ElementT& vector)`
-
-    追加一个 float16 向量。浮点向量重载会将数值转换为 float16。
-
-- `Status AddFloat16Vector(const std::vector<float>& vector)` — 自动将 float 转换为 float16
-
-    追加一个 float16 向量。浮点向量重载会将数值转换为 float16。
-
-- `Status AddBFloat16Vector(const BFloat16VecFieldData::ElementT& vector)`
-
-    追加一个 bfloat16 向量。浮点向量重载会将数值转换为 bfloat16。
-
-- `Status AddBFloat16Vector(const std::vector<float>& vector)` — 自动将 float 转换为 bfloat16
-
-    追加一个 bfloat16 向量。浮点向量重载会将数值转换为 bfloat16。
-
-- `Status AddInt8Vector(const Int8VecFieldData::ElementT& vector)`
-
-    追加一个稠密 int8 向量。
-
-- `Status AddEmbeddedText(const std::string& text)` — 用于 BM25 文本嵌入
-
-    为支持的文本嵌入函数（例如 BM25）追加文本。
-
-**批量设置方法（重置列表）：**
-
-- `Status SetFloatVectors(std::vector<FloatVecFieldData::ElementT>&& vectors)`
-
-    使用稠密浮点向量替换当前列表。
-
-- `Status SetBinaryVectors(const std::vector<std::string>& vectors)`
-
-    使用二进制向量替换当前列表。
-
-- `Status SetBinaryVectors(std::vector<BinaryVecFieldData::ElementT>&& vectors)`
-
-    使用二进制向量替换当前列表。
-
-- `Status SetSparseVectors(std::vector<SparseFloatVecFieldData::ElementT>&& vectors)`
-
-    使用稀疏向量替换当前列表。
-
-- `Status SetSparseVectors(const std::vector<nlohmann::json>& vectors)`
-
-    使用稀疏向量替换当前列表。
-
-- `Status SetFloat16Vectors(std::vector<Float16VecFieldData::ElementT>&& vectors)`
-
-    使用 float16 向量替换当前列表；适用时会转换 float 输入。
-
-- `Status SetFloat16Vectors(const std::vector<std::vector<float>>& vectors)` — 自动转换
-
-    使用 float16 向量替换当前列表；适用时会转换 float 输入。
-
-- `Status SetBFloat16Vectors(std::vector<BFloat16VecFieldData::ElementT>&& vectors)`
-
-    使用 bfloat16 向量替换当前列表；适用时会转换 float 输入。
-
-- `Status SetBFloat16Vectors(const std::vector<std::vector<float>>& vectors)` — 自动转换
-
-    使用 bfloat16 向量替换当前列表；适用时会转换 float 输入。
-
-- `Status SetInt8Vectors(std::vector<Int8VecFieldData::ElementT>&& vectors)`
-
-    使用稠密 int8 向量替换当前列表。
-
-- `Status SetEmbeddedTexts(std::vector<std::string>&& texts)` — 用于 BM25 文本嵌入
-
-    使用受支持嵌入函数的文本输入替换当前列表。
+请参阅 [EmbeddingList](./Vector-EmbeddingList)。
 
 ### SearchResults\{#searchresults}
 
@@ -390,7 +388,7 @@ EmbeddingList list;
 
 此类通过在 `SearchResponse` 或 `HybridSearchResponse` 上调用 `Results()` 返回。
 
-```c++
+```cpp
 SearchResults();
 explicit SearchResults(std::vector<SingleResult>&& results);
 ```
@@ -405,11 +403,41 @@ explicit SearchResults(std::vector<SingleResult>&& results);
 
     每个查询向量的召回率值。仅当在将 `enable_recall_calculation` 设置为 `true` 的 Zilliz Cloud 实例上运行搜索时才会填充。否则，该向量为空。
 
+#### SearchResponse 统计信息\{#searchresponse-statistics}
+
+`HybridSearchResponse` 对象提供执行统计信息，用于描述搜索的成本。
+
+**方法：**
+
+- `int64_t Cost() const`
+
+    返回搜索的执行成本（以成本单位计），未报告时为 -1。
+
+- `int64_t ScannedRemoteBytes() const`
+
+    返回从远程存储扫描的字节数。
+
+- `int64_t ScannedTotalBytes() const`
+
+    返回扫描的总字节数。
+
+- `float CacheHitRatio() const`
+
+    返回缓存命中率，值介于 0.0 和 1.0 之间。
+
+- `uint64_t SessionTs() const`
+
+    返回搜索的会话时间戳，用于保证会话内的一致性。
+
+- `const AggregationBuckets& AggregationBuckets() const`
+
+    返回按搜索查询分组的聚合桶。外层向量遵循查询顺序；没有桶的查询会保留空的内层向量，使其索引与搜索请求保持一致。请参阅 [SearchAggregation](./Vector-SearchAggregation)。
+
 #### SingleResult\{#singleresult}
 
 `SingleResult` 包含一个查询向量的 top-k 个命中结果，包括分数、主键和请求的输出字段。`SearchResults` 是包含这些按查询结果的外部 Collection。
 
-```c++
+```cpp
 struct SingleResult {
     SingleResult(const std::string& pk_name, const std::string& score_name,
                  std::vector<FieldDataPtr>&& output_fields,
@@ -439,7 +467,7 @@ using SingleResultPtr = std::shared_ptr<SingleResult>;
 
 - `FieldDataPtr OutputField(const std::string& name) const`
 
-    按名称返回一个请求的输出字段；模板重载会将其转换为所请求的具体 FieldData 类型。
+    按名称返回一个所请求的输出字段；模板重载会将其转换为所请求的具体 [FieldData](./Vector-FieldData) 类型。
 
 - `const std::vector<FieldDataPtr>& OutputFields() const`
 
@@ -461,11 +489,27 @@ using SingleResultPtr = std::shared_ptr<SingleResult>;
 
     返回此结果中的命中数量。
 
+- `Status OutputHighlightResult(int i, HighlightResults& result) const`
+
+    返回一行的突出显示结果。如果索引超出范围，则返回 `INVALID_ARGUMENT`。
+
+- `SingleResult& WithHighlightResults(std::vector<HighlightResults>&& highlight_results)`
+
+    设置此搜索结果各字段的突出显示结果。
+
+- `void Clear()`
+
+    清除结果数据。
+
+- `Status FilterRows(const std::vector<uint64_t>& keep_indices)`
+
+    仅保留索引位于 `keep_indices` 中的行，丢弃其余行。用于搜索迭代器的客户端分页过滤器。
+
 **错误处理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    当请求构建、传输或响应处理失败时抛出。请检查异常消息或返回的 Status 以了解失败详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。
 
 #### 输出字段类型\{#output-field-types}
 
@@ -477,7 +521,7 @@ using SingleResultPtr = std::shared_ptr<SingleResult>;
 
 演示如何通过 C++ SDK 使用 HybridSearch()。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 util::CheckStatus(client->Connect(connect_param));

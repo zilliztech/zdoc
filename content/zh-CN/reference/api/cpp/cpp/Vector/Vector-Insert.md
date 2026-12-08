@@ -1,5 +1,5 @@
 ---
-title: "Insert() | Cloud"
+title: "Insert() | C++"
 slug: /cpp/cpp/Vector-Insert
 sidebar_label: "Insert()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "向 Collection 中插入数据。您可以输入基于列的数据或基于行的数据。 | Cloud"
+description: "向 Collection 中插入数据。您可以输入基于列的数据或基于行的数据。 | C++"
 type: docx
 token: MI1HdCRUbo7J60xbMsic3P9qnIb
 sidebar_position: 4
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Insert()
 
 向 Collection 中插入数据。您可以输入基于列的数据或基于行的数据。
 
-```c++
+```cpp
 Status Insert(const InsertRequest& request, InsertResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = InsertRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -55,17 +52,33 @@ auto request = InsertRequest()
 
     设置目标 Database 名称；如果该名称为空，则使用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称；如果该名称为空，则使用默认 Database。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     设置 Collection 的名称。
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    设置 Collection 名称。
+
 - `WithPartitionName(const std::string& partition_name)`
+
+    设置 Partition 名称。如果 Partition 名称为空，将使用默认 Partition。
+
+- `SetPartitionName(const std::string& partition_name)`
 
     设置 Partition 名称。如果 Partition 名称为空，将使用默认 Partition。
 
 - `WithColumnsData(std::vector<FieldDataPtr>&& columns_data)`
 
     通过流式接口设置字段数据。不可同时设置 ColumnsData 和 RowsData。
+
+- `SetColumnsData(std::vector<FieldDataPtr>&& columns_data)`
+
+    设置字段数据。不能同时设置 ColumnsData 和 RowsData。
 
 - `AddColumnData(const FieldDataPtr& column_data)`
 
@@ -75,73 +88,108 @@ auto request = InsertRequest()
 
     通过流式接口设置 Entity 行数据。不可同时设置 ColumnsData 和 RowsData。
 
+- `SetRowsData(EntityRows&& rows_data)`
+
+    设置 Entity 行。不能同时设置 ColumnsData 和 RowsData。
+
 - `AddRowData(EntityRow&& row_data)`
 
-    通过流式接口添加 Entity 行数据。不可同时设置 ColumnsData 和 RowsData。
+    通过流式接口添加一个 Entity 行。不允许同时设置 ColumnsData 和 RowsData。
 
 ### 列负载类型\{#column-payload-types}
 
 Collection Schema 使用 [DataType](./Collections-DataType) 声明每个字段的逻辑类型。对于 `Insert()` 和 `Upsert()`，请通过公共基指针 `FieldDataPtr` 传入对应的列容器。
 
-| Schema DataType | 列负载类型 | C++ 表示 | 说明 |
-| --- | --- | --- | --- |
-| BOOL | BoolFieldData | bool | 布尔标量值。 |
-| INT8, INT16, INT32, INT64 | 匹配的 Int&ast;FieldData | 匹配的定宽整数 | 请选择与 Schema 类型匹配的容器。 |
-| FLOAT, DOUBLE | FloatFieldData, DoubleFieldData | float, double | 浮点标量值。 |
-| VARCHAR, JSON, GEOMETRY, TIMESTAMPTZ | VarCharFieldData 或 JSONFieldData | std::string 或 nlohmann::json | Geometry 和 timestamptz 通过字符串负载别名传输。 |
-| FLOAT_VECTOR, FLOAT16_VECTOR, BFLOAT16_VECTOR, INT8_VECTOR | 匹配的稠密向量 FieldData 类 | std::vector&lt;float&gt;、std::vector&lt;uint16_t&gt; 或 std::vector&lt;int8_t&gt; | 请选择与向量编码匹配的容器。 |
-| SPARSE_FLOAT_VECTOR, BINARY_VECTOR | SparseFloatVecFieldData, BinaryVecFieldData | std::map\<uint32_t, float> 或专用的二进制存储 | 二进制向量使用专用类。 |
-| ARRAY, STRUCT | 专用的 Array&ast;FieldData 或 StructFieldData | 特定元素的容器或数组形式的 nlohmann::json 存储 | ARRAY 声明元素类型；STRUCT 使用带有 DataType::STRUCT 的数组模板。 |
-| UNKNOWN | None | None | 无插入负载。 |
+<table>
+   <tr>
+     <th><p>Schema [DataType](./Collections-DataType)</p></th>
+     <th><p>列负载类型</p></th>
+     <th><p>C++ 表示</p></th>
+     <th><p>说明</p></th>
+   </tr>
+   <tr>
+     <td><p>BOOL</p></td>
+     <td><p>BoolFieldData</p></td>
+     <td><p>bool</p></td>
+     <td><p>布尔标量值。</p></td>
+   </tr>
+   <tr>
+     <td><p>INT8, INT16, INT32, INT64</p></td>
+     <td><p>匹配的 Int&ast;[FieldData](./Vector-FieldData)</p></td>
+     <td><p>匹配的定宽整数</p></td>
+     <td><p>选择与 Schema 类型匹配的容器。</p></td>
+   </tr>
+   <tr>
+     <td><p>FLOAT, DOUBLE</p></td>
+     <td><p>FloatFieldData, DoubleFieldData</p></td>
+     <td><p>float, double</p></td>
+     <td><p>浮点标量值。</p></td>
+   </tr>
+   <tr>
+     <td><p>VARCHAR, JSON, GEOMETRY, TIMESTAMPTZ</p></td>
+     <td><p>VarCharFieldData 或 JSONFieldData</p></td>
+     <td><p>std::string 或 nlohmann::json</p></td>
+     <td><p>Geometry 和 timestamptz 通过字符串负载别名传输。</p></td>
+   </tr>
+   <tr>
+     <td><p>FLOAT_VECTOR, FLOAT16_VECTOR, BFLOAT16_VECTOR, INT8_VECTOR</p></td>
+     <td><p>匹配的稠密向量 [FieldData](./Vector-FieldData) 类</p></td>
+     <td><p>std::vector&lt;float&gt;、std::vector&lt;uint16_t&gt; 或 std::vector&lt;int8_t&gt;</p></td>
+     <td><p>选择与向量编码匹配的容器。</p></td>
+   </tr>
+   <tr>
+     <td><p>SPARSE_FLOAT_VECTOR, BINARY_VECTOR</p></td>
+     <td><p>SparseFloatVecFieldData, BinaryVecFieldData</p></td>
+     <td><p>std::map\<uint32_t, float> 或专用二进制存储</p></td>
+     <td><p>二进制向量使用专用类。</p></td>
+   </tr>
+   <tr>
+     <td><p>ARRAY, STRUCT</p></td>
+     <td><p>专用 Array&ast;[FieldData](./Vector-FieldData) 或 StructFieldData</p></td>
+     <td><p>特定于元素的容器或数组式 nlohmann::json 存储</p></td>
+     <td><p>数组声明元素类型；结构体使用带有 [DataType](./Collections-DataType)::STRUCT 的数组模板。</p></td>
+   </tr>
+   <tr>
+     <td><p>UNKNOWN</p></td>
+     <td><p>None</p></td>
+     <td><p>None</p></td>
+     <td><p>没有插入负载。</p></td>
+   </tr>
+</table>
 
 对于具体容器 `XxxFieldData`，其指针别名 `XxxFieldDataPtr` 为 `std::shared_ptr<XxxFieldData>`。DML 请求通过 `FieldDataPtr` 接收这些值。
 
+- `SetSkipRLS(bool skip_rls)`
+
+    设置此请求是否绕过行级安全强制。
+
+- `WithSkipRLS(bool skip_rls)`
+
+    设置此请求是否绕过行级安全强制。
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    设置此请求的应用级行级安全主体。
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    设置此请求的应用级行级安全主体。
+
 **返回：**
 
-*Status*
+*[Status](./Client-Status)*
 
 返回一个状态，指示操作是否成功。
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-该模板类表示单个字段的列式数据。具体别名覆盖所有支持的数据类型。通过 `InsertRequest::WithRowsData()` 插入数据，或通过 `QueryResults::OutputField()` 和 `SingleResult::OutputField()` 读取查询/search 结果时，会使用这些具体类型的实例。
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+字段负载使用 [FieldData](./Vector-FieldData)、其具体别名和 `FieldDataPtr`。有关模板方法、数组和二进制特化以及支持的负载形式，请参见该页面。
 
 ### DmlResults\{#dmlresults}
 
 该类承载数据变更操作（插入、Upsert 或删除）的结果。可通过 `InsertResponse`、`UpsertResponse` 或 `DeleteResponse` 上的 `Results()` 访问。
 
-```c++
+```cpp
 const DmlResults& results = response.Results();
 ```
 
@@ -169,19 +217,19 @@ const DmlResults& results = response.Results();
 
 - `int64_t Cost() const`
 
-    返回操作的成本，单位为毫秒。
+    返回服务端报告的操作成本（以 VCU 计）；不可用时为 -1。
 
 **错误处理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    当请求构建、传输或响应处理失败时抛出。请检查异常消息或返回的 Status 以获取失败详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。
 
 ## 示例\{#example}
 
 演示如何使用 C++ SDK 调用 Insert()。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 util::CheckStatus(client->Connect(connect_param));

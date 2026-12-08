@@ -1,13 +1,13 @@
 ---
-title: "ListUsers() | Cloud"
+title: "ListUsers() | C++"
 slug: /cpp/cpp/Authentication-ListUsers
 sidebar_label: "ListUsers()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作返回用户名列表。 | Cloud"
+description: "此操作返回用户名列表。 | C++"
 type: docx
 token: NSvXdtRoioS4NKxdjANcGFd9nrc
 sidebar_position: 15
@@ -25,32 +25,45 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListUsers()
 
 此操作返回用户名列表。
 
-```c++
+```cpp
 Status ListUsers(const ListUsersRequest& request, ListUsersResponse& response)
 ```
 
+## 请求语法\{#request-syntax}
+
+```cpp
+auto request = ListUsersRequest();
+```
+
+**请求方法：**
+
+此请求没有构建器方法。
+
 **返回值：**
 
-包含 *ListUsersResponse* 的 *Status*
+*[Status](./Client-Status)*
 
-检查 `status.IsOk()` 以确认是否成功。
+返回一个 [Status](./Client-Status)，指示操作是否成功。用户名列表包含在响应对象中。
 
-**异常：**
+- **response** (*ListUsersResponse*)
 
-- **StatusCode**
+    - **UserNames** (*const std::vector&lt;std::string&gt;&*)
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+        获取用户名。
+
+**错误处理：**
+
+- **[Status](./Client-Status)**
+
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以了解失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

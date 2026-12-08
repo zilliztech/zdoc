@@ -1,5 +1,5 @@
 ---
-title: "CreateUser() | Cloud"
+title: "CreateUser() | C++"
 slug: /cpp/cpp/Authentication-CreateUser
 sidebar_label: "CreateUser()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "使用用户名和密码创建用户以登录 Milvus。 | Cloud"
+description: "使用用户名和密码创建用户以登录 Milvus。 | C++"
 type: docx
 token: InqLdJ931o15yIxpt1bcfYFinAf
 sidebar_position: 5
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # CreateUser()
 
 使用用户名和密码创建用户以登录 Milvus。
 
-```c++
+```cpp
 Status CreateUser(const CreateUserRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = CreateUserRequest()
     .WithUserName(name)
     .WithPassword(password)
@@ -51,7 +48,15 @@ auto request = CreateUserRequest()
 
     设置用户的名称。
 
+- `SetUserName(const std::string& name)`
+
+    设置用户的名称。
+
 - `WithPassword(const std::string& password)`
+
+    设置用户的密码。
+
+- `SetPassword(const std::string& password)`
 
     设置用户的密码。
 
@@ -59,23 +64,27 @@ auto request = CreateUserRequest()
 
     设置用户的描述。
 
+- `SetDescription(const std::string& description)`
+
+    设置用户的描述。
+
 **返回：**
 
-*Status*
+*[Status](./Client-Status)*
 
 返回用于指示操作是否成功的状态。
 
 **错误处理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    当请求构建、传输或响应处理失败时抛出。请检查异常消息或返回的 Status，以获取失败详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以了解失败详情。
 
 ## 示例\{#example}
 
 演示如何通过 C++ SDK 使用 CreateUser()。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 util::CheckStatus(client->Connect(connect_param));

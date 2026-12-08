@@ -1,5 +1,5 @@
 ---
-title: "GetRestoreSnapshotState() | Cloud"
+title: "GetRestoreSnapshotState() | C++"
 slug: /cpp/cpp/Snapshots-GetRestoreSnapshotState
 sidebar_label: "GetRestoreSnapshotState()"
 beta: ON REQUEST
@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "此操作会获取恢复快照作业的状态。可使用该操作轮询恢复进度和失败原因。 | Cloud"
+description: "此操作会获取恢复快照作业的状态。可使用该操作轮询恢复进度和失败原因。 | C++"
 type: docx
 token: Utu5dQE8Eo1zD0xdoJccCAx0nnf
 sidebar_position: 4
@@ -25,58 +25,53 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetRestoreSnapshotState()
 
 此操作会获取恢复快照作业的状态。可使用该操作轮询恢复进度和失败原因。
 
-```c++
+```cpp
 Status GetRestoreSnapshotState(const GetRestoreSnapshotStateRequest& request, GetRestoreSnapshotStateResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::GetRestoreSnapshotStateRequest()
-    .WithDatabaseName("default")
-    .WithCollectionName("book_restored")
-    .WithSnapshotName("snapshot_20260617")
     .WithJobID(job_id);
 ```
 
 **请求方法：**
 
-- `WithDatabaseName(const std::string& db_name)`
-
-    设置 Database 名称。
-
-- `WithCollectionName(const std::string& collection_name)`
-
-    设置目标 Collection 名称。
-
-- `WithSnapshotName(const std::string& snapshot_name)`
-
-    设置快照名称。
-
 - `WithJobID(int64_t job_id)`
 
     设置要轮询的恢复快照作业的 ID。
 
+- `SetJobID(int64_t job_id)`
+
+    设置恢复作业的标识符。
+
 **返回：**
 
-*Status*
+*[Status](./Client-Status)*
 
-**异常：**
+返回一个 [Status](./Client-Status)，指示操作是否成功。恢复作业信息包含在响应对象中。
 
-- **std::exception**
+- **response** (*GetRestoreSnapshotStateResponse*)
 
-    如果无法发送请求或无法解析响应，则会抛出此异常。
+    - **JobInfo** (*const RestoreSnapshotJobInfo&*)
+
+        获取恢复作业的信息。
+        参见 [RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo)。
+
+**错误处理：**
+
+- **[Status](./Client-Status)**
+
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -85,9 +80,7 @@ if (!status.IsOk()) {
 }
 
 auto request = milvus::GetRestoreSnapshotStateRequest()
-    .WithDatabaseName("default")
-    .WithCollectionName("book_restored")
-    .WithSnapshotName("snapshot_20260617");
+    .WithJobID(job_id);
 milvus::GetRestoreSnapshotStateResponse response;
 status = client->GetRestoreSnapshotState(request, response);
 if (!status.IsOk()) {

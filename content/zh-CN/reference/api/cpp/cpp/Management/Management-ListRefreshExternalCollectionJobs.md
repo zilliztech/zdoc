@@ -1,5 +1,5 @@
 ---
-title: "ListRefreshExternalCollectionJobs() | Cloud"
+title: "ListRefreshExternalCollectionJobs() | C++"
 slug: /cpp/cpp/Management-ListRefreshExternalCollectionJobs
 sidebar_label: "ListRefreshExternalCollectionJobs()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "此操作会列出外部 Collection 的刷新任务。可用于检查历史或正在进行中的外部 Collection 刷新活动。 | Cloud"
+description: "此操作会列出外部 Collection 的刷新任务。可用于检查历史或正在进行中的外部 Collection 刷新活动。 | C++"
 type: docx
 token: M9b1dFp2ioszBwxqFKUcs6gYn2e
 sidebar_position: 24
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListRefreshExternalCollectionJobs()
 
 此操作会列出外部 Collection 的刷新任务。可用于检查历史或正在进行中的外部 Collection 刷新活动。
 
-```c++
+```cpp
 Status ListRefreshExternalCollectionJobs(const ListRefreshExternalCollectionJobsRequest& request, ListRefreshExternalCollectionJobsResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::ListRefreshExternalCollectionJobsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name);
@@ -50,23 +47,39 @@ auto request = milvus::ListRefreshExternalCollectionJobsRequest()
 
     设置目标 Database 名称。如果为空，则应用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称。如果为空，则使用默认 Database。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     设置要列出刷新任务的 Collection 名称。
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    设置 Collection 名称。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
-**异常：**
+返回一个 [Status](./Client-Status)，用于指示操作是否成功。刷新任务列表包含在响应对象中。
 
-- **std::exception**
+- **response** (*ListRefreshExternalCollectionJobsResponse*)
 
-    如果请求无法发送或响应无法解析，则可能引发此异常。
+    - **Jobs** (*const std::vector&lt;RefreshExternalCollectionJobInfo&gt;&*)
+
+        获取刷新任务。每个条目都是一个 `RefreshExternalCollectionJobInfo`，其成员记录在各自的页面上。
+        请参见 [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo)。
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    失败通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

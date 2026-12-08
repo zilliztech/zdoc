@@ -1,5 +1,5 @@
 ---
-title: "Get() | Cloud"
+title: "Get() | C++"
 slug: /cpp/cpp/Vector-Get
 sidebar_label: "Get()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "此操作通过主键发起查询，并返回记录列表。 | Cloud"
+description: "此操作通过主键发起查询，并返回记录列表。 | C++"
 type: docx
 token: Ve9xdWGNYobA52xfC7kcD4wMnkh
 sidebar_position: 2
@@ -25,27 +25,25 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Get()
 
 此操作通过主键发起查询，并返回记录列表。
 
-```c++
+```cpp
 Status Get(const GetRequest& request, GetResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
     .WithPartitionNames(partition_names)
     .WithOutputFields(output_field_names)
     .WithConsistencyLevel(consistency_level)
-    .WithIDs(id_array);
+    .WithIDs(id_array)
+    .AddExtraParam(key, value);
 ```
 
 **请求方法：**
@@ -54,19 +52,35 @@ auto request = GetRequest()
 
     设置目标 Database 名称。若未指定，则使用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称；若为空，则使用默认 Database。
+
 - `WithCollectionName(const std::string& collection_name)`
+
+    设置 Collection 名称。
+
+- `SetCollectionName(const std::string& collection_name)`
 
     设置 Collection 名称。
 
 - `WithPartitionNames(std::set<std::string>&& partition_names)`
 
-    设置 Partition 名称。若未指定，则使用默认 Partition。
+    设置 Partition 名称。如果 Partition 名称为空，则查询整个 Collection。
+
+- `SetPartitionNames(std::set<std::string>&& partition_names)`
+
+    设置 Partition 名称。如果 Partition 名称为空，则查询整个 Collection。
 
 - `AddPartitionName(const std::string& partition_name)`
 
     添加一个 Partition 名称。
 
 - `WithOutputFields(std::set<std::string>&& output_field_names)`
+
+    设置输出字段名称。
+
+- `SetOutputFields(std::set<std::string>&& output_field_names)`
 
     设置输出字段名称。
 
@@ -78,56 +92,61 @@ auto request = GetRequest()
 
     设置一致性级别。
 
+- `SetConsistencyLevel(::milvus::ConsistencyLevel consistency_level)`
+
+    设置一致性级别。
+
 - `WithIDs(std::vector<int64_t>&& id_array)`
 
-    设置 ID 数组。
+    设置整数 ID 数组。
+
+- `SetIDs(std::vector<int64_t>&& id_array)`
+
+    设置 ID 数组。注意：此方法会重置 ID 数组。
+
+- `WithIDs(std::vector<std::string>&& id_array)`
+
+    设置字符串 ID 数组。
+
+- `SetIDs(std::vector<std::string>&& id_array)`
+
+    设置 ID 数组。注意：此方法会重置 ID 数组。
+
+- `SetSkipRLS(bool skip_rls)`
+
+    设置此请求是否绕过行级安全强制执行。
+
+- `WithSkipRLS(bool skip_rls)`
+
+    设置此请求是否绕过行级安全强制执行。
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    设置此请求的应用级行级安全主体。
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    设置此请求的应用级行级安全主体。
+
+- `AddExtraParam(const std::string& key, const std::string& value)`
+
+    添加一个对底层查询生效的额外参数，例如 `"time_fields"`。
 
 **返回值：**
 
-包含 *GetResponse* 的 *Status*
+*[Status](./Client-Status)* 与 *GetResponse*
 
 检查 `status.IsOk()` 以确认操作是否成功。
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-这是一个表示单个字段列式数据的模板类。具体别名涵盖所有支持的数据类型。通过 `InsertRequest::WithRowsData()` 插入数据，或通过 `QueryResults::OutputField()` 和 `SingleResult::OutputField()` 读取查询/search 结果时，会使用这些具体类型的实例。
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+字段负载使用 [FieldData](./Vector-FieldData)、其具体别名和 `FieldDataPtr`。有关模板方法、数组和二进制特化以及支持的负载形式，请参阅该页面。
 
 ### QueryResults\{#queryresults}
 
 此类保存 `Query()` 调用返回的列式结果数据。可通过 `QueryResponse` 对象上的 `Results()` 访问。
 
-```c++
+```cpp
 const QueryResults& results = response.Results();
 ```
 
@@ -157,6 +176,14 @@ const QueryResults& results = response.Results();
 
     返回的行数。当查询使用 `count(*)` 时，返回聚合计数。
 
+- `const std::vector<std::vector<int64_t>>& ElementIndices() const`
+
+    每行对应的元素索引。每个内部列表保存 Entity 中与 `element_filter` 查询匹配的元素的偏移量；普通查询会将其留空。查询迭代器则会将每个 Entity 展开为每个匹配元素一行，并附加一个 `offset` 列，因此其交付的页面不包含元素索引。
+
+- `void Clear()`
+
+    清除结果数据。
+
 #### GetResponse 统计信息\{#getresponse-statistics}
 
 `GetResponse` 对象提供用于说明操作开销的执行统计信息。
@@ -165,7 +192,7 @@ const QueryResults& results = response.Results();
 
 - `int64_t Cost() const`
 
-    返回操作开销，单位为毫秒。
+    返回操作的执行成本，以成本单位计；未报告时为 -1。
 
 - `int64_t ScannedRemoteBytes() const`
 
@@ -179,24 +206,49 @@ const QueryResults& results = response.Results();
 
     返回缓存命中率，值为 0.0 到 1.0。
 
-**异常：**
+- `uint64_t SessionTs() const`
 
-- **StatusCode**
+    返回用于一致性读取的会话时间戳。
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+**错误处理：**
+
+- **[Status](./Client-Status)**
+
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参阅 [Status](./Client-Status)。
 
 ## 字段数据类型别名\{#field-data-type-aliases}
 
-| 类别 | 具体类型 | 表示形式和说明 |
-| --- | --- | --- |
-| 标量 | BoolFieldData, Int8FieldData, Int16FieldData, Int32FieldData, Int64FieldData, FloatFieldData, DoubleFieldData, VarCharFieldData, JSONFieldData, GeometryFieldData, TimestamptzFieldData | FieldData&lt;T, DataType::...&gt; 的别名。Geometry 使用 WKT 字符串；timestamptz 使用 ISO-8601 字符串。 |
-| 向量 | FloatVecFieldData, Float16VecFieldData, BFloat16VecFieldData, Int8VecFieldData, SparseFloatVecFieldData, BinaryVecFieldData | 稠密和稀疏向量容器。BinaryVecFieldData 是带有字符串转换辅助方法的派生类。 |
-| 数组和结构体 | ArrayBoolFieldData, ArrayInt8FieldData, ArrayInt16FieldData, ArrayInt32FieldData, ArrayInt64FieldData, ArrayFloatFieldData, ArrayDoubleFieldData, ArrayVarCharFieldData, StructFieldData | ArrayFieldData&lt;T, Et&gt; 的别名；每个 Entity 行都是一个向量。结构体值使用 JSON 存储。 |
-| 共享指针 | XxxFieldDataPtr | 每种具体字段数据类型都有一个对应的 std::shared_ptr&lt;XxxFieldData&gt; 别名。 |
+<table>
+   <tr>
+     <th><p>类别</p></th>
+     <th><p>具体类型</p></th>
+     <th><p>表示形式和说明</p></th>
+   </tr>
+   <tr>
+     <td><p>标量</p></td>
+     <td><p>BoolFieldData, Int8FieldData, Int16FieldData, Int32FieldData, Int64FieldData, FloatFieldData, DoubleFieldData, VarCharFieldData, JSONFieldData, GeometryFieldData, TimestamptzFieldData</p></td>
+     <td><p>为 [FieldData](./Vector-FieldData)\<T, [DataType](./Collections-DataType)::…> 的别名。Geometry 使用 WKT 字符串；timestamptz 使用 ISO-8601 字符串。</p></td>
+   </tr>
+   <tr>
+     <td><p>向量</p></td>
+     <td><p>FloatVecFieldData, Float16VecFieldData, BFloat16VecFieldData, Int8VecFieldData, SparseFloatVecFieldData, BinaryVecFieldData</p></td>
+     <td><p>稠密和稀疏向量容器。BinaryVecFieldData 是提供字符串转换辅助函数的派生类。</p></td>
+   </tr>
+   <tr>
+     <td><p>数组和结构体</p></td>
+     <td><p>ArrayBoolFieldData, ArrayInt8FieldData, ArrayInt16FieldData, ArrayInt32FieldData, ArrayInt64FieldData, ArrayFloatFieldData, ArrayDoubleFieldData, ArrayVarCharFieldData, StructFieldData</p></td>
+     <td><p>ArrayFieldData&lt;T, Et&gt; 的别名；每个 Entity 行都是一个向量。结构体值使用 JSON 存储。</p></td>
+   </tr>
+   <tr>
+     <td><p>共享指针</p></td>
+     <td><p>XxxFieldDataPtr</p></td>
+     <td><p>每个具体字段数据类型都有一个对应的 std::shared_ptr&lt;XxxFieldData&gt; 别名。</p></td>
+   </tr>
+</table>
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

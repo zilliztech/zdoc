@@ -1,13 +1,13 @@
 ---
-title: "AlterDatabaseProperties() | Cloud"
+title: "AlterDatabaseProperties() | C++"
 slug: /cpp/cpp/Database-AlterDatabaseProperties
 sidebar_label: "AlterDatabaseProperties()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作用于修改 Database 属性。 | Cloud"
+description: "此操作会修改 Database 属性。 | C++"
 type: docx
 token: XPsfdhNDhopm2Ux7HKncEtZonjh
 sidebar_position: 1
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AlterDatabaseProperties()
 
 此操作用于修改 Database 属性。
 
-```c++
+```cpp
 Status AlterDatabaseProperties(const AlterDatabasePropertiesRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = AlterDatabasePropertiesRequest()
     .WithDatabaseName(db_name)
     .WithProperties(properties);
@@ -50,9 +47,17 @@ auto request = AlterDatabasePropertiesRequest()
 
     设置目标 Database 名称。若未指定，则使用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称。若为空，则使用默认 Database。
+
 - `WithProperties(std::unordered_map<std::string, std::string>&& properties)`
 
     设置该 Database 需要修改的属性。可用的 Database 属性请参见[此页面](https://milvus.io/docs/manage_databases.md#Manage-database-properties)。
+
+- `SetProperties(std::unordered_map<std::string, std::string>&& properties)`
+
+    设置该 Database 需要修改的属性。
 
 - `AddProperty(const std::string& key, const std::string& property)`
 
@@ -60,19 +65,19 @@ auto request = AlterDatabasePropertiesRequest()
 
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 检查 `status.IsOk()` 以确认操作是否成功。
 
-**异常：**
+**错误处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

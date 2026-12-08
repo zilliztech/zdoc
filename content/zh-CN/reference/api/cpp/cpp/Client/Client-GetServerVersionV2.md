@@ -1,13 +1,13 @@
 ---
-title: "GetServerVersionV2() | Cloud"
+title: "GetServerVersionV2() | C++"
 slug: /cpp/cpp/Client-GetServerVersionV2
 sidebar_label: "GetServerVersionV2()"
 beta: false
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作用于返回 Milvus 服务器版本。当请求设置了 `WithDetail(true)` 时，响应还会包含服务器的构建时间、git commit、Go 版本和部署模式。 | Cloud"
+description: "此操作用于返回 Milvus 服务器版本。当请求设置了 `WithDetail(true)` 时，响应还会包含服务器的构建时间、git commit、Go 版本和部署模式。 | C++"
 type: docx
 token: EVSGdMtnqoaLzixGFkfcrdCHnNe
 sidebar_position: 9
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetServerVersionV2()
 
 此操作用于返回 Milvus 服务器版本。当请求设置了 `WithDetail(true)` 时，响应还会包含服务器的构建时间、git commit、Go 版本和部署模式。
 
-```c++
+```cpp
 Status GetServerVersionV2(const GetServerVersionRequest& request, GetServerVersionResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetServerVersionRequest()
     .WithDetail(detail);
 ```
@@ -49,9 +46,13 @@ auto request = GetServerVersionRequest()
 
     当设为 `true` 时，响应还会包含服务器的构建时间、git commit、Go 版本和部署模式。
 
+- `SetDetail(bool detail)`
+
+    当设为 `true` 时，响应还会包含服务器的构建时间、git commit、Go 版本和部署模式。
+
 **返回值：**
 
-包含 *GetServerVersionResponse* 的 *Status*
+返回 *[Status](./Client-Status)* 及 *GetServerVersionResponse*
 
 请检查 `status.IsOk()` 以确认操作是否成功。
 
@@ -79,15 +80,15 @@ auto request = GetServerVersionRequest()
 
     返回服务器的部署模式。当请求设置了 `WithDetail(true)` 时，会填充此值。
 
-**异常：**
+**错误处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    请检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以了解失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

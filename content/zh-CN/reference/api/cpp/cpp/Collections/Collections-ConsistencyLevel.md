@@ -1,13 +1,13 @@
 ---
-title: "ConsistencyLevel | Cloud"
+title: "ConsistencyLevel | C++"
 slug: /cpp/cpp/Collections-ConsistencyLevel
 sidebar_label: "ConsistencyLevel"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此枚举用于控制搜索和查询操作的数据可见性保证。您可以通过 `SearchRequest:WithConsistencyLevel()` 或 `QueryRequest::WithConsistencyLevel()` 按请求设置一致性级别，也可以通过 `CreateCollectionRequest::WithConsistencyLevel()` 设置 Collection 的默认一致性级别。 | Cloud"
+description: "此枚举用于控制搜索和查询操作的数据可见性保证。您可以通过 `SearchRequest:WithConsistencyLevel()` 或 `QueryRequest::WithConsistencyLevel()` 按请求设置一致性级别，也可以通过 `CreateCollectionRequest::WithConsistencyLevel()` 将一致性级别设置为 Collection 的默认值。 | C++"
 type: docx
 token: PSxodxjuFo7SZFxP9qZc09ELn5c
 sidebar_position: 12
@@ -25,14 +25,11 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ConsistencyLevel
 
 此枚举用于控制搜索和查询操作的数据可见性保证。您可以通过 `SearchRequest::WithConsistencyLevel()` 或 `QueryRequest::WithConsistencyLevel()` 按请求设置一致性级别，也可以通过 `CreateCollectionRequest::WithConsistencyLevel()` 设置 Collection 的默认一致性级别。
 
-```c++
+```cpp
 enum class ConsistencyLevel {
     NONE      = -1,
     STRONG    = 0,
@@ -42,7 +39,7 @@ enum class ConsistencyLevel {
 };
 ```
 
-**取值：**
+**常量：**
 
 - **NONE** (-1)
 
@@ -66,7 +63,7 @@ enum class ConsistencyLevel {
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <milvus/MilvusClientV2.h>
 #include <milvus/types/ConsistencyLevel.h>

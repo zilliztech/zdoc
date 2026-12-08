@@ -1,13 +1,13 @@
 ---
-title: "DropSnapshot() | Cloud"
+title: "DropSnapshot() | C++"
 slug: /cpp/cpp/Snapshots-DropSnapshot
 sidebar_label: "DropSnapshot()"
 beta: ON REQUEST
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作删除快照。可使用此操作移除不再需要的快照。 | Cloud"
+description: "此操作删除快照。可使用此操作移除不再需要的快照。 | C++"
 type: docx
 token: M582dy1WyoYIbuxtun0cEc8ln3d
 sidebar_position: 3
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # DropSnapshot()
 
 此操作删除快照。可使用此操作移除不再需要的快照。
 
-```c++
+```cpp
 Status DropSnapshot(const DropSnapshotRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::DropSnapshotRequest()
     .WithDatabaseName("default")
     .WithCollectionName("book")
@@ -51,27 +48,39 @@ auto request = milvus::DropSnapshotRequest()
 
     设置 Database 名称。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     设置 Collection 名称。
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    设置目标 Collection 名称。
 
 - `WithSnapshotName(const std::string& snapshot_name)`
 
     设置要删除的快照名称。
 
+- `SetSnapshotName(const std::string& snapshot_name)`
+
+    设置目标快照名称。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
-**异常：**
+**错误处理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    如果请求无法发送或响应无法解析，可能会抛出此异常。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -88,5 +97,3 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 ```
-
-{/* category: Snapshots; action: CREATE; addedSince: v3.0.x */}

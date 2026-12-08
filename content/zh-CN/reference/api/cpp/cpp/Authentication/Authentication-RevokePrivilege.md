@@ -1,13 +1,13 @@
 ---
-title: "RevokePrivilege() | Cloud"
+title: "RevokePrivilege() | C++"
 slug: /cpp/cpp/Authentication-RevokePrivilege
 sidebar_label: "RevokePrivilege()"
 beta: false
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作会撤销角色在特定对象上的权限。 | Cloud"
+description: "此操作会撤销角色在特定对象上的权限。 | C++"
 type: docx
 token: IA1jdFAQ7ooZj5xkQT8cz6H3ndb
 sidebar_position: 25
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # RevokePrivilege()
 
 此操作会撤销角色在特定对象上的权限。
 
-```c++
+```cpp
 Status RevokePrivilege(const RevokePrivilegeRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = RevokePrivilegeRequest()
     .WithRoleName(name)
     .WithObjectType(object_type)
@@ -53,37 +50,57 @@ auto request = RevokePrivilegeRequest()
 
     设置角色的名称。
 
+- `SetRoleName(const std::string& name)`
+
+    设置角色的名称。
+
 - `WithObjectType(const std::string& object_type)`
 
     设置目标对象的类型，例如 `Collection` 或 `Global`。
+
+- `SetObjectType(const std::string& object_type)`
+
+    设置权限所应用对象的类型。
 
 - `WithObjectName(const std::string& object_name)`
 
     设置目标对象的名称。使用 `*` 将该权限应用于指定类型的所有对象。
 
+- `SetObjectName(const std::string& object_name)`
+
+    设置权限所应用对象的名称。
+
 - `WithPrivilege(const std::string& privilege)`
 
-    设置要撤销的权限名称。有关可用权限，请参见 [可用权限](/docs/cluster-privileges)。
+    设置要撤销的权限名称。有关可用权限，请参见 [授予权限](https://milvus.io/docs/grant_privileges.md)。
+
+- `SetPrivilege(const std::string& privilege)`
+
+    设置权限的名称。
 
 - `WithDatabaseName(const std::string& db_name)`
 
     设置目标 Database 名称。如果该值为空，则应用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置 Database 名称。
+
 **返回：**
 
-*Status*
+*[Status](./Client-Status)*
 
 检查 `status.IsOk()` 以确认是否成功。
 
-**异常：**
+**错误处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    检查 `status.Code()` 和 `status.Message()` 以了解错误详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

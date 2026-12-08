@@ -1,5 +1,5 @@
 ---
-title: "GetCompactionPlans() | Cloud"
+title: "GetCompactionPlans() | C++"
 slug: /cpp/cpp/Management-GetCompactionPlans
 sidebar_label: "GetCompactionPlans()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "此操作会获取 Collection 上某个 Compaction 作业的当前状态和合并计划。请传入 Compact() 返回的 Compaction 作业 ID。 | Cloud"
+description: "此操作会获取 Collection 上某个 Compaction 作业的当前状态和合并计划。请传入 Compact() 返回的 Compaction 作业 ID。 | C++"
 type: docx
 token: Q9LBd7Mano2Sgyx3wJUcv4YrnLc
 sidebar_position: 9
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetCompactionPlans()
 
 此操作会获取 Collection 上某个 Compaction 作业的当前状态和合并计划。请传入 Compact() 返回的 Compaction 作业 ID。
 
-```c++
+```cpp
 Status GetCompactionPlans(const GetCompactionPlansRequest& request, GetCompactionPlansResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetCompactionPlansRequest()
     .WithCompactionID(id);
 ```
@@ -49,45 +46,47 @@ auto request = GetCompactionPlansRequest()
 
     设置要查询的 Compaction 作业 ID，该 ID 由 Compact() 返回。
 
+- `SetCompactionID(int64_t id)`
+
+    设置由 Compact() 返回的 Compaction 作业 ID。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
-返回一个 Status，指示操作是否成功。Compaction 状态和合并计划包含在响应中：调用 Plans() 可获取计划列表，其中每个计划将其源 Segment 映射到合并后的目标 Segment，而调用 State() 可获取 CompactionStateCode。
+返回一个 [Status](./Client-Status)，用于指示操作是否成功。Compaction 状态和合并计划包含在响应中：调用 Plans() 可获取计划列表，其中每个 [CompactionPlan](./Management-CompactionPlan) 会将其源 Segment 映射到其输出目标；调用 State() 可获取 [CompactionStateCode](./Management-CompactionStateCode)。
 
-- **response** (*GetCompactionPlansResponse*) -
+- **response** (*GetCompactionPlansResponse*)
 
-    - **Plans** (*const CompactionPlans&*) -
+    - **Plans** (*const CompactionPlans&*)
 
-        获取 Compaction 的计划。
+        获取该 Compaction 的计划。
+        请参见 [CompactionPlan](./Management-CompactionPlan)。
 
-        - **SourceSegments** (*const std::vector&lt;int64_t&gt;&*) -
-
-            要合并的 Segment ID 数组。
-
-        - **DestinySegemnt** (*int64_t*) -
-
-            合并后新生成的 Segment ID。
-
-    - **CompactionID** (*int64_t*) -
+    - **CompactionID** (*int64_t*)
 
         获取 Compaction 的 ID。
 
-    - **State** (*CompactionStateCode*) -
+    - **State** (*CompactionStateCode*)
 
-        获取 Compaction 的状态。
+        获取该 Compaction 的状态。
+        请参见 [CompactionStateCode](./Management-CompactionStateCode)。
+
+    - **CollectionName** (*const std::string&*)
+
+        获取 Compaction 任务所属的 Collection 名称。
 
 **错误处理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    当请求构建、传输或响应处理失败时抛出。请检查异常消息或返回的 Status 以了解失败详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。
 
 ## 示例\{#example}
 
 在已连接的 MilvusClientV2 上调用 GetCompactionPlans()，以获取某个 Compaction 作业的状态和合并计划。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

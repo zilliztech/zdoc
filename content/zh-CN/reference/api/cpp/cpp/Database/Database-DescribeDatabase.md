@@ -1,13 +1,13 @@
 ---
-title: "DescribeDatabase() | Cloud"
+title: "DescribeDatabase() | C++"
 slug: /cpp/cpp/Database-DescribeDatabase
 sidebar_label: "DescribeDatabase()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作返回 Database 的描述信息，包括其属性。 | Cloud"
+description: "此操作返回 Database 的描述信息，包括其属性。 | C++"
 type: docx
 token: ZNfkd4vqOoG9RexySyicxncBnzf
 sidebar_position: 3
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # DescribeDatabase()
 
 此操作返回 Database 的描述信息，包括其属性。
 
-```c++
+```cpp
 Status DescribeDatabase(const DescribeDatabaseRequest& request, DescribeDatabaseResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = DescribeDatabaseRequest()
     .WithDatabaseName(db_name);
 ```
@@ -49,9 +46,13 @@ auto request = DescribeDatabaseRequest()
 
     设置目标 Database 名称。若未指定，则使用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称。若为空，则使用默认 Database。
+
 **返回值：**
 
-包含 *DescribeDatabaseResponse* 的 *Status*
+包含 *DescribeDatabaseResponse* 的 *[Status](./Client-Status)*
 
 检查 `status.IsOk()` 以确认操作是否成功。
 
@@ -59,7 +60,7 @@ auto request = DescribeDatabaseRequest()
 
 此类表示 Milvus Database 的元数据，通过调用 `DescribeDatabaseResponse` 对象的 `Desc()` 方法返回。
 
-```c++
+```cpp
 const DatabaseDesc& desc = response.Desc();
 ```
 
@@ -81,15 +82,15 @@ const DatabaseDesc& desc = response.Desc();
 
     Database 创建时的 UTC 时间戳（微秒）。
 
-**异常：**
+**错误处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

@@ -1,13 +1,13 @@
 ---
-title: "IndexDesc | Cloud"
+title: "IndexDesc | C++"
 slug: /cpp/cpp/Management-IndexDesc
 sidebar_label: "IndexDesc"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此类承载构建向量索引或标量索引所需的参数。将一个或多个 `IndexDesc` 对象传递给 `CreateIndexRequest:AddIndex()`。`DescribeIndex()` 还会返回 `IndexDesc` 对象（通过 `DescribeIndexResponse::Descs()`），其中包含构建进度和状态信息。 | Cloud"
+description: "此类包含构建向量索引或标量索引所需的参数。请将一个或多个 `IndexDesc` 对象传递给 `CreateIndexRequest:AddIndex()`。`DescribeIndex()` 还会返回 `IndexDesc` 对象（通过 `DescribeIndexResponse::Descs()`），其中包含构建进度和状态信息。 | C++"
 type: docx
 token: C4kSd9x2GobYZGxDTkacZsX2nlc
 sidebar_position: 13
@@ -25,14 +25,11 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # IndexDesc
 
-此类承载构建向量索引或标量索引所需的参数。将一个或多个 `IndexDesc` 对象传递给 `CreateIndexRequest::AddIndex()`。`DescribeIndex()` 还会返回 `IndexDesc` 对象（通过 `DescribeIndexResponse::Descs()`），其中包含构建进度和状态信息。
+此类包含旧版索引创建参数，以及由 `DescribeIndex()` 返回的详细索引状态。对于新的索引创建操作，请优先使用 [IndexParam](./Management-IndexParam)。
 
-```c++
+```cpp
 IndexDesc();
 IndexDesc(std::string field_name, std::string index_name,
           milvus::IndexType index_type,
@@ -51,13 +48,15 @@ IndexDesc(std::string field_name, std::string index_name,
 
 - **index_type** （*milvus::IndexType*）
 
-    用于构建索引的算法。可用值请参见 `IndexType`。
+    用于构建索引的算法。有关可用值，请参见 `IndexType`。
+    请参见 [IndexType](./Management-IndexType)。
 
 - **metric_type** （*milvus::MetricType*）
 
-    用于比较向量的距离度量。标量字段索引不需要此参数。默认值：`MetricType::INVALID`（由服务器自动确定）。可用值请参见 `MetricType`。
+    用于比较向量的距离度量。标量字段索引不需要此参数。默认值：`MetricType::INVALID`（由服务器自动确定）。有关可用值，请参见 `MetricType`。
+    请参见 [MetricType](./Management-MetricType)。
 
-## 方法\{#methods}
+**方法：**
 
 **输入方法（创建索引时使用）：**
 
@@ -97,7 +96,7 @@ IndexDesc(std::string field_name, std::string index_name,
 
 - `milvus::IndexStateCode StateCode() const`
 
-    当前构建状态：`NONE`、`UNISSUED`、`IN_PROGRESS`、`FINISHED` 或 `FAILED`。
+    当前构建状态：`NONE`、`UNISSUED`、`IN_PROGRESS`、`FINISHED`、`FAILED` 或 `RETRY`。请参见 [IndexStateCode](./Management-IndexStateCode)。
 
 - `std::string FailReason() const`
 
@@ -117,7 +116,7 @@ IndexDesc(std::string field_name, std::string index_name,
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <milvus/MilvusClientV2.h>
 using namespace milvus;

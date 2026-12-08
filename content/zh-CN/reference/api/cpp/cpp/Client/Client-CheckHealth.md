@@ -1,5 +1,5 @@
 ---
-title: "CheckHealth() | Cloud"
+title: "CheckHealth() | C++"
 slug: /cpp/cpp/Client-CheckHealth
 sidebar_label: "CheckHealth()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "此操作检查所连接的 Milvus 服务器的健康状态；响应会报告服务器是否健康，如果不健康，还会报告原因。 | Cloud"
+description: "此操作检查所连接的 Milvus 服务器的健康状态；响应会报告服务器是否健康，如果不健康，还会报告原因。 | C++"
 type: docx
 token: H8bEdNoDNoQMojxNEWKc7xIQnPb
 sidebar_position: 1
@@ -25,48 +25,55 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # CheckHealth()
 
 此操作检查所连接的 Milvus 服务器的健康状态；响应会报告服务器是否健康，如果不健康，还会报告原因。
 
-```c++
+```cpp
 Status CheckHealth(const CheckHealthRequest& request, CheckHealthResponse& response)
 ```
 
+## 请求语法\{#request-syntax}
+
+```cpp
+auto status = client->CheckHealth(request, response);
+```
+
+**请求方法：**
+
+此请求没有构建器方法。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 返回一个表示操作是否成功的状态；响应会携带健康标志，如果不健康，还会携带原因。
 
-- **response**（*CheckHealthResponse*） -
+- **response** (*CheckHealthResponse*)
 
-    - **IsHealthy**（*bool*） -
+    - **IsHealthy** (*bool*)
 
         获取 Milvus 服务器是否健康。
 
-    - **Reasons**（*const std::vector&lt;std::string&gt;&*） -
+    - **Reasons** (*const std::vector&lt;std::string&gt;&*)
 
         获取 Milvus 服务器不健康的原因。
 
-    - **QuotaStates**（*const std::vector&lt;std::string&gt;&*） -
+    - **QuotaStates** (*const std::vector&lt;std::string&gt;&*)
 
         获取导致 Milvus 服务器无法提供服务的配额状态。
 
 **错误处理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    在请求构造、传输或响应处理失败时抛出。请检查异常消息或返回的 Status 以获取失败详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以了解失败详情。
 
 ## 示例\{#example}
 
 在已连接的 MilvusClientV2 上调用 CheckHealth()，以检查服务器的健康状态并报告任何失败原因。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

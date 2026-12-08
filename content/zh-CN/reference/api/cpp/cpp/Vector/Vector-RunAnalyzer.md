@@ -1,5 +1,5 @@
 ---
-title: "RunAnalyzer() | Cloud"
+title: "RunAnalyzer() | C++"
 slug: /cpp/cpp/Vector-RunAnalyzer
 sidebar_label: "RunAnalyzer()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "运行 Analyzer。返回分析结果的 token。 | Cloud"
+description: "运行 Analyzer。返回分析结果的 token。 | C++"
 type: docx
 token: ACnNdxazbo8zRUx2zeMcmoN2nah
 sidebar_position: 7
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # RunAnalyzer()
 
 运行 Analyzer。返回分析结果的 token。
 
-```c++
+```cpp
 Status RunAnalyzer(const RunAnalyzerRequest& request, RunAnalyzerResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = RunAnalyzerRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -57,7 +54,15 @@ auto request = RunAnalyzerRequest()
 
     设置目标 Database 名称；默认为空，表示使用 MilvusClient 的 Database 名称。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称；默认为空，表示使用 MilvusClient 的 Database 名称。
+
 - `WithCollectionName(std::string collection_name)`
+
+    设置此 Collection 的名称，不能为空。
+
+- `SetCollectionName(std::string collection_name)`
 
     设置此 Collection 的名称，不能为空。
 
@@ -65,7 +70,15 @@ auto request = RunAnalyzerRequest()
 
     设置目标字段的名称，不能为空。
 
+- `SetFieldName(std::string field_name)`
+
+    设置目标字段的名称，不能为空。
+
 - `WithTexts(const std::vector<std::string>& texts)`
+
+    设置要分析的文本。
+
+- `SetTexts(const std::vector<std::string>& texts)`
 
     设置要分析的文本。
 
@@ -77,7 +90,15 @@ auto request = RunAnalyzerRequest()
 
     指定 Analyzer。
 
+- `SetAnalyzerNames(const std::vector<std::string>& names)`
+
+    指定 Analyzer。
+
 - `WithAnalyzerParams(const nlohmann::json& params)`
+
+    设置 Analyzer 参数。
+
+- `SetAnalyzerParams(const nlohmann::json& params)`
 
     设置 Analyzer 参数。
 
@@ -91,43 +112,55 @@ auto request = RunAnalyzerRequest()
 
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 返回一个状态，指示操作是否成功。
 
-- **response** (*RunAnalyzerResponse*) -
+- **response** (*RunAnalyzerResponse*)
 
-    - **Results** (*const AnalyzerResults&*) -
+    - **Results** (*const AnalyzerResults&*)
 
-        获取 Analyzer 的结果。
+        获取 Analyzer 的结果。以下成员属于 `AnalyzerResults`。
 
-        - **Tokens** (*const std::vector&lt;AnalyzerToken&gt;&*) -
+        - **Tokens** (*const std::vector&lt;AnalyzerToken&gt;&*)
 
-            设置要分析的 token。
+            设置要分析的 token。每个条目都是一个 `AnalyzerToken`，包含以下成员。
 
-            - **token_** (*std::string*) -
+            - **token_** (*std::string*)
 
-            - **start_offset_** (*int64_t*) -
+                分析后的 token 文本。
 
-            - **end_offset_** (*int64_t*) -
+            - **start_offset_** (*int64_t*)
 
-            - **position_** (*int64_t*) -
+                token 在原始文本中的起始字符偏移量。
 
-            - **position_length_** (*int64_t*) -
+            - **end_offset_** (*int64_t*)
 
-            - **hash_** (*uint32_t*) -
+                token 在原始文本中的结束字符偏移量。
+
+            - **position_** (*int64_t*)
+
+                该 token 在 token 序列中的位置。
+
+            - **position_length_** (*int64_t*)
+
+                该 token 跨越的 token 位置数量。
+
+            - **hash_** (*uint32_t*)
+
+                token 的哈希值，在请求哈希值时包含。
 
 **错误处理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    当请求构建、传输或响应处理失败时抛出。请检查异常消息或返回的 Status，以获取失败详细信息。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。
 
 ## 示例\{#example}
 
 连接 MilvusClientV2 后，请使用 RunAnalyzer()。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -139,7 +172,8 @@ auto request = milvus::RunAnalyzerRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
     .WithFieldName(field_name);
-status = client->RunAnalyzer(request);
+milvus::RunAnalyzerResponse response;
+status = client->RunAnalyzer(request, response);
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }

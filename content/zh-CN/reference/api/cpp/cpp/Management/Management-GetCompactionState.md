@@ -1,13 +1,13 @@
 ---
-title: "GetCompactionState() | Cloud"
+title: "GetCompactionState() | C++"
 slug: /cpp/cpp/Management-GetCompactionState
 sidebar_label: "GetCompactionState()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作获取 Compaction 任务的状态。 | Cloud"
+description: "此操作获取 Compaction 任务的状态。 | C++"
 type: docx
 token: G7OGdOxABoDWKMxUZDncelbanEd
 sidebar_position: 10
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetCompactionState()
 
 此操作获取 Compaction 任务的状态。
 
-```c++
+```cpp
 Status GetCompactionState(const GetCompactionStateRequest& request, GetCompactionStateResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetCompactionStateRequest()
     .WithCompactionID(id);
 ```
@@ -49,21 +46,52 @@ auto request = GetCompactionStateRequest()
 
     设置由 `Compact()` 返回的 Compaction 任务 ID。
 
+- `SetCompactionID(int64_t id)`
+
+    设置由 `Compact()` 返回的 Compaction 任务 ID。
+
 **返回：**
 
-*Status* 及 *GetCompactionStateResponse*
+*[Status](./Client-Status)*
 
-检查 `status.IsOk()` 以确认成功。
+返回一个 [Status](./Client-Status)，指示操作是否成功。响应对象中会携带 Compaction 状态。
 
-**异常：**
+- **response** (*GetCompactionStateResponse*)
 
-- **StatusCode**
+    - **State** (*const CompactionState&*)
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+        获取 Compaction 的状态。以下成员属于 `CompactionState`。
+
+        - **CompletedPlan** (*int64_t*)
+
+            已完成计划的数量。
+
+        - **ExecutingPlan** (*int64_t*)
+
+            正在执行计划的 ID。
+
+        - **FailedPlan** (*int64_t*)
+
+            失败计划的数量。
+
+        - **State** (*CompactionStateCode*)
+
+            Compaction 状态码。
+            请参见 [CompactionStateCode](./Management-CompactionStateCode)。
+
+        - **TimeoutPlan** (*int64_t*)
+
+            超时计划的数量。
+
+**错误处理：**
+
+- **[Status](./Client-Status)**
+
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -83,5 +111,5 @@ status = client->GetCompactionState(
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-std::cout << "State: " << static_cast<int>(response.State()) << std::endl;
+std::cout << "State: " << static_cast<int>(response.State().State()) << std::endl;
 ```

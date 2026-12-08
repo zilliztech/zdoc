@@ -1,5 +1,5 @@
 ---
-title: "RefreshExternalCollection() | Cloud"
+title: "RefreshExternalCollection() | C++"
 slug: /cpp/cpp/Management-RefreshExternalCollection
 sidebar_label: "RefreshExternalCollection()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "此操作会启动外部 Collection 的刷新任务。在外部数据发生变化且 Collection 元数据需要刷新后使用。 | Cloud"
+description: "此操作会启动外部 Collection 的刷新任务。在外部数据发生变化且 Collection 元数据需要刷新后使用。 | C++"
 type: docx
 token: BRFNded7LoGTfJxgz9kcq20Vnmg
 sidebar_position: 25
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # RefreshExternalCollection()
 
 此操作会启动外部 Collection 的刷新任务。在外部数据发生变化且 Collection 元数据需要刷新后使用。
 
-```c++
+```cpp
 Status RefreshExternalCollection(const RefreshExternalCollectionRequest& request, RefreshExternalCollectionResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::RefreshExternalCollectionRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -52,9 +49,17 @@ auto request = milvus::RefreshExternalCollectionRequest()
 
     设置目标 Database 名称。如果为空，则应用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称；如果为空，则使用默认 Database。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     设置要刷新的外部 Collection 名称。
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    设置 Collection 名称。
 
 - `WithExternalSource(const std::string& external_source)`
 
@@ -62,27 +67,39 @@ auto request = milvus::RefreshExternalCollectionRequest()
 
     请同时提供 `external_source` 和 `external_spec`，或同时省略两者；当两者均省略时，刷新会复用已持久化的源和规范。
 
-    在 Zilliz Cloud 上，`external_source` 接受两种方案：`volume://<volume_name>/<path>` 和 `milvus://<instance_id>/<db_name>/<collection_name>`。对于 `volume://` URI，适用上述规则。对于 `milvus://` 源，同样适用该规则——省略它时会复用已持久化的源，刷新仍会同步最新数据。
+- `SetExternalSource(const std::string& external_source)`
+
+    设置外部数据源，例如 S3 路径。
 
 - `WithExternalSpec(const nlohmann::json& external_spec)`
 
-    以 JSON 形式设置外部源规范，例如 `format`。`format` 的可选值为 `parquet`、`vortex`、`lance-table` 和 `iceberg-table`。
+    将外部源规范设置为 JSON，例如 `format`。`format` 的可选值为 `parquet`、`vortex`、`lance-table`、`iceberg-table` 和 `milvus-table`。对于 `milvus-table`，将 `external_source` 设置为 Milvus 快照元数据 JSON 路径，例如 `s3://bucket/snapshots/{collection_id}/metadata/{snapshot_id}.json`。
 
-    在 Zilliz Cloud 上，`milvus-table` 源与 `milvus://` 方案配合使用；对于 `milvus://` 源，可以省略 `format`，其默认值为 `milvus-table`。
+- `SetExternalSpec(const nlohmann::json& external_spec)`
+
+    设置外部文件规范。
 
 **返回：**
 
-*Status*
+*[Status](./Client-Status)*
 
-**异常：**
+返回一个 [Status](./Client-Status)，指示操作是否成功。刷新任务 ID 包含在响应对象中。
 
-- **std::exception**
+- **response** (*RefreshExternalCollectionResponse*)
 
-    如果请求无法发送或响应无法解析，则可能引发此异常。
+    - **JobID** (*int64_t*)
+
+        获取刷新任务标识符。
+
+**错误处理：**
+
+- **[Status](./Client-Status)**
+
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以了解失败详情。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

@@ -1,13 +1,13 @@
 ---
-title: "GetImportJobProgress() | Cloud"
+title: "GetImportJobProgress() | C++"
 slug: /cpp/cpp/DataImport-GetImportJobProgress
 sidebar_label: "GetImportJobProgress()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作用于根据任务 ID 获取批量导入任务的当前进度与状态。请在调用 `CreateImportJobs()` 后轮询该方法，以确认导入是否完成。 | Cloud"
+description: "此操作根据作业 ID 检索批量导入作业的当前进度和状态。调用 `CreateImportJobs()` 后轮询此方法，以确定导入何时完成。 | C++"
 type: docx
 token: NmxkduivloqgeXxVxOpcHydEnne
 sidebar_position: 2
@@ -25,106 +25,90 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetImportJobProgress()
 
-此操作用于根据任务 ID 获取批量导入任务的当前进度与状态。请在调用 `CreateImportJobs()` 后轮询该方法，以确认导入是否完成。
+获取批量导入作业的进度和状态。在 C++ SDK 3.0.4 或更高版本中，建议使用类型化 request/response 重载。传输行为由 [BulkImportConfig](./DataImport-BulkImportConfig) 控制。旧版 `nlohmann::json` 重载已弃用；请改用类型化 request/response 重载。
 
-```c++
-static nlohmann::json BulkImport::GetImportJobProgress(
+```cpp
+Status BulkImport::GetImportJobProgress(
     const std::string& url,
-    const std::string& job_id,
-    const std::string& db_name = "default",
-    const std::string& api_key = "")
+    const BaseDescribeImportRequest<T>& request,
+    BulkImportResponse& response,
+    const BulkImportConfig& config = BulkImportConfig{})
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
-auto resp = milvus::BulkImport::GetImportJobProgress(
-    url,
-    job_id,
-    db_name,
-    api_key);
+```cpp
+auto request = milvus::MilvusDescribeImportRequest()
+    .WithApiKey("YOUR_CLUSTER_TOKEN")
+    .WithDatabaseName("default")
+    .WithJobId(job_id);
+
+
+milvus::BulkImportResponse response;
+auto status = milvus::BulkImport::GetImportJobProgress(
+    "YOUR_CLUSTER_ENDPOINT", request, response);
 ```
 
-**参数：**
+**请求方法：**
 
-- `url` (*const std::string&*)
+- `WithApiKey(const std::string& api_key)`
 
-    **[必填]**
+    设置 REST API key。对于 Milvus，请使用 `username:password`。
 
-    Milvus 服务器的 URL，例如 `"YOUR_CLUSTER_ENDPOINT"`。
+- `SetApiKey(const std::string& api_key)`
 
-- `job_id` (*const std::string&*)
+    设置 REST API key。对于 Milvus，请使用 `username:password`。
 
-    **[必填]**
+- `WithDatabaseName(const std::string& db_name)`
 
-    待查询的导入任务 ID，可从 `CreateImportJobs()` 的响应中获取。
+    设置目标 Database。留空会选择默认 Database。
 
-- `db_name` (*const std::string&*)
+- `SetDatabaseName(const std::string& db_name)`
 
-    创建任务时指定的 Database 名称，默认值为 `"default"`。
+    设置目标 Database。留空会选择默认 Database。
 
-- `api_key` (*const std::string&*)
+- `WithJobId(const std::string& job_id)`
 
-    用于身份验证的 API 密钥。若连接 Milvus，请传入 `"username:password"`；若连接 Zilliz Cloud，请使用云 API 密钥。
+    设置要描述的导入作业。
+
+- `SetJobId(const std::string& job_id)`
+
+    设置要描述的导入作业。
 
 **返回值：**
 
-*nlohmann::json*
+*[Status](./Client-Status)*
 
-返回描述任务进度的 JSON 对象，失败时则返回 `nullptr`。该对象包含 `state`（含 `"Pending"`、`"InProgress"`、`"Completed"`、`"Failed"`）、`progress`（0–100）以及 `importedRows` 等字段。
+返回一个 [Status](./Client-Status)，指示 REST 调用是否成功。REST 信封和载荷承载在 [BulkImportResponse](./DataImport-BulkImportResponse) 中。有关其成员，请参见 [BulkImportResponse](./DataImport-BulkImportResponse)。
 
-**异常：**
+**错误处理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    当 HTTP 请求失败或无法解析响应时抛出此异常。您可以通过检查返回值中的 `nullptr` 来判断是否发生错误。
+    失败会通过返回的 [Status](./Client-Status) 报告。HTTP 传输失败和 REST 错误会产生非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()`、`response.Code()` 和 `response.Message()`。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
+#include "milvus/BulkImport.h"
+#include <iostream>
+
 auto client = milvus::MilvusClientV2::Create();
-milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "root", "Milvus"};
+milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-
-// Create a job first
-auto create_resp = milvus::BulkImport::CreateImportJobs(
-    "YOUR_CLUSTER_ENDPOINT",
-    "my_collection",
-    {"parquet-folder/1.parquet"},
-    "default",
-    "YOUR_CLUSTER_TOKEN"
-);
-
-std::string job_id = create_resp["data"]["jobId"];
-
-// Poll for progress
-while (true) {
-    auto progress_resp = milvus::BulkImport::GetImportJobProgress(
-        "YOUR_CLUSTER_ENDPOINT",
-        job_id,
-        "default",
-        "YOUR_CLUSTER_TOKEN"
-    );
-
-    if (progress_resp.is_null()) {
-        std::cout << "Failed to get progress" << std::endl;
-        break;
-    }
-
-    std::string state = progress_resp["data"]["state"];
-    int progress = progress_resp["data"]["progress"];
-    std::cout << "State: " << state << "  Progress: " << progress << "%" << std::endl;
-
-    if (state == "Completed" || state == "Failed") break;
-    std::this_thread::sleep_for(std::chrono::seconds(2));
+auto request = milvus::MilvusDescribeImportRequest()
+    .WithApiKey("YOUR_CLUSTER_TOKEN")
+    .WithJobId("import-job-id");
+milvus::BulkImportResponse response;
+status = milvus::BulkImport::GetImportJobProgress(
+    "YOUR_CLUSTER_ENDPOINT", request, response);
+if (status.IsOk() && response.Code() == 0) {
+    std::cout << response.Data().dump() << '\n';
 }
 ```

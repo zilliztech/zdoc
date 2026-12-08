@@ -1,13 +1,13 @@
 ---
-title: "RemovePrivilegesFromGroup() | Cloud"
+title: "RemovePrivilegesFromGroup() | C++"
 slug: /cpp/cpp/Authentication-RemovePrivilegesFromGroup
 sidebar_label: "RemovePrivilegesFromGroup()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作用于从权限组中移除权限。 | Cloud"
+description: "此操作用于从权限组中移除权限。 | C++"
 type: docx
 token: TCfed4TH2o0XkdxkZDPcwPTdnWG
 sidebar_position: 17
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # RemovePrivilegesFromGroup()
 
 此操作用于从权限组中移除权限。
 
-```c++
+```cpp
 Status RemovePrivilegesFromGroup(const RemovePrivilegesFromGroupRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = RemovePrivilegesFromGroupRequest()
     .WithGroupName(name)
     .WithPrivileges(privileges);
@@ -50,25 +47,37 @@ auto request = RemovePrivilegesFromGroupRequest()
 
     设置此操作的目标权限组名称。
 
+- `SetGroupName(const std::string& name)`
+
+    设置此操作的目标权限组名称。
+
 - `WithPrivileges(std::set<std::string>&& privileges)`
 
     设置要从指定组中移除的权限。
 
+- `SetPrivileges(std::set<std::string>&& privileges)`
+
+    设置要从指定组中移除的权限。
+
+- `AddPrivilege(const std::string& privilege)`
+
+    添加一个要从指定组中移除的权限。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 检查 `status.IsOk()` 以确认操作是否成功。
 
-**异常：**
+**错误处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -78,7 +87,7 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 
-privileges = {"Search", "Query"};
+std::set<std::string> privileges = {"Search", "Query"};
 status = client->RemovePrivilegesFromGroup(
     milvus::RemovePrivilegesFromGroupRequest()
        .WithGroupName(privilege_group_name)

@@ -1,13 +1,13 @@
 ---
-title: "ListPrivilegeGroups() | Cloud"
+title: "ListPrivilegeGroups() | C++"
 slug: /cpp/cpp/Authentication-ListPrivilegeGroups
 sidebar_label: "ListPrivilegeGroups()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作返回所有权限组的列表。 | Cloud"
+description: "此操作返回所有权限组的列表。 | C++"
 type: docx
 token: JzwFd9yZqozzWdxQrHjcm8jynjc
 sidebar_position: 13
@@ -25,32 +25,53 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListPrivilegeGroups()
 
 此操作返回所有权限组的列表。
 
-```c++
+```cpp
 Status ListPrivilegeGroups(const ListPrivilegeGroupsRequest& request, ListPrivilegeGroupsResponse& response)
 ```
 
+## 请求语法\{#request-syntax}
+
+```cpp
+auto request = ListPrivilegeGroupsRequest();
+```
+
+**请求方法：**
+
+此请求没有构建器方法。
+
 **返回值：**
 
-包含 *ListPrivilegeGroupsResponse* 的 *Status*
+*[Status](./Client-Status)*
 
-检查 `status.IsOk()` 以确认操作成功。
+返回一个 [Status](./Client-Status)，指示操作是否成功。权限组列表包含在响应对象中。
 
-**异常：**
+- **response** (*ListPrivilegeGroupsResponse*)
 
-- **StatusCode**
+    - **Groups** (*const std::vector&lt;PrivilegeGroupInfo&gt;&*)
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+        获取权限组的信息。每个条目都是一个 `PrivilegeGroupInfo`，包含以下成员。
+
+        - **Name** (*const std::string&*)
+
+            权限组的名称。
+
+        - **Privileges** (*const std::vector&lt;std::string&gt;&*)
+
+            此组中包含的权限名称列表。
+
+**错误处理：**
+
+- **[Status](./Client-Status)**
+
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

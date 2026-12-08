@@ -1,13 +1,13 @@
 ---
-title: "DropDatabaseProperties() | Cloud"
+title: "DropDatabaseProperties() | C++"
 slug: /cpp/cpp/Database-DropDatabaseProperties
 sidebar_label: "DropDatabaseProperties()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作用于删除 Database 的属性。 | Cloud"
+description: "此操作用于删除 Database 的属性。 | C++"
 type: docx
 token: LBSwdc3WTo0vbQxTO4uca77EnWd
 sidebar_position: 5
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # DropDatabaseProperties()
 
 此操作用于删除 Database 的属性。
 
-```c++
+```cpp
 Status DropDatabaseProperties(const DropDatabasePropertiesRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = DropDatabasePropertiesRequest()
     .WithDatabaseName(db_name)
     .WithPropertyKeys(keys);
@@ -50,9 +47,17 @@ auto request = DropDatabasePropertiesRequest()
 
     设置目标 Database 的名称。若未指定，则使用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称。如果该名称为空，则使用默认 Database。
+
 - `WithPropertyKeys(std::set<std::string>&& keys)`
 
     设置待删除的 Database 属性键。
+
+- `SetPropertyKeys(std::set<std::string>&& keys)`
+
+    设置该 Database 中要删除的键。
 
 - `AddPropertyKey(const std::string& key)`
 
@@ -60,19 +65,19 @@ auto request = DropDatabasePropertiesRequest()
 
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 检查 `status.IsOk()` 以确认操作是否成功。
 
-**异常：**
+**错误处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

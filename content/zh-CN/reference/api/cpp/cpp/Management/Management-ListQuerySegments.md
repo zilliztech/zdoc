@@ -1,5 +1,5 @@
 ---
-title: "ListQuerySegments() | Cloud"
+title: "ListQuerySegments() | C++"
 slug: /cpp/cpp/Management-ListQuerySegments
 sidebar_label: "ListQuerySegments()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "此操作用于从查询节点获取已加载 Segment 的信息。 | Cloud"
+description: "此操作用于从查询节点获取已加载 Segment 的信息。 | C++"
 type: docx
 token: J946dq9upog3BoxXTaucrrqvn4g
 sidebar_position: 17
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListQuerySegments()
 
 此操作用于从查询节点获取已加载 Segment 的信息。
 
-```c++
+```cpp
 Status ListQuerySegments(const ListQuerySegmentsRequest& request, ListQuerySegmentsResponse& response)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = ListQuerySegmentsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(name);
@@ -50,51 +47,97 @@ auto request = ListQuerySegmentsRequest()
 
     设置目标 Database 名称。如果该值为空，则使用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置在其中创建 Collection 的 Database 名称。
+
 - `WithCollectionName(const std::string& name)`
+
+    设置 Collection 名称。
+
+- `SetCollectionNames(const std::string& name)`
 
     设置 Collection 名称。
 
 **返回值：**
 
-包含 *ListQuerySegmentsResponse* 的 *Status*
+*[Status](./Client-Status)*
 
-请检查 `status.IsOk()` 以确认成功。
+返回一个 [Status](./Client-Status)，指示操作是否成功。已加载的 Segment 信息包含在响应对象中。
 
-响应中的 `Segments()` 列表包含 `QuerySegmentInfo` 值。`QuerySegmentInfo` 继承了 `SegmentInfo` 的 Segment 元数据方法，并且还提供已加载 Segment 的内存大小。
+- **response** (*ListQuerySegmentsResponse*)
 
-**SegmentInfo 方法：**
+    - **Result** (*const std::vector&lt;QuerySegmentInfo&gt;&*)
 
-- `const std::string& CollectionName() const`
+        获取 Segment 的信息。每个条目都是一个 `QuerySegmentInfo`，包含以下成员。
 
-    返回 Collection 名称。
+        - **CollectionID** (*int64_t*)
 
-- `SegmentLevel Level() const`
+            Segment 所属的 Collection ID。
 
-    返回 Segment 级别。
+        - **CollectionName** (*const std::string&*)
 
-- `int64_t StorageVersion() const`
+            Segment 所属的 Collection 名称。
 
-    返回存储版本。
+        - **IndexID** (*int64_t*)
 
-- `bool IsSorted() const`
+            Segment 的索引 ID。
 
-    返回该 Segment 是否已排序。
+        - **IndexName** (*std::string*)
 
-**QuerySegmentInfo 方法：**
+            Segment 的索引名称。
 
-- `int64_t MemSize() const`
+        - **IsSorted** (*bool*)
 
-    返回查询 Segment 的内存大小。
+            Segment 是否已排序。
 
-**异常：**
+        - **Level** (*SegmentLevel*)
 
-- **StatusCode**
+            Segment 的级别。
+            参见 SegmentLevel。
 
-    请检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+        - **MemSize** (*int64_t*)
+
+            Segment 的内存大小。
+
+        - **NodeID** (*int64_t*)
+
+            **已弃用。** 自 v2.4 起，一个 Segment 可以加载到多个节点上。请改用 `NodeIDs()`。
+
+        - **NodeIDs** (*const std::vector&lt;int64_t&gt;&*)
+
+            Segment 的节点 ID 列表。
+
+        - **PartitionID** (*int64_t*)
+
+            Segment 所属的 Partition ID。
+
+        - **RowCount** (*int64_t*)
+
+            Segment 的行数。
+
+        - **SegmentID** (*int64_t*)
+
+            Segment 的 ID。
+
+        - **State** (*SegmentState*)
+
+            Segment 的当前状态。
+            参见 SegmentState。
+
+        - **StorageVersion** (*int64_t*)
+
+            Segment 的存储版本。
+
+**错误处理：**
+
+- **[Status](./Client-Status)**
+
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详细信息。请参阅 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -112,5 +155,5 @@ status = client->ListQuerySegments(
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-std::cout << "Segment count: " << response.Segments().size() << std::endl;
+std::cout << "Segment count: " << response.Result().size() << std::endl;
 ```

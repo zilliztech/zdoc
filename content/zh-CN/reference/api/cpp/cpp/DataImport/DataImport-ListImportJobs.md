@@ -1,13 +1,13 @@
 ---
-title: "ListImportJobs() | Cloud"
+title: "ListImportJobs() | C++"
 slug: /cpp/cpp/DataImport-ListImportJobs
 sidebar_label: "ListImportJobs()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作获取与指定 Collection 关联的所有批量导入任务列表，便于审计历史及进行中的导入操作。 | Cloud"
+description: "此操作会检索与特定 Collection 关联的所有批量导入任务的列表。它适用于审计过去和进行中的导入操作。 | C++"
 type: docx
 token: Ls7kdwtuJoZfVUx1N3vc5tkznuh
 sidebar_position: 3
@@ -25,90 +25,89 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListImportJobs()
 
-此操作获取与指定 Collection 关联的所有批量导入任务列表，便于审计历史及进行中的导入操作。
+列出某个 Collection 的批量导入任务。建议在 C++ SDK 3.0.4 或更高版本中使用类型化的 request/response 重载。传输行为由 [BulkImportConfig](./DataImport-BulkImportConfig) 控制。旧版 `nlohmann::json` 重载已弃用；请改用类型化的 request/response 重载。
 
-```c++
-static nlohmann::json BulkImport::ListImportJobs(
+```cpp
+Status BulkImport::ListImportJobs(
     const std::string& url,
-    const std::string& collection_name,
-    const std::string& db_name = "default",
-    const std::string& api_key = "")
+    const BaseListImportJobsRequest<T>& request,
+    BulkImportResponse& response,
+    const BulkImportConfig& config = BulkImportConfig{})
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
-auto resp = milvus::BulkImport::ListImportJobs(
-    url,
-    collection_name,
-    db_name,
-    api_key);
+```cpp
+auto request = milvus::MilvusListImportJobsRequest()
+    .WithApiKey("YOUR_CLUSTER_TOKEN")
+    .WithDatabaseName("default")
+    .WithCollectionName("demo");
+
+milvus::BulkImportResponse response;
+auto status = milvus::BulkImport::ListImportJobs(
+    "YOUR_CLUSTER_ENDPOINT", request, response);
 ```
 
-**参数：**
+**请求方法：**
 
-- `url` (*const std::string&*)
+- `WithApiKey(const std::string& api_key)`
 
-    **[必需]**
+    设置 REST API key。对于 Milvus，请使用 `username:password`。
 
-    Milvus 服务器的 URL，例如 `"YOUR_CLUSTER_ENDPOINT"`。
+- `SetApiKey(const std::string& api_key)`
 
-- `collection_name` (*const std::string&*)
+    设置 REST API key。对于 Milvus，请使用 `username:password`。
 
-    **[必需]**
+- `WithDatabaseName(const std::string& db_name)`
 
-    要列出其导入任务的 Collection 名称。
+    设置目标 Database。留空则选择默认 Database。
 
-- `db_name` (*const std::string&*)
+- `SetDatabaseName(const std::string& db_name)`
 
-    包含该 Collection 的 Database 名称。该值默认为 `"default"`。
+    设置目标 Database。留空则选择默认 Database。
 
-- `api_key` (*const std::string&*)
+- `WithCollectionName(const std::string& collection_name)`
 
-    用于身份验证的 API key。对于 Milvus，请传入 `"username:password"`；对于 Zilliz Cloud，请使用云 API key。
+    设置要列出其导入任务的 Collection。
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    设置要列出其导入任务的 Collection。
 
 **返回值：**
 
-*nlohmann::json*
+*[Status](./Client-Status)*
 
-返回一个包含导入任务记录数组的 JSON 对象，失败时返回 `nullptr`。每条记录包含任务 ID、状态和创建时间。
+返回 [Status](./Client-Status)，用于指示 REST 调用是否成功。REST 信封和载荷承载于 [BulkImportResponse](./DataImport-BulkImportResponse) 中。有关其成员，请参见 [BulkImportResponse](./DataImport-BulkImportResponse)。
 
-**异常：**
+**错误处理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    当 HTTP 请求失败或无法解析响应时抛出此异常。您可以检查返回值是否为 `nullptr` 来判断是否发生错误。
+    失败会通过返回的 [Status](./Client-Status) 报告。HTTP 传输失败和 REST 错误会产生非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()`、`response.Code()` 和 `response.Message()`。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
+#include "milvus/BulkImport.h"
+#include <iostream>
+
 auto client = milvus::MilvusClientV2::Create();
-milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "root", "Milvus"};
+milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-
-// List all import jobs for a collection
-auto resp = milvus::BulkImport::ListImportJobs(
-    "YOUR_CLUSTER_ENDPOINT",
-    "my_collection",
-    "default",
-    "YOUR_CLUSTER_TOKEN"
-);
-
-if (!resp.is_null()) {
-    for (auto& job : resp["data"]["records"]) {
-        std::cout << "Job ID: " << job["jobId"]
-                  << "  State: " << job["state"] << std::endl;
-    }
-} else {
-    std::cout << "Failed to list import jobs" << std::endl;
+auto request = milvus::MilvusListImportJobsRequest()
+    .WithApiKey("YOUR_CLUSTER_TOKEN")
+    .WithCollectionName("demo");
+milvus::BulkImportResponse response;
+status = milvus::BulkImport::ListImportJobs(
+    "YOUR_CLUSTER_ENDPOINT", request, response);
+if (status.IsOk() && response.Code() == 0) {
+    std::cout << response.Data().dump() << '\n';
 }
 ```

@@ -1,13 +1,13 @@
 ---
-title: "SetRpcDeadlineMs() | Cloud"
+title: "SetRpcDeadlineMs() | C++"
 slug: /cpp/cpp/Client-SetRpcDeadlineMs
 sidebar_label: "SetRpcDeadlineMs()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作用于修改每次 RPC 调用的超时时间（毫秒）。 | Cloud"
+description: "此操作会修改每次 RPC 调用的超时时间（毫秒）。 | C++"
 type: docx
 token: Ff8gdJFLKoKfACxQXBxcK6mmnNf
 sidebar_position: 12
@@ -25,14 +25,11 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # SetRpcDeadlineMs()
 
 此操作用于修改每次 RPC 调用的超时时间（毫秒）。
 
-```c++
+```cpp
 Status SetRpcDeadlineMs(uint64_t timeout_ms)
 ```
 
@@ -42,21 +39,31 @@ Status SetRpcDeadlineMs(uint64_t timeout_ms)
 
     设置超时时长（毫秒）。
 
+## 请求语法\{#request-syntax}
+
+```cpp
+auto status = client->SetRpcDeadlineMs(timeout_ms);
+```
+
+**请求方法：**
+
+不适用；此操作直接接受 `timeout_ms`，没有请求构建器方法。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 检查 `status.IsOk()` 以确认操作成功。
 
-**异常：**
+**错误处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+    失败情况通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

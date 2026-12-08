@@ -1,13 +1,13 @@
 ---
-title: "DropPartition() | Cloud"
+title: "DropPartition() | C++"
 slug: /cpp/cpp/Partitions-DropPartition
 sidebar_label: "DropPartition()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作将删除 Partition 及其索引和 Segment。 | Cloud"
+description: "此操作将删除 Partition 及其索引和 Segment。 | C++"
 type: docx
 token: SBLUdI6Wworo1oxrfAOcnH7jnFd
 sidebar_position: 2
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # DropPartition()
 
 此操作将删除 Partition 及其索引和 Segment。
 
-```c++
+```cpp
 Status DropPartition(const DropPartitionRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = DropPartitionRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,7 +48,15 @@ auto request = DropPartitionRequest()
 
     设置目标 Database 名称。若未指定，则使用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称。若该名称为空，则使用默认 Database。
+
 - `WithCollectionName(const std::string& collection_name)`
+
+    设置 Collection 名称。
+
+- `SetCollectionName(const std::string& collection_name)`
 
     设置 Collection 名称。
 
@@ -59,21 +64,25 @@ auto request = DropPartitionRequest()
 
     设置 Partition 名称。
 
+- `SetPartitionName(const std::string& partition_name)`
+
+    设置 Partition 名称。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 检查 `status.IsOk()` 以确认操作成功。
 
-**异常：**
+**错误处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    检查 `status.Code()` 和 `status.Message()` 获取错误详情。
+    失败会通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参阅 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

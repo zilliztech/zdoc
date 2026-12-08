@@ -116,6 +116,30 @@ module.exports = [
         "id": "api/cpp/cpp/Authentication/Authentication-RevokePrivilege",
         "label": "RevokePrivilege()",
         "key": "doc:api/cpp/cpp/Authentication/authentication-revokeprivilege"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Authentication/Authentication-AddPrivilegesToGroup",
+        "label": "AddPrivilegesToGroup()",
+        "key": "doc:api/cpp/cpp/Authentication/authentication-addprivilegestogroup"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Authentication/Authentication-CreatePrivilegeGroup",
+        "label": "CreatePrivilegeGroup()",
+        "key": "doc:api/cpp/cpp/Authentication/authentication-createprivilegegroup"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Authentication/Authentication-CreateRole",
+        "label": "CreateRole()",
+        "key": "doc:api/cpp/cpp/Authentication/authentication-createrole"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Authentication/Authentication-DropPrivilegeGroup",
+        "label": "DropPrivilegeGroup()",
+        "key": "doc:api/cpp/cpp/Authentication/authentication-dropprivilegegroup"
       }
     ]
   },
@@ -201,6 +225,24 @@ module.exports = [
         "id": "api/cpp/cpp/Client/Client-Session",
         "label": "Session()",
         "key": "doc:api/cpp/cpp/Client/client-session"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Client/Client-CacheConfig",
+        "label": "CacheConfig",
+        "key": "doc:api/cpp/cpp/Client/client-cacheconfig"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Client/Client-MilvusClientV2Session",
+        "label": "MilvusClientV2Session",
+        "key": "doc:api/cpp/cpp/Client/client-milvusclientv2session"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Client/Client-Status",
+        "label": "Status",
+        "key": "doc:api/cpp/cpp/Client/client-status"
       }
     ]
   },
@@ -412,6 +454,49 @@ module.exports = [
         "id": "api/cpp/cpp/Collections/Collections-FunctionType",
         "label": "FunctionType",
         "key": "doc:api/cpp/cpp/Collections/collections-functiontype"
+      },
+      {
+        "type": "category",
+        "label": "Function",
+        "key": "category:api/cpp/cpp/Collections/function",
+        "items": [
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Collections/Function/Function-Function",
+            "label": "Function",
+            "key": "doc:api/cpp/cpp/Collections/Function/function-function"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Collections/Function/Function-BoostRerank",
+            "label": "BoostRerank",
+            "key": "doc:api/cpp/cpp/Collections/Function/function-boostrerank"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Collections/Function/Function-DecayRerank",
+            "label": "DecayRerank",
+            "key": "doc:api/cpp/cpp/Collections/Function/function-decayrerank"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Collections/Function/Function-ModelRerank",
+            "label": "ModelRerank",
+            "key": "doc:api/cpp/cpp/Collections/Function/function-modelrerank"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Collections/Function/Function-RRFRerank",
+            "label": "RRFRerank",
+            "key": "doc:api/cpp/cpp/Collections/Function/function-rrfrerank"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Collections/Function/Function-WeightedRerank",
+            "label": "WeightedRerank",
+            "key": "doc:api/cpp/cpp/Collections/Function/function-weightedrerank"
+          }
+        ]
       }
     ]
   },
@@ -449,6 +534,18 @@ module.exports = [
         "id": "api/cpp/cpp/DataImport/DataImport-CommitImport",
         "label": "CommitImport()",
         "key": "doc:api/cpp/cpp/DataImport/dataimport-commitimport"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/DataImport/DataImport-BulkImportConfig",
+        "label": "BulkImportConfig",
+        "key": "doc:api/cpp/cpp/DataImport/dataimport-bulkimportconfig"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/DataImport/DataImport-BulkImportResponse",
+        "label": "BulkImportResponse",
+        "key": "doc:api/cpp/cpp/DataImport/dataimport-bulkimportresponse"
       }
     ]
   },
@@ -674,6 +771,42 @@ module.exports = [
         "id": "api/cpp/cpp/Management/Management-RefreshExternalCollection",
         "label": "RefreshExternalCollection()",
         "key": "doc:api/cpp/cpp/Management/management-refreshexternalcollection"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Management/Management-CompactionPlan",
+        "label": "CompactionPlan",
+        "key": "doc:api/cpp/cpp/Management/management-compactionplan"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Management/Management-CompactionStateCode",
+        "label": "CompactionStateCode",
+        "key": "doc:api/cpp/cpp/Management/management-compactionstatecode"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Management/Management-IndexParam",
+        "label": "IndexParam",
+        "key": "doc:api/cpp/cpp/Management/management-indexparam"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Management/Management-IndexStateCode",
+        "label": "IndexStateCode",
+        "key": "doc:api/cpp/cpp/Management/management-indexstatecode"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Management/Management-RefreshExternalCollectionJobInfo",
+        "label": "RefreshExternalCollectionJobInfo",
+        "key": "doc:api/cpp/cpp/Management/management-refreshexternalcollectionjobinfo"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Management/Management-RefreshExternalCollectionStateCode",
+        "label": "RefreshExternalCollectionStateCode",
+        "key": "doc:api/cpp/cpp/Management/management-refreshexternalcollectionstatecode"
       }
     ]
   },
@@ -784,6 +917,18 @@ module.exports = [
         "id": "api/cpp/cpp/Snapshots/Snapshots-UnpinSnapshotData",
         "label": "UnpinSnapshotData()",
         "key": "doc:api/cpp/cpp/Snapshots/snapshots-unpinsnapshotdata"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshotJobInfo",
+        "label": "RestoreSnapshotJobInfo",
+        "key": "doc:api/cpp/cpp/Snapshots/snapshots-restoresnapshotjobinfo"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshotStateCode",
+        "label": "RestoreSnapshotStateCode",
+        "key": "doc:api/cpp/cpp/Snapshots/snapshots-restoresnapshotstatecode"
       }
     ]
   },
@@ -851,6 +996,98 @@ module.exports = [
         "id": "api/cpp/cpp/Vector/Vector-Upsert",
         "label": "Upsert()",
         "key": "doc:api/cpp/cpp/Vector/vector-upsert"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Vector/Vector-EmbeddingList",
+        "label": "EmbeddingList",
+        "key": "doc:api/cpp/cpp/Vector/vector-embeddinglist"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Vector/Vector-FieldData",
+        "label": "FieldData",
+        "key": "doc:api/cpp/cpp/Vector/vector-fielddata"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Vector/Vector-FunctionScore",
+        "label": "FunctionScore",
+        "key": "doc:api/cpp/cpp/Vector/vector-functionscore"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Vector/Vector-SearchAggregation",
+        "label": "SearchAggregation",
+        "key": "doc:api/cpp/cpp/Vector/vector-searchaggregation"
+      },
+      {
+        "type": "category",
+        "label": "FunctionChain",
+        "key": "category:api/cpp/cpp/Vector/functionchain",
+        "items": [
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChain",
+            "label": "FunctionChain",
+            "key": "doc:api/cpp/cpp/Vector/FunctionChain/functionchain-functionchain"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainColumnRef",
+            "label": "FunctionChainColumnRef",
+            "key": "doc:api/cpp/cpp/Vector/FunctionChain/functionchain-functionchaincolumnref"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainExpr",
+            "label": "FunctionChainExpr",
+            "key": "doc:api/cpp/cpp/Vector/FunctionChain/functionchain-functionchainexpr"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainExprArg",
+            "label": "FunctionChainExprArg",
+            "key": "doc:api/cpp/cpp/Vector/FunctionChain/functionchain-functionchainexprarg"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainOp",
+            "label": "FunctionChainOp",
+            "key": "doc:api/cpp/cpp/Vector/FunctionChain/functionchain-functionchainop"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainStage",
+            "label": "FunctionChainStage",
+            "key": "doc:api/cpp/cpp/Vector/FunctionChain/functionchain-functionchainstage"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Highlighter",
+        "key": "category:api/cpp/cpp/Vector/highlighter",
+        "items": [
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Vector/Highlighter/Highlighter-Highlighter",
+            "label": "Highlighter",
+            "key": "doc:api/cpp/cpp/Vector/Highlighter/highlighter-highlighter"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Vector/Highlighter/Highlighter-LexicalHighlighter",
+            "label": "LexicalHighlighter",
+            "key": "doc:api/cpp/cpp/Vector/Highlighter/highlighter-lexicalhighlighter"
+          },
+          {
+            "type": "doc",
+            "id": "api/cpp/cpp/Vector/Highlighter/Highlighter-SemanticHighlighter",
+            "label": "SemanticHighlighter",
+            "key": "doc:api/cpp/cpp/Vector/Highlighter/highlighter-semantichighlighter"
+          }
+        ]
       }
     ]
   }

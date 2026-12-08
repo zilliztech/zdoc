@@ -1,5 +1,5 @@
 ---
-title: "LoadPartitions() | Cloud"
+title: "LoadPartitions() | C++"
 slug: /cpp/cpp/Partitions-LoadPartitions
 sidebar_label: "LoadPartitions()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "此操作将单个 Collection 中指定 Partition 的数据加载到查询节点。 | Cloud"
+description: "此操作将单个 Collection 中指定 Partition 的数据加载到查询节点。 | C++"
 type: docx
 token: AtwgdHq42oYSt7xJrO7c8ZGUnqc
 sidebar_position: 6
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # LoadPartitions()
 
 此操作将单个 Collection 中指定 Partition 的数据加载到查询节点。
 
-```c++
+```cpp
 Status LoadPartitions(const LoadPartitionsRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = LoadPartitionsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -59,11 +56,23 @@ auto request = LoadPartitionsRequest()
 
     设置目标 Database 名称。若该值为空，则使用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置创建 Collection 所在的 Database 名称。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     设置 Collection 的名称。
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    设置 Collection 的名称。
+
 - `WithPartitionNames(const std::set<std::string>& partition_names)`
+
+    设置 Partition 的名称。
+
+- `SetPartitionNames(const std::set<std::string>& partition_names)`
 
     设置 Partition 的名称。
 
@@ -79,7 +88,15 @@ auto request = LoadPartitionsRequest()
 
     - **False**：无论 Collection 是否完全加载，均立即返回。
 
+- `SetSync(bool sync)`
+
+    设置同步模式。默认值为 true。True：等待 Partition 完全加载。False：无论 Partition 是否完全加载，均立即返回。
+
 - `WithReplicaNum(int64_t replica_num)`
+
+    设置副本数量。
+
+- `SetReplicaNum(int64_t replica_num)`
 
     设置副本数量。
 
@@ -87,7 +104,11 @@ auto request = LoadPartitionsRequest()
 
     设置超时时间（毫秒）。默认值为 60000 ms。此参数仅在同步模式下生效。
 
-    如果 `WaitFlushedMs` 设为 0，此操作将反复调用 `GetLoadingProgress()` 检查加载状态，直至 Collection 完全加载到内存中。如果 `WaitFlushedMs` 大于 0，此操作将在指定时间后终止循环，并返回表示超时的状态。
+    如果将 `TimeoutMs` 设置为 0，此操作会反复调用 `GetLoadingProgress()` 检查加载状态，直到 Collection 完全加载到内存中。如果 `TimeoutMs` 大于 0，此操作将在指定时间段后跳出循环，并返回表示超时的状态。
+
+- `SetTimeoutMs(int64_t timeout_ms)`
+
+    设置超时时间（毫秒）。该值默认为 60000 ms。仅在 Sync() 为 true 时生效。如果 TimeoutMs 为零，LoadPartitions() 将调用 GetLoadingProgress() 检查加载状态，直到 Collection 完全加载到内存中。如果 TimeoutMs 大于零，LoadPartitions() 将在一定时间段后跳出循环，并返回表示进程超时的状态。
 
 - `WithRefresh(bool refresh)`
 
@@ -97,9 +118,17 @@ auto request = LoadPartitionsRequest()
 
     - **False**：忽略批量导入接口新生成的 Segment。
 
+- `SetRefresh(bool refresh)`
+
+    设置刷新选项。当批量导入接口生成新 Segment 时生效。True：加载批量导入接口生成的新 Segment。False：忽略批量导入接口生成的新 Segment。
+
 - `WithLoadFields(const std::set<std::string>& load_fields)`
 
     设置要加载的字段的名称。
+
+- `SetLoadFields(const std::set<std::string>& load_fields)`
+
+    设置要加载的字段。
 
 - `AddLoadField(const std::string& load_field)`
 
@@ -109,9 +138,17 @@ auto request = LoadPartitionsRequest()
 
     设置是否跳过动态字段选项。
 
+- `SetSkipDynamicField(bool skip_dynamic_field)`
+
+    设置跳过动态字段选项。
+
 - `WithTargetResourceGroups(const std::set<std::string>& target_resource_groups)`
 
     设置目标资源组。若该值为空，Partition 数据将加载到默认资源组中。
+
+- `SetTargetResourceGroups(const std::set<std::string>& target_resource_groups)`
+
+    设置目标资源组。如果 target_resource_groups 为空，则会加载到默认资源组中。
 
 - `AddTargetResourceGroups(const std::string& target_resource_group)`
 
@@ -121,21 +158,25 @@ auto request = LoadPartitionsRequest()
 
     设置 Partition 的加载优先级。设置 `"low"` 以选择低优先级；任何其他值（包括 `"high"`）均默认为高优先级。
 
+- `SetLoadPriority(const std::string& load_priority)`
+
+    设置 Partition 的加载优先级。设置 "low" 以选择低优先级；任何其他值（包括 "high"）均默认为高优先级。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 检查 `status.IsOk()` 以确认操作成功。
 
-**异常：**
+**错误处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+    失败通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

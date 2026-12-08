@@ -1,5 +1,5 @@
 ---
-title: "AddCollectionField() | Cloud"
+title: "AddCollectionField() | C++"
 slug: /cpp/cpp/Collections-AddCollectionField
 sidebar_label: "AddCollectionField()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "此操作会向现有 Collection 的 Schema 中添加一个新字段。 | Cloud"
+description: "此操作会向现有 Collection 的 Schema 中添加一个新字段。 | C++"
 type: docx
 token: KMuzdtwSaoadnbx0caLcHCAGn1b
 sidebar_position: 1
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AddCollectionField()
 
 此操作会向现有 Collection 的 Schema 中添加一个新字段。
 
-```c++
+```cpp
 Status AddCollectionField(const AddCollectionFieldRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = AddCollectionFieldRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,7 +48,15 @@ auto request = AddCollectionFieldRequest()
 
     设置目标 Database 名称，若为空则使用默认 Database。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称，若为空则使用默认 Database。
+
 - `WithCollectionName(const std::string& collection_name)`
+
+    设置 Collection 名称。
+
+- `SetCollectionName(const std::string& collection_name)`
 
     设置 Collection 名称。
 
@@ -59,23 +64,27 @@ auto request = AddCollectionFieldRequest()
 
     设置要添加的字段的 Schema。该请求通过右值引用取得字段 Schema 的所有权，因此请使用 std::move 传递。
 
+- `SetField(FieldSchema&& field_schema)`
+
+    设置字段 Schema。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
-返回 Status，指示操作是否成功。
+返回一个 [Status](./Client-Status)，指示字段是否添加成功。
 
 **错误处理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    当请求构造、传输或响应处理失败时抛出此异常。请检查异常消息或返回的 Status 以获取失败详情。
+    失败通过返回的 [Status](./Client-Status) 报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。
 
 ## 示例\{#example}
 
 在已连接的 MilvusClientV2 上调用 AddCollectionField()，向现有 Collection 添加一个新字段。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

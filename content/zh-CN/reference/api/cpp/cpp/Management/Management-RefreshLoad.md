@@ -1,13 +1,13 @@
 ---
-title: "RefreshLoad() | Cloud"
+title: "RefreshLoad() | C++"
 slug: /cpp/cpp/Management-RefreshLoad
 sidebar_label: "RefreshLoad()"
 beta: false
 added_since: v2.6.3
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作可刷新 QueryNode 内存中已加载的 Collection。在大量数据写入或 Compaction 后，若需立即更新已加载的数据视图，请使用此操作。 | Cloud"
+description: "此操作可刷新 QueryNode 内存中已加载的 Collection。在大量数据写入或 Compaction 后，若需立即更新已加载的数据视图，请使用此操作。 | C++"
 type: docx
 token: YI1BdnZOMoPSOMxjVMEcrrCwnWh
 sidebar_position: 21
@@ -25,27 +25,22 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # RefreshLoad()
 
 此操作可刷新 QueryNode 内存中已加载的 Collection。在大量数据写入或 Compaction 后，若需立即更新已加载的数据视图，请使用此操作。
 
-```c++
+```cpp
 Status RefreshLoad(const RefreshLoadRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = RefreshLoadRequest()
     .WithCollectionName(collection_name)
     .WithSync(sync)
     .WithTimeoutMs(timeout_ms);
 ```
-
-### RefreshLoadRequest\{#refreshloadrequest}
 
 **请求方法：**
 
@@ -53,31 +48,47 @@ auto request = RefreshLoadRequest()
 
     设置待刷新的 Collection 名称。
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    设置 Collection 名称。
+
 - `WithDatabaseName(const std::string& db_name)`
 
     设置目标 Database。若未指定，则使用默认 Database。
+
+- `SetDatabaseName(const std::string& db_name)`
+
+    设置目标 Database 名称。若为空，则使用默认 Database。
 
 - `WithSync(bool sync)`
 
     控制调用是否阻塞直至刷新完成。默认值为 `true`。
 
+- `SetSync(bool sync)`
+
+    设置同步模式。默认值为 true。True：等待 Collection 刷新完成。False：立即返回。
+
 - `WithTimeoutMs(int64_t timeout_ms)`
 
     设置同步刷新的超时时间（毫秒）。默认值为 `60000`。
 
+- `SetTimeoutMs(int64_t timeout_ms)`
+
+    设置超时时间（毫秒）。默认值为 60000 ms。仅在 Sync() 为 true 时生效。
+
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
-**异常：**
+**错误处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    请检查 `status.Code()` 和 `status.Message()`，以排查无效的 Collection 名称、加载状态异常或超时失败等问题。
+    失败会通过返回的 [Status](./Client-Status) 报告；请检查 `status.Code()` 和 `status.Message()`，以获取有关无效的 Collection 名称、加载状态问题或超时失败的信息。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include <milvus/MilvusClientV2.h>
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};

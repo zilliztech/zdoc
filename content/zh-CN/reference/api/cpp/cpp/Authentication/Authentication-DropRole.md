@@ -1,13 +1,13 @@
 ---
-title: "DropRole() | Cloud"
+title: "DropRole() | C++"
 slug: /cpp/cpp/Authentication-DropRole
 sidebar_label: "DropRole()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "此操作用于删除角色。 | Cloud"
+description: "此操作用于删除角色。 | C++"
 type: docx
 token: QRNudMVJXoG1flxBkEocI2pynef
 sidebar_position: 9
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # DropRole()
 
 此操作用于删除角色。
 
-```c++
+```cpp
 Status DropRole(const DropRoleRequest& request)
 ```
 
 ## 请求语法\{#request-syntax}
 
-```c++
+```cpp
 auto request = DropRoleRequest()
     .WithRoleName(name)
     .WithForceDrop(force_drop);
@@ -50,25 +47,33 @@ auto request = DropRoleRequest()
 
     设置角色的名称。
 
+- `SetRoleName(const std::string& name)`
+
+    设置角色的名称。
+
 - `WithForceDrop(bool force_drop)`
+
+    设置是否强制删除角色的标志位。
+
+- `SetForceDrop(bool force_drop)`
 
     设置是否强制删除角色的标志位。
 
 **返回值：**
 
-*Status*
+*[Status](./Client-Status)*
 
 检查 `status.IsOk()` 以确认操作成功。
 
-**异常：**
+**错误处理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    检查 `status.Code()` 和 `status.Message()` 以获取错误详情。
+    失败会通过返回的 [Status](./Client-Status) 进行报告。SDK 会将内部异常转换为非 OK 的 [Status](./Client-Status)；公共 API 调用不会抛出异常。请检查 `status.IsOk()` 和 `status.Message()` 以获取失败详情。请参见 [Status](./Client-Status)。
 
 ## 示例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
