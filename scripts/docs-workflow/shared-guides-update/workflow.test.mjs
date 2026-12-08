@@ -16,7 +16,7 @@ const expression = value => value.replace(/\s+/g, ' ').trim()
 
 test('schedule uses the protected batch route and only opted-in dispatches can write', () => {
   assert.deepEqual(Object.keys(config.on).sort(), ['pull_request', 'schedule', 'workflow_dispatch'])
-  assert.deepEqual(config.on.schedule, [{cron: '37 14 * * *'}])
+  assert.deepEqual(config.on.schedule, [{cron: '37 22 * * 0-4'}])
   assert.deepEqual(config.permissions, { contents: 'read' })
   assert.equal(config.on.workflow_dispatch.inputs.create_draft.default, false)
   assert.equal(config.on.workflow_dispatch.inputs.scope.default, 'pilot')
@@ -211,7 +211,7 @@ test('manual-only target Check registration pins approved identities and origina
       producer,
       414826845,
       '.github/workflows/shared-guides-update.yml',
-      'f3aea0baa6e1d1f20eb1ed83fc94ef668abf599570efe9bb346f61cc20947434'
+      'fb4b59341db7d84a61611548752786f5954bd5f3569ef5287766e6c159032252'
     ],
     [
       validator,

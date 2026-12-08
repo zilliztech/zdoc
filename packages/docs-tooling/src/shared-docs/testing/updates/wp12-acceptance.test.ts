@@ -116,7 +116,7 @@ describe('WP12 upstream update acceptance suite', () => {
       on: { schedule?: { cron: string }[]; workflow_dispatch?: { inputs?: Record<string, unknown> } }
       jobs: Record<string, { steps?: { run?: string }[] }>
     }
-    expect(workflow.on.schedule).toEqual([{ cron: '37 14 * * *' }])
+    expect(workflow.on.schedule).toEqual([{ cron: '37 22 * * 0-4' }])
     expect(workflow.on.workflow_dispatch).toBeDefined()
     expect(workflow.on.workflow_dispatch?.inputs?.page).toMatchObject({ type: 'string', required: false })
     expect(workflow.on.workflow_dispatch?.inputs?.source_sha).toMatchObject({ type: 'string', required: false })
