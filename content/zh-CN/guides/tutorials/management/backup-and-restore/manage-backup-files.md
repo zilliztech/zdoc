@@ -53,7 +53,7 @@ import Procedures from '@site/src/components/Procedures';
     以下示例展示如何查看备份文件。由于示例中未指定项目 ID 或集群 ID，因此将查看当前**组织**下的所有备份文件。如需查看某个项目或集群下的备份文件，请在请求中指定相应 ID。更多 API 参数细节，请参见[查看备份列表](/reference/restful/list-backups-v2)。
 
     ```bash
-    export BASE_URL="https://api.cloud.zilliz.com"
+    export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
     
     curl --request GET \
@@ -99,7 +99,7 @@ import Procedures from '@site/src/components/Procedures';
     以下示例展示如何查看某个备份文件的详细信息。更多 API 参数细节，请参见[查看备份详情](/reference/restful/describe-backup-v2)。
 
     ```bash
-    export BASE_URL="https://api.cloud.zilliz.com"
+    export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
     export CLUSTER_ID="your-cluster-id"
     export BACKUP_ID="your-backup-id"
@@ -125,7 +125,7 @@ import Procedures from '@site/src/components/Procedures';
         "creationMethod": "MANUAL", // auto/manual
         "status": "AVAILABLE",
         "size": 112, // unit: B
-        "regionId": "aws-us-west-2",
+        "regionId": "ali-cn-hangzhou",
         "expireTime": "2024-08-30T16:49:50Z",
         "collections": [
            {
@@ -206,7 +206,7 @@ Zilliz Cloud 根据备份的创建方式采用不同的删除策略：
 以下示例展示如何删除指定集群中的某个备份文件。更多 API 参数细节，请参见[删除备份](/reference/restful/delete-backup-v2)。
 
 ```bash
-export BASE_URL="https://api.cloud.zilliz.com"
+export BASE_URL="https://api.cloud.zilliz.com.cn"
 export TOKEN="YOUR_API_KEY"
 export CLUSTER_ID="your-cluster-id"
 export BACKUP_ID="your-backup-id"

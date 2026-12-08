@@ -181,7 +181,7 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
   \`\`\`                                                                                                                                                                                                          
   # restore.yaml  
   milvus:
-    address: YOUR_ZILLIZ_CLOUD_ENDPOINT  # e.g., in01-xxx.ali-cn-hangzhou.zillizcloud.com
+    address: YOUR_ZILLIZ_CLOUD_ENDPOINT  # e.g., in01-xxx.ali-cn-hangzhou.vectordb.zilliz.com.cn
     port: 19530                                                                                                                                                                                             
     authorizationEnabled: true
     user: db_admin                                                                                                                                                                                          
