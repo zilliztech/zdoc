@@ -21,9 +21,9 @@ Zilliz Cloud 支持通过代码或通过 Web 控制台开启 Text Match 功能�
 
 Milvus 通过集成 [Tantivy](https://github.com/quickwit-oss/tantivy) 来实现 Text Match 和关键词检索，以提升搜索速度和查询效率。对于每条文本记录，Zilliz Cloud 会按照以下步骤进行索引：
 
-1. **Analyzer**：Analyzer 将输入文本分解为单个单词或标记，使得系统能够基于这些分词构建索引。
+1. [Analyzer](./analyzer-overview)：Analyzer 会将输入文本拆分为单个单词（即分词），然后根据需要应用过滤器。这样，Zilliz Cloud 就可以基于这些分词构建索引。
 
-1. **倒排索引**：完成分词后，Zilliz Cloud 会创建一个倒排索引，将每个唯一分词映射到包含该分词的文档。
+1. [构建索引](./autoindex-explained)：完成文本分析后，Zilliz Cloud 会创建一个倒排索引，将每个唯一分词映射到包含该分词的文档。
 
 当用户执行精确文本搜索时，倒排索引能够快速检索到包含这些关键词的所有文档，这比逐行搜索文档的效率更高。
 
@@ -734,6 +734,106 @@ zilliz collection query --collection-name my_collection --filter "TEXT_MATCH(tex
 
     </TabItem>
     </Tabs>
+
+### TEXT_MATCH_FUZZY 表达式语法 | PUBLIC\{#textmatchfuzzy-expression-syntax-or-public}
+
+使用 `TEXT_MATCH_FUZZY` 可容忍查询分词与已索引分词之间的拼写差异。Zilliz Cloud 会使用该字段的 Analyzer 分析查询文本，并对生成的每个分词应用模糊匹配。如果查询生成了多个分词，则当任意一个分词满足配置的编辑距离时，表达式即匹配相应 Entity。
+
+语法如下：
+
+```python
+TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)
+```
+
+```cpp
+std::string filter = "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)";
+```
+
+```bash
+export filter="\"TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)\""
+```
+
+- `field_name`：要搜索的已启用匹配的 `VARCHAR` 或 `TEXT` 字段的名称。
+
+- `text`：要分析并与已索引分词进行匹配的查询文本。
+
+- `max_edit_distance`：每个查询分词允许的最大编辑距离。选项名称必须精确为 `max_edit_distance`，其值必须为 `0`、`1` 或 `2`。值为 `0` 时执行精确分词匹配，等同于 `TEXT_MATCH`。
+
+例如，以下表达式会匹配与 `machne` 相差不超过一个编辑距离的分词，包括 `machine`：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+
+<TabItem value='python'>
+
+```python
+filter = "TEXT_MATCH_FUZZY(text, 'machne', max_edit_distance = 1)"
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+String filter = "TEXT_MATCH_FUZZY(text, 'machne', max_edit_distance = 1)";
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+filter := "TEXT_MATCH_FUZZY(text, 'machne', max_edit_distance = 1)"
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let filter = "TEXT_MATCH_FUZZY(text, 'machne', max_edit_distance = 1)";
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+std::string filter = "TEXT_MATCH_FUZZY(text, 'machne', max_edit_distance = 1)";
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const filter = "TEXT_MATCH_FUZZY(text, 'machne', max_edit_distance = 1)";
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export filter="\"TEXT_MATCH_FUZZY(text, 'machne', max_edit_distance = 1)\""
+```
+
+</TabItem>
+
+<TabItem value='shell'>
+
+```shell
+# Zilliz CLI
+# Prerequisite: run zilliz login and select your cluster with zilliz context set.
+
+# Query documents with fuzzy matching (tolerates spelling differences)
+zilliz collection query --collection-name my_collection --filter "TEXT_MATCH_FUZZY(text, 'machne', max_edit_distance = 1)" --output-fields "id,text" 
+```
+
+</TabItem>
+
+</Tabs>
+
+`TEXT_MATCH_FUZZY` 属于过滤表达式语法的一部分，因此客户端 SDK 无需专用的模糊匹配方法。请在 search 或 query 操作中，通过同一个 `filter` 参数（该参数用于 `TEXT_MATCH`）传递该表达式。
 
 ### TEXT_MATCH_FUZZY 表达式语法 | PUBLIC \{#text-match-fuzzy-expression-syntax}
 
