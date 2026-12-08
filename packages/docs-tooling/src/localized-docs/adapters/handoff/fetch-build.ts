@@ -38,12 +38,14 @@ import type {
   AssembleMetadata,
   BaselineJson,
   LocalizedDocsError,
+  ManualId,
   PageConfig,
   PageId,
   ReleaseChannel,
   UiTagMatch,
   Variables,
 } from '../../core/types.ts'
+import { filterCodeVariants } from '../code-variant-filter.ts'
 import { createLocalizedPreprocessAdapter } from '../md2md.ts'
 import { localizedMdxAdapter } from '../mdx.ts'
 import {
@@ -78,6 +80,13 @@ export interface BuildLocalizedFetchPageInput {
   promote?: LocalizedPromoteOption | null
 }
 
+export interface BuildLocalizedFetchPageOutputItem {
+  manual: ManualId
+  outputPath: string
+  mdx: string
+  sha256: string
+}
+
 export interface BuildLocalizedFetchPageSuccess {
   ok: true
   page: PageId
@@ -85,6 +94,7 @@ export interface BuildLocalizedFetchPageSuccess {
   outputPath: string
   mdx: string
   outputSha256: string
+  outputs?: BuildLocalizedFetchPageOutputItem[]
   receipt: LocalizedReceipt
   navigationDigest: string
   sourceFiles: LocalizedReceiptSourceFile[]
@@ -118,8 +128,9 @@ function sha256Bytes(bytes: Buffer | string): string {
  * strictly inside `content/zh-CN/guides/`, rejecting Guides home, `tutorials/tools/`,
  * English, Japanese, Reference, and traversal paths.
  */
-export function resolveLocalizedGuidesOutputPath(
-  pageUrl: string,
+export function resolveLocalizedOutputPath(
+  manual: ManualId,
+  publishPath: string,
   extension: '.md' | '.mdx' = '.md',
 ): string {
   if (extension !== '.md' && extension !== '.mdx') {
@@ -128,19 +139,22 @@ export function resolveLocalizedGuidesOutputPath(
       { code: 'OWNERSHIP_PATH_MISMATCH' },
     )
   }
-  const normalizedUrl = normalizeLocalizedPageUrl(pageUrl)
-  const outputPath = `content/zh-CN/guides/${normalizedUrl}${extension}`
+  const normalizedUrl = normalizeLocalizedPageUrl(publishPath)
+  const contentRoot = manual === 'guides-byoc' ? 'content/zh-CN/byoc' : 'content/zh-CN/guides'
+  const outputPath = `${contentRoot}/${normalizedUrl}${extension}`
   if (!isAllowedLocalizedGuidesOutputPath(outputPath)) {
     throw Object.assign(
       new Error(`Localized output path "${outputPath}" violates zh-CN Guides path isolation`),
       { code: 'OWNERSHIP_PATH_MISMATCH', path: outputPath },
     )
   }
-  // Explicitly guard nested Guides home landing (`content/zh-CN/guides/tutorials/home.md(x)`),
+  // Explicitly guard nested Guides/BYOC home landing (`content/zh-CN/{guides,byoc}/tutorials/home.md(x)`),
   // which is externally owned by Translation and never written by localized Guides Fetch.
   if (
     outputPath === 'content/zh-CN/guides/tutorials/home.md' ||
-    outputPath === 'content/zh-CN/guides/tutorials/home.mdx'
+    outputPath === 'content/zh-CN/guides/tutorials/home.mdx' ||
+    outputPath === 'content/zh-CN/byoc/tutorials/home.md' ||
+    outputPath === 'content/zh-CN/byoc/tutorials/home.mdx'
   ) {
     throw Object.assign(
       new Error(`Localized output path "${outputPath}" targets externally owned Chinese Guides home`),
@@ -148,6 +162,46 @@ export function resolveLocalizedGuidesOutputPath(
     )
   }
   return outputPath
+}
+
+export function resolveLocalizedGuidesOutputPath(
+  pageUrl: string,
+  extension: '.md' | '.mdx' = '.md',
+): string {
+  return resolveLocalizedOutputPath('guides', pageUrl, extension)
+}
+
+export function readPinnedLocalizedPageConfig(
+  repositoryRoot: string,
+  masterCommit: string,
+  page: PageId,
+): PageConfig | null {
+  assertPinnedCommitSha(masterCommit)
+  const idCheck = validatePageId(page)
+  if ('errors' in idCheck) return null
+  const pageDir = `${LOCALIZED_GUIDES_ROOT}/pages/${page}`
+  try {
+    const pageYamlBytes = readPinnedGitBlob(repositoryRoot, masterCommit, `${pageDir}/page.yaml`)
+    const parsed = parseLocalizedPageConfig(page, pageYamlBytes.toString('utf8'), {
+      file: `${pageDir}/page.yaml`,
+      page,
+    })
+    return 'config' in parsed ? parsed.config : null
+  } catch {
+    return null
+  }
+}
+
+export function resolveExpectedLocalizedOutputs(
+  pageConfig: PageConfig | null | undefined,
+  pageUrl: string,
+  extension: '.md' | '.mdx' = '.md',
+): { manual: ManualId; path: string }[] | null {
+  if (!pageConfig?.publish?.length) return null
+  return pageConfig.publish.map(target => ({
+    manual: target.manual,
+    path: resolveLocalizedOutputPath(target.manual, target.path, extension),
+  }))
 }
 
 /**
@@ -431,52 +485,96 @@ export async function buildLocalizedFetchPage(
 
     const navigation = input.navigation ?? {}
     const slugSegment = normalizedUrl.split('/').at(-1) ?? input.page
-    const metadata: AssembleMetadata = {
-      ...navigation,
-      slug: navigation.slug ?? `/${slugSegment}`,
-      token: navigation.token ?? `zh-${input.page}`,
-      custom_edit_url:
-        navigation.custom_edit_url ??
-        `https://github.com/zilliztech/zdoc/edit/master/${LOCALIZED_GUIDES_ROOT}/pages/${input.page}/source.md`,
-      channel,
-    }
-
     const preprocessAdapter = createLocalizedPreprocessAdapter({
       groupRoot: extracted.groupRoot,
       hasFragmentsDir: extracted.hasFragmentsDir,
     })
 
-    const assembled = await assembleLocalizedPage({
-      pageId: input.page,
-      sourceMd: effectiveSourceMd,
-      groupVariables: extracted.variables,
-      pageConfig: extracted.pageConfig,
-      metadata,
-      context: {
-        file: `${LOCALIZED_GUIDES_ROOT}/pages/${input.page}/source.md`,
-        page: input.page,
-      },
-      preprocessAdapter,
-      mdxAdapter: localizedMdxAdapter,
-    })
+    const hasPublish = Boolean(extracted.pageConfig.publish?.length)
+    const defaultManual: ManualId = extracted.pageConfig.en_source?.manual ?? 'guides'
+    const defaultOutputPath = resolveLocalizedOutputPath(defaultManual, normalizedUrl, input.outputExtension ?? '.md')
+    const targets: { manual: ManualId; outputPath: string; slug: string }[] = hasPublish
+      ? extracted.pageConfig.publish!.map(target => ({
+          manual: target.manual,
+          outputPath: resolveLocalizedOutputPath(target.manual, target.path, input.outputExtension ?? '.md'),
+          slug: navigation.slug ?? `/${target.path.split('/').at(-1) ?? input.page}`,
+        }))
+      : [
+          {
+            manual: defaultManual,
+            outputPath: defaultOutputPath,
+            slug: navigation.slug ?? `/${slugSegment}`,
+          },
+        ]
 
-    if ('errors' in assembled) {
-      return {
-        ok: false,
-        code: assembled.errors[0]?.code ?? 'LOCALIZED_BUILD_FAILED',
-        message: assembled.errors.map(e => `${e.code}: ${e.message}`).join('; '),
-        page: input.page,
-        pageUrl: normalizedUrl,
-        errors: assembled.errors,
+    const compiledOutputs: {
+      manual: ManualId
+      outputPath: string
+      mdx: string
+      sha256: string
+      components: string[]
+      uiTags: UiTagMatch[]
+      engine: { name: string; version: string }
+    }[] = []
+
+    for (const target of targets) {
+      const metadata: AssembleMetadata = {
+        ...navigation,
+        ...(navigation.beta === undefined && extracted.pageConfig.metadata?.beta !== undefined
+          ? { beta: extracted.pageConfig.metadata.beta }
+          : {}),
+        slug: target.slug,
+        token: navigation.token ?? `zh-${input.page}`,
+        custom_edit_url:
+          navigation.custom_edit_url ??
+          `https://github.com/zilliztech/zdoc/edit/master/${LOCALIZED_GUIDES_ROOT}/pages/${input.page}/source.md`,
+        channel,
       }
+
+      const assembled = await assembleLocalizedPage({
+        pageId: input.page,
+        sourceMd: effectiveSourceMd,
+        groupVariables: extracted.variables,
+        pageConfig: extracted.pageConfig,
+        manual: target.manual,
+        metadata,
+        context: {
+          file: `${LOCALIZED_GUIDES_ROOT}/pages/${input.page}/source.md`,
+          page: input.page,
+        },
+        preprocessAdapter,
+        mdxAdapter: localizedMdxAdapter,
+        filterCodeVariants,
+      })
+
+      if ('errors' in assembled) {
+        return {
+          ok: false,
+          code: assembled.errors[0]?.code ?? 'LOCALIZED_BUILD_FAILED',
+          message: assembled.errors.map(e => `${e.code}: ${e.message}`).join('; '),
+          page: input.page,
+          pageUrl: normalizedUrl,
+          errors: assembled.errors,
+        }
+      }
+
+      compiledOutputs.push({
+        manual: target.manual,
+        outputPath: target.outputPath,
+        mdx: assembled.mdx,
+        sha256: sha256Bytes(assembled.mdx),
+        components: assembled.components,
+        uiTags: assembled.uiTags,
+        engine: assembled.engine,
+      })
     }
 
+    const primary = compiledOutputs.find(item => item.manual === 'guides') ?? compiledOutputs[0]
     const navigationDigest = computeLocalizedNavigationDigest({
       pageUrl: normalizedUrl,
       channel,
       navigation,
     })
-    const outputSha256 = sha256Bytes(assembled.mdx)
     const images = [...(input.images ?? [])].sort((a, b) => a.source.localeCompare(b.source))
 
     const receiptDraft: LocalizedReceipt = {
@@ -489,15 +587,24 @@ export async function buildLocalizedFetchPage(
         master_commit: input.masterCommit,
         dev_commit: input.devCommit,
         source_files: extracted.sourceFiles,
-        md2md_version: assembled.engine.version,
+        md2md_version: primary.engine.version,
         navigation_digest: navigationDigest,
         image_base_url: imageBaseUrl,
         images,
       },
       output: {
-        path: outputPath,
-        sha256: outputSha256,
+        path: primary.outputPath,
+        sha256: primary.sha256,
       },
+      ...(hasPublish
+        ? {
+            outputs: compiledOutputs.map(item => ({
+              manual: item.manual,
+              path: item.outputPath,
+              sha256: item.sha256,
+            })),
+          }
+        : {}),
       channel: channel === 'current' ? null : channel,
       fetch_run_id: input.fetchRunId,
       ...(input.referenceRecordId !== undefined && input.referenceRecordId !== null
@@ -516,15 +623,25 @@ export async function buildLocalizedFetchPage(
       ok: true,
       page: input.page,
       pageUrl: normalizedUrl,
-      outputPath,
-      mdx: assembled.mdx,
-      outputSha256,
+      outputPath: primary.outputPath,
+      mdx: primary.mdx,
+      outputSha256: primary.sha256,
+      ...(hasPublish
+        ? {
+            outputs: compiledOutputs.map(item => ({
+              manual: item.manual,
+              outputPath: item.outputPath,
+              mdx: item.mdx,
+              sha256: item.sha256,
+            })),
+          }
+        : {}),
       receipt: validatedReceipt,
       navigationDigest,
       sourceFiles: extracted.sourceFiles,
-      components: assembled.components,
-      uiTags: assembled.uiTags,
-      engine: assembled.engine,
+      components: [...new Set(compiledOutputs.flatMap(item => item.components))],
+      uiTags: primary.uiTags,
+      engine: primary.engine,
       promoted: promotedSummary,
     }
   } catch (error) {

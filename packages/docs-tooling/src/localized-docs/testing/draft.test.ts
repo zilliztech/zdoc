@@ -1,6 +1,10 @@
 // @vitest-environment node
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { cloudReceiptPath } from '../../cloud-docs/core/receipt.ts'
+import { runDraft } from '../commands/draft.ts'
 import { loadLocalizedContractSupport } from '../adapters/contract.ts'
 import { FakeDraftLlmProvider, createDraftLlmProvider } from '../adapters/llm.ts'
 import { projectChannelPreview } from '../core/pr-body.ts'
@@ -1242,4 +1246,116 @@ Step 1 updated in NEXT.
     expect(todo?.enAfter).toContain('Step 1 updated in NEXT.')
     expect(todo?.zhCurrent).toBe('第一步人工精修（现网可见）。')
   })
+
+  it('runDraft rejects zh_only with ZH_ONLY_DRAFT_FORBIDDEN and validates cloud_page + multi-manual publish targets', async () => {
+    const dir = realpathSync(mkdtempSync(path.join(tmpdir(), 'localized-draft-cdwp4-')))
+    try {
+      const root = path.join(dir, 'localized-docs/zh-CN/guides')
+      const devRoot = path.join(dir, 'dev')
+      mkdirSync(path.join(root, 'pages/zh-only-page'), { recursive: true })
+      mkdirSync(path.join(root, 'pages/cloud-byoc-page'), { recursive: true })
+      writeFileSync(joinPath(root, 'Variables.json'), JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
+
+      // 1) zh_only -> blocked with ZH_ONLY_DRAFT_FORBIDDEN
+      writeFileSync(
+        joinPath(root, 'pages/zh-only-page/page.yaml'),
+        'schema_version: 1\nmode: zh_only\npublish:\n  - manual: guides\n    path: tutorials/zh-only-page\n',
+      )
+      writeFileSync(joinPath(root, 'pages/zh-only-page/source.md'), '# 仅中文页\n\n仅中文说明。\n')
+
+      const outZhOnly = path.join(dir, 'out-zh-only')
+      const codeZhOnly = await runDraft(
+        {
+          root,
+          page: 'zh-only-page',
+          enNew: path.join(dir, 'unused.md'),
+          out: outZhOnly,
+        },
+        () => {},
+        () => {},
+        repoRoot,
+      )
+      expect(codeZhOnly).toBe(1)
+      const zhOnlyReport = JSON.parse(readFileSync(path.join(outZhOnly, 'draft-report.json'), 'utf8'))
+      expect(zhOnlyReport.status).toBe('blocked')
+      expect(zhOnlyReport.diagnostics[0].code).toBe('ZH_ONLY_DRAFT_FORBIDDEN')
+
+      // 2) cloud_page + guides-byoc + dual-manual publish
+      const devCommit = '3'.repeat(40)
+      const enText = '---\ntitle: "BYOC Cloud"\nslug: /cloud-byoc-page\n---\n\n# BYOC Cloud\n\n## Intro {#intro}\n\nHello BYOC world.\n'
+      const strippedEn = stripEnShell(enText)
+      if ('errors' in strippedEn) throw new Error('stripEnShell failed')
+      const channels = computeChannelDigests(strippedEn.body)
+      const enPath = 'content/en/byoc/cloud-byoc-page.md'
+      const receiptRel = cloudReceiptPath('cloud-byoc-page')
+      mkdirSync(path.dirname(path.join(devRoot, enPath)), { recursive: true })
+      mkdirSync(path.dirname(path.join(devRoot, receiptRel)), { recursive: true })
+      writeFileSync(path.join(devRoot, enPath), enText)
+      writeFileSync(
+        path.join(devRoot, receiptRel),
+        JSON.stringify({
+          schema_version: 1,
+          page_id: 'cloud-byoc-page',
+          master_sha: '9'.repeat(40),
+          dev_commit: devCommit,
+          channel: null,
+          source_sha256: sha256Hex('source'),
+          shared_config_sha256: sha256Hex('shared-config'),
+          outputs: [{
+            manual: 'guides-byoc',
+            path: enPath,
+            sha256: sha256Hex(enText),
+            channels: { current_sha256: channels.currentSha256, next_sha256: channels.nextSha256 },
+          }],
+        }, null, 2),
+      )
+      writeFileSync(
+        joinPath(root, 'pages/cloud-byoc-page/page.yaml'),
+        `schema_version: 1
+mode: incremental
+en_source:
+  manual: guides-byoc
+  cloud_page: cloud-byoc-page
+publish:
+  - manual: guides
+    path: tutorials/cloud-byoc-page
+  - manual: guides-byoc
+    path: tutorials/byoc/cloud-byoc-page
+`,
+      )
+
+      const provider = new FakeDraftLlmProvider({
+        responder: unit => unit.maskedEnText.replace('Hello BYOC world.', '你好 BYOC 世界。'),
+      })
+      const outCloud = path.join(dir, 'out-cloud')
+      const codeCloud = await runDraft(
+        {
+          root,
+          page: 'cloud-byoc-page',
+          enNew: path.join(devRoot, enPath),
+          enNewManifest: path.join(devRoot, receiptRel),
+          devRoot,
+          devCommit,
+          out: outCloud,
+          localeContractRoot: repoRoot,
+          llmProvider: provider,
+        },
+        () => {},
+        () => {},
+        repoRoot,
+      )
+      expect(codeCloud).toBe(0)
+      const cloudReport = JSON.parse(readFileSync(path.join(outCloud, 'draft-report.json'), 'utf8'))
+      expect(cloudReport.status).toBe('drafted')
+      const draftedBaseline = JSON.parse(readFileSync(path.join(outCloud, '.baseline.json'), 'utf8')) as BaselineJson
+      expect(draftedBaseline.en_baseline.cloud_page).toBe('cloud-byoc-page')
+      expect(draftedBaseline.en_baseline.manual).toBe('guides-byoc')
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
 })
+
+function joinPath(...parts: string[]): string {
+  return path.join(...parts)
+}

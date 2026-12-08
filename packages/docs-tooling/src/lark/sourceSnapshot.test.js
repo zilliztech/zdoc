@@ -434,3 +434,47 @@ test('Guides navigation_records derive targets from cloud_page.publish rather th
     fs.rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('Guides navigation_records derive targets and output_paths from localized_page.publish rather than raw Feishu Targets', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'snapshot-localized-nav-'))
+  try {
+    const localizedUrl = 'https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/hello-zh-byoc'
+    const records = [{
+      record_id: 'rec-zh-byoc',
+      base_table_id: 'tbl-1',
+      base_table_name: 'Development',
+      base_record_index: 0,
+      fields: {
+        Docs: { text: 'Hello ZH BYOC', link: localizedUrl },
+        Slug: 'hello-zh-byoc',
+        Targets: ['Zilliz.SaaS'],
+        Progress: 'Draft',
+        'Placement Type': 'canonical',
+      },
+    }]
+    const { createLocalizedRoutingContext } = require('./localizedPageRouting')
+    const routingContext = createLocalizedRoutingContext({
+      site: 'zh-CN',
+      records,
+      availablePages: ['hello-zh-byoc'],
+      localizedInputsByPageUrl: new Map([[
+        'tutorials/development/hello-zh-byoc',
+        {
+          locale: 'zh-CN',
+          group: 'guides',
+          page: 'hello-zh-byoc',
+          page_url: 'tutorials/development/hello-zh-byoc',
+          record: 'generated/zh-CN/manifests/localized-pages/guides/hello-zh-byoc.json',
+          inputs_sha256: 'b'.repeat(64),
+          publish: [{ manual: 'guides-byoc', path: 'tutorials/hello-zh-byoc' }],
+        },
+      ]]),
+    })
+    const snapshot = createSourceSnapshot({ manualName: 'guides', buildEnv: 'uat', docSourceDir: dir, records, routingContext })
+    assert.deepEqual(snapshot.navigation_records[0].targets, ['zilliz.paas'])
+    assert.deepEqual(snapshot.records[0].publish_targets, ['zilliz.paas'])
+    assert.deepEqual(snapshot.records[0].output_paths, ['content/zh-CN/byoc/tutorials/hello-zh-byoc.md'])
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})

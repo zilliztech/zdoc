@@ -94,7 +94,9 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /content/en/guides/
+            /content/en/byoc/
             /generated/en/manifests/shared-pages/guides/
+            /generated/en/manifests/cloud-pages/guides/
 
       - name: Install pnpm
         uses: pnpm/action-setup@v5

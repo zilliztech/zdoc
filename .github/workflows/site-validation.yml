@@ -46,6 +46,7 @@ jobs:
       tools_coverage: ${{ steps.manual.outputs.tools_coverage || steps.filters.outputs.tools_coverage }}
       shared_docs_tests: ${{ steps.manual.outputs.shared_docs_tests || steps.filters.outputs.shared_docs_tests }}
       cloud_docs_tests: ${{ steps.cloud_docs.outputs.cloud_docs_tests }}
+      localized_docs_tests: ${{ steps.localized_docs.outputs.localized_docs_tests }}
     steps:
       - name: Check out candidate
         uses: actions/checkout@v5
@@ -181,6 +182,24 @@ jobs:
             cloud_docs_tests=true
           fi
           printf 'cloud_docs_tests=%s\n' "$cloud_docs_tests" >> "$GITHUB_OUTPUT"
+      - name: Select localized-docs Vitest gate
+        id: localized_docs
+        env:
+          EVENT_NAME: '${{ github.event_name }}'
+          DISPATCH_SITE: '${{ inputs.site }}'
+          FILTER_SHARED_DOCS_TESTS: '${{ steps.filters.outputs.shared_docs_tests }}'
+          MATCHED_RULES: '${{ steps.filters.outputs.matched_rules }}'
+        run: |
+          set -euo pipefail
+          localized_docs_tests=false
+          if [[ "$EVENT_NAME" == 'workflow_dispatch' && "$DISPATCH_SITE" == 'all' ]]; then
+            localized_docs_tests=true
+          elif [[ "${FILTER_SHARED_DOCS_TESTS:-false}" == 'true' ]]; then
+            localized_docs_tests=true
+          elif grep -Eq '"(localizedDocs|cloudDocs|shared|sharedDocsGate)"' <<< "${MATCHED_RULES:-[]}"; then
+            localized_docs_tests=true
+          fi
+          printf 'localized_docs_tests=%s\n' "$localized_docs_tests" >> "$GITHUB_OUTPUT"
 
   tooling_checks:
     name: Validate tooling consistency
@@ -573,6 +592,26 @@ jobs:
       - name: Run cloud-docs Vitest suite
         run: pnpm exec vitest run packages/docs-tooling/src/cloud-docs --pool=forks --isolate --maxWorkers=1
 
+  localized_docs_tests:
+    name: Localized-docs Vitest gate
+    needs: classify
+    if: needs.classify.outputs.localized_docs_tests == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.classify.outputs.source_sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run localized-docs Vitest suite
+        run: pnpm exec vitest run packages/docs-tooling/src/localized-docs --pool=forks --isolate --maxWorkers=1
+
   retirement:
     name: Verify retired layout
     needs: classify
@@ -643,6 +682,7 @@ jobs:
       - shared_docs_isolated_b
       - shared_docs_isolated_c
       - cloud_docs_tests
+      - localized_docs_tests
       - retirement
       - rest_publication_contract
       - cloud_data_nginx
@@ -666,6 +706,7 @@ jobs:
       SHARED_DOCS_ISOLATED_B_RESULT: ${{ needs.shared_docs_isolated_b.result }}
       SHARED_DOCS_ISOLATED_C_RESULT: ${{ needs.shared_docs_isolated_c.result }}
       CLOUD_DOCS_TESTS_RESULT: ${{ needs.cloud_docs_tests.result }}
+      LOCALIZED_DOCS_TESTS_RESULT: ${{ needs.localized_docs_tests.result }}
       RETIREMENT_RESULT: ${{ needs.retirement.result }}
       REST_PUBLICATION_RESULT: ${{ needs.rest_publication_contract.result }}
       CLOUD_DATA_NGINX_RESULT: ${{ needs.cloud_data_nginx.result }}
@@ -678,6 +719,6 @@ jobs:
           test "$RETIREMENT_RESULT" = success
           test "$REST_PUBLICATION_RESULT" = success
           test "$CLOUD_DATA_NGINX_RESULT" = success
-          for result in "$OWNERSHIP_RESULT" "$PRESERVED_RESULT" "$EN_RESULT" "$ZH_CN_RESULT" "$REFERENCE_RESULT" "$TOOLS_RESULT" "$SHARED_DOCS_LIGHT_1_RESULT" "$SHARED_DOCS_LIGHT_2_RESULT" "$SHARED_DOCS_LIGHT_3_RESULT" "$SHARED_DOCS_ISOLATED_A_RESULT" "$SHARED_DOCS_ISOLATED_B_RESULT" "$SHARED_DOCS_ISOLATED_C_RESULT" "$CLOUD_DOCS_TESTS_RESULT"; do
+          for result in "$OWNERSHIP_RESULT" "$PRESERVED_RESULT" "$EN_RESULT" "$ZH_CN_RESULT" "$REFERENCE_RESULT" "$TOOLS_RESULT" "$SHARED_DOCS_LIGHT_1_RESULT" "$SHARED_DOCS_LIGHT_2_RESULT" "$SHARED_DOCS_LIGHT_3_RESULT" "$SHARED_DOCS_ISOLATED_A_RESULT" "$SHARED_DOCS_ISOLATED_B_RESULT" "$SHARED_DOCS_ISOLATED_C_RESULT" "$CLOUD_DOCS_TESTS_RESULT" "$LOCALIZED_DOCS_TESTS_RESULT"; do
             test "$result" = success || test "$result" = skipped
           done

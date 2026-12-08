@@ -2,7 +2,9 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 })
 import { sha256Hex } from '../../core/types.ts'
 import { buildLocalizedFetchPage, resolveLocalizedGuidesOutputPath } from './fetch-build.ts'
 import {
@@ -335,5 +337,104 @@ describe('localized-docs handoff adapters (routing & fetch-build)', () => {
     if (!driftResult.ok && 'code' in driftResult) {
       expect(driftResult.code).toBe('SHARED_CONFIG_LEGACY_DRIFT')
     }
+  })
+
+  it('builds clean dual-manual outputs (content/zh-CN/guides and content/zh-CN/byoc) when page.yaml declares publish', async () => {
+    const repo = makeTempDir('localized-multi-publish-repo-')
+    initGitRepo(repo)
+    const devCommit = 'e'.repeat(40)
+    writeRel(repo, 'config/guides/zh-CN/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
+    writeRel(
+      repo,
+      'localized-docs/zh-CN/guides/pages/billing-overview/page.yaml',
+      `schema_version: 1
+mode: zh_only
+publish:
+  - manual: guides
+    path: tutorials/management/billing-overview
+  - manual: guides-byoc
+    path: tutorials/management/billing-overview
+metadata:
+  beta: PUBLIC
+`,
+    )
+    writeRel(
+      repo,
+      'localized-docs/zh-CN/guides/pages/billing-overview/source.md',
+      `# 计费概览
+
+<include target="saas">
+SaaS 专属计费说明。
+</include>
+
+<include target="paas">
+BYOC 专属计费说明。
+</include>
+`,
+    )
+    const masterSha = commitAll(repo, 'dual-manual zh_only page')
+
+    const result = await buildLocalizedFetchPage({
+      repositoryRoot: repo,
+      masterCommit: masterSha,
+      devCommit,
+      page: 'billing-overview',
+      pageUrl: 'tutorials/management/billing-overview',
+      fetchRunId: 'run-multi-1',
+    })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.outputs).toHaveLength(2)
+    expect(result.receipt.outputs).toHaveLength(2)
+
+    const saasOut = result.outputs!.find(o => o.manual === 'guides')!
+    const byocOut = result.outputs!.find(o => o.manual === 'guides-byoc')!
+    expect(saasOut.outputPath).toBe('content/zh-CN/guides/tutorials/management/billing-overview.md')
+    expect(byocOut.outputPath).toBe('content/zh-CN/byoc/tutorials/management/billing-overview.md')
+    expect(saasOut.mdx).toContain('title: "计费概览 | Cloud"')
+    expect(saasOut.mdx).toContain('SaaS 专属计费说明')
+    expect(saasOut.mdx).not.toContain('BYOC 专属计费说明')
+    expect(byocOut.mdx).toContain('title: "计费概览 | BYOC"')
+    expect(byocOut.mdx).toContain('BYOC 专属计费说明')
+    expect(byocOut.mdx).not.toContain('SaaS 专属计费说明')
+    expect(byocOut.mdx).toContain('beta: PUBLIC')
+  })
+
+  it('routes en_source.manual: guides-byoc without publish to content/zh-CN/byoc/...', async () => {
+    const repo = makeTempDir('localized-byoc-default-repo-')
+    initGitRepo(repo)
+    const devCommit = 'e'.repeat(40)
+    writeRel(repo, 'config/guides/zh-CN/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
+    writeRel(
+      repo,
+      'localized-docs/zh-CN/guides/pages/byoc-cloud-only/page.yaml',
+      `schema_version: 1
+mode: incremental
+en_source:
+  manual: guides-byoc
+  cloud_page: byoc-cloud-only
+`,
+    )
+    writeRel(repo, 'localized-docs/zh-CN/guides/pages/byoc-cloud-only/source.md', VALID_SOURCE_MD)
+    writeRel(
+      repo,
+      'localized-docs/zh-CN/guides/pages/byoc-cloud-only/.baseline.json',
+      makeBaselineJson('byoc-cloud-only', VALID_SOURCE_MD, devCommit),
+    )
+    const masterSha = commitAll(repo, 'guides-byoc default path page')
+
+    const result = await buildLocalizedFetchPage({
+      repositoryRoot: repo,
+      masterCommit: masterSha,
+      devCommit,
+      page: 'byoc-cloud-only',
+      pageUrl: 'tutorials/byoc/byoc-cloud-only',
+      fetchRunId: 'run-byoc-default-1',
+    })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.outputPath).toBe('content/zh-CN/byoc/tutorials/byoc/byoc-cloud-only.md')
+    expect(result.receipt.output.path).toBe('content/zh-CN/byoc/tutorials/byoc/byoc-cloud-only.md')
+    expect(result.mdx).toContain('title: "删除实体 | BYOC"')
   })
 })

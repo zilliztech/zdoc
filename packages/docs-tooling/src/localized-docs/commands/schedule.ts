@@ -2,9 +2,11 @@ import { execFile } from 'node:child_process'
 import { lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { promisify } from 'node:util'
+import { cloudReceiptPath, validateCloudPageReceipt } from '../../cloud-docs/core/receipt.ts'
 import { sharedReceiptPath, validateSharedReceipt } from '../../shared-docs/core/handoff/source-state.ts'
 import { SHARED_CONFIG_LEGACY_DRIFT } from '../../shared-docs/adapters/guides-config.ts'
 import { isCommit } from '../../shared-docs/core/yaml.ts'
+import { filterCodeVariants } from '../adapters/code-variant-filter.ts'
 import { loadLocalizedContractSupport } from '../adapters/contract.ts'
 import { readVerifiedEnSnapshot } from '../adapters/en-reader.ts'
 import {
@@ -83,7 +85,8 @@ export interface ScheduleOptions {
 
 export interface HistoricalEnReadRequest {
   manual: ManualId
-  sharedPage: string
+  sharedPage?: string
+  cloudPage?: string
   devCommit: string
   enPath: string
   manifestPath: string
@@ -360,7 +363,23 @@ async function readGitSnapshotAtCommit(
   gitDir: string,
   request: HistoricalEnReadRequest,
 ): Promise<{ snapshot: VerifiedEnSnapshot } | { errors: LocalizedDocsError[] }> {
-  const location = { file: request.enPath, page: request.sharedPage }
+  const hasShared = request.sharedPage !== undefined
+  const hasCloud = request.cloudPage !== undefined
+  const pageKey = request.sharedPage ?? request.cloudPage ?? '<missing>'
+  const location = { file: request.enPath, page: pageKey }
+  if (hasShared === hasCloud) {
+    return {
+      errors: [
+        localizedError(
+          'EN_PROVENANCE_INVALID',
+          'HistoricalEnReadRequest must specify exactly one of sharedPage or cloudPage',
+          location,
+          1,
+        ),
+      ],
+    }
+  }
+  const isCloud = hasCloud
   if (!isCommit(request.devCommit)) {
     return {
       errors: [
@@ -374,7 +393,8 @@ async function readGitSnapshotAtCommit(
     }
   }
 
-  const expectedManifestRel = request.manifestPath || sharedReceiptPath('guides', request.sharedPage)
+  const expectedManifestRel =
+    request.manifestPath || (isCloud ? cloudReceiptPath(pageKey) : sharedReceiptPath('guides', pageKey))
   const gitShow = async (relPath: string): Promise<string> => {
     const { stdout } = await execFileAsync(
       'git',
@@ -402,18 +422,27 @@ async function readGitSnapshotAtCommit(
     }
   }
 
-  let receipt
+  let output: { manual: string; path: string; sha256: string } | undefined
+  let receiptChannel: null | 'next' | 'retire-in-next' = null
   try {
-    receipt = validateSharedReceipt(JSON.parse(receiptRaw), {
-      group: 'guides',
-      page: request.sharedPage,
-    })
+    if (isCloud) {
+      const receipt = validateCloudPageReceipt(JSON.parse(receiptRaw), pageKey)
+      output = receipt.outputs.find(o => o.manual === request.manual)
+      receiptChannel = receipt.channel
+    } else {
+      const receipt = validateSharedReceipt(JSON.parse(receiptRaw), {
+        group: 'guides',
+        page: pageKey,
+      })
+      output = receipt.outputs.find(o => o.manual === request.manual)
+      receiptChannel = receipt.channel
+    }
   } catch (error) {
     return {
       errors: [
         localizedError(
           'EN_PROVENANCE_INVALID',
-          `Historical SharedReceipt invalid at ${request.devCommit}: ${error instanceof Error ? error.message : String(error)}`,
+          `Historical ${isCloud ? 'CloudPageReceipt' : 'SharedReceipt'} invalid at ${request.devCommit}: ${error instanceof Error ? error.message : String(error)}`,
           location,
           1,
         ),
@@ -421,13 +450,12 @@ async function readGitSnapshotAtCommit(
     }
   }
 
-  const output = receipt.outputs.find(o => o.manual === request.manual)
   if (!output) {
     return {
       errors: [
         localizedError(
           'EN_PROVENANCE_INVALID',
-          `Historical SharedReceipt at ${request.devCommit} missing output for manual "${request.manual}"`,
+          `Historical ${isCloud ? 'CloudPageReceipt' : 'SharedReceipt'} at ${request.devCommit} missing output for manual "${request.manual}"`,
           location,
           1,
         ),
@@ -441,7 +469,7 @@ async function readGitSnapshotAtCommit(
       errors: [
         localizedError(
           'EN_DIGEST_MISMATCH',
-          `Historical EN file SHA-256 (${actualSha}) does not match SharedReceipt (${output.sha256})`,
+          `Historical EN file SHA-256 (${actualSha}) does not match ${isCloud ? 'CloudPageReceipt' : 'SharedReceipt'} (${output.sha256})`,
           location,
           1,
         ),
@@ -449,7 +477,7 @@ async function readGitSnapshotAtCommit(
     }
   }
 
-  const stripped = stripEnShell(rawMdx, { file: output.path, page: request.sharedPage })
+  const stripped = stripEnShell(rawMdx, { file: output.path, page: pageKey })
   if ('errors' in stripped) {
     return { errors: stripped.errors }
   }
@@ -460,14 +488,14 @@ async function readGitSnapshotAtCommit(
       stripped,
       provenance: {
         manual: request.manual,
-        sharedPage: request.sharedPage,
+        ...(isCloud ? { cloudPage: pageKey } : { sharedPage: pageKey }),
         devCommit: request.devCommit,
         enPath: output.path,
         manifestPath: expectedManifestRel,
         fileSha256: output.sha256,
         channels: computeChannelDigests(stripped.body),
-        receiptChannel: receipt.channel,
-        provenanceMode: 'shared-receipt',
+        receiptChannel,
+        provenanceMode: isCloud ? 'cloud-receipt' : 'shared-receipt',
         verified: true,
         verificationErrors: [],
       },
@@ -720,6 +748,7 @@ export async function runSchedule(
           devRoot: options.enBaseRoot,
           manual: request.manual,
           sharedPage: request.sharedPage,
+          cloudPage: request.cloudPage,
           devCommit: request.devCommit,
           requireReceipt: true,
         })
@@ -746,22 +775,24 @@ export async function runSchedule(
         )
       }
 
-      // Skip EN & GitHub lookups for paused / silent manual / missing baseline early
+      // Skip EN & GitHub lookups for paused / zh_only / silent manual / missing baseline early
       let newEn: VerifiedEnSnapshot | null = null
       let enDiagnostics: LocalizedDocsError[] = []
       const needsEn =
         page.config.mode !== 'paused' &&
+        page.config.mode !== 'zh_only' &&
+        Boolean(page.config.en_source) &&
         !(page.config.mode === 'manual' && page.config.notify_on_en_change !== true) &&
         page.lifecycleState !== 'baseline-missing-error' &&
         page.lifecycleState !== 'source-missing-error' &&
         baselineDiagnostics.length === 0
 
-      if (needsEn) {
+      if (needsEn && page.config.en_source) {
         if (!options.devRoot) {
           enDiagnostics = [
             localizedError(
               'EN_PROVENANCE_INVALID',
-              'Missing --dev-root to verify EN SharedReceipt provenance',
+              'Missing --dev-root to verify EN provenance',
               { page: page.pageId },
               1,
             ),
@@ -771,6 +802,7 @@ export async function runSchedule(
             devRoot: options.devRoot,
             manual: page.config.en_source.manual,
             sharedPage: page.config.en_source.shared_page,
+            cloudPage: page.config.en_source.cloud_page,
             devCommit: options.devCommit,
             requireReceipt: true,
           })
@@ -788,6 +820,7 @@ export async function runSchedule(
           {
             manual: page.baseline.en_baseline.manual,
             sharedPage: page.baseline.en_baseline.shared_page,
+            cloudPage: page.baseline.en_baseline.cloud_page,
             devCommit: page.baseline.en_baseline.dev_commit,
             enPath: page.baseline.en_baseline.en_path,
             manifestPath: page.baseline.en_baseline.manifest_path,
@@ -867,6 +900,7 @@ export async function runSchedule(
               {
                 manual: prBaseline.en_baseline.manual,
                 sharedPage: prBaseline.en_baseline.shared_page,
+                cloudPage: prBaseline.en_baseline.cloud_page,
                 devCommit: prTargetEnCommit,
                 enPath: prBaseline.en_baseline.en_path,
                 manifestPath: prBaseline.en_baseline.manifest_path,
@@ -897,6 +931,7 @@ export async function runSchedule(
 
       if (
         decision.action === 'skip-paused' ||
+        decision.action === 'skip-zh-only' ||
         decision.action === 'skip-manual-silent' ||
         decision.action === 'skip-unchanged' ||
         decision.action === 'skip-pr-up-to-date' ||
@@ -1065,21 +1100,33 @@ export async function runSchedule(
         continue
       }
 
-      // Validate candidate MDX / channels / UI tags before pushing anything
-      const assembled = await assembleLocalizedPage({
-        pageId: page.pageId,
-        sourceMd: draftResult.candidateSourceMd,
-        groupVariables: group.variables,
-        pageConfig: page.config,
-        context: { file: `pages/${page.pageId}/source.md`, page: page.pageId },
-        preprocessAdapter,
-        mdxAdapter: localizedMdxAdapter,
-      })
-      if ('errors' in assembled) {
+      // Validate candidate MDX / channels / UI tags across every configured manual before pushing anything
+      const manualsToAssemble: ManualId[] = page.config.publish?.length
+        ? page.config.publish.map(target => target.manual)
+        : [page.config.en_source?.manual ?? 'guides']
+      let assemblyErrors: LocalizedDocsError[] | null = null
+      for (const manual of manualsToAssemble) {
+        const assembled = await assembleLocalizedPage({
+          pageId: page.pageId,
+          sourceMd: draftResult.candidateSourceMd,
+          groupVariables: group.variables,
+          pageConfig: page.config,
+          manual,
+          context: { file: `pages/${page.pageId}/source.md`, page: page.pageId },
+          preprocessAdapter,
+          mdxAdapter: localizedMdxAdapter,
+          filterCodeVariants,
+        })
+        if ('errors' in assembled) {
+          assemblyErrors = assembled.errors
+          break
+        }
+      }
+      if (assemblyErrors) {
         summary.blocked.push({
           pageId: page.pageId,
           reason: 'cur-zh-corrupt-or-conflict',
-          message: assembled.errors[0]?.message ?? 'Candidate source.md failed MDX/channel validation',
+          message: assemblyErrors[0]?.message ?? 'Candidate source.md failed MDX/channel validation',
           ...(activePr ? { prNumber: activePr.number, prUrl: activePr.url } : {}),
         })
         write(`[${page.pageId}] blocked by candidate validation\n`)

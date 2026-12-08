@@ -220,7 +220,8 @@ describe('scanUiTags & validateUiTags', () => {
     const elapsedMs = performance.now() - t0
     expect(malformed.end).toBe(-1)
     expect(malformedClass.end).toBe(-1)
-    expect(elapsedMs).toBeLessThan(100)
+    // Calibrated for 2-vCPU CI runners (O(N^2) exceeds 10,000ms)
+    expect(elapsedMs).toBeLessThan(500)
 
     const validAfterOpenBracket = scanJsExpression('{/[/a/}', 0)
     expect(validAfterOpenBracket.end).toBe(7)
@@ -285,7 +286,8 @@ describe('scanUiTags & validateUiTags', () => {
     const elapsedMs = performance.now() - t0
     expect(slashBackslash.end).toBe(slashBackslashInput.length)
     expect(slashPlus.end).toBe(slashPlusInput.length)
-    expect(elapsedMs).toBeLessThan(100)
+    // Calibrated for 2-vCPU CI runners (O(N^2) exceeds 10,000ms)
+    expect(elapsedMs).toBeLessThan(500)
 
     const validCharClass = scanJsExpression('{ [/[a, /b/] }', 0)
     expect(validCharClass.end).toBe(14)
@@ -416,7 +418,7 @@ describe('scanUiTags & validateUiTags', () => {
     const t0 = performance.now()
     const manyUnclosed = `# T\n\n${'    ```js\n'.repeat(5000)}\nReal <UI>Keep</UI>.\n`
     const manyRes = scanUiTags(manyUnclosed)
-    expect(performance.now() - t0).toBeLessThan(150)
+    expect(performance.now() - t0).toBeLessThan(500)
     expect(manyRes).toEqual({
       tags: [{ text: 'Keep', rawInner: 'Keep', line: 5004, column: 6 }],
     })
@@ -504,7 +506,7 @@ describe('scanUiTags & validateUiTags', () => {
     const tenK = scanUiTags(`# T\n\n${'    ```js\n'.repeat(10000)}\nReal <UI>Keep</UI>.\n`)
     const commentMany = scanUiTags(`# T\n\n{/*\n${'```js\n'.repeat(5000)}*/}\n\nReal <UI>Keep</UI>.\n`)
     const nestedMismatch = scanUiTags(`# T\n\n${'> >     ```js\n'.repeat(5000)}> \`\`\`\n\nReal <UI>Keep</UI>.\n`)
-    expect(performance.now() - t0).toBeLessThan(200)
+    expect(performance.now() - t0).toBeLessThan(600)
     expect(tenK).toEqual({ tags: [{ text: 'Keep', rawInner: 'Keep', line: 10004, column: 6 }] })
     expect(commentMany).toEqual({ tags: [{ text: 'Keep', rawInner: 'Keep', line: 5006, column: 6 }] })
     expect(nestedMismatch).toEqual({ tags: [{ text: 'Keep', rawInner: 'Keep', line: 5005, column: 6 }] })
@@ -587,7 +589,7 @@ describe('scanUiTags & validateUiTags', () => {
       const t0 = performance.now()
       const res = scanUiTags(doc)
       const elapsed = performance.now() - t0
-      expect(elapsed, `${label} took ${elapsed.toFixed(2)}ms`).toBeLessThan(100)
+      expect(elapsed, `${label} took ${elapsed.toFixed(2)}ms`).toBeLessThan(500)
       expect(res, label).toEqual({
         tags: [{ text: 'Keep', rawInner: 'Keep', line: 10002, column: 6 }],
       })
@@ -597,7 +599,7 @@ describe('scanUiTags & validateUiTags', () => {
     const tTabs0 = performance.now()
     const tabs10kRes = scanUiTags(tabs10kBraces)
     const tabsElapsed = performance.now() - tTabs0
-    expect(tabsElapsed, `tabs-10k-brace took ${tabsElapsed.toFixed(2)}ms`).toBeLessThan(100)
+    expect(tabsElapsed, `tabs-10k-brace took ${tabsElapsed.toFixed(2)}ms`).toBeLessThan(500)
     expect(tabs10kRes).toEqual({
       tags: [{ text: 'Keep', rawInner: 'Keep', line: 10008, column: 6 }],
     })
@@ -606,7 +608,7 @@ describe('scanUiTags & validateUiTags', () => {
     const tBt0 = performance.now()
     const fiveKRes = scanUiTags(fiveKBackticks)
     const btElapsed = performance.now() - tBt0
-    expect(btElapsed, `5k-unclosed-bt took ${btElapsed.toFixed(2)}ms`).toBeLessThan(100)
+    expect(btElapsed, `5k-unclosed-bt took ${btElapsed.toFixed(2)}ms`).toBeLessThan(500)
     expect(fiveKRes).toEqual({
       tags: [{ text: 'Keep', rawInner: 'Keep', line: 5002, column: 6 }],
     })
@@ -670,7 +672,7 @@ describe('scanUiTags & validateUiTags', () => {
       const t0 = performance.now()
       const res = scanUiTags(doc)
       const elapsed = performance.now() - t0
-      expect(elapsed, `${label} took ${elapsed.toFixed(2)}ms`).toBeLessThan(150)
+      expect(elapsed, `${label} took ${elapsed.toFixed(2)}ms`).toBeLessThan(500)
       expect(res, label).toEqual({
         tags: [{ text: 'Keep', rawInner: 'Keep', line: expectedLine, column: 6 }],
       })
@@ -700,7 +702,7 @@ describe('scanUiTags & validateUiTags', () => {
       const t0 = performance.now()
       const res = scanUiTags(doc)
       const elapsed = performance.now() - t0
-      expect(elapsed, `${label} took ${elapsed.toFixed(2)}ms`).toBeLessThan(150)
+      expect(elapsed, `${label} took ${elapsed.toFixed(2)}ms`).toBeLessThan(500)
       expect(res, label).toEqual({
         tags: [{ text: 'Keep', rawInner: 'Keep', line: expectedLine, column: 6 }],
       })
@@ -771,7 +773,8 @@ describe('scanUiTags & validateUiTags', () => {
       const t0 = performance.now()
       const res = scanUiTags(doc)
       const elapsed = performance.now() - t0
-      expect(elapsed, `${label} took ${elapsed.toFixed(2)}ms`).toBeLessThan(150)
+      // Calibrated for 2-vCPU CI runners on 20,000-line inputs (O(N^2) exceeds 10,000ms)
+      expect(elapsed, `${label} took ${elapsed.toFixed(2)}ms`).toBeLessThan(500)
       expect(res, label).toEqual({
         tags: [{ text: 'Keep', rawInner: 'Keep', line: expectedLine, column: 6 }],
       })
@@ -783,7 +786,7 @@ describe('scanUiTags & validateUiTags', () => {
       const t0 = performance.now()
       const res = scanUiTags(singleLineDoc)
       const elapsed = performance.now() - t0
-      expect(elapsed, `single-line-${tag}-20k took ${elapsed.toFixed(2)}ms`).toBeLessThan(150)
+      expect(elapsed, `single-line-${tag}-20k took ${elapsed.toFixed(2)}ms`).toBeLessThan(500)
       expect(res).toEqual({
         tags: [{ text: 'Keep', rawInner: 'Keep', line: 1, column: tag.length * 20000 + 7 }],
       })

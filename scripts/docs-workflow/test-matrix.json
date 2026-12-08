@@ -2243,7 +2243,7 @@
         "pnpm test:workflow-policy",
         "git diff --check"
       ],
-      "reason": "Localized zh-CN guides core schema, EN shell stripping, <UI>/channel validation, md2md preprocessing, and offline CLI checks."
+      "reason": "Localized zh-CN guides core schema (including mode: zh_only, en_source.cloud_page / guides-byoc, publish, metadata.beta, and bilingual_sync), CloudPageReceipt EN reader verification, product/code-variant filtering, EN shell stripping, <UI>/channel validation, md2md preprocessing, zero-image/Aliyun OSS pr-check, and offline CLI checks."
     },
     {
       "id": "localized-docs-pr-workflow",
@@ -2261,7 +2261,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "Localized zh-CN guides PR validation workflow, scheduled rolling-PR/digest workflow, and CODEOWNERS keep candidate checks read-only, immutable-SHA-bound, required-check-safe via in-job change detection, isolated from docs-production-dev, credential-reusing with TRANSLATION_AGENT_* fallbacks, and owned by @zilliztech/techcomms."
+      "reason": "Localized zh-CN guides PR validation workflow (including zero-image/Aliyun OSS pr-check args and fork flags), scheduled rolling-PR/digest workflow (with dev sparse-checkout for /content/en/byoc/ and /generated/en/manifests/cloud-pages/guides/), and CODEOWNERS keep candidate checks read-only, immutable-SHA-bound, required-check-safe via in-job change detection, isolated from docs-production-dev, credential-reusing with TRANSLATION_AGENT_* fallbacks, and owned by @zilliztech/techcomms."
     },
     {
       "id": "localized-docs-content",
@@ -2302,7 +2302,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "Localized zh-CN Guides Fetch routing, pinned-Git assembly, record_id-decoupled active/receipt handoff, Promote unwrapping, and isolated local bare-remote replay preserve strict zh-CN Guides write-boundary isolation and per-page fallback."
+      "reason": "Localized zh-CN Guides Fetch routing, pinned-Git assembly, record_id-decoupled active/receipt handoff (with multi-output publish support across content/zh-CN/guides/ and content/zh-CN/byoc/), Promote unwrapping, and isolated local bare-remote replay preserve strict zh-CN Guides/BYOC write-boundary isolation and per-page fallback."
     },
     {
       "id": "cloud-docs-core",

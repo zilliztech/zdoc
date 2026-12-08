@@ -1,6 +1,6 @@
 const crypto = require('node:crypto')
 const {routeForRecord, validateSharedSnapshotRecord, sourceFieldsForRecord} = require('./sharedPageRouting')
-const {validateLocalizedSnapshotRecord, recordPageUrl} = require('./localizedPageRouting')
+const {validateLocalizedSnapshotRecord, recordPageUrl, resolveLocalizedOutputPath} = require('./localizedPageRouting')
 const fs = require('node:fs')
 const path = require('node:path')
 const {loadTypeScript} = require('../../../../scripts/lib/load-typescript')
@@ -366,14 +366,21 @@ function createSourceSnapshot({
       if (localized) {
         const navigation = guidesNavigation.navigationRecords.find(entry => entry.record_id === record.record_id)
         const pageUrl = record.localized_page?.page_url || recordPageUrl(baseRecord || record)
+        const localizedPublishTargets = Array.isArray(record.localized_page?.publish) && record.localized_page.publish.length > 0
+          ? record.localized_page.publish.map(item => (item.manual === 'guides-byoc' ? 'zilliz.paas' : 'zilliz.saas'))
+          : publishTargets
+        const derivedOutputs = Array.isArray(record.localized_page?.publish)
+          ? record.localized_page.publish.map(item => resolveLocalizedOutputPath(item.manual, item.path))
+          : []
         const result = {
           ...record, source_file: null, source_hash: null, node_metadata: null,
           page_url: pageUrl,
           labels: navigation?.labels ?? '', parent_record_ids: navigation?.parent_record_ids ?? [], order: navigation?.order ?? 0,
-          publish_targets: [...new Set(publishTargets)].sort(),
+          publish_targets: [...new Set(localizedPublishTargets)].sort(),
           publish_status: plainValue(baseRecord?.fields?.Status ?? baseRecord?.fields?.Progress) || null,
           release_channel: guidesRecordChannel(baseRecord), outgoing_tokens: [],
           output_paths: [...new Set([
+            ...derivedOutputs,
             ...(outputPathsByPageUrl.get(pageUrl) || []),
             ...(outputPathsByRecordId.get(record.record_id) || []),
           ])].sort(),

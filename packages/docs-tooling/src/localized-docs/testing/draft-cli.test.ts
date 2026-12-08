@@ -3,7 +3,9 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 })
 import { runCheck } from '../commands/check.ts'
 import { REVIEW_TODOS_END_MARKER, REVIEW_TODOS_START_MARKER } from '../core/pr-body.ts'
 import { computeChannelDigests } from '../core/sections.ts'

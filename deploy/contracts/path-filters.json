@@ -11,6 +11,7 @@
     "siteOwned.zh-CN",
     "sharedDocsGate",
     "cloudDocs",
+    "localizedDocs",
     "shared"
   ],
   "rules": {
@@ -192,6 +193,15 @@
         "build:zh-CN"
       ]
     },
+    "localizedDocs": {
+      "include": [
+        "packages/docs-tooling/src/localized-docs/**"
+      ],
+      "checks": [
+        "build:en",
+        "build:zh-CN"
+      ]
+    },
     "shared": {
       "include": [
         ".github/actions/**",
@@ -219,6 +229,7 @@
         "packages/docs-tooling/src/translation/**",
         "packages/docs-tooling/src/shared-docs/**",
         "packages/docs-tooling/src/cloud-docs/**",
+        "packages/docs-tooling/src/localized-docs/**",
         "packages/docs-tooling/src/lark/sharedPageFetch*",
         "packages/docs-tooling/src/lark/sharedPageRenderIdentity*",
         "packages/docs-tooling/src/lark/sharedGroups*",

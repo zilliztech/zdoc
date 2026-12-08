@@ -247,3 +247,11 @@ test('cloudDocs changes match exclusively cloudDocs without triggering shared-do
     unclassifiedPaths: [],
   });
 })
+
+test('localizedDocs changes match exclusively localizedDocs without triggering shared-docs heavy suite', () => {
+  assert.deepEqual(evaluateChangedPaths(['packages/docs-tooling/src/localized-docs/core/config.ts'], filters), {
+    checks: ['build:en', 'build:zh-CN'],
+    matchedRules: ['localizedDocs'],
+    unclassifiedPaths: [],
+  });
+})

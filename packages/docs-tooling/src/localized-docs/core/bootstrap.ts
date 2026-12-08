@@ -422,10 +422,19 @@ export function renderPageYaml(config: PageConfig): string {
   const lines = [
     `schema_version: ${config.schema_version}`,
     `mode: ${config.mode}`,
-    'en_source:',
-    `  manual: ${config.en_source.manual}`,
-    `  shared_page: ${config.en_source.shared_page}`,
   ]
+  if (config.en_source) {
+    lines.push('en_source:', `  manual: ${config.en_source.manual}`)
+    if (config.en_source.shared_page !== undefined) {
+      lines.push(`  shared_page: ${config.en_source.shared_page}`)
+    }
+    if (config.en_source.cloud_page !== undefined) {
+      lines.push(`  cloud_page: ${config.en_source.cloud_page}`)
+    }
+  }
+  if (config.bilingual_sync !== undefined) {
+    lines.push(`bilingual_sync: ${config.bilingual_sync ? 'true' : 'false'}`)
+  }
   if (config.sync_policy !== undefined) {
     lines.push(`sync_policy: ${config.sync_policy}`)
   }

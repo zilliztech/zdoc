@@ -311,3 +311,146 @@ test('ref target mismatch names the expected key and the entry actually found', 
   assert.throws(() => validateGuidesSourceContract({ ...g, target: 'zilliz.saas' }),
     /expected \/docs\/page via ref:tutorials\/tools\/reuse, found \/docs\/wrong-page at ref:tutorials\/tools\/reuse/)
 })
+
+test('Chinese localized-page publish targets route custom paths and exclude unsubscribed manuals', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'zh-publish-contract-'))
+  try {
+    const byocOutputDir = path.join(root, 'content/zh-CN/byoc/tutorials')
+    const saasOutputDir = path.join(root, 'content/zh-CN/guides/tutorials')
+    write(path.join(root, 'content/zh-CN/byoc'), 'custom/zh-byoc-custom.md', 'zh-zh-byoc-only')
+    fs.mkdirSync(saasOutputDir, { recursive: true })
+
+    const snapshot = {
+      schema_version: 3,
+      manual: 'guides',
+      records: [
+        {
+          record_id: 'rec-zh-byoc',
+          source_kind: 'localized-page',
+          localized_page: {
+            locale: 'zh-CN',
+            group: 'guides',
+            page: 'zh-byoc-only',
+            page_url: 'tutorials/tools/zh-byoc-only',
+            record: 'generated/zh-CN/manifests/localized-pages/guides/zh-byoc-only.json',
+            publish: [{ manual: 'guides-byoc', path: 'custom/zh-byoc-custom' }],
+          },
+        },
+      ],
+      navigation_records: [
+        {
+          record_id: 'rec-zh-byoc',
+          table_id: 'tools',
+          table_name: '工具',
+          placement_type: 'canonical',
+          parent_record_ids: [],
+          title: 'BYOC 专属页',
+          slug: 'zh-byoc-only',
+          progress: 'Draft',
+          targets: ['zilliz.saas'],
+          doc_token: 'zh-zh-byoc-only',
+        },
+      ],
+    }
+
+    // Subscribed BYOC manual passes even when Feishu Targets says Zilliz.SaaS and output lives outside tutorials/
+    const byocSidebar = [{
+      type: 'category',
+      label: '工具',
+      key: 'category:tutorials/tools',
+      items: [{ type: 'doc', id: 'custom/zh-byoc-custom', key: 'doc:tutorials/tools/zh-byoc-only', label: 'BYOC 专属页' }],
+    }]
+    assert.equal(
+      validateGuidesSourceContract({
+        snapshot,
+        site: 'zh-CN',
+        target: 'zilliz.paas',
+        outputDir: byocOutputDir,
+        idPrefix: 'tutorials',
+        sidebar: byocSidebar,
+      }).checkedRecords,
+      1,
+    )
+
+    // Unsubscribed SaaS manual cleanly ignores the BYOC-only page
+    assert.equal(
+      validateGuidesSourceContract({
+        snapshot,
+        site: 'zh-CN',
+        target: 'zilliz.saas',
+        outputDir: saasOutputDir,
+        idPrefix: 'tutorials',
+        sidebar: [],
+      }).checkedRecords,
+      0,
+    )
+
+    // Source completeness verifies receipt.outputs covers localized_page.publish
+    const { validateSourceCompleteness } = require('../packages/docs-tooling/src/lark/sourceCompleteness')
+    const sourceDir = path.join(root, 'sources')
+    fs.mkdirSync(sourceDir, { recursive: true })
+    fs.writeFileSync(path.join(sourceDir, 'root.json'), JSON.stringify({ children: ['rec-zh-byoc'] }))
+    const completenessSnapshot = {
+      schema_version: 3,
+      manual: 'guides',
+      build_env: 'uat',
+      records: [
+        {
+          ...snapshot.records[0],
+          placement_type: 'canonical',
+        },
+      ],
+      navigation_records: snapshot.navigation_records,
+    }
+    const baseReceipt = {
+      schema_version: 1,
+      locale: 'zh-CN',
+      group: 'guides',
+      page: 'zh-byoc-only',
+      page_url: 'tutorials/tools/zh-byoc-only',
+      inputs: {
+        master_commit: 'a'.repeat(40),
+        dev_commit: 'b'.repeat(40),
+        source_files: [
+          { path: 'config/guides/zh-CN/Variables.json', sha256: 'c'.repeat(64) },
+          { path: 'localized-docs/zh-CN/guides/pages/zh-byoc-only/page.yaml', sha256: 'c'.repeat(64) },
+          { path: 'localized-docs/zh-CN/guides/pages/zh-byoc-only/source.md', sha256: 'c'.repeat(64) },
+        ],
+        md2md_version: '1.0.0',
+        navigation_digest: 'd'.repeat(64),
+        image_base_url: 'https://zdoc-images.zilliz.com.cn',
+        images: [],
+      },
+      output: { path: 'content/zh-CN/byoc/custom/zh-byoc-custom.md', sha256: 'e'.repeat(64) },
+      channel: null,
+      fetch_run_id: 'run-1',
+    }
+    const missingOutputs = validateSourceCompleteness({
+      sourceDir,
+      rootToken: 'root',
+      snapshot: completenessSnapshot,
+      manual: 'guides',
+      buildEnv: 'uat',
+      localizedReceiptsByPageUrl: new Map([['tutorials/tools/zh-byoc-only', baseReceipt]]),
+    })
+    assert.equal(missingOutputs.complete, false)
+    assert.match(missingOutputs.identityErrors.join('\n'), /missing outputs for declared publish targets/)
+    const completeOutputs = validateSourceCompleteness({
+      sourceDir,
+      rootToken: 'root',
+      snapshot: completenessSnapshot,
+      manual: 'guides',
+      buildEnv: 'uat',
+      localizedReceiptsByPageUrl: new Map([[
+        'tutorials/tools/zh-byoc-only',
+        {
+          ...baseReceipt,
+          outputs: [{ manual: 'guides-byoc', path: 'content/zh-CN/byoc/custom/zh-byoc-custom.md', sha256: 'e'.repeat(64) }],
+        },
+      ]]),
+    })
+    assert.equal(completeOutputs.complete, true)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
