@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+  "sourceCommit": "3a8e2a11bae0c72e9ad301f987e8afe5cb80cd6a",
   "records": [
     {
       "manual": "cli",
@@ -7940,7 +7940,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Client/Client-ConnectConfig.md",
-      "sourceHash": "061e067fe9c0a3099a6df948d64e5f1a68f15a7c3a850dbd36eacfb12666b0e5"
+      "sourceHash": "b7ec26225d25c85294bf42bed5ab159cf36baf083dc2dd00bfcf2995331f070d"
     },
     {
       "manual": "rust",
