@@ -44,16 +44,16 @@ const CURRENT_SERVERLESS_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`([
 const LEGACY_CLUSTER_API_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.api\.([\w{}-]+)\.zillizcloud\.com(?:\.cn)?`);
 const LEGACY_CLUSTER_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`);
 const TARGET_ENDPOINT_HOST_WITH_CN = new RegExp(
-  `((?:api\\.cloud|[\\w{}-]+\\.[\\w{}-]+\\.api\\.cloud|[\\w{}-]+\\.serverless\\.[\\w{}-]+\\.cloud|[\\w{}-]+\\.[\\w{}-]+\\.vectordb)\\.zilliz\\.com)(?:\\.cn)+${HOST_TERMINAL}`,
+  `((?:api\\.cloud|[\\w{}-]+\\.[\\w{}-]+\\.api\\.cloud|[\\w{}-]+\\.serverless\\.[\\w{}-]+\\.cloud|[\\w{}-]+\\.[\\w{}-]+\\.vectordb(?:-[a-z0-9]+)?)\\.zilliz\\.com)(?:\\.cn)+${HOST_TERMINAL}`,
   'giu',
 );
 
 // Global provider regions that the Chinese site localizes. `aws-cn-*`,
 // `ali-cn-*`, `tc-*`, and other China region ids intentionally do not match.
-const GLOBAL_AREA = String.raw`(?:us|eu|ap|ca|sa|me|af)`;
+const GLOBAL_AREA = String.raw`(?:us|eu|ap|ca|sa|me|af|asia|europe|australia|northamerica|southamerica)`;
 const GLOBAL_AREA_NAME = String.raw`(?:east|west|central|north|south|northeast|southeast|northwest|southwest)`;
 const GLOBAL_REGION_VALUE = String.raw`(?:aws|gcp|az|azure)-${GLOBAL_AREA}-${GLOBAL_AREA_NAME}-?\d+`;
-const AZURE_REGION_VALUE = String.raw`(?:az|azure)-(?:eastus\d*|westus\d*|centralus|northcentralus|southcentralus|northeurope|westeurope|eastasia|southeastasia|japaneast|japanwest|centralindia|australiaeast|uksouth|koreacentral)`;
+const AZURE_REGION_VALUE = String.raw`(?:az|azure)-(?:eastus\d*|westus\d*|centralus|northcentralus|southcentralus|northeurope|westeurope|eastasia|southeastasia|japaneast|japanwest|centralindia|australiaeast|australiasoutheast|uksouth|koreacentral|germanywestcentral|norwayeast|swedencentral|switzerlandnorth|francecentral|canadacentral)`;
 const GLOBAL_PROVIDER_REGION = `(?:${GLOBAL_REGION_VALUE}|${AZURE_REGION_VALUE})`;
 
 // A global region segment that sits in the region slot of a Zilliz endpoint
@@ -61,7 +61,7 @@ const GLOBAL_PROVIDER_REGION = `(?:${GLOBAL_REGION_VALUE}|${AZURE_REGION_VALUE})
 // `in01.gcp-us-west1.vectordb.zilliz.com.cn`, or
 // `project.aws-us-west-2.api.cloud.zilliz.com.cn`.
 const ENDPOINT_REGION = new RegExp(
-  `(?<=\\.)(?:(?:aws|gcp|az|azure)-)?${GLOBAL_AREA}-${GLOBAL_AREA_NAME}-?\\d+(?=\\.(?:vectordb|api|cloud)[\\w.-]*zilliz(?:cloud)?\\.com)`,
+  `(?<=\\.)(?:(?:(?:aws|gcp|az|azure)-)?${GLOBAL_AREA}-${GLOBAL_AREA_NAME}-?\\d+|${AZURE_REGION_VALUE})(?=\\.(?:vectordb(?:-[a-z0-9]+)?|api\\.cloud|api|cloud)\\.zilliz(?:cloud)?\\.com(?:\\.cn)?${HOST_TERMINAL})`,
   'giu',
 );
 
@@ -122,7 +122,7 @@ function endpointTokenRule(): ZhCnCodeRule {
 export const ZH_CN_CONSOLE_DOMAIN_RULE = rule(
   'zh-cn-console-domain',
   'Map the Global Zilliz Cloud console domain cloud.zilliz.com to cloud.zilliz.com.cn',
-  [[new RegExp(`cloud\\.zilliz\\.com(?!\\.cn)${HOST_TERMINAL}`, 'giu'), 'cloud.zilliz.com.cn']],
+  [[new RegExp(`(?<![\\w.@-])cloud\\.zilliz\\.com(?!\\.cn)${HOST_TERMINAL}`, 'giu'), 'cloud.zilliz.com.cn']],
 );
 
 export const ZH_CN_ENDPOINT_HOST_RULE = rule(
@@ -219,6 +219,7 @@ export interface ZhCnCodeNormalizationOptions {
   storage?: boolean;
   endpointRegion?: boolean;
   bareHosts?: boolean;
+  consoleDomain?: boolean;
 }
 
 export function applyZhCnCodeRules(
@@ -229,14 +230,15 @@ export function applyZhCnCodeRules(
   if (options.storage === false) enabled.delete(ZH_CN_STORAGE_PLACEHOLDER_RULE.id);
   if (options.endpointRegion === false) enabled.delete(ZH_CN_ENDPOINT_REGION_RULE.id);
   if (options.bareHosts === false) enabled.delete(ZH_CN_BARE_ENDPOINT_HOST_RULE.id);
+  if (options.consoleDomain === false) enabled.delete(ZH_CN_CONSOLE_DOMAIN_RULE.id);
   if (options.providers) enabled.add(ZH_CN_PROVIDER_ASSIGNMENT_RULE.id);
   if (options.endpointTokens) enabled.add(ZH_CN_ENDPOINT_TOKEN_RULE.id);
 
   const ordered = [
     ZH_CN_ENDPOINT_TOKEN_RULE,
-    ZH_CN_CONSOLE_DOMAIN_RULE,
     ZH_CN_ENDPOINT_HOST_RULE,
     ZH_CN_BARE_ENDPOINT_HOST_RULE,
+    ZH_CN_CONSOLE_DOMAIN_RULE,
     ZH_CN_ENDPOINT_REGION_RULE,
     ZH_CN_PROVIDER_ASSIGNMENT_RULE,
     ZH_CN_REGION_ASSIGNMENT_RULE,
@@ -257,39 +259,52 @@ export function applyZhCnCodeRules(
 
 export interface FencedCodeBlock {
   startLine: number;
+  // Line index of the closing fence, or the last line when the fence is unclosed.
   endLine: number;
+  // Exclusive end of the body; equals `endLine` for closed fences and
+  // `lines.length` for unclosed ones.
+  bodyEndLine: number;
   body: string;
 }
 
 // Extracts fenced code blocks (indented fences included) so callers can apply
 // code-only rules without touching prose, front matter, or inline code.
+// Backtick fences follow CommonMark: their info string cannot contain a
+// backtick, otherwise an inline ```span``` would look like a fence.
 export function extractFencedCodeBlocks(markdown: string): FencedCodeBlock[] {
   const lines = markdown.split('\n');
+  const matchLines = lines.map((line, index) => (index === 0 && line.startsWith('\uFEFF') ? line.slice(1) : line));
   const blocks: FencedCodeBlock[] = [];
   let index = 0;
-  while (index < lines.length) {
-    const opening = lines[index].match(/^([ \t]*)(`{3,}|~{3,})/u);
+  while (index < matchLines.length) {
+    const opening = matchLines[index].match(/^([ \t]*)(`{3,}|~{3,})(.*?)\r?$/u);
     if (!opening) {
       index += 1;
       continue;
     }
     const indent = opening[1];
     const fence = opening[2];
+    if (fence[0] === '`' && opening[3].includes('`')) {
+      index += 1;
+      continue;
+    }
     let closing = index + 1;
-    while (closing < lines.length) {
-      const candidate = lines[closing].match(/^([ \t]*)(`{3,}|~{3,})[ \t]*\r?$/u);
+    while (closing < matchLines.length) {
+      const candidate = matchLines[closing].match(/^([ \t]*)(`{3,}|~{3,})[ \t]*\r?$/u);
       const compatibleIndent = candidate
         && ((indent.length <= 3 && candidate[1].length <= 3) || candidate[1] === indent);
       if (compatibleIndent && candidate[2][0] === fence[0] && candidate[2].length >= fence.length) break;
       closing += 1;
     }
-    const endLine = closing < lines.length ? closing : lines.length - 1;
+    const closed = closing < matchLines.length;
+    const bodyEndLine = closed ? closing : matchLines.length;
     blocks.push({
       startLine: index,
-      endLine,
-      body: lines.slice(index + 1, closing < lines.length ? closing : lines.length).join('\n'),
+      endLine: closed ? closing : matchLines.length - 1,
+      bodyEndLine,
+      body: lines.slice(index + 1, bodyEndLine).join('\n'),
     });
-    index = endLine + 1;
+    index = bodyEndLine + (closed ? 1 : 0);
   }
   return blocks;
 }
@@ -305,7 +320,11 @@ export function transformFencedCodeBlocks(
   for (const block of [...blocks].reverse()) {
     const transformed = transform(block.body);
     if (transformed === block.body) continue;
-    lines.splice(block.startLine + 1, block.endLine - block.startLine - 1, ...transformed.split('\n'));
+    lines.splice(
+      block.startLine + 1,
+      block.bodyEndLine - block.startLine - 1,
+      ...transformed.split('\n'),
+    );
   }
   return lines.join('\n');
 }

@@ -14,6 +14,7 @@ function context(site: 'en' | 'zh-CN', manual = 'rest'): PublicationContext {
   return {
     site,
     manual,
+    outputDir: 'reference/api/restful',
     publicationRoot: mkdtempSync(path.join(tmpdir(), 'zh-cn-rest-')),
     baselineCommit: 'sha256:baseline',
     sourceIdentity: {type: 'git', repository: 'zilliztech/zdoc', revision: 'abc123'},

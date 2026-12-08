@@ -551,7 +551,7 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
         options = parseBackfillCodeRulesArgs(argv.slice(2));
       } catch (error) { process.stderr.write(`${String(error)}\n`); process.exitCode = 2; return true; }
       const {backfillCodeRules, renderBackfillReport} = await import('./localized-docs/commands/backfill-code-rules.ts');
-      const report = await backfillCodeRules(options.root, options.include, options.apply);
+      const report = await backfillCodeRules(path.resolve(repositoryRoot, options.root), options.include, options.apply);
       process.stdout.write(options.json ? `${JSON.stringify(report, null, 2)}\n` : renderBackfillReport(report));
       return true;
     }

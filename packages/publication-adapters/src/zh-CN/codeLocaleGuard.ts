@@ -1,57 +1,71 @@
+import { existsSync } from 'node:fs';
+import { readdir, readFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
 import type {GeneratedDocument, PublicationAdapter} from '../types.ts';
-import {extractFencedCodeBlocks} from './codeReplacements.ts';
+import { applyZhCnCodeRules, extractFencedCodeBlocks} from './codeReplacements.ts';
 
 export const ZH_CN_CODE_LOCALE_GUARD_ID = 'zh-CN.code-locale-guard';
+export const ZH_CN_CODE_LOCALE_GUARD_ENV = 'ZH_CN_CODE_LOCALE_GUARD';
 
-const DEFAULT_MANUALS = new Set(['guides', 'byoc', 'agents']);
-
-const REGION_ASSIGNMENT = /(?:regionId|region_id)["']?\s*[:=][^\n]*/giu;
-const GLOBAL_REGION = /(?:aws|gcp|az|azure)-(?:(?:us|eu|ap|ca|sa|me|af)-(?:east|west|central|north|south|northeast|southeast|northwest|southwest)-?\d+|eastus\d*|westus\d*|centralus|northcentralus|southcentralus|northeurope|westeurope|eastasia|southeastasia|japaneast|japanwest|centralindia|australiaeast|uksouth|koreacentral)/u;
-const GLOBAL_ENDPOINT_REGION = /\.(?:(?:aws|gcp|az|azure)-)?(?:us|eu|ap|ca|sa|me|af)-(?:east|west|central|north|south|northeast|southeast|northwest|southwest)-?\d+\.(?:vectordb|api|cloud)[\w.-]*zilliz(?:cloud)?\.com/u;
-// Matches bare or scheme-qualified Global Zilliz hosts inside code fences.
-// The Chinese families are `*.zilliz.com.cn` (and `cloud.zilliz.com.cn`), so a
-// `zillizcloud.com` host or a Global console host is always a leftover.
-const GLOBAL_ENDPOINT_HOST = /(?:^|[^\w.-])(?:[\w{}-]+\.)*(?:zillizcloud\.com|cloud\.zilliz\.com)(?!\.cn)/u;
+// Manual ids come from packages/docs-tooling/src/manuals/registry.ts. BYOC is
+// registered as `guides-byoc`; there is no standalone `agents` manual.
+const GUARDED_MANUALS = new Set(['guides', 'guides-byoc']);
 
 export interface ZhCnCodeLocaleViolation {
   line: number;
-  kind: 'region-assignment' | 'endpoint-region' | 'global-endpoint';
   snippet: string;
+  ruleIds: readonly string[];
 }
 
+export interface ZhCnCodeLocaleFileViolation extends ZhCnCodeLocaleViolation {
+  path: string;
+}
+
+// The guard reuses the deterministic rules instead of re-implementing looser
+// matchers: a block is a violation exactly when `applyZhCnCodeRules` would
+// change it, so `localized-docs backfill-code-rules` always clears the finding
+// and the guard cannot deadlock on shapes the rules cannot localize.
 export function findZhCnCodeLocaleViolations(contents: string): ZhCnCodeLocaleViolation[] {
   const violations: ZhCnCodeLocaleViolation[] = [];
   for (const block of extractFencedCodeBlocks(contents)) {
-    const lines = block.body.split('\n');
-    for (let offset = 0; offset < lines.length; offset += 1) {
-      const line = lines[offset];
-      const lineNumber = block.startLine + 2 + offset;
-      const regionAssignment = [...line.matchAll(REGION_ASSIGNMENT)].find(match => GLOBAL_REGION.test(match[0]));
-      if (regionAssignment) {
-        violations.push({line: lineNumber, kind: 'region-assignment', snippet: line.trim()});
-        continue;
-      }
-      if (GLOBAL_ENDPOINT_REGION.test(line)) {
-        violations.push({line: lineNumber, kind: 'endpoint-region', snippet: line.trim()});
-        continue;
-      }
-      if (GLOBAL_ENDPOINT_HOST.test(line)) {
-        violations.push({line: lineNumber, kind: 'global-endpoint', snippet: line.trim()});
-      }
+    const normalized = applyZhCnCodeRules(block.body, {providers: false, endpointTokens: false});
+    if (normalized.appliedRuleIds.length === 0 || normalized.transformed === block.body) continue;
+    const before = block.body.split('\n');
+    const after = normalized.transformed.split('\n');
+    for (let offset = 0; offset < before.length; offset += 1) {
+      if (before[offset] === after[offset]) continue;
+      violations.push({
+        line: block.startLine + 2 + offset,
+        snippet: before[offset].trim(),
+        ruleIds: normalized.appliedRuleIds,
+      });
     }
   }
   return violations;
 }
 
-function formatViolations(path: string, violations: readonly ZhCnCodeLocaleViolation[]): string {
+async function listMarkdownFiles(directory: string): Promise<string[]> {
+  if (!existsSync(directory)) return [];
+  const entries = await readdir(directory, {withFileTypes: true});
+  const files: string[] = [];
+  for (const entry of entries.sort((left, right) => left.name.localeCompare(right.name, 'en'))) {
+    const target = join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await listMarkdownFiles(target));
+    else if (entry.isFile() && /\.mdx?$/u.test(entry.name)) files.push(target);
+  }
+  return files;
+}
+
+function formatViolations(root: string, violations: readonly ZhCnCodeLocaleFileViolation[]): string {
   const details = violations
     .slice(0, 10)
-    .map(item => `  ${path}:${item.line} [${item.kind}] ${item.snippet}`)
+    .map(item => `  ${item.path}:${item.line} [${item.ruleIds.join(', ')}] ${item.snippet}`)
     .join('\n');
   const more = violations.length > 10 ? `\n  … ${violations.length - 10} more` : '';
   return [
     `Chinese code examples still use Global cloud regions or endpoints (${violations.length}):`,
     `${details}${more}`,
+    `Root: ${root}`,
     'Run `pnpm docs-tooling localized-docs backfill-code-rules --root content/zh-CN --apply`',
     'or add the missing deterministic rule before publishing.',
   ].join('\n');
@@ -59,11 +73,28 @@ function formatViolations(path: string, violations: readonly ZhCnCodeLocaleViola
 
 export const zhCnCodeLocaleGuard: PublicationAdapter = Object.freeze({
   id: ZH_CN_CODE_LOCALE_GUARD_ID,
-  transformDocument(document, context): GeneratedDocument {
-    if (context.site !== 'zh-CN' || !DEFAULT_MANUALS.has(context.manual)) return document;
-    const violations = findZhCnCodeLocaleViolations(document.contents);
-    if (violations.length > 0) throw new Error(formatViolations(document.path, violations));
+  transformDocument(document, _context): GeneratedDocument {
+    // Normalization happens in the zh code-locale adapter; the guard validates
+    // the final staged tree so it also sees files overlaid after the fetch stage.
     return document;
   },
-  async validatePublication() {},
+  async validatePublication(root, context): Promise<void> {
+    if (context.site !== 'zh-CN' || !GUARDED_MANUALS.has(context.manual)) return;
+    const violations: ZhCnCodeLocaleFileViolation[] = [];
+    for (const file of await listMarkdownFiles(join(root, context.outputDir))) {
+      const contents = await readFile(file, 'utf8');
+      for (const violation of findZhCnCodeLocaleViolations(contents)) {
+        violations.push({
+          ...violation,
+          path: relative(root, file).split('\\').join('/'),
+        });
+      }
+    }
+    if (violations.length === 0) return;
+    const message = formatViolations(root, violations);
+    if ((process.env[ZH_CN_CODE_LOCALE_GUARD_ENV] ?? '').toLowerCase() === 'enforce') {
+      throw new Error(message);
+    }
+    process.stderr.write(`${message}\n`);
+  },
 });

@@ -1,23 +1,47 @@
-import { describe, expect, it } from 'vitest'
+import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { PublicationContext } from '../types.ts'
 import {
+  ZH_CN_CODE_LOCALE_GUARD_ENV,
   findZhCnCodeLocaleViolations,
   zhCnCodeLocaleGuard,
 } from './codeLocaleGuard.ts'
 
-function context(manual: string, site: 'en' | 'zh-CN' = 'zh-CN'): PublicationContext {
+const roots: string[] = []
+
+function context(root: string, manual = 'guides', site: 'en' | 'zh-CN' = 'zh-CN', outputDir = 'content/zh-CN/guides/tutorials'): PublicationContext {
   return {
     site,
     manual,
-    publicationRoot: '/tmp/zh-cn-guard',
+    outputDir,
+    publicationRoot: root,
     baselineCommit: 'sha256:test',
     sourceIdentity: { type: 'git' },
   }
 }
 
+async function makeRoot(files: Record<string, string>): Promise<string> {
+  const root = await mkdtemp(join(tmpdir(), 'zh-cn-guard-'))
+  roots.push(root)
+  for (const [relativePath, contents] of Object.entries(files)) {
+    const target = join(root, relativePath)
+    await mkdir(join(target, '..'), { recursive: true })
+    await writeFile(target, contents, 'utf8')
+  }
+  return root
+}
+
+afterEach(async () => {
+  delete process.env[ZH_CN_CODE_LOCALE_GUARD_ENV]
+  vi.restoreAllMocks()
+  await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true })))
+})
+
 describe('zh-CN code locale guard', () => {
-  it('flags Global region assignments, endpoint regions, and Global endpoint hosts inside code fences only', () => {
+  it('flags Global values inside code fences only', () => {
     const contents = [
       '# Page',
       '',
@@ -39,12 +63,8 @@ describe('zh-CN code locale guard', () => {
     ].join('\n')
 
     const violations = findZhCnCodeLocaleViolations(contents)
-    expect(violations.map(item => item.kind)).toEqual([
-      'region-assignment',
-      'endpoint-region',
-      'global-endpoint',
-    ])
     expect(violations.map(item => item.line)).toEqual([6, 10, 11])
+    expect(violations.every(item => item.ruleIds.length > 0)).toBe(true)
   })
 
   it('ignores China regions and Global values outside the code fences', () => {
@@ -60,31 +80,44 @@ describe('zh-CN code locale guard', () => {
     expect(findZhCnCodeLocaleViolations(contents)).toEqual([])
   })
 
-  it('fails the Chinese guides publication when a code example still uses Global values', () => {
-    const document = {
-      path: 'guides/tutorials/example.md',
-      contents: '```json\n{"regionId":"aws-us-west-2"}\n```\n',
-    }
+  it('warns by default and enforces only when the rollout flag is set', async () => {
+    const root = await makeRoot({
+      'content/zh-CN/guides/tutorials/page.md': '```json\n{"regionId":"aws-us-west-2"}\n```\n',
+    })
+    const warn = vi.spyOn(process.stderr, 'write').mockImplementation(() => true)
 
-    expect(() => zhCnCodeLocaleGuard.transformDocument(document, context('guides')))
-      .toThrow(/Chinese code examples still use Global cloud regions or endpoints/)
-    expect(() => zhCnCodeLocaleGuard.transformDocument(document, context('guides')))
-      .toThrow(/localized-docs backfill-code-rules --root content\/zh-CN --apply/)
+    await expect(zhCnCodeLocaleGuard.validatePublication(root, context(root))).resolves.toBeUndefined()
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Chinese code examples still use Global'))
+
+    process.env[ZH_CN_CODE_LOCALE_GUARD_ENV] = 'enforce'
+    await expect(zhCnCodeLocaleGuard.validatePublication(root, context(root)))
+      .rejects.toThrow(/Chinese code examples still use Global cloud regions or endpoints/)
+    await expect(zhCnCodeLocaleGuard.validatePublication(root, context(root)))
+      .rejects.toThrow(/localized-docs backfill-code-rules --root content\/zh-CN --apply/)
   })
 
-  it('does not gate REST, English, or clean Chinese documents', () => {
-    const dirty = {
-      path: 'reference/api.md',
-      contents: '```json\n{"regionId":"aws-us-west-2"}\n```\n',
-    }
-    const clean = {
-      path: 'guides/tutorials/example.md',
-      contents: '```json\n{"regionId":"ali-cn-hangzhou"}\n```\n',
-    }
+  it('guards guides and guides-byoc, not REST, English, or clean content', async () => {
+    const root = await makeRoot({
+      'content/zh-CN/guides/tutorials/page.md': '```json\n{"regionId":"aws-us-west-2"}\n```\n',
+      'content/zh-CN/byoc/tutorials/page.md': '```json\n{"regionId":"aws-us-west-2"}\n```\n',
+    })
+    process.env[ZH_CN_CODE_LOCALE_GUARD_ENV] = 'enforce'
 
-    expect(zhCnCodeLocaleGuard.transformDocument(dirty, context('rest'))).toBe(dirty)
-    expect(zhCnCodeLocaleGuard.transformDocument(dirty, context('guides', 'en'))).toBe(dirty)
-    expect(zhCnCodeLocaleGuard.transformDocument(clean, context('guides'))).toBe(clean)
-    expect(zhCnCodeLocaleGuard.transformDocument(dirty, context('cli'))).toBe(dirty)
+    await expect(zhCnCodeLocaleGuard.validatePublication(root, context(root, 'guides-byoc', 'zh-CN', 'content/zh-CN/byoc/tutorials')))
+      .rejects.toThrow(/Chinese code examples/)
+    await expect(zhCnCodeLocaleGuard.validatePublication(root, context(root, 'rest', 'zh-CN', 'content/zh-CN/guides/tutorials')))
+      .resolves.toBeUndefined()
+    await expect(zhCnCodeLocaleGuard.validatePublication(root, context(root, 'guides', 'en')))
+      .resolves.toBeUndefined()
+
+    const cleanRoot = await makeRoot({
+      'content/zh-CN/guides/tutorials/page.md': '```json\n{"regionId":"ali-cn-hangzhou"}\n```\n',
+    })
+    await expect(zhCnCodeLocaleGuard.validatePublication(cleanRoot, context(cleanRoot))).resolves.toBeUndefined()
+  })
+
+  it('keeps transformDocument a pass-through so validation runs on the final staged tree', () => {
+    const document = { path: 'content/zh-CN/guides/tutorials/page.md', contents: '```json\n{"regionId":"aws-us-west-2"}\n```\n' }
+    expect(zhCnCodeLocaleGuard.transformDocument(document, context('/tmp'))).toBe(document)
   })
 })

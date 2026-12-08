@@ -127,14 +127,14 @@
         "packages/publication-adapters/src/**"
       ],
       "focusedTests": [
-        "pnpm vitest run packages/publication-adapters/src/registry.test.ts packages/publication-adapters/src/zh-CN/normalizer.test.ts packages/publication-adapters/src/zh-CN/restReplacements.test.ts"
+        "pnpm vitest run packages/publication-adapters/src/registry.test.ts packages/publication-adapters/src/zh-CN/normalizer.test.ts packages/publication-adapters/src/zh-CN/restReplacements.test.ts packages/publication-adapters/src/zh-CN/codeReplacements.test.ts packages/publication-adapters/src/zh-CN/codeLocaleGuard.test.ts"
       ],
       "harnesses": [],
       "gates": [
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "zh-CN publication adapters rewrite REST publication bodies (endpoint hosts, providers, regions, storage schemes) and must apply only to the zh-CN REST manual, stay idempotent, and preserve frontmatter, tables, and hostile-host continuation guards."
+      "reason": "zh-CN publication adapters localize REST bodies and guides/byoc code fences (endpoint hosts, provider/region values, storage schemes). They must stay idempotent, preserve frontmatter/tables/hostile-host continuations, keep provider fields REST-only so BYOC examples can use aws-cn-*, and validate the final staged tree in validatePublication rather than transformDocument."
     },
     {
       "id": "docs-ui-doc-links",

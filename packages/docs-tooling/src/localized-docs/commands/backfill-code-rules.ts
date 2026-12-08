@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
-import { readFile, readdir, rename, writeFile } from 'node:fs/promises'
+import { randomUUID } from 'node:crypto'
+import { lstat, open, readFile, readdir, rename, unlink } from 'node:fs/promises'
 import { join, relative, resolve } from 'node:path'
 import { applyZhCnCodeRules, transformFencedCodeBlocks } from '@zilliz/publication-adapters'
 
@@ -39,20 +40,26 @@ export function parseBackfillCodeRulesArgs(argv: readonly string[]): BackfillCod
     if (!item.startsWith('--')) throw new Error(`Unexpected argument: ${item}`)
     const key = item.slice(2).replace(/-([a-z])/gu, (_match, letter: string) => letter.toUpperCase())
     if (!['root', 'apply', 'include', 'json'].includes(key)) throw new Error(`Unknown backfill-code-rules option: --${key}`)
+    if (key === 'apply' || key === 'json') {
+      options[key] = true
+      continue
+    }
     const next = argv[index + 1]
-    options[key] = next && !next.startsWith('--') ? argv[++index] : true
+    if (!next || next.startsWith('--')) throw new Error(`--${key} requires a value`)
+    options[key] = argv[++index]
   }
   const root = options.root
   if (typeof root !== 'string' || root === '') throw new Error('--root is required')
   const include = csv(options.include)
+  if (include.length === 0) throw new Error('--include must list at least one manual')
   for (const item of include) {
     if (!/^[a-z0-9][a-z0-9-]*$/u.test(item)) throw new Error(`Invalid --include entry: ${item}`)
   }
   return {
     root,
-    apply: options.apply === true || options.apply === 'true',
+    apply: options.apply === true,
     include,
-    json: options.json === true || options.json === 'true',
+    json: options.json === true,
   }
 }
 
@@ -82,9 +89,19 @@ export function backfillCodeRulesInMarkdown(markdown: string): {
 }
 
 async function writeAtomic(path: string, contents: string): Promise<void> {
-  const temporary = `${path}.backfill-tmp`
-  await writeFile(temporary, contents, 'utf8')
-  await rename(temporary, path)
+  const temporary = `${path}.backfill-${process.pid}-${randomUUID()}.tmp`
+  const handle = await open(temporary, 'wx', 0o600)
+  try {
+    await handle.writeFile(contents, 'utf8')
+  } finally {
+    await handle.close()
+  }
+  try {
+    await rename(temporary, path)
+  } catch (error) {
+    await unlink(temporary).catch(() => undefined)
+    throw error
+  }
 }
 
 export async function backfillCodeRules(
@@ -94,10 +111,19 @@ export async function backfillCodeRules(
 ): Promise<BackfillReport> {
   const absoluteRoot = resolve(root)
   if (!existsSync(absoluteRoot)) throw new Error(`Backfill root does not exist: ${root}`)
+  if ((await lstat(absoluteRoot)).isSymbolicLink()) throw new Error(`Backfill root must not be a symlink: ${root}`)
+  if (include.length === 0) throw new Error('backfillCodeRules requires at least one manual')
+  for (const manual of include) {
+    if (!/^[a-z0-9][a-z0-9-]*$/u.test(manual)) throw new Error(`Invalid manual: ${manual}`)
+  }
   const files: BackfillFileResult[] = []
   let scanned = 0
   for (const manual of include) {
-    for (const file of await listMarkdownFiles(join(absoluteRoot, manual))) {
+    const manualRoot = join(absoluteRoot, manual)
+    if (existsSync(manualRoot) && (await lstat(manualRoot)).isSymbolicLink()) {
+      throw new Error(`Backfill manual root must not be a symlink: ${manual}`)
+    }
+    for (const file of await listMarkdownFiles(manualRoot)) {
       scanned += 1
       const contents = await readFile(file, 'utf8')
       const result = backfillCodeRulesInMarkdown(contents)

@@ -15,6 +15,7 @@ function context(publicationRoot: string): PublicationContext {
   return {
     site: 'en',
     manual: 'python',
+    outputDir: 'reference/api/python',
     publicationRoot,
     baselineCommit: 'sha256:baseline',
     sourceIdentity: {type: 'git', repository: 'zilliztech/zdoc', revision: 'abc123'},

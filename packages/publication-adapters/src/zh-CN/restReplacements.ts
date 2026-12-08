@@ -13,6 +13,9 @@ export function normalizeZhCnRestExamples(contents: string): string {
     providers: true,
     endpointTokens: true,
     bareHosts: false,
+    // The pre-existing REST adapter never rewrote plain console links; keep
+    // that behavior so reference publication stays byte-compatible.
+    consoleDomain: false,
   }).transformed;
 }
 

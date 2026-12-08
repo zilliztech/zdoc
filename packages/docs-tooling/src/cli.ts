@@ -1309,6 +1309,7 @@ function publicationAdapterContext(context: CommandContext, publicationRoot = co
   return {
     site: context.request.site,
     manual: context.request.manual,
+    outputDir: context.publication.outputDir,
     publicationRoot,
     baselineCommit: context.baselineCommit ?? context.publicationDiagnostics?.baselineCommit ?? '',
     sourceIdentity: {

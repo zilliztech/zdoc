@@ -165,6 +165,42 @@ curl https://cloud.zilliz.com.cn/v1/clusters -H "Host: in01.gcp.vectordb.zilliz.
     expect(res.transformed).toBe(body)
   })
 
+  it('upgrades a block that still carries the legacy domain-only mapping', () => {
+    const baseCode = extractFirstCodeBlock(`# T
+
+\`\`\`python
+uri = "https://in01-demo.api.gcp-us-west1.zillizcloud.com"
+\`\`\`
+`)
+    const curZhCode = extractFirstCodeBlock(`# T
+
+\`\`\`python
+uri = "https://in01-demo.api.gcp-us-west1.zillizcloud.com.cn"
+\`\`\`
+`)
+
+    const res = syncCodeBlockTriplet({
+      sectionAnchor: '__h1__',
+      blockId: 'sec:__h1__:b1',
+      channel: 'shared',
+      baseEn: baseCode,
+      newEn: baseCode,
+      curZh: curZhCode,
+      baselineCodeMeta: {
+        lang: 'python',
+        customized_for_zh: false,
+        en_sha256: baseCode.sha256,
+      },
+    })
+
+    expect(res.tier).toBe(2)
+    expect(res.action).toBe('tier2-mapped')
+    expect(res.customizedForZh).toBe(false)
+    expect(res.appliedRuleIds).toEqual(['zh-cn-endpoint-hosts', 'zh-cn-endpoint-region'])
+    expect(res.outputRaw).toContain('in01-demo.ali-cn-hangzhou.vectordb.zilliz.com.cn')
+    expect(res.outputRaw).not.toContain('zillizcloud.com')
+  })
+
   it('Tier 3: pauses auto-sync, preserves customized ZH code verbatim, and emits code-conflict ReviewTodo', () => {
     const baseCode = extractFirstCodeBlock(`# T
 
