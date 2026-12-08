@@ -196,6 +196,26 @@ schema->AddField(milvus::FieldSchema("my_vector", milvus::DataType::FLOAT_VECTOR
 schema->AddField(milvus::FieldSchema("my_varchar", milvus::DataType::VARCHAR).WithMaxLength(512));
 ```
 
+```cpp
+#include <iostream>
+
+#include "milvus/MilvusClientV2.h"
+
+auto client = milvus::MilvusClientV2::Create();
+
+milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
+auto status = client->Connect(connect_param);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+milvus::CollectionSchemaPtr schema = std::make_shared<milvus::CollectionSchema>();
+schema->SetEnableDynamicField(true);
+schema->AddField(milvus::FieldSchema("my_id", milvus::DataType::INT64, "", true, false));
+schema->AddField(milvus::FieldSchema("my_vector", milvus::DataType::FLOAT_VECTOR).WithDimension(5));
+schema->AddField(milvus::FieldSchema("my_varchar", milvus::DataType::VARCHAR).WithMaxLength(512));
+```
+
 </TabItem>
 
 <TabItem value='javascript'>
@@ -291,6 +311,624 @@ export schema='{
 ```
 
 </TabItem>
+</Tabs>
+
+<Admonition type="info" icon="📘" title="Notes">
+
+</Admonition>
+
+## （可选）设置索引参数\{#optional-set-index-parameters}
+
+以下示例为 Schema 的字段准备索引定义。请选择与向量字段数据类型兼容的向量索引和度量方式；参见 [索引详解](./autoindex-explained) 和 [相似度度量](./search-metrics-explained)。
+
+向量字段在加载前必须创建索引。标量索引为可选项；请参见 [标量索引](./scalar-index-overview) 了解字段兼容性以及显式或自动选择的索引类型。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+# 3.3. Prepare index parameters
+index_params = client.prepare_index_params()
+
+# 3.4. Add indexes
+index_params.add_index(
+    field_name="my_id",
+    index_type="AUTOINDEX"
+)
+
+index_params.add_index(
+    field_name="my_vector", 
+    index_type="AUTOINDEX",
+    metric_type="COSINE"
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.common.IndexParam;
+import java.util.*;
+
+// 3.3 Prepare index parameters
+IndexParam indexParamForIdField = IndexParam.builder()
+        .fieldName("my_id")
+        .indexType(IndexParam.IndexType.AUTOINDEX)
+        .build();
+
+IndexParam indexParamForVectorField = IndexParam.builder()
+        .fieldName("my_vector")
+        .indexType(IndexParam.IndexType.AUTOINDEX)
+        .metricType(IndexParam.MetricType.COSINE)
+        .build();
+
+List<IndexParam> indexParams = new ArrayList<>();
+indexParams.add(indexParamForIdField);
+indexParams.add(indexParamForVectorField);
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+collectionName := "customized_setup_1"
+indexOptions := []milvusclient.CreateIndexOption{
+    milvusclient.NewCreateIndexOption(collectionName, "my_vector", index.NewAutoIndex(entity.COSINE)),
+    milvusclient.NewCreateIndexOption(collectionName, "my_id", index.NewAutoIndex(entity.COSINE)),
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+// 3.3 + 3.4 Prepare and add index parameters
+let index_params = vec![
+    IndexParam::new()
+        .field_name("my_id")
+        .index_type(IndexType::AutoIndex),
+    IndexParam::new()
+        .field_name("my_vector")
+        .index_type(IndexType::AutoIndex)
+        .metric_type(MetricType::Cosine),
+];
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+std::vector<milvus::IndexDesc> indexes = {
+    milvus::IndexDesc("my_id", "my_id", milvus::IndexType::AUTOINDEX),
+    milvus::IndexDesc("my_vector", "my_vector", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE)};
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+// 3.3 + 3.4 Prepare and add index parameters
+const index_params = [{
+    field_name: "my_id",
+    index_type: "AUTOINDEX"
+},{
+    field_name: "my_vector",
+    index_type: "AUTOINDEX",
+    metric_type: "COSINE"
+}]
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Types;
+
+var indexParams = new[]
+{
+    new IndexParam("my_id", "my_id", IndexType.AutoIndex),
+    new IndexParam("my_vector", "my_vector", IndexType.AutoIndex, MetricType.Cosine)
+};
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export indexParams='[
+        {
+            "fieldName": "my_vector",
+            "metricType": "COSINE",
+            "indexName": "my_vector",
+            "indexType": "AUTOINDEX"
+        },
+        {
+            "fieldName": "my_id",
+            "indexName": "my_id",
+            "indexType": "AUTOINDEX"
+        }
+    ]'
+```
+
+</TabItem>
+
+</Tabs>
+
+## 创建 Collection\{#create-a-collection}
+
+如果您在创建 Collection 时已包含索引参数，Zilliz Cloud 会在创建 Collection 时自动加载该 Collection。此时，索引参数中涉及的所有字段都会创建索引。
+
+以下代码片段演示了如何创建带索引参数的 Collection 并检查其加载状态。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+# 3.5. Create a collection with the index loaded simultaneously
+client.create_collection(
+    collection_name="customized_setup_1",
+    schema=schema,
+    index_params=index_params
+)
+
+res = client.get_load_state(
+    collection_name="customized_setup_1"
+)
+
+print(res)
+
+# Output
+#
+# {
+#     "state": "<LoadState: Loaded>"
+# }
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.collection.request.CreateCollectionReq;
+import io.milvus.v2.service.collection.request.GetLoadStateReq;
+
+// 3.5 Create a collection with schema and index parameters
+CreateCollectionReq customizedSetupReq1 = CreateCollectionReq.builder()
+        .collectionName("customized_setup_1")
+        .collectionSchema(schema)
+        .indexParams(indexParams)
+        .build();
+
+client.createCollection(customizedSetupReq1);
+
+// Check the load state of the collection
+GetLoadStateReq customSetupLoadStateReq1 = GetLoadStateReq.builder()
+        .collectionName("customized_setup_1")
+        .build();
+
+Boolean loaded = client.getLoadState(customSetupLoadStateReq1);
+System.out.println(loaded);
+
+// Output:
+// true
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("customized_setup_1", schema).
+    WithIndexOptions(indexOptions...))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+fmt.Println("collection created")
+
+state, err := client.GetLoadState(ctx, milvusclient.NewGetLoadStateOption("customized_setup_1"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+fmt.Println(state.State)
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+// 3.5 Create a collection with the index loaded simultaneously
+client
+    .create_collection(
+        CreateCollectionRequest::builder()
+            .collection_name("customized_setup_1")
+            .schema(schema.clone())
+            .index_params(index_params.clone())
+            .build()?,
+    )
+    .await?;
+
+let res = client
+    .get_load_state(
+        GetLoadStateRequest::builder()
+            .collection_name("customized_setup_1")
+            .build()?,
+    )
+    .await?;
+
+println!("{:?}", res.state());
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto status = client->CreateCollection(milvus::CreateCollectionRequest()
+                                           .WithCollectionName("customized_setup_1")
+                                           .WithCollectionSchema(schema)
+                                           .WithIndexes(std::move(indexes)));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+milvus::GetLoadStateResponse response;
+status = client->GetLoadState(milvus::GetLoadStateRequest()
+                                  .WithCollectionName("customized_setup_1"),
+                              response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+std::cout << std::to_string(response.State()) << std::endl;
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+// 3.5 Create a collection with fields and index parameters
+let res = await client.createCollection({
+    collection_name: "customized_setup_1",
+    fields: fields,
+    enable_dynamic_field: true,
+    index_params: index_params,
+})
+
+console.log(res.error_code)
+
+// Output
+//
+// Success
+//
+
+res = await client.getLoadState({
+    collection_name: "customized_setup_1"
+})
+
+console.log(res.state)
+
+// Output
+//
+// LoadStateLoaded
+//
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Types;
+
+await client.CreateCollectionAsync(new CreateCollectionReq
+{
+    CollectionName = "customized_setup_1",
+    Schema = schema,
+    Indexes = indexParams
+});
+
+var res = await client.GetLoadStateAsync(new GetLoadStateReq
+{
+    CollectionName = "customized_setup_1"
+});
+Console.WriteLine(res.State);
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d "{
+    \"collectionName\": \"customized_setup_1\",
+    \"schema\": $schema,
+    \"indexParams\": $indexParams
+}"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/get_load_state" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "customized_setup_1"
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "loadProgress": 100,
+#         "loadState": "LoadStateLoaded",
+#         "message": ""
+#     }
+# }
+```
+
+</TabItem>
+
+</Tabs>
+
+您也可以创建不带任何索引参数的 Collection，并在之后添加索引参数。此时，Zilliz Cloud 不会在创建 Collection 时自动加载该 Collection。
+
+有关如何为现有 Collection 创建索引的详细信息，请参见 [AUTOINDEX 详解](./autoindex-explained)。
+
+以下代码片段演示了如何创建不带索引的 Collection，创建后该 Collection 的加载状态仍为未加载。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+# 3.6. Create a collection and index it separately
+client.create_collection(
+    collection_name="customized_setup_2",
+    schema=schema,
+)
+
+res = client.get_load_state(
+    collection_name="customized_setup_2"
+)
+
+print(res)
+
+# Output
+#
+# {
+#     "state": "<LoadState: NotLoad>"
+# }
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.collection.request.CreateCollectionReq;
+import io.milvus.v2.service.collection.request.GetLoadStateReq;
+
+// 3.6 Create a collection and index it separately
+CreateCollectionReq customizedSetupReq2 = CreateCollectionReq.builder()
+    .collectionName("customized_setup_2")
+    .collectionSchema(schema)
+    .build();
+
+client.createCollection(customizedSetupReq2);
+
+GetLoadStateReq customSetupLoadStateReq2 = GetLoadStateReq.builder()
+        .collectionName("customized_setup_2")
+        .build();
+
+Boolean loaded = client.getLoadState(customSetupLoadStateReq2);
+System.out.println(loaded);
+
+// Output:
+// false
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("customized_setup_2", schema))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+fmt.Println("collection created")
+
+state, err := client.GetLoadState(ctx, milvusclient.NewGetLoadStateOption("customized_setup_2"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+fmt.Println(state.State)
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+// 3.6 Create a collection and index it separately
+client
+    .create_collection(
+        CreateCollectionRequest::builder()
+            .collection_name("customized_setup_2")
+            .schema(schema.clone())
+            .build()?,
+    )
+    .await?;
+
+let res = client
+    .get_load_state(
+        GetLoadStateRequest::builder()
+            .collection_name("customized_setup_2")
+            .build()?,
+    )
+    .await?;
+
+println!("{:?}", res.state());
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto status = client->CreateCollection(milvus::CreateCollectionRequest()
+                                           .WithCollectionName("customized_setup_2")
+                                           .WithCollectionSchema(schema));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+milvus::GetLoadStateResponse response;
+status = client->GetLoadState(milvus::GetLoadStateRequest()
+                                  .WithCollectionName("customized_setup_2"),
+                              response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+std::cout << std::to_string(response.State()) << std::endl;
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+// 3.6 Create a collection and index it separately
+let res = await client.createCollection({
+    collection_name: "customized_setup_2",
+    fields: fields,
+    enable_dynamic_field: true,
+})
+
+console.log(res.error_code)
+
+// Output
+//
+// Success
+//
+
+res = await client.getLoadState({
+    collection_name: "customized_setup_2"
+})
+
+console.log(res.state)
+
+// Output
+//
+// LoadStateNotLoad
+//
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Types;
+
+await client.CreateCollectionAsync(new CreateCollectionReq
+{
+    CollectionName = "customized_setup_2",
+    Schema = schema
+});
+
+var res = await client.GetLoadStateAsync(new GetLoadStateReq
+{
+    CollectionName = "customized_setup_2"
+});
+Console.WriteLine(res.State);
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d "{
+    \"collectionName\": \"customized_setup_2\",
+    \"schema\": $schema
+}"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/get_load_state" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "customized_setup_2"
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "loadProgress": 0,
+#         "loadState": "LoadStateNotLoad",
+#         "message": ""
+#     }
+# }
+```
+
+</TabItem>
+
 </Tabs>
 
 ## （可选）创建索引参数\{#set-index-parameters}
@@ -888,6 +1526,16 @@ client.create_collection(CreateCollectionRequest::builder()
 <TabItem value='c++'>
 
 ```c++
+auto status = client->CreateCollection(milvus::CreateCollectionRequest()
+                                          .WithCollectionName("customized_setup_3")
+                                          .WithCollectionSchema(schema)
+                                          .WithNumShards(1));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+```cpp
 auto status = client->CreateCollection(milvus::CreateCollectionRequest()
                                           .WithCollectionName("customized_setup_3")
                                           .WithCollectionSchema(schema)
