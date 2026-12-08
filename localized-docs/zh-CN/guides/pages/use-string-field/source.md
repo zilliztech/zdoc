@@ -421,6 +421,13 @@ std::vector<milvus::IndexDesc> indexes = {
 };
 ```
 
+```cpp
+std::vector<milvus::IndexDesc> indexes = {
+    milvus::IndexDesc("varchar_field1", "varchar_index", milvus::IndexType::AUTOINDEX),
+    milvus::IndexDesc("embedding", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE)
+};
+```
+
 </TabItem>
 
 <TabItem value='javascript'>

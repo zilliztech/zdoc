@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "use-string-field",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
     "en_path": "content/en/guides/tutorials/development/schema/use-string-field.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/use-string-field.json",
-    "file_sha256": "9a1a47319a960928dd9f9806ab323bf84cfab6223a2771fa1cfdf2b7343f694a",
+    "file_sha256": "53730c35fc9ab0237816c1e862bb605653492d24bf5d09ea5a52a6eea409bf15",
     "channels": {
-      "current_sha256": "c2b8a2d956fe029a4d89487739ebebc85b65141f842a29b0b62be8529175ae27",
-      "next_sha256": "c2b8a2d956fe029a4d89487739ebebc85b65141f842a29b0b62be8529175ae27"
+      "current_sha256": "7fd9ce0480fd377d92671381d11b7632cd4d60ecbcf8232feb4f7a8dd58f2fef",
+      "next_sha256": "7fd9ce0480fd377d92671381d11b7632cd4d60ecbcf8232feb4f7a8dd58f2fef"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "bb04e5be612b9e586a2eaa0a2dcc53e209df0cea55654ecde6245c718362ce86",
+    "source_sha256": "92aa0cea16bde3940eab3772443d72a71cd74ab7ddb2fd198debcf7952437991",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:05.751Z"
+    "updated_at": "2026-12-08T00:11:38.203Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -70,8 +70,8 @@
     },
     {
       "anchor": "set-index-params",
-      "en_sha256": "88f2638158510a79c5a0d7197097250ec6be7f864ed197c9b8c388b4785dfdc7",
-      "zh_sha256": "63294fadf2daaea4ba28664c1fa1086867577638472a9c9a4388f6e2e5a6f662",
+      "en_sha256": "62e0865b25aef59ac0d5cf89469ed3367945f2baf6da7911920280dc3acc6805",
+      "zh_sha256": "80a3ed68fa777992ad073472a1cce68158da5c79492bb7aee5350e5394cdb59d",
       "code_blocks": [
         {
           "lang": "python",
@@ -95,6 +95,11 @@
         },
         {
           "lang": "c++",
+          "customized_for_zh": true,
+          "en_sha256": "abe197ab59ab53cdbad36646434d65050292de413950424dc44b97accf15aa07"
+        },
+        {
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "d67e348c2489ebdc14fefb0bf8944082bc8bcc93e0d3c790b6a50917904b4e54"
         },
