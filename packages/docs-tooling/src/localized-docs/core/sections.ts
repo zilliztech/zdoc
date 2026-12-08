@@ -36,6 +36,38 @@ export interface CodeDirectiveNote {
   operation: 'next-line' | 'start' | 'end'
 }
 
+/**
+ * Normalize equivalent code-fence language aliases for structural alignment
+ * (for example legacy ZH ```c++``` vs EN ```cpp``` inside `<TabItem value="c++">`).
+ * Distinct Zilliz tab languages (`bash` for cURL vs `shell` for Zilliz CLI) stay separate.
+ */
+export function normalizeCodeFenceLang(lang: string | null | undefined): string {
+  const lower = (lang ?? '').trim().toLowerCase()
+  switch (lower) {
+    case 'c++':
+    case 'cxx':
+    case 'cc':
+      return 'cpp'
+    case 'js':
+      return 'javascript'
+    case 'ts':
+      return 'typescript'
+    case 'py':
+      return 'python'
+    case 'cs':
+    case 'c#':
+      return 'csharp'
+    case 'golang':
+      return 'go'
+    case 'rs':
+      return 'rust'
+    case 'yml':
+      return 'yaml'
+    default:
+      return lower
+  }
+}
+
 export interface CodeBlockMeta {
   lang: string | null
   infoString: string
