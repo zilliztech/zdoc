@@ -359,6 +359,12 @@ std::vector<milvus::IndexDesc> indexes = {
 };
 ```
 
+```cpp
+std::vector<milvus::IndexDesc> indexes = {
+    milvus::IndexDesc("binary_vector", "binary_vector_index", milvus::IndexType::AUTOINDEX, milvus::MetricType::HAMMING)
+};
+```
+
 </TabItem>
 
 <TabItem value='javascript'>
