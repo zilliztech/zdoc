@@ -217,6 +217,12 @@ function applyOverrides(items, overridePath) {
     return removeEmptyCategories(items)
   }
 
+  // Generated reference sidebars start with their landing document. Reordering
+  // operations (for example moveCategory prepend followed by flattenCategories)
+  // can push that document to the end; pin it back to the top afterwards so the
+  // overview stays the first entry.
+  const pinnedFirstDocId = items[0]?.type === 'doc' ? items[0].id : null
+
   // 1. override — relabel / restyle doc items by id
   if (overrides.override) {
     const apply = (list) => list.map(item => {
@@ -490,6 +496,11 @@ function applyOverrides(items, overridePath) {
       }
     }
     items = next
+  }
+
+  if (pinnedFirstDocId && !(items[0]?.type === 'doc' && items[0].id === pinnedFirstDocId)) {
+    const [pinned, remaining] = extractItem(items, pinnedFirstDocId)
+    if (pinned) items = [pinned, ...remaining]
   }
 
   return removeEmptyCategories(items)

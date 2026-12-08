@@ -431,6 +431,8 @@ describe('docs-tooling CLI boundary', () => {
       .toContain('https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530');
     expect(readFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/en/python/content/en/reference/api/python/python/page.md'), 'utf8'))
       .toBe('Sales: https://www.zilliz.com/contact-sales\nEndpoint: YOUR_CLUSTER_ENDPOINT\n');
+    expect(readFileSync(path.join(repositoryRoot, 'tmp/docs-tooling/zh-CN/rest/content/zh-CN/reference/api/restful/restful/restful.md'), 'utf8'))
+      .toContain('## OpenAPI 规范');
   });
 
   it('persists the fetch-time baseline across independent validate and publish invocations', async () => {
@@ -1076,6 +1078,17 @@ describe('docs-tooling CLI boundary', () => {
     );
 
     expect(spawnSync).toHaveBeenCalledTimes(2);
+    const stagedEnLanding = readFileSync(
+      path.join(repositoryRoot, 'tmp/docs-tooling/en/rest/content/en/reference/api/restful/restful/restful.md'),
+      'utf8',
+    );
+    const stagedJaLanding = readFileSync(
+      path.join(repositoryRoot, 'tmp/docs-tooling/en/rest/i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful/restful.md'),
+      'utf8',
+    );
+    expect(stagedEnLanding).not.toContain('openapi-downloads');
+    expect(stagedJaLanding).toContain('## OpenAPI 仕様');
+    expect(stagedJaLanding).toContain('/openapi/zilliz-v2-ja-JP.json');
     const stagedSidebarPath = path.join(repositoryRoot, 'tmp/docs-tooling/en/rest/generated/en/sidebars/restful.sidebar.js');
     const require = createRequire(import.meta.url);
     delete require.cache[require.resolve(stagedSidebarPath)];
