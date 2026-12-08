@@ -4,16 +4,209 @@
   "build_env": "uat",
   "mode": "incremental",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
-  "changed_records": [],
-  "changed_tokens": [],
-  "expanded_tokens": [],
+  "changed_records": [
+    {
+      "record_id": "recvlVTqYVeQsH",
+      "table_id": "tblZMzoITXNsyKmQ",
+      "table_name": "Management",
+      "title": "Manage Organization Settings",
+      "labels": "Organization Settings",
+      "slug": "organization-settings",
+      "release_channel": "current",
+      "doc_token": "AAqUwQW3qia3akkjfDNc0kwanlh",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/AAqUwQW3qia3akkjfDNc0kwanlh",
+      "reasons": [
+        "wiki node revision changed"
+      ]
+    },
+    {
+      "record_id": "recvlW1XqYcJyc",
+      "table_id": "tblZMzoITXNsyKmQ",
+      "table_name": "Management",
+      "title": "Credits",
+      "labels": "Credits",
+      "slug": "credits",
+      "release_channel": "current",
+      "doc_token": "YWhwwvlxOiGk9gkTm0Pc2w00npe",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/YWhwwvlxOiGk9gkTm0Pc2w00npe",
+      "reasons": [
+        "wiki node revision changed"
+      ]
+    },
+    {
+      "record_id": "recvlW1DGbADMk",
+      "table_id": "tblZMzoITXNsyKmQ",
+      "table_name": "Management",
+      "title": "Update Billing Profile",
+      "labels": "Update Billing Profile",
+      "slug": "update-billing-profile",
+      "release_channel": "current",
+      "doc_token": "M6PLwhVqAipx7wkQNFscmuNPnWc",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/M6PLwhVqAipx7wkQNFscmuNPnWc",
+      "reasons": [
+        "wiki node revision changed"
+      ]
+    },
+    {
+      "record_id": "recvlW1Te1J9Wq",
+      "table_id": "tblZMzoITXNsyKmQ",
+      "table_name": "Management",
+      "title": "Separate Zilliz Cloud Billing on AWS Marketplace",
+      "labels": "AWS Marketplace",
+      "slug": "separate-zilliz-cloud-billing-on-aws-marketplace",
+      "release_channel": "current",
+      "doc_token": "V7nZwzmpFiOokGksfTqcAcjcnXh",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/V7nZwzmpFiOokGksfTqcAcjcnXh",
+      "reasons": [
+        "wiki node revision changed"
+      ]
+    },
+    {
+      "record_id": "recvlW1U4pYuXC",
+      "table_id": "tblZMzoITXNsyKmQ",
+      "table_name": "Management",
+      "title": "Separate Zilliz Cloud Billing on Microsoft Marketplace",
+      "labels": "Microsoft Marketplace",
+      "slug": "separate-zilliz-cloud-billing-on-azure-marketplace",
+      "release_channel": "current",
+      "doc_token": "RLu1wO0FpiisJxkkViQcq039nff",
+      "doc_link": "https://zilliverse.feishu.cn/wiki/RLu1wO0FpiisJxkkViQcq039nff",
+      "reasons": [
+        "wiki node revision changed"
+      ]
+    }
+  ],
+  "changed_tokens": [
+    "AAqUwQW3qia3akkjfDNc0kwanlh",
+    "M6PLwhVqAipx7wkQNFscmuNPnWc",
+    "RLu1wO0FpiisJxkkViQcq039nff",
+    "V7nZwzmpFiOokGksfTqcAcjcnXh",
+    "YWhwwvlxOiGk9gkTm0Pc2w00npe"
+  ],
+  "expanded_tokens": [
+    "A33MwQX84iXyQNkzopece3oenye",
+    "AAqUwQW3qia3akkjfDNc0kwanlh",
+    "EV41wG08BiOWW8kbo9xcTGoPnKd",
+    "FSUqwEEIii9k2sklkcLcIFJJnbf",
+    "Fd8EwsD0JiIt98kmps4c5wGlnrh",
+    "J274wT61xiEM4fkYeL8cMb4Pnbd",
+    "K8hFwmeBQiCSO4ktT9ScD9zMnua",
+    "LDlOweEzmiLkdQkvPFec5lrcnbf",
+    "LJplw7Q9Gi09GMkiy8PcbYp6nrg",
+    "LQwnwNY73iCd8Hkj55ZczQTOn6g",
+    "LbFXwpruviFWWokwtkhcVmnhnFh",
+    "M6PLwhVqAipx7wkQNFscmuNPnWc",
+    "MIqTw7iJ4iQAtVkYKiEc98a7nsh",
+    "MUL3wkn7Yi3YoFkYk59csf8bnNc",
+    "MocQwCCItiHYEbkkJtOcROPTnod",
+    "MyKpwdBxUizDsukJm5Kc8orenbT",
+    "N2XtwwchPi79M7kW1UjcnjC4nzc",
+    "PBEbwjRu9iyyaFkZnuzcINHCnke",
+    "PharwAysCiBzvgkuqqecmNzunQf",
+    "QGVxwmnGTidbjtk1LcYcEfqbnOe",
+    "RLu1wO0FpiisJxkkViQcq039nff",
+    "TVnkwXupUiX3zDkzYPWcxKP3nvg",
+    "V7nZwzmpFiOokGksfTqcAcjcnXh",
+    "X6nAwrgYAiJ3Lzku8mBczdbXnuo",
+    "XCZaw6aKbixxWIkMssEchOtOnlg",
+    "Y6Qqw4a3XiWPlCkQYMqcLEORnAU",
+    "YWhwwvlxOiGk9gkTm0Pc2w00npe",
+    "ZvSOwB7zkir7PjkzrOPciC5WnTe"
+  ],
   "removed_records": [],
   "removed_tokens": [],
-  "reasons_by_token": {},
+  "reasons_by_token": {
+    "AAqUwQW3qia3akkjfDNc0kwanlh": [
+      "wiki node revision changed"
+    ],
+    "YWhwwvlxOiGk9gkTm0Pc2w00npe": [
+      "wiki node revision changed"
+    ],
+    "M6PLwhVqAipx7wkQNFscmuNPnWc": [
+      "wiki node revision changed"
+    ],
+    "V7nZwzmpFiOokGksfTqcAcjcnXh": [
+      "wiki node revision changed"
+    ],
+    "RLu1wO0FpiisJxkkViQcq039nff": [
+      "wiki node revision changed"
+    ],
+    "MyKpwdBxUizDsukJm5Kc8orenbT": [
+      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "J274wT61xiEM4fkYeL8cMb4Pnbd": [
+      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "PharwAysCiBzvgkuqqecmNzunQf": [
+      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "A33MwQX84iXyQNkzopece3oenye": [
+      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "Y6Qqw4a3XiWPlCkQYMqcLEORnAU": [
+      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "LDlOweEzmiLkdQkvPFec5lrcnbf": [
+      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "MIqTw7iJ4iQAtVkYKiEc98a7nsh": [
+      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "LbFXwpruviFWWokwtkhcVmnhnFh": [
+      "outgoing reference from AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "Fd8EwsD0JiIt98kmps4c5wGlnrh": [
+      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "LQwnwNY73iCd8Hkj55ZczQTOn6g": [
+      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "MUL3wkn7Yi3YoFkYk59csf8bnNc": [
+      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "MocQwCCItiHYEbkkJtOcROPTnod": [
+      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "N2XtwwchPi79M7kW1UjcnjC4nzc": [
+      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "QGVxwmnGTidbjtk1LcYcEfqbnOe": [
+      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "X6nAwrgYAiJ3Lzku8mBczdbXnuo": [
+      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "ZvSOwB7zkir7PjkzrOPciC5WnTe": [
+      "incoming reference to AAqUwQW3qia3akkjfDNc0kwanlh"
+    ],
+    "PBEbwjRu9iyyaFkZnuzcINHCnke": [
+      "incoming reference to M6PLwhVqAipx7wkQNFscmuNPnWc"
+    ],
+    "LJplw7Q9Gi09GMkiy8PcbYp6nrg": [
+      "outgoing reference from RLu1wO0FpiisJxkkViQcq039nff"
+    ],
+    "TVnkwXupUiX3zDkzYPWcxKP3nvg": [
+      "outgoing reference from YWhwwvlxOiGk9gkTm0Pc2w00npe"
+    ],
+    "K8hFwmeBQiCSO4ktT9ScD9zMnua": [
+      "outgoing reference from YWhwwvlxOiGk9gkTm0Pc2w00npe"
+    ],
+    "EV41wG08BiOWW8kbo9xcTGoPnKd": [
+      "incoming reference to YWhwwvlxOiGk9gkTm0Pc2w00npe"
+    ],
+    "FSUqwEEIii9k2sklkcLcIFJJnbf": [
+      "incoming reference to YWhwwvlxOiGk9gkTm0Pc2w00npe"
+    ],
+    "XCZaw6aKbixxWIkMssEchOtOnlg": [
+      "incoming reference to YWhwwvlxOiGk9gkTm0Pc2w00npe"
+    ]
+  },
   "warnings": [],
   "affected_tables": [
+    "tbl9BeCMjBmalJVb",
     "tblWv7PjNDsexddH",
     "tblZMzoITXNsyKmQ",
+    "tblgHPdSvZP8gUz6",
     "tblh7utKxg0dgdTo"
   ],
   "current_table_targets": {

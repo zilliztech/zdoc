@@ -32,7 +32,7 @@ To manage billing profile, you must be an **Organization Owner** or **Organizati
 
 ## Update billing profile\{#update-billing-profile}
 
-![Billing Profile card with contact details and the Edit button](https://zdoc-images.s3.us-west-2.amazonaws.com/billing-profile-card-with-contact-details-and-the-edit-button.png "Billing Profile card with contact details and the Edit button")
+![The Billing page shows the Billing Profile card with contact details and an Edit button.](https://zdoc-images.s3.us-west-2.amazonaws.com/the-billing-page-shows-the-billing-profile-card-with-contact-details-and-an-edit-button.png "The Billing page shows the Billing Profile card with contact details and an Edit button.")
 
 <Procedures>
 
