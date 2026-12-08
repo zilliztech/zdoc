@@ -801,4 +801,172 @@ zilliz collection query --collection-name demo
     expect(codeBlocks.find(b => (b.newEn?.tabValue ?? b.curZh?.tabValue) === 'bash')?.status).toBe('unchanged')
     expect(codeBlocks.find(b => (b.newEn?.tabValue ?? b.curZh?.tabValue) === 'shell')?.status).toBe('modified')
   })
+
+  it('does not duplicate sections when legacy ZH uses a different anchor for an existing EN section', () => {
+    const baseEn = `# Create Collection
+
+## Overview\\{#overview}
+
+Original overview.
+
+## Create a Collection\\{#create-a-collection}
+
+Create collection body v1.
+`
+    const curZh = `# 创建 Collection
+
+## 概述\\{#overview}
+
+原始概述。
+
+## 创建 Collection\\{#create-collection}
+
+创建 Collection 旧中文正文。
+`
+    // 1) EN edits only #overview; untouched #create-a-collection must NOT be duplicated.
+    const newEnOtherSec = baseEn.replace('Original overview.', 'Updated overview.')
+    const diffOther = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEnOtherSec),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+    expect(diffOther.sections.some(s => s.anchor === 'create-a-collection')).toBe(false)
+    expect(diffOther.sections.some(s => s.anchor === 'create-collection' && s.status === 'zh-only-preserved')).toBe(true)
+    expect(diffOther.todos).toHaveLength(0)
+
+    // 2) EN edits #create-a-collection while legacy ZH has #create-collection:
+    // must NOT silently insert a duplicate 'added' chapter; must emit blocking heading-rename ReviewTodo.
+    const newEnMismatchedSec = baseEn.replace('Create collection body v1.', 'Create collection body v2.')
+    const diffMismatched = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEnMismatchedSec),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+    expect(diffMismatched.sections.some(s => s.anchor === 'create-a-collection' && s.status === 'added')).toBe(false)
+    expect(diffMismatched.sections.some(s => s.anchor === 'create-collection' && s.status === 'zh-only-preserved')).toBe(true)
+    expect(diffMismatched.hasSubstantiveChanges).toBe(true)
+    expect(diffMismatched.todos.some(t => t.kind === 'heading-rename' && t.sectionAnchor === 'create-a-collection')).toBe(true)
+  })
+
+  it('preserves moved ZH sections verbatim with ReviewTodo during NextChannel promotion instead of deleting or duplicating', () => {
+    const baseEn = `# Index StructArray
+
+## Before you begin\\{#before-you-begin}
+
+Intro.
+
+## Create vector indexes\\{#create-vector-indexes}
+
+Vector index prod.
+
+## Create scalar indexes\\{#create-scalar-indexes}
+
+Scalar index prod.
+
+## Index metric compatibility\\{#index-metric-compatibility}
+
+Compatibility table.
+
+### EmbeddingList search\\{#embeddinglist-search}
+
+EmbeddingList details.
+
+### Element-level search\\{#element-level-search}
+
+Element-level details.
+
+## Create vector indexes\\{#create-vector-indexes-next}
+
+Vector index next.
+
+## Create scalar indexes\\{#create-scalar-indexes-next}
+
+Scalar index next.
+
+## Verify indexes\\{#verify-indexes}
+
+Verify steps.
+`
+    const newEn = `# Index StructArray
+
+## Before you begin\\{#before-you-begin}
+
+Intro.
+
+## Index metric compatibility\\{#index-metric-compatibility}
+
+Compatibility table.
+
+### EmbeddingList search\\{#embeddinglist-search}
+
+EmbeddingList details.
+
+### Element-level search\\{#element-level-search}
+
+Element-level details.
+
+## Create vector indexes\\{#create-vector-indexes}
+
+Vector index promoted.
+
+## Create scalar indexes\\{#create-scalar-indexes}
+
+Scalar index promoted.
+
+## Verify indexes\\{#verify-indexes}
+
+Verify steps.
+`
+    const curZh = `# 为 StructArray 创建索引
+
+## 开始之前\\{#before-you-begin}
+
+简介。
+
+## 创建向量索引\\{#create-vector-indexes}
+
+向量索引正文。
+
+## 创建标量索引\\{#create-scalar-indexes}
+
+标量索引正文。
+
+## 索引度量兼容性\\{#index-metric-compatibility}
+
+兼容性表。
+
+### EmbeddingList Search\\{#embeddinglist-search}
+
+EmbeddingList 说明。
+
+### Element-level Search\\{#element-level-search}
+
+Element-level 说明。
+
+## 验证索引\\{#verify-indexes}
+
+验证步骤。
+`
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    // Neither moved section may be deleted or emitted twice
+    const vecPlans = diff.sections.filter(s => s.anchor === 'create-vector-indexes')
+    const scalarPlans = diff.sections.filter(s => s.anchor === 'create-scalar-indexes')
+    expect(vecPlans).toHaveLength(1)
+    expect(scalarPlans).toHaveLength(1)
+    expect(vecPlans[0].status).toBe('ambiguous')
+    expect(scalarPlans[0].status).toBe('ambiguous')
+    expect(vecPlans[0].lockedRawSpan?.raw).toContain('向量索引正文。')
+    expect(scalarPlans[0].lockedRawSpan?.raw).toContain('标量索引正文。')
+    expect(diff.sections.some(s => s.status === 'removed' && (s.anchor === 'create-vector-indexes' || s.anchor === 'create-scalar-indexes'))).toBe(false)
+    expect(diff.todos.some(t => t.sectionAnchor === 'create-vector-indexes')).toBe(true)
+    expect(diff.todos.some(t => t.sectionAnchor === 'create-scalar-indexes')).toBe(true)
+  })
 })

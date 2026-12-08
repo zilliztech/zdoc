@@ -1314,13 +1314,18 @@ export function computeThreeWayDiff(input: {
 
   const curZhByAnchor = new Map(curZh.sections.map(s => [s.anchor, s]))
   const baselineByAnchor = new Map(baseline?.sections.map(s => [s.anchor, s]) ?? [])
+  const newEnByAnchor = new Map(newEn.sections.map(s => [s.anchor, s]))
   const baseAnchorsSet = new Set(baseEn.sections.map(s => s.anchor))
   const newAnchorsSet = new Set(newEn.sections.map(s => s.anchor))
+  const unmappedZhSections = curZh.sections.filter(
+    s => !baseAnchorsSet.has(s.anchor) && !newAnchorsSet.has(s.anchor),
+  )
 
   const plans: DiffSectionPlan[] = []
   const todos: ReviewTodo[] = []
   const lockedSpans: ThreeWayDiffResult['lockedSpans'] = []
   const emittedZhAnchors = new Set<string>()
+  const movedAnchorsReported = new Set<string>()
 
   const emitZhOnlyPreservedBefore = (anchor: string) => {
     // Preserve any ZH-only sections appearing up to `anchor` in curZh order
@@ -1358,6 +1363,53 @@ export function computeThreeWayDiff(input: {
     }
   }
 
+  const preserveMovedZhSection = (zhSec: SectionNode, baseSec: SectionNode | null, newSec: SectionNode | null) => {
+    if (!emittedZhAnchors.has(zhSec.anchor)) {
+      emitZhOnlyPreservedBefore(zhSec.anchor)
+      emittedZhAnchors.add(zhSec.anchor)
+      lockedSpans.push({
+        sectionAnchor: zhSec.anchor,
+        start: zhSec.start,
+        end: zhSec.end,
+        raw: zhSec.raw,
+      })
+      plans.push({
+        anchor: zhSec.anchor,
+        status: 'ambiguous',
+        baseEnSection: baseSec,
+        newEnSection: newSec,
+        curZhSection: zhSec,
+        lockedRawSpan: { start: zhSec.start, end: zhSec.end, raw: zhSec.raw },
+        blocks: zhSec.blocks.map((zb, idx) => ({
+          id: `sec:${zhSec.anchor}:b${idx}`,
+          sectionAnchor: zhSec.anchor,
+          status: 'ambiguous',
+          kind: zb.kind,
+          channel: zb.channel,
+          baseEn: null,
+          newEn: null,
+          curZh: zb,
+          leadingRaw: idx === 0 ? '' : curZh.bodyText.slice(zhSec.blocks[idx - 1].end, zb.start),
+          ambiguousReason: 'ambiguous-split',
+        })),
+      })
+    }
+    if (!movedAnchorsReported.has(zhSec.anchor)) {
+      movedAnchorsReported.add(zhSec.anchor)
+      todos.push({
+        id: `section-moved:${zhSec.anchor}`,
+        kind: 'ambiguous-split',
+        sectionAnchor: zhSec.anchor,
+        title: `英文移动了小节 ${zhSec.anchor} 的位置（疑似通道晋升或结构重排）`,
+        details:
+          '检测到该小节在最新英文中仍存在但位置发生变化，为避免误删或重复插入，已逐字保留原中文小节，请主审对照英文确认新位置与内容更新。',
+        enBefore: clipContext(baseSec?.raw),
+        enAfter: clipContext(newSec?.raw),
+        zhCurrent: clipContext(zhSec.raw),
+      })
+    }
+  }
+
   for (const hunk of sectionHunks) {
     if (hunk.kind === 'common' && hunk.baseIdx !== undefined && hunk.newIdx !== undefined) {
       const baseSec = baseEn.sections[hunk.baseIdx]
@@ -1371,7 +1423,31 @@ export function computeThreeWayDiff(input: {
       }
 
       if (!zhSec) {
-        // Section was missing in curZh: treat as added
+        // Section already existed in baseEn with the same anchor but is absent by exact anchor in curZh.
+        // 1) If EN did not modify this section in baseEn -> newEn, never synthesize a duplicate translation.
+        if (baseSec.sha256 === newSec.sha256) {
+          continue
+        }
+        // 2) If EN modified this section AND curZh has unmapped legacy ZH sections, this is likely a
+        // legacy ZH heading anchor mismatch (e.g. #create-collection vs #create-a-collection).
+        // Pause with a blocking ReviewTodo instead of silently inserting a duplicate chapter.
+        if (unmappedZhSections.length > 0) {
+          const sampleUnmapped = unmappedZhSections
+            .slice(0, 5)
+            .map(s => `#${s.anchor}`)
+            .join('、')
+          todos.push({
+            id: `legacy-anchor-mismatch:${newSec.anchor}`,
+            kind: 'heading-rename',
+            sectionAnchor: newSec.anchor,
+            title: `英文小节 ${newSec.anchor} 在中文中无同名锚点，疑似历史锚点不一致`,
+            details: `该英文小节在旧基线中已存在且本次发生更新，但当前中文未找到同名锚点（同时存在 ${unmappedZhSections.length} 个未映射的旧中文小节：${sampleUnmapped}）。为避免整章新旧重复，工具已跳过自动新增，请先对齐中文小节锚点并手工合并本次英文更新。`,
+            enBefore: clipContext(baseSec.raw),
+            enAfter: clipContext(newSec.raw),
+          })
+          continue
+        }
+        // 3) Otherwise genuinely absent in curZh with no unmapped legacy ZH sections: treat as added
         const blocks: DiffBlockItem[] = newSec.blocks.map((b, idx) => {
           const blockId = `sec:${newSec.anchor}:b${idx}`
           return {
@@ -1466,9 +1542,22 @@ export function computeThreeWayDiff(input: {
         todoKind = 'ambiguous-merge'
       }
 
-      const zhSectionsInHunk = unmatchedBase
-        .map(bs => curZhByAnchor.get(bs.anchor))
-        .filter((s): s is SectionNode => Boolean(s))
+      const zhSectionsInHunk: SectionNode[] = []
+      const seenHunkZh = new Set<string>()
+      for (const bs of unmatchedBase) {
+        const zhSec = curZhByAnchor.get(bs.anchor)
+        if (zhSec && !emittedZhAnchors.has(zhSec.anchor) && !seenHunkZh.has(zhSec.anchor)) {
+          seenHunkZh.add(zhSec.anchor)
+          zhSectionsInHunk.push(zhSec)
+        }
+      }
+      for (const ns of unmatchedNew) {
+        const zhSec = curZhByAnchor.get(ns.anchor)
+        if (zhSec && !emittedZhAnchors.has(zhSec.anchor) && !seenHunkZh.has(zhSec.anchor)) {
+          seenHunkZh.add(zhSec.anchor)
+          zhSectionsInHunk.push(zhSec)
+        }
+      }
 
       if (zhSectionsInHunk.length > 0) {
         emitZhOnlyPreservedBefore(zhSectionsInHunk[0].anchor)
@@ -1522,9 +1611,17 @@ export function computeThreeWayDiff(input: {
         zhCurrent: zhSectionsInHunk.map(s => s.raw).join('\n\n'),
       })
     } else if (unmatchedBase.length > 0 && unmatchedNew.length === 0) {
-      // Removed EN sections
+      // Removed or moved EN sections
       for (const baseSec of unmatchedBase) {
         const zhSec = curZhByAnchor.get(baseSec.anchor) ?? null
+        // If this anchor still exists elsewhere in newEn, EN moved it (e.g. <NextChannel> promotion)
+        // rather than deleting it. Never wipe curZh — preserve verbatim + emit ReviewTodo.
+        if (newAnchorsSet.has(baseSec.anchor)) {
+          if (zhSec) {
+            preserveMovedZhSection(zhSec, baseSec, newEnByAnchor.get(baseSec.anchor) ?? null)
+          }
+          continue
+        }
         const baselineSec = baselineByAnchor.get(baseSec.anchor)
         if (zhSec) emittedZhAnchors.add(zhSec.anchor)
         const zhEdited = zhSec && baselineSec ? zhSec.sha256 !== baselineSec.zh_sha256 : false
@@ -1567,8 +1664,20 @@ export function computeThreeWayDiff(input: {
         }
       }
     } else if (unmatchedNew.length > 0 && unmatchedBase.length === 0) {
-      // Added EN sections
+      // Added or moved EN sections
       for (const newSec of unmatchedNew) {
+        const existingZhSec = curZhByAnchor.get(newSec.anchor) ?? null
+        // If curZh already contains a section with this anchor (either moved from elsewhere in baseEn
+        // or pre-existing in curZh), never emit a duplicate 'added' section that would collide on anchor.
+        if (existingZhSec) {
+          const baseSec = baseEn.sections.find(s => s.anchor === newSec.anchor) ?? null
+          preserveMovedZhSection(existingZhSec, baseSec, newSec)
+          continue
+        }
+        if (baseAnchorsSet.has(newSec.anchor)) {
+          // Anchor existed in baseEn (moved, not newly added) and wasn't in curZh — handled by legacy check.
+          continue
+        }
         const blocks: DiffBlockItem[] = newSec.blocks.map((b, idx) => {
           const blockId = `sec:${newSec.anchor}:b${idx}`
           return {
@@ -1642,9 +1751,9 @@ export function computeThreeWayDiff(input: {
     }
   }
 
-  const hasSubstantiveChanges = plans.some(
-    p => p.status !== 'unchanged' && p.status !== 'zh-only-preserved',
-  )
+  const hasSubstantiveChanges =
+    plans.some(p => p.status !== 'unchanged' && p.status !== 'zh-only-preserved') ||
+    todos.length > 0
 
   return {
     isInitialTranslation: false,
