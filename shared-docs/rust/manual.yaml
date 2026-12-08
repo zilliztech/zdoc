@@ -65,3 +65,10 @@ exclude:
 milvus_values:
   endpoint: http://localhost:19530
   token: root:Milvus
+transforms:
+  Client/ConnectConfig.md:
+    - operation: replace
+      target:
+        block: rust-connectconfig-parameters
+      content:
+        file: rust-connectconfig-parameters.md
