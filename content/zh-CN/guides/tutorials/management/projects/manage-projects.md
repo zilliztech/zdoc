@@ -108,7 +108,7 @@ import Procedures from '@site/src/components/Procedures';
 - **通过 RESTful API**
 
     ```bash
-    export BASE_URL="https://api.cloud.zilliz.com"
+    export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
     
     curl --request POST \

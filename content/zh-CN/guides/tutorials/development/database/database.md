@@ -74,7 +74,7 @@ Zilliz Cloud 在集群和 Collection 之间引入了一层 **Database**，可帮
 from pymilvus import MilvusClient
 
 client = MilvusClient(
-    uri="https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530",
+    uri="https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530",
     token="YOUR_CLUSTER_TOKEN"
 )
 
@@ -103,7 +103,7 @@ import java.util.Collections;
 import io.milvus.v2.service.database.request.DropDatabaseReq;
 
 ConnectConfig config = ConnectConfig.builder()
-        .uri("https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530")
+        .uri("https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530")
         .token("YOUR_CLUSTER_TOKEN")
         .build();
 MilvusClientV2 client = new MilvusClientV2(config);
@@ -127,7 +127,7 @@ import (
 )
 
 client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530",
+    Address: "https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530",
     APIKey: "YOUR_CLUSTER_TOKEN",
 })
 if err != nil {
@@ -150,7 +150,7 @@ use std::collections::HashMap;
 
 let client = ClientV2::new(
     &ConnectConfig::new()
-        .uri("https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530")
+        .uri("https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530")
         .token("YOUR_CLUSTER_TOKEN"),
 )
 .await?;
@@ -172,7 +172,7 @@ client.create_database(
 #include "milvus/MilvusClientV2.h"
 
 auto client = milvus::MilvusClientV2::Create();
-auto status = client->Connect(milvus::ConnectParam("https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530").WithToken("YOUR_CLUSTER_TOKEN"));
+auto status = client->Connect(milvus::ConnectParam("https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530").WithToken("YOUR_CLUSTER_TOKEN"));
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
@@ -192,7 +192,7 @@ if (!status.IsOk()) {
 import {MilvusClient} from '@zilliz/milvus2-sdk-node';
 
 const client = new MilvusClient({ 
-    address: "https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530",
+    address: "https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530",
     token: 'YOUR_CLUSTER_TOKEN' 
 });
 
@@ -206,7 +206,7 @@ await client.createDatabase({
 <TabItem value='bash'>
 
 ```bash
-export CLUSTER_ENDPOINT="https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530"
+export CLUSTER_ENDPOINT="https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530"
 export TOKEN="YOUR_CLUSTER_TOKEN"
 
 curl --request POST \
@@ -434,7 +434,7 @@ await client.describeDatabase({
 <TabItem value='bash'>
 
 ```bash
-export CLUSTER_ENDPOINT="https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530"
+export CLUSTER_ENDPOINT="https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530"
 export TOKEN="YOUR_CLUSTER_TOKEN"
 
 curl --request POST \
@@ -850,7 +850,7 @@ await client.dropDatabase({
 <TabItem value='bash'>
 
 ```bash
-export CLUSTER_ENDPOINT="https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530"
+export CLUSTER_ENDPOINT="https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530"
 export TOKEN="YOUR_CLUSTER_TOKEN"
 
 curl --request POST \

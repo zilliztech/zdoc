@@ -133,7 +133,7 @@ import Procedures from '@site/src/components/Procedures';
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     
     curl --request POST \
-        --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/backfill/precheck" \
+        --url "https://api.cloud.zilliz.com.cn/v2/projects/{projectId}/jobs/backfill/precheck" \
         --header "Authorization: Bearer ${API_KEY}" \
         --header "Idempotency-Key: spark-job-20260730-005" \
         --header "Content-Type: application/json" \
@@ -225,7 +225,7 @@ import Procedures from '@site/src/components/Procedures';
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     
     curl --request POST \
-        --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/backfill" \
+        --url "https://api.cloud.zilliz.com.cn/v2/projects/{projectId}/jobs/backfill" \
         --header "Authorization: Bearer ${API_KEY}" \
         --header "Idempotency-Key: batch-job-20260730-006" \
         --header "Content-Type: application/json" \
@@ -245,7 +245,7 @@ import Procedures from '@site/src/components/Procedures';
         "type": "SPARK",
         "description": "backfill product attributes",
         "status": "FAILED",
-        "regionId": "aws-us-west-2",
+        "regionId": "ali-cn-hangzhou",
         "clusterId": "in-xxxxxxxx",
         "artifact": null,
         "details": {

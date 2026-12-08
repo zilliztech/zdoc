@@ -76,7 +76,7 @@ import Procedures from '@site/src/components/Procedures';
     export API_KEY="YOUR_API_KEY"
     
     curl --request POST \
-      --url "https://api.cloud.zilliz.com/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/secondaryClusters" \
+      --url "https://api.cloud.zilliz.com.cn/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/secondaryClusters" \
       --header "Authorization: Bearer ${API_KEY}" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
@@ -84,7 +84,7 @@ import Procedures from '@site/src/components/Procedures';
         "secondaryClusters": [
           {
             "clusterName": "secondary-cluster-ap",
-            "regionId": "aws-ap-southeast-1"
+            "regionId": "ali-cn-hangzhou"
           }
         ]
       }'
@@ -139,7 +139,7 @@ import Procedures from '@site/src/components/Procedures';
     export API_KEY="YOUR_API_KEY"
     
     curl --request DELETE \
-      --url "https://api.cloud.zilliz.com/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/clusters/in01-xxxxxxxxxxxxxxx" \
+      --url "https://api.cloud.zilliz.com.cn/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/clusters/in01-xxxxxxxxxxxxxxx" \
       --header "Authorization: Bearer ${API_KEY}" \
       --header "Accept: application/json"
     ```
@@ -179,7 +179,7 @@ import Procedures from '@site/src/components/Procedures';
 export API_KEY="YOUR_API_KEY"
 
 curl --request POST \
-  --url "https://api.cloud.zilliz.com/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/removeGlobalEndpoint" \
+  --url "https://api.cloud.zilliz.com.cn/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/removeGlobalEndpoint" \
   --header "Authorization: Bearer ${API_KEY}" \
   --header "Accept: application/json"
 ```

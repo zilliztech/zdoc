@@ -52,7 +52,7 @@ import Admonition from '@theme/Admonition';
 from pymilvus import MilvusClient
 
 client = MilvusClient(
-    uri="https://{project-id}.{region}.api.zillizcloud.com",
+    uri="https://{project-id}.{region}.api.cloud.zilliz.com.cn",
     cluster="inxx-xxxxxxxxxxxxxxx",
     token="YOUR_API_KEY",
 )

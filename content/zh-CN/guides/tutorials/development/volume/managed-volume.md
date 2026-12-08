@@ -106,7 +106,7 @@ export TOKEN="YOUR_API_KEY"
     # Initiate a volume manager
     
     volume_manager = VolumeManager(
-        cloud_endpoint="https://api.cloud.zilliz.com",
+        cloud_endpoint="https://api.cloud.zilliz.com.cn",
         api_key="YOUR_API_KEY"
     )
     
@@ -115,7 +115,7 @@ export TOKEN="YOUR_API_KEY"
     # Create a managed volume
     volume_manager.create_volume(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
-        region_id="aws-us-west-2",
+        region_id="ali-cn-hangzhou",
         volume_name=volume_name
     )
     
@@ -137,10 +137,10 @@ export TOKEN="YOUR_API_KEY"
     import io.milvus.bulkwriter.response.volume.VolumeInfo;
     import io.milvus.bulkwriter.request.volume.DeleteVolumeRequest;
     
-    String cloudEndpoint = "https://api.cloud.zilliz.com";
+    String cloudEndpoint = "https://api.cloud.zilliz.com.cn";
     String apiKey = "YOUR_API_KEY";
     String projectId = "proj-xxxxxxxxxxxxxxxxxxxxxxx";
-    String regionId = "aws-us-west-2";
+    String regionId = "ali-cn-hangzhou";
     String volumeName = "managed_volume";
     
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
@@ -193,13 +193,13 @@ export TOKEN="YOUR_API_KEY"
     import { VolumeManager } from "@zilliz/milvus2-sdk-node";
     
     const volumeManager = new VolumeManager({
-        cloudEndpoint: "https://api.cloud.zilliz.com",
+        cloudEndpoint: "https://api.cloud.zilliz.com.cn",
         apiKey: "YOUR_API_KEY"
     });
     
     const res = await volumeManager.createVolume({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
-        regionId: "aws-us-west-2",
+        regionId: "ali-cn-hangzhou",
         volumeName: "managed_volume"
     });
     
@@ -221,7 +221,7 @@ export TOKEN="YOUR_API_KEY"
     <TabItem value='bash'>
 
     ```bash
-    export BASE_URL="https://api.cloud.zilliz.com"
+    export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
     
     curl --request POST \
@@ -231,7 +231,7 @@ export TOKEN="YOUR_API_KEY"
     --header "Content-Type: application/json" \
     -d '{
         "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxxx",
-        "regionId": "aws-us-west-2",
+        "regionId": "ali-cn-hangzhou",
         "volumeName": "managed_volume",
         "description": "A volume for storing collection data."
     }'
@@ -315,7 +315,7 @@ export TOKEN="YOUR_API_KEY"
     # Initiate a volume manager
     
     volume_manager = VolumeManager(
-        cloud_endpoint="https://api.cloud.zilliz.com",
+        cloud_endpoint="https://api.cloud.zilliz.com.cn",
         api_key="YOUR_API_KEY"
     )
     
@@ -335,7 +335,7 @@ export TOKEN="YOUR_API_KEY"
 
     ```java
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
-            .withCloudEndpoint("https://api.cloud.zilliz.com")
+            .withCloudEndpoint("https://api.cloud.zilliz.com.cn")
             .withApiKey("YOUR_API_KEY")
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
@@ -379,7 +379,7 @@ export TOKEN="YOUR_API_KEY"
 
     ```javascript
     const volumeManager = new VolumeManager({
-        cloudEndpoint: "https://api.cloud.zilliz.com",
+        cloudEndpoint: "https://api.cloud.zilliz.com.cn",
         apiKey: "YOUR_API_KEY"
     });
     
@@ -405,7 +405,7 @@ export TOKEN="YOUR_API_KEY"
     <TabItem value='bash'>
 
     ```bash
-    export BASE_URL="https://api.cloud.zilliz.com"
+    export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
     
     curl --request GET \
@@ -560,7 +560,7 @@ export TOKEN="YOUR_API_KEY"
         from pymilvus.bulk_writer.volume_file_manager import VolumeFileManager
         
         volume_file_manager = VolumeFileManager(
-            cloud_endpoint='https://api.cloud.zilliz.com',
+            cloud_endpoint='https://api.cloud.zilliz.com.cn',
             api_key='YOUR_API_KEY',
             volume_name='managed_volume',
         )
@@ -575,7 +575,7 @@ export TOKEN="YOUR_API_KEY"
         import io.milvus.bulkwriter.VolumeFileManagerParam;
         
         VolumeFileManagerParam volumeFileManagerParam = VolumeFileManagerParam.newBuilder()
-            .withCloudEndpoint("https://api.cloud.zilliz.com")
+            .withCloudEndpoint("https://api.cloud.zilliz.com.cn")
             .withApiKey("YOUR_API_KEY")
             .withVolumeName("managed_volume")
             .build();
