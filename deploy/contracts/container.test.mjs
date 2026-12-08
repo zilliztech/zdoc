@@ -587,7 +587,10 @@ test('the 2026-10-31 GA-derived cleanup fixes wrong targets and sends dead CLI l
   // redirect source (it would shadow a live page).
   assert.doesNotMatch(en, /location = \/reference\/cli\/cli\/overview \{/);
   assert.match(en, /location = \/reference\/cli\/CloudManagement-Import \{\s*return 301 \/reference\/cli\/cli\/overview;\s*\}/);
-  assert.match(en, /location = \/reference\/cli\/cli\/Completion-show \{ return 301 \/reference\/cli\/cli\/overview; \}/);
+  // Completion-* came back as real pages in the CLI 2.0 fragment cutover, so
+  // their leaves must stay redirect-free: a redirect would shadow a live page
+  // (same rule as the hub above). PR #1765 removed the old leaf redirects.
+  assert.doesNotMatch(en, /location = \/reference\/cli\/cli\/Completion-(install|show|status|uninstall) \{/);
   assert.match(en, /location = \/reference\/cli\/cli\/MilvusStandalone-install \{ return 301 \/reference\/cli\/cli\/overview; \}/);
   assert.match(en, /location = \/ja-JP\/reference\/cli\/DataOperations \{ return 301 \/ja-JP\/reference\/cli\/cli\/overview; \}/);
   assert.match(en, /location = \/ja-JP\/reference\/cli\/CloudManagement \{ return 301 \/ja-JP\/reference\/cli\/cli\/overview; \}/);
