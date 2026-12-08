@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "c36b1f31015cd5db97f83b98680a396bacea76805bcfd112d3638924b819a287",
+    "source_sha256": "f385dc9b839bbbe01a4111872172eb0b1c36224472cad193df09a467325089b2",
     "reviewed_pr": 1,
     "updated_at": "2026-12-06T07:48:59.775Z"
   },
@@ -601,9 +601,9 @@
       ]
     },
     {
-      "anchor": "bitwise-operators",
+      "anchor": "bitwise-operators-or-public",
       "en_sha256": "cd817d08d6f746ada876e7b4c66ebf23636e91fd529577bf16761e4dc171ee9f",
-      "zh_sha256": "7e6bfdba16e63bca291db86ab1ce40b1ef545942618d60f427db800409cc9a37",
+      "zh_sha256": "089ebaba90245526c8f7ded50db3fcc4033cf935da023feb63a8eecef281f832",
       "code_blocks": []
     },
     {

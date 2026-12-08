@@ -784,7 +784,7 @@ export stringPriceIndex='{
 
 - 如果类型转换失败（例如值 `"not_a_number"` 无法转换为数字），该值将被跳过且不会被索引。
 
-- 有关转换函数参数的详细信息，请参考 [JSON 索引](./json-indexing#supported-cast-types)。
+- 有关转换函数参数的详细信息，请参考 [JSON 索引](./json-indexing#understand-cast-types)。
 
 </Admonition>
 

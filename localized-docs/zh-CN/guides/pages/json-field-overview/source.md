@@ -8,7 +8,7 @@ description: "在构建产品目录、内容管理系统或用户偏好引擎等
 在构建产品目录、内容管理系统或用户偏好引擎等应用时，你通常需要在向量 Embedding 的同时存储灵活的元数据。产品属性会因品类而异，用户偏好会随时间变化，文档属性可能包含复杂的嵌套结构。
  在 Zilliz Cloud 中，JSON 字段通过支持存储和查询灵活的结构化数据，在不牺牲性能的前提下解决了这一挑战。
 
-## 什么是 JSON 字段？\{#what-is-a-json-field?}
+## 什么是 JSON 字段？\{#what-is-a-json-field}
 
 JSON 字段是 Zilliz Cloud 中一种通过模式定义的数据类型（`DataType.JSON`），用于存储结构化的键值对数据。
  与传统的刚性数据库列不同，JSON 字段支持嵌套对象、数组和混合数据类型，并提供多种索引选项以加速查询。
@@ -65,7 +65,7 @@ JSON 字段是 Zilliz Cloud 中一种通过模式定义的数据类型（`DataTy
 
 1. 使用特定的过滤表达式进行查询
 
-### 定义 JSON 字段\{#1-define-json-field}
+### 定义 JSON 字段\{#define-a-json-field}
 
 要使用 JSON 字段，你需要在创建集合时显式地在 Collection Schema 中定义它。以下示例展示了如何创建一个包含 `metadata` 字段（类型为 `DataType.JSON`）的 Collection：
 
@@ -403,7 +403,7 @@ curl --request POST \
 
 </Admonition>
 
-### 插入数据\{#2-insert-data}
+### 插入数据\{#insert-data}
 
 Collection 创建完成后，在指定的 JSON 字段中插入包含结构化 JSON 对象的实体。你的数据格式应为字典列表。
 
@@ -689,7 +689,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-### 过滤操作\{#3-filtering-operations}
+### 过滤操作\{#filtering-operations}
 
 在对 JSON 字段执行过滤操作之前，请确保：
 

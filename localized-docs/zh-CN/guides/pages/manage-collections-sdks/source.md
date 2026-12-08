@@ -293,7 +293,7 @@ export schema='{
 </TabItem>
 </Tabs>
 
-## （可选）创建索引参数\{#set-index-parameters}
+## （可选）创建索引参数\{#optional-set-index-parameters}
 
 通过为指定字段创建索引，可以加速针对该字段的搜索。索引决定了 Zilliz Cloud 如何为 Collection 中的数据排序。以下示例中展示了如何通过调整 `metric_type` 和 `index_type` 这两个参数来选择合适的相似度类型和索引类型。
 
@@ -430,7 +430,7 @@ export indexParams='[
 
 上述代码展示了如何为向量字段和标量字段设置索引参数。向量字段需要同时设置 `index_type` 和 `metric_type`。标量字段仅需设置 `index_type`。每个向量字段都需要创建索引。建议您为在过滤时常用的标量字段创建索引。
 
-## 创建 Collection\{#create-collection}
+## 创建 Collection\{#create-a-collection}
 
 如果在创建 Collection 时选择指定索引参数，Collection 创建完毕后，Zilliz Cloud 会自动在指定的向量字段上创建索引，并加载索引到内存。
 
