@@ -1,5 +1,5 @@
 ---
-title: "Get() | Cloud"
+title: "Get() | C++"
 slug: /cpp/cpp/Vector-Get
 sidebar_label: "Get()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation issues a query with primary keys and returns a list of records. | Cloud"
+description: "This operation issues a query with primary keys and returns a list of records. | C++"
 type: docx
 token: Ve9xdWGNYobA52xfC7kcD4wMnkh
 sidebar_position: 2
@@ -25,27 +25,25 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Get()
 
 This operation issues a query with primary keys and returns a list of records.
 
-```c++
+```cpp
 Status Get(const GetRequest& request, GetResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
     .WithPartitionNames(partition_names)
     .WithOutputFields(output_field_names)
     .WithConsistencyLevel(consistency_level)
-    .WithIDs(id_array);
+    .WithIDs(id_array)
+    .AddExtraParam(key, value);
 ```
 
 **REQUEST METHODS:**
@@ -54,13 +52,25 @@ auto request = GetRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
+
 - `WithPartitionNames(std::set<std::string>&& partition_names)`
 
-    Sets the names of the partitions. If it is empty, the default partition applies.
+    Sets the names of the partitions. If partition names are empty, the entire collection is queried.
+
+- `SetPartitionNames(std::set<std::string>&& partition_names)`
+
+    Set the partition names. If partition names are empty, the entire collection is queried.
 
 - `AddPartitionName(const std::string& partition_name)`
 
@@ -70,6 +80,10 @@ auto request = GetRequest()
 
     Sets the output field names.
 
+- `SetOutputFields(std::set<std::string>&& output_field_names)`
+
+    Set the output field names.
+
 - `AddOutputField(const std::string& output_field)`
 
     Adds an output field.
@@ -78,56 +92,61 @@ auto request = GetRequest()
 
     Sets the consistency level. 
 
+- `SetConsistencyLevel(::milvus::ConsistencyLevel consistency_level)`
+
+    Set the consistency level.
+
 - `WithIDs(std::vector<int64_t>&& id_array)`
 
-    Sets an ID array.
+    Sets an integer ID array.
+
+- `SetIDs(std::vector<int64_t>&& id_array)`
+
+    Set id array. Note: this method will reset the id array.
+
+- `WithIDs(std::vector<std::string>&& id_array)`
+
+    Sets a string ID array.
+
+- `SetIDs(std::vector<std::string>&& id_array)`
+
+    Set id array. Note: this method will reset the id array.
+
+- `SetSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `WithSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
+- `AddExtraParam(const std::string& key, const std::string& value)`
+
+    Adds an extra parameter that takes effect for the underlying query, for example `"time_fields"`.
 
 **RETURNS:**
 
-*Status* with *GetResponse*
+*[Status](./Client-Status)* with *GetResponse*
 
 Check `status.IsOk()` to confirm success.
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-This is the template class that represents column-based data for a single field. Concrete aliases cover every supported data type. Instances of the concrete types are used when inserting data via `InsertRequest::WithRowsData()` or reading query/search results via `QueryResults::OutputField()` and `SingleResult::OutputField()`.
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+Field payloads use [FieldData](./Vector-FieldData), its concrete aliases, and `FieldDataPtr`. See that page for template methods, array and binary specializations, and supported payload forms.
 
 ### QueryResults\{#queryresults}
 
 This class holds the column-based result data returned by a `Query()` call. Access it via `Results()` on a `QueryResponse` object.
 
-```c++
+```cpp
 const QueryResults& results = response.Results();
 ```
 
@@ -157,6 +176,14 @@ const QueryResults& results = response.Results();
 
     Number of rows returned. When the query uses `count(*)`, this returns the aggregate count.
 
+- `const std::vector<std::vector<int64_t>>& ElementIndices() const`
+
+    The per-row element indices. Each inner list holds the element offsets within an entity that matched an `element_filter` query; ordinary queries leave this empty. The query iterator instead expands each entity into one row per matched element with an appended `offset` column, so its delivered pages carry no element indices.
+
+- `void Clear()`
+
+    Clears the result data.
+
 #### GetResponse statistics\{#getresponse-statistics}
 
 The `GetResponse` object exposes execution statistics that describe the cost of the operation.
@@ -165,7 +192,7 @@ The `GetResponse` object exposes execution statistics that describe the cost of 
 
 - `int64_t Cost() const`
 
-    Returns the cost of the operation in milliseconds.
+    Returns the execution cost of the operation in cost units, -1 when not reported.
 
 - `int64_t ScannedRemoteBytes() const`
 
@@ -179,24 +206,49 @@ The `GetResponse` object exposes execution statistics that describe the cost of 
 
     Returns the cache hit ratio as a value between 0.0 and 1.0.
 
-**EXCEPTIONS:**
+- `uint64_t SessionTs() const`
 
-- **StatusCode**
+    Returns the session timestamp used for consistent reads.
 
-    Check `status.Code()` and `status.Message()` for error details.
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Field-data type aliases\{#field-data-type-aliases}
 
-| Category | Concrete types | Representation and notes |
-| --- | --- | --- |
-| Scalar | BoolFieldData, Int8FieldData, Int16FieldData, Int32FieldData, Int64FieldData, FloatFieldData, DoubleFieldData, VarCharFieldData, JSONFieldData, GeometryFieldData, TimestamptzFieldData | Aliases of FieldData&lt;T, DataType::...&gt;. Geometry uses WKT strings; timestamptz uses ISO-8601 strings. |
-| Vector | FloatVecFieldData, Float16VecFieldData, BFloat16VecFieldData, Int8VecFieldData, SparseFloatVecFieldData, BinaryVecFieldData | Dense and sparse vector containers. BinaryVecFieldData is a derived class with string conversion helpers. |
-| Array and struct | ArrayBoolFieldData, ArrayInt8FieldData, ArrayInt16FieldData, ArrayInt32FieldData, ArrayInt64FieldData, ArrayFloatFieldData, ArrayDoubleFieldData, ArrayVarCharFieldData, StructFieldData | Aliases of ArrayFieldData&lt;T, Et&gt;; each entity row is a vector. Struct values use JSON storage. |
-| Shared pointers | XxxFieldDataPtr | Each concrete field-data type has a corresponding std::shared_ptr&lt;XxxFieldData&gt; alias. |
+<table>
+   <tr>
+     <th><p>Category</p></th>
+     <th><p>Concrete types</p></th>
+     <th><p>Representation and notes</p></th>
+   </tr>
+   <tr>
+     <td><p>Scalar</p></td>
+     <td><p>BoolFieldData, Int8FieldData, Int16FieldData, Int32FieldData, Int64FieldData, FloatFieldData, DoubleFieldData, VarCharFieldData, JSONFieldData, GeometryFieldData, TimestamptzFieldData</p></td>
+     <td><p>Aliases of [FieldData](./Vector-FieldData)\<T, [DataType](./Collections-DataType)::…>. Geometry uses WKT strings; timestamptz uses ISO-8601 strings.</p></td>
+   </tr>
+   <tr>
+     <td><p>Vector</p></td>
+     <td><p>FloatVecFieldData, Float16VecFieldData, BFloat16VecFieldData, Int8VecFieldData, SparseFloatVecFieldData, BinaryVecFieldData</p></td>
+     <td><p>Dense and sparse vector containers. BinaryVecFieldData is a derived class with string conversion helpers.</p></td>
+   </tr>
+   <tr>
+     <td><p>Array and struct</p></td>
+     <td><p>ArrayBoolFieldData, ArrayInt8FieldData, ArrayInt16FieldData, ArrayInt32FieldData, ArrayInt64FieldData, ArrayFloatFieldData, ArrayDoubleFieldData, ArrayVarCharFieldData, StructFieldData</p></td>
+     <td><p>Aliases of ArrayFieldData&lt;T, Et&gt;; each entity row is a vector. Struct values use JSON storage.</p></td>
+   </tr>
+   <tr>
+     <td><p>Shared pointers</p></td>
+     <td><p>XxxFieldDataPtr</p></td>
+     <td><p>Each concrete field-data type has a corresponding std::shared_ptr&lt;XxxFieldData&gt; alias.</p></td>
+   </tr>
+</table>
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

@@ -1,13 +1,13 @@
 ---
-title: "GetSDKVersion() | Cloud"
+title: "GetSDKVersion() | C++"
 slug: /cpp/cpp/Client-GetSDKVersion
 sidebar_label: "GetSDKVersion()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation returns the SDK version. | Cloud"
+description: "This operation returns the SDK version. | C++"
 type: docx
 token: ZPS0ddywzo9DObxXS9Rc7yornDc
 sidebar_position: 7
@@ -25,14 +25,11 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetSDKVersion()
 
 This operation returns the SDK version.
 
-```c++
+```cpp
 Status GetSDKVersion(std::string& version)
 ```
 
@@ -42,21 +39,31 @@ Status GetSDKVersion(std::string& version)
 
     Sets a variable that holds the returned SDK version number.
 
+## Request Syntax\{#request-syntax}
+
+```cpp
+auto status = client->GetSDKVersion(version);
+```
+
+**REQUEST METHODS:**
+
+Not applicable; this operation writes the version to a `std::string` output argument and has no request object.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Check `status.IsOk()` to confirm success.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -67,6 +74,7 @@ if (!status.IsOk()) {
 }
 
 // print the SDK version
+std::string version;
 client->GetSDKVersion(version);
 std::cout << "The CPP SDK version is: " << version << std::endl;
 ```

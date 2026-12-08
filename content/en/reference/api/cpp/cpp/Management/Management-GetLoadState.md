@@ -1,13 +1,13 @@
 ---
-title: "GetLoadState() | Cloud"
+title: "GetLoadState() | C++"
 slug: /cpp/cpp/Management-GetLoadState
 sidebar_label: "GetLoadState()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation gets the load state of the collection or partitions. | Cloud"
+description: "This operation gets the load state of the collection or partitions. | C++"
 type: docx
 token: Vs0rdbqzcoC2ODxjnR3cN1imnPd
 sidebar_position: 12
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetLoadState()
 
 This operation gets the load state of the collection or partitions.
 
-```c++
+```cpp
 Status GetLoadState(const GetLoadStateRequest& request, GetLoadStateResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetLoadStateRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,13 +48,25 @@ auto request = GetLoadStateRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
+
 - `WithPartitionNames(std::set<std::string>&& partition_names)`
 
     Sets the partition names. This is optional, and when set, this operation returns the load state of the specified partitions. If this is empty, this operation returns the load state of the specified collection.
+
+- `SetPartitionNames(std::set<std::string>&& partition_names)`
+
+    Set partition names to get load state of the partition. If partition name list is empty, will get load state of the collection.
 
 - `AddPartitionName(const std::string& partition_name)`
 
@@ -65,19 +74,50 @@ auto request = GetLoadStateRequest()
 
 **RETURNS:**
 
-*Status* with *GetLoadStateResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The load state and loading progress are carried in the response object.
 
-**EXCEPTIONS:**
+- **response** (*GetLoadStateResponse*)
 
-- **StatusCode**
+    - **Progress** (*int64_t*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+        Get percent value of loading progress.
+
+    - **State** (*LoadState*)
+
+        Get loading state.
+
+
+LoadState members:
+
+**Constants:**
+
+- **LOAD_STATE_NOT_EXIST** (0)
+
+    The collection or partition does not exist.
+
+- **LOAD_STATE_NOT_LOAD** (1)
+
+    The collection or partition exists but has not been loaded into query node memory. Call `LoadCollection()` or `LoadPartitions()` before searching.
+
+- **LOAD_STATE_LOADING** (2)
+
+    The collection or partition is currently being loaded into query node memory. Wait for the state to transition to `LOAD_STATE_LOADED`.
+
+- **LOAD_STATE_LOADED** (3)
+
+    Fully loaded and ready for `Search()` and `Query()` operations.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

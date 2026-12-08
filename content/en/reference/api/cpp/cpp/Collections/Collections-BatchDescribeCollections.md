@@ -1,5 +1,5 @@
 ---
-title: "BatchDescribeCollections() | Cloud"
+title: "BatchDescribeCollections() | C++"
 slug: /cpp/cpp/Collections-BatchDescribeCollections
 sidebar_label: "BatchDescribeCollections()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.3
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation fetches the full descriptions of multiple collections in a single call. | Cloud"
+description: "This operation fetches the full descriptions of multiple collections in a single call. | C++"
 type: docx
 token: IpztddRkJo1o6JxKNWHcPjO8n8f
 sidebar_position: 8
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # BatchDescribeCollections()
 
 This operation fetches the full descriptions of multiple collections in a single call.
 
-```c++
+```cpp
 Status BatchDescribeCollections(const BatchDescribeCollectionsRequest& request, BatchDescribeCollectionsResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = BatchDescribeCollectionsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionNames(collection_names)
@@ -53,9 +50,17 @@ auto request = BatchDescribeCollectionsRequest()
 
     Sets the name of the database that contains the collections to describe.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target database name.
+
 - `WithCollectionNames(std::vector<std::string>&& collection_names)`
 
     Sets the names of the collections to describe.
+
+- `SetCollectionNames(std::vector<std::string>&& collection_names)`
+
+    Set collection names.
 
 - `AddCollectionName(const std::string& collection_name)`
 
@@ -65,329 +70,38 @@ auto request = BatchDescribeCollectionsRequest()
 
     Sets the IDs of the collections to describe.
 
+- `SetCollectionIDs(std::vector<int64_t>&& collection_ids)`
+
+    Set collection ids.
+
 - `AddCollectionID(int64_t collection_id)`
 
     Adds the ID of one collection to describe.
 
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Returns a status indicating whether the operation succeeded. The response carries the full descriptions of the requested collections.
 
-- **response** (*BatchDescribeCollectionsResponse*) -
+- **response** (*BatchDescribeCollectionsResponse*)
 
-    - **Descs** (*const std::vector&lt;CollectionDesc&gt;&*) -
+    - **Descs** (*const std::vector&lt;CollectionDesc&gt;&*)
 
-        Get collection descriptions.
-
-        - **DatabaseName** (*const std::string&*) -
-
-            The database name which this collection belong to.
-
-        - **CollectionName** (*const std::string&*) -
-
-            The collection name.
-
-        - **Description** (*const std::string&*) -
-
-            Description of the collection.
-
-        - **NumShards** (*int64_t*) -
-
-            Shards number of the collection.
-
-        - **Schema** (*const CollectionSchema&*) -
-
-            Collection schema.
-
-            - **Name** (*const std::string&*) -
-
-                Collection name, cannot be empty.
-
-            - **Description** (*const std::string&*) -
-
-                Collection description, can be empty.
-
-            - **ShardsNum** (*int32_t*) -
-
-                Collection shards number, the number must be larger than zero, default value is 2.
-
-            - **EnableDynamicField** (*bool*) -
-
-                Whether undeclared fields are stored in the hidden `meta` dynamic field. When enabled, any field not declared in the schema is stored as a key-value pair in a hidden JSON field named `meta`.
-
-            - **Fields** (*const std::vector&lt;FieldSchema&gt;&*) -
-
-                Fields schema array.
-
-                - **Name** (*const std::string&*) -
-
-                    Name of this field, cannot be empty.
-
-                - **Description** (*const std::string&*) -
-
-                    Description of this field, can be empty.
-
-                - **FieldDataType** ([DataType](./Collections-DataType)) -
-
-                    Field data type.
-
-                - **ElementType** ([DataType](./Collections-DataType)) -
-
-                    Element type of array field.
-
-                - **IsPrimaryKey** (*bool*) -
-
-                    The field is primary key or not. Each collection has exactly one primary key. Only INT64 and VARCHAR fields can be primary keys.
-
-                - **AutoID** (*bool*) -
-
-                    Field item's id is auto-generated or not. Only applies to the primary key field. If true, the server generates IDs on insert. Otherwise the client must provide an ID for each entity.
-
-                - **IsPartitionKey** (*bool*) -
-
-                    Field item's id is partition key or not. A partition key routes each entity to a partition. Partition key fields cannot be nullable.
-
-                - **IsClusteringKey** (*bool*) -
-
-                    Field item's id is clustering key or not.
-
-                - **TypeParams** (*const std::map&lt;std::string, std::string>&*) -
-
-                    Extra key-value pair setting for this field.
-
-                - **Dimension** (*uint32_t*) -
-
-                    Get dimension for a vector field.
-
-                - **MaxLength** (*uint32_t*) -
-
-                    Get max length for a varchar field.
-
-                - **MaxCapacity** (*uint32_t*) -
-
-                    Get max capacity of an array field.
-
-                - **IsEnableAnalyzer** (*bool*) -
-
-                    Get the flag whether enable analyzer.
-
-                - **IsEnableMatch** (*bool*) -
-
-                    Get the flag whether enable text match.
-
-                - **AnalyzerParams** (*nlohmann::json*) -
-
-                    Get analyzer parameters.
-
-                - **MultiAnalyzerParams** (*nlohmann::json*) -
-
-                    Get multi analyzer parameters.
-
-                - **IsNullable** (*bool*) -
-
-                    Get the flag whether the field value is nullable. A nullable field stores NULL when its value is omitted or explicitly NULL on insert. Primary and partition key fields cannot be nullable; vector fields with NULL cannot be filtered by IS NULL expressions.
-
-                - **DefaultValue** (*const nlohmann::json&*) -
-
-                    Get default value of this field.
-
-                - **ExternalField** (*const std::string&*) -
-
-                    Get external field mapping name.
-
-            - **StructFields** (*const std::vector&lt;StructFieldSchema&gt;&*) -
-
-                Struct fields schema array.
-
-                - **Name** (*const std::string&*) -
-
-                    Name of this field, cannot be empty.
-
-                - **Description** (*const std::string&*) -
-
-                    Description of this field, can be empty.
-
-                - **MaxCapacity** (*int64_t*) -
-
-                    Get max capacity for the struct field.
-
-                - **IsNullable** (*bool*) -
-
-                    Whether the struct field is nullable.
-
-                - **Fields** (*const std::vector&lt;FieldSchema&gt;&*) -
-
-                    Get sub fields of the struct field.
-
-                    - **Name** (*const std::string&*) -
-
-                        Name of this field, cannot be empty.
-
-                    - **Description** (*const std::string&*) -
-
-                        Description of this field, can be empty.
-
-                    - **FieldDataType** ([DataType](./Collections-DataType)) -
-
-                        Field data type.
-
-                    - **ElementType** ([DataType](./Collections-DataType)) -
-
-                        Element type of array field.
-
-                    - **IsPrimaryKey** (*bool*) -
-
-                        The field is primary key or not. Each collection has exactly one primary key. Only INT64 and VARCHAR fields can be primary keys.
-
-                    - **AutoID** (*bool*) -
-
-                        Field item's id is auto-generated or not. Only applies to the primary key field. If true, the server generates IDs on insert. Otherwise the client must provide an ID for each entity.
-
-                    - **IsPartitionKey** (*bool*) -
-
-                        Field item's id is partition key or not. A partition key routes each entity to a partition. Partition key fields cannot be nullable.
-
-                    - **IsClusteringKey** (*bool*) -
-
-                        Field item's id is clustering key or not.
-
-                    - **TypeParams** (*const std::map&lt;std::string, std::string>&*) -
-
-                        Extra key-value pair setting for this field.
-
-                    - **Dimension** (*uint32_t*) -
-
-                        Get dimension for a vector field.
-
-                    - **MaxLength** (*uint32_t*) -
-
-                        Get max length for a varchar field.
-
-                    - **MaxCapacity** (*uint32_t*) -
-
-                        Get max capacity of an array field.
-
-                    - **IsEnableAnalyzer** (*bool*) -
-
-                        Get the flag whether enable analyzer.
-
-                    - **IsEnableMatch** (*bool*) -
-
-                        Get the flag whether enable text match.
-
-                    - **AnalyzerParams** (*nlohmann::json*) -
-
-                        Get analyzer parameters.
-
-                    - **MultiAnalyzerParams** (*nlohmann::json*) -
-
-                        Get multi analyzer parameters.
-
-                    - **IsNullable** (*bool*) -
-
-                        Get the flag whether the field value is nullable. A nullable field stores NULL when its value is omitted or explicitly NULL on insert. Primary and partition key fields cannot be nullable; vector fields with NULL cannot be filtered by IS NULL expressions.
-
-                    - **DefaultValue** (*const nlohmann::json&*) -
-
-                        Get default value of this field.
-
-                    - **ExternalField** (*const std::string&*) -
-
-                        Get external field mapping name.
-
-            - **AnnsFieldNames** (*std::unordered_set&lt;std::string&gt;*) -
-
-                Return Anns field names.
-
-            - **PrimaryFieldName** (*std::string*) -
-
-                Return the primary key field name.
-
-            - **Functions** (*const std::vector&lt;FunctionPtr&gt;&*) -
-
-                Get functions array.
-
-                - **Name** (*const std::string&*) -
-
-                    Name of this function, cannot be empty.
-
-                - **Description** (*const std::string&*) -
-
-                    Description of this function, can be empty.
-
-                - **GetFunctionType** (*FunctionType*) -
-
-                    Function type.
-
-                - **InputFieldNames** (*const std::vector&lt;std::string&gt;&*) -
-
-                    Get input field names.
-
-                - **OutputFieldNames** (*const std::vector&lt;std::string&gt;&*) -
-
-                    Get output field names.
-
-                - **Params** (*const std::unordered_map&lt;std::string, std::string>&*) -
-
-                    Get extra param.
-
-            - **ExternalSource** (*const std::string&*) -
-
-                Get external collection source path.
-
-            - **ExternalSpec** (*const nlohmann::json&*) -
-
-                Get external collection spec JSON.
-
-        - **ID** (*int64_t*) -
-
-            Collection id.
-
-        - **Alias** (*const std::vector&lt;std::string&gt;&*) -
-
-            Collection alias.
-
-        - **CreatedTime** (*uint64_t*) -
-
-            Timestamp when the collection created.
-
-        - **UpdateTime** (*uint64_t*) -
-
-            Timestamp when the collection is updated.
-
-        - **Properties** (*const std::unordered_map&lt;std::string, std::string>&*) -
-
-            Collection properties.
-
-        - **ExternalSource** (*const std::string&*) -
-
-            Get the external data source of the collection.
-
-        - **ExternalSpec** (*const nlohmann::json&*) -
-
-            Get the external file specification of the collection.
-
-        - **GetConsistencyLevel** ([ConsistencyLevel](./Collections-ConsistencyLevel)) -
-
-            Consistency level of the collection.
-
-        - **NumPartitions** (*int64_t*) -
-
-            Number of partitions of the collection. Only valid when the collection is created with a partition key.
+        Get collection descriptions. Each entry is a `CollectionDesc` with the members documented on its own page.
+        See [CollectionDesc](./Collections-CollectionDesc).
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or the returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Call BatchDescribeCollections() on a connected MilvusClientV2 to fetch the full descriptions of several collections by name in a single request.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

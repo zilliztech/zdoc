@@ -1,13 +1,13 @@
 ---
-title: "ListImportJobs() | Cloud"
+title: "ListImportJobs() | C++"
 slug: /cpp/cpp/DataImport-ListImportJobs
 sidebar_label: "ListImportJobs()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation retrieves a list of all bulk import jobs associated with a specific collection. It is useful for auditing past and in-progress import operations. | Cloud"
+description: "This operation retrieves a list of all bulk import jobs associated with a specific collection. It is useful for auditing past and in-progress import operations. | C++"
 type: docx
 token: Ls7kdwtuJoZfVUx1N3vc5tkznuh
 sidebar_position: 3
@@ -25,90 +25,89 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListImportJobs()
 
-This operation retrieves a list of all bulk import jobs associated with a specific collection. It is useful for auditing past and in-progress import operations.
+Lists bulk import jobs for a collection. The typed request/response overload is recommended in C++ SDK 3.0.4 or later. Transport behavior is controlled by [BulkImportConfig](./DataImport-BulkImportConfig). The legacy `nlohmann::json` overload is deprecated; use the typed request/response overload instead.
 
-```c++
-static nlohmann::json BulkImport::ListImportJobs(
+```cpp
+Status BulkImport::ListImportJobs(
     const std::string& url,
-    const std::string& collection_name,
-    const std::string& db_name = "default",
-    const std::string& api_key = "")
+    const BaseListImportJobsRequest<T>& request,
+    BulkImportResponse& response,
+    const BulkImportConfig& config = BulkImportConfig{})
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
-auto resp = milvus::BulkImport::ListImportJobs(
-    url,
-    collection_name,
-    db_name,
-    api_key);
+```cpp
+auto request = milvus::MilvusListImportJobsRequest()
+    .WithApiKey("YOUR_CLUSTER_TOKEN")
+    .WithDatabaseName("default")
+    .WithCollectionName("demo");
+
+milvus::BulkImportResponse response;
+auto status = milvus::BulkImport::ListImportJobs(
+    "YOUR_CLUSTER_ENDPOINT", request, response);
 ```
 
-**PARAMETERS:**
+**REQUEST METHODS:**
 
-- `url` (*const std::string&*)
+- `WithApiKey(const std::string& api_key)`
 
-    **[REQUIRED]**
+    Sets the REST API key. For Milvus, use `username:password`.
 
-    The URL of the Milvus server, e.g. `"YOUR_CLUSTER_ENDPOINT"`.
+- `SetApiKey(const std::string& api_key)`
 
-- `collection_name` (*const std::string&*)
+    Sets the REST API key. For Milvus, use `username:password`.
 
-    **[REQUIRED]**
+- `WithDatabaseName(const std::string& db_name)`
 
-    The name of the collection whose import jobs to list.
+    Sets the target database. Empty selects the default database.
 
-- `db_name` (*const std::string&*)
+- `SetDatabaseName(const std::string& db_name)`
 
-    The name of the database that holds the collection. Defaults to `"default"`.
+    Sets the target database. Empty selects the default database.
 
-- `api_key` (*const std::string&*)
+- `WithCollectionName(const std::string& collection_name)`
 
-    The API key for authentication. Pass as `"username:password"` for Milvus or a cloud API key for Zilliz Cloud.
+    Sets the collection whose import jobs are listed.
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    Sets the collection whose import jobs are listed.
 
 **RETURNS:**
 
-*nlohmann::json*
+*[Status](./Client-Status)*
 
-A JSON object containing an array of import job records, or `nullptr` on failure. Each record includes the job ID, state, and creation time.
+Returns a [Status](./Client-Status) indicating whether the REST call succeeded. The REST envelope and payload are carried in a [BulkImportResponse](./DataImport-BulkImportResponse). See [BulkImportResponse](./DataImport-BulkImportResponse) for its members.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown if the HTTP request fails or the response cannot be parsed. Check the return value for `nullptr` to detect failures.
+    Failures are reported through the returned [Status](./Client-Status). HTTP transport failures and REST errors produce a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()`, `response.Code()`, and `response.Message()`. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
+#include "milvus/BulkImport.h"
+#include <iostream>
+
 auto client = milvus::MilvusClientV2::Create();
-milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "root", "Milvus"};
+milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-
-// List all import jobs for a collection
-auto resp = milvus::BulkImport::ListImportJobs(
-    "YOUR_CLUSTER_ENDPOINT",
-    "my_collection",
-    "default",
-    "YOUR_CLUSTER_TOKEN"
-);
-
-if (!resp.is_null()) {
-    for (auto& job : resp["data"]["records"]) {
-        std::cout << "Job ID: " << job["jobId"]
-                  << "  State: " << job["state"] << std::endl;
-    }
-} else {
-    std::cout << "Failed to list import jobs" << std::endl;
+auto request = milvus::MilvusListImportJobsRequest()
+    .WithApiKey("YOUR_CLUSTER_TOKEN")
+    .WithCollectionName("demo");
+milvus::BulkImportResponse response;
+status = milvus::BulkImport::ListImportJobs(
+    "YOUR_CLUSTER_ENDPOINT", request, response);
+if (status.IsOk() && response.Code() == 0) {
+    std::cout << response.Data().dump() << '\n';
 }
 ```

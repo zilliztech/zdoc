@@ -1,13 +1,13 @@
 ---
-title: "ListDatabases() | Cloud"
+title: "ListDatabases() | C++"
 slug: /cpp/cpp/Database-ListDatabases
 sidebar_label: "ListDatabases()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation lists all databases. | Cloud"
+description: "This operation lists all databases. | C++"
 type: docx
 token: Tjohd3KEjoTXkuxX2Kqcs13wnEh
 sidebar_position: 6
@@ -25,32 +25,45 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListDatabases()
 
 This operation lists all databases.
 
-```c++
+```cpp
 Status ListDatabases(const ListDatabasesRequest& request, ListDatabasesResponse& response)
 ```
 
+## Request Syntax\{#request-syntax}
+
+```cpp
+auto request = ListDatabasesRequest();
+```
+
+**REQUEST METHODS:**
+
+This request has no builder methods.
+
 **RETURNS:**
 
-*Status* with *ListDatabasesResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The list of database names is carried in the response object.
 
-**EXCEPTIONS:**
+- **response** (*ListDatabasesResponse*)
 
-- **StatusCode**
+    - **DatabaseNames** (*const std::vector&lt;std::string&gt;&*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+        Get database names.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

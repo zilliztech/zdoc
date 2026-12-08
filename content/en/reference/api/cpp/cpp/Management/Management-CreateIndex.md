@@ -1,5 +1,5 @@
 ---
-title: "CreateIndex() | Cloud"
+title: "CreateIndex() | C++"
 slug: /cpp/cpp/Management-CreateIndex
 sidebar_label: "CreateIndex()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation creates one or more indexes on vector or scalar fields of a collection. You can specify multiple indexes in a single call, and in sync mode the call waits until the indexes are fully built. | Cloud"
+description: "This operation creates one or more indexes on vector or scalar fields of a collection. You can specify multiple indexes in a single call, and in sync mode the call waits until the indexes are fully built. | C++"
 type: docx
 token: F2mid3PxKova16x44f8cyyIFnoe
 sidebar_position: 3
@@ -25,25 +25,24 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # CreateIndex()
 
 This operation creates one or more indexes on vector or scalar fields of a collection. You can specify multiple indexes in a single call, and in sync mode the call waits until the indexes are fully built.
 
-```c++
+The preferred index input is [IndexParam](./Management-IndexParam).
+
+```cpp
 Status CreateIndex(const CreateIndexRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = CreateIndexRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
-    .WithIndexes(indexes)
-    .AddIndex(index)
+    .WithIndexParams(index_params)
+    .AddIndexParam(index_param)
     .WithSync(sync)
     .WithTimeoutMs(timeout_ms);
 ```
@@ -54,43 +53,75 @@ auto request = CreateIndexRequest()
 
     Sets the name of the target database. The default database is used if the name is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection whose fields are to be indexed.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
+
+- `WithIndexParams(std::vector<IndexParam>&& index_params)`
+
+    Sets the indexes to be created. This is the preferred creation input.
+
+- `SetIndexParams(std::vector<IndexParam>&& index_params)`
+
+    Sets the indexes to be created. This is the preferred creation input.
+
+- `AddIndexParam(IndexParam&& index_param)`
+
+    Adds one index to be created. This is the preferred creation input.
+
 - `WithIndexes(std::vector<IndexDesc>&& indexes)`
 
-    Sets the indexes to be created. Accepts a std::vector&lt;IndexDesc&gt; rvalue that is moved into the request.
+    **Deprecated.** Sets legacy index descriptors. Use `WithIndexParams()` instead.
+
+- `SetIndexes(std::vector<IndexDesc>&& indexes)`
+
+    **Deprecated.** Sets legacy index descriptors. Use `SetIndexParams()` instead.
 
 - `AddIndex(IndexDesc&& index)`
 
-    Adds an index to be created. Accepts an IndexDesc rvalue that is moved into the request.
+    **Deprecated.** Adds a legacy index descriptor. Use `AddIndexParam()` instead.
 
 - `WithSync(bool sync)`
 
     Sets whether the client waits until the indexes are fully built. Defaults to true; if false, the call returns immediately regardless of index build progress.
 
+- `SetSync(bool sync)`
+
+    Set sync mode. Default value is true. True: wait the indexes are ready. False: return immediately no matter the indexes are ready or not.
+
 - `WithTimeoutMs(int64_t timeout_ms)`
 
     Sets the timeout in milliseconds for waiting on index building. Defaults to 60000 ms and only takes effect in sync mode. A value of zero polls DescribeIndex() until the indexes are fully built; a positive value makes CreateIndex() return a timeout status once the time span elapses.
 
+- `SetTimeoutMs(int64_t timeout_ms)`
+
+    Set timeout in milliseconds. Default value is 60000ms. Only work when Sync() is true. If the TimeoutMs is zero, the CreateIndex() will call DescribeIndex() to loading state, until the index is fully built. If the TimeoutMs is larger than zero, the CreateIndex() will break the loop after a certain of time span and return a status saying the process is timeout.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
-Returns a Status indicating whether the index was created successfully.
+Returns a [Status](./Client-Status) indicating whether the index was created successfully.
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or the returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Call CreateIndex() on a connected MilvusClientV2 to build an HNSW index on a vector field and wait until it is ready.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -98,13 +129,13 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 
-milvus::IndexDesc index("vector", "vector_idx", milvus::IndexType::HNSW, milvus::MetricType::L2);
+milvus::IndexParam index("vector", "vector_idx", milvus::IndexType::HNSW, milvus::MetricType::L2);
 index.AddExtraParam("M", "16");
 
 status = client->CreateIndex(milvus::CreateIndexRequest()
                                  .WithCollectionName(collection_name)
                                  .WithSync(true)
-                                 .AddIndex(std::move(index)));
+                                 .AddIndexParam(std::move(index)));
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }

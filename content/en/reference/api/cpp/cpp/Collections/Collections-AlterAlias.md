@@ -1,5 +1,5 @@
 ---
-title: "AlterAlias() | Cloud"
+title: "AlterAlias() | C++"
 slug: /cpp/cpp/Collections-AlterAlias
 sidebar_label: "AlterAlias()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation reassigns an existing alias from its current collection to the collection specified in the request, so that search and query calls using the alias subsequently address the new collection. | Cloud"
+description: "This operation reassigns an existing alias from its current collection to the collection specified in the request, so that search and query calls using the alias subsequently address the new collection. | C++"
 type: docx
 token: V2UCd9pXGobxHKxw10HcZBuQn8f
 sidebar_position: 4
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AlterAlias()
 
 This operation reassigns an existing alias from its current collection to the collection specified in the request, so that search and query calls using the alias subsequently address the new collection.
 
-```c++
+```cpp
 Status AlterAlias(const AlterAliasRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = AlterAliasRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,31 +48,43 @@ auto request = AlterAliasRequest()
 
     Sets the name of the target database; the default database is used if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection to which the alias is reassigned.
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
 
 - `WithAlias(const std::string& alias)`
 
     Sets the name of the alias to change.
 
+- `SetAlias(const std::string& alias)`
+
+    Set name of the alias.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
-Returns a Status indicating whether the alias was changed successfully.
+Returns a [Status](./Client-Status) indicating whether the alias was changed successfully.
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or the returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Call AlterAlias() on a connected MilvusClientV2 to reassign an alias to another collection.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

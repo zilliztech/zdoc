@@ -1,13 +1,13 @@
 ---
-title: "DropDatabaseProperties() | Cloud"
+title: "DropDatabaseProperties() | C++"
 slug: /cpp/cpp/Database-DropDatabaseProperties
 sidebar_label: "DropDatabaseProperties()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation drops a database's properties. | Cloud"
+description: "This operation drops a database's properties. | C++"
 type: docx
 token: LBSwdc3WTo0vbQxTO4uca77EnWd
 sidebar_position: 5
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # DropDatabaseProperties()
 
 This operation drops a database's properties.
 
-```c++
+```cpp
 Status DropDatabaseProperties(const DropDatabasePropertiesRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = DropDatabasePropertiesRequest()
     .WithDatabaseName(db_name)
     .WithPropertyKeys(keys);
@@ -50,9 +47,17 @@ auto request = DropDatabasePropertiesRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithPropertyKeys(std::set<std::string>&& keys)`
 
     Sets the key of the database property to delete.
+
+- `SetPropertyKeys(std::set<std::string>&& keys)`
+
+    Set deleted keys of this database.
 
 - `AddPropertyKey(const std::string& key)`
 
@@ -60,19 +65,19 @@ auto request = DropDatabasePropertiesRequest()
 
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Check `status.IsOk()` to confirm success.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

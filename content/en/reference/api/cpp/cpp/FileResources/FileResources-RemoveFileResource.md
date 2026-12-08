@@ -1,13 +1,13 @@
 ---
-title: "RemoveFileResource() | Cloud"
+title: "RemoveFileResource() | C++"
 slug: /cpp/cpp/FileResources-RemoveFileResource
 sidebar_label: "RemoveFileResource()"
 beta: false
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation removes a registered file resource. Use it to clean up resources that are no longer referenced. | Cloud"
+description: "This operation removes a registered file resource. Use it to clean up resources that are no longer referenced. | C++"
 type: docx
 token: Gs0EdiKeEoU5Exxxnb8ckz74nId
 sidebar_position: 3
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # RemoveFileResource()
 
 This operation removes a registered file resource. Use it to clean up resources that are no longer referenced.
 
-```c++
+```cpp
 Status RemoveFileResource(const RemoveFileResourceRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::RemoveFileResourceRequest()
     .WithName("embedding_model");
 ```
@@ -49,19 +46,23 @@ auto request = milvus::RemoveFileResourceRequest()
 
     Sets the resource name to remove.
 
+- `SetName(const std::string& name)`
+
+    Set the resource name to remove.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    This exception can be raised if the request cannot be sent or the response cannot be parsed.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -77,4 +78,3 @@ if (!status.IsOk()) {
 }
 ```
 
-{/* category: File Resources; action: CREATE; addedSince: v3.0.x */}

@@ -1,13 +1,13 @@
 ---
-title: "GrantPrivilegeV2() | Cloud"
+title: "GrantPrivilegeV2() | C++"
 slug: /cpp/cpp/Authentication-GrantPrivilegeV2
 sidebar_label: "GrantPrivilegeV2()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation grants a privilege or a privilege group to a role. | Cloud"
+description: "This operation grants a privilege or a privilege group to a role. | C++"
 type: docx
 token: RkNpdn17xopIkwxeBxYcmQj0nFg
 sidebar_position: 11
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GrantPrivilegeV2()
 
 This operation grants a privilege or a privilege group to a role.
 
-```c++
+```cpp
 Status GrantPrivilegeV2(const GrantPrivilegeV2Request& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = GrantPrivilegeV2Request()
     .WithRoleName(name)
     .WithDatabaseName(db_name)
@@ -52,33 +49,49 @@ auto request = GrantPrivilegeV2Request()
 
     Sets the role's name.
 
+- `SetRoleName(const std::string& name)`
+
+    Set name of the role.
+
 - `WithDatabaseName(const std::string& db_name)`
 
     Sets the target database name for the role.
+
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set database name.
 
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the target collection name for the role.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set name of the collection.
+
 - `WithPrivilege(const std::string& privilege)`
 
     Sets the name of the privilege to assign to the role. For available privileges, refer to [this page](https://milvus.io/docs/grant_privileges.md).
 
+- `SetPrivilege(const std::string& privilege)`
+
+    Set name of the privilege.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Check `status.IsOk()` to confirm success.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

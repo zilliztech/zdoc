@@ -1,5 +1,5 @@
 ---
-title: "Query() | Cloud"
+title: "Query() | C++"
 slug: /cpp/cpp/Vector-Query
 sidebar_label: "Query()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "Query with a set of criteria, and results in a list of records that match the query exactly. | Cloud"
+description: "Query with a set of criteria, and results in a list of records that match the query exactly. | C++"
 type: docx
 token: LtZhdRryBo4vAwxHJmDcbsKvnhK
 sidebar_position: 5
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Query()
 
 Query with a set of criteria, and results in a list of records that match the query exactly.
 
-```c++
+```cpp
 Status Query(const QueryRequest& request, QueryResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = QueryRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -57,8 +54,10 @@ auto request = QueryRequest()
     .WithIgnoreGrowing(ignore_growing)
     .AddExtraParam(key, value)
     .WithTimezone(timezone)
+    .WithTimeFields(time_fields)
     .WithOrderByFields(order_by_fields)
-    .AddOrderByField(order_by_field);
+    .AddOrderByField(order_by_field)
+    .WithGroupByFields(group_by_fields);
 ```
 
 **REQUEST METHODS:**
@@ -67,13 +66,25 @@ auto request = QueryRequest()
 
     Set target db name, use default database if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Set name of the collection.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
+
 - `WithPartitionNames(std::set<std::string>&& partition_names)`
 
     Set the partition names. If partition names are empty, will query in the entire collection.
+
+- `SetPartitionNames(std::set<std::string>&& partition_names)`
+
+    Set the partition names. If partition names are empty, the entire collection is queried.
 
 - `AddPartitionName(const std::string& partition_name)`
 
@@ -83,15 +94,27 @@ auto request = QueryRequest()
 
     Set the output field names.
 
+- `SetOutputFields(std::set<std::string>&& output_field_names)`
+
+    Set the output field names.
+
 - `AddOutputField(const std::string& output_field)`
 
     Add an output field.
 
 - `WithConsistencyLevel(ConsistencyLevel consistency_level)`
 
-    Set the consistency level. [Consistency Level](/docs/consistency-level).
+    Set the consistency level. [Consistency Level](https://milvus.io/docs/consistency.md#Consistency-Level).
+
+- `SetConsistencyLevel(::milvus::ConsistencyLevel consistency_level)`
+
+    Set the consistency level.
 
 - `WithFilter(std::string filter)`
+
+    Set filter expression.
+
+- `SetFilter(std::string filter)`
 
     Set filter expression.
 
@@ -103,23 +126,47 @@ auto request = QueryRequest()
 
     Replaces all placeholder values used by the filter expression. Keys correspond to placeholders such as \{age\} or \{city\}; values may be boolean, numeric, string, or array data.
 
+- `SetFilterTemplates(std::unordered_map<std::string, nlohmann::json>&& filter_templates)`
+
+    Set filter templates. Read the doc for more info: https://milvus.io/docs/filtering-templating.md#Filter-Templating
+
 - `WithIDs(std::vector<int64_t>&& id_array)`
 
     Set integer primary keys whose records are returned. Note: IDs and filter cannot be set at the same time.
+
+- `SetIDs(std::vector<int64_t>&& id_array)`
+
+    Set integer IDs to query. Note: IDs and filter cannot be set at the same time.
 
 - `WithIDs(std::vector<std::string>&& id_array)`
 
     Set string primary keys whose records are returned. Note: IDs and filter cannot be set at the same time.
 
+- `SetIDs(std::vector<std::string>&& id_array)`
+
+    Set string IDs to query. Note: IDs and filter cannot be set at the same time.
+
 - `WithLimit(int64_t limit)`
 
-    Set limit value, only available when expression is empty. \n Note: this value is stored in the ExtraParams.
+    Set limit value, only available when expression is empty. Note: this value is stored in the ExtraParams.
+
+- `SetLimit(int64_t limit)`
+
+    Set limit value, only available when expression is empty. Note: this value is stored in the ExtraParams.
 
 - `WithOffset(int64_t offset)`
 
-    Set offset value, only available when expression is empty. \n Note: this value is stored in the ExtraParams.
+    Set offset value, only available when expression is empty. Note: this value is stored in the ExtraParams.
+
+- `SetOffset(int64_t offset)`
+
+    Set offset value, only available when expression is empty. Note: this value is stored in the ExtraParams.
 
 - `WithIgnoreGrowing(bool ignore_growing)`
+
+    Set ignore growing segments. Note: this value is stored in the ExtraParams.
+
+- `SetIgnoreGrowing(bool ignore_growing)`
 
     Set ignore growing segments. Note: this value is stored in the ExtraParams.
 
@@ -131,7 +178,27 @@ auto request = QueryRequest()
 
     Set timezone, takes effect for Timestamptz field. Note: this value is stored in the ExtraParams.
 
+- `SetTimezone(const std::string& timezone)`
+
+    Set timezone, takes effect for Timestamptz field. Note: this value is stored in the ExtraParams.
+
+- `TimeFields() const`
+
+    Get the timestamp elements to extract from Timestamptz fields. Returns a comma-separated list such as `"year, month, day"`. Note: this value is stored in the ExtraParams.
+
+- `SetTimeFields(const std::string& time_fields)`
+
+    Set the timestamp elements to extract from Timestamptz fields, for example `"year, month, day"`. Note: this value is stored in the ExtraParams.
+
+- `WithTimeFields(const std::string& time_fields)`
+
+    Set the timestamp elements to extract from Timestamptz fields, for example `"year, month, day"`. Note: this value is stored in the ExtraParams.
+
 - `WithOrderByFields(std::vector<OrderByField>&& order_by_fields)`
+
+    Set fields used to order query results.
+
+- `SetOrderByFields(std::vector<OrderByField>&& order_by_fields)`
 
     Set fields used to order query results.
 
@@ -139,56 +206,53 @@ auto request = QueryRequest()
 
     Add a field used to order query results.
 
+- `SetSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `WithSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
+- `SetGroupByFields(std::vector<std::string>&& group_by_fields)`
+
+    Sets the fields used to group query results.
+
+- `WithGroupByFields(std::vector<std::string>&& group_by_fields)`
+
+    Sets the fields used to group query results.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Returns a status indicating whether the operation succeeded.
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-This is the template class that represents column-based data for a single field. Concrete aliases cover every supported data type. Instances of the concrete types are used when inserting data via `InsertRequest::WithRowsData()` or reading query/search results via `QueryResults::OutputField()` and `SingleResult::OutputField()`.
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+Field payloads use [FieldData](./Vector-FieldData), its concrete aliases, and `FieldDataPtr`. See that page for template methods, array and binary specializations, and supported payload forms.
 
 ### QueryResults\{#queryresults}
 
 This class holds the column-based result data returned by a `Query()` call. Access it via `Results()` on a `QueryResponse` object.
 
-```c++
+```cpp
 const QueryResults& results = response.Results();
 ```
 
 **METHODS:**
+
+- `FieldDataPtr GetFieldByName(const std::string& name)`
+
+    **Deprecated.** Returns the named output field. Use `OutputField()` instead.
 
 - `FieldDataPtr OutputField(const std::string& name) const`
 
@@ -214,6 +278,14 @@ const QueryResults& results = response.Results();
 
     Number of rows returned. When the query uses `count(*)`, this returns the aggregate count.
 
+- `const std::vector<std::vector<int64_t>>& ElementIndices() const`
+
+    The per-row element indices. Each inner list holds the element offsets within an entity that matched an `element_filter` query; ordinary queries leave this empty. The query iterator instead expands each entity into one row per matched element with an appended `offset` column, so its delivered pages carry no element indices.
+
+- `void Clear()`
+
+    Clears the result data.
+
 #### QueryResponse statistics\{#queryresponse-statistics}
 
 The `QueryResponse` object exposes execution statistics that describe the cost of the query.
@@ -222,7 +294,7 @@ The `QueryResponse` object exposes execution statistics that describe the cost o
 
 - `int64_t Cost() const`
 
-    Returns the cost of the query in milliseconds.
+    Returns the execution cost of the query in cost units, -1 when not reported.
 
 - `int64_t ScannedRemoteBytes() const`
 
@@ -236,6 +308,10 @@ The `QueryResponse` object exposes execution statistics that describe the cost o
 
     Returns the cache hit ratio as a value between 0.0 and 1.0.
 
+- `uint64_t SessionTs() const`
+
+    Returns the session timestamp of the query, used to guarantee consistency in a session.
+
 #### Output field types\{#output-field-types}
 
 Requested entity fields are returned through `FieldDataPtr`. The concrete `XxxFieldData` type follows the field's schema [DataType](./Collections-DataType); use `OutputField(name)` for the base pointer or `OutputField<T>(name)` for a checked shared-pointer cast.
@@ -244,15 +320,15 @@ The pointer convention is `XxxFieldDataPtr = std::shared_ptr<XxxFieldData>`. Thi
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Demonstrates Query() with the C++ SDK.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 util::CheckStatus(client->Connect(connect_param));

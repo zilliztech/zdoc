@@ -1,13 +1,13 @@
 ---
-title: "StructFieldSchema | Cloud"
+title: "StructFieldSchema | C++"
 slug: /cpp/cpp/Collections-StructFieldSchema
 sidebar_label: "StructFieldSchema"
 beta: false
 added_since: v2.6.1
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This class describes a struct-type field (multi-vector type) in a collection schema. Pass a `StructFieldSchema` instance to `CollectionSchema:AddStructField()` when building a multi-vector schema. `StructFieldSchema` provides a fluent With/Add builder API. | Cloud"
+description: "This class describes a struct-type field (multi-vector type) in a collection schema. Pass a `StructFieldSchema` instance to `CollectionSchema:AddStructField()` when building a multi-vector schema. `StructFieldSchema` provides a fluent With/Add builder API. | C++"
 type: docx
 token: E8V0dJNffoNiQHxsYyGcmQbennc
 sidebar_position: 32
@@ -25,14 +25,11 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # StructFieldSchema
 
 This class describes a struct-type field (multi-vector type) in a collection schema. Pass a `StructFieldSchema` instance to `CollectionSchema::AddStructField()` when building a multi-vector schema. `StructFieldSchema` provides a fluent With*/Add* builder API.
 
-```c++
+```cpp
 StructFieldSchema();
 explicit StructFieldSchema(std::string name, std::string description = "");
 ```
@@ -47,41 +44,95 @@ explicit StructFieldSchema(std::string name, std::string description = "");
 
     Optional human-readable description. Default: `""`.
 
-## Request Syntax\{#request-syntax}
-
-```c++
-StructFieldSchema(name, description)
-    .WithName(name)
-    .WithDescription(description)
-    .WithMaxCapacity(capacity)
-    .AddField(field_schema);
-```
-
-**REQUEST METHODS:**
+**METHODS:**
 
 - `StructFieldSchema& WithName(std::string name)`
 
     Sets the field name and returns the schema for chaining.
 
+- `void SetName(std::string name)`
+
+    Sets the field name.
+
+- `const std::string& Name() const`
+
+    Returns the field name.
+
 - `StructFieldSchema& WithDescription(std::string description)`
 
     Sets the description and returns the schema for chaining.
+
+- `void SetDescription(std::string description)`
+
+    Sets the description of the field.
+
+- `const std::string& Description() const`
+
+    Returns the field description.
 
 - `StructFieldSchema& WithMaxCapacity(int64_t capacity)`
 
     Sets the maximum number of elements the struct field can hold. Returns the schema for chaining.
 
+- `void SetMaxCapacity(int64_t capacity)`
+
+    Sets the maximum capacity for the struct field.
+
+- `int64_t MaxCapacity() const`
+
+    Returns the maximum capacity of the struct field.
+
+- `StructFieldSchema& WithNullable(bool nullable)`
+
+    Sets whether the struct field can contain empty element lists. Returns the schema for chaining.
+
+- `void SetNullable(bool nullable)`
+
+    Sets whether the struct field is nullable.
+
+- `bool IsNullable() const`
+
+    Returns whether the struct field is nullable.
+
+- `void SetTypeParams(const std::map<std::string, std::string>& params)`
+
+    Merges extra key-value settings into the struct field without overwriting existing keys.
+
+- `void SetTypeParams(std::map<std::string, std::string>&& params)`
+
+    Merges extra key-value settings into the struct field without overwriting existing keys. The map is passed by rvalue reference.
+
+- `const std::map<std::string, std::string>& TypeParams() const`
+
+    Returns the extra key-value settings of the struct field.
+
+- `StructFieldSchema& AddTypeParam(const std::string& key, const std::string& val)`
+
+    Adds one extra key-value setting. If the key already exists, the new value is ignored.
+
 - `StructFieldSchema& AddField(const FieldSchema& field_schema)`
 
-    Appends a sub-field (vector field within the struct) and returns the schema for chaining. For FieldSchema details see FieldSchema.
+    Appends a sub-field (vector field within the struct) and returns the schema for chaining. For [FieldSchema](./Collections-FieldSchema) details see [FieldSchema](./Collections-FieldSchema).
 
 - `const std::vector<FieldSchema>& Fields() const`
 
     Returns the list of sub-fields added so far.
 
+- `const std::string& ExternalField() const`
+
+    Returns the external field mapping name.
+
+- `void SetExternalField(std::string external_field)`
+
+    Sets the external field mapping name.
+
+- `StructFieldSchema& WithExternalField(std::string external_field)`
+
+    Sets the external field mapping name and returns the schema for chaining.
+
 ## Example\{#example}
 
-```c++
+```cpp
 #include <milvus/MilvusClientV2.h>
 using namespace milvus;
 

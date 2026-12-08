@@ -1,13 +1,13 @@
 ---
-title: "CreatePartition() | Cloud"
+title: "CreatePartition() | C++"
 slug: /cpp/cpp/Partitions-CreatePartition
 sidebar_label: "CreatePartition()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation creates a partition in a collection. | Cloud"
+description: "This operation creates a partition in a collection. | C++"
 type: docx
 token: W65adsrWqolU5Lx7C5Oc19b2ne6
 sidebar_position: 1
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # CreatePartition()
 
 This operation creates a partition in a collection.
 
-```c++
+```cpp
 Status CreatePartition(const CreatePartitionRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = CreatePartitionRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,29 +48,41 @@ auto request = CreatePartitionRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
 
 - `WithPartitionName(const std::string& partition_name)`
 
     Sets the name of the partition.
 
+- `SetPartitionName(const std::string& partition_name)`
+
+    Set name of the partition.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Check `status.IsOk()` to confirm success.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

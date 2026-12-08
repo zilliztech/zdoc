@@ -1,5 +1,5 @@
 ---
-title: "UpdateUser() | Cloud"
+title: "UpdateUser() | C++"
 slug: /cpp/cpp/Authentication-UpdateUser
 sidebar_label: "UpdateUser()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation updates a user's description. | Cloud"
+description: "This operation updates a user's description. | C++"
 type: docx
 token: XXBwdXvCWo1te0xWjifc19kUnjf
 sidebar_position: 22
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # UpdateUser()
 
 This operation updates a user's description.
 
-```c++
+```cpp
 Status UpdateUser(const UpdateUserRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = UpdateUserRequest()
     .WithUserName(user_name)
     .WithDescription(description);
@@ -50,25 +47,33 @@ auto request = UpdateUserRequest()
 
     Sets the name of the user.
 
+- `SetUserName(const std::string& user_name)`
+
+    Set the user name.
+
 - `WithDescription(const std::string& description)`
 
     Sets the user's description.
 
+- `SetDescription(const std::string& description)`
+
+    Set the user description.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Check `status.IsOk()` to confirm success.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

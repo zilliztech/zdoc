@@ -1,13 +1,13 @@
 ---
-title: "Disconnect() | Cloud"
+title: "Disconnect() | C++"
 slug: /cpp/cpp/Client-Disconnect
 sidebar_label: "Disconnect()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation closes connections between the client and the server. | Cloud"
+description: "This operation closes connections between the client and the server. | C++"
 type: docx
 token: Wom0dLES1ojjtKxa8OdckAK3n1C
 sidebar_position: 6
@@ -25,32 +25,39 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Disconnect()
 
 This operation closes connections between the client and the server.
 
-```c++
+```cpp
 Status Disconnect()
 ```
 
+## Request Syntax\{#request-syntax}
+
+```cpp
+auto status = client->Disconnect();
+```
+
+**REQUEST METHODS:**
+
+Not applicable; this operation has no request object.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Check `status.IsOk()` to confirm success.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

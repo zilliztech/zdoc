@@ -1,5 +1,5 @@
 ---
-title: "Insert() | Cloud"
+title: "Insert() | C++"
 slug: /cpp/cpp/Vector-Insert
 sidebar_label: "Insert()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "Insert data into a collection. You can input column-based data or row-based data. | Cloud"
+description: "Insert data into a collection. You can input column-based data or row-based data. | C++"
 type: docx
 token: MI1HdCRUbo7J60xbMsic3P9qnIb
 sidebar_position: 4
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Insert()
 
 Insert data into a collection. You can input column-based data or row-based data.
 
-```c++
+```cpp
 Status Insert(const InsertRequest& request, InsertResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = InsertRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -55,17 +52,33 @@ auto request = InsertRequest()
 
     Set target db name, use default database if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Set name of the collection.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
+
 - `WithPartitionName(const std::string& partition_name)`
+
+    Set the partition name. If partition name is empty, will use the default partition.
+
+- `SetPartitionName(const std::string& partition_name)`
 
     Set the partition name. If partition name is empty, will use the default partition.
 
 - `WithColumnsData(std::vector<FieldDataPtr>&& columns_data)`
 
     Set fields data with fluent interface. Not allow to set ColumnsData and RowsData both.
+
+- `SetColumnsData(std::vector<FieldDataPtr>&& columns_data)`
+
+    Set fields data. ColumnsData and RowsData cannot both be set.
 
 - `AddColumnData(const FieldDataPtr& column_data)`
 
@@ -75,73 +88,108 @@ auto request = InsertRequest()
 
     Set entity rows with fluent interface. Not allow to set ColumnsData and RowsData both.
 
+- `SetRowsData(EntityRows&& rows_data)`
+
+    Set entity rows. ColumnsData and RowsData cannot both be set.
+
 - `AddRowData(EntityRow&& row_data)`
 
-    Add en entity rows with fluent interface. Not allow to set ColumnsData and RowsData both.
+    Add an entity row with fluent interface. Not allow to set ColumnsData and RowsData both.
 
 ### Column payload types\{#column-payload-types}
 
 The collection schema uses [DataType](./Collections-DataType) to declare each field's logical type. For `Insert()` and `Upsert()`, supply the corresponding column container through the common `FieldDataPtr` base pointer.
 
-| Schema DataType | Column payload type | C++ representation | Notes |
-| --- | --- | --- | --- |
-| BOOL | BoolFieldData | bool | Boolean scalar values. |
-| INT8, INT16, INT32, INT64 | Matching Int&ast;FieldData | Matching fixed-width integer | Choose the container matching the schema type. |
-| FLOAT, DOUBLE | FloatFieldData, DoubleFieldData | float, double | Floating-point scalar values. |
-| VARCHAR, JSON, GEOMETRY, TIMESTAMPTZ | VarCharFieldData or JSONFieldData | std::string or nlohmann::json | Geometry and timestamptz are transported through string payload aliases. |
-| FLOAT_VECTOR, FLOAT16_VECTOR, BFLOAT16_VECTOR, INT8_VECTOR | Matching dense-vector FieldData class | std::vector&lt;float&gt;, std::vector&lt;uint16_t&gt;, or std::vector&lt;int8_t&gt; | Choose the container matching the vector encoding. |
-| SPARSE_FLOAT_VECTOR, BINARY_VECTOR | SparseFloatVecFieldData, BinaryVecFieldData | std::map\<uint32_t, float> or dedicated binary storage | Binary vectors use a dedicated class. |
-| ARRAY, STRUCT | Specialized Array&ast;FieldData or StructFieldData | Element-specific container or array-style nlohmann::json storage | Arrays declare an element type; structs use the array template with DataType::STRUCT. |
-| UNKNOWN | None | None | Has no insertion payload. |
+<table>
+   <tr>
+     <th><p>Schema [DataType](./Collections-DataType)</p></th>
+     <th><p>Column payload type</p></th>
+     <th><p>C++ representation</p></th>
+     <th><p>Notes</p></th>
+   </tr>
+   <tr>
+     <td><p>BOOL</p></td>
+     <td><p>BoolFieldData</p></td>
+     <td><p>bool</p></td>
+     <td><p>Boolean scalar values.</p></td>
+   </tr>
+   <tr>
+     <td><p>INT8, INT16, INT32, INT64</p></td>
+     <td><p>Matching Int&ast;[FieldData](./Vector-FieldData)</p></td>
+     <td><p>Matching fixed-width integer</p></td>
+     <td><p>Choose the container matching the schema type.</p></td>
+   </tr>
+   <tr>
+     <td><p>FLOAT, DOUBLE</p></td>
+     <td><p>FloatFieldData, DoubleFieldData</p></td>
+     <td><p>float, double</p></td>
+     <td><p>Floating-point scalar values.</p></td>
+   </tr>
+   <tr>
+     <td><p>VARCHAR, JSON, GEOMETRY, TIMESTAMPTZ</p></td>
+     <td><p>VarCharFieldData or JSONFieldData</p></td>
+     <td><p>std::string or nlohmann::json</p></td>
+     <td><p>Geometry and timestamptz are transported through string payload aliases.</p></td>
+   </tr>
+   <tr>
+     <td><p>FLOAT_VECTOR, FLOAT16_VECTOR, BFLOAT16_VECTOR, INT8_VECTOR</p></td>
+     <td><p>Matching dense-vector [FieldData](./Vector-FieldData) class</p></td>
+     <td><p>std::vector&lt;float&gt;, std::vector&lt;uint16_t&gt;, or std::vector&lt;int8_t&gt;</p></td>
+     <td><p>Choose the container matching the vector encoding.</p></td>
+   </tr>
+   <tr>
+     <td><p>SPARSE_FLOAT_VECTOR, BINARY_VECTOR</p></td>
+     <td><p>SparseFloatVecFieldData, BinaryVecFieldData</p></td>
+     <td><p>std::map\<uint32_t, float> or dedicated binary storage</p></td>
+     <td><p>Binary vectors use a dedicated class.</p></td>
+   </tr>
+   <tr>
+     <td><p>ARRAY, STRUCT</p></td>
+     <td><p>Specialized Array&ast;[FieldData](./Vector-FieldData) or StructFieldData</p></td>
+     <td><p>Element-specific container or array-style nlohmann::json storage</p></td>
+     <td><p>Arrays declare an element type; structs use the array template with [DataType](./Collections-DataType)::STRUCT.</p></td>
+   </tr>
+   <tr>
+     <td><p>UNKNOWN</p></td>
+     <td><p>None</p></td>
+     <td><p>None</p></td>
+     <td><p>Has no insertion payload.</p></td>
+   </tr>
+</table>
 
 For a concrete container `XxxFieldData`, the pointer alias `XxxFieldDataPtr` is `std::shared_ptr<XxxFieldData>`. DML requests accept these values through `FieldDataPtr`.
 
+- `SetSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `WithSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Returns a status indicating whether the operation succeeded.
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-This is the template class that represents column-based data for a single field. Concrete aliases cover every supported data type. Instances of the concrete types are used when inserting data via `InsertRequest::WithRowsData()` or reading query/search results via `QueryResults::OutputField()` and `SingleResult::OutputField()`.
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+Field payloads use [FieldData](./Vector-FieldData), its concrete aliases, and `FieldDataPtr`. See that page for template methods, array and binary specializations, and supported payload forms.
 
 ### DmlResults\{#dmlresults}
 
 This class carries the outcome of a data-mutation operation (insert, upsert, or delete). It is accessed via `Results()` on `InsertResponse`, `UpsertResponse`, or `DeleteResponse`.
 
-```c++
+```cpp
 const DmlResults& results = response.Results();
 ```
 
@@ -169,19 +217,19 @@ const DmlResults& results = response.Results();
 
 - `int64_t Cost() const`
 
-    Returns the cost of the operation in milliseconds.
+    Returns the operation cost in VCU reported by the server, -1 when unavailable.
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Demonstrates Insert() with the C++ SDK.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 util::CheckStatus(client->Connect(connect_param));

@@ -1,13 +1,13 @@
 ---
-title: "AddFileResource() | Cloud"
+title: "AddFileResource() | C++"
 slug: /cpp/cpp/FileResources-AddFileResource
 sidebar_label: "AddFileResource()"
 beta: false
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation registers a file resource with Milvus. Use it when server-side features need a named file resource. | Cloud"
+description: "This operation registers a file resource with Milvus. Use it when server-side features need a named file resource. | C++"
 type: docx
 token: QAmzdvwmEoZP55xwBQicVB0cnwh
 sidebar_position: 1
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AddFileResource()
 
 This operation registers a file resource with Milvus. Use it when server-side features need a named file resource.
 
-```c++
+```cpp
 Status AddFileResource(const AddFileResourceRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::AddFileResourceRequest()
     .WithName("embedding_model")
     .WithPath("/models/embedding.bin");
@@ -50,23 +47,31 @@ auto request = milvus::AddFileResourceRequest()
 
     Sets the resource name.
 
+- `SetName(const std::string& name)`
+
+    Set the resource name.
+
 - `WithPath(const std::string& path)`
 
     Sets the file path for the resource.
 
+- `SetPath(const std::string& path)`
+
+    Set the file path for the resource.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    This exception can be raised if the request cannot be sent or the response cannot be parsed.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -83,4 +88,3 @@ if (!status.IsOk()) {
 }
 ```
 
-{/* category: File Resources; action: CREATE; addedSince: v3.0.x */}

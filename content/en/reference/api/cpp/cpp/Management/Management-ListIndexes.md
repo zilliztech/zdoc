@@ -1,5 +1,5 @@
 ---
-title: "ListIndexes() | Cloud"
+title: "ListIndexes() | C++"
 slug: /cpp/cpp/Management-ListIndexes
 sidebar_label: "ListIndexes()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation gets the index names of a collection. | Cloud"
+description: "This operation gets the index names of a collection. | C++"
 type: docx
 token: QO98dfF7qoLAWYxwsy2cfalvntc
 sidebar_position: 15
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListIndexes()
 
 This operation gets the index names of a collection.
 
-```c++
+```cpp
 Status ListIndexes(const ListIndexesRequest& request, ListIndexesResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = ListIndexesRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,29 +48,52 @@ auto request = ListIndexesRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
 
 - `WithFieldName(const std::string& field_name)`
 
     Sets the field name. If it is empty, indexes of all fields are returned.
 
+- `SetFieldName(const std::string& field_name)`
+
+    Set the field name. If empty, indexes of all fields are returned.
+
 **RETURNS:**
 
-*Status* with *ListIndexesResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The index names are carried in the response object.
 
-**EXCEPTIONS:**
+- **response** (*ListIndexesResponse*)
 
-- **StatusCode**
+    - **IndexNames** (*const std::vector&lt;std::string&gt;&*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+        Get index names.
+
+    - **Descs** (*const std::vector&lt;IndexDesc&gt;&*)
+
+        Get index description.
+        See [IndexDesc](./Management-IndexDesc).
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

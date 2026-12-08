@@ -1,13 +1,13 @@
 ---
-title: "GetPartitionStatistics() | Cloud"
+title: "GetPartitionStatistics() | C++"
 slug: /cpp/cpp/Partitions-GetPartitionStatistics
 sidebar_label: "GetPartitionStatistics()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation gets the partition statistics. | Cloud"
+description: "This operation gets the partition statistics. | C++"
 type: docx
 token: LaPcdArhDo6aGnxpX8Oc5azCnCe
 sidebar_position: 3
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetPartitionStatistics()
 
 This operation gets the partition statistics.
 
-```c++
+```cpp
 Status GetPartitionStatistics(const GetPartitionStatsRequest& request, GetPartitionStatsResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetPartitionStatsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,29 +48,55 @@ auto request = GetPartitionStatsRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set database name. Use the default database when it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
 
 - `WithPartitionName(const std::string& partition_name)`
 
     Sets the name of a partition.
 
+- `SetPartitionName(const std::string& partition_name)`
+
+    Set the partition name.
+
 **RETURNS:**
 
-*Status* with *GetPartitionStatsResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success. Currently, the response contains only the row count.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The partition statistics are carried in the response object.
 
-**EXCEPTIONS:**
+- **response** (*GetPartitionStatsResponse*)
 
-- **StatusCode**
+    - **Stats** (*const PartitionStat&*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+        Get partition stats. The following members belong to `PartitionStat`.
+
+        - **Name** (*const std::string&*)
+
+            Get partition name.
+
+        - **RowCount** (*uint64_t*)
+
+            Return row count of this partition.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -92,5 +115,5 @@ status = client->GetPartitionStatistics(
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-std::cout << "Row count: " << response.RowCount() << std::endl;
+std::cout << "Row count: " << response.Stats().RowCount() << std::endl;
 ```

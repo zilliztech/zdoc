@@ -1,13 +1,13 @@
 ---
-title: "RemovePrivilegesFromGroup() | Cloud"
+title: "RemovePrivilegesFromGroup() | C++"
 slug: /cpp/cpp/Authentication-RemovePrivilegesFromGroup
 sidebar_label: "RemovePrivilegesFromGroup()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation removes privileges from a privilege group. | Cloud"
+description: "This operation removes privileges from a privilege group. | C++"
 type: docx
 token: TCfed4TH2o0XkdxkZDPcwPTdnWG
 sidebar_position: 17
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # RemovePrivilegesFromGroup()
 
 This operation removes privileges from a privilege group.
 
-```c++
+```cpp
 Status RemovePrivilegesFromGroup(const RemovePrivilegesFromGroupRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = RemovePrivilegesFromGroupRequest()
     .WithGroupName(name)
     .WithPrivileges(privileges);
@@ -50,25 +47,37 @@ auto request = RemovePrivilegesFromGroupRequest()
 
     Set the name of the target privilege group for this operation.
 
+- `SetGroupName(const std::string& name)`
+
+    Set the name of the target privilege group for this operation.
+
 - `WithPrivileges(std::set<std::string>&& privileges)`
 
     Sets the privileges to be removed from the specified group.
 
+- `SetPrivileges(std::set<std::string>&& privileges)`
+
+    Sets the privileges to be removed from the specified group.
+
+- `AddPrivilege(const std::string& privilege)`
+
+    Adds one privilege to be removed from the specified group.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Check `status.IsOk()` to confirm success.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -78,7 +87,7 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 
-privileges = {"Search", "Query"};
+std::set<std::string> privileges = {"Search", "Query"};
 status = client->RemovePrivilegesFromGroup(
     milvus::RemovePrivilegesFromGroupRequest()
        .WithGroupName(privilege_group_name)

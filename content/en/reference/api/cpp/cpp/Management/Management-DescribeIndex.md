@@ -1,5 +1,5 @@
 ---
-title: "DescribeIndex() | Cloud"
+title: "DescribeIndex() | C++"
 slug: /cpp/cpp/Management-DescribeIndex
 sidebar_label: "DescribeIndex()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation fetches the description of an index on a collection, including its parameters. | Cloud"
+description: "This operation fetches the description of an index on a collection, including its parameters. | C++"
 type: docx
 token: WjEJdkVfTo20gWx0dWpcRy4Nnzh
 sidebar_position: 4
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # DescribeIndex()
 
 This operation fetches the description of an index on a collection, including its parameters.
 
-```c++
+```cpp
 Status DescribeIndex(const DescribeIndexRequest& request, DescribeIndexResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = DescribeIndexRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -53,89 +50,65 @@ auto request = DescribeIndexRequest()
 
     Sets the target database name. The default database is used if this is left empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
 
 - `WithFieldName(const std::string& field_name)`
 
     Sets the name of the field that the index belongs to.
 
+- `SetFieldName(const std::string& field_name)`
+
+    Set name of the field.
+
 - `WithIndexName(const std::string& index_name)`
 
     Sets the name of the index. If both field_name and index_name are specified, the index name takes precedence.
+
+- `SetIndexName(const std::string& index_name)`
+
+    Set name of the index. Note: if both field_name and index_name are specified, it will use index name firstly.
 
 - `WithTimestamp(int64_t ts)`
 
     Sets a timestamp so that only segments generated before this timestamp are checked. All segments are checked if this value is zero.
 
+- `SetTimestamp(int64_t ts)`
+
+    Set a timestamp so that only segments generated before this timestamp are checked. All segments are checked if this value is zero.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
-Returns a Status indicating whether the operation succeeded. The index description is carried in the DescribeIndexResponse object passed as the response parameter, where Descs() exposes the list of IndexDesc entries.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The index description is carried in the DescribeIndexResponse object passed as the response parameter, where Descs() exposes the list of [IndexDesc](./Management-IndexDesc) entries.
 
-- **response** (*DescribeIndexResponse*) -
+- **response** (*DescribeIndexResponse*)
 
-    - **Descs** (*const std::vector&lt;IndexDesc&gt;&*) -
+    - **Descs** (*const std::vector&lt;IndexDesc&gt;&*)
 
-        Get index description.
-
-        - **FieldName** (*const std::string&*) -
-
-            Filed name which the index belong to.
-
-        - **IndexName** (*const std::string&*) -
-
-            Index name. Index name cannot be empty.
-
-        - **IndexId** (*int64_t*) -
-
-            Index ID.
-
-        - **MetricType** (*milvus::MetricType*) -
-
-            Metric type.
-
-        - **IndexType** (*milvus::IndexType*) -
-
-            Index type.
-
-        - **ExtraParams** (*const std::unordered_map&lt;std::string, std::string>&*) -
-
-            Get extra param. Note: this method was redefined in v2.4, which may affect older client code.
-
-        - **StateCode** (*milvus::IndexStateCode*) -
-
-            Get index state.
-
-        - **FailReason** (*std::string*) -
-
-            Get index failed reason.
-
-        - **IndexedRows** (*int64_t*) -
-
-            Get number of indexed rows. Note that indexed rows could be larger than total rows, because some segments will be reindexed after compaction.
-
-        - **TotalRows** (*int64_t*) -
-
-            Get number of total rows.
-
-        - **PendingRows** (*int64_t*) -
-
-            Get number of pending unindexed rows.
-
+        Get index description. Each entry is an `IndexDesc` with the members documented on its own page.
+        See [IndexDesc](./Management-IndexDesc).
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or the returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Call DescribeIndex() on a connected MilvusClientV2 to fetch the description of the index built on a field.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

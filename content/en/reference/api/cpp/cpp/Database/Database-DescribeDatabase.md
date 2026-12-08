@@ -1,13 +1,13 @@
 ---
-title: "DescribeDatabase() | Cloud"
+title: "DescribeDatabase() | C++"
 slug: /cpp/cpp/Database-DescribeDatabase
 sidebar_label: "DescribeDatabase()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation returns the description of a database, including its properties. | Cloud"
+description: "This operation returns the description of a database, including its properties. | C++"
 type: docx
 token: ZNfkd4vqOoG9RexySyicxncBnzf
 sidebar_position: 3
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # DescribeDatabase()
 
 This operation returns the description of a database, including its properties.
 
-```c++
+```cpp
 Status DescribeDatabase(const DescribeDatabaseRequest& request, DescribeDatabaseResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = DescribeDatabaseRequest()
     .WithDatabaseName(db_name);
 ```
@@ -49,9 +46,13 @@ auto request = DescribeDatabaseRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 **RETURNS:**
 
-*Status* with *DescribeDatabaseResponse*
+*[Status](./Client-Status)* with *DescribeDatabaseResponse*
 
 Check `status.IsOk()` to confirm success.
 
@@ -59,7 +60,7 @@ Check `status.IsOk()` to confirm success.
 
 This class represents the metadata of a Milvus database. It is returned by calling `Desc()` on a `DescribeDatabaseResponse` object.
 
-```c++
+```cpp
 const DatabaseDesc& desc = response.Desc();
 ```
 
@@ -81,15 +82,15 @@ const DatabaseDesc& desc = response.Desc();
 
     UTC timestamp (microseconds) when the database was created.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

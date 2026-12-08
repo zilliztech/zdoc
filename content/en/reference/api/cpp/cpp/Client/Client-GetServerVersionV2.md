@@ -1,13 +1,13 @@
 ---
-title: "GetServerVersionV2() | Cloud"
+title: "GetServerVersionV2() | C++"
 slug: /cpp/cpp/Client-GetServerVersionV2
 sidebar_label: "GetServerVersionV2()"
 beta: false
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation returns the Milvus server version. When the request's `WithDetail(true)` is set, the response also carries the build time, git commit, Go version, and deploy mode of the server. | Cloud"
+description: "This operation returns the Milvus server version. When the request's `WithDetail(true)` is set, the response also carries the build time, git commit, Go version, and deploy mode of the server. | C++"
 type: docx
 token: EVSGdMtnqoaLzixGFkfcrdCHnNe
 sidebar_position: 9
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetServerVersionV2()
 
 This operation returns the Milvus server version. When the request's `WithDetail(true)` is set, the response also carries the build time, git commit, Go version, and deploy mode of the server.
 
-```c++
+```cpp
 Status GetServerVersionV2(const GetServerVersionRequest& request, GetServerVersionResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetServerVersionRequest()
     .WithDetail(detail);
 ```
@@ -49,9 +46,13 @@ auto request = GetServerVersionRequest()
 
     When `true`, the response also carries the server build time, git commit, Go version, and deploy mode.
 
+- `SetDetail(bool detail)`
+
+    When `true`, the response also carries the server build time, git commit, Go version, and deploy mode.
+
 **RETURNS:**
 
-*Status* with *GetServerVersionResponse*
+*[Status](./Client-Status)* with *GetServerVersionResponse*
 
 Check `status.IsOk()` to confirm success.
 
@@ -79,15 +80,15 @@ Check `status.IsOk()` to confirm success.
 
     Returns the server deploy mode. Populated when the request sets `WithDetail(true)`.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

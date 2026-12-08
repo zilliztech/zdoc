@@ -1,5 +1,5 @@
 ---
-title: "ListPersistentSegments() | Cloud"
+title: "ListPersistentSegments() | C++"
 slug: /cpp/cpp/Management-ListPersistentSegments
 sidebar_label: "ListPersistentSegments()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation retrieves information about persisted segments from data nodes. | Cloud"
+description: "This operation retrieves information about persisted segments from data nodes. | C++"
 type: docx
 token: XhwtdeOEmoyc9YxuVpqck1ejnNe
 sidebar_position: 16
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListPersistentSegments()
 
 This operation retrieves information about persisted segments from data nodes.
 
-```c++
+```cpp
 Status ListPersistentSegments(const ListPersistentSegmentsRequest& request, ListPersistentSegmentsResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = ListPersistentSegmentsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(name);
@@ -50,57 +47,77 @@ auto request = ListPersistentSegmentsRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set database name in which the collections are created.
+
 - `WithCollectionName(const std::string& name)`
 
     Sets the name of the collection.
 
+- `SetCollectionNames(const std::string& name)`
+
+    Set collection name.
+
 **RETURNS:**
 
-*Status* with *ListPersistentSegmentsResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The persisted segment information is carried in the response object.
 
-The response's `Segments()` list contains `SegmentInfo` values. In addition to segment ID, collection ID, partition ID, row count, and state, each `SegmentInfo` value includes collection name, segment level, storage version, and sorted state.
+- **response** (*ListPersistentSegmentsResponse*)
 
-**SegmentLevel values:**
+    - **Result** (*const std::vector&lt;SegmentInfo&gt;&*)
 
-- `UNKNOWN = -1`
+        Get information of segments. Each entry is a `SegmentInfo` with the following members.
 
-- `LEGACY = 0`
+        - **CollectionID** (*int64_t*)
 
-- `L0 = 1`
+            Collection ID which the segment belongs to.
 
-- `L1 = 2`
+        - **CollectionName** (*const std::string&*)
 
-- `L2 = 3`
+            Collection name which the segment belongs to.
 
-**SegmentInfo methods:**
+        - **IsSorted** (*bool*)
 
-- `const std::string& CollectionName() const`
+            Whether the segment is sorted.
 
-    Returns the collection name.
+        - **Level** (*SegmentLevel*)
 
-- `SegmentLevel Level() const`
+            Level of the segment.
+            See SegmentLevel.
 
-    Returns the segment level.
+        - **PartitionID** (*int64_t*)
 
-- `int64_t StorageVersion() const`
+            Partition ID which the segment belongs to.
 
-    Returns the storage version.
+        - **RowCount** (*int64_t*)
 
-- `bool IsSorted() const`
+            Row count of the segment.
 
-    Returns whether the segment is sorted.
+        - **SegmentID** (*int64_t*)
 
-**EXCEPTIONS:**
+            ID of the segment.
 
-- **StatusCode**
+        - **State** (*SegmentState*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+            Current state of the segment.
+            See SegmentState.
+
+        - **StorageVersion** (*int64_t*)
+
+            Storage version of the segment.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -118,5 +135,5 @@ status = client->ListPersistentSegments(
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-std::cout << "Segment count: " << response.Segments().size() << std::endl;
+std::cout << "Segment count: " << response.Result().size() << std::endl;
 ```

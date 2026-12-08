@@ -1,5 +1,5 @@
 ---
-title: "GetCompactionPlans() | Cloud"
+title: "GetCompactionPlans() | C++"
 slug: /cpp/cpp/Management-GetCompactionPlans
 sidebar_label: "GetCompactionPlans()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation fetches the current state and merge plans of a compaction job on a collection. Pass the compaction job ID returned by Compact(). | Cloud"
+description: "This operation fetches the current state and merge plans of a compaction job on a collection. Pass the compaction job ID returned by Compact(). | C++"
 type: docx
 token: Q9LBd7Mano2Sgyx3wJUcv4YrnLc
 sidebar_position: 9
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetCompactionPlans()
 
 This operation fetches the current state and merge plans of a compaction job on a collection. Pass the compaction job ID returned by Compact().
 
-```c++
+```cpp
 Status GetCompactionPlans(const GetCompactionPlansRequest& request, GetCompactionPlansResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetCompactionPlansRequest()
     .WithCompactionID(id);
 ```
@@ -49,45 +46,47 @@ auto request = GetCompactionPlansRequest()
 
     Sets the ID of the compaction job to query, which is returned by Compact().
 
+- `SetCompactionID(int64_t id)`
+
+    Set compaction job ID returned by Compact().
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
-Returns a Status indicating whether the operation succeeded. The compaction state and merge plans are carried in the response: call Plans() to get the list of plans, each mapping its source segments to the merged target segment, and State() for the CompactionStateCode.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The compaction state and merge plans are carried in the response: call Plans() to get the list of plans, each [CompactionPlan](./Management-CompactionPlan) mapping its source segments to its output targets, and State() for the [CompactionStateCode](./Management-CompactionStateCode).
 
-- **response** (*GetCompactionPlansResponse*) -
+- **response** (*GetCompactionPlansResponse*)
 
-    - **Plans** (*const CompactionPlans&*) -
+    - **Plans** (*const CompactionPlans&*)
 
         Get plans of the compaction.
+        See [CompactionPlan](./Management-CompactionPlan).
 
-        - **SourceSegments** (*const std::vector&lt;int64_t&gt;&*) -
-
-            Segment id array to be merged.
-
-        - **DestinySegemnt** (*int64_t*) -
-
-            New generated segment id after merging.
-
-    - **CompactionID** (*int64_t*) -
+    - **CompactionID** (*int64_t*)
 
         Get the id of the compaction.
 
-    - **State** (*CompactionStateCode*) -
+    - **State** (*CompactionStateCode*)
 
         Get the state of the compaction.
+        See [CompactionStateCode](./Management-CompactionStateCode).
+
+    - **CollectionName** (*const std::string&*)
+
+        Get the collection name to which the compaction tasks belong.
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or the returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Call GetCompactionPlans() on a connected MilvusClientV2 to fetch the state and merge plans of a compaction job.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

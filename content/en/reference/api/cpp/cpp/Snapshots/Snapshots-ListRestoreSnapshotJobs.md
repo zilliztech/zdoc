@@ -1,13 +1,13 @@
 ---
-title: "ListRestoreSnapshotJobs() | Cloud"
+title: "ListRestoreSnapshotJobs() | C++"
 slug: /cpp/cpp/Snapshots-ListRestoreSnapshotJobs
 sidebar_label: "ListRestoreSnapshotJobs()"
 beta: ON REQUEST
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation lists restore-snapshot jobs. Use it to inspect restore history and active restore operations. | Cloud"
+description: "This operation lists restore-snapshot jobs. Use it to inspect restore history and active restore operations. | C++"
 type: docx
 token: ObE8dlNmooAuRQxQnyEci9RInxH
 sidebar_position: 5
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListRestoreSnapshotJobs()
 
 This operation lists restore-snapshot jobs. Use it to inspect restore history and active restore operations.
 
-```c++
+```cpp
 Status ListRestoreSnapshotJobs(const ListRestoreSnapshotJobsRequest& request, ListRestoreSnapshotJobsResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::ListRestoreSnapshotJobsRequest()
     .WithDatabaseName("default")
     .WithCollectionName("book_restored");
@@ -50,23 +47,40 @@ auto request = milvus::ListRestoreSnapshotJobsRequest()
 
     Sets the database name.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set the target database name.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the collection name.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the target collection name.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
-**EXCEPTIONS:**
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The restore job list is carried in the response object.
 
-- **std::exception**
+- **response** (*ListRestoreSnapshotJobsResponse*)
 
-    This exception can be raised if the request cannot be sent or the response cannot be parsed.
+    - **Jobs** (*const std::vector&lt;RestoreSnapshotJobInfo&gt;&*)
+
+        Get the restore jobs.
+        See [RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo).
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -84,4 +98,3 @@ if (!status.IsOk()) {
 }
 ```
 
-{/* category: Snapshots; action: CREATE; addedSince: v3.0.x */}

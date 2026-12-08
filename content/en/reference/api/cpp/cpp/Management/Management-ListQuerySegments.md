@@ -1,5 +1,5 @@
 ---
-title: "ListQuerySegments() | Cloud"
+title: "ListQuerySegments() | C++"
 slug: /cpp/cpp/Management-ListQuerySegments
 sidebar_label: "ListQuerySegments()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation retrieves information about loaded segments from query nodes. | Cloud"
+description: "This operation retrieves information about loaded segments from query nodes. | C++"
 type: docx
 token: J946dq9upog3BoxXTaucrrqvn4g
 sidebar_position: 17
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListQuerySegments()
 
 This operation retrieves information about loaded segments from query nodes.
 
-```c++
+```cpp
 Status ListQuerySegments(const ListQuerySegmentsRequest& request, ListQuerySegmentsResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = ListQuerySegmentsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(name);
@@ -50,51 +47,97 @@ auto request = ListQuerySegmentsRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set database name in which the collections are created.
+
 - `WithCollectionName(const std::string& name)`
 
     Sets the name of the collection.
 
+- `SetCollectionNames(const std::string& name)`
+
+    Set collection name.
+
 **RETURNS:**
 
-*Status* with *ListQuerySegmentsResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The loaded segment information is carried in the response object.
 
-The response's `Segments()` list contains `QuerySegmentInfo` values. `QuerySegmentInfo` inherits the segment metadata methods from `SegmentInfo` and also exposes memory size for the loaded segment.
+- **response** (*ListQuerySegmentsResponse*)
 
-**SegmentInfo methods:**
+    - **Result** (*const std::vector&lt;QuerySegmentInfo&gt;&*)
 
-- `const std::string& CollectionName() const`
+        Get information of segments. Each entry is a `QuerySegmentInfo` with the following members.
 
-    Returns the collection name.
+        - **CollectionID** (*int64_t*)
 
-- `SegmentLevel Level() const`
+            Collection ID which the segment belongs to.
 
-    Returns the segment level.
+        - **CollectionName** (*const std::string&*)
 
-- `int64_t StorageVersion() const`
+            Collection name which the segment belongs to.
 
-    Returns the storage version.
+        - **IndexID** (*int64_t*)
 
-- `bool IsSorted() const`
+            Index ID of the segment.
 
-    Returns whether the segment is sorted.
+        - **IndexName** (*std::string*)
 
-**QuerySegmentInfo methods:**
+            Index name of the segment.
 
-- `int64_t MemSize() const`
+        - **IsSorted** (*bool*)
 
-    Returns the memory size of the query segment.
+            Whether the segment is sorted.
 
-**EXCEPTIONS:**
+        - **Level** (*SegmentLevel*)
 
-- **StatusCode**
+            Level of the segment.
+            See SegmentLevel.
 
-    Check `status.Code()` and `status.Message()` for error details.
+        - **MemSize** (*int64_t*)
+
+            Memory size of the segment.
+
+        - **NodeID** (*int64_t*)
+
+            **Deprecated.** Since v2.4 a segment can load on multiple nodes. Use `NodeIDs()` instead.
+
+        - **NodeIDs** (*const std::vector&lt;int64_t&gt;&*)
+
+            Node ID list of the segment.
+
+        - **PartitionID** (*int64_t*)
+
+            Partition ID which the segment belongs to.
+
+        - **RowCount** (*int64_t*)
+
+            Row count of the segment.
+
+        - **SegmentID** (*int64_t*)
+
+            ID of the segment.
+
+        - **State** (*SegmentState*)
+
+            Current state of the segment.
+            See SegmentState.
+
+        - **StorageVersion** (*int64_t*)
+
+            Storage version of the segment.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -112,5 +155,5 @@ status = client->ListQuerySegments(
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-std::cout << "Segment count: " << response.Segments().size() << std::endl;
+std::cout << "Segment count: " << response.Result().size() << std::endl;
 ```

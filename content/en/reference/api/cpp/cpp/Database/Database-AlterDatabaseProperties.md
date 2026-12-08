@@ -1,13 +1,13 @@
 ---
-title: "AlterDatabaseProperties() | Cloud"
+title: "AlterDatabaseProperties() | C++"
 slug: /cpp/cpp/Database-AlterDatabaseProperties
 sidebar_label: "AlterDatabaseProperties()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation alters a database property. | Cloud"
+description: "This operation alters a database property. | C++"
 type: docx
 token: XPsfdhNDhopm2Ux7HKncEtZonjh
 sidebar_position: 1
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AlterDatabaseProperties()
 
 This operation alters a database property. 
 
-```c++
+```cpp
 Status AlterDatabaseProperties(const AlterDatabasePropertiesRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = AlterDatabasePropertiesRequest()
     .WithDatabaseName(db_name)
     .WithProperties(properties);
@@ -50,9 +47,17 @@ auto request = AlterDatabasePropertiesRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithProperties(std::unordered_map<std::string, std::string>&& properties)`
 
     Sets altered properties of this database. You can find the available database properties on [this page](https://milvus.io/docs/manage_databases.md#Manage-database-properties). 
+
+- `SetProperties(std::unordered_map<std::string, std::string>&& properties)`
+
+    Set altered properties of this database.
 
 - `AddProperty(const std::string& key, const std::string& property)`
 
@@ -60,19 +65,19 @@ auto request = AlterDatabasePropertiesRequest()
 
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Check `status.IsOk()` to confirm success.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

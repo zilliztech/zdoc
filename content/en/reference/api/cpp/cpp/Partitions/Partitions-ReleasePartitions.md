@@ -1,13 +1,13 @@
 ---
-title: "ReleasePartitions() | Cloud"
+title: "ReleasePartitions() | C++"
 slug: /cpp/cpp/Partitions-ReleasePartitions
 sidebar_label: "ReleasePartitions()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation releases the data of specific partitions from the query nodes. | Cloud"
+description: "This operation releases the data of specific partitions from the query nodes. | C++"
 type: docx
 token: JJ28dtdEQo6J3Yx3HXkcnn7OnWh
 sidebar_position: 7
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ReleasePartitions()
 
 This operation releases the data of specific partitions from the query nodes.
 
-```c++
+```cpp
 Status ReleasePartitions(const ReleasePartitionsRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = ReleasePartitionsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,33 +48,45 @@ auto request = ReleasePartitionsRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set database name in which the collection is created.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set name of the collection.
 
 - `WithPartitionNames(const std::set<std::string>& partition_names)`
 
     Sets the names of the partitions.
 
+- `SetPartitionNames(const std::set<std::string>& partition_names)`
+
+    Set name of the partitions.
+
 - `AddPartitionName(const std::string& partition_name)`
 
-    Adds a partition to be loaded.
+    Adds a partition to be released.
 
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Check `status.IsOk()` to confirm success.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

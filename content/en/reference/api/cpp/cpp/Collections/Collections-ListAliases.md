@@ -1,13 +1,13 @@
 ---
-title: "ListAliases() | Cloud"
+title: "ListAliases() | C++"
 slug: /cpp/cpp/Collections-ListAliases
 sidebar_label: "ListAliases()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation returns a list of all aliases associated with a collection. | Cloud"
+description: "This operation returns a list of all aliases associated with a collection. | C++"
 type: docx
 token: YE0GdEE34oJXt3xyGLZc8H5Inkc
 sidebar_position: 28
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListAliases()
 
 This operation returns a list of all aliases associated with a collection.
 
-```c++
+```cpp
 Status ListAliases(const ListAliasesRequest& request, ListAliasesResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = ListAliasesRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name);
@@ -50,25 +47,47 @@ auto request = ListAliasesRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set database name in which the collection is created.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set name of the collection.
+
 **RETURNS:**
 
-*Status* with *ListAliasesResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The aliases of the collection are carried in the response object.
 
-**EXCEPTIONS:**
+- **response** (*ListAliasesResponse*)
 
-- **StatusCode**
+    - **Aliases** (*const std::vector&lt;std::string&gt;&*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+        Get aliases.
+
+    - **CollectionName** (*const std::string&*)
+
+        Get the collection name with which the aliases are associated.
+
+    - **DatabaseName** (*const std::string&*)
+
+        Get the database name where the aliases exist.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

@@ -1,13 +1,13 @@
 ---
-title: "IndexDesc | Cloud"
+title: "IndexDesc | C++"
 slug: /cpp/cpp/Management-IndexDesc
 sidebar_label: "IndexDesc"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This class carries the parameters needed to build a vector or scalar index. Pass one or more `IndexDesc` objects to `CreateIndexRequest:AddIndex()`. `DescribeIndex()` also returns `IndexDesc` objects (via `DescribeIndexResponse::Descs()`) that include build-progress and state information. | Cloud"
+description: "This class carries the parameters needed to build a vector or scalar index. Pass one or more `IndexDesc` objects to `CreateIndexRequest:AddIndex()`. `DescribeIndex()` also returns `IndexDesc` objects (via `DescribeIndexResponse::Descs()`) that include build-progress and state information. | C++"
 type: docx
 token: C4kSd9x2GobYZGxDTkacZsX2nlc
 sidebar_position: 13
@@ -25,14 +25,11 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # IndexDesc
 
-This class carries the parameters needed to build a vector or scalar index. Pass one or more `IndexDesc` objects to `CreateIndexRequest::AddIndex()`. `DescribeIndex()` also returns `IndexDesc` objects (via `DescribeIndexResponse::Descs()`) that include build-progress and state information.
+This class carries legacy index creation parameters and detailed index state returned by `DescribeIndex()`. For new index creation, prefer [IndexParam](./Management-IndexParam).
 
-```c++
+```cpp
 IndexDesc();
 IndexDesc(std::string field_name, std::string index_name,
           milvus::IndexType index_type,
@@ -52,12 +49,14 @@ IndexDesc(std::string field_name, std::string index_name,
 - **index_type** (*milvus::IndexType*)
 
     The algorithm used to build the index. See `IndexType` for available values.
+    See [IndexType](./Management-IndexType).
 
 - **metric_type** (*milvus::MetricType*)
 
     Distance metric used to compare vectors. Not required for scalar field indexes. Default: `MetricType::INVALID` (server auto-determines). See `MetricType` for available values.
+    See [MetricType](./Management-MetricType).
 
-## Methods\{#methods}
+**METHODS:**
 
 **Input methods (used when creating an index):**
 
@@ -97,7 +96,7 @@ IndexDesc(std::string field_name, std::string index_name,
 
 - `milvus::IndexStateCode StateCode() const`
 
-    Current build state: `NONE`, `UNISSUED`, `IN_PROGRESS`, `FINISHED`, or `FAILED`.
+    Current build state: `NONE`, `UNISSUED`, `IN_PROGRESS`, `FINISHED`, `FAILED`, or `RETRY`. See [IndexStateCode](./Management-IndexStateCode).
 
 - `std::string FailReason() const`
 
@@ -117,7 +116,7 @@ IndexDesc(std::string field_name, std::string index_name,
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <milvus/MilvusClientV2.h>
 using namespace milvus;

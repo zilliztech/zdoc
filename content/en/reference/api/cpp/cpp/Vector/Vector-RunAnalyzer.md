@@ -1,5 +1,5 @@
 ---
-title: "RunAnalyzer() | Cloud"
+title: "RunAnalyzer() | C++"
 slug: /cpp/cpp/Vector-RunAnalyzer
 sidebar_label: "RunAnalyzer()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "Run analyzer. Return result tokens of analysis. | Cloud"
+description: "Run analyzer. Return result tokens of analysis. | C++"
 type: docx
 token: ACnNdxazbo8zRUx2zeMcmoN2nah
 sidebar_position: 7
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # RunAnalyzer()
 
 Run analyzer. Return result tokens of analysis.
 
-```c++
+```cpp
 Status RunAnalyzer(const RunAnalyzerRequest& request, RunAnalyzerResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = RunAnalyzerRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -57,7 +54,15 @@ auto request = RunAnalyzerRequest()
 
     Set target db name, default is empty, means use the db name of MilvusClient.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, default is empty, means use the db name of MilvusClient.
+
 - `WithCollectionName(std::string collection_name)`
+
+    Set name of this collection, cannot be empty.
+
+- `SetCollectionName(std::string collection_name)`
 
     Set name of this collection, cannot be empty.
 
@@ -65,7 +70,15 @@ auto request = RunAnalyzerRequest()
 
     Set name of the target field, cannot be empty.
 
+- `SetFieldName(std::string field_name)`
+
+    Set name of the target field, cannot be empty.
+
 - `WithTexts(const std::vector<std::string>& texts)`
+
+    Set texts to be analyzed.
+
+- `SetTexts(const std::vector<std::string>& texts)`
 
     Set texts to be analyzed.
 
@@ -77,7 +90,15 @@ auto request = RunAnalyzerRequest()
 
     Specify an analyzer.
 
+- `SetAnalyzerNames(const std::vector<std::string>& names)`
+
+    Specify the analyzers.
+
 - `WithAnalyzerParams(const nlohmann::json& params)`
+
+    Set analyzer parameters.
+
+- `SetAnalyzerParams(const nlohmann::json& params)`
 
     Set analyzer parameters.
 
@@ -91,43 +112,55 @@ auto request = RunAnalyzerRequest()
 
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Returns a status indicating whether the operation succeeded.
 
-- **response** (*RunAnalyzerResponse*) -
+- **response** (*RunAnalyzerResponse*)
 
-    - **Results** (*const AnalyzerResults&*) -
+    - **Results** (*const AnalyzerResults&*)
 
-        Get results of analyzer.
+        Get results of analyzer. The following members belong to `AnalyzerResults`.
 
-        - **Tokens** (*const std::vector&lt;AnalyzerToken&gt;&*) -
+        - **Tokens** (*const std::vector&lt;AnalyzerToken&gt;&*)
 
-            Set tokens to be analyzed.
+            Set tokens to be analyzed. Each entry is an `AnalyzerToken` with the following members.
 
-            - **token_** (*std::string*) -
+            - **token_** (*std::string*)
 
-            - **start_offset_** (*int64_t*) -
+                The analyzed token text.
 
-            - **end_offset_** (*int64_t*) -
+            - **start_offset_** (*int64_t*)
 
-            - **position_** (*int64_t*) -
+                Start character offset of the token in the original text.
 
-            - **position_length_** (*int64_t*) -
+            - **end_offset_** (*int64_t*)
 
-            - **hash_** (*uint32_t*) -
+                End character offset of the token in the original text.
+
+            - **position_** (*int64_t*)
+
+                Position of the token in the token sequence.
+
+            - **position_length_** (*int64_t*)
+
+                Number of token positions spanned by the token.
+
+            - **hash_** (*uint32_t*)
+
+                Hash value of the token, included when hash values are requested.
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Use RunAnalyzer() after connecting a MilvusClientV2.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -139,7 +172,8 @@ auto request = milvus::RunAnalyzerRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
     .WithFieldName(field_name);
-status = client->RunAnalyzer(request);
+milvus::RunAnalyzerResponse response;
+status = client->RunAnalyzer(request, response);
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }

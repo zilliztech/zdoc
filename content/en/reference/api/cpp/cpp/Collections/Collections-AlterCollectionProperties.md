@@ -1,5 +1,5 @@
 ---
-title: "AlterCollectionProperties() | Cloud"
+title: "AlterCollectionProperties() | C++"
 slug: /cpp/cpp/Collections-AlterCollectionProperties
 sidebar_label: "AlterCollectionProperties()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation alters the properties of an existing collection. | Cloud"
+description: "This operation alters the properties of an existing collection. | C++"
 type: docx
 token: P8QFdIyQiojuy1xDQwecMgwRnHg
 sidebar_position: 7
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AlterCollectionProperties()
 
 This operation alters the properties of an existing collection.
 
-```c++
+```cpp
 Status AlterCollectionProperties(const AlterCollectionPropertiesRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = AlterCollectionPropertiesRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -52,13 +49,25 @@ auto request = AlterCollectionPropertiesRequest()
 
     Sets the name of the target database. If left empty, the default database is used.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection to alter.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
+
 - `WithProperties(std::unordered_map<std::string, std::string>&& properties)`
 
     Sets the properties to apply to the collection as key/value pairs. The request takes ownership of the map via an rvalue reference, so pass it with std::move.
+
+- `SetProperties(std::unordered_map<std::string, std::string>&& properties)`
+
+    Set altered properties of this collection.
 
 - `AddProperty(const std::string& key, const std::string& property)`
 
@@ -66,21 +75,21 @@ auto request = AlterCollectionPropertiesRequest()
 
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
-Returns a Status indicating whether the collection properties were altered successfully.
+Returns a [Status](./Client-Status) indicating whether the collection properties were altered successfully.
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or the returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Call AlterCollectionProperties() on a connected MilvusClientV2 to alter the properties of the collection.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

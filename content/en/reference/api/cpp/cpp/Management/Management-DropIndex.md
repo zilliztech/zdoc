@@ -1,13 +1,13 @@
 ---
-title: "DropIndex() | Cloud"
+title: "DropIndex() | C++"
 slug: /cpp/cpp/Management-DropIndex
 sidebar_label: "DropIndex()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation drops the index from a field. | Cloud"
+description: "This operation drops the index from a field. | C++"
 type: docx
 token: JstbdGVJwocHJ0xQ8M8cagZHn2a
 sidebar_position: 5
@@ -27,18 +27,17 @@ displayed_sidebar: cppSidebar
 
 import Admonition from '@theme/Admonition';
 
-
 # DropIndex()
 
 This operation drops the index from a field.
 
-```c++
+```cpp
 Status DropIndex(const DropIndexRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = DropIndexRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -52,39 +51,55 @@ auto request = DropIndexRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
 
 - `WithFieldName(const std::string& field_name)`
 
     Sets the name of the field. 
 
+- `SetFieldName(const std::string& field_name)`
+
+    Set name of the field. Note: if both field_name and index_name are specified, it will use index name firstly.
+
 - `WithIndexName(const std::string& index_name)`
 
     Sets the name of the index.
 
-    <Admonition type="info" title="Notes">
-
+    <Admonition type="info" icon="📘" title="Notes">
+    
     If both the field name and the index name are specified, the index name will be used; otherwise, it falls back to the field name.
 
     </Admonition>
 
+- `SetIndexName(const std::string& index_name)`
+
+    Set name of the index. Note: if both field_name and index_name are specified, it will use index name firstly.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Check `status.IsOk()` to confirm success.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -97,7 +112,7 @@ if (!status.IsOk()) {
 status = client->DropIndex(
     milvus::DropIndexRequest()
         .WithCollectionName(collection_name)
-        .WithFieldName(field_face)
+        .WithFieldName(field_name)
 );
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;

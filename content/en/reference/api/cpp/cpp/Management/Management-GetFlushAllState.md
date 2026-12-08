@@ -1,13 +1,13 @@
 ---
-title: "GetFlushAllState() | Cloud"
+title: "GetFlushAllState() | C++"
 slug: /cpp/cpp/Management-GetFlushAllState
 sidebar_label: "GetFlushAllState()"
 beta: false
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation checks whether a flush-all action has completed. Use it when you need to poll completion separately from the initial flush request. | Cloud"
+description: "This operation checks whether a flush-all action has completed. Use it when you need to poll completion separately from the initial flush request. | C++"
 type: docx
 token: TBtpd6bsLoelhbx2iXDccaVDnqe
 sidebar_position: 11
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetFlushAllState()
 
 This operation checks whether a flush-all action has completed. Use it when you need to poll completion separately from the initial flush request.
 
-```c++
+```cpp
 Status GetFlushAllState(const GetFlushAllStateRequest& request, GetFlushAllStateResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::GetFlushAllStateRequest()
     .WithDatabaseName("default")
     .WithFlushAllTs(flush_all_ts);
@@ -50,23 +47,39 @@ auto request = milvus::GetFlushAllStateRequest()
 
     Sets the database used for the original flush-all operation.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set database name in which collections are flushed.
+
 - `WithFlushAllTs(uint64_t flush_all_ts)`
 
     Sets the timestamp returned by `FlushAll()`.
 
+- `SetFlushAllTs(uint64_t flush_all_ts)`
+
+    Set flush-all timestamp returned by FlushAll().
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
-**EXCEPTIONS:**
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. Whether the flush-all action has finished is carried in the response object.
 
-- **std::exception**
+- **response** (*GetFlushAllStateResponse*)
 
-    This exception can be raised if the request cannot be sent or the response cannot be parsed.
+    - **Flushed** (*bool*)
+
+        Whether the flush-all action has finished.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -84,4 +97,3 @@ if (!status.IsOk()) {
 }
 ```
 
-{/* category: Management; action: CREATE; addedSince: v3.0.x */}

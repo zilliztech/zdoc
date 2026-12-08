@@ -1,13 +1,13 @@
 ---
-title: "ListRoles() | Cloud"
+title: "ListRoles() | C++"
 slug: /cpp/cpp/Authentication-ListRoles
 sidebar_label: "ListRoles()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation returns a list of roles. | Cloud"
+description: "This operation returns a list of roles. | C++"
 type: docx
 token: Syt3dskDpo3VcQxMu43cXcBFnre
 sidebar_position: 14
@@ -25,32 +25,45 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListRoles()
 
 This operation returns a list of roles.
 
-```c++
+```cpp
 Status ListRoles(const ListRolesRequest& request, ListRolesResponse& response)
 ```
 
+## Request Syntax\{#request-syntax}
+
+```cpp
+auto request = ListRolesRequest();
+```
+
+**REQUEST METHODS:**
+
+This request has no builder methods.
+
 **RETURNS:**
 
-*Status* with *ListRolesResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The list of role names is carried in the response object.
 
-**EXCEPTIONS:**
+- **response** (*ListRolesResponse*)
 
-- **StatusCode**
+    - **RoleNames** (*const std::vector&lt;std::string&gt;&*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+        Get names of roles.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

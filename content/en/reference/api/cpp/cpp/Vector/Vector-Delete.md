@@ -1,5 +1,5 @@
 ---
-title: "Delete() | Cloud"
+title: "Delete() | C++"
 slug: /cpp/cpp/Vector-Delete
 sidebar_label: "Delete()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation deletes entities by a filtering expression or an ID array. | Cloud"
+description: "This operation deletes entities by a filtering expression or an ID array. | C++"
 type: docx
 token: B9XjdA1Cgo0oBRxglOlcrlPan9e
 sidebar_position: 1
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Delete()
 
 This operation deletes entities by a filtering expression or an ID array.
 
-```c++
+```cpp
 Status Delete(const DeleteRequest& request, DeleteResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = DeleteRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -54,33 +51,81 @@ auto request = DeleteRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
 
 - `WithPartitionName(const std::string& partition_name)`
 
     Sets the names of the partitions. If it is empty, the default partition applies.
 
+- `SetPartitionName(const std::string& partition_name)`
+
+    Set the partition name. If partition name is empty, will use the default partition.
+
 - `WithFilter(const std::string& filter)`
 
     Sets a filter expression.
 
+- `SetFilter(const std::string& filter)`
+
+    Set filter expression.
+
 - `AddFilterTemplate(std::string key, nlohmann::json&& filter_template)`
 
-    Adds a filter template. This takes effect only if `WithFilter()` is set.  Read this page for more about [filter templating](/docs/filtering-templating).
+    Adds a filter template. This takes effect only if `WithFilter()` is set.  Read this page for more about [filter templating](https://milvus.io/docs/filtering-templating.md).
 
 - `WithFilterTemplates(std::unordered_map<std::string, nlohmann::json>&& filter_templates)`
 
-    Sets filter templates. This takes effect only if `WithFilter()` is set.  Read this page for more about [filter templating](/docs/filtering-templating).
+    Sets filter templates. This takes effect only if `WithFilter()` is set.  Read this page for more about [filter templating](https://milvus.io/docs/filtering-templating.md).
+
+- `SetFilterTemplates(std::unordered_map<std::string, nlohmann::json>&& filter_templates)`
+
+    Set filter templates. Only take effect when filter is not empty.
 
 - `WithIDs(std::vector<int64_t>&& id_array)`
 
     Sets a set of integer primary keys. This takes effect only if `WithFilter()` is empty.
 
+- `SetIDs(std::vector<int64_t>&& id_array)`
+
+    Set integer primary keys to be deleted. Only take effect when filter is empty.
+
+- `WithIDs(std::vector<std::string>&& id_array)`
+
+    Sets a set of string primary keys. This takes effect only if `WithFilter()` is empty.
+
+- `SetIDs(std::vector<std::string>&& id_array)`
+
+    Set string primary keys to be deleted. Only take effect when filter is empty.
+
+- `SetSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `WithSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
 **RETURNS:**
 
-*Status* with *DeleteResponse*
+*[Status](./Client-Status)* with *DeleteResponse*
 
 Check `status.IsOk()` to confirm success.
 
@@ -88,7 +133,7 @@ Check `status.IsOk()` to confirm success.
 
 This class carries the outcome of a data-mutation operation (insert, upsert, or delete). It is accessed via `Results()` on `InsertResponse`, `UpsertResponse`, or `DeleteResponse`.
 
-```c++
+```cpp
 const DmlResults& results = response.Results();
 ```
 
@@ -116,17 +161,17 @@ const DmlResults& results = response.Results();
 
 - `int64_t Cost() const`
 
-    Returns the cost of the operation in milliseconds.
+    Returns the operation cost in VCU reported by the server, -1 when unavailable.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

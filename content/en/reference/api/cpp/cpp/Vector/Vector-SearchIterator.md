@@ -1,5 +1,5 @@
 ---
-title: "SearchIterator() | Cloud"
+title: "SearchIterator() | C++"
 slug: /cpp/cpp/Vector-SearchIterator
 sidebar_label: "SearchIterator()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "Creates an iterator that returns vector-search results in batches. Keep MilvusClientV2 connected while the iterator is in use. Result order is not guaranteed. The request is mutable because the SDK assigns the primary-key field name internally. | Cloud"
+description: "Creates an iterator that returns vector-search results in batches. Keep MilvusClientV2 connected while the iterator is in use. Result order is not guaranteed. The request is mutable because the SDK assigns the primary-key field name internally. | C++"
 type: docx
 token: UJArdNCrIoKR78xBrKqcwtgUnQc
 sidebar_position: 9
@@ -27,24 +27,25 @@ displayed_sidebar: cppSidebar
 
 import Admonition from '@theme/Admonition';
 
-
 # SearchIterator()
+
+**Deprecated overloads.** Vector `Add*` overloads that take a leading `field_name` are deprecated. Set `AnnsField()` once and use the corresponding overload without `field_name`.
 
 Creates an iterator that returns vector-search results in batches. Keep MilvusClientV2 connected while the iterator is in use. Result order is not guaranteed. The request is mutable because the SDK assigns the primary-key field name internally.
 
-```c++
+```cpp
 Status SearchIterator(SearchIteratorRequest& request, SearchIteratorPtr& response)
 ```
 
-<Admonition type="info" title="Notes">
+<Admonition type="info" icon="📘" title="Notes">
 
-Do not disconnect the MilvusClientV2 when the iterator is in use. The order of the returned entities cannot be guaranteed. Read  for more.
+Do not disconnect the MilvusClientV2 when the iterator is in use. The order of the returned entities cannot be guaranteed. Read [this document](https://milvus.io/docs/with-iterators.md) for more.
 
 </Admonition>
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = SearchIteratorRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -85,7 +86,10 @@ auto request = SearchIteratorRequest()
     .WithStrictGroupSize(strict_group_size)
     .WithRadius(radius)
     .WithRangeFilter(filter)
+    .SetRange(range_filter, radius)
     .WithRerank(ranker)
+    .WithFunctionChains(function_chains)
+    .AddFunctionChain(function_chain)
     .WithTimezone(timezone)
     .WithHighlighter(highlighter)
     .WithSearchAggregation(aggregation)
@@ -99,13 +103,25 @@ auto request = SearchIteratorRequest()
 
     Set target db name, use default database if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Set name of the collection.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
+
 - `WithPartitionNames(std::set<std::string>&& partition_names)`
 
     Set the partition names. If partition names are empty, will query in the entire collection.
+
+- `SetPartitionNames(std::set<std::string>&& partition_names)`
+
+    Set the partition names. If partition names are empty, the entire collection is queried.
 
 - `AddPartitionName(const std::string& partition_name)`
 
@@ -115,17 +131,29 @@ auto request = SearchIteratorRequest()
 
     Set the output field names.
 
+- `SetOutputFields(std::set<std::string>&& output_field_names)`
+
+    Set the output field names.
+
 - `AddOutputField(const std::string& output_field)`
 
     Add an output field.
 
 - `WithConsistencyLevel(ConsistencyLevel consistency_level)`
 
-    Set the consistency level. [Consistency Level](/docs/consistency-level).
+    Set the consistency level. [Consistency Level](https://milvus.io/docs/consistency.md#Consistency-Level).
+
+- `SetConsistencyLevel(::milvus::ConsistencyLevel consistency_level)`
+
+    Set the consistency level.
 
 - `AddBinaryVector(const std::string& vector)`
 
     Add a binary vector to search request. This method automatically converts the string array to uint8 array.
+
+- `AddBinaryVector(const BinaryVecFieldData::ElementT& vector)`
+
+    Add a binary vector to search request.
 
 - `AddFloatVector(const FloatVecFieldData::ElementT& vector)`
 
@@ -135,13 +163,25 @@ auto request = SearchIteratorRequest()
 
     Add a sparse vector to search request.
 
+- `AddSparseVector(const nlohmann::json& vector)`
+
+    Add a sparse vector to search request from a supported JSON representation.
+
 - `AddFloat16Vector(const Float16VecFieldData::ElementT& vector)`
 
     Add a float16 vector to search request.
 
+- `AddFloat16Vector(const std::vector<float>& vector)`
+
+    Add a float16 vector to search request. The float values are converted to float16.
+
 - `AddBFloat16Vector(const BFloat16VecFieldData::ElementT& vector)`
 
     Add a bfloat16 vector to search request.
+
+- `AddBFloat16Vector(const std::vector<float>& vector)`
+
+    Add a bfloat16 vector to search request. The float values are converted to bfloat16.
 
 - `AddEmbeddedText(const std::string& text)`
 
@@ -159,6 +199,10 @@ auto request = SearchIteratorRequest()
 
     Assign binary vectors to search request. This method automatically converts the string array to uint8 array. Note: this method will reset the vector list of the request.
 
+- `WithBinaryVectors(std::vector<BinaryVecFieldData::ElementT>&& vectors)`
+
+    Assign binary vectors to search request. Note: this method will reset the vector list of the request.
+
 - `WithFloatVectors(std::vector<FloatVecFieldData::ElementT>&& vectors)`
 
     Assign float vectors to search request. Note: this method will reset the vector list of the request.
@@ -167,13 +211,25 @@ auto request = SearchIteratorRequest()
 
     Assign sparse vectors to search request. Note: this method will reset the vector list of the request.
 
+- `WithSparseVectors(const std::vector<nlohmann::json>& vectors)`
+
+    Assign sparse vectors to search request from a supported JSON representation. Note: this method will reset the vector list of the request.
+
 - `WithFloat16Vectors(std::vector<Float16VecFieldData::ElementT>&& vectors)`
 
     Assign float16 vectors to search request. Note: this method will reset the vector list of the request.
 
+- `WithFloat16Vectors(const std::vector<std::vector<float>>& vectors)`
+
+    Assign float16 vectors to search request; float input is converted to float16. Note: this method will reset the vector list of the request.
+
 - `WithBFloat16Vectors(std::vector<BFloat16VecFieldData::ElementT>&& vectors)`
 
     Assign bfloat16 vectors to search request. Note: this method will reset the vector list of the request.
+
+- `WithBFloat16Vectors(const std::vector<std::vector<float>>& vectors)`
+
+    Assign bfloat16 vectors to search request; float input is converted to bfloat16. Note: this method will reset the vector list of the request.
 
 - `WithEmbeddedTexts(std::vector<std::string>&& texts)`
 
@@ -191,6 +247,10 @@ auto request = SearchIteratorRequest()
 
     Specifies the metric type.
 
+- `SetMetricType(::milvus::MetricType metric_type)`
+
+    Specifies the metric type.
+
 - `AddExtraParam(const std::string& key, const std::string& value)`
 
     Add extra parameters such as "nlist", "ef".
@@ -203,11 +263,23 @@ auto request = SearchIteratorRequest()
 
     Set search limit(topk). Note: this value is stored in the ExtraParams.
 
+- `SetLimit(int64_t limit)`
+
+    Set search limit(topk).
+
 - `WithFilter(std::string filter)`
 
     Set filter expression.
 
+- `SetFilter(std::string filter)`
+
+    Set filter expression.
+
 - `WithAnnsField(const std::string& ann_field)`
+
+    Set target field of ann search.
+
+- `SetAnnsField(const std::string& ann_field)`
 
     Set target field of ann search.
 
@@ -219,7 +291,15 @@ auto request = SearchIteratorRequest()
 
     Replaces all placeholder values used by the filter expression. Keys correspond to placeholders such as \{age\} or \{city\}; values may be boolean, numeric, string, or array data.
 
+- `SetFilterTemplates(std::unordered_map<std::string, nlohmann::json>&& filter_templates)`
+
+    Set filter templates.
+
 - `WithOffset(int64_t offset)`
+
+    Set offset value. Note: this value is stored in the ExtraParams.
+
+- `SetOffset(int64_t offset)`
 
     Set offset value. Note: this value is stored in the ExtraParams.
 
@@ -227,7 +307,15 @@ auto request = SearchIteratorRequest()
 
     Set round decimal value.
 
+- `SetRoundDecimal(int64_t round_decimal)`
+
+    Set round decimal value.
+
 - `WithIgnoreGrowing(bool ignore_growing)`
+
+    Set ignore growing flag.
+
+- `SetIgnoreGrowing(bool ignore_growing)`
 
     Set ignore growing flag.
 
@@ -235,7 +323,15 @@ auto request = SearchIteratorRequest()
 
     Set group by field value.
 
+- `SetGroupByField(const std::string& field_name)`
+
+    Set group by field value.
+
 - `WithGroupSize(int64_t group_size)`
+
+    Set group size value.
+
+- `SetGroupSize(int64_t group_size)`
 
     Set group size value.
 
@@ -243,7 +339,15 @@ auto request = SearchIteratorRequest()
 
     Set strict group size flag.
 
+- `SetStrictGroupSize(bool strict_group_size)`
+
+    Set strict group size flag.
+
 - `WithRadius(double radius)`
+
+    Set range radius. Note: this value is stored in the ExtraParams.
+
+- `SetRadius(double value)`
 
     Set range radius. Note: this value is stored in the ExtraParams.
 
@@ -251,23 +355,63 @@ auto request = SearchIteratorRequest()
 
     Set range filter. Note: this value is stored in the ExtraParams.
 
+- `SetRangeFilter(double value)`
+
+    Set range filter. Note: this value is stored in the ExtraParams.
+
+- `SetRange(double range_filter, double radius)`
+
+    Set the range filter and radius together. While `radius` sets the outer limit of the search, `range_filter` can be optionally used to define an inner boundary, creating a distance range within which vectors must fall to be considered matches. Note: this value is stored in the ExtraParams.
+
 - `WithRerank(const FunctionScorePtr& ranker)`
 
-    Set reranker. Allows multiple rerank functions such as Boost/Decay/Model, etc. Read [Boost Ranker](/docs/boost-ranker) and its sibling pages.
+    Set reranker. Allows multiple rerank functions such as Boost/Decay/Model, etc. Read [Boost Ranker](https://milvus.io/docs/boost-ranker.md) and its sibling pages.
+
+- `SetRerank(const FunctionScorePtr& ranker)`
+
+    Set reranker. Allows multiple rerank functions such as Boost/Decay/Model, etc. Read the doc for more info: https://milvus.io/docs/boost-ranker.md
+
+- `WithFunctionChains(std::vector<FunctionChain>&& function_chains)`
+
+    Set the function chains used to post-process search results. [Function](./Function-Function) chains and rerank cannot be used together. See [FunctionChain](./FunctionChain-FunctionChain).
+
+- `SetFunctionChains(std::vector<FunctionChain>&& function_chains)`
+
+    Set function chains. [Function](./Function-Function) chains and rerank cannot be used together.
+
+- `AddFunctionChain(const FunctionChain& function_chain)`
+
+    Add a function chain used to post-process search results. [Function](./Function-Function) chains and rerank cannot be used together.
 
 - `WithTimezone(const std::string& timezone)`
 
-    Set timezone, takes effect for Timestamptz field. Read [Temporarily set a timezone](/docs/single-vector-search#temporarily-set-a-timezone-for-a-search) for a search for more..
+    Set timezone, takes effect for Timestamptz field. Read [Temporarily set a timezone](https://milvus.io/docs/single-vector-search.md#Temporarily-set-a-timezone-for-a-search) for a search for more..
+
+- `SetTimezone(const std::string& timezone)`
+
+    Set timezone, takes effect for Timestamptz field. Note: this value is stored in the ExtraParams.
 
 - `WithHighlighter(const HighlighterPtr& highlighter)`
 
-    Set highlighter.
+    Set the search highlighter. See [Highlighter](./Highlighter-Highlighter).
+
+- `SetHighlighter(const HighlighterPtr& highlighter)`
+
+    Set the search highlighter. See [Highlighter](./Highlighter-Highlighter).
 
 - `WithSearchAggregation(const SearchAggregationPtr& aggregation)`
 
-    Set search aggregation settings.
+    Set search aggregation settings. See [SearchAggregation](./Vector-SearchAggregation).
+
+- `SetSearchAggregation(const SearchAggregationPtr& aggregation)`
+
+    Set search aggregation settings. See [SearchAggregation](./Vector-SearchAggregation).
 
 - `WithOrderByFields(std::vector<OrderByField>&& order_by_fields)`
+
+    Set fields used to order search results.
+
+- `SetOrderByFields(std::vector<OrderByField>&& order_by_fields)`
 
     Set fields used to order search results.
 
@@ -279,216 +423,106 @@ auto request = SearchIteratorRequest()
 
 The request accepts one query-vector representation matching the target field's [DataType](./Collections-DataType). Use the corresponding add or batch builder method; these are query inputs, not collection column payloads.
 
-| Schema DataType | Request methods | C++ representation | Notes |
-| --- | --- | --- | --- |
-| FLOAT_VECTOR | AddFloatVector(), WithFloatVectors() | std::vector&lt;float&gt; | Dense float vectors. |
-| BINARY_VECTOR | AddBinaryVector(), WithBinaryVectors() | Binary bytes or string convenience input | Uses the dedicated binary-vector representation. |
-| SPARSE_FLOAT_VECTOR | AddSparseVector(), WithSparseVectors() | std::map\<uint32_t, float> or supported JSON form | Sparse index-value pairs. |
-| FLOAT16_VECTOR | AddFloat16Vector(), WithFloat16Vectors() | std::vector&lt;uint16_t&gt; or convertible float vectors | Float overloads perform conversion. |
-| BFLOAT16_VECTOR | AddBFloat16Vector(), WithBFloat16Vectors() | std::vector&lt;uint16_t&gt; or convertible float vectors | Float overloads perform conversion. |
-| INT8_VECTOR | AddInt8Vector(), WithInt8Vectors() | std::vector&lt;int8_t&gt; | Dense signed-byte vectors. |
-| Function or struct-field input | AddEmbeddedText() / WithEmbeddedTexts(); AddEmbeddingList() / WithEmbeddingLists() | std::string or EmbeddingList | Use embedded text for supported functions and embedding lists for struct-field ANN search. |
+<table>
+   <tr>
+     <th><p>Schema [DataType](./Collections-DataType)</p></th>
+     <th><p>Request methods</p></th>
+     <th><p>C++ representation</p></th>
+     <th><p>Notes</p></th>
+   </tr>
+   <tr>
+     <td><p>FLOAT_VECTOR</p></td>
+     <td><p>AddFloatVector(), WithFloatVectors()</p></td>
+     <td><p>std::vector&lt;float&gt;</p></td>
+     <td><p>Dense float vectors.</p></td>
+   </tr>
+   <tr>
+     <td><p>BINARY_VECTOR</p></td>
+     <td><p>AddBinaryVector(), WithBinaryVectors()</p></td>
+     <td><p>Binary bytes or string convenience input</p></td>
+     <td><p>Uses the dedicated binary-vector representation.</p></td>
+   </tr>
+   <tr>
+     <td><p>SPARSE_FLOAT_VECTOR</p></td>
+     <td><p>AddSparseVector(), WithSparseVectors()</p></td>
+     <td><p>std::map\<uint32_t, float> or supported JSON form</p></td>
+     <td><p>Sparse index-value pairs.</p></td>
+   </tr>
+   <tr>
+     <td><p>FLOAT16_VECTOR</p></td>
+     <td><p>AddFloat16Vector(), WithFloat16Vectors()</p></td>
+     <td><p>std::vector&lt;uint16_t&gt; or convertible float vectors</p></td>
+     <td><p>Float overloads perform conversion.</p></td>
+   </tr>
+   <tr>
+     <td><p>BFLOAT16_VECTOR</p></td>
+     <td><p>AddBFloat16Vector(), WithBFloat16Vectors()</p></td>
+     <td><p>std::vector&lt;uint16_t&gt; or convertible float vectors</p></td>
+     <td><p>Float overloads perform conversion.</p></td>
+   </tr>
+   <tr>
+     <td><p>INT8_VECTOR</p></td>
+     <td><p>AddInt8Vector(), WithInt8Vectors()</p></td>
+     <td><p>std::vector&lt;int8_t&gt;</p></td>
+     <td><p>Dense signed-byte vectors.</p></td>
+   </tr>
+   <tr>
+     <td><p>[Function](./Function-Function) or struct-field input</p></td>
+     <td><p>AddEmbeddedText() / WithEmbeddedTexts(); AddEmbeddingList() / WithEmbeddingLists()</p></td>
+     <td><p>std::string or EmbeddingList</p></td>
+     <td><p>Use embedded text for supported functions and embedding lists for struct-field ANN search.</p></td>
+   </tr>
+</table>
+
+- `SetSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `WithSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
+- `SetExternalFilterFunc(const std::function<Status(SingleResult&)>& func)`
+
+    Sets a client-side page filter applied to each returned page of hits before the iterator returns it.
+
+- `SetPkSchema(const FieldSchema& schema)`
+
+    Sets the primary-key schema used to escape iterator paging values correctly.
+
+- `SetCollectionID(int64_t id)`
+
+    Sets an explicit collection ID for iterator paging when server-side cache behavior requires it.
+
+- `SetBatchSize(int64_t batch_size)`
+
+    Sets the number of records requested in each iterator page.
 
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Returns a status indicating whether the operation succeeded.
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-This is the template class that represents column-based data for a single field. Concrete aliases cover every supported data type. Instances of the concrete types are used when inserting data via `InsertRequest::WithRowsData()` or reading query/search results via `QueryResults::OutputField()` and `SingleResult::OutputField()`.
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+Field payloads use [FieldData](./Vector-FieldData), its concrete aliases, and `FieldDataPtr`. See that page for template methods, array and binary specializations, and supported payload forms.
 
 ### EmbeddingList\{#embeddinglist}
 
-This class holds one or more query vectors of the same type, used as the target vectors for a `SearchRequest`, `SubSearchRequest`, or struct-field ANN search via `AddEmbeddingList()`. Build an `EmbeddingList` by calling the Add*/Set* methods, then pass it to `SearchRequestBase::AddEmbeddingList()`.
-
-```c++
-EmbeddingList list;
-```
-
-**METHODS:**
-
-**Read methods:**
-
-- `FieldDataPtr TargetVectors() const`
-
-    Returns the underlying field data containing all vectors.
-
-- `size_t Count() const`
-
-    Returns the number of vectors added.
-
-- `int64_t Dim() const`
-
-    Returns the vector dimension. For embedded-text mode the value is `0`.
-
-**Single-vector add methods:**
-
-- `Status AddFloatVector(const FloatVecFieldData::ElementT& vector)`
-
-    Appends one dense float vector.
-
-- `Status AddBinaryVector(const std::string& vector)`
-
-    Appends one binary vector. The string overload converts the string to binary bytes.
-
-- `Status AddBinaryVector(const BinaryVecFieldData::ElementT& vector)`
-
-    Appends one binary vector. The string overload converts the string to binary bytes.
-
-- `Status AddSparseVector(const SparseFloatVecFieldData::ElementT& vector)`
-
-    Appends one sparse vector from index-value data or a supported JSON representation.
-
-- `Status AddSparseVector(const nlohmann::json& vector)`
-
-    Appends one sparse vector from index-value data or a supported JSON representation.
-
-- `Status AddFloat16Vector(const Float16VecFieldData::ElementT& vector)`
-
-    Appends one float16 vector. The float-vector overload converts values to float16.
-
-- `Status AddFloat16Vector(const std::vector<float>& vector)` — auto-converts float to float16
-
-    Appends one float16 vector. The float-vector overload converts values to float16.
-
-- `Status AddBFloat16Vector(const BFloat16VecFieldData::ElementT& vector)`
-
-    Appends one bfloat16 vector. The float-vector overload converts values to bfloat16.
-
-- `Status AddBFloat16Vector(const std::vector<float>& vector)` — auto-converts float to bfloat16
-
-    Appends one bfloat16 vector. The float-vector overload converts values to bfloat16.
-
-- `Status AddInt8Vector(const Int8VecFieldData::ElementT& vector)`
-
-    Appends one dense int8 vector.
-
-- `Status AddEmbeddedText(const std::string& text)` — for BM25 text-embedding
-
-    Appends text for a supported text-embedding function such as BM25.
-
-**Batch set methods (reset the list):**
-
-- `Status SetFloatVectors(std::vector<FloatVecFieldData::ElementT>&& vectors)`
-
-    Replaces the current list with dense float vectors.
-
-- `Status SetBinaryVectors(const std::vector<std::string>& vectors)`
-
-    Replaces the current list with binary vectors.
-
-- `Status SetBinaryVectors(std::vector<BinaryVecFieldData::ElementT>&& vectors)`
-
-    Replaces the current list with binary vectors.
-
-- `Status SetSparseVectors(std::vector<SparseFloatVecFieldData::ElementT>&& vectors)`
-
-    Replaces the current list with sparse vectors.
-
-- `Status SetSparseVectors(const std::vector<nlohmann::json>& vectors)`
-
-    Replaces the current list with sparse vectors.
-
-- `Status SetFloat16Vectors(std::vector<Float16VecFieldData::ElementT>&& vectors)`
-
-    Replaces the current list with float16 vectors; float input is converted when applicable.
-
-- `Status SetFloat16Vectors(const std::vector<std::vector<float>>& vectors)` — auto-converts
-
-    Replaces the current list with float16 vectors; float input is converted when applicable.
-
-- `Status SetBFloat16Vectors(std::vector<BFloat16VecFieldData::ElementT>&& vectors)`
-
-    Replaces the current list with bfloat16 vectors; float input is converted when applicable.
-
-- `Status SetBFloat16Vectors(const std::vector<std::vector<float>>& vectors)` — auto-converts
-
-    Replaces the current list with bfloat16 vectors; float input is converted when applicable.
-
-- `Status SetInt8Vectors(std::vector<Int8VecFieldData::ElementT>&& vectors)`
-
-    Replaces the current list with dense int8 vectors.
-
-- `Status SetEmbeddedTexts(std::vector<std::string>&& texts)` — for BM25 text-embedding
-
-    Replaces the current list with text input for a supported embedding function.
+See [EmbeddingList](./Vector-EmbeddingList).
 
 ### FunctionScore\{#functionscore}
 
-This class holds a list of rerank function objects and optional extra parameters. Pass a `FunctionScorePtr` (a `std::shared_ptr<FunctionScore>`) to `SearchArguments::WithFunctionScore()` or `HybridSearchRequest::WithFunctionScore()`. For `HybridSearch` use RRF or Weighted functions; for `Search` use Boost, Decay, or Model functions. For the function subclass details see Function.
-
-```c++
-using FunctionScorePtr = std::shared_ptr<FunctionScore>;
-
-auto score = FunctionScore()
-    .WithFunctions(functions)
-    .AddFunction(function_ptr)
-    .WithParams(params)
-    .AddParam(key, value);
-```
-
-**METHODS:**
-
-- `FunctionScore& WithFunctions(std::vector<FunctionPtr>&& functions)`
-
-    Replaces the rerank-function list.
-
-- `FunctionScore& AddFunction(const FunctionPtr& function)`
-
-    Appends one rerank function.
-
-- `FunctionScore& WithParams(std::unordered_map<std::string, nlohmann::json>&& params)`
-
-    Replaces the extra parameter map used by the rerank functions.
-
-- `FunctionScore& AddParam(const std::string& key, nlohmann::json&& param)`
-
-    Adds or replaces one rerank parameter.
-
-- `const std::vector<FunctionPtr>& Functions() const`
-
-    Returns the configured rerank functions.
-
-- `const std::unordered_map<std::string, nlohmann::json>& Params() const`
-
-    Returns the configured rerank parameters.
-
-### Iterator\{#iterator}
-
-SearchIterator is an alias of Iterator&lt;SingleResult&gt;. Use it to retrieve search hits in batches when the complete result set is larger than a single request limit.
+See [FunctionScore](./Vector-FunctionScore).
 
 ### Output field types\{#output-field-types}
 
@@ -500,38 +534,43 @@ The pointer convention is XxxFieldDataPtr = std::shared_ptr&lt;XxxFieldData&gt;.
 
 Abstract base class. Do not instantiate it directly; use the SearchIterator alias below.
 
-```c++
+```cpp
 template <typename T>
 class Iterator {
  public:
     virtual Status Next(T& results) = 0;
+    virtual Status Cursor(QueryIteratorCursor& cursor) const;
 };
 ```
 
 - `virtual Status Next(T& results) = 0`
 
+- `virtual Status Cursor(QueryIteratorCursor& cursor) const`
+
+    Captures the current position as a resumable cursor. Only QueryIterator supports this; SearchIterator returns `StatusCode::NOT_SUPPORTED`. See the [QueryIteratorCursor](./Vector-QueryIterator#queryiteratorcursor) documentation on the [QueryIterator](./Vector-QueryIterator) page.
+
 ### SearchIterator\{#searchiterator}
 
 Iterates over `SingleResult` batches from a `SearchIterator()` call. Each call to `Next()` fills a `SingleResult` with the next batch of hits.
 
-```c++
+```cpp
 using SearchIterator    = Iterator<SingleResult>;
 using SearchIteratorPtr = std::shared_ptr<SearchIterator>;
 ```
 
-Obtained via `MilvusClientV2::SearchIterator(IteratorArguments, SearchIteratorPtr&)`.
+Obtained via `MilvusClientV2::SearchIterator(SearchIteratorRequest&, SearchIteratorPtr&)`.
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Demonstrates SearchIterator() with the C++ SDK.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 util::CheckStatus(client->Connect(connect_param));

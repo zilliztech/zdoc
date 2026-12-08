@@ -1,5 +1,5 @@
 ---
-title: "Compact() | Cloud"
+title: "Compact() | C++"
 slug: /cpp/cpp/Management-Compact
 sidebar_label: "Compact()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation manually triggers a compaction action. In normal cases, users do not need to run this operation because Milvus automatically triggers compactions internally. It is mainly used for maintenance or debugging purposes. | Cloud"
+description: "This operation manually triggers a compaction action. In normal cases, users do not need to run this operation because Milvus automatically triggers compactions internally. It is mainly used for maintenance or debugging purposes. | C++"
 type: docx
 token: A1ePdfCEZo4ZX1xqZtVcKUcxnfE
 sidebar_position: 2
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Compact()
 
 This operation manually triggers a compaction action. In normal cases, users do not need to run this operation because Milvus automatically triggers compactions internally. It is mainly used for maintenance or debugging purposes.
 
-```c++
+```cpp
 Status Compact(const CompactRequest& request, CompactResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = CompactRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -54,9 +51,17 @@ auto request = CompactRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set database name in which the collections are created.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set name of the collection to be compacted.
 
 - `WithClusteringCompaction(bool clustering_compaction)`
 
@@ -66,33 +71,59 @@ auto request = CompactRequest()
 
     - **False**: Conducts normal compaction.
 
+- `SetClusteringCompaction(bool clustering_compaction)`
+
+    Set the clustering compaction flag.
+
 - `WithTargetSize(int64_t target_size)`
 
-    Sets the target segment size in bytes for compaction planning. Use values greater than 0 to guide output segment sizing.
+    Sets the target segment size for compaction planning, expressed in the unit set by `WithTargetSizeUnit()`. Use values greater than 0 to guide output segment sizing.
+
+- `SetTargetSize(int64_t target_size)`
+
+    Set target segment size, expressed in the unit returned by TargetSizeUnit(). Zero means use server default.
 
 - `WithTargetSizeUnit(const std::string& unit)`
 
     Sets the unit of the target segment size. Supported values: `"b"`, `"kb"`, `"mb"`, `"gb"`, `"tb"`, `"pb"`. Default is `"mb"`.
 
+- `SetTargetSizeUnit(const std::string& unit)`
+
+    Set unit of the target segment size. Supported values: "b", "kb", "mb", "gb", "tb", "pb". Default is "mb".
+
 - `WithIsL0(bool is_l0)`
 
     Sets the L0 compaction flag. When `true`, compacts L0 segments only; when `false`, performs normal compaction.
 
+- `SetIsL0(bool is_l0)`
+
+    Set L0 compaction flag. True: compact L0 segments only. False: normal compaction.
+
 **RETURNS:**
 
-*Status* with *CompactResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The compaction ID and plan count are carried in the response object.
 
-**EXCEPTIONS:**
+- **response** (*CompactResponse*)
 
-- **StatusCode**
+    - **CompactionID** (*int64_t*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+        Get ID of the compaction action.
+
+    - **CompactionPlanCount** (*int64_t*)
+
+        Get number of plans of the compaction.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

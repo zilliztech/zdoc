@@ -1,5 +1,5 @@
 ---
-title: "CreateUser() | Cloud"
+title: "CreateUser() | C++"
 slug: /cpp/cpp/Authentication-CreateUser
 sidebar_label: "CreateUser()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "Create an user with username and password to login milvus. | Cloud"
+description: "Create an user with username and password to login milvus. | C++"
 type: docx
 token: InqLdJ931o15yIxpt1bcfYFinAf
 sidebar_position: 5
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # CreateUser()
 
-Create an user with username and password to login milvus.
+Create a user with a username and password to log in to Milvus.
 
-```c++
+```cpp
 Status CreateUser(const CreateUserRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = CreateUserRequest()
     .WithUserName(name)
     .WithPassword(password)
@@ -51,7 +48,15 @@ auto request = CreateUserRequest()
 
     Set name of the user.
 
+- `SetUserName(const std::string& name)`
+
+    Set name of the user.
+
 - `WithPassword(const std::string& password)`
+
+    Set password of the user.
+
+- `SetPassword(const std::string& password)`
 
     Set password of the user.
 
@@ -59,23 +64,27 @@ auto request = CreateUserRequest()
 
     Set description of the user.
 
+- `SetDescription(const std::string& description)`
+
+    Set description of the user.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Returns a status indicating whether the operation succeeded.
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Demonstrates CreateUser() with the C++ SDK.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 util::CheckStatus(client->Connect(connect_param));

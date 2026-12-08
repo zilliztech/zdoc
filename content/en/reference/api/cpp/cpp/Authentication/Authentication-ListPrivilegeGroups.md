@@ -1,13 +1,13 @@
 ---
-title: "ListPrivilegeGroups() | Cloud"
+title: "ListPrivilegeGroups() | C++"
 slug: /cpp/cpp/Authentication-ListPrivilegeGroups
 sidebar_label: "ListPrivilegeGroups()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation returns a list of all privilege groups. | Cloud"
+description: "This operation returns a list of all privilege groups. | C++"
 type: docx
 token: JzwFd9yZqozzWdxQrHjcm8jynjc
 sidebar_position: 13
@@ -25,32 +25,53 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListPrivilegeGroups()
 
 This operation returns a list of all privilege groups.
 
-```c++
+```cpp
 Status ListPrivilegeGroups(const ListPrivilegeGroupsRequest& request, ListPrivilegeGroupsResponse& response)
 ```
 
+## Request Syntax\{#request-syntax}
+
+```cpp
+auto request = ListPrivilegeGroupsRequest();
+```
+
+**REQUEST METHODS:**
+
+This request has no builder methods.
+
 **RETURNS:**
 
-*Status* with *ListPrivilegeGroupsResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The list of privilege groups is carried in the response object.
 
-**EXCEPTIONS:**
+- **response** (*ListPrivilegeGroupsResponse*)
 
-- **StatusCode**
+    - **Groups** (*const std::vector&lt;PrivilegeGroupInfo&gt;&*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+        Get information of privilege groups. Each entry is a `PrivilegeGroupInfo` with the following members.
+
+        - **Name** (*const std::string&*)
+
+            Name of the privilege group.
+
+        - **Privileges** (*const std::vector&lt;std::string&gt;&*)
+
+            List of privilege names included in this group.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

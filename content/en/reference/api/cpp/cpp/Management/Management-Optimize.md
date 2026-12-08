@@ -1,5 +1,5 @@
 ---
-title: "Optimize() | Cloud"
+title: "Optimize() | C++"
 slug: /cpp/cpp/Management-Optimize
 sidebar_label: "Optimize()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.3
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation optimizes a collection's segments by waiting for pending index builds, compacting toward the requested target segment size, and refreshing the load state if the collection is loaded. With the async option the work runs in a background task exposed through the OptimizeTask handle, which yields the final result. | Cloud"
+description: "This operation optimizes a collection's segments by waiting for pending index builds, compacting toward the requested target segment size, and refreshing the load state if the collection is loaded. With the async option the work runs in a background task exposed through the OptimizeTask handle, which yields the final result. | C++"
 type: docx
 token: NlpedMAt2of5d6xPHvucRSzjnVe
 sidebar_position: 20
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Optimize()
 
 This operation optimizes a collection's segments by waiting for pending index builds, compacting toward the requested target segment size, and refreshing the load state if the collection is loaded. With the async option the work runs in a background task exposed through the OptimizeTask handle, which yields the final result.
 
-```c++
+```cpp
 Status Optimize(const OptimizeRequest& request, OptimizeTaskPtr& task)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = OptimizeRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -53,89 +50,111 @@ auto request = OptimizeRequest()
 
     Sets the name of the target database; the default database is used if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set database name in which the collection is created.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection to be optimized. This value cannot be empty.
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set name of the collection to be optimized.
 
 - `WithTargetSize(const std::string& target_size)`
 
     Sets the target segment size for optimization, such as "512MB" or "1GB".
 
+- `SetTargetSize(const std::string& target_size)`
+
+    Set target segment size.
+
 - `WithAsync(bool async)`
 
     Sets whether the optimization runs asynchronously. When true, Optimize() returns as soon as the background task starts; when false, the call blocks until the optimization completes.
+
+- `SetAsync(bool async)`
+
+    Set async option.
 
 - `WithTimeoutMs(int64_t timeout_ms)`
 
     Sets the overall task timeout in milliseconds. Zero means no overall timeout.
 
+- `SetTimeoutMs(int64_t timeout_ms)`
+
+    Set overall task timeout in milliseconds. Zero means no overall timeout.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
-Returns a Status indicating whether the operation succeeded. In synchronous mode it reflects the outcome of the whole optimization run; in asynchronous mode it indicates whether the background task was started, whose final status is available through the OptimizeTask handle.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. In synchronous mode it reflects the outcome of the whole optimization run; in asynchronous mode it indicates whether the background task was started, whose final status is available through the OptimizeTask handle.
 
-- **response** (*OptimizeTaskPtr*) -
+- **response** (*OptimizeTaskPtr*)
 
-    - **GetResult** (*Status*) -
+    - **GetResult** (*Status*)
 
-        Wait for task result. Timeout zero means wait forever.
+        Waits for the task result and fills the provided `OptimizeResponse` out-parameter. Timeout zero means wait forever.
+        See [Status](./Client-Status).
 
-        - **StatusText** (*const std::string&*) -
+        - **StatusText** (*const std::string&*)
 
             Get status text.
 
-        - **CollectionName** (*const std::string&*) -
+        - **CollectionName** (*const std::string&*)
 
             Get collection name.
 
-        - **CompactionID** (*int64_t*) -
+        - **CompactionID** (*int64_t*)
 
             Get compaction ID.
 
-        - **TargetSize** (*const std::string&*) -
+        - **TargetSize** (*const std::string&*)
 
             Get normalized target size.
 
-        - **ProgressHistory** (*const std::vector&lt;std::string&gt;&*) -
+        - **ProgressHistory** (*const std::vector&lt;std::string&gt;&*)
 
             Get progress history.
 
-    - **Cancel** (*bool*) -
+    - **Cancel** (*bool*)
 
         Cancel the task cooperatively.
 
-    - **IsDone** (*bool*) -
+    - **IsDone** (*bool*)
 
         Whether the task is done.
 
-    - **IsCancelled** (*bool*) -
+    - **IsCancelled** (*bool*)
 
         Whether the task is cancelled.
 
-    - **CurrentProgress** (*std::string*) -
+    - **CurrentProgress** (*std::string*)
 
         Current progress message.
 
-    - **ProgressHistory** (*std::vector&lt;std::string&gt;*) -
+    - **ProgressHistory** (*std::vector&lt;std::string&gt;*)
 
         Progress message history.
 
-    - **TaskStatus** (*Status*) -
+    - **TaskStatus** (*Status*)
 
         Final task status if done, otherwise OK.
+        See [Status](./Client-Status).
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or the returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Call Optimize() on a connected MilvusClientV2 to compact a collection's segments toward the target size, using the OptimizeTask handle for the final result.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -147,7 +166,8 @@ auto request = milvus::OptimizeRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
     .WithTargetSize(target_size);
-status = client->Optimize(request);
+milvus::OptimizeTaskPtr task;
+status = client->Optimize(request, task);
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }

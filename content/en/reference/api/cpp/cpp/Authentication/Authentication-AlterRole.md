@@ -1,5 +1,5 @@
 ---
-title: "AlterRole() | Cloud"
+title: "AlterRole() | C++"
 slug: /cpp/cpp/Authentication-AlterRole
 sidebar_label: "AlterRole()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "This operation updates the description of a role. | Cloud"
+description: "This operation updates the description of a role. | C++"
 type: docx
 token: HkRQd5kF5om421xNwSmcoaz3nxb
 sidebar_position: 2
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AlterRole()
 
 This operation updates the description of a role.
 
-```c++
+```cpp
 Status AlterRole(const AlterRoleRequest& request)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = AlterRoleRequest()
     .WithRoleName(role_name)
     .WithDescription(description);
@@ -50,25 +47,33 @@ auto request = AlterRoleRequest()
 
     Sets the name of the role.
 
+- `SetRoleName(const std::string& role_name)`
+
+    Set the role name.
+
 - `WithDescription(const std::string& description)`
 
     Sets the role's description.
 
+- `SetDescription(const std::string& description)`
+
+    Set the role description.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Check `status.IsOk()` to confirm success.
 
-**EXCEPTIONS:**
+**ERROR HANDLING:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    Check `status.Code()` and `status.Message()` for error details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

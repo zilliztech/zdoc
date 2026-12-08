@@ -1,13 +1,13 @@
 ---
-title: "ListCollections() | Cloud"
+title: "ListCollections() | C++"
 slug: /cpp/cpp/Collections-ListCollections
 sidebar_label: "ListCollections()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation returns a list of all collections, including brief information for each. | Cloud"
+description: "This operation returns a list of all collections, including brief information for each. | C++"
 type: docx
 token: A5FAdLCowoBG4sxh5vEcRH0Nnkb
 sidebar_position: 29
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListCollections()
 
 This operation returns a list of all collections, including brief information for each.
 
-```c++
+```cpp
 Status ListCollections(const ListCollectionsRequest& request, ListCollectionsResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = ListCollectionsRequest()
     .WithDatabaseName(db_name)
     .WithOnlyShowLoaded(only_show_loaded);
@@ -50,25 +47,72 @@ auto request = ListCollectionsRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set database name. If database name is empty, will list collections of the default database
+
 - `WithOnlyShowLoaded(bool only_show_loaded)`
 
     Sets the flag only show loaded collections or show all collections. Default: `false`.
 
+- `SetOnlyShowLoaded(bool only_show_loaded)`
+
+    Set the flag only show loaded collections or show all collections.
+
 **RETURNS:**
 
-*Status* with *ListCollectionsResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The list of collections and their brief information are carried in the response object.
 
-**EXCEPTIONS:**
+- **response** (*ListCollectionsResponse*)
 
-- **StatusCode**
+    - **CollectionInfos** (*const std::vector&lt;CollectionInfo&gt;&*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+        Get brief information of collections. See the `### CollectionInfo` section below.
+
+    - **CollectionNames** (*const std::vector&lt;std::string&gt;&*)
+
+        Get collection names.
+
+### CollectionInfo\{#collectioninfo}
+
+This class holds summary information about a single collection in a list result. `ListCollectionsResponse::CollectionInfos()` returns a `CollectionsInfo` value, which is a type alias for `std::vector<CollectionInfo>`.
+
+```cpp
+CollectionInfo();
+CollectionInfo(std::string collection_name, int64_t collection_id, uint64_t create_time);
+
+using CollectionsInfo = std::vector<CollectionInfo>;
+```
+
+**METHODS:**
+
+- `const std::string& Name() const`
+
+    Name of the collection.
+
+- `int64_t ID() const`
+
+    Server-assigned internal ID of the collection.
+
+- `uint64_t CreatedTime() const`
+
+    UTC timestamp (microseconds) when the collection was created.
+
+- `uint64_t MemoryPercentage() const`
+
+    Deprecated. Always returns `0`. Use `GetLoadState()` to check the load progress instead.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

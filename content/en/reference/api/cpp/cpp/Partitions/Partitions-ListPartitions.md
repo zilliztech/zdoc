@@ -1,13 +1,13 @@
 ---
-title: "ListPartitions() | Cloud"
+title: "ListPartitions() | C++"
 slug: /cpp/cpp/Partitions-ListPartitions
 sidebar_label: "ListPartitions()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation lists the partitions in a collection. | Cloud"
+description: "This operation lists the partitions in a collection. | C++"
 type: docx
 token: PwncdGtEvoxsajxmubhc5O6anqc
 sidebar_position: 5
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListPartitions()
 
 This operation lists the partitions in a collection.
 
-```c++
+```cpp
 Status ListPartitions(const ListPartitionsRequest& request, ListPartitionsResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = ListPartitionsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name);
@@ -50,25 +47,63 @@ auto request = ListPartitionsRequest()
 
     Sets the target database name. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set database name. If database name is empty, will list collections of the default database.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the collection.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set name of the collection.
+
 **RETURNS:**
 
-*Status* with *ListPartitionsResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. The list of partitions and their brief information are carried in the response object.
 
-**EXCEPTIONS:**
+- **response** (*ListPartitionsResponse*)
 
-- **StatusCode**
+    - **PartitionInfos** (*const std::vector&lt;PartitionInfo&gt;&*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+        Get information of partitions. Each entry is a `PartitionInfo` with the following members.
+
+        - **Name** (*std::string*)
+
+            Name of this partition.
+
+        - **Id** (*int64_t*)
+
+            Internal ID of this partition.
+
+        - **CreatedUtcTimestamp** (*uint64_t*)
+
+            UTC timestamp calculated by created_timestamp.
+
+        - **InMemoryPercentage** (*int64_t*)
+
+            **Deprecated.** Always returns `0`. Use `GetLoadState()` for the load state.
+
+        - **Loaded** (*bool*)
+
+            **Deprecated.** Always returns `false`. Use `GetLoadState()` for the load state.
+
+    - **PartitionsNames** (*const std::vector&lt;std::string&gt;&*)
+
+        Get partition names.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

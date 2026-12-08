@@ -1,5 +1,5 @@
 ---
-title: "QueryIterator() | Cloud"
+title: "QueryIterator() | C++"
 slug: /cpp/cpp/Vector-QueryIterator
 sidebar_label: "QueryIterator()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "Get QueryIterator object based on scalar field(s) by filtering expression. Don't disconnect the MilvusClientV2 when the iterator is in using. assign the primary key field name to request. | Cloud"
+description: "Get QueryIterator object based on scalar field(s) by filtering expression. Don't disconnect the MilvusClientV2 when the iterator is in using. assign the primary key field name to request. | C++"
 type: docx
 token: T4HRdSHCboHtR4xmvxqcekTvnX7
 sidebar_position: 6
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # QueryIterator()
 
 Get QueryIterator object based on scalar field(s) by filtering expression. Don't disconnect the MilvusClientV2 when the iterator is in using. assign the primary key field name to request.
 
-```c++
+```cpp
 Status QueryIterator(QueryIteratorRequest& request, QueryIteratorPtr& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = QueryIteratorRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -57,7 +54,9 @@ auto request = QueryIteratorRequest()
     .WithTimezone(timezone)
     .WithOrderByFields(order_by_fields)
     .AddOrderByField(order_by_field)
-    .WithReduceStopForBest(reduce_stop_for_best);
+    .WithReduceStopForBest(reduce_stop_for_best)
+    .WithGroupByFields(group_by_fields)
+    .WithCursor(cursor);
 ```
 
 **REQUEST METHODS:**
@@ -66,13 +65,25 @@ auto request = QueryIteratorRequest()
 
     Set target db name, use default database if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Set name of the collection.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
+
 - `WithPartitionNames(std::set<std::string>&& partition_names)`
 
     Set the partition names. If partition names are empty, will query in the entire collection.
+
+- `SetPartitionNames(std::set<std::string>&& partition_names)`
+
+    Set the partition names. If partition names are empty, the entire collection is queried.
 
 - `AddPartitionName(const std::string& partition_name)`
 
@@ -82,15 +93,27 @@ auto request = QueryIteratorRequest()
 
     Set the output field names.
 
+- `SetOutputFields(std::set<std::string>&& output_field_names)`
+
+    Set the output field names.
+
 - `AddOutputField(const std::string& output_field)`
 
     Add an output field.
 
 - `WithConsistencyLevel(ConsistencyLevel consistency_level)`
 
-    Set the consistency level. [Consistency Level](/docs/consistency-level).
+    Set the consistency level. [Consistency Level](https://milvus.io/docs/consistency.md#Consistency-Level).
+
+- `SetConsistencyLevel(::milvus::ConsistencyLevel consistency_level)`
+
+    Set the consistency level.
 
 - `WithFilter(std::string filter)`
+
+    Set filter expression.
+
+- `SetFilter(std::string filter)`
 
     Set filter expression.
 
@@ -102,15 +125,31 @@ auto request = QueryIteratorRequest()
 
     Replaces all placeholder values used by the filter expression. Keys correspond to placeholders such as \{age\} or \{city\}; values may be boolean, numeric, string, or array data.
 
+- `SetFilterTemplates(std::unordered_map<std::string, nlohmann::json>&& filter_templates)`
+
+    Set filter templates. Read the doc for more info: https://milvus.io/docs/filtering-templating.md#Filter-Templating
+
 - `WithLimit(int64_t limit)`
 
-    Set limit value, only available when expression is empty. \n Note: this value is stored in the ExtraParams.
+    Set limit value, only available when expression is empty. Note: this value is stored in the ExtraParams.
+
+- `SetLimit(int64_t limit)`
+
+    Set limit value, only available when expression is empty. Note: this value is stored in the ExtraParams.
 
 - `WithOffset(int64_t offset)`
 
-    Set offset value, only available when expression is empty. \n Note: this value is stored in the ExtraParams.
+    Set offset value, only available when expression is empty. Note: this value is stored in the ExtraParams.
+
+- `SetOffset(int64_t offset)`
+
+    Set offset value, only available when expression is empty. Note: this value is stored in the ExtraParams.
 
 - `WithIgnoreGrowing(bool ignore_growing)`
+
+    Set ignore growing segments. Note: this value is stored in the ExtraParams.
+
+- `SetIgnoreGrowing(bool ignore_growing)`
 
     Set ignore growing segments. Note: this value is stored in the ExtraParams.
 
@@ -122,7 +161,15 @@ auto request = QueryIteratorRequest()
 
     Set timezone, takes effect for Timestamptz field. Note: this value is stored in the ExtraParams.
 
+- `SetTimezone(const std::string& timezone)`
+
+    Set timezone, takes effect for Timestamptz field. Note: this value is stored in the ExtraParams.
+
 - `WithOrderByFields(std::vector<OrderByField>&& order_by_fields)`
+
+    Set fields used to order query results.
+
+- `SetOrderByFields(std::vector<OrderByField>&& order_by_fields)`
 
     Set fields used to order query results.
 
@@ -134,52 +181,77 @@ auto request = QueryIteratorRequest()
 
     Set the flag of internal retrieve strategy.
 
+- `SetReduceStopForBest(bool reduce_stop_for_best)`
+
+    Set the flag of internal retrieve strategy.
+
+- `SetSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `WithSkipRLS(bool skip_rls)`
+
+    Sets whether to bypass row-level-security enforcement for this request.
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    Sets the application-level row-level-security principal for this request.
+
+- `SetGroupByFields(std::vector<std::string>&& group_by_fields)`
+
+    Sets the fields used to group query results.
+
+- `WithGroupByFields(std::vector<std::string>&& group_by_fields)`
+
+    Sets the fields used to group query results.
+
+- `SetExternalFilterFunc(const std::function<Status(SingleResult&)>& func)`
+
+    Sets a client-side page filter applied to each returned page of hits. Only `SearchIterator` supports this callback; it is a no-op for query iterators.
+
+- `SetPkSchema(const FieldSchema& schema)`
+
+    Sets the primary-key schema used to escape iterator paging values correctly.
+
+- `SetCollectionID(int64_t id)`
+
+    Sets an explicit collection ID for iterator paging when server-side cache behavior requires it.
+
+- `SetBatchSize(int64_t batch_size)`
+
+    Sets the number of records requested in each iterator page.
+
+- `Cursor() (*const QueryIteratorCursor*)`
+
+    Gets a previously captured cursor used to resume pagination from its position. Returns `nullptr` when none was set.
+
+- `SetCursor(const QueryIteratorCursor& cursor)`
+
+    Sets a previously captured cursor to resume pagination from its position.
+
+- `WithCursor(const QueryIteratorCursor& cursor)`
+
+    Sets a previously captured cursor to resume pagination from its position. A request `Offset` is ignored on resume: the cursor already positions past the consumed rows. Resuming an element-filter iterator requires re-supplying the same `element_filter(...)` expression, otherwise the cursor's element offset is silently dropped.
+
 **RETURNS:**
 
-*Status*
+*[Status](./Client-Status)*
 
 Returns a status indicating whether the operation succeeded.
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-This is the template class that represents column-based data for a single field. Concrete aliases cover every supported data type. Instances of the concrete types are used when inserting data via `InsertRequest::WithRowsData()` or reading query/search results via `QueryResults::OutputField()` and `SingleResult::OutputField()`.
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+Field payloads use [FieldData](./Vector-FieldData), its concrete aliases, and `FieldDataPtr`. See that page for template methods, array and binary specializations, and supported payload forms.
 
 ### QueryResults\{#queryresults}
 
 This class holds the column-based result data returned by a `Query()` call. Access it via `Results()` on a `QueryResponse` object.
 
-```c++
+```cpp
 const QueryResults& results = response.Results();
 ```
 
@@ -209,9 +281,9 @@ const QueryResults& results = response.Results();
 
     Number of rows returned. When the query uses `count(*)`, this returns the aggregate count.
 
-### Iterator\{#iterator}
+- `const std::vector<std::vector<int64_t>>& ElementIndices() const`
 
-QueryIterator is an alias of Iterator&lt;QueryResults&gt;. Use it to retrieve query rows in batches when the complete result set is larger than a single request limit.
+    The per-row element indices. Each inner list holds the element offsets within an entity that matched an `element_filter` query; ordinary queries leave this empty. The query iterator instead expands each entity into one row per matched element with an appended `offset` column, so its delivered pages carry no element indices.
 
 ### Output field types\{#output-field-types}
 
@@ -223,38 +295,79 @@ The pointer convention is XxxFieldDataPtr = std::shared_ptr&lt;XxxFieldData&gt;.
 
 Abstract base class. Do not instantiate it directly; use the QueryIterator alias below.
 
-```c++
+```cpp
 template <typename T>
 class Iterator {
  public:
     virtual Status Next(T& results) = 0;
+    virtual Status Cursor(QueryIteratorCursor& cursor) const;
 };
 ```
 
 - `virtual Status Next(T& results) = 0`
 
+- `virtual Status Cursor(QueryIteratorCursor& cursor) const`
+
+    Captures the current position as a resumable cursor. Only QueryIterator supports this; SearchIterator returns `StatusCode::NOT_SUPPORTED`.
+
 ### QueryIterator\{#queryiterator}
 
 Iterates over `QueryResults` batches from a `QueryIterator()` call. Each call to `Next()` fills a `QueryResults` with the next batch of rows.
 
-```c++
+```cpp
 using QueryIterator    = Iterator<QueryResults>;
 using QueryIteratorPtr = std::shared_ptr<QueryIterator>;
 ```
 
-Obtained via `MilvusClientV2::QueryIterator(IteratorArguments, QueryIteratorPtr&)`.
+Obtained via `MilvusClientV2::QueryIterator(QueryIteratorRequest&, QueryIteratorPtr&)`.
+
+### QueryIteratorCursor\{#queryiteratorcursor}
+
+A serializable snapshot of a `QueryIterator` position, used to resume pagination. Captures the session timestamp of the original iterator, the last primary key returned, and (for element-filter iterators) the last matched element offset. Pass it back through the request's `WithCursor()` to resume from exactly this position. Resuming an element-filter iterator requires re-supplying the same `element_filter(...)` expression; otherwise the cursor's element offset is silently dropped.
+
+```cpp
+QueryIteratorCursor();
+```
+
+- `uint64_t SessionTs() const` / `Status SetSessionTs(uint64_t session_ts)` / `WithSessionTs(uint64_t session_ts)`
+
+    Gets or sets the MVCC session timestamp pinned from the original iterator.
+
+- `bool HasIntPk() const`
+
+    Whether an Int64 primary-key position is present.
+
+- `int64_t IntPk() const` / `Status SetIntPk(int64_t pk)` / `WithIntPk(int64_t pk)`
+
+    Gets or sets the Int64 primary-key position.
+
+- `bool HasStrPk() const`
+
+    Whether a VarChar primary-key position is present.
+
+- `const std::string& StrPk() const` / `Status SetStrPk(const std::string& pk)` / `WithStrPk(const std::string& pk)`
+
+    Gets or sets the VarChar primary-key position.
+
+- `bool HasLastElementOffset() const`
+
+    Whether the element position within the last primary key is present.
+
+- `int64_t LastElementOffset() const` / `Status SetLastElementOffset(int64_t offset)` / `WithLastElementOffset(int64_t offset)`
+
+    Gets or sets the element position within the last primary key. Only meaningful for element-filter iterators; ordinary iterators leave it unset.
 
 **ERROR HANDLING:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    Thrown when request construction, transport, or response processing fails. Inspect the exception message or returned Status for failure details.
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details.
 
 ## Example\{#example}
 
 Demonstrates QueryIterator() with the C++ SDK.
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 util::CheckStatus(client->Connect(connect_param));

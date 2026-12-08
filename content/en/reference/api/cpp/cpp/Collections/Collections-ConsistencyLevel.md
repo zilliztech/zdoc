@@ -1,13 +1,13 @@
 ---
-title: "ConsistencyLevel | Cloud"
+title: "ConsistencyLevel | C++"
 slug: /cpp/cpp/Collections-ConsistencyLevel
 sidebar_label: "ConsistencyLevel"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This enum controls the data-visibility guarantee for search and query operations. You can set the consistency level per-request via `SearchRequest:WithConsistencyLevel()`, `QueryRequest::WithConsistencyLevel()`, or as the collection default via `CreateCollectionRequest::WithConsistencyLevel()`. | Cloud"
+description: "This enum controls the data-visibility guarantee for search and query operations. You can set the consistency level per-request via `SearchRequest:WithConsistencyLevel()`, `QueryRequest::WithConsistencyLevel()`, or as the collection default via `CreateCollectionRequest::WithConsistencyLevel()`. | C++"
 type: docx
 token: PSxodxjuFo7SZFxP9qZc09ELn5c
 sidebar_position: 12
@@ -25,14 +25,11 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ConsistencyLevel
 
 This enum controls the data-visibility guarantee for search and query operations. You can set the consistency level per-request via `SearchRequest::WithConsistencyLevel()`, `QueryRequest::WithConsistencyLevel()`, or as the collection default via `CreateCollectionRequest::WithConsistencyLevel()`.
 
-```c++
+```cpp
 enum class ConsistencyLevel {
     NONE      = -1,
     STRONG    = 0,
@@ -42,7 +39,7 @@ enum class ConsistencyLevel {
 };
 ```
 
-**VALUES:**
+**Constants:**
 
 - **NONE** (-1)
 
@@ -66,7 +63,7 @@ enum class ConsistencyLevel {
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <milvus/MilvusClientV2.h>
 #include <milvus/types/ConsistencyLevel.h>

@@ -1,13 +1,13 @@
 ---
-title: "HasCollection() | Cloud"
+title: "HasCollection() | C++"
 slug: /cpp/cpp/Collections-HasCollection
 sidebar_label: "HasCollection()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This operation checks whether the specified collection exists. | Cloud"
+description: "This operation checks whether the specified collection exists. | C++"
 type: docx
 token: ZLfgdRLpXolwPYx2ZOrcDmxGnnw
 sidebar_position: 27
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # HasCollection()
 
 This operation checks whether the specified collection exists.
 
-```c++
+```cpp
 Status HasCollection(const HasCollectionRequest& request, HasCollectionResponse& response)
 ```
 
 ## Request Syntax\{#request-syntax}
 
-```c++
+```cpp
 auto request = HasCollectionRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name);
@@ -50,25 +47,39 @@ auto request = HasCollectionRequest()
 
     Sets the name of the target database. The default database applies if it is empty.
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    Set target db name, use default database if it is empty.
+
 - `WithCollectionName(const std::string& collection_name)`
 
     Sets the name of the target collection.
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    Set the collection name.
+
 **RETURNS:**
 
-*Status* with *HasCollectionResponse*
+*[Status](./Client-Status)*
 
-Check `status.IsOk()` to confirm success.
+Returns a [Status](./Client-Status) indicating whether the operation succeeded. Whether the collection exists is carried in the response object.
 
-**EXCEPTIONS:**
+- **response** (*HasCollectionResponse*)
 
-- **StatusCode**
+    - **Has** (*bool*)
 
-    Check `status.Code()` and `status.Message()` for error details.
+        Get whether the collection exists or not.
+
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    Failures are reported through the returned [Status](./Client-Status). The SDK converts internal exceptions into a non-OK [Status](./Client-Status); public API calls do not throw. Inspect `status.IsOk()` and `status.Message()` for failure details. See [Status](./Client-Status).
 
 ## Example\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -86,5 +97,5 @@ status = client->HasCollection(
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-std::cout << "Collection exists: " << response.HasCollection() << std::endl;
+std::cout << "Collection exists: " << response.Has() << std::endl;
 ```

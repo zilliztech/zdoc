@@ -1,13 +1,13 @@
 ---
-title: "CollectionDesc | Cloud"
+title: "CollectionDesc | C++"
 slug: /cpp/cpp/Collections-CollectionDesc
 sidebar_label: "CollectionDesc"
 beta: false
 added_since: v2.6.1
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "This class represents the full schema and runtime metadata of a collection. It is returned by calling `Desc()` on a `DescribeCollectionResponse` object. | Cloud"
+description: "This class represents the full schema and runtime metadata of a collection. It is returned by calling `Desc()` on a `DescribeCollectionResponse` object. | C++"
 type: docx
 token: QZ7hdS2KRofUiYx9c8TcMXkknPc
 sidebar_position: 9
@@ -25,14 +25,11 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # CollectionDesc
 
 This class represents the full schema and runtime metadata of a collection. It is returned by calling `Desc()` on a `DescribeCollectionResponse` object.
 
-```c++
+```cpp
 const CollectionDesc& desc = response.Desc();
 ```
 
@@ -56,7 +53,7 @@ const CollectionDesc& desc = response.Desc();
 
 - `const CollectionSchema& Schema() const`
 
-    Schema of the collection, including field definitions and dynamic field settings. For details see CollectionSchema.
+    Schema of the collection, including field definitions and dynamic field settings. For details see [CollectionSchema](./Collections-CollectionSchema).
 
 - `int64_t ID() const`
 
@@ -78,9 +75,25 @@ const CollectionDesc& desc = response.Desc();
 
     Collection-level properties as key-value pairs (e.g., TTL settings).
 
+- `const std::string& ExternalSource() const`
+
+    The external data source of the collection, for external collections.
+
+- `const nlohmann::json& ExternalSpec() const`
+
+    The external file specification of the collection, for external collections.
+
+- `ConsistencyLevel GetConsistencyLevel() const`
+
+    The consistency level of the collection.
+
+- `int64_t NumPartitions() const`
+
+    Number of partitions of the collection. Only valid when the collection is created with a partition key.
+
 ## Example\{#example}
 
-```c++
+```cpp
 #include <milvus/MilvusClientV2.h>
 using namespace milvus;
 
