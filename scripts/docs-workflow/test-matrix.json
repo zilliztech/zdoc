@@ -1897,6 +1897,27 @@
       "reason": "The PR-comment adjudication executor turns a human's decision into a deterministic commit on a shared-docs candidate branch, so its identity predicates, revision binding, file-level revert with a build proof, surgical manual.yaml registration, append-only ledger and idempotency are all contract surfaces. The gate workflow and its internal reusable writer ride the same area: the workflow decides who may adjudicate and the reusable joins the scheduled lane's per-group lock. The core schema (packages/docs-tooling/src/shared-docs/**) is covered by the shared-docs area; this entry pins the node-level executor suite and the two staging suites that write the snapshot."
     },
     {
+      "id": "shared-docs-cloud-page-registration",
+      "paths": [
+        "scripts/docs-workflow/shared-docs-cloud-pages-register.js",
+        "scripts/docs-workflow/shared-docs-cloud-pages-register.test.js",
+        ".github/workflows/shared-docs-cloud-pages-register.yml"
+      ],
+      "focusedTests": [
+        "pnpm test:shared-docs",
+        "node --test scripts/docs-workflow/shared-docs-cloud-pages-register.test.js",
+        "node --test scripts/docs-workflow/shared-docs-adjudicate-proposals.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm typecheck",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Decision D4's post-merge safety net. A merged cloud-pages PR may carry a build-validated new page whose manual.yaml registration never landed; the validating build fails closed on that orphan, but a merge that bypassed it must still be repaired. The reconciliation lane reads the committed cloud-pages-adjudication.json, registers only new_page items whose content file exists and whose page is absent from cloud_pages, and opens one registration PR per group with the same byte-exact insertion the adjudication executor uses. The script never edits content/, never renames a page, and never pushes master; the workflow is the only writer and uses the shared-docs PAT. Its contract tests pin plan-vs-stage behavior, the appended section on a group that never had one, conflict/missing-content/absent-snapshot no-ops, and malformed-snapshot wiring failure."
+    },
+    {
       "id": "shared-guides-upstream-update",
       "paths": [
         ".github/workflows/shared-guides-update.yml",

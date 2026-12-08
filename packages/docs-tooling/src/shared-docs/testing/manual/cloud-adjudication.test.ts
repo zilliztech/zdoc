@@ -351,8 +351,20 @@ it('keeps unrelated manual.yaml bytes while inserting and removing a registratio
   const appendedRemoved = removeCloudPageRegistration(appended.text, 'B.md')
   expect('text' in appendedRemoved && appendedRemoved.text).toBe(tail)
 
+  // A group that has never published a Cloud page gets the section appended: the first page of
+  // a manual (rust's global-cluster page) has no `cloud_pages:` block yet. Removing the entry
+  // takes the now-empty section with it, so the manual round-trips byte-exactly.
   const noSection = insertCloudPageRegistration('schema_version: 1\n', { logical: 'B.md', file: 'B.md', channel: 'next' })
-  expect('error' in noSection && noSection.error).toMatch(/no top-level `cloud_pages:` section/)
+  expect('text' in noSection).toBe(true)
+  if (!('text' in noSection)) return
+  expect(noSection.text).toBe('schema_version: 1\ncloud_pages:\n  B.md:\n    file: B.md\n    channel: next\n')
+  const noSectionRemoved = removeCloudPageRegistration(noSection.text, 'B.md')
+  expect('text' in noSectionRemoved && noSectionRemoved.removed && noSectionRemoved.text).toBe('schema_version: 1\n')
+  const noSectionAbsent = removeCloudPageRegistration('schema_version: 1\n', 'B.md')
+  expect('text' in noSectionAbsent && noSectionAbsent.removed === false && noSectionAbsent.text).toBe('schema_version: 1\n')
+  const inline = insertCloudPageRegistration('schema_version: 1\ncloud_pages: {A.md: {file: A.md}}\n',
+    { logical: 'B.md', file: 'B.md', channel: 'next' })
+  expect('error' in inline && inline.error).toMatch(/inline/)
   const badChannel = insertCloudPageRegistration(manual, { logical: 'B.md', file: 'B.md', channel: 'both' as never })
   expect('error' in badChannel && badChannel.error).toMatch(/channel must be one of/)
 })

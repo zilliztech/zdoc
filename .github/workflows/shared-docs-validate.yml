@@ -177,8 +177,13 @@ jobs:
           status=0
           : > "$RUNNER_TEMP/shared-docs-validation.log"
           while IFS= read -r group; do
+            # `--require-registered-content`: a manual group's `content/` may hold only files
+            # `cloud_pages` or `transforms` declare. A new-page draft staged before its
+            # `manual.yaml` registration is an orphan the build would otherwise ignore, so the
+            # required check stays red until the registration lands (human edit or `accept`).
             pnpm docs-tooling shared-docs build --shared-docs "shared-docs/$group" --repo "$RUNNER_TEMP/upstream/$group" \
-              --dev "$VALIDATION_DEV" --out "$RUNNER_TEMP/shared-docs-output/$group" >> "$RUNNER_TEMP/shared-docs-validation.log" 2>&1 || status=$?
+              --dev "$VALIDATION_DEV" --out "$RUNNER_TEMP/shared-docs-output/$group" --require-registered-content \
+              >> "$RUNNER_TEMP/shared-docs-validation.log" 2>&1 || status=$?
           done < "$RUNNER_TEMP/shared-docs-groups"
           cat "$RUNNER_TEMP/shared-docs-validation.log"
           node <<'NODE'
