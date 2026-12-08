@@ -318,3 +318,139 @@ test('P0 & P1 #5: loadLocalizedBundle/validateLocalizedPayload reject traversal 
   ])
   assert.throws(() => workflow.validateLocalizedPayload(payloadMap), /Unsafe localized fallback output path/)
 })
+
+test('generateLocalizedSources, finalizeLocalizedPublication, and validateLocalizedPublication handle multi-output publish pages and zero-drift reuse', async t => {
+  const fx = makeFixture(t)
+  writeRel(fx.master, 'config/guides/zh-CN/Variables.json', JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn' }))
+  writeRel(
+    fx.master,
+    'localized-docs/zh-CN/guides/pages/billing-multi/page.yaml',
+    `schema_version: 1
+mode: zh_only
+publish:
+  - manual: guides
+    path: tutorials/billing/billing-multi
+  - manual: guides-byoc
+    path: tutorials/billing/billing-multi
+metadata:
+  beta: PUBLIC
+`,
+  )
+  writeRel(
+    fx.master,
+    'localized-docs/zh-CN/guides/pages/billing-multi/source.md',
+    `# 计费多手册
+
+<include target="saas">
+SaaS 计费详情。
+</include>
+
+<include target="paas">
+BYOC 计费详情。
+</include>
+`,
+  )
+  const masterCommit = commitAll(fx.master, 'multi-output zh_only page')
+  const devCommit = fx.devCommit
+
+  const records = [
+    {
+      ...baseRecord('rec-multi', 'billing-multi', 'tutorials/billing/billing-multi'),
+      fields: {
+        ...baseRecord('rec-multi', 'billing-multi', 'tutorials/billing/billing-multi').fields,
+        Targets: ['zilliz.saas', 'zilliz.paas'],
+      },
+    },
+  ]
+
+  const out1 = path.join(fx.workspace, workflow.LOCALIZED_BUNDLE_ROOT)
+  const bundle1 = await workflow.generateLocalizedSources({
+    records,
+    repositoryRoot: fx.master,
+    baselineRoot: fx.baseline,
+    masterCommit,
+    devCommit,
+    out: out1,
+    runId: '601',
+  })
+  assert.equal(bundle1.outcomes.length, 1)
+  const outcome1 = bundle1.outcomes[0]
+  assert.equal(outcome1.status, 'success')
+  assert.equal(outcome1.outputs.length, 2)
+
+  const finalized = workflow.finalizeLocalizedPublication({
+    workspace: fx.workspace,
+    bundleRoot: out1,
+    masterSha: masterCommit,
+    devBaselineSha: devCommit,
+  })
+  assert.ok(finalized.outputPaths.includes('content/zh-CN/guides/tutorials/billing/billing-multi.md'))
+  assert.ok(finalized.outputPaths.includes('content/zh-CN/byoc/tutorials/billing/billing-multi.md'))
+
+  const saasWritten = fs.readFileSync(
+    path.join(fx.workspace, 'content/zh-CN/guides/tutorials/billing/billing-multi.md'),
+    'utf8',
+  )
+  const byocWritten = fs.readFileSync(
+    path.join(fx.workspace, 'content/zh-CN/byoc/tutorials/billing/billing-multi.md'),
+    'utf8',
+  )
+  assert.match(saasWritten, /title: "计费多手册 \| Cloud"/)
+  assert.match(saasWritten, /SaaS 计费详情/)
+  assert.doesNotMatch(saasWritten, /BYOC 计费详情/)
+  assert.match(byocWritten, /title: "计费多手册 \| BYOC"/)
+  assert.match(byocWritten, /BYOC 计费详情/)
+  assert.doesNotMatch(byocWritten, /SaaS 计费详情/)
+
+  const validated = workflow.validateLocalizedPublication({ workspace: fx.workspace })
+  assert.equal(validated.valid, true)
+
+  // Copy finalized state into baseline and verify zero-drift multi-output reuse
+  fs.cpSync(path.join(fx.workspace, 'content'), path.join(fx.baseline, 'content'), { recursive: true })
+  fs.cpSync(path.join(fx.workspace, 'generated'), path.join(fx.baseline, 'generated'), { recursive: true })
+  const out2 = path.join(fx.root, 'bundle-2')
+  const bundle2 = await workflow.generateLocalizedSources({
+    records,
+    repositoryRoot: fx.master,
+    baselineRoot: fx.baseline,
+    masterCommit,
+    devCommit,
+    out: out2,
+    runId: '602',
+  })
+  assert.equal(bundle2.outcomes[0].status, 'reused')
+  assert.equal(bundle2.outcomes[0].outputs.length, 2)
+
+  // stageLocalizedFallbacksForAssembly stages BOTH success and reused publish outputs
+  // into tmp/docs-tooling/zh-CN/{guides,guides-byoc}, creating guides-byoc dirs automatically.
+  const stageWorkspace = path.join(fx.root, 'stage-workspace')
+  fs.mkdirSync(stageWorkspace, { recursive: true })
+  const stageResult1 = workflow.stageLocalizedFallbacksForAssembly({
+    workspace: stageWorkspace,
+    bundleRoot: out1,
+    masterSha: masterCommit,
+    devBaselineSha: devCommit,
+  })
+  assert.deepEqual(stageResult1.staged, [
+    'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials/billing/billing-multi.md',
+    'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/billing/billing-multi.md',
+  ])
+  assert.match(
+    fs.readFileSync(path.join(stageWorkspace, stageResult1.staged[0]), 'utf8'),
+    /BYOC 计费详情/,
+  )
+  assert.match(
+    fs.readFileSync(path.join(stageWorkspace, stageResult1.staged[1]), 'utf8'),
+    /SaaS 计费详情/,
+  )
+
+  const stageWorkspaceReused = path.join(fx.root, 'stage-workspace-reused')
+  fs.mkdirSync(stageWorkspaceReused, { recursive: true })
+  const stageResult2 = workflow.stageLocalizedFallbacksForAssembly({
+    workspace: stageWorkspaceReused,
+    bundleRoot: out2,
+    masterSha: masterCommit,
+    devBaselineSha: devCommit,
+  })
+  assert.deepEqual(stageResult2.staged, stageResult1.staged)
+})

@@ -82,6 +82,21 @@ function validateSourceCompleteness({ manual, buildEnv, rootToken, sourceDir, sn
             page: record.localized_page.page,
             page_url: pageUrl,
           })
+          if (Array.isArray(record.localized_page?.publish) && record.localized_page.publish.length > 0) {
+            if (!Array.isArray(receipt.outputs) || receipt.outputs.length === 0) {
+              throw new Error('localized receipt missing outputs for declared publish targets')
+            }
+            for (const target of record.localized_page.publish) {
+              const expectedPrefix = target.manual === 'guides-byoc' ? 'content/zh-CN/byoc/' : 'content/zh-CN/guides/'
+              const normalizedStem = `${expectedPrefix}${target.path}`
+              const matched = receipt.outputs.find(out =>
+                out.manual === target.manual && (out.path === `${normalizedStem}.md` || out.path === `${normalizedStem}.mdx`),
+              )
+              if (!matched) {
+                throw new Error(`localized receipt missing output for publish target ${target.manual}:${target.path}`)
+              }
+            }
+          }
           result.validCanonicalSources++
         } catch (error) { result.identityErrors.push(`localized receipt ${record.localized_page?.page_url || record.record_id}: ${error.message}`) }
         continue

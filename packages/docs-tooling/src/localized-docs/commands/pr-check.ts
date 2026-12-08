@@ -1,5 +1,11 @@
-import { lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises'
-import { dirname, join, resolve } from 'node:path'
+import { execFile } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { lstat, mkdir, mkdtemp, readdir, readFile, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises'
+import { dirname, join, relative, resolve } from 'node:path'
+import { promisify } from 'node:util'
+import { verifyImageUrlsReachable, type FetchLike } from '../../cloud-docs/adapters/image-reachability.ts'
+import { findForbiddenImageFiles, validateMarkdownImages } from '../../cloud-docs/core/images.ts'
+import { filterCodeVariants } from '../adapters/code-variant-filter.ts'
 import {
   pathsOverlap,
   readLocalizedGroup,
@@ -17,23 +23,38 @@ import type { ReviewTodosResult } from '../core/review-gate.ts'
 import type { AdaptedLocalizedPage, LocalizedDocsError } from '../core/types.ts'
 import { formatDiagnostic, localizedError } from '../core/types.ts'
 
+const execFileAsync = promisify(execFile)
+
+export const LEGACY_ZH_CN_IMAGE_ORIGINS: readonly string[] = [
+  'https://zdoc-images.oss-cn-hangzhou.aliyuncs.com',
+]
+
 export interface PrCheckOptions {
   root: string
+  base?: string
+  head?: string
   pages?: readonly string[]
   prBodyFile?: string
   previewOut?: string
   requireReviewTodos?: boolean
   sharedConfig?: string
   repositoryRoot?: string
+  fork?: boolean
+  imageBedUrl?: string
+  allowedImageOrigins?: string[]
+  skipImageReachability?: boolean
+  fetchImpl?: FetchLike
+  json?: boolean
 }
 
 export interface PrCheckPageSummary {
   pageId: string
-  status: 'ready' | 'pending-initial-translation' | 'paused'
+  status: 'ready' | 'zh-only-ready' | 'pending-initial-translation' | 'paused'
   components?: string[]
   uiTagCount?: number
   currentHeadingCount?: number
   nextHeadingCount?: number
+  imageUrls?: string[]
   previewFiles?: {
     current: string
     next: string
@@ -46,6 +67,7 @@ export interface PrCheckReport {
   root: string
   skipped_reason?: 'root-missing' | 'no-pages'
   pages: PrCheckPageSummary[]
+  checkedImageUrls?: string[]
   review_todos?: {
     checked: boolean
     has_block: boolean
@@ -70,12 +92,26 @@ function readFlagValue(argv: readonly string[], index: number, flag: string): st
   return value
 }
 
+function splitPageArg(value: string): string[] {
+  return value
+    .split(',')
+    .map(part => part.trim())
+    .filter(Boolean)
+}
+
 export function parsePrCheckArgs(argv: string[]): PrCheckOptions {
   let root: string | undefined
+  let base: string | undefined
+  let head: string | undefined
   let sharedConfig: string | undefined
   let prBodyFile: string | undefined
   let previewOut: string | undefined
   let requireReviewTodos = false
+  let fork = false
+  let imageBedUrl: string | undefined
+  const allowedImageOrigins: string[] = []
+  let skipImageReachability = false
+  let json = false
   const pages: string[] = []
   const seenPages = new Set<string>()
 
@@ -91,6 +127,18 @@ export function parsePrCheckArgs(argv: string[]): PrCheckOptions {
         i += 1
         break
       }
+      case '--base': {
+        if (base !== undefined) throw new Error('Duplicate option: --base')
+        base = readFlagValue(argv, i, '--base')
+        i += 1
+        break
+      }
+      case '--head': {
+        if (head !== undefined) throw new Error('Duplicate option: --head')
+        head = readFlagValue(argv, i, '--head')
+        i += 1
+        break
+      }
       case '--shared-config': {
         if (sharedConfig !== undefined) throw new Error('Duplicate option: --shared-config')
         sharedConfig = readFlagValue(argv, i, '--shared-config')
@@ -98,10 +146,11 @@ export function parsePrCheckArgs(argv: string[]): PrCheckOptions {
         break
       }
       case '--page': {
-        const pageId = readFlagValue(argv, i, '--page')
-        if (!seenPages.has(pageId)) {
-          seenPages.add(pageId)
-          pages.push(pageId)
+        for (const pageId of splitPageArg(readFlagValue(argv, i, '--page'))) {
+          if (!seenPages.has(pageId)) {
+            seenPages.add(pageId)
+            pages.push(pageId)
+          }
         }
         i += 1
         break
@@ -123,6 +172,29 @@ export function parsePrCheckArgs(argv: string[]): PrCheckOptions {
         requireReviewTodos = true
         break
       }
+      case '--fork': {
+        fork = true
+        break
+      }
+      case '--image-bed-url': {
+        if (imageBedUrl !== undefined) throw new Error('Duplicate option: --image-bed-url')
+        imageBedUrl = readFlagValue(argv, i, '--image-bed-url')
+        i += 1
+        break
+      }
+      case '--allowed-image-origin': {
+        allowedImageOrigins.push(readFlagValue(argv, i, '--allowed-image-origin'))
+        i += 1
+        break
+      }
+      case '--skip-image-reachability': {
+        skipImageReachability = true
+        break
+      }
+      case '--json': {
+        json = true
+        break
+      }
       default:
         throw new Error(`Unknown localized-docs pr-check option: ${arg}`)
     }
@@ -137,12 +209,170 @@ export function parsePrCheckArgs(argv: string[]): PrCheckOptions {
 
   return {
     root,
+    ...(base !== undefined ? { base } : {}),
+    ...(head !== undefined ? { head } : {}),
     ...(sharedConfig !== undefined ? { sharedConfig } : {}),
     ...(pages.length > 0 ? { pages } : {}),
     ...(prBodyFile !== undefined ? { prBodyFile } : {}),
     ...(previewOut !== undefined ? { previewOut } : {}),
     ...(requireReviewTodos ? { requireReviewTodos: true } : {}),
+    ...(fork ? { fork: true } : {}),
+    ...(imageBedUrl !== undefined ? { imageBedUrl } : {}),
+    ...(allowedImageOrigins.length > 0 ? { allowedImageOrigins } : {}),
+    ...(skipImageReachability ? { skipImageReachability: true } : {}),
+    ...(json ? { json: true } : {}),
   }
+}
+
+function isForkFromEventEnv(): boolean {
+  const eventPath = process.env.GITHUB_EVENT_PATH
+  if (!eventPath || !existsSync(eventPath)) return false
+  try {
+    const payload = JSON.parse(readFileSync(eventPath, 'utf8')) as {
+      pull_request?: { head?: { repo?: { fork?: boolean } } }
+    }
+    return payload.pull_request?.head?.repo?.fork === true
+  } catch {
+    return false
+  }
+}
+
+function assertSafeGitRef(ref: string, label: string): void {
+  if (!ref || ref.startsWith('-') || /[\0\r\n\s]/.test(ref)) {
+    throw new Error(`Unsafe ${label} ref: ${ref}`)
+  }
+}
+
+async function resolveComparisonBase(repoRoot: string, base: string, head?: string): Promise<string> {
+  assertSafeGitRef(base, '--base')
+  if (head) {
+    assertSafeGitRef(head, '--head')
+    try {
+      const { stdout } = await execFileAsync('git', ['merge-base', base, head], {
+        cwd: repoRoot,
+        encoding: 'utf8',
+      })
+      const trimmed = stdout.trim()
+      if (trimmed) return trimmed
+    } catch {
+      // Fall back to explicit base ref when merge-base cannot be computed.
+    }
+  }
+  return base
+}
+
+async function readGitFileAtRef(
+  repoRoot: string,
+  ref: string,
+  repoRelativePath: string,
+): Promise<string | undefined> {
+  const gitPath = repoRelativePath.replace(/\\/g, '/')
+  try {
+    const { stdout } = await execFileAsync('git', ['show', `${ref}:${gitPath}`], {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      maxBuffer: 32 * 1024 * 1024,
+    })
+    return stdout
+  } catch (error) {
+    const stderr = (error as { stderr?: string }).stderr ?? ''
+    if (
+      stderr.includes('does not exist in') ||
+      stderr.includes('exists on disk, but not in') ||
+      stderr.includes('Path ') ||
+      stderr.includes('not a valid object name')
+    ) {
+      return undefined
+    }
+    throw error
+  }
+}
+
+async function collectRelativeFilesSafe(dir: string, realBase: string, prefix = ''): Promise<string[]> {
+  const results: string[] = []
+  const entries = await readdir(dir, { withFileTypes: true })
+  for (const entry of entries) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name
+    const fullPath = join(dir, entry.name)
+    const stat = await lstat(fullPath)
+    if (stat.isSymbolicLink()) continue
+    const resolved = await realpath(fullPath)
+    if (!withinPath(realBase, resolved)) continue
+    if (stat.isDirectory()) {
+      results.push(...(await collectRelativeFilesSafe(fullPath, realBase, rel)))
+    } else if (stat.isFile()) {
+      results.push(rel)
+    }
+  }
+  return results.sort()
+}
+
+function inferRepositoryRoot(rootPath: string, explicitRepositoryRoot?: string): string {
+  if (explicitRepositoryRoot) return resolve(explicitRepositoryRoot)
+  let current = resolve(rootPath)
+  for (let i = 0; i < 6; i += 1) {
+    if (existsSync(join(current, '.git')) || existsSync(join(current, 'package.json'))) {
+      return current
+    }
+    const parent = dirname(current)
+    if (parent === current) break
+    current = parent
+  }
+  return resolve(process.cwd())
+}
+
+async function scanConfigZhCnDirectory(
+  repoRoot: string,
+  configDir: string,
+  imageAllowlist: { imageBedUrl?: string; allowedOrigins?: readonly string[] },
+  comparisonBase: string | undefined,
+): Promise<{ errors: LocalizedDocsError[]; addedImageUrls: string[] }> {
+  const errors: LocalizedDocsError[] = []
+  const addedImageUrls: string[] = []
+  if (!existsSync(configDir)) return { errors, addedImageUrls }
+
+  const stat = await lstat(configDir)
+  if (stat.isSymbolicLink() || !stat.isDirectory()) return { errors, addedImageUrls }
+
+  const realConfigDir = await realpath(configDir)
+  const relPrefix = relative(repoRoot, realConfigDir).replace(/\\/g, '/')
+  const files = await collectRelativeFilesSafe(realConfigDir, realConfigDir)
+  const prefixedFiles = files.map(f => (relPrefix && !relPrefix.startsWith('..') ? `${relPrefix}/${f}` : f))
+  errors.push(...findForbiddenImageFiles(prefixedFiles))
+
+  for (const file of files) {
+    if (!file.startsWith('fragments/') || !/\.md$/i.test(file)) continue
+    const absFile = join(realConfigDir, file)
+    const repoRel = relPrefix && !relPrefix.startsWith('..') ? `${relPrefix}/${file}` : file
+    const text = await readFile(absFile, 'utf8')
+    const imgCheck = validateMarkdownImages(text, {
+      site: 'zh-CN',
+      ...imageAllowlist,
+      context: { file: repoRel },
+      allowTemplateVariables: true,
+    })
+    errors.push(...imgCheck.errors)
+
+    let baseUrls = new Set<string>()
+    if (comparisonBase && relPrefix && !relPrefix.startsWith('..')) {
+      const baseText = await readGitFileAtRef(repoRoot, comparisonBase, repoRel)
+      if (baseText !== undefined) {
+        const baseImgCheck = validateMarkdownImages(baseText, {
+          site: 'zh-CN',
+          ...imageAllowlist,
+          allowTemplateVariables: true,
+        })
+        baseUrls = new Set(baseImgCheck.urls)
+      }
+    }
+    for (const url of imgCheck.urls) {
+      if (!comparisonBase || !baseUrls.has(url)) {
+        addedImageUrls.push(url)
+      }
+    }
+  }
+
+  return { errors, addedImageUrls }
 }
 
 async function readSafePrBodyFile(prBodyFile: string): Promise<string> {
@@ -316,8 +546,45 @@ export async function runPrCheck(
 
     const prBodyText = options.prBodyFile !== undefined ? await readSafePrBodyFile(options.prBodyFile) : undefined
 
+    const rawRepoRoot = inferRepositoryRoot(resolvedRoot, options.repositoryRoot)
+    const repoRoot = await realpath(rawRepoRoot).catch(() => rawRepoRoot)
+    const comparisonBase = options.base
+      ? await resolveComparisonBase(repoRoot, options.base, options.head)
+      : undefined
+    const isFork = options.fork === true || isForkFromEventEnv()
+
+    const imageBedUrl = options.imageBedUrl ?? ((process.env.ZH_CN_IMAGE_BED_URL || process.env.IMAGE_BED_URL) || undefined)
+    const imageAllowlist = {
+      ...(imageBedUrl ? { imageBedUrl } : {}),
+      allowedOrigins: [...LEGACY_ZH_CN_IMAGE_ORIGINS, ...(options.allowedImageOrigins ?? [])],
+    }
+
+    const configZhCnDir = options.sharedConfig ? resolve(options.sharedConfig) : resolve(repoRoot, 'config/guides/zh-CN')
+    const configScan = await scanConfigZhCnDirectory(repoRoot, configZhCnDir, imageAllowlist, comparisonBase)
+    const urlsToCheckReachability = new Set<string>(configScan.addedImageUrls)
+
     const rootState = await checkRootState(resolvedRoot)
     if (rootState === 'missing') {
+      const missingErrors: LocalizedDocsError[] = [...configScan.errors]
+      if (isFork && missingErrors.some(err => err.code === 'CLOUD_LOCAL_IMAGE_FORBIDDEN')) {
+        const firstLocal = missingErrors.find(err => err.code === 'CLOUD_LOCAL_IMAGE_FORBIDDEN')!
+        missingErrors.push(
+          localizedError(
+            'CLOUD_FORK_IMAGE_OFFLOAD_UNSUPPORTED',
+            'Fork PRs cannot run the image offload bot because repository secrets are unavailable. Submit this PR from a branch in zilliztech/zdoc or upload images to Aliyun OSS and use HTTPS URLs.',
+            { file: firstLocal.file, page: firstLocal.page },
+            firstLocal.line,
+          ),
+        )
+      }
+      let checkedImageUrls: string[] = []
+      if (!options.skipImageReachability && urlsToCheckReachability.size > 0) {
+        const reachability = await verifyImageUrlsReachable([...urlsToCheckReachability], {
+          fetchImpl: options.fetchImpl,
+        })
+        checkedImageUrls = reachability.checked
+        missingErrors.push(...reachability.errors)
+      }
       const todoResult =
         prBodyText !== undefined
           ? evaluateReviewTodos(prBodyText, {
@@ -326,16 +593,22 @@ export async function runPrCheck(
             })
           : undefined
       const todoErrors = todoResult?.errors ?? []
+      const allMissingErrors = [...missingErrors, ...todoErrors]
       const report: PrCheckReport = {
         schema_version: 1,
-        ok: todoErrors.length === 0,
+        ok: allMissingErrors.length === 0,
         root: resolvedRoot,
         skipped_reason: 'root-missing',
         pages: [],
+        ...(checkedImageUrls.length > 0 ? { checkedImageUrls } : {}),
         ...(todoResult ? { review_todos: formatReviewTodosReport(todoResult) } : {}),
-        errors: todoErrors,
+        errors: allMissingErrors,
       }
-      write(`Localized docs root does not exist (${resolvedRoot}); skipping pr-check.\n`)
+      if (options.json) {
+        write(`${JSON.stringify(report, null, 2)}\n`)
+      } else {
+        write(`Localized docs root does not exist (${resolvedRoot}); skipping pr-check.\n`)
+      }
       if (resolvedOut) {
         await writePreviewArtifacts({
           resolvedOut,
@@ -344,9 +617,11 @@ export async function runPrCheck(
           report,
         })
       }
-      if (todoErrors.length > 0) {
-        for (const err of todoErrors) {
-          writeError(`${formatDiagnostic(err)}\n`)
+      if (allMissingErrors.length > 0) {
+        if (!options.json) {
+          for (const err of allMissingErrors) {
+            writeError(`${formatDiagnostic(err)}\n`)
+          }
         }
         return 1
       }
@@ -355,7 +630,7 @@ export async function runPrCheck(
 
     let group: ReadLocalizedGroupResult
     let selectedPages: ReadPageEntry[] = []
-    const contentErrors: LocalizedDocsError[] = []
+    const contentErrors: LocalizedDocsError[] = [...configScan.errors]
 
     if (options.pages && options.pages.length > 0) {
       let firstGroup: ReadLocalizedGroupResult | undefined
@@ -404,6 +679,10 @@ export async function runPrCheck(
       contentErrors.push(...group.errors)
     }
 
+    const rootFiles = await collectRelativeFilesSafe(group.realRoot, group.realRoot)
+    const nonPageRootFiles = rootFiles.filter(file => !file.startsWith('pages/'))
+    contentErrors.push(...findForbiddenImageFiles(nonPageRootFiles))
+
     if (resolvedOut) {
       if (pathsOverlap(resolvedOut, group.realRoot)) {
         throw new Error(`Preview output directory must not overlap localized-docs root: ${resolvedOut}`)
@@ -418,6 +697,15 @@ export async function runPrCheck(
     }
 
     if (selectedPages.length === 0 && contentErrors.length === 0) {
+      let checkedImageUrls: string[] = []
+      if (!options.skipImageReachability && urlsToCheckReachability.size > 0) {
+        const reachability = await verifyImageUrlsReachable([...urlsToCheckReachability], {
+          fetchImpl: options.fetchImpl,
+        })
+        checkedImageUrls = reachability.checked
+        contentErrors.push(...reachability.errors)
+      }
+
       const todoResult =
         prBodyText !== undefined
           ? evaluateReviewTodos(prBodyText, {
@@ -426,16 +714,22 @@ export async function runPrCheck(
             })
           : undefined
       const todoErrors = todoResult?.errors ?? []
+      const allEmptyErrors = [...contentErrors, ...todoErrors]
       const report: PrCheckReport = {
         schema_version: 1,
-        ok: todoErrors.length === 0,
+        ok: allEmptyErrors.length === 0,
         root: group.realRoot,
         skipped_reason: 'no-pages',
         pages: [],
+        ...(checkedImageUrls.length > 0 ? { checkedImageUrls } : {}),
         ...(todoResult ? { review_todos: formatReviewTodosReport(todoResult) } : {}),
-        errors: todoErrors,
+        errors: allEmptyErrors,
       }
-      write(`No localized pages found under ${resolvedRoot}; skipping pr-check.\n`)
+      if (options.json) {
+        write(`${JSON.stringify(report, null, 2)}\n`)
+      } else {
+        write(`No localized pages found under ${resolvedRoot}; skipping pr-check.\n`)
+      }
       if (resolvedOut) {
         await writePreviewArtifacts({
           resolvedOut,
@@ -445,9 +739,11 @@ export async function runPrCheck(
           report,
         })
       }
-      if (todoErrors.length > 0) {
-        for (const err of todoErrors) {
-          writeError(`${formatDiagnostic(err)}\n`)
+      if (allEmptyErrors.length > 0) {
+        if (!options.json) {
+          for (const err of allEmptyErrors) {
+            writeError(`${formatDiagnostic(err)}\n`)
+          }
         }
         return 1
       }
@@ -464,12 +760,12 @@ export async function runPrCheck(
 
     for (const page of selectedPages) {
       if (page.lifecycleState === 'pending-initial-translation') {
-        write(`[${page.pageId}] status: pending-initial-translation\n`)
+        if (!options.json) write(`[${page.pageId}] status: pending-initial-translation\n`)
         pageSummaries.push({ pageId: page.pageId, status: 'pending-initial-translation' })
         continue
       }
       if (page.lifecycleState === 'paused') {
-        write(`[${page.pageId}] status: paused\n`)
+        if (!options.json) write(`[${page.pageId}] status: paused\n`)
         pageSummaries.push({ pageId: page.pageId, status: 'paused' })
         continue
       }
@@ -509,65 +805,126 @@ export async function runPrCheck(
         )
       }
 
-      const assembled = await assembleLocalizedPage({
-        pageId: page.pageId,
-        sourceMd: page.sourceMdText!,
-        groupVariables: group.variables,
-        pageConfig: page.config,
-        context: { file: `pages/${page.pageId}/source.md`, page: page.pageId },
-        preprocessAdapter,
-        mdxAdapter: localizedMdxAdapter,
+      const pageContext = { file: `pages/${page.pageId}/source.md`, page: page.pageId }
+      const rawImageCheck = validateMarkdownImages(page.sourceMdText!, {
+        site: 'zh-CN',
+        ...imageAllowlist,
+        context: pageContext,
+        allowTemplateVariables: true,
       })
+      pageErrors.push(...rawImageCheck.errors)
 
-      if ('errors' in assembled) {
-        pageErrors.push(...assembled.errors)
-        contentErrors.push(...pageErrors)
-        continue
+      const relSourceMd = relative(repoRoot, join(group.realRoot, 'pages', page.pageId, 'source.md')).replace(/\\/g, '/')
+      let baseImageUrls = new Set<string>()
+      if (comparisonBase && !relSourceMd.startsWith('..')) {
+        const baseSourceText = await readGitFileAtRef(repoRoot, comparisonBase, relSourceMd)
+        if (baseSourceText !== undefined) {
+          const baseImageCheck = validateMarkdownImages(baseSourceText, {
+            site: 'zh-CN',
+            ...imageAllowlist,
+            allowTemplateVariables: true,
+          })
+          baseImageUrls = new Set(baseImageCheck.urls)
+        }
+      }
+      for (const url of rawImageCheck.urls) {
+        if (!comparisonBase || !baseImageUrls.has(url)) {
+          urlsToCheckReachability.add(url)
+        }
       }
 
-      const pageContext = { file: `pages/${page.pageId}/source.md`, page: page.pageId }
-      const projection = projectDualChannelMdx(assembled.mdx, pageContext)
-      pageErrors.push(...projection.errors)
+      const manualsToValidate = page.config.publish?.length
+        ? page.config.publish.map(target => target.manual)
+        : [page.config.en_source?.manual ?? 'guides']
+      const primaryManual = manualsToValidate.includes('guides') ? 'guides' : manualsToValidate[0]
 
-      for (const view of ['current', 'next'] as const) {
-        const viewMdx = projection[view].mdx
-        const viewLines = viewMdx.split('\n')
-        const adaptedView: AdaptedLocalizedPage = {
-          markdown: viewMdx,
-          components: assembled.components,
-          provenance: {
-            inputLines: viewLines,
-            outputLines: viewLines.map((_, idx) => idx + 1),
-          },
+      let primaryAssembled: Awaited<ReturnType<typeof assembleLocalizedPage>> | undefined
+      let primaryProjection: ReturnType<typeof projectDualChannelMdx> | undefined
+      const pageImageUrls = new Set<string>(rawImageCheck.urls)
+
+      for (const manual of manualsToValidate) {
+        const assembled = await assembleLocalizedPage({
+          pageId: page.pageId,
+          sourceMd: page.sourceMdText!,
+          groupVariables: group.variables,
+          pageConfig: page.config,
+          manual,
+          context: pageContext,
+          preprocessAdapter,
+          mdxAdapter: localizedMdxAdapter,
+          filterCodeVariants,
+        })
+
+        if ('errors' in assembled) {
+          pageErrors.push(...assembled.errors)
+          continue
         }
-        const viewResult = await localizedMdxAdapter.toMdx(adaptedView, pageContext)
-        if ('errors' in viewResult) {
-          for (const err of viewResult.errors) {
-            pageErrors.push({
-              ...err,
-              message: `[${view} channel] ${err.message}`,
-            })
+
+        const compiledImageCheck = validateMarkdownImages(assembled.mdx, {
+          site: 'zh-CN',
+          ...imageAllowlist,
+          context: pageContext,
+        })
+        pageErrors.push(...compiledImageCheck.errors)
+        for (const url of compiledImageCheck.urls) {
+          pageImageUrls.add(url)
+          if (!comparisonBase || !baseImageUrls.has(url)) {
+            urlsToCheckReachability.add(url)
           }
         }
+
+        const projection = projectDualChannelMdx(assembled.mdx, pageContext)
+        pageErrors.push(...projection.errors)
+
+        for (const view of ['current', 'next'] as const) {
+          const viewMdx = projection[view].mdx
+          const viewLines = viewMdx.split('\n')
+          const adaptedView: AdaptedLocalizedPage = {
+            markdown: viewMdx,
+            components: assembled.components,
+            provenance: {
+              inputLines: viewLines,
+              outputLines: viewLines.map((_, idx) => idx + 1),
+            },
+          }
+          const viewResult = await localizedMdxAdapter.toMdx(adaptedView, pageContext)
+          if ('errors' in viewResult) {
+            for (const err of viewResult.errors) {
+              pageErrors.push({
+                ...err,
+                message: `[${manual}/${view} channel] ${err.message}`,
+              })
+            }
+          }
+        }
+
+        if (manual === primaryManual) {
+          primaryAssembled = assembled
+          primaryProjection = projection
+        }
       }
 
-      if (pageErrors.length > 0) {
+      if (pageErrors.length > 0 || !primaryAssembled || 'errors' in primaryAssembled || !primaryProjection) {
         contentErrors.push(...pageErrors)
         continue
       }
+
+      const pageStatus: PrCheckPageSummary['status'] =
+        page.lifecycleState === 'zh-only-ready' ? 'zh-only-ready' : 'ready'
 
       previewPages.push({
         pageId: page.pageId,
-        currentMdx: projection.current.mdx,
-        nextMdx: projection.next.mdx,
+        currentMdx: primaryProjection.current.mdx,
+        nextMdx: primaryProjection.next.mdx,
       })
       pageSummaries.push({
         pageId: page.pageId,
-        status: 'ready',
-        components: assembled.components,
-        uiTagCount: assembled.uiTags.length,
-        currentHeadingCount: projection.current.headings.length,
-        nextHeadingCount: projection.next.headings.length,
+        status: pageStatus,
+        components: primaryAssembled.components,
+        uiTagCount: primaryAssembled.uiTags.length,
+        currentHeadingCount: primaryProjection.current.headings.length,
+        nextHeadingCount: primaryProjection.next.headings.length,
+        imageUrls: [...pageImageUrls].sort(),
         ...(resolvedOut
           ? {
               previewFiles: {
@@ -577,9 +934,32 @@ export async function runPrCheck(
             }
           : {}),
       })
-      write(
-        `[${page.pageId}] status: ready (uiTags=${assembled.uiTags.length}, components=${assembled.components.join(',') || 'none'}, currentHeadings=${projection.current.headings.length}, nextHeadings=${projection.next.headings.length})\n`,
+      if (!options.json) {
+        write(
+          `[${page.pageId}] status: ${pageStatus} (uiTags=${primaryAssembled.uiTags.length}, components=${primaryAssembled.components.join(',') || 'none'}, currentHeadings=${primaryProjection.current.headings.length}, nextHeadings=${primaryProjection.next.headings.length})\n`,
+        )
+      }
+    }
+
+    if (isFork && contentErrors.some(err => err.code === 'CLOUD_LOCAL_IMAGE_FORBIDDEN')) {
+      const firstLocal = contentErrors.find(err => err.code === 'CLOUD_LOCAL_IMAGE_FORBIDDEN')!
+      contentErrors.push(
+        localizedError(
+          'CLOUD_FORK_IMAGE_OFFLOAD_UNSUPPORTED',
+          'Fork PRs cannot run the image offload bot because repository secrets are unavailable. Submit this PR from a branch in zilliztech/zdoc or upload images to Aliyun OSS and use HTTPS URLs.',
+          { file: firstLocal.file, page: firstLocal.page },
+          firstLocal.line,
+        ),
       )
+    }
+
+    let checkedImageUrls: string[] = []
+    if (!options.skipImageReachability && urlsToCheckReachability.size > 0) {
+      const reachability = await verifyImageUrlsReachable([...urlsToCheckReachability], {
+        fetchImpl: options.fetchImpl,
+      })
+      checkedImageUrls = reachability.checked
+      contentErrors.push(...reachability.errors)
     }
 
     const todoResult =
@@ -597,6 +977,7 @@ export async function runPrCheck(
       ok: allErrors.length === 0,
       root: group.realRoot,
       pages: pageSummaries,
+      ...(checkedImageUrls.length > 0 ? { checkedImageUrls } : {}),
       ...(todoResult ? { review_todos: formatReviewTodosReport(todoResult) } : {}),
       errors: allErrors,
     }
@@ -609,6 +990,11 @@ export async function runPrCheck(
         pages: previewPages,
         report,
       })
+    }
+
+    if (options.json) {
+      write(`${JSON.stringify(report, null, 2)}\n`)
+      return allErrors.length > 0 ? 1 : 0
     }
 
     if (allErrors.length > 0) {

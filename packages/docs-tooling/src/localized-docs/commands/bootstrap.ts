@@ -14,6 +14,7 @@ import {
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { isCommit } from '../../shared-docs/core/yaml.ts'
+import { filterCodeVariants } from '../adapters/code-variant-filter.ts'
 import { loadLocalizedContractSupport } from '../adapters/contract.ts'
 import { readVerifiedEnSnapshot } from '../adapters/en-reader.ts'
 import {
@@ -566,6 +567,7 @@ export async function runBootstrap(
           context: { file: `pages/${output.pageId}/source.md`, page: output.pageId },
           preprocessAdapter,
           mdxAdapter: localizedMdxAdapter,
+          filterCodeVariants,
         })
 
         if ('errors' in assembled) {

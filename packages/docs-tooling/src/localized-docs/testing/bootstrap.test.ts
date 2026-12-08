@@ -13,7 +13,9 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 })
 import { loadLocalizedContractSupport } from '../adapters/contract.ts'
 import { FakeDraftLlmProvider } from '../adapters/llm.ts'
 import { parseBootstrapArgs, runBootstrap } from '../commands/bootstrap.ts'

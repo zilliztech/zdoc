@@ -81,3 +81,140 @@ test('Chinese table render uses the site-owned media manifest', () => {
   assert.equal(fs.readFileSync(path.join(owned, 'install.md'), 'utf8'), 'install')
   assert.equal(fs.existsSync(path.join(root, 'agents')), false)
 })
+
+test('Chinese mixed-table render wraps in-table publish outputs without collision and skips cross-path outputs', () => {
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'render-zh-mixed-table-'))
+  try {
+    const localized = require('../../packages/docs-tooling/src/lark/localizedPageBundle')
+    const bundleRoot = path.join(workspace, localized.ROOT)
+    fs.mkdirSync(path.join(bundleRoot, 'pages/in-table'), { recursive: true })
+    fs.mkdirSync(path.join(bundleRoot, 'pages/cross-path'), { recursive: true })
+
+    const crypto = require('node:crypto')
+    const sha256 = v => crypto.createHash('sha256').update(v).digest('hex')
+    const inTableMdx = '---\ntoken: zh-in-table\n---\n\n# In Table\n'
+    const crossMdx = '---\ntoken: zh-cross-path\n---\n\n# Cross Path\n'
+    const makeReceipt = (page, pageUrl, outPath, outSha) => ({
+      schema_version: 1,
+      locale: 'zh-CN',
+      group: 'guides',
+      page,
+      page_url: pageUrl,
+      inputs: {
+        master_commit: 'a'.repeat(40),
+        dev_commit: 'b'.repeat(40),
+        source_files: [
+          { path: 'config/guides/zh-CN/Variables.json', sha256: 'c'.repeat(64) },
+          { path: `localized-docs/zh-CN/guides/pages/${page}/page.yaml`, sha256: 'c'.repeat(64) },
+          { path: `localized-docs/zh-CN/guides/pages/${page}/source.md`, sha256: 'c'.repeat(64) },
+        ],
+        md2md_version: '1.0.0',
+        navigation_digest: 'd'.repeat(64),
+        image_base_url: 'https://zdoc-images.zilliz.com.cn',
+        images: [],
+      },
+      output: { path: outPath, sha256: outSha },
+      outputs: [{ manual: 'guides', path: outPath, sha256: outSha }],
+      channel: null,
+      fetch_run_id: '10',
+    })
+    const r1 = `${JSON.stringify(makeReceipt('in-table', 'tutorials/development/in-table', 'content/zh-CN/guides/tutorials/development/in-table.md', sha256(inTableMdx)), null, 2)}\n`
+    const r2 = `${JSON.stringify(makeReceipt('cross-path', 'tutorials/development/cross-path', 'content/zh-CN/guides/tutorials/billing/cross-path.md', sha256(crossMdx)), null, 2)}\n`
+    fs.writeFileSync(path.join(bundleRoot, 'pages/in-table/guides.md'), inTableMdx)
+    fs.writeFileSync(path.join(bundleRoot, 'pages/in-table/receipt.json'), r1)
+    fs.writeFileSync(path.join(bundleRoot, 'pages/cross-path/guides.md'), crossMdx)
+    fs.writeFileSync(path.join(bundleRoot, 'pages/cross-path/receipt.json'), r2)
+    fs.writeFileSync(path.join(bundleRoot, 'bundle.json'), JSON.stringify({
+      schema_version: 1,
+      locale: 'zh-CN',
+      group: 'guides',
+      master_commit: 'a'.repeat(40),
+      dev_commit: 'b'.repeat(40),
+      run_id: '10',
+      cache_eligible: true,
+      baseline_active: { schema_version: 1, locale: 'zh-CN', group: 'guides', pages: [] },
+      effective_active: { schema_version: 1, locale: 'zh-CN', group: 'guides', pages: [] },
+      outcomes: [
+        {
+          status: 'success',
+          page: 'in-table',
+          page_url: 'tutorials/development/in-table',
+          record_id: 'rec-in',
+          identity: {
+            locale: 'zh-CN',
+            group: 'guides',
+            page: 'in-table',
+            page_url: 'tutorials/development/in-table',
+            inputs_sha256: 'e'.repeat(64),
+            record: 'generated/zh-CN/manifests/localized-pages/guides/in-table.json',
+          },
+          output: { manual: 'guides', path: 'content/zh-CN/guides/tutorials/development/in-table.md', file: 'pages/in-table/guides.md', sha256: sha256(inTableMdx) },
+          outputs: [{ manual: 'guides', path: 'content/zh-CN/guides/tutorials/development/in-table.md', file: 'pages/in-table/guides.md', sha256: sha256(inTableMdx) }],
+          receipt: { path: 'generated/zh-CN/manifests/localized-pages/guides/in-table.json', file: 'pages/in-table/receipt.json', sha256: sha256(r1) },
+        },
+        {
+          status: 'success',
+          page: 'cross-path',
+          page_url: 'tutorials/development/cross-path',
+          record_id: 'rec-cross',
+          identity: {
+            locale: 'zh-CN',
+            group: 'guides',
+            page: 'cross-path',
+            page_url: 'tutorials/development/cross-path',
+            inputs_sha256: 'f'.repeat(64),
+            record: 'generated/zh-CN/manifests/localized-pages/guides/cross-path.json',
+          },
+          output: { manual: 'guides', path: 'content/zh-CN/guides/tutorials/billing/cross-path.md', file: 'pages/cross-path/guides.md', sha256: sha256(crossMdx) },
+          outputs: [{ manual: 'guides', path: 'content/zh-CN/guides/tutorials/billing/cross-path.md', file: 'pages/cross-path/guides.md', sha256: sha256(crossMdx) }],
+          receipt: { path: 'generated/zh-CN/manifests/localized-pages/guides/cross-path.json', file: 'pages/cross-path/receipt.json', sha256: sha256(r2) },
+        },
+      ],
+      errors: [],
+    }))
+
+    const root = path.join(workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials')
+    const owned = path.join(root, 'development')
+    let envSeen
+    renderGuidesTable({
+      workspace,
+      site: 'zh-CN',
+      table_id: 'tbl-dev',
+      table_name: '开发指南',
+      table_slug: 'development',
+      target: 'zilliz.saas',
+      cleanup: false,
+      spawnSync(_bin, _args, opts) {
+        envSeen = opts.env.ZDOC_GUIDES_TABLE_SLUG
+        const handoff = localized.loadBundle(bundleRoot)
+        const baseWriter = pageMeta => ({
+          localizedBundle: handoff,
+          localizedWorkspace: workspace,
+          localizedTableSlug: envSeen,
+          targets: 'zilliz.saas',
+          __fetch_base_source_meta: () => pageMeta,
+        })
+        fs.mkdirSync(path.join(root, 'feishu-dir'), { recursive: true })
+        fs.writeFileSync(path.join(root, 'feishu-dir/native.md'), 'feishu-native')
+        localized.emitPrebuilt(baseWriter({
+          source_kind: 'localized-page',
+          localized_page: { page: 'in-table', page_url: 'tutorials/development/in-table' },
+        }), { path: root, page_title: 'In Table', page_slug: 'in-table', page_token: 'tok1' })
+        localized.emitPrebuilt(baseWriter({
+          source_kind: 'localized-page',
+          localized_page: { page: 'cross-path', page_url: 'tutorials/development/cross-path' },
+        }), { path: root, page_title: 'Cross Path', page_slug: 'cross-path', page_token: 'tok2' })
+        return { status: 0 }
+      },
+    })
+
+    assert.equal(envSeen, 'development')
+    assert.equal(fs.readFileSync(path.join(owned, 'feishu-dir/native.md'), 'utf8'), 'feishu-native')
+    assert.equal(fs.readFileSync(path.join(owned, 'in-table.md'), 'utf8'), inTableMdx)
+    assert.equal(fs.existsSync(path.join(owned, 'development')), false)
+    assert.equal(fs.existsSync(path.join(owned, 'billing/cross-path.md')), false)
+    assert.equal(fs.existsSync(path.join(root, 'billing/cross-path.md')), false)
+  } finally {
+    fs.rmSync(workspace, { recursive: true, force: true })
+  }
+})

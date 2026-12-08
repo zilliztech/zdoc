@@ -1,4 +1,5 @@
 import { resolve } from 'node:path'
+import { filterCodeVariants } from '../adapters/code-variant-filter.ts'
 import {
   pathsOverlap,
   readLocalizedGroup,
@@ -97,29 +98,42 @@ export async function runBuild(
         )
       }
 
-      const assembled = await assembleLocalizedPage({
-        pageId: page.pageId,
-        sourceMd: page.sourceMdText!,
-        groupVariables: group.variables,
-        pageConfig: page.config,
-        context: { file: `pages/${page.pageId}/source.md`, page: page.pageId },
-        preprocessAdapter,
-        mdxAdapter: localizedMdxAdapter,
-      })
+      const manualsToBuild = page.config.publish?.length
+        ? page.config.publish.map(target => target.manual)
+        : [page.config.en_source?.manual ?? 'guides']
 
-      if ('errors' in assembled) {
-        errors.push(...assembled.errors)
-      } else {
-        builtPages.push({
+      for (const manual of manualsToBuild) {
+        const assembled = await assembleLocalizedPage({
           pageId: page.pageId,
-          mdx: assembled.mdx,
-          title: assembled.title,
-          description: assembled.description,
-          components: assembled.components,
-          sourceSha256: sha256Hex(page.sourceMdText!),
-          dependencies: assembled.dependencies,
-          engine: assembled.engine,
+          sourceMd: page.sourceMdText!,
+          groupVariables: group.variables,
+          pageConfig: page.config,
+          manual,
+          context: { file: `pages/${page.pageId}/source.md`, page: page.pageId },
+          preprocessAdapter,
+          mdxAdapter: localizedMdxAdapter,
+          filterCodeVariants,
         })
+
+        if ('errors' in assembled) {
+          errors.push(...assembled.errors)
+        } else {
+          const outputFile =
+            manualsToBuild.length > 1 && manual !== 'guides'
+              ? `${page.pageId}.${manual}.mdx`
+              : `${page.pageId}.mdx`
+          builtPages.push({
+            pageId: page.pageId,
+            outputFile,
+            mdx: assembled.mdx,
+            title: assembled.title,
+            description: assembled.description,
+            components: assembled.components,
+            sourceSha256: sha256Hex(page.sourceMdText!),
+            dependencies: assembled.dependencies,
+            engine: assembled.engine,
+          })
+        }
       }
     }
 
@@ -134,7 +148,7 @@ export async function runBuild(
       schema_version: 1,
       built_pages: builtPages.map(page => ({
         page_id: page.pageId,
-        output_file: `${page.pageId}.mdx`,
+        output_file: page.outputFile ?? `${page.pageId}.mdx`,
         source_sha256: page.sourceSha256,
         components: page.components,
         dependencies: page.dependencies,

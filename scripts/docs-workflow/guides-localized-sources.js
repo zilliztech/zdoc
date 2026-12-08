@@ -159,17 +159,38 @@ function stageBaselineFallbackByPageUrl({ pageUrl, baselineRoot, baselineActive,
       page: activeEntry.page,
       page_url: pageUrl,
     })
+    const stagedReceiptFile = `fallback/${key}/receipt.json`
+    safeWriteExclusive(out, stagedReceiptFile, receiptBytes)
+    receipt = { path: receiptRel, file: stagedReceiptFile, sha256: sha256(receiptBytes) }
+
+    if (Array.isArray(parsedReceipt.outputs) && parsedReceipt.outputs.length > 0) {
+      const stagedOutputs = []
+      for (const entry of parsedReceipt.outputs) {
+        const outputBytes = readRegularBytes(baselineRoot, entry.path)
+        if (sha256(outputBytes) !== entry.sha256) {
+          throw new Error(`Baseline fallback output digest mismatch for "${pageUrl}" (${entry.path})`)
+        }
+        const stagedOutputFile = `fallback/${key}/${entry.manual}${path.posix.extname(entry.path) || '.md'}`
+        safeWriteExclusive(out, stagedOutputFile, outputBytes)
+        stagedOutputs.push({
+          manual: entry.manual,
+          path: entry.path,
+          file: stagedOutputFile,
+          sha256: entry.sha256,
+        })
+      }
+      output = stagedOutputs.find(item => item.manual === 'guides') ?? stagedOutputs[0]
+      return { output, outputs: stagedOutputs, receipt, active: activeEntry }
+    }
+
     const outputRel = parsedReceipt.output.path
     const outputBytes = readRegularBytes(baselineRoot, outputRel)
     if (sha256(outputBytes) !== parsedReceipt.output.sha256) {
       throw new Error(`Baseline fallback output digest mismatch for "${pageUrl}" (${outputRel})`)
     }
     const stagedOutputFile = `fallback/${key}/output${path.posix.extname(outputRel) || '.md'}`
-    const stagedReceiptFile = `fallback/${key}/receipt.json`
     safeWriteExclusive(out, stagedOutputFile, outputBytes)
-    safeWriteExclusive(out, stagedReceiptFile, receiptBytes)
     output = { path: outputRel, file: stagedOutputFile, sha256: parsedReceipt.output.sha256 }
-    receipt = { path: receiptRel, file: stagedReceiptFile, sha256: sha256(receiptBytes) }
     return { output, receipt, active: activeEntry }
   }
 
@@ -323,6 +344,13 @@ async function generateLocalizedSources(options) {
         imageBaseUrl,
         promoteExpectedEnNextSha: promote?.expectedEnNextSha ?? null,
       })
+      const pinnedPageConfig = localized.readPinnedLocalizedPageConfig(repositoryRoot, masterCommit, page)
+      const outcomeIdentity = pinnedPageConfig?.publish?.length
+        ? {
+            ...cacheIdentity,
+            publish: pinnedPageConfig.publish.map(entry => ({ manual: entry.manual, path: entry.path })),
+          }
+        : cacheIdentity
 
       // Check zero-drift reuse by `page_url` (immune to Feishu `record_id` changes!).
       let reused = null
@@ -334,13 +362,59 @@ async function generateLocalizedSources(options) {
             page,
             page_url: pageUrl,
           })
+          const pinnedPageConfig = localized.readPinnedLocalizedPageConfig(repositoryRoot, masterCommit, page)
+          const expectedMultiOutputs = localized.resolveExpectedLocalizedOutputs(
+            pinnedPageConfig,
+            pageUrl,
+            outputExtension,
+          )
           const expectedOutputPath = localized.resolveLocalizedGuidesOutputPath(pageUrl, outputExtension)
-          if (
-            prevReceipt.output.path === expectedOutputPath &&
+          const commonMatch =
             prevReceipt.channel === receiptChannel &&
             prevReceipt.inputs.navigation_digest === navigationDigest &&
             prevReceipt.inputs.image_base_url === imageBaseUrl &&
             sourceFilesEqual(prevReceipt.inputs.source_files, pinnedDigests.source_files)
+
+          if (commonMatch && expectedMultiOutputs) {
+            const prevMulti = Array.isArray(prevReceipt.outputs) ? prevReceipt.outputs : []
+            const multiShapeMatch =
+              prevMulti.length === expectedMultiOutputs.length &&
+              expectedMultiOutputs.every(expected =>
+                prevMulti.some(entry => entry.manual === expected.manual && entry.path === expected.path),
+              )
+            if (multiShapeMatch) {
+              const receiptRel = localized.localizedReceiptPath('zh-CN', 'guides', page)
+              const receiptBytes = readRegularBytes(baselineRoot, receiptRel)
+              const stagedReceiptFile = `reused/${page}/receipt.json`
+              const reusedOutputs = []
+              for (const entry of prevMulti) {
+                const outputBytes = readRegularBytes(baselineRoot, entry.path)
+                if (sha256(outputBytes) !== entry.sha256) {
+                  throw new Error(`Digest mismatch during localized multi-output reuse for ${entry.path}`)
+                }
+                const stagedOutputFile = `reused/${page}/${entry.manual}${path.posix.extname(entry.path) || '.md'}`
+                safeWriteExclusive(out, stagedOutputFile, outputBytes)
+                reusedOutputs.push({
+                  manual: entry.manual,
+                  path: entry.path,
+                  file: stagedOutputFile,
+                  sha256: entry.sha256,
+                })
+              }
+              safeWriteExclusive(out, stagedReceiptFile, receiptBytes)
+              const primaryReused = reusedOutputs.find(item => item.manual === 'guides') ?? reusedOutputs[0]
+              reused = {
+                output: primaryReused,
+                outputs: reusedOutputs,
+                receipt: { path: receiptRel, file: stagedReceiptFile, sha256: sha256(receiptBytes) },
+                receiptObject: prevReceipt,
+              }
+            }
+          } else if (
+            commonMatch &&
+            !expectedMultiOutputs &&
+            !Array.isArray(prevReceipt.outputs) &&
+            prevReceipt.output.path === expectedOutputPath
           ) {
             const outputBytes = readRegularBytes(baselineRoot, prevReceipt.output.path)
             if (sha256(outputBytes) === prevReceipt.output.sha256) {
@@ -369,14 +443,15 @@ async function generateLocalizedSources(options) {
           ...(recordId !== null ? { last_seen_record_id: recordId } : {}),
         }
         nextActiveByUrl.set(pageUrl, nextEntry)
-        updatedIdentitiesByPageUrl.set(pageUrl, cacheIdentity)
+        updatedIdentitiesByPageUrl.set(pageUrl, outcomeIdentity)
         outcomes.push({
           status: 'reused',
           page,
           page_url: pageUrl,
           record_id: recordId,
-          identity: cacheIdentity,
+          identity: outcomeIdentity,
           output: reused.output,
+          ...(reused.outputs ? { outputs: reused.outputs } : {}),
           receipt: reused.receipt,
           promoted: null,
         })
@@ -405,14 +480,33 @@ async function generateLocalizedSources(options) {
         })
       }
 
-      const outputBytes = Buffer.from(buildResult.mdx, 'utf8')
       const receiptBytes = Buffer.from(`${JSON.stringify(buildResult.receipt, null, 2)}\n`, 'utf8')
       const receiptRel = localized.localizedReceiptPath('zh-CN', 'guides', page)
-      const stagedOutputFile = `pages/${page}/output${path.posix.extname(buildResult.outputPath) || '.md'}`
       const stagedReceiptFile = `pages/${page}/receipt-draft.json`
-
-      safeWriteExclusive(out, stagedOutputFile, outputBytes)
       safeWriteExclusive(out, stagedReceiptFile, receiptBytes)
+
+      let outcomeOutput
+      let outcomeOutputs
+      if (Array.isArray(buildResult.outputs) && buildResult.outputs.length > 0) {
+        outcomeOutputs = []
+        for (const item of buildResult.outputs) {
+          const itemBytes = Buffer.from(item.mdx, 'utf8')
+          const stagedFile = `pages/${page}/${item.manual}${path.posix.extname(item.outputPath) || '.md'}`
+          safeWriteExclusive(out, stagedFile, itemBytes)
+          outcomeOutputs.push({
+            manual: item.manual,
+            path: item.outputPath,
+            file: stagedFile,
+            sha256: item.sha256,
+          })
+        }
+        outcomeOutput = outcomeOutputs.find(item => item.manual === 'guides') ?? outcomeOutputs[0]
+      } else {
+        const outputBytes = Buffer.from(buildResult.mdx, 'utf8')
+        const stagedOutputFile = `pages/${page}/output${path.posix.extname(buildResult.outputPath) || '.md'}`
+        safeWriteExclusive(out, stagedOutputFile, outputBytes)
+        outcomeOutput = { path: buildResult.outputPath, file: stagedOutputFile, sha256: buildResult.outputSha256 }
+      }
 
       const fallbackBase = routingContext.getFallbackBaseline(pageUrl)
       const existingToken = activeEntry?.feishu_token
@@ -441,15 +535,16 @@ async function generateLocalizedSources(options) {
         ...(recordId !== null ? { last_seen_record_id: recordId } : activeEntry?.last_seen_record_id ? { last_seen_record_id: activeEntry.last_seen_record_id } : {}),
       })
       nextActiveByUrl.set(pageUrl, nextEntry)
-      updatedIdentitiesByPageUrl.set(pageUrl, cacheIdentity)
+      updatedIdentitiesByPageUrl.set(pageUrl, outcomeIdentity)
 
       outcomes.push({
         status: 'success',
         page,
         page_url: pageUrl,
         record_id: recordId,
-        identity: cacheIdentity,
-        output: { path: buildResult.outputPath, file: stagedOutputFile, sha256: buildResult.outputSha256 },
+        identity: outcomeIdentity,
+        output: outcomeOutput,
+        ...(outcomeOutputs ? { outputs: outcomeOutputs } : {}),
         receipt: { path: receiptRel, file: stagedReceiptFile, sha256: sha256(receiptBytes) },
         promoted: buildResult.promoted,
       })
@@ -563,7 +658,9 @@ async function generateLocalizedSources(options) {
         match.outgoing_tokens = []
         match.page_url = outcome.page_url
         match.localized_page = outcome.identity
-        match.output_paths = [outcome.output.path]
+        match.output_paths = Array.isArray(outcome.outputs) && outcome.outputs.length > 0
+          ? outcome.outputs.map(item => item.path)
+          : [outcome.output.path]
       }
     }
   }
@@ -631,6 +728,27 @@ function loadLocalizedBundle(bundleRoot, expected = {}) {
     return bytes
   }
 
+  const validateMultiOutputs = (parsedReceipt, multiOutputs, pageLabel, label) => {
+    if (multiOutputs === undefined) return
+    if (!Array.isArray(multiOutputs) || multiOutputs.length === 0) {
+      throw new Error(`Localized bundle ${label}s for "${pageLabel}" must be a non-empty array`)
+    }
+    if (!Array.isArray(parsedReceipt.outputs) || parsedReceipt.outputs.length !== multiOutputs.length) {
+      throw new Error(`Localized bundle receipt/outputs count mismatch for "${pageLabel}"`)
+    }
+    for (const ref of multiOutputs) {
+      if (ref.manual !== 'guides' && ref.manual !== 'guides-byoc') {
+        throw new Error(`Localized bundle ${label} has invalid manual "${String(ref.manual)}" for "${pageLabel}"`)
+      }
+      localizedBundle.assertAllowedLocalizedOutputPath(ref.path, label)
+      loadRef(ref, label)
+      const receiptEntry = parsedReceipt.outputs.find(item => item.manual === ref.manual)
+      if (!receiptEntry || receiptEntry.path !== ref.path || receiptEntry.sha256 !== ref.sha256) {
+        throw new Error(`Localized bundle receipt/${label} mismatch for "${pageLabel}" (${ref.manual})`)
+      }
+    }
+  }
+
   for (const outcome of bundle.outcomes || []) {
     if (outcome.status === 'success' || outcome.status === 'reused') {
       if (!outcome.output || !outcome.receipt) {
@@ -648,8 +766,10 @@ function loadLocalizedBundle(bundleRoot, expected = {}) {
       if (parsedReceipt.output.path !== outcome.output.path || parsedReceipt.output.sha256 !== outcome.output.sha256) {
         throw new Error(`Localized bundle receipt/output mismatch for "${outcome.page}"`)
       }
+      validateMultiOutputs(parsedReceipt, outcome.outputs, outcome.page, 'output')
       receiptsByPageUrl.set(outcome.page_url, parsedReceipt)
     } else if (outcome.status === 'fallback') {
+      const hasOutputs = Array.isArray(outcome.baseline?.outputs) && outcome.baseline.outputs.length > 0
       if (outcome.baseline?.output) {
         localizedBundle.assertAllowedLocalizedOutputPath(outcome.baseline.output.path, 'fallback output')
         loadRef(outcome.baseline.output, 'fallback output')
@@ -668,7 +788,15 @@ function loadLocalizedBundle(bundleRoot, expected = {}) {
         ) {
           throw new Error(`Localized bundle fallback receipt/output mismatch for "${outcome.page}"`)
         }
+        if (hasOutputs) {
+          validateMultiOutputs(parsedReceipt, outcome.baseline.outputs, outcome.page, 'fallback output')
+        }
         receiptsByPageUrl.set(outcome.page_url, parsedReceipt)
+      } else if (hasOutputs) {
+        for (const ref of outcome.baseline.outputs) {
+          localizedBundle.assertAllowedLocalizedOutputPath(ref.path, 'fallback output')
+          loadRef(ref, 'fallback output')
+        }
       }
     } else {
       throw new Error(`Unknown localized bundle outcome status: ${String(outcome.status)}`)
@@ -714,12 +842,24 @@ function validateLocalizedPayload(payloadMap, expected = {}) {
       }
       localizedBundle.assertAllowedLocalizedOutputPath(outcome.output.path, 'output')
       checkPayloadRef(outcome.output, 'output')
+      if (Array.isArray(outcome.outputs)) {
+        for (const ref of outcome.outputs) {
+          localizedBundle.assertAllowedLocalizedOutputPath(ref.path, 'output')
+          checkPayloadRef(ref, 'output')
+        }
+      }
       checkPayloadRef(outcome.receipt, 'receipt')
     } else if (outcome.status === 'fallback') {
       if (outcome.baseline?.output) {
         localizedBundle.assertAllowedLocalizedOutputPath(outcome.baseline.output.path, 'fallback output')
       }
       checkPayloadRef(outcome.baseline?.output, 'fallback output')
+      if (Array.isArray(outcome.baseline?.outputs)) {
+        for (const ref of outcome.baseline.outputs) {
+          localizedBundle.assertAllowedLocalizedOutputPath(ref.path, 'fallback output')
+          checkPayloadRef(ref, 'fallback output')
+        }
+      }
       checkPayloadRef(outcome.baseline?.receipt, 'fallback receipt')
     } else {
       throw new Error(`Unknown localized payload outcome status: ${String(outcome.status)}`)
@@ -778,8 +918,44 @@ function stageLocalizedFallbacksForAssembly({ workspace, bundleRoot, masterSha =
   const byocStageRoot = path.join(resolvedWorkspace, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials')
   const hasByocStage = fs.existsSync(byocStageRoot)
 
+  const stageManualOutput = (out, bytes, label) => {
+    localizedBundle.assertAllowedLocalizedOutputPath(out.path, label)
+    if (
+      out.path === 'content/zh-CN/guides/tutorials/home.md' ||
+      out.path === 'content/zh-CN/guides/tutorials/home.mdx' ||
+      out.path === 'content/zh-CN/byoc/tutorials/home.md' ||
+      out.path === 'content/zh-CN/byoc/tutorials/home.mdx'
+    ) {
+      throw new Error(`Refusing to overwrite externally owned Chinese Guides home: ${out.path}`)
+    }
+    const manualStage = out.manual === 'guides-byoc' ? 'guides-byoc' : 'guides'
+    const stagedPath = `tmp/docs-tooling/zh-CN/${manualStage}/${out.path}`
+    localizedBundle.safeWriteUnderRoot(resolvedWorkspace, stagedPath, bytes, label)
+    staged.push(stagedPath)
+  }
+
   for (const outcome of bundle.outcomes) {
-    if (outcome.status !== 'fallback' || !outcome.baseline?.output) continue
+    if (outcome.status === 'success' || outcome.status === 'reused') {
+      if (Array.isArray(outcome.outputs) && outcome.outputs.length > 0) {
+        for (const out of outcome.outputs) {
+          const outputBytes = files.get(out.file)
+          if (!outputBytes) continue
+          stageManualOutput(out, outputBytes, 'staged localized publish output')
+        }
+      }
+      continue
+    }
+    if (outcome.status !== 'fallback') continue
+    const baselineOutputs = outcome.baseline?.outputs
+    if (Array.isArray(baselineOutputs) && baselineOutputs.length > 0) {
+      for (const output of baselineOutputs) {
+        const outputBytes = files.get(output.file)
+        if (!outputBytes) continue
+        stageManualOutput(output, outputBytes, output.manual === 'guides-byoc' ? 'staged BYOC fallback output' : 'staged fallback output')
+      }
+      continue
+    }
+    if (!outcome.baseline?.output) continue
     const output = outcome.baseline.output
     localizedBundle.assertAllowedLocalizedOutputPath(output.path, 'fallback output')
     if (
@@ -830,11 +1006,13 @@ function finalizeLocalizedPublication({ workspace, bundleRoot, candidate = null,
 
   const assertIsolatedOutputPath = targetPath => {
     if (!localized.isAllowedLocalizedGuidesOutputPath(targetPath)) {
-      throw new Error(`Refusing to write localized output outside content/zh-CN/guides/: ${targetPath}`)
+      throw new Error(`Refusing to write localized output outside content/zh-CN/{guides,byoc}/: ${targetPath}`)
     }
     if (
       targetPath === 'content/zh-CN/guides/tutorials/home.md' ||
-      targetPath === 'content/zh-CN/guides/tutorials/home.mdx'
+      targetPath === 'content/zh-CN/guides/tutorials/home.mdx' ||
+      targetPath === 'content/zh-CN/byoc/tutorials/home.md' ||
+      targetPath === 'content/zh-CN/byoc/tutorials/home.mdx'
     ) {
       throw new Error(`Refusing to overwrite externally owned Chinese Guides home: ${targetPath}`)
     }
@@ -842,31 +1020,43 @@ function finalizeLocalizedPublication({ workspace, bundleRoot, candidate = null,
 
   for (const outcome of bundle.outcomes) {
     if (outcome.status === 'success' || outcome.status === 'reused') {
-      assertIsolatedOutputPath(outcome.output.path)
-      const outputBytes = files.get(outcome.output.file)
-      const receiptBytes = files.get(outcome.receipt.file)
-      safeWriteAtomic(resolvedWorkspace, outcome.output.path, outputBytes)
-      safeWriteAtomic(resolvedWorkspace, outcome.receipt.path, receiptBytes)
-      outputPaths.push(outcome.output.path)
-      receiptPaths.push(outcome.receipt.path)
-      finalizedOutputs.push({
-        path: outcome.output.path,
-        sha256: outcome.output.sha256,
-        docToken: `zh-${outcome.page}`,
-      })
-    } else if (outcome.status === 'fallback') {
-      if (outcome.baseline?.output) {
-        assertIsolatedOutputPath(outcome.baseline.output.path)
-        const outputBytes = files.get(outcome.baseline.output.file)
-        safeWriteAtomic(resolvedWorkspace, outcome.baseline.output.path, outputBytes)
-        outputPaths.push(outcome.baseline.output.path)
+      const outputsToWrite = Array.isArray(outcome.outputs) && outcome.outputs.length > 0
+        ? outcome.outputs
+        : [outcome.output]
+      for (const ref of outputsToWrite) {
+        assertIsolatedOutputPath(ref.path)
+        const outputBytes = files.get(ref.file)
+        safeWriteAtomic(resolvedWorkspace, ref.path, outputBytes)
+        outputPaths.push(ref.path)
         finalizedOutputs.push({
-          path: outcome.baseline.output.path,
-          sha256: outcome.baseline.output.sha256,
+          path: ref.path,
+          sha256: ref.sha256,
+          docToken: `zh-${outcome.page}`,
+        })
+      }
+      const receiptBytes = files.get(outcome.receipt.file)
+      safeWriteAtomic(resolvedWorkspace, outcome.receipt.path, receiptBytes)
+      receiptPaths.push(outcome.receipt.path)
+    } else if (outcome.status === 'fallback') {
+      const fallbackOutputs = Array.isArray(outcome.baseline?.outputs) && outcome.baseline.outputs.length > 0
+        ? outcome.baseline.outputs
+        : outcome.baseline?.output
+          ? [outcome.baseline.output]
+          : []
+      for (const ref of fallbackOutputs) {
+        assertIsolatedOutputPath(ref.path)
+        const outputBytes = files.get(ref.file)
+        safeWriteAtomic(resolvedWorkspace, ref.path, outputBytes)
+        outputPaths.push(ref.path)
+        finalizedOutputs.push({
+          path: ref.path,
+          sha256: ref.sha256,
           docToken: outcome.baseline.active
             ? `zh-${outcome.baseline.active.page}`
             : outcome.baseline.previous_record?.doc_token ?? null,
         })
+      }
+      if (outcome.baseline?.output) {
         fallbacks.push({
           page: outcome.page,
           page_url: outcome.page_url,
@@ -965,11 +1155,16 @@ function validateLocalizedPublication({ workspace, snapshotPath = null }) {
       page: entry.page,
       page_url: entry.page_url,
     })
-    const outputBytes = readRegularBytes(resolvedWorkspace, receipt.output.path)
-    if (sha256(outputBytes) !== receipt.output.sha256) {
-      throw new Error(
-        `Localized output digest mismatch for "${entry.page}" (${receipt.output.path}): expected ${receipt.output.sha256}`,
-      )
+    const expectedOutputs = Array.isArray(receipt.outputs) && receipt.outputs.length > 0
+      ? receipt.outputs
+      : [receipt.output]
+    for (const expectedOutput of expectedOutputs) {
+      const outputBytes = readRegularBytes(resolvedWorkspace, expectedOutput.path)
+      if (sha256(outputBytes) !== expectedOutput.sha256) {
+        throw new Error(
+          `Localized output digest mismatch for "${entry.page}" (${expectedOutput.path}): expected ${expectedOutput.sha256}`,
+        )
+      }
     }
     receiptsByPageUrl.set(entry.page_url, receipt)
   }
@@ -1232,7 +1427,9 @@ function effectiveLocalizedSnapshot(candidate, loaded) {
         restored.source_file = prev.source_file
         restored.source_hash = prev.source_hash
         restored.outgoing_tokens = []
-        restored.output_paths = [fallback.baseline.output.path]
+        restored.output_paths = Array.isArray(fallback.baseline?.outputs) && fallback.baseline.outputs.length > 0
+          ? fallback.baseline.outputs.map(item => item.path)
+          : [fallback.baseline.output.path]
         nextRecords.push(restored)
         if (row.record_id) restoredTokenByRecordId.set(row.record_id, prev.doc_token)
         continue
@@ -1279,6 +1476,7 @@ module.exports = {
   validateLocalizedPayload,
   effectiveLocalizedSnapshot,
   stageLocalizedFallbacksForAssembly,
+  stageLocalizedOutputs: stageLocalizedFallbacksForAssembly,
   reconcileGuidesSourcePublicationManifest,
   finalizeLocalizedPublication,
   validateLocalizedPublication,

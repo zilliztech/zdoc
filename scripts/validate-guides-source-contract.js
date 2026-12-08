@@ -82,7 +82,7 @@ function collectGeneratedDocsByToken(outputDir, idPrefix) {
         const id = prefix ? path.posix.join(prefix, child.replace(/\.mdx?$/, '')) : child.replace(/\.mdx?$/, '')
         for (const token of tokens) {
           const key = String(token)
-          if (onlyCloudTokens && !key.startsWith('cloud-')) continue
+          if (onlyCloudTokens && !key.startsWith('cloud-') && !key.startsWith('zh-')) continue
           if (!docsByToken.has(key)) docsByToken.set(key, [])
           if (!docsByToken.get(key).includes(id)) docsByToken.get(key).push(id)
         }
@@ -320,12 +320,19 @@ function localizedPublishedEvidence(workspace, snapshot) {
   for (const record of localizedRecords) {
     localized.validateLocalizedSnapshotRecord(record)
     const pageUrl = record.localized_page.page_url
-    receipts.set(pageUrl, localized.readLocalizedReceipt(workspace, {
+    const receipt = localized.readLocalizedReceipt(workspace, {
       locale: 'zh-CN',
       group: 'guides',
       page: record.localized_page.page,
       page_url: pageUrl,
-    }))
+    })
+    for (const out of receipt.outputs || []) {
+      const bytes = readNonSymlinkRegularFile(workspace, out.path, 'Localized receipt output')
+      if (crypto.createHash('sha256').update(bytes).digest('hex') !== out.sha256) {
+        throw new Error(`Localized receipt output digest mismatch: ${out.path}`)
+      }
+    }
+    receipts.set(pageUrl, receipt)
   }
   const fallbackIds = new Set()
   const authorityRelPath = `${localized.LOCALIZED_GUIDES_MANIFEST_DIR}/_publication.json`

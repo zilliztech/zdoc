@@ -148,7 +148,7 @@ feishu_record_id: rec123456
       `schema_version: 1
 mode: incremental
 en_source:
-  manual: guides-byoc
+  manual: reference
   shared_page: delete-entities
 `,
     )
@@ -194,6 +194,128 @@ en_source:
     )
     expect('errors' in badSharedPage).toBe(true)
   })
+
+  it('supports cloud_page, omitted/guides-byoc manual, zh_only, publish, metadata.beta, and bilingual_sync contracts', () => {
+    const cloudPage = parseLocalizedPageConfig(
+      'billing-overview',
+      `schema_version: 1
+mode: incremental
+en_source:
+  cloud_page: billing-overview
+publish:
+  - manual: guides
+    path: tutorials/management/billing/billing-overview
+  - manual: guides-byoc
+    path: tutorials/management/billing/billing-overview
+metadata:
+  beta: PUBLIC
+bilingual_sync: true
+sync_policy: bilingual_sync
+`,
+    )
+    expect('config' in cloudPage).toBe(true)
+    if ('config' in cloudPage) {
+      expect(cloudPage.config.en_source?.manual).toBe('guides')
+      expect(cloudPage.config.en_source?.cloud_page).toBe('billing-overview')
+      expect(cloudPage.config.publish).toHaveLength(2)
+      expect(cloudPage.config.metadata?.beta).toBe('PUBLIC')
+      expect(cloudPage.config.bilingual_sync).toBe(true)
+    }
+
+    const byocSource = parseLocalizedPageConfig(
+      'byoc-only',
+      `schema_version: 1
+mode: manual
+en_source:
+  manual: guides-byoc
+  cloud_page: byoc-only
+bilingual_sync: false
+`,
+    )
+    expect('config' in byocSource).toBe(true)
+
+    const zhOnly = parseLocalizedPageConfig(
+      'aliyun-marketplace',
+      `schema_version: 1
+mode: zh_only
+publish:
+  - manual: guides
+    path: tutorials/management/billing/aliyun-marketplace
+metadata:
+  beta: false
+`,
+    )
+    expect('config' in zhOnly).toBe(true)
+    if ('config' in zhOnly) {
+      expect(zhOnly.config.metadata?.beta).toBe('FALSE')
+    }
+
+    const zhOnlyWithEnSource = parseLocalizedPageConfig(
+      'aliyun-marketplace',
+      `schema_version: 1
+mode: zh_only
+en_source:
+  shared_page: aliyun-marketplace
+`,
+    )
+    expect('errors' in zhOnlyWithEnSource && zhOnlyWithEnSource.errors.some(e => e.code === 'CONFIG_FIELD_INVALID')).toBe(true)
+
+    const bothEnSources = parseLocalizedPageConfig(
+      'both',
+      `schema_version: 1
+mode: incremental
+en_source:
+  shared_page: both
+  cloud_page: both
+`,
+    )
+    expect('errors' in bothEnSources && bothEnSources.errors.some(e => e.code === 'CONFIG_FIELD_INVALID')).toBe(true)
+
+    const neitherEnSource = parseLocalizedPageConfig(
+      'neither',
+      `schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+`,
+    )
+    expect('errors' in neitherEnSource && neitherEnSource.errors.some(e => e.code === 'CONFIG_FIELD_INVALID')).toBe(true)
+
+    const conflictingSync = parseLocalizedPageConfig(
+      'conflict-sync',
+      `schema_version: 1
+mode: incremental
+en_source:
+  shared_page: conflict-sync
+bilingual_sync: true
+sync_policy: independent
+`,
+    )
+    expect('errors' in conflictingSync && conflictingSync.errors.some(e => e.code === 'CONFIG_FIELD_INVALID')).toBe(true)
+
+    const byocBeta = parseLocalizedPageConfig(
+      'bad-beta',
+      `schema_version: 1
+mode: zh_only
+metadata:
+  beta: BYOC
+`,
+    )
+    expect('errors' in byocBeta && byocBeta.errors.some(e => e.code === 'CONFIG_FIELD_INVALID')).toBe(true)
+
+    const dupPublish = parseLocalizedPageConfig(
+      'dup-publish',
+      `schema_version: 1
+mode: zh_only
+publish:
+  - manual: guides
+    path: tutorials/a
+  - manual: guides
+    path: tutorials/b
+`,
+    )
+    expect('errors' in dupPublish && dupPublish.errors.some(e => e.code === 'CONFIG_FIELD_INVALID')).toBe(true)
+  })
 })
 
 describe('resolvePageLifecycleState', () => {
@@ -212,5 +334,8 @@ describe('resolvePageLifecycleState', () => {
     expect(resolvePageLifecycleState('paused', true, false)).toBe('baseline-missing-error')
     expect(resolvePageLifecycleState('paused', false, true)).toBe('source-missing-error')
     expect(resolvePageLifecycleState('paused', true, true)).toBe('ready')
+
+    expect(resolvePageLifecycleState('zh_only', true, false)).toBe('zh-only-ready')
+    expect(resolvePageLifecycleState('zh_only', false, false)).toBe('source-missing-error')
   })
 })

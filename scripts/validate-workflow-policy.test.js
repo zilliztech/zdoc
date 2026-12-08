@@ -3741,6 +3741,8 @@ test('localized-docs PR validation workflow policy rejects permission, queue, tr
     [s => s.replace('test "$GITHUB_SHA" = "$SOURCE_SHA"', 'true'), 'immutable PR/SHA identities'],
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.run = `${target.run}\necho '\${{ github.event.pull_request.body }}'` }), 'never interpolate PR body in shell scripts'],
     [s => s.replace('pnpm docs-tooling localized-docs pr-check', 'pnpm docs-tooling localized-docs check'), 'fail-closed invoke pnpm docs-tooling localized-docs pr-check'],
+    [s => s.replace('--base "$BASE_SHA"', '--base ""'), 'Aliyun OSS/fork image checks'],
+    [objectMutation(w => { delete step(w, 'validate', 'Validate localized Chinese Guides candidate').env.ZH_CN_IMAGE_BED_URL }), 'Aliyun OSS/fork image checks'],
     [s => s.replace('exit "$status"', 'exit 0'), 'fail-closed invoke pnpm docs-tooling localized-docs pr-check'],
     [objectMutation(w => { step(w, 'validate', 'Validate localized Chinese Guides candidate')['continue-on-error'] = true }), 'fail-closed invoke pnpm docs-tooling localized-docs pr-check'],
     [objectMutation(w => { step(w, 'validate', 'Upload dual-channel preview artifact').with['retention-days'] = 7 }), '14-day retention'],
@@ -3800,6 +3802,8 @@ test('translate-zh-guides workflow policy rejects queue, permission, kill-switch
     [objectMutation(w => { w.jobs.daily_digest.if = 'always()' }), 'daily_digest must run only after a successful non-dry-run schedule job'],
     [objectMutation(w => { w.jobs.daily_digest.if = "${{ needs.schedule.result == 'success' && needs.schedule.outputs.should_notify == 'true' }}" }), 'daily_digest must run only after a successful non-dry-run schedule job'],
     [s => s.replace('--manual-state-file "$manual_state_file"\n', ''), 'manual dedup state'],
+    [s => s.replace('/generated/en/manifests/cloud-pages/guides/', ''), 'dev snapshot sparse-checkout must include /generated/en/manifests/cloud-pages/guides/'],
+    [s => s.replace('/content/en/byoc/', ''), 'dev snapshot sparse-checkout must include /content/en/byoc/'],
     [s => s.replace('--file tmp/zh-guides-schedule/digest-note.md', '--file /tmp/digest-note.md'), 'repository-relative path tmp/zh-guides-schedule/digest-note.md'],
   ]
   try {
@@ -4138,6 +4142,29 @@ test('site-validation policy requires the cloud_docs_tests Vitest gate to stay w
     assert.ok(
       validateWorkflowPolicies(directory).includes(
         'site-validation.yml: cloud_docs_tests must stay gated by classify.outputs.cloud_docs_tests and wired into site_validation',
+      ),
+    )
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
+
+test('site-validation policy requires the localized_docs_tests Vitest gate to stay wired into site_validation', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github/workflows')
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'localized-docs-gate-policy-'))
+  try {
+    fs.cpSync(sourceDirectory, directory, {recursive: true})
+    const file = path.join(directory, 'site-validation.yml')
+    const source = fs.readFileSync(file, 'utf8')
+    const mutated = source.replace(
+      'pnpm exec vitest run packages/docs-tooling/src/localized-docs --pool=forks --isolate --maxWorkers=1',
+      'echo skipped localized-docs tests',
+    )
+    assert.notEqual(mutated, source)
+    fs.writeFileSync(file, mutated)
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        'site-validation.yml: localized_docs_tests must stay gated by classify.outputs.localized_docs_tests and wired into site_validation',
       ),
     )
   } finally {

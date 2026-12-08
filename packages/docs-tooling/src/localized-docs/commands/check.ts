@@ -1,3 +1,4 @@
+import { filterCodeVariants } from '../adapters/code-variant-filter.ts'
 import { readLocalizedGroup } from '../adapters/fs-reader.ts'
 import { createLocalizedPreprocessAdapter } from '../adapters/md2md.ts'
 import { localizedMdxAdapter } from '../adapters/mdx.ts'
@@ -75,22 +76,30 @@ export async function runCheck(
         )
       }
 
-      const assembled = await assembleLocalizedPage({
-        pageId: page.pageId,
-        sourceMd: page.sourceMdText!,
-        groupVariables: group.variables,
-        pageConfig: page.config,
-        context: { file: `pages/${page.pageId}/source.md`, page: page.pageId },
-        preprocessAdapter,
-        mdxAdapter: localizedMdxAdapter,
-      })
+      const manualsToCheck = page.config.publish?.length
+        ? page.config.publish.map(target => target.manual)
+        : [page.config.en_source?.manual ?? 'guides']
 
-      if ('errors' in assembled) {
-        errors.push(...assembled.errors)
-      } else {
-        write(
-          `[${page.pageId}] status: ready (uiTags=${assembled.uiTags.length}, components=${assembled.components.join(',') || 'none'})\n`,
-        )
+      for (const manual of manualsToCheck) {
+        const assembled = await assembleLocalizedPage({
+          pageId: page.pageId,
+          sourceMd: page.sourceMdText!,
+          groupVariables: group.variables,
+          pageConfig: page.config,
+          manual,
+          context: { file: `pages/${page.pageId}/source.md`, page: page.pageId },
+          preprocessAdapter,
+          mdxAdapter: localizedMdxAdapter,
+          filterCodeVariants,
+        })
+
+        if ('errors' in assembled) {
+          errors.push(...assembled.errors)
+        } else {
+          write(
+            `[${page.pageId}] status: ${page.lifecycleState} (manual=${manual}, uiTags=${assembled.uiTags.length}, components=${assembled.components.join(',') || 'none'})\n`,
+          )
+        }
       }
     }
 

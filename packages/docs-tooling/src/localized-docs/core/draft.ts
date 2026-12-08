@@ -44,7 +44,8 @@ import {
 
 export interface EnProvenanceSummary {
   manual: ManualId
-  sharedPage: string
+  sharedPage?: string
+  cloudPage?: string
   devCommit: string
   enPath: string
   manifestPath: string
@@ -54,7 +55,7 @@ export interface EnProvenanceSummary {
     nextSha256: string
   }
   receiptChannel: null | 'next' | 'retire-in-next'
-  provenanceMode: 'shared-receipt' | 'file-direct'
+  provenanceMode: 'shared-receipt' | 'cloud-receipt' | 'file-direct'
   verified: boolean
   verificationErrors: LocalizedDocsError[]
 }
@@ -508,11 +509,28 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     }
   }
 
+  if (!pageConfig.en_source) {
+    return {
+      status: 'blocked',
+      pageId,
+      reason: 'en-provenance-invalid',
+      diagnostics: [
+        localizedError(
+          'EN_PROVENANCE_INVALID',
+          `Page "${pageId}" (mode=${pageConfig.mode}) has no en_source and cannot run EN-to-ZH draft`,
+          { page: pageId },
+          1,
+        ),
+      ],
+    }
+  }
+
   if (
     !newEn.provenance.verified ||
     newEn.provenance.verificationErrors.length > 0 ||
     newEn.provenance.manual !== pageConfig.en_source.manual ||
-    newEn.provenance.sharedPage !== pageConfig.en_source.shared_page ||
+    (newEn.provenance.sharedPage ?? undefined) !== (pageConfig.en_source.shared_page ?? undefined) ||
+    (newEn.provenance.cloudPage ?? undefined) !== (pageConfig.en_source.cloud_page ?? undefined) ||
     sha256Hex(newEn.rawMdx) !== newEn.provenance.fileSha256
   ) {
     return {
@@ -1271,7 +1289,8 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     page_id: pageId,
     en_baseline: {
       manual: newEn.provenance.manual,
-      shared_page: newEn.provenance.sharedPage,
+      ...(newEn.provenance.sharedPage !== undefined ? { shared_page: newEn.provenance.sharedPage } : {}),
+      ...(newEn.provenance.cloudPage !== undefined ? { cloud_page: newEn.provenance.cloudPage } : {}),
       dev_commit: newEn.provenance.devCommit,
       en_path: newEn.provenance.enPath,
       manifest_path: newEn.provenance.manifestPath,

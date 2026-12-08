@@ -222,6 +222,25 @@ class larkDocWriter {
         return publishEntry?.path || null
     }
 
+    __localized_doc_id(source) {
+        if (!source || source.source_kind !== 'localized-page') return null
+        const target = String(this.targets || '').toLowerCase()
+        const manual = target === 'zilliz.paas' ? 'guides-byoc' : 'guides'
+        const prefix = manual === 'guides-byoc' ? 'content/zh-CN/byoc/' : 'content/zh-CN/guides/'
+        if (this.localizedBundle) {
+            const outcome = require('./localizedPageBundle').outcomeForSource(this.localizedBundle, source)
+            const outputs = outcome?.status === 'fallback' ? (outcome.baseline?.outputs || []) : (outcome?.outputs || [])
+            if (outputs.length > 0) {
+                const match = outputs.find(out => out.manual === manual || String(out.path || '').startsWith(prefix))
+                if (match?.path) {
+                    return match.path.replace(new RegExp(`^${prefix}`), '').replace(/\.mdx?$/i, '')
+                }
+            }
+        }
+        const publishEntry = (source.localized_page?.publish || []).find(entry => entry.manual === manual)
+        return publishEntry?.path || null
+    }
+
     __has_renderable_page(source) {
         const shared = this.sharedBundle?.bundle.outcomes.find(outcome => outcome.record_id === source?.base_record_id)
         if (shared) return ['success', 'reused', 'inherited'].includes(shared.status)
@@ -230,7 +249,7 @@ class larkDocWriter {
             : null
         if (localizedOutcome) {
             return ['success', 'reused'].includes(localizedOutcome.status)
-                || (localizedOutcome.status === 'fallback' && Boolean(localizedOutcome.baseline?.output))
+                || (localizedOutcome.status === 'fallback' && Boolean(localizedOutcome.baseline?.outputs?.length || localizedOutcome.baseline?.output))
         }
         const cloudOutcome = this.cloudBundle
             ? require('./cloudPageBundle').outcomeForSource(this.cloudBundle, source)
@@ -408,6 +427,7 @@ class larkDocWriter {
                         }, childSource || child)
                     } else {
                         const docId = this.__cloud_doc_id(childSource)
+                            || this.__localized_doc_id(childSource)
                             || node_path.join(currentPath, slug, slug)
                                 .replace(/\\/g, '/')
                                 .replace(new RegExp(`^${contentRoot}/`), '')
@@ -452,6 +472,7 @@ class larkDocWriter {
                         pairing.byRetiredToken.has(child.node_token)
                     )
                     const docId = this.__cloud_doc_id(leafSource || childSource)
+                        || this.__localized_doc_id(leafSource || childSource)
                         || node_path.join(currentPath, slug)
                             .replace(/\\/g, '/')
                             .replace(new RegExp(`^${contentRoot}/`), '')
@@ -715,7 +736,7 @@ class larkDocWriter {
         if (source.base_nav_ref && source.base_nav_ref_target_token) {
             return this.__doc_id_for_token(source.base_nav_ref_target_token, contentRoot)
         }
-        const cloudDocId = this.__cloud_doc_id(source)
+        const cloudDocId = this.__cloud_doc_id(source) || this.__localized_doc_id(source)
         if (cloudDocId) return cloudDocId
         if (!source.slug) return null
 
@@ -1684,11 +1705,18 @@ class larkDocWriter {
                     : null
                 if (localizedOutcome) {
                     const basePublishable = this.__base_source_is_publishable(baseSource)
-                    const publishableStatus = ['success', 'reused'].includes(localizedOutcome.status)
-                        || (localizedOutcome.status === 'fallback' && Boolean(localizedOutcome.baseline?.output))
+                    const currentTarget = String(this.targets || '').toLowerCase()
+                    const currentManual = currentTarget === 'zilliz.paas' ? 'guides-byoc' : 'guides'
+                    const outputs = localizedOutcome.status === 'fallback'
+                        ? (localizedOutcome.baseline?.outputs || [])
+                        : (localizedOutcome.outputs || [])
+                    const publishesToManual = outputs.length > 0 ? outputs.some(out => out.manual === currentManual) : true
+                    const publishableStatus = (['success', 'reused'].includes(localizedOutcome.status)
+                        || (localizedOutcome.status === 'fallback' && Boolean(outputs.length > 0 ? outputs.length : localizedOutcome.baseline?.output)))
+                        && publishesToManual
                     return {
                         publish: publishableStatus && basePublishable,
-                        traverseChildren: localizedOutcome.status === 'fallback' && basePublishable,
+                        traverseChildren: localizedOutcome.status === 'fallback' && basePublishable && publishesToManual,
                         title: baseSource.title || title,
                         slug,
                         beta: this.__plain_value(baseSource.base_beta) || null,

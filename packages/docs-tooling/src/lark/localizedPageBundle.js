@@ -156,6 +156,27 @@ function loadBundle(bundleRoot, expected = {}) {
     return bytes
   }
 
+  const validateMultiOutputs = (parsedReceipt, multiOutputs, pageLabel, label) => {
+    if (multiOutputs === undefined) return
+    if (!Array.isArray(multiOutputs) || multiOutputs.length === 0) {
+      throw new Error(`Localized bundle ${label}s for "${pageLabel}" must be a non-empty array`)
+    }
+    if (!Array.isArray(parsedReceipt.outputs) || parsedReceipt.outputs.length !== multiOutputs.length) {
+      throw new Error(`Localized bundle receipt/outputs count mismatch for "${pageLabel}"`)
+    }
+    for (const ref of multiOutputs) {
+      if (ref.manual !== 'guides' && ref.manual !== 'guides-byoc') {
+        throw new Error(`Localized bundle ${label} has invalid manual "${String(ref.manual)}" for "${pageLabel}"`)
+      }
+      assertAllowedLocalizedOutputPath(ref.path, label)
+      loadRef(ref, label)
+      const receiptEntry = parsedReceipt.outputs.find(item => item.manual === ref.manual)
+      if (!receiptEntry || receiptEntry.path !== ref.path || receiptEntry.sha256 !== ref.sha256) {
+        throw new Error(`Localized bundle receipt/${label} mismatch for "${pageLabel}" (${ref.manual})`)
+      }
+    }
+  }
+
   for (const outcome of bundle.outcomes || []) {
     if (outcome.status === 'success' || outcome.status === 'reused') {
       if (!outcome.output || !outcome.receipt) {
@@ -173,8 +194,10 @@ function loadBundle(bundleRoot, expected = {}) {
       if (parsedReceipt.output.path !== outcome.output.path || parsedReceipt.output.sha256 !== outcome.output.sha256) {
         throw new Error(`Localized bundle receipt/output mismatch for "${outcome.page}"`)
       }
+      validateMultiOutputs(parsedReceipt, outcome.outputs, outcome.page, 'output')
       receiptsByPageUrl.set(outcome.page_url, parsedReceipt)
     } else if (outcome.status === 'fallback') {
+      const hasOutputs = Array.isArray(outcome.baseline?.outputs) && outcome.baseline.outputs.length > 0
       if (outcome.baseline?.output) {
         assertAllowedLocalizedOutputPath(outcome.baseline.output.path, 'fallback output')
         loadRef(outcome.baseline.output, 'fallback output')
@@ -193,7 +216,15 @@ function loadBundle(bundleRoot, expected = {}) {
         ) {
           throw new Error(`Localized bundle fallback receipt/output mismatch for "${outcome.page}"`)
         }
+        if (hasOutputs) {
+          validateMultiOutputs(parsedReceipt, outcome.baseline.outputs, outcome.page, 'fallback output')
+        }
         receiptsByPageUrl.set(outcome.page_url, parsedReceipt)
+      } else if (hasOutputs) {
+        for (const ref of outcome.baseline.outputs) {
+          assertAllowedLocalizedOutputPath(ref.path, 'fallback output')
+          loadRef(ref, 'fallback output')
+        }
       }
     } else {
       throw new Error(`Unknown localized bundle outcome status: ${String(outcome.status)}`)
@@ -289,6 +320,26 @@ function completenessInputsForSnapshot(handoff, snapshot) {
   }
 }
 
+function manualRootFromRequestPath(writer, manual, requestPath) {
+  const workspaceRoot = path.resolve(writer.localizedWorkspace || process.cwd())
+  const resolvedRequest = path.resolve(requestPath)
+  const normalizedRequest = resolvedRequest.replace(/\\/g, '/')
+  const stageSegment = `/tmp/docs-tooling/zh-CN/${manual}/`
+  const stageIdx = normalizedRequest.indexOf(stageSegment)
+  if (stageIdx >= 0) {
+    return path.resolve(normalizedRequest.slice(0, stageIdx + `/tmp/docs-tooling/zh-CN/${manual}`.length))
+  }
+  const contentMarker = manual === 'guides-byoc' ? '/content/zh-CN/byoc' : '/content/zh-CN/guides'
+  const markerIdx = normalizedRequest.indexOf(contentMarker)
+  if (markerIdx >= 0) {
+    return path.resolve(normalizedRequest.slice(0, markerIdx))
+  }
+  if (resolvedRequest.startsWith(`${workspaceRoot}${path.sep}`) || resolvedRequest === workspaceRoot) {
+    return workspaceRoot
+  }
+  return resolvedRequest
+}
+
 function adaptFrontMatterSuffixForByoc(mdx) {
   const match = /^(---\r?\n)([\s\S]*?)(\r?\n---(?:\r?\n|$))/.exec(mdx)
   if (!match) return mdx
@@ -315,7 +366,18 @@ function emitPrebuilt(writer, request) {
   if (outcome.status !== 'success' && outcome.status !== 'reused') {
     throw new Error(`Unknown localized bundle outcome status: ${String(outcome.status)}`)
   }
-  const outputRef = outcome.output
+  const isByoc = String(writer.targets || '').toLowerCase() === 'zilliz.paas'
+  const desiredManual = isByoc ? 'guides-byoc' : 'guides'
+  const hasMultiOutputs = Array.isArray(outcome.outputs) && outcome.outputs.length > 0
+  let outputRef = outcome.output
+  if (hasMultiOutputs) {
+    const matchedOutput = outcome.outputs.find(entry => entry.manual === desiredManual)
+    if (!matchedOutput) {
+      // Localized page with explicit publish does not publish to this manual; skip without writing.
+      return true
+    }
+    outputRef = matchedOutput
+  }
   assertAllowedLocalizedOutputPath(outputRef?.path, 'prebuilt output')
   const safeSlug = assertSafePageSlug(request.page_slug)
   const bytes = handoff.files.get(outputRef.file)
@@ -326,8 +388,35 @@ function emitPrebuilt(writer, request) {
   if (ext !== '.md' && ext !== '.mdx') {
     throw new Error(`Unsupported localized output extension: ${ext}`)
   }
-  const isByoc = String(writer.targets || '').toLowerCase() === 'zilliz.paas'
-  const payload = isByoc ? Buffer.from(adaptFrontMatterSuffixForByoc(bytes.toString('utf8')), 'utf8') : bytes
+  const payload = hasMultiOutputs || !isByoc
+    ? bytes
+    : Buffer.from(adaptFrontMatterSuffixForByoc(bytes.toString('utf8')), 'utf8')
+  if (hasMultiOutputs) {
+    const tableSlug = String(writer.localizedTableSlug || process.env.ZDOC_GUIDES_TABLE_SLUG || '').trim()
+    const contentPrefix = desiredManual === 'guides-byoc' ? 'content/zh-CN/byoc/' : 'content/zh-CN/guides/'
+    const baseRoot = manualRootFromRequestPath(writer, desiredManual, request.path)
+    if (tableSlug) {
+      const tableOwnedPrefix = `${contentPrefix}tutorials/${tableSlug}/`
+      if (!outputRef.path.startsWith(tableOwnedPrefix)) {
+        // Cross-path publish outputs belong outside this table's directory; skip in table
+        // render so normalizeChineseTableOutput never double-nests them under <table_slug>/.
+        // stageLocalizedOutputs stages all publish outputs before code-locale normalization and publish.
+        return true
+      }
+      const relInsideTable = outputRef.path.slice(tableOwnedPrefix.length)
+      safeWriteUnderRoot(baseRoot, `${contentPrefix}tutorials/${relInsideTable}`, payload, 'prebuilt output')
+      return true
+    }
+    const normalizedBase = baseRoot.replace(/\\/g, '/')
+    const useRelativeInsideManual = !normalizedBase.includes('/tmp/docs-tooling/zh-CN/')
+      && !fs.existsSync(path.join(baseRoot, 'content'))
+      && !path.resolve(request.path).replace(/\\/g, '/').includes(contentPrefix.slice(0, -1))
+    const relativeDest = useRelativeInsideManual
+      ? outputRef.path.slice(contentPrefix.length)
+      : outputRef.path
+    safeWriteUnderRoot(baseRoot, relativeDest, payload, 'prebuilt output')
+    return true
+  }
   const workspaceRoot = path.resolve(writer.localizedWorkspace || process.cwd())
   const resolvedRequestPath = path.resolve(request.path)
   if (!resolvedRequestPath.startsWith(`${workspaceRoot}${path.sep}`)) {
@@ -354,11 +443,32 @@ function restoreTableFallbacks(handoff, workspace, ownedPath) {
   }
   const emitted = []
   const isByoc = ownedPath.startsWith('tmp/docs-tooling/zh-CN/guides-byoc/')
+  const desiredManual = isByoc ? 'guides-byoc' : 'guides'
   const manualPrefix = isByoc
     ? 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/'
     : 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/'
   for (const outcome of handoff.bundle?.outcomes || []) {
-    if (outcome.status !== 'fallback' || !outcome.baseline?.output) continue
+    if (outcome.status !== 'fallback') continue
+    const baselineOutputs = outcome.baseline?.outputs
+    if (Array.isArray(baselineOutputs) && baselineOutputs.length > 0) {
+      const matchedOutput = baselineOutputs.find(entry => entry.manual === desiredManual)
+      if (!matchedOutput) continue
+      assertAllowedLocalizedOutputPath(matchedOutput.path, 'fallback output')
+      const expectedRoot = isByoc ? 'content/zh-CN/byoc/' : 'content/zh-CN/guides/'
+      const relInsideManual = matchedOutput.path.slice(expectedRoot.length)
+      const relative = `${manualPrefix}${relInsideManual}`
+      if (!relative.startsWith(`${ownedPath}/`)) continue
+      const destination = path.resolve(workspaceRoot, relative)
+      if (!destination.startsWith(`${ownedRoot}${path.sep}`)) {
+        throw new Error(`Localized fallback output escapes owned directory: ${relative}`)
+      }
+      const bytes = handoff.files.get(matchedOutput.file)
+      if (!bytes) continue
+      safeWriteUnderRoot(workspaceRoot, relative, bytes, 'fallback output')
+      emitted.push(relative)
+      continue
+    }
+    if (!outcome.baseline?.output) continue
     const output = outcome.baseline.output
     assertAllowedLocalizedOutputPath(output.path, 'fallback output')
     const relInsideGuides = output.path.slice('content/zh-CN/guides/'.length)
