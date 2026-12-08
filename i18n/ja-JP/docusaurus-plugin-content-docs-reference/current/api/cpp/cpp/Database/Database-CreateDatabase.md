@@ -1,13 +1,13 @@
 ---
-title: "CreateDatabase() | Cloud"
+title: "CreateDatabase() | C++"
 slug: /cpp/cpp/Database-CreateDatabase
 sidebar_label: "CreateDatabase()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "新しいデータベースを作成します。 | Cloud"
+description: "この操作では、新しいデータベースを作成します。 | C++"
 type: docx
 token: J7vTderKqoQFotxp1RUcLVzenBv
 sidebar_position: 2
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # CreateDatabase()
 
 新しいデータベースを作成します。
 
-```c++
+```cpp
 Status CreateDatabase(const CreateDatabaseRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = CreateDatabaseRequest()
     .WithDatabaseName(db_name)
     .WithProperties(properties);
@@ -50,7 +47,15 @@ auto request = CreateDatabaseRequest()
 
     対象のデータベース名を設定します。空の場合はデフォルトのデータベースが適用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象のデータベース名を設定します。空の場合はデフォルトのデータベースを使用します。
+
 - `WithProperties(std::unordered_map<std::string, std::string>&& properties)`
+
+    このデータベースのプロパティを設定します。
+
+- `SetProperties(std::unordered_map<std::string, std::string>&& properties)`
 
     このデータベースのプロパティを設定します。
 
@@ -60,19 +65,19 @@ auto request = CreateDatabaseRequest()
 
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 `status.IsOk()` を確認して、成功したかどうかを判断します。
 
-**例外:**
+**エラーハンドリング:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` と `status.Message()` を確認してください。
+    失敗は、返された [Status](./Client-Status) を介して報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

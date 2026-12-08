@@ -1,13 +1,13 @@
 ---
-title: "RestoreSnapshot() | Cloud"
+title: "RestoreSnapshot() | C++"
 slug: /cpp/cpp/Snapshots-RestoreSnapshot
 sidebar_label: "RestoreSnapshot()"
 beta: ON REQUEST
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、スナップショットをターゲットコレクションに復元します。ソースを上書きせずに、復元済みのコレクションを作成する際に使用します。 | Cloud"
+description: "この操作は、スナップショットをターゲットコレクションに復元します。ソースを上書きせずに、復元済みのコレクションを作成する際に使用します。 | C++"
 type: docx
 token: Ym8fdBWGqobHIhx9NkHcwpmonce
 sidebar_position: 8
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # RestoreSnapshot()
 
 この操作は、スナップショットをターゲットコレクションに復元します。ソースを上書きせずに、復元済みのコレクションを作成する際に使用します。
 
-```c++
+```cpp
 Status RestoreSnapshot(const RestoreSnapshotRequest& request, RestoreSnapshotResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::RestoreSnapshotRequest()
     .WithSnapshotName("snapshot_20260617")
     .WithSourceDatabaseName("default")
@@ -53,35 +50,63 @@ auto request = milvus::RestoreSnapshotRequest()
 
     復元するスナップショットを設定します。
 
+- `SetSnapshotName(const std::string& snapshot_name)`
+
+    復元するスナップショットの名前を設定します。
+
 - `WithSourceDatabaseName(const std::string& db_name)`
 
     ソースデータベースを設定します。
+
+- `SetSourceDatabaseName(const std::string& db_name)`
+
+    ソースデータベース名を設定します。
 
 - `WithSourceCollectionName(const std::string& collection_name)`
 
     ソースコレクションを設定します。
 
+- `SetSourceCollectionName(const std::string& collection_name)`
+
+    ソースコレクション名を設定します。
+
 - `WithTargetDatabaseName(const std::string& db_name)`
 
     ターゲットデータベースを設定します。
+
+- `SetTargetDatabaseName(const std::string& db_name)`
+
+    ターゲットデータベース名を設定します。
 
 - `WithTargetCollectionName(const std::string& collection_name)`
 
     ターゲットコレクションを設定します。
 
+- `SetTargetCollectionName(const std::string& collection_name)`
+
+    ターゲットコレクション名を設定します。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
-**例外:**
+操作が成功したかどうかを示す [Status](./Client-Status) を返します。復元ジョブ ID はレスポンスオブジェクトに含まれます。
 
-- **std::exception**
+- **response** (*RestoreSnapshotResponse*)
 
-    リクエストの送信に失敗した場合や、レスポンスを解析できない場合に、この例外が発生する可能性があります。
+    - **JobID** (*int64_t*)
+
+        復元ジョブの識別子を取得します。
+
+**エラー処理:**
+
+- **[Status](./Client-Status)**
+
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -101,5 +126,3 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 ```
-
-{/* category: Snapshots; action: CREATE; addedSince: v3.0.x */}

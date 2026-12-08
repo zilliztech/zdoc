@@ -1,13 +1,13 @@
 ---
-title: "CollectionDesc | Cloud"
+title: "CollectionDesc | C++"
 slug: /cpp/cpp/Collections-CollectionDesc
 sidebar_label: "CollectionDesc"
 beta: false
 added_since: v2.6.1
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "このクラスは、コレクションの完全なスキーマとランタイムメタデータを表します。`Desc()` を `DescribeCollectionResponse` オブジェクトに対して呼び出すことで取得できます。 | Cloud"
+description: "このクラスは、コレクションの完全なスキーマとランタイムメタデータを表します。`Desc()` を `DescribeCollectionResponse` オブジェクトに対して呼び出すことで取得できます。 | C++"
 type: docx
 token: QZ7hdS2KRofUiYx9c8TcMXkknPc
 sidebar_position: 9
@@ -25,14 +25,11 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # CollectionDesc
 
 このクラスは、コレクションの完全なスキーマとランタイムメタデータを表します。`Desc()` を `DescribeCollectionResponse` オブジェクトに対して呼び出すことで取得できます。
 
-```c++
+```cpp
 const CollectionDesc& desc = response.Desc();
 ```
 
@@ -56,7 +53,7 @@ const CollectionDesc& desc = response.Desc();
 
 - `const CollectionSchema& Schema() const`
 
-    フィールド定義や動的フィールド設定を含むコレクションのスキーマ。詳細は CollectionSchema を参照してください。
+    フィールド定義と動的フィールド設定を含む、コレクションのスキーマです。詳細は、[CollectionSchema](./Collections-CollectionSchema) を参照してください。
 
 - `int64_t ID() const`
 
@@ -78,9 +75,25 @@ const CollectionDesc& desc = response.Desc();
 
     コレクションレベルのプロパティをキーと値のペアで保持します（例：TTL 設定など）。
 
+- `const std::string& ExternalSource() const`
+
+    外部コレクションの外部データソースです。
+
+- `const nlohmann::json& ExternalSpec() const`
+
+    外部コレクションの外部ファイル仕様です。
+
+- `ConsistencyLevel GetConsistencyLevel() const`
+
+    コレクションの整合性レベルです。
+
+- `int64_t NumPartitions() const`
+
+    コレクションのパーティション数です。パーティションキーを指定してコレクションを作成した場合にのみ有効です。
+
 ## 例\{#example}
 
-```c++
+```cpp
 #include <milvus/MilvusClientV2.h>
 using namespace milvus;
 

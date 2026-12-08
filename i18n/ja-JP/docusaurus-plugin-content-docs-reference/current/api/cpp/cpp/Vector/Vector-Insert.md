@@ -1,5 +1,5 @@
 ---
-title: "Insert() | Cloud"
+title: "Insert() | C++"
 slug: /cpp/cpp/Vector-Insert
 sidebar_label: "Insert()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "コレクションにデータを挿入します。列ベースまたは行ベースのデータを入力できます。 | Cloud"
+description: "コレクションにデータを挿入します。列ベースのデータまたは行ベースのデータを入力できます。 | C++"
 type: docx
 token: MI1HdCRUbo7J60xbMsic3P9qnIb
 sidebar_position: 4
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Insert()
 
 コレクションにデータを挿入します。列ベースまたは行ベースのデータを入力できます。
 
-```c++
+```cpp
 Status Insert(const InsertRequest& request, InsertResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = InsertRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -55,7 +52,15 @@ auto request = InsertRequest()
 
     対象のデータベース名を設定します。空の場合は、デフォルトのデータベースを使用します。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象のデータベース名を設定します。空の場合は、デフォルトのデータベースを使用します。
+
 - `WithCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
+
+- `SetCollectionName(const std::string& collection_name)`
 
     コレクション名を設定します。
 
@@ -63,9 +68,17 @@ auto request = InsertRequest()
 
     パーティション名を設定します。パーティション名が空の場合は、デフォルトのパーティションを使用します。
 
+- `SetPartitionName(const std::string& partition_name)`
+
+    パーティション名を設定します。パーティション名が空の場合は、デフォルトのパーティションを使用します。
+
 - `WithColumnsData(std::vector<FieldDataPtr>&& columns_data)`
 
     フルエントインターフェースを使用してフィールドデータを設定します。ColumnsData と RowsData は同時に設定できません。
+
+- `SetColumnsData(std::vector<FieldDataPtr>&& columns_data)`
+
+    フィールドデータを設定します。ColumnsData と RowsData は同時に設定できません。
 
 - `AddColumnData(const FieldDataPtr& column_data)`
 
@@ -75,6 +88,10 @@ auto request = InsertRequest()
 
     フルエントインターフェースを使用してエンティティ行を設定します。ColumnsData と RowsData は同時に設定できません。
 
+- `SetRowsData(EntityRows&& rows_data)`
+
+    エンティティ行を設定します。ColumnsData と RowsData は同時に設定できません。
+
 - `AddRowData(EntityRow&& row_data)`
 
     フルエントインターフェースを使用してエンティティ行を追加します。ColumnsData と RowsData は同時に設定できません。
@@ -83,65 +100,96 @@ auto request = InsertRequest()
 
 コレクションのスキーマでは、[DataType](./Collections-DataType) を使用して各フィールドの論理型を宣言します。`Insert()` および `Upsert()` の場合は、共通の `FieldDataPtr` ベースポインターを介して対応する列コンテナーを渡します。
 
-| スキーマ DataType | 列ペイロード型 | C++ での表現 | 備考 |
-| --- | --- | --- | --- |
-| BOOL | BoolFieldData | bool | ブール型のスカラー値です。 |
-| INT8, INT16, INT32, INT64 | 一致する Int&ast;FieldData | 一致する固定幅整数 | スキーマの型に一致するコンテナーを選択してください。 |
-| FLOAT, DOUBLE | FloatFieldData, DoubleFieldData | float, double | 浮動小数点スカラー値です。 |
-| VARCHAR, JSON, GEOMETRY, TIMESTAMPTZ | VarCharFieldData または JSONFieldData | std::string または nlohmann::json | Geometry と timestamptz は、文字列ペイロードのエイリアスを介して転送されます。 |
-| FLOAT_VECTOR, FLOAT16_VECTOR, BFLOAT16_VECTOR, INT8_VECTOR | 一致する密ベクトル FieldData クラス | std::ベクトル&lt;float&gt;、std::ベクトル&lt;uint16_t&gt;、または std::ベクトル&lt;int8_t&gt; | ベクトルのエンコーディングに一致するコンテナーを選択してください。 |
-| SPARSE_FLOAT_VECTOR, BINARY_VECTOR | SparseFloatVecFieldData、BinaryVecFieldData | std::map\<uint32_t, float> または専用のバイナリストレージ | バイナリベクトルには専用クラスを使用します。 |
-| ARRAY, STRUCT | 専用の Array&ast;FieldData または StructFieldData | 要素固有のコンテナー、または配列形式の nlohmann::json ストレージ | 配列は要素型を宣言します。構造体は、DataType::STRUCT を指定した配列テンプレートを使用します。 |
-| UNKNOWN | None | None | 挿入用のペイロードはありません。 |
+<table>
+   <tr>
+     <th><p>スキーマ [DataType](./Collections-DataType)</p></th>
+     <th><p>列ペイロード型</p></th>
+     <th><p>C++ 表現</p></th>
+     <th><p>注記</p></th>
+   </tr>
+   <tr>
+     <td><p>BOOL</p></td>
+     <td><p>BoolFieldData</p></td>
+     <td><p>bool</p></td>
+     <td><p>ブールスカラー値です。</p></td>
+   </tr>
+   <tr>
+     <td><p>INT8, INT16, INT32, INT64</p></td>
+     <td><p>一致する Int&ast;[FieldData](./Vector-FieldData)</p></td>
+     <td><p>一致する固定幅整数</p></td>
+     <td><p>スキーマ型に一致するコンテナーを選択してください。</p></td>
+   </tr>
+   <tr>
+     <td><p>FLOAT, DOUBLE</p></td>
+     <td><p>FloatFieldData, DoubleFieldData</p></td>
+     <td><p>float, double</p></td>
+     <td><p>浮動小数点スカラー値です。</p></td>
+   </tr>
+   <tr>
+     <td><p>VARCHAR, JSON, GEOMETRY, TIMESTAMPTZ</p></td>
+     <td><p>VarCharFieldData or JSONFieldData</p></td>
+     <td><p>std::string or nlohmann::json</p></td>
+     <td><p>Geometry と timestamptz は、文字列ペイロードのエイリアスを介して転送されます。</p></td>
+   </tr>
+   <tr>
+     <td><p>FLOAT_VECTOR, FLOAT16_VECTOR, BFLOAT16_VECTOR, INT8_VECTOR</p></td>
+     <td><p>一致する密ベクトル [FieldData](./Vector-FieldData) クラス</p></td>
+     <td><p>std::ベクトル&lt;float&gt;, std::ベクトル&lt;uint16_t&gt;, or std::ベクトル&lt;int8_t&gt;</p></td>
+     <td><p>ベクトルエンコーディングに一致するコンテナーを選択してください。</p></td>
+   </tr>
+   <tr>
+     <td><p>SPARSE_FLOAT_VECTOR, BINARY_VECTOR</p></td>
+     <td><p>SparseFloatVecFieldData, BinaryVecFieldData</p></td>
+     <td><p>std::map\<uint32_t, float> or dedicated binary storage</p></td>
+     <td><p>バイナリベクトルは専用のクラスを使用します。</p></td>
+   </tr>
+   <tr>
+     <td><p>ARRAY, STRUCT</p></td>
+     <td><p>Specialized Array&ast;[FieldData](./Vector-FieldData) or StructFieldData</p></td>
+     <td><p>Element-specific container or array-style nlohmann::json storage</p></td>
+     <td><p>配列は要素型を宣言します。構造体は、[DataType](./Collections-DataType)::STRUCT を指定した配列テンプレートを使用します。</p></td>
+   </tr>
+   <tr>
+     <td><p>UNKNOWN</p></td>
+     <td><p>None</p></td>
+     <td><p>None</p></td>
+     <td><p>挿入ペイロードはありません。</p></td>
+   </tr>
+</table>
 
 具象コンテナー `XxxFieldData` のポインターエイリアス `XxxFieldDataPtr` は `std::shared_ptr<XxxFieldData>` です。DML リクエストでは、これらの値を `FieldDataPtr` を介して受け取ります。
 
+- `SetSkipRLS(bool skip_rls)`
+
+    このリクエストで行レベルセキュリティ（RLS）の適用をバイパスするかどうかを設定します。
+
+- `WithSkipRLS(bool skip_rls)`
+
+    このリクエストで行レベルセキュリティ（RLS）の適用をバイパスするかどうかを設定します。
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    このリクエストのアプリケーションレベルの行レベルセキュリティ（RLS）プリンシパルを設定します。
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    このリクエストのアプリケーションレベルの行レベルセキュリティ（RLS）プリンシパルを設定します。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 操作が成功したかどうかを示すステータスを返します。
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-これは、単一フィールドの列ベースデータを表すテンプレートクラスです。具象エイリアスは、サポートされているすべてのデータ型に対応しています。具象型のインスタンスは、`InsertRequest::WithRowsData()` を介してデータを挿入する場合や、`QueryResults::OutputField()` および `SingleResult::OutputField()` を介してクエリ/search 結果を読み取る場合に使用します。
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+フィールドペイロードでは、[FieldData](./Vector-FieldData)、その具象エイリアス、および `FieldDataPtr` を使用します。テンプレートメソッド、配列とバイナリの特殊化、サポートされるペイロード形式については、そのページを参照してください。
 
 ### DmlResults\{#dmlresults}
 
 このクラスは、データ変更操作（挿入、アップサート、削除）の結果を保持します。`InsertResponse`、`UpsertResponse`、または `DeleteResponse` の `Results()` を介してアクセスします。
 
-```c++
+```cpp
 const DmlResults& results = response.Results();
 ```
 
@@ -169,19 +217,19 @@ const DmlResults& results = response.Results();
 
 - `int64_t Cost() const`
 
-    操作のコストをミリ秒単位で返します。
+    サーバーから報告された操作コストを VCU 単位で返します。利用できない場合は -1 を返します。
 
 **エラー処理:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    リクエストの構築、通信、またはレスポンスの処理に失敗した場合にスローされます。障害の詳細については、例外メッセージまたは返された Status を確認してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外をスローしません。失敗の詳細については、`status.IsOk()` および `status.Message()` を確認してください。
 
 ## 例\{#example}
 
 C++ SDK で Insert() を使用する例を示します。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 util::CheckStatus(client->Connect(connect_param));

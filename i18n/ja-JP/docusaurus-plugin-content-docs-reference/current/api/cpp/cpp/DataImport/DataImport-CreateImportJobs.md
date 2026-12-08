@@ -1,13 +1,13 @@
 ---
-title: "CreateImportJobs() | Cloud"
+title: "CreateImportJobs() | C++"
 slug: /cpp/cpp/DataImport-CreateImportJobs
 sidebar_label: "CreateImportJobs()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、オブジェクトストレージに保存されたファイルから Milvus コレクションへデータを読み込むためのバルクインポートジョブを作成します。RESTful インポート API を通じて Milvus サーバーと直接通信し、割り当てられたジョブ ID を含む JSON オブジェクトを返します。進捗状況の監視には `GetImportJobProgress()` を使用してください。 | Cloud"
+description: "この操作は、オブジェクトストレージに保存されたファイルから Milvus コレクションにデータを読み込むバルクインポートジョブを作成します。RESTful インポート API を介して Milvus サーバーと直接通信し、割り当てられたジョブ ID を含む JSON オブジェクトを返します。進行状況を監視するには、`GetImportJobProgress()` を使用します。 | C++"
 type: docx
 token: FdxMdw01eoWnXKx4Q4rcUh0unFf
 sidebar_position: 1
@@ -25,111 +25,134 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # CreateImportJobs()
 
-この操作は、オブジェクトストレージに保存されたファイルから Milvus コレクションへデータを読み込むためのバルクインポートジョブを作成します。RESTful インポート API を通じて Milvus サーバーと直接通信し、割り当てられたジョブ ID を含む JSON オブジェクトを返します。進捗状況の監視には `GetImportJobProgress()` を使用してください。
+ソースファイルからバルクインポートジョブを作成します。C++ SDK 3.0.4 以降では、型付きの request/response オーバーロードを使用することを推奨します。トランスポート動作は [BulkImportConfig](./DataImport-BulkImportConfig) で制御されます。従来の `nlohmann::json` オーバーロードは非推奨です。代わりに、型付きの request/response オーバーロードを使用してください。
 
-```c++
-static nlohmann::json BulkImport::CreateImportJobs(
+```cpp
+Status BulkImport::CreateImportJobs(
     const std::string& url,
-    const std::string& collection_name,
-    const std::vector<std::string>& files,
-    const std::string& db_name = "default",
-    const std::string& api_key = "",
-    const std::string& partition_name = "",
-    const nlohmann::json& options = nlohmann::json{})
+    const BaseImportRequest<T>& request,
+    BulkImportResponse& response,
+    const BulkImportConfig& config = BulkImportConfig{})
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
-auto resp = milvus::BulkImport::CreateImportJobs(
-    url,
-    collection_name,
-    files,
-    db_name,
-    api_key,
-    partition_name,
-    options);
+```cpp
+auto request = milvus::MilvusImportRequest()
+    .WithApiKey("YOUR_CLUSTER_TOKEN")
+    .WithDatabaseName("default")
+    .WithCollectionName("demo")
+    .WithOptions(nlohmann::json{{"timeout", 300}})
+    .WithFiles({{"backup/1.parquet", "backup/2.parquet"}});
+
+milvus::BulkImportResponse response;
+auto status = milvus::BulkImport::CreateImportJobs(
+    "YOUR_CLUSTER_ENDPOINT", request, response);
 ```
 
-**パラメータ:**
+**リクエストメソッド:**
 
-- `url` (*const std::string&*)
+- `WithApiKey(const std::string& api_key)`
 
-    **[必須]**
+    REST API キーを設定します。Milvus の場合は、`username:password` を使用します。
 
-    Milvus サーバーの URL です（例: `"YOUR_CLUSTER_ENDPOINT"`）。
+- `SetApiKey(const std::string& api_key)`
 
-- `collection_name` (*const std::string&*)
+    REST API キーを設定します。Milvus の場合は、`username:password` を使用します。
 
-    **[必須]**
+- `WithDatabaseName(const std::string& db_name)`
 
-    対象コレクションの名前です。
+    対象のデータベースを設定します。空の場合は、デフォルトのデータベースが選択されます。
 
-- `files` (*const std::ベクトル&lt;std::string&gt;&*)
+- `SetDatabaseName(const std::string& db_name)`
 
-    **[必須]**
+    対象のデータベースを設定します。空の場合は、デフォルトのデータベースが選択されます。
 
-    オブジェクトストレージのルートからの相対ファイルパスのリストです。各パスには、単一の JSON/Parquet ファイルまたはフォルダーを指定できます。例: `{"parquet-folder/1.parquet", "parquet-folder/2.parquet"}`。
+- `WithCollectionName(const std::string& collection_name)`
 
-- `db_name` (*const std::string&*)
+    対象のコレクションを設定します。
 
-    コレクションを含むデータベースの名前です。デフォルトは `"default"` です。
+- `SetCollectionName(const std::string& collection_name)`
 
-- `api_key` (*const std::string&*)
+    対象のコレクションを設定します。
 
-    認証用の API キーです。Milvus の場合は `"username:password"` を、Zilliz Cloud の場合はクラウド API キーを渡します。
+- `WithPartitionName(const std::string& partition_name)`
 
-- `partition_name` (*const std::string&*)
+    パーティションキーを持たないコレクションへのインポート時に、対象のパーティションを設定します。
 
-    対象パーティションの名前です。省略可能で、コレクションがパーティションキーを使用していない場合にのみ指定します。
+- `SetPartitionName(const std::string& partition_name)`
 
-- `options` (*const nlohmann::json&*)
+    パーティションキーを持たないコレクションへのインポート時に、対象のパーティションを設定します。
 
-    JSON 形式の追加インポートオプションです。`"timeout"`（整数、秒単位）をサポートします。
+- `WithOptions(nlohmann::json&& options)`
+
+    タイムアウトの動作などのインポートオプションを設定します。
+
+- `SetOptions(nlohmann::json&& options)`
+
+    タイムアウトの動作などのインポートオプションを設定します。
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    アプリケーションレベルの行レベルセキュリティプリンシパルを設定します。
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    アプリケーションレベルの行レベルセキュリティプリンシパルを設定します。
+
+- `WithSkipRLS(bool skip_rls)`
+
+    行レベルセキュリティの適用をバイパスするかどうかを設定します。
+
+- `SetSkipRLS(bool skip_rls)`
+
+    行レベルセキュリティの適用をバイパスするかどうかを設定します。
+
+- `WithFiles(std::vector<std::vector<std::string>>&& files)`
+
+    Milvus のインポートファイルを設定します。各内部ベクトルは、ソースパスの 1 バッチを表します。
+
+- `SetFiles(std::vector<std::vector<std::string>>&& files)`
+
+    Milvus のインポートファイルを設定します。各内部ベクトルは、ソースパスの 1 バッチを表します。
 
 **戻り値:**
 
-*nlohmann::json*
+*[Status](./Client-Status)*
 
-成功時はジョブ ID を含む JSON オブジェクト、失敗時は `nullptr` を返します。レスポンスの `jobId` フィールドは `GetImportJobProgress()` に渡すことができます。
+REST 呼び出しが成功したかどうかを示す [Status](./Client-Status) を返します。REST エンベロープとペイロードは [BulkImportResponse](./DataImport-BulkImportResponse) に格納されます。そのメンバーについては、[BulkImportResponse](./DataImport-BulkImportResponse) を参照してください。
 
-**例外:**
+**エラーハンドリング:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    HTTP リクエストの失敗時やレスポンスの解析不能時にスローされます。失敗を検出するには、戻り値に `nullptr` が含まれていないか確認してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。HTTP トランスポートの失敗と REST エラーは、OK 以外の [Status](./Client-Status) を生成します。パブリック API 呼び出しでは例外はスローされません。`status.IsOk()`、`response.Code()`、`response.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
+#include "milvus/BulkImport.h"
+#include <iostream>
+
 auto client = milvus::MilvusClientV2::Create();
-milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "root", "Milvus"};
+milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-
-// Create an import job using local Milvus
-auto resp = milvus::BulkImport::CreateImportJobs(
-    "YOUR_CLUSTER_ENDPOINT",               // Milvus server URL
-    "my_collection",                         // Target collection
-    {"parquet-folder/1.parquet",            // Files to import
-     "parquet-folder/2.parquet"},
-    "default",                              // Database name
-    "YOUR_CLUSTER_TOKEN",                          // API key (user:password)
-    ""                                      // Partition name (optional)
-);
-
-if (!resp.is_null()) {
-    std::string job_id = resp["data"]["jobId"];
-    std::cout << "Import job created: " << job_id << std::endl;
+auto request = milvus::MilvusImportRequest()
+    .WithApiKey("YOUR_CLUSTER_TOKEN")
+    .WithCollectionName("demo")
+    .WithFiles({{"backup/1.parquet", "backup/2.parquet"}});
+milvus::BulkImportResponse response;
+status = milvus::BulkImport::CreateImportJobs(
+    "YOUR_CLUSTER_ENDPOINT", request, response);
+if (!status.IsOk() || response.Code() != 0) {
+    std::cout << response.Message() << '\n';
 } else {
-    std::cout << "Failed to create import job" << std::endl;
+    std::cout << response.JobId() << '\n';
 }
 ```

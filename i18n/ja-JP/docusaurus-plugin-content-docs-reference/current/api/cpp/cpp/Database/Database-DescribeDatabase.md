@@ -1,13 +1,13 @@
 ---
-title: "DescribeDatabase() | Cloud"
+title: "DescribeDatabase() | C++"
 slug: /cpp/cpp/Database-DescribeDatabase
 sidebar_label: "DescribeDatabase()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、プロパティを含むデータベースの詳細情報を返します。 | Cloud"
+description: "この操作は、プロパティを含むデータベースの詳細情報を返します。 | C++"
 type: docx
 token: ZNfkd4vqOoG9RexySyicxncBnzf
 sidebar_position: 3
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # DescribeDatabase()
 
 この操作は、プロパティを含むデータベースの詳細情報を返します。
 
-```c++
+```cpp
 Status DescribeDatabase(const DescribeDatabaseRequest& request, DescribeDatabaseResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = DescribeDatabaseRequest()
     .WithDatabaseName(db_name);
 ```
@@ -49,9 +46,13 @@ auto request = DescribeDatabaseRequest()
 
     対象のデータベース名を設定します。空の場合はデフォルトのデータベースが適用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象のデータベース名を設定します。空の場合はデフォルトのデータベースを使用します。
+
 **戻り値:**
 
-*Status* および *DescribeDatabaseResponse*
+*[Status](./Client-Status)* と *DescribeDatabaseResponse*
 
 `status.IsOk()` を確認して、成功したかどうかを判定します。
 
@@ -59,7 +60,7 @@ auto request = DescribeDatabaseRequest()
 
 このクラスは、Milvus データベースのメタデータを表します。`DescribeDatabaseResponse` オブジェクトに対して `Desc()` を呼び出すことで返されます。
 
-```c++
+```cpp
 const DatabaseDesc& desc = response.Desc();
 ```
 
@@ -81,15 +82,15 @@ const DatabaseDesc& desc = response.Desc();
 
     データベース作成時の UTC タイムスタンプ（マイクロ秒）。
 
-**例外:**
+**エラー処理:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を確認してください。
+    障害は返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

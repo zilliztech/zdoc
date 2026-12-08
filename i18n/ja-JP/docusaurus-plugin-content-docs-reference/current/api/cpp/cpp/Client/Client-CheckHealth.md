@@ -1,5 +1,5 @@
 ---
-title: "CheckHealth() | Cloud"
+title: "CheckHealth() | C++"
 slug: /cpp/cpp/Client-CheckHealth
 sidebar_label: "CheckHealth()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "この操作は、接続先の Milvus サーバーのヘルスを確認します。レスポンスでは、サーバーが正常かどうか、正常でない場合はその理由が報告されます。 | Cloud"
+description: "この操作は、接続先の Milvus サーバーのヘルスを確認します。レスポンスでは、サーバーが正常かどうか、正常でない場合はその理由が報告されます。 | C++"
 type: docx
 token: H8bEdNoDNoQMojxNEWKc7xIQnPb
 sidebar_position: 1
@@ -25,48 +25,55 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # CheckHealth()
 
 この操作は、接続先の Milvus サーバーのヘルスを確認します。レスポンスでは、サーバーが正常かどうか、正常でない場合はその理由が報告されます。
 
-```c++
+```cpp
 Status CheckHealth(const CheckHealthRequest& request, CheckHealthResponse& response)
 ```
 
+## リクエスト構文\{#request-syntax}
+
+```cpp
+auto status = client->CheckHealth(request, response);
+```
+
+**リクエストメソッド:**
+
+このリクエストにはビルダーメソッドはありません。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 操作が成功したかどうかを示すステータスを返します。レスポンスには、ヘルスフラグと、正常でない場合にはその理由が含まれます。
 
-- **response** (*CheckHealthResponse*) -
+- **response** (*CheckHealthResponse*)
 
-    - **IsHealthy** (*bool*) -
+    - **IsHealthy** (*bool*)
 
         Milvus サーバーが正常かどうかを取得します。
 
-    - **Reasons** (*const std::ベクトル&lt;std::string&gt;&*) -
+    - **Reasons** (*const std::ベクトル&lt;std::string&gt;&*)
 
         Milvus サーバーが正常でない理由を取得します。
 
-    - **QuotaStates** (*const std::ベクトル&lt;std::string&gt;&*) -
+    - **QuotaStates** (*const std::ベクトル&lt;std::string&gt;&*)
 
         Milvus サーバーがサービスを提供できないクォータ状態を取得します。
 
 **エラー処理:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    リクエストの構築、転送、またはレスポンス処理に失敗した場合にスローされます。失敗の詳細については、例外メッセージまたは返された Status を確認してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
 接続済みの MilvusClientV2 で CheckHealth() を呼び出してサーバーのヘルスを確認し、失敗理由を報告します。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

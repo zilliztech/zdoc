@@ -1,5 +1,5 @@
 ---
-title: "AlterCollectionProperties() | Cloud"
+title: "AlterCollectionProperties() | C++"
 slug: /cpp/cpp/Collections-AlterCollectionProperties
 sidebar_label: "AlterCollectionProperties()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "この操作は、既存のコレクションのプロパティを変更します。 | Cloud"
+description: "この操作は、既存のコレクションのプロパティを変更します。 | C++"
 type: docx
 token: P8QFdIyQiojuy1xDQwecMgwRnHg
 sidebar_position: 7
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AlterCollectionProperties()
 
 この操作は、既存のコレクションのプロパティを変更します。
 
-```c++
+```cpp
 Status AlterCollectionProperties(const AlterCollectionPropertiesRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = AlterCollectionPropertiesRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -52,13 +49,25 @@ auto request = AlterCollectionPropertiesRequest()
 
     対象データベースの名前を設定します。空のままにすると、デフォルトのデータベースが使用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象データベース名を設定します。空の場合はデフォルトのデータベースを使用します。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     変更するコレクションの名前を設定します。
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
+
 - `WithProperties(std::unordered_map<std::string, std::string>&& properties)`
 
     コレクションに適用するプロパティを key/value のペアとして設定します。リクエストは右辺値参照を介してマップの所有権を取得するため、std::move で渡します。
+
+- `SetProperties(std::unordered_map<std::string, std::string>&& properties)`
+
+    このコレクションの変更後のプロパティを設定します。
 
 - `AddProperty(const std::string& key, const std::string& property)`
 
@@ -66,21 +75,21 @@ auto request = AlterCollectionPropertiesRequest()
 
 **戻り値：**
 
-*Status*
+*[Status](./Client-Status)*
 
-コレクションのプロパティが正常に変更されたかどうかを示す Status を返します。
+コレクションのプロパティが正常に変更されたかどうかを示す [Status](./Client-Status) を返します。
 
 **エラー処理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    リクエストの構築、転送、またはレスポンス処理に失敗した場合にスローされます。失敗の詳細については、例外メッセージまたは返された Status を確認してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
 接続済みの MilvusClientV2 で AlterCollectionProperties() を呼び出し、コレクションのプロパティを変更します。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

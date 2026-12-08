@@ -1,13 +1,13 @@
 ---
-title: "ConsistencyLevel | Cloud"
+title: "ConsistencyLevel | C++"
 slug: /cpp/cpp/Collections-ConsistencyLevel
 sidebar_label: "ConsistencyLevel"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この列挙型は、検索およびクエリ操作におけるデータの可視性保証を制御します。整合性レベルは、リクエストごとに `SearchRequest:WithConsistencyLevel()` や `QueryRequest::WithConsistencyLevel()` で指定できるほか、コレクションのデフォルトとして `CreateCollectionRequest::WithConsistencyLevel()` で設定することも可能です。 | Cloud"
+description: "この列挙型は、検索およびクエリ操作におけるデータの可視性保証を制御します。整合性レベルは、リクエストごとに `SearchRequest:WithConsistencyLevel()` または `QueryRequest::WithConsistencyLevel()` で指定するか、コレクションのデフォルトとして `CreateCollectionRequest::WithConsistencyLevel()` で設定できます。 | C++"
 type: docx
 token: PSxodxjuFo7SZFxP9qZc09ELn5c
 sidebar_position: 12
@@ -25,14 +25,11 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ConsistencyLevel
 
 この列挙型は、検索およびクエリ操作におけるデータの可視性保証を制御します。整合性レベルは、リクエストごとに `SearchRequest::WithConsistencyLevel()` や `QueryRequest::WithConsistencyLevel()` で指定できるほか、コレクションのデフォルトとして `CreateCollectionRequest::WithConsistencyLevel()` で設定することも可能です。
 
-```c++
+```cpp
 enum class ConsistencyLevel {
     NONE      = -1,
     STRONG    = 0,
@@ -42,7 +39,7 @@ enum class ConsistencyLevel {
 };
 ```
 
-**値:**
+**定数:**
 
 - **NONE** (-1)
 
@@ -66,7 +63,7 @@ enum class ConsistencyLevel {
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <milvus/MilvusClientV2.h>
 #include <milvus/types/ConsistencyLevel.h>

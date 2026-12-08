@@ -1,5 +1,5 @@
 ---
-title: "AlterIndexProperties() | Cloud"
+title: "AlterIndexProperties() | C++"
 slug: /cpp/cpp/Management-AlterIndexProperties
 sidebar_label: "AlterIndexProperties()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "この操作はインデックスのプロパティを変更します。 | Cloud"
+description: "この操作は、インデックスのプロパティを変更します。 | C++"
 type: docx
 token: HeMDdOpeKoRdCZxxhEkcWpCunDf
 sidebar_position: 1
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AlterIndexProperties()
 
 この操作はインデックスのプロパティを変更します。
 
-```c++
+```cpp
 Status AlterIndexProperties(const AlterIndexPropertiesRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = AlterIndexPropertiesRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -53,17 +50,33 @@ auto request = AlterIndexPropertiesRequest()
 
     対象データベースの名前を設定します。空の場合は、デフォルトのデータベースが使用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象データベース名を設定します。空の場合は、デフォルトのデータベースが使用されます。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     インデックスを含むコレクションの名前を設定します。
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
 
 - `WithIndexName(const std::string& index_name)`
 
     インデックスの名前を設定します。現在、この API はインデックス名のみをサポートしています。
 
+- `SetIndexName(const std::string& index_name)`
+
+    インデックス名を設定します。現在、この API は index_name のみをサポートしています。
+
 - `WithProperties(std::unordered_map<std::string, std::string>&& properties)`
 
     インデックスで変更するプロパティを設定し、指定されたキーと値のペアからなる unordered_map をリクエストに移動します。
+
+- `SetProperties(std::unordered_map<std::string, std::string>&& properties)`
+
+    このインデックスで変更するプロパティを設定します。
 
 - `AddProperty(const std::string& key, const std::string& property)`
 
@@ -71,21 +84,21 @@ auto request = AlterIndexPropertiesRequest()
 
 **戻り値：**
 
-*Status*
+*[Status](./Client-Status)*
 
-インデックスのプロパティが正常に変更されたかどうかを示す Status を返します。
+[Status](./Client-Status) を返し、インデックスのプロパティが正常に変更されたかどうかを示します。
 
 **エラー処理：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    リクエストの構築、転送、またはレスポンスの処理に失敗した場合にスローされます。失敗の詳細については、例外メッセージまたは返された Status を確認してください。
+    失敗は返された [Status](./Client-Status) を介して報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
 インデックスのプロパティ（mmap の有効化など）を変更するには、接続済みの MilvusClientV2 で AlterIndexProperties() を呼び出します。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

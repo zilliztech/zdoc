@@ -1,13 +1,13 @@
 ---
-title: "GetRefreshExternalCollectionProgress() | Cloud"
+title: "GetRefreshExternalCollectionProgress() | C++"
 slug: /cpp/cpp/Management-GetRefreshExternalCollectionProgress
 sidebar_label: "GetRefreshExternalCollectionProgress()"
 beta: false
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、外部コレクションのリフレッシュジョブの進捗状況を取得します。ジョブの完了をポーリングし、失敗理由を確認するために使用します。 | Cloud"
+description: "この操作は、外部コレクションのリフレッシュジョブの進捗状況を取得します。ジョブの完了をポーリングし、失敗理由を確認するために使用します。 | C++"
 type: docx
 token: X9AodAxugobD0Yxt7S9c27z9nNg
 sidebar_position: 23
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetRefreshExternalCollectionProgress()
 
 この操作は、外部コレクションのリフレッシュジョブの進捗状況を取得します。ジョブの完了をポーリングし、失敗理由を確認するために使用します。
 
-```c++
+```cpp
 Status GetRefreshExternalCollectionProgress(const GetRefreshExternalCollectionProgressRequest& request, GetRefreshExternalCollectionProgressResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::GetRefreshExternalCollectionProgressRequest()
     .WithJobID(job_id);
 ```
@@ -49,19 +46,31 @@ auto request = milvus::GetRefreshExternalCollectionProgressRequest()
 
     `RefreshExternalCollection()` によって返されるリフレッシュジョブ ID を設定します。
 
+- `SetJobID(int64_t job_id)`
+
+    リフレッシュジョブの識別子を設定します。
+
 **戻り値：**
 
-*Status*
+*[Status](./Client-Status)*
 
-**例外：**
+操作が成功したかどうかを示す [Status](./Client-Status) を返します。リフレッシュジョブの情報は、レスポンスオブジェクトに含まれています。
 
-- **std::exception**
+- **response** (*GetRefreshExternalCollectionProgressResponse*)
 
-    リクエストを送信できない場合、またはレスポンスを解析できない場合に、この例外が発生する可能性があります。
+    - **JobInfo** (*const RefreshExternalCollectionJobInfo&*)
+
+        リフレッシュジョブの情報を取得します。以下のメンバーは `RefreshExternalCollectionJobInfo` に属します。
+        詳細は [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo) を参照してください。
+**ERROR HANDLING:**
+
+- **[Status](./Client-Status)**
+
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -77,5 +86,3 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 ```
-
-{/* category: File Resources; action: CREATE; addedSince: v3.0.x */}

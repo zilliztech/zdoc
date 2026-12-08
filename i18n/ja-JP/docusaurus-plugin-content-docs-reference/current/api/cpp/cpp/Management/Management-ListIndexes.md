@@ -1,5 +1,5 @@
 ---
-title: "ListIndexes() | Cloud"
+title: "ListIndexes() | C++"
 slug: /cpp/cpp/Management-ListIndexes
 sidebar_label: "ListIndexes()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "この操作は、コレクションのインデックス名を取得します。 | Cloud"
+description: "この操作は、コレクションのインデックス名を取得します。 | C++"
 type: docx
 token: QO98dfF7qoLAWYxwsy2cfalvntc
 sidebar_position: 15
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListIndexes()
 
 この操作は、コレクションのインデックス名を取得します。
 
-```c++
+```cpp
 Status ListIndexes(const ListIndexesRequest& request, ListIndexesResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = ListIndexesRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,7 +48,15 @@ auto request = ListIndexesRequest()
 
     対象のデータベース名を設定します。空の場合は、デフォルトのデータベースが適用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象のデータベース名を設定します。空の場合は、デフォルトのデータベースが適用されます。
+
 - `WithCollectionName(const std::string& collection_name)`
+
+    コレクションの名前を設定します。
+
+- `SetCollectionName(const std::string& collection_name)`
 
     コレクションの名前を設定します。
 
@@ -59,21 +64,36 @@ auto request = ListIndexesRequest()
 
     フィールド名を設定します。空の場合は、すべてのフィールドのインデックスが返されます。
 
+- `SetFieldName(const std::string& field_name)`
+
+    フィールド名を設定します。空の場合は、すべてのフィールドのインデックスが返されます。
+
 **戻り値：**
 
-*ListIndexesResponse* を含む *Status*
+*[Status](./Client-Status)*
 
-`status.IsOk()` を確認し、成功したかどうかを判断します。
+操作が成功したかどうかを示す [Status](./Client-Status) を返します。インデックス名はレスポンスオブジェクトに格納されます。
 
-**例外：**
+- **response** (*ListIndexesResponse*)
 
-- **StatusCode**
+    - **IndexNames** (*const std::ベクトル&lt;std::string&gt;&*)
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を確認してください。
+        インデックス名を取得します。
+
+    - **Descs** (*const std::ベクトル&lt;IndexDesc&gt;&*)
+
+        インデックスの説明を取得します。
+        [IndexDesc](./Management-IndexDesc) を参照してください。
+
+**エラー処理：**
+
+- **[Status](./Client-Status)**
+
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細を確認するには、`status.IsOk()` と `status.Message()` を調べてください。[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

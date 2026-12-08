@@ -1,5 +1,5 @@
 ---
-title: "AddCollectionField() | Cloud"
+title: "AddCollectionField() | C++"
 slug: /cpp/cpp/Collections-AddCollectionField
 sidebar_label: "AddCollectionField()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "この操作は、既存のコレクションのスキーマに新しいフィールドを追加します。 | Cloud"
+description: "この操作は、既存のコレクションのスキーマに新しいフィールドを追加します。 | C++"
 type: docx
 token: KMuzdtwSaoadnbx0caLcHCAGn1b
 sidebar_position: 1
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AddCollectionField()
 
 この操作は、既存のコレクションのスキーマに新しいフィールドを追加します。
 
-```c++
+```cpp
 Status AddCollectionField(const AddCollectionFieldRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = AddCollectionFieldRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,31 +48,43 @@ auto request = AddCollectionFieldRequest()
 
     対象のデータベース名を設定します。空の場合は、デフォルトのデータベースが使用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象のデータベース名を設定します。空の場合は、デフォルトのデータベースが使用されます。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     フィールドを追加するコレクションの名前を設定します。
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
 
 - `WithField(FieldSchema&& field_schema)`
 
     追加するフィールドのスキーマを設定します。リクエストは右辺値参照を介してフィールドスキーマの所有権を取得するため、std::move を使用して渡してください。
 
+- `SetField(FieldSchema&& field_schema)`
+
+    フィールドスキーマを設定します。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
-フィールドが正常に追加されたかどうかを示す Status を返します。
+フィールドが正常に追加されたかどうかを示す [Status](./Client-Status) を返します。
 
 **エラー処理:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    リクエストの構築、転送、またはレスポンス処理に失敗した場合にスローされます。失敗の詳細については、例外メッセージまたは返された Status を確認してください。
+    障害は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API の呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
 接続済みの MilvusClientV2 で AddCollectionField() を呼び出し、既存のコレクションに新しいフィールドを追加します。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);

@@ -1,13 +1,13 @@
 ---
-title: "FlushAll() | Cloud"
+title: "FlushAll() | C++"
 slug: /cpp/cpp/Management-FlushAll
 sidebar_label: "FlushAll()"
 beta: false
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、データベース内のすべてのコレクションの挿入バッファーをフラッシュします。永続化された書き込みを必要とするバックアップや検証ワークフローを実行する前に使用してください。 | Cloud"
+description: "この操作は、データベース内のすべてのコレクションの挿入バッファーをフラッシュします。永続化された書き込みを必要とするバックアップや検証ワークフローを実行する前に使用してください。 | C++"
 type: docx
 token: UbjxdApcFonLD4xmm9fcJI2knKd
 sidebar_position: 8
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # FlushAll()
 
 この操作は、データベース内のすべてのコレクションの挿入バッファーをフラッシュします。永続化された書き込みを必要とするバックアップや検証ワークフローを実行する前に使用してください。
 
-```c++
+```cpp
 Status FlushAll(const FlushAllRequest& request, FlushAllResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::FlushAllRequest()
     .WithDatabaseName("default")
     .WithWaitFlushedMs(60000);
@@ -50,23 +47,39 @@ auto request = milvus::FlushAllRequest()
 
     フラッシュ対象のコレクションが含まれるデータベースを指定します。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    コレクションをフラッシュするデータベース名を設定します。
+
 - `WithWaitFlushedMs(int64_t wait_flushed_ms)`
 
     すべてのフラッシュ操作が完了するまでの待機時間を設定します。0 を指定すると無期限に待機します。
 
+- `SetWaitFlushedMs(int64_t ms)`
+
+    flush-all アクションが完了するまでの待機時間をミリ秒単位で設定します。デフォルト値は 0 で、無期限に待機することを意味します。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
-**例外:**
+操作が成功したかどうかを示す [Status](./Client-Status) を返します。flush-all タイムスタンプはレスポンスオブジェクトに含まれます。
 
-- **std::exception**
+- **response** (*FlushAllResponse*)
 
-    リクエストを送信できない場合、またはレスポンスを解析できない場合に、この例外が発生することがあります。
+    - **FlushAllTs** (*uint64_t*)
+
+        flush-all タイムスタンプを取得します。
+
+**エラー処理:**
+
+- **[Status](./Client-Status)**
+
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -84,4 +97,3 @@ if (!status.IsOk()) {
 }
 ```
 
-{/* category: Management; action: CREATE; addedSince: v3.0.x */}

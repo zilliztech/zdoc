@@ -1,5 +1,5 @@
 ---
-title: "GetRestoreSnapshotState() | Cloud"
+title: "GetRestoreSnapshotState() | C++"
 slug: /cpp/cpp/Snapshots-GetRestoreSnapshotState
 sidebar_label: "GetRestoreSnapshotState()"
 beta: ON REQUEST
@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "この操作では、スナップショット復元ジョブの状態を取得します。復元の進行状況と失敗理由をポーリングする場合に使用します。 | Cloud"
+description: "この操作では、スナップショット復元ジョブの状態を取得します。復元の進行状況と失敗理由をポーリングする場合に使用します。 | C++"
 type: docx
 token: Utu5dQE8Eo1zD0xdoJccCAx0nnf
 sidebar_position: 4
@@ -25,58 +25,53 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetRestoreSnapshotState()
 
 この操作では、スナップショット復元ジョブの状態を取得します。復元の進行状況と失敗理由をポーリングする場合に使用します。
 
-```c++
+```cpp
 Status GetRestoreSnapshotState(const GetRestoreSnapshotStateRequest& request, GetRestoreSnapshotStateResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::GetRestoreSnapshotStateRequest()
-    .WithDatabaseName("default")
-    .WithCollectionName("book_restored")
-    .WithSnapshotName("snapshot_20260617")
     .WithJobID(job_id);
 ```
 
 **リクエストメソッド:**
 
-- `WithDatabaseName(const std::string& db_name)`
-
-    データベース名を設定します。
-
-- `WithCollectionName(const std::string& collection_name)`
-
-    対象のコレクション名を設定します。
-
-- `WithSnapshotName(const std::string& snapshot_name)`
-
-    スナップショット名を設定します。
-
 - `WithJobID(int64_t job_id)`
 
     ポーリングするスナップショット復元ジョブの ID を設定します。
 
+- `SetJobID(int64_t job_id)`
+
+    復元ジョブの識別子を設定します。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
-**例外:**
+操作が成功したかどうかを示す [Status](./Client-Status) を返します。復元ジョブの情報は、レスポンスオブジェクトに格納されます。
 
-- **std::exception**
+- **response** (*GetRestoreSnapshotStateResponse*)
 
-    この例外は、リクエストを送信できない場合、またはレスポンスを解析できない場合に発生する可能性があります。
+    - **JobInfo** (*const RestoreSnapshotJobInfo&*)
+
+        復元ジョブの情報を取得します。
+        詳細は [RestoreSnapshotJobInfo](./Snapshots-RestoreSnapshotJobInfo) を参照してください。
+
+**エラー処理:**
+
+- **[Status](./Client-Status)**
+
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -85,9 +80,7 @@ if (!status.IsOk()) {
 }
 
 auto request = milvus::GetRestoreSnapshotStateRequest()
-    .WithDatabaseName("default")
-    .WithCollectionName("book_restored")
-    .WithSnapshotName("snapshot_20260617");
+    .WithJobID(job_id);
 milvus::GetRestoreSnapshotStateResponse response;
 status = client->GetRestoreSnapshotState(request, response);
 if (!status.IsOk()) {

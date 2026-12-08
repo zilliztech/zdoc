@@ -1,13 +1,13 @@
 ---
-title: "RemoveFileResource() | Cloud"
+title: "RemoveFileResource() | C++"
 slug: /cpp/cpp/FileResources-RemoveFileResource
 sidebar_label: "RemoveFileResource()"
 beta: false
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、登録済みのファイルリソースを削除します。参照されなくなったリソースのクリーンアップに使用します。 | Cloud"
+description: "この操作は、登録済みのファイルリソースを削除します。参照されなくなったリソースのクリーンアップに使用します。 | C++"
 type: docx
 token: Gs0EdiKeEoU5Exxxnb8ckz74nId
 sidebar_position: 3
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # RemoveFileResource()
 
 この操作は、登録済みのファイルリソースを削除します。参照されなくなったリソースのクリーンアップに使用します。
 
-```c++
+```cpp
 Status RemoveFileResource(const RemoveFileResourceRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::RemoveFileResourceRequest()
     .WithName("embedding_model");
 ```
@@ -49,19 +46,23 @@ auto request = milvus::RemoveFileResourceRequest()
 
     削除するリソース名を設定します。
 
+- `SetName(const std::string& name)`
+
+    削除するリソース名を設定します。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
-**例外:**
+**エラー処理:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    リクエストの送信に失敗した場合や、レスポンスを解析できない場合に、この例外が発生する可能性があります。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -76,5 +77,3 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 ```
-
-{/* category: File Resources; action: CREATE; addedSince: v3.0.x */}

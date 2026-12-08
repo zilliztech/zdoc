@@ -1,13 +1,13 @@
 ---
-title: "AddFileResource() | Cloud"
+title: "AddFileResource() | C++"
 slug: /cpp/cpp/FileResources-AddFileResource
 sidebar_label: "AddFileResource()"
 beta: false
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、ファイルリソースを Milvus に登録します。サーバーサイドの機能で名前付きファイルリソースが必要となる場合に使用します。 | Cloud"
+description: "この操作は、ファイルリソースを Milvus に登録します。サーバー側の機能で名前付きファイルリソースが必要な場合に使用します。 | C++"
 type: docx
 token: QAmzdvwmEoZP55xwBQicVB0cnwh
 sidebar_position: 1
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AddFileResource()
 
 この操作は、ファイルリソースを Milvus に登録します。サーバーサイドの機能で名前付きファイルリソースが必要となる場合に使用します。
 
-```c++
+```cpp
 Status AddFileResource(const AddFileResourceRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = milvus::AddFileResourceRequest()
     .WithName("embedding_model")
     .WithPath("/models/embedding.bin");
@@ -50,23 +47,31 @@ auto request = milvus::AddFileResourceRequest()
 
     リソース名を設定します。
 
+- `SetName(const std::string& name)`
+
+    リソース名を設定します。
+
 - `WithPath(const std::string& path)`
+
+    リソースのファイルパスを設定します。
+
+- `SetPath(const std::string& path)`
 
     リソースのファイルパスを設定します。
 
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
-**例外:**
+**エラー処理:**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    リクエストの送信に失敗した場合や、レスポンスの解析に失敗した場合に、この例外がスローされる可能性があります。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
@@ -82,5 +87,3 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 ```
-
-{/* category: File Resources; action: CREATE; addedSince: v3.0.x */}

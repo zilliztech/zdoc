@@ -1,5 +1,5 @@
 ---
-title: "Session() | Cloud"
+title: "Session() | C++"
 slug: /cpp/cpp/Client-Session
 sidebar_label: "Session()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "DQL インターフェースのみを公開するクラスタースコープのセッションを作成します。 | Cloud"
+description: "DQL インターフェースのみを公開するクラスタースコープのセッションを作成します。 | C++"
 type: docx
 token: VTkhdUYKvoYBPRx7EDiczhJhnhe
 sidebar_position: 15
@@ -27,12 +27,17 @@ displayed_sidebar: cppSidebar
 
 import Admonition from '@theme/Admonition';
 
-
 # Session()
 
-DQL インターフェースのみを公開するクラスタースコープのセッションを作成します。
+この操作は、特定のオンデマンドクラスターにバインドされた、DQL インターフェースのみを公開するクラスタースコープのセッションを作成します。
 
-```c++
+<Admonition type="info" icon="📘" title="Notes">
+
+この操作は Zilliz Cloud にのみ適用されます。
+
+</Admonition>
+
+```cpp
 Status Session(const std::string& cluster_id, MilvusClientV2SessionPtr& session)
 ```
 
@@ -40,73 +45,54 @@ Status Session(const std::string& cluster_id, MilvusClientV2SessionPtr& session)
 
 - **cluster_id** (*const std::string&*)
 
+    **[必須]**
+
     対象クラスターの識別子です。
 
 - **session** (*MilvusClientV2SessionPtr&*)
 
-    クラスタースコープのクライアントビューを受け取る出力パラメーターです。
+    返されるクラスタースコープのクライアントビューを保持する変数を設定します。詳細については、[MilvusClientV2Session](./Client-MilvusClientV2Session) を参照してください。
+
+## リクエスト構文\{#request-syntax}
+
+```cpp
+milvus::MilvusClientV2SessionPtr session;
+auto status = client->Session("cluster-a", session);
+```
 
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
-`status.IsOk()` を確認して成功を確かめます。
+成功を確認するには、`status.IsOk()` をチェックしてください。成功した場合、`session` 出力パラメーターには、DQL インターフェースのみを公開するクライアントのクラスタースコープビューが保持され、それを介して実行されるすべての操作は、対象クラスターに自動的にルーティングされます。
 
-**例外:**
+**エラー処理:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` と `status.Message()` を確認してください。
-
-### MilvusClientV2Session\{#milvusclientv2session}
-
-特定のクラスターにバインドされた読み取り専用（DQL）インターフェースを公開するクラスタースコープのクライアントビューです。
-
-**メソッド:**
-
-- `const std::string& ClusterID() const`
-
-    対象クラスターの識別子を返します。
-
-- `Status Search(const SearchRequest& request, SearchResponse& response)`
-
-    対象クラスターに対して検索を実行します。詳細は [Search](./Vector-Search) を参照してください。
-
-- `Status SearchIterator(const SearchIteratorRequest& request, SearchIteratorPtr& iterator)`
-
-    対象クラスターの検索イテレーターを作成します。詳細は [SearchIterator](./Vector-SearchIterator) を参照してください。
-
-- `Status HybridSearch(const HybridSearchRequest& request, HybridSearchResponse& response)`
-
-    対象クラスターに対してハイブリッド検索を実行します。詳細は [HybridSearch](./Vector-HybridSearch) を参照してください。
-
-- `Status Query(const QueryRequest& request, QueryResponse& response)`
-
-    対象クラスターに対してクエリを実行します。詳細は [Query](./Vector-Query) を参照してください。
-
-- `Status Get(const GetRequest& request, GetResponse& response)`
-
-    対象クラスターに対して主キーによる取得クエリを実行します。詳細は [Get](./Vector-Get) を参照してください。
-
-- `Status QueryIterator(const QueryIteratorRequest& request, QueryIteratorPtr& iterator)`
-
-    対象クラスターのクエリイテレーターを作成します。詳細は [QueryIterator](./Vector-QueryIterator) を参照してください。
+    失敗は、返された [Status](./Client-Status) を介して報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API の呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。詳細については、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 auto status = client->Connect(connect_param);
 if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
+    return;
 }
 
 milvus::MilvusClientV2SessionPtr session;
-status = client->Session(cluster_id, session);
+status = client->Session("cluster-a", session);
 if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
+    return;
 }
+
+milvus::SearchRequest request;
+request.WithCollectionName("demo").WithLimit(3);
+request.AddFloatVector(std::vector<float>{0.1f, 0.2f, 0.3f, 0.4f});
+milvus::SearchResponse response;
+session->Search(request, response);
 ```

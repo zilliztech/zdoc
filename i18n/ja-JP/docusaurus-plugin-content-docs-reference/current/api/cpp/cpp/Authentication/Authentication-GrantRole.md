@@ -1,13 +1,13 @@
 ---
-title: "GrantRole() | Cloud"
+title: "GrantRole() | C++"
 slug: /cpp/cpp/Authentication-GrantRole
 sidebar_label: "GrantRole()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "ユーザーにロールを付与する操作です。 | Cloud"
+description: "この操作は、ユーザーにロールを付与します。 | C++"
 type: docx
 token: HTwuddpIBoOKoMxhde4c9BMHnwd
 sidebar_position: 12
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GrantRole()
 
 この操作は、ユーザーにロールを付与します。
 
-```c++
+```cpp
 Status GrantRole(const GrantRoleRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = GrantRoleRequest()
     .WithUserName(name)
     .WithRoleName(name);
@@ -50,25 +47,33 @@ auto request = GrantRoleRequest()
 
     この操作の対象となるユーザー名を設定します。
 
+- `SetUserName(const std::string& name)`
+
+    ユーザー名を設定し、このユーザーにロールを付与します。
+
 - `WithRoleName(const std::string& name)`
 
     付与するロール名を設定します。
 
+- `SetRoleName(const std::string& name)`
+
+    ロール名を設定します。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 `status.IsOk()` を確認し、処理の成否を判定します。
 
-**例外:**
+**エラー処理:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を参照してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

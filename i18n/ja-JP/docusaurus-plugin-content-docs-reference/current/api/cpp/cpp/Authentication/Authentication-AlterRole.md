@@ -1,5 +1,5 @@
 ---
-title: "AlterRole() | Cloud"
+title: "AlterRole() | C++"
 slug: /cpp/cpp/Authentication-AlterRole
 sidebar_label: "AlterRole()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "この操作は、ロールの説明を更新します。 | Cloud"
+description: "この操作は、ロールの説明を更新します。 | C++"
 type: docx
 token: HkRQd5kF5om421xNwSmcoaz3nxb
 sidebar_position: 2
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # AlterRole()
 
 この操作は、ロールの説明を更新します。
 
-```c++
+```cpp
 Status AlterRole(const AlterRoleRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = AlterRoleRequest()
     .WithRoleName(role_name)
     .WithDescription(description);
@@ -50,25 +47,33 @@ auto request = AlterRoleRequest()
 
     ロールの名前を設定します。
 
+- `SetRoleName(const std::string& role_name)`
+
+    ロール名を設定します。
+
 - `WithDescription(const std::string& description)`
+
+    ロールの説明を設定します。
+
+- `SetDescription(const std::string& description)`
 
     ロールの説明を設定します。
 
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 成功したことを確認するには、`status.IsOk()` を確認してください。
 
-**例外:**
+**エラー処理：**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` と `status.Message()` を確認してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細を確認するには、`status.IsOk()` と `status.Message()` を調べてください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

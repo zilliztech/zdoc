@@ -1,13 +1,13 @@
 ---
-title: "GetServerVersionV2() | Cloud"
+title: "GetServerVersionV2() | C++"
 slug: /cpp/cpp/Client-GetServerVersionV2
 sidebar_label: "GetServerVersionV2()"
 beta: false
 added_since: v3.0.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、Milvus サーバーのバージョンを返します。リクエストで `WithDetail(true)` を設定すると、レスポンスにはサーバーのビルド時間、Git コミット、Go バージョン、デプロイモードも含まれます。 | Cloud"
+description: "この操作は、Milvus サーバーのバージョンを返します。リクエストで `WithDetail(true)` を設定すると、レスポンスにはサーバーのビルド時間、Git コミット、Go バージョン、デプロイモードも含まれます。 | C++"
 type: docx
 token: EVSGdMtnqoaLzixGFkfcrdCHnNe
 sidebar_position: 9
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetServerVersionV2()
 
 この操作は、Milvus サーバーのバージョンを返します。リクエストで `WithDetail(true)` を設定すると、レスポンスにはサーバーのビルド時間、Git コミット、Go バージョン、デプロイモードも含まれます。
 
-```c++
+```cpp
 Status GetServerVersionV2(const GetServerVersionRequest& request, GetServerVersionResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetServerVersionRequest()
     .WithDetail(detail);
 ```
@@ -49,9 +46,13 @@ auto request = GetServerVersionRequest()
 
     `true` に設定すると、レスポンスにはサーバーのビルド時間、Git コミット、Go バージョン、およびデプロイモードも含まれます。
 
+- `SetDetail(bool detail)`
+
+    `true` に設定すると、レスポンスにはサーバーのビルド時間、Git コミット、Go バージョン、およびデプロイモードも含まれます。
+
 **戻り値:**
 
-*Status* と *GetServerVersionResponse*
+*[Status](./Client-Status)* と *GetServerVersionResponse*
 
 成功したかどうかは `status.IsOk()` で確認します。
 
@@ -79,15 +80,15 @@ auto request = GetServerVersionRequest()
 
     サーバーのデプロイモードを返します。リクエストで `WithDetail(true)` を設定すると、この値が格納されます。
 
-**例外:**
+**エラー処理:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細は、`status.Code()` と `status.Message()` で確認します。
+    失敗は、返された [Status](./Client-Status) を介して報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細を確認するには、`status.IsOk()` と `status.Message()` を調べてください。[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

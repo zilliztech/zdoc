@@ -1,13 +1,13 @@
 ---
-title: "Disconnect() | Cloud"
+title: "Disconnect() | C++"
 slug: /cpp/cpp/Client-Disconnect
 sidebar_label: "Disconnect()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、クライアントとサーバー間の接続を閉じます。 | Cloud"
+description: "この操作は、クライアントとサーバー間の接続を閉じます。 | C++"
 type: docx
 token: Wom0dLES1ojjtKxa8OdckAK3n1C
 sidebar_position: 6
@@ -25,32 +25,39 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Disconnect()
 
 この操作は、クライアントとサーバー間の接続を閉じます。
 
-```c++
+```cpp
 Status Disconnect()
 ```
 
+## リクエスト構文\{#request-syntax}
+
+```cpp
+auto status = client->Disconnect();
+```
+
+**リクエストメソッド:**
+
+該当しません。この操作にはリクエストオブジェクトはありません。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 成功したかどうかを確認するには、`status.IsOk()` を参照してください。
 
-**例外:**
+**エラー処理:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を参照してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

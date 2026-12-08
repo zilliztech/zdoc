@@ -1,5 +1,5 @@
 ---
-title: "Delete() | Cloud"
+title: "Delete() | C++"
 slug: /cpp/cpp/Vector-Delete
 sidebar_label: "Delete()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "この操作は、フィルター式または ID 配列によってエンティティを削除します。 | Cloud"
+description: "この操作は、フィルター式または ID 配列によってエンティティを削除します。 | C++"
 type: docx
 token: B9XjdA1Cgo0oBRxglOlcrlPan9e
 sidebar_position: 1
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Delete()
 
 この操作は、フィルター式または ID 配列によってエンティティを削除します。
 
-```c++
+```cpp
 Status Delete(const DeleteRequest& request, DeleteResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = DeleteRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -54,33 +51,81 @@ auto request = DeleteRequest()
 
     対象のデータベース名を設定します。空の場合は、デフォルトのデータベースが適用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象のデータベース名を設定します。空の場合は、デフォルトのデータベースを使用します。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     コレクションの名前を設定します。
+
+- `SetCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
 
 - `WithPartitionName(const std::string& partition_name)`
 
     パーティションの名前を設定します。空の場合は、デフォルトのパーティションが適用されます。
 
+- `SetPartitionName(const std::string& partition_name)`
+
+    パーティション名を設定します。パーティション名が空の場合は、デフォルトのパーティションを使用します。
+
 - `WithFilter(const std::string& filter)`
+
+    フィルター式を設定します。
+
+- `SetFilter(const std::string& filter)`
 
     フィルター式を設定します。
 
 - `AddFilterTemplate(std::string key, nlohmann::json&& filter_template)`
 
-    フィルターテンプレートを追加します。これは `WithFilter()` が設定されている場合にのみ有効です。詳細については、[フィルターテンプレート](/docs/filtering-templating) を参照してください。
+    フィルターテンプレートを追加します。これは `WithFilter()` が設定されている場合にのみ有効です。フィルターテンプレートの詳細については、[このページ](https://milvus.io/docs/filtering-templating.md) を参照してください。
 
 - `WithFilterTemplates(std::unordered_map<std::string, nlohmann::json>&& filter_templates)`
 
-    フィルターテンプレートを設定します。これは `WithFilter()` が設定されている場合にのみ有効です。詳細については、[フィルターテンプレート](/docs/filtering-templating) を参照してください。
+    フィルターテンプレートを設定します。これは `WithFilter()` が設定されている場合にのみ有効です。フィルターテンプレートの詳細については、[このページ](https://milvus.io/docs/filtering-templating.md) を参照してください。
+
+- `SetFilterTemplates(std::unordered_map<std::string, nlohmann::json>&& filter_templates)`
+
+    フィルターテンプレートを設定します。フィルターが空でない場合にのみ有効です。
 
 - `WithIDs(std::vector<int64_t>&& id_array)`
 
     整数の主キーのセットを設定します。これは `WithFilter()` が空の場合にのみ有効です。
 
+- `SetIDs(std::vector<int64_t>&& id_array)`
+
+    削除する整数の主キーを設定します。フィルターが空の場合にのみ有効です。
+
+- `WithIDs(std::vector<std::string>&& id_array)`
+
+    文字列の主キーのセットを設定します。これは `WithFilter()` が空の場合にのみ有効です。
+
+- `SetIDs(std::vector<std::string>&& id_array)`
+
+    削除する文字列の主キーを設定します。フィルターが空の場合にのみ有効です。
+
+- `SetSkipRLS(bool skip_rls)`
+
+    このリクエストで行レベルセキュリティ（RLS）の適用をバイパスするかどうかを設定します。
+
+- `WithSkipRLS(bool skip_rls)`
+
+    このリクエストで行レベルセキュリティ（RLS）の適用をバイパスするかどうかを設定します。
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    このリクエストのアプリケーションレベルの行レベルセキュリティ（RLS）プリンシパルを設定します。
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    このリクエストのアプリケーションレベルの行レベルセキュリティ（RLS）プリンシパルを設定します。
+
 **戻り値:**
 
-*DeleteResponse* を含む *Status*
+*[Status](./Client-Status)* と *DeleteResponse*
 
 成功したことを確認するには、`status.IsOk()` をチェックしてください。
 
@@ -88,7 +133,7 @@ auto request = DeleteRequest()
 
 このクラスは、データ変更操作（挿入、アップサート、削除）の結果を保持します。`InsertResponse`、`UpsertResponse`、または `DeleteResponse` の `Results()` を介してアクセスします。
 
-```c++
+```cpp
 const DmlResults& results = response.Results();
 ```
 
@@ -116,17 +161,17 @@ const DmlResults& results = response.Results();
 
 - `int64_t Cost() const`
 
-    操作のコストをミリ秒単位で返します。
+    サーバーから報告された操作コストを VCU 単位で返します。利用できない場合は -1 を返します。
 
-**例外:**
+**エラー処理:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を確認してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外をスローしません。失敗の詳細については、`status.IsOk()` および `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

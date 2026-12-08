@@ -1,13 +1,13 @@
 ---
-title: "DropUser() | Cloud"
+title: "DropUser() | C++"
 slug: /cpp/cpp/Authentication-DropUser
 sidebar_label: "DropUser()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "ユーザーを削除する操作です。 | Cloud"
+description: "この操作はユーザーを削除します。 | C++"
 type: docx
 token: FtGndkY80oH1PNx04hvclmVCnDg
 sidebar_position: 10
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # DropUser()
 
 この操作はユーザーを削除します。
 
-```c++
+```cpp
 Status DropUser(const DropUserRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = DropUserRequest()
     .WithUserName(name);
 ```
@@ -49,21 +46,25 @@ auto request = DropUserRequest()
 
     ユーザー名を設定します。
 
+- `SetUserName(const std::string& name)`
+
+    ユーザー名を設定します。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 `status.IsOk()` を確認して、成功したかどうかを判断します。
 
-**例外:**
+**エラー処理:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` と `status.Message()` を確認してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` および `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

@@ -1,5 +1,5 @@
 ---
-title: "Query() | Cloud"
+title: "Query() | C++"
 slug: /cpp/cpp/Vector-Query
 sidebar_label: "Query()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "一連の条件でクエリを実行し、クエリに完全に一致するレコードのリストを返します。 | Cloud"
+description: "一連の条件でクエリを実行し、クエリに完全に一致するレコードのリストを返します。 | C++"
 type: docx
 token: LtZhdRryBo4vAwxHJmDcbsKvnhK
 sidebar_position: 5
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Query()
 
 一連の条件でクエリを実行し、クエリに完全に一致するレコードのリストを返します。
 
-```c++
+```cpp
 Status Query(const QueryRequest& request, QueryResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = QueryRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -57,8 +54,10 @@ auto request = QueryRequest()
     .WithIgnoreGrowing(ignore_growing)
     .AddExtraParam(key, value)
     .WithTimezone(timezone)
+    .WithTimeFields(time_fields)
     .WithOrderByFields(order_by_fields)
-    .AddOrderByField(order_by_field);
+    .AddOrderByField(order_by_field)
+    .WithGroupByFields(group_by_fields);
 ```
 
 **リクエストメソッド：**
@@ -67,11 +66,23 @@ auto request = QueryRequest()
 
     対象のデータベース名を設定します。空の場合はデフォルトのデータベースが使用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象のデータベース名を設定します。空の場合はデフォルトのデータベースが使用されます。
+
 - `WithCollectionName(const std::string& collection_name)`
 
     コレクション名を設定します。
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
+
 - `WithPartitionNames(std::set<std::string>&& partition_names)`
+
+    パーティション名を設定します。パーティション名が空の場合、コレクション全体に対してクエリが実行されます。
+
+- `SetPartitionNames(std::set<std::string>&& partition_names)`
 
     パーティション名を設定します。パーティション名が空の場合、コレクション全体に対してクエリが実行されます。
 
@@ -83,15 +94,27 @@ auto request = QueryRequest()
 
     出力フィールド名を設定します。
 
+- `SetOutputFields(std::set<std::string>&& output_field_names)`
+
+    出力フィールド名を設定します。
+
 - `AddOutputField(const std::string& output_field)`
 
     出力フィールドを追加します。
 
 - `WithConsistencyLevel(ConsistencyLevel consistency_level)`
 
-    整合性レベルを設定します。詳細については、[整合性レベル](/docs/consistency-level) を参照してください。
+    整合性レベルを設定します。詳細は、[Consistency Level](https://milvus.io/docs/consistency.md#Consistency-Level) を参照してください。
+
+- `SetConsistencyLevel(::milvus::ConsistencyLevel consistency_level)`
+
+    整合性レベルを設定します。
 
 - `WithFilter(std::string filter)`
+
+    フィルター式を設定します。
+
+- `SetFilter(std::string filter)`
 
     フィルター式を設定します。
 
@@ -103,23 +126,47 @@ auto request = QueryRequest()
 
     フィルター式で使用されるすべてのプレースホルダー値を置き換えます。キーは \{age\} や \{city\} などのプレースホルダーに対応し、値にはブール値、数値、文字列、または配列データを指定できます。
 
+- `SetFilterTemplates(std::unordered_map<std::string, nlohmann::json>&& filter_templates)`
+
+    フィルターテンプレートを設定します。詳細は次のドキュメントを参照してください：https://milvus.io/docs/filtering-templating.md#Filter-Templating
+
 - `WithIDs(std::vector<int64_t>&& id_array)`
 
     レコードが返される整数のプライマリキーを設定します。注：ID とフィルターは同時に設定できません。
+
+- `SetIDs(std::vector<int64_t>&& id_array)`
+
+    クエリする整数 ID を設定します。注：ID とフィルターは同時に設定できません。
 
 - `WithIDs(std::vector<std::string>&& id_array)`
 
     レコードが返される文字列のプライマリキーを設定します。注：ID とフィルターは同時に設定できません。
 
+- `SetIDs(std::vector<std::string>&& id_array)`
+
+    クエリする文字列 ID を設定します。注：ID とフィルターは同時に設定できません。
+
 - `WithLimit(int64_t limit)`
 
-    limit 値を設定します。式が空の場合にのみ使用できます。\n 注：この値は ExtraParams に格納されます。
+    limit 値を設定します。式が空の場合にのみ使用できます。注：この値は ExtraParams に格納されます。
+
+- `SetLimit(int64_t limit)`
+
+    limit 値を設定します。式が空の場合にのみ使用できます。注：この値は ExtraParams に格納されます。
 
 - `WithOffset(int64_t offset)`
 
-    offset 値を設定します。式が空の場合にのみ使用できます。\n 注：この値は ExtraParams に格納されます。
+    オフセット値を設定します。式が空の場合にのみ使用できます。注：この値は ExtraParams に格納されます。
+
+- `SetOffset(int64_t offset)`
+
+    オフセット値を設定します。式が空の場合にのみ使用できます。注：この値は ExtraParams に格納されます。
 
 - `WithIgnoreGrowing(bool ignore_growing)`
+
+    growing セグメントを無視するように設定します。注：この値は ExtraParams に格納されます。
+
+- `SetIgnoreGrowing(bool ignore_growing)`
 
     growing セグメントを無視するように設定します。注：この値は ExtraParams に格納されます。
 
@@ -131,7 +178,27 @@ auto request = QueryRequest()
 
     タイムゾーンを設定します。Timestamptz フィールドに対して有効です。注：この値は ExtraParams に格納されます。
 
+- `SetTimezone(const std::string& timezone)`
+
+    タイムゾーンを設定します。Timestamptz フィールドに対して有効です。注：この値は ExtraParams に格納されます。
+
+- `TimeFields() const`
+
+    Timestamptz フィールドから抽出するタイムスタンプ要素を取得します。`"year, month, day"` などのカンマ区切りのリストを返します。注：この値は ExtraParams に格納されます。
+
+- `SetTimeFields(const std::string& time_fields)`
+
+    Timestamptz フィールドから抽出するタイムスタンプ要素を、たとえば `"year, month, day"` のように設定します。注：この値は ExtraParams に格納されます。
+
+- `WithTimeFields(const std::string& time_fields)`
+
+    Timestamptz フィールドから抽出するタイムスタンプ要素を、たとえば `"year, month, day"` のように設定します。注：この値は ExtraParams に格納されます。
+
 - `WithOrderByFields(std::vector<OrderByField>&& order_by_fields)`
+
+    クエリ結果を並べ替えるために使用するフィールドを設定します。
+
+- `SetOrderByFields(std::vector<OrderByField>&& order_by_fields)`
 
     クエリ結果を並べ替えるために使用するフィールドを設定します。
 
@@ -139,56 +206,53 @@ auto request = QueryRequest()
 
     クエリ結果を並べ替えるために使用するフィールドを追加します。
 
+- `SetSkipRLS(bool skip_rls)`
+
+    このリクエストで行レベルセキュリティの適用をバイパスするかどうかを設定します。
+
+- `WithSkipRLS(bool skip_rls)`
+
+    このリクエストで行レベルセキュリティの適用をバイパスするかどうかを設定します。
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    このリクエストのアプリケーションレベルの行レベルセキュリティプリンシパルを設定します。
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    このリクエストのアプリケーションレベルの行レベルセキュリティプリンシパルを設定します。
+
+- `SetGroupByFields(std::vector<std::string>&& group_by_fields)`
+
+    クエリ結果をグループ化するために使用するフィールドを設定します。
+
+- `WithGroupByFields(std::vector<std::string>&& group_by_fields)`
+
+    クエリ結果をグループ化するために使用するフィールドを設定します。
+
 **戻り値：**
 
-*Status*
+*[Status](./Client-Status)*
 
 操作が成功したかどうかを示すステータスを返します。
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-単一フィールドの列指向データを表すテンプレートクラスです。具象エイリアスは、サポートされているすべてのデータ型を網羅しています。具象型のインスタンスは、`InsertRequest::WithRowsData()` を介してデータを挿入する場合、または `QueryResults::OutputField()` と `SingleResult::OutputField()` を介してクエリ結果と /search 結果を読み取る場合に使用されます。
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+フィールドペイロードは [FieldData](./Vector-FieldData)、その具象エイリアス、および `FieldDataPtr` を使用します。テンプレートメソッド、配列とバイナリの特殊化、およびサポートされているペイロード形式については、そのページを参照してください。
 
 ### QueryResults\{#queryresults}
 
 このクラスは、`Query()` の呼び出しによって返される列指向の結果データを保持します。`QueryResponse` オブジェクトの `Results()` を介してアクセスします。
 
-```c++
+```cpp
 const QueryResults& results = response.Results();
 ```
 
 **メソッド：**
+
+- `FieldDataPtr GetFieldByName(const std::string& name)`
+
+    **非推奨です。** 指定した名前の出力フィールドを返します。代わりに `OutputField()` を使用してください。
 
 - `FieldDataPtr OutputField(const std::string& name) const`
 
@@ -214,6 +278,14 @@ const QueryResults& results = response.Results();
 
     返された行数です。クエリで `count(*)` を使用すると、集計カウントが返されます。
 
+- `const std::vector<std::vector<int64_t>>& ElementIndices() const`
+
+    行ごとの要素インデックスです。各内側リストには、`element_filter` クエリに一致したエンティティ内の要素オフセットが格納されます。通常のクエリでは空のままです。クエリイテレーターは代わりに、一致する要素ごとにエンティティを 1 行に展開し、`offset` 列を追加するため、配信されるページには要素インデックスが含まれません。
+
+- `void Clear()`
+
+    結果データをクリアします。
+
 #### QueryResponse の統計\{#queryresponse-statistics}
 
 `QueryResponse` オブジェクトは、クエリのコストを表す実行統計を公開します。
@@ -222,7 +294,7 @@ const QueryResults& results = response.Results();
 
 - `int64_t Cost() const`
 
-    クエリのコストをミリ秒で返します。
+    クエリの実行コストをコスト単位で返します。報告されない場合は -1 を返します。
 
 - `int64_t ScannedRemoteBytes() const`
 
@@ -236,6 +308,10 @@ const QueryResults& results = response.Results();
 
     キャッシュヒット率を 0.0 から 1.0 の範囲の値として返します。
 
+- `uint64_t SessionTs() const`
+
+    セッション内の整合性を保証するために使用される、クエリのセッションタイムスタンプを返します。
+
 #### 出力フィールドの型\{#output-field-types}
 
 要求されたエンティティフィールドは、`FieldDataPtr` を介して返されます。具象 `XxxFieldData` 型は、フィールドのスキーマ [DataType](./Collections-DataType) に従います。ベースポインターには `OutputField(name)` を使用し、チェック済みの共有ポインターキャストには `OutputField<T>(name)` を使用します。
@@ -244,15 +320,15 @@ const QueryResults& results = response.Results();
 
 **エラーハンドリング：**
 
-- **std::exception**
+- **[Status](./Client-Status)**
 
-    リクエストの構築、転送、またはレスポンスの処理に失敗した場合にスローされます。失敗の詳細については、例外メッセージまたは返された Status を確認してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
 C++ SDK で Query() を使用する例を示します。
 
-```c++
+```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
 util::CheckStatus(client->Connect(connect_param));

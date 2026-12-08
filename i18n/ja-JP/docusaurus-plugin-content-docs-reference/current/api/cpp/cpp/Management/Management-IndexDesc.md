@@ -1,13 +1,13 @@
 ---
-title: "IndexDesc | Cloud"
+title: "IndexDesc | C++"
 slug: /cpp/cpp/Management-IndexDesc
 sidebar_label: "IndexDesc"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "このクラスは、ベクトルまたはスカラーのインデックスを構築するために必要なパラメーターを保持します。1つ以上の `IndexDesc` オブジェクトを `CreateIndexRequest:AddIndex()` に渡します。`DescribeIndex()` も、ビルドの進行状況と状態情報を含む `IndexDesc` オブジェクトを（`DescribeIndexResponse::Descs()` 経由で）返します。 | Cloud"
+description: "このクラスは、ベクトルまたはスカラーインデックスの構築に必要なパラメーターを保持します。`CreateIndexRequest:AddIndex()` には、1つ以上の `IndexDesc` オブジェクトを渡します。`DescribeIndex()` は、`DescribeIndexResponse::Descs()` を介して、構築の進行状況と状態情報を含む `IndexDesc` オブジェクトも返します。 | C++"
 type: docx
 token: C4kSd9x2GobYZGxDTkacZsX2nlc
 sidebar_position: 13
@@ -25,14 +25,11 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # IndexDesc
 
-このクラスは、ベクトルまたはスカラーのインデックスを構築するために必要なパラメーターを保持します。1つ以上の `IndexDesc` オブジェクトを `CreateIndexRequest::AddIndex()` に渡します。`DescribeIndex()` も、ビルドの進行状況と状態情報を含む `IndexDesc` オブジェクトを（`DescribeIndexResponse::Descs()` 経由で）返します。
+このクラスは、従来のインデックス作成パラメーターと、`DescribeIndex()` によって返される詳細なインデックス状態を保持します。新しいインデックスを作成する場合は、[IndexParam](./Management-IndexParam) を優先してください。
 
-```c++
+```cpp
 IndexDesc();
 IndexDesc(std::string field_name, std::string index_name,
           milvus::IndexType index_type,
@@ -52,12 +49,14 @@ IndexDesc(std::string field_name, std::string index_name,
 - **index_type** (*milvus::IndexType*)
 
     インデックスの構築に使用するアルゴリズムです。使用可能な値については、`IndexType` を参照してください。
+    [IndexType](./Management-IndexType) を参照してください。
 
 - **metric_type** (*milvus::MetricType*)
 
-    ベクトルの比較に使用する距離メトリックです。スカラーフィールドのインデックスには必要ありません。デフォルト: `MetricType::INVALID`（サーバーが自動的に決定します）。使用可能な値については、`MetricType` を参照してください。
+    ベクトルの比較に使用する距離メトリックです。スカラーフィールドのインデックスでは必須ではありません。デフォルトは `MetricType::INVALID` です（サーバーが自動的に決定します）。使用可能な値については、`MetricType` を参照してください。
+    [MetricType](./Management-MetricType) を参照してください。
 
-## メソッド\{#methods}
+**メソッド:**
 
 **入力メソッド（インデックスの作成時に使用）:**
 
@@ -97,7 +96,7 @@ IndexDesc(std::string field_name, std::string index_name,
 
 - `milvus::IndexStateCode StateCode() const`
 
-    現在のビルド状態は、`NONE`、`UNISSUED`、`IN_PROGRESS`、`FINISHED`、または `FAILED` です。
+    現在のビルド状態は、`NONE`、`UNISSUED`、`IN_PROGRESS`、`FINISHED`、`FAILED`、または `RETRY` です。[IndexStateCode](./Management-IndexStateCode) を参照してください。
 
 - `std::string FailReason() const`
 
@@ -117,7 +116,7 @@ IndexDesc(std::string field_name, std::string index_name,
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 #include <milvus/MilvusClientV2.h>
 using namespace milvus;

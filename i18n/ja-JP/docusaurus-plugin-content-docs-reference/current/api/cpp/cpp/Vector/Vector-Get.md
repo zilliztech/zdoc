@@ -1,5 +1,5 @@
 ---
-title: "Get() | Cloud"
+title: "Get() | C++"
 slug: /cpp/cpp/Vector-Get
 sidebar_label: "Get()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "主キーを指定してクエリを実行し、レコードのリストを返します。 | Cloud"
+description: "この操作は、主キーを指定してクエリを発行し、レコードのリストを返します。 | C++"
 type: docx
 token: Ve9xdWGNYobA52xfC7kcD4wMnkh
 sidebar_position: 2
@@ -25,27 +25,25 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Get()
 
 主キーを指定してクエリを実行し、レコードのリストを返します。
 
-```c++
+```cpp
 Status Get(const GetRequest& request, GetResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
     .WithPartitionNames(partition_names)
     .WithOutputFields(output_field_names)
     .WithConsistencyLevel(consistency_level)
-    .WithIDs(id_array);
+    .WithIDs(id_array)
+    .AddExtraParam(key, value);
 ```
 
 **リクエストメソッド:**
@@ -54,19 +52,35 @@ auto request = GetRequest()
 
     対象のデータベース名を設定します。空の場合はデフォルトのデータベースが適用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象のデータベース名を設定します。空の場合は、デフォルトのデータベースが使用されます。
+
 - `WithCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
+
+- `SetCollectionName(const std::string& collection_name)`
 
     コレクション名を設定します。
 
 - `WithPartitionNames(std::set<std::string>&& partition_names)`
 
-    パーティション名を設定します。空の場合はデフォルトのパーティションが適用されます。
+    パーティションの名前を設定します。パーティション名が空の場合は、コレクション全体がクエリされます。
+
+- `SetPartitionNames(std::set<std::string>&& partition_names)`
+
+    パーティション名を設定します。パーティション名が空の場合は、コレクション全体がクエリされます。
 
 - `AddPartitionName(const std::string& partition_name)`
 
     パーティション名を追加します。
 
 - `WithOutputFields(std::set<std::string>&& output_field_names)`
+
+    出力フィールド名を設定します。
+
+- `SetOutputFields(std::set<std::string>&& output_field_names)`
 
     出力フィールド名を設定します。
 
@@ -78,56 +92,61 @@ auto request = GetRequest()
 
     整合性レベルを設定します。
 
+- `SetConsistencyLevel(::milvus::ConsistencyLevel consistency_level)`
+
+    整合性レベルを設定します。
+
 - `WithIDs(std::vector<int64_t>&& id_array)`
 
-    ID 配列を設定します。
+    整数の ID 配列を設定します。
+
+- `SetIDs(std::vector<int64_t>&& id_array)`
+
+    ID 配列を設定します。注：このメソッドは ID 配列をリセットします。
+
+- `WithIDs(std::vector<std::string>&& id_array)`
+
+    文字列の ID 配列を設定します。
+
+- `SetIDs(std::vector<std::string>&& id_array)`
+
+    ID 配列を設定します。注：このメソッドは ID 配列をリセットします。
+
+- `SetSkipRLS(bool skip_rls)`
+
+    このリクエストで行レベルセキュリティ（RLS）の適用をバイパスするかどうかを設定します。
+
+- `WithSkipRLS(bool skip_rls)`
+
+    このリクエストで行レベルセキュリティ（RLS）の適用をバイパスするかどうかを設定します。
+
+- `SetRLSPrincipal(const std::string& principal)`
+
+    このリクエストのアプリケーションレベルの行レベルセキュリティ（RLS）プリンシパルを設定します。
+
+- `WithRLSPrincipal(const std::string& principal)`
+
+    このリクエストのアプリケーションレベルの行レベルセキュリティ（RLS）プリンシパルを設定します。
+
+- `AddExtraParam(const std::string& key, const std::string& value)`
+
+    基になるクエリに対して有効な追加パラメーター（たとえば `"time_fields"`）を追加します。
 
 **戻り値:**
 
-*Status* および *GetResponse*
+*[Status](./Client-Status)* と *GetResponse*
 
 `status.IsOk()` を確認して、成功したかどうかを判定します。
 
-### FieldData\{#fielddata}
+### [FieldData](./Vector-FieldData)\{#fielddata}
 
-単一フィールドの列ベースデータを表すテンプレートクラスです。具象エイリアスは、サポートされているすべてのデータ型を網羅します。具象型のインスタンスは、`InsertRequest::WithRowsData()` によるデータの挿入時、または `QueryResults::OutputField()` および `SingleResult::OutputField()` によるクエリ/search 結果の読み取り時に使用されます。
-
-```c++
-// Base abstract interface (not instantiated directly)
-class Field {
-    const std::string& Name() const;
-    DataType Type() const;
-    DataType ElementType() const;   // for ARRAY fields only
-    virtual size_t Count() const = 0;
-    virtual void Reserve(size_t count) = 0;
-};
-
-using FieldDataPtr = std::shared_ptr<Field>;
-
-// Template class
-template <typename T, DataType Dt>
-class FieldData : public Field {
-    explicit FieldData(std::string name);
-    FieldData(std::string name, const std::vector<T>& data);
-    FieldData(std::string name, const std::vector<T>& data, const std::vector<bool>& valid_data);
-
-    StatusCode Add(const T& element);
-    StatusCode AddNull();
-    StatusCode Append(const std::vector<T>& elements);
-    size_t Count() const;
-    void Reserve(size_t count);
-    virtual const std::vector<T>& Data() const;
-    virtual T Value(size_t i) const;
-    virtual bool IsNull(size_t i) const;
-    virtual const std::vector<bool>& ValidData() const;
-};
-```
+フィールドペイロードでは、[FieldData](./Vector-FieldData)、その具象エイリアス、および `FieldDataPtr` を使用します。テンプレートメソッド、配列とバイナリの特殊化、サポートされるペイロード形式については、そのページを参照してください。
 
 ### QueryResults\{#queryresults}
 
 このクラスは、`Query()` 呼び出しから返される列ベースの結果データを保持します。`QueryResponse` オブジェクトの `Results()` を介してアクセスします。
 
-```c++
+```cpp
 const QueryResults& results = response.Results();
 ```
 
@@ -157,6 +176,14 @@ const QueryResults& results = response.Results();
 
     返された行数です。クエリで `count(*)` が使用されている場合、集計された件数を返します。
 
+- `const std::vector<std::vector<int64_t>>& ElementIndices() const`
+
+    行ごとの要素インデックスです。各内側リストには、`element_filter` クエリに一致したエンティティ内の要素オフセットが格納されます。通常のクエリでは、これは空のままです。これに対し、クエリイテレーターは、一致した要素ごとにエンティティを 1 行に展開し、`offset` 列を追加します。そのため、配信されるページには要素インデックスが含まれません。
+
+- `void Clear()`
+
+    結果データをクリアします。
+
 #### GetResponse statistics\{#getresponse-statistics}
 
 `GetResponse` オブジェクトは、操作のコストを表す実行統計情報を公開します。
@@ -165,7 +192,7 @@ const QueryResults& results = response.Results();
 
 - `int64_t Cost() const`
 
-    操作のコストをミリ秒単位で返します。
+    操作の実行コストをコスト単位で返します。報告されていない場合は -1 を返します。
 
 - `int64_t ScannedRemoteBytes() const`
 
@@ -179,24 +206,49 @@ const QueryResults& results = response.Results();
 
     キャッシュヒット率を 0.0～1.0 の値として返します。
 
-**例外:**
+- `uint64_t SessionTs() const`
 
-- **StatusCode**
+    整合性のある読み取りに使用されるセッションタイムスタンプを返します。
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を確認してください。
+**エラーハンドリング：**
+
+- **[Status](./Client-Status)**
+
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## フィールドデータの型エイリアス\{#field-data-type-aliases}
 
-| カテゴリ | 具象型 | 表現と備考 |
-| --- | --- | --- |
-| スカラー | BoolFieldData, Int8FieldData, Int16FieldData, Int32FieldData, Int64FieldData, FloatFieldData, DoubleFieldData, VarCharFieldData, JSONFieldData, GeometryFieldData, TimestamptzFieldData | FieldData&lt;T, DataType::...&gt; のエイリアスです。Geometry は WKT 文字列を、timestamptz は ISO-8601 文字列を使用します。 |
-| ベクトル | FloatVecFieldData, Float16VecFieldData, BFloat16VecFieldData, Int8VecFieldData, SparseFloatVecFieldData, BinaryVecFieldData | 密ベクトルと疎ベクトルのコンテナです。BinaryVecFieldData は、文字列変換ヘルパーを備えた派生クラスです。 |
-| 配列と構造体 | ArrayBoolFieldData, ArrayInt8FieldData, ArrayInt16FieldData, ArrayInt32FieldData, ArrayInt64FieldData, ArrayFloatFieldData, ArrayDoubleFieldData, ArrayVarCharFieldData, StructFieldData | ArrayFieldData&lt;T, Et&gt; のエイリアスです。各エンティティ行はベクトルです。構造体の値は JSON ストレージを使用します。 |
-| 共有ポインタ | XxxFieldDataPtr | 各具象フィールドデータ型には、対応する std::shared_ptr&lt;XxxFieldData&gt; エイリアスがあります。 |
+<table>
+   <tr>
+     <th><p>カテゴリ</p></th>
+     <th><p>具象型</p></th>
+     <th><p>表現と備考</p></th>
+   </tr>
+   <tr>
+     <td><p>スカラー</p></td>
+     <td><p>BoolFieldData, Int8FieldData, Int16FieldData, Int32FieldData, Int64FieldData, FloatFieldData, DoubleFieldData, VarCharFieldData, JSONFieldData, GeometryFieldData, TimestamptzFieldData</p></td>
+     <td><p>[FieldData](./Vector-FieldData)\<T, [DataType](./Collections-DataType)::…> のエイリアスです。Geometry は WKT 文字列を使用し、timestamptz は ISO-8601 文字列を使用します。</p></td>
+   </tr>
+   <tr>
+     <td><p>ベクトル</p></td>
+     <td><p>FloatVecFieldData, Float16VecFieldData, BFloat16VecFieldData, Int8VecFieldData, SparseFloatVecFieldData, BinaryVecFieldData</p></td>
+     <td><p>密ベクトルと疎ベクトルのコンテナです。BinaryVecFieldData は、文字列変換ヘルパーを備えた派生クラスです。</p></td>
+   </tr>
+   <tr>
+     <td><p>配列と構造体</p></td>
+     <td><p>ArrayBoolFieldData, ArrayInt8FieldData, ArrayInt16FieldData, ArrayInt32FieldData, ArrayInt64FieldData, ArrayFloatFieldData, ArrayDoubleFieldData, ArrayVarCharFieldData, StructFieldData</p></td>
+     <td><p>ArrayFieldData&lt;T, Et&gt; のエイリアスです。各エンティティ行はベクトルです。Struct の値には JSON ストレージが使用されます。</p></td>
+   </tr>
+   <tr>
+     <td><p>共有ポインター</p></td>
+     <td><p>XxxFieldDataPtr</p></td>
+     <td><p>各具象フィールドデータ型には、対応する std::shared_ptr&lt;XxxFieldData&gt; エイリアスがあります。</p></td>
+   </tr>
+</table>
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

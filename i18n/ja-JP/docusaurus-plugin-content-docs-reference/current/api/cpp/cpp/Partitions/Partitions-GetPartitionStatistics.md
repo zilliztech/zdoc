@@ -1,13 +1,13 @@
 ---
-title: "GetPartitionStatistics() | Cloud"
+title: "GetPartitionStatistics() | C++"
 slug: /cpp/cpp/Partitions-GetPartitionStatistics
 sidebar_label: "GetPartitionStatistics()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "パーティションの統計情報を取得します。 | Cloud"
+description: "この操作はパーティションの統計情報を取得します。 | C++"
 type: docx
 token: LaPcdArhDo6aGnxpX8Oc5azCnCe
 sidebar_position: 3
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GetPartitionStatistics()
 
 パーティションの統計情報を取得します。
 
-```c++
+```cpp
 Status GetPartitionStatistics(const GetPartitionStatsRequest& request, GetPartitionStatsResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = GetPartitionStatsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,7 +48,15 @@ auto request = GetPartitionStatsRequest()
 
     対象のデータベース名を設定します。空の場合はデフォルトのデータベースが適用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    データベース名を設定します。空の場合はデフォルトのデータベースを使用します。
+
 - `WithCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
+
+- `SetCollectionName(const std::string& collection_name)`
 
     コレクション名を設定します。
 
@@ -59,21 +64,39 @@ auto request = GetPartitionStatsRequest()
 
     パーティション名を設定します。
 
+- `SetPartitionName(const std::string& partition_name)`
+
+    パーティション名を設定します。
+
 **戻り値:**
 
-*Status* および *GetPartitionStatsResponse*
+*[Status](./Client-Status)*
 
-`status.IsOk()` を確認して成功を判定します。現時点では、レスポンスに含まれるのは行数のみです。
+操作が成功したかどうかを示す [Status](./Client-Status) を返します。パーティションの統計情報はレスポンスオブジェクトに格納されます。
 
-**例外:**
+- **response** (*GetPartitionStatsResponse*)
 
-- **StatusCode**
+    - **Stats** (*const PartitionStat&*)
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を参照してください。
+        パーティションの統計情報を取得します。以下のメンバーは `PartitionStat` に属します。
+
+        - **Name** (*const std::string&*)
+
+            パーティション名を取得します。
+
+        - **RowCount** (*uint64_t*)
+
+            このパーティションの行数を返します。
+
+**エラー処理:**
+
+- **[Status](./Client-Status)**
+
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -92,5 +115,5 @@ status = client->GetPartitionStatistics(
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-std::cout << "Row count: " << response.RowCount() << std::endl;
+std::cout << "Row count: " << response.Stats().RowCount() << std::endl;
 ```

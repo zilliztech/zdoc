@@ -1,13 +1,13 @@
 ---
-title: "GrantPrivilegeV2() | Cloud"
+title: "GrantPrivilegeV2() | C++"
 slug: /cpp/cpp/Authentication-GrantPrivilegeV2
 sidebar_label: "GrantPrivilegeV2()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、ロールに権限または権限グループを付与します。 | Cloud"
+description: "この操作は、ロールに権限または権限グループを付与します。 | C++"
 type: docx
 token: RkNpdn17xopIkwxeBxYcmQj0nFg
 sidebar_position: 11
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # GrantPrivilegeV2()
 
 この操作は、ロールに権限または権限グループを付与します。
 
-```c++
+```cpp
 Status GrantPrivilegeV2(const GrantPrivilegeV2Request& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = GrantPrivilegeV2Request()
     .WithRoleName(name)
     .WithDatabaseName(db_name)
@@ -52,33 +49,49 @@ auto request = GrantPrivilegeV2Request()
 
     ロール名を設定します。
 
+- `SetRoleName(const std::string& name)`
+
+    ロール名を設定します。
+
 - `WithDatabaseName(const std::string& db_name)`
 
     ロールの対象となるデータベース名を設定します。
+
+- `SetDatabaseName(const std::string& db_name)`
+
+    データベース名を設定します。
 
 - `WithCollectionName(const std::string& collection_name)`
 
     ロールの対象となるコレクション名を設定します。
 
+- `SetCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
+
 - `WithPrivilege(const std::string& privilege)`
 
     ロールに割り当てる権限名を設定します。利用可能な権限については、[このページ](https://milvus.io/docs/grant_privileges.md)を参照してください。
 
+- `SetPrivilege(const std::string& privilege)`
+
+    権限名を設定します。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 `status.IsOk()` を確認し、成功したかどうかを判断します。
 
-**例外:**
+**エラー処理:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を確認してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` および `status.Message()` を確認してください。[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

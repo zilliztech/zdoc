@@ -1,5 +1,5 @@
 ---
-title: "UpdateUser() | Cloud"
+title: "UpdateUser() | C++"
 slug: /cpp/cpp/Authentication-UpdateUser
 sidebar_label: "UpdateUser()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "この操作は、ユーザーの説明を更新します。 | Cloud"
+description: "この操作は、ユーザーの説明を更新します。 | C++"
 type: docx
 token: XXBwdXvCWo1te0xWjifc19kUnjf
 sidebar_position: 22
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # UpdateUser()
 
 この操作は、ユーザーの説明を更新します。
 
-```c++
+```cpp
 Status UpdateUser(const UpdateUserRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = UpdateUserRequest()
     .WithUserName(user_name)
     .WithDescription(description);
@@ -50,25 +47,33 @@ auto request = UpdateUserRequest()
 
     ユーザー名を設定します。
 
+- `SetUserName(const std::string& user_name)`
+
+    ユーザー名を設定します。
+
 - `WithDescription(const std::string& description)`
+
+    ユーザーの説明を設定します。
+
+- `SetDescription(const std::string& description)`
 
     ユーザーの説明を設定します。
 
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 `status.IsOk()` を確認して、成功したかどうかを判定します。
 
-**例外:**
+**エラー処理:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を確認してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

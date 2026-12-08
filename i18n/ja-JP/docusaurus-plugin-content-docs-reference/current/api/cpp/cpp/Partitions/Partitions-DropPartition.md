@@ -1,13 +1,13 @@
 ---
-title: "DropPartition() | Cloud"
+title: "DropPartition() | C++"
 slug: /cpp/cpp/Partitions-DropPartition
 sidebar_label: "DropPartition()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、インデックスおよびセグメントを含めてパーティションを削除します。 | Cloud"
+description: "この操作は、インデックスおよびセグメントを含めてパーティションを削除します。 | C++"
 type: docx
 token: SBLUdI6Wworo1oxrfAOcnH7jnFd
 sidebar_position: 2
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # DropPartition()
 
 この操作は、インデックスおよびセグメントを含めてパーティションを削除します。
 
-```c++
+```cpp
 Status DropPartition(const DropPartitionRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = DropPartitionRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,7 +48,15 @@ auto request = DropPartitionRequest()
 
     対象のデータベース名を設定します。空の場合はデフォルトのデータベースが適用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象のデータベース名を設定します。空の場合はデフォルトのデータベースが適用されます。
+
 - `WithCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
+
+- `SetCollectionName(const std::string& collection_name)`
 
     コレクション名を設定します。
 
@@ -59,21 +64,25 @@ auto request = DropPartitionRequest()
 
     パーティション名を設定します。
 
+- `SetPartitionName(const std::string& partition_name)`
+
+    パーティション名を設定します。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 `status.IsOk()` を確認して、成功したかどうかを判断します。
 
-**例外:**
+**エラー処理:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を参照してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

@@ -1,5 +1,5 @@
 ---
-title: "ListPersistentSegments() | Cloud"
+title: "ListPersistentSegments() | C++"
 slug: /cpp/cpp/Management-ListPersistentSegments
 sidebar_label: "ListPersistentSegments()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "この操作は、データノードから永続化されたセグメントの情報を取得します。 | Cloud"
+description: "この操作は、データノードから永続化されたセグメントの情報を取得します。 | C++"
 type: docx
 token: XhwtdeOEmoyc9YxuVpqck1ejnNe
 sidebar_position: 16
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListPersistentSegments()
 
 この操作は、データノードから永続化されたセグメントの情報を取得します。
 
-```c++
+```cpp
 Status ListPersistentSegments(const ListPersistentSegmentsRequest& request, ListPersistentSegmentsResponse& response)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = ListPersistentSegmentsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(name);
@@ -50,57 +47,77 @@ auto request = ListPersistentSegmentsRequest()
 
     対象のデータベース名を設定します。空の場合はデフォルトのデータベースが適用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    コレクションを作成するデータベース名を設定します。
+
 - `WithCollectionName(const std::string& name)`
+
+    コレクション名を設定します。
+
+- `SetCollectionNames(const std::string& name)`
 
     コレクション名を設定します。
 
 **戻り値:**
 
-*Status* および *ListPersistentSegmentsResponse*
+*[Status](./Client-Status)*
 
-`status.IsOk()` を確認して、成功したかどうかを判定します。
+操作が成功したかどうかを示す [Status](./Client-Status) を返します。永続化されたセグメントの情報は、レスポンスオブジェクトに格納されます。
 
-レスポンスの `Segments()` リストには `SegmentInfo` の値が含まれます。各 `SegmentInfo` の値には、セグメントID、コレクションID、パーティションID、行数、状態に加え、コレクション名、セグメントレベル、ストレージバージョン、ソート状態が含まれます。
+- **response** (*ListPersistentSegmentsResponse*)
 
-**SegmentLevel の値:**
+    - **Result** (*const std::ベクトル&lt;SegmentInfo&gt;&*)
 
-- `UNKNOWN = -1`
+        セグメントの情報を取得します。各エントリは、以下のメンバーを持つ `SegmentInfo` です。
 
-- `LEGACY = 0`
+        - **CollectionID** (*int64_t*)
 
-- `L0 = 1`
+            セグメントが属するコレクション ID です。
 
-- `L1 = 2`
+        - **CollectionName** (*const std::string&*)
 
-- `L2 = 3`
+            セグメントが属するコレクション名です。
 
-**SegmentInfo のメソッド:**
+        - **IsSorted** (*bool*)
 
-- `const std::string& CollectionName() const`
+            セグメントがソートされているかどうかを示します。
 
-    コレクション名を返します。
+        - **Level** (*SegmentLevel*)
 
-- `SegmentLevel Level() const`
+            セグメントのレベルです。
+            SegmentLevel を参照してください。
 
-    セグメントレベルを返します。
+        - **PartitionID** (*int64_t*)
 
-- `int64_t StorageVersion() const`
+            セグメントが属するパーティション ID です。
 
-    ストレージバージョンを返します。
+        - **RowCount** (*int64_t*)
 
-- `bool IsSorted() const`
+            セグメントの行数です。
 
-    セグメントがソート済みかどうかを返します。
+        - **SegmentID** (*int64_t*)
 
-**例外:**
+            セグメントの ID です。
 
-- **StatusCode**
+        - **State** (*SegmentState*)
 
-    エラーの詳細については、`status.Code()` と `status.Message()` を確認してください。
+            セグメントの現在の状態です。
+            SegmentState を参照してください。
+
+        - **StorageVersion** (*int64_t*)
+
+            セグメントのストレージバージョンです。
+
+**エラーハンドリング:**
+
+- **[Status](./Client-Status)**
+
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
@@ -118,5 +135,5 @@ status = client->ListPersistentSegments(
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
-std::cout << "Segment count: " << response.Segments().size() << std::endl;
+std::cout << "Segment count: " << response.Result().size() << std::endl;
 ```

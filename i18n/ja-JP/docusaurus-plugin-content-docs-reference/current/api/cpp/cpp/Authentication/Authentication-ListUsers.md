@@ -1,13 +1,13 @@
 ---
-title: "ListUsers() | Cloud"
+title: "ListUsers() | C++"
 slug: /cpp/cpp/Authentication-ListUsers
 sidebar_label: "ListUsers()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "ユーザー名の一覧を取得します。 | Cloud"
+description: "この操作は、ユーザー名の一覧を返します。 | C++"
 type: docx
 token: NSvXdtRoioS4NKxdjANcGFd9nrc
 sidebar_position: 15
@@ -25,32 +25,45 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ListUsers()
 
 ユーザー名の一覧を取得します。
 
-```c++
+```cpp
 Status ListUsers(const ListUsersRequest& request, ListUsersResponse& response)
 ```
 
+## リクエスト構文\{#request-syntax}
+
+```cpp
+auto request = ListUsersRequest();
+```
+
+**リクエストメソッド:**
+
+このリクエストには、ビルダーメソッドはありません。
+
 **戻り値:**
 
-*ListUsersResponse* を含む *Status*
+*[Status](./Client-Status)*
 
-成功したかどうかは `status.IsOk()` で確認できます。
+操作が成功したかどうかを示す [Status](./Client-Status) を返します。ユーザー名の一覧は、レスポンスオブジェクトに含まれます。
 
-**例外:**
+- **response** (*ListUsersResponse*)
 
-- **StatusCode**
+    - **UserNames** (*const std::ベクトル&lt;std::string&gt;&*)
 
-    エラーの詳細は、`status.Code()` および `status.Message()` を参照してください。
+        ユーザー名を取得します。
+
+**エラー処理:**
+
+- **[Status](./Client-Status)**
+
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

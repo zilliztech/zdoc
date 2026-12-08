@@ -1,13 +1,13 @@
 ---
-title: "ReleasePartitions() | Cloud"
+title: "ReleasePartitions() | C++"
 slug: /cpp/cpp/Partitions-ReleasePartitions
 sidebar_label: "ReleasePartitions()"
 beta: false
 added_since: v2.6.x
-last_modified: false
+last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、クエリノードから指定したパーティションのデータを解放します。 | Cloud"
+description: "この操作は、クエリノードから指定したパーティションのデータを解放します。 | C++"
 type: docx
 token: JJ28dtdEQo6J3Yx3HXkcnn7OnWh
 sidebar_position: 7
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # ReleasePartitions()
 
 この操作は、クエリノードから指定したパーティションのデータを解放します。
 
-```c++
+```cpp
 Status ReleasePartitions(const ReleasePartitionsRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = ReleasePartitionsRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name)
@@ -51,7 +48,15 @@ auto request = ReleasePartitionsRequest()
 
     対象のデータベース名を設定します。空の場合はデフォルトのデータベースが適用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    コレクションが作成されるデータベース名を設定します。
+
 - `WithCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
+
+- `SetCollectionName(const std::string& collection_name)`
 
     コレクション名を設定します。
 
@@ -59,25 +64,29 @@ auto request = ReleasePartitionsRequest()
 
     パーティション名を設定します。
 
+- `SetPartitionNames(const std::set<std::string>& partition_names)`
+
+    パーティション名を設定します。
+
 - `AddPartitionName(const std::string& partition_name)`
 
-    ロード対象のパーティションを追加します。
+    解放するパーティションを追加します。
 
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 `status.IsOk()` を確認して、成功したかどうかを判断します。
 
-**例外:**
+**エラーハンドリング:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を参照してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。詳細は、[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 

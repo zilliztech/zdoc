@@ -1,5 +1,5 @@
 ---
-title: "RenameCollection() | Cloud"
+title: "RenameCollection() | C++"
 slug: /cpp/cpp/Collections-RenameCollection
 sidebar_label: "RenameCollection()"
 beta: false
@@ -7,7 +7,7 @@ added_since: v2.6.x
 last_modified: v3.0.x
 deprecate_since: false
 notebook: false
-description: "コレクションの名前を変更する操作です。 | Cloud"
+description: "この操作は、コレクションの名前を変更します。 | C++"
 type: docx
 token: WaD1dzpIzohLMKx39p7cGgEEnDh
 sidebar_position: 31
@@ -25,20 +25,17 @@ displayed_sidebar: cppSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # RenameCollection()
 
 この操作は、コレクションの名前を変更します。
 
-```c++
+```cpp
 Status RenameCollection(const RenameCollectionRequest& request)
 ```
 
 ## リクエスト構文\{#request-syntax}
 
-```c++
+```cpp
 auto request = RenameCollectionRequest()
     .WithDatabaseName(db_name)
     .WithCollectionName(collection_name1)
@@ -52,7 +49,15 @@ auto request = RenameCollectionRequest()
 
     対象のデータベース名を設定します。空の場合は、デフォルトのデータベースが適用されます。
 
+- `SetDatabaseName(const std::string& db_name)`
+
+    対象のデータベース名を設定します。空の場合は、デフォルトのデータベースが適用されます。
+
 - `WithCollectionName(const std::string& collection_name)`
+
+    コレクション名を設定します。
+
+- `SetCollectionName(const std::string& collection_name)`
 
     コレクション名を設定します。
 
@@ -60,25 +65,33 @@ auto request = RenameCollectionRequest()
 
     コレクションの新しい名前を設定します。
 
+- `SetNewCollectionName(const std::string& collection_name)`
+
+    コレクションの新しい名前を設定します。
+
 - `WithTargetDatabaseName(const std::string& db_name)`
 
     対象のデータベース名を設定します。名前を変更したコレクションは、このデータベースに移動されます。空の場合は、デフォルトのデータベースが適用されます。
 
+- `SetTargetDatabaseName(const std::string& db_name)`
+
+    対象のデータベース名を設定します。
+
 **戻り値:**
 
-*Status*
+*[Status](./Client-Status)*
 
 成功したかどうかは `status.IsOk()` で確認できます。
 
-**例外:**
+**エラー処理:**
 
-- **StatusCode**
+- **[Status](./Client-Status)**
 
-    エラーの詳細については、`status.Code()` および `status.Message()` を参照してください。
+    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しでは例外はスローされません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。[Status](./Client-Status) を参照してください。
 
 ## 例\{#example}
 
-```c++
+```cpp
 #include "milvus/MilvusClientV2.h"
 auto client = milvus::MilvusClientV2::Create();
 
