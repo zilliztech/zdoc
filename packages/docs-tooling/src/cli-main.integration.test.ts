@@ -1020,3 +1020,33 @@ describe('localized-docs schedule dispatch', () => {
     }
   });
 });
+
+describe('localized-docs backfill-code-rules dispatch', () => {
+  it('dry-runs fenced code rewrites and rejects unknown or valueless flags with exit 2', () => {
+    const root = realpathSync(temporaryRoot());
+    try {
+      mkdirSync(path.join(root, 'guides'), {recursive: true});
+      const page = path.join(root, 'guides', 'page.md');
+      writeFileSync(page, '```json\n{"regionId":"aws-us-west-2"}\n```\n');
+
+      const dry = runCli(root, ['localized-docs', 'backfill-code-rules', '--root', '.']);
+      expect(dry.status, dry.stderr || dry.stdout).toBe(0);
+      expect(dry.stdout).toContain('Dry run: 1 file(s) would change');
+      expect(readFileSync(page, 'utf8')).toContain('aws-us-west-2');
+
+      const applied = runCli(root, ['localized-docs', 'backfill-code-rules', '--root', '.', '--apply']);
+      expect(applied.status, applied.stderr || applied.stdout).toBe(0);
+      expect(readFileSync(page, 'utf8')).toContain('ali-cn-hangzhou');
+
+      const unknown = runCli(root, ['localized-docs', 'backfill-code-rules', '--root', '.', '--nope', 'x']);
+      expect(unknown.status).toBe(2);
+      expect(unknown.stderr).toContain('Unknown backfill-code-rules option');
+
+      const missingValue = runCli(root, ['localized-docs', 'backfill-code-rules', '--root']);
+      expect(missingValue.status).toBe(2);
+      expect(missingValue.stderr).toContain('--root requires a value');
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+});

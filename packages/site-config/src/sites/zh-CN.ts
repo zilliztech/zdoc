@@ -48,7 +48,7 @@ export const zhCNProfile = deepFreeze(SiteProfileSchema.parse({
     ],
   },
   markdown: {remarkPlugins: ['math', 'math-brace-fix', 'doc-links'], rehypePlugins: ['katex', 'wrap-tables', 'emoji-marks']},
-  publicationAdapters: ['zh-CN.markdown-normalizer', 'zh-CN.rest-replacements', 'zh-CN.aliyun-oss'],
+  publicationAdapters: ['zh-CN.markdown-normalizer', 'zh-CN.rest-replacements', 'zh-CN.code-locale-guard', 'zh-CN.aliyun-oss'],
   integrations: {
     searchProvider: 'local',
     chatProvider: 'inkeep',

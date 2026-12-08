@@ -31,7 +31,12 @@ import { yamlLine } from '../core/yaml'
 import type { ContentFile } from '../core/transforms'
 import { buildManualRecord, manualRecordPath, sha256, validateManualRecord } from '../core/records/manual-record'
 
-export interface BuildOptions { sharedDocs: string; repo: string; dev: string; out: string; page?: string; imageTimeout?: number; imageBaseUrl?: string }
+export interface BuildOptions { sharedDocs: string; repo: string; dev: string; out: string; page?: string; imageTimeout?: number; imageBaseUrl?: string
+  /** Manual groups only: fail when `content/` holds a file no declaration owns. The validating
+   * build enables it so a staged new page cannot merge before its `manual.yaml` registration
+   * (decision D4) lands; the drafting and refresh sandboxes leave it off because they stage the
+   * unregistered draft on purpose. */
+  requireRegisteredContent?: boolean }
 
 const execFile = promisify(execFileCallback)
 /** The record's fixed tooling identity: the commit of the checkout running the build.
@@ -190,7 +195,8 @@ export async function readSharedDocs(directory: string, repositoryRoot = process
 }
 
 /** Manual-layout inputs: whole-manual configuration, one group lock, and optional variables/product rules. */
-export async function readManualSharedDocs(directory: string, repositoryRoot = process.cwd()): Promise<ManualGroupInputs | { errors: SharedDocsError[] }> {
+export async function readManualSharedDocs(directory: string, repositoryRoot = process.cwd(),
+  options: { requireRegisteredContent?: boolean } = {}): Promise<ManualGroupInputs | { errors: SharedDocsError[] }> {
   const group = groupContext(directory, repositoryRoot)
   if ('errors' in group) return group
   const { root, file } = group
@@ -268,6 +274,31 @@ export async function readManualSharedDocs(directory: string, repositoryRoot = p
       for (const name of [...transformNames].sort()) {
         const content = await readContent(name, ['transforms'])
         if (content) transformContentFiles.set(name, content)
+      }
+    }
+  }
+  if (options.requireRegisteredContent) {
+    // `content/` is the group's declaration surface, not a staging area: the build reads only
+    // the files `cloud_pages` and `transforms` name, so an undeclared file is silently ignored.
+    // A new Cloud page staged before its `manual.yaml` registration is exactly that orphan, and
+    // merging such a page would publish nothing. The validating build fails closed; the
+    // drafting and refresh sandboxes pass no flag because they stage the unregistered draft on
+    // purpose. The scan runs even when the group declares no content at all, which is the
+    // first-new-page case on a manual that has never had a `cloud_pages:` block.
+    let contentRoot: string | undefined
+    try {
+      const resolved = await realpath(join(root, 'content'))
+      if ((await lstat(resolved)).isDirectory()) contentRoot = resolved
+    } catch { /* no content directory: nothing to check */ }
+    if (contentRoot !== undefined) {
+      const declared = new Set<string>(transformNames)
+      for (const entry of Object.values(manual.config.cloud_pages ?? {})) declared.add(entry.file)
+      for (const name of (await readdir(contentRoot)).sort()) {
+        if (name.startsWith('.')) continue
+        if (declared.has(name)) continue
+        errors.push({ code: 'CONTENT_NOT_REGISTERED', message: `content/${name} is not registered in manual.yaml (cloud_pages or transforms)`,
+          file: file('manual.yaml'), line: 1, channel: 'both',
+          fix: `Register the page in manual.yaml under cloud_pages with \`file: ${name}\` (and a channel), or remove the file.` })
       }
     }
   }
@@ -378,7 +409,8 @@ export async function runBuild(options: BuildOptions, write: (text: string) => v
     await outputState(out)
     for (const input of [sharedRoot, repo, ...(dev ? [dev] : [])]) if (overlap(out, input)) throw new Error(`Output overlaps an input directory: ${input}`)
     if (layout.kind === 'manual') {
-      const shared = await readManualSharedDocs(group.root, dependencies.repositoryRoot)
+      const shared = await readManualSharedDocs(group.root, dependencies.repositoryRoot,
+        { requireRegisteredContent: options.requireRegisteredContent === true })
       if ('errors' in shared) { print(shared.errors); return 1 }
       const manualReader = createBuildReader(repo, undefined, undefined, shared.manualConfig.source.dir)
       const pages: BuiltPage[] = []

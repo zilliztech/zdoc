@@ -1,0 +1,197 @@
+name: shared docs cloud page registration
+run-name: shared-docs-cloud-pages-register ${{ github.event_name == 'workflow_dispatch' && inputs.group || github.event.pull_request.number || 'all' }}
+
+# Decision D4's safety net. The cloud-pages refresh lane writes a build-validated new page's
+# content file but never registers it in `manual.yaml` (the published slug is a human decision),
+# and the validating build now fails closed on a `content/` file no declaration owns. A reviewer
+# who merges such a PR without either the registration edit or an `accept` reply would leave an
+# orphan that can never publish — and because the merge advanced the source pin, the lane would
+# not re-propose it. This lane turns the committed adjudication snapshot into the missing
+# registration, deterministically and without a model:
+#   - it only reads `shared-docs/<group>/cloud-pages-adjudication.json`, the merged PR's snapshot;
+#   - it registers only a `new_page` item whose `content/<file>` exists and whose logical page is
+#     still absent from `cloud_pages`, using the same byte-exact insertion the adjudication
+#     executor uses (no rename, no re-slug, no content edit);
+#   - it opens one registration PR per group and never pushes master.
+#
+# A merged PR that did not touch a cloud-pages snapshot is a no-op: the discovery step finds no
+# group and the run completes without installing or writing anything.
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      group:
+        description: 'Manual-layout shared-docs group, or all groups with a committed snapshot'
+        required: true
+        default: 'all'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: shared-docs-cloud-page-registration
+  cancel-in-progress: false
+
+jobs:
+  register:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      # Reads are all the workflow token needs; the PAT below is the only writer, exactly like
+      # the refresh and discovery lanes.
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Check out master
+        uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Find the groups carrying a cloud-pages snapshot
+        id: groups
+        env:
+          GROUP: ${{ inputs.group || 'all' }}
+        run: |
+          set -euo pipefail
+          groups=()
+          if [ "$GROUP" != all ]; then
+            [[ "$GROUP" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo '::error::group must be all or a lowercase slug'; exit 1; }
+            test -f "shared-docs/$GROUP/manual.yaml" || { echo "::error::shared-docs/$GROUP/manual.yaml is missing"; exit 1; }
+            test -f "shared-docs/$GROUP/cloud-pages-adjudication.json" || { echo "::error::shared-docs/$GROUP has no committed cloud-pages-adjudication.json"; exit 1; }
+            groups+=("$GROUP")
+          else
+            shopt -s nullglob
+            for snapshot in shared-docs/*/cloud-pages-adjudication.json; do
+              directory="${snapshot%/cloud-pages-adjudication.json}"
+              [ -f "$directory/manual.yaml" ] || continue
+              groups+=("${directory##*/}")
+            done
+          fi
+          if [ "${#groups[@]}" -eq 0 ]; then
+            echo 'has_groups=false' >> "$GITHUB_OUTPUT"
+            echo 'No group carries a committed cloud-pages snapshot; nothing to reconcile.'
+            exit 0
+          fi
+          sorted=$(printf '%s\n' "${groups[@]}" | sort -u)
+          {
+            echo 'has_groups=true'
+            echo 'groups<<GROUPS_EOF'
+            printf '%s\n' "$sorted"
+            echo 'GROUPS_EOF'
+          } >> "$GITHUB_OUTPUT"
+          echo "Groups with a committed snapshot: $(printf '%s' "$sorted" | tr '\n' ' ')"
+
+      - name: Install pnpm
+        if: steps.groups.outputs.has_groups == 'true'
+        uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        if: steps.groups.outputs.has_groups == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Install tooling
+        if: steps.groups.outputs.has_groups == 'true'
+        run: pnpm install --frozen-lockfile
+
+      # One registration PR per group. The PAT is the only write credential in the job; the
+      # analysis step is a plain Node process over the checkout and `content/` files.
+      - name: Register the staged pages that are still missing from manual.yaml
+        if: steps.groups.outputs.has_groups == 'true'
+        env:
+          SHARED_DOCS_UPDATE_PAT: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}
+          REPOSITORY: ${{ github.repository }}
+          MERGED_PR: ${{ github.event.pull_request.number || '' }}
+          SNAPSHOT_GROUPS: ${{ steps.groups.outputs.groups }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SHARED_DOCS_UPDATE_PAT" ]; then
+            echo 'SHARED_DOCS_UPDATE_PAT is not configured; the registration cannot be delivered.' >&2
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
+          push_env=(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization")
+          suffix=$(git rev-parse --short=12 HEAD)
+          failures=0
+          while IFS= read -r group; do
+            [ -n "$group" ] || continue
+            out="$RUNNER_TEMP/registration/$group"
+            node scripts/docs-workflow/shared-docs-cloud-pages-register.js \
+              --shared-docs "shared-docs/$group" --out "$out" --stage 2>&1 | tee "$RUNNER_TEMP/registration-$group.log"
+            report="$out/cloud-pages-registration.json"
+            failed=$(jq -r '.counts.failed' "$report")
+            if [ "$failed" != 0 ]; then
+              echo "::warning::shared-docs/$group has $failed page(s) that could not be registered; see $report"
+              failures=$((failures + failed))
+            fi
+            planned=$(jq -r '.counts.planned' "$report")
+            if [ "$planned" = 0 ]; then
+              echo "No unregistered new page for $group; nothing to deliver."
+              continue
+            fi
+            branch="shared-docs-registration/$group-$suffix"
+            open_for_group=$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr list --repo "$REPOSITORY" --state open --limit 500 \
+              --json headRefName --jq '[.[] | select(.headRefName | startswith("shared-docs-registration/'"$group"'-"))] | length')
+            if [ "$open_for_group" != 0 ]; then
+              echo "::notice::An open registration PR already exists for $group; the next merge or dispatch retries after it closes."
+              continue
+            fi
+            git switch --quiet master
+            git switch --quiet -c "$branch"
+            git add -- "shared-docs/$group/manual.yaml"
+            if git diff --cached --quiet; then
+              echo "The registration already matches master for $group; nothing to deliver."
+              continue
+            fi
+            git commit -m "chore(shared-docs): register staged $group cloud page(s)"
+            # A deterministic branch name is reused after its PR closes; replace the stale one.
+            if [ "$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq 'length')" = 0 ] \
+              && env "${push_env[@]}" git ls-remote --exit-code --heads "https://github.com/$REPOSITORY.git" "$branch" > /dev/null 2>&1; then
+              echo "::notice::Replacing the stale registration branch $branch (its pull request is closed)."
+              env "${push_env[@]}" git push --delete "https://github.com/$REPOSITORY.git" "$branch"
+            fi
+            env "${push_env[@]}" git push "https://github.com/$REPOSITORY.git" "HEAD:refs/heads/$branch"
+            {
+              echo "## Register staged Cloud page(s) for \`$group\`"
+              echo ''
+              if [ -n "$MERGED_PR" ]; then
+                echo "Pull request #$MERGED_PR merged with new Cloud page content that its \`manual.yaml\` registration never received. The content files are already on \`master\`; this PR adds the missing \`cloud_pages\` entries so the next publication includes the pages."
+              else
+                echo "The committed adjudication snapshot still lists new Cloud pages whose \`manual.yaml\` registration is missing. This PR adds the missing \`cloud_pages\` entries so the next publication includes the pages."
+              fi
+              echo ''
+              echo 'The filenames are the ones the merged draft carried; renaming a page here would change its published URL, so review that choice before merging.'
+              echo ''
+              cat "$out/cloud-pages-registration.md"
+            } > "$RUNNER_TEMP/registration-pr-body-$group.md"
+            GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr create --repo "$REPOSITORY" --base master --head "$branch" \
+              --title "chore(shared-docs): register staged $group cloud page(s)" \
+              --body-file "$RUNNER_TEMP/registration-pr-body-$group.md"
+          done <<< "$SNAPSHOT_GROUPS"
+          if [ "$failures" != 0 ]; then
+            echo "::error::$failures new page(s) could not be registered; see the run report and the step log."
+            exit 1
+          fi
+
+      - name: Summarize the reconciliation
+        if: always()
+        env:
+          HAS_GROUPS: ${{ steps.groups.outputs.has_groups }}
+        run: |
+          set -euo pipefail
+          if [ "$HAS_GROUPS" = true ]; then
+            echo 'Registration reconciliation finished; see the step log and the opened pull requests.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No group carried a committed cloud-pages snapshot; nothing to reconcile.' >> "$GITHUB_STEP_SUMMARY"
+          fi

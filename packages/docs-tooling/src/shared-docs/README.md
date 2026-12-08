@@ -291,6 +291,18 @@ proposed content filename and `channel: next`. A human adds the `cloud_pages`
 entry (`file:` becomes the published slug) before it can land. A typo'd logical
 path therefore surfaces as a new page, never as an update to an existing one.
 
+**Registration is a gate, not advice.** `content/` is a group's declaration
+surface: every file there must be named by `cloud_pages` or a transform, and the
+validating `shared-docs build` (`--require-registered-content`, run by
+`shared-docs-validate`) fails closed on an orphan. A branch that carries a new
+page's bytes without its registration therefore cannot merge green. If one still
+merges, `.github/workflows/shared-docs-cloud-pages-register.yml` reads the
+committed `cloud-pages-adjudication.json` and opens one registration PR per
+group, inserting the missing entries with the same byte-exact surgery the
+adjudication executor uses — no rename, no content edit, no push to `master`.
+The drafting and refresh sandboxes leave the flag off because they stage the
+unregistered draft on purpose.
+
 **Pin advance on merge (the trade-off).** A refresh PR stages the content files
 and the advanced `cloud-source.lock.yaml` in one commit. Merging advances
 **every** watcher's pin to its head, so a draft the PR lists as "not staged"

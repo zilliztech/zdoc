@@ -14,6 +14,7 @@ function context(site: 'en' | 'zh-CN'): PublicationContext {
   return {
     site,
     manual: 'guides',
+    outputDir: 'content/zh-CN/guides/tutorials',
     publicationRoot: mkdtempSync(path.join(tmpdir(), 'zh-cn-normalizer-')),
     baselineCommit: 'sha256:baseline',
     sourceIdentity: {type: 'git', repository: 'zilliztech/zdoc', revision: 'abc123'},

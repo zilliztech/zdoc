@@ -1,3 +1,4 @@
+import { ZH_CN_CODE_RULES } from '@zilliz/publication-adapters/zh-CN/codeReplacements'
 import type { AlignedCodeTriplet, ReviewTodo } from './diff.ts'
 import type { CodeBlockMeta } from './sections.ts'
 import type { BaselineCodeBlock } from './types.ts'
@@ -31,10 +32,19 @@ export interface CodeSyncResult {
   todo?: ReviewTodo
 }
 
-export const DEFAULT_CODE_SYNC_RULES: readonly CodeSyncRule[] = [
+// Deterministic Chinese-site rules shared with the REST publication adapter:
+// console/endpoint hosts, the region slot inside Zilliz endpoints, region
+// assignments, and OSS storage placeholders. Provider assignments and endpoint
+// tokens stay REST-only so BYOC examples can target `aws-cn-*`.
+export const DEFAULT_CODE_SYNC_RULES: readonly CodeSyncRule[] = ZH_CN_CODE_RULES
+
+// The two domain-only rules shipped before the shared pipeline. Recognizing
+// their output lets existing auto-mapped blocks upgrade instead of being
+// misclassified as `customized_for_zh`.
+export const LEGACY_CODE_SYNC_RULES: readonly CodeSyncRule[] = [
   {
     id: 'zilliz-cloud-console-domain',
-    description: 'Map Global Zilliz Cloud console domain cloud.zilliz.com to cloud.zilliz.com.cn',
+    description: 'Legacy: map cloud.zilliz.com to cloud.zilliz.com.cn',
     apply(codeBody: string) {
       const transformed = codeBody.replace(/cloud\.zilliz\.com(?!\.cn)/g, 'cloud.zilliz.com.cn')
       return { transformed, matched: transformed !== codeBody }
@@ -42,7 +52,7 @@ export const DEFAULT_CODE_SYNC_RULES: readonly CodeSyncRule[] = [
   },
   {
     id: 'zilliz-cloud-api-domain',
-    description: 'Map Global Zilliz Cloud API endpoint domain zillizcloud.com to zillizcloud.com.cn',
+    description: 'Legacy: map zillizcloud.com to zillizcloud.com.cn',
     apply(codeBody: string) {
       const transformed = codeBody.replace(/zillizcloud\.com(?!\.cn)/g, 'zillizcloud.com.cn')
       return { transformed, matched: transformed !== codeBody }
@@ -85,18 +95,48 @@ export function syncCodeBlockTriplet(
     const baseBody = baseEn.code.body
     const zhBody = curZh.code.body
     const baseTier2 = applyTier2CodeRules(baseBody, rules)
-    if (zhBody !== baseBody && zhBody !== baseTier2.transformed) {
+    const baseLegacy = applyTier2CodeRules(baseBody, LEGACY_CODE_SYNC_RULES)
+    if (zhBody !== baseBody && zhBody !== baseTier2.transformed && zhBody !== baseLegacy.transformed) {
       isCustomized = true
     }
   } else if (!baseEn && curZh?.code && newEn?.code) {
     const newTier2 = applyTier2CodeRules(newEn.code.body, rules)
-    if (curZh.code.body !== newEn.code.body && curZh.code.body !== newTier2.transformed) {
+    const newLegacy = applyTier2CodeRules(newEn.code.body, LEGACY_CODE_SYNC_RULES)
+    if (curZh.code.body !== newEn.code.body && curZh.code.body !== newTier2.transformed && curZh.code.body !== newLegacy.transformed) {
       isCustomized = true
     }
   }
 
   // Case 1: EN unchanged between baseEn and newEn (and curZh exists)
   if (newEn && baseEn && baseEn.sha256 === newEn.sha256 && curZh) {
+    // Upgrade blocks that still carry the legacy domain-only mapping instead of
+    // preserving them byte-for-byte forever.
+    if (!isCustomized && curZh.code) {
+      const legacy = applyTier2CodeRules(newEn.code!.body, LEGACY_CODE_SYNC_RULES)
+      const upgraded = applyTier2CodeRules(newEn.code!.body, rules)
+      if (legacy.transformed !== upgraded.transformed && curZh.code.body === legacy.transformed) {
+        return {
+          blockId,
+          sectionAnchor,
+          tier: 2,
+          action: 'tier2-mapped',
+          lang: newEn.code?.lang ?? curZh.code.lang ?? null,
+          customizedForZh: false,
+          outputRaw: renderFencedCodeBlock(
+            newEn.code!,
+            upgraded.transformed,
+            curZh.code.indentPrefix ?? newEn.code!.indentPrefix,
+          ),
+          baselineEntry: {
+            lang: newEn.code?.lang ?? null,
+            customized_for_zh: false,
+            en_sha256: newEn.sha256,
+          },
+          appliedRuleIds: upgraded.appliedRuleIds,
+          note: `档位 2 确定性规则换算（旧域名规则自动升级：${upgraded.appliedRuleIds.join(', ')}），请在 PR 核对。`,
+        }
+      }
+    }
     return {
       blockId,
       sectionAnchor,

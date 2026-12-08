@@ -1223,6 +1223,8 @@ interface CloudPagesBlock {
   lines: string[]
 }
 
+const NO_CLOUD_PAGES_SECTION = 'manual.yaml has no top-level `cloud_pages:` section, so a new page cannot be registered'
+
 function locateCloudPagesBlock(text: string): { block: CloudPagesBlock } | { error: string } {
   const lines = text.split('\n')
   const header = lines.findIndex(line => /^cloud_pages:\s*$/.test(line))
@@ -1230,7 +1232,7 @@ function locateCloudPagesBlock(text: string): { block: CloudPagesBlock } | { err
     const inline = lines.find(line => /^cloud_pages:\s*\S/.test(line))
     return {
       error: inline === undefined
-        ? 'manual.yaml has no top-level `cloud_pages:` section, so a new page cannot be registered'
+        ? NO_CLOUD_PAGES_SECTION
         : 'manual.yaml declares `cloud_pages` inline; a surgical registration needs the block form',
     }
   }
@@ -1269,7 +1271,14 @@ export function insertCloudPageRegistration(
     return { error: `channel must be one of ${CLOUD_PAGE_DECLARABLE_CHANNELS.join(', ')}` }
   }
   const located = locateCloudPagesBlock(text)
-  if ('error' in located) return located
+  if ('error' in located) {
+    // A group that has never published a Cloud page has no section yet; rust's first page is
+    // exactly that case. Append the block rather than refusing the registration. The inline
+    // form stays a hard error: rewriting authored YAML in place would restructure the file.
+    if (located.error !== NO_CLOUD_PAGES_SECTION) return located
+    const base = text === '' || text.endsWith('\n') ? text : `${text}\n`
+    return { text: `${base}cloud_pages:\n  ${logical}:\n    file: ${file}\n    channel: ${channel}\n` }
+  }
   const { block } = located
   const entryPattern = new RegExp(`^  ${escapeRegExp(logical)}:\\s*$`)
   for (let index = block.header + 1; index < block.end; index += 1) {
@@ -1298,7 +1307,11 @@ export function removeCloudPageRegistration(
 ): { text: string; removed: boolean } | { error: string } {
   if (!isNonEmptyString(logical)) return { error: 'logical page is required' }
   const located = locateCloudPagesBlock(text)
-  if ('error' in located) return { error: located.error }
+  if ('error' in located) {
+    // Nothing to remove from a group that never had a section. The inline form still fails:
+    // it is authored YAML this executor will not restructure.
+    return located.error === NO_CLOUD_PAGES_SECTION ? { text, removed: false } : { error: located.error }
+  }
   const { block } = located
   const entryPattern = new RegExp(`^  ${escapeRegExp(logical)}:\\s*$`)
   const start = block.lines.slice(block.header + 1, block.end).findIndex(line => entryPattern.test(line))
@@ -1307,5 +1320,18 @@ export function removeCloudPageRegistration(
   let absoluteEnd = absoluteStart + 1
   while (absoluteEnd < block.end && /^\s{4,}\S/.test(block.lines[absoluteEnd] ?? '')) absoluteEnd += 1
   const merged = [...block.lines.slice(0, absoluteStart), ...block.lines.slice(absoluteEnd)]
+  // A section whose last entry was just removed must not survive empty: `cloud_pages:` with no
+  // entries parses as null and makes the manual invalid. Dropping the header restores the
+  // appended form byte-exactly, including a lane-created first registration. The section runs
+  // until the next top-level key (a non-blank, non-indented line), so an entry that follows the
+  // removed one keeps the header.
+  let sectionEnd = block.header + 1
+  while (sectionEnd < merged.length) {
+    const line = merged[sectionEnd] ?? ''
+    if (line.trim() !== '' && !/^\s/.test(line)) break
+    sectionEnd += 1
+  }
+  const hasEntry = merged.slice(block.header + 1, sectionEnd).some(line => (line ?? '').trim() !== '')
+  if (!hasEntry) merged.splice(block.header, 1)
   return { text: merged.join('\n'), removed: true }
 }
