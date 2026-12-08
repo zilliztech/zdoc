@@ -1141,9 +1141,9 @@
       "translatedAt": "2026-11-30T16:48:46.984Z"
     },
     "content/en/byoc/tutorials/management/billing-management/update-billing-profile.md": {
-      "sourceHash": "acc16c11dee7c7813ee9da3677c4942cac31f36bfce926cc0a9e3d22ebbba0af",
+      "sourceHash": "9c4cc66ca3bb679c6e4cdddfe74f9056d825392774483980f25fe301c9d273ce",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/update-billing-profile.md",
-      "translatedAt": "2026-12-04T14:49:47.743Z"
+      "translatedAt": "2026-12-08T11:44:15.616Z"
     },
     "content/en/byoc/tutorials/management/billing-management/update-payment-method.md": {
       "sourceHash": "15173510e0abea2e56563fcfff5bb3520928d7626046eb9b677af0e26fdf9fdc",
@@ -2901,9 +2901,9 @@
       "translatedAt": "2026-09-19T14:20:52.976Z"
     },
     "content/en/guides/tutorials/management/billing-management/update-billing-profile.md": {
-      "sourceHash": "0eba3926e67a7225a1b6f8f69a3d74d3a6ec8a135fe23a800dbfd3415db506d4",
+      "sourceHash": "70ae7b3456a3db8144f72ba53494c1ec618ddce9736f9a16c901734ea2ab5019",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/update-billing-profile.md",
-      "translatedAt": "2026-12-04T14:49:47.743Z"
+      "translatedAt": "2026-12-08T11:44:15.616Z"
     },
     "content/en/guides/tutorials/management/billing-management/update-payment-method.md": {
       "sourceHash": "334223364dce8c76759b9bdc485b69a422f285af8274290555bb950a1e8142f4",

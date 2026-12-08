@@ -32,7 +32,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 請求先プロファイルを更新\{#update-billing-profile}
 
-![連絡先情報と編集ボタンが表示された請求先プロファイルカード](https://zdoc-images.s3.us-west-2.amazonaws.com/billing-profile-card-with-contact-details-and-the-edit-button.png "連絡先情報と編集ボタンが表示された請求先プロファイルカード")
+![Billing ページには、連絡先情報と Edit ボタンを含む請求先プロファイルカードが表示されています。](https://zdoc-images.s3.us-west-2.amazonaws.com/the-billing-page-shows-the-billing-profile-card-with-contact-details-and-an-edit-button.png "Billing ページには、連絡先情報と Edit ボタンを含む請求先プロファイルカードが表示されています。")
 
 <Procedures>
 
