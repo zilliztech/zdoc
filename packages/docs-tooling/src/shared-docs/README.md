@@ -297,6 +297,18 @@ commit contains the new files, the snapshot and the pin advance, and merging
 without the registration leaves the file orphaned (the content exists, but the
 page does not publish).
 
+**Registration is a gate, not advice.** `content/` is a group's declaration
+surface: every file there must be named by `cloud_pages` or a transform, and the
+validating `shared-docs build` (`--require-registered-content`, run by
+`shared-docs-validate`) fails closed on an orphan. A branch that carries a new
+page's bytes without its registration therefore cannot merge green. If one still
+merges, `.github/workflows/shared-docs-cloud-pages-register.yml` reads the
+committed `cloud-pages-adjudication.json` and opens one registration PR per
+group, inserting the missing entries with the same byte-exact surgery the
+adjudication executor uses — no rename, no content edit, no push to `master`.
+The drafting and refresh sandboxes leave the flag off because they stage the
+unregistered draft on purpose.
+
 **Pin advance on merge (the trade-off).** A refresh PR stages the content files
 and the advanced `cloud-source.lock.yaml` in one commit. New-page bytes count:
 merging advances **every** watcher's pin to its head, so a draft the PR lists as

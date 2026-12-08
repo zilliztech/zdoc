@@ -310,6 +310,73 @@ cloud_pages:
   expect(backup).toContain('title: "Backup | Node.js"')
 })
 
+it('fails the validating build on content no declaration owns, and only when asked', async () => {
+  // The regression this guards: the refresh lane stages a new Cloud page's content file before
+  // its manual.yaml registration exists (plan A), and the build reads only declared files — so
+  // an orphan would otherwise be invisible and could merge without ever publishing.
+  const manual = `schema_version: 1
+source:
+  dir: ${sourceDir}
+publish:
+  manual: node
+`
+  const demo = await createManualDemo(await temp('manual-orphan-'), {
+    manual,
+    cloud: { 'orphan.md': '# Orphan\n\nNo declaration owns this file.\n' },
+  })
+  expect(await runLock({ fromFork: false, sharedDocs: demo.sharedDocs, repo: demo.repo }, () => {})).toBe(0)
+  let output = ''
+  // The drafting and refresh sandboxes stage that unregistered draft on purpose, so the default
+  // build stays permissive.
+  expect(await runBuild({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out: demo.out },
+    text => { output += text })).toBe(0)
+
+  output = ''
+  const reported: { code?: string; fix?: string }[] = []
+  expect(await runBuild({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out: join(demo.root, 'strict-output'),
+    requireRegisteredContent: true }, text => { output += text }, { onErrors: errors => reported.push(...errors) })).toBe(1)
+  expect(output).toContain('CONTENT_NOT_REGISTERED')
+  expect(output).toContain('content/orphan.md')
+  expect(reported.find(error => error.code === 'CONTENT_NOT_REGISTERED')?.fix).toContain('Register the page in manual.yaml under cloud_pages')
+})
+
+it('accepts a declared transform fragment and ignores hidden files when the validating check is on', async () => {
+  const marked = `# createCollection()
+
+Creates a collection.
+
+- **external_source** (*string*) -
+
+    <!-- doc:block:start id="demo-anchor" -->
+    The external source path.
+    <!-- doc:block:end id="demo-anchor" -->
+`
+  const manual = `schema_version: 1
+source:
+  dir: ${sourceDir}
+publish:
+  manual: node
+transforms:
+  Collections/createCollection.md:
+    - operation: add
+      position: after
+      target:
+        block: demo-anchor
+      content:
+        file: create-collection-schemes.md
+`
+  const demo = await createManualDemo(await temp('manual-registered-content-'), {
+    upstream: { 'Collections/createCollection.md': marked },
+    manual,
+    cloud: { 'create-collection-schemes.md': 'On Zilliz Cloud, external_source accepts two schemes.\n', '.gitkeep': '' },
+  })
+  expect(await runLock({ fromFork: false, sharedDocs: demo.sharedDocs, repo: demo.repo }, () => {})).toBe(0)
+  let output = ''
+  expect(await runBuild({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out: demo.out,
+    requireRegisteredContent: true }, text => { output += text })).toBe(0)
+  expect(output).not.toContain('CONTENT_NOT_REGISTERED')
+})
+
 it('fails closed on cloud content that is missing or empty of headings', async () => {
   const manual = `schema_version: 1
 source:
