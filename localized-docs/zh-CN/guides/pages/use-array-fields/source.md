@@ -16,13 +16,15 @@ Array 类型的字段用于存放相同数据类型的一组元素。如下示�
 
 ## 相关限制\{#limits}
 
-- **默认值与空值**：Array 字段不支持设置默认值。但是您可以将 `nullable` 设置为 `True` 来允许元素为空值。具体可参考[Nullable 和默认值](./nullable-fields)。
+- **默认值与空值**：Array 字段不支持默认值。但是，您可以将 `nullable` 属性设置为 `True`，以允许空值。详情请参考 [Nullable 与默认值](./nullable-fields)。
 
-- **数据类型**：Array 字段内所有元素的数据类型必须相同。您可以通过设置 `element_type` 参数来指定元素的数据类型。如果您将 `element_type` 设置为 `VARCHAR`，您还需要为元素设置 `max_length` 参数来指定元素的最大长度。
+- <strong>数据类型：</strong> Array 字段中的所有元素必须具有相同的数据类型，具体类型由 `element_type` 参数定义。当 `element_type` 设置为 `VARCHAR` 时，您还必须指定 `max_length`，它定义了每个数组元素允许的最大字节数。`element_type` 接受 Zilliz Cloud 支持的任何标量数据类型，但 `JSON` 除外。对于 `element_type=STRUCT`，请使用 StructArray 字段并提供 `struct_schema`；详情请参考 [StructArray](./create-struct-array)。顶层 Array 字段不能包含向量或嵌套数组，其元素也不能单独为空值；这些形式仅适用于 StructArray 字段内的子字段。
 
-- **Array 容量**：Array 字段中元素的数量需要小于或等于创建该字段时通过 `max_capacity` 定义的最大容量。该值的取值范围为 **1** 至 **4096**。
+- **Array 容量**：Array 字段中的元素数量必须小于或等于创建 Array 时由 `max_capacity` 指定的最大容量。该值必须大于 0，且不得超过 `proxy.maxArrayCapacity`，其默认值为 **4096**。
 
-- **字符串处理**：当 Array 字段中的元素为字符串时，Milvus 会在搜索和查询时保持原样，不会进行转义操作。例如，`'a"b'`, `"a'b"`, `'a\'b'`, and `"a\"b"` 会原样存取，而 `'a'b'` and `"a"b"` 则会被当作非法字符串处理。
+- **文本匹配**：`TEXT_MATCH`、`TEXT_MATCH_FUZZY` 和 `PHRASE_MATCH` 仅支持 `VARCHAR` 和 `TEXT` 字段；将它们应用于 Array 字段会返回错误。`enable_analyzer` 和 `enable_match` 对 Array 字段不生效。有关文本匹配的详情，请参考 [文本匹配](./text-match)。
+
+- **字符串处理**：Array 字段中的字符串值按原样存储，不进行语义转义或转换。例如，`'a"b'`、`"a'b"`、`'a\'b'` 和 `"a\"b"` 会按输入原样存储，而 `'a'b'` 和 `"a"b"` 会被视为无效值。
 
 ## 添加 Array 字段\{#add-array-field}
 
