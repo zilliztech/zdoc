@@ -77,12 +77,6 @@ module.exports = [
       },
       {
         "type": "doc",
-        "id": "api/cpp/cpp/Authentication/Authentication-PrivilegeGroupInfo",
-        "label": "PrivilegeGroupInfo",
-        "key": "doc:api/cpp/cpp/Authentication/authentication-privilegegroupinfo"
-      },
-      {
-        "type": "doc",
         "id": "api/cpp/cpp/Authentication/Authentication-RemovePrivilegesFromGroup",
         "label": "RemovePrivilegesFromGroup()",
         "key": "doc:api/cpp/cpp/Authentication/authentication-removeprivilegesfromgroup"
@@ -101,12 +95,6 @@ module.exports = [
       },
       {
         "type": "doc",
-        "id": "api/cpp/cpp/Authentication/Authentication-RoleDesc",
-        "label": "RoleDesc",
-        "key": "doc:api/cpp/cpp/Authentication/authentication-roledesc"
-      },
-      {
-        "type": "doc",
         "id": "api/cpp/cpp/Authentication/Authentication-UpdatePassword",
         "label": "UpdatePassword()",
         "key": "doc:api/cpp/cpp/Authentication/authentication-updatepassword"
@@ -116,12 +104,6 @@ module.exports = [
         "id": "api/cpp/cpp/Authentication/Authentication-UpdateUser",
         "label": "UpdateUser()",
         "key": "doc:api/cpp/cpp/Authentication/authentication-updateuser"
-      },
-      {
-        "type": "doc",
-        "id": "api/cpp/cpp/Authentication/Authentication-UserDesc",
-        "label": "UserDesc",
-        "key": "doc:api/cpp/cpp/Authentication/authentication-userdesc"
       },
       {
         "type": "doc",
@@ -153,12 +135,6 @@ module.exports = [
         "id": "api/cpp/cpp/Client/Client-Connect",
         "label": "Connect()",
         "key": "doc:api/cpp/cpp/Client/client-connect"
-      },
-      {
-        "type": "doc",
-        "id": "api/cpp/cpp/Client/Client-ConnectParam",
-        "label": "ConnectParam",
-        "key": "doc:api/cpp/cpp/Client/client-connectparam"
       },
       {
         "type": "doc",
@@ -198,12 +174,6 @@ module.exports = [
       },
       {
         "type": "doc",
-        "id": "api/cpp/cpp/Client/Client-RetryParam",
-        "label": "RetryParam",
-        "key": "doc:api/cpp/cpp/Client/client-retryparam"
-      },
-      {
-        "type": "doc",
         "id": "api/cpp/cpp/Client/Client-SetRetryParam",
         "label": "SetRetryParam()",
         "key": "doc:api/cpp/cpp/Client/client-setretryparam"
@@ -231,12 +201,6 @@ module.exports = [
         "id": "api/cpp/cpp/Client/Client-Session",
         "label": "Session()",
         "key": "doc:api/cpp/cpp/Client/client-session"
-      },
-      {
-        "type": "doc",
-        "id": "api/cpp/cpp/Client/Client-TelemetryConfig",
-        "label": "TelemetryConfig",
-        "key": "doc:api/cpp/cpp/Client/client-telemetryconfig"
       }
     ]
   },
@@ -256,12 +220,6 @@ module.exports = [
         "id": "api/cpp/cpp/Collections/Collections-AddCollectionFunction",
         "label": "AddCollectionFunction()",
         "key": "doc:api/cpp/cpp/Collections/collections-addcollectionfunction"
-      },
-      {
-        "type": "doc",
-        "id": "api/cpp/cpp/Collections/Collections-AliasDesc",
-        "label": "AliasDesc",
-        "key": "doc:api/cpp/cpp/Collections/collections-aliasdesc"
       },
       {
         "type": "doc",
@@ -298,12 +256,6 @@ module.exports = [
         "id": "api/cpp/cpp/Collections/Collections-CollectionDesc",
         "label": "CollectionDesc",
         "key": "doc:api/cpp/cpp/Collections/collections-collectiondesc"
-      },
-      {
-        "type": "doc",
-        "id": "api/cpp/cpp/Collections/Collections-CollectionInfo",
-        "label": "CollectionInfo",
-        "key": "doc:api/cpp/cpp/Collections/collections-collectioninfo"
       },
       {
         "type": "doc",
@@ -391,12 +343,6 @@ module.exports = [
       },
       {
         "type": "doc",
-        "id": "api/cpp/cpp/Collections/Collections-Function",
-        "label": "Function",
-        "key": "doc:api/cpp/cpp/Collections/collections-function"
-      },
-      {
-        "type": "doc",
         "id": "api/cpp/cpp/Collections/Collections-GetCollectionStats",
         "label": "GetCollectionStats()",
         "key": "doc:api/cpp/cpp/Collections/collections-getcollectionstats"
@@ -418,12 +364,6 @@ module.exports = [
         "id": "api/cpp/cpp/Collections/Collections-ListCollections",
         "label": "ListCollections()",
         "key": "doc:api/cpp/cpp/Collections/collections-listcollections"
-      },
-      {
-        "type": "doc",
-        "id": "api/cpp/cpp/Collections/Collections-LoadState",
-        "label": "LoadState",
-        "key": "doc:api/cpp/cpp/Collections/collections-loadstate"
       },
       {
         "type": "doc",
@@ -911,12 +851,6 @@ module.exports = [
         "id": "api/cpp/cpp/Vector/Vector-Upsert",
         "label": "Upsert()",
         "key": "doc:api/cpp/cpp/Vector/vector-upsert"
-      },
-      {
-        "type": "doc",
-        "id": "api/cpp/cpp/Vector/Vector-FunctionChain",
-        "label": "FunctionChain",
-        "key": "doc:api/cpp/cpp/Vector/vector-functionchain"
       }
     ]
   }

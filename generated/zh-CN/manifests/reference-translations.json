@@ -123,10 +123,14 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-PrivilegeGroupInfo.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Authentication/Authentication-PrivilegeGroupInfo.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "7005e86b2b8cb16dd780c3fbab0f326913683ed0430eef60afa2b2794d0660fb",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "46d88490825c4ea78f171ec5179f5dade278843029323a04cdb5e57e2502120c",
-      "status": "translated"
+      "status": "retired",
+      "retirementEvidence": {
+        "kind": "checkpoint-deletion",
+        "checkpointSha": "f8c142af2454ba06516d5b6df8d9a8b766f096a1"
+      }
     },
     {
       "manual": "cpp",
@@ -168,10 +172,14 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-RoleDesc.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Authentication/Authentication-RoleDesc.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "2c45c4db1ed781b3329a7296ebb5255014df25cc9bb1db32a10f5a1d68e2998e",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "a97a421c3a397380fc06714243ad8556807be937b1a3ca7c203bdf905efba313",
-      "status": "translated"
+      "status": "retired",
+      "retirementEvidence": {
+        "kind": "checkpoint-deletion",
+        "checkpointSha": "f8c142af2454ba06516d5b6df8d9a8b766f096a1"
+      }
     },
     {
       "manual": "cpp",
@@ -195,10 +203,14 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-UserDesc.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Authentication/Authentication-UserDesc.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "1fc6c962586ae05fc425e92224f6cf6ea1e2d41a216ee0bee8d4f3bb1f5db18e",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "0f9172b7605a774952e5f8003033a256aa75bac6c505431844ab153d9a140337",
-      "status": "translated"
+      "status": "retired",
+      "retirementEvidence": {
+        "kind": "checkpoint-deletion",
+        "checkpointSha": "f8c142af2454ba06516d5b6df8d9a8b766f096a1"
+      }
     },
     {
       "manual": "cpp",
@@ -222,10 +234,14 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-ConnectParam.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Client/Client-ConnectParam.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "c6baa44addd8c75152528a4ab419ba9feb9a01da4f82e08e818468d82a1744ce",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "b711a4b87b0f67fe4e04fbafba22203bc48d014838969b482fa8a8dd441b7491",
-      "status": "translated"
+      "status": "retired",
+      "retirementEvidence": {
+        "kind": "checkpoint-deletion",
+        "checkpointSha": "f8c142af2454ba06516d5b6df8d9a8b766f096a1"
+      }
     },
     {
       "manual": "cpp",
@@ -294,10 +310,14 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-RetryParam.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Client/Client-RetryParam.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "3f870ff99143ece067d4dde93dcafaab4317fa6546348a2c9e5a50bdd73847f1",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "b43380aaf91f50b7de20e243ffaec4cf0894cc4f783acd3b8462b46822d86baa",
-      "status": "translated"
+      "status": "retired",
+      "retirementEvidence": {
+        "kind": "checkpoint-deletion",
+        "checkpointSha": "f8c142af2454ba06516d5b6df8d9a8b766f096a1"
+      }
     },
     {
       "manual": "cpp",
@@ -330,10 +350,14 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-TelemetryConfig.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Client/Client-TelemetryConfig.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "0dfc14ae31211821e067fc541ce3dc8b247df40e205dcc45ac2292e30712268d",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "2cdfc8ce6601807e1d2ffa69814a7cbe20c2d6bf7e74df7cc67fdf6f41a974a9",
-      "status": "translated"
+      "status": "retired",
+      "retirementEvidence": {
+        "kind": "checkpoint-deletion",
+        "checkpointSha": "f8c142af2454ba06516d5b6df8d9a8b766f096a1"
+      }
     },
     {
       "manual": "cpp",
@@ -384,10 +408,14 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AliasDesc.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-AliasDesc.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "0a0c6a0017cb1012f7905baa9fc57498b7f7aafa4945adddf15461276d632804",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "f6ac5e4466dbfa827b842f138e85dcb69c84903c1317d6ee08d347f4f282929c",
-      "status": "translated"
+      "status": "retired",
+      "retirementEvidence": {
+        "kind": "checkpoint-deletion",
+        "checkpointSha": "f8c142af2454ba06516d5b6df8d9a8b766f096a1"
+      }
     },
     {
       "manual": "cpp",
@@ -447,10 +475,14 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-CollectionInfo.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-CollectionInfo.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "e815bb14dc4f7d4c0407c3b2c9ec711e18f884661606c1bbbd15d34835ce9ffe",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "5f6af7a8724330192799844b72b9642a67b06b7dc9c4ac8ed0cf84d0ebe70817",
-      "status": "translated"
+      "status": "retired",
+      "retirementEvidence": {
+        "kind": "checkpoint-deletion",
+        "checkpointSha": "f8c142af2454ba06516d5b6df8d9a8b766f096a1"
+      }
     },
     {
       "manual": "cpp",
@@ -600,10 +632,14 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-Function.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-Function.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "69a1d896e851b64c1c60c326dd95430fa78d2399bcdc7fc050a128c035e5b423",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "ef7e903667cb8e1dc90186b6d4af172668912a65c4568911513283e96e34ee16",
-      "status": "translated"
+      "status": "retired",
+      "retirementEvidence": {
+        "kind": "checkpoint-deletion",
+        "checkpointSha": "f8c142af2454ba06516d5b6df8d9a8b766f096a1"
+      }
     },
     {
       "manual": "cpp",
@@ -654,10 +690,14 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-LoadState.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-LoadState.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "373c14d75c23ad90bd27ea18ec6fcb88e01aca3998b4f400ce602ec2a7152955",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "4e28dab59c52842e7cb65d1ee1731495a90da6b2e63d4d81014e608087803fa0",
-      "status": "translated"
+      "status": "retired",
+      "retirementEvidence": {
+        "kind": "checkpoint-deletion",
+        "checkpointSha": "f8c142af2454ba06516d5b6df8d9a8b766f096a1"
+      }
     },
     {
       "manual": "cpp",
@@ -1194,10 +1234,14 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-FunctionChain.md",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/Vector-FunctionChain.md",
-      "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
-      "sourceHash": "15e39902d7fb4be9a6f8c4a165965e373a2a593bfc3e5b9b494904b1d7f37276",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "32c372f2be17efcc8be1f83104a2a5994c57fac8f85d72806972af1590c314f4",
-      "status": "translated"
+      "status": "retired",
+      "retirementEvidence": {
+        "kind": "checkpoint-deletion",
+        "checkpointSha": "f8c142af2454ba06516d5b6df8d9a8b766f096a1"
+      }
     },
     {
       "manual": "cpp",
@@ -3408,7 +3452,7 @@
       "manual": "java",
       "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-EmbeddingList/v2-EmbeddingList-getData.md",
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-Collections/v2-Collections-EmbeddingList/v2-EmbeddingList-getData.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "aa714c3e89363aae570eb64eb179bbfde1cd050334a87562a7210c7fff9a58dc",
       "status": "retired",
@@ -3421,7 +3465,7 @@
       "manual": "java",
       "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-EmbeddingList/v2-EmbeddingList-getPlaceholderType.md",
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-Collections/v2-Collections-EmbeddingList/v2-EmbeddingList-getPlaceholderType.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "3b3e4fbe7dbad0e90b6f462c737f7e791a7bdc798c29a03a66a44a963b24ba62",
       "status": "retired",
@@ -3479,7 +3523,7 @@
       "manual": "java",
       "sourcePath": "content/en/reference/api/java/java/v2/v2-Collections/v2-Collections-StructFieldSchema/v2-StructFieldSchema-addField.md",
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-Collections/v2-Collections-StructFieldSchema/v2-StructFieldSchema-addField.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "d456fd7a296b818c7e71aac0d4ee2e219b37e38235a0d1d6f0909c1412e6ef23",
       "status": "retired",
@@ -6579,7 +6623,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport-BulkImport/DataImport-BulkImport.md",
       "targetPath": "content/zh-CN/reference/api/python/python/DataImport/DataImport-BulkImport/DataImport-BulkImport.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "130aa76e6d245c9bb67c2e55d4ec3b14a4f3e007aed0538175456db99401a474",
       "status": "retired"
@@ -6687,7 +6731,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/DataImport/DataImport.md",
       "targetPath": "content/zh-CN/reference/api/python/python/DataImport/DataImport.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "6aea95ed0213b4d8988da272af761a2d2d2bdc720f8c6b0dbe417ecd40846075",
       "status": "retired"
@@ -7200,7 +7244,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/EmbeddingModels/EmbeddingModels.md",
       "targetPath": "content/zh-CN/reference/api/python/python/EmbeddingModels/EmbeddingModels.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "c1e2aa0a7e6dc757e7bf5aefaf8544ea115e357bce49f58906a94d06149a8bb3",
       "status": "retired"
@@ -7398,7 +7442,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Authentication/MilvusClient-Authentication.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Authentication/MilvusClient-Authentication.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "ad9c6a33da5debea78d02130fb18e5f0323d9c22ea50479015dd4a4947331611",
       "status": "retired"
@@ -7443,7 +7487,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Client/MilvusClient-Client.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Client/MilvusClient-Client.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "509d738c9b7358c4d1d3ccb79d189ae038e3e34ad7c97c1e33f85fdd82d4449a",
       "status": "retired"
@@ -7461,7 +7505,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-add_field_1.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-add_field_1.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "c137362f06c611dbac57cc770845051954b831632507485b12b49a5f5df7e3d0",
       "status": "retired"
@@ -7479,7 +7523,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-construct_from_dict_1.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-construct_from_dict_1.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "dbab9622841a54d7ebb08f7741ff9fe47242afd8a7eed25faf84e7fa35699d23",
       "status": "retired"
@@ -7506,7 +7550,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-to_dict_1.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-to_dict_1.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "80d992ed00e1327b7fc4512e1b4adfb37f72421ed2c193464ec8c5867dd97b0b",
       "status": "retired"
@@ -7524,7 +7568,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-verify_1.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-CollectionSchema/CollectionSchema-verify_1.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "058d0eb78cedeb6433c464296334a202f195df750026a924ad05fc8391fe5ea8",
       "status": "retired"
@@ -7803,7 +7847,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Collections/MilvusClient-Collections.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/MilvusClient-Collections.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "04358cd5c786aa8be68870b6c062cfb79416ea6aec7ab5a5c26f3444ea6f286f",
       "status": "retired"
@@ -7884,7 +7928,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Database/MilvusClient-Database.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Database/MilvusClient-Database.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "c5b09d448dc19ac9909c618728a2b7f39a1d853b5d6a6bf36ce242a20a561564",
       "status": "retired"
@@ -8037,7 +8081,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-LexicalHighlighter.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-LexicalHighlighter.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "9b46710302d5faeb297258b11ce0fbf7f2ebcc5599f07bb708899b9488ab8d89",
       "status": "retired",
@@ -8050,7 +8094,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-SemanticHighlighter.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-SemanticHighlighter.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "1180983687c30d19f0190d54cc59d92682af20b6f5812923e6b32c3997279650",
       "status": "retired",
@@ -8063,7 +8107,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-with_query.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Highlighter/Highlighter-with_query.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "956efd4a5b9d6b2bafd1ed33a2d856b7ddd90877d725aa58d100010ea9ee0414",
       "status": "retired",
@@ -8310,7 +8354,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Management/MilvusClient-Management.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/MilvusClient-Management.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "494b67239a5baf614e6e669da47b300374d1ad95bc4ed5d229129cc252ef100b",
       "status": "retired"
@@ -8319,7 +8363,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Partitions/MilvusClient-Partitions.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Partitions/MilvusClient-Partitions.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "2d9d03b4dd1f866ce8203994502eee2c8897e5763f3a326673afa7804c7fadee",
       "status": "retired"
@@ -8580,7 +8624,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-Vector.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Vector/MilvusClient-Vector.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "7bd630007fbacf6f0f09d7c1679279e01abef39946363e81155429aab7bcf9cf",
       "status": "retired"
@@ -8652,7 +8696,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-GroupBy.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-GroupBy.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "88a1ad091fb0804b012ff3e964ea89da5319f19d8831d4401e1a9488b8791bdd",
       "status": "retired"
@@ -8760,7 +8804,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/MilvusClient.md",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "1f7dc2489b42721642ad815841f57923539298699f183692e81fa340028224da",
       "status": "retired"
@@ -9030,7 +9074,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-add_field.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-add_field.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "3e7016262651c276c588f4c9488a009d2a3856fbdd0562456e5ab94d8f881888",
       "status": "retired"
@@ -9039,7 +9083,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-construct_from_dict.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-construct_from_dict.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "478e9a5c0944325a869aca38a48310b9b046e66d94937f48876d65ce0f2d754f",
       "status": "retired"
@@ -9057,7 +9101,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-to_dict.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-to_dict.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "17e27962c7d6553dfa3ae1056bf53a06b3620b6ef3451187afe380bd30bf2d69",
       "status": "retired"
@@ -9075,7 +9119,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-verify.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-CollectionSchema/CollectionSchema-verify.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "67bc3f1cf8bfd229fe0ea106691f673f0fb08c21e7d5ba685c50b0742c3adeae",
       "status": "retired"
@@ -9174,7 +9218,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-FieldSchema/FieldSchema-construct_from_dict.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-FieldSchema/FieldSchema-construct_from_dict.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "8a97b08fbe66d89defadfa18d5742733904564086b324608dbfbd77e158922e3",
       "status": "retired"
@@ -9183,7 +9227,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-FieldSchema/FieldSchema-to_dict.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-FieldSchema/FieldSchema-to_dict.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "ce5900e93f9aae81b21667a5d57f391f2981d0db4e101ab8d5e2ae63ad6d67dd",
       "status": "retired"
@@ -9192,7 +9236,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-FieldSchema/ORM-FieldSchema.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-FieldSchema/ORM-FieldSchema.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "95fabbacaf6cf16315e8e516382a925c803308542193bd7b23f9a065e5fc7a8c",
       "status": "retired"
@@ -9399,7 +9443,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-db/ORM-db.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-db/ORM-db.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "fb44ba6b1e6a73202ea1f3bc75daba6555859e7aae4d3b7b6c916189b51e44bb",
       "status": "retired"
@@ -9444,7 +9488,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM-utility/ORM-utility.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-utility/ORM-utility.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "17387a8286f74d0a918f5806ca325025d64f138f82750ce3d520dc92caaf9215",
       "status": "retired"
@@ -9840,7 +9884,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/ORM/ORM.md",
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "a2f006f70b0f17f7415f6220e807d0966e533935dba85928adb8c787077cf746",
       "status": "retired"
@@ -9939,7 +9983,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/Rerankers/Rerankers.md",
       "targetPath": "content/zh-CN/reference/api/python/python/Rerankers/Rerankers.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "b6aff6cfcfd8a162c9ef6e0c15e11116c56f1e96351db54e77052c0338e3e06b",
       "status": "retired"
@@ -10011,7 +10055,7 @@
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/Volume/Volume.md",
       "targetPath": "content/zh-CN/reference/api/python/python/Volume/Volume.md",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "targetHash": "ddced0133fe734e05b9baf6b723a2818c57888830bd16976eb999dde9103e7c4",
       "status": "retired"
@@ -11385,13 +11429,266 @@
       "status": "translated"
     }
   ],
-  "pendingRecords": [],
+  "pendingRecords": [
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-AddPrivilegesToGroup.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Authentication/Authentication-AddPrivilegesToGroup.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "3f7973f9ea8cc46628a6f71093e9a3a82fa733a27ec91564cf1ac2daba9db805"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-CreatePrivilegeGroup.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Authentication/Authentication-CreatePrivilegeGroup.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "51cdd9a3b3c33acb1f53c212a5979a74c9ba64786e0857367ccbfc33e7ff951c"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-CreateRole.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Authentication/Authentication-CreateRole.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "70663fa3a3bf9cd1e23488a68cc59524e8b9182ae4ea151b31fc6bec1a788b94"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-DropPrivilegeGroup.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Authentication/Authentication-DropPrivilegeGroup.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "c246ec6fd29187f3b0f19336230ba9967b7ad0c8876381c1be6db8340a076130"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-CacheConfig.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Client/Client-CacheConfig.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "d9fa6ae715caee991351be3391603ab87535ecff80be6535c67c34bc4a3e2492"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-MilvusClientV2Session.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Client/Client-MilvusClientV2Session.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "fdbd0892bbc62898bd656ddb62519edcad9a19e5d64eb8156390c976d8e73598"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-Status.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Client/Client-Status.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "d32c5f34fefa6613845a6b0434f790d3bc22a63a996b5de2e560d7b6dbf8c87c"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-BoostRerank.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Function/Function-BoostRerank.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "b6bcf5d5965ab94625d29fd01763e8f6cf9f2db8718818568404eb10ffc379f0"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-DecayRerank.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Function/Function-DecayRerank.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "5e3000f61d3fec27f5ce9fd72c945c6405df30079068fccc7e38eec347ea3605"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-Function.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Function/Function-Function.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "7b434559140bc6ae68042626413e065acf24cb782b50512db9d4b533c898369f"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-ModelRerank.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Function/Function-ModelRerank.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "7f3058710cbc2e07ef1a30cf1751542fb6e151afab5d5e53c9c762916497d7f0"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-RRFRerank.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Function/Function-RRFRerank.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "32ad52549364b91852b98a42a709d6548b1c981da3ba202db554f8c6a4edbb74"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-WeightedRerank.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Function/Function-WeightedRerank.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "4351ca1436185b88af1934ca927b8cee36e80785481f781efb43883d703e1495"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/DataImport/DataImport-BulkImportConfig.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/DataImport/DataImport-BulkImportConfig.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "5e7da4cc9ba7499f288b3ece56ef7b95e6733b81ccb2b7273f9f617fdeaba7d4"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/DataImport/DataImport-BulkImportResponse.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/DataImport/DataImport-BulkImportResponse.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "871fe4de071378658123528f06b0ce642261b4482b080f400e755121ecdab6db"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-CompactionPlan.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-CompactionPlan.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "5a38375189e0a8db11b8f2ce2f0193f3a89a3002e612b8f7fe31c48be5199d88"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-CompactionStateCode.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-CompactionStateCode.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "174e3f08ebcdd114af678c609e309f8b368bc62a49d564a661ded50c1ab294f8"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-IndexParam.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-IndexParam.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "b95f232159ff7214272bff4e0c54781a4623d0a8531afd84bebfe11996076dcc"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-IndexStateCode.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-IndexStateCode.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "1e65103841e69c9c0386d240df85f3f78aedc20c52620491119286dc9b829d3d"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionJobInfo.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionJobInfo.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "667254bad65787a096041cfd9a27c5ac5eb77195b3cc032bc05547c385f85767"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionStateCode.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionStateCode.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "6611579b7a8d8355286551fc76241a88d2b642e3df0b684ab54c5903fce77ed8"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "0cb09628e60b6c8bb1f054002d3c3ff59954aa910ccee90af2a9b215506b7359"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshotStateCode.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshotStateCode.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "780d2f26ca07510062a4c7234fa151a482a529dc61cfa62b5663640ec611e87d"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChain.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChain.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "36ee3a4726a1887c20f25197e813cdb817f374762905d805a66170603d1ed452"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainColumnRef.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainColumnRef.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "a03394da5214ed8fbf82e613745ab6446e91b9db5ed85b58d13e671d78611a8c"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainExpr.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainExpr.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "d3f1f71f867fa4c1e902c83efc748f1a0d54105fb4906076a82ab4fa43c3ee2a"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainExprArg.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainExprArg.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "7d7148df375b696e1d1e41fb1d193ca9871883640dae8e61198aa6f604027ead"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainOp.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainOp.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "6aadf76161ea8f654daabbd9e5da8606cb3bfcbde85fe80b2e4dfcd7b1153e03"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainStage.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainStage.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "b27079e06cca76f93ed805c78814acec1293e8b7d6c9d98df9ad179c912a30bd"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Highlighter/Highlighter-Highlighter.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/Highlighter/Highlighter-Highlighter.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "d7cdac11256bd52e2af9bdf2f464dda91c84fa74efdd01d8e0e1f2c74d92f729"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Highlighter/Highlighter-LexicalHighlighter.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/Highlighter/Highlighter-LexicalHighlighter.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "d7752b72847f0859bfe989b501b452fc9aaed1962c7164e6456fca0abf08aeb3"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Highlighter/Highlighter-SemanticHighlighter.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/Highlighter/Highlighter-SemanticHighlighter.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "ca547ca8ff24ab0c1c301ef4d1b5ffcf0b24d7b1a18422e58ab4e92dcf702db7"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-EmbeddingList.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/Vector-EmbeddingList.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "5e42a16d88faba05ae280b20855913810446addb7dc367c4a584332a6013a0af"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-FieldData.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/Vector-FieldData.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "94abd454d7ede16614b3d9daac47a68d4dfdab550d1800db1d8c5830497db12f"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-FunctionScore.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/Vector-FunctionScore.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "53d1b0e2051e87c4b05de6b8ab46fc27c21938d920074bd138d31fd2623883c8"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-SearchAggregation.md",
+      "targetPath": "content/zh-CN/reference/api/cpp/cpp/Vector/Vector-SearchAggregation.md",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
+      "sourceHash": "0becd0d1715a5097cd182962ff6b9b0dcfc420b72b6f5b6762a8c0aa1af8b5f0"
+    }
+  ],
   "languageExcludedRecords": [
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/grant-role-to-group-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/grant-role-to-group-v2.mdx",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "9761d07e89f0b1cb13c798162cc0144cdc259d6bdb4f23fae094e3c0f218b30c",
       "locale": "zh-CN",
       "reason": "x-include-langs"
@@ -11400,7 +11697,7 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-group-members-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-group-members-v2.mdx",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e49efd2a5a5e2775aabc3e38399556f3cea34e58ad8916ff47c31014dba18ded",
       "locale": "zh-CN",
       "reason": "x-include-langs"
@@ -11409,7 +11706,7 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-group-roles-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-group-roles-v2.mdx",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "645cba1fc3b90affb5aa3c8fb2694c8ca744d3c1ec33eaedad9ef7edd2533a42",
       "locale": "zh-CN",
       "reason": "x-include-langs"
@@ -11418,7 +11715,7 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-groups-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-groups-v2.mdx",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "38130206a68e64ca67fd40dcc76ac6f18d391e335ec114c22ca7d20653faee46",
       "locale": "zh-CN",
       "reason": "x-include-langs"
@@ -11427,7 +11724,7 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/revoke-role-from-group-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/revoke-role-from-group-v2.mdx",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "e3718a17f6fc48473bad5b1dcffe09e0512bc2b32da5b9269c738bf023068d3e",
       "locale": "zh-CN",
       "reason": "x-include-langs"
@@ -11436,7 +11733,7 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/project-operations-v2/upgrade-project-v2.mdx",
       "targetPath": "content/zh-CN/reference/api/restful/restful/v2/control-plane/project-operations-v2/upgrade-project-v2.mdx",
-      "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
       "sourceHash": "fa1bc51dd1e7eb0fcaef8f13d26959ffad80e7fc55213cde2994fdae53053c99",
       "locale": "zh-CN",
       "reason": "x-include-langs"

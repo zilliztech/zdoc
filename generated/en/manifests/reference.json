@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "873b580a6f35abc35c892864875aef9a172db16c",
+  "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
   "records": [
     {
       "manual": "cli",
@@ -784,708 +784,833 @@
     },
     {
       "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-AddPrivilegesToGroup.md",
+      "sourceHash": "3f7973f9ea8cc46628a6f71093e9a3a82fa733a27ec91564cf1ac2daba9db805"
+    },
+    {
+      "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-AlterRole.md",
-      "sourceHash": "4e751a55b10c35a31c9a22e394dd12fab6e24089481be9abb4612d01b14abcf3"
+      "sourceHash": "6eacffa5f8e0d190ad98090347a81473c672ddba893328d13814519e3a23e812"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-CreatePrivilegeGroup.md",
+      "sourceHash": "51cdd9a3b3c33acb1f53c212a5979a74c9ba64786e0857367ccbfc33e7ff951c"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-CreateRole.md",
+      "sourceHash": "70663fa3a3bf9cd1e23488a68cc59524e8b9182ae4ea151b31fc6bec1a788b94"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-CreateUser.md",
-      "sourceHash": "52e16da0bba2e0d1f8e9e085ea0ff2eb4af3ad23e225290553f1d53a8d399e77"
+      "sourceHash": "b441695ba1a9d482bf9c2b8c12eb83a1af4489bf6cd3feb3b7411edd4714d7c7"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-DescribeRole.md",
-      "sourceHash": "76188f42d8d5625bb431fcf3d4cfff025fd6e4c6ec1a7826acace7e6cd0d6231"
+      "sourceHash": "d5044b97b2e20898505614a92be9b1272a3678a061369002a4e5d6f33ae08fa2"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-DescribeUser.md",
-      "sourceHash": "00a1d2ffc9558f257ab5b3560f722366555f40f05b3fae602be36648ab3d64b1"
+      "sourceHash": "2417406da9e95f53a16c10fced8a8314f608cb84f8bf79d6ec9e455ff100d082"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-DropPrivilegeGroup.md",
+      "sourceHash": "c246ec6fd29187f3b0f19336230ba9967b7ad0c8876381c1be6db8340a076130"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-DropRole.md",
-      "sourceHash": "c607cde31c694b15ea1260cf59fed1e846cb00a3ee8f9635784071dd88c583b1"
+      "sourceHash": "7883706df82686cdddc05c0c119efe6c23a7831446104e679a78cfc931bb93ba"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-DropUser.md",
-      "sourceHash": "54370a0a189aeea17708f30ae290f4dd331f5cf9ef647724d988d29621987387"
+      "sourceHash": "ec3398176ca155952e9da26a9e138c20c97e8f708f10248900ebcc77ed53c1ba"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-GrantPrivilege.md",
-      "sourceHash": "88c30fe37de72d2279b67e572dab619e8b8dc0d2a3307441e94be90ceae413cb"
+      "sourceHash": "5ca9a29176d54cf41979c65d9ec898d22777cfb62b9a237d9ff9ecd19254de3e"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-GrantPrivilegeV2.md",
-      "sourceHash": "51bb42b32538c816b68cb4ff9613861f3d371ee4e7edaed1491e97c761d58906"
+      "sourceHash": "76624435ffdcbcb667397dc3c7c8be7b48dd0a2d01c2998605828669645bc785"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-GrantRole.md",
-      "sourceHash": "f59e4b7b4d055af35d084d8c9d2720b060fec0a86804d4f192f1bbd2641beff5"
+      "sourceHash": "e795d12a80a79cd22f006109ab1a597a467299beba49fa117c57b4f788aaa671"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-ListPrivilegeGroups.md",
-      "sourceHash": "24035fe10c26ede5eb781673264ae842443c4ad7713095c25eab9a876bff0dfa"
+      "sourceHash": "eb5ae720e3dd689fecab76daeb050684e1986b7b92a07b0522baf2e4c616abdd"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-ListRoles.md",
-      "sourceHash": "cb6abd662c9e701385e8db00491beb73c07d2de0de1237e47b832dacd9033bb5"
+      "sourceHash": "bf5c474ff1c5589cc6353825495b3bc8f98c4e5962093305fe426abd82072e95"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-ListUsers.md",
-      "sourceHash": "87fd7b4c33705232815d021875219d1fc61c563cf7a5e40716ef1eb46e9a3545"
-    },
-    {
-      "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-PrivilegeGroupInfo.md",
-      "sourceHash": "7005e86b2b8cb16dd780c3fbab0f326913683ed0430eef60afa2b2794d0660fb"
+      "sourceHash": "67fe88f2be3a5eb90219f60ac0b246d743236334c5ac94b8ed60e89df29ad344"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-RemovePrivilegesFromGroup.md",
-      "sourceHash": "c520e19ab06c2b8962a54ba3d95d217180ca1d4e785285c4ba39e876b85080e6"
+      "sourceHash": "9af67aa8ea00ea8c5453802a304eead11df4f2320cfa7114d7232da864a1b406"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-RevokePrivilege.md",
-      "sourceHash": "e17a4e117b4898fc9239c69ed8ff5b01a0d871269cc3027eb20cf5fcc1a96201"
+      "sourceHash": "c7cda7e00cc8694798289c22dab207a829bfb0ea7488b961673f8bab4a3e5570"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-RevokePrivilegeV2.md",
-      "sourceHash": "044a5479f07ceb6946e79c6c7f8f3ac6e794d3d2ca63c72121d517b23013270c"
+      "sourceHash": "4a6727c741ddf63c966c48aacb5c8bf34db8ac0f637bcc47fbe57630a875bc55"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-RevokeRole.md",
-      "sourceHash": "4800669b04c9b9f171611eef6a414f5ad54bc047bf53d8cc4a6f54a2becb24a0"
-    },
-    {
-      "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-RoleDesc.md",
-      "sourceHash": "2c45c4db1ed781b3329a7296ebb5255014df25cc9bb1db32a10f5a1d68e2998e"
+      "sourceHash": "5b2bbd166e6169933400a3d5a92420131b2deb7cd55022cf142e52bd2b3ea687"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-UpdatePassword.md",
-      "sourceHash": "99c5b5fd861b8fa2067c3c8b152cf571f80ae6df21d57821d85d1ec1120a1535"
+      "sourceHash": "b5bf307c1f321c92e45fec4a73370c91b09fb2271b27807b3364231c08119253"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-UpdateUser.md",
-      "sourceHash": "3560789bc2ac7590e9c0aba133ab5ffa5c59e52cf071c816f1d231d51579273b"
+      "sourceHash": "adce4c56e8c20c2e83e1c77264822710eb6747608f5f1942f9604459ad138326"
     },
     {
       "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Authentication/Authentication-UserDesc.md",
-      "sourceHash": "1fc6c962586ae05fc425e92224f6cf6ea1e2d41a216ee0bee8d4f3bb1f5db18e"
+      "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-CacheConfig.md",
+      "sourceHash": "d9fa6ae715caee991351be3391603ab87535ecff80be6535c67c34bc4a3e2492"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-CheckHealth.md",
-      "sourceHash": "8a064c7b3743d1b775133c70b15ed11a07455b4f53b03940cb0e56f17de23603"
+      "sourceHash": "91d6eb912989bfa417ae4705789b032a220289afadeb6f61d945a094a7be18aa"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-Connect.md",
-      "sourceHash": "2d6dec4f44f12a729d7a5144f1d9a1e9f5955e4e406c2c576053d8c607a77248"
-    },
-    {
-      "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-ConnectParam.md",
-      "sourceHash": "c6baa44addd8c75152528a4ab419ba9feb9a01da4f82e08e818468d82a1744ce"
+      "sourceHash": "26478fbaff8a5bcfb3e988188f4ead0469c4d1bea7e1890ee81fd3dcabf31ba2"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-Create.md",
-      "sourceHash": "4c995cf7a9c5a6ead0d4294f667200b13a1caa45d0e8a6e6aa5c14efce7e63a8"
+      "sourceHash": "ad6a3b3945e4d467689f2a92642459f12e8e01a52f9a7da543f63d8abc2bd2a3"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-CurrentUsedDatabase.md",
-      "sourceHash": "43b1c3b08cf98e3134befbb633302c68e21729c44522fe6942986ca175293ca3"
+      "sourceHash": "476d121902e5c76a4bc34630e3d270ffeed054d88af1a80267c11b86839b2656"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-Disconnect.md",
-      "sourceHash": "fa2c38b122f36fcf6f88d5cba04cb2b2f758ba97bafd8bfbb5aa3fb675ec03ab"
+      "sourceHash": "4525b46283432b9a4d858fb0e72cc9c4ed13d86822063fc29f7341e16752dda3"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-GetSDKVersion.md",
-      "sourceHash": "b135d362ec3e320ebd0ff67d13193877b8ef2c5a4a5ec46c4d51e9723a62c5b7"
+      "sourceHash": "6abacc0e54b05285e65ac0287e8369ff991d98126834c70de4e4d04196ea0a75"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-GetServerVersion.md",
-      "sourceHash": "c245c1f180105b7a27a4b0cffbdb8312e569aa56698921f255f2a96496fbce05"
+      "sourceHash": "f063fa02e4d37da4ab8127aac8805aeaa1ac24e38c28ac65db5e7740ca5d9306"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-GetServerVersionV2.md",
-      "sourceHash": "4c2ed0c3e837f1d22f34d8957c3773050932e114479f17bbba5133fa61f0dc85"
+      "sourceHash": "63a8b28431884b77b25507f3f0994c26d36967ce513571bb76aaacfaf1e74c4a"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-GetTelemetry.md",
-      "sourceHash": "51876e012c86cea20432a385882074434c1e8c53696a90cbc9fc5b0228b28f38"
+      "sourceHash": "07b969f4f976f0a7197bdc1d9f6d718148bd217162951221eb53b0913e31fa9f"
     },
     {
       "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-RetryParam.md",
-      "sourceHash": "3f870ff99143ece067d4dde93dcafaab4317fa6546348a2c9e5a50bdd73847f1"
+      "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-MilvusClientV2Session.md",
+      "sourceHash": "fdbd0892bbc62898bd656ddb62519edcad9a19e5d64eb8156390c976d8e73598"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-Session.md",
-      "sourceHash": "434b1612c0ea33d4699e0ce9d5aaa02e2c9ece45da1ff87b44f5b71e6e4f57fd"
+      "sourceHash": "336f0de24c461840b90aeaf3bc34ee0780d129e3ce3b4e1109363670bdce3bc9"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-SetRetryParam.md",
-      "sourceHash": "4da22cf9ae5d042481f6fcdcf15ea4f363e1daf8dbe63423532f877ab9c495ae"
+      "sourceHash": "1d238526e38ea832f6b42f5f71861009d46f89714d0edb800ea09b2ffa0aba45"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-SetRpcDeadlineMs.md",
-      "sourceHash": "20a27623af2420de7bc53caf3211323ce58633f442a8955f75affe9220906e5e"
+      "sourceHash": "e938c64fee1fa4cd1f2a152fba5f8eb38b9e543c6e38e90bb4577bd5581c6e68"
     },
     {
       "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-TelemetryConfig.md",
-      "sourceHash": "0dfc14ae31211821e067fc541ce3dc8b247df40e205dcc45ac2292e30712268d"
+      "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-Status.md",
+      "sourceHash": "d32c5f34fefa6613845a6b0434f790d3bc22a63a996b5de2e560d7b6dbf8c87c"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-UseDatabase.md",
-      "sourceHash": "ebc8b4ee74fe81a54d8abe63c7582c70aad1a5af832aacc069a0dcbe55015e27"
+      "sourceHash": "a3bed3b0667a0b1c4e017ced553a53a7a02bae2368423c5c2de8b61ff77b899f"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AddCollectionField.md",
-      "sourceHash": "e10c095a4464ce3f5847cca7300406857b41fef9a0b9addb88393ad3d557a7c1"
+      "sourceHash": "ca0724e7c7f46689ed1ed793525e85c77a73faeed519bfad1ee917f853de2421"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AddCollectionFunction.md",
-      "sourceHash": "41e37e5eeacf12be9cdfc649213a0a14240ec26c5b049f615dddb92fe8cb1ecd"
+      "sourceHash": "0064c60d96be7be1b94265c68a00369fb475e04b2d88d84b60cd11b25b40d312"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AddCollectionStructField.md",
-      "sourceHash": "004c2e7db153828586deb7d58a2a8c5c8516c166719c5d5d519d0740a280d7c8"
+      "sourceHash": "9e8bd3d8dd245e996d831efc732822c981bc022d3af1bf940037d1f0f6490a41"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AddFunctionField.md",
-      "sourceHash": "46fe8167a9e8635f5503ddf1954e075d9bddd734a431b0b5c4a22767f173440e"
-    },
-    {
-      "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AliasDesc.md",
-      "sourceHash": "0a0c6a0017cb1012f7905baa9fc57498b7f7aafa4945adddf15461276d632804"
+      "sourceHash": "d907945fbfd8fb11f3ea358e9c822218fc0cbeb58045125f3685e9bddb09886d"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AlterAlias.md",
-      "sourceHash": "314f259ca39b3cf5e9d9d5f2748fe5c60eaa831ab297e62b90bd8e043b01e88d"
+      "sourceHash": "f2f7b1a152fa66b7fb6b65e983220ef2c92bbc67a739ae60563e996bff75e9db"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AlterCollectionFieldProperties.md",
-      "sourceHash": "9185d43b761f8331ebe80e9347fb0d1b283bb2a0b05642ca70b21f962c3bd1df"
+      "sourceHash": "f5a2912398a38a3f0fd7f29892ca94b07220d5b24b588a4b6629fbc7b048f1fe"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AlterCollectionFunction.md",
-      "sourceHash": "dfd9576c6207229e9dc88227c4a2db8cb47a40bc4fc1030847a0b9cd70fc9629"
+      "sourceHash": "2261d2f50e4a6caae042ec0c4b5496fca941adf9b0bd06270ee172c8477ef8ba"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AlterCollectionProperties.md",
-      "sourceHash": "082407305013b15402b304967b29b19046df1bdd2ad00967a52871011a0f94e7"
+      "sourceHash": "1d7e25b13a8a85e3f6c29b10463ee96a3f91b1118853f83d34a31598266bcad5"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-BatchDescribeCollections.md",
-      "sourceHash": "cd19628a2678fa675e87ebdf58a152b48a817199d2e5cef7327a382328ed0d59"
+      "sourceHash": "86b566a2abf0ece8e75ea867128d7e331ff6a61b1a6227a69f12b0bddcdcc4f8"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-CollectionDesc.md",
-      "sourceHash": "a08b1f77ddfd6a06ba11ff513f24faff172b9735f8441029f752020a775b69be"
-    },
-    {
-      "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-CollectionInfo.md",
-      "sourceHash": "e815bb14dc4f7d4c0407c3b2c9ec711e18f884661606c1bbbd15d34835ce9ffe"
+      "sourceHash": "5c2da5f6ab01bec0d6066514cb5fa549be282f7177aa5d5097f1a863cf9f4d02"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-CollectionSchema.md",
-      "sourceHash": "36444e0641b5dcb5982095ce7c7369380f3cb651470c31b45fe30e63a8e2648a"
+      "sourceHash": "da040c85f2924ca1daec39b2194f444737a92a52af16cdf72c5a576aa69b256f"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-ConsistencyLevel.md",
-      "sourceHash": "11df9d1bfb3356fbdc57934a9409dec533b3930cdd194fdc8837a3604debd0ca"
+      "sourceHash": "5a38e8d1c5fe89f62cb8d4bc9e5114f9859305a26dbc0537d5150cc061c7adda"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-CreateAlias.md",
-      "sourceHash": "918ad6e7b178889da4a51c891bba8e42ab1d26fa0d5e7a0bac1d5728324075c7"
+      "sourceHash": "86121dec277e8cf4b37878f373fd2ba81097d56dc79110c0f9dca196a56153aa"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-CreateCollection.md",
-      "sourceHash": "cdb16e390b40e82474186f87c60ba235df711bef63586ecaa601328cef13d42c"
+      "sourceHash": "365e73982910d04f7b5976631d824e4baa29b4a3a005e7f9cf1d0cfc9ab626a2"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-CreateSimpleCollection.md",
-      "sourceHash": "ffc62913b31c15dc7f12fdaf22bb4d7bc500355c8be3d6b2f60debc341007562"
+      "sourceHash": "4f31090ddcae52b9cd9bbadb888a72da8f240ccbf4bc9025b2ca7a38298d7a6b"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-DataType.md",
-      "sourceHash": "c6635d7b7b78c02b2dba1e41a773694a93b6f07ca93a43ab1264f870aacb462b"
+      "sourceHash": "c030e6776bd98d0d70856b53a34d482a5420146ab556eeb6f0991145054e134b"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-DescribeAlias.md",
-      "sourceHash": "68d2028d4cd814ae56eb2924ef955296c32277ebec8b2697f83a2d5758f31c62"
+      "sourceHash": "1d1433b1cc8f4f2cda4814456600c904d1a7d0252031172b181aa4e1a40b5be3"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-DescribeCollection.md",
-      "sourceHash": "00a1f3fabac8b11f0b7fd16ea22dbecd863f732fdb4e19a300927861b8630120"
+      "sourceHash": "406c8f758f2c17275d1ae2174aab17e93f01147d5cd765f3a3216e1a694e2300"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-DropAlias.md",
-      "sourceHash": "a2e9584112bfbafacfdb039db28d461a36f3d538cfc7f3794cb99be013e13c52"
+      "sourceHash": "7eba56816171946fc16fc796a8109a206db7fec5341b65f1ca8440d6497dd1f9"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-DropCollection.md",
-      "sourceHash": "c08e5dceb05943e95dda94eb9d634f30bf3ab7ccba2741f9262b1d361ae5cc4c"
+      "sourceHash": "1096f76970ff1ac333e96f9b8c72e8ab7034542d51602c54c0c31bd4f1be7649"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-DropCollectionField.md",
-      "sourceHash": "200892df0cec31791aae66b2a512b3b23592e72d11f102f4313f4d4f46001122"
+      "sourceHash": "2ddb07b80ff5b4a74c01740445d4b91233ceacdf0018138eafd94f40ae31fc23"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-DropCollectionFieldProperties.md",
-      "sourceHash": "37aaaae5ff0bcb5b0aab712436cac0b6dbed29ed1b4112b4606a19dc6432c44c"
+      "sourceHash": "513f0b5a1c56ef4adceca7d06b90894d5d283cffc897f441dc29e95a439f275f"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-DropCollectionFunction.md",
-      "sourceHash": "c4cc8b19b2ca3d641af5454582267e85f843590023b24464ec64bf3bf545a7ba"
+      "sourceHash": "904ce8079882ad57f81a3a2cfc6e0db484e4aebdaca11a11cbe4ac9e45ee3875"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-DropCollectionProperties.md",
-      "sourceHash": "205bd0976dbc7264a9556db0e695d4d0aaa5502f76fc15ba0b3866a0809b1a5a"
+      "sourceHash": "d47031c1c055832661be05e68146b1957f0b498585d957319bd0858731cde199"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-DropFunctionField.md",
-      "sourceHash": "840b556eecc32acf7715a336f4368d6373ca6d83e762bb00dfeeebc5a3fc42c4"
+      "sourceHash": "8f14ab7bea3a6dd4010b70dbd531b1f390e00f18753ebf809e1380bc3e905563"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-FieldSchema.md",
-      "sourceHash": "489fcbb613fa31db9bdac0fe1fe7374fb9994f0267f5af3cefcc11a54c0e4720"
-    },
-    {
-      "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-Function.md",
-      "sourceHash": "69a1d896e851b64c1c60c326dd95430fa78d2399bcdc7fc050a128c035e5b423"
+      "sourceHash": "2996154014729a4dec511992b1ed4df22c89ba90a54142c044a254ee1aaaa6d3"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-FunctionType.md",
-      "sourceHash": "9711355beeadc0fde9a77e881f9fd62922cdd03f24dea2496db18629f09b92b6"
+      "sourceHash": "ea5923b2c65ce64c723c24bbb4fce48d8ae205b2b926effd44539c6ccff89ac8"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-GetCollectionStats.md",
-      "sourceHash": "032c58da6c32caea9ae43dca060eddfb8cc3cef3e91d1cbc5422d54f70713f0a"
+      "sourceHash": "68abc07ba1000f3b83723e91651e5018f60ba7f7a4fdec19b46d0cdb49687a3d"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-HasCollection.md",
-      "sourceHash": "f421e5b1d185d73b12ffe9dea8a31b8303111217741e358bce34690c5a748af3"
+      "sourceHash": "8f717dce2ae461a34fe44d35968ea0d3b18ff041099971f460c8bcf2c7a239fa"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-ListAliases.md",
-      "sourceHash": "5ad7261b3259997f93bdb981711f955e291b19dedd37d7a9cff8e752866128fc"
+      "sourceHash": "51501c3a0c836c7f4e2e1d6565df58a998fc4dac14ad68d2c8ff02d9dcfbb16d"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-ListCollections.md",
-      "sourceHash": "d7cadc8a180adfa80d40f0a95cefddc7a842bf48ee18dfc9a5c91e586fbafb89"
-    },
-    {
-      "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-LoadState.md",
-      "sourceHash": "373c14d75c23ad90bd27ea18ec6fcb88e01aca3998b4f400ce602ec2a7152955"
+      "sourceHash": "ef4a04ba47d424c9de606fda55a3505e1df423e61be9754f12d4866d04946580"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-RenameCollection.md",
-      "sourceHash": "7a505ff313a322963b2474a0c9a314928b8f34f42c1f96078308eaeb3ee83e67"
+      "sourceHash": "cdc6ead1e35763c4141ba5aa3d465ae4ee3babe14e17da4c2da1d665226e407a"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-StructFieldSchema.md",
-      "sourceHash": "d58ff8db32450cf1689df2ad940a3322562c7cf8a34b656454e85e4b2e2f64af"
+      "sourceHash": "cb62bf1a841d2a5a42ee62dfdc1712b869abcabfa12fb627319f9df7e5b68787"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-TruncateCollection.md",
-      "sourceHash": "483a5f32e56ea727478f8cda0aada230207ec0f51bfb157067bed01dc295debf"
+      "sourceHash": "8771040db11ba85015ff18edf00aa3e487de05e521372c8665cd1228e656f2b0"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-BoostRerank.md",
+      "sourceHash": "b6bcf5d5965ab94625d29fd01763e8f6cf9f2db8718818568404eb10ffc379f0"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-DecayRerank.md",
+      "sourceHash": "5e3000f61d3fec27f5ce9fd72c945c6405df30079068fccc7e38eec347ea3605"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-Function.md",
+      "sourceHash": "7b434559140bc6ae68042626413e065acf24cb782b50512db9d4b533c898369f"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-ModelRerank.md",
+      "sourceHash": "7f3058710cbc2e07ef1a30cf1751542fb6e151afab5d5e53c9c762916497d7f0"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-RRFRerank.md",
+      "sourceHash": "32ad52549364b91852b98a42a709d6548b1c981da3ba202db554f8c6a4edbb74"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Function/Function-WeightedRerank.md",
+      "sourceHash": "4351ca1436185b88af1934ca927b8cee36e80785481f781efb43883d703e1495"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/DataImport/DataImport-AbortImport.md",
-      "sourceHash": "212fa0ec84a4a73d881df5e8848b04f3174a10a09990acc3520ad5456f9e2cdc"
+      "sourceHash": "54af3cde572b0019f92dc1c71bf4facad9fd228b495c50e0dd07cfc1b8412ef2"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/DataImport/DataImport-BulkImportConfig.md",
+      "sourceHash": "5e7da4cc9ba7499f288b3ece56ef7b95e6733b81ccb2b7273f9f617fdeaba7d4"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/DataImport/DataImport-BulkImportResponse.md",
+      "sourceHash": "871fe4de071378658123528f06b0ce642261b4482b080f400e755121ecdab6db"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/DataImport/DataImport-CommitImport.md",
-      "sourceHash": "10e41843cc7e1c2fa4f47929a4836011b34ae1c2ec0cbddf9b75a5213ac33e04"
+      "sourceHash": "ca7a49238448c4d4475ac89e6ee81ec6d5ebee0fb6b6c86bdf6a0bc378b6df1d"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/DataImport/DataImport-CreateImportJobs.md",
-      "sourceHash": "e14309bc8981122fe7306f3c8ca6379b1560aa4260e202aa75228c4983d75b05"
+      "sourceHash": "02ef334de440cfa2d2469b504d153179e30cf07b14a044ead55e15e45232cf0a"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/DataImport/DataImport-GetImportJobProgress.md",
-      "sourceHash": "a33c2481504432b7f1abb44cbec08949c640291f9288eb6f9bebdbf633deba7d"
+      "sourceHash": "6229b3a0c57bc8f7e0924b66b333b592b06bef92011d8872a002cdcad16da0f1"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/DataImport/DataImport-ListImportJobs.md",
-      "sourceHash": "e5c91967697996b3bb0f9a43c577e6ef014a0f295e9b3db7f9f7e3ba3c7dcf53"
+      "sourceHash": "7fbb2712731e3ccba1e15b2f4b3d45f0d718fbf76733e4789aa9e738d1877c9f"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Database/Database-AlterDatabaseProperties.md",
-      "sourceHash": "a2ea483dceb14d4059551de8016c184d737ad68a4f3f549a442f02a84507dec4"
+      "sourceHash": "067970b9ea5f5519d1a3184bd13791e1e28672262a49e47140053b442a675df6"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Database/Database-CreateDatabase.md",
-      "sourceHash": "d684f17ebc4e05e13d1ff62ae9df5984137834f66c95152ed448ceb8c7210335"
+      "sourceHash": "db12d100c2fecb8888a30a498002e6a5391846ce4248c0f014adf7d2e07bd363"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Database/Database-DescribeDatabase.md",
-      "sourceHash": "70c771e37f5256b7d5f05853d3621fb4b233495728e327e4cd4bfa3217c1f52d"
+      "sourceHash": "3d41d09c00918f18ed6f33831b0c4375546951dd7cb8a2630bde9f6ef4e13d22"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Database/Database-DropDatabase.md",
-      "sourceHash": "8edd87ec9ed2acdef625e8f9f9833b30db0a38a69a0adfbca2659296ad269f4a"
+      "sourceHash": "f4b35ce6bffded24d6b8eb082305063962c463ad657cd7c83cbe725b4f161319"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Database/Database-DropDatabaseProperties.md",
-      "sourceHash": "83c340850e29e3bf671ea67a1679b62a3ec510c33b5206976dbe29d099356198"
+      "sourceHash": "ced970a9995d99b5e9454ceb6844fd9c10437e17765beafc1692a434434b9b64"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Database/Database-ListDatabases.md",
-      "sourceHash": "88421a2cff5b40e52b9d17e0193b4ff4d9fb437db9a3e2970832b3d30258ae2a"
+      "sourceHash": "88b53dea266884d083127dcf17daac2305aeec05ba44cf128b98cee7bb44b347"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/FileResources/FileResources-AddFileResource.md",
-      "sourceHash": "783a97f6ddc94a6fd0ce02377ce966cedbd0f1bea45d5859e1715f209014e678"
+      "sourceHash": "63a20287fb014babe04680da6b3fe0a02b10138fc71a463c0667d8a814a09516"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/FileResources/FileResources-ListFileResources.md",
-      "sourceHash": "5b115fba8cd5a86c5f9c991e4192fe880ac38ef7581c6d449bcf78f443772a5d"
+      "sourceHash": "03e687ce981432d70bf8f43394d1254adc0afbf13de06154ef5a172df2ea97b4"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/FileResources/FileResources-RemoveFileResource.md",
-      "sourceHash": "f7297e73da4c1a10ae2d461677f97ea710170d3b0dfea96ee17f54a0cc99ff71"
+      "sourceHash": "a7bbe65ae35b87225cd13d155a9109f1ea17fbe9b0cf4b051ff6353a03d5cebd"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-AlterIndexProperties.md",
-      "sourceHash": "3df1a435b6eda9fe65d2e50e757a3c50b606742bd86a23187bdded2c13d3bcd8"
+      "sourceHash": "d51eb1af45e104cfd57255cd8ed0ee7ef7b444272a283ab8b6ed6cc0fca5ae9f"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-Compact.md",
-      "sourceHash": "68e63d972a4b37cfbaab049a8a59d1725d2643ce9c0497328781aa10e5bbb9ef"
+      "sourceHash": "88d7d0089597d6e321df479f9b94cb194ab51f0de3b6b70db1a66b9a8b3f471f"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-CompactionPlan.md",
+      "sourceHash": "5a38375189e0a8db11b8f2ce2f0193f3a89a3002e612b8f7fe31c48be5199d88"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-CompactionStateCode.md",
+      "sourceHash": "174e3f08ebcdd114af678c609e309f8b368bc62a49d564a661ded50c1ab294f8"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-CreateIndex.md",
-      "sourceHash": "4509a042c16782bb4e734728925a71868e8810022a5c3f412c5a321db968e07c"
+      "sourceHash": "a08284e31843d6cf908c26442006143d531020d7572301b54470eb4826b9babd"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-DescribeIndex.md",
-      "sourceHash": "f41648b5c19e479c8a2b569faabf2f2aedc92c94812f46731aa6c4d81f66cd2d"
+      "sourceHash": "706f2f04ec23686e89897a413712d175eb0c4c72f1c90b74b9bdf6ed00f26b47"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-DropIndex.md",
-      "sourceHash": "c3e6ded383dfccab67950f32059feeaf137ca2a0adf7bac0ac70c7229bd52325"
+      "sourceHash": "36b51678278bed80c1ec90ea939b9136299528d9a0cba37d01e31896f0b91c17"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-DropIndexProperties.md",
-      "sourceHash": "222e6ed144927e17b356ffb8ff0a3c695d48b25112f9ec109779a7cbccaa14d5"
+      "sourceHash": "7e3ace82b7e82b03c1f50ab5b6a9c1888dd8140f3d94058ae0dd736eb96eed12"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-Flush.md",
-      "sourceHash": "ff7f81eae2afc9a8ca2b219b9c185da57e2425f1283220fec1a0545b6a625fbd"
+      "sourceHash": "25b766db31a1e5089e586a6d740a9425c1e14de74130fa84f00730553c2dc551"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-FlushAll.md",
-      "sourceHash": "af8fb49944b4e97ecebbdfe11fb4d262461c30e3d2756bbb1014858c6ebaceb3"
+      "sourceHash": "4781d82fec24b4e5b9958f08a23b358f5b8720a2ad8308819c949e6c0298ad3d"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-GetCompactionPlans.md",
-      "sourceHash": "521e0858f86313ac642d791861523d18c538eef57d534e2f3e5981388563df3e"
+      "sourceHash": "bacc6dce77dc7a93058aab1e931ada187e344142805deb1eab1a78c7ee199d8b"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-GetCompactionState.md",
-      "sourceHash": "b865fb5a6e706b95b060ff808175ecd2342bec2d4650ce4c505e6a0697874c62"
+      "sourceHash": "80577d337b6c8460df6208bb28e77a79d28fec3a3775b6489dc93f6e8e471975"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-GetFlushAllState.md",
-      "sourceHash": "ed91376d36b4db29c6deb8d6e79cb15e6a2a3b5d89028601bcbea00f58e2855b"
+      "sourceHash": "38812108c14ba21a1f68e67bc7e16c52304db4d8176e32f008873bfcb3050ff4"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-GetLoadState.md",
-      "sourceHash": "a85675c7e157d91061fce8bd55f1d1a8a2dde2ed182a3928fc71ea92045cd375"
+      "sourceHash": "1f70960ce70e761ca402196c66c62c73f0e62ab77c3a04eb462a160860a72636"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-GetRefreshExternalCollectionProgress.md",
-      "sourceHash": "a5fd284e330a79b20f835c2e69ea23b8a4b7299efc960e9687b24efa5a653d93"
+      "sourceHash": "4a5e323337d86da78d6b6cbd65a9f42a451a6341a5a78fbf37616515aa1b8f67"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-IndexDesc.md",
-      "sourceHash": "ee17c659fb13d1d20872b7ffc097e2394cbb9c9b078d62638318a08b3e9825f1"
+      "sourceHash": "842004fc0b42204dbf94f58a74db62a5161a5f3649c141c06d020abec75bfd9c"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-IndexParam.md",
+      "sourceHash": "b95f232159ff7214272bff4e0c54781a4623d0a8531afd84bebfe11996076dcc"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-IndexStateCode.md",
+      "sourceHash": "1e65103841e69c9c0386d240df85f3f78aedc20c52620491119286dc9b829d3d"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-IndexType.md",
-      "sourceHash": "9502cacb93a7d1073f1410a2bb3fcc7f0a1a0fae205bca0c5af8c330e329f191"
+      "sourceHash": "f2cf4379cfdc96b3f937db69317a5abbd2079cba6e5e199176e5b0641ef388ee"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-ListIndexes.md",
-      "sourceHash": "f5994c55ed5e0e66e613eaf5319c4085815021cd319988b2c6ab6603c42bdf50"
+      "sourceHash": "02cc62abf0b77ddc7ce0e2c06bb76efe23021a8f5634a45ec3462b787eaf7fdf"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-ListPersistentSegments.md",
-      "sourceHash": "77deee1d41af349f15031911089006f7487cff1850d14e00b69328ea234bd58d"
+      "sourceHash": "c09b99d77a1b4ae58251094fa526cfab296724897349bb51c780abd69be83546"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-ListQuerySegments.md",
-      "sourceHash": "7f2e343498049a1ddf101a42bd73ebeb66820638763d618617b379a5a4b5b7a3"
+      "sourceHash": "fc0bf513f80b88f8d6956ec251c6f72ec2762f74acdca6afcde8e21530d0ce2f"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-ListRefreshExternalCollectionJobs.md",
-      "sourceHash": "fe25e7521c0f89883572c9e3b33fb44843b9ac3f26794544bd95f4cb1ba7f19c"
+      "sourceHash": "6cbf64254d22e8d0b5f66a8a3641b16734c3e28a6b98de920c7d38461c92e76d"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-LoadCollection.md",
-      "sourceHash": "852524c4c74eb60e4d33316e09146c7c9932f23fa3492c1972419fe8f1400be8"
+      "sourceHash": "6d5b87cc3290f1d82020dfe72fed95d96e8da89d39808a02839d3fccc54b8ce3"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-MetricType.md",
-      "sourceHash": "1f50fe29a35bbd61c97ec6156889baa283d97150173064a76243b4a434dac57e"
+      "sourceHash": "a08a140565b5f332f96a08f3ca14a5bbae153fb74e7ca000accaa86acb763b47"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-Optimize.md",
-      "sourceHash": "bf0180f32e5ba9b04a588def4f1e4e6bc88d9cc048cb5930b7db7c715904a652"
+      "sourceHash": "b7b67901cbbbea7bc79c13d6026162b2b0fbeb78a614ebc95b4f3be88cfefc6e"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollection.md",
-      "sourceHash": "d1005c353876dd04735bfe1ffd390381a2a1348c3ffe0a39546b69090075024f"
+      "sourceHash": "c7c9938fc6134762014d990b0bcd382c6a9f1b57cb91d9798fc20af70170f4ee"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionJobInfo.md",
+      "sourceHash": "667254bad65787a096041cfd9a27c5ac5eb77195b3cc032bc05547c385f85767"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionStateCode.md",
+      "sourceHash": "6611579b7a8d8355286551fc76241a88d2b642e3df0b684ab54c5903fce77ed8"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshLoad.md",
-      "sourceHash": "e4265eb324a741be0d38ad80c4c1cff45c2fa35e17a04f4b5e23e055e310ae7c"
+      "sourceHash": "284b16398a47f9f08e9201ed3e1d0bc5ae6927e71af355d1eb9168428684bf42"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-ReleaseCollection.md",
-      "sourceHash": "d9085f19a40b7af8ec90ee76cc22b4bffce8386a5520bdce16e6c5e28f74fa69"
+      "sourceHash": "5d6272a5e402625238d4a8ca41ea112d82ebdef8c27df019e3f9a4898c705b87"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Partitions/Partitions-CreatePartition.md",
-      "sourceHash": "bb0a975fb234f6a946e7765845763fb2d9e6653f8659ca85d85db22db213c613"
+      "sourceHash": "4336d6fda30c2be67302f50e8bc04d8b289faefb8ae45e238abb6c47780e5358"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Partitions/Partitions-DropPartition.md",
-      "sourceHash": "c1d2bd71046bbe3b94cba248c1a52c858d126d4171b10dc93566315b20c18f31"
+      "sourceHash": "e2ae93d6a267173fad91b00268269e847562e2418f3a2ef4b31fd6d1db9fc298"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Partitions/Partitions-GetPartitionStatistics.md",
-      "sourceHash": "07bdc6e2d6292cfc7ad8ad84991cbe4fed38482e598165c4f7b576f7dad74fd5"
+      "sourceHash": "dea7cef2b3565481908989ec5e24af559a5a47cd7f7619e7fcbd24d20c8ff5df"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Partitions/Partitions-HasPartition.md",
-      "sourceHash": "e5179e1996ec9717f1c2f5896f79bab26d59e07ad7665e1efd991c2ffa147216"
+      "sourceHash": "da7ac9d6c6cd95fa9e4654f21242edd81b9a6e1d63d63e795a8e47e44448bf81"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Partitions/Partitions-ListPartitions.md",
-      "sourceHash": "4ef27d7bd9979b80109fd1ed038c4d4922276bcc1fcf076bfbbc86ef7ab40ae2"
+      "sourceHash": "4aa565345369f2051726757c00c5a914c61848ad7431a40a4731704144e16d68"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Partitions/Partitions-LoadPartitions.md",
-      "sourceHash": "dda0f9044a8fb6181ba487afb668cf9ed9095574c540b4ee498b5187d97dfee2"
+      "sourceHash": "b06fed1bfecfe27e49059fa63d216199e945a9c0ea58cc84ec4a016d96fe6d63"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Partitions/Partitions-ReleasePartitions.md",
-      "sourceHash": "01b7b4475aa2ed36f41c17edc2df5c7d72ca4583262a62fbc828d8c73d5f9d5b"
+      "sourceHash": "ef9c94315704360da88d897dbf810fa151f3c38fb9edb8b42234611e9e2940ae"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-CreateSnapshot.md",
-      "sourceHash": "9183cf42f3e21de03e8561af1b8d95423eb808cc07dd370f26fd41f01e41f9b4"
+      "sourceHash": "a04c3e86ff3388cfe7fc2685a47c92542fd25f4f62ff17dd4e3eeb9b18257e08"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-DescribeSnapshot.md",
-      "sourceHash": "0be9b287dc42719c3c05b229cf38df89e3d6c782e9fa2cd2612f4f2f8c1d03da"
+      "sourceHash": "87520d4599fa712880091477e45ba233743f1fda20e1f046707e68845eb882c7"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-DropSnapshot.md",
-      "sourceHash": "2d89e633166d183a36d0df90bc2512fe07a5b0a3edb903c0a7d144b8d480a44b"
+      "sourceHash": "4365fb3ad84196fbc5868d9667ac59d06c30e4d4efbb9ced5fd8259eb211c740"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-GetRestoreSnapshotState.md",
-      "sourceHash": "55dc81fa842b1eaa00c6f049af6e12e2bd84d05a31db754ba4b82e98a637d235"
+      "sourceHash": "7acc3b34869e01ee1d6cdeeaaa05544383332ba5e591cb28e1e61feabd4e04ba"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-ListRestoreSnapshotJobs.md",
-      "sourceHash": "7e14d90e51589524490c6b5f5cea28328d0343784cb2ce67638e057c3a711514"
+      "sourceHash": "395741ff57300201eace43785facdafd4ecf8d6a67c7e8765ac90334f86686ff"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-ListSnapshots.md",
-      "sourceHash": "8e8033013168ab68aea8d37b27090ba31f9e6c8ce1c60c043284660c39c79cb3"
+      "sourceHash": "33f4a850cac06122c979ce659c4ade112c49546a9ed37630e8e4f40c15fae9b5"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-PinSnapshotData.md",
-      "sourceHash": "1359de0604d26abc777a46cd8c6305e5650a627746bad50d04900ee38d0c1eff"
+      "sourceHash": "ba9e7ecd1013d00ed4ed9437e6088312d2f3b96fdea1147f3e1315f5d8124bad"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshot.md",
-      "sourceHash": "5139edf88fb326130db4492acec9b8cf7818f9e054bdc5038b0079c8b8d9d182"
+      "sourceHash": "656f7ca6c4e470b77da9918b9a9d4e958e519c36f1eaab5fd1d86948a338d9c9"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
+      "sourceHash": "0cb09628e60b6c8bb1f054002d3c3ff59954aa910ccee90af2a9b215506b7359"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-RestoreSnapshotStateCode.md",
+      "sourceHash": "780d2f26ca07510062a4c7234fa151a482a529dc61cfa62b5663640ec611e87d"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Snapshots/Snapshots-UnpinSnapshotData.md",
-      "sourceHash": "5e0b3183672555b4323fd27c96009b3aba754421b383fef37b8132e055561404"
+      "sourceHash": "aa2d686f5ceacbb2d44f95cc196c2750c4bab8467dc866437e5ab530f2d4c88f"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChain.md",
+      "sourceHash": "36ee3a4726a1887c20f25197e813cdb817f374762905d805a66170603d1ed452"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainColumnRef.md",
+      "sourceHash": "a03394da5214ed8fbf82e613745ab6446e91b9db5ed85b58d13e671d78611a8c"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainExpr.md",
+      "sourceHash": "d3f1f71f867fa4c1e902c83efc748f1a0d54105fb4906076a82ab4fa43c3ee2a"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainExprArg.md",
+      "sourceHash": "7d7148df375b696e1d1e41fb1d193ca9871883640dae8e61198aa6f604027ead"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainOp.md",
+      "sourceHash": "6aadf76161ea8f654daabbd9e5da8606cb3bfcbde85fe80b2e4dfcd7b1153e03"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/FunctionChain/FunctionChain-FunctionChainStage.md",
+      "sourceHash": "b27079e06cca76f93ed805c78814acec1293e8b7d6c9d98df9ad179c912a30bd"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Highlighter/Highlighter-Highlighter.md",
+      "sourceHash": "d7cdac11256bd52e2af9bdf2f464dda91c84fa74efdd01d8e0e1f2c74d92f729"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Highlighter/Highlighter-LexicalHighlighter.md",
+      "sourceHash": "d7752b72847f0859bfe989b501b452fc9aaed1962c7164e6456fca0abf08aeb3"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Highlighter/Highlighter-SemanticHighlighter.md",
+      "sourceHash": "ca547ca8ff24ab0c1c301ef4d1b5ffcf0b24d7b1a18422e58ab4e92dcf702db7"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-Delete.md",
-      "sourceHash": "4be2982c58d3c963f7903e572c8e0b4745df2f6de2e1f9e4fc12a90f082f9d53"
+      "sourceHash": "1364160b7f612fc108b0a1a5c2fb5530cc10540af90903f78d40e2c6c465f9db"
     },
     {
       "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-FunctionChain.md",
-      "sourceHash": "15e39902d7fb4be9a6f8c4a165965e373a2a593bfc3e5b9b494904b1d7f37276"
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-EmbeddingList.md",
+      "sourceHash": "5e42a16d88faba05ae280b20855913810446addb7dc367c4a584332a6013a0af"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-FieldData.md",
+      "sourceHash": "94abd454d7ede16614b3d9daac47a68d4dfdab550d1800db1d8c5830497db12f"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-FunctionScore.md",
+      "sourceHash": "53d1b0e2051e87c4b05de6b8ab46fc27c21938d920074bd138d31fd2623883c8"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-Get.md",
-      "sourceHash": "506cb894783a86c8909c5bd903aef6313ab740399f6dabf38567a69044520f41"
+      "sourceHash": "6d7f94cf73999a2299d2b185021180f8c8cb5f299c105e48810d55eb9d48b80d"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-HybridSearch.md",
-      "sourceHash": "bfb666cc2a1b0118b8c208197b605720f78e24ef7ecf7655c3a6d5d280163e45"
+      "sourceHash": "8326b957932ba30d6d973f237176e8e2c09070c07ac831eeb221190a99889bb5"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-Insert.md",
-      "sourceHash": "3372bc6325c86e57acbc2cf6964c836e2181c323723b48075a39cc93745fa324"
+      "sourceHash": "7ba83e373ebf73aeaefbb22d4a8212b95a982767daabd29e61118e472463889e"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-Query.md",
-      "sourceHash": "5caefeee8309c5ae1de0e755c7f75d18a9dc4d50d7bc3ebab3b74a6663ecd3ea"
+      "sourceHash": "7fd21a16f4b4664f3916b2950dcb3d0c1933063c698da3c108c67d0318cd92d7"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-QueryIterator.md",
-      "sourceHash": "e02f07c007eb4c107ecdb2a93d49b73a6e83888228fe43b04b7ee08782ea79e1"
+      "sourceHash": "5c9ac25bc8cefee5adc1c38b890fefdd29794a36bee9a9936538fada206e307b"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-RunAnalyzer.md",
-      "sourceHash": "674e9ec5d46f42a5f9f5636e92619a3542b5b9abe218941cb53a89c3d6abf969"
+      "sourceHash": "1b08bc369e713b44733657c4bb343dde1afd2bdcc00fe54a5d59e35e747a0b3f"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-Search.md",
-      "sourceHash": "7138d736ecbef434edc8b06ec3962d7f52531a0b04d0bf28abfaea17c52eb14a"
+      "sourceHash": "62471a9814c1d9a9844ae59bbdabf584e4deeeaadb9d5bed3f6e303f264b45cf"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-SearchAggregation.md",
+      "sourceHash": "0becd0d1715a5097cd182962ff6b9b0dcfc420b72b6f5b6762a8c0aa1af8b5f0"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-SearchIterator.md",
-      "sourceHash": "dbef829878a1e42bb1b1c24a435f858ff3256b6bec016bf83af5d896548813b0"
+      "sourceHash": "fef8ccf928b28da6bb805ea97c2277a46b422c56cf94f6290f42e57742b2ea64"
     },
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Vector/Vector-Upsert.md",
-      "sourceHash": "4b281c04586698842f9ffd08a19d2fef069d39d918adfe57d192b2538a72fdac"
+      "sourceHash": "ae201123ba3c8424c009894b6a130f9a78b9f4040f659629423c1b902506bbaa"
     },
     {
       "manual": "cpp",
