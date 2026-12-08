@@ -984,6 +984,36 @@ test('drafts and build-proves an unregistered page, marked for manual registrati
     } finally { await cleanup() }
 })
 
+test('gives a new page one existing reference page from the same section as a style exemplar', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-style-exemplar-')
+    try {
+        const newPage = 'Client/ClientDraft.md'
+        const fixture = await writeFixture(root, {
+            cloudPages: [{ logical: TS.page, file: TS.file, body: TS.body }],
+            watcherPages: [TS.page, newPage],
+        })
+        process.env[API_KEY_ENV] = 'k'
+        const thread = fakeThread({
+            [TS.page]: draftedBody(TS),
+            [newPage]: '# ClientDraft\n\nA draft reference page.\n',
+        })
+        const result = await run(fixture, { runThread: thread })
+
+        const turn = thread.turns.find(candidate => candidate.unit.page === newPage)
+        // A new page has no body to imitate, so the sibling reference page is carried as the
+        // structural model and the prompt gains the reference-style rules.
+        assert.ok(turn.inventory.includes('style.md'), JSON.stringify(turn.inventory))
+        assert.equal(turn.materials['style.md'], '# Client()\n\nCreates a client.\n')
+        assert.match(turn.prompt, /\.\.\/in\/style\.md/)
+        assert.match(turn.prompt, /This is a NEW page/)
+        assert.match(turn.prompt, /internal item/)
+        // An existing page keeps its own body as the model; no exemplar is injected.
+        const existing = thread.turns.find(candidate => candidate.unit.page === TS.page)
+        assert.ok(!existing.inventory.includes('style.md'), JSON.stringify(existing.inventory))
+        assert.equal(result.report.summary.actionable, 2, JSON.stringify({ summary: result.report.summary, rejected: result.report.rejected }))
+    } finally { await cleanup() }
+})
+
 test('reports the declared publication channel and never lets the model choose one', SLOW, async() => {
     const { root, cleanup } = await temp('cloud-pages-channel-')
     try {
