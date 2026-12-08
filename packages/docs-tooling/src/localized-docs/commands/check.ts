@@ -9,6 +9,8 @@ import { formatDiagnostic, localizedError } from '../core/types.ts'
 export interface CheckOptions {
   root: string
   page?: string
+  sharedConfig?: string
+  repositoryRoot?: string
 }
 
 export async function runCheck(
@@ -17,10 +19,15 @@ export async function runCheck(
   writeError: (text: string) => void = text => process.stderr.write(text),
 ): Promise<number> {
   try {
-    const group = await readLocalizedGroup({ root: options.root, page: options.page })
+    const group = await readLocalizedGroup({
+      root: options.root,
+      page: options.page,
+      sharedConfigRoot: options.sharedConfig,
+      repositoryRoot: options.repositoryRoot,
+    })
     const errors: LocalizedDocsError[] = [...group.errors]
     const preprocessAdapter = createLocalizedPreprocessAdapter({
-      groupRoot: group.realRoot,
+      groupRoot: group.sharedConfigRoot,
       hasFragmentsDir: group.hasFragmentsDir,
     })
 

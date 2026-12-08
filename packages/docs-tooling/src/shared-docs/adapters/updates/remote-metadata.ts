@@ -208,7 +208,7 @@ export async function inspectRemoteHistory(request:{head:string;donorHeads:reado
       else check(revision.previousBotCommit===null,'PREVIOUS_CHAIN')
       for(const [other] of verified)if(other!==oid&&ancestor(other,seal.preparedBase))check(seal.previousSeal&&ancestor(other,seal.previousSeal),'PREVIOUS_CHAIN_ERASED')
     }
-    const allowed=(path:string)=>['shared-docs/guides/','content/en/guides/','content/en/byoc/'].some(prefix=>path.startsWith(prefix))&&!protectedToolsetPath(path)
+    const allowed=(path:string)=>['shared-docs/guides/','config/guides/en/','content/en/guides/','content/en/byoc/'].some(prefix=>path.startsWith(prefix))&&!protectedToolsetPath(path)
     const inspectData=(before:Map<string,Entry>,after:Map<string,Entry>)=>{for(const path of changed(before,after)){const a=before.get(path),b=after.get(path);check(allowed(path)&&(!a||['100644','100755'].includes(a.mode))&&(!b||['100644','100755'].includes(b.mode)),'HUMAN_EXECUTION_CHANGE')}}
     for(const oid of relevant){budget();if(sealOids.has(oid)||candidateOids.has(oid))continue;const value=graph.get(oid)!,after=await tree(value.tree)
       check(![...after.keys()].some(path=>/(^|\/)\.gitattributes$/.test(path)),'MERGE_ATTRIBUTES')

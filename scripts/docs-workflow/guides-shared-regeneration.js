@@ -19,6 +19,7 @@ const outputKey = row => `${row.manual}:${row.path}`
 const sorted = rows => [...rows].sort((a, b) => outputKey(a).localeCompare(outputKey(b)))
 const projected = rows => sorted(rows).map(({manual, path, sha256}) => ({manual, path, sha256}))
 const {sharedGroupConfig} = require('../../packages/docs-tooling/src/lark/sharedGroups')
+const {detectGuidesLegacyDriftInTree} = require('../../packages/docs-tooling/src/shared-docs/adapters/guides-config-paths.cjs')
 // Dev verification roots per group: the group's manual trees plus the group-owned
 // snapshot and receipt roots. For guides this reproduces the historical literal list.
 const devRootsFor = group => [...groupDevRoots(group), sharedGroupConfig(group).snapshotPath, `generated/en/manifests/shared-pages/${group}`]
@@ -130,7 +131,12 @@ async function buildPinnedReceiptOutputs({receipt, navigation, repositoryRoot, b
   const groupConfig = sharedGroupConfig(group)
   requireEqual(draftInputs(receipt).fetch.navigation, digest(JSON.stringify(navigation)), receipt, 'navigation', 'Navigation digest mismatch')
   await (checkTools || assertToolIdentity)(inputs.tools)
-  verifyInventory(repositoryRoot, inputs.zdoc.commit, [overlayRoot], inputs.zdoc.files, receipt)
+  const zdocRoots = group === 'guides' ? [overlayRoot, 'config/guides/en'] : [overlayRoot]
+  verifyInventory(repositoryRoot, inputs.zdoc.commit, zdocRoots, inputs.zdoc.files, receipt)
+  if (group === 'guides') {
+    const drift = detectGuidesLegacyDriftInTree('en', inputs.zdoc.files.map(file => file.path))
+    if (drift.drift) throw Object.assign(new Error(drift.message), {code: 'SHARED_CONFIG_LEGACY_DRIFT'})
+  }
   verifyInventory(baselineRoot, inputs.dev.commit, devRootsFor(group), inputs.dev.files, receipt)
   for (const version of ['current', 'next']) verifyInventory(repo, inputs.milvus_docs[version], ['site/en'],
     inputs.milvus_docs.files.filter(file => file[version]).map(file => ({path: file.path, sha256: file[version]})), receipt)
@@ -307,7 +313,7 @@ async function recoverSharedPage(options, dependencies = {}) {
     current: commitExists(repo, inputs.milvus_docs.current),
     next: commitExists(repo, inputs.milvus_docs.next),
   }
-  const presentZdocPaths = zdocCommitPresent ? gitPathsAtCommit(repositoryRoot, inputs.zdoc.commit, [overlayRoot]) : new Set()
+  const presentZdocPaths = zdocCommitPresent ? gitPathsAtCommit(repositoryRoot, inputs.zdoc.commit, group === 'guides' ? [overlayRoot, 'config/guides/en'] : [overlayRoot]) : new Set()
   const presentDevPaths = devCommitPresent ? gitPathsAtCommit(baselineRoot, inputs.dev.commit, devRootsFor(group)) : new Set()
   const presentUpstreamPaths = {
     current: upstreamCommitsPresent.current ? gitPathsAtCommit(repo, inputs.milvus_docs.current, ['site/en']) : new Set(),

@@ -149,10 +149,10 @@ function createIsolatedFixture(t, { pages = ['delete-entities', 'insert-entities
   initGit(masterRoot, 'master')
   writeRel(
     masterRoot,
-    'localized-docs/zh-CN/guides/Variables.json',
+    'config/guides/zh-CN/Variables.json',
     JSON.stringify({ endpoint: 'https://cloud.zilliz.com.cn', region: 'ali-cn-hangzhou' }, null, 2),
   )
-  writeRel(masterRoot, 'localized-docs/zh-CN/guides/fragments/cn-tip.md', '中国站专属提示（v1）。\n')
+  writeRel(masterRoot, 'config/guides/zh-CN/fragments/cn-tip.md', '中国站专属提示（v1）。\n')
 
   const defaultSourceByPage = {
     'delete-entities': `# 删除实体
@@ -386,7 +386,7 @@ async function runAllReplayScenarios({ evidenceRoot = null } = {}) {
     })
 
     // Scenario 2: Feishu unchanged, Git Chinese source updated (plus dirty worktree ignored!)
-    writeRel(fx.masterRoot, 'localized-docs/zh-CN/guides/Variables.json', JSON.stringify({ endpoint: 'https://cn-v2.zilliz.com.cn', region: 'ali-cn-shanghai' }, null, 2))
+    writeRel(fx.masterRoot, 'config/guides/zh-CN/Variables.json', JSON.stringify({ endpoint: 'https://cn-v2.zilliz.com.cn', region: 'ali-cn-shanghai' }, null, 2))
     fx.masterCommit = commitAll(fx.masterRoot, 'update Chinese Variables.json without Feishu change')
     // Inject dirty uncommitted bytes that MUST be ignored!
     writeRel(fx.masterRoot, 'localized-docs/zh-CN/guides/pages/insert-entities/source.md', '# DIRTY UNCOMMITTED\n')

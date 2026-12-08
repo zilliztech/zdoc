@@ -40,8 +40,10 @@ export async function createMergeDemo(directory: string) {
     commits.push(await git(repo, 'rev-parse', 'HEAD'))
   }
   await write(sharedDocs, 'source.yaml', 'schema_version: 1\nrepository: https://github.com/milvus-io/milvus-docs\ntrack: v3.0.x\n')
-  for (const path of ['Variables.json', 'presentation/cloud-sdk-tabs.yaml', 'product-names.yaml']) {
-    await write(sharedDocs, path, await readFile(join(repositoryRoot, 'shared-docs/guides', path)))
+  await write(sharedDocs, 'presentation/cloud-sdk-tabs.yaml', await readFile(join(repositoryRoot, 'shared-docs/guides/presentation/cloud-sdk-tabs.yaml')))
+  const sharedConfigDir = join(root, 'config/guides/en')
+  for (const path of ['Variables.json', 'product-names.yaml']) {
+    await write(sharedConfigDir, path, await readFile(join(repositoryRoot, 'config/guides/en', path)))
   }
   await write(sharedDocs, 'links.yaml', 'boolean.md: filtering-overview\n')
   await write(sharedDocs, 'pages/delete-entities/page.yaml', pageYaml(sourceFile, 'tutorials/delete-entities'))

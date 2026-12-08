@@ -1225,8 +1225,9 @@ def _batch_verify_historical_view(reader, registry, config, endpoints, observati
             and reader.blob(ref, raw_bytes=True) == projected, 'BATCH_HISTORICAL_VIEW_BINDING')
     require(_batch_historical_metadata(original) == _batch_historical_metadata(projected) == discovery_metadata.get(rule['rawOid']),
             'BATCH_HISTORICAL_METADATA_INVALID')
-    variables_file = next((row for row in config['files'] if row['path'] == 'shared-docs/guides/Variables.json'), None)
-    require(variables_file is not None, 'BATCH_HISTORICAL_DEPENDENCY_INVALID')
+    variables_candidates = [row for row in config['files'] if row['path'] in ('config/guides/en/Variables.json', 'shared-docs/guides/Variables.json')]
+    require(len(variables_candidates) == 1, 'BATCH_HISTORICAL_DEPENDENCY_INVALID')
+    variables_file = variables_candidates[0]
     variables = batch_parse(reader.blob(variables_file['ref'], raw_bytes=True), canonical=False)
     require(type(variables) is dict, 'BATCH_HISTORICAL_DEPENDENCY_INVALID')
     required = {value.decode() for value in re.findall(rb'\{\{var\.([a-z0-9_]+)\}\}', projected)}
@@ -1283,7 +1284,10 @@ def _batch_verify_equivalent_intervals(reader, config, targets, endpoints, histo
     files = {row['path']: row for row in config['files']}
     prefix = 'shared-docs/guides/pages/' + config['pageId'] + '/'
     source = config['sourceFile']
-    variables_path = 'shared-docs/guides/Variables.json'
+    canonical_variables = 'config/guides/en/Variables.json'
+    legacy_variables = 'shared-docs/guides/Variables.json'
+    require(not (canonical_variables in files and legacy_variables in files), _EQUIVALENCE_ERROR)
+    variables_path = canonical_variables if canonical_variables in files else legacy_variables
     require({name[len(prefix):] for name in files if name.startswith(prefix)} == {'lock.yaml', 'page.yaml'}
             and variables_path in files and all(re.fullmatch(r'[A-Za-z0-9_./-]+', path)
             for path in [source] + [target['path'] for target in targets]), _EQUIVALENCE_ERROR)
@@ -1341,7 +1345,7 @@ _COLLATERAL_RENDER_ERRORS = _POST_PREPROCESS_RENDER_ERRORS | frozenset({'TRANSFO
 
 
 def _batch_non_consumable_repo_path(path):
-    # Shared-docs reads Variables.json exclusively from zdoc (shared-docs/guides/Variables.json),
+    # Shared-docs reads Variables.json exclusively from zdoc (config/guides/en/Variables.json, or legacy shared-docs/guides/Variables.json),
     # never from upstream milvus-docs (site/en/Variables.json, also ignored by Milvus discovery).
     # Upstream root scripts, manifests, and editor/agent config directories are never consumed by page builds.
     return (path.startswith(('.github/', '.skills/', '.agents/', '.claude/', '.codex/', '.opencode/',

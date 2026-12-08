@@ -48,6 +48,7 @@ export interface DraftOptions {
   updatedAt?: string
   styleGuide?: string
   localeContractRoot?: string
+  sharedConfig?: string
   llmProvider?: DraftLlmProvider
 }
 
@@ -181,7 +182,12 @@ export async function runDraft(
     }
 
     // 3. Read localized group for the target page
-    const group = await readLocalizedGroup({ root: options.root, page: options.page })
+    const group = await readLocalizedGroup({
+      root: options.root,
+      page: options.page,
+      sharedConfigRoot: options.sharedConfig,
+      repositoryRoot,
+    })
     if (pathsOverlap(resolvedOut, group.realRoot)) {
       throw new Error(`Output directory must not overlap localized-docs root: ${resolvedOut}`)
     }
@@ -427,7 +433,7 @@ export async function runDraft(
 
     // 9. Validate candidate source.md via assembleLocalizedPage before staging
     const preprocessAdapter = createLocalizedPreprocessAdapter({
-      groupRoot: group.realRoot,
+      groupRoot: group.sharedConfigRoot,
       hasFragmentsDir: group.hasFragmentsDir,
     })
     const assembled = await assembleLocalizedPage({

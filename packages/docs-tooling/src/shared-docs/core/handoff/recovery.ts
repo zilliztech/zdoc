@@ -37,28 +37,55 @@ export interface RecoverInputMissingError extends Error {
   detail: readonly RecoveryMissingInput[]
 }
 
-const REQUIRED_OVERLAY_TOP = [
+const REQUIRED_OVERLAY_LOCAL = [
   'source.yaml',
-  'Variables.json',
   'links.yaml',
-  'product-names.yaml',
   'presentation/cloud-sdk-tabs.yaml',
 ] as const
 
-export function requiredRecoveryConfigPaths(page: string, overlayRoot = 'shared-docs/guides'): string[] {
+const REQUIRED_SHARED_CONFIG = [
+  'Variables.json',
+  'product-names.yaml',
+] as const
+
+export function requiredRecoveryConfigPaths(
+  page: string,
+  overlayRoot = 'shared-docs/guides',
+  sharedConfigRoot?: string,
+): string[] {
+  const configRoot = sharedConfigRoot ?? (overlayRoot === 'shared-docs/guides' ? 'config/guides/en' : overlayRoot)
   return [
-    ...REQUIRED_OVERLAY_TOP.map(file => `${overlayRoot}/${file}`),
+    ...REQUIRED_OVERLAY_LOCAL.map(file => `${overlayRoot}/${file}`),
+    ...REQUIRED_SHARED_CONFIG.map(file => `${configRoot}/${file}`),
     `${overlayRoot}/pages/${page}/page.yaml`,
     `${overlayRoot}/pages/${page}/lock.yaml`,
   ]
 }
 
+function inferRecoverySharedConfigRoot(
+  receipt: SharedReceipt,
+  overlayRoot: string,
+  explicit?: string,
+): string {
+  if (explicit) return explicit
+  if (overlayRoot !== 'shared-docs/guides') return overlayRoot
+  const receiptPaths = receipt.inputs.zdoc.files.map(file => file.path)
+  const hasCanonical = receiptPaths.some(path => path.startsWith('config/guides/en/'))
+  const hasLegacy = receiptPaths.some(
+    path => path === 'shared-docs/guides/Variables.json'
+      || path === 'shared-docs/guides/product-names.yaml'
+      || path.startsWith('shared-docs/guides/fragments/'),
+  )
+  return hasLegacy && !hasCanonical ? 'shared-docs/guides' : 'config/guides/en'
+}
+
 export function auditRecoveryInputs(
   receipt: SharedReceipt,
   availability: RecoveryAvailability,
-  options: { overlayRoot?: string } = {},
+  options: { overlayRoot?: string; sharedConfigRoot?: string } = {},
 ): RecoveryMissingInput[] {
   const overlayRoot = options.overlayRoot ?? 'shared-docs/guides'
+  const sharedConfigRoot = inferRecoverySharedConfigRoot(receipt, overlayRoot, options.sharedConfigRoot)
   const page = receipt.page
   const missing: RecoveryMissingInput[] = []
 
@@ -72,7 +99,7 @@ export function auditRecoveryInputs(
     })
   } else {
     const requiredZdoc = new Set([
-      ...requiredRecoveryConfigPaths(page, overlayRoot),
+      ...requiredRecoveryConfigPaths(page, overlayRoot, sharedConfigRoot),
       ...receipt.inputs.zdoc.files.map(file => file.path),
     ])
     for (const filePath of [...requiredZdoc].sort((a, b) => a.localeCompare(b))) {

@@ -23,6 +23,8 @@ export interface PrCheckOptions {
   prBodyFile?: string
   previewOut?: string
   requireReviewTodos?: boolean
+  sharedConfig?: string
+  repositoryRoot?: string
 }
 
 export interface PrCheckPageSummary {
@@ -70,6 +72,7 @@ function readFlagValue(argv: readonly string[], index: number, flag: string): st
 
 export function parsePrCheckArgs(argv: string[]): PrCheckOptions {
   let root: string | undefined
+  let sharedConfig: string | undefined
   let prBodyFile: string | undefined
   let previewOut: string | undefined
   let requireReviewTodos = false
@@ -85,6 +88,12 @@ export function parsePrCheckArgs(argv: string[]): PrCheckOptions {
       case '--root': {
         if (root !== undefined) throw new Error('Duplicate option: --root')
         root = readFlagValue(argv, i, '--root')
+        i += 1
+        break
+      }
+      case '--shared-config': {
+        if (sharedConfig !== undefined) throw new Error('Duplicate option: --shared-config')
+        sharedConfig = readFlagValue(argv, i, '--shared-config')
         i += 1
         break
       }
@@ -128,6 +137,7 @@ export function parsePrCheckArgs(argv: string[]): PrCheckOptions {
 
   return {
     root,
+    ...(sharedConfig !== undefined ? { sharedConfig } : {}),
     ...(pages.length > 0 ? { pages } : {}),
     ...(prBodyFile !== undefined ? { prBodyFile } : {}),
     ...(previewOut !== undefined ? { previewOut } : {}),
@@ -356,7 +366,12 @@ export async function runPrCheck(
           contentErrors.push(...idCheck.errors)
           continue
         }
-        const single = await readLocalizedGroup({ root: options.root, page: pageId })
+        const single = await readLocalizedGroup({
+          root: options.root,
+          page: pageId,
+          sharedConfigRoot: options.sharedConfig,
+          repositoryRoot: options.repositoryRoot,
+        })
         if (!firstGroup) firstGroup = single
         for (const err of single.errors) {
           if (!err.page) {
@@ -369,14 +384,22 @@ export async function runPrCheck(
         selectedPages.push(...single.pages)
       }
       if (!firstGroup) {
-        firstGroup = await readLocalizedGroup({ root: options.root })
+        firstGroup = await readLocalizedGroup({
+          root: options.root,
+          sharedConfigRoot: options.sharedConfig,
+          repositoryRoot: options.repositoryRoot,
+        })
       }
       group = {
         ...firstGroup,
         pages: selectedPages,
       }
     } else {
-      group = await readLocalizedGroup({ root: options.root })
+      group = await readLocalizedGroup({
+        root: options.root,
+        sharedConfigRoot: options.sharedConfig,
+        repositoryRoot: options.repositoryRoot,
+      })
       selectedPages = group.pages
       contentErrors.push(...group.errors)
     }
@@ -432,7 +455,7 @@ export async function runPrCheck(
     }
 
     const preprocessAdapter = createLocalizedPreprocessAdapter({
-      groupRoot: group.realRoot,
+      groupRoot: group.sharedConfigRoot,
       hasFragmentsDir: group.hasFragmentsDir,
     })
 

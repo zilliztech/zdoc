@@ -46,7 +46,7 @@ test('[ZH-WP6b-2] Feishu unchanged while Git Chinese source updates invalidates 
   )
   replay.writeRel(
     fx.masterRoot,
-    'localized-docs/zh-CN/guides/Variables.json',
+    'config/guides/zh-CN/Variables.json',
     JSON.stringify({ endpoint: 'https://updated-cn.zilliz.com.cn', region: 'ali-cn-beijing' }, null, 2),
   )
   fx.masterCommit = replay.commitAll(fx.masterRoot, 'update Chinese Variables.json')

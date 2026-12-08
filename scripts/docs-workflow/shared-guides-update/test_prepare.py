@@ -83,7 +83,7 @@ class PreparationTest(unittest.TestCase):
         targets = [dict(manual='guides', path='docs/page'), dict(manual='guides-byoc', path='docs/page')]
         config = dict(pageId=page, sourceFile=source, files=[
             dict(path=prefix + 'page.yaml', ref='yaml'), dict(path=prefix + 'lock.yaml', ref='lock'),
-            dict(path='shared-docs/guides/Variables.json', ref='vars')])
+            dict(path='config/guides/en/Variables.json', ref='vars')])
         yaml = b'schema_version: 1\nsource:\n  file: site/en/source.md\npublish:\n  - manual: guides\n    path: docs/page\n  - manual: guides-byoc\n    path: docs/page\n'
         native = dict(commit=SOURCE, sourceFile=source, rawRef='raw-native', inventoryRef='inv-native',
                       manuals=[dict(target, ref='manual-' + target['manual']) for target in targets],
@@ -145,11 +145,11 @@ class PreparationTest(unittest.TestCase):
             (root / path).write_bytes(raw)
             return dict(path=path, sha256=digest, bytes=len(raw))
 
-        variables = (checkout / 'shared-docs/guides/Variables.json').read_bytes()
+        variables = (checkout / 'config/guides/en/Variables.json').read_bytes()
         variable_ref = store(variables)
         for rule in json.loads((HERE / 'historical-render-rules.json').read_bytes())['rules']:
             page, source = rule['pageId'], rule['sourceFile']
-            config = dict(pageId=page, sourceFile=source, files=[dict(path='shared-docs/guides/Variables.json', ref=variable_ref)])
+            config = dict(pageId=page, sourceFile=source, files=[dict(path='config/guides/en/Variables.json', ref=variable_ref)])
             original = base64.b64decode((fixture / (page + '.md.base64')).read_bytes())
             raw_ref = store(original)
             raw = dict(entries=[dict(path=source, oid=rule['rawOid'], ref=raw_ref)])
