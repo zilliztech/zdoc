@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "use-array-fields",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
     "en_path": "content/en/guides/tutorials/development/schema/use-array-fields.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/use-array-fields.json",
-    "file_sha256": "ee8219b9ded6a304852acff4c37630127c6380790a77c6330b2bbf2869cc2510",
+    "file_sha256": "69ad6148569df2f3868e000483ff2769996696550fe4cc7adb831b82fbec3d34",
     "channels": {
-      "current_sha256": "ef0a177fe05289dbf4369355a394c23a3cf641548656ccbc20708bd8962ffd41",
-      "next_sha256": "ef0a177fe05289dbf4369355a394c23a3cf641548656ccbc20708bd8962ffd41"
+      "current_sha256": "30d0c04cb467a021aa1dc61d1d069bca3ffbd660038bfe71aea3dba573e426f7",
+      "next_sha256": "30d0c04cb467a021aa1dc61d1d069bca3ffbd660038bfe71aea3dba573e426f7"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "fc1d234524f7faf911576a610b2da1a223f07ed7aa17f2eed67b30946494132e",
+    "source_sha256": "95483a3abdb12a1c45fe76506855f02b148ccea464120ebe9080fd4dbebc2ab4",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:03.318Z"
+    "updated_at": "2026-12-08T00:11:38.203Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,8 +34,8 @@
     },
     {
       "anchor": "limits",
-      "en_sha256": "fdf9c90416d42acde465a41de4b342d0a918a67533bb315f307f6b5e2cdc4890",
-      "zh_sha256": "84f101916bf21de8813d3c0959d9448bc8f01a1ae691f20916bc5be61f6c7e4c",
+      "en_sha256": "5aa1f1b36dda4fe29f0eeb7e75dfddcb1c40c8b0fc7c1a6b98a2a31632bc5b19",
+      "zh_sha256": "5e201e698a581521969dafca91780956ff78022a840868371aa07513084052a4",
       "code_blocks": []
     },
     {
