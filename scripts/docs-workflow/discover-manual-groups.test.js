@@ -56,7 +56,7 @@ async function writeManualGroup(sharedDocsRoot, group, content = manualYaml(grou
 
 test('discovers every registered manual-layout group in the live repository and skips page-layout guides', () => {
   const groups = discoverManualGroups()
-  assert.deepEqual(groups, ['node', 'rust'])
+  assert.deepEqual(groups, ['cpp', 'node', 'rust'])
 })
 
 test('CLI discovers live repository groups to stdout and supports --out file output', async () => {
@@ -67,7 +67,7 @@ test('CLI discovers live repository groups to stdout and supports --out file out
       encoding: 'utf8',
     })
     assert.equal(stdoutRun.status, 0, stdoutRun.stderr)
-    assert.equal(stdoutRun.stdout, '["node","rust"]\n')
+    assert.equal(stdoutRun.stdout, '["cpp","node","rust"]\n')
 
     const outFile = path.join(root, 'nested', 'groups.json')
     const outRun = spawnSync(process.execPath, [SCRIPT_PATH, '--out', outFile], {
@@ -76,7 +76,7 @@ test('CLI discovers live repository groups to stdout and supports --out file out
     })
     assert.equal(outRun.status, 0, outRun.stderr)
     assert.equal(outRun.stdout, '')
-    assert.equal(await readFile(outFile, 'utf8'), '["node","rust"]\n')
+    assert.equal(await readFile(outFile, 'utf8'), '["cpp","node","rust"]\n')
   } finally {
     await cleanup()
   }
