@@ -1,0 +1,9 @@
+check:
+  - localhost:19530
+  - 127.0.0.1
+  - root:Milvus
+# Intentional OSS defaults the Connect page documents verbatim (same rationale as rust:
+# the SDK's own default URI and credential pair).
+allow:
+  - 'Default: `"http://localhost:19530"`'
+  - 'milvus::ConnectParam connect_param{"http://localhost:19530", "root:Milvus"}'

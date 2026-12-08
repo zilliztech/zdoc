@@ -317,14 +317,16 @@ const definitions = [
   {
     id: 'cpp',
     kind: 'reference',
+    // Migrated from the Lark Drive v2.6/v3.0 manuals to a whole-manual shared-docs
+    // group (W0 gate G1, 2026-12-07): the English producer is the Git-pinned
+    // shared-docs/cpp projection, publishing the rust-precedent 166-page set.
     sources: {
-      'english-v2.6': remote('drive', 'CSzVfDgfAlne87dDj3vcnR3nnsg', 'XmndbkxkQaigA8soRiCcTT41nMd', 'cpp/v2.6.x', 'cppv26', 'v2.6.x', 'fallback'),
-      'english-v3.0': remote('drive', 'NVjgfJr5aleBsedDoKCcDpnJn9b', 'QdLkbfmnFatl4TsThKDc5Dobn5g', 'cpp/v3.0.x', 'cppv30', 'v3.0.x', 'active', 'english-v2.6'),
+      cpp: shared('shared-docs/cpp'),
       chineseTranslation: local('content/zh-CN/reference/api/cpp/cpp'),
     },
-    sourceOrder: ['english-v2.6', 'english-v3.0', 'chineseTranslation'],
+    sourceOrder: ['cpp', 'chineseTranslation'],
     publications: {
-      en: publication('en', 'english-v3.0', 'reference/api/cpp/cpp', 'reference', 'cpp', 'zilliz', undefined, ['cpp.md']),
+      en: publication('en', 'cpp', 'reference/api/cpp/cpp', 'reference', 'cpp', 'zilliz', undefined, ['cpp.md']),
       'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/api/cpp/cpp', 'reference', 'cpp'),
     },
     presentation: {

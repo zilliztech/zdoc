@@ -62,6 +62,16 @@ it('validates self-link fragments against the projected output instead of the ra
   expect(rewriteLinksAndImages(input('[x](wp5-links.md#Projected-away)', { cloudPages: [{ slug: 'wp5-links', title: 'WP5' }], targets: new Map([['wp5-links.md', raw]]) })))
     .toMatchObject({ errors: [{ code: 'ANCHOR_NOT_FOUND' }] })
 })
+it('resolves cross-page fragments with the Cloud anchor fallback in manual layouts', () => {
+  const raw = '## QueryIterator::Cursor\n'
+  const overrides = { sharedPages: new Map([['QueryIterator.md', 'Vector-QueryIterator']]),
+    targets: new Map([['QueryIterator.md', raw]]) }
+  expect(rewriteLinksAndImages(input('[x](QueryIterator.md#queryiteratorcursor)', { ...overrides, anchorCloudFallback: true })))
+    .toHaveProperty('markdown', '[x](./Vector-QueryIterator#queryiteratorcursor)')
+  // Guides layouts keep exact Milvus anchors; the fallback is manual-layout-only.
+  expect(rewriteLinksAndImages(input('[x](QueryIterator.md#queryiteratorcursor)', overrides)))
+    .toMatchObject({ errors: [{ code: 'ANCHOR_NOT_FOUND' }] })
+})
 it('[5-7] suggests equal and similar titles without adopting a differently named page', () => {
   const cloudPages = [{ slug: 'vector-embedding', title: 'Embedding Function Overview' }, { slug: 'functions', title: 'Embedding Functions' }]
   const result = rewriteLinksAndImages(input('[x](embedding-function-overview.md)', { cloudPages,
