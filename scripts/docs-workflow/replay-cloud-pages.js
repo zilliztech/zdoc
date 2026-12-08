@@ -15,7 +15,8 @@ const cloudBundle = require('../../packages/docs-tooling/src/lark/cloudPageBundl
 const sharedRouting = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
 const localizedRouting = require('../../packages/docs-tooling/src/lark/localizedPageRouting')
 const { validateGuidesBasePreflight } = require('../../packages/docs-tooling/src/lark/guidesBasePreflight')
-const { createSourceSnapshot } = require('../../packages/docs-tooling/src/lark/sourceSnapshot')
+const { createSourceSnapshot, validateCandidateSnapshot, createGuidesNavigationState } = require('../../packages/docs-tooling/src/lark/sourceSnapshot')
+const { planIncrementalFetch } = require('../../packages/docs-tooling/src/lark/incrementalFetchPlanner')
 const Scraper = require('../../packages/docs-tooling/src/lark/larkDocScraper')
 const DocWriter = require('../../packages/docs-tooling/src/lark/larkDocWriter')
 const LarkSourceIndex = require('../../packages/docs-tooling/src/lark/larkSourceIndex')
@@ -25,9 +26,12 @@ const cloudSources = require('./guides-cloud-sources')
 const localizedWorkflow = require('./guides-localized-sources')
 const { createCheckpointArtifact } = require('./create-checkpoint-artifact')
 const { publishCheckpointTransaction } = require('./checkpoint-publication')
-const { preflightCheckpointArchive } = require('./preflight-checkpoint-archive')
+const { inspectArchive, preflightCheckpointArchive } = require('./preflight-checkpoint-archive')
 const { validateCheckpointArtifact } = require('./validate-checkpoint-artifact')
-const { detectGuidesLegacyDriftInTree } = require('../../packages/docs-tooling/src/shared-docs/adapters/guides-config-paths.cjs')
+const {
+  detectGuidesLegacyDriftInTree,
+  resolveGuidesSharedConfigSync,
+} = require('../../packages/docs-tooling/src/shared-docs/adapters/guides-config-paths.cjs')
 
 const { buildZdocSiteIndex } = loadTypeScript(
   path.resolve(__dirname, '../../packages/docs-tooling/src/cloud-docs/adapters/zdoc-site-index.ts'),
@@ -52,6 +56,9 @@ const { parseCloudPageConfig } = loadTypeScript(
 )
 const { DEFAULT_CLOUD_BETA_VALUES } = loadTypeScript(
   path.resolve(__dirname, '../../packages/docs-tooling/src/cloud-docs/adapters/fs-reader.ts'),
+)
+const { readActiveState: readSharedActiveState } = loadTypeScript(
+  path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/adapters/handoff/routing.ts'),
 )
 
 const TOOLING = path.resolve(__dirname, '../..')
@@ -409,6 +416,33 @@ function createIsolatedFixture(t, { useRealAssets = true } = {}) {
   writeRel(devRoot, 'generated/zh-CN/sidebars/guides-byoc.sidebar.js', 'module.exports = [];\n')
   writeRel(devRoot, 'generated/zh-CN/sidebars/tools.sidebar.js', 'module.exports = [];\n')
   writeRel(devRoot, 'packages/docs-tooling/src/lark/meta/media-cache/guides.json', JSON.stringify({ schemaVersion: 1, entries: [] }, null, 2))
+  // Seed a historical shared-pages/ coexistence manifest so replay verifies disjoint cloud-pages/ vs shared-pages/ ownership
+  writeRel(
+    devRoot,
+    'generated/en/manifests/shared-pages/guides/active.json',
+    JSON.stringify(
+      {
+        schema_version: 1,
+        pages: [
+          {
+            page: 'legacy-shared',
+            record: 'rec-shared-legacy',
+            feishu_token: 'wikcnLegacyShared',
+            feishu_aliases: ['wikcnLegacyShared'],
+            anchors: { overview: 'overview' },
+            activated_in: '100',
+          },
+        ],
+      },
+      null,
+      2,
+    ),
+  )
+  writeRel(
+    devRoot,
+    'generated/en/manifests/shared-pages/guides/legacy-shared.json',
+    JSON.stringify({ schema_version: 1, page: 'legacy-shared', token: 'wikcnLegacyShared', outputs: [] }, null, 2),
+  )
 
   if (realAssets) {
     // Seed a real-data snapshot slice from guides-uat-last-success.json so baseline preflight & snapshot compatibility use real schema/metadata
@@ -1041,23 +1075,52 @@ function assertStrictWriteBoundaryIsolation(fixture, commitSha, baseCommitSha, {
   }
 }
 
-async function verifyRetainedCheckpointRoot(retainedCheckpointRoot) {
+function createOfflineImageFetch({ statusByUrl = {}, defaultStatus = 200, contentType = 'image/png' } = {}) {
+  const calls = []
+  const fetchImpl = async (url, init = {}) => {
+    const target = String(url)
+    calls.push({ url: target, method: init.method || 'GET' })
+    const status = Object.hasOwn(statusByUrl, target) ? statusByUrl[target] : defaultStatus
+    return {
+      ok: status >= 200 && status < 300,
+      status,
+      headers: {
+        get(name) {
+          if (status !== 200) return null
+          return String(name).toLowerCase() === 'content-type' ? contentType : null
+        },
+      },
+    }
+  }
+  return { fetchImpl, calls }
+}
+
+async function verifyRetainedCheckpointRoot(retainedCheckpointRoot, { expectedMasterSha = null } = {}) {
   const resolved = path.resolve(retainedCheckpointRoot)
   if (!fs.existsSync(resolved)) {
     throw new Error(`Retained checkpoint root does not exist: ${resolved}`)
   }
+  const tmpRoot = fs.realpathSync(os.tmpdir())
+  const scratchDir = fs.mkdtempSync(path.join(tmpRoot, 'cd-wp6-preflight-'))
   const verified = []
-  const entries = fs.readdirSync(resolved, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))
-  for (const entry of entries) {
-    const abs = path.join(resolved, entry.name)
-    if (entry.isFile() && /\.(?:tar|tgz|tar\.gz)$/i.test(entry.name)) {
-      const manifestOut = path.join(os.tmpdir(), `cd-wp6-preflight-${process.pid}-${entry.name}.json`)
-      try {
+  try {
+    const entries = fs.readdirSync(resolved, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))
+    for (const entry of entries) {
+      const abs = path.join(resolved, entry.name)
+      if (entry.isFile() && /\.(?:tar|tgz|tar\.gz)$/i.test(entry.name)) {
+        // Validate archive structure and entry safety BEFORE extracting manifest bytes from tar
+        inspectArchive(abs)
+        const manifestBytes = execFileSync('tar', ['-xOf', abs, 'checkpoint-group/manifest.json'], {
+          maxBuffer: 2 * 1024 * 1024,
+        })
+        const inspectedManifest = JSON.parse(manifestBytes.toString('utf8'))
+        const targetMasterSha = expectedMasterSha || inspectedManifest.masterSha
+        const manifestOut = path.join(scratchDir, `${verified.length}-${entry.name}.json`)
         const archiveResult = preflightCheckpointArchive({
           archive: abs,
           manifestOutput: manifestOut,
           group: 'guides',
-          masterSha: JSON.parse(execFileSync('tar', ['-xOf', abs, 'checkpoint-group/manifest.json'], { encoding: 'utf8' })).masterSha,
+          masterSha: targetMasterSha,
         })
         verified.push({
           kind: 'archive',
@@ -1067,22 +1130,25 @@ async function verifyRetainedCheckpointRoot(retainedCheckpointRoot) {
           masterSha: archiveResult.manifest.masterSha,
           fileCount: archiveResult.manifest.files.length,
         })
-      } finally {
-        fs.rmSync(manifestOut, { force: true })
+      } else if (entry.isDirectory() && fs.existsSync(path.join(abs, 'manifest.json'))) {
+        const manifest = await validateCheckpointArtifact(abs, { group: 'guides' })
+        if (expectedMasterSha && manifest.masterSha !== expectedMasterSha) {
+          throw new Error(`Checkpoint directory masterSha mismatch: expected ${expectedMasterSha}, got ${manifest.masterSha}`)
+        }
+        verified.push({
+          kind: 'directory',
+          name: entry.name,
+          manifestSha256: sha256(fs.readFileSync(path.join(abs, 'manifest.json'))),
+          group: manifest.group,
+          masterSha: manifest.masterSha,
+          fileCount: manifest.files.length,
+        })
       }
-    } else if (entry.isDirectory() && fs.existsSync(path.join(abs, 'manifest.json'))) {
-      const manifest = await validateCheckpointArtifact(abs, { group: 'guides' })
-      verified.push({
-        kind: 'directory',
-        name: entry.name,
-        manifestSha256: sha256(fs.readFileSync(path.join(abs, 'manifest.json'))),
-        group: manifest.group,
-        masterSha: manifest.masterSha,
-        fileCount: manifest.files.length,
-      })
     }
+    return verified
+  } finally {
+    fs.rmSync(scratchDir, { recursive: true, force: true })
   }
-  return verified
 }
 
 async function runAllReplayScenarios({ evidenceRoot = null, retainedCheckpointRoot = null } = {}) {
@@ -1121,6 +1187,45 @@ async function runAllReplayScenarios({ evidenceRoot = null, retainedCheckpointRo
     assert.ok(fs.existsSync(path.join(fx.devRoot, 'content/en/guides/tutorials/management/billing-overview.md')))
     assert.ok(fs.existsSync(path.join(fx.devRoot, 'content/en/byoc/tutorials/management/billing-overview.md')))
     assert.ok(fs.existsSync(path.join(fx.devRoot, 'generated/en/manifests/cloud-pages/guides/active.json')))
+    assert.ok(fs.existsSync(path.join(fx.devRoot, 'generated/en/manifests/shared-pages/guides/legacy-shared.json')))
+    // Verify legacy shared-pages/ receipt coexists cleanly and enforces OWNERSHIP_REVERTED without colliding with cloud-pages/
+    assert.throws(
+      () =>
+        sharedRouting.createRoutingContext({
+          site: 'en',
+          tables: fx.tables,
+          repositoryRoot: fx.masterRoot,
+          baselineRoot: fx.devRoot,
+          masterCommit: fx.masterCommit,
+          active: readSharedActiveState(fx.devRoot, 'guides'),
+          records: [
+            ...fx.records,
+            feishuBaseRecord('rec-shared-legacy', 'legacy-shared', 'wikcnLegacyShared', { order: 2 }),
+          ],
+        }),
+      /OWNERSHIP_REVERTED/,
+    )
+    // Verify SHARED_CONFIG_LEGACY_DRIFT through the real PR-check & shared-config loader path
+    writeRel(fx.masterRoot, 'shared-docs/guides/Variables.json', '{}\n')
+    let driftJson = ''
+    const driftCode = await runPrCheck(
+      {
+        root: path.join(fx.masterRoot, 'cloud-docs/guides'),
+        repositoryRoot: fx.masterRoot,
+        pages: ['billing-overview'],
+        skipImageReachability: true,
+        json: true,
+      },
+      text => { driftJson += text },
+      () => {},
+    )
+    assert.equal(driftCode, 1)
+    assert.ok(JSON.parse(driftJson).errors.some(e => e.code === 'SHARED_CONFIG_LEGACY_DRIFT'))
+    assert.throws(
+      () => resolveGuidesSharedConfigSync({ site: 'en', repositoryRoot: fx.masterRoot }),
+      /SHARED_CONFIG_LEGACY_DRIFT/,
+    )
+    fs.rmSync(path.join(fx.masterRoot, 'shared-docs'), { recursive: true, force: true })
 
     // Warm zero-drift run reuses both pages from dev baseline (zero MDX, receipt, active.json, or snapshot diffs)
     const r1Warm = await runEnCloudRound(fx, { runId: 's1-warm' })
@@ -1219,11 +1324,31 @@ async function runAllReplayScenarios({ evidenceRoot = null, retainedCheckpointRo
     )
     assert.match(publishedReader, /Updated Feishu ordinary content v2/)
     assert.match(publishedReader, /\/docs\/billing-overview#billing-cycles/)
+
+    // Also update config/guides/en/Variables.json with unchanged Feishu records -> cache invalidation & updated MDX
+    const billingReceiptBeforeVars = JSON.parse(
+      fs.readFileSync(path.join(fx.devRoot, 'generated/en/manifests/cloud-pages/guides/billing-overview.json'), 'utf8'),
+    )
+    const varsObj = JSON.parse(fs.readFileSync(path.join(fx.masterRoot, REAL_ASSET_PATHS.enVariables), 'utf8'))
+    varsObj.product_name = 'Zilliz Cloud vNext'
+    writeRel(fx.masterRoot, REAL_ASSET_PATHS.enVariables, `${JSON.stringify(varsObj, null, 2)}\n`)
+    fx.masterCommit = commitAll(fx.masterRoot, 'update EN Variables.json product_name')
+    const r2Vars = await runEnCloudRound(fx, { records: mixedRecords, runId: 's2-vars-invalidation' })
+    assert.equal(r2Vars.genResult.bundle.outcomes.find(o => o.page === 'billing-overview').status, 'success')
+    const billingAfterVars = fs.readFileSync(
+      path.join(fx.devRoot, 'content/en/guides/tutorials/management/billing-overview.md'),
+      'utf8',
+    )
+    assert.match(billingAfterVars, /Zilliz Cloud vNext/)
+    const billingReceiptAfterVars = JSON.parse(
+      fs.readFileSync(path.join(fx.devRoot, 'generated/en/manifests/cloud-pages/guides/billing-overview.json'), 'utf8'),
+    )
+    assert.notEqual(billingReceiptAfterVars.shared_config_sha256, billingReceiptBeforeVars.shared_config_sha256)
     report.scenarios.push({
       id: 2,
       name: 'mixed-cloud-git-and-feishu-bitable-atomic-publish',
       status: 'passed',
-      resultSha: r2.pubResult.resultSha,
+      resultSha: r2Vars.pubResult.resultSha,
     })
 
     // 3. Localized cloud_page mode (en_source.cloud_page + ZH Variables.json + PROMOTE_EN_MISMATCH)
@@ -1426,26 +1551,52 @@ metadata:
     )
     const unoffloadedSha = commitAll(fx.masterRoot, 'add local image before offload')
 
-    // PR check fails closed with CLOUD_LOCAL_IMAGE_FORBIDDEN before offload
+    // PR check fails closed with CLOUD_LOCAL_IMAGE_FORBIDDEN before offload (offline reachability active)
+    const offlineOk = createOfflineImageFetch({ defaultStatus: 200 })
+    let preOffloadJson = ''
     const preOffloadCheck = await runPrCheck(
       {
         root: path.join(fx.masterRoot, 'cloud-docs/guides'),
         repositoryRoot: fx.masterRoot,
         pages: ['access-overview'],
-        skipImageReachability: true,
+        fetchImpl: offlineOk.fetchImpl,
         json: true,
       },
-      () => {},
+      text => { preOffloadJson += text },
       () => {},
     )
     assert.equal(preOffloadCheck, 1)
+    assert.ok(JSON.parse(preOffloadJson).errors.some(e => e.code === 'CLOUD_LOCAL_IMAGE_FORBIDDEN'))
+
+    // Orphaned unreferenced binary PNG triggers CLOUD_ORPHANED_LOCAL_IMAGE in offload-images
+    writeRel(fx.masterRoot, 'cloud-docs/guides/pages/access-overview/assets/orphan.png', SAMPLE_PNG_V2)
+    const orphanHead = commitAll(fx.masterRoot, 'add unreferenced orphan local image')
+    let orphanJson = ''
+    const orphanExit = await runOffloadImages(
+      {
+        repositoryRoot: fx.masterRoot,
+        base: imgBaseCommit,
+        head: orphanHead,
+        enBaseUrl: EN_IMAGE_BED_URL,
+        enBucket: 'zdoc-images',
+        s3Client: fx.imageStore.s3Client,
+        ossClient: fx.imageStore.ossClient,
+        json: true,
+      },
+      text => { orphanJson += text },
+      () => {},
+    )
+    assert.equal(orphanExit, 1)
+    assert.ok(JSON.parse(orphanJson).errors.some(e => e.code === 'CLOUD_ORPHANED_LOCAL_IMAGE'))
+    fs.rmSync(path.join(fx.masterRoot, 'cloud-docs/guides/pages/access-overview/assets/orphan.png'), { force: true })
+    const cleanUnOffloadedHead = commitAll(fx.masterRoot, 'remove unreferenced orphan local image')
 
     // Offload uploads v1 PNG to S3, rewrites source.md to immutable HTTPS URL, removes binary PNG
     const offloadExit1 = await runOffloadImages(
       {
         repositoryRoot: fx.masterRoot,
         base: imgBaseCommit,
-        head: unoffloadedSha,
+        head: cleanUnOffloadedHead,
         enBaseUrl: EN_IMAGE_BED_URL,
         enBucket: 'zdoc-images',
         s3Client: fx.imageStore.s3Client,
@@ -1457,8 +1608,41 @@ metadata:
     assert.equal(offloadExit1, 0)
     assert.equal(fs.existsSync(path.join(fx.masterRoot, 'cloud-docs/guides/pages/access-overview/assets/diagram.png')), false)
     fx.masterCommit = commitAll(fx.masterRoot, 'offloaded v1 image')
-    const r6v1 = await runEnCloudRound(fx, { records: mixedRecords, runId: 's6-img-v1' })
     const v1Hash = sha256(SAMPLE_PNG_V1)
+    const v1CdnUrl = `${EN_IMAGE_BED_URL}/shared/${v1Hash}.png`
+
+    // Offline reachability check passes when CDN returns 200 and rejects CLOUD_IMAGE_UNREACHABLE on 404
+    let reachableJson = ''
+    const reachableCode = await runPrCheck(
+      {
+        root: path.join(fx.masterRoot, 'cloud-docs/guides'),
+        repositoryRoot: fx.masterRoot,
+        pages: ['access-overview'],
+        fetchImpl: createOfflineImageFetch({ statusByUrl: { [v1CdnUrl]: 200 } }).fetchImpl,
+        json: true,
+      },
+      text => { reachableJson += text },
+      () => {},
+    )
+    assert.equal(reachableCode, 0, reachableJson)
+    assert.ok(JSON.parse(reachableJson).checkedImageUrls.includes(v1CdnUrl))
+
+    let unreachableJson = ''
+    const unreachableCode = await runPrCheck(
+      {
+        root: path.join(fx.masterRoot, 'cloud-docs/guides'),
+        repositoryRoot: fx.masterRoot,
+        pages: ['access-overview'],
+        fetchImpl: createOfflineImageFetch({ statusByUrl: { [v1CdnUrl]: 404 } }).fetchImpl,
+        json: true,
+      },
+      text => { unreachableJson += text },
+      () => {},
+    )
+    assert.equal(unreachableCode, 1)
+    assert.ok(JSON.parse(unreachableJson).errors.some(e => e.code === 'CLOUD_IMAGE_UNREACHABLE'))
+
+    const r6v1 = await runEnCloudRound(fx, { records: mixedRecords, runId: 's6-img-v1' })
     assert.match(
       fs.readFileSync(path.join(fx.devRoot, 'content/en/guides/tutorials/management/access-overview.md'), 'utf8'),
       new RegExp(`${EN_IMAGE_BED_URL}/shared/${v1Hash}\\.png`),
@@ -1559,22 +1743,110 @@ metadata:
       status: 'passed',
     })
 
-    // 8. Real retained guides-uat-last-success.json + config/guides/{en,zh-CN}/ compatibility & strict write-boundary isolation
-    assert.equal(
-      detectGuidesLegacyDriftInTree('en', [REAL_ASSET_PATHS.enVariables, 'shared-docs/guides/Variables.json']).drift,
-      true,
-    )
-    const realSnapshotSlice = {
-      ...realAssets.snapshotJson,
-      records: realAssets.snapshotJson.records.slice(0, 10),
+    // 8. Real retained guides-uat-last-success.json slice -> routing + planning + snapshot validation + checkpoint archive & dir preflight
+    const realSliceRecords = realAssets.snapshotJson.records.slice(0, 10).map((row, index) => ({
+      record_id: row.record_id,
+      base_table_id: row.table_id,
+      base_table_name: row.table_name,
+      base_record_index: index,
+      fields: {
+        Docs: { text: row.title, link: row.doc_link },
+        Slug: row.slug,
+        Labels: row.title,
+        'Placement Type': row.placement_type || 'canonical',
+        Targets: ['Zilliz.SaaS', 'Zilliz.BYOC'],
+        Status: 'Published',
+      },
+    }))
+    const realTables = [...new Map(realSliceRecords.map(r => [r.base_table_id, { table_id: r.base_table_id, name: r.base_table_name }])).values()]
+    const realSliceCtx = sharedRouting.createRoutingContext({
+      site: 'en',
+      tables: realTables,
+      records: realSliceRecords,
+      repositoryRoot: fx.masterRoot,
+      baselineRoot: fx.devRoot,
+      masterCommit: fx.masterCommit,
+    })
+    assert.equal(realSliceCtx.errors.length, 0)
+    const sliceSourceDir = path.join(fx.root, 'real-slice-sources')
+    fs.mkdirSync(sliceSourceDir, { recursive: true })
+    for (const row of realAssets.snapshotJson.records.slice(0, 10)) {
+      if (row.doc_token) {
+        writeRel(
+          sliceSourceDir,
+          `${row.doc_token}.json`,
+          `${JSON.stringify(makeFeishuDocPayload(row.doc_token, row.slug, row.title, [`Real slice ${row.slug}`]), null, 2)}\n`,
+        )
+      }
     }
-    assert.equal(realSnapshotSlice.records.length, 10)
+    const realNav = createGuidesNavigationState(realSliceRecords)
+    const prevSliceNav = createGuidesNavigationState(realSliceRecords.slice(0, 8))
+    const realSliceSnapshot = createSourceSnapshot({
+      manualName: 'guides',
+      buildEnv: realAssets.snapshotJson.build_env || 'uat',
+      docSourceDir: sliceSourceDir,
+      baseAppToken: realAssets.snapshotJson.base_app_token || 'Ac7xbs2k1ad7bjsCXr0ccHe9nMh',
+      records: realSliceRecords,
+      routingContext: realSliceCtx,
+      guidesNavigation: realNav,
+    })
+    realSliceSnapshot.generated_at = FIXED_TIME
+    validateCandidateSnapshot(realSliceSnapshot, { manual: 'guides', buildEnv: realSliceSnapshot.build_env })
+    const prevRealSliceSnapshot = {
+      ...realSliceSnapshot,
+      records: realSliceSnapshot.records.slice(0, 8),
+      navigation_records: prevSliceNav.navigationRecords,
+      table_digests: prevSliceNav.tableDigests,
+    }
+    const slicePlan = planIncrementalFetch({
+      manualName: 'guides',
+      docSourceDir: sliceSourceDir,
+      records: realSliceRecords,
+      previousSnapshot: prevRealSliceSnapshot,
+      routingContext: realSliceCtx,
+    })
+    assert.equal(slicePlan.mode, 'incremental')
+    assert.equal(slicePlan.changed_records.length, 2)
+
+    // Create a real checkpoint directory & .tar.gz archive from the dev workspace and verify both via verifyRetainedCheckpointRoot
+    const rawCheckpointRoot = path.join(fx.root, 'raw-checkpoint-build')
+    const rawCheckpointOut = path.join(rawCheckpointRoot, 'checkpoint-group')
+    const retainedRoot = path.join(fx.root, 'retained-checkpoints')
+    const retainedDir = path.join(retainedRoot, 'checkpoint-group')
+    fs.mkdirSync(rawCheckpointRoot, { recursive: true })
+    fs.mkdirSync(retainedRoot, { recursive: true })
+    const prevSite = process.env.ZDOC_SITE
+    process.env.ZDOC_SITE = 'en'
+    try {
+      await createCheckpointArtifact({
+        group: 'guides',
+        masterSha: fx.masterCommit,
+        devBaselineSha: initialDevSha,
+        baselineDir: fx.devRoot,
+        workspace: fx.devRoot,
+        output: rawCheckpointOut,
+        validationCommands: ['node --version'],
+        createdAt: FIXED_TIME,
+      })
+    } finally {
+      if (prevSite === undefined) delete process.env.ZDOC_SITE
+      else process.env.ZDOC_SITE = prevSite
+    }
+    fs.cpSync(fs.realpathSync(rawCheckpointOut), retainedDir, { recursive: true })
+    const checkpointTar = path.join(retainedRoot, 'guides-checkpoint.tar.gz')
+    execFileSync('tar', ['-czf', checkpointTar, '-C', retainedRoot, 'checkpoint-group'])
+    const verifiedRetained = await verifyRetainedCheckpointRoot(retainedRoot, { expectedMasterSha: fx.masterCommit })
+    assert.equal(verifiedRetained.some(item => item.kind === 'directory' && item.group === 'guides'), true)
+    assert.equal(verifiedRetained.some(item => item.kind === 'archive' && item.group === 'guides'), true)
+
     assertStrictWriteBoundaryIsolation(fx, r6v2.pubResult.resultSha, initialDevSha, { site: 'en' })
     report.scenarios.push({
       id: 8,
       name: 'real-retained-snapshot-config-compatibility-and-isolation',
       status: 'passed',
       realSnapshotRecords: realAssets.snapshotJson.records.length,
+      realSliceChangedCount: slicePlan.changed_records.length,
+      verifiedCheckpointCount: verifiedRetained.length,
       finalDevSha: fx.devCommit,
     })
 
@@ -1598,25 +1870,66 @@ metadata:
   }
 }
 
-if (require.main === module) {
-  const argv = process.argv.slice(2)
+function parseCliArgs(argv) {
   let evidenceRoot = null
   let retainedCheckpointRoot = null
-  for (let i = 0; i < argv.length; i += 2) {
-    if (argv[i] === '--evidence-root' && argv[i + 1]) {
-      evidenceRoot = argv[i + 1]
-    } else if (argv[i] === '--retained-checkpoint-root' && argv[i + 1]) {
-      retainedCheckpointRoot = argv[i + 1]
+  let help = false
+
+  const readFlagValue = (index, flag) => {
+    const value = argv[index + 1]
+    if (!value || value.startsWith('--')) {
+      throw new Error(`Missing value for ${flag}`)
+    }
+    return value
+  }
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i]
+    if (arg === '--help' || arg === '-h') {
+      help = true
+    } else if (arg === '--evidence-root') {
+      if (evidenceRoot !== null) throw new Error('Duplicate CLI flag: --evidence-root')
+      evidenceRoot = readFlagValue(i, '--evidence-root')
+      i += 1
+    } else if (arg === '--retained-checkpoint-root') {
+      if (retainedCheckpointRoot !== null) throw new Error('Duplicate CLI flag: --retained-checkpoint-root')
+      retainedCheckpointRoot = readFlagValue(i, '--retained-checkpoint-root')
+      i += 1
+    } else if (arg.startsWith('-')) {
+      throw new Error(`Unknown CLI flag: ${arg}`)
+    } else {
+      throw new Error(`Unexpected positional argument: ${arg}`)
     }
   }
-  runAllReplayScenarios({ evidenceRoot, retainedCheckpointRoot })
-    .then(report => {
-      process.stdout.write(`${JSON.stringify(report, null, 2)}\n`)
+
+  return { help, evidenceRoot, retainedCheckpointRoot }
+}
+
+if (require.main === module) {
+  let parsed
+  try {
+    parsed = parseCliArgs(process.argv.slice(2))
+  } catch (error) {
+    console.error(`Error: ${error.message}`)
+    process.exitCode = 1
+  }
+  if (parsed?.help) {
+    process.stdout.write(
+      'Usage: node scripts/docs-workflow/replay-cloud-pages.js [--evidence-root <dir>] [--retained-checkpoint-root <dir>]\n',
+    )
+  } else if (parsed) {
+    runAllReplayScenarios({
+      evidenceRoot: parsed.evidenceRoot,
+      retainedCheckpointRoot: parsed.retainedCheckpointRoot,
     })
-    .catch(error => {
-      console.error(error.stack || error.message)
-      process.exitCode = 1
-    })
+      .then(report => {
+        process.stdout.write(`${JSON.stringify(report, null, 2)}\n`)
+      })
+      .catch(error => {
+        console.error(error.stack || error.message)
+        process.exitCode = 1
+      })
+  }
 }
 
 module.exports = {
@@ -1630,11 +1943,13 @@ module.exports = {
   commitAll,
   createInMemoryImageStore,
   createIsolatedFixture,
+  createOfflineImageFetch,
   feishuBaseRecord,
   git,
   loadRealRepoAssets,
   makeFeishuDocPayload,
   makeZhCloudBaselineJson,
+  parseCliArgs,
   runAllReplayScenarios,
   runEnCloudRound,
   runZhLocalizedRound,

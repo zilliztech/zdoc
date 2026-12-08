@@ -1,7 +1,7 @@
 'use strict'
 
 const assert = require('node:assert/strict')
-const { spawnSync } = require('node:child_process')
+const { execFileSync, spawnSync } = require('node:child_process')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
@@ -10,11 +10,22 @@ const test = require('node:test')
 const replay = require('./replay-cloud-pages')
 const cloudSources = require('./guides-cloud-sources')
 const localizedWorkflow = require('./guides-localized-sources')
+const { createCheckpointArtifact } = require('./create-checkpoint-artifact')
 const cloudBundle = require('../../packages/docs-tooling/src/lark/cloudPageBundle')
 const sharedRouting = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
 const localizedRouting = require('../../packages/docs-tooling/src/lark/localizedPageRouting')
 const { validateGuidesBasePreflight } = require('../../packages/docs-tooling/src/lark/guidesBasePreflight')
+const { createSourceSnapshot, validateCandidateSnapshot, createGuidesNavigationState } = require('../../packages/docs-tooling/src/lark/sourceSnapshot')
+const { planIncrementalFetch } = require('../../packages/docs-tooling/src/lark/incrementalFetchPlanner')
+const {
+  detectGuidesLegacyDriftInTree,
+  resolveGuidesSharedConfigSync,
+} = require('../../packages/docs-tooling/src/shared-docs/adapters/guides-config-paths.cjs')
 const { loadTypeScript } = require('../lib/load-typescript')
+
+const { readActiveState: readSharedActiveState } = loadTypeScript(
+  path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/adapters/handoff/routing.ts'),
+)
 
 const { runPrCheck } = loadTypeScript(
   path.resolve(__dirname, '../../packages/docs-tooling/src/cloud-docs/commands/pr-check.ts'),
@@ -34,7 +45,6 @@ const { runCheck } = loadTypeScript(
 const { planPageSchedule } = loadTypeScript(
   path.resolve(__dirname, '../../packages/docs-tooling/src/localized-docs/core/schedule.ts'),
 )
-const { detectGuidesLegacyDriftInTree } = require('../../packages/docs-tooling/src/shared-docs/adapters/guides-config-paths.cjs')
 
 const timeout = 120000
 
@@ -113,6 +123,47 @@ test('[CD-WP6-1] Cloud cold publish and warm zero-drift reuse against isolated l
     movedActive.pages.find(p => p.page === 'billing-overview')?.last_seen_record_id,
     'rec-billing-NEW-ID',
   )
+
+  // Legacy shared-pages/ receipt coexists cleanly and preserves OWNERSHIP_REVERTED without colliding with cloud-pages/
+  assert.ok(fs.existsSync(path.join(fx.devRoot, 'generated/en/manifests/shared-pages/guides/legacy-shared.json')))
+  assert.throws(
+    () =>
+      sharedRouting.createRoutingContext({
+        site: 'en',
+        tables: fx.tables,
+        repositoryRoot: fx.masterRoot,
+        baselineRoot: fx.devRoot,
+        masterCommit: fx.masterCommit,
+        active: readSharedActiveState(fx.devRoot, 'guides'),
+        records: [
+          ...movedRecords,
+          replay.feishuBaseRecord('rec-shared-legacy', 'legacy-shared', 'wikcnLegacyShared', { order: 2 }),
+        ],
+      }),
+    /OWNERSHIP_REVERTED/,
+  )
+
+  // Verify SHARED_CONFIG_LEGACY_DRIFT through real PR check & shared-config loader when shared-docs/guides/Variables.json coexists
+  replay.writeRel(fx.masterRoot, 'shared-docs/guides/Variables.json', '{}\n')
+  let driftOut = ''
+  const driftCode = await runPrCheck(
+    {
+      root: path.join(fx.masterRoot, 'cloud-docs/guides'),
+      repositoryRoot: fx.masterRoot,
+      pages: ['billing-overview'],
+      skipImageReachability: true,
+      json: true,
+    },
+    text => { driftOut += text },
+    () => {},
+  )
+  assert.equal(driftCode, 1)
+  assert.ok(JSON.parse(driftOut).errors.some(e => e.code === 'SHARED_CONFIG_LEGACY_DRIFT'))
+  assert.throws(
+    () => resolveGuidesSharedConfigSync({ site: 'en', repositoryRoot: fx.masterRoot }),
+    /SHARED_CONFIG_LEGACY_DRIFT/,
+  )
+  fs.rmSync(path.join(fx.masterRoot, 'shared-docs'), { recursive: true, force: true })
 })
 
 test('[CD-WP6-2] mixed source.md and Feishu Bitable updates publish atomically while ignoring dirty worktree', { timeout }, async t => {
@@ -164,6 +215,7 @@ test('[CD-WP6-2] mixed source.md and Feishu Bitable updates publish atomically w
 
   const mixed = await replay.runEnCloudRound(fx, { records: mixedRecords, runId: 'cd-wp6-2-mixed' })
   assert.equal(mixed.pubResult.status, 'published')
+  replay.git(fx.masterRoot, 'checkout', '--', 'cloud-docs/guides/pages/billing-overview/source.md')
 
   const billingMdx = fs.readFileSync(
     path.join(fx.devRoot, 'content/en/guides/tutorials/management/billing-overview.md'),
@@ -178,6 +230,27 @@ test('[CD-WP6-2] mixed source.md and Feishu Bitable updates publish atomically w
   )
   assert.match(faqMdx, /Feishu ordinary body updated simultaneously/)
   assert.match(faqMdx, /\/docs\/billing-overview#billing-cycles/)
+
+  // Update config/guides/en/Variables.json while keeping mixedRecords unchanged -> invalidates cache and updates MDX + receipt hash
+  const receiptBeforeVars = JSON.parse(
+    fs.readFileSync(path.join(fx.devRoot, 'generated/en/manifests/cloud-pages/guides/billing-overview.json'), 'utf8'),
+  )
+  const varsJson = JSON.parse(fs.readFileSync(path.join(fx.masterRoot, replay.REAL_ASSET_PATHS.enVariables), 'utf8'))
+  varsJson.product_name = 'Zilliz Cloud vNext'
+  replay.writeRel(fx.masterRoot, replay.REAL_ASSET_PATHS.enVariables, `${JSON.stringify(varsJson, null, 2)}\n`)
+  fx.masterCommit = replay.commitAll(fx.masterRoot, 'update EN Variables.json product_name')
+
+  const varsRound = await replay.runEnCloudRound(fx, { records: mixedRecords, runId: 'cd-wp6-2-vars' })
+  assert.equal(varsRound.genResult.bundle.outcomes.find(o => o.page === 'billing-overview').status, 'success')
+  const billingAfterVars = fs.readFileSync(
+    path.join(fx.devRoot, 'content/en/guides/tutorials/management/billing-overview.md'),
+    'utf8',
+  )
+  assert.match(billingAfterVars, /Zilliz Cloud vNext/)
+  const receiptAfterVars = JSON.parse(
+    fs.readFileSync(path.join(fx.devRoot, 'generated/en/manifests/cloud-pages/guides/billing-overview.json'), 'utf8'),
+  )
+  assert.notEqual(receiptAfterVars.shared_config_sha256, receiptBeforeVars.shared_config_sha256)
 })
 
 test('[CD-WP6-3] localized cloud_page mode reads CloudPageReceipt, expands ZH Variables, and enforces PROMOTE_EN_MISMATCH', { timeout }, async t => {
@@ -540,12 +613,13 @@ test('[CD-WP6-6] image offload SHA drift and Plan B2 zero-binary-image hard guar
   const head1 = replay.commitAll(fx.masterRoot, 'add local image v1')
 
   let prJson = ''
+  const offlineOk = replay.createOfflineImageFetch({ defaultStatus: 200 })
   const failPrCode = await runPrCheck(
     {
       root: path.join(fx.masterRoot, 'cloud-docs/guides'),
       repositoryRoot: fx.masterRoot,
       pages: ['access-overview'],
-      skipImageReachability: true,
+      fetchImpl: offlineOk.fetchImpl,
       json: true,
     },
     text => { prJson += text },
@@ -564,7 +638,7 @@ test('[CD-WP6-6] image offload SHA drift and Plan B2 zero-binary-image hard guar
       root: path.join(fx.masterRoot, 'cloud-docs/guides'),
       repositoryRoot: fx.masterRoot,
       pages: ['access-overview'],
-      skipImageReachability: true,
+      fetchImpl: offlineOk.fetchImpl,
       json: true,
     },
     text => { untrustedJson += text },
@@ -573,12 +647,33 @@ test('[CD-WP6-6] image offload SHA drift and Plan B2 zero-binary-image hard guar
   assert.equal(untrustedCode, 1)
   assert.ok(JSON.parse(untrustedJson).errors.some(e => e.code === 'CLOUD_UNTRUSTED_IMAGE_URL'))
 
-  // Restore local image commit before running offload
+  // Unreferenced binary PNG triggers CLOUD_ORPHANED_LOCAL_IMAGE in offload-images
   replay.writeRel(
     fx.masterRoot,
     'cloud-docs/guides/pages/access-overview/source.md',
     `${origAccess}\n![Shot](./assets/shot.png)\n`,
   )
+  replay.writeRel(fx.masterRoot, 'cloud-docs/guides/pages/access-overview/assets/orphan.png', replay.SAMPLE_PNG_V2)
+  const orphanHead = replay.commitAll(fx.masterRoot, 'add orphaned image')
+  let orphanJson = ''
+  const orphanExit = await runOffloadImages(
+    {
+      repositoryRoot: fx.masterRoot,
+      base: base1,
+      head: orphanHead,
+      enBaseUrl: replay.EN_IMAGE_BED_URL,
+      enBucket: 'zdoc-images',
+      s3Client: fx.imageStore.s3Client,
+      ossClient: fx.imageStore.ossClient,
+      json: true,
+    },
+    text => { orphanJson += text },
+    () => {},
+  )
+  assert.equal(orphanExit, 1)
+  assert.ok(JSON.parse(orphanJson).errors.some(e => e.code === 'CLOUD_ORPHANED_LOCAL_IMAGE'))
+  fs.rmSync(path.join(fx.masterRoot, 'cloud-docs/guides/pages/access-overview/assets/orphan.png'), { force: true })
+  const cleanHead1 = replay.commitAll(fx.masterRoot, 'remove orphaned image before offload')
 
   // 6b: runOffloadImages uploads v1 PNG to S3, rewrites source.md, deletes binary PNG
   const zhStore = replay.createInMemoryImageStore(replay.ZH_IMAGE_BED_URL)
@@ -586,7 +681,7 @@ test('[CD-WP6-6] image offload SHA drift and Plan B2 zero-binary-image hard guar
     {
       repositoryRoot: fx.masterRoot,
       base: base1,
-      head: head1,
+      head: cleanHead1,
       enBaseUrl: replay.EN_IMAGE_BED_URL,
       enBucket: 'zdoc-images',
       zhCnBaseUrl: replay.ZH_IMAGE_BED_URL,
@@ -599,9 +694,41 @@ test('[CD-WP6-6] image offload SHA drift and Plan B2 zero-binary-image hard guar
   assert.equal(offload1, 0)
   assert.equal(fs.existsSync(path.join(fx.masterRoot, 'cloud-docs/guides/pages/access-overview/assets/shot.png')), false)
   const v1Hash = replay.sha256(replay.SAMPLE_PNG_V1)
+  const v1CdnUrl = `${replay.EN_IMAGE_BED_URL}/shared/${v1Hash}.png`
   const afterOffloadMd = fs.readFileSync(path.join(fx.masterRoot, 'cloud-docs/guides/pages/access-overview/source.md'), 'utf8')
   assert.match(afterOffloadMd, new RegExp(`${replay.EN_IMAGE_BED_URL}/shared/${v1Hash}\\.png`))
   assert.doesNotMatch(afterOffloadMd, /\.\/assets\/shot\.png/)
+
+  // Offline reachability: 200 OK passes & checks URL, 404 triggers CLOUD_IMAGE_UNREACHABLE
+  let okPrJson = ''
+  const okPrCode = await runPrCheck(
+    {
+      root: path.join(fx.masterRoot, 'cloud-docs/guides'),
+      repositoryRoot: fx.masterRoot,
+      pages: ['access-overview'],
+      fetchImpl: replay.createOfflineImageFetch({ statusByUrl: { [v1CdnUrl]: 200 } }).fetchImpl,
+      json: true,
+    },
+    text => { okPrJson += text },
+    () => {},
+  )
+  assert.equal(okPrCode, 0, okPrJson)
+  assert.ok(JSON.parse(okPrJson).checkedImageUrls.includes(v1CdnUrl))
+
+  let badPrJson = ''
+  const badPrCode = await runPrCheck(
+    {
+      root: path.join(fx.masterRoot, 'cloud-docs/guides'),
+      repositoryRoot: fx.masterRoot,
+      pages: ['access-overview'],
+      fetchImpl: replay.createOfflineImageFetch({ statusByUrl: { [v1CdnUrl]: 404 } }).fetchImpl,
+      json: true,
+    },
+    text => { badPrJson += text },
+    () => {},
+  )
+  assert.equal(badPrCode, 1)
+  assert.ok(JSON.parse(badPrJson).errors.some(e => e.code === 'CLOUD_IMAGE_UNREACHABLE'))
 
   fx.masterCommit = replay.commitAll(fx.masterRoot, 'offload v1 image')
   await replay.runEnCloudRound(fx, { runId: 'cd-wp6-6-v1' })
@@ -814,7 +941,7 @@ test('[CD-WP6-7] ownership conflicts (CLOUD_FEISHU_DUPLICATE), WP14 guards, and 
   assert.equal(replay.git(fx.bareRemote, 'rev-parse', 'refs/heads/dev'), bareBefore)
 })
 
-test('[CD-WP6-8] real retained guides-uat-last-success.json + config/guides/{en,zh-CN}/ compatibility and CLI --evidence-root report', { timeout }, async t => {
+test('[CD-WP6-8] real retained guides-uat-last-success.json + checkpoint preflight (.tar.gz & dir) + strict CLI arg validation', { timeout }, async t => {
   const realAssets = replay.loadRealRepoAssets()
   assert.ok(realAssets.snapshotJson.records.length > 300)
 
@@ -831,6 +958,149 @@ test('[CD-WP6-8] real retained guides-uat-last-success.json + config/guides/{en,
     detectGuidesLegacyDriftInTree('zh-CN', [replay.REAL_ASSET_PATHS.zhVariables, 'localized-docs/zh-CN/guides/Variables.json']).drift,
     true,
   )
+
+  // Validate real 10-record slice from guides-uat-last-success.json through real routing, snapshot validation, and incremental planning
+  const fx = replay.createIsolatedFixture(t)
+  const realSliceRecords = realAssets.snapshotJson.records.slice(0, 10).map((row, index) => ({
+    record_id: row.record_id,
+    base_table_id: row.table_id,
+    base_table_name: row.table_name,
+    base_record_index: index,
+    fields: {
+      Docs: { text: row.title, link: row.doc_link },
+      Slug: row.slug,
+      Labels: row.title,
+      'Placement Type': row.placement_type || 'canonical',
+      Targets: ['Zilliz.SaaS', 'Zilliz.BYOC'],
+      Status: 'Published',
+    },
+  }))
+  const realTables = [...new Map(realSliceRecords.map(r => [r.base_table_id, { table_id: r.base_table_id, name: r.base_table_name }])).values()]
+  const realRouting = sharedRouting.createRoutingContext({
+    site: 'en',
+    tables: realTables,
+    records: realSliceRecords,
+    repositoryRoot: fx.masterRoot,
+    baselineRoot: fx.devRoot,
+    masterCommit: fx.masterCommit,
+  })
+  assert.equal(realRouting.errors.length, 0)
+  const sliceSourceDir = path.join(fx.root, 'real-slice-sources')
+  fs.mkdirSync(sliceSourceDir, { recursive: true })
+  for (const row of realAssets.snapshotJson.records.slice(0, 10)) {
+    if (row.doc_token) {
+      replay.writeRel(
+        sliceSourceDir,
+        `${row.doc_token}.json`,
+        `${JSON.stringify(replay.makeFeishuDocPayload(row.doc_token, row.slug, row.title, [`Real slice ${row.slug}`]), null, 2)}\n`,
+      )
+    }
+  }
+  const realNav = createGuidesNavigationState(realSliceRecords)
+  const prevSliceNav = createGuidesNavigationState(realSliceRecords.slice(0, 8))
+  const upgradedRealSlice = createSourceSnapshot({
+    manualName: 'guides',
+    buildEnv: realAssets.snapshotJson.build_env || 'uat',
+    docSourceDir: sliceSourceDir,
+    baseAppToken: realAssets.snapshotJson.base_app_token || 'Ac7xbs2k1ad7bjsCXr0ccHe9nMh',
+    records: realSliceRecords,
+    routingContext: realRouting,
+    guidesNavigation: realNav,
+  })
+  upgradedRealSlice.generated_at = '2026-12-08T08:00:00.000Z'
+  validateCandidateSnapshot(upgradedRealSlice, { manual: 'guides', buildEnv: upgradedRealSlice.build_env })
+  const slicePlan = planIncrementalFetch({
+    manualName: 'guides',
+    docSourceDir: sliceSourceDir,
+    records: realSliceRecords,
+    previousSnapshot: {
+      ...upgradedRealSlice,
+      records: upgradedRealSlice.records.slice(0, 8),
+      navigation_records: prevSliceNav.navigationRecords,
+      table_digests: prevSliceNav.tableDigests,
+    },
+    routingContext: realRouting,
+  })
+  assert.equal(slicePlan.mode, 'incremental')
+  assert.equal(slicePlan.changed_records.length, 2)
+
+  // Dedicated tests for BOTH verifyRetainedCheckpointRoot branches (.tar.gz archive + extracted directory) & negative tamper rejection
+  const rawCpParent = path.join(fx.root, 'cp-raw')
+  const rawCpOut = path.join(rawCpParent, 'checkpoint-group')
+  const retainedDirRoot = path.join(fx.root, 'retained-dir-only')
+  const retainedTarRoot = path.join(fx.root, 'retained-tar-only')
+  fs.mkdirSync(rawCpParent, { recursive: true })
+  fs.mkdirSync(retainedDirRoot, { recursive: true })
+  fs.mkdirSync(retainedTarRoot, { recursive: true })
+  const prevSite = process.env.ZDOC_SITE
+  process.env.ZDOC_SITE = 'en'
+  try {
+    await createCheckpointArtifact({
+      group: 'guides',
+      masterSha: fx.masterCommit,
+      devBaselineSha: fx.devCommit,
+      baselineDir: fx.devRoot,
+      workspace: fx.devRoot,
+      output: rawCpOut,
+      validationCommands: ['node --version'],
+      createdAt: '2026-12-08T08:00:00.000Z',
+    })
+  } finally {
+    if (prevSite === undefined) delete process.env.ZDOC_SITE
+    else process.env.ZDOC_SITE = prevSite
+  }
+  const realCpDir = path.join(retainedDirRoot, 'checkpoint-group')
+  fs.cpSync(fs.realpathSync(rawCpOut), realCpDir, { recursive: true })
+  const cpTar = path.join(retainedTarRoot, 'guides-checkpoint.tar.gz')
+  execFileSync('tar', ['-czf', cpTar, '-C', retainedDirRoot, 'checkpoint-group'])
+
+  const verifiedDir = await replay.verifyRetainedCheckpointRoot(retainedDirRoot, { expectedMasterSha: fx.masterCommit })
+  const verifiedTar = await replay.verifyRetainedCheckpointRoot(retainedTarRoot, { expectedMasterSha: fx.masterCommit })
+  assert.equal(verifiedDir.length, 1)
+  assert.equal(verifiedDir[0].kind, 'directory')
+  assert.equal(verifiedTar.length, 1)
+  assert.equal(verifiedTar[0].kind, 'archive')
+  assert.equal(verifiedTar[0].masterSha, fx.masterCommit)
+  assert.equal(verifiedTar[0].fileCount, verifiedDir[0].fileCount)
+
+  // Negative tamper checks: wrong masterSha + symlink entry inside .tar.gz + tampered payload in directory
+  await assert.rejects(
+    replay.verifyRetainedCheckpointRoot(retainedTarRoot, { expectedMasterSha: '0'.repeat(40) }),
+    /mismatch/i,
+  )
+  const evilTarRoot = path.join(fx.root, 'evil-tar-root')
+  const evilStage = path.join(fx.root, 'evil-stage')
+  fs.mkdirSync(evilTarRoot, { recursive: true })
+  fs.cpSync(realCpDir, path.join(evilStage, 'checkpoint-group'), { recursive: true })
+  fs.symlinkSync('/etc/passwd', path.join(evilStage, 'checkpoint-group/evil-link'))
+  const evilTar = path.join(evilTarRoot, 'evil.tar.gz')
+  execFileSync('tar', ['-czf', evilTar, '-C', evilStage, 'checkpoint-group'])
+  await assert.rejects(
+    replay.verifyRetainedCheckpointRoot(evilTarRoot),
+    /Unsafe archive entry type/,
+  )
+  const manifestData = JSON.parse(fs.readFileSync(path.join(realCpDir, 'manifest.json'), 'utf8'))
+  const firstPayloadFile = manifestData.files[0]?.path
+  if (firstPayloadFile) {
+    fs.writeFileSync(path.join(realCpDir, 'payload', firstPayloadFile), 'TAMPERED_BYTES\n')
+    await assert.rejects(
+      replay.verifyRetainedCheckpointRoot(retainedDirRoot),
+      /digest|hash|tamper|mismatch/i,
+    )
+  }
+
+  // Strict CLI arg validation rejects unknown flags, missing values, duplicates, and positional args cleanly
+  assert.throws(() => replay.parseCliArgs(['--unknown-flag']), /Unknown CLI flag: --unknown-flag/)
+  assert.throws(() => replay.parseCliArgs(['--evidence-root']), /Missing value for --evidence-root/)
+  assert.throws(() => replay.parseCliArgs(['unexpected-arg']), /Unexpected positional argument/)
+
+  const badCli = spawnSync(
+    process.execPath,
+    [path.join(__dirname, 'replay-cloud-pages.js'), '--bogus'],
+    { encoding: 'utf8', timeout: 15000 },
+  )
+  assert.notEqual(badCli.status, 0)
+  assert.match(badCli.stderr, /Unknown CLI flag: --bogus/)
 
   // Run standalone CLI --evidence-root to generate cloud-pages-replay-report.json
   const evidenceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-wp6-evidence-'))
