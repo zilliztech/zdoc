@@ -331,12 +331,14 @@ export const MarkdownProfileSchema = z.object({
 export const PublicationAdapterIdSchema = z.enum([
   'zh-CN.markdown-normalizer',
   'zh-CN.rest-replacements',
+  'zh-CN.code-locale-guard',
   'zh-CN.aliyun-oss',
 ]);
 
 const publicationAdapterOrder = [
   'zh-CN.markdown-normalizer',
   'zh-CN.rest-replacements',
+  'zh-CN.code-locale-guard',
   'zh-CN.aliyun-oss',
 ] as const;
 
