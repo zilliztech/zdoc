@@ -71,7 +71,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "$CLOUD_DOCS_IMAGE_BOT_TOKEN" ]]; then
-            echo 'Error: CLOUD_DOCS_IMAGE_BOT_TOKEN secret is not configured. Repository administrators must provision CLOUD_DOCS_IMAGE_BOT_TOKEN, or contributors can run `pnpm docs-tooling image upload` locally and paste the returned HTTPS URLs.' >&2
+            echo 'Error: CLOUD_DOCS_IMAGE_BOT_TOKEN secret is not configured. Repository administrators must provision CLOUD_DOCS_IMAGE_BOT_TOKEN, or contributors can run pnpm docs-tooling image upload locally and paste the returned HTTPS URLs.' >&2
             exit 1
           fi
           node <<'NODE'
