@@ -11,7 +11,7 @@ description: "在智能体搜索应用中，向量搜索和 grep 风格的模式
 
 <Admonition type="info" title="Note">
 
-本页介绍 query、search 和混合搜索所用标量过滤表达式中的模式匹配。这些表达式用于计算字段值，不会改变分析器生成的 token。若要在文本分析期间过滤 token，请参阅[正则表达式分析器过滤器](./regex-filter)。
+这些过滤器匹配字符串值。它们不会改变 Analyzer token，也不会启用基于 token 的 `TEXT_MATCH` 和 `PHRASE_MATCH`。有关这些机制，请参阅 [正则表达式 Analyzer 过滤器](./regex-filter) 和 [文本匹配](./text-match)。
 
 </Admonition>
 
@@ -137,6 +137,31 @@ if (!status.IsOk()) {
 }
 ```
 
+```cpp
+#include "milvus/MilvusClientV2.h"
+#include <iostream>
+
+auto client = milvus::MilvusClientV2::Create();
+
+milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
+auto status = client->Connect(connect_param);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+auto request = milvus::QueryRequest()
+                   .WithCollectionName("log_events")
+                   .WithFilter(R"(message =~ "E[0-9]{4}")")
+                   .AddOutputField("message")
+                   .AddOutputField("severity");
+
+milvus::QueryResponse response;
+status = client->Query(request, response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
 </TabItem>
 
 <TabItem value='javascript'>
@@ -213,7 +238,7 @@ zilliz vector query --collection log_events --filter 'message =~ "E[0-9]{4}"' --
 </TabItem>
 </Tabs>
 
-本页示例重点介绍赋给 `filter` 的表达式。在 Zilliz Cloud 中，凡是接受标量过滤表达式的操作（例如 `query`、`search` 和混合搜索），都可以使用相同的过滤表达式语法。
+其余示例展示了赋给 `filter` 的表达式。
 
 <Admonition type="info" title="说明">
 
@@ -290,6 +315,15 @@ zilliz vector query --collection log_events --filter 'message =~ "E[0-9]{4}"' --
 
 原始字符串字面量写作 `r"..."` 或 `r'...'`，它会在 Zilliz Cloud 过滤表达式中原样保留反斜杠。对于包含反斜杠的 `LIKE` 和正则表达式模式，建议使用原始字符串。如果不使用原始字符串，普通字符串字面量会在模式求值前处理转义序列，因此可能需要更多反斜杠。
 
+## 使用正则表达式 | PUBLIC\{#use-regex-or-public}
+
+正则表达式支持字符类、重复、交替、锚点以及不区分大小写匹配。`=~` 或 `!~` 的右操作数必须是字符串字面量：
+
+| 运算符 | 含义 | 示例 |
+| --- | --- | --- |
+| `=~` | 匹配满足正则表达式模式的值。 | `filter = 'message =~ "E[0-9]{4}"'` |
+| `!~` | 排除满足正则表达式模式的值。 | `filter = 'message !~ "^DEBUG"'` |
+
 ## 使用正则表达式 | PUBLIC\{#use-regex}
 
 当模式需要字符类、重复、分支、锚点或不区分大小写等正则表达式功能时，请使用正则表达式过滤。Zilliz Cloud 会将 [RE2](https://github.com/google/re2/wiki/syntax) 正则表达式应用于字符串值。
@@ -344,6 +378,10 @@ let filter = r#"message =~ r"\d{4}-\d{2}-\d{2}""#;
 
 ```c++
 std::string filter = R"(message =~ r"\d{4}-\d{2}-\d{2}")";
+```
+
+```cpp
+std::string filter = R"(filename =~ r"\.json$")";
 ```
 
 </TabItem>
@@ -441,6 +479,10 @@ let filter = r#"message =~ "error|failed|timeout""#;
 std::string filter = R"(message =~ "error|failed|timeout")";
 ```
 
+```cpp
+std::string filter = R"(message =~ "error|failed|timeout")";
+```
+
 </TabItem>
 
 <TabItem value='javascript'>
@@ -515,6 +557,10 @@ let filter = r#"email =~ "@gmail\.com$""#;
 
 ```c++
 std::string filter = R"(email =~ "@gmail\.com$")";
+```
+
+```cpp
+std::string filter = R"(email =~ "@gmail\\.com$")";
 ```
 
 </TabItem>
