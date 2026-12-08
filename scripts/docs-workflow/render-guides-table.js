@@ -42,9 +42,12 @@ function renderGuidesTable(options) {
   if (!workspace || !options.table_id) throw new Error('workspace and table_id are required')
   const site = resolveBootstrapSite(options.site)
   const shared = require('../../packages/docs-tooling/src/lark/sharedPageBundle')
+  const cloud = require('../../packages/docs-tooling/src/lark/cloudPageBundle')
   const localized = require('../../packages/docs-tooling/src/lark/localizedPageBundle')
   const bundleRoot = path.join(workspace, shared.ROOT)
   const handoff = site === 'en' && fs.existsSync(bundleRoot) ? shared.loadBundle(bundleRoot, {masterSha: options.master_sha, devBaselineSha: options.dev_baseline_sha}) : null
+  const cloudBundleRoot = path.join(workspace, cloud.ROOT)
+  const cloudHandoff = site === 'en' && fs.existsSync(cloudBundleRoot) ? cloud.loadBundle(cloudBundleRoot, {masterSha: options.master_sha, devBaselineSha: options.dev_baseline_sha}) : null
   const localizedBundleRoot = path.join(workspace, localized.ROOT)
   const localizedHandoff = site === 'zh-CN' && fs.existsSync(localizedBundleRoot)
     ? localized.loadBundle(localizedBundleRoot, {masterSha: options.master_sha, devBaselineSha: options.dev_baseline_sha})
@@ -61,6 +64,7 @@ function renderGuidesTable(options) {
   }
   if (options.cleanup) {
     shared.restoreTableFallbacks(handoff, workspace, outputPath)
+    cloud.restoreTableFallbacks(cloudHandoff, workspace, outputPath)
     localized.restoreTableFallbacks(localizedHandoff, workspace, outputPath)
     return { outputPath, cleanup: true }
   }
@@ -73,11 +77,13 @@ function renderGuidesTable(options) {
     '--offline', '--mediaManifest', sourceConfig.mediaManifestPath,
   ]
   if (handoff) args.push('--sharedBundle', bundleRoot)
+  if (cloudHandoff) args.push('--cloudBundle', cloudBundleRoot)
   if (localizedHandoff) args.push('--localizedBundle', localizedBundleRoot)
   const result = spawnSync(process.execPath, args, { cwd: workspace, stdio: 'inherit', env: process.env })
   if (result.error) throw new Error(`Guides table render could not start: ${result.error.message}`)
   if (result.status !== 0) throw new Error(`Guides table render failed with status ${result.status}`)
   shared.restoreTableFallbacks(handoff, workspace, outputPath)
+  cloud.restoreTableFallbacks(cloudHandoff, workspace, outputPath)
   if (site === 'zh-CN') normalizeChineseTableOutput(outputRoot, absoluteOutput, options.table_slug)
   localized.restoreTableFallbacks(localizedHandoff, workspace, outputPath)
   return { outputPath, cleanup: false }

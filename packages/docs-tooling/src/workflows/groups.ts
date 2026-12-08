@@ -92,6 +92,7 @@ const ZH_CN_GUIDES_PUBLICATION_MANIFEST = 'generated/zh-CN/manifests/guides-sour
 // retire the stale dev copies; drop them after that cycle lands.
 const GUIDES_CHECKPOINT_PATHS = Object.freeze([
   'generated/en/manifests/shared-pages/guides',
+  'generated/en/manifests/cloud-pages/guides',
   'packages/docs-tooling/src/lark/meta/assembly/guides.json',
   'packages/docs-tooling/src/lark/meta/reports/guides-en-canonical-link-audit.json',
   'packages/docs-tooling/src/lark/meta/reports/guides-en-canonical-link-audit.md',

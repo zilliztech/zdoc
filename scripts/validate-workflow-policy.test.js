@@ -3875,6 +3875,35 @@ test('localized Chinese Guides wiring in reusable Fetch workflows stays isolated
         '_assemble-guides.yml: reusable workflow must not reacquire docs-production-dev',
       ),
     )
+    fs.writeFileSync(assembleFile, assembleOrig)
+
+    // 4. Removing site == 'en' guard on cloud English source generation or finalization must fail
+    fs.writeFileSync(
+      fetchFile,
+      fetchOrig.replace(
+        "      - name: Generate selected cloud Guides sources\n        if: ${{ inputs.site == 'en' }}",
+        '      - name: Generate selected cloud Guides sources',
+      ),
+    )
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        '_fetch-guides-sources.yml: cloud English Guides source generation must stay isolated to site en',
+      ),
+    )
+    fs.writeFileSync(fetchFile, fetchOrig)
+
+    fs.writeFileSync(
+      assembleFile,
+      assembleOrig.replace(
+        'if [[ "${{ inputs.site }}" == "en" && -d tmp/docs-tooling/en/cloud-pages/guides ]]; then',
+        'if [[ -d tmp/docs-tooling/en/cloud-pages/guides ]]; then',
+      ),
+    )
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        '_assemble-guides.yml: cloud English Guides finalization must run only on en and precede combined guides validation',
+      ),
+    )
   } finally {
     fs.rmSync(directory, { recursive: true, force: true })
   }

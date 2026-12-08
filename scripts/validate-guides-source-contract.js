@@ -62,41 +62,49 @@ function recordTokenAliases(...entries) {
 
 function collectGeneratedDocsByToken(outputDir, idPrefix) {
   const docsByToken = new Map()
-  function visit(relative = '') {
-    const directory = path.join(outputDir, relative)
-    if (!fs.existsSync(directory)) return
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      const child = path.posix.join(relative.replaceAll(path.sep, '/'), entry.name)
-      if (entry.isDirectory()) {
-        visit(child)
-        continue
-      }
-      if (!entry.isFile() || !/\.mdx?$/.test(entry.name)) continue
-      const contents = fs.readFileSync(path.join(outputDir, child), 'utf8')
-      const frontmatter = contents.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
-      if (!frontmatter) continue
-      const parsed = yaml.load(frontmatter[1]) || {}
-      const tokens = [parsed.token, parsed.next_token].filter(Boolean)
-      if (tokens.length === 0) continue
-      const id = path.posix.join(idPrefix, child.replace(/\.mdx?$/, ''))
-      for (const token of tokens) {
-        const key = String(token)
-        if (!docsByToken.has(key)) docsByToken.set(key, [])
-        docsByToken.get(key).push(id)
+  function scan(rootDir, prefix, onlyCloudTokens = false) {
+    function visit(relative = '') {
+      const directory = path.join(rootDir, relative)
+      if (!fs.existsSync(directory)) return
+      for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+        const child = path.posix.join(relative.replaceAll(path.sep, '/'), entry.name)
+        if (entry.isDirectory()) {
+          visit(child)
+          continue
+        }
+        if (!entry.isFile() || !/\.mdx?$/.test(entry.name)) continue
+        const contents = fs.readFileSync(path.join(rootDir, child), 'utf8')
+        const frontmatter = contents.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
+        if (!frontmatter) continue
+        const parsed = yaml.load(frontmatter[1]) || {}
+        const tokens = [parsed.token, parsed.next_token].filter(Boolean)
+        if (tokens.length === 0) continue
+        const id = prefix ? path.posix.join(prefix, child.replace(/\.mdx?$/, '')) : child.replace(/\.mdx?$/, '')
+        for (const token of tokens) {
+          const key = String(token)
+          if (onlyCloudTokens && !key.startsWith('cloud-')) continue
+          if (!docsByToken.has(key)) docsByToken.set(key, [])
+          if (!docsByToken.get(key).includes(id)) docsByToken.get(key).push(id)
+        }
       }
     }
+    visit()
   }
-  visit()
+  scan(outputDir, idPrefix, false)
+  if (idPrefix && path.basename(outputDir) === idPrefix) {
+    scan(path.dirname(outputDir), '', true)
+  }
   return docsByToken
 }
 
-function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir, idPrefix = 'tutorials', sidebar, activeState = null }) {
+function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir, idPrefix = 'tutorials', sidebar, activeState = null, cloudActiveState = null }) {
   if (!snapshot || snapshot.manual !== 'guides' || snapshot.schema_version !== 3 || !Array.isArray(snapshot.navigation_records)) throw new Error('Guides source contract requires a schema v3 snapshot')
   const sourceByRecordId = new Map((snapshot.records || []).map(record => [record.record_id, record]))
   const records = snapshot.navigation_records.map(row => {
     const source = sourceByRecordId.get(row.record_id)
-    if (source?.source_kind === 'shared-page') return {...row, doc_token: `shared-${source.shared_page.page}`}
-    if (source?.source_kind === 'localized-page') return {...row, doc_token: `zh-${source.localized_page.page}`}
+    if (source?.source_kind === 'shared-page') return {...row, source_kind: 'shared-page', shared_page: source.shared_page, doc_token: `shared-${source.shared_page.page}`}
+    if (source?.source_kind === 'localized-page') return {...row, source_kind: 'localized-page', localized_page: source.localized_page, doc_token: `zh-${source.localized_page.page}`}
+    if (source?.source_kind === 'cloud-page') return {...row, source_kind: 'cloud-page', cloud_page: source.cloud_page, doc_token: `cloud-${source.cloud_page.page}`}
     return row
   })
   const byId = new Map(records.map(record => [record.record_id, record]))
@@ -121,7 +129,7 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
   const canonicalRecords = records.filter(record => record.placement_type === 'canonical' && record.doc_token)
   const tokenAliases = record => {
     const source = sourceByRecordId.get(record.record_id)
-    return source?.source_kind === 'shared-page' || source?.source_kind === 'localized-page'
+    return source?.source_kind === 'shared-page' || source?.source_kind === 'localized-page' || source?.source_kind === 'cloud-page'
       ? [record.doc_token]
       : recordTokenAliases(record, source)
   }
@@ -139,10 +147,21 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
     const source = sourceByRecordId.get(record.record_id)
     return source?.localized_page?.page_url || record.localized_page?.page_url || derivedLocalizedUrls?.get(record.record_id) || null
   }
+  const derivedCloudUrls = cloudActiveState?.pages?.length
+    ? require('../packages/docs-tooling/src/lark/sharedPageRouting').deriveEnPageUrls((snapshot.records?.length ? snapshot.records : snapshot.navigation_records) || [])
+    : null
+  const cloudUrlForRecord = record => {
+    const source = sourceByRecordId.get(record.record_id)
+    return source?.cloud_page?.page_url || record.cloud_page?.page_url || derivedCloudUrls?.get(record.record_id) || null
+  }
   for (const entry of activeState?.pages || []) {
     const canonical = activeState.locale === 'zh-CN'
       ? canonicalRecords.find(record => localizedUrlForRecord(record) === entry.page_url)
       : canonicalRecords.find(record => record.record_id === entry.record)
+    if (canonical) for (const token of require('../packages/docs-tooling/src/lark/sharedPageAliases').activeTokens(entry)) canonicalByToken.set(token, canonical)
+  }
+  for (const entry of cloudActiveState?.pages || []) {
+    const canonical = canonicalRecords.find(record => record.source_kind === 'cloud-page' && cloudUrlForRecord(record) === entry.page_url)
     if (canonical) for (const token of require('../packages/docs-tooling/src/lark/sharedPageAliases').activeTokens(entry)) canonicalByToken.set(token, canonical)
   }
   const generatedDocsByToken = collectGeneratedDocsByToken(outputDir, idPrefix)
@@ -225,11 +244,16 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
       }
       const routeBase = target === 'zilliz.paas' ? '/docs/byoc' : '/docs'
       const expectedHref = canonical ? `${routeBase}/${String(canonical.slug || '').replace(/^\/+/, '')}` : null
-      const active = activeState?.pages.find(entry => (
-        activeState.locale === 'zh-CN'
-          ? localizedUrlForRecord(canonical) === entry.page_url
-          : entry.record === canonical.record_id
-      ) && require('../packages/docs-tooling/src/lark/sharedPageAliases').matches(entry, targetToken))
+      const active = canonical?.source_kind === 'cloud-page'
+        ? cloudActiveState?.pages.find(entry =>
+            cloudUrlForRecord(canonical) === entry.page_url
+            && require('../packages/docs-tooling/src/lark/sharedPageAliases').matches(entry, targetToken),
+          )
+        : activeState?.pages.find(entry => (
+            activeState.locale === 'zh-CN'
+              ? localizedUrlForRecord(canonical) === entry.page_url
+              : entry.record === canonical.record_id
+          ) && require('../packages/docs-tooling/src/lark/sharedPageAliases').matches(entry, targetToken))
       const mappedAnchor = record.ref_target_anchor && active && Object.hasOwn(active.anchors, record.ref_target_anchor)
         ? active.anchors[record.ref_target_anchor] : null
       const hrefMatches = active ? item?.href === `${expectedHref}${mappedAnchor ? `#${mappedAnchor}` : ''}` : record.ref_target_anchor
@@ -349,13 +373,57 @@ function localizedPublishedEvidence(workspace, snapshot) {
   return { receipts, active, fallbackIds }
 }
 
+function cloudPublishedEvidence(workspace, snapshot) {
+  const { loadTypeScript } = require('./lib/load-typescript')
+  const cloudAdapter = loadTypeScript(path.resolve(__dirname, '../packages/docs-tooling/src/cloud-docs/adapters/handoff/routing.ts'))
+  const cloudReceipt = loadTypeScript(path.resolve(__dirname, '../packages/docs-tooling/src/cloud-docs/core/handoff/receipt.ts'))
+  const { validateCloudSnapshotRecord } = loadTypeScript(path.resolve(__dirname, '../packages/docs-tooling/src/cloud-docs/core/handoff/source-state.ts'))
+  const active = cloudAdapter.readCloudActiveState(workspace)
+  const receipts = new Map()
+  const fallbackIds = new Set()
+  const records = (snapshot?.records || []).filter(record => record.source_kind === 'cloud-page')
+  for (const record of records) {
+    validateCloudSnapshotRecord(record)
+    const pageUrl = record.cloud_page.page_url
+    const receipt = cloudAdapter.readCloudReceipt(workspace, record.cloud_page.page, record.cloud_page.publish)
+    receipts.set(pageUrl, receipt)
+  }
+  const authority = cloudAdapter.readCloudPublicationAuthority(workspace)
+  if (authority) {
+    const fallbackUrls = new Set()
+    for (const page of authority.pages || []) {
+      if (page.status !== 'fallback') continue
+      for (const out of page.outputs || []) {
+        cloudReceipt.assertAllowedCloudGuidesOutputPath(out.path, 'cloud publication fallback')
+        const bytes = readNonSymlinkRegularFile(workspace, out.path, 'Cloud fallback output')
+        if (crypto.createHash('sha256').update(bytes).digest('hex') !== out.sha256) {
+          throw new Error(`Cloud fallback output digest mismatch: ${out.path}`)
+        }
+      }
+      if (page.page_url) fallbackUrls.add(page.page_url)
+    }
+    if (fallbackUrls.size > 0 && snapshot) {
+      const derivedById = require('../packages/docs-tooling/src/lark/sharedPageRouting').deriveEnPageUrls((snapshot.records?.length ? snapshot.records : snapshot.navigation_records) || [])
+      for (const row of snapshot.records || []) {
+        const rowUrl = row.cloud_page?.page_url || row.page_url || (row.record_id && derivedById.get(row.record_id))
+        if (rowUrl && fallbackUrls.has(rowUrl) && row.record_id) fallbackIds.add(row.record_id)
+      }
+    }
+  }
+  return { receipts, active, fallbackIds }
+}
+
 function validateGuidesSourceSite({ site, config = sourceContractConfig(site), loadJson = file => JSON.parse(fs.readFileSync(file, 'utf8')), loadSidebar = file => require(path.resolve(file)) }) {
   const snapshot = loadJson(config.snapshotPath)
   const evidence = site === 'en' ? require('../packages/docs-tooling/src/lark/sharedPagePublication').publishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), fallbackIds: new Set()}
+  const cloudEvidence = site === 'en' ? cloudPublishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), active: null, fallbackIds: new Set()}
   const localizedEvidence = site === 'zh-CN' ? localizedPublishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), active: null, fallbackIds: new Set()}
-  const fallbackIds = site === 'zh-CN' ? localizedEvidence.fallbackIds : evidence.fallbackIds
+  const fallbackIds = site === 'zh-CN'
+    ? localizedEvidence.fallbackIds
+    : new Set([...evidence.fallbackIds, ...cloudEvidence.fallbackIds])
   assertSourceCompleteness({
     sharedReceiptsByRecordId: evidence.receipts,
+    cloudReceiptsByPageUrl: cloudEvidence.receipts,
     localizedReceiptsByPageUrl: localizedEvidence.receipts,
     authenticatedFallbackIds: fallbackIds,
     manual: 'guides', buildEnv: 'uat', rootToken: config.rootToken,
@@ -374,6 +442,7 @@ function validateGuidesSourceSite({ site, config = sourceContractConfig(site), l
     target: target.target,
     outputDir: target.outputDir,
     activeState: site === 'zh-CN' ? localizedEvidence.active : evidence.active,
+    cloudActiveState: site === 'en' ? cloudEvidence.active : null,
     sidebar: loadSidebar(target.sidebarPath),
   }))
 }

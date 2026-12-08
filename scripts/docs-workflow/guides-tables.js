@@ -25,7 +25,10 @@ function currentOwnership(snapshot) {
   for (const record of snapshot.navigation_records || []) {
     if (record.table_id && record.table_name) names.set(record.table_id, record.table_name)
     if (!record.table_id || !guidesCanonicalIsPublishable(record)) continue
-    const configured = guidesRecordPublishTargets(record).map(normalizeTarget).filter(target => TARGETS.includes(target))
+    const configured = (record.source_kind === 'cloud-page' && Array.isArray(record.cloud_page?.publish) && record.cloud_page.publish.length > 0
+      ? record.cloud_page.publish.map(item => (item.manual === 'guides-byoc' ? 'zilliz.paas' : 'zilliz.saas'))
+      : guidesRecordPublishTargets(record)
+    ).map(normalizeTarget).filter(target => TARGETS.includes(target))
     const effective = configured.length > 0 ? configured : TARGETS
     if (!targets.has(record.table_id)) targets.set(record.table_id, new Set())
     effective.forEach(target => targets.get(record.table_id).add(target))

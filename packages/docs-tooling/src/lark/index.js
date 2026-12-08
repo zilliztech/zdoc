@@ -583,6 +583,7 @@ function larkDocsPlugin(context, options) {
                 .option('--forceFullFetch', 'Ignore incremental planning and force a full source fetch')
                 .option('--offline', 'Render only from local source metadata and prefetched media')
                 .option('--sharedBundle <path>', 'Authenticated English shared source bundle for offline emission')
+                .option('--cloudBundle <path>', 'Authenticated English cloud-only source bundle for offline emission')
                 .option('--localizedBundle <path>', 'Authenticated Chinese localized source bundle for offline emission')
                 .option('--mediaManifest <path>', 'Prefetched media manifest used by --offline')
                 .action(async (opts) => {
@@ -674,8 +675,10 @@ function larkDocsPlugin(context, options) {
                         }
                     }
                     let sharedHandoff = null
+                    let cloudHandoff = null
                     let localizedHandoff = null
                     const generatedSharedRoot = require('./sharedPageBundle').rootFor(sharedLaneGroup ?? 'guides')
+                    const generatedCloudRoot = require('./cloudPageBundle').ROOT
                     const generatedLocalizedRoot = require('./localizedPageBundle').ROOT
                     const isStandaloneCanonicalAudit = (opts.auditCanonicalLinks || opts.failOnBrokenCanonicalLinks)
                         && !opts.sidebarOnly && opts.pubTarget === undefined && !opts.sourceOnly && opts.docToken === undefined
@@ -706,6 +709,20 @@ function larkDocsPlugin(context, options) {
                         })
                         scraper.routingContext = sharedHandoff.routing
                         scraper.records = structuredClone(sharedHandoff.bundle.preparation.records)
+                    }
+                    if (opts.cloudBundle) {
+                        if (!opts.offline || !opts.skipSourceDown || sharedLaneGroup !== 'guides') throw new Error('Cloud bundle requires English offline Guides sources')
+                        cloudHandoff = require('./cloudPageBundle').loadBundle(opts.cloudBundle, {
+                            masterSha: process.env.DOCS_TOOLING_SHARED_MASTER_SHA,
+                            devBaselineSha: process.env.DOCS_TOOLING_SHARED_DEV_SHA,
+                        })
+                    } else if (isStandaloneCanonicalAudit && sharedLaneGroup === 'guides'
+                        && process.env.DOCS_TOOLING_SHARED_MASTER_SHA && process.env.DOCS_TOOLING_SHARED_DEV_SHA
+                        && fs.existsSync(`${generatedCloudRoot}/bundle.json`)) {
+                        cloudHandoff = require('./cloudPageBundle').loadBundle(generatedCloudRoot, {
+                            masterSha: process.env.DOCS_TOOLING_SHARED_MASTER_SHA,
+                            devBaselineSha: process.env.DOCS_TOOLING_SHARED_DEV_SHA,
+                        })
                     }
                     // Source-job ownership is bound before metadata/body fetch or cache planning.
                     if (!sharedHandoff && sharedLaneGroup
@@ -855,6 +872,25 @@ function larkDocsPlugin(context, options) {
                         if (localizedReceiptsByPageUrl.size === 0 && (previousSnapshot?.records || []).some(record => record.source_kind === 'localized-page')) {
                             console.warn(`[incremental-fetch] Localized publication receipts are unavailable in this workspace; localized records will count as missing sources (${localizedReceiptDiagnostics.join('; ')}).`)
                         }
+                        const cloudReceiptDiagnostics = []
+                        const cloudReceiptsByPageUrl = sharedLaneGroup === 'guides'
+                            ? (() => {
+                                const byUrl = new Map()
+                                try {
+                                    const { readCloudActiveState, readCloudReceipt } = loadTypeScript(path.resolve(__dirname, '../cloud-docs/adapters/handoff/routing.ts'))
+                                    const activeCloud = readCloudActiveState(process.env.DOCS_TOOLING_SHARED_BASELINE || process.cwd())
+                                    for (const entry of activeCloud?.pages || []) {
+                                        byUrl.set(entry.page_url, readCloudReceipt(process.env.DOCS_TOOLING_SHARED_BASELINE || process.cwd(), entry.page))
+                                    }
+                                } catch (error) {
+                                    cloudReceiptDiagnostics.push(error.message)
+                                }
+                                return byUrl
+                            })()
+                            : new Map()
+                        if (cloudReceiptsByPageUrl.size === 0 && (previousSnapshot?.records || []).some(record => record.source_kind === 'cloud-page')) {
+                            console.warn(`[incremental-fetch] Cloud publication receipts are unavailable in this workspace; cloud records will count as missing sources (${cloudReceiptDiagnostics.join('; ')}).`)
+                        }
                         const sourceCompleteness = previousSnapshot && !sourceCacheIsFresh ? validateSourceCompleteness({
                             manual: manualName,
                             buildEnv: snapshotEnv,
@@ -863,6 +899,7 @@ function larkDocsPlugin(context, options) {
                             snapshot: previousSnapshot,
                             sharedReceiptsByRecordId,
                             localizedReceiptsByPageUrl,
+                            cloudReceiptsByPageUrl,
                         }) : null
                         if (sourceCompleteness && !sourceCompleteness.complete) {
                             console.warn(`[incremental-fetch] Source cache incomplete (${sourceCompleteness.validCanonicalSources}/${sourceCompleteness.expectedCanonicalSources}); selecting full fetch.`)
@@ -1371,6 +1408,7 @@ function larkDocsPlugin(context, options) {
                                 writerFactory: (...args) => {
                                     const writer = new docWriter(...args)
                                     if (sharedHandoff) writer.sharedBundle = sharedHandoff
+                                    if (cloudHandoff) { writer.cloudBundle = cloudHandoff; writer.cloudWorkspace = process.cwd() }
                                     if (localizedHandoff) { writer.localizedBundle = localizedHandoff; writer.localizedWorkspace = process.cwd() }
                                     return writer
                                 },
@@ -1396,6 +1434,7 @@ function larkDocsPlugin(context, options) {
                             ? new docWriter(root, base, displayedSidebar, docSourceDir, null, opts.pubTarget ?? Object.keys(targets)[0], true, false, opts.linkShim, mediaResolver)
                             : new driveWriter(root, base, displayedSidebar, docSourceDir, null, opts.pubTarget ?? Object.keys(targets)[0], true, false, opts.manual)
                         if (sharedHandoff) { writer.sharedBundle = sharedHandoff; writer.sharedWorkspace = process.cwd() }
+                        if (cloudHandoff) { writer.cloudBundle = cloudHandoff; writer.cloudWorkspace = process.cwd() }
                         if (sharedLaneGroup && !isLocalizedGuidesLane) {
                             writer.sharedWorkspace = writer.sharedWorkspace || process.cwd()
                             if (activeSharedState?.pages?.length) writer.activeSharedState = activeSharedState
@@ -1491,6 +1530,7 @@ function larkDocsPlugin(context, options) {
                             new driveWriter(root, base, displayedSidebar, docSourceDir, imageDir, opts.pubTarget, opts.skipImageDown, opts.uploadToS3, opts.manual)
 
                         if (sharedHandoff) { writer.sharedBundle = sharedHandoff; writer.sharedWorkspace = process.cwd() }
+                        if (cloudHandoff) { writer.cloudBundle = cloudHandoff; writer.cloudWorkspace = process.cwd() }
                         if (sharedLaneGroup && !isLocalizedGuidesLane) {
                             writer.sharedWorkspace = writer.sharedWorkspace || process.cwd()
                             if (activeSharedState?.pages?.length) writer.activeSharedState = activeSharedState

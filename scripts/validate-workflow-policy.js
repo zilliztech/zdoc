@@ -2133,6 +2133,15 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       if (!(validateIndex >= 0 && validateIndex < selectIndex && selectIndex < createIndex && createIndex < saveIndex && saveIndex < reportIndex)) {
         errors.push(`${file}: Guides v5 generation must follow combined validation and promoted snapshot selection before save and reporting`)
       }
+      const finalizeCloudIndex = stepIndex('Finalize cloud English Guides publication')
+      const finalizeCloudStep = steps[finalizeCloudIndex]
+      if (finalizeCloudIndex < 0 ||
+          finalizeCloudIndex >= validateIndex ||
+          finalizeCloudStep?.if ||
+          !/\[\[ "\$\{\{ inputs\.site \}\}" == "en" && -d tmp\/docs-tooling\/en\/cloud-pages\/guides \]\]/.test(finalizeCloudStep?.run || '') ||
+          !/guides-cloud-sources\.js --operation finalize/.test(finalizeCloudStep?.run || '')) {
+        errors.push(`${file}: cloud English Guides finalization must run only on en and precede combined guides validation`)
+      }
       const finalizeLocalizedIndex = stepIndex('Finalize localized Chinese Guides publication')
       const finalizeLocalizedStep = steps[finalizeLocalizedIndex]
       if (finalizeLocalizedIndex < 0 ||
@@ -2154,6 +2163,9 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         errors.push(`${file}: Guides assembly must fail early on source completeness, media, coverage, and generated navigation for the selected site`)
       }
       const checkpointStep = steps.find(step => step.name === 'Create combined guides checkpoint')
+      if (!/guides-cloud-sources\.js --operation validate/.test(checkpointStep?.run || '')) {
+        errors.push(`${file}: Guides checkpoint creation must wire cloud English Guides validation when cloud outputs exist`)
+      }
       if (!/guides-localized-sources\.js --operation validate/.test(checkpointStep?.run || '')) {
         errors.push(`${file}: Guides checkpoint creation must wire localized Chinese Guides validation when localized outputs exist`)
       }
@@ -3132,12 +3144,20 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         !/git -C "\$RUNNER_TEMP\/baseline" rev-parse HEAD[\s\S]*guides-assembly-identity\.js decide[\s\S]*--table-count "\$\{\{ steps\.table_matrix\.outputs\.count \}\}"[\s\S]*validate-decision[\s\S]*decision-sha[\s\S]*assembly_decision_sha256/.test(decisionStep?.run || '')) {
       errors.push('_fetch-guides-sources.yml: assembly reuse decision must follow final table planning and precede source artifact creation')
     }
+    const cloudStep = guidesSteps.find(step => step.name === 'Generate selected cloud Guides sources')
+    if (!cloudStep || cloudStep.if !== "${{ inputs.site == 'en' }}" ||
+        !/guides-cloud-sources\.js/.test(cloudStep.run || '')) {
+      errors.push('_fetch-guides-sources.yml: cloud English Guides source generation must stay isolated to site en')
+    }
     const localizedStep = guidesSteps.find(step => step.name === 'Generate selected localized Chinese Guides sources')
     if (!localizedStep || localizedStep.if !== "${{ inputs.site == 'zh-CN' }}" ||
         !/guides-localized-sources\.js/.test(localizedStep.run || '')) {
       errors.push('_fetch-guides-sources.yml: localized Chinese Guides source generation must stay isolated to site zh-CN')
     }
     const baselineStep = guidesSteps.find(step => step.name === 'Prepare immutable baseline')
+    if (!/generated\/en\/manifests\/cloud-pages\/guides/.test(baselineStep?.run || '')) {
+      errors.push('_fetch-guides-sources.yml: immutable baseline preparation must seed cloud English Guides manifests for en')
+    }
     if (!/generated\/zh-CN\/manifests\/localized-pages\/guides/.test(baselineStep?.run || '')) {
       errors.push('_fetch-guides-sources.yml: immutable baseline preparation must seed localized Chinese Guides manifests for zh-CN')
     }

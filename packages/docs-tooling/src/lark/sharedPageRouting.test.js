@@ -551,3 +551,222 @@ test('extractFrontMatterToken parses YAML comments and BOMs, listPinnedSharedPag
   assert.equal(fs.existsSync(path.join(zhDir, 'example.md')), false)
   fs.rmSync(root, {recursive: true, force: true})
 })
+
+test('prepareSharedSources and initializeSharedScraper preserve pinned Git context and routingContext when only cloud-pages exist', async t => {
+  const {execFileSync} = require('node:child_process')
+  const root = temporary(t)
+  const git = args => execFileSync('git', ['-C', root, ...args], {encoding: 'utf8'}).trim()
+  git(['init', '-b', 'master'])
+  git(['config', 'user.email', 'test@example.com'])
+  git(['config', 'user.name', 'Test'])
+
+  fs.mkdirSync(path.join(root, 'config/guides/en'), {recursive: true})
+  fs.writeFileSync(path.join(root, 'config/guides/en/Variables.json'), '{}')
+  fs.mkdirSync(path.join(root, 'cloud-docs/guides/pages/cloud-only'), {recursive: true})
+  fs.writeFileSync(
+    path.join(root, 'cloud-docs/guides/pages/cloud-only/page.yaml'),
+    'schema_version: 1\npublish:\n  - manual: guides-byoc\n    path: tutorials/development/cloud-only\n',
+  )
+  fs.writeFileSync(
+    path.join(root, 'cloud-docs/guides/pages/cloud-only/source.md'),
+    '---\ntitle: Cloud Only\nsummary: Summary\n---\n\n# Cloud Only\n\nBody\n',
+  )
+  fs.mkdirSync(path.join(root, 'packages/docs-tooling/src/lark/meta/sources/guides'), {recursive: true})
+  fs.writeFileSync(path.join(root, 'packages/docs-tooling/src/lark/meta/sources/guides/root.json'), JSON.stringify({node_token: 'root', children: []}))
+  fs.mkdirSync(path.join(root, 'generated/en/manifests/shared-pages/guides'), {recursive: true})
+  fs.writeFileSync(path.join(root, 'generated/en/manifests/shared-pages/guides/active.json'), JSON.stringify({schema_version: 1, pages: []}))
+  fs.mkdirSync(path.join(root, 'generated/en/manifests/cloud-pages/guides'), {recursive: true})
+  fs.writeFileSync(path.join(root, 'generated/en/manifests/cloud-pages/guides/active.json'), JSON.stringify({
+    schema_version: 1,
+    locale: 'en',
+    group: 'guides',
+    pages: [{
+      page_url: 'tutorials/development/cloud-only',
+      page: 'cloud-only',
+      record: 'generated/en/manifests/cloud-pages/guides/cloud-only.json',
+      feishu_doc_token: 'legacy-tok',
+      feishu_aliases: ['legacy-tok'],
+      last_seen_record_id: 'rec-old',
+      anchors: {},
+      outputs: [{manual: 'guides-byoc', path: 'tutorials/development/cloud-only'}],
+      publish: [{manual: 'guides-byoc', path: 'tutorials/development/cloud-only'}],
+    }],
+  }))
+  git(['add', '.'])
+  git(['commit', '-m', 'init'])
+  const sha = git(['rev-parse', 'HEAD'])
+
+  const {initializeSharedScraper} = require('./sharedPageFetch')
+  const cloudRecord = {
+    record_id: 'rec-cloud-only',
+    base_table_id: 'tbl-dev',
+    base_table_name: 'Development',
+    fields: {
+      Docs: {link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cloud-only', text: 'Cloud Only'},
+      Slug: 'cloud-only',
+      Targets: ['Zilliz.SaaS'],
+      'Placement Type': 'canonical',
+      Progress: 'Draft',
+    },
+  }
+  const scraper = {
+    root: 'root',
+    records: [cloudRecord],
+    async __base() {},
+  }
+  const prepOutput = path.join(root, 'prep.json')
+  const prepared = await initializeSharedScraper(scraper, {
+    site: 'en',
+    group: 'guides',
+    repositoryRoot: root,
+    baselineRoot: root,
+    masterCommit: sha,
+    devCommit: sha,
+    sourceDir: path.join(root, 'packages/docs-tooling/src/lark/meta/sources/guides'),
+    output: prepOutput,
+  })
+  assert.ok(prepared, 'initializeSharedScraper must not short-circuit when only cloud-pages exist')
+  assert.ok(scraper.routingContext, 'scraper.routingContext must be populated for cloud-only Guides')
+  assert.equal(scraper.routingContext.cloudAliasByToken.get('legacy-tok'), 'tutorials/development/cloud-only')
+
+  const candidate = createSourceSnapshot({
+    manualName: 'guides',
+    buildEnv: 'uat',
+    docSourceDir: path.join(root, 'packages/docs-tooling/src/lark/meta/sources/guides'),
+    baseAppToken: 'base',
+    records: [cloudRecord],
+    routingContext: scraper.routingContext,
+  })
+  assert.equal(candidate.records.length, 1)
+  assert.equal(candidate.records[0].source_kind, 'cloud-page')
+  assert.deepEqual(candidate.records[0].cloud_page.publish, [{manual: 'guides-byoc', path: 'tutorials/development/cloud-only'}])
+  assert.match(candidate.records[0].cloud_page.inputs_sha256, /^[a-f0-9]{64}$/)
+  assert.deepEqual(candidate.records[0].publish_targets, ['zilliz.paas'])
+
+  // Missing cloud directory -> OWNERSHIP_CONFIG_MISSING populates errors even with zero shared-pages
+  const missingRecord = {
+    ...cloudRecord,
+    record_id: 'rec-missing-cloud',
+    fields: {
+      ...cloudRecord.fields,
+      Docs: {link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/missing-dir', text: 'Missing'},
+      Slug: 'missing-dir',
+    },
+  }
+  const missingScraper = {root: 'root', records: [missingRecord], async __base() {}}
+  const missingPrep = await initializeSharedScraper(missingScraper, {
+    site: 'en',
+    group: 'guides',
+    repositoryRoot: root,
+    baselineRoot: root,
+    masterCommit: sha,
+    devCommit: sha,
+    sourceDir: path.join(root, 'packages/docs-tooling/src/lark/meta/sources/guides'),
+  })
+  assert.ok(missingPrep)
+  assert.equal(missingPrep.context.errors.some(e => e.code === 'OWNERSHIP_CONFIG_MISSING'), true)
+
+  // Reversion of an active cloud page back to Feishu -> OWNERSHIP_REVERTED even with zero shared-pages
+  const revertedScraper = {
+    root: 'root',
+    records: [{
+      ...cloudRecord,
+      record_id: 'rec-reverted',
+      fields: {
+        ...cloudRecord.fields,
+        Docs: {link: 'https://zilliverse.feishu.cn/wiki/legacy-tok', text: 'Reverted'},
+      },
+    }],
+    async __base() {},
+  }
+  await assert.rejects(() => initializeSharedScraper(revertedScraper, {
+    site: 'en',
+    group: 'guides',
+    repositoryRoot: root,
+    baselineRoot: root,
+    masterCommit: sha,
+    devCommit: sha,
+    sourceDir: path.join(root, 'packages/docs-tooling/src/lark/meta/sources/guides'),
+  }), error => error.code === 'OWNERSHIP_REVERTED')
+})
+
+test('sharedPageRouting enforces cloud-page route hygiene, zh-CN mismatch, page_url continuity, publish override, duplicates, and Feishu write guard', () => {
+  const routing = require('./sharedPageRouting')
+  const cloudLink = 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/create-cluster'
+
+  // Rejects reserved active, percent-encoding, traversal, and zh-CN site
+  for (const bad of [
+    'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/active',
+    'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/create%2dcluster',
+    'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/../secret',
+  ]) {
+    const r = routing.classifySourceRoute(bad, {site: 'en', availableCloudPages: new Set(['active', 'create-cluster'])})
+    assert.notEqual(r.kind, 'cloud-page')
+  }
+  assert.equal(
+    routing.classifySourceRoute(cloudLink, {site: 'zh-CN', availableCloudPages: new Set(['create-cluster'])}).code,
+    'OWNERSHIP_PATH_MISMATCH',
+  )
+
+  // page_url primary key stays bound across record_id drift and overrides Feishu Targets with page.yaml publish
+  const activeCloud = {
+    schema_version: 1,
+    locale: 'en',
+    group: 'guides',
+    pages: [{
+      page_url: 'tutorials/development/rec-new-id',
+      page: 'create-cluster',
+      feishu_doc_token: 'old-tok',
+      feishu_aliases: ['old-tok'],
+      last_seen_record_id: 'rec-old-id',
+      anchors: {},
+      publish: [{manual: 'guides-byoc', path: 'get-started/create-cluster'}],
+    }],
+  }
+  const drifted = row('rec-new-id', cloudLink)
+  drifted.fields.Targets = ['Zilliz.SaaS']
+  const ctx = routing.createRoutingContext({
+    site: 'en',
+    records: [drifted],
+    availablePages: [],
+    availableCloudPages: ['create-cluster'],
+    cloudActive: activeCloud,
+    publishByPageId: new Map([['create-cluster', [{manual: 'guides-byoc', path: 'get-started/create-cluster'}]]]),
+  })
+  assert.equal(ctx.errors.length, 0)
+  assert.deepEqual(ctx.cloudRouting.recordsById.get('rec-new-id').effective_targets, ['zilliz.paas'])
+  assert.equal(ctx.cloudAliasByToken.get('old-tok'), 'tutorials/development/rec-new-id')
+
+  // CLOUD_FEISHU_DUPLICATE when cloud page and Feishu row collide on slug/manual
+  const feishuDup = row('rec-feishu', 'https://zilliverse.feishu.cn/wiki/feishu-dup')
+  feishuDup.fields.Slug = 'create-cluster'
+  feishuDup.fields.Targets = ['Zilliz.PaaS']
+  const dupCtx = routing.createRoutingContext({
+    site: 'en',
+    records: [drifted, feishuDup],
+    availablePages: [],
+    availableCloudPages: ['create-cluster'],
+    cloudActive: activeCloud,
+    publishByPageId: new Map([['create-cluster', [{manual: 'guides-byoc', path: 'get-started/create-cluster'}]]]),
+  })
+  assert.equal(dupCtx.errors.some(e => e.code === 'CLOUD_FEISHU_DUPLICATE'), true)
+
+  // OWNERSHIP_REVERTED when active cloud page returns to Feishu link
+  const revertedRow = row('rec-new-id', 'https://zilliverse.feishu.cn/wiki/feishu-back')
+  const revertedCtx = routing.createRoutingContext({
+    site: 'en',
+    records: [revertedRow],
+    availablePages: [],
+    availableCloudPages: ['create-cluster'],
+    cloudActive: activeCloud,
+  })
+  assert.equal(revertedCtx.errors.some(e => e.code === 'OWNERSHIP_REVERTED'), true)
+  assert.throws(() => routing.routeForRecord(revertedRow, revertedCtx), error => error.code === 'OWNERSHIP_REVERTED')
+
+  // OWNERSHIP_WRITE_DENIED when Feishu attempts to write to a cloud-claimed output path
+  assert.throws(() => routing.assertFeishuWriteAllowed({
+    outputPaths: ['content/en/byoc/get-started/create-cluster.md'],
+    cloudActive: activeCloud,
+    claimedCloudOutputPaths: new Map([['content/en/byoc/get-started/create-cluster.md', {page: 'create-cluster', page_url: 'tutorials/development/rec-new-id'}]]),
+  }), error => error.code === 'OWNERSHIP_WRITE_DENIED')
+})

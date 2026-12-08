@@ -40,3 +40,59 @@ test('allows an empty cleanup artifact', async () => {
   assert.deepEqual(manifest.files, [])
   await validateGuidesTableArtifact(output, entry)
 })
+
+test('allows an empty en artifact only when all publishable canonical rows in table/target are cross-path cloud-pages', async () => {
+  const workspace = await fs.mkdtemp(path.join(os.tmpdir(), 'guides-table-artifact-cloud-'))
+  const candidatePath = path.join(workspace, 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json')
+  await fs.mkdir(path.dirname(candidatePath), { recursive: true })
+  await fs.writeFile(candidatePath, JSON.stringify({
+    schema_version: 3,
+    manual: 'guides',
+    navigation_records: [
+      {
+        record_id: 'rec-cloud-cross',
+        table_id: 'tbl-tools',
+        placement_type: 'canonical',
+        progress: 'Draft',
+        source_kind: 'cloud-page',
+        targets: ['zilliz.saas'],
+        cloud_page: {
+          group: 'guides',
+          page: 'cross-intro',
+          page_url: 'tutorials/tools/cross-intro',
+          record: 'generated/en/manifests/cloud-pages/guides/cross-intro.json',
+          publish: [{ manual: 'guides', path: 'get-started/cross-intro' }],
+        },
+      },
+    ],
+  }))
+  const output = path.join(workspace, 'artifact')
+  const manifest = await createGuidesTableArtifact({ workspace, output, entry: identity, masterSha: 'a'.repeat(40), devBaselineSha: 'b'.repeat(40), sourceArtifactSha256: 'c'.repeat(64) })
+  assert.equal(manifest.cloudOnlyCrossPath, true)
+  assert.deepEqual(manifest.files, [])
+  await validateGuidesTableArtifact(output, identity)
+
+  // Restoring a cross-path cloudOnlyCrossPath table artifact clears stale ownedPath without failing.
+  const target = path.join(workspace, 'target')
+  await fs.mkdir(path.join(target, 'tmp/docs-tooling/en/guides/content/en/guides/tutorials/tools'), { recursive: true })
+  await fs.writeFile(path.join(target, 'tmp/docs-tooling/en/guides/content/en/guides/tutorials/tools/stale.md'), 'stale')
+  const { restoreGuidesTableArtifacts } = require('./restore-guides-table-artifacts')
+  await restoreGuidesTableArtifacts({ matrix: [identity], artifactDirs: [output], target })
+  await assert.rejects(() => fs.access(path.join(target, 'tmp/docs-tooling/en/guides/content/en/guides/tutorials/tools/stale.md')))
+
+  // Non-en cloudOnlyCrossPath is rejected and empty non-cloud tables still fail closed.
+  manifest.site = 'zh-CN'
+  manifest.ownedPath = 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/tools'
+  await fs.writeFile(path.join(output, 'manifest.json'), JSON.stringify(manifest))
+  await assert.rejects(() => validateGuidesTableArtifact(output), /cloudOnlyCrossPath/i)
+
+  const feishuWorkspace = await fs.mkdtemp(path.join(os.tmpdir(), 'guides-table-artifact-empty-'))
+  await assert.rejects(() => createGuidesTableArtifact({
+    workspace: feishuWorkspace,
+    output: path.join(feishuWorkspace, 'artifact'),
+    entry: identity,
+    masterSha: 'a'.repeat(40),
+    devBaselineSha: 'b'.repeat(40),
+    sourceArtifactSha256: 'c'.repeat(64),
+  }), /no files/i)
+})
