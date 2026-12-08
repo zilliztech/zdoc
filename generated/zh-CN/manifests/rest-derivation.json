@@ -41,8 +41,8 @@
     "39-service-account-operations-v2.json": "f86fd7421414f1a3c7b691aeffd77fa2b628a1575c2d57bd220bcccd15f2adea",
     "40-model-integration-operations-v2.json": "3db60d0ae7097a18139067702bdf5339c74de67557fda67d5e7284bda27ba35a"
   },
-  "generatedAt": "2026-12-08T12:52:29.136Z",
+  "generatedAt": "2026-12-08T13:00:46.951Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "5c64e51c9aafabf3d76c5e3819255016e384d14a"
+  "toolingSha": "a94fa6bb401ca15c64e096b799b05517c50669d3"
 }
