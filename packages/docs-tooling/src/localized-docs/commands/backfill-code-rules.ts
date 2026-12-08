@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
-import { lstat, open, readFile, readdir, rename, unlink } from 'node:fs/promises'
+import { lstat, open, readFile, readdir, rename, stat, unlink } from 'node:fs/promises'
 import { join, relative, resolve } from 'node:path'
 import { applyZhCnCodeRules, transformFencedCodeBlocks } from '@zilliz/publication-adapters/zh-CN/codeReplacements'
 
@@ -90,9 +90,13 @@ export function backfillCodeRulesInMarkdown(markdown: string): {
 
 async function writeAtomic(path: string, contents: string): Promise<void> {
   const temporary = `${path}.backfill-${process.pid}-${randomUUID()}.tmp`
+  // The assembled publication copies the stage tree with the staged file mode,
+  // so a rewritten page must keep the mode it had instead of the temp file's.
+  const mode = await stat(path).then(info => info.mode & 0o777, () => 0o644)
   const handle = await open(temporary, 'wx', 0o600)
   try {
     await handle.writeFile(contents, 'utf8')
+    await handle.chmod(mode)
     await handle.close()
     await rename(temporary, path)
   } catch (error) {

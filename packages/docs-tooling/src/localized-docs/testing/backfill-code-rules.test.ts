@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { chmod, mkdtemp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -77,6 +77,19 @@ describe('localized-docs backfill-code-rules', () => {
 
     const again = await backfillCodeRules(root, ['guides'], true)
     expect(again.changed).toBe(0)
+  })
+
+  it('preserves the staged file mode when rewriting', async () => {
+    const root = await makeRoot()
+    const page = join(root, 'guides', 'page.md')
+    await mkdir(join(root, 'guides'), { recursive: true })
+    await writeFile(page, sample, 'utf8')
+    await chmod(page, 0o640)
+
+    await backfillCodeRules(root, ['guides'], true)
+
+    expect((await stat(page)).mode & 0o777).toBe(0o640)
+    expect(await readFile(page, 'utf8')).toContain('ali-cn-hangzhou.vectordb.zilliz.com.cn')
   })
 
   it('parses defaults and validates root', () => {

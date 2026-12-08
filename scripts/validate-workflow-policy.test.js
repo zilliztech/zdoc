@@ -1287,6 +1287,30 @@ test('workflow validator rejects unsafe Guides cache migration shapes', () => {
       mutate(source) { return `${source}\n# guides-source-cache.js key --snapshot "$snapshot" --version 3\n` },
       expected: /legacy v3 cache persistence is forbidden/,
     },
+    {
+      mutate(source) {
+        return source.replace(/      - name: Normalize Chinese Guides code locale[\s\S]*?(?=      - name: Publish assembled Guides through docs-tooling)/, '')
+      },
+      expected: /Chinese Guides code locale must be normalized on the assembled stage/,
+    },
+    {
+      mutate(source) {
+        return source.replace('--root "$guides_root" --include guides', '--root content/zh-CN --include guides')
+      },
+      expected: /Chinese Guides code locale must be normalized on the assembled stage/,
+    },
+    {
+      mutate(source) {
+        return source.replace('--root "$byoc_root" --include byoc', '--root content/zh-CN --include byoc')
+      },
+      expected: /Chinese Guides code locale must be normalized on the assembled stage/,
+    },
+    {
+      mutate(source) {
+        return source.replace('if [[ "$ZDOC_SITE" != "zh-CN" ]]; then', 'if false; then')
+      },
+      expected: /Chinese Guides code locale must be normalized on the assembled stage/,
+    },
   ]
   for (const fixture of assemblyCases) {
     const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'guides-cache-save-policy-'))

@@ -184,6 +184,26 @@ jobs:
           if [[ "$ZDOC_SITE" == "zh-CN" && -d tmp/docs-tooling/zh-CN/localized-pages/guides ]]; then
             node scripts/docs-workflow/guides-localized-sources.js --operation stage --workspace "$GITHUB_WORKSPACE" --master-sha "${{ inputs.master_sha }}" --dev-baseline-sha "${{ inputs.dev_baseline_sha }}"
           fi
+      - name: Normalize Chinese Guides code locale
+        # Runs after every Chinese Guides overlay (table artifacts, bootstrap,
+        # localized fallbacks) and before `publish-group --stage validate`, which
+        # rewrites guides-source-publication.json from the stage tree, so the
+        # manifest hashes describe the normalized files that actually publish.
+        # Like the neighboring overlay steps this stays unconditional so the
+        # observe-only assembly interval has no workflow-level conditions.
+        run: |
+          set -euo pipefail
+          if [[ "$ZDOC_SITE" != "zh-CN" ]]; then
+            echo 'Chinese code locale normalization applies to zh-CN only'
+            exit 0
+          fi
+          guides_root=tmp/docs-tooling/zh-CN/guides/content/zh-CN
+          [[ -d "$guides_root" ]] || { echo "Chinese Guides stage root is missing: $guides_root" >&2; exit 1; }
+          pnpm docs-tooling localized-docs backfill-code-rules --root "$guides_root" --include guides --apply
+          byoc_root=tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN
+          if [[ -d "$byoc_root" ]]; then
+            pnpm docs-tooling localized-docs backfill-code-rules --root "$byoc_root" --include byoc --apply
+          fi
       - name: Publish assembled Guides through docs-tooling
         run: |
           pnpm docs-tooling publish-group --site "${{ inputs.site }}" --group guides --stage validate
