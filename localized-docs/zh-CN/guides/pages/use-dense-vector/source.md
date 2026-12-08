@@ -373,6 +373,14 @@ std::vector<milvus::IndexDesc> indexes = {
 };
 ```
 
+```cpp
+#include <vector>
+
+std::vector<milvus::IndexDesc> indexes = {
+    milvus::IndexDesc("dense_vector", "dense_vector_index", milvus::IndexType::AUTOINDEX, milvus::MetricType::IP)
+};
+```
+
 </TabItem>
 
 <TabItem value='javascript'>
