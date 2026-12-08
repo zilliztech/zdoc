@@ -37,6 +37,7 @@ const {
     parseBuildDiagnostics,
     attributeDiagnostics,
     sanitizeDiagnostic,
+    clipSourceText,
     cloudPagesWritingPrompt,
     gateDrafts,
 } = require('./shared-docs-cloud-pages-propose')
@@ -759,9 +760,65 @@ test('reports a byte-budgeted diff as incomplete and tells the model, without sl
         const turn = thread.turns.find(candidate => candidate.unit.page === TS.page)
         assert.match(turn.prompt, /the adapter cut this diff at the byte budget/)
         assert.ok(result.report.diff.watchers[0].diff_bytes <= 400)
+        // The page's only hunk is larger than the per-page budget, so the whole-hunk rule leaves
+        // `diff.patch` empty. The unit must still get the source itself: an empty change material
+        // is what made the first real run decline to draft anything.
+        assert.equal(turn.materials['diff.patch'], '')
+        assert.ok(turn.materials['source.md'].includes(`=== ${TS.sourcePath} (modified) ===`))
+        assert.ok(turn.materials['source.md'].includes('padding line 0 '))
+        assert.ok(turn.materials['source.md'].includes('padding line 119 '))
+        assert.match(turn.prompt, /did not fit the 400-byte diff budget/)
         // The page materials themselves are never sliced to fit.
         assert.equal(turn.materials['current.md'], TS.body)
         await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.json'), 'utf8')
+    } finally { await cleanup() }
+})
+
+test('an added-file hunk larger than the diff budget still hands the model the source', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-newpage-oversize-')
+    try {
+        const newPage = 'Volume/VolumeDraft.md'
+        const fixture = await writeFixture(root, {
+            cloudPages: [{ logical: TS.page, file: TS.file, body: TS.body }],
+            watcherPages: [newPage],
+            // A single added/modified-file hunk is the page's only evidence, and it is larger
+            // than the per-page budget, so the whole-hunk rule withholds it.
+            sourceAfter: `${TS.sourceAfter}${Array.from({ length: 120 }, (_, index) => `// draft line ${index} ${'y'.repeat(60)}`).join('\n')}\n`,
+        })
+        process.env[API_KEY_ENV] = 'k'
+        const thread = fakeThread({ [newPage]: '# VolumeDraft\n\nA draft cloud page.\n' })
+        const result = await run(fixture, { maxDiffBytes: 400, runThread: thread })
+        const turn = thread.turns.find(candidate => candidate.unit.page === newPage)
+        assert.ok(turn, 'the new page must still reach the model')
+        assert.equal(turn.materials['diff.patch'], '')
+        assert.ok(turn.materials['source.md'].includes(`=== ${TS.sourcePath} (modified) ===`))
+        assert.ok(turn.materials['source.md'].includes('draft line 0 '))
+        assert.ok(turn.materials['source.md'].includes('draft line 119 '))
+        assert.equal(result.report.summary.degraded, false, JSON.stringify(result.report.units))
+        assert.equal(result.report.summary.new_pages, 1)
+    } finally { await cleanup() }
+})
+
+test('an unregistered page keeps drafting against the file an earlier run staged', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-newpage-orphan-')
+    try {
+        const newPage = 'Volume/VolumeDraft.md'
+        const fixture = await writeFixture(root, {
+            cloudPages: [{ logical: TS.page, file: TS.file, body: TS.body }],
+            watcherPages: [TS.page, newPage],
+        })
+        const staged = '# VolumeDraft\n\nAn earlier draft staged by this lane.\n'
+        await writeFile(path.join(fixture.groupDir, 'content', deriveNewPageFile(newPage)), staged)
+        process.env[API_KEY_ENV] = 'k'
+        const thread = fakeThread({ [TS.page]: draftedBody(TS), [newPage]: staged })
+        const result = await run(fixture, { runThread: thread })
+        const turn = thread.turns.find(candidate => candidate.unit.page === newPage)
+        assert.ok(turn, 'an existing unregistered draft must not be refused as a filename collision')
+        assert.equal(turn.materials['current.md'], staged)
+        assert.match(turn.prompt, /not registered in manual\.yaml yet/)
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.json'), 'utf8'))
+        assert.equal(document.items.find(item => item.page === newPage).new_page, true)
+        assert.equal(result.report.rejected.some(entry => /already taken|already used/.test(entry.reason)), false)
     } finally { await cleanup() }
 })
 
@@ -917,7 +974,7 @@ test('drafts and build-proves an unregistered page, marked for manual registrati
         // output rather than by changing that contract.
         const markdown = await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.md'), 'utf8')
         assert.match(markdown, /^## New pages needing manual registration \(1\)$/m)
-        assert.match(markdown, new RegExp(`- \`${deriveNewPageFile(newPage).replace(/\./g, '\\.')}\` for page \`Volume/VolumeDraft\\.md\` \\(proposal \`${deriveItemId(newPage)}\`\\) — register in \`shared-docs/node/manual\\.yaml\` under \`cloud_pages\` with \`channel: next\``))
+        assert.match(markdown, new RegExp(`- \`${deriveNewPageFile(newPage).replace(/\./g, '\\.')}\` for page \`Volume/VolumeDraft\\.md\` \\(proposal \`${deriveItemId(newPage)}\`\\) — the staging step writes this content file into the PR; register it in \`shared-docs/node/manual\\.yaml\` under \`cloud_pages\` with \`channel: next\``))
         assert.ok(markdown.indexOf('## Cloud-Content Proposals') < markdown.indexOf('## New pages needing manual registration'))
 
         // Adoption stays closed: the real manual and every real content file are untouched.
@@ -980,6 +1037,25 @@ test('a derived new-page filename that collides with an existing content file is
         assert.deepEqual(report.new_pages, [])
         assert.deepEqual(await hashTree(path.join(fixture.groupDir, 'content')), contentBefore)
     } finally { await cleanup() }
+})
+
+test('clipSourceText keeps a material under budget, on a line and character boundary', () => {
+    const short = 'alpha\nbeta\n'
+    assert.deepEqual(clipSourceText(short, 1024), { text: short, clipped: false })
+    const clipped = clipSourceText('alpha\n'.repeat(40), 120)
+    assert.equal(clipped.clipped, true)
+    assert.ok(Buffer.byteLength(clipped.text, 'utf8') <= 120)
+    assert.match(clipped.text, /\n\[truncated: the files continue past this point/)
+    // The cut landed exactly on a source line boundary: the character after the surviving
+    // prefix is a newline in the original text, so no line is reported half-written.
+    const prefix = clipped.text.slice(0, clipped.text.indexOf('\n[truncated'))
+    assert.ok(prefix.length > 0)
+    assert.equal('alpha\n'.repeat(40)[prefix.length], '\n')
+    // A multibyte character straddling the cut must not decode to U+FFFD.
+    const multibyte = `${'é'.repeat(80)}\n${'x'.repeat(80)}\n`
+    const clippedMultibyte = clipSourceText(multibyte, 140)
+    assert.ok(Buffer.byteLength(clippedMultibyte.text, 'utf8') <= 140)
+    assert.ok(!clippedMultibyte.text.includes('\uFFFD'))
 })
 
 test('deriveNewPageFile always yields a safe bare .md filename', () => {

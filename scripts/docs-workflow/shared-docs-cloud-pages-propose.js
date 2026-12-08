@@ -41,15 +41,16 @@
 // paths. Reading the current prose and writing a draft both go through
 // `manual.cloud_pages[page].file`.
 //
-// Proposing is unconditional; only adoption is gated. A page the manual does not publish yet
-// is drafted exactly like an existing one, marked `new_page: true`, build-proven in a sandbox
-// whose `manual.yaml` gains a synthetic `cloud_pages` entry, and listed in a dedicated
-// "New pages needing manual registration" section of the rendered PR body. A human registers
-// the page in `manual.yaml` before anything can merge. That follows the lane's rule everywhere
-// else — propose freely, never auto-adopt — and keeps a draft for an internal utility class in
-// front of a reviewer instead of suppressing the signal. The content filename of a new page is
-// derived by the host from its logical path (D4: the published URL is a human decision), so
-// the model never names a file that could go live by accident.
+// Proposing is unconditional; only registration is gated. A page the manual does not publish
+// yet is drafted exactly like an existing one, marked `new_page: true`, build-proven in a
+// sandbox whose `manual.yaml` gains a synthetic `cloud_pages` entry, and listed in a dedicated
+// "New pages needing manual registration" section of the rendered PR body. The staging step may
+// write its content file, but never its `manual.yaml` entry: a human registers the page (or
+// replies `accept` to the adjudication executor) before the draft can publish. That follows the
+// lane's rule everywhere else — propose freely, never auto-register — and keeps a draft for an
+// internal utility class in front of a reviewer instead of suppressing the signal. The content
+// filename of a new page is derived by the host from its logical path (D4: the published URL is
+// a human decision), so the model never names a file that could go live by accident.
 //
 // Every draft must survive three gates before it is reported as actionable:
 //   1. the real `validateCloudProposalItem` contract, on a host-composed item (the model never
@@ -875,6 +876,56 @@ function readChangedFileText({ repoPath, headCommit, change }) {
     return undefined
 }
 
+// The fallback material's prompt lines are small, but `prepareWritingUnit` counts the rendered
+// prompt against the same budget as the materials. Reserve room for it (and for the digits of
+// the byte counts) so a fallback material can never push an otherwise-fitting unit over budget.
+const SOURCE_FALLBACK_PROMPT_RESERVE = 8 * 1024
+
+/**
+ * When the per-page diff budget withheld every hunk a page matched, the page has no change
+ * material at all: an added file's whole-file hunk is one hunk, so a file larger than the
+ * budget is dropped whole and `diff.patch` is empty. That is not "the page has nothing to
+ * say": the files themselves are the evidence. Carry their text at the scanned head, clipped
+ * at a line boundary to the unit's remaining budget, and say exactly why.
+ */
+function buildSourceFallbackMaterial({ attribution, watcher, headCommit, repoPath, budgetBytes, maxDiffBytes }) {
+    if (headCommit === undefined || attribution.paths.length === 0) return undefined
+    if (!Number.isFinite(budgetBytes) || budgetBytes < 1024) return undefined
+    const sections = []
+    for (const path of attribution.paths) {
+        const change = (watcher.changed ?? []).find(candidate => candidate.path === path)
+        if (change === undefined) continue
+        const text = readChangedFileText({ repoPath, headCommit, change })
+        if (text === undefined) continue
+        sections.push(`=== ${path} (${change.status}) ===\n${text.trimEnd()}\n`)
+    }
+    if (sections.length === 0) return undefined
+    const header = `The page's source diff did not fit the ${maxDiffBytes}-byte diff budget, so ../in/diff.patch is empty. This file carries the changed files at the scanned head.\n`
+    const clipped = clipSourceText(`${header}\n${sections.join('\n')}`, budgetBytes)
+    return {
+        name: 'source.md',
+        role: 'evidence',
+        text: clipped.text,
+        purpose: `the changed source files at the scanned head; the ${attribution.dropped_hunks} hunk(s) this page matched did not fit the ${maxDiffBytes}-byte diff budget, so ../in/diff.patch is empty. The "=== <path> ===" headers name the changed paths you may cite as sdk-source.${clipped.clipped ? ' The text is clipped at a line boundary; the files continue past it.' : ''}`,
+    }
+}
+
+/** Clip at a UTF-8 boundary and a preceding newline so the material never ends mid-line. */
+function clipSourceText(text, limitBytes) {
+    const bytes = Buffer.byteLength(text, 'utf8')
+    if (bytes <= limitBytes) return { text, clipped: false }
+    const marker = '\n[truncated: the files continue past this point; the material was clipped to fit the unit budget]\n'
+    const room = Math.max(0, limitBytes - Buffer.byteLength(marker, 'utf8'))
+    const buffer = Buffer.from(text, 'utf8')
+    let end = Math.min(buffer.length, room)
+    // Do not cut inside a multi-byte character.
+    while (end > 0 && (buffer[end] & 0xc0) === 0x80) end -= 1
+    let cut = buffer.subarray(0, end).toString('utf8')
+    const newline = cut.lastIndexOf('\n')
+    if (newline > 0) cut = cut.slice(0, newline)
+    return { text: `${cut}${marker}`, clipped: true }
+}
+
 /** Read the group's product-names rules, degrading to the built-in rules when absent. */
 function loadProductNameRules(groupDir, groupName) {
     const file = path.join(groupDir, 'product-names.yaml')
@@ -1001,7 +1052,10 @@ function acceptItem(raw, {
         if (!SAFE_CONTENT_FILENAME.test(contentFile) || contentFile.includes('/')) {
             return { rejected: `target_file must be a bare .md filename under content/; got ${JSON.stringify(candidate.target_file)}`, contract: { passed: false, errors: ['target_file is not a safe filename'] } }
         }
-        if (!entry.registered && contentNames.has(contentFile)) {
+        // An unregistered page's derived filename is a collision only when another declaration
+        // owns it. A file an earlier run staged for this same page is its own current draft.
+        const ownFile = entry.ownDraft === true && contentFile === entry.targetFile
+        if (!entry.registered && !ownFile && contentNames.has(contentFile)) {
             return { rejected: `target_file ${contentFile} is already used by another content file in this group`, contract: { passed: false, errors: ['target_file collides with an existing content file'] } }
         }
     }
@@ -1281,6 +1335,17 @@ async function proposeCloudPages({
         for (const name of fs.readdirSync(contentDir)) if (name.endsWith('.md')) contentNames.add(name)
     } catch (error) {
         if (error.code !== 'ENOENT') throw error
+    }
+    // Every content file another declaration already owns: a registered cloud page or a
+    // transform. A new page's derived filename may equal a file an earlier run of this lane
+    // staged for that same page (the lane writes the draft but never registers it), and that
+    // file is the page's own current draft, not a collision.
+    const declaredContentFiles = new Set(cloudPageFiles.values())
+    for (const rules of Object.values(manual.transforms ?? {})) {
+        for (const rule of rules ?? []) {
+            const file = rule?.content?.file
+            if (typeof file === 'string' && file.trim() !== '') declaredContentFiles.add(normalizeContentFile(file))
+        }
     }
     const index = buildPageIndex({ manual, upstreamPages })
     const productNames = loadProductNameRules(groupDir, groupName)
@@ -1674,8 +1739,15 @@ async function proposeCloudPages({
                     continue
                 }
                 const registered = cloudPageFiles.has(page)
-                const body = registered ? (cloudPageText.get(page) ?? '') : ''
                 const targetFile = registered ? cloudPageFiles.get(page) : deriveNewPageFile(page)
+                // An unregistered page whose derived content file already exists was drafted by
+                // an earlier run of this lane (the lane writes the draft but never registers it).
+                // That file is the page's own current draft: revise it instead of refusing the
+                // filename as taken.
+                const ownDraft = !registered && contentNames.has(targetFile) && !declaredContentFiles.has(targetFile)
+                const body = registered
+                    ? (cloudPageText.get(page) ?? '')
+                    : ownDraft ? (readText(path.join(contentDir, targetFile), { optional: true }) ?? '') : ''
                 if (registered && body.trim() === '') {
                     outcome.rejected = true
                     outcome.rejected_reason = `content/${targetFile} does not exist or is empty, so there is no page body to revise`
@@ -1683,7 +1755,7 @@ async function proposeCloudPages({
                     unitRecords.set(page, { page, status: 'no_body', reason: outcome.rejected_reason })
                     continue
                 }
-                if (!SAFE_CONTENT_FILENAME.test(targetFile) || targetFile.includes('/') || (!registered && contentNames.has(targetFile))) {
+                if (!SAFE_CONTENT_FILENAME.test(targetFile) || targetFile.includes('/') || (!registered && !ownDraft && contentNames.has(targetFile))) {
                     outcome.rejected = true
                     outcome.rejected_reason = `the derived content filename ${JSON.stringify(targetFile)} is not usable (unsafe or already taken by another content file); a human must choose a filename`
                     report.rejected.push({ page, reason: outcome.rejected_reason })
@@ -1699,6 +1771,7 @@ async function proposeCloudPages({
                     targetFile,
                     registered,
                     newPage: !registered,
+                    ownDraft,
                     channel: outcome.channel,
                     body,
                     anchors: anchors.slice(0, 40),
@@ -1708,7 +1781,11 @@ async function proposeCloudPages({
                         name: 'current.md',
                         role: 'fragment',
                         text: body,
-                        purpose: `${registered ? `the current body of ${page}` : `the page ${page} does not exist yet, so this file is empty`}`,
+                        purpose: `${registered
+                            ? `the current body of ${page}`
+                            : ownDraft
+                                ? `the current draft of ${page}; it is not registered in manual.yaml yet`
+                                : `the page ${page} does not exist yet, so this file is empty`}`,
                     },
                     {
                         name: 'diff.patch',
@@ -1722,6 +1799,23 @@ async function proposeCloudPages({
                 ]
                 if (openApi) materials.push({ name: 'openapi.md', role: 'evidence', text: openApi, purpose: 'REST OpenAPI truth for this cloud capability' })
                 materials.push({ name: 'rules.md', role: 'evidence', text: rulesText, purpose: 'product-connection values you must never write' })
+                // The page diff budget can withhold every hunk a page matched — an added file's
+                // whole-file hunk is one hunk — leaving `diff.patch` empty and the unit with no
+                // evidence to draft from. The files themselves are still the truth, so carry
+                // their text at the scanned head instead of asking the model to draft from
+                // nothing.
+                if (attribution.diff_text === '' && attribution.paths.length > 0) {
+                    const otherBytes = materials.reduce((total, material) => total + Buffer.byteLength(material.text, 'utf8'), 0)
+                    const fallback = buildSourceFallbackMaterial({
+                        attribution,
+                        watcher,
+                        headCommit: headCommitByWatcher.get(watcher.name),
+                        repoPath: sourceRepo,
+                        budgetBytes: maxPromptBytes - otherBytes - SOURCE_FALLBACK_PROMPT_RESERVE,
+                        maxDiffBytes,
+                    })
+                    if (fallback !== undefined) materials.push(fallback)
+                }
 
                 let unit
                 try {
@@ -2511,7 +2605,7 @@ function renderNewPagesSection(document, group) {
     if (newPages.length === 0) return ''
     const lines = ['', `## New pages needing manual registration (${newPages.length})`, '']
     for (const item of newPages) {
-        lines.push(`- \`${item.target_file}\` for page \`${item.page}\` (proposal \`${item.id}\`) — register in \`${group}/manual.yaml\` under \`cloud_pages\` with \`channel: ${item.channel}\` and confirm the published slug before merging.`)
+        lines.push(`- \`${item.target_file}\` for page \`${item.page}\` (proposal \`${item.id}\`) — the staging step writes this content file into the PR; register it in \`${group}/manual.yaml\` under \`cloud_pages\` with \`channel: ${item.channel}\` (the filename decides the published slug) before merging, or reply \`accept\` so the executor inserts the registration.`)
     }
     return `${lines.join('\n')}\n`
 }
@@ -2581,6 +2675,7 @@ module.exports = {
     parseBuildDiagnostics,
     attributeDiagnostics,
     sanitizeDiagnostic,
+    clipSourceText,
     prepareSandbox,
     assertSandboxIsolation,
     writeSandboxManual,

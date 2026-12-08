@@ -5,12 +5,14 @@
 // checks what it does to the group. The rules under test are the ones that let a model draft
 // ride a reviewed PR:
 //   - the staged bytes are the proposed bytes, exactly;
-//   - only a registered page's own content file is ever written;
-//   - `confidence: high`, `validation.passed: true`, a matching `target_file`, and a non-new
-//     page are all required — each rejection has its own test;
-//   - `manual.yaml` is never written and a new page never gets a content file;
-//   - the lock advances only with `--stage` and only alongside a staged page, using the
-//     canonical serializer output;
+//   - an update is written only to the registered page's own content file;
+//   - `confidence: high` and `validation.passed: true` are required; an update also needs a
+//     matching `target_file`, and a new page needs a filename no other declaration owns — each
+//     rejection has its own test;
+//   - `manual.yaml` is never written; a build-validated new page does get its content file, and
+//     a later run revises that file instead of refusing the derived name as a collision;
+//   - the lock advances only with `--stage` and only alongside a written page (an update or a new
+//     page), using the canonical serializer output;
 //   - a plan error and malformed inputs fail the run (non-zero), while staging nothing is a
 //     clean, explicit zero.
 
@@ -250,27 +252,67 @@ test('rejects low confidence, failed validation, a target mismatch, and a non-cl
     }
 })
 
-test('a new page is reported with its filename and channel, never written or registered', async() => {
+test('a new page is written for review but never registered', async() => {
     const { root, cleanup } = await temp('cloud-pages-stage-new-')
     try {
-        const fixture = await writeFixture(root, {
-            items: [baseItem({ id: 'cp-new', page: 'Volume/VolumeSnapshot.md', target_file: 'volume-snapshot.md', new_page: true, channel: 'next' })],
-        })
+        const item = baseItem({ id: 'cp-new', page: 'Volume/VolumeSnapshot.md', target_file: 'volume-snapshot.md', new_page: true, channel: 'next' })
+        const fixture = await writeFixture(root, { items: [item] })
         const manualBefore = await readFile(manualPath(fixture), 'utf8')
+        const contentBefore = await readFile(contentPath(fixture, item.target_file), 'utf8').catch(() => undefined)
+        assert.equal(contentBefore, undefined)
         const { report } = await run(fixture)
         assert.equal(report.counts.staged, 0)
         assert.equal(report.counts.new_pages, 1)
+        assert.equal(report.counts.written, 1)
         assert.deepEqual(report.new_pages, [{
             id: 'cp-new', page: 'Volume/VolumeSnapshot.md', content_file: 'volume-snapshot.md',
-            channel: 'next', confidence: 'high', validation_passed: true,
+            path: contentPath(fixture, 'volume-snapshot.md'),
+            channel: 'next', confidence: 'high', validation_passed: true, already_matching: false,
         }])
-        assert.equal(report.not_staged[0].category, 'new-page')
-        assert.equal(existsSync(contentPath(fixture, 'volume-snapshot.md')), false)
+        // The bytes are the reviewed draft; the registration is still the human's decision.
+        assert.equal(await readFile(contentPath(fixture, 'volume-snapshot.md'), 'utf8'), item.proposed_content)
         assert.equal(await readFile(manualPath(fixture), 'utf8'), manualBefore)
+        assert.deepEqual(report.not_staged, [])
+        // The PR carries a reviewable page, so the pin moves with it instead of re-proposing.
+        assert.equal(report.lock.advanced, true)
+        assert.equal(report.adjudication.items, 1)
         const markdown = await readFile(path.join(fixture.outDir, 'cloud-pages-staging.md'), 'utf8')
         assert.match(markdown, /### New pages needing manual registration/)
         assert.match(markdown, /content\/volume-snapshot\.md/)
         assert.match(markdown, /channel: next/)
+        assert.match(markdown, /content files are in this branch/)
+    } finally {
+        await cleanup()
+    }
+})
+
+test('a new page may not write a content file a registered page already owns', async() => {
+    const { root, cleanup } = await temp('cloud-pages-stage-new-collision-')
+    try {
+        const fixture = await writeFixture(root, {
+            items: [baseItem({ id: 'cp-new', page: 'Volume/VolumeSnapshot.md', target_file: 'VolumeManager.md', new_page: true, channel: 'next' })],
+        })
+        const before = await readFile(contentPath(fixture, 'VolumeManager.md'), 'utf8')
+        const { report } = await run(fixture)
+        assert.equal(report.counts.new_pages, 0)
+        assert.equal(report.not_staged[0].category, 'new-page')
+        assert.match(report.not_staged[0].reason, /already owned by another page or transform/)
+        assert.equal(await readFile(contentPath(fixture, 'VolumeManager.md'), 'utf8'), before)
+    } finally {
+        await cleanup()
+    }
+})
+
+test('a new page below the high-confidence bar is refused before it is written', async() => {
+    const { root, cleanup } = await temp('cloud-pages-stage-new-lowconf-')
+    try {
+        const fixture = await writeFixture(root, {
+            items: [baseItem({ id: 'cp-new', page: 'Volume/VolumeSnapshot.md', target_file: 'volume-snapshot.md', new_page: true, channel: 'next', confidence: 'medium' })],
+        })
+        const { report } = await run(fixture)
+        assert.equal(report.counts.new_pages, 0)
+        assert.equal(report.not_staged[0].category, 'new-page')
+        assert.equal(existsSync(contentPath(fixture, 'volume-snapshot.md')), false)
     } finally {
         await cleanup()
     }
