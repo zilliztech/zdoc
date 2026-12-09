@@ -106,11 +106,10 @@ import Grid from '@site/src/components/Grid';
 
         - **移行におけるソースとターゲットの選択の明確化** — クラスター間移行ウィザードで、各側で選択したプロジェクトに基づいてクラスターが絞り込まれるようになり、有効なソースクラスターとターゲットクラスターのみが表示されます。詳細は、[Offline Migration](./offline-migration) を参照してください。
 
-        - **ログ転送失敗に対するプロジェクトアラート** — Audit Log、Access Log、Slow Log の転送失敗に対してプロジェクトアラートを作成できるようになりました。転送が失敗すると、Zilliz Cloud が設定された受信者に通知するため、問題をすばやく特定できます。Audit Log の課金は自動的に一時停止され、転送が復旧すると再開されます。詳細は、[Manage Project Alerts](./manage-project-alerts) を参照してください。
+        - **ログ転送失敗に関するプロジェクトアラート** — Audit Log、Access Log、Slow Log の転送失敗に対するプロジェクトアラートを作成できるようになりました。転送が失敗すると、Zilliz Cloud は設定済みの受信者に通知し、問題を迅速に特定できるようにします。Audit Log の請求は自動的に一時停止され、転送が復旧すると再開されます。詳細は、[Manage Project Alerts](/docs/manage-project-alerts) を参照してください。
 
-        - **Lake-Search for BYOC** — BYOC projects can now enable Lake-Search per Data Plane from the new Lake-Search entry under Serving Clusters, and use Lake-Search, external コレクション, and project データベース inside your own cloud account. For details, refer to [Quick Start to Search in Lake-Search](/docs/byoc/quick-start-to-on-demand-search), [Lake-Search データベース](/docs/byoc/on-demand-database), and [Manage External コレクション (Console)](/docs/byoc/manage-external-collections-console).
+        - **BYOC 向け Lake-Search** — BYOC プロジェクトでは、Serving クラスター配下の新しい Lake-Search エントリから、データプレーンごとに Lake-Search を有効にし、Lake-Search、外部コレクション、プロジェクトデータベースを自社のクラウドアカウント内で使用できるようになりました。詳細は、[Quick Start to Search in Lake-Search](/docs/byoc/quick-start-to-on-demand-search)、[Lake-Search データベース](/docs/byoc/on-demand-database)、および [Manage External コレクション (Console)](/docs/byoc/manage-external-collections-console) を参照してください。
 
     </div>
 
 </Grid>
-

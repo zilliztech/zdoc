@@ -80,7 +80,7 @@ Organization レベルの分離は、最もセキュリティ強度が高いオ�
 
 - 各クラスターは専用のコンピュート/storage リソースを持ち、ワークロードを分離
 
-- 一元化された [モニタリング](./metrics-alerts-reference) により運用管理が容易
+- 一元化された [monitoring](/docs/metrics-alerts-reference) により、運用と管理が容易になります。
 
 ## 適切な分離戦略の選択\{#choosing-the-right-isolation-strategy}
 
@@ -96,4 +96,3 @@ Organization レベルの分離は、最もセキュリティ強度が高いオ�
  → シンプルな **クラスターレベルの分離** を採用
 
 個別のアドバイスが必要な場合は、[Zilliz Cloud Support Team](https://support.zilliz.com/hc/en-us) までお問い合わせください。
-

@@ -70,7 +70,7 @@ import Grid from '@site/src/components/Grid';
 
         Lake-Search は、Web コンソールでレイテンシと QPS を含むコレクションレベルのパフォーマンスメトリクスを公開するようになりました。これにより、ワークロードの動作を切り分け、個々のコレクションをより正確にトラブルシューティングできます。
 
-        詳細は、[Metrics Reference](./metrics-alerts-reference) を参照してください。
+        詳細は、[Metrics Reference](/docs/metrics-alerts-reference) を参照してください。
 
         ## Lake-Search データベースおよび有料ボリュームにおけるストレージとストレージリクエストの課金\{#storage-and-storage-request-billing-for-lake-search-databases-and-paid-volumes}
 
@@ -141,4 +141,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

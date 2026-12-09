@@ -1,25 +1,22 @@
 ---
 title: "メトリックチャートの表示 | BYOC"
 slug: /view-cluster-metric-charts
-sidebar_label: "メトリックチャートの表示"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "ベクトルデータベースまたは個々のコレクションのトラフィック、レイテンシ、リソース使用量を追跡するには、メトリクスチャートを使用します。 | BYOC"
 type: origin
-token: DbPIw4jLOiEabCk5uptc6EZ1nbf
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-view-cluster-metric-charts
+sidebar_label: "メトリックチャートの表示"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-cluster-metric-charts/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # メトリックチャートの表示
@@ -68,7 +65,7 @@ import Procedures from '@site/src/components/Procedures';
 
     - 名前がわかっている場合は、クラスターを開き、リソースツリーでデータベースを展開してコレクション名を選択し、**Metrics** を開きます。
 
-    - 先にコレクションを比較するには、クラスター名の横にあるアイコンを使用して **Collection Overview** を開きます。
+    - To compare コレクション first, open **Collection Overview** using the icon next to the クラスター name.
 
         データベースを選択してから、**QPS**、**Latency (P99)**、または **Error Rate** を選択します。コレクション間で、同じ列（Search、Query、Hybrid Search）の値を比較します。コレクション名を選択して、そのチャートを開きます。
 

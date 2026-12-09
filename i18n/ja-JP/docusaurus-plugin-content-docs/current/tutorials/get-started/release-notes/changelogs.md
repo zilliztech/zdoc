@@ -274,7 +274,7 @@ import Grid from '@site/src/components/Grid';
 
         - 💾 [ストレージ統合](/docs/byoc/integrate-with-aws-s3)と[外部ボリューム](/docs/byoc/external-volume)が BYOC プロジェクトで利用可能になりました。
 
-        - 📈 Lake-Search で[コレクションレベルのメトリクス](./metrics-alerts-reference)が利用可能になりました。
+        - 📈 Lake-Search の[コレクションレベルメトリクス](/docs/metrics-alerts-reference)が公開されました。
 
         - 💳 Lake-Search と外部ボリュームで料金が発生するようになりました。内訳については、[Lake-Search Cost](./lake-search-cost) と [ストレージリクエストコスト](./storage-request-cost) を参照してください。
 
@@ -440,7 +440,7 @@ import Grid from '@site/src/components/Grid';
 
         - [🌎 Global クラスター](./global-cluster-explained)は、洗練されたプラットフォーム機能により、リージョン単位の災害復旧障害を完全にサポートするようになりました。
 
-        - 📈 コレクションレベルで、より詳細な[メトリクス](./metrics-alerts-reference)が利用可能になりました。
+        - 📈 [よりきめ細かなメトリクスがコレクションレベルで利用可能になりました](/docs/metrics-alerts-reference)。
 
         - 📋 [アクセスログ](./access-log-overview)がパブリックプレビューで利用できます。
 
@@ -602,7 +602,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔍  [移行](./via-endpoint#getting-started)中に全文検索機能を利用できるようになりました。
 
-        - ⏰  繰り返し通知を抑制するために[通知間隔](./manage-project-alerts#alert-settings)をカスタマイズできます。
+        - ⏰  [通知間隔](/docs/manage-project-alerts)をカスタマイズして、繰り返されるアラートを抑制します。
 
         - 🔧  [既存のコレクションで動的フィールドを有効にできます](./modify-collections#example-5-enable-dynamic-field)。コレクションを再作成する必要はありません。
 
@@ -722,7 +722,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📚  [移行ドキュメントとベストプラクティス](./migrate-between-clusters)をリファクタリング
 
-        - 詳細で柔軟な監視のための[🚨  ポリシーベースのアラート](./manage-project-alerts)
+        - [🚨  ポリシーベースのアラート](/docs/manage-project-alerts)により、きめ細かく柔軟なモニタリングを実現できます。
 
         - Zilliz Cloud コンソールでの ⚙️  mmap 設定
 
@@ -866,7 +866,7 @@ import Grid from '@site/src/components/Grid';
 
         - **新しいリージョン**: 🇯🇵 AWS 東京（ap-northeast-1）
 
-        - [📊  Prometheus との統合](./prometheus-monitoring)
+        - [📊  Prometheus との統合](/docs/prometheus-monitoring)
 
         - [🔑  Auth0 によるシングルサインオン（SSO）](./single-sign-on)
 
@@ -1038,7 +1038,7 @@ import Grid from '@site/src/components/Grid';
 
         - [🔐  API キー](./manage-api-keys)が RBAC の原則で強化されました
 
-        - 📊  [メトリックボードとアラートシステム](./metrics-alerts-reference)をリファクタリングしました
+        - 📊  [メトリクスボードとアラートシステム](/docs/metrics-alerts-reference)をリファクタリングしました。
 
     </div>
 

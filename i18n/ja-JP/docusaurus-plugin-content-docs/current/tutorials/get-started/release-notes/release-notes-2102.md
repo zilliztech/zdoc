@@ -54,7 +54,7 @@ AWS Tokyo リージョンの料金の詳細については、[pricing page](http
 
 ### Prometheus 統合のサポート\{#prometheus-integration-support}
 
-Zilliz Cloud は Prometheus との統合をサポートするようになり、ユーザーはシステムメトリクスをリアルタイムで監視および可視化できます。この統合により、ユーザーはパフォーマンス、リソース使用量、システムの健全性を追跡でき、プロアクティブな監視と効率的なトラブルシューティングを実現できます。セットアップと構成の詳細については、[Integrate with Prometheus](./prometheus-monitoring) を参照してください。
+Zilliz Cloud は Prometheus との統合をサポートするようになり、ユーザーはシステムメトリクスをリアルタイムで監視および可視化できます。この統合により、パフォーマンス、リソース使用量、システムの健全性を追跡できるため、プロアクティブな監視と効率的なトラブルシューティングを実現します。セットアップと構成の詳細については、[Integrate with Prometheus](/docs/prometheus-monitoring) を参照してください。
 
 ### Auth0 による認証およびログインシステムの刷新\{#authentication-and-login-system-refactoring-with-auth0}
 

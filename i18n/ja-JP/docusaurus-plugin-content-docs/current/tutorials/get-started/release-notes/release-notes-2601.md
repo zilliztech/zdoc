@@ -46,7 +46,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>ライフサイクルガバナンス:</strong> ダウンタイムなしの自動ローテーション、キー失効による即時データロックダウン、およびセキュリティドリフトを防ぐ不変の構成をサポートします。
 
-        詳細は、[Customer-Managed Encryption Keys](./cmek) および [AWS KMS](./aws-kms) を参照してください。
+        詳細は、[Customer-Managed Encryption Keys](./cmek) および [AWS KMS](/docs/aws-kms) を参照してください。
 
         ## Azure で BYOC が利用可能に\{#byoc-now-available-on-azure}
 
@@ -90,7 +90,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Zilliz Hosted Models（Private Preview）**: 完全にマネージドされたモデルインスタンスを Zilliz インフラストラクチャ上に直接デプロイし、データ転送料金なしで安定した高性能な推論を実現します。モデルが Zilliz Cloud 環境で実行されるため、データはプライベートネットワーク内に留まり、プライバシーの強化と超低レイテンシーを実現します。
 
-        さらに、サードパーティモデルとの統合を効率化するため、**Third-Party Model Provider Integration** を導入しました。この機能を使用すると、Zilliz Cloud 内で AI モデルの認証情報を管理し、アプリケーションコードを変更することなくいつでも API キーをローテーションできるため、柔軟で安全な統合を実現できます。詳細は、[モデルプロバイダーとの統合](./integrate-with-model-providers) を参照してください。
+        さらに、サードパーティモデルとの統合を簡素化するため、**Third-Party Model Provider Integration** を導入しました。この機能では、Zilliz Cloud 内で AI モデルの認証情報を管理し、アプリケーションコードを変更することなくいつでも API キーをローテーションできるため、柔軟で安全な統合を実現します。詳細は、[Integrate with Model Providers](/docs/integrate-with-model-providers) を参照してください。
 
         ## 動的なレプリカのオートスケーリング\{#dynamic-replica-autoscaling}
 
@@ -172,4 +172,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

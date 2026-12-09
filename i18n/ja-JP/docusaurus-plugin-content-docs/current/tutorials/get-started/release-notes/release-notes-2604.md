@@ -72,7 +72,7 @@ import Grid from '@site/src/components/Grid';
 
         - Loaded Entities
 
-        コレクションレベルのメトリクスには、Console UI、Prometheus エンドポイント、または RESTful API からアクセスできます。詳細については、[メトリクスリファレンス](./metrics-alerts-reference) および [Integrate with Prometheus](./prometheus-monitoring) を参照してください。
+        コレクションレベルのメトリクスには、Console UI、Prometheus エンドポイント、または RESTful API からアクセスできます。詳細については、[Metrics Reference](/docs/metrics-alerts-reference) および [Integrate with Prometheus](/docs/prometheus-monitoring) を参照してください。
 
         ## Access Logs | PUBLIC\{#access-logs-or-public}
 
@@ -111,4 +111,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

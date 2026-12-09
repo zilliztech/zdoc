@@ -124,7 +124,7 @@ import Grid from '@site/src/components/Grid';
 
         - **オフライン移行時にインデックス構築レベルを選択する。** 同じアカウントに属する Zilliz Cloud 組織間で移行する場合、対象となるインデックス付きの FloatVector、Float16Vector、BFloat16Vector フィールドについて、Capacity-first、Balanced、または Precision-first を選択します。詳細は、[オフライン移行](/docs/offline-migration#getting-started) を参照してください。
 
-        - **クラスターリストからクラスターのアクティビティを比較する。** 既存のクラスターリストでクラスターの負荷と状態を確認し、クラスターまたはコレクションのメトリクスを開いて詳細を確認します。詳細は、[メトリクスチャートを表示する](./view-cluster-metric-charts) を参照してください。
+        - **クラスター一覧からクラスターのアクティビティを比較する。** 既存のクラスター一覧でクラスターの負荷とステータスを確認してから、詳細についてクラスターまたはコレクションのメトリクスを開きます。詳細は、[メトリクスチャートの表示](/docs/view-cluster-metric-charts) を参照してください。
 
         - **Microsoft Azure の外部コレクション。** サポート対象の Microsoft Azure リージョンで、オブジェクトストレージの外部コレクションへのアクセスをリクエストできます。詳細は、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions#feature-availability-by-region) を参照してください。
 

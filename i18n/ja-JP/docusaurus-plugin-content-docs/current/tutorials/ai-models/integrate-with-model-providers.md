@@ -1,25 +1,23 @@
 ---
 title: "モデルプロバイダーとの統合 | Cloud"
 slug: /integrate-with-model-providers
-sidebar_label: "モデルプロバイダー"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "外部プロバイダーでホストされている text embedding または reranking モデルは、プロバイダーがプロジェクトからのリクエストを認証できるようになるまで、Zilliz Cloud から呼び出すことはできません。モデルプロバイダー統合は、プロバイダー発行の認証情報をプロジェクトレベルで保存し、text embedding および reranking 機能が参照できる integration ID を Zilliz Cloud に提供します。これにより、個々の Function または Ranker 設定に認証情報を配置する必要がなくなります。 | Cloud"
 type: origin
-token: B1cSwfWcri4VJLkCR20cHIs6nCf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-integrate-with-model-providers
+sidebar_label: "モデルプロバイダー"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-model-providers/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # モデルプロバイダーとの統合

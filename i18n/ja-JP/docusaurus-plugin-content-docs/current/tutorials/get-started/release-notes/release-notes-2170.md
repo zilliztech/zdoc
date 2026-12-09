@@ -50,7 +50,7 @@ import Admonition from '@theme/Admonition';
 
 - **シームレスな移行:** 従来のすべてのアラートは、中断することなく新しいフレームワークに移行されました。
 
-ポリシーベースのアラートの詳細については、[プロジェクトアラートの管理](./manage-project-alerts) およびアラートルールの [creating](/reference/restful/create-alert-rule-v2)、[updating](/reference/restful/update-alert-rule-v2)、[listing](/reference/restful/list-alert-rules-v2)、[deleting](/reference/restful/delete-alert-rule-v2) に関する RESTful API リファレンスページを参照してください。
+ポリシーベースのアラートの詳細については、[プロジェクトアラートの管理](/docs/manage-project-alerts)と、アラートルールの[作成](/reference/restful/create-alert-rule-v2)、[更新](/reference/restful/update-alert-rule-v2)、[一覧表示](/reference/restful/list-alert-rules-v2)、[削除](/reference/restful/delete-alert-rule-v2)に関する RESTful API リファレンスページを参照してください。
 
 ## mmap 設定の UI サポート\{#ui-support-for-mmap-settings}
 
@@ -87,4 +87,3 @@ Zilliz Cloud の **Bring Your Own Cloud（BYOC）** が **Google Cloud Platform�
 - アラート設定とアラート履歴の表示を改善しました。
 
 - **招待登録** と **パスワード復旧** のワークフローを簡素化しました。
-

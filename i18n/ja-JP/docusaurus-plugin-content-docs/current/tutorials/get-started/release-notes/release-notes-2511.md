@@ -60,9 +60,8 @@ import Grid from '@site/src/components/Grid';
 
         - **全文検索を可能にする移行サポート** - 一般的なベクトルデータベースから移行する際に、BM25 関数を有効化して、Milvus が提供する全文検索機能を最大限に活用できるようになりました。詳細については、[エンドポイント経由での Milvus から Zilliz Cloud への移行](./via-endpoint#getting-started) および [外部移行の基本](./external-migration-basics#configure-full-text-search-for-text-data) を参照してください。
 
-        - <strong>アラートの通知間隔設定をサポート -</strong> 進行中のアラートの通知間隔をカスタマイズして、通知に気付きやすくしつつ、煩わしくなりすぎないようにすることができます。新しいアラートのデフォルト間隔は 1 時間です。詳細については、[プロジェクトアラートの管理](./manage-project-alerts#alert-settings) を参照してください。
+        - <strong>アラートサポート間隔設定 -</strong> 継続中のアラートの通知間隔をカスタマイズすると、アラートを引き続き認識できる一方で、通知が煩わしくなりすぎないようにできます。新しいアラートの間隔はデフォルトで 1 時間です。詳細については、[プロジェクトアラートの管理](/docs/manage-project-alerts) を参照してください。
 
     </div>
 
 </Grid>
-
