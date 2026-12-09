@@ -188,6 +188,51 @@ export const ZH_CN_REGION_ASSIGNMENT_RULE = rule(
   ],
 );
 
+export const ZH_CN_BARE_REGION_RULE = rule(
+  'zh-cn-bare-region',
+  'Replace standalone Global cloud region ids with ali-cn-hangzhou',
+  [[new RegExp(`(?<![A-Za-z0-9_-])${GLOBAL_PROVIDER_REGION}(?![A-Za-z0-9_-])`, 'giu'), 'ali-cn-hangzhou']],
+);
+
+export const ZH_CN_REGION_ARRAY_RULE_ID = 'zh-cn-region-array';
+
+// Valid Chinese regions come from the Chinese "Cloud Providers and Regions"
+// page (`cloud-providers-and-regions.md`), whose mainland Alibaba rows render
+// packages/docs-ui/src/shared/cloud-data/snapshots/zh-CN.json. Keep this list in
+// the same order as that page; the page's overseas Alibaba rows are excluded.
+export const ZH_CN_VALID_REGION_IDS = Object.freeze([
+  'ali-cn-hangzhou',
+  'ali-cn-shanghai',
+  'ali-cn-beijing',
+  'ali-cn-shenzhen',
+]);
+
+const REGION_ARRAY_SPAN = /\[([^[\]]{0,20000})\]/gsu;
+const VALID_CN_REGION_TOKEN = new RegExp(
+  `(?<![A-Za-z0-9_-])(?:${ZH_CN_VALID_REGION_IDS.join('|')})(?![A-Za-z0-9_-])`,
+  'gu',
+);
+
+// A multi-region example such as `"regions": ["aws-us-west-2", "gcp-us-west1"]`
+// must keep several regions, not collapse into one repeated value. Map the
+// Global entries of a bracketed list to successive valid Chinese regions,
+// starting after any Chinese region the list already contains. Lists longer than
+// the four valid ids wrap and repeat them; the corpus has at most two per list.
+export function localizeZhCnRegionArrays(markdown: string): string {
+  return markdown.replace(REGION_ARRAY_SPAN, (match, body: string) => {
+    const globalRegion = new RegExp(`(?<![A-Za-z0-9_-])${GLOBAL_PROVIDER_REGION}(?![A-Za-z0-9_-])`, 'giu');
+    if (!globalRegion.test(body)) return match;
+    let index = (body.match(VALID_CN_REGION_TOKEN) ?? []).length;
+    globalRegion.lastIndex = 0;
+    const replaced = body.replace(globalRegion, () => {
+      const value = ZH_CN_VALID_REGION_IDS[index % ZH_CN_VALID_REGION_IDS.length];
+      index += 1;
+      return value;
+    });
+    return `[${replaced}]`;
+  });
+}
+
 export const ZH_CN_STORAGE_PLACEHOLDER_RULE = rule(
   'zh-cn-storage-placeholders',
   'Map Global S3 storage placeholders to Alibaba Cloud OSS placeholders',
@@ -223,6 +268,7 @@ export interface ZhCnCodeNormalizationOptions {
   storage?: boolean;
   endpointRegion?: boolean;
   bareHosts?: boolean;
+  bareRegions?: boolean;
   consoleDomain?: boolean;
 }
 
@@ -237,6 +283,7 @@ export function applyZhCnCodeRules(
   if (options.consoleDomain === false) enabled.delete(ZH_CN_CONSOLE_DOMAIN_RULE.id);
   if (options.providers) enabled.add(ZH_CN_PROVIDER_ASSIGNMENT_RULE.id);
   if (options.endpointTokens) enabled.add(ZH_CN_ENDPOINT_TOKEN_RULE.id);
+  if (options.bareRegions) enabled.add(ZH_CN_BARE_REGION_RULE.id);
 
   const ordered = [
     ZH_CN_ENDPOINT_TOKEN_RULE,
@@ -244,6 +291,7 @@ export function applyZhCnCodeRules(
     ZH_CN_BARE_ENDPOINT_HOST_RULE,
     ZH_CN_CONSOLE_DOMAIN_RULE,
     ZH_CN_ENDPOINT_REGION_RULE,
+    ZH_CN_BARE_REGION_RULE,
     ZH_CN_PROVIDER_ASSIGNMENT_RULE,
     ZH_CN_REGION_ASSIGNMENT_RULE,
     ZH_CN_STORAGE_PLACEHOLDER_RULE,
@@ -329,6 +377,47 @@ export function transformFencedCodeBlocks(
       block.bodyEndLine - block.startLine - 1,
       ...transformed.split('\n'),
     );
+  }
+  return lines.join('\n');
+}
+
+export interface NonFencedLine {
+  // 1-based line number in the document.
+  line: number;
+  text: string;
+}
+
+function fencedLineMask(markdown: string): {lines: string[]; fenced: Uint8Array} {
+  const lines = markdown.split('\n');
+  const fenced = new Uint8Array(lines.length);
+  for (const block of extractFencedCodeBlocks(markdown)) {
+    for (let line = block.startLine; line <= block.endLine; line += 1) fenced[line] = 1;
+  }
+  return {lines, fenced};
+}
+
+// Chinese Guides keep Global values in prose, inline code, and table cells as
+// well as in fenced blocks (for example an inline `aws-us-west-2` or an
+// endpoint-format table cell). The fenced pass handles blocks; this exposes the
+// remaining lines so callers can apply the same rules to the whole document.
+export function extractNonFencedLines(markdown: string): NonFencedLine[] {
+  const {lines, fenced} = fencedLineMask(markdown);
+  const result: NonFencedLine[] = [];
+  for (let index = 0; index < lines.length; index += 1) {
+    if (fenced[index]) continue;
+    result.push({line: index + 1, text: lines[index]});
+  }
+  return result;
+}
+
+export function transformNonFencedText(
+  markdown: string,
+  transform: (text: string) => string,
+): string {
+  const {lines, fenced} = fencedLineMask(markdown);
+  for (let index = 0; index < lines.length; index += 1) {
+    if (fenced[index]) continue;
+    lines[index] = transform(lines[index]);
   }
   return lines.join('\n');
 }

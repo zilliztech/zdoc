@@ -41,7 +41,7 @@ afterEach(async () => {
 })
 
 describe('zh-CN code locale guard', () => {
-  it('flags Global values inside code fences only', () => {
+  it('flags Global values inside code fences and prose', () => {
     const contents = [
       '# Page',
       '',
@@ -63,21 +63,38 @@ describe('zh-CN code locale guard', () => {
     ].join('\n')
 
     const violations = findZhCnCodeLocaleViolations(contents)
-    expect(violations.map(item => item.line)).toEqual([6, 10, 11])
+    expect(violations.map(item => item.line)).toEqual([3, 6, 10, 11])
     expect(violations.every(item => item.ruleIds.length > 0)).toBe(true)
   })
 
-  it('ignores China regions and Global values outside the code fences', () => {
+  it('ignores China regions', () => {
     const contents = [
       '# Page',
-      'Use `regionId: aws-us-west-2` in a sentence.',
+      'Use `regionId: aws-cn-northwest-1` in a sentence.',
       '',
       '```json',
-      '{"regionId":"aws-cn-northwest-1"}',
+      '{"regionId":"ali-cn-hangzhou"}',
       '```',
     ].join('\n')
 
     expect(findZhCnCodeLocaleViolations(contents)).toEqual([])
+  })
+
+  it('flags Global endpoint formats and region ids in table cells and prose inline code', () => {
+    const contents = [
+      '# Page',
+      '| 类型 | Endpoint 格式 |',
+      '| --- | --- |',
+      '| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` |',
+      '',
+      '正文里的 `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` 和 `aws-us-west-2` 也要处理。',
+    ].join('\n')
+
+    const violations = findZhCnCodeLocaleViolations(contents)
+    expect(violations.map(item => item.line)).toEqual([4, 6])
+    expect(violations[0].snippet).toContain('vectordb.zillizcloud.com:19530')
+    expect(violations[0].ruleIds).toContain('zh-cn-endpoint-hosts')
+    expect(violations[1].ruleIds).toContain('zh-cn-bare-region')
   })
 
   it('warns by default and enforces only when the rollout flag is set', async () => {
