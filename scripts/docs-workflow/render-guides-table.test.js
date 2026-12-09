@@ -218,3 +218,130 @@ test('Chinese mixed-table render wraps in-table publish outputs without collisio
     fs.rmSync(workspace, { recursive: true, force: true })
   }
 })
+
+test('renderGuidesTable preserves table_slug prefix when Chinese table already renders inside tutorials/<table_slug>/', () => {
+  const crypto = require('node:crypto')
+  const sha256 = value => crypto.createHash('sha256').update(value).digest('hex')
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'render-zh-table-nested-'))
+  try {
+    const localized = require('../../packages/docs-tooling/src/lark/localizedPageBundle')
+    const bundleRoot = path.join(workspace, localized.ROOT)
+    const sfMdx = '---\ntitle: "硅基流动 | Cloud"\nslug: /siliconflow\n---\n# 硅基流动\n'
+    const receipt = `${JSON.stringify({
+      schema_version: 1,
+      locale: 'zh-CN',
+      group: 'guides',
+      page: 'siliconflow',
+      page_url: 'tutorials/development/function/text-embedding-funcs/siliconflow',
+      inputs: {
+        master_commit: 'a'.repeat(40),
+        dev_commit: 'b'.repeat(40),
+        source_files: [
+          { path: 'config/guides/zh-CN/Variables.json', sha256: 'c'.repeat(64) },
+          { path: 'localized-docs/zh-CN/guides/pages/siliconflow/page.yaml', sha256: 'c'.repeat(64) },
+          { path: 'localized-docs/zh-CN/guides/pages/siliconflow/source.md', sha256: 'c'.repeat(64) },
+        ],
+        md2md_version: '1.0.0',
+        navigation_digest: 'd'.repeat(64),
+        image_base_url: 'https://zdoc-images.zilliz.com.cn',
+        images: [],
+      },
+      output: {
+        path: 'content/zh-CN/guides/tutorials/development/function/text-embedding-funcs/siliconflow.md',
+        sha256: sha256(sfMdx),
+      },
+      outputs: [{
+        manual: 'guides',
+        path: 'content/zh-CN/guides/tutorials/development/function/text-embedding-funcs/siliconflow.md',
+        sha256: sha256(sfMdx),
+      }],
+      channel: null,
+      fetch_run_id: '10',
+    }, null, 2)}\n`
+    fs.mkdirSync(path.join(bundleRoot, 'pages/siliconflow'), { recursive: true })
+    fs.writeFileSync(path.join(bundleRoot, 'pages/siliconflow/guides.md'), sfMdx)
+    fs.writeFileSync(path.join(bundleRoot, 'pages/siliconflow/receipt.json'), receipt)
+    fs.writeFileSync(path.join(bundleRoot, 'bundle.json'), JSON.stringify({
+      schema_version: 1,
+      locale: 'zh-CN',
+      group: 'guides',
+      master_commit: 'a'.repeat(40),
+      dev_commit: 'b'.repeat(40),
+      run_id: '10',
+      cache_eligible: true,
+      baseline_active: { schema_version: 1, locale: 'zh-CN', group: 'guides', pages: [] },
+      effective_active: { schema_version: 1, locale: 'zh-CN', group: 'guides', pages: [] },
+      outcomes: [{
+        status: 'success',
+        page: 'siliconflow',
+        page_url: 'tutorials/development/function/text-embedding-funcs/siliconflow',
+        record_id: 'rec-sf',
+        identity: {
+          locale: 'zh-CN',
+          group: 'guides',
+          page: 'siliconflow',
+          page_url: 'tutorials/development/function/text-embedding-funcs/siliconflow',
+          inputs_sha256: 'd'.repeat(64),
+          record: 'generated/zh-CN/manifests/localized-pages/guides/siliconflow.json',
+        },
+        output: {
+          manual: 'guides',
+          path: 'content/zh-CN/guides/tutorials/development/function/text-embedding-funcs/siliconflow.md',
+          file: 'pages/siliconflow/guides.md',
+          sha256: sha256(sfMdx),
+        },
+        outputs: [{
+          manual: 'guides',
+          path: 'content/zh-CN/guides/tutorials/development/function/text-embedding-funcs/siliconflow.md',
+          file: 'pages/siliconflow/guides.md',
+          sha256: sha256(sfMdx),
+        }],
+        receipt: {
+          path: 'generated/zh-CN/manifests/localized-pages/guides/siliconflow.json',
+          file: 'pages/siliconflow/receipt.json',
+          sha256: sha256(receipt),
+        },
+      }],
+      errors: [],
+    }))
+
+    const root = path.join(workspace, 'tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials')
+    const owned = path.join(root, 'development')
+    renderGuidesTable({
+      workspace,
+      site: 'zh-CN',
+      table_id: 'tbl-dev',
+      table_name: '开发指南',
+      table_slug: 'development',
+      target: 'zilliz.saas',
+      cleanup: false,
+      spawnSync(_bin, _args, opts) {
+        const handoff = localized.loadBundle(bundleRoot)
+        fs.mkdirSync(path.join(owned, 'analyzer'), { recursive: true })
+        fs.writeFileSync(path.join(owned, 'analyzer/overview.md'), 'feishu-dev-page')
+        const sfDir = path.join(owned, 'function/text-embedding-funcs')
+        fs.mkdirSync(sfDir, { recursive: true })
+        localized.emitPrebuilt({
+          localizedBundle: handoff,
+          localizedWorkspace: workspace,
+          localizedTableSlug: opts.env.ZDOC_GUIDES_TABLE_SLUG,
+          targets: 'zilliz.saas',
+          __fetch_base_source_meta: () => ({
+            source_kind: 'localized-page',
+            localized_page: {
+              page: 'siliconflow',
+              page_url: 'tutorials/development/function/text-embedding-funcs/siliconflow',
+            },
+          }),
+        }, { path: sfDir, page_title: '硅基流动', page_slug: 'siliconflow', page_token: 'zh-siliconflow' })
+        return { status: 0 }
+      },
+    })
+
+    assert.equal(fs.readFileSync(path.join(owned, 'analyzer/overview.md'), 'utf8'), 'feishu-dev-page')
+    assert.equal(fs.readFileSync(path.join(owned, 'function/text-embedding-funcs/siliconflow.md'), 'utf8'), sfMdx)
+    assert.equal(fs.existsSync(path.join(root, 'function')), false)
+  } finally {
+    fs.rmSync(workspace, { recursive: true, force: true })
+  }
+})

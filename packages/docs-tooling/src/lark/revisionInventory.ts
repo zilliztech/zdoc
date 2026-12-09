@@ -1,3 +1,5 @@
+import {validateCloudSnapshotRecord} from '../cloud-docs/core/handoff/source-state.ts'
+import {validateCloudPageReceipt} from '../cloud-docs/core/receipt.ts'
 import {validateSharedSnapshotRecord, validateSharedReceipt} from '../shared-docs/core/handoff/source-state.ts'
 import {listPublicationGroups} from '../workflows/groups.ts'
 
@@ -19,6 +21,7 @@ export interface SourceSnapshotRecord {
   source_kind?: string
   doc_link?: string
   shared_page?: {group: string; page: string; inputs_sha256: string; record: string}
+  cloud_page?: {group: string; page: string; page_url: string; record: string; inputs_sha256?: string}
   outgoing_tokens?: string[]
   doc_token?: string | null
   title?: string | null
@@ -59,6 +62,7 @@ export interface BuildRevisionInventoryInput {
   sourceRunId: string
   snapshots: SourceSnapshot[]
   sharedReceiptsByRecordId?: ReadonlyMap<string, unknown>
+  cloudReceiptsByRecordId?: ReadonlyMap<string, unknown>
 }
 
 export type RevisionDiffClassification =
@@ -90,12 +94,19 @@ export function buildRevisionInventory(input: BuildRevisionInventoryInput): Revi
   const allRecords = input.snapshots.flatMap(snapshot => snapshot.records)
   for (const record of allRecords) {
     if (record.source_kind === undefined) continue
+    if (record.source_kind === 'cloud-page') {
+      const meta = validateCloudSnapshotRecord(record)
+      const receipt = input.cloudReceiptsByRecordId?.get(record.record_id || '')
+      if (!receipt) throw new Error(`Missing cloud receipt for revision accounting: ${record.record_id}`)
+      validateCloudPageReceipt(receipt, meta.page)
+      continue
+    }
     validateSharedSnapshotRecord(record)
     const receipt = input.sharedReceiptsByRecordId?.get(record.record_id || '')
     if (!receipt) throw new Error(`Missing shared receipt for revision accounting: ${record.record_id}`)
     validateSharedReceipt(receipt, record.shared_page!)
   }
-  const projected = allRecords.filter(record => record.source_kind !== 'shared-page').map(record => {
+  const projected = allRecords.filter(record => record.source_kind !== 'shared-page' && record.source_kind !== 'cloud-page').map(record => {
     const canonicalToken = optionalString(record.doc_token)
     if (!canonicalToken) throw new Error('Source snapshot record is missing doc_token')
     const metadata = record.node_metadata
