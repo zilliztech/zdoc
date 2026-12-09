@@ -3,7 +3,7 @@ const path = require('node:path')
 const {isDeepStrictEqual} = require('node:util')
 const {serializeDocument} = require('./formatter')
 const {verifyAgainstDiff} = require('./changeSet')
-const {assertMirrorValueBound, mirrorValueMatches, isTranslationComplete, assertSchemaShape} = require('./mirror')
+const {assertMirrorValueBound, mirrorValueMatches, isTranslationComplete, assertSchemaShape, refTargetOf, mirrorLocalView} = require('./mirror')
 
 // Deterministic applier: the pipeline authors a schema-validated change set;
 // this module (plain code, never the model) mutates the canonical fragment
@@ -467,11 +467,21 @@ function applyFragmentEntry(document, entry, cited, denylist, normalizations, ex
         }
         const current = parent[leaf]
         if (!isPlainObject(current)) fail('REST_UPSTREAM_APPLY_TARGET_INVALID', `${label}: mirror target ${entry.opPath} is not a schema object`)
-        assertMirrorValueBound(entry, cited, current)
-        parent[leaf] = structuredClone(entry.value)
+        // A `$ref` field writes through the shared component definition (the
+        // field keeps its reference; the component is the locus the assembler
+        // merged against). The recomputed merge reads the resolved component,
+        // so the same bytes bind both sides.
+        const refTarget = refTargetOf(document, current)
+        assertMirrorValueBound(entry, cited, refTarget ? mirrorLocalView(document, current) : current)
+        if (refTarget) {
+            refTarget.parent[refTarget.leaf] = structuredClone(entry.value)
+            exemptions.push({pointer: refTarget.pointer, side: 'both'})
+        } else {
+            parent[leaf] = structuredClone(entry.value)
+            exemptions.push({pointer: entry.opPath, side: 'both'})
+        }
         applyRequiredMembership(document, entry, tokens.slice(0, -2), String(cited.field).split('#')[0])
-        attachInheritedLifecycle(parent[leaf], ancestorLifecycleTriple(document, tokens.slice(0, -1)), entry.opPath, inheritedLifecycle)
-        exemptions.push({pointer: entry.opPath, side: 'both'})
+        attachInheritedLifecycle((refTarget ? refTarget.parent[refTarget.leaf] : parent[leaf]), ancestorLifecycleTriple(document, tokens.slice(0, -1)), refTarget ? refTarget.pointer : entry.opPath, inheritedLifecycle)
         writtenSubtrees.push({label, value: entry.value})
         return
     }

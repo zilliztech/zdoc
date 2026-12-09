@@ -664,7 +664,7 @@ test('structure-only mirrors keep fragment scalar constraints; nested required r
     assert.deepEqual(mirror.droppedLocalFields, ['legacy', 'legacy'])
 })
 
-test('spec-file mirrors gate nested required relaxations too', () => {
+test('spec-file mirrors treat upstream silence on required as no opinion and keep the local array', () => {
     const fragment = importFragment()
     fragment.paths['/v2/vectordb/jobs/import/create'].post.requestBody.content['application/json'].schema.oneOf[2].properties.objectUrl = {
         type: 'object', properties: {url: {type: 'string'}}, required: ['url'],
@@ -674,11 +674,54 @@ test('spec-file mirrors gate nested required relaxations too', () => {
         type: 'object', properties: {url: {type: 'string'}},
     }
     const result = run({upstream, fragments: new Map([['11-import-operations-v2.json', fragment]])})
+    // The upstream DTO states no required array for objectUrl at all: that is
+    // silence, not a relaxation. The fragment's array is preserved by the
+    // mirror merge, so there is nothing for the refresh to propose.
+    const mirror = result.entries.find(entry => entry.field === 'objectUrl' && entry.change.kind === 'schema'
+        && entry.branch === 'External storage (Serving)')
+    assert.equal(mirror, undefined)
+})
+
+test('spec-file mirrors still gate an explicit upstream required relaxation', () => {
+    const fragment = importFragment()
+    fragment.paths['/v2/vectordb/jobs/import/create'].post.requestBody.content['application/json'].schema.oneOf[2].properties.objectUrl = {
+        type: 'object', properties: {url: {type: 'string'}}, required: ['url'],
+    }
+    const upstream = importUpstream()
+    // required: [] is an explicit upstream statement that nothing is required.
+    upstream.paths['/v2/vectordb/jobs/import/create'].post.requestBody.content['application/json'].schema.properties.objectUrl = {
+        type: 'object', properties: {url: {type: 'string'}}, required: [],
+    }
+    const result = run({upstream, fragments: new Map([['11-import-operations-v2.json', fragment]])})
     const mirror = result.entries.find(entry => entry.field === 'objectUrl' && entry.change.kind === 'schema'
         && entry.branch === 'External storage (Serving)')
     assert.ok(mirror)
     assert.equal(mirror.requiresConfirmation, 'required-relaxation')
     assert.deepEqual(mirror.droppedLocalFields, ['url'])
+})
+
+test('a mirror triggered by a real shape change preserves upstream-silent required and constraints', () => {
+    const fragment = importFragment()
+    fragment.paths['/v2/vectordb/jobs/import/create'].post.requestBody.content['application/json'].schema.oneOf[2].properties.objectUrl = {
+        type: 'object', properties: {url: {type: 'string', maxLength: 2048}, region: {type: 'string'}},
+        required: ['url'],
+    }
+    const upstream = importUpstream()
+    // The only real difference is the upstream's added property; required,
+    // maxProperties, and any local-only enum/format stay local.
+    upstream.paths['/v2/vectordb/jobs/import/create'].post.requestBody.content['application/json'].schema.properties.objectUrl = {
+        type: 'object', properties: {url: {type: 'string'}, region: {type: 'string'}, prefix: {type: 'string'}},
+    }
+    const result = run({upstream, fragments: new Map([['11-import-operations-v2.json', fragment]])})
+    const mirror = result.entries.find(entry => entry.field === 'objectUrl' && entry.change.kind === 'schema'
+        && entry.branch === 'External storage (Serving)')
+    assert.ok(mirror)
+    // Silence on required/constraints is preserved by the merge, so the entry
+    // carries the preserve flags and the deletion list does not retire them.
+    assert.equal(mirror.requiresConfirmation, undefined)
+    assert.equal(mirror.preserveLocalRequired, true)
+    assert.equal(mirror.preserveLocalScalarConstraints, true)
+    assert.deepEqual(mirror.droppedLocalFields, [])
 })
 
 // --- Source-tree structure-only mode (design §6) ----------------------------

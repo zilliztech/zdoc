@@ -674,3 +674,43 @@ test('settled lanes report once instead of assembling, and reject stances', () =
         /REST_UPSTREAM_ASSEMBLE_SETTLED_STANCE/,
     )
 })
+
+test('a $ref field mirrors through the shared component so local prose and required survive', () => {
+    // Response `data` is a plain $ref: the merge must read the resolved
+    // component (upstream silence on `required` keeps the local array) while
+    // the write locus stays the field pointer — the applier writes the merged
+    // definition back into the component.
+    const fragment = {
+        openapi: '3.0.1', info: {title: 'REST', version: 'v2'},
+        paths: {
+            '/v2/things/get': {post: {responses: {'200': {content: {'application/json': {schema: {oneOf: [
+                {'x-tab-label': 'success', type: 'object', properties: {code: {type: 'integer'}, data: {$ref: '#/components/schemas/PagedThing'}}, required: ['code', 'data']},
+            ]}}}}}}},
+        },
+        components: {schemas: {
+            PagedThing: {type: 'object', properties: {
+                count: {type: 'integer', description: 'Local count prose.'},
+                page: {type: 'integer'},
+            }, required: ['count', 'page']},
+        }},
+    }
+    const loader = fileName => {
+        if (fileName !== '01-things-v2.json') throw new Error(`fixture missing fragment ${fileName}`)
+        return fragment
+    }
+    const mirrorId = 'upstream-modified|post /v2/things/get|01-things-v2.json|response|success|200|data|schema|mirror'
+    const diff = {source: 'zilliz-cloud-control-plane', entries: [{
+        id: mirrorId, category: 'upstream-modified', opKey: 'post /v2/things/get', fragment: '01-things-v2.json',
+        scope: 'response', branch: 'success', responseStatus: '200', field: 'data',
+        change: {kind: 'schema', key: 'mirror', before: null, after: {type: 'object', properties: {count: {type: 'integer'}}}},
+        requiredMembership: null, droppedLocalFields: ['page'], preserveLocalRequired: true, evidence: '',
+    }]}
+    const {changeSet} = assembleChangeSet({diffDocument: diff, decisions: [], fragmentLoader: loader})
+    const mirror = changeSet.entries.find(entry => entry.kind === 'mirror')
+    assert.equal(mirror.opPath, '/paths/~1v2~1things~1get/post/responses/200/content/application~1json/schema/oneOf/0/properties/data')
+    assert.deepEqual(mirror.value, {
+        type: 'object',
+        properties: {count: {type: 'integer', description: 'Local count prose.'}},
+        required: ['count', 'page'],
+    })
+})
