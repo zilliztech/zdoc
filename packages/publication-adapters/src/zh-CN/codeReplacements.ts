@@ -34,15 +34,22 @@ function bareEndpointHostMatcher(hostPattern: string): RegExp {
   return new RegExp(`(?<![\\w./:@-])${hostPattern}(?![\\w.-])${HOST_TERMINAL}`, 'giu');
 }
 
+// Cluster and project ids are sometimes masked in documentation examples
+// (`in03-************`, `in01-&ast;...`; `&ast;` is the HTML entity form that
+// translated pages use for `*`). A pure wildcard segment (`*` in
+// `*.api.example.com`) is a domain pattern, not an id, so require the segment
+// to contain at least one normal id character as well.
+const CLUSTER_ID_SEGMENT = String.raw`(?=[\w{}&;*-]*[\w{}-])(?:[\w{}-]|&ast;|\*)+`;
+
 const CONTROL_PLANE_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`api\.cloud\.zilliz\.com(?:\.cn)?`);
-const LEGACY_PROJECT_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.api\.zillizcloud\.com(?:\.cn)?`);
-const PROJECT_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.api\.zilliz\.com\.cn`);
-const CURRENT_PROJECT_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.api\.cloud\.zilliz\.com(?!\.cn)`);
-const LEGACY_SERVERLESS_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.serverless\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`);
-const SERVERLESS_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.serverless\.([\w{}-]+)\.vectordb\.zilliz\.com\.cn(?:\.cn)?`);
-const CURRENT_SERVERLESS_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.serverless\.([\w{}-]+)\.cloud\.zilliz\.com(?!\.cn)`);
-const LEGACY_CLUSTER_API_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.api\.([\w{}-]+)\.zillizcloud\.com(?:\.cn)?`);
-const LEGACY_CLUSTER_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`);
+const LEGACY_PROJECT_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.api\.zillizcloud\.com(?:\.cn)?`);
+const PROJECT_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.api\.zilliz\.com\.cn`);
+const CURRENT_PROJECT_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.api\.cloud\.zilliz\.com(?!\.cn)`);
+const LEGACY_SERVERLESS_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.serverless\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`);
+const SERVERLESS_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.serverless\.([\w{}-]+)\.vectordb\.zilliz\.com\.cn(?:\.cn)?`);
+const CURRENT_SERVERLESS_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.serverless\.([\w{}-]+)\.cloud\.zilliz\.com(?!\.cn)`);
+const LEGACY_CLUSTER_API_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.api\.([\w{}-]+)\.zillizcloud\.com(?:\.cn)?`);
+const LEGACY_CLUSTER_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`);
 const TARGET_ENDPOINT_HOST_WITH_CN = new RegExp(
   `((?:api\\.cloud|[\\w{}-]+\\.[\\w{}-]+\\.api\\.cloud|[\\w{}-]+\\.serverless\\.[\\w{}-]+\\.cloud|[\\w{}-]+\\.[\\w{}-]+\\.vectordb(?:-[a-z0-9]+)?)\\.zilliz\\.com)(?:\\.cn)+${HOST_TERMINAL}`,
   'giu',
@@ -140,8 +147,8 @@ export const ZH_CN_ENDPOINT_HOST_RULE = rule(
     [LEGACY_SERVERLESS_ENDPOINT_HOST, 'https://$1.serverless.$2.cloud.zilliz.com.cn'],
     [SERVERLESS_ENDPOINT_HOST, 'https://$1.serverless.$2.cloud.zilliz.com.cn'],
     [CURRENT_SERVERLESS_ENDPOINT_HOST, 'https://$1.serverless.$2.cloud.zilliz.com.cn'],
-    [legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.(vectordb-[a-z0-9]+)\.zillizcloud\.com(?:\.cn)?`), 'https://$1.$2.$3.zilliz.com.cn'],
-    [legacyEndpointHostMatcher(String.raw`([\w{}-]+)\.(${REGION_LABEL})\.zillizcloud\.com(?:\.cn)?`), 'https://$1.$2.vectordb.zilliz.com.cn'],
+    [legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.(vectordb-[a-z0-9]+)\.zillizcloud\.com(?:\.cn)?`), 'https://$1.$2.$3.zilliz.com.cn'],
+    [legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.(${REGION_LABEL})\.zillizcloud\.com(?:\.cn)?`), 'https://$1.$2.vectordb.zilliz.com.cn'],
     [LEGACY_CLUSTER_API_ENDPOINT_HOST, 'https://$1.$2.vectordb.zilliz.com.cn'],
     [LEGACY_CLUSTER_ENDPOINT_HOST, 'https://$1.$2.vectordb.zilliz.com.cn'],
     [TARGET_ENDPOINT_HOST_WITH_CN, '$1.cn'],
@@ -153,14 +160,14 @@ export const ZH_CN_BARE_ENDPOINT_HOST_RULE = rule(
   'Map bare Global Zilliz Cloud endpoint hosts in code examples to the Chinese zilliz.com.cn families',
   [
     [bareEndpointHostMatcher(String.raw`api\.cloud\.zilliz\.com(?:\.cn)?`), 'api.cloud.zilliz.com.cn'],
-    [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.api\.zillizcloud\.com(?:\.cn)?`), '$1.$2.api.cloud.zilliz.com.cn'],
-    [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.api\.cloud\.zilliz\.com(?!\.cn)`), '$1.$2.api.cloud.zilliz.com.cn'],
-    [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.serverless\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`), '$1.serverless.$2.cloud.zilliz.com.cn'],
-    [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.serverless\.([\w{}-]+)\.cloud\.zilliz\.com(?!\.cn)`), '$1.serverless.$2.cloud.zilliz.com.cn'],
-    [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.(vectordb-[a-z0-9]+)\.zillizcloud\.com(?:\.cn)?`), '$1.$2.$3.zilliz.com.cn'],
-    [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.(${REGION_LABEL})\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
-    [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.api\.([\w{}-]+)\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
-    [bareEndpointHostMatcher(String.raw`([\w{}-]+)\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
+    [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.api\.zillizcloud\.com(?:\.cn)?`), '$1.$2.api.cloud.zilliz.com.cn'],
+    [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.api\.cloud\.zilliz\.com(?!\.cn)`), '$1.$2.api.cloud.zilliz.com.cn'],
+    [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.serverless\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`), '$1.serverless.$2.cloud.zilliz.com.cn'],
+    [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.serverless\.([\w{}-]+)\.cloud\.zilliz\.com(?!\.cn)`), '$1.serverless.$2.cloud.zilliz.com.cn'],
+    [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.(vectordb-[a-z0-9]+)\.zillizcloud\.com(?:\.cn)?`), '$1.$2.$3.zilliz.com.cn'],
+    [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.(${REGION_LABEL})\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
+    [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.api\.([\w{}-]+)\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
+    [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
   ],
 );
 
