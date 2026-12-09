@@ -9,9 +9,7 @@ Zilliz Cloud 提供了丰富的基本操作符，可帮助您高效过滤和查�
 
 <Admonition type="info" title="说明">
 
-过滤表达式左侧的值既可以是 Collection 字段名称（例如下文示例中的 `status`、`color` 等），也可以是指定元素索引处的 StructArray 子字段名称，例如 `filter = 'struct[0][subfield] > 10'`。
-
-有关 StructArray 字段中标量过滤的详细信息，请参阅 [StructArray 操作符](./struct-array-filtering)。
+过滤表达式左侧的操作数可以是 Collection 字段（例如 `status`），也可以是位于指定元素索引处的 StructArray 子字段（例如 `struct[0][subfield] > 10`）。请参阅 [StructArray 操作符](./struct-array-filtering)。
 
 </Admonition>
 
@@ -525,8 +523,6 @@ filter='color in ["red", "green", "blue"]'
 </TabItem>
 </Tabs>
 
-需要检查某个值是否属于值列表时，这种方法非常有用。
-
 ## 模式匹配操作符\{#pattern-matching-operators}
 
 模式匹配操作符用于根据通配符模式或正则表达式过滤字符串值。
@@ -741,7 +737,7 @@ filter='message !~ "^DEBUG"'
 </TabItem>
 </Tabs>
 
-有关如何选择 `LIKE` 或正则表达式，以及支持的字段类型、正则表达式语法、转义规则和性能等详细信息，请参阅[模式匹配](./pattern-match)。Zilliz Cloud 还支持在 `VARCHAR` 字段或 JSON 字符串路径上构建 `NGRAM` 索引，以加速符合条件的模式匹配过滤。有关详细信息，请参阅 [NGRAM](./ngram-index-type)。
+要了解语法、转义、字段支持以及加速选项（例如 `NGRAM`），请参阅 [模式匹配](./pattern-match)。
 
 ## 算术操作符\{#arithmetic-operators}
 
@@ -1137,6 +1133,12 @@ filter='(permissions ^ 7) == 2'
 ## 逻辑操作符\{#logical-operators}
 
 逻辑操作符用于将多个条件组合成更复杂的过滤表达式，包括 `AND`、`OR` 和 `NOT`。
+
+<Admonition type="info" icon="📘" title="Notes">
+
+每个条件都可以使用各自符合条件的索引或扫描路径；无需使用同一种索引类型来支持整个表达式。请参阅 [标量索引](./scalar-index-overview)。
+
+</Admonition>
 
 ### 支持的逻辑操作符\{#supported-logical-operators}
 
@@ -1619,6 +1621,12 @@ curl -X 'POST' \
 
 对于定义为 `nullable=False` 的受支持字段，`IS NULL` 不匹配任何实体，`IS NOT NULL` 匹配所有可见实体。过滤表达式中的其他条件仍然生效。
 
+<Admonition type="info" icon="📘" title="Notes">
+
+标量 NULL 过滤条件使用来自符合条件的索引或字段数据的有效性信息；它们不要求使用特定的标量索引类型。不可为 NULL 的字段可能产生常量结果。
+
+</Admonition>
+
 ### 在向量搜索中使用 NULL 过滤\{#use-null-filters-in-vector-search}
 
 这两个操作符也可以用于搜索过滤条件。不过，实体只有在被搜索的向量字段中有向量值，才能参与相似性搜索。
@@ -1631,15 +1639,11 @@ curl -X 'POST' \
 | `embedding IS NULL` | 无 | 实体 `3` 满足过滤条件，但没有可与查询向量比较的 `embedding` 向量。 |
 | `embedding IS NOT NULL` | `1`、`2` | 两个实体都有 `embedding` 向量。 |
 
-这三个过滤表达式都是有效的。搜索 `embedding` 时，如果同时使用 `embedding IS NULL` 过滤，将没有命中结果，因为没有实体能同时满足“字段为 NULL”和“具有可用于比较的向量”这两个条件。要获取缺失向量的实体，请使用上文示例中的 `query()`。
-
-向量搜索本身就会跳过被搜索的向量字段为 NULL 的实体，因此在搜索 `embedding` 时，`embedding IS NOT NULL` 不会进一步缩小候选范围。排序、其他过滤条件和搜索结果数量限制仍会决定最终返回哪些候选实体。
+要检索缺失的 embedding，请使用 `query()`；在 `embedding` 上执行搜索并使用 `embedding IS NULL` 作为过滤条件是有效的，但不会返回任何命中结果。向量搜索本身就会跳过 embedding 为 NULL 的实体，因此 `embedding IS NOT NULL` 不会进一步缩小候选范围。排序、其他过滤条件和搜索结果数量限制仍会决定最终返回的命中结果。
 
 ## 在 JSON 和 ARRAY 字段中使用基本操作符的注意事项\{#tips-on-using-basic-operators-with-json-and-array-fields}
 
-Zilliz Cloud 集群 中的基本操作符用途广泛，不仅适用于标量字段，也可以有效应用于 JSON 和 ARRAY 字段中的键和索引。
-
-例如，如果 `product` 字段包含 `price`、`model` 和 `tags` 等多个键，应始终直接引用目标键：
+直接在过滤表达式中引用 JSON 键或 ARRAY 元素。例如，要过滤名为 `product` 的 JSON 字段中的 `price` 键：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1775,9 +1779,8 @@ filter='history_temperatures[0] > 30'
 </TabItem>
 </Tabs>
 
-## 总结\{#conclusion}
-
-Zilliz Cloud 提供了多种基本操作符，使您可以灵活地过滤和查询数据。通过组合比较、范围、算术和逻辑操作符，您可以构建功能强大的过滤表达式，缩小搜索结果范围并高效检索所需数据。
+<a id="conclusion"></a>
+<a id="Conclusion"></a>
 
 ## 常见问题\{#faq}
 
