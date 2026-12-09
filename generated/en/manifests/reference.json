@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "d677f9aaa46053753d98fff7361a150ffd273ae9",
+  "sourceCommit": "16f070dd28ec57e867d2a41730d04b8ae33d1434",
   "records": [
     {
       "manual": "cli",
@@ -7335,7 +7335,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/cluster-role-operations-v2/drop-role-v2.mdx",
-      "sourceHash": "f4c6692e2d688ef0eda7ec755b42ae1bac8384cb861b6adc7f21c3bdc6c98548"
+      "sourceHash": "0dccc191d90940df52b6e5dcb396435a3c5499ddfe110c28cd77eccd02d9b94f"
     },
     {
       "manual": "rest",
