@@ -4,26 +4,26 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "pattern-match",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "7c198d85ec4ac94d003297aa723361299c9004a5",
     "en_path": "content/en/guides/tutorials/development/search-and-query/filtering/pattern-match.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/pattern-match.json",
-    "file_sha256": "b7b0d21aabe18d8d2f4fd815ffcf3ed43ea998d0af0a6a30c3d16daf7fca33cc",
+    "file_sha256": "ac4d1a057d7f5deb17cec4b259c10163b9d49d11492edfdc533d8f90e59788fd",
     "channels": {
-      "current_sha256": "35253a1c0db551a7fc86b3f88d4a227ccad1e9dc806f51f2f454df10c718d53d",
-      "next_sha256": "07bfb3d08191a4cb0c6cea19ba2c7ddb4a648b6c842d0b6807728026d57abc82"
+      "current_sha256": "ef9b109d5525c17c35506b3d050b15901331ca2398332c8755095d2d5d40ae74",
+      "next_sha256": "ef9b109d5525c17c35506b3d050b15901331ca2398332c8755095d2d5d40ae74"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "1ce1f4a17a81a6be06765041c45699bd28df24a487340fb4b39eac1a16d96ad6",
+    "source_sha256": "4e09ebb16798960ada44c3782803131e1254bcca66ddc6579763acabf63fd345",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:40:39.320Z"
+    "updated_at": "2026-12-09T00:11:44.171Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "423d214735607ed590676e55c2e43f040d8b2084d3d02a70827219f4b9934b64",
-      "zh_sha256": "4fd6c57ca2bd480b99fbff0cb15e9a45ae166e4d90f27eeceb0d99718ae2d2c1",
+      "en_sha256": "cc2b737b653617c91608c40848571b13fe7b74195a9ea35e1eee6a9d1516a1e6",
+      "zh_sha256": "94db9e68769e2c2329fa971c8d091c766644ac4e0942af5d61d903fefc3a11ec",
       "code_blocks": [
         {
           "lang": "python",
@@ -46,7 +46,7 @@
           "en_sha256": "394ab445848786af29608ff3cac1bb9552b4f3973923d75da2dc7360cfa83164"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "5ac21f9e66b1632413d816cbf486873fb3756ed7157bb22becec149d910b4958"
         },
@@ -74,13 +74,13 @@
     },
     {
       "anchor": "supported-field-types",
-      "en_sha256": "630c1e294d82e8204e70d81768450289211f9eeaf5e11d5cf338d2e4f0426242",
+      "en_sha256": "e97e4e917fde5b7024cbd800ad5bd327ab2e47aefd1583e3eebb1b9c2a0a39be",
       "zh_sha256": "6babfd5c753860d634d42d4210f33f30a395f82830120a0df0fc9e62a81bdfeb",
       "code_blocks": []
     },
     {
       "anchor": "choose-like-or-regex",
-      "en_sha256": "63b3ee8cb055a7264d3cc4dac1c383ab8799ddf9bb8c86af4d0e344456f6cbfd",
+      "en_sha256": "976a9439b1909894b20e0425d0c41ef9d336ebfb95fc97af29ca2662b0f631e2",
       "zh_sha256": "69aed152d47cd695057c796a86d2839569477e88a3f95cf86534eaee3600ed32",
       "code_blocks": []
     },
@@ -98,25 +98,25 @@
     },
     {
       "anchor": "like-matching-behavior",
-      "en_sha256": "6c6d6bcda93af74b0260dd38f67a01e5499525bb74ad6a8c11181e2aeef360e1",
+      "en_sha256": "c26d1a97e2d331e7558d93783b82890336ea282b9f6d3df64589d8d86e1c2e62",
       "zh_sha256": "f28e72745e4e68709668a54cccc2ad91814d3952066120747a0e3d4bb46fa56e",
       "code_blocks": []
     },
     {
       "anchor": "escaping-wildcards-in-a-like-pattern",
-      "en_sha256": "05010c7645791fcc4685782970f436dc006fd2809195c1cedda7bab15318f9c7",
+      "en_sha256": "b9d1f1774281acdcc00b7b27a91fdb5848634b8d25c0d08394c7f64ed06e7c47",
       "zh_sha256": "f46d4fa71e2fc804fa4216e4e039df7a1e45db8a40d3e81f6181d600b71b00bc",
       "code_blocks": []
     },
     {
       "anchor": "use-regex-or-public",
-      "en_sha256": "77667441cac320a54126ca8967899ef52943059370dc841e9c7171d8d4242c10",
+      "en_sha256": "58fad9475ca23325c0018044564c0c2fec5d5292d656409d1df22e82a07d1611",
       "zh_sha256": "6bb1b1c0845a9db60225b37e48967f9a4e4726be2a713a09c95d690f98bd8bc9",
       "code_blocks": []
     },
     {
       "anchor": "using-raw-string-literals",
-      "en_sha256": "4859f3f88fc3cbbb41d5d5a2257e10e3445c0bcec33ef55fa0740e1a0474649a",
+      "en_sha256": "002bf407cebc3124e5f56cd5ee11d44a93d7300450770a9c9d2fa51fafed4400",
       "zh_sha256": "585098cfa8b499ecbf88dbb7c894487e289b5eeb90e490acc2b4a74704a401f7",
       "code_blocks": [
         {
@@ -168,7 +168,7 @@
     },
     {
       "anchor": "common-regex-patterns",
-      "en_sha256": "dc26da276efba4e576aa990fbe17bfa9f32e2cb47467d3d64c7b1fbf577b9c33",
+      "en_sha256": "25f84fabff97af1ab1eb81fb1e48d7721e631511c63eb57fc52f4ca5a8e1aa4c",
       "zh_sha256": "67fe45398379adf9bb9fd2249ba17c75b74f0b1d09826f9bf38c4842bea085b7",
       "code_blocks": [
         {
@@ -407,7 +407,7 @@
     },
     {
       "anchor": "accelerate-pattern-matching-with-indexes",
-      "en_sha256": "3f06c8370c90ffa6632726050f33058da46538f451b5f0e4c6d569cfb815a720",
+      "en_sha256": "e1ed64a79a027095e04657f3846da500316fa62e200ebdb5f4d632df055745b7",
       "zh_sha256": "7fd07a7e65cb887522d80a4e28cbe091b172b623a549ebbff2eadefe2ac9fc55",
       "code_blocks": []
     }
