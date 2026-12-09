@@ -62,11 +62,23 @@ client.create_index(
 
 您也可以使用 `drop_index()` 从 Collection 中删除指定字段上的索引。
 
+<NextChannel action="exclude">
+
 <Admonition type="info" title="说明">
 
 如果您的集群与 Milvus v2.6.x 兼容，您可以删除标量字段上的索引，无须对 Collection 执行 Release 操作。
 
 </Admonition>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+</Admonition>
+
+</NextChannel>
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -196,6 +208,9 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
+
+<a id="best-practices"></a>
+<a id="Best-practices"></a>
 
 ## 使用限制\{#limits}
 
