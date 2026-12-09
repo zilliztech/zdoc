@@ -3948,7 +3948,7 @@
                   },
                   "output": {
                     "type": "object",
-                    "description": "Parquet result Volume.",
+                    "description": "Parquet result Volume. It must not overlap any input Volume directory.",
                     "properties": {
                       "type": {
                         "type": "string",
@@ -4030,10 +4030,10 @@
                     ],
                     "x-i18n": {
                       "ja-JP": {
-                        "description": "Parquet 結果の Volume。"
+                        "description": "Parquet 結果の Volume。入力の Volume ディレクトリと重複してはいけません。"
                       },
                       "zh-CN": {
-                        "description": "Parquet 结果 Volume。"
+                        "description": "Parquet 结果 Volume，不得与任何输入 Volume 目录重叠。"
                       }
                     }
                   },
@@ -4778,7 +4778,7 @@
                   },
                   "artifact": {
                     "type": "object",
-                    "description": "The Spark job artifact (JAR).",
+                    "description": "Location of the Python (.py) script in the Volume to execute.",
                     "properties": {
                       "volumeName": {
                         "type": "string",
@@ -4807,10 +4807,10 @@
                     },
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "Spark 任务产物（JAR）。"
+                        "description": "待执行的 Volume 中 Python（.py）脚本的位置。"
                       },
                       "ja-JP": {
-                        "description": "Spark ジョブのアーティファクト（JAR）。"
+                        "description": "実行する Volume 内の Python（.py）スクリプトの場所。"
                       }
                     }
                   },

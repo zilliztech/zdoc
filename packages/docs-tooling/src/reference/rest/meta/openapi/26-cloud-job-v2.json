@@ -98,7 +98,7 @@
                         },
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Details of an asynchronous job.",
                           "properties": {
                             "jobId": {
                               "type": "string",
@@ -230,10 +230,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "异步任务的详情。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。種類はエンドポイントによって異なります。"
+                              "description": "非同期ジョブの詳細。"
                             }
                           }
                         }

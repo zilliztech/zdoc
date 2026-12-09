@@ -605,7 +605,7 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "Response payload containing the Lake-Search cluster records returned by the listing operation.",
+                      "description": "Response payload containing the Lake-Search cluster records returned by the listing operation. Results are not paginated.",
                       "properties": {
                         "onDemandClusters": {
                           "type": "array",
@@ -953,10 +953,10 @@
                       },
                       "x-i18n": {
                         "zh-CN": {
-                          "description": "响应载荷，包含列表操作返回的按需 Cluster 记录。"
+                          "description": "响应负载，包含列出操作返回的 Lake-Search 集群记录。结果不分页。"
                         },
                         "ja-JP": {
-                          "description": "一覧取得操作で返されるLake-Search クラスタのレコードを含むレスポンスペイロードです。"
+                          "description": "Lake-Search クラスターのレコードを含むレスポンスペイロード。結果はページ分割されません。"
                         }
                       }
                     }
