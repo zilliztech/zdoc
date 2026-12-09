@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/metrics-alerts/manage-organization-alerts
+  - manual: guides-byoc
+    path: tutorials/management/metrics-alerts/manage-organization-alerts
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "UPg7wiU71ioeELk8I8KcLDYqncb"
+  migrated_from_dev_sha: "6989de49cbc3eef440b5eee3671fc2f0b69bf79a"

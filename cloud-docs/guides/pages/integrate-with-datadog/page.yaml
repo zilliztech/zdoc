@@ -1,0 +1,9 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/metrics-alerts/observability-integrations/integrate-with-datadog
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "JGFQwMcVmiikeOkhepGcQ8Ken0e"
+  migrated_from_dev_sha: "6989de49cbc3eef440b5eee3671fc2f0b69bf79a"
