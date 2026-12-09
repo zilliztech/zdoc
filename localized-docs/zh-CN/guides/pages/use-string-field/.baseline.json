@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "use-string-field",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "9a00d6cff9354b583209268f15751abe92fb92d9",
     "en_path": "content/en/guides/tutorials/development/schema/use-string-field.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/use-string-field.json",
-    "file_sha256": "9a1a47319a960928dd9f9806ab323bf84cfab6223a2771fa1cfdf2b7343f694a",
+    "file_sha256": "53730c35fc9ab0237816c1e862bb605653492d24bf5d09ea5a52a6eea409bf15",
     "channels": {
-      "current_sha256": "c2b8a2d956fe029a4d89487739ebebc85b65141f842a29b0b62be8529175ae27",
-      "next_sha256": "c2b8a2d956fe029a4d89487739ebebc85b65141f842a29b0b62be8529175ae27"
+      "current_sha256": "7fd9ce0480fd377d92671381d11b7632cd4d60ecbcf8232feb4f7a8dd58f2fef",
+      "next_sha256": "7fd9ce0480fd377d92671381d11b7632cd4d60ecbcf8232feb4f7a8dd58f2fef"
     }
   },
   "zh_reviewed": {
     "source_sha256": "bb04e5be612b9e586a2eaa0a2dcc53e209df0cea55654ecde6245c718362ce86",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:05.751Z"
+    "updated_at": "2026-12-09T07:07:15.086Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -70,7 +70,7 @@
     },
     {
       "anchor": "set-index-params",
-      "en_sha256": "88f2638158510a79c5a0d7197097250ec6be7f864ed197c9b8c388b4785dfdc7",
+      "en_sha256": "62e0865b25aef59ac0d5cf89469ed3367945f2baf6da7911920280dc3acc6805",
       "zh_sha256": "63294fadf2daaea4ba28664c1fa1086867577638472a9c9a4388f6e2e5a6f662",
       "code_blocks": [
         {
