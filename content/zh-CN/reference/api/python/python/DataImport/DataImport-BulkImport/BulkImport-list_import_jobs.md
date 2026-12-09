@@ -56,7 +56,7 @@ list_import_jobs(
 - **url** (*str*) -<br/>
   **[必填]**
 
-    Zilliz Cloud API 服务器 Endpoint，即 `https://api.cloud.zilliz.com`。
+    Zilliz Cloud API 服务器 Endpoint，即 `https://api.cloud.zilliz.com.cn`。
 
 - **collection_name** (*str*) -<br/>
   默认值：`""`<br/>
@@ -123,10 +123,10 @@ list_import_jobs(
 from pymilvus.bulk_writer import list_import_jobs
 
 response = list_import_jobs(
-    url="https://api.cloud.zilliz.com",
+    url="https://api.cloud.zilliz.com.cn",
     api_key="YOUR_API_KEY",
     project_id="proj-xxxx",
-    region_id="aws-us-west-2",
+    region_id="ali-cn-hangzhou",
 )
 print(response.json())
 ```

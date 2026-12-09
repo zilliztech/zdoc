@@ -83,7 +83,7 @@ ConnectConfig.builder()
     Zilliz Cloud 集群的 URI。例如：
 
 ```plaintext
-https://inxx-xxxxxxxxxxxxxxxxx.aws-us-west-2.vectordb-uat3.zillizcloud.com:19540
+https://inxx-xxxxxxxxxxxxxxxxx.ali-cn-hangzhou.vectordb-uat3.zilliz.com.cn:19540
 ```
 
 - `token(String token)`
@@ -200,7 +200,7 @@ import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
 
 ConnectConfig connectConfig = ConnectConfig.builder()
-        .uri("https://in01-******.aws-us-west-2.vectordb.zillizcloud.com:19531")
+        .uri("https://in01-******.ali-cn-hangzhou.vectordb.zillizcloud.com:19531")
         .token("user:password") // replace this with your token
         .build();
         

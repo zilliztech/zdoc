@@ -68,15 +68,15 @@ MilvusClient(
 
         - **Free & Serverless**
 
-            `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com`
+            `https://{cluster-id}.serverless.{region}.cloud.zilliz.com.cn`
 
         - **Dedicated**
 
-            `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`
+            `https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530`
 
     - **项目 Endpoint（按需）**
 
-        `https://{project-id}.{region}.api.zillizcloud.com`
+        `https://{project-id}.{region}.api.cloud.zilliz.com.cn`
 
 - **user** (*string*) -
 
@@ -121,7 +121,7 @@ from pymilvus import MilvusClient
 
 # Authentication enabled with a cluster user
 client = MilvusClient(
-    uri="https://inxx-xxxxxxxxxxxx.api.gcp-us-west1.zillizcloud.com:19530",
+    uri="https://inxx-xxxxxxxxxxxx.ali-cn-hangzhou.vectordb.zilliz.com.cn:19530",
     token="user:password", # replace this with your token,
     db_name="default"
 )

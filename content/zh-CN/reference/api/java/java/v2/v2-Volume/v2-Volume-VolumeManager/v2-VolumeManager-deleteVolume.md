@@ -61,7 +61,7 @@ import io.milvus.bulkwriter.VolumeManagerParam;
 import io.milvus.bulkwriter.request.volume.DeleteVolumeRequest;
 
 VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
-    .withCloudEndpoint("https://api.cloud.zilliz.com")
+    .withCloudEndpoint("https://api.cloud.zilliz.com.cn")
     .withApiKey("YOUR_API_KEY")
     .build();
         

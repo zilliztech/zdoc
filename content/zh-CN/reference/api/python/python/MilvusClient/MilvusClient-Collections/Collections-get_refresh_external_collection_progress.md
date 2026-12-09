@@ -36,7 +36,7 @@ import Admonition from '@theme/Admonition';
 
 这需要使用项目 Endpoint 按如下方式设置一个 MilvusClient：
 
-`https://{project-id}.{region}.api.zillizcloud.com`
+`https://{project-id}.{region}.api.cloud.zilliz.com.cn`
 
 </Admonition>
 

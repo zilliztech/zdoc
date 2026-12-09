@@ -59,7 +59,7 @@ VolumeManager(
 
     **[必需]**
 
-    Zilliz Cloud 的 Endpoint，即 `https:<em>//</em>api.cloud.zilliz.com`。
+    Zilliz Cloud 的 Endpoint，即 `https:<em>//</em>api.cloud.zilliz.com.cn`。
 
 - **api_key** (*str*) -
 
@@ -81,7 +81,7 @@ VolumeManager(
 from pymilvus.bulk_writer.volume_manager import VolumeManager
 
 volume_manager = VolumeManager(
-    cloud_endpoint="https://api.cloud.zilliz.com",
+    cloud_endpoint="https://api.cloud.zilliz.com.cn",
     api_key="YOUR_API_KEY"
 )
 ```

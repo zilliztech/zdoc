@@ -89,6 +89,6 @@ CloudListImportJobsRequest request = CloudListImportJobsRequest.builder()
     .pageSize(10)
     .apiKey(API_KEY)
     .build();
-String response = BulkImportUtils.listImportJobs("https://api.cloud.zilliz.com", request);
+String response = BulkImportUtils.listImportJobs("https://api.cloud.zilliz.com.cn", request);
 ```
 

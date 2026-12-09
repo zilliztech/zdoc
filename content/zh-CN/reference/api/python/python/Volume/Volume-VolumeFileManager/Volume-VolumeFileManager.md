@@ -60,7 +60,7 @@ VolumeFileManager(
 
     **[必需]**
 
-    Zilliz Cloud Endpoint，即 `https://api.cloud.zilliz.com`。
+    Zilliz Cloud Endpoint，即 `https://api.cloud.zilliz.com.cn`。
 
 - **api_key** (*str*) -
 
@@ -88,7 +88,7 @@ VolumeFileManager(
 from pymilvus.bulk_writer.volume_file_manager import VolumeFileManager
 
 volume_file_manager = VolumeFileManager(
-    cloud_endpoint="https://api.cloud.zilliz.com",
+    cloud_endpoint="https://api.cloud.zilliz.com.cn",
     api_key="YOUR_API_KEY",
     volume_name="my_volume"
 )

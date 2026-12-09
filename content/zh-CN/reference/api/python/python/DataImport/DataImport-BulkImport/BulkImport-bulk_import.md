@@ -61,7 +61,7 @@ bulk_import(
 - **url** （*str*） -<br/>
   **[必需]**
 
-    Zilliz Cloud API 服务器 Endpoint，即 `https://api.cloud.zilliz.com`。
+    Zilliz Cloud API 服务器 Endpoint，即 `https://api.cloud.zilliz.com.cn`。
 
 - **collection_name** （*str*） -<br/>
   **[必需]**<br/>
@@ -148,10 +148,10 @@ bulk_import(
 from pymilvus.bulk_writer import bulk_import
 
 response = bulk_import(
-    url="https://api.cloud.zilliz.com",
+    url="https://api.cloud.zilliz.com.cn",
     api_key="YOUR_API_KEY",
     project_id="proj-xxxx",
-    region_id="aws-us-west-2",
+    region_id="ali-cn-hangzhou",
     collection_name="book_chunks",
     object_urls=[["s3://bucket/books/part-0001.parquet"]],
 )

@@ -40,15 +40,15 @@ import Admonition from '@theme/Admonition';
 
     - **免费版和 Serverless**
 
-        `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com`
+        `https://{cluster-id}.serverless.{region}.cloud.zilliz.com.cn`
 
     - **Dedicated**
 
-        `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`
+        `https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530`
 
 - 对于按需计算中的 Collection，请使用项目 Endpoint 创建 **[MilvusClient](./Client-MilvusClient)**。
 
-    `https://{project-id}.{region}.api.zillizcloud.com`
+    `https://{project-id}.{region}.api.cloud.zilliz.com.cn`
 
 </Admonition>
 
@@ -257,7 +257,7 @@ from pymilvus import MilvusClient, DataType
     
     # connect the database
     client = MilvusClient(
-        uri="https://{project-id}.{region}.api.zillizcloud.com",
+        uri="https://{project-id}.{region}.api.cloud.zilliz.com.cn",
         token="YOUR_API_KEY"
     )
     

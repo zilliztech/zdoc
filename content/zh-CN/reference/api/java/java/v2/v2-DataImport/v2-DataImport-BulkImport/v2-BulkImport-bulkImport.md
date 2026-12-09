@@ -121,6 +121,6 @@ CloudImportRequest request = CloudImportRequest.builder()
     .secretKey(SECRET_KEY)
     .apiKey(API_KEY)
     .build();
-String response = BulkImportUtils.bulkImport("https://api.cloud.zilliz.com", request);
+String response = BulkImportUtils.bulkImport("https://api.cloud.zilliz.com.cn", request);
 ```
 

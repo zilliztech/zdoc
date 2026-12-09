@@ -50,7 +50,7 @@ new MilvusClient(config: ClientConfig)
     Milvus 实例的地址。例如：
 
     ```javascript
-    https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
+    https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530
     ```
 
 - **configOrAddress** （*ClientConfig*）
@@ -62,7 +62,7 @@ new MilvusClient(config: ClientConfig)
         集群 Endpoint。例如：
 
         ```javascript
-        https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
+        https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530
         ```
 
     - **__SKIP_CONNECT__** (*boolean*)
