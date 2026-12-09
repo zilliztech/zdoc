@@ -734,15 +734,15 @@
       "post": {
         "summary": "Create Dedicated Cluster",
         "deprecated": false,
-        "description": "Create a dedicated cluster.",
+        "description": "Create a dedicated cluster. To pin a Milvus version, supply `version`; use GET /v2/clusters/versions to find eligible versions for the target region.",
         "x-i18n": {
           "zh-CN": {
             "summary": "创建 Dedicated 集群",
-            "description": "本接口用于创建一个 Dedicated 集群。"
+            "description": "创建 Dedicated 集群。如需指定 Milvus 版本，请提供 `version`；可使用 GET /v2/clusters/versions 查询目标地域的可选版本。"
           },
           "ja-JP": {
             "summary": "Dedicated Cluster を作成します",
-            "description": "Dedicated Cluster を作成します。"
+            "description": "Dedicated クラスターを作成します。Milvus バージョンを指定する場合は `version` を指定してください。対象リージョンで選択可能なバージョンは GET /v2/clusters/versions で確認できます。"
           }
         },
         "tags": [
@@ -834,7 +834,7 @@
                   },
                   "plan": {
                     "type": "string",
-                    "description": "Subscription plan of the project to which the cluster belongs. Possible values are `Standard` and `Enterprise`. Defaults to the project plan when omitted.",
+                    "description": "Plan of the dedicated cluster. Possible values are `Standard`, `Enterprise`, and `BusinessCritical`. Defaults to the project plan when omitted.",
                     "enum": [
                       "Standard",
                       "Enterprise",
@@ -842,10 +842,10 @@
                     ],
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "待创建集群所在项目的订阅计划。当前仅支持 `Enterprise`。省略时默认使用项目计划。"
+                        "description": "Dedicated 集群的套餐。可选值为 `Standard`、`Enterprise` 和 `BusinessCritical`。省略时使用项目套餐。"
                       },
                       "ja-JP": {
-                        "description": "クラスターが属するプロジェクトのサブスクリプションプラン。指定可能な値は `Standard` および `Enterprise` です。省略した場合はプロジェクトのプランが使用されます。"
+                        "description": "Dedicated クラスターのプラン。指定可能な値は `Standard`、`Enterprise`、`BusinessCritical` です。省略時はプロジェクトのプランが使用されます。"
                       }
                     }
                   },
@@ -856,38 +856,38 @@
                       "Capacity-optimized",
                       "Tiered-storage"
                     ],
-                    "description": "CU type of the cluster.<br/> This applies to dedicated clusters only. For free and serverless clusters, the value is empty.<br/>For possible values, you can refer to the drop-down below or find them when you create cluster on Zilliz Cloud console.",
+                    "description": "CU type of the cluster.<br/>For possible values, you can refer to the drop-down below or find them when you create cluster on Zilliz Cloud console.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "待创建集群使用的 CU 类型。<br/>仅适用于 Dedicated 集群。对于 Free 和 Serverless 集群，该值为空。<br/>可能的值可以参考下拉选项，或在 Zilliz Cloud 控制台创建集群时查看。"
+                        "description": "集群的 CU 类型。<br/>可选值可参考下拉选项，或在 Zilliz Cloud 控制台创建集群时查看。"
                       },
                       "ja-JP": {
-                        "description": "クラスターの CU タイプ。<br/> これは Dedicated Cluster にのみ適用されます。free および serverless クラスターでは、この値は空です。<br/>指定可能な値については、以下のドロップダウンを参照するか、Zilliz Cloud console でクラスターを作成する際に確認できます。"
+                        "description": "クラスターの CU タイプ。<br/>指定可能な値は、以下のドロップダウンを参照するか、Zilliz Cloud コンソールでクラスターを作成する際に確認できます。"
                       }
                     }
                   },
                   "cuSize": {
                     "type": "integer",
-                    "description": "CU size of the cluster.<br/>For free and serverless clusters, the value is always `0`.<br/>For dedicated clusters in Standard plan, the value can be `1` to `32`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32.<br/>For dedicated clusters in Enterprise plan, the value can be `1` to `1,024`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024.<br/>For details on the increment rules for the CU size, refer to the `Deployment` section in [Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment). Specify either `cuSize` or `autoscaling.cu`, but not both.",
+                    "description": "CU size of the cluster.<br/>For dedicated clusters in Standard plan, the value can be `1` to `32`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32.<br/>For dedicated clusters in Enterprise plan, the value can be `1` to `1,024`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024.<br/>For details on the increment rules for the CU size, refer to the `Deployment` section in [Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment). Specify either `cuSize` or `autoscaling.cu`, but not both.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "待创建集群使用的 CU 大小。<br/>对于 Free 和 Serverless 集群，该值始终为 `0`。<br/>对于 Standard 计划的 Dedicated 集群，该值取值范围为 `1` 到 `32`，可能的值为1、2、4、8、12、16、20、24、28、32。<br/>对于 Enterprise 计划的 Dedicated 集群，该值取值范围为 `1` 到 `1024`，可能的值为1、2、4、8、12、16、20、24、28、32、...、64、72、80、88、...、256、272、288、...、1024。<br/>关于 CU 大小的增量规则，请参阅 [详细计划对比](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) 中的 `Deployment` 部分。`cuSize` 与 `autoscaling.cu` 只能指定其中一个。"
+                        "description": "待创建集群使用的 CU 大小。<br/>对于 Standard 计划的 Dedicated 集群，该值取值范围为 `1` 到 `32`，可能的值为1、2、4、8、12、16、20、24、28、32。<br/>对于 Enterprise 计划的 Dedicated 集群，该值取值范围为 `1` 到 `1024`，可能的值为1、2、4、8、12、16、20、24、28、32、...、64、72、80、88、...、256、272、288、...、1024。<br/>关于 CU 大小的增量规则，请参阅 [详细计划对比](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) 中的 `Deployment` 部分。`cuSize` 与 `autoscaling.cu` 只能指定其中一个。"
                       },
                       "ja-JP": {
-                        "description": "クラスターの CU サイズ。<br/>free および serverless クラスターでは、この値は常に `0` です。<br/>Standard プランの Dedicated Cluster では、この値は `1` から `32` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32 です。<br/>Enterprise プランの Dedicated Cluster では、この値は `1` から `1,024` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024 です。<br/>CU サイズの増分ルールの詳細については、[Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) の `Deployment` セクションを参照してください。`cuSize` と `autoscaling.cu` のいずれか一方のみを指定してください。"
+                        "description": "作成するクラスターの CU サイズ。<br/>Standard プランの Dedicated クラスターでは、値は `1` から `32` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32 です。<br/>Enterprise プランの Dedicated クラスターでは、値は `1` から `1,024` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024 です。<br/>CU サイズの増分ルールの詳細については、[Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) の `Deployment` セクションを参照してください。`cuSize` と `autoscaling.cu` のいずれか一方のみを指定してください。"
                       }
                     },
                     "format": "int64"
                   },
                   "labels": {
                     "type": "object",
-                    "description": "Key-value labels for BYOC cluster identification.",
+                    "description": "Kubernetes labels applied to the cluster, used in BYOC scenarios.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "BYOC 集群标识键值对标签。"
+                        "description": "应用到集群的 Kubernetes 标签，用于 BYOC 场景。"
                       },
                       "ja-JP": {
-                        "description": "BYOC クラスターを識別するためのキーと値のラベル。"
+                        "description": "クラスターに適用される Kubernetes ラベル（BYOC シナリオで使用）。"
                       }
                     },
                     "additionalProperties": {
@@ -948,13 +948,13 @@
                   },
                   "keyIdentifier": {
                     "type": "string",
-                    "description": "The key identifier for encryption in BYOC clusters.",
+                    "description": "Identifier of the customer-managed encryption key (CMEK) used by the cluster.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "BYOC 集群加密的密钥标识符。"
+                        "description": "集群使用的客户托管加密密钥（CMEK）标识符。"
                       },
                       "ja-JP": {
-                        "description": "BYOC クラスターでの暗号化に使用するキー識別子。"
+                        "description": "クラスターで使用されるカスタマー管理暗号化キー（CMEK）の識別子。"
                       }
                     }
                   },
@@ -3816,7 +3816,7 @@
                   },
                   "autoscaling": {
                     "type": "object",
-                    "description": "Auto-scaling configuration for the cluster. This parameter and `cuSize` or `replica` are mutually exclusive; you can specify only one of them.",
+                    "description": "Auto-scaling configuration for the cluster. This parameter and `cuSize` or `replica` are mutually exclusive; you can specify only one of them. Only the supplied dimensions are updated and omitted dimensions are preserved; an empty `cu` or `replica` object clears that dimension.",
                     "properties": {
                       "cu": {
                         "type": "object",
@@ -4041,10 +4041,10 @@
                     },
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "集群的自动扩缩容配置。此参数与 `cuSize` 或 `replica` 互斥；您只能指定其中一个。"
+                        "description": "集群的自动扩缩容配置。该参数与 `cuSize` 或 `replica` 互斥，只能指定其中一个。仅更新传入的维度，省略的维度保持不变；传入空的 `cu` 或 `replica` 对象会清除该维度。"
                       },
                       "ja-JP": {
-                        "description": "クラスターの Auto-scaling 設定。このパラメーターと `cuSize` または `replica` は相互排他的であり、指定できるのはどちらか一方のみです。"
+                        "description": "クラスターのオートスケーリング設定。このパラメータは `cuSize` または `replica` と同時に指定できません。指定したディメンションのみが更新され、省略したディメンションは維持されます。空の `cu` または `replica` オブジェクトを指定すると、そのディメンションがクリアされます。"
                       }
                     }
                   }

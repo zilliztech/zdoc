@@ -3485,36 +3485,36 @@
                   },
                   "dbCollections": {
                     "type": "array",
-                    "description": "A list of collection groups.",
+                    "description": "Databases and collections to restore.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "Collection 组列表。"
+                        "description": "要恢复的数据库和 Collection 列表。"
                       },
                       "ja-JP": {
-                        "description": "collection group のリスト。"
+                        "description": "復元するデータベースとコレクションのリスト。"
                       }
                     },
                     "items": {
                       "type": "object",
-                      "description": "A collection group.",
+                      "description": "A database and the collections to restore from it.",
                       "x-i18n": {
                         "zh-CN": {
-                          "description": "Collection 组。"
+                          "description": "一个数据库及其要恢复的 Collection。"
                         },
                         "ja-JP": {
-                          "description": "1 つの collection group。"
+                          "description": "データベースと、そこから復元するコレクション。"
                         }
                       },
                       "properties": {
                         "dbName": {
                           "type": "string",
-                          "description": "The name of the source database containing the collections listed in the `collectionNames` field.",
+                          "description": "The name of the source database.",
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "包含 `collectionNames` 字段中列出的 Collection 的源数据库名称。"
+                              "description": "源数据库名称。"
                             },
                             "ja-JP": {
-                              "description": "`collectionNames` フィールドに記載された collections を含むソースデータベースの名前。"
+                              "description": "ソースデータベース名。"
                             }
                           }
                         },

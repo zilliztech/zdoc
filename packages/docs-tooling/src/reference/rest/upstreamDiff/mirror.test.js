@@ -329,3 +329,44 @@ test('harvestUpstreamValidation flattens entry-level marker arrays in document o
     ])
     assert.deepEqual(harvestUpstreamValidation({type: 'string'}), [])
 })
+
+test('preserveLocalRequired keeps only members whose properties survive the mirror', () => {
+    const upstream = {type: 'object', properties: {count: {type: 'integer'}}}
+    const local = {type: 'object', properties: {count: {type: 'integer'}, page: {type: 'integer'}}, required: ['count', 'page']}
+    // `page` is retired by the upstream properties; its required membership
+    // must not survive as a phantom (required ⊆ properties).
+    assert.deepEqual(mergeMirrorProse(upstream, local, {preserveLocalRequired: true}),
+        {type: 'object', properties: {count: {type: 'integer'}}, required: ['count']})
+    // All members retired: the key is dropped rather than emptied.
+    const allRetired = {type: 'object', properties: {page: {type: 'integer'}}, required: ['page']}
+    assert.deepEqual(mergeMirrorProse(upstream, allRetired, {preserveLocalRequired: true}),
+        {type: 'object', properties: {count: {type: 'integer'}}})
+    // A node without properties (e.g. an array item's scalar constraints)
+    // keeps the array as stated.
+    assert.deepEqual(mergeMirrorProse({type: 'string'}, {type: 'string', required: ['ignored']}, {preserveLocalRequired: true}),
+        {type: 'string', required: ['ignored']})
+})
+
+test('preserveLocalRequired drops the array when the mirror retires every property', () => {
+    // A property-less upstream node (`{type: 'object'}`) retires all local
+    // properties, so no required member can survive. The array is kept only
+    // when the local node itself never stated properties.
+    const merged = mergeMirrorProse({type: 'object'}, {type: 'object', properties: {count: {type: 'integer'}}, required: ['count']},
+        {preserveLocalRequired: true})
+    assert.deepEqual(merged, {type: 'object'})
+})
+
+test('droppedLocalFieldPaths pairs labeled branches like the mirror merge', () => {
+    // Upstream order differs from the fragment's; positional pairing would
+    // report `kept` as retired because it would compare against the wrong
+    // branch member.
+    const upstream = {oneOf: [
+        {'x-tab-label': 'plain', type: 'object', properties: {other: {type: 'string'}}},
+        {'x-tab-label': 'rich', type: 'object', properties: {kept: {type: 'string'}}},
+    ]}
+    const local = {oneOf: [
+        {'x-tab-label': 'rich', type: 'object', properties: {kept: {type: 'string'}}},
+        {'x-tab-label': 'plain', type: 'object', properties: {other: {type: 'string'}}},
+    ]}
+    assert.deepEqual(droppedLocalFieldPaths(upstream, local), [])
+})
