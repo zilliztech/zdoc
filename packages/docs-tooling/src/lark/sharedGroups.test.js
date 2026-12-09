@@ -28,7 +28,11 @@ test('node config derives from the manuals registry', () => {
   assert.equal(config.manifestDir, 'generated/en/manifests/shared-pages/node')
   assert.equal(config.publicationPath, 'generated/en/manifests/shared-pages/node/_publication.json')
   assert.equal(config.bundleRoot, 'tmp/docs-tooling/en/shared-pages/node')
-  assert.equal(config.snapshotPath, 'packages/docs-tooling/src/lark/meta/snapshots/nodejs30-uat-last-success.json')
+  // The shared-docs cutover dropped node's Lark snapshot identity: the group's
+  // upstream repository and track live in shared-docs/node/source.yaml, and the
+  // registry schema rejects snapshotPath on a `shared` source. The old
+  // nodejs30-uat-last-success.json belongs to the retired Lark drive chain.
+  assert.equal(config.snapshotPath, null)
   assert.equal(config.upstreamRepository, 'milvus-io/web-content')
   assert.equal(config.byManual.get('node').contentRoot, 'content/en/reference')
   assert.equal(config.byManual.get('node').treeRoot, 'content/en/reference/api/nodejs/nodejs')
