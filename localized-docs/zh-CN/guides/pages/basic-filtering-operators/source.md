@@ -741,7 +741,7 @@ filter='message !~ "^DEBUG"'
 </TabItem>
 </Tabs>
 
-有关如何选择 `LIKE` 或正则表达式，以及支持的字段类型、正则表达式语法、转义规则和性能等详细信息，请参阅[模式匹配](./pattern-match)。Zilliz Cloud 还支持在 `VARCHAR` 字段或 JSON 字符串路径上构建 `NGRAM` 索引，以加速符合条件的模式匹配过滤。有关详细信息，请参阅 [NGRAM](./ngram-index-type)。
+有关语法、转义、字段支持以及诸如 `NGRAM` 等加速选项，请参阅[模式匹配](./pattern-match)。
 
 ## 算术操作符\{#arithmetic-operators}
 
@@ -1137,6 +1137,12 @@ filter='(permissions ^ 7) == 2'
 ## 逻辑操作符\{#logical-operators}
 
 逻辑操作符用于将多个条件组合成更复杂的过滤表达式，包括 `AND`、`OR` 和 `NOT`。
+
+<Admonition type="info" icon="📘" title="Notes">
+
+每个条件都可以使用各自符合条件且适用的索引或扫描路径；无需让同一种索引类型为整个表达式服务。请参阅[标量索引](./scalar-index-overview)。
+
+</Admonition>
 
 ### 支持的逻辑操作符\{#supported-logical-operators}
 
@@ -1619,6 +1625,12 @@ curl -X 'POST' \
 
 对于定义为 `nullable=False` 的受支持字段，`IS NULL` 不匹配任何实体，`IS NOT NULL` 匹配所有可见实体。过滤表达式中的其他条件仍然生效。
 
+<Admonition type="info" icon="📘" title="Notes">
+
+标量 NULL 过滤条件会使用符合条件的索引或字段数据中的有效性信息；它们不要求使用特定的标量索引类型。不可为空的字段可能产生恒定结果。
+
+</Admonition>
+
 ### 在向量搜索中使用 NULL 过滤\{#use-null-filters-in-vector-search}
 
 这两个操作符也可以用于搜索过滤条件。不过，实体只有在被搜索的向量字段中有向量值，才能参与相似性搜索。
@@ -1775,9 +1787,8 @@ filter='history_temperatures[0] > 30'
 </TabItem>
 </Tabs>
 
-## 总结\{#conclusion}
-
-Zilliz Cloud 提供了多种基本操作符，使您可以灵活地过滤和查询数据。通过组合比较、范围、算术和逻辑操作符，您可以构建功能强大的过滤表达式，缩小搜索结果范围并高效检索所需数据。
+<a id="conclusion"></a>
+<a id="Conclusion"></a>
 
 ## 常见问题\{#faq}
 
