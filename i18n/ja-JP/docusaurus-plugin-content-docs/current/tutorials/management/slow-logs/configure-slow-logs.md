@@ -76,7 +76,7 @@ import Procedures from '@site/src/components/Procedures';
 
     - **HTTPS endpoint:** 受信サービスの取り込み記録または保存されたログを確認します。
 
-1. 記録された操作と実行時間を、調査しているリクエストと比較します。フィールドの定義については、[Slow Logs Reference](./slow-log-reference) を参照してください。
+1. 記録された操作と実行時間を、調査対象のリクエストと比較します。フィールドの定義については、Slow Logs Reference を参照してください。
 
 </Procedures>
 

@@ -70,7 +70,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>分析に利用できるフィールド:</strong>  タイムスタンプ、実行時間、データベース、コレクション、SDK とバージョン、クライアント IP、Trace ID、ステータスが含まれており、下流での可観測性と分析に活用できます。
 
-        詳細は、[Configure Slow Logs](./configure-slow-logs) および [Slow Logs Reference](./slow-log-reference) を参照してください。
+        詳細は、Slow Logs の設定 および Slow Logs Reference を参照してください。
 
         ## クラスター作成時のレプリカとオートスケーリング\{#replicas-and-autoscaling-at-cluster-creation}
 

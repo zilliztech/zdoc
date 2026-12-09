@@ -1451,9 +1451,9 @@
       "translatedAt": "2026-12-04T14:49:47.743Z"
     },
     "content/en/byoc/tutorials/management/slow-logs/configure-slow-logs.md": {
-      "sourceHash": "33173e27069dcf4bcc812f8de4dced1ca42a452114327f2a1fcdbd3dac5f58e2",
+      "sourceHash": "05388eb23ee61f22167c6707081e10cd453510aba29b6c3dc0dfbc83b7103b3d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/slow-logs/configure-slow-logs.md",
-      "translatedAt": "2026-12-09T13:07:59.682Z"
+      "translatedAt": "2026-12-09T19:45:41.153Z"
     },
     "content/en/byoc/tutorials/management/slow-logs/slow-log-reference.md": {
       "sourceHash": "94f2d919490f9cd3269a48f46063741c1d4c8d2c47d87ceb73488003891b41df",
@@ -2486,9 +2486,9 @@
       "translatedAt": "2026-10-28T02:47:20.007Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/changelogs.md": {
-      "sourceHash": "0aaac09c085435cbc59438abd6553081ec8d9f9b582efa811571bfa6e3731075",
+      "sourceHash": "937cc29a92938b2693b9c392067382e90567bf80f2d3ef35e5a4389677744e47",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/changelogs.md",
-      "translatedAt": "2026-12-09T13:07:59.682Z"
+      "translatedAt": "2026-12-09T19:45:41.153Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-008.md": {
       "sourceHash": "724d2df906b311ac6ef602fdd70e146683f877faa5b9d1760e5a9b5ac6e0271e",
@@ -2656,9 +2656,9 @@
       "translatedAt": "2026-12-09T13:07:59.682Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2609.md": {
-      "sourceHash": "9122692897f9ce2e748a3e3f8d66817197f71baf5440aa044ddb1177f0cd312c",
+      "sourceHash": "1eaa9a4e9e4a9da651032fac2ad364b196fd3a47a1d6e44b9152ddad638da13b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2609.md",
-      "translatedAt": "2026-12-09T13:07:59.682Z"
+      "translatedAt": "2026-12-09T19:45:41.153Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2610.md": {
       "sourceHash": "72e30eb4ef86ea098d3b01b2319e0ff31b30953cdf19131db584b59fcf837217",
@@ -3336,9 +3336,9 @@
       "translatedAt": "2026-12-04T14:49:47.743Z"
     },
     "content/en/guides/tutorials/management/slow-logs/configure-slow-logs.md": {
-      "sourceHash": "68b6b8fa694609271de64b2f47886298708313f454701178bf63253fc69f7057",
+      "sourceHash": "96115d9f5a315403b7f61533508539bf01b4e833943a14d896583a0ef2362800",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/slow-logs/configure-slow-logs.md",
-      "translatedAt": "2026-12-09T13:20:07.408Z"
+      "translatedAt": "2026-12-09T19:45:41.153Z"
     },
     "content/en/guides/tutorials/management/slow-logs/slow-log-reference.md": {
       "sourceHash": "9d02e03fa3db9aeecf53cf53634e8db7f739a2c99db40680dd373fad6988c428",

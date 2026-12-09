@@ -220,7 +220,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔐 **強化された[アクセス制御](./access-control-overview)** — 組織ロールとプロジェクトロールを分離し、カスタムプロジェクトロールを作成し、IdP と同期されたグループにロールを割り当て、[SCIM でユーザーとグループをプロビジョニング](./scim-provisioning-overview)し、API を通じてロールを管理します。
 
-        - 🐢 **[Dedicated クラスターの低速ログ](./configure-slow-logs)** — 遅い Search、Hybrid Search、Query リクエストをキャプチャし、分析用にログをユーザー自身のオブジェクトストレージに配信します。
+        - 🐢 **Dedicated クラスターのスローログ** — 低速な検索、ハイブリッド検索、クエリのリクエストをキャプチャし、ログを分析用に独自のオブジェクトストレージへ配信します。
 
         - 📈 **クラスター作成時のレプリカとオートスケーリングの構成** — Dedicated クラスターまたは Global クラスターの作成時に、[レプリカ数と Query CU](./create-cluster) のオートスケーリング範囲を設定します。
 
