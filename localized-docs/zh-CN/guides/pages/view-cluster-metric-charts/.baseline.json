@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "view-cluster-metric-charts",
+  "en_baseline": {
+    "manual": "guides",
+    "dev_commit": "55e0b5b2fe490b66d56f842b29c587dcd05cb3ca",
+    "en_path": "content/en/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/view-cluster-metric-charts.json",
+    "file_sha256": "991dc44109c3030ec4c851d126a2a092a567292dc8c56997a5a3f04da3ace98c",
+    "channels": {
+      "current_sha256": "1808acbe98cf0621fd2ebc1ed0c9c3053d5d7cf2680504334139e7a32bf1b9ec",
+      "next_sha256": "1808acbe98cf0621fd2ebc1ed0c9c3053d5d7cf2680504334139e7a32bf1b9ec"
+    },
+    "cloud_page": "view-cluster-metric-charts"
+  },
+  "zh_reviewed": {
+    "source_sha256": "c50e8c1bca050a672a57fe651a5b06798b37cfaa14240ab0c4dc4afc68373e46",
+    "reviewed_pr": 2028,
+    "updated_at": "2026-12-09T12:35:26.366Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "84e01d0ca9d4a97f345f5497c57034d8f5963a76cd21a085deda691d615e7658",
+      "zh_sha256": "b3d1fc5ab15ff59753cf36f94b7503d2b167aee9b64a0dc4a5b97a4af0b66d22",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-metric-charts",
+      "en_sha256": "a35a50c523cbfb45381e23f2adc1954cd41077d6246cfee50e0c2fd8fb0d8eef",
+      "zh_sha256": "76e77e50c1b68219e1e0d6c54979503ff4c6c2f45311b0a91160047b76a89cf8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-collection-metrics",
+      "en_sha256": "ef7ab5a21b78451965ac44df72ba6ffdce94a289c32e1123532d32db90f29841",
+      "zh_sha256": "a79fc588cbebc7daa67ec31a74b211e015325a25f9fff8019bd5ee1eec9f4805",
+      "code_blocks": []
+    }
+  ]
+}
