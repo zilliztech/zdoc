@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "793655535d60b352b51f4a37623de825fa2e3b61",
+  "sourceCommit": "d677f9aaa46053753d98fff7361a150ffd273ae9",
   "records": [
     {
       "manual": "cli",
@@ -6795,7 +6795,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/list-cluster-version-options-v2.mdx",
-      "sourceHash": "ba9639f1ee34e9d66d71185a52d9aa19ee5175a20f8735fcffaddfda07e6ef39"
+      "sourceHash": "fca000870b56ce7c353f15a807c44b5597263f75dc1ca787807ad80fed4fbf6f"
     },
     {
       "manual": "rest",
@@ -6970,7 +6970,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/metrics-and-alerts-v2/delete-alert-rule-v2.mdx",
-      "sourceHash": "5fbf865a81162242bb4ab6a4f0dcc78cd3654060ad1e193ff832aa67037680ba"
+      "sourceHash": "6432f65075ead034b83cf170e347de305dba70274811c286d05012e42fcf9289"
     },
     {
       "manual": "rest",
