@@ -200,7 +200,7 @@ import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
 
 ConnectConfig connectConfig = ConnectConfig.builder()
-        .uri("https://in01-******.ali-cn-hangzhou.vectordb.zillizcloud.com:19531")
+        .uri("https://in01-******.ali-cn-hangzhou.vectordb.zilliz.com.cn:19531")
         .token("user:password") // replace this with your token
         .build();
         
