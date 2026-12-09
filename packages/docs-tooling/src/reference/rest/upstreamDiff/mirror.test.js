@@ -346,3 +346,27 @@ test('preserveLocalRequired keeps only members whose properties survive the mirr
     assert.deepEqual(mergeMirrorProse({type: 'string'}, {type: 'string', required: ['ignored']}, {preserveLocalRequired: true}),
         {type: 'string', required: ['ignored']})
 })
+
+test('preserveLocalRequired drops the array when the mirror retires every property', () => {
+    // A property-less upstream node (`{type: 'object'}`) retires all local
+    // properties, so no required member can survive. The array is kept only
+    // when the local node itself never stated properties.
+    const merged = mergeMirrorProse({type: 'object'}, {type: 'object', properties: {count: {type: 'integer'}}, required: ['count']},
+        {preserveLocalRequired: true})
+    assert.deepEqual(merged, {type: 'object'})
+})
+
+test('droppedLocalFieldPaths pairs labeled branches like the mirror merge', () => {
+    // Upstream order differs from the fragment's; positional pairing would
+    // report `kept` as retired because it would compare against the wrong
+    // branch member.
+    const upstream = {oneOf: [
+        {'x-tab-label': 'plain', type: 'object', properties: {other: {type: 'string'}}},
+        {'x-tab-label': 'rich', type: 'object', properties: {kept: {type: 'string'}}},
+    ]}
+    const local = {oneOf: [
+        {'x-tab-label': 'rich', type: 'object', properties: {kept: {type: 'string'}}},
+        {'x-tab-label': 'plain', type: 'object', properties: {other: {type: 'string'}}},
+    ]}
+    assert.deepEqual(droppedLocalFieldPaths(upstream, local), [])
+})

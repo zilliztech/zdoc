@@ -420,7 +420,10 @@ function mergeMirrorProse(upstreamNode, localNode, options = {}) {
             // comparison strips the silent array, so a phantom member would
             // never be reported again.
             if (!isPlainObject(result.properties)) {
-                result[key] = value
+                // Keep it verbatim only when the local node also stated no
+                // properties; otherwise every property the array could name
+                // was retired by this mirror (a property-less upstream node).
+                if (!isPlainObject(local.properties)) result[key] = value
                 continue
             }
             const surviving = value.filter(member => Object.hasOwn(result.properties, member))
@@ -563,7 +566,10 @@ function droppedLocalFieldPaths(upstreamNode, localNode, prefix = '') {
         for (const combinator of ['oneOf', 'anyOf']) {
             if (!Array.isArray(local[combinator])) continue
             const upstreamMembers = Array.isArray(upstream[combinator]) ? upstream[combinator] : []
-            local[combinator].forEach((member, index) => walk(upstreamMembers[index] ?? {}, member, path))
+            local[combinator].forEach((member, index) => {
+                const counterpart = pairedMember(member, upstreamMembers, index)
+                walk(isPlainObject(counterpart) ? counterpart : {}, member, path)
+            })
         }
     }
     walk(upstreamNode, localNode, prefix)
