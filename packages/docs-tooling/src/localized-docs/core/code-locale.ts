@@ -41,3 +41,41 @@ export function applyZhCnCodeLocale(markdown: string): {
   const transformed = transformNonFencedText(fenced, normalize)
   return { transformed, appliedRuleIds: [...applied].sort() }
 }
+
+/**
+ * Applies the shared zh-CN code-locale rules to a machine-translated Chinese
+ * Reference page. Reference translations are published from the Translation
+ * checkpoint, not through a zh-CN `publish-group`, so the publication adapters
+ * never see them; the Translation producer normalizes the finished page before
+ * it writes the target and hashes it.
+ *
+ * Endpoint hosts, bare endpoint hosts, console links, endpoint region slots,
+ * and `regionId` assignments are localized. Two families stay untouched:
+ *
+ * - `YOUR_*_ENDPOINT` placeholders are documented placeholders, not Global
+ *   values; rewriting them would churn nearly every SDK page for no semantic
+ *   gain.
+ * - Bare provider/region ids are not localized, because a Reference page may
+ *   enumerate the available Global options instead of showing one default.
+ *   (The CLI reference, which does enumerate them, is published by its own
+ *   zh-CN `publish-group` and is deliberately out of this producer's scope;
+ *   the spec-generated REST reference is excluded because its bilingual
+ *   `export const specs` samples must keep their original Global values.)
+ */
+export function applyZhCnReferenceCodeLocale(markdown: string): {
+  transformed: string
+  appliedRuleIds: string[]
+} {
+  const applied = new Set<string>()
+  const normalize = (text: string): string => {
+    const result = applyZhCnCodeRules(text, {
+      providers: false,
+      endpointTokens: false,
+    })
+    for (const id of result.appliedRuleIds) applied.add(id)
+    return result.transformed
+  }
+  const fenced = transformFencedCodeBlocks(markdown, normalize)
+  const transformed = transformNonFencedText(fenced, normalize)
+  return { transformed, appliedRuleIds: [...applied].sort() }
+}
