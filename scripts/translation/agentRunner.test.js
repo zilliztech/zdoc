@@ -3790,6 +3790,7 @@ async function testZhCnReferenceApiTranslationLocalizesGlobalValues() {
       '',
       '```python',
       'client = MilvusClient(uri="https://inxx-xxxxxxxxxxxx.api.gcp-us-west1.zillizcloud.com:19530")',
+      'masked = "https://in03-************.api.gcp-us-west1.zillizcloud.com"',
       'client.create_import_jobs(region_id="aws-us-west-2")',
       '```',
       '',
@@ -3819,6 +3820,7 @@ async function testZhCnReferenceApiTranslationLocalizesGlobalValues() {
     assert.match(output, /^# 连接$/m)
     assert.match(output, /https:\/\/cloud\.zilliz\.com\.cn/)
     assert.match(output, /inxx-xxxxxxxxxxxx\.ali-cn-hangzhou\.vectordb\.zilliz\.com\.cn:19530/)
+    assert.match(output, /in03-\*+\.api\.ali-cn-hangzhou\.zillizcloud\.com/)
     assert.match(output, /region_id="ali-cn-hangzhou"/)
     assert.doesNotMatch(output, /aws-us-west-2|gcp-us-west1/)
     assert.match(output, /`YOUR_CLUSTER_ENDPOINT`/)

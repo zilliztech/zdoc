@@ -42,7 +42,7 @@ const {
   parseReferenceTranslationManifest,
 } = loadTypeScript('../../packages/docs-tooling/src/reference/translationManifest.ts')
 const { defaultReferenceManualForPath } = loadTypeScript('../../packages/docs-tooling/src/cli.ts')
-const { applyZhCnReferenceCodeLocale } = loadTypeScript('../../packages/docs-tooling/src/localized-docs/core/code-locale.ts')
+const { applyZhCnCodeLocale } = loadTypeScript('../../packages/docs-tooling/src/localized-docs/core/code-locale.ts')
 
 const DEFAULT_MANIFEST = 'tmp/translation-manifest.json'
 const DEFAULT_PROVIDER_RETRIES = 3
@@ -63,9 +63,10 @@ const DETERMINISTIC_ISSUE_TYPES = new Set(['mdx_structure', 'protected_content']
 
 // Chinese Reference translations are published from the Translation checkpoint,
 // not through a zh-CN publish-group, so the publication adapters never see
-// them. Normalize the finished page here, before validation and the write, so
-// the target hash and the reference-translations manifest reflect the localized
-// bytes. CLI and Guides content stay out: the CLI reference has its own zh-CN
+// them. Normalize the finished page here with the same whole-page pass the
+// Guides assembly uses, before validation and the write, so the target hash and
+// the reference-translations manifest reflect the localized bytes. CLI and
+// Guides content stay out: the CLI reference has its own zh-CN
 // publication lane, and the Guides home is normalized during Guides assembly.
 // The spec-generated REST reference is excluded too: its `export const specs`
 // block carries bilingual examples, and one of those samples may legitimately
@@ -1290,7 +1291,7 @@ async function processManifestItem({
       translatedChunks.join(''),
     ), { repairInvalidMdxEsmProse: true })
     if (isZhCnReferenceApiPage(item)) {
-      translatedContent = applyZhCnReferenceCodeLocale(translatedContent).transformed
+      translatedContent = applyZhCnCodeLocale(translatedContent).transformed
     }
     signal?.throwIfAborted()
     validationErrors = [...await validate(translatedContent)]

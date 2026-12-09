@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
 
-import { applyZhCnReferenceCodeLocale } from '../core/code-locale.ts'
+import { applyZhCnCodeLocale } from '../core/code-locale.ts'
 
 const sample = [
   '---',
@@ -22,43 +22,44 @@ const sample = [
   ')',
   '```',
   '',
-  '可选地域保持原样：`aws-us-west-2`、`gcp-us-west1`。',
+  '可选地域：`aws-us-west-2`。',
   '',
   '```json',
   '{"regions": ["aws-us-west-2", "gcp-us-west1"], "cloudId": "aws"}',
   '```',
 ].join('\n')
 
-describe('applyZhCnReferenceCodeLocale', () => {
-  it('localizes endpoint hosts, console links, and region assignments across fences and prose', () => {
-    const result = applyZhCnReferenceCodeLocale(sample)
+describe('applyZhCnCodeLocale for the Chinese Reference producer', () => {
+  it('localizes endpoint hosts, console links, region assignments, bare regions, and region arrays', () => {
+    const result = applyZhCnCodeLocale(sample)
 
     expect(result.appliedRuleIds).toEqual([
+      'zh-cn-bare-region',
       'zh-cn-console-domain',
       'zh-cn-endpoint-hosts',
       'zh-cn-endpoint-region',
-      'zh-cn-region-assignment',
+      'zh-cn-region-array',
     ])
     expect(result.transformed).toContain('`https://api.cloud.zilliz.com.cn`')
     expect(result.transformed).toContain('[Zilliz Cloud](https://cloud.zilliz.com.cn)')
     expect(result.transformed).toContain('inxx-xxxxxxxxxxxx.ali-cn-hangzhou.vectordb.zilliz.com.cn:19530')
     expect(result.transformed).toContain('region_id="ali-cn-hangzhou"')
     expect(result.transformed).toContain('url="https://api.cloud.zilliz.com.cn"')
+    expect(result.transformed).toContain('可选地域：`ali-cn-hangzhou`。')
+    expect(result.transformed).toContain('{"regions": ["ali-cn-hangzhou", "ali-cn-shanghai"], "cloudId": "aws"}')
   })
 
-  it('leaves placeholders, provider assignments, bare regions, and region arrays untouched', () => {
-    const result = applyZhCnReferenceCodeLocale(sample)
+  it('leaves endpoint placeholders and provider assignments untouched', () => {
+    const result = applyZhCnCodeLocale(sample)
 
     expect(result.transformed).toContain('YOUR_API_KEY')
     expect(result.transformed).toContain('placeholder_client = MilvusClient(uri=YOUR_CLUSTER_ENDPOINT)')
     expect(result.transformed).toContain('"cloudId": "aws"')
-    expect(result.transformed).toContain('可选地域保持原样：`aws-us-west-2`、`gcp-us-west1`。')
-    expect(result.transformed).toContain('{"regions": ["aws-us-west-2", "gcp-us-west1"], "cloudId": "aws"}')
   })
 
   it('is idempotent', () => {
-    const once = applyZhCnReferenceCodeLocale(sample)
-    const twice = applyZhCnReferenceCodeLocale(once.transformed)
+    const once = applyZhCnCodeLocale(sample)
+    const twice = applyZhCnCodeLocale(once.transformed)
 
     expect(twice.transformed).toBe(once.transformed)
     expect(twice.appliedRuleIds).toEqual([])
