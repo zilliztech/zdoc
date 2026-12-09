@@ -4203,6 +4203,7 @@ test('cloud-docs PR validation workflow policy rejects permission, queue, paths-
     [objectMutation(w => { step(w, 'validate', 'Check out exact PR head').with['persist-credentials'] = true }), 'exact immutable PR head'],
     [s => s.replace('test "$GITHUB_SHA" = "$SOURCE_SHA"', 'true'), 'immutable PR/SHA identities'],
     [s => s.replace('pnpm docs-tooling cloud-docs pr-check', 'pnpm docs-tooling cloud-docs check'), 'fail-closed invoke pnpm docs-tooling cloud-docs pr-check'],
+    [s => s.replace('--dev-root "$dev_site_root"', ''), 'dev-root from origin/dev'],
     [s => s.replace('exit "$status"', 'exit 0'), 'fail-closed invoke pnpm docs-tooling cloud-docs pr-check'],
     [objectMutation(w => { step(w, 'validate', 'Validate cloud-docs candidate')['continue-on-error'] = true }), 'fail-closed invoke pnpm docs-tooling cloud-docs pr-check'],
     [objectMutation(w => { step(w, 'validate', 'Upload dual-channel preview artifact').with['retention-days'] = 7 }), '14-day retention'],
