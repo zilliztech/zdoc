@@ -171,4 +171,24 @@ describe('table inline code', () => {
     expect(transformed).toContain('```md\n| 类型 | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` |\n```')
     expect(transformed).toContain('``https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530``')
   })
+
+  it('keeps column offsets valid when two spans on one row change length', () => {
+    const input = '| 类型 | `https://{project-id}.{region}.api.zillizcloud.com` | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` |'
+
+    const transformed = transformTableInlineCodeSpans(input, body => normalize(body).transformed)
+    expect(transformed).toBe(
+      '| 类型 | `https://{project-id}.{region}.api.cloud.zilliz.com.cn` | `https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530` |',
+    )
+  })
+
+  it('reads a table row that starts on a BOM-prefixed first line', () => {
+    const input = '\uFEFF| 类型 | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` |'
+
+    const spans = extractTableInlineCodeSpans(input)
+    expect(spans).toHaveLength(1)
+    expect(spans[0].startColumn).toBe(input.indexOf('https://'))
+    expect(transformTableInlineCodeSpans(input, body => normalize(body).transformed)).toBe(
+      '\uFEFF| 类型 | `https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530` |',
+    )
+  })
 })

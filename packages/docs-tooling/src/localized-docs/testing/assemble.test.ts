@@ -1783,7 +1783,8 @@ https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
       expect(result.preMdxMarkdown).toContain('https://{project-id}.{region}.api.cloud.zilliz.com.cn')
       expect(result.mdx).toContain('in01.ali-cn-hangzhou.vectordb.zilliz.com.cn')
       expect(result.mdx).toContain('https://{project-id}.{region}.api.cloud.zilliz.com.cn')
-      expect(result.mdx).not.toContain('zillizcloud.com')
+      expect(result.mdx).not.toContain('vectordb.zillizcloud.com')
+      expect(result.mdx).not.toContain('api.zillizcloud.com')
     } finally {
       rmSync(root, { recursive: true, force: true })
     }

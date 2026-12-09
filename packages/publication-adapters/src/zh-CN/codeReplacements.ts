@@ -394,9 +394,19 @@ export function extractTableInlineCodeSpans(markdown: string): TableInlineCodeSp
   const spans: TableInlineCodeSpan[] = [];
   for (let index = 0; index < lines.length; index += 1) {
     if (fenced[index]) continue;
-    const line = lines[index];
+    // Mirror extractFencedCodeBlocks: a leading BOM belongs to line 0 and is
+    // not part of the row, so keep span offsets relative to the raw line.
+    const bomOffset = index === 0 && lines[index].startsWith('\uFEFF') ? 1 : 0;
+    const line = bomOffset === 0 ? lines[index] : lines[index].slice(bomOffset);
     if (!TABLE_ROW_PREFIX.test(line) || !line.includes('`')) continue;
-    for (const span of inlineCodeSpansInLine(line)) spans.push({line: index + 1, ...span});
+    for (const span of inlineCodeSpansInLine(line)) {
+      spans.push({
+        line: index + 1,
+        startColumn: span.startColumn + bomOffset,
+        endColumn: span.endColumn + bomOffset,
+        body: span.body,
+      });
+    }
   }
   return spans;
 }
