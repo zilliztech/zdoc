@@ -1,7 +1,7 @@
 ---
 title: "Environment Isolation | BYOC"
 slug: /environment-isolation
-sidebar_label: "Environment Isolation"
+sidebar_label: "環境の分離"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
@@ -56,7 +56,7 @@ import Admonition from '@theme/Admonition';
 
 - 各クラスターはワークロード分離専用の compute/storage リソースを保有
 
-- 一元化された [monitoring](./metrics-alerts-reference) による運用管理の簡素化
+- 運用と管理を容易にする一元化された [monitoring](/docs/byoc/metrics-alerts-reference)
 
 ## 適切な分離戦略の選択\{#choosing-the-right-isolation-strategy}
 
@@ -72,4 +72,3 @@ import Admonition from '@theme/Admonition';
  → シンプルな **クラスターレベルの分離** を使用
 
 個別のご相談については、[Zilliz Cloud Support Team](https://support.zilliz.com/hc/en-us) までお問い合わせください。
-

@@ -88,7 +88,7 @@ import Procedures from '@site/src/components/Procedures';
 
     - **オブジェクトストレージ:** アーカイブまたは後での処理のためにログファイルを保存するには、バケットまたはコンテナを使用します。ログの書き込みに必要なアクセス権を備えた [Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) 統合を作成します。
 
-    - **HTTPS エンドポイント:** 処理システムにログを取り込むための受信サービスを使用します。サービスの HTTPS URL と認証の詳細を準備してから、[HTTPS エンドポイントとの統合](./integrate-with-https-endpoint) に従ってください。統合を作成すると、Zilliz Cloud は既存の受信側サービスに接続されますが、そのサービスが作成されたり、転送が開始されたりするわけではありません。
+    - **HTTPS エンドポイント:** ログを処理システムに取り込むための受信サービスを使用します。サービスの HTTPS URL と認証情報を準備し、[Integrate with an HTTPS Endpoint](/docs/byoc/integrate-with-https-endpoint) に従ってください。統合を作成すると Zilliz Cloud が既存の受信側に接続されますが、そのサービスは作成されず、転送も開始されません。
 
 ### 転送の設定\{#configure-forwarding}
 

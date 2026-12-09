@@ -1,9 +1,9 @@
 {
   "files": {
     "content/en/byoc/tutorials/architecture/best-practices/environment-isolation.md": {
-      "sourceHash": "286a86b0d9771695aac5802b4e697f4eee30abc18680f5b3e2e4b08b2d44c145",
+      "sourceHash": "ff44170629d86aea81f038867109c47c76adcd667d5aad81fe1ed194eabf6ac7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/architecture/best-practices/environment-isolation.md",
-      "translatedAt": "2026-08-25T16:02:32.157Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/architecture/best-practices/multi-stage-reranking.md": {
       "sourceHash": "9679ecca8e094333fa386d796a4fceb0449ca70a77ca32f5d142a8eea9b8eb08",
@@ -971,9 +971,9 @@
       "translatedAt": "2026-10-27T03:55:25.719Z"
     },
     "content/en/byoc/tutorials/get-started/select-zilliz-cloud-service-plans.md": {
-      "sourceHash": "6e6c850c605b5502422b9359c7c17025ec1642bd86a270bd8793a4dce24b712e",
+      "sourceHash": "36d28a2e3ee0d369d93c38568a528bf610acc5da9e64fec7e50ed03a4a304d1e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "translatedAt": "2026-11-30T15:01:58.359Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/access-control/access-control-overview.md": {
       "sourceHash": "9688041d3b8662f13246d4d6521747be316eb1bbde674c3c1abf0814dff65bd1",
@@ -1021,9 +1021,9 @@
       "translatedAt": "2026-11-26T11:42:55.972Z"
     },
     "content/en/byoc/tutorials/management/access-logs/configure-access-logs.md": {
-      "sourceHash": "60ec9769c9f42209b245034fd20b8be763e169a3b38d271bc973ca5a2a9a8232",
+      "sourceHash": "cd67ee520ec81fe1027a42ba674a02bf7eacb7d0ec04af7b9e788f0e585b2705",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-logs/configure-access-logs.md",
-      "translatedAt": "2026-11-26T11:42:55.972Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/auditing/audit-logs-ref.md": {
       "sourceHash": "67c7595c6e94dfdad6f3973df9ef4ec6a94b81e7e4cbeda6865962756c6c79af",
@@ -1031,14 +1031,14 @@
       "translatedAt": "2026-11-18T12:31:16.860Z"
     },
     "content/en/byoc/tutorials/management/auditing/audit-logs.md": {
-      "sourceHash": "88d7068019fd5cda612127636d23bcb6fe4f16eac538401bd865d60dd1e1754c",
+      "sourceHash": "d948d975b8475ce886d530fe33de6a8733fdfbfd4fe8737bcca8aa25af957dc5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/auditing/audit-logs.md",
-      "translatedAt": "2026-11-23T11:43:48.679Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/auditing/view-activities.md": {
-      "sourceHash": "43d0ec03085993d4c86614adb8af27617b586aa90815e571bafd7619d49e53b1",
+      "sourceHash": "c581759b398a6cc3e3cf871ba5dd4e7c9cb99106ae1ff488c875fa565f5d5988",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/auditing/view-activities.md",
-      "translatedAt": "2026-11-23T11:43:48.679Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/authentication/cluster-credentials.md": {
       "sourceHash": "26b0f49c69e781e1520b1d78a60496a0e1f6aeec51f84d09d2795cb6cc10fb8c",
@@ -1091,9 +1091,9 @@
       "translatedAt": "2026-09-19T13:58:15.656Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/advance-pay.md": {
-      "sourceHash": "0891caf268d559882e16ce8f1c58729dab774121af159422c93b1bad94266e4d",
+      "sourceHash": "6288c76073a239967a85b0173ffbdb137e18ece05ffa556aae10259b8d3178ae",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/advance-pay.md",
-      "translatedAt": "2026-09-19T13:58:15.656Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/credits.md": {
       "sourceHash": "df34afa864e55f107faee440e77bd1615530c656bb2fd2e9550db3293df5f92d",
@@ -1131,9 +1131,9 @@
       "translatedAt": "2026-10-28T02:47:20.007Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md": {
-      "sourceHash": "4ec3cccddc4fe7b5b5e23043737dc23f6709af4d04126b9481792e19f57fa9fe",
+      "sourceHash": "2ba098109509fadfa6e007bf82527bf4a1bebe271adb0a9b008b7c3fe613ac71",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md",
-      "translatedAt": "2026-09-19T13:58:15.656Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/billing-management/understand-byoc-billing.md": {
       "sourceHash": "213b5fcd5ab5f859ce0a2f265d54e89412995b0f08eeaaac98628af68713ba68",
@@ -1226,9 +1226,9 @@
       "translatedAt": "2026-11-10T13:08:08.036Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/monitor-global-cluster.md": {
-      "sourceHash": "80dc2ad60f33e390cb810c8975ae1f6f75dc49dd236b6b9862df466fa908f621",
+      "sourceHash": "d043df48b30d2e4e06884cf8e8e7bd17debbe7f46130985f1a8028d4e9c61a5e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/global-cluster/monitor-global-cluster.md",
-      "translatedAt": "2026-10-26T11:53:44.014Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/scale-global-cluster.md": {
       "sourceHash": "31486de0e9f0768b9fcf31f628dde2c4f3cad2a13f1468bf80dfd038d7f3f196",
@@ -1266,9 +1266,9 @@
       "translatedAt": "2026-12-07T12:38:28.524Z"
     },
     "content/en/byoc/tutorials/management/cmek/aws-kms.md": {
-      "sourceHash": "529dd815ddd01fe597cf8dba2edfaeb64ed63f8b13b9fdcab8f303381e52bed1",
+      "sourceHash": "f68c95bd4e5f0199286a8eb5e5641104700e77912d01605b2151f1b7ce79cbda",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/aws-kms.md",
-      "translatedAt": "2026-11-11T04:48:46.318Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/cmek/cmek.md": {
       "sourceHash": "0287eeee6847162f8e84dda065d99259322077a77b53d77c00e6f89dd7e533c8",
@@ -1376,34 +1376,34 @@
       "translatedAt": "2026-12-07T12:38:28.524Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/manage-notification-channels.md": {
-      "sourceHash": "8fd6fe449bb9df09755dc667290d479ca77cd0ac1615cecd604e9c7bbaeda12f",
+      "sourceHash": "614740a8fefbf10bac26da747a194994a6d891e5112e2df8d6a9dbb5e54e83eb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/metrics-alerts/manage-notification-channels.md",
-      "translatedAt": "2026-11-10T13:08:08.036Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/manage-organization-alerts.md": {
-      "sourceHash": "1d4b33418b08a812d4e5255778a9def8652d08c93760c6a8b7a3d8e68262e653",
+      "sourceHash": "de83bff8d142889b06677d3fc9eca917f156bf21059624e78252aeed8e7c5498",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/metrics-alerts/manage-organization-alerts.md",
-      "translatedAt": "2026-11-10T13:08:08.036Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/manage-project-alerts.md": {
-      "sourceHash": "f909af67b272b12ebdf4ee6e92e301b4256ecc9876c685f305d1e8b4cf751335",
+      "sourceHash": "14ea65b81fa6870649f5aa2acaade453c1d69665151c7211b0c05b2c19ec8169",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/metrics-alerts/manage-project-alerts.md",
-      "translatedAt": "2026-11-10T13:08:08.036Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/metrics-alerts-reference.md": {
-      "sourceHash": "b192592106ec2dd4e40c9dc74f6071599aceb6f19c837f2dd5f15f34e28c6520",
+      "sourceHash": "34ddff19a39d1ab6474cecc127b865af30c1bbbd25753352c06229d9f20e98a2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
-      "translatedAt": "2026-11-30T15:22:54.453Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md": {
-      "sourceHash": "ab29b8fc647c76b36bac5ec190c984dbacb2c7ee9277ead2f2d9583fd0998070",
+      "sourceHash": "3aa2be4f631cf8b944dcb5dc9808bd52e27bb60c8e5aed9b781a22a3aa7e1800",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md",
-      "translatedAt": "2026-11-23T11:43:48.679Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md": {
-      "sourceHash": "4e61c8786e297478d4c06dc0623dc784ae520a07de7637c97ee749b1e56c42ba",
+      "sourceHash": "8b9d71864a95a73d9249405c2dc2dd34b476297dc5427d58798c42d21d86fc07",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
-      "translatedAt": "2026-11-30T15:22:54.453Z"
+      "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/view-cluster-metric-charts.md": {
       "sourceHash": "77ac9fa35a729e658ee5b07fd910c7854d95e3993440fe6d659c01467034bdfc",

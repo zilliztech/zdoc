@@ -40,9 +40,8 @@ Zilliz Cloud では、クレジットカードの追加や AWS Marketplace で�
 
 ## Advance Pay 残高のモニタリングを設定する\{#set-monitor-for-advance-pay-balance}
 
-デフォルトでは、advance pay 残高のモニタリングは無効になっています。ただし、有効にすることで、Advance Pay 残高がモニタリング条件で指定した金額を下回ったときに通知を受け取ることができます。詳細については、[Organization アラートの管理](./manage-organization-alerts) を参照してください。 
+デフォルトでは、Advance Pay 残高のモニタリングは無効になっています。ただし、モニタリングを有効にすると、監視条件で指定した金額を Advance Pay 残高が下回ったときに通知を受け取ることができます。詳細については、[組織アラートの管理](/docs/byoc/manage-organization-alerts) を参照してください。 
 
 ## Advance Pay の資金を払い戻す\{#refund-advance-pay-funds}
 
 現在、Zilliz Cloud は Web コンソールでの払い戻しをサポートしていません。払い戻しを受けるには、Zilliz Cloud の[サポートポータル](https://support.zilliz.com/hc/en-us)からお問い合わせのうえ、リクエストを送信してください。
-

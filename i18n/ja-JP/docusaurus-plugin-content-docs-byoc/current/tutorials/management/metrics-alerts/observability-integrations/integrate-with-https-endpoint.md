@@ -1,25 +1,23 @@
 ---
 title: "HTTPS Endpoint と連携する | BYOC"
 slug: /integrate-with-https-endpoint
-sidebar_label: "HTTPS Endpoint と連携する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のログを既存の監視システムまたはセキュリティシステムで分析するには、転送先として HTTPS Endpoint 連携を構成します。たとえば、調査のために監査ログをセキュリティシステムへ送信したり、トラブルシューティングのためにアクセスログとスローログを監視システムへ送信したりできます。 | BYOC"
 type: origin
-token: OeMhwPg82iCzGskj1sLcQgAZndg
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-integrate-with-https-endpoint
+sidebar_label: "HTTPS Endpoint と連携する"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-https-endpoint/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # HTTPS Endpoint と連携する

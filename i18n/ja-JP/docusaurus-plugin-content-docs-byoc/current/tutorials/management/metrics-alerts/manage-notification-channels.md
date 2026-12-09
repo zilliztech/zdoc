@@ -1,23 +1,22 @@
 ---
 title: "通知チャネルの管理 | BYOC"
 slug: /manage-notification-channels
-sidebar_label: "通知チャネルの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のアラート通知により、クラスター内で発生するイベントを把握できます。デフォルトでは、これらの通知は指定されたユーザーのメールアドレスに送信されますが、Webhook を使用してカスタム通知チャネルを設定し、より統合されたイベント駆動型の通知を行うこともできます。このガイドでは、アラート通知チャネルを設定する手順について説明します。 | BYOC"
 type: origin
-token: ARpTwYXlIi7ZLtkEHx5ciUK6nuc
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-manage-notification-channels
+sidebar_label: "通知チャネルの管理"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-notification-channels/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 通知チャネルの管理
@@ -244,7 +243,7 @@ WeCom のアラート通知を設定する手順は以下のとおりです。
 
 <Procedures>
 
-1. WeCom グループでグループボットを作成します。詳しい手順については、[グループボットの作成](https://open.work.weixin.qq.com/help2/pc/14931?person_id=1&searchData=#%E4%BA%8C%E3%80%81%E7%BE%A4%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%B7%BB%E5%8A%A0%E5%85%A5%E5%8F%A3) を参照してください。 
+1. WeCom グループでグループボットを作成します。詳しい手順については、[グループボットの作成](https://open.work.weixin.qq.com/help2/pc/14931?person_id=1&searchData=#%E4%BA%8C%E3%80%81%E7%BE%A4%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%B7%BB%E5%8A%A0%E5%85%A5%E5%8F%A3) を参照してください。
 
     <Admonition type="info" title="Notes">
 
@@ -254,7 +253,7 @@ WeCom のアラート通知を設定する手順は以下のとおりです。
 
 1. 作成したボットの情報を確認し、該当するボットの Webhook URL を取得します。詳しい手順については、[グループボットの Webhook アドレスの取得](https://open.work.weixin.qq.com/help2/pc/14931?person_id=1&searchData=#%E4%BA%94%E3%80%81%E7%BE%A4%E6%9C%BA%E5%99%A8%E4%BA%BAWebhook%E5%9C%B0%E5%9D%80) を参照してください。
 
-1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/signup) にログインし、WeCom アラートチャネルを設定します。 
+1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/signup) にログインし、WeCom 通知チャネルを設定します。
 
     1. 組織またはプロジェクトのアラートページにある **Alert Settings** タブに移動します。
 
@@ -285,16 +284,16 @@ DingTalk のアラート通知を設定する手順は以下のとおりです�
     <Admonition type="info" title="Notes">
 
     カスタムボットを設定する際は、**Security Setting** で **Custom Keywords** を指定します。
-    
+
     - **Test**: 接続テスト用のアラート通知を受信します。
-    
+
     - **Alert**: 実際のイベントに関するアラート通知を受信します。
 
     </Admonition>
 
 1. 作成したボットの情報を確認し、該当するボットの Webhook URL を取得します。詳しい手順については、[カスタムボットの Webhook アドレスの取得](https://open.dingtalk.com/document/orgapp/obtain-the-webhook-address-of-a-custom-robot) を参照してください。
 
-1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/signup) にログインし、DingTalk アラートチャネルを設定します。 
+1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/signup) にログインし、DingTalk 通知チャネルを設定します。
 
     1. 組織またはプロジェクトのアラートページにある **Alert Settings** タブに移動します。
 

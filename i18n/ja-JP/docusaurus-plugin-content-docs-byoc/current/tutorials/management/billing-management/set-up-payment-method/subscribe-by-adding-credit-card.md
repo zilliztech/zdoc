@@ -126,7 +126,7 @@ Marketplace subscription の詳細については、[Marketplace Subscription](.
 
 ## クレジットカード有効期限のモニタリングを設定する\{#set-monitor-for-credit-card-expiration}
 
-デフォルトでは、クレジットカードの有効期限のモニタリングは無効になっています。ただし、有効にすることで、クレジットカードの有効期限が 7 日後または 30 日後に切れる場合に通知を受け取ることができます。詳細については、[Manage Organization Alerts](./manage-organization-alerts) を参照してください。 
+デフォルトでは、クレジットカードの有効期限のモニタリングは無効になっています。ただし、有効にすると、クレジットカードの有効期限が 7 日後または 30 日後に切れる場合に通知を受け取ることができます。詳細については、[Manage Organization Alerts](/docs/byoc/manage-organization-alerts) を参照してください。 
 
 ## クレジットカードを削除する\{#remove-credit-card}
 

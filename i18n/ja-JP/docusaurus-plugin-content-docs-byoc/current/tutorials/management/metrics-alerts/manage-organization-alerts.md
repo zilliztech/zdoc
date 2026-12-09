@@ -1,25 +1,22 @@
 ---
 title: "組織アラートの管理 | BYOC"
 slug: /manage-organization-alerts
-sidebar_label: "組織アラートの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "組織アラートは、Zilliz Cloud 組織全体の課金およびアカウント関連のメトリクスを監視します。クラスターのパフォーマンスに焦点を当てるプロジェクトアラートとは異なり、組織アラートはクレジット残高、支払い方法、使用パターンを追跡し、サービスの継続性を確保して予期しない課金問題を防止するのに役立ちます。クレジットの枯渇、支払いの失敗、使用量の閾値に関するタイムリーな通知を受け取ることで、アカウントの健全性を把握し、サービスの中断を回避できます。 | BYOC"
 type: origin
-token: UPg7wiU71ioeELk8I8KcLDYqncb
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-manage-organization-alerts
+sidebar_label: "組織アラートの管理"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-organization-alerts/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 組織アラートの管理

@@ -105,13 +105,13 @@ BYOC を選択した場合、プランをさらに選択する必要はありま
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><a href="./metrics-alerts-reference">メトリクスとアラート</a></p></td>
+     <td><p><a href="/docs/byoc/metrics-alerts-reference">メトリクスとアラート</a></p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p>可観測性インテグレーション（<a href="./integrate-with-datadog">Datadog</a>、<a href="./prometheus-monitoring">Prometheus</a>）</p></td>
+     <td><p>オブザーバビリティ統合（<a href="/docs/byoc/integrate-with-datadog">Datadog</a>、<a href="/docs/byoc/prometheus-monitoring">Prometheus</a>）</p></td>
      <td><p>❌</p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
@@ -195,4 +195,3 @@ BYOC を選択した場合、プランをさらに選択する必要はありま
      <td><p>✅</p></td>
    </tr>
 </table>
-

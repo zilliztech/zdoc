@@ -82,4 +82,4 @@ import Admonition from '@theme/Admonition';
 
 ## クラスターメトリクスとアラート\{#cluster-metrics-and-alerts}
 
-グローバルクラスター内の各クラスター（プライマリクラスターとセカンダリクラスターの両方）は、通常の Dedicated クラスターと同じメトリクスを公開します。これらのメトリクスはクラスター詳細ページで確認でき、これらのメトリクスに対するアラートを作成したり、外部監視システムにエクスポートしたりできます。詳細については、[Metrics Reference](./metrics-alerts-reference) を参照してください。
+グローバルクラスター内の各クラスター（プライマリとセカンダリの両方）は、通常の Dedicated クラスターと同じメトリクスを公開します。これらのメトリクスは、クラスターの詳細ページで表示したり、メトリクスに対するアラートを作成したり、外部監視システムにエクスポートしたりできます。詳細については、[Metrics Reference](/docs/byoc/metrics-alerts-reference) を参照してください。

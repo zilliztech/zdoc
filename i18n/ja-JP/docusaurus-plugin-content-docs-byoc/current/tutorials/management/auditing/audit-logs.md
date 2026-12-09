@@ -41,7 +41,7 @@ VectorDB 監査ログを使用すると、検索、クエリ、コレクショ�
     | 転送先 | 準備するもの |
     | --- | --- |
     | オブジェクトストレージ | ログを保持するためのバケットまたはコンテナと、そのプロジェクト統合です。[Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) の設定手順に従ってください。 |
-    | HTTPS エンドポイント | HTTPS 経由でログを受け付けるサービス、および URL と認証設定を構成した統合です。サービスを準備して統合をテストするには、[HTTPS エンドポイント統合](./integrate-with-https-endpoint) の手順に従ってください。 |
+    | HTTPS エンドポイント | HTTPS 経由でログを受け付けるサービス、およびその URL と認証設定を含む統合です。サービスを準備し、統合をテストするには、[Integrate with an HTTPS Endpoint](/docs/byoc/integrate-with-https-endpoint) に従ってください。 |
 
 <Admonition type="info" title="Notes">
 
