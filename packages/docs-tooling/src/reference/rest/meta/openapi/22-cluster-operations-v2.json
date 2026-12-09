@@ -948,13 +948,13 @@
                   },
                   "keyIdentifier": {
                     "type": "string",
-                    "description": "The key identifier for encryption in BYOC clusters.",
+                    "description": "Identifier of the customer-managed encryption key (CMEK) used by the cluster.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "BYOC 集群加密的密钥标识符。"
+                        "description": "集群使用的客户托管加密密钥（CMEK）标识符。"
                       },
                       "ja-JP": {
-                        "description": "BYOC クラスターでの暗号化に使用するキー識別子。"
+                        "description": "クラスターで使用されるカスタマー管理暗号化キー（CMEK）の識別子。"
                       }
                     }
                   },
