@@ -293,6 +293,10 @@ export schema='{
 </TabItem>
 </Tabs>
 
+<Admonition type="info" icon="📘" title="Notes">
+
+</Admonition>
+
 ## （可选）创建索引参数\{#optional-set-index-parameters}
 
 通过为指定字段创建索引，可以加速针对该字段的搜索。索引决定了 Zilliz Cloud 如何为 Collection 中的数据排序。以下示例中展示了如何通过调整 `metric_type` 和 `index_type` 这两个参数来选择合适的相似度类型和索引类型。
