@@ -257,7 +257,7 @@ uri = "next"
     expect(md).toContain('  - 候选建议：`合并后的新译文。`')
   })
 
-  it('uses explicit applied labels when todos have autoApplied drafted or removed', () => {
+  it('renders symmetric 4-line labels across drafted, promoted-section, removed, and verbatim-preserved todos', () => {
     const md = renderPrBody({
       pageId: 'bitmap-index-type',
       mode: 'incremental',
@@ -276,12 +276,23 @@ uri = "next"
           kind: 'ambiguous-merge',
           sectionAnchor: '__h1__',
           autoApplied: 'drafted',
-          title: '英文合并段落，工具已自动起草合并译文，请复核',
+          title: '英文合并段落，工具已按最新英文自动起草合并译文，请复核',
           details: '工具已自动起草。',
           enBefore: 'Old P1\n\nOld P2',
           enAfter: 'New P1',
           zhCurrent: '旧中文一\n\n旧中文二',
           zhCandidate: '更新后的中文。',
+        },
+        {
+          id: 'section-promoted:usage-notes',
+          kind: 'ambiguous-split',
+          sectionAnchor: 'usage-notes',
+          autoApplied: 'drafted',
+          title: '英文已将小节 usage-notes 晋升/重排至新位置，工具已按最新英文重新起草，请复核',
+          details: '工具已重新起草整节。',
+          enBefore: 'Old usage notes',
+          enAfter: 'New usage notes',
+          zhCurrent: '旧版使用须知。',
         },
         {
           id: 'en-deleted:2',
@@ -294,12 +305,24 @@ uri = "next"
           enAfter: '',
           zhCurrent: '旧概览正文。',
         },
+        {
+          id: 'manual-zh-conflict:3',
+          kind: 'manual-zh-conflict',
+          sectionAnchor: 'basic-setup',
+          title: '人工修订与英文更新重叠，已保留中文原文待合并',
+          details: '存在人工修订。',
+          enBefore: 'Old setup',
+          enAfter: 'New setup',
+          zhCurrent: '人工修订过的设置说明。',
+        },
       ],
     })
 
     expect(md).toContain('  - 原中文：\n    旧中文一')
     expect(md).toContain('  - 更新后中文（已写入）：`更新后的中文。`')
-    expect(md).toContain('  - 原中文（已同步删除）：`旧概览正文。`')
+    expect(md).toContain('  - 更新后中文：（已按最新英文重新起草并写入，详见 Files changed）')
+    expect(md).toContain('  - 原中文：`旧概览正文。`\n  - 更新后中文：（已同步删除）')
+    expect(md).toContain('  - 原中文：`人工修订过的设置说明。`\n  - 更新后中文：（未自动改写，已逐字保留，请按需人工调整）')
     expect(md).not.toContain('候选建议')
   })
 })
