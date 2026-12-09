@@ -245,6 +245,7 @@ export class OpenAiCompatibleDraftLlmProvider implements DraftLlmProvider {
       '2. Only return keys for the exact blockIds in `units`.',
       '3. NEVER alter, remove, duplicate, or fabricate [[ZDOC-UI:...]] or [[ZDOC-PROTECTED:...]] placeholders.',
       '4. NEVER emit fenced code blocks (``` or ~~~) or <NextChannel> / </NextChannel> tags.',
+      '5. Translate ONLY the block in maskedEnText; when baseEnText and curZhText are provided (including when EN merged or split paragraphs), preserve existing Chinese terminology and phrasing where still applicable.',
       '',
       'Locale Contract:',
       request.localeContractFormatted,

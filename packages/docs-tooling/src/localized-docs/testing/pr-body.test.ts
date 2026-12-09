@@ -213,4 +213,47 @@ uri = "next"
     expect(next).toContain('uri = "next"')
     expect(next).not.toContain('uri = "current"')
   })
+
+  it('renders en-deleted todo with explicit deleted marker and zhCandidate for auto-drafted merge', () => {
+    const md = renderPrBody({
+      pageId: 'basic-filtering-operators',
+      mode: 'incremental',
+      enBaseVersion: { devCommit: '1'.repeat(40) },
+      enNewVersion: { devCommit: '2'.repeat(40), summary: 'Prod 与 UAT 通道均有更新' },
+      sectionChanges: [],
+      autoChecks: {
+        untouchedBytePreserved: true,
+        codeProtectionPassed: true,
+        localeContractPassed: true,
+        mdxAndChannelPassed: true,
+      },
+      reviewTodos: [
+        {
+          id: 'en-deleted:1',
+          kind: 'en-deleted',
+          sectionAnchor: 'range-operators',
+          title: '英文已删除该段落，请确认中文是否同步删除',
+          details: '英文已删除以下段落。',
+          enBefore: 'This is useful when you want to check for membership.',
+          enAfter: '',
+          zhCurrent: '需要检查某个值是否属于值列表时，这种方法非常有用。',
+        },
+        {
+          id: 'ambiguous-merge:2',
+          kind: 'ambiguous-merge',
+          sectionAnchor: 'vector-null',
+          title: '英文合并段落，工具已自动起草合并译文，请复核',
+          details: '工具已自动起草。',
+          enBefore: 'P1\n\nP2',
+          enAfter: 'Merged',
+          zhCurrent: '旧一\n\n旧二',
+          zhCandidate: '合并后的新译文。',
+        },
+      ],
+    })
+
+    expect(md).toContain('（`en-deleted` · `#range-operators`）')
+    expect(md).toContain('  - 英文改后：（已删除）')
+    expect(md).toContain('  - 候选建议：`合并后的新译文。`')
+  })
 })
