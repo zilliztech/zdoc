@@ -1426,6 +1426,60 @@ publish:
       expect(gateRes.gateViolations?.some(v => v.includes('EMPTY_ADMONITION_BLOCK'))).toBe(true)
     }
   })
+
+  it('auto-drafts clean 2->1 merge behind an unchanged table and hydrates todo.zhCandidate', async () => {
+    const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
+    const baseEnRaw = `---\ntitle: "Filtering"\n---\n\n# Filtering\n\n## Vector NULL\\{#vector-null}\n\nLead-in paragraph.\n\n| Expr | Hits |\n| --- | --- |\n| a | 1 |\n\nFirst trailing paragraph.\n\nSecond trailing paragraph.\n`
+    const newEnRaw = `---\ntitle: "Filtering"\n---\n\n# Filtering\n\n## Vector NULL\\{#vector-null}\n\nLead-in paragraph.\n\n| Expr | Hits |\n| --- | --- |\n| a | 1 |\n\nMerged single trailing paragraph.\n`
+    const curZhRaw = `# 过滤\n\n## 向量 NULL\\{#vector-null}\n\n导语段落。\n\n| 表达式 | 命中 |\n| --- | --- |\n| a | 1 |\n\n第一段结尾说明。\n\n第二段结尾说明。\n`
+
+    const baseEn = makeEnSnapshot(baseEnRaw, 'basic-filtering-operators', 'a'.repeat(40))
+    const newEn = makeEnSnapshot(newEnRaw, 'basic-filtering-operators', 'b'.repeat(40))
+    const baseline = makeBaseline('basic-filtering-operators', baseEn, curZhRaw)
+
+    const seenUnits: DraftLlmRequest['units'][number][] = []
+    const provider = new FakeDraftLlmProvider({
+      responder: unit => {
+        seenUnits.push(unit)
+        return '合并后的精简结尾说明。'
+      },
+    })
+
+    const res = await executeDraftEngine({
+      pageId: 'basic-filtering-operators',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'incremental',
+        en_source: { manual: 'guides', shared_page: 'basic-filtering-operators' },
+        publish: [{ manual: 'guides', path: 'tutorials/basic-filtering-operators' }],
+      },
+      curZh: {
+        hasSourceMd: true,
+        sourceMdText: curZhRaw,
+        hasBaselineJson: true,
+        baseline,
+        lifecycleState: 'ready',
+      },
+      newEn,
+      baseEn,
+      llmProvider: provider,
+      contractSupport,
+    })
+
+    expect(res.status).toBe('drafted')
+    if (res.status !== 'drafted') return
+    expect(seenUnits).toHaveLength(1)
+    expect(seenUnits[0].baseEnText).toContain('First trailing paragraph.')
+    expect(seenUnits[0].baseEnText).toContain('Second trailing paragraph.')
+    expect(seenUnits[0].curZhText).toContain('第一段结尾说明。')
+    expect(seenUnits[0].curZhText).toContain('第二段结尾说明。')
+    expect(res.candidateSourceMd).toContain('| 表达式 | 命中 |')
+    expect(res.candidateSourceMd).toContain('合并后的精简结尾说明。')
+    expect(res.candidateSourceMd).not.toContain('第一段结尾说明。')
+    const todo = res.todos.find(t => t.sectionAnchor === 'vector-null')!
+    expect(todo.kind).toBe('ambiguous-merge')
+    expect(todo.zhCandidate).toBe('合并后的精简结尾说明。')
+  })
 })
 
 function joinPath(...parts: string[]): string {

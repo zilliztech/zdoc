@@ -361,6 +361,8 @@ export function renderPrBody(input: PrBodyInput): string {
       }
       if (todo.enAfter !== undefined && todo.enAfter.trim()) {
         lines.push(formatIndentedEvidence('英文改后', todo.enAfter))
+      } else if (todo.kind === 'en-deleted') {
+        lines.push('  - 英文改后：（已删除）')
       }
       if (todo.zhCurrent !== undefined && todo.zhCurrent.trim()) {
         lines.push(formatIndentedEvidence('当前中文', todo.zhCurrent))

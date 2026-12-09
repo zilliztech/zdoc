@@ -943,14 +943,16 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
       maskedByBlockId.set(block.id, masked.result)
       rawEnByBlockId.set(block.id, newEnBlock.raw)
 
+      const baseEnText = block.contextBaseEnRaw ?? block.baseEn?.raw
+      const curZhText = block.contextCurZhRaw ?? block.curZh?.raw
       llmUnits.push({
         blockId: block.id,
         sectionAnchor: sec.anchor,
         blockKind: block.kind,
         channel: block.channel,
         maskedEnText: masked.result.maskedText,
-        ...(block.baseEn ? { baseEnText: block.baseEn.raw } : {}),
-        ...(block.curZh ? { curZhText: block.curZh.raw } : {}),
+        ...(baseEnText ? { baseEnText } : {}),
+        ...(curZhText ? { curZhText } : {}),
         ...(block.adjacentZhBefore ? { adjacentZhBefore: block.adjacentZhBefore } : {}),
         ...(block.adjacentZhAfter ? { adjacentZhAfter: block.adjacentZhAfter } : {}),
         expectedPlaceholders: masked.result.orderedTokens,
@@ -1260,10 +1262,14 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
 
   // 10b. Mirror newly introduced EN Amazon S3 images to Aliyun OSS before baseline hashing
   let finalCandidateSourceMd = candidateSourceMd
+  const mirroredImageMap = new Map<string, string>()
   if (input.imageMirror) {
     try {
       const mirrored = await input.imageMirror.mirrorMarkdownImages(candidateSourceMd)
       finalCandidateSourceMd = mirrored.markdown
+      for (const rec of mirrored.mirrored) {
+        mirroredImageMap.set(rec.sourceUrl, rec.targetUrl)
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
       return {
@@ -1393,8 +1399,28 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     }
   }
 
+  const hydratedDiffTodos: ReviewTodo[] = diff.todos.map(todo => {
+    if (!todo.restructuredBlockIds || todo.restructuredBlockIds.length === 0) {
+      return todo
+    }
+    const candidateParts = todo.restructuredBlockIds
+      .map(id => restoredByBlockId.get(id))
+      .filter((text): text is string => Boolean(text && text.trim()))
+    if (candidateParts.length === 0) {
+      return todo
+    }
+    let zhCandidate = candidateParts.join('\n\n')
+    for (const [sourceUrl, targetUrl] of mirroredImageMap.entries()) {
+      zhCandidate = zhCandidate.split(sourceUrl).join(targetUrl)
+    }
+    return {
+      ...todo,
+      zhCandidate,
+    }
+  })
+
   const allTodos: ReviewTodo[] = [
-    ...diff.todos,
+    ...hydratedDiffTodos,
     ...codeSyncResults.flatMap(r => (r.todo ? [r.todo] : [])),
     ...extraTodos,
   ]
