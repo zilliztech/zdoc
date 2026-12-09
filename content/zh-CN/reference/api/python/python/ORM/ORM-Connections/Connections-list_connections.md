@@ -60,7 +60,7 @@ list_connections()
 from pymilvus import connections
 
 connections.connect(
-    uri='https://in01-**************.ali-cn-hangzhou.vectordb-uat3.zillizcloud.com:19531',
+    uri='https://in01-**************.ali-cn-hangzhou.vectordb-uat3.zilliz.com.cn:19531',
     token='admin:zilliz@123'
 )
 connections.list_connections()

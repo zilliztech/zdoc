@@ -56,7 +56,7 @@ add_connection(
 
     - **uri** (*string*) -
 
-        Zilliz Cloud 集群的 URI。例如：**https://in01-&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;.ali-cn-hangzhou.vectordb-uat3.zillizcloud.com:19540**.
+        Zilliz Cloud 集群的 URI。例如：**https://in01-&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;.ali-cn-hangzhou.vectordb-uat3.zilliz.com.cn:19540**.
 
     - **host** (*string*) -
 
@@ -131,9 +131,9 @@ None
 ```python
 from pymilvus import connections
 
-SERVERLESS_ENDPOINT = "https://in03-************.api.ali-cn-hangzhou.zillizcloud.com"
+SERVERLESS_ENDPOINT = "https://in03-************.ali-cn-hangzhou.vectordb.zilliz.com.cn"
 SERVERLESS_TOKEN = "db_admin:************"
-DEDICATED_ENDPOINT = "https://in03-************.api.ali-cn-hangzhou.zillizcloud.com:19541"
+DEDICATED_ENDPOINT = "https://in03-************.ali-cn-hangzhou.vectordb.zilliz.com.cn:19541"
 DEDICATED_USER = "db_admin"
 DEDICATED_PASS = "*****************"
 

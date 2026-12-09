@@ -3437,7 +3437,7 @@
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-Client/v2-Client-MilvusClientV2.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "ab3aa31e8e4979c8570b2b080ff3e8a9f5875bd9454d9893f1ae7534520510f6",
-      "targetHash": "ac3d826e9d5876feb7168cfd841fa4175a12284668dbfe0efc989557f4caf2e3",
+      "targetHash": "d08def0cb94f76576469391be930091ed7977880d41921088581942752c8dfe0",
       "status": "translated"
     },
     {
@@ -9329,7 +9329,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-Connections/Connections-add_connection.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "53dd61ef45a6bd149dd760cdc0a6293b4f48b695afccc1952e8ab76854008f5c",
-      "targetHash": "5b16431e9bc7243db8c61a5c7d31b4de576eb60d12369b6ae24dfbc07016f921",
+      "targetHash": "bf67ff2e4a9037a65f8901cba7992738ba45e1b1afa61c6c0d948a2cbac139f6",
       "status": "translated"
     },
     {
@@ -9338,7 +9338,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-Connections/Connections-connect.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "7109eff656e9886425526c669839d15c73247affcd20fc90fbaf5c9055874a72",
-      "targetHash": "61b938b2059e1357f4476bb8a414adc5bb346f4a65215146cfa93c6edebe48d3",
+      "targetHash": "348917c89ad147ccebd89230690ffe428df1cacb5efc4ae16e87d581f9f84086",
       "status": "translated"
     },
     {
@@ -9374,7 +9374,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-Connections/Connections-list_connections.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "0e4d408fa3b43c4350f14846be72f162465bba377aef6902eac64e97dce961d3",
-      "targetHash": "2fa8987a2114faa96773fa6e7f019491f0c5cbec58fbe558705fcb47393f2b83",
+      "targetHash": "693661cf46cd95656ce8fc3de37e7ea981b953443ab06d6f905691bc99574268",
       "status": "translated"
     },
     {
