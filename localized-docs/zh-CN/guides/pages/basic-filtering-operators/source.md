@@ -523,8 +523,6 @@ filter='color in ["red", "green", "blue"]'
 </TabItem>
 </Tabs>
 
-需要检查某个值是否属于值列表时，这种方法非常有用。
-
 ## 模式匹配操作符\{#pattern-matching-operators}
 
 模式匹配操作符用于根据通配符模式或正则表达式过滤字符串值。

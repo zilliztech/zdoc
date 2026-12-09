@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "0956c8d330e581654051179221519ec6f28a7333cdba5f156a09dc664bbce456",
+    "source_sha256": "d46346b10ef28f4af8cce6cec5746de6ca3131dd161f5bbfd0dcc7ffa41b5c29",
     "reviewed_pr": 1,
     "updated_at": "2026-12-09T03:50:01.519Z"
   },
@@ -323,7 +323,7 @@
     {
       "anchor": "range-operators",
       "en_sha256": "279208417546b77aea89cefa1aa287b20c8731860b3cd51b04c8b2916d3a5ad8",
-      "zh_sha256": "eb8fe39535984cfdacffed421e8b9901f7c1646d92ee170f1030ca8e774f602f",
+      "zh_sha256": "4ebf9a42d50cb96cccacba6bdc24c189599bd645421aeb6f341d3225cab65870",
       "code_blocks": [
         {
           "lang": "python",
