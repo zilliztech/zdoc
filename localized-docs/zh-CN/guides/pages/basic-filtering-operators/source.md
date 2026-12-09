@@ -1138,6 +1138,10 @@ filter='(permissions ^ 7) == 2'
 
 逻辑操作符用于将多个条件组合成更复杂的过滤表达式，包括 `AND`、`OR` 和 `NOT`。
 
+<Admonition type="info" icon="📘" title="Notes">
+
+</Admonition>
+
 ### 支持的逻辑操作符\{#supported-logical-operators}
 
 - `AND`：组合多个必须全部为真的条件。
@@ -1619,6 +1623,10 @@ curl -X 'POST' \
 
 对于定义为 `nullable=False` 的受支持字段，`IS NULL` 不匹配任何实体，`IS NOT NULL` 匹配所有可见实体。过滤表达式中的其他条件仍然生效。
 
+<Admonition type="info" icon="📘" title="Notes">
+
+</Admonition>
+
 ### 在向量搜索中使用 NULL 过滤\{#use-null-filters-in-vector-search}
 
 这两个操作符也可以用于搜索过滤条件。不过，实体只有在被搜索的向量字段中有向量值，才能参与相似性搜索。
@@ -1775,9 +1783,8 @@ filter='history_temperatures[0] > 30'
 </TabItem>
 </Tabs>
 
-## 总结\{#conclusion}
-
-Zilliz Cloud 提供了多种基本操作符，使您可以灵活地过滤和查询数据。通过组合比较、范围、算术和逻辑操作符，您可以构建功能强大的过滤表达式，缩小搜索结果范围并高效检索所需数据。
+<a id="conclusion"></a>
+<a id="Conclusion"></a>
 
 ## 常见问题\{#faq}
 
