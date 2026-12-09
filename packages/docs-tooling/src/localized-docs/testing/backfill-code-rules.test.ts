@@ -132,7 +132,8 @@ describe('localized-docs backfill-code-rules', () => {
     const result = backfillCodeRulesInMarkdown(markdown)
     expect(result.transformed).toContain('`https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530`')
     expect(result.transformed).toContain('正文中的 `ali-cn-hangzhou` 和 `https://{project-id}.{region}.api.cloud.zilliz.com.cn` 也要处理。')
-    expect(result.transformed).toContain('"regions": ["ali-cn-hangzhou"]')
+    expect(result.transformed).toContain('"regions": ["ali-cn-hangzhou", "ali-cn-shanghai"]')
+    expect(result.appliedRuleIds).toContain('zh-cn-region-array')
     expect(backfillCodeRulesInMarkdown(result.transformed).appliedRuleIds).toEqual([])
   })
 

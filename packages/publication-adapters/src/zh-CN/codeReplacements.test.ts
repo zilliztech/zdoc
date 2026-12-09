@@ -4,6 +4,7 @@ import {
   applyZhCnCodeRules,
   extractFencedCodeBlocks,
   extractNonFencedLines,
+  localizeZhCnRegionArrays,
   transformFencedCodeBlocks,
   transformNonFencedText,
 } from './codeReplacements.ts'
@@ -175,25 +176,44 @@ describe('whole-document text', () => {
     ])
   })
 
-  it('localizes bare Global region ids and collapses a mapped multi-region array', () => {
+  it('localizes standalone Global region ids outside arrays', () => {
     const input = [
       '在 gcp-us-west1 创建一个集群。',
-      '"regions": ["aws-us-west-2", "gcp-us-west1"]',
-      '"regionIds": ["aws-us-east-1"]',
+      '/v2/projects/proj-xxx/regions/aws-us-east-1',
+      '{"data": ["aws-us-west-2"]}',
       '"regions": ["ali-cn-hangzhou", "aws-cn-northwest-1"]',
     ].join('\n')
 
     const result = normalizeDocumentText(input)
     expect(result.transformed).toContain('在 ali-cn-hangzhou 创建一个集群。')
-    expect(result.transformed).toContain('"regions": ["ali-cn-hangzhou"]')
-    expect(result.transformed).toContain('"regionIds": ["ali-cn-hangzhou"]')
+    expect(result.transformed).toContain('/v2/projects/proj-xxx/regions/ali-cn-hangzhou')
+    expect(result.transformed).toContain('{"data": ["ali-cn-hangzhou"]}')
     expect(result.transformed).toContain('"regions": ["ali-cn-hangzhou", "aws-cn-northwest-1"]')
     expect(result.appliedRuleIds).toContain('zh-cn-bare-region')
-    expect(result.appliedRuleIds).toContain('zh-cn-region-list-dedupe')
   })
 
   it('leaves bare Global region ids alone unless bareRegions is enabled', () => {
-    const input = '"regions": ["aws-us-west-2"]'
+    const input = '在 gcp-us-west1 创建一个集群。'
     expect(normalize(input).transformed).toBe(input)
+  })
+})
+
+describe('region arrays', () => {
+  it('maps a multi-region list to successive valid Chinese regions', () => {
+    const input = '"regions": ["aws-us-west-2", "gcp-us-west1"]'
+    expect(localizeZhCnRegionArrays(input)).toBe('"regions": ["ali-cn-hangzhou", "ali-cn-shanghai"]')
+    expect(localizeZhCnRegionArrays(localizeZhCnRegionArrays(input))).toBe(localizeZhCnRegionArrays(input))
+  })
+
+  it('continues after regions the list already keeps', () => {
+    expect(localizeZhCnRegionArrays('["ali-cn-hangzhou", "gcp-us-west1"]'))
+      .toBe('["ali-cn-hangzhou", "ali-cn-shanghai"]')
+    expect(localizeZhCnRegionArrays('["ali-cn-hangzhou", "aws-cn-northwest-1"]'))
+      .toBe('["ali-cn-hangzhou", "aws-cn-northwest-1"]')
+  })
+
+  it('handles a pretty-printed array without touching other content', () => {
+    const input = '"regionIds": [\n    "aws-us-east-1"\n  ],\n"note": "keep"'
+    expect(localizeZhCnRegionArrays(input)).toBe('"regionIds": [\n    "ali-cn-hangzhou"\n  ],\n"note": "keep"')
   })
 })

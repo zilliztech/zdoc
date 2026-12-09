@@ -1,7 +1,9 @@
 import {
   applyZhCnCodeRules,
+  localizeZhCnRegionArrays,
   transformFencedCodeBlocks,
   transformNonFencedText,
+  ZH_CN_REGION_ARRAY_RULE_ID,
 } from '@zilliz/publication-adapters/zh-CN/codeReplacements'
 
 /**
@@ -14,14 +16,18 @@ import {
  *
  * Bare Global region ids are localized too (`aws-us-west-2`, `gcp-us-west1` to
  * `ali-cn-hangzhou`), because Chinese examples must not point at Global regions
- * even when the value sits in prose or in a JSON array. A multi-region array that
- * only held Global regions collapses to its single Chinese region.
+ * even when the value sits in prose or in a JSON array. A bracketed list that
+ * holds several Global regions keeps several regions: its entries map to
+ * successive valid Chinese regions from the Chinese Cloud Providers and Regions
+ * page.
  */
 export function applyZhCnCodeLocale(markdown: string): {
   transformed: string
   appliedRuleIds: string[]
 } {
   const applied = new Set<string>()
+  const arrays = localizeZhCnRegionArrays(markdown)
+  if (arrays !== markdown) applied.add(ZH_CN_REGION_ARRAY_RULE_ID)
   const normalize = (text: string): string => {
     const result = applyZhCnCodeRules(text, {
       providers: false,
@@ -31,7 +37,7 @@ export function applyZhCnCodeLocale(markdown: string): {
     for (const id of result.appliedRuleIds) applied.add(id)
     return result.transformed
   }
-  const fenced = transformFencedCodeBlocks(markdown, normalize)
+  const fenced = transformFencedCodeBlocks(arrays, normalize)
   const transformed = transformNonFencedText(fenced, normalize)
   return { transformed, appliedRuleIds: [...applied].sort() }
 }

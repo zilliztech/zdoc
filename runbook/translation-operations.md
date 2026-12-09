@@ -92,7 +92,7 @@ Shared rules in `packages/publication-adapters/src/zh-CN/codeReplacements.ts` re
 - the Global console domain `cloud.zilliz.com` to `cloud.zilliz.com.cn`;
 - Global endpoint hosts to the `*.zilliz.com.cn` families (`api.cloud.zilliz.com.cn`, `*.vectordb.zilliz.com.cn`, `*.serverless.*.cloud.zilliz.com.cn`);
 - a Global region segment in a Zilliz endpoint host, and `regionId`/`region_id` assignments or table cells, to `ali-cn-hangzhou`;
-- a standalone Global region id (`aws-us-west-2`, `gcp-us-west1`, `azure-eastus2`) to `ali-cn-hangzhou`; a JSON array that held only Global regions collapses to that single region because the mapping would otherwise repeat it;
+- a standalone Global region id (`aws-us-west-2`, `gcp-us-west1`, `azure-eastus2`) to `ali-cn-hangzhou`; inside a bracketed region list, successive Global ids map to successive valid Chinese regions from the Chinese `cloud-providers-and-regions` page (`ali-cn-hangzhou`, `ali-cn-shanghai`, `ali-cn-beijing`, `ali-cn-shenzhen`), so a multi-region example keeps multiple regions;
 - the S3 external-storage placeholder to the OSS placeholder.
 
 China values (`aws-cn-*`, `ali-cn-*`, `tc-*`) are left untouched. Provider fields (`cloudId`/`cloud_id`) and `YOUR_*_ENDPOINT` tokens are localized only for the generated REST reference, so BYOC examples can keep `aws-cn-*` resources.

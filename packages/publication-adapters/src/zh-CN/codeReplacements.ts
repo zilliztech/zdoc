@@ -194,14 +194,43 @@ export const ZH_CN_BARE_REGION_RULE = rule(
   [[new RegExp(`(?<![A-Za-z0-9_-])${GLOBAL_PROVIDER_REGION}(?![A-Za-z0-9_-])`, 'giu'), 'ali-cn-hangzhou']],
 );
 
-// A multi-region example can list several Global regions; after the bare
-// region rule maps them all, an array that held only Global regions collapses
-// into duplicates. Reduce such an array to its single Chinese region.
-export const ZH_CN_REGION_LIST_DEDUPE_RULE = rule(
-  'zh-cn-region-list-dedupe',
-  'Collapse duplicate ali-cn-hangzhou entries in an array of only Chinese regions',
-  [[new RegExp(`(\\[\\s*)"ali-cn-hangzhou"(?:\\s*,\\s*"ali-cn-hangzhou")+(\\s*\\])`, 'gu'), '$1"ali-cn-hangzhou"$2']],
+export const ZH_CN_REGION_ARRAY_RULE_ID = 'zh-cn-region-array';
+
+// Valid Chinese regions come from the Chinese "Cloud Providers and Regions"
+// page (guides/tutorials/get-started/cloud-providers-and-regions.md), whose
+// Alibaba Cloud table renders packages/docs-ui/src/shared/cloud-data/snapshots/
+// zh-CN.json. Keep this list in the same order as that page.
+export const ZH_CN_VALID_REGION_IDS = Object.freeze([
+  'ali-cn-hangzhou',
+  'ali-cn-shanghai',
+  'ali-cn-beijing',
+  'ali-cn-shenzhen',
+]);
+
+const REGION_ARRAY_SPAN = /\[([^[\]]{0,2000})\]/gsu;
+const VALID_CN_REGION_TOKEN = new RegExp(
+  `(?<![A-Za-z0-9_-])(?:${ZH_CN_VALID_REGION_IDS.join('|')})(?![A-Za-z0-9_-])`,
+  'gu',
 );
+
+// A multi-region example such as `"regions": ["aws-us-west-2", "gcp-us-west1"]`
+// must keep several regions, not collapse into one repeated value. Map the
+// Global entries of a bracketed list to successive valid Chinese regions,
+// starting after any Chinese region the list already contains.
+export function localizeZhCnRegionArrays(markdown: string): string {
+  return markdown.replace(REGION_ARRAY_SPAN, (match, body: string) => {
+    const globalRegion = new RegExp(`(?<![A-Za-z0-9_-])${GLOBAL_PROVIDER_REGION}(?![A-Za-z0-9_-])`, 'giu');
+    if (!globalRegion.test(body)) return match;
+    let index = (body.match(VALID_CN_REGION_TOKEN) ?? []).length;
+    globalRegion.lastIndex = 0;
+    const replaced = body.replace(globalRegion, () => {
+      const value = ZH_CN_VALID_REGION_IDS[index % ZH_CN_VALID_REGION_IDS.length];
+      index += 1;
+      return value;
+    });
+    return `[${replaced}]`;
+  });
+}
 
 export const ZH_CN_STORAGE_PLACEHOLDER_RULE = rule(
   'zh-cn-storage-placeholders',
@@ -253,10 +282,7 @@ export function applyZhCnCodeRules(
   if (options.consoleDomain === false) enabled.delete(ZH_CN_CONSOLE_DOMAIN_RULE.id);
   if (options.providers) enabled.add(ZH_CN_PROVIDER_ASSIGNMENT_RULE.id);
   if (options.endpointTokens) enabled.add(ZH_CN_ENDPOINT_TOKEN_RULE.id);
-  if (options.bareRegions) {
-    enabled.add(ZH_CN_BARE_REGION_RULE.id);
-    enabled.add(ZH_CN_REGION_LIST_DEDUPE_RULE.id);
-  }
+  if (options.bareRegions) enabled.add(ZH_CN_BARE_REGION_RULE.id);
 
   const ordered = [
     ZH_CN_ENDPOINT_TOKEN_RULE,
@@ -268,7 +294,6 @@ export function applyZhCnCodeRules(
     ZH_CN_PROVIDER_ASSIGNMENT_RULE,
     ZH_CN_REGION_ASSIGNMENT_RULE,
     ZH_CN_STORAGE_PLACEHOLDER_RULE,
-    ZH_CN_REGION_LIST_DEDUPE_RULE,
   ].filter(item => enabled.has(item.id));
 
   let current = text;
