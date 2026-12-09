@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "use-binary-vector",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "7c198d85ec4ac94d003297aa723361299c9004a5",
     "en_path": "content/en/guides/tutorials/development/schema/use-binary-vector.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/use-binary-vector.json",
-    "file_sha256": "e246fd943bc7c1723f65e9336b314a710852d3d05587fb7c78f9586f919a9e93",
+    "file_sha256": "9d4f13b4f0233726f319cf222e59f0ab3953a52e796e3fe87ac0d32628ab40b7",
     "channels": {
-      "current_sha256": "5181b6a46c555fd326f326e703f0b91d2abf5a1de464196560c7177b8d05fa77",
-      "next_sha256": "5181b6a46c555fd326f326e703f0b91d2abf5a1de464196560c7177b8d05fa77"
+      "current_sha256": "77f900ab024e0dacc3997403c4325b8364940b6fdb7b3de8e8241af54beecce2",
+      "next_sha256": "77f900ab024e0dacc3997403c4325b8364940b6fdb7b3de8e8241af54beecce2"
     }
   },
   "zh_reviewed": {
     "source_sha256": "21ed51ca1110c9230d66e58b747bf379f1f33c0262427f643b708f474a193fcd",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:03.794Z"
+    "updated_at": "2026-12-09T00:11:44.171Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -87,7 +87,7 @@
     },
     {
       "anchor": "set-index-params-for-vector-field",
-      "en_sha256": "29ef92a564520dfd9227182a3cc632e51cd2cd713d9e2c15de2cf2d1f0aca713",
+      "en_sha256": "28fba7ff67661fd7608520323b88f1d41bc0c71cd4941cdfc5ecae521af2aac3",
       "zh_sha256": "a672a16e590920c16bbefbbc51560d50d6c58e2e11af52857f3b0190f9da7866",
       "code_blocks": [
         {
