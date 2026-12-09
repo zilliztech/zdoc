@@ -109,7 +109,7 @@ Sentence B1.
     expect(secB.lockedRawSpan?.raw).toContain('中文句子 B1，以及人工补充的说明文字   保留空格与格式。')
   })
 
-  it('handles delete-entities split/merge with interstitial ZH tip: preserves ZH verbatim and emits interstitial-zh ReviewTodo', () => {
+  it('handles delete-entities split/merge with interstitial ZH tip: auto-drafts when !zhEdited and unmarked, preserves verbatim when <!-- zh-only --> or zhEdited', () => {
     const baseEn = `# Delete Entities
 
 ## Delete Entities by Filtering Conditions\\{#delete-entities-by-filtering-conditions}
@@ -146,25 +146,41 @@ Use a filter expression to select the entities to delete. Check the filter expre
 res = client.delete(collection_name="quick_setup")
 \`\`\`
 `
-    const baseline = makeBaseline(baseEn, curZh)
-    const diff = computeThreeWayDiff({
+    // 1. Clean (!zhEdited, no explicit <!-- zh-only -->): follows EN and auto-drafts with confirmation todo
+    const cleanDiff = computeThreeWayDiff({
       baseEn: parseEn(baseEn),
       newEn: parseEn(newEn),
       curZh: parseZh(curZh),
-      baseline,
+      baseline: makeBaseline(baseEn, curZh),
     })
+    const cleanSec = cleanDiff.sections.find(s => s.anchor === 'delete-entities-by-filtering-conditions')!
+    expect(cleanSec.blocks.some(b => b.status === 'modified')).toBe(true)
+    const cleanTodo = cleanDiff.todos.find(t => t.sectionAnchor === 'delete-entities-by-filtering-conditions')!
+    expect(cleanTodo.autoApplied).toBe('drafted')
+    expect(cleanTodo.enBefore).toContain('Use a filter expression')
+    expect(cleanTodo.enAfter).toContain('Check the filter expression')
+    expect(cleanTodo.zhCurrent).toContain('颜色值仅作演示')
 
-    const sec = diff.sections.find(s => s.anchor === 'delete-entities-by-filtering-conditions')!
-    expect(sec.blocks.some(b => b.status === 'ambiguous')).toBe(true)
-    const ambiguousBlocks = sec.blocks.filter(b => b.status === 'ambiguous')
+    // 2. Explicit <!-- zh-only --> marker preserves ZH verbatim and emits manual interstitial-zh todo
+    const markedZh = curZh.replace(
+      '**提示：**',
+      '<!-- zh-only -->\n\n**提示：**',
+    )
+    const markedDiff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(markedZh),
+      baseline: makeBaseline(baseEn, markedZh),
+    })
+    const markedSec = markedDiff.sections.find(s => s.anchor === 'delete-entities-by-filtering-conditions')!
+    expect(markedSec.blocks.some(b => b.status === 'ambiguous')).toBe(true)
+    const ambiguousBlocks = markedSec.blocks.filter(b => b.status === 'ambiguous')
     expect(ambiguousBlocks.map(b => b.curZh?.raw).join('\n')).toContain(
       '**提示：** 下方示例中的颜色值仅作演示，请按目标 Collection 中的实际取值替换。',
     )
-    expect(diff.todos.some(t => t.kind === 'interstitial-zh')).toBe(true)
-    const todo = diff.todos.find(t => t.kind === 'interstitial-zh')!
-    expect(todo.enBefore).toContain('Use a filter expression')
-    expect(todo.enAfter).toContain('Check the filter expression')
-    expect(todo.zhCurrent).toContain('颜色值仅作演示')
+    const markedTodo = markedDiff.todos.find(t => t.kind === 'interstitial-zh')!
+    expect(markedTodo.autoApplied).toBeUndefined()
+    expect(markedTodo.zhCurrent).toContain('颜色值仅作演示')
   })
 
   it('handles dual-channel delete-entities (<NextChannel action="exclude|include">): keeps Prod ZH + interstitial tip verbatim and drafts NEXT block + ReviewTodo', () => {
@@ -949,25 +965,45 @@ Element-level 说明。
 
 验证步骤。
 `
-    const diff = computeThreeWayDiff({
+    const baseline = makeBaseline(baseEn, curZh)
+
+    // 1. Clean (!zhEdited): retires old position and re-drafts promoted section at new position with 1 confirmation todo
+    const cleanDiff = computeThreeWayDiff({
       baseEn: parseEn(baseEn),
       newEn: parseEn(newEn),
       curZh: parseZh(curZh),
-      baseline: makeBaseline(baseEn, curZh),
+      baseline,
     })
+    const activeVec = cleanDiff.sections.filter(s => s.anchor === 'create-vector-indexes' && s.status !== 'removed')
+    const activeScalar = cleanDiff.sections.filter(s => s.anchor === 'create-scalar-indexes' && s.status !== 'removed')
+    expect(activeVec).toHaveLength(1)
+    expect(activeScalar).toHaveLength(1)
+    expect(activeVec[0].status).toBe('added')
+    expect(activeScalar[0].status).toBe('added')
+    expect(cleanDiff.todos.find(t => t.sectionAnchor === 'create-vector-indexes')?.autoApplied).toBe('drafted')
+    expect(cleanDiff.todos.find(t => t.sectionAnchor === 'create-scalar-indexes')?.autoApplied).toBe('drafted')
 
-    // Neither moved section may be deleted or emitted twice
-    const vecPlans = diff.sections.filter(s => s.anchor === 'create-vector-indexes')
-    const scalarPlans = diff.sections.filter(s => s.anchor === 'create-scalar-indexes')
+    // 2. Human-edited (zhEdited): preserves moved ZH sections verbatim without deleting or duplicating
+    const editedZh = curZh
+      .replace('向量索引正文。', '向量索引中国站人工修订正文。')
+      .replace('标量索引正文。', '标量索引中国站人工修订正文。')
+    const editedDiff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(editedZh),
+      baseline,
+    })
+    const vecPlans = editedDiff.sections.filter(s => s.anchor === 'create-vector-indexes')
+    const scalarPlans = editedDiff.sections.filter(s => s.anchor === 'create-scalar-indexes')
     expect(vecPlans).toHaveLength(1)
     expect(scalarPlans).toHaveLength(1)
     expect(vecPlans[0].status).toBe('ambiguous')
     expect(scalarPlans[0].status).toBe('ambiguous')
-    expect(vecPlans[0].lockedRawSpan?.raw).toContain('向量索引正文。')
-    expect(scalarPlans[0].lockedRawSpan?.raw).toContain('标量索引正文。')
-    expect(diff.sections.some(s => s.status === 'removed' && (s.anchor === 'create-vector-indexes' || s.anchor === 'create-scalar-indexes'))).toBe(false)
-    expect(diff.todos.some(t => t.sectionAnchor === 'create-vector-indexes')).toBe(true)
-    expect(diff.todos.some(t => t.sectionAnchor === 'create-scalar-indexes')).toBe(true)
+    expect(vecPlans[0].lockedRawSpan?.raw).toContain('向量索引中国站人工修订正文。')
+    expect(scalarPlans[0].lockedRawSpan?.raw).toContain('标量索引中国站人工修订正文。')
+    expect(editedDiff.sections.some(s => s.status === 'removed' && (s.anchor === 'create-vector-indexes' || s.anchor === 'create-scalar-indexes'))).toBe(false)
+    expect(editedDiff.todos.find(t => t.sectionAnchor === 'create-vector-indexes')?.autoApplied).toBeUndefined()
+    expect(editedDiff.todos.find(t => t.sectionAnchor === 'create-scalar-indexes')?.autoApplied).toBeUndefined()
   })
 
   it('does not emit empty <Admonition> shells when an unchanged EN <Admonition> gap was absent from legacy curZh', () => {
@@ -1458,24 +1494,65 @@ client.create_index("bitmap")
 
 </Admonition>
 `
+    const baseline = makeBaseline(baseEn, curZh)
+
+    // 1. Clean (!zhEdited, no explicit <!-- zh-only -->): keeps python code block untouched and auto-drafts trailing prose without emitting <Tabs>
+    const cleanDiff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(curZh),
+      baseline,
+    })
+    const cleanSec = cleanDiff.sections.find(s => s.anchor === 'create-a-bitmap-index')!
+    expect(cleanSec.blocks.some(b => b.status === 'modified' && b.newEn?.raw === 'New concise UAT paragraph.')).toBe(true)
+    expect(cleanSec.blocks.some(b => (b.newEn?.raw ?? '').includes('<Tabs'))).toBe(false)
+    const cleanTodo = cleanDiff.todos.find(t => t.sectionAnchor === 'create-a-bitmap-index')!
+    expect(cleanTodo.autoApplied).toBe('drafted')
+    expect(cleanTodo.enBefore).toContain('Old prod paragraph 1.')
+    expect(cleanTodo.enBefore).not.toContain('New concise UAT paragraph.')
+    expect(cleanTodo.enAfter).toContain('New concise UAT paragraph.')
+    expect(cleanTodo.enAfter).not.toContain('<Tabs')
+    expect(cleanTodo.enAfter).not.toContain('client.createIndex')
+
+    // 2. Human-edited (zhEdited): preserves ZH-only <Admonition> wrappers verbatim and excludes <Tabs>/code and old UAT prose from Todo
+    const editedZh = curZh.replace('不加速二元算术运算。', '不加速二元算术运算（人工修订）。')
+    const editedDiff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(editedZh),
+      baseline,
+    })
+    const editedSec = editedDiff.sections.find(s => s.anchor === 'create-a-bitmap-index')!
+    const emittedRaws = editedSec.blocks.map(b => b.curZh?.raw ?? b.newEn?.raw ?? '')
+    expect(emittedRaws).toContain('<Admonition type="info" title="说明">')
+    expect(emittedRaws).toContain('</Admonition>')
+
+    const editedTodo = editedDiff.todos.find(t => t.sectionAnchor === 'create-a-bitmap-index')!
+    expect(editedTodo.autoApplied).toBeUndefined()
+    expect(editedTodo.enBefore).toContain('Old prod paragraph 1.')
+    expect(editedTodo.enBefore).not.toContain('New concise UAT paragraph.')
+    expect(editedTodo.enAfter).toContain('New concise UAT paragraph.')
+    expect(editedTodo.enAfter).not.toContain('<Tabs')
+    expect(editedTodo.enAfter).not.toContain('client.createIndex')
+  })
+
+  it('auto-drafts clean restructures larger than 6 blocks (up to 24 blocks) when !zhEdited', () => {
+    const baseParas = Array.from({ length: 8 }, (_, i) => `Old paragraph ${i + 1}.`).join('\n\n')
+    const zhParas = Array.from({ length: 9 }, (_, i) => `旧中文段落 ${i + 1}。`).join('\n\n')
+    const newParas = Array.from({ length: 3 }, (_, i) => `New paragraph ${i + 1}.`).join('\n\n')
+    const baseEn = `# Large\n\n## Guide\\{#guide}\n\n${baseParas}\n`
+    const curZh = `# 大段\n\n## 指南\\{#guide}\n\n${zhParas}\n`
+    const newEn = `# Large\n\n## Guide\\{#guide}\n\n${newParas}\n`
     const diff = computeThreeWayDiff({
       baseEn: parseEn(baseEn),
       newEn: parseEn(newEn),
       curZh: parseZh(curZh),
       baseline: makeBaseline(baseEn, curZh),
     })
-
-    const sec = diff.sections.find(s => s.anchor === 'create-a-bitmap-index')!
-    const emittedRaws = sec.blocks.map(b => b.curZh?.raw ?? b.newEn?.raw ?? '')
-    expect(emittedRaws).toContain('<Admonition type="info" title="说明">')
-    expect(emittedRaws).toContain('</Admonition>')
-
-    const todo = diff.todos.find(t => t.sectionAnchor === 'create-a-bitmap-index')!
-    expect(todo.enBefore).toContain('Old prod paragraph 1.')
-    expect(todo.enBefore).not.toContain('New concise UAT paragraph.')
-    expect(todo.enAfter).toContain('New concise UAT paragraph.')
-    expect(todo.enAfter).not.toContain('<Tabs')
-    expect(todo.enAfter).not.toContain('client.createIndex')
+    const sec = diff.sections.find(s => s.anchor === 'guide')!
+    expect(sec.blocks.filter(b => b.status === 'modified')).toHaveLength(3)
+    const todo = diff.todos.find(t => t.sectionAnchor === 'guide')!
+    expect(todo.autoApplied).toBe('drafted')
   })
 
   it('deduplicates -next suffix channel promotion todos, clips code blocks, and removes unrelated deleted sections in the same hunk', () => {

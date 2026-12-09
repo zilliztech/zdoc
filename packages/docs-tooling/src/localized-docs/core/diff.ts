@@ -185,6 +185,46 @@ function isTabsWrapperTag(block: BlockUnit): boolean {
   return /^<\/?(?:Tabs|TabItem)\b/.test(block.raw.trim())
 }
 
+function isAdmonitionTag(block: BlockUnit): boolean {
+  if (block.kind !== 'jsx-tag') return false
+  return /^<\/?Admonition\b/.test(block.raw.trim())
+}
+
+function isUnanchoredTabsBlock(block: BlockUnit): boolean {
+  return isTabsWrapperTag(block) || (block.kind === 'code' && block.tabValue !== undefined)
+}
+
+const EXPLICIT_ZH_ONLY_MARKER_RE = /<!--\s*zh-only(?::(?:start|end))?\s*-->/i
+
+function hasExplicitZhOnlyBlock(blocks: readonly BlockUnit[]): boolean {
+  return blocks.some(
+    b =>
+      b.kind === 'fragment-include' ||
+      (b.kind === 'html-comment' && EXPLICIT_ZH_ONLY_MARKER_RE.test(b.raw)),
+  )
+}
+
+function hasBalancedAdmonitions(
+  indices: readonly number[],
+  blocks: readonly BlockUnit[],
+): boolean {
+  let depth = 0
+  for (const idx of indices) {
+    const b = blocks[idx]
+    if (b.kind !== 'jsx-tag') continue
+    const trimmed = b.raw.trim()
+    if (/^<Admonition\b/.test(trimmed)) {
+      depth += 1
+    } else if (/^<\/Admonition\s*>$/.test(trimmed)) {
+      depth -= 1
+      if (depth < 0) return false
+    } else {
+      return false
+    }
+  }
+  return depth === 0
+}
+
 function isNextOnlySection(sec: SectionNode): boolean {
   const substantive = sec.blocks.filter(
     b => b.kind !== 'channel-open' && b.kind !== 'channel-close',
@@ -681,9 +721,11 @@ function alignSectionBlocks(options: {
     const gapZhNonCodeIndices: number[] = []
     const gapZhProseIndices: number[] = []
     const gapZhCodeIndices: number[] = []
+    let gapHasFragmentInclude = false
     for (let zi = zhPos; zi < sentinel.zhIdx; zi += 1) {
       const zb = zhBlocks[zi]
       if (zb.kind === 'fragment-include') {
+        gapHasFragmentInclude = true
         pushEmitted({
           id: nextBlockId(),
           sectionAnchor: anchor,
@@ -1257,8 +1299,21 @@ function alignSectionBlocks(options: {
               'table',
               'blockquote',
             ])
-            const MAX_AUTO_RESTRUCTURE_BLOCKS = 6
-            const midNewMetadataOnly = midNewAllIndices.every(
+            const MAX_AUTO_RESTRUCTURE_BLOCKS = 24
+            const gapHasExplicitZhOnly =
+              gapHasFragmentInclude ||
+              gapZhNonCodeIndices.some(
+                zi =>
+                  zhBlocks[zi].kind === 'html-comment' &&
+                  EXPLICIT_ZH_ONLY_MARKER_RE.test(zhBlocks[zi].raw),
+              )
+            const zhHasUnanchoredTabs = gapZhNonCodeIndices.some(zi =>
+              isTabsWrapperTag(zhBlocks[zi]),
+            )
+            const midNewDraftableIndices = !zhHasUnanchoredTabs
+              ? midNewAllIndices.filter(ni => !isUnanchoredTabsBlock(newBlocks[ni]))
+              : midNewAllIndices
+            const midNewMetadataOnly = midNewDraftableIndices.every(
               ni => newBlocks[ni].kind === 'html-comment',
             )
             const curZhHasCodeOrFragment = zhBlocks.some(
@@ -1267,7 +1322,7 @@ function alignSectionBlocks(options: {
             const isWholeSectionEmptied =
               !sectionHasSubstantiveBody(newEnSec) &&
               !curZhHasCodeOrFragment &&
-              !zhHasUnanchoredJsx &&
+              !gapHasExplicitZhOnly &&
               midBaseProseIndices.length > 0 &&
               midZhProseIndices.length > 0 &&
               midNewProseIndices.length === 0 &&
@@ -1275,28 +1330,30 @@ function alignSectionBlocks(options: {
 
             const isEnDeletion =
               isWholeSectionEmptied ||
-              (!isInterstitialMismatch &&
-                !zhHasUnanchoredJsx &&
+              (!gapHasExplicitZhOnly &&
                 midBaseProseIndices.length > 0 &&
                 midNewProseIndices.length === 0 &&
                 midNewMetadataOnly)
 
             const canAutoDraftRestructure =
-              !isInterstitialMismatch &&
-              !zhHasUnanchoredJsx &&
               !zhEdited &&
+              !gapHasExplicitZhOnly &&
               !isEnDeletion &&
+              !zhHasUnanchoredTabs &&
               midBaseProseIndices.length > 0 &&
-              midZhProseIndices.length === midBaseProseIndices.length &&
+              midZhProseIndices.length > 0 &&
               midNewProseIndices.length > 0 &&
               midBaseProseIndices.length <= MAX_AUTO_RESTRUCTURE_BLOCKS &&
+              midZhProseIndices.length <= MAX_AUTO_RESTRUCTURE_BLOCKS &&
               midNewProseIndices.length <= MAX_AUTO_RESTRUCTURE_BLOCKS &&
-              midNewAllIndices.every(
+              midNewDraftableIndices.every(
                 ni =>
                   AUTO_DRAFT_PROSE_KINDS.has(newBlocks[ni].kind) ||
-                  newBlocks[ni].kind === 'html-comment',
+                  newBlocks[ni].kind === 'html-comment' ||
+                  isAdmonitionTag(newBlocks[ni]),
               ) &&
-              midNewAllIndices.every(
+              hasBalancedAdmonitions(midNewDraftableIndices, newBlocks) &&
+              midNewDraftableIndices.every(
                 ni =>
                   newBlocks[ni].channel === 'shared' ||
                   midZhProseIndices.every(zi => zhBlocks[zi].channel === newBlocks[ni].channel),
@@ -1305,15 +1362,16 @@ function alignSectionBlocks(options: {
             const canAutoDeleteEnRemoved =
               isEnDeletion &&
               !zhEdited &&
-              !zhHasUnanchoredJsx &&
+              !gapHasExplicitZhOnly &&
+              !zhHasUnanchoredTabs &&
               midBaseProseIndices.length > 0 &&
               midZhProseIndices.length > 0 &&
               midZhProseIndices.every(
                 zi => zhBlocks[zi].channel === 'shared' || zhBlocks[zi].channel === 'current',
               ) &&
               (isWholeSectionEmptied ||
-                (midZhProseIndices.length === midBaseProseIndices.length &&
-                  midBaseProseIndices.length <= MAX_AUTO_RESTRUCTURE_BLOCKS))
+                (midBaseProseIndices.length <= MAX_AUTO_RESTRUCTURE_BLOCKS &&
+                  midZhProseIndices.length <= MAX_AUTO_RESTRUCTURE_BLOCKS))
 
             if (canAutoDeleteEnRemoved) {
               const firstBlockId = `sec:${anchor}:b${blockCounter}`
@@ -1333,7 +1391,7 @@ function alignSectionBlocks(options: {
                   leadingRaw: computeLeadingRaw(null),
                 })
               }
-              for (const ni of midNewAllIndices) {
+              for (const ni of midNewDraftableIndices) {
                 emitAddedNewBlock(newBlocks[ni])
               }
 
@@ -1359,15 +1417,17 @@ function alignSectionBlocks(options: {
               const reasonKind: ReviewTodoKind =
                 midNewProseIndices.length < midBaseProseIndices.length
                   ? 'ambiguous-merge'
-                  : 'ambiguous-split'
+                  : midNewProseIndices.length > midBaseProseIndices.length
+                    ? 'ambiguous-split'
+                    : 'interstitial-zh'
               const enBeforeText = midBaseProseIndices.map(bi => baseBlocks[bi].raw).join('\n\n')
               const enAfterText = midNewProseIndices.map(ni => newBlocks[ni].raw).join('\n\n')
               const zhCurrentText = midZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n')
               const draftedBlockIds: string[] = []
 
-              for (const ni of midNewAllIndices) {
+              for (const ni of midNewDraftableIndices) {
                 const nb = newBlocks[ni]
-                if (nb.kind === 'html-comment') {
+                if (nb.kind === 'html-comment' || isAdmonitionTag(nb)) {
                   emitAddedNewBlock(nb)
                   continue
                 }
@@ -1398,13 +1458,15 @@ function alignSectionBlocks(options: {
                 autoApplied: 'drafted',
                 title:
                   reasonKind === 'ambiguous-merge'
-                    ? '英文合并段落，工具已自动起草合并译文，请复核'
-                    : '英文拆分或重组段落，工具已自动起草新译文，请复核',
+                    ? '英文合并段落，工具已按最新英文自动起草合并译文，请复核'
+                    : reasonKind === 'ambiguous-split'
+                      ? '英文拆分或重组段落，工具已按最新英文自动起草新译文，请复核'
+                      : '中英文段落数存在历史差异，工具已按最新英文自动起草译文，请复核',
                 details:
-                  '该小节无人工修订冲突，工具已参照原中文译文自动起草更新后的中文（详见 Files changed 与下方更新后中文），请对照改前/改后英文复核译文质量。',
-                enBefore: enBeforeText,
-                enAfter: enAfterText,
-                zhCurrent: zhCurrentText,
+                  '该小节无人工修订冲突，工具已参照原中文按最新英文自动起草更新后的中文（详见 Files changed 与下方更新后中文），请对照改前/改后英文复核译文质量。',
+                enBefore: clipContext(enBeforeText, 1200) ?? enBeforeText,
+                enAfter: clipContext(enAfterText, 1200) ?? enAfterText,
+                zhCurrent: clipContext(zhCurrentText, 1200) ?? zhCurrentText,
               })
             } else {
               const reasonKind: ReviewTodoKind = isEnDeletion
@@ -1800,6 +1862,17 @@ export function computeThreeWayDiff(input: {
   const lockedSpans: ThreeWayDiffResult['lockedSpans'] = []
   const emittedZhAnchors = new Set<string>()
   const movedAnchorsReported = new Set<string>()
+  const redraftedMovedAnchors = new Set<string>()
+
+  const isCleanRedraftableMovedSection = (anchor: string): boolean => {
+    const zhSec = curZhByAnchor.get(anchor)
+    if (!zhSec) return false
+    const baselineSec = baselineByAnchor.get(anchor)
+    const zhEdited = baselineSec ? zhSec.sha256 !== baselineSec.zh_sha256 : false
+    if (zhEdited) return false
+    if (hasExplicitZhOnlyBlock(zhSec.blocks)) return false
+    return true
+  }
 
   const emitZhOnlyPreservedBefore = (anchor: string) => {
     // Preserve any ZH-only sections appearing up to `anchor` in curZh order
@@ -1923,13 +1996,52 @@ export function computeThreeWayDiff(input: {
     })
   }
 
+  const emitRedraftedMovedSection = (
+    zhSec: SectionNode,
+    origBaseSec: SectionNode | null,
+    newSec: SectionNode,
+  ) => {
+    emittedZhAnchors.add(zhSec.anchor)
+    if (redraftedMovedAnchors.has(newSec.anchor)) return
+    redraftedMovedAnchors.add(newSec.anchor)
+    emitAddedSection(newSec, origBaseSec)
+    if (!movedAnchorsReported.has(newSec.anchor)) {
+      movedAnchorsReported.add(newSec.anchor)
+      todos.push({
+        id: `section-promoted:${newSec.anchor}`,
+        kind: 'ambiguous-split',
+        sectionAnchor: newSec.anchor,
+        autoApplied: 'drafted',
+        title: `英文已将小节 ${newSec.anchor} 晋升/重排至新位置，工具已按最新英文重新起草，请复核`,
+        details:
+          '该小节无人工修订冲突，工具已移除旧位置原小节并按最新英文在新位置重新起草完整中文小节（详见 Files changed），请对照改前/改后英文复核。',
+        enBefore: summarizeSectionForTodo(origBaseSec?.raw, 600),
+        enAfter: summarizeSectionForTodo(newSec.raw, 600),
+        zhCurrent: summarizeSectionForTodo(zhSec.raw, 600),
+      })
+    }
+  }
+
   const handleRemovedOrMovedBaseSection = (baseSec: SectionNode) => {
     const zhSec = curZhByAnchor.get(baseSec.anchor) ?? null
-    // If this anchor still exists elsewhere in newEn, EN moved it (e.g. <NextChannel> promotion)
-    // rather than deleting it. Never wipe curZh — preserve verbatim + emit ReviewTodo.
+    // If this anchor still exists elsewhere in newEn, EN moved/promoted it (e.g. <NextChannel> promotion).
+    // When curZh has no human edits or explicit zh-only markers, retire the old position and let the
+    // new position re-draft from newEn; otherwise preserve curZh verbatim.
     if (newAnchorsSet.has(baseSec.anchor)) {
       if (zhSec) {
-        preserveMovedZhSection(zhSec, baseSec, newEnByAnchor.get(baseSec.anchor) ?? null)
+        if (isCleanRedraftableMovedSection(baseSec.anchor)) {
+          emittedZhAnchors.add(zhSec.anchor)
+          plans.push({
+            anchor: baseSec.anchor,
+            status: 'removed',
+            baseEnSection: baseSec,
+            newEnSection: null,
+            curZhSection: zhSec,
+            blocks: [],
+          })
+        } else {
+          preserveMovedZhSection(zhSec, baseSec, newEnByAnchor.get(baseSec.anchor) ?? null)
+        }
       }
       return
     }
@@ -2088,7 +2200,11 @@ export function computeThreeWayDiff(input: {
           consumedNewIndices.add(ni)
           const origBaseSec =
             baseEn.sections.find(s => s.anchor === ns.anchor) ?? unmatchedBase[nextPairBaseIdx]
-          preserveMovedZhSection(zhSec, origBaseSec, ns)
+          if (isCleanRedraftableMovedSection(ns.anchor)) {
+            emitRedraftedMovedSection(zhSec, origBaseSec, ns)
+          } else {
+            preserveMovedZhSection(zhSec, origBaseSec, ns)
+          }
         }
       }
 
@@ -2109,7 +2225,11 @@ export function computeThreeWayDiff(input: {
           const existingZhSec = curZhByAnchor.get(newSec.anchor) ?? null
           if (existingZhSec) {
             const baseSec = baseEn.sections.find(s => s.anchor === newSec.anchor) ?? null
-            preserveMovedZhSection(existingZhSec, baseSec, newSec)
+            if (isCleanRedraftableMovedSection(newSec.anchor)) {
+              emitRedraftedMovedSection(existingZhSec, baseSec, newSec)
+            } else {
+              preserveMovedZhSection(existingZhSec, baseSec, newSec)
+            }
             continue
           }
           if (baseAnchorsSet.has(newSec.anchor)) {
@@ -2212,7 +2332,11 @@ export function computeThreeWayDiff(input: {
         // or pre-existing in curZh), never emit a duplicate 'added' section that would collide on anchor.
         if (existingZhSec) {
           const baseSec = baseEn.sections.find(s => s.anchor === newSec.anchor) ?? null
-          preserveMovedZhSection(existingZhSec, baseSec, newSec)
+          if (isCleanRedraftableMovedSection(newSec.anchor)) {
+            emitRedraftedMovedSection(existingZhSec, baseSec, newSec)
+          } else {
+            preserveMovedZhSection(existingZhSec, baseSec, newSec)
+          }
           continue
         }
         if (baseAnchorsSet.has(newSec.anchor)) {
