@@ -23,10 +23,10 @@
   "19-extract-load-and-transform-v2.json": "64880db29519",
   "20-volume-operations-v2.json": "f6022ee20469",
   "21-project-operations-v2.json": "9af4e29516f1",
-  "22-cluster-operations-v2.json": "231a311a43df",
+  "22-cluster-operations-v2.json": "606054b132ce",
   "23-cloud-migration-v2.json": "3b838a159f91",
   "24-backup-and-restore-v2.json": "1abcc4af27e4",
-  "25-metrics-and-alerts-v2.json": "fe9c2c1b81b8",
+  "25-metrics-and-alerts-v2.json": "d966fbc4cf54",
   "26-cloud-job-v2.json": "5ecd4e640e03",
   "27-invoices-v2.json": "467d3c1da709",
   "28-usage-v2.json": "846526bc2445",
@@ -33761,13 +33761,17 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": true,
+         "enum": [
+          0
+         ],
+         "format": "int32"
         },
         {
          "name": "data",
          "in": "body",
          "type": "array",
-         "required": false,
+         "required": true,
          "items": {
           "type": "object",
           "fields": [
@@ -33775,13 +33779,13 @@
             "name": "regionId",
             "in": "body",
             "type": "string",
-            "required": false
+            "required": true
            },
            {
             "name": "versions",
             "in": "body",
             "type": "array",
-            "required": false,
+            "required": true,
             "items": {
              "type": "object",
              "fields": [
@@ -33789,13 +33793,13 @@
                "name": "milvusVersion",
                "in": "body",
                "type": "string",
-               "required": false
+               "required": true
               },
               {
                "name": "channel",
                "in": "body",
                "type": "string",
-               "required": false,
+               "required": true,
                "enum": [
                 "GA",
                 "PUBLIC_PREVIEW",
@@ -33803,15 +33807,24 @@
                ]
               }
              ],
-             "required": []
+             "required": [
+              "channel",
+              "milvusVersion"
+             ]
             }
            }
           ],
-          "required": []
+          "required": [
+           "regionId",
+           "versions"
+          ]
          }
         }
        ],
-       "required": []
+       "required": [
+        "code",
+        "data"
+       ]
       },
       {
        "type": "object",
@@ -37427,7 +37440,10 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false,
+         "required": true,
+         "enum": [
+          0
+         ],
          "format": "int32"
         },
         {
@@ -37435,10 +37451,16 @@
          "in": "body",
          "type": "object",
          "required": [],
+         "enum": [
+          null
+         ],
          "fields": []
         }
        ],
-       "required": []
+       "required": [
+        "code",
+        "data"
+       ]
       },
       {
        "type": "object",
