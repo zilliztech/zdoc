@@ -55,12 +55,15 @@ function validatePublishedReceipt(receipt, record, {workspace, snapshot, read = 
   check(navigation && typeof navigation === 'object' && Array.isArray(navigation.navigationRecords), 'draft navigation is not publication authority')
   // Identity recomputes the shared render recipe over the receipt projection.
   // Pre-renderIdentity receipts (no fetch.active) authenticate through their
-  // legacy whole-input digest until the transition round rewrites them.
+  // legacy whole-input digest until the transition round rewrites them, and
+  // receipts predating the shared-config consolidation authenticate through the
+  // superseded projection until their page re-renders.
+  const label = `${record.record_id} (${record.shared_page.page})`
   if (Object.hasOwn(receipt.inputs.fetch, 'active')) {
-    const recomputed = renderIdentity.renderIdentity(renderIdentity.receiptProjection(receipt.inputs, record.shared_page.page, group))
-    check(recomputed.inputs_sha256 === record.shared_page.inputs_sha256, 'receipt input identity mismatch')
+    const {current, legacy} = renderIdentity.retainedReceiptIdentity(receipt.inputs, record.shared_page.page, group)
+    check(current === record.shared_page.inputs_sha256 || legacy === record.shared_page.inputs_sha256, `receipt input identity mismatch: ${label}`)
   } else {
-    check(renderIdentity.legacyReceiptInputsDigest(receipt) === record.shared_page.inputs_sha256, 'receipt input identity mismatch')
+    check(renderIdentity.legacyReceiptInputsDigest(receipt) === record.shared_page.inputs_sha256, `receipt input identity mismatch: ${label}`)
   }
   const nav = navigation.navigationRecords.filter(row => row.record_id === record.record_id)
   check(nav.length === 1 && nav[0].source_kind === 'shared-page' && nav[0].shared_page?.page === record.shared_page.page

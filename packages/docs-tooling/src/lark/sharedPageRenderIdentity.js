@@ -70,6 +70,14 @@ function overlayInventory(files, page, group = 'guides') {
   return filesProjection((files || []).filter(file => file.path.startsWith(prefix)
     || (file.path.startsWith(`${overlayRoot}/`) && OVERLAY_TOP.includes(file.path.slice(overlayRoot.length + 1)))))
 }
+/** The superseded guides overlay projection, kept verbatim: before the shared
+ *  config moved into `config/guides/en`, `Variables.json` and `product-names.yaml`
+ *  lived at the overlay root and entered the identity from there. */
+function preConsolidationOverlayInventory(files, page) {
+  const prefix = `${OVERLAY_ROOT}/pages/${page}/`
+  return filesProjection((files || []).filter(file => file.path.startsWith(prefix)
+    || OVERLAY_TOP.includes(file.path.slice(OVERLAY_ROOT.length + 1))))
+}
 function devMdPaths(files, group = 'guides') {
   const devPageIndex = group === 'guides' ? DEV_PAGE_INDEX : devPageIndexFor(group)
   return [...new Set((files || []).map(file => file.path || file).filter(path => devPageIndex.test(path)))].sort()
@@ -154,4 +162,19 @@ function legacyReceiptInputsDigest(receipt) {
   return digest(JSON.stringify(inputs))
 }
 
-module.exports = {ENGINE_PATHS, renderIdentity, receiptProjection, overlayInventory, devMdPaths, productionEngineFiles, engineDigest, receiptImages, resolveMd2mdVersion, legacyReceiptInputsDigest}
+/** Identity digests a retained receipt may authenticate under. Consolidating the
+ *  shared guides config into `config/guides/en` moved two inputs into the recipe
+ *  under new paths, so receipts written before the move only recompute under the
+ *  superseded projection (`legacy`). That digest authenticates the baseline long
+ *  enough to re-render the page — planning always projects the current recipe, so
+ *  `reuse` can never match and the next build rewrites the receipt into the
+ *  consolidated layout, after which `legacy` no longer applies. */
+function retainedReceiptIdentity(inputs, page, group = 'guides') {
+  const projection = receiptProjection(inputs, page, group)
+  const current = renderIdentity(projection).inputs_sha256
+  const inventory = inputs.zdoc.files || []
+  const preConsolidation = group === 'guides' && GUIDES_SHARED_CONFIG_TOP.some(name => inventory.some(file => file.path === `${OVERLAY_ROOT}/${name}`))
+  return {current, legacy: preConsolidation ? renderIdentity({...projection, overlay: preConsolidationOverlayInventory(inventory, page)}).inputs_sha256 : null}
+}
+
+module.exports = {ENGINE_PATHS, renderIdentity, receiptProjection, overlayInventory, devMdPaths, productionEngineFiles, engineDigest, receiptImages, resolveMd2mdVersion, legacyReceiptInputsDigest, retainedReceiptIdentity}

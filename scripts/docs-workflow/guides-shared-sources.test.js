@@ -1117,6 +1117,22 @@ test('final publication binds actual output bytes and permanent navigation; draf
   assert.deepEqual(active, bundle.effective_active)
   const forged = structuredClone(receipt); forged.inputs.fetch.navigation.navigationRecords[0].record_id = 'other'
   assert.throws(() => api.validatePublishedReceipt(forged, effective.records[0]), /canonical record|input identity/)
+  // A retained receipt written before the shared config moved out of the overlay
+  // root records the pre-consolidation paths, so its identity only recomputes
+  // under the superseded projection; it must authenticate so the page re-renders
+  // instead of deadlocking the lane, and a record matching neither digest fails.
+  const renderIdentity = require('../../packages/docs-tooling/src/lark/sharedPageRenderIdentity')
+  const retained = structuredClone(receipt)
+  retained.inputs.zdoc.files = retained.inputs.zdoc.files.filter(file => !file.path.startsWith('config/guides/en/'))
+    .concat([{path: 'shared-docs/guides/Variables.json', sha256: adapter.digest('legacy-variables')},
+      {path: 'shared-docs/guides/product-names.yaml', sha256: adapter.digest('legacy-names')}])
+  const preConsolidation = structuredClone(effective.records[0])
+  preConsolidation.shared_page.inputs_sha256 = renderIdentity.retainedReceiptIdentity(retained.inputs, preConsolidation.shared_page.page, 'guides').legacy
+  assert.ok(preConsolidation.shared_page.inputs_sha256)
+  assert.doesNotThrow(() => api.validatePublishedReceipt(retained, preConsolidation))
+  const unauthenticated = structuredClone(preConsolidation)
+  unauthenticated.shared_page.inputs_sha256 = adapter.digest('neither recipe')
+  assert.throws(() => api.validatePublishedReceipt(retained, unauthenticated), /receipt input identity mismatch: rec0 \(sample\)/)
   await write(options.repositoryRoot, bundle.outcomes[0].outputs[0].path, 'changed')
   assert.throws(() => api.publishedEvidence(options.repositoryRoot, result.snapshot), /output digest/)
 })
