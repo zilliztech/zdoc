@@ -128,6 +128,12 @@ jobs:
           ZDOC_DRAFT_LLM_BASE_URL: ${{ vars.ZDOC_DRAFT_LLM_BASE_URL || vars.TRANSLATION_AGENT_BASE_URL || '' }}
           ZDOC_DRAFT_LLM_MODEL: ${{ vars.ZDOC_DRAFT_LLM_MODEL || vars.TRANSLATION_AGENT_MODEL || '' }}
           ZDOC_DRAFT_LLM_API_KEY: ${{ secrets.ZDOC_DRAFT_LLM_API_KEY || secrets.TRANSLATION_AGENT_API_KEY || '' }}
+          OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID || '' }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET || '' }}
+          OSS_REGION: ${{ vars.OSS_REGION || '' }}
+          OSS_BUCKET: ${{ vars.OSS_BUCKET || '' }}
+          OSS_ENDPOINT: ${{ vars.OSS_ENDPOINT || '' }}
+          ZH_CN_IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL || '' }}
         run: |
           set -euo pipefail
           out_dir="$RUNNER_TEMP/zh-guides-schedule"
