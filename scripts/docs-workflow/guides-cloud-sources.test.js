@@ -14,6 +14,8 @@ const sharedRouting = require('../../packages/docs-tooling/src/lark/sharedPageRo
 const { createGuidesStageArtifact, validateGuidesStageArtifact } = require('./guides-stage-artifact')
 const { cacheSaveRequired, semanticGuidesSnapshotHash } = require('./guides-cache-save-decision')
 const { semanticSourceProjection } = require('./guides-assembly-identity')
+const { createGenerationPayload } = require('./guides-source-cache-generation')
+const { hashSnapshot } = require('../../packages/docs-tooling/src/lark/sourceCompleteness')
 
 const tempDirs = []
 
@@ -442,4 +444,126 @@ test('single-page build failure falls back by page_url without affecting sibling
     devBaselineSha: commit1,
   })
   assert.ok(validated.files.some(f => f.path.startsWith('tmp/docs-tooling/en/cloud-pages/guides/')))
+})
+
+test('finalizeCloudPublication and promoteCloudSnapshot preserve shared-pages effective_sha256 binding and reject corrupted bindings', async () => {
+  const { repo, masterSha: commit1 } = seedCloudRepo()
+  const { snapshot: candidate } = makeSnapshot({ repo, masterSha: commit1 })
+  const candidatePath = path.join(repo, 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json')
+  const effectivePath = path.join(repo, 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-effective.json')
+  const promotedPath = path.join(repo, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')
+  const sharedAuthorityPath = path.join(repo, 'generated/en/manifests/shared-pages/guides/_publication.json')
+  fs.mkdirSync(path.dirname(candidatePath), { recursive: true })
+  fs.mkdirSync(path.dirname(promotedPath), { recursive: true })
+  fs.mkdirSync(path.dirname(sharedAuthorityPath), { recursive: true })
+  fs.writeFileSync(candidatePath, `${JSON.stringify(candidate, null, 2)}\n`)
+
+  await cloudSources.generateCloudSources({
+    workspace: repo,
+    baselineRoot: repo,
+    masterSha: commit1,
+    devBaselineSha: commit1,
+    snapshotPath: candidatePath,
+    runId: 'run-coexist',
+  })
+
+  // Simulate Finalize shared Guides publication writing effective snapshot and binding _publication.json before cloud finalizes.
+  fs.writeFileSync(effectivePath, `${JSON.stringify(candidate, null, 2)}\n`)
+  const preCloudEffectiveHash = hashSnapshot(candidate)
+  fs.writeFileSync(sharedAuthorityPath, `${JSON.stringify({
+    schema_version: 1,
+    dev_commit: commit1,
+    observed_sha256: preCloudEffectiveHash,
+    effective_sha256: preCloudEffectiveHash,
+    cache_eligible: true,
+    fallbacks: [],
+    active: { schema_version: 1, pages: [] },
+  }, null, 2)}\n`)
+
+  const finalized = cloudSources.finalizeCloudPublication({
+    workspace: repo,
+    candidatePath,
+    masterSha: commit1,
+    devBaselineSha: commit1,
+  })
+  assert.ok(finalized.effectiveSnapshot)
+  const effectiveAfterCloud = JSON.parse(fs.readFileSync(effectivePath, 'utf8'))
+  assert.ok(effectiveAfterCloud.records.every(r => /^[0-9a-f]{64}$/.test(r.cloud_page.inputs_sha256)))
+  const authorityAfterFinalize = JSON.parse(fs.readFileSync(sharedAuthorityPath, 'utf8'))
+  assert.equal(authorityAfterFinalize.effective_sha256, hashSnapshot(effectiveAfterCloud))
+  assert.notEqual(authorityAfterFinalize.effective_sha256, preCloudEffectiveHash)
+
+  // Simulate guides-shared-publication promote writing promoted snapshot & binding authority, then guides-cloud-sources promote running.
+  const promotedByShared = {
+    ...effectiveAfterCloud,
+    targets_built: ['zilliz.saas', 'zilliz.paas'],
+    source_branch: 'dev',
+    publish_url: 'https://docs.cloud-uat3.zilliz.com',
+    link_check_remote: 'https://docs.zilliz.com',
+  }
+  fs.writeFileSync(promotedPath, `${JSON.stringify(promotedByShared, null, 2)}\n`)
+  authorityAfterFinalize.effective_sha256 = hashSnapshot(promotedByShared)
+  fs.writeFileSync(sharedAuthorityPath, `${JSON.stringify(authorityAfterFinalize, null, 2)}\n`)
+
+  const promotedByCloud = cloudSources.promoteCloudSnapshot({
+    workspace: repo,
+    candidatePath,
+    outputPath: promotedPath,
+    sourceBranch: 'dev',
+    masterSha: commit1,
+    devBaselineSha: commit1,
+  })
+  const finalAuthority = JSON.parse(fs.readFileSync(sharedAuthorityPath, 'utf8'))
+  assert.equal(finalAuthority.effective_sha256, hashSnapshot(promotedByCloud))
+
+  // Also verify promoteCloudSnapshot rebinds when called directly on a shared-promoted snapshot lacking cloud inputs_sha256.
+  const preCloudPromoted = {
+    ...candidate,
+    targets_built: ['zilliz.saas', 'zilliz.paas'],
+    source_branch: 'dev',
+    publish_url: 'https://docs.cloud-uat3.zilliz.com',
+    link_check_remote: 'https://docs.zilliz.com',
+  }
+  fs.writeFileSync(promotedPath, `${JSON.stringify(preCloudPromoted, null, 2)}\n`)
+  finalAuthority.effective_sha256 = hashSnapshot(preCloudPromoted)
+  fs.writeFileSync(sharedAuthorityPath, `${JSON.stringify(finalAuthority, null, 2)}\n`)
+
+  const reboundPromoted = cloudSources.promoteCloudSnapshot({
+    workspace: repo,
+    candidatePath,
+    outputPath: promotedPath,
+    sourceBranch: 'dev',
+    masterSha: commit1,
+    devBaselineSha: commit1,
+  })
+  assert.equal(JSON.parse(fs.readFileSync(sharedAuthorityPath, 'utf8')).effective_sha256, hashSnapshot(reboundPromoted))
+
+  // Fail-closed: an unrelated/corrupted shared authority binding must NOT be overwritten.
+  const corruptedHash = 'f'.repeat(64)
+  fs.writeFileSync(promotedPath, `${JSON.stringify(preCloudPromoted, null, 2)}\n`)
+  fs.writeFileSync(sharedAuthorityPath, `${JSON.stringify({ ...finalAuthority, effective_sha256: corruptedHash }, null, 2)}\n`)
+  cloudSources.promoteCloudSnapshot({
+    workspace: repo,
+    candidatePath,
+    outputPath: promotedPath,
+    sourceBranch: 'dev',
+    masterSha: commit1,
+    devBaselineSha: commit1,
+  })
+  assert.equal(JSON.parse(fs.readFileSync(sharedAuthorityPath, 'utf8')).effective_sha256, corruptedHash)
+
+  // guides-source-cache-generation rejects partial cloud publication (cache_eligible: false).
+  const cloudAuthPath = path.join(repo, 'generated/en/manifests/cloud-pages/guides/_publication.json')
+  const cloudAuth = JSON.parse(fs.readFileSync(cloudAuthPath, 'utf8'))
+  fs.writeFileSync(cloudAuthPath, `${JSON.stringify({ ...cloudAuth, cache_eligible: false }, null, 2)}\n`)
+  assert.throws(
+    () => createGenerationPayload({
+      site: 'en',
+      workspace: repo,
+      snapshotPath: promotedPath,
+      rootToken: 'root-tok',
+      outputDir: path.join(repo, 'tmp/cache-gen-out'),
+    }),
+    /Partial cloud publication cannot save a cache generation/,
+  )
 })

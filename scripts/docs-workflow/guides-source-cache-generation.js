@@ -185,6 +185,8 @@ function createGenerationPayload({ site = 'en', workspace, snapshotPath, rootTok
   }
   const authority = path.join(workspace, 'generated/en/manifests/shared-pages/guides/_publication.json')
   if (site === 'en' && fs.existsSync(authority) && JSON.parse(fs.readFileSync(authority)).cache_eligible !== true) throw new Error('Partial shared publication cannot save a cache generation')
+  const cloudAuthority = path.join(workspace, 'generated/en/manifests/cloud-pages/guides/_publication.json')
+  if (site === 'en' && fs.existsSync(cloudAuthority) && JSON.parse(fs.readFileSync(cloudAuthority, 'utf8')).cache_eligible !== true) throw new Error('Partial cloud publication cannot save a cache generation')
   const localizedAuthority = path.join(workspace, 'generated/zh-CN/manifests/localized-pages/guides/_publication.json')
   if (site === 'zh-CN' && fs.existsSync(localizedAuthority) && JSON.parse(fs.readFileSync(localizedAuthority, 'utf8')).cache_eligible !== true) throw new Error('Partial localized publication cannot save a cache generation')
   const { sourceDir, sourceManifestPath, mediaManifestPath } = liveCachePaths(workspace, site)
