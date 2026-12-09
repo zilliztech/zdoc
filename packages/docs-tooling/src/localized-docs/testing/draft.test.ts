@@ -1480,6 +1480,55 @@ publish:
     expect(todo.kind).toBe('ambiguous-merge')
     expect(todo.zhCandidate).toBe('合并后的精简结尾说明。')
   })
+
+  it('auto-deletes removed EN paragraph from candidateSourceMd when !zhEdited with zero LLM calls', async () => {
+    const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
+    const baseEnRaw = `---\ntitle: "Filtering"\n---\n\n# Filtering\n\n## Range\\{#range}\n\nUse range operators.\n\nThis is useful when you want to check for membership in a list of values.\n`
+    const newEnRaw = `---\ntitle: "Filtering"\n---\n\n# Filtering\n\n## Range\\{#range}\n\nUse range operators.\n`
+    const curZhRaw = `# 过滤\n\n## 范围\\{#range}\n\n使用范围操作符。\n\n需要检查某个值是否属于值列表时，这种方法非常有用。\n`
+
+    const baseEn = makeEnSnapshot(baseEnRaw, 'basic-filtering-operators', 'a'.repeat(40))
+    const newEn = makeEnSnapshot(newEnRaw, 'basic-filtering-operators', 'b'.repeat(40))
+    const baseline = makeBaseline('basic-filtering-operators', baseEn, curZhRaw)
+
+    let llmCalls = 0
+    const provider = new FakeDraftLlmProvider({
+      responder: () => {
+        llmCalls += 1
+        return 'unused'
+      },
+    })
+
+    const res = await executeDraftEngine({
+      pageId: 'basic-filtering-operators',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'incremental',
+        en_source: { manual: 'guides', shared_page: 'basic-filtering-operators' },
+        publish: [{ manual: 'guides', path: 'tutorials/basic-filtering-operators' }],
+      },
+      curZh: {
+        hasSourceMd: true,
+        sourceMdText: curZhRaw,
+        hasBaselineJson: true,
+        baseline,
+        lifecycleState: 'ready',
+      },
+      newEn,
+      baseEn,
+      llmProvider: provider,
+      contractSupport,
+    })
+
+    expect(res.status).toBe('drafted')
+    if (res.status !== 'drafted') return
+    expect(llmCalls).toBe(0)
+    expect(res.candidateSourceMd).toContain('使用范围操作符。')
+    expect(res.candidateSourceMd).not.toContain('这种方法非常有用')
+    const todo = res.todos.find(t => t.sectionAnchor === 'range')!
+    expect(todo.kind).toBe('en-deleted')
+    expect(todo.enAfter).toBe('')
+  })
 })
 
 function joinPath(...parts: string[]): string {
