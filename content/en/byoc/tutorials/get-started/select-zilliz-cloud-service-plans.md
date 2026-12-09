@@ -105,13 +105,13 @@ If you choose BYOC, you do not need to further choose the plan. The feature supp
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><a href="./metrics-alerts-reference">Metrics & alerts</a></p></td>
+     <td><p><a href="/docs/byoc/metrics-alerts-reference">Metrics & alerts</a></p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p>Observability integrations (<a href="./integrate-with-datadog">Datadog</a>, <a href="./prometheus-monitoring">Prometheus</a>)</p></td>
+     <td><p>Observability integrations (<a href="/docs/byoc/integrate-with-datadog">Datadog</a>, <a href="/docs/byoc/prometheus-monitoring">Prometheus</a>)</p></td>
      <td><p>❌</p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>

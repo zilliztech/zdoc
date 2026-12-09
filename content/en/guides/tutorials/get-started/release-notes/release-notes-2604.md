@@ -72,7 +72,7 @@ import Grid from '@site/src/components/Grid';
 
         - Loaded Entities
 
-        You can access collection-level metrics from the Console UI, Prometheus endpoint, or RESTful API.For details, refer to [Metrics Reference](./metrics-alerts-reference) and [Integrate with Prometheus](./prometheus-monitoring).
+        You can access collection-level metrics from the Console UI, Prometheus endpoint, or RESTful API.For details, refer to [Metrics Reference](/docs/metrics-alerts-reference) and [Integrate with Prometheus](/docs/prometheus-monitoring).
 
         ## Access Logs | PUBLIC\{#access-logs-or-public}
 

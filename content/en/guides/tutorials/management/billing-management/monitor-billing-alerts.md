@@ -22,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 Monitor billing alerts to track recent usage, credit status, payment method validity, and prepaid balance for your Zilliz Cloud organization. These alerts help you detect unexpected spend and update payment methods in time to reduce the risk of service interruption.
 
-This guide explains billing-related alerts. To learn how to configure billing alerts, see [Manage Organization Alerts](./manage-organization-alerts).
+This guide explains billing-related alerts. To learn how to configure billing alerts, see [Manage Organization Alerts](/docs/manage-organization-alerts).
 
 <Admonition type="info" title="Note">
 

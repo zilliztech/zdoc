@@ -1,28 +1,28 @@
 ---
 title: "Metrics Reference | BYOC"
 slug: /metrics-alerts-reference
-sidebar_label: "Metrics Reference"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page describes organization metrics and metrics for vector databases and their collections. | BYOC"
 type: origin
-token: KnnBwce9JifxvXkd070cvgUPnag
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-metrics-alerts-reference
+sidebar_label: "Metrics Reference"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/metrics-alerts-reference/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Metrics Reference
 
 This page describes organization metrics and metrics for vector databases and their collections.
 
 ## Organization metrics\{#organization-metrics}
+
+
 
 Organization metrics cover license validity, licensed CPU core usage, and billing across all projects in the organization. Monetary values are in US dollars.
 
@@ -36,9 +36,11 @@ Organization metrics cover license validity, licensed CPU core usage, and billin
 | Credit Card Validity (day) | Days until the saved payment card expires. |
 | Advance Pay Balance (&#36;) | Funds remaining in the advance payment account. |
 
+
 ## Serving cluster metrics\{#serving-cluster-metrics}
 
 These metrics apply to clusters listed under **Serving Clusters** in the console. Cluster-level values cover the entire cluster. Collection-level values cover one collection. The charts available in the console depend on the cluster type.
+
 
 ### Pod & container resources\{#pod-and-container-resources}
 
@@ -53,7 +55,10 @@ These BYOC metrics measure CPU, memory, and network usage for pods and their con
 | Network Inbound Flow (Mbps) | Incoming network traffic to the pod, in megabits per second. |
 | Network Outbound Flow (Mbps) | Outgoing network traffic from the pod, in megabits per second. |
 
+
 ### Resources\{#resources}
+
+
 
 These metrics measure the entire cluster. Query CU and replica metrics apply to BYOC clusters.
 
@@ -65,9 +70,12 @@ These metrics measure the entire cluster. Query CU and replica metrics apply to 
 | Replica (count) | Number of replicas in the cluster. |
 | Storage (GB) | Persistent storage used by data and indexes. *Applies to all vector database types.* |
 
+
 ### Performance\{#performance}
 
 Unless an entry specifies a restriction, these metrics apply to all vector database types at both the cluster and collection levels.
+
+
 
 | Metric | Description |
 | --- | --- |
@@ -84,9 +92,12 @@ Unless an entry specifies a restriction, these metrics apply to all vector datab
 | Number of Flush Operations (counts/min) | Number of flush operations per minute. Frequent flushes can reduce cluster performance. *Cluster level only. Available on BYOC clusters.* ([Zilliz Cloud Limits](./limits#flush)) |
 | Cache Hit Rate (%) | Average cache hit rate across queries. The hit rate for each query is (total data scanned − cold data scanned) / total data scanned. *Cluster level only. BYOC clusters with tiered storage and Milvus 2.6.x.* |
 
+
 ### Data\{#data}
 
 These metrics count collections and entities. Unless an entry specifies otherwise, they apply to the entire cluster across all vector database types.
+
+
 
 | Metric | Description |
 | --- | --- |
@@ -95,7 +106,7 @@ These metrics count collections and entities. Unless an entry specifies otherwis
 | Loaded Entities (Approx.) | Approximate number of loaded entities. *BYOC clusters. Also available for an individual collection.* |
 | Number of Unloaded Collections | Number of collections in the cluster that are currently unloaded. *Available on BYOC clusters.* |
 
+
 ## Related topics\{#related-topics}
 
 - [View Metric Charts](./view-cluster-metric-charts)
-

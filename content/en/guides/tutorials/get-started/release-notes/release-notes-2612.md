@@ -124,7 +124,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Choose index build levels during offline migration.** When migrating between Zilliz Cloud organizations under the same account, choose Capacity-first, Balanced, or Precision-first for eligible indexed FloatVector, Float16Vector, and BFloat16Vector fields. For details, refer to [Offline Migration](/docs/offline-migration#getting-started).
 
-        - **Compare cluster activity from the cluster list.** Review cluster load and status in the existing cluster list, then open cluster or collection metrics for details. For details, refer to [View Metric Charts](./view-cluster-metric-charts).
+        - **Compare cluster activity from the cluster list.** Review cluster load and status in the existing cluster list, then open cluster or collection metrics for details. For details, refer to [View Metric Charts](/docs/view-cluster-metric-charts).
 
         - **External Collections on Microsoft Azure.** You can request access to object-storage External Collections in supported Microsoft Azure regions. For details, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions#feature-availability-by-region).
 

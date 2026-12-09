@@ -32,7 +32,7 @@ We're excited to announce the general availability of a major Zilliz Cloud updat
 
 - Supports [auto-indexing](./autoindex-explained) and you do not need to select indexing types anymore.
 
-- Supports settings up [resource monitors](./metrics-alerts-reference) for QPS and query latency.
+- Supports settings up [resource monitors](/docs/metrics-alerts-reference) for QPS and query latency.
 
 - Improves database creation performance by five times.
 

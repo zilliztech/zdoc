@@ -50,7 +50,7 @@ This alert system upgrade introduces **Alert Policies** for more granular and 
 
 - **Seamless Migration:** All legacy alerts have been transitioned to the new framework without disruption.
 
-For details on policy-based alerts, refer to [Manage Project Alerts](./manage-project-alerts) and the RESTful API reference pages on [creating](/reference/restful/create-alert-rule-v2), [updating](/reference/restful/update-alert-rule-v2), [listing](/reference/restful/list-alert-rules-v2), and [deleting](/reference/restful/delete-alert-rule-v2) alert rules.
+For details on policy-based alerts, refer to [Manage Project Alerts](/docs/manage-project-alerts) and the RESTful API reference pages on [creating](/reference/restful/create-alert-rule-v2), [updating](/reference/restful/update-alert-rule-v2), [listing](/reference/restful/list-alert-rules-v2), and [deleting](/reference/restful/delete-alert-rule-v2) alert rules.
 
 ## UI support for mmap settings\{#ui-support-for-mmap-settings}
 

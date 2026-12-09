@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "metrics-alerts-reference",
+  "master_sha": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+  "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+  "channel": null,
+  "source_sha256": "3807ef2e643998ba8cd082a6b79f63f5fc219433adea4e9105e381bbe9761464",
+  "shared_config_sha256": "38686fae79a146d753a50bc5ece2d49782974e5330be14ae785ee64c1405c5f2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
+      "sha256": "389ba816fcf05deac670e5c23791bd7236790ac0e39bcbd8ef116c7a04f1fd64",
+      "channels": {
+        "current_sha256": "3d28458d5974ef109a644af8beace1c9217793e4e33a861ddb9564547d29cc7b",
+        "next_sha256": "3d28458d5974ef109a644af8beace1c9217793e4e33a861ddb9564547d29cc7b"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
+      "sha256": "34ddff19a39d1ab6474cecc127b865af30c1bbbd25753352c06229d9f20e98a2",
+      "channels": {
+        "current_sha256": "f657455caf335536de70b5488c224f5668db53feca1af3cc40d0f4bc1c46fd92",
+        "next_sha256": "f657455caf335536de70b5488c224f5668db53feca1af3cc40d0f4bc1c46fd92"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "KnnBwce9JifxvXkd070cvgUPnag"
+}

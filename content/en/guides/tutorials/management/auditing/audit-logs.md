@@ -41,7 +41,7 @@ For administrative activities such as cluster backups, restores, and migrations,
     | Destination | What to prepare |
     | --- | --- |
     | Object storage | A bucket or container for retaining logs, and its project integration. Follow [Amazon S3](./integrate-with-aws-s3), [Google Cloud Storage](./integrate-with-gcp), or [Azure Blob Storage](./integrate-with-azure-blob-storage) setup instructions. |
-    | HTTPS endpoint | A service that accepts logs over HTTPS, and an integration with its URL and authentication settings. Follow [Integrate with an HTTPS Endpoint](./integrate-with-https-endpoint) to prepare the service and test the integration. |
+    | HTTPS endpoint | A service that accepts logs over HTTPS, and an integration with its URL and authentication settings. Follow [Integrate with an HTTPS Endpoint](/docs/integrate-with-https-endpoint) to prepare the service and test the integration. |
 
 <Admonition type="info" title="Notes">
 

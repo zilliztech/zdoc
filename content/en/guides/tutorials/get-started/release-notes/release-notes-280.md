@@ -64,7 +64,7 @@ For all available cloud regions, refer to [Cloud Providers & Regions](./cloud-pr
 
 This release also includes a series of enhancements:
 
-- More [metrics](./metrics-alerts-reference) for monitoring your clusters.
+- More [metrics](/docs/metrics-alerts-reference) for monitoring your clusters.
 
 - Search parameter for precision control, providing five levels for the trade-off between recall and search performance. Read [about the level parameter](./autoindex-explained#about-the-level-parameter) for more details.
 

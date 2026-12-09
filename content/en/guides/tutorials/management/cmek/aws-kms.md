@@ -1,25 +1,23 @@
 ---
 title: "AWS KMS | Cloud"
 slug: /aws-kms
-sidebar_label: "AWS KMS"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "AWS Key Management Service (KMS) is an AWS-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data. | Cloud"
 type: origin
-token: FOamwIi07ia7kpkBPW8cEuIpniu
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-aws-kms
+sidebar_label: "AWS KMS"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/aws-kms/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # AWS KMS
@@ -34,7 +32,7 @@ This feature is available in AWS and Google Cloud. It is not available on Micros
 
 </NextChannel>
 
-AWS Key Management Service (KMS) is an AWS-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data. 
+AWS Key Management Service (KMS) is an AWS-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data.
 
 ## Overview\{#overview}
 
@@ -46,7 +44,7 @@ For details on how encryption works and its scope, refer to [this section](./cme
 
 ## Before you start\{#before-you-start}
 
-- You have installed AWS CLI or have access to AWS CloudShell. 
+- You have installed AWS CLI or have access to AWS CloudShell.
 
     For details, refer to [this page](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html).
 
@@ -58,7 +56,7 @@ Each project allows up to **20** keys, regardless of the KMS providers. You can 
 
 ## Procedures\{#procedures}
 
-To add an AWS KMS key, log in to the [Zilliz Cloud console](https://cloud.zilliz.com/login), choose **Security** > **CMEK** from the left navigation pane, go into one of your projects with an applicable AWS region, click **+ CMEK**, and follow the steps in the **Add CMEK (AWS KMS)** dialog box to complete the process. 
+To add an AWS KMS key, log in to the [Zilliz Cloud console](https://cloud.zilliz.com/login), choose **Security** > **CMEK** from the left navigation pane, go into one of your projects with an applicable AWS region, click **+ CMEK**, and follow the steps in the **Add CMEK (AWS KMS)** dialog box to complete the process.
 
 Before you start, you need to determine the IAM role to use during the procedure. Available IAM roles will be listed in Zilliz Cloud once you use it to add KMS keys. Check the drop-down list in the **Select AWS IAM Role** step in the **Existing IAM Role** tab and determine whether the IAM role you need is listed.
 
@@ -88,10 +86,10 @@ If the drop-down list in **Select AWS IAM Role** on the **Existing IAM Role** ta
 
         <Admonition type="info" title="Notes">
 
-        After you back up an encrypted Zilliz Cloud cluster from one cloud region to another, you must use the same key that encrypted the original cluster to decrypt the backup in the target region. 
-        
+        After you back up an encrypted Zilliz Cloud cluster from one cloud region to another, you must use the same key that encrypted the original cluster to decrypt the backup in the target region.
+
         In this case, you can replicate the key to the region hosting the backup and submit it to Zilliz Cloud using an existing IAM role.
-        
+
         For details on creating multi-region replica keys, read [this page](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-replicate.html) in the AWS documentation.
 
         </Admonition>
@@ -256,7 +254,7 @@ Once you have added a KMS key, you can create an encrypted cluster as follows:
 
 ### Restore from an encrypted backup file\{#restore-from-an-encrypted-backup-file}
 
-When you restore an encrypted backup to a new cluster, Zilliz Cloud will use the KMS key associated with the backup file to decrypt the data before restoration. Therefore, you can restore the backup to a new cluster with or without encryption. 
+When you restore an encrypted backup to a new cluster, Zilliz Cloud will use the KMS key associated with the backup file to decrypt the data before restoration. Therefore, you can restore the backup to a new cluster with or without encryption.
 
 ![WaApbDlaYoywaMxxUMxcQLAOnDe](https://zdoc-images.s3.us-west-2.amazonaws.com/waapbdlayoywamxxumxcqlaonde.png "WaApbDlaYoywaMxxUMxcQLAOnDe")
 
@@ -267,4 +265,3 @@ The restoration procedure from an encrypted backup is almost the same as a norma
 - When this option is enabled, the cluster created after the restoration is encrypted using the KMS key specified below.
 
 - When this option is disabled, the cluster created after the restoration is unencrypted.
-

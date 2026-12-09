@@ -82,5 +82,5 @@ If you perform a [failover](./switchover-and-failover#perform-a-failover) while 
 
 ## Cluster metrics and alerts\{#cluster-metrics-and-alerts}
 
-Each cluster in a global cluster — both primary and secondary — exposes the same metrics as a regular Dedicated cluster. You can view these metrics on the cluster details page, create alerts for these metrics, or export them to an external monitoring system. For details, see [Metrics Reference](./metrics-alerts-reference).
+Each cluster in a global cluster — both primary and secondary — exposes the same metrics as a regular Dedicated cluster. You can view these metrics on the cluster details page, create alerts for these metrics, or export them to an external monitoring system. For details, see [Metrics Reference](/docs/byoc/metrics-alerts-reference).
 

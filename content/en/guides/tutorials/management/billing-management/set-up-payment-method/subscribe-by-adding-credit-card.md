@@ -126,7 +126,7 @@ For details about updating a payment method, see [Update Payment Method](./updat
 
 ## Set monitor for credit card expiration\{#set-monitor-for-credit-card-expiration}
 
-By default, monitoring for credit card expiration is disabled. However, you can enable it to receive notifications when your credit card will expire in 7 or 30 days. For more information, refer to [Manage Organization Alerts](./manage-organization-alerts). 
+By default, monitoring for credit card expiration is disabled. However, you can enable it to receive notifications when your credit card will expire in 7 or 30 days. For more information, refer to [Manage Organization Alerts](/docs/manage-organization-alerts). 
 
 ## Remove credit card\{#remove-credit-card}
 

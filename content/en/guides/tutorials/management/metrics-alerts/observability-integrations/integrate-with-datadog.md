@@ -1,23 +1,22 @@
 ---
 title: "Integrate with Datadog | Cloud"
 slug: /integrate-with-datadog
-sidebar_label: "Datadog"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Datadog is a cloud monitoring and analytics platform that provides real-time insights into application performance, infrastructure, and log management. By integrating Zilliz Cloud with Datadog, you can send metric data about your Zilliz Cloud clusters to your Datadog dashboards. | Cloud"
 type: origin
-token: JGFQwMcVmiikeOkhepGcQ8Ken0e
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-integrate-with-datadog
+sidebar_label: "Datadog"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-datadog/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Integrate with Datadog
@@ -66,7 +65,7 @@ This feature is available only to **Dedicated** clusters in an **Enterprise** pr
             | `EU1` | `https://app.datadoghq.eu` | `datadoghq.eu` | EU (Germany) |
             | `AP1` | `https://ap1.datadoghq.com` | `ap1.datadoghq.com` | Japan |
 
-            For details on Datadog sites, refer to [Access Datadog Sites](https://docs.datadoghq.com/getting_started/site/#access-the-datadog-site). 
+            For details on Datadog sites, refer to [Access Datadog Sites](https://docs.datadoghq.com/getting_started/site/#access-the-datadog-site).
 
         1. Click **Test Integration** to verify the connection between Zilliz Cloud and Datadog. If the test is successful, proceed to assign clusters.
 

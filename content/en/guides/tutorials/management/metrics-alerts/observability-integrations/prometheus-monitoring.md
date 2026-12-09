@@ -1,23 +1,22 @@
 ---
 title: "Integrate with Prometheus | Cloud"
 slug: /prometheus-monitoring
-sidebar_label: "Prometheus"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Prometheus is a monitoring system that collects metrics from configured targets at specified intervals, evaluates rule expressions, displays the results, and can trigger alerts based on specific conditions. | Cloud"
 type: origin
-token: Ex99woZlsico4FkfwxGckjRRnqf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-prometheus-monitoring
+sidebar_label: "Prometheus"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/prometheus-monitoring/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Integrate with Prometheus
@@ -28,15 +27,18 @@ By integrating Zilliz Cloud with Prometheus, you can collect and monitor metrics
 
 Prometheus integration exports Serving Cluster metrics only. It does not export Lake-Search database metrics.
 
+
 <Admonition type="info" title="Notes">
 
 This feature is available only to **Dedicated** clusters in an **Enterprise** project.
 
 </Admonition>
 
+
 ## Configure Prometheus to scrape Zilliz Cloud metrics\{#configure-prometheus-to-scrape-zilliz-cloud-metrics}
 
 To monitor Zilliz Cloud clusters with Prometheus, follow these steps:
+
 
 <Procedures>
 
@@ -58,7 +60,7 @@ To monitor Zilliz Cloud clusters with Prometheus, follow these steps:
         authorization:
           type: Bearer
           credentials: {{apiKey}}
-        
+
         static_configs:
             - targets: ["api.cloud.zilliz.com"]
     ```
@@ -82,6 +84,8 @@ To monitor Zilliz Cloud clusters with Prometheus, follow these steps:
 1. Save the changes to the `Prometheus.yml` file.
 
 </Procedures>
+
+
 
 For more details, refer to [Prometheus official documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config).
 
@@ -177,10 +181,10 @@ Here are some example queries you can use to analyze Zilliz Cloud metrics with P
 
     ```plaintext
     histogram_quantile(
-        0.70, 
+        0.70,
         sum(
             rate(zilliz_request_duration_seconds_bucket{cluster_id='in01-xxxxx',request_type='insert'}[$__rate_interval])
-        ) by (le) 
+        ) by (le)
     )
     ```
 
@@ -203,5 +207,3 @@ Here are some example queries you can use to analyze Zilliz Cloud metrics with P
     ```plaintext
     sum(increase(zilliz_slow_queries_total{cluster_id=?}[5m]))
     ```
-
-    

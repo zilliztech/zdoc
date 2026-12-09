@@ -1,37 +1,38 @@
 ---
 title: "Manage Project Alerts | Cloud"
 slug: /manage-project-alerts
-sidebar_label: "Manage Project Alerts"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Project alerts enable proactive monitoring of your Zilliz Cloud clusters by sending notifications when specified conditions are met. You can configure project alerts to monitor cluster metrics such as CU capacity, query performance, ensuring you're immediately notified of potential issues that require attention. | Cloud"
 type: origin
-token: NvDLw4kFji0xeWkc4Hpc9wUfnRh
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-manage-project-alerts
+sidebar_label: "Manage Project Alerts"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-project-alerts/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Project Alerts
 
 Project alerts enable proactive monitoring of your Zilliz Cloud clusters by sending notifications when specified conditions are met. You can configure project alerts to monitor cluster metrics such as CU capacity, query performance, ensuring you're immediately notified of potential issues that require attention.
 
+
 <Admonition type="info" title="Notes">
 
 This feature is available only to **Dedicated** clusters.
 
 </Admonition>
+
 
 ## Before you start\{#before-you-start}
 
@@ -304,4 +305,3 @@ If you find the notifications too frequent, you can:
 - [Edit the alert](./manage-project-alerts#edit-an-alert) to adjust the condition thresholds or duration requirements
 
 - [Disable the alert](./manage-project-alerts#disable-or-enable-an-alert) temporarily to stop all notifications while retaining the configuration
-

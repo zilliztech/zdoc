@@ -88,7 +88,7 @@ Enable automatic forwarding when you need an ongoing copy of administrative acti
 
     - **Object storage:** Use a bucket or container to keep log files for archiving or later processing. Create an [Amazon S3](./integrate-with-aws-s3), [Google Cloud Storage](./integrate-with-gcp), or [Azure Blob Storage](./integrate-with-azure-blob-storage) integration with the access required to write logs.
 
-    - **HTTPS endpoint:** Use a receiving service to ingest logs into your processing system. Prepare the service's HTTPS URL and authentication details, then follow [Integrate with an HTTPS Endpoint](./integrate-with-https-endpoint). Creating the integration connects Zilliz Cloud to an existing receiver; it does not create that service or start forwarding.
+    - **HTTPS endpoint:** Use a receiving service to ingest logs into your processing system. Prepare the service's HTTPS URL and authentication details, then follow [Integrate with an HTTPS Endpoint](/docs/integrate-with-https-endpoint). Creating the integration connects Zilliz Cloud to an existing receiver; it does not create that service or start forwarding.
 
 ### Configure forwarding\{#configure-forwarding}
 

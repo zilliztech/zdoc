@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-project-alerts",
+  "master_sha": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+  "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+  "channel": null,
+  "source_sha256": "a848a9eafdd56c1102b6f4a3df9d4b11944f84a1f4e3ebc66925a610273e8631",
+  "shared_config_sha256": "38686fae79a146d753a50bc5ece2d49782974e5330be14ae785ee64c1405c5f2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/metrics-alerts/manage-project-alerts.md",
+      "sha256": "db362c4c4075735a6156084a98461b68f7d8574bbcd0ed8849b08019e5d39eb4",
+      "channels": {
+        "current_sha256": "3bb4dbe01b850710e8852d6b408a223e80582458e3da0d2d775e11814ef10c8d",
+        "next_sha256": "3bb4dbe01b850710e8852d6b408a223e80582458e3da0d2d775e11814ef10c8d"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/metrics-alerts/manage-project-alerts.md",
+      "sha256": "14ea65b81fa6870649f5aa2acaade453c1d69665151c7211b0c05b2c19ec8169",
+      "channels": {
+        "current_sha256": "a8498bc2d5af1601c687f0281a794ad493ae059a5e5dec556c6485d6f5237b25",
+        "next_sha256": "a8498bc2d5af1601c687f0281a794ad493ae059a5e5dec556c6485d6f5237b25"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "NvDLw4kFji0xeWkc4Hpc9wUfnRh"
+}

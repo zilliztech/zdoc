@@ -106,7 +106,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Clearer source and target selection for migration** — The cross-cluster migration wizard now filters clusters by the project selected on each side, so only valid source and target clusters are shown. For details, refer to [Offline Migration](./offline-migration).
 
-        - **Project alerts for log forwarding failures** — You can now create project alerts for Audit Log, Access Log, and Slow Log forwarding failures. Zilliz Cloud notifies configured recipients when forwarding fails, helping you identify issues quickly. Audit Log billing is automatically paused and resumes when forwarding recovers. For details, refer to [Manage Project Alerts](./manage-project-alerts)
+        - **Project alerts for log forwarding failures** — You can now create project alerts for Audit Log, Access Log, and Slow Log forwarding failures. Zilliz Cloud notifies configured recipients when forwarding fails, helping you identify issues quickly. Audit Log billing is automatically paused and resumes when forwarding recovers. For details, refer to [Manage Project Alerts](/docs/manage-project-alerts)
 
         - **Lake-Search for BYOC** — BYOC projects can now enable Lake-Search per Data Plane from the new Lake-Search entry under Serving Clusters, and use Lake-Search, external collections, and project databases inside your own cloud account. For details, refer to [Quick Start to Search in Lake-Search](/docs/byoc/quick-start-to-on-demand-search), [Lake-Search Database](/docs/byoc/on-demand-database), and [Manage External Collections (Console)](/docs/byoc/manage-external-collections-console).
 

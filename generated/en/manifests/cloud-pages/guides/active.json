@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "group": "guides",
+  "pages": [
+    {
+      "page_url": "tutorials/ai-models/integrate-with-model-providers",
+      "page": "integrate-with-model-providers",
+      "feishu_doc_token": "B1cSwfWcri4VJLkCR20cHIs6nCf",
+      "feishu_aliases": [
+        "B1cSwfWcri4VJLkCR20cHIs6nCf"
+      ],
+      "anchors": {
+        "Integrate with Model Providers": "integrate-with-model-providers",
+        "integrate-with-model-providers": "integrate-with-model-providers",
+        "Supported model providers": "supported-model-providers",
+        "supported-model-providers": "supported-model-providers",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create an integration in the Zilliz Cloud console": "create-an-integration-in-the-zilliz-cloud-console",
+        "create-an-integration-in-the-zilliz-cloud-console": "create-an-integration-in-the-zilliz-cloud-console",
+        "Manage integrations": "manage-integrations",
+        "manage-integrations": "manage-integrations",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvlW61fR9it6",
+      "record": "generated/en/manifests/cloud-pages/guides/integrate-with-model-providers.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/ai-models/integrate-with-model-providers"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cmek/aws-kms",
+      "page": "aws-kms",
+      "feishu_doc_token": "FOamwIi07ia7kpkBPW8cEuIpniu",
+      "feishu_aliases": [
+        "FOamwIi07ia7kpkBPW8cEuIpniu"
+      ],
+      "anchors": {
+        "AWS KMS": "aws-kms",
+        "aws-kms": "aws-kms",
+        "Overview": "overview",
+        "overview": "overview",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Add a KMS key": "add-a-kms-key",
+        "add-a-kms-key": "add-a-kms-key",
+        "Procedures": "procedures",
+        "procedures": "procedures",
+        "Add a KMS key using an existing role": "add-a-kms-key-using-an-existing-role",
+        "add-a-kms-key-using-an-existing-role": "add-a-kms-key-using-an-existing-role",
+        "Add a KMS key using a new role": "add-a-kms-key-using-a-new-role",
+        "add-a-kms-key-using-a-new-role": "add-a-kms-key-using-a-new-role",
+        "Manage AWS KMS keys": "manage-aws-kms-keys",
+        "manage-aws-kms-keys": "manage-aws-kms-keys",
+        "Use AWS KMS keys": "use-aws-kms-keys",
+        "use-aws-kms-keys": "use-aws-kms-keys",
+        "Create an encrypted cluster": "create-an-encrypted-cluster",
+        "create-an-encrypted-cluster": "create-an-encrypted-cluster",
+        "Restore from an encrypted backup file": "restore-from-an-encrypted-backup-file",
+        "restore-from-an-encrypted-backup-file": "restore-from-an-encrypted-backup-file"
+      },
+      "last_seen_record_id": "recvlVRshUU8wf",
+      "record": "generated/en/manifests/cloud-pages/guides/aws-kms.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cmek/aws-kms"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/cmek/aws-kms"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
+      "page": "manage-notification-channels",
+      "feishu_doc_token": "ARpTwYXlIi7ZLtkEHx5ciUK6nuc",
+      "feishu_aliases": [
+        "ARpTwYXlIi7ZLtkEHx5ciUK6nuc"
+      ],
+      "anchors": {
+        "Manage Notification Channels": "manage-notification-channels",
+        "manage-notification-channels": "manage-notification-channels",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Set up notification channels": "set-up-notification-channels",
+        "set-up-notification-channels": "set-up-notification-channels",
+        "Email": "email",
+        "email": "email",
+        "PagerDuty": "pagerduty",
+        "pagerduty": "pagerduty",
+        "Slack": "slack",
+        "slack": "slack",
+        "Opsgenie": "opsgenie",
+        "opsgenie": "opsgenie",
+        "Lark": "lark",
+        "lark": "lark",
+        "Webhook": "webhook",
+        "webhook": "webhook",
+        "WeCom": "wecom",
+        "wecom": "wecom",
+        "DingTalk": "dingtalk",
+        "dingtalk": "dingtalk",
+        "Test connectivity": "test-connectivity",
+        "test-connectivity": "test-connectivity"
+      },
+      "last_seen_record_id": "recvlVXMAUCmgx",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-notification-channels.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/metrics-alerts/manage-notification-channels"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/metrics-alerts/manage-notification-channels"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/manage-organization-alerts",
+      "page": "manage-organization-alerts",
+      "feishu_doc_token": "UPg7wiU71ioeELk8I8KcLDYqncb",
+      "feishu_aliases": [
+        "UPg7wiU71ioeELk8I8KcLDYqncb"
+      ],
+      "anchors": {
+        "Manage Organization Alerts": "manage-organization-alerts",
+        "manage-organization-alerts": "manage-organization-alerts",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "View organization alerts": "view-organization-alerts",
+        "view-organization-alerts": "view-organization-alerts",
+        "Alert history": "alert-history",
+        "alert-history": "alert-history",
+        "Alert settings": "alert-settings",
+        "alert-settings": "alert-settings",
+        "Manage organization alerts": "manage-organization-alerts",
+        "Disable or enable an alert": "disable-or-enable-an-alert",
+        "disable-or-enable-an-alert": "disable-or-enable-an-alert",
+        "Edit an alert": "edit-an-alert",
+        "edit-an-alert": "edit-an-alert",
+        "Clone an alert": "clone-an-alert",
+        "clone-an-alert": "clone-an-alert",
+        "Configure alert receiver settings": "configure-alert-receiver-settings",
+        "configure-alert-receiver-settings": "configure-alert-receiver-settings",
+        "FAQ": "faq",
+        "faq": "faq",
+        "How often will I receive alert notifications when an alert is triggered?": "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered",
+        "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered": "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered"
+      },
+      "last_seen_record_id": "recvlVXI1pN2eW",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-organization-alerts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/metrics-alerts/manage-organization-alerts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/metrics-alerts/manage-organization-alerts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
+      "page": "manage-project-alerts",
+      "feishu_doc_token": "NvDLw4kFji0xeWkc4Hpc9wUfnRh",
+      "feishu_aliases": [
+        "NvDLw4kFji0xeWkc4Hpc9wUfnRh"
+      ],
+      "anchors": {
+        "Manage Project Alerts": "manage-project-alerts",
+        "manage-project-alerts": "manage-project-alerts",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "View project alerts": "view-project-alerts",
+        "view-project-alerts": "view-project-alerts",
+        "Alert history": "alert-history",
+        "alert-history": "alert-history",
+        "Alert settings": "alert-settings",
+        "alert-settings": "alert-settings",
+        "Create a project alert": "create-a-project-alert",
+        "create-a-project-alert": "create-a-project-alert",
+        "Manage project alerts": "manage-project-alerts",
+        "Disable or enable an alert": "disable-or-enable-an-alert",
+        "disable-or-enable-an-alert": "disable-or-enable-an-alert",
+        "Edit an alert": "edit-an-alert",
+        "edit-an-alert": "edit-an-alert",
+        "Clone an alert": "clone-an-alert",
+        "clone-an-alert": "clone-an-alert",
+        "Delete an alert": "delete-an-alert",
+        "delete-an-alert": "delete-an-alert",
+        "Configure alert receiver settings": "configure-alert-receiver-settings",
+        "configure-alert-receiver-settings": "configure-alert-receiver-settings",
+        "FAQ": "faq",
+        "faq": "faq",
+        "How often will I receive alert notifications when an alert is triggered?": "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered",
+        "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered": "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered"
+      },
+      "last_seen_record_id": "recvlVXJOvP9KL",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-project-alerts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/metrics-alerts/manage-project-alerts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/metrics-alerts/manage-project-alerts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/metrics-alerts-reference",
+      "page": "metrics-alerts-reference",
+      "feishu_doc_token": "KnnBwce9JifxvXkd070cvgUPnag",
+      "feishu_aliases": [
+        "KnnBwce9JifxvXkd070cvgUPnag"
+      ],
+      "anchors": {
+        "Metrics Reference": "metrics-reference",
+        "metrics-reference": "metrics-reference",
+        "Organization metrics": "organization-metrics",
+        "organization-metrics": "organization-metrics",
+        "Serving cluster metrics": "serving-cluster-metrics",
+        "serving-cluster-metrics": "serving-cluster-metrics",
+        "Resources": "resources",
+        "resources": "resources",
+        "Performance": "performance",
+        "performance": "performance",
+        "Data": "data",
+        "data": "data",
+        "Related topics": "related-topics",
+        "related-topics": "related-topics",
+        "Pod & container resources": "pod-and-container-resources",
+        "pod-and-container-resources": "pod-and-container-resources"
+      },
+      "last_seen_record_id": "recvlVXyNY9lD9",
+      "record": "generated/en/manifests/cloud-pages/guides/metrics-alerts-reference.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/metrics-alerts/metrics-alerts-reference"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/metrics-alerts/metrics-alerts-reference"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/observability-integrations/integrate-with-datadog",
+      "page": "integrate-with-datadog",
+      "feishu_doc_token": "JGFQwMcVmiikeOkhepGcQ8Ken0e",
+      "feishu_aliases": [
+        "JGFQwMcVmiikeOkhepGcQ8Ken0e"
+      ],
+      "anchors": {
+        "Integrate with Datadog": "integrate-with-datadog",
+        "integrate-with-datadog": "integrate-with-datadog",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Monitor integration progress": "monitor-integration-progress",
+        "monitor-integration-progress": "monitor-integration-progress",
+        "Manage integrations": "manage-integrations",
+        "manage-integrations": "manage-integrations",
+        "Performance metrics available to Datadog": "performance-metrics-available-to-datadog",
+        "performance-metrics-available-to-datadog": "performance-metrics-available-to-datadog",
+        "Resource": "resource",
+        "resource": "resource",
+        "Performance": "performance",
+        "performance": "performance",
+        "Data": "data",
+        "data": "data",
+        "Tags available to Datadog": "tags-available-to-datadog",
+        "tags-available-to-datadog": "tags-available-to-datadog"
+      },
+      "last_seen_record_id": "recvlVY1kqYfLO",
+      "record": "generated/en/manifests/cloud-pages/guides/integrate-with-datadog.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/metrics-alerts/observability-integrations/integrate-with-datadog"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint",
+      "page": "integrate-with-https-endpoint",
+      "feishu_doc_token": "OeMhwPg82iCzGskj1sLcQgAZndg",
+      "feishu_aliases": [
+        "OeMhwPg82iCzGskj1sLcQgAZndg"
+      ],
+      "anchors": {
+        "Integrate with an HTTPS Endpoint": "integrate-with-an-https-endpoint",
+        "integrate-with-an-https-endpoint": "integrate-with-an-https-endpoint",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create an HTTPS Endpoint integration": "create-an-https-endpoint-integration",
+        "create-an-https-endpoint-integration": "create-an-https-endpoint-integration",
+        "Test the connection": "test-the-connection",
+        "test-the-connection": "test-the-connection",
+        "Enable log forwarding": "enable-log-forwarding",
+        "enable-log-forwarding": "enable-log-forwarding",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "reczz28b2hdJVXQJ",
+      "record": "generated/en/manifests/cloud-pages/guides/integrate-with-https-endpoint.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring",
+      "page": "prometheus-monitoring",
+      "feishu_doc_token": "Ex99woZlsico4FkfwxGckjRRnqf",
+      "feishu_aliases": [
+        "Ex99woZlsico4FkfwxGckjRRnqf"
+      ],
+      "anchors": {
+        "Integrate with Prometheus": "integrate-with-prometheus",
+        "integrate-with-prometheus": "integrate-with-prometheus",
+        "Configure Prometheus to scrape Zilliz Cloud metrics": "configure-prometheus-to-scrape-zilliz-cloud-metrics",
+        "configure-prometheus-to-scrape-zilliz-cloud-metrics": "configure-prometheus-to-scrape-zilliz-cloud-metrics",
+        "Example scraped metrics": "example-scraped-metrics",
+        "example-scraped-metrics": "example-scraped-metrics",
+        "Zilliz Cloud metric labels": "zilliz-cloud-metric-labels",
+        "zilliz-cloud-metric-labels": "zilliz-cloud-metric-labels",
+        "Available metrics": "available-metrics",
+        "available-metrics": "available-metrics",
+        "Example Prometheus queries": "example-prometheus-queries",
+        "example-prometheus-queries": "example-prometheus-queries"
+      },
+      "last_seen_record_id": "recvlVXUrTSjZJ",
+      "record": "generated/en/manifests/cloud-pages/guides/prometheus-monitoring.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
+      "page": "view-cluster-metric-charts",
+      "feishu_doc_token": "DbPIw4jLOiEabCk5uptc6EZ1nbf",
+      "feishu_aliases": [
+        "DbPIw4jLOiEabCk5uptc6EZ1nbf"
+      ],
+      "anchors": {
+        "View Metric Charts": "view-metric-charts",
+        "view-metric-charts": "view-metric-charts",
+        "Cluster charts": "cluster-charts",
+        "cluster-charts": "cluster-charts",
+        "Collection charts": "collection-charts",
+        "collection-charts": "collection-charts"
+      },
+      "last_seen_record_id": "recvlVXG1nlQpa",
+      "record": "generated/en/manifests/cloud-pages/guides/view-cluster-metric-charts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/metrics-alerts/view-cluster-metric-charts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/metrics-alerts/view-cluster-metric-charts"
+        }
+      ]
+    }
+  ]
+}

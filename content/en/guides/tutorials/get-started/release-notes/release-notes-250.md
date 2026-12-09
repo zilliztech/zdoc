@@ -50,7 +50,7 @@ In the Data Layer, Zilliz Cloud provides three built-in roles: Admin, Read-Only,
 
 ## Metrics & Alert\{#metrics-and-alert}
 
-In this release, we made a refactor of [metric boards and alert system](./metrics-alerts-reference). In the new version, you have the capability to monitor a comprehensive range of metrics:
+In this release, we made a refactor of [metric boards and alert system](/docs/metrics-alerts-reference). In the new version, you have the capability to monitor a comprehensive range of metrics:
 
 - Resource Usage Metrics: This includes a detailed view of CU (Compute Unit) computation resource utilization, CU capacity utilization (fullness), and overall storage usage.
 

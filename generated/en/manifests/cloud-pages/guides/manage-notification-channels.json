@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-notification-channels",
+  "master_sha": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+  "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+  "channel": null,
+  "source_sha256": "f9250655311107cb174bb90b91c482440e03e9a8cfec9fd9afad109c3c3af645",
+  "shared_config_sha256": "38686fae79a146d753a50bc5ece2d49782974e5330be14ae785ee64c1405c5f2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/metrics-alerts/manage-notification-channels.md",
+      "sha256": "2a512f32e634a4c2636bc7119896547c043fd2e7399364cabf3319d24a1c99c2",
+      "channels": {
+        "current_sha256": "7fd7daec3e50244640da612812edd7b41e3f1fee82a69fb959ecde565d71c133",
+        "next_sha256": "7fd7daec3e50244640da612812edd7b41e3f1fee82a69fb959ecde565d71c133"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/metrics-alerts/manage-notification-channels.md",
+      "sha256": "614740a8fefbf10bac26da747a194994a6d891e5112e2df8d6a9dbb5e54e83eb",
+      "channels": {
+        "current_sha256": "bdf7c3be99d61fe6cd3fc39dc9d1737d10a8b08aeb28c6c601a9c538c6509e18",
+        "next_sha256": "bdf7c3be99d61fe6cd3fc39dc9d1737d10a8b08aeb28c6c601a9c538c6509e18"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "ARpTwYXlIi7ZLtkEHx5ciUK6nuc"
+}

@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "group": "guides",
+  "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+  "dev_baseline_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+  "cache_eligible": true,
+  "pages": [
+    {
+      "page_url": "tutorials/ai-models/integrate-with-model-providers",
+      "page": "integrate-with-model-providers",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/integrate-with-model-providers.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/ai-models/integrate-with-model-providers.md",
+          "sha256": "4928a3bad3778936f7d6026b65f4e41c63dbe06a10294147d7bb1e00b311db87"
+        }
+      ],
+      "inputs_sha256": "b48e34df50ce716bf15caaa96435f652878cb9b29138ad57973d4736e6f4f649"
+    },
+    {
+      "page_url": "tutorials/management/cmek/aws-kms",
+      "page": "aws-kms",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/aws-kms.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/cmek/aws-kms.md",
+          "sha256": "ea1ee5835296ba06863b1fd2709925703c4a04b58c31e5c4476f47260d6562e4"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/cmek/aws-kms.md",
+          "sha256": "f68c95bd4e5f0199286a8eb5e5641104700e77912d01605b2151f1b7ce79cbda"
+        }
+      ],
+      "inputs_sha256": "5a63d3438cb11705f8a06af9abe0ffb8497b0584cf94465a2a19a9ab4db46cb7"
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
+      "page": "manage-notification-channels",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-notification-channels.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/metrics-alerts/manage-notification-channels.md",
+          "sha256": "2a512f32e634a4c2636bc7119896547c043fd2e7399364cabf3319d24a1c99c2"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/metrics-alerts/manage-notification-channels.md",
+          "sha256": "614740a8fefbf10bac26da747a194994a6d891e5112e2df8d6a9dbb5e54e83eb"
+        }
+      ],
+      "inputs_sha256": "57f12945072cf6d6a3332c4b1296b28593246202499c3a40c4d3ca9bfad9446b"
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/manage-organization-alerts",
+      "page": "manage-organization-alerts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-organization-alerts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/metrics-alerts/manage-organization-alerts.md",
+          "sha256": "c38fd4a74fbb3f8857da883bc3fe0b44177e0ea4601f19a8979468d8fdc7ea42"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/metrics-alerts/manage-organization-alerts.md",
+          "sha256": "de83bff8d142889b06677d3fc9eca917f156bf21059624e78252aeed8e7c5498"
+        }
+      ],
+      "inputs_sha256": "4009f921ddfa967175997c43833a8a9f560ee415460662d28c2b36b843dba4fc"
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
+      "page": "manage-project-alerts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-project-alerts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/metrics-alerts/manage-project-alerts.md",
+          "sha256": "db362c4c4075735a6156084a98461b68f7d8574bbcd0ed8849b08019e5d39eb4"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/metrics-alerts/manage-project-alerts.md",
+          "sha256": "14ea65b81fa6870649f5aa2acaade453c1d69665151c7211b0c05b2c19ec8169"
+        }
+      ],
+      "inputs_sha256": "dc05c56352bd6d48277f3ec2fa017059747e1d4ab9469541f5937625c662f0fc"
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/metrics-alerts-reference",
+      "page": "metrics-alerts-reference",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/metrics-alerts-reference.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
+          "sha256": "389ba816fcf05deac670e5c23791bd7236790ac0e39bcbd8ef116c7a04f1fd64"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
+          "sha256": "34ddff19a39d1ab6474cecc127b865af30c1bbbd25753352c06229d9f20e98a2"
+        }
+      ],
+      "inputs_sha256": "e30f1333627bd5d1e52de36015dd72e5091b9e6a90314f8454715981c4c9da04"
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/observability-integrations/integrate-with-datadog",
+      "page": "integrate-with-datadog",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/integrate-with-datadog.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/integrate-with-datadog.md",
+          "sha256": "c3ed24f3b6f2722e673fd8e8924d77f382883deb69f433ccd8427981f5af9896"
+        }
+      ],
+      "inputs_sha256": "357c39fcd1128050a118123f09bb43dd56dffbeca2f7f69fb23ef000fbdb6349"
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint",
+      "page": "integrate-with-https-endpoint",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/integrate-with-https-endpoint.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md",
+          "sha256": "d25741f8fec57d5e0e878be3c0913b2d68e603d27009551e9189af4e3fab3121"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md",
+          "sha256": "3aa2be4f631cf8b944dcb5dc9808bd52e27bb60c8e5aed9b781a22a3aa7e1800"
+        }
+      ],
+      "inputs_sha256": "8a21f9adc37b734a1281f9391e0a6a1d363b59b15393be2b40c54b8dac2bbdd4"
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring",
+      "page": "prometheus-monitoring",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/prometheus-monitoring.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
+          "sha256": "8178859b6c97ee27108c703b5905b9ccfb607eee3150ce92741c847b9176a30f"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
+          "sha256": "8b9d71864a95a73d9249405c2dc2dd34b476297dc5427d58798c42d21d86fc07"
+        }
+      ],
+      "inputs_sha256": "86e20b80261de65111f55b5d838db69e6da71ddce6dbbc0bbde5d83d55e85734"
+    },
+    {
+      "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
+      "page": "view-cluster-metric-charts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/view-cluster-metric-charts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
+          "sha256": "991dc44109c3030ec4c851d126a2a092a567292dc8c56997a5a3f04da3ace98c"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
+          "sha256": "25a8a41f07acb5b993c8ccca14fed97ecf23b050a3ffcd9879dd8850371e4672"
+        }
+      ],
+      "inputs_sha256": "948743b2ccd82b7cde0008e3f6b32108c9890ce8d4700f8a0d2acd4b983909f2"
+    }
+  ]
+}

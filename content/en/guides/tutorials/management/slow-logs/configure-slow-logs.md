@@ -36,7 +36,7 @@ Use slow logs to investigate Search, HybridSearch, and Query requests that take 
 
     - **To store logs in a bucket or container:** Set up an [Amazon S3](./integrate-with-aws-s3), [Google Cloud Storage](./integrate-with-gcp), or [Azure Blob Storage](./integrate-with-azure-blob-storage) integration for your cluster's region.
 
-    - **To send logs to your logging system:** Prepare a service that receives logs over HTTPS and configure an [HTTPS Endpoint integration](./integrate-with-https-endpoint) with its URL and authentication settings.
+    - **To send logs to your logging system:** Prepare a service that receives logs over HTTPS and configure an [HTTPS Endpoint integration](/docs/integrate-with-https-endpoint) with its URL and authentication settings.
 
 Slow logging is configured independently of audit and access logging. You do not need to turn either off to configure slow logs. Creating an integration prepares the destination; the steps below enable forwarding from the cluster.
 

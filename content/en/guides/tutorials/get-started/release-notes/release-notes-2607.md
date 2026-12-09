@@ -70,7 +70,7 @@ import Grid from '@site/src/components/Grid';
 
         Lake-Search now expose collection-level performance metrics, including latency and QPS in the web console, so you can isolate workload behavior and troubleshoot individual collections more precisely.
 
-        For details, refer to [Metrics Reference](./metrics-alerts-reference).
+        For details, refer to [Metrics Reference](/docs/metrics-alerts-reference).
 
         ## Storage and storage-request billing for Lake-Search databases and paid volumes\{#storage-and-storage-request-billing-for-lake-search-databases-and-paid-volumes}
 

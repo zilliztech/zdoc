@@ -1,25 +1,22 @@
 ---
 title: "Manage Organization Alerts | Cloud"
 slug: /manage-organization-alerts
-sidebar_label: "Manage Organization Alerts"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Organization alerts monitor billing and account-related metrics across your entire Zilliz Cloud organization. Unlike project alerts that focus on cluster performance, organization alerts help you track credit balances, payment methods, and usage patterns to ensure uninterrupted service and prevent unexpected billing issues. Stay informed about account health and avoid service disruptions by receiving timely notifications about credit depletion, payment failures, and usage thresholds. | Cloud"
 type: origin
-token: UPg7wiU71ioeELk8I8KcLDYqncb
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-manage-organization-alerts
+sidebar_label: "Manage Organization Alerts"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-organization-alerts/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Organization Alerts
@@ -156,4 +153,3 @@ If you find the notifications too frequent, you can:
 - [Edit the alert](./manage-organization-alerts#edit-an-alert) to adjust the condition thresholds or duration requirements
 
 - [Disable the alert](./manage-organization-alerts#disable-or-enable-an-alert) temporarily to stop all notifications while retaining the configuration
-

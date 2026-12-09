@@ -46,7 +46,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>Lifecycle Governance:</strong> Supports automated zero-downtime rotation, instant data lockdown via key revocation, and immutable configurations to prevent security drift.
 
-        For details, refer to [Customer-Managed Encryption Keys](./cmek) and [AWS KMS](./aws-kms).
+        For details, refer to [Customer-Managed Encryption Keys](./cmek) and [AWS KMS](/docs/aws-kms).
 
         ## BYOC now available on Azure\{#byoc-now-available-on-azure}
 
@@ -90,7 +90,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Zilliz Hosted Models (Private Preview)**: Deploy fully managed model instances directly on Zilliz infrastructure to ensure stable, high-performance inference with zero data transfer fees. With models running in the Zilliz Cloud environment, your data stays within a private network, ensuring enhanced privacy and ultra-low latency.
 
-        Additionally, to streamline integration with third-party models, we’ve introduced **Third-Party Model Provider Integration**. This feature allows you to manage AI model credentials within Zilliz Cloud and rotate API keys at any time without modifying application code, ensuring flexible and secure integration. For details, refer to [Integrate with Model Providers](./integrate-with-model-providers).
+        Additionally, to streamline integration with third-party models, we’ve introduced **Third-Party Model Provider Integration**. This feature allows you to manage AI model credentials within Zilliz Cloud and rotate API keys at any time without modifying application code, ensuring flexible and secure integration. For details, refer to [Integrate with Model Providers](/docs/integrate-with-model-providers).
 
         ## Dynamic Replica Autoscaling\{#dynamic-replica-autoscaling}
 

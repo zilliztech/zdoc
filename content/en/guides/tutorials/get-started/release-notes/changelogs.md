@@ -274,7 +274,7 @@ Last updated: Dec 7, 2026
 
         - 💾 [Storage integration](/docs/byoc/integrate-with-aws-s3) and [external volumes](/docs/byoc/external-volume) become available for BYOC projects.
 
-        - 📈 [Collection-level metrics](./metrics-alerts-reference) go online for Lake-Search.
+        - 📈 [Collection-level metrics](/docs/metrics-alerts-reference) go online for Lake-Search.
 
         - 💳 Lake-Search and external volumes now incur charges. For the breakdown, see [Lake-Search Cost](./lake-search-cost) and [Storage Request Cost](./storage-request-cost).
 
@@ -440,7 +440,7 @@ Last updated: Dec 7, 2026
 
         - [🌎 Global cluster](./global-cluster-explained) now fully supports regional disaster recovery failure with refined platform capabilities.
 
-        - 📈 More fine-grained [metrics are available at the collection level](./metrics-alerts-reference).
+        - 📈 More fine-grained [metrics are available at the collection level](/docs/metrics-alerts-reference).
 
         - 📋 [Access logs](./access-log-overview) are available in Public Preview.
 
@@ -602,7 +602,7 @@ Last updated: Dec 7, 2026
 
         - 🔍  Full-text search capabilities are now available during [migrations](./via-endpoint#getting-started).
 
-        - ⏰  Customizing the [notification interval](./manage-project-alerts#alert-settings) to suppress repeated alerts.
+        - ⏰  Customizing the [notification interval](/docs/manage-project-alerts) to suppress repeated alerts.
 
         - 🔧  The [dynamic field can be enabled for existing collections](./modify-collections#example-5-enable-dynamic-field) without collection recreations.
 
@@ -722,7 +722,7 @@ Last updated: Dec 7, 2026
 
         - 📚  [Migration docs and best practices](./migrate-between-clusters) refactored
 
-        - [🚨  Policy-based alerts](./manage-project-alerts) for granular and flexible monitoring
+        - [🚨  Policy-based alerts](/docs/manage-project-alerts) for granular and flexible monitoring
 
         - ⚙️  mmap settings on the Zilliz Cloud console
 
@@ -866,7 +866,7 @@ Last updated: Dec 7, 2026
 
         - **New Region**: 🇯🇵 AWS Tokyo (ap-northeast-1)
 
-        - [📊  Integrate with Prometheus](./prometheus-monitoring)
+        - [📊  Integrate with Prometheus](/docs/prometheus-monitoring)
 
         - [🔑  Single sign-on (SSO)](./single-sign-on) with Auth0
 
@@ -1038,7 +1038,7 @@ Last updated: Dec 7, 2026
 
         - [🔐  API keys](./manage-api-keys) enhanced with RBAC principles
 
-        - 📊  [Metric boards and alert system](./metrics-alerts-reference) refactored
+        - 📊  [Metric boards and alert system](/docs/metrics-alerts-reference) refactored
 
     </div>
 

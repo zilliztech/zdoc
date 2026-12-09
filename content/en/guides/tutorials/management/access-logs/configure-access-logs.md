@@ -39,7 +39,7 @@ Use access logs to understand how applications search and query your data. Choos
     | If you want to… | Prepare… |
     | --- | --- |
     | Store logs in a bucket or container | An [Amazon S3](./integrate-with-aws-s3), [Google Cloud Storage](./integrate-with-gcp), or [Azure Blob Storage](./integrate-with-azure-blob-storage) integration. |
-    | Send logs to your logging system | A service that accepts logs over HTTPS and an [HTTPS Endpoint integration](./integrate-with-https-endpoint) with its URL and authentication settings. |
+    | Send logs to your logging system | A service that accepts logs over HTTPS and an [HTTPS Endpoint integration](/docs/integrate-with-https-endpoint) with its URL and authentication settings. |
 
 ## Enable access log forwarding\{#enable-access-log-forwarding}
 

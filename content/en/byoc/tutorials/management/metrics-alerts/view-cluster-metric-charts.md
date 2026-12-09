@@ -1,25 +1,22 @@
 ---
 title: "View Metric Charts | BYOC"
 slug: /view-cluster-metric-charts
-sidebar_label: "View Metric Charts"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Use metric charts to track traffic, latency, and resource usage for a vector database or an individual collection. | BYOC"
 type: origin
-token: DbPIw4jLOiEabCk5uptc6EZ1nbf
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-view-cluster-metric-charts
+sidebar_label: "View Metric Charts"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-cluster-metric-charts/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # View Metric Charts

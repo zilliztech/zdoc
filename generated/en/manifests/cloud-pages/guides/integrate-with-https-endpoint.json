@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "integrate-with-https-endpoint",
+  "master_sha": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+  "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+  "channel": null,
+  "source_sha256": "8e7c7d6b787031406baa191f12ea789696f6c578dac68e29b4afd66aa87cafe2",
+  "shared_config_sha256": "38686fae79a146d753a50bc5ece2d49782974e5330be14ae785ee64c1405c5f2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md",
+      "sha256": "d25741f8fec57d5e0e878be3c0913b2d68e603d27009551e9189af4e3fab3121",
+      "channels": {
+        "current_sha256": "f420310af636639ef13ca76b9be24c9074067018219c71be65b792b4711aedfa",
+        "next_sha256": "f420310af636639ef13ca76b9be24c9074067018219c71be65b792b4711aedfa"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md",
+      "sha256": "3aa2be4f631cf8b944dcb5dc9808bd52e27bb60c8e5aed9b781a22a3aa7e1800",
+      "channels": {
+        "current_sha256": "086ac026874f2180a57ceee069b50b267d154764e17248149c24c9e5e273c3e5",
+        "next_sha256": "086ac026874f2180a57ceee069b50b267d154764e17248149c24c9e5e273c3e5"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "OeMhwPg82iCzGskj1sLcQgAZndg"
+}

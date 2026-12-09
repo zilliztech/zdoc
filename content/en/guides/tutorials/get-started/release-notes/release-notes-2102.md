@@ -54,7 +54,7 @@ To view pricing details for the AWS Tokyo region, visit the [pricing page](https
 
 ### Prometheus Integration Support\{#prometheus-integration-support}
 
-Zilliz Cloud now supports integration with Prometheus, allowing users to monitor and visualize system metrics in real time. This integration enables users to track performance, resource usage, and system health, ensuring proactive monitoring and efficient troubleshooting. For setup and configuration details, refer to [Integrate with Prometheus](./prometheus-monitoring).
+Zilliz Cloud now supports integration with Prometheus, allowing users to monitor and visualize system metrics in real time. This integration enables users to track performance, resource usage, and system health, ensuring proactive monitoring and efficient troubleshooting. For setup and configuration details, refer to [Integrate with Prometheus](/docs/prometheus-monitoring).
 
 ### Authentication and Login System Refactoring with Auth0\{#authentication-and-login-system-refactoring-with-auth0}
 

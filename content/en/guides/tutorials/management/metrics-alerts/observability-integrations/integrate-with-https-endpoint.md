@@ -1,25 +1,23 @@
 ---
 title: "Integrate with an HTTPS Endpoint | Cloud"
 slug: /integrate-with-https-endpoint
-sidebar_label: "Integrate with an HTTPS Endpoint"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "To analyze Zilliz Cloud logs in your existing monitoring or security system, configure an HTTPS Endpoint integration as the forwarding destination. For example, you can send audit logs to your security system for investigation, or access and slow logs to your monitoring system for troubleshooting. | Cloud"
 type: origin
-token: OeMhwPg82iCzGskj1sLcQgAZndg
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-integrate-with-https-endpoint
+sidebar_label: "Integrate with an HTTPS Endpoint"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-https-endpoint/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Integrate with an HTTPS Endpoint

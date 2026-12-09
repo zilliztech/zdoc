@@ -56,7 +56,7 @@ This is the most agile and lightweight option.
 
 - Each cluster has dedicated compute/storage resources for workload isolation
 
-- Centralized [monitoring](./metrics-alerts-reference) for easier operation and management
+- Centralized [monitoring](/docs/byoc/metrics-alerts-reference) for easier operation and management
 
 ## Choosing the right isolation strategy\{#choosing-the-right-isolation-strategy}
 

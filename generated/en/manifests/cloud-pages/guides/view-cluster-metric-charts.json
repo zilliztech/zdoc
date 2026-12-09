@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "view-cluster-metric-charts",
+  "master_sha": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+  "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+  "channel": null,
+  "source_sha256": "1f6660e135edf5ce58c3874b2ee9426a7dd2a12a355d87db5e740965858a6561",
+  "shared_config_sha256": "38686fae79a146d753a50bc5ece2d49782974e5330be14ae785ee64c1405c5f2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
+      "sha256": "991dc44109c3030ec4c851d126a2a092a567292dc8c56997a5a3f04da3ace98c",
+      "channels": {
+        "current_sha256": "abb5aa6d5df90a2797c90fd47e04e42d610ee0f4aff21770e5412dff4a8c5192",
+        "next_sha256": "abb5aa6d5df90a2797c90fd47e04e42d610ee0f4aff21770e5412dff4a8c5192"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
+      "sha256": "25a8a41f07acb5b993c8ccca14fed97ecf23b050a3ffcd9879dd8850371e4672",
+      "channels": {
+        "current_sha256": "584a0527e428b66c8c06269bd0fad0e48556c1561df5dde9cf6ab7bdb8d92765",
+        "next_sha256": "584a0527e428b66c8c06269bd0fad0e48556c1561df5dde9cf6ab7bdb8d92765"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "DbPIw4jLOiEabCk5uptc6EZ1nbf"
+}

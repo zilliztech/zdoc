@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-organization-alerts",
+  "master_sha": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+  "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+  "channel": null,
+  "source_sha256": "37c5833d4156190d9091ad49d15e751d14b0e6ffab0c2ed1478ba54659eaf046",
+  "shared_config_sha256": "38686fae79a146d753a50bc5ece2d49782974e5330be14ae785ee64c1405c5f2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/metrics-alerts/manage-organization-alerts.md",
+      "sha256": "c38fd4a74fbb3f8857da883bc3fe0b44177e0ea4601f19a8979468d8fdc7ea42",
+      "channels": {
+        "current_sha256": "3bd3f17cbe0cfe0ba0bdd966d352edefc8fcd635d99a4a2c681e7e321c38cb3d",
+        "next_sha256": "3bd3f17cbe0cfe0ba0bdd966d352edefc8fcd635d99a4a2c681e7e321c38cb3d"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/metrics-alerts/manage-organization-alerts.md",
+      "sha256": "de83bff8d142889b06677d3fc9eca917f156bf21059624e78252aeed8e7c5498",
+      "channels": {
+        "current_sha256": "0e792191fab3df22b8c5db64a60d3b58bb2b798d7dd54b6f7b9032a47b2fb19c",
+        "next_sha256": "0e792191fab3df22b8c5db64a60d3b58bb2b798d7dd54b6f7b9032a47b2fb19c"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "UPg7wiU71ioeELk8I8KcLDYqncb"
+}

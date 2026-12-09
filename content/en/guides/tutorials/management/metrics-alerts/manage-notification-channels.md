@@ -1,23 +1,22 @@
 ---
 title: "Manage Notification Channels | Cloud"
 slug: /manage-notification-channels
-sidebar_label: "Manage Notification Channels"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Alert notifications in Zilliz Cloud keep you informed about events occurring within your clusters. By default, these notifications are sent to specified user email addresses. However, you can also set up custom notification channels using webhooks for more integrated, event-driven notifications. This guide will walk you through the process of configuring alert notification channels. | Cloud"
 type: origin
-token: ARpTwYXlIi7ZLtkEHx5ciUK6nuc
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-manage-notification-channels
+sidebar_label: "Manage Notification Channels"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-notification-channels/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Notification Channels
@@ -244,7 +243,7 @@ To set up WeCom alert notifications, follow these steps:
 
 <Procedures>
 
-1. Create a group bot in your WeCom group. For detailed instructions, refer to [Group bot creation](https://open.work.weixin.qq.com/help2/pc/14931?person_id=1&searchData=#%E4%BA%8C%E3%80%81%E7%BE%A4%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%B7%BB%E5%8A%A0%E5%85%A5%E5%8F%A3). 
+1. Create a group bot in your WeCom group. For detailed instructions, refer to [Group bot creation](https://open.work.weixin.qq.com/help2/pc/14931?person_id=1&searchData=#%E4%BA%8C%E3%80%81%E7%BE%A4%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%B7%BB%E5%8A%A0%E5%85%A5%E5%8F%A3).
 
     <Admonition type="info" title="Notes">
 
@@ -254,7 +253,7 @@ To set up WeCom alert notifications, follow these steps:
 
 1. View the created bot information to obtain the corresponding bot's webhook URL. For detailed instructions, refer to [Obtain the group bot's webhook address](https://open.work.weixin.qq.com/help2/pc/14931?person_id=1&searchData=#%E4%BA%94%E3%80%81%E7%BE%A4%E6%9C%BA%E5%99%A8%E4%BA%BAWebhook%E5%9C%B0%E5%9D%80).
 
-1. Log in to the [Zilliz Cloud console](https://cloud.zilliz.com/signup) to configure the WeCom alert channel. 
+1. Log in to the [Zilliz Cloud console](https://cloud.zilliz.com/signup) to configure the WeCom alert channel.
 
     1. Navigate to the **Alert Settings** tab on the organization or project alert page.
 
@@ -285,16 +284,16 @@ To set up DingTalk alert notifications, follow these steps:
     <Admonition type="info" title="Notes">
 
     When configuring a custom bot, specify **Custom Keywords** in **Security Setting**:
-    
+
     - **Test**: Receive alert notifications for connectivity tests.
-    
+
     - **Alert**: Receive alert notifications for actual events.
 
     </Admonition>
 
 1. View the created bot information to obtain the corresponding bot's webhook URL. For detailed instructions, refer to [Obtain custom bot's webhook address](https://open.dingtalk.com/document/orgapp/obtain-the-webhook-address-of-a-custom-robot).
 
-1. Log in to the [Zilliz Cloud console](https://cloud.zilliz.com/signup) to configure the DingTalk alert channel. 
+1. Log in to the [Zilliz Cloud console](https://cloud.zilliz.com/signup) to configure the DingTalk alert channel.
 
     1. Navigate to the **Alert Settings** tab on the organization or project alert page.
 
@@ -319,4 +318,3 @@ To set up DingTalk alert notifications, follow these steps:
 After setting up a notification channel, click the Send Test Message icon to verify that it is properly configured.
 
 ![test-connectivity](https://zdoc-images.s3.us-west-2.amazonaws.com/test-connectivity.png "test-connectivity")
-

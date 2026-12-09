@@ -1,25 +1,23 @@
 ---
 title: "Integrate with Model Providers | Cloud"
 slug: /integrate-with-model-providers
-sidebar_label: "Model Providers"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A text embedding or reranking model hosted by an external provider cannot be called from Zilliz Cloud until the provider can authenticate requests from your project. A model provider integration stores the provider-issued credential at the project level and gives Zilliz Cloud an integration ID that text embedding and reranking features can reference. This avoids placing credentials in individual Function or Ranker configurations. | Cloud"
 type: origin
-token: B1cSwfWcri4VJLkCR20cHIs6nCf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-integrate-with-model-providers
+sidebar_label: "Model Providers"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-model-providers/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Integrate with Model Providers
@@ -140,4 +138,3 @@ For detailed instructions, refer to:
 - [Cohere Ranker](./cohere-model-ranker)
 
 - [Voyage AI Ranker](./voyage-ai-model-ranker)
-

@@ -361,7 +361,7 @@ You can view the added Azure Key Vault keys on the Zilliz Cloud console.
 
 </Procedures>
 
-Zilliz Cloud will scan the availability of the listed keys every 10 minutes. You can also create project alerts regarding the status of the listed KMS keys. For details, refer to [Manage Project Alerts](./manage-project-alerts#create-a-project-alert).
+Zilliz Cloud will scan the availability of the listed keys every 10 minutes. You can also create project alerts regarding the status of the listed KMS keys. For details, refer to [Manage Project Alerts](/docs/manage-project-alerts).
 
 When a KMS key is no longer needed, you can delete it if no clusters use it.
 
