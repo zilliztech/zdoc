@@ -4,49 +4,37 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "rtree-index-type",
-    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "dev_commit": "7c198d85ec4ac94d003297aa723361299c9004a5",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/rtree-index-type.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/rtree-index-type.json",
-    "file_sha256": "15a46fa860f767e8a90ea9527c6584ceeeafe42c45f11948cf594732f4ee09ea",
+    "file_sha256": "2cb9ddca61fab12849a5696456c3c2861d7e325c8ccc97ecc0907ef40134d672",
     "channels": {
-      "current_sha256": "e153a2d2f30dcf2e51c486821764fdbf7b60bc940784ec85e56091cbab7c8aea",
+      "current_sha256": "35c058236e836abcf75435777453359e456d5452f547065640bb030704d1136f",
       "next_sha256": "8bed5cdac823a86af8c1f3e79d1476a3f73143768fb572b05ac503750d1a4032"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "2b056ea446bd2959eb255474231293b2696087a803f5499d1d019799cfd51dca",
+    "source_sha256": "4fe13fff29a4ca190d85cc7cbc2dd60b3bd7308bd7a64f0f3058af61d87a84d5",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T01:53:15.194Z"
+    "updated_at": "2026-12-09T00:11:44.171Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "5a730fadca56e28a3d6c018718f8fcc3103ec90a2617654c34627b982953cb0a",
+      "en_sha256": "5c0d46cbeb4764ac64a0737b067792fe00161dd0ba8bc3894a54d12f577cc26c",
       "zh_sha256": "b7fa21df3bd56930dac990edb7c10622f69eea0758a2d7152a39f7a5d47be78c",
       "code_blocks": []
     },
     {
-      "anchor": "how-it-works",
-      "en_sha256": "fdd7a3d10c9016cc23f8b3cca4642b8f2d765250dd53f6fe3a658b6195814547",
-      "zh_sha256": "35f964f6fbcf7b603169f87d7659566aa4b2accac751e8e05b8f530fe3c1200d",
-      "code_blocks": []
-    },
-    {
-      "anchor": "phase-1-build-the-index",
-      "en_sha256": "62ef7bfa9d29020f317adb4043363d7bf39f7a0d7cfefa056f7e07be85537d62",
-      "zh_sha256": "5d1f62b29253ca2880c21dc53e6c2b397b8a70f113983f2bf6080c4d54bdb867",
-      "code_blocks": []
-    },
-    {
-      "anchor": "phase-2-accelerate-queries",
-      "en_sha256": "693b2fba6f481824d79df3a91978c20c8193ecbb1b6d32a56783c8a9ddc543cd",
-      "zh_sha256": "df8820fc6860fbaffcec9fb2c5381176d409d21fa86927a2d8e95de0ce5df654",
+      "anchor": "how-rtree-works",
+      "en_sha256": "a2b164da4daa84e11ddc4d8a7c4043aba7e01377d743a24f6d2a79f79aa4016c",
+      "zh_sha256": "c5668eac2a383c0b9e86be8a5b6bd295917d7c00d44e7d5b1eab342893d10e59",
       "code_blocks": []
     },
     {
       "anchor": "create-an-rtree-index",
-      "en_sha256": "d91b6fadaab369d01e50cce246b353f474abfa53bb4ddf8238dd8cb05592ddcd",
+      "en_sha256": "0124570a77732fc072777a651cab05040c17a559eaf37cc373ae405c5b4429e6",
       "zh_sha256": "a3b53ad4bce957a9eed0214627f7753df33c4ab45b8bca4926f93d6f75c3a33b",
       "code_blocks": [
         {
@@ -88,7 +76,7 @@
     },
     {
       "anchor": "query-with-rtree",
-      "en_sha256": "bc8e42c674df9223cbe964bc4ca6adaedd71fcaa15629ef68c97455ce2cd3f7a",
+      "en_sha256": "8fd218d59d35929b39ade79e2af6cd886702a77225f2d62e116198da6b0e9824",
       "zh_sha256": "0e1bc2e46e105a69c1b7829fb9637d2e55dbd558954aa6326426d2fac7d676df",
       "code_blocks": []
     },
