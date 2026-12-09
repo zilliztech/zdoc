@@ -13,6 +13,8 @@ const sample = [
   '```python',
   'client = MilvusClient(',
   '    uri="https://inxx-xxxxxxxxxxxx.api.gcp-us-west1.zillizcloud.com:19530",',
+  '    masked="https://in03-************.api.gcp-us-west1.zillizcloud.com:19541",',
+  '    masked_html="https://in01-&ast;&ast;.ali-cn-hangzhou.vectordb-uat3.zillizcloud.com:19540",',
   '    token="YOUR_API_KEY",',
   ')',
   'placeholder_client = MilvusClient(uri=YOUR_CLUSTER_ENDPOINT)',
@@ -43,6 +45,9 @@ describe('applyZhCnCodeLocale for the Chinese Reference producer', () => {
     expect(result.transformed).toContain('`https://api.cloud.zilliz.com.cn`')
     expect(result.transformed).toContain('[Zilliz Cloud](https://cloud.zilliz.com.cn)')
     expect(result.transformed).toContain('inxx-xxxxxxxxxxxx.ali-cn-hangzhou.vectordb.zilliz.com.cn:19530')
+    expect(result.transformed).toContain('in03-************.ali-cn-hangzhou.vectordb.zilliz.com.cn:19541')
+    expect(result.transformed).toContain('in01-&ast;&ast;.ali-cn-hangzhou.vectordb-uat3.zilliz.com.cn:19540')
+    expect(result.transformed).not.toContain('vectordb-uat3.zillizcloud.com')
     expect(result.transformed).toContain('region_id="ali-cn-hangzhou"')
     expect(result.transformed).toContain('url="https://api.cloud.zilliz.com.cn"')
     expect(result.transformed).toContain('可选地域：`ali-cn-hangzhou`。')
