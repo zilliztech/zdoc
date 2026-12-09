@@ -197,6 +197,9 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
+<a id="best-practices"></a>
+<a id="Best-practices"></a>
+
 ## 使用限制\{#limits}
 
 - 目前，倒排索引（`INVERTED`）支持 INT8、INT16、INT32、INT64、FLOAT、DOUBLE、BOOL、VARCHAR 和 ARRAY 数据类型，但不支持 JSON 数据类型。

@@ -4,25 +4,25 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "inverted-index-type",
-    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "dev_commit": "25f1530a2525000f710ab5016972cfff023d455b",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/inverted-index-type.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/inverted-index-type.json",
-    "file_sha256": "8da82d4653fc1d81f37b49e1a09a6b286c3083118e3aa4a3bb682456293e7160",
+    "file_sha256": "99142046c48385029a7ead1c2028202807bf79717abd526b193901a294801bdc",
     "channels": {
-      "current_sha256": "7cc5b54046a881876fc935eb1062d827127bab887fe0bbb1759877dc64f6bedb",
-      "next_sha256": "0d32646943741ff5cf5987ed41673d2a1b9e44969ca4fd7b8d4705cc015f2801"
+      "current_sha256": "97ff0167514b6e05c8bfd4f3a16e87d1688e9ade8a42a8ac1d8ea8269ff33dcb",
+      "next_sha256": "5dad22764722fb1f0d77f999fad37befdf6d0d6bc8e00a9c28ac22fa6f05bb94"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "663293c513392c1760da483a2675a076831b19599e8cf10d2459c2d41c16ac99",
+    "source_sha256": "ba307b77d5fc919ccb50519b45e24189996fdc4d29e7bd0d7e41d73c3cc70810",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T01:53:13.962Z"
+    "updated_at": "2026-12-09T02:57:09.348Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "4d128a7f5ea885f26bf8c1c13dfb3dbf550de71b4c069fcc74120b1cd515b1cd",
+      "en_sha256": "8f3865d25bfbf647def75ddd6b625ae9c4811999ff9b42d9a70795c3c4cdd42a",
       "zh_sha256": "1a1c1285c05ddd82dd986e09fcf76375437807ff516c13f1e7caec241ba60655",
       "code_blocks": []
     },
@@ -34,7 +34,7 @@
     },
     {
       "anchor": "create-inverted-index",
-      "en_sha256": "69d5996f3262a497bc039302d2d1b74342910d7b6e5ac6ef29c53316eb9f65d4",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "955070672bb4ae9a6e3633e2a7f8ec1de5840baede0aa649cf2bbcdb47becf24",
       "code_blocks": [
         {
@@ -46,8 +46,8 @@
     },
     {
       "anchor": "drop-an-index",
-      "en_sha256": "6080cd77e353fcbbfb01fbddfb048e4819dd8e1075acbe72a9804bbd8d715cf2",
-      "zh_sha256": "411fd5fcda32a4bfcd084582b5c9158fd023cb409fdfe538d457bee89cff2eb7",
+      "en_sha256": "7de7ccf622dfed07abfc287554e94da752bbcb19e8397ce5c399abc69be22016",
+      "zh_sha256": "d13675e72fd1efb218eaa13f2fe87ee23607f49bf79228c55d54fed77d32bb18",
       "code_blocks": [
         {
           "lang": "python",
@@ -70,7 +70,7 @@
           "en_sha256": "7ee31df61ee2d37626cc401d93cba141669e508530bd0a59c9c381f1b78b54e6"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "bd314954537102534edbe554f80a3c209dad1531518ed9040f262a948942413b"
         },
@@ -88,7 +88,7 @@
     },
     {
       "anchor": "limits",
-      "en_sha256": "8aa4ea4b6a6ccf7c80ae345de958703b52b89bf674ad17ec6a72e0e13f5f8888",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "66c28310181dd85280f073409dcaef76a0d0acf29494c1efd97ade70405b22e4",
       "code_blocks": []
     }
