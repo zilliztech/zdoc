@@ -5,8 +5,8 @@
   "page": "use-string-field",
   "page_url": "tutorials/development/schema/use-string-field",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-string-field/.baseline.json",
-        "sha256": "3981a8e390bbecf86464c5cd4ba847066fc7fcadf586af32c2fb7e8b8c499f3c"
+        "sha256": "cbfe7460b44484dc1ae98b83a16adee2622397d70e4dc53e603a8dbd480021d0"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-string-field/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-string-field/source.md",
-        "sha256": "bb04e5be612b9e586a2eaa0a2dcc53e209df0cea55654ecde6245c718362ce86"
+        "sha256": "af4d79e6c89ef7483147477379dbeac99023cab824b341af10e8efe45bbb703a"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-string-field.md",
-    "sha256": "288df1f41bebb70918d9d19551b5c304c0fe0bb8cb7231ac7525158235b9c313"
+    "sha256": "89ebd83b837ddde9d5b88f902470d4b63c776a565370d53b3a7768dec97d0db8"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "48279005867",
   "reference_record_id": "recvmzOdJRNZiA"
 }

@@ -1116,6 +1116,30 @@
       "last_seen_record_id": "recvmzPF2N8uhD"
     },
     {
+      "page": "siliconflow",
+      "page_url": "tutorials/development/function/text-embedding-funcs/siliconflow",
+      "feishu_token": "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
+      "feishu_aliases": [
+        "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
+        "LkoZdCZOUoOI1ex5DgAcCWNUnFd"
+      ],
+      "anchors": {},
+      "activated_in": "48279005867",
+      "last_seen_record_id": "recvmzGL4tAmOc"
+    },
+    {
+      "page": "siliconflow-model-ranker",
+      "page_url": "tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker",
+      "feishu_token": "FRwPwoZN4ieZeQkEog7cO3EHnMb",
+      "feishu_aliases": [
+        "FRwPwoZN4ieZeQkEog7cO3EHnMb",
+        "HQZydTfIeodePix8pBzcMkXQn3g"
+      ],
+      "anchors": {},
+      "activated_in": "48279005867",
+      "last_seen_record_id": "recvmzHJdxQi8b"
+    },
+    {
       "page": "single-vector-search",
       "page_url": "tutorials/development/search-and-query/single-vector-search",
       "feishu_token": "HtzdwrGPZi4bvnksR75ccetInrf",

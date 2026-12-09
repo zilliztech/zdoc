@@ -867,7 +867,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/collection/manage-collections-sdks.md",
-      "sha256": "c84b11b5d404eefdb9b52ee7633d5636c5022fdff7903a6455594c63b133ef3b",
+      "sha256": "42542048e0ec169a202935d1e018578ef85f26c67359d979a76bb10459686353",
       "docToken": "zh-manage-collections-sdks",
       "revisionId": null
     },
@@ -1089,25 +1089,25 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/bitmap-index-type.md",
-      "sha256": "5c53ac3d91b2c0ee96e8f01581c4cbccd302ea68c645ef0b1b5c0a0baefd7c4b",
+      "sha256": "5337066ed728d1b16520d6e9b0efb8b66fa5b0585b3c7ee9117f309e323323c2",
       "docToken": "zh-bitmap-index-type",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/inverted-index-type.md",
-      "sha256": "4f474acf4433cb4cafc1d9adbdc8d5bf90b0a5ea828007c4d36d8ada6d122800",
+      "sha256": "0530f40e35eb6b9d689663f96e8638083c121bf0677400c5a150b18f52d57784",
       "docToken": "zh-inverted-index-type",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "sha256": "c0669159fc8a2c44039208bb15d94567414d3a64a2c45ad98b13e7a00fa5d893",
+      "sha256": "3ce444b44c237ad38e79d5eaf18e051a413b6914fb8b08eefb784a149eb3573b",
       "docToken": "zh-ngram-index-type",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/rtree-index-type.md",
-      "sha256": "46f3c343f52bb43044cf4e1b8d6baa460cefcd4259a187acf7a8ccb2c02a7547",
+      "sha256": "1d61e5779f094d1dae1649e8a9c04c7fc3339b7ea00cadd4d11e36656ff65b76",
       "docToken": "zh-rtree-index-type",
       "revisionId": null
     },
@@ -1119,7 +1119,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/slt-sort-index-type.md",
-      "sha256": "810865e67d8bee4a60d97ecb9940e052a72ac600a24a34468c0d9bb98daec8bf",
+      "sha256": "d9fff1f6eda992349b1097b7e56935727513b5e364a931c411aace0db855ea75",
       "docToken": "zh-slt-sort-index-type",
       "revisionId": null
     },
@@ -1197,13 +1197,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/json-fields/json-field-overview.md",
-      "sha256": "87b93b55cda11ba041a50212e68ad8333bec82f46c2308cc0d2e205f0fb285d9",
+      "sha256": "83b8bbb933f2e532f705860836f6c0df13bd4776acdeedd1463cb30bfad0bd20",
       "docToken": "zh-json-field-overview",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/json-fields/json-indexing.md",
-      "sha256": "7db82b53a73d465e9af2224ef9d1eabc9f93e718603d1b153f7b0363e217bed4",
+      "sha256": "a3e31deff789e3dbe12beb02496d8244affb527b8766b0a75da4941196fe2236",
       "docToken": "zh-json-indexing",
       "revisionId": null
     },
@@ -1251,7 +1251,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/struct-array/index-struct-array.md",
-      "sha256": "8fe3c2900f80a63372ebfb8e57c6dc844b61f99cf6653c36822df5b5f3197085",
+      "sha256": "87b910e7d3ae69da785d18caa8907542b0bc1ae4bf1d1ded4d5c2d55e5f962ab",
       "docToken": "zh-index-struct-array",
       "revisionId": null
     },
@@ -1281,13 +1281,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/use-binary-vector.md",
-      "sha256": "33e14685888aeaf2d62e1f0c341dc93b694c532ff74a85ba979dde08cddc7914",
+      "sha256": "aaaa3bf4ab6b130bbc72448ca0a2446ccf0ef52d222d69fa597e0eb0e98bdf1a",
       "docToken": "zh-use-binary-vector",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/use-dense-vector.md",
-      "sha256": "39cc0f5875d26967835d73a6e54711ec345ec2821c3cb8160febbcd63ed36264",
+      "sha256": "ca55cb6fecfc2acf4e48316612948a1b8186904a70d1307162b4246b8243896e",
       "docToken": "zh-use-dense-vector",
       "revisionId": null
     },
@@ -1311,7 +1311,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/use-string-field.md",
-      "sha256": "1225b48d54e7cb2734d430417567015bc7d96b96572dacf73cf025712696c92e",
+      "sha256": "a725b70ba8847778146fdfb4f7f31567a8aa28675cd3ce7f9a344c5169a39ed0",
       "docToken": "zh-use-string-field",
       "revisionId": null
     },
@@ -1359,7 +1359,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
-      "sha256": "b919e0734572abacd6013ac3b4f5700a6033cfe32289f1bb5ed76d8ab445bbdb",
+      "sha256": "1816ac732fdf86f399f23ba63d6a0d0dfd9787424fc48f7f46cfc9f3b9902681",
       "docToken": "zh-basic-filtering-operators",
       "revisionId": null
     },
@@ -1395,7 +1395,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/filtering/pattern-match.md",
-      "sha256": "73b4edf208cf589536219f04a05d471d2493953a8eb0d1744c79625ca0cdaa83",
+      "sha256": "282593ed7288b4aa82fc18a65740130ee144339d77aa959ccda5de3750192d8a",
       "docToken": "zh-pattern-match",
       "revisionId": null
     },
@@ -1467,7 +1467,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/single-vector-search.md",
-      "sha256": "a955e94fbf72d8453ff4295c23fa3659affe8102ab991fa0e88c7f7740d9ee1a",
+      "sha256": "b8db7ba6c684478c2051bd002c36436e2a3b87d1a4db6715d5b898b5ba5fc2fe",
       "docToken": "zh-single-vector-search",
       "revisionId": null
     },
@@ -2583,7 +2583,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/manage-collections-sdks.md",
-      "sha256": "4934b9caf97b3f53b73b57e7edbb62efff478b4839dfdc07252207774f5352c0",
+      "sha256": "312177366dd5ebdcbac07855cde60a0c0761e9933de46df817960ae4bebaacc0",
       "docToken": "zh-manage-collections-sdks",
       "revisionId": null
     },
@@ -2805,15 +2805,15 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker.md",
-      "sha256": "d2b018a09b645b80239b917091f7d31b1249ddf5e72a98a011de416b29fc699a",
-      "docToken": "FRwPwoZN4ieZeQkEog7cO3EHnMb",
-      "revisionId": "375"
+      "sha256": "5338b87cb40f5a41ec310f704085459849dd540af0ee3a5e884a22de5af5f4c9",
+      "docToken": "zh-siliconflow-model-ranker",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/function/text-embedding-funcs/siliconflow.md",
-      "sha256": "785c7ec2c94fda48be785517e5cb1ce617bd0d52b291fb600951fcde0835088e",
-      "docToken": "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
-      "revisionId": "289"
+      "sha256": "24dbd44c601683c83888534570bbed7c3321bd301d71645227d0b50f46657b9c",
+      "docToken": "zh-siliconflow",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/autoindex-explained.md",
@@ -2823,25 +2823,25 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/bitmap-index-type.md",
-      "sha256": "71d8d5415a9a8a6e3ad6e4faa05098ac40e7cf9529ed5fd160aaacbc7ee1f609",
+      "sha256": "888d104c6c10bbf4f902ad545a939ee0287b3d4eb3355816d8d119de7494998d",
       "docToken": "zh-bitmap-index-type",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/inverted-index-type.md",
-      "sha256": "5efc15b668350b7687cec31efd3e129d8c72cbaa2c71f9161376ec23fb8b47f2",
+      "sha256": "6e4b077fa498391132578d4f61c99e1fdccc942c327ca856b27a9842f60ff8e1",
       "docToken": "zh-inverted-index-type",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "sha256": "5b47180d1a75e0b0c0ac1e6a666679c316940a0020a439fe07804ed34c901f6a",
+      "sha256": "96ce72916409071770dc06f217f705729a0db36ec1a084a12ce6e9698fd9370c",
       "docToken": "zh-ngram-index-type",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/rtree-index-type.md",
-      "sha256": "ab9d69f7befec008b44027b1bb5e65215506c91afd5cb66c19b7448740d22d15",
+      "sha256": "9a5cae4c6851ed953e9895e251592dabe1a7571b2d436a96c7a9c7ba21151941",
       "docToken": "zh-rtree-index-type",
       "revisionId": null
     },
@@ -2853,7 +2853,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md",
-      "sha256": "5003a9801a4254a6f3f2b41ebe582f80502d1e8761b1f34abb0f9dc8af7166d8",
+      "sha256": "1160ebd31c66d1733f1b327da9f9379cf6b836b4487fc54f43267d365ba512a5",
       "docToken": "zh-slt-sort-index-type",
       "revisionId": null
     },
@@ -2931,13 +2931,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/json-fields/json-field-overview.md",
-      "sha256": "4896d397469fae4960eae49d1f51585270e4ce7fc97b7cdf895023c32d95ecff",
+      "sha256": "7e09e30e402138abb047c2484ae7fed4133d7ca34fe324e7a758e5d837ca160d",
       "docToken": "zh-json-field-overview",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/json-fields/json-indexing.md",
-      "sha256": "198c451b91ea630ab8fcbd646a742a7a24a7ff3cf5e4c95dccab7a1f63dd566b",
+      "sha256": "578863666d84e5ddfafaea93a1b9de9e943f5cf93dc4e3809e7a8173b0a10dd3",
       "docToken": "zh-json-indexing",
       "revisionId": null
     },
@@ -2985,7 +2985,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/struct-array/index-struct-array.md",
-      "sha256": "40e8f2b62e4edca5fc89ee957f8ad4d4f6a20cea26fbd7613d105e7c1d19525a",
+      "sha256": "33871d25bfa16d2ca672f07f92ed2603c3fd7e6ae5378efeee1b1f7acecba686",
       "docToken": "zh-index-struct-array",
       "revisionId": null
     },
@@ -3015,13 +3015,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/use-binary-vector.md",
-      "sha256": "a80a11c5666ad206385efcc963e222928c6933ed29937aa6387f0e66ca210de8",
+      "sha256": "32f212572c970b7202e795409d2c9781c07e627afc3205012602d9f26fd26b36",
       "docToken": "zh-use-binary-vector",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/use-dense-vector.md",
-      "sha256": "442ad95e3a52d755e2cab47a4ddd9ab378a160d25516ed6b3e5f4c5496d70361",
+      "sha256": "97dee78d6def7599eb461a5b6d701910d0a0897b41356475a506d6e755b1b974",
       "docToken": "zh-use-dense-vector",
       "revisionId": null
     },
@@ -3045,7 +3045,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/use-string-field.md",
-      "sha256": "288df1f41bebb70918d9d19551b5c304c0fe0bb8cb7231ac7525158235b9c313",
+      "sha256": "89ebd83b837ddde9d5b88f902470d4b63c776a565370d53b3a7768dec97d0db8",
       "docToken": "zh-use-string-field",
       "revisionId": null
     },
@@ -3093,7 +3093,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
-      "sha256": "00a31ba258f80baa180434840487e92fdcb8c8452768d96aef38a3a6c19c9ecf",
+      "sha256": "93aaa06e9dc4a7f60c00b2fcfbba61e659d41134a407bf2d4075998a623e90e4",
       "docToken": "zh-basic-filtering-operators",
       "revisionId": null
     },
@@ -3129,7 +3129,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/pattern-match.md",
-      "sha256": "f4150218d0890564195889069290c9615545544957b747e2a1625267af26f184",
+      "sha256": "871b84ea0d3ac97f93d61b13a9f838f095ee30c4674708800593dfdf23f787aa",
       "docToken": "zh-pattern-match",
       "revisionId": null
     },
@@ -3201,7 +3201,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/single-vector-search.md",
-      "sha256": "ec348b8d75ff7b99ca31a9bacf18f5a4c595987239fc36362042f97c2004fc9a",
+      "sha256": "a9009e8d131f19c713349356715989fb793923ec49c8af501fddbd743da4f507",
       "docToken": "zh-single-vector-search",
       "revisionId": null
     },

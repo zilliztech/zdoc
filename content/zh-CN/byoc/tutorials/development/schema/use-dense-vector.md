@@ -436,9 +436,11 @@ export indexParams='[
 </TabItem>
 </Tabs>
 
-以上示例中，我们为 `dense_vector` 字段创建了一个名为 `dense_vector_index` 的索引，索引类型为 `AUTOINDEX`。 `metric_type` 设置为 `IP`，表示使用内积 (Inner Product) 作为距离度量。
+以上示例中，我们为 `dense_vector` 字段创建了一个名为 `dense_vector_index` 的索引，索引类型为 `AUTOINDEX`。`metric_type` 设置为 `IP`，表示使用内积 (Inner Product) 作为距离度量。
 
-除了 `IP` 距离度量，Zilliz Cloud 还支持其他度量类型。具体请参考[相似度类型](./search-metrics-explained)。
+Zilliz Cloud 提供多种索引类型，以提升向量搜索体验。AUTOINDEX 是一种特殊索引类型，旨在降低向量搜索的学习门槛。可供您选择的索引类型有很多。详情请参见 [索引详解](./autoindex-explained)。
+
+Zilliz Cloud 还支持其他度量类型。具体请参考 [相似度类型](./search-metrics-explained)。
 
 ### 创建 Collection\{#create-collection}
 

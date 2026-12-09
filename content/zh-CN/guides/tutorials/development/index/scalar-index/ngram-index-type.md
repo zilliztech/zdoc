@@ -22,109 +22,117 @@ import TabItem from '@theme/TabItem';
 
 # NGRAM
 
-在 Zilliz Cloud 中，**NGRAM 索引** 用于加速对 **VARCHAR 字段** 或 JSON 字段中指定路径的 **LIKE 查询**。在建立索引之前，Zilliz Cloud 会将文本拆分为固定长度 n 的 **重叠子串（n-gram）**。例如，当 `n = 3` 时，单词 `"Milvus"` 会被拆分为以下 3-gram：`"Mil"`, `"ilv"`, `"lvu"`, `"vus"`。这些 n-gram 随后会存储在倒排索引中，每个 gram 都映射到包含它的文档 ID。在查询时，该索引使 Zilliz Cloud 能快速缩小候选范围，从而显著加速查询执行。
+`NGRAM` 可加速对 `VARCHAR` 字段和 JSON 字符串路径的 LIKE 及符合条件的正则过滤。它通过字符序列缩小匹配 Entity 范围；部分模式需要检查原始值。
 
-当你需要快速进行 **前缀、后缀、中缀或通配符过滤** 时，使用 NGRAM 索引：
+当您需要借助可用字面文本进行前缀、后缀、子串、通配符或正则过滤时，请使用该索引，例如 `title LIKE "%vector%"` 或 `message =~ "error.*timeout"`。有关语法，请参阅 [模式匹配](./pattern-match)。
 
-- `name LIKE "data%"`
+## 概述\{#overview}
 
-- `title LIKE "%vector%"`
+### 支持的数据类型\{#supported-data-types}
 
-- `path LIKE "%json"`
+支持 `VARCHAR` 字段以及转换为 `VARCHAR` 的 JSON 路径。JSON 路径要求 `json_path` 和 `json_cast_type`；请参阅 [JSON 索引](./json-indexing)。
 
-- `message =~ "error.*timeout"`
+<a id="queries-accelerated-by-ngram"></a>
+<a id="Queries-accelerated-by-NGRAM"></a>
 
-- `url =~ "/api/v[0-9]+/users"`
+<a id="supported-filters"></a>
+<a id="Supported-filters"></a>
 
-<Admonition type="info" title="说明">
+<a id="filter-expression-examples"></a>
+<a id="Filter-expression-examples"></a>
 
-有关更多 LIKE 关键字或过滤表达式的信息，请参考 [模式匹配](./pattern-match)。
+### 过滤加速\{#filter-acceleration}
+
+查询必须针对已建立索引的字段或 JSON 路径。以下示例说明了每种模式；是否加速取决于最后一列中的条件：
+
+| 模式 | 示例表达式 | 加速条件和行为 |
+| --- | --- | --- |
+| 前缀或后缀字面文本 | `text LIKE "database%"` 或 `text LIKE "%database"` | 要求至少 `min_gram` 个字符；先查找候选结果，再校验原始值。 |
+| 子串字面文本 | `text LIKE "%database%"` | 要求至少 `min_gram` 个字符。返回在 `[min_gram, max_gram]` 范围内的精确匹配；更长的字面文本会产生待复核的候选结果。 |
+| 通用 LIKE | `text LIKE "%st%um%"` | 当每个非空字面文本片段都满足 `min_gram` 时，查找候选结果，然后校验原始值。 |
+| 正则 | `text =~ "error.*timeout"` | 当可以提取合适的字面文本时，查找候选结果，然后校验完整正则表达式。 |
+
+对于已建立索引的 JSON 字符串路径，请在表达式中使用该路径，例如 `json_field["body"] LIKE "%database%"`。有关 LIKE 示例，请参阅 [模式匹配](./pattern-match#common-like-patterns)；有关正则表达式示例，请参阅 [正则表达式示例](./pattern-match#common-regex-patterns)。
+
+如果没有合适的字面文本，Zilliz Cloud 会扫描数据。`NGRAM` 提供的是模式查找，而不是直接的等值、成员关系或范围查找。这些规则在[查询规划简化](./pattern-match#accelerate-pattern-matching-with-indexes)之后适用。
+
+<Admonition type="info" icon="📘" title="说明">
+
+> 这些是索引能力，而非有效过滤表达式的限制。有关共享查找约束，请参见 [标量索引](./scalar-index-overview#Filter-execution)。有关 `AND`、`OR`、`NOT` 以及 NULL 测试（`IS NULL`、`IS NOT NULL`），请参见 [基础运算符](./basic-filtering-operators)。
 
 </Admonition>
 
-## 工作原理\{#how-it-works}
+### 使用说明\{#usage-notes}
+
+N-gram 分解基于字符，与语言无关，并包含空格和标点符号。它会保留大小写。更宽的 gram 范围会产生更多的 gram 和更大的索引；当内存紧张时，对于大型倒排列表，可考虑使用 [mmap](./use-mmap)。
+
+<Admonition type="info" icon="📘" title="说明">
+
+没有固定字面量的正则表达式模式，例如 `[a-z]+`，可能会回退到扫描。带有 `(?i)` 的不区分大小写模式也可能会跳过 `NGRAM` 优化。候选验证使用完整的 RE2 模式，保留正则表达式的匹配结果。
+
+</Admonition>
+
+### 内存注意事项\{#memory-considerations}
+
+要粗略估算加载后的内存使用量，请使用 `S` 字节，其中 `S` 是存储压缩前构建的索引大小。请通过在代表性数据上构建索引来获得 `S`；原始文本大小无法替代该值。Gram 范围和数据分布会影响构建后的大小。
+
+这些粗略估算涵盖禁用内存映射时已加载索引的内存占用。请按每个 Segment 进行计算，然后对已加载的 Segment 和副本求和。
+
+<Admonition type="info" icon="📘" title="说明">
+
+> 请额外预留内存，用于已加载的字段数据、向量索引、Collection 和索引开销以及临时分配。请使用代表性数据和查询进行验证；数组、JSON、较旧的索引格式和内存映射需要单独测量。
+
+</Admonition>
+
+<a id="how-it-works"></a>
+<a id="How-it-works"></a>
+
+### NGRAM 工作原理\{#how-ngram-works}
+
+<a id="phase-1-build-the-index"></a>
+<a id="Phase-1-Build-the-index"></a>
+<a id="phase-2-accelerate-queries"></a>
+<a id="Phase-2-Accelerate-queries"></a>
 
 <details>
+<summary><strong>查看构建和查询过程</strong></summary>
 
-<summary>展开查看 NGRAM 工作原理</summary>
+n-gram 是字符的重叠序列。使用 `n=3` 时，`"Milvus"` 会生成 `"Mil"`、`"ilv"`、`"lvu"` 和 `"vus"`。
 
-Zilliz Cloud 以两阶段流程实现 NGRAM 索引：
+**阶段 1：构建索引**
 
-1. **建立索引**：在数据写入时，为每个文档生成 n-gram，并构建倒排索引
+对于每个字符串，生成长度从 `min_gram` 到 `max_gram`（含）的所有 gram。使用 `min_gram=2` 和 `max_gram=3` 时，`"AI database"` 会生成诸如 `AI`、`I_`、`_d` 和 `da` 的 2-gram，以及诸如 `AI_`、`I_d`、`_da` 和 `dat` 的 3-gram。此处，`_` 表示一个空格：
 
-1. **加速查询**：在查询时，使用索引筛选出小规模候选集合，再进行精确匹配
+![构建 Ngram 索引](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/shared/1233d6b8942d7f570e157fc900a95d2ef0aa7b0c37297920f13df407919ba546.png)
 
-### 阶段 1：建立索引\{#phase-1-build-the-index}
+将每个 gram 映射到包含它的 Entity ID。例如，如果 `"AI"` 出现在 Entity 1、5、6、8 和 9 中，则存储 `{"AI": [1, 5, 6, 8, 9]}`：
 
-在数据写入时，Zilliz Cloud 通过以下两步构建 NGRAM 索引：
+![构建 Ngram 索引 2](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/shared/7c8832f6f355e47375246d45eed5aeaf57742ee073fd37cf212140d3e3246f99.png)
 
-1. **分解文本为 n-gram**
+**阶段 2：加速查询**
 
-    Zilliz Cloud 在目标字段的每个字符串上滑动一个长度为 n 的窗口，提取重叠子串。
-     子串长度由配置范围 `[min_gram, max_gram]` 控制。
+从 LIKE 或符合条件的 regex 模式中提取字面文本。例如，`"%database%"` 会生成 `database`，而 `"error.*timeout"` 包含 `error` 和 `timeout`。对于长度为 `L` 的字面文本：
 
-    - `min_gram`：生成的最短 n-gram，也定义了查询时能受益的最短子串长度
+- 如果 `L < min_gram`，该字面文本无法使用索引。
+- 如果 `min_gram ≤ L ≤ max_gram`，将该字面文本作为一个 gram 查询。
+- 如果 `L > max_gram`，将其拆分为长度为 `max_gram` 的重叠 gram。
 
-    - `max_gram`：生成的最长 n-gram，在查询时也作为拆分长查询字符串的最大窗口大小
+对这些 gram 的 Entity 列表求交集以找到候选项，然后在需要复查时应用原始过滤条件。位于 `[min_gram, max_gram]` 内的简单子串字面文本无需复查即可返回精确匹配：
 
-    **示例**：当 `min_gram=2, max_gram=3`，字符串 `"AI database"` 被分解为：
-
-    ![Md7cwSCxRhmqy3bVpTXcmpeFnzd](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/Md7cwSCxRhmqy3bVpTXcmpeFnzd.png)
-
-    - **2-gram**：`AI`, `I_`, `_d`, `da`, `at`, …
-
-    - **3-gram**：`AI_`, `I_d`, `_da`, `dat`, `ata`, …
-
-    <Admonition type="info" title="说明">
-
-    - 在 `[min_gram, max_gram]` 范围内，Zilliz Cloud 会生成所有长度的 n-gram。例如 `[2,4]` + `"text"` →
-    
-        - 2-gram: `te`, `ex`, `xt`
-    
-        - 3-gram: `tex`, `ext`
-    
-        - 4-gram: `text`
-    
-    - n-gram 分解基于字符，**不依赖语言**。例如中文 `"向量数据库"` + `min_gram=2` → `"向量"`, `"量数"`, `"数据"`, `"据库"`
-    
-    - 空格与标点视为字符参与分解
-    
-    - 保留大小写，**区分大小写**（如 `"Database"` 与 `"database"` 生成不同 n-gram）
-
-    </Admonition>
-
-1. **建立倒排索引**：构建倒排索引，将每个 n-gram 映射到包含它的文档 ID 列表。
-
-    例如，若 2-gram `"AI"` 出现在文档 1, 5, 6, 8, 9，则索引记录为：`{"AI": [1,5,6,8,9]}`。
-
-    ![HDpFwIisdhr8IRb8QSOczdFOn1b](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/HDpFwIisdhr8IRb8QSOczdFOn1b.png)
-
-### 阶段 2：加速查询\{#phase-2-accelerate-queries}
-
-执行 LIKE 查询时，Zilliz Cloud 使用 NGRAM 索引按以下步骤加速：
-
-![YfBlwpmAyhqw5Mb7ty9cfFpanPg](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/YfBlwpmAyhqw5Mb7ty9cfFpanPg.png)
-
-1. **提取查询词**：从 LIKE 表达式提取不带通配符的连续子串（如 `"%database%"` → `"database"`）
-
-1. **分解查询词**：根据查询词长度 L 与 [min_gram, max_gram] 拆分：
-
-    - L < min_gram → 索引不可用，回退全表扫描
-
-    - min_gram ≤ L ≤ max_gram → 查询词整体视为一个 n-gram
-
-    - L > max_gram → 按 max_gram 窗口切分为多个 n-gram<br/>
-      **示例**：max_gram=3，查询 `"database"` → 拆分为 `"dat"`, `"ata"`, `"tab"`, …
-
-1. **查找并取交集**：在倒排索引中查找每个查询 gram，并对文档 ID 列表求交集 → 得到候选集
-
-1. **验证与返回**：对候选集应用原始 LIKE 过滤，得到最终精确结果
+![加速查询](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/shared/a0a7061a61ff0d6d451a94679ce9f75dedb8946288c90f4894fc88ed210a6418.png)
 
 </details>
 
 ## 创建 NGRAM 索引\{#create-an-ngram-index}
 
-可以在 VARCHAR 字段或 JSON 路径上创建 NGRAM 索引。
+可以在 `VARCHAR` 字段或 `JSON` 路径上创建 NGRAM 索引。请将 `min_gram` 和 `max_gram` 均指定为正整数，且 `min_gram <= max_gram`。
+
+这些参数控制被索引的字符序列。如需更改，请重建索引：
+
+| 参数 | 含义 |
+| --- | --- |
+| `min_gram` | 以字符为单位的最小序列长度。它同时设置可使用该索引的最小字面量长度。 |
+| `max_gram` | 以字符为单位的最大序列长度。更长的查询字面量会被拆分为该长度的重叠序列。 |
 
 ### 示例 1：在 VARCHAR 字段上\{#example-1-create-on-a-varchar-field}
 
@@ -330,11 +338,7 @@ curl --request POST \
 
 ### 示例 2：在 JSON 路径上\{#example-2-create-on-a-json-path}
 
-对于 `JSON` 字段，除了配置 gram 参数外，还必须指定：
-
-- `params.json_path`：指向要建立索引的值的 JSON 路径。
-
-- `params.json_cast_type`：必须为 `"varchar"`（不区分大小写），因为 NGRAM 索引针对字符串进行操作。
+对于 JSON 路径，请使用 `VARCHAR` 转换（不区分大小写）以及下方 gram 设置。有关路径和转换要求，请参阅 [JSON 索引](./json-indexing#index-requirements)。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -508,77 +512,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-在该示例中：
-
-- 仅 `json_field["body"]` 的值会被索引
-
-- 值在分词前会被强制转换为 VARCHAR
-
-- Zilliz Cloud 生成 2–4 长度的子串并存储
-
-更多 JSON 字段索引方法请参考 [JSON 索引](./json-indexing)。
-
-## NGRAM 加速的查询\{#queries-accelerated-by-ngram}
-
-NGRAM 索引会被应用于：
-
-- 查询目标为已建立 NGRAM 索引的 VARCHAR 字段或 JSON 路径
-
-- LIKE 模式中的字面部分长度 ≥ min_gram
-
-    *（例如，如果预计最短的查询词为 2 个字符，则在创建索引时设置 `min_gram=2`。）*
-
-支持的查询类型：
-
-- 前缀匹配
-
-    ```python
-    # Match any string that starts with the substring "database" 
-    filter = 'text LIKE "database%"'
-    ```
-
-- 后缀匹配
-
-    ```python
-    # Match any string that ends with the substring "database" 
-    filter = 'text LIKE "%database"'
-    ```
-
-- 中缀匹配
-
-    ```python
-    # Match any string that contains the substring "database" anywhere 
-    filter = 'text LIKE "%database%"'
-    ```
-
-- 通配符匹配
-
-    ```python
-    # Match any string where "st" appears first, and "um" appears later in the text 
-    filter = 'text LIKE "%st%um%"'
-    ```
-
-- JSON 路径查询
-
-    ```python
-    # Match any string where "st" appears first, and "um" appears later in the text 
-    filter = 'text LIKE "%st%um%"'
-    ```
-
-- 正则表达式匹配
-
-    ```python
-    # Match log messages that contain "error" followed later by "timeout" 
-    filter = 'text =~ "error.*timeout"'
-    ```
-
-- 针对 JSON 路径的正则表达式匹配
-
-    ```python
-    filter = 'json_field["body"] =~ "error.*timeout"'
-    ```
-
-有关更多信息，请参考[模式匹配](./pattern-match)。
+此配置会使用长度为 2 到 4 的子串，将 `json_field["body"]` 作为 `VARCHAR` 值进行索引。有关其他路径选项，请参阅 [JSON 索引](./json-indexing)。
 
 ## 删除索引\{#drop-an-index}
 
@@ -682,22 +616,6 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
-
-## 使用须知\{#usage-notes}
-
-- **字段类型**：支持 `VARCHAR` 和 `JSON` 字段。对于 JSON 字段，需同时提供 `params.json_path` 和 `params.json_cast_type="varchar"`。
-
-- **正则表达式加速**：仅当 Zilliz Cloud 能从正则表达式中提取固定的字面子串时，`NGRAM` 才能加速正则表达式过滤。像 `[a-z]+` 这样的表达式不包含固定的字面子串，因此可能回退到扫描。
-
-- **不区分大小写的正则表达式**：支持包含 `(?i)` 的正则表达式，但由于索引保留原始大小写，这类表达式可能无法使用 `NGRAM` 优化。
-
-- **验证步骤**：对于正则表达式过滤，`NGRAM` 会生成候选结果，随后由 Zilliz Cloud 使用完整的 RE2 正则表达式进行验证，因此索引加速不会改变匹配结果。
-
-- **Unicode**：NGRAM 按字符进行拆分，与语言无关，空白字符和标点符号也会参与拆分。
-
-- **空间与时间的权衡**：gram 范围 `[min_gram, max_gram]` 越宽，生成的 gram 越多，索引也越大。如果内存紧张，可考虑对大型倒排列表使用 `mmap` 模式。有关更多信息，请参阅[使用 mmap](./use-mmap)。
-
-- **不可变性**：`min_gram` 和 `max_gram` 无法直接修改；如需调整，必须重建索引。
 
 ## 最佳实践\{#best-practices}
 

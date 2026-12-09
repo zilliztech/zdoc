@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "了解如何在 Zilliz Cloud 中使用硅基流动的 Embedding 模型。 | Cloud"
 type: origin
-token: XMTNwxeHOiIGU5ksWpvcBlCmnPb
-sidebar_position: 1
+token: zh-siliconflow
+sidebar_position: 134
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/siliconflow/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 硅基流动
 
@@ -111,7 +109,7 @@ index_params = client.prepare_index_params()
 index_params.add_index(
     field_name="dense",
     index_type="AUTOINDEX",
-    metric_type="COSINE" 
+    metric_type="COSINE"
 )
 ```
 
@@ -120,8 +118,8 @@ index_params.add_index(
 ```python
 # Create collection named "demo"
 client.create_collection(
-    collection_name='demo', 
-    schema=schema, 
+    collection_name='demo',
+    schema=schema,
     index_params=index_params
 )
 ```
@@ -146,7 +144,7 @@ client.insert('demo', [
 ```python
 # Perform semantic search
 results = client.search(
-    collection_name='demo', 
+    collection_name='demo',
     data=['How does Milvus handle semantic search?'], # Use text query rather than query vector
     anns_field='dense',   # Use the vector field that stores embeddings
     limit=1,

@@ -5,8 +5,8 @@
   "page": "index-struct-array",
   "page_url": "tutorials/development/schema/struct-array/index-struct-array",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/index-struct-array/.baseline.json",
-        "sha256": "fc1c714298af39badaffd1fb8cc09f845ecd98f019f3b44be94f478562d10392"
+        "sha256": "15a775db011d8627c7eaf7eaeadf48226667a3dca526e23e135fb3468e10f8d4"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/index-struct-array/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/index-struct-array/source.md",
-        "sha256": "c6d0113285f73f35cc4ca9c9126c192fd874975d9e2a958866ddba6b8c400c91"
+        "sha256": "6270e0c2a5e6f4b488a80bdd59be1de38ea80cf0210259e8689a6b05f06c0bc5"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/struct-array/index-struct-array.md",
-    "sha256": "40e8f2b62e4edca5fc89ee957f8ad4d4f6a20cea26fbd7613d105e7c1d19525a"
+    "sha256": "33871d25bfa16d2ca672f07f92ed2603c3fd7e6ae5378efeee1b1f7acecba686"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "48279005867",
   "reference_record_id": "recvmzPfIFwb6g"
 }

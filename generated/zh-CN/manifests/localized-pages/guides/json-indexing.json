@@ -5,8 +5,8 @@
   "page": "json-indexing",
   "page_url": "tutorials/development/schema/json-fields/json-indexing",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/json-indexing/.baseline.json",
-        "sha256": "b7daf71cf5b882aec5768fa37e2fbf53bcd8ac7d812642e792b09f9e8e4c2cbb"
+        "sha256": "429075c128f537bcd3e74101413124daf19f0cd651d3d8851384aa3e4a5970c1"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/json-indexing/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/json-indexing/source.md",
-        "sha256": "da4b8ff0ea05d14bf9add52dbec379c73fd445d3a3876e5b9f450162f075557d"
+        "sha256": "e52d43ae6c85bc59e16a7518b20a85209520df71a8a1fe688f6415727421b5eb"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/json-fields/json-indexing.md",
-    "sha256": "198c451b91ea630ab8fcbd646a742a7a24a7ff3cf5e4c95dccab7a1f63dd566b"
+    "sha256": "578863666d84e5ddfafaea93a1b9de9e943f5cf93dc4e3809e7a8173b0a10dd3"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "48279005867",
   "reference_record_id": "recvmzOq5M4YDC"
 }

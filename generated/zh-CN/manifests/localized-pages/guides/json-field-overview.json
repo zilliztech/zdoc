@@ -5,8 +5,8 @@
   "page": "json-field-overview",
   "page_url": "tutorials/development/schema/json-fields/json-field-overview",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/json-field-overview/.baseline.json",
-        "sha256": "5d35ca4e783808a47d61be46e0cc2b3f5d93d3730f9cdeccfadf6036514c8c07"
+        "sha256": "0b9ea5df39b5fba76ecdb7675619bf39dbc1a664d904d38444d9451e8313ac92"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/json-field-overview/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/json-field-overview/source.md",
-        "sha256": "f5c121f875040bf183f7cc66d4ee5945466702e3a4811b96b55e670db7d22878"
+        "sha256": "37e526e2a80bee243a248f995b2e48068ea34a05b9e0c3a0bbaefa7f9dae98f1"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/json-fields/json-field-overview.md",
-    "sha256": "4896d397469fae4960eae49d1f51585270e4ce7fc97b7cdf895023c32d95ecff"
+    "sha256": "7e09e30e402138abb047c2484ae7fed4133d7ca34fe324e7a758e5d837ca160d"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "48279005867",
   "reference_record_id": "recvmzOouPA07x"
 }

@@ -5,8 +5,8 @@
   "page": "inverted-index-type",
   "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/inverted-index-type/.baseline.json",
-        "sha256": "12e3131aabb2b39318c219c22a2c6da17d637a16090624b2da2848f0a6383657"
+        "sha256": "8b33527f93bfbeacd8983d7847a99604f9ad1fdc61a5df01affb33c17a7776cd"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/inverted-index-type/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/inverted-index-type/source.md",
-        "sha256": "663293c513392c1760da483a2675a076831b19599e8cf10d2459c2d41c16ac99"
+        "sha256": "013591e3a33d5884e8d4cf1dc76f9f9b5d90fa360b7ca5633118292bf2c6bc61"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/inverted-index-type.md",
-    "sha256": "5efc15b668350b7687cec31efd3e129d8c72cbaa2c71f9161376ec23fb8b47f2"
+    "sha256": "6e4b077fa498391132578d4f61c99e1fdccc942c327ca856b27a9842f60ff8e1"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "48279005867",
   "reference_record_id": "recvmzKOkQoE5D"
 }

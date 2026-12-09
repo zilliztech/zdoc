@@ -28,7 +28,7 @@ import TabItem from '@theme/TabItem';
 
 <Admonition type="info" title="Note">
 
-本页介绍 query、search 和混合搜索所用标量过滤表达式中的模式匹配。这些表达式用于计算字段值，不会改变分析器生成的 token。若要在文本分析期间过滤 token，请参阅[正则表达式分析器过滤器](./regex-filter)。
+这些过滤器匹配字符串值。它们不会更改 Analyzer token，也不会启用基于 token 的 `TEXT_MATCH` 和 `PHRASE_MATCH`。有关这些机制，请参阅 [正则表达式 Analyzer 过滤器](./regex-filter) 和 [文本匹配](./text-match)。
 
 </Admonition>
 
@@ -230,7 +230,7 @@ zilliz vector query --collection log_events --filter 'message =~ "E[0-9]{4}"' --
 </TabItem>
 </Tabs>
 
-本页示例重点介绍赋给 `filter` 的表达式。在 Zilliz Cloud 中，凡是接受标量过滤表达式的操作（例如 `query`、`search` 和混合搜索），都可以使用相同的过滤表达式语法。
+其余示例展示了赋给 `filter` 的表达式。
 
 <Admonition type="info" title="说明">
 

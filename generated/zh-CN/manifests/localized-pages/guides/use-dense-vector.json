@@ -5,8 +5,8 @@
   "page": "use-dense-vector",
   "page_url": "tutorials/development/schema/use-dense-vector",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-dense-vector/.baseline.json",
-        "sha256": "c415653a9cbafe53c33a3286353413e871d78e5232cafa37df0f3cb26e9f1963"
+        "sha256": "a193aae92aadbc6dba26e34230ed4e7f55b1178c5f80b258ec4da01c1068698c"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-dense-vector/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-dense-vector/source.md",
-        "sha256": "5a189e6540335a7f2e72b6b5b7a2479c32a3ebff9cc6328e5d7adde32070480b"
+        "sha256": "daa205649693ae1a672c1f027c41f44372fdc4e9cd0d8b1af4bf598cb2f4c149"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-dense-vector.md",
-    "sha256": "442ad95e3a52d755e2cab47a4ddd9ab378a160d25516ed6b3e5f4c5496d70361"
+    "sha256": "97dee78d6def7599eb461a5b6d701910d0a0897b41356475a506d6e755b1b974"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "48279005867",
   "reference_record_id": "recvmzO9z06HcH"
 }

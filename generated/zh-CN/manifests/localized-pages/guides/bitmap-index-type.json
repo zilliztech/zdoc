@@ -5,8 +5,8 @@
   "page": "bitmap-index-type",
   "page_url": "tutorials/development/index/scalar-index/bitmap-index-type",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/bitmap-index-type/.baseline.json",
-        "sha256": "ed258f7bc47425d028924a5eaf778f4cbf8a9a5112f7c19a1e81b0b564d61e38"
+        "sha256": "a7b9871932444a2aebfb0241a146e67c5e9246486ed34cd383ebb9f4ea0307cf"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/bitmap-index-type/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/bitmap-index-type/source.md",
-        "sha256": "fe3ed2705e2418bf9aec134af48095e0e0f2a8180f83caccaf33c555579adb8c"
+        "sha256": "d4fd6133d93dd7a88de30f9a38644a49c37c23c5bec7437a583d29fbb3244a8c"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/bitmap-index-type.md",
-    "sha256": "71d8d5415a9a8a6e3ad6e4faa05098ac40e7cf9529ed5fd160aaacbc7ee1f609"
+    "sha256": "888d104c6c10bbf4f902ad545a939ee0287b3d4eb3355816d8d119de7494998d"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "48279005867",
   "reference_record_id": "recvmzKLxjKXCS"
 }

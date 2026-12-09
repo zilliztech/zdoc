@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "siliconflow-model-ranker",
+  "page_url": "tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker",
+  "inputs": {
+    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/siliconflow-model-ranker/page.yaml",
+        "sha256": "3f214b0189ea82b8afba72b27f4fd2cbfcea2c576e0308b4ae7ade4412328162"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/siliconflow-model-ranker/source.md",
+        "sha256": "aeeb4d6ed7b03f460aaff768e7e7e2039054e0c5d586ef49e33597588165b973"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "747d7bb0c5005f668f8344e1576de9f214609edc02fce6811697bb14b0330465",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker.md",
+    "sha256": "5338b87cb40f5a41ec310f704085459849dd540af0ee3a5e884a22de5af5f4c9"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker.md",
+      "sha256": "5338b87cb40f5a41ec310f704085459849dd540af0ee3a5e884a22de5af5f4c9"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "48279005867",
+  "reference_record_id": "recvmzHJdxQi8b"
+}

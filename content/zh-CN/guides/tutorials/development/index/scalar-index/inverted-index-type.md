@@ -22,9 +22,7 @@ import TabItem from '@theme/TabItem';
 
 # INVERTED
 
-倒排索引（Inverted Index）是一种用于提高文本字段查询性能的索引技术，特别适合快速全文检索。其工作原理是将每个词汇映射到包含该词汇的文档列表（即倒排列表），从而在进行关键词搜索时，可以快速定位相关文档，大大减少检索时间。
-
-在 Milvus 中，倒排索引基于 [Tantivy](https://github.com/quickwit-oss/tantivy) 实现，Tantivy 是一个高效的全文搜索引擎库，这使得倒排索引能够支持多种查询类型，如[全文搜索](./full-text-search)、[精确文本匹配](./text-match)等。
+`INVERTED` 将字段值映射到包含这些字段值的 Entity，以加速标量过滤。
 
 ## 概述\{#overview}
 
@@ -51,6 +49,62 @@ import TabItem from '@theme/TabItem';
 - 词项 "learning" 出现在文档 1 和文档 2 中。
 
 通过这种方式，倒排索引能够快速锁定包含特定词汇的文档，大大提高检索效率。
+
+### 索引目标和过滤器\{#index-targets-and-filters}
+
+下表列出了受支持的 `INVERTED` 索引目标，以及各自可以利用该索引的过滤条件：
+
+| 索引目标 | 可使用该索引的过滤条件 |
+| --- | --- |
+| `BOOL` 字段 | 等值匹配（`==`、`!=`）和成员匹配（`in`、`not in`）。 |
+| 数值字段（`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`） | 等值匹配、成员匹配和范围匹配（`<`、`<=`、`>`、`>=`）。 |
+| `VARCHAR` 字段 | 等值匹配、成员匹配、范围匹配、前缀匹配（例如 `name LIKE "abc%"`），以及通用 LIKE 匹配（例如 `name LIKE "a%b_c"`）。 |
+| 普通 `ARRAY` 字段，其元素为 `BOOL`、`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE` 或 `VARCHAR` | 支持元素包含匹配和符合条件的全数组比较。请参见 [数组索引支持](./use-array-fields#Array-index-support)。 |
+| 带类型的 JSON 路径 | 适用于已索引类型转换的过滤条件。请指定路径和类型转换参数；有关类型转换兼容性，请参见 [JSON 索引](./json-indexing#understand-cast-types)，有关查询行为，请参见 [JSON 过滤条件详情](./json-indexing#Supported-filters)。 |
+
+<Admonition type="info" icon="📘" title="说明">
+
+> 包括 `AUTOINDEX` 在内的标量索引不支持递归 ARRAY 字段或包含可空元素的数组。有关普通数组过滤条件，请参见 [数组索引支持](./use-array-fields#Array-index-support)；有关子字段规则，请参见 [为 StructArray 字段创建索引](./index-struct-array#create-scalar-indexes)。
+
+</Admonition>
+
+简单后缀（`LIKE "%abc"`）和子串（`LIKE "%abc%"`）过滤条件会使用扫描路径，即使更复杂的 LIKE 模式可以使用此索引。正则表达式过滤条件不会直接使用 INVERTED 模式查找。这些规则在[查询规划简化](./pattern-match#accelerate-pattern-matching-with-indexes)之后适用。
+
+标量 `INVERTED` 索引不会启用基于 token 的 `TEXT_MATCH` 或 `PHRASE_MATCH`；请参见 [文本匹配](./text-match)。
+
+<Admonition type="info" icon="📘" title="说明">
+
+> 这些是索引能力，而不是对有效过滤表达式的限制。有关共享查找约束，请参见 [标量索引](./scalar-index-overview#Filter-execution)。有关 `AND`、`OR`、`NOT` 以及 NULL 测试（`IS NULL`、`IS NOT NULL`），请参见 [基础运算符](./basic-filtering-operators)。
+
+</Admonition>
+
+### 内存注意事项\{#memory-considerations}
+
+对于粗略的已加载内存估算，可使用 `S` 字节，其中 `S` 是构建后的索引在存储压缩前的大小。请在具有代表性的数据上构建索引以获取 `S`；原始字段数据大小不能作为替代。
+
+这些粗略估算涵盖禁用内存映射时已加载索引的内存占用。请按 Segment 分别计算，再对所有已加载的 Segment 和副本求和。
+
+<Admonition type="info" icon="📘" title="说明">
+
+> 请为已加载的字段数据、向量索引、Collection 和索引开销以及临时分配预留额外内存。请使用代表性数据和查询进行验证；数组、JSON、旧版索引格式和内存映射需要单独测量。
+
+</Admonition>
+
+<a id="how-inverted-indexes-work"></a>
+<a id="How-INVERTED-indexes-work"></a>
+
+### INVERTED 的工作原理\{#how-inverted-works}
+
+<details>
+<summary><strong>查看一个值查找示例</strong></summary>
+
+倒排索引反转了 Entity ID 到字段值的映射关系。图中，**"electronics"** 映射到 ID **1** 和 **3**，而 **"books"** 映射到 ID **2** 和 **5**。
+
+![倒排索引的工作原理](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/shared/b051da6520dabc1f7e1295a22f7a971ac076899887c806655dc8a8088b15c291.png)
+
+对于 `category == "electronics"`，Zilliz Cloud 会从索引中检索 ID **1** 和 **3**，而不是检查每个 Entity 的 category。
+
+</details>
 
 ## 创建倒排索引\{#create-inverted-index}
 
@@ -213,6 +267,9 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
+
+<a id="best-practices"></a>
+<a id="Best-practices"></a>
 
 ## 使用限制\{#limits}
 

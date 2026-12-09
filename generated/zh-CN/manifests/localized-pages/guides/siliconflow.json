@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "siliconflow",
+  "page_url": "tutorials/development/function/text-embedding-funcs/siliconflow",
+  "inputs": {
+    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/siliconflow/page.yaml",
+        "sha256": "ce6860a0f65e4802c66196161128a7b8f6c025ab0da51b6073e98f08763b4098"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/siliconflow/source.md",
+        "sha256": "951a0fa7c2b65ee1b08d6844606dd975f8b0c956c3c57678263fa3ce2a708803"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "d500d80d363b5b7359b304c464e1cfe8b3b440f706c7c88f7e0c3d683236c531",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/development/function/text-embedding-funcs/siliconflow.md",
+    "sha256": "24dbd44c601683c83888534570bbed7c3321bd301d71645227d0b50f46657b9c"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/development/function/text-embedding-funcs/siliconflow.md",
+      "sha256": "24dbd44c601683c83888534570bbed7c3321bd301d71645227d0b50f46657b9c"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "48279005867",
+  "reference_record_id": "recvmzGL4tAmOc"
+}

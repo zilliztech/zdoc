@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "硅基流动 Ranker 利用硅基流动的综合重排序模型，通过语义重排序来提高搜索相关性。它提供灵活的文档分块功能，并支持来自不同供应商的各种专业重排序模型。 | Cloud"
 type: origin
-token: FRwPwoZN4ieZeQkEog7cO3EHnMb
-sidebar_position: 1
+token: zh-siliconflow-model-ranker
+sidebar_position: 141
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/siliconflow-model-ranker/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 硅基流动 Ranker
 
@@ -76,7 +76,7 @@ client = MilvusClient(
 
 collection_name = "cohere_rerank_demo"
 
-# Define collection schema 
+# Define collection schema
 schema = client.create_schema()
 
 schema.add_field("id", DataType.INT64, is_primary=True, auto_id=False)

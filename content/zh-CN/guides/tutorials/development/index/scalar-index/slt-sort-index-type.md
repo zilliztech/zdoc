@@ -22,49 +22,89 @@ import TabItem from '@theme/TabItem';
 
 # STL_SORT
 
-在 Zilliz Cloud 中使用 `STL_SORT` 索引，可以将如 `INT8` 与 `INT16` 这一类数值类字段，`VARCHAR` 字段或 `TIMESTAMPTZ` 字段的中的值按照既定的方式排列，进而强化在上述字段中进行查询时的性能。
+`STL_SORT` 会按排序顺序存储值，以加速值查找、范围过滤和字符串前缀匹配。
 
-如果你频繁需要进行如下查询时，可以考虑使用 `STL_SORT` 索引:
+## 概述\{#overview}
 
-- 使用 `==`、`!=`、`>`、`<`、`>=` 及 `<=` 操作符进行比较操作。
+### 支持的数据类型\{#supported-data-types}
 
-- 使用 `IN` 或 `LIKE` 操作符进行范围过滤。
+- 数值字段（例如，`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`）。有关详细信息，请参阅 [布尔值与数值](./use-number-field)。
 
-## 支持的数据类型\{#supported-data-types}
+- `VARCHAR` 字段。有关详细信息，请参阅 [字符串字段](./use-string-field)。
 
-- 数值类型（如 `INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`）。更多详情，可参考[布尔与数值类型](./use-number-field)。
+- `TIMESTAMPTZ` 字段。有关详细信息，请参阅 [TIMESTAMPTZ 字段](./use-timestamptz-field)。
 
-- `VARCHAR` 类型。更多详情，可参考[字符串类型](./use-string-field)。
+对于 StructArray 中的数值、VARCHAR 或 TIMESTAMPTZ 子字段，请参阅 [为 StructArray 字段创建索引](./index-struct-array#create-scalar-indexes)。普通 ARRAY 字段不支持 `STL_SORT`；有关其索引选择，请参阅 [数组索引支持](./use-array-fields#Array-index-support)。
 
-- `TIMESTAMPETZ` 类型。更多详情，可参考[TIMESTAMPTZ 类型](./use-timestamptz-field)。
+对于被转换为 `DOUBLE` 或 `VARCHAR` 的 JSON 路径，请先查看 [JSON 索引要求](./json-indexing#index-requirements)，然后再选择 `STL_SORT`。
 
-## 工作原理\{#how-it-works}
+<a id="queries-accelerated-by-stlsort"></a>
+<a id="Queries-accelerated-by-STLSORT"></a>
 
-在使用 `STL_SORT` 索引时，Zilliz Cloud 按照如下步骤创建索引和加速查询：
+<a id="supported-filters"></a>
+<a id="Supported-filters"></a>
 
-1. 创建索引
+### 过滤加速\{#filter-acceleration}
 
-    1. 在插入数据时，Zilliz Cloud 从目标字段中获取该字段的所有值。
+在满足字段和类型转换兼容性的前提下，`STL_SORT` 索引可以帮助评估以下条件：
 
-    1. 然后使用 C++ 中的 [std::sort](https://en.cppreference.com/w/cpp/algorithm/sort.html) 方法对这些值进行排序。
+- 等值比较（`==`、`!=`）和成员判断（`in`、`not in`）。
+- 范围比较：`<`、`<=`、`>`、`>=`，包括诸如 `10 <= price < 50` 这类区间。
+- VARCHAR 前缀匹配，例如 `name LIKE "abc%"`。
+- 对符合条件的 JSON 标量路径进行比较。请参阅 [JSON 过滤](./json-indexing#Supported-filters)。
 
-    1. 每个值都与此所在 Entity 的主键一起存入一个已排序数组中。
+对于后缀、子字符串、通用 LIKE 和正则表达式过滤，Zilliz Cloud 可以针对索引中存储的字符串评估该模式。这可能需要访问大量不同的字符串。有关语法和查询规划简化，请参阅 [模式匹配](./pattern-match)。
 
-1. 加速查询
+<Admonition type="info" icon="📘" title="说明">
 
-    1. 在查询时，Zilliz Cloud 在上述已排序数组中使用 C++ 的 [std:lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) 和 [std::upper_bound](https://en.cppreference.com/w/cpp/algorithm/upper_bound.html) 方法进行二元查询。
+> 这些是索引能力，而非对有效过滤表达式的限制。有关共享查找约束，请参见 [标量索引](./scalar-index-overview#Filter-execution)。有关 `AND`、`OR`、`NOT` 以及 NULL 测试（`IS NULL`、`IS NOT NULL`），请参见 [基本运算符](./basic-filtering-operators)。
 
-    1. 对于大小比较的场景，Zilliz Cloud 能够快速找到所有匹配的值。
+</Admonition>
 
-    1. 对于范围比较的场景，Zilliz Cloud 则能迅速定位到范围的起止位置，并返回其间的所有值。
+<a id="usage-notes"></a>
+<a id="Usage-notes"></a>
 
-    1. 在该字段中包含匹配值的 Entity 主键将被传递到查询执行器进行最终查询结果的组装。
+### 内存注意事项\{#memory-considerations}
 
-上述步骤使得查询复杂度由 **O(n)** 降低到了 **O(logn +m)**，其中 m 是指的匹配 Entity 的数量。
+显式 `STL_SORT` 索引不支持内存映射模式。
+
+对于没有 NULL 值的数值和时间戳字段，请使用以下以字节为单位的粗略估算值。`N` 是 Entity 数量：
+
+| 字段类型 | 估算值 |
+| --- | --- |
+| `INT8`、`INT16`、`INT32`、`FLOAT` | `12 * N` |
+| `INT64`、`DOUBLE`、`TIMESTAMPTZ` | `20 * N` |
+| `VARCHAR` | 请使用代表性数据测量；加载内存取决于字符串存储、不同值数量和倒排列表容量。 |
+
+将字节数除以 `1024 * 1024` 即可转换为 MiB。一百万个非 NULL INT64 值的主要索引结构约需 19 MiB。请在加载后测量 VARCHAR 索引：序列化索引大小不包括所有内存中的字符串和倒排列表分配。
+
+这些粗略估算值涵盖禁用内存映射时的已加载索引内存。请按 Segment 分别计算，然后对所有已加载的 Segment 和副本求和。
+
+<Admonition type="info" icon="📘" title="说明">
+
+> 请为已加载的字段数据、向量索引、Collection 和索引开销以及临时分配预留额外内存。请使用代表性数据和查询进行验证；数组、JSON、旧版索引格式和内存映射需要单独测量。
+
+</Admonition>
+
+<a id="how-it-works"></a>
+<a id="How-it-works"></a>
+
+### STL_SORT 的工作原理\{#how-stlsort-works}
+
+<details>
+<summary><strong>查看排序和查找过程</strong></summary>
+
+在索引构建过程中，Zilliz Cloud 会将字段值与 Entity ID 配对，并使用 [std::sort](https://en.cppreference.com/w/cpp/algorithm/sort.html) 按升序排序，然后持久化排序后的数组。
+
+对于等值查询和范围查询，二分查找（[std::lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) 和 [std::upper_bound](https://en.cppreference.com/w/cpp/algorithm/upper_bound.html)）会定位匹配区间。查询执行器将接收该区间内的 Entity ID。
+
+这将查询复杂度从 **O(n)**（全量扫描）降低至 **O(log n + m)**，其中 *m* 为匹配结果数量。
+
+</details>
 
 ## 创建 STL_SORT 索引\{#create-an-stlsort-index}
 
-您可以在数值、`VARCHAR` 或 `TIMESTAMPTZ` 字段上直接使用 `STL_SORT` 索引，无需额外参数。如下示例演示了如何在 `TIMESTAMPTZ` 字段上使用 `STL_SORT` 索引。
+将 `index_type` 设置为 `STL_SORT`；无需额外索引参数。以下示例为 `TIMESTAMPTZ` 字段创建索引：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -455,12 +495,4 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
-
-## 注意事项\{#usage-notes}
-
-- **字段类型**：仅支持数值、`VARCHAR` 和 `TIMESTAMPTZ` 类型的字段，更多内容，可查看[布尔与数值类型](./use-number-field)、[字符串类型](./use-string-field)及[TIMESTAMPTZ 类型](./use-timestamptz-field)。
-
-- **参数**：无额外参数。
-
-- **不支持 mmap**：使用 `STL_SORT` 索引的字段不支持卸载到磁盘。
 

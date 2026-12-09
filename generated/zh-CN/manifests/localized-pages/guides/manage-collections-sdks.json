@@ -5,8 +5,8 @@
   "page": "manage-collections-sdks",
   "page_url": "tutorials/development/collection/manage-collections-sdks",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/manage-collections-sdks/.baseline.json",
-        "sha256": "23fd1eb1f5d1072acefbdcd0226853014b5a52756ef175048eb251125f5de709"
+        "sha256": "971f7d703c4609286748411680b7360e73990ccc09e6d741a142363b47e6c9cb"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/manage-collections-sdks/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/manage-collections-sdks/source.md",
-        "sha256": "d83c5783d981af92b8d7eb5418da542c41546f385c990d2295e9d6f7ec1eb118"
+        "sha256": "1ca7b50c57869f789716b2a5c449522fe93ccb1bf390ca9f2b766ddc91198975"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/collection/manage-collections-sdks.md",
-    "sha256": "4934b9caf97b3f53b73b57e7edbb62efff478b4839dfdc07252207774f5352c0"
+    "sha256": "312177366dd5ebdcbac07855cde60a0c0761e9933de46df817960ae4bebaacc0"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "48279005867",
   "reference_record_id": "recvmzPu0ncw4j"
 }

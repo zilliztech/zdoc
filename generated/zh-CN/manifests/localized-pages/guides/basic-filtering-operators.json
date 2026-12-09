@@ -5,8 +5,8 @@
   "page": "basic-filtering-operators",
   "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
+    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/basic-filtering-operators/.baseline.json",
-        "sha256": "5f72b90e7356ed77ab4e9168cf86002d8d499c0193901768ff06e541b919b218"
+        "sha256": "8eed5aec6df20ca29291eec93dc191cd527a2aed4d048dad9c7c72763c2079fa"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/basic-filtering-operators/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/basic-filtering-operators/source.md",
-        "sha256": "f385dc9b839bbbe01a4111872172eb0b1c36224472cad193df09a467325089b2"
+        "sha256": "d46346b10ef28f4af8cce6cec5746de6ca3131dd161f5bbfd0dcc7ffa41b5c29"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
-    "sha256": "00a31ba258f80baa180434840487e92fdcb8c8452768d96aef38a3a6c19c9ecf"
+    "sha256": "93aaa06e9dc4a7f60c00b2fcfbba61e659d41134a407bf2d4075998a623e90e4"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "48279005867",
   "reference_record_id": "recvmB4n2hM4OM"
 }

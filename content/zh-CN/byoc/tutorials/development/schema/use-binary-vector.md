@@ -425,7 +425,9 @@ export indexParams='[
 
 以上示例中，我们为 `binary_vector` 字段创建了一个名为 `binary_vector_index` 的索引，索引类型为 `AUTOINDEX`。 `metric_type` 设置为 `HAMMING`，表示使用汉明（Hamming）距离作为相似性度量。
 
-除了 `HAMMING` 相似度类型，Zilliz Cloud 还支持为 Binary 向量指定其他度量类型。具体请参考[相似度类型](./search-metrics-explained)。
+Zilliz Cloud 提供多种索引类型，以提升向量搜索体验。AUTOINDEX 是一种特殊的索引类型，旨在降低向量搜索的学习门槛。您可以选择多种索引类型。有关详细信息，请参考[索引详解](./autoindex-explained)。
+
+此外，Zilliz Cloud 还支持为 Binary 向量指定其他度量类型。更多信息请参考[相似度类型](./search-metrics-explained)。
 
 ### 创建 Collection\{#create-collection}
 

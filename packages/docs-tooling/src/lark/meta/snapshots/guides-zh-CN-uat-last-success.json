@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-09T02:30:05.810Z",
+  "generated_at": "2026-12-09T11:39:18.674Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -2414,7 +2414,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "f8e088af0673ed09c47939a8993b93c07f80c27c51be9856a553617f1b0cdd41",
+        "inputs_sha256": "6aecff857b886fe6e06a8dffd4e5db8d7fa9f54885ae0863b98e7e40415cd5f7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       },
       "source_file": null,
@@ -2842,7 +2842,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "2bcef8a121920699e67e4945b184046a58e1f5b0a30fdb62bb32ee184cc46195",
+        "inputs_sha256": "c873d968fd2120426eb1682b737c3d5cbbef7c82c58869c3cce4fa104b9a20e2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       },
       "source_file": null,
@@ -2880,7 +2880,7 @@
         "group": "guides",
         "page": "pattern-match",
         "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
-        "inputs_sha256": "f60890ee74548be3677dbf53fd57106ca2d7b4526f461c5095a9a7cf31131ec0",
+        "inputs_sha256": "097606d8dfe6ce09471661ede0b011bfc968e720931683aa174c1dbd8653f1e0",
         "record": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json"
       },
       "source_file": null,
@@ -3957,7 +3957,7 @@
         "group": "guides",
         "page": "manage-collections-sdks",
         "page_url": "tutorials/development/collection/manage-collections-sdks",
-        "inputs_sha256": "12b09634d7d8a6b965c593a0cf910e5bdc3598f763c4d436be0bac96f9ffede4",
+        "inputs_sha256": "12ca13a420a0335df8cdaeb0816e99ffd5385dc256911f1b09f9d7429f578c17",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-collections-sdks.json"
       },
       "source_file": null,
@@ -4916,7 +4916,7 @@
         "group": "guides",
         "page": "use-dense-vector",
         "page_url": "tutorials/development/schema/use-dense-vector",
-        "inputs_sha256": "ffea56ac25c5843a66ff72525abde83637242709177bcf1892a440a779b05ff8",
+        "inputs_sha256": "4828bb3414468a1716c81807ac99215924816c46ff51bfd62b256f8f9f41c7a6",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-dense-vector.json"
       },
       "source_file": null,
@@ -4954,7 +4954,7 @@
         "group": "guides",
         "page": "use-binary-vector",
         "page_url": "tutorials/development/schema/use-binary-vector",
-        "inputs_sha256": "c3b627b943b0c6194172cc59410298937b09288caa2d6f184a200dd36387b38c",
+        "inputs_sha256": "460dc9e60194a5040200515b416483784a92797afbbeb6c8713d364e59c349ea",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-binary-vector.json"
       },
       "source_file": null,
@@ -5030,7 +5030,7 @@
         "group": "guides",
         "page": "use-string-field",
         "page_url": "tutorials/development/schema/use-string-field",
-        "inputs_sha256": "2ec96c0b03a4800258bd205918dbb81f43233534c3750dd585c3aa9f5651fd23",
+        "inputs_sha256": "1da0cc2360b2a2acbdfe8f25a661b63f1b7f25b456f456e2992ca140964bd54a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-string-field.json"
       },
       "source_file": null,
@@ -5144,7 +5144,7 @@
         "group": "guides",
         "page": "json-field-overview",
         "page_url": "tutorials/development/schema/json-fields/json-field-overview",
-        "inputs_sha256": "93ff1f9b3ea76cf971840e9db104972c5f0522f61d300de9eb0263f5f2deee8f",
+        "inputs_sha256": "f0ad0f3db104378cbd313b0e1ffbb82bad202b4cf2aec544683c6bdb18d5611b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/json-field-overview.json"
       },
       "source_file": null,
@@ -5182,7 +5182,7 @@
         "group": "guides",
         "page": "json-indexing",
         "page_url": "tutorials/development/schema/json-fields/json-indexing",
-        "inputs_sha256": "d05327985e168d64c12becd41d7d938642920e1511dfdc6086e2eb9fbeb47a7d",
+        "inputs_sha256": "d4f3a0deaa39bef3543ca0084b6cf2b646a7fad20ed23a96352e310b1dc49093",
         "record": "generated/zh-CN/manifests/localized-pages/guides/json-indexing.json"
       },
       "source_file": null,
@@ -5448,7 +5448,7 @@
         "group": "guides",
         "page": "index-struct-array",
         "page_url": "tutorials/development/schema/struct-array/index-struct-array",
-        "inputs_sha256": "43a15f4fe2e066ee076a80125a52fe325b92ef30fe37ad959ef247ec9674e2d3",
+        "inputs_sha256": "93d0be6786a6673f4e6e3a671cb396976093f24f288b255d27658a503452d3b9",
         "record": "generated/zh-CN/manifests/localized-pages/guides/index-struct-array.json"
       },
       "source_file": null,
@@ -7011,42 +7011,42 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "硅基流动",
+      "labels": "硅基流动",
       "slug": "siliconflow",
-      "doc_token": "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XMTNwxeHOiIGU5ksWpvcBlCmnPb",
-      "source_file": "XMTNwxeHOiIGU5ksWpvcBlCmnPb.json",
-      "source_hash": "5d73ef8aafaa5906b1a8b4032505b3accfd96ffa99e6b7958e2f4d7d74719fac",
-      "node_metadata": {
-        "requested_token": "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
-        "requested_node_token": "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
-        "node_token": "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
-        "origin_node_token": "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
-        "obj_token": "LkoZdCZOUoOI1ex5DgAcCWNUnFd",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "硅基流动",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "OVc4wDypbi8zEQk9h5fcbnzrnKe",
-        "node_create_time": "1767163024",
-        "obj_create_time": "1767163024",
-        "obj_edit_time": "1768293203",
-        "revision_id": "289"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/siliconflow",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "siliconflow",
+        "page_url": "tutorials/development/function/text-embedding-funcs/siliconflow",
+        "inputs_sha256": "17f25a044ba7e241873ca28fc877a57b0b4efc1105618006ce2f633c3b777b6c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/siliconflow.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/function/text-embedding-funcs/siliconflow"
+          }
+        ]
       },
-      "node_token": "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
-      "origin_node_token": "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
-      "obj_token": "LkoZdCZOUoOI1ex5DgAcCWNUnFd",
-      "obj_type": "docx",
-      "obj_edit_time": "1768293203",
-      "revision_id": "289",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/function/text-embedding-funcs/siliconflow",
+      "parent_record_ids": [
+        "recvmzGGzbOztq"
+      ],
+      "order": 134,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "Psarw6886iSZAvkYGnnclLBgnVd"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/function/text-embedding-funcs/siliconflow.md"
+      ]
     },
     {
       "record_id": "recvmzGMHTP2XK",
@@ -7168,43 +7168,42 @@
       "table_name": "开发指南",
       "placement_type": "canonical",
       "title": "硅基流动 Ranker",
+      "labels": "硅基流动 Ranker",
       "slug": "siliconflow-model-ranker",
-      "doc_token": "FRwPwoZN4ieZeQkEog7cO3EHnMb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/FRwPwoZN4ieZeQkEog7cO3EHnMb",
-      "source_file": "FRwPwoZN4ieZeQkEog7cO3EHnMb.json",
-      "source_hash": "425358b0ca272e5b1370e6bc6bf4f86a143006f1248e0164bbc45102a1bc4dc2",
-      "node_metadata": {
-        "requested_token": "FRwPwoZN4ieZeQkEog7cO3EHnMb",
-        "requested_node_token": "FRwPwoZN4ieZeQkEog7cO3EHnMb",
-        "node_token": "FRwPwoZN4ieZeQkEog7cO3EHnMb",
-        "origin_node_token": "FRwPwoZN4ieZeQkEog7cO3EHnMb",
-        "obj_token": "HQZydTfIeodePix8pBzcMkXQn3g",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "硅基流动 Ranker",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "HJbKw7hD8iCNlNklhqOcVBsFnSd",
-        "node_create_time": "1758164812",
-        "obj_create_time": "1758164812",
-        "obj_edit_time": "1768294759",
-        "revision_id": "375"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/siliconflow-model-ranker",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "siliconflow-model-ranker",
+        "page_url": "tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker",
+        "inputs_sha256": "268fee62dba497d5284b91a74955abf1a256eb6f8f6dcea63c2864ba46c85bfa",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/siliconflow-model-ranker.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker"
+          }
+        ]
       },
-      "node_token": "FRwPwoZN4ieZeQkEog7cO3EHnMb",
-      "origin_node_token": "FRwPwoZN4ieZeQkEog7cO3EHnMb",
-      "obj_token": "HQZydTfIeodePix8pBzcMkXQn3g",
-      "obj_type": "docx",
-      "obj_edit_time": "1768294759",
-      "revision_id": "375",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker",
+      "parent_record_ids": [
+        "recvmzHcKzPwZU"
+      ],
+      "order": 141,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "Psarw6886iSZAvkYGnnclLBgnVd",
-        "SU1DwjEeii0p2ik3odJcQ55Unbf"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker.md"
+      ]
     },
     {
       "record_id": "recvmzHrIhi2dz",
@@ -8709,7 +8708,7 @@
         "group": "guides",
         "page": "bitmap-index-type",
         "page_url": "tutorials/development/index/scalar-index/bitmap-index-type",
-        "inputs_sha256": "7e6e614c8a2579e8caeccf069ba40ff496dde47d68e88cc87d5f839ab4f04288",
+        "inputs_sha256": "e922477262b76d6e9bce561f47e300b6ea4de52b7cb31e0f46bbc6de563a98f7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/bitmap-index-type.json"
       },
       "source_file": null,
@@ -8747,7 +8746,7 @@
         "group": "guides",
         "page": "inverted-index-type",
         "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
-        "inputs_sha256": "ee5df21f8c02739ec7e27cc24b88a4398bfa05ec2787833d93481a12d57bc9d8",
+        "inputs_sha256": "19dbbcc72f1d5e8ada1ccdb9bfbacc2bd439115f520f797db19c16abc76a6480",
         "record": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json"
       },
       "source_file": null,
@@ -8785,7 +8784,7 @@
         "group": "guides",
         "page": "ngram-index-type",
         "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
-        "inputs_sha256": "f1fdda97a52694771109d0c6db6abb7591be965385cd45a2d7c11b70c1f42283",
+        "inputs_sha256": "0fa6c2d03b8a313db5ae95c3f3e7df6065e7beb9abaf3afd34ec6d4a0021cc14",
         "record": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json"
       },
       "source_file": null,
@@ -8823,7 +8822,7 @@
         "group": "guides",
         "page": "rtree-index-type",
         "page_url": "tutorials/development/index/scalar-index/rtree-index-type",
-        "inputs_sha256": "6fea095a8a1512ceabc1d083bbcfb5f3dad8a32d72dc8b369d96bb8d1b8ec2a2",
+        "inputs_sha256": "b1a2014c140cd0cab3f4eb875d58386a0fe78ce7c02e32854d7056bfcf2f8a3b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/rtree-index-type.json"
       },
       "source_file": null,
@@ -8861,7 +8860,7 @@
         "group": "guides",
         "page": "slt-sort-index-type",
         "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
-        "inputs_sha256": "3e01a13d5015d72b1e4516ba237673d1859178a8c8235f2d196b00a2a39c656c",
+        "inputs_sha256": "a7b58e2bfdde88b1147ebaa185cfc917747a354a28879a2292cdebaf57683a50",
         "record": "generated/zh-CN/manifests/localized-pages/guides/slt-sort-index-type.json"
       },
       "source_file": null,
@@ -9220,7 +9219,7 @@
         "node_type": "origin",
         "title": "Free 和 Serverless 集群",
         "space_id": "7314489394450956292",
-        "parent_node_token": null,
+        "parent_node_token": "OeTmwbQrIi4tf5kpnhbcqTdknMd",
         "node_create_time": "1796612261",
         "obj_create_time": "1796612261",
         "obj_edit_time": "1796613069",
@@ -15258,7 +15257,7 @@
         "node_type": "origin",
         "title": "多级重排",
         "space_id": "7314489394450956292",
-        "parent_node_token": null,
+        "parent_node_token": "TvYowZ8TLiGhQjkKILLcZslanch",
         "node_create_time": "1796181706",
         "obj_create_time": "1796181706",
         "obj_edit_time": "1796182575",
@@ -20586,7 +20585,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "f8e088af0673ed09c47939a8993b93c07f80c27c51be9856a553617f1b0cdd41",
+        "inputs_sha256": "6aecff857b886fe6e06a8dffd4e5db8d7fa9f54885ae0863b98e7e40415cd5f7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       }
     },
@@ -20940,7 +20939,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "2bcef8a121920699e67e4945b184046a58e1f5b0a30fdb62bb32ee184cc46195",
+        "inputs_sha256": "c873d968fd2120426eb1682b737c3d5cbbef7c82c58869c3cce4fa104b9a20e2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       }
     },
@@ -20972,7 +20971,7 @@
         "group": "guides",
         "page": "pattern-match",
         "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
-        "inputs_sha256": "f60890ee74548be3677dbf53fd57106ca2d7b4526f461c5095a9a7cf31131ec0",
+        "inputs_sha256": "097606d8dfe6ce09471661ede0b011bfc968e720931683aa174c1dbd8653f1e0",
         "record": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json"
       }
     },
@@ -21906,7 +21905,7 @@
         "group": "guides",
         "page": "manage-collections-sdks",
         "page_url": "tutorials/development/collection/manage-collections-sdks",
-        "inputs_sha256": "12b09634d7d8a6b965c593a0cf910e5bdc3598f763c4d436be0bac96f9ffede4",
+        "inputs_sha256": "12ca13a420a0335df8cdaeb0816e99ffd5385dc256911f1b09f9d7429f578c17",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-collections-sdks.json"
       }
     },
@@ -22623,7 +22622,7 @@
         "group": "guides",
         "page": "use-dense-vector",
         "page_url": "tutorials/development/schema/use-dense-vector",
-        "inputs_sha256": "ffea56ac25c5843a66ff72525abde83637242709177bcf1892a440a779b05ff8",
+        "inputs_sha256": "4828bb3414468a1716c81807ac99215924816c46ff51bfd62b256f8f9f41c7a6",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-dense-vector.json"
       }
     },
@@ -22655,7 +22654,7 @@
         "group": "guides",
         "page": "use-binary-vector",
         "page_url": "tutorials/development/schema/use-binary-vector",
-        "inputs_sha256": "c3b627b943b0c6194172cc59410298937b09288caa2d6f184a200dd36387b38c",
+        "inputs_sha256": "460dc9e60194a5040200515b416483784a92797afbbeb6c8713d364e59c349ea",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-binary-vector.json"
       }
     },
@@ -22719,7 +22718,7 @@
         "group": "guides",
         "page": "use-string-field",
         "page_url": "tutorials/development/schema/use-string-field",
-        "inputs_sha256": "2ec96c0b03a4800258bd205918dbb81f43233534c3750dd585c3aa9f5651fd23",
+        "inputs_sha256": "1da0cc2360b2a2acbdfe8f25a661b63f1b7f25b456f456e2992ca140964bd54a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-string-field.json"
       }
     },
@@ -22835,7 +22834,7 @@
         "group": "guides",
         "page": "json-field-overview",
         "page_url": "tutorials/development/schema/json-fields/json-field-overview",
-        "inputs_sha256": "93ff1f9b3ea76cf971840e9db104972c5f0522f61d300de9eb0263f5f2deee8f",
+        "inputs_sha256": "f0ad0f3db104378cbd313b0e1ffbb82bad202b4cf2aec544683c6bdb18d5611b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/json-field-overview.json"
       }
     },
@@ -22867,7 +22866,7 @@
         "group": "guides",
         "page": "json-indexing",
         "page_url": "tutorials/development/schema/json-fields/json-indexing",
-        "inputs_sha256": "d05327985e168d64c12becd41d7d938642920e1511dfdc6086e2eb9fbeb47a7d",
+        "inputs_sha256": "d4f3a0deaa39bef3543ca0084b6cf2b646a7fad20ed23a96352e310b1dc49093",
         "record": "generated/zh-CN/manifests/localized-pages/guides/json-indexing.json"
       }
     },
@@ -23111,7 +23110,7 @@
         "group": "guides",
         "page": "index-struct-array",
         "page_url": "tutorials/development/schema/struct-array/index-struct-array",
-        "inputs_sha256": "43a15f4fe2e066ee076a80125a52fe325b92ef30fe37ad959ef247ec9674e2d3",
+        "inputs_sha256": "93d0be6786a6673f4e6e3a671cb396976093f24f288b255d27658a503452d3b9",
         "record": "generated/zh-CN/manifests/localized-pages/guides/index-struct-array.json"
       }
     },
@@ -24197,11 +24196,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XMTNwxeHOiIGU5ksWpvcBlCmnPb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/siliconflow",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "siliconflow",
+        "page_url": "tutorials/development/function/text-embedding-funcs/siliconflow",
+        "inputs_sha256": "17f25a044ba7e241873ca28fc877a57b0b4efc1105618006ce2f633c3b777b6c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/siliconflow.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/function/text-embedding-funcs/siliconflow"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmzGMHTP2XK",
@@ -24375,11 +24389,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "FRwPwoZN4ieZeQkEog7cO3EHnMb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/FRwPwoZN4ieZeQkEog7cO3EHnMb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/siliconflow-model-ranker",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "siliconflow-model-ranker",
+        "page_url": "tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker",
+        "inputs_sha256": "268fee62dba497d5284b91a74955abf1a256eb6f8f6dcea63c2864ba46c85bfa",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/siliconflow-model-ranker.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/function/reranking-functions/model-based-rerankers/siliconflow-model-ranker"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmzHrIhi2dz",
@@ -25836,7 +25865,7 @@
         "group": "guides",
         "page": "bitmap-index-type",
         "page_url": "tutorials/development/index/scalar-index/bitmap-index-type",
-        "inputs_sha256": "7e6e614c8a2579e8caeccf069ba40ff496dde47d68e88cc87d5f839ab4f04288",
+        "inputs_sha256": "e922477262b76d6e9bce561f47e300b6ea4de52b7cb31e0f46bbc6de563a98f7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/bitmap-index-type.json"
       }
     },
@@ -25868,7 +25897,7 @@
         "group": "guides",
         "page": "inverted-index-type",
         "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
-        "inputs_sha256": "ee5df21f8c02739ec7e27cc24b88a4398bfa05ec2787833d93481a12d57bc9d8",
+        "inputs_sha256": "19dbbcc72f1d5e8ada1ccdb9bfbacc2bd439115f520f797db19c16abc76a6480",
         "record": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json"
       }
     },
@@ -25900,7 +25929,7 @@
         "group": "guides",
         "page": "ngram-index-type",
         "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
-        "inputs_sha256": "f1fdda97a52694771109d0c6db6abb7591be965385cd45a2d7c11b70c1f42283",
+        "inputs_sha256": "0fa6c2d03b8a313db5ae95c3f3e7df6065e7beb9abaf3afd34ec6d4a0021cc14",
         "record": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json"
       }
     },
@@ -25932,7 +25961,7 @@
         "group": "guides",
         "page": "rtree-index-type",
         "page_url": "tutorials/development/index/scalar-index/rtree-index-type",
-        "inputs_sha256": "6fea095a8a1512ceabc1d083bbcfb5f3dad8a32d72dc8b369d96bb8d1b8ec2a2",
+        "inputs_sha256": "b1a2014c140cd0cab3f4eb875d58386a0fe78ce7c02e32854d7056bfcf2f8a3b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/rtree-index-type.json"
       }
     },
@@ -25964,7 +25993,7 @@
         "group": "guides",
         "page": "slt-sort-index-type",
         "page_url": "tutorials/development/index/scalar-index/slt-sort-index-type",
-        "inputs_sha256": "3e01a13d5015d72b1e4516ba237673d1859178a8c8235f2d196b00a2a39c656c",
+        "inputs_sha256": "a7b58e2bfdde88b1147ebaa185cfc917747a354a28879a2292cdebaf57683a50",
         "record": "generated/zh-CN/manifests/localized-pages/guides/slt-sort-index-type.json"
       }
     },
@@ -26201,7 +26230,7 @@
     "tblr7Zec2ReTfRmw": "12f28bf5a8d3d26dfa5c696b65e1dd8ddac6747a321225cf3ed13464122f1939",
     "tblRaa3JnIhllHb9": "39e4ff2388f265b0445a2dc41871b7ffb386e86013148e447dc0adecfe1b80c7",
     "tblsw6S3J0ekcgNB": "c4d222c0b3da2ba2c92a7a065227dd26f519c451fcc55fc0890f1634c6e39bc7",
-    "tblYpqCgevikMomb": "80dda97fdb87ae8b3d9b56f96b5451b46648e461b354171d2a412dbc89ab7505",
+    "tblYpqCgevikMomb": "712918cb9222ac1c78f26c756676b20261886ceb0a115aed6f81b3eb0ad194e8",
     "tblzcM4ERJ00Wjjx": "5e265cd2b7c4fa5c3608a169be00e750c04caaff33854d53f23ba3b1eea3adf5"
   }
 }
