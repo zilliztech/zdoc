@@ -2817,13 +2817,13 @@
                           "enum": [
                             null
                           ],
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response payload for deleting an alert rule.",
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "删除告警规则的响应负载。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。タイプはエンドポイントによって異なります。"
+                              "description": "アラートルール削除のレスポンスペイロード。"
                             }
                           }
                         }

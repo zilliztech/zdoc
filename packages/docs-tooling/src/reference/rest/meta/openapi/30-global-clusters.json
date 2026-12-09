@@ -77,7 +77,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response listing the region groups available for creating a global cluster.",
                           "properties": {
                             "regionGroups": {
                               "type": "array",
@@ -118,10 +118,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "列出可用于创建 Global Cluster 的地域组的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。型はエンドポイントによって異なります。"
+                              "description": "Global Cluster の作成に利用可能なリージョングループを一覧表示するレスポンス。"
                             }
                           }
                         }
@@ -338,7 +338,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response listing global clusters with pagination.",
                           "properties": {
                             "count": {
                               "type": "integer",
@@ -526,10 +526,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "分页列出 Global Cluster 的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。タイプはエンドポイントによって異なります。"
+                              "description": "Global Cluster をページ分割して一覧表示するレスポンス。"
                             }
                           }
                         }
@@ -1213,7 +1213,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response returned after creating a global cluster.",
                           "properties": {
                             "globalClusterId": {
                               "type": "string",
@@ -1266,10 +1266,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "创建 Global Cluster 后返回的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。タイプはエンドポイントによって異なります。"
+                              "description": "Global Cluster 作成後に返されるレスポンス。"
                             }
                           }
                         }
@@ -1436,7 +1436,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response describing the details of a global cluster.",
                           "properties": {
                             "globalClusterId": {
                               "type": "string",
@@ -1883,10 +1883,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "描述 Global Cluster 详情的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。型はエンドポイントによって異なります。"
+                              "description": "Global Cluster の詳細を説明するレスポンス。"
                             }
                           }
                         }
@@ -2115,7 +2115,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response reporting replication lag between the primary and secondary clusters of a global cluster.",
                           "properties": {
                             "globalClusterId": {
                               "type": "string",
@@ -2219,10 +2219,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "报告 Global Cluster 主集群与从集群之间复制延迟的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスのペイロード。型はエンドポイントによって異なります。"
+                              "description": "Global Cluster のプライマリとセカンダリ間のレプリケーション遅延を報告するレスポンス。"
                             }
                           }
                         }
@@ -2501,7 +2501,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response carrying the ID of an asynchronous job.",
                           "properties": {
                             "jobId": {
                               "type": "string",
@@ -2518,10 +2518,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "携带异步任务 ID 的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。タイプはエンドポイントによって異なります。"
+                              "description": "非同期ジョブの ID を含むレスポンス。"
                             }
                           }
                         }
@@ -2706,7 +2706,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response returned after deleting a secondary cluster from a global cluster.",
                           "properties": {
                             "globalClusterId": {
                               "type": "string",
@@ -2747,10 +2747,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "从 Global Cluster 中删除从集群后返回的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。型はエンドポイントによって異なります。"
+                              "description": "Global Cluster からセカンダリクラスターを削除した後に返されるレスポンス。"
                             }
                           }
                         }
@@ -2974,7 +2974,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response returned after promoting a secondary cluster to primary in a global cluster.",
                           "properties": {
                             "globalClusterId": {
                               "type": "string",
@@ -3027,10 +3027,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "在 Global Cluster 中将从集群提升为主集群后返回的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。型はエンドポイントによって異なります。"
+                              "description": "Global Cluster でセカンダリクラスターをプライマリに昇格させた後に返されるレスポンス。"
                             }
                           }
                         }
@@ -3255,7 +3255,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response returned after promoting a secondary cluster to primary in a global cluster.",
                           "properties": {
                             "globalClusterId": {
                               "type": "string",
@@ -3308,10 +3308,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "在 Global Cluster 中将从集群提升为主集群后返回的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。型はエンドポイントによって異なります。"
+                              "description": "Global Cluster でセカンダリクラスターをプライマリに昇格させた後に返されるレスポンス。"
                             }
                           }
                         }
@@ -3688,7 +3688,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response carrying the ID of an asynchronous job.",
                           "properties": {
                             "jobId": {
                               "type": "string",
@@ -3705,10 +3705,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "携带异步任务 ID 的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。タイプはエンドポイントによって異なります。"
+                              "description": "非同期ジョブの ID を含むレスポンス。"
                             }
                           }
                         }
@@ -3875,7 +3875,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response returned after removing the global endpoint of a global cluster.",
                           "properties": {
                             "oldGlobalClusterId": {
                               "type": "string",
@@ -3892,10 +3892,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "移除 Global Cluster 全局端点后返回的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。型はエンドポイントによって異なります。"
+                              "description": "Global Cluster のグローバルエンドポイントを削除した後に返されるレスポンス。"
                             }
                           }
                         }
@@ -4193,7 +4193,7 @@
                       "properties": {
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Response returned after converting a cluster into a global cluster.",
                           "properties": {
                             "globalClusterId": {
                               "type": "string",
@@ -4222,10 +4222,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "将集群转换为 Global Cluster 后返回的响应。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。タイプはエンドポイントによって異なります。"
+                              "description": "クラスターを Global Cluster に変換した後に返されるレスポンス。"
                             }
                           }
                         }

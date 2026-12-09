@@ -8,11 +8,11 @@
   "04-vector-operations-v2.json": "9e7bbab3ec12",
   "05-collection-operations-v2.json": "074d491e1e83",
   "06-database-operations-v2.json": "5a921e66125f",
-  "07-index-operations-v2.json": "8d97e93cc78a",
-  "08-partition-operations-v2.json": "77c60f81b12a",
+  "07-index-operations-v2.json": "7dfd0f1b46c4",
+  "08-partition-operations-v2.json": "bef54883b31f",
   "09-role-operations-v2.json": "c93fa560e071",
   "10-resource-group-v2.json": "f3d4eac72970",
-  "11-import-operations-v2.json": "32726c8642d6",
+  "11-import-operations-v2.json": "bc80b1af19ca",
   "12-alias-operations-v2.json": "ee3a49401ffb",
   "13-user-operations-v2.json": "10756aa34d80",
   "14-privilege-group-operations-v2.json": "813768dc3ff8",
@@ -20,22 +20,22 @@
   "16-cluster-operations.json": "916016983ec0",
   "17-pipeline-operations.json": "e4786d64b14d",
   "18-cloud-meta-v2.json": "d8020e32b257",
-  "19-extract-load-and-transform-v2.json": "64880db29519",
+  "19-extract-load-and-transform-v2.json": "7a5deedd9630",
   "20-volume-operations-v2.json": "f6022ee20469",
   "21-project-operations-v2.json": "9af4e29516f1",
-  "22-cluster-operations-v2.json": "a4c29707505a",
-  "23-cloud-migration-v2.json": "3b838a159f91",
-  "24-backup-and-restore-v2.json": "1abcc4af27e4",
-  "25-metrics-and-alerts-v2.json": "d966fbc4cf54",
-  "26-cloud-job-v2.json": "5ecd4e640e03",
+  "22-cluster-operations-v2.json": "de698c5e2542",
+  "23-cloud-migration-v2.json": "fedffff06c7e",
+  "24-backup-and-restore-v2.json": "5120d5448a31",
+  "25-metrics-and-alerts-v2.json": "23b8ed766a46",
+  "26-cloud-job-v2.json": "e5ca831ed91a",
   "27-invoices-v2.json": "467d3c1da709",
   "28-usage-v2.json": "846526bc2445",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
-  "30-global-clusters.json": "5cc030f99f9d",
+  "30-global-clusters.json": "9e7a8fde862f",
   "31-storage-integration-v2.json": "19edbb071c9f",
-  "32-spark-job-v2.json": "090ab2c6305c",
-  "33-on-demand-cluster-operations-v2.json": "a2d5b7a73a68",
-  "34-cloud-access-control-operations-v2.json": "fb6f03eed646",
+  "32-spark-job-v2.json": "84988fa4346e",
+  "33-on-demand-cluster-operations-v2.json": "0aea09ec89af",
+  "34-cloud-access-control-operations-v2.json": "aea34389cf40",
   "35-cloud-api-key-operations-v2.json": "924f5feaeffb",
   "36-private-endpoint-operations-v2.json": "049729f6e45d",
   "37-file-resource-operations-v2.json": "e72da7299dd3",
@@ -47939,19 +47939,22 @@
            "name": "count",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int64"
           },
           {
            "name": "currentPage",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int32"
           },
           {
            "name": "pageSize",
            "in": "body",
            "type": "integer",
-           "required": true
+           "required": true,
+           "format": "int32"
           },
           {
            "name": "principals",
@@ -47969,7 +47972,7 @@
               "enum": [
                "user",
                "group",
-               "apikey"
+               "service_account"
               ]
              },
              {
