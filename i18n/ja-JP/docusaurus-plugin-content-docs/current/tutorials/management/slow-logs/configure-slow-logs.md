@@ -36,7 +36,7 @@ import Procedures from '@site/src/components/Procedures';
 
     - **バケットまたはコンテナーにログを保存する場合：** [Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) の統合を、クラスターのリージョンに設定すること。
 
-    - **ログをログ管理システムに送信する場合：** HTTPS 経由でログを受信するサービスを準備し、その URL と認証設定を使用して [HTTPS Endpoint 統合](./integrate-with-https-endpoint) を構成すること。
+    - **ログをログ管理システムに送信する場合：** HTTPS 経由でログを受信するサービスを準備し、その URL と認証設定を指定して [HTTPS Endpoint 統合](/docs/integrate-with-https-endpoint) を構成すること。
 
 スローログは、監査ログおよびアクセスログとは独立して構成します。スローログを構成するために、監査ログまたはアクセスログを無効にする必要はありません。統合を作成すると転送先が準備されます。以下の手順では、クラスターからの転送を有効にします。
 

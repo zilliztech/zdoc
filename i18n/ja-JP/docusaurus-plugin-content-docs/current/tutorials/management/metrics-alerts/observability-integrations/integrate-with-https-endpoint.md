@@ -1,25 +1,23 @@
 ---
 title: "HTTPS エンドポイントとの連携 | Cloud"
 slug: /integrate-with-https-endpoint
-sidebar_label: "HTTPS エンドポイントとの連携"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud ログを既存の監視システムまたはセキュリティシステムで分析するには、転送先として HTTPS エンドポイント連携を構成します。たとえば、監査ログを調査のためにセキュリティシステムへ送信したり、アクセスログとスローログをトラブルシューティングのために監視システムへ送信したりできます。 | Cloud"
 type: origin
-token: OeMhwPg82iCzGskj1sLcQgAZndg
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-integrate-with-https-endpoint
+sidebar_label: "HTTPS エンドポイントとの連携"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-https-endpoint/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # HTTPS エンドポイントとの連携

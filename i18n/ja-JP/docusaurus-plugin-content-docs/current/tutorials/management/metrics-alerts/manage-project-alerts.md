@@ -1,37 +1,38 @@
 ---
 title: "プロジェクトアラートの管理 | Cloud"
 slug: /manage-project-alerts
-sidebar_label: "プロジェクトアラートの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "プロジェクトアラートを使用すると、指定した条件を満たしたときに通知が送信され、Zilliz Cloud クラスターをプロアクティブに監視できます。CU 容量やクエリパフォーマンスなどのクラスターメトリクスを監視するようにプロジェクトアラートを構成することで、対応が必要な潜在的な問題をすぐに把握できます。 | Cloud"
 type: origin
-token: NvDLw4kFji0xeWkc4Hpc9wUfnRh
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-manage-project-alerts
+sidebar_label: "プロジェクトアラートの管理"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-project-alerts/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # プロジェクトアラートの管理
 
 プロジェクトアラートを使用すると、指定した条件を満たしたときに通知が送信され、Zilliz Cloud クラスターをプロアクティブに監視できます。CU 容量やクエリパフォーマンスなどのクラスターメトリクスを監視するようにプロジェクトアラートを構成することで、対応が必要な潜在的な問題をすぐに把握できます。
 
+
 <Admonition type="info" title="Notes">
 
 この機能は **Dedicated** クラスターでのみ利用できます。
 
 </Admonition>
+
 
 ## 事前準備\{#before-you-start}
 
@@ -75,8 +76,8 @@ import Procedures from '@site/src/components/Procedures';
      <th><p>説明</p></th>
    </tr>
    <tr>
-     <td><p>名前</p></td>
-     <td><p>アラートを識別する説明的な名前（例：&quot;High CU Usage - Dedicated Clusters&quot;、&quot;P99 Query Latency&quot;）</p></td>
+     <td><p>Name</p></td>
+     <td><p>Descriptive identifier for your alert (e.g., &quot;High CU Usage - Dedicated Clusters&quot;, &quot;P99 Query Latency&quot;)</p></td>
    </tr>
    <tr>
      <td><p>ステータス</p></td>
@@ -156,9 +157,9 @@ curl --request GET \
 
     - 対象クラスター
 
-    - アラート受信者
+    -  アラート受信者
 
-    - 通知方法
+    -  通知方法
 
 1. **Create** をクリックします。
 

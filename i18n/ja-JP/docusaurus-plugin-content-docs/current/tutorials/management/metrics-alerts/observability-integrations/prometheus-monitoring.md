@@ -1,23 +1,22 @@
 ---
 title: "Prometheus と統合する | Cloud"
 slug: /prometheus-monitoring
-sidebar_label: "Prometheus"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Prometheus は、設定されたターゲットから指定した間隔でメトリクスを収集し、ルール式を評価し、結果を表示し、特定の条件に基づいてアラートをトリガーできるモニタリングシステムです。 | Cloud"
 type: origin
-token: Ex99woZlsico4FkfwxGckjRRnqf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-prometheus-monitoring
+sidebar_label: "Prometheus"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/prometheus-monitoring/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Prometheus と統合する
@@ -28,15 +27,18 @@ Zilliz Cloud を Prometheus と統合することで、Zilliz Cloud デプロイ
 
 Prometheus との統合では、Serving クラスター のメトリクスのみをエクスポートします。Lake-Search データベースのメトリクスはエクスポートしません。
 
+
 <Admonition type="info" title="Notes">
 
 この機能は、**Enterprise** プロジェクト内の **Dedicated** クラスターでのみ利用できます。
 
 </Admonition>
 
+
 ## Prometheus が Zilliz Cloud メトリクスをスクレイプするように設定する\{#configure-prometheus-to-scrape-zilliz-cloud-metrics}
 
 Prometheus で Zilliz Cloud クラスターを監視するには、次の手順に従ってください。
+
 
 <Procedures>
 
@@ -58,7 +60,7 @@ Prometheus で Zilliz Cloud クラスターを監視するには、次の手順�
         authorization:
           type: Bearer
           credentials: {{apiKey}}
-        
+
         static_configs:
             - targets: ["api.cloud.zilliz.com"]
     ```
@@ -82,6 +84,8 @@ Prometheus で Zilliz Cloud クラスターを監視するには、次の手順�
 1. `Prometheus.yml` ファイルへの変更を保存します。
 
 </Procedures>
+
+
 
 詳細については、[Prometheus official documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config) を参照してください。
 
@@ -177,10 +181,10 @@ Zilliz Cloud によって公開されるメトリクスには、次の識別子�
 
     ```plaintext
     histogram_quantile(
-        0.70, 
+        0.70,
         sum(
             rate(zilliz_request_duration_seconds_bucket{cluster_id='in01-xxxxx',request_type='insert'}[$__rate_interval])
-        ) by (le) 
+        ) by (le)
     )
     ```
 
@@ -203,5 +207,3 @@ Zilliz Cloud によって公開されるメトリクスには、次の識別子�
     ```plaintext
     sum(increase(zilliz_slow_queries_total{cluster_id=?}[5m]))
     ```
-
-    

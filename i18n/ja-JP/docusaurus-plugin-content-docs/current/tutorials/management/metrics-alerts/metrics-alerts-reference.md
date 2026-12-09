@@ -1,28 +1,27 @@
 ---
 title: "メトリクスリファレンス | Cloud"
 slug: /metrics-alerts-reference
-sidebar_label: "メトリクスリファレンス"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、組織のメトリクスと、ベクトルデータベースおよびそのコレクションのメトリクスについて説明します。 | Cloud"
 type: origin
-token: KnnBwce9JifxvXkd070cvgUPnag
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-metrics-alerts-reference
+sidebar_label: "メトリクスリファレンス"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/metrics-alerts-reference/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # メトリクスリファレンス
 
 このページでは、組織のメトリクスと、ベクトルデータベースおよびそのコレクションのメトリクスについて説明します。
 
 ## 組織のメトリクス\{#organization-metrics}
+
 
 組織のメトリクスは、Zilliz Cloud 組織のすべてのプロジェクトにわたる請求状況を示します。請求額、残高、クレジットまたは支払いカードが期限切れになるまでの残り時間を対象とします。金額は米ドルで表示されます。
 
@@ -34,11 +33,15 @@ import Admonition from '@theme/Admonition';
 | Credit Card Validity (day) | 保存されている支払いカードが期限切れになるまでの日数です。 |
 | Advance Pay Balance (&#36;) | 前払いアカウントに残っている資金です。 |
 
+
+
 ## Serving クラスターのメトリクス\{#serving-cluster-metrics}
 
-これらのメトリクスは、コンソールの **Serving Clusters** に一覧表示されるクラスターに適用されます。クラスターレベルの値はクラスター全体を対象とし、コレクションレベルの値は 1つのコレクションを対象とします。コンソールで使用できるチャートは、クラスタータイプによって異なります。
+These metrics apply to クラスター listed under **Serving クラスター** in the console. クラスター-level values cover the entire クラスター. コレクション-level values cover one コレクション. The charts available in the console depend on the cluster type.
+
 
 ### リソース\{#resources}
+
 
 これらのメトリクスはクラスター全体を測定します。Query CU とレプリカのメトリクスは Dedicated クラスターに適用されます。Read vCU と Write vCU は Free クラスターと Serverless クラスターに適用されます。
 
@@ -52,9 +55,12 @@ import Admonition from '@theme/Admonition';
 | Replica (count) | クラスター内のレプリカ数です。 |
 | Storage (GB) | データおよびインデックスで使用される永続ストレージです。*すべてのベクトルデータベースタイプに適用されます。* |
 
+
+
 ### パフォーマンス\{#performance}
 
 各項目に制限が明記されていない限り、これらのメトリクスは、クラスターレベルとコレクションレベルの両方で、すべてのベクトルデータベースタイプに適用されます。
+
 
 | メトリクス | 説明 |
 | --- | --- |
@@ -71,9 +77,12 @@ import Admonition from '@theme/Admonition';
 | flush 操作数 (counts/min) | 1 分あたりの flush 操作数です。flush が頻繁に実行されると、クラスターのパフォーマンスが低下する可能性があります。*クラスターレベルのみです。Enterprise または Business Critical プランの Dedicated クラスターが対象です。*（[Zilliz Cloud の制限事項](./limits#flush)） |
 | キャッシュヒット率（%） | クエリ全体の平均キャッシュヒット率です。各クエリのヒット率は、（スキャンした総データ − スキャンしたコールドデータ）/ スキャンした総データです。*クラスターレベルのみです。階層型ストレージと Milvus 2.6.x を備えた Dedicated クラスターが対象です。* |
 
+
+
 ### データ\{#data}
 
 これらのメトリクスはコレクション数とエンティティ数をカウントします。各項目に別段の指定がない限り、これらはすべてのベクトルデータベースタイプにわたってクラスター全体に適用されます。
+
 
 | メトリクス | 説明 |
 | --- | --- |
@@ -81,6 +90,8 @@ import Admonition from '@theme/Admonition';
 | エンティティ数 | 単一 insert と bulk insert を含め、クラスターまたはコレクションに挿入されたエンティティ数です。*個々のコレクションでも利用できます。* |
 | ロード済みエンティティ数（概算） | ロード済みエンティティ数の概算です。*Dedicated クラスターが対象です。個々のコレクションでも利用できます。* |
 | アンロード済みコレクション数 | 現在アンロードされている、クラスター内のコレクション数です。*Enterprise または Business Critical プランの Dedicated クラスターが対象です。* |
+
+
 
 ## 関連トピック\{#related-topics}
 

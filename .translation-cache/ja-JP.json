@@ -3191,34 +3191,34 @@
       "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/manage-project-alerts.md": {
-      "sourceHash": "b0c3a9b0e1dc1434d920737010407e3755c85d8e0f3b1fe811b664050c069843",
+      "sourceHash": "db362c4c4075735a6156084a98461b68f7d8574bbcd0ed8849b08019e5d39eb4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/manage-project-alerts.md",
-      "translatedAt": "2026-11-10T13:46:21.178Z"
+      "translatedAt": "2026-12-09T13:20:07.408Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/metrics-alerts-reference.md": {
-      "sourceHash": "3eac38c54ec70330097d8e1741ea7867177226eebc09fcd7e69da2ea78fdad54",
+      "sourceHash": "389ba816fcf05deac670e5c23791bd7236790ac0e39bcbd8ef116c7a04f1fd64",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
-      "translatedAt": "2026-11-30T16:28:01.715Z"
+      "translatedAt": "2026-12-09T13:20:07.408Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/integrate-with-datadog.md": {
-      "sourceHash": "ad5f0d5c118aea2e638fe9e583c93786f36cefdbb98c60eb8aa2d5093ce4ede2",
+      "sourceHash": "c3ed24f3b6f2722e673fd8e8924d77f382883deb69f433ccd8427981f5af9896",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/observability-integrations/integrate-with-datadog.md",
-      "translatedAt": "2026-09-19T14:24:19.670Z"
+      "translatedAt": "2026-12-09T13:20:07.408Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md": {
-      "sourceHash": "6b41c4096a6c254642fcb78648489e4602d9a9d6672be45a92a2933bfc78f41c",
+      "sourceHash": "d25741f8fec57d5e0e878be3c0913b2d68e603d27009551e9189af4e3fab3121",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md",
-      "translatedAt": "2026-11-23T11:43:48.679Z"
+      "translatedAt": "2026-12-09T13:20:07.408Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md": {
-      "sourceHash": "5ad1cf5a321f24f21984951f46dba554d8fc4e56f71f5490eb7edd020b15c9fc",
+      "sourceHash": "8178859b6c97ee27108c703b5905b9ccfb607eee3150ce92741c847b9176a30f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
-      "translatedAt": "2026-11-30T16:48:46.984Z"
+      "translatedAt": "2026-12-09T13:20:07.408Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md": {
-      "sourceHash": "0717da229dd48a8778d23866aa20ef375c0826d6a3f7f738efd04859116eda74",
+      "sourceHash": "991dc44109c3030ec4c851d126a2a092a567292dc8c56997a5a3f04da3ace98c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
-      "translatedAt": "2026-12-02T12:09:05.336Z"
+      "translatedAt": "2026-12-09T13:20:07.408Z"
     },
     "content/en/guides/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md": {
       "sourceHash": "bba775f26464b2fa0d3b7377009c35ff130072e8b7815042f520763bd04b07ce",
@@ -3336,9 +3336,9 @@
       "translatedAt": "2026-12-04T14:49:47.743Z"
     },
     "content/en/guides/tutorials/management/slow-logs/configure-slow-logs.md": {
-      "sourceHash": "84cf97aeac9878befc7e03fdfbf9a31b4369d98843c9776b8686ad527f2337e6",
+      "sourceHash": "68b6b8fa694609271de64b2f47886298708313f454701178bf63253fc69f7057",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/slow-logs/configure-slow-logs.md",
-      "translatedAt": "2026-11-26T11:42:55.972Z"
+      "translatedAt": "2026-12-09T13:20:07.408Z"
     },
     "content/en/guides/tutorials/management/slow-logs/slow-log-reference.md": {
       "sourceHash": "9d02e03fa3db9aeecf53cf53634e8db7f739a2c99db40680dd373fad6988c428",

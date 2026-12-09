@@ -1,23 +1,22 @@
 ---
 title: "Datadog と統合する | Cloud"
 slug: /integrate-with-datadog
-sidebar_label: "Datadog"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Datadog は、アプリケーションのパフォーマンス、インフラストラクチャ、およびログ管理に関するリアルタイムのインサイトを提供するクラウド監視および分析プラットフォームです。Zilliz Cloud を Datadog と統合することで、Zilliz Cloud クラスターに関するメトリクスデータを Datadog ダッシュボードに送信できます。 | Cloud"
 type: origin
-token: JGFQwMcVmiikeOkhepGcQ8Ken0e
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-integrate-with-datadog
+sidebar_label: "Datadog"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/integrate-with-datadog/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Datadog と統合する
@@ -66,7 +65,7 @@ import Procedures from '@site/src/components/Procedures';
             | `EU1` | `https://app.datadoghq.eu` | `datadoghq.eu` | EU (Germany) |
             | `AP1` | `https://ap1.datadoghq.com` | `ap1.datadoghq.com` | Japan |
 
-            Datadog サイトの詳細については、[Access Datadog Sites](https://docs.datadoghq.com/getting_started/site/#access-the-datadog-site) を参照してください。 
+            Datadog サイトの詳細については、[Access Datadog Sites](https://docs.datadoghq.com/getting_started/site/#access-the-datadog-site) を参照してください。
 
         1. **Test Integration** をクリックして、Zilliz Cloud と Datadog 間の接続を確認します。テストが成功したら、クラスターの割り当てに進みます。
 
