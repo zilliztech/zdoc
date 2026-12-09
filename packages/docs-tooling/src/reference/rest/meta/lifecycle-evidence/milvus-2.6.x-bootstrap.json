@@ -12,7 +12,7 @@
   },
   "summary": {
     "fragments": 16,
-    "elements": 2501,
+    "elements": 2500,
     "highConfidenceIncremental": 294,
     "managedFloor": 2048,
     "modified": 11,
@@ -42656,32 +42656,6 @@
     },
     {
       "fragment": "09-role-operations-v2.json",
-      "jsonPointer": "/paths/~1v2~1vectordb~1roles~1drop/post/requestBody/content/application~1json/schema/properties/description",
-      "elementType": "schema-property",
-      "change": "added",
-      "releaseTrack": "2.6.x",
-      "lifecycle": {
-        "x-added-at": "2.6.x",
-        "x-last-modified": "2.6.x",
-        "x-deprecated-since": null
-      },
-      "previousLifecycle": {},
-      "source": {
-        "repository": "milvus-io/milvus",
-        "baseTag": "v2.6.14",
-        "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v2.6.19",
-        "headCommit": "5b99e9806de9746a802fc8080c9eac28be4ae59d",
-        "releaseBranch": "2.6",
-        "commit": "5b99e9806de9746a802fc8080c9eac28be4ae59d",
-        "file": "internal/distributed/proxy/httpserver/request_v2.go",
-        "symbol": "RoleReq.Description"
-      },
-      "confidence": "high",
-      "rationale": "RoleReq.Description absent through v2.6.18, present from v2.6.19."
-    },
-    {
-      "fragment": "09-role-operations-v2.json",
       "jsonPointer": "/paths/~1v2~1vectordb~1roles~1drop/post/requestBody/content/application~1json/schema/properties/roleName",
       "elementType": "schema-property",
       "change": "baseline-floor",
@@ -65126,7 +65100,7 @@
   "reproducibility": {
     "capturedAt": "2026-08-15",
     "bridgeCommit": "cc5fc33c64a42714a341103f0d29f598fbe6e032",
-    "fragmentInventorySha256": "e63447a88c4d5b370a1e684cc81c680fe7113f615c953e4d177d83b128bda626",
+    "fragmentInventorySha256": "aa0f40f04d10607cb823d0d65eb5735fcd59a46ffb260e3b4b5d87980576e8be",
     "generatorInputs": [
       {
         "path": ".claude/skills/api-reference-sync/scripts/fix-openapi-spec.js",
