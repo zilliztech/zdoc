@@ -141,6 +141,38 @@ test('legacy receipts authenticate through the pre-render-identity whole-input d
   assert.equal(renderIdentity.legacyReceiptInputsDigest(objectNavigation), digest(JSON.stringify(normalized)))
 })
 
+test('pre-consolidation receipts authenticate under the superseded overlay projection', () => {
+  // Consolidating the shared guides config moved Variables.json/product-names.yaml
+  // from the overlay root into config/guides/en, so a retained receipt recording
+  // the old location no longer recomputes under the current projection. The
+  // superseded digest authenticates it until its page re-renders.
+  const inputs = receiptInputs()
+  inputs.zdoc.files = [
+    {path: 'shared-docs/guides/source.yaml', sha256: sha('source')},
+    {path: 'shared-docs/guides/Variables.json', sha256: sha('variables')},
+    {path: 'shared-docs/guides/links.yaml', sha256: sha('links')},
+    {path: 'shared-docs/guides/product-names.yaml', sha256: sha('names')},
+    {path: 'shared-docs/guides/presentation/cloud-sdk-tabs.yaml', sha256: sha('tabs')},
+    {path: 'shared-docs/guides/pages/search/page.yaml', sha256: sha('page-search')},
+    {path: 'shared-docs/guides/pages/search/lock.yaml', sha256: sha('lock-search')},
+    {path: 'shared-docs/guides/pages/other-page/page.yaml', sha256: sha('page-other')},
+  ]
+  const {current, legacy} = renderIdentity.retainedReceiptIdentity(inputs, 'search')
+  assert.ok(legacy); assert.notEqual(legacy, current)
+  // Golden form of the projection the consolidated rule replaced: the page
+  // directory plus the five overlay-root files, config/guides/en excluded.
+  const preConsolidation = ['source.yaml', 'Variables.json', 'links.yaml', 'product-names.yaml', 'presentation/cloud-sdk-tabs.yaml']
+  const projection = renderIdentity.receiptProjection(inputs, 'search')
+  projection.overlay = inputs.zdoc.files
+    .filter(file => file.path.startsWith('shared-docs/guides/pages/search/') || preConsolidation.includes(file.path.slice('shared-docs/guides/'.length)))
+    .sort((a, b) => a.path.localeCompare(b.path))
+  assert.equal(legacy, renderIdentity.renderIdentity(projection).inputs_sha256)
+  // A receipt in the consolidated layout, or any non-guides group, has no
+  // superseded fallback: the transition is confined to retained guides receipts.
+  assert.equal(renderIdentity.retainedReceiptIdentity(receiptInputs(), 'search').legacy, null)
+  assert.equal(renderIdentity.retainedReceiptIdentity(inputs, 'search', 'node').legacy, null)
+})
+
 test('engine digest canonicalizes inventory order', () => {
   const a = renderIdentity.engineDigest(engineFiles)
   const b = renderIdentity.engineDigest([...engineFiles].reverse())
