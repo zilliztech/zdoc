@@ -23,6 +23,7 @@ export type DiffUnitStatus =
 export type ReviewTodoKind =
   | 'ambiguous-merge'
   | 'ambiguous-split'
+  | 'en-deleted'
   | 'interstitial-zh'
   | 'heading-rename'
   | 'manual-zh-conflict'
@@ -36,6 +37,7 @@ export interface ReviewTodo {
   kind: ReviewTodoKind
   sectionAnchor?: string
   blockId?: string
+  restructuredBlockIds?: string[]
   title: string
   details: string
   enBefore?: string
@@ -68,6 +70,8 @@ export interface DiffBlockItem {
   leadingRaw: string
   adjacentZhBefore?: string
   adjacentZhAfter?: string
+  contextBaseEnRaw?: string
+  contextCurZhRaw?: string
   ambiguousReason?: string
 }
 
@@ -1074,49 +1078,239 @@ function alignSectionBlocks(options: {
               newCursor += 1
             }
           } else {
-            const reasonKind: ReviewTodoKind = isInterstitialMismatch
-              ? 'interstitial-zh'
-              : gapNewProseIndices.length < effectiveGapBaseProseIndices.length
-                ? 'ambiguous-merge'
-                : 'ambiguous-split'
+            // Trim exact unchanged prefix and suffix blocks when baseEn and curZh are 1:1 aligned,
+            // so untouched lead-in paragraphs and large tables stay locked (`unchanged`) instead of
+            // polluting ambiguous/merge/split ReviewTodos.
+            let prefixLen = 0
+            let suffixLen = 0
+            if (!isInterstitialMismatch) {
+              const bLen = effectiveGapBaseProseIndices.length
+              const nLen = gapNewProseIndices.length
+              while (prefixLen < bLen && prefixLen < nLen) {
+                const bi = effectiveGapBaseProseIndices[prefixLen]
+                const zi = gapZhProseIndices[prefixLen]
+                const ni = gapNewProseIndices[prefixLen]
+                if (effectiveGapNewIndices[prefixLen] !== ni) break
+                const bb = baseBlocks[bi]
+                const nb = newBlocks[ni]
+                const zb = zhBlocks[zi]
+                if (
+                  bb.kind !== nb.kind ||
+                  bb.sha256 !== nb.sha256 ||
+                  bb.channel !== nb.channel ||
+                  bb.kind !== zb.kind
+                ) {
+                  break
+                }
+                prefixLen += 1
+              }
+              while (prefixLen + suffixLen < bLen && prefixLen + suffixLen < nLen) {
+                const bPos = bLen - 1 - suffixLen
+                const nPos = nLen - 1 - suffixLen
+                const nAllPos = effectiveGapNewIndices.length - 1 - suffixLen
+                const bi = effectiveGapBaseProseIndices[bPos]
+                const zi = gapZhProseIndices[bPos]
+                const ni = gapNewProseIndices[nPos]
+                if (effectiveGapNewIndices[nAllPos] !== ni) break
+                const bb = baseBlocks[bi]
+                const nb = newBlocks[ni]
+                const zb = zhBlocks[zi]
+                if (
+                  bb.kind !== nb.kind ||
+                  bb.sha256 !== nb.sha256 ||
+                  bb.channel !== nb.channel ||
+                  bb.kind !== zb.kind
+                ) {
+                  break
+                }
+                suffixLen += 1
+              }
+            }
 
-            const firstBlockId = `sec:${anchor}:b${blockCounter}`
-            for (const zi of gapZhProseIndices) {
+            // 1. Emit trimmed unchanged prefix blocks verbatim
+            for (let k = 0; k < prefixLen; k += 1) {
+              const bi = effectiveGapBaseProseIndices[k]
+              const zi = gapZhProseIndices[k]
+              const ni = gapNewProseIndices[k]
               const zb = zhBlocks[zi]
               pushEmitted({
                 id: nextBlockId(),
                 sectionAnchor: anchor,
-                status: 'ambiguous',
+                status: 'unchanged',
                 kind: zb.kind,
-                channel: zb.channel,
-                baseEn:
-                  effectiveGapBaseProseIndices[0] !== undefined
-                    ? baseBlocks[effectiveGapBaseProseIndices[0]]
-                    : null,
-                newEn: gapNewProseIndices[0] !== undefined ? newBlocks[gapNewProseIndices[0]] : null,
+                channel: newBlocks[ni].channel,
+                baseEn: baseBlocks[bi],
+                newEn: newBlocks[ni],
                 curZh: zb,
                 leadingRaw: computeLeadingRaw(zb),
-                ambiguousReason: reasonKind,
               })
             }
 
-            todos.push({
-              id: `${reasonKind}:${firstBlockId}`,
-              kind: reasonKind,
-              sectionAnchor: anchor,
-              blockId: firstBlockId,
-              title:
-                reasonKind === 'interstitial-zh'
-                  ? '确认中文独有提示或夹层段落的摆放位置'
-                  : reasonKind === 'ambiguous-merge'
-                    ? '英文合并段落，请确认中文合并方式'
-                    : '英文拆分或重组段落，请确认中文对应关系',
-              details:
-                '由于英文存在拆并段或当前区间含中文独有段落，工具已逐字保留原中文正文未改写，请结合改前/改后英文确认调整。',
-              enBefore: effectiveGapBaseProseIndices.map(bi => baseBlocks[bi].raw).join('\n\n'),
-              enAfter: effectiveGapNewIndices.map(ni => newBlocks[ni].raw).join('\n\n'),
-              zhCurrent: gapZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n'),
-            })
+            const midBaseProseIndices = effectiveGapBaseProseIndices.slice(
+              prefixLen,
+              effectiveGapBaseProseIndices.length - suffixLen,
+            )
+            const midZhProseIndices = gapZhProseIndices.slice(
+              prefixLen,
+              gapZhProseIndices.length - suffixLen,
+            )
+            const midNewAllIndices = effectiveGapNewIndices.slice(
+              prefixLen,
+              effectiveGapNewIndices.length - suffixLen,
+            )
+            const midNewProseIndices = gapNewProseIndices.slice(
+              prefixLen,
+              gapNewProseIndices.length - suffixLen,
+            )
+
+            const AUTO_DRAFT_PROSE_KINDS = new Set<BlockUnitKind>([
+              'heading',
+              'paragraph',
+              'list',
+              'table',
+              'blockquote',
+            ])
+            const MAX_AUTO_RESTRUCTURE_BLOCKS = 6
+            const isEnDeletion =
+              !isInterstitialMismatch &&
+              midBaseProseIndices.length > 0 &&
+              midNewProseIndices.length === 0 &&
+              midNewAllIndices.length === 0
+
+            const canAutoDraftRestructure =
+              !isInterstitialMismatch &&
+              !zhEdited &&
+              !isEnDeletion &&
+              midBaseProseIndices.length > 0 &&
+              midZhProseIndices.length === midBaseProseIndices.length &&
+              midNewProseIndices.length > 0 &&
+              midNewProseIndices.length === midNewAllIndices.length &&
+              midBaseProseIndices.length <= MAX_AUTO_RESTRUCTURE_BLOCKS &&
+              midNewProseIndices.length <= MAX_AUTO_RESTRUCTURE_BLOCKS &&
+              midNewAllIndices.every(ni => AUTO_DRAFT_PROSE_KINDS.has(newBlocks[ni].kind)) &&
+              midNewAllIndices.every(
+                ni =>
+                  newBlocks[ni].channel === 'shared' ||
+                  midZhProseIndices.every(zi => zhBlocks[zi].channel === newBlocks[ni].channel),
+              )
+
+            if (canAutoDraftRestructure) {
+              const reasonKind: ReviewTodoKind =
+                midNewProseIndices.length < midBaseProseIndices.length
+                  ? 'ambiguous-merge'
+                  : 'ambiguous-split'
+              const enBeforeText = midBaseProseIndices.map(bi => baseBlocks[bi].raw).join('\n\n')
+              const enAfterText = midNewProseIndices.map(ni => newBlocks[ni].raw).join('\n\n')
+              const zhCurrentText = midZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n')
+              const draftedBlockIds: string[] = []
+
+              for (const ni of midNewProseIndices) {
+                const nb = newBlocks[ni]
+                const blockId = nextBlockId()
+                draftedBlockIds.push(blockId)
+                pushEmitted({
+                  id: blockId,
+                  sectionAnchor: anchor,
+                  status: 'modified',
+                  kind: nb.kind,
+                  channel: nb.channel,
+                  baseEn: baseBlocks[midBaseProseIndices[0]],
+                  newEn: nb,
+                  curZh: zhBlocks[midZhProseIndices[0]],
+                  contextBaseEnRaw: enBeforeText,
+                  contextCurZhRaw: zhCurrentText,
+                  leadingRaw: computeLeadingRaw(null),
+                })
+              }
+
+              const firstBlockId = draftedBlockIds[0]
+              todos.push({
+                id: `${reasonKind}:${firstBlockId}`,
+                kind: reasonKind,
+                sectionAnchor: anchor,
+                blockId: firstBlockId,
+                restructuredBlockIds: draftedBlockIds,
+                title:
+                  reasonKind === 'ambiguous-merge'
+                    ? '英文合并段落，工具已自动起草合并译文，请复核'
+                    : '英文拆分或重组段落，工具已自动起草新译文，请复核',
+                details:
+                  '该小节无人工修订冲突，工具已参照原中文译文自动起草更新后的中文（详见 Files changed 与下方候选建议），请对照改前/改后英文复核译文质量。',
+                enBefore: enBeforeText,
+                enAfter: enAfterText,
+                zhCurrent: zhCurrentText,
+              })
+            } else {
+              const reasonKind: ReviewTodoKind = isInterstitialMismatch
+                ? 'interstitial-zh'
+                : isEnDeletion
+                  ? 'en-deleted'
+                  : midNewProseIndices.length < midBaseProseIndices.length
+                    ? 'ambiguous-merge'
+                    : 'ambiguous-split'
+
+              const firstBlockId = `sec:${anchor}:b${blockCounter}`
+              for (const zi of midZhProseIndices) {
+                const zb = zhBlocks[zi]
+                pushEmitted({
+                  id: nextBlockId(),
+                  sectionAnchor: anchor,
+                  status: 'ambiguous',
+                  kind: zb.kind,
+                  channel: zb.channel,
+                  baseEn:
+                    midBaseProseIndices[0] !== undefined ? baseBlocks[midBaseProseIndices[0]] : null,
+                  newEn:
+                    midNewProseIndices[0] !== undefined ? newBlocks[midNewProseIndices[0]] : null,
+                  curZh: zb,
+                  leadingRaw: computeLeadingRaw(zb),
+                  ambiguousReason: reasonKind,
+                })
+              }
+
+              todos.push({
+                id: `${reasonKind}:${firstBlockId}`,
+                kind: reasonKind,
+                sectionAnchor: anchor,
+                blockId: firstBlockId,
+                title:
+                  reasonKind === 'interstitial-zh'
+                    ? '确认中文独有提示或夹层段落的摆放位置'
+                    : reasonKind === 'en-deleted'
+                      ? '英文已删除该段落，请确认中文是否同步删除'
+                      : reasonKind === 'ambiguous-merge'
+                        ? '英文合并段落，请确认中文合并方式'
+                        : '英文拆分或重组段落，请确认中文对应关系',
+                details:
+                  reasonKind === 'en-deleted'
+                    ? '英文已删除以下段落。为避免误删中文独有说明，工具已逐字保留原中文正文，请确认保留或同步删除。'
+                    : '由于英文存在拆并段或当前区间含中文独有段落，工具已逐字保留原中文正文未改写，请结合改前/改后英文确认调整。',
+                enBefore: midBaseProseIndices.map(bi => baseBlocks[bi].raw).join('\n\n'),
+                enAfter: midNewAllIndices.map(ni => newBlocks[ni].raw).join('\n\n'),
+                zhCurrent: midZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n'),
+              })
+            }
+
+            // 3. Emit trimmed unchanged suffix blocks verbatim
+            for (let k = 0; k < suffixLen; k += 1) {
+              const bPos = effectiveGapBaseProseIndices.length - suffixLen + k
+              const nPos = gapNewProseIndices.length - suffixLen + k
+              const bi = effectiveGapBaseProseIndices[bPos]
+              const zi = gapZhProseIndices[bPos]
+              const ni = gapNewProseIndices[nPos]
+              const zb = zhBlocks[zi]
+              pushEmitted({
+                id: nextBlockId(),
+                sectionAnchor: anchor,
+                status: 'unchanged',
+                kind: zb.kind,
+                channel: newBlocks[ni].channel,
+                baseEn: baseBlocks[bi],
+                newEn: newBlocks[ni],
+                curZh: zb,
+                leadingRaw: computeLeadingRaw(zb),
+              })
+            }
           }
         }
       }
