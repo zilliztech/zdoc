@@ -39,7 +39,7 @@ function bareEndpointHostMatcher(hostPattern: string): RegExp {
 // translated pages use for `*`). A pure wildcard segment (`*` in
 // `*.api.example.com`) is a domain pattern, not an id, so require the segment
 // to contain at least one normal id character as well.
-const CLUSTER_ID_SEGMENT = String.raw`(?=[\w{}&;*-]*[\w{}-])(?:[\w{}-]|&ast;|\*)+`;
+const CLUSTER_ID_SEGMENT = String.raw`(?=(?:[\w{}-]|&ast;|\*)*[\w{}-])(?:[\w{}-]|&ast;|\*)+`;
 
 const CONTROL_PLANE_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`api\.cloud\.zilliz\.com(?:\.cn)?`);
 const LEGACY_PROJECT_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.api\.zillizcloud\.com(?:\.cn)?`);
@@ -51,7 +51,7 @@ const CURRENT_SERVERLESS_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`($
 const LEGACY_CLUSTER_API_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.api\.([\w{}-]+)\.zillizcloud\.com(?:\.cn)?`);
 const LEGACY_CLUSTER_ENDPOINT_HOST = legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`);
 const TARGET_ENDPOINT_HOST_WITH_CN = new RegExp(
-  `((?:api\\.cloud|[\\w{}-]+\\.[\\w{}-]+\\.api\\.cloud|[\\w{}-]+\\.serverless\\.[\\w{}-]+\\.cloud|[\\w{}-]+\\.[\\w{}-]+\\.vectordb(?:-[a-z0-9]+)?)\\.zilliz\\.com)(?:\\.cn)+${HOST_TERMINAL}`,
+  `((?:api\\.cloud|(?:${CLUSTER_ID_SEGMENT})\\.[\\w{}-]+\\.api\\.cloud|(?:${CLUSTER_ID_SEGMENT})\\.serverless\\.[\\w{}-]+\\.cloud|(?:${CLUSTER_ID_SEGMENT})\\.[\\w{}-]+\\.vectordb(?:-[a-z0-9]+)?)\\.zilliz\\.com)(?:\\.cn)+${HOST_TERMINAL}`,
   'giu',
 );
 

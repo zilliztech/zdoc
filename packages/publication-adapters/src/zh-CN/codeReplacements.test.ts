@@ -64,6 +64,7 @@ describe('zh-CN code replacement rules', () => {
       'https://in01-&ast;&ast;.ali-cn-hangzhou.vectordb-uat3.zillizcloud.com:19540',
       'https://in01-******.ali-cn-hangzhou.vectordb.zillizcloud.com:19531',
       '"domain":"*.api.aws-us-west-2.zillizcloud.com"',
+      '"domain":"&ast;.api.aws-us-west-2.zillizcloud.com"',
     ].join('\n'))
 
     expect(output.transformed).toContain('https://in03-************.ali-cn-hangzhou.vectordb.zilliz.com.cn:19541')
@@ -72,6 +73,15 @@ describe('zh-CN code replacement rules', () => {
     // A pure `*` is a wildcard domain sample, not a masked cluster id: its
     // region is localized by the bare-region pass, but its host stays Global.
     expect(output.transformed).toContain('"domain":"*.api.ali-cn-hangzhou.zillizcloud.com"')
+    expect(output.transformed).toContain('"domain":"&ast;.api.ali-cn-hangzhou.zillizcloud.com"')
+  })
+
+  it('collapses masked .cn repair hosts and localizes bare masked hosts', () => {
+    const repaired = normalizeDocumentText('https://in03-***.aws-us-west-2.vectordb.zilliz.com.cn.cn')
+    expect(repaired.transformed).toBe('https://in03-***.ali-cn-hangzhou.vectordb.zilliz.com.cn')
+
+    const bare = normalizeDocumentText('Host: in03-***.api.aws-us-west-2.zillizcloud.com')
+    expect(bare.transformed).toContain('in03-***.ali-cn-hangzhou.vectordb.zilliz.com.cn')
   })
 
   it('leaves hostile continuations, non-Zilliz hosts, China regions, and prose-looking tokens alone', () => {
