@@ -1,17 +1,17 @@
 # guides Canonical Link Audit
 
-Generated: 2026-12-09T11:53:24.245Z
+Generated: 2026-12-09T18:35:50.479Z
 Target: (not specified)
 Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 
 ## Summary
 
 - Canonical records: 422
-- Scanned canonical sources: 336
-- Skipped non-canonical sources: 90
-- Internal Feishu references: 1949
-- Valid references: 1917
-- Broken references: 32
+- Scanned canonical sources: 277
+- Skipped non-canonical sources: 96
+- Internal Feishu references: 1584
+- Valid references: 1529
+- Broken references: 55
 
 ## Release Notes (Dec 11, 2023)
 - Source file: `A5lpwIZcZiTLqakdt6rcCmPcnEe.json`
@@ -53,6 +53,29 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | exact | 100 | Create Your Account | `register-with-zilliz-cloud` | `recvlPmobt0mM2` | [open](https://zilliverse.feishu.cn/wiki/B3JxwyvmHiI8CZkUFp4cvRp9nrh?from=from_copylink) | exact slug; query: Register with Zilliz Cloud |
+
+## Data Transfer Cost
+- Source file: `BClgwKlHaiushBkPPssclTkYnef.json`
+- Source token: `BClgwKlHaiushBkPPssclTkYnef`
+- Source slug: `data-transfer-cost`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/BClgwKlHaiushBkPPssclTkYnef)
+- Broken references: 1
+
+### 1. [audit logs](https://zilliverse.feishu.cn/wiki/BClgwKlHaiushBkPPssclTkYnef#RtAOdgRozoxkYix6HCjcNuYKnEc)
+- Type: `href_link`
+- Block: `RtAOdgRozoxkYix6HCjcNuYKnEc`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/BClgwKlHaiushBkPPssclTkYnef#RtAOdgRozoxkYix6HCjcNuYKnEc)
+- JSON path: `$.blocks.items[46].bullet.elements[1].text_run.text_element_style.link`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
 
 ## Release Notes (June 11, 2023)
 - Source file: `BcXMwUYQ3iD7mEkWKFhcU5PUnB5.json`
@@ -96,6 +119,68 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
 | 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
 
+## Configure Access Logs
+- Source file: `E2X9wUPLpi3pQxkJzBpcpZ4snHg.json`
+- Source token: `E2X9wUPLpi3pQxkJzBpcpZ4snHg`
+- Source slug: `configure-access-logs`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/E2X9wUPLpi3pQxkJzBpcpZ4snHg)
+- Broken references: 1
+
+### 1. [Access Log Reference](https://zilliverse.feishu.cn/wiki/E2X9wUPLpi3pQxkJzBpcpZ4snHg#doxcng3tZq1SvsbYF3QASsC95Vc)
+- Type: `href_link`
+- Block: `doxcng3tZq1SvsbYF3QASsC95Vc`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/E2X9wUPLpi3pQxkJzBpcpZ4snHg#doxcng3tZq1SvsbYF3QASsC95Vc)
+- JSON path: `$.blocks.items[32].ordered.elements[17].text_run.text_element_style.link`
+- Current token: `TeLbw6guCimFLgkQWdmcZB2unMd`
+- Current URL: https://zilliverse.feishu.cn/wiki/TeLbw6guCimFLgkQWdmcZB2unMd
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/XWjpwaGdTi3PM9kST46cU7mpnLg.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Access Log Reference | `access-log-reference` | `recvlW11C3ppzo` | [open](https://zilliverse.feishu.cn/wiki/XWjpwaGdTi3PM9kST46cU7mpnLg) | exact title; query: Access Log Reference |
+| 2 | weak | 49 | Slow Logs Reference | `slow-log-reference` | `recvobbu8h8iaO` | [open](https://zilliverse.feishu.cn/wiki/QvqMw06F7iI6oKkXiD4cjV33nCd) | similar slug; query: Access Log Reference |
+| 3 | weak | 46 | Access Logs Overview | `access-log-overview` | `recvlW0XqrCpP4` | [open](https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g) | similar slug; query: Access Log Reference |
+
+## Release Notes (March 27, 2025)
+- Source file: `FSUqwEEIii9k2sklkcLcIFJJnbf.json`
+- Source token: `FSUqwEEIii9k2sklkcLcIFJJnbf`
+- Source slug: `release-notes-2140`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/FSUqwEEIii9k2sklkcLcIFJJnbf)
+- Broken references: 2
+
+### 1. [Audit Logging](https://zilliverse.feishu.cn/wiki/FSUqwEEIii9k2sklkcLcIFJJnbf#TpgrdsfCAooK8XxxskKcG6p8nIh)
+- Type: `mention_doc`
+- Block: `TpgrdsfCAooK8XxxskKcG6p8nIh`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/FSUqwEEIii9k2sklkcLcIFJJnbf#TpgrdsfCAooK8XxxskKcG6p8nIh)
+- JSON path: `$.blocks.items[17].text.elements[1].mention_doc`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "VectorDB Audit Logs" (https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
+
+### 2. [Audit Log Reference](https://zilliverse.feishu.cn/wiki/FSUqwEEIii9k2sklkcLcIFJJnbf#U6RtdGXsloggm8xCyUgc45dVnJd)
+- Type: `mention_doc`
+- Block: `U6RtdGXsloggm8xCyUgc45dVnJd`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/FSUqwEEIii9k2sklkcLcIFJJnbf#U6RtdGXsloggm8xCyUgc45dVnJd)
+- JSON path: `$.blocks.items[18].text.elements[1].mention_doc`
+- Current token: `Nby4wCqNviuLg3kEZpkcdKtnnnb`
+- Current URL: https://zilliverse.feishu.cn/wiki/Nby4wCqNviuLg3kEZpkcdKtnnnb
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "VectorDB Audit Logs Reference" (https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | exact title; query: VectorDB Audit Logs Reference |
+| 2 | strong | 86 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | substring title; query: VectorDB Audit Logs Reference |
+| 3 | strong | 86 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | substring label; query: VectorDB Audit Logs Reference |
+| 4 | weak | 53 | Access Log Reference | `access-log-reference` | `recvlW11C3ppzo` | [open](https://zilliverse.feishu.cn/wiki/XWjpwaGdTi3PM9kST46cU7mpnLg) | similar title; query: Audit Log Reference |
+| 5 | weak | 52 | Slow Logs Reference | `slow-log-reference` | `recvobbu8h8iaO` | [open](https://zilliverse.feishu.cn/wiki/QvqMw06F7iI6oKkXiD4cjV33nCd) | similar slug; query: Audit Log Reference |
+
 ## Set up Cluster IP Allowlist
 - Source file: `FnS1wY0iuia4qgkMycVclZyHnOf.json`
 - Source token: `FnS1wY0iuia4qgkMycVclZyHnOf`
@@ -129,6 +214,51 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
 | 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
+
+## VectorDB Audit Logs
+- Source file: `FrKYwyBXKiktPzkQcFXco2qUnYd.json`
+- Source token: `FrKYwyBXKiktPzkQcFXco2qUnYd`
+- Source slug: `audit-logs`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd)
+- Broken references: 1
+
+### 1. [VectorDB Audit Logs Reference](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd#doxcnBKZMff9I06Du9VsUNX65qe)
+- Type: `href_link`
+- Block: `doxcnBKZMff9I06Du9VsUNX65qe`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd#doxcnBKZMff9I06Du9VsUNX65qe)
+- JSON path: `$.blocks.items[69].text.elements[1].text_run.text_element_style.link`
+- Current token: `Nby4wCqNviuLg3kEZpkcdKtnnnb`
+- Current URL: https://zilliverse.feishu.cn/wiki/Nby4wCqNviuLg3kEZpkcdKtnnnb
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | exact title; query: VectorDB Audit Logs Reference |
+| 2 | strong | 86 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | substring title; query: VectorDB Audit Logs Reference |
+| 3 | strong | 86 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | substring label; query: VectorDB Audit Logs Reference |
+
+## Audit Logs Cost
+- Source file: `GBfswoqhviHfTVk2qhHc4eGXnfh.json`
+- Source token: `GBfswoqhviHfTVk2qhHc4eGXnfh`
+- Source slug: `audit-log-cost`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh)
+- Broken references: 1
+
+### 1. [audit log](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh#HRsqdtS9Gomk7JxwUMwcHhACnVg)
+- Type: `href_link`
+- Block: `HRsqdtS9Gomk7JxwUMwcHhACnVg`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh#HRsqdtS9Gomk7JxwUMwcHhACnVg)
+- JSON path: `$.blocks.items[1].text.elements[1].text_run.text_element_style.link`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh?preview_comment_id=7538460529387618308
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
 
 ## Email Accounts
 - Source file: `GMdhwQQCRi2QaLkimNOcc3qNnbh.json`
@@ -177,6 +307,46 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | strong | 86 | Count Entities | `count-entities` | `recvlPtSQmCgeP` | [open](https://zilliverse.feishu.cn/wiki/OfUIwNWVuimZgFk3gBVc61GnnKW) | substring label; query: Link your Zilliz Cloud account to the new desired third-party account |
 
+## Deployment and Plan Comparison
+- Source file: `Ghq9wEiOOivgeIkmj2HcHC9onXe.json`
+- Source token: `Ghq9wEiOOivgeIkmj2HcHC9onXe`
+- Source slug: `select-zilliz-cloud-service-plans`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe)
+- Broken references: 2
+
+### 1. [Audit logs](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#FSG7d6I5UoZ4PCxvj8qc6j76nWe)
+- Type: `href_link`
+- Block: `FSG7d6I5UoZ4PCxvj8qc6j76nWe`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#FSG7d6I5UoZ4PCxvj8qc6j76nWe)
+- JSON path: `$.blocks.items[241].text.elements[0].text_run.text_element_style.link`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
+
+### 2. [Access logs](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#UwxwdMLv5ocFxfxsD8iccQ7ln2l)
+- Type: `href_link`
+- Block: `UwxwdMLv5ocFxfxsD8iccQ7ln2l`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#UwxwdMLv5ocFxfxsD8iccQ7ln2l)
+- JSON path: `$.blocks.items[249].text.elements[0].text_run.text_element_style.link`
+- Current token: `PIfLwbrMmiOZKAkqtpScjnhinXf`
+- Current URL: https://zilliverse.feishu.cn/wiki/PIfLwbrMmiOZKAkqtpScjnhinXf
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Access Logs Overview | `access-log-overview` | `recvlW0XqrCpP4` | [open](https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g) | exact title; query: Access Logs Overview |
+| 2 | strong | 86 | Analyzer Overview | `analyzer-overview` | `recvlPuZpqn2Ng` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/analyzer-overview) | substring label; query: Access Logs Overview |
+| 3 | strong | 86 | Collection Explained | `manage-collections` | `recvlPrrKKZqxc` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-collections) | substring label; query: Access Logs Overview |
+| 4 | strong | 86 | Filtering Explained | `filtering-overview` | `recvlPplVKsYq2` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/filtering-overview) | substring label; query: Access Logs Overview |
+| 5 | strong | 86 | Function Overview | `function-and-model-inference-overview` | `recvlPuOwcPncT` | [open](https://zilliverse.feishu.cn/wiki/V7xfwDariioU5GkcmfXctzSEnyc) | substring label; query: Access Logs Overview |
+
 ## Feature Availability
 - Source file: `HpbSwzS6kiW9gikHpQ0cUZLWnlc.json`
 - Source token: `HpbSwzS6kiW9gikHpQ0cUZLWnlc`
@@ -199,6 +369,29 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | strong | 86 | JSON Field Overview | `json-field-overview` | `recvlPtdaxUufo` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/json-field-overview) | substring title; query: JSON Field |
 | 2 | strong | 86 | JSON Operators | `json-filtering-operators` | `recvlPpsbFNmVH` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/json-filtering-operators) | substring label; query: JSON Field |
 
+## Integrate with Google Cloud Storage
+- Source file: `INoRwFTjfiindPkaNlwc9XAgnkh.json`
+- Source token: `INoRwFTjfiindPkaNlwc9XAgnkh`
+- Source slug: `integrate-with-gcp`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/INoRwFTjfiindPkaNlwc9XAgnkh)
+- Broken references: 1
+
+### 1. [Audit Logging](https://zilliverse.feishu.cn/wiki/INoRwFTjfiindPkaNlwc9XAgnkh#H2yydPbaaoJZfTxyTH3cMmVOnQe)
+- Type: `mention_doc`
+- Block: `H2yydPbaaoJZfTxyTH3cMmVOnQe`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/INoRwFTjfiindPkaNlwc9XAgnkh#H2yydPbaaoJZfTxyTH3cMmVOnQe)
+- JSON path: `$.blocks.items[72].text.elements[1].mention_doc`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "VectorDB Audit Logs" (https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
+
 ## Migrate from Milvus to Zilliz Cloud Via Backup Tool
 - Source file: `IxO5wZ1meiYrTckUPkQca9JOnbS.json`
 - Source token: `IxO5wZ1meiYrTckUPkQca9JOnbS`
@@ -220,6 +413,29 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
 | 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
 
+## August 2025 Release Notes
+- Source file: `JNWZwEqkwiDmeSkVPBlc4hnanEe.json`
+- Source token: `JNWZwEqkwiDmeSkVPBlc4hnanEe`
+- Source slug: `release-notes-2508`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/JNWZwEqkwiDmeSkVPBlc4hnanEe)
+- Broken references: 1
+
+### 1. [VectorDB Audit Logs User Guide](https://zilliverse.feishu.cn/wiki/JNWZwEqkwiDmeSkVPBlc4hnanEe#PXRedpuWxoJurux9DEXcNVUvnbg)
+- Type: `href_link`
+- Block: `PXRedpuWxoJurux9DEXcNVUvnbg`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/JNWZwEqkwiDmeSkVPBlc4hnanEe#PXRedpuWxoJurux9DEXcNVUvnbg)
+- JSON path: `$.blocks.items[15].bullet.elements[1].text_run.text_element_style.link`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
+
 ## MFA
 - Source file: `KHAMwm0HUiU6qdkH2LOcu0FFnug.json`
 - Source token: `KHAMwm0HUiU6qdkH2LOcu0FFnug`
@@ -240,6 +456,28 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | strong | 86 | Create Your Account | `register-with-zilliz-cloud` | `recvlPmobt0mM2` | [open](https://zilliverse.feishu.cn/wiki/B3JxwyvmHiI8CZkUFp4cvRp9nrh?from=from_copylink) | substring slug; query: register |
+
+## Access Logs Overview
+- Source file: `KiCTwoFPCiVWCUkJtSecFryfn7g.json`
+- Source token: `KiCTwoFPCiVWCUkJtSecFryfn7g`
+- Source slug: `access-log-overview`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g)
+- Broken references: 1
+
+### 1. [Access Log Reference](https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g#doxcnPQWQNxVS6bTcgcgGexwFYc)
+- Type: `href_link`
+- Block: `doxcnPQWQNxVS6bTcgcgGexwFYc`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g#doxcnPQWQNxVS6bTcgcgGexwFYc)
+- JSON path: `$.blocks.items[20].bullet.elements[0].text_run.text_element_style.link`
+- Current token: `TeLbw6guCimFLgkQWdmcZB2unMd`
+- Current URL: https://zilliverse.feishu.cn/wiki/TeLbw6guCimFLgkQWdmcZB2unMd
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/XWjpwaGdTi3PM9kST46cU7mpnLg.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Access Log Reference | `access-log-reference` | `recvlW11C3ppzo` | [open](https://zilliverse.feishu.cn/wiki/XWjpwaGdTi3PM9kST46cU7mpnLg) | exact title; query: Access Log Reference |
+| 2 | weak | 49 | Slow Logs Reference | `slow-log-reference` | `recvobbu8h8iaO` | [open](https://zilliverse.feishu.cn/wiki/QvqMw06F7iI6oKkXiD4cjV33nCd) | similar slug; query: Access Log Reference |
+| 3 | weak | 46 | Access Logs Overview | `access-log-overview` | `recvlW0XqrCpP4` | [open](https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g) | similar slug; query: Access Log Reference |
 
 ## Create Cluster
 - Source file: `KrbjwFhy3iojF3k97XmcvvXMnW7.json`
@@ -334,7 +572,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Source token: `MUL3wkn7Yi3YoFkYk59csf8bnNc`
 - Source slug: `changelogs`
 - Source doc: [open](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc)
-- Broken references: 5
+- Broken references: 10
 
 ### 1. [Sept 3](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#B4ThdUQPyofIItxevAbcYTaRn9e)
 - Type: `href_link`
@@ -364,7 +602,85 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 4 | strong | 86 | January 2026 Release Notes | `release-notes-2601` | `recvocTcHJfRfu` | [open](https://zilliverse.feishu.cn/wiki/ZBEiwpvlbijhYDkmnNScc7zyn5d) | substring title; query: , 2026 |
 | 5 | strong | 86 | July 2026 Release Notes | `release-notes-2607` | `recvoElQfmE1Z8` | [open](https://zilliverse.feishu.cn/wiki/CUuywySLVil4MKkmYZecUl9snLg) | substring title; query: , 2026 |
 
-### 3. [🔐  API keys](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#L9i7db9lGoHVuJxx9yqcHIuanVg)
+### 3. [Slow logs for Dedicated clusters](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#XYOYdu5N8oBpilx1J3ecVHx8nYe)
+- Type: `href_link`
+- Block: `XYOYdu5N8oBpilx1J3ecVHx8nYe`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#XYOYdu5N8oBpilx1J3ecVHx8nYe)
+- JSON path: `$.blocks.items[81].bullet.elements[1].text_run.text_element_style.link`
+- Current token: `VcI1wZ5mQiGqdPkCzHccj1RLnbd`
+- Current URL: https://zilliverse.feishu.cn/wiki/VcI1wZ5mQiGqdPkCzHccj1RLnbd
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/J2prwh2KLis9oqkqNIAcU1d6nsd.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | strong | 86 | Dedicated Cluster Cost | `dedicated-cluster-cost` | `recvlW2pQmq3dU` | [open](https://zilliverse.feishu.cn/wiki/J2prwh2KLis9oqkqNIAcU1d6nsd) | substring label; query: Slow logs for Dedicated clusters |
+
+### 4. [Access logs](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#Q0BKdaJroog5P9xCZIgccSUgnbe)
+- Type: `href_link`
+- Block: `Q0BKdaJroog5P9xCZIgccSUgnbe`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#Q0BKdaJroog5P9xCZIgccSUgnbe)
+- JSON path: `$.blocks.items[161].bullet.elements[2].text_run.text_element_style.link`
+- Current token: `PIfLwbrMmiOZKAkqtpScjnhinXf`
+- Current URL: https://zilliverse.feishu.cn/wiki/PIfLwbrMmiOZKAkqtpScjnhinXf
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Access Logs Overview | `access-log-overview` | `recvlW0XqrCpP4` | [open](https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g) | exact title; query: Access Logs Overview |
+| 2 | strong | 86 | Analyzer Overview | `analyzer-overview` | `recvlPuZpqn2Ng` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/analyzer-overview) | substring label; query: Access Logs Overview |
+| 3 | strong | 86 | Collection Explained | `manage-collections` | `recvlPrrKKZqxc` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-collections) | substring label; query: Access Logs Overview |
+| 4 | strong | 86 | Filtering Explained | `filtering-overview` | `recvlPplVKsYq2` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/filtering-overview) | substring label; query: Access Logs Overview |
+| 5 | strong | 86 | Function Overview | `function-and-model-inference-overview` | `recvlPuOwcPncT` | [open](https://zilliverse.feishu.cn/wiki/V7xfwDariioU5GkcmfXctzSEnyc) | substring label; query: Access Logs Overview |
+
+### 5. [📋  Audit logs](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#ZtqGdzNKVoCbQzx2L5qcxE8unqC)
+- Type: `href_link`
+- Block: `ZtqGdzNKVoCbQzx2L5qcxE8unqC`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#ZtqGdzNKVoCbQzx2L5qcxE8unqC)
+- JSON path: `$.blocks.items[247].bullet.elements[0].text_run.text_element_style.link`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
+
+### 6. [📋  Audit logs for your clusters](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#He24dAhTeoCPqNxAYwMczXthnWe)
+- Type: `href_link`
+- Block: `He24dAhTeoCPqNxAYwMczXthnWe`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#He24dAhTeoCPqNxAYwMczXthnWe)
+- JSON path: `$.blocks.items[289].bullet.elements[0].text_run.text_element_style.link`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
+
+### 7. [📋  Audit logs for your clusters](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#Xl2xdIyiXo0xNcxHC7ocEp8Rned)
+- Type: `href_link`
+- Block: `Xl2xdIyiXo0xNcxHC7ocEp8Rned`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#Xl2xdIyiXo0xNcxHC7ocEp8Rned)
+- JSON path: `$.blocks.items[296].bullet.elements[0].text_run.text_element_style.link`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
+
+### 8. [🔐  API keys](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#L9i7db9lGoHVuJxx9yqcHIuanVg)
 - Type: `href_link`
 - Block: `L9i7db9lGoHVuJxx9yqcHIuanVg`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#L9i7db9lGoHVuJxx9yqcHIuanVg)
@@ -378,7 +694,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
 | 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
 
-### 4. [Access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#WuxtdPBrko1lT4xF4EecyFwRn07)
+### 9. [Access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#WuxtdPBrko1lT4xF4EecyFwRn07)
 - Type: `href_link`
 - Block: `WuxtdPBrko1lT4xF4EecyFwRn07`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#WuxtdPBrko1lT4xF4EecyFwRn07)
@@ -392,7 +708,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | exact title; query: Access control |
 | 2 | strong | 86 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | substring title; query: Access control |
 
-### 5. [access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#IUejdTuhXoTztlx2agCcMzt3nZb)
+### 10. [access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#IUejdTuhXoTztlx2agCcMzt3nZb)
 - Type: `href_link`
 - Block: `IUejdTuhXoTztlx2agCcMzt3nZb`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#IUejdTuhXoTztlx2agCcMzt3nZb)
@@ -427,6 +743,119 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
 | 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
 
+## April 2026 Release Notes
+- Source file: `N2XtwwchPi79M7kW1UjcnjC4nzc.json`
+- Source token: `N2XtwwchPi79M7kW1UjcnjC4nzc`
+- Source slug: `release-notes-2604`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/N2XtwwchPi79M7kW1UjcnjC4nzc)
+- Broken references: 1
+
+### 1. [Access Logs Overview](https://zilliverse.feishu.cn/wiki/N2XtwwchPi79M7kW1UjcnjC4nzc#doxcnydgzGpYFelbhAuOt5EYVLb)
+- Type: `mention_doc`
+- Block: `doxcnydgzGpYFelbhAuOt5EYVLb`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/N2XtwwchPi79M7kW1UjcnjC4nzc#doxcnydgzGpYFelbhAuOt5EYVLb)
+- JSON path: `$.blocks.items[28].bullet.elements[4].mention_doc`
+- Current token: `PIfLwbrMmiOZKAkqtpScjnhinXf`
+- Current URL: https://zilliverse.feishu.cn/wiki/PIfLwbrMmiOZKAkqtpScjnhinXf
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "Access Logs Overview" (https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Access Logs Overview | `access-log-overview` | `recvlW0XqrCpP4` | [open](https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g) | exact title; query: Access Logs Overview |
+| 2 | strong | 86 | Analyzer Overview | `analyzer-overview` | `recvlPuZpqn2Ng` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/analyzer-overview) | substring label; query: Access Logs Overview |
+| 3 | strong | 86 | Collection Explained | `manage-collections` | `recvlPrrKKZqxc` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-collections) | substring label; query: Access Logs Overview |
+| 4 | strong | 86 | Filtering Explained | `filtering-overview` | `recvlPplVKsYq2` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/filtering-overview) | substring label; query: Access Logs Overview |
+| 5 | strong | 86 | Function Overview | `function-and-model-inference-overview` | `recvlPuOwcPncT` | [open](https://zilliverse.feishu.cn/wiki/V7xfwDariioU5GkcmfXctzSEnyc) | substring label; query: Access Logs Overview |
+
+## September 2026 Release Notes
+- Source file: `O1kHwD3jsioeD1km983cCRx7ndh.json`
+- Source token: `O1kHwD3jsioeD1km983cCRx7ndh`
+- Source slug: `release-notes-2609`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/O1kHwD3jsioeD1km983cCRx7ndh)
+- Broken references: 2
+
+### 1. [Configure Slow Logs](https://zilliverse.feishu.cn/wiki/O1kHwD3jsioeD1km983cCRx7ndh#GOLqdDSl6o9ooLx0vQVcG6AgnLh)
+- Type: `href_link`
+- Block: `GOLqdDSl6o9ooLx0vQVcG6AgnLh`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/O1kHwD3jsioeD1km983cCRx7ndh#GOLqdDSl6o9ooLx0vQVcG6AgnLh)
+- JSON path: `$.blocks.items[25].text.elements[1].text_run.text_element_style.link`
+- Current token: `VcI1wZ5mQiGqdPkCzHccj1RLnbd`
+- Current URL: https://zilliverse.feishu.cn/wiki/VcI1wZ5mQiGqdPkCzHccj1RLnbd
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/QoEpwKGbEirQl1kh3W3c0zdinAd.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Configure Slow Logs | `configure-slow-logs` | `recvobbtOtXv8f` | [open](https://zilliverse.feishu.cn/wiki/QoEpwKGbEirQl1kh3W3c0zdinAd) | exact title; query: Configure Slow Logs |
+| 2 | weak | 50 | Configure Access Logs | `configure-access-logs` | `recvlW0ZJIlsqj` | [open](https://zilliverse.feishu.cn/wiki/E2X9wUPLpi3pQxkJzBpcpZ4snHg) | similar title; query: Configure Slow Logs |
+
+### 2. [Slow Logs Reference](https://zilliverse.feishu.cn/wiki/O1kHwD3jsioeD1km983cCRx7ndh#GOLqdDSl6o9ooLx0vQVcG6AgnLh)
+- Type: `href_link`
+- Block: `GOLqdDSl6o9ooLx0vQVcG6AgnLh`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/O1kHwD3jsioeD1km983cCRx7ndh#GOLqdDSl6o9ooLx0vQVcG6AgnLh)
+- JSON path: `$.blocks.items[25].text.elements[3].text_run.text_element_style.link`
+- Current token: `Ke8ownBFFiAmZFkBnWec81qEn70`
+- Current URL: https://zilliverse.feishu.cn/wiki/Ke8ownBFFiAmZFkBnWec81qEn70
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/QvqMw06F7iI6oKkXiD4cjV33nCd.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Slow Logs Reference | `slow-log-reference` | `recvobbu8h8iaO` | [open](https://zilliverse.feishu.cn/wiki/QvqMw06F7iI6oKkXiD4cjV33nCd) | exact title; query: Slow Logs Reference |
+| 2 | weak | 46 | Access Log Reference | `access-log-reference` | `recvlW11C3ppzo` | [open](https://zilliverse.feishu.cn/wiki/XWjpwaGdTi3PM9kST46cU7mpnLg) | similar title; query: Slow Logs Reference |
+
+## Integrate with AWS S3
+- Source file: `PAViwMSb3iVMzuk56z3c1zfRnwh.json`
+- Source token: `PAViwMSb3iVMzuk56z3c1zfRnwh`
+- Source slug: `integrate-with-aws-s3`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/PAViwMSb3iVMzuk56z3c1zfRnwh)
+- Broken references: 3
+
+### 1. [audit log forwarding](https://zilliverse.feishu.cn/wiki/PAViwMSb3iVMzuk56z3c1zfRnwh#KEsDdvUR3oJOk1x7yiHcd4UMntf)
+- Type: `href_link`
+- Block: `KEsDdvUR3oJOk1x7yiHcd4UMntf`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/PAViwMSb3iVMzuk56z3c1zfRnwh#KEsDdvUR3oJOk1x7yiHcd4UMntf)
+- JSON path: `$.blocks.items[30].text.elements[5].text_run.text_element_style.link`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
+
+### 2. [access log forwarding](https://zilliverse.feishu.cn/wiki/PAViwMSb3iVMzuk56z3c1zfRnwh#KEsDdvUR3oJOk1x7yiHcd4UMntf)
+- Type: `href_link`
+- Block: `KEsDdvUR3oJOk1x7yiHcd4UMntf`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/PAViwMSb3iVMzuk56z3c1zfRnwh#KEsDdvUR3oJOk1x7yiHcd4UMntf)
+- JSON path: `$.blocks.items[30].text.elements[7].text_run.text_element_style.link`
+- Current token: `QPgEwd4qziOa5RkgJR2c9gpnn3b`
+- Current URL: https://zilliverse.feishu.cn/wiki/QPgEwd4qziOa5RkgJR2c9gpnn3b
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/E2X9wUPLpi3pQxkJzBpcpZ4snHg.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Configure Access Logs | `configure-access-logs` | `recvlW0ZJIlsqj` | [open](https://zilliverse.feishu.cn/wiki/E2X9wUPLpi3pQxkJzBpcpZ4snHg) | exact title; query: Configure Access Logs |
+| 2 | weak | 50 | Configure Slow Logs | `configure-slow-logs` | `recvobbtOtXv8f` | [open](https://zilliverse.feishu.cn/wiki/QoEpwKGbEirQl1kh3W3c0zdinAd) | similar title; query: Configure Access Logs |
+| 3 | weak | 47 | Access Logs Overview | `access-log-overview` | `recvlW0XqrCpP4` | [open](https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g) | similar slug; query: access log forwarding |
+
+### 3. [Audit Logging](https://zilliverse.feishu.cn/wiki/PAViwMSb3iVMzuk56z3c1zfRnwh#KitXd7x7WozyKzxXTzTcUqJXnZb)
+- Type: `mention_doc`
+- Block: `KitXd7x7WozyKzxXTzTcUqJXnZb`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/PAViwMSb3iVMzuk56z3c1zfRnwh#KitXd7x7WozyKzxXTzTcUqJXnZb)
+- JSON path: `$.blocks.items[109].text.elements[9].mention_doc`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "VectorDB Audit Logs" (https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
+
 ## Migrate to a New Embedding Model
 - Source file: `QTdywCXmKi0q10kWnencBLQinuc.json`
 - Source token: `QTdywCXmKi0q10kWnencBLQinuc`
@@ -447,33 +876,33 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | strong | 86 | TRIE | `trie-index-type` | `reczz28azxg3CJMK` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/trie-index-type) | substring title; query: multimodal retrieval runbook |
 
-## Create an External Collection
-- Source file: `RsGAwmgAYiE6fgkOiokcijsBnEg.json`
-- Source token: `RsGAwmgAYiE6fgkOiokcijsBnEg`
-- Source slug: `create-external-collection`
-- Source doc: [open](https://zilliverse.feishu.cn/wiki/RsGAwmgAYiE6fgkOiokcijsBnEg)
+## Configure Slow Logs
+- Source file: `QoEpwKGbEirQl1kh3W3c0zdinAd.json`
+- Source token: `QoEpwKGbEirQl1kh3W3c0zdinAd`
+- Source slug: `configure-slow-logs`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/QoEpwKGbEirQl1kh3W3c0zdinAd)
 - Broken references: 1
 
-### 1. [API Keys](https://zilliverse.feishu.cn/wiki/RsGAwmgAYiE6fgkOiokcijsBnEg#MbIbdP7BUopTx3xmU1McHldqnAh)
-- Type: `mention_doc`
-- Block: `MbIbdP7BUopTx3xmU1McHldqnAh`
-- Source location: [open block](https://zilliverse.feishu.cn/wiki/RsGAwmgAYiE6fgkOiokcijsBnEg#MbIbdP7BUopTx3xmU1McHldqnAh)
-- JSON path: `$.blocks.items[21].text.elements[1].mention_doc`
-- Current token: `BRsZwqOUTiBbrPk9b5WcvFgTnze`
-- Current URL: https://zilliverse.feishu.cn/wiki/BRsZwqOUTiBbrPk9b5WcvFgTnze
-- Recommended action: Replace the mention_doc with a new Feishu document mention for "API Keys" (https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY).
+### 1. [Slow Logs Reference](https://zilliverse.feishu.cn/wiki/QoEpwKGbEirQl1kh3W3c0zdinAd#doxcnSmzzw1EteUfxKs6I5ZRO3g)
+- Type: `href_link`
+- Block: `doxcnSmzzw1EteUfxKs6I5ZRO3g`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/QoEpwKGbEirQl1kh3W3c0zdinAd#doxcnSmzzw1EteUfxKs6I5ZRO3g)
+- JSON path: `$.blocks.items[27].ordered.elements[1].text_run.text_element_style.link`
+- Current token: `Ke8ownBFFiAmZFkBnWec81qEn70`
+- Current URL: https://zilliverse.feishu.cn/wiki/Ke8ownBFFiAmZFkBnWec81qEn70
+- Recommended action: Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/QvqMw06F7iI6oKkXiD4cjV33nCd.
 
 | Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
-| 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
-| 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
+| 1 | exact | 100 | Slow Logs Reference | `slow-log-reference` | `recvobbu8h8iaO` | [open](https://zilliverse.feishu.cn/wiki/QvqMw06F7iI6oKkXiD4cjV33nCd) | exact title; query: Slow Logs Reference |
+| 2 | weak | 46 | Access Log Reference | `access-log-reference` | `recvlW11C3ppzo` | [open](https://zilliverse.feishu.cn/wiki/XWjpwaGdTi3PM9kST46cU7mpnLg) | similar title; query: Slow Logs Reference |
 
 ## Data Security
 - Source file: `SIhBwKFJri4u2CkyD3ucnO7an3g.json`
 - Source token: `SIhBwKFJri4u2CkyD3ucnO7an3g`
 - Source slug: `data-security`
 - Source doc: [open](https://zilliverse.feishu.cn/wiki/SIhBwKFJri4u2CkyD3ucnO7an3g)
-- Broken references: 1
+- Broken references: 2
 
 ### 1. [Access Control Explained](https://zilliverse.feishu.cn/wiki/SIhBwKFJri4u2CkyD3ucnO7an3g#IU6AdEAEyoyQT1xDbxgce8v2nRg)
 - Type: `mention_doc`
@@ -488,6 +917,22 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | exact | 100 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | exact title; query: Access Control Explained |
 | 2 | strong | 86 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | substring title; query: Access Control Explained |
+
+### 2. [VectorDB Audit Logs](https://zilliverse.feishu.cn/wiki/SIhBwKFJri4u2CkyD3ucnO7an3g#QhvHdzeXLoZe85xlP2ac5k2SnFY)
+- Type: `mention_doc`
+- Block: `QhvHdzeXLoZe85xlP2ac5k2SnFY`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/SIhBwKFJri4u2CkyD3ucnO7an3g#QhvHdzeXLoZe85xlP2ac5k2SnFY)
+- JSON path: `$.blocks.items[49].text.elements[1].mention_doc`
+- Current token: `M5dXwsGOOiPdAjkWLZUc2Pxonuh`
+- Current URL: https://zilliverse.feishu.cn/wiki/M5dXwsGOOiPdAjkWLZUc2Pxonuh
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "VectorDB Audit Logs" (https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | VectorDB Audit Logs | `audit-logs` | `recvlW0B32Y5js` | [open](https://zilliverse.feishu.cn/wiki/FrKYwyBXKiktPzkQcFXco2qUnYd) | exact title; query: VectorDB Audit Logs |
+| 2 | exact | 100 | Audit Logs Cost | `audit-log-cost` | `recvlW2zEf7DBX` | [open](https://zilliverse.feishu.cn/wiki/GBfswoqhviHfTVk2qhHc4eGXnfh) | exact label; query: audit-logs |
+| 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
+| 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
 
 ## Release Notes (Jan 18, 2024)
 - Source file: `VbjiwU5RYi4bWdkC48Jceltnnpd.json`

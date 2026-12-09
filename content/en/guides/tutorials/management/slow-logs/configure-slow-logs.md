@@ -76,7 +76,7 @@ Slow logging is configured independently of audit and access logging. You do not
 
     - **HTTPS endpoint:** Check the receiving service's ingestion records or stored logs.
 
-1. Compare the recorded operation and execution time with the request you are investigating. See [Slow Logs Reference](./slow-log-reference) for field definitions.
+1. Compare the recorded operation and execution time with the request you are investigating. See Slow Logs Reference for field definitions.
 
 </Procedures>
 

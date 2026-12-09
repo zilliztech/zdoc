@@ -70,7 +70,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>Analysis-ready fields:</strong>  Include timestamp, execution duration, Database, Collection, SDK and version, client IP, Trace ID, and status for downstream observability and analysis.
 
-        For details, refer to [Configure Slow Logs](./configure-slow-logs) and [Slow Logs Reference](./slow-log-reference).
+        For details, refer to Configure Slow Logs and Slow Logs Reference.
 
         ## Replicas and autoscaling at cluster creation\{#replicas-and-autoscaling-at-cluster-creation}
 

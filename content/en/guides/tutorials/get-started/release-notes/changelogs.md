@@ -220,7 +220,7 @@ Last updated: Dec 7, 2026
 
         - 🔐 **Enhanced [access control](./access-control-overview)** — Separate organization and project roles, create custom project roles, assign roles to IdP-synced groups, [provision users and groups with SCIM](./scim-provisioning-overview), and manage roles through APIs.
 
-        - 🐢 **[Slow logs for Dedicated clusters](./configure-slow-logs)** — Capture slow Search, Hybrid Search, and Query requests and deliver the logs to your own object storage for analysis.
+        - 🐢 **Slow logs for Dedicated clusters** — Capture slow Search, Hybrid Search, and Query requests and deliver the logs to your own object storage for analysis.
 
         - 📈 **Configure replicas and autoscaling at cluster creation** — Set [replica counts and Query CU](./create-cluster) autoscaling ranges when creating Dedicated or Global Clusters.
 
