@@ -3779,6 +3779,125 @@ async function testNormalizesPrivateLinkEndpointWithoutRewritingCliCommandHeadin
   })
 }
 
+async function testZhCnReferenceApiTranslationLocalizesGlobalValues() {
+  await withTempDir(async siteDir => {
+    const sourcePath = 'content/en/reference/api/python/Client/Client-connect.md'
+    const targetPath = 'content/zh-CN/reference/api/python/Client/Client-connect.md'
+    const source = [
+      '# Connect',
+      '',
+      'Use `YOUR_CLUSTER_ENDPOINT` and open [Zilliz Cloud](https://cloud.zilliz.com).',
+      '',
+      '```python',
+      'client = MilvusClient(uri="https://inxx-xxxxxxxxxxxx.api.gcp-us-west1.zillizcloud.com:19530")',
+      'masked = "https://in03-************.api.gcp-us-west1.zillizcloud.com"',
+      'client.create_import_jobs(region_id="aws-us-west-2")',
+      '```',
+      '',
+    ].join('\n')
+    write(path.join(siteDir, sourcePath), source)
+    const calls = []
+    const result = await processManifestItem({
+      siteDir,
+      item: {target: 'zh-CN-reference', sourcePath, targetPath, sourceHash: 'reference-api-locale', locale: 'zh-CN', type: 'reference'},
+      maxReviewRounds: 0,
+      validate: async () => [],
+      callModel: async ({agent, messages}) => {
+        calls.push(agent)
+        if (agent === 'translation') return semanticTranslationResponse(messages, (text, unit) => {
+          if (unit.id === 'document.heading.0001') return '连接'
+          if (unit.id === 'document.paragraph.0001') return text.replace('Use ', '使用 ')
+          return text
+        })
+        if (agent === 'review') return '{"pass":true,"issues":[]}'
+        throw new Error(`unexpected ${agent} call`)
+      },
+    })
+
+    assert.equal(result.status, 'translated')
+    assert.deepEqual(calls, ['translation', 'review'])
+    const output = fs.readFileSync(path.join(siteDir, targetPath), 'utf8')
+    assert.match(output, /^# 连接$/m)
+    assert.match(output, /https:\/\/cloud\.zilliz\.com\.cn/)
+    assert.match(output, /inxx-xxxxxxxxxxxx\.ali-cn-hangzhou\.vectordb\.zilliz\.com\.cn:19530/)
+    assert.match(output, /in03-\*+\.api\.ali-cn-hangzhou\.zillizcloud\.com/)
+    assert.match(output, /region_id="ali-cn-hangzhou"/)
+    assert.doesNotMatch(output, /aws-us-west-2|gcp-us-west1/)
+    assert.match(output, /`YOUR_CLUSTER_ENDPOINT`/)
+  })
+}
+
+async function testZhCnReferenceNonApiTranslationKeepsGlobalValues() {
+  await withTempDir(async siteDir => {
+    const sourcePath = 'content/en/reference/cli/cli/Overview.md'
+    const targetPath = 'content/zh-CN/reference/cli/cli/Overview.md'
+    const source = [
+      '# Overview',
+      '',
+      'Open [Zilliz Cloud](https://cloud.zilliz.com) and use `https://api.cloud.zilliz.com`.',
+      '',
+    ].join('\n')
+    write(path.join(siteDir, sourcePath), source)
+    const result = await processManifestItem({
+      siteDir,
+      item: {target: 'zh-CN-reference', sourcePath, targetPath, sourceHash: 'reference-cli-scope', locale: 'zh-CN', type: 'reference'},
+      maxReviewRounds: 0,
+      validate: async () => [],
+      callModel: async ({agent, messages}) => {
+        if (agent === 'translation') return semanticTranslationResponse(messages, (text, unit) => {
+          if (unit.id === 'document.heading.0001') return '概述'
+          if (unit.id === 'document.paragraph.0001') return text.replace('Open ', '打开 ')
+          return text
+        })
+        if (agent === 'review') return '{"pass":true,"issues":[]}'
+        throw new Error(`unexpected ${agent} call`)
+      },
+    })
+
+    assert.equal(result.status, 'translated')
+    const output = fs.readFileSync(path.join(siteDir, targetPath), 'utf8')
+    assert.match(output, /^# 概述$/m)
+    assert.match(output, /https:\/\/cloud\.zilliz\.com\)/)
+    assert.match(output, /`https:\/\/api\.cloud\.zilliz\.com`/)
+    assert.doesNotMatch(output, /zilliz\.com\.cn/)
+  })
+}
+
+async function testZhCnReferenceSpecTranslationKeepsBilingualSamples() {
+  await withTempDir(async siteDir => {
+    const sourcePath = 'content/en/reference/api/restful/restful/v2/cloud-meta-v2/list-cloud-regions-v2.mdx'
+    const targetPath = 'content/zh-CN/reference/api/restful/restful/v2/cloud-meta-v2/list-cloud-regions-v2.mdx'
+    const source = [
+      '# List cloud regions',
+      '',
+      'The Global sample uses `api.cloud.zilliz.com`.',
+      '',
+    ].join('\n')
+    write(path.join(siteDir, sourcePath), source)
+    const result = await processManifestItem({
+      siteDir,
+      item: {target: 'zh-CN-reference', sourcePath, targetPath, sourceHash: 'reference-spec-scope', locale: 'zh-CN', type: 'reference'},
+      maxReviewRounds: 0,
+      validate: async () => [],
+      callModel: async ({agent, messages}) => {
+        if (agent === 'translation') return semanticTranslationResponse(messages, (text, unit) => {
+          if (unit.id === 'document.heading.0001') return '列出云区域'
+          if (unit.id === 'document.paragraph.0001') return text.replace('The Global sample uses', 'Global 示例使用')
+          return text
+        })
+        if (agent === 'review') return '{"pass":true,"issues":[]}'
+        throw new Error(`unexpected ${agent} call`)
+      },
+    })
+
+    assert.equal(result.status, 'translated')
+    const output = fs.readFileSync(path.join(siteDir, targetPath), 'utf8')
+    assert.match(output, /^# 列出云区域$/m)
+    assert.match(output, /`api\.cloud\.zilliz\.com`/)
+    assert.doesNotMatch(output, /api\.cloud\.zilliz\.com\.cn/)
+  })
+}
+
 async function testMalformedReviewerJsonCarriesBoundedErrorIntoRetriesAndRecoveryArtifact() {
   await withTempDir(async siteDir => {
     const sourcePath = 'content/en/guides/decay-ranker-oveview.md'
@@ -4275,6 +4394,9 @@ async function run() {
   await testRejectsProtectedMarkerMovementAcrossSemanticUnits()
   await testCrossEncoderFrontmatterContextCannotLeakProtectedMarkers()
   await testNormalizesPrivateLinkEndpointWithoutRewritingCliCommandHeading()
+  await testZhCnReferenceApiTranslationLocalizesGlobalValues()
+  await testZhCnReferenceNonApiTranslationKeepsGlobalValues()
+  await testZhCnReferenceSpecTranslationKeepsBilingualSamples()
   await testRestoresFencedCodeCommentsByteForByte()
   await testMalformedReviewerJsonCarriesBoundedErrorIntoRetriesAndRecoveryArtifact()
   await testContractConflictingReviewerIssueFailsStructurallyAndEntersRecoveryArtifact()

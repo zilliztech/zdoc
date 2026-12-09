@@ -42,6 +42,7 @@ const {
   parseReferenceTranslationManifest,
 } = loadTypeScript('../../packages/docs-tooling/src/reference/translationManifest.ts')
 const { defaultReferenceManualForPath } = loadTypeScript('../../packages/docs-tooling/src/cli.ts')
+const { applyZhCnCodeLocale } = loadTypeScript('../../packages/docs-tooling/src/localized-docs/core/code-locale.ts')
 
 const DEFAULT_MANIFEST = 'tmp/translation-manifest.json'
 const DEFAULT_PROVIDER_RETRIES = 3
@@ -54,9 +55,28 @@ const DEFAULT_PROVIDER_TIMEOUT_MS = 300000
 const DEFAULT_FILE_TIMEOUT_MS = 900000
 const DEFAULT_MAX_TOKENS = 16384
 const REFERENCE_LANDING_SOURCE_ROOT = 'content/en/reference/'
+const ZH_CN_REFERENCE_API_ROOT = 'content/zh-CN/reference/api/'
+const ZH_CN_REFERENCE_SPEC_ROOT = 'content/zh-CN/reference/api/restful/'
 const REFERENCE_LANDING_PROSE_SAFETY_FACTOR = 1.05
 const SEVERITY_RANK = Object.freeze({ high: 3, medium: 2, low: 1 })
 const DETERMINISTIC_ISSUE_TYPES = new Set(['mdx_structure', 'protected_content'])
+
+// Chinese Reference translations are published from the Translation checkpoint,
+// not through a zh-CN publish-group, so the publication adapters never see
+// them. Normalize the finished page here with the same whole-page pass the
+// Guides assembly uses, before validation and the write, so the target hash and
+// the reference-translations manifest reflect the localized bytes. CLI and
+// Guides content stay out: the CLI reference has its own zh-CN
+// publication lane, and the Guides home is normalized during Guides assembly.
+// The spec-generated REST reference is excluded too: its `export const specs`
+// block carries bilingual examples, and one of those samples may legitimately
+// use the Global host that this normalization would otherwise rewrite.
+function isZhCnReferenceApiPage(item) {
+  return item?.target === 'zh-CN-reference'
+    && typeof item.targetPath === 'string'
+    && item.targetPath.startsWith(ZH_CN_REFERENCE_API_ROOT)
+    && !item.targetPath.startsWith(ZH_CN_REFERENCE_SPEC_ROOT)
+}
 
 let referenceLandingContracts
 
@@ -1270,6 +1290,9 @@ async function processManifestItem({
     translatedContent = await applyMdxPatches(stabilizeBareUrlFormatting(
       translatedChunks.join(''),
     ), { repairInvalidMdxEsmProse: true })
+    if (isZhCnReferenceApiPage(item)) {
+      translatedContent = applyZhCnCodeLocale(translatedContent).transformed
+    }
     signal?.throwIfAborted()
     validationErrors = [...await validate(translatedContent)]
     signal?.throwIfAborted()
