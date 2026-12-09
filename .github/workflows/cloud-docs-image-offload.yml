@@ -5,7 +5,10 @@ on:
   workflow_run:
     workflows: ['cloud-docs-image-offload-prepare']
     types: [completed]
-    branches: [master]
+    # Do not set workflow_run.branches here: GitHub matches workflow_run.branches
+    # against the triggering PR's head branch rather than its base branch.
+    # Base-branch restriction (master) is enforced by Stage A's pull_request.branches
+    # and re-verified against the live PR API inside the Authenticate step.
 
 permissions:
   contents: read

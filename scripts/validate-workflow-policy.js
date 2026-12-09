@@ -1293,8 +1293,9 @@ function validateCloudDocsImageOffloadWorkflow(workflow, source, file, errors) {
   if (Object.keys(workflow.on || {}).join(',') !== 'workflow_run' ||
       JSON.stringify(workflow.on?.workflow_run?.workflows) !== JSON.stringify(['cloud-docs-image-offload-prepare']) ||
       JSON.stringify(workflow.on?.workflow_run?.types) !== JSON.stringify(['completed']) ||
-      JSON.stringify(workflow.on?.workflow_run?.branches) !== JSON.stringify(['master'])) {
-    fail('must trigger only on completed workflow_run from cloud-docs-image-offload-prepare on master')
+      workflow.on?.workflow_run?.branches !== undefined ||
+      workflow.on?.workflow_run?.['branches-ignore'] !== undefined) {
+    fail('must trigger only on completed workflow_run from cloud-docs-image-offload-prepare without head-branch workflow_run filters')
   }
 
   if (workflow.concurrency?.group !== 'cloud-docs-image-offload-${{ github.event.workflow_run.id }}' ||
