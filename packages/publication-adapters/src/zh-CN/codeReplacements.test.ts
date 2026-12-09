@@ -216,4 +216,11 @@ describe('region arrays', () => {
     const input = '"regionIds": [\n    "aws-us-east-1"\n  ],\n"note": "keep"'
     expect(localizeZhCnRegionArrays(input)).toBe('"regionIds": [\n    "ali-cn-hangzhou"\n  ],\n"note": "keep"')
   })
+
+  it('wraps after the four valid regions', () => {
+    const input = '["aws-us-east-1", "aws-us-west-2", "gcp-us-west1", "gcp-us-central1", "azure-eastus2"]'
+    expect(localizeZhCnRegionArrays(input)).toBe(
+      '["ali-cn-hangzhou", "ali-cn-shanghai", "ali-cn-beijing", "ali-cn-shenzhen", "ali-cn-hangzhou"]',
+    )
+  })
 })

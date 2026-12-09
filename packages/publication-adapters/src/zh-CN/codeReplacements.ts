@@ -197,9 +197,9 @@ export const ZH_CN_BARE_REGION_RULE = rule(
 export const ZH_CN_REGION_ARRAY_RULE_ID = 'zh-cn-region-array';
 
 // Valid Chinese regions come from the Chinese "Cloud Providers and Regions"
-// page (guides/tutorials/get-started/cloud-providers-and-regions.md), whose
-// Alibaba Cloud table renders packages/docs-ui/src/shared/cloud-data/snapshots/
-// zh-CN.json. Keep this list in the same order as that page.
+// page (`cloud-providers-and-regions.md`), whose mainland Alibaba rows render
+// packages/docs-ui/src/shared/cloud-data/snapshots/zh-CN.json. Keep this list in
+// the same order as that page; the page's overseas Alibaba rows are excluded.
 export const ZH_CN_VALID_REGION_IDS = Object.freeze([
   'ali-cn-hangzhou',
   'ali-cn-shanghai',
@@ -207,7 +207,7 @@ export const ZH_CN_VALID_REGION_IDS = Object.freeze([
   'ali-cn-shenzhen',
 ]);
 
-const REGION_ARRAY_SPAN = /\[([^[\]]{0,2000})\]/gsu;
+const REGION_ARRAY_SPAN = /\[([^[\]]{0,20000})\]/gsu;
 const VALID_CN_REGION_TOKEN = new RegExp(
   `(?<![A-Za-z0-9_-])(?:${ZH_CN_VALID_REGION_IDS.join('|')})(?![A-Za-z0-9_-])`,
   'gu',
@@ -216,7 +216,8 @@ const VALID_CN_REGION_TOKEN = new RegExp(
 // A multi-region example such as `"regions": ["aws-us-west-2", "gcp-us-west1"]`
 // must keep several regions, not collapse into one repeated value. Map the
 // Global entries of a bracketed list to successive valid Chinese regions,
-// starting after any Chinese region the list already contains.
+// starting after any Chinese region the list already contains. Lists longer than
+// the four valid ids wrap and repeat them; the corpus has at most two per list.
 export function localizeZhCnRegionArrays(markdown: string): string {
   return markdown.replace(REGION_ARRAY_SPAN, (match, body: string) => {
     const globalRegion = new RegExp(`(?<![A-Za-z0-9_-])${GLOBAL_PROVIDER_REGION}(?![A-Za-z0-9_-])`, 'giu');
