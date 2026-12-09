@@ -29,8 +29,8 @@
     "DataOperations-User.json": "847177a4cccc391c4e4151c321b6806b36445feb60d6cbba72e88f88dc5b6728",
     "DataOperations-Vector.json": "9747c97f4fea334d7f6281f562c8ed7d0d4a96771dcbda868f8f308a6c88f882"
   },
-  "generatedAt": "2026-12-09T03:19:41.931Z",
+  "generatedAt": "2026-12-09T03:26:45.291Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "640e95214e5ad22a5a16c3a6b3c2c6fc3e7749e0"
+  "toolingSha": "ced88a42507395071b185f8a739f19a6c90e9f94"
 }

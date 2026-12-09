@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "json-field-overview",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "7c198d85ec4ac94d003297aa723361299c9004a5",
     "en_path": "content/en/guides/tutorials/development/schema/json-fields/json-field-overview.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/json-field-overview.json",
-    "file_sha256": "b2e201f3f4d930340607bac7d1e6e59c4ab39012bdcc958c8cb43eb1407ec5d4",
+    "file_sha256": "9e2a1b1a2532de2836eff0b7e2c7e41235b8a3c974b1b640efbfbc3f4a0aa7cc",
     "channels": {
-      "current_sha256": "bf1978d3b8fa21e9a3d7e7d33e31dc52c8d69b19887ce7e1510c082d76d3791b",
+      "current_sha256": "2e0fae818ad536ebb6cf12c071699dbb3f31d09480c90d6773c13165bc92e26a",
       "next_sha256": "2e0fae818ad536ebb6cf12c071699dbb3f31d09480c90d6773c13165bc92e26a"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "f5c121f875040bf183f7cc66d4ee5945466702e3a4811b96b55e670db7d22878",
+    "source_sha256": "37e526e2a80bee243a248f995b2e48068ea34a05b9e0c3a0bbaefa7f9dae98f1",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:06.283Z"
+    "updated_at": "2026-12-09T00:11:44.171Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -146,8 +146,8 @@
     },
     {
       "anchor": "filtering-operations",
-      "en_sha256": "f1f7cdc1e96aaa182048bb702e4d5833aa71feb208217c618e1dddb40b1ff6f5",
-      "zh_sha256": "d10a9c46964850c476473f2f8297573830d45d2605f7b846b4906df42da142d9",
+      "en_sha256": "09b7959190c427713df42a9fc6c99bbe922c0cb200b5f16e16605b6fe26bb91e",
+      "zh_sha256": "356ae324435ac0b01e3f92794bc7c50878ea13105eadd87cbb8a1b45d99136aa",
       "code_blocks": [
         {
           "lang": "python",
@@ -170,7 +170,7 @@
           "en_sha256": "63ac2c632588121818ea81f606843c7dcb885844188dd834418c87575191b17d"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "b51a05e1e06906ecf77891bffe9b0b4b338a545453f22af9dc1e3a8f03252424"
         },
@@ -367,7 +367,7 @@
     },
     {
       "anchor": "next-accelerate-json-queries",
-      "en_sha256": "43ff0f0e57d1a6be077cb7c14d50409d795f6fa9f1ff7a5d3ab71bafe506d140",
+      "en_sha256": "e86c5c20767aaba33e2c9008c8237597d41dd4d10a6d7a91f223a8f69b01c29d",
       "zh_sha256": "4ce9aab0fe4b45aa57a7a7de7fb3610aab9b4be837522a3b65e329032e1ea9cb",
       "code_blocks": []
     },
@@ -397,7 +397,7 @@
     },
     {
       "anchor": "how-does-zilliz-cloud-handle-string-values-in-json-fields",
-      "en_sha256": "0b2335982d7d1380477d6dcfb6f2513b5cbc0434343ccffeb4883b9e6653451e",
+      "en_sha256": "230f3ce60d602bf420adf2ff8ac1191a6da63939e98a5e36e953dddc84aa9e1c",
       "zh_sha256": "d99933a5c60ab2f7d10f6f853b2940849ce57677f38c0ab862f470ad655d2fe0",
       "code_blocks": [
         {
