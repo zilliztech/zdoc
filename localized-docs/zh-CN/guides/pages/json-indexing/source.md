@@ -41,56 +41,6 @@ Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用�
 
 如果同一路径上的值类型不一致，只有与 Cast type 匹配的值会被索引。例如，如果 `metadata["price"]` 同时包含 `99.99` 和 `"99.99"`，以 `DOUBLE` Cast type 创建的索引会包含数值 `99.99`，并跳过字符串 `"99.99"`。如需在建索引时转换字符串值，请使用 `json_cast_function`；参见[示例 5：在建索引时转换数据类型](./json-indexing#example-5-convert-data-type-at-index-time)。
 
-### 选择索引类型\{#choose-an-index-type}
-
-选择 Cast type 后，根据查询模式选择索引类型。
-
-| 查询模式 | 推荐索引类型 | Cast type 要求 | 说明 |
-| --- | --- | --- | --- |
-| 针对标量值混合使用等值和范围过滤 | `AUTOINDEX` | 使用 `BOOL`、`DOUBLE` 或 `VARCHAR`。 | 让 Zilliz Cloud 根据值的基数选择内部索引布局。 |
-| 过滤 JSON 数组中的值 | `INVERTED` | 使用 `ARRAY_BOOL`、`ARRAY_DOUBLE` 或 `ARRAY_VARCHAR`。 | 所有数组 Cast type 都必须使用该索引类型。 |
-| 对整个对象或子对象建索引 | `INVERTED` 或 `AUTOINDEX` | 使用 `JSON`。 | 对 `JSON` Cast type，`AUTOINDEX` 使用 `INVERTED`，而不是基于基数选择索引。 |
-| 对数值或可排序字符串执行范围过滤 | `STL_SORT` 或 `AUTOINDEX` | 使用 `DOUBLE` 或 `VARCHAR`。 | 使用 `STL_SORT` 可强制使用排序布局；使用 `AUTOINDEX` 则由系统自动选择。 |
-| 对低基数字段执行等值或 `IN` 过滤 | `BITMAP` 或 `AUTOINDEX` | 使用 `BOOL` 或 `VARCHAR`。 | 使用 `BITMAP` 可强制使用位图布局。对于数值，请使用 `AUTOINDEX` 或 `STL_SORT`。 |
-
-不确定时，建议先为标量路径使用 `AUTOINDEX`。对数组 Cast type 和文本匹配查询，请显式使用 `INVERTED`。对整个 JSON 对象建索引时，可以使用 `INVERTED` 或 `AUTOINDEX`。
-
-### AUTOINDEX\{#autoindex}
-
-`AUTOINDEX` 的行为取决于指定的 `json_cast_type`。
-
-| Cast type | `AUTOINDEX` 行为 |
-| --- | --- |
-| `BOOL`、`DOUBLE`、`VARCHAR` | 根据值的基数在 `BITMAP` 和 `STL_SORT` 之间选择。 |
-| `ARRAY_BOOL`、`ARRAY_DOUBLE`、`ARRAY_VARCHAR` | 不支持。请显式使用 `INVERTED` 作为索引类型。 |
-| `JSON` | 对整个对象或子对象建索引时使用 `INVERTED`。 |
-
-对于标量 Cast type（`BOOL`、`DOUBLE` 和 `VARCHAR`），如果希望 Zilliz Cloud 自动选择内部索引布局，建议从 `AUTOINDEX` 开始。构建索引时，Zilliz Cloud 会测量 JSON 路径上值的**基数**。基数表示该路径上不同取值的数量。
-
-根据基数，Zilliz Cloud 会选择以下两种内部布局之一：
-
-- **低基数**：值经常重复，例如只包含 `true` 和 `false` 的 `metadata["in_stock"]`，或只包含少量状态字符串的 `metadata["status"]`。Zilliz Cloud 会在内部构建 `BITMAP` 索引，以加速等值和 `IN` 过滤。
-
-- **高基数**：大多数值都不同，例如 `metadata["price"]`、`metadata["created_at"]` 或 `metadata["product_id"]`。Zilliz Cloud 会在内部构建 `STL_SORT` 索引，以加速 `>`、`<`、`>=` 和 `<=` 等范围过滤。
-
-默认的 `BITMAP` 与 `STL_SORT` 分界阈值为 **100 个不同值**。您可以使用 `bitmap_cardinality_limit` 调整该阈值；参见[如何调整 AUTOINDEX 的 BITMAP 与 STL_SORT 分界阈值？](./json-indexing#how-do-i-tune-autoindexs-bitmap-vs-stl_sort-threshold)
-
-### INVERTED\{#inverted}
-
-当您需要文本匹配查询、数组索引或整个 JSON 对象索引时，`INVERTED` 是最合适的选择。
-
-在以下场景中，请显式指定 `INVERTED`：
-
-- 需要索引 JSON 数组中的值。
-
-- 需要索引整个 JSON 对象或子对象，并希望明确使用 `INVERTED` 行为。
-
-- 希望使用一种索引类型处理等值、`IN`、范围、文本匹配、数组和对象级查询，并接受更大的索引大小。
-
-对于整个 JSON 对象（`json_cast_type="JSON"`），您可以使用 `INVERTED` 或 `AUTOINDEX`。对该 Cast type，`AUTOINDEX` 使用 `INVERTED`。
-
-详情请参见 [INVERTED](./inverted-index-type)。
-
 ### STL_SORT\{#stl_sort}
 
 `STL_SORT` 会按排序顺序存储 JSON 路径上的值。它针对数值或可排序字符串上的范围过滤进行了优化。
@@ -106,38 +56,6 @@ Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用�
 `STL_SORT` 不支持 `BOOL`、`ARRAY_*` 或 `JSON` Cast type。对于数组或整个对象索引，请使用 `INVERTED`。
 
 详情请参见 [STL_SORT](./slt-sort-index-type)。
-
-### BITMAP\{#bitmap}
-
-`BITMAP` 会为 JSON 路径上的每个不同取值创建紧凑的位图。它针对重复值上的等值和 `IN` 过滤进行了优化。
-
-`BITMAP` 仅支持 `BOOL` 和 `VARCHAR` Cast type。以下场景适合使用 `BITMAP`：
-
-- 过滤条件使用 `==` 或 `IN`。
-
-- 被索引值具有低基数，例如布尔值、状态值或少量类别。
-
-- 希望强制使用位图布局，而不是让 `AUTOINDEX` 自动选择。
-
-`BITMAP` 不支持 `DOUBLE`、`ARRAY_*` 或 `JSON` Cast type。对于数值，请使用 `AUTOINDEX`、`STL_SORT` 或 `INVERTED`。
-
-详情请参见 [BITMAP](./bitmap-index-type)。
-
-### 兼容性参考\{#compatibility-reference}
-
-下表汇总了支持的 `(cast type, index type)` 组合。
-
-| Cast type | 描述 | 示例值 | AUTOINDEX | INVERTED | STL_SORT | BITMAP |
-| --- | --- | --- | --- | --- | --- | --- |
-| `BOOL` | 布尔值（`true`/`false`）。 | `true` | ✓ | ✓ | — | ✓ |
-| `DOUBLE` | 数值（整数或浮点数）。 | `99.99` | ✓ | ✓ | ✓ | — |
-| `VARCHAR` | 字符串。 | `"electronics"` | ✓ | ✓ | ✓ | ✓ |
-| `ARRAY_BOOL` | 布尔值数组。 | `[true, false]` | — | ✓ | — | — |
-| `ARRAY_DOUBLE` | 数值数组。 | `[1.2, 3.14]` | — | ✓ | — | — |
-| `ARRAY_VARCHAR` | 字符串数组。 | `["tag1", "tag2"]` | — | ✓ | — | — |
-| `JSON` | 具有自动类型推断和扁平化能力的整个 JSON 对象或子对象。 | 任意嵌套对象 | ✓ | ✓ | — | — |
-
-对于标记为 `—` 的组合，Zilliz Cloud 会在创建索引时报错。对于数组 Cast type，请显式使用 `INVERTED`（`AUTOINDEX` 不支持数组）。
 
 ## 创建 JSON 索引\{#create-a-json-index}
 
@@ -168,11 +86,11 @@ Zilliz Cloud 为 JSON 路径提供四种索引类型。每种索引类型适用�
 
 ### 基础设置\{#basic-setup}
 
-以下示例假设您已经创建了名为 `client` 的 `MilvusClient`，并已连接到 Zilliz Cloud 部署，同时已有一个包含名为 `metadata` 的 `JSON` 字段的 Collection。如果需要从头创建这些资源，请展开下面的内容。
+有关连接和 Collection 设置，请展开以下代码块：
 
 <details>
 
-<summary>**连接并创建样例 Collection**</summary>
+<summary><strong>连接并创建样例 Collection</strong></summary>
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1378,7 +1296,7 @@ export stringToDoubleIndex='{
 </TabItem>
 </Tabs>
 
-如果某个 Entity 的转换失败（例如值是 `"invalid"` 这样的非数字字符串），该 Entity 会在索引构建时被跳过。
+有关转换和跳过值的行为，请参阅[了解类型转换](#understand-cast-types)。
 
 ### 示例 6：为整个 JSON 对象建索引\{#example-4-index-entire-objects}
 
@@ -1879,22 +1797,6 @@ curl --request POST \
 当 `state` 显示 `Finished` 后，针对该索引路径的查询会自动使用新索引。
 
 对于 `AUTOINDEX` 条目，该响应中的 `index_type` 字段会显示为 `AUTOINDEX`。Zilliz Cloud 当前不会暴露构建时实际选择的底层布局（`BITMAP` 或 `STL_SORT`）。请将该选择视为内部优化：无论系统选择哪种布局，针对该路径的等值、`IN` 和范围查询都可以正常工作。
-
-## FAQ\{#faq}
-
-### 如何在 AUTOINDEX 和显式索引类型之间选择？\{#how-do-i-choose-between-autoindex-and-an-explicit-index-type}
-
-建议从 `AUTOINDEX` 开始。它会根据数据基数选择合适的布局，并覆盖 JSON 路径上的大多数等值、`IN` 和范围查询。在以下场景中，请选择显式索引类型：
-
-- 您明确知道查询模式（例如始终是范围查询 → `STL_SORT`；始终是低基数等值查询 → `BITMAP`），并希望跳过基数测量。
-
-- 需要文本匹配或子字符串查询 → `INVERTED`。
-
-- 正在索引数组 Cast type 或整个 JSON 对象 → `INVERTED`（整个对象场景也可以使用 `AUTOINDEX`）。
-
-### 如果查询过滤表达式使用的类型不同于索引的 Cast type，会发生什么？\{#what-happens-if-a-querys-filter-expression-uses-a-different-type-than-the-indexed-cast-type}
-
-如果过滤表达式使用的类型不同于索引的 `json_cast_type`，Zilliz Cloud 不会使用该索引；如果数据允许，系统可能会回退到较慢的暴力扫描。为获得最佳性能，请始终让过滤表达式与索引的 Cast type 保持一致。例如，如果使用 `json_cast_type="DOUBLE"` 创建了数值索引，则只有数值过滤条件会利用该索引。
 
 ### 如果不同 Entity 中的同一个 JSON Key 存在不一致的数据类型，会发生什么？\{#when-creating-a-JSON-index-what-if-a-JSON-key-has-inconsistent-data-types-across-different-entities}
 
