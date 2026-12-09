@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/metrics-alerts/manage-notification-channels
+  - manual: guides-byoc
+    path: tutorials/management/metrics-alerts/manage-notification-channels
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "ARpTwYXlIi7ZLtkEHx5ciUK6nuc"
+  migrated_from_dev_sha: "6989de49cbc3eef440b5eee3671fc2f0b69bf79a"

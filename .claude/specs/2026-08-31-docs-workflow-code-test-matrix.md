@@ -261,6 +261,7 @@ Do not infer ownership merely from the top-level directory: `content/**` is norm
 | Localized zh-CN guides onboarding content (`localized-docs/zh-CN/guides/**`, `config/guides/zh-CN/**`; matrix entry `localized-docs-content`) | `pnpm docs-tooling localized-docs check --root localized-docs/zh-CN/guides` | — | `pnpm test:workflow-matrix` and `git diff --check` |
 | Cloud-only English guides core engine, PR offload/validation CLI & unified image upload CLI (`packages/docs-tooling/src/cloud-docs/**`; matrix entry `cloud-docs-core`) | `pnpm exec vitest run packages/docs-tooling/src/cloud-docs --pool=forks --isolate --maxWorkers=1` | — | `pnpm test:typescript-runtime-boundary`, `pnpm typecheck`, `pnpm test:workflow-matrix`, `pnpm test:workflow-policy`, and `git diff --check` |
 | Cloud-only English guides PR workflows & paste settings (`.vscode/settings.json`, `.github/workflows/cloud-docs-image-offload-prepare.yml`, `.github/workflows/cloud-docs-image-offload.yml`, `.github/workflows/cloud-docs-validate.yml`; matrix entry `cloud-docs-pr-workflows`) | `pnpm exec vitest run packages/docs-tooling/src/cloud-docs --pool=forks --isolate --maxWorkers=1` | — | `pnpm test:workflow-policy`, `pnpm test:workflow-matrix`, and `git diff --check` |
+| Cloud-only English guides onboarding content (`cloud-docs/guides/**`; matrix entry `cloud-docs-content`) | `pnpm docs-tooling cloud-docs check --root cloud-docs/guides` | — | `pnpm test:workflow-matrix` and `git diff --check` |
 
 ## Coverage levels
 

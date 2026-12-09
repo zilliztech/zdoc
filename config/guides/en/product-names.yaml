@@ -119,3 +119,6 @@ allow:
   # Preserve engine-version compatibility wording on the External Collection page.
   - 'a dedicated cluster compatible with Milvus v3.0.x'
   - 'another dedicated cluster compatible with Milvus v3.0.x'
+  # Preserve engine-version compatibility wording on the Metrics Reference page.
+  - 'Dedicated clusters with tiered storage and Milvus 2.6.x.'
+  - 'BYOC clusters with tiered storage and Milvus 2.6.x.'
