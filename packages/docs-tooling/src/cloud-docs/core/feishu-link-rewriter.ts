@@ -11,6 +11,24 @@ const FEISHU_ANY_HOST_URL_RE =
 const BARE_FEISHU_URL_RE =
   /https?:\/\/(?:[a-z0-9-]+\.)?(?:feishu\.cn|larksuite\.com|larkoffice\.com)\/(?:wiki|doc|docs|docx)\/([A-Za-z0-9_-]+)(?:[/?#][^\s)>\]"']*)?/giu
 const FEISHU_BLOCK_ID_RE = /^(?:dox[A-Za-z0-9]{10,}|(?=.*[A-Z])(?=.*\d)[A-Za-z0-9]{20,})$/u
+const PUBLIC_FEISHU_PLATFORM_HOSTS = new Set([
+  'open.feishu.cn',
+  'open.larksuite.com',
+  'open.larkoffice.com',
+  'www.feishu.cn',
+  'www.larksuite.com',
+  'www.larkoffice.com',
+])
+
+function isPublicFeishuPlatformUrl(rawUrl: string): boolean {
+  if (FEISHU_DOC_URL_RE.test(rawUrl)) return false
+  try {
+    const parsed = new URL(rawUrl)
+    return PUBLIC_FEISHU_PLATFORM_HOSTS.has(parsed.hostname.toLowerCase())
+  } catch {
+    return false
+  }
+}
 
 export interface FeishuSnapshotRecordInput {
   record_id?: string
@@ -470,7 +488,8 @@ export function rewriteFeishuLinks(input: {
         : undefined
 
     const docMatch = FEISHU_DOC_URL_RE.exec(trimmed)
-    const isFeishuHost = docMatch !== null || FEISHU_ANY_HOST_URL_RE.test(trimmed)
+    const isFeishuHost =
+      docMatch !== null || (FEISHU_ANY_HOST_URL_RE.test(trimmed) && !isPublicFeishuPlatformUrl(trimmed))
     const override =
       input.index.overridesByUrl.get(urlWithoutHash) ??
       (docMatch ? input.index.overridesByToken.get(docMatch[1]) : undefined)
