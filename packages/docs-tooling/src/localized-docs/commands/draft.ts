@@ -10,6 +10,11 @@ import {
   validateOutputDirectoryState,
   withinPath,
 } from '../adapters/fs-reader.ts'
+import {
+  createS3ToOssImageMirror,
+  hasAliyunOssCredentials,
+  type EnImageMirror,
+} from '../adapters/image-mirror.ts'
 import { createDraftLlmProvider } from '../adapters/llm.ts'
 import { createLocalizedPreprocessAdapter } from '../adapters/md2md.ts'
 import { localizedMdxAdapter } from '../adapters/mdx.ts'
@@ -52,6 +57,7 @@ export interface DraftOptions {
   localeContractRoot?: string
   sharedConfig?: string
   llmProvider?: DraftLlmProvider
+  imageMirror?: EnImageMirror
 }
 
 export interface DraftReportJson {
@@ -374,6 +380,10 @@ export async function runDraft(
       target: 'zh-CN-guides',
     })
 
+    const imageMirror: EnImageMirror | undefined =
+      options.imageMirror ??
+      (hasAliyunOssCredentials(process.env) ? createS3ToOssImageMirror({ dryRun: false }) : undefined)
+
     // 7. Execute pure drafting engine
     const result: DraftPageResult = await executeDraftEngine({
       pageId: page.pageId,
@@ -390,6 +400,7 @@ export async function runDraft(
       baseEn,
       llmProvider,
       contractSupport,
+      ...(imageMirror ? { imageMirror } : {}),
       reviewedPr,
       nowIso: updatedAt ?? new Date().toISOString(),
     })

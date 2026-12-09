@@ -179,8 +179,9 @@ function anchorKey(block: BlockUnit): string {
     return `channel-open:${block.channelAction ?? ''}`
   }
   if (block.kind === 'jsx-tag') {
-    const tagMatch = /^<\/?([A-Za-z][A-Za-z0-9]*)/.exec(block.raw.trim())
-    return `jsx-tag:${tagMatch?.[1] ?? ''}:${block.tabValue ?? ''}`
+    const tagMatch = /^<(\/?)([A-Za-z][A-Za-z0-9]*)/.exec(block.raw.trim())
+    const prefix = tagMatch?.[1] ? '/' : ''
+    return `jsx-tag:${prefix}${tagMatch?.[2] ?? ''}:${block.tabValue ?? ''}`
   }
   return block.kind
 }
@@ -589,13 +590,16 @@ function alignSectionBlocks(options: {
   let zhPos = 0
 
   for (const sentinel of sentinels) {
+    const gapBaseIndices: number[] = []
     const gapBaseProseIndices: number[] = []
     const gapBaseCodeIndices: number[] = []
     for (let bi = basePos; bi < sentinel.baseIdx; bi += 1) {
+      gapBaseIndices.push(bi)
       if (baseBlocks[bi].kind === 'code') gapBaseCodeIndices.push(bi)
       else if (!isStructuralAnchorKind(baseBlocks[bi].kind)) gapBaseProseIndices.push(bi)
     }
 
+    const gapZhNonCodeIndices: number[] = []
     const gapZhProseIndices: number[] = []
     const gapZhCodeIndices: number[] = []
     for (let zi = zhPos; zi < sentinel.zhIdx; zi += 1) {
@@ -614,8 +618,11 @@ function alignSectionBlocks(options: {
         })
       } else if (zb.kind === 'code') {
         gapZhCodeIndices.push(zi)
-      } else if (!isStructuralAnchorKind(zb.kind)) {
-        gapZhProseIndices.push(zi)
+      } else {
+        gapZhNonCodeIndices.push(zi)
+        if (!isStructuralAnchorKind(zb.kind)) {
+          gapZhProseIndices.push(zi)
+        }
       }
     }
 
@@ -701,201 +708,361 @@ function alignSectionBlocks(options: {
       gapNewIndices.push(ni)
     }
 
-    const gapNewProseIndices = gapNewIndices.filter(ni => !isStructuralAnchorKind(newBlocks[ni].kind))
+    const gapNewCodeIndices = gapNewIndices.filter(ni => newBlocks[ni].kind === 'code')
+    const enGapIdentical =
+      gapBaseCodeIndices.length === 0 &&
+      gapNewCodeIndices.length === 0 &&
+      gapBaseIndices.length === gapNewIndices.length &&
+      gapBaseIndices.every((bi, idx) => {
+        const bb = baseBlocks[bi]
+        const nb = newBlocks[gapNewIndices[idx]]
+        return bb.kind === nb.kind && bb.sha256 === nb.sha256 && bb.channel === nb.channel
+      })
 
-    if (gapBaseProseIndices.length === 0 && gapZhProseIndices.length === 0) {
-      for (const ni of gapNewIndices) {
-        emitAddedNewBlock(newBlocks[ni])
+    if (enGapIdentical) {
+      const has1To1Prose =
+        gapBaseProseIndices.length === gapZhProseIndices.length &&
+        gapZhNonCodeIndices.length === gapZhProseIndices.length
+      const gapNewProseForIdentical = has1To1Prose
+        ? gapNewIndices.filter(ni => !isStructuralAnchorKind(newBlocks[ni].kind))
+        : []
+      let proseCursor = 0
+      for (const zi of gapZhNonCodeIndices) {
+        const zb = zhBlocks[zi]
+        const bb = has1To1Prose ? baseBlocks[gapBaseProseIndices[proseCursor]] : null
+        const nb = has1To1Prose ? (newBlocks[gapNewProseForIdentical[proseCursor]] ?? null) : null
+        proseCursor += 1
+        pushEmitted({
+          id: nextBlockId(),
+          sectionAnchor: anchor,
+          status: 'unchanged',
+          kind: zb.kind,
+          channel: zb.channel,
+          baseEn: bb,
+          newEn: nb,
+          curZh: zb,
+          leadingRaw: computeLeadingRaw(zb),
+        })
       }
     } else {
-      const gapBaseProse = gapBaseProseIndices.map(bi => baseBlocks[bi])
-      const gapNewAll = gapNewIndices.map(ni => newBlocks[ni])
+      // If curZh has no NEXT-channel blocks in this gap, any NEXT-only blocks that existed in
+      // baseEn were never present in curZh (e.g. legacy Feishu seed). When EN promotes such a
+      // NEXT block to shared/current, treat the promoted block (and its enclosing <Admonition>
+      // tags) as newly added for curZh rather than matching its prose against baseEn and emitting
+      // empty wrapper shells. Conversely, skip any contiguous <NextChannel action="include"> span
+      // that remained identical between baseEn and newEn.
+      const zhHasNextInGap = gapZhNonCodeIndices.some(zi => zhBlocks[zi].channel === 'next')
+      let effectiveGapBaseProseIndices = gapBaseProseIndices
+      let effectiveGapNewIndices = gapNewIndices
 
-      const proseHunks = alignByPredicate(
-        gapBaseProse,
-        gapNewAll,
-        (a, b) => a.kind === b.kind && a.sha256 === b.sha256,
-      )
-
-      const allBaseCommon = proseHunks.every(
-        h => h.kind === 'common' || (h.baseIndices.length === 0 && h.newIndices.length > 0),
-      )
-      const hasAddedChannelWrappers = gapNewAll.some(nb => nb.kind === 'channel-open')
-
-      if (allBaseCommon && gapBaseProseIndices.length === gapZhProseIndices.length) {
-        const matchedNewOffsets = new Set<number>()
-        for (const h of proseHunks) {
-          if (h.kind === 'common' && h.newIdx !== undefined) matchedNewOffsets.add(h.newIdx)
+      if (
+        !zhHasNextInGap &&
+        gapZhProseIndices.length < gapBaseProseIndices.length &&
+        gapBaseIndices.some(bi => baseBlocks[bi].channel === 'next')
+      ) {
+        const extractNextSpanSignatures = (
+          indices: readonly number[],
+          blocks: readonly BlockUnit[],
+        ): { startIdxPos: number; endIdxPos: number; signature: string }[] => {
+          const spans: { startIdxPos: number; endIdxPos: number; signature: string }[] = []
+          let pos = 0
+          while (pos < indices.length) {
+            const b = blocks[indices[pos]]
+            if (b.kind === 'channel-open' && b.channel === 'next') {
+              let endPos = pos + 1
+              while (endPos < indices.length) {
+                const cur = blocks[indices[endPos]]
+                if (cur.kind === 'channel-close' && cur.channel === 'next') break
+                endPos += 1
+              }
+              if (endPos < indices.length) {
+                const sig = indices
+                  .slice(pos, endPos + 1)
+                  .map(idx => `${blocks[idx].kind}:${blocks[idx].channel}:${blocks[idx].sha256}`)
+                  .join('\0')
+                spans.push({ startIdxPos: pos, endIdxPos: endPos, signature: sig })
+                pos = endPos + 1
+                continue
+              }
+            }
+            pos += 1
+          }
+          return spans
         }
-        const wrapsHumanEditInNextOnly =
-          zhEdited &&
-          hasAddedChannelWrappers &&
-          gapBaseProseIndices.some((_, idx) => {
-            const commonHunk = proseHunks.find(h => h.kind === 'common' && h.baseIdx === idx)
-            return commonHunk?.newIdx !== undefined && gapNewAll[commonHunk.newIdx].channel === 'next'
-          })
 
-        let firstCommonNewOffset = gapNewAll.length
-        for (const h of proseHunks) {
-          if (h.kind === 'common' && h.newIdx !== undefined) {
-            firstCommonNewOffset = h.newIdx
-            break
+        const baseNextSpanCounts = new Map<string, number>()
+        for (const span of extractNextSpanSignatures(gapBaseIndices, baseBlocks)) {
+          baseNextSpanCounts.set(span.signature, (baseNextSpanCounts.get(span.signature) ?? 0) + 1)
+        }
+        const skippedNewPositions = new Set<number>()
+        for (const span of extractNextSpanSignatures(gapNewIndices, newBlocks)) {
+          const remaining = baseNextSpanCounts.get(span.signature) ?? 0
+          if (remaining > 0) {
+            baseNextSpanCounts.set(span.signature, remaining - 1)
+            for (let p = span.startIdxPos; p <= span.endIdxPos; p += 1) {
+              skippedNewPositions.add(p)
+            }
           }
         }
-        for (let offset = 0; offset < firstCommonNewOffset; offset += 1) {
-          const addedNewBlock = gapNewAll[offset]
-          if (
-            !(
-              wrapsHumanEditInNextOnly &&
-              (addedNewBlock.kind === 'channel-open' || addedNewBlock.kind === 'channel-close')
-            )
-          ) {
-            emitAddedNewBlock(addedNewBlock)
-          }
+        effectiveGapBaseProseIndices = gapBaseProseIndices.filter(
+          bi => baseBlocks[bi].channel !== 'next',
+        )
+        if (skippedNewPositions.size > 0) {
+          effectiveGapNewIndices = gapNewIndices.filter((_, pos) => !skippedNewPositions.has(pos))
         }
+      }
 
-        for (let k = 0; k < gapBaseProseIndices.length; k += 1) {
-          const bi = gapBaseProseIndices[k]
-          const zi = gapZhProseIndices[k]
-          const zb = zhBlocks[zi]
-          const commonHunk = proseHunks.find(h => h.kind === 'common' && h.baseIdx === k)
-          const nb = commonHunk?.newIdx !== undefined ? gapNewAll[commonHunk.newIdx] : null
-          if (wrapsHumanEditInNextOnly && nb?.channel === 'next') {
-            const blockId = nextBlockId()
-            pushEmitted({
-              id: blockId,
-              sectionAnchor: anchor,
-              status: 'manual-zh-conflict',
-              kind: zb.kind,
-              channel: zb.channel,
-              baseEn: baseBlocks[bi],
-              newEn: nb,
-              curZh: zb,
-              leadingRaw: computeLeadingRaw(zb),
-              ambiguousReason: 'Section contains human ZH edits overlapping an EN NextChannel wrapper',
+      const gapNewProseIndices = effectiveGapNewIndices.filter(
+        ni => !isStructuralAnchorKind(newBlocks[ni].kind),
+      )
+
+      if (effectiveGapBaseProseIndices.length === 0 && gapZhProseIndices.length === 0) {
+        for (const ni of effectiveGapNewIndices) {
+          emitAddedNewBlock(newBlocks[ni])
+        }
+      } else {
+        const gapBaseProse = effectiveGapBaseProseIndices.map(bi => baseBlocks[bi])
+        const gapNewAll = effectiveGapNewIndices.map(ni => newBlocks[ni])
+
+        const proseHunks = alignByPredicate(
+          gapBaseProse,
+          gapNewAll,
+          (a, b) => a.kind === b.kind && a.sha256 === b.sha256,
+        )
+
+        const allBaseCommon = proseHunks.every(
+          h => h.kind === 'common' || (h.baseIndices.length === 0 && h.newIndices.length > 0),
+        )
+        const hasAddedChannelWrappers = gapNewAll.some(nb => nb.kind === 'channel-open')
+
+        if (allBaseCommon && effectiveGapBaseProseIndices.length === gapZhProseIndices.length) {
+          const commonBaseIdxByNewOffset = new Map<number, number>()
+          for (const h of proseHunks) {
+            if (h.kind === 'common' && h.newIdx !== undefined && h.baseIdx !== undefined) {
+              commonBaseIdxByNewOffset.set(h.newIdx, h.baseIdx)
+            }
+          }
+          const wrapsHumanEditInNextOnly =
+            zhEdited &&
+            hasAddedChannelWrappers &&
+            effectiveGapBaseProseIndices.some((_, idx) => {
+              const commonHunk = proseHunks.find(h => h.kind === 'common' && h.baseIdx === idx)
+              return commonHunk?.newIdx !== undefined && gapNewAll[commonHunk.newIdx].channel === 'next'
             })
-            todos.push({
-              id: `manual-zh-conflict:${blockId}`,
-              kind: 'manual-zh-conflict',
-              sectionAnchor: anchor,
-              blockId,
-              title: '人工修订与英文通道边界变更重叠，已保留中文原文待合并',
-              details:
-                '该小节存在人工修订，且英文将其移入 <NextChannel action="include">。为避免从现网（Prod）隐藏人工稿，已原样保留当前中文原文，请主审确认合并。',
-              enBefore: baseBlocks[bi].raw,
-              enAfter: gapNewAll.map(item => item.raw).join('\n\n'),
-              zhCurrent: zb.raw,
-            })
-          } else {
+
+          for (let offset = 0; offset < gapNewAll.length; offset += 1) {
+            const matchedBasePos = commonBaseIdxByNewOffset.get(offset)
+            if (matchedBasePos !== undefined) {
+              const bi = effectiveGapBaseProseIndices[matchedBasePos]
+              const zi = gapZhProseIndices[matchedBasePos]
+              const zb = zhBlocks[zi]
+              const nb = gapNewAll[offset]
+              if (wrapsHumanEditInNextOnly && nb.channel === 'next') {
+                const blockId = nextBlockId()
+                pushEmitted({
+                  id: blockId,
+                  sectionAnchor: anchor,
+                  status: 'manual-zh-conflict',
+                  kind: zb.kind,
+                  channel: zb.channel,
+                  baseEn: baseBlocks[bi],
+                  newEn: nb,
+                  curZh: zb,
+                  leadingRaw: computeLeadingRaw(zb),
+                  ambiguousReason: 'Section contains human ZH edits overlapping an EN NextChannel wrapper',
+                })
+                todos.push({
+                  id: `manual-zh-conflict:${blockId}`,
+                  kind: 'manual-zh-conflict',
+                  sectionAnchor: anchor,
+                  blockId,
+                  title: '人工修订与英文通道边界变更重叠，已保留中文原文待合并',
+                  details:
+                    '该小节存在人工修订，且英文将其移入 <NextChannel action="include">。为避免从现网（Prod）隐藏人工稿，已原样保留当前中文原文，请主审确认合并。',
+                  enBefore: baseBlocks[bi].raw,
+                  enAfter: gapNewAll.map(item => item.raw).join('\n\n'),
+                  zhCurrent: zb.raw,
+                })
+              } else {
+                pushEmitted({
+                  id: nextBlockId(),
+                  sectionAnchor: anchor,
+                  status: 'unchanged',
+                  kind: zb.kind,
+                  channel: wrapsHumanEditInNextOnly ? zb.channel : nb.channel,
+                  baseEn: baseBlocks[bi],
+                  newEn: nb,
+                  curZh: zb,
+                  leadingRaw: computeLeadingRaw(zb),
+                })
+              }
+            } else {
+              const addedNewBlock = gapNewAll[offset]
+              if (
+                !(
+                  wrapsHumanEditInNextOnly &&
+                  (addedNewBlock.kind === 'channel-open' || addedNewBlock.kind === 'channel-close')
+                )
+              ) {
+                emitAddedNewBlock(addedNewBlock)
+              }
+            }
+          }
+        } else if (allBaseCommon && gapZhProseIndices.length > effectiveGapBaseProseIndices.length) {
+          let firstCommonNewOffset = gapNewAll.length
+          for (const h of proseHunks) {
+            if (h.kind === 'common' && h.newIdx !== undefined) {
+              firstCommonNewOffset = h.newIdx
+              break
+            }
+          }
+          for (let offset = 0; offset < firstCommonNewOffset; offset += 1) {
+            emitAddedNewBlock(gapNewAll[offset])
+          }
+          const matchedNewOffsets = new Set<number>()
+          for (const h of proseHunks) {
+            if (h.kind === 'common' && h.newIdx !== undefined) matchedNewOffsets.add(h.newIdx)
+          }
+          for (const zi of gapZhProseIndices) {
+            const zb = zhBlocks[zi]
             pushEmitted({
               id: nextBlockId(),
               sectionAnchor: anchor,
               status: 'unchanged',
               kind: zb.kind,
-              channel: wrapsHumanEditInNextOnly ? zb.channel : (nb?.channel ?? zb.channel),
-              baseEn: baseBlocks[bi],
-              newEn: nb,
+              channel: zb.channel,
+              baseEn: null,
+              newEn: null,
               curZh: zb,
               leadingRaw: computeLeadingRaw(zb),
             })
           }
-        }
-
-        for (let offset = firstCommonNewOffset; offset < gapNewAll.length; offset += 1) {
-          if (!matchedNewOffsets.has(offset)) {
-            const addedNewBlock = gapNewAll[offset]
-            if (
-              !(
-                wrapsHumanEditInNextOnly &&
-                (addedNewBlock.kind === 'channel-open' || addedNewBlock.kind === 'channel-close')
-              )
-            ) {
-              emitAddedNewBlock(addedNewBlock)
+          for (let offset = firstCommonNewOffset; offset < gapNewAll.length; offset += 1) {
+            if (!matchedNewOffsets.has(offset)) {
+              emitAddedNewBlock(gapNewAll[offset])
             }
           }
-        }
-      } else if (allBaseCommon && gapZhProseIndices.length !== gapBaseProseIndices.length) {
-        let firstCommonNewOffset = gapNewAll.length
-        for (const h of proseHunks) {
-          if (h.kind === 'common' && h.newIdx !== undefined) {
-            firstCommonNewOffset = h.newIdx
-            break
+          if (hasAddedChannelWrappers) {
+            todos.push({
+              id: `interstitial-zh:${anchor}:${todos.length}`,
+              kind: 'interstitial-zh',
+              sectionAnchor: anchor,
+              title: '确认中文独有提示在新通道（UAT/NEXT）中的摆放位置',
+              details:
+                '中文在原段落之间包含独有提示，而英文新增了 NEXT 通道改写。工具已在当前版（Prod）逐字保留原中文及提示，请确认该提示在 NEXT 候选稿中的位置。',
+              enBefore: gapBaseProse.map(b => b.raw).join('\n\n'),
+              enAfter: gapNewAll
+                .filter(nb => nb.channel === 'next' && !isStructuralAnchorKind(nb.kind))
+                .map(nb => nb.raw)
+                .join('\n\n'),
+              zhCurrent: gapZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n'),
+            })
           }
-        }
-        for (let offset = 0; offset < firstCommonNewOffset; offset += 1) {
-          emitAddedNewBlock(gapNewAll[offset])
-        }
-        const matchedNewOffsets = new Set<number>()
-        for (const h of proseHunks) {
-          if (h.kind === 'common' && h.newIdx !== undefined) matchedNewOffsets.add(h.newIdx)
-        }
-        for (const zi of gapZhProseIndices) {
-          const zb = zhBlocks[zi]
-          pushEmitted({
-            id: nextBlockId(),
-            sectionAnchor: anchor,
-            status: 'unchanged',
-            kind: zb.kind,
-            channel: zb.channel,
-            baseEn: null,
-            newEn: null,
-            curZh: zb,
-            leadingRaw: computeLeadingRaw(zb),
-          })
-        }
-        for (let offset = firstCommonNewOffset; offset < gapNewAll.length; offset += 1) {
-          if (!matchedNewOffsets.has(offset)) {
-            emitAddedNewBlock(gapNewAll[offset])
-          }
-        }
-        if (hasAddedChannelWrappers && gapZhProseIndices.length > gapBaseProseIndices.length) {
-          todos.push({
-            id: `interstitial-zh:${anchor}:${todos.length}`,
-            kind: 'interstitial-zh',
-            sectionAnchor: anchor,
-            title: '确认中文独有提示在新通道（UAT/NEXT）中的摆放位置',
-            details:
-              '中文在原段落之间包含独有提示，而英文新增了 NEXT 通道改写。工具已在当前版（Prod）逐字保留原中文及提示，请确认该提示在 NEXT 候选稿中的位置。',
-            enBefore: gapBaseProse.map(b => b.raw).join('\n\n'),
-            enAfter: gapNewAll
-              .filter(nb => nb.channel === 'next' && !isStructuralAnchorKind(nb.kind))
-              .map(nb => nb.raw)
-              .join('\n\n'),
-            zhCurrent: gapZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n'),
-          })
-        }
-      } else {
-        const isInterstitialMismatch = gapZhProseIndices.length !== gapBaseProseIndices.length
-        const is1To1Prose =
-          !isInterstitialMismatch &&
-          gapBaseProseIndices.length === gapNewProseIndices.length &&
-          gapBaseProseIndices.every((bi, idx) => {
-            const ni = gapNewProseIndices[idx]
-            const zi = gapZhProseIndices[idx]
-            return (
-              baseBlocks[bi].kind === newBlocks[ni].kind &&
-              baseBlocks[bi].kind === zhBlocks[zi].kind
-            )
-          })
+        } else {
+          const isInterstitialMismatch = gapZhProseIndices.length !== effectiveGapBaseProseIndices.length
+          const is1To1Prose =
+            !isInterstitialMismatch &&
+            effectiveGapBaseProseIndices.length === gapNewProseIndices.length &&
+            effectiveGapBaseProseIndices.every((bi, idx) => {
+              const ni = gapNewProseIndices[idx]
+              const zi = gapZhProseIndices[idx]
+              return (
+                baseBlocks[bi].kind === newBlocks[ni].kind &&
+                baseBlocks[bi].kind === zhBlocks[zi].kind
+              )
+            })
 
-        if (is1To1Prose) {
-          const hasGapChannelBoundary = gapNewIndices.some(
-            ni => newBlocks[ni].kind === 'channel-open' || newBlocks[ni].kind === 'channel-close',
-          )
-          const hasZhConflictInGap =
-            zhEdited &&
-            gapBaseProseIndices.some(
-              (bi, idx) => baseBlocks[bi].sha256 !== newBlocks[gapNewProseIndices[idx]].sha256,
+          if (is1To1Prose) {
+            const hasGapChannelBoundary = effectiveGapNewIndices.some(
+              ni => newBlocks[ni].kind === 'channel-open' || newBlocks[ni].kind === 'channel-close',
             )
-          const omitAddedChannelTags = hasGapChannelBoundary && hasZhConflictInGap
+            const hasZhConflictInGap =
+              zhEdited &&
+              effectiveGapBaseProseIndices.some(
+                (bi, idx) => baseBlocks[bi].sha256 !== newBlocks[gapNewProseIndices[idx]].sha256,
+              )
+            const omitAddedChannelTags = hasGapChannelBoundary && hasZhConflictInGap
 
-          let newCursor = 0
-          for (let k = 0; k < gapBaseProseIndices.length; k += 1) {
-            const bi = gapBaseProseIndices[k]
-            const ni = gapNewProseIndices[k]
-            const zi = gapZhProseIndices[k]
-            while (newCursor < gapNewIndices.length && gapNewIndices[newCursor] < ni) {
-              const addedNewBlock = newBlocks[gapNewIndices[newCursor]]
+            let newCursor = 0
+            for (let k = 0; k < effectiveGapBaseProseIndices.length; k += 1) {
+              const bi = effectiveGapBaseProseIndices[k]
+              const ni = gapNewProseIndices[k]
+              const zi = gapZhProseIndices[k]
+              while (newCursor < effectiveGapNewIndices.length && effectiveGapNewIndices[newCursor] < ni) {
+                const addedNewBlock = newBlocks[effectiveGapNewIndices[newCursor]]
+                if (
+                  !(
+                    omitAddedChannelTags &&
+                    (addedNewBlock.kind === 'channel-open' || addedNewBlock.kind === 'channel-close')
+                  )
+                ) {
+                  emitAddedNewBlock(addedNewBlock)
+                }
+                newCursor += 1
+              }
+              newCursor += 1
+
+              const bb = baseBlocks[bi]
+              const nb = newBlocks[ni]
+              const zb = zhBlocks[zi]
+
+              if (bb.sha256 === nb.sha256) {
+                pushEmitted({
+                  id: nextBlockId(),
+                  sectionAnchor: anchor,
+                  status: 'unchanged',
+                  kind: zb.kind,
+                  channel: omitAddedChannelTags ? zb.channel : nb.channel,
+                  baseEn: bb,
+                  newEn: nb,
+                  curZh: zb,
+                  leadingRaw: computeLeadingRaw(zb),
+                })
+              } else if (zhEdited) {
+                const blockId = nextBlockId()
+                pushEmitted({
+                  id: blockId,
+                  sectionAnchor: anchor,
+                  status: 'manual-zh-conflict',
+                  kind: zb.kind,
+                  channel: omitAddedChannelTags ? zb.channel : nb.channel,
+                  baseEn: bb,
+                  newEn: nb,
+                  curZh: zb,
+                  leadingRaw: computeLeadingRaw(zb),
+                  ambiguousReason: 'Section contains human ZH edits overlapping an EN change',
+                })
+                todos.push({
+                  id: `manual-zh-conflict:${blockId}`,
+                  kind: 'manual-zh-conflict',
+                  sectionAnchor: anchor,
+                  blockId,
+                  title: '人工修订与英文更新重叠，已保留中文原文待合并',
+                  details: omitAddedChannelTags
+                    ? '该小节存在人工修订，且对应英文段落同时发生变化并调整了 <NextChannel> 边界。为避免覆盖人工稿或影响现网可见性，已原样保留当前中文原文，请主审确认合并。'
+                    : '该小节存在人工修订，且对应英文段落同时发生变化。为避免覆盖人工稿，已保留当前中文原文，请主审确认合并。',
+                  enBefore: bb.raw,
+                  enAfter: omitAddedChannelTags
+                    ? effectiveGapNewIndices.map(idx => newBlocks[idx].raw).join('\n\n')
+                    : nb.raw,
+                  zhCurrent: zb.raw,
+                })
+              } else {
+                pushEmitted({
+                  id: nextBlockId(),
+                  sectionAnchor: anchor,
+                  status: 'modified',
+                  kind: nb.kind,
+                  channel: nb.channel,
+                  baseEn: bb,
+                  newEn: nb,
+                  curZh: zb,
+                  leadingRaw: computeLeadingRaw(null),
+                })
+              }
+            }
+            while (newCursor < effectiveGapNewIndices.length) {
+              const addedNewBlock = newBlocks[effectiveGapNewIndices[newCursor]]
               if (
                 !(
                   omitAddedChannelTags &&
@@ -906,120 +1073,51 @@ function alignSectionBlocks(options: {
               }
               newCursor += 1
             }
-            newCursor += 1
+          } else {
+            const reasonKind: ReviewTodoKind = isInterstitialMismatch
+              ? 'interstitial-zh'
+              : gapNewProseIndices.length < effectiveGapBaseProseIndices.length
+                ? 'ambiguous-merge'
+                : 'ambiguous-split'
 
-            const bb = baseBlocks[bi]
-            const nb = newBlocks[ni]
-            const zb = zhBlocks[zi]
-
-            if (bb.sha256 === nb.sha256) {
+            const firstBlockId = `sec:${anchor}:b${blockCounter}`
+            for (const zi of gapZhProseIndices) {
+              const zb = zhBlocks[zi]
               pushEmitted({
                 id: nextBlockId(),
                 sectionAnchor: anchor,
-                status: 'unchanged',
+                status: 'ambiguous',
                 kind: zb.kind,
-                channel: omitAddedChannelTags ? zb.channel : nb.channel,
-                baseEn: bb,
-                newEn: nb,
+                channel: zb.channel,
+                baseEn:
+                  effectiveGapBaseProseIndices[0] !== undefined
+                    ? baseBlocks[effectiveGapBaseProseIndices[0]]
+                    : null,
+                newEn: gapNewProseIndices[0] !== undefined ? newBlocks[gapNewProseIndices[0]] : null,
                 curZh: zb,
                 leadingRaw: computeLeadingRaw(zb),
-              })
-            } else if (zhEdited) {
-              const blockId = nextBlockId()
-              pushEmitted({
-                id: blockId,
-                sectionAnchor: anchor,
-                status: 'manual-zh-conflict',
-                kind: zb.kind,
-                channel: omitAddedChannelTags ? zb.channel : nb.channel,
-                baseEn: bb,
-                newEn: nb,
-                curZh: zb,
-                leadingRaw: computeLeadingRaw(zb),
-                ambiguousReason: 'Section contains human ZH edits overlapping an EN change',
-              })
-              todos.push({
-                id: `manual-zh-conflict:${blockId}`,
-                kind: 'manual-zh-conflict',
-                sectionAnchor: anchor,
-                blockId,
-                title: '人工修订与英文更新重叠，已保留中文原文待合并',
-                details: omitAddedChannelTags
-                  ? '该小节存在人工修订，且对应英文段落同时发生变化并调整了 <NextChannel> 边界。为避免覆盖人工稿或影响现网可见性，已原样保留当前中文原文，请主审确认合并。'
-                  : '该小节存在人工修订，且对应英文段落同时发生变化。为避免覆盖人工稿，已保留当前中文原文，请主审确认合并。',
-                enBefore: bb.raw,
-                enAfter: omitAddedChannelTags
-                  ? gapNewIndices.map(idx => newBlocks[idx].raw).join('\n\n')
-                  : nb.raw,
-                zhCurrent: zb.raw,
-              })
-            } else {
-              pushEmitted({
-                id: nextBlockId(),
-                sectionAnchor: anchor,
-                status: 'modified',
-                kind: nb.kind,
-                channel: nb.channel,
-                baseEn: bb,
-                newEn: nb,
-                curZh: zb,
-                leadingRaw: computeLeadingRaw(null),
+                ambiguousReason: reasonKind,
               })
             }
-          }
-          while (newCursor < gapNewIndices.length) {
-            const addedNewBlock = newBlocks[gapNewIndices[newCursor]]
-            if (
-              !(
-                omitAddedChannelTags &&
-                (addedNewBlock.kind === 'channel-open' || addedNewBlock.kind === 'channel-close')
-              )
-            ) {
-              emitAddedNewBlock(addedNewBlock)
-            }
-            newCursor += 1
-          }
-        } else {
-          const reasonKind: ReviewTodoKind = isInterstitialMismatch
-            ? 'interstitial-zh'
-            : gapNewProseIndices.length < gapBaseProseIndices.length
-              ? 'ambiguous-merge'
-              : 'ambiguous-split'
 
-          const firstBlockId = `sec:${anchor}:b${blockCounter}`
-          for (const zi of gapZhProseIndices) {
-            const zb = zhBlocks[zi]
-            pushEmitted({
-              id: nextBlockId(),
+            todos.push({
+              id: `${reasonKind}:${firstBlockId}`,
+              kind: reasonKind,
               sectionAnchor: anchor,
-              status: 'ambiguous',
-              kind: zb.kind,
-              channel: zb.channel,
-              baseEn: gapBaseProseIndices[0] !== undefined ? baseBlocks[gapBaseProseIndices[0]] : null,
-              newEn: gapNewProseIndices[0] !== undefined ? newBlocks[gapNewProseIndices[0]] : null,
-              curZh: zb,
-              leadingRaw: computeLeadingRaw(zb),
-              ambiguousReason: reasonKind,
+              blockId: firstBlockId,
+              title:
+                reasonKind === 'interstitial-zh'
+                  ? '确认中文独有提示或夹层段落的摆放位置'
+                  : reasonKind === 'ambiguous-merge'
+                    ? '英文合并段落，请确认中文合并方式'
+                    : '英文拆分或重组段落，请确认中文对应关系',
+              details:
+                '由于英文存在拆并段或当前区间含中文独有段落，工具已逐字保留原中文正文未改写，请结合改前/改后英文确认调整。',
+              enBefore: effectiveGapBaseProseIndices.map(bi => baseBlocks[bi].raw).join('\n\n'),
+              enAfter: effectiveGapNewIndices.map(ni => newBlocks[ni].raw).join('\n\n'),
+              zhCurrent: gapZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n'),
             })
           }
-
-          todos.push({
-            id: `${reasonKind}:${firstBlockId}`,
-            kind: reasonKind,
-            sectionAnchor: anchor,
-            blockId: firstBlockId,
-            title:
-              reasonKind === 'interstitial-zh'
-                ? '确认中文独有提示或夹层段落的摆放位置'
-                : reasonKind === 'ambiguous-merge'
-                  ? '英文合并段落，请确认中文合并方式'
-                  : '英文拆分或重组段落，请确认中文对应关系',
-            details:
-              '由于英文存在拆并段或当前区间含中文独有段落，工具已逐字保留原中文正文未改写，请结合改前/改后英文确认调整。',
-            enBefore: gapBaseProseIndices.map(bi => baseBlocks[bi].raw).join('\n\n'),
-            enAfter: gapNewIndices.map(ni => newBlocks[ni].raw).join('\n\n'),
-            zhCurrent: gapZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n'),
-          })
         }
       }
     }

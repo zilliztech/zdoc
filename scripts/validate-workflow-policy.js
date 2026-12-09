@@ -717,18 +717,24 @@ function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
       scanStep.env?.ZDOC_DRAFT_LLM_BASE_URL !== "${{ vars.ZDOC_DRAFT_LLM_BASE_URL || vars.TRANSLATION_AGENT_BASE_URL || '' }}" ||
       scanStep.env?.ZDOC_DRAFT_LLM_MODEL !== "${{ vars.ZDOC_DRAFT_LLM_MODEL || vars.TRANSLATION_AGENT_MODEL || '' }}" ||
       scanStep.env?.ZDOC_DRAFT_LLM_API_KEY !== "${{ secrets.ZDOC_DRAFT_LLM_API_KEY || secrets.TRANSLATION_AGENT_API_KEY || '' }}" ||
+      scanStep.env?.OSS_ACCESS_KEY_ID !== "${{ secrets.OSS_ACCESS_KEY_ID || '' }}" ||
+      scanStep.env?.OSS_ACCESS_KEY_SECRET !== "${{ secrets.OSS_ACCESS_KEY_SECRET || '' }}" ||
+      scanStep.env?.OSS_REGION !== "${{ vars.OSS_REGION || '' }}" ||
+      scanStep.env?.OSS_BUCKET !== "${{ vars.OSS_BUCKET || '' }}" ||
+      scanStep.env?.OSS_ENDPOINT !== "${{ vars.OSS_ENDPOINT || '' }}" ||
+      scanStep.env?.ZH_CN_IMAGE_BED_URL !== "${{ vars.ZH_CN_IMAGE_BED_URL || '' }}" ||
       !scanRun.includes('localized-docs schedule') ||
       !scanRun.includes('--root localized-docs/zh-CN/guides') ||
       !scanRun.includes('--base-branch master') ||
       !scanRun.includes('--manual-state-file "$manual_state_file"') ||
       !scanRun.includes('--validation-workflow localized-docs-validate.yml') ||
       scanRun.includes('--no-dispatch-validate')) {
-    fail('must invoke localized-docs schedule targeting master with credential fallbacks, manual dedup state, and localized-docs-validate.yml dispatch enabled')
+    fail('must invoke localized-docs schedule targeting master with credential fallbacks, Aliyun OSS mirroring env, manual dedup state, and localized-docs-validate.yml dispatch enabled')
   }
 
   const digestSerialized = JSON.stringify(jobs.daily_digest || {})
-  if (/\bZDOC_DRAFT_LLM_API_KEY\b|\bTRANSLATION_AGENT_API_KEY\b/.test(digestSerialized)) {
-    fail('must isolate draft LLM secrets out of the daily_digest job')
+  if (/\bZDOC_DRAFT_LLM_API_KEY\b|\bTRANSLATION_AGENT_API_KEY\b|\bOSS_ACCESS_KEY_ID\b|\bOSS_ACCESS_KEY_SECRET\b/.test(digestSerialized)) {
+    fail('must isolate draft LLM and Aliyun OSS secrets out of the daily_digest job')
   }
 
   // 7. Feishu kill switch & secret isolation (only best-effort report-card steps in daily_digest)

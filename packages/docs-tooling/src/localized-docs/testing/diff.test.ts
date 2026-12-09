@@ -969,4 +969,159 @@ Element-level 说明。
     expect(diff.todos.some(t => t.sectionAnchor === 'create-vector-indexes')).toBe(true)
     expect(diff.todos.some(t => t.sectionAnchor === 'create-scalar-indexes')).toBe(true)
   })
+
+  it('does not emit empty <Admonition> shells when an unchanged EN <Admonition> gap was absent from legacy curZh', () => {
+    const baseEn = `# Manage Collections
+
+## Create Schema\\{#create-schema}
+
+Intro sentence.
+
+\`\`\`python
+schema_v1()
+\`\`\`
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Use a colon-separated username and password.
+
+</Admonition>
+`
+    const newEn = `# Manage Collections
+
+## Create Schema\\{#create-schema}
+
+Intro sentence.
+
+\`\`\`python
+schema_v2()
+\`\`\`
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Use a colon-separated username and password.
+
+</Admonition>
+`
+    const curZh = `# 管理 Collection
+
+## 创建 Schema\\{#create-schema}
+
+简介句子。
+
+\`\`\`python
+schema_v1()
+\`\`\`
+`
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    const sec = diff.sections.find(s => s.anchor === 'create-schema')!
+    expect(sec.status).toBe('modified')
+    const addedAdmonitions = sec.blocks.filter(
+      b => b.status === 'added' && b.kind === 'jsx-tag' && b.newEn?.raw.includes('Admonition'),
+    )
+    expect(addedAdmonitions).toHaveLength(0)
+  })
+
+  it('emits both <Admonition> tags and inner prose when EN promotes a <NextChannel action="include"> Admonition absent from curZh', () => {
+    const baseEn = `# Filtering
+
+## Logical operators\\{#logical-operators}
+
+Logical operators combine multiple conditions.
+
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Each condition can use its own eligible index or scan path.
+
+</Admonition>
+
+</NextChannel>
+`
+    const newEn = `# Filtering
+
+## Logical operators\\{#logical-operators}
+
+Logical operators combine multiple conditions.
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Each condition can use its own eligible index or scan path.
+
+</Admonition>
+`
+    const curZh = `# 过滤
+
+## 逻辑操作符\\{#logical-operators}
+
+逻辑操作符用于组合多个条件。
+`
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    const sec = diff.sections.find(s => s.anchor === 'logical-operators')!
+    expect(sec.status).toBe('modified')
+    const added = sec.blocks.filter(b => b.status === 'added')
+    expect(added.map(b => b.kind)).toEqual(['jsx-tag', 'paragraph', 'jsx-tag'])
+    expect(added[0].newEn?.raw).toContain('<Admonition')
+    expect(added[1].newEn?.raw).toContain('Each condition can use its own eligible index')
+    expect(added[2].newEn?.raw).toBe('</Admonition>')
+  })
+
+  it('interleaves added <Admonition> wrapper around an existing second paragraph in place without emitting an empty shell', () => {
+    const baseEn = `# Doc
+
+## Details\\{#details}
+
+First paragraph.
+
+Second paragraph.
+`
+    const newEn = `# Doc
+
+## Details\\{#details}
+
+First paragraph.
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Second paragraph.
+
+</Admonition>
+`
+    const curZh = `# 文档
+
+## 详情\\{#details}
+
+第一段。
+
+第二段。
+`
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    const sec = diff.sections.find(s => s.anchor === 'details')!
+    const bodyKinds = sec.blocks.slice(1).map(b => `${b.status}:${b.kind}`)
+    expect(bodyKinds).toEqual([
+      'unchanged:paragraph',
+      'added:jsx-tag',
+      'unchanged:paragraph',
+      'added:jsx-tag',
+    ])
+  })
 })
