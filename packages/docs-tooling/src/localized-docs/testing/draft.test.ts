@@ -1395,7 +1395,7 @@ publish:
 
     expect(res.status).toBe('drafted')
     if (res.status !== 'drafted') return
-    expect(res.candidateSourceMd).toContain('<Admonition type="info" icon="📘" title="Notes">')
+    expect(res.candidateSourceMd).toContain('<Admonition type="info" icon="📘" title="说明">')
     expect(res.candidateSourceMd).toContain('每个条件都可以使用各自匹配的索引。')
     expect(res.candidateSourceMd).not.toMatch(/<Admonition\b[^>]*>\s*<\/Admonition>/u)
 

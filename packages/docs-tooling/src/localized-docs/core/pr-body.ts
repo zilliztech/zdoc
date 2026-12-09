@@ -365,10 +365,18 @@ export function renderPrBody(input: PrBodyInput): string {
         lines.push('  - 英文改后：（已删除）')
       }
       if (todo.zhCurrent !== undefined && todo.zhCurrent.trim()) {
-        lines.push(formatIndentedEvidence('当前中文', todo.zhCurrent))
+        const currentLabel =
+          todo.autoApplied === 'removed'
+            ? '原中文（已同步删除）'
+            : todo.autoApplied === 'drafted'
+              ? '原中文'
+              : '当前中文'
+        lines.push(formatIndentedEvidence(currentLabel, todo.zhCurrent))
       }
       if (todo.zhCandidate !== undefined && todo.zhCandidate.trim()) {
-        lines.push(formatIndentedEvidence('候选建议', todo.zhCandidate))
+        const candidateLabel =
+          todo.autoApplied === 'drafted' ? '更新后中文（已写入）' : '候选建议'
+        lines.push(formatIndentedEvidence(candidateLabel, todo.zhCandidate))
       }
     }
   }

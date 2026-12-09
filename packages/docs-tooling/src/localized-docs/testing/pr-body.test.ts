@@ -256,4 +256,50 @@ uri = "next"
     expect(md).toContain('  - 英文改后：（已删除）')
     expect(md).toContain('  - 候选建议：`合并后的新译文。`')
   })
+
+  it('uses explicit applied labels when todos have autoApplied drafted or removed', () => {
+    const md = renderPrBody({
+      pageId: 'bitmap-index-type',
+      mode: 'incremental',
+      enBaseVersion: { devCommit: '1'.repeat(40) },
+      enNewVersion: { devCommit: '2'.repeat(40), summary: '仅 Prod 通道更新' },
+      sectionChanges: [],
+      autoChecks: {
+        untouchedBytePreserved: true,
+        codeProtectionPassed: true,
+        localeContractPassed: true,
+        mdxAndChannelPassed: true,
+      },
+      reviewTodos: [
+        {
+          id: 'ambiguous-merge:1',
+          kind: 'ambiguous-merge',
+          sectionAnchor: '__h1__',
+          autoApplied: 'drafted',
+          title: '英文合并段落，工具已自动起草合并译文，请复核',
+          details: '工具已自动起草。',
+          enBefore: 'Old P1\n\nOld P2',
+          enAfter: 'New P1',
+          zhCurrent: '旧中文一\n\n旧中文二',
+          zhCandidate: '更新后的中文。',
+        },
+        {
+          id: 'en-deleted:2',
+          kind: 'en-deleted',
+          sectionAnchor: 'overview',
+          autoApplied: 'removed',
+          title: '英文已清空该小节正文，工具已同步删除原中文正文，请复核',
+          details: '工具已同步删除。',
+          enBefore: 'Old overview',
+          enAfter: '',
+          zhCurrent: '旧概览正文。',
+        },
+      ],
+    })
+
+    expect(md).toContain('  - 原中文：\n    旧中文一')
+    expect(md).toContain('  - 更新后中文（已写入）：`更新后的中文。`')
+    expect(md).toContain('  - 原中文（已同步删除）：`旧概览正文。`')
+    expect(md).not.toContain('候选建议')
+  })
 })
