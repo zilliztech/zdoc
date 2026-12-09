@@ -5,13 +5,7 @@ description: "在 Zilliz Cloud 中使用 `STLSORT` 索引，可以将如 `INT8` 
 
 # STL_SORT
 
-在 Zilliz Cloud 中使用 `STL_SORT` 索引，可以将如 `INT8` 与 `INT16` 这一类数值类字段，`VARCHAR` 字段或 `TIMESTAMPTZ` 字段的中的值按照既定的方式排列，进而强化在上述字段中进行查询时的性能。
-
-如果你频繁需要进行如下查询时，可以考虑使用 `STL_SORT` 索引:
-
-- 使用 `==`、`!=`、`>`、`<`、`>=` 及 `<=` 操作符进行比较操作。
-
-- 使用 `IN` 或 `LIKE` 操作符进行范围过滤。
+`STL_SORT` 会将值按排序顺序存储，以加速值的查找、范围过滤和字符串前缀匹配。
 
 ## 支持的数据类型\{#supported-data-types}
 
@@ -21,29 +15,65 @@ description: "在 Zilliz Cloud 中使用 `STLSORT` 索引，可以将如 `INT8` 
 
 - `TIMESTAMPETZ` 类型。更多详情，可参考[TIMESTAMPTZ 类型](./use-timestamptz-field)。
 
-## 工作原理\{#how-it-works}
+## 概览\{#overview}
 
-在使用 `STL_SORT` 索引时，Zilliz Cloud 按照如下步骤创建索引和加速查询：
+### 过滤加速\{#filter-acceleration}
 
-1. 创建索引
+在字段和类型转换兼容的前提下，`STL_SORT` 索引有助于对以下条件进行求值：
 
-    1. 在插入数据时，Zilliz Cloud 从目标字段中获取该字段的所有值。
+- 等值判断（`==`、`!=`）以及成员关系判断（`in`、`not in`）。
+- 范围：`<`、`<=`、`>`、`>=`，包括 `10 <= price < 50` 等区间。
+- VARCHAR 前缀匹配，例如 `name LIKE "abc%"`。
+- 对符合条件的 JSON 标量路径进行比较。参见 [JSON 过滤](./json-indexing#Supported-filters)。
 
-    1. 然后使用 C++ 中的 [std::sort](https://en.cppreference.com/w/cpp/algorithm/sort.html) 方法对这些值进行排序。
+对于后缀、子串、常规 LIKE 和正则表达式过滤条件，Zilliz Cloud 可以根据索引中存储的字符串对模式进行求值。这可能需要访问大量不同的字符串。有关语法和规划简化信息，请参见 [模式匹配](./pattern-match)。
 
-    1. 每个值都与此所在 Entity 的主键一起存入一个已排序数组中。
+<Admonition type="info" icon="📘" title="说明">
 
-1. 加速查询
+> 这些是索引能力，而非对有效过滤表达式的限制。有关共享的查找约束，请参见 [标量索引](./scalar-index-overview#Filter-execution)。对于 `AND`、`OR`、`NOT` 以及 NULL 判断（`IS NULL`、`IS NOT NULL`），请参见 [基础运算符](./basic-filtering-operators)。
 
-    1. 在查询时，Zilliz Cloud 在上述已排序数组中使用 C++ 的 [std:lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) 和 [std::upper_bound](https://en.cppreference.com/w/cpp/algorithm/upper_bound.html) 方法进行二元查询。
+</Admonition>
 
-    1. 对于大小比较的场景，Zilliz Cloud 能够快速找到所有匹配的值。
+<a id="usage-notes"></a>
+<a id="Usage-notes"></a>
 
-    1. 对于范围比较的场景，Zilliz Cloud 则能迅速定位到范围的起止位置，并返回其间的所有值。
+### 内存注意事项\{#memory-considerations}
 
-    1. 在该字段中包含匹配值的 Entity 主键将被传递到查询执行器进行最终查询结果的组装。
+显式 `STL_SORT` 索引不支持内存映射模式。
 
-上述步骤使得查询复杂度由 **O(n)** 降低到了 **O(logn +m)**，其中 m 是指的匹配 Entity 的数量。
+对于不含 NULL 值的数值和时间戳字段，请使用以下以字节为单位的粗略估算值。`N` 表示 Entity 数量：
+
+| 字段类型 | 估算 |
+| --- | --- |
+| `INT8`, `INT16`, `INT32`, `FLOAT` | `12 * N` |
+| `INT64`, `DOUBLE`, `TIMESTAMPTZ` | `20 * N` |
+| `VARCHAR` | 使用代表性数据实测；已加载内存取决于字符串存储方式、不同取值数量以及 Posting List 容量。 |
+
+将字节数除以 `1024 * 1024` 即可转换为 MiB。一百万个非 NULL 的 INT64 值的主索引结构大约需要 19 MiB。请在加载后测量 VARCHAR 索引：序列化后的索引大小并不包含所有内存中的字符串和 Posting List 分配。
+
+这些粗略估算覆盖了在禁用内存映射情况下已加载索引的内存。请按 Segment 计算，然后对所有已加载 Segment 和副本求和。
+
+<Admonition type="info" icon="📘" title="说明">
+
+> 请为已加载的字段数据、向量索引、Collection 和索引开销以及临时分配预留额外内存。请使用代表性数据和查询进行验证；数组、JSON、旧版索引格式和内存映射需要单独测量。
+
+</Admonition>
+
+<a id="how-it-works"></a>
+<a id="How-it-works"></a>
+
+### STL_SORT 工作原理\{#how-stlsort-works}
+
+<details>
+<summary><strong>查看排序和查找过程</strong></summary>
+
+在构建索引过程中，Zilliz Cloud 会将字段值与 Entity ID 配对，并使用 [std::sort](https://en.cppreference.com/w/cpp/algorithm/sort.html) 按升序排序，然后持久化排序后的数组。
+
+对于等值查询和范围查询，二分查找（[std::lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) 和 [std::upper_bound](https://en.cppreference.com/w/cpp/algorithm/upper_bound.html)）可定位匹配区间。查询执行器会接收该区间内的 Entity ID。
+
+这会将查询复杂度从 **O(n)**（全量扫描）降至 **O(log n + m)**，其中 *m* 是匹配项的数量。
+
+</details>
 
 ## 创建 STL_SORT 索引\{#create-an-stlsort-index}
 
@@ -438,12 +468,4 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
-
-## 注意事项\{#usage-notes}
-
-- **字段类型**：仅支持数值、`VARCHAR` 和 `TIMESTAMPTZ` 类型的字段，更多内容，可查看[布尔与数值类型](./use-number-field)、[字符串类型](./use-string-field)及[TIMESTAMPTZ 类型](./use-timestamptz-field)。
-
-- **参数**：无额外参数。
-
-- **不支持 mmap**：使用 `STL_SORT` 索引的字段不支持卸载到磁盘。
 
