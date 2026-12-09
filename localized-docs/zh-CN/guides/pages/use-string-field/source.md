@@ -336,9 +336,15 @@ export schema="{
 
 ## 设置索引参数\{#set-index-params}
 
-为 VARCHAR 字段设置索引参数是一个可选操作，可以显著提高查询效率。在 Zilliz Cloud 中，索引为向量字段的必选配置；对于标量字段而言为可选配置。
+索引有助于提升搜索和查询性能。在 Zilliz Cloud 中，向量字段必须配置索引，标量字段可选。
 
-以下示例中，我们为名为 `embedding` 的向量字段和名为 `varchar_field1` 的标量字段创建了 `AUTOINDEX` 索引类型，表示 Zilliz Cloud 会自动根据数据类型创建合适的索引。有关更多信息，请参考 [AUTOINDEX](./autoindex-explained)。
+以下示例在向量字段 `embedding` 和标量字段 `varchar_field1` 上创建索引，且均使用 `AUTOINDEX` 索引类型。使用该类型时，Zilliz Cloud 会根据数据类型自动选择最合适的索引。您也可以为每个字段自定义索引类型和参数。详情请参见 [索引详解](./autoindex-explained)。
+
+<Admonition type="info" icon="📘" title="说明">
+
+您还可以创建 `NGRAM` 索引，以加速对 `VARCHAR` 字段的 `LIKE` 过滤。详情请参见 [NGRAM](./ngram-index-type)。
+
+</Admonition>
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
