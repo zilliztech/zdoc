@@ -295,11 +295,9 @@ export schema='{
 
 ## （可选）创建索引参数\{#optional-set-index-parameters}
 
-通过为指定字段创建索引，可以加速针对该字段的搜索。索引决定了 Zilliz Cloud 如何为 Collection 中的数据排序。以下示例中展示了如何通过调整 `metric_type` 和 `index_type` 这两个参数来选择合适的相似度类型和索引类型。
+下面的示例为 Schema 中的字段准备索引定义。请选择与向量字段数据类型兼容的向量索引和度量类型，参见[索引详解](./autoindex-explained)和[相似度度量](./search-metrics-explained)。
 
-在 Zilliz Cloud 中，您可以使用 `AUTOINDEX` 作为向量字段的`index_type`，并按需灵活选择 `COSINE`、 `L2`、 `IP` 作为 `metric_type`。
-
-在上述代码示例中，你需要为向量字段设置索引类型和度量类型。对于标量字段而言，只需要设置索引类型。值得注意的是，向量字段必须创建索引。您可以根据实际情况，有选择地为需要进行搜索加速的标量字段创建索引。
+向量字段在加载前必须创建索引。标量索引是可选的；有关字段兼容性以及显式或自动类型选择，请参见[标量索引](./scalar-index-overview)。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
