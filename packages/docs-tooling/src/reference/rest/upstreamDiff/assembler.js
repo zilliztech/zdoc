@@ -19,7 +19,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const Ajv2020 = require('ajv/dist/2020')
 const {diffDigestOf} = require('./changeSet')
-const {mergeMirrorProse, undescribedNodes} = require('./mirror')
+const {mergeMirrorProse, refTargetOf, mirrorLocalView, undescribedNodes} = require('./mirror')
 const {buildPlacementRecords, validatePlacements, branchLabelsForScope} = require('./branchPlan')
 const {applicableAdjudications} = require('./adjudications')
 
@@ -306,12 +306,21 @@ function mirrorEntry({entry, fragmentDocument, reports = null}) {
     if (!current || typeof current !== 'object') {
         fail('REST_UPSTREAM_ASSEMBLE_MIRROR_LOCUS_MISSING', `${entry.id}: ${context.fieldObjectPath}`)
     }
-    const mergeOptions = entry.preserveLocalScalarConstraints ? {preserveLocalScalarConstraints: true} : {}
-    const value = mergeMirrorProse(entry.change.after, current, mergeOptions)
-    if (reports) reportMissingDescriptions(reports, entry, value, context.fieldObjectPath)
-    // NOTE: preserveLocalScalarConstraints deliberately does NOT ride the
-    // change-set entry — the contract's entry object is closed
-    // (additionalProperties: false) and the applier reads the flag from the
+    // A `$ref` field documents a shared component: merge against the resolved
+    // component so local prose at every node survives, and let the applier write
+    // the merged definition back through the same reference (the field keeps
+    // its `$ref`). Inline fields merge against their own node as before.
+    const refTarget = refTargetOf(fragmentDocument, current)
+    const mergeLocal = mirrorLocalView(fragmentDocument, current)
+    const mergeOptions = {
+        ...(entry.preserveLocalScalarConstraints ? {preserveLocalScalarConstraints: true} : {}),
+        ...(entry.preserveLocalRequired ? {preserveLocalRequired: true} : {}),
+    }
+    const value = mergeMirrorProse(entry.change.after, mergeLocal, mergeOptions)
+    if (reports) reportMissingDescriptions(reports, entry, value, refTarget ? refTarget.pointer : context.fieldObjectPath)
+    // NOTE: preserveLocalScalarConstraints / preserveLocalRequired deliberately
+    // do NOT ride the change-set entry — the contract's entry object is closed
+    // (additionalProperties: false) and the applier reads the flags from the
     // cited diff entry, so a change-set copy would be dead weight that Ajv
     // rejects. The diffDigest binding keeps the two documents in lockstep.
     const mirror = {diffEntryId: entry.id, kind: 'mirror', targetFragment: entry.fragment,

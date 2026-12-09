@@ -464,13 +464,13 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "任务信息。"
+                              "description": "响应负载，包含迁移任务的 ID。"
                             },
                             "ja-JP": {
-                              "description": "Job の情報。"
+                              "description": "移行ジョブの ID を含むレスポンスペイロード。"
                             }
                           },
-                          "description": "Response payload carrying details of the resulting import task, such as the import job ID or the progress of the import task."
+                          "description": "Response payload containing the ID of the migration job."
                         }
                       },
                       "description": "A successful response body for the migration to an existing cluster, provided in one of several possible shapes.",
@@ -904,13 +904,13 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "目标集群和迁移任务信息。"
+                              "description": "响应负载，包含目标集群的 ID、其管理员凭据以及迁移任务的 ID。"
                             },
                             "ja-JP": {
-                              "description": "移行先 cluster と移行 job の情報。"
+                              "description": "宛先クラスターの ID、管理者認証情報、および移行ジョブの ID を含むレスポンスペイロード。"
                             }
                           },
-                          "description": "Response payload, an object containing the import job ID or the progress of the import task."
+                          "description": "Response payload containing the ID of the destination cluster, its admin credentials, and the ID of the migration job."
                         }
                       },
                       "description": "One of the possible response bodies this operation can return.",

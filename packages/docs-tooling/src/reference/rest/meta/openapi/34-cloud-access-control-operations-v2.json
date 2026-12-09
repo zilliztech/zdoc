@@ -49,7 +49,7 @@
             "name": "roleType",
             "in": "query",
             "required": true,
-            "description": "The role scope to filter by.",
+            "description": "The role scope to filter by: `org` or `project`.",
             "schema": {
               "type": "string",
               "enum": [
@@ -60,10 +60,10 @@
             "example": "org",
             "x-i18n": {
               "zh-CN": {
-                "description": "要筛选的角色作用域。"
+                "description": "用于筛选的角色范围：`org` 或 `project`。"
               },
               "ja-JP": {
-                "description": "フィルタリングするロールのスコープ。"
+                "description": "フィルタリングするロールスコープ：`org` または `project`。"
               }
             }
           },
@@ -71,17 +71,17 @@
             "name": "projectId",
             "in": "query",
             "required": false,
-            "description": "The project ID used to filter roles.",
+            "description": "The project ID used to filter roles. Required when `roleType` is `project`.",
             "schema": {
               "type": "string"
             },
             "example": "proj-xxxxxxxx",
             "x-i18n": {
               "zh-CN": {
-                "description": "用于筛选角色的项目 ID。"
+                "description": "用于筛选角色的项目 ID。当 `roleType` 为 `project` 时必填。"
               },
               "ja-JP": {
-                "description": "ロールのフィルタリングに使用するプロジェクト ID。"
+                "description": "ロールのフィルタリングに使用するプロジェクト ID。`roleType` が `project` の場合は必須です。"
               }
             }
           },
@@ -1136,7 +1136,7 @@
     "/v2/roles/{roleId}/principals": {
       "get": {
         "summary": "List Cloud Role Principals",
-        "description": "Lists users, groups, and API keys directly bound to a Cloud ACL role.",
+        "description": "Lists users, groups, and service accounts directly bound to a Cloud ACL role.",
         "tags": [
           "Cloud Access Control Operations (V2)"
         ],
@@ -1391,11 +1391,11 @@
         "x-i18n": {
           "zh-CN": {
             "summary": "列出 Cloud 角色主体",
-            "description": "列出直接绑定到 Cloud ACL 角色的用户、群组和 API Key。"
+            "description": "列出直接绑定到 Cloud ACL 角色的用户、用户组和 Service Account。"
           },
           "ja-JP": {
             "summary": "Cloud ロールのプリンシパルの一覧表示",
-            "description": "Cloud ACL ロールに直接バインドされたユーザー、グループ、API key を一覧表示します。"
+            "description": "Cloud ACL ロールに直接バインドされているユーザー、グループ、Service Account を一覧表示します。"
           }
         }
       }
@@ -4194,99 +4194,13 @@
           }
         }
       },
-      "RolePrincipal": {
-        "type": "object",
-        "properties": {
-          "principalType": {
-            "type": "string",
-            "enum": [
-              "user",
-              "group",
-              "apikey"
-            ],
-            "description": "The principal type.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "主体类型。"
-              },
-              "ja-JP": {
-                "description": "プリンシパルのタイプ。"
-              }
-            }
-          },
-          "principalId": {
-            "type": "string",
-            "description": "The principal identifier. For `user` type, this is the user ID (e.g., `usr-xxxxxxxxxxxxxxxxxxxxxx`). For `apikey` type, this is the API key ID (64-character hex string). For `group` type, this is the group ID.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "主体标识符。`user` 类型为用户 ID（如 `usr-xxxxxxxxxxxxxxxxxxxxxx`）；`apikey` 类型为 API Key ID（64 位十六进制字符串）；`group` 类型为群组 ID。"
-              },
-              "ja-JP": {
-                "description": "プリンシパル識別子。`user` タイプの場合はユーザー ID(`usr-xxxxxxxxxxxxxxxxxxxxxx` など)、`apikey` タイプの場合は API key ID(64 文字の 16 進文字列)、`group` タイプの場合はグループ ID です。"
-              }
-            }
-          },
-          "principalName": {
-            "type": "string",
-            "description": "The display name of the principal.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "主体显示名称。"
-              },
-              "ja-JP": {
-                "description": "プリンシパルの表示名。"
-              }
-            }
-          },
-          "assignedBy": {
-            "type": "string",
-            "description": "The display name of the assigning user, or a raw non-user value such as `system`.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "授予者的用户显示名称；非用户授予者返回类似 `system` 的原始值。"
-              },
-              "ja-JP": {
-                "description": "割り当てたユーザーの表示名、または `system` などの非ユーザーの生の値。"
-              }
-            }
-          },
-          "assignedAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "The assignment time in UTC ISO 8601 format.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "授予时间，采用 UTC ISO 8601 格式。"
-              },
-              "ja-JP": {
-                "description": "UTC ISO 8601 形式の割り当て時刻。"
-              }
-            }
-          }
-        },
-        "required": [
-          "principalType",
-          "principalId",
-          "principalName",
-          "assignedBy",
-          "assignedAt"
-        ],
-        "description": "A principal assigned to a role, including its `principalType`, `principalId`, `principalName`, and assignment metadata `assignedBy` and `assignedAt`.",
-        "x-i18n": {
-          "zh-CN": {
-            "description": "分配给角色的主体，包含 `principalType`、`principalId`、`principalName`，以及分配元数据 `assignedBy` 和 `assignedAt`。"
-          },
-          "ja-JP": {
-            "description": "ロールに割り当てられたプリンシパルで、`principalType`、`principalId`、`principalName`、および割り当てメタデータ `assignedBy` と `assignedAt` を含みます。"
-          }
-        }
-      },
       "PagedRolePrincipals": {
         "type": "object",
+        "description": "A paginated list of role principals with the total `count`, the `currentPage`, the `pageSize`, and the `principals` on this page.",
         "properties": {
           "count": {
             "type": "integer",
-            "minimum": 0,
+            "format": "int64",
             "description": "The total number of matching items.",
             "x-i18n": {
               "zh-CN": {
@@ -4295,11 +4209,12 @@
               "ja-JP": {
                 "description": "一致する項目の総数。"
               }
-            }
+            },
+            "minimum": 0
           },
           "currentPage": {
             "type": "integer",
-            "minimum": 1,
+            "format": "int32",
             "description": "The current page number.",
             "x-i18n": {
               "zh-CN": {
@@ -4308,11 +4223,12 @@
               "ja-JP": {
                 "description": "現在のページ番号。"
               }
-            }
+            },
+            "minimum": 1
           },
           "pageSize": {
             "type": "integer",
-            "minimum": 1,
+            "format": "int32",
             "description": "The requested page size.",
             "x-i18n": {
               "zh-CN": {
@@ -4321,14 +4237,102 @@
               "ja-JP": {
                 "description": "要求されたページサイズ。"
               }
-            }
+            },
+            "minimum": 1
           },
           "principals": {
             "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RolePrincipal"
-            },
             "description": "The principals returned on this page.",
+            "items": {
+              "type": "object",
+              "description": "A principal assigned to a role, including its `principalType`, `principalId`, `principalName`, and assignment metadata `assignedBy` and `assignedAt`.",
+              "properties": {
+                "principalType": {
+                  "type": "string",
+                  "description": "The principal type: `user`, `group`, or `service_account` after the Service Account migration; `apikey` replaces `service_account` before migration.",
+                  "example": "user",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "主体类型：Service Account 迁移后为 `user`、`group` 或 `service_account`；迁移前以 `apikey` 代替 `service_account`。"
+                    },
+                    "ja-JP": {
+                      "description": "プリンシパルのタイプ。Service Account 移行後は `user`、`group`、`service_account` のいずれかで、移行前は `service_account` の代わりに `apikey` が返されます。"
+                    }
+                  },
+                  "enum": [
+                    "user",
+                    "group",
+                    "service_account"
+                  ]
+                },
+                "principalId": {
+                  "type": "string",
+                  "description": "The principal identifier: the user ID for `user`, the group ID for `group`, and the Service Account ID (`sa-...`) for `service_account`. Legacy `apikey` principals return the short key ID (`key-...`).",
+                  "example": "usr-xxxxxxxxxxxxxx",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "主体标识符：`user` 为用户 ID，`group` 为用户组 ID，`service_account` 为 Service Account ID（`sa-...`）。迁移前的 `apikey` 主体返回短 Key ID（`key-...`）。"
+                    },
+                    "ja-JP": {
+                      "description": "プリンシパル識別子：`user` はユーザー ID、`group` はグループ ID、`service_account` は Service Account ID（`sa-...`）です。移行前の `apikey` プリンシパルは短い Key ID（`key-...`）を返します。"
+                    }
+                  }
+                },
+                "principalName": {
+                  "type": "string",
+                  "description": "The display name of the principal.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "主体显示名称。"
+                    },
+                    "ja-JP": {
+                      "description": "プリンシパルの表示名。"
+                    }
+                  }
+                },
+                "assignedBy": {
+                  "type": "string",
+                  "description": "The display name of the assigning user, or a raw non-user value such as `system`.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "授予者的用户显示名称；非用户授予者返回类似 `system` 的原始值。"
+                    },
+                    "ja-JP": {
+                      "description": "割り当てたユーザーの表示名、または `system` などの非ユーザーの生の値。"
+                    }
+                  }
+                },
+                "assignedAt": {
+                  "type": "string",
+                  "description": "The assignment time in UTC ISO 8601 format.",
+                  "example": "2026-06-21T00:00:00Z",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "授予时间，采用 UTC ISO 8601 格式。"
+                    },
+                    "ja-JP": {
+                      "description": "UTC ISO 8601 形式の割り当て時刻。"
+                    }
+                  },
+                  "format": "date-time"
+                }
+              },
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "分配给角色的主体，包含 `principalType`、`principalId`、`principalName`，以及分配元数据 `assignedBy` 和 `assignedAt`。"
+                },
+                "ja-JP": {
+                  "description": "ロールに割り当てられたプリンシパルで、`principalType`、`principalId`、`principalName`、および割り当てメタデータ `assignedBy` と `assignedAt` を含みます。"
+                }
+              },
+              "required": [
+                "principalType",
+                "principalId",
+                "principalName",
+                "assignedBy",
+                "assignedAt"
+              ]
+            },
             "x-i18n": {
               "zh-CN": {
                 "description": "当前页面返回的主体。"
@@ -4339,13 +4343,6 @@
             }
           }
         },
-        "required": [
-          "count",
-          "currentPage",
-          "pageSize",
-          "principals"
-        ],
-        "description": "A paginated list of role principals with the total `count`, the `currentPage`, the `pageSize`, and the `principals` on this page.",
         "x-i18n": {
           "zh-CN": {
             "description": "分页的角色主体列表，包含总数 `count`、`currentPage`、`pageSize` 以及当前页的 `principals`。"
@@ -4353,7 +4350,13 @@
           "ja-JP": {
             "description": "ページ分割されたロールプリンシパル一覧で、総数 `count`、`currentPage`、`pageSize`、およびこのページの `principals` を含みます。"
           }
-        }
+        },
+        "required": [
+          "count",
+          "currentPage",
+          "pageSize",
+          "principals"
+        ]
       },
       "GroupSummary": {
         "type": "object",

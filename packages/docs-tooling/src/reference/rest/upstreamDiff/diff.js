@@ -1,7 +1,7 @@
 const {isDeepStrictEqual} = require('node:util')
 const {attachLifecycleSuggestion, assertLifecycleSource, parseTrack} = require('./lifecycle')
 const {applicableAdjudications, canonicalKey} = require('./adjudications')
-const {comparisonProjection, resolveSchemaDeep, resolveSchemaDeepSafe, pruneSiblingCoveredOmissions, droppedLocalFieldPaths, droppedLocalKeys, relaxedRequiredMembers, overlayOpaque, stripOpaqueMarkers, harvestUpstreamComments, harvestUpstreamValidation} = require('./mirror')
+const {comparisonProjection, resolveSchemaDeep, resolveSchemaDeepSafe, pruneSiblingCoveredOmissions, droppedLocalFieldPaths, droppedLocalKeys, relaxedRequiredMembers, silentRequiredMembers, stripLocalOnlyTruth, overlayOpaque, stripOpaqueMarkers, harvestUpstreamComments, harvestUpstreamValidation} = require('./mirror')
 
 // Branch-aware diff between a pinned upstream spec and the zdoc fragments.
 // Truth assignment (2026-10-30 merge model): STRUCTURE follows upstream
@@ -444,17 +444,24 @@ function diffSchemaPair(context) {
         const comparableUpstream = mirrorPair.comparableUpstream
         const localView = mirrorPair.resolvedLocal
         const mirrorProjection = schema => comparisonProjection(schema, {structureOnly: context.structureOnly})
-        if (!isDeepStrictEqual(mirrorProjection(localView), mirrorProjection(comparableUpstream))) {
+        // Local-only required arrays and constraint keys the upstream node does
+        // not state are preserved by the merge, so they are not differences:
+        // strip them from the equality view or the same mirror would be
+        // proposed on every round. An upstream statement that is present still
+        // compares normally.
+        const comparisonLocal = mirrorPair.unresolvableSubtree ? localView : stripLocalOnlyTruth(comparableUpstream, localView)
+        if (!isDeepStrictEqual(mirrorProjection(comparisonLocal), mirrorProjection(comparableUpstream))) {
             const localHadRequired = Array.isArray(fragmentRequired) && fragmentRequired.includes(name)
             const requiredMembership = upstreamRequired === null ? null : upstreamRequired.includes(name)
             // A flagged entry writes nothing (the assembler diverts it to the
             // human-review list), so it retires nothing either: the retirement
             // walkers only run for entries that will actually mirror.
+            const silentRequired = mirrorPair.unresolvableSubtree ? [] : silentRequiredMembers(comparableUpstream, localView)
+            const silentConstraints = mirrorPair.unresolvableSubtree ? [] : droppedLocalKeys(comparableUpstream, localView)
             const droppedLocalFields = mirrorPair.unresolvableSubtree ? [] : [
                 ...droppedLocalFieldPaths(comparableUpstream, localView),
-                // structure-only keeps these keys, so they are not retired
-                ...(context.structureOnly ? [] : droppedLocalKeys(comparableUpstream, localView)),
-                // a nested required member the upstream dropped is a relaxation
+                // a nested required member the upstream explicitly drops is a
+                // relaxation; untouched-upstream members stay (silence)
                 ...relaxedRequiredMembers(comparableUpstream, localView),
             ]
             const nestedRelaxation = mirrorPair.unresolvableSubtree ? [] : relaxedRequiredMembers(comparableUpstream, localView)
@@ -463,13 +470,15 @@ function diffSchemaPair(context) {
                 ...(mirrorPair.upstreamComments && Object.keys(mirrorPair.upstreamComments).length > 0 ? {upstreamComments: mirrorPair.upstreamComments} : {}),
                 requiredMembership,
                 ...(mirrorPair.unresolvableSubtree ? {unresolvableSubtree: true} : {}),
-                ...(context.structureOnly ? {preserveLocalScalarConstraints: true} : {}),
+                ...(context.structureOnly || silentConstraints.length > 0 ? {preserveLocalScalarConstraints: true} : {}),
+                ...(silentRequired.length > 0 ? {preserveLocalRequired: true} : {}),
                 droppedLocalFields,
                 evidence: context.upstreamEvidencePath,
-                // Retiring a fragment-side required member on upstream say-so
-                // stays the "suspected generator loss" class (decision 9):
-                // mirror applies it only with an explicit override — at the
-                // top level and anywhere in the mirrored subtree.
+                // Retiring a fragment-side required member on an explicit
+                // upstream statement stays the "suspected generator loss" class
+                // (decision 9): mirror applies it only with an explicit
+                // override — at the top level and anywhere in the mirrored
+                // subtree.
                 requiresConfirmation: requiredMembership === false && localHadRequired
                     ? 'required-relaxation'
                     : nestedRelaxation.length > 0

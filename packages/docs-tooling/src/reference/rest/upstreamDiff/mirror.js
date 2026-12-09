@@ -402,14 +402,142 @@ function mergeMirrorProse(upstreamNode, localNode, options = {}) {
             result[key] = value
             continue
         }
-        // Structure-only sources cannot see scalar constraints (the extractor
-        // vocabulary has no maxLength/enum/...), so "absent upstream" there
-        // means unseen, not deleted: keep the fragment's extrapolated values.
+        // A constraint the upstream node does not state is not a deletion: an
+        // absent `enum`/`maxLength`/`required` means the generator said nothing
+        // about it, not that the API has none. Structure-only sources cannot
+        // speak to scalar constraints at all; a spec-file source may simply
+        // omit them per field (springdoc emits no `required` for a DTO without
+        // @NotNull, and no `enum` unless the field carries @SchemaEnum). Keep
+        // the fragment's value in both cases — an explicit upstream statement
+        // still wins because it is already in `result`.
         if (options.preserveLocalScalarConstraints && key !== 'type' && SCALAR_CONSTRAINT_KEYS.has(key)) {
             result[key] = value
+            continue
+        }
+        if (options.preserveLocalRequired && key === 'required' && Array.isArray(value)) {
+            // A member whose property this same mirror retires must not
+            // survive: `required ⊆ properties` is a schema invariant, and the
+            // comparison strips the silent array, so a phantom member would
+            // never be reported again.
+            if (!isPlainObject(result.properties)) {
+                // Keep it verbatim only when the local node also stated no
+                // properties; otherwise every property the array could name
+                // was retired by this mirror (a property-less upstream node).
+                if (!isPlainObject(local.properties)) result[key] = value
+                continue
+            }
+            const surviving = value.filter(member => Object.hasOwn(result.properties, member))
+            if (surviving.length > 0) result[key] = surviving
         }
     }
     return result
+}
+
+// Pair a combinator member with its counterpart the same way mergeMirrorProse
+// does: by x-tab-label when both sides carry one, positionally otherwise. The
+// silence walkers must pair exactly like the merge, or a reordered combinator
+// would strip/keep a different member than the one the mirror rewrites.
+function pairedMember(member, candidates, index) {
+    const label = isPlainObject(member) && typeof member['x-tab-label'] === 'string' ? member['x-tab-label'] : null
+    if (label !== null) {
+        const byLabel = candidates.find(candidate => isPlainObject(candidate) && candidate['x-tab-label'] === label)
+        if (byLabel) return byLabel
+    }
+    return candidates[index]
+}
+
+// Local `required` arrays (and local-only scalar-constraint keys) that the
+// upstream counterpart does not state, at any depth of the paired subtree. The
+// comparison strips exactly these before mirroring: they are preserved by the
+// merge, so leaving them in the equality view would re-propose the same mirror
+// on every run.
+function stripLocalOnlyTruth(upstreamNode, localNode) {
+    const walk = (upstream, local) => {
+        if (!isPlainObject(local) || !isPlainObject(upstream)) return local
+        const result = {}
+        for (const [key, child] of Object.entries(local)) {
+            if (key === 'required' && Array.isArray(child) && !Array.isArray(upstream.required)) continue
+            if (key !== 'type' && SCALAR_CONSTRAINT_KEYS.has(key) && !(key in upstream)) continue
+            if (key === 'properties' && isPlainObject(child) && isPlainObject(upstream.properties)) {
+                result[key] = Object.fromEntries(Object.entries(child).map(([name, property]) => [
+                    name,
+                    isPlainObject(upstream.properties[name]) ? walk(upstream.properties[name], property) : property,
+                ]))
+                continue
+            }
+            if (key === 'items' && isPlainObject(child) && isPlainObject(upstream.items)) {
+                result[key] = walk(upstream.items, child)
+                continue
+            }
+            if ((key === 'oneOf' || key === 'anyOf') && Array.isArray(child) && Array.isArray(upstream[key])) {
+                result[key] = child.map((member, index) => {
+                    const counterpart = pairedMember(member, upstream[key], index)
+                    return isPlainObject(counterpart) ? walk(counterpart, member) : member
+                })
+                continue
+            }
+            result[key] = child
+        }
+        return result
+    }
+    return walk(upstreamNode, localNode)
+}
+
+// Local-only required members the merge preserves when the upstream node is
+// silent. Used to decide the mirror entry's preserveLocalRequired flag.
+function silentRequiredMembers(upstreamNode, localNode, prefix = '') {
+    const silent = []
+    const walk = (upstream, local, path) => {
+        if (!isPlainObject(local) || !isPlainObject(upstream)) return
+        if (Array.isArray(local.required) && !Array.isArray(upstream.required)) silent.push(path || '(root)')
+        if (isPlainObject(local.properties) && isPlainObject(upstream.properties)) {
+            for (const [name, child] of Object.entries(local.properties)) {
+                if (!isPlainObject(upstream.properties[name])) continue
+                walk(upstream.properties[name], child, path ? `${path}.${name}` : name)
+            }
+        }
+        if (isPlainObject(local.items) && isPlainObject(upstream.items)) walk(upstream.items, local.items, path ? `${path}[]` : '[]')
+        for (const combinator of ['oneOf', 'anyOf']) {
+            if (!Array.isArray(local[combinator]) || !Array.isArray(upstream[combinator])) continue
+            local[combinator].forEach((member, index) => {
+                const counterpart = pairedMember(member, upstream[combinator], index)
+                if (isPlainObject(counterpart)) walk(counterpart, member, path ? `${path}/${index}` : `/${index}`)
+            })
+        }
+    }
+    walk(upstreamNode, localNode, prefix)
+    return silent
+}
+
+// A field whose value is a plain `{$ref: '#/components/schemas/X'}` documents a
+// shared component: the mirror writes the component definition (the field keeps
+// its reference) and the prose merge must read the resolved component, not the
+// bare ref node. Returns the JSON pointer, the parent/leaf to write, and the
+// target node; null for inline nodes and for refs with sibling keys.
+function refTargetOf(document, node) {
+    if (!isPlainObject(node) || typeof node.$ref !== 'string' || !node.$ref.startsWith('#/')) return null
+    if (Object.keys(node).length !== 1) return null
+    const tokens = node.$ref.slice(2).split('/').map(token => token.replace(/~1/g, '/').replace(/~0/g, '~'))
+    let parent = document
+    for (const token of tokens.slice(0, -1)) parent = parent?.[token]
+    const leaf = tokens[tokens.length - 1]
+    const target = parent?.[leaf]
+    if (!isPlainObject(target) || Array.isArray(target)) return null
+    const pointer = `/${tokens.map(token => String(token).replace(/~/g, '~0').replace(/\//g, '~1')).join('/')}`
+    return {pointer, parent, leaf, node: target}
+}
+
+// The local side of the mirror merge: a `$ref` field is deep-resolved so local
+// prose at every component node survives; cyclic local components (no finite
+// inlined form) fall back to the raw node — the merge then keeps upstream prose
+// at those nodes instead of failing the whole refresh.
+function mirrorLocalView(document, node) {
+    if (!refTargetOf(document, node)) return node
+    try {
+        return resolveSchemaDeep(document, node)
+    } catch {
+        return node
+    }
 }
 
 // Property-name paths that exist in the local subtree but not upstream — the
@@ -438,7 +566,10 @@ function droppedLocalFieldPaths(upstreamNode, localNode, prefix = '') {
         for (const combinator of ['oneOf', 'anyOf']) {
             if (!Array.isArray(local[combinator])) continue
             const upstreamMembers = Array.isArray(upstream[combinator]) ? upstream[combinator] : []
-            local[combinator].forEach((member, index) => walk(upstreamMembers[index] ?? {}, member, path))
+            local[combinator].forEach((member, index) => {
+                const counterpart = pairedMember(member, upstreamMembers, index)
+                walk(isPlainObject(counterpart) ? counterpart : {}, member, path)
+            })
         }
     }
     walk(upstreamNode, localNode, prefix)
@@ -473,7 +604,8 @@ function droppedLocalKeys(upstreamNode, localNode, prefix = '') {
         for (const combinator of ['oneOf', 'anyOf']) {
             if (!Array.isArray(local[combinator]) || !Array.isArray(upstream[combinator])) continue
             local[combinator].forEach((member, index) => {
-                if (isPlainObject(upstream[combinator][index])) walk(upstream[combinator][index], member, `${path}/${index}`)
+                const counterpart = pairedMember(member, upstream[combinator], index)
+                if (isPlainObject(counterpart)) walk(counterpart, member, `${path}/${index}`)
             })
         }
     }
@@ -482,15 +614,18 @@ function droppedLocalKeys(upstreamNode, localNode, prefix = '') {
 }
 
 // Required members the local subtree requires at NESTED nodes that the upstream
-// subtree does not — a mirror would silently relax them (decision 9's
-// suspected-generator-loss class). The top-level membership is handled by the
-// diff's requiredMembership; this walker covers everything beneath it.
+// subtree explicitly drops — a mirror would relax them (decision 9's
+// suspected-generator-loss class). An upstream node with NO `required` array
+// has said nothing about membership; that is silence, not a relaxation, and the
+// merge preserves the fragment's array (see preserveLocalRequired and
+// stripLocalOnlyTruth). The top-level membership is handled by the diff's
+// requiredMembership; this walker covers everything beneath it.
 function relaxedRequiredMembers(upstreamNode, localNode, prefix = '') {
     const relaxed = []
     const walk = (upstream, local, path) => {
         if (!isPlainObject(local) || !isPlainObject(upstream)) return
-        if (Array.isArray(local.required)) {
-            const upstreamMembers = Array.isArray(upstream.required) ? upstream.required : []
+        if (Array.isArray(local.required) && Array.isArray(upstream.required)) {
+            const upstreamMembers = upstream.required
             for (const member of local.required) {
                 if (typeof member === 'string' && !upstreamMembers.includes(member)) {
                     relaxed.push(path ? `${path}(${member})` : member)
@@ -507,7 +642,8 @@ function relaxedRequiredMembers(upstreamNode, localNode, prefix = '') {
         for (const combinator of ['oneOf', 'anyOf']) {
             if (!Array.isArray(local[combinator]) || !Array.isArray(upstream[combinator])) continue
             local[combinator].forEach((member, index) => {
-                if (isPlainObject(upstream[combinator][index])) walk(upstream[combinator][index], member, `${path}/${index}`)
+                const counterpart = pairedMember(member, upstream[combinator], index)
+                if (isPlainObject(counterpart)) walk(counterpart, member, `${path}/${index}`)
             })
         }
     }
@@ -589,8 +725,10 @@ function isTranslationSuperset(expectedNode, valueNode) {
 }
 
 function assertMirrorValueBound(entry, cited, currentSubtree) {
-    const expected = mergeMirrorProse(cited.change.after, currentSubtree,
-        cited.preserveLocalScalarConstraints ? {preserveLocalScalarConstraints: true} : {})
+    const expected = mergeMirrorProse(cited.change.after, currentSubtree, {
+        ...(cited.preserveLocalScalarConstraints ? {preserveLocalScalarConstraints: true} : {}),
+        ...(cited.preserveLocalRequired ? {preserveLocalRequired: true} : {}),
+    })
     if (!mirrorValueMatches(expected, entry.value)) {
         fail('REST_UPSTREAM_APPLY_VALUE_UNBOUND', `${entry.diffEntryId}: mirror value differs from the recomputed upstream-structure/local-prose merge; mirrors are assembled, never hand-written`)
     }
@@ -773,4 +911,4 @@ function harvestUpstreamValidation(node) {
     return lines
 }
 
-module.exports = {apiProjection, comparisonProjection, resolveSchemaDeep, resolveSchemaDeepSafe, pruneSiblingCoveredOmissions, mergeMirrorProse, droppedLocalFieldPaths, droppedLocalKeys, relaxedRequiredMembers, stripScalarConstraints, overlayOpaque, stripOpaqueMarkers, harvestUpstreamComments, harvestUpstreamValidation, assertMirrorValueBound, mirrorValueMatches, isDocOwnedKey, proseNodes, undescribedNodes, hasDescription, isTranslationComplete, assertSchemaShape}
+module.exports = {apiProjection, comparisonProjection, resolveSchemaDeep, resolveSchemaDeepSafe, pruneSiblingCoveredOmissions, mergeMirrorProse, refTargetOf, mirrorLocalView, droppedLocalFieldPaths, droppedLocalKeys, relaxedRequiredMembers, silentRequiredMembers, stripLocalOnlyTruth, stripScalarConstraints, overlayOpaque, stripOpaqueMarkers, harvestUpstreamComments, harvestUpstreamValidation, assertMirrorValueBound, mirrorValueMatches, isDocOwnedKey, proseNodes, undescribedNodes, hasDescription, isTranslationComplete, assertSchemaShape}
