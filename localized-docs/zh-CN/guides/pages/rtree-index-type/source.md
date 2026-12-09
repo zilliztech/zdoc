@@ -9,29 +9,39 @@ RTREE 索引是一种基于树形结构的数据索引方式，用于加速 Zill
 
 如果你的 Collection 存储了点（Point）、线（Line）或多边形（Polygon）等以 [Well-known text (WKT)](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry) 格式表示的几何对象，并希望提升空间过滤性能，那么 RTREE 是理想的选择。
 
-## 工作原理\{#how-it-works}
+### RTREE 的工作原理\{#how-rtree-works}
 
-Zilliz Cloud 使用 RTREE 索引以高效地组织和过滤几何数据，主要分为两个阶段：
+<a id="phase-1-build-the-index"></a>
+<a id="Phase-1-Build-the-index"></a>
+<a id="phase-2-accelerate-queries"></a>
+<a id="Phase-2-Accelerate-queries"></a>
 
-### 阶段 1：构建索引\{#phase-1-build-the-index}
+<details>
+<summary><strong>查看构建与查询过程</strong></summary>
 
-1. **创建叶子节点**：为每个几何对象计算其最小外包矩形（MBR，Minimum Bounding Rectangle），即能完全包围该对象的最小矩形，并将其作为叶子节点存储。
+Zilliz Cloud 使用 `RTREE` 索引来高效地组织和筛选几何数据，整个过程分为两个阶段：
 
-1. **分组形成更大的矩形框**：将相邻的叶子节点聚类，并为每一组计算新的 MBR，形成内部节点。例如，分组 B 包含 D 和 E；分组 C 包含 F 和 G。
+**阶段 1：构建索引**
 
-1. **添加根节点**：为所有内部节点添加一个根节点，其 MBR 覆盖所有下属分组，从而形成一个**高度平衡的树结构**。
+1. **创建叶子节点：**对于每个几何对象，计算其 [最小边界矩形](https://en.wikipedia.org/wiki/Minimum_bounding_rectangle)（MBR），即完全包含该对象的最小矩形，并将其存储为叶子节点。
 
-![Y6VnwP4xQhQRnubMswfc9suBnyf](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/Y6VnwP4xQhQRnubMswfc9suBnyf.png)
+1. **分组为更大的边界框：**将附近的叶子节点聚合在一起，并为每个组包裹一个新的 MBR，从而形成内部节点。例如，组 **B** 包含 **D** 和 **E**；组 **C** 包含 **F** 和 **G**。
 
-### 阶段 2：加速查询\{#phase-2-accelerate-queries}
+1. **添加根节点：**添加一个 MBR 覆盖所有内部分组的根节点，从而形成一棵高度平衡的树结构。
 
-1. **生成查询 MBR**：为查询中使用的几何对象计算其 MBR。
+![Retree 的工作原理](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/shared/3c531355142535757c91cd396b45f80beb23425dd634f801adf07460bf9d3a54.png)
 
-1. **剪枝操作**：从根节点开始，将查询 MBR 与每个内部节点的 MBR 进行比较，跳过所有与查询 MBR 不相交的分支。
+**阶段 2：加速查询**
 
-1. **收集候选节点**：进入相交的分支，收集可能匹配的叶子节点。
+1. **构造查询 MBR：**计算查询几何对象的 MBR。
 
-1. **精确匹配**：对候选节点执行精确的空间谓词判断，以确定真正的匹配对象。
+1. **剪枝：**从根节点开始，将查询 MBR 与每个内部节点进行比较。跳过 MBR 与查询 MBR 不相交的任何分支。
+
+1. **收集候选项：**进入相交的分支，收集候选叶子节点。
+
+1. **精确匹配：**对每个候选项执行精确的空间谓词，以确定真正匹配的对象。
+
+</details>
 
 ## 创建 RTREE 索引 \{#create-an-rtree-index}
 
@@ -227,11 +237,7 @@ curl --request POST \
 
 ## 使用 RTREE 查询\{#query-with-rtree}
 
-在过滤表达式中使用几何运算符（geometry operator）进行过滤。当目标 GEOMETRY 字段存在 RTREE 索引时，Zilliz Cloud 会自动利用索引进行候选剪枝；
-
-若不存在索引，则会退化为全量扫描。
-
-完整的几何运算符列表参见 [Geometry 操作符](./geometry-operators)。
+以下示例使用了一个已建立索引的 `GEOMETRY` 字段，名为 `geo`。
 
 ### 示例 1：数据过滤\{#example-1-filter-only}
 
