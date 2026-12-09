@@ -28,7 +28,7 @@ const sample = [
   'title: 示例',
   '---',
   '',
-  '正文里的 regionId: aws-us-west-2 不应被修改。',
+  '正文里的 regionId: aws-cn-northwest-1 不应被修改。',
   '',
   '```json',
   '{"regionId":"aws-us-west-2"}',
@@ -44,14 +44,14 @@ const sample = [
 ].join('\n')
 
 describe('localized-docs backfill-code-rules', () => {
-  it('rewrites Global values inside code fences only and stays idempotent', () => {
+  it('rewrites Global values in fences and prose and stays idempotent', () => {
     const result = backfillCodeRulesInMarkdown(sample)
     expect(result.appliedRuleIds).toEqual([
+      'zh-cn-bare-region',
       'zh-cn-endpoint-hosts',
       'zh-cn-endpoint-region',
-      'zh-cn-region-assignment',
     ])
-    expect(result.transformed).toContain('正文里的 regionId: aws-us-west-2 不应被修改。')
+    expect(result.transformed).toContain('正文里的 regionId: aws-cn-northwest-1 不应被修改。')
     expect(result.transformed).toContain('{"regionId":"ali-cn-hangzhou"}')
     expect(result.transformed).toContain('in01.ali-cn-hangzhou.vectordb.zilliz.com.cn')
     expect(result.transformed).not.toContain('zillizcloud.com')
@@ -114,6 +114,27 @@ describe('localized-docs backfill-code-rules', () => {
     expect(() => parseBackfillCodeRulesArgs([])).toThrow(/--root is required/)
     expect(() => parseBackfillCodeRulesArgs(['--root', 'x', '--unknown', '1']))
       .toThrow(/Unknown backfill-code-rules option/)
+  })
+
+  it('rewrites Global values in fences, prose, and table rows', () => {
+    const markdown = [
+      '| 类型 | Endpoint 格式 |',
+      '| --- | --- |',
+      '| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` |',
+      '',
+      '正文中的 `aws-us-west-2` 和 `https://{project-id}.{region}.api.zillizcloud.com` 也要处理。',
+      '',
+      '```json',
+      '{"regions": ["aws-us-west-2", "gcp-us-west1"]}',
+      '```',
+    ].join('\n')
+
+    const result = backfillCodeRulesInMarkdown(markdown)
+    expect(result.transformed).toContain('`https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530`')
+    expect(result.transformed).toContain('正文中的 `ali-cn-hangzhou` 和 `https://{project-id}.{region}.api.cloud.zilliz.com.cn` 也要处理。')
+    expect(result.transformed).toContain('"regions": ["ali-cn-hangzhou", "ali-cn-shanghai"]')
+    expect(result.appliedRuleIds).toContain('zh-cn-region-array')
+    expect(backfillCodeRulesInMarkdown(result.transformed).appliedRuleIds).toEqual([])
   })
 
   it('renders a dry-run summary with rule counts', () => {
