@@ -1765,6 +1765,8 @@ https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
 | 类型 | Endpoint 格式 |
 | --- | --- |
 | Dedicated | \`https://{project-id}.{region}.api.zillizcloud.com\` |
+
+正文中的 \`aws-us-west-2\` 也要本地化。
 `
 
       const result = await assembleLocalizedPage({
@@ -1781,6 +1783,7 @@ https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
       expect(result.preMdxMarkdown).toContain('in01.ali-cn-hangzhou.vectordb.zilliz.com.cn')
       expect(result.preMdxMarkdown).toContain('https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530')
       expect(result.preMdxMarkdown).toContain('https://{project-id}.{region}.api.cloud.zilliz.com.cn')
+      expect(result.preMdxMarkdown).toContain('正文中的 `ali-cn-hangzhou` 也要本地化。')
       expect(result.mdx).toContain('in01.ali-cn-hangzhou.vectordb.zilliz.com.cn')
       expect(result.mdx).toContain('https://{project-id}.{region}.api.cloud.zilliz.com.cn')
       expect(result.mdx).not.toContain('vectordb.zillizcloud.com')

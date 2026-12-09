@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import type {GeneratedDocument, PublicationAdapter} from '../types.ts';
-import { applyZhCnCodeRules, extractFencedCodeBlocks, extractTableInlineCodeSpans} from './codeReplacements.ts';
+import { applyZhCnCodeRules, extractFencedCodeBlocks, extractNonFencedLines} from './codeReplacements.ts';
 
 export const ZH_CN_CODE_LOCALE_GUARD_ID = 'zh-CN.code-locale-guard';
 export const ZH_CN_CODE_LOCALE_GUARD_ENV = 'ZH_CN_CODE_LOCALE_GUARD';
@@ -22,13 +22,17 @@ export interface ZhCnCodeLocaleFileViolation extends ZhCnCodeLocaleViolation {
 }
 
 // The guard reuses the deterministic rules instead of re-implementing looser
-// matchers: a block is a violation exactly when `applyZhCnCodeRules` would
-// change it, so `localized-docs backfill-code-rules` always clears the finding
-// and the guard cannot deadlock on shapes the rules cannot localize.
+// matchers: a block or line is a violation exactly when `applyZhCnCodeRules`
+// would change it, so `localized-docs backfill-code-rules` always clears the
+// finding and the guard cannot deadlock on shapes the rules cannot localize.
+// The same options as `applyZhCnCodeLocale` keep both passes in sync, including
+// bare Global region ids in prose and inline code.
+const GUARD_RULE_OPTIONS = {providers: false, endpointTokens: false, bareRegions: true} as const;
+
 export function findZhCnCodeLocaleViolations(contents: string): ZhCnCodeLocaleViolation[] {
   const violations: ZhCnCodeLocaleViolation[] = [];
   for (const block of extractFencedCodeBlocks(contents)) {
-    const normalized = applyZhCnCodeRules(block.body, {providers: false, endpointTokens: false});
+    const normalized = applyZhCnCodeRules(block.body, GUARD_RULE_OPTIONS);
     if (normalized.appliedRuleIds.length === 0 || normalized.transformed === block.body) continue;
     const before = block.body.split('\n');
     const after = normalized.transformed.split('\n');
@@ -41,16 +45,15 @@ export function findZhCnCodeLocaleViolations(contents: string): ZhCnCodeLocaleVi
       });
     }
   }
-  // Endpoint-format tables keep their values in inline code, so the fenced pass
-  // above never sees them. The backfill/assembly normalizer rewrites the same
-  // spans, so reporting them here keeps "violation" and "would be rewritten"
-  // the same set.
-  for (const span of extractTableInlineCodeSpans(contents)) {
-    const normalized = applyZhCnCodeRules(span.body, {providers: false, endpointTokens: false});
-    if (normalized.appliedRuleIds.length === 0 || normalized.transformed === span.body) continue;
+  // Everything outside fences is checked line by line: prose, inline code, and
+  // table rows all publish as-is, and the backfill normalizer rewrites the same
+  // lines.
+  for (const line of extractNonFencedLines(contents)) {
+    const normalized = applyZhCnCodeRules(line.text, GUARD_RULE_OPTIONS);
+    if (normalized.appliedRuleIds.length === 0 || normalized.transformed === line.text) continue;
     violations.push({
-      line: span.line,
-      snippet: span.body.trim(),
+      line: line.line,
+      snippet: line.text.trim(),
       ruleIds: normalized.appliedRuleIds,
     });
   }

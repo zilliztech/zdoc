@@ -188,6 +188,21 @@ export const ZH_CN_REGION_ASSIGNMENT_RULE = rule(
   ],
 );
 
+export const ZH_CN_BARE_REGION_RULE = rule(
+  'zh-cn-bare-region',
+  'Replace standalone Global cloud region ids with ali-cn-hangzhou',
+  [[new RegExp(`(?<![A-Za-z0-9_-])${GLOBAL_PROVIDER_REGION}(?![A-Za-z0-9_-])`, 'giu'), 'ali-cn-hangzhou']],
+);
+
+// A multi-region example can list several Global regions; after the bare
+// region rule maps them all, an array that held only Global regions collapses
+// into duplicates. Reduce such an array to its single Chinese region.
+export const ZH_CN_REGION_LIST_DEDUPE_RULE = rule(
+  'zh-cn-region-list-dedupe',
+  'Collapse duplicate ali-cn-hangzhou entries in an array of only Chinese regions',
+  [[new RegExp(`(\\[\\s*)"ali-cn-hangzhou"(?:\\s*,\\s*"ali-cn-hangzhou")+(\\s*\\])`, 'gu'), '$1"ali-cn-hangzhou"$2']],
+);
+
 export const ZH_CN_STORAGE_PLACEHOLDER_RULE = rule(
   'zh-cn-storage-placeholders',
   'Map Global S3 storage placeholders to Alibaba Cloud OSS placeholders',
@@ -223,6 +238,7 @@ export interface ZhCnCodeNormalizationOptions {
   storage?: boolean;
   endpointRegion?: boolean;
   bareHosts?: boolean;
+  bareRegions?: boolean;
   consoleDomain?: boolean;
 }
 
@@ -237,6 +253,10 @@ export function applyZhCnCodeRules(
   if (options.consoleDomain === false) enabled.delete(ZH_CN_CONSOLE_DOMAIN_RULE.id);
   if (options.providers) enabled.add(ZH_CN_PROVIDER_ASSIGNMENT_RULE.id);
   if (options.endpointTokens) enabled.add(ZH_CN_ENDPOINT_TOKEN_RULE.id);
+  if (options.bareRegions) {
+    enabled.add(ZH_CN_BARE_REGION_RULE.id);
+    enabled.add(ZH_CN_REGION_LIST_DEDUPE_RULE.id);
+  }
 
   const ordered = [
     ZH_CN_ENDPOINT_TOKEN_RULE,
@@ -244,9 +264,11 @@ export function applyZhCnCodeRules(
     ZH_CN_BARE_ENDPOINT_HOST_RULE,
     ZH_CN_CONSOLE_DOMAIN_RULE,
     ZH_CN_ENDPOINT_REGION_RULE,
+    ZH_CN_BARE_REGION_RULE,
     ZH_CN_PROVIDER_ASSIGNMENT_RULE,
     ZH_CN_REGION_ASSIGNMENT_RULE,
     ZH_CN_STORAGE_PLACEHOLDER_RULE,
+    ZH_CN_REGION_LIST_DEDUPE_RULE,
   ].filter(item => enabled.has(item.id));
 
   let current = text;
@@ -333,97 +355,43 @@ export function transformFencedCodeBlocks(
   return lines.join('\n');
 }
 
-export interface TableInlineCodeSpan {
-  // 1-based line number of the table row.
+export interface NonFencedLine {
+  // 1-based line number in the document.
   line: number;
-  // 0-based offsets of the span body inside the row: after the opening
-  // backticks and before the closing ones.
-  startColumn: number;
-  endColumn: number;
-  body: string;
+  text: string;
 }
 
-// Guides render endpoint formats as inline code inside table rows, such as
-// `https://…zillizcloud.com:19530` in a Dedicated row, so the fenced pass never
-// sees them. Only rows whose first non-space character is `|` are considered:
-// prose inline code stays untouched because it may legitimately contrast Global
-// and Chinese values.
-const TABLE_ROW_PREFIX = /^[ \t]*\|/u;
-
-function inlineCodeSpansInLine(line: string): Omit<TableInlineCodeSpan, 'line'>[] {
-  const spans: Omit<TableInlineCodeSpan, 'line'>[] = [];
-  let index = 0;
-  while (index < line.length) {
-    const opening = line.indexOf('`', index);
-    if (opening < 0) break;
-    let runLength = 1;
-    while (line[opening + runLength] === '`') runLength += 1;
-    let cursor = opening + runLength;
-    let closing = -1;
-    while (cursor < line.length) {
-      const candidate = line.indexOf('`', cursor);
-      if (candidate < 0) break;
-      let closeRun = 1;
-      while (line[candidate + closeRun] === '`') closeRun += 1;
-      if (closeRun === runLength) {
-        closing = candidate;
-        break;
-      }
-      cursor = candidate + closeRun;
-    }
-    if (closing < 0) {
-      index = opening + runLength;
-      continue;
-    }
-    spans.push({
-      startColumn: opening + runLength,
-      endColumn: closing,
-      body: line.slice(opening + runLength, closing),
-    });
-    index = closing + runLength;
-  }
-  return spans;
-}
-
-export function extractTableInlineCodeSpans(markdown: string): TableInlineCodeSpan[] {
+function fencedLineMask(markdown: string): {lines: string[]; fenced: Uint8Array} {
   const lines = markdown.split('\n');
   const fenced = new Uint8Array(lines.length);
   for (const block of extractFencedCodeBlocks(markdown)) {
     for (let line = block.startLine; line <= block.endLine; line += 1) fenced[line] = 1;
   }
-  const spans: TableInlineCodeSpan[] = [];
-  for (let index = 0; index < lines.length; index += 1) {
-    if (fenced[index]) continue;
-    // Mirror extractFencedCodeBlocks: a leading BOM belongs to line 0 and is
-    // not part of the row, so keep span offsets relative to the raw line.
-    const bomOffset = index === 0 && lines[index].startsWith('\uFEFF') ? 1 : 0;
-    const line = bomOffset === 0 ? lines[index] : lines[index].slice(bomOffset);
-    if (!TABLE_ROW_PREFIX.test(line) || !line.includes('`')) continue;
-    for (const span of inlineCodeSpansInLine(line)) {
-      spans.push({
-        line: index + 1,
-        startColumn: span.startColumn + bomOffset,
-        endColumn: span.endColumn + bomOffset,
-        body: span.body,
-      });
-    }
-  }
-  return spans;
+  return {lines, fenced};
 }
 
-export function transformTableInlineCodeSpans(
+// Chinese Guides keep Global values in prose, inline code, and table cells as
+// well as in fenced blocks (for example an inline `aws-us-west-2` or an
+// endpoint-format table cell). The fenced pass handles blocks; this exposes the
+// remaining lines so callers can apply the same rules to the whole document.
+export function extractNonFencedLines(markdown: string): NonFencedLine[] {
+  const {lines, fenced} = fencedLineMask(markdown);
+  const result: NonFencedLine[] = [];
+  for (let index = 0; index < lines.length; index += 1) {
+    if (fenced[index]) continue;
+    result.push({line: index + 1, text: lines[index]});
+  }
+  return result;
+}
+
+export function transformNonFencedText(
   markdown: string,
-  transform: (body: string) => string,
+  transform: (text: string) => string,
 ): string {
-  const spans = extractTableInlineCodeSpans(markdown);
-  if (spans.length === 0) return markdown;
-  const lines = markdown.split('\n');
-  // Splice from the end so earlier line and column offsets stay valid.
-  for (const span of [...spans].reverse()) {
-    const line = lines[span.line - 1];
-    const transformed = transform(span.body);
-    if (transformed === span.body) continue;
-    lines[span.line - 1] = line.slice(0, span.startColumn) + transformed + line.slice(span.endColumn);
+  const {lines, fenced} = fencedLineMask(markdown);
+  for (let index = 0; index < lines.length; index += 1) {
+    if (fenced[index]) continue;
+    lines[index] = transform(lines[index]);
   }
   return lines.join('\n');
 }
