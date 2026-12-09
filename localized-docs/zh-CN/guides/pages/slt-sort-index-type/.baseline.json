@@ -4,43 +4,55 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "slt-sort-index-type",
-    "dev_commit": "d01d6eccbb2298a9ce95eb00428ef945ee56f2ce",
+    "dev_commit": "7c198d85ec4ac94d003297aa723361299c9004a5",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/slt-sort-index-type.json",
-    "file_sha256": "40cfc3a5884b6e5ec2c1e4b5506e368a0b636b8bde1fe3ebc6518d85b6aa23a8",
+    "file_sha256": "bc70be04c31dd7e086b687ace0dd5a0a687b72f8a42764cfc03823fa4cf9b412",
     "channels": {
-      "current_sha256": "d871d23e1f004551d0b5f8436a69cee65db5db7733bcf6a35e49191101b40fd7",
-      "next_sha256": "f9a3b4ed026def0f14db551ed63938ea73b50fed9b9f45af0ce4bd219a25da70"
+      "current_sha256": "e69bee905ffb4806a8a52f15760a0f18770108d36146b5d55e290f7a4daf994b",
+      "next_sha256": "b0dab5c64446222db7f81ca0b47573e50ccf6a8d818cb479f36be362634b1a9e"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "9bf2a38d8e55b7e52086c2051a3d7b601f35f58ecb4e33639f0aec67ebed7b4c",
+    "source_sha256": "e3c4e0355de396be798b39efa7596829557126041068519c0e614d3d8a1d91df",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-02T03:19:42.624Z"
+    "updated_at": "2026-12-09T00:11:44.171Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "bf3292a4d7a68d7bcd09e4ab545360169fd5b9d3f7f725cd0748fcede36a6727",
+      "en_sha256": "b76e28efc7b96e40e145fa516400b51689a0802402bb339044eae0c0576b344d",
       "zh_sha256": "a233f0ebe7e01e7b5d3f9e19080f13ed7e7b78708287451bd8657c4605c6c7a8",
       "code_blocks": []
     },
     {
       "anchor": "supported-data-types",
-      "en_sha256": "81af5fdb77ef009d6dcec7128b2e585d1412388108f300d9efa22223b64552cf",
+      "en_sha256": "aefc092f8a306bb86fe38fffb62b8149f495850d7ffc8aca22f631857295c07f",
       "zh_sha256": "d54073f50b0835e9c28e6e67e183260cfab80a0a0c67ebc3ecbc6e59a5c7624b",
       "code_blocks": []
     },
     {
+      "anchor": "overview",
+      "en_sha256": "d91b6fadaab369d01e50cce246b353f474abfa53bb4ddf8238dd8cb05592ddcd",
+      "zh_sha256": "c265ca31f01e1bc830a4e2d4aa73f1a36ab1a5df566189274e33b90d3c507ecd",
+      "code_blocks": []
+    },
+    {
       "anchor": "how-it-works",
-      "en_sha256": "0d555bdc2c25eae3c656570a1e2844f76d9735d6019df4b6f69e9309145e8359",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "32148ed9214c5b6aa43ee6c7da9f96a8d709b317ea3a951831fa2978955c2522",
       "code_blocks": []
     },
     {
+      "anchor": "how-stlsort-works",
+      "en_sha256": "43ec3941cc6847b7a26390652af33504e03e82f649dbee5ee67b49e5a15019f2",
+      "zh_sha256": "6d94207147664bb6150555a7533353072e9f4d8b71ca5bb001896e43fbd03d04",
+      "code_blocks": []
+    },
+    {
       "anchor": "create-an-stlsort-index",
-      "en_sha256": "b512f68505632359930984a993186d78bed4c787a9a2eef239a98ecf738fd7e3",
+      "en_sha256": "d4ab5b125f28f022395c9ca0e5bdd3fe9237f9b65e7fa611c450b8b1c3b87490",
       "zh_sha256": "f7cc3f4d1a3dd9241484b0679e787c2f1284ef1c668f7d7b35b3ae04a35f1833",
       "code_blocks": [
         {
@@ -82,8 +94,8 @@
     },
     {
       "anchor": "drop-an-index",
-      "en_sha256": "42ee4da607bb3166348ee27e0ad205829004566fb58ba67a28037aa4d935ede2",
-      "zh_sha256": "28ca9ef834107699e11fdf3f30954d03984787a6fd925e1d0f110c51aa886630",
+      "en_sha256": "f48106ed402614b9951464b65f90bf677d70b7b05fc81e229023069aad950171",
+      "zh_sha256": "2dd8dc8259f061fdadd0972c4157cbae829cac37a71afb8e4b0690106d29d1ac",
       "code_blocks": [
         {
           "lang": "python",
@@ -106,7 +118,7 @@
           "en_sha256": "bf691bb0788dc9672b04d32e23c69eecb28260012c9677b08e90eb9976ff46ba"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "2746e81662a879cfc519d8f713b0a4acd323645cbdef538f2dffd4d2c7e5d0f2"
         },
@@ -121,12 +133,6 @@
           "en_sha256": "9d34a510d4453bbd008a988316175a3f2233ae50e2dbb1d7902a941c9335a6e4"
         }
       ]
-    },
-    {
-      "anchor": "usage-notes",
-      "en_sha256": "35be9672830cf45e14a839dd22ddda4ed8e0b1ec20fd6f26de936e9f1ac0d2aa",
-      "zh_sha256": "e90644920caaea25ef038c4d1f4e7189aa8cdae57eee06a9ab9bd948df3e6602",
-      "code_blocks": []
     }
   ]
 }

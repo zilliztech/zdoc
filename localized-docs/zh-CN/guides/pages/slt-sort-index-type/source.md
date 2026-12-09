@@ -21,6 +21,8 @@ description: "在 Zilliz Cloud 中使用 `STLSORT` 索引，可以将如 `INT8` 
 
 - `TIMESTAMPETZ` 类型。更多详情，可参考[TIMESTAMPTZ 类型](./use-timestamptz-field)。
 
+## 概述\{#overview}
+
 ## 工作原理\{#how-it-works}
 
 在使用 `STL_SORT` 索引时，Zilliz Cloud 按照如下步骤创建索引和加速查询：
@@ -44,6 +46,19 @@ description: "在 Zilliz Cloud 中使用 `STLSORT` 索引，可以将如 `INT8` 
     1. 在该字段中包含匹配值的 Entity 主键将被传递到查询执行器进行最终查询结果的组装。
 
 上述步骤使得查询复杂度由 **O(n)** 降低到了 **O(logn +m)**，其中 m 是指的匹配 Entity 的数量。
+
+### STL_SORT 的工作原理\{#how-stlsort-works}
+
+<details>
+<summary><strong>查看排序和查找过程</strong></summary>
+
+在构建索引期间，Zilliz Cloud 会将字段值与 Entity ID 配对，使用 [std::sort](https://en.cppreference.com/w/cpp/algorithm/sort.html) 按升序排序，并持久化排序后的数组。
+
+对于等值和范围查询，二分查找（[std::lower_bound](https://en.cppreference.com/w/cpp/algorithm/lower_bound.html) 和 [std::upper_bound](https://en.cppreference.com/w/cpp/algorithm/upper_bound.html)）会定位匹配区间。查询执行器会接收该区间内的 Entity ID。
+
+这会将查询复杂度从 **O(n)**（全量扫描）降低到 **O(log n + m)**，其中 *m* 是匹配结果的数量。
+
+</details>
 
 ## 创建 STL_SORT 索引\{#create-an-stlsort-index}
 
@@ -267,11 +282,23 @@ curl --request POST \
 
 您也可以使用 `drop_index()` 从 Collection 中删除指定字段上的索引。
 
+<NextChannel action="exclude">
+
 <Admonition type="info" title="说明">
 
 如果您的集群与 Milvus v2.6.x 兼容，您可以删除标量字段上的索引，无须对 Collection 执行 Release 操作。
 
 </Admonition>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+</Admonition>
+
+</NextChannel>
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -438,12 +465,4 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
-
-## 注意事项\{#usage-notes}
-
-- **字段类型**：仅支持数值、`VARCHAR` 和 `TIMESTAMPTZ` 类型的字段，更多内容，可查看[布尔与数值类型](./use-number-field)、[字符串类型](./use-string-field)及[TIMESTAMPTZ 类型](./use-timestamptz-field)。
-
-- **参数**：无额外参数。
-
-- **不支持 mmap**：使用 `STL_SORT` 索引的字段不支持卸载到磁盘。
 
