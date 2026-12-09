@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "use-dense-vector",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "9a00d6cff9354b583209268f15751abe92fb92d9",
     "en_path": "content/en/guides/tutorials/development/schema/use-dense-vector.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/use-dense-vector.json",
-    "file_sha256": "d3d214367a90fae6baad2b6c01a09c531fba5390dc8cecf787383585b02bab2f",
+    "file_sha256": "cb4ff546d73bc38325807e655d0748b7311a4d0c44734170850334668ef06a6e",
     "channels": {
-      "current_sha256": "70e00608850cf5e24a4c3ff08a35d2345e0bf88d836fd88dd999aa8422c88130",
-      "next_sha256": "70e00608850cf5e24a4c3ff08a35d2345e0bf88d836fd88dd999aa8422c88130"
+      "current_sha256": "2566733a6e4df1a2d0e1b9d35f53509eef37cef5f3d5e6c431b3034b25d000f9",
+      "next_sha256": "2566733a6e4df1a2d0e1b9d35f53509eef37cef5f3d5e6c431b3034b25d000f9"
     }
   },
   "zh_reviewed": {
     "source_sha256": "5a189e6540335a7f2e72b6b5b7a2479c32a3ebff9cc6328e5d7adde32070480b",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:04.282Z"
+    "updated_at": "2026-12-09T07:07:15.086Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -93,7 +93,7 @@
     },
     {
       "anchor": "set-index-params-for-vector-field",
-      "en_sha256": "c2a366dfcf12a78b4f72a6e9d2eeb455fbacadd8fb4000cdb4e2fee44d358503",
+      "en_sha256": "07d40495bf6418f76f87959451ad0a1e41d330014a24482fe0b234044f931361",
       "zh_sha256": "538cfd9ae4b50ae85df088b50fb5fffe8bab672c0a04324a36a0ae87fc73bbaf",
       "code_blocks": [
         {
