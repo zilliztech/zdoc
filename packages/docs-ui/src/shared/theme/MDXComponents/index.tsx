@@ -2,7 +2,7 @@ import React, {type ComponentProps, type SVGProps} from 'react';
 import Head from '@docusaurus/Head';
 import MDXCode from '@theme/MDXComponents/Code';
 import ChannelCode from '../../components/ChannelCode';
-import MDXA from '@theme/MDXComponents/A';
+import MDXAnchor from './MDXAnchor';
 import MDXPre from '@theme/MDXComponents/Pre';
 import MDXDetails from '@theme/MDXComponents/Details';
 import MDXHeading from '@theme/MDXComponents/Heading';
@@ -63,7 +63,9 @@ const MDXComponents = {
   code: Object.assign((props: {children?: React.ReactNode}) => (
     <ChannelCode inner={MDXCode} {...props} />
   )),
-  a: MDXA,
+  // MDXAnchor wraps the theme `<a>` so bare <a id> aliases register as anchors
+  // for Docusaurus's build-time broken-anchor report (see MDXAnchor.tsx).
+  a: MDXAnchor,
   pre: Object.assign(MDXPre, {mdxTag: 'pre'}),
   ul: MDXUl,
   li: MDXLi,

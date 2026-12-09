@@ -34,8 +34,12 @@ export default defineConfig({
       '@docusaurus/useGlobalData': path.resolve(__dirname, 'node_modules/@docusaurus/core/lib/client/exports/useGlobalData.js'),
       '@theme/Admonition': path.resolve(__dirname, 'src/test/AdmonitionStub.tsx'),
       '@theme/CodeBlock': path.resolve(__dirname, 'src/test/CodeBlockStub.tsx'),
+      // MDXAnchor tests render through the plain-anchor stub: theme-classic's
+      // MDXA needs the Docusaurus theme-config (navbar) context.
+      '@theme/MDXComponents/A': path.resolve(__dirname, 'src/test/LinkStub.tsx'),
       '@theme-init/Heading': path.resolve(__dirname, 'src/test/HeadingInitStub.tsx'),
       '@docusaurus/Link': path.resolve(__dirname, 'src/test/LinkStub.tsx'),
+      '@docusaurus/useBrokenLinks': path.resolve(__dirname, 'node_modules/@docusaurus/core/lib/client/exports/useBrokenLinks.js'),
       '@site/src/components': path.resolve(__dirname, 'packages/docs-ui/src/shared/components'),
       '@site/src/theme': path.resolve(__dirname, 'packages/docs-ui/src/shared/theme'),
       '@site/src/utils': path.resolve(__dirname, 'packages/docs-ui/src/shared/utils'),
