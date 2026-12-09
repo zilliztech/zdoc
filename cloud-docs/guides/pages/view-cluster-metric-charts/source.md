@@ -58,3 +58,5 @@ This demo opens a collection from the resource tree and uses QPS (Read) to show 
     For collection-level request metrics, see [Performance](./metrics-alerts-reference#performance). For entity counts, see [Data](./metrics-alerts-reference#data).
 
 </Procedures>
+
+![Wave 0 EN image offload drill](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/4244730270ec68eefb2d7008ee8e1ead8b6c728da546a5d6d2cf892edc70a534.png)

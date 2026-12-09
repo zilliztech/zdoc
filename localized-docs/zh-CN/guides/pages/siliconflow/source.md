@@ -140,3 +140,5 @@ results = client.search(
 
 print(results)
 ```
+
+![Wave 0 ZH image offload drill](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/shared/2304883403ed05fd93675b697c491cee4fb05adf86fa3029ede6b3bc503268a6.png)
