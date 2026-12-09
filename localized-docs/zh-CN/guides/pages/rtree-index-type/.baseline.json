@@ -4,49 +4,55 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "rtree-index-type",
-    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "dev_commit": "73d6a16ed12b1ee4f13bf760bedae0b3cd8543e3",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/rtree-index-type.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/rtree-index-type.json",
-    "file_sha256": "15a46fa860f767e8a90ea9527c6584ceeeafe42c45f11948cf594732f4ee09ea",
+    "file_sha256": "2cb9ddca61fab12849a5696456c3c2861d7e325c8ccc97ecc0907ef40134d672",
     "channels": {
-      "current_sha256": "e153a2d2f30dcf2e51c486821764fdbf7b60bc940784ec85e56091cbab7c8aea",
+      "current_sha256": "35c058236e836abcf75435777453359e456d5452f547065640bb030704d1136f",
       "next_sha256": "8bed5cdac823a86af8c1f3e79d1476a3f73143768fb572b05ac503750d1a4032"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "2b056ea446bd2959eb255474231293b2696087a803f5499d1d019799cfd51dca",
+    "source_sha256": "527458c476b29ec5003962fdd1413e1c660271149ce749b4177fff83ae31afcc",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T01:53:15.194Z"
+    "updated_at": "2026-12-09T08:00:52.781Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "5a730fadca56e28a3d6c018718f8fcc3103ec90a2617654c34627b982953cb0a",
-      "zh_sha256": "b7fa21df3bd56930dac990edb7c10622f69eea0758a2d7152a39f7a5d47be78c",
+      "en_sha256": "5c0d46cbeb4764ac64a0737b067792fe00161dd0ba8bc3894a54d12f577cc26c",
+      "zh_sha256": "4076bf6adac2d4f2762219b82c2ec11e9f757c3cf48d26ef898774d05b4022be",
       "code_blocks": []
     },
     {
-      "anchor": "how-it-works",
-      "en_sha256": "fdd7a3d10c9016cc23f8b3cca4642b8f2d765250dd53f6fe3a658b6195814547",
-      "zh_sha256": "35f964f6fbcf7b603169f87d7659566aa4b2accac751e8e05b8f530fe3c1200d",
+      "anchor": "overview",
+      "en_sha256": "d91b6fadaab369d01e50cce246b353f474abfa53bb4ddf8238dd8cb05592ddcd",
+      "zh_sha256": "35dda3fecefb9c8e72a23ec36e8e91c6f1077dcf603c39bd0bbf99dcb3ac1b2b",
       "code_blocks": []
     },
     {
-      "anchor": "phase-1-build-the-index",
-      "en_sha256": "62ef7bfa9d29020f317adb4043363d7bf39f7a0d7cfefa056f7e07be85537d62",
-      "zh_sha256": "5d1f62b29253ca2880c21dc53e6c2b397b8a70f113983f2bf6080c4d54bdb867",
+      "anchor": "supported-data-types",
+      "en_sha256": "ebc7a605354ae3a445a862c524c9668e6965bc26b7602e6db744ca9a72e61ef9",
+      "zh_sha256": "cad07f3d39e6dc62df9c5374505fcd8fa666a829df7c8061fdd6ef17b8f003dc",
       "code_blocks": []
     },
     {
-      "anchor": "phase-2-accelerate-queries",
-      "en_sha256": "693b2fba6f481824d79df3a91978c20c8193ecbb1b6d32a56783c8a9ddc543cd",
-      "zh_sha256": "df8820fc6860fbaffcec9fb2c5381176d409d21fa86927a2d8e95de0ce5df654",
+      "anchor": "filter-acceleration",
+      "en_sha256": "9845024aee70d22a346e39445ddc7acd3531a3a71a05c235181ed7ce06d76751",
+      "zh_sha256": "66e1342a10200e2a1450b9da895c1cf854891aee5fa84c9281f9792cdc3101c2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-rtree-works",
+      "en_sha256": "a2b164da4daa84e11ddc4d8a7c4043aba7e01377d743a24f6d2a79f79aa4016c",
+      "zh_sha256": "20706ec6a9f70d9cfd25458f79c029034435258f24b5420c8e905e4621828e7c",
       "code_blocks": []
     },
     {
       "anchor": "create-an-rtree-index",
-      "en_sha256": "d91b6fadaab369d01e50cce246b353f474abfa53bb4ddf8238dd8cb05592ddcd",
+      "en_sha256": "0124570a77732fc072777a651cab05040c17a559eaf37cc373ae405c5b4429e6",
       "zh_sha256": "a3b53ad4bce957a9eed0214627f7753df33c4ab45b8bca4926f93d6f75c3a33b",
       "code_blocks": [
         {
@@ -88,8 +94,8 @@
     },
     {
       "anchor": "query-with-rtree",
-      "en_sha256": "bc8e42c674df9223cbe964bc4ca6adaedd71fcaa15629ef68c97455ce2cd3f7a",
-      "zh_sha256": "0e1bc2e46e105a69c1b7829fb9637d2e55dbd558954aa6326426d2fac7d676df",
+      "en_sha256": "8fd218d59d35929b39ade79e2af6cd886702a77225f2d62e116198da6b0e9824",
+      "zh_sha256": "88121fa4bc1202cd9992a7cdcde0e02a3615180d3f2936d6e58bdfaa00f83372",
       "code_blocks": []
     },
     {
