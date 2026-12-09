@@ -4,8 +4,12 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const slugify = require('slugify')
+const { loadTypeScript } = require('../lib/load-typescript')
 const {validateSharedSnapshotRecord} = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
 const {validateLocalizedSnapshotRecord} = require('../../packages/docs-tooling/src/lark/localizedPageRouting')
+const {validateCloudSnapshotRecord} = loadTypeScript(
+  path.resolve(__dirname, '../../packages/docs-tooling/src/cloud-docs/core/handoff/source-state.ts'),
+)
 
 function figmaIdentity(rawUrl) {
   const url = new URL(decodeURIComponent(rawUrl))
@@ -28,6 +32,7 @@ function sourceFilesForSnapshot(sourceDir, snapshot) {
   for (const record of snapshot.records || []) {
     if (record.source_kind === 'shared-page') validateSharedSnapshotRecord(record)
     else if (record.source_kind === 'localized-page') validateLocalizedSnapshotRecord(record)
+    else if (record.source_kind === 'cloud-page') validateCloudSnapshotRecord(record)
     else if (record.source_kind !== undefined) throw new Error(`Unknown media source kind: ${record.source_kind}`)
   }
   const available = new Set(allSourceFiles(sourceDir))
@@ -60,6 +65,7 @@ function selectSourceFiles({ sourceDir, planPath = null, snapshotPath = null, do
   for (const record of snapshot.records || []) {
     if (record.source_kind === 'shared-page') { validateSharedSnapshotRecord(record); continue }
     if (record.source_kind === 'localized-page') { validateLocalizedSnapshotRecord(record); continue }
+    if (record.source_kind === 'cloud-page') { validateCloudSnapshotRecord(record); continue }
     if (record.source_kind !== undefined) throw new Error(`Unknown media source kind: ${record.source_kind}`)
     for (const token of [record.doc_token, record.node_token, record.origin_node_token, record.obj_token].filter(Boolean)) {
       sourceByToken.set(token, record.source_file)
@@ -86,7 +92,9 @@ function selectRequiredSourceFiles({ sourceDir, planPath = null, snapshotPath = 
   const affectedTables = new Set(plan.affected_tables || [])
   const requiredTokens = [...new Set([
     ...(plan.expanded_tokens || []),
-    ...(snapshot.records || []).filter(record => affectedTables.has(record.table_id)).map(record => record.doc_token),
+    ...(snapshot.records || [])
+      .filter(record => affectedTables.has(record.table_id) && record.source_kind === undefined)
+      .map(record => record.doc_token),
   ].filter(Boolean))]
   return selectSourceFiles({ sourceDir, snapshotPath, docTokens: requiredTokens })
 }

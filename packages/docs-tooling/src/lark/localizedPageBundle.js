@@ -404,7 +404,15 @@ function emitPrebuilt(writer, request) {
         return true
       }
       const relInsideTable = outputRef.path.slice(tableOwnedPrefix.length)
-      safeWriteUnderRoot(baseRoot, `${contentPrefix}tutorials/${relInsideTable}`, payload, 'prebuilt output')
+      const normalizedRequest = path.resolve(request.path).replace(/\\/g, '/')
+      const tableDirSuffix = `/${contentPrefix}tutorials/${tableSlug}`
+      const requestUsesTableDir =
+        normalizedRequest.endsWith(tableDirSuffix) ||
+        normalizedRequest.includes(`${tableDirSuffix}/`)
+      const targetRel = requestUsesTableDir
+        ? outputRef.path
+        : `${contentPrefix}tutorials/${relInsideTable}`
+      safeWriteUnderRoot(baseRoot, targetRel, payload, 'prebuilt output')
       return true
     }
     const normalizedBase = baseRoot.replace(/\\/g, '/')
