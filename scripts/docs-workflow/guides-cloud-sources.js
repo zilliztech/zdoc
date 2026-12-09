@@ -7,6 +7,7 @@ const path = require('node:path')
 const { loadTypeScript } = require('../lib/load-typescript')
 const cloudBundle = require('../../packages/docs-tooling/src/lark/cloudPageBundle')
 const sharedRouting = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
+const { hashSnapshot } = require('../../packages/docs-tooling/src/lark/sourceCompleteness')
 const { guidesCanonicalIsPublishable, guidesRecordChannel } = require('../../packages/docs-tooling/src/lark/guidesBaseRecordSemantics')
 
 const cloudSourceState = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/cloud-docs/core/handoff/source-state.ts'))
@@ -17,8 +18,30 @@ const cloudFetchBuild = loadTypeScript(path.resolve(__dirname, '../../packages/d
 const { buildZdocSiteIndex } = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/cloud-docs/adapters/zdoc-site-index.ts'))
 
 const CLOUD_BUNDLE_ROOT = cloudBundle.ROOT
+const EFFECTIVE_SNAPSHOT_PATH = 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-effective.json'
+const SHARED_PUBLICATION_AUTHORITY_PATH = 'generated/en/manifests/shared-pages/guides/_publication.json'
+const PUBLICATION_VOLATILE_KEYS = ['generated_at', 'targets_built', 'source_branch', 'publish_url', 'link_check_remote']
 const SHA256_RE = /^[0-9a-f]{64}$/
 const SHA40_RE = /^[0-9a-f]{40}$/
+
+function stripPublicationVolatile(snapshot) {
+  const copy = structuredClone(snapshot)
+  for (const key of PUBLICATION_VOLATILE_KEYS) delete copy[key]
+  return copy
+}
+
+function rebindSharedPublicationAuthority(workspace, previousSnapshot, nextSnapshot) {
+  const authorityPath = path.join(workspace, SHARED_PUBLICATION_AUTHORITY_PATH)
+  if (!fs.existsSync(authorityPath)) return false
+  const prevHash = hashSnapshot(previousSnapshot)
+  const nextHash = hashSnapshot(nextSnapshot)
+  if (prevHash === nextHash) return false
+  const authority = readJson(authorityPath)
+  if (authority?.schema_version !== 1 || authority.effective_sha256 !== prevHash) return false
+  authority.effective_sha256 = nextHash
+  writeAtomic(authorityPath, `${JSON.stringify(authority, null, 2)}\n`)
+  return true
+}
 
 function sha256(bytes) {
   return crypto.createHash('sha256').update(bytes).digest('hex')
@@ -497,6 +520,7 @@ function effectiveCloudSnapshot(candidate, handoff) {
   const recordUrl = (row, fallbackMap) =>
     row?.cloud_page?.page_url || row?.page_url || (row?.record_id && fallbackMap.get(row.record_id)) || null
 
+  let navChanged = false
   for (const outcome of handoff.bundle?.outcomes || []) {
     const matchIndex = (snapshot.records || []).findIndex(
       row => row.source_kind === 'cloud-page' && (recordUrl(row, derivedCandidateUrls) === outcome.page_url || row.record_id === outcome.record_id),
@@ -519,7 +543,10 @@ function effectiveCloudSnapshot(candidate, handoff) {
       const navIdx = (snapshot.navigation_records || []).findIndex(
         row => row.record_id === outcome.record_id || recordUrl(row, derivedCandidateUrls) === outcome.page_url,
       )
-      if (navIdx >= 0) snapshot.navigation_records.splice(navIdx, 1)
+      if (navIdx >= 0) {
+        snapshot.navigation_records.splice(navIdx, 1)
+        navChanged = true
+      }
 
       if (outcome.baseline?.outputs?.length > 0 && previous) {
         const oldRec = (previous.records || []).find(
@@ -529,9 +556,37 @@ function effectiveCloudSnapshot(candidate, handoff) {
           row => recordUrl(row, derivedPrevUrls) === outcome.page_url || row.record_id === outcome.record_id,
         )
         if (oldRec) snapshot.records.push(structuredClone(oldRec))
-        if (oldNav) snapshot.navigation_records.push(structuredClone(oldNav))
+        if (oldNav) {
+          snapshot.navigation_records.push(structuredClone(oldNav))
+          navChanged = true
+        }
       }
     }
+  }
+  if (navChanged) {
+    if (Array.isArray(snapshot.records)) {
+      snapshot.records.sort((a, b) => String(a.record_id).localeCompare(String(b.record_id)))
+    }
+    if (Array.isArray(snapshot.navigation_records)) {
+      snapshot.navigation_records.sort((a, b) =>
+        String(a.table_id).localeCompare(String(b.table_id))
+        || Number(a.order ?? 0) - Number(b.order ?? 0)
+        || String(a.record_id).localeCompare(String(b.record_id)),
+      )
+      if (snapshot.table_digests && typeof snapshot.table_digests === 'object') {
+        snapshot.table_digests = Object.fromEntries(
+          [...new Set(snapshot.navigation_records.map(row => row.table_id))]
+            .sort()
+            .map(id => [id, sha256(JSON.stringify(snapshot.navigation_records.filter(row => row.table_id === id)))]),
+        )
+      }
+    }
+  }
+  if (
+    typeof previous?.generated_at === 'string' &&
+    hashSnapshot(stripPublicationVolatile(snapshot)) === hashSnapshot(stripPublicationVolatile(previous))
+  ) {
+    snapshot.generated_at = previous.generated_at
   }
   return snapshot
 }
@@ -665,7 +720,19 @@ function finalizeCloudPublication({ workspace, bundleDir = path.join(workspace, 
     'cloud publication authority',
   )
 
-  return { written, removed, publication, active: effectiveActive }
+  const effectivePath = path.join(workspace, EFFECTIVE_SNAPSHOT_PATH)
+  const basePath = fs.existsSync(effectivePath)
+    ? effectivePath
+    : (candidatePath && fs.existsSync(candidatePath) ? candidatePath : null)
+  let effectiveSnapshot = null
+  if (basePath) {
+    const base = readJson(basePath)
+    effectiveSnapshot = effectiveCloudSnapshot(base, handoff)
+    writeAtomic(effectivePath, `${JSON.stringify(effectiveSnapshot, null, 2)}\n`)
+    rebindSharedPublicationAuthority(workspace, base, effectiveSnapshot)
+  }
+
+  return { written, removed, publication, active: effectiveActive, effectiveSnapshot }
 }
 
 function promoteCloudSnapshot({
@@ -678,12 +745,16 @@ function promoteCloudSnapshot({
   devBaselineSha = null,
 }) {
   const handoff = loadCloudBundle(bundleDir, { masterSha, devBaselineSha })
-  const basePath = outputPath && fs.existsSync(outputPath) ? outputPath : candidatePath
+  const effectivePath = path.join(workspace, EFFECTIVE_SNAPSHOT_PATH)
+  const basePath = outputPath && fs.existsSync(outputPath)
+    ? outputPath
+    : (fs.existsSync(effectivePath) ? effectivePath : candidatePath)
   const base = readJson(basePath)
   const effective = effectiveCloudSnapshot(base, handoff)
   effective.targets_built = ['zilliz.saas', 'zilliz.paas']
   if (sourceBranch) effective.source_branch = sourceBranch
   writeAtomic(outputPath, `${JSON.stringify(effective, null, 2)}\n`)
+  rebindSharedPublicationAuthority(workspace, base, effective)
   return effective
 }
 
