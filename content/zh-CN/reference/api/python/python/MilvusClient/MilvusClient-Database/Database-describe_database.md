@@ -40,15 +40,15 @@ import Admonition from '@theme/Admonition';
 
     - **Free & Serverless**
 
-        `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com`
+        `https://{cluster-id}.serverless.{region}.cloud.zilliz.com.cn`
 
     - **Dedicated**
 
-        `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`
+        `https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530`
 
 - 对于按需计算的 Database，请使用项目 Endpoint 创建 **[MilvusClient](./Client-MilvusClient)**。
 
-    `https://{project-id}.{region}.api.zillizcloud.com`
+    `https://{project-id}.{region}.api.cloud.zilliz.com.cn`
 
 </Admonition>
 

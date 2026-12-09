@@ -56,7 +56,7 @@ add_connection(
 
     - **uri** (*string*) -
 
-        Zilliz Cloud 集群的 URI。例如：**https://in01-&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;.aws-us-west-2.vectordb-uat3.zillizcloud.com:19540**.
+        Zilliz Cloud 集群的 URI。例如：**https://in01-&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;.ali-cn-hangzhou.vectordb-uat3.zillizcloud.com:19540**.
 
     - **host** (*string*) -
 
@@ -96,7 +96,7 @@ add_connection(
 
 - **集群 Endpoint**
 
-    您可以登录 [Zilliz Cloud](https://cloud.zilliz.com) 控制台，然后在左侧导航栏中单击 **Clusters**。在集群列表中，单击目标集群名称，复制 **Connect** 区域中的 Endpoint，并将其用作上述 URI。
+    您可以登录 [Zilliz Cloud](https://cloud.zilliz.com.cn) 控制台，然后在左侧导航栏中单击 **Clusters**。在集群列表中，单击目标集群名称，复制 **Connect** 区域中的 Endpoint，并将其用作上述 URI。
 
 - **访问令牌**
 
@@ -104,7 +104,7 @@ add_connection(
 
     - API key
 
-        您可以登录 [Zilliz Cloud](https://cloud.zilliz.com) 控制台，然后在左侧导航栏中单击 **API Keys**。
+        您可以登录 [Zilliz Cloud](https://cloud.zilliz.com.cn) 控制台，然后在左侧导航栏中单击 **API Keys**。
 
     - 一组用于访问集群的用户名和密码，并以冒号（**:**）连接。
 
@@ -131,9 +131,9 @@ None
 ```python
 from pymilvus import connections
 
-SERVERLESS_ENDPOINT = "https://in03-************.api.gcp-us-west1.zillizcloud.com"
+SERVERLESS_ENDPOINT = "https://in03-************.api.ali-cn-hangzhou.zillizcloud.com"
 SERVERLESS_TOKEN = "db_admin:************"
-DEDICATED_ENDPOINT = "https://in03-************.api.gcp-us-west1.zillizcloud.com:19541"
+DEDICATED_ENDPOINT = "https://in03-************.api.ali-cn-hangzhou.zillizcloud.com:19541"
 DEDICATED_USER = "db_admin"
 DEDICATED_PASS = "*****************"
 

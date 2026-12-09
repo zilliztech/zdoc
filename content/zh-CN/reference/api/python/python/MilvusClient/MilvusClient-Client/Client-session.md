@@ -66,7 +66,7 @@ MilvusClient.session(
 from pymilvus import MilvusClient
 
 client = MilvusClient(
-    uri="https://{proj-xxxxxxxx}.{region}.api.zillizcloud.com",
+    uri="https://{proj-xxxxxxxx}.{region}.api.cloud.zilliz.com.cn",
     token="YOUR_API_KEY"
 )
 
@@ -92,6 +92,6 @@ entities = session.get(
 
 <Admonition type="info" title="Notes">
 
-此方法仅适用于按需计算。请使用项目 Endpoint 创建 `MilvusClient`，例如 `https://{project-id}.{region}.api.zillizcloud.com`，并将目标按需集群 ID 传给 `session()`。
+此方法仅适用于按需计算。请使用项目 Endpoint 创建 `MilvusClient`，例如 `https://{project-id}.{region}.api.cloud.zilliz.com.cn`，并将目标按需集群 ID 传给 `session()`。
 
 </Admonition>

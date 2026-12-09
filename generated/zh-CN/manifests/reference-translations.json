@@ -3437,7 +3437,7 @@
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-Client/v2-Client-MilvusClientV2.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "ab3aa31e8e4979c8570b2b080ff3e8a9f5875bd9454d9893f1ae7534520510f6",
-      "targetHash": "6d3645a5a2c33779da531da3ee0b44d14c9217d42ef30d63baff89baccfa0542",
+      "targetHash": "ac3d826e9d5876feb7168cfd841fa4175a12284668dbfe0efc989557f4caf2e3",
       "status": "translated"
     },
     {
@@ -4052,7 +4052,7 @@
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-DataImport/v2-DataImport-BulkImport/v2-BulkImport-bulkImport.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "cf9dc4948c833b378173e11370fde8890268b4d5183d6284912f2748402a9e44",
-      "targetHash": "ce4ca65acf0f64a52ea991a0bd0262bcf21be03a7178d0c68ca74ec3282c35ea",
+      "targetHash": "b3e5c1957de8660d90d510e8b4dcd0da941d28a26037b30e55bb6bdcad87446d",
       "status": "translated"
     },
     {
@@ -4070,7 +4070,7 @@
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-DataImport/v2-DataImport-BulkImport/v2-BulkImport-getImportProgress.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "8f3e2f9e5aeff3bd1306f12575732336a64f53583edeed19d4c216402932a6a3",
-      "targetHash": "b69f7faa6d1c3f7de2cfec9d598f044fbad491c385d2bc39068311e8c0ad425d",
+      "targetHash": "8d897ef4ea1c6fb987d05a4a0f3a3f3a5a7396655976a49c86a781cf1a0fb5d8",
       "status": "translated"
     },
     {
@@ -4079,7 +4079,7 @@
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-DataImport/v2-DataImport-BulkImport/v2-BulkImport-listImportJobs.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "c54d90349d94a6733b564aa1297a9f44b2beb5f3a363558d1977d5ba65972a3d",
-      "targetHash": "e32edbfa493d0eeb5ebbfb38863c97783b845c1485b1c20b7ae341c6428db3d1",
+      "targetHash": "3eeccbd387e8f0bbc740cd506c8f665c5ba98156b16789dc18b5108f8cfa447b",
       "status": "translated"
     },
     {
@@ -4205,7 +4205,7 @@
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-DataImport/v2-DataImport-VolumeBulkWriter/v2-DataImport-VolumeBulkWriter.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "713326c0a5d2458a31891771c71d074de147d9cedbd6756987b77526cc2d9c31",
-      "targetHash": "e2d81f2cc43eab6f5c539bb2363b6595f628bc22d82dbf6dff8929e52f01e2a4",
+      "targetHash": "19b368fc66c6e49feb1868897eea162371501f7464b2882fc6044296a737d26b",
       "status": "translated"
     },
     {
@@ -5033,7 +5033,7 @@
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-Volume/v2-Volume-VolumeFileManager/v2-Volume-VolumeFileManager.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "0ac90422a6bc6b059a85351a0dab3b61baabd0cc88ff2b2bfd0b1d2b74502ecd",
-      "targetHash": "728841eca371373e56f92aa2d66d47473c2590247b8086b3de0bf1d0395c8106",
+      "targetHash": "c7b353598c70469e9053d50ce64638168d855e12302e3c08f54498a1f2274a96",
       "status": "translated"
     },
     {
@@ -5069,7 +5069,7 @@
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-Volume/v2-Volume-VolumeManager/v2-Volume-VolumeManager.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "1dc0edc9d288f8763d76c1501b38d04339e9c33f8e873e5143fa18b407028f20",
-      "targetHash": "b5cf20905a6e25b55d9f093d49ace0225810eda697fbdb2f2b45d281fe9180c4",
+      "targetHash": "d8b5b7bc84953b3578ba11112e26496fffe01e587264cc95f84ccb3f5177b9d8",
       "status": "translated"
     },
     {
@@ -5087,7 +5087,7 @@
       "targetPath": "content/zh-CN/reference/api/java/java/v2/v2-Volume/v2-Volume-VolumeManager/v2-VolumeManager-deleteVolume.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "2d33606dbb6d4561cb1e82720c8d16264b243a628b946e43a8287e135a63cb66",
-      "targetHash": "9ce935b0c3007098b0040fbda76f856b54106e6f5d87a5ab465a7764248a327e",
+      "targetHash": "d8ded3b5c4b2f3ef21f34dea63e1bd537e35f5f7aa73575c970a6f4a3d130361",
       "status": "translated"
     },
     {
@@ -5411,7 +5411,7 @@
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/Client/Client-MilvusClient.md",
       "sourceCommit": "6d7f873657a9cc3c3ebc6adf20b582189a588094",
       "sourceHash": "da135fe0d1e3e453545afcb6f50eb29bfadb643c9291125218040273589aec5b",
-      "targetHash": "259307b9ca2f9a99d102781e9a1f38de2ceaca550ae1d4391643419c66085d09",
+      "targetHash": "41613fe5c854ee5cdc68fe9632194c393eb92fb8d79859b799be18b670165580",
       "status": "translated"
     },
     {
@@ -6752,7 +6752,7 @@
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/Volume/Volume-VolumeManager.md",
       "sourceCommit": "41a35f4d1a96fe4b96a5d302e4f7fbbcc33c59b9",
       "sourceHash": "505aafe499610988aa71feff739c3d595e6ab015fbaa55912315fc9e0a489ba7",
-      "targetHash": "ce67496cfd0417ff14a145617310dfc88bcb24eef97d2c20df67a389c4bcb210",
+      "targetHash": "8d5200f04efd5e69b14b0897442a9b165f9fd980be0bf367c5aae16d40a2c65d",
       "status": "translated"
     },
     {
@@ -6779,7 +6779,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/DataImport/DataImport-BulkImport/BulkImport-bulk_import.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "d7bde23316c76d58144ce78425898b47517488bb3d35118a2c1f05d3acc0143f",
-      "targetHash": "c00158fa8a692c8aa7f1016547fe310a854e4a3611d89807fc37348c3e97ec1d",
+      "targetHash": "1a7549414a69b09bc6e3fdd15053cdd2dc49ce7be0c407d90fad6e1dfd57fe02",
       "status": "translated"
     },
     {
@@ -6788,7 +6788,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/DataImport/DataImport-BulkImport/BulkImport-get_import_progress.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "2d85d9fd8ecf452fb9d07f9d86b91037e4853f15a4b25f7294b2f18e08f5ddf8",
-      "targetHash": "036683c3a53318f2302f2ed58fe8e6cf786c5864af631d5427ea0c2b3beb39b4",
+      "targetHash": "fd07bfc4fb8bcac2be8b796d6d73e1f207337ec2322fb55f08a1a033143da820",
       "status": "translated"
     },
     {
@@ -6797,7 +6797,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/DataImport/DataImport-BulkImport/BulkImport-list_import_jobs.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "2186d159a2fcb4f2bf14729ffa60364855807d04b62149760fb286e75efa88fb",
-      "targetHash": "1c63360807c7bcb0f3b906e1c8609520d64d8cfdb48cf15f6a2111256c0a11b3",
+      "targetHash": "193643eea9ef3f83bc6d41c664325fefd2307e328d6a94e4ddf6a169eba023fc",
       "status": "translated"
     },
     {
@@ -7517,7 +7517,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-drop_user.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "8927a8519ac4f34f9dc270f4263d98964ecadf7488e2c9282acbe45bfa836601",
-      "targetHash": "77577fe9717395ddbf75a99ce0708234d6113f33799a6d6d05a73c4de3e5f63c",
+      "targetHash": "14ea5f4953430a8327d13fc75d17716f1cd50782be11370ac56ae24d78f304f4",
       "status": "translated"
     },
     {
@@ -7526,7 +7526,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-grant_privilege_v2.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "37b83d551d7547e9b520fb506d3ee25e8766cda7faa0682898fddd74f5789bee",
-      "targetHash": "c7e8c0e8ba60ead1b31f625f85002467bc8b1d804e9776cf0979e5ca8b1f13c9",
+      "targetHash": "1c2184b9633370c937b6de66c284d38d14333ded73ff771d7a99b0fcc2531a97",
       "status": "translated"
     },
     {
@@ -7535,7 +7535,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-grant_role.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "58c8767653d4f10b7832a2dc3769e8118c00ce18f4a7bbc457a5482a43ac8de8",
-      "targetHash": "90ab3ee71f310a4ea31cb1a1d9c4dd320f86c7fa45fb76ce3c762aee9c39f593",
+      "targetHash": "89d32fb9f9cdef6c7d1f3f74824585cc4961a7da6ec67323420637c221b109e7",
       "status": "translated"
     },
     {
@@ -7544,7 +7544,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-list_privilege_groups.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "c28b7e59b14d963378d19937c4cdfec3b3c131be7a6b21bc26ee45ede32825c2",
-      "targetHash": "4e52b477c4d60be7537a5a9a3b46ffc300484ab38e046729a824cbe36e09aeee",
+      "targetHash": "490cba4d253c8fe7b98af2b7ba993b1564882bbe685dfb12c0d5dea8fe781d31",
       "status": "translated"
     },
     {
@@ -7553,7 +7553,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-list_roles.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "145d1925c9919a998facd59f23e982a160bb42efed36a43064d05827528e16b2",
-      "targetHash": "07b480baf3c42722c0a301afef91432de190e5bf0a2bed820f920aa5af8f93cc",
+      "targetHash": "8bf99cf583e20fcf55e33685f5bd8e93edd7cdd67509b9d1fbcb890ea5c724ac",
       "status": "translated"
     },
     {
@@ -7562,7 +7562,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-list_users.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "7ad45c13fa5a879e3bea77b9cc9d9dcd42993d4bc8f309f78073b5e3158e8720",
-      "targetHash": "2172ce39cfbeb6d8d8da75df00cae333d4ae0e87a34db24d6db3fe336a20461b",
+      "targetHash": "dbde4e3b987c0454c51e2557ce3917f424c4900135d0c73e267d36a35a771c2f",
       "status": "translated"
     },
     {
@@ -7589,7 +7589,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-revoke_privilege_v2.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "f8c09d1a40185f7a98be514adb070d1112c43fbf457fed63db4d437410e53bb9",
-      "targetHash": "db2c325da899bdf8151deba0c083d41172b0aa918ac8386ba3252eedaf1e22ca",
+      "targetHash": "ade511c85fc56556d5071b7c3ae1d7388c44d1ec4bf9d2f1222b37d6626cf1ae",
       "status": "translated"
     },
     {
@@ -7598,7 +7598,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Authentication/Authentication-revoke_role.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "bdd4c922973aba2d4f5eab837d63a9e52d2efe8f2474e8108e62a94187da6106",
-      "targetHash": "95ab2a713929e458ea8d7f06a1b0a506a1b6ab6ee4f8d5894da57e88af4c5762",
+      "targetHash": "4d732c80c67af6a6c55bc424be15237d4ece66392a5388defa8b9a9582de56cd",
       "status": "translated"
     },
     {
@@ -7634,7 +7634,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Client/Client-AsyncMilvusClient.md",
       "sourceCommit": "8cf0cfcca382b43c7c8c22e4bab3b8fe93cd618d",
       "sourceHash": "0e28fca0a6bde2d916cb0c1850643c8add74ba7cdb07653525d945762cc34465",
-      "targetHash": "cd7c76d034d969b25cf78ac92b938178233052cb6c53a6ca102dab73c0318024",
+      "targetHash": "d044652ae17c877f0a38d7b1a7d796dd6085ead82f78fb6041596c2bf32586d8",
       "status": "translated"
     },
     {
@@ -7643,7 +7643,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Client/Client-MilvusClient.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "be9e67826311e0af13f87a75e08f3a451445058cce56e2a528df6edcd6d66275",
-      "targetHash": "bf6ce269f961302102a7ec23b08e1dd7156f40bd1c0f87c65dac178fb96381d5",
+      "targetHash": "66781db423ebbbd542083166b340eb26e1c89871e30a382e2a6e5db7fda8307e",
       "status": "translated"
     },
     {
@@ -7652,7 +7652,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Client/Client-close.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "700568b7c4a67bbf751b8bcaa9f614bc214b3ebdc1736b531c3dd374a0cfa70c",
-      "targetHash": "39576ff6aa348878d008bb6411ae1c8b6339cabeff3d58003018c7abc2d94e22",
+      "targetHash": "be90df4c8daef26beaadc611130581ba0ea01df231b4b2cb816a7f20599f566d",
       "status": "translated"
     },
     {
@@ -7661,7 +7661,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Client/Client-session.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "33c937ad9ba6ade42ce58adc55434d60d79d0ff11e5c1ee6c623e284e66343a3",
-      "targetHash": "8820406d6b3a4c0ab5177e88382de7a51efe0b6c5966a0e8acd6427cf7edf065",
+      "targetHash": "4275527711ae6faebf3440c9142301520b5a70771dd9da4e00fab52ccd5dbafe",
       "status": "translated"
     },
     {
@@ -7823,7 +7823,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-alter_alias.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "71ee98ba08890379e171b26977b317271994a2f10fdd95fe2ab314c48d16a660",
-      "targetHash": "62832fbeda29d8ca51a505e5132b3646c49e2255b5ffc69ba49da71d64d48a96",
+      "targetHash": "17135bbf60165d81fdc3083979a9c927cb743bf14a6cf7c84daa34b5c4ac7a04",
       "status": "translated"
     },
     {
@@ -7832,7 +7832,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-alter_collection_field.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "4532133721c40296305dd5c34a87083b0864bb4a36eedbf210ce1c56f772a080",
-      "targetHash": "97e25c22369bb987c8b407061054355279fd2d8b92c40dfffe22efb00156463f",
+      "targetHash": "b9b40082a1926dc73b906c18774d8c4b1761b1b3898095120dc63c09bf658d29",
       "status": "translated"
     },
     {
@@ -7859,7 +7859,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-create_alias.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "a9705f5cae8a0703a659bf7451f846bab0202f3aa08c4a797f9aa50d90127271",
-      "targetHash": "9bc0ef44e2e2498e90460450bb854e11dae5b1a2815f30827959e1f688adfd66",
+      "targetHash": "80d895e982603600e0c76f2cbc59f87154ca6f3b72edcab7e6a8836005280fd3",
       "status": "translated"
     },
     {
@@ -7868,7 +7868,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-create_collection.md",
       "sourceCommit": "1ca4a10ae08ea008ecdc5235235124cc1f674b3c",
       "sourceHash": "ca1708bc09908a9eebc45942c273d7a68ab13bc6ca86ff431a7769b0c9ff54a7",
-      "targetHash": "cac9cba11e4a8be1e3624e1c731af68a2f940402a301b08a7394c15b0c87734c",
+      "targetHash": "86e0d1beba9b29c5f83de9a0da75c43ae840b64894e1a1129563870e47eb7065",
       "status": "translated"
     },
     {
@@ -7886,7 +7886,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-describe_alias.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "da0db7b6a93f07e66f3c0de9970ec31e34cb1cdfd61df5fd0574e96d4706974b",
-      "targetHash": "f56af5394fa0e74c1e1998ae28393f4095d8f4bf74a01ebb4d7dd20530116650",
+      "targetHash": "8503de895c4e1195cbe5d569993e2505434337bd403778964a19843141c8a326",
       "status": "translated"
     },
     {
@@ -7895,7 +7895,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-describe_collection.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "1157ada028bfcdcc57e79a4202539935cc6b4d448a85047d9ab83fefbc40fd60",
-      "targetHash": "0765f80b86ebfdb4c38ec835864f9f20c59beb672dcf0100032a967bcef9dfa9",
+      "targetHash": "f80a42662e9e45034f3c69ead99df1eadb3926d8b44b8f9d9565b80b7f3f50dc",
       "status": "translated"
     },
     {
@@ -7904,7 +7904,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-drop_alias.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "f8a37d42d87dbe58362a9e51047f9ad695039a36f8298a67c163f48dc87b2ea4",
-      "targetHash": "7b12785ef3e91751847ecd4d1e2f31dcc894c704a659d0a7d4162db7de52e4dc",
+      "targetHash": "acd4f6259c604f1fd4a1084c5f53920f5542b53dece39dca59ba466a38d640be",
       "status": "translated"
     },
     {
@@ -7913,7 +7913,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-drop_collection.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "9509391436ab1594b38910c071ee5dfc816c4a11cd228b9a30f0cb0dc4bf3d46",
-      "targetHash": "9b77b7ddd32530a4353a4f234a343f47e052ec2687b98c86f7aa0dfa810d0a15",
+      "targetHash": "07e46db72f1bd264d2ff69f4cc17921a510a18cb48f3bf9524c85a759bf44cff",
       "status": "translated"
     },
     {
@@ -7940,7 +7940,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-drop_collection_properties.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "dc65df3cb59bb9c3f63e6bd2ca347f4324ddd6e49914dc06d6cc56efb836fdd6",
-      "targetHash": "9830b9c5ed26c3598ee736e160d61474154066b58d95f8f5614c29edf13815ed",
+      "targetHash": "88b03a03fe9ed0e276ca3b0c15d8b2fed9a031ee7752b731a82b83d406f0182a",
       "status": "translated"
     },
     {
@@ -7949,7 +7949,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-get_collection_stats.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "41c9a2dbdbdeee3d0aca776cc2d012dc8c7b3ee308b442a77e7b9261a87607c5",
-      "targetHash": "d8459e39aab881af1186f001841624ed75e46b5d3eb118732015189f6270511d",
+      "targetHash": "2c6db6776f2803d0da1b515107e53722d535add9f87ea7411ea6b552d493de47",
       "status": "translated"
     },
     {
@@ -7958,7 +7958,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-get_refresh_external_collection_progress.md",
       "sourceCommit": "c76cc8c6604049703a02d79a0e5c1f5ffcd56352",
       "sourceHash": "9e3c9d720eedf1ad95654f0b0f931dd8bd3f03ed65030336d2332b87180c6980",
-      "targetHash": "caa476172b196ec80aa6d7887f70dfc301aa9e6a64e55f28c0eb98cd5942b8f2",
+      "targetHash": "9bcad9b1efba329a9db81910acef600dff8035532371d7d60fd522ff140bf59b",
       "status": "translated"
     },
     {
@@ -7967,7 +7967,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-has_collection.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "c14c2399c794ba8bd515b866595ee66d5b924be47a417112887b2aa3443ef8bc",
-      "targetHash": "467b994b591ba8745e3f159ff574ec48b4b08faacf73bf067b9e08b1ac4f6cba",
+      "targetHash": "55bcdcfe395769867260e19e9efcbaf5542182cbd631b5d62b6a76a93be742e4",
       "status": "translated"
     },
     {
@@ -7976,7 +7976,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-list_aliases.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "63fd799ee04c533d8135f004588d9f7e26f8d5622f249d12cda3d0809b4f48ab",
-      "targetHash": "141db0c75df5db6e34137814a7845506fed563e3a9f72b7dc31f0d18a10f4897",
+      "targetHash": "5717fda3e11be10473dcd85b080aa08dbfa6ffa9084fb5aa05a5eb6c37bdf4e0",
       "status": "translated"
     },
     {
@@ -7985,7 +7985,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-list_collections.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "8e252ca026856cf504b0fee7b98c25319fc5346fa2e0e3be2c8aa38dc4f07fb1",
-      "targetHash": "f7aab7226ecf4797bccf39dbb6071d3cde6c52f76116f95426411312f6de0cd6",
+      "targetHash": "124949bcc834b4fdb566fcd90c52de54783e09a87cfc45577af7c333396658ac",
       "status": "translated"
     },
     {
@@ -7994,7 +7994,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-list_refresh_external_collection_jobs.md",
       "sourceCommit": "c76cc8c6604049703a02d79a0e5c1f5ffcd56352",
       "sourceHash": "bd59544504b3a1b23b06d3c140e72ec326975b09b276dada836fa19443a9e86d",
-      "targetHash": "a8122cb55a27be6e1f09ee2277a09c725f8e8ae8006146a26facd45e8d975074",
+      "targetHash": "cbf5721ff2a0646eae240e1fd81cb0f3ce7b5cbe87a52144814633116682a7bb",
       "status": "translated"
     },
     {
@@ -8003,7 +8003,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-refresh_external_collection.md",
       "sourceCommit": "fc5c164e41eedc5c684a4b6a81e99e7e63dcfb89",
       "sourceHash": "4244420e3364b422af30f2dd104d9d1e2a4f10715e2ae9264bb132e7ac6e3339",
-      "targetHash": "cffa090a980aa3636d36f7be7951489f46f79b7873620517e2fc92c46cd4e2b5",
+      "targetHash": "fc8938d80a57128cb987e2ab3f81e7d708054ce9dbd2026339847d306ca278d7",
       "status": "translated"
     },
     {
@@ -8012,7 +8012,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Collections/Collections-rename_collection.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "20060fa20c7d598a162d2613d16817219d598a69012c1d1a384d7ab99183ea8a",
-      "targetHash": "882e749c6cbacaef88a2a7515c5ae27090aa88cdc862838d24949d5f8584a068",
+      "targetHash": "783c9482dafb72bd7caada71fc8e179398b83e4a0d32d6876a499aa2fc707a72",
       "status": "translated"
     },
     {
@@ -8048,7 +8048,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-create_database.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "38143fdcd0efaf79523407b3481b37a04ae938ff27f1b1e3fac89484d646fe4a",
-      "targetHash": "391e41a659cc3abad8b5081448acc65cad0d57f9ad878ea4f6b9631db30eaa16",
+      "targetHash": "3c04eb0e46422739314bff2fc728b123ce5601379dbf57bf6d76b083f55b81b4",
       "status": "translated"
     },
     {
@@ -8057,7 +8057,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-describe_database.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "922eaeac8834bc6761eed67c3a597d0a2dee22bda4e1570a02c792e459597c03",
-      "targetHash": "05104ceced37fd7480a49a68a90c5851a47d08b9aff5ae6059ae5ae6d139a494",
+      "targetHash": "9555b6c9ff06347b534d94903fb73e38a9797ec5641b0f0ff770fc085b9ac933",
       "status": "translated"
     },
     {
@@ -8066,7 +8066,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-drop_database.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "04208f7f518dba83ecd9518d8f8903be669b6a1159ca4aaf440c3d85e987f0bd",
-      "targetHash": "07d38153531a051794e80a5426cfb92c376a285db2dff9b692fff90128f463af",
+      "targetHash": "a760c483600b5dba780db73942d36b9631dc7d8296f183c92d855150849543d9",
       "status": "translated"
     },
     {
@@ -8084,7 +8084,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-list_databases.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "5fa1156ad7d5b1e9670e77a19c6f5ca85fbbe99feb48ee732b2f3e3991575871",
-      "targetHash": "bf989e93e1d9bca971502a0eb1e93289592ecf17730cd8a224f38d98feef7042",
+      "targetHash": "b66c780b2bc7761eb1715065eac97d1baa72a2f35e3f08f683c52514743564b4",
       "status": "translated"
     },
     {
@@ -8102,7 +8102,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Database/Database-using_database.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "c9a56db5ed6675d356a6ca43eb0b7ae082b70e06c1a16ca14ed08a7758d5ad6b",
-      "targetHash": "d2923d9d4d7cf15517c9c633db7867bb5fa18a23f62fab2ef417fe59e6839bf9",
+      "targetHash": "726858567a5c0f49cff9d8b53edc55605ac0e12aff65235b2deefac041c041a2",
       "status": "translated"
     },
     {
@@ -8303,7 +8303,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-add_index.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "82e066d8b0dbf74aec6ba046fe87c12229f3dc9534c469d4c0520747cc3b316e",
-      "targetHash": "2566c23e3238fa60b164762077352e82b90a892d53133d06a9135cc177453d3f",
+      "targetHash": "8632effe88f1a574ec40331ca14ecf8e6c5a0c82ff0b52a7d871faa854899460",
       "status": "translated"
     },
     {
@@ -8312,7 +8312,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-alter_index_properties.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "7f9c7031b23a22a314f24473d729f5cd1e1dd7fce963d340744a82e1bd8d7ef5",
-      "targetHash": "c02443526614093e53d8f0fea263bc5e835be9522edaafa75090aa7c79886402",
+      "targetHash": "96f4d46d8b8fd142303ab629c750aa7da4833b0d5f2cc8812517b75e11c08579",
       "status": "translated"
     },
     {
@@ -8330,7 +8330,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-create_index.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "62f33c39847611e625d94941e99252bd9b795fb781b84e67ca10786195f5386d",
-      "targetHash": "7fe757fc374fd5a6e2b1681910af21029ad368153b683d3269b48a342eff31eb",
+      "targetHash": "20f16e846992a7c0a12a3ba857286b61f5dbb274b40f4bc88fd8192bcd0fd871",
       "status": "translated"
     },
     {
@@ -8339,7 +8339,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-describe_index.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "d6a68c981203ed0e6644f070bdb0cd0de71540e51252d2c9b93725430b796335",
-      "targetHash": "66b9d2160d974e5ca45cd0943135763bd7d990525a982eaf28e8349b8cf951c4",
+      "targetHash": "207dbca54d5f8ca779c4edfefc0dc4231e7bf1c0cb26e799ee7a3446ffd91ea1",
       "status": "translated"
     },
     {
@@ -8348,7 +8348,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-drop_index.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "7993bee58c12616eaa76b34ce1da4072f110e7ddb295ee72e5f5caf15c93817d",
-      "targetHash": "82b340ee276966b65f20a76e9a09f743a5b393cdf7a70c6d46440dd4b31a0244",
+      "targetHash": "b220ee7913d893cb53ff45c3a9cbc73cc0cbda129aa2bc91a81cce4c0bb429c8",
       "status": "translated"
     },
     {
@@ -8357,7 +8357,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-drop_index_properties.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "02697c8cd002641e93179ba355e2847d43db7b8bb0060541de19173064948876",
-      "targetHash": "7fe37a3128a078de74116d3c61a5fb23b6a596e8f85d22d270d06f73fcb076fe",
+      "targetHash": "9aea7f589af0bd088f7fddae248055f68a2624736070a4f9f22a28d499c02669",
       "status": "translated"
     },
     {
@@ -8375,7 +8375,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-flush.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "568ed9bfc516937af311e158a786b4e1a180ace5767b8264783e2b5f3e731688",
-      "targetHash": "2ebd68cd70aff2ccf1b9aeb7213e510ba9ee816c1bc15a485d52f5106647b775",
+      "targetHash": "f1a209be34f098f7d5beb24872971fe2042310b889850c06c08a049b541949ff",
       "status": "translated"
     },
     {
@@ -8393,7 +8393,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-get_compact_state.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "21de66235121c8d472d4ebf7348f2c80fa66d60b442ef9aeec91ac42b71a0b65",
-      "targetHash": "94e8c7d30557e47b702f73c574b949f70c5740b6f9bbd6e95928aaa834adfec3",
+      "targetHash": "4fba454fb77968966d8a2a0b52a94f9882fbbc11a26c13321f98257875136d9f",
       "status": "translated"
     },
     {
@@ -8429,7 +8429,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-get_load_state.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "7be0cc934f0f5f104efdfba44b969197e4960696953003700dcffef3547496cf",
-      "targetHash": "1571a675213475fceb8dd2cf9b03725d47455a3b63c52d0975b227640e31a34d",
+      "targetHash": "eb87b07d209c716fea7fae875c795e48a0f9a72d7a24e69a231039c8caf51b76",
       "status": "translated"
     },
     {
@@ -8456,7 +8456,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-list_indexes.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "84f37846a57a67cdcb83cc0617245f81df96d203ff9e86473a59415b631f656c",
-      "targetHash": "edda895cecfe89eb936989c67f7459ec9e5234474c3412e61212cee8c301875d",
+      "targetHash": "b1de55901b71920f083146677c3b1a034cb963bd7164b85581afe1263d9de651",
       "status": "translated"
     },
     {
@@ -8492,7 +8492,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-load_collection.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "cda4d2aec308146ca1774a450579f570bd318eeafebb337a953550622887c69f",
-      "targetHash": "2659f03a945fa487cd7d3ab242bccf7465ebd083948ee2b2a31fccd8b70cdf2a",
+      "targetHash": "de90265c400fdc3bc88aa465056597ba2c7466df241d1d790db7b68ec3aaafbf",
       "status": "translated"
     },
     {
@@ -8501,7 +8501,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-optimize.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "a987c309741d700c1a83f55ae85f4eefeb7f4eb0ef0197c749a4af5a205be02e",
-      "targetHash": "2e0ce161d1030ff9f36ad44d88980df016ae7ab088ff78218f72c21eae5988aa",
+      "targetHash": "1455552b395776808b0be3f0f6ecb853a6685957eb761ee190326229a09fb688",
       "status": "translated"
     },
     {
@@ -8510,7 +8510,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-prepare_index_params.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "3238a9b286fd6b2b8d261901c70ca23883a3703cabc99c05fbb3e5b40ac2252f",
-      "targetHash": "d26378c68813e787c3ce449cc0d1ce70ec2fb247fca8bece08332ba22011f516",
+      "targetHash": "a281f755a7de6f2eb096f14edadc714a7fe99e574b8fa2b5eba192f8e5c9136e",
       "status": "translated"
     },
     {
@@ -8519,7 +8519,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Management/Management-refresh_load.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "e2dc395efae5153389005afd4a4f6cab4fa080709f2f8d4f4866741cb507015e",
-      "targetHash": "ed91a44da90606086e185089d5b72d53da9aa85a8065a0b72c55f2ec28ff3d6c",
+      "targetHash": "b7a44277e6d181563f32ffd2ff635cd9c8633b87eefa708e2391824bd021823d",
       "status": "translated"
     },
     {
@@ -8555,7 +8555,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-create_partition.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "ef9709896ffbe0c0b78f4cbb3c4009a3f85efb8e93a2161398f94b179fa28d96",
-      "targetHash": "cefb4f84ebc0579ea2bc63823b70480347ebcf7fc2e9b4cd249b8b6c3776f031",
+      "targetHash": "839300690e3514a11e87b7b0f55601f81bd38be428c113eed61bc2637eb4a7f4",
       "status": "translated"
     },
     {
@@ -8573,7 +8573,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-get_partition_stats.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "4ed5194463c1f71d9b0e1ec81cf0deeff335364de4f4ebc8952cb0faba74263b",
-      "targetHash": "989ca4c279ed3b946c745c31c25f4fd467128d0ea3e42eda7f9418b89f53f1c7",
+      "targetHash": "ce06cfd40e5b1a4815e97701c19d6b201c5107ceb934c2fe801095ca56adc64f",
       "status": "translated"
     },
     {
@@ -8582,7 +8582,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-has_partition.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "1fbb9ceb166383cb7509c6f59b0d2655ccc2e6865a20463d4d4bbffb2c5d9757",
-      "targetHash": "a135814e49e1209b1e47816ffc27a9459d8bc0d3b3173788a9ad4dcbace7aef6",
+      "targetHash": "4c83c916a7dbedcb6415e52dde45c271ec59e5a7ba8ea048af06148e2ae6c32a",
       "status": "translated"
     },
     {
@@ -8591,7 +8591,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-list_partitions.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "177139f3a165341c2a1fb499a27fce0340bd1a6fbe88207501f9379f88875268",
-      "targetHash": "10c069f3954b7b3e95a3c613a992c289693bbaa83f600c27ee3674e0e3d3f7c7",
+      "targetHash": "f2586422e3656184db2ad2b98f95f79d3dbf66e833e2a73da915c9f643b61b3d",
       "status": "translated"
     },
     {
@@ -8600,7 +8600,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-load_partitions.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "03c25345844f32c0c69846fb97b5211942c195edbffeb7da7417fd028ab76050",
-      "targetHash": "ed8ad1718f9046b5947ecbc1fd02088b35423150cc744099b079a4e79e023488",
+      "targetHash": "0128080b8409217f2e799989de5635bd6f3d966f8454330595004a34d814c249",
       "status": "translated"
     },
     {
@@ -8609,7 +8609,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Partitions/Partitions-release_partitions.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "d00a345b9a85944101c09df36a51df170b08c71d5225bb123f4f7ff09c9f8d15",
-      "targetHash": "676994b1b46d64fa4e48cdefb34f364782b474d579ae83621b237e9316f961aa",
+      "targetHash": "b5dffccc393754585a8ea374a40a2738405405ad222802852f2de772e85a8ca3",
       "status": "translated"
     },
     {
@@ -8906,7 +8906,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-delete.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "f6e33af4a5e4b07b0b5670ccd161833266cb4bc264b067b8580fda810f7dd19a",
-      "targetHash": "0b0130cc332e53b9daa34430d17dca7e51056d6291196447ffe95abf9ede466c",
+      "targetHash": "9454e5b7eca6c75507c91178f51ee9d69134ac7cd54005e4d2f934d3af3a54a4",
       "status": "translated"
     },
     {
@@ -8915,7 +8915,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-get.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "f5d616b0840703bc7cbed3b1bda4fca06e492971d60d240bd6d4b87c157fb1c8",
-      "targetHash": "5e4aced1b58677f4c61dc3a02873a53467ad81e58eda3ad2d8150c8ec7d8eba1",
+      "targetHash": "52e343c01ce8732f85cf414f4294f414c6e861e2d00058feed2a21f3cbc10b1c",
       "status": "translated"
     },
     {
@@ -8933,7 +8933,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-insert.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "241afd433e1cf0a1e08b08feb10ed02a12a7f8180e8f4b6a3546325ea18005b0",
-      "targetHash": "2c1334a100f2dadb625da1d572dc60b35cc494585d28acb1e870800181b8cd54",
+      "targetHash": "7c14080456a91367ca96053368165ee998bfdcb59f83b46a022ea3cd126d0800",
       "status": "translated"
     },
     {
@@ -8942,7 +8942,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-query.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "e04c734f2cd88d662c7f7e8c0ac726a6f5a9301302ec23a1eb7233224236c4a2",
-      "targetHash": "d9c3d845395de7995a072d516a68e8e8f24dc7e1b27a38a5b4ca8256e48fe859",
+      "targetHash": "c59fec96dcee399fb58d904abd2265d394bf6db2ff5b43e7134bb6225bf4c340",
       "status": "translated"
     },
     {
@@ -8951,7 +8951,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-query_iterator.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "56dfc88f7c94e69d87ee80a14da76f0fb60513f728d8876261ee52520514116e",
-      "targetHash": "a75ef18d1b6947fc648faf62bcc60070a9a2eab089a9990dc31d78e51f84b663",
+      "targetHash": "806048a474d9224a533f889aadac80b07889d0b6b0234e6014b3d3529d0622b7",
       "status": "translated"
     },
     {
@@ -8960,7 +8960,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/MilvusClient-Vector/Vector-search.md",
       "sourceCommit": "1ca4a10ae08ea008ecdc5235235124cc1f674b3c",
       "sourceHash": "3b92de4b2c61d65ac5b01d4bc72fab6acbc34cce9400d63aed06dfd24ff4b657",
-      "targetHash": "b3ae987834d18ec63e4ebd007bf369e85c168e7b2a1b336af64bd7fd3642fc1f",
+      "targetHash": "8ddd037471d53465145a7e5890ef8e66448713eca2b1c7f1705a2a92449a0bca",
       "status": "translated"
     },
     {
@@ -9329,7 +9329,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-Connections/Connections-add_connection.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "53dd61ef45a6bd149dd760cdc0a6293b4f48b695afccc1952e8ab76854008f5c",
-      "targetHash": "8066c16340997f8a56e16a134f8d46fe4e73cb73e5318012487e32c17434450e",
+      "targetHash": "5b16431e9bc7243db8c61a5c7d31b4de576eb60d12369b6ae24dfbc07016f921",
       "status": "translated"
     },
     {
@@ -9338,7 +9338,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-Connections/Connections-connect.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "7109eff656e9886425526c669839d15c73247affcd20fc90fbaf5c9055874a72",
-      "targetHash": "c927cdff57098fa0e5b72b3516c7a28621eb131bb2f59ca9e54b75aace02e8fe",
+      "targetHash": "61b938b2059e1357f4476bb8a414adc5bb346f4a65215146cfa93c6edebe48d3",
       "status": "translated"
     },
     {
@@ -9356,7 +9356,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-Connections/Connections-get_connection_addr.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "11bfc9d9152231f32453f305c6db0a4a80eeb9d2c5aa666d2adc7c78170a1ccb",
-      "targetHash": "60b7afa3ac09f5fb45c5318ef16074d188c58f80efc907b7051fc8adfd2d13d7",
+      "targetHash": "4b2c498b5873bd38370534b35e150d066af82e46ff8b457b80edd054b201f873",
       "status": "translated"
     },
     {
@@ -9374,7 +9374,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-Connections/Connections-list_connections.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "0e4d408fa3b43c4350f14846be72f162465bba377aef6902eac64e97dce961d3",
-      "targetHash": "dab578ec480536444f61aebaa59d74c8c908b99b8335cdc8fe6a344451ae4e79",
+      "targetHash": "2fa8987a2114faa96773fa6e7f019491f0c5cbec58fbe558705fcb47393f2b83",
       "status": "translated"
     },
     {
@@ -9392,7 +9392,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/ORM/ORM-Connections/ORM-Connections.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "5bf9e31a1f4984aca839fb8a94db37acb135db2179b0a32e4b3e8bacb7da26d6",
-      "targetHash": "0149b571a86d653f5961dca6141e4977b68d0407051c8c5f8603564155962508",
+      "targetHash": "319271b01e6d57a81d767741b7a76af9bada488dbc7dd937bf06aec81bb50d52",
       "status": "translated"
     },
     {
@@ -10175,7 +10175,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/Volume/Volume-VolumeFileManager/Volume-VolumeFileManager.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "23aea21ca44ea9477abdf14ca311e190764d1aeaaf1dbce3419428c4b13a0333",
-      "targetHash": "69f1fb1f690072e881b5f26efa24000c22ddf4b7bedf8815d38cb9fc84d3040f",
+      "targetHash": "e7fdf4009b6fe56897be61cf6497ed49b635880ad1a632b4264c822a6597b588",
       "status": "translated"
     },
     {
@@ -10193,7 +10193,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/Volume/Volume-VolumeManager/Volume-VolumeManager.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "9c000dd5fcf7fccdee30c2b2255a1a67a9ead485a4030e3e8c54f07dfd211b32",
-      "targetHash": "249bcd6e663fb51ebfe60c7cd019d150e4615b014500947b7aa41af17a3d5c12",
+      "targetHash": "dbc6a1157f7ca9419c21b2d3902742fbcd223ff7487289a2596f9efa36408927",
       "status": "translated"
     },
     {
@@ -10202,7 +10202,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/Volume/Volume-VolumeManager/VolumeManager-create_volume.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "6d31607f09002027b078ced34e2a96e884bd75b3af356084528786f9d258ee23",
-      "targetHash": "f9c9483ca06c5a0765aa6745a5592db3403365f638d778ff61250aa11b3c0569",
+      "targetHash": "1b0cb36e21082524b153e5800eaaf9acaec9c0772f60377ceb13d9795519bd98",
       "status": "translated"
     },
     {
@@ -10211,7 +10211,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/Volume/Volume-VolumeManager/VolumeManager-delete_volume.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "a7d0cfd0f042712b93f7ec4cfe76d99e5141d7dc60a22927f1bf0932074f77a6",
-      "targetHash": "9b1514d477591b3165191bf0b249d781b232e0a269a914ddde45063c3d0a3ba4",
+      "targetHash": "1e742ff89b84401b4b54d67b8d9052d9cbd96f32e0f220257317c873179f9cf5",
       "status": "translated"
     },
     {
@@ -10220,7 +10220,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/Volume/Volume-VolumeManager/VolumeManager-describe_volume.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "a7e29bb52352f057e0e8310dea197a21109715ab975f01087ebfb81eb06f9b46",
-      "targetHash": "425038444cc1fc5d71c6c2fd8b3e25f14135887d904f2caae303984902d362f1",
+      "targetHash": "23fb65f07e840ee39178e36758f4033472c78beb7e40d71bd3921934e5cdfd51",
       "status": "translated"
     },
     {
@@ -10229,7 +10229,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/Volume/Volume-VolumeManager/VolumeManager-list_volumes.md",
       "sourceCommit": "5970a6bce308071b1108c24fa72241f5020f8632",
       "sourceHash": "6dcb3ccbced16d882dae50ac19f00dd79e53ebbe0699c2e54e4c7fb94abaf8f0",
-      "targetHash": "c73dc1a4ac0170966f384cc2b7bcfe4c5e7f0f58c7ea83c47abff6c56c1f8f59",
+      "targetHash": "959a100d98f7c547ba5f00dd356ec9e09d1ab39477014bce3498d47cab489ee1",
       "status": "translated"
     },
     {
@@ -10247,7 +10247,7 @@
       "targetPath": "content/zh-CN/reference/api/python/python/python.md",
       "sourceCommit": "cf43040fe88481c116f85a8df9193ed889085c34",
       "sourceHash": "8fa2562adfe48a79d7a386258f21a2bfa35d24a6b55e82b6c45e20a5c72942c1",
-      "targetHash": "143816e09581a73e822c59405ee322c3d11cf12b53ed54922efab78cd7ff2807",
+      "targetHash": "76e416b1a39540258339d6773d74bc442933c09334ffc25a94256420cc26a528",
       "status": "translated"
     },
     {
@@ -10445,7 +10445,7 @@
       "targetPath": "content/zh-CN/reference/api/rust/rust/Client/Client-ConnectConfig.md",
       "sourceCommit": "3a8e2a11bae0c72e9ad301f987e8afe5cb80cd6a",
       "sourceHash": "b7ec26225d25c85294bf42bed5ab159cf36baf083dc2dd00bfcf2995331f070d",
-      "targetHash": "c880f6a0407cd07c7ec96ca13b840cce71f382098ab5efda108a8eed548de661",
+      "targetHash": "a23ff39cfd78d3c71439b62d2685a94b6d973cebf824879e8cdeacff0af6af5b",
       "status": "translated"
     },
     {

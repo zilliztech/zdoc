@@ -66,7 +66,7 @@ public class VolumeBulkWriter
 
 - `withCloudEndpoint(String cloudEndpoint)`
 
-    Zilliz Cloud 公共 API Endpoint。请将此值设置为 `https://api.cloud.zilliz.com`。
+    Zilliz Cloud 公共 API Endpoint。请将此值设置为 `https://api.cloud.zilliz.com.cn`。
 
 - `withApiKey(String apiKey)`
 

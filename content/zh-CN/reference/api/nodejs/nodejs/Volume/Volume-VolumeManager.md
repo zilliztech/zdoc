@@ -211,7 +211,7 @@ new VolumeManager(config: VolumeManagerConfig)
 ```javascript
 const created = await volumeManager.createVolume({
   projectId: 'proj-xxxxxxxx',
-  regionId: 'aws-us-west-2',
+  regionId: 'ali-cn-hangzhou',
   volumeName: 'my-external-volume',
   type: 'EXTERNAL',
   storageIntegrationId: 'int-xxxxxxxx',

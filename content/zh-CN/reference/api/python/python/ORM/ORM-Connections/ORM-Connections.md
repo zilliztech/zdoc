@@ -67,7 +67,7 @@ connections.connect(
 
 - **集群 Endpoint**
 
-    您可以登录 [Zilliz Cloud](https://cloud.zilliz.com) 控制台，在左侧导航栏中单击 **Clusters**。在集群列表中，单击目标集群的名称，然后在 **Connect** 区域复制其 Endpoint。
+    您可以登录 [Zilliz Cloud](https://cloud.zilliz.com.cn) 控制台，在左侧导航栏中单击 **Clusters**。在集群列表中，单击目标集群的名称，然后在 **Connect** 区域复制其 Endpoint。
 
 - **访问令牌**
 
@@ -75,7 +75,7 @@ connections.connect(
 
     - API key
 
-        您可以登录 [Zilliz Cloud](https://cloud.zilliz.com) 控制台，在左侧导航栏中单击 **API Keys**。
+        您可以登录 [Zilliz Cloud](https://cloud.zilliz.com.cn) 控制台，在左侧导航栏中单击 **API Keys**。
 
     - 一对用于访问集群的用户名和密码，二者以冒号（**:**）连接。
 

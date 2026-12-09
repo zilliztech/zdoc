@@ -84,6 +84,6 @@ CloudDescribeImportRequest request = CloudDescribeImportRequest.builder()
     .jobId(jobId)
     .apiKey(API_KEY)
     .build();
-String response = BulkImportUtils.getImportProgress("https://api.cloud.zilliz.com", request);
+String response = BulkImportUtils.getImportProgress("https://api.cloud.zilliz.com.cn", request);
 ```
 

@@ -54,7 +54,7 @@ get_import_progress(
 - **url** (*str*) -<br/>
   **[必需]**
 
-    Zilliz Cloud API 服务器 Endpoint，即 `https://api.cloud.zilliz.com`。
+    Zilliz Cloud API 服务器 Endpoint，即 `https://api.cloud.zilliz.com.cn`。
 
 - **job_id** (*str*) -<br/>
   **[必需]**<br/>
@@ -113,10 +113,10 @@ get_import_progress(
 from pymilvus.bulk_writer import get_import_progress
 
 response = get_import_progress(
-    url="https://api.cloud.zilliz.com",
+    url="https://api.cloud.zilliz.com.cn",
     api_key="YOUR_API_KEY",
     project_id="proj-xxxx",
-    region_id="aws-us-west-2",
+    region_id="ali-cn-hangzhou",
     job_id="job-123",
 )
 print(response.json())

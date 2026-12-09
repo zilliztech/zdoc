@@ -55,7 +55,7 @@ VolumeManager(
 
     **[必需]**
 
-    Zilliz Cloud Endpoint，即 `https://api.cloud.zilliz.com`。
+    Zilliz Cloud Endpoint，即 `https://api.cloud.zilliz.com.cn`。
 
 - **apiKey** （*str*） -
 
@@ -88,7 +88,7 @@ import io.milvus.bulkwriter.VolumeManager;
 import io.milvus.bulkwriter.VolumeManagerParam;
 
 VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
-    .withCloudEndpoint("https://api.cloud.zilliz.com")
+    .withCloudEndpoint("https://api.cloud.zilliz.com.cn")
     .withApiKey("YOUR_API_KEY")
     .build();
         

@@ -99,7 +99,7 @@ connect(
 
     - **uri** (*string*) -
 
-        Zilliz Cloud 集群的 URI。例如：**https://in01-&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;.aws-us-west-2.vectordb-uat3.zillizcloud.com:19540**.
+        Zilliz Cloud 集群的 URI。例如：**https://in01-&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;&ast;.ali-cn-hangzhou.vectordb-uat3.zillizcloud.com:19540**.
 
     - **host** (*string*) -
 
