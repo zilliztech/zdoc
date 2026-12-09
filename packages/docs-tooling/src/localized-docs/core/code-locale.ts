@@ -14,6 +14,10 @@ import {
  * or endpoint into the published page. Normalizing the assembled Markdown keeps
  * the emitted MDX, its receipt hash, and the published file in agreement.
  *
+ * The Translation producer runs this same whole-page pass for machine-translated
+ * Chinese Reference pages: those are published from the Translation checkpoint
+ * rather than the Guides assembly, so the publication adapters never see them.
+ *
  * Bare Global region ids are localized too (`aws-us-west-2`, `gcp-us-west1` to
  * `ali-cn-hangzhou`), because Chinese examples must not point at Global regions
  * even when the value sits in prose or in a JSON array. A bracketed list that
