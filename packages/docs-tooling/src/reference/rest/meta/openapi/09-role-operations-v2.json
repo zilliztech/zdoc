@@ -1740,21 +1740,6 @@
                       }
                     }
                   },
-                  "description": {
-                    "type": "string",
-                    "x-added-at": "2.6.x",
-                    "x-last-modified": "2.6.x",
-                    "x-deprecated-since": null,
-                    "description": "An optional description of the role.",
-                    "x-i18n": {
-                      "zh-CN": {
-                        "description": "角色的可选描述。"
-                      },
-                      "ja-JP": {
-                        "description": "ロールの任意の説明。"
-                      }
-                    }
-                  },
                   "force": {
                     "type": "boolean",
                     "description": "Controls whether the role is dropped forcefully.",
