@@ -2344,6 +2344,21 @@
       "reason": "Two-stage trusted-isolated PR image offload bot (read-only prepare without secrets -> workflow_run on trusted master with CLOUD_DOCS_IMAGE_BOT_TOKEN and atomic --force-with-lease CAS push), read-only cloud-docs-validate required PR check (no top-level paths filter, in-job detect-changes.cjs, zero-image gate, publish[].path warning, 14-day dual-manual x dual-channel preview artifact), and VS Code/Cursor native Cmd+V paste-to-assets settings."
     },
     {
+      "id": "cloud-docs-content",
+      "paths": [
+        "cloud-docs/guides/**"
+      ],
+      "focusedTests": [
+        "pnpm docs-tooling cloud-docs check --root cloud-docs/guides"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Cloud-only English Guides source inputs (cloud-docs/guides/pages/<page-id>/{page.yaml,source.md}) are master-authored and validated by cloud-docs check/pr-check before Fetch consumes them."
+    },
+    {
       "id": "cloud-pages-fetch-routing",
       "paths": [
         "packages/docs-tooling/src/lark/cloudPageBundle*",

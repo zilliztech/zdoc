@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/metrics-alerts/metrics-alerts-reference
+  - manual: guides-byoc
+    path: tutorials/management/metrics-alerts/metrics-alerts-reference
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "KnnBwce9JifxvXkd070cvgUPnag"
+  migrated_from_dev_sha: "6989de49cbc3eef440b5eee3671fc2f0b69bf79a"
