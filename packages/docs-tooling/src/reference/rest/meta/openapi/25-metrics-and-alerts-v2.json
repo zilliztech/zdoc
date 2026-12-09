@@ -2798,6 +2798,9 @@
                         "code": {
                           "type": "integer",
                           "format": "int32",
+                          "enum": [
+                            0
+                          ],
                           "description": "Response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -2810,6 +2813,10 @@
                         },
                         "data": {
                           "type": "object",
+                          "nullable": true,
+                          "enum": [
+                            null
+                          ],
                           "description": "Response payload; the type varies by endpoint.",
                           "x-i18n": {
                             "zh-CN": {
@@ -2820,7 +2827,11 @@
                             }
                           }
                         }
-                      }
+                      },
+                      "required": [
+                        "code",
+                        "data"
+                      ]
                     },
                     {
                       "x-tab-label": "error",
