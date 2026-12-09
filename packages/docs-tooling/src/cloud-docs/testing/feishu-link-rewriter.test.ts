@@ -177,4 +177,43 @@ Bad base62 block: [Base62](https://zilliverse.feishu.cn/wiki/docTokenA1111111111
       'IMPORT_UNRESOLVED_FEISHU_LINK',
     ])
   })
+
+  it('preserves public Lark/Feishu developer platform documentation links while still blocking tenant internal URLs', () => {
+    const baseIndex = buildFeishuLinkIndex({
+      snapshot: sampleSnapshot,
+      activePages,
+    })
+
+    const markdown = `# Notification Channels
+
+Follow [Lark Custom Bot](https://open.larksuite.com/document/client-docs/bot-v3/add-custom-bot) and [Feishu Open Platform](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot) or [Lark Home](https://www.larksuite.com/en_us/).
+`
+    const ok = rewriteFeishuLinks({
+      markdown,
+      currentPageId: 'manage-notification-channels',
+      currentManuals: ['guides', 'guides-byoc'],
+      index: baseIndex,
+      context: { file: 'cloud-docs/guides/pages/manage-notification-channels/source.md', page: 'manage-notification-channels' },
+    })
+    expect(ok.errors).toEqual([])
+    expect(ok.rewrites).toEqual([])
+    expect(ok.markdown).toContain('https://open.larksuite.com/document/client-docs/bot-v3/add-custom-bot')
+    expect(ok.markdown).toContain('https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot')
+
+    const tenantInternal = `# Bad
+
+See [Internal Base](https://zilliverse.feishu.cn/base/AppToken1234567890) and [Public Wiki](https://open.larksuite.com/wiki/UnmappedToken123456).
+`
+    const blocked = rewriteFeishuLinks({
+      markdown: tenantInternal,
+      currentPageId: 'manage-notification-channels',
+      currentManuals: ['guides'],
+      index: baseIndex,
+      context: { file: 'cloud-docs/guides/pages/manage-notification-channels/source.md', page: 'manage-notification-channels' },
+    })
+    expect(blocked.errors.map(e => e.code)).toEqual([
+      'IMPORT_UNRESOLVED_FEISHU_LINK',
+      'IMPORT_UNRESOLVED_FEISHU_LINK',
+    ])
+  })
 })

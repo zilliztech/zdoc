@@ -116,6 +116,11 @@ jobs:
           IMAGE_BED_URL: ${{ vars.IMAGE_BED_URL || '' }}
         run: |
           set -euo pipefail
+          dev_site_root="$RUNNER_TEMP/dev-site-root"
+          rm -rf "$dev_site_root"
+          mkdir -p "$dev_site_root"
+          git fetch --no-tags --filter=blob:none origin refs/heads/dev:refs/remotes/origin/dev
+          git archive refs/remotes/origin/dev content/en/guides content/en/byoc content/en/reference | tar -x -C "$dev_site_root"
           extra_args=()
           if [[ "$IS_FORK" == true ]]; then
             extra_args+=(--fork)
@@ -125,6 +130,7 @@ jobs:
             --base "$BASE_SHA" \
             --head "$SOURCE_SHA" \
             --root cloud-docs/guides \
+            --dev-root "$dev_site_root" \
             --preview-out "$RUNNER_TEMP/cloud-docs-preview" \
             ${extra_args[@]+"${extra_args[@]}"} > "$RUNNER_TEMP/cloud-docs-validation.log" 2>&1 || status=$?
           cat "$RUNNER_TEMP/cloud-docs-validation.log"
