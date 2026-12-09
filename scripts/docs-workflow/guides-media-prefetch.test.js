@@ -690,3 +690,48 @@ test('prefetchGuidesMedia blocks uploading a blank Feishu board preview, cancels
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('media prefetch validates and skips cloud-page records in full and incremental selection', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'guides-media-cloud-'))
+  try {
+    const sourceDir = path.join(root, 'sources')
+    const snapshotPath = path.join(root, 'snapshot.json')
+    const planPath = path.join(root, 'plan.json')
+    writeSource(sourceDir, 'feishu.json', [{ image: { token: 'img1', caption: { content: 'img1' } } }])
+    const snapshot = {
+      records: [
+        {
+          record_id: 'rec-feishu',
+          table_id: 'tbl-mgmt',
+          doc_token: 'doc-feishu',
+          source_file: 'feishu.json',
+        },
+        {
+          record_id: 'rec-cloud',
+          table_id: 'tbl-mgmt',
+          doc_token: 'cloud-aws-kms',
+          source_kind: 'cloud-page',
+          cloud_page: {
+            group: 'guides',
+            page: 'aws-kms',
+            page_url: 'tutorials/management/cmek/aws-kms',
+            record: 'generated/en/manifests/cloud-pages/guides/aws-kms.json',
+            inputs_sha256: 'a'.repeat(64),
+          },
+        },
+      ],
+    }
+    fs.writeFileSync(snapshotPath, JSON.stringify(snapshot))
+    fs.writeFileSync(planPath, JSON.stringify({
+      mode: 'incremental',
+      affected_tables: ['tbl-mgmt'],
+      expanded_tokens: ['doc-feishu'],
+    }))
+
+    assert.deepEqual(selectSourceFiles({ sourceDir, snapshotPath }), ['feishu.json'])
+    assert.deepEqual(selectSourceFiles({ sourceDir, snapshotPath, planPath }), ['feishu.json'])
+    assert.deepEqual(selectRequiredSourceFiles({ sourceDir, snapshotPath, planPath }), ['feishu.json'])
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})

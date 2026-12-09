@@ -287,4 +287,60 @@ describe('validation', () => {
   ] as const)('rejects malformed runtime JSON %#', (value, error) => {
     expect(() => validateRevisionInventory(value)).toThrow(error)
   })
+
+  it('validates and excludes cloud-page records from Feishu revision accounting', () => {
+    const cloudRecord = {
+      record_id: 'rec-cloud-1',
+      source_kind: 'cloud-page',
+      doc_token: 'cloud-aws-kms',
+      title: 'AWS KMS',
+      cloud_page: {
+        group: 'guides',
+        page: 'aws-kms',
+        page_url: 'tutorials/management/cmek/aws-kms',
+        record: 'generated/en/manifests/cloud-pages/guides/aws-kms.json',
+        inputs_sha256: 'a'.repeat(64),
+      },
+    }
+    const cloudReceipt = {
+      schema_version: 1,
+      page_id: 'aws-kms',
+      master_sha: '1'.repeat(40),
+      dev_commit: null,
+      channel: null,
+      source_sha256: 'b'.repeat(64),
+      shared_config_sha256: 'c'.repeat(64),
+      outputs: [{
+        manual: 'guides',
+        path: 'content/en/guides/tutorials/management/cmek/aws-kms.md',
+        sha256: 'd'.repeat(64),
+        channels: {
+          current_sha256: 'e'.repeat(64),
+          next_sha256: 'f'.repeat(64),
+        },
+      }],
+    }
+    const built = buildRevisionInventory({
+      group: 'guides',
+      complete: true,
+      generatedAt: '2026-12-09T08:00:00Z',
+      sourceRunId: 'run-1',
+      snapshots: [{
+        records: [
+          {doc_token: 'feishu-1', title: 'Feishu Page', source_file: 'a.json', source_hash: 'h1', output_paths: ['content/en/guides/a.md']},
+          cloudRecord,
+        ],
+      }],
+      cloudReceiptsByRecordId: new Map([['rec-cloud-1', cloudReceipt]]),
+    })
+    expect(built.records.map(r => r.canonicalToken)).toEqual(['feishu-1'])
+
+    expect(() => buildRevisionInventory({
+      group: 'guides',
+      complete: true,
+      generatedAt: '2026-12-09T08:00:00Z',
+      sourceRunId: 'run-1',
+      snapshots: [{ records: [cloudRecord] }],
+    })).toThrow(/Missing cloud receipt/i)
+  })
 })
