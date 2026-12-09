@@ -364,19 +364,23 @@ export function renderPrBody(input: PrBodyInput): string {
       } else if (todo.kind === 'en-deleted') {
         lines.push('  - 英文改后：（已删除）')
       }
-      if (todo.zhCurrent !== undefined && todo.zhCurrent.trim()) {
-        const currentLabel =
-          todo.autoApplied === 'removed'
-            ? '原中文（已同步删除）'
-            : todo.autoApplied === 'drafted'
-              ? '原中文'
-              : '当前中文'
-        lines.push(formatIndentedEvidence(currentLabel, todo.zhCurrent))
+      const hasZhCurrent = todo.zhCurrent !== undefined && todo.zhCurrent.trim().length > 0
+      const hasZhCandidate = todo.zhCandidate !== undefined && todo.zhCandidate.trim().length > 0
+      if (hasZhCurrent) {
+        lines.push(formatIndentedEvidence('原中文', todo.zhCurrent!))
       }
-      if (todo.zhCandidate !== undefined && todo.zhCandidate.trim()) {
-        const candidateLabel =
-          todo.autoApplied === 'drafted' ? '更新后中文（已写入）' : '候选建议'
-        lines.push(formatIndentedEvidence(candidateLabel, todo.zhCandidate))
+      if (todo.autoApplied === 'removed') {
+        lines.push('  - 更新后中文：（已同步删除）')
+      } else if (todo.autoApplied === 'drafted') {
+        if (hasZhCandidate) {
+          lines.push(formatIndentedEvidence('更新后中文（已写入）', todo.zhCandidate!))
+        } else {
+          lines.push('  - 更新后中文：（已按最新英文重新起草并写入，详见 Files changed）')
+        }
+      } else if (hasZhCandidate) {
+        lines.push(formatIndentedEvidence('候选建议', todo.zhCandidate!))
+      } else if (hasZhCurrent && todo.kind !== 'ui-term') {
+        lines.push('  - 更新后中文：（未自动改写，已逐字保留，请按需人工调整）')
       }
     }
   }
