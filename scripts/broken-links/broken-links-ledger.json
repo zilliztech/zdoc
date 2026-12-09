@@ -16,13 +16,6 @@
       "decided_at": "2026-11-23T00:00:00.000Z"
     },
     {
-      "source_path": "/docs/byoc/cash-recharge",
-      "site": "zh-CN",
-      "target": "/docs/byoc/manage-invoice",
-      "note": "Pending decision: the zh byoc publish set lacks manage-invoice/update-payment-method (digest baseline 2026-11-21).",
-      "decided_at": "2026-11-23T00:00:00.000Z"
-    },
-    {
       "source_path": "/docs/home",
       "site": "zh-CN",
       "target": "/docs/migrate-from-pinecone",
