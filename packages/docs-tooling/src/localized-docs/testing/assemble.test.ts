@@ -1761,6 +1761,10 @@ client = MilvusClient(
 \`\`\`text
 https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
 \`\`\`
+
+| 类型 | Endpoint 格式 |
+| --- | --- |
+| Dedicated | \`https://{project-id}.{region}.api.zillizcloud.com\` |
 `
 
       const result = await assembleLocalizedPage({
@@ -1776,8 +1780,10 @@ https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
       if ('errors' in result) return
       expect(result.preMdxMarkdown).toContain('in01.ali-cn-hangzhou.vectordb.zilliz.com.cn')
       expect(result.preMdxMarkdown).toContain('https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530')
+      expect(result.preMdxMarkdown).toContain('https://{project-id}.{region}.api.cloud.zilliz.com.cn')
       expect(result.mdx).toContain('in01.ali-cn-hangzhou.vectordb.zilliz.com.cn')
-      expect(result.mdx).not.toContain('vectordb.zillizcloud.com')
+      expect(result.mdx).toContain('https://{project-id}.{region}.api.cloud.zilliz.com.cn')
+      expect(result.mdx).not.toContain('zillizcloud.com')
     } finally {
       rmSync(root, { recursive: true, force: true })
     }

@@ -41,7 +41,7 @@ afterEach(async () => {
 })
 
 describe('zh-CN code locale guard', () => {
-  it('flags Global values inside code fences only', () => {
+  it('flags Global values inside code fences', () => {
     const contents = [
       '# Page',
       '',
@@ -78,6 +78,22 @@ describe('zh-CN code locale guard', () => {
     ].join('\n')
 
     expect(findZhCnCodeLocaleViolations(contents)).toEqual([])
+  })
+
+  it('flags Global endpoint formats in table cells but not prose inline code', () => {
+    const contents = [
+      '# Page',
+      '| 类型 | Endpoint 格式 |',
+      '| --- | --- |',
+      '| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` |',
+      '',
+      '正文里的 `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` 不是示例格式表。',
+    ].join('\n')
+
+    const violations = findZhCnCodeLocaleViolations(contents)
+    expect(violations.map(item => item.line)).toEqual([4])
+    expect(violations[0].snippet).toContain('vectordb.zillizcloud.com:19530')
+    expect(violations[0].ruleIds).toContain('zh-cn-endpoint-hosts')
   })
 
   it('warns by default and enforces only when the rollout flag is set', async () => {

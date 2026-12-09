@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest'
 import {
   applyZhCnCodeRules,
   extractFencedCodeBlocks,
+  extractTableInlineCodeSpans,
   transformFencedCodeBlocks,
+  transformTableInlineCodeSpans,
 } from './codeReplacements.ts'
 
 function normalize(code: string): { transformed: string; appliedRuleIds: string[] } {
@@ -132,5 +134,41 @@ describe('fenced code block parser', () => {
     const transformed = transformFencedCodeBlocks(input, body => normalize(body).transformed)
     expect(transformed).toContain('ali-cn-hangzhou')
     expect(transformed).not.toContain('aws-us-west-2')
+  })
+})
+
+describe('table inline code', () => {
+  it('localizes endpoint formats in table cells but leaves prose inline code alone', () => {
+    const input = [
+      '| 类型 | Endpoint 格式 | 说明 |',
+      '| --- | --- | --- |',
+      '| Free/Serverless | `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com` | 无端口 |',
+      '| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | 端口 19530 |',
+      '',
+      '正文中的 `https://{project-id}.{region}.api.zillizcloud.com` 保持原样。',
+    ].join('\n')
+
+    const once = transformTableInlineCodeSpans(input, body => normalize(body).transformed)
+    expect(once).toContain('`https://{cluster-id}.serverless.{region}.cloud.zilliz.com.cn`')
+    expect(once).toContain('`https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530`')
+    expect(once).toContain('正文中的 `https://{project-id}.{region}.api.zillizcloud.com` 保持原样。')
+    expect(transformTableInlineCodeSpans(once, body => normalize(body).transformed)).toBe(once)
+  })
+
+  it('skips table-looking rows inside fences and handles multi-backtick spans', () => {
+    const input = [
+      '```md',
+      '| 类型 | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` |',
+      '```',
+      '| 类型 | ``https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`` |',
+    ].join('\n')
+
+    const spans = extractTableInlineCodeSpans(input)
+    expect(spans).toHaveLength(1)
+    expect(spans[0].line).toBe(4)
+
+    const transformed = transformTableInlineCodeSpans(input, body => normalize(body).transformed)
+    expect(transformed).toContain('```md\n| 类型 | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` |\n```')
+    expect(transformed).toContain('``https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530``')
   })
 })

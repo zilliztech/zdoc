@@ -332,3 +332,88 @@ export function transformFencedCodeBlocks(
   }
   return lines.join('\n');
 }
+
+export interface TableInlineCodeSpan {
+  // 1-based line number of the table row.
+  line: number;
+  // 0-based offsets of the span body inside the row: after the opening
+  // backticks and before the closing ones.
+  startColumn: number;
+  endColumn: number;
+  body: string;
+}
+
+// Guides render endpoint formats as inline code inside table rows, such as
+// `https://…zillizcloud.com:19530` in a Dedicated row, so the fenced pass never
+// sees them. Only rows whose first non-space character is `|` are considered:
+// prose inline code stays untouched because it may legitimately contrast Global
+// and Chinese values.
+const TABLE_ROW_PREFIX = /^[ \t]*\|/u;
+
+function inlineCodeSpansInLine(line: string): Omit<TableInlineCodeSpan, 'line'>[] {
+  const spans: Omit<TableInlineCodeSpan, 'line'>[] = [];
+  let index = 0;
+  while (index < line.length) {
+    const opening = line.indexOf('`', index);
+    if (opening < 0) break;
+    let runLength = 1;
+    while (line[opening + runLength] === '`') runLength += 1;
+    let cursor = opening + runLength;
+    let closing = -1;
+    while (cursor < line.length) {
+      const candidate = line.indexOf('`', cursor);
+      if (candidate < 0) break;
+      let closeRun = 1;
+      while (line[candidate + closeRun] === '`') closeRun += 1;
+      if (closeRun === runLength) {
+        closing = candidate;
+        break;
+      }
+      cursor = candidate + closeRun;
+    }
+    if (closing < 0) {
+      index = opening + runLength;
+      continue;
+    }
+    spans.push({
+      startColumn: opening + runLength,
+      endColumn: closing,
+      body: line.slice(opening + runLength, closing),
+    });
+    index = closing + runLength;
+  }
+  return spans;
+}
+
+export function extractTableInlineCodeSpans(markdown: string): TableInlineCodeSpan[] {
+  const lines = markdown.split('\n');
+  const fenced = new Uint8Array(lines.length);
+  for (const block of extractFencedCodeBlocks(markdown)) {
+    for (let line = block.startLine; line <= block.endLine; line += 1) fenced[line] = 1;
+  }
+  const spans: TableInlineCodeSpan[] = [];
+  for (let index = 0; index < lines.length; index += 1) {
+    if (fenced[index]) continue;
+    const line = lines[index];
+    if (!TABLE_ROW_PREFIX.test(line) || !line.includes('`')) continue;
+    for (const span of inlineCodeSpansInLine(line)) spans.push({line: index + 1, ...span});
+  }
+  return spans;
+}
+
+export function transformTableInlineCodeSpans(
+  markdown: string,
+  transform: (body: string) => string,
+): string {
+  const spans = extractTableInlineCodeSpans(markdown);
+  if (spans.length === 0) return markdown;
+  const lines = markdown.split('\n');
+  // Splice from the end so earlier line and column offsets stay valid.
+  for (const span of [...spans].reverse()) {
+    const line = lines[span.line - 1];
+    const transformed = transform(span.body);
+    if (transformed === span.body) continue;
+    lines[span.line - 1] = line.slice(0, span.startColumn) + transformed + line.slice(span.endColumn);
+  }
+  return lines.join('\n');
+}

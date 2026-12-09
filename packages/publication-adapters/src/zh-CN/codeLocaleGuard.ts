@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import type {GeneratedDocument, PublicationAdapter} from '../types.ts';
-import { applyZhCnCodeRules, extractFencedCodeBlocks} from './codeReplacements.ts';
+import { applyZhCnCodeRules, extractFencedCodeBlocks, extractTableInlineCodeSpans} from './codeReplacements.ts';
 
 export const ZH_CN_CODE_LOCALE_GUARD_ID = 'zh-CN.code-locale-guard';
 export const ZH_CN_CODE_LOCALE_GUARD_ENV = 'ZH_CN_CODE_LOCALE_GUARD';
@@ -41,7 +41,20 @@ export function findZhCnCodeLocaleViolations(contents: string): ZhCnCodeLocaleVi
       });
     }
   }
-  return violations;
+  // Endpoint-format tables keep their values in inline code, so the fenced pass
+  // above never sees them. The backfill/assembly normalizer rewrites the same
+  // spans, so reporting them here keeps "violation" and "would be rewritten"
+  // the same set.
+  for (const span of extractTableInlineCodeSpans(contents)) {
+    const normalized = applyZhCnCodeRules(span.body, {providers: false, endpointTokens: false});
+    if (normalized.appliedRuleIds.length === 0 || normalized.transformed === span.body) continue;
+    violations.push({
+      line: span.line,
+      snippet: span.body.trim(),
+      ruleIds: normalized.appliedRuleIds,
+    });
+  }
+  return violations.sort((left, right) => left.line - right.line);
 }
 
 async function listMarkdownFiles(directory: string): Promise<string[]> {

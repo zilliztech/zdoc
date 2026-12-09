@@ -116,6 +116,21 @@ describe('localized-docs backfill-code-rules', () => {
       .toThrow(/Unknown backfill-code-rules option/)
   })
 
+  it('rewrites endpoint formats rendered as inline code in table rows', () => {
+    const markdown = [
+      '| 类型 | Endpoint 格式 |',
+      '| --- | --- |',
+      '| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` |',
+      '',
+      '正文中的 `https://{project-id}.{region}.api.zillizcloud.com` 保持原样。',
+    ].join('\n')
+
+    const result = backfillCodeRulesInMarkdown(markdown)
+    expect(result.transformed).toContain('`https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530`')
+    expect(result.transformed).toContain('正文中的 `https://{project-id}.{region}.api.zillizcloud.com` 保持原样。')
+    expect(backfillCodeRulesInMarkdown(result.transformed).appliedRuleIds).toEqual([])
+  })
+
   it('renders a dry-run summary with rule counts', () => {
     const text = renderBackfillReport({
       root: '/repo/content/zh-CN',
