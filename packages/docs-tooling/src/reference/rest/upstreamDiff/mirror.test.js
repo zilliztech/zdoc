@@ -329,3 +329,20 @@ test('harvestUpstreamValidation flattens entry-level marker arrays in document o
     ])
     assert.deepEqual(harvestUpstreamValidation({type: 'string'}), [])
 })
+
+test('preserveLocalRequired keeps only members whose properties survive the mirror', () => {
+    const upstream = {type: 'object', properties: {count: {type: 'integer'}}}
+    const local = {type: 'object', properties: {count: {type: 'integer'}, page: {type: 'integer'}}, required: ['count', 'page']}
+    // `page` is retired by the upstream properties; its required membership
+    // must not survive as a phantom (required ⊆ properties).
+    assert.deepEqual(mergeMirrorProse(upstream, local, {preserveLocalRequired: true}),
+        {type: 'object', properties: {count: {type: 'integer'}}, required: ['count']})
+    // All members retired: the key is dropped rather than emptied.
+    const allRetired = {type: 'object', properties: {page: {type: 'integer'}}, required: ['page']}
+    assert.deepEqual(mergeMirrorProse(upstream, allRetired, {preserveLocalRequired: true}),
+        {type: 'object', properties: {count: {type: 'integer'}}})
+    // A node without properties (e.g. an array item's scalar constraints)
+    // keeps the array as stated.
+    assert.deepEqual(mergeMirrorProse({type: 'string'}, {type: 'string', required: ['ignored']}, {preserveLocalRequired: true}),
+        {type: 'string', required: ['ignored']})
+})

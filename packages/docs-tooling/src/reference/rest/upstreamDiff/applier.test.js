@@ -6,6 +6,7 @@ const path = require('node:path')
 const {diffSpecifications} = require('./diff')
 const {parseChangeSet, diffDigestOf} = require('./changeSet')
 const {applyChangeSet, applyTitleEntries, reconcile, writeCanonicalOutputs} = require('./applier')
+const {assembleChangeSet} = require('./assembler')
 const {assertCanonicalBytes} = require('./formatter')
 const {mergeMirrorProse} = require('./mirror')
 
@@ -988,7 +989,7 @@ test('a field-level $ref mirror writes the merged definition through the referen
         requiredMembership: null, droppedLocalFields: ['page'], preserveLocalRequired: true, evidence: '/paths/x/post'}
     const diff = {schemaVersion: '1.0', source: SOURCE.id, publicationTarget: 'zilliz', upstreamPin: SHA, summary: {}, entries: [cited]}
     const opPath = '/paths/~1v2~1things~1get/post/responses/200/content/application~1json/schema/oneOf/0/properties/data'
-    const merged = {type: 'object', properties: {count: {type: 'integer'}}, required: ['count', 'page']}
+    const merged = {type: 'object', properties: {count: {type: 'integer'}}, required: ['count']}
     const make = value => parseChangeSet(JSON.stringify({schemaVersion: '1.0', source: SOURCE.id, diffDigest: diffDigestOf(diff),
         entries: [{diffEntryId: id, kind: 'mirror', targetFragment: '01-things.json', opPath, value, requiredMembership: null, evidence: 'upstream pin'}]}))
 
@@ -1002,4 +1003,79 @@ test('a field-level $ref mirror writes the merged definition through the referen
     assert.throws(() => applyChangeSet({documents: new Map([['01-things.json', structuredClone(fragment)]]), titles: {},
         changeSet: make({type: 'object', properties: {count: {type: 'integer'}}}), diff, ruleset: RULESET}),
     /REST_UPSTREAM_APPLY_VALUE_UNBOUND/)
+})
+
+test('a silence-preserving mirror is stable: the next diff proposes nothing', () => {
+    // The point of preserving local-only required/constraints is that the
+    // fragment converges. Assemble the auto lane, apply it, then re-diff the
+    // applied fragment against the same upstream.
+    const localData = {
+        type: 'object',
+        properties: {count: {type: 'integer'}, page: {type: 'integer'}},
+        required: ['count', 'page'],
+    }
+    const success = (data) => ({
+        'x-tab-label': 'success',
+        type: 'object',
+        properties: {code: {type: 'integer'}, data},
+        required: ['code', 'data'],
+    })
+    const failure = () => ({
+        'x-tab-label': 'failure',
+        type: 'object',
+        properties: {code: {type: 'integer'}, message: {type: 'string'}},
+    })
+    const fragment = {
+        openapi: '3.0.1',
+        info: {title: 'REST', version: 'v2'},
+        paths: {
+            '/v2/things/get': {
+                post: {
+                    responses: {
+                        '200': {
+                            description: 'ok',
+                            content: {'application/json': {schema: {anyOf: [success(localData), failure()]}}},
+                        },
+                    },
+                },
+            },
+        },
+    }
+    const upstream = {
+        openapi: '3.0.3',
+        paths: {
+            '/v2/things/get': {
+                post: {
+                    responses: {
+                        '200': {
+                            description: 'ok',
+                            content: {'application/json': {schema: {
+                                anyOf: [success({type: 'object', properties: {count: {type: 'integer'}}}), failure()],
+                            }}},
+                        },
+                    },
+                },
+            },
+        },
+    }
+    const fileName = '01-things.json'
+    const documents = new Map([[fileName, fragment]])
+    const ruleset = {internalFieldDenylist: []}
+    const source = {id: 'zilliz-cloud-control-plane', publicationTarget: 'zilliz'}
+    const ledger = {schemaVersion: '1.0', entries: []}
+    const first = diffSpecifications({source, upstreamPin: SHA, upstream, fragments: documents, ledger, ruleset})
+    const mirrorEntry = first.entries.find(entry => entry.field === 'data' && entry.change.kind === 'schema')
+    assert.ok(mirrorEntry, 'expected a data mirror')
+    assert.equal(mirrorEntry.preserveLocalRequired, true)
+
+    const {changeSet, reports} = assembleChangeSet({diffDocument: first, decisions: [], fragmentLoader: name => documents.get(name)})
+    assert.deepEqual(reports.pendingConfirmation, [])
+    const parsed = parseChangeSet(JSON.stringify({schemaVersion: '1.0', source: source.id, diffDigest: diffDigestOf(first), entries: changeSet.entries}))
+    const applied = applyChangeSet({documents: new Map([[fileName, structuredClone(fragment)]]), titles: {}, changeSet: parsed, diff: first, ruleset})
+    const responseSchema = applied.documents.get(fileName).paths['/v2/things/get'].post.responses['200'].content['application/json'].schema
+    assert.deepEqual(responseSchema.anyOf[0].properties.data,
+        {type: 'object', properties: {count: {type: 'integer'}}, required: ['count']})
+
+    const second = diffSpecifications({source, upstreamPin: SHA, upstream, fragments: applied.documents, ledger, ruleset})
+    assert.deepEqual(second.entries.filter(entry => entry.field === 'data'), [])
 })

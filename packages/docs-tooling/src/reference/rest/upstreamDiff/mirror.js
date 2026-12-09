@@ -415,10 +415,32 @@ function mergeMirrorProse(upstreamNode, localNode, options = {}) {
             continue
         }
         if (options.preserveLocalRequired && key === 'required' && Array.isArray(value)) {
-            result[key] = value
+            // A member whose property this same mirror retires must not
+            // survive: `required ⊆ properties` is a schema invariant, and the
+            // comparison strips the silent array, so a phantom member would
+            // never be reported again.
+            if (!isPlainObject(result.properties)) {
+                result[key] = value
+                continue
+            }
+            const surviving = value.filter(member => Object.hasOwn(result.properties, member))
+            if (surviving.length > 0) result[key] = surviving
         }
     }
     return result
+}
+
+// Pair a combinator member with its counterpart the same way mergeMirrorProse
+// does: by x-tab-label when both sides carry one, positionally otherwise. The
+// silence walkers must pair exactly like the merge, or a reordered combinator
+// would strip/keep a different member than the one the mirror rewrites.
+function pairedMember(member, candidates, index) {
+    const label = isPlainObject(member) && typeof member['x-tab-label'] === 'string' ? member['x-tab-label'] : null
+    if (label !== null) {
+        const byLabel = candidates.find(candidate => isPlainObject(candidate) && candidate['x-tab-label'] === label)
+        if (byLabel) return byLabel
+    }
+    return candidates[index]
 }
 
 // Local `required` arrays (and local-only scalar-constraint keys) that the
@@ -445,7 +467,10 @@ function stripLocalOnlyTruth(upstreamNode, localNode) {
                 continue
             }
             if ((key === 'oneOf' || key === 'anyOf') && Array.isArray(child) && Array.isArray(upstream[key])) {
-                result[key] = child.map((member, index) => isPlainObject(upstream[key][index]) ? walk(upstream[key][index], member) : member)
+                result[key] = child.map((member, index) => {
+                    const counterpart = pairedMember(member, upstream[key], index)
+                    return isPlainObject(counterpart) ? walk(counterpart, member) : member
+                })
                 continue
             }
             result[key] = child
@@ -472,7 +497,8 @@ function silentRequiredMembers(upstreamNode, localNode, prefix = '') {
         for (const combinator of ['oneOf', 'anyOf']) {
             if (!Array.isArray(local[combinator]) || !Array.isArray(upstream[combinator])) continue
             local[combinator].forEach((member, index) => {
-                if (isPlainObject(upstream[combinator][index])) walk(upstream[combinator][index], member, path ? `${path}/${index}` : `/${index}`)
+                const counterpart = pairedMember(member, upstream[combinator], index)
+                if (isPlainObject(counterpart)) walk(counterpart, member, path ? `${path}/${index}` : `/${index}`)
             })
         }
     }
@@ -572,7 +598,8 @@ function droppedLocalKeys(upstreamNode, localNode, prefix = '') {
         for (const combinator of ['oneOf', 'anyOf']) {
             if (!Array.isArray(local[combinator]) || !Array.isArray(upstream[combinator])) continue
             local[combinator].forEach((member, index) => {
-                if (isPlainObject(upstream[combinator][index])) walk(upstream[combinator][index], member, `${path}/${index}`)
+                const counterpart = pairedMember(member, upstream[combinator], index)
+                if (isPlainObject(counterpart)) walk(counterpart, member, `${path}/${index}`)
             })
         }
     }
@@ -609,7 +636,8 @@ function relaxedRequiredMembers(upstreamNode, localNode, prefix = '') {
         for (const combinator of ['oneOf', 'anyOf']) {
             if (!Array.isArray(local[combinator]) || !Array.isArray(upstream[combinator])) continue
             local[combinator].forEach((member, index) => {
-                if (isPlainObject(upstream[combinator][index])) walk(upstream[combinator][index], member, `${path}/${index}`)
+                const counterpart = pairedMember(member, upstream[combinator], index)
+                if (isPlainObject(counterpart)) walk(counterpart, member, `${path}/${index}`)
             })
         }
     }

@@ -737,9 +737,11 @@
         "description": "Create a dedicated cluster. To pin a Milvus version, supply `version`; use GET /v2/clusters/versions to find eligible versions for the target region.",
         "x-i18n": {
           "zh-CN": {
+            "summary": "创建 Dedicated 集群",
             "description": "创建 Dedicated 集群。如需指定 Milvus 版本，请提供 `version`；可使用 GET /v2/clusters/versions 查询目标地域的可选版本。"
           },
           "ja-JP": {
+            "summary": "Dedicated Cluster を作成します",
             "description": "Dedicated クラスターを作成します。Milvus バージョンを指定する場合は `version` を指定してください。対象リージョンで選択可能なバージョンは GET /v2/clusters/versions で確認できます。"
           }
         },

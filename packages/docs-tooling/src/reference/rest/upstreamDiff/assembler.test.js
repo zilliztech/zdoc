@@ -711,6 +711,9 @@ test('a $ref field mirrors through the shared component so local prose and requi
     assert.deepEqual(mirror.value, {
         type: 'object',
         properties: {count: {type: 'integer', description: 'Local count prose.'}},
-        required: ['count', 'page'],
+        // `page` is retired by the upstream properties, so its preserved
+        // required membership goes with it: required must stay a subset of
+        // properties.
+        required: ['count'],
     })
 })
