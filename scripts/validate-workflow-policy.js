@@ -1205,10 +1205,12 @@ function validateCloudDocsValidateWorkflow(workflow, source, file, errors) {
       !checkRun.includes('--base "$BASE_SHA"') ||
       !checkRun.includes('--head "$SOURCE_SHA"') ||
       !checkRun.includes('--root cloud-docs/guides') ||
+      !checkRun.includes('--dev-root "$dev_site_root"') ||
+      !checkRun.includes('git archive refs/remotes/origin/dev content/en/guides content/en/byoc content/en/reference') ||
       !checkRun.includes('--preview-out "$RUNNER_TEMP/cloud-docs-preview"') ||
       !checkRun.includes('exit "$status"') ||
       !checkRun.includes('GITHUB_STEP_SUMMARY')) {
-    fail('must fail-closed invoke pnpm docs-tooling cloud-docs pr-check with base, head, root, preview-out, and summary')
+    fail('must fail-closed invoke pnpm docs-tooling cloud-docs pr-check with base, head, root, dev-root from origin/dev, preview-out, and summary')
   }
 
   const uploadStep = step('validate', 'Upload dual-channel preview artifact')
