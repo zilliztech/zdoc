@@ -105,6 +105,7 @@ export type ScheduleBlockedReason =
   | 'en-shell-invalid'
   | 'cur-zh-corrupt-or-conflict'
   | 'llm-gate-rejected'
+  | 'image-mirror-failed'
   | 'llm-request-failed'
   | 'pr-delivery-failed'
 
