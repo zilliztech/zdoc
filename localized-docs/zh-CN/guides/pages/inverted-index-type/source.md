@@ -35,6 +35,62 @@ description: "倒排索引（Inverted Index）是一种用于提高文本字段�
 
 通过这种方式，倒排索引能够快速锁定包含特定词汇的文档，大大提高检索效率。
 
+### 索引目标与过滤器\{#index-targets-and-filters}
+
+下表列出了支持的 `INVERTED` 索引目标，以及该索引可以帮助执行的过滤条件：
+
+| 索引目标 | 可以使用该索引的过滤条件 |
+| --- | --- |
+| `BOOL` 字段 | 等值（`==`、`!=`）和成员关系（`in`、`not in`）。 |
+| 数值字段（`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE`） | 等值、成员关系和范围（`<`、`<=`、`>`、`>=`）。 |
+| `VARCHAR` 字段 | 等值、成员关系、范围、前缀匹配（如 `name LIKE "abc%"`）以及通用 LIKE（如 `name LIKE "a%b_c"`）。 |
+| 普通 `ARRAY` 字段，其元素为 `BOOL`、`INT8`、`INT16`、`INT32`、`INT64`、`FLOAT`、`DOUBLE` 或 `VARCHAR` | 元素包含和符合条件的整个数组比较。请参见 [数组索引支持](./use-array-fields#Array-index-support)。 |
+| 类型化 JSON 路径 | 适用于已索引类型转换的过滤条件。指定路径和类型转换参数；有关类型转换兼容性，请参见 [JSON 索引](./json-indexing#understand-cast-types)；有关查询行为，请参见 [JSON 过滤条件详情](./json-indexing#Supported-filters)。 |
+
+<Admonition type="info" icon="📘" title="说明">
+
+> 标量索引（包括 `AUTOINDEX`）不支持递归 ARRAY 字段或包含可空元素的数组。有关普通数组过滤条件，请参见 [数组索引支持](./use-array-fields#Array-index-support)；有关子字段规则，请参见 [为 StructArray 字段创建索引](./index-struct-array#create-scalar-indexes)。
+
+</Admonition>
+
+简单后缀（`LIKE "%abc"`）和子串（`LIKE "%abc%"`）过滤条件使用扫描路径，即使更复杂的 LIKE 模式可以使用此索引。正则表达式过滤条件不会使用直接的 INVERTED 模式查找。这些规则在 [查询计划简化](./pattern-match#accelerate-pattern-matching-with-indexes) 之后应用。
+
+标量 `INVERTED` 索引不会启用基于 token 的 `TEXT_MATCH` 或 `PHRASE_MATCH`；请参见 [文本匹配](./text-match)。
+
+<Admonition type="info" icon="📘" title="说明">
+
+> 这些是索引能力，而非对有效过滤表达式的限制。有关共用的查找约束，请参见 [标量索引](./scalar-index-overview#Filter-execution)。有关 `AND`、`OR`、`NOT` 和 NULL 测试（`IS NULL`、`IS NOT NULL`），请参见 [基础运算符](./basic-filtering-operators)。
+
+</Admonition>
+
+### 内存注意事项\{#memory-considerations}
+
+如需粗略估算加载后的内存使用量，请使用 `S` 字节，其中 `S` 是存储压缩前已构建索引的大小。请在具有代表性的数据上构建索引以获取 `S`；原始字段数据大小不能作为替代。
+
+这些粗略估算值涵盖禁用内存映射时已加载索引的内存使用量。请按每个 Segment 分别计算，然后对所有已加载的 Segment 和副本进行求和。
+
+<Admonition type="info" icon="📘" title="说明">
+
+> 请为已加载的字段数据、向量索引、Collection 和索引开销以及临时分配预留额外内存。请使用代表性数据和查询进行验证；数组、JSON、旧版索引格式和内存映射需要单独测量。
+
+</Admonition>
+
+<a id="how-inverted-indexes-work"></a>
+<a id="How-INVERTED-indexes-work"></a>
+
+### INVERTED 的工作原理\{#how-inverted-works}
+
+<details>
+<summary><strong>查看值查询示例</strong></summary>
+
+倒排索引反转了从 Entity ID 到字段值的映射。在图中，**"electronics"** 映射到 ID **1** 和 **3**，而 **"books"** 映射到 ID **2** 和 **5**。
+
+![INVERTED 索引的工作原理](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/shared/b051da6520dabc1f7e1295a22f7a971ac076899887c806655dc8a8088b15c291.png)
+
+对于 `category == "electronics"`，Zilliz Cloud 会从索引中检索 ID **1** 和 **3**，而不是检查每个 Entity 的类别。
+
+</details>
+
 ## 创建倒排索引\{#create-inverted-index}
 
 要创建倒排索引，可以使用 `create_index()` 方法，将 `index_type` 参数设置为 `INVERTED` 。
@@ -196,6 +252,9 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
+
+<a id="best-practices"></a>
+<a id="Best-practices"></a>
 
 ## 使用限制\{#limits}
 
