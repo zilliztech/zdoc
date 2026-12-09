@@ -19,6 +19,10 @@ import {
   createGitHubCliPrAdapter,
   type GitHubPrAdapter,
 } from '../adapters/github-pr.ts'
+import {
+  createS3ToOssImageMirror,
+  type EnImageMirror,
+} from '../adapters/image-mirror.ts'
 import { createDraftLlmProvider } from '../adapters/llm.ts'
 import { createLocalizedPreprocessAdapter } from '../adapters/md2md.ts'
 import { localizedMdxAdapter } from '../adapters/mdx.ts'
@@ -98,6 +102,7 @@ export interface ScheduleCommandDeps {
   repositoryRoot?: string
   llmProvider?: DraftLlmProvider
   githubAdapter?: GitHubPrAdapter
+  imageMirror?: EnImageMirror
   enSnapshotReader?: (
     request: HistoricalEnReadRequest,
   ) => Promise<{ snapshot: VerifiedEnSnapshot } | { errors: LocalizedDocsError[] }>
@@ -721,6 +726,9 @@ export async function runSchedule(
       hasFragmentsDir: group.hasFragmentsDir,
     })
 
+    const imageMirror: EnImageMirror =
+      deps.imageMirror ?? createS3ToOssImageMirror({ dryRun })
+
     const rootRepoRel = deriveRootRepoRelative(repositoryRoot, group.realRoot)
     const devGitDir = options.devGitDir
       ? resolve(options.devGitDir)
@@ -1040,6 +1048,7 @@ export async function runSchedule(
           baseEn: usePrBranchCurZh ? prBaseEn : masterBaseEn,
           llmProvider,
           contractSupport,
+          imageMirror,
           reviewedPr: activePr?.number ?? page.baseline?.zh_reviewed.reviewed_pr ?? 1,
           nowIso,
         })

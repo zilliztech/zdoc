@@ -1354,6 +1354,78 @@ publish:
       rmSync(dir, { recursive: true, force: true })
     }
   })
+
+  it('translates promoted <NextChannel> Admonition with inner prose and post-assembly gate rejects empty <Admonition> shells', async () => {
+    const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
+    const baseEnRaw = `---\ntitle: "Filtering"\n---\n\nimport Admonition from '@theme/Admonition';\n\n# Filtering\n\n## Logical operators\\{#logical-operators}\n\nLogical operators combine conditions.\n\n<NextChannel action="include">\n\n<Admonition type="info" icon="📘" title="Notes">\n\nEach condition can use its own index.\n\n</Admonition>\n\n</NextChannel>\n`
+    const newEnRaw = `---\ntitle: "Filtering"\n---\n\nimport Admonition from '@theme/Admonition';\n\n# Filtering\n\n## Logical operators\\{#logical-operators}\n\nLogical operators combine conditions.\n\n<Admonition type="info" icon="📘" title="Notes">\n\nEach condition can use its own index.\n\n</Admonition>\n`
+    const curZhRaw = `# 过滤\n\n## 逻辑操作符\\{#logical-operators}\n\n逻辑操作符用于组合多个条件。\n`
+
+    const baseEn = makeEnSnapshot(baseEnRaw, 'basic-filtering-operators', 'a'.repeat(40))
+    const newEn = makeEnSnapshot(newEnRaw, 'basic-filtering-operators', 'b'.repeat(40))
+    const baseline = makeBaseline('basic-filtering-operators', baseEn, curZhRaw)
+    const provider = new FakeDraftLlmProvider({
+      responder: unit =>
+        unit.maskedEnText.replace(
+          'Each condition can use its own index.',
+          '每个条件都可以使用各自匹配的索引。',
+        ),
+    })
+
+    const res = await executeDraftEngine({
+      pageId: 'basic-filtering-operators',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'incremental',
+        en_source: { manual: 'guides', shared_page: 'basic-filtering-operators' },
+        publish: [{ manual: 'guides', path: 'tutorials/basic-filtering-operators' }],
+      },
+      curZh: {
+        hasSourceMd: true,
+        sourceMdText: curZhRaw,
+        hasBaselineJson: true,
+        baseline,
+        lifecycleState: 'ready',
+      },
+      newEn,
+      baseEn,
+      llmProvider: provider,
+      contractSupport,
+    })
+
+    expect(res.status).toBe('drafted')
+    if (res.status !== 'drafted') return
+    expect(res.candidateSourceMd).toContain('<Admonition type="info" icon="📘" title="Notes">')
+    expect(res.candidateSourceMd).toContain('每个条件都可以使用各自匹配的索引。')
+    expect(res.candidateSourceMd).not.toMatch(/<Admonition\b[^>]*>\s*<\/Admonition>/u)
+
+    // Defense-in-depth gate: an empty <Admonition> directly in EN must be rejected rather than emitted
+    const emptyEnRaw = `---\ntitle: "Empty"\n---\n\nimport Admonition from '@theme/Admonition';\n\n# Empty\n\n## Details\\{#details}\n\n<Admonition type="info" title="Notes">\n\n</Admonition>\n`
+    const emptyNewEn = makeEnSnapshot(emptyEnRaw, 'empty-admonition-page', 'c'.repeat(40))
+    const gateRes = await executeDraftEngine({
+      pageId: 'empty-admonition-page',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'incremental',
+        en_source: { manual: 'guides', shared_page: 'empty-admonition-page' },
+        publish: [{ manual: 'guides', path: 'tutorials/empty-admonition-page' }],
+      },
+      curZh: {
+        hasSourceMd: false,
+        hasBaselineJson: false,
+        lifecycleState: 'pending-initial-translation',
+      },
+      newEn: emptyNewEn,
+      baseEn: null,
+      llmProvider: new FakeDraftLlmProvider(),
+      contractSupport,
+    })
+    expect(gateRes.status).toBe('blocked')
+    if (gateRes.status === 'blocked') {
+      expect(gateRes.reason).toBe('llm-gate-rejected')
+      expect(gateRes.gateViolations?.some(v => v.includes('EMPTY_ADMONITION_BLOCK'))).toBe(true)
+    }
+  })
 })
 
 function joinPath(...parts: string[]): string {

@@ -116,6 +116,13 @@ export interface LocaleContractSupport {
   validateDraft(sourceEn: string, draftZh: string): readonly LocaleContractIssue[]
 }
 
+export interface DraftImageMirror {
+  mirrorMarkdownImages(markdown: string): Promise<{
+    markdown: string
+    mirrored: readonly { sourceUrl: string; targetUrl: string; uploaded: boolean }[]
+  }>
+}
+
 export interface DraftEngineInput {
   pageId: string
   pageConfig: PageConfig
@@ -132,6 +139,7 @@ export interface DraftEngineInput {
   llmProvider: DraftLlmProvider
   contractSupport: LocaleContractSupport
   codeSyncRules?: readonly CodeSyncRule[]
+  imageMirror?: DraftImageMirror
   reviewedPr?: number
   nowIso?: string
 }
@@ -178,6 +186,7 @@ export type DraftPageResult =
         | 'base-en-missing-or-mismatch'
         | 'cur-zh-corrupt-or-conflict'
         | 'llm-gate-rejected'
+        | 'image-mirror-failed'
       diagnostics: LocalizedDocsError[]
       gateViolations?: string[]
     }
@@ -451,6 +460,23 @@ function extractChannelTagSequence(markdown: string): string[] {
     seq.push(match[0].replace(/'/g, '"'))
   }
   return seq
+}
+
+function findEmptyAdmonitionBlocks(markdown: string): number[] {
+  const masked = maskCodeAndComments(markdown.replace(/\r\n|\r/g, '\n'))
+  const lineStarts = computeLineStarts(masked)
+  const lines: number[] = []
+  const re = /<Admonition\b[^>]*>\s*<\/Admonition>/gu
+  for (const match of masked.matchAll(re)) {
+    const idx = match.index ?? 0
+    let line = 1
+    for (let i = 0; i < lineStarts.length; i += 1) {
+      if (lineStarts[i] <= idx) line = i + 1
+      else break
+    }
+    lines.push(line)
+  }
+  return lines
 }
 
 function verifyLockedSpansPreserved(
@@ -1181,6 +1207,12 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     postViolations.push(`${err.code}: ${err.message}`)
   }
 
+  for (const emptyAdmonitionLine of findEmptyAdmonitionBlocks(candidateSourceMd)) {
+    postViolations.push(
+      `EMPTY_ADMONITION_BLOCK: Candidate output contains an empty <Admonition> block at line ${emptyAdmonitionLine}`,
+    )
+  }
+
   // Verify deterministic <NextChannel> boundary sequence
   const expectedChannelSeq: string[] = []
   if (!diff.isInitialTranslation && parsedCurZh) {
@@ -1226,9 +1258,33 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     }
   }
 
+  // 10b. Mirror newly introduced EN Amazon S3 images to Aliyun OSS before baseline hashing
+  let finalCandidateSourceMd = candidateSourceMd
+  if (input.imageMirror) {
+    try {
+      const mirrored = await input.imageMirror.mirrorMarkdownImages(candidateSourceMd)
+      finalCandidateSourceMd = mirrored.markdown
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      return {
+        status: 'blocked',
+        pageId,
+        reason: 'image-mirror-failed',
+        diagnostics: [
+          localizedError(
+            'ZH_CN_IMAGE_MIRROR_FAILED',
+            `Failed to mirror Amazon S3 images to Aliyun OSS: ${message}`,
+            { file: `pages/${pageId}/source.md`, page: pageId },
+            1,
+          ),
+        ],
+      }
+    }
+  }
+
   // 11. Parse candidate ZH to build updated .baseline.json
   const parsedCandidateZh = parseStructuredDocument(
-    { kind: 'zh', text: candidateSourceMd },
+    { kind: 'zh', text: finalCandidateSourceMd },
     { file: `pages/${pageId}/source.md`, page: pageId },
   )
   if ('errors' in parsedCandidateZh) {
@@ -1301,7 +1357,7 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
       },
     },
     zh_reviewed: {
-      source_sha256: sha256Hex(candidateSourceMd),
+      source_sha256: sha256Hex(finalCandidateSourceMd),
       reviewed_pr: reviewedPr,
       updated_at: nowIso,
     },
@@ -1325,7 +1381,7 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     baseline: baselineParseCheck.baseline,
     dirPageId: pageId,
     pageConfig,
-    sourceMdText: candidateSourceMd,
+    sourceMdText: finalCandidateSourceMd,
     context: { file: `pages/${pageId}/.baseline.json`, page: pageId },
   })
   if (baselineConsistencyErrors.length > 0) {
@@ -1347,7 +1403,7 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     status: 'drafted',
     pageId,
     isInitialTranslation: diff.isInitialTranslation,
-    candidateSourceMd,
+    candidateSourceMd: finalCandidateSourceMd,
     updatedBaseline,
     diff,
     codeSyncResults,
