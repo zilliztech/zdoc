@@ -1194,7 +1194,48 @@ function alignSectionBlocks(options: {
                   midZhProseIndices.every(zi => zhBlocks[zi].channel === newBlocks[ni].channel),
               )
 
-            if (canAutoDraftRestructure) {
+            const canAutoDeleteEnRemoved =
+              isEnDeletion &&
+              !zhEdited &&
+              midBaseProseIndices.length > 0 &&
+              midZhProseIndices.length === midBaseProseIndices.length &&
+              midBaseProseIndices.length <= MAX_AUTO_RESTRUCTURE_BLOCKS &&
+              midZhProseIndices.every(
+                zi => zhBlocks[zi].channel === 'shared' || zhBlocks[zi].channel === 'current',
+              )
+
+            if (canAutoDeleteEnRemoved) {
+              const firstBlockId = `sec:${anchor}:b${blockCounter}`
+              for (let idx = 0; idx < midZhProseIndices.length; idx += 1) {
+                const zi = midZhProseIndices[idx]
+                const bi = midBaseProseIndices[idx]
+                const zb = zhBlocks[zi]
+                pushEmitted({
+                  id: nextBlockId(),
+                  sectionAnchor: anchor,
+                  status: 'removed',
+                  kind: zb.kind,
+                  channel: zb.channel,
+                  baseEn: baseBlocks[bi],
+                  newEn: null,
+                  curZh: zb,
+                  leadingRaw: computeLeadingRaw(null),
+                })
+              }
+
+              todos.push({
+                id: `en-deleted:${firstBlockId}`,
+                kind: 'en-deleted',
+                sectionAnchor: anchor,
+                blockId: firstBlockId,
+                title: '英文已删除该段落，工具已同步删除中文，请复核',
+                details:
+                  '该小节无人工修订冲突，工具已同步删除对应中文段落（详见 Files changed），请确认是否同意删除；如需保留可手动恢复。',
+                enBefore: midBaseProseIndices.map(bi => baseBlocks[bi].raw).join('\n\n'),
+                enAfter: '',
+                zhCurrent: midZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n'),
+              })
+            } else if (canAutoDraftRestructure) {
               const reasonKind: ReviewTodoKind =
                 midNewProseIndices.length < midBaseProseIndices.length
                   ? 'ambiguous-merge'

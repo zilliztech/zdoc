@@ -1212,7 +1212,7 @@ Merged single trailing paragraph.
     expect(editedTodo.zhCurrent).toContain('第一段人工精修说明。')
   })
 
-  it('classifies 1->0 EN paragraph deletion as en-deleted instead of ambiguous-merge', () => {
+  it('auto-deletes 1->0 EN paragraph deletion when !zhEdited and preserves curZh verbatim when zhEdited', () => {
     const baseEn = `# Filtering
 
 ## Range\\{#range}
@@ -1235,19 +1235,42 @@ Use range operators.
 
 需要检查某个值是否属于值列表时，这种方法非常有用。
 `
-    const diff = computeThreeWayDiff({
+    const baseline = makeBaseline(baseEn, curZh)
+
+    // 1. Clean (!zhEdited): auto-deletes the corresponding ZH paragraph and emits confirmation en-deleted todo
+    const cleanDiff = computeThreeWayDiff({
       baseEn: parseEn(baseEn),
       newEn: parseEn(newEn),
       curZh: parseZh(curZh),
-      baseline: makeBaseline(baseEn, curZh),
+      baseline,
     })
+    const cleanSec = cleanDiff.sections.find(s => s.anchor === 'range')!
+    expect(cleanSec.status).toBe('modified')
+    expect(cleanSec.blocks.slice(1).map(b => `${b.status}:${b.kind}`)).toEqual([
+      'unchanged:paragraph',
+      'removed:paragraph',
+    ])
+    const cleanTodo = cleanDiff.todos.find(t => t.sectionAnchor === 'range')!
+    expect(cleanTodo.kind).toBe('en-deleted')
+    expect(cleanTodo.title).toContain('工具已同步删除中文')
+    expect(cleanTodo.enBefore).toBe('This is useful when you want to check for membership in a list of values.')
+    expect(cleanTodo.enAfter).toBe('')
+    expect(cleanTodo.zhCurrent).toBe('需要检查某个值是否属于值列表时，这种方法非常有用。')
 
-    const sec = diff.sections.find(s => s.anchor === 'range')!
-    expect(sec.status).toBe('ambiguous')
-    const todo = diff.todos.find(t => t.sectionAnchor === 'range')!
-    expect(todo.kind).toBe('en-deleted')
-    expect(todo.enBefore).toBe('This is useful when you want to check for membership in a list of values.')
-    expect(todo.enAfter).toBe('')
-    expect(todo.zhCurrent).toBe('需要检查某个值是否属于值列表时，这种方法非常有用。')
+    // 2. Human-edited (zhEdited): preserves curZh verbatim and asks reviewer to confirm deletion
+    const editedZh = curZh.replace('这种方法非常有用。', '这种方法在中国站场景下非常有用。')
+    const editedDiff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(editedZh),
+      baseline,
+    })
+    const editedSec = editedDiff.sections.find(s => s.anchor === 'range')!
+    expect(editedSec.status).toBe('ambiguous')
+    expect(editedSec.blocks.some(b => b.status === 'removed')).toBe(false)
+    const editedTodo = editedDiff.todos.find(t => t.sectionAnchor === 'range')!
+    expect(editedTodo.kind).toBe('en-deleted')
+    expect(editedTodo.title).toContain('请确认中文是否同步删除')
+    expect(editedTodo.zhCurrent).toContain('中国站场景下非常有用')
   })
 })
