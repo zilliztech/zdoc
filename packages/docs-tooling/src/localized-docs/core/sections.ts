@@ -263,6 +263,21 @@ function findTagClosingLine(lines: readonly string[], startLine: number, fenceSt
   return lines.length - 1
 }
 
+const EMPTY_HTML_ANCHOR_LINE_RE = /^(?:<a\s+(?:id|name)=["'][^"']+["']\s*><\/a>\s*)+$/i
+
+function isStandaloneMdxCommentStart(trimmedLine: string): boolean {
+  if (!trimmedLine.startsWith('{/*')) return false
+  const closeIdx = trimmedLine.indexOf('*/}', 3)
+  if (closeIdx === -1) return true
+  return trimmedLine.slice(closeIdx + 3).trim().length === 0
+}
+
+function isStandaloneMdxCommentEnd(trimmedLine: string): boolean {
+  const closeIdx = trimmedLine.lastIndexOf('*/}')
+  if (closeIdx === -1) return false
+  return trimmedLine.slice(closeIdx + 3).trim().length === 0
+}
+
 function isGfmTableStart(lines: readonly string[], maskedLines: readonly string[], idx: number): boolean {
   if (idx + 1 >= lines.length) return false
   const line = maskedLines[idx].trim()
@@ -488,6 +503,36 @@ export function parseStructuredDocument(
       continue
     }
 
+    // Standalone MDX JSX comment {/* ... */} (no trailing prose after */})
+    if (isStandaloneMdxCommentStart(trimmedRaw)) {
+      let endIdx = i
+      if (!trimmedRaw.includes('*/}')) {
+        while (endIdx + 1 < lines.length && !lines[endIdx].includes('*/}')) {
+          endIdx += 1
+        }
+      }
+      if (isStandaloneMdxCommentEnd(lines[endIdx].trim())) {
+        pushBlock('html-comment', i, endIdx)
+        i = endIdx + 1
+        continue
+      }
+    }
+
+    // Standalone empty HTML anchor line(s) such as <a id="limits"></a>
+    if (EMPTY_HTML_ANCHOR_LINE_RE.test(trimmedRaw)) {
+      let endIdx = i
+      while (
+        endIdx + 1 < lines.length &&
+        !fenceStartsSet.has(endIdx + 1) &&
+        EMPTY_HTML_ANCHOR_LINE_RE.test(lines[endIdx + 1].trim())
+      ) {
+        endIdx += 1
+      }
+      pushBlock('html-comment', i, endIdx)
+      i = endIdx + 1
+      continue
+    }
+
     // Thematic break
     if (THEMATIC_BREAK_RE.test(maskedLine)) {
       pushBlock('thematic-break', i, i)
@@ -606,6 +651,8 @@ export function parseStructuredDocument(
         /^<(?:Tabs|TabItem|Admonition|table)\b/i.test(nextTrimmedRaw) ||
         FRAGMENT_INCLUDE_RE.test(nextTrimmedRaw) ||
         nextTrimmedRaw.startsWith('<!--') ||
+        isStandaloneMdxCommentStart(nextTrimmedRaw) ||
+        EMPTY_HTML_ANCHOR_LINE_RE.test(nextTrimmedRaw) ||
         THEMATIC_BREAK_RE.test(nextMasked) ||
         LIST_ITEM_START_RE.test(nextMasked) ||
         BLOCKQUOTE_START_RE.test(nextMasked) ||

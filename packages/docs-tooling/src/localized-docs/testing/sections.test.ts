@@ -137,4 +137,31 @@ print("zh")
     expect(sections[1].code_blocks[0].customized_for_zh).toBe(true)
     expect(sections[1].code_blocks[0].en_sha256).toBe(firstCodeSha)
   })
+
+  it('classifies standalone MDX comments and empty HTML anchor tags as html-comment while keeping inline comment expressions as paragraph', () => {
+    const res = parseStructuredDocument({
+      kind: 'en',
+      isAlreadyStripped: true,
+      text: `# BITMAP
+
+## Overview\\{#overview}
+
+{/* Preserve published anchors. */}
+
+<a id="limits"></a>
+<a id="Limits"></a>
+
+{/* c */ <UI>Keep</UI>}
+`,
+    })
+    expect('doc' in res).toBe(true)
+    if (!('doc' in res)) return
+    const overview = res.doc.sections.find(s => s.anchor === 'overview')!
+    expect(overview.blocks.map(b => b.kind)).toEqual([
+      'heading',
+      'html-comment',
+      'html-comment',
+      'paragraph',
+    ])
+  })
 })

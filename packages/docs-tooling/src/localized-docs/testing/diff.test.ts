@@ -1273,4 +1273,291 @@ Use range operators.
     expect(editedTodo.title).toContain('请确认中文是否同步删除')
     expect(editedTodo.zhCurrent).toContain('中国站场景下非常有用')
   })
+
+  it('adds byte-identical sections promoted from <NextChannel action="include"> to shared even when curZh has unrelated legacy sections', () => {
+    const baseEn = `# BITMAP
+
+## Overview\\{#overview}
+
+<NextChannel action="exclude">
+
+Old overview prose.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+{/* Preserve published links */}
+
+<a id="limits"></a>
+
+### Index targets and filters\\{#index-targets-and-filters}
+
+Supported targets table.
+
+### Memory considerations\\{#memory-considerations}
+
+Memory formula.
+
+### How BITMAP works\\{#how-bitmap-works}
+
+Short example.
+
+</NextChannel>
+
+## Drop an index\\{#drop-an-index}
+
+Drop it.
+`
+    const newEn = `# BITMAP
+
+## Overview\\{#overview}
+
+{/* Preserve published links */}
+
+<a id="limits"></a>
+
+### Index targets and filters\\{#index-targets-and-filters}
+
+Supported targets table.
+
+### Memory considerations\\{#memory-considerations}
+
+Memory formula.
+
+### How BITMAP works\\{#how-bitmap-works}
+
+Short example.
+
+## Drop an index\\{#drop-an-index}
+
+Drop it.
+`
+    const curZh = `# BITMAP
+
+## 概述\\{#overview}
+
+旧版概览说明第一段。
+
+旧版概览说明第二段。
+
+## 删除索引\\{#drop-an-index}
+
+删除索引。
+
+## 历史遗留锚点\\{#legacy-extra}
+
+中文历史保留章节。
+`
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    const addedAnchors = diff.sections.filter(s => s.status === 'added').map(s => s.anchor)
+    expect(addedAnchors).toEqual([
+      'index-targets-and-filters',
+      'memory-considerations',
+      'how-bitmap-works',
+    ])
+    expect(diff.todos.some(t => t.id.startsWith('legacy-anchor-mismatch:'))).toBe(false)
+
+    // #overview body emptied leaving only MDX comment + <a id> -> auto-deletes old ZH prose and preserves anchors
+    const overviewSec = diff.sections.find(s => s.anchor === 'overview')!
+    expect(overviewSec.status).toBe('modified')
+    expect(overviewSec.blocks.filter(b => b.status === 'removed')).toHaveLength(2)
+    expect(overviewSec.blocks.filter(b => b.status === 'added' && b.kind === 'html-comment')).toHaveLength(2)
+    const overviewTodo = diff.todos.find(t => t.sectionAnchor === 'overview')!
+    expect(overviewTodo.kind).toBe('en-deleted')
+    expect(overviewTodo.autoApplied).toBe('removed')
+    expect(overviewTodo.enAfter).toBe('')
+  })
+
+  it('preserves ZH-only <Admonition> wrappers during fallback and excludes <Tabs>/code and old UAT prose from prose ReviewTodos', () => {
+    const baseEn = `# BITMAP
+
+## Create a bitmap index\\{#create-a-bitmap-index}
+
+Use create_index().
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
+<TabItem value='python'>
+
+\`\`\`python
+client.create_index("bitmap")
+\`\`\`
+
+</TabItem>
+<TabItem value='java'>
+
+\`\`\`java
+client.createIndex("bitmap");
+\`\`\`
+
+</TabItem>
+</Tabs>
+
+<NextChannel action="exclude">
+
+Old prod paragraph 1.
+
+Old prod paragraph 2.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+New concise UAT paragraph.
+
+</NextChannel>
+`
+    const newEn = `# BITMAP
+
+## Create a bitmap index\\{#create-a-bitmap-index}
+
+Use create_index().
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
+<TabItem value='python'>
+
+\`\`\`python
+client.create_index("bitmap")
+\`\`\`
+
+</TabItem>
+<TabItem value='java'>
+
+\`\`\`java
+client.createIndex("bitmap");
+\`\`\`
+
+</TabItem>
+</Tabs>
+
+New concise UAT paragraph.
+`
+    const curZh = `# BITMAP
+
+## 创建 Bitmap 索引\\{#create-a-bitmap-index}
+
+使用 create_index()。
+
+\`\`\`python
+client.create_index("bitmap")
+\`\`\`
+
+旧版中文说明第一段。
+
+旧版中文说明第二段。
+
+<Admonition type="info" title="说明">
+
+中文独有说明：不加速二元算术运算。
+
+</Admonition>
+`
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    const sec = diff.sections.find(s => s.anchor === 'create-a-bitmap-index')!
+    const emittedRaws = sec.blocks.map(b => b.curZh?.raw ?? b.newEn?.raw ?? '')
+    expect(emittedRaws).toContain('<Admonition type="info" title="说明">')
+    expect(emittedRaws).toContain('</Admonition>')
+
+    const todo = diff.todos.find(t => t.sectionAnchor === 'create-a-bitmap-index')!
+    expect(todo.enBefore).toContain('Old prod paragraph 1.')
+    expect(todo.enBefore).not.toContain('New concise UAT paragraph.')
+    expect(todo.enAfter).toContain('New concise UAT paragraph.')
+    expect(todo.enAfter).not.toContain('<Tabs')
+    expect(todo.enAfter).not.toContain('client.createIndex')
+  })
+
+  it('deduplicates -next suffix channel promotion todos, clips code blocks, and removes unrelated deleted sections in the same hunk', () => {
+    const baseEn = `# STL_SORT
+
+## Supported data types\\{#supported-data-types}
+
+Old supported types.
+
+<NextChannel action="include">
+
+## Overview\\{#overview}
+
+Promoted overview.
+
+## Supported data types\\{#supported-data-types-next}
+
+New supported types.
+
+\`\`\`python
+huge_code = "${'x'.repeat(2000)}"
+\`\`\`
+
+</NextChannel>
+
+## How it works\\{#how-it-works}
+
+Old how it works to be deleted.
+
+## Drop\\{#drop}
+
+Drop it.
+`
+    const newEn = `# STL_SORT
+
+## Overview\\{#overview}
+
+Promoted overview.
+
+## Supported data types\\{#supported-data-types}
+
+New supported types.
+
+\`\`\`python
+huge_code = "${'x'.repeat(2000)}"
+\`\`\`
+
+## Drop\\{#drop}
+
+Drop it.
+`
+    const curZh = `# STL_SORT
+
+## 支持的数据类型\\{#supported-data-types}
+
+旧版支持的数据类型。
+
+## 工作原理\\{#how-it-works}
+
+旧版工作原理。
+
+## 删除\\{#drop}
+
+删除。
+`
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    // Only ONE todo for supported-data-types, clipped without leaking 2000-char code fence
+    const movedTodos = diff.todos.filter(t => t.sectionAnchor === 'supported-data-types')
+    expect(movedTodos).toHaveLength(1)
+    expect(movedTodos[0].enAfter).not.toContain('```python')
+    expect(movedTodos[0].enAfter).toContain('代码块，已省略')
+    expect((movedTodos[0].enAfter ?? '').length).toBeLessThan(800)
+
+    // Unrelated deleted section in the same hunk (#how-it-works) is cleanly removed
+    expect(diff.sections.find(s => s.anchor === 'how-it-works')?.status).toBe('removed')
+    // Promoted #overview is added
+    expect(diff.sections.find(s => s.anchor === 'overview')?.status).toBe('added')
+  })
 })

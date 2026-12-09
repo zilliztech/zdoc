@@ -42,6 +42,24 @@ import {
   validateUiTags,
 } from './ui-tags.ts'
 
+const ADMONITION_STANDARD_ZH_TITLES: Record<string, string> = {
+  notes: '说明',
+  note: '说明',
+  info: '说明',
+  tip: '提示',
+  warning: '警告',
+  caution: '注意',
+  danger: '危险',
+}
+
+function localizeAddedAdmonitionOpenTag(raw: string): string {
+  if (!/^<Admonition\b/.test(raw.trim())) return raw
+  return raw.replace(/\btitle=(["'])([^"']+)\1/, (match, quote: string, titleValue: string) => {
+    const mapped = ADMONITION_STANDARD_ZH_TITLES[titleValue.trim().toLowerCase()]
+    return mapped ? `title=${quote}${mapped}${quote}` : match
+  })
+}
+
 export interface EnProvenanceSummary {
   manual: ManualId
   sharedPage?: string
@@ -1091,6 +1109,8 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
       } else if (block.status === 'modified' || block.status === 'added') {
         if (ELIGIBLE_PROSE_KINDS.has(block.kind)) {
           content = restoredByBlockId.get(block.id)!
+        } else if (block.status === 'added' && block.kind === 'jsx-tag') {
+          content = localizeAddedAdmonitionOpenTag(block.newEn!.raw)
         } else {
           content = block.newEn!.raw
         }
