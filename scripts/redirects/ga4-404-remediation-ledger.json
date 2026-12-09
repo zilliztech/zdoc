@@ -634,6 +634,20 @@
       "to": "/reference/restful/describe-alias-v2",
       "note": "GA4 window 7d: restful-v2 ladder (1 events / 1 users)",
       "decided_at": "2026-12-03T03:34:06.047Z"
+    },
+    {
+      "from": "/reference/cli/cli/Collection-get-load-state",
+      "status": "fixed",
+      "to": "/reference/cli/cli/overview",
+      "note": "GA4 window 7d: sdk-overview ladder (1 events / 1 users)",
+      "decided_at": "2026-12-09T03:30:36.101Z"
+    },
+    {
+      "from": "/reference/cli/cli/Collection-get-stats",
+      "status": "fixed",
+      "to": "/reference/cli/cli/overview",
+      "note": "GA4 window 7d: sdk-overview ladder (1 events / 1 users)",
+      "decided_at": "2026-12-09T03:30:36.101Z"
     }
   ]
 }
