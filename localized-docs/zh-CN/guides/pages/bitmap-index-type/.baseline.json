@@ -4,50 +4,68 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "bitmap-index-type",
-    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "dev_commit": "73d6a16ed12b1ee4f13bf760bedae0b3cd8543e3",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/bitmap-index-type.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/bitmap-index-type.json",
-    "file_sha256": "8a9b14ebe018baeaff6c45007541a0fcdd0d12f6dc46005bd23e732b5bcb8098",
+    "file_sha256": "026ad257965a20bc1ee4eb9170c001cf2d7e22a5a19ebbf4c13ea66c9ac3949a",
     "channels": {
-      "current_sha256": "cd1267afbb6953d4d174e582433e18f57c2e3496cf14394dbcb270faaf026252",
+      "current_sha256": "2222dcb8fe755739fea0630309d5f91a1848ccfeddf318f8c53824b51acf915a",
       "next_sha256": "c3a70ebf291ec117f66caf5098b27714573ee77ff1ee595fa25ad57bad1a324e"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "fe3ed2705e2418bf9aec134af48095e0e0f2a8180f83caccaf33c555579adb8c",
+    "source_sha256": "d4fd6133d93dd7a88de30f9a38644a49c37c23c5bec7437a583d29fbb3244a8c",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T01:53:13.383Z"
+    "updated_at": "2026-12-09T08:00:52.781Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "e4c706ed9030e1d1a1cc208ad8d24b4adfe02e33dcc0f06cbdcd3dc83d42129e",
-      "zh_sha256": "c4919614afb306e12ee78c16680aaedda3855f6cc36b16ac8135c1c5f104a2e1",
+      "en_sha256": "e9ebfd5515cc6f7f76ec8ff9a1434589d6497669267b711276a88d0f0ba136d1",
+      "zh_sha256": "3f4a0719d2c0b3d242ca154d21fd083d11b89290a1b27995b482985ca68d6b14",
       "code_blocks": []
     },
     {
       "anchor": "overview",
-      "en_sha256": "9742db8c86c880c389c344a905a3c94c2aabb9ebb64b5440a03b89df69c5134a",
-      "zh_sha256": "aec3f190a694789d3f5fd45aaee13f28e17fabefa1c3d5c678e5dca11ac0b7db",
+      "en_sha256": "9d3dbe881495fc96eb810148d107a46519e5abfe3c2b34aff50299e01cc99a3d",
+      "zh_sha256": "ad7db9f8551443b37f9d284c980edbc460eed4869772b511f197540835eef8ca",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index-targets-and-filters",
+      "en_sha256": "38c6cb6fbb773b46181da9ac27e01024f2c36e61c7485fa07218569db8c7197e",
+      "zh_sha256": "39a0278e10a46964799c2b1abd70ed864f2805eee4a8ae8b17fcdcf927887a6e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "memory-considerations",
+      "en_sha256": "b9042dba979133a71848093d485082e785920b160cd028649e9b343e1503a3b9",
+      "zh_sha256": "9513a4a39018a11eb5a3d76bffc3cf0642e24425359ec6df306674d70abc2972",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-bitmap-works",
+      "en_sha256": "df5ffe91496380ac3579cc2e27667c1b55cb6a539ec1c3c48f8ffccbc3d310e6",
+      "zh_sha256": "46c69a122020210e3987a293961284af953c81f2b1cf77e48d12014a5b77280c",
       "code_blocks": []
     },
     {
       "anchor": "create-a-bitmap-index",
-      "en_sha256": "b96ec002c6025050b1f7c20d68b0e2d62676b68e4d81b4937a14190f022a62f4",
-      "zh_sha256": "9c90418483c2b521f32e16dab96642891a97d595b7e317a8010d3da2b72bee1d",
+      "en_sha256": "fbc521cd187f57f1b42d11b0b37e2f5e6dd7b1d12f19e20d62e0d40220d13c43",
+      "zh_sha256": "01e387e8a95099037b8ab529b983863b2bd6088ec9944cd49f37284d1d34bd81",
       "code_blocks": [
         {
           "lang": "python",
           "customized_for_zh": true,
-          "en_sha256": "d810f2c93ad93a151c9b710e40f01f2cc47ec9d78aad2e97fa61bf8a44438221"
+          "en_sha256": "5c9a5ea916dc82b066d7cfeacb75c4cc76450add94ac58455dd50206a28247fb"
         }
       ]
     },
     {
       "anchor": "drop-an-index",
-      "en_sha256": "887e10c39105414d7a2900a0bd73b289c5026e18e7f218bc244f31ec3accd9f9",
-      "zh_sha256": "266fd61b2f1a68c091a14f97808588dca780791132877577b98405d67ae56e67",
+      "en_sha256": "82b547fae98c17b78673a2750774edfaf2e5e3ea30e99d18fe11178e3f5231ee",
+      "zh_sha256": "efea76c8bbf5ef59d075c51e440d7ff8a3afaf62db9635c51013d8f3b56cfeba",
       "code_blocks": [
         {
           "lang": "python",
@@ -70,7 +88,7 @@
           "en_sha256": "1fc556b9485b80abb85cacc9604056541622aae9a1c684d4bbe7ea2e9eb680f3"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "d37a4cdccf930b3c464495211b641699ff26c22a7684a379d9f3b1cc4505820b"
         },
@@ -80,17 +98,16 @@
           "en_sha256": "3a54b3af48cd93666e46a013e3909084b625595fec1dfb4e41031a9acde651ae"
         },
         {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "4e4aea11fea9821db37654d86626eb66c21f3f061bb227fc182d51ea6333db0c"
+        },
+        {
           "lang": "bash",
           "customized_for_zh": true,
           "en_sha256": "ec6cd16b2c7991410cc7c4a3b4b347259958906a9ff170eb262fa995cc6efc74"
         }
       ]
-    },
-    {
-      "anchor": "limits",
-      "en_sha256": "89e8e9ee1e0ce6fe0d4f98f8e844e6af6bc9538f25714baf0c8c6bb5a05a2774",
-      "zh_sha256": "a874ad4bbd3979e17082fa45c3e7ac32e9c2cb71644ff24c80150690ece77e63",
-      "code_blocks": []
     }
   ]
 }
