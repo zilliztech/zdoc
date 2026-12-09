@@ -1124,4 +1124,130 @@ Second paragraph.
       'added:jsx-tag',
     ])
   })
+
+  it('trims unchanged prefix/table and auto-drafts 2->1 merge when !zhEdited, while preserving curZh when zhEdited', () => {
+    const baseEn = `# Filtering
+
+## Vector NULL\\{#vector-null}
+
+Lead-in paragraph.
+
+| Expr | Hits |
+| --- | --- |
+| a | 1 |
+
+First trailing paragraph.
+
+Second trailing paragraph.
+`
+    const newEn = `# Filtering
+
+## Vector NULL\\{#vector-null}
+
+Lead-in paragraph.
+
+| Expr | Hits |
+| --- | --- |
+| a | 1 |
+
+Merged single trailing paragraph.
+`
+    const curZh = `# 过滤
+
+## 向量 NULL\\{#vector-null}
+
+导语段落。
+
+| 表达式 | 命中 |
+| --- | --- |
+| a | 1 |
+
+第一段结尾说明。
+
+第二段结尾说明。
+`
+    const baseline = makeBaseline(baseEn, curZh)
+
+    // 1. Clean (!zhEdited): prefix (lead-in + table) stays unchanged; merged tail is scheduled for LLM drafting
+    const cleanDiff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(curZh),
+      baseline,
+    })
+    const cleanSec = cleanDiff.sections.find(s => s.anchor === 'vector-null')!
+    expect(cleanSec.status).toBe('modified')
+    expect(cleanSec.blocks.slice(1).map(b => `${b.status}:${b.kind}`)).toEqual([
+      'unchanged:paragraph',
+      'unchanged:paragraph',
+      'modified:paragraph',
+    ])
+    const draftedBlock = cleanSec.blocks.find(b => b.status === 'modified')!
+    expect(draftedBlock.contextBaseEnRaw).toContain('First trailing paragraph.')
+    expect(draftedBlock.contextBaseEnRaw).toContain('Second trailing paragraph.')
+    expect(draftedBlock.contextCurZhRaw).toContain('第一段结尾说明。')
+    expect(draftedBlock.contextCurZhRaw).toContain('第二段结尾说明。')
+    const cleanTodo = cleanDiff.todos.find(t => t.sectionAnchor === 'vector-null')!
+    expect(cleanTodo.kind).toBe('ambiguous-merge')
+    expect(cleanTodo.restructuredBlockIds).toEqual([draftedBlock.id])
+    expect(cleanTodo.enBefore).not.toContain('Lead-in paragraph.')
+    expect(cleanTodo.enBefore).not.toContain('| Expr |')
+    expect(cleanTodo.enAfter).toBe('Merged single trailing paragraph.')
+
+    // 2. Human-edited (zhEdited): must NOT auto-draft; locks curZh verbatim while still trimming prefix noise from todo
+    const editedZh = curZh.replace('第一段结尾说明。', '第一段人工精修说明。')
+    const editedDiff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(editedZh),
+      baseline,
+    })
+    const editedSec = editedDiff.sections.find(s => s.anchor === 'vector-null')!
+    expect(editedSec.status).toBe('ambiguous')
+    expect(editedSec.blocks.some(b => b.status === 'modified')).toBe(false)
+    const editedTodo = editedDiff.todos.find(t => t.sectionAnchor === 'vector-null')!
+    expect(editedTodo.kind).toBe('ambiguous-merge')
+    expect(editedTodo.restructuredBlockIds).toBeUndefined()
+    expect(editedTodo.enBefore).not.toContain('| Expr |')
+    expect(editedTodo.zhCurrent).toContain('第一段人工精修说明。')
+  })
+
+  it('classifies 1->0 EN paragraph deletion as en-deleted instead of ambiguous-merge', () => {
+    const baseEn = `# Filtering
+
+## Range\\{#range}
+
+Use range operators.
+
+This is useful when you want to check for membership in a list of values.
+`
+    const newEn = `# Filtering
+
+## Range\\{#range}
+
+Use range operators.
+`
+    const curZh = `# 过滤
+
+## 范围\\{#range}
+
+使用范围操作符。
+
+需要检查某个值是否属于值列表时，这种方法非常有用。
+`
+    const diff = computeThreeWayDiff({
+      baseEn: parseEn(baseEn),
+      newEn: parseEn(newEn),
+      curZh: parseZh(curZh),
+      baseline: makeBaseline(baseEn, curZh),
+    })
+
+    const sec = diff.sections.find(s => s.anchor === 'range')!
+    expect(sec.status).toBe('ambiguous')
+    const todo = diff.todos.find(t => t.sectionAnchor === 'range')!
+    expect(todo.kind).toBe('en-deleted')
+    expect(todo.enBefore).toBe('This is useful when you want to check for membership in a list of values.')
+    expect(todo.enAfter).toBe('')
+    expect(todo.zhCurrent).toBe('需要检查某个值是否属于值列表时，这种方法非常有用。')
+  })
 })
