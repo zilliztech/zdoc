@@ -4,49 +4,49 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "ngram-index-type",
-    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "dev_commit": "25f1530a2525000f710ab5016972cfff023d455b",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/ngram-index-type.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/ngram-index-type.json",
-    "file_sha256": "e5911e3ed8c304913a5ad6962c3a7b80fb042a1959432c07eb8fe50c00d0e68d",
+    "file_sha256": "9d244255acfa83ebac1e2a12fce7263aef3b82db3f6743ea543fe0808b1cf161",
     "channels": {
-      "current_sha256": "599188932cb6d5b4ac3f68546ac678ee7d3ba3b515f05005d7541ac8170684b2",
-      "next_sha256": "fb3b2e7109206b7de54d06d11fbdd6c5d70ab4df2c0de31d699f5e3f5dd6abf9"
+      "current_sha256": "fe8b3ece5ad9792207220f2dc382bfcd0f0fdaab488ef0d71ead5118ed551e96",
+      "next_sha256": "27e221a40f7f33ff344a3201d12cdef0a9a42c3fec5ee04d1105b650dfbf77c7"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "0c56729e9242a7ffdc07debf9a84c1fb4381206e3e9f85f745531a3862688f0c",
+    "source_sha256": "4e850188ecd8763b87ff3f5579cf9800b29f508e7709eb95a792ed01bea1ce1b",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T01:53:14.557Z"
+    "updated_at": "2026-12-09T02:57:09.348Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "b9b8724f64826bc3d11f93e7ad4bce5b2dca28019840d16fee6643e5b75f4235",
+      "en_sha256": "f25bcdeb25b33dcd197dc163acb0c081e5e8869826466b0413e3fe7dcf581e48",
       "zh_sha256": "a31d5d871de7cba0ae07862491ba9a583c4b1857afa1fa875a2aa939805a8507",
       "code_blocks": []
     },
     {
-      "anchor": "how-it-works",
-      "en_sha256": "fc56550e73496b5716a4e9e53f791c5b97325b76ee7cc9261064f3482fba1469",
-      "zh_sha256": "83832041cd059e684b0029686e4387023d3b310a3cc3c217e3f165544289b80d",
+      "anchor": "filter-acceleration",
+      "en_sha256": "6372599c4f45892ada2d71a9d0ff2d2d7cbe3b2ddbb1dfcecebea3c40794546f",
+      "zh_sha256": "427ccbdf05f0e065391504047fc788d3762a40db5479ce65d0004d366f8af766",
       "code_blocks": []
     },
     {
-      "anchor": "phase-1-build-the-index",
-      "en_sha256": "d615e18d8dd089e11f46d840bab94740a5629147bec423713d46be31237d2421",
-      "zh_sha256": "08315248cf024c1b493fc9fcf491f54cc34deef6ff966db7982eeb625a180212",
+      "anchor": "usage-notes",
+      "en_sha256": "0eb08e4416e7f7e3f6600ebf21e9b2c637f78d7701fb808612faec7211260501",
+      "zh_sha256": "2af14472ba8004aa4423024f54f6b635e1e334aba5ccbda360f13c23eb5f1c32",
       "code_blocks": []
     },
     {
-      "anchor": "phase-2-accelerate-queries",
-      "en_sha256": "54e580e951f84648d0832662f675704ec9295a809f546bcaf49a17fc233676cf",
-      "zh_sha256": "905f5d9fd893e32518c049fc682ff24c62909b2aa1749f426461430a0ad9a07d",
+      "anchor": "how-ngram-works",
+      "en_sha256": "a8803328f6ed914daff07a8a40729bc0052d256f8cf9cbcd5fc4fb3d4375353f",
+      "zh_sha256": "1adc1d214652e1fd22d83e58d8301112538824c10ab4250ade8c29993776e747",
       "code_blocks": []
     },
     {
       "anchor": "create-an-ngram-index",
-      "en_sha256": "d91b6fadaab369d01e50cce246b353f474abfa53bb4ddf8238dd8cb05592ddcd",
+      "en_sha256": "fabee6015a9bd16d32b421d666a2bca60f8d2a4119843324446572b5ea4d067f",
       "zh_sha256": "43627a47fe959ef26d42b41e3311d451850f344113eda7f1d9c8774f154a7754",
       "code_blocks": []
     },
@@ -94,7 +94,7 @@
     },
     {
       "anchor": "example-2-create-on-a-json-path",
-      "en_sha256": "c453df932bf9b46b5b51c1e8fae59a839a55e09cdb09cb6f7fe77c6a7dbec5e0",
+      "en_sha256": "5219525706da7761e8c145d4e9b9b7a0fab8928c2ae02b08827dae135d6a1596",
       "zh_sha256": "fa5259dfc4052f78afbcd475b73bc485c165119fb6826be9a2ac13b38d56c2b6",
       "code_blocks": [
         {
@@ -135,50 +135,8 @@
       ]
     },
     {
-      "anchor": "queries-accelerated-by-ngram",
-      "en_sha256": "0de08beb07ab1afbc67e70d89a79cb5e1b81acb5880715744fe35d6f5ef36dd1",
-      "zh_sha256": "1cff436e0e927387ed008e4d7810c469dafd239113885d499504ed068e33fcdc",
-      "code_blocks": [
-        {
-          "lang": "python",
-          "customized_for_zh": true,
-          "en_sha256": "a9fe1cb145bb8b2af4b559b098db1c4118637066c006e5a0ddc888d106218562"
-        },
-        {
-          "lang": "python",
-          "customized_for_zh": true,
-          "en_sha256": "bd6490f9b3f22c8f67c249b3b81e65389619e772e368df39853098c6965c41af"
-        },
-        {
-          "lang": "python",
-          "customized_for_zh": true,
-          "en_sha256": "d1357a6a52869d58930fc0705abeb0adb9dd818e3282f93573521291ebce302b"
-        },
-        {
-          "lang": "python",
-          "customized_for_zh": true,
-          "en_sha256": "dfd6338b74d71f612779f31659cef482c84a6c62c67efa13fd2f181ba7d7112c"
-        },
-        {
-          "lang": "python",
-          "customized_for_zh": true,
-          "en_sha256": "1b3673af4f52eab63adc4fceef868976792a661a7fcd7c4b88e423d97b48d49f"
-        },
-        {
-          "lang": "python",
-          "customized_for_zh": true,
-          "en_sha256": "a826d2641e673597a55e4604bf633db5ccb04e3f264c1f208a28d9e2103792ca"
-        },
-        {
-          "lang": "python",
-          "customized_for_zh": false,
-          "en_sha256": "6a99f821d12ff26e61962690e4093fd3ff42398875cdca5ee43fcfb4401a5c11"
-        }
-      ]
-    },
-    {
       "anchor": "drop-an-index",
-      "en_sha256": "2b5fbfcce7c34d23aa305ee1a60ba3a809afc528aeea97d1c66bc4e8d6f2d91d",
+      "en_sha256": "8edd22b40483b741a0029c6ee0c8e30dfc7ce4108647a70475da8839c32d38b1",
       "zh_sha256": "a039deb6aae623b65508cb7cab2a728b9d1b06bed63abd4f54bcd326ed27a9ad",
       "code_blocks": [
         {
@@ -217,12 +175,6 @@
           "en_sha256": "e11fd6b5fa21987fb794e719a13f60b917c896ad4829936ce52bcc588096787f"
         }
       ]
-    },
-    {
-      "anchor": "usage-notes",
-      "en_sha256": "c6cb23d13b2e520f945f47085e6d31d05387aa2b8245d47c6c15c9f72842b768",
-      "zh_sha256": "2af14472ba8004aa4423024f54f6b635e1e334aba5ccbda360f13c23eb5f1c32",
-      "code_blocks": []
     },
     {
       "anchor": "best-practices",
