@@ -1,23 +1,22 @@
 ---
 title: "通知チャネルの管理 | Cloud"
 slug: /manage-notification-channels
-sidebar_label: "通知チャネルの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のアラート通知により、クラスター内で発生するイベントを常に把握できます。デフォルトでは、これらの通知は指定されたユーザーのメールアドレスに送信されます。ただし、webhook を使用してカスタム通知チャネルを設定すると、より統合されたイベント駆動型の通知を実現できます。このガイドでは、アラート通知チャネルを設定する手順について説明します。 | Cloud"
 type: origin
-token: ARpTwYXlIi7ZLtkEHx5ciUK6nuc
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-manage-notification-channels
+sidebar_label: "通知チャネルの管理"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-notification-channels/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 通知チャネルの管理
@@ -254,7 +253,7 @@ WeCom のアラート通知を設定するには、以下の手順に従いま�
 
 1. 作成したボットの情報を確認し、対応するボットの webhook URL を取得します。詳細な手順については、[Obtain the group bot's webhook address](https://open.work.weixin.qq.com/help2/pc/14931?person_id=1&searchData=#%E4%BA%94%E3%80%81%E7%BE%A4%E6%9C%BA%E5%99%A8%E4%BA%BAWebhook%E5%9C%B0%E5%9D%80) を参照してください。
 
-1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/signup) にログインし、WeCom アラートチャネルを設定します。
+1. WeCom アラートチャネルを設定するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/signup) にログインします。
 
     1. 組織またはプロジェクトのアラートページにある **Alert Settings** タブに移動します。
 
@@ -285,16 +284,16 @@ DingTalk のアラート通知を設定するには、以下の手順に従い�
     <Admonition type="info" title="Notes">
 
     カスタムボットを設定する際は、**Security Setting** で **Custom Keywords** を指定します。
-    
+
     - **Test**: 接続テスト用のアラート通知を受信します。
-    
+
     - **Alert**: 実際のイベントのアラート通知を受信します。
 
     </Admonition>
 
 1. 作成したボットの情報を確認し、対応するボットの webhook URL を取得します。詳細な手順については、[Obtain custom bot's webhook address](https://open.dingtalk.com/document/orgapp/obtain-the-webhook-address-of-a-custom-robot) を参照してください。
 
-1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/signup) にログインし、DingTalk アラートチャネルを設定します。
+1. DingTalk アラートチャネルを設定するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/signup) にログインします。
 
     1. 組織またはプロジェクトのアラートページにある **Alert Settings** タブに移動します。
 

@@ -1,25 +1,23 @@
 ---
 title: "AWS KMS | Cloud"
 slug: /aws-kms
-sidebar_label: "AWS KMS"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "AWS Key Management Service（KMS）は、データの暗号化と署名に使用するキーを簡単に作成および管理できる AWS マネージドサービスです。 | Cloud"
 type: origin
-token: FOamwIi07ia7kpkBPW8cEuIpniu
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-aws-kms
+sidebar_label: "AWS KMS"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/aws-kms/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # AWS KMS
@@ -46,7 +44,7 @@ AWS Key Management Service（KMS）は、データの暗号化と署名に使用
 
 ## 事前準備\{#before-you-start}
 
-- AWS CLI をインストールしているか、AWS CloudShell にアクセスできること。
+- AWS CLI がインストールされているか、AWS CloudShell にアクセスできること。
 
     詳細については、[このページ](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html) を参照してください。
 
@@ -58,7 +56,7 @@ AWS Key Management Service（KMS）は、データの暗号化と署名に使用
 
 ## 手順\{#procedures}
 
-AWS KMS キーを追加するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインし、左側のナビゲーションペインで **Security** > **CMEK** を選択して、該当する AWS リージョンを含むプロジェクトのいずれかに移動します。次に、**+ CMEK** をクリックし、**Add CMEK (AWS KMS)** ダイアログボックスで手順に従ってプロセスを完了します。
+AWS KMS キーを追加するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインし、左側のナビゲーションペインで **Security** > **CMEK** を選択して、該当する AWS リージョンを持つプロジェクトのいずれかに移動し、**+ CMEK** をクリックして、**Add CMEK (AWS KMS)** ダイアログボックスの手順に従いプロセスを完了します。
 
 開始する前に、この手順で使用する IAM ロールを決定する必要があります。KMS キーの追加に Zilliz Cloud を使用すると、利用可能な IAM ロールが Zilliz Cloud に一覧表示されます。**Existing IAM Role** タブの **Select AWS IAM Role** ステップにあるドロップダウンリストを確認し、必要な IAM ロールが一覧に表示されているかどうかを判断してください。
 
@@ -88,10 +86,10 @@ AWS KMS キーを追加するには、[Zilliz Cloud コンソール](https://clo
 
         <Admonition type="info" title="Notes">
 
-        暗号化された Zilliz Cloud クラスターをあるクラウドリージョンから別のリージョンにバックアップした後、対象リージョンでバックアップを復号するには、元のクラスターを暗号化したのと同じキーを使用する必要があります。
-        
+        暗号化された Zilliz Cloud クラスターをあるクラウドリージョンから別のクラウドリージョンにバックアップした後、ターゲットリージョンでバックアップを復号するには、元のクラスターを暗号化したものと同じキーを使用する必要があります。
+
         この場合、キーをバックアップをホストするリージョンにレプリケートし、既存の IAM ロールを使用して Zilliz Cloud に送信できます。
-        
+
         マルチリージョンレプリカキーの作成の詳細については、AWS ドキュメントの[このページ](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-replicate.html) を参照してください。
 
         </Admonition>
@@ -246,7 +244,7 @@ KMS キーを追加すると、次のようにして暗号化されたクラス�
 
 1. **Encryption at Rest with CMEK** を有効にし、既存の KMS キーを選択します。作成するクラスターと同じリージョンにある KMS キーのみを選択できます。
 
-1. 概要を確認してから、**Create Cluster** をクリックします。
+1. 概要を確認し、**Create Cluster** をクリックします。
 
     ![Iy8JbR19eoBQ4YxV1PjcLfUinl7](https://zdoc-images.s3.us-west-2.amazonaws.com/iy8jbr19eobq4yxv1pjclfuinl7.png "Iy8JbR19eoBQ4YxV1PjcLfUinl7")
 
@@ -256,7 +254,7 @@ KMS キーを追加すると、次のようにして暗号化されたクラス�
 
 ### 暗号化されたバックアップファイルから復元する\{#restore-from-an-encrypted-backup-file}
 
-暗号化されたバックアップを新しいクラスターに復元する場合、Zilliz Cloud はバックアップファイルに関連付けられた KMS キーを使用して、復元する前にデータを復号します。そのため、暗号化の有無にかかわらず、バックアップを新しいクラスターに復元できます。
+暗号化されたバックアップを新しいクラスターに復元すると、Zilliz Cloud はバックアップファイルに関連付けられた KMS キーを使用して、復元前にデータを復号します。したがって、暗号化の有無にかかわらず、バックアップを新しいクラスターに復元できます。
 
 ![WaApbDlaYoywaMxxUMxcQLAOnDe](https://zdoc-images.s3.us-west-2.amazonaws.com/waapbdlayoywamxxumxcqlaonde.png "WaApbDlaYoywaMxxUMxcQLAOnDe")
 

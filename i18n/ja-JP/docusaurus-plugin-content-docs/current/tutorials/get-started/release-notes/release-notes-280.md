@@ -64,9 +64,8 @@ Serverless は現在 **BETA** として提供されており、**GCP us-west1 (O
 
 このリリースには、一連の機能強化も含まれています。
 
-- クラスターを監視するための [メトリクス](./metrics-alerts-reference) が増えました。
+- クラスターを監視するための [メトリクス](/docs/metrics-alerts-reference) が追加されました。
 
 - 検索精度制御用の検索パラメーターが用意され、recall と検索パフォーマンスのトレードオフに対して 5つのレベルを提供します。詳細については、[level パラメーターについて](./autoindex-explained#about-the-level-parameter) を参照してください。
 
 - 1 つのコレクションに対して、実行中または保留中のインポートジョブを最大 10 件まで許可します。
-

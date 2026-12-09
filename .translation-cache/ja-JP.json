@@ -2681,9 +2681,9 @@
       "translatedAt": "2026-12-07T17:50:54.112Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-280.md": {
-      "sourceHash": "920dc04db347ee3fe8c64077cb3470452e0d9a57b95ecc05b0808dec6cadc317",
+      "sourceHash": "9c446225016394a99f10453cb19f1f6e7fe06d856e7188766dfe9990a9aa690e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-280.md",
-      "translatedAt": "2026-12-07T17:50:54.112Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-290.md": {
       "sourceHash": "f1b0def0bbf1205d4dd648371a99a380f1c8493c71569dac3a6db451c0f33ff8",
@@ -2696,9 +2696,9 @@
       "translatedAt": "2026-12-07T17:50:54.112Z"
     },
     "content/en/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md": {
-      "sourceHash": "c099bd987e4445244bc819e60536954247ce962790c7aa38a41d466f39c5d606",
+      "sourceHash": "d9733065770b73d7c3bc7f6d30b13c695626ee24a4d3abd21be219b25ca5e65c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "translatedAt": "2026-11-30T16:11:44.009Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/home.md": {
       "sourceHash": "07f4aaec526bfd71e60e70f945f014396c491aa00c9a06a973a03058ba1f1744",
@@ -2751,9 +2751,9 @@
       "translatedAt": "2026-11-26T11:42:55.972Z"
     },
     "content/en/guides/tutorials/management/access-logs/configure-access-logs.md": {
-      "sourceHash": "d4df96d058879c4570f370a4c78f5e3bf3fcb509ab23a80ca08685f57c7a4dc1",
+      "sourceHash": "c9e90a079acd3691017bbbfdf00f84ec78b1472cebd75a32bd41814ff0d43900",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-logs/configure-access-logs.md",
-      "translatedAt": "2026-11-26T11:42:55.972Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/auditing/audit-logs-ref.md": {
       "sourceHash": "96cb429bef49f28198758e1f798b7d75eca0596a15967ac223f8f42a7f91c886",
@@ -2761,14 +2761,14 @@
       "translatedAt": "2026-11-18T13:09:46.230Z"
     },
     "content/en/guides/tutorials/management/auditing/audit-logs.md": {
-      "sourceHash": "3579a0e1b70497ac57814dc8c7c03e3f2bd088d46e229691f2db41739afddfdd",
+      "sourceHash": "4eb43303a64f78ac54b0a3eb27dc710297de9a99ce57d7386d7aebda3ebdfaf7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/auditing/audit-logs.md",
-      "translatedAt": "2026-11-23T11:43:48.679Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/auditing/view-activities.md": {
-      "sourceHash": "612ef3a1fa4dedb3700753c86e40bce89834fbc1c1d69f5f32d44806f8e00989",
+      "sourceHash": "7a35c2e22f816b62e50e5b9de5ab7075f7257fae3fe12b3226a3b420248c3a8f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/auditing/view-activities.md",
-      "translatedAt": "2026-11-23T11:43:48.679Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/authentication/cluster-credentials.md": {
       "sourceHash": "ca28ad2a28e7724cbd3b7636a3f3f8e9024c77273d055943ba05238fb8a3928b",
@@ -2831,9 +2831,9 @@
       "translatedAt": "2026-11-10T13:30:20.760Z"
     },
     "content/en/guides/tutorials/management/billing-management/monitor-billing-alerts.md": {
-      "sourceHash": "7358e77563caecbff012a5de81a53f6843aae2e30bff8cb05ce9054712b39e54",
+      "sourceHash": "69b595798f50d8c6acfa8dbcbefff0f86bfda664efee610cef9071ca2e3b332b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/monitor-billing-alerts.md",
-      "translatedAt": "2026-09-19T14:19:41.492Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/billing-management/payment-billing.md": {
       "sourceHash": "e1b7c733c29ac92ea39f6f0f0525c723a8f3df7614d57175277d3fbf5dcd4fbd",
@@ -2851,9 +2851,9 @@
       "translatedAt": "2026-12-06T12:45:29.375Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/advance-pay.md": {
-      "sourceHash": "5a246f73dd3764a45a7913bae57d9ced59104cdc8a56f6d26dc63944b34743d4",
+      "sourceHash": "0f89a4773a325d377931fc1fa770aab2aee1ffd66f374e69ba724977d035eebe",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/advance-pay.md",
-      "translatedAt": "2026-09-19T14:19:41.492Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/credits.md": {
       "sourceHash": "adc27ac3feadf24f928e9445d619dc0368e1ab6b6dcbb86ea2044cc641998653",
@@ -2896,9 +2896,9 @@
       "translatedAt": "2026-10-28T02:47:20.007Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md": {
-      "sourceHash": "371e94f85d527a56a6970501059d643ebc9a4060524a589510983d0d75073299",
+      "sourceHash": "ad3660efa608adacb96d06552062aefa4daa07708c64614c1a51ef3c7ca64a6c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md",
-      "translatedAt": "2026-09-19T14:20:52.976Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/billing-management/update-billing-profile.md": {
       "sourceHash": "70ae7b3456a3db8144f72ba53494c1ec618ddce9736f9a16c901734ea2ab5019",
@@ -2986,9 +2986,9 @@
       "translatedAt": "2026-11-10T13:30:20.760Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/monitor-global-cluster.md": {
-      "sourceHash": "8fde1eccb307310010350d3c50f7c4f977bd117ab21757d7e4c1ecb95c4742d3",
+      "sourceHash": "2bbc3a5cd561b4370f828ef138b418ff599b89a696b306906415ae7698e9a0b0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/monitor-global-cluster.md",
-      "translatedAt": "2026-10-26T11:56:32.471Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md": {
       "sourceHash": "6ba7e7b2c2f306575b990b73c7c121f22ff651b5a46f8b2dae6bae10c94e4ea4",
@@ -3026,14 +3026,14 @@
       "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/guides/tutorials/management/cmek/aws-kms.md": {
-      "sourceHash": "0e8289e79673034a0ce02f4b218e6b9c6360512c32d77f594872b95acb28af97",
+      "sourceHash": "ea1ee5835296ba06863b1fd2709925703c4a04b58c31e5c4476f47260d6562e4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/aws-kms.md",
-      "translatedAt": "2026-11-11T12:07:36.534Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/cmek/azure-kms.md": {
-      "sourceHash": "f54c5cf959ead531fd998ac95ceb711802f423e7dc3ed31dc30eca6117bfabb7",
+      "sourceHash": "8e2d86e59af24c582276925fc64c1b77f0e5d5fc2321195e763d8d6c439fcfe0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/azure-kms.md",
-      "translatedAt": "2026-12-07T12:07:39.271Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/cmek/cmek.md": {
       "sourceHash": "793e5dd13630be51d1b060f286f79c066e2780176c6c50ad45d5a5194b59925a",
@@ -3041,9 +3041,9 @@
       "translatedAt": "2026-11-11T04:50:28.886Z"
     },
     "content/en/guides/tutorials/management/cmek/gcp-kms.md": {
-      "sourceHash": "fae82ed61304ffcc1b0475453b35aaf9724a807e3f26e94cab372973649a193d",
+      "sourceHash": "3a7119fb9e81842533673774c490720c9ee8ef66d49b86bc0d18d79e068d3e51",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/gcp-kms.md",
-      "translatedAt": "2026-11-11T12:07:36.534Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/cost-management/analyze-cost.md": {
       "sourceHash": "1aadec6c01be283ee85469b457f6da8e53d22606caf6fab45cb0b1965e2a96de",
@@ -3051,9 +3051,9 @@
       "translatedAt": "2026-11-09T13:57:51.180Z"
     },
     "content/en/guides/tutorials/management/cost-management/cost-optimization.md": {
-      "sourceHash": "6fa9dac432631511a7420f8814cf56442103d2f489e62bd1acac650be6a13d63",
+      "sourceHash": "aaecac60b99a07a7cf2dd2fcb3c38db535f831ba36c01b81138fab831266c887",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/cost-optimization.md",
-      "translatedAt": "2026-12-04T03:47:21.003Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/cost-management/understand-cost/data-transfer-cost.md": {
       "sourceHash": "30f26524e99ee48815d5043c870e2e9c79261f25656bf0a1af68f48d2c6e65e7",
@@ -3181,14 +3181,14 @@
       "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/manage-notification-channels.md": {
-      "sourceHash": "d2c31aecd0a69746128078f0a98ab1b6056d4364c7613456bbc58be3d0385efa",
+      "sourceHash": "2a512f32e634a4c2636bc7119896547c043fd2e7399364cabf3319d24a1c99c2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/manage-notification-channels.md",
-      "translatedAt": "2026-11-10T13:46:21.178Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/manage-organization-alerts.md": {
-      "sourceHash": "d8e150c0f83a069b426a3ee04b9deb3c8cd797819a9be31f9817e14f220c65cc",
+      "sourceHash": "c38fd4a74fbb3f8857da883bc3fe0b44177e0ea4601f19a8979468d8fdc7ea42",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/metrics-alerts/manage-organization-alerts.md",
-      "translatedAt": "2026-11-10T13:46:21.178Z"
+      "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/metrics-alerts/manage-project-alerts.md": {
       "sourceHash": "b0c3a9b0e1dc1434d920737010407e3755c85d8e0f3b1fe811b664050c069843",

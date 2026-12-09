@@ -39,7 +39,7 @@ import Procedures from '@site/src/components/Procedures';
     | 目的 | 準備するもの |
     | --- | --- |
     | バケットまたはコンテナーへのログ保存 | [Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) の統合 |
-    | ログ管理システムへのログ送信 | HTTPS 経由でログを受け付けるサービス、および URL と認証設定を備えた [HTTPS Endpoint 統合](./integrate-with-https-endpoint) |
+    | ログ管理システムへのログ送信 | HTTPS 経由でログを受け付けるサービスと、その URL および認証設定を備えた [HTTPS Endpoint 統合](/docs/integrate-with-https-endpoint) |
 
 ## アクセスログ転送を有効にする\{#enable-access-log-forwarding}
 
@@ -106,4 +106,3 @@ import Procedures from '@site/src/components/Procedures';
     - オブジェクトストレージの場合は、書き込み権限を確認し、構成したディレクトリを調べてください。
 
     - HTTPS の場合は、レシーバーの可用性、認証設定、取り込みエラーを確認してください。
-

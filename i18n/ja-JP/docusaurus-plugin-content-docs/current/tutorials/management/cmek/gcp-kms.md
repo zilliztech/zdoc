@@ -112,7 +112,7 @@ Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](ht
 
 </Procedures>
 
-Zilliz Cloud は、一覧表示されているキーの可用性を 10 分ごとにスキャンします。また、一覧表示されている KMS キーのステータスに関するプロジェクトアラートを作成することもできます。詳細については、[Manage Project Alerts](./manage-project-alerts#create-a-project-alert) を参照してください。
+Zilliz Cloud は、一覧表示されたキーの可用性を 10 分ごとにスキャンします。一覧表示された KMS キーのステータスに関するプロジェクトアラートを作成することもできます。詳細については、[プロジェクトアラートの管理](/docs/manage-project-alerts) を参照してください。
 
 KMS キーが不要になった場合は、クラスターがそのキーを使用していない場合に削除できます。
 
