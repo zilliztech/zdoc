@@ -6228,6 +6228,10 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
+                          "enum": [
+                            0
+                          ],
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -6241,30 +6245,14 @@
                         },
                         "data": {
                           "type": "array",
-                          "description": "The eligible Milvus version options, grouped by region.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "符合条件的 Milvus 版本选项，按地域分组。"
-                            },
-                            "ja-JP": {
-                              "description": "対象の Milvus バージョンオプション（リージョン別）。"
-                            }
-                          },
                           "items": {
                             "type": "object",
                             "description": "A major version and selection channel. Exact patch versions are resolved internally.",
-                            "x-i18n": {
-                              "zh-CN": {
-                                "description": "大版本和选择通道，完整补丁版本由服务端解析。"
-                              },
-                              "ja-JP": {
-                                "description": "メジャーバージョンと選択チャネル。正確なパッチバージョンはサーバー側で解決されます。"
-                              }
-                            },
                             "properties": {
                               "regionId": {
                                 "type": "string",
                                 "description": "The ID of the region whose version options are listed.",
+                                "example": "gcp-us-west1",
                                 "x-i18n": {
                                   "zh-CN": {
                                     "description": "列出版本选项的地域 ID。"
@@ -6277,16 +6265,9 @@
                               "versions": {
                                 "type": "array",
                                 "description": "The eligible Milvus version options in the region.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "该地域下可用的 Milvus 版本选项。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "このリージョンで利用可能な Milvus バージョンオプション。"
-                                  }
-                                },
                                 "items": {
                                   "type": "object",
+                                  "description": "An eligible version option scoped to the target region and authenticated organization. Does not expose patch versions or Console-only feature flags.",
                                   "properties": {
                                     "milvusVersion": {
                                       "type": "string",
@@ -6319,13 +6300,58 @@
                                         }
                                       }
                                     }
+                                  },
+                                  "required": [
+                                    "channel",
+                                    "milvusVersion"
+                                  ],
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "目标地域和当前认证组织可用的版本选项，不暴露补丁版本或 Console 专用特性字段。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "対象リージョンと認証済み組織にスコープされた適格なバージョンオプション。パッチバージョンや Console 専用の機能フラグは公開しません。"
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "该地域下可用的 Milvus 版本选项。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "このリージョンで利用可能な Milvus バージョンオプション。"
                                   }
                                 }
                               }
+                            },
+                            "required": [
+                              "regionId",
+                              "versions"
+                            ],
+                            "x-i18n": {
+                              "zh-CN": {
+                                "description": "大版本和选择通道，完整补丁版本由服务端解析。"
+                              },
+                              "ja-JP": {
+                                "description": "メジャーバージョンと選択チャネル。正確なパッチバージョンはサーバー側で解決されます。"
+                              }
+                            }
+                          },
+                          "description": "The eligible Milvus version options, grouped by region.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "符合条件的 Milvus 版本选项，按地域分组。"
+                            },
+                            "ja-JP": {
+                              "description": "対象の Milvus バージョンオプション（リージョン別）。"
                             }
                           }
                         }
-                      }
+                      },
+                      "required": [
+                        "code",
+                        "data"
+                      ]
                     },
                     {
                       "x-tab-label": "failure",
