@@ -54,7 +54,7 @@ import Procedures from '@site/src/components/Procedures';
             "regionId": "ali-cn-beijing",
             "cuSize": 8,
             "status": "SUSPENDED",
-            "endpoint": "https://proj-09ee1f4b1151d5dd1edbc5.ali-cn-hangzhou.vectordb-uat3.zilliz.com.cn",
+            "endpoint": "https://proj-09ee1f4b1151d5dd1edbc5.ali-cn-shanghai.vectordb-uat3.zilliz.com.cn",
             "privateLink": "",
             "createdBy": "admin@zilliz.com",
             "createTime": 1745396115000

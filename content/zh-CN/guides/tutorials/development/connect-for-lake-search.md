@@ -32,7 +32,7 @@ import Admonition from '@theme/Admonition';
 
 | Endpoint 类型 | Endpoint 格式 | 适用场景 |
 | --- | --- | --- |
-| 项目 endpoint | `https://{project-id}.{region}.api.zillizcloud.com` | 通过湖检索型执行数据导入、批量搜索、查询、get、search 和 hybrid search。 |
+| 项目 endpoint | `https://{project-id}.{region}.api.cloud.zilliz.com.cn` | 通过湖检索型执行数据导入、批量搜索、查询、get、search 和 hybrid search。 |
 
 ## 开始前\{#before-you-begin}
 

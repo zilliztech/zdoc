@@ -38,7 +38,7 @@ import Procedures from '@site/src/components/Procedures';
 | **生命周期领域** | **包含的 Skill** | **自然语言任务示例** |
 | --- | --- | --- |
 | **入门与配置** | quickstart、setup、status | 安装并验证 zilliz-cli,引导浏览器 OAuth 登录,绑定活跃集群上下文,并检查整体工作区健康状态。 |
-| **云算力与项目** | cluster、on-demand-cluster、project-region、billing | 开通 Free、Serverless、Dedicated 或 Vector Lake 集群（例如位于 **gcp-us-west1）**,扩缩 CU/副本数,暂停/恢复集群,并查询用量或账单。 |
+| **云算力与项目** | cluster、on-demand-cluster、project-region、billing | 开通 Free、Serverless、Dedicated 或 Vector Lake 集群（例如位于 **ali-cn-hangzhou）**,扩缩 CU/副本数,暂停/恢复集群,并查询用量或账单。 |
 | **Schema、索引与混合搜索** | database、collection、partition、index、vector、external-collection | 使用 AUTOINDEX 与原生 BM25 函数设计多向量 Schema,插入/upsert 数据,并对稠密搜索与 RRF/加权混合搜索进行基准对比。 |
 | **Volume 与批量导入** | volume、storage-integration、import、job | 创建托管 Volume,并发上传多分片 Parquet 数据集,连接 GCS/S3/Azure 存储桶,并监控异步导入任务。 |
 | **Day-2 运维、诊断与备份** | monitoring、diagnose、backup | 审计 collection 加载状态,检查 **SEARCH_LATENCY_P99** 指标,排查慢查询,并在变更前创建集群备份。 |
@@ -137,7 +137,7 @@ import Procedures from '@site/src/components/Procedures';
 **提示词**
 
 ```plaintext
-在 gcp-us-west1 创建一个 Serverless 集群,创建一个托管 Volume,上传我本地的 ./gcp_kb/*.parquet 分片,并将它们批量导入名为 gcp_engineering_kb 的混合搜索 collection——使用 768 维 COSINE 稠密向量与原生 BM25 稀疏向量。
+在 ali-cn-hangzhou 创建一个 Serverless 集群,创建一个托管 Volume,上传我本地的 ./gcp_kb/*.parquet 分片,并将它们批量导入名为 gcp_engineering_kb 的混合搜索 collection——使用 768 维 COSINE 稠密向量与原生 BM25 稀疏向量。
 ```
 
 **效果**

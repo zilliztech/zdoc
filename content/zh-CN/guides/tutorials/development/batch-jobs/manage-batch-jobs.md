@@ -44,7 +44,7 @@ Spark 批量任务异步执行，并在从提交到完成期间会经过多个�
 
 ### 请求示例\{#request-syntax}
 
-如下请求要求列出您可以访问的所有项目中位于 `aws-us-west-2` 地域的所有 Spark 批量任务。
+如下请求要求列出您可以访问的所有项目中位于 `ali-cn-hangzhou` 地域的所有 Spark 批量任务。
 
 ```bash
 export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
@@ -54,7 +54,7 @@ curl --request GET \
   --header "Authorization: Bearer ${API_KEY}"
 ```
 
-如需进一步收窄返回的结果，可以增加一个或多个可选过滤器。如果示例返回所有位于 `aws-us-west-2` 地域内、任务名称前缀为 `pk-dedup` 的所有正在运行的 Spark 批量任务。同时要求返回的响应中按 50 条每页进行分页返回。
+如需进一步收窄返回的结果，可以增加一个或多个可选过滤器。如果示例返回所有位于 `ali-cn-hangzhou` 地域内、任务名称前缀为 `pk-dedup` 的所有正在运行的 Spark 批量任务。同时要求返回的响应中按 50 条每页进行分页返回。
 
 ```bash
 export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxx"

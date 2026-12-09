@@ -82,7 +82,7 @@ import Procedures from '@site/src/components/Procedures';
         "projectName": "My Project",
         "plan": "Enterprise",
         "regionIds": [
-            "aws-us-east-1"
+            "ali-cn-hangzhou"
         ],
         "description": "A project for organizing clusters and resources."
     }'
@@ -117,7 +117,7 @@ import Procedures from '@site/src/components/Procedures';
          --header "Accept: application/json" \
          --header "Content-Type: application/json" \
          --data-raw '{
-            "regions": ["gcp-us-west1"]
+            "regions": ["ali-cn-hangzhou"]
           }'
     ```
 
@@ -128,7 +128,7 @@ import Procedures from '@site/src/components/Procedures';
       "code": 0,
       "data": {
         "projectId": "proj-a0195d6acacaf2bb985173",
-        "regions": ["aws-us-west-2", "gcp-us-west1"]
+        "regions": ["ali-cn-hangzhou", "ali-cn-shanghai"]
       }
     }
     ```
@@ -155,7 +155,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     curl -i --request DELETE \
-        --url "${BASE_URL}/v2/projects/proj-a0195d6acacaf2bb985173/regions/gcp-us-west1" \
+        --url "${BASE_URL}/v2/projects/proj-a0195d6acacaf2bb985173/regions/ali-cn-hangzhou" \
         --header "Authorization: Bearer ${TOKEN}" \
         --header "accept: application/json"
     ```
@@ -165,7 +165,7 @@ import Procedures from '@site/src/components/Procedures';
     ```bash
     {
       "code": 0,
-      "data": ["aws-us-west-2"]
+      "data": ["ali-cn-hangzhou"]
     } 
     ```
 
@@ -213,7 +213,7 @@ import Procedures from '@site/src/components/Procedures';
                 "projectName": "Default Project",
                 "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxxx",
                 "regionIds": [
-                    "aws-us-east-1"
+                    "ali-cn-hangzhou"
                 ],
                 "instanceCount": 2,
                 "createTime": "2023-08-16T07:34:06Z",
@@ -264,7 +264,7 @@ import Procedures from '@site/src/components/Procedures';
             "projectId": "proj-x",
             "projectName": "My Project",
             "regionIds": [
-                "aws-us-east-1"
+                "ali-cn-hangzhou"
             ],
             "instanceCount": 2,
             "createTime": "2023-08-16T07:34:06Z",

@@ -909,13 +909,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/connect-for-lake-search.md",
-      "sha256": "5e9a05e560937cb67078cb233e7661555a948c3026ff314901149f26f2800168",
+      "sha256": "e18dc64596f63e9029c73bb8273c206eb964f28430831ede8d3b48004aea96a8",
       "docToken": "Mj2bw4KFYikkOJkLCOtcDQn0nph",
       "revisionId": "56"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/connect-to-serving-cluster.md",
-      "sha256": "476e16ac1c29212c58b2257eb3ed1795847639857dd0db7f813fc7f8b56b6373",
+      "sha256": "128381d96ebb8f87a162df89dc62937a4d4d44da67798a9c6c0ce58d6cce5da4",
       "docToken": "BPy2wUkRkiVfDjkdIB7cKiYSnud",
       "revisionId": "44"
     },
@@ -1983,7 +1983,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "sha256": "719cdfd7143ddb11ec8dcc446c38d010b89dacba91e4f1fb72cd1a8f8d8536e8",
+      "sha256": "9b968b5975ff7746ffbe640e0ca74246c7893090a692f2ebb139e34d67e153e3",
       "docToken": "ETznwYhvpitgrtk4Y7dcLSv0nLc",
       "revisionId": "342"
     },
@@ -2145,7 +2145,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/projects/manage-projects.md",
-      "sha256": "4e705a563e77d84087804e6256cabf4f670378b01ef10c15657924a9940bd002",
+      "sha256": "7f15aff21d8a03e7002e1a9a601f6cca1f5458d1fd60f7a4709c8c2acc747286",
       "docToken": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
       "revisionId": "1075"
     },
@@ -2199,7 +2199,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
-      "sha256": "2a7dbd59914d37b7a3e94bae13ebfa5fa87ac3bc6f06815d7095bd56ecad3996",
+      "sha256": "6e66206b926e519d97eaee9e7170f2c8d3c41ac6607ee9c2220398ce24cd1923",
       "docToken": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
       "revisionId": "74"
     },
@@ -2517,7 +2517,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/batch-jobs/manage-batch-jobs.md",
-      "sha256": "eb13c703e3abea1be1e4e073734c025aa197fe54f91c1f8c307191098d7001ec",
+      "sha256": "d9e5b085e8ebedc51daec533ac0cb1d6d63b22acf8afa2caa56e6ebc9d18b45a",
       "docToken": "VOt1wvC7jid1sOkWeFOct55Fn0e",
       "revisionId": "1418"
     },
@@ -2631,13 +2631,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/connect-for-lake-search.md",
-      "sha256": "f5272f2e7bc54851e50e27510d7de27f8f0c6d7120f027e1538a7be7bd2880db",
+      "sha256": "bf89cbc8cf3a1f986327972e5b579942904a821f597b9fde86bc9f737620d163",
       "docToken": "Mj2bw4KFYikkOJkLCOtcDQn0nph",
       "revisionId": "56"
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/connect-to-serving-cluster.md",
-      "sha256": "c9188f03a645ef3093fd3558c578fc9897eeec65d70b31288f6018d9f2b8d67c",
+      "sha256": "c065d5c31ad3b26857bfe654417a38516d338c55a68c6d5b7d034795c5c8aa99",
       "docToken": "BPy2wUkRkiVfDjkdIB7cKiYSnud",
       "revisionId": "44"
     },
@@ -3999,7 +3999,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "sha256": "07231200998cca7a5ad7c213b5b2673f75ffae28935c6b1fa7db1adc3ab57808",
+      "sha256": "bf3b37b12304f4aaf57417525cdee4f73639472f79e8284bf2b466f6dd182cb2",
       "docToken": "ETznwYhvpitgrtk4Y7dcLSv0nLc",
       "revisionId": "342"
     },
@@ -4287,7 +4287,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/projects/manage-projects.md",
-      "sha256": "68a2c504231360b5910e0c8f2254de1950e4b3061af93e09838104b6f9fc0d48",
+      "sha256": "56853cddc0d3f92e02ac7a7e4bc1da0d70d8dea91bead5cfc014fb8b74f9f0ef",
       "docToken": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
       "revisionId": "1075"
     },
@@ -4353,7 +4353,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
-      "sha256": "dca3d3bbe2bd86f14c14eebfff96d071683e24580e0bfbbf9dac48016173af9b",
+      "sha256": "31321bf4751de09b41e0d9562691853acf6b636511720120551e1898e342a393",
       "docToken": "HZDCwkp1YiSh3Bku6lQcbDjZnJ9",
       "revisionId": "74"
     },

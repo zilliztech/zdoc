@@ -33,8 +33,8 @@ Zilliz Cloud 提供多种 Serving 集群部署选项，以满足不同的业务�
 
 | 集群类型 | Endpoint 格式 | 说明 |
 | --- | --- | --- |
-| Free/Serverless | `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com` | Free/Serverless 集群使用实时服务 endpoint，不需要指定专用端口。 |
-| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated 集群使用实时服务 endpoint，并使用端口 `19530`。 |
+| Free/Serverless | `https://{cluster-id}.serverless.{region}.cloud.zilliz.com.cn` | Free/Serverless 集群使用实时服务 endpoint，不需要指定专用端口。 |
+| Dedicated | `https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530` | Dedicated 集群使用实时服务 endpoint，并使用端口 `19530`。 |
 
 ## 连接到 Free/Serverless 集群\{#connect-to-freeserverless-clusters}
 
