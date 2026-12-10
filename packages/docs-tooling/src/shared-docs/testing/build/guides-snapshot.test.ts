@@ -31,3 +31,35 @@ it('normalizes retained publication arrays through the manual registry and rejec
     expect(() => normalizeGuidesSnapshot(JSON.stringify({records: [{...record, output_paths: paths}]}))).toThrow()
   }
 })
+
+it('accepts valid cloud-page records alongside ordinary records and rejects malformed cloud-page records', () => {
+  const cloudRecord = {
+    record_id: 'rec-cloud', slug: 'aws-kms', placement_type: 'canonical', release_channel: 'current',
+    source_kind: 'cloud-page', doc_token: null,
+    doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/aws-kms',
+    page_url: 'tutorials/management/cmek/aws-kms',
+    cloud_page: {
+      group: 'guides', page: 'aws-kms', page_url: 'tutorials/management/cmek/aws-kms',
+      record: 'generated/en/manifests/cloud-pages/guides/aws-kms.json',
+      inputs_sha256: 'a'.repeat(64),
+    },
+    publish_targets: ['zilliz.paas', 'zilliz.saas'],
+    output_paths: [
+      'content/en/byoc/tutorials/management/cmek/aws-kms.md',
+      'content/en/guides/tutorials/management/cmek/aws-kms.md',
+    ],
+  }
+  const records = normalizeGuidesSnapshot(JSON.stringify({records: [cloudRecord]}))
+  expect(records).toEqual([{
+    record_id: 'rec-cloud', slug: 'aws-kms', placement_type: 'canonical', release_channel: 'CURRENT',
+    publish_targets: ['zilliz.paas', 'zilliz.saas'],
+    output_paths: {
+      'guides-byoc': 'tutorials/management/cmek/aws-kms.md',
+      guides: 'tutorials/management/cmek/aws-kms.md',
+    },
+  }])
+  expect(() => normalizeGuidesSnapshot(JSON.stringify({records: [{...cloudRecord, cloud_page: {...cloudRecord.cloud_page, record: 'generated/en/manifests/cloud-pages/guides/wrong.json'}}]}))).toThrow()
+  expect(() => normalizeGuidesSnapshot(JSON.stringify({records: [{...cloudRecord, shared_page: {group: 'guides', page: 'aws-kms'}}]}))).toThrow()
+  expect(() => normalizeGuidesSnapshot(JSON.stringify({records: [{...cloudRecord, doc_link: 'https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/aws-kms'}]}))).toThrow()
+  expect(() => normalizeGuidesSnapshot(JSON.stringify({records: [{...cloudRecord, source_kind: 'unknown-kind'}]}))).toThrow()
+})
