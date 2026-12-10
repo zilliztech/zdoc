@@ -1,30 +1,25 @@
 ---
 title: "カスタマーマネージド暗号化キー | Cloud"
 slug: /cmek
-sidebar_label: "CMEK"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、デフォルトで 256 ビット Advanced Encryption Standard（AES-256）アルゴリズムを使用して、ディスク/object ストレージ上の保存データを暗号化します。最高レベルのセキュリティ要件を持つお客様向けに、Zilliz Cloud は、お客様のクラウドプロバイダーの Key Management Service（KMS）と Zilliz Cloud の Customer-Managed Encryption Key（CMEK）機能を組み合わせることで、追加のセキュリティ層を提供します。 | Cloud"
 type: origin
-token: GLxhwO5vWiWkTBkoNCPcg4ahnbe
-sidebar_position: 13
 displayed_sidebar: default
+token: cloud-cmek
+sidebar_label: "CMEK"
+sidebar_position: 13
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cmek/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # カスタマーマネージド暗号化キー
-
-<FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
-
-この機能は AWS および Google Cloud で利用できます。Microsoft Azure では利用できません。
-
-</FeatureNote>
 
 Zilliz Cloud は、デフォルトで 256 ビット Advanced Encryption Standard（AES-256）アルゴリズムを使用して、ディスク/object ストレージ上の保存データを暗号化します。最高レベルのセキュリティ要件を持つお客様向けに、Zilliz Cloud は、お客様のクラウドプロバイダーの Key Management Service（KMS）と Zilliz Cloud の Customer-Managed Encryption Key（CMEK）機能を組み合わせることで、追加のセキュリティ層を提供します。
 
@@ -34,7 +29,7 @@ Zilliz Cloud では、カスタマーマネージド暗号化キーは、クラ�
 
 ![Ehcyw7EZphWQO0bTJMDchzTYnIf](https://zdoc-images.s3.us-west-2.amazonaws.com/Ehcyw7EZphWQO0bTJMDchzTYnIf.png)
 
-上図に示すように、Zilliz Cloud は、ユーザーが提供する KMS キーを**ルートキー**として、暗号化キーを階層的に管理します。
+上の図に示すように、Zilliz Cloud は、ユーザーが提供する KMS キーを**ルートキー**として、暗号化キーを階層的に管理します。
 
 クラスター内では、各データベースが**暗号化ゾーン（EZ）**に関連付けられており、Zilliz Cloud はゾーンごとに**暗号化ゾーンキー（EZK）**と呼ばれる暗号化キーを作成します。EZK を保護するため、Zilliz Cloud はルートキーを使用して EZK を暗号化し、暗号化された EZK を保存します。
 
@@ -64,18 +59,16 @@ Zilliz Cloud では、カスタマーマネージド暗号化キーは、クラ�
 
 - Milvus v2.5.x に対応する既存のクラスターで CMEK を有効にするには、データをバックアップし、Milvus v2.6.x に対応する新しいクラスターにリストアしてください。クラスターをアップグレードしても、アップグレード前のデータは暗号化されません。
 
+
 <Admonition type="info" title="Notes">
 
-現在、CMEK は AWS リージョンでのみ利用できます。その他のリージョンについては、[お問い合わせください](https://support.zilliz.com/hc/en-us)。
+現在、CMEK は AWS、Google Cloud、Microsoft Azure の各リージョンで利用できます。その他のリージョンについては、[お問い合わせ](https://support.zilliz.com/hc/en-us)ください。
 
 </Admonition>
+
 
 ## サポートされている KMS プロバイダー\{#supported-kms-providers}
 
 以下の Key Management Service（KMS）プロバイダーを利用できます。
-
-
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

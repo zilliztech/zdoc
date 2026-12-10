@@ -2931,9 +2931,9 @@
       "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
-      "sourceHash": "a9224ee07475b41dff1954f1ec3372bd9d76a2307141862f1374359e2a30a55d",
+      "sourceHash": "4090d7deb2200fde4ebdc4c0937898e14f265b06b06359a122977631a51cb126",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "translatedAt": "2026-12-07T13:05:11.665Z"
+      "translatedAt": "2026-12-10T15:02:12.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
       "sourceHash": "5e58dea15e89fd8b7822e4920b267187a182e4dc2a31d681034b20e46c31e6be",
@@ -2986,9 +2986,9 @@
       "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "8c1201d00ca86850e0a343c31a0961eb90f999af37909d1642b726a2a42fda29",
+      "sourceHash": "9041154998b289609eafa8d6607aa9d9955803d3fc45a1067d9fcab4cbbc91f9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-12-07T13:05:11.665Z"
+      "translatedAt": "2026-12-10T15:02:12.467Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
       "sourceHash": "b6376229b91d50553fb8083dcc1c57a8947447e1fddef363a35ac485ba96a431",
@@ -3036,24 +3036,24 @@
       "translatedAt": "2026-12-07T13:23:56.350Z"
     },
     "content/en/guides/tutorials/management/cmek/aws-kms.md": {
-      "sourceHash": "ea1ee5835296ba06863b1fd2709925703c4a04b58c31e5c4476f47260d6562e4",
+      "sourceHash": "761ef5ecd0d477e6f7b0c24d97229406675977887bed8d1a234e9b51c9d22f7d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/aws-kms.md",
-      "translatedAt": "2026-12-09T13:17:07.701Z"
+      "translatedAt": "2026-12-10T15:02:12.467Z"
     },
     "content/en/guides/tutorials/management/cmek/azure-kms.md": {
-      "sourceHash": "8e2d86e59af24c582276925fc64c1b77f0e5d5fc2321195e763d8d6c439fcfe0",
+      "sourceHash": "2ef6d5dc31f16c712ad6ea46451d6a1790e7cfd423c7b859ee466b7d86686efd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/azure-kms.md",
-      "translatedAt": "2026-12-09T13:17:07.701Z"
+      "translatedAt": "2026-12-10T15:02:12.467Z"
     },
     "content/en/guides/tutorials/management/cmek/cmek.md": {
-      "sourceHash": "793e5dd13630be51d1b060f286f79c066e2780176c6c50ad45d5a5194b59925a",
+      "sourceHash": "fc7f7306fd8f509e84b4cec7c86bbdd02b89129a02fd68068e089385620977fd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/cmek.md",
-      "translatedAt": "2026-11-11T04:50:28.886Z"
+      "translatedAt": "2026-12-10T15:02:12.467Z"
     },
     "content/en/guides/tutorials/management/cmek/gcp-kms.md": {
-      "sourceHash": "3a7119fb9e81842533673774c490720c9ee8ef66d49b86bc0d18d79e068d3e51",
+      "sourceHash": "6f84374cb1e78bd69fb29ac0613f8b92572919a107434d262b9a5d46414635c4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cmek/gcp-kms.md",
-      "translatedAt": "2026-12-09T13:17:07.701Z"
+      "translatedAt": "2026-12-10T15:02:12.467Z"
     },
     "content/en/guides/tutorials/management/cost-management/analyze-cost.md": {
       "sourceHash": "1aadec6c01be283ee85469b457f6da8e53d22606caf6fab45cb0b1965e2a96de",
@@ -3381,9 +3381,9 @@
       "translatedAt": "2026-12-01T02:28:51.880Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md": {
-      "sourceHash": "72272607d4c484039fe3ac6c570a796a46024439edf94197354f3bc646232182",
+      "sourceHash": "7e50870d473e485ee2c3eade57adf0f91ee27f15a20f70e74140b0258e1ca739",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
-      "translatedAt": "2026-11-30T16:48:46.984Z"
+      "translatedAt": "2026-12-10T15:02:12.467Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md": {
       "sourceHash": "b93e23a253b2a0544d25c1a2976dc42cbfd2dd343d842ce91d9ae40448cb29a6",
@@ -3446,9 +3446,9 @@
       "translatedAt": "2026-09-19T14:26:50.702Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md": {
-      "sourceHash": "79b7242584b84efd4ee335dfb7c08cb0cd071b8effc4cdef6d032aeab58ee69e",
+      "sourceHash": "4587c8437429673d0023a8bc61563f7464d5062e7c50fabc7dad5930b5db747e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md",
-      "translatedAt": "2026-08-04T05:11:37.301Z"
+      "translatedAt": "2026-12-10T15:02:12.467Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples.md": {
       "sourceHash": "0277d9c417e02fef39ae5a871824054537563dd33875ab366e5c43141947f7d6",
@@ -3466,9 +3466,9 @@
       "translatedAt": "2026-09-19T14:26:50.702Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-skill.md": {
-      "sourceHash": "f830efc6a08b1755697a7fdfb082134b30ab0239d937d5294da4bcc2c0e898ca",
+      "sourceHash": "b7307f1493c77f9037b63125e5953ee15744f8fd86b051c0d5f89de3b806922a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-skill.md",
-      "translatedAt": "2026-08-04T05:12:18.789Z"
+      "translatedAt": "2026-12-10T15:02:12.467Z"
     },
     "content/en/guides/tutorials/tools/terraform-provider.md": {
       "sourceHash": "d7cf30d2f451e169a8f214051dac05ddb00eced29aa23e3617762edb038f63ae",

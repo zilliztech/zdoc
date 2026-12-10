@@ -99,7 +99,7 @@ Dedicated クラスターは、一貫した予測可能なパフォーマンス�
 
     デフォルトでは、Zilliz Cloud は安定版（GA）の Milvus バージョンで Dedicated クラスターを作成します。リクエストで Milvus バージョンを指定する必要はありません。
 
-    リクエストは次の例のようになります。`YOUR_API_KEY` を実際の API キーに置き換えてください。詳細については、[Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2) を参照してください。
+    リクエストは以下の例のようになります。`YOUR_API_KEY` を API キーに置き換えてください。詳細については、[Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2) を参照してください。
 
     ```json
     export BASE_URL="https://api.cloud.zilliz.com"
@@ -244,7 +244,7 @@ Dedicated クラスターは、一貫した予測可能なパフォーマンス�
 
 </FeatureNote>
 
-暗号化されたクラスターを作成するには、少なくとも 1 つのカスタマーマネージド暗号化キー（CMEK）を Zilliz Cloud に追加する必要があります。詳細については、[データ暗号化用のカスタマーマネージドキー](./cmek) を参照してください。
+暗号化されたクラスターを作成するには、少なくとも 1 つの顧客管理暗号化キー（CMEK）を Zilliz Cloud に追加する必要があります。詳細については、[データ暗号化用の顧客管理キー](/docs/cmek) を参照してください。
 
 ![RGUrbElsSoc61JxikfWcoTCrnHe](https://zdoc-images.s3.us-west-2.amazonaws.com/rgurbelssoc61jxikfwcotcrnhe.png "RGUrbElsSoc61JxikfWcoTCrnHe")
 

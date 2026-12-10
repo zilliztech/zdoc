@@ -1,23 +1,22 @@
 ---
 title: "Microsoft Azure KMS | Cloud"
 slug: /azure-kms
-sidebar_label: "Microsoft Azure KMS"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Microsoft Azure Key Vault Service は Microsoft Azure のマネージドサービスであり、データの暗号化と署名に使用するキーを簡単に作成・制御できます。 | Cloud"
 type: origin
-token: R6pDwUeXti5GiOkkAHBcKxeJnNQ
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-azure-kms
+sidebar_label: "Microsoft Azure KMS"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/azure-kms/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Microsoft Azure KMS
@@ -34,7 +33,7 @@ Microsoft Azure Key Vault Service は Microsoft Azure のマネージドサー�
 
 ## 事前準備\{#before-you-start}
 
-- このガイドのすべての Bash コマンドは、[Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview) で実行すること。
+- このガイドの Bash コマンドはすべて、[Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview) で実行すること。
 
     詳細については、[Azure Cloud Shell の使用を開始する](https://learn.microsoft.com/en-us/azure/cloud-shell/quickstart) を参照してください。
 
@@ -161,12 +160,12 @@ az keyvault create \
     # - Signed-in user:    az ad signed-in-user show --query id -o tsv
     # - Service principal: az ad sp show --id "<application-client-id>" --query id -o tsv
     ASSIGNEE_OBJECT_ID="<object-id-of-the-identity-that-creates-keys>"
-    
+
     # Build the scope of the target key vault from the Azure subscription and resource group:
     SUBSCRIPTION_ID=$(az account show --query id -o tsv)
     RESOURCE_GROUP="<your-resource-group-name>"
     VAULT_NAME="my-zilliz-cmek-kv"
-    
+
     # Grant the role at the vault scope.
     # Set --assignee-principal-type to "ServicePrincipal" if the assignee is a service principal.
     az role assignment create \
@@ -192,7 +191,7 @@ az keyvault create \
 
 Azure Key Vault キーを追加するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインし、左側のナビゲーションペインで **Security** > **CMEK** を選択します。次に、該当する Azure リージョンを持つプロジェクトのいずれかに移動し、**Azure KMS** タブを開いて **Create CMEK** をクリックします。その後、**Add CMEK (Azure KMS)** ダイアログボックスで手順に従い、プロセスを完了します。
 
-開始する前に、手順で使用する Microsoft Entra アプリケーションを決定します。同じプロジェクトおよびリージョンにすでに登録されているアプリケーションは、**Existing Application** タブの **Select an Existing Application** ステップのドロップダウンリストに表示されます。
+この手順を開始する前に、使用する Microsoft Entra アプリケーションを決定してください。同じプロジェクトおよびリージョンにすでに登録されているアプリケーションは、**Existing Application** タブの **Select an Existing Application** ステップにあるドロップダウンリストに表示されます。
 
 初めて登録する場合は **New Application** タブを使用します。これは、Microsoft Entra にすでに登録されているものの、現在のプロジェクトおよびリージョンにはまだ登録されていないアプリケーションにも適用されます。
 
@@ -395,7 +394,7 @@ KMS キーを追加すると、次の手順で暗号化されたクラスター�
 
 ### 暗号化されたバックアップファイルから復元する\{#restore-from-an-encrypted-backup-file}
 
-暗号化されたバックアップを新しいクラスターに復元すると、Zilliz Cloud は復元前に、バックアップファイルに関連付けられた KMS キーを使用してデータを復号します。そのため、暗号化を有効にするかどうかにかかわらず、バックアップを新しいクラスターに復元できます。
+暗号化されたバックアップを新しいクラスターに復元する場合、Zilliz Cloud はバックアップファイルに関連付けられた KMS キーを使用して、復元前にデータを復号します。したがって、暗号化の有無にかかわらず、バックアップを新しいクラスターに復元できます。
 
 ![WaApbDlaYoywaMxxUMxcQLAOnDe](https://zdoc-images.s3.us-west-2.amazonaws.com/waapbdlayoywamxxumxcqlaonde.png "WaApbDlaYoywaMxxUMxcQLAOnDe")
 

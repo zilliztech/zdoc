@@ -40,16 +40,16 @@ npx skills add zilliztech/zilliz-skill
 
 | 領域 | 実行できること |
 | --- | --- |
-| Clusters | 作成、削除、一時停止、再開、変更 |
-| Collections | カスタム schema での作成、load、release、rename、drop |
-| Vectors | search、query、insert、upsert、delete、hybrid search |
-| Indexes | 作成（AUTOINDEX）、list、describe、drop |
-| Databases | 作成、list、describe、drop |
+| クラスター | 作成、削除、一時停止、再開、変更 |
+| コレクション | Create with custom スキーマ, load, release, rename, drop |
+| ベクトル | search、query、insert、upsert、delete、hybrid search |
+| インデックス | 作成（AUTOINDEX）、list、describe、drop |
+| データベース | 作成、list、describe、drop |
 | Users & Roles | RBAC のセットアップ、権限管理 |
 | Backups | 作成、restore、export、ポリシー管理 |
 | Import | S3/GCS/Azure Blob Storage からの一括データインポート |
 | Partitions | 作成、load、release、管理 |
-| Monitoring | cluster のステータス、collection 統計、load 状態 |
+| Monitoring | クラスター status, コレクション stats, load states |
 | Projects | project および region の管理 |
 | Billing | 使用量クエリ、請求書 |
 
@@ -58,7 +58,7 @@ npx skills add zilliztech/zilliz-skill
 Skills は、次のように適切な自然言語プロンプトで呼び出します。
 
 ```plaintext
-"Create a serverless cluster in us-east-1 and set up a collection with 768-dimension vectors"
+"Create a serverless cluster in <region> and set up a collection with 768-dimension vectors"
 "Search for similar items in my product collection with filter age > 20"
 "Show me the status of all my clusters and collections"
 "Set up a daily backup policy for my production cluster with 7-day retention"

@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Plugin は、自然言語を使用して Zilliz Cloud リソースを管理するためのさまざまな領域にわたる機能を提供します。このガイドでは、cluster と collection の管理、および vector 操作に関連する主な機能を紹介します。 | Cloud"
+description: "Zilliz プラグインは、自然言語を使用して Zilliz Cloud リソースを管理するための、さまざまな領域にわたる機能を提供します。このガイドでは、クラスターとコレクションの管理、およびベクトル操作に関連する主な機能について説明します。 | Cloud"
 type: origin
 token: A6q4wqxGViorDmkD5iKcoDBOnRh
 sidebar_position: 2
@@ -20,60 +20,60 @@ import Admonition from '@theme/Admonition';
 
 # Zilliz Claude Code プラグインの機能
 
-Zilliz Plugin は、自然言語を使用して Zilliz Cloud リソースを管理するためのさまざまな領域にわたる機能を提供します。このガイドでは、cluster と collection の管理、および vector 操作に関連する主な機能を紹介します。
+Zilliz プラグインは、自然言語を使用して Zilliz Cloud リソースを管理するための、さまざまな領域にわたる機能を提供します。このガイドでは、クラスターとコレクションの管理、およびベクトル操作に関連する主な機能について説明します。
 
-## Cluster 管理\{#cluster-management}
+## クラスター管理\{#cluster-management}
 
 **できること:**
 
-- Serverless または Dedicated cluster を作成する
+- Serverless または Dedicated クラスターを作成する
 
-- cluster を停止および再開する
+- クラスターを一時停止および再開する
 
-- cluster を削除する
+- クラスターを削除する
 
-- cluster の設定を変更する
+- クラスター構成を変更する
 
-- cluster を一覧表示および詳細表示する
+- クラスターを一覧表示および詳細表示する
 
 **自然言語の例:**
 
-- "us-west-2 に serverless cluster を作成して"
+- "&lt;region&gt; に Serverless クラスターを作成して"
 
-- "開発用 cluster を停止して"
+- "開発用クラスターを一時停止して"
 
-- "すべての cluster を表示して"
+- "すべてのクラスターを表示して"
 
-- "本番 cluster を再開して"
+- "本番クラスターを再開して"
 
 **CLI での同等操作:**
 
 ```bash
-zilliz cluster create --name my-cluster --type serverless --region us-west-2
+zilliz cluster create --name my-cluster --type serverless --region <region>
 zilliz cluster suspend --cluster-id <id>
 zilliz cluster list
 zilliz cluster resume --cluster-id <id>
 ```
 
-## Collection 管理\{#collection-management}
+## コレクション管理\{#collection-management}
 
 **できること:**
 
-- カスタム schema を使用して collection を作成する
+- カスタムスキーマを使用してコレクションを作成する
 
-- collection をロードおよびリリースする
+- コレクションをロードおよびリリースする
 
-- collection の名前変更と削除を行う
+- コレクションの名前を変更および削除する
 
-- collection の統計情報を取得する
+- コレクションの統計情報を取得する
 
 **自然言語の例:**
 
-- "products という名前の 768 次元 vector を持つ collection を作成して"
+- "768 次元のベクトルを持つ products というコレクションを作成して"
 
-- "user_embeddings collection をロードして"
+- "user_embeddings コレクションをロードして"
 
-- "collection の統計情報を表示して"
+- "コレクションの統計情報を表示して"
 
 **CLI での同等操作:**
 
@@ -83,29 +83,29 @@ zilliz collection load --name user_embeddings
 zilliz collection getstats --name products
 ```
 
-## Vector 操作\{#vector-operations}
+## ベクトル操作\{#vector-operations}
 
 **できること:**
 
-- vector を挿入する
+- ベクトルを挿入する
 
-- 類似 vector を検索する
+- 類似ベクトルを検索する
 
 - フィルター付きでクエリする
 
-- vector を削除する
+- ベクトルを削除する
 
 - Upsert（挿入または更新）する
 
 **自然言語の例:**
 
-- "products collection で類似する項目を 10 件検索して"
+- "products コレクションで類似する 10 件のアイテムを検索して"
 
-- "これらの vector を collection に挿入して"
+- "これらのベクトルをコレクションに挿入して"
 
 - "age > 25 の users をクエリして"
 
-- "id が [1,2,3] に含まれる vector を削除して"
+- "id が [1,2,3] のベクトルを削除して"
 
 **CLI での同等操作:**
 
