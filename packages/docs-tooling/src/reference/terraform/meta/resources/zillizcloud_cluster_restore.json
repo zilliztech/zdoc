@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "resource",
+  "name": "zillizcloud_cluster_restore",
+  "title": "zillizcloud_cluster_restore (Resource)",
+  "slug": "/terraform/resources/zillizcloud_cluster_restore",
+  "file": "resources/zillizcloud_cluster_restore.md",
+  "order": 9,
+  "summary": "Restores an existing backup into a new Dedicated cluster in the source cluster's region. Name, description, and CU size are updated in place. Changing the source, backup, target project, collection status, or version selection replaces the cluster and can delete data added after the restore. Tracking the restore job requires observability read permission on the target project. A failed or canceled job fails the apply and protects the recorded target from automatic deletion. If the target disappears, a subsequent plan can retry the restore. An observation timeout records the target and job with a warning so refresh can resume tracking. Until success has been observed, a job-read failure blocks refresh and apply.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "backup_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "ID of the backup to restore."
+    },
+    {
+      "name": "cluster_name",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Name of the restored cluster."
+    },
+    {
+      "name": "collection_status",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Whether to KEEP or RELEASE the restored collections. Defaults to RELEASE."
+    },
+    {
+      "name": "connect_address",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Endpoint of the restored cluster."
+    },
+    {
+      "name": "cu_size",
+      "type": "number",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Number of compute units for the restored cluster."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Description of the restored cluster. When omitted, track the current description."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "ID of the new cluster."
+    },
+    {
+      "name": "job_id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "ID of the asynchronous restore job."
+    },
+    {
+      "name": "milvus_version",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Milvus version series currently reported by the restored cluster."
+    },
+    {
+      "name": "password",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": true,
+      "deprecated": false,
+      "description": "Default database password returned when the restore is submitted."
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "ID of the target project."
+    },
+    {
+      "name": "region_id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Region of the restored cluster."
+    },
+    {
+      "name": "restore_status",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Latest known restore job status. If waiting times out, Terraform records the accepted cluster and job so refresh can continue tracking them."
+    },
+    {
+      "name": "restore_version_policy",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Restore using the LATEST or ORIGINAL policy. Conflicts with version. Omit both to use the API default."
+    },
+    {
+      "name": "source_cluster_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "ID of the cluster that owns the backup."
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Default database username returned when the restore is submitted."
+    },
+    {
+      "name": "version",
+      "type": "object",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Explicit version selected from the candidates for this backup. Conflicts with restore_version_policy.",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "The channel of the selected Milvus version."
+        },
+        {
+          "name": "milvus_version",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Milvus version series, such as `2.6.x`."
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "name": "timeouts",
+      "block": true,
+      "type": "object",
+      "nesting": "single",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "",
+      "attributes": [
+        {
+          "name": "create",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Time to wait for the restore to finish. Defaults to 45 minutes. After submission, a timeout produces a warning and keeps the cluster and job IDs in state."
+        },
+        {
+          "name": "delete",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Time allowed for the delete request. Defaults to 2 minutes."
+        },
+        {
+          "name": "update",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Time to apply cluster changes. Defaults to 30 minutes."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/resources/zillizcloud_cluster_restore.tf"
+  },
+  "import": {
+    "language": "shell",
+    "code": "# Import an existing restored cluster without starting a new restore.\n# Use target_cluster_id,source_cluster_id,backup_id for a configuration using restore defaults.\nterraform import zillizcloud_cluster_restore.from_backup 'in01-target,in01-source,backup-abcdefghijklmnop'\n\n# Append job_id,collection_status,version_or_policy when the configuration uses those settings.\n# Leave an optional position empty to skip it. The collection status defaults to RELEASE.\n# version_or_policy accepts a series and channel separated by a colon, or ORIGINAL or LATEST.\n# Use the values from the original restore and verify that the next plan has no replacement.\nterraform import zillizcloud_cluster_restore.from_backup 'in01-target,in01-source,backup-abcdefghijklmnop,job-abcdefghijklmnop,RELEASE,2.6.x:ORIGIN'\n\n# Import reads the existing cluster. The credentials from the original restore are unavailable.\n# If a restore failed and the target still exists, inspect it before deleting it outside Terraform.\n# A later apply can retry after the failed target has been removed."
+  }
+}

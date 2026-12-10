@@ -21,7 +21,7 @@ const RepositoryRelativePathSchema = z.string().min(1).superRefine((value, conte
 });
 
 export const ManualSourceSchema = z.object({
-  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'local', 'shared']),
+  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'terraform', 'local', 'shared']),
   lifecycle: z.enum(['active', 'fallback', 'retired', 'translation']).default('active'),
   root: z.string().min(1).optional(),
   base: z.string().min(1).optional(),
@@ -32,7 +32,7 @@ export const ManualSourceSchema = z.object({
   fallbackSource: z.string().min(1).optional(),
 }).strict().superRefine((source, context) => {
   const isLocal = source.sourceType === 'local';
-  const isGenerated = source.sourceType === 'rest' || source.sourceType === 'cli' || source.sourceType === 'shared';
+  const isGenerated = source.sourceType === 'rest' || source.sourceType === 'cli' || source.sourceType === 'terraform' || source.sourceType === 'shared';
   const isLark = source.sourceType === 'wiki' || source.sourceType === 'drive' || source.sourceType === 'onePager';
   if (isLark && (!source.root || !source.base)) {
     context.addIssue({
@@ -119,6 +119,11 @@ export const ReferencePresentationSchema = z.object({
   // The publication is produced deterministically from in-repo fragments, so the
   // Chinese publication is generated rather than fetched or translated.
   specGenerated: z.boolean().optional(),
+  // Locales this reference publishes beyond English. Omitted means the legacy
+  // default of both zh-CN and ja-JP. An empty array declares an English-only
+  // reference (Terraform P0): it is excluded from translation units, landing
+  // reconciliation and zh sidebar derivation until the content pass lands.
+  localizedSites: z.array(z.enum(['zh-CN', 'ja-JP'])).optional(),
 }).strict();
 
 export const ManualDefinitionSchema = z.object({

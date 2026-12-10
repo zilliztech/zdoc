@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_cloud_providers",
+  "title": "zillizcloud_cloud_providers (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_cloud_providers",
+  "file": "data-sources/zillizcloud_cloud_providers.md",
+  "order": 27,
+  "summary": "Cloud Providers data source",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "cloud_providers",
+      "type": "object",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "List of Cloud Providers",
+      "nesting": "list",
+      "attributes": [
+        {
+          "name": "cloud_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Cloud Provider Identifier"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Cloud Provider Description"
+        }
+      ]
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/data-sources/zillizcloud_cloud_providers.tf"
+  }
+}

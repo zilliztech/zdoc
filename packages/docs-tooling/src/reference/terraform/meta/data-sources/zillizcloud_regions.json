@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_regions",
+  "title": "zillizcloud_regions (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_regions",
+  "file": "data-sources/zillizcloud_regions.md",
+  "order": 40,
+  "summary": "Cloud Regions data source",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "cloud_id",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Cloud ID"
+    },
+    {
+      "name": "items",
+      "type": "object",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "List of Cloud Regions",
+      "nesting": "list",
+      "attributes": [
+        {
+          "name": "api_base_url",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": true,
+          "description": "Cloud Region API Base URL. Deprecated: use `domain` instead."
+        },
+        {
+          "name": "cloud_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Cloud Region Identifier"
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Cloud Region control API domain"
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Cloud Region Id"
+        },
+        {
+          "name": "supported_cluster_types",
+          "type": "list",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Supported cluster types in this region",
+          "elementType": "string"
+        }
+      ]
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/data-sources/zillizcloud_regions.tf"
+  }
+}

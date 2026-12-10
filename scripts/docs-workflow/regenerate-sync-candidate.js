@@ -28,6 +28,14 @@ const CLI_DERIVED_PATHS = Object.freeze([
   'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli',
 ]);
 
+// Terraform publishes English only at P0: no ja-JP or zh-CN output paths and no
+// localized manifest targets exist yet.
+const TERRAFORM_DERIVED_PATHS = Object.freeze([
+  'content/en/reference/terraform',
+  'generated/en/manifests/terraform-derivation.json',
+  'generated/en/sidebars/terraform.sidebar.js',
+]);
+
 const REST_DERIVED_PATHS = Object.freeze([
   'content/en/reference/api/restful/restful',
   'content/zh-CN/reference/api/restful/restful',
@@ -67,6 +75,13 @@ function restPublicationCommands() {
 
 function cliPublicationCommands() {
   return publicationCommands('cli');
+}
+
+function terraformPublicationCommands() {
+  return REST_PUBLICATION_STAGES.map(stage => Object.freeze({
+    command: 'pnpm',
+    args: Object.freeze(['docs-tooling', 'publish-group', '--site', 'en', '--group', 'terraform', '--stage', stage]),
+  }));
 }
 
 function referenceManifestCommand(sourceCommit) {
@@ -160,7 +175,7 @@ function changedPathsBetween(cwd, left, right) {
 }
 
 function assertPhasesMatchContract(contract) {
-  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
+  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
   const declared = [...contract.candidateDerivedPaths].sort();
   const supported = [...SUPPORTED_CANDIDATE_DERIVED_PATHS].sort();
   if (JSON.stringify(phases) !== JSON.stringify(supported)) {
@@ -193,11 +208,11 @@ function regenerateSyncCandidate({
   requireCleanTree(cwd, 'before regeneration');
 
   const generatedEnvironment = {...environment, ZDOC_REST_TOOLING_SHA: toolingSha};
-  for (const step of [...restPublicationCommands(), ...cliPublicationCommands()]) {
+  for (const step of [...restPublicationCommands(), ...cliPublicationCommands(), ...terraformPublicationCommands()]) {
     log(`[sync-candidate] ${step.command} ${step.args.join(' ')}`);
     run(step, {cwd, env: generatedEnvironment});
   }
-  const generatedPaths = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS];
+  const generatedPaths = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS];
   const generatedChanges = assertChangesWithin(cwd, generatedPaths, 'Generated publication');
   if (stagePaths(cwd, generatedPaths)) runGit(cwd, ['commit', '--amend', '--no-edit']);
   const restCandidateSha = gitOutput(cwd, ['rev-parse', 'HEAD']);
@@ -294,6 +309,8 @@ module.exports = {
   RECONCILE_DERIVED_PATHS,
   CLI_DERIVED_PATHS,
   REST_DERIVED_PATHS,
+  TERRAFORM_DERIVED_PATHS,
+  terraformPublicationCommands,
   ZH_CN_PUBLICATION_ENVIRONMENT,
   referenceManifestCommand,
   regenerateSyncCandidate,

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_cluster",
+  "title": "zillizcloud_cluster (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_cluster",
+  "file": "data-sources/zillizcloud_cluster.md",
+  "order": 28,
+  "summary": "Cluster data source",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "cluster_name",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The name of the cluster."
+    },
+    {
+      "name": "cluster_type",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The type of CU associated with the cluster. Possible values are Performance-optimized and Capacity-optimized."
+    },
+    {
+      "name": "connect_address",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The endpoint used to connect to the cluster. For Free, Serverless and Dedicated clusters this is the public endpoint reachable from the internet; for BYOC clusters this is the internal address within your VPC."
+    },
+    {
+      "name": "create_time",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The time at which the cluster has been created."
+    },
+    {
+      "name": "cu_size",
+      "type": "number",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The size of the CU associated with the cluster."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "An optional description about the cluster."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the cluster."
+    },
+    {
+      "name": "milvus_version",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The Milvus version series currently reported by the cluster."
+    },
+    {
+      "name": "private_link_address",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The private endpoint of the cluster. You can set up a private link to allow your VPS in the same cloud region to access your cluster."
+    },
+    {
+      "name": "public_address_enabled",
+      "type": "bool",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Whether the cluster's public address is enabled. Not applicable to BYOC clusters (they have no public address), for which the value is null."
+    },
+    {
+      "name": "region_id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the region where the cluster exists."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The current status of the cluster. Possible values are INITIALIZING, RUNNING, SUSPENDING, and RESUMING."
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/data-sources/zillizcloud_cluster.tf"
+  }
+}

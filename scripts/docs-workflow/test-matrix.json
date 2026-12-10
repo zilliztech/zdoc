@@ -334,6 +334,28 @@
       "reason": "CLI reference fragments are the source truth for the generated trilingual CLI pages; the contract gate validates the five schemas, inventory, generator, and derivation manifest so a fragment change cannot silently drift from the generator."
     },
     {
+      "id": "terraform-reference-fragments",
+      "paths": [
+        "packages/docs-tooling/src/reference/terraform/**",
+        "scripts/verify-terraform-schema-parity.mjs"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/terraform/terraformFragments.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/terraformGen.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/terraformDerivationManifest.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/terraformParity.test.mjs",
+        "node scripts/verify-terraform-schema-parity.mjs"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:terraform-publication-contract",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Terraform reference fragments are the source truth for the generated English provider/resource/data-source pages; the contract gate validates the four schemas (generated pages and sidebar are dev-owned publication state until the first fetch, per the rust/cpp onboarding precedent), inventory, generator, derivation manifest, and the schema-parity gate against the pinned release skeleton, so a fragment or skeleton change cannot silently drift from the upstream provider schema."
+    },
+    {
       "id": "agent-sandbox",
       "paths": [
         "packages/docs-tooling/src/reference/common/agentSandbox/**",
@@ -924,7 +946,7 @@
         "pnpm test:workflow-policy",
         "node --test deploy/contracts/fetch-translation-workflow.test.mjs"
       ],
-      "reason": "Manual registry changes alter unit order, matrix jobs, artifact names, sidebars, and replay cardinality; the shared-docs upstream prep derives from the same group contract. The pinned content-group list (including the fetch readiness gate's own suite) must enumerate every registered group — the rust wiring (#1515) updated the registry but not the pinned lists, which failed the fetch readiness gate on the first group=rust dispatch. The reference navigation fixture mirrors every registered reference manual, so a registration or navigation change must re-run it: the rust registration (#1515) left the fixture at seven targets and the suite stayed red outside this selector until 2026-12-05."
+      "reason": "Manual registry changes alter unit order, matrix jobs, artifact names, sidebars, and replay cardinality; the shared-docs upstream prep derives from the same group contract. The pinned content-group list (including the fetch readiness gate's own suite) must enumerate every registered group \u2014 the rust wiring (#1515) updated the registry but not the pinned lists, which failed the fetch readiness gate on the first group=rust dispatch. The reference navigation fixture mirrors every registered reference manual, so a registration or navigation change must re-run it: the rust registration (#1515) left the fixture at seven targets and the suite stayed red outside this selector until 2026-12-05."
     },
     {
       "id": "shared-mdx-normalization",
@@ -1210,7 +1232,7 @@
         "pnpm build:en",
         "pnpm build:zh-CN"
       ],
-      "reason": "Fetch-group evidence (Lark-fetched English and Chinese Guides, Chinese on-premise, and the English go/java/python SDK Reference — node and cpp left the Lark family for shared-docs and cli moved to spec-derived) is validated through per-site revision inventories and the Chinese Guides source publication manifest; the path set is the master-side subset of the evidenceGroups authority (dev-only generated cpp/on-premise files do not exist on master)."
+      "reason": "Fetch-group evidence (Lark-fetched English and Chinese Guides, Chinese on-premise, and the English go/java/python SDK Reference \u2014 node and cpp left the Lark family for shared-docs and cli moved to spec-derived) is validated through per-site revision inventories and the Chinese Guides source publication manifest; the path set is the master-side subset of the evidenceGroups authority (dev-only generated cpp/on-premise files do not exist on master)."
     },
     {
       "id": "evidence-rest-derivation",
@@ -1567,7 +1589,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The dispatcher plans (and with --execute dispatches) site-validation and shared-docs-validate for a pull request head that lacks them — the stacked-PR and missed-synchronize coverage gaps. Head/base SHAs always come from the GitHub API (never typed), shared-docs-validate dispatches on the head branch because its identity step pins GITHUB_SHA == source_sha, and already-covered heads are skipped unless --force."
+      "reason": "The dispatcher plans (and with --execute dispatches) site-validation and shared-docs-validate for a pull request head that lacks them \u2014 the stacked-PR and missed-synchronize coverage gaps. Head/base SHAs always come from the GitHub API (never typed), shared-docs-validate dispatches on the head branch because its identity step pins GITHUB_SHA == source_sha, and already-covered heads are skipped unless --force."
     },
     {
       "id": "site-validation-watchdog",

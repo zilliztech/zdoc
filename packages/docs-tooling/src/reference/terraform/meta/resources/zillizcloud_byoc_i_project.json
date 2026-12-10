@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "resource",
+  "name": "zillizcloud_byoc_i_project",
+  "title": "zillizcloud_byoc_i_project (Resource)",
+  "slug": "/terraform/resources/zillizcloud_byoc_i_project",
+  "file": "resources/zillizcloud_byoc_i_project.md",
+  "order": 3,
+  "summary": "BYOC-I Project resource for managing bring-your-own-cloud operator projects.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "ali",
+      "type": "object",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Customer-owned Aliyun ACK resources for BYOC-I. Requires the Aliyun registration backend.",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "account_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "account id"
+        },
+        {
+          "name": "ack_cluster_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "ack cluster id"
+        },
+        {
+          "name": "bucket_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "bucket id"
+        },
+        {
+          "name": "endpoint_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "endpoint id"
+        },
+        {
+          "name": "maintenance_role_arn",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "maintenance role arn"
+        },
+        {
+          "name": "node_role_arn",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "node role arn"
+        },
+        {
+          "name": "oidc_provider_arn",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "oidc provider arn"
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "region"
+        },
+        {
+          "name": "security_group_ids",
+          "type": "set",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "security group ids",
+          "elementType": "string"
+        },
+        {
+          "name": "storage_role_arn",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "storage role arn"
+        },
+        {
+          "name": "vpc_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "vpc id"
+        },
+        {
+          "name": "vswitch_ids",
+          "type": "set",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "vswitch ids",
+          "elementType": "string"
+        },
+        {
+          "name": "zones",
+          "type": "set",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "zones",
+          "elementType": "string"
+        }
+      ]
+    },
+    {
+      "name": "aws",
+      "type": "object",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "AWS configuration for the BYOC project",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "cse",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "CSE (Client-Side Encryption) configuration for AWS KMS encryption",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "aws_cse_role_arn",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "AWS IAM role ARN for client-side encryption operations"
+            },
+            {
+              "name": "default_aws_cse_key_arn",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Default AWS KMS key ARN for client-side encryption"
+            },
+            {
+              "name": "external_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "External ID for cross-account KMS key access"
+            }
+          ]
+        },
+        {
+          "name": "network",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Network configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "security_group_ids",
+              "type": "set",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "List of security group IDs",
+              "elementType": "string"
+            },
+            {
+              "name": "subnet_ids",
+              "type": "set",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "List of subnet IDs",
+              "elementType": "string"
+            },
+            {
+              "name": "vpc_endpoint_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "VPC endpoint ID"
+            },
+            {
+              "name": "vpc_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "VPC ID"
+            }
+          ]
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "AWS region"
+        },
+        {
+          "name": "role_arn",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Role ARN configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "cross_account",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Cross account role ARN"
+            },
+            {
+              "name": "eks",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "EKS role ARN"
+            },
+            {
+              "name": "storage",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Storage role ARN"
+            }
+          ]
+        },
+        {
+          "name": "storage",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Storage configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "bucket_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Storage bucket ID"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "azure",
+      "type": "object",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Azure configuration for the BYOC project",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "cse",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Optional Milvus client-side encryption using an existing Azure AES Key Vault key and a dedicated user-assigned managed identity. The identity must be authorized for the key and trusted by the DataPlane workload.",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "default_key_identifier",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Existing Azure AES Key Vault key URL without a version, for example https://customer-kms.vault.azure.net/keys/cmek-key. Requires encrypt, decrypt and get permissions; RSA and Managed HSM are not supported."
+            },
+            {
+              "name": "identity",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Dedicated user-assigned managed identity for CMEK; separate from storage identities.",
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "client_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "CMEK identity application (client) ID."
+                },
+                {
+                  "name": "principal_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "CMEK identity principal (object) ID."
+                },
+                {
+                  "name": "resource_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "CMEK user-assigned managed identity Azure resource ID."
+                }
+              ]
+            },
+            {
+              "name": "tenant_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Microsoft Entra tenant ID of the dedicated CMEK identity."
+            }
+          ]
+        },
+        {
+          "name": "identity",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Identity configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "kubelet",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Kubelet identity configuration",
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "client_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "Client ID"
+                },
+                {
+                  "name": "principal_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "Principal ID"
+                },
+                {
+                  "name": "resource_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "Resource ID"
+                }
+              ]
+            },
+            {
+              "name": "maintenance",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Maintenance identity configuration",
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "client_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "Client ID"
+                },
+                {
+                  "name": "principal_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "Principal ID"
+                },
+                {
+                  "name": "resource_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "Resource ID"
+                }
+              ]
+            },
+            {
+              "name": "storages",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Storage identity configuration (exactly 10 items required)",
+              "nesting": "set",
+              "attributes": [
+                {
+                  "name": "client_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "Client ID of the managed identity"
+                },
+                {
+                  "name": "principal_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "Principal ID of the managed identity"
+                },
+                {
+                  "name": "resource_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "description": "Resource ID of the managed identity"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "network",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Network configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "nsg_ids",
+              "type": "set",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "List of network security group IDs",
+              "elementType": "string"
+            },
+            {
+              "name": "private_endpoint_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Private endpoint ID"
+            },
+            {
+              "name": "subnet_ids",
+              "type": "set",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "List of subnet IDs",
+              "elementType": "string"
+            },
+            {
+              "name": "vnet_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "virtual network ID"
+            }
+          ]
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Azure region"
+        },
+        {
+          "name": "storage",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Storage configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "container_name",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Storage container name"
+            },
+            {
+              "name": "storage_account_name",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Storage account name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "data_plane_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the data plane"
+    },
+    {
+      "name": "ext_config",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "External configuration"
+    },
+    {
+      "name": "gcp",
+      "type": "object",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "GCP configuration for the BYOC project",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "cse",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Optional Milvus CMEK configuration. Uses a dedicated GCP service account; the DataPlane workload identity must be allowed to impersonate it.",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "default_key_name",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Regional CryptoKey resource name to verify and register during bootstrap. Individual clusters must still opt into CMEK."
+            },
+            {
+              "name": "service_account_email",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Dedicated GCP CSE service account email in the BYOC project."
+            }
+          ]
+        },
+        {
+          "name": "gke",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "GKE cluster configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "cluster_name",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "GKE cluster name"
+            },
+            {
+              "name": "zones",
+              "type": "set",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "GKE node locations",
+              "elementType": "string"
+            }
+          ]
+        },
+        {
+          "name": "identity",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "GCP service account configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "gke_node_sa",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "GKE node service account email"
+            },
+            {
+              "name": "management_sa",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Maintenance service account email"
+            },
+            {
+              "name": "storage_sa",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Storage service account email"
+            }
+          ]
+        },
+        {
+          "name": "network",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "GCP network configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "lb_subnet_name",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Regional managed proxy load balancer subnet name"
+            },
+            {
+              "name": "pod_subnet_name",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Pod secondary range name"
+            },
+            {
+              "name": "primary_subnet_name",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Primary subnet name"
+            },
+            {
+              "name": "psc_endpoint_ip",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Private Service Connect endpoint IP"
+            },
+            {
+              "name": "service_subnet_name",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Service secondary range name"
+            },
+            {
+              "name": "vpc_name",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "VPC network name"
+            }
+          ]
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Customer GCP project ID"
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "GCP region"
+        },
+        {
+          "name": "storage",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "GCP storage configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "bucket_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "GCS bucket ID"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Project identifier"
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the project"
+    },
+    {
+      "name": "status",
+      "type": "number",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The status of the BYOC project"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "timeouts",
+      "block": true,
+      "type": "object",
+      "nesting": "single",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "",
+      "attributes": [
+        {
+          "name": "create",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+        },
+        {
+          "name": "delete",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs."
+        },
+        {
+          "name": "update",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/resources/zillizcloud_byoc_i_project.tf"
+  }
+}

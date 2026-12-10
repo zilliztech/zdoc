@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_roles",
+  "title": "zillizcloud_roles (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_roles",
+  "file": "data-sources/zillizcloud_roles.md",
+  "order": 41,
+  "summary": "List roles of a given cluster by connect_address",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "connect_address",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The connection address of the target Zilliz Cloud cluster.\nYou can obtain this value from the output of the `zillizcloud_cluster` resource, for example:\n`zillizcloud_cluster.example.connect_address`\n\n**Example:**\n`https://in01-295cd02566647b7.aws-us-east-2.vectordb.zillizcloud.com:19534`\n\n> **Note:** The address must include the protocol (e.g., `https://`)."
+    },
+    {
+      "name": "items",
+      "type": "object",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "List of roles",
+      "nesting": "list",
+      "attributes": [
+        {
+          "name": "role_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Role ID"
+        }
+      ]
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/data-sources/zillizcloud_roles.tf"
+  }
+}

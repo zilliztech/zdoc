@@ -11,6 +11,7 @@ import {
   type ReferenceSourceManifest,
   type ReferenceTranslationManifest,
 } from '../reference/translationManifest.ts';
+import {manualHasLocalizedSite} from '../manuals/registry.ts';
 import {
   parseReferenceReconciliationLedger,
   type ReferenceReconciliationLedger,
@@ -218,7 +219,10 @@ export function validateReferenceTranslation(options: ValidateReferenceTranslati
   }
 
   for (const source of sourceManifest.records) {
-    if (options.manualForPath && ['rest', 'cli'].includes(options.manualForPath(source.sourcePath))) continue;
+    if (options.manualForPath) {
+      const manual = options.manualForPath(source.sourcePath);
+      if (['rest', 'cli'].includes(manual) || !manualHasLocalizedSite(manual, 'zh-CN')) continue;
+    }
     if (!translationsBySource.has(source.sourcePath) && !pendingBySource.has(source.sourcePath) && !languageExcludedBySource.has(source.sourcePath)) {
       throw new Error(`Active Reference source lacks coverage by a translation record, pending record, or language-excluded record: ${source.sourcePath}`);
     }
@@ -276,7 +280,10 @@ export function validateReferenceTranslation(options: ValidateReferenceTranslati
     if (!sourceFiles.has(source.sourcePath)) throw new Error(`Source manifest path is missing: ${source.sourcePath}`);
   }
   for (const [filePath] of targetFiles) {
-    if (options.manualForPath && ['rest', 'cli'].includes(options.manualForPath(filePath))) continue;
+    if (options.manualForPath) {
+      const manual = options.manualForPath(filePath);
+      if (['rest', 'cli'].includes(manual) || !manualHasLocalizedSite(manual, 'zh-CN')) continue;
+    }
     if (!mappingForTarget(filePath, mappings)) throw new Error(`Active target is outside canonical mappings: ${filePath}`);
     if (!targetPaths.has(filePath)) throw new Error(`Orphan target is absent from the translation manifest: ${filePath}`);
   }

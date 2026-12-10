@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.0",
+  "pageCount": 47,
+  "locales": {
+    "en": {
+      "root": "content/en/reference/terraform"
+    }
+  },
+  "pages": [
+    {
+      "filePath": "index.md",
+      "kind": "provider",
+      "name": "zillizcloud",
+      "slug": "/terraform",
+      "fragment": "provider.json",
+      "order": 0
+    },
+    {
+      "filePath": "resources/zillizcloud_alias.md",
+      "kind": "resource",
+      "name": "zillizcloud_alias",
+      "slug": "/terraform/resources/zillizcloud_alias",
+      "fragment": "resources/zillizcloud_alias.json",
+      "order": 1
+    },
+    {
+      "filePath": "resources/zillizcloud_backup_policy.md",
+      "kind": "resource",
+      "name": "zillizcloud_backup_policy",
+      "slug": "/terraform/resources/zillizcloud_backup_policy",
+      "fragment": "resources/zillizcloud_backup_policy.json",
+      "order": 2
+    },
+    {
+      "filePath": "resources/zillizcloud_byoc_i_project.md",
+      "kind": "resource",
+      "name": "zillizcloud_byoc_i_project",
+      "slug": "/terraform/resources/zillizcloud_byoc_i_project",
+      "fragment": "resources/zillizcloud_byoc_i_project.json",
+      "order": 3
+    },
+    {
+      "filePath": "resources/zillizcloud_byoc_i_project_agent.md",
+      "kind": "resource",
+      "name": "zillizcloud_byoc_i_project_agent",
+      "slug": "/terraform/resources/zillizcloud_byoc_i_project_agent",
+      "fragment": "resources/zillizcloud_byoc_i_project_agent.json",
+      "order": 4
+    },
+    {
+      "filePath": "resources/zillizcloud_byoc_i_project_settings.md",
+      "kind": "resource",
+      "name": "zillizcloud_byoc_i_project_settings",
+      "slug": "/terraform/resources/zillizcloud_byoc_i_project_settings",
+      "fragment": "resources/zillizcloud_byoc_i_project_settings.json",
+      "order": 5
+    },
+    {
+      "filePath": "resources/zillizcloud_byoc_project.md",
+      "kind": "resource",
+      "name": "zillizcloud_byoc_project",
+      "slug": "/terraform/resources/zillizcloud_byoc_project",
+      "fragment": "resources/zillizcloud_byoc_project.json",
+      "order": 6
+    },
+    {
+      "filePath": "resources/zillizcloud_cluster.md",
+      "kind": "resource",
+      "name": "zillizcloud_cluster",
+      "slug": "/terraform/resources/zillizcloud_cluster",
+      "fragment": "resources/zillizcloud_cluster.json",
+      "order": 7
+    },
+    {
+      "filePath": "resources/zillizcloud_cluster_load_balancer_security_groups.md",
+      "kind": "resource",
+      "name": "zillizcloud_cluster_load_balancer_security_groups",
+      "slug": "/terraform/resources/zillizcloud_cluster_load_balancer_security_groups",
+      "fragment": "resources/zillizcloud_cluster_load_balancer_security_groups.json",
+      "order": 8
+    },
+    {
+      "filePath": "resources/zillizcloud_cluster_restore.md",
+      "kind": "resource",
+      "name": "zillizcloud_cluster_restore",
+      "slug": "/terraform/resources/zillizcloud_cluster_restore",
+      "fragment": "resources/zillizcloud_cluster_restore.json",
+      "order": 9
+    },
+    {
+      "filePath": "resources/zillizcloud_collection.md",
+      "kind": "resource",
+      "name": "zillizcloud_collection",
+      "slug": "/terraform/resources/zillizcloud_collection",
+      "fragment": "resources/zillizcloud_collection.json",
+      "order": 10
+    },
+    {
+      "filePath": "resources/zillizcloud_database.md",
+      "kind": "resource",
+      "name": "zillizcloud_database",
+      "slug": "/terraform/resources/zillizcloud_database",
+      "fragment": "resources/zillizcloud_database.json",
+      "order": 11
+    },
+    {
+      "filePath": "resources/zillizcloud_global_cluster.md",
+      "kind": "resource",
+      "name": "zillizcloud_global_cluster",
+      "slug": "/terraform/resources/zillizcloud_global_cluster",
+      "fragment": "resources/zillizcloud_global_cluster.json",
+      "order": 12
+    },
+    {
+      "filePath": "resources/zillizcloud_index.md",
+      "kind": "resource",
+      "name": "zillizcloud_index",
+      "slug": "/terraform/resources/zillizcloud_index",
+      "fragment": "resources/zillizcloud_index.json",
+      "order": 13
+    },
+    {
+      "filePath": "resources/zillizcloud_on_demand_cluster.md",
+      "kind": "resource",
+      "name": "zillizcloud_on_demand_cluster",
+      "slug": "/terraform/resources/zillizcloud_on_demand_cluster",
+      "fragment": "resources/zillizcloud_on_demand_cluster.json",
+      "order": 14
+    },
+    {
+      "filePath": "resources/zillizcloud_partitions.md",
+      "kind": "resource",
+      "name": "zillizcloud_partitions",
+      "slug": "/terraform/resources/zillizcloud_partitions",
+      "fragment": "resources/zillizcloud_partitions.json",
+      "order": 15
+    },
+    {
+      "filePath": "resources/zillizcloud_private_endpoint.md",
+      "kind": "resource",
+      "name": "zillizcloud_private_endpoint",
+      "slug": "/terraform/resources/zillizcloud_private_endpoint",
+      "fragment": "resources/zillizcloud_private_endpoint.json",
+      "order": 16
+    },
+    {
+      "filePath": "resources/zillizcloud_private_endpoint_whitelist.md",
+      "kind": "resource",
+      "name": "zillizcloud_private_endpoint_whitelist",
+      "slug": "/terraform/resources/zillizcloud_private_endpoint_whitelist",
+      "fragment": "resources/zillizcloud_private_endpoint_whitelist.json",
+      "order": 17
+    },
+    {
+      "filePath": "resources/zillizcloud_project.md",
+      "kind": "resource",
+      "name": "zillizcloud_project",
+      "slug": "/terraform/resources/zillizcloud_project",
+      "fragment": "resources/zillizcloud_project.json",
+      "order": 18
+    },
+    {
+      "filePath": "resources/zillizcloud_service_account.md",
+      "kind": "resource",
+      "name": "zillizcloud_service_account",
+      "slug": "/terraform/resources/zillizcloud_service_account",
+      "fragment": "resources/zillizcloud_service_account.json",
+      "order": 19
+    },
+    {
+      "filePath": "resources/zillizcloud_service_account_api_key.md",
+      "kind": "resource",
+      "name": "zillizcloud_service_account_api_key",
+      "slug": "/terraform/resources/zillizcloud_service_account_api_key",
+      "fragment": "resources/zillizcloud_service_account_api_key.json",
+      "order": 20
+    },
+    {
+      "filePath": "resources/zillizcloud_user.md",
+      "kind": "resource",
+      "name": "zillizcloud_user",
+      "slug": "/terraform/resources/zillizcloud_user",
+      "fragment": "resources/zillizcloud_user.json",
+      "order": 21
+    },
+    {
+      "filePath": "resources/zillizcloud_user_role.md",
+      "kind": "resource",
+      "name": "zillizcloud_user_role",
+      "slug": "/terraform/resources/zillizcloud_user_role",
+      "fragment": "resources/zillizcloud_user_role.json",
+      "order": 22
+    },
+    {
+      "filePath": "resources/zillizcloud_volume.md",
+      "kind": "resource",
+      "name": "zillizcloud_volume",
+      "slug": "/terraform/resources/zillizcloud_volume",
+      "fragment": "resources/zillizcloud_volume.json",
+      "order": 23
+    },
+    {
+      "filePath": "data-sources/zillizcloud_aliases.md",
+      "kind": "data-source",
+      "name": "zillizcloud_aliases",
+      "slug": "/terraform/data-sources/zillizcloud_aliases",
+      "fragment": "data-sources/zillizcloud_aliases.json",
+      "order": 24
+    },
+    {
+      "filePath": "data-sources/zillizcloud_byoc_i_project_settings.md",
+      "kind": "data-source",
+      "name": "zillizcloud_byoc_i_project_settings",
+      "slug": "/terraform/data-sources/zillizcloud_byoc_i_project_settings",
+      "fragment": "data-sources/zillizcloud_byoc_i_project_settings.json",
+      "order": 25
+    },
+    {
+      "filePath": "data-sources/zillizcloud_byoc_vpc_endpoint_service.md",
+      "kind": "data-source",
+      "name": "zillizcloud_byoc_vpc_endpoint_service",
+      "slug": "/terraform/data-sources/zillizcloud_byoc_vpc_endpoint_service",
+      "fragment": "data-sources/zillizcloud_byoc_vpc_endpoint_service.json",
+      "order": 26
+    },
+    {
+      "filePath": "data-sources/zillizcloud_cloud_providers.md",
+      "kind": "data-source",
+      "name": "zillizcloud_cloud_providers",
+      "slug": "/terraform/data-sources/zillizcloud_cloud_providers",
+      "fragment": "data-sources/zillizcloud_cloud_providers.json",
+      "order": 27
+    },
+    {
+      "filePath": "data-sources/zillizcloud_cluster.md",
+      "kind": "data-source",
+      "name": "zillizcloud_cluster",
+      "slug": "/terraform/data-sources/zillizcloud_cluster",
+      "fragment": "data-sources/zillizcloud_cluster.json",
+      "order": 28
+    },
+    {
+      "filePath": "data-sources/zillizcloud_cluster_versions.md",
+      "kind": "data-source",
+      "name": "zillizcloud_cluster_versions",
+      "slug": "/terraform/data-sources/zillizcloud_cluster_versions",
+      "fragment": "data-sources/zillizcloud_cluster_versions.json",
+      "order": 29
+    },
+    {
+      "filePath": "data-sources/zillizcloud_clusters.md",
+      "kind": "data-source",
+      "name": "zillizcloud_clusters",
+      "slug": "/terraform/data-sources/zillizcloud_clusters",
+      "fragment": "data-sources/zillizcloud_clusters.json",
+      "order": 30
+    },
+    {
+      "filePath": "data-sources/zillizcloud_collections.md",
+      "kind": "data-source",
+      "name": "zillizcloud_collections",
+      "slug": "/terraform/data-sources/zillizcloud_collections",
+      "fragment": "data-sources/zillizcloud_collections.json",
+      "order": 31
+    },
+    {
+      "filePath": "data-sources/zillizcloud_databases.md",
+      "kind": "data-source",
+      "name": "zillizcloud_databases",
+      "slug": "/terraform/data-sources/zillizcloud_databases",
+      "fragment": "data-sources/zillizcloud_databases.json",
+      "order": 32
+    },
+    {
+      "filePath": "data-sources/zillizcloud_external_id.md",
+      "kind": "data-source",
+      "name": "zillizcloud_external_id",
+      "slug": "/terraform/data-sources/zillizcloud_external_id",
+      "fragment": "data-sources/zillizcloud_external_id.json",
+      "order": 33
+    },
+    {
+      "filePath": "data-sources/zillizcloud_gcp_service_account.md",
+      "kind": "data-source",
+      "name": "zillizcloud_gcp_service_account",
+      "slug": "/terraform/data-sources/zillizcloud_gcp_service_account",
+      "fragment": "data-sources/zillizcloud_gcp_service_account.json",
+      "order": 34
+    },
+    {
+      "filePath": "data-sources/zillizcloud_indexes.md",
+      "kind": "data-source",
+      "name": "zillizcloud_indexes",
+      "slug": "/terraform/data-sources/zillizcloud_indexes",
+      "fragment": "data-sources/zillizcloud_indexes.json",
+      "order": 35
+    },
+    {
+      "filePath": "data-sources/zillizcloud_partitions.md",
+      "kind": "data-source",
+      "name": "zillizcloud_partitions",
+      "slug": "/terraform/data-sources/zillizcloud_partitions",
+      "fragment": "data-sources/zillizcloud_partitions.json",
+      "order": 36
+    },
+    {
+      "filePath": "data-sources/zillizcloud_private_endpoint_services.md",
+      "kind": "data-source",
+      "name": "zillizcloud_private_endpoint_services",
+      "slug": "/terraform/data-sources/zillizcloud_private_endpoint_services",
+      "fragment": "data-sources/zillizcloud_private_endpoint_services.json",
+      "order": 37
+    },
+    {
+      "filePath": "data-sources/zillizcloud_private_endpoints.md",
+      "kind": "data-source",
+      "name": "zillizcloud_private_endpoints",
+      "slug": "/terraform/data-sources/zillizcloud_private_endpoints",
+      "fragment": "data-sources/zillizcloud_private_endpoints.json",
+      "order": 38
+    },
+    {
+      "filePath": "data-sources/zillizcloud_project.md",
+      "kind": "data-source",
+      "name": "zillizcloud_project",
+      "slug": "/terraform/data-sources/zillizcloud_project",
+      "fragment": "data-sources/zillizcloud_project.json",
+      "order": 39
+    },
+    {
+      "filePath": "data-sources/zillizcloud_regions.md",
+      "kind": "data-source",
+      "name": "zillizcloud_regions",
+      "slug": "/terraform/data-sources/zillizcloud_regions",
+      "fragment": "data-sources/zillizcloud_regions.json",
+      "order": 40
+    },
+    {
+      "filePath": "data-sources/zillizcloud_roles.md",
+      "kind": "data-source",
+      "name": "zillizcloud_roles",
+      "slug": "/terraform/data-sources/zillizcloud_roles",
+      "fragment": "data-sources/zillizcloud_roles.json",
+      "order": 41
+    },
+    {
+      "filePath": "data-sources/zillizcloud_service_account.md",
+      "kind": "data-source",
+      "name": "zillizcloud_service_account",
+      "slug": "/terraform/data-sources/zillizcloud_service_account",
+      "fragment": "data-sources/zillizcloud_service_account.json",
+      "order": 42
+    },
+    {
+      "filePath": "data-sources/zillizcloud_service_account_api_key.md",
+      "kind": "data-source",
+      "name": "zillizcloud_service_account_api_key",
+      "slug": "/terraform/data-sources/zillizcloud_service_account_api_key",
+      "fragment": "data-sources/zillizcloud_service_account_api_key.json",
+      "order": 43
+    },
+    {
+      "filePath": "data-sources/zillizcloud_service_account_api_keys.md",
+      "kind": "data-source",
+      "name": "zillizcloud_service_account_api_keys",
+      "slug": "/terraform/data-sources/zillizcloud_service_account_api_keys",
+      "fragment": "data-sources/zillizcloud_service_account_api_keys.json",
+      "order": 44
+    },
+    {
+      "filePath": "data-sources/zillizcloud_service_accounts.md",
+      "kind": "data-source",
+      "name": "zillizcloud_service_accounts",
+      "slug": "/terraform/data-sources/zillizcloud_service_accounts",
+      "fragment": "data-sources/zillizcloud_service_accounts.json",
+      "order": 45
+    },
+    {
+      "filePath": "data-sources/zillizcloud_users.md",
+      "kind": "data-source",
+      "name": "zillizcloud_users",
+      "slug": "/terraform/data-sources/zillizcloud_users",
+      "fragment": "data-sources/zillizcloud_users.json",
+      "order": 46
+    }
+  ]
+}

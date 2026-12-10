@@ -1,0 +1,116 @@
+'use strict'
+
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const test = require('node:test')
+
+const {
+  LOCALE_ROOTS,
+  assertInventoryMatches,
+  assertTranslationsComplete,
+  buildInventory,
+  loadPages,
+  loadTranslations,
+  walkAttributes,
+} = require('./terraformFragments')
+
+const META_DIR = path.join(__dirname, 'meta')
+
+function committedPages() {
+  return loadPages(META_DIR)
+}
+
+test('committed fragment set covers the pinned provider release', () => {
+  const {pages, byName} = committedPages()
+  assert.equal(pages.length, 47)
+  assert.equal(pages.filter(page => page.kind === 'provider').length, 1)
+  assert.equal(pages.filter(page => page.kind === 'resource').length, 23)
+  assert.equal(pages.filter(page => page.kind === 'data-source').length, 23)
+  const provider = pages[0]
+  assert.equal(provider.name, 'zillizcloud')
+  assert.equal(provider.file, 'index.md')
+  assert.equal(provider.slug, '/terraform')
+  assert.equal(provider.order, 0)
+  // Resource and data source names may collide; identity is kind-qualified.
+  assert.ok(byName.has('resource:zillizcloud_cluster'))
+  assert.ok(byName.has('data-source:zillizcloud_cluster'))
+  const slugs = new Set(pages.map(page => page.slug))
+  assert.equal(slugs.size, pages.length)
+})
+
+test('every page has an example file that resolves, except upstream pages without one', () => {
+  const {pages} = committedPages()
+  const withoutExample = pages.filter(page => !page.exampleCode).map(page => page.name).sort()
+  assert.deepEqual(withoutExample, ['zillizcloud_byoc_vpc_endpoint_service'])
+  for (const page of pages) {
+    if (!page.example) continue
+    const file = path.join(META_DIR, page.example.file)
+    assert.ok(fs.existsSync(file), `${page.name} example missing: ${page.example.file}`)
+    assert.ok(page.exampleCode.length > 0)
+  }
+})
+
+test('only resources with an upstream import example publish an Import section', () => {
+  const {pages} = committedPages()
+  const importing = pages.filter(page => page.import).map(page => page.name).sort()
+  assert.deepEqual(importing, [
+    'zillizcloud_cluster_restore',
+    'zillizcloud_service_account',
+    'zillizcloud_service_account_api_key',
+  ])
+  for (const page of pages.filter(candidate => candidate.kind !== 'resource')) {
+    assert.equal(page.import, undefined, `${page.name} must not publish Import`)
+  }
+})
+
+test('inventory matches the committed fragments exactly', () => {
+  const {pages} = committedPages()
+  const inventory = JSON.parse(fs.readFileSync(path.join(META_DIR, 'fragment-inventory.json'), 'utf8'))
+  assertInventoryMatches(inventory, pages)
+  const expected = buildInventory(pages)
+  assert.deepEqual(inventory.locales, expected.locales)
+  assert.deepEqual(Object.keys(inventory.locales), ['en'])
+  assert.equal(LOCALE_ROOTS.en, 'content/en/reference/terraform')
+})
+
+test('attributes without an upstream description stay empty and are tolerated', () => {
+  const {pages} = committedPages()
+  const missing = []
+  for (const page of pages) {
+    walkAttributes([...(page.attributes ?? []), ...(page.blocks ?? [])], attribute => {
+      if (!attribute.description) missing.push(`${page.name}.${attribute.name}`)
+    })
+  }
+  // plugin-framework schema entries may carry no MarkdownDescription. The
+  // generator renders the bullet without trailing text; prose never enters the
+  // parity gate. Pin only the shape, not a count that a refresh would move.
+  assert.ok(missing.length > 0)
+  assert.ok(missing.every(value => typeof value === 'string' && value.includes('.')))
+})
+
+test('zh-CN generation fails closed until a complete translation overlay exists', () => {
+  const {pages} = committedPages()
+  assert.equal(loadTranslations(META_DIR, 'zh-CN'), null)
+  assert.throws(
+    () => assertTranslationsComplete(pages, null, 'zh-CN'),
+    /TERRAFORM_TRANSLATION_MISSING: zh-CN/,
+  )
+  assert.throws(
+    () => assertTranslationsComplete(pages, {summaries: {}, descriptions: {}}, 'zh-CN'),
+    /TERRAFORM_TRANSLATION_INCOMPLETE: zh-CN/,
+  )
+  const summaries = Object.fromEntries(pages.map(page => [page.slug, '译文']))
+  const descriptions = {}
+  for (const page of pages) {
+    walkAttributes([...(page.attributes ?? []), ...(page.blocks ?? [])], attribute => {
+      if (attribute.description) descriptions[attribute.description] = '译文'
+    })
+  }
+  assert.doesNotThrow(() => assertTranslationsComplete(pages, {summaries, descriptions}, 'zh-CN'))
+  delete descriptions[Object.keys(descriptions)[0]]
+  assert.throws(
+    () => assertTranslationsComplete(pages, {summaries, descriptions}, 'zh-CN'),
+    /TERRAFORM_TRANSLATION_INCOMPLETE: zh-CN/,
+  )
+})

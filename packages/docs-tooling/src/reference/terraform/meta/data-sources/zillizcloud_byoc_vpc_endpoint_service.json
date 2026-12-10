@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_byoc_vpc_endpoint_service",
+  "title": "zillizcloud_byoc_vpc_endpoint_service (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_byoc_vpc_endpoint_service",
+  "file": "data-sources/zillizcloud_byoc_vpc_endpoint_service.md",
+  "order": 26,
+  "summary": "Get the private endpoint service used to connect a BYOC dataplane to the Zilliz control plane.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "cloud_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Cloud provider ID, for example aws."
+    },
+    {
+      "name": "endpoint_service",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Full private endpoint service name."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Cloud-native region, for example ap-southeast-7."
+    }
+  ]
+}

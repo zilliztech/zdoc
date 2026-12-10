@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_private_endpoint_services",
+  "title": "zillizcloud_private_endpoint_services (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_private_endpoint_services",
+  "file": "data-sources/zillizcloud_private_endpoint_services.md",
+  "order": 37,
+  "summary": "List available private link endpoint services for a region.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "current_page",
+      "type": "number",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Page number (defaults to 1)."
+    },
+    {
+      "name": "endpoint_services",
+      "type": "object",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "List of endpoint services.",
+      "nesting": "list",
+      "attributes": [
+        {
+          "name": "cloud_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": ""
+        },
+        {
+          "name": "endpoint_service",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": ""
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": ""
+        },
+        {
+          "name": "whitelist_required",
+          "type": "bool",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "page_size",
+      "type": "number",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Page size (1-100, defaults to 10)."
+    },
+    {
+      "name": "region_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Cloud region ID."
+    },
+    {
+      "name": "total_count",
+      "type": "number",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Total count of endpoint services."
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/data-sources/zillizcloud_private_endpoint_services.tf"
+  }
+}

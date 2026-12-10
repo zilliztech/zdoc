@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import * as z from 'zod';
 
-import {manualRegistry} from '../manuals/registry.ts';
+import {manualHasLocalizedSite, manualRegistry} from '../manuals/registry.ts';
 import {
   assertSafeRepositoryPathChain,
   parseReferenceRetirementRegistry,
@@ -80,20 +80,34 @@ const TargetSchema = z.object({
   }
 });
 
-const ReferenceNavigationSchema = z.object({
+const BaseReferenceNavigationSchema = z.object({
   schemaVersion: z.literal(1),
-  targets: z.array(TargetSchema).length(REFERENCE_MANUAL_IDS.length),
+  targets: z.array(TargetSchema),
 }).strict().superRefine((config, context) => {
   const manuals = new Set(config.targets.map(target => target.manual));
-  for (const manual of Object.keys(EXPECTED_TARGETS) as Manual[]) {
-    if (!manuals.has(manual)) {
-      context.addIssue({code: z.ZodIssueCode.custom, path: ['targets'], message: `Missing required manual: ${manual}`});
-    }
-  }
   if (manuals.size !== config.targets.length) {
     context.addIssue({code: z.ZodIssueCode.custom, path: ['targets'], message: 'Each manual must appear exactly once'});
   }
 });
+
+// The config is one file shared by both sites. A site only requires targets for
+// manuals it publishes: the English-only Terraform entry is not a zh-CN
+// requirement (the zh validator skips it), while the English validator still
+// requires it. Extra targets remain valid so the shared file can list every
+// registered manual.
+function referenceNavigationSchemaFor(site: Site) {
+  const required = referencePresentations
+    .filter(manual => manual.publications[site]?.enabled === true)
+    .map(manual => manual.id);
+  return BaseReferenceNavigationSchema.superRefine((config, context) => {
+    const manuals = new Set(config.targets.map(target => target.manual));
+    for (const manual of required) {
+      if (!manuals.has(manual)) {
+        context.addIssue({code: z.ZodIssueCode.custom, path: ['targets'], message: `Missing required manual: ${manual}`});
+      }
+    }
+  });
+}
 
 type Target = z.infer<typeof TargetSchema>;
 type SidebarItem = string | Readonly<Record<string, unknown>>;
@@ -139,10 +153,10 @@ function parseJsonFile(repositoryRoot: string, relativePath: string): unknown {
   return JSON.parse(readFileSync(absolutePath, 'utf8')) as unknown;
 }
 
-function loadConfig(repositoryRoot: string, site: Site): z.infer<typeof ReferenceNavigationSchema> {
+function loadConfig(repositoryRoot: string, site: Site) {
   const relativePath = 'config/reference-navigation.json';
   try {
-    return ReferenceNavigationSchema.parse(parseJsonFile(repositoryRoot, relativePath));
+    return referenceNavigationSchemaFor(site).parse(parseJsonFile(repositoryRoot, relativePath));
   } catch (error) {
     throw configError(site, relativePath, 'config-schema', error);
   }
@@ -357,6 +371,9 @@ function validateTarget(
   retirements: ReferenceRetirementRegistry,
   excludedDocumentIds: ReadonlySet<string>,
 ): void {
+  // An English-only reference (Terraform P0) has no zh-CN documents; the shared
+  // navigation file lists it, but it is not a zh target.
+  if (site === 'zh-CN' && !manualHasLocalizedSite(target.manual, 'zh-CN')) return;
   // A reference manual whose canonical English sidebar has not been seeded on this
   // branch (its content and generated sidebars are dev-owned, produced by the fetch
   // pipeline, and absent until that manual is first fetched) has no structure to

@@ -1,0 +1,445 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "resource",
+  "name": "zillizcloud_byoc_project",
+  "title": "zillizcloud_byoc_project (Resource)",
+  "slug": "/terraform/resources/zillizcloud_byoc_project",
+  "file": "resources/zillizcloud_byoc_project.md",
+  "order": 6,
+  "summary": "BYOC Project resource for managing bring-your-own-cloud projects.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "aws",
+      "type": "object",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "AWS configuration for the BYOC project",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "network",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Network configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "security_group_ids",
+              "type": "set",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "List of security group IDs",
+              "elementType": "string"
+            },
+            {
+              "name": "subnet_ids",
+              "type": "set",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "List of subnet IDs",
+              "elementType": "string"
+            },
+            {
+              "name": "vpc_endpoint_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "VPC endpoint ID"
+            },
+            {
+              "name": "vpc_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "VPC ID"
+            }
+          ]
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "AWS region"
+        },
+        {
+          "name": "role_arn",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Role ARN configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "cross_account",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Cross account role ARN"
+            },
+            {
+              "name": "eks",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "EKS role ARN"
+            },
+            {
+              "name": "storage",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Storage role ARN"
+            }
+          ]
+        },
+        {
+          "name": "storage",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Storage configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "bucket_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Storage bucket ID"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "data_plane_id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the data plane"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Project identifier"
+    },
+    {
+      "name": "instances",
+      "type": "object",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Instance type configuration",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "arch",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Architecture type (X86 or ARM)"
+        },
+        {
+          "name": "auto_scaling",
+          "type": "bool",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Enable auto scaling for instances"
+        },
+        {
+          "name": "core",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "core VM configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "count",
+              "type": "number",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "core VM instance count"
+            },
+            {
+              "name": "vm",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Instance type for core virtual machine"
+            }
+          ]
+        },
+        {
+          "name": "fundamental",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "fundamental VM configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "max_count",
+              "type": "number",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "fundamental VM maximum instance count"
+            },
+            {
+              "name": "min_count",
+              "type": "number",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "fundamental VM minimum instance count"
+            },
+            {
+              "name": "vm",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Instance type for fundamental virtual machine"
+            }
+          ]
+        },
+        {
+          "name": "index",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "index VM configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "max_count",
+              "type": "number",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "index VM maximum instance count"
+            },
+            {
+              "name": "min_count",
+              "type": "number",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "index VM minimum instance count"
+            },
+            {
+              "name": "vm",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Instance type for index virtual machine"
+            }
+          ]
+        },
+        {
+          "name": "search",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "search VM configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "max_count",
+              "type": "number",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "search VM maximum instance count"
+            },
+            {
+              "name": "min_count",
+              "type": "number",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "search VM minimum instance count"
+            },
+            {
+              "name": "vm",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Instance type for search virtual machine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The name of the BYOC project"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The status of the BYOC project, possible values are RUNNING, STOPPED"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "timeouts",
+      "block": true,
+      "type": "object",
+      "nesting": "single",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "",
+      "attributes": [
+        {
+          "name": "create",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Timeout defaults to 120 mins. Accepts a string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+        },
+        {
+          "name": "delete",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Timeout defaults to 120 mins. Accepts a string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+        },
+        {
+          "name": "update",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Timeout defaults to 60 mins. Accepts a string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/resources/zillizcloud_byoc_project.tf"
+  }
+}

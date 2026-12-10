@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_cluster_versions",
+  "title": "zillizcloud_cluster_versions (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_cluster_versions",
+  "file": "data-sources/zillizcloud_cluster_versions.md",
+  "order": 29,
+  "summary": "Lists eligible Milvus version series and channels for Dedicated cluster creation or backup restoration.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "backup_id",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Backup ID to query for restoration. The API resolves the source region when region_id is omitted."
+    },
+    {
+      "name": "region_id",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Region to query. Required for creation. During restore, a region other than the backup's source region yields an empty list."
+    },
+    {
+      "name": "regions",
+      "type": "object",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Eligible versions grouped by region. The API returns at most one region. List order does not imply a default selection.",
+      "nesting": "list",
+      "attributes": [
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Region ID."
+        },
+        {
+          "name": "versions",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Eligible Milvus versions.",
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "channel",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Version channel, such as GA, PUBLIC_PREVIEW, or ORIGIN."
+            },
+            {
+              "name": "milvus_version",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Milvus version series."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/data-sources/zillizcloud_cluster_versions.tf"
+  }
+}
