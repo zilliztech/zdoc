@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_private_endpoints",
+  "title": "zillizcloud_private_endpoints (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_private_endpoints",
+  "file": "data-sources/zillizcloud_private_endpoints.md",
+  "order": 38,
+  "summary": "List private link endpoints under a project.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "current_page",
+      "type": "number",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Page number (defaults to 1)."
+    },
+    {
+      "name": "endpoints",
+      "type": "object",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "List of endpoints.",
+      "nesting": "list",
+      "attributes": [
+        {
+          "name": "cloud_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": ""
+        },
+        {
+          "name": "endpoint_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": ""
+        },
+        {
+          "name": "endpoint_service",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": ""
+        },
+        {
+          "name": "endpoint_service_status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": ""
+        },
+        {
+          "name": "endpoint_status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": ""
+        },
+        {
+          "name": "gcp_project_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": ""
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "page_size",
+      "type": "number",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Page size (1-100, defaults to 10)."
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Project ID."
+    },
+    {
+      "name": "total_count",
+      "type": "number",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Total count of endpoints."
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/data-sources/zillizcloud_private_endpoints.tf"
+  }
+}

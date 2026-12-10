@@ -11,7 +11,7 @@ const {
 } = require('./content-groups');
 
 test('lists content groups in publication order', () => {
-  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest']);
+  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform']);
 });
 
 test('defines the Python content group ownership contract', () => {
@@ -32,8 +32,9 @@ test('defines the Python content group ownership contract', () => {
 });
 
 test('exposes publication-registry snapshots for revision inventory generation', () => {
-  // rest and cli are spec-generated, and node, rust, cpp, and go generate from the
-  // shared-docs Git lock; none of them resolves a Lark source snapshot.
+  // rest, cli, and terraform are spec-generated, and node, rust, cpp, and go
+  // generate from the shared-docs Git lock; none of them resolves a Lark
+  // source snapshot.
   assert.equal(getContentGroup('rest').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('cli').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('cli').hasLarkSources, false);
@@ -49,7 +50,7 @@ test('exposes publication-registry snapshots for revision inventory generation',
   assert.equal(getContentGroup('go').sourceSnapshots.length, 0);
   assert.equal(getContentGroup('go').hasLarkSources, false);
   assert.equal(getContentGroup('go').hasSharedSources, true);
-  for (const group of listContentGroups().filter((name) => !['rest', 'cli', 'node', 'rust', 'cpp', 'go'].includes(name))) {
+  for (const group of listContentGroups().filter((name) => !['rest', 'cli', 'terraform', 'node', 'rust', 'cpp', 'go'].includes(name))) {
     assert.ok(getContentGroup(group).sourceSnapshots.length > 0, group);
     assert.equal(Object.isFrozen(getContentGroup(group).sourceSnapshots), true, group);
     assert.equal(getContentGroup(group).hasSharedSources, false, group);
@@ -66,7 +67,7 @@ test('owns exactly one revision inventory per English publication group', () => 
 
 test('checkpoints the English Reference root manifest with every English producer', () => {
   const manifest = 'content/en/reference/content-manifest.json';
-  for (const group of ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest']) {
+  for (const group of listContentGroups()) {
     assert.equal(getContentGroup(group).ownedPaths.includes(manifest), true, group);
   }
 });
@@ -89,7 +90,7 @@ test('defines a bounded translation-only landing group', () => {
   assert.deepEqual(landings.forceTranslationPaths, landings.ownedPaths);
   assert.equal(Object.isFrozen(landings.forceTranslationPaths), true);
   for (const group of listContentGroups()) assert.equal(getContentGroup(group).forceTranslationPaths, undefined, group);
-  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest']);
+  assert.deepEqual(listContentGroups(), ['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform']);
 });
 
 test('consumes the Chinese manifest-owned Guides registry contract', () => {

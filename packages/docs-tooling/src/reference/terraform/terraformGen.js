@@ -1,0 +1,329 @@
+'use strict'
+
+// Deterministic generator for the Terraform reference.
+//
+// Input: meta/provider.json, meta/{resources,data-sources}/*.json fragments,
+//        meta/examples/**/*.tf (verbatim HCL) and meta/categories.json.
+// Output per locale: one Markdown page per resource / data source plus the
+//        provider landing page, the terraform sidebar, and one derivation
+//        manifest. Section labels come from a static per-locale dictionary;
+//        pages never store them.
+//
+// The generator is intentionally simpler than the CLI one: one provider, one
+// release track, no titles.json, no ja-JP lane (D8), and the structural schema
+// is a flat tree of attributes and nested blocks rather than a command tree.
+
+const fs = require('node:fs')
+const path = require('node:path')
+const nunjucks = require('nunjucks')
+
+const {
+  LOCALES,
+  LOCALE_ROOTS,
+  SUPPORTED_LOCALES,
+  loadCategories,
+  loadPages,
+  loadTranslations,
+  assertTranslationsComplete,
+  attributeDescription,
+  pageSummary,
+} = require('./terraformFragments')
+const {writeTerraformDerivationManifest} = require('./terraformDerivationManifest')
+
+const META_DIR = path.join(__dirname, 'meta')
+const TEMPLATES_DIR = path.join(__dirname, 'templates')
+const PAGE_TEMPLATE = 'page.md'
+
+const SECTION_LABELS = Object.freeze({
+  en: {
+    example: 'Example Usage',
+    schema: 'Schema',
+    import: 'Import',
+    importIntro: 'Import is supported using the following syntax:',
+    provider: 'Provider',
+    resource: 'Resource',
+    dataSource: 'Data Source',
+  },
+  'zh-CN': {
+    example: '示例',
+    schema: 'Schema',
+    import: '导入',
+    importIntro: '可以使用以下语法导入：',
+    provider: 'Provider',
+    resource: '资源',
+    dataSource: '数据源',
+  },
+})
+
+// Inline requirement markers (2026-12-10 format ruling): Required / Read-only
+// ride at the end of each attribute row; Optional is the unmarked default and
+// no other markers (Sensitive, Deprecated, …) are emitted.
+const MARKER_LABELS = Object.freeze({
+  en: {required: 'Required', readOnly: 'Read-only'},
+  'zh-CN': {required: '必填', readOnly: '只读'},
+})
+
+const TYPE_LABELS = Object.freeze({
+  en: {string: 'String', number: 'Number', bool: 'Boolean', list: 'List', set: 'Set', map: 'Map', attributes: 'Attributes', block: 'Block'},
+  'zh-CN': {string: '字符串', number: '数字', bool: '布尔值', list: '列表', set: '集合', map: '映射', attributes: '属性', block: '块'},
+})
+
+const environment = new nunjucks.Environment(
+  new nunjucks.FileSystemLoader(TEMPLATES_DIR),
+  {autoescape: false, throwOnUndefined: true},
+)
+
+function yamlString(value) {
+  return String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+}
+
+// Upstream MarkdownDescription prose is plain markdown, but the pages are MDX:
+// a bare `{`/`}` starts a JSX expression and fails the build with an acorn
+// error, and upstream sometimes writes multi-line "inline" code spans that MDX
+// cannot parse either. The sanitizer is deterministic and content-preserving:
+// multi-line code spans become fenced blocks (braces inside fences are safe),
+// single-line code spans are preserved verbatim, and every remaining brace is
+// backslash-escaped so it renders literally.
+function mdxSafeText(text) {
+  const protectedBlocks = []
+  const protect = content => {
+    protectedBlocks.push(content)
+    return `\u0000${protectedBlocks.length - 1}\u0000`
+  }
+  return String(text)
+    // Multi-line "inline" spans are unparseable MDX; render them as fenced
+    // blocks (their braces must stay literal, so they are protected below).
+    .replace(/`([^`]*)`/g, (match, content) => (
+      content.includes('\n') ? `\n\`\`\`text\n${content}\n\`\`\`` : match
+    ))
+    .replace(/```[^`\n]*\n[\s\S]*?```/g, protect)
+    .replace(/`[^`\n]*`/g, protect)
+    .replace(/(?<!\\)\{/g, '\\{')
+    .replace(/(?<!\\)\}/g, '\\}')
+    .replace(/\u0000(\d+)\u0000/g, (match, index) => protectedBlocks[Number(index)])
+}
+
+function titleFor(page, locale) {
+  if (page.kind === 'provider') return 'zillizcloud Provider'
+  if (locale === 'en') return page.title
+  const label = page.kind === 'resource' ? SECTION_LABELS['zh-CN'].resource : SECTION_LABELS['zh-CN'].dataSource
+  return `${page.name}（${label}）`
+}
+
+function sectionHeading(level, text, anchor) {
+  return `${'#'.repeat(level)} ${text}\\{#${anchor}}`
+}
+
+function formatElementType(elementType, locale) {
+  const labels = TYPE_LABELS[locale]
+  if (typeof elementType === 'string') return labels[elementType] ?? elementType
+  return `${labels[elementType.type] ?? elementType.type} of ${formatElementType(elementType.elementType, locale)}`
+}
+
+function formatAttributeType(attribute, locale) {
+  const labels = TYPE_LABELS[locale]
+  if (attribute.type === 'object') {
+    let base = attribute.block ? labels.block : labels.attributes
+    if (attribute.nesting && attribute.nesting !== 'single') base = `${base} ${labels[attribute.nesting]}`
+    return base
+  }
+  if (attribute.type === 'list' || attribute.type === 'set' || attribute.type === 'map') {
+    return `${labels[attribute.type]} of ${formatElementType(attribute.elementType, locale)}`
+  }
+  return labels[attribute.type] ?? attribute.type
+}
+
+function hasChildren(attribute) {
+  return (attribute.attributes && attribute.attributes.length > 0) || (attribute.blocks && attribute.blocks.length > 0)
+}
+
+function attributeMarker(attribute, locale) {
+  if (attribute.required) return MARKER_LABELS[locale].required
+  if (!attribute.optional && attribute.computed) return MARKER_LABELS[locale].readOnly
+  return ''
+}
+
+// One indented tree per Schema section (2026-12-10 format ruling): every
+// attribute of a level lives in a single alphabetically sorted list. The row
+// carries only the name, type and the inline Required / Read-only marker; the
+// description is the attribute's child node on its own line (indented one
+// level, every line kept inside the item), and nested attributes indent one
+// level under their parent. No Nested Schema sections, no cross-links.
+function renderAttributeRows(attributes, locale, translations, depth) {
+  const indent = '    '.repeat(depth)
+  return [...attributes]
+    .sort((left, right) => left.name.localeCompare(right.name, 'en'))
+    .map(attribute => {
+      const marker = attributeMarker(attribute, locale)
+      const parts = [`${indent}- \`${attribute.name}\` (${formatAttributeType(attribute, locale)})${marker ? ` **${marker}**` : ''}`]
+      const description = mdxSafeText(attributeDescription(attribute, locale, translations))
+      if (description && description.trim() !== '') {
+        const childIndent = `${indent}    `
+        parts.push(description
+          .split('\n')
+          .map(line => (line.trim() === '' ? '' : `${childIndent}${line}`))
+          .join('\n')
+          .replace(/\n{3,}/g, '\n\n'))
+      }
+      const children = [...(attribute.attributes ?? []), ...(attribute.blocks ?? [])]
+      if (children.length > 0) parts.push(renderAttributeRows(children, locale, translations, depth + 1))
+      return parts.join('\n')
+    })
+    .join('\n')
+}
+
+function renderSchema(page, locale, translations) {
+  const attributes = [...(page.attributes ?? []), ...(page.blocks ?? [])]
+  return `${sectionHeading(2, SECTION_LABELS[locale].schema, 'schema')}\n\n${renderAttributeRows(attributes, locale, translations, 0)}`
+}
+
+function codeBlock(language, content) {
+  return ['```' + language, content, '```'].join('\n')
+}
+
+function renderBody(page, locale, translations) {
+  const sections = []
+  if (page.exampleCode) {
+    sections.push(`${sectionHeading(2, SECTION_LABELS[locale].example, 'example-usage')}\n\n${codeBlock(page.example.language, page.exampleCode)}`)
+  }
+  sections.push(renderSchema(page, locale, translations))
+  if (page.import) {
+    sections.push(`${sectionHeading(2, SECTION_LABELS[locale].import, 'import')}\n\n${SECTION_LABELS[locale].importIntro}\n\n${codeBlock(page.import.language, page.import.code)}`)
+  }
+  return sections.join('\n\n')
+}
+
+function frontMatterDescription(summary) {
+  const first = summary.split(/\n{2,}/)[0].replace(/\s+/g, ' ').trim()
+  return `${first} | Cloud`
+}
+
+function renderPage(page, locale, translations) {
+  if (!SUPPORTED_LOCALES.includes(locale)) throw new Error(`TERRAFORM_GEN_LOCALE_INVALID: ${locale}`)
+  const summary = mdxSafeText(pageSummary(page, locale, translations))
+  const h1 = titleFor(page, locale)
+  return environment.render(PAGE_TEMPLATE, {
+    title: yamlString(`${h1} | Cloud`),
+    slug: page.slug,
+    sidebarLabel: yamlString(page.name),
+    beta: page.lifecycle.beta,
+    addedSince: page.lifecycle.addedSince === false ? false : page.lifecycle.addedSince,
+    description: yamlString(frontMatterDescription(summary)),
+    order: page.order,
+    h1,
+    summary,
+    body: renderBody(page, locale, translations),
+  })
+}
+
+function renderSidebar(categories, pages, locale) {
+  if (!['en', 'zh-CN'].includes(locale)) throw new Error(`TERRAFORM_GEN_SIDEBAR_LOCALE: ${locale}`)
+  // Docusaurus keys sidebar translations by the item label, and resource vs
+  // data source names collide for six pages (cluster, project, partitions, ...).
+  // The explicit `key` attributes keep every translation key unique while the
+  // visible labels stay the upstream type names, mirroring the CLI sidebar.
+  const items = [{
+    type: 'doc',
+    id: categories.landing.documentId,
+    label: categories.landing.labels[locale] ?? categories.landing.labels.en,
+    key: `doc:${categories.landing.documentId}`,
+  }]
+  for (const category of categories.categories) {
+    const kind = category.dir === 'resources' ? 'resource' : 'data-source'
+    const docs = pages
+      .filter(page => page.kind === kind)
+      .sort((left, right) => left.order - right.order)
+      .map(page => ({
+        type: 'doc',
+        id: `terraform/${page.file.replace(/\.md$/u, '')}`,
+        label: page.name,
+        key: `doc:terraform/${page.file.replace(/\.md$/u, '')}`,
+      }))
+    items.push({
+      type: 'category',
+      label: category.labels[locale] ?? category.labels.en,
+      key: `category:terraform/${category.dir}`,
+      items: docs,
+    })
+  }
+  return `module.exports = ${JSON.stringify(items, null, 2)}\n`
+}
+
+function generateReference(options) {
+  const {
+    outputRoot,
+    fragmentRoot = META_DIR,
+    categoriesPath = path.join(META_DIR, 'categories.json'),
+    locales = LOCALES,
+    localeRoots = LOCALE_ROOTS,
+    sidebarLocales = locales,
+    toolingSha,
+    generatedAt,
+    writeManifests = true,
+  } = options
+  if (!outputRoot) throw new Error('TERRAFORM_GEN_OUTPUT_ROOT_REQUIRED: pass outputRoot')
+  const {pages} = loadPages(fragmentRoot)
+  const categories = loadCategories(categoriesPath)
+  for (const category of categories.categories) {
+    const kind = category.dir === 'resources' ? 'resource' : 'data-source'
+    if (!pages.some(page => page.kind === kind)) throw new Error(`TERRAFORM_GEN_CATEGORY_EMPTY: ${category.dir}`)
+  }
+  for (const locale of locales) {
+    if (!Object.hasOwn(localeRoots, locale)) throw new Error(`TERRAFORM_GEN_LOCALE_ROOT_MISSING: ${locale}`)
+  }
+  const translationsByLocale = {}
+  for (const locale of locales) {
+    if (locale === 'en') {
+      translationsByLocale[locale] = null
+      continue
+    }
+    const translations = loadTranslations(fragmentRoot, locale)
+    assertTranslationsComplete(pages, translations, locale)
+    translationsByLocale[locale] = translations
+  }
+
+  const files = []
+  for (const locale of locales) {
+    const root = path.join(outputRoot, localeRoots[locale])
+    for (const page of pages) {
+      const target = path.join(root, page.file)
+      fs.mkdirSync(path.dirname(target), {recursive: true})
+      fs.writeFileSync(target, renderPage(page, locale, translationsByLocale[locale]))
+      files.push(target)
+    }
+  }
+
+  const sidebars = {}
+  for (const locale of sidebarLocales) {
+    const target = path.join(outputRoot, 'generated', locale, 'sidebars', 'terraform.sidebar.js')
+    fs.mkdirSync(path.dirname(target), {recursive: true})
+    fs.writeFileSync(target, renderSidebar(categories, pages, locale))
+    sidebars[locale] = target
+  }
+
+  const manifests = {}
+  if (writeManifests) {
+    for (const locale of locales) {
+      const target = path.join(outputRoot, 'generated', locale, 'manifests', 'terraform-derivation.json')
+      writeTerraformDerivationManifest({fragmentRoot, locale, toolingSha, generatedAt, outputPath: target})
+      manifests[locale] = target
+    }
+  }
+
+  return {files, sidebars, manifests, pages, categories}
+}
+
+module.exports = {
+  MARKER_LABELS,
+  SECTION_LABELS,
+  TYPE_LABELS,
+  attributeMarker,
+  formatAttributeType,
+  generateReference,
+  renderAttributeRows,
+  renderBody,
+  renderPage,
+  renderSchema,
+  renderSidebar,
+  titleFor,
+}

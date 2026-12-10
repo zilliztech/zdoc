@@ -27,6 +27,7 @@ const sidebars: SidebarsConfig = {
   rustSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/rust.sidebar'), tryResolve('../../../../../sidebar-overrides/en/rust.json')),
   // REST API reference sidebar — generated from Apifox specifications
   restfulSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/restful.sidebar'), tryResolve('../../../../../sidebar-overrides/en/restful.json')),
+  terraformSidebar: applyOverrides(tryRequire('../../../../../generated/en/sidebars/terraform.sidebar'), tryResolve('../../../../../sidebar-overrides/en/terraform.json')),
 };
 
 export default sidebars;

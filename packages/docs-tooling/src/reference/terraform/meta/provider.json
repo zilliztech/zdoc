@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "provider",
+  "name": "zillizcloud",
+  "title": "zillizcloud Provider",
+  "slug": "/terraform",
+  "file": "index.md",
+  "order": 0,
+  "summary": "The Zilliz Cloud provider manages Zilliz Cloud projects, clusters, databases, collections, indexes, users and access control through Terraform.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "api_key",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": true,
+      "deprecated": false,
+      "description": "Zilliz Cloud API Key"
+    },
+    {
+      "name": "burst",
+      "type": "number",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The maximum burst for throttle. Defaults to 10."
+    },
+    {
+      "name": "host_address",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Zilliz Cloud Host Address"
+    },
+    {
+      "name": "qps",
+      "type": "number",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The maximum queries per second (QPS) to the Zilliz Cloud API for each resource. Defaults to 10.0."
+    },
+    {
+      "name": "region_id",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Zilliz Cloud Region Id"
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/provider/provider.tf"
+  }
+}

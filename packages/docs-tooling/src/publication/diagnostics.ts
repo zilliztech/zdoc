@@ -25,7 +25,7 @@ const NullableString = z.string().nullable();
 
 const SourceIdentityEntrySchema = z.object({
   key: z.string().min(1),
-  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'local', 'shared']),
+  sourceType: z.enum(['wiki', 'drive', 'onePager', 'rest', 'cli', 'terraform', 'local', 'shared']),
   lifecycle: z.enum(['active', 'fallback', 'retired', 'translation']),
   root: NullableString,
   base: NullableString,
@@ -186,6 +186,7 @@ export function publicationOwnedTargets(site: SiteId, publication: PublicationId
     ...localizedRestTargets(site, publication).map(target => target.outputDir),
     ...restDerivationManifestTargets(site, publication).map(target => target.manifestPath),
     ...cliDerivationManifestTargets(site, publication).map(target => target.manifestPath),
+    ...terraformDerivationManifestTargets(site, publication).map(target => target.manifestPath),
     ...(publication.preservedPaths ?? []),
     ...(publication.retiredPaths ?? []).map(retiredPath => `content/${site}/${retiredPath}`),
   ].sort((left, right) => left.localeCompare(right, 'en')));
@@ -208,6 +209,18 @@ export function cliDerivationManifestTargets(site: SiteId, publication: Publicat
   return Object.freeze(locales.map(locale => Object.freeze({
     locale: locale as 'en' | 'zh-CN' | 'ja-JP',
     manifestPath: `generated/${locale}/manifests/cli-derivation.json`,
+  })));
+}
+
+// The Terraform reference ships English first (Terraform P0). ja-JP stays
+// deferred (D8) and zh-CN joins when its publication is enabled, so the locale
+// set is derived from the publishing site rather than the REST/CLI pattern.
+export function terraformDerivationManifestTargets(site: SiteId, publication: PublicationIdentityInput): readonly Readonly<{locale: 'en' | 'zh-CN' | 'ja-JP'; manifestPath: string}>[] {
+  if (!publication.sidebarPath.endsWith('/terraform.sidebar.js')) return Object.freeze([]);
+  const locales = site === 'en' ? ['en'] : [site];
+  return Object.freeze(locales.map(locale => Object.freeze({
+    locale: locale as 'en' | 'zh-CN' | 'ja-JP',
+    manifestPath: `generated/${locale}/manifests/terraform-derivation.json`,
   })));
 }
 

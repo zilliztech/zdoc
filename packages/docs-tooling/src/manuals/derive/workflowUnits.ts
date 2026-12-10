@@ -20,8 +20,23 @@ function referenceManuals() {
 function commitMessage(group: string, referenceKind: string | undefined): string {
   if (referenceKind === 'cli') return `docs(${group}): publish CLI reference`;
   if (referenceKind === 'restful') return `docs(${group}): publish REST reference`;
+  if (referenceKind === 'terraform') return `docs(${group}): publish Terraform reference`;
   if (referenceKind) return `docs(${group}): publish SDK reference`;
   return `docs(${group}): publish fetched content`;
+}
+
+/** Localized sites a reference manual publishes beyond English. An empty array
+ * is the English-only declaration (Terraform P0); every derivation below must
+ * skip that manual so translation, landing reconciliation and zh sidebars do
+ * not expect outputs that were never published. */
+function manualSites(manual: ReturnType<typeof referenceManuals>[number]): readonly ('zh-CN' | 'ja-JP')[] {
+  return manual.presentation!.localizedSites ?? ['zh-CN', 'ja-JP'];
+}
+
+function referenceManual(id: string): ReturnType<typeof referenceManuals>[number] {
+  const manual = referenceManuals().find(candidate => candidate.id === id);
+  if (!manual) throw new Error(`Unknown reference manual: ${id}`);
+  return manual;
 }
 
 // Stable business ordering for the English source fetch units, derived from
@@ -45,6 +60,7 @@ export function sdkCliGroupIds(): readonly string[] {
   return Object.freeze(
     referenceManuals()
       .filter((manual) => manual.presentation!.referenceKind !== 'restful')
+      .filter((manual) => manualSites(manual).includes('zh-CN'))
       .map((manual) => manual.id),
   );
 }
@@ -150,6 +166,7 @@ export function referenceLandingSidebars(): readonly string[] {
   return Object.freeze(
     referenceManuals()
       .filter((manual) => manual.presentation!.referenceKind !== 'restful')
+      .filter((manual) => manualSites(manual).length > 0)
       .map((manual) => manual.presentation!.sidebar),
   );
 }
@@ -168,12 +185,14 @@ export function referenceSidebarsByGroup(): Readonly<Record<string, readonly str
 // ja-JP and zh-CN-reference (the REST reference is spec-generated).
 export const TRANSLATION_UNIT_ORDER = Object.freeze([
   'translation/ja-JP/guides',
-  ...sdkGroupIds().flatMap((id) => (
-    id === 'rest' || id === 'cli' ? [] : [
-      `translation/ja-JP/${id}`,
-      `translation/zh-CN-reference/${id}`,
-    ]
-  )),
+  ...sdkGroupIds().flatMap((id) => {
+    if (id === 'rest' || id === 'cli') return [];
+    const sites = manualSites(referenceManual(id));
+    return [
+      ...(sites.includes('ja-JP') ? [`translation/ja-JP/${id}`] : []),
+      ...(sites.includes('zh-CN') ? [`translation/zh-CN-reference/${id}`] : []),
+    ];
+  }),
   'translation/ja-JP/reference-landings',
   'translation/zh-CN-reference/reference-landings',
 ]) as readonly string[];
@@ -182,16 +201,19 @@ export const TRANSLATION_UNIT_ORDER = Object.freeze([
 // kept as a distinct order to preserve that display behavior.
 export const MONITOR_TRANSLATION_UNIT_ORDER = Object.freeze([
   'translation/ja-JP/guides',
-  ...sdkGroupIds().flatMap((id) => [
-    `translation/ja-JP/${id}`,
-    `translation/zh-CN-reference/${id}`,
-  ]),
+  ...sdkGroupIds().flatMap((id) => {
+    const sites = manualSites(referenceManual(id));
+    return [
+      ...(sites.includes('ja-JP') ? [`translation/ja-JP/${id}`] : []),
+      ...(sites.includes('zh-CN') ? [`translation/zh-CN-reference/${id}`] : []),
+    ];
+  }),
   'translation/ja-JP/reference-landings',
   'translation/zh-CN-reference/reference-landings',
 ]) as readonly string[];
 
 export function translationSelectedGroups(): readonly string[] {
-  return Object.freeze(['all', 'guides', ...sdkGroupIds(), 'reference-landings']);
+  return Object.freeze(['all', 'guides', ...sdkGroupIds().filter((id) => manualSites(referenceManual(id)).length > 0), 'reference-landings']);
 }
 
 export function translationGroupLabels(): Readonly<Record<string, string>> {
@@ -235,6 +257,7 @@ export function referenceLandingsEn(): readonly string[] {
     'content/en/guides/tutorials/home.md',
     ...referenceManuals()
       .filter((manual) => manual.presentation!.referenceKind !== 'restful')
+      .filter((manual) => manualSites(manual).length > 0)
       .map((manual) => `content/en/reference/${manual.presentation!.documentIdPrefix}/${manual.presentation!.landingPage.split('/').at(-1)}`),
   ]);
 }
@@ -242,17 +265,19 @@ export function referenceLandingsEn(): readonly string[] {
 export function referenceLandingsZhCn(): readonly string[] {
   return Object.freeze([
     'content/zh-CN/guides/tutorials/home.md',
-    ...referenceManuals().filter((manual) => manual.presentation!.referenceKind !== 'restful').map((manual) => {
-      return `content/zh-CN/reference/${manual.presentation!.documentIdPrefix}/${manual.presentation!.landingPage.split('/').at(-1)}`;
-    }),
+    ...referenceManuals()
+      .filter((manual) => manual.presentation!.referenceKind !== 'restful')
+      .filter((manual) => manualSites(manual).includes('zh-CN'))
+      .map((manual) => `content/zh-CN/reference/${manual.presentation!.documentIdPrefix}/${manual.presentation!.landingPage.split('/').at(-1)}`),
   ]);
 }
 
 export function reconciliationTargetGroups(): Readonly<Record<string, readonly string[]>> {
   const sdk = sdkGroupIds();
+  const withSite = (site: 'zh-CN' | 'ja-JP') => sdk.filter((id) => manualSites(referenceManual(id)).includes(site));
   return Object.freeze({
-    'ja-JP': Object.freeze(['guides', ...sdk, 'reference-landings']),
-    'zh-CN-reference': Object.freeze([...sdk, 'reference-landings']),
+    'ja-JP': Object.freeze(['guides', ...withSite('ja-JP'), 'reference-landings']),
+    'zh-CN-reference': Object.freeze([...withSite('zh-CN'), 'reference-landings']),
   });
 }
 

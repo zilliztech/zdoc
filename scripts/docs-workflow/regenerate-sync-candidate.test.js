@@ -13,6 +13,7 @@ const {
   RECONCILE_COMMIT_SUBJECT,
   RECONCILE_DERIVED_PATHS,
   REST_DERIVED_PATHS,
+  TERRAFORM_DERIVED_PATHS,
   regenerateSyncCandidate,
 } = require('./regenerate-sync-candidate');
 
@@ -111,6 +112,11 @@ function fakeRunner(root, {pagesChange = true, inventoryChanges = true, extraWri
         write(root, 'generated/en/manifests/cli-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
         write(root, 'generated/ja-JP/manifests/cli-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
       }
+      if (isStage(step, 'en', 'publish', 'terraform')) {
+        if (pagesChange) write(root, 'content/en/reference/terraform/resources/zillizcloud_cluster.md', 'terraform page\n');
+        write(root, 'generated/en/manifests/terraform-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
+        write(root, 'generated/en/sidebars/terraform.sidebar.js', 'module.exports = [];\n');
+      }
       if (isStage(step, 'zh-CN', 'publish', 'cli')) {
         if (pagesChange) {
           write(root, 'content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'cli zh page\n');
@@ -141,7 +147,7 @@ test('regenerates REST outputs into the amended merge commit and reconciles refe
   const result = regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run});
 
   const lines = commandLines(runner.calls);
-  assert.deepEqual(lines.slice(0, 12), [
+  assert.deepEqual(lines.slice(0, 15), [
     'pnpm docs-tooling publish-group --site en --group rest --stage fetch',
     'pnpm docs-tooling publish-group --site en --group rest --stage validate',
     'pnpm docs-tooling publish-group --site en --group rest --stage publish',
@@ -154,11 +160,14 @@ test('regenerates REST outputs into the amended merge commit and reconciles refe
     'pnpm docs-tooling publish-group --site zh-CN --group cli --stage fetch',
     'pnpm docs-tooling publish-group --site zh-CN --group cli --stage validate',
     'pnpm docs-tooling publish-group --site zh-CN --group cli --stage publish',
+    'pnpm docs-tooling publish-group --site en --group terraform --stage fetch',
+    'pnpm docs-tooling publish-group --site en --group terraform --stage validate',
+    'pnpm docs-tooling publish-group --site en --group terraform --stage publish',
   ]);
-  assert.equal(lines[12], `pnpm docs-tooling reference-manifest --source content/en/reference --target content/zh-CN/reference --source-commit ${result.restCandidateSha} --write`);
-  assert.deepEqual(lines.slice(13), ['pnpm generate:localization-input-inventory', 'pnpm check:localization-input-inventory']);
-  for (const call of runner.calls.slice(0, 12)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, tooling);
-  for (const call of runner.calls.slice(12)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, undefined);
+  assert.equal(lines[15], `pnpm docs-tooling reference-manifest --source content/en/reference --target content/zh-CN/reference --source-commit ${result.restCandidateSha} --write`);
+  assert.deepEqual(lines.slice(16), ['pnpm generate:localization-input-inventory', 'pnpm check:localization-input-inventory']);
+  for (const call of runner.calls.slice(0, 15)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, tooling);
+  for (const call of runner.calls.slice(15)) assert.equal(call.env.ZDOC_REST_TOOLING_SHA, undefined);
 
   assert.equal(result.mergeSha, merge);
   assert.notEqual(result.restCandidateSha, merge);
@@ -177,7 +186,7 @@ test('regenerates REST outputs into the amended merge commit and reconciles refe
     [INVENTORY, EN_REFERENCE_MANIFEST, ZH_REFERENCE_MANIFEST].sort(),
   );
   const restDiff = git(root, 'diff', '--name-only', `${dev}..${result.restCandidateSha}`).split('\n').sort();
-  assert.deepEqual(restDiff, [FRAGMENT, EN_PAGE, EN_NEW_PAGE, JA_PAGE, ...REST_MANIFESTS, 'content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/zh-CN/sidebars/cli.sidebar.js'].sort());
+  assert.deepEqual(restDiff, [FRAGMENT, EN_PAGE, EN_NEW_PAGE, JA_PAGE, ...REST_MANIFESTS, 'content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/zh-CN/sidebars/cli.sidebar.js', 'content/en/reference/terraform/resources/zillizcloud_cluster.md', 'generated/en/manifests/terraform-derivation.json', 'generated/en/sidebars/terraform.sidebar.js'].sort());
   assert.equal(git(root, 'status', '--porcelain', '--untracked-files=all'), '');
   assert.equal(fs.readFileSync(path.join(root, PRESERVED_PAGE), 'utf8'), 'preserved landing\n');
 
@@ -198,7 +207,7 @@ test('skips reference reconciliation and the child commit when only derivation m
   assert.deepEqual(result.reconcileChanges, []);
   assert.equal(result.candidateSha, result.restCandidateSha);
   assert.deepEqual(git(root, 'rev-list', '--parents', '-n', '1', result.candidateSha).split(' ').slice(1).sort(), [dev, tooling].sort());
-  assert.deepEqual(result.restChanges, [...REST_MANIFESTS, 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json'].sort());
+  assert.deepEqual(result.restChanges, [...REST_MANIFESTS, 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/en/manifests/terraform-derivation.json', 'generated/en/sidebars/terraform.sidebar.js'].sort());
   verifySyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, candidateSha: result.candidateSha, contract});
 });
 
@@ -250,7 +259,7 @@ test('requires the contract to declare every supported candidate-derived path an
 });
 
 test('phase path sets partition the contract exactly', () => {
-  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
+  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
   assert.deepEqual(phases, [...contract.candidateDerivedPaths].sort());
   assert.equal(new Set(phases).size, phases.length);
 });

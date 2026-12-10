@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "resource",
+  "name": "zillizcloud_cluster_load_balancer_security_groups",
+  "title": "zillizcloud_cluster_load_balancer_security_groups (Resource)",
+  "slug": "/terraform/resources/zillizcloud_cluster_load_balancer_security_groups",
+  "file": "resources/zillizcloud_cluster_load_balancer_security_groups.md",
+  "order": 8,
+  "summary": "Manages the load balancer security groups for a Zilliz Cloud cluster.\nThis resource allows you to associate security groups with the load balancer of a specific cluster. This provides network-level security control for cluster access.\nTypical use case: Configure network access controls and security boundaries for cluster load balancers in cloud environments.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "cluster_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the cluster to associate security groups with.\n\nYou can obtain this value from the output of the `zillizcloud_cluster` resource, for example:\n`zillizcloud_cluster.example.id`\n\n**Example:**\n`in01-1234567890abcdef`\n\n> **Note:** Changing this value will force recreation of the resource."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the cluster load balancer security groups."
+    },
+    {
+      "name": "security_group_ids",
+      "type": "set",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "A set of security group IDs to associate with the load balancer of the cluster.\n\n**Example:**\n`[\"sg-1234567890abcdef0\"]`\n\n> **Note:** The security groups must exist in the same VPC as the cluster and be accessible to the Zilliz Cloud service.",
+      "elementType": "string"
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/resources/zillizcloud_cluster_load_balancer_security_groups.tf"
+  }
+}
