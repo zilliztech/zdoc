@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "5f9e8022d1705416ea22c54e1d499489870b8bd3",
+  "sourceCommit": "73596f963052d5ee0da0fd312fb3de842dd4b0c6",
   "records": [
     {
       "manual": "cli",
@@ -7295,27 +7295,27 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/alias-operations-v2/alter-alias-v2.mdx",
-      "sourceHash": "cd51ad1cc59073c28b12bbf6274e538d92f3ba7ca1fea0fad3abed18cb580d4b"
+      "sourceHash": "00ba5b8fb7da22b01457a6e526516a40c89b4ddc1a6c24cad61bf5570eaf49d8"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/alias-operations-v2/create-alias-v2.mdx",
-      "sourceHash": "fb8f7f05dfbb9fbe8728bc87837543b750090defb6ca1029c77e27d8cc95acc5"
+      "sourceHash": "8dd26df977d8b875f2992421605218ee7a648549e2cba7b4cdc4e5e60e8c4b30"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/alias-operations-v2/describe-alias-v2.mdx",
-      "sourceHash": "a0bd7bb1f420fb6b9e27c4462236e25d2b101a3d9f36679afd2071b1f75f0715"
+      "sourceHash": "134dd3d339c6c71bd071eec832c6411fab4e1cf7d6e54a7d7ffb28e7ca68b118"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/alias-operations-v2/drop-alias-v2.mdx",
-      "sourceHash": "fca8213fb168fb6799b966a2c1ae9884da691f35c6673e93f90214b19d6dda68"
+      "sourceHash": "c797e277ffca6d2ef8aba5df680f21b50907c1bd6b90f3453c00f9d010a72862"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/alias-operations-v2/list-aliases-v2.mdx",
-      "sourceHash": "1311b4deec23fe4697464873fd05883c3ff673c82e4f24087f437bcad50b9af3"
+      "sourceHash": "f8a1474668736b935f766b56331cb83e286318e286e3f90a9621d0802b4496f4"
     },
     {
       "manual": "rest",
@@ -7430,7 +7430,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/alter-collection-properties-v2.mdx",
-      "sourceHash": "0c0777b65d562f700c0db0b55f0313ba94298fc06e55b8b8fdaf30e7f7bae40b"
+      "sourceHash": "3a447409532cd2b83611c8ef7ad3644c3cd0203b68580fca08a47a886a90d6a5"
     },
     {
       "manual": "rest",
@@ -7455,17 +7455,17 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/create-collection-v2.mdx",
-      "sourceHash": "7e982e8935ffd0b033c2c33c8a31f79715643ac63539b65cda9c7b2cc4c70534"
+      "sourceHash": "fdcbaa34f6d2810eaa9f64c9b162e538e39e320350e40b074d85225d8e330f15"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/describe-collection-v2.mdx",
-      "sourceHash": "afda244a286d3f6f45c0649e79ca8bc14bac8baa8d01f9440ede3d0b562dc1ff"
+      "sourceHash": "6ff73e6724fceb6e9c281e5457508fc3d34170202170bc7f4c9199a53082a4ba"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/describe-external-collection-refresh-job-v2.mdx",
-      "sourceHash": "8233dfc572b52c7fabc01d531b9b7f54098c448e9ca132336a8e09325b27233f"
+      "sourceHash": "112cc6f085f984011253a427052bcd36cfe16af8aee29c84df18ab650b7d5165"
     },
     {
       "manual": "rest",
@@ -7480,7 +7480,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/drop-collection-v2.mdx",
-      "sourceHash": "08ca416da8372086010dba45dc653580bf6e54a12246611999a4ff3e9288ad07"
+      "sourceHash": "f17a7d59ea923e41a37c2db2f131d50332dff6bb79da67562990b7c2c1b44898"
     },
     {
       "manual": "rest",
@@ -7505,7 +7505,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/get-collection-stats-v2.mdx",
-      "sourceHash": "e4fd41fa6d4887f943336ae1c8b3b4c15a0584049a090710e3d6f11cadba7022"
+      "sourceHash": "e84cf66a4a8493e8dd6ae33b1fab82c432f880d163cde82af704b954eba90d01"
     },
     {
       "manual": "rest",
@@ -7515,17 +7515,17 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/has-collection-v2.mdx",
-      "sourceHash": "eb0986edc62cb692da7079367641407c9a8d88033a63adbce3bf1e184956f0a9"
+      "sourceHash": "4a31f754305a04304dde28da9c4ab05bd7b3cdac1f35a247093e0b7a8617f74a"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/list-collections-v2.mdx",
-      "sourceHash": "9ff08ea74c72d891579a5f7ce08fdb84ecd9f269a5402f5620706781bea4856e"
+      "sourceHash": "e8100e742d930fa95b7dba842c3aea6a4786b09f9c647681554ca77c0e185616"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/list-external-collection-refresh-jobs-v2.mdx",
-      "sourceHash": "f92cf425057821c1a70218e32f304d8a6853b324d1accdd0ef218fcf806197a9"
+      "sourceHash": "e2a5679c5e064e67d847b72d0db939e29aa1b2d99f39a8e60d4c6f5ca4faeb76"
     },
     {
       "manual": "rest",
@@ -7535,7 +7535,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/refresh-external-collection-v2.mdx",
-      "sourceHash": "427a8bf3d9a80fb928229cade7bbd7e4522f88a90c377012f45c81204d52ef6f"
+      "sourceHash": "0294e4c8be6fffcda736c148424df849ab8d2b7a3d8cd347e3f540e81829164a"
     },
     {
       "manual": "rest",
@@ -7550,17 +7550,17 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/rename-collection-v2.mdx",
-      "sourceHash": "304c09a1da5cba6d0613db68bb334dd3e01a9eaff6d6d2bed16279ea14f2c2d2"
+      "sourceHash": "cfa256efa088736f28220b41d93ee6676b8a7c8699f1fc4faf152fd036eb1127"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/run-analyzer-v2.mdx",
-      "sourceHash": "c8775c29f4a84ae8c20e2a4effcf2bddd3da19a8ef922c680ceeff4281d9dfea"
+      "sourceHash": "66c65d4fb8903e35794355d2b8fbd69b83b9115afb232ed33f18a102a682a1f4"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/truncate-collection-v2.mdx",
-      "sourceHash": "b7d29764984e2901e9596fb95fa7cd91fb8c4408e951430156b72dd2e6003980"
+      "sourceHash": "d9eff2ecd3c5d694e9e003bf15653492e94974722662b2b45921c6347c5dd1cc"
     },
     {
       "manual": "rest",
@@ -7570,17 +7570,17 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/alter-database-properties-compatibility-alias-v2.mdx",
-      "sourceHash": "abab167433d1629fa961f9f7f0994cd68d2767aac37c8e3a65b78bd4e86bf3e1"
+      "sourceHash": "05b60c738b2a42b7bb1b291430e366796ccc0aaf904d5b15c816992b432b89b4"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/alter-database-properties-v2.mdx",
-      "sourceHash": "f319b740ff43c8976ec97f4816c359939b98233ce316cae87e1e50feff07be5d"
+      "sourceHash": "a9c118c024307c14ea503ebadf8d64a5d391457d91188ff02d0038d2fce1efc0"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/create-database-v2.mdx",
-      "sourceHash": "9ee43969fb98f0124dd40e85a7c9cb16973329d76650bb62dcb568faa9567566"
+      "sourceHash": "c2c2c2b64bc66e114d45338e334c7ff76c4f324b84efcd90d3f579b033cf4816"
     },
     {
       "manual": "rest",
@@ -7590,37 +7590,37 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/describe-database-v2.mdx",
-      "sourceHash": "b25ce61e005abe9ca136320a4df3b4351a311d4162222c3165d0d9e11ae373e7"
+      "sourceHash": "4b249e7477281632b3405b0e89045aaddacc8087f3bda0543bc34eef1254d39a"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/drop-database-properties-v2.mdx",
-      "sourceHash": "c7aa459a58c92b709f434965de4bbe68e02f32895ef6d5b1047bc3dcf6b6a406"
+      "sourceHash": "c7dd12097188f6532a39f7bb766559be6f10ad0d9da4154605aadee724b3544e"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/drop-database-v2.mdx",
-      "sourceHash": "61f2832336b5d59455aa2bdfe05aa70c1b178ebc977d08c41cd8a23e2e630e56"
+      "sourceHash": "ab7706ee783635f5cd3b04fc9734edfe86a187e5338b198bb6818072dd76c858"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/list-databases-v2.mdx",
-      "sourceHash": "3f531c656262dcca827cbe8d8fe276d231114f9de64927b39bf2822d34bdb3db"
+      "sourceHash": "15bdf4a5dc3cf9b5bc086b01d6087d71b93b2c48eb0427c64a98bddeb603711b"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/index-operations-v2/alter-index-properties-v2.mdx",
-      "sourceHash": "f14eb486989761cab5f8a49076751531d73bbb7caf594b752be0a8577907717e"
+      "sourceHash": "89b06287bc71f413b7ebb26705284696324adb344dddbdc8e806b2cee66a5026"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/index-operations-v2/create-index-v2.mdx",
-      "sourceHash": "5a47e37b2daae66c551a52ac91c02435eb6d4d00b5050df84315472e7f3eeaba"
+      "sourceHash": "3ee67e8e6a95cb69b0d34e7994df25002ba648b03513e6bc3c349944c446fcda"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/index-operations-v2/describe-index-v2.mdx",
-      "sourceHash": "048378d6f4739395d001b2f7a3e0f6e8f85016cfe6cd7f18ab333227dd71e0c9"
+      "sourceHash": "5438b90531bef11ee1803c4a5bd5583a2e34e7493735012ed7f1cec600ae06da"
     },
     {
       "manual": "rest",
@@ -7640,7 +7640,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/index-operations-v2/list-indexes-v2.mdx",
-      "sourceHash": "152b03f66a83291c0326f372dced8b18658cbc23186825366c87561b85e4153e"
+      "sourceHash": "3daf9638d4101be9293b4836a7fa98b124e00a356e0116764e5286385e723236"
     },
     {
       "manual": "rest",
@@ -7760,22 +7760,22 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/snapshot-operations-v2/export-snapshot-v2.mdx",
-      "sourceHash": "ddacfbf81e52edc0b47ceeb07efe472a89ecd5af73b5e062d8ad3b6aff589b67"
+      "sourceHash": "f1a27a303594e52d0f59a56c72a6e0af0ce0d67d8b688d256fb080b751f7b929"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/snapshot-operations-v2/get-restore-snapshot-job-state-v2.mdx",
-      "sourceHash": "f95e0f2a64799ebaf906b7a7e706f384c658bc43110ff39d96576bd9d70e4a08"
+      "sourceHash": "95ebf030c04bb4f27f2a909a218ee6415d37a4ccd6b273abe0a9c54eb2996256"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/snapshot-operations-v2/list-restore-snapshot-jobs-v2.mdx",
-      "sourceHash": "9d68d2aa01f2f374bea5ac2b3b963bb4fdc9125e3993ec3818f8f4c8072c9fff"
+      "sourceHash": "1dd4151e94ab77a8dae5ca955c4a3da188bde57aed2ab227de8f24daea64c8ff"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/snapshot-operations-v2/restore-external-snapshot-v2.mdx",
-      "sourceHash": "1fc292e1488c6b766d02348ccb8d0497f8216a97fe7c4fbd6c18ea0657b749de"
+      "sourceHash": "43ff6842e593f32a20f6e95588e45a88e916eb67407d168c7089a514cec15647"
     },
     {
       "manual": "rest",
@@ -7790,12 +7790,12 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/vector-operations-v2/get-v2.mdx",
-      "sourceHash": "a88150d43ec9239cc18811a7068906ee5fee05bc5ceb92f7aaa33a52ee304184"
+      "sourceHash": "11e3939dd757aa309ead766aeecc6a20824384d2acf9ad20779010da3e24920e"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/vector-operations-v2/hybrid-search-v2.mdx",
-      "sourceHash": "b9c66fe958e78944f20f7753141b16e576c10a334e6212e21221acf1a6ad0900"
+      "sourceHash": "40ca2072c70bd4fb1cff8155ff893cd2a1885b3471494763f455f997e05847e9"
     },
     {
       "manual": "rest",
@@ -7805,12 +7805,12 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/vector-operations-v2/query-v2.mdx",
-      "sourceHash": "68aebb92026a9b40adfef94cd11f81941f0fcca86cbd3c3a3a9979a4e8dabbdc"
+      "sourceHash": "590fd8923670e379adaf311a6a1749d2005f2a966d1d39ebb193fc4e64ad2d0c"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/vector-operations-v2/search-v2.mdx",
-      "sourceHash": "d42d5a1786c0a00b521e1045b94ad3c9fdb5d0b285e4e8551844694353ecd8b6"
+      "sourceHash": "dded5ff7ec359bf714cf01dee5298db2650d0dc26dbf9064f19a65624dc3f084"
     },
     {
       "manual": "rest",
@@ -8591,6 +8591,241 @@
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/rust.md",
       "sourceHash": "58832a113381054f71d2376130b9af8aec3e61c0f94cc4e3f2eb7bb898c7aaaa"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_aliases.md",
+      "sourceHash": "1cd1e844c948c0f900bd66ba3bd97cf210eaf9bfc34db0e15f2827ad229fc54b"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_byoc_i_project_settings.md",
+      "sourceHash": "16633741f6d64367fa7d3716cf19053b4b2d0602a1397f28fea9b6366dfe0fc2"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_byoc_vpc_endpoint_service.md",
+      "sourceHash": "0c5f53a4803c91dda9c1bff5dea6e474667bc49994dfb3baccc5f83d0090609a"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_cloud_providers.md",
+      "sourceHash": "a17732a13fb5ca0d39365fece7b0d4e1c908130a54d3f5faf98ae5039c5bc82f"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_cluster.md",
+      "sourceHash": "65116b6d7fd7ab495db7e25f594f3587c4ff0e51e3317b4a690d3aa9768e60fe"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_cluster_versions.md",
+      "sourceHash": "873fcfd6a9e945ba23117bd1efe0648a116e9103ebc30b9eb495b19c0d673eaa"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_clusters.md",
+      "sourceHash": "c06ad28bdd8e0df655f9a1862f3287cf94c629316731f4869a0a65a8c2f80e21"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_collections.md",
+      "sourceHash": "d359329bd1ffb9e9a13f6a368906d8fda8907880e317ae0160d3a4748722a815"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_databases.md",
+      "sourceHash": "438b1ac67edae948e6d2f2418eb8cdf11b2d4c9edd83d27f2bedd98192d6f4a7"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_external_id.md",
+      "sourceHash": "7ccb0cb560f5ebe4bdb336be59cc8c3f0de9963a187c85ee3ff5d964b7c936e7"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_gcp_service_account.md",
+      "sourceHash": "75d943b2c6a3ea7806b11740bb4b81305d88941509b8f267bf335c0d3437a454"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_indexes.md",
+      "sourceHash": "4285d4d4c7efe27aaa97a21408903e146819e16ad43f6bff73df3d076f3b8dd1"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_partitions.md",
+      "sourceHash": "0011a67fbc25f71a446315f3deebadbf32294001ef9bb0c74de6b9321bd05415"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_private_endpoint_services.md",
+      "sourceHash": "dd4ce972914114df5e250236ca0a092527b40de788d362b17a3b83ff0b27cbc7"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_private_endpoints.md",
+      "sourceHash": "48ae765fbf5114201ad450dea98ad40badf127ca329e4660e381d70967e1d83c"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_project.md",
+      "sourceHash": "e419cce18f2eaca376f931894ac3c4b7be47e79f147ac399c1ee56625682ef47"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_regions.md",
+      "sourceHash": "9926c58597db82d00904c5df47e069d3ef8f2521c60d902cb0b574a2a5de5513"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_roles.md",
+      "sourceHash": "1377c2b0d796aace99f6e6f7028617f58b1b0b4be33a5ac5f3cf61e60b1c876d"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_service_account.md",
+      "sourceHash": "f5af4e3737aecaf76aa6d85cac207fd606866db629d977d7b6c1ff6e06900462"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_service_account_api_key.md",
+      "sourceHash": "0d3d4d7e0e788c9b217b106a183b64be49c802f61a80ef28d672704ca0283d67"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_service_account_api_keys.md",
+      "sourceHash": "951f195c5e9444e2b4dea318f01d14c86b09beb78f9b2c378244d9b0b430cda6"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_service_accounts.md",
+      "sourceHash": "bb4ce7d023eec820df5bbbcbb8d9ef5583133c9cc7242c0c4faf94cbebca0fb5"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_users.md",
+      "sourceHash": "73fe3ab271667c376839be5a20353d8eda21385a9edc1dc1f4d21585cb637801"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/index.md",
+      "sourceHash": "caea16751ac3001fef8ec607f67ea7d8460487f78bf184d0eaeb030a04a3b7b5"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_alias.md",
+      "sourceHash": "41d9496ef15dd68ac4e4f9c75f03b1480b1b984a6b2dc2a1cbb76487387e3a4d"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_backup_policy.md",
+      "sourceHash": "62d4fc7303a4f5be2e6a75e15a3e313b518340967d1638116d052f150d56e634"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_byoc_i_project.md",
+      "sourceHash": "787527aace8c93e7366538189ae66b39c22f06216ab0ead8bd4d39ad45c9956d"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_byoc_i_project_agent.md",
+      "sourceHash": "5f1afd2fe5a542b34667694625a0c43d93d74952f8f37104a55b531299ac96b4"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_byoc_i_project_settings.md",
+      "sourceHash": "286a38702f8e72cc2896080da8f7708e784f365e1e385fc506cad679b39c06e4"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_byoc_project.md",
+      "sourceHash": "b6265dd11b7be76a5e8437bf3079028a6fb79920e0e5aac0abf0420aae012967"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_cluster.md",
+      "sourceHash": "7c7abe579e0b79212626514dbc234aaca57ed53cd3ce640377fd4691ff8242aa"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_cluster_load_balancer_security_groups.md",
+      "sourceHash": "5541d4e37235d3ad0987e606291c276d82866f210f3098666df01d24939df5f1"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_cluster_restore.md",
+      "sourceHash": "3b9e596f8a7f99e1fa81f658ba13eb9e0537ec525f0b24a240edfad97e793638"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_collection.md",
+      "sourceHash": "2f5e5f87aa5e76510f7b3e51ab45740d49a8478f168011c12edef3e30fc7b973"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_database.md",
+      "sourceHash": "7354184904684878a8d55c4655eaa626bba33e17bb1a34909504800f4030ef77"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_global_cluster.md",
+      "sourceHash": "d74ac62f6fd62b4dd12661c3c8ac2dc3f114c5b32766bb1956e67725f9f90d1b"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_index.md",
+      "sourceHash": "6e68135f776e999a6d3bb7c863b1f9142117f2b08c0302810a882b8e6f3161bb"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_on_demand_cluster.md",
+      "sourceHash": "0d4e9be06456c68226d5603959db612513dbcf681565dc5d006affc57499ee16"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_partitions.md",
+      "sourceHash": "652efa2e8fd957390a0a11ac930ac55a247b14ef16041e3add2319f9dc8e7f59"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_private_endpoint.md",
+      "sourceHash": "6f58514f64f25f211b45ee49e4ff7f443788317d66b8de583543b8c2a5dab718"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_private_endpoint_whitelist.md",
+      "sourceHash": "23649e7ea8f5931258ff8ba5076338dd86776c4528bde92b5a08b759877bed0f"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_project.md",
+      "sourceHash": "2f75871ab14bb56b2b0684eb6bbf3a5e90867015cc9fbc524f00b246d97f454e"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_service_account.md",
+      "sourceHash": "c5b6d603f4924e19de9907fb34d8fa0a488c0f5d88133d5464f704e69d548dcd"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_service_account_api_key.md",
+      "sourceHash": "5088b33569b3d621396348a96363dd5e412647d88ff70fd1be1c682bc0c3d042"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_user.md",
+      "sourceHash": "769771569ae04c5e6fc4e8158f83f9c9af6b148b6e7f1a28188b5d428b0df739"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_user_role.md",
+      "sourceHash": "bc6bcc2c113edf1b33dcc08e60901688a0012dcaec168f86e8531bd2bb837be1"
+    },
+    {
+      "manual": "terraform",
+      "sourcePath": "content/en/reference/terraform/resources/zillizcloud_volume.md",
+      "sourceHash": "b184728aecd17075f9ea6a74529e2c0a3f523cd71dc9319510afd8dff841ff7c"
     }
   ]
 }
