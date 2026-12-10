@@ -50,6 +50,8 @@ Status(StatusCode code, std::string msg, int32_t rpc_err_code, int32_t server_er
 
 **方法：**
 
+<NextChannel action="exclude">
+
 - `static Status OK()`
 
     返回成功状态。
@@ -77,6 +79,44 @@ Status(StatusCode code, std::string msg, int32_t rpc_err_code, int32_t server_er
 - `int32_t LegacyServerCode() const`
 
     返回由 Milvus v2.2/v2.3. 提供的旧版服务器端错误码。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `static Status OK()`
+
+    返回成功状态。
+
+- `static Status Wrap(const Status& status, const std::string& prefix)`
+
+    使用额外上下文包装状态，同时保留所有错误详情。消息将变为 `prefix + original message`；状态码以及 RPC/server/legacy server 错误码均原样复制。如果状态为 OK，则原样返回。
+
+- `bool IsOk() const`
+
+    如果操作成功，则返回 `true`。
+
+- `StatusCode Code() const`
+
+    返回状态码（通用客户端错误码）。请参见 [StatusCode](#statuscode)。
+
+- `const std::string& Message() const`
+
+    返回错误消息。
+
+- `int32_t RpcErrCode() const`
+
+    返回来自 gRPC 库的错误码，详见 [gRPC 状态码](https://grpc.github.io/grpc/cpp/md_doc_statuscodes.html)。
+
+- `int32_t ServerCode() const`
+
+    返回 Milvus v2.4 及更高版本的服务器端错误码。
+
+- `int32_t LegacyServerCode() const`
+
+    返回由 Milvus v2.2/v2.3. 提供的旧版服务器端错误码。
+
+</NextChannel>
 
 ## StatusCode\{#statuscode}
 

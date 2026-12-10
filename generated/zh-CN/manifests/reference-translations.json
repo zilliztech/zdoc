@@ -443,11 +443,11 @@
     },
     {
       "manual": "cpp",
-      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
-      "sourceHash": "d32c5f34fefa6613845a6b0434f790d3bc22a63a996b5de2e560d7b6dbf8c87c",
+      "sourceCommit": "5f9e8022d1705416ea22c54e1d499489870b8bd3",
+      "sourceHash": "52a7d646ceaaac434b6af459d863d586efd42b580bf17b64a2a548f3a7fa4176",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-Status.md",
       "status": "translated",
-      "targetHash": "b5119677b904e70927d34e0bf0a07175b49b6c1b377d6c3701df347cd26be64d",
+      "targetHash": "80f98610146251fddc7d73392515ca95e4629705890620a2f2c267bf8f8aea55",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Client/Client-Status.md"
     },
     {
