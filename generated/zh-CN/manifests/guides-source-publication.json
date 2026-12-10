@@ -1947,9 +1947,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
-      "sha256": "38ed98bc592ffe753496243cb5d4bc6d11e6821656a5b5f74807378fbc6b32ec",
+      "sha256": "20c18ca7acbff033c9b8463d58da2eda83b30f5a52f572a071a8d5648f2acc36",
       "docToken": "NpmyweSc9icYKak5XFvcP8iAnXd",
-      "revisionId": "397"
+      "revisionId": "399"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/monitor-global-cluster.md",
@@ -3965,7 +3965,7 @@
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
       "sha256": "6bccd39bff0b4dd69c42128fe07e27fd054ecb47cb357253a88a895be969ca44",
       "docToken": "NpmyweSc9icYKak5XFvcP8iAnXd",
-      "revisionId": "397"
+      "revisionId": "399"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/monitor-global-cluster.md",

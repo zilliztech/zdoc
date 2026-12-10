@@ -193,7 +193,6 @@ curl --request POST \
 | 数据复制 | 停止。数据复制指标将被清除。 |
 | 全球集群元数据 | 清除（全球集群 ID、拓扑信息）。 |
 | 备份策略 | 保留在原主集群上，不受影响。 |
-| 计费 | [数据传输费用](./data-transfer-cost)停止计费。剩余集群按普通 [Dedicated 集群计费](./dedicated-cluster-cost)。 |
 
 ## 删除全球集群\{#drop-global-cluster}
 
