@@ -128,7 +128,7 @@ import Grid from '@site/src/components/Grid';
 
         - `Business Critical` projects on Google Cloud can now add a Google Cloud KMS key as a **customer-managed encryption key (CMEK)** and select it when creating a Dedicated cluster or restoring from an encrypted backup in the same region.
 
-        For details, refer to [Google Cloud KMS](./gcp-kms).
+        For details, refer to [Google Cloud KMS](/docs/gcp-kms).
 
         ## More regions for BYOC\{#more-regions-for-byoc}
 

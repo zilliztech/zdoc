@@ -1,38 +1,26 @@
 ---
 title: "Google Cloud KMS | BYOC"
 slug: /gcp-kms
-sidebar_label: "Google Cloud KMS"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Google Cloud Key Management Service (KMS) is a Google Cloud-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data. | BYOC"
 type: origin
-token: MKAJwmebRiSsOrkgShUcaHS9nhe
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-gcp-kms
+sidebar_label: "Google Cloud KMS"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/gcp-kms/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
 # Google Cloud KMS
 
-<NextChannel action="exclude">
-
-<FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
-
-This feature is available in AWS and Google Cloud. It is not available on Microsoft Azure.
-
-</FeatureNote>
-
-</NextChannel>
-
-Google Cloud Key Management Service (KMS) is a Google Cloud-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data. 
+Google Cloud Key Management Service (KMS) is a Google Cloud-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data.
 
 ## Overview\{#overview}
 
@@ -54,7 +42,7 @@ For details on how encryption works and its scope, refer to [this section](./cme
 
 Each project allows up to **20** keys, regardless of the KMS providers. To add a Google Cloud CryptoKey to Zilliz Cloud, you can either use an existing key ring or create a new one and create the CryptoKey in it.
 
-To add a Google Cloud CryptoKey, log in to the [Zilliz Cloud console](https://cloud.zilliz.com/login), choose **Network** > **CMEK** from the left navigation pane, go into one of your projects with an applicable Google Cloud region, click **+ CMEK**, and follow the steps in the **Add CMEK (Google Cloud KMS)** dialog box to complete the process. 
+To add a Google Cloud CryptoKey, log in to the [Zilliz Cloud console](https://cloud.zilliz.com/login), choose **Network** > **CMEK** from the left navigation pane, go into one of your projects with an applicable Google Cloud region, click **+ CMEK**, and follow the steps in the **Add CMEK (Google Cloud KMS)** dialog box to complete the process.
 
 <Procedures>
 
@@ -72,7 +60,7 @@ To add a Google Cloud CryptoKey, log in to the [Zilliz Cloud console](https://cl
 
     ![HR1QwmmaCh3p6kbkS7IcvbDfnof](https://zdoc-images.s3.us-west-2.amazonaws.com/HR1QwmmaCh3p6kbkS7IcvbDfnof.png)
 
-    1. Verify the displayed region and fill in your **GCP Project ID**, **Protection level**, **Key ring name**, and **Key name**. The values specified in these slots modify the commands listed in the template below. 
+    1. Verify the displayed region and fill in your **GCP Project ID**, **Protection level**, **Key ring name**, and **Key name**. The values specified in these slots modify the commands listed in the template below.
 
         If you do not already have an existing key ring, the name specified in **Key ring name** will be used to create one. Otherwise, select **Use an existing key ring**. If you do, ensure that the specified key ring actually exists.
 
@@ -86,7 +74,7 @@ To add a Google Cloud CryptoKey, log in to the [Zilliz Cloud console](https://cl
 
     1. Copy the commands displayed in the dialog box and run them in [Google Cloud Shell](https://shell.cloud.google.com/).
 
-        Running these commands will associate the necessary key permissions to the Google Cloud service account prepared in step 1. 
+        Running these commands will associate the necessary key permissions to the Google Cloud service account prepared in step 1.
 
     1. Click **Validate KMS Key**.
 
@@ -111,6 +99,7 @@ You can view the added Google Cloud KMS keys on the Zilliz Cloud console.
 1. (Optional) Click **Remove** to remove obsolete ones.
 
 </Procedures>
+
 
 When a KMS key is no longer needed, you can delete it if any clusters do not use it.
 
@@ -144,7 +133,7 @@ Once you have added a KMS key, you can create an encrypted cluster as follows:
 
 ### Restore from an encrypted backup file\{#restore-from-an-encrypted-backup-file}
 
-When you restore an encrypted backup to a new cluster, Zilliz Cloud will use the KMS key associated with the backup file to decrypt the data before restoration. Therefore, you can restore the backup to a new cluster with or without encryption. 
+When you restore an encrypted backup to a new cluster, Zilliz Cloud will use the KMS key associated with the backup file to decrypt the data before restoration. Therefore, you can restore the backup to a new cluster with or without encryption.
 
 ![WaApbDlaYoywaMxxUMxcQLAOnDe](https://zdoc-images.s3.us-west-2.amazonaws.com/waapbdlayoywamxxumxcqlaonde.png "WaApbDlaYoywaMxxUMxcQLAOnDe")
 
@@ -155,4 +144,3 @@ The restoration procedure from an encrypted backup is almost the same as a norma
 - When this option is enabled, the cluster created after the restoration is encrypted using the KMS key specified below.
 
 - When this option is disabled, the cluster created after the restoration is unencrypted.
-

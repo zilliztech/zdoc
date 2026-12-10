@@ -46,7 +46,7 @@ During restoration, you may also configure the followings:
 
     - The original version is available only if the backup is within the supported restore window and meets compatibility requirements.
 
-- Select whether to enable encryption at rest with CMEK. For details, see [Customer-Managed Encryption Keys](./cmek).
+- Select whether to enable encryption at rest with CMEK. For details, see [Customer-Managed Encryption Keys](/docs/byoc/cmek).
 
 After the restore, **a new password** is generated for the `db_admin` user. Use this password to connect to the restored cluster.
 

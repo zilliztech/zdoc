@@ -1,32 +1,27 @@
 ---
 title: "Customer-Managed Encryption Keys | Cloud"
 slug: /cmek
-sidebar_label: "CMEK"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud encrypts data at rest on disk/object storage using the 256-bit Advanced Encryption Standard (AES-256) algorithm by default. For customers with the highest security requirements, Zilliz Cloud adds an additional layer of security by leveraging the customer's cloud provider's Key Management Service (KMS) in combination with Zilliz Cloud's Customer-Managed Encryption Key (CMEK) feature. | Cloud"
 type: origin
-token: GLxhwO5vWiWkTBkoNCPcg4ahnbe
-sidebar_position: 13
 displayed_sidebar: default
+token: cloud-cmek
+sidebar_label: "CMEK"
+sidebar_position: 13
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cmek/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Customer-Managed Encryption Keys
 
-<FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
-
-This feature is available in AWS and Google Cloud. It is not available on Microsoft Azure.
-
-</FeatureNote>
-
-Zilliz Cloud encrypts data at rest on disk/object storage using the 256-bit Advanced Encryption Standard (AES-256) algorithm by default. For customers with the highest security requirements, Zilliz Cloud adds an additional layer of security by leveraging the customer's cloud provider's Key Management Service (KMS) in combination with Zilliz Cloud's Customer-Managed Encryption Key (CMEK) feature. 
+Zilliz Cloud encrypts data at rest on disk/object storage using the 256-bit Advanced Encryption Standard (AES-256) algorithm by default. For customers with the highest security requirements, Zilliz Cloud adds an additional layer of security by leveraging the customer's cloud provider's Key Management Service (KMS) in combination with Zilliz Cloud's Customer-Managed Encryption Key (CMEK) feature.
 
 ## How encryption works\{#how-encryption-works}
 
@@ -34,7 +29,7 @@ On Zilliz Cloud, a customer-managed encryption key is a cryptographic key create
 
 ![Ehcyw7EZphWQO0bTJMDchzTYnIf](https://zdoc-images.s3.us-west-2.amazonaws.com/Ehcyw7EZphWQO0bTJMDchzTYnIf.png)
 
-As shown in the diagram above, Zilliz Cloud manages encryption keys hierarchically, using the user-supplied KMS key as the **root key**. 
+As shown in the diagram above, Zilliz Cloud manages encryption keys hierarchically, using the user-supplied KMS key as the **root key**.
 
 Within a cluster, each database is associated with an **Encryption Zone (EZ)**, and Zilliz Cloud creates an encryption key for each zone, known as an **Encryption Zone Key (EZK)**. To protect the EZKs, Zilliz Cloud encrypts them using the root key and stores the encrypted EZKs.
 
@@ -64,18 +59,16 @@ All data-related files stored in the following locations are encrypted:
 
 - To enable CMEK on existing clusters compatible with Milvus v2.5.x, back up the data and restore it to a new cluster compatible with Milvus v2.6.x.  Upgrading clusters does not encrypt data prior to the upgrade.
 
+
 <Admonition type="info" title="Notes">
 
-Currently, CMEK is available only in AWS regions. For other regions, please [contact us](https://support.zilliz.com/hc/en-us).
+Currently, CMEK is available in AWS, Google Cloud, and Microsoft Azure regions. For other regions, please [contact us](https://support.zilliz.com/hc/en-us).
 
 </Admonition>
+
 
 ## Supported KMS providers\{#supported-kms-providers}
 
 The following key management service (KMS) providers are available:
-
-
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

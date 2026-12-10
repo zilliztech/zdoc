@@ -110,5 +110,5 @@ For details, see [Switchover and Failover](./switchover-and-failover).
 
     - Setting up a private global endpoint is not supported. The global endpoint requires public internet access.
 
-    - Customer-managed encryption key ([CMEK](./cmek)) is not supported for a global cluster. If a cluster has CMEK enabled, it cannot be converted to a global cluster.
+    - Customer-managed encryption key ([CMEK](/docs/byoc/cmek)) is not supported for a global cluster. If a cluster has CMEK enabled, it cannot be converted to a global cluster.
 

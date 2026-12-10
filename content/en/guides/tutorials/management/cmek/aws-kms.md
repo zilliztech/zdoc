@@ -22,16 +22,6 @@ import Procedures from '@site/src/components/Procedures';
 
 # AWS KMS
 
-<NextChannel action="exclude">
-
-<FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
-
-This feature is available in AWS and Google Cloud. It is not available on Microsoft Azure.
-
-</FeatureNote>
-
-</NextChannel>
-
 AWS Key Management Service (KMS) is an AWS-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data.
 
 ## Overview\{#overview}
@@ -53,6 +43,7 @@ For details on how encryption works and its scope, refer to [this section](./cme
 ## Add a KMS key\{#add-a-kms-key}
 
 Each project allows up to **20** keys, regardless of the KMS providers. You can either add an existing KMS key or follow the instructions in the Zilliz Cloud console to create a KMS key and add it to Zilliz Cloud.
+
 
 ## Procedures\{#procedures}
 
@@ -196,6 +187,8 @@ If the drop-down list in **Select AWS IAM Role** on the **Existing IAM Role** ta
 
 </Procedures>
 
+
+
 <Admonition type="info" title="Notes">
 
 When you use a KMS key to encrypt a Zilliz Cloud cluster, the cluster checks the key's availability every 10 minutes. It becomes available only after it detects that the key is available.
@@ -220,7 +213,9 @@ You can view the added AWS KMS keys on the Zilliz Cloud console.
 
 </Procedures>
 
+
 Zilliz Cloud will scan the availability of the listed keys every 10 minutes. You can also create project alerts regarding the status of the listed KMS keys. For details, refer to [Manage Project Alerts](./manage-project-alerts#create-a-project-alert).
+
 
 When a KMS key is no longer needed, you can delete it if any clusters do not use it.
 

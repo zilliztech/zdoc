@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "page_id": "manage-project-alerts",
-  "master_sha": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
-  "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+  "master_sha": "8cb21f855830edb75d3b26605a4f1bd70d150a2d",
+  "dev_commit": "d44fd3784d325367a220952ddda4dbc6206a5111",
   "channel": null,
   "source_sha256": "a848a9eafdd56c1102b6f4a3df9d4b11944f84a1f4e3ebc66925a610273e8631",
-  "shared_config_sha256": "38686fae79a146d753a50bc5ece2d49782974e5330be14ae785ee64c1405c5f2",
+  "shared_config_sha256": "cf6dfdd2a89aafb1fb55b9728254b00276c4a182ed94661a33c36a98760313bf",
   "outputs": [
     {
       "manual": "guides",

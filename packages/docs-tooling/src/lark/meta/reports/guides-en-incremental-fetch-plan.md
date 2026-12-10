@@ -1,6 +1,6 @@
 # guides Incremental Fetch Plan
 
-Generated: 2026-12-09T18:35:24.196Z
+Generated: 2026-12-10T02:46:54.137Z
 Mode: full
 Build env: uat
 Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
@@ -8,7 +8,7 @@ Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
 ## Summary
 
 - Changed docs: 0 (0 with Feishu tokens)
-- Expanded docs: 274
+- Expanded docs: 271
 - Removed docs: 0
 - Warnings: 1
 
@@ -87,7 +87,6 @@ Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
 - GBY6wbUmwi9lLjkXSuKccODgnne
 - GBfswoqhviHfTVk2qhHc4eGXnfh
 - GEw3wMvvti0FoNk4194c4GHBn8d
-- GLxhwO5vWiWkTBkoNCPcg4ahnbe
 - GMdhwQQCRi2QaLkimNOcc3qNnbh
 - GOCJwJktXizGTXkRfCEc9GGLnsb
 - GQN0wDCrni4n36kyeVQcF41Lned
@@ -161,7 +160,6 @@ Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
 - Lv1Pw8lORiaX44kjGL0cNnpPnub
 - M6PLwhVqAipx7wkQNFscmuNPnWc
 - MIqTw7iJ4iQAtVkYKiEc98a7nsh
-- MKAJwmebRiSsOrkgShUcaHS9nhe
 - MTqjwwUKhiyns4kGV7Lc7PRlnwb
 - MUL3wkn7Yi3YoFkYk59csf8bnNc
 - MYHwwhKtri4MMJku6BbcMjF4n1d
@@ -218,7 +216,6 @@ Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
 - QvqMw06F7iI6oKkXiD4cjV33nCd
 - QxYZwB4SKiLz5HkDE9LcISZsnCf
 - R33EwQchxiO3HKk4vPnce6vkntc
-- R6pDwUeXti5GiOkkAHBcKxeJnNQ
 - RH6MwFlaCig6LRkR6Qec206OnUc
 - RLu1wO0FpiisJxkkViQcq039nff
 - RY8ww0NDQi8yU9kNpjicHP7Gn4b

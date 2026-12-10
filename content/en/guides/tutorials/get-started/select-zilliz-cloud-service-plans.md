@@ -179,7 +179,7 @@ If you choose BYOC, you do not need to further choose the plan. The feature supp
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><a href="./cmek">Customer-managed encryption key (CMEK)</a></p></td>
+     <td><p><a href="/docs/cmek">Customer-managed encryption key (CMEK)</a></p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✅</p></td>

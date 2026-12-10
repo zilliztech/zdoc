@@ -1,28 +1,27 @@
 ---
 title: "Microsoft Azure KMS | Cloud"
 slug: /azure-kms
-sidebar_label: "Microsoft Azure KMS"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Microsoft Azure Key Vault Service is a Microsoft Azure-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data. | Cloud"
 type: origin
-token: R6pDwUeXti5GiOkkAHBcKxeJnNQ
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-azure-kms
+sidebar_label: "Microsoft Azure KMS"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/azure-kms/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Microsoft Azure KMS
 
-Microsoft Azure Key Vault Service is a Microsoft Azure-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data. 
+Microsoft Azure Key Vault Service is a Microsoft Azure-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data.
 
 ## Overview\{#overview}
 
@@ -34,7 +33,7 @@ For details on how encryption works and its scope, refer to [this section](./cme
 
 ## Before you start\{#before-you-start}
 
-- All Bash commands in this guide run in [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview). 
+- All Bash commands in this guide run in [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview).
 
     For more information, see  [Get started with Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/quickstart).
 
@@ -161,12 +160,12 @@ The identity running the create-key commands may not automatically have permissi
     # - Signed-in user:    az ad signed-in-user show --query id -o tsv
     # - Service principal: az ad sp show --id "<application-client-id>" --query id -o tsv
     ASSIGNEE_OBJECT_ID="<object-id-of-the-identity-that-creates-keys>"
-    
+
     # Build the scope of the target key vault from the Azure subscription and resource group:
     SUBSCRIPTION_ID=$(az account show --query id -o tsv)
     RESOURCE_GROUP="<your-resource-group-name>"
     VAULT_NAME="my-zilliz-cmek-kv"
-    
+
     # Grant the role at the vault scope.
     # Set --assignee-principal-type to "ServicePrincipal" if the assignee is a service principal.
     az role assignment create \
@@ -192,7 +191,7 @@ At the end of this step, you should have the following information, split by whe
 
 To add an Azure Key Vault key, log in to the [Zilliz Cloud console](https://cloud.zilliz.com/login), choose **Security** > **CMEK** from the left navigation pane, go into one of your projects with an applicable Azure region, open the **Azure KMS** tab, and click **Create CMEK**. Then follow the steps in the **Add CMEK (Azure KMS)** dialog box to complete the process.
 
-Before you start, determine the Microsoft Entra application to use during the procedure. Applications that have already been registered in the same project and region are listed in the drop-down list in the **Select an Existing Application** step in the **Existing Application** tab. 
+Before you start, determine the Microsoft Entra application to use during the procedure. Applications that have already been registered in the same project and region are listed in the drop-down list in the **Select an Existing Application** step in the **Existing Application** tab.
 
 First-time registrations go to the **New Application** tab, which also applies to an application already registered in Microsoft Entra but has not yet been registered in the current project and region.
 
@@ -395,7 +394,7 @@ Once you have added a KMS key, you can create an encrypted cluster as follows:
 
 ### Restore from an encrypted backup file\{#restore-from-an-encrypted-backup-file}
 
-When you restore an encrypted backup to a new cluster, Zilliz Cloud will use the KMS key associated with the backup file to decrypt the data before restoration. Therefore, you can restore the backup to a new cluster with or without encryption. 
+When you restore an encrypted backup to a new cluster, Zilliz Cloud will use the KMS key associated with the backup file to decrypt the data before restoration. Therefore, you can restore the backup to a new cluster with or without encryption.
 
 ![WaApbDlaYoywaMxxUMxcQLAOnDe](https://zdoc-images.s3.us-west-2.amazonaws.com/waapbdlayoywamxxumxcqlaonde.png "WaApbDlaYoywaMxxUMxcQLAOnDe")
 
@@ -424,4 +423,3 @@ The identity that runs the command lacks the data-plane permission to create key
 - The **Key Vault Crypto Officer** role is granted to the identity that runs the command, at the scope of the target key vault. For details, refer to [Create a key vault](./azure-kms#create-a-key-vault).
 
 - Azure role assignments can take a few minutes to propagate. Wait for the grant to take effect and rerun the command with the original identity.
-

@@ -140,5 +140,5 @@ Discarded clusters in the recycle bin after a [failover](./switchover-and-failov
 
     - Setting up a private global endpoint is not supported. The global endpoint requires public internet access.
 
-    - Customer-managed encryption key ([CMEK](./cmek)) is not supported for a global cluster. If a cluster has CMEK enabled, it cannot be converted to a global cluster.
+    - Customer-managed encryption key ([CMEK](/docs/cmek)) is not supported for a global cluster. If a cluster has CMEK enabled, it cannot be converted to a global cluster.
 

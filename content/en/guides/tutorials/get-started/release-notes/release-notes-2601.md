@@ -46,7 +46,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>Lifecycle Governance:</strong> Supports automated zero-downtime rotation, instant data lockdown via key revocation, and immutable configurations to prevent security drift.
 
-        For details, refer to [Customer-Managed Encryption Keys](./cmek) and [AWS KMS](/docs/aws-kms).
+        For details, refer to [Customer-Managed Encryption Keys](/docs/cmek) and [AWS KMS](/docs/aws-kms).
 
         ## BYOC now available on Azure\{#byoc-now-available-on-azure}
 

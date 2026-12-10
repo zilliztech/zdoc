@@ -162,7 +162,7 @@ Last updated: Dec 7, 2026
 
         - 📥 [Data Backfill](./data-backfill) bulk-updates selected fields of existing entities from Parquet files by primary key, with `coalesce`, `overwrite`, and `replace` modes plus a no-change precheck.
 
-        - 🔐 [CMEK with Google Cloud clusters](./gcp-kms): `Business Critical` projects can select a Google Cloud KMS key when creating a Dedicated cluster or restoring an encrypted backup.
+        - 🔐 [CMEK with Google Cloud clusters](/docs/gcp-kms): `Business Critical` projects can select a Google Cloud KMS key when creating a Dedicated cluster or restoring an encrypted backup.
 
         - 🌍 Two [more BYOC regions](./cloud-providers-and-regions): Google Cloud europe-west9 (Paris) and AWS ap-southeast-7 (Thailand).
 
@@ -504,7 +504,7 @@ Last updated: Dec 7, 2026
 
         - 🔒 BYOC-I becomes available on [Microsoft Azure](/docs/byoc/deploy-byoc-i-azure).
 
-        - 🔐 [Customer-managed encryption keys](./cmek) are available for the encryption of data at rest in your Zilliz Cloud clusters.
+        - 🔐 [Customer-managed encryption keys](/docs/cmek) are available for the encryption of data at rest in your Zilliz Cloud clusters.
 
     </div>
 

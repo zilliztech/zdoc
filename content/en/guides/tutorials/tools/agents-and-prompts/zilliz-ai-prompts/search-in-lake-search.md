@@ -124,7 +124,7 @@ Your job is to recommend and validate the correct Zilliz Cloud On-demand search 
 - Recommend an On-demand cluster CU size based on raw data size, query frequency, and concurrency expectations.
 - Call out the documented limits before finalizing the recommendation:
   - On-demand clusters are available only to Enterprise projects
-  - currently only AWS `us-west-2` is supported for On-demand clusters unless otherwise arranged
+  - On-demand clusters are currently available in select regions. Check [Cloud Providers & Regions](https://docs.zilliz.com/docs/cloud-providers-and-regions) for the latest availability.
   - `8 <= CU size <= 256`
   - CU size must increase in increments of 8
   - every 8 CU supports searches across up to 3 TB of raw data
@@ -242,7 +242,7 @@ Your job is to recommend and validate the correct Zilliz Cloud On-demand search 
 
 - On-demand search is in Public Preview.
 - On-demand clusters are available only to Enterprise projects.
-- On-demand clusters are currently documented as available only in AWS `us-west-2`.
+- On-demand clusters are currently available in select regions. Check [Cloud Providers & Regions](https://docs.zilliz.com/docs/cloud-providers-and-regions) for the latest availability.
 - On-demand databases are project-level resources shared by all On-demand clusters in the project.
 - External Collections are available in databases for On-demand computing.
 - External Collection operations require API-key authentication.

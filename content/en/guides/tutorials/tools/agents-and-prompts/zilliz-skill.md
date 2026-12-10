@@ -58,7 +58,7 @@ This command will guide you in choosing the target tools and determining the ins
 Skills are invoked with proper natural language prompts as follows:
 
 ```plaintext
-"Create a serverless cluster in us-east-1 and set up a collection with 768-dimension vectors"
+"Create a serverless cluster in <region> and set up a collection with 768-dimension vectors"
 "Search for similar items in my product collection with filter age > 20"
 "Show me the status of all my clusters and collections"
 "Set up a daily backup policy for my production cluster with 7-day retention"

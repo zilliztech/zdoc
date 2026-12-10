@@ -38,7 +38,7 @@ The Zilliz Plugin offers capabilities across various areas for managing Zilliz C
 
 **Natural language examples:**
 
-- "Create a serverless cluster in us-west-2"
+- "Create a serverless cluster in &lt;region&gt;"
 
 - "Suspend my development cluster"
 
@@ -49,7 +49,7 @@ The Zilliz Plugin offers capabilities across various areas for managing Zilliz C
 **Equivalent CLI:**
 
 ```bash
-zilliz cluster create --name my-cluster --type serverless --region us-west-2
+zilliz cluster create --name my-cluster --type serverless --region <region>
 zilliz cluster suspend --cluster-id <id>
 zilliz cluster list
 zilliz cluster resume --cluster-id <id>

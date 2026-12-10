@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "azure-kms",
+  "master_sha": "8cb21f855830edb75d3b26605a4f1bd70d150a2d",
+  "dev_commit": "d44fd3784d325367a220952ddda4dbc6206a5111",
+  "channel": null,
+  "source_sha256": "87a354b71d38e18b31bd04ea037975b1e654165317db9a2cd2662cc06d1cbe05",
+  "shared_config_sha256": "cf6dfdd2a89aafb1fb55b9728254b00276c4a182ed94661a33c36a98760313bf",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/cmek/azure-kms.md",
+      "sha256": "2ef6d5dc31f16c712ad6ea46451d6a1790e7cfd423c7b859ee466b7d86686efd",
+      "channels": {
+        "current_sha256": "d1666bebc150356393323a748a567c2a5a1b39551914d6bed69f5c03ed4cc789",
+        "next_sha256": "d1666bebc150356393323a748a567c2a5a1b39551914d6bed69f5c03ed4cc789"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "R6pDwUeXti5GiOkkAHBcKxeJnNQ"
+}

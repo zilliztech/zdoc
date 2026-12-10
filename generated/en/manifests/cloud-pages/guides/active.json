@@ -78,6 +78,128 @@
       ]
     },
     {
+      "page_url": "tutorials/management/cmek/azure-kms",
+      "page": "azure-kms",
+      "feishu_doc_token": "R6pDwUeXti5GiOkkAHBcKxeJnNQ",
+      "feishu_aliases": [
+        "R6pDwUeXti5GiOkkAHBcKxeJnNQ"
+      ],
+      "anchors": {
+        "Microsoft Azure KMS": "microsoft-azure-kms",
+        "microsoft-azure-kms": "microsoft-azure-kms",
+        "Overview": "overview",
+        "overview": "overview",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Prepare in Azure Portal": "prepare-in-azure-portal",
+        "prepare-in-azure-portal": "prepare-in-azure-portal",
+        "Create a resource group": "create-a-resource-group",
+        "create-a-resource-group": "create-a-resource-group",
+        "Register a Microsoft Entra application": "register-a-microsoft-entra-application",
+        "register-a-microsoft-entra-application": "register-a-microsoft-entra-application",
+        "Create a key vault": "create-a-key-vault",
+        "create-a-key-vault": "create-a-key-vault",
+        "Add an Azure Key Vault key on Zilliz Cloud": "add-an-azure-key-vault-key-on-zilliz-cloud",
+        "add-an-azure-key-vault-key-on-zilliz-cloud": "add-an-azure-key-vault-key-on-zilliz-cloud",
+        "Add an Azure Key Vault key using an existing app": "add-an-azure-key-vault-key-using-an-existing-app",
+        "add-an-azure-key-vault-key-using-an-existing-app": "add-an-azure-key-vault-key-using-an-existing-app",
+        "Add an Azure Key Vault key using a new app": "add-an-azure-key-vault-key-using-a-new-app",
+        "add-an-azure-key-vault-key-using-a-new-app": "add-an-azure-key-vault-key-using-a-new-app",
+        "Manage Azure Key Vault keys": "manage-azure-key-vault-keys",
+        "manage-azure-key-vault-keys": "manage-azure-key-vault-keys",
+        "Use Azure KMS keys": "use-azure-kms-keys",
+        "use-azure-kms-keys": "use-azure-kms-keys",
+        "Create an encrypted cluster": "create-an-encrypted-cluster",
+        "create-an-encrypted-cluster": "create-an-encrypted-cluster",
+        "Restore from an encrypted backup file": "restore-from-an-encrypted-backup-file",
+        "restore-from-an-encrypted-backup-file": "restore-from-an-encrypted-backup-file",
+        "FAQ": "faq",
+        "faq": "faq",
+        "The create-key command fails with an error like \"Failed to resolve ...\"": "the-create-key-command-fails-with-an-error-like-failed-to-resolve",
+        "the-create-key-command-fails-with-an-error-like-failed-to-resolve": "the-create-key-command-fails-with-an-error-like-failed-to-resolve",
+        "The create-key command fails with ForbiddenByRbac": "the-create-key-command-fails-with-forbiddenbyrbac",
+        "the-create-key-command-fails-with-forbiddenbyrbac": "the-create-key-command-fails-with-forbiddenbyrbac"
+      },
+      "last_seen_record_id": "reczz28YJ79gEGVA",
+      "record": "generated/en/manifests/cloud-pages/guides/azure-kms.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cmek/azure-kms"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cmek/cmek",
+      "page": "cmek",
+      "feishu_doc_token": "GLxhwO5vWiWkTBkoNCPcg4ahnbe",
+      "feishu_aliases": [
+        "GLxhwO5vWiWkTBkoNCPcg4ahnbe"
+      ],
+      "anchors": {
+        "Customer-Managed Encryption Keys": "customer-managed-encryption-keys",
+        "customer-managed-encryption-keys": "customer-managed-encryption-keys",
+        "How encryption works": "how-encryption-works",
+        "how-encryption-works": "how-encryption-works",
+        "Encryption scope": "encryption-scope",
+        "encryption-scope": "encryption-scope",
+        "Limitations": "limitations",
+        "limitations": "limitations",
+        "Supported KMS providers": "supported-kms-providers",
+        "supported-kms-providers": "supported-kms-providers"
+      },
+      "last_seen_record_id": "recvlVRhA4KOpE",
+      "record": "generated/en/manifests/cloud-pages/guides/cmek.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cmek/cmek"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/cmek/cmek"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cmek/gcp-kms",
+      "page": "gcp-kms",
+      "feishu_doc_token": "MKAJwmebRiSsOrkgShUcaHS9nhe",
+      "feishu_aliases": [
+        "MKAJwmebRiSsOrkgShUcaHS9nhe"
+      ],
+      "anchors": {
+        "Google Cloud KMS": "google-cloud-kms",
+        "google-cloud-kms": "google-cloud-kms",
+        "Overview": "overview",
+        "overview": "overview",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Add Google Cloud CryptoKey": "add-google-cloud-cryptokey",
+        "add-google-cloud-cryptokey": "add-google-cloud-cryptokey",
+        "Manage Google Cloud KMS Keys": "manage-google-cloud-kms-keys",
+        "manage-google-cloud-kms-keys": "manage-google-cloud-kms-keys",
+        "Use Google Cloud KMS keys": "use-google-cloud-kms-keys",
+        "use-google-cloud-kms-keys": "use-google-cloud-kms-keys",
+        "Create an encrypted cluster": "create-an-encrypted-cluster",
+        "create-an-encrypted-cluster": "create-an-encrypted-cluster",
+        "Restore from an encrypted backup file": "restore-from-an-encrypted-backup-file",
+        "restore-from-an-encrypted-backup-file": "restore-from-an-encrypted-backup-file"
+      },
+      "last_seen_record_id": "recvwzEzmdF6u0",
+      "record": "generated/en/manifests/cloud-pages/guides/gcp-kms.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cmek/gcp-kms"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/cmek/gcp-kms"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
       "page": "manage-notification-channels",
       "feishu_doc_token": "ARpTwYXlIi7ZLtkEHx5ciUK6nuc",

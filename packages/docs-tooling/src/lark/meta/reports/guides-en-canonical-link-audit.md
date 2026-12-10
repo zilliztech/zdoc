@@ -1,17 +1,39 @@
 # guides Canonical Link Audit
 
-Generated: 2026-12-10T02:55:50.595Z
+Generated: 2026-12-10T10:49:30.187Z
 Target: (not specified)
 Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 
 ## Summary
 
 - Canonical records: 422
-- Scanned canonical sources: 277
-- Skipped non-canonical sources: 96
-- Internal Feishu references: 1584
-- Valid references: 1529
-- Broken references: 55
+- Scanned canonical sources: 274
+- Skipped non-canonical sources: 99
+- Internal Feishu references: 1571
+- Valid references: 1507
+- Broken references: 64
+
+## October 2026 Release Notes
+- Source file: `A4jhweVMMigHOpkwDlLcKo0SnFe.json`
+- Source token: `A4jhweVMMigHOpkwDlLcKo0SnFe`
+- Source slug: `release-notes-2610`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/A4jhweVMMigHOpkwDlLcKo0SnFe)
+- Broken references: 1
+
+### 1. [Google Cloud KMS](https://zilliverse.feishu.cn/wiki/A4jhweVMMigHOpkwDlLcKo0SnFe#MWI6dpnd0oc6GNx1FjwcEc16nHe)
+- Type: `href_link`
+- Block: `MWI6dpnd0oc6GNx1FjwcEc16nHe`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/A4jhweVMMigHOpkwDlLcKo0SnFe#MWI6dpnd0oc6GNx1FjwcEc16nHe)
+- JSON path: `$.blocks.items[50].text.elements[1].text_run.text_element_style.link`
+- Current token: `MKAJwmebRiSsOrkgShUcaHS9nhe`
+- Current URL: https://zilliverse.feishu.cn/wiki/MKAJwmebRiSsOrkgShUcaHS9nhe
+- Recommended action: Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/gcp-kms.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Google Cloud KMS | `gcp-kms` | `recvwzEzmdF6u0` | [open](https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/gcp-kms) | exact title; query: Google Cloud KMS |
+| 2 | weak | 46 | Integrate with Google Cloud Storage | `integrate-with-gcp` | `recvlW3DLYn8V4` | [open](https://zilliverse.feishu.cn/wiki/INoRwFTjfiindPkaNlwc9XAgnkh) | similar label; query: Google Cloud KMS |
+| 3 | weak | 46 | Integrate with Google Cloud Storage | `integrate-with-gcp` | `recvtXgJhgdjur` | [open](https://zilliverse.feishu.cn/wiki/Q8LHwWmyjiPOQJkpDq8cU3bxnwg) | similar label; query: Google Cloud KMS |
 
 ## Release Notes (Dec 11, 2023)
 - Source file: `A5lpwIZcZiTLqakdt6rcCmPcnEe.json`
@@ -33,6 +55,26 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | exact | 100 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | exact title; query: Access Control Explained |
 | 2 | strong | 86 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | substring title; query: Access Control Explained |
+
+## Global Cluster Explained
+- Source file: `AICcwQ55yiNqEPkjdV6cb2i8nqe.json`
+- Source token: `AICcwQ55yiNqEPkjdV6cb2i8nqe`
+- Source slug: `global-cluster-explained`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/AICcwQ55yiNqEPkjdV6cb2i8nqe)
+- Broken references: 1
+
+### 1. [CMEK](https://zilliverse.feishu.cn/wiki/AICcwQ55yiNqEPkjdV6cb2i8nqe#B9gfdGaAKob4xYxbtCycAGJunuH)
+- Type: `href_link`
+- Block: `B9gfdGaAKob4xYxbtCycAGJunuH`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/AICcwQ55yiNqEPkjdV6cb2i8nqe#B9gfdGaAKob4xYxbtCycAGJunuH)
+- JSON path: `$.blocks.items[155].bullet.elements[1].text_run.text_element_style.link`
+- Current token: `GLxhwO5vWiWkTBkoNCPcg4ahnbe`
+- Current URL: https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe
+- Recommended action: Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Customer-Managed Encryption Keys | `cmek` | `recvlVRhA4KOpE` | [open](https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek) | exact title; query: Customer-Managed Encryption Keys |
 
 ## Quickstart to Serving Cluster
 - Source file: `B1XTwQgNRizAMTkZQvrclGSonyc.json`
@@ -97,6 +139,46 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | exact | 100 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | exact title; query: Access Control Explained |
 | 2 | strong | 86 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | substring title; query: Access Control Explained |
+
+## Cloud Providers & Regions
+- Source file: `CPLrwghdWiSvGBkdeEecGjgLnSb.json`
+- Source token: `CPLrwghdWiSvGBkdeEecGjgLnSb`
+- Source slug: `cloud-providers-and-regions`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/CPLrwghdWiSvGBkdeEecGjgLnSb)
+- Broken references: 1
+
+### 1. [CMEK](https://zilliverse.feishu.cn/wiki/CPLrwghdWiSvGBkdeEecGjgLnSb#UMm0dWn8voNZiIxLqhFcyCXSnxc)
+- Type: `href_link`
+- Block: `UMm0dWn8voNZiIxLqhFcyCXSnxc`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/CPLrwghdWiSvGBkdeEecGjgLnSb#UMm0dWn8voNZiIxLqhFcyCXSnxc)
+- JSON path: `$.blocks.items[615].text.elements[0].text_run.text_element_style.link`
+- Current token: `GLxhwO5vWiWkTBkoNCPcg4ahnbe`
+- Current URL: https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe
+- Recommended action: Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Customer-Managed Encryption Keys | `cmek` | `recvlVRhA4KOpE` | [open](https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek) | exact title; query: Customer-Managed Encryption Keys |
+
+## Restore from Backup Files
+- Source file: `Dd6jwYIGiiz6HWkEPJqcpMA3n6g.json`
+- Source token: `Dd6jwYIGiiz6HWkEPJqcpMA3n6g`
+- Source slug: `restore-from-backup-files`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/Dd6jwYIGiiz6HWkEPJqcpMA3n6g)
+- Broken references: 1
+
+### 1. [Customer-Managed Encryption Keys](https://zilliverse.feishu.cn/wiki/Dd6jwYIGiiz6HWkEPJqcpMA3n6g#KE2Bd2U9sowL84xLZ69c2ejinrd)
+- Type: `mention_doc`
+- Block: `KE2Bd2U9sowL84xLZ69c2ejinrd`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/Dd6jwYIGiiz6HWkEPJqcpMA3n6g#KE2Bd2U9sowL84xLZ69c2ejinrd)
+- JSON path: `$.blocks.items[15].bullet.elements[1].mention_doc`
+- Current token: `GLxhwO5vWiWkTBkoNCPcg4ahnbe`
+- Current URL: https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "Customer-Managed Encryption Keys" (https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Customer-Managed Encryption Keys | `cmek` | `recvlVRhA4KOpE` | [open](https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek) | exact title; query: Customer-Managed Encryption Keys |
 
 ## Connect to Global Cluster
 - Source file: `DknbwaLS3iAAiUk9ifPc1Vmvnze.json`
@@ -312,9 +394,22 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Source token: `Ghq9wEiOOivgeIkmj2HcHC9onXe`
 - Source slug: `select-zilliz-cloud-service-plans`
 - Source doc: [open](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe)
-- Broken references: 2
+- Broken references: 3
 
-### 1. [Audit logs](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#FSG7d6I5UoZ4PCxvj8qc6j76nWe)
+### 1. [Customer-managed encryption key (CMEK)](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#LTPRdvm1FoGz7XxZWyXca7WgnIf)
+- Type: `href_link`
+- Block: `LTPRdvm1FoGz7XxZWyXca7WgnIf`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#LTPRdvm1FoGz7XxZWyXca7WgnIf)
+- JSON path: `$.blocks.items[233].text.elements[0].text_run.text_element_style.link`
+- Current token: `GLxhwO5vWiWkTBkoNCPcg4ahnbe`
+- Current URL: https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe
+- Recommended action: Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Customer-Managed Encryption Keys | `cmek` | `recvlVRhA4KOpE` | [open](https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek) | exact title; query: Customer-Managed Encryption Keys |
+
+### 2. [Audit logs](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#FSG7d6I5UoZ4PCxvj8qc6j76nWe)
 - Type: `href_link`
 - Block: `FSG7d6I5UoZ4PCxvj8qc6j76nWe`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#FSG7d6I5UoZ4PCxvj8qc6j76nWe)
@@ -330,7 +425,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
 | 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
 
-### 2. [Access logs](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#UwxwdMLv5ocFxfxsD8iccQ7ln2l)
+### 3. [Access logs](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#UwxwdMLv5ocFxfxsD8iccQ7ln2l)
 - Type: `href_link`
 - Block: `UwxwdMLv5ocFxfxsD8iccQ7ln2l`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/Ghq9wEiOOivgeIkmj2HcHC9onXe#UwxwdMLv5ocFxfxsD8iccQ7ln2l)
@@ -484,7 +579,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Source token: `KrbjwFhy3iojF3k97XmcvvXMnW7`
 - Source slug: `create-cluster`
 - Source doc: [open](https://zilliverse.feishu.cn/wiki/KrbjwFhy3iojF3k97XmcvvXMnW7)
-- Broken references: 2
+- Broken references: 3
 
 ### 1. [Register with Zilliz Cloud](https://zilliverse.feishu.cn/wiki/KrbjwFhy3iojF3k97XmcvvXMnW7#doxcnv8bUkE3Ep8NHHJbTK3a0wb)
 - Type: `mention_doc`
@@ -512,6 +607,19 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | exact | 100 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | exact title; query: Access Control Explained |
 | 2 | strong | 86 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | substring title; query: Access Control Explained |
+
+### 3. [Customer-managed Keys for Data Encryption](https://zilliverse.feishu.cn/wiki/KrbjwFhy3iojF3k97XmcvvXMnW7#SRTPdUncGozJqYxl39mcpcqBnNf)
+- Type: `mention_doc`
+- Block: `SRTPdUncGozJqYxl39mcpcqBnNf`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/KrbjwFhy3iojF3k97XmcvvXMnW7#SRTPdUncGozJqYxl39mcpcqBnNf)
+- JSON path: `$.blocks.items[169].text.elements[1].mention_doc`
+- Current token: `GLxhwO5vWiWkTBkoNCPcg4ahnbe`
+- Current URL: https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "Customer-Managed Encryption Keys" (https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Customer-Managed Encryption Keys | `cmek` | `recvlVRhA4KOpE` | [open](https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek) | exact title; query: Customer-Managed Encryption Keys |
 
 ## Subscribe to a Public Offer on AWS Marketplace
 - Source file: `LDlOweEzmiLkdQkvPFec5lrcnbf.json`
@@ -572,9 +680,25 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 - Source token: `MUL3wkn7Yi3YoFkYk59csf8bnNc`
 - Source slug: `changelogs`
 - Source doc: [open](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc)
-- Broken references: 10
+- Broken references: 12
 
-### 1. [Sept 3](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#B4ThdUQPyofIItxevAbcYTaRn9e)
+### 1. [CMEK with Google Cloud clusters](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#TKM5daC5noro7ExbY0fcyFRsn6e)
+- Type: `href_link`
+- Block: `TKM5daC5noro7ExbY0fcyFRsn6e`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#TKM5daC5noro7ExbY0fcyFRsn6e)
+- JSON path: `$.blocks.items[58].bullet.elements[1].text_run.text_element_style.link`
+- Current token: `MKAJwmebRiSsOrkgShUcaHS9nhe`
+- Current URL: https://zilliverse.feishu.cn/wiki/MKAJwmebRiSsOrkgShUcaHS9nhe
+- Recommended action: Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/gcp-kms.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Google Cloud KMS | `gcp-kms` | `recvwzEzmdF6u0` | [open](https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/gcp-kms) | exact title; query: Google Cloud KMS |
+| 2 | strong | 86 | Customer-Managed Encryption Keys | `cmek` | `recvlVRhA4KOpE` | [open](https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek) | substring slug; query: CMEK with Google Cloud clusters |
+| 3 | weak | 46 | Integrate with Google Cloud Storage | `integrate-with-gcp` | `recvlW3DLYn8V4` | [open](https://zilliverse.feishu.cn/wiki/INoRwFTjfiindPkaNlwc9XAgnkh) | similar label; query: Google Cloud KMS |
+| 4 | weak | 46 | Integrate with Google Cloud Storage | `integrate-with-gcp` | `recvtXgJhgdjur` | [open](https://zilliverse.feishu.cn/wiki/Q8LHwWmyjiPOQJkpDq8cU3bxnwg) | similar label; query: Google Cloud KMS |
+
+### 2. [Sept 3](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#B4ThdUQPyofIItxevAbcYTaRn9e)
 - Type: `href_link`
 - Block: `B4ThdUQPyofIItxevAbcYTaRn9e`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#B4ThdUQPyofIItxevAbcYTaRn9e)
@@ -585,7 +709,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 
 - No candidate above threshold.
 
-### 2. [, 2026](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#B4ThdUQPyofIItxevAbcYTaRn9e)
+### 3. [, 2026](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#B4ThdUQPyofIItxevAbcYTaRn9e)
 - Type: `href_link`
 - Block: `B4ThdUQPyofIItxevAbcYTaRn9e`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#B4ThdUQPyofIItxevAbcYTaRn9e)
@@ -602,7 +726,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 4 | strong | 86 | January 2026 Release Notes | `release-notes-2601` | `recvocTcHJfRfu` | [open](https://zilliverse.feishu.cn/wiki/ZBEiwpvlbijhYDkmnNScc7zyn5d) | substring title; query: , 2026 |
 | 5 | strong | 86 | July 2026 Release Notes | `release-notes-2607` | `recvoElQfmE1Z8` | [open](https://zilliverse.feishu.cn/wiki/CUuywySLVil4MKkmYZecUl9snLg) | substring title; query: , 2026 |
 
-### 3. [Slow logs for Dedicated clusters](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#XYOYdu5N8oBpilx1J3ecVHx8nYe)
+### 4. [Slow logs for Dedicated clusters](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#XYOYdu5N8oBpilx1J3ecVHx8nYe)
 - Type: `href_link`
 - Block: `XYOYdu5N8oBpilx1J3ecVHx8nYe`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#XYOYdu5N8oBpilx1J3ecVHx8nYe)
@@ -615,7 +739,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | strong | 86 | Dedicated Cluster Cost | `dedicated-cluster-cost` | `recvlW2pQmq3dU` | [open](https://zilliverse.feishu.cn/wiki/J2prwh2KLis9oqkqNIAcU1d6nsd) | substring label; query: Slow logs for Dedicated clusters |
 
-### 4. [Access logs](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#Q0BKdaJroog5P9xCZIgccSUgnbe)
+### 5. [Access logs](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#Q0BKdaJroog5P9xCZIgccSUgnbe)
 - Type: `href_link`
 - Block: `Q0BKdaJroog5P9xCZIgccSUgnbe`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#Q0BKdaJroog5P9xCZIgccSUgnbe)
@@ -632,7 +756,20 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 4 | strong | 86 | Filtering Explained | `filtering-overview` | `recvlPplVKsYq2` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/filtering-overview) | substring label; query: Access Logs Overview |
 | 5 | strong | 86 | Function Overview | `function-and-model-inference-overview` | `recvlPuOwcPncT` | [open](https://zilliverse.feishu.cn/wiki/V7xfwDariioU5GkcmfXctzSEnyc) | substring label; query: Access Logs Overview |
 
-### 5. [📋  Audit logs](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#ZtqGdzNKVoCbQzx2L5qcxE8unqC)
+### 6. [Customer-managed encryption keys](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#VdOUd0cFKobwbPxHTKpcYUF5nWc)
+- Type: `href_link`
+- Block: `VdOUd0cFKobwbPxHTKpcYUF5nWc`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#VdOUd0cFKobwbPxHTKpcYUF5nWc)
+- JSON path: `$.blocks.items[184].bullet.elements[2].text_run.text_element_style.link`
+- Current token: `GLxhwO5vWiWkTBkoNCPcg4ahnbe`
+- Current URL: https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe
+- Recommended action: Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek.
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Customer-Managed Encryption Keys | `cmek` | `recvlVRhA4KOpE` | [open](https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek) | exact title; query: Customer-Managed Encryption Keys |
+
+### 7. [📋  Audit logs](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#ZtqGdzNKVoCbQzx2L5qcxE8unqC)
 - Type: `href_link`
 - Block: `ZtqGdzNKVoCbQzx2L5qcxE8unqC`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#ZtqGdzNKVoCbQzx2L5qcxE8unqC)
@@ -648,7 +785,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
 | 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
 
-### 6. [📋  Audit logs for your clusters](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#He24dAhTeoCPqNxAYwMczXthnWe)
+### 8. [📋  Audit logs for your clusters](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#He24dAhTeoCPqNxAYwMczXthnWe)
 - Type: `href_link`
 - Block: `He24dAhTeoCPqNxAYwMczXthnWe`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#He24dAhTeoCPqNxAYwMczXthnWe)
@@ -664,7 +801,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
 | 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
 
-### 7. [📋  Audit logs for your clusters](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#Xl2xdIyiXo0xNcxHC7ocEp8Rned)
+### 9. [📋  Audit logs for your clusters](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#Xl2xdIyiXo0xNcxHC7ocEp8Rned)
 - Type: `href_link`
 - Block: `Xl2xdIyiXo0xNcxHC7ocEp8Rned`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#Xl2xdIyiXo0xNcxHC7ocEp8Rned)
@@ -680,7 +817,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 3 | strong | 86 | VectorDB Audit Logs Reference | `audit-logs-ref` | `recvlW0BCEIdAX` | [open](https://zilliverse.feishu.cn/wiki/IrxCwX9Hoi2BYckqDdjcSN7ynkh) | substring title; query: VectorDB Audit Logs |
 | 4 | strong | 86 | Platform Audit Logs | `view-activities` | `recvlW0ETSBp1j` | [open](https://zilliverse.feishu.cn/wiki/PynkwpI6Qi7zL9kiTBfchREknOc) | substring title; query: audit-logs |
 
-### 8. [🔐  API keys](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#L9i7db9lGoHVuJxx9yqcHIuanVg)
+### 10. [🔐  API keys](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#L9i7db9lGoHVuJxx9yqcHIuanVg)
 - Type: `href_link`
 - Block: `L9i7db9lGoHVuJxx9yqcHIuanVg`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#L9i7db9lGoHVuJxx9yqcHIuanVg)
@@ -694,7 +831,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | API Keys | `manage-api-keys` | `reczz28gZyyTTGZ8` | [open](https://zilliverse.feishu.cn/wiki/BUzzwfdtgi026ykbQarcLD0CnrY) | exact title; query: API Keys |
 | 2 | weak | 51 | Manage Aliases | `manage-aliases` | `recvlPsksPcET1` | [open](https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/manage-aliases) | similar title; query: manage-api-keys |
 
-### 9. [Access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#WuxtdPBrko1lT4xF4EecyFwRn07)
+### 11. [Access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#WuxtdPBrko1lT4xF4EecyFwRn07)
 - Type: `href_link`
 - Block: `WuxtdPBrko1lT4xF4EecyFwRn07`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#WuxtdPBrko1lT4xF4EecyFwRn07)
@@ -708,7 +845,7 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | exact | 100 | Access Control | `zilliz-access-control-prompts` | `recvlW5aqH4Grd` | [open](https://zilliverse.feishu.cn/wiki/QxYZwB4SKiLz5HkDE9LcISZsnCf) | exact title; query: Access control |
 | 2 | strong | 86 | Access Control Explained | `access-control-overview` | `recvlVYS5vciEa` | [open](https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh) | substring title; query: Access control |
 
-### 10. [access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#IUejdTuhXoTztlx2agCcMzt3nZb)
+### 12. [access control](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#IUejdTuhXoTztlx2agCcMzt3nZb)
 - Type: `href_link`
 - Block: `IUejdTuhXoTztlx2agCcMzt3nZb`
 - Source location: [open block](https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc#IUejdTuhXoTztlx2agCcMzt3nZb)
@@ -1008,6 +1145,26 @@ Source dir: `./packages/docs-tooling/src/lark/meta/sources/guides`
 | 1 | strong | 86 | Connect to Clusters | `connect-to-clusters` | `recvlVUCtGcPVF` | [open](https://zilliverse.feishu.cn/wiki/ZWwJwKjeDi7SJGkzUQ0c7XfBnqh) | substring title; query: Connect to Cluster |
 | 2 | possible | 62 | Connect to Global Cluster | `connect-to-global-cluster` | `recvlVU8oclC54` | [open](https://zilliverse.feishu.cn/wiki/DknbwaLS3iAAiUk9ifPc1Vmvnze) | word overlap title; query: Connect to Cluster |
 | 3 | possible | 62 | Connect to Serving Clusters | `connect-to-serving-cluster` | `recvlPnjpHEiSf` | [open](https://zilliverse.feishu.cn/wiki/SFPlwOh8cigh8wkm9xLcXHlfnVh) | word overlap slug; query: Connect to Cluster |
+
+## January 2026 Release Notes
+- Source file: `ZBEiwpvlbijhYDkmnNScc7zyn5d.json`
+- Source token: `ZBEiwpvlbijhYDkmnNScc7zyn5d`
+- Source slug: `release-notes-2601`
+- Source doc: [open](https://zilliverse.feishu.cn/wiki/ZBEiwpvlbijhYDkmnNScc7zyn5d)
+- Broken references: 1
+
+### 1. [Customer-Managed Encryption Keys](https://zilliverse.feishu.cn/wiki/ZBEiwpvlbijhYDkmnNScc7zyn5d#JKi9dpwy1ocUCQxaU6KcnF19nWg)
+- Type: `mention_doc`
+- Block: `JKi9dpwy1ocUCQxaU6KcnF19nWg`
+- Source location: [open block](https://zilliverse.feishu.cn/wiki/ZBEiwpvlbijhYDkmnNScc7zyn5d#JKi9dpwy1ocUCQxaU6KcnF19nWg)
+- JSON path: `$.blocks.items[12].text.elements[1].mention_doc`
+- Current token: `GLxhwO5vWiWkTBkoNCPcg4ahnbe`
+- Current URL: https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe
+- Recommended action: Replace the mention_doc with a new Feishu document mention for "Customer-Managed Encryption Keys" (https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek).
+
+| Rank | Confidence | Score | Candidate | Slug | Record | Doc | Reason |
+| ---: | --- | ---: | --- | --- | --- | --- | --- |
+| 1 | exact | 100 | Customer-Managed Encryption Keys | `cmek` | `recvlVRhA4KOpE` | [open](https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek) | exact title; query: Customer-Managed Encryption Keys |
 
 ## Import Data (RESTful API)
 - Source file: `ZOikw2pIUiAZj9kuLYRcdhLnnoc.json`
