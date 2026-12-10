@@ -3830,6 +3830,47 @@ async function testZhCnReferenceApiTranslationLocalizesGlobalValues() {
   })
 }
 
+async function testZhCnReferenceApiTranslationLocalizesApiFirstEndpointHost() {
+  await withTempDir(async siteDir => {
+    const sourcePath = 'content/en/reference/api/python/python/ORM/ORM-Connections/Connections-get_connection_addr.md'
+    const targetPath = 'content/zh-CN/reference/api/python/python/ORM/ORM-Connections/Connections-get_connection_addr.md'
+    const source = [
+      '# Get connection address',
+      '',
+      '```python',
+      'from pymilvus import connections',
+      '',
+      'connections.get_connection_addr(alias="default")',
+      '',
+      '# Output',
+      "# {'address': 'in03-**************.api.gcp-us-west1.cloud.zilliz.com:443', 'user': ''}",
+      '```',
+      '',
+    ].join('\n')
+    write(path.join(siteDir, sourcePath), source)
+    const result = await processManifestItem({
+      siteDir,
+      item: {target: 'zh-CN-reference', sourcePath, targetPath, sourceHash: 'reference-api-locale-api-first', locale: 'zh-CN', type: 'reference'},
+      maxReviewRounds: 0,
+      validate: async () => [],
+      callModel: async ({agent, messages}) => {
+        if (agent === 'translation') return semanticTranslationResponse(messages, (text, unit) => {
+          if (unit.id === 'document.heading.0001') return '获取连接地址'
+          return text
+        })
+        if (agent === 'review') return '{"pass":true,"issues":[]}'
+        throw new Error(`unexpected ${agent} call`)
+      },
+    })
+
+    assert.equal(result.status, 'translated')
+    const output = fs.readFileSync(path.join(siteDir, targetPath), 'utf8')
+    assert.match(output, /^# 获取连接地址$/m)
+    assert.match(output, /# \{'address': 'in03-\*+\.api\.ali-cn-hangzhou\.cloud\.zilliz\.com\.cn:443', 'user': ''\}/)
+    assert.doesNotMatch(output, /cloud\.zilliz\.com(?!\.cn)/)
+  })
+}
+
 async function testZhCnReferenceNonApiTranslationKeepsGlobalValues() {
   await withTempDir(async siteDir => {
     const sourcePath = 'content/en/reference/cli/cli/Overview.md'
@@ -4398,6 +4439,7 @@ async function run() {
   await testCrossEncoderFrontmatterContextCannotLeakProtectedMarkers()
   await testNormalizesPrivateLinkEndpointWithoutRewritingCliCommandHeading()
   await testZhCnReferenceApiTranslationLocalizesGlobalValues()
+  await testZhCnReferenceApiTranslationLocalizesApiFirstEndpointHost()
   await testZhCnReferenceNonApiTranslationKeepsGlobalValues()
   await testZhCnReferenceSpecTranslationKeepsBilingualSamples()
   await testRestoresFencedCodeCommentsByteForByte()

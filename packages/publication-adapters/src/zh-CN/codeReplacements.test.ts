@@ -84,6 +84,31 @@ describe('zh-CN code replacement rules', () => {
     expect(bare.transformed).toContain('in03-***.ali-cn-hangzhou.vectordb.zilliz.com.cn')
   })
 
+  it('localizes api-before-region project endpoint hosts without touching the region-first family', () => {
+    const output = normalizeDocumentText([
+      'Host: in03-**************.api.ali-cn-hangzhou.cloud.zilliz.com:443',
+      'https://in03-**************.api.gcp-us-west1.cloud.zilliz.com:443',
+      'https://proj.aws-us-west-2.api.cloud.zilliz.com/v2/jobs',
+      'https://api.cloud.zilliz.com',
+      '"domain":"*.api.ali-cn-hangzhou.cloud.zilliz.com"',
+      '"domain":"&ast;.api.ali-cn-hangzhou.cloud.zilliz.com"',
+    ].join('\n'))
+
+    expect(output.transformed).toContain('in03-**************.api.ali-cn-hangzhou.cloud.zilliz.com.cn:443')
+    expect(output.transformed).toContain('https://in03-**************.api.ali-cn-hangzhou.cloud.zilliz.com.cn:443')
+    // The region-first project family keeps its own rewrite.
+    expect(output.transformed).toContain('https://proj.ali-cn-hangzhou.api.cloud.zilliz.com.cn/v2/jobs')
+    // The control-plane host is not an id-prefixed endpoint and stays on its rule.
+    expect(output.transformed).toContain('https://api.cloud.zilliz.com.cn')
+    // A pure wildcard segment is a domain pattern, not a masked id.
+    expect(output.transformed).toContain('"domain":"*.api.ali-cn-hangzhou.cloud.zilliz.com"')
+    expect(output.transformed).toContain('"domain":"&ast;.api.ali-cn-hangzhou.cloud.zilliz.com"')
+
+    // Already-localized hosts are idempotent: no double .cn suffix.
+    const twice = normalizeDocumentText('in03-**************.api.ali-cn-hangzhou.cloud.zilliz.com.cn:443')
+    expect(twice.transformed).toBe('in03-**************.api.ali-cn-hangzhou.cloud.zilliz.com.cn:443')
+  })
+
   it('leaves hostile continuations, non-Zilliz hosts, China regions, and prose-looking tokens alone', () => {
     const input = [
       'https://cluster.aws-us-west-2.vectordb.zillizcloud.com.evil/v1/vector',
