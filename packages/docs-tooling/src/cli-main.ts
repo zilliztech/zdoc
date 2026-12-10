@@ -275,6 +275,16 @@ async function validateCommittedRevisionInventories(argv: string[], repositoryRo
       && !existsSync(path.join(repositoryRoot, manual.publications.en.sidebarPath))) {
       continue;
     }
+    // A reference manual generated from pinned in-repo fragments (Terraform P0)
+    // has no fetch unit and no receipt pipeline at all, so no revision inventory
+    // can exist on any branch — its provenance lives in the derivation manifest.
+    // The sync candidate materializes its sidebar during regeneration before
+    // this validation runs, so the unseeded-sidebar tolerance above cannot
+    // cover it there.
+    if (manual?.kind === 'reference' && manual.publications.en
+      && manual.sources[manual.publications.en.source]?.sourceType === 'terraform') {
+      continue;
+    }
     const relativePath = `generated/en/manifests/lark-revisions/${group}.json`;
     const file = resolveSafeRevisionPath(repositoryRoot, relativePath, 'Revision inventory path', true);
     const inventory = await readRevisionInventory(file, `Revision inventory ${group}`);
