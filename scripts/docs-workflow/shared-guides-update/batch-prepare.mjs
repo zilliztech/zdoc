@@ -624,7 +624,7 @@ export function collectorEnvironment(env) {
 }
 
 export const batchCollectorTimeoutMs = 245 * 60000
-const safeProgressLine = /^\[batch-progress\] (?:phase=[a-z-]+ elapsed=\d+\.\ds done=\d+ total=(?:\d+|pending)|page=\d+ total=\d+ id=[a-z0-9-]+ elapsed=\d+\.\ds wall=\d+\.\dm|shard=\d+ of=\d+ (?:page=\d+ total=\d+ id=[a-z0-9-]+ elapsed=\d+\.\ds wall=\d+\.\dm|done=\d+ total=\d+ wall=\d+\.\dm))$/
+const safeProgressLine = /^\[batch-progress\] (?:phase=[a-z-]+ elapsed=\d+\.\ds done=\d+ total=(?:\d+|pending)|page=\d+ total=\d+ id=[a-z0-9-]+ elapsed=\d+\.\ds wall=\d+\.\dm|shard=\d+ of=\d+ (?:page=\d+ total=\d+ id=[a-z0-9-]+ elapsed=\d+\.\ds wall=\d+\.\dm|done=\d+ total=\d+ wall=\d+\.\dm|toolset-mismatch sections=(?:runtime|repo|deps|lookupScopes|resolutions|digest)(?:,(?:runtime|repo|deps|lookupScopes|resolutions|digest)){0,4}))$/
 const maxForwardedProgressLines = 10_000
 
 export function forwardBatchProgressStream(stream, write = line => process.stderr.write(line)) {

@@ -7,7 +7,7 @@ import {canonicalBytes} from '../../core/updates/canonical'
 import {immutable} from '../../core/updates/types'
 import {createPageBlobRetainer, writeOwnedBlob, initializeEvidence, type EvidenceStore} from './evidence'
 import {BatchRenderRequestSchema, BatchShardManifestSchema, batchDigest, batchRef, batchSha256, batchSorted, decodeBatchBlob, isIsolatedBatchCandidateOrigin, validateBatchMaterial, validateBatchWire,
-  type BatchRenderRequest, type BatchBase, type BatchOrigin, type RetainedPage, type BatchBlobRef, type BatchShardManifest} from './batch-collection-contract'
+  type BatchRenderRequest, type BatchBase, type BatchOrigin, type RetainedPage, type BatchBlobRef, type BatchShardManifest, type PortableToolsetSections} from './batch-collection-contract'
 import {captureTrustedToolset, describeTrustedToolset, prepareTrustedLauncher, takeMeasuredBatchContent, batchContentLauncher, type BatchMeasuredChild,
   type TrustedToolsetCapture} from './toolset'
 import {observeBatchDiscovery, observeBatchDiscoveryAtPins, listBatchRegistryPages, replayBatchDiscovery, readBatchDiscoveryCapture, type BatchDiscoveryCapture} from './batch-discovery'
@@ -894,36 +894,150 @@ export function extractValidatedShardTar(tarPath: string, tempParent: string) {
   }
 }
 
-const HOST_VOLATILE_CLOSURE_PATHS = new Set([
+const HOST_NON_PORTABLE_CLOSURE_PATHS = new Set([
+  // Per-host pnpm/OpenDirectory bookkeeping files embedding wall-clock timestamps or VM UUIDs.
   'runtime/lookup-scopes/repo/.modules.yaml',
   'runtime/lookup-scopes/repo/.pnpm-workspace-state-v1.json',
+  'runtime/identity-profile',
   'runtime/identity-profile/Search.plist',
+  // Host-OS, Homebrew, and Xcode/CLT helper binaries that rotate across GitHub-hosted
+  // macOS runner image rollouts (e.g. macos-15-arm64 20261130 -> 20261207). Each shard
+  // still locally captures and authenticates all of these before executing.
+  'runtime/gh',
+  'runtime/access-inspector',
+  'runtime/identity-resolver',
+  'runtime/shell',
+  'runtime/git',
+  'runtime/git-resolver',
+  'runtime/git-shim',
+  'runtime/python3',
+  'runtime/python3-shim',
+  'runtime/python-core',
+  'runtime/python-stdlib',
+  'runtime/python-stdlib.zip',
 ])
 
-/** Portable toolset digest across identical hosted macOS runners: pins every
- * tracked repo file, installed dependency byte/locator, runtime binary/library,
- * resolution edge, and Node/platform identity while excluding only the three
- * per-host bookkeeping files that embed install timestamps or a VM UUID. */
-export function computePortableToolsetSha256(capture: Pick<TrustedToolsetCapture, 'closure' | 'material'>): string {
+const PORTABLE_TOOLSET_SECTION_KEYS = ['runtime', 'repo', 'deps', 'lookupScopes', 'resolutions'] as const
+
+function isHostNonPortablePath(path: string): boolean {
+  return HOST_NON_PORTABLE_CLOSURE_PATHS.has(path) || path.startsWith('runtime/python-stdlib/')
+}
+
+function isGeneratedBinPath(path: string): boolean {
+  return (path.startsWith('deps/') || path.startsWith('runtime/lookup-scopes/')) && /(?:^|\/)\.bin(?:\/|$)/.test(path)
+}
+
+function computePortableToolsetSha256FromSections(sections: PortableToolsetSections): string {
+  return batchSha256(canonicalBytes({kind: 'guides-batch-portable-toolset-v2', sections}))
+}
+
+/** Portable toolset section digests across hosted macOS runners: pins the pinned
+ * Node.js runtime + launch guards + Node/deps-reachable native libraries, every
+ * tracked repo file, every installed dependency byte/locator, non-volatile lookup
+ * scopes, and portable module/loader resolutions while excluding per-host
+ * bookkeeping files, weekly host-image OS/Xcode/Homebrew helper binaries, and
+ * pnpm-generated .bin shell shims. */
+export function computePortableToolsetSections(
+  capture: Pick<TrustedToolsetCapture, 'closure' | 'material'>,
+): PortableToolsetSections {
   const {closure, material} = capture
-  return batchSha256(canonicalBytes({
-    kind: 'guides-batch-portable-toolset-v1',
-    runtime: material.runtime,
-    flags: material.flags,
-    environment: material.environment,
-    dependencies: material.dependencies,
-    hostTcb: {
-      kind: closure.hostTcb.kind,
-      schemaVersion: closure.hostTcb.schemaVersion,
-      policy: closure.hostTcb.policy,
-      platform: closure.hostTcb.platform,
-      architecture: closure.hostTcb.architecture,
-      systemLibraries: closure.hostTcb.systemLibraries,
-    },
-    entries: closure.entries.filter(entry => !HOST_VOLATILE_CLOSURE_PATHS.has(entry.path)),
-    packageLocators: closure.packageLocators,
-    resolutions: closure.resolutions,
-  }))
+  const adjacency = new Map<string, string[]>()
+  for (const edge of closure.resolutions) {
+    let targets = adjacency.get(edge.from)
+    if (!targets) {
+      targets = []
+      adjacency.set(edge.from, targets)
+    }
+    targets.push(edge.target)
+  }
+  const reachableLibs = new Set<string>()
+  const queue = ['runtime/node', ...closure.entries.filter(e => e.path.startsWith('deps/')).map(e => e.path)]
+  const visited = new Set<string>(queue)
+  while (queue.length > 0) {
+    const current = queue.shift()!
+    for (const next of adjacency.get(current) ?? []) {
+      if (visited.has(next)) continue
+      visited.add(next)
+      if (next.startsWith('runtime/libraries/')) {
+        reachableLibs.add(next)
+        queue.push(next)
+      }
+    }
+  }
+
+  const depsWithNonBinNodeModules = new Set<string>()
+  for (const entry of closure.entries) {
+    const match = /^(deps\/[^/]+)\/node_modules\/([^/]+)/.exec(entry.path)
+    if (match && match[2] !== '.bin') depsWithNonBinNodeModules.add(match[1])
+  }
+
+  const keptEntries = closure.entries.filter(entry => {
+    const p = entry.path
+    if (isHostNonPortablePath(p)) return false
+    if (p === 'runtime/libraries') return reachableLibs.size > 0
+    if (p.startsWith('runtime/libraries/')) return reachableLibs.has(p)
+    if (isGeneratedBinPath(p)) return false
+    const depModules = /^(deps\/[^/]+)\/node_modules$/.exec(p)
+    if (depModules && !depsWithNonBinNodeModules.has(depModules[1])) return false
+    const bundledScope = /^runtime\/lookup-scopes\/bundled\/([^/]+)(?:\/node_modules)?$/.exec(p)
+    if (bundledScope && !depsWithNonBinNodeModules.has(`deps/${bundledScope[1]}`)) return false
+    return true
+  })
+
+  const hasBundledScopeChildren = keptEntries.some(e => e.path.startsWith('runtime/lookup-scopes/bundled/'))
+  const filteredEntries = hasBundledScopeChildren
+    ? keptEntries
+    : keptEntries.filter(e => e.path !== 'runtime/lookup-scopes/bundled')
+
+  const repoEntries: typeof filteredEntries = []
+  const depsEntries: typeof filteredEntries = []
+  const lookupScopeEntries: typeof filteredEntries = []
+  const runtimeEntries: typeof filteredEntries = []
+  for (const entry of filteredEntries) {
+    const p = entry.path
+    if (p === 'repo' || p.startsWith('repo/')) repoEntries.push(entry)
+    else if (p.startsWith('deps/')) depsEntries.push(entry)
+    else if (p === 'runtime/lookup-scopes' || p.startsWith('runtime/lookup-scopes/')) lookupScopeEntries.push(entry)
+    else runtimeEntries.push(entry)
+  }
+
+  const portableResolutions = closure.resolutions.filter(edge => {
+    if (edge.kind === 'binary' && (edge.specifier.startsWith('.bin/') || isGeneratedBinPath(edge.target))) return false
+    if (edge.from === 'runtime/launch/python3') return false
+    if (isHostNonPortablePath(edge.from) || isHostNonPortablePath(edge.target)) return false
+    if (edge.from.startsWith('runtime/libraries/') && !reachableLibs.has(edge.from)) return false
+    if (edge.target.startsWith('runtime/libraries/') && !reachableLibs.has(edge.target)) return false
+    return true
+  })
+
+  return {
+    runtime: batchSha256(canonicalBytes({
+      runtime: material.runtime,
+      flags: material.flags,
+      environment: material.environment,
+      hostTcb: {
+        kind: closure.hostTcb.kind,
+        schemaVersion: closure.hostTcb.schemaVersion,
+        policy: closure.hostTcb.policy,
+        platform: closure.hostTcb.platform,
+        architecture: closure.hostTcb.architecture,
+        systemLibraries: closure.hostTcb.systemLibraries,
+      },
+      entries: runtimeEntries,
+    })),
+    repo: batchSha256(canonicalBytes({entries: repoEntries})),
+    deps: batchSha256(canonicalBytes({
+      dependencies: material.dependencies,
+      packageLocators: closure.packageLocators,
+      entries: depsEntries,
+    })),
+    lookupScopes: batchSha256(canonicalBytes({entries: lookupScopeEntries})),
+    resolutions: batchSha256(canonicalBytes({resolutions: portableResolutions})),
+  }
+}
+
+export function computePortableToolsetSha256(capture: Pick<TrustedToolsetCapture, 'closure' | 'material'>): string {
+  return computePortableToolsetSha256FromSections(computePortableToolsetSections(capture))
 }
 
 async function importValidatedBatchShards(
@@ -938,7 +1052,8 @@ async function importValidatedBatchShards(
   if (!Number.isSafeInteger(sharded.shardCount) || sharded.shardCount < 1 || sharded.shardCount > 32 ||
       sharded.shardTars.length !== sharded.shardCount) throw Error('BATCH_SHARD_PLAN_INVALID')
   const tempParent = dirname(sharded.shardTars[0])
-  const expectedPortableToolset = computePortableToolsetSha256(operation.capture)
+  const expectedPortableSections = computePortableToolsetSections(operation.capture)
+  const expectedPortableToolset = computePortableToolsetSha256FromSections(expectedPortableSections)
   batchCasCategory(operation.store, 'page')
   for (let shardIndex = 0; shardIndex < sharded.shardCount; shardIndex++) {
     currentBatchLifetime()?.check()
@@ -947,7 +1062,15 @@ async function importValidatedBatchShards(
       const manifestBytes = await readRegularBytes(join(extractDir, 'shard-manifest.json'), 16 * 1024 * 1024)
       const manifest = parseBatchCanonical(manifestBytes, BatchShardManifestSchema)
       if (manifest.shardIndex !== shardIndex || manifest.shardCount !== sharded.shardCount) throw Error('BATCH_SHARD_INDEX_INVALID')
-      if (manifest.portableToolsetSha256 !== expectedPortableToolset) throw Error('BATCH_SHARD_TOOLSET_MISMATCH')
+      if (manifest.portableToolsetSha256 !== expectedPortableToolset ||
+          !same(manifest.portableToolsetSections, expectedPortableSections)) {
+        const mismatched = PORTABLE_TOOLSET_SECTION_KEYS.filter(
+          key => manifest.portableToolsetSections[key] !== expectedPortableSections[key],
+        )
+        emitBatchProgressLine(operation.base.origin.kind,
+          `shard=${shardIndex + 1} of=${sharded.shardCount} toolset-mismatch sections=${mismatched.length ? mismatched.join(',') : 'digest'}`)
+        throw Error('BATCH_SHARD_TOOLSET_MISMATCH')
+      }
       const expectedShardBase = {
         ...operation.base,
         pins: {...operation.base.pins, toolsetSha256: manifest.base.pins.toolsetSha256},
@@ -1995,11 +2118,13 @@ export async function collectObservedBatchShard(options: Readonly<{
         },
       })
     }
+    const portableToolsetSections = computePortableToolsetSections(capture)
     const manifest: BatchShardManifest = BatchShardManifestSchema.parse({
       kind: 'guides-batch-shard-v1',
       shardIndex: options.shardIndex,
       shardCount: options.shardCount,
-      portableToolsetSha256: computePortableToolsetSha256(capture),
+      portableToolsetSha256: computePortableToolsetSha256FromSections(portableToolsetSections),
+      portableToolsetSections,
       base,
       pages: batchSorted([...op.pages.values()], p => p.pageId),
       measurements: batchSorted(measurement.pages, m => m.pageId),

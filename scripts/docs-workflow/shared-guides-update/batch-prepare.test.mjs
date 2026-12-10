@@ -278,6 +278,8 @@ test('forwards only bounded sanitized batch-progress lines from collector stderr
   stream.write('id=manage-collections elapsed=42.5s wall=0.7m\r\n')
   stream.write('[batch-progress] shard=2 of=5 page=4 total=19 id=single-vector-search elapsed=12.3s wall=1.4m\n')
   stream.write('[batch-progress] shard=5 of=5 done=95 total=95 wall=0.4m\n')
+  stream.write('[batch-progress] shard=1 of=5 toolset-mismatch sections=runtime,deps\n')
+  stream.write('[batch-progress] shard=1 of=5 toolset-mismatch sections=bad/path\n')
   stream.write('[batch-progress] ' + 'a'.repeat(5000) + '\n')
   stream.end('[batch-progress] phase=closure elapsed=600.0s done=95 total=95')
   await done
@@ -286,6 +288,7 @@ test('forwards only bounded sanitized batch-progress lines from collector stderr
     '[batch-progress] page=1 total=95 id=manage-collections elapsed=42.5s wall=0.7m\n',
     '[batch-progress] shard=2 of=5 page=4 total=19 id=single-vector-search elapsed=12.3s wall=1.4m\n',
     '[batch-progress] shard=5 of=5 done=95 total=95 wall=0.4m\n',
+    '[batch-progress] shard=1 of=5 toolset-mismatch sections=runtime,deps\n',
     '[batch-progress] phase=closure elapsed=600.0s done=95 total=95\n',
   ])
 
