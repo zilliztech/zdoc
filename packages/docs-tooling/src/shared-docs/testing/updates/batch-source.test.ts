@@ -51,16 +51,16 @@ it('bounds each page phase without restarting the page deadline or clearing its 
   } finally { clock.mockRestore() }
 })
 
-it('gives whole-batch discovery a bounded 6-minute deadline while keeping per-request limits', () => {
+it('gives whole-batch discovery a bounded 10-minute deadline while keeping per-request limits', () => {
   const clock = vi.spyOn(performance, 'now').mockReturnValue(10_000)
   try {
     const budget = batchDiscoveryBudget()
     expect(budget.remaining()).toBe(30_000)
-    clock.mockReturnValue(10_000 + 180_000)
+    clock.mockReturnValue(10_000 + 300_000)
     expect(budget.remaining()).toBe(30_000)
-    clock.mockReturnValue(10_000 + 359_000)
+    clock.mockReturnValue(10_000 + 599_000)
     expect(budget.remaining()).toBe(1_000)
-    clock.mockReturnValue(10_000 + 360_000)
+    clock.mockReturnValue(10_000 + 600_000)
     expect(() => budget.remaining()).toThrow('OBSERVATION_DEADLINE')
   } finally { clock.mockRestore() }
 })

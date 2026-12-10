@@ -2,8 +2,8 @@
 import { createServer, request as httpRequest } from 'node:http'
 import { Agent, type request as httpsRequest } from 'node:https'
 import { afterEach, expect, it, vi } from 'vitest'
-import { createBatchGitHub } from '../../adapters/updates/batch-github'
-import { batchBudget } from '../../adapters/updates/batch-source'
+import { BATCH_DISCOVERY_IO_BYTES, BATCH_DISCOVERY_IO_CALLS, createBatchGitHub } from '../../adapters/updates/batch-github'
+import { batchBudget, batchDiscoveryBudget } from '../../adapters/updates/batch-source'
 import type { RemoteTransport } from '../../adapters/updates/remote-github'
 import { REMOTE_IO_LIMITS as IO } from '../../core/updates/remote'
 
@@ -155,6 +155,21 @@ it('enforces request, cumulative byte, call and transaction time budgets', async
     .association(oid)).rejects.toThrow('METADATA_BYTE_LIMIT')
   budget.remaining = () => { throw new Error('deadline') }
   await expect(api.association(oid)).rejects.toThrow('deadline')
+})
+
+it('gives whole-batch discovery its own bounded call and byte ceilings without widening default mode', async () => {
+  const budget = batchDiscoveryBudget(), transport: RemoteTransport = async () => response([])
+  const api = createBatchGitHub(budget, { transport }, 'discovery')
+  budget.calls = IO.calls
+  await api.association(oid)
+  expect(budget.calls).toBe(IO.calls + 1)
+  budget.calls = BATCH_DISCOVERY_IO_CALLS - 1
+  await api.association(oid)
+  await expect(api.association(oid)).rejects.toThrow('METADATA_CALL_LIMIT')
+  budget.calls = 0; budget.apiBytes = IO.expandedBytes
+  await api.association(oid)
+  budget.apiBytes = BATCH_DISCOVERY_IO_BYTES - 1
+  await expect(api.association(oid)).rejects.toThrow('METADATA_BYTE_LIMIT')
 })
 
 it('requires exact numeric repository IDs and ref identities', async () => {
