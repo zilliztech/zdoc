@@ -4300,950 +4300,885 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/cpp.md",
       "translatedAt": "2026-09-15T13:53:02.040Z"
     },
+    "content/en/reference/api/go/go/Authentication/Authentication-AddPrivilegesToGroup.md": {
+      "sourceHash": "1351b59bba0f6a602ff283bff57e592f592fe02f134bec63a73a1b6558a5c8e7",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-AddPrivilegesToGroup.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-AlterRole.md": {
+      "sourceHash": "3d8c20ff3d9183712b1b3887e2eceda5692d6deb790745c2f7472a7bce585045",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-AlterRole.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-BackupRBAC.md": {
+      "sourceHash": "4a300ba64a83f06fa09ffaf2ede90c4ebc8cd16e8ce6bf5121c3e23108ec996c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-BackupRBAC.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-CreatePrivilegeGroup.md": {
+      "sourceHash": "2caa48cedfcd8ef5ea7e57c3d0839131e3b153f8a3ca4269282de54b3e96cde2",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-CreatePrivilegeGroup.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-CreateRole.md": {
+      "sourceHash": "ad011a1db2a72b95bd5cbdffb15baa94d7f837cefe4bd031eb31bc5c62b0bb5c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-CreateRole.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-CreateUser.md": {
+      "sourceHash": "73e274acc81123283835b4f8065c14f45387804eb7f2f062faa9bf7f74f7bf61",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-CreateUser.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-DescribeRole.md": {
+      "sourceHash": "c0a0fadc39e5af3a1a375c3c0938c9bd9e7190f76b86a9b7668baeb909bfac09",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-DescribeRole.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-DescribeUser.md": {
+      "sourceHash": "398fa3292ab8c185666cc21fbd39884dfc498116381b48a626823676fcfaf20f",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-DescribeUser.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-DropPrivilegeGroup.md": {
+      "sourceHash": "b2ff09bb2803a4f1a3f30b09d0818e9b4496301a0e9cea951206c59f59a9836b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-DropPrivilegeGroup.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-DropRole.md": {
+      "sourceHash": "f35440dac8780d726b1954fd8e44e6ab5863e5d4465c4afe549efd8228fe411a",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-DropRole.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-DropUser.md": {
+      "sourceHash": "b3a1b14cd1d205d91c95b6099afe798ff588543fa02b8cafa5c38f3a85b0ac11",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-DropUser.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-GrantPrivilege.md": {
+      "sourceHash": "07dbfd264e61e261d9f3fd382f4fc9a56973c946b40c6de0a74f1ca0f4e310e2",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-GrantPrivilege.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-GrantPrivilegeV2.md": {
+      "sourceHash": "02c9556b8fdd6d518cbfaddfff723d9d234f58619b6afbf45c7f6efa99fed5e1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-GrantPrivilegeV2.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-GrantRole.md": {
+      "sourceHash": "91d48cdca858e8a8aa1e8f8503c31dc912ab3f05c94f4dbe6a1fecb4449cc1b2",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-GrantRole.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-GrantV2.md": {
+      "sourceHash": "b050f99883a73ee9e1a56f1fc3f04e01c5bcf910071332ee4698e45f6cce9352",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-GrantV2.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-ListPrivilegeGroups.md": {
+      "sourceHash": "2ace0f7f6b07a27142c80d66e85d6a7e2ecf529db64b7e8a00882795f33e183b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-ListPrivilegeGroups.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-ListRoles.md": {
+      "sourceHash": "8474eeac945fff95cdad45649300b695da8469360748027eca1e45e17064684d",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-ListRoles.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-ListUsers.md": {
+      "sourceHash": "3983c6396f8c644dec77281f5b953c96091103cd071db7e14140e592a6affd2c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-ListUsers.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-OperatePrivilegeGroup.md": {
+      "sourceHash": "522637fd5d7e24356c9c0c2d1662387b83cd6c522d5b8987575725cc7a00beb1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-OperatePrivilegeGroup.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-RemovePrivilegesFromGroup.md": {
+      "sourceHash": "973a243b90ad4591fd6227595a3d867e3ecfebcce9b792b4f1ee7dec23655406",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-RemovePrivilegesFromGroup.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-RestoreRBAC.md": {
+      "sourceHash": "d73b4c009f27d4929a98b9c504d3ee597e4a6952a2ef78541faa975b8fcfa472",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-RestoreRBAC.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-RevokePrivilege.md": {
+      "sourceHash": "5f432fdd43e5291758ce558e98b6d6d455f58d1688b6a5773c0ae196ed2a94a2",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-RevokePrivilege.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-RevokePrivilegeV2.md": {
+      "sourceHash": "2c524fe0b46e3e30825680f70097b91d56313caa673fc01a61d68346dbf4fdba",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-RevokePrivilegeV2.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-RevokeRole.md": {
+      "sourceHash": "fe57a33b4f3d8c93bc5336f3e7f1e02574842a4c306426e0e3137cf62cc16898",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-RevokeRole.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-RevokeV2.md": {
+      "sourceHash": "6b13dfec4a9c6760e05ce13488efa432884962ce0f163390c2879a98e5cb72ce",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-RevokeV2.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-UpdatePassword.md": {
+      "sourceHash": "93c2abb7030e3418dec137362613da213813775dc74d9988622e658a9156f0cd",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-UpdatePassword.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Client/Client-ClientConfig.md": {
+      "sourceHash": "b51819aca939ee64ae47d510fa7dd833c690d06ae666f42b3db0cb6a0a0ac861",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Client/Client-ClientConfig.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Client/Client-Close.md": {
+      "sourceHash": "d06d638e825652489bb0fa772776e02879e4263b2e47edb7734c0ecdedc61cbc",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Client/Client-Close.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Client/Client-GetServerVersion.md": {
+      "sourceHash": "bf72515cc15939959b0a94a2aebb2742909e62dc960ebbde4f7d05eaf44d26b9",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Client/Client-GetServerVersion.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Client/Client-GetTelemetry.md": {
+      "sourceHash": "891c6ad925e826f50760c72c85f3967a9e4c37e1cdd04ac966c8045974102c98",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Client/Client-GetTelemetry.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Client/Client-New.md": {
+      "sourceHash": "6b4558811a50a1f9c1c7c3d0c96ffbef42f55e488a526b2d5b53ce81fd144dd9",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Client/Client-New.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-AddCollectionField.md": {
+      "sourceHash": "6f85c16a50a50b92364cb9c724e89853f03bf2575acda0d8dc28ad970226af4a",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-AddCollectionField.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-AddCollectionStructField.md": {
+      "sourceHash": "4d7ec04fc8d82fd1b7599e4dfc14600f2f4f6d3438cfcf6961c6221cc916cc50",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-AddCollectionStructField.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-AddFunctionField.md": {
+      "sourceHash": "85b83b579485dba978d655269ed06865da74c238b8ec8606450c048c9618c14a",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-AddFunctionField.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-AlterAlias.md": {
+      "sourceHash": "73fbea87d37312010dc11ac9cf50129618efbd07f92f2cfde55cb5bc4bbb808e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-AlterAlias.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-AlterCollectionFieldProperty.md": {
+      "sourceHash": "41e845916ddeedde297bbb01101b5d104a6e46de20c24083688002235fbf22c0",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-AlterCollectionFieldProperty.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-AlterCollectionProperties.md": {
+      "sourceHash": "e905eaa856274f622aa6d588205deafdeed0a7e4e07e55c40d2e51f980692288",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-AlterCollectionProperties.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-Collection.md": {
+      "sourceHash": "4e1fa99ed5582d4b92c93e54056c07dd4b33eff85d34a98c270bbb120a5bd94f",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-Collection.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-ConsistencyLevel.md": {
+      "sourceHash": "a98af51864535c6f4f624845aceb1e1fc183e8e1de159e6046166e458ca6e00c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-ConsistencyLevel.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-CreateAlias.md": {
+      "sourceHash": "676a0b94b1a982f05bed79d5d67043868aabcbf1bf10551236b1e25ba2677bd6",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-CreateAlias.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-CreateCollection.md": {
+      "sourceHash": "2c6c17e4733aef95c50bc7ffc7fc9b0a7ce97065b0b93fb2e788c120b0b124e1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-CreateCollection.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-DescribeAlias.md": {
+      "sourceHash": "34a7523f31e61e70d6c9945738ffb7649d32fa6c0be2124d4d6bf4171ff33ee1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-DescribeAlias.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-DescribeCollection.md": {
+      "sourceHash": "04bbcdf8758dae6cc2177a0f2f125b90e0c98c41b8c5a087cbd958dacd200b30",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-DescribeCollection.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-DropAlias.md": {
+      "sourceHash": "96f60501cec8f153e3da1876d980cd0d2d595f2d167065b4a374def7c7d5a834",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-DropAlias.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-DropCollection.md": {
+      "sourceHash": "e1281428e674e277f6e26aa5e05df7307afe7a5277767f1e2ad631f74034e806",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-DropCollection.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-DropCollectionField.md": {
+      "sourceHash": "1f09e5c36e05b3029fc37cf813c31c0fd2c54a896cd68247e3257d0657b327f9",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-DropCollectionField.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-DropCollectionProperties.md": {
+      "sourceHash": "659e9ed1bdb1fc18570236f1e0ba1e278d39fe18ea462276650f1dddf11c1f3d",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-DropCollectionProperties.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-DropFunctionField.md": {
+      "sourceHash": "d6429c6326fc6b7816460b8266694feb4174dc59f8b8f0c97ba6cd510c59e042",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-DropFunctionField.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-Field.md": {
+      "sourceHash": "b2ab30b3111f537be5d0b3460738adfad3241418a7b9aeb9ea9a202734754e05",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-Field.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-FieldType.md": {
+      "sourceHash": "471f388c3549caa7e2a9790c3e5176291b066f7e9ad7d8b98788652cc64ce58c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-FieldType.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-Function.md": {
+      "sourceHash": "b2e16a61790974c8dc57309a1e271bd30073d29fe44d2dae2d91b5e501fdc04b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-Function.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-FunctionScore.md": {
+      "sourceHash": "0a5895154e67453d3f2895c5640dbf218935580f8e2ce286bb329e41e3d2e852",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-FunctionScore.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-GetCollectionStats.md": {
+      "sourceHash": "3b90f55c8e312bb8a4e3f87ad33e6e8f4013f62d358d4bf9df073c439b57f670",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-GetCollectionStats.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-GetRefreshExternalCollectionProgress.md": {
+      "sourceHash": "c704546688449ae6dd18fcefa80ff71fe32d551885bb2985da82bfb2ca45d99f",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-GetRefreshExternalCollectionProgress.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-HasCollection.md": {
+      "sourceHash": "2f62ea903fd8b20d7eaf67b13c112020b031cb094dba85e3eb8fd3f1b13328af",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-HasCollection.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-ListAliases.md": {
+      "sourceHash": "147ec8d77bbf748eff7673b64dfb8f70996b3302c1ddca0400897113a292e467",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-ListAliases.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-ListCollections.md": {
+      "sourceHash": "4d91762dabeada4a788db6426ef03f4012227e120a07b5ca979681d292054336",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-ListCollections.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-ListRefreshExternalCollectionJobs.md": {
+      "sourceHash": "2b1761b1971e4e8a7841fba689606caeacb7b8f9a6465080007a28473718b12d",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-ListRefreshExternalCollectionJobs.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-RefreshExternalCollection.md": {
+      "sourceHash": "3c74345dca38e9f0914fc47d7efee5ece0ca6cc42d4509aeacae2d26bd0fa4b7",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-RefreshExternalCollection.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-RefreshExternalCollectionJobInfo.md": {
+      "sourceHash": "c6e828ea634bee5b384be26f35f6d50784fe9c889a3ee281b0bf6468b01c798d",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-RefreshExternalCollectionJobInfo.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-RefreshExternalCollectionState.md": {
+      "sourceHash": "003457a0b18c835ea1197f1fa3e9e3e126393ac5e11fe18569c0e5ca432f5171",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-RefreshExternalCollectionState.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-RenameCollection.md": {
+      "sourceHash": "2b80265fc63541b8fbcf728e8dcb0b17abe0fe6d7c7bc4674e4abf8adee0857a",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-RenameCollection.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-Schema.md": {
+      "sourceHash": "31fca0237d8567070849aec0a3931bde533535d1be0b754c2bfa9edc35f4dbe3",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-Schema.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-TruncateCollection.md": {
+      "sourceHash": "5de885ae89a8445719661ae055ae4d3d474af37d65689c133b0c1b410a728cd1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-TruncateCollection.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/DataImport/DataImport-AbortImport.md": {
+      "sourceHash": "781fdeb4d7b54b191041395319df20458619930f0a548eab5cd92ce9ff942e27",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/DataImport/DataImport-AbortImport.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/DataImport/DataImport-BulkImport.md": {
+      "sourceHash": "69bf87727403b1c541b81cec4c2a53a19740777d530760f30c9aed1b28e18572",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/DataImport/DataImport-BulkImport.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/DataImport/DataImport-CommitImport.md": {
+      "sourceHash": "fd792aa1d3f086d36b33e9648dedcc775bda20f70be9359bf2c0315571d37b0e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/DataImport/DataImport-CommitImport.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/DataImport/DataImport-GetImportProgress.md": {
+      "sourceHash": "27a500b94055d0e8626fcfb2a1e4d8af0c19c8dcae99f8eeb178dd24dea8285c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/DataImport/DataImport-GetImportProgress.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/DataImport/DataImport-ListImportJobs.md": {
+      "sourceHash": "d6fe7e7679c8bcca3644de7fa4019988ad19c26b243f5928904a2c6bf53c8372",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/DataImport/DataImport-ListImportJobs.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Database/Database-AlterDatabaseProperties.md": {
+      "sourceHash": "952d39eff3aa2ce2efca344dfed3cd44dd007e6d8f72a99b972e7110d4099930",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Database/Database-AlterDatabaseProperties.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Database/Database-CreateDatabase.md": {
+      "sourceHash": "97cf47387bddad7d8ad0a90b52204164ee93950192bc5e43e03104d748124c30",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Database/Database-CreateDatabase.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Database/Database-DescribeDatabase.md": {
+      "sourceHash": "50e8842b1917fe1a9d1f8ac1b0bc6a47a6fa13e0bc9002f527dcd01a805c58c5",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Database/Database-DescribeDatabase.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Database/Database-DropDatabase.md": {
+      "sourceHash": "5c726272a57f93b2e7c6552c78728742ef259b2b45c8b4dedf379f02e6ede56a",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Database/Database-DropDatabase.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Database/Database-DropDatabaseProperties.md": {
+      "sourceHash": "c7ff7122ed455819b5a0fab366aa001054e30968552b5896b8931a76ba8a47bc",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Database/Database-DropDatabaseProperties.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Database/Database-ListDatabase.md": {
+      "sourceHash": "85a4f85366a49e31295422810560ff4ba64a15d2fafb7b7e22606e0dc5e16d36",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Database/Database-ListDatabase.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Database/Database-UseDatabase.md": {
+      "sourceHash": "fa95ab228941ee75084311c751584bc218a8d87e6f57ef2715dd53af3b231533",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Database/Database-UseDatabase.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/FileResources/FileResources-AddFileResource.md": {
+      "sourceHash": "31d4ea645428734409a6a3045cf3866717a11ec2fceb5fe9f6834a7f25fd8601",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/FileResources/FileResources-AddFileResource.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/FileResources/FileResources-ListFileResources.md": {
+      "sourceHash": "4c6226d5db20825fb041e64aa7e695a536b58434fb7f5b64a63c9a0b85c855f1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/FileResources/FileResources-ListFileResources.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/FileResources/FileResources-RemoveFileResource.md": {
+      "sourceHash": "1469f5f92567e7485e0da34f060524e5db4472b7f1887d0fe9909aeed9214088",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/FileResources/FileResources-RemoveFileResource.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewAISAQIndex.md": {
+      "sourceHash": "8f3a0120f5993212f4637344829e5b889fff19546f3c7ef4fa137afd480e71a8",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewAISAQIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewAutoIndex.md": {
+      "sourceHash": "5bc1c77c72aab7765ce356eabe6e24be3811f0b6c51d2d1f9231d7acadcc0ce4",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewAutoIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewBinFlatIndex.md": {
+      "sourceHash": "77090fbff62e2f40e4b9055bb5908df33b6ca48d5e0959eaaecd65120917f836",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewBinFlatIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewBinIvfFlatIndex.md": {
+      "sourceHash": "e1ad62e30dc2ff65203b7f900ceac9980dc59b96ba68b60438c7963b2462b9cf",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewBinIvfFlatIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewBitmapIndex.md": {
+      "sourceHash": "df7f506158feb332741d4234632080bc0dde0ccc1594e79735ab4951ab6afdd2",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewBitmapIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewDiskANNIndex.md": {
+      "sourceHash": "7cc3ad152f89d80a6eb4823c9b1fff750525fdfb72baac1c0e52605ad4c6e13c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewDiskANNIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewFMIndex.md": {
+      "sourceHash": "a86c0da24aca7e955351c6261e389f931f2df9dde4721d9dcd57ee0d9d71958c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewFMIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewFlatIndex.md": {
+      "sourceHash": "079e67d368da4adcad350b6a1e250a8265da161fa0c2864d3288934d934ece04",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewFlatIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewGPUBruteForceIndex.md": {
+      "sourceHash": "e80896c307183a97ece36097528dc5aeb84ea83d442cfc27b0ee799e0649317a",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewGPUBruteForceIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewGPUCagraIndex.md": {
+      "sourceHash": "685fb071ffab9c0df7c44b4fc52d1110f0462d60f1161c3085c0eb8e391ffdd0",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewGPUCagraIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewGPUIVPFlatIndex.md": {
+      "sourceHash": "03c9155360e27419e1d70c66636f857a5a59ee125e1c512d8eb738107e7cbd1c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewGPUIVPFlatIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewGPUIVPPQIndex.md": {
+      "sourceHash": "eedcfff309c2ff290f9f07678030e8cb3e64958a441e55fa1f9cff3692a9f219",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewGPUIVPPQIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewGenericIndex.md": {
+      "sourceHash": "5e6a4bcf72591287b4f9b80e66d5dfa7192f436e4cc347217a37c7e24c834dbe",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewGenericIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewHNSWIndex.md": {
+      "sourceHash": "201581ed602984b03427e1bcb88f5447d6a9a3e7c810bb7644b14276a9d32e04",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewHNSWIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewHNSWPQIndex.md": {
+      "sourceHash": "2b6efa41a48236208c2d9c9e8458fc51770266a37b06bd405819d0d2c34dcbef",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewHNSWPQIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewHNSWPRQIndex.md": {
+      "sourceHash": "9ce2df3d4861b248cc60d0d7ecd71e054a2f0b841a4839f7c6bde30297385843",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewHNSWPRQIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewHNSWSQIndex.md": {
+      "sourceHash": "76b96ba358d9609ab12bc52f2316dc844bed277f490be0f2e053082877be9881",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewHNSWSQIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewInvertedIndex.md": {
+      "sourceHash": "3b526be53a84e776b9b4258291b39a61be6d006afe992e636c18ecce13ddc691",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewInvertedIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewIvfFlatIndex.md": {
+      "sourceHash": "b2ba418b5b8354fe2b52614716e4efff6a09536c745fbc34243e3b288eff576b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewIvfFlatIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewIvfPQIndex.md": {
+      "sourceHash": "63712db88d6bc2d5fac34423e8b3470177f39a7444a5e53dd749bc71ee315bb7",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewIvfPQIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewIvfRabitQIndex.md": {
+      "sourceHash": "c6409654f1b895c0d23c621098896386c0bc070fd4a201182530d59afda2a274",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewIvfRabitQIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewIvfSQ8Index.md": {
+      "sourceHash": "1e1e680fbb16736ca281de3ead4cedfba9df2ea237d602c399c0eb9e4d11404e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewIvfSQ8Index.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewJSONPathIndex.md": {
+      "sourceHash": "bcfe9be7a02373b8bf14a3b1cf0df1b37467de446bdeaf0e8cb1e22a18246ce4",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewJSONPathIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewMinHashLSHIndex.md": {
+      "sourceHash": "9166f33ea6894b6de4501cff29a634b73954e2b0328a40b82068756cfbd658dc",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewMinHashLSHIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewNgramIndex.md": {
+      "sourceHash": "c4d54ded8c2c1c9e0608be475d18ac3e8d41923578199ca75fed03d824c7948e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewNgramIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewRTreeIndex.md": {
+      "sourceHash": "29e08070d54a0363a290c59a86639e6cdb658f1019f315d86304d5f8a4496510",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewRTreeIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewRTreeIndexBuilder.md": {
+      "sourceHash": "ff8709e702c97c374bc08527bad772f2a0c6b7df61d7d246b7addcae0ac839c1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewRTreeIndexBuilder.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewRTreeIndexWithParams.md": {
+      "sourceHash": "f4bb982ed105734f4dd5bedd6dc7a32d18c5f91a05747d5b378efd273236d50b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewRTreeIndexWithParams.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewSCANNIndex.md": {
+      "sourceHash": "1c5cdad7041b2f20059b17dad3e7590a3c726e2db154824f0e048438a93d4f44",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewSCANNIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewSortedIndex.md": {
+      "sourceHash": "21032d1476af9d7885fd193ead54fc990c51a19980c6ffe38ef45f897cb0e16b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewSortedIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewSparseInvertedIndex.md": {
+      "sourceHash": "0064da8e1f200e7000967dd8b1e2b4aa23cbeb05395212a1d0876f3f3ed90ee2",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewSparseInvertedIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewSparseWANDIndex.md": {
+      "sourceHash": "4814fe5dcaa21c308d763d4ac0fae228dec02e6487fb91773b4de22ebaf26a16",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewSparseWANDIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-NewTrieIndex.md": {
+      "sourceHash": "809a000eed90555ab4ffa2d607e539ceeeccef66da629de63f905f4d01eaf8b7",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewTrieIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Index/Index-WithExtraIndexParams.md": {
+      "sourceHash": "d8c541e731940c857642f3d79519754460ddea671326404aa07ddb02c427c95e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-WithExtraIndexParams.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-AlterIndexProperties.md": {
+      "sourceHash": "a886e94b911eea0b60df221c3f75a8fefdde7742bb66ac1d877d43d33bba1461",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-AlterIndexProperties.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-Compact.md": {
+      "sourceHash": "af0fa293ffea8438ce714e93f0b84fea5134e984142d18284af6d2aa2fcd0a26",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-Compact.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-CreateIndex.md": {
+      "sourceHash": "a6e70634123fc3027e3f74d531d5b7c047f09756a2eb5cb0ede12083e5364ebf",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-CreateIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-DescribeIndex.md": {
+      "sourceHash": "0a021e0844aac54c85c626f632ba630973584eb713e3736efd0e7ea3d16d7bf0",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-DescribeIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-DropIndex.md": {
+      "sourceHash": "b89dde914a5c0ea11f79dd7c248c5dfa8d21f4ff5a4a4d34ad3fae446518a722",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-DropIndex.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-DropIndexProperties.md": {
+      "sourceHash": "e0dbdf96325e82da345bcb796d98d770502e19f6975bbfaa92774c443b5543e6",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-DropIndexProperties.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-Flush.md": {
+      "sourceHash": "b5e6eef01465d987c8dea78971753c4c33a9608865e7ffdb9728cb12b426e06e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-Flush.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-GetCompactionState.md": {
+      "sourceHash": "e3830abfbc1d88fd847b11055d5ce5f067cf610d09e30b83e66e8923fcfc3467",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-GetCompactionState.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-GetLoadState.md": {
+      "sourceHash": "aa2dae1b2e2bd7c619bc4cd6d19374d52e87de95b3bc2a44ece15874b9e80f06",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-GetLoadState.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-GetPersistentSegmentInfo.md": {
+      "sourceHash": "79d86faef9dbfe3389321ac8c25e02cd14216874a5210461547f8178491f2122",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-GetPersistentSegmentInfo.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-IndexType.md": {
+      "sourceHash": "eb8cd87a98a0f3db4a70898adc18744473d7c109e8722599f2dfb685012d9210",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-IndexType.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-ListIndexes.md": {
+      "sourceHash": "3a1c06f2d42d48ed3781e14338199b044cf5bc42594577ec792a82dc0f5c6dbf",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-ListIndexes.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-LoadCollection.md": {
+      "sourceHash": "b492990ebbe63fc3e71ad5d9e7ddf7306923bbeed3f1669c520b232b12aa97c2",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-LoadCollection.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-LoadPartitions.md": {
+      "sourceHash": "c22bdb396e09f0088b18f53467607447c954e41bd3de6ffca2e890b7f5a590b1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-LoadPartitions.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-MetricType.md": {
+      "sourceHash": "d314b35b5524999511e1f0bbbb82d5bf250537ca76df37bad2f5cf9a836aa9ee",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-MetricType.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-RefreshLoad.md": {
+      "sourceHash": "64e1f3343a4e972ef594e11bb7851493d85b00d4dde2b9f7dd12b80e1b19d07f",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-RefreshLoad.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-ReleaseCollection.md": {
+      "sourceHash": "9767b083eca7346d2ce98bb2bcd4610a4bb3c6b6f29e506efa9971b2b475b991",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-ReleaseCollection.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Partition/Partition-CreatePartition.md": {
+      "sourceHash": "140c75743590c9f89f2271356d02a06a6563528c55f40d6c687f3f3fd9750f08",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Partition/Partition-CreatePartition.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Partition/Partition-DropPartition.md": {
+      "sourceHash": "6a76052924d9e54fd5da85d0d34f93fac11abb3e43d70df92889784bf601e6ae",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Partition/Partition-DropPartition.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Partition/Partition-GetPartitionStats.md": {
+      "sourceHash": "a1f5f66f48a9d9ae3b2ffeee1f9a52299f1de449614b529684acd3c19359fbb9",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Partition/Partition-GetPartitionStats.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Partition/Partition-HasPartition.md": {
+      "sourceHash": "bfadf37a58ada7519e68561ff9051f3aebbda989d6de8858e38d5be7162b283c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Partition/Partition-HasPartition.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Partition/Partition-ListPartitions.md": {
+      "sourceHash": "f422009be84f63c826b0b4c418ca9ba44791666ef0bbc14ed4906a5b426aaa08",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Partition/Partition-ListPartitions.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Partition/Partition-ReleasePartitions.md": {
+      "sourceHash": "4c567d4a26c6a819b9b8ff4f94a8247aae5a6c1cd1186b510a2c56943a3a6eba",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Partition/Partition-ReleasePartitions.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-CreateSnapshot.md": {
+      "sourceHash": "4232f564330c09f8b497a4559b5649335231eafc0c8644dae2499bd089169bdc",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-CreateSnapshot.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-DescribeSnapshot.md": {
+      "sourceHash": "337900131081734b052f427535a0ed8cb9de3e13c3e8f85e65b44e9e5e46ce49",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-DescribeSnapshot.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-DropSnapshot.md": {
+      "sourceHash": "43cbadaac76ab5bbde265383903285d55a13cc5cc75145da6931f3a0cee9e972",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-DropSnapshot.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-ExportSnapshot.md": {
+      "sourceHash": "1e2842ffee05700a74656c474ab364503f170738e5bcbd45dcd1281106fdea44",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-ExportSnapshot.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-GetExportSnapshotState.md": {
+      "sourceHash": "7f1305107b674a26f455a48d59395632e94196d23d967d22a93a3b9146800c6f",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-GetExportSnapshotState.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-GetRestoreSnapshotState.md": {
+      "sourceHash": "c6ed6c8433b850dc3a30bc91d622486dcdd3b7254679d377b9d3c9afeaf027a3",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-GetRestoreSnapshotState.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-ListRestoreSnapshotJobs.md": {
+      "sourceHash": "8c7bdacd5d65daaba4bbbfb7ac7e649524107c6f1be095cf727088c2382812a6",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-ListRestoreSnapshotJobs.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-ListSnapshots.md": {
+      "sourceHash": "d7cf48d4a67b39524cd60b8feb8dc128c9e0ee7bda8266cb8420ca2c60c991b8",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-ListSnapshots.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-PinSnapshotData.md": {
+      "sourceHash": "423f0fcd2fa636c04470e3903f4e7570ec6b37184f3631861b0c797cf45eb940",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-PinSnapshotData.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-RestoreExternalSnapshot.md": {
+      "sourceHash": "7eac4f77d697192ca3428c7a8062252ac8ad709b29e0c372daa4fd2a01577fac",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-RestoreExternalSnapshot.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-RestoreSnapshot.md": {
+      "sourceHash": "a527bc67b9190c7808ef4bac5651bcbbe2f0c2846d01208fca4110b01b55511e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-RestoreSnapshot.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Snapshot/Snapshot-UnpinSnapshotData.md": {
+      "sourceHash": "8ae81e3162810e353674574a07a3c9c169b53ad803cc027ad52f9b3eda02aa84",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Snapshot/Snapshot-UnpinSnapshotData.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-AnnParam.md": {
+      "sourceHash": "d87b8aada7741d794c1da276eda68324d7dd592a23cef848ab818c81c21943b9",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-AnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewAISAQAnnParam.md": {
+      "sourceHash": "4e8f5292fef5f72b7d935260fe1a9fba77dcc02e873162dee9b0b9e47b99bbf4",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewAISAQAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewAutoAnnParam.md": {
+      "sourceHash": "d4ae2fbfacf6175ced49ea4e9b7ef49f3a19fcd751bc5dd2f6a08505ac7d3c42",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewAutoAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewCustomAnnParam.md": {
+      "sourceHash": "f0bf55326a4d92d3a57ab3035095da7610d89be4a2d828df07a1e97c0a430b9d",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewCustomAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewDiskAnnParam.md": {
+      "sourceHash": "a0338210d0077adf36f772c0277c0fb4b1f813192e5d5d3bbb626ddfa831a00a",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewDiskAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewHNSWAnnParam.md": {
+      "sourceHash": "bc4979d644b0a0d751c40757bc56fd69a0d30b7c12c8d75ed618ef248dc53bd8",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewHNSWAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewHNSWPQAnnParam.md": {
+      "sourceHash": "27b71bf007cd57e40db650dfde6700906764ed322097f9d4b540077098f8d434",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewHNSWPQAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewHNSWPRQAnnParam.md": {
+      "sourceHash": "71861ac0c6e8d5764cae2a486df8a49a472ad9cf1754d1efc4e15d9645e2e07f",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewHNSWPRQAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewHNSWSQAnnParam.md": {
+      "sourceHash": "99db8768856c635e20be87f63706b637db5e2a7bbbc3f2626aac6100f23e8088",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewHNSWSQAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewIvfAnnParam.md": {
+      "sourceHash": "9fac41d3a92fb888cfb34652e3dec85c7fce9df28e2cc74545ac9f5f8fcc77fe",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewIvfAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewIvfRabitQAnnParam.md": {
+      "sourceHash": "da6d44e391cbf51225116a1076bdd1d682490a50f16e8f8f04a3763802ec8632",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewIvfRabitQAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewMinHashLSHAnnParam.md": {
+      "sourceHash": "2333b45c68a27bb88947d7fef8ba62d3c548436f37ff71dbe45039b2ba7e2bb8",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewMinHashLSHAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewSCANNAnnParam.md": {
+      "sourceHash": "fef74c998559dd1b29b8a0f77db8427331509fda4880d8e79fab319524d143aa",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewSCANNAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/AnnParam/AnnParam-NewSparseAnnParam.md": {
+      "sourceHash": "18cdacfdd0643d410ebac94d2fcf3b60351270330077f7c0c587ee71dd6d83e1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/AnnParam/AnnParam-NewSparseAnnParam.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-Delete.md": {
+      "sourceHash": "e4a08274a6860c462d580fc65442ae4adf160ce124daf06f3ca61d16d6629a21",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-Delete.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-Get.md": {
+      "sourceHash": "a4c57951776af38bdd6a5e2f9ceb0e442e5fe198c3ba53d5ccf53fa6022edb54",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-Get.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-HybridSearch.md": {
+      "sourceHash": "1739429337f1d5e46a9fb668c55d330bf6143b3d2dc72d9eb90b5ebd45982534",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-HybridSearch.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-Insert.md": {
+      "sourceHash": "88eb53979d91ca0361c855157e64bd749afc36f60cf359c752d9c178868283d1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-Insert.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-Query.md": {
+      "sourceHash": "9f7976b50e8418a2216fa83cccdc8a25edf84dfaf59c923d3083caecab6b315f",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-Query.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-QueryIterator.md": {
+      "sourceHash": "6250a458c61e9ec2615f4b7a3c30f976c9965ef2ab48b1ae432c3989a88a5924",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-QueryIterator.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-Reranker.md": {
+      "sourceHash": "b1caddd3b825eb9e64a5d9e7b60f8057b4a40847b02cc3b0088cd677a07f85de",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-Reranker.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-ResultSet.md": {
+      "sourceHash": "d98efc4c9567be9acc59d34da43e06553246006db585a145457b554fac370ee4",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-ResultSet.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-RunAnalyzer.md": {
+      "sourceHash": "f4887c800d077d6d8e632e6ce1aaa2037c1597d5db6f8a9f63004b1b55a37c3a",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-RunAnalyzer.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-Search.md": {
+      "sourceHash": "8b5a44be91f0c1a9bb866051445327e6188977096b4460e7eb24e909e1f23ad7",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-Search.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-SearchAggregation.md": {
+      "sourceHash": "c78ae1012c2491c3116f34454600f174038b8c03f7a8b176936e4fc229fd3bc0",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-SearchAggregation.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-SearchIterator.md": {
+      "sourceHash": "8051ae9236635acbdc6e89d9faad3d908287858f44d6206fbcc1c65c02bb8011",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-SearchIterator.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Vector/Vector-Upsert.md": {
+      "sourceHash": "ff8ed194f1a4ebbe6d3bba290c1ef6805634de9b8fbd21a6c6be8a5b9f62623f",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Vector/Vector-Upsert.md",
+      "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
     "content/en/reference/api/go/go/go.md": {
       "sourceHash": "218599e17d7de91e389aeeb273df8b77460e10dc8c268b05010e9e52480962ee",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/go.md",
       "translatedAt": "2026-09-15T13:53:02.040Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-AddPrivilegesToGroup.md": {
-      "sourceHash": "29c827af155da072912aad1b0242681cfa021f1fc0734f3759827e1c4cd70b29",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-AddPrivilegesToGroup.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-AlterRole.md": {
-      "sourceHash": "63a4c11e4e8f567557c742c97e6030415233e10c6677e3d6aee88aaa2571a2d3",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-AlterRole.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-BackupRBAC.md": {
-      "sourceHash": "6bba7754d406be4625616843ebefbef2fad1dc97ed550eac8053702c76fab4ab",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-BackupRBAC.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-CreatePrivilegeGroup.md": {
-      "sourceHash": "d505a2a68c1e86042af8664d5af84a4f86952590922bf371ad31572b2fdbf9d5",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-CreatePrivilegeGroup.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-CreateRole.md": {
-      "sourceHash": "fd9c7225a416bfc9e906e58403a8db6455bd191c3ae0342be841b302f5b8cfe9",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-CreateRole.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-CreateUser.md": {
-      "sourceHash": "6890911a765b6526906d26aab58e0345485b447c26ba46296be9a5f202f94425",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-CreateUser.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-DescribeRole.md": {
-      "sourceHash": "c060ede4e54a0ada56b80cb29f1a15fc8e42a12c42b638fd74a18b22f9b28ee2",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-DescribeRole.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-DescribeUser.md": {
-      "sourceHash": "e07cf6db0737d32f45620413c1f3362b1b06f4110e8665b64da019a8d1bd45f1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-DescribeUser.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-DropPrivilegeGroup.md": {
-      "sourceHash": "43f48adb790de68b545671205c3febf2537f81070cc9c186df18c885ca3ec8a3",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-DropPrivilegeGroup.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-DropRole.md": {
-      "sourceHash": "c7e4b3548658dd3e53870c5a03f2ff1d91f2c8bc23fb842c1877fe13742cd43e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-DropRole.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-DropUser.md": {
-      "sourceHash": "7c52139c3fed629765cd4c89d6c1b9f61e80827d67e55ac0397453fd7010d9b7",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-DropUser.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-GrantPrivilege.md": {
-      "sourceHash": "b025f909b2f6b81e0ffe7fe861a8dda1485c72cbcbcbe6d2b909a12dc8bc701d",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-GrantPrivilege.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-GrantPrivilegeV2.md": {
-      "sourceHash": "f58f1b1f6ff509f3b144ca9e8548d322f04d908b9353d8719f9558ef1eef977f",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-GrantPrivilegeV2.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-GrantRole.md": {
-      "sourceHash": "8555bee0dc9dda9485473be4a8496a7085f3aa05ca242bd03289bf2d72d980ba",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-GrantRole.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-GrantV2.md": {
-      "sourceHash": "7ebc6ab1621aa3cb507300f602dea1215a1cd383e58a1300814aea9ab411d65a",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-GrantV2.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-ListPrivilegeGroups.md": {
-      "sourceHash": "fa664bb6ca1d687cbbe118a9c68273f33ec16fae71806b97bc5e42ce2b780d13",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-ListPrivilegeGroups.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-ListRoles.md": {
-      "sourceHash": "ead456b0fe2fdf9541c8d772a904f1e435fcc93ea3b3dae188de502d1a76e28d",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-ListRoles.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-ListUsers.md": {
-      "sourceHash": "d956e1efa7e160bb3e2f299eaad3676e768d94073970ba44ed52fcaad1d766c6",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-ListUsers.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-OperatePrivilegeGroup.md": {
-      "sourceHash": "0216fc440eb54cec96b56286e712b4506d1216f43802a60c240026d11ab063b2",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-OperatePrivilegeGroup.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-PrivilegeGroup.md": {
-      "sourceHash": "65eb6a517427aae673a3234ce36a41fecccbeeb29044b2e966309b76e27d8c1a",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-PrivilegeGroup.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-RBACMeta.md": {
-      "sourceHash": "b0e31eb9fecd3b702fb7df8adb400f30385206e83e938f62d12a379e8865024c",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-RBACMeta.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-RemovePrivilegesFromGroup.md": {
-      "sourceHash": "22520ba13ac0f397a77dbf59f08043454deea5d2cd11a20dc8308a934201f700",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-RemovePrivilegesFromGroup.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-RestoreRBAC.md": {
-      "sourceHash": "2c8350801e20957a49b5764e8e5036268c7f2ab8de3e2e8c9bc00b658fadec2b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-RestoreRBAC.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-RevokePrivilege.md": {
-      "sourceHash": "4eff72464a78814f3955089b126f43d4092e3af624424509c875d2290c1c7d7d",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-RevokePrivilege.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-RevokePrivilegeV2.md": {
-      "sourceHash": "8ce2b28791b4b7be5e48188802fc5571e85d2ee76b793591fe3db5a22a8bfb9e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-RevokePrivilegeV2.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-RevokeRole.md": {
-      "sourceHash": "39bf460c229ced356287f50862aec604e80d8f391ed59b7069243cb31cb5cb98",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-RevokeRole.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-RevokeV2.md": {
-      "sourceHash": "6c729c9598160d70b4bdf537e8380ecc90fd7211a77f0bef9562b37c279a733b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-RevokeV2.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-Role.md": {
-      "sourceHash": "0f0cc0f879e3b040006e86aba2d4eb3da4d89d0bc53ad74f0f64eb63ba6d0d75",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-Role.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-UpdatePassword.md": {
-      "sourceHash": "a41dee483abcd145444d37e684e7238e34469ea3d927db2160c313fd3535c410",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-UpdatePassword.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Authentication/v2-Authentication-User.md": {
-      "sourceHash": "aa8121218f88911276abfd4431733104fd28b590711344b32ab1ca29cc20eb42",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-User.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-CDC/v2-CDC-CreateReplicateStream.md": {
-      "sourceHash": "8ec68c19fe2d7c81ebc39173e994982fdab9fd83bf9c23079d359296a50fd615",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-CDC/v2-CDC-CreateReplicateStream.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-CDC/v2-CDC-DumpMessages.md": {
-      "sourceHash": "a40dbca01ac0a189b59864bd976455cf2c0ee3735816f7c0ff7121dc28126b90",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-CDC/v2-CDC-DumpMessages.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-CDC/v2-CDC-GetReplicateConfiguration.md": {
-      "sourceHash": "259a1d55003f9f045f6152eb8f0ac42f25a07d4097e340cbfa13d0088fad798a",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-CDC/v2-CDC-GetReplicateConfiguration.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-CDC/v2-CDC-GetReplicateInfo.md": {
-      "sourceHash": "01e61baea3bb441f16068839ebca3e2769995125d89a67f428f9967fa265eefe",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-CDC/v2-CDC-GetReplicateInfo.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Client/v2-Client-ClientConfig.md": {
-      "sourceHash": "80bd45a768e5f0fb1cc674dcfdb2709b19d3fae1bbeaecf71ba89333284f80b2",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Client/v2-Client-ClientConfig.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Client/v2-Client-Close.md": {
-      "sourceHash": "97090b0e958e03c455e13fcf32db9475cb765c1a72d0c6138384bcd0930aebdd",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Client/v2-Client-Close.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Client/v2-Client-GetServerVersion.md": {
-      "sourceHash": "118aba1d452e67aeb426bb228602806a0fd9038e8eda3e124085a6881ea770c9",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Client/v2-Client-GetServerVersion.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Client/v2-Client-GetTelemetry.md": {
-      "sourceHash": "9faf9f04491dada4962b082759cf446b774462de1b084513099165a514c09e25",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Client/v2-Client-GetTelemetry.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Client/v2-Client-New.md": {
-      "sourceHash": "cfb78f6cfc746b1943f57c43faaa499c62cfdff5cf398b81b9e07adefb2e0f25",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Client/v2-Client-New.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-AddCollectionField.md": {
-      "sourceHash": "fbc906d749cdf8ec3a2c406c6d86c3b2de441040a9182f3296427d99a3881344",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-AddCollectionField.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-AddCollectionStructField.md": {
-      "sourceHash": "ad81d82048ba80fa001d84354876c5b05365ab14c0fe8bc615e32739516e02b9",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-AddCollectionStructField.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-AddFunctionField.md": {
-      "sourceHash": "cc7a966bdcd9d9bdb72ab82e85c9ceb412c7ef5342d63b679c19df008a9386a5",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-AddFunctionField.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-Alias.md": {
-      "sourceHash": "f77ef4fa3112bab67929adde05f77d175ce29f63861fb8a551626568cbb9a307",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-Alias.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-AlterAlias.md": {
-      "sourceHash": "b712c5e05597cfb558fc167d40e4a1b98e5fb64078ffaba5a66830a067d456b2",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-AlterAlias.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-AlterCollectionFieldProperty.md": {
-      "sourceHash": "c63b6de2e99debd9d90898a09061a6efe953e43e6252d83a3edf5e48b231b0d9",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-AlterCollectionFieldProperty.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-AlterCollectionProperties.md": {
-      "sourceHash": "371ef919472bc700e024a6466090f36d165ed73fb461bd8cf201873fd9eefee7",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-AlterCollectionProperties.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-ConsistencyLevel.md": {
-      "sourceHash": "98be3e12fd122273933b7c9012436c8b2013780f050e92ca7b83a0ea229ab46a",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-ConsistencyLevel.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-CreateAlias.md": {
-      "sourceHash": "c97258c34d9765ecf0f5f1b10b99d2cdf30ffff851f9f7c0d3b6168f9b5be7f9",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-CreateAlias.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-CreateCollection.md": {
-      "sourceHash": "92c1ef89180697e7e4c38ce68c4bc33aa38cba6c66fd105d8ee6b5b196b64293",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-CreateCollection.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-DescribeAlias.md": {
-      "sourceHash": "0e2cdd12c005d2a0cb40d6dfb5d620d6a442396f83ef99c6bd33541d3a6bf744",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DescribeAlias.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-DescribeCollection.md": {
-      "sourceHash": "cde8537bff83dc6586cd32de1eaca812e0dba4da0b5bbedffcdc33d034a16fd6",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DescribeCollection.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-DropAlias.md": {
-      "sourceHash": "410e61764cb5f7b879059c35919123c2400599d6f2ac5d4f39960345226cc6cb",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DropAlias.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-DropCollection.md": {
-      "sourceHash": "8b97072fd1135d979ef50d359c0af8e3cc49d47f61de0477fc01d0f74e44bd1b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DropCollection.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-DropCollectionField.md": {
-      "sourceHash": "4fbf68dd2dc9c4be83a412069a5c422c96ac4f5d667d3a0c6cc48e9ff88eead3",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DropCollectionField.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-DropCollectionProperties.md": {
-      "sourceHash": "6cb2a57c3e0fba97f275e1e64a1af2c0fec16e4ac1d18031d888b01831a8c5f6",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DropCollectionProperties.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-DropFunctionField.md": {
-      "sourceHash": "6f64d3f80cd69ca953643a14f7472f40b624fd61aa9c305738a71f37a0c833e1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DropFunctionField.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-Field.md": {
-      "sourceHash": "827d4c0d7e321a7d6eac16d11866037691f829ba7f03a4756d616f3ca73fcfdd",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-Field.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-FieldType.md": {
-      "sourceHash": "df445ec18ed18e02760befb60524d65d96e19b3fe6c3bed229a658899cd108ac",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-FieldType.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-Function.md": {
-      "sourceHash": "a872276814fdad2e6d5c7baad0c28576be2275010411a9dbd869e74efe4b0bf0",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-Function.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-FunctionScore.md": {
-      "sourceHash": "0a9017d6409113630f443bad9fcf63be765d061a4708f5bf08e5092c2b201fc2",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-FunctionScore.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-GetCollectionStats.md": {
-      "sourceHash": "cb86d0dc07b29770d47ae7cee163dcef3719dd952533cb42a501629b3b11aac6",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-GetCollectionStats.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-GetRefreshExternalCollectionProgress.md": {
-      "sourceHash": "84743584b8358f84b62e1a6b71d209c4bdfcb07b5386b3bcf8fd5ce15bb527c4",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-GetRefreshExternalCollectionProgress.md",
-      "translatedAt": "2026-11-06T19:47:06.518Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-HasCollection.md": {
-      "sourceHash": "277d79f78a1411528d04d4d8d5e4d1bfd225516072f58e25ff1d6185cf1a7398",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-HasCollection.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-ListAliases.md": {
-      "sourceHash": "d1f1e48b5dfebb902150142e90b6db59a9171e6382f1dc9d9c0d16fb9ec1213a",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-ListAliases.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-ListCollections.md": {
-      "sourceHash": "6c5782bdaebcd4b3a92daf57a99ae7a39c2ac4ed804e60d7d61dd41062b7fde2",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-ListCollections.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-ListRefreshExternalCollectionJobs.md": {
-      "sourceHash": "13651e02bddabbd5078ab11d73f57a4c8c2e506a54037d815c150a57647103bd",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-ListRefreshExternalCollectionJobs.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollection.md": {
-      "sourceHash": "712cfbaef697d78e78cbf4a2cc398ff2140aa81256b130708736ec5fced10b44",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollection.md",
-      "translatedAt": "2026-11-11T16:47:10.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollectionJobInfo.md": {
-      "sourceHash": "6a547ac73205b9911fdba6666d4ac154d899e4111e5ffd6142b5da4bbebacc11",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollectionJobInfo.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollectionState.md": {
-      "sourceHash": "0005fef8e18017f78b5f794a05c9b5300ef35910b1f9ab011a54f86eda798a6c",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollectionState.md",
-      "translatedAt": "2026-11-06T19:47:06.518Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-RenameCollection.md": {
-      "sourceHash": "5c4b48da184d5d67affa74111d2b5dcfd5d744b720ebd41bad4cae2f9a4497b5",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-RenameCollection.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-Schema.md": {
-      "sourceHash": "34ac070fdca501cc10792e030bf730ee3ded1cd6300632d121084f98fae5f219",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-Schema.md",
-      "translatedAt": "2026-11-11T04:45:45.687Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-StructSchema.md": {
-      "sourceHash": "8b7aa5dbe4a432e3a7b564fe6054606ad19f986d1d58ed48f9e03be94c922e6c",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-StructSchema.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection-TruncateCollection.md": {
-      "sourceHash": "d3fd3adbcd43ca2156ac790397f543c8c14296e8062828e406eecfc417553977",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-TruncateCollection.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Collection/v2-Collection.md": {
-      "sourceHash": "03e1bfc45f88f966cee57341d28e605c2a23f2c10acc6fd42b97c9ccc219ee17",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-AbortImport.md": {
-      "sourceHash": "f17cd8dd49a33dc7e1ccd03a79bde65fb8760f8d18c817b9bf5e36f97398dd66",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-AbortImport.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-AbortImportOption.md": {
-      "sourceHash": "5266a1fee74c10fb01bece911f0d8fe711361d613d35dce78f37cf908e43f673",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-AbortImportOption.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-AbortImportResponse.md": {
-      "sourceHash": "35e0d59ef5c5ca595b93f4e1f6db410c9e226f54ea6442c50c1ec9c8f5b18a61",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-AbortImportResponse.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImport.md": {
-      "sourceHash": "e243c4c5a597f38edb5ee7c8afff8811a199145bffcc0bcbd13740f01776c6ce",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImport.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImportOption.md": {
-      "sourceHash": "b247e41214860423a6825cb9a472d7f064effd07cf77a04c70807294627f44a5",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImportOption.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImportResponse.md": {
-      "sourceHash": "822dd1e86445e2d3aa5720e583878f57f58bdc527ca89f4715246521f924c4e5",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImportResponse.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-CommitImport.md": {
-      "sourceHash": "3abed802a44b9cf7327a698bb76fc3fd1a71c7d360743b7dce2b4feadee1b456",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-CommitImport.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-CommitImportOption.md": {
-      "sourceHash": "011bfebeba2a70671f2a7506e62fded052664bf4c6468253f3d8f62527294edc",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-CommitImportOption.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-CommitImportResponse.md": {
-      "sourceHash": "6e6b47c87048a8beed6550cd06d50018682551cffba07b6c02848252973192d7",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-CommitImportResponse.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgress.md": {
-      "sourceHash": "e89f45aa9d1dccf15560912dd6418dfc30da19712f338fbf2d4f8f42f7b7f1b0",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgress.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgressOption.md": {
-      "sourceHash": "27c7f7cd9c21171068b0c9cc88ffe0bf8ada5c5699dfb282572cc6a5d8e09a73",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgressOption.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgressResponse.md": {
-      "sourceHash": "abbdb2bb43bd674fe3c03663cf55a829ab83a051c7fa83e174f9073391338ced",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgressResponse.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobs.md": {
-      "sourceHash": "168c9d88ab0b9b957cfbeae26809f766de4ccb5db6439a5d24f07b98df4c4dfd",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobs.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobsOption.md": {
-      "sourceHash": "c616d8a07c01e634d0afaf60d2fe0413d11379d1f7d0b9d76648dd7c58821b7f",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobsOption.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobsResponse.md": {
-      "sourceHash": "c1185add85ffd5cb685ef783a6e441bd275c91a52e10f6c88f7d685304888fbc",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobsResponse.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Database/v2-Database-AlterDatabaseProperties.md": {
-      "sourceHash": "11ce90ac58e5c63d6587c27b8e69a5cc0a7d0710325ae04775f260fde1fd63c1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-AlterDatabaseProperties.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Database/v2-Database-CreateDatabase.md": {
-      "sourceHash": "0e4ef3d5443b18a77b3abd86a6aa96ded660bf9de41195200360e1f36d00fe86",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-CreateDatabase.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Database/v2-Database-DescribeDatabase.md": {
-      "sourceHash": "683a4ea1bb3e539c7bdfbc69dbe5d79921b3b76d0a7805d65799b2648f390577",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-DescribeDatabase.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Database/v2-Database-DropDatabase.md": {
-      "sourceHash": "ed8fcaa9fb270119007c7dc9190e965e0ef60f7fdb1aee6d52c440c1134c14a2",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-DropDatabase.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Database/v2-Database-DropDatabaseProperties.md": {
-      "sourceHash": "2383c4df9c7f02f55c8bafd8456ca3fe3a0be8c8874a004963a545fa7328e1eb",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-DropDatabaseProperties.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Database/v2-Database-ListDatabase.md": {
-      "sourceHash": "01d97306709a41d5a645a37d41a4ec8e36399b53584bd7e35b54ed522708a856",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-ListDatabase.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Database/v2-Database-UseDatabase.md": {
-      "sourceHash": "ca204c87628a0cc5dae15d4d820ad8ff3fd31089a512479cb0d9f4d1d4d49f54",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-UseDatabase.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Database/v2-Database.md": {
-      "sourceHash": "2605d0b42db19b27102e3d4585e1399f23e64d29949b5c9a1076b2726157bb5a",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-FileResources/v2-FileResources-AddFileResource.md": {
-      "sourceHash": "4c7c6ef41c35fd6a26db33257e87a685161816baf1dafe399b72bf0d5cda71c6",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-FileResources/v2-FileResources-AddFileResource.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-FileResources/v2-FileResources-FileResource.md": {
-      "sourceHash": "b40bf27624927e66fda2dd33e12f088fb4771bba8f29b3255990b06c09bd2acc",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-FileResources/v2-FileResources-FileResource.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-FileResources/v2-FileResources-ListFileResources.md": {
-      "sourceHash": "576e0b382bc5b3383b2fd3bab30bcfeb52b09573f53bd8c44dc0787fb2f48c9d",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-FileResources/v2-FileResources-ListFileResources.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-FileResources/v2-FileResources-NewBloomFilterBlob.md": {
-      "sourceHash": "78827a19874b92ed798152cda0f079ee384f96b0ccc371923930a61b0d200657",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-FileResources/v2-FileResources-NewBloomFilterBlob.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-FileResources/v2-FileResources-NewRoaringBitmapBlob.md": {
-      "sourceHash": "93e93215ef6600c7b2812b5b39e7c2e2a378afb10b9e3048fb9fc52327bf0858",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-FileResources/v2-FileResources-NewRoaringBitmapBlob.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-FileResources/v2-FileResources-RemoveFileResource.md": {
-      "sourceHash": "15b0d1bf20a3c57f4622ea6046a51f16ddcb6a6d03940a7bf391959dfc2fb781",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-FileResources/v2-FileResources-RemoveFileResource.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewAISAQIndex.md": {
-      "sourceHash": "c3aa4dd7400513f069bfcac31764e02db3622037ce444b3a6f195ed045cfd8d1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewAISAQIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewAutoIndex.md": {
-      "sourceHash": "8e2067f60c7a44cc9558c1b456555880c7b4850fbf25f86c4d084295ea9207dd",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewAutoIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewBitmapIndex.md": {
-      "sourceHash": "845e326ffa99cabe70028a713dffdf79466c6ccf6e92ab7b1e1108d3ea251a52",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewBitmapIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewDiskANNIndex.md": {
-      "sourceHash": "218c348ef274eaef86abb8aad5c3b06f5d4f98d0788a5ccdf00e28c7e398cc10",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewDiskANNIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewFMIndex.md": {
-      "sourceHash": "129320baefced445ac9d362bb0da54516db0b53d225c76a4ea9ffd0114f02ba7",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewFMIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewHNSWPQIndex.md": {
-      "sourceHash": "c970496b8983a0f3cb34dbee77c92dca5e782a28aba09ee5277c9930ad598911",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewHNSWPQIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewHNSWPRQIndex.md": {
-      "sourceHash": "cf6f76bb9df359c85b96f2bb34bb61e0617860a9deb8477a6bbb26b8e3b0ed79",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewHNSWPRQIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewHNSWSQIndex.md": {
-      "sourceHash": "153425c5bad4a4077a5908bd88f0068c0d0728da4534fcbb460cf8d66b260002",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewHNSWSQIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewInvertedIndex.md": {
-      "sourceHash": "006af5bfbad8df809ba9736f0765084a5772e53dc2da2750d93c2d1cf7c2281d",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewInvertedIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewNgramIndex.md": {
-      "sourceHash": "90edfeaa3f4193c3b9709cd056c8c90b41b918797aad2ed0993c2cd5a4621599",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewNgramIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewRTreeIndex.md": {
-      "sourceHash": "562afb6482c8b63da03770fc7c368698bf26a9ba4e7ee62b02f502153bd215a2",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewRTreeIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewSortedIndex.md": {
-      "sourceHash": "a50f72969aa690837293fd69d20b6f8e709d25c10d7503be6f98e21add76dfbc",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewSortedIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Index-NewTrieIndex.md": {
-      "sourceHash": "eb9cf27ce85f0d169c8c378f3b21ecffe6997e5ef23b454127315ef3c16ca495",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Index-NewTrieIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management-Index/v2-Management-Index.md": {
-      "sourceHash": "71fcdfd26c669575c733da30252002bc0e40187401172e4e277b6ed8355ea69f",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management-Index/v2-Management-Index.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-AlterIndexProperties.md": {
-      "sourceHash": "ed4471ba6d1ea7d21a193c7556da2100465ea579d336010929eafb929e33f5a7",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-AlterIndexProperties.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-Compact.md": {
-      "sourceHash": "75bb5ac03d92e9ae62a94944acb4ecbc5fa4cd0540b41c95c93d33acfb3061ca",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-Compact.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-CompactionState.md": {
-      "sourceHash": "051939995599160e986ae17bfce9f616187e2d852c91d1a47d4f521c22cf57c5",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-CompactionState.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-CreateIndex.md": {
-      "sourceHash": "62a983040a7d399e6236252071e770fb2315b280e5c97da7c5a38f44bca965e1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-CreateIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-CreateIndexTask.md": {
-      "sourceHash": "fd9874f28b9e1e415ae9e080d7b8b160e2012960aa3f0d5b6e55f079b990928b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-CreateIndexTask.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-DescribeIndex.md": {
-      "sourceHash": "d311b711ed29cd24960d473509c1b29f158ab53f069dfb43b73f95f734be689e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-DescribeIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-DropIndex.md": {
-      "sourceHash": "17a4d63100ceeca470a857fd8b829a17c791eac6aa28aa2d4a4e64e458c70a09",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-DropIndex.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-DropIndexProperties.md": {
-      "sourceHash": "c2c3593e01f03e8dfec929f0a3a2cd8c006ded12cfef0769a3f45726a79d96ca",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-DropIndexProperties.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-Flush.md": {
-      "sourceHash": "a493c924f1bd9387a0c287516ebff0619abccffc97c58bdac3702c63d68f689c",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-Flush.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-FlushTask.md": {
-      "sourceHash": "4303a28a63f87880e09612205e433f50915514d20b25b1c941bb2415ac9ab982",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-FlushTask.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-GetCompactionState.md": {
-      "sourceHash": "80d5274b4c5944fab06c531d22539fb6aa72085eb21f0da066601282c5fb8c1e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-GetCompactionState.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-GetLoadState.md": {
-      "sourceHash": "f93abba775cafdc27c01b3399b955c872e5cd8840d82e9af3c5093773d72e236",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-GetLoadState.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-GetPersistentSegmentInfo.md": {
-      "sourceHash": "c7803f52f92dfbea9f081d10f237bcaae7bd6f7ccaa6d7f57989d1e785dd73ea",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-GetPersistentSegmentInfo.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-IndexDescription.md": {
-      "sourceHash": "688b80666f4d51284f3ab76ea15e71ac2afef62924c7b7022b5a23aeb42fff8b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-IndexDescription.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-IndexType.md": {
-      "sourceHash": "3c64535a581ceee314b7a76ad5b49b7cd170e75e5cf51d2ef962f6cb73e8e2a9",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-IndexType.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-ListIndexes.md": {
-      "sourceHash": "a32d4ef15ef678045d63a4e3d10cabbe039664c6262389fa7852b724d167c84e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-ListIndexes.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-LoadCollection.md": {
-      "sourceHash": "d1bbad691183ff346b1eacc9b500aba11ccd543673aa5d0085c50686f4ad8c24",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-LoadCollection.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-LoadPartitions.md": {
-      "sourceHash": "df839bb678f72e836466850665f21b7de382154f11aeb89b94a87d2bf9647365",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-LoadPartitions.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-LoadState.md": {
-      "sourceHash": "772dd8b07074fa235c435ae8287189f89290d45b2dc857a61b058fb3cb538b19",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-LoadState.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-LoadTask.md": {
-      "sourceHash": "b18da5dff8c5f14fec4d2ddd51b67e2a451636ba3615679196049b381da1ea32",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-LoadTask.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-MetricType.md": {
-      "sourceHash": "a050e3372e8f20ada5828b7f84f252dccf8b1aecc6b6cde419f491baf3b662dd",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-MetricType.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-RefreshLoad.md": {
-      "sourceHash": "b0939273c13634947f15c8b5b71d57a5c365fe3c38442642887861823c48b7dd",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-RefreshLoad.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-ReleaseCollection.md": {
-      "sourceHash": "387bf1f1665e202964b19bcdf561dc972e49a517c8fa56c8775e8918baa18dfd",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-ReleaseCollection.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-ReleasePartitions.md": {
-      "sourceHash": "6ac380e61126350ba67c6b44fbeecae755acecf7e9ee51e6d7a68adaec282b8e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-ReleasePartitions.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Management/v2-Management-Segment.md": {
-      "sourceHash": "5c9a855c6a3db57388cac99c109011d3fc2f76b4a199937dfea9d61f1d34fd5f",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Management/v2-Management-Segment.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Partition/v2-Partition-CreatePartition.md": {
-      "sourceHash": "4b2e39f7f649d77384036d36a5ae5cd97680b7035b240682661e3ca8220d0864",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Partition/v2-Partition-CreatePartition.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Partition/v2-Partition-DropPartition.md": {
-      "sourceHash": "0ce8e16c218460b610732fd6ffc917fbd8dbb467f06410d42cda08f2bfe6eec3",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Partition/v2-Partition-DropPartition.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Partition/v2-Partition-GetPartitionStats.md": {
-      "sourceHash": "b6a1e571f66f06e7095f4235afe4af116c2528b3e0972bc146e5bbdc548ba977",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Partition/v2-Partition-GetPartitionStats.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Partition/v2-Partition-HasPartition.md": {
-      "sourceHash": "88dc6c8a1ad0fad3de00599d98ccf73e9a696c93d0abad71739df5eb14b533bb",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Partition/v2-Partition-HasPartition.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Partition/v2-Partition-ListPartitions.md": {
-      "sourceHash": "614c6775b76b0976f8d1c1b1ce7577222ff9506adc735ea9330e7277b1c6ed62",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Partition/v2-Partition-ListPartitions.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-CreateSnapshot.md": {
-      "sourceHash": "1b2ac84081d75dd342287696d77f372666309b740be42f973acf25145389a1c3",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-CreateSnapshot.md",
-      "translatedAt": "2026-10-28T01:10:37.331Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-DescribeSnapshot.md": {
-      "sourceHash": "e7b6288d2dbbd7abd76ebca1ae2e86a20d860199440d1893f36c8822d63a4119",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-DescribeSnapshot.md",
-      "translatedAt": "2026-10-28T01:10:37.331Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-DropSnapshot.md": {
-      "sourceHash": "ae25d5fe954bfff14a4fe597c01204e14da888cb489b66b0d945b6ee828222c5",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-DropSnapshot.md",
-      "translatedAt": "2026-10-28T01:10:37.331Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-GetExportSnapshotState.md": {
-      "sourceHash": "b2105799f46d6d76c8ceb000cfca518df92f2778919dbe13069a594facd88b6f",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-GetExportSnapshotState.md",
-      "translatedAt": "2026-10-28T01:10:37.331Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-GetRestoreSnapshotState.md": {
-      "sourceHash": "a1a29562909cbcb3eb64c48cd266f5aa627796d578789d9950d3c183eb90eada",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-GetRestoreSnapshotState.md",
-      "translatedAt": "2026-10-28T01:10:37.331Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-ListRestoreSnapshotJobs.md": {
-      "sourceHash": "7d95725e0579ed0d9c0e1a014a6198e10d85b0ea7f48e20dd69c05e63dbc28d0",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-ListRestoreSnapshotJobs.md",
-      "translatedAt": "2026-10-28T01:10:37.331Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-ListSnapshots.md": {
-      "sourceHash": "c9c697f83a433728d5b5df7fb98ea4c25b016d60b269a291afc7603b7b0cdf50",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-ListSnapshots.md",
-      "translatedAt": "2026-10-28T01:10:37.331Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-PinSnapshotData.md": {
-      "sourceHash": "e523bab124bca793c3716dab353a38c00cab143c23fc1b8f34113d39f7f1a213",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-PinSnapshotData.md",
-      "translatedAt": "2026-10-28T01:10:37.331Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-RestoreExternalSnapshot.md": {
-      "sourceHash": "deb0b9d4698f51136fd8b608d9477bc3cfe5d9a65a2a1a244220737452da509b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-RestoreExternalSnapshot.md",
-      "translatedAt": "2026-10-28T01:10:37.331Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-RestoreSnapshot.md": {
-      "sourceHash": "9d2645b579007e912cb89bcf717fb3179fd74f5a471e8811e2e5e4b4b4148b55",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-RestoreSnapshot.md",
-      "translatedAt": "2026-10-28T01:10:37.331Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-UnpinSnapshotData.md": {
-      "sourceHash": "7d40eebf16d582d0e3331f2ae76f989ef7b8cc1ff881816db1971ec3b7a944d4",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-UnpinSnapshotData.md",
-      "translatedAt": "2026-10-28T01:10:37.331Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-AnalyzerResult.md": {
-      "sourceHash": "0ec1e0fdff840a05a5b827555aee969f84c3b7edb1432f66e58dd75de6d1ac98",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-AnalyzerResult.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-AnnParam-NewAISAQAnnParam.md": {
-      "sourceHash": "61eab935f8ebe89b0da62f7db159db2f1dd774fab2cbeca97901980d5dc6b142",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-AnnParam-NewAISAQAnnParam.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-AnnParam-NewAutoAnnParam.md": {
-      "sourceHash": "335999e655b07319f8574393d35663cf078e95b1c97234d1fbb9c1b9caffb2f4",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-AnnParam-NewAutoAnnParam.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-AnnParam-NewHNSWPQAnnParam.md": {
-      "sourceHash": "b6fcd76a7dd7f6d0538160ba1592e4933ecf018ab7ba402af3a72a36872ee607",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-AnnParam-NewHNSWPQAnnParam.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-AnnParam-NewHNSWPRQAnnParam.md": {
-      "sourceHash": "a3c3f77618cb2dca97aea08cd3815c9a85f62fd857950eb707766b677a7035d6",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-AnnParam-NewHNSWPRQAnnParam.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-AnnParam-NewHNSWSQAnnParam.md": {
-      "sourceHash": "e3f8b7d13cad2db5d12c14e98be478421090a4ab1a141c5b882f59c88a25fef4",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-AnnParam-NewHNSWSQAnnParam.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-Vector-AnnParam.md": {
-      "sourceHash": "07ed04bf97edfc8e6cfd7d74a16f16d1cca384931a4c42c6435b7f015e80256b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-AnnParam/v2-Vector-AnnParam.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-ColumnBFloat16VectorArray.md": {
-      "sourceHash": "a20656dbef567888f8ab94bc51ca108e703521cf050c607726a5977c003af9ee",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-ColumnBFloat16VectorArray.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-ColumnBinaryVectorArray.md": {
-      "sourceHash": "f0badc5f800979a58d01ca0297577ac32a09412d0c47134cfba873f63aa41597",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-ColumnBinaryVectorArray.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-ColumnFloat16VectorArray.md": {
-      "sourceHash": "51b795ec4611c51a3056c6076f24b4e69861bae8d547b3652f2c973c69251f63",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-ColumnFloat16VectorArray.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-ColumnFloatVectorArray.md": {
-      "sourceHash": "583443184905635ab7580b9aa264b7b0dd18c7ede8015413062bb5e9c871eff1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-ColumnFloatVectorArray.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-ColumnInt8VectorArray.md": {
-      "sourceHash": "d442908d7518fb6548a1c47b0257ad987c95180cf83b2204a65b20ed60896e7f",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-ColumnInt8VectorArray.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-ColumnText.md": {
-      "sourceHash": "99697356c0ec7c65853236b05df8829bfde68abd624ab01c19c0836bfa0aa4b9",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-ColumnText.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-Delete.md": {
-      "sourceHash": "d0007e116d12b0dbbf1b1fdcb9c048493ed820def017c02a35991d76aba18d44",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Delete.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-DeleteResult.md": {
-      "sourceHash": "474e72a1deca0544bcce1743eec70f8b007245a4750ebd0e8e37aab913c4afca",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-DeleteResult.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-Get.md": {
-      "sourceHash": "e7dbb5e5434b01e7b930d816347726d03f93713dc7458be997a3cc028c732614",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Get.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-HybridSearch.md": {
-      "sourceHash": "45435563bb741a0e86794bbb74be113c8cd366bdd8a4cf958e419707d1f99854",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-HybridSearch.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-Insert.md": {
-      "sourceHash": "7fb38e919970f94de31afb1e7c59b4b8dec58edb900a36a50627ac2a4dfbc87e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Insert.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-InsertResult.md": {
-      "sourceHash": "b47e2cfe987fd23ae1a4e421acfa4c12fb6814ec91518338b40e56e793cb94b3",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-InsertResult.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-Query.md": {
-      "sourceHash": "329438551e24f408c242a7cfb02f948a3c4496c66bc8f286570c7f642fbad0c5",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Query.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-QueryIterator.md": {
-      "sourceHash": "df13191a6e7a1d9b360d6992b7337afb396107afdd5d97d15009fd855540117c",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-QueryIterator.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-Reranker.md": {
-      "sourceHash": "f6238d8234fc91b825177e77cb35b5d062b8c8ee3131f38ffb910542a564dec1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Reranker.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-ResultSet.md": {
-      "sourceHash": "6977bc5cd708ab4af592f0918be87604bfe62c5e4726c6872f4c019a92b2b542",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-ResultSet.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-RunAnalyzer.md": {
-      "sourceHash": "c60221f03595da0ab7476f0cabf3177af25676d95048ccbaef02cee29253fa09",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-RunAnalyzer.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-Search.md": {
-      "sourceHash": "c055923e89619f7777c97a8a8a8ae03db547e731a44f986b3b40a004d875cb00",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Search.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-SearchAggregation.md": {
-      "sourceHash": "4946f8f36c3b1704fb3545902494b19538b4707401a62b652acadc2b79846705",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-SearchAggregation.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-SearchIterator.md": {
-      "sourceHash": "f678bbdd236d900f96d68062972f8cf508358e1e7d946788b4bbfd3a8844446b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-SearchIterator.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-Upsert.md": {
-      "sourceHash": "4c3483592355f87941904611692f33eac57d1b95cf0ec44d85c2ce3d164d5813",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Upsert.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector-UpsertResult.md": {
-      "sourceHash": "bf2fbdb4ebffa587244f038a492a405a35d1b028353ab23c289ab52ad913c6bf",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-UpsertResult.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
-    },
-    "content/en/reference/api/go/go/v2/v2-Vector/v2-Vector.md": {
-      "sourceHash": "2bb2bc9a6f32e651c488fe3b3bfc8c1cf861d084a2f1bf00e7155a89da0a4fd4",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector.md",
-      "translatedAt": "2026-10-25T19:51:33.068Z"
     },
     "content/en/reference/api/java/java/java.md": {
       "sourceHash": "57f22b795322cc84479eff60e622ba7f128048d5a3b012578bdd1fbf9250de5b",
@@ -13854,481 +13789,6 @@
       "sourceHash": "b70c6cd66f3cda7365a8df70a1751a3e636e6a6a112856230d66876aaf74cc05",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/terraform-provider.md",
       "translatedAt": "2026-07-13T19:03:56.465Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-BackupRBAC.md": {
-      "sourceHash": "5961e9c470a6ee667c3a60c1f77f198ca7cd6d8bf093065405993abeb452fb54",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-BackupRBAC.md",
-      "translatedAt": "2026-07-13T09:51:00.023Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-CreateRole.md": {
-      "sourceHash": "6254b5ff2fb9519596777808dcd46bf33be66eec0a594018eb360a36c2e6871c",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-CreateRole.md",
-      "translatedAt": "2026-07-13T09:50:57.658Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-CreateUser.md": {
-      "sourceHash": "0affa55bb15cb1239693312cd9c7ca28571ca04acd4da1322d4c38d7978d37d3",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-CreateUser.md",
-      "translatedAt": "2026-07-13T09:55:09.536Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-DescribeRole.md": {
-      "sourceHash": "f91b8d0d937e1f23868fae5d5425af4c630023767d99302c1edefa0e88c41836",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-DescribeRole.md",
-      "translatedAt": "2026-07-13T09:51:27.544Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-DescribeUser.md": {
-      "sourceHash": "e8bc5043c2712d86c065c1751b784b5c0f18b4b08deda93819be1aa521626cb4",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-DescribeUser.md",
-      "translatedAt": "2026-07-13T09:51:14.520Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-DropRole.md": {
-      "sourceHash": "2adbae7cfc339831c8239ee74ab297fe8cc2d44b5658591af8b4b3e8e81a7fbc",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-DropRole.md",
-      "translatedAt": "2026-07-13T09:51:19.534Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-DropUser.md": {
-      "sourceHash": "dc5de6dc683c0b94c903938f8977985500a68875a87e2aab3352d7728fdfea31",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-DropUser.md",
-      "translatedAt": "2026-07-13T09:51:31.002Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-GrantPrivilegeV2.md": {
-      "sourceHash": "eb9cc194c686435b58082cbdeeaee9cc12ece0061233e09c56ed04d6efd981b4",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-GrantPrivilegeV2.md",
-      "translatedAt": "2026-07-13T09:51:35.712Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-GrantRole.md": {
-      "sourceHash": "6ddf6b1ffc4cdcd54b932e736f96807dc1ea2a4299b15906facffc588df044ce",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-GrantRole.md",
-      "translatedAt": "2026-07-13T09:51:49.731Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-ListPrivilegeGroups.md": {
-      "sourceHash": "f2839c14304c0911917ae0712fadfc73c0fb43fa5a01f430ccd9ab78339e8d36",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-ListPrivilegeGroups.md",
-      "translatedAt": "2026-07-13T09:51:51.157Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-ListRoles.md": {
-      "sourceHash": "e8192f0a8ca8a09c03696d493988548fd877e88eb11f0ec96faaa410bdd46d8c",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-ListRoles.md",
-      "translatedAt": "2026-07-13T09:51:56.722Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-ListUsers.md": {
-      "sourceHash": "51c9dd633ecdf98f312ef96f473b6a3a859bef75fde716d3cbe1e35c485f542b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-ListUsers.md",
-      "translatedAt": "2026-07-13T09:52:06.641Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-PrivilegeGroup.md": {
-      "sourceHash": "78dd13f110d807e3a27f842e12fa7a64221fb5df068ba4a700d533a59c5a6bc8",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-PrivilegeGroup.md",
-      "translatedAt": "2026-07-13T09:52:01.297Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-RBACMeta.md": {
-      "sourceHash": "686f3fefb3e563369cb220dc9f9fd95f0466c9819250d5693f639e2b736fc90b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-RBACMeta.md",
-      "translatedAt": "2026-07-13T09:52:31.383Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-RestoreRBAC.md": {
-      "sourceHash": "23415018fae1fe8545f6f528f44787b93acffd8215cdcc5f6d151b9e65886493",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-RestoreRBAC.md",
-      "translatedAt": "2026-07-13T09:52:16.084Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-RevokePrivilegeV2.md": {
-      "sourceHash": "04b5de6625867d2c3da38decfa045d523f1d55a92084a88e69a924eafddb5026",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-RevokePrivilegeV2.md",
-      "translatedAt": "2026-07-13T09:52:23.997Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-RevokeRole.md": {
-      "sourceHash": "4e09aee2a016ba4409458dd004d6576a8af4aa89813cc28646a1bf8d9f28bd0f",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-RevokeRole.md",
-      "translatedAt": "2026-07-13T09:52:32.723Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-Role.md": {
-      "sourceHash": "367bdcedb53a96bcbab3eae2c604875aa92d53d7b00d61568d0d7c22c8fae2fd",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-Role.md",
-      "translatedAt": "2026-07-13T09:52:32.707Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-UpdatePassword.md": {
-      "sourceHash": "64b616b5330bc28f353986fdc5317118376fe689e937ada568c27d0a25dbaa19",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-UpdatePassword.md",
-      "translatedAt": "2026-07-13T09:52:49.350Z"
-    },
-    "reference/api/go/go/v2/v2-Authentication/v2-Authentication-User.md": {
-      "sourceHash": "8a1dbed7ab5e2594a03fb4a5c1f5b28102a6e5de8d77a088c045c7b655832b57",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Authentication/v2-Authentication-User.md",
-      "translatedAt": "2026-07-13T09:52:45.122Z"
-    },
-    "reference/api/go/go/v2/v2-Client/v2-Client-ClientConfig.md": {
-      "sourceHash": "5c2f37b067003dc0264bc92eea6dda599e49815a8b6e787a5eb591063b426cf8",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Client/v2-Client-ClientConfig.md",
-      "translatedAt": "2026-07-13T09:53:00.964Z"
-    },
-    "reference/api/go/go/v2/v2-Client/v2-Client-Close.md": {
-      "sourceHash": "d2eaa8b2e3477118974839d6780ad1c485795e88863656c3a5ebed53f260bc5a",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Client/v2-Client-Close.md",
-      "translatedAt": "2026-07-13T09:52:59.497Z"
-    },
-    "reference/api/go/go/v2/v2-Client/v2-Client-GetServerVersion.md": {
-      "sourceHash": "8eb73c0691778ef3d284a22e3197e5cb7beefc9ed8bc8b4d7fef17c18b8cb793",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Client/v2-Client-GetServerVersion.md",
-      "translatedAt": "2026-07-13T09:53:20.398Z"
-    },
-    "reference/api/go/go/v2/v2-Client/v2-Client-GetTelemetry.md": {
-      "sourceHash": "096cdef98b5ebd7363dc1515401e657ae3dcf20abf6bf194b2493961c95273b3",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Client/v2-Client-GetTelemetry.md",
-      "translatedAt": "2026-07-13T09:53:35.932Z"
-    },
-    "reference/api/go/go/v2/v2-Client/v2-Client-New.md": {
-      "sourceHash": "6755b9c5fbd4c71b84bf6a2940df2424a72dfec28425c2df78e098a84c419199",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Client/v2-Client-New.md",
-      "translatedAt": "2026-07-13T09:53:35.830Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-AddCollectionField.md": {
-      "sourceHash": "e4c1006bd70ef92192d1d478a4f557f6f98ff2a64b9585d41c92c07a830c1b7e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-AddCollectionField.md",
-      "translatedAt": "2026-07-13T09:53:39.422Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-Alias.md": {
-      "sourceHash": "797d004a1f3cf78e22d3e7174426bff169f25f4b0addac9dff4238352e66f0c1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-Alias.md",
-      "translatedAt": "2026-07-13T09:54:03.702Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-AlterAlias.md": {
-      "sourceHash": "ee6eefff970c9299bfc4605edce6ba085a6f44c4180921896eb415869909ae2c",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-AlterAlias.md",
-      "translatedAt": "2026-07-13T09:53:53.768Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-AlterCollectionFieldProperty.md": {
-      "sourceHash": "bc95be7979dd1dd105dd772994b4233ebdfb93472895eb2e734b99c18e206b75",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-AlterCollectionFieldProperty.md",
-      "translatedAt": "2026-07-13T09:53:57.294Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-AlterCollectionProperties.md": {
-      "sourceHash": "035be9ca399202fa62f6b903db722c5dd89755b685344462e30fb3d256c49bbc",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-AlterCollectionProperties.md",
-      "translatedAt": "2026-07-13T09:54:18.355Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-ConsistencyLevel.md": {
-      "sourceHash": "b4ddfb9922af88dc8665a9c19205780e31a93b2601865c4400de20f09d853f32",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-ConsistencyLevel.md",
-      "translatedAt": "2026-07-13T09:54:19.583Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-CreateAlias.md": {
-      "sourceHash": "28107039dc52055b27fdadda2a98bfae678cf979015a3a63c3eda7ff1227353e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-CreateAlias.md",
-      "translatedAt": "2026-07-13T09:54:19.904Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-CreateCollection.md": {
-      "sourceHash": "31fc5c91b4e46cf47d00e3afed5420a98d50e9a9b9d28ce92b4b4a58b7fc0f2a",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-CreateCollection.md",
-      "translatedAt": "2026-07-13T09:54:50.236Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-DescribeAlias.md": {
-      "sourceHash": "1367dbe41342ba3bfd41fdb1dc7e9b6977d6f9b9ffbeefc29080a0beeb66d80d",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DescribeAlias.md",
-      "translatedAt": "2026-07-13T09:54:36.612Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-DescribeCollection.md": {
-      "sourceHash": "d2c3767372da6a1d67a367d67410f6c3fe2c0ae94fe5ddfb4e59a309210d6ea3",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DescribeCollection.md",
-      "translatedAt": "2026-07-13T09:55:06.333Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-DropAlias.md": {
-      "sourceHash": "203136078cb2423dbc327e7b836a9e40e26ecaba3fc50c148289583a649958ec",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DropAlias.md",
-      "translatedAt": "2026-07-13T09:55:18.421Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-DropCollection.md": {
-      "sourceHash": "224e77fd83d1ee15b57043ee2e1a96c14d5c3a7860a467266247e14d75781ce5",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DropCollection.md",
-      "translatedAt": "2026-07-13T09:55:26.174Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-DropCollectionProperties.md": {
-      "sourceHash": "1a5ad609f4a3cad3da590510dfab86d8b641ad41eaa718ae7db19032333642c5",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-DropCollectionProperties.md",
-      "translatedAt": "2026-07-13T09:55:22.865Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-Field.md": {
-      "sourceHash": "6f1fee2d8e3722ccd123747025fbfbe91124e804c2e0fac52c69febb9ab99f5f",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-Field.md",
-      "translatedAt": "2026-07-13T09:55:39.809Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-FieldType.md": {
-      "sourceHash": "6cc21152ff1755da7f7497fce74a100369c74cb39938d8666d16c831dcd9f043",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-FieldType.md",
-      "translatedAt": "2026-07-13T09:56:08.590Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-Function.md": {
-      "sourceHash": "7c9fbcde1cc42ef672b2ede089538b61807bf21363c2452c144c713f336e0cf0",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-Function.md",
-      "translatedAt": "2026-07-13T09:55:41.901Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-GetCollectionStats.md": {
-      "sourceHash": "3dcb29355b4564b23aabfa3c564fa1334d25955b01e6d9210f5a7d6f4d238d3f",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-GetCollectionStats.md",
-      "translatedAt": "2026-07-13T09:55:43.482Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-GetRefreshExternalCollectionProgress.md": {
-      "sourceHash": "c686387e80aaa94f9454210498548194449e8130a78151e5970b5aaf6af01398",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-GetRefreshExternalCollectionProgress.md",
-      "translatedAt": "2026-07-13T09:56:44.808Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-HasCollection.md": {
-      "sourceHash": "3b90e8f503d73674aa5d31dbdc49620595a79e706be33f13a807c4873c4c1804",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-HasCollection.md",
-      "translatedAt": "2026-07-13T09:56:17.475Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-ListAliases.md": {
-      "sourceHash": "be6e909e047e9775444ff84ae1b4e429a0d8adad18b25bc8f4b3092dfe027a35",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-ListAliases.md",
-      "translatedAt": "2026-07-13T09:56:23.074Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-ListCollections.md": {
-      "sourceHash": "c17ab68b359f9595f429b0cf820555df35a2dc56668a63b506e055da658b99f1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-ListCollections.md",
-      "translatedAt": "2026-07-13T09:56:25.916Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-ListRefreshExternalCollectionJobs.md": {
-      "sourceHash": "2bce455974d9b506ff8512475c204ff951d2aaf9f6a2ba08b2401032596d7abe",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-ListRefreshExternalCollectionJobs.md",
-      "translatedAt": "2026-07-13T09:56:49.712Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollection.md": {
-      "sourceHash": "d93bd02136173c5dc54b3e207678c2348c5aa2150d21a3bfdd1efd108e7b8f02",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollection.md",
-      "translatedAt": "2026-07-13T09:56:59.355Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollectionJobInfo.md": {
-      "sourceHash": "da8ce9c5d26bd9eb15358811aa8dfd2fa952e5be614772c545b85d6b2b17b836",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollectionJobInfo.md",
-      "translatedAt": "2026-07-13T09:56:42.710Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollectionState.md": {
-      "sourceHash": "ba671389ed118a1cc65cec3024b8ad002f1344416463984136df277bcc04dd99",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-RefreshExternalCollectionState.md",
-      "translatedAt": "2026-07-13T09:57:17.841Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-RenameCollection.md": {
-      "sourceHash": "e4d39d9ae28d1208185d411eb608b5b09a55ae8aa9e57282d0fc699a4cd43035",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-RenameCollection.md",
-      "translatedAt": "2026-07-13T09:57:04.840Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-Schema.md": {
-      "sourceHash": "60b7bf78e0ef068a803202b6c6b3e9c1e638178c44c9e5da168c148de1f90334",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-Schema.md",
-      "translatedAt": "2026-07-13T09:57:10.963Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection-TruncateCollection.md": {
-      "sourceHash": "224d193a542eab174c30cf153a7c749068f477215014a0500caa1707afc0af7e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection-TruncateCollection.md",
-      "translatedAt": "2026-07-13T09:57:18.921Z"
-    },
-    "reference/api/go/go/v2/v2-Collection/v2-Collection.md": {
-      "sourceHash": "c59e6b3ee76847811fbfa13ef169b22da75714784dac064c34297c1f0e99a902",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Collection/v2-Collection.md",
-      "translatedAt": "2026-07-13T09:57:49.114Z"
-    },
-    "reference/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImport.md": {
-      "sourceHash": "976f6cc9f67bfbe3b359f1c4a2dde4581bcb181699674bb9f7ebb9a1b2542bd7",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImport.md",
-      "translatedAt": "2026-07-13T09:57:37.701Z"
-    },
-    "reference/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImportOption.md": {
-      "sourceHash": "ba0a5d0e28970ad7c53260266586944dd6b2f9d12c114b092f1916af51981366",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImportOption.md",
-      "translatedAt": "2026-07-13T09:57:43.964Z"
-    },
-    "reference/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImportResponse.md": {
-      "sourceHash": "7ad48762720a8972313878be6405a9fdcc0ffa0d66a92b2ce58f18071aae2933",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-BulkImportResponse.md",
-      "translatedAt": "2026-07-13T09:57:37.195Z"
-    },
-    "reference/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgress.md": {
-      "sourceHash": "e86573b15c27a9f8d623fb651e8db7e87f57f9569b974d96da2525b9b057d743",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgress.md",
-      "translatedAt": "2026-07-13T09:58:08.160Z"
-    },
-    "reference/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgressOption.md": {
-      "sourceHash": "aeb66a05c3287f2a5f164f928fbd2a06ab8d3e039116f0cbbfe530a9a4095e5b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgressOption.md",
-      "translatedAt": "2026-07-13T09:58:27.274Z"
-    },
-    "reference/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgressResponse.md": {
-      "sourceHash": "2f3c6f09591efa1802f9bcf2e968d89a3cbc7daac8e3162dd2fd3128af3f7fdc",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-GetImportProgressResponse.md",
-      "translatedAt": "2026-07-13T09:58:09.887Z"
-    },
-    "reference/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobs.md": {
-      "sourceHash": "eea9675b1f7bb1abcbbeb359fecd40bda3177fadfbead00677c1dd53fd5fc158",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobs.md",
-      "translatedAt": "2026-07-13T09:58:55.341Z"
-    },
-    "reference/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobsOption.md": {
-      "sourceHash": "7e94759dcc964ad44423ade4a39be48edaf3811ffc5c7813de9aa1ac6c139a4a",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobsOption.md",
-      "translatedAt": "2026-07-13T09:58:29.740Z"
-    },
-    "reference/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobsResponse.md": {
-      "sourceHash": "fa3b45f336e378ed246e45b674652b03d6f0fc3484dc20dde620b812abffce29",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-DataImport/v2-DataImport-ListImportJobsResponse.md",
-      "translatedAt": "2026-07-13T09:58:57.876Z"
-    },
-    "reference/api/go/go/v2/v2-Database/v2-Database-AlterDatabaseProperties.md": {
-      "sourceHash": "328ee9d61787d80da38f52d6a3774d856e0be60ea1d38d047771343a0ed7fd5b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-AlterDatabaseProperties.md",
-      "translatedAt": "2026-07-13T09:58:43.747Z"
-    },
-    "reference/api/go/go/v2/v2-Database/v2-Database-CreateDatabase.md": {
-      "sourceHash": "a7957c4bb17d251d980f87d176c0cfa0d8a9fa681a75ad5e6fbe9d2f22adba1f",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-CreateDatabase.md",
-      "translatedAt": "2026-07-13T09:58:46.962Z"
-    },
-    "reference/api/go/go/v2/v2-Database/v2-Database-DescribeDatabase.md": {
-      "sourceHash": "ef20673eb42c431bcdbd01cd932ce437a869796cd21aaf36cd2fe2524f44dbb1",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-DescribeDatabase.md",
-      "translatedAt": "2026-07-13T09:59:15.802Z"
-    },
-    "reference/api/go/go/v2/v2-Database/v2-Database-DropDatabase.md": {
-      "sourceHash": "c57e079e07bcf32d5e38650930aea97ff8eab9773e06fa95e589adf06d2f0899",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-DropDatabase.md",
-      "translatedAt": "2026-07-13T09:59:24.081Z"
-    },
-    "reference/api/go/go/v2/v2-Database/v2-Database-DropDatabaseProperties.md": {
-      "sourceHash": "93759a1c5cb7dabc55035771d9a5e4d5257dc0150a5c86265ea587dce6c4f21e",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-DropDatabaseProperties.md",
-      "translatedAt": "2026-07-13T09:59:33.874Z"
-    },
-    "reference/api/go/go/v2/v2-Database/v2-Database-ListDatabase.md": {
-      "sourceHash": "50a19a651655051e4eab61587da4e525f3a9d05ec61679a75c342e61e80e28e4",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-ListDatabase.md",
-      "translatedAt": "2026-07-13T09:59:08.985Z"
-    },
-    "reference/api/go/go/v2/v2-Database/v2-Database-UseDatabase.md": {
-      "sourceHash": "79af150dde898eb6aca1cb22a2df9c72ed8e8391913613eb15b18438b881bb47",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database-UseDatabase.md",
-      "translatedAt": "2026-07-13T09:59:22.954Z"
-    },
-    "reference/api/go/go/v2/v2-Database/v2-Database.md": {
-      "sourceHash": "7aafae66eb9113ffd3b42803f14aa1bcbf2ffa361325a0d174da3edcb713bb95",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Database/v2-Database.md",
-      "translatedAt": "2026-07-13T09:59:29.645Z"
-    },
-    "reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-CreateSnapshot.md": {
-      "sourceHash": "0be85941c3ea28b5009feeb7a399413218933102e22aaf35268013b02e4320e7",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-CreateSnapshot.md",
-      "translatedAt": "2026-07-13T10:00:11.285Z"
-    },
-    "reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-DescribeSnapshot.md": {
-      "sourceHash": "2e78750c39cffddbe1fdd01218924cae94f03b14a1c08ff6d947e917bf81ee8d",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-DescribeSnapshot.md",
-      "translatedAt": "2026-07-13T09:59:47.208Z"
-    },
-    "reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-DropSnapshot.md": {
-      "sourceHash": "a9ec0d4fe58eff1a667da828cf7124063180672c65fcc37f20f24b2e58774f02",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-DropSnapshot.md",
-      "translatedAt": "2026-07-13T10:00:05.892Z"
-    },
-    "reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-GetRestoreSnapshotState.md": {
-      "sourceHash": "ea3fac0596f2423e5b88362e38321840ccf3861e6e1099856fecd97563e11c6c",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-GetRestoreSnapshotState.md",
-      "translatedAt": "2026-07-13T09:59:59.765Z"
-    },
-    "reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-ListRestoreSnapshotJobs.md": {
-      "sourceHash": "2f6de3f50359f661d0fe5c2ac264e0001999dca74034be67d23fd0d1c554abfc",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-ListRestoreSnapshotJobs.md",
-      "translatedAt": "2026-07-13T10:00:13.247Z"
-    },
-    "reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-ListSnapshots.md": {
-      "sourceHash": "1bb91d338fcf4e5b3048dddc8c5a1b88c648ca39babd7bfb3710906d15ea40a0",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-ListSnapshots.md",
-      "translatedAt": "2026-07-13T10:00:22.418Z"
-    },
-    "reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-PinSnapshotData.md": {
-      "sourceHash": "1b4f264cbcaed151da6193015a2d29f8f82a26814fd97bef7b1bf2c9a3868996",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-PinSnapshotData.md",
-      "translatedAt": "2026-07-13T10:00:25.290Z"
-    },
-    "reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-RestoreSnapshot.md": {
-      "sourceHash": "3ed2327f1d342a1203c844c15ce3bf9c46c3e624aba0b8ff98542394aa527efc",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-RestoreSnapshot.md",
-      "translatedAt": "2026-07-13T10:00:59.335Z"
-    },
-    "reference/api/go/go/v2/v2-Snapshot/v2-Snapshot-UnpinSnapshotData.md": {
-      "sourceHash": "41ea83a6fec2db86495dece5c03de8e6ee94b00a88ab026e4af41cafadc66c8d",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Snapshot/v2-Snapshot-UnpinSnapshotData.md",
-      "translatedAt": "2026-07-13T10:00:31.969Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-Delete.md": {
-      "sourceHash": "6bd29e7df5be3d51f2bc7a7cbdb378f4fed83878b2b4e53b7183b8f454cafe60",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Delete.md",
-      "translatedAt": "2026-07-13T10:00:50.473Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-DeleteResult.md": {
-      "sourceHash": "04edcf01fcb49dd7dc839402177b163b4cbbc71a3fe691056ccb5d895ee5a909",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-DeleteResult.md",
-      "translatedAt": "2026-07-13T10:00:49.067Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-Get.md": {
-      "sourceHash": "d59da8cc9eb5174b86a31515136953214425860b629b3d27e39c4893f7ec26e3",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Get.md",
-      "translatedAt": "2026-07-13T10:01:07.287Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-HybridSearch.md": {
-      "sourceHash": "dea8258d7019dcf4b605d42024e2556dbfd34661ac2de432d942d307450d8cac",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-HybridSearch.md",
-      "translatedAt": "2026-07-13T10:01:25.042Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-Insert.md": {
-      "sourceHash": "7e932f74dd9fc28992ed3730bf5a14f396356705e76b6cee7e51d08306ffd51c",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Insert.md",
-      "translatedAt": "2026-07-13T10:01:35.940Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-InsertResult.md": {
-      "sourceHash": "374be3b8a07dd8d8ff852d917546f5b28723445eec7e8430cc0bcc971db9b04d",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-InsertResult.md",
-      "translatedAt": "2026-07-13T10:01:10.369Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-Query.md": {
-      "sourceHash": "dafeb84e55edad6171934601e19f0ddab5412b643a04e12be5fc93eb551e8b24",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Query.md",
-      "translatedAt": "2026-07-13T10:01:27.709Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-QueryIterator.md": {
-      "sourceHash": "aa7868d961307caaaba16ca4774f89fa66569228e411de58bdb7318fd4cd8dbf",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-QueryIterator.md",
-      "translatedAt": "2026-07-13T10:01:37.935Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-ResultSet.md": {
-      "sourceHash": "e9c6b9be735e749d98c49882caa59f0da4ad56e938447785c55f45a3cd769dde",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-ResultSet.md",
-      "translatedAt": "2026-07-13T10:01:42.700Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-RunAnalyzer.md": {
-      "sourceHash": "39bb94629219d3d52cbbb21e1e9b91b298e0738557f27ebb3d31678fc1b402e6",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-RunAnalyzer.md",
-      "translatedAt": "2026-07-13T10:02:01.121Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-Search.md": {
-      "sourceHash": "cb2b989e31640bbb2d78bac2f3cb787d11e6bf85c0b2ebfa2420532b7434de45",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Search.md",
-      "translatedAt": "2026-07-13T10:02:10.234Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-SearchIterator.md": {
-      "sourceHash": "937ff66d47c08766b03046ef4c3790848346e4d860d5aa6ab435172a1ba19662",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-SearchIterator.md",
-      "translatedAt": "2026-07-13T10:02:49.279Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-Upsert.md": {
-      "sourceHash": "7e311eaa8837cb19fd8d2e7651355f8a497394efdaa91f028f99e9467455574b",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-Upsert.md",
-      "translatedAt": "2026-07-13T10:02:29.679Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector-UpsertResult.md": {
-      "sourceHash": "e34e9fffefcf8e234e8a770c43b97a6d1d16fa29c2c08fea49b849085bcbd27a",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector-UpsertResult.md",
-      "translatedAt": "2026-07-13T10:02:14.158Z"
-    },
-    "reference/api/go/go/v2/v2-Vector/v2-Vector.md": {
-      "sourceHash": "4d715832213c4debcd1e132f656bfce68e95ffcc1065c2c681995b812166bc91",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/v2/v2-Vector/v2-Vector.md",
-      "translatedAt": "2026-07-13T10:02:27.303Z"
     },
     "reference/api/java/java/v2/v2-Authentication/v2-Authentication-alterRole.md": {
       "sourceHash": "1ffe8bc23ed1cbd50bc6de9101f42f06cda9b16a5ddb2b0229c8a418edb0e1b7",

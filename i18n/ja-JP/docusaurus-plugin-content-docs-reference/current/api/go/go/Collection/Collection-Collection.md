@@ -1,0 +1,107 @@
+---
+title: "コレクション | Go"
+slug: /go/go/Collection-Collection
+sidebar_label: "コレクション"
+beta: false
+added_since: v2.6.x
+last_modified: v3.0.x
+deprecate_since: false
+notebook: false
+description: "コレクションインスタンスは、コレクションのスキーマと整合性設定を含む、Milvus のコレクションメタデータを表します。`DescribeCollection()` によって返されます。 | Go"
+type: docx
+token: PNwFdxMMdo6rtIxERDHcVFgdnxc
+sidebar_position: 6
+keywords: 
+  - 低コストのベクトルデータベース
+  - マネージドベクトルデータベース
+  - Pinecone ベクトルデータベース
+  - 音声検索
+  - zilliz
+  - zilliz cloud
+  - クラウド
+  - コレクション
+  - gov230
+displayed_sidebar: goSidebar
+
+---
+
+# コレクション
+
+コレクションインスタンスは、コレクションのスキーマと整合性設定を含む、Milvus のコレクションメタデータを表します。`DescribeCollection()` によって返されます。
+
+```go
+type Collection struct {
+    ID               int64
+    Name             string
+    Schema           *Schema
+    PhysicalChannels []string
+    VirtualChannels  []string
+    Loaded           bool
+    ConsistencyLevel ConsistencyLevel
+    ShardNum         int32
+    Properties       map[string]string
+    UpdateTimestamp  uint64
+}
+```
+
+**パラメーター:**
+
+- **ID** (*int64*)
+コレクションの一意の識別子です。
+
+- **Name** (*string*)
+コレクションの名前です。
+
+- **スキーマ** (*[スキーマ](./Collection-Schema)*)
+フィールド定義と主キーを含むコレクションスキーマです。
+
+- **PhysicalChannels** (*[]string*)
+コレクションが使用する物理メッセージチャネルです。
+
+- **VirtualChannels** (*[]string*)
+コレクションが使用する仮想メッセージチャネルです。
+
+- **Loaded** (*bool*)
+コレクションが現在ロードされているかどうかを示します。
+
+- **ConsistencyLevel** (*[ConsistencyLevel](./Collection-ConsistencyLevel)*)
+コレクションの整合性レベルです。
+
+- **ShardNum** (*int32*)
+コレクション内のシャード数です。
+
+- **Properties** (*map[string]string*)
+コレクションのプロパティ（TTL 設定など）です。
+
+- **UpdateTimestamp** (*uint64*)
+コレクションの更新タイムスタンプです。通常、内部での変更検出に使用されます。
+
+## 例\{#example}
+
+コレクションの使用例を示します。
+
+```go
+import (
+	"context"
+	"fmt"
+
+	"github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
+
+cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+	Address: "YOUR_CLUSTER_ENDPOINT",
+})
+if err != nil {
+	// handle error
+}
+defer cli.Close(ctx)
+
+collection, err := cli.DescribeCollection(ctx, milvusclient.NewDescribeCollectionOption("quick_setup"))
+if err != nil {
+	// handle error
+}
+fmt.Println(collection.Name, collection.Schema)
+```
