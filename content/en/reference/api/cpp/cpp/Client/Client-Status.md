@@ -50,6 +50,8 @@ Status(StatusCode code, std::string msg, int32_t rpc_err_code, int32_t server_er
 
 **METHODS:**
 
+<NextChannel action="exclude">
+
 - `static Status OK()`
 
     Returns a success status.
@@ -77,6 +79,44 @@ Status(StatusCode code, std::string msg, int32_t rpc_err_code, int32_t server_er
 - `int32_t LegacyServerCode() const`
 
     Returns the legacy server-side error code of Milvus v2.2/v2.3.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `static Status OK()`
+
+    Returns a success status.
+
+- `static Status Wrap(const Status& status, const std::string& prefix)`
+
+    Wraps a status with extra context while preserving all error details. The message becomes `prefix + original message`; the code and the RPC/server/legacy server error codes are copied unchanged. An OK status is returned unchanged.
+
+- `bool IsOk() const`
+
+    Returns `true` if the operation succeeded.
+
+- `StatusCode Code() const`
+
+    Returns the status code (general client-side error code). See [StatusCode](#statuscode).
+
+- `const std::string& Message() const`
+
+    Returns the error message.
+
+- `int32_t RpcErrCode() const`
+
+    Returns the error code from the gRPC library, as listed in the [gRPC status codes](https://grpc.github.io/grpc/cpp/md_doc_statuscodes.html).
+
+- `int32_t ServerCode() const`
+
+    Returns the server-side error code of Milvus v2.4 and later versions.
+
+- `int32_t LegacyServerCode() const`
+
+    Returns the legacy server-side error code of Milvus v2.2/v2.3.
+
+</NextChannel>
 
 ## StatusCode\{#statuscode}
 
