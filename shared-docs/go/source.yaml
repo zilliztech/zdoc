@@ -1,0 +1,8 @@
+schema_version: 1
+repository: https://github.com/milvus-io/web-content
+track: master
+presentation:
+  go:
+    title_suffix: Go
+    slug_prefix: /go/go
+    displayed_sidebar: goSidebar
