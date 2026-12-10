@@ -184,6 +184,11 @@ function attachInheritedLifecycle(node, inherited, pointer, report) {
             attachInheritedLifecycle(child, effective, `${pointer}/items`, report)
         } else if ((key === 'anyOf' || key === 'oneOf' || key === 'allOf') && Array.isArray(child)) {
             child.forEach((member, index) => attachInheritedLifecycle(member, effective, `${pointer}/${key}/${index}`, report))
+        } else if (key === 'schema' && isPlainObject(child) && !child.$ref) {
+            // A parameter's schema is a track-lifecycle locus of its own
+            // (requireTrackLifecycle walks parameters[i].schema); a $ref
+            // schema defers to the shared component definition instead.
+            attachInheritedLifecycle(child, effective, `${pointer}/schema`, report)
         }
     }
 }
