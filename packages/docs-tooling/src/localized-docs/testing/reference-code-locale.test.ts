@@ -54,6 +54,37 @@ describe('applyZhCnCodeLocale for the Chinese Reference producer', () => {
     expect(result.transformed).toContain('{"regions": ["ali-cn-hangzhou", "ali-cn-shanghai"], "cloudId": "aws"}')
   })
 
+  it('localizes an api-before-region project endpoint in a Python comment-shaped sample output', () => {
+    // Mirrors Connections-get_connection_addr: the Python SDK documents project
+    // endpoints with the api segment before the region slot, and the sample
+    // output sits in a `# {'address': ...}` comment rather than a string.
+    const page = [
+      '---',
+      'title: "get_connection_addr"',
+      '---',
+      '',
+      '## 示例\\{#examples}',
+      '',
+      '```python',
+      'from pymilvus import connections',
+      '',
+      'connections.get_connection_addr(alias="default")',
+      '',
+      '# Output',
+      "# {'address': 'in03-**************.api.gcp-us-west1.cloud.zilliz.com:443', 'user': ''}",
+      '```',
+      '',
+    ].join('\n')
+
+    const once = applyZhCnCodeLocale(page)
+    expect(once.transformed).toContain("# {'address': 'in03-**************.api.ali-cn-hangzhou.cloud.zilliz.com.cn:443', 'user': ''}")
+    expect(once.appliedRuleIds).toContain('zh-cn-bare-endpoint-hosts')
+
+    const twice = applyZhCnCodeLocale(once.transformed)
+    expect(twice.transformed).toBe(once.transformed)
+    expect(twice.appliedRuleIds).toEqual([])
+  })
+
   it('leaves endpoint placeholders and provider assignments untouched', () => {
     const result = applyZhCnCodeLocale(sample)
 

@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/cmek/cmek
+  - manual: guides-byoc
+    path: tutorials/management/cmek/cmek
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "GLxhwO5vWiWkTBkoNCPcg4ahnbe"
+  migrated_from_dev_sha: "420b3eb0820e9d200b764538303be83890062bc4"

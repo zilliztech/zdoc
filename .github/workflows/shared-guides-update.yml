@@ -344,7 +344,11 @@ jobs:
 
   prepare_batch:
     needs: [preview_batch, prepare_batch_shard]
-    if: needs.preview_batch.outputs.status == 'check'
+    if: >-
+      !cancelled() &&
+      needs.preview_batch.result == 'success' &&
+      needs.prepare_batch_shard.result == 'success' &&
+      needs.preview_batch.outputs.status == 'check'
     runs-on: macos-15
     timeout-minutes: 265
     permissions:

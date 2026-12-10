@@ -1,0 +1,8 @@
+check:
+  - localhost:19530
+  - 127.0.0.1
+  - root:Milvus
+# Intentional OSS default the ClientConfig field table documents verbatim (same
+# rationale as rust: the SDK's own default address, not a Cloud endpoint).
+allow:
+  - 'Remote address, "localhost:19530".'

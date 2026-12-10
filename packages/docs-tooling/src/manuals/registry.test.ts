@@ -99,7 +99,6 @@ describe('manual registry contract', () => {
     const expectations = {
       python: ['english-v2.4', 'english-v2.5', 'english-v2.6', 'english-v3.0'],
       java: ['english-v2-2.4', 'english-v2.5', 'english-v2.6', 'english-v3.0'],
-      go: ['english-v2.6', 'english-v3.0'],
       cli: ['canonical'],
     } as const;
 
@@ -122,7 +121,6 @@ describe('manual registry contract', () => {
     const expected = {
       python: ['pymilvus30', 'packages/docs-tooling/src/lark/meta/snapshots/pymilvus30-uat-last-success.json'],
       java: ['javaV230', 'packages/docs-tooling/src/lark/meta/snapshots/javaV230-uat-last-success.json'],
-      go: ['gov230', 'packages/docs-tooling/src/lark/meta/snapshots/gov230-uat-last-success.json'],
     } as const;
 
     for (const [manualId, [generatorManual, snapshotPath]] of Object.entries(expected)) {
@@ -131,14 +129,15 @@ describe('manual registry contract', () => {
       expect(source.snapshotPath).toBe(snapshotPath);
     }
     // Node left the Lark snapshot family with its shared-docs cutover and CLI
-    // left it with the fragment cutover; cpp left it with the shared-docs
+    // left it with the fragment cutover; cpp and go left it with the shared-docs
     // migration: the SDK snapshot updater derives its groups from this same
     // registry, so none of them keeps a Lark snapshot identity.
     const snapshotManuals = sdkSnapshotGroupIds();
     expect(snapshotManuals).not.toContain('node');
     expect(snapshotManuals).not.toContain('cli');
     expect(snapshotManuals).not.toContain('cpp');
-    expect(snapshotManuals).toEqual(['python', 'java', 'go']);
+    expect(snapshotManuals).not.toContain('go');
+    expect(snapshotManuals).toEqual(['python', 'java']);
   });
 
   it('keeps filesystem destinations separate from generator publication targets', () => {
@@ -152,11 +151,8 @@ describe('manual registry contract', () => {
 
   it('retains verified archival source identities without making them implicit fallbacks', () => {
     const java = manualRegistry.find(candidate => candidate.id === 'java');
-    const go = manualRegistry.find(candidate => candidate.id === 'go');
     expect(java?.sources['english-v1-2.4'].lifecycle).toBe('retired');
-    expect(go?.sources['english-v2.4'].lifecycle).toBe('retired');
     expect(resolveManualPublication('java', 'en').sourceChain.map(entry => entry.key)).not.toContain('english-v1-2.4');
-    expect(resolveManualPublication('go', 'en').sourceChain.map(entry => entry.key)).not.toContain('english-v2.4');
   });
 
   it('publishes the CLI from the in-repo fragments and drops the retired Lark identities', () => {
@@ -349,13 +345,14 @@ describe('manual registry contract', () => {
     expect(chinese.publication.preservedFiles).toEqual(['restful.md']);
   });
 
-  it('declares Java and Go landing pages outside their versioned output roots', () => {
+  it('declares reference landing pages with the right preservation shape', () => {
     expect(resolveManualPublication('java', 'en').publication.preservedPaths).toEqual([
       'content/en/reference/api/java/java/java.md',
     ]);
-    expect(resolveManualPublication('go', 'en').publication.preservedPaths).toEqual([
-      'content/en/reference/api/go/go/go.md',
-    ]);
+    // Go moved to the manual layout, so its landing now sits at the outputDir root
+    // and is preserved by name instead of by an outside path.
+    expect(resolveManualPublication('go', 'en').publication.preservedFiles).toEqual(['go.md']);
+    expect(resolveManualPublication('go', 'en').publication.preservedPaths).toBeUndefined();
   });
 
   it('rejects retired paths that overlap any active publication target', () => {

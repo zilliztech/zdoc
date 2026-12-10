@@ -917,4 +917,237 @@ Explore <UI>Cluster Overview</UI> after deleting entities.
       rmSync(dir, { recursive: true, force: true })
     }
   })
+
+  it('bootstraps cloud_page via --cloud-page, --dev-root, and repeatable --publish targets and passes localized-docs check', async () => {
+    const dir = tempDir('localized-docs-bootstrap-cloud-')
+    try {
+      const devRoot = path.join(dir, 'dev-root')
+      const devCommit = 'a'.repeat(40)
+      const saasPath = 'content/en/guides/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md'
+      const byocPath = 'content/en/byoc/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md'
+      const enSaasMdx = [
+        '---',
+        'title: "Integrate with an HTTPS Endpoint | Cloud"',
+        'slug: /integrate-with-https-endpoint',
+        '---',
+        '',
+        '# Integrate with an HTTPS Endpoint',
+        '',
+        'Configure webhook alerts for Zilliz Cloud.',
+        '',
+        '## Prerequisites{#prerequisites}',
+        '',
+        'Create an endpoint.',
+        '',
+      ].join('\n')
+      const enByocMdx = enSaasMdx.replace('| Cloud"', '| BYOC"').replace('Zilliz Cloud.', 'Zilliz Cloud BYOC.')
+      const saasStripped = stripEnShell(enSaasMdx)
+      const byocStripped = stripEnShell(enByocMdx)
+      if ('errors' in saasStripped || 'errors' in byocStripped) throw new Error('strip failed')
+      const saasDigests = computeChannelDigests(saasStripped.body)
+      const byocDigests = computeChannelDigests(byocStripped.body)
+
+      mkdirSync(path.dirname(path.join(devRoot, saasPath)), { recursive: true })
+      mkdirSync(path.dirname(path.join(devRoot, byocPath)), { recursive: true })
+      mkdirSync(path.join(devRoot, 'generated/en/manifests/cloud-pages/guides'), { recursive: true })
+      writeFileSync(path.join(devRoot, saasPath), enSaasMdx)
+      writeFileSync(path.join(devRoot, byocPath), enByocMdx)
+      writeFileSync(
+        path.join(devRoot, 'generated/en/manifests/cloud-pages/guides/integrate-with-https-endpoint.json'),
+        JSON.stringify({
+          schema_version: 1,
+          page_id: 'integrate-with-https-endpoint',
+          master_sha: 'b'.repeat(40),
+          dev_commit: devCommit,
+          channel: null,
+          source_sha256: 'c'.repeat(64),
+          shared_config_sha256: 'd'.repeat(64),
+          outputs: [
+            {
+              manual: 'guides',
+              path: saasPath,
+              sha256: sha256Hex(enSaasMdx),
+              channels: { current_sha256: saasDigests.currentSha256, next_sha256: saasDigests.nextSha256 },
+            },
+            {
+              manual: 'guides-byoc',
+              path: byocPath,
+              sha256: sha256Hex(enByocMdx),
+              channels: { current_sha256: byocDigests.currentSha256, next_sha256: byocDigests.nextSha256 },
+            },
+          ],
+        }),
+      )
+
+      const zhLegacyFile = path.join(dir, 'zh-https.md')
+      writeFileSync(
+        zhLegacyFile,
+        [
+          '---',
+          'title: "集成 HTTPS Endpoint | Cloud"',
+          'slug: /integrate-with-https-endpoint',
+          '---',
+          '',
+          'import Admonition from \'@theme/Admonition\';',
+          '',
+          '# 集成 HTTPS Endpoint',
+          '',
+          '<include target="saas">',
+          '配置 Zilliz Cloud 告警回调。',
+          '</include>',
+          '<include target="paas">',
+          '配置 Zilliz Cloud BYOC 告警回调。',
+          '</include>',
+          '',
+          '## 开始前{#prerequisites}',
+          '',
+          '<Admonition type="info" title="说明">',
+          '先准备 HTTPS 接收地址。',
+          '</Admonition>',
+          '',
+        ].join('\n'),
+      )
+
+      const varsFile = path.join(dir, 'Variables.json')
+      writeFileSync(varsFile, VALID_GROUP_VARIABLES_JSON)
+      const outDir = path.join(dir, 'out-cloud')
+
+      const parsed = parseBootstrapArgs([
+        '--page', 'integrate-with-https-endpoint',
+        '--cloud-page', 'integrate-with-https-endpoint',
+        '--dev-root', devRoot,
+        '--zh-legacy-file', zhLegacyFile,
+        '--variables-file', varsFile,
+        '--publish', 'guides:tutorials/management/metrics-alerts/integrate-with-https-endpoint',
+        '--publish', 'guides-byoc:tutorials/management/metrics-alerts/integrate-with-https-endpoint',
+        '--reviewed-pr', '2096',
+        '--updated-at', '2026-12-10T03:00:00.000Z',
+        '--out', outDir,
+      ])
+      expect(parsed.cloudPage).toBe('integrate-with-https-endpoint')
+      expect(parsed.sharedPage).toBeUndefined()
+      expect(parsed.publish).toEqual([
+        { manual: 'guides', path: 'tutorials/management/metrics-alerts/integrate-with-https-endpoint' },
+        { manual: 'guides-byoc', path: 'tutorials/management/metrics-alerts/integrate-with-https-endpoint' },
+      ])
+
+      let outText = ''
+      let errText = ''
+      const exitCode = await runBootstrap(
+        parsed,
+        t => {
+          outText += t
+        },
+        t => {
+          errText += t
+        },
+      )
+      expect(errText).toBe('')
+      expect(exitCode).toBe(0)
+      expect(outText).toContain('[integrate-with-https-endpoint] bootstrapped')
+
+      const pageDir = path.join(outDir, 'pages/integrate-with-https-endpoint')
+      const pageYaml = readFileSync(path.join(pageDir, 'page.yaml'), 'utf8')
+      expect(pageYaml).toContain('cloud_page: integrate-with-https-endpoint')
+      expect(pageYaml).not.toContain('shared_page:')
+      expect(pageYaml).toContain('publish:\n  - manual: guides\n    path: tutorials/management/metrics-alerts/integrate-with-https-endpoint\n  - manual: guides-byoc\n    path: tutorials/management/metrics-alerts/integrate-with-https-endpoint\n')
+
+      const baseline = JSON.parse(readFileSync(path.join(pageDir, '.baseline.json'), 'utf8')) as BaselineJson
+      expect(baseline.en_baseline.cloud_page).toBe('integrate-with-https-endpoint')
+      expect(baseline.en_baseline.shared_page).toBeUndefined()
+      expect(baseline.en_baseline.manifest_path).toBe('generated/en/manifests/cloud-pages/guides/integrate-with-https-endpoint.json')
+      expect(baseline.en_baseline.dev_commit).toBe(devCommit)
+      expect(baseline.zh_reviewed.reviewed_pr).toBe(2096)
+
+      const report = readFileSync(path.join(outDir, 'bootstrap-report.md'), 'utf8')
+      expect(report).toContain('`guides/integrate-with-https-endpoint` (`cloud_page`)')
+
+      // Verify full offline localized-docs check passes on the bootstrapped directory
+      writeFileSync(path.join(outDir, 'Variables.json'), VALID_GROUP_VARIABLES_JSON)
+      let checkOut = ''
+      let checkErr = ''
+      const checkCode = await runCheck(
+        { root: outDir },
+        t => {
+          checkOut += t
+        },
+        t => {
+          checkErr += t
+        },
+      )
+      expect(checkErr).toBe('')
+      expect(checkCode).toBe(0)
+      expect(checkOut).toContain('manual=guides')
+      expect(checkOut).toContain('manual=guides-byoc')
+
+      // Also verify --manual guides-byoc resolves the guides-byoc output in CloudPageReceipt
+      const byocOutDir = path.join(dir, 'out-cloud-byoc')
+      const byocCode = await runBootstrap(
+        parseBootstrapArgs([
+          '--page', 'integrate-with-https-endpoint',
+          '--cloud-page', 'integrate-with-https-endpoint',
+          '--manual', 'guides-byoc',
+          '--dev-root', devRoot,
+          '--zh-legacy-file', zhLegacyFile,
+          '--publish', 'guides-byoc:tutorials/management/metrics-alerts/integrate-with-https-endpoint',
+          '--out', byocOutDir,
+        ]),
+        () => {},
+        () => {},
+      )
+      expect(byocCode).toBe(0)
+      const byocBaseline = JSON.parse(
+        readFileSync(path.join(byocOutDir, 'pages/integrate-with-https-endpoint/.baseline.json'), 'utf8'),
+      ) as BaselineJson
+      expect(byocBaseline.en_baseline.manual).toBe('guides-byoc')
+      expect(byocBaseline.en_baseline.en_path).toBe(byocPath)
+      expect(byocBaseline.en_baseline.cloud_page).toBe('integrate-with-https-endpoint')
+
+      // Reject mutually exclusive --shared-page + --cloud-page and malformed/duplicate --publish
+      expect(() =>
+        parseBootstrapArgs([
+          '--page', 'integrate-with-https-endpoint',
+          '--shared-page', 'integrate-with-https-endpoint',
+          '--cloud-page', 'integrate-with-https-endpoint',
+          '--dev-root', devRoot,
+          '--zh-legacy-file', zhLegacyFile,
+          '--out', path.join(dir, 'out-conflict'),
+        ]),
+      ).toThrow(/mutually exclusive/)
+
+      expect(() =>
+        parseBootstrapArgs([
+          '--page', 'integrate-with-https-endpoint',
+          '--cloud-page', 'integrate-with-https-endpoint',
+          '--dev-root', devRoot,
+          '--zh-legacy-file', zhLegacyFile,
+          '--publish', 'invalid-no-colon',
+          '--out', path.join(dir, 'out-bad-pub'),
+        ]),
+      ).toThrow(/<manual>:<path>/)
+
+      let dupErr = ''
+      const dupCode = await runBootstrap(
+        {
+          page: 'integrate-with-https-endpoint',
+          cloudPage: 'integrate-with-https-endpoint',
+          devRoot,
+          zhLegacyFile,
+          publish: [
+            { manual: 'guides', path: 'tutorials/a' },
+            { manual: 'guides', path: 'tutorials/b' },
+          ],
+          out: path.join(dir, 'out-dup-pub'),
+        },
+        () => {},
+        t => {
+          dupErr += t
+        },
+      )
+      expect(dupCode).toBe(2)
+      expect(dupErr).toContain('Duplicate --publish manual')
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
 })

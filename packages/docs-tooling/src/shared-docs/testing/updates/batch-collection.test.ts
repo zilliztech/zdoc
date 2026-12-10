@@ -371,6 +371,26 @@ it.each(['repository-image-only', 'unrelated-tree-only'] as const)('excludes %s 
   expect(pages[0].rawTrees[1].entries).toEqual(pages[0].rawTrees[2].entries)
   expect(result.groups).toEqual([])
 }, 120000)
+it('authenticates repository images stored outside site/en/ via Git tree proofs and rejects tampered blobs', async () => {
+  const f = await simpleFixture()
+  await write(f.repo, 'assets/root-diagram.png', new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3]))
+  const head = await f.sourceChange('site/en/build-pipeline.md', '---\nid: build-pipeline.md\ntitle: Source\nsummary: Source fixture\n---\n## Source\n\n![Root Diagram](../../assets/root-diagram.png)\n')
+  const request = await f.request()
+  expect(request.pins.source).toBe(head)
+  const wire = await provider.collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
+  const checked = validateBatchWire(wire, request)
+  const targetImages = checked.images.find(group => group.role === 'target')!.images
+  expect(targetImages).toContainEqual(expect.objectContaining({origin: {kind: 'repository', commit: head, path: 'assets/root-diagram.png'}}))
+  const rootImage = targetImages.find(image => image.origin.kind === 'repository' && image.origin.path === 'assets/root-diagram.png')!
+  expect(rootImage.ref).toBeTruthy()
+  expect(batch.projectBatchMaterialFixture(wire, request).ownershipReasons).toEqual([])
+  const tamperedBlobs = wire.blobs.map(blob => {
+    if (blob.ref.sha256 !== rootImage.ref!.sha256) return blob
+    const altered = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 9, 9, 9])
+    return {ref: blob.ref, base64: altered.toString('base64')}
+  })
+  expect(() => validateBatchWire({...wire, blobs: tamperedBlobs}, request)).toThrow()
+}, 120000)
 it('checks BYOC effective anchors against its actual transformed output', async () => {
   const f = await simpleFixture('## Source\n[Target](public-target.md#Only-Cloud)\n', '<exclude target="paas">\n\n## Only Cloud\n\nBody.\n\n</exclude>\n')
   await write(f.sharedDocs, 'pages/shared-target/page.yaml', (await (await import('node:fs/promises')).readFile(join(f.sharedDocs, 'pages/shared-target/page.yaml'), 'utf8')) + 'transforms:\n  - operation: replace\n    target: {block: section}\n    content: {file: replacement.md}\n')
@@ -807,6 +827,56 @@ it('projects original published snapshot fractional metadata without canonicaliz
   expect(Buffer.from(payload.base64, 'base64').toString()).toBe(original)
   const discovery = readBatchDiscoveryCapture(await replayBatchDiscovery({zdocRepository: f.root, sourceRepository: f.repo, tools: request.pins.trustedTools},
     {fixtureBytes: Buffer.from('fractional-original-snapshot'), replayClockMs: 0}, {transport: async input => input.path === '/repos/zilliztech/zdoc/git/ref/heads/dev'
+      ? {status: 200, headers: {}, body: Buffer.from(JSON.stringify({ref: 'refs/heads/dev', object: {type: 'commit', sha: dev}}))} : f.transport(input)}))
+  expect(discovery.report.inventory).toMatchObject({published: 2, publishedUnknown: 0})
+})
+
+it('collects, projects, and discovers Guides batch materials when the dev snapshot contains cloud-page records', async () => {
+  const f = await simpleFixture(), snapshotPath = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
+  const fs = await import('node:fs/promises'), snapshot = JSON.parse(await fs.readFile(join(f.dev, snapshotPath), 'utf8'))
+  snapshot.records.push({
+    record_id: 'rec-cloud-aws-kms',
+    table_id: 'tblCloud',
+    table_name: 'Management',
+    placement_type: 'canonical',
+    title: 'AWS KMS',
+    labels: 'AWS KMS',
+    slug: 'aws-kms',
+    doc_token: null,
+    doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/aws-kms',
+    source_kind: 'cloud-page',
+    page_url: 'tutorials/management/cmek/aws-kms',
+    cloud_page: {
+      group: 'guides',
+      page: 'aws-kms',
+      page_url: 'tutorials/management/cmek/aws-kms',
+      record: 'generated/en/manifests/cloud-pages/guides/aws-kms.json',
+      inputs_sha256: 'c'.repeat(64),
+      channel: 'current',
+    },
+    source_file: null,
+    source_hash: null,
+    node_metadata: null,
+    parent_record_ids: [],
+    order: 99,
+    publish_targets: ['zilliz.paas', 'zilliz.saas'],
+    publish_status: 'Draft',
+    release_channel: 'current',
+    outgoing_tokens: [],
+    output_paths: [
+      'content/en/byoc/tutorials/management/cmek/aws-kms.md',
+      'content/en/guides/tutorials/management/cmek/aws-kms.md',
+    ],
+  })
+  await write(f.dev, snapshotPath, JSON.stringify(snapshot, null, 2) + '\n')
+  await git(f.dev, 'add', '.'); await git(f.dev, 'commit', '-qm', 'snapshot with cloud-page')
+  const dev = await git(f.dev, 'rev-parse', 'HEAD'); await git(f.root, 'fetch', '--no-write-fetch-head', '--no-tags', f.dev, dev)
+  const request = {...await f.request(), pins: {...(await f.request()).pins, dev}}
+  const wire = await provider.collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
+  const page = batch.projectBatchMaterialFixture(wire, request)
+  expect(page.ownershipReasons).toEqual([])
+  const discovery = readBatchDiscoveryCapture(await replayBatchDiscovery({zdocRepository: f.root, sourceRepository: f.repo, tools: request.pins.trustedTools},
+    {fixtureBytes: Buffer.from('cloud-page-snapshot'), replayClockMs: 0}, {transport: async input => input.path === '/repos/zilliztech/zdoc/git/ref/heads/dev'
       ? {status: 200, headers: {}, body: Buffer.from(JSON.stringify({ref: 'refs/heads/dev', object: {type: 'commit', sha: dev}}))} : f.transport(input)}))
   expect(discovery.report.inventory).toMatchObject({published: 2, publishedUnknown: 0})
 })

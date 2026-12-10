@@ -137,7 +137,7 @@ describe('site-owned publication groups', () => {
     // Every other English group stays off the shared-source family.
     for (const group of listPublicationGroups('en')) {
       const workflow = resolvePublicationGroupWorkflow('en', group);
-      expect(workflow.checkpointPaths.includes(`generated/en/manifests/shared-manuals/${group}.json`)).toBe(['node', 'cpp', 'rust'].includes(group));
+      expect(workflow.checkpointPaths.includes(`generated/en/manifests/shared-manuals/${group}.json`)).toBe(['node', 'cpp', 'rust', 'go'].includes(group));
     }
   });
 
