@@ -12,7 +12,7 @@
   "08-partition-operations-v2.json": "bef54883b31f",
   "09-role-operations-v2.json": "c93fa560e071",
   "10-resource-group-v2.json": "f3d4eac72970",
-  "11-import-operations-v2.json": "bc80b1af19ca",
+  "11-import-operations-v2.json": "125efe00a70b",
   "12-alias-operations-v2.json": "ee3a49401ffb",
   "13-user-operations-v2.json": "10756aa34d80",
   "14-privilege-group-operations-v2.json": "813768dc3ff8",
@@ -29,7 +29,7 @@
   "25-metrics-and-alerts-v2.json": "23b8ed766a46",
   "26-cloud-job-v2.json": "e5ca831ed91a",
   "27-invoices-v2.json": "467d3c1da709",
-  "28-usage-v2.json": "846526bc2445",
+  "28-usage-v2.json": "1e1235346350",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9e7a8fde862f",
   "31-storage-integration-v2.json": "19edbb071c9f",
@@ -17160,6 +17160,12 @@
      "name": "Authorization",
      "in": "header",
      "required": true,
+     "schemaType": "string"
+    },
+    {
+     "name": "Idempotency-Key",
+     "in": "header",
+     "required": false,
      "schemaType": "string"
     }
    ],
@@ -38786,7 +38792,11 @@
                   "lakebase_storage",
                   "lakebase_storage_request",
                   "spark_batch_cu",
-                  "overage_vcpu"
+                  "overage_vcpu",
+                  "model_input_tokens",
+                  "model_output_tokens",
+                  "model_cache_read_tokens",
+                  "model_cache_write_tokens"
                  ]
                 },
                 {

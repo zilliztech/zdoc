@@ -396,6 +396,16 @@
       "fragment": "35-cloud-api-key-operations-v2.json"
     },
     {
+      "opKey": "delete /v2/customerManagedEncryptionKeys/{integrationId}",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "deferred",
+      "reason": "New upstream operation delete /v2/customerManagedEncryptionKeys/{integrationId} (field: operation) absent from fragments; placement is a separate human content decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-12-10"
+    },
+    {
       "opKey": "delete /v2/groups/{groupId}/roles/{roleId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
@@ -647,6 +657,26 @@
       "owner": "rest-decision-stage",
       "decidedAt": "2026-12-01",
       "fragment": "25-metrics-and-alerts-v2.json"
+    },
+    {
+      "opKey": "get /v2/customerManagedEncryptionKeys",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "deferred",
+      "reason": "New upstream operation get /v2/customerManagedEncryptionKeys (field: operation) absent from fragments; placement is a separate human content decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-12-10"
+    },
+    {
+      "opKey": "get /v2/customerManagedEncryptionKeys/{integrationId}",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "deferred",
+      "reason": "New upstream operation get /v2/customerManagedEncryptionKeys/{integrationId} (field: operation) absent from fragments; placement is a separate human content decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-12-10"
     },
     {
       "opKey": "get /v2/groups",
@@ -1084,6 +1114,36 @@
       "owner": "rest-decision-stage",
       "decidedAt": "2026-12-01",
       "fragment": "22-cluster-operations-v2.json"
+    },
+    {
+      "opKey": "post /v2/customerManagedEncryptionKeys",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "deferred",
+      "reason": "New upstream operation post /v2/customerManagedEncryptionKeys (field: operation) absent from fragments; placement is a separate human content decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-12-10"
+    },
+    {
+      "opKey": "post /v2/customerManagedEncryptionKeys/authorizationMaterials",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "deferred",
+      "reason": "New upstream operation post /v2/customerManagedEncryptionKeys/authorizationMaterials (field: operation) absent from fragments; placement is a separate human content decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-12-10"
+    },
+    {
+      "opKey": "post /v2/customerManagedEncryptionKeys/validate",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "deferred",
+      "reason": "New upstream operation post /v2/customerManagedEncryptionKeys/validate (field: operation) absent from fragments; placement is a separate human content decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-12-10"
     },
     {
       "opKey": "post /v2/etl/merge",
