@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "metrics-alerts-reference",
+  "en_baseline": {
+    "manual": "guides",
+    "dev_commit": "55e0b5b2fe490b66d56f842b29c587dcd05cb3ca",
+    "en_path": "content/en/guides/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/metrics-alerts-reference.json",
+    "file_sha256": "389ba816fcf05deac670e5c23791bd7236790ac0e39bcbd8ef116c7a04f1fd64",
+    "channels": {
+      "current_sha256": "e233460b23b21dca0a0a68cfa561035881f72e81fb8ca90312c92deec81e0c30",
+      "next_sha256": "e233460b23b21dca0a0a68cfa561035881f72e81fb8ca90312c92deec81e0c30"
+    },
+    "cloud_page": "metrics-alerts-reference"
+  },
+  "zh_reviewed": {
+    "source_sha256": "c269bd786f03cb1473eee2faceefb935656874f079f5363f6595463a629f6405",
+    "reviewed_pr": 2028,
+    "updated_at": "2026-12-09T12:35:26.366Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "6b058a819f1f46238357df2f679a1a080b0b09684696c6dfea4785f4641d46b2",
+      "zh_sha256": "ad952da4600c53f3f23aaac5eeb54e80cc6c69836d4eea72642836b2ec2499a5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "organization-level-metrics",
+      "en_sha256": "c9e42d7d39d875f1c50a82a40403271d88a3cc85299841a3ded3861d762fb00c",
+      "zh_sha256": "4ca253054958926d981ec6d634453d95b17d29cc146c140d662a11395bcb798f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cluster-and-collection-metrics",
+      "en_sha256": "0a31f70e188e52c5808806f0f7f8ffe2f8b07ec43180b4661b87b79b21ddb8c6",
+      "zh_sha256": "845c4c3e7d2d56932b870bf829a4d9fcfc0fc99d8c96061dd8cb81f0498c7d40",
+      "code_blocks": []
+    },
+    {
+      "anchor": "pod-container-resources",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "5fe9becdf3713f7e9642e6a50aaf68e2652ae123fb72d6d7c1d9733db2070659",
+      "code_blocks": []
+    },
+    {
+      "anchor": "resources",
+      "en_sha256": "df1e76665c93f592e68cb4682d1c16b45554ae12185c6211f336579b0e78e4d8",
+      "zh_sha256": "10735d29a91ce0fd9d5649b56d6ef49d237553066c79da602b0b0dd3d1a1608b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "performance",
+      "en_sha256": "d764c4478a4f02aa4f3e7af2d49581866bab4cc71017568279e148fa1517e8b8",
+      "zh_sha256": "54e8ea07f9eabf22dccee3950622b0600f55f7b59cc96e03e26daadeca83e6b1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data",
+      "en_sha256": "ff079750cf737288397a79763fefabffd3a21a984912b14057869d79d0d6623a",
+      "zh_sha256": "4f9b9a344431aad6c7e134c40235287cbd8425b336f5970b2814d02d0461c937",
+      "code_blocks": []
+    },
+    {
+      "anchor": "related-topics",
+      "en_sha256": "efb849aa8717da780ebbbe22c13f1c4142aeb93914ca26633fcec856a18f7598",
+      "zh_sha256": "0d57bd6a94d8c8ec8c3569d415fb293033b11ee6b327afe446840857feaa8a9c",
+      "code_blocks": []
+    }
+  ]
+}

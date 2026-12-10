@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-organization-alerts",
+  "en_baseline": {
+    "manual": "guides",
+    "dev_commit": "55e0b5b2fe490b66d56f842b29c587dcd05cb3ca",
+    "en_path": "content/en/guides/tutorials/management/metrics-alerts/manage-organization-alerts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-organization-alerts.json",
+    "file_sha256": "c38fd4a74fbb3f8857da883bc3fe0b44177e0ea4601f19a8979468d8fdc7ea42",
+    "channels": {
+      "current_sha256": "79d185dc8e51854f1dde103be2aeac3833eba4851c3510a6dfbedcc4ce9c00d4",
+      "next_sha256": "79d185dc8e51854f1dde103be2aeac3833eba4851c3510a6dfbedcc4ce9c00d4"
+    },
+    "cloud_page": "manage-organization-alerts"
+  },
+  "zh_reviewed": {
+    "source_sha256": "65a39e6bd4c31bf8eee5e74711b19f7ba18d2d0a27cc5b13012090c6e6db8cfc",
+    "reviewed_pr": 2028,
+    "updated_at": "2026-12-09T12:35:26.366Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "c4ebc5941827ce5f6fd66f4ee1dce3e4642fe67a4921d9f8b72a1055d8e619d4",
+      "zh_sha256": "80f90eca3a02559f703353e3cf35038ea3a1cbf33bb34db63377000c004d37c5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "3cc833752789be22ada326c49f73f0fd025e0f46458a66d2946be8f872f3a539",
+      "zh_sha256": "637283c5e41aaa12fa56f585e7126ffad4fdfd07a4b5d9c7bb79455c2009d560",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-organization-alerts",
+      "en_sha256": "085ddfb4678460e4fcdae59f73c0cfa494de8cfb3b1c1a0f1f43966705617793",
+      "zh_sha256": "e55746cb22a2b654b8c7824fa0d96704af510b80f37cace7f53174bb46fec814",
+      "code_blocks": []
+    },
+    {
+      "anchor": "alert-history",
+      "en_sha256": "4048078bc3fef6a6b239ef2e4d87679a95c446005941a06918c848c06c15e5a2",
+      "zh_sha256": "49f7d2f22dff1cbe48b021323052cd6a79b03e8a5980560df87e3078b735a153",
+      "code_blocks": []
+    },
+    {
+      "anchor": "alert-settings",
+      "en_sha256": "8876e83f8e73c0b3ca6f99b65485be7f7b246877ac3cbd94efd57d242adad5f7",
+      "zh_sha256": "8f76ae8220c673b79a9884b3fe7c7a4bb34e46eefd659eaa1590e15b84d1edce",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manage-organization-alerts",
+      "en_sha256": "d7a70fc8822ad0c51bc90162030742251a6dad076d2be9fa580d70c5eda476ec",
+      "zh_sha256": "4fa15390e7db3c5d1de1be4940115652b71e8e5b58f0698fa1346d223e66b0d3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enable-or-disable-organization-alert",
+      "en_sha256": "e91d8dc9b29e99f765c52c8395ed5de73ba992ac4c9e0aacc0ec93b3ad87d3fb",
+      "zh_sha256": "7e9a447306d5223f2b2696f2454f2b2351505d8bdb87bca25339cb157201fa92",
+      "code_blocks": []
+    },
+    {
+      "anchor": "edit-organization-alerts",
+      "en_sha256": "caf6afbd27dbef195999d32ba62b85122544edcfa394a1c099b7672e30ac7c39",
+      "zh_sha256": "6e852e781ba15bbb038b407192f2b06b0da2f709ec8ea2b5f30c727f50ef0cd5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "clone-project-alert",
+      "en_sha256": "5861a42e436df2a168806269aaf5538ba9aa70ab3f12871f748230a8ab2e40ae",
+      "zh_sha256": "c7aeb910497d74025a513b15f0ebc0ecbbfdf1ca54006ff0f863ce8333918269",
+      "code_blocks": []
+    },
+    {
+      "anchor": "configure-alert-receiver-settings",
+      "en_sha256": "d19258c52ae359cc19f5dd9ac901b50f6f23174100b07cf00417f6197d97dcb2",
+      "zh_sha256": "d223cc4a96b538f7e848043e56ba46f53915b6de561c8335d826478a558fc381",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "0221597ee292ba78e4aaa0781ff7920112ac8f154d86764ff75835a272b1c2ae",
+      "zh_sha256": "0221597ee292ba78e4aaa0781ff7920112ac8f154d86764ff75835a272b1c2ae",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered",
+      "en_sha256": "6c0f3416fc33225565364a1fc7d09af22d924a98ac733782098b22a7ea718e1b",
+      "zh_sha256": "6103d39d8e1736767e4b64490f5c4a42087f55c6a2381d097f775369ae8a1dd8",
+      "code_blocks": []
+    }
+  ]
+}

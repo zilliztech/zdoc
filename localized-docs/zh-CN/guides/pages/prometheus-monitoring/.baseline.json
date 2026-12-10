@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "page_id": "prometheus-monitoring",
+  "en_baseline": {
+    "manual": "guides",
+    "dev_commit": "55e0b5b2fe490b66d56f842b29c587dcd05cb3ca",
+    "en_path": "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/prometheus-monitoring.json",
+    "file_sha256": "8178859b6c97ee27108c703b5905b9ccfb607eee3150ce92741c847b9176a30f",
+    "channels": {
+      "current_sha256": "e8d68abb123eb504992169291ec83fd228d6d31e2ea98316747a672c550f421c",
+      "next_sha256": "e8d68abb123eb504992169291ec83fd228d6d31e2ea98316747a672c550f421c"
+    },
+    "cloud_page": "prometheus-monitoring"
+  },
+  "zh_reviewed": {
+    "source_sha256": "fc56e9f0b0de34e98b79157f91ca954029d3ea0a16e74b78d4310910450c7398",
+    "reviewed_pr": 2028,
+    "updated_at": "2026-12-09T12:35:26.366Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "5c7239daf1bb5381f8eb07edd66ca6501f60320101234acc3f51a1ab8c9f88c7",
+      "zh_sha256": "9d20f6b91fac691dd24ad5d3f35acbf5c62080b727949bae7d62fcd948bf6943",
+      "code_blocks": []
+    },
+    {
+      "anchor": "configure-prometheus-monitoring",
+      "en_sha256": "8b58ca2036e0aa41bbfe694ae0e9a1d6b2082dce2df926993a480d48119b979c",
+      "zh_sha256": "971e13beeec7d712a8fa2c964a30c172ffb51b7256b24d2edbd88dfdc3a25a7a",
+      "code_blocks": [
+        {
+          "lang": "yaml",
+          "customized_for_zh": true,
+          "en_sha256": "e7fca9128ced89a4e7e467ad9d8d9a3611d34c3b6f0c4225194bdcad2a29cc7d"
+        },
+        {
+          "lang": "yaml",
+          "customized_for_zh": true,
+          "en_sha256": "3b8703bd8750f7772bc540ef70e5e2f551814192f94edbb912a694404a288ebb"
+        }
+      ]
+    },
+    {
+      "anchor": "example-prometheus-query-results",
+      "en_sha256": "3504c30d69f911c9ddec581d147a4e508436a428076871905d1ee1e57f97bf20",
+      "zh_sha256": "e75fe109343af75f71d515827d9501c9bb2c129908f7ec637e33e31f6b8114a1",
+      "code_blocks": [
+        {
+          "lang": "yaml",
+          "customized_for_zh": false,
+          "en_sha256": "fc0a484401e14229d160e66a0cb720e9361944705f692d435c52341c79244a28"
+        }
+      ]
+    },
+    {
+      "anchor": "zilliz-cloud-metric-labels",
+      "en_sha256": "09e027c6a41ddd7cabed28d4854a5c21e68be72d052415bd808c3220cacd8b38",
+      "zh_sha256": "dca82b7e13b974ba179078fc53ea3034e635244db46380177cd374dd0cef376b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "available-metrics",
+      "en_sha256": "de937382aa0838698c5de47929707d2f3b9c7b34c6b4a4c189db9d6d7a6412ba",
+      "zh_sha256": "857f455824147f61d9acc7cf89e6aa6b51403db6ef706d260df9732512157be8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example-prometheus-queries",
+      "en_sha256": "afea105366ac7f860084d9becf584e990e89f66eba62a906d1a50cbb4cd2f52c",
+      "zh_sha256": "f96b46065556ff5e8a32e86fd7bc4b22bf2c6c3afbbba555bed28c4e243e9f3b",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "3b1ac3fcd19d22a3b83e42525dcfd3fa861af23a1852d15b18394dca708513ea"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "c375db175f0c79dac0eb239b12b25959100ad66f42ef60d222cd0619755eeea9"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "74115af662c7beb75129dcbfcf0c00734deebef9cfb8261710dfd5df13a9b289"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "9827e1969590d8f7750017b7ada15c032a3b78547b4134bfa4f83395b70768c0"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "76aae3aa26c9a3c96066cb3ea6876bdc01720aea235983aba8d34139d79a2b96"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "c42ac91d85b8fb0f4c6a047a9e81478bcb6352697709d1bce7f75c8d40c177a5"
+        }
+      ]
+    }
+  ]
+}

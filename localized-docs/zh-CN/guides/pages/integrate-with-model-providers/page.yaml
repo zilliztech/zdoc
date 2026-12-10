@@ -1,0 +1,9 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: integrate-with-model-providers
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/ai-models/integrate-with-model-providers

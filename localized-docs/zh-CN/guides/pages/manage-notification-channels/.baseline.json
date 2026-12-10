@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-notification-channels",
+  "en_baseline": {
+    "manual": "guides",
+    "dev_commit": "55e0b5b2fe490b66d56f842b29c587dcd05cb3ca",
+    "en_path": "content/en/guides/tutorials/management/metrics-alerts/manage-notification-channels.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-notification-channels.json",
+    "file_sha256": "2a512f32e634a4c2636bc7119896547c043fd2e7399364cabf3319d24a1c99c2",
+    "channels": {
+      "current_sha256": "96a701dc61afa40ad22e83054d008f5ffa8d4a21e3ba9d780a960bcdab3d650f",
+      "next_sha256": "96a701dc61afa40ad22e83054d008f5ffa8d4a21e3ba9d780a960bcdab3d650f"
+    },
+    "cloud_page": "manage-notification-channels"
+  },
+  "zh_reviewed": {
+    "source_sha256": "3dae97dad70ac80993e1206d049abd4a09b522d7e397e5e36925bba557130075",
+    "reviewed_pr": 2028,
+    "updated_at": "2026-12-09T12:35:26.366Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d5fec8c3bff303ba6ccbf2529983cd178ee6e1d0dca72cc3ef36927020197e96",
+      "zh_sha256": "7fd8471f0f97bc1a6a74c56e8f6c5afddd099afdf9b6e58718b7d2d58428fd82",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "3092191976171588ebeedfc6ffa23bd165dd6cbf1302bd40041104f5c4897a26",
+      "zh_sha256": "a17de99d0390baec6be528fd5d5ea06f32314f207e8f4b81d088c9a135e13a23",
+      "code_blocks": []
+    },
+    {
+      "anchor": "set-up-notification-channels",
+      "en_sha256": "230c4208e8efb4be7747de20ff3970d4e34807fef994d5f628f6a778dcc5e2b3",
+      "zh_sha256": "af13e59c226978da392d6e7cc34c7c4c7b55ffcbab97c1ee834932da2050e86f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "email",
+      "en_sha256": "3f05465980b6643c08041d83c33132773aab8bce116d22ae227deb4fd3325083",
+      "zh_sha256": "5dc1b6de53241ae93fe51658679c5a7f2e3de5ab59a60aa48aabfaf20afbf531",
+      "code_blocks": []
+    },
+    {
+      "anchor": "wecom",
+      "en_sha256": "9fd8f6e31dcf5433422f4ed63c65eb24fdc9f6e03739349f6d5827053e222b0d",
+      "zh_sha256": "39057a06d1a07aa2d73dc961a395763c424326b088528b8cb120d7b9dead4b20",
+      "code_blocks": []
+    },
+    {
+      "anchor": "sms",
+      "en_sha256": "b5199bf3f58f49dccffb773dc3af58208debf54c76d87bb90398d78d9a7fe587",
+      "zh_sha256": "8c885ecfba698e58d38042cda79d0f689c1bf80b30fd8ab6b9aaf861c52e7d1e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "dingtalk",
+      "en_sha256": "8c22ffcef2dc1ddea8fe19e733fadfa3b0fdef52a805609978807200fdec3142",
+      "zh_sha256": "8804c47471f62b6c8db20d2c6955859959ec2310d197cb3d0d4c3ad45d7a4b84",
+      "code_blocks": []
+    },
+    {
+      "anchor": "lark",
+      "en_sha256": "55f305433d47362785782bf8859726c6d27bd47db6198c1aedf7fabb8437853a",
+      "zh_sha256": "94f67b46a608e41228e1f04a9b2cb06e94b6d06f0911b78c23a60e21baab35e5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "webhook",
+      "en_sha256": "14ab142cecd62fd95ebb91032e17ee7683c01358bca6864699499e4fd4813240",
+      "zh_sha256": "4acd9c9827a9d3f54b9da9d62da78e74e48cdfa1af3be994984ff3931a7af36f",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "6c9eb54e16d9db09b8e4bb7e8223b44f2db4b61150f0bac5f3d5a85b5503a707"
+        }
+      ]
+    },
+    {
+      "anchor": "test-connectivity",
+      "en_sha256": "086084c71d918a569e809f0a0aeda8af5264f6d313810d110201bfd24e96369a",
+      "zh_sha256": "e4fbecab5df7d89ccb8c329b3d480d9033ce098ccc8c32c38919dc304eb08b13",
+      "code_blocks": []
+    }
+  ]
+}

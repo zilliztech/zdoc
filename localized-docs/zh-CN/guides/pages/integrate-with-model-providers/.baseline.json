@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "integrate-with-model-providers",
+  "en_baseline": {
+    "manual": "guides",
+    "dev_commit": "55e0b5b2fe490b66d56f842b29c587dcd05cb3ca",
+    "en_path": "content/en/guides/tutorials/ai-models/integrate-with-model-providers.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/integrate-with-model-providers.json",
+    "file_sha256": "4928a3bad3778936f7d6026b65f4e41c63dbe06a10294147d7bb1e00b311db87",
+    "channels": {
+      "current_sha256": "1f44466bb02da9f445d7d17f703a44192b0873eaa260bd82bde49632f620975c",
+      "next_sha256": "1f44466bb02da9f445d7d17f703a44192b0873eaa260bd82bde49632f620975c"
+    },
+    "cloud_page": "integrate-with-model-providers"
+  },
+  "zh_reviewed": {
+    "source_sha256": "f2b8b9ec811910035b201a4921f1d96ce35ba770635276ec4e9e60c2ff7aa104",
+    "reviewed_pr": 2028,
+    "updated_at": "2026-12-09T12:35:26.366Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "2c37602f1fd912198746d312cae823c59204092f5c4e6376b59a49350bd6bba7",
+      "zh_sha256": "2430b7864478d7d22adf7d3b779843b826c77b286cbd9ed9f76beae7920163f5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "supported-model-providers",
+      "en_sha256": "c483aa0004962dbf95a292a4027ffcfd4eb7fc6870447b63eb696068c22b7ada",
+      "zh_sha256": "1deddc93d0459d5dd8dea31c80ce59f39390a851ee20ecef6b8af30f99b178cf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "820aa968c57689e0b42cfba60a664c0e6509bea594b7041cf8767a3d81f8521e",
+      "zh_sha256": "924dc3ceb6204448877b61ee31bd184b1cbe04caecc9d54d06fbf6f9896233b4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-model-provider-integration",
+      "en_sha256": "6fa50e70fd3763f73832f0e6e7501e7a930c76123188e044c98c7d2df03507d4",
+      "zh_sha256": "b9a4dc58557432e185540d2f7029d34b2b0fbdb7bc269c11e7bd2dc448b8f48a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manage-integrations",
+      "en_sha256": "0149bbbf42c82d8b4f891155e6d05e347e57f17b1fb81b38966c7e9eab489522",
+      "zh_sha256": "417e3c0e75ec66bb55ea94e160b7e150d35ddf3a9fea506de5e880a8bfba55d5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "d0c01e941b3de06be80622d129e0ca3cbfbba80f9c0386c919cc64d0bdde2a74",
+      "zh_sha256": "3a42e3142b77224e40d476cdd057d64e392754da9e72f649750bd59a2c5deda5",
+      "code_blocks": []
+    }
+  ]
+}
