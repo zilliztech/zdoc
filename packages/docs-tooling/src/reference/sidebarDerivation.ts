@@ -193,8 +193,20 @@ function normalizeLandingDocument(
   landingId: string,
 ): SidebarItem[] {
   const landing = requiredDocument(documents, landingId);
+  const existingLanding = template.find(
+    (item): item is Readonly<Record<string, unknown>> =>
+      typeof item === 'object' && !Array.isArray(item) && item.type === 'doc' && item.id === landingId,
+  );
+  // Generators may publish a richer landing item (Terraform adds a Docusaurus
+  // translation `key` and a localized label of its own). Keep that item as
+  // written — the lookup above still proves the landing document exists — so
+  // re-deriving the English sidebar is a byte-level no-op for the sync
+  // candidate's reference reconciliation phase.
+  const landingEntry = existingLanding
+    ? {...existingLanding, type: 'doc', id: landingId}
+    : {type: 'doc', id: landingId, label: landing.label};
   return [
-    {type: 'doc', id: landingId, label: landing.label},
+    landingEntry,
     ...template
       .map(item => withoutDocumentId(item, landingId))
       .filter((item): item is SidebarItem => item !== null),
