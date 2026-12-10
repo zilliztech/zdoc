@@ -21,6 +21,7 @@ import {atomicReplace, withAtomicPublicationGroupFence, type AtomicReplaceOption
 import {
   capturePublicationDiagnostics,
   cliDerivationManifestTargets,
+  terraformDerivationManifestTargets,
   localizedRestTargets,
   publicationDiagnosticsOwnedTargets,
   publicationOwnedTargets,
@@ -90,6 +91,15 @@ const {generateReference: generateCliReference} = requireFromCli('./reference/cl
 };
 const {validateCliDerivationManifest} = requireFromCli('./reference/cli/cliDerivationManifest.js') as {
   validateCliDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
+};
+const {generateReference: generateTerraformReference} = requireFromCli('./reference/terraform/terraformGen.js') as {
+  generateReference: (options: {
+    outputRoot: string; fragmentRoot: string; categoriesPath: string; locales: string[]; localeRoots: Record<string, string>;
+    sidebarLocales: string[]; toolingSha: string; generatedAt: string; writeManifests: boolean;
+  }) => unknown;
+};
+const {validateTerraformDerivationManifest} = requireFromCli('./reference/terraform/terraformDerivationManifest.js') as {
+  validateTerraformDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
 };
 const {injectOpenApiDownloads, resolveOpenApiDownloadTargets} = requireFromCli('./reference/rest/openapiDownloads.js') as {
   injectOpenApiDownloads: (content: string, lang: 'en-US' | 'zh-CN' | 'ja-JP') => string;
@@ -1424,6 +1434,13 @@ async function validatePublicationFilesystem(
       validateCliDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
     }
   }
+  if (context.source.sourceType === 'terraform') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, context.source as ManualSource);
+    for (const target of terraformDerivationManifestTargets(context.request.site, publication)) {
+      const manifestPath = resolveSecureRepositoryPath(root, target.manifestPath, 'Terraform derivation manifest', {finalKind: 'file'});
+      validateTerraformDerivationManifest({fragmentRoot, manifestPath, locale: target.locale});
+    }
+  }
   const inventory = validateStageFilesystem(root);
   const allExceptions = loadPublicationIntegrityAllowlist(context.repositoryRoot, integrityAllowlist);
   const scopedAllowlist = publicationIntegrityAllowlistForScope(context, allExceptions);
@@ -1680,6 +1697,29 @@ async function defaultFetch(context: CommandContext, runner: GeneratorRunner, en
     });
     return;
   }
+  if (source.sourceType === 'terraform') {
+    const fragmentRoot = assertExistingSource(context.repositoryRoot, source);
+    const categoriesPath = resolveOwnedRepositoryPath(
+      context.repositoryRoot,
+      'packages/docs-tooling/src/reference/terraform/meta/categories.json',
+      'Terraform sidebar categories',
+    );
+    const toolingSha = restToolingSha(context.repositoryRoot, environment);
+    const generatedAt = new Date().toISOString();
+    const isEnglish = context.request.site === 'en';
+    generateTerraformReference({
+      outputRoot: context.stagePath,
+      fragmentRoot,
+      categoriesPath,
+      locales: [isEnglish ? 'en' : 'zh-CN'],
+      localeRoots: isEnglish ? {en: 'content/en/reference/terraform'} : {'zh-CN': 'content/zh-CN/reference/terraform'},
+      sidebarLocales: [context.request.site],
+      toolingSha,
+      generatedAt,
+      writeManifests: true,
+    });
+    return;
+  }
   if (source.sourceType === 'shared') {
     // Whole-manual producer (design 10 R2): the fetch workflow prepares the upstream
     // checkout and the image scratch; both arrive through the environment, so a missing
@@ -1721,7 +1761,8 @@ async function defaultPublish(
   const localizedTargets = localizedRestTargets(context.request.site, context.publication as ManualPublication);
   const derivationTargets = restDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
   const cliDerivationTargets = cliDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
-  const allDerivationTargets = [...derivationTargets, ...cliDerivationTargets];
+  const terraformDerivationTargets = terraformDerivationManifestTargets(context.request.site, context.publication as ManualPublication);
+  const allDerivationTargets = [...derivationTargets, ...cliDerivationTargets, ...terraformDerivationTargets];
   const localizedOutputDirs = localizedTargets.map(target => target.outputDir);
   const preservedPaths = context.publication.preservedPaths ?? [];
   const ownedTargets = publicationOwnedTargets(context.request.site, context.publication as ManualPublication);

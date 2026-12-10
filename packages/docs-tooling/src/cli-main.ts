@@ -275,6 +275,16 @@ async function validateCommittedRevisionInventories(argv: string[], repositoryRo
       && !existsSync(path.join(repositoryRoot, manual.publications.en.sidebarPath))) {
       continue;
     }
+    // A reference manual generated from pinned in-repo fragments (Terraform P0)
+    // has no fetch unit and no receipt pipeline at all, so no revision inventory
+    // can exist on any branch — its provenance lives in the derivation manifest.
+    // The sync candidate materializes its sidebar during regeneration before
+    // this validation runs, so the unseeded-sidebar tolerance above cannot
+    // cover it there.
+    if (manual?.kind === 'reference' && manual.publications.en
+      && manual.sources[manual.publications.en.source]?.sourceType === 'terraform') {
+      continue;
+    }
     const relativePath = `generated/en/manifests/lark-revisions/${group}.json`;
     const file = resolveSafeRevisionPath(repositoryRoot, relativePath, 'Revision inventory path', true);
     const inventory = await readRevisionInventory(file, `Revision inventory ${group}`);
@@ -437,7 +447,7 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
     if (argv[1] === 'cloud-discover') {
       const options = parseOptions(argv.slice(2));
       for (const key of Object.keys(options)) {
-        if (!['sharedDocs', 'repo', 'sourceRepo', 'sourceRef', 'sourceTrack', 'sourceRepository', 'out', 'emitConfig', 'json'].includes(key)) {
+        if (!['sharedDocs', 'repo', 'sourceRepo', 'sourceRef', 'sourceTrack', 'sourceRepository', 'sourceSubpath', 'out', 'emitConfig', 'json'].includes(key)) {
           throw new Error(`Unknown cloud-discover option: --${key}`);
         }
       }
@@ -453,6 +463,7 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
         ...(options.sourceRef === undefined ? {} : {sourceRef: requiredOption(options, 'sourceRef')}),
         ...(options.sourceTrack === undefined ? {} : {sourceTrack: requiredOption(options, 'sourceTrack')}),
         ...(options.sourceRepository === undefined ? {} : {sourceRepository: requiredOption(options, 'sourceRepository')}),
+        ...(options.sourceSubpath === undefined ? {} : {sourceSubpath: requiredOption(options, 'sourceSubpath')}),
         ...(options.emitConfig === true ? {emitConfig: true} : {}),
         ...(options.json === true ? {json: true} : {}),
       }, text => process.stdout.write(text), repositoryRoot);

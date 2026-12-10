@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "resource",
+  "name": "zillizcloud_on_demand_cluster",
+  "title": "zillizcloud_on_demand_cluster (Resource)",
+  "slug": "/terraform/resources/zillizcloud_on_demand_cluster",
+  "file": "resources/zillizcloud_on_demand_cluster.md",
+  "order": 14,
+  "summary": "On-demand Query Cluster resource. Configurable fields are replacement-only because the public API does not expose an update endpoint.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "auto_suspend",
+      "type": "number",
+      "required": false,
+      "optional": true,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Auto-suspend duration in seconds for the on-demand Query Cluster. Defaults to 1800 seconds."
+    },
+    {
+      "name": "cluster_name",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The name of the on-demand Query Cluster."
+    },
+    {
+      "name": "create_time",
+      "type": "number",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Creation time in milliseconds since epoch."
+    },
+    {
+      "name": "created_by",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Identity that created the on-demand Query Cluster."
+    },
+    {
+      "name": "cu_size",
+      "type": "number",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The initial CU size. The value must be at least 8."
+    },
+    {
+      "name": "endpoint",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Public endpoint inherited from the parent VectorLake."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "On-demand Query Cluster identifier."
+    },
+    {
+      "name": "max_query_node_cu",
+      "type": "number",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Maximum query node CU when set."
+    },
+    {
+      "name": "max_query_node_replicas",
+      "type": "number",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Maximum query node replicas when set."
+    },
+    {
+      "name": "private_link",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Private link endpoint inherited from the parent VectorLake, when available."
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the project where the on-demand Query Cluster is created."
+    },
+    {
+      "name": "prompt",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The statement indicating that the latest create or delete operation succeeded."
+    },
+    {
+      "name": "ready_replicas",
+      "type": "number",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Current ready replica count."
+    },
+    {
+      "name": "region_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the cloud region where the on-demand Query Cluster is created."
+    },
+    {
+      "name": "replicas",
+      "type": "number",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Current replica count."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Current on-demand Query Cluster status."
+    },
+    {
+      "name": "ttl_seconds",
+      "type": "number",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Session TTL in seconds as reported by the API."
+    }
+  ],
+  "blocks": [
+    {
+      "name": "timeouts",
+      "block": true,
+      "type": "object",
+      "nesting": "single",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "",
+      "attributes": [
+        {
+          "name": "create",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Timeout defaults to 45 mins. Accepts a string that can be parsed as a duration such as \"30s\", \"45m\", or \"1h\"."
+        },
+        {
+          "name": "delete",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Timeout accepts a string that can be parsed as a duration. Delete returns after the API accepts the request."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/resources/zillizcloud_on_demand_cluster.tf"
+  }
+}

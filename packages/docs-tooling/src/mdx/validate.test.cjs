@@ -13,8 +13,8 @@ const {
 } = require('./validate.cjs');
 const LarkDocWriter = require('../lark/larkDocWriter');
 
-const failingCodeSpan = '<p><code><i>http</i>s://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com</code></p>';
-const normalizedCodeSpan = '<p><code>https://\\{cluster-id\\}.serverless.\\{region\\}.vectordb.zillizcloud.com</code></p>';
+const failingCodeSpan = '<p><code><i>http</i>s://{cluster-id}.serverless.{region}.cloud.zilliz.com</code></p>';
+const normalizedCodeSpan = '<p><code>https://\\{cluster-id\\}.serverless.\\{region\\}.cloud.zilliz.com</code></p>';
 const backslashedJavaTypes = '- **getResults** (*List\\<QueryResp.QueryResult\\>*)\n\n- **fields** (*Map\\<String,Object\\>*)';
 const typescriptGenerics = [
     '- **file_resource_ids** (*Array<number | string>*) -',
@@ -62,7 +62,7 @@ const markdownTableWithHtmlBreakAfterUppercaseText = [
 ].join('\n');
 const restSpecsExportWithHtmlAndTemplateBraces = [
     'import RestSpecs from \'@site/src/components/RestSpecs\';',
-    'export const specs = {"example":"Bearer {{TOKEN}}","prompt":"<p><code>https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com</code></p>"}',
+    'export const specs = {"example":"Bearer {{TOKEN}}","prompt":"<p><code>https://{cluster-id}.serverless.{region}.cloud.zilliz.com</code></p>"}',
     'export const endpoint = "/v2/example"',
 ].join('\n');
 const invalidMdxEsmExport = 'export const specs = {"schema":\\{"type":"string"}}';
@@ -194,7 +194,7 @@ async function testApplyMdxPatchesAvoidsRuntimeExpressions() {
     const compiled = await compileToString(patched);
     assert.ok(!compiled.includes('cluster - id'));
     assert.ok(!compiled.includes(' region,'));
-    assert.ok(compiled.includes('https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com'));
+    assert.ok(compiled.includes('https://{cluster-id}.serverless.{region}.cloud.zilliz.com'));
 }
 
 async function testConvertHtmlCommentsToMdx() {

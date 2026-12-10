@@ -71,6 +71,7 @@ test('shares canonical bidirectional mappings and exact group ownership', () => 
     'content/en/reference/api/go/go/go.md',
     'content/en/reference/cli/cli/Overview.md',
     'content/en/reference/api/cpp/cpp/cpp.md',
+    'content/en/reference/api/rust/rust/rust.md',
   ])
   assert.equal(mapSourcePathForTarget('zh-CN-reference', 'content/en/guides/tutorials/home.md'), 'content/zh-CN/guides/tutorials/home.md')
   assert.equal(mapTargetPathForSource('zh-CN-reference', 'content/zh-CN/guides/tutorials/home.md'), 'content/en/guides/tutorials/home.md')

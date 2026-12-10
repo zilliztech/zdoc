@@ -80,6 +80,16 @@
       "minimumProseCharacters": 500,
       "minimumHeadingCount": 3,
       "requireSourceDifference": true
+    },
+    {
+      "manual": "terraform",
+      "sidebarKey": "terraformSidebar",
+      "sidebar": "terraform",
+      "documentIdPrefix": "terraform",
+      "landingPage": "terraform/index.md",
+      "minimumProseCharacters": 200,
+      "minimumHeadingCount": 3,
+      "requireSourceDifference": false
     }
   ]
 }

@@ -4,16 +4,26 @@ import type {ReferencePresentation, SiteId} from '../schema.ts';
 type PresentationManual = Readonly<{
   id: string;
   presentation: Readonly<ReferencePresentation>;
+  publications: (typeof manualRegistry)[number]['publications'];
 }>;
 
 const referenceManuals: PresentationManual[] = manualRegistry
   .filter((manual): manual is typeof manual & {presentation: NonNullable<typeof manual.presentation>} =>
     manual.kind === 'reference' && manual.presentation !== undefined,
   )
-  .map(manual => ({id: manual.id, presentation: manual.presentation as Readonly<ReferencePresentation>}));
+  .map(manual => ({
+    id: manual.id,
+    presentation: manual.presentation as Readonly<ReferencePresentation>,
+    publications: manual.publications,
+  }));
 
+// A reference only appears in a site's navigation when that site has an active
+// publication. Terraform P0 is English-only, so it must not render a zh-CN
+// dropdown entry that points at pages that do not exist.
 function orderedBy(site: SiteId, manuals: readonly PresentationManual[] = referenceManuals): PresentationManual[] {
-  return [...manuals].sort((left, right) => left.presentation.navOrder[site] - right.presentation.navOrder[site]);
+  return manuals
+    .filter(manual => manual.publications[site]?.enabled === true)
+    .sort((left, right) => left.presentation.navOrder[site] - right.presentation.navOrder[site]);
 }
 
 function quote(value: string): string {
@@ -77,6 +87,7 @@ export type DocsUiReferenceTarget = Readonly<{
   label: Readonly<{en: string; 'zh-CN': string}>;
   landingHref: string;
   hrefPrefixes: readonly string[];
+  sites: readonly ('en' | 'zh-CN')[];
 }>;
 
 export function docsUiReferenceTargets(): Readonly<{
@@ -93,12 +104,19 @@ export function docsUiReferenceTargets(): Readonly<{
     if (presentation.referenceKind === 'nodejs') aliases.node = 'nodejs';
     aliases[presentation.referenceKind] = presentation.referenceKind;
   }
-  const navigation = ordered.map(({presentation}) => ({
-    kind: presentation.referenceKind,
-    label: {en: presentation.label.en, 'zh-CN': presentation.label['zh-CN']},
-    landingHref: presentation.href,
-    hrefPrefixes: presentation.referenceKind === 'nodejs' ? [presentation.href, '/reference/node'] : [presentation.href],
-  }));
+  const navigation = ordered.map(({id, presentation}) => {
+    const manual = manualRegistry.find(candidate => candidate.id === id);
+    // English-only references must not render a zh-CN entry in the docs-ui
+    // manual navigation, which is built from this generated module.
+    const sites = ['en', ...(manual?.publications['zh-CN']?.enabled === true ? ['zh-CN'] : [])] as ('en' | 'zh-CN')[];
+    return {
+      kind: presentation.referenceKind,
+      label: {en: presentation.label.en, 'zh-CN': presentation.label['zh-CN']},
+      landingHref: presentation.href,
+      hrefPrefixes: presentation.referenceKind === 'nodejs' ? [presentation.href, '/reference/node'] : [presentation.href],
+      sites,
+    };
+  });
   return {kinds, aliases, navigation};
 }
 
@@ -199,7 +217,7 @@ export function generateZhCnReferenceSidebarModule(): string {
     '',
     'const sidebars = {',
   ];
-  for (const {presentation} of orderedBy('en')) {
+  for (const {presentation} of orderedBy('zh-CN')) {
     lines.push(`  ${presentation.sidebarKey}: loadPublishedSidebar(${quote(presentation.sidebar)}, () => tryRequire('../../../../../generated/zh-CN/sidebars/${presentation.sidebar}.sidebar'), require.resolve('../../../../../sidebar-overrides/zh-CN/${presentation.sidebar}.json')),`);
   }
   lines.push("} satisfies SidebarsConfig;", '', 'export default sidebars;', '');
@@ -245,8 +263,8 @@ export function generateDocsUiReferenceTargetsModule(): string {
     ...Object.entries(targets.aliases).map(([key, value]) => `  ${quote(key)}: ${quote(value)},`),
     '};',
     '',
-    `export const referenceTargetNavigation: ReadonlyArray<Readonly<{kind: ReferenceTargetKind; label: {en: string; 'zh-CN': string}; landingHref: string; hrefPrefixes: readonly string[]}>> = [`,
-    ...targets.navigation.map(target => `  {kind: ${quote(target.kind)}, label: {en: ${quote(target.label.en)}, 'zh-CN': ${quote(target.label['zh-CN'])}}, landingHref: ${quote(target.landingHref)}, hrefPrefixes: [${target.hrefPrefixes.map(quote).join(', ')}]},`),
+    `export const referenceTargetNavigation: ReadonlyArray<Readonly<{kind: ReferenceTargetKind; label: {en: string; 'zh-CN': string}; landingHref: string; hrefPrefixes: readonly string[]; sites: readonly ('en' | 'zh-CN')[]}>> = [`,
+    ...targets.navigation.map(target => `  {kind: ${quote(target.kind)}, label: {en: ${quote(target.label.en)}, 'zh-CN': ${quote(target.label['zh-CN'])}}, landingHref: ${quote(target.landingHref)}, hrefPrefixes: [${target.hrefPrefixes.map(quote).join(', ')}], sites: [${target.sites.map(quote).join(', ')}]},`),
     '];',
     '',
   ];

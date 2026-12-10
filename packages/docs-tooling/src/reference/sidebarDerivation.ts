@@ -20,6 +20,15 @@ const REFERENCE_SIDEBARS = Object.freeze(
 ) as readonly string[];
 const REFERENCE_NAVIGATION_PATH = 'config/reference-navigation.json';
 
+// Sidebars whose manual publishes a zh-CN site. An English-only reference
+// (Terraform P0) has no zh documents, so deriving a zh sidebar for it would
+// fail on the first required document.
+const ZH_REFERENCE_SIDEBARS = new Set(
+  referencePresentations
+    .filter(manual => manual.publications['zh-CN']?.enabled === true)
+    .map(manual => manual.presentation.sidebar),
+);
+
 export type SidebarItem = string | Readonly<Record<string, unknown>>;
 
 type DocumentMetadata = Readonly<{
@@ -120,7 +129,11 @@ function readReferenceSidebarTargets(repositoryRoot: string): ReadonlyMap<Refere
     if (!landingId || landingId === fields.landingPage) throw new Error(`Reference navigation landingPage must be a Markdown file: ${sidebar}`);
     result.set(sidebar, {sidebar, landingId});
   }
-  for (const sidebar of REFERENCE_SIDEBARS) {
+  // A registered manual only needs a navigation target once its English
+  // sidebar is published (dev-owned fetch product); a fixture or a newly
+  // registered manual without a seeded sidebar is skipped, mirroring the
+  // publication-entry tolerance below.
+  for (const sidebar of publishedReferenceSidebars(repositoryRoot)) {
     if (!result.has(sidebar)) throw new Error(`Reference navigation config is missing sidebar: ${sidebar}`);
   }
   return result;
@@ -180,8 +193,20 @@ function normalizeLandingDocument(
   landingId: string,
 ): SidebarItem[] {
   const landing = requiredDocument(documents, landingId);
+  const existingLanding = template.find(
+    (item): item is Readonly<Record<string, unknown>> =>
+      typeof item === 'object' && !Array.isArray(item) && item.type === 'doc' && item.id === landingId,
+  );
+  // Generators may publish a richer landing item (Terraform adds a Docusaurus
+  // translation `key` and a localized label of its own). Keep that item as
+  // written — the lookup above still proves the landing document exists — so
+  // re-deriving the English sidebar is a byte-level no-op for the sync
+  // candidate's reference reconciliation phase.
+  const landingEntry = existingLanding
+    ? {...existingLanding, type: 'doc', id: landingId}
+    : {type: 'doc', id: landingId, label: landing.label};
   return [
-    {type: 'doc', id: landingId, label: landing.label},
+    landingEntry,
     ...template
       .map(item => withoutDocumentId(item, landingId))
       .filter((item): item is SidebarItem => item !== null),
@@ -302,7 +327,7 @@ export function deriveZhCnReferenceSidebarEntries(
   excludedDocIds: ReadonlySet<string> = new Set<string>(),
 ): readonly (readonly [string, string])[] {
   const targetRoot = path.join(repositoryRoot, 'content/zh-CN/reference');
-  return publishedReferenceSidebars(repositoryRoot).map(name => {
+  return publishedReferenceSidebars(repositoryRoot, REFERENCE_SIDEBARS.filter(name => ZH_REFERENCE_SIDEBARS.has(name))).map(name => {
     const template = loadEnglishTemplate(repositoryRoot, name);
     const derived = deriveReferenceSidebar({targetRoot, template, excludedDocIds});
     return [
@@ -331,8 +356,9 @@ export function deriveReferenceSidebarPublicationEntries(
       ? new Set<string>([...excludedDocIds, ...[...sourceDocuments.keys()].filter(id =>
         (id === restDocumentIdPrefix || id.startsWith(`${restDocumentIdPrefix}/`)) && !targetDocuments.has(id))])
       : excludedDocIds;
-    const derived = deriveReferenceSidebar({targetRoot, template: normalized, excludedDocIds: derivedExcludedDocIds});
     englishEntries.push([`generated/en/sidebars/${name}.sidebar.js`, serializeSidebar(normalized)]);
+    if (!ZH_REFERENCE_SIDEBARS.has(name)) continue;
+    const derived = deriveReferenceSidebar({targetRoot, template: normalized, excludedDocIds: derivedExcludedDocIds});
     chineseEntries.push([`generated/zh-CN/sidebars/${name}.sidebar.js`, serializeSidebar(derived)]);
   }
   return [...englishEntries, ...chineseEntries];
@@ -349,7 +375,7 @@ export function deriveZhCnReferenceSidebarGroupEntries(
   const sourceDocuments = readMetadata(path.join(repositoryRoot, 'content/en/reference'));
   const targetRoot = path.join(repositoryRoot, 'content/zh-CN/reference');
 
-  return publishedReferenceSidebars(repositoryRoot, names)
+  return publishedReferenceSidebars(repositoryRoot, names.filter(name => ZH_REFERENCE_SIDEBARS.has(name)))
     .map(name => {
       const target = targets.get(name)!;
       const normalized = normalizeLandingDocument(loadEnglishTemplate(repositoryRoot, name), sourceDocuments, target.landingId);

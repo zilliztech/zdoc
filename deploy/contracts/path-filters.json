@@ -67,6 +67,7 @@
         "generated/en/sidebars/rust.sidebar.js",
         "generated/en/sidebars/restful.sidebar.js",
         "generated/en/sidebars/cli.sidebar.js",
+        "generated/en/sidebars/terraform.sidebar.js",
         "config/reference-navigation.json",
         "packages/docs-tooling/src/reference/**",
         "packages/docs-tooling/src/validation/translation.ts",
@@ -113,7 +114,8 @@
         "generated/en/sidebars/cpp.sidebar.js",
         "generated/en/sidebars/rust.sidebar.js",
         "generated/en/sidebars/restful.sidebar.js",
-        "generated/en/sidebars/cli.sidebar.js"
+        "generated/en/sidebars/cli.sidebar.js",
+        "generated/en/sidebars/terraform.sidebar.js"
       ],
       "checks": [
         "build:en"

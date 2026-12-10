@@ -127,6 +127,7 @@ function deriveCommitMessages(): Readonly<Record<string, string>> {
     const referenceKind = manual.presentation?.referenceKind;
     if (referenceKind === 'cli') messages[manual.id] = `docs(${manual.id}): publish CLI reference`;
     else if (referenceKind === 'restful') messages[manual.id] = `docs(${manual.id}): publish REST reference`;
+    else if (referenceKind === 'terraform') messages[manual.id] = `docs(${manual.id}): publish Terraform reference`;
     else messages[manual.id] = `docs(${manual.id}): publish SDK reference`;
   }
   return Object.freeze(messages);
@@ -183,6 +184,9 @@ function createGroup(site: SiteId, group: string): PublicationGroup {
       ...(group === 'cli' ? (site === 'en'
         ? ['generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json']
         : ['generated/zh-CN/manifests/cli-derivation.json']) : []),
+      // Terraform publishes English only at P0; there is no ja-JP or zh-CN
+      // derivation manifest to own until the localized publication turns on.
+      ...(group === 'terraform' && site === 'en' ? ['generated/en/manifests/terraform-derivation.json'] : []),
     ]),
     ...(site === 'zh-CN' && group === 'guides' ? {
       publicationManifest: ZH_CN_GUIDES_PUBLICATION_MANIFEST,

@@ -1,0 +1,238 @@
+'use strict'
+
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const test = require('node:test')
+
+const {formatAttributeType, generateReference, renderAttributeRows, renderPage, renderSidebar, titleFor} = require('./terraformGen')
+const {loadCategories, loadPages} = require('./terraformFragments')
+
+const META_DIR = path.join(__dirname, 'meta')
+const TOOLING_SHA = '0'.repeat(40)
+const GENERATED_AT = '2026-12-10T00:00:00.000Z'
+
+function tempRoot() {
+  return fs.mkdtempSync(path.join(os.tmpdir(), 'terraform-gen-'))
+}
+
+test('generates 47 pages and the English sidebar', () => {
+  const root = tempRoot()
+  const result = generateReference({
+    outputRoot: root,
+    locales: ['en'],
+    sidebarLocales: ['en'],
+    toolingSha: TOOLING_SHA,
+    generatedAt: GENERATED_AT,
+    writeManifests: false,
+  })
+  assert.equal(result.files.length, 47)
+  assert.deepEqual(Object.keys(result.sidebars), ['en'])
+  assert.deepEqual(Object.keys(result.manifests), [])
+  assert.ok(fs.existsSync(path.join(root, 'content/en/reference/terraform/index.md')))
+  assert.ok(fs.existsSync(path.join(root, 'content/en/reference/terraform/resources/zillizcloud_cluster.md')))
+  assert.ok(fs.existsSync(path.join(root, 'content/en/reference/terraform/data-sources/zillizcloud_clusters.md')))
+  assert.ok(fs.existsSync(path.join(root, 'generated/en/sidebars/terraform.sidebar.js')))
+  assert.ok(!fs.existsSync(path.join(root, 'content/zh-CN/reference/terraform')))
+})
+
+test('is deterministic for the same fragments and timestamp', () => {
+  const first = tempRoot()
+  const second = tempRoot()
+  for (const root of [first, second]) {
+    generateReference({outputRoot: root, locales: ['en'], sidebarLocales: ['en'], toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, writeManifests: false})
+  }
+  const walk = root => {
+    const files = []
+    const visit = directory => {
+      for (const entry of fs.readdirSync(directory, {withFileTypes: true})) {
+        const full = path.join(directory, entry.name)
+        if (entry.isDirectory()) visit(full)
+        else files.push(path.relative(root, full))
+      }
+    }
+    visit(root)
+    return files.sort()
+  }
+  const files = walk(first)
+  assert.deepEqual(files, walk(second))
+  for (const file of files) {
+    assert.equal(fs.readFileSync(path.join(first, file), 'utf8'), fs.readFileSync(path.join(second, file), 'utf8'), file)
+  }
+})
+
+test('provider page carries the landing contract and optional schema', () => {
+  const root = tempRoot()
+  generateReference({outputRoot: root, locales: ['en'], sidebarLocales: [], toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, writeManifests: false})
+  const page = fs.readFileSync(path.join(root, 'content/en/reference/terraform/index.md'), 'utf8')
+  assert.match(page, /^---\ntitle: "zillizcloud Provider \| Cloud"\nslug: \/terraform\n/)
+  assert.match(page, /sidebar_label: "zillizcloud"\n/)
+  assert.match(page, /added_since: false\n/)
+  assert.match(page, /displayed_sidebar: terraformSidebar\n/)
+  assert.match(page, /# zillizcloud Provider\n/)
+  assert.match(page, /## Example Usage\\\{#example-usage\}/)
+  assert.match(page, /## Schema\\\{#schema\}/)
+  assert.match(page, /- `api_key` \(String\)\n    Zilliz Cloud API Key/)
+  // Optional is the unmarked default: no marker, no Sensitive/Deprecated tags.
+  assert.doesNotMatch(page, /\*\*(Required|Read-only)\*\*/)
+  assert.doesNotMatch(page, /Sensitive/)
+})
+
+test('resource page renders example, indented schema tree and import sections', () => {
+  const root = tempRoot()
+  generateReference({outputRoot: root, locales: ['en'], sidebarLocales: [], toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, writeManifests: false})
+  const page = fs.readFileSync(path.join(root, 'content/en/reference/terraform/resources/zillizcloud_cluster.md'), 'utf8')
+  assert.match(page, /```terraform\nterraform \{/)
+  // Single merged list: Required / Read-only inline markers, children indented
+  // one level (four spaces) under their parent, no Nested Schema sections.
+  // Row = name + type + marker; the description is the attribute's child node
+  // on its own indented line; nested attributes indent one level further.
+  assert.match(page, /- `cluster_name` \(String\) \*\*Required\*\*\n    The name of the cluster to be created\. It is a string of no more than 32 characters\./)
+  assert.match(page, /- `connect_address` \(String\) \*\*Read-only\*\*\n    The endpoint used to connect to the cluster\./)
+  assert.match(page, /- `bucket_info` \(Attributes\)\n    Bucket information for the cluster\.[^\n]*\n    - `bucket_name` \(String\) \*\*Required\*\*\n        The name of the bucket to be used for the cluster\./)
+  assert.match(page, /- `cu_settings` \(Attributes\)\n    Query CU \(computing unit\) scaling configuration[^\n]*\n    - `dynamic_scaling` \(Attributes\)\n        Dynamic scaling configuration[^\n]*\n        - `max` \(Number\)\n            Maximum number of query CUs/)
+  assert.match(page, /- `timeouts` \(Block\)/)
+  assert.doesNotMatch(page, /### (Required|Optional|Read-Only)/)
+  assert.doesNotMatch(page, /Nested Schema for/)
+  assert.doesNotMatch(page, /## Import/)
+  const restore = fs.readFileSync(path.join(root, 'content/en/reference/terraform/resources/zillizcloud_cluster_restore.md'), 'utf8')
+  assert.match(restore, /## Import\\\{#import\}/)
+  assert.match(restore, /terraform import zillizcloud_cluster_restore\.from_backup/)
+})
+
+test('data sources without an upstream example omit the Example Usage section', () => {
+  const root = tempRoot()
+  generateReference({outputRoot: root, locales: ['en'], sidebarLocales: [], toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, writeManifests: false})
+  const page = fs.readFileSync(path.join(root, 'content/en/reference/terraform/data-sources/zillizcloud_byoc_vpc_endpoint_service.md'), 'utf8')
+  assert.doesNotMatch(page, /## Example Usage/)
+  assert.match(page, /## Schema\\\{#schema\}/)
+})
+
+test('sidebar nests resources and data sources under localized categories', () => {
+  const {pages} = loadPages(META_DIR)
+  const categories = loadCategories()
+  const sidebar = renderSidebar(categories, pages, 'en')
+  const sandbox = {exports: {}}
+  new Function('module', sidebar)(sandbox)
+  const parsed = sandbox.exports
+  assert.equal(parsed[0].id, 'terraform/index')
+  assert.equal(parsed.length, 3)
+  assert.equal(parsed[1].label, 'Resources')
+  assert.equal(parsed[1].items.length, 23)
+  assert.equal(parsed[2].label, 'Data Sources')
+  assert.equal(parsed[2].items.length, 23)
+  assert.equal(parsed[1].items[0].id, 'terraform/resources/zillizcloud_alias')
+  assert.equal(parsed[1].items[0].key, 'doc:terraform/resources/zillizcloud_alias')
+  assert.equal(parsed[1].key, 'category:terraform/resources')
+  // Resource and data source names collide for six pages; the explicit keys
+  // keep Docusaurus translation keys unique while labels stay the type names.
+  const keys = [...parsed[1].items, ...parsed[2].items].map(doc => doc.key)
+  assert.equal(new Set(keys).size, keys.length)
+  const zh = renderSidebar(categories, pages, 'zh-CN')
+  assert.match(zh, /"资源"/)
+  assert.match(zh, /"数据源"/)
+})
+
+test('renders a zh-CN page when the overlay supplies every string', () => {
+  const page = loadPages(META_DIR).byName.get('resource:zillizcloud_cluster')
+  const attributes = []
+  const collect = list => {
+    for (const attribute of list) {
+      if (attribute.description) attributes.push([attribute.description, '译文'])
+      if (attribute.attributes) collect(attribute.attributes)
+      if (attribute.blocks) collect(attribute.blocks)
+    }
+  }
+  collect([...(page.attributes ?? []), ...(page.blocks ?? [])])
+  const translations = {
+    summaries: {[page.slug]: '集群资源。'},
+    descriptions: Object.fromEntries(attributes),
+  }
+  const text = renderPage(page, 'zh-CN', translations)
+  assert.match(text, /^---\ntitle: "zillizcloud_cluster（资源） \| Cloud"/)
+  assert.match(text, /# zillizcloud_cluster（资源）\n\n集群资源。/)
+  assert.match(text, /## 示例\\\{#example-usage\}/)
+  assert.match(text, /\*\*必填\*\*/)
+  assert.match(text, /译文/)
+})
+
+test('zh-CN generation without an overlay fails closed', () => {
+  const root = tempRoot()
+  assert.throws(
+    () => generateReference({
+      outputRoot: root,
+      locales: ['zh-CN'],
+      localeRoots: {'zh-CN': 'content/zh-CN/reference/terraform'},
+      sidebarLocales: [],
+      toolingSha: TOOLING_SHA,
+      generatedAt: GENERATED_AT,
+      writeManifests: false,
+    }),
+    /TERRAFORM_TRANSLATION_MISSING: zh-CN/,
+  )
+})
+
+test('formats primitive, nested and block types without extra markers', () => {
+  assert.equal(formatAttributeType({type: 'string'}, 'en'), 'String')
+  assert.equal(formatAttributeType({type: 'bool'}, 'en'), 'Boolean')
+  assert.equal(formatAttributeType({type: 'map', elementType: {type: 'set', elementType: 'string'}}, 'en'), 'Map of Set of String')
+  assert.equal(formatAttributeType({type: 'object', nesting: 'list'}, 'en'), 'Attributes List')
+  assert.equal(formatAttributeType({type: 'object', nesting: 'single', block: true}, 'en'), 'Block')
+  assert.equal(formatAttributeType({type: 'string'}, 'zh-CN'), '字符串')
+})
+
+test('marks Required and computed-only rows; Optional stays unmarked', () => {
+  const {attributeMarker} = require('./terraformGen')
+  assert.equal(attributeMarker({required: true}, 'en'), 'Required')
+  assert.equal(attributeMarker({optional: true, computed: true}, 'en'), '')
+  assert.equal(attributeMarker({computed: true}, 'en'), 'Read-only')
+  assert.equal(attributeMarker({computed: true}, 'zh-CN'), '只读')
+})
+
+test('renderAttributeRows indents one level per nesting depth', () => {
+  const tree = [{
+    name: 'parent',
+    type: 'object',
+    nesting: 'single',
+    description: 'Parent prose.',
+    attributes: [
+      {name: 'child', type: 'string', description: 'Child prose.\nSecond line.'},
+      {name: 'deep', type: 'object', nesting: 'single', description: '', attributes: [{name: 'leaf', type: 'string', description: ''}]},
+    ],
+  }]
+  const rows = renderAttributeRows(tree, 'en', null, 0)
+  assert.equal(rows, [
+    '- `parent` (Attributes)',
+    '    Parent prose.',
+    '    - `child` (String)',
+    '        Child prose.',
+    '        Second line.',
+    '    - `deep` (Attributes)',
+    '        - `leaf` (String)',
+  ].join('\n'))
+})
+
+test('titles localize the page kind but keep the resource identifier', () => {
+  const {pages} = loadPages(META_DIR)
+  const cluster = pages.find(page => page.kind === 'resource' && page.name === 'zillizcloud_cluster')
+  const dataSource = pages.find(page => page.kind === 'data-source' && page.name === 'zillizcloud_clusters')
+  assert.equal(titleFor(cluster, 'en'), 'zillizcloud_cluster (Resource)')
+  assert.equal(titleFor(cluster, 'zh-CN'), 'zillizcloud_cluster（资源）')
+  assert.equal(titleFor(dataSource, 'en'), 'zillizcloud_clusters (Data Source)')
+  assert.equal(titleFor(dataSource, 'zh-CN'), 'zillizcloud_clusters（数据源）')
+})
+
+test('manifest generation writes per-locale derivation files', () => {
+  const root = tempRoot()
+  const result = generateReference({outputRoot: root, locales: ['en'], sidebarLocales: [], toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, writeManifests: true})
+  assert.deepEqual(Object.keys(result.manifests), ['en'])
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'generated/en/manifests/terraform-derivation.json'), 'utf8'))
+  assert.equal(manifest.locale, 'en')
+  assert.equal(manifest.toolingSha, TOOLING_SHA)
+  assert.ok(Object.keys(manifest.fragmentHashes).includes('provider.json'))
+  assert.ok(Object.keys(manifest.fragmentHashes).includes('resources/zillizcloud_cluster.json'))
+  assert.ok(Object.keys(manifest.fragmentHashes).includes('examples/resources/zillizcloud_cluster.tf'))
+  assert.ok(!Object.keys(manifest.fragmentHashes).includes('fragment-inventory.json'))
+  assert.ok(!Object.keys(manifest.fragmentHashes).includes('upstream/terraform-upstream-skeleton.json'))
+})

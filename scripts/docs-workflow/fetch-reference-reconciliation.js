@@ -12,6 +12,7 @@ const {readPublicationDocument, validatePublicationResults, validatePublicationS
 
 const SHA = /^[0-9a-f]{40}$/u
 const {referenceGroupIds} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts')
+const {manualRegistry} = loadTypeScript('../../packages/docs-tooling/src/manuals/registry.ts')
 const REFERENCE_GROUPS = new Set(referenceGroupIds())
 const SUCCESSFUL_TERMINAL_STATUSES = new Set(['published', 'no_changes'])
 const TERMINAL_STATUSES = new Set([
@@ -32,7 +33,11 @@ const LOCALIZATION_INPUT_INVENTORY_PATH = 'deploy/contracts/localization-inputs.
 
 function sidebarPublicationPaths(group) {
   const file = group === 'rest' ? 'restful' : group
-  return [`generated/en/sidebars/${file}.sidebar.js`, `generated/zh-CN/sidebars/${file}.sidebar.js`]
+  const manual = manualRegistry.find(candidate => candidate.id === group)
+  // English-only references (Terraform P0) publish no zh sidebar; listing one
+  // would put a non-existent path into the reconciliation commit.
+  const sites = ['en', ...(manual?.publications?.['zh-CN']?.enabled === true ? ['zh-CN'] : [])]
+  return sites.map(site => `generated/${site}/sidebars/${file}.sidebar.js`)
 }
 
 function planFetchReferenceReconciliation({selection, results}) {

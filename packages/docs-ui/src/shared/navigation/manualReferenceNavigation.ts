@@ -32,12 +32,14 @@ function navigation(
     installSdksHref: '/docs/install-sdks',
     toolsHref: '/docs/agents-and-prompts',
     targets: Object.freeze(
-      referenceTargetNavigation.map((entry) => Object.freeze({
-        kind: entry.kind,
-        label: entry.label[site],
-        landingHref: entry.landingHref,
-        hrefPrefixes: Object.freeze([...entry.hrefPrefixes]),
-      })),
+      referenceTargetNavigation
+        .filter((entry) => entry.sites.includes(site))
+        .map((entry) => Object.freeze({
+          kind: entry.kind,
+          label: entry.label[site],
+          landingHref: entry.landingHref,
+          hrefPrefixes: Object.freeze([...entry.hrefPrefixes]),
+        })),
     ),
     entryRedirects: Object.freeze({
       '/reference/cli/overview': '/reference/cli/cli/overview',

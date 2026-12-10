@@ -92,7 +92,7 @@ const DEFAULT_MAX_CONCURRENCY = 3
 const DEFAULT_DEADLINE_MS = 18 * 60 * 1000
 // Upper bound on how many diagnostics one repair prompt carries; the report keeps them all.
 const MAX_REPAIR_DIAGNOSTICS = 40
-const EVIDENCE_SOURCES = ['upstream-diff', 'rest-openapi', 'manual-transforms', 'content-fragment', 'cloud-snapshot']
+const EVIDENCE_SOURCES = ['upstream-diff', 'rest-openapi', 'manual-transforms', 'content-fragment', 'cloud-snapshot', 'cloud-param-audit']
 // The lane's restored vocabulary (identical to master): one body kind plus the four advisory
 // kinds. `draft.md` carries the body; `flags.json` carries the rest.
 const BODY_KINDS = ['update_transform_fragment']
@@ -103,7 +103,7 @@ const OPENAPI_DIR = path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src'
 const md2md = new RealMd2md()
 
 function usage() {
-    return 'Usage: node scripts/docs-workflow/shared-docs-manual-cloud-propose.js --lane-report <out/report.json> --shared-docs <dir> --repo <upstream-clone> --out <dir> --base-url <url> --model <id> [--group <name>] [--api-key-env AGENTIC_PROVIDER_API_KEY] [--report-out <path>] [--matrix-snapshot <json>] [--timeout-ms 300000] [--retries 3] [--max-prompt-bytes 120000] [--max-repair-turns 3] [--max-concurrency 3] [--deadline-ms 1080000] [--sandbox-mode danger-full-access] [--agent-scratch-root <dir>]\n' +
+    return 'Usage: node scripts/docs-workflow/shared-docs-manual-cloud-propose.js --lane-report <out/report.json> --shared-docs <dir> --repo <upstream-clone> --out <dir> --base-url <url> --model <id> [--group <name>] [--api-key-env AGENTIC_PROVIDER_API_KEY] [--report-out <path>] [--matrix-snapshot <json>] [--timeout-ms 300000] [--retries 3] [--max-prompt-bytes 120000] [--max-repair-turns 3] [--max-concurrency 3] [--deadline-ms 1080000] [--sandbox-mode danger-full-access] [--agent-scratch-root <dir>] [--audit-dir <dir>]\n' +
         '  --max-prompt-bytes  per-unit writing budget: materials plus prompt. A unit over it is quarantined as\n' +
         '                 unit_too_large; nothing is truncated.\n' +
         '  --max-concurrency   first turns in flight at once (1-8); acceptance stays serial and in page order.\n' +
@@ -111,7 +111,9 @@ function usage() {
         '                 a minute remains, and each turn timeout is capped to the remaining budget; skipped units\n' +
         '                 are reported instead of the job being killed with no artifacts.\n' +
         '  --sandbox-mode codex sandbox mode for the writing thread. `workspace-write` needs bubblewrap, which hosted\n' +
-        '                 runners reject, so the default is `danger-full-access`: context isolation, not a write barrier.'
+        '                 runners reject, so the default is `danger-full-access`: context isolation, not a write barrier.\n' +
+        '  --audit-dir      directory holding the prose-only cloud-param audit (cloud-param-audit.json). Candidate rows\n' +
+        '                 become host-composed propose_upstream_marker advisory items; absent artifact = no items.'
 }
 
 function fail(message) {
@@ -459,6 +461,9 @@ function evidenceProblem(item, { allowedPages, snapshot, declaredBlocks, declare
         if (entry.source === 'upstream-diff') {
             if (!allowedPages.has(ref)) return `evidence[${index}].ref must start with a changed page path from this run: ${entry.ref}`
         }
+        if (entry.source === 'cloud-param-audit') {
+            if (ref !== item.page) return `evidence[${index}].ref must name the audited page itself: ${entry.ref}`
+        }
         if (entry.source === 'cloud-snapshot') {
             if (!snapshot.available) {
                 return `evidence[${index}].source "cloud-snapshot" is not allowed: no --matrix-snapshot was provided for this run`
@@ -534,6 +539,43 @@ function composeFlagItem({ page, file, flag, index }) {
     }
     if (flag.upstream_marker_request !== undefined) item.upstream_marker_request = flag.upstream_marker_request
     return item
+}
+
+/** A deterministic id for one host-composed audit marker item. */
+function deriveAuditItemId(page, index) {
+    const tail = page.split('/').slice(-2).join('-').replace(/\.md$/, '')
+    return `cp-${safeSlug(tail)}-audit${index + 1}-${sha256(`${page}#audit-marker:${index}`).slice(0, 8)}`.slice(0, MAX_ID_CHARS)
+}
+
+/** The marker block id proposed for one audited page: `cloud-` prefixed kebab of the page
+ * path, so it cannot collide with an existing upstream id namespace and always matches the
+ * contract's block-id pattern. */
+function deriveAuditBlockId(page) {
+    return safeSlug(`cloud-${page.replace(/\.md$/, '')}`, 48)
+}
+
+/** The first upstream heading of a page body, stripped of any `{#anchor}` suffix — the one
+ * injection anchor guaranteed to exist upstream. */
+function firstUpstreamHeading(body) {
+    for (const line of String(body ?? '').split('\n')) {
+        const match = /^#{1,6}\s+(.+?)\s*$/.exec(line)
+        if (match) return match[1].replace(/\s*\{#.*\}\s*$/, '').trim()
+    }
+    return null
+}
+
+/** owner/repo slug from the group's source.yaml repository URL (https://github.com/<slug>).
+ * Null when the file is absent or unreadable — the caller then skips marker emission rather
+ * than guessing a repository. */
+function readSourceRepositorySlug(sharedDocsPath, group) {
+    try {
+        const dir = resolveGroupDirectory(sharedDocsPath, group)
+        const text = fs.readFileSync(path.join(dir, 'source.yaml'), 'utf8')
+        const match = /^repository:\s*https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?\s*$/m.exec(text)
+        return match ? match[1] : null
+    } catch {
+        return null
+    }
 }
 
 /** Validate one host-composed item end to end. Returns {item, rejected, contract, extended}. */
@@ -644,6 +686,9 @@ async function proposeCloudContent({
     scratchRoot: scratchRootOverride = null,
     repositoryRoot = REPOSITORY_ROOT,
     runThread: injectedRunThread = null,
+    // Prose-only cloud-param audit artifact directory; when present, its candidate rows are
+    // composed into host-authored propose_upstream_marker advisory items (no model turn).
+    auditDirPath = null,
 } = {}) {
     if (!laneReportPath || !repoPath || !outDir || !baseUrl || !model) fail(usage())
     if (!Number.isFinite(maxPromptBytes) || maxPromptBytes <= 0) fail(`${usage()}\n--max-prompt-bytes must be a positive number`)
@@ -1272,6 +1317,53 @@ async function proposeCloudContent({
             degradedReasons.push(`no usable fragment proposal survived validation: ${[...new Set(rejectedLines.map(entry => entry.reason).filter(Boolean))].join('; ') || 'every unit declined or failed'}`)
         }
         const degradedReason = degraded ? degradedReasons.join('; ') : undefined
+
+        // ---------------------------------------------------------------------------------
+        // P1 marker channel: the prose-only cloud-param audit's candidate rows become real
+        // propose_upstream_marker advisory items. The host composes every field from facts it
+        // holds (the audit artifact, the manual, the upstream head) and the real contract plus
+        // evidence rules gate each one; no model turn is involved, and an absent or unreadable
+        // artifact silently yields no items — this stage must never block the lane.
+        // ---------------------------------------------------------------------------------
+        if (auditDirPath !== null) {
+            const auditPath = path.join(path.resolve(auditDirPath), 'cloud-param-audit.json')
+            const auditReport = fs.existsSync(auditPath)
+                ? JSON.parse(fs.readFileSync(auditPath, 'utf8'))
+                : null
+            if (auditReport !== null) {
+                const repositorySlug = readSourceRepositorySlug(sharedDocsPath, groupName)
+                const declaredTransformPages = new Set(Object.keys(manual.transforms ?? {}))
+                const rows = (auditReport.tables?.cloud_page_candidates ?? [])
+                    .filter(row => (row.kind === 'upstream_page' || row.kind === 'cloud_only_page') && row.excluded !== true)
+                    .filter(row => !declaredTransformPages.has(row.page))
+                rows.forEach((row, index) => {
+                    if (typeof repositorySlug !== 'string') return
+                    // An add-after marker is only grounded when the anchor heading really is
+                    // upstream: take the page body's first heading at the head pin.
+                    const heading = firstUpstreamHeading(readUpstreamFile(repoPath, sourceDir, report.to, row.page))
+                    if (heading === null) return
+                    const verdict = acceptItem({
+                        id: deriveAuditItemId(row.page, index),
+                        kind: 'propose_upstream_marker',
+                        page: row.page,
+                        confidence: 'low',
+                        summary: `Cloud-parameter audit flags ${row.page} (${(row.classes ?? []).map(name => `semantic:${name}`).join(', ')}) as a ${row.kind} candidate; add an upstream marker so a cloud transform can attach.`,
+                        evidence: [{ source: 'cloud-param-audit', ref: row.page }],
+                        upstream_marker_request: {
+                            repository: repositorySlug,
+                            file: `${sourceDir}/${row.page}`,
+                            anchor_heading: heading,
+                            proposed_block_id: deriveAuditBlockId(row.page),
+                            transform_draft: { operation: 'add', position: 'after' },
+                        },
+                    }, { validationContext, allowedPages, snapshot, declaredBlocks, declaredContentNames, pages: pagesByPage, contentFiles: loadedContent.files, productNameRules: productNames.rules, productNameReason: productNames.reason, manualConfig: manual, sourceDir })
+                    // Advisory items carry no body, so the contract and evidence checks are the
+                    // whole gate; a rejected row is dropped, never fatal.
+                    if (verdict.emitted) items.push({ ...verdict.item, validation: { passed: true, errors: [] } })
+                })
+            }
+        }
+
         const pageResults = items.map(item => ({
             id: item.id,
             kind: item.kind,
@@ -1334,13 +1426,15 @@ async function main() {
         deadlineMs: args.has('deadline-ms') ? Number(args.get('deadline-ms')) : DEFAULT_DEADLINE_MS,
         sandboxMode: args.get('sandbox-mode') ?? 'danger-full-access',
         scratchRoot: args.get('agent-scratch-root') ?? null,
+        auditDirPath: args.get('audit-dir') ?? null,
     })
 }
 
 const CLI_FLAGS = new Set([
     'lane-report', 'shared-docs', 'repo', 'out', 'base-url', 'model', 'group', 'api-key-env',
     'report-out', 'matrix-snapshot', 'timeout-ms', 'retries', 'max-prompt-bytes',
-    'max-repair-turns', 'max-concurrency', 'deadline-ms', 'sandbox-mode', 'agent-scratch-root', 'help',
+    'max-repair-turns', 'max-concurrency', 'deadline-ms', 'sandbox-mode', 'agent-scratch-root',
+    'audit-dir', 'help',
 ])
 
 if (require.main === module) {

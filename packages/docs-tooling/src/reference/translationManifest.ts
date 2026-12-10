@@ -5,6 +5,7 @@ import path from 'node:path';
 import * as z from 'zod';
 
 import {manualRegistry, publicationEntries, publicationPreservedPaths} from '../manuals/registry.ts';
+import {manualHasLocalizedSite} from '../manuals/registry.ts';
 import {assertSafeRepositoryRelativePath, resolveOwnedRepositoryPath} from '../validation/ownership.ts';
 
 const SHA256 = /^[a-f0-9]{64}$/u;
@@ -518,6 +519,7 @@ export function buildReferenceManifests(options: BuildReferenceManifestOptions):
     // generated output may exist before the other site's publication without
     // becoming pending or retired.
     if (manual === 'rest' || manual === 'cli') continue;
+    if (!manualHasLocalizedSite(manual, 'zh-CN')) continue;
     if (source && previousSourcePaths.has(sourcePath) && !previous && !previousPending && !previousExcluded) {
       throw new Error(`Historical Reference source is missing its translation record, pending record, or language-excluded record: ${sourcePath}`);
     }

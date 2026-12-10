@@ -232,6 +232,10 @@ function cliReference(sourceDir: string): ManualSource {
   return {sourceType: 'cli', lifecycle: 'active', sourceDir};
 }
 
+function terraform(sourceDir: string): ManualSource {
+  return {sourceType: 'terraform', lifecycle: 'active', sourceDir};
+}
+
 /** Shared-docs group source (design 10): the English producer is the whole-manual
  * generation pipeline; the upstream repository and tracking branch live in the
  * group's source.yaml, not in the registry. */
@@ -593,11 +597,58 @@ const definitions = [
       requireSourceDifference: true,
     },
   },
+  {
+    id: 'terraform',
+    kind: 'reference',
+    // Greenfield generated reference (design 13 §4), pinned to the provider's
+    // latest stable release. English publishes now; zh-CN waits for the P3
+    // content pass (403 unique schema descriptions with code blocks), so the
+    // manual declares no zh source/publication and localizedSites is empty.
+    // Enabling zh is a data change: add meta/i18n/zh-CN.json, the
+    // chineseTranslation source/publication and localizedSites ['zh-CN'].
+    sources: {
+      canonical: terraform('packages/docs-tooling/src/reference/terraform/meta'),
+    },
+    sourceOrder: ['canonical'],
+    publications: {
+      en: publication('en', 'canonical', 'reference/terraform', 'reference', 'terraform', 'zilliz'),
+    },
+    presentation: {
+      referenceKind: 'terraform',
+      sidebar: 'terraform',
+      sidebarKey: 'terraformSidebar',
+      label: {en: 'Terraform Provider', 'zh-CN': 'Terraform Provider'},
+      icon: 'code',
+      href: '/reference/terraform',
+      prefix: '/reference/terraform',
+      groupOrder: 9,
+      navOrder: {en: 8, 'zh-CN': 8},
+      standalone: false,
+      documentIdPrefix: 'terraform',
+      landingPage: 'terraform/index.md',
+      minimumProseCharacters: 200,
+      minimumHeadingCount: 3,
+      requireSourceDifference: false,
+      specGenerated: true,
+      localizedSites: [],
+    },
+  },
 ] as const satisfies readonly DeepReadonly<ManualDefinition>[];
 
 export type RegisteredManualId = (typeof definitions)[number]['id'];
 
 export const manualRegistry = deepFreeze(validateManualRegistry(definitions));
+
+/** Localized sites a registered manual publishes beyond English. Unknown ids and
+ * manuals that predate the field keep the legacy both-locales default. */
+export function manualLocalizedSites(manualId: string): readonly ('zh-CN' | 'ja-JP')[] {
+  const manual = manualRegistry.find(candidate => candidate.id === manualId);
+  return manual?.presentation?.localizedSites ?? ['zh-CN', 'ja-JP'];
+}
+
+export function manualHasLocalizedSite(manualId: string, site: 'zh-CN' | 'ja-JP'): boolean {
+  return manualLocalizedSites(manualId).includes(site);
+}
 
 export function resolveManualPublication(manualId: string, site: SiteId): {
   manual: DeepReadonly<ManualDefinition>;

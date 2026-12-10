@@ -1839,7 +1839,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "Shared docs types, test helpers, fixtures, adapter contracts and grouped onboarding source/page inputs (including malformed layouts under shared-docs/**) must keep complete requirement coverage and whole-group candidate validation without external test dependencies. The shared-docs CI workflow shells and the pin-drift watchdog core ride the same gate: their multi-group contract tests are part of the grouped suite and their trigger surfaces stay sharedDocsGate-classified. The manual update lane's dynamic group discovery, decision ledger, surface blocking, exclude pairing and advisory decide/merge/cloud-propose stages ride it too: the grouped suite covers the deterministic core and the node --test suite covers group discovery and the advisory gates, including the all-SDK cloud-content proposal contract and the deterministic cloud-patch staging gate (manual.yaml re-derivation, sandboxed real-build acceptance, and rollback)."
+      "reason": "Shared docs types, test helpers, fixtures, adapter contracts and grouped onboarding source/page inputs (including malformed layouts under shared-docs/**) must keep complete requirement coverage and whole-group candidate validation without external test dependencies. The shared-docs CI workflow shells and the pin-drift watchdog core ride the same gate: their multi-group contract tests are part of the grouped suite and their trigger surfaces stay sharedDocsGate-classified. The manual update lane's dynamic group discovery, decision ledger, surface blocking, exclude pairing and advisory decide/merge/cloud-propose stages ride it too: the grouped suite covers the deterministic core and the node --test suite covers group discovery and the advisory gates, including the all-SDK cloud-content proposal contract and the deterministic cloud-patch staging gate (manual.yaml re-derivation, sandboxed real-build acceptance, and rollback). The prose-only cloud-param audit emancipation, the per-group cloud-state delivery suppression, the go monorepo-subtree SDK mapping, and the lane's audit-marker proposal channel ride the same grouped and node --test suites."
     },
     {
       "id": "shared-docs-cloud-pages",
@@ -2382,6 +2382,28 @@
         "git diff --check"
       ],
       "reason": "Transitional mixed-source EN Guides Fetch routing (`page_url` binding, `page.yaml` `publish` override, `CLOUD_FEISHU_DUPLICATE` fail-closed conflict guard), WP14 write guards (`OWNERSHIP_REVERTED` / `OWNERSHIP_WRITE_DENIED`), pinned masterCommit build, single-page fallback, and the isolated bare-remote Cloud-only Guides replay harness."
+    },
+    {
+      "id": "terraform-reference-fragments",
+      "paths": [
+        "packages/docs-tooling/src/reference/terraform/**",
+        "scripts/verify-terraform-schema-parity.mjs"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/terraform/terraformFragments.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/terraformGen.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/terraformDerivationManifest.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/terraformParity.test.mjs",
+        "node scripts/verify-terraform-schema-parity.mjs"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:terraform-publication-contract",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Terraform reference fragments are the source truth for the generated English provider/resource/data-source pages; the contract gate validates the four schemas, inventory, generator, derivation manifest, and the schema-parity gate against the pinned release skeleton, so a fragment or skeleton change cannot silently drift from the upstream provider schema (generated pages and sidebar are dev-owned publication state until the first fetch, per the rust/cpp/go onboarding precedent)."
     }
   ]
 }

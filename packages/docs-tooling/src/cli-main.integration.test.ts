@@ -465,6 +465,25 @@ describe('docs-tooling executable composition root', () => {
     expect(result.stdout).toMatch(/validated/i);
   });
 
+  it('skips a pinned-fragment generated manual even when its committed sidebar exists', () => {
+    // The sync candidate materializes the Terraform sidebar during regeneration
+    // (phase 1) before this validation runs, so sidebar absence cannot signal
+    // "not yet fetched" for a manual that has no fetch unit and no receipt
+    // pipeline at all.
+    const repositoryRoot = temporaryRoot();
+    const groups = ['guides', 'python', 'java', 'node', 'go', 'cli', 'rest'];
+    for (const group of groups) {
+      writeJson(repositoryRoot, `generated/en/manifests/lark-revisions/${group}.json`, revisionInventory(group));
+    }
+    seedReferenceSidebars(repositoryRoot, groups);
+    writeFileSync(path.join(repositoryRoot, 'generated/en/sidebars/terraform.sidebar.js'), 'module.exports = []\n');
+
+    const result = runCli(repositoryRoot, ['validate-revision-inventory', '--site', 'en']);
+
+    expect(result.status, result.stderr || result.stdout).toBe(0);
+    expect(result.stdout).toMatch(/validated/i);
+  });
+
   it.each([
     ['missing', undefined, /missing|does not exist/i],
     ['malformed', '{', /json|unexpected|property/i],

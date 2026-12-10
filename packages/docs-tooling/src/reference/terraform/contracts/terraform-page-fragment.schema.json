@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/terraform-page-fragment.schema.json",
+  "title": "Terraform Reference Page Fragment",
+  "description": "One fragment per published Terraform reference page (provider, resource or data source). The structural fields are mechanically derived from the pinned release's `terraform providers schema -json` output and are compared byte-structurally by the schema-parity gate; the summary, examples and import snippet are narrative inputs reviewed with the page.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "name",
+    "title",
+    "slug",
+    "file",
+    "order",
+    "summary",
+    "lifecycle",
+    "attributes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "kind": {
+      "enum": ["provider", "resource", "data-source"]
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^zillizcloud(?:_[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^/terraform(?:/(?:resources|data-sources)/[a-z0-9_]+)?$"
+    },
+    "file": {
+      "type": "string",
+      "pattern": "^(?:index\\.md|resources/[a-z0-9_]+\\.md|data-sources/[a-z0-9_]+\\.md)$"
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["beta", "addedSince"],
+      "properties": {
+        "beta": {
+          "type": "boolean"
+        },
+        "addedSince": {
+          "oneOf": [
+            {"type": "boolean", "const": false},
+            {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"}
+          ]
+        }
+      }
+    },
+    "attributes": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/attribute"}
+    },
+    "blocks": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/attribute"}
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "file"],
+      "properties": {
+        "language": {
+          "const": "terraform"
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^examples/(?:provider/provider\\.tf|resources/[a-z0-9_]+\\.tf|data-sources/[a-z0-9_]+\\.tf)$"
+        }
+      }
+    },
+    "import": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "code"],
+      "properties": {
+        "language": {
+          "enum": ["shell", "terraform"]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "elementType": {
+      "oneOf": [
+        {"enum": ["string", "number", "bool"]},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "elementType"],
+          "properties": {
+            "type": {"enum": ["list", "set", "map"]},
+            "elementType": {"$ref": "#/$defs/elementType"}
+          }
+        }
+      ]
+    },
+    "attribute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "required",
+        "optional",
+        "computed",
+        "sensitive",
+        "deprecated",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "type": {
+          "enum": ["string", "number", "bool", "list", "set", "map", "object"]
+        },
+        "elementType": {
+          "$ref": "#/$defs/elementType"
+        },
+        "nesting": {
+          "enum": ["single", "list", "set", "map"]
+        },
+        "block": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "computed": {
+          "type": "boolean"
+        },
+        "sensitive": {
+          "type": "boolean"
+        },
+        "deprecated": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/attribute"}
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/attribute"}
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"type": {"const": "object"}},
+            "required": ["type"]
+          },
+          "then": {
+            "required": ["nesting", "attributes"]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {"required": ["nesting"]},
+                {"required": ["attributes"]},
+                {"required": ["blocks"]}
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"type": {"enum": ["list", "set", "map"]}},
+            "required": ["type"]
+          },
+          "then": {
+            "required": ["elementType"]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -93,14 +93,17 @@ jobs:
           const fs = require('node:fs');
           const path = require('node:path');
           const { loadTypeScript } = require('./scripts/lib/load-typescript');
-          const { sdkRepositoryFor } = loadTypeScript(path.resolve('packages/docs-tooling/src/shared-docs/core/groups.ts'));
+          const { sdkRepositoryFor, sdkSourceSubpathFor } = loadTypeScript(path.resolve('packages/docs-tooling/src/shared-docs/core/groups.ts'));
           const groups = JSON.parse(fs.readFileSync(`${process.env.RUNNER_TEMP}/discovery-groups.json`, 'utf8'));
           const matrix = [];
           const skipped = [];
           for (const group of groups) {
             const repository = sdkRepositoryFor(group);
             if (repository === undefined) skipped.push(group);
-            else matrix.push({ group, repository });
+            else {
+              const subpath = sdkSourceSubpathFor(group);
+              matrix.push(subpath === undefined ? { group, repository } : { group, repository, subpath });
+            }
           }
           if (matrix.length === 0) throw new Error(`no manual group has an SDK repository (skipped: ${skipped.join(', ') || 'none'})`);
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify({ include: matrix })}\n`);
@@ -122,6 +125,7 @@ jobs:
     env:
       GROUP: ${{ matrix.group }}
       SDK_REPOSITORY: ${{ matrix.repository }}
+      SDK_SUBPATH: ${{ matrix.subpath }}
       OPEN_PR: ${{ inputs.open_pr || 'true' }}
       BASE_REF: ${{ inputs.base_ref || 'master' }}
     steps:
@@ -179,6 +183,12 @@ jobs:
             # of the commit that first added the watched files, so the first layer-2 refresh sees
             # the whole surface instead of waiting for an unrelated change. Blobs stay on demand.
             git clone --quiet --filter=blob:none --no-checkout --single-branch --branch "$sdk_track" "$sdk_url" "$RUNNER_TEMP/sdk/$GROUP"
+            if [ -n "$SDK_SUBPATH" ]; then
+              # A monorepo SDK (go -> milvus-io/milvus client/) checks out only its subtree, so
+              # a workspace-sized checkout never materializes on the runner.
+              git -C "$RUNNER_TEMP/sdk/$GROUP" sparse-checkout init --cone
+              git -C "$RUNNER_TEMP/sdk/$GROUP" sparse-checkout set "$SDK_SUBPATH"
+            fi
             git -C "$RUNNER_TEMP/sdk/$GROUP" checkout --quiet
           fi
           printf 'sdk_track=%s\n' "$sdk_track" >> "$GITHUB_OUTPUT"
@@ -193,14 +203,17 @@ jobs:
           DISCOVERY_OUT: ${{ runner.temp }}/cloud-discovery/${{ matrix.group }}
         run: |
           set -euo pipefail
-          pnpm docs-tooling shared-docs cloud-discover \
-            --shared-docs "shared-docs/$GROUP" \
-            --repo "$RUNNER_TEMP/upstream/$GROUP" \
-            --source-repo "$RUNNER_TEMP/sdk/$GROUP" \
-            --source-track "${{ steps.clone.outputs.sdk_track }}" \
-            --source-repository "$SDK_REPOSITORY" \
-            --out "$DISCOVERY_OUT" \
+          discover_args=(
+            --shared-docs "shared-docs/$GROUP"
+            --repo "$RUNNER_TEMP/upstream/$GROUP"
+            --source-repo "$RUNNER_TEMP/sdk/$GROUP"
+            --source-track "${{ steps.clone.outputs.sdk_track }}"
+            --source-repository "$SDK_REPOSITORY"
+            --out "$DISCOVERY_OUT"
             --emit-config
+          )
+          if [ -n "$SDK_SUBPATH" ]; then discover_args+=(--source-subpath "$SDK_SUBPATH"); fi
+          pnpm docs-tooling shared-docs cloud-discover "${discover_args[@]}"
           echo "proposed_config=$(test -f "$DISCOVERY_OUT/proposed/cloud-source.yaml" && echo true || echo false)" >> "$GITHUB_OUTPUT"
           {
             echo "## Cloud discovery: $GROUP"

@@ -68,7 +68,7 @@ it('loads the shipped lexicon and every class it declares', async () => {
   expect(lexicon.schemaVersion).toBe(1)
   expect(lexicon.classes.map(cloudClass => cloudClass.key)).toEqual([
     'cluster', 'instance', 'project', 'integration', 'session',
-    'volume', 'region', 'organization', 'import_job', 'telemetry', 'cu',
+    'volume', 'region', 'organization', 'import_job', 'telemetry', 'cu', 'tls',
   ])
   expect(lexicon.modifiers).toEqual(['id', 'name', 'get', 'set', 'is'])
   // Every class carries the notes that justify it, so an extension is reviewable on its own.

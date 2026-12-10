@@ -1145,3 +1145,65 @@ test('a deferred target is re-proposed even when the upstream range has no new c
         assert.equal(result.summary.suppressed, 0)
     } finally { await cleanup() }
 })
+
+
+test('composes prose-only audit candidate rows into propose_upstream_marker advisory items', async () => {
+    const { root, cleanup } = await temp('cloud-propose-audit-')
+    try {
+        const fixture = await writeFixture(root)
+        // The marker request's repository comes from the group's source.yaml.
+        await writeFile(path.join(fixture.sharedDocs, 'node', 'source.yaml'),
+            'schema_version: 1\nrepository: https://github.com/milvus-io/web-content\ntrack: master\n')
+        const auditDir = path.join(fixture.root, 'audit')
+        await mkdir(auditDir, { recursive: true })
+        await writeFile(path.join(auditDir, 'cloud-param-audit.json'), JSON.stringify({
+            schema_version: 1, kind: 'shared-docs-cloud-param-audit', group: 'node', mode: 'prose-only', degraded: [],
+            tables: {
+                cloud_page_candidates: [
+                    // Emitted: an upstream-page candidate over a page with a real upstream heading.
+                    { page: 'Client/Client.md', kind: 'upstream_page', excluded: false, classes: ['tls'], upstream: { status: 'present' } },
+                    // Skipped: unknown classification is not an actionable recommendation.
+                    { page: 'Client/Client.md', kind: 'unknown', excluded: false, classes: [] },
+                    // Skipped: the page already carries declared transforms (the lane's units own it).
+                    { page: 'Collections/createCollection.md', kind: 'upstream_page', excluded: false, classes: ['import_job'] },
+                    // Skipped: an excluded page publishes nothing, so a marker would be pointless.
+                    { page: 'Client/session.md', kind: 'upstream_page', excluded: true, classes: ['session'] },
+                ],
+            },
+        }, null, 2))
+        const result = await run(fixture, { runThread: fakeThread({ 'Collections/createCollection.md': GOOD_DRAFT }), auditDirPath: auditDir })
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-proposals.json'), 'utf8'))
+        const markers = document.items.filter(item => item.kind === 'propose_upstream_marker')
+        assert.equal(markers.length, 1)
+        const markerItem = markers[0]
+        assert.equal(markerItem.page, 'Client/Client.md')
+        assert.equal(markerItem.validation.passed, true)
+        assert.equal(markerItem.confidence, 'low')
+        assert.equal(markerItem.upstream_marker_request.repository, 'milvus-io/web-content')
+        assert.equal(markerItem.upstream_marker_request.file, `${SOURCE_DIR}/Client/Client.md`)
+        assert.equal(markerItem.upstream_marker_request.anchor_heading, 'Client()')
+        assert.equal(markerItem.upstream_marker_request.proposed_block_id, 'cloud-client-client')
+        assert.deepEqual(markerItem.upstream_marker_request.transform_draft, { operation: 'add', position: 'after' })
+        assert.deepEqual(markerItem.evidence, [{ source: 'cloud-param-audit', ref: 'Client/Client.md' }])
+        assert.match(markerItem.summary, /semantic:tls/)
+        // Advisory marker items must not flip the run's degraded semantics.
+        assert.equal(result.summary.degraded, false)
+        assert.ok(result.summary.advisory >= 1)
+        const rendered = await readFile(path.join(fixture.outDir, 'cloud-proposals.md'), 'utf8')
+        assert.match(rendered, /Client\/Client\.md/)
+    } finally { await cleanup() }
+})
+
+test('an absent audit artifact yields no marker items and leaves the run unchanged', async () => {
+    const { root, cleanup } = await temp('cloud-propose-audit-absent-')
+    try {
+        const fixture = await writeFixture(root)
+        const result = await run(fixture, {
+            runThread: fakeThread({ 'Collections/createCollection.md': GOOD_DRAFT }),
+            auditDirPath: path.join(fixture.root, 'does-not-exist'),
+        })
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-proposals.json'), 'utf8'))
+        assert.equal(document.items.some(item => item.kind === 'propose_upstream_marker'), false)
+        assert.equal(result.summary.degraded, false)
+    } finally { await cleanup() }
+})

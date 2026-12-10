@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "resource",
+  "name": "zillizcloud_global_cluster",
+  "title": "zillizcloud_global_cluster (Resource)",
+  "slug": "/terraform/resources/zillizcloud_global_cluster",
+  "file": "resources/zillizcloud_global_cluster.md",
+  "order": 12,
+  "summary": "Manages a Zilliz Cloud Global Cluster. The first cluster entry is created as the primary cluster, and every subsequent entry is created as a secondary cluster.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "cluster",
+      "type": "object",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Ordered member cluster parameters. The first item is the primary cluster; all remaining items are secondary clusters. Updates may add or remove secondary clusters, but existing members cannot be modified in place.",
+      "nesting": "list",
+      "attributes": [
+        {
+          "name": "cluster_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Member cluster identifier assigned by the Global Cluster API."
+        },
+        {
+          "name": "cluster_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Member cluster name."
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Member cluster region ID."
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Member role. Values are PRIMARY and SECONDARY."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Current member cluster status."
+        }
+      ]
+    },
+    {
+      "name": "connect_address",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Global endpoint address."
+    },
+    {
+      "name": "create_job_id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Create operation job identifier returned by the Global Cluster API."
+    },
+    {
+      "name": "create_time",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Creation time."
+    },
+    {
+      "name": "cu_size",
+      "type": "number",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "CU size shared by primary and secondary clusters."
+    },
+    {
+      "name": "cu_type",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "CU type shared by primary and secondary clusters."
+    },
+    {
+      "name": "global_cluster_name",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Global cluster display name."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Global cluster identifier."
+    },
+    {
+      "name": "password",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": true,
+      "deprecated": false,
+      "description": "Initial database password returned by create."
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Project ID where the global cluster is created."
+    },
+    {
+      "name": "region_ids",
+      "type": "list",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Region IDs of member clusters in API member order.",
+      "elementType": "string"
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Initial database username returned by create."
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/resources/zillizcloud_global_cluster.tf"
+  }
+}
