@@ -906,6 +906,59 @@ test('addition writes inherit the ancestor triple only where one exists', () => 
         .responses['200'].content['application/json'].schema.properties.data))
 })
 
+test('parameter additions stamp the inherited triple onto the parameter schema too (run 48471910074)', () => {
+    // The zilliz-cloud spec added an Idempotency-Key header parameter to the
+    // milvus-managed import create operation. The track gate walks
+    // parameters[i].schema (requireParameterSchema), so the inherited triple
+    // must reach the schema node as well — but never through a $ref.
+    const triple = {'x-added-at': '2.6.x', 'x-last-modified': '2.6.x', 'x-deprecated-since': null}
+    const fragment = {openapi: '3.0.1', paths: {
+        '/v2/volumes': {post: {...triple, responses: {'200': {description: 'ok'}}}},
+    }}
+    const diff = additionDiff()
+    const paramEntry = diff.entries[1]
+    const result = applyChangeSet({documents: new Map([['20-volume-operations-v2.json', structuredClone(fragment)]]), titles: {},
+        changeSet: parseChangeSet(JSON.stringify(changeSet([
+            {id: paramEntry.id, kind: 'addition', targetFragment: '20-volume-operations-v2.json',
+                opPath: '/paths/~1v2~1volumes/post/parameters',
+                value: {...paramEntry.change.after, ...TRANSLATED}, requiredMembership: null},
+        ], diff))), diff, ruleset: RULESET})
+    const parameter = result.documents.get('20-volume-operations-v2.json').paths['/v2/volumes'].post.parameters[0]
+    assert.deepEqual(
+        {added: parameter['x-added-at'], lastModified: parameter['x-last-modified'], deprecatedSince: parameter['x-deprecated-since']},
+        {added: '2.6.x', lastModified: '2.6.x', deprecatedSince: null},
+    )
+    assert.deepEqual(
+        {added: parameter.schema['x-added-at'], lastModified: parameter.schema['x-last-modified'], deprecatedSince: parameter.schema['x-deprecated-since']},
+        {added: '2.6.x', lastModified: '2.6.x', deprecatedSince: null},
+    )
+    assert.deepEqual(result.inheritedLifecycle, [
+        {pointer: '/paths/~1v2~1volumes/post/parameters/0', addedAt: '2.6.x', lastModified: '2.6.x', deprecatedSince: null},
+        {pointer: '/paths/~1v2~1volumes/post/parameters/0/schema', addedAt: '2.6.x', lastModified: '2.6.x', deprecatedSince: null},
+    ])
+
+    // A $ref parameter schema defers to the shared component: no stamp, no report.
+    const refDiff = {schemaVersion: '1.0', source: SOURCE.id, publicationTarget: 'zilliz', upstreamPin: SHA, summary: {},
+        entries: [
+            {opKey: 'post /v2/volumes', fragment: '20-volume-operations-v2.json', category: 'upstream-added-param', scope: 'parameter', field: 'Idempotency-Key:header',
+             change: {kind: 'param-uncovered', before: null, after: {name: 'Idempotency-Key', in: 'header', schema: {$ref: '#/components/schemas/Idem'}, description: 'Idempotency key.'}},
+             evidence: '/paths/x/post',
+             id: 'upstream-added-param|post /v2/volumes|20-volume-operations-v2.json|parameter|||Idempotency-Key:header|param-uncovered|'},
+        ]}
+    const refResult = applyChangeSet({documents: new Map([['20-volume-operations-v2.json', structuredClone(fragment)]]), titles: {},
+        changeSet: parseChangeSet(JSON.stringify(changeSet([
+            {id: refDiff.entries[0].id, kind: 'addition', targetFragment: '20-volume-operations-v2.json',
+                opPath: '/paths/~1v2~1volumes/post/parameters',
+                value: {...refDiff.entries[0].change.after, ...TRANSLATED}, requiredMembership: null},
+        ], refDiff))), diff: refDiff, ruleset: RULESET})
+    const refParameter = refResult.documents.get('20-volume-operations-v2.json').paths['/v2/volumes'].post.parameters[0]
+    assert.equal(refParameter.schema.$ref, '#/components/schemas/Idem')
+    assert.ok(!('x-added-at' in refParameter.schema))
+    assert.deepEqual(refResult.inheritedLifecycle, [
+        {pointer: '/paths/~1v2~1volumes/post/parameters/0', addedAt: '2.6.x', lastModified: '2.6.x', deprecatedSince: null},
+    ])
+})
+
 test('zilliz-only branches never inherit the managed triple (run 42163547148)', () => {
     const fileName = '11-import-operations-v2.json'
     const triple = {'x-added-at': '2.6.x', 'x-last-modified': '2.6.x', 'x-deprecated-since': null}
