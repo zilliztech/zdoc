@@ -1,6 +1,8 @@
-import {readFileSync} from 'node:fs';
+import {existsSync, lstatSync, readFileSync} from 'node:fs';
+import path from 'node:path';
 
 import * as z from 'zod';
+import {resolveSiteProfile} from '@zilliz/site-config';
 
 import {assertSafeRepositoryRelativePath, resolveOwnedRepositoryPath} from '../validation/ownership.ts';
 import {assertSafeAtomicWriteTargets, writeAtomicRepositoryFiles} from '../validation/atomicFiles.ts';
@@ -97,6 +99,52 @@ export function parseBrokenLinksLog(log: string): {brokenLinks: BrokenLink[]; br
   return {brokenLinks, brokenAnchors};
 }
 
+/**
+ * Static files that the build emits after Docusaurus has already run its
+ * broken-link check.
+ *
+ * Docusaurus resolves internal links against its route manifest, so a link to a
+ * file that only exists once `generate-openapi-static-assets.mjs` runs is
+ * reported broken on every run, for a file the deployed site serves.
+ * Republishing cannot clear it; only a post-emission collection could, and that
+ * would move the check off the build log this report is built from.
+ *
+ * The excuse is self-verifying: a finding is dropped only when this build output
+ * actually contains the linked file. If the emitter ever stops writing it, the
+ * link is reported again instead of being silently suppressed.
+ */
+const POST_BUILD_STATIC_ASSET = /^\/openapi\/[A-Za-z0-9._-]+\.json$/u;
+
+function buildOutputRelativePath(resolvedLink: string): string | null {
+  const pathname = resolvedLink.split('#')[0];
+  // Locale-prefixed links (/ja-JP/openapi/...) address the same emitted file
+  // under the localized build subtree, so match on the /openapi/ suffix and keep
+  // whatever locale prefix the render added.
+  const marker = pathname.indexOf('/openapi/');
+  if (marker === -1 || !POST_BUILD_STATIC_ASSET.test(pathname.slice(marker))) return null;
+  return pathname.replace(/^\/+/u, '');
+}
+
+function dropEmittedStaticAssets(
+  repositoryRoot: string,
+  site: 'en' | 'zh-CN',
+  brokenLinks: BrokenLink[],
+): {brokenLinks: BrokenLink[]; excusedLinks: BrokenLink[]} {
+  const outputRoot = resolveSiteProfile(site).outputDir;
+  const excusedLinks: BrokenLink[] = [];
+  const retained = brokenLinks.filter(item => {
+    const relativeAsset = buildOutputRelativePath(item.resolvedLink);
+    if (relativeAsset === null) return true;
+    const target = path.posix.join(outputRoot, relativeAsset);
+    assertSafeRepositoryRelativePath(target, 'Post-build static asset');
+    const absolute = resolveOwnedRepositoryPath(repositoryRoot, target, 'Post-build static asset');
+    if (!existsSync(absolute) || !lstatSync(absolute).isFile()) return true;
+    excusedLinks.push(item);
+    return false;
+  });
+  return {brokenLinks: retained, excusedLinks};
+}
+
 export async function checkBrokenLinks(
   options: {repositoryRoot: string; site: string; log: string; output: string},
   dependencies: {now?: () => Date; write?: (message: string) => void} = {},
@@ -107,7 +155,11 @@ export async function checkBrokenLinks(
 
   assertSafeRepositoryRelativePath(options.log, 'Broken-links build log');
   const logPath = resolveOwnedRepositoryPath(options.repositoryRoot, options.log, 'Broken-links build log');
-  const {brokenLinks, brokenAnchors} = parseBrokenLinksLog(readFileSync(logPath, 'utf8'));
+  const parsed = parseBrokenLinksLog(readFileSync(logPath, 'utf8'));
+  const {brokenLinks, excusedLinks} = dropEmittedStaticAssets(options.repositoryRoot, options.site, parsed.brokenLinks);
+  // Anchors are never excused: a JSON asset has no anchors, so an anchor finding
+  // against one is a different defect and must stay visible.
+  const {brokenAnchors} = parsed;
 
   const report = parseBrokenLinksReport({
     schema_version: 1,
@@ -125,6 +177,10 @@ export async function checkBrokenLinks(
     {path: jsonOutput, contents: JSON.stringify(report, null, 2)},
   ], 'Broken-links report output');
 
+  if (excusedLinks.length > 0) {
+    write(`Excused post-build static assets present in the build output: ${excusedLinks.length}`);
+    for (const item of excusedLinks) write(`  - ${item.resolvedLink} (on ${item.path})`);
+  }
   write(`Broken links: ${report.summary.broken_links}`);
   write(`Broken anchors: ${report.summary.broken_anchors}`);
   write(`Broken-links report written to ${options.output}`);
