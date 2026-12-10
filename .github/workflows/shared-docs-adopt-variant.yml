@@ -1,9 +1,11 @@
 name: shared docs adopt variant
 
 # Dispatch-only adoption entry: fetches one upstream PR head, writes the page's
-# variant files, and opens a master PR. The PR (opened with a PAT so checks run)
-# carries the real shared-docs-validate generation evidence; nothing here pushes
-# to dev or master, and GITHUB_TOKEN never writes.
+# variant files, and opens a master PR. The PR (opened with the built-in
+# GITHUB_TOKEN, PR author github-actions[bot]; validations are dispatched
+# explicitly because a GITHUB_TOKEN-created PR may not trigger pull_request
+# workflows) carries the real shared-docs-validate generation evidence; nothing
+# here pushes to dev or master.
 
 on:
   workflow_dispatch:
@@ -28,7 +30,12 @@ on:
         default: false
 
 permissions:
-  contents: read
+  # The adoption PR is delivered with the built-in GITHUB_TOKEN (same contract
+  # as rest-upstream-refresh.yml) and the validation workflows are dispatched
+  # explicitly for it.
+  contents: write
+  pull-requests: write
+  actions: write
 
 concurrency:
   group: shared-docs-adopt-variant-${{ inputs.page }}
@@ -45,14 +52,10 @@ jobs:
           PULL: ${{ inputs.pull }}
           PROMOTE: ${{ inputs.promote }}
           DRY_RUN: ${{ inputs.dry_run }}
-          SHARED_DOCS_ADOPT_PAT: ${{ secrets.SHARED_DOCS_ADOPT_PAT }}
         run: |
           set -euo pipefail
           [[ "$PAGE" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "::error::page must be a lowercase slug" >&2; exit 1; }
           [[ "$PULL" =~ ^[1-9][0-9]*$ ]] || { echo "::error::pull must be a positive integer" >&2; exit 1; }
-          if [[ "$DRY_RUN" != true && -z "$SHARED_DOCS_ADOPT_PAT" ]]; then
-            echo '::notice::SHARED_DOCS_ADOPT_PAT is not configured; this dispatch will fail closed after committing locally. Re-dispatch after provisioning the PAT, or run the shared-docs adopt-variant command locally and open the master PR yourself.'
-          fi
 
       - name: Stop when an adoption PR is already open
         id: gate
@@ -170,30 +173,52 @@ jobs:
           [[ "$head_sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
           printf 'committed_sha=%s\n' "$head_sha" >> "$GITHUB_OUTPUT"
 
-      - name: Deliver the adoption PR through the provisioned PAT
+      # Gate 10 (house rule from rest-upstream-refresh.yml): the branch and the
+      # PR are created with the built-in GITHUB_TOKEN so the PR author is
+      # github-actions[bot]. A GITHUB_TOKEN-created PR may not trigger
+      # pull_request workflows (the bot-PR phantom CI lesson), so the
+      # validation workflows are dispatched explicitly once the PR exists.
+      - name: Deliver the adoption PR
         id: deliver
         if: steps.gate.outputs.proceed == 'true' && steps.stop.outputs.deliver != 'false'
         env:
-          SHARED_DOCS_ADOPT_PAT: ${{ secrets.SHARED_DOCS_ADOPT_PAT }}
-          GH_TOKEN: ${{ secrets.SHARED_DOCS_ADOPT_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           PAGE: ${{ inputs.page }}
           PULL: ${{ inputs.pull }}
           PROMOTE: ${{ inputs.promote }}
           BRANCH: shared-docs-adopt/${{ inputs.page }}-p${{ inputs.pull }}
         run: |
           set -euo pipefail
-          test -n "$SHARED_DOCS_ADOPT_PAT" || {
-            echo 'SHARED_DOCS_ADOPT_PAT is not configured; the verified adoption is committed on this run but was not delivered. Provision the PAT and re-dispatch, or run the shared-docs adopt-variant command locally and open the master PR yourself.' >&2
-            exit 1
-          }
           {
             printf 'Adopts milvus-docs #%s as Zilliz-owned variant content for %s.\n\n' "$PULL" "$PAGE"
             printf '%s. Channels: next%s.\n\n' "$(grep -oE 'milvus-docs #[0-9]+ at [0-9a-f]{12}' "$RUNNER_TEMP/adopt-output.txt" | tail -1 || echo "Upstream pull #${PULL}")" "$([ "$PROMOTE" == true ] && printf ', current' || printf '')"
             printf 'The merged PR makes shared-docs-validate run full generation against the new variant files; that check is the adoption evidence. Reconciliation (deleting the variants and re-pinning) stays a deliberate human step after the upstream PR merges.\n'
           } > "$RUNNER_TEMP/adopt-pr-body.md"
-          git push "https://x-access-token:${SHARED_DOCS_ADOPT_PAT}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${BRANCH}"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${BRANCH}"
           gh label create shared-docs-adopt --repo "$GITHUB_REPOSITORY" --color D4C5F9 --description 'Adopted upstream PR as variant content' || true
           gh pr create --repo "$GITHUB_REPOSITORY" --base master --head "$BRANCH" \
             --title "feat(shared-docs): adopt milvus-docs #${PULL} as ${PAGE} variant" \
             --body-file "$RUNNER_TEMP/adopt-pr-body.md" --label 'shared-docs-adopt'
-          echo 'Adoption PR opened; shared-docs-validate will run on it automatically.' >> "$GITHUB_STEP_SUMMARY"
+          # A bot-authored PR gets no native pull_request runs when GitHub holds
+          # them: dispatch the substantive validation plus both required master
+          # checks (same contract as rest-upstream-refresh.yml).
+          pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          test -n "$pr_number" || {
+            echo "the adoption PR for ${BRANCH} could not be queried back after creation" >&2
+            exit 1
+          }
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --out tmp/shared-docs-adopt-dispatch.json \
+            --execute
+          read -r pr_head_sha pr_base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+          gh workflow run localized-docs-validate.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$BRANCH" \
+            -f pr_number="$pr_number" \
+            -f source_sha="$pr_head_sha" \
+            -f base_sha="$pr_base_sha"
+          echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
+          echo 'Adoption PR opened; validation workflows dispatched for it.' >> "$GITHUB_STEP_SUMMARY"

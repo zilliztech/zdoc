@@ -126,8 +126,14 @@ test('every dispatch-pr-validation caller writes a repository-relative plan', ()
     })
     .filter(entry => entry.invocations.length > 0)
   assert.deepEqual(callers.map(entry => entry.file), [
+    'ga4-404-remediation.yml',
+    'product-doc-links-remediation.yml',
     'rest-upstream-refresh.yml',
+    'shared-docs-adopt-variant.yml',
     'shared-docs-cloud-discovery.yml',
+    'shared-docs-cloud-pages-refresh.yml',
+    'shared-docs-cloud-pages-register.yml',
+    'shared-docs-manual-update.yml',
   ])
   for (const { file, invocations } of callers) {
     // Every invocation is checked, not just the first: a step that dispatched a

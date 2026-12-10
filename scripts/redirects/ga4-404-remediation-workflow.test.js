@@ -22,8 +22,10 @@ test('the workflow classifies on schedule and dispatch, and reacts to PR comment
   assert.equal(workflow.on.schedule[0].cron, '19 3 * * *')
   assert.deepEqual(workflow.on.issue_comment, {types: ['created']})
   assert.deepEqual(workflow.on.workflow_dispatch.inputs.days.default, '7')
-  // The PAT carries every write capability; the workflow token stays read-only.
-  assert.deepEqual(workflow.permissions, {contents: 'read'})
+  // The built-in GITHUB_TOKEN carries the delivery ceiling (branch push, PR
+  // creation, validation dispatch); triage_proposal and apply_reply re-pin
+  // their own job-level ceilings on top of it.
+  assert.deepEqual(workflow.permissions, {contents: 'write', 'pull-requests': 'write', actions: 'write'})
   assert.deepEqual(workflow.concurrency, {
     group: 'ga4-404-remediation',
     'cancel-in-progress': false,
@@ -70,15 +72,19 @@ test('the classification job consumes the tracked ledger, emits proposal outputs
 
 test('the publish step opens exactly one labeled PR per batch through apply mode', () => {
   const publish = stepNamed(remediation, 'Publish remediation pull request')
-  // Gate order: rules exist, no open remediation PR, then the fail-closed PAT gate.
+  // Gate order: rules exist, then no open remediation PR (single flight).
   const script = publish.run
   const indexOf = needle => script.indexOf(needle)
   assert.ok(indexOf('No deterministic rules in this window') < indexOf('An open ga4-404-remediation PR already exists'), 'rule-count gate precedes the open-PR gate')
-  assert.ok(indexOf('An open ga4-404-remediation PR already exists') < indexOf('REST_UPSTREAM_REFRESH_PAT is not configured'), 'open-PR gate precedes the PAT gate')
   assert.match(script, /gh pr list --label ga4-404-remediation --state open --json number --jq 'length'/)
-  // Gate 10: the PAT opens the PR so pull_request checks actually run.
-  assert.match(script, /git push "https:\/\/x-access-token:\$\{REST_UPSTREAM_REFRESH_PAT\}@github\.com\/\$\{GITHUB_REPOSITORY\}\.git"/)
+  // Gate 10: the built-in GITHUB_TOKEN opens the PR so the author is
+  // github-actions[bot], and the validation workflows are dispatched
+  // explicitly because a bot PR may not trigger pull_request workflows.
+  assert.match(script, /git push "https:\/\/x-access-token:\$\{GITHUB_TOKEN\}@github\.com\/\$\{GITHUB_REPOSITORY\}\.git"/)
   assert.doesNotMatch(source, /git push origin/)
+  assert.doesNotMatch(publish.env.GITHUB_TOKEN, /secrets\./)
+  assert.equal(publish.env.GITHUB_TOKEN, '${{ github.token }}')
+  assert.equal(publish.env.GH_TOKEN, '${{ github.token }}')
   // The publish path is apply mode with the generator writing conf + ledger.
   assert.match(script, /--mode apply \\\n\s+--mapping tmp\/ga4-404-remediation\/publish-mapping\.json/)
   assert.match(script, /--write-conf/)
@@ -94,6 +100,10 @@ test('the publish step opens exactly one labeled PR per batch through apply mode
   assert.match(script, /--body-file "\$body_file" \\/)
   assert.match(script, /gh pr create \\\n\s+--repo "\$GITHUB_REPOSITORY" \\\n\s+--base master --head "\$branch"/)
   assert.match(script, /--label ga4-404-remediation\)/)
+  // The bot-authored PR gets its validation chain dispatched explicitly.
+  assert.match(script, /node scripts\/docs-workflow\/dispatch-pr-validation\.js \\\n\s+--pr "\$pr_number" \\\n\s+--repo "\$GITHUB_REPOSITORY" \\\n\s+--out tmp\/ga4-404-remediation\/dispatch\.json \\\n\s+--execute/)
+  assert.match(script, /gh workflow run localized-docs-validate\.yml \\\n\s+--repo "\$GITHUB_REPOSITORY" \\\n\s+--ref "\$branch" \\\n\s+-f pr_number="\$pr_number"/)
+  assert.match(script, /dispatched site-validation, shared-docs-validate, and localized-docs-validate for #\$\{pr_number\}/)
   assert.match(script, /gh pr comment "\$pr_url" --repo "\$GITHUB_REPOSITORY" --body-file tmp\/ga4-404-remediation\/triage\.md/)
   // The proposal body is bounded in the PR like every other bot PR.
   assert.match(script, /60000/)

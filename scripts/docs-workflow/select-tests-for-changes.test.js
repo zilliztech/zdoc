@@ -1,8 +1,9 @@
 'use strict'
 
 const assert = require('node:assert/strict')
-const {spawnSync} = require('node:child_process')
+const {execFileSync, spawnSync} = require('node:child_process')
 const fs = require('node:fs')
+const {tmpdir} = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 
@@ -149,6 +150,25 @@ test('publication stage control maps product, contracts and concurrent worker to
     }
     assert.equal(branchPolicy(input).targetBranch, 'master')
   }
+})
+
+test('Git tree and diff path lists larger than 1 MiB are returned in full', t => {
+  const cwd = fs.mkdtempSync(path.join(tmpdir(), 'selector-paths-'))
+  t.after(() => fs.rmSync(cwd, {recursive: true, force: true}))
+  const git = (args, input = '') => execFileSync('git', [
+    '-c', 'user.name=Test', '-c', 'user.email=test@example.com', ...args,
+  ], {cwd, input, encoding: 'utf8'}).trim()
+  git(['init', '--quiet', '--bare'])
+  const base = git(['commit-tree', git(['mktree']), '-m', 'empty tree'])
+  const blob = git(['hash-object', '-w', '--stdin'])
+  // Reuse one blob so the fixture never needs to check out thousands of files.
+  const names = Array.from({length: 5000}, (_, i) => `guide-${String(i).padStart(4, '0')}-${'x'.repeat(210)}.md`)
+  const tree = git(['mktree'], names.map(name => `100644 blob ${blob}\t${name}\n`).join(''))
+  const head = git(['commit-tree', tree, '-p', base, '-m', 'add guides'])
+
+  assert.ok(Buffer.byteLength(names.join('\0')) > 1024 * 1024)
+  assert.deepEqual(headTreeFiles(head, cwd), new Set(names))
+  assert.deepEqual(changedFilesBetween(base, head, cwd), names)
 })
 
 test('diff-mode selector input drops paths deleted on the head side', () => {

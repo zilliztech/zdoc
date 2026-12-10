@@ -25,9 +25,10 @@ run-name: shared-docs-cloud-pages-refresh ${{ github.event_name == 'workflow_dis
 #
 # Credential isolation (decision D9): every analysis step — the configuration readers, the
 # clones, and the whole model stage — runs with `contents: read`, `persist-credentials: false`
-# and no write credential in its environment. The PAT appears only in `Deliver the refresh as a
-# PR`. A future SDK source repository that is private needs its own read-only credential on the
-# clone step; that credential must never be the delivery PAT, because one secret that can read
+# and no write credential in its environment. Only `Deliver the refresh as a PR` sees a write
+# credential, and it is the built-in GITHUB_TOKEN (PR author github-actions[bot]) rather than a
+# PAT. A future SDK source repository that is private needs its own read-only credential on the
+# clone step; that credential must never carry write scopes, because one secret that can read
 # private source and push branches would collapse the "analysis cannot write" boundary.
 # Today's SDKs (`milvus-io/milvus-sdk-node`, `milvus-io/web-content`) are public and every clone
 # below is anonymous.
@@ -59,7 +60,13 @@ on:
         type: string
 
 permissions:
-  contents: read
+  # The lane job delivers its candidate branch and PR with the built-in
+  # GITHUB_TOKEN (PR author github-actions[bot], same contract as
+  # rest-upstream-refresh.yml) and dispatches the validation workflows
+  # explicitly. The discover job re-pins read-only permissions.
+  contents: write
+  pull-requests: write
+  actions: write
 
 # Same serialization shape as the manual lane: overlapping schedule ticks queue against each
 # other, duplicate dispatches for one group queue against each other, and a scheduled run can
@@ -453,16 +460,14 @@ jobs:
         id: deliver
         if: steps.single_flight.outputs.proceed == 'true' && (steps.stage.outputs.staged != '0' || steps.stage.outputs.new_pages != '0')
         env:
-          # This is the only step that sees a write credential (decision D9).
-          SHARED_DOCS_UPDATE_PAT: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}
+          # This is the only step that sees a write credential (decision D9):
+          # the built-in GITHUB_TOKEN, so the PR author is github-actions[bot].
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           SDK_REPOSITORY: ${{ steps.config.outputs.sdk_repository }}
         run: |
           set -euo pipefail
-          if [ -z "$SHARED_DOCS_UPDATE_PAT" ]; then
-            echo 'SHARED_DOCS_UPDATE_PAT is not configured; the staged change stays on this runner. Provision the PAT and re-dispatch, or open the PR from the run artifact.' >&2
-            exit 1
-          fi
           out="$RUNNER_TEMP/cloud-pages-out"
           # Branch identity: one deterministic suffix per candidate. A single shared head gives
           # its 12-char prefix; distinct heads (a multi-track group) give a stable hash of the
@@ -505,17 +510,21 @@ jobs:
             git commit -m "chore(shared-docs): refresh $GROUP cloud pages to $suffix"
           fi
           [[ "$(git rev-parse HEAD)" =~ ^[0-9a-f]{40}$ ]] || exit 1
-          authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
-          push_env=(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization")
+          # Gate 10 (house rule from rest-upstream-refresh.yml): the branch and
+          # the PR are created with the built-in GITHUB_TOKEN so the PR author
+          # is github-actions[bot]. A GITHUB_TOKEN-created PR may not trigger
+          # pull_request workflows (the bot-PR phantom CI lesson), so the
+          # validation workflows are dispatched explicitly once the PR exists.
+          push_url="https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git"
           # Global review gap 6: a deterministic branch name is reused after its PR closes, and the
           # next push would be a non-fast-forward forever. With no open PR for this branch, delete
           # the stale remote branch once and push fresh.
-          open_for_branch=$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq 'length')
-          if [ "$open_for_branch" = 0 ] && env "${push_env[@]}" git ls-remote --exit-code --heads "https://github.com/$REPOSITORY.git" "$branch" > /dev/null 2>&1; then
+          open_for_branch=$(gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq 'length')
+          if [ "$open_for_branch" = 0 ] && git ls-remote --exit-code --heads "$push_url" "$branch" > /dev/null 2>&1; then
             echo "::notice::Deleting the stale branch $branch (its pull request is closed) before pushing the new candidate."
-            env "${push_env[@]}" git push --delete "https://github.com/$REPOSITORY.git" "$branch"
+            git push --delete "$push_url" "$branch"
           fi
-          env "${push_env[@]}" git push "https://github.com/$REPOSITORY.git" "HEAD:refs/heads/$branch"
+          git push "$push_url" "HEAD:refs/heads/$branch"
           base_pin=$(jq -r '.base_pin // empty' "$out/cloud-pages-propose-report.json")
           lock_advanced=$(jq -r '.lock.advanced' "$out/cloud-pages-staging.json")
           if [ "$lock_advanced" = true ]; then lock_label='advanced to the head of this run'; else lock_label='unchanged (nothing was written)'; fi
@@ -596,14 +605,35 @@ jobs:
           printf '\n<details><summary>Cloud-parameter coverage audit (read-only, CA-WP9)</summary>\n\n' >> "$body"
           append_pr_section "$out/audit/cloud-param-audit.md"
           printf '\n</details>\n' >> "$body"
-          GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh label create shared-docs-cloud-pages --color 0E8A16 --description 'Automated shared-docs cloud-page refresh' --repo "$REPOSITORY" > /dev/null 2>&1 || true
+          gh label create shared-docs-cloud-pages --color 0E8A16 --description 'Automated shared-docs cloud-page refresh' --repo "$REPOSITORY" > /dev/null 2>&1 || true
           draft_args=()
           [[ "$DRAFT_PR" == true ]] && draft_args=(--draft)
-          GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr create \
+          gh pr create \
             --repo "$REPOSITORY" --base "$BASE_REF" --head "$branch" "${draft_args[@]}" \
             --title "shared-docs: refresh $GROUP cloud pages to $suffix" \
             --body-file "$RUNNER_TEMP/cloud-pages-pr-body.md" \
             --label 'shared-docs-cloud-pages' | tee "$RUNNER_TEMP/cloud-pages-pr-url"
+          # A bot-authored PR gets no native pull_request runs when GitHub holds
+          # them: dispatch the substantive validation plus both required master
+          # checks (same contract as rest-upstream-refresh.yml).
+          pr_number=$(gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+          test -n "$pr_number" || {
+            echo "the cloud-pages PR for ${branch} could not be queried back after creation" >&2
+            exit 1
+          }
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$pr_number" \
+            --repo "$REPOSITORY" \
+            --out tmp/shared-docs-cloud-pages-dispatch.json \
+            --execute
+          read -r pr_head_sha pr_base_sha < <(gh pr view "$pr_number" --repo "$REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+          gh workflow run localized-docs-validate.yml \
+            --repo "$REPOSITORY" \
+            --ref "$branch" \
+            -f pr_number="$pr_number" \
+            -f source_sha="$pr_head_sha" \
+            -f base_sha="$pr_base_sha"
+          echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
           printf 'Pull request: %s\n' "$(cat "$RUNNER_TEMP/cloud-pages-pr-url")" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Summarize the lane outcome
