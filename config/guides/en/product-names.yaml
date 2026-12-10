@@ -135,3 +135,6 @@ allow:
 
   # Exact AWS Marketplace listing selected in the subscription instructions.
   - 'Milvus Serving Cluster, Zilliz Cloud (Pay-as-you-go)'
+
+  # Preserve explicit engine-version availability wording on FMINDEX and scalar-index pages.
+  - 'Milvus 3.0.7 or later'
