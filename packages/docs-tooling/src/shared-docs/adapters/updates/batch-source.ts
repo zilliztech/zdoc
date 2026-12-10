@@ -381,6 +381,10 @@ export class BatchGitStore {
     return {treeOid, commitBytes: this.proofObjects.get(commit)!.bytes,
       entries: entry ? await this.inventoryTree('site/en', entry.oid, recordTree) : []}
   }
+  async recordPathTrees(commit: string, path: string, recordTree: (oid: string, bytes: Buffer) => void) {
+    const [entry] = await this.entriesAt([commit], path, recordTree)
+    return entry
+  }
   /** Fetch shared directory objects in bounded batches; each inventory still follows its full commit path. */
   async prefetchSourceInventoryTrees(commits: readonly string[]) {
     const roots = await this.entriesAt(commits, 'site/en')

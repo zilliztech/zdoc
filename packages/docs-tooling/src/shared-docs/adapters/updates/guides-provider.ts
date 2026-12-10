@@ -641,6 +641,11 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
           bytes = await reads.readCommitted(request.sourceRepository, entries, image.origin.path) ?? undefined
         }
         const ref = bytes && image.observed && rawSha256(bytes) === image.observed.sha256 && bytes.length === image.observed.bytes ? retain(bytes) : null
+        if (ref && image.origin.kind === 'repository' && image.origin.commit === observation.commit && !image.origin.path.startsWith('site/en/')) {
+          await sourceProof.recordPathTrees(observation.commit, image.origin.path, (oid, treeBytes) => {
+            if (!inventoryTrees.has(oid)) inventoryTrees.set(oid, retain(treeBytes))
+          })
+        }
         captured.push({...image, ref})
       }
       images.push({role, images: contract.batchSorted(captured, contract.batchImageKey)})
@@ -819,6 +824,11 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
           const files = await reads.inventory(request.sourceRepository, commit, [image.origin.path]); raw = await reads.readCommitted(request.sourceRepository, files, image.origin.path) ?? undefined
         }
         const ref = raw && image.observed && rawSha256(raw) === image.observed.sha256 && raw.length === image.observed.bytes ? retain(raw) : null
+        if (view && ref && image.origin.kind === 'repository' && image.origin.commit === commit && !image.origin.path.startsWith('site/en/')) {
+          await sourceProof.recordPathTrees(commit, image.origin.path, (oid, treeBytes) => {
+            if (!inventoryTrees.has(oid)) inventoryTrees.set(oid, retain(treeBytes))
+          })
+        }
         images.push({...image, ref})
       }
       for (const entry of entries) consumedPaths.add(entry.path)
