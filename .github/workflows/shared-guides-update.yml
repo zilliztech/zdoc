@@ -298,7 +298,7 @@ jobs:
           architecture: arm64
           package-manager-cache: false
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --config.hoist=false
       - name: Stage complete upstream Git objects
         env:
           BATCH_SHARD_INDEX: ${{ matrix.shard }}
@@ -376,7 +376,7 @@ jobs:
           architecture: arm64
           package-manager-cache: false
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --config.hoist=false
       - name: Stage complete upstream Git objects
         env:
           BATCH_DEV_SHA: ${{ needs.preview_batch.outputs.dev_sha }}
