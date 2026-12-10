@@ -68,7 +68,7 @@ MilvusClient(
 
         - **Free & Serverless**
 
-            `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com`
+            `https://{cluster-id}.serverless.{region}.cloud.zilliz.com`
 
         - **Dedicated**
 

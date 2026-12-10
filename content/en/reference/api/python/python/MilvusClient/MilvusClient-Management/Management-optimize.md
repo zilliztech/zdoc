@@ -58,7 +58,7 @@ This method applies only to dedicated serving clusters and on-demand compute.
 
     - **Free & Serverless**
 
-        `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com`
+        `https://{cluster-id}.serverless.{region}.cloud.zilliz.com`
 
     - **Dedicated**
 
