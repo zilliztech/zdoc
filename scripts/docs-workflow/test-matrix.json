@@ -1180,7 +1180,6 @@
       "paths": [
         "content/en/byoc/tutorials/**",
         "content/en/guides/tutorials/**",
-        "content/en/reference/api/go/go/v2/**",
         "content/en/reference/api/java/java/v2/**",
         "content/en/reference/api/python/python/**",
         "content/zh-CN/byoc/tutorials/**",
@@ -1210,7 +1209,7 @@
         "pnpm build:en",
         "pnpm build:zh-CN"
       ],
-      "reason": "Fetch-group evidence (Lark-fetched English and Chinese Guides, Chinese on-premise, and the English go/java/python SDK Reference — node and cpp left the Lark family for shared-docs and cli moved to spec-derived) is validated through per-site revision inventories and the Chinese Guides source publication manifest; the path set is the master-side subset of the evidenceGroups authority (dev-only generated cpp/on-premise files do not exist on master)."
+      "reason": "Fetch-group evidence (Lark-fetched English and Chinese Guides, Chinese on-premise, and the English java/python SDK Reference — node, cpp, and go left the Lark family for shared-docs and cli moved to spec-derived) is validated through per-site revision inventories and the Chinese Guides source publication manifest; the path set is the master-side subset of the evidenceGroups authority (dev-only generated cpp/on-premise files do not exist on master)."
     },
     {
       "id": "evidence-rest-derivation",

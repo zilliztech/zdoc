@@ -1,0 +1,5 @@
+{
+  "endpoint": "YOUR_CLUSTER_ENDPOINT",
+  "endpoint_localhost": "YOUR_CLUSTER_ENDPOINT",
+  "token": "YOUR_CLUSTER_TOKEN"
+}

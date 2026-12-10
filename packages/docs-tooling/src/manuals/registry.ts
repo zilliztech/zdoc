@@ -351,16 +351,19 @@ const definitions = [
   {
     id: 'go',
     kind: 'reference',
+    // Migrated from the Lark Drive v2.6/v3.0 manuals to a whole-manual shared-docs
+    // group (W0, 2026-12-10): the English producer is the Git-pinned shared-docs/go
+    // projection, publishing the rust-precedent 182-page set. The old v2 output
+    // directory sits inside the new outputDir, so the publication's normal
+    // deletion pass retires it; no retiredPaths entry is needed.
     sources: {
-      'english-v2.4': remote('wiki', 'V0SCw3U3siZBynkKhUCcRRAin69', 'WA8rbgtu8aq3wtsBm02cepOznPJ', 'go/v2.4.x', undefined, 'v2.4.x', 'retired'),
-      'english-v2.6': remote('drive', 'Pzejf3x4WlXq1HdtTndcfMjVnxh', 'Yc7gbtmgSal2ewsdqlhcLWVanbh', 'go/v2.6.x', 'gov226', 'v2.6.x', 'fallback'),
-      'english-v3.0': remote('drive', 'F9M3fK4Dbl69PPdSxTXcsIwgnDh', 'KQT5bV62QaioKisKZT0crwZDnke', 'go/v3.0.x', 'gov230', 'v3.0.x', 'active', 'english-v2.6'),
-      chineseTranslation: local('content/zh-CN/reference/api/go/go/v2'),
+      go: shared('shared-docs/go'),
+      chineseTranslation: local('content/zh-CN/reference/api/go/go'),
     },
-    sourceOrder: ['english-v2.4', 'english-v2.6', 'english-v3.0', 'chineseTranslation'],
+    sourceOrder: ['go', 'chineseTranslation'],
     publications: {
-      en: publication('en', 'english-v3.0', 'reference/api/go/go/v2', 'reference', 'go', 'zilliz', ['reference/api/go/go/v1'], undefined, ['content/en/reference/api/go/go/go.md']),
-      'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/api/go/go/v2', 'reference', 'go', 'zilliz', ['reference/api/go/go/v1']),
+      en: publication('en', 'go', 'reference/api/go/go', 'reference', 'go', 'zilliz', undefined, ['go.md']),
+      'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/api/go/go', 'reference', 'go', 'zilliz'),
     },
     presentation: {
       referenceKind: 'go',
