@@ -5,7 +5,7 @@ import {mkdtempSync, readFileSync, realpathSync, rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {describe, expect, it} from 'vitest'
-import {computePortableToolsetSha256, extractValidatedShardTar} from '../../adapters/updates/batch-collection'
+import {computePortableToolsetSections, computePortableToolsetSha256, extractValidatedShardTar} from '../../adapters/updates/batch-collection'
 import {BatchShardManifestSchema} from '../../adapters/updates/batch-collection-contract'
 
 const hash = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex')
@@ -109,6 +109,13 @@ with tarfile.open(sys.argv[1], 'w:') as tf:
       shardIndex: 0,
       shardCount: 5,
       portableToolsetSha256: '7'.repeat(64),
+      portableToolsetSections: {
+        runtime: '1'.repeat(64),
+        repo: '2'.repeat(64),
+        deps: '3'.repeat(64),
+        lookupScopes: '4'.repeat(64),
+        resolutions: '5'.repeat(64),
+      },
       base: {
         origin: {kind: 'observed', purpose: 'isolated-candidate'},
         session: 'c'.repeat(64),
@@ -143,7 +150,8 @@ with tarfile.open(sys.argv[1], 'w:') as tf:
     expect(() => BatchShardManifestSchema.parse({...valid, extraField: true})).toThrow()
   })
 
-  it('computes identical portableToolsetSha256 across host-volatile metadata changes while catching real code/dependency changes', () => {
+  it('computes identical portableToolsetSha256 across host-image/pnpm-shim changes while catching real code, dependency, and Node runtime changes', () => {
+    const depHash = 'a'.repeat(64)
     const baseCapture = {
       material: {
         kind: 'shared-update-toolset' as const,
@@ -168,28 +176,68 @@ with tarfile.open(sys.argv[1], 'w:') as tf:
         },
         entries: [
           {path: 'repo/index.ts', state: 'file' as const, mode: '100644' as const, sha256: 'a'.repeat(64), bytes: 10},
+          {path: `deps/${depHash}/bin/esbuild`, state: 'file' as const, mode: '100755' as const, sha256: 'f'.repeat(64), bytes: 500},
+          {path: `deps/${depHash}/node_modules`, state: 'directory' as const, mode: '040000' as const},
+          {path: `deps/${depHash}/node_modules/.bin`, state: 'directory' as const, mode: '040000' as const},
+          {path: `deps/${depHash}/node_modules/.bin/esbuild`, state: 'file' as const, mode: '100755' as const, sha256: '4'.repeat(64), bytes: 376},
           {path: 'runtime/identity-profile/Search.plist', state: 'file' as const, mode: '100644' as const, sha256: 'b'.repeat(64), bytes: 50},
           {path: 'runtime/lookup-scopes/repo/.modules.yaml', state: 'file' as const, mode: '100644' as const, sha256: 'c'.repeat(64), bytes: 50},
           {path: 'runtime/lookup-scopes/repo/.pnpm-workspace-state-v1.json', state: 'file' as const, mode: '100644' as const, sha256: 'd'.repeat(64), bytes: 50},
+          {path: 'runtime/lookup-scopes/hoisted/.bin/esbuild', state: 'file' as const, mode: '100755' as const, sha256: '5'.repeat(64), bytes: 956},
+          {path: `runtime/lookup-scopes/bundled/${depHash}/node_modules`, state: 'directory' as const, mode: '040000' as const},
+          {path: 'runtime/gh', state: 'file' as const, mode: '100755' as const, sha256: '6'.repeat(64), bytes: 2000},
+          {path: 'runtime/git', state: 'file' as const, mode: '100755' as const, sha256: '7'.repeat(64), bytes: 2000},
+          {path: 'runtime/python-stdlib/os.py', state: 'file' as const, mode: '100644' as const, sha256: '8'.repeat(64), bytes: 300},
+          {path: 'runtime/libraries/libhostonly.dylib', state: 'file' as const, mode: '100644' as const, sha256: '9'.repeat(64), bytes: 400},
+          {path: 'runtime/libraries/libnode.dylib', state: 'file' as const, mode: '100644' as const, sha256: '0'.repeat(64), bytes: 400},
           {path: 'runtime/node', state: 'file' as const, mode: '100755' as const, sha256: 'e'.repeat(64), bytes: 1000},
         ],
         packageLocators: [],
-        resolutions: [],
+        resolutions: [
+          {from: 'runtime/node', specifier: 'native/libnode.dylib', kind: 'binary' as const, conditions: [], target: 'runtime/libraries/libnode.dylib'},
+          {from: 'runtime/gh', specifier: 'native/libhostonly.dylib', kind: 'binary' as const, conditions: [], target: 'runtime/libraries/libhostonly.dylib'},
+          {from: 'runtime/lookup-scopes/hoisted', specifier: '.bin/esbuild', kind: 'binary' as const, conditions: ['installed'], target: 'runtime/lookup-scopes/hoisted/.bin/esbuild'},
+          {from: `runtime/lookup-scopes/bundled/${depHash}/node_modules`, specifier: '.bin/esbuild', kind: 'binary' as const, conditions: ['installed'], target: `deps/${depHash}/node_modules/.bin/esbuild`},
+        ],
       },
     }
+    // Simulate a different weekly macOS runner image (24H241, newer gh/git/python/host dylib)
+    // and warm-vs-cold pnpm .bin shim differences.
     const runnerB = structuredClone(baseCapture)
     runnerB.closure.hostTcb.release = '24.6.1'
-    runnerB.closure.entries[1].sha256 = '1'.repeat(64)
-    runnerB.closure.entries[2].sha256 = '2'.repeat(64)
-    runnerB.closure.entries[3].sha256 = '3'.repeat(64)
+    runnerB.closure.entries = runnerB.closure.entries
+      .filter(e => !e.path.includes('/node_modules') || e.path.startsWith('repo/'))
+      .map(e => {
+        if (e.state !== 'file') return e
+        if (['runtime/identity-profile/Search.plist', 'runtime/lookup-scopes/repo/.modules.yaml',
+          'runtime/lookup-scopes/repo/.pnpm-workspace-state-v1.json', 'runtime/lookup-scopes/hoisted/.bin/esbuild',
+          'runtime/gh', 'runtime/git', 'runtime/python-stdlib/os.py', 'runtime/libraries/libhostonly.dylib'].includes(e.path)) {
+          return {...e, sha256: '1'.repeat(64), bytes: e.bytes + 42}
+        }
+        return e
+      })
+    runnerB.closure.resolutions = runnerB.closure.resolutions.filter(r => !r.specifier.startsWith('.bin/'))
     expect(computePortableToolsetSha256(baseCapture)).toBe(computePortableToolsetSha256(runnerB))
+    expect(computePortableToolsetSections(baseCapture)).toEqual(computePortableToolsetSections(runnerB))
 
     const alteredCode = structuredClone(baseCapture)
-    alteredCode.closure.entries[0].sha256 = '9'.repeat(64)
+    ;(alteredCode.closure.entries[0] as {sha256: string}).sha256 = '9'.repeat(64)
     expect(computePortableToolsetSha256(baseCapture)).not.toBe(computePortableToolsetSha256(alteredCode))
+    expect(computePortableToolsetSections(baseCapture).repo).not.toBe(computePortableToolsetSections(alteredCode).repo)
+
+    const alteredDepBinary = structuredClone(baseCapture)
+    ;(alteredDepBinary.closure.entries[1] as {sha256: string}).sha256 = '9'.repeat(64)
+    expect(computePortableToolsetSha256(baseCapture)).not.toBe(computePortableToolsetSha256(alteredDepBinary))
+    expect(computePortableToolsetSections(baseCapture).deps).not.toBe(computePortableToolsetSections(alteredDepBinary).deps)
+
+    const alteredNodeLib = structuredClone(baseCapture)
+    ;(alteredNodeLib.closure.entries[14] as {sha256: string}).sha256 = '9'.repeat(64)
+    expect(computePortableToolsetSha256(baseCapture)).not.toBe(computePortableToolsetSha256(alteredNodeLib))
+    expect(computePortableToolsetSections(baseCapture).runtime).not.toBe(computePortableToolsetSections(alteredNodeLib).runtime)
 
     const alteredRuntime = structuredClone(baseCapture)
-    alteredRuntime.closure.entries[4].sha256 = '8'.repeat(64)
+    ;(alteredRuntime.closure.entries[15] as {sha256: string}).sha256 = '8'.repeat(64)
     expect(computePortableToolsetSha256(baseCapture)).not.toBe(computePortableToolsetSha256(alteredRuntime))
+    expect(computePortableToolsetSections(baseCapture).runtime).not.toBe(computePortableToolsetSections(alteredRuntime).runtime)
   })
 })

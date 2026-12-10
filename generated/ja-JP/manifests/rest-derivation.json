@@ -10,7 +10,7 @@
     "08-partition-operations-v2.json": "bef54883b31fde0ee4e23058976af1b77bc78f41a7818c644d9dfc428d937841",
     "09-role-operations-v2.json": "c93fa560e071e3e2e4fccf4725fa3686b35536d4116cb0d7291ff1367277e288",
     "10-resource-group-v2.json": "f3d4eac7297051bbef158599a68ab0b1025a53b430e5584238aed9b5bc63a143",
-    "11-import-operations-v2.json": "bc80b1af19ca40542aed511a29b1ed58d65a46ccbc3477180122e1c3afe208f2",
+    "11-import-operations-v2.json": "125efe00a70b9477ddd0809bdfd22b92cb873f3a7f987f0ac557156968287fc0",
     "12-alias-operations-v2.json": "ee3a49401ffbdcc3399faafdfd72105b84acb6edd2652187eb8171ce4dfc9801",
     "13-user-operations-v2.json": "10756aa34d80213352dda4fc6764e93d3970d2dae0ed120a62b898fb5ef26796",
     "14-privilege-group-operations-v2.json": "813768dc3ff8001dbfd026aff6b1140f44d08d9d0d21414f2a2b546288eb698d",
@@ -27,10 +27,10 @@
     "25-metrics-and-alerts-v2.json": "23b8ed766a4670efa5235beeb1f6708335100490b3497fe603d67472d4198d7c",
     "26-cloud-job-v2.json": "e5ca831ed91a5b0780adee153f2dbecbbde60519e85ecdb1de6dcf951ecbbf34",
     "27-invoices-v2.json": "467d3c1da70992297ff3e87f8ac1e697df2ad685a47adddc245f891519654165",
-    "28-usage-v2.json": "846526bc2445ba058d1ee46b8fd3add656e2222e8066b94c4ba2422e7c17282c",
+    "28-usage-v2.json": "1e12353463509ef8f55bcba9a522443fd55ab7938a00486ab810d98b440ab311",
     "29-on-demand-compute-v2.json": "e4f24317b5b6312ac3756dc41a0331a050f7521fa7e097244c8b09d44b5b8c84",
     "30-global-clusters.json": "9e7a8fde862ff53d87816025a8a303443acb5f7d7991b1f693a39b2678cff8a5",
-    "31-storage-integration-v2.json": "19edbb071c9f36d9a0c87b3ff1ebc9f691da30b80ca428e093e4ecd5128cd229",
+    "31-storage-integration-v2.json": "3b2069acf409a5f03d2e93dc39af6828af4e0542e69cfd632c11055f423421f4",
     "32-spark-job-v2.json": "84988fa4346e66d0911680597ec8640f5270eadd3ba7c290aebc270df5ee925f",
     "33-on-demand-cluster-operations-v2.json": "0aea09ec89af073853c789ec835f161ba1302aa6c1500e869b865f7536b48720",
     "34-cloud-access-control-operations-v2.json": "4c715a73145198c834167b41c17a618a4eb6e1287ffd4f9aee8f96976a7ef6dd",
@@ -39,10 +39,11 @@
     "37-file-resource-operations-v2.json": "e72da7299dd3191f280216af8f44ba1900335c033ce18fcfc6f950e1602c3eef",
     "38-snapshot-operations-v2.json": "645d719b4ab206d08055ce686cfb0480a486d79c01cec379cc156a5ffdbedcdf",
     "39-service-account-operations-v2.json": "f86fd7421414f1a3c7b691aeffd77fa2b628a1575c2d57bd220bcccd15f2adea",
-    "40-model-integration-operations-v2.json": "3db60d0ae7097a18139067702bdf5339c74de67557fda67d5e7284bda27ba35a"
+    "40-model-integration-operations-v2.json": "3db60d0ae7097a18139067702bdf5339c74de67557fda67d5e7284bda27ba35a",
+    "41-customer-managed-encryption-keys-v2.json": "cc91fce8ddd7864c30d88654248c88c122b70230c3b09a4f17f2bb06316c3949"
   },
-  "generatedAt": "2026-12-10T07:12:01.715Z",
+  "generatedAt": "2026-12-10T08:39:22.417Z",
   "locale": "ja-JP",
   "schemaVersion": 1,
-  "toolingSha": "a1c40111cabf71f027893953537111e3db7ca4cd"
+  "toolingSha": "4bbf2ef765ffdccc2f6dedf663835b565b7131df"
 }

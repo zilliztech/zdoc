@@ -1,0 +1,33 @@
+---
+displayed_sidebar: restfulSidebar
+sidebar_position: 3
+slug: /restful/delete-customer-managed-encryption-key-configuration-v2
+beta: FALSE
+channel: next
+title: "Delete Customer Managed Encryption Key Configuration (V2) | RESTful"
+description: "Removes only the Zilliz configuration registration. Does not delete the cloud key, revoke IAM permissions, or delete a shared GCP identity. Repeated deletion of a known deleted configuration succeeds. | RESTful"
+hide_table_of_contents: true
+sidebar_label: "Delete Customer Managed Encryption Key Configuration (V2)"
+sidebar_custom_props:
+  badges:
+    - "delete"
+  channel: next
+keywords: 
+  - zilliz cloud
+  - zilliz
+  - cloud
+  - "Delete Customer Managed Encryption Key Configuration (V2)"
+  - "delete"
+  - RESTful
+  - API
+---
+
+# Delete Customer Managed Encryption Key Configuration (V2)
+
+import RestSpecs from '@site/src/components/RestSpecs';
+
+<RestSpecs specs={specs} endpoint={endpoint} method={method} target="zilliz" lang="en-US" />
+
+export const specs = {"summary":"Delete Customer Managed Encryption Key Configuration","description":"Removes only the Zilliz configuration registration. Does not delete the cloud key, revoke IAM permissions, or delete a shared GCP identity. Repeated deletion of a known deleted configuration succeeds.","tags":["Customer Managed Encryption Key Operations (V2)"],"parameters":[{"name":"integrationId","in":"path","description":"Key configuration integration ID.","required":true,"schema":{"type":"string"},"x-i18n":{"zh-CN":{"description":"密钥配置的 integration ID。"},"ja-JP":{"description":"キー構成の integration ID。"}}}],"responses":{"200":{"description":"OK","x-i18n":{"zh-CN":{"description":"返回成功结果或错误消息。"},"ja-JP":{"description":"成功した結果またはエラーメッセージを返します。"}},"content":{"application/json":{"schema":{"oneOf":[{"x-tab-label":"success","type":"object","description":"A successful response.","x-i18n":{"zh-CN":{"description":"成功响应。"},"ja-JP":{"description":"成功したレスポンス。"}},"properties":{"code":{"type":"integer","description":"The response code.","x-i18n":{"zh-CN":{"description":"响应码。"},"ja-JP":{"description":"レスポンスコード。"}},"example":0},"data":{"type":"object","properties":{"integrationId":{"type":"string","description":"The integration ID of the deleted key configuration.","x-i18n":{"zh-CN":{"description":"已删除密钥配置的 integration ID。"},"ja-JP":{"description":"削除されたキー構成の integration ID。"}}}},"description":"The deleted key configuration.","x-i18n":{"zh-CN":{"description":"已删除的密钥配置。"},"ja-JP":{"description":"削除されたキー構成。"}}}}},{"x-tab-label":"failure","type":"object","description":"A failure response.","x-i18n":{"zh-CN":{"description":"失败响应。"},"ja-JP":{"description":"失敗したレスポンス。"}},"properties":{"code":{"type":"integer","description":"The response code.","x-i18n":{"zh-CN":{"description":"响应码。"},"ja-JP":{"description":"レスポンスコード。"}}},"message":{"type":"string","description":"The error message.","x-i18n":{"zh-CN":{"description":"错误消息。"},"ja-JP":{"description":"エラーメッセージ。"}}}},"required":["code","message"]}]},"examples":{"deleted":{"summary":"deleted","value":{"code":0,"data":{"integrationId":"integ-xxxxxxxxxxxxxxxxxxx"}}}}}}}},"x-i18n":{"zh-CN":{"summary":"删除 Customer Managed Encryption Key 配置","description":"仅移除 Zilliz 侧的配置注册。不会删除云密钥、不会撤销 IAM 权限，也不会删除共享的 GCP 身份。重复删除已删除的配置将成功返回。"},"ja-JP":{"summary":"Customer Managed Encryption Key 設定の削除","description":"Zilliz 側の構成登録のみを削除します。クラウドキーの削除、IAM 権限の取り消し、共有 GCP ID の削除は行いません。削除済み構成の再削除は成功として返されます。"}},"x-next-channel":"include"}
+export const endpoint = "/v2/customerManagedEncryptionKeys/{integrationId}"
+export const method = "delete"

@@ -396,6 +396,17 @@
       "fragment": "35-cloud-api-key-operations-v2.json"
     },
     {
+      "opKey": "delete /v2/customerManagedEncryptionKeys/{integrationId}",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-10 adjudication of refresh run 48489622818: placed into 41-customer-managed-encryption-keys-v2.json with envelope conventions, provider-tabbed request/response examples and authored zh-CN/ja-JP prose; zh titles mapped in titles.json.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-10",
+      "fragment": "41-customer-managed-encryption-keys-v2.json"
+    },
+    {
       "opKey": "delete /v2/groups/{groupId}/roles/{roleId}",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
@@ -647,6 +658,28 @@
       "owner": "rest-decision-stage",
       "decidedAt": "2026-12-01",
       "fragment": "25-metrics-and-alerts-v2.json"
+    },
+    {
+      "opKey": "get /v2/customerManagedEncryptionKeys",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-10 adjudication of refresh run 48489622818: placed into 41-customer-managed-encryption-keys-v2.json with envelope conventions, provider-tabbed request/response examples and authored zh-CN/ja-JP prose; zh titles mapped in titles.json.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-10",
+      "fragment": "41-customer-managed-encryption-keys-v2.json"
+    },
+    {
+      "opKey": "get /v2/customerManagedEncryptionKeys/{integrationId}",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-10 adjudication of refresh run 48489622818: placed into 41-customer-managed-encryption-keys-v2.json with envelope conventions, provider-tabbed request/response examples and authored zh-CN/ja-JP prose; zh titles mapped in titles.json.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-10",
+      "fragment": "41-customer-managed-encryption-keys-v2.json"
     },
     {
       "opKey": "get /v2/groups",
@@ -1084,6 +1117,39 @@
       "owner": "rest-decision-stage",
       "decidedAt": "2026-12-01",
       "fragment": "22-cluster-operations-v2.json"
+    },
+    {
+      "opKey": "post /v2/customerManagedEncryptionKeys",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-10 adjudication of refresh run 48489622818: placed into 41-customer-managed-encryption-keys-v2.json with envelope conventions, provider-tabbed request/response examples and authored zh-CN/ja-JP prose; zh titles mapped in titles.json.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-10",
+      "fragment": "41-customer-managed-encryption-keys-v2.json"
+    },
+    {
+      "opKey": "post /v2/customerManagedEncryptionKeys/authorizationMaterials",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-10 adjudication of refresh run 48489622818: placed into 41-customer-managed-encryption-keys-v2.json with envelope conventions, provider-tabbed request/response examples and authored zh-CN/ja-JP prose; zh titles mapped in titles.json.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-10",
+      "fragment": "41-customer-managed-encryption-keys-v2.json"
+    },
+    {
+      "opKey": "post /v2/customerManagedEncryptionKeys/validate",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "c98990a02eea3b1b6c79cc7ee81d6f80fa490d8b",
+      "firstSeenAt": "2026-12-10",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-10 adjudication of refresh run 48489622818: placed into 41-customer-managed-encryption-keys-v2.json with envelope conventions, provider-tabbed request/response examples and authored zh-CN/ja-JP prose; zh titles mapped in titles.json.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-10",
+      "fragment": "41-customer-managed-encryption-keys-v2.json"
     },
     {
       "opKey": "post /v2/etl/merge",

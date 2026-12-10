@@ -648,6 +648,13 @@
       "to": "/reference/cli/cli/overview",
       "note": "GA4 window 7d: sdk-overview ladder (1 events / 1 users)",
       "decided_at": "2026-12-09T03:30:36.101Z"
+    },
+    {
+      "from": "/reference/restful/stage-v2/delete",
+      "status": "fixed",
+      "to": "/reference/restful/delete",
+      "note": "GA4 window 7d: unique-basename ladder (1 events / 1 users)",
+      "decided_at": "2026-12-10T03:31:29.565Z"
     }
   ]
 }

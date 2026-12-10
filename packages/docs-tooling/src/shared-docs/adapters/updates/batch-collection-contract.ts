@@ -71,9 +71,18 @@ export type RetainedPage = z.infer<typeof RetainedPageSchema>
 export const BatchShardMeasurementSchema = z.strictObject({pageId: BatchPageIdSchema, elapsedMs: BatchCountSchema,
   responseBytes: BatchCountSchema.max(BATCH_WIRE_LIMIT), materialBytes: BatchCountSchema.max(BATCH_BLOB_LIMIT),
   authenticationMs: BatchCountSchema.optional()})
+export const PortableToolsetSectionsSchema = z.strictObject({
+  runtime: DigestSchema,
+  repo: DigestSchema,
+  deps: DigestSchema,
+  lookupScopes: DigestSchema,
+  resolutions: DigestSchema,
+})
+export type PortableToolsetSections = z.infer<typeof PortableToolsetSectionsSchema>
 export const BatchShardManifestSchema = z.strictObject({kind: z.literal('guides-batch-shard-v1'),
   shardIndex: z.number().int().nonnegative(), shardCount: z.number().int().positive().max(32),
   portableToolsetSha256: DigestSchema,
+  portableToolsetSections: PortableToolsetSectionsSchema,
   base: BatchBaseSchema, pages: z.array(RetainedPageSchema).refine(v => ordered(v, p => p.pageId)),
   measurements: z.array(BatchShardMeasurementSchema).refine(v => ordered(v, m => m.pageId)),
   blobs: z.array(BatchBlobRefSchema).refine(v => ordered(v, b => b.sha256))})
