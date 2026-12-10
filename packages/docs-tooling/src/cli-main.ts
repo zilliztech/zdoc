@@ -437,7 +437,7 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
     if (argv[1] === 'cloud-discover') {
       const options = parseOptions(argv.slice(2));
       for (const key of Object.keys(options)) {
-        if (!['sharedDocs', 'repo', 'sourceRepo', 'sourceRef', 'sourceTrack', 'sourceRepository', 'out', 'emitConfig', 'json'].includes(key)) {
+        if (!['sharedDocs', 'repo', 'sourceRepo', 'sourceRef', 'sourceTrack', 'sourceRepository', 'sourceSubpath', 'out', 'emitConfig', 'json'].includes(key)) {
           throw new Error(`Unknown cloud-discover option: --${key}`);
         }
       }
@@ -453,6 +453,7 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
         ...(options.sourceRef === undefined ? {} : {sourceRef: requiredOption(options, 'sourceRef')}),
         ...(options.sourceTrack === undefined ? {} : {sourceTrack: requiredOption(options, 'sourceTrack')}),
         ...(options.sourceRepository === undefined ? {} : {sourceRepository: requiredOption(options, 'sourceRepository')}),
+        ...(options.sourceSubpath === undefined ? {} : {sourceSubpath: requiredOption(options, 'sourceSubpath')}),
         ...(options.emitConfig === true ? {emitConfig: true} : {}),
         ...(options.json === true ? {json: true} : {}),
       }, text => process.stdout.write(text), repositoryRoot);

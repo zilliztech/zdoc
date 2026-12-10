@@ -105,6 +105,30 @@ function run(args: readonly string[]): string {
 }
 
 describe('shared-docs cloud-discover', () => {
+  it('narrows the source scan to --source-subpath before any cap applies', () => {
+    const f = fixture()
+    const reportOf = () => JSON.parse(readFileSync(join(f.out, 'cloud-discovery.json'), 'utf8')) as {
+      surfaces: { scanned_files: number; candidates: { file: string }[] }
+    }
+    run([
+      '--shared-docs', f.group, '--repo', f.docs, '--source-repo', f.sdk, '--source-ref', f.sdkHead,
+      '--source-repository', 'milvus-io/milvus-fixture', '--out', f.out, '--json',
+    ])
+    const whole = reportOf()
+    // The fixture SDK carries exactly four scannable surface files at the root scope.
+    expect(whole.surfaces.scanned_files).toBe(4)
+
+    // Narrowing to a subtree both scopes the attribution set and, for a monorepo-sized
+    // checkout, is what keeps the file listing under the scan caps at all.
+    run([
+      '--shared-docs', f.group, '--repo', f.docs, '--source-repo', f.sdk, '--source-ref', f.sdkHead,
+      '--source-repository', 'milvus-io/milvus-fixture', '--source-subpath', 'src/v2/types', '--out', f.out, '--json',
+    ])
+    const scoped = reportOf()
+    expect(scoped.surfaces.scanned_files).toBe(1)
+    expect(scoped.surfaces.candidates.every(surface => surface.file.startsWith('src/v2/types/'))).toBe(true)
+  })
+
   it('reports a new cloud page and emits a validated config pair without touching the group', () => {
     const { group, docs, sdk, out, sdkBase, sdkHead } = fixture()
     const before = {

@@ -13,7 +13,7 @@ import {
 import { loadCloudParamLexicon } from '../../core/cloud-param-lexicon'
 import { parseCloudStateConfig, CLOUD_STATE_SCHEMA_VERSION } from '../../core/cloud-state'
 import { parseCloudSourceConfig, planCloudSourceAnchorProbes } from '../../core/cloud-source'
-import { sdkRepositoryFor } from '../../core/groups'
+import { sdkRepositoryFor, sdkSourceSubpathFor } from '../../core/groups'
 import type { ManualConfig, PageLock } from '../../core/types'
 
 const LEXICON_TEXT = readFileSync(new URL('../../core/cloud-param-lexicon.yaml', import.meta.url), 'utf8')
@@ -137,6 +137,16 @@ describe('sdkRepositoryFor', () => {
     expect(sdkRepositoryFor('python')).toBeUndefined()
     expect(sdkRepositoryFor('guides')).toBeUndefined()
     expect(sdkRepositoryFor('unknown')).toBeUndefined()
+  })
+
+  it('maps go to the monorepo client subtree, not the deprecated standalone SDK', () => {
+    expect(sdkRepositoryFor('go')).toBe('milvus-io/milvus')
+    expect(sdkSourceSubpathFor('go')).toBe('client')
+    // Standalone SDK checkouts scan whole.
+    expect(sdkSourceSubpathFor('node')).toBeUndefined()
+    expect(sdkSourceSubpathFor('cpp')).toBeUndefined()
+    expect(sdkSourceSubpathFor('guides')).toBeUndefined()
+    expect(sdkSourceSubpathFor('nope')).toBeUndefined()
   })
 })
 

@@ -16,6 +16,17 @@ const NON_SDK_GROUPS = new Set(['guides'])
  * by convention, so a new manual group gets discovery with no registration beyond its manual. */
 const SDK_REPOSITORY_OVERRIDES: Readonly<Record<string, string>> = Object.freeze({
   python: 'milvus-io/pymilvus',
+  // The standalone milvus-sdk-go repository is deprecated (no cloud surface, dormant since
+  // 2025-03); the living Go SDK is the client subtree of the Milvus monorepo. Discovery
+  // clones the monorepo but scans only the subtree named by `sdkSourceSubpathFor`, so the
+  // scan caps stay meaningful against a monorepo-sized checkout.
+  go: 'milvus-io/milvus',
+})
+
+/** Monorepo-style SDKs need their scan narrowed to the subtree that actually is the SDK.
+ * `undefined` means "the checkout root is the SDK" (scan it whole). */
+const SDK_SOURCE_SUBPATHS: Readonly<Record<string, string>> = Object.freeze({
+  go: 'client',
 })
 
 /**
@@ -29,4 +40,11 @@ const SDK_REPOSITORY_OVERRIDES: Readonly<Record<string, string>> = Object.freeze
 export function sdkRepositoryFor(group: string): string | undefined {
   if (!isSharedDocGroup(group) || NON_SDK_GROUPS.has(group)) return undefined
   return SDK_REPOSITORY_OVERRIDES[group] ?? `milvus-io/milvus-sdk-${group}`
+}
+
+/** The checkout-relative subtree a group's SDK scan is narrowed to, when the repository is a
+ * monorepo rather than a standalone SDK checkout. */
+export function sdkSourceSubpathFor(group: string): string | undefined {
+  if (!isSharedDocGroup(group) || NON_SDK_GROUPS.has(group)) return undefined
+  return SDK_SOURCE_SUBPATHS[group]
 }

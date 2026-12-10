@@ -43,6 +43,8 @@ export interface CloudDiscoverOptions {
   sourceRepo?: string
   sourceRef?: string
   sourceTrack?: string
+  /** Scan only files under this checkout-relative subtree (monorepo SDKs, e.g. go's `client`). */
+  sourceSubpath?: string
   emitConfig?: boolean
   json?: boolean
 }
@@ -205,10 +207,16 @@ export async function runCloudDiscover(
   const repository = options.sourceRepository ?? sdkRepositoryFor(groupName) ?? ''
   let source: CloudDiscoverySource | undefined
   let sourceFiles: string[] = []
+  const sourceSubpath = options.sourceSubpath?.replace(/^\/+|\/+$/g, '')
   try {
     source = resolveSource(options, repository)
     if (source !== undefined) {
       sourceFiles = git(sourceRepo!, ['ls-tree', '-r', '--name-only', '-z', source.sha]).split('\0').filter(Boolean)
+      // A monorepo checkout is narrowed before the caps apply, so a subtree-sized SDK is not
+      // billed against a monorepo-sized file count.
+      if (sourceSubpath !== undefined && sourceSubpath !== '') {
+        sourceFiles = sourceFiles.filter(file => file === sourceSubpath || file.startsWith(`${sourceSubpath}/`))
+      }
     }
   } catch (error) {
     write(`cloud-discover: cannot read the SDK checkout: ${error instanceof Error ? error.message.split('\n')[0] : String(error)}\n`)
