@@ -40,6 +40,7 @@ import type {
   LocalizedDocsError,
   ManualId,
   PageConfig,
+  PublishTarget,
   SyncPolicy,
 } from './types.ts'
 import { localizedError, sha256Hex } from './types.ts'
@@ -140,9 +141,11 @@ export interface BootstrapGapAnalysis {
 export interface BootstrapPageInput {
   pageId: string
   sharedPage?: string
+  cloudPage?: string
   manual?: ManualId
   mode?: BootstrapPageMode
   syncPolicy?: SyncPolicy
+  publish?: readonly PublishTarget[]
   enSnapshot: VerifiedEnSnapshot
   zhLegacyRaw: string
   zhLegacyFileLabel?: string
@@ -156,7 +159,8 @@ export interface BootstrapPageInput {
 
 export interface BootstrapPageOutput {
   pageId: string
-  sharedPage: string
+  sharedPage?: string
+  cloudPage?: string
   pageConfig: PageConfig
   pageYamlText: string
   sourceMd: string
@@ -440,6 +444,13 @@ export function renderPageYaml(config: PageConfig): string {
   }
   if (config.notify_on_en_change !== undefined) {
     lines.push(`notify_on_en_change: ${config.notify_on_en_change ? 'true' : 'false'}`)
+  }
+  if (config.publish && config.publish.length > 0) {
+    lines.push('publish:')
+    for (const target of config.publish) {
+      lines.push(`  - manual: ${target.manual}`)
+      lines.push(`    path: ${target.path}`)
+    }
   }
   return `${lines.join('\n')}\n`
 }
@@ -971,7 +982,9 @@ function escapeTableCell(text: string): string {
 
 export function renderBootstrapReport(options: {
   pageId: string
-  sharedPage: string
+  manual: ManualId
+  enSourceKind: 'shared_page' | 'cloud_page'
+  enSourcePage: string
   mode: BootstrapPageMode
   syncPolicy: SyncPolicy
   enSnapshot: VerifiedEnSnapshot
@@ -987,7 +1000,9 @@ export function renderBootstrapReport(options: {
 }): string {
   const {
     pageId,
-    sharedPage,
+    manual,
+    enSourceKind,
+    enSourcePage,
     mode,
     syncPolicy,
     enSnapshot,
@@ -1014,7 +1029,7 @@ export function renderBootstrapReport(options: {
     '## 1. 建仓元信息与来源凭据',
     '',
     `- **Page ID**：\`${pageId}\``,
-    `- **绑定英文源**：\`guides/${sharedPage}\``,
+    `- **绑定英文源**：\`${manual}/${enSourcePage}\` (\`${enSourceKind}\`)`,
     `- **维护模式 / 发布策略**：\`mode: ${mode}\` · \`sync_policy: ${syncPolicy}\``,
     `- **英文基线提交**：\`${enSnapshot.provenance.devCommit}\``,
     `- **英文路径 / 凭据路径**：\`${enSnapshot.provenance.enPath}\` · \`${enSnapshot.provenance.manifestPath}\``,
@@ -1217,7 +1232,20 @@ export async function bootstrapPageCore(
   input: BootstrapPageInput,
 ): Promise<{ output: BootstrapPageOutput } | { errors: LocalizedDocsError[] }> {
   const pageId = input.pageId
-  const sharedPage = input.sharedPage ?? pageId
+  if (input.sharedPage !== undefined && input.cloudPage !== undefined) {
+    return {
+      errors: [
+        localizedError(
+          'CONFIG_INVALID',
+          'Bootstrap cannot specify both sharedPage and cloudPage',
+          { file: 'page.yaml', page: pageId },
+          1,
+        ),
+      ],
+    }
+  }
+  const isCloud = input.cloudPage !== undefined
+  const enSourcePage = isCloud ? input.cloudPage! : (input.sharedPage ?? pageId)
   const manual: ManualId = input.manual ?? 'guides'
   const mode: BootstrapPageMode = input.mode ?? 'incremental'
   const syncPolicy: SyncPolicy = input.syncPolicy ?? 'independent'
@@ -1230,8 +1258,8 @@ export async function bootstrapPageCore(
   const idCheck = validatePageId(pageId, { file: 'page.yaml', page: pageId })
   if ('errors' in idCheck) return { errors: idCheck.errors }
 
-  const sharedCheck = validatePageId(sharedPage, { file: 'page.yaml', page: pageId })
-  if ('errors' in sharedCheck) return { errors: sharedCheck.errors }
+  const enSourceCheck = validatePageId(enSourcePage, { file: 'page.yaml', page: pageId })
+  if ('errors' in enSourceCheck) return { errors: enSourceCheck.errors }
 
   if (
     !input.enSnapshot.provenance.verified ||
@@ -1241,7 +1269,7 @@ export async function bootstrapPageCore(
       errors: [
         localizedError(
           'EN_PROVENANCE_INVALID',
-          `Verified EN snapshot digest mismatch for "${sharedPage}"`,
+          `Verified EN snapshot digest mismatch for "${enSourcePage}"`,
           { file: input.enSnapshot.provenance.enPath, page: pageId },
           1,
         ),
@@ -1255,10 +1283,11 @@ export async function bootstrapPageCore(
     mode,
     en_source: {
       manual,
-      shared_page: sharedPage,
+      ...(isCloud ? { cloud_page: enSourcePage } : { shared_page: enSourcePage }),
     },
     sync_policy: syncPolicy,
     ...(mode === 'manual' ? { notify_on_en_change: true } : {}),
+    ...(input.publish && input.publish.length > 0 ? { publish: [...input.publish] } : {}),
   }
   const pageYamlText = renderPageYaml(pageConfigObj)
   const parsedConfig = parseLocalizedPageConfig(pageId, pageYamlText, {
@@ -1417,7 +1446,7 @@ export async function bootstrapPageCore(
       page_id: pageId,
       en_baseline: {
         manual,
-        shared_page: sharedPage,
+        ...(isCloud ? { cloud_page: enSourcePage } : { shared_page: enSourcePage }),
         dev_commit: input.enSnapshot.provenance.devCommit,
         en_path: input.enSnapshot.provenance.enPath,
         manifest_path: input.enSnapshot.provenance.manifestPath,
@@ -1522,7 +1551,7 @@ export async function bootstrapPageCore(
     page_id: pageId,
     en_baseline: {
       manual,
-      shared_page: sharedPage,
+      ...(isCloud ? { cloud_page: enSourcePage } : { shared_page: enSourcePage }),
       dev_commit: input.enSnapshot.provenance.devCommit,
       en_path: input.enSnapshot.provenance.enPath,
       manifest_path: input.enSnapshot.provenance.manifestPath,
@@ -1574,7 +1603,9 @@ export async function bootstrapPageCore(
   // 10. Render bootstrap-report.md (with ZH-WP4 review-todos checklist)
   const reportMd = renderBootstrapReport({
     pageId,
-    sharedPage,
+    manual,
+    enSourceKind: isCloud ? 'cloud_page' : 'shared_page',
+    enSourcePage,
     mode,
     syncPolicy,
     enSnapshot: input.enSnapshot,
@@ -1592,7 +1623,7 @@ export async function bootstrapPageCore(
   return {
     output: {
       pageId,
-      sharedPage,
+      ...(isCloud ? { cloudPage: enSourcePage } : { sharedPage: enSourcePage }),
       pageConfig: parsedConfig.config,
       pageYamlText,
       sourceMd: finalSourceMd,
