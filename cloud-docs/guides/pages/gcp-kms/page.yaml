@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/cmek/gcp-kms
+  - manual: guides-byoc
+    path: tutorials/management/cmek/gcp-kms
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "MKAJwmebRiSsOrkgShUcaHS9nhe"
+  migrated_from_dev_sha: "420b3eb0820e9d200b764538303be83890062bc4"

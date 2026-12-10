@@ -122,3 +122,6 @@ allow:
   # Preserve engine-version compatibility wording on the Metrics Reference page.
   - 'Dedicated clusters with tiered storage and Milvus 2.6.x.'
   - 'BYOC clusters with tiered storage and Milvus 2.6.x.'
+  # Preserve the engine-version compatibility limitation on the CMEK page; the
+  # version names the engine, not the product.
+  - 'To enable CMEK on existing clusters compatible with Milvus v2.5.x, back up the data and restore it to a new cluster compatible with Milvus v2.6.x.'
