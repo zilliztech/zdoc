@@ -887,7 +887,8 @@
         "scripts/translation/apply-reconciliation-plan*",
         "scripts/generate-reconciliation-policy.js",
         "packages/docs-tooling/src/manuals/derive/reconciliationPolicy.ts",
-        "config/translation/reconciliation-policy.json"
+        "config/translation/reconciliation-policy.json",
+        "config/translation/reconciliation-policy-exceptions.json"
       ],
       "focusedTests": [
         "pnpm test:reconciliation-workflow"
