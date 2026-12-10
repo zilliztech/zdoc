@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "source": {
+    "id": "zillizcloud-provider",
+    "repository": "zilliztech/terraform-provider-zillizcloud",
+    "provider": "zillizcloud",
+    "release": {
+      "version": "0.6.47",
+      "tag": "v0.6.47",
+      "asset": {
+        "name": "terraform-provider-zillizcloud_0.6.47_SHA256SUMS",
+        "sha256": "ac90bdf611273a634c2045359f3519e20fb5d85197ca10fd618f6ce3f669dc65"
+      }
+    },
+    "pin": {
+      "commit": "9f67b4c80443b497c0604e6cdef4590930895bc2"
+    },
+    "trackedRef": "v0.6.47",
+    "lastVerifiedAt": "2026-12-10T10:02:00Z",
+    "provenance": {
+      "kind": "release-tag",
+      "ref": "zilliztech/terraform-provider-zillizcloud/releases/tag/v0.6.47"
+    }
+  }
+}

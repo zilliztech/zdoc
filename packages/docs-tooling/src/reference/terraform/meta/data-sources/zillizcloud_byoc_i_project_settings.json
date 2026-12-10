@@ -1,0 +1,521 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_byoc_i_project_settings",
+  "title": "zillizcloud_byoc_i_project_settings (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_byoc_i_project_settings",
+  "file": "data-sources/zillizcloud_byoc_i_project_settings.md",
+  "order": 25,
+  "summary": "BYOC-I Project Settings resource for managing project configurations.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "agent_bootstrap_required",
+      "type": "bool",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Whether the BYOC-I agent bootstrap VM should be created."
+    },
+    {
+      "name": "cloud_provider",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Cloud provider"
+    },
+    {
+      "name": "data_plane_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the data plane"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Settings identifier"
+    },
+    {
+      "name": "node_quotas",
+      "type": "object",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "core",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Fundamental VM configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "capacity_type",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Capacity type (ON_DEMAND or SPOT)"
+            },
+            {
+              "name": "desired_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Desired number of instances"
+            },
+            {
+              "name": "disk_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Disk size in GB"
+            },
+            {
+              "name": "instance_types",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Instance type"
+            },
+            {
+              "name": "max_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Maximum number of instances"
+            },
+            {
+              "name": "min_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Minimum number of instances"
+            }
+          ]
+        },
+        {
+          "name": "fundamental",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Fundamental VM configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "capacity_type",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Capacity type (ON_DEMAND or SPOT)"
+            },
+            {
+              "name": "desired_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Desired number of instances"
+            },
+            {
+              "name": "disk_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Disk size in GB"
+            },
+            {
+              "name": "instance_types",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Instance type"
+            },
+            {
+              "name": "max_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Maximum number of instances"
+            },
+            {
+              "name": "min_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Minimum number of instances"
+            }
+          ]
+        },
+        {
+          "name": "index",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Fundamental VM configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "capacity_type",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Capacity type (ON_DEMAND or SPOT)"
+            },
+            {
+              "name": "desired_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Desired number of instances"
+            },
+            {
+              "name": "disk_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Disk size in GB"
+            },
+            {
+              "name": "instance_types",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Instance type"
+            },
+            {
+              "name": "max_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Maximum number of instances"
+            },
+            {
+              "name": "min_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Minimum number of instances"
+            }
+          ]
+        },
+        {
+          "name": "search",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Fundamental VM configuration",
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "capacity_type",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Capacity type (ON_DEMAND or SPOT)"
+            },
+            {
+              "name": "desired_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Desired number of instances"
+            },
+            {
+              "name": "disk_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Disk size in GB"
+            },
+            {
+              "name": "instance_types",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Instance type"
+            },
+            {
+              "name": "max_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Maximum number of instances"
+            },
+            {
+              "name": "min_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "description": "Minimum number of instances"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "op_config",
+      "type": "object",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Operation configuration settings",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "agent_image_url",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Agent image URL"
+        },
+        {
+          "name": "token",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Operation token"
+        },
+        {
+          "name": "tunnel_client_image_url",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Tunnel client image URL. Empty when the data plane uses the legacy combined agent image."
+        }
+      ]
+    },
+    {
+      "name": "private_link_enabled",
+      "type": "bool",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Private link enabled"
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the project"
+    },
+    {
+      "name": "project_name",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The name of the project"
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "AWS region"
+    },
+    {
+      "name": "tiered_node_quota",
+      "type": "object",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Tiered storage node group quota. Null when tiered storage is not enabled.",
+      "nesting": "single",
+      "attributes": [
+        {
+          "name": "capacity_type",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Capacity type (ON_DEMAND or SPOT)"
+        },
+        {
+          "name": "desired_size",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Desired number of instances"
+        },
+        {
+          "name": "disk_size",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Disk size in GB"
+        },
+        {
+          "name": "instance_types",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Instance type"
+        },
+        {
+          "name": "max_size",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Maximum number of instances"
+        },
+        {
+          "name": "min_size",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "Minimum number of instances"
+        }
+      ]
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/data-sources/zillizcloud_byoc_i_project_settings.tf"
+  }
+}

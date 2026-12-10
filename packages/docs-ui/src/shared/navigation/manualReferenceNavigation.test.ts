@@ -19,6 +19,7 @@ describe('getManualReferenceNavigation', () => {
       ['cli', 'CLI'],
       ['rust', 'Rust SDK'],
       ['restful', 'REST API'],
+      ['terraform', 'Terraform Provider'],
     ]);
     expect(navigation.targets.find(target => target.kind === 'nodejs')).toMatchObject({
       landingHref: '/reference/nodejs',
@@ -40,7 +41,7 @@ describe('getManualReferenceNavigation', () => {
     expect(navigation.targets.map(target => target.label)).toContain('Node.js SDK');
   });
 
-  it('returns Chinese labels, shared back routes, and the same target order', () => {
+  it('returns Chinese labels, shared back routes, and the zh-published target order', () => {
     const navigation = getManualReferenceNavigation('zh-CN');
 
     expect(navigation.clientLibrariesLabel).toBe('客户端参考');

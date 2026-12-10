@@ -19,6 +19,7 @@ import {
 } from '../core/cloud-discovery'
 import { loadCloudParamLexicon } from '../core/cloud-param-lexicon'
 import { sdkRepositoryFor } from '../core/groups'
+import { parseCloudStateConfig } from '../core/cloud-state'
 
 /**
  * `shared-docs cloud-discover`: the manual-level shared-docs discovery entry point.
@@ -42,6 +43,8 @@ export interface CloudDiscoverOptions {
   sourceRepo?: string
   sourceRef?: string
   sourceTrack?: string
+  /** Scan only files under this checkout-relative subtree (monorepo SDKs, e.g. go's `client`). */
+  sourceSubpath?: string
   emitConfig?: boolean
   json?: boolean
 }
@@ -204,10 +207,16 @@ export async function runCloudDiscover(
   const repository = options.sourceRepository ?? sdkRepositoryFor(groupName) ?? ''
   let source: CloudDiscoverySource | undefined
   let sourceFiles: string[] = []
+  const sourceSubpath = options.sourceSubpath?.replace(/^\/+|\/+$/g, '')
   try {
     source = resolveSource(options, repository)
     if (source !== undefined) {
       sourceFiles = git(sourceRepo!, ['ls-tree', '-r', '--name-only', '-z', source.sha]).split('\0').filter(Boolean)
+      // A monorepo checkout is narrowed before the caps apply, so a subtree-sized SDK is not
+      // billed against a monorepo-sized file count.
+      if (sourceSubpath !== undefined && sourceSubpath !== '') {
+        sourceFiles = sourceFiles.filter(file => file === sourceSubpath || file.startsWith(`${sourceSubpath}/`))
+      }
     }
   } catch (error) {
     write(`cloud-discover: cannot read the SDK checkout: ${error instanceof Error ? error.message.split('\n')[0] : String(error)}\n`)
@@ -221,6 +230,16 @@ export async function runCloudDiscover(
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false
     throw error
   })
+
+  const stateText = await readFile(join(groupDir, 'cloud-state.yaml'), 'utf8').catch(error => {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined
+    throw error
+  })
+  const parsedState = parseCloudStateConfig(stateText, { file: 'shared-docs/' + groupName + '/cloud-state.yaml' })
+  if ('errors' in parsedState) {
+    for (const error of parsedState.errors) write(`${error.code}: ${error.message}\n`)
+    return 2
+  }
 
   // A new watcher must start before the files that introduced its surface. Pinning the scanned
   // head would make the first layer-2 refresh diff an empty range and wait for an unrelated
@@ -264,6 +283,7 @@ export async function runCloudDiscover(
     sourceFiles,
     sourceText: file => (source === undefined ? undefined : readAt(sourceRepo!, source.sha, file)),
     sourcePin,
+    cloudState: parsedState.state,
   }
   const report = discoverCloudSurfaces(input)
 

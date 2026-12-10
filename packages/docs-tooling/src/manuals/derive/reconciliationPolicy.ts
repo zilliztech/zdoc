@@ -55,7 +55,14 @@ function landingsReviewRule(preservedRoots: readonly string[]): PolicyRule {
 }
 
 export function generateReconciliationPolicyJson(): string {
-  const manuals = referenceManuals();
+  // English-only references (Terraform P0, localizedSites: []) never enter the
+  // translation/reconciliation surface, and the runtime TARGET_GROUPS whitelist
+  // in scripts/translation/reconciliation-policy.js validates each target's
+  // groups against an exact static list — so filtered manuals must not appear
+  // in this derivation at all.
+  const manuals = referenceManuals().filter(
+    (manual) => (manual.presentation!.localizedSites ?? ['zh-CN', 'ja-JP']).length > 0,
+  );
   const jaJp: Record<string, PolicyRule> = {
     guides: automaticRule([]),
   };

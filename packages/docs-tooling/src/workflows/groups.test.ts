@@ -71,12 +71,12 @@ describe('site-owned publication groups', () => {
         'generated/en/sidebars/python.sidebar.js',
       ],
     });
-    expect(listPublicationGroups('en')).toEqual(['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rest']);
-    expect(listPublicationGroups('zh-CN')).toEqual(['guides', 'onpremise', 'rest']);
+    expect(listPublicationGroups('en')).toEqual(['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform']);
+    expect(listPublicationGroups('zh-CN')).toEqual(['guides', 'cli', 'onpremise', 'rest']);
   });
 
   it('rejects Agent-produced Chinese Reference and Tools groups', () => {
-    for (const group of ['python', 'java', 'node', 'go', 'cli', 'reference']) {
+    for (const group of ['python', 'java', 'node', 'go', 'rust', 'cpp', 'terraform', 'reference']) {
       expect(() => resolvePublicationGroup('zh-CN', group)).toThrow(/Agent-produced Chinese Reference/i);
     }
     expect(() => resolvePublicationGroup('zh-CN', 'tools')).toThrow(/Agent-produced Chinese Tools/i);
@@ -137,7 +137,7 @@ describe('site-owned publication groups', () => {
     // Every other English group stays off the shared-source family.
     for (const group of listPublicationGroups('en')) {
       const workflow = resolvePublicationGroupWorkflow('en', group);
-      expect(workflow.checkpointPaths.includes(`generated/en/manifests/shared-manuals/${group}.json`)).toBe(group === 'node');
+      expect(workflow.checkpointPaths.includes(`generated/en/manifests/shared-manuals/${group}.json`)).toBe(['node', 'cpp', 'rust', 'go'].includes(group));
     }
   });
 

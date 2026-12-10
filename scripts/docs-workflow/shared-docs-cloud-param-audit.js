@@ -42,6 +42,12 @@
 //     --group node --source-repo <sdk-checkout> [--upstream-repo <docs-checkout>] \
 //     [--shared-docs shared-docs] [--out <dir>] [--json]
 //
+//   Prose-only emancipation (`--prose-only`): a manual-layout group without cloud-source.yaml
+//   is still audited for the 云页候选 table, over manual metadata, cloud content files and the
+//   upstream page bodies at `lock.yaml`'s pins. Everything that needs a declared surface
+//   (bindings, the anchor tables, the pinned-source T1 scan) degrades to absent with a stated
+//   reason in `report.degraded`, so an emancipated "no findings" is never an all-clear.
+//
 // `--source-repo` is required and has no fallback. The whole point is a pinned SDK tree: with
 // no checkout there is no anchor evidence, and a "no findings" report from a missing checkout
 // would be a false all-clear. `--upstream-repo` is optional: it is the docs checkout that holds
@@ -87,7 +93,7 @@ const MAX_LOCATIONS_PER_IDENTIFIER = 3
 const COOCCURRENCE_WINDOW = 3
 const MAX_PROPOSALS = 200
 
-const CLI_FLAGS = new Set(['group', 'source-repo', 'upstream-repo', 'shared-docs', 'out', 'json', 'help'])
+const CLI_FLAGS = new Set(['group', 'source-repo', 'upstream-repo', 'shared-docs', 'out', 'json', 'help', 'prose-only'])
 
 function usage() {
     return 'Usage: node scripts/docs-workflow/shared-docs-cloud-param-audit.js --group <name> --source-repo <sdk-checkout> [--upstream-repo <docs-checkout>] [--shared-docs <dir>] [--out <dir>] [--json]\n' +
@@ -96,7 +102,9 @@ function usage() {
         '                   Required: without a pinned tree the anchor evidence is unknowable.\n' +
         '  --upstream-repo  the docs checkout that holds manual.yaml\'s source.dir at the lock.yaml\n' +
         '                   pins. Required to classify a cloud-page candidate as an upstream page\n' +
-        '                   (transform/upstream edit) or a cloud-only page (registration).\n' +
+        '                   (transform/upstream edit) or a cloud-only page (registration).\n' +        '  --prose-only     audit a manual-layout group that has no cloud-source.yaml: candidate\n' +
+        '                   enumeration over metadata + cloud content + upstream page bodies; anchor\n' +
+        '                   tables and the pinned-source scan degrade to absent (report.degraded).\n' +
         '  --shared-docs    shared-docs root; defaults to <repository>/shared-docs.\n' +
         '  --out            artifact directory; defaults to a fresh directory under the OS temp root.\n' +
         '  --json           print the machine-readable report on stdout instead of the tables.\n' +
@@ -119,7 +127,7 @@ function parseArguments(argv) {
         if (!argument.startsWith('--')) fail(`${usage()}\nUnexpected argument: ${argument}`)
         const name = argument.slice(2)
         if (!CLI_FLAGS.has(name)) fail(`${usage()}\nUnknown option: --${name}`)
-        if (name === 'json' || name === 'help') {
+        if (name === 'json' || name === 'help' || name === 'prose-only') {
             options[name] = true
             continue
         }
@@ -167,7 +175,7 @@ const COMMENT_LINE = /^\s*(?:\/\/|\*|\/\*|#|--)/
  * for `Client/session.md` that description is exactly where `clusterid` is written. The
  * source of each corpus is reported so a finding is reproducible.
  */
-function pageProse({ groupDir, logical, entry, cloudFile }) {
+function pageProse({ groupDir, logical, entry, cloudFile, upstreamBody }) {
     const parts = []
     const sources = []
     if (entry && typeof entry.description === 'string' && entry.description.trim()) {
@@ -183,6 +191,13 @@ function pageProse({ groupDir, logical, entry, cloudFile }) {
         if (text !== undefined && text.trim()) {
             parts.push(text)
             sources.push('content')
+        }
+    }
+    if (typeof upstreamBody === 'function') {
+        const text = upstreamBody(logical)
+        if (typeof text === 'string' && text.trim()) {
+            parts.push(text)
+            sources.push('upstream-body@lock-next')
         }
     }
     return { text: parts.join('\n'), sources, logical }
@@ -286,40 +301,56 @@ async function runAudit(options) {
     if (!group) fail(`${usage()}\n--group is required`)
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(group)) fail(`${usage()}\n--group must be a lowercase slug: ${group}`)
     // No fallback on purpose: `--repo`/cwd would silently audit the docs checkout, where the
-    // SDK commits do not exist, and every anchor would read as dead.
-    if (!options['source-repo']) fail(`${usage()}\n--source-repo is required; the audit needs the pinned SDK checkout`)
-    const sourceRepo = path.resolve(options['source-repo'])
+    // SDK commits do not exist, and every anchor would read as dead. Prose-only mode is the
+    // one sanctioned exception: with no cloud-source.yaml there are no pins to probe and no
+    // anchors to check, so the SDK checkout is genuinely unused there.
+    const proseOnly = options['prose-only'] === true
+    let sourceRepo = null
+    if (!proseOnly) {
+        if (!options['source-repo']) fail(`${usage()}\n--source-repo is required; the audit needs the pinned SDK checkout`)
+        sourceRepo = path.resolve(options['source-repo'])
+    }
     const groupDir = path.join(sharedDocs, group)
-    for (const required of ['manual.yaml', 'cloud-source.yaml', 'cloud-source.lock.yaml']) {
+    for (const required of proseOnly ? ['manual.yaml'] : ['manual.yaml', 'cloud-source.yaml', 'cloud-source.lock.yaml']) {
         if (!fs.existsSync(path.join(groupDir, required))) {
-            fail(`${path.join(sharedDocs, group, required)} does not exist; ${group} is not a layer-2 cloud-pages group`)
+            fail(proseOnly
+                ? `${path.join(sharedDocs, group, required)} does not exist; ${group} is not a manual-layout group`
+                : `${path.join(sharedDocs, group, required)} does not exist; ${group} is not a layer-2 cloud-pages group`)
         }
     }
-    try {
-        git(sourceRepo, ['rev-parse', '--git-dir'])
-    } catch {
-        fail(`CLOUD_SOURCE_CHECKOUT_MISSING: --source-repo is not a Git checkout: ${sourceRepo}`)
+    if (!proseOnly) {
+        try {
+            git(sourceRepo, ['rev-parse', '--git-dir'])
+        } catch {
+            fail(`CLOUD_SOURCE_CHECKOUT_MISSING: --source-repo is not a Git checkout: ${sourceRepo}`)
+        }
     }
 
     const groupName = path.basename(groupDir)
-    const configText = readText(path.join(groupDir, 'cloud-source.yaml'))
-    const lockText = readText(path.join(groupDir, 'cloud-source.lock.yaml'))
+    const configText = proseOnly ? undefined : readText(path.join(groupDir, 'cloud-source.yaml'))
+    const lockText = proseOnly ? undefined : readText(path.join(groupDir, 'cloud-source.lock.yaml'))
     const manualText = readText(path.join(groupDir, 'manual.yaml'))
     const lexiconText = readText(path.join(REPOSITORY_ROOT, LEXICON_FILE))
 
-    const parsedConfig = parseCloudSourceConfig(configText, { file: `${groupName}/cloud-source.yaml` })
-    if ('errors' in parsedConfig) fail(errorsToMessage(parsedConfig.errors))
-    const config = parsedConfig.config
-    const parsedLock = parseCloudSourceLock(lockText, { file: `${groupName}/cloud-source.lock.yaml` })
-    if ('errors' in parsedLock) fail(errorsToMessage(parsedLock.errors))
-    const lock = parsedLock.lock
-    const shapeErrors = validateCloudSourceLockShape(config, lock, { file: `${groupName}/cloud-source.lock.yaml` })
-    if (shapeErrors.length) fail(errorsToMessage(shapeErrors))
+    let config = null
+    let lock = null
+    if (!proseOnly) {
+        const parsedConfig = parseCloudSourceConfig(configText, { file: `${groupName}/cloud-source.yaml` })
+        if ('errors' in parsedConfig) fail(errorsToMessage(parsedConfig.errors))
+        config = parsedConfig.config
+        const parsedLock = parseCloudSourceLock(lockText, { file: `${groupName}/cloud-source.lock.yaml` })
+        if ('errors' in parsedLock) fail(errorsToMessage(parsedLock.errors))
+        lock = parsedLock.lock
+        const shapeErrors = validateCloudSourceLockShape(config, lock, { file: `${groupName}/cloud-source.lock.yaml` })
+        if (shapeErrors.length) fail(errorsToMessage(shapeErrors))
+    }
     const parsedLexicon = loadCloudParamLexicon(lexiconText, { file: LEXICON_FILE })
     if ('errors' in parsedLexicon) fail(errorsToMessage(parsedLexicon.errors))
     const lexicon = parsedLexicon.lexicon
-    const anchorKeyErrors = validateCloudSourceAnchorKeys(config, new Set(lexicon.classByKey.keys()), { file: `${groupName}/cloud-source.yaml` })
-    if (anchorKeyErrors.length) fail(errorsToMessage(anchorKeyErrors))
+    if (!proseOnly) {
+        const anchorKeyErrors = validateCloudSourceAnchorKeys(config, new Set(lexicon.classByKey.keys()), { file: `${groupName}/cloud-source.yaml` })
+        if (anchorKeyErrors.length) fail(errorsToMessage(anchorKeyErrors))
+    }
     const manual = parseGroupManual(manualText, groupDir, [groupName])
 
     // The docs checkout is optional, but a given one must be a real Git checkout: silently
@@ -333,7 +364,7 @@ async function runAudit(options) {
         }
     }
 
-    const watches = resolveCloudSourceWatches(config)
+    const watches = proseOnly ? [] : resolveCloudSourceWatches(config)
     const cloudPages = manual.cloud_pages ?? {}
     const manualPages = [...new Set([
         ...Object.keys(manual.metadata ?? {}).filter(key => key.endsWith('.md')),
@@ -353,11 +384,29 @@ async function runAudit(options) {
     // -----------------------------------------------------------------------------------
     // Page inventory: run the lexicon over every manual page, cloud page or not.
     // -----------------------------------------------------------------------------------
+    // Prose-only: upstream page bodies join the corpus so an unconfigured group's candidates
+    // come from real page prose, not one-line metadata descriptions. Read at `lock.yaml`'s
+    // next pin — the newest published shape of the page.
+    let upstreamBody = null
+    if (proseOnly && upstreamRepo !== null) {
+        const manualLockText = readText(path.join(groupDir, 'lock.yaml'), { optional: true })
+        const manualLock = parseLock(manualLockText, { file: `${groupName}/lock.yaml` })
+        if (!('errors' in manualLock) && typeof manual.source?.dir === 'string' && manual.source.dir) {
+            upstreamBody = page => {
+                try {
+                    return fileAtPin(upstreamRepo, manualLock.lock.next, `${manual.source.dir}/${page}`)
+                } catch {
+                    return undefined
+                }
+            }
+        }
+    }
+
     const pageFindings = []
     for (const logical of manualPages) {
         const entry = manual.metadata?.[logical]
         const cloudFile = cloudPages[logical]?.file === undefined ? undefined : cloudPages[logical].file
-        const prose = pageProse({ groupDir, logical, entry, cloudFile })
+        const prose = pageProse({ groupDir, logical, entry, cloudFile, upstreamBody })
         const scan = scanCloudParamText(lexicon, prose.text)
         const classes = [...new Set(scan.hits.map(hit => hit.classKey))]
         pageFindings.push({
@@ -373,8 +422,10 @@ async function runAudit(options) {
 
     // -----------------------------------------------------------------------------------
     // Anchor gate: every declared anchor must exist at the pin (the lane's own gate).
+    // Prose-only mode has no declared surface, so the gate degrades to an empty list and the
+    // report says so.
     // -----------------------------------------------------------------------------------
-    const anchorPlans = planCloudSourceAnchorProbes(config)
+    const anchorPlans = proseOnly ? [] : planCloudSourceAnchorProbes(config)
     const anchors = []
     for (const plan of anchorPlans) {
         const key = semanticAnchorKey(plan.anchor)
@@ -402,7 +453,9 @@ async function runAudit(options) {
     // The OpenAPI names are only a T1 bonus signal; a missing fragment must not abort an
     // audit whose real job is the coverage inventory.
     let openApiNames = []
-    try {
+    if (proseOnly) {
+        openApiNames = []
+    } else try {
         const summary = await summarizeCloudSourceOpenApi(path.resolve(REPOSITORY_ROOT), config.rest_openapi_refs ?? [])
         const names = new Set()
         for (const fragment of summary) {
@@ -416,7 +469,20 @@ async function runAudit(options) {
     } catch {
         openApiNames = []
     }
-    const scan = scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
+    const emptyScan = {
+        proposals: [],
+        summary: {
+            scanned_files: 0,
+            skipped_files: 0,
+            scanned_bytes: 0,
+            limits: { max_files: MAX_SCAN_FILES, max_file_bytes: MAX_SCAN_FILE_BYTES, max_total_bytes: MAX_SCAN_TOTAL_BYTES },
+            truncated: false,
+            in_binding: 0,
+            out_of_binding: 0,
+            scopes: [],
+        },
+    }
+    const scan = proseOnly ? emptyScan : scanPinnedSources({ sourceRepo, lock, watches, lexicon, openApiNames })
 
     // -----------------------------------------------------------------------------------
     // The four tables.
@@ -425,7 +491,7 @@ async function runAudit(options) {
     const upstream = probeUpstreamPresence({ upstreamRepo, groupDir, manual, pages: manualPages })
     const excludedPages = excludedLogicals(manual, manualPages)
     const shouldBindNotBound = []
-    for (const finding of pageFindings) {
+    for (const finding of proseOnly ? [] : pageFindings) {
         if (!finding.registered_cloud_page) continue
         if (finding.bound === null) {
             shouldBindNotBound.push({
@@ -489,11 +555,24 @@ async function runAudit(options) {
         })
         .sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : 0))
 
+    const degraded = []
+    if (proseOnly) {
+        degraded.push('anchor tables are absent: prose-only mode has no cloud-source.yaml to declare or probe anchors')
+        degraded.push('the pinned-source T1 scan is absent: prose-only mode has no cloud-source.lock.yaml pins to scan')
+        if (upstreamRepo === null) {
+            degraded.push('upstream bodies and presence are unavailable without --upstream-repo; every candidate is classified unknown')
+        } else if (upstreamBody === null) {
+            degraded.push('upstream page bodies are unavailable: lock.yaml is unreadable or manual.yaml declares no source.dir')
+        }
+    }
+
     const report = {
         schema_version: 1,
         kind: 'shared-docs-cloud-param-audit',
         group: groupName,
         read_only: true,
+        mode: proseOnly ? 'prose-only' : 'full',
+        degraded,
         source_repo: sourceRepo,
         upstream: {
             repo: upstream.repo,
@@ -554,6 +633,7 @@ async function runAudit(options) {
             + ' (or its negative context) to the YAML with its trigger sample, and land it in a reviewed PR.',
         threshold: lexicon.discovery.threshold,
         scan: scan.summary,
+        ...(proseOnly ? { scan_skipped: 'prose-only mode: the pinned-source scan needs cloud-source.lock.yaml pins' } : {}),
         proposals: scan.proposals,
     }
 
@@ -567,16 +647,17 @@ async function runAudit(options) {
         catch (error) { if (error.code !== 'ENOENT') throw error }
         return sha256(names.map(name => `${name}\u0000${sha256(fs.readFileSync(path.join(directory, name)))}`).join('\n'))
     }
+    const hashOrEmpty = text => sha256(text ?? '')
     const inputs = () => ({
-        config: sha256(readText(path.join(groupDir, 'cloud-source.yaml'))),
-        lock: sha256(readText(path.join(groupDir, 'cloud-source.lock.yaml'))),
-        manual: sha256(readText(path.join(groupDir, 'manual.yaml'))),
-        lexicon: sha256(readText(path.join(REPOSITORY_ROOT, LEXICON_FILE))),
+        config: hashOrEmpty(readText(path.join(groupDir, 'cloud-source.yaml'), { optional: true })),
+        lock: hashOrEmpty(readText(path.join(groupDir, 'cloud-source.lock.yaml'), { optional: true })),
+        manual: hashOrEmpty(readText(path.join(groupDir, 'manual.yaml'))),
+        lexicon: hashOrEmpty(readText(path.join(REPOSITORY_ROOT, LEXICON_FILE))),
         content: contentHash(),
     })
     const before = {
-        config: sha256(configText), lock: sha256(lockText), manual: sha256(manualText),
-        lexicon: sha256(lexiconText), content: contentHash(),
+        config: hashOrEmpty(configText), lock: hashOrEmpty(lockText), manual: hashOrEmpty(manualText),
+        lexicon: hashOrEmpty(lexiconText), content: contentHash(),
     }
     const after = inputs()
     for (const key of Object.keys(before)) {
@@ -762,7 +843,12 @@ function suggestClass(lexicon, identifier) {
 function renderReport({ report, proposals }, outDir) {
     const lines = []
     lines.push(`# Cloud-parameter audit: ${report.group}`, '')
-    lines.push(`- Source checkout: \`${report.source_repo}\``)
+    if (report.mode === 'prose-only') {
+        lines.push('- Mode: `prose-only` (no cloud-source.yaml: candidate enumeration only)')
+        for (const note of report.degraded ?? []) lines.push(`  - degraded: ${note}`)
+    } else {
+        lines.push(`- Source checkout: \`${report.source_repo}\``)
+    }
     for (const [watcher, pin] of Object.entries(report.pins)) lines.push(`- Pin \`${watcher}\`: \`${pin}\``)
     lines.push(`- Lexicon: \`${report.lexicon.file}\` (${report.lexicon.classes.length} classes, threshold ${report.lexicon.threshold})`)
     lines.push(`- Manual pages scanned: ${report.counts.manual_pages} (${report.counts.registered_cloud_pages} registered cloud pages, ${report.counts.bound_pages} bound)`)

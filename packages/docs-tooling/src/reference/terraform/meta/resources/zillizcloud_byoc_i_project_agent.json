@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "resource",
+  "name": "zillizcloud_byoc_i_project_agent",
+  "title": "zillizcloud_byoc_i_project_agent (Resource)",
+  "slug": "/terraform/resources/zillizcloud_byoc_i_project_agent",
+  "file": "resources/zillizcloud_byoc_i_project_agent.md",
+  "order": 4,
+  "summary": "BYOC-I Project Agent resource for managing project agents.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "data_plane_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the data plane"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Agent identifier"
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the project"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The status of the BYOC agent"
+    },
+    {
+      "name": "wait_until_ready",
+      "type": "bool",
+      "required": false,
+      "optional": true,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Wait until the BYOC agent is ready"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "timeouts",
+      "block": true,
+      "type": "object",
+      "nesting": "single",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "",
+      "attributes": [
+        {
+          "name": "create",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours)."
+        }
+      ]
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/resources/zillizcloud_byoc_i_project_agent.tf"
+  }
+}

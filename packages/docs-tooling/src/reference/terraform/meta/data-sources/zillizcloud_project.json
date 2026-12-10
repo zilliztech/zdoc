@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_project",
+  "title": "zillizcloud_project (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_project",
+  "file": "data-sources/zillizcloud_project.md",
+  "order": 39,
+  "summary": "Returns a Zilliz Cloud project by ID or name. Use it to reference the default project or a specific project when creating clusters and other resources.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "create_time",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Project creation time returned by the project API."
+    },
+    {
+      "name": "created_at",
+      "type": "number",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Created At"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Project Identifier"
+    },
+    {
+      "name": "instance_count",
+      "type": "number",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Instance Count"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "optional": true,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": true,
+      "description": "Project Name"
+    },
+    {
+      "name": "org_type",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Organization type returned by the project API."
+    },
+    {
+      "name": "plan",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Project plan."
+    },
+    {
+      "name": "project_name",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Project Name"
+    },
+    {
+      "name": "region_ids",
+      "type": "set",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Region IDs bound to the project.",
+      "elementType": "string"
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/data-sources/zillizcloud_project.tf"
+  }
+}

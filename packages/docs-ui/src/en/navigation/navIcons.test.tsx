@@ -5,7 +5,7 @@ import {RustIcon} from '../../shared/icons/brands';
 import {referenceTargetKinds} from '../../shared/navigation/referenceTargets.generated';
 
 /** Icons the registry names differently from the reference kind. */
-const KIND_ICON_ALIASES: Record<string, string> = {cli: 'terminal', restful: 'rest'};
+const KIND_ICON_ALIASES: Record<string, string> = {cli: 'terminal', restful: 'rest', terraform: 'code'};
 
 describe('navIcons', () => {
   it('registers an icon for every reference target kind', () => {

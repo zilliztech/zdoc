@@ -1,0 +1,6 @@
+{
+  "data-source:zillizcloud_external_id": "Returns the external ID of the current Zilliz Cloud organization.",
+  "data-source:zillizcloud_gcp_service_account": "Returns the GCP service account associated with the current Zilliz Cloud organization.",
+  "data-source:zillizcloud_project": "Returns a Zilliz Cloud project by ID or name. Use it to reference the default project or a specific project when creating clusters and other resources.",
+  "resource:zillizcloud_backup_policy": "Manages automated backups for a Zilliz Cloud cluster, including backup frequency, retention period, and optional cross-region backup copies."
+}

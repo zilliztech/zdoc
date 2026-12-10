@@ -1,0 +1,10 @@
+schema_version: 1
+status: exited
+decided_at: '2026-12-08'
+reason: >-
+  rust left the layer-2 cloud-pages lane in #1945: the group's only cloud-owned page
+  identity (ConnectConfig) is claimed by an upstream page, and the build refuses the
+  collision (CONFIG_SLUG_DUPLICATE), so there is no registrable cloud-only surface to
+  draft today. Discovery keeps scanning this group; if a genuinely registrable
+  cloud-only surface appears, delete this file (or set status: adopted) to let the
+  discovery lane propose the surface again.

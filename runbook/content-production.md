@@ -178,6 +178,29 @@ Adding a manual changes global group ordering, sidebar sets, and FIFO cardinalit
    - **Grouped gate hygiene (`pnpm test:shared-docs`)**: do not run `git commit` or edit files in the worktree while the grouped gate is running (`Source identity changed during grouped gate`). Local 5s timeout flakes under heavy machine load can be confirmed serially; the CI grouped jobs are authoritative.
    - Local `pnpm build:en` / `pnpm build:zh-CN` on a `master` worktree validate static compilation only (missing dev-owned `rest-derivation.json` is expected outside `dev`).
 
+4. **Sync-candidate replay (required for pinned-fragment generator manuals, recommended for every new manual)**:
+
+   PR CI cannot catch the sync-only failure class: `master` ships no generated artifacts, and the sync workflow composes the `master`+`dev` candidate and materializes phase-1 publication outputs *before* its focused validation runs. Every tolerance keyed on "this file does not exist on this branch yet" inverts on the candidate, where phase 1 has just created the file. Replay the candidate in a throwaway worktree (real `pnpm install --frozen-lockfile`, never symlinked `node_modules` — see the worktree note in Phase 0):
+
+   ```bash
+   git worktree add .claude/worktrees/sync-replay origin/dev
+   cd .claude/worktrees/sync-replay && pnpm install --frozen-lockfile
+   git merge --no-edit <your-master-fix-branch>   # the exact master+fix merge candidate
+   pnpm docs-tooling publish-group --site en --group <manual> --stage fetch
+   pnpm docs-tooling publish-group --site en --group <manual> --stage validate
+   pnpm docs-tooling publish-group --site en --group <manual> --stage publish
+   git add -A content/en/reference/<manual> generated/en && git commit -m 'verify: stage phase-1 publication'
+   pnpm docs-tooling reference-manifest --source content/en/reference --target content/zh-CN/reference --source-commit HEAD --write
+   pnpm check:localization-input-inventory
+   pnpm docs-tooling validate-revision-inventory --site en
+   node --test scripts/docs-workflow/master-tooling-sync.test.js \
+     scripts/docs-workflow/regenerate-sync-candidate.test.js \
+     deploy/contracts/master-tooling-sync-workflow.test.mjs
+   git status --porcelain   # only contract-declared reconcile paths may appear
+   ```
+
+   The Terraform P0 rollout (2026-12-10) failed the post-merge sync three consecutive times on surfaces PR CI reported green; see troubleshooting rows 10–12 for each root cause and fix. Delete the throwaway worktree when done (`git worktree remove .claude/worktrees/sync-replay`).
+
 ---
 
 ### Phase 2: Rollout sequence to `dev` and production
@@ -252,7 +275,7 @@ Run `git fetch origin master dev` and verify on `origin/dev`:
 
 ### Troubleshooting index (lessons from the Rust greenfield rollout)
 
-All nine classes of failures below were fixed in `master` (#1593–#1650) and serve as a quick diagnostic reference if a regression or partial state recurs:
+All twelve classes of failures below were fixed in `master` (#1593–#1650 for the Rust rollout, #2144–#2147 for the Terraform P0 rollout) and serve as a quick diagnostic reference if a regression or partial state recurs:
 
 | # | Symptom | Root cause | Fix PR | Operational guidance |
 |---|---|---|---|---|
@@ -265,6 +288,9 @@ All nine classes of failures below were fixed in `master` (#1593–#1650) and se
 | 7 | First `translate:zh-CN-reference/<manual>` fails with `SDK/CLI completeness receipt target/group is invalid` | Hardcoded 6-group allowlists in `sdkCliCompletenessReceipt.js` and `reconciliation-policy.js` omitted new groups | #1637 | Derived from `workflowUnits.sdkCliGroupIds()` |
 | 8 | First Chinese reference publication throws `Unsupported Chinese Reference reconciliation group` or progress tracking returns `null` | Hardcoded `SIDEBARS_BY_GROUP` and job-name regex in translation reconciliation/progress scripts | #1646 | Derived from `referenceSidebarsByGroup()` and `sdkGroupIds()` |
 | 9 | New manual silently skipped by sidebar duplicate validation or translation deletion reconciliation (`manualForCandidate`) | Remaining hardcoded 5/6-group lists in `validate-generated-sidebars.js`, `reconciliation-policy.js`, `migrate-ja-publication-manifest.js`, and `schema.ts` | #1650 | All derived from `registry.ts` / `referenceOwnership.ts` / `workflowUnits.ts`; `validate-generated-sidebars` added to `test-matrix.json` |
+| 10 | `sync` candidate regeneration: `Reference reconciliation changed paths outside its candidate-derived set: generated/en/sidebars/<manual>.sidebar.js` | Two producers wrote the same sidebar: phase 1's generator emitted a richer landing item (Docusaurus translation `key`, categories-declared label) while phase 2's `reference-manifest` rebuilt the landing from scratch (dropped `key`, relabeled from frontmatter). Only fires on the sync candidate — `master` ships no generated artifacts, so PR CI stays green | #2144 | Generator landing items must be byte-stable under `normalizeLandingDocument` (it now preserves an existing landing item's label and `key`); replay phase 1 + `reference-manifest` on a `dev`+`master` merge candidate (Phase 1.4 step 4) before merging a generator manual |
+| 11 | `sync` focused candidate validation: `candidateDerivedPaths` deep-equal AssertionError in `deploy/contracts/master-tooling-sync-workflow.test.mjs` | The hardcoded pin list lagged the live contract: the new manual's paths went into `master-tooling-sync.json` but not the pin. The test reads the live contract, so it fails only where both change together — the PR skipped the contract selector union | #2146 | Run `pnpm test:for-change -- deploy/contracts/master-tooling-sync.json` for any contract path-list change; it maps to exactly this pin |
+| 12 | `sync` focused candidate validation: `Revision inventory path is missing: generated/en/manifests/lark-revisions/<manual>.json` | The candidate's phase-1 regeneration materialized the new manual's sidebar, defeating the "registered but not yet fetched" sidebar-absence tolerance; a pinned-fragment generator manual has no fetch unit and no receipt pipeline, so no revision inventory can exist on any branch | #2147 | `validate-revision-inventory` skips pinned-fragment source types (`sourceType === 'terraform'` in `cli-main.ts`); a new generator source type must extend that skip. Wire precedent: the CLI P2 cutover (#1765) kept a minimal fetch unit (`source/cli-zh-CN`) precisely so its inventory kept being produced |
 
 #### Field recovery notes
 

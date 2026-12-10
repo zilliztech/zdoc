@@ -14,6 +14,7 @@
     "generated/en/sidebars/python.sidebar.js",
     "generated/en/sidebars/restful.sidebar.js",
     "generated/en/sidebars/rust.sidebar.js",
+    "generated/en/sidebars/terraform.sidebar.js",
     "generated/zh-CN/sidebars/tools.sidebar.js",
     "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/architecture/best-practices/environment-isolation.md",
     "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/architecture/best-practices/multi-stage-reranking.md",

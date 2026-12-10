@@ -13,6 +13,7 @@ describe('reference presentation path-filters drift check', () => {
       'generated/en/sidebars/cli.sidebar.js',
       'generated/en/sidebars/rust.sidebar.js',
       'generated/en/sidebars/restful.sidebar.js',
+      'generated/en/sidebars/terraform.sidebar.js',
     ]);
   });
 

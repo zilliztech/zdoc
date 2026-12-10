@@ -19,6 +19,18 @@ that makes the answer visible to layer 2.
 - **Lexicon gaps**: identifiers the scanner does not classify yet, for a human to add to
   `packages/docs-tooling/src/shared-docs/core/cloud-param-lexicon.yaml` through a reviewed PR.
 
+### Exited groups and monorepo SDKs
+
+- A group holding `cloud-state.yaml` with `status: exited` is still scanned and reported, but its
+  config proposal is suppressed and the report carries the state file's recorded reason. Re-entry
+  is a human edit of that file (delete it or set `status: adopted`); the discovery lane never
+  re-proposes an exited group on its own.
+- A group whose SDK lives inside a monorepo is scanned through its subtree only:
+  `sdkSourceSubpathFor` names the subtree (`go` → `milvus-io/milvus`, subtree `client/`, because the
+  standalone `milvus-sdk-go` repository is deprecated), the discovery workflow sparse-checkouts just
+  that subtree, and the scan applies its caps to the subtree listing. Watchers written for such a
+  group carry monorepo-relative paths.
+
 The report is read-only. If a scan changes any of the group's files, the command fails; it writes
 only into `--out`.
 

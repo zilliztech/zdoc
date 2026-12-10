@@ -1,0 +1,6147 @@
+{
+  "schemaVersion": "1.0",
+  "provider": {
+    "name": "zillizcloud",
+    "attributes": [
+      {
+        "name": "api_key",
+        "type": "string",
+        "required": false,
+        "optional": true,
+        "computed": false,
+        "sensitive": true,
+        "deprecated": false
+      },
+      {
+        "name": "burst",
+        "type": "number",
+        "required": false,
+        "optional": true,
+        "computed": false,
+        "sensitive": false,
+        "deprecated": false
+      },
+      {
+        "name": "host_address",
+        "type": "string",
+        "required": false,
+        "optional": true,
+        "computed": false,
+        "sensitive": false,
+        "deprecated": false
+      },
+      {
+        "name": "qps",
+        "type": "number",
+        "required": false,
+        "optional": true,
+        "computed": false,
+        "sensitive": false,
+        "deprecated": false
+      },
+      {
+        "name": "region_id",
+        "type": "string",
+        "required": false,
+        "optional": true,
+        "computed": false,
+        "sensitive": false,
+        "deprecated": false
+      }
+    ]
+  },
+  "resources": {
+    "zillizcloud_alias": {
+      "attributes": [
+        {
+          "name": "alias_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "collection_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "db_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_backup_policy": {
+      "attributes": [
+        {
+          "name": "cluster_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cross_region_copies",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "region_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "retention_days",
+              "type": "number",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "frequency",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "retention_days",
+          "type": "number",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_byoc_i_project": {
+      "attributes": [
+        {
+          "name": "ali",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "account_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "ack_cluster_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "bucket_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "endpoint_id",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "maintenance_role_arn",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "node_role_arn",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "oidc_provider_arn",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "region",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "security_group_ids",
+              "type": "set",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "elementType": "string"
+            },
+            {
+              "name": "storage_role_arn",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "vpc_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "vswitch_ids",
+              "type": "set",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "elementType": "string"
+            },
+            {
+              "name": "zones",
+              "type": "set",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "elementType": "string"
+            }
+          ]
+        },
+        {
+          "name": "aws",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "cse",
+              "type": "object",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "aws_cse_role_arn",
+                  "type": "string",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "default_aws_cse_key_arn",
+                  "type": "string",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "external_id",
+                  "type": "string",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "network",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "security_group_ids",
+                  "type": "set",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "elementType": "string"
+                },
+                {
+                  "name": "subnet_ids",
+                  "type": "set",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "elementType": "string"
+                },
+                {
+                  "name": "vpc_endpoint_id",
+                  "type": "string",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "vpc_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "region",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "role_arn",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "cross_account",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "eks",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "storage",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "storage",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "bucket_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "azure",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "cse",
+              "type": "object",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "default_key_identifier",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "identity",
+                  "type": "object",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "nesting": "single",
+                  "attributes": [
+                    {
+                      "name": "client_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    },
+                    {
+                      "name": "principal_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    },
+                    {
+                      "name": "resource_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    }
+                  ]
+                },
+                {
+                  "name": "tenant_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "identity",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "kubelet",
+                  "type": "object",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "nesting": "single",
+                  "attributes": [
+                    {
+                      "name": "client_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    },
+                    {
+                      "name": "principal_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    },
+                    {
+                      "name": "resource_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    }
+                  ]
+                },
+                {
+                  "name": "maintenance",
+                  "type": "object",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "nesting": "single",
+                  "attributes": [
+                    {
+                      "name": "client_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    },
+                    {
+                      "name": "principal_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    },
+                    {
+                      "name": "resource_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    }
+                  ]
+                },
+                {
+                  "name": "storages",
+                  "type": "object",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "nesting": "set",
+                  "attributes": [
+                    {
+                      "name": "client_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    },
+                    {
+                      "name": "principal_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    },
+                    {
+                      "name": "resource_id",
+                      "type": "string",
+                      "required": true,
+                      "optional": false,
+                      "computed": false,
+                      "sensitive": false,
+                      "deprecated": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "network",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "nsg_ids",
+                  "type": "set",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "elementType": "string"
+                },
+                {
+                  "name": "private_endpoint_id",
+                  "type": "string",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "subnet_ids",
+                  "type": "set",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "elementType": "string"
+                },
+                {
+                  "name": "vnet_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "region",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "storage",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "container_name",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "storage_account_name",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "data_plane_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "ext_config",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "gcp",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "cse",
+              "type": "object",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "default_key_name",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "service_account_email",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "gke",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "cluster_name",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "zones",
+                  "type": "set",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "elementType": "string"
+                }
+              ]
+            },
+            {
+              "name": "identity",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "gke_node_sa",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "management_sa",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "storage_sa",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "network",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "lb_subnet_name",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "pod_subnet_name",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "primary_subnet_name",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "psc_endpoint_ip",
+                  "type": "string",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "service_subnet_name",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "vpc_name",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "project_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "region",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "storage",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "bucket_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "status",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ],
+      "blocks": [
+        {
+          "name": "timeouts",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "block": true,
+          "attributes": [
+            {
+              "name": "create",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "delete",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "update",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_byoc_i_project_agent": {
+      "attributes": [
+        {
+          "name": "data_plane_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "wait_until_ready",
+          "type": "bool",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ],
+      "blocks": [
+        {
+          "name": "timeouts",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "block": true,
+          "attributes": [
+            {
+              "name": "create",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_byoc_i_project_settings": {
+      "attributes": [
+        {
+          "name": "agent_bootstrap_required",
+          "type": "bool",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cloud_provider",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "data_plane_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "instances",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "arch",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "auto_scaling",
+              "type": "bool",
+              "required": false,
+              "optional": true,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "core",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "vm",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "fundamental",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "max_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "vm",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "index",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "max_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "vm",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "search",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "max_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "vm",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "node_quotas",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "core",
+              "type": "object",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "capacity_type",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "desired_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "disk_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "instance_types",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "max_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "fundamental",
+              "type": "object",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "capacity_type",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "desired_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "disk_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "instance_types",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "max_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "index",
+              "type": "object",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "capacity_type",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "desired_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "disk_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "instance_types",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "max_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "search",
+              "type": "object",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "capacity_type",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "desired_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "disk_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "instance_types",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "max_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "op_config",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "agent_image_url",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "token",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "tunnel_client_image_url",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "private_link_enabled",
+          "type": "bool",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "tiered_node_quota",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "capacity_type",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "desired_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "disk_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "instance_types",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "max_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "min_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_byoc_project": {
+      "attributes": [
+        {
+          "name": "aws",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "network",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "security_group_ids",
+                  "type": "set",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "elementType": "string"
+                },
+                {
+                  "name": "subnet_ids",
+                  "type": "set",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "elementType": "string"
+                },
+                {
+                  "name": "vpc_endpoint_id",
+                  "type": "string",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "vpc_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "region",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "role_arn",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "cross_account",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "eks",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "storage",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "storage",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "bucket_id",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "data_plane_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "instances",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "arch",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "auto_scaling",
+              "type": "bool",
+              "required": false,
+              "optional": true,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "core",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "vm",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "fundamental",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "max_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "vm",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "index",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "max_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "vm",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "search",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "max_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_count",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "vm",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ],
+      "blocks": [
+        {
+          "name": "timeouts",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "block": true,
+          "attributes": [
+            {
+              "name": "create",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "delete",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "update",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_cluster": {
+      "attributes": [
+        {
+          "name": "aws_cse_key_arn",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "bucket_info",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "bucket_name",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "prefix",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "cluster_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "create_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cu_settings",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "dynamic_scaling",
+              "type": "object",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min",
+                  "type": "number",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "schedule_scaling",
+              "type": "object",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "list",
+              "attributes": [
+                {
+                  "name": "cron",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "target",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "timezone",
+                  "type": "string",
+                  "required": false,
+                  "optional": true,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cu_size",
+          "type": "number",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cu_type",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "desired_status",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "labels",
+          "type": "map",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": "string"
+        },
+        {
+          "name": "load_balancer_security_groups",
+          "type": "set",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": true,
+          "elementType": "string"
+        },
+        {
+          "name": "milvus_version",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": true,
+          "deprecated": false
+        },
+        {
+          "name": "plan",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "private_link_address",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "public_address_enabled",
+          "type": "bool",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "replica",
+          "type": "number",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "replica_settings",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "dynamic_scaling",
+              "type": "object",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min",
+                  "type": "number",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "schedule_scaling",
+              "type": "object",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "list",
+              "attributes": [
+                {
+                  "name": "cron",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "target",
+                  "type": "number",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "timezone",
+                  "type": "string",
+                  "required": false,
+                  "optional": true,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "version",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "channel",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "milvus_version",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "name": "timeouts",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "block": true,
+          "attributes": [
+            {
+              "name": "create",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "update",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_cluster_load_balancer_security_groups": {
+      "attributes": [
+        {
+          "name": "cluster_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "security_group_ids",
+          "type": "set",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": "string"
+        }
+      ]
+    },
+    "zillizcloud_cluster_restore": {
+      "attributes": [
+        {
+          "name": "backup_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cluster_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "collection_status",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cu_size",
+          "type": "number",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "job_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "milvus_version",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": true,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "restore_status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "restore_version_policy",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "source_cluster_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "version",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "channel",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "milvus_version",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "name": "timeouts",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "block": true,
+          "attributes": [
+            {
+              "name": "create",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "delete",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "update",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_collection": {
+      "attributes": [
+        {
+          "name": "collection_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "db_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "params",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "consistency_level",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "mmap_enabled",
+              "type": "bool",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "ttl_seconds",
+              "type": "number",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "schema",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "auto_id",
+              "type": "bool",
+              "required": false,
+              "optional": true,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "enabled_dynamic_field",
+              "type": "bool",
+              "required": false,
+              "optional": true,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "fields",
+              "type": "object",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "list",
+              "attributes": [
+                {
+                  "name": "data_type",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "element_data_type",
+                  "type": "string",
+                  "required": false,
+                  "optional": true,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "element_type_params",
+                  "type": "map",
+                  "required": false,
+                  "optional": true,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false,
+                  "elementType": "string"
+                },
+                {
+                  "name": "field_name",
+                  "type": "string",
+                  "required": true,
+                  "optional": false,
+                  "computed": false,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "is_primary",
+                  "type": "bool",
+                  "required": false,
+                  "optional": true,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_database": {
+      "attributes": [
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "db_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "properties",
+          "type": "map",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": "string"
+        }
+      ]
+    },
+    "zillizcloud_global_cluster": {
+      "attributes": [
+        {
+          "name": "cluster",
+          "type": "object",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "cluster_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "cluster_name",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "region_id",
+              "type": "string",
+              "required": true,
+              "optional": false,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "role",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "create_job_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "create_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cu_size",
+          "type": "number",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cu_type",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "global_cluster_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": true,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_ids",
+          "type": "list",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": "string"
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_index": {
+      "attributes": [
+        {
+          "name": "collection_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "db_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "field_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "index_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "index_type",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "metric_type",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_on_demand_cluster": {
+      "attributes": [
+        {
+          "name": "auto_suspend",
+          "type": "number",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cluster_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "create_time",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "created_by",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cu_size",
+          "type": "number",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "max_query_node_cu",
+          "type": "number",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "max_query_node_replicas",
+          "type": "number",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "private_link",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "ready_replicas",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "replicas",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "ttl_seconds",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ],
+      "blocks": [
+        {
+          "name": "timeouts",
+          "type": "object",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "block": true,
+          "attributes": [
+            {
+              "name": "create",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "delete",
+              "type": "string",
+              "required": false,
+              "optional": true,
+              "computed": false,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_partitions": {
+      "attributes": [
+        {
+          "name": "collection_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "db_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "partition_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_private_endpoint": {
+      "attributes": [
+        {
+          "name": "cloud_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "endpoint_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "endpoint_service",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "endpoint_service_status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "endpoint_status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "gcp_project_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_private_endpoint_whitelist": {
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "outer_user_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_project": {
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "plan",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_ids",
+          "type": "set",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": "string"
+        }
+      ]
+    },
+    "zillizcloud_service_account": {
+      "attributes": [
+        {
+          "name": "create_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "created_by",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "creator_name",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "org_role_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_assignments",
+          "type": "map",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": {
+            "type": "set",
+            "elementType": "string"
+          }
+        },
+        {
+          "name": "project_role_ids",
+          "type": "set",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": "string"
+        },
+        {
+          "name": "project_scope",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "sync_pending",
+          "type": "bool",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_service_account_api_key": {
+      "attributes": [
+        {
+          "name": "create_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "created_by",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "creator_name",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "expire_days",
+          "type": "number",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "expire_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "secret",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": true,
+          "deprecated": false
+        },
+        {
+          "name": "service_account_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_user": {
+      "attributes": [
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": true,
+          "deprecated": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_user_role": {
+      "attributes": [
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "roles",
+          "type": "list",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": "string"
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_volume": {
+      "attributes": [
+        {
+          "name": "create_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "storage_integration_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "volume_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    }
+  },
+  "dataSources": {
+    "zillizcloud_aliases": {
+      "attributes": [
+        {
+          "name": "collection_name",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "db_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "items",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "alias_name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_byoc_i_project_settings": {
+      "attributes": [
+        {
+          "name": "agent_bootstrap_required",
+          "type": "bool",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cloud_provider",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "data_plane_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "node_quotas",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "core",
+              "type": "object",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "capacity_type",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "desired_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "disk_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "instance_types",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "max_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "fundamental",
+              "type": "object",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "capacity_type",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "desired_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "disk_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "instance_types",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "max_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "index",
+              "type": "object",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "capacity_type",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "desired_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "disk_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "instance_types",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "max_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            },
+            {
+              "name": "search",
+              "type": "object",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "single",
+              "attributes": [
+                {
+                  "name": "capacity_type",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "desired_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "disk_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "instance_types",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "max_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "min_size",
+                  "type": "number",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "op_config",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "agent_image_url",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "token",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "tunnel_client_image_url",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "private_link_enabled",
+          "type": "bool",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_name",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "tiered_node_quota",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "single",
+          "attributes": [
+            {
+              "name": "capacity_type",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "desired_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "disk_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "instance_types",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "max_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "min_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_byoc_vpc_endpoint_service": {
+      "attributes": [
+        {
+          "name": "cloud_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "endpoint_service",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_cloud_providers": {
+      "attributes": [
+        {
+          "name": "cloud_providers",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "cloud_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_cluster": {
+      "attributes": [
+        {
+          "name": "cluster_name",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cluster_type",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "create_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "cu_size",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "milvus_version",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "private_link_address",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "public_address_enabled",
+          "type": "bool",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_cluster_versions": {
+      "attributes": [
+        {
+          "name": "backup_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "regions",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "region_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "versions",
+              "type": "object",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "nesting": "list",
+              "attributes": [
+                {
+                  "name": "channel",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                },
+                {
+                  "name": "milvus_version",
+                  "type": "string",
+                  "required": false,
+                  "optional": false,
+                  "computed": true,
+                  "sensitive": false,
+                  "deprecated": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_clusters": {
+      "attributes": [
+        {
+          "name": "clusters",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "cluster_name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "cluster_type",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "connect_address",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "create_time",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "cu_size",
+              "type": "number",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "private_link_address",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "region_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_collections": {
+      "attributes": [
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "db_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "items",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "collection_name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_databases": {
+      "attributes": [
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "items",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "db_name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_external_id": {
+      "attributes": [
+        {
+          "name": "external_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_gcp_service_account": {
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "service_account",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_indexes": {
+      "attributes": [
+        {
+          "name": "collection_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "db_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "items",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "index_name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_partitions": {
+      "attributes": [
+        {
+          "name": "collection_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "db_name",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "items",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "partition_name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_private_endpoint_services": {
+      "attributes": [
+        {
+          "name": "current_page",
+          "type": "number",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "endpoint_services",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "cloud_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "endpoint_service",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "region_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "whitelist_required",
+              "type": "bool",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "page_size",
+          "type": "number",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "total_count",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_private_endpoints": {
+      "attributes": [
+        {
+          "name": "current_page",
+          "type": "number",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "endpoints",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "cloud_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "endpoint_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "endpoint_service",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "endpoint_service_status",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "endpoint_status",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "gcp_project_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "region_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "page_size",
+          "type": "number",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "total_count",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_project": {
+      "attributes": [
+        {
+          "name": "create_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "created_at",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "instance_count",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": true
+        },
+        {
+          "name": "org_type",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "plan",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_name",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "region_ids",
+          "type": "set",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": "string"
+        }
+      ]
+    },
+    "zillizcloud_regions": {
+      "attributes": [
+        {
+          "name": "cloud_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "items",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "api_base_url",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": true
+            },
+            {
+              "name": "cloud_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "domain",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "region_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "supported_cluster_types",
+              "type": "list",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "elementType": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_roles": {
+      "attributes": [
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "items",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "role_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "zillizcloud_service_account": {
+      "attributes": [
+        {
+          "name": "create_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "created_by",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "creator_name",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "org_role_id",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_assignments",
+          "type": "map",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": {
+            "type": "set",
+            "elementType": "string"
+          }
+        },
+        {
+          "name": "project_role_ids",
+          "type": "set",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "elementType": "string"
+        },
+        {
+          "name": "project_scope",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_service_account_api_key": {
+      "attributes": [
+        {
+          "name": "create_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "created_by",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "creator_name",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "expire_time",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "service_account_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_service_account_api_keys": {
+      "attributes": [
+        {
+          "name": "api_key_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "items",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "create_time",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "created_by",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "creator_name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "expire_time",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "service_account_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "service_account_id",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "total_count",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_service_accounts": {
+      "attributes": [
+        {
+          "name": "items",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "create_time",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "created_by",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "creator_name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "org_role_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "project_assignments",
+              "type": "map",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "elementType": {
+                "type": "set",
+                "elementType": "string"
+              }
+            },
+            {
+              "name": "project_role_ids",
+              "type": "set",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false,
+              "elementType": "string"
+            },
+            {
+              "name": "project_scope",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "service_account_id",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "optional": true,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "total_count",
+          "type": "number",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false
+        }
+      ]
+    },
+    "zillizcloud_users": {
+      "attributes": [
+        {
+          "name": "connect_address",
+          "type": "string",
+          "required": true,
+          "optional": false,
+          "computed": false,
+          "sensitive": false,
+          "deprecated": false
+        },
+        {
+          "name": "items",
+          "type": "object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "sensitive": false,
+          "deprecated": false,
+          "nesting": "list",
+          "attributes": [
+            {
+              "name": "user_id",
+              "type": "string",
+              "required": false,
+              "optional": false,
+              "computed": true,
+              "sensitive": false,
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

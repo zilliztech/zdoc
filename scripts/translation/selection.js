@@ -8,7 +8,15 @@ const {loadTypeScript} = require('../lib/load-typescript');
 // so a new manual only needs its groupOrder set in the registry to enter the
 // translation pipeline (instead of hand-editing this list).
 const {sourcePublicationGroups} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts');
+const {manualLocalizedSites} = loadTypeScript('../../packages/docs-tooling/src/manuals/registry.ts');
 const GROUPS = sourcePublicationGroups();
+
+// English-only references (localizedSites: []) never enter the translation
+// pipeline, so their locales resolve to no targets and comma lists must
+// reject them exactly like the spec-generated rest/cli groups.
+function hasLocalizedSite(group, locale) {
+  return group === 'guides' || manualLocalizedSites(group).includes(locale);
+}
 
 function selectionItem(locale, group, order) {
   return {
@@ -22,15 +30,17 @@ function selectionItem(locale, group, order) {
 }
 
 function targetsFor(group, locale) {
-  if (locale === 'ja-JP') return ['rest', 'cli'].includes(group) ? [] : ['ja-JP'];
+  if (locale === 'ja-JP') return ['rest', 'cli'].includes(group) || !hasLocalizedSite(group, 'ja-JP') ? [] : ['ja-JP'];
   if (locale === 'zh-CN') {
     if (group === 'reference-landings') return ['zh-CN'];
     if (['rest', 'cli'].includes(group)) return [];
+    if (!hasLocalizedSite(group, 'zh-CN')) return [];
     return group === 'guides' ? [] : ['zh-CN'];
   }
   if (locale === 'all') {
     if (group === 'reference-landings') return ['ja-JP', 'zh-CN'];
     if (['rest', 'cli'].includes(group)) return [];
+    if (!hasLocalizedSite(group, 'zh-CN')) return [];
     return group === 'guides' ? ['ja-JP'] : ['ja-JP', 'zh-CN'];
   }
   throw new Error(`Unsupported translation locale: ${locale}`);
@@ -49,7 +59,7 @@ function buildTranslationSelection({locale, group}) {
     // Comma lists are dispatch-group sets for budgeted producer runs; the
     // landings-only selector stays a single-token form, matching the manual
     // handoff builder which rejects landings inside comma lists.
-    if (requested.size === 0 || [...requested].some(token => !GROUPS.includes(token) || ['rest', 'cli'].includes(token))) {
+    if (requested.size === 0 || [...requested].some(token => !GROUPS.includes(token) || ['rest', 'cli'].includes(token) || (token !== 'guides' && !hasLocalizedSite(token, 'zh-CN')))) {
       throw new Error(`Unsupported translation selection: ${locale}/${group}`);
     }
     groups = GROUPS.filter(candidate => requested.has(candidate));

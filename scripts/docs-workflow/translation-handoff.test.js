@@ -21,7 +21,12 @@ const {
 const {buildTranslationSelection} = require('../translation/selection');
 const {loadTypeScript} = require('../lib/load-typescript');
 const {sourcePublicationGroups} = loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts');
-const ALL_SOURCE_GROUPS = [...sourcePublicationGroups()].filter(group => group !== 'rest');
+// Derive from the 'all' selection so the fixture can never drift from the
+// canonical translation units (spec-generated rest/cli and English-only
+// terraform produce none).
+const ALL_SOURCE_GROUPS = [
+  ...new Set(buildTranslationSelection({locale: 'all', group: 'all'}).map(unit => unit.sourceGroup)),
+];
 
 const SHA_A = 'a'.repeat(40);
 const SHA_B = 'b'.repeat(40);
@@ -240,7 +245,7 @@ test('binds every all-group unit to its own dev baseline and checkpoint', () => 
   }
 });
 
-test('canonical all-group handoff excludes both Japanese and Chinese REST', () => {
+test('canonical all-group handoff excludes both Japanese and Chinese REST and the English-only Terraform', () => {
   const groups = ALL_SOURCE_GROUPS;
   const sourcePublications = Object.fromEntries(groups.map((group, index) => [
     group,
@@ -249,7 +254,11 @@ test('canonical all-group handoff excludes both Japanese and Chinese REST', () =
   const value = buildTranslationHandoff({
     locale: 'all', group: 'all', toolingSha: SHA_A, targetBranch: 'dev', targetBaselineSha: SHA_D, sourcePublications,
   });
-  assert.deepEqual(value.units.map(unit => `${unit.target}/${unit.group}`).filter(identity => identity.includes('/rest')), []);
+  assert.deepEqual(value.units.map(unit => `${unit.target}/${unit.group}`).filter(identity => identity.includes('/rest') || identity.endsWith('/terraform')), []);
+  assert.throws(() => buildTranslationHandoff({
+    locale: 'all', group: 'all', toolingSha: SHA_A, targetBranch: 'dev', targetBaselineSha: SHA_D,
+    sourcePublications: {...Object.fromEntries(groups.map((group, index) => [group, publication(String(index + 1).repeat(40), String(index + 2).repeat(40))])), terraform: publication()},
+  }), /unexpected source publication for terraform/i);
   assert.throws(() => buildTranslationHandoff({
     locale: 'ja-JP', group: 'rest', toolingSha: SHA_A, targetBranch: 'dev', targetBaselineSha: SHA_D,
     sourcePublications: {rest: publication()},
@@ -271,14 +280,16 @@ test('rejects incomplete, malformed, unexpected, and noncanonical publication id
     toolingSha: SHA_A,
     targetBranch: 'dev',
     targetBaselineSha: SHA_D,
+    // Exactly the canonical 'all' groups, deliberately misordered, so the
+    // unexpected/missing checks pass and the canonical-order error fires.
     sourcePublications: {
-      python: publication(),
-      guides: publication(),
       java: publication(),
+      guides: publication(),
+      rust: publication(),
+      python: publication(),
+      cpp: publication(),
       node: publication(),
       go: publication(),
-      cli: publication(),
-      cpp: publication(),
     },
   }), /source publications.*canonical order/i);
 });

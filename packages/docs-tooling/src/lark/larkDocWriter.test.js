@@ -130,7 +130,7 @@ function testExampleHttpUrlsPreservesRawExampleUrls() {
 
 function testExampleHttpUrlsSkipsInlineCodeSpans() {
   const writer = createWriter([]);
-  const markdown = '`https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com`';
+  const markdown = '`https://{cluster-id}.serverless.{region}.cloud.zilliz.com`';
   const result = writer.__example_http_urls(markdown);
 
   assert.equal(result, markdown);
@@ -488,7 +488,7 @@ async function testCalloutPreservesMarkdownBody() {
       textRun(' with the cluster endpoint.'),
     ], ['free', 'dedicated']),
     bulletBlock('free', 'managed', [textRun('Free & Serverless', { bold: true })], ['free-url']),
-    textBlock('free-url', 'free', [textRun('https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com', { inline_code: true })]),
+    textBlock('free-url', 'free', [textRun('https://{cluster-id}.serverless.{region}.cloud.zilliz.com', { inline_code: true })]),
     bulletBlock('dedicated', 'managed', [textRun('Dedicated', { bold: true })], ['dedicated-url']),
     textBlock('dedicated-url', 'dedicated', [textRun('https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530', { inline_code: true })]),
     bulletBlock('external', 'callout', [
@@ -504,7 +504,7 @@ async function testCalloutPreservesMarkdownBody() {
   assert.match(markdown, /<Admonition type="info" title="Notes">/);
   assert.match(markdown, /- For a managed collection in serving clusters, please create \*\*MilvusClient\*\* with the cluster endpoint\./);
   assert.match(markdown, /    - \*\*Free & Serverless\*\*/);
-  assert.match(markdown, /        `https:\/\/\{cluster-id\}\.serverless\.\{region\}\.vectordb\.zillizcloud\.com`/);
+  assert.match(markdown, /        `https:\/\/\{cluster-id\}\.serverless\.\{region\}\.cloud\.zilliz\.com`/);
   assert.doesNotMatch(markdown, /<ul>|<li>|<p>/);
 
   await assertMdxCompiles(markdown);
@@ -563,7 +563,7 @@ async function testQuotePreservesMarkdownBody() {
     textBlock('intro', 'quote', [textRun('Use the matching endpoint for your deployment type.')]),
     bulletBlock('managed', 'quote', [textRun('Serving clusters')], ['free']),
     bulletBlock('free', 'managed', [textRun('Free & Serverless', { bold: true })], ['free-url']),
-    textBlock('free-url', 'free', [textRun('https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com', { inline_code: true })]),
+    textBlock('free-url', 'free', [textRun('https://{cluster-id}.serverless.{region}.cloud.zilliz.com', { inline_code: true })]),
   ];
 
   const markdown = await createWriter(blocks).__quote(quote, 0);
@@ -571,7 +571,7 @@ async function testQuotePreservesMarkdownBody() {
   assert.match(markdown, /<Admonition type="info" title="Notes">/);
   assert.match(markdown, /- Serving clusters/);
   assert.match(markdown, /    - \*\*Free & Serverless\*\*/);
-  assert.match(markdown, /        `https:\/\/\{cluster-id\}\.serverless\.\{region\}\.vectordb\.zillizcloud\.com`/);
+  assert.match(markdown, /        `https:\/\/\{cluster-id\}\.serverless\.\{region\}\.cloud\.zilliz\.com`/);
   assert.doesNotMatch(markdown, /<ul>|<li>|<p>/);
 
   await assertMdxCompiles(markdown);

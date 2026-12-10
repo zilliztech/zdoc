@@ -1,4 +1,4 @@
-import {existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
@@ -26,6 +26,14 @@ function referenceSidebarNames(): string[] {
     .slice()
     .sort((left, right) => left.presentation.navOrder.en - right.presentation.navOrder.en)
     .map(manual => manual.presentation.sidebar);
+}
+
+// English-only references (Terraform P0) declare no zh-CN publication, so the
+// zh derivation must not expect a sidebar for them.
+function zhReferenceSidebarNames(): string[] {
+  return referenceSidebarNames().filter(sidebar => manualRegistry
+    .find(manual => manual.presentation?.sidebar === sidebar)
+    ?.publications['zh-CN']?.enabled === true);
 }
 
 function seedSidebar(repositoryRoot: string, sidebar: string): void {
@@ -117,7 +125,8 @@ describe('Chinese Reference sidebar derivation', () => {
       // (dev-owned, produced by the fetch pipeline) has no checked-in sidebars to
       // verify — skip it, mirroring validate-reference's tolerance.
       if (!existsSync(path.join(repositoryRoot, `generated/en/sidebars/${target.sidebar}.sidebar.js`))) continue;
-      for (const locale of ['en', 'zh-CN']) {
+      const locales = target.sidebar === 'terraform' ? ['en'] : ['en', 'zh-CN'];
+      for (const locale of locales) {
         const sidebarPath = path.join(repositoryRoot, `generated/${locale}/sidebars/${target.sidebar}.sidebar.js`);
         delete require.cache[require.resolve(sidebarPath)];
         const sidebar = require(sidebarPath) as unknown;
@@ -158,7 +167,7 @@ describe('Chinese Reference sidebar derivation', () => {
 
     const entries = deriveZhCnReferenceSidebarEntries(repositoryRoot);
 
-    expect(entries.map(([relativePath]) => relativePath)).toEqual(sidebars.map(
+    expect(entries.map(([relativePath]) => relativePath)).toEqual(zhReferenceSidebarNames().map(
       sidebar => `generated/zh-CN/sidebars/${sidebar}.sidebar.js`,
     ));
     for (const [relativePath, contents] of entries) {
@@ -179,7 +188,7 @@ describe('Chinese Reference sidebar derivation', () => {
 
     const entries = deriveZhCnReferenceSidebarEntries(repositoryRoot);
 
-    const published = sidebars.filter(sidebar => sidebar !== unpublished);
+    const published = zhReferenceSidebarNames().filter(sidebar => sidebar !== unpublished);
     expect(entries.map(([relativePath]) => relativePath)).toEqual(published.map(
       sidebar => `generated/zh-CN/sidebars/${sidebar}.sidebar.js`,
     ));
@@ -211,7 +220,7 @@ describe('Chinese Reference sidebar derivation', () => {
 
     const entries = deriveReferenceSidebarPublicationEntries(repositoryRoot);
 
-    const published = sidebars.filter(sidebar => sidebar !== unpublished);
+    const published = zhReferenceSidebarNames().filter(sidebar => sidebar !== unpublished);
     expect(entries.map(([relativePath]) => relativePath)).toEqual([
       ...published.map(sidebar => `generated/en/sidebars/${sidebar}.sidebar.js`),
       ...published.map(sidebar => `generated/zh-CN/sidebars/${sidebar}.sidebar.js`),
@@ -223,5 +232,39 @@ describe('Chinese Reference sidebar derivation', () => {
       const sidebar = path.basename(relativePath, '.sidebar.js');
       expect(contents).toContain(`api/${sidebar}/${sidebar}/${sidebar}`);
     }
+  });
+
+  it('keeps a generator-owned landing item byte-identical when re-deriving publication entries', () => {
+    const repositoryRoot = fixture();
+    const sidebars = referenceSidebarNames();
+    const keyed = sidebars[0];
+    write(repositoryRoot, 'config/reference-navigation.json', JSON.stringify({
+      targets: sidebars.map(sidebar => ({sidebar, landingPage: `api/${sidebar}/${sidebar}/${sidebar}.md`})),
+    }));
+    for (const sidebar of sidebars) {
+      write(repositoryRoot, `content/en/reference/api/${sidebar}/${sidebar}/${sidebar}.md`, [
+        '---',
+        `sidebar_label: ${sidebar} overview`,
+        '---',
+        `# ${sidebar}`,
+        '',
+      ].join('\n'));
+      if (zhReferenceSidebarNames().includes(sidebar)) {
+        write(repositoryRoot, `content/zh-CN/reference/api/${sidebar}/${sidebar}/${sidebar}.md`, `# ${sidebar} 概览\n`);
+      }
+      // The Terraform generator owns its landing label and adds the Docusaurus
+      // translation `key`; the reference-manifest reconciliation must write the
+      // sidebar back byte-identically, or every sync candidate regeneration
+      // sees the English sidebar change outside the reconcile-derived set.
+      const landingItem = sidebar === keyed
+        ? {type: 'doc', id: `api/${sidebar}/${sidebar}/${sidebar}`, label: `${sidebar} provider`, key: `doc:api/${sidebar}/${sidebar}/${sidebar}`}
+        : {type: 'doc', id: `api/${sidebar}/${sidebar}/${sidebar}`, label: `${sidebar} overview`};
+      write(repositoryRoot, `generated/en/sidebars/${sidebar}.sidebar.js`, `module.exports = ${JSON.stringify([landingItem], null, 2)}\n`);
+    }
+
+    const entries = deriveReferenceSidebarPublicationEntries(repositoryRoot);
+    const seeded = readFileSync(path.join(repositoryRoot, `generated/en/sidebars/${keyed}.sidebar.js`), 'utf8');
+    expect(entries.find(([relativePath]) => relativePath === `generated/en/sidebars/${keyed}.sidebar.js`))
+      .toEqual([`generated/en/sidebars/${keyed}.sidebar.js`, seeded]);
   });
 });

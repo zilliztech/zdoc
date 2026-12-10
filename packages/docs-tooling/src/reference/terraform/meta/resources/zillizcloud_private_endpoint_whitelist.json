@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "resource",
+  "name": "zillizcloud_private_endpoint_whitelist",
+  "title": "zillizcloud_private_endpoint_whitelist (Resource)",
+  "slug": "/terraform/resources/zillizcloud_private_endpoint_whitelist",
+  "file": "resources/zillizcloud_private_endpoint_whitelist.md",
+  "order": 17,
+  "summary": "Adds an external cloud account to the private link endpoint whitelist.\nLimitations:\nThe upstream API only supports adding whitelist entries; there is no list or delete API.Read is a no-op — drift cannot be detected.Destroy is a no-op — the whitelist entry is not removed from Zilliz Cloud; only from Terraform state.Because the resource ID is set to project_id, at most one whitelist resource may be declared per project.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": ""
+    },
+    {
+      "name": "outer_user_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "External cloud account identifier (Azure Subscription ID, Alibaba/Tencent/Huawei Account ID)."
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Project ID. Also serves as the resource ID."
+    },
+    {
+      "name": "region_id",
+      "type": "string",
+      "required": true,
+      "optional": false,
+      "computed": false,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "Cloud region ID."
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/resources/zillizcloud_private_endpoint_whitelist.tf"
+  }
+}

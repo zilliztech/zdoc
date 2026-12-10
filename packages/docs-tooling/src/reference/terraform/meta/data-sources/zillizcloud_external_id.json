@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "data-source",
+  "name": "zillizcloud_external_id",
+  "title": "zillizcloud_external_id (Data Source)",
+  "slug": "/terraform/data-sources/zillizcloud_external_id",
+  "file": "data-sources/zillizcloud_external_id.md",
+  "order": 33,
+  "summary": "Returns the external ID of the current Zilliz Cloud organization.",
+  "lifecycle": {
+    "beta": false,
+    "addedSince": false
+  },
+  "attributes": [
+    {
+      "name": "external_id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The external ID."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "optional": false,
+      "computed": true,
+      "sensitive": false,
+      "deprecated": false,
+      "description": "The ID of the external ID."
+    }
+  ],
+  "example": {
+    "language": "terraform",
+    "file": "examples/data-sources/zillizcloud_external_id.tf"
+  }
+}

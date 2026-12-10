@@ -1,0 +1,78 @@
+---
+title: "zillizcloud_service_account (Resource) | Cloud"
+slug: /terraform/resources/zillizcloud_service_account
+sidebar_label: "zillizcloud_service_account"
+beta: false
+added_since: false
+last_modified: false
+deprecate_since: false
+description: "Manages an organization or project-local Service Account, including all its roles and project assignments. Creating an organization account requires exactly one of org_role_id or project_assignments. Omit both on an existing account to preserve its access. Project-local accounts use project_scope and optional project_role_ids. Delete all associated API keys before deleting the account. A disabled account must be enabled before editing metadata or permissions; use a separate apply to enable it before creating or updating keys. | Cloud"
+sidebar_position: 19
+displayed_sidebar: terraformSidebar
+---
+
+# zillizcloud_service_account (Resource)
+
+Manages an organization or project-local Service Account, including all its roles and project assignments. Creating an organization account requires exactly one of org_role_id or project_assignments. Omit both on an existing account to preserve its access. Project-local accounts use project_scope and optional project_role_ids. Delete all associated API keys before deleting the account. A disabled account must be enabled before editing metadata or permissions; use a separate apply to enable it before creating or updating keys.
+
+## Example Usage\{#example-usage}
+
+```terraform
+# Organization account with project access.
+resource "zillizcloud_service_account" "ingestion" {
+  name        = "ingestion-service"
+  description = "Production ingestion"
+  project_assignments = {
+    "proj-a" = ["r-project-writer"]
+    "proj-b" = []
+  }
+}
+
+# Organization account with one predefined organization role.
+resource "zillizcloud_service_account" "organization" {
+  name        = "billing-automation"
+  org_role_id = "r-billing-admin"
+}
+
+# Project-local account. Its owning project cannot be changed in place.
+resource "zillizcloud_service_account" "project" {
+  name             = "project-automation"
+  project_scope    = "proj-a"
+  project_role_ids = ["r-project-writer"]
+}
+```
+
+## Schema\{#schema}
+
+- `create_time` (String) **Read-only**
+    Creation time in UTC ISO 8601 format.
+- `created_by` (String) **Read-only**
+    Creator email or API key ID.
+- `creator_name` (String) **Read-only**
+    Creator display name.
+- `description` (String)
+    Description. An empty string clears it.
+- `id` (String) **Read-only**
+    Service Account ID.
+- `name` (String) **Required**
+    Unique account name, 1–128 characters, without leading or trailing whitespace.
+- `org_role_id` (String)
+    Predefined Billing Admin or Org Owner role ID. Mutually exclusive with project_assignments and project_scope. To clear all access, omit this field and set project_assignments = \{\}.
+- `project_assignments` (Map of Set of String)
+    Complete map of project IDs to sets of project role IDs for an organization account. Use an empty set to assign a project without roles, or \{\} for no assignments. Removing a map entry unassigns that project. Mutually exclusive with org_role_id and project_scope.
+- `project_role_ids` (Set of String)
+    Complete role ID set in project_scope for a project-local account. Omitting this field preserves existing roles or grants none on creation. Use [] to clear roles.
+- `project_scope` (String)
+    Owning project ID for a project-local account. Omit for an organization account. Changes replace the account.
+- `status` (String)
+    Account status: active or disable. New accounts must be active; disable an existing account in a subsequent apply. Disabling makes all associated keys unusable.
+- `sync_pending` (Boolean) **Read-only**
+    Whether a failed status or permission write still needs synchronization. A subsequent apply retries the pending operation.
+
+## Import\{#import}
+
+Import is supported using the following syntax:
+
+```shell
+terraform import zillizcloud_service_account.ingestion sa-example
+```

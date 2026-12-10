@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "landing": {
+    "documentId": "terraform/index",
+    "labels": {
+      "en": "zillizcloud Provider",
+      "zh-CN": "zillizcloud Provider"
+    }
+  },
+  "categories": [
+    {
+      "dir": "resources",
+      "labels": {
+        "en": "Resources",
+        "zh-CN": "资源"
+      }
+    },
+    {
+      "dir": "data-sources",
+      "labels": {
+        "en": "Data Sources",
+        "zh-CN": "数据源"
+      }
+    }
+  ]
+}
