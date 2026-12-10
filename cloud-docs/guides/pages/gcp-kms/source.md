@@ -5,15 +5,12 @@ description: "Google Cloud Key Management Service (KMS) is a Google Cloud-manage
 
 # Google Cloud KMS
 
-<NextChannel action="exclude">
-
 <FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
 
-This feature is available in AWS and Google Cloud. It is not available on Microsoft Azure.
+This feature is available in AWS, Google Cloud, and Microsoft Azure.
 
 </FeatureNote>
 
-</NextChannel>
 
 Google Cloud Key Management Service (KMS) is a Google Cloud-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data.
 

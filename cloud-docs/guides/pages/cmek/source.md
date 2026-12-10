@@ -7,7 +7,7 @@ description: "Zilliz Cloud encrypts data at rest on disk/object storage using th
 
 <FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
 
-This feature is available in AWS and Google Cloud. It is not available on Microsoft Azure.
+This feature is available in AWS, Google Cloud, and Microsoft Azure.
 
 </FeatureNote>
 
@@ -53,7 +53,7 @@ All data-related files stored in the following locations are encrypted:
 
 <Admonition type="info" title="Notes">
 
-Currently, CMEK is available only in AWS regions. For other regions, please [contact us](https://support.zilliz.com/hc/en-us).
+Currently, CMEK is available in AWS, Google Cloud, and Microsoft Azure regions. For other regions, please [contact us](https://support.zilliz.com/hc/en-us).
 
 </Admonition>
 

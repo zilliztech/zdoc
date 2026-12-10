@@ -5,6 +5,12 @@ description: "Microsoft Azure Key Vault Service is a Microsoft Azure-managed ser
 
 # Microsoft Azure KMS
 
+<FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
+
+This feature is available in AWS, Google Cloud, and Microsoft Azure.
+
+</FeatureNote>
+
 Microsoft Azure Key Vault Service is a Microsoft Azure-managed service that makes it easy for you to create and control the keys used to encrypt and sign your data.
 
 ## Overview
