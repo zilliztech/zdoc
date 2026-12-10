@@ -149,6 +149,11 @@ export const ZH_CN_ENDPOINT_HOST_RULE = rule(
     [CURRENT_SERVERLESS_ENDPOINT_HOST, 'https://$1.serverless.$2.cloud.zilliz.com.cn'],
     [legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.(vectordb-[a-z0-9]+)\.zillizcloud\.com(?:\.cn)?`), 'https://$1.$2.$3.zilliz.com.cn'],
     [legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.(${REGION_LABEL})\.zillizcloud\.com(?:\.cn)?`), 'https://$1.$2.vectordb.zilliz.com.cn'],
+    // The Python SDK documents project endpoints with the api segment before
+    // the region slot (`{id}.api.{region}.cloud.zilliz.com`), e.g. the
+    // get_connection_addr sample output. The region-first family above does
+    // not cover it, so the host would keep the Global domain.
+    [legacyEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.api\.(${REGION_LABEL})\.cloud\.zilliz\.com(?!\.cn)`), 'https://$1.api.$2.cloud.zilliz.com.cn'],
     [LEGACY_CLUSTER_API_ENDPOINT_HOST, 'https://$1.$2.vectordb.zilliz.com.cn'],
     [LEGACY_CLUSTER_ENDPOINT_HOST, 'https://$1.$2.vectordb.zilliz.com.cn'],
     [TARGET_ENDPOINT_HOST_WITH_CN, '$1.cn'],
@@ -166,6 +171,8 @@ export const ZH_CN_BARE_ENDPOINT_HOST_RULE = rule(
     [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.serverless\.([\w{}-]+)\.cloud\.zilliz\.com(?!\.cn)`), '$1.serverless.$2.cloud.zilliz.com.cn'],
     [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.(vectordb-[a-z0-9]+)\.zillizcloud\.com(?:\.cn)?`), '$1.$2.$3.zilliz.com.cn'],
     [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.(${REGION_LABEL})\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
+    // Bare form of the api-before-region project endpoint family above.
+    [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.api\.(${REGION_LABEL})\.cloud\.zilliz\.com(?!\.cn)`), '$1.api.$2.cloud.zilliz.com.cn'],
     [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.api\.([\w{}-]+)\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
     [bareEndpointHostMatcher(String.raw`(${CLUSTER_ID_SEGMENT})\.([\w{}-]+)\.vectordb\.zillizcloud\.com(?:\.cn)?`), '$1.$2.vectordb.zilliz.com.cn'],
   ],
