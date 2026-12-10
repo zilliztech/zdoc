@@ -14,6 +14,7 @@ vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 })
 type Step = { name: string; run?: string; if?: string; with?: Record<string, unknown>; env?: Record<string, string> }
 type Workflow = {
   concurrency: { group: string; 'cancel-in-progress': boolean }
+  permissions?: Record<string, string>
   jobs: Record<string, { steps: Step[]; if?: string; permissions?: Record<string, string>; 'timeout-minutes': number }>
 }
 const root = process.cwd()
@@ -482,10 +483,10 @@ describe('grouped workflow test selection', () => {
 describe('adoption workflow contracts', () => {
   const adopt = load(readFileSync('.github/workflows/shared-docs-adopt-variant.yml', 'utf8')) as Workflow
   const adoptJob = adopt.jobs.adopt
-  const deliverName = 'Deliver the adoption PR through the provisioned PAT'
+  const deliverName = 'Deliver the adoption PR'
   const gateName = 'Stop when an adoption PR is already open'
 
-  it('stays repository read-only, dispatch-pinned and PAT-delivered with the gate before any checkout', () => {
+  it('stays repository read-only, dispatch-pinned and delivered by the built-in token with the gate before any checkout', () => {
     expect(adopt.concurrency.group).toBe('shared-docs-adopt-variant-${{ inputs.page }}')
     expect(adoptJob.steps.findIndex(step => step.name === gateName))
       .toBeLessThan(adoptJob.steps.findIndex(step => step.name === 'Check out pinned master'))
@@ -493,15 +494,22 @@ describe('adoption workflow contracts', () => {
     expect(adoptJob.steps.find(step => step.name === 'Check out pinned master')?.with)
       .toMatchObject({ ref: '${{ github.sha }}', 'persist-credentials': false, 'fetch-depth': 1 })
     const deliver = adoptJob.steps.find(step => step.name === deliverName)
-    expect(deliver?.env?.GH_TOKEN).toBe('${{ secrets.SHARED_DOCS_ADOPT_PAT }}')
-    expect(deliver?.run).toContain('git push "https://x-access-token:${SHARED_DOCS_ADOPT_PAT}@github.com/${GITHUB_REPOSITORY}.git"')
-    expect(deliver?.run).toContain('the verified adoption is committed on this run but was not delivered')
+    expect(deliver?.env?.GH_TOKEN).toBe('${{ github.token }}')
+    expect(deliver?.env?.GITHUB_TOKEN).toBe('${{ github.token }}')
+    expect(deliver?.run).toContain('git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"')
+    // The bot-authored PR gets no native pull_request runs when GitHub holds
+    // them: the validation chain is dispatched explicitly after creation.
+    expect(deliver?.run).toContain('node scripts/docs-workflow/dispatch-pr-validation.js')
+    expect(deliver?.run).toContain('gh workflow run localized-docs-validate.yml')
     expect(adoptJob.steps.find(step => step.name === 'Guard staged adoption files')?.run).toContain('variant-next.md')
-    for (const step of adoptJob.steps) if (step.run) expect(step.run).not.toMatch(/git push(?!.*x-access-token:\$\{SHARED_DOCS_ADOPT_PAT\})/)
+    for (const step of adoptJob.steps) if (step.run) expect(step.run).not.toMatch(/git push(?!.*x-access-token:\$\{GITHUB_TOKEN\})/)
+    // The single job inherits the workflow ceiling; no secrets reach the job.
+    expect(adoptJob.permissions).toBeUndefined()
+    expect(adopt.permissions).toMatchObject({ contents: 'write', 'pull-requests': 'write', actions: 'write' })
   })
 
   it('rejects malformed dispatch inputs before any other step', () => {
-    expect(execute(adopt, 'adopt', 'Validate dispatch inputs', fixture(), { PAGE: 'sample', PULL: '42', DRY_RUN: 'true', SHARED_DOCS_ADOPT_PAT: 'test-pat' }).status).toBe(0)
+    expect(execute(adopt, 'adopt', 'Validate dispatch inputs', fixture(), { PAGE: 'sample', PULL: '42', DRY_RUN: 'true' }).status).toBe(0)
     expect(execute(adopt, 'adopt', 'Validate dispatch inputs', fixture(), { PAGE: 'Bad_Slug', PULL: '42' }).status).toBe(1)
     expect(execute(adopt, 'adopt', 'Validate dispatch inputs', fixture(), { PAGE: 'sample', PULL: '0' }).status).toBe(1)
   })
@@ -535,11 +543,15 @@ describe('adoption workflow contracts', () => {
   })
 
   it('gates every delivery step on the stop flag', () => {
-    for (const name of ['Guard staged adoption files', 'Commit the adoption', 'Deliver the adoption PR through the provisioned PAT']) {
+    for (const name of ['Guard staged adoption files', 'Commit the adoption', 'Deliver the adoption PR']) {
       expect(adoptJob.steps.find(step => step.name === name)?.if)
         .toBe("steps.gate.outputs.proceed == 'true' && steps.stop.outputs.deliver != 'false'")
     }
-    expect(adoptJob.steps.find(step => step.name === 'Validate dispatch inputs')?.env?.SHARED_DOCS_ADOPT_PAT).toBe('${{ secrets.SHARED_DOCS_ADOPT_PAT }}')
+    // The delivery identity is the built-in GITHUB_TOKEN; no adopt step may
+    // reach for a provisioned PAT secret.
+    for (const step of adoptJob.steps) {
+      expect(JSON.stringify(step.env ?? {})).not.toMatch(/secrets\./)
+    }
   })
 
   it('guards only variant files and records the committed adoption SHA', () => {
@@ -560,11 +572,10 @@ describe('adoption workflow contracts', () => {
     expect(committed.outputs.committed_sha).toMatch(/^[0-9a-f]{40}$/)
   })
 
-  it('fails closed on a missing PAT before any upstream write', () => {
-    const setup = fixture()
-    const result = execute(adopt, 'adopt', deliverName, setup, { SHARED_DOCS_ADOPT_PAT: '', PAGE: 'sample', PULL: '42', PROMOTE: 'false', BRANCH: 'shared-docs-adopt/sample-p42' })
-    expect(result.status).toBe(1)
-    expect(result.stderr).toContain('Provision the PAT and re-dispatch')
+  it('keeps every adopt step free of provisioned secrets', () => {
+    for (const step of adoptJob.steps) {
+      expect(JSON.stringify(step.env ?? {})).not.toMatch(/secrets\./)
+    }
   })
 
 
