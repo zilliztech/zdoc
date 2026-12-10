@@ -41,6 +41,8 @@
       "service-accounts",
       "/v2/serviceAccounts",
       "model-integrations",
+      "customer-managed-encryption-key",
+      "/v2/customerManagedEncryptionKeys",
       "/v2/apiKeys"
     ],
     "milvus": []
