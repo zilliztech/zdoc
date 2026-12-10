@@ -97,6 +97,7 @@ prepare-source-data.md: use-bulkwriter
 # Shared scalar-index overview and explicit string index.
 scalar_index.md: scalar-index-overview
 trie.md: trie-index-type
+fmindex.md: fmindex-index-type
 full-text-search.md: full-text-search
 
 # Shared search, filtering, metrics, and highlighter pages (Batch S1).
