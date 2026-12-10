@@ -188,6 +188,7 @@ import {parseStrictJson, compareUtf8} from '../../core/updates/canonical'
 import {collectHeadings, collectReferences} from '../../core/links'
 import {analyzeAnchorRelations} from '../../core/updates/anchors'
 import {confirmedAdoptionDependencies, computeUpdateUnits} from '../../core/updates/units'
+import {validateCloudSnapshotRecord} from '../../../cloud-docs/core/handoff/source-state'
 import {validateActiveState, validateSharedSnapshotRecord} from '../../core/handoff/source-state'
 import {parseLock} from '../../core/lock'
 import {guidesNextOutputPaths, validateGuidesPage, validateGuidesSource, guidesVariantNames} from './guides-batch-registry'
@@ -354,7 +355,13 @@ function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnTyp
   for (const record of snapshot.records) {
     if (typeof record.record_id !== 'string' || ids.has(record.record_id)) invalid()
     ids.add(record.record_id)
-    if (record.source_kind !== undefined) validateSharedSnapshotRecord(record)
+    if (record.source_kind === 'cloud-page') {
+      if (record.shared_page !== undefined ||
+          (typeof record.doc_link === 'string' && record.doc_link.startsWith('https://github.com/zilliztech/zdoc/tree/master/shared-docs/'))) invalid()
+      validateCloudSnapshotRecord(record)
+    } else if (record.source_kind !== undefined) {
+      validateSharedSnapshotRecord(record)
+    }
     if (record.release_channel === 'current') for (const path of record.output_paths ?? []) {
       const owners = outputOwners.get(path) ?? new Set<string>(); owners.add(record.record_id); outputOwners.set(path, owners)
     }
