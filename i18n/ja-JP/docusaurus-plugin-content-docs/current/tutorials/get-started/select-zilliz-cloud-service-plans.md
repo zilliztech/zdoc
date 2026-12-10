@@ -179,7 +179,7 @@ BYOC を選択した場合は、プランをさらに選択する必要はあり
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><a href="./cmek">顧客管理の暗号化キー（CMEK）</a></p></td>
+     <td><p><a href="/docs/cmek">顧客管理の暗号化キー（CMEK）</a></p></td>
      <td><p>❌</p></td>
      <td><p>❌</p></td>
      <td><p>✅</p></td>

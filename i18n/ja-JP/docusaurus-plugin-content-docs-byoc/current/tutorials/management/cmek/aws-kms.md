@@ -21,16 +21,6 @@ import Procedures from '@site/src/components/Procedures';
 
 # AWS KMS
 
-<NextChannel action="exclude">
-
-<FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
-
-この機能は AWS および Google Cloud で利用できます。Microsoft Azure では利用できません。
-
-</FeatureNote>
-
-</NextChannel>
-
 AWS Key Management Service（KMS）は、データの暗号化と署名に使用するキーを簡単に作成・管理できる AWS マネージドサービスです。
 
 ## 概要\{#overview}
@@ -52,6 +42,8 @@ AWS Key Management Service（KMS）は、データの暗号化と署名に使用
 ## KMS キーを追加する\{#add-a-kms-key}
 
 各プロジェクトでは、KMS プロバイダーに関係なく、最大 **20** 個のキーを追加できます。既存の KMS キーを追加するか、Zilliz Cloud コンソールの指示に従って KMS キーを作成し、Zilliz Cloud に追加できます。
+
+
 
 **Select AWS IAM Role** ステップのドロップダウンリストが空の場合は、事前に [Zilliz Cloud Terraform provider](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs) を使用して CMEK ロールを追加する必要があります。
 
@@ -117,6 +109,7 @@ AWS Key Management Service（KMS）は、データの暗号化と署名に使用
 
 </Procedures>
 
+
 <Admonition type="info" title="Notes">
 
 KMS キーを使用して Zilliz Cloud クラスターを暗号化すると、クラスターは 10 分ごとにキーの可用性を確認します。キーが利用可能であることを検出した後にのみ、キーは利用可能になります。
@@ -141,6 +134,7 @@ KMS キーを使用して Zilliz Cloud クラスターを暗号化すると、�
 
 </Procedures>
 
+
 KMS キーが不要になった場合は、どのクラスターでも使用されていなければ削除できます。
 
 ## AWS KMS キーを使用する\{#use-aws-kms-keys}
@@ -163,7 +157,7 @@ KMS キーを追加すると、次のように暗号化されたクラスター�
 
 1. **Encryption at Rest with CMEK** を有効にし、既存の KMS キーを選択します。作成するクラスターと同じリージョンにある KMS キーのみを選択できます。
 
-1. 概要を確認し、**Create Cluster** をクリックします。
+1. Review the summary, then click **Create Cluster**.
 
     ![Iy8JbR19eoBQ4YxV1PjcLfUinl7](https://zdoc-images.s3.us-west-2.amazonaws.com/iy8jbr19eobq4yxv1pjclfuinl7.png "Iy8JbR19eoBQ4YxV1PjcLfUinl7")
 

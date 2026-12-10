@@ -31,9 +31,9 @@
       "translatedAt": "2026-10-10T05:41:19.585Z"
     },
     "content/en/byoc/tutorials/client-libraries/install-sdks.md": {
-      "sourceHash": "6d5483e5570e1a9240abb02541f26a7e8d82f40ef63676d1de9b2ce2947d3a21",
+      "sourceHash": "a5054a4b95dbbafce8fd1aeec3f4626d57a0995d46b64bd691b6ae2e60a1f5e9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/client-libraries/install-sdks.md",
-      "translatedAt": "2026-12-03T12:58:33.593Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/byoc/tutorials/deployment/byoc-intro.md": {
       "sourceHash": "596b7006022a6899173d379ca8732e83fe696eede302f1b7c6efcb7651e541fe",
@@ -971,9 +971,9 @@
       "translatedAt": "2026-10-27T03:55:25.719Z"
     },
     "content/en/byoc/tutorials/get-started/select-zilliz-cloud-service-plans.md": {
-      "sourceHash": "36d28a2e3ee0d369d93c38568a528bf610acc5da9e64fec7e50ed03a4a304d1e",
+      "sourceHash": "8b0e541384858a9ba98482ea4823b8e817c0e79da0acf8d7c525bb6350483012",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "translatedAt": "2026-12-09T12:56:36.019Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/byoc/tutorials/management/access-control/access-control-overview.md": {
       "sourceHash": "9688041d3b8662f13246d4d6521747be316eb1bbde674c3c1abf0814dff65bd1",
@@ -1071,9 +1071,9 @@
       "translatedAt": "2026-11-10T12:54:37.831Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "46d039e283df2d28bdb09c92895a8dbf3deb50f097b6fe9944d7efb26663d968",
+      "sourceHash": "1236811dc6f3d17f4eecb2e8069d89e988375dd57537376057d10fcaf2ca0260",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-12-07T12:07:39.271Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
       "sourceHash": "0480a0141cb47cab6a074914718e352eaaec855b2d7140268a5f4ba0ce37ea89",
@@ -1216,9 +1216,9 @@
       "translatedAt": "2026-12-07T12:38:28.524Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "52c7ded730efc1b8f6a998fb9c310c121922eec26fc77f9d34e148807614bb15",
+      "sourceHash": "861f67bbc1c8a88193201fbc05a28c7e52c617e71b10da68f7033a05354e3115",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-12-07T12:38:28.524Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
       "sourceHash": "b3315f164e2321a2c11a41b5da24ed0100bfe9859f49179c52ecea87f91c070b",
@@ -1266,19 +1266,19 @@
       "translatedAt": "2026-12-07T12:38:28.524Z"
     },
     "content/en/byoc/tutorials/management/cmek/aws-kms.md": {
-      "sourceHash": "f68c95bd4e5f0199286a8eb5e5641104700e77912d01605b2151f1b7ce79cbda",
+      "sourceHash": "ae3426192a324715f0672b873f23dba59b46a25a07c16aa5e2fbfcc3fe95548d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/aws-kms.md",
-      "translatedAt": "2026-12-09T12:56:36.019Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/byoc/tutorials/management/cmek/cmek.md": {
-      "sourceHash": "0287eeee6847162f8e84dda065d99259322077a77b53d77c00e6f89dd7e533c8",
+      "sourceHash": "89e5d367665c13cada17a47c3b3e3b1efa47d15617991d31f91224b557277a65",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/cmek.md",
-      "translatedAt": "2026-11-11T04:48:46.318Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/byoc/tutorials/management/cmek/gcp-kms.md": {
-      "sourceHash": "3fd55fcbf61627d7fcd8155e37db910e700cab378f6d64bf5a49d1b1a35ee949",
+      "sourceHash": "0af28b84845f3833fb4eb853a2f0933e2185bb8c471a4f49a11689c675828096",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/gcp-kms.md",
-      "translatedAt": "2026-11-11T11:54:34.015Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/byoc/tutorials/management/cost-management/analyze-cost.md": {
       "sourceHash": "f12689f36adc8943278f61e197e216547262b53899dc0e602bd350e3ef70804c",
@@ -1495,10 +1495,20 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-gemini-extension.md",
       "translatedAt": "2026-09-19T14:03:19.679Z"
     },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md": {
+      "sourceHash": "188dff989f99cce02171ab518a1532486f546b44171db89a445afd7780231896",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md",
+      "translatedAt": "2026-12-10T14:56:28.297Z"
+    },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md": {
       "sourceHash": "9848b7eb43cc99aaa68c752657777d68ec685a139188f49caf74d224b15cf112",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md",
       "translatedAt": "2026-09-19T14:03:19.679Z"
+    },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-skill.md": {
+      "sourceHash": "866f4112763ccd99a82746d02554e1220eee696c248f9e2fa8be2fd79bb7e1a9",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-skill.md",
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/byoc/tutorials/tools/terraform-provider.md": {
       "sourceHash": "79301ef9f2c675d67eefc391818ddd211fe5f074b05f3613109e40aecadaacb4",
@@ -1541,9 +1551,9 @@
       "translatedAt": "2026-10-10T05:49:11.808Z"
     },
     "content/en/guides/tutorials/client-libraries/install-sdks.md": {
-      "sourceHash": "c40bdadb22bbdd8e8fa611dd186e9814ed56a2d91f5cb17053bb8d626b97f703",
+      "sourceHash": "3b4c1b2df1a1d8604c4b0ad2581d3457ac58a715c9ad68b26539d33a7d793078",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/client-libraries/install-sdks.md",
-      "translatedAt": "2026-12-03T12:58:33.593Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-filters/alphanumonly-filter.md": {
       "sourceHash": "02e41c0d78c55e37b7cb6161685b267d1f27839c7f387f28279eef7426bfc04b",
@@ -2486,9 +2496,9 @@
       "translatedAt": "2026-10-28T02:47:20.007Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/changelogs.md": {
-      "sourceHash": "937cc29a92938b2693b9c392067382e90567bf80f2d3ef35e5a4389677744e47",
+      "sourceHash": "64077240a5ea977ffc7bf0b1032bdea46be402c2977df8f1aea0f66b6f66bf03",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/changelogs.md",
-      "translatedAt": "2026-12-09T19:45:41.153Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-008.md": {
       "sourceHash": "724d2df906b311ac6ef602fdd70e146683f877faa5b9d1760e5a9b5ac6e0271e",
@@ -2626,9 +2636,9 @@
       "translatedAt": "2026-12-07T17:50:54.112Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2601.md": {
-      "sourceHash": "9b45e4622dbdf5beb490ffd780ae5e0c287ca176390688ead68cef76f6a5ac36",
+      "sourceHash": "c6273c43ea70caf051c7c3bb9e9066c57ac1064655505583a7d8ab6c82e93c14",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2601.md",
-      "translatedAt": "2026-12-09T13:07:59.682Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2602.md": {
       "sourceHash": "c37c8bcebf72dc52ab7f38a37b3d9c90731005cb5f397f44a63bea3d18820f1c",
@@ -2661,9 +2671,9 @@
       "translatedAt": "2026-12-09T19:45:41.153Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2610.md": {
-      "sourceHash": "72e30eb4ef86ea098d3b01b2319e0ff31b30953cdf19131db584b59fcf837217",
+      "sourceHash": "9221252b01914946a55dc97a8949d52f7d6896a5c94aa0d7f5e10594903ccd5c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2610.md",
-      "translatedAt": "2026-12-07T17:50:54.112Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2611.md": {
       "sourceHash": "13a111aaaf0fe2b6031583c8595ae3cfc69fbe43dd517fa25a69fac4fb447b75",
@@ -2696,9 +2706,9 @@
       "translatedAt": "2026-12-07T17:50:54.112Z"
     },
     "content/en/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md": {
-      "sourceHash": "d9733065770b73d7c3bc7f6d30b13c695626ee24a4d3abd21be219b25ca5e65c",
+      "sourceHash": "9a017d082e826a570e4d90dba149f62d629bd69fb8bcff53545864cb6d4ed1a8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/select-zilliz-cloud-service-plans.md",
-      "translatedAt": "2026-12-09T13:17:07.701Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/guides/tutorials/home.md": {
       "sourceHash": "07f4aaec526bfd71e60e70f945f014396c491aa00c9a06a973a03058ba1f1744",
@@ -2811,9 +2821,9 @@
       "translatedAt": "2026-11-10T13:30:20.760Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "bce7710364e5ae6c66f7b4b5fea36579ec8420c47d552d03a05196729cdb2dfb",
+      "sourceHash": "29d368fa65514a02e5564cceb60f0d125c089f529be7484afd8c6d5a03eaa446",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-12-07T13:05:11.665Z"
+      "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
       "sourceHash": "7ba4ce9c7a6214add749d8cbe0748fb7acd3c9c353f523ed2778761e42ab94e7",

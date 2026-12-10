@@ -128,7 +128,7 @@ import Grid from '@site/src/components/Grid';
 
         - Google Cloud の `Business Critical` プロジェクトでは、Google Cloud KMS キーを**カスタマーマネージド暗号化キー（CMEK）**として追加し、同じリージョンで Dedicated クラスターを作成するとき、または暗号化されたバックアップから復元するときに選択できるようになりました。
 
-        詳細は、[Google Cloud KMS](./gcp-kms) を参照してください。
+        詳細は、[Google Cloud KMS](/docs/gcp-kms) を参照してください。
 
         ## BYOC の利用可能なリージョンの拡大\{#more-regions-for-byoc}
 
@@ -149,4 +149,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-

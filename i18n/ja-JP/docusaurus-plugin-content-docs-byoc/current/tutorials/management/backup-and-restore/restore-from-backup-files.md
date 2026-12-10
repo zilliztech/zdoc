@@ -46,7 +46,7 @@ Zilliz Cloud のリストア機能では、偶発的な損失、破損、シス�
 
     - 元のバージョンは、バックアップがサポートされているリストア期間内にあり、互換性要件を満たしている場合にのみ使用できます。
 
-- CMEK を使用した保存時の暗号化を有効にするかどうかを選択します。詳細は、[Customer-Managed Encryption Keys](./cmek) を参照してください。
+- CMEK による保存時暗号化を有効にするかどうかを選択します。詳細は、[カスタマーマネージド暗号化キー](/docs/byoc/cmek) を参照してください。
 
 リストア後、`db_admin` ユーザー用に**新しいパスワード**が生成されます。このパスワードを使用して、リストアされたクラスターに接続します。
 
@@ -72,7 +72,7 @@ Zilliz Cloud のリストア機能では、偶発的な損失、破損、シス�
 
 ### RESTful API を使用する\{#via-restful-api}
 
-次の例では、既存のバックアップファイルから、`Dedicated-01-backup` という名前の新しいクラスターにクラスター全体をリストアします。RESTful API の詳細は、[Restore Cluster Backup](/reference/restful/restore-cluster-backup-v2) を参照してください。
+次の例では、既存のバックアップファイルから、`Dedicated-01-backup` という名前の新しいクラスターにクラスター全体をリストアします。RESTful API の詳細は、[Restore クラスター Backup](/reference/restful/restore-cluster-backup-v2) を参照してください。
 
 ```bash
 export API_KEY="YOUR_API_KEY"

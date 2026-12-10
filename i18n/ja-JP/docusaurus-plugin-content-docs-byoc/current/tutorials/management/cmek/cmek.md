@@ -1,32 +1,26 @@
 ---
 title: "Customer-Managed Encryption Keys | BYOC"
 slug: /cmek
-sidebar_label: "CMEK"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、デフォルトで 256 ビット Advanced Encryption Standard (AES-256) アルゴリズムを使用し、ディスク/objectストレージ上の保存データを暗号化します。最高レベルのセキュリティ要件を満たすため、Zilliz Cloud ではクラウドプロバイダーの Key Management Service (KMS) と Zilliz Cloud の Customer-Managed Encryption Key (CMEK) 機能を組み合わせ、追加のセキュリティ層を提供します。 | BYOC"
 type: origin
-token: GLxhwO5vWiWkTBkoNCPcg4ahnbe
-sidebar_position: 13
 displayed_sidebar: default
+token: cloud-cmek
+sidebar_label: "CMEK"
+sidebar_position: 13
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cmek/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Customer-Managed Encryption Keys
 
-<FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
-
-この機能は AWS および Google Cloud で利用できます。Microsoft Azure では利用できません。
-
-</FeatureNote>
-
-Zilliz Cloud は、デフォルトで 256 ビット Advanced Encryption Standard (AES-256) アルゴリズムを使用し、ディスク/objectストレージ上の保存データを暗号化します。最高レベルのセキュリティ要件を満たすため、Zilliz Cloud ではクラウドプロバイダーの Key Management Service (KMS) と Zilliz Cloud の Customer-Managed Encryption Key (CMEK) 機能を組み合わせ、追加のセキュリティ層を提供します。
+Zilliz Cloud は、デフォルトで 256 ビットの Advanced Encryption Standard（AES-256）アルゴリズムを使用して、ディスク/objectストレージ上の保存データを暗号化します。最高水準のセキュリティ要件を持つお客様向けに、Zilliz Cloud は、お客様のクラウドプロバイダーの Key Management Service（KMS）と Zilliz Cloud の Customer-Managed Encryption Key（CMEK）機能を組み合わせて、セキュリティを強化する追加レイヤーを提供します。
 
 ## 暗号化の仕組み\{#how-encryption-works}
 
@@ -34,7 +28,7 @@ Zilliz Cloud におけるカスタマーマネージド暗号化キーとは、�
 
 ![Ehcyw7EZphWQO0bTJMDchzTYnIf](https://zdoc-images.s3.us-west-2.amazonaws.com/Ehcyw7EZphWQO0bTJMDchzTYnIf.png)
 
-上図のように、Zilliz Cloud はユーザーが提供した KMS キーを**ルートキー**として、暗号鍵を階層的に管理します。
+上の図に示すように、Zilliz Cloud は、ユーザーが提供する KMS キーを**ルートキー**として使用し、暗号化キーを階層的に管理します。
 
 クラスター内では、各データベースが**暗号化ゾーン (EZ)** に関連付けられており、Zilliz Cloud はゾーンごとに**暗号化ゾーンキー (EZK)** と呼ばれる暗号鍵を作成します。EZK を保護するため、Zilliz Cloud はルートキーを使用して EZK を暗号化し、その結果を保存します。
 
@@ -64,12 +58,9 @@ Zilliz Cloud におけるカスタマーマネージド暗号化キーとは、�
 
 - Milvus v2.5.x 対応の既存クラスターで CMEK を有効にするには、データをバックアップし、Milvus v2.6.x 対応の新クラスターにリストアしてください。クラスターのアップグレードだけでは、アップグレード前のデータは暗号化されません。
 
+
 ## サポートされている KMS プロバイダー\{#supported-kms-providers}
 
 以下の Key Management Service (KMS) プロバイダーを利用できます。
-
-
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

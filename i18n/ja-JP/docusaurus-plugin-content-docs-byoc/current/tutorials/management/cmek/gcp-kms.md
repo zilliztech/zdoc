@@ -1,38 +1,26 @@
 ---
 title: "Google Cloud KMS | BYOC"
 slug: /gcp-kms
-sidebar_label: "Google Cloud KMS"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Google Cloud Key Management Service（KMS）は、データの暗号化と署名に使用するキーを簡単に作成および制御できるようにする、Google Cloud が管理するサービスです。 | BYOC"
 type: origin
-token: MKAJwmebRiSsOrkgShUcaHS9nhe
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-gcp-kms
+sidebar_label: "Google Cloud KMS"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/gcp-kms/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
 # Google Cloud KMS
 
-<NextChannel action="exclude">
-
-<FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
-
-この機能は AWS および Google Cloud で利用できます。Microsoft Azure では利用できません。
-
-</FeatureNote>
-
-</NextChannel>
-
-Google Cloud Key Management Service（KMS）は、データの暗号化と署名に使用するキーを簡単に作成および制御できるようにする、Google Cloud が管理するサービスです。 
+Google Cloud Key Management Service（KMS）は、データの暗号化と署名に使用するキーを簡単に作成および制御できるようにする、Google Cloud が管理するサービスです。
 
 ## 概要\{#overview}
 
@@ -54,7 +42,7 @@ Google Cloud KMS では、暗号化キーは **CryptoKey** として表され、
 
 各プロジェクトでは、KMS プロバイダーに関係なく、最大 **20** 個のキーを使用できます。Google Cloud CryptoKey を Zilliz Cloud に追加するには、既存のキーリングを使用するか、新しいキーリングを作成してその中に CryptoKey を作成します。
 
-Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインし、左側のナビゲーションペインで **Network** > **CMEK** を選択し、該当する Google Cloud リージョンにあるプロジェクトのいずれかを開き、**+ CMEK** をクリックし、**Add CMEK (Google Cloud KMS)** ダイアログボックスの手順に従ってプロセスを完了します。 
+Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインし、左側のナビゲーションペインで **Network** > **CMEK** を選択して、該当する Google Cloud リージョンを含むプロジェクトのいずれかに移動します。次に、**+ CMEK** をクリックし、**Add CMEK (Google Cloud KMS)** ダイアログボックスで手順に従ってプロセスを完了します。
 
 <Procedures>
 
@@ -72,7 +60,7 @@ Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](ht
 
     ![HR1QwmmaCh3p6kbkS7IcvbDfnof](https://zdoc-images.s3.us-west-2.amazonaws.com/HR1QwmmaCh3p6kbkS7IcvbDfnof.png)
 
-    1. 表示されたリージョンを確認し、**GCP Project ID**、**Protection level**、**Key ring name**、**Key name** を入力します。これらの欄で指定した値によって、以下のテンプレートに記載されているコマンドが変更されます。 
+    1. 表示されたリージョンを確認し、**GCP Project ID**、**Protection level**、**Key ring name**、**Key name** を入力します。これらの欄で指定した値によって、以下のテンプレートに記載されているコマンドが変更されます。
 
         既存のキーリングがない場合は、**Key ring name** で指定した名前を使用してキーリングが作成されます。それ以外の場合は、**Use an existing key ring** を選択します。その場合、指定したキーリングが実際に存在することを確認してください。
 
@@ -86,7 +74,7 @@ Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](ht
 
     1. ダイアログボックスに表示されたコマンドをコピーし、[Google Cloud Shell](https://shell.cloud.google.com/) で実行します。
 
-        これらのコマンドを実行すると、ステップ 1 で準備した Google Cloud サービスアカウントに必要なキー権限が関連付けられます。 
+        これらのコマンドを実行すると、ステップ 1 で準備した Google Cloud サービスアカウントに必要なキー権限が関連付けられます。
 
     1. **Validate KMS Key** をクリックします。
 
@@ -111,6 +99,7 @@ Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](ht
 1. （任意）**Remove** をクリックして、不要になったキーを削除します。
 
 </Procedures>
+
 
 KMS キーが不要になった場合は、クラスターがそのキーを使用していない場合に削除できます。
 
@@ -144,7 +133,7 @@ KMS キーを追加すると、次のようにして暗号化されたクラス�
 
 ### 暗号化されたバックアップファイルから復元する\{#restore-from-an-encrypted-backup-file}
 
-暗号化されたバックアップを新しいクラスターに復元すると、Zilliz Cloud は復元の前に、バックアップファイルに関連付けられた KMS キーを使用してデータを復号します。そのため、暗号化の有無にかかわらず、バックアップを新しいクラスターに復元できます。 
+暗号化されたバックアップを新しいクラスターに復元すると、Zilliz Cloud は復元の前に、バックアップファイルに関連付けられた KMS キーを使用してデータを復号します。そのため、暗号化の有無にかかわらず、バックアップを新しいクラスターに復元できます。
 
 ![WaApbDlaYoywaMxxUMxcQLAOnDe](https://zdoc-images.s3.us-west-2.amazonaws.com/waapbdlayoywamxxumxcqlaonde.png "WaApbDlaYoywaMxxUMxcQLAOnDe")
 

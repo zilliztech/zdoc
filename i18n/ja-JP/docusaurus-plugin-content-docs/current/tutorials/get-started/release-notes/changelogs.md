@@ -162,7 +162,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📥 [Data Backfill](./data-backfill) は、プライマリキーを使用して Parquet ファイルから既存エンティティの選択したフィールドを一括更新します。`coalesce`、`overwrite`、`replace` モードに加え、変更がないかを確認する事前チェックを備えています。
 
-        - 🔐 [Google Cloud クラスターでの CMEK](./gcp-kms): `Business Critical` プロジェクトは、Dedicated クラスターの作成時または暗号化されたバックアップの復元時に Google Cloud KMS キーを選択できます。
+        - 🔐 [Google Cloud クラスターでの CMEK](/docs/gcp-kms): `Business Critical` プロジェクトでは、Dedicated クラスターの作成時または暗号化されたバックアップの復元時に、Google Cloud KMS キーを選択できます。
 
         - 🌍 2 つの[新しい BYOC リージョン](./cloud-providers-and-regions): Google Cloud europe-west9（パリ）と AWS ap-southeast-7（タイ）。
 
@@ -504,7 +504,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔒 BYOC-I が [Microsoft Azure](/docs/byoc/deploy-byoc-i-azure) で利用可能になりました。
 
-        - 🔐 [顧客管理の暗号化キー](./cmek)を使用して、Zilliz Cloud クラスターの保存データを暗号化できます。
+        - 🔐 [カスタマーマネージド暗号化キー](/docs/cmek) は、Zilliz Cloud クラスター内の保存データの暗号化に利用できます。
 
     </div>
 

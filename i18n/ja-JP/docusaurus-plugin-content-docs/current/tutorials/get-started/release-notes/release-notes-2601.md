@@ -46,7 +46,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>ライフサイクルガバナンス:</strong> ダウンタイムなしの自動ローテーション、キー失効による即時データロックダウン、およびセキュリティドリフトを防ぐ不変の構成をサポートします。
 
-        詳細は、[Customer-Managed Encryption Keys](./cmek) および [AWS KMS](/docs/aws-kms) を参照してください。
+        詳細は、[Customer-Managed Encryption Keys](/docs/cmek) および [AWS KMS](/docs/aws-kms) を参照してください。
 
         ## Azure で BYOC が利用可能に\{#byoc-now-available-on-azure}
 
