@@ -1,6 +1,10 @@
+import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+
 import {describe, expect, it} from 'vitest';
 
-import {parseBrokenLinksLog, parseBrokenLinksReport, renderBrokenLinksMarkdown} from './brokenLinks.ts';
+import {checkBrokenLinks, parseBrokenLinksLog, parseBrokenLinksReport, renderBrokenLinksMarkdown} from './brokenLinks.ts';
 
 const SAMPLE_LOG = [
   '[WARNING] Docusaurus found broken links!',
@@ -72,5 +76,81 @@ describe('renderBrokenLinksMarkdown', () => {
     });
     const markdown = renderBrokenLinksMarkdown(report);
     expect(markdown).toContain('- None');
+  });
+});
+
+function fixtureRoot(log: string, files: string[] = []): string {
+  const root = mkdtempSync(path.join(tmpdir(), 'docs-tooling-broken-links-'));
+  mkdirSync(path.join(root, 'tmp'), {recursive: true});
+  writeFileSync(path.join(root, 'tmp/build.log'), log);
+  for (const file of files) {
+    mkdirSync(path.dirname(path.join(root, file)), {recursive: true});
+    writeFileSync(path.join(root, file), '{"openapi":"3.0.3"}');
+  }
+  return root;
+}
+
+const EMITTED_ASSET_LOG = [
+  '- Broken link on source page path = /reference/restful:',
+  '   -> linking to /openapi/zilliz-v2.json',
+  '- Broken link on source page path = /ja-JP/reference/restful:',
+  '   -> linking to /ja-JP/openapi/zilliz-v2-ja-JP.json',
+  '- Broken link on source page path = /docs/home:',
+  '   -> linking to /docs/gone',
+].join('\n');
+
+describe('checkBrokenLinks post-build static assets', () => {
+  it('excuses openapi links only when the build output actually contains the file', async () => {
+    const root = fixtureRoot(EMITTED_ASSET_LOG, [
+      'build/en/openapi/zilliz-v2.json',
+      'build/en/ja-JP/openapi/zilliz-v2-ja-JP.json',
+    ]);
+    try {
+      const report = await checkBrokenLinks(
+        {repositoryRoot: root, site: 'en', log: 'tmp/build.log', output: 'tmp/en.md'},
+        {now: () => new Date('2026-08-27T00:00:00.000Z'), write: () => {}},
+      );
+      // The real content link survives; only the emitted assets are dropped.
+      expect(report.broken_links).toEqual([
+        {link: '/docs/gone', resolvedLink: '/docs/gone', anchor: false, path: '/docs/home'},
+      ]);
+      expect(report.summary.broken_links).toBe(1);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+
+  it('still reports an openapi link when the emitter did not produce the file', async () => {
+    // Guards the excuse against masking a genuinely missing asset: a regression
+    // in generate-openapi-static-assets.mjs must surface here, not be hidden.
+    const root = fixtureRoot(EMITTED_ASSET_LOG, ['build/en/openapi/zilliz-v2.json']);
+    try {
+      const report = await checkBrokenLinks(
+        {repositoryRoot: root, site: 'en', log: 'tmp/build.log', output: 'tmp/en.md'},
+        {now: () => new Date('2026-08-27T00:00:00.000Z'), write: () => {}},
+      );
+      expect(report.broken_links.map(item => item.resolvedLink)).toEqual([
+        '/ja-JP/openapi/zilliz-v2-ja-JP.json',
+        '/docs/gone',
+      ]);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+
+  it('never excuses anchors', async () => {
+    const root = fixtureRoot([
+      '- Broken anchor on source page path = /reference/restful:',
+      '   -> linking to /openapi/zilliz-v2.json#schemas (resolved as: /openapi/zilliz-v2.json#schemas)',
+    ].join('\n'), ['build/en/openapi/zilliz-v2.json']);
+    try {
+      const report = await checkBrokenLinks(
+        {repositoryRoot: root, site: 'en', log: 'tmp/build.log', output: 'tmp/en.md'},
+        {now: () => new Date('2026-08-27T00:00:00.000Z'), write: () => {}},
+      );
+      expect(report.broken_anchors).toHaveLength(1);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
   });
 });
