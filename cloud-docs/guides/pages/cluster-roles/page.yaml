@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/access-control/manage-cluster-roles/cluster-roles
+  - manual: guides-byoc
+    path: tutorials/management/access-control/manage-cluster-roles/cluster-roles
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "YHG0wCYxfiZILvkZ2VLclmvsn7g"
+  migrated_from_dev_sha: "8e979433afc17df2a04a616c4f82709fd2054fe2"
