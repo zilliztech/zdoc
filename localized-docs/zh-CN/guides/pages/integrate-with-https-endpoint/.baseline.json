@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "integrate-with-https-endpoint",
+  "en_baseline": {
+    "manual": "guides",
+    "dev_commit": "55e0b5b2fe490b66d56f842b29c587dcd05cb3ca",
+    "en_path": "content/en/guides/tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/integrate-with-https-endpoint.json",
+    "file_sha256": "d25741f8fec57d5e0e878be3c0913b2d68e603d27009551e9189af4e3fab3121",
+    "channels": {
+      "current_sha256": "d41d2a04a0bc98918b0d1003200e21a0b6223f2792623e0c54e60f04444f9ac6",
+      "next_sha256": "d41d2a04a0bc98918b0d1003200e21a0b6223f2792623e0c54e60f04444f9ac6"
+    },
+    "cloud_page": "integrate-with-https-endpoint"
+  },
+  "zh_reviewed": {
+    "source_sha256": "4d29ee7a5b2fd69dbe19bbce966e899265f079303d6e467fd5f5290895ebe576",
+    "reviewed_pr": 2028,
+    "updated_at": "2026-12-09T12:35:26.366Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a5096d3e3ef44d8de6d232236c98962105a7958767e43ee4c0af0973f8906d7d",
+      "zh_sha256": "356704a5acf4295ada9106f9da6c9870a42c3dd8cba2c87cbfffdaa55b27317b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "9cc30e74473a6c663933c4d67e564deb298398d3ed4c97c4005040f39a7fbf2c",
+      "zh_sha256": "3d0a206b36d2f1e6c440d1cf1834768be0752ecc10e09a8718556e3cc1df3e05",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-an-https-endpoint-integration",
+      "en_sha256": "984df077e159fcca5ac3f7c81c2150c77721164719a94a7ec689745ea5238b72",
+      "zh_sha256": "70f1cdaaa53bf512d43ef0dea695c4bf40c73dee7a129aec7ebf769735d2fa14",
+      "code_blocks": []
+    },
+    {
+      "anchor": "test-the-connection",
+      "en_sha256": "94a0e239be0ac53097924ed757bbba5ec338e3bfdb5854ece1f603181db71acf",
+      "zh_sha256": "cedc4aa4e6bf564efe7ee298c575c5c2cbab006e91c0a7719a2b21d780d777e2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enable-log-forwarding",
+      "en_sha256": "f41e07643639353aca65f24539d15dca8722cc4d511d68658640d717d0b48e1f",
+      "zh_sha256": "43c6ba50326631c0c49a948461f67574254d8e17ef81923dff0cf8e9c8f86f12",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "24f340a4f59b1a7c1ca43b49b4577254a207a956f91b9a1e844e89af5edbc3c3",
+      "zh_sha256": "2c0c50447e4ee543ddd8d3c881440b95884fe9c8f07cd0cbf786389db69ddbfa",
+      "code_blocks": []
+    }
+  ]
+}
