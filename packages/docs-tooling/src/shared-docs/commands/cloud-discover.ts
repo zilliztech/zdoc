@@ -19,6 +19,7 @@ import {
 } from '../core/cloud-discovery'
 import { loadCloudParamLexicon } from '../core/cloud-param-lexicon'
 import { sdkRepositoryFor } from '../core/groups'
+import { parseCloudStateConfig } from '../core/cloud-state'
 
 /**
  * `shared-docs cloud-discover`: the manual-level shared-docs discovery entry point.
@@ -222,6 +223,16 @@ export async function runCloudDiscover(
     throw error
   })
 
+  const stateText = await readFile(join(groupDir, 'cloud-state.yaml'), 'utf8').catch(error => {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined
+    throw error
+  })
+  const parsedState = parseCloudStateConfig(stateText, { file: 'shared-docs/' + groupName + '/cloud-state.yaml' })
+  if ('errors' in parsedState) {
+    for (const error of parsedState.errors) write(`${error.code}: ${error.message}\n`)
+    return 2
+  }
+
   // A new watcher must start before the files that introduced its surface. Pinning the scanned
   // head would make the first layer-2 refresh diff an empty range and wait for an unrelated
   // change; the parent of the earliest "add" commit makes the whole surface visible once.
@@ -264,6 +275,7 @@ export async function runCloudDiscover(
     sourceFiles,
     sourceText: file => (source === undefined ? undefined : readAt(sourceRepo!, source.sha, file)),
     sourcePin,
+    cloudState: parsedState.state,
   }
   const report = discoverCloudSurfaces(input)
 

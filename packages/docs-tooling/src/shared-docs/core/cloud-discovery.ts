@@ -11,6 +11,8 @@ import {
   validateCloudSourceLockShape,
 } from './cloud-source'
 import { scanCloudParamText, type CloudParamLexicon } from './cloud-param-lexicon'
+import type { CloudGroupState } from './cloud-state'
+import { exitedDeliveryNote } from './cloud-state'
 
 /**
  * Discovery for the manual-level shared-docs base (design 12, layer 0).
@@ -181,6 +183,9 @@ export interface CloudDiscoveryInput {
    * before the files' first addition makes the first layer-2 refresh see the whole surface;
    * undefined falls back to `source.pin` and then `source.sha`. */
   sourcePin?: (files: readonly string[]) => string | undefined
+  /** The group's `cloud-state.yaml` delivery state, when the file exists. An exited group is
+   * still scanned and reported, but its config proposal is suppressed (rust precedent). */
+  cloudState?: CloudGroupState | null
   limits?: Partial<CloudDiscoveryLimits>
 }
 
@@ -627,6 +632,8 @@ export function discoverCloudSurfaces(input: CloudDiscoveryInput): CloudDiscover
   if (planned.proposal?.watchers.some(watcher => watcher.pin !== input.source?.sha)) {
     notes.push('a watcher pin precedes the scanned head so the first refresh sees the files that introduced the surface; those watchers are path-only (symbols omitted) because the layer-2 anchor gate probes at the pin')
   }
+  const exited = exitedDeliveryNote(input.cloudState)
+  if (exited !== null) notes.push(exited)
   return {
     kind: CLOUD_DISCOVERY_KIND,
     schema_version: CLOUD_DISCOVERY_SCHEMA_VERSION,
@@ -642,8 +649,10 @@ export function discoverCloudSurfaces(input: CloudDiscoveryInput): CloudDiscover
       candidates: surfaces.candidates,
     },
     lexicon_gaps: surfaces.lexiconGaps,
-    proposal: planned.proposal,
-    proposal_skipped: planned.skipped,
+    proposal: exited !== null ? null : planned.proposal,
+    proposal_skipped: exited !== null
+      ? (planned.skipped === null ? exited : `${planned.skipped}; ${exited}`)
+      : planned.skipped,
     notes,
   }
 }

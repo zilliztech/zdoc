@@ -11,6 +11,7 @@ import {
   type CloudDiscoveryInput,
 } from '../../core/cloud-discovery'
 import { loadCloudParamLexicon } from '../../core/cloud-param-lexicon'
+import { parseCloudStateConfig, CLOUD_STATE_SCHEMA_VERSION } from '../../core/cloud-state'
 import { parseCloudSourceConfig, planCloudSourceAnchorProbes } from '../../core/cloud-source'
 import { sdkRepositoryFor } from '../../core/groups'
 import type { ManualConfig, PageLock } from '../../core/types'
@@ -107,6 +108,26 @@ function bootstrapInput(overrides: Partial<CloudDiscoveryInput> = {}): CloudDisc
   })
 }
 
+describe('parseCloudStateConfig', () => {
+  it('parses the shipped rust state file shape and rejects a malformed one', () => {
+    const good = parseCloudStateConfig(`schema_version: ${CLOUD_STATE_SCHEMA_VERSION}\nstatus: exited\ndecided_at: '2026-12-08'\nreason: >-\n  left the lane in #1945\n`)
+    expect('state' in good && good.state).toEqual({
+      status: 'exited',
+      reason: 'left the lane in #1945',
+      decided_at: '2026-12-08',
+    })
+    // A missing file is the default "not exited": delivery stays on.
+    expect(parseCloudStateConfig(undefined)).toEqual({ state: null })
+    // Fail closed on the shapes that would silently flip delivery.
+    const unknownField = parseCloudStateConfig(`schema_version: ${CLOUD_STATE_SCHEMA_VERSION}\nstatus: exited\nreason: x\nmagic: 1\n`)
+    expect('errors' in unknownField && unknownField.errors.map(error => error.code)).toContain('CLOUD_STATE_FIELD_UNKNOWN')
+    const badStatus = parseCloudStateConfig(`schema_version: ${CLOUD_STATE_SCHEMA_VERSION}\nstatus: paused\n`)
+    expect('errors' in badStatus && badStatus.errors.map(error => error.code)).toContain('CLOUD_STATE_STATUS_INVALID')
+    const noReason = parseCloudStateConfig(`schema_version: ${CLOUD_STATE_SCHEMA_VERSION}\nstatus: exited\n`)
+    expect('errors' in noReason && noReason.errors.map(error => error.code)).toContain('CLOUD_STATE_REASON_MISSING')
+  })
+})
+
 describe('sdkRepositoryFor', () => {
   it('derives the SDK repository by convention and keeps explicit overrides', () => {
     expect(sdkRepositoryFor('node')).toBe('milvus-io/milvus-sdk-node')
@@ -188,6 +209,26 @@ describe('discoverCloudSurfaces', () => {
     const report = discoverCloudSurfaces(input({ configPresent: true }))
     expect(report.proposal).toBeNull()
     expect(report.proposal_skipped).toContain('already declares cloud-source.yaml')
+  })
+
+  it('suppresses the config proposal for an exited group but keeps the scan and the reason', () => {
+    const report = discoverCloudSurfaces(input({
+      cloudState: { status: 'exited', reason: 'left the layer-2 lane in #1945', decided_at: '2026-12-08' },
+    }))
+    expect(report.proposal).toBeNull()
+    expect(report.proposal_skipped).toContain('cloud-state.yaml')
+    expect(report.proposal_skipped).toContain('#1945')
+    // The scan itself still ran: the fixture's planted surface stays in the report, so a
+    // re-entry decision can be made from evidence instead of silence.
+    expect(report.surfaces.candidates.map(surface => surface.file)).toContain('src/v2/client/global_cluster.rs')
+    expect(renderCloudDiscoveryMarkdown(report)).toContain('cloud-state.yaml')
+  })
+
+  it('keeps the proposal for a group whose state file is not exited', () => {
+    const report = discoverCloudSurfaces(input({ cloudState: { status: 'adopted', reason: 'active again' } }))
+    expect(report.proposal?.watchers).toHaveLength(1)
+    expect(report.proposal_skipped).toBeNull()
+    expect(renderCloudDiscoveryMarkdown(report)).not.toContain('cloud-state.yaml')
   })
 
   it('refuses a proposed page whose basename already exists in the manual or upstream', () => {
