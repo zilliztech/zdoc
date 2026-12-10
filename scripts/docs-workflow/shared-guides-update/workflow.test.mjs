@@ -124,6 +124,10 @@ test('batch qualification enforces strictly ordered bounded timeouts and refresh
   assert.ok(cloneAt > 0 && fetchAt > cloneAt && verifyAt > fetchAt)
   assert.ok(stage.run.includes('https://github.com/zilliztech/zdoc.git +refs/heads/dev:refs/remotes/origin/dev'))
   assert.ok(stage.run.includes('-c http.followRedirects=false -c fetch.writeCommitGraph=false'))
+  for (const job of [shard, batch]) {
+    const install = job.steps.find(step => typeof step.run === 'string' && step.run.startsWith('pnpm install'))
+    assert.equal(install?.run, 'pnpm install --frozen-lockfile --config.hoist=false')
+  }
 })
 
 test('a history checkpoint requires a successful authenticated pilot or batch scan and cannot write', () => {
@@ -212,7 +216,7 @@ test('manual-only target Check registration pins approved identities and origina
       producer,
       414826845,
       '.github/workflows/shared-guides-update.yml',
-      'dbc6e1ec4388319a1e6e54c137cf51f3ec704da1890dd571c0ceb69c922b70b1'
+      '1a54538a11f93d9fe22350e7b5d9398851c51493c6102be6cf90c3ee21d30ba7'
     ],
     [
       validator,
