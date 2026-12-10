@@ -33,30 +33,32 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // published release, opened as a master PR, never master or dev directly.
   ['cli-upstream-refresh.yml', new Set(['refresh'])],
   // The GA4 404 remediation pushes one remediation branch per classified
-  // batch with the same PAT (remediation job) and applies triage replies to
-  // that branch (apply_reply job); it never pushes master or dev.
+  // batch with the built-in GITHUB_TOKEN (remediation job) and applies triage
+  // replies to that branch with the PAT so the synchronize event keeps re-running
+  // the pull_request checks (apply_reply job); it never pushes master or dev.
   ['ga4-404-remediation.yml', new Set(['remediation', 'apply_reply'])],
   // The product-doc-links remediation is the second data source of the GA4
   // loop and follows the same push contract: one remediation branch per
-  // classified batch (remediation job), triage replies applied to that
-  // branch (apply_reply job); it never pushes master or dev.
+  // classified batch with the built-in GITHUB_TOKEN (remediation job), triage
+  // replies applied to that branch with the PAT (apply_reply job); it never
+  // pushes master or dev.
   ['product-doc-links-remediation.yml', new Set(['remediation', 'apply_reply'])],
   ['shared-docs-lock.yml', new Set(['lock'])],
-  // The adoption workflow pushes one adoption branch per dispatch with a PAT and
-  // opens a master PR; it never pushes master or dev.
+  // The adoption workflow pushes one adoption branch per dispatch with the
+  // built-in GITHUB_TOKEN and opens a master PR; it never pushes master or dev.
   ['shared-docs-adopt-variant.yml', new Set(['adopt'])],
-  // The manual update/promote lane pushes one candidate branch per dispatch with a
-  // PAT and opens a master PR; it never pushes master or dev.
+  // The manual update/promote lane pushes one candidate branch per dispatch with
+  // the built-in GITHUB_TOKEN and opens a master PR; it never pushes master or dev.
   ['shared-docs-manual-update.yml', new Set(['lane'])],
-  // The cloud-pages refresh lane pushes one refresh branch per candidate with a PAT
-  // and opens a master PR; it never pushes master or dev.
+  // The cloud-pages refresh lane pushes one refresh branch per candidate with the
+  // built-in GITHUB_TOKEN and opens a master PR; it never pushes master or dev.
   ['shared-docs-cloud-pages-refresh.yml', new Set(['lane'])],
-  // Discovery pushes one config-proposal branch per unconfigured group with a PAT and
-  // opens a draft master PR; it never pushes master or dev, and only after a human merges
-  // does the group gain a cloud-source surface.
+  // Discovery pushes one config-proposal branch per unconfigured group with the
+  // built-in GITHUB_TOKEN and opens a draft master PR; it never pushes master or
+  // dev, and only after a human merges does the group gain a cloud-source surface.
   ['shared-docs-cloud-discovery.yml', new Set(['discover'])],
-  // The post-merge registration reconciliation pushes one registration branch per group with a
-  // PAT and opens a master PR; it never pushes master or dev.
+  // The post-merge registration reconciliation pushes one registration branch per group with
+  // the built-in GITHUB_TOKEN and opens a master PR; it never pushes master or dev.
   ['shared-docs-cloud-pages-register.yml', new Set(['register'])],
   // The proposal adjudication executor (CA-WP7) applies a human's PR-comment decision and
   // pushes it to that candidate branch only. The push lives in the internal reusable
@@ -84,9 +86,20 @@ const publishingWorkflows = new Set([
   // github-actions[bot]) and dispatches the validation workflows explicitly, so it carries a
   // real contents: write ceiling like the REST refresh lane.
   'shared-docs-cloud-discovery.yml',
-  // The registration reconciliation pushes one branch per merged-but-unregistered group with a
-  // PAT and opens a master PR; it needs the write ceiling for its own branch and PR.
+  // The registration reconciliation pushes one branch per merged-but-unregistered group with
+  // the built-in GITHUB_TOKEN and opens a master PR; it needs the write ceiling for its own
+  // branch and PR.
   'shared-docs-cloud-pages-register.yml',
+  // The following lanes deliver their PR with the built-in GITHUB_TOKEN (PR author
+  // github-actions[bot]) and dispatch the validation workflows explicitly, so they carry a
+  // real contents: write ceiling like the REST refresh lane. The remediation pair keeps the
+  // PAT only for reply-apply pushes to the already-open PR branch, where the native
+  // synchronize event must re-run the pull_request checks.
+  'shared-docs-manual-update.yml',
+  'shared-docs-adopt-variant.yml',
+  'shared-docs-cloud-pages-refresh.yml',
+  'ga4-404-remediation.yml',
+  'product-doc-links-remediation.yml',
 ])
 
 const minimumNode24ActionMajors = new Map([
@@ -812,13 +825,13 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
       workflow.concurrency?.['cancel-in-progress'] !== false || workflow.concurrency?.queue !== undefined) {
     fail('must serialize schedule runs and per-group dispatches without the production queue')
   }
-  if (JSON.stringify(workflow.permissions) !== JSON.stringify({contents: 'read'}) ||
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({contents: 'write', 'pull-requests': 'write', actions: 'write'}) ||
       JSON.stringify(Object.keys(jobs)) !== JSON.stringify(['discover', 'lane']) ||
       JSON.stringify(jobs.discover?.permissions) !== JSON.stringify({contents: 'read'}) ||
-      JSON.stringify(jobs.lane?.permissions) !== JSON.stringify({contents: 'read', 'pull-requests': 'read'}) ||
+      JSON.stringify(jobs.lane?.permissions) !== JSON.stringify({contents: 'write', 'pull-requests': 'write', actions: 'write'}) ||
       jobs.discover?.outputs?.groups !== '${{ steps.groups.outputs.groups }}' ||
       jobs.lane?.needs !== 'discover') {
-    fail('discover and lane must stay least-privileged with lane wired to discover outputs')
+    fail('discover must stay read-only, lane must carry the built-in-token delivery ceiling, and lane must be wired to discover outputs')
   }
   if (jobs.lane?.strategy?.['fail-fast'] !== false ||
       jobs.lane?.strategy?.matrix?.group !== '${{ fromJSON(needs.discover.outputs.groups) }}') {
@@ -991,20 +1004,22 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   const deliverStep = step('lane', 'Deliver the candidate as a PR')
   const deliver = run('lane', 'Deliver the candidate as a PR')
   if (deliverStep?.if !== `${proceedGuard} && steps.apply.outputs.result == 'staged'` ||
-      deliverStep?.env?.SHARED_DOCS_UPDATE_PAT !== '${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}') {
-    fail('delivery must stay single-flight gated and credentials must flow only through the delivery step env')
+      deliverStep?.env?.GITHUB_TOKEN !== '${{ github.token }}' ||
+      deliverStep?.env?.GH_TOKEN !== '${{ github.token }}') {
+    fail('delivery must stay single-flight gated and deliver through the step-scoped built-in GITHUB_TOKEN')
   }
-  if (!deliver.includes('if [ -z "$SHARED_DOCS_UPDATE_PAT" ]') || !deliver.includes('exit 1') ||
-      !deliver.includes('Provision the PAT and re-dispatch')) {
-    fail('delivery must fail closed when the PAT is missing')
-  }
-  if (!deliver.includes('git push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$branch"') ||
+  if (/secrets\./.test(deliver) ||
+      !deliver.includes('git push "$push_url" "HEAD:refs/heads/$branch"') ||
       /--force|credential.helper|remote set-url/.test(deliver) ||
       stepsOf('lane').filter(item => /\bgit push\b/.test(item.run || '')).length !== 1 ||
-      !deliver.includes('GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr create') ||
+      !deliver.includes('gh pr create \\') ||
       !deliver.includes("--repo \"$GITHUB_REPOSITORY\" --base \"$BASE_REF\" --head \"$branch\"") ||
       !deliver.includes('--body-file')) {
-    fail('delivery must push one candidate branch non-forcefully and open its PR through the PAT')
+    fail('delivery must push one candidate branch non-forcefully and open its PR as github-actions[bot] through the built-in token')
+  }
+  if (!deliver.includes('dispatch-pr-validation.js') || !deliver.includes('--execute') ||
+      !deliver.includes('gh workflow run localized-docs-validate.yml')) {
+    fail('delivery must dispatch the bot-PR validation chain (site-validation, shared-docs-validate, localized-docs-validate)')
   }
   if (!deliver.includes('Zero-auto-adoption pairing') || !deliver.includes('Advisory stage degraded') ||
       !deliver.includes("jq -r '.summary.degraded'")) {

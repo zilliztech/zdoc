@@ -26,12 +26,14 @@ function orderedNeedles(haystack, needles) {
   }
 }
 
-test('the workflow reacts to schedule, dispatch, and PR comments with read-only top-level permissions', () => {
+test('the workflow reacts to schedule, dispatch, and PR comments with a built-in-token delivery ceiling', () => {
   assert.deepEqual(Object.keys(workflow.on).sort(), ['issue_comment', 'schedule', 'workflow_dispatch'])
   assert.equal(workflow.on.schedule[0].cron, '23 4 * * *')
   assert.deepEqual(workflow.on.issue_comment, {types: ['created']})
   assert.equal(workflow.on.workflow_dispatch, null)
-  assert.deepEqual(workflow.permissions, {contents: 'read'})
+  // The built-in GITHUB_TOKEN carries the delivery ceiling; triage_proposal
+  // and apply_reply re-pin their own job-level ceilings on top of it.
+  assert.deepEqual(workflow.permissions, {contents: 'write', 'pull-requests': 'write', actions: 'write'})
   assert.deepEqual(workflow.concurrency, {
     group: 'product-doc-links-remediation',
     'cancel-in-progress': false,
@@ -81,7 +83,7 @@ test('the classification job scans Link.ts at a fail-closed revision and runs th
 
 test('the publish step gates on direct or triage work and applies each lane through its own conf contract', () => {
   const publish = stepNamed(remediation, 'Publish remediation pull request')
-  assert.equal(publish.env.REST_UPSTREAM_REFRESH_PAT, '${{ secrets.REST_UPSTREAM_REFRESH_PAT }}')
+  assert.equal(publish.env.GITHUB_TOKEN, '${{ github.token }}')
   assert.equal(publish.env.GH_TOKEN, '${{ github.token }}')
   // Deliberate gate difference from the GA4 loop: the ledger-filtered product
   // batch opens a PR for triage-only work (no traffic-volume noise exists
@@ -89,7 +91,6 @@ test('the publish step gates on direct or triage work and applies each lane thro
   orderedNeedles(publish.run, [
     'if [ "$direct" = "0" ] && [ "$triage" = "0" ]; then',
     'gh pr list --label product-doc-links-remediation --state open --json number --jq \'length\'',
-    'REST_UPSTREAM_REFRESH_PAT is not configured',
   ])
   // Per-lane apply: each site invocation pins its own conf and snapshot; the
   // zh lane must never splice the en conf and vice versa.
@@ -123,11 +124,16 @@ test('the publish step gates on direct or triage work and applies each lane thro
     'refusing to open an empty PR',
     'fix(redirects): product-doc-links remediation batch ${batch_date} (en ${en_rules} + zh ${zh_rules} rules)',
   ])
-  assert.match(publish.run, /x-access-token:\$\{REST_UPSTREAM_REFRESH_PAT\}@github\.com/)
+  // Gate 10: the built-in GITHUB_TOKEN opens the PR so the author is
+  // github-actions[bot], with the validation chain dispatched explicitly.
+  assert.match(publish.run, /x-access-token:\$\{GITHUB_TOKEN\}@github\.com/)
   assert.doesNotMatch(publish.run, /git push origin/)
   assert.match(publish.run, /gh label create product-doc-links-remediation/)
   assert.match(publish.run, /--base master --head "\$branch"/)
   assert.match(publish.run, /--label product-doc-links-remediation\)/)
+  assert.match(publish.run, /node scripts\/docs-workflow\/dispatch-pr-validation\.js \\\n\s+--pr "\$pr_number" \\\n\s+--repo "\$GITHUB_REPOSITORY" \\\n\s+--out tmp\/product-remediation\/dispatch\.json \\\n\s+--execute/)
+  assert.match(publish.run, /gh workflow run localized-docs-validate\.yml \\\n\s+--repo "\$GITHUB_REPOSITORY" \\\n\s+--ref "\$branch" \\\n\s+-f pr_number="\$pr_number"/)
+  assert.match(publish.run, /dispatched site-validation, shared-docs-validate, and localized-docs-validate for #\$\{pr_number\}/)
   assert.match(publish.run, /60000/)
   assert.match(publish.run, /gh pr comment "\$pr_url" --repo "\$GITHUB_REPOSITORY" --body-file tmp\/product-remediation\/classification\/triage\.md/)
   assert.match(source, /persist-credentials: false/)

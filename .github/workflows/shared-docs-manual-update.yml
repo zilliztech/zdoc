@@ -66,7 +66,13 @@ on:
           - 'false'
 
 permissions:
-  contents: read
+  # The lane job delivers its candidate branch and PR with the built-in
+  # GITHUB_TOKEN (PR author github-actions[bot], same contract as
+  # rest-upstream-refresh.yml) and dispatches the validation workflows
+  # explicitly. The discover job re-pins read-only permissions.
+  contents: write
+  pull-requests: write
+  actions: write
 
 # Concurrency design (multi-group schedule + single-group dispatch):
 # - Workflow-level concurrency serializes overlapping schedule ticks against each
@@ -154,8 +160,11 @@ jobs:
       group: shared-docs-manual-lane-${{ matrix.group }}
       cancel-in-progress: false
     permissions:
-      contents: read
-      pull-requests: read
+      # Delivery (branch push, PR creation, validation dispatch) runs on the
+      # built-in GITHUB_TOKEN; every analysis step in this job only reads.
+      contents: write
+      pull-requests: write
+      actions: write
     env:
       MODE: ${{ inputs.mode || 'update' }}
       GROUP: ${{ matrix.group }}
@@ -544,17 +553,14 @@ jobs:
         id: deliver
         if: steps.single_flight.outputs.proceed == 'true' && steps.apply.outputs.result == 'staged'
         env:
-          SHARED_DOCS_UPDATE_PAT: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           DRAFT: ${{ inputs.draft_pr || 'true' }}
           CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
           REPOSITORY: ${{ steps.source.outputs.repository }}
           TRACK: ${{ steps.source.outputs.track }}
         run: |
           set -euo pipefail
-          if [ -z "$SHARED_DOCS_UPDATE_PAT" ]; then
-            echo 'SHARED_DOCS_UPDATE_PAT is not configured; the candidate is committed on this run but was not delivered. Provision the PAT and re-dispatch, or open the PR from the run artifact.' >&2
-            exit 1
-          fi
           base_sha=$(git rev-parse HEAD)
           candidate=$(jq -r '.to // .lock.to.next // empty' "$CANDIDATE_OUT/report.json")
           [[ "$candidate" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::candidate identity missing from the lane report'; exit 1; }
@@ -564,17 +570,21 @@ jobs:
           git checkout -b "$branch"
           git commit -m "chore(shared-docs): $MODE $GROUP to $TRACK ${candidate:0:12}"
           [[ "$(git rev-parse HEAD)" =~ ^[0-9a-f]{40}$ ]] || exit 1
-          authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
-          push_env=(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization")
+          # Gate 10 (house rule from rest-upstream-refresh.yml): the branch and
+          # the PR are created with the built-in GITHUB_TOKEN so the PR author
+          # is github-actions[bot]. A GITHUB_TOKEN-created PR may not trigger
+          # pull_request workflows (the bot-PR phantom CI lesson), so the
+          # validation workflows are dispatched explicitly once the PR exists.
+          push_url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # Global review gap 6: with no open PR for this deterministic branch, a remote branch of
           # the same name is left over from a closed PR; delete it once and push fresh instead of
           # failing as a non-fast-forward on every run.
-          open_for_branch=$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq 'length')
-          if [ "$open_for_branch" = 0 ] && env "${push_env[@]}" git ls-remote --exit-code --heads "https://github.com/$GITHUB_REPOSITORY.git" "$branch" > /dev/null 2>&1; then
+          open_for_branch=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq 'length')
+          if [ "$open_for_branch" = 0 ] && git ls-remote --exit-code --heads "$push_url" "$branch" > /dev/null 2>&1; then
             echo "::notice::Deleting the stale branch $branch (its pull request is closed) before pushing the new candidate."
-            env "${push_env[@]}" git push --delete "https://github.com/$GITHUB_REPOSITORY.git" "$branch"
+            git push --delete "$push_url" "$branch"
           fi
-          env "${push_env[@]}" git push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$branch"
+          git push "$push_url" "HEAD:refs/heads/$branch"
           {
             echo '## Shared-docs manual candidate'
             echo ''
@@ -649,14 +659,35 @@ jobs:
           }
           append_pr_section "$CANDIDATE_OUT/cloud-proposals.md"
           append_pr_section "$CANDIDATE_OUT/cloud-patch-staging.md"
-          GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh label create shared-docs-lane --color D4C5F9 --description 'Automated shared-docs manual lane' --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || true
+          gh label create shared-docs-lane --color D4C5F9 --description 'Automated shared-docs manual lane' --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || true
           draft_args=()
           [[ "$DRAFT" == true ]] && draft_args=(--draft)
-          GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr create \
+          gh pr create \
             --repo "$GITHUB_REPOSITORY" --base "$BASE_REF" --head "$branch" "${draft_args[@]}" \
             --title "shared-docs: $MODE $GROUP to $TRACK ${candidate:0:12}" \
             --body-file "$RUNNER_TEMP/shared-docs-pr-body.md" \
             --label 'shared-docs-lane' | tee "$RUNNER_TEMP/shared-docs-pr-url"
+          # A bot-authored PR gets no native pull_request runs when GitHub holds
+          # them: dispatch the substantive validation plus both required master
+          # checks (same contract as rest-upstream-refresh.yml).
+          pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+          test -n "$pr_number" || {
+            echo "the lane PR for ${branch} could not be queried back after creation" >&2
+            exit 1
+          }
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --out tmp/shared-docs-manual-dispatch.json \
+            --execute
+          read -r pr_head_sha pr_base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+          gh workflow run localized-docs-validate.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$branch" \
+            -f pr_number="$pr_number" \
+            -f source_sha="$pr_head_sha" \
+            -f base_sha="$pr_base_sha"
+          echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
           printf 'Pull request: %s\n' "$(cat "$RUNNER_TEMP/shared-docs-pr-url")" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Summarize the lane outcome
