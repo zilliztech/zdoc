@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Prometheus 监控系统能够在指定的时间间隔内从配置的目标收集指标，评估规则表达式，展示结果，并根据特定条件触发告警。 | Cloud"
 type: origin
-token: LVC1wq5Qginkeskq2G0c0Z8WnPc
-sidebar_position: 1
+token: zh-prometheus-monitoring
+sidebar_position: 75
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/prometheus-monitoring/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Prometheus 监控
@@ -58,7 +57,7 @@ Prometheus 集成仅导出 Serving 集群指标，不导出湖检索型 Database
         authorization:
           type: Bearer
           credentials: {{apiKey}}
-    
+
         static_configs:
           - targets: ["api.cloud.zilliz.com.cn"]
     ```
@@ -71,7 +70,7 @@ Prometheus 集成仅导出 Serving 集群指标，不导出湖检索型 Database
         authorization:
           type: Bearer
           credentials: {{apiKey}}
-    
+
         static_configs:
           - targets: ["YOUR_PROMETHEUS_TARGET"]
     ```
@@ -190,10 +189,10 @@ Zilliz Cloud 暴露的指标带有以下标识符标签：
 
     ```plaintext
     histogram_quantile(
-        0.70, 
+        0.70,
         sum(
             rate(zilliz_request_duration_seconds_bucket{cluster_id='?',request_type='insert'}[1m])
-        ) by (le) 
+        ) by (le)
     )
     ```
 
@@ -216,4 +215,3 @@ Zilliz Cloud 暴露的指标带有以下标识符标签：
     ```plaintext
     sum(increase(zilliz_slow_queries_total{cluster_id=?}[5m]))
     ```
-

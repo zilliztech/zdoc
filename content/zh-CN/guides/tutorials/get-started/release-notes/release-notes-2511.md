@@ -46,7 +46,7 @@ import Grid from '@site/src/components/Grid';
 
         本次发布后，所有订阅计划将统一提升到项目级别进行管理，以提升配置一致性并简化能力治理流程，这对于同时运行多个集群的组织尤为重要。您现有的工作负载、使用能力和计费将保持不变，无需进行任何配置调整。
 
-        发布后创建的新项目需选择订阅计划。目前控制台支持自行创建 Dedicated 版本；如需 BYOC 版本，欢迎[联系销售](https://zilliz.com.cn/contact-sales)咨询。
+        发布后创建的新项目需选择订阅计划。目前控制台支持自行创建 Dedicated 版本；如需 BYOC 版本，欢迎[联系销售](http://zilliz.com.cn/contact-sales)咨询。
 
         在项目内，新创建的集群可选择不同的部署方案，包括 Free、Serverless 和 Dedicated。
 
@@ -56,7 +56,7 @@ import Grid from '@site/src/components/Grid';
 
         - **在迁移过程中开启 Full-Text Search**：现在您可以在从包括 Milvus 在内的各类流行的向量数据库向 Zilliz Cloud 迁移过程中开启并配置 Milvus 提供的基于 BM25 算法的 Full-Text Search 功能。更多内容，可参考[通过 Endpoint 从 Milvus 迁移至 Zilliz Cloud](./via-endpoint#getting-started) 和 [外部迁移概述](./external-migration-basics#configure-full-text-search)。
 
-        - **为告警设置间隔时间**：您可以定制告警通知的发送间隔来抵制重复告警的接收，避免告警信息产生打扰。当前，新告警发送间隔时间默认为 1 小时。更多内容，可以阅读[管理项目告警](./manage-project-alerts#alert-settings)。
+        - **为告警设置间隔时间**：您可以定制告警通知的发送间隔来抵制重复告警的接收，避免告警信息产生打扰。当前，新告警发送间隔时间默认为 1 小时。更多内容，可以阅读[管理项目告警](./manage-project-alerts)。
 
     </div>
 

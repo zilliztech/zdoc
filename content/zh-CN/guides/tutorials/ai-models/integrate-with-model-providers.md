@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在外部服务商托管的文本 Embedding 模型或重新排序模型，必须先让该服务商能够对来自你项目的请求进行身份验证，Zilliz Cloud 才能调用该模型。模型服务集成在项目级别存储服务商颁发的凭证，并为 Zilliz Cloud 提供一个可供文本 Embedding 和重新排序功能引用的集成 ID。这样便无需在各个 Function 或 Ranker 配置中分别填写凭证。 | Cloud"
 type: origin
-token: Psarw6886iSZAvkYGnnclLBgnVd
-sidebar_position: 1
+token: zh-integrate-with-model-providers
+sidebar_position: 0
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/integrate-with-model-providers/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 模型供应商
@@ -121,4 +119,3 @@ import Procedures from '@site/src/components/Procedures';
 - [硅基流动](./siliconflow)
 
 - [硅基流动 Ranker](./siliconflow-model-ranker)
-

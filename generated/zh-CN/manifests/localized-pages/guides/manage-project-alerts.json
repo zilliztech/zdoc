@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "manage-project-alerts",
+  "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
+  "inputs": {
+    "master_commit": "0bd019080aa8cb61f549ee91a02e603791deea9b",
+    "dev_commit": "8d4737a62976d5a192802433dab5ac8fc934b3ef",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-project-alerts/.baseline.json",
+        "sha256": "0a0999b7dba5a570ec0011de12a9d2d5e129fe33404857012e5fbeedfd2e6cb1"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-project-alerts/page.yaml",
+        "sha256": "a4bbb00ad04777c7a71b10b7b21ef5d3ba54070ffbcc31f0b785d4fba6716a0e"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-project-alerts/source.md",
+        "sha256": "8f84489be72baa5710e6c10a73174421097075c586ab4e2fe5324e4bdf18ff81"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "f4a4c6af925487477ce05131973c76d6195575b453315e8ee5ab99440554c7f4",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/manage-project-alerts.md",
+    "sha256": "4d256d61c088f56940cfe39ec14b72de4dd6c14f6a3d3c85f9a89a8577c26417"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/manage-project-alerts.md",
+      "sha256": "4d256d61c088f56940cfe39ec14b72de4dd6c14f6a3d3c85f9a89a8577c26417"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/manage-project-alerts.md",
+      "sha256": "28b0e563ccc88419a78ddaacff46e1fb15bfa8fdc11c27a7bfb450d02bfacd37"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "48455823035",
+  "reference_record_id": "recvmSFd9ZGiTE"
+}

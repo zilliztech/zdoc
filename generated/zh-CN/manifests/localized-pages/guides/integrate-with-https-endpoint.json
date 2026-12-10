@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "integrate-with-https-endpoint",
+  "page_url": "tutorials/management/metrics-alerts/integrate-with-https-endpoint",
+  "inputs": {
+    "master_commit": "0bd019080aa8cb61f549ee91a02e603791deea9b",
+    "dev_commit": "8d4737a62976d5a192802433dab5ac8fc934b3ef",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/integrate-with-https-endpoint/.baseline.json",
+        "sha256": "72e93172c9b20d5019f410eed465e681d7720dd2ddb804d0d31d56383159d899"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/integrate-with-https-endpoint/page.yaml",
+        "sha256": "540d59c8ef3a14237476e370cc2e7cb6f42daf7be82a47ac5c6147a412edf251"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/integrate-with-https-endpoint/source.md",
+        "sha256": "4d29ee7a5b2fd69dbe19bbce966e899265f079303d6e467fd5f5290895ebe576"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "a41f810fd04ab55ba88823018328794d2ba887abfa560e0afab20dead980eb05",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/integrate-with-https-endpoint.md",
+    "sha256": "1b0dbb18bbfdec197738d2c7bf70bd68dfeeac30ae487a2902bf953f7e5b288f"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/integrate-with-https-endpoint.md",
+      "sha256": "1b0dbb18bbfdec197738d2c7bf70bd68dfeeac30ae487a2902bf953f7e5b288f"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/integrate-with-https-endpoint.md",
+      "sha256": "0203628204fef5733b994e47abaa81ae72d1750316a78f29fc083990d66634fd"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "48455823035",
+  "reference_record_id": "reczz28fiIVBzJOc"
+}

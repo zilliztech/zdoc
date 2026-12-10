@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "bbc31ecb8b183231eeb7d6e4c06341163c8350abf8984c961e1a2185b2f826b9",
+  "effective_sha256": "9cae9fe114022dc73e5442fc1b34c2be67371bf91aa9ce62964d2a5d7c913e1b",
   "pages": [
     {
       "page": "add-fields-to-an-existing-collection",
@@ -288,6 +288,18 @@
       "output_sha256": "72db03305571731cabb0d47eb58a1d4aa7f23d691e8db8040254064beddd033c"
     },
     {
+      "page": "integrate-with-https-endpoint",
+      "page_url": "tutorials/management/metrics-alerts/integrate-with-https-endpoint",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/integrate-with-https-endpoint.json",
+      "output_sha256": "1b0dbb18bbfdec197738d2c7bf70bd68dfeeac30ae487a2902bf953f7e5b288f"
+    },
+    {
+      "page": "integrate-with-model-providers",
+      "page_url": "tutorials/ai-models/integrate-with-model-providers",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/integrate-with-model-providers.json",
+      "output_sha256": "329bcc3811995cb3ddcadac99a51e19607603b6f6101d852d2280798762f0c28"
+    },
+    {
       "page": "inverted-index-type",
       "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json",
@@ -378,10 +390,28 @@
       "output_sha256": "312177366dd5ebdcbac07855cde60a0c0761e9933de46df817960ae4bebaacc0"
     },
     {
+      "page": "manage-notification-channels",
+      "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-notification-channels.json",
+      "output_sha256": "5ce76edd823703f62a956fbdd579209efce8dc68a9481d8e7088d6c04c8e54d4"
+    },
+    {
+      "page": "manage-organization-alerts",
+      "page_url": "tutorials/management/metrics-alerts/manage-organization-alerts",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-organization-alerts.json",
+      "output_sha256": "d0d8d007825ab5ab49665018e2f2a59e2e36f423ae0bb39f55c82079d2c51d9b"
+    },
+    {
       "page": "manage-partitions",
       "page_url": "tutorials/development/collection/manage-partitions",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-partitions.json",
       "output_sha256": "7979bade5825321c7ded936040120457a41eb3b056eb15ed606b2088c5c1c766"
+    },
+    {
+      "page": "manage-project-alerts",
+      "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-project-alerts.json",
+      "output_sha256": "4d256d61c088f56940cfe39ec14b72de4dd6c14f6a3d3c85f9a89a8577c26417"
     },
     {
       "page": "manage-snapshots",
@@ -394,6 +424,12 @@
       "page_url": "tutorials/development/search-and-query/filtering/membership-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/membership-match.json",
       "output_sha256": "35d80cd36933340ec3ae7a41129a358971f80a0a0fe181600ec08f5173f119a0"
+    },
+    {
+      "page": "metrics-alerts-reference",
+      "page_url": "tutorials/management/metrics-alerts/metrics-alerts-reference",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/metrics-alerts-reference.json",
+      "output_sha256": "e0b8b2514d8660247654a500e8fe9aaf6dc0b9654f977f3e51e0176db841e8f5"
     },
     {
       "page": "minhash-function",
@@ -466,6 +502,12 @@
       "page_url": "tutorials/development/search-and-query/primary-key-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/primary-key-search.json",
       "output_sha256": "eb449cc2c4ce365826696a716eee41169c43cd6c879fc9fe025c233cc139af33"
+    },
+    {
+      "page": "prometheus-monitoring",
+      "page_url": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/prometheus-monitoring.json",
+      "output_sha256": "b4d58e1f8c1ecbf351f0bca8fcbd3385ebbfa00fd17739ad2000b5d6be594418"
     },
     {
       "page": "ramdom-sampling",
@@ -754,6 +796,12 @@
       "page_url": "tutorials/development/schema/use-timestamptz-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-timestamptz-field.json",
       "output_sha256": "d0ac14219e49c75c779f7e208cad8c06db14f00b03eec7e926b4ea9feb551744"
+    },
+    {
+      "page": "view-cluster-metric-charts",
+      "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-cluster-metric-charts.json",
+      "output_sha256": "a0cf176f9329c0e9d87ceebeb8c39a18c60c9fc3f5ac8c1cd1c8db1371982fd9"
     },
     {
       "page": "view-collections",

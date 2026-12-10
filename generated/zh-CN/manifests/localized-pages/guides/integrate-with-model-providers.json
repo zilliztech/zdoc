@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "integrate-with-model-providers",
+  "page_url": "tutorials/ai-models/integrate-with-model-providers",
+  "inputs": {
+    "master_commit": "0bd019080aa8cb61f549ee91a02e603791deea9b",
+    "dev_commit": "8d4737a62976d5a192802433dab5ac8fc934b3ef",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/integrate-with-model-providers/.baseline.json",
+        "sha256": "135fe455ef2402837772d3c3abd0fdc338a447f82424a9c4e6f4cc228c08bfa6"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/integrate-with-model-providers/page.yaml",
+        "sha256": "c10d3eb00747cb3e7ff1493513967d68b4bf8be1d3b633bcdca6f61505bab04d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/integrate-with-model-providers/source.md",
+        "sha256": "f2b8b9ec811910035b201a4921f1d96ce35ba770635276ec4e9e60c2ff7aa104"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "c813f82cae64d7fb3329ae087aa866ff078d68b453c529cb839b5c861b3df09c",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/ai-models/integrate-with-model-providers.md",
+    "sha256": "329bcc3811995cb3ddcadac99a51e19607603b6f6101d852d2280798762f0c28"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/ai-models/integrate-with-model-providers.md",
+      "sha256": "329bcc3811995cb3ddcadac99a51e19607603b6f6101d852d2280798762f0c28"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "48455823035",
+  "reference_record_id": "recvnetUC9j1AK"
+}

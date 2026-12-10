@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 的告警通知确保您不会错过集群中的任何重要事件。通常情况下，告警通知会发送到您指定的电子邮件地址。此外，您也可以通过自定义 webhook 通知渠道，实现更加无缝和事件驱动的告警通知。本指南将介绍如何管理告警渠道。 | Cloud"
 type: origin
-token: T9z1wL5y9iDgV5kMAx1cAZfxn0b
-sidebar_position: 5
+token: zh-manage-notification-channels
+sidebar_position: 73
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-notification-channels/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理告警渠道
@@ -34,7 +33,7 @@ Zilliz Cloud 的告警通知确保您不会错过集群中的任何重要事件�
 
 ![zh-manage-alert-channel](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/zh-manage-alert-channel.png "zh-manage-alert-channel")
 
-<Procedures>  
+<Procedures>
 
 1. 进入 **项目告警** 页面，点击 **+ 告警**；如需修改已有告警，点击目标告警 **操作** 列中的 **...**，选择 **编辑**。
 
@@ -141,11 +140,11 @@ Zilliz Cloud 的告警通知确保您不会错过集群中的任何重要事件�
     <Admonition type="info" title="说明">
 
     在配置机器人信息时，需为自定义机器人的**安全设置**添加**自定义关键字**：
-    
+
     - **测试**：用于接收连通性测试的告警通知
-    
+
     - **告警**：用于接收正式的告警通知
-    
+
     有关如何配置自定义关键字，请参阅[自定义关键字](https://open.dingtalk.com/document/robots/custom-robot-access)。
 
     </Admonition>
@@ -251,4 +250,3 @@ Zilliz Cloud 提供的 **Webhook** 选项允许您设置自定义的通知渠道
 在设置完告警渠道后，可点击**发送测试消息**图标来验证配置是否有效。
 
 ![zh-test-connectivity](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/zh-test-connectivity.png "zh-test-connectivity")
-

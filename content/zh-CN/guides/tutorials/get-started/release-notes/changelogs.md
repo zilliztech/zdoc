@@ -462,7 +462,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔍   在[迁移时](./via-endpoint#getting-started)可以同步开启 Full-text search 能力。
 
-        - ⏰   为您的集群[设置定时告警间隔时间](./manage-project-alerts#alert-settings)，减少冗余告警信息。
+        - ⏰   为您的集群[设置定时告警间隔时间](./manage-project-alerts)，减少冗余告警信息。
 
         - 🔧   无须重新创建 Collection 即可[启用 Dynamic Field](./modify-collections)。
 

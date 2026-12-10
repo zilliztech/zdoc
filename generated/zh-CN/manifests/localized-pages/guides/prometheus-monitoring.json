@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "prometheus-monitoring",
+  "page_url": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring",
+  "inputs": {
+    "master_commit": "0bd019080aa8cb61f549ee91a02e603791deea9b",
+    "dev_commit": "8d4737a62976d5a192802433dab5ac8fc934b3ef",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/prometheus-monitoring/.baseline.json",
+        "sha256": "29ebee72a40073d703269beeb6e507526996f48cb1b7a69e20103baad7903092"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/prometheus-monitoring/page.yaml",
+        "sha256": "9cbeb376e741458e76b1336eac6fb94ce54bfd4f1448ad8f44357b1d66706d9c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/prometheus-monitoring/source.md",
+        "sha256": "fc56e9f0b0de34e98b79157f91ca954029d3ea0a16e74b78d4310910450c7398"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "d9084867de9aecebecb3279b4af60ab56a0a9fcdbd75c471d535815ff28d259c",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
+    "sha256": "b4d58e1f8c1ecbf351f0bca8fcbd3385ebbfa00fd17739ad2000b5d6be594418"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
+      "sha256": "b4d58e1f8c1ecbf351f0bca8fcbd3385ebbfa00fd17739ad2000b5d6be594418"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
+      "sha256": "6c36a80ea76fc0262c4976f37413ae891b1bd7fdd409163ae5e4cf9ed7e316e9"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "48455823035",
+  "reference_record_id": "recvmSFeRDRivs"
+}

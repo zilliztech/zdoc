@@ -9,17 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "组织告警功能监控您整个 Zilliz Cloud 组织的账单和账户相关指标。与专注于集群性能的项目告警不同，组织告警帮助您追踪现金余额、用量金额，以确保服务不中断并预防意外的账单问题。通过接收关于用量金额耗尽、支付失败和使用量阈值的及时通知，您可以随时掌握账户健康状况，避免服务中断。 | Cloud"
 type: origin
-token: WpDVwYaHMizLWuklBJlcypTzn2d
-sidebar_position: 3
+token: zh-manage-organization-alerts
+sidebar_position: 71
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-organization-alerts/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理组织告警
@@ -38,7 +35,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmbkfl0zw8lgwsn1rjl3mhptl" title="Zilliz Cloud - 查看组织告警 Demo" />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标组织，点击 **组织告警**。
 
@@ -121,7 +118,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmbkgeww28mczsn1rdmgvzr6m" title="配置告警接收设置"/>
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **项目告警**。
 
@@ -156,4 +153,3 @@ import Procedures from '@site/src/components/Procedures';
 - [编辑告警](./manage-organization-alerts#edit-organization-alerts)以调整条件阈值或持续时间要求。
 
 - 暂时[禁用告警](./manage-organization-alerts#enable-or-disable-organization-alert)以停止所有通知（同时保留配置）。
-

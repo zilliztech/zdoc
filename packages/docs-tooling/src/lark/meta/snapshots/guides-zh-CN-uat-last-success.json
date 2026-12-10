@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-09T18:24:09.450Z",
+  "generated_at": "2026-12-10T02:34:30.601Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -11173,44 +11173,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "指标快速参考",
+      "labels": "指标快速参考",
       "slug": "metrics-alerts-reference",
-      "doc_token": "Rca8w6kRRiy7a9kr6adczTcGnoh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Rca8w6kRRiy7a9kr6adczTcGnoh",
-      "source_file": "Rca8w6kRRiy7a9kr6adczTcGnoh.json",
-      "source_hash": "bfe4501d986a0fc5ec7a9f597e5624570ea3f1c8f31b51bb2d0de5191ed8f69c",
-      "node_metadata": {
-        "requested_token": "Rca8w6kRRiy7a9kr6adczTcGnoh",
-        "requested_node_token": "Rca8w6kRRiy7a9kr6adczTcGnoh",
-        "node_token": "Rca8w6kRRiy7a9kr6adczTcGnoh",
-        "origin_node_token": "Rca8w6kRRiy7a9kr6adczTcGnoh",
-        "obj_token": "E8s7dU4GHomf2zx6t24cxdbqnld",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "指标快速参考",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "SlItwMcOyikiWVkr7Glcy9sinMg",
-        "node_create_time": "1705889155",
-        "obj_create_time": "1705889155",
-        "obj_edit_time": "1796183213",
-        "revision_id": "2716"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/metrics-alerts-reference",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "metrics-alerts-reference",
+        "page_url": "tutorials/management/metrics-alerts/metrics-alerts-reference",
+        "inputs_sha256": "0da7f2289bc6dd15c21bc29cda85e24e7785a61fe270c3d98c719b160fb801f7",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/metrics-alerts-reference.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/metrics-alerts-reference"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/metrics-alerts-reference"
+          }
+        ]
       },
-      "node_token": "Rca8w6kRRiy7a9kr6adczTcGnoh",
-      "origin_node_token": "Rca8w6kRRiy7a9kr6adczTcGnoh",
-      "obj_token": "E8s7dU4GHomf2zx6t24cxdbqnld",
-      "obj_type": "docx",
-      "obj_edit_time": "1796183213",
-      "revision_id": "2716",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/metrics-alerts/metrics-alerts-reference",
+      "parent_record_ids": [
+        "recvmSEJ5nnLCO"
+      ],
+      "order": 69,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "A8UFwSbMniMl6IkpJkNc4HsHnLc",
-        "S3BswPJ4NiKl9okZDoycMvbunMb"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/metrics-alerts/metrics-alerts-reference.md",
+        "content/zh-CN/byoc/tutorials/management/metrics-alerts/metrics-alerts-reference.md"
+      ]
     },
     {
       "record_id": "recvmSFbKFMWXI",
@@ -11218,43 +11222,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "查看集群性能指标",
+      "labels": "查看集群性能指标",
       "slug": "view-cluster-metric-charts",
-      "doc_token": "S3BswPJ4NiKl9okZDoycMvbunMb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/S3BswPJ4NiKl9okZDoycMvbunMb",
-      "source_file": "S3BswPJ4NiKl9okZDoycMvbunMb.json",
-      "source_hash": "d785e1cc17da2908153f07d59394b514c5a96b3f56dc01df488d9ecaf45a5a04",
-      "node_metadata": {
-        "requested_token": "S3BswPJ4NiKl9okZDoycMvbunMb",
-        "requested_node_token": "S3BswPJ4NiKl9okZDoycMvbunMb",
-        "node_token": "S3BswPJ4NiKl9okZDoycMvbunMb",
-        "origin_node_token": "S3BswPJ4NiKl9okZDoycMvbunMb",
-        "obj_token": "Hm7RdU3v1oDf9pxlnQHcQ8JAnxR",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "查看集群性能指标",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "SlItwMcOyikiWVkr7Glcy9sinMg",
-        "node_create_time": "1687140974",
-        "obj_create_time": "1687140974",
-        "obj_edit_time": "1796183737",
-        "revision_id": "880"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/view-cluster-metric-charts",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "view-cluster-metric-charts",
+        "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
+        "inputs_sha256": "6f0f9078261c62e363065b0ead08f83499cc51a50a57ede79d0a34e460432c68",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/view-cluster-metric-charts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/view-cluster-metric-charts"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/view-cluster-metric-charts"
+          }
+        ]
       },
-      "node_token": "S3BswPJ4NiKl9okZDoycMvbunMb",
-      "origin_node_token": "S3BswPJ4NiKl9okZDoycMvbunMb",
-      "obj_token": "Hm7RdU3v1oDf9pxlnQHcQ8JAnxR",
-      "obj_type": "docx",
-      "obj_edit_time": "1796183737",
-      "revision_id": "880",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
+      "parent_record_ids": [
+        "recvmSEJ5nnLCO"
+      ],
+      "order": 70,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "Rca8w6kRRiy7a9kr6adczTcGnoh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
+        "content/zh-CN/byoc/tutorials/management/metrics-alerts/view-cluster-metric-charts.md"
+      ]
     },
     {
       "record_id": "recvmSFcmz25mc",
@@ -11262,44 +11271,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "管理组织告警",
+      "labels": "管理组织告警",
       "slug": "manage-organization-alerts",
-      "doc_token": "WpDVwYaHMizLWuklBJlcypTzn2d",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/WpDVwYaHMizLWuklBJlcypTzn2d",
-      "source_file": "WpDVwYaHMizLWuklBJlcypTzn2d.json",
-      "source_hash": "d894362bb7c64d144574587795e4a96d2295f48aaecc4bb2c582f0e019952220",
-      "node_metadata": {
-        "requested_token": "WpDVwYaHMizLWuklBJlcypTzn2d",
-        "requested_node_token": "WpDVwYaHMizLWuklBJlcypTzn2d",
-        "node_token": "WpDVwYaHMizLWuklBJlcypTzn2d",
-        "origin_node_token": "WpDVwYaHMizLWuklBJlcypTzn2d",
-        "obj_token": "CtFqdkFwKorG0mxk90UchuFHnEu",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "管理组织告警",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "SlItwMcOyikiWVkr7Glcy9sinMg",
-        "node_create_time": "1705889112",
-        "obj_create_time": "1705889112",
-        "obj_edit_time": "1794297666",
-        "revision_id": "517"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-organization-alerts",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-organization-alerts",
+        "page_url": "tutorials/management/metrics-alerts/manage-organization-alerts",
+        "inputs_sha256": "86a776da7b4ae040ae1a08ef5416457c2fa1926fedea3f1310ff0ce92a53276a",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-organization-alerts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/manage-organization-alerts"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/manage-organization-alerts"
+          }
+        ]
       },
-      "node_token": "WpDVwYaHMizLWuklBJlcypTzn2d",
-      "origin_node_token": "WpDVwYaHMizLWuklBJlcypTzn2d",
-      "obj_token": "CtFqdkFwKorG0mxk90UchuFHnEu",
-      "obj_type": "docx",
-      "obj_edit_time": "1794297666",
-      "revision_id": "517",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/metrics-alerts/manage-organization-alerts",
+      "parent_record_ids": [
+        "recvmSEJ5nnLCO"
+      ],
+      "order": 71,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "T9z1wL5y9iDgV5kMAx1cAZfxn0b",
-        "WpDVwYaHMizLWuklBJlcypTzn2d"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/metrics-alerts/manage-organization-alerts.md",
+        "content/zh-CN/byoc/tutorials/management/metrics-alerts/manage-organization-alerts.md"
+      ]
     },
     {
       "record_id": "recvmSFd9ZGiTE",
@@ -11307,44 +11320,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "管理项目告警",
+      "labels": "管理项目告警",
       "slug": "manage-project-alerts",
-      "doc_token": "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/EUS8w4x9Ii0BmhkJBfQcsoFln5c",
-      "source_file": "EUS8w4x9Ii0BmhkJBfQcsoFln5c.json",
-      "source_hash": "819d046109434255478cfefd84aa3e23fdecfa57ad7a1dd6aa1c90b6cda39aa1",
-      "node_metadata": {
-        "requested_token": "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
-        "requested_node_token": "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
-        "node_token": "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
-        "origin_node_token": "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
-        "obj_token": "UIsNdIAUFonm7kxtlMCcVgKAnOd",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "管理项目告警",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "SlItwMcOyikiWVkr7Glcy9sinMg",
-        "node_create_time": "1705889129",
-        "obj_create_time": "1705889129",
-        "obj_edit_time": "1794297645",
-        "revision_id": "680"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-project-alerts",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-project-alerts",
+        "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
+        "inputs_sha256": "2030b07fb981e9d0cbc1c734a245067d9da04347ccb8804fc4d0b87758cd42f7",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-project-alerts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/manage-project-alerts"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/manage-project-alerts"
+          }
+        ]
       },
-      "node_token": "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
-      "origin_node_token": "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
-      "obj_token": "UIsNdIAUFonm7kxtlMCcVgKAnOd",
-      "obj_type": "docx",
-      "obj_edit_time": "1794297645",
-      "revision_id": "680",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
+      "parent_record_ids": [
+        "recvmSEJ5nnLCO"
+      ],
+      "order": 72,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
-        "T9z1wL5y9iDgV5kMAx1cAZfxn0b"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/metrics-alerts/manage-project-alerts.md",
+        "content/zh-CN/byoc/tutorials/management/metrics-alerts/manage-project-alerts.md"
+      ]
     },
     {
       "record_id": "recvmSFdIt8kqZ",
@@ -11352,44 +11369,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "管理告警渠道",
+      "labels": "管理告警渠道",
       "slug": "manage-notification-channels",
-      "doc_token": "T9z1wL5y9iDgV5kMAx1cAZfxn0b",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/T9z1wL5y9iDgV5kMAx1cAZfxn0b",
-      "source_file": "T9z1wL5y9iDgV5kMAx1cAZfxn0b.json",
-      "source_hash": "e3adb38cfc31db14395e2e8ce9dda42747a173a03ae1fde3854d813be84e5817",
-      "node_metadata": {
-        "requested_token": "T9z1wL5y9iDgV5kMAx1cAZfxn0b",
-        "requested_node_token": "T9z1wL5y9iDgV5kMAx1cAZfxn0b",
-        "node_token": "T9z1wL5y9iDgV5kMAx1cAZfxn0b",
-        "origin_node_token": "T9z1wL5y9iDgV5kMAx1cAZfxn0b",
-        "obj_token": "PpjhdoB9wo9rLoxkUNXckhB9nic",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "管理告警渠道",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "SlItwMcOyikiWVkr7Glcy9sinMg",
-        "node_create_time": "1712713168",
-        "obj_create_time": "1712713168",
-        "obj_edit_time": "1794299218",
-        "revision_id": "779"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-notification-channels",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-notification-channels",
+        "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
+        "inputs_sha256": "66f8aacba39e5a292b86d6d19428787af5bc7a473033b63c2098a203d3216b78",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-notification-channels.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/manage-notification-channels"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/manage-notification-channels"
+          }
+        ]
       },
-      "node_token": "T9z1wL5y9iDgV5kMAx1cAZfxn0b",
-      "origin_node_token": "T9z1wL5y9iDgV5kMAx1cAZfxn0b",
-      "obj_token": "PpjhdoB9wo9rLoxkUNXckhB9nic",
-      "obj_type": "docx",
-      "obj_edit_time": "1794299218",
-      "revision_id": "779",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
+      "parent_record_ids": [
+        "recvmSEJ5nnLCO"
+      ],
+      "order": 73,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
-        "WpDVwYaHMizLWuklBJlcypTzn2d"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/metrics-alerts/manage-notification-channels.md",
+        "content/zh-CN/byoc/tutorials/management/metrics-alerts/manage-notification-channels.md"
+      ]
     },
     {
       "record_id": "recvmSFeRDRivs",
@@ -11397,41 +11418,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "Prometheus 监控",
+      "labels": "Prometheus 监控",
       "slug": "prometheus-monitoring",
-      "doc_token": "LVC1wq5Qginkeskq2G0c0Z8WnPc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/LVC1wq5Qginkeskq2G0c0Z8WnPc",
-      "source_file": "LVC1wq5Qginkeskq2G0c0Z8WnPc.json",
-      "source_hash": "7d00480171540c910afe06ecb81b18f4a5c1645e93a23246313257039370dbde",
-      "node_metadata": {
-        "requested_token": "LVC1wq5Qginkeskq2G0c0Z8WnPc",
-        "requested_node_token": "LVC1wq5Qginkeskq2G0c0Z8WnPc",
-        "node_token": "LVC1wq5Qginkeskq2G0c0Z8WnPc",
-        "origin_node_token": "LVC1wq5Qginkeskq2G0c0Z8WnPc",
-        "obj_token": "CMcjdNe9po8WwVxyjZZcwdHHnbh",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Prometheus 监控",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "LFcgwSSo1i1sLUkYgH4cpAM3nqf",
-        "node_create_time": "1725430162",
-        "obj_create_time": "1725430162",
-        "obj_edit_time": "1796036132",
-        "revision_id": "624"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/prometheus-monitoring",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "prometheus-monitoring",
+        "page_url": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring",
+        "inputs_sha256": "2184fe7799e664c40e3a3217d0ea28144cef20dd5b5b5cd843e08417d0bf034f",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/prometheus-monitoring.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring"
+          }
+        ]
       },
-      "node_token": "LVC1wq5Qginkeskq2G0c0Z8WnPc",
-      "origin_node_token": "LVC1wq5Qginkeskq2G0c0Z8WnPc",
-      "obj_token": "CMcjdNe9po8WwVxyjZZcwdHHnbh",
-      "obj_type": "docx",
-      "obj_edit_time": "1796036132",
-      "revision_id": "624",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring",
+      "parent_record_ids": [
+        "recvmSFeiM9pCX"
+      ],
+      "order": 75,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md",
+        "content/zh-CN/byoc/tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring.md"
+      ]
     },
     {
       "record_id": "reczz28fiIVBzJOc",
@@ -11439,43 +11467,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "集成 HTTPS Endpoint",
+      "labels": "HTTPS Endpoint",
       "slug": "integrate-with-https-endpoint",
-      "doc_token": "WaxhwltQbiWbGhkQtNbcux6dnic",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/WaxhwltQbiWbGhkQtNbcux6dnic",
-      "source_file": "WaxhwltQbiWbGhkQtNbcux6dnic.json",
-      "source_hash": "b676e57d861bd4431f6fef45b3c4bc45a8c539d70d0e13011f29ec7c79f7ce46",
-      "node_metadata": {
-        "requested_token": "WaxhwltQbiWbGhkQtNbcux6dnic",
-        "requested_node_token": "WaxhwltQbiWbGhkQtNbcux6dnic",
-        "node_token": "WaxhwltQbiWbGhkQtNbcux6dnic",
-        "origin_node_token": "WaxhwltQbiWbGhkQtNbcux6dnic",
-        "obj_token": "MaiCdDWmyo6akYxMmVnc1gcQnOh",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "集成 HTTPS Endpoint",
-        "space_id": "7314484612833640452",
-        "parent_node_token": "KsCAw3MIdi2hynkIb4vcZ8qcnLf",
-        "node_create_time": "1795659037",
-        "obj_create_time": "1795659037",
-        "obj_edit_time": "1796004523",
-        "revision_id": "41"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/integrate-with-https-endpoint",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "integrate-with-https-endpoint",
+        "page_url": "tutorials/management/metrics-alerts/integrate-with-https-endpoint",
+        "inputs_sha256": "f2f0f39a1bea3fb1ef5d324a7a6c00e9aca9c2ee982b83714666c73f27a6152c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/integrate-with-https-endpoint.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/integrate-with-https-endpoint"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/integrate-with-https-endpoint"
+          }
+        ]
       },
-      "node_token": "WaxhwltQbiWbGhkQtNbcux6dnic",
-      "origin_node_token": "WaxhwltQbiWbGhkQtNbcux6dnic",
-      "obj_token": "MaiCdDWmyo6akYxMmVnc1gcQnOh",
-      "obj_type": "docx",
-      "obj_edit_time": "1796004523",
-      "revision_id": "41",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/metrics-alerts/integrate-with-https-endpoint",
+      "parent_record_ids": [
+        "recvmSEJ5nnLCO"
+      ],
+      "order": 76,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "IwAbwxWzQiGVc0khATdcOoCbnCg"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/metrics-alerts/integrate-with-https-endpoint.md",
+        "content/zh-CN/byoc/tutorials/management/metrics-alerts/integrate-with-https-endpoint.md"
+      ]
     },
     {
       "record_id": "recvsCZ2zVuS9N",
@@ -15011,47 +15044,40 @@
       "table_name": "AI 模型",
       "placement_type": "canonical",
       "title": "模型供应商",
+      "labels": "",
       "slug": "integrate-with-model-providers",
-      "doc_token": "Psarw6886iSZAvkYGnnclLBgnVd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Psarw6886iSZAvkYGnnclLBgnVd",
-      "source_file": "Psarw6886iSZAvkYGnnclLBgnVd.json",
-      "source_hash": "b0dcea32b1f2dbc852f0b3ecc1b51c68f51d2ac4dc7c4914ece76042b17598bf",
-      "node_metadata": {
-        "requested_token": "Psarw6886iSZAvkYGnnclLBgnVd",
-        "requested_node_token": "Psarw6886iSZAvkYGnnclLBgnVd",
-        "node_token": "Psarw6886iSZAvkYGnnclLBgnVd",
-        "origin_node_token": "Psarw6886iSZAvkYGnnclLBgnVd",
-        "obj_token": "BPgBdvfQYoPLR8xiDMuch9Aonwc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "模型供应商",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "LFcgwSSo1i1sLUkYgH4cpAM3nqf",
-        "node_create_time": "1762919696",
-        "obj_create_time": "1762919696",
-        "obj_edit_time": "1794359974",
-        "revision_id": "321"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/integrate-with-model-providers",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "integrate-with-model-providers",
+        "page_url": "tutorials/ai-models/integrate-with-model-providers",
+        "inputs_sha256": "aca50fd205891e52d39575766259e508fce227d44b411a4bb30455212e100f60",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/integrate-with-model-providers.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/ai-models/integrate-with-model-providers"
+          }
+        ]
       },
-      "node_token": "Psarw6886iSZAvkYGnnclLBgnVd",
-      "origin_node_token": "Psarw6886iSZAvkYGnnclLBgnVd",
-      "obj_token": "BPgBdvfQYoPLR8xiDMuch9Aonwc",
-      "obj_type": "docx",
-      "obj_edit_time": "1794359974",
-      "revision_id": "321",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/ai-models/integrate-with-model-providers",
+      "parent_record_ids": [],
+      "order": 0,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "FRwPwoZN4ieZeQkEog7cO3EHnMb",
-        "Psarw6886iSZAvkYGnnclLBgnVd",
-        "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-        "XMTNwxeHOiIGU5ksWpvcBlCmnPb",
-        "Y8zAw8Nr5iMpsRkKcQRc3Rn8nXt",
-        "ZhnIwddbqi8R8ekhLiXcho3CnZf"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/ai-models/integrate-with-model-providers.md"
+      ]
     },
     {
       "record_id": "recvtodUrn2QId",
@@ -16924,11 +16950,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Rca8w6kRRiy7a9kr6adczTcGnoh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Rca8w6kRRiy7a9kr6adczTcGnoh",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/metrics-alerts-reference",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "metrics-alerts-reference",
+        "page_url": "tutorials/management/metrics-alerts/metrics-alerts-reference",
+        "inputs_sha256": "0da7f2289bc6dd15c21bc29cda85e24e7785a61fe270c3d98c719b160fb801f7",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/metrics-alerts-reference.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/metrics-alerts-reference"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/metrics-alerts-reference"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFbKFMWXI",
@@ -16947,11 +16992,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "S3BswPJ4NiKl9okZDoycMvbunMb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/S3BswPJ4NiKl9okZDoycMvbunMb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/view-cluster-metric-charts",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "view-cluster-metric-charts",
+        "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
+        "inputs_sha256": "6f0f9078261c62e363065b0ead08f83499cc51a50a57ede79d0a34e460432c68",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/view-cluster-metric-charts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/view-cluster-metric-charts"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/view-cluster-metric-charts"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFcmz25mc",
@@ -16970,11 +17034,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "WpDVwYaHMizLWuklBJlcypTzn2d",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/WpDVwYaHMizLWuklBJlcypTzn2d",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-organization-alerts",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-organization-alerts",
+        "page_url": "tutorials/management/metrics-alerts/manage-organization-alerts",
+        "inputs_sha256": "86a776da7b4ae040ae1a08ef5416457c2fa1926fedea3f1310ff0ce92a53276a",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-organization-alerts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/manage-organization-alerts"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/manage-organization-alerts"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFd9ZGiTE",
@@ -16993,11 +17076,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/EUS8w4x9Ii0BmhkJBfQcsoFln5c",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-project-alerts",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-project-alerts",
+        "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
+        "inputs_sha256": "2030b07fb981e9d0cbc1c734a245067d9da04347ccb8804fc4d0b87758cd42f7",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-project-alerts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/manage-project-alerts"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/manage-project-alerts"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFdIt8kqZ",
@@ -17016,11 +17118,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "T9z1wL5y9iDgV5kMAx1cAZfxn0b",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/T9z1wL5y9iDgV5kMAx1cAZfxn0b",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-notification-channels",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-notification-channels",
+        "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
+        "inputs_sha256": "66f8aacba39e5a292b86d6d19428787af5bc7a473033b63c2098a203d3216b78",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-notification-channels.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/manage-notification-channels"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/manage-notification-channels"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFeiM9pCX",
@@ -17059,11 +17180,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "LVC1wq5Qginkeskq2G0c0Z8WnPc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/LVC1wq5Qginkeskq2G0c0Z8WnPc",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/prometheus-monitoring",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "prometheus-monitoring",
+        "page_url": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring",
+        "inputs_sha256": "2184fe7799e664c40e3a3217d0ea28144cef20dd5b5b5cd843e08417d0bf034f",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/prometheus-monitoring.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring"
+          }
+        ]
+      }
     },
     {
       "record_id": "reczz28fiIVBzJOc",
@@ -17082,11 +17222,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "WaxhwltQbiWbGhkQtNbcux6dnic",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/WaxhwltQbiWbGhkQtNbcux6dnic",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/integrate-with-https-endpoint",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "integrate-with-https-endpoint",
+        "page_url": "tutorials/management/metrics-alerts/integrate-with-https-endpoint",
+        "inputs_sha256": "f2f0f39a1bea3fb1ef5d324a7a6c00e9aca9c2ee982b83714666c73f27a6152c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/integrate-with-https-endpoint.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/metrics-alerts/integrate-with-https-endpoint"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/metrics-alerts/integrate-with-https-endpoint"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvsCYQxNrK0q",
@@ -18763,11 +18922,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Psarw6886iSZAvkYGnnclLBgnVd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Psarw6886iSZAvkYGnnclLBgnVd",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/integrate-with-model-providers",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "integrate-with-model-providers",
+        "page_url": "tutorials/ai-models/integrate-with-model-providers",
+        "inputs_sha256": "aca50fd205891e52d39575766259e508fce227d44b411a4bb30455212e100f60",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/integrate-with-model-providers.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/ai-models/integrate-with-model-providers"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvnetXkjza9X",
@@ -26225,9 +26399,9 @@
   ],
   "table_digests": {
     "tblkdIEI58OHEJn0": "d517d72b132c73aa7c9c5b22637f444849ccff91f26ac05891f8fa81993eb92f",
-    "tblMuHkoG4qMugeX": "f7caa15483d2ae5c3b9dc2f51ffe8a374834100239dec63788eca90319fe130e",
+    "tblMuHkoG4qMugeX": "ec6bccb2b563e7167a8d6d31d3eac10454c0d61f5521805426c13744b4817dd5",
     "tbloC4PVprwYo0P0": "e3e2203ffccb340201aebf0a0d0a3e274b4f0492feecdca888cc44d5230b871d",
-    "tblr7Zec2ReTfRmw": "12f28bf5a8d3d26dfa5c696b65e1dd8ddac6747a321225cf3ed13464122f1939",
+    "tblr7Zec2ReTfRmw": "7b532c3ab1f58f4faaf677da42b0c842ca15bf5fa14bd4b4518abb4ad8bd9be4",
     "tblRaa3JnIhllHb9": "39e4ff2388f265b0445a2dc41871b7ffb386e86013148e447dc0adecfe1b80c7",
     "tblsw6S3J0ekcgNB": "c4d222c0b3da2ba2c92a7a065227dd26f519c451fcc55fc0890f1634c6e39bc7",
     "tblYpqCgevikMomb": "712918cb9222ac1c78f26c756676b20261886ceb0a115aed6f81b3eb0ad194e8",

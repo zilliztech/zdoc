@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "项目告警功能通过对集群指标（如 CU、Query QPS）进行主动监控，在满足指定条件时发送通知，帮助您主动监控 Zilliz Cloud 集群的状态。配置项目告警后，您能在潜在问题出现时立即收到通知，确保及时处理。 | Cloud"
 type: origin
-token: EUS8w4x9Ii0BmhkJBfQcsoFln5c
-sidebar_position: 4
+token: zh-manage-project-alerts
+sidebar_position: 72
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-project-alerts/source.md"
 displayed_sidebar: default
 
 ---
@@ -18,9 +19,7 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理项目告警
@@ -45,7 +44,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmbk6jzy68h60sn1ri2xm74jm" title="Zilliz Cloud - 查看项目告警 Demo" />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **项目告警**。
 
@@ -138,7 +137,7 @@ curl --request GET \
 
 <Supademo id="cmbk75d218h70sn1rkh2gdpc6" title="Zilliz Cloud - 创建项目告警 Demo" />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **项目告警**。
 
@@ -255,7 +254,7 @@ curl --request POST \
 
 <Supademo id="cmbk9psuk8hqqsn1rrpqu0hmo" title="Zilliz Cloud - 配置告警接收设置 Demo" />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **项目告警**。
 
@@ -290,4 +289,3 @@ curl --request POST \
 - [编辑告警](./manage-project-alerts#edit-project-alert)以调整条件阈值或持续时间要求。
 
 - 暂时[禁用告警](./manage-project-alerts#enable-or-disable-project-alert)以停止所有通知（同时保留配置）。
-

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "view-cluster-metric-charts",
+  "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
+  "inputs": {
+    "master_commit": "0bd019080aa8cb61f549ee91a02e603791deea9b",
+    "dev_commit": "8d4737a62976d5a192802433dab5ac8fc934b3ef",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/view-cluster-metric-charts/.baseline.json",
+        "sha256": "53ad722f5ccf8e21f169e0f4179bc8648e36c4792951a92d3089284bbd3ffc54"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/view-cluster-metric-charts/page.yaml",
+        "sha256": "4c4b02b987bd2dd50a24735beb9877da405cbf72d952c9d0ecaa6a4c02cfda44"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/view-cluster-metric-charts/source.md",
+        "sha256": "c50e8c1bca050a672a57fe651a5b06798b37cfaa14240ab0c4dc4afc68373e46"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "1b68c35b97b2e7d14c7085bf16bd4c863667042f3de959a1115c017bee2709fb",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
+    "sha256": "a0cf176f9329c0e9d87ceebeb8c39a18c60c9fc3f5ac8c1cd1c8db1371982fd9"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
+      "sha256": "a0cf176f9329c0e9d87ceebeb8c39a18c60c9fc3f5ac8c1cd1c8db1371982fd9"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/view-cluster-metric-charts.md",
+      "sha256": "4438ed951479b8367b7e6a9d1f857e9be02605fa9bd2afee530c7ef0c1e8aeb7"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "48455823035",
+  "reference_record_id": "recvmSFbKFMWXI"
+}

@@ -9,17 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "通过指标图表，您可以查看 Serving 集群的请求量、延迟和资源使用情况，也可以查看单个 Collection 的指标。 | Cloud"
 type: origin
-token: S3BswPJ4NiKl9okZDoycMvbunMb
-sidebar_position: 2
+token: zh-view-cluster-metric-charts
+sidebar_position: 70
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/view-cluster-metric-charts/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 查看集群性能指标

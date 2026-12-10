@@ -568,6 +568,30 @@
       "last_seen_record_id": "recvmzPfz92VWT"
     },
     {
+      "page": "integrate-with-https-endpoint",
+      "page_url": "tutorials/management/metrics-alerts/integrate-with-https-endpoint",
+      "feishu_token": "WaxhwltQbiWbGhkQtNbcux6dnic",
+      "feishu_aliases": [
+        "WaxhwltQbiWbGhkQtNbcux6dnic",
+        "MaiCdDWmyo6akYxMmVnc1gcQnOh"
+      ],
+      "anchors": {},
+      "activated_in": "48455823035",
+      "last_seen_record_id": "reczz28fiIVBzJOc"
+    },
+    {
+      "page": "integrate-with-model-providers",
+      "page_url": "tutorials/ai-models/integrate-with-model-providers",
+      "feishu_token": "Psarw6886iSZAvkYGnnclLBgnVd",
+      "feishu_aliases": [
+        "Psarw6886iSZAvkYGnnclLBgnVd",
+        "BPgBdvfQYoPLR8xiDMuch9Aonwc"
+      ],
+      "anchors": {},
+      "activated_in": "48455823035",
+      "last_seen_record_id": "recvnetUC9j1AK"
+    },
+    {
       "page": "inverted-index-type",
       "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
       "feishu_token": "QeJCwBNh6iYssQkYcATcbjYun6c",
@@ -748,6 +772,30 @@
       "last_seen_record_id": "recvmzPu0ncw4j"
     },
     {
+      "page": "manage-notification-channels",
+      "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
+      "feishu_token": "T9z1wL5y9iDgV5kMAx1cAZfxn0b",
+      "feishu_aliases": [
+        "T9z1wL5y9iDgV5kMAx1cAZfxn0b",
+        "PpjhdoB9wo9rLoxkUNXckhB9nic"
+      ],
+      "anchors": {},
+      "activated_in": "48455823035",
+      "last_seen_record_id": "recvmSFdIt8kqZ"
+    },
+    {
+      "page": "manage-organization-alerts",
+      "page_url": "tutorials/management/metrics-alerts/manage-organization-alerts",
+      "feishu_token": "WpDVwYaHMizLWuklBJlcypTzn2d",
+      "feishu_aliases": [
+        "WpDVwYaHMizLWuklBJlcypTzn2d",
+        "CtFqdkFwKorG0mxk90UchuFHnEu"
+      ],
+      "anchors": {},
+      "activated_in": "48455823035",
+      "last_seen_record_id": "recvmSFcmz25mc"
+    },
+    {
       "page": "manage-partitions",
       "page_url": "tutorials/development/collection/manage-partitions",
       "feishu_token": "T944whOEaiDKWbkhJVUcLxmNnRg",
@@ -758,6 +806,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzPK9zr4hO"
+    },
+    {
+      "page": "manage-project-alerts",
+      "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
+      "feishu_token": "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
+      "feishu_aliases": [
+        "EUS8w4x9Ii0BmhkJBfQcsoFln5c",
+        "UIsNdIAUFonm7kxtlMCcVgKAnOd"
+      ],
+      "anchors": {},
+      "activated_in": "48455823035",
+      "last_seen_record_id": "recvmSFd9ZGiTE"
     },
     {
       "page": "manage-snapshots",
@@ -782,6 +842,18 @@
       "anchors": {},
       "activated_in": "47980832414",
       "last_seen_record_id": "reczz28TAq54skNk"
+    },
+    {
+      "page": "metrics-alerts-reference",
+      "page_url": "tutorials/management/metrics-alerts/metrics-alerts-reference",
+      "feishu_token": "Rca8w6kRRiy7a9kr6adczTcGnoh",
+      "feishu_aliases": [
+        "Rca8w6kRRiy7a9kr6adczTcGnoh",
+        "E8s7dU4GHomf2zx6t24cxdbqnld"
+      ],
+      "anchors": {},
+      "activated_in": "48455823035",
+      "last_seen_record_id": "recvmSFaDmmv3B"
     },
     {
       "page": "minhash-function",
@@ -926,6 +998,18 @@
       "anchors": {},
       "activated_in": "47980832414",
       "last_seen_record_id": "recvmB4af4gaFG"
+    },
+    {
+      "page": "prometheus-monitoring",
+      "page_url": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring",
+      "feishu_token": "LVC1wq5Qginkeskq2G0c0Z8WnPc",
+      "feishu_aliases": [
+        "LVC1wq5Qginkeskq2G0c0Z8WnPc",
+        "CMcjdNe9po8WwVxyjZZcwdHHnbh"
+      ],
+      "anchors": {},
+      "activated_in": "48455823035",
+      "last_seen_record_id": "recvmSFeRDRivs"
     },
     {
       "page": "ramdom-sampling",
@@ -1494,6 +1578,18 @@
       "anchors": {},
       "activated_in": "47980832414",
       "last_seen_record_id": "recvmzOMcG2WYk"
+    },
+    {
+      "page": "view-cluster-metric-charts",
+      "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
+      "feishu_token": "S3BswPJ4NiKl9okZDoycMvbunMb",
+      "feishu_aliases": [
+        "S3BswPJ4NiKl9okZDoycMvbunMb",
+        "Hm7RdU3v1oDf9pxlnQHcQ8JAnxR"
+      ],
+      "anchors": {},
+      "activated_in": "48455823035",
+      "last_seen_record_id": "recvmSFbKFMWXI"
     },
     {
       "page": "view-collections",

@@ -9,17 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "如果您希望在现有的监控、日志分析或安全审计系统中处理 Zilliz Cloud 日志，可以将接收服务配置为 HTTPS Endpoint 集成。例如，安全团队可用审计日志调查操作记录，运维团队可用访问日志和慢日志排查查询问题。 | BYOC"
 type: origin
-token: WaxhwltQbiWbGhkQtNbcux6dnic
-sidebar_position: 7
+token: zh-integrate-with-https-endpoint
+sidebar_position: 76
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/integrate-with-https-endpoint/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 集成 HTTPS Endpoint
@@ -116,4 +113,3 @@ import Procedures from '@site/src/components/Procedures';
 
 - **为什么接收端收到了请求，却无法搜索或分析日志？**<br/>
   请接收服务负责人检查解析和后续处理，确认服务支持选用的日志格式，并将日志写入预期的存储或索引。
-
