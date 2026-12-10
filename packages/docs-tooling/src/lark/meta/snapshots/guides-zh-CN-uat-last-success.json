@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-10T02:34:30.601Z",
+  "generated_at": "2026-12-10T10:28:50.019Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -10174,7 +10174,7 @@
       "doc_token": "ER5PwvwjIiBcG4kughjcE1GLnjh",
       "doc_link": "https://zilliverse.feishu.cn/wiki/ER5PwvwjIiBcG4kughjcE1GLnjh",
       "source_file": "ER5PwvwjIiBcG4kughjcE1GLnjh.json",
-      "source_hash": "94b47818b502e90a821093fd1c303c4266d632aadd7363bfc8d8d897faf6ff51",
+      "source_hash": "7e77d56539005c68241bfd29f12ace4d2bc92eedddaa68a91ae3ae3ed1b3650a",
       "node_metadata": {
         "requested_token": "ER5PwvwjIiBcG4kughjcE1GLnjh",
         "requested_node_token": "ER5PwvwjIiBcG4kughjcE1GLnjh",
@@ -10188,14 +10188,14 @@
         "parent_node_token": "ResZwp9H4itTv4k4P4lcmwUZnvc",
         "node_create_time": "1775531359",
         "obj_create_time": "1775531359",
-        "obj_edit_time": "1796615734",
+        "obj_edit_time": "1796888234",
         "revision_id": "145"
       },
       "node_token": "ER5PwvwjIiBcG4kughjcE1GLnjh",
       "origin_node_token": "ER5PwvwjIiBcG4kughjcE1GLnjh",
       "obj_token": "WVkedUQsFodXlwxB664c8OeBnCe",
       "obj_type": "docx",
-      "obj_edit_time": "1796615734",
+      "obj_edit_time": "1796888234",
       "revision_id": "145",
       "publish_targets": [
         "Zilliz.PaaS",
@@ -14378,7 +14378,7 @@
       "doc_token": "PINDwgtlliTeaqkEQTXcZD7EnGg",
       "doc_link": "https://zilliverse.feishu.cn/wiki/PINDwgtlliTeaqkEQTXcZD7EnGg",
       "source_file": "PINDwgtlliTeaqkEQTXcZD7EnGg.json",
-      "source_hash": "15b7bdba81164032d6ec08128534ebf03819b91cbe8fdf0b2c95c76ae1d9cbad",
+      "source_hash": "b2ecba0a956ff304c1a7974692d29174fa896e7eb885521ed703a1ad7cf94535",
       "node_metadata": {
         "requested_token": "PINDwgtlliTeaqkEQTXcZD7EnGg",
         "requested_node_token": "PINDwgtlliTeaqkEQTXcZD7EnGg",
@@ -14837,7 +14837,7 @@
       "doc_token": "UbZFweDSZiA799k4KxbcCamrnFh",
       "doc_link": "https://zilliverse.feishu.cn/wiki/UbZFweDSZiA799k4KxbcCamrnFh",
       "source_file": "UbZFweDSZiA799k4KxbcCamrnFh.json",
-      "source_hash": "fe0ebd6f14644c36096825c3f11fc9b092066d5597098fbd733735363e7ddff8",
+      "source_hash": "d1be5127a7b0a54b1e6edbb640f83b27d6c6e5d32c3e600942260218cc3decbd",
       "node_metadata": {
         "requested_token": "UbZFweDSZiA799k4KxbcCamrnFh",
         "requested_node_token": "UbZFweDSZiA799k4KxbcCamrnFh",
@@ -14851,15 +14851,15 @@
         "parent_node_token": "PINDwgtlliTeaqkEQTXcZD7EnGg",
         "node_create_time": "1781779432",
         "obj_create_time": "1781779432",
-        "obj_edit_time": "1796038563",
-        "revision_id": "6"
+        "obj_edit_time": "1796888499",
+        "revision_id": "8"
       },
       "node_token": "UbZFweDSZiA799k4KxbcCamrnFh",
       "origin_node_token": "UbZFweDSZiA799k4KxbcCamrnFh",
       "obj_token": "NkpXd029FouuUUx1JZdc2kLQnzN",
       "obj_type": "docx",
-      "obj_edit_time": "1796038563",
-      "revision_id": "6",
+      "obj_edit_time": "1796888499",
+      "revision_id": "8",
       "publish_targets": [
         "Zilliz.SaaS"
       ],

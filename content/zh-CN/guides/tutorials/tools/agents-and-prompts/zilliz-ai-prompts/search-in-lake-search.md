@@ -111,7 +111,7 @@ import Admonition from '@theme/Admonition';
 - 根据 raw data size、query frequency 和 concurrency expectations 推荐 On-demand cluster CU size。
 - 在最终确定建议前指出已记录限制：
   - On-demand clusters 仅适用于 Enterprise projects
-  - 除非另有安排，目前 On-demand clusters 仅支持 AWS `us-west-2`
+  - On-demand 集群目前仅在部分地域可用。具体可用地域请参阅[《云服务提供商和地域》](https://docs.zilliz.com.cn/docs/cloud-providers-and-regions)。
   - `8 <= CU size <= 256`
   - CU size 必须以 8 为增量增加
   - 每 8 CU 最多支持搜索 3 TB raw data
@@ -229,7 +229,7 @@ import Admonition from '@theme/Admonition';
 
 - On-demand search 处于 Public Preview。
 - On-demand clusters 仅适用于 Enterprise projects。
-- 当前文档记录 On-demand clusters 仅在 AWS `us-west-2` 可用。
+- On-demand 集群目前仅在部分地域可用。具体可用地域请参阅[《云服务提供商和地域》](https://docs.zilliz.com.cn/docs/cloud-providers-and-regions)。
 - On-demand databases 是 project-level resources，由 project 中所有 On-demand clusters 共享。
 - External Collections 可用于 On-demand computing 的 databases。
 - External Collection operations 需要 API-key authentication。
