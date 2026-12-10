@@ -1,0 +1,72 @@
+---
+title: "NewHNSWSQAnnParam() | Go"
+slug: /go/go/AnnParam-NewHNSWSQAnnParam
+sidebar_label: "NewHNSWSQAnnParam()"
+beta: false
+added_since: v3.0.x
+last_modified: false
+deprecate_since: false
+notebook: false
+description: "此操作会为 HNSWSQ 索引创建搜索参数配置，用于调整标量量化 HNSW 图的搜索时行为。 | Go"
+type: docx
+token: EYsfdEOCqow86txk8EUcXRB6ndf
+sidebar_position: 14
+keywords: 
+  - 深度学习
+  - 知识库
+  - 自然语言处理
+  - AI 聊天机器人
+  - Zilliz
+  - Zilliz Cloud
+  - 云
+  - NewHNSWSQAnnParam
+  - gov230
+displayed_sidebar: goSidebar
+
+---
+
+# NewHNSWSQAnnParam()
+
+此函数为 HNSW_SQ 索引创建一个 ANN 搜索参数集，并支持配置 ef（搜索范围）值。
+
+```go
+func NewHNSWSQAnnParam(ef int) *hnswQuantAnnParam
+```
+
+**参数：**
+
+- **ef**（*int*）
+
+    搜索期间动态候选列表的大小。值越大，召回率越高，但延迟也越大。必须大于或等于 topK。
+
+**返回：**
+
+*[AnnParam](./AnnParam-AnnParam)*
+
+一个 ANN 搜索参数实例。通过 `WithAnnParam()` 将其传递给搜索选项。
+
+**构建器方法：**
+
+- `WithRefineK(refineK float64)`
+
+    设置细化索引重新排序的候选数量，该数量是所请求 top-k 的倍数。诸如 1.5 的小数值是有意义的。仅对使用 `WithRefineType` 构建的索引有用。
+
+- `WithSeedEf(seedEf int)`
+
+    设置用于初始化迭代器搜索的 ef。
+
+## 示例\{#example}
+
+```go
+import (
+	"github.com/milvus-io/milvus/client/v3/index"
+	"github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+// Create ANN search parameters
+param := index.NewHNSWSQAnnParam(10)
+
+// Use with a search option
+option := milvusclient.NewSearchOption("collection_name", limit, vectors).
+    WithAnnParam(param)
+```

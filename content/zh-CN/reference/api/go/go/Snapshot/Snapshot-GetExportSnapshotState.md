@@ -1,0 +1,100 @@
+---
+title: "GetExportSnapshotState() | Go"
+slug: /go/go/Snapshot-GetExportSnapshotState
+sidebar_label: "GetExportSnapshotState()"
+beta: ON REQUEST
+added_since: v3.0.x
+last_modified: v3.0.x
+deprecate_since: false
+notebook: false
+description: "此操作查询异步快照导出任务的状态和进度。 | Go"
+type: docx
+token: Coq7d7x5qoOApzxWQAZcQ2wSnee
+sidebar_position: 4
+keywords: 
+  - Milvus 开源
+  - Milvus 如何工作
+  - Zilliz 向量 Database
+  - Zilliz Database
+  - zilliz
+  - zilliz cloud
+  - cloud
+  - GetExportSnapshotState
+  - gov230
+displayed_sidebar: goSidebar
+
+---
+
+# GetExportSnapshotState()
+
+此操作查询异步快照导出任务的状态和进度。
+
+```go
+func (c *Client) GetExportSnapshotState(ctx context.Context, opt GetExportSnapshotStateOption, callOptions ...grpc.CallOption) (*milvuspb.ExportSnapshotInfo, error)
+```
+
+## 请求语法\{#request-syntax}
+
+```go
+option := milvusclient.NewGetExportSnapshotStateOption(jobID)
+
+info, err := cli.GetExportSnapshotState(ctx, option)
+```
+
+**参数：**
+
+- **jobID** （*int64*）
+
+    由 `ExportSnapshot()` 返回的任务 ID。
+
+**构建器方法：**
+
+- `NewGetExportSnapshotStateOption(jobID int64)`
+
+    为要查询的导出任务创建一个新选项。
+
+**返回类型：**
+
+*milvuspb.ExportSnapshotInfo, error*
+
+**返回：**
+
+指定导出快照任务的持久状态。如果操作失败，则返回错误。
+
+**异常：**
+
+- **error**
+
+    检查 `err != nil` 以获取失败详情。
+
+## 示例\{#example}
+
+```go
+import (
+	"context"
+	"fmt"
+
+	"github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
+
+milvusAddr := "YOUR_CLUSTER_ENDPOINT"
+
+cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+	Address: milvusAddr,
+})
+if err != nil {
+	// handle error
+}
+
+defer cli.Close(ctx)
+
+info, err := cli.GetExportSnapshotState(ctx, milvusclient.NewGetExportSnapshotStateOption(jobID))
+if err != nil {
+	// handle error
+}
+
+fmt.Printf("Export state: %v\n", info.GetState())
+```
