@@ -371,6 +371,26 @@ it.each(['repository-image-only', 'unrelated-tree-only'] as const)('excludes %s 
   expect(pages[0].rawTrees[1].entries).toEqual(pages[0].rawTrees[2].entries)
   expect(result.groups).toEqual([])
 }, 120000)
+it('authenticates repository images stored outside site/en/ via Git tree proofs and rejects tampered blobs', async () => {
+  const f = await simpleFixture()
+  await write(f.repo, 'assets/root-diagram.png', new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3]))
+  const head = await f.sourceChange('site/en/build-pipeline.md', '---\nid: build-pipeline.md\ntitle: Source\nsummary: Source fixture\n---\n## Source\n\n![Root Diagram](../../assets/root-diagram.png)\n')
+  const request = await f.request()
+  expect(request.pins.source).toBe(head)
+  const wire = await provider.collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
+  const checked = validateBatchWire(wire, request)
+  const targetImages = checked.images.find(group => group.role === 'target')!.images
+  expect(targetImages).toContainEqual(expect.objectContaining({origin: {kind: 'repository', commit: head, path: 'assets/root-diagram.png'}}))
+  const rootImage = targetImages.find(image => image.origin.kind === 'repository' && image.origin.path === 'assets/root-diagram.png')!
+  expect(rootImage.ref).toBeTruthy()
+  expect(batch.projectBatchMaterialFixture(wire, request).ownershipReasons).toEqual([])
+  const tamperedBlobs = wire.blobs.map(blob => {
+    if (blob.ref.sha256 !== rootImage.ref!.sha256) return blob
+    const altered = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 9, 9, 9])
+    return {ref: blob.ref, base64: altered.toString('base64')}
+  })
+  expect(() => validateBatchWire({...wire, blobs: tamperedBlobs}, request)).toThrow()
+}, 120000)
 it('checks BYOC effective anchors against its actual transformed output', async () => {
   const f = await simpleFixture('## Source\n[Target](public-target.md#Only-Cloud)\n', '<exclude target="paas">\n\n## Only Cloud\n\nBody.\n\n</exclude>\n')
   await write(f.sharedDocs, 'pages/shared-target/page.yaml', (await (await import('node:fs/promises')).readFile(join(f.sharedDocs, 'pages/shared-target/page.yaml'), 'utf8')) + 'transforms:\n  - operation: replace\n    target: {block: section}\n    content: {file: replacement.md}\n')

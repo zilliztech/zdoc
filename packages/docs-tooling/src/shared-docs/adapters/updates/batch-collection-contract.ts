@@ -411,10 +411,18 @@ export function batchGitInventoryReader(
         verifySubtree(en.oid, true, new Set())
       }
       return {commit, treeOid, absentPaths, oidOf(path) {
-        if (!en || !path.startsWith('site/en/')) return undefined
-        let entry = en
-        for (const component of path.slice('site/en/'.length).split('/')) {
-          if (entry?.mode !== '40000') return undefined
+        if (path.startsWith('site/en/')) {
+          if (!en) return undefined
+          let entry: {mode: string; oid: string} | undefined = en
+          for (const component of path.slice('site/en/'.length).split('/')) {
+            if (entry?.mode !== '40000') return undefined
+            entry = tree(entry.oid).get(component)
+          }
+          return entry?.mode === '100644' || entry?.mode === '100755' ? entry.oid : undefined
+        }
+        let entry: {mode: string; oid: string} | undefined = {mode: '40000', oid: treeOid}
+        for (const component of path.split('/')) {
+          if (entry?.mode !== '40000' || !refs.has(entry.oid)) return undefined
           entry = tree(entry.oid).get(component)
         }
         return entry?.mode === '100644' || entry?.mode === '100755' ? entry.oid : undefined
