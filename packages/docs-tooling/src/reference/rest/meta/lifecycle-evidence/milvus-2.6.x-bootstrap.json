@@ -12,7 +12,7 @@
   },
   "summary": {
     "fragments": 16,
-    "elements": 2500,
+    "elements": 2502,
     "highConfidenceIncremental": 294,
     "managedFloor": 2048,
     "modified": 11,
@@ -65090,6 +65090,60 @@
         "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       }
+    },
+    {
+      "elementType": "operation",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
+      "previousLifecycle": {},
+      "source": {
+        "repository": "milvus-io/milvus",
+        "baseTag": "v2.6.14",
+        "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
+      },
+      "confidence": "managed-floor",
+      "rationale": "Present in the earliest managed 2.6.x baseline; 2.6.x is a management floor and does not claim true first introduction.",
+      "addedBy": "/paths/~1v2~1vectordb~1jobs~1import~1create/post/parameters",
+      "fragment": "11-import-operations-v2.json",
+      "jsonPointer": "/paths/~1v2~1vectordb~1jobs~1import~1create/post/parameters/1",
+      "lifecycle": {
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
+        "x-deprecated-since": null
+      }
+    },
+    {
+      "elementType": "operation",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
+      "previousLifecycle": {},
+      "source": {
+        "repository": "milvus-io/milvus",
+        "baseTag": "v2.6.14",
+        "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
+      },
+      "confidence": "managed-floor",
+      "rationale": "Present in the earliest managed 2.6.x baseline; 2.6.x is a management floor and does not claim true first introduction.",
+      "addedBy": "/paths/~1v2~1vectordb~1jobs~1import~1create/post/parameters",
+      "fragment": "11-import-operations-v2.json",
+      "jsonPointer": "/paths/~1v2~1vectordb~1jobs~1import~1create/post/parameters/1/schema",
+      "lifecycle": {
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
+        "x-deprecated-since": null
+      }
     }
   ],
   "managedFloorPolicy": {
@@ -65100,7 +65154,7 @@
   "reproducibility": {
     "capturedAt": "2026-08-15",
     "bridgeCommit": "cc5fc33c64a42714a341103f0d29f598fbe6e032",
-    "fragmentInventorySha256": "f24722bd628313b4073125992735d15838da915d430ca73daca1ad1d1e36bf9f",
+    "fragmentInventorySha256": "4fa302d8478a2aa9bfd9acda9ba4ecd4a38ac1c2c9aefa57f1b84fad6b188a31",
     "generatorInputs": [
       {
         "path": ".claude/skills/api-reference-sync/scripts/fix-openapi-spec.js",
