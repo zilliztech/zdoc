@@ -25,6 +25,7 @@ assert.equal(generator.getPlane('cluster-user-operations-v2', 'zilliz'), 'data-p
 assert.equal(generator.getPlane('cloud-access-control-operations-v2', 'zilliz'), 'control-plane')
 assert.equal(generator.getPlane('cloud-api-key-operations-v2', 'zilliz'), 'control-plane')
 assert.equal(generator.getPlane('collection-operations-v2', 'zilliz'), 'data-plane')
+assert.equal(generator.getPlane('customer-managed-encryption-key-operations-v2', 'zilliz'), 'control-plane')
 assert.equal(generator.getPlane('cluster-role-operations-v2', 'milvus'), 'data-plane')
 
 const explicit = new RefGen({

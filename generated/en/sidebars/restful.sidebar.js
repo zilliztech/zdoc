@@ -975,6 +975,49 @@ module.exports = [
                 "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/validate-model-integration-v2"
               }
             ]
+          },
+          {
+            "type": "category",
+            "label": "Customer Managed Encryption Key Operations (V2)",
+            "key": "category:v2/control-plane-v2/customer-managed-encryption-key-operations-v2",
+            "items": [
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/list-customer-managed-encryption-keys-v2",
+                "label": "List Customer Managed Encryption Keys (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/list-customer-managed-encryption-keys-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/create-customer-managed-encryption-key-configuration-v2",
+                "label": "Create Customer Managed Encryption Key Configuration (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/create-customer-managed-encryption-key-configuration-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/describe-customer-managed-encryption-key-v2",
+                "label": "Describe Customer Managed Encryption Key (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/describe-customer-managed-encryption-key-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/delete-customer-managed-encryption-key-configuration-v2",
+                "label": "Delete Customer Managed Encryption Key Configuration (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/delete-customer-managed-encryption-key-configuration-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/prepare-customer-managed-encryption-key-authorization-materials-v2",
+                "label": "Prepare Customer Managed Encryption Key Authorization Materials (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/prepare-customer-managed-encryption-key-authorization-materials-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/validate-customer-managed-encryption-key-configuration-v2",
+                "label": "Validate Customer Managed Encryption Key Configuration (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/validate-customer-managed-encryption-key-configuration-v2"
+              }
+            ]
           }
         ]
       },

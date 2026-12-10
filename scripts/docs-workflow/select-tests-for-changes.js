@@ -8,6 +8,7 @@ const {execFileSync} = require('node:child_process')
 const MATRIX_FILE = path.join(__dirname, 'test-matrix.json')
 const OWNERSHIP_FILE = path.resolve(__dirname, '../../deploy/contracts/master-tooling-sync.json')
 const REPOSITORY_ROOT = path.resolve(__dirname, '../..')
+const GIT_PATH_LIST_MAX_BUFFER = 64 * 1024 * 1024
 
 function normalizeRepositoryPath(value) {
   if (typeof value !== 'string' || !value || path.isAbsolute(value) || /[\\\0\r\n]/u.test(value)) {
@@ -74,7 +75,7 @@ function resolveCommit(reference, cwd = REPOSITORY_ROOT) {
 function changedFilesBetween(base, head, cwd = REPOSITORY_ROOT) {
   const baseSha = resolveCommit(base, cwd)
   const headSha = resolveCommit(head, cwd)
-  const output = execFileSync('git', ['diff', '--name-only', '-z', '--no-renames', `${baseSha}...${headSha}`], {cwd})
+  const output = execFileSync('git', ['diff', '--name-only', '-z', '--no-renames', `${baseSha}...${headSha}`], {cwd, maxBuffer: GIT_PATH_LIST_MAX_BUFFER})
   return output.toString('utf8').split('\0').filter(Boolean)
 }
 
@@ -84,7 +85,7 @@ function changedFilesBetween(base, head, cwd = REPOSITORY_ROOT) {
 // local checkout cannot change what a diff-mode run selects. Explicit-path mode
 // keeps strict behavior so a typo still fails loudly.
 function headTreeFiles(headSha, cwd = REPOSITORY_ROOT) {
-  const output = execFileSync('git', ['ls-tree', '-r', '--name-only', '-z', headSha], {cwd})
+  const output = execFileSync('git', ['ls-tree', '-r', '--name-only', '-z', headSha], {cwd, maxBuffer: GIT_PATH_LIST_MAX_BUFFER})
   return new Set(output.toString('utf8').split('\0').filter(Boolean))
 }
 
