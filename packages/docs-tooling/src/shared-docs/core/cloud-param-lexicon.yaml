@@ -324,3 +324,20 @@ classes:
     notes: >-
       Source SDK: none yet. Trigger sample: the Zilliz Cloud capacity-unit parameter
       (`cuSize`); carried for SDKs that expose it. No node SDK page declares this anchor.
+
+  - key: tls
+    match:
+      - ssl
+    cloud_only: false
+    evidence: []
+    negative_contexts: []
+    notes: >-
+      Behavior delta, not a cloud-only parameter: self-hosted Milvus also supports TLS, but on
+      Zilliz Cloud every data-plane connection is TLS (the `https://` endpoint enables it, or
+      the SDK's `ssl` option). Declared with `cloud_only: false` so a hit flags a
+      connection/TLS configuration page as a cloud-behavior overlay candidate without claiming
+      the API itself is cloud-only. Trigger samples: the node manual's cloud insert
+      "On Zilliz Cloud, always connect over TLS" (shared-docs/node/content/milvus-client-ssl.md);
+      the unmarked TLS sections that need the same insert — cpp `Client/Connect.md`
+      (`WithTls`/`EnableTls` chain) and go `Client/ClientConfig.md` (`EnableTLSAuth`,
+      `WithTLSConfig`). Added 2026-12-10 per the cloud-content coverage-gap ruling.

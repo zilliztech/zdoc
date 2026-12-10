@@ -84,6 +84,7 @@ async function writeFixture(root, {
     plainSources = {},
     cloudOnlyPages = [],
     watcherPaths = ['milvus/bulkwriter/VolumeManager.ts'],
+    layer2 = true,
 } = {}) {
     const sourceRepo = path.join(root, 'sdk')
     await mkdir(sourceRepo, { recursive: true })
@@ -141,21 +142,23 @@ async function writeFixture(root, {
     // An empty `symbols:` list is invalid on purpose: "no anchor" is the absence of the field.
     if (volumeSymbols.length > 0) watchers.push('    symbols:', ...volumeSymbols.map(symbol => `      - ${symbol}`))
     watchers.push('    discovery: true', '    cloud_pages:', ...boundPages.map(page => `      - ${page}`))
-    await write(groupDir, 'cloud-source.yaml', [
-        'schema_version: 1',
-        'sources:',
-        '  - id: sdk',
-        '    repository: milvus-io/milvus-sdk-node',
-        '    track: main',
-        '    paths:',
-        '      - milvus/**',
-        'watchers:',
-        ...watchers,
-        '',
-    ].join('\n'))
-    const lockNames = ['volume-manager']
-    await write(groupDir, 'cloud-source.lock.yaml',
-        `schema_version: 1\nwatchers:\n${lockNames.map(name => `  ${name}:\n    commit: ${pin}\n`).join('')}`)
+    if (layer2) {
+        await write(groupDir, 'cloud-source.yaml', [
+            'schema_version: 1',
+            'sources:',
+            '  - id: sdk',
+            '    repository: milvus-io/milvus-sdk-node',
+            '    track: main',
+            '    paths:',
+            '      - milvus/**',
+            'watchers:',
+            ...watchers,
+            '',
+        ].join('\n'))
+        const lockNames = ['volume-manager']
+        await write(groupDir, 'cloud-source.lock.yaml',
+            `schema_version: 1\nwatchers:\n${lockNames.map(name => `  ${name}:\n    commit: ${pin}\n`).join('')}`)
+    }
     return { root, sharedDocs, groupDir, sourceRepo, pin }
 }
 
@@ -493,4 +496,75 @@ test('parses only the declared flags', () => {
     assert.throws(() => parseArguments(['--group']), /needs a value/)
     assert.throws(() => parseArguments(['positional']), /Unexpected argument/)
     assert.throws(() => parseArguments(['--unknown', 'x']), /Unknown option/)
+})
+
+
+test('prose-only audits a manual-layout group without any cloud-source files', async () => {
+    const { root, cleanup } = await temp('cloud-audit-proseonly-')
+    try {
+        const fixture = await writeFixture(root, { layer2: false })
+        const { report, proposals } = await runAudit({
+            group: 'node',
+            'shared-docs': fixture.sharedDocs,
+            'prose-only': true,
+            // No --source-repo at all: prose-only mode must not need the SDK checkout.
+            'upstream-repo': fixture.sourceRepo,
+        })
+        assert.equal(report.mode, 'prose-only')
+        assert.equal(report.source_repo, null)
+        // Degraded surfaces are named, never silent.
+        assert.ok(report.degraded.some(note => note.includes('anchor tables are absent')), report.degraded.join('; '))
+        assert.ok(report.degraded.some(note => note.includes('pinned-source T1 scan is absent')), report.degraded.join('; '))
+        assert.equal(report.degraded.some(note => note.includes('--upstream-repo')), false)
+        // Candidates still come from real prose: the session description names `clusterid`.
+        const candidate = report.tables.cloud_page_candidates.find(entry => entry.page === 'Client/session.md')
+        assert.ok(candidate, 'Client/session.md must still be a candidate in prose-only mode')
+        assert.equal(candidate.kind, 'upstream_page')
+        assert.equal(candidate.action, 'transform-or-upstream-edit')
+        // The upstream body joined the corpus: the page's prose_sources name the pin read.
+        const page = report.pages.find(entry => entry.page === 'Client/session.md')
+        assert.ok(page.prose_sources.includes('upstream-body@lock-next'), page.prose_sources.join(', '))
+        // Binding-dependent tables degrade to absent even though the metadata declares cloud_pages.
+        assert.equal(report.tables.should_bind_not_bound.length, 0)
+        assert.equal(report.tables.dead_anchors.length, 0)
+        assert.equal(report.tables.anchorless_pages.length, 0)
+        // The T1 artifact says it was skipped instead of implying an all-clear.
+        assert.equal(proposals.scan.scanned_files, 0)
+        assert.match(proposals.scan_skipped, /prose-only mode/)
+        const rendered = renderReport({ report, proposals }, '/tmp')
+        assert.match(rendered, /prose-only/)
+        assert.match(rendered, /degraded: anchor tables are absent/)
+    } finally { await cleanup() }
+})
+
+test('prose-only without --upstream-repo classifies every candidate unknown and says why', async () => {
+    const { root, cleanup } = await temp('cloud-audit-proseonly-noupstream-')
+    try {
+        const fixture = await writeFixture(root, { layer2: false })
+        const { report } = await runAudit({
+            group: 'node',
+            'shared-docs': fixture.sharedDocs,
+            'prose-only': true,
+        })
+        assert.ok(report.degraded.some(note => note.includes('--upstream-repo')), report.degraded.join('; '))
+        assert.equal(report.tables.cloud_page_candidates.length, report.counts.cloud_page_candidates_unknown)
+        assert.equal(report.tables.cloud_page_candidates.every(entry => entry.kind === 'unknown'), true)
+    } finally { await cleanup() }
+})
+
+test('prose-only still fails closed without manual.yaml, and full mode keeps requiring --source-repo', async () => {
+    const { root, cleanup } = await temp('cloud-audit-proseonly-failclosed-')
+    try {
+        const fixture = await writeFixture(root, { layer2: false })
+        await assert.rejects(
+            runAudit({ group: 'nope-group', 'shared-docs': fixture.sharedDocs, 'prose-only': true, 'upstream-repo': fixture.sourceRepo }),
+            /is not a manual-layout group/,
+        )
+        // Full mode keeps the layer-2 group requirement: with the SDK checkout supplied, the
+        // missing cloud-source files are what fails.
+        await assert.rejects(
+            runAudit({ group: 'node', 'shared-docs': fixture.sharedDocs, 'source-repo': fixture.sourceRepo }),
+            /is not a layer-2 cloud-pages group/,
+        )
+    } finally { await cleanup() }
 })
