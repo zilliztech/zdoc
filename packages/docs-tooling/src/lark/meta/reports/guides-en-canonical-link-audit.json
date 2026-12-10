@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:35:50.479Z",
+  "generated_at": "2026-12-10T02:55:50.595Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
@@ -327,7 +327,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "cbd3f5f5701613881f6b54717b2bc0cb4936d04a2a2098a0e79c82282c3c5a48",
+                "inputs_sha256": "06781203c40cf3e1095b78e9c59359c5406732e83de0efc594dd73f7e59ffc1d",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -708,7 +708,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "cbd3f5f5701613881f6b54717b2bc0cb4936d04a2a2098a0e79c82282c3c5a48",
+                "inputs_sha256": "06781203c40cf3e1095b78e9c59359c5406732e83de0efc594dd73f7e59ffc1d",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1152,7 +1152,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "analyzer-overview",
-                "inputs_sha256": "fe5150341c05c1eeeb5b184fdac883832048586a6a49f0f385a5fe8036d5c62c",
+                "inputs_sha256": "b0a89a2475f585d39da78003de53f47e238fda66da2315f5c2fc80ddde4481e7",
                 "record": "generated/en/manifests/shared-pages/guides/analyzer-overview.json"
               },
               "score": 86,
@@ -1175,7 +1175,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-collections",
-                "inputs_sha256": "08137e9465d125934826b02492a2ef1c48bb3250377ebfc44acd6e74fcb50f55",
+                "inputs_sha256": "0ac7d39e61d305d7f04b3fd3e7b1202e100b5be884ef03de7e96a1106a7cc5ed",
                 "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
               },
               "score": 86,
@@ -1198,7 +1198,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "filtering-overview",
-                "inputs_sha256": "514d83909e78f44ac9f1061166b30a7b34ac24f343f9d9a80cddb8cbe2a64d8a",
+                "inputs_sha256": "7df0d551c8e4f52118935ffd60cfe5a7f854c6cfaca798b1f8c213e2a3907ee2",
                 "record": "generated/en/manifests/shared-pages/guides/filtering-overview.json"
               },
               "score": 86,
@@ -1237,7 +1237,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "e1a17b46684d423e1d77a624d7c9cc43bdc941ef9e0e46e776e8920e80e83c93",
+                "inputs_sha256": "e7494095d30c2f0bed3a166156f7d8d4b57c286497e51f9127e194d563da7bc2",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -1260,7 +1260,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "scalar-index-overview",
-                "inputs_sha256": "3ccbe190830e7438f956e2f8e773f4dbd95af1932f74029f8a0115e6f7e7b5cc",
+                "inputs_sha256": "7b9532cf7b84062085e2900654a85358bc4be206d651438493b938cb5d747550",
                 "record": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json"
               },
               "score": 86,
@@ -1283,7 +1283,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "schema-explained",
-                "inputs_sha256": "440399ed77699b9b46c0747e716f037717001985be1a22e8e8eb419adb9f879e",
+                "inputs_sha256": "c8e82df83dfdad3fb3ff04aa380c5cbcc6f82d126562d7ffac27bfd4d317eb8d",
                 "record": "generated/en/manifests/shared-pages/guides/schema-explained.json"
               },
               "score": 86,
@@ -1337,7 +1337,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "e1a17b46684d423e1d77a624d7c9cc43bdc941ef9e0e46e776e8920e80e83c93",
+                "inputs_sha256": "e7494095d30c2f0bed3a166156f7d8d4b57c286497e51f9127e194d563da7bc2",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -1360,7 +1360,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-filtering-operators",
-                "inputs_sha256": "dfd15668b138baa386e0277ca7098102cd031405e9c05b70a04eeae15d264024",
+                "inputs_sha256": "ea2e8701d1d2390d02b32aeb8d4678d453cde4794b49ee28e870ebe0d30f2dd1",
                 "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
               },
               "score": 86,
@@ -1525,7 +1525,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "cbd3f5f5701613881f6b54717b2bc0cb4936d04a2a2098a0e79c82282c3c5a48",
+                "inputs_sha256": "06781203c40cf3e1095b78e9c59359c5406732e83de0efc594dd73f7e59ffc1d",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -2189,7 +2189,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "analyzer-overview",
-                "inputs_sha256": "fe5150341c05c1eeeb5b184fdac883832048586a6a49f0f385a5fe8036d5c62c",
+                "inputs_sha256": "b0a89a2475f585d39da78003de53f47e238fda66da2315f5c2fc80ddde4481e7",
                 "record": "generated/en/manifests/shared-pages/guides/analyzer-overview.json"
               },
               "score": 86,
@@ -2212,7 +2212,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-collections",
-                "inputs_sha256": "08137e9465d125934826b02492a2ef1c48bb3250377ebfc44acd6e74fcb50f55",
+                "inputs_sha256": "0ac7d39e61d305d7f04b3fd3e7b1202e100b5be884ef03de7e96a1106a7cc5ed",
                 "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
               },
               "score": 86,
@@ -2235,7 +2235,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "filtering-overview",
-                "inputs_sha256": "514d83909e78f44ac9f1061166b30a7b34ac24f343f9d9a80cddb8cbe2a64d8a",
+                "inputs_sha256": "7df0d551c8e4f52118935ffd60cfe5a7f854c6cfaca798b1f8c213e2a3907ee2",
                 "record": "generated/en/manifests/shared-pages/guides/filtering-overview.json"
               },
               "score": 86,
@@ -2274,7 +2274,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "e1a17b46684d423e1d77a624d7c9cc43bdc941ef9e0e46e776e8920e80e83c93",
+                "inputs_sha256": "e7494095d30c2f0bed3a166156f7d8d4b57c286497e51f9127e194d563da7bc2",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -2297,7 +2297,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "scalar-index-overview",
-                "inputs_sha256": "3ccbe190830e7438f956e2f8e773f4dbd95af1932f74029f8a0115e6f7e7b5cc",
+                "inputs_sha256": "7b9532cf7b84062085e2900654a85358bc4be206d651438493b938cb5d747550",
                 "record": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json"
               },
               "score": 86,
@@ -2320,7 +2320,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "schema-explained",
-                "inputs_sha256": "440399ed77699b9b46c0747e716f037717001985be1a22e8e8eb419adb9f879e",
+                "inputs_sha256": "c8e82df83dfdad3fb3ff04aa380c5cbcc6f82d126562d7ffac27bfd4d317eb8d",
                 "record": "generated/en/manifests/shared-pages/guides/schema-explained.json"
               },
               "score": 86,
@@ -2639,7 +2639,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "cbd3f5f5701613881f6b54717b2bc0cb4936d04a2a2098a0e79c82282c3c5a48",
+                "inputs_sha256": "06781203c40cf3e1095b78e9c59359c5406732e83de0efc594dd73f7e59ffc1d",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -2811,7 +2811,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "cbd3f5f5701613881f6b54717b2bc0cb4936d04a2a2098a0e79c82282c3c5a48",
+                "inputs_sha256": "06781203c40cf3e1095b78e9c59359c5406732e83de0efc594dd73f7e59ffc1d",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -2881,7 +2881,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "analyzer-overview",
-                "inputs_sha256": "fe5150341c05c1eeeb5b184fdac883832048586a6a49f0f385a5fe8036d5c62c",
+                "inputs_sha256": "b0a89a2475f585d39da78003de53f47e238fda66da2315f5c2fc80ddde4481e7",
                 "record": "generated/en/manifests/shared-pages/guides/analyzer-overview.json"
               },
               "score": 86,
@@ -2904,7 +2904,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-collections",
-                "inputs_sha256": "08137e9465d125934826b02492a2ef1c48bb3250377ebfc44acd6e74fcb50f55",
+                "inputs_sha256": "0ac7d39e61d305d7f04b3fd3e7b1202e100b5be884ef03de7e96a1106a7cc5ed",
                 "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
               },
               "score": 86,
@@ -2927,7 +2927,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "filtering-overview",
-                "inputs_sha256": "514d83909e78f44ac9f1061166b30a7b34ac24f343f9d9a80cddb8cbe2a64d8a",
+                "inputs_sha256": "7df0d551c8e4f52118935ffd60cfe5a7f854c6cfaca798b1f8c213e2a3907ee2",
                 "record": "generated/en/manifests/shared-pages/guides/filtering-overview.json"
               },
               "score": 86,
@@ -2966,7 +2966,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "e1a17b46684d423e1d77a624d7c9cc43bdc941ef9e0e46e776e8920e80e83c93",
+                "inputs_sha256": "e7494095d30c2f0bed3a166156f7d8d4b57c286497e51f9127e194d563da7bc2",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -2989,7 +2989,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "scalar-index-overview",
-                "inputs_sha256": "3ccbe190830e7438f956e2f8e773f4dbd95af1932f74029f8a0115e6f7e7b5cc",
+                "inputs_sha256": "7b9532cf7b84062085e2900654a85358bc4be206d651438493b938cb5d747550",
                 "record": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json"
               },
               "score": 86,
@@ -3012,7 +3012,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "schema-explained",
-                "inputs_sha256": "440399ed77699b9b46c0747e716f037717001985be1a22e8e8eb419adb9f879e",
+                "inputs_sha256": "c8e82df83dfdad3fb3ff04aa380c5cbcc6f82d126562d7ffac27bfd4d317eb8d",
                 "record": "generated/en/manifests/shared-pages/guides/schema-explained.json"
               },
               "score": 86,
@@ -3425,7 +3425,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "trie-index-type",
-                "inputs_sha256": "4af70306eebd4fbfffa1558effa06097a6339f9e191ee7e0c56c30da87302e00",
+                "inputs_sha256": "94c894c3692299e97f9b0d8d916cbb3926f600e42677e5860369b78b6aac993f",
                 "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
               },
               "score": 86,
@@ -3701,7 +3701,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "cbd3f5f5701613881f6b54717b2bc0cb4936d04a2a2098a0e79c82282c3c5a48",
+                "inputs_sha256": "06781203c40cf3e1095b78e9c59359c5406732e83de0efc594dd73f7e59ffc1d",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -3925,7 +3925,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "cbd3f5f5701613881f6b54717b2bc0cb4936d04a2a2098a0e79c82282c3c5a48",
+                "inputs_sha256": "06781203c40cf3e1095b78e9c59359c5406732e83de0efc594dd73f7e59ffc1d",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
