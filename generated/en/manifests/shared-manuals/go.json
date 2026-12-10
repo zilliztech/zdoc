@@ -1,0 +1,3293 @@
+{
+  "schema_version": 1,
+  "kind": "shared-manual",
+  "group": "go",
+  "manual": "go",
+  "site": "en",
+  "inputs": {
+    "upstream": {
+      "repository": "https://github.com/milvus-io/web-content",
+      "dir": "API_Reference/milvus-sdk-go/v3.0.x",
+      "current": "d8958a94a16c1f2dccb862d20099041f91929c0f",
+      "next": "d8958a94a16c1f2dccb862d20099041f91929c0f"
+    },
+    "tools": {
+      "zdoc": "c167c92144c8e3929c00f03a357fcdd384a5af01"
+    },
+    "config": {
+      "files": [
+        {
+          "path": "Variables.json",
+          "sha256": "d39199b00ce8190208c6cc8e4461570dee5757756e5947777065b91a53a1f197"
+        },
+        {
+          "path": "manual.yaml",
+          "sha256": "7342016ac0813d05708d20c70bedd3e76e36f49e1b125dbdbd7a9d950f335aa2"
+        },
+        {
+          "path": "product-names.yaml",
+          "sha256": "69bd657cb34b11d8a5a5186ddd792ba315c4d482b085f128e77fdaf7153f3b6a"
+        },
+        {
+          "path": "source.yaml",
+          "sha256": "da82de1c944fed9ca970326d761470613e9f8da7b3ffb6b9941a2d4b7173f760"
+        }
+      ]
+    },
+    "images": []
+  },
+  "pages": [
+    {
+      "logical": "Authentication/AddPrivilegesToGroup.md",
+      "token": "VCAedbFRIoAQS8x97rRcN32unMg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/AddPrivilegesToGroup.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-AddPrivilegesToGroup.md",
+        "sha256": "1351b59bba0f6a602ff283bff57e592f592fe02f134bec63a73a1b6558a5c8e7"
+      }
+    },
+    {
+      "logical": "Authentication/AlterRole.md",
+      "token": "HvS9dO1v7ofQuhx49Q3ceroCnmI",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/AlterRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-AlterRole.md",
+        "sha256": "3d8c20ff3d9183712b1b3887e2eceda5692d6deb790745c2f7472a7bce585045"
+      }
+    },
+    {
+      "logical": "Authentication/BackupRBAC.md",
+      "token": "IXV9dcjNHoDBgXx5jJucsAbYnPd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/BackupRBAC.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-BackupRBAC.md",
+        "sha256": "4a300ba64a83f06fa09ffaf2ede90c4ebc8cd16e8ce6bf5121c3e23108ec996c"
+      }
+    },
+    {
+      "logical": "Authentication/CreatePrivilegeGroup.md",
+      "token": "CUNxd572AoblwWxPx5SclwaOn5f",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/CreatePrivilegeGroup.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-CreatePrivilegeGroup.md",
+        "sha256": "2caa48cedfcd8ef5ea7e57c3d0839131e3b153f8a3ca4269282de54b3e96cde2"
+      }
+    },
+    {
+      "logical": "Authentication/CreateRole.md",
+      "token": "P8PRdHt2soM6rfxHbJacm4iWnYf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/CreateRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-CreateRole.md",
+        "sha256": "ad011a1db2a72b95bd5cbdffb15baa94d7f837cefe4bd031eb31bc5c62b0bb5c"
+      }
+    },
+    {
+      "logical": "Authentication/CreateUser.md",
+      "token": "OgksdyybIol0ZuxfGk5cptU6nQf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/CreateUser.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-CreateUser.md",
+        "sha256": "73e274acc81123283835b4f8065c14f45387804eb7f2f062faa9bf7f74f7bf61"
+      }
+    },
+    {
+      "logical": "Authentication/DescribeRole.md",
+      "token": "TfY6dRxjhoz0hexPK8xchxQ4nsh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/DescribeRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-DescribeRole.md",
+        "sha256": "c0a0fadc39e5af3a1a375c3c0938c9bd9e7190f76b86a9b7668baeb909bfac09"
+      }
+    },
+    {
+      "logical": "Authentication/DescribeUser.md",
+      "token": "PQHKdFLGXohyD3xIjALcEDa7n6g",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/DescribeUser.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-DescribeUser.md",
+        "sha256": "398fa3292ab8c185666cc21fbd39884dfc498116381b48a626823676fcfaf20f"
+      }
+    },
+    {
+      "logical": "Authentication/DropPrivilegeGroup.md",
+      "token": "Vt7adLFyNoUVsJxfYpdcDdVanae",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/DropPrivilegeGroup.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-DropPrivilegeGroup.md",
+        "sha256": "b2ff09bb2803a4f1a3f30b09d0818e9b4496301a0e9cea951206c59f59a9836b"
+      }
+    },
+    {
+      "logical": "Authentication/DropRole.md",
+      "token": "QKItdAf6HoDzMVxzWEbcDVL9n5r",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/DropRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-DropRole.md",
+        "sha256": "f35440dac8780d726b1954fd8e44e6ab5863e5d4465c4afe549efd8228fe411a"
+      }
+    },
+    {
+      "logical": "Authentication/DropUser.md",
+      "token": "DwNPdAshLoAsYvxrs4lcQCe0n4g",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/DropUser.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-DropUser.md",
+        "sha256": "b3a1b14cd1d205d91c95b6099afe798ff588543fa02b8cafa5c38f3a85b0ac11"
+      }
+    },
+    {
+      "logical": "Authentication/GrantPrivilege.md",
+      "token": "DgJjdMnqgoBVB5xd6cgcMl4VnCh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/GrantPrivilege.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-GrantPrivilege.md",
+        "sha256": "07dbfd264e61e261d9f3fd382f4fc9a56973c946b40c6de0a74f1ca0f4e310e2"
+      }
+    },
+    {
+      "logical": "Authentication/GrantPrivilegeV2.md",
+      "token": "SQmOdGshmoWjeexP0GLcZoCZnEc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/GrantPrivilegeV2.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-GrantPrivilegeV2.md",
+        "sha256": "02c9556b8fdd6d518cbfaddfff723d9d234f58619b6afbf45c7f6efa99fed5e1"
+      }
+    },
+    {
+      "logical": "Authentication/GrantRole.md",
+      "token": "PXoWdX9cPoJapOxK9kbcE2S6nVh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/GrantRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-GrantRole.md",
+        "sha256": "91d48cdca858e8a8aa1e8f8503c31dc912ab3f05c94f4dbe6a1fecb4449cc1b2"
+      }
+    },
+    {
+      "logical": "Authentication/GrantV2.md",
+      "token": "UK3BdNpHNorHQPx0R2bcxyiQnTd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/GrantV2.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-GrantV2.md",
+        "sha256": "b050f99883a73ee9e1a56f1fc3f04e01c5bcf910071332ee4698e45f6cce9352"
+      }
+    },
+    {
+      "logical": "Authentication/ListPrivilegeGroups.md",
+      "token": "XbybdCKjgoveJExG4SDcpBjenkg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/ListPrivilegeGroups.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-ListPrivilegeGroups.md",
+        "sha256": "2ace0f7f6b07a27142c80d66e85d6a7e2ecf529db64b7e8a00882795f33e183b"
+      }
+    },
+    {
+      "logical": "Authentication/ListRoles.md",
+      "token": "AwuYdyq81ob9TKx3BEPcww6fnxb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/ListRoles.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-ListRoles.md",
+        "sha256": "8474eeac945fff95cdad45649300b695da8469360748027eca1e45e17064684d"
+      }
+    },
+    {
+      "logical": "Authentication/ListUsers.md",
+      "token": "M6AhdT0bvoytK5x81QdciNKnnLd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/ListUsers.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-ListUsers.md",
+        "sha256": "3983c6396f8c644dec77281f5b953c96091103cd071db7e14140e592a6affd2c"
+      }
+    },
+    {
+      "logical": "Authentication/OperatePrivilegeGroup.md",
+      "token": "GCIadDUe1o31qKx66HCcLL3FnPf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/OperatePrivilegeGroup.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-OperatePrivilegeGroup.md",
+        "sha256": "522637fd5d7e24356c9c0c2d1662387b83cd6c522d5b8987575725cc7a00beb1"
+      }
+    },
+    {
+      "logical": "Authentication/PrivilegeGroup.md",
+      "token": "IPv6dB9pdoGXeRxdoL4c70pWnmg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/PrivilegeGroup.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-PrivilegeGroup.md",
+        "sha256": "052ea0c872dab0655e205ef015221aa905ff0e623ef778b27a67d25dc062549e"
+      }
+    },
+    {
+      "logical": "Authentication/RBACMeta.md",
+      "token": "QiqfdWnrkorbVuxiuUUcx6rznSb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/RBACMeta.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-RBACMeta.md",
+        "sha256": "ed84599234afb9e47ec6ff3b5f1d49815a638b5cbb1e3f43f1425418fe293e52"
+      }
+    },
+    {
+      "logical": "Authentication/RemovePrivilegesFromGroup.md",
+      "token": "Dzrhd3WaMoODFkxhtcucUCvCn9c",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/RemovePrivilegesFromGroup.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-RemovePrivilegesFromGroup.md",
+        "sha256": "973a243b90ad4591fd6227595a3d867e3ecfebcce9b792b4f1ee7dec23655406"
+      }
+    },
+    {
+      "logical": "Authentication/RestoreRBAC.md",
+      "token": "UcL8dziUMoCFrDxhMu3ccOJMnUb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/RestoreRBAC.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-RestoreRBAC.md",
+        "sha256": "d73b4c009f27d4929a98b9c504d3ee597e4a6952a2ef78541faa975b8fcfa472"
+      }
+    },
+    {
+      "logical": "Authentication/RevokePrivilege.md",
+      "token": "RPbodXeOeoeiH6xVLdVcZUsenlb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/RevokePrivilege.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-RevokePrivilege.md",
+        "sha256": "5f432fdd43e5291758ce558e98b6d6d455f58d1688b6a5773c0ae196ed2a94a2"
+      }
+    },
+    {
+      "logical": "Authentication/RevokePrivilegeV2.md",
+      "token": "LQj8d9Osgo8oNAx8yD2cmtYNnDc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/RevokePrivilegeV2.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-RevokePrivilegeV2.md",
+        "sha256": "2c524fe0b46e3e30825680f70097b91d56313caa673fc01a61d68346dbf4fdba"
+      }
+    },
+    {
+      "logical": "Authentication/RevokeRole.md",
+      "token": "OuG9dQJKJoMzmOxOoNNcdDRDnJd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/RevokeRole.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-RevokeRole.md",
+        "sha256": "fe57a33b4f3d8c93bc5336f3e7f1e02574842a4c306426e0e3137cf62cc16898"
+      }
+    },
+    {
+      "logical": "Authentication/RevokeV2.md",
+      "token": "NylxdfK4NoqbPPxPsZ4cOF14n1f",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/RevokeV2.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-RevokeV2.md",
+        "sha256": "6b13dfec4a9c6760e05ce13488efa432884962ce0f163390c2879a98e5cb72ce"
+      }
+    },
+    {
+      "logical": "Authentication/Role.md",
+      "token": "MUdZdTFeDoEtcwxBCOycaHyanr7",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/Role.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-Role.md",
+        "sha256": "c3601e48cdc3b4507d3a1b161978c3e58349614d2163cb0b51e6d25eb12ed0b5"
+      }
+    },
+    {
+      "logical": "Authentication/UpdatePassword.md",
+      "token": "W0UgdXTMmoA1VVx5Cooc1Re8nnb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Authentication/UpdatePassword.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Authentication/Authentication-UpdatePassword.md",
+        "sha256": "93c2abb7030e3418dec137362613da213813775dc74d9988622e658a9156f0cd"
+      }
+    },
+    {
+      "logical": "Client/ClientConfig.md",
+      "token": "NNQmdw1DloRDi6xeO0acaMfdnib",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Client/ClientConfig.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Client/Client-ClientConfig.md",
+        "sha256": "b51819aca939ee64ae47d510fa7dd833c690d06ae666f42b3db0cb6a0a0ac861"
+      }
+    },
+    {
+      "logical": "Client/Close.md",
+      "token": "W1r5dHqUioRaR7xOyWVcrYPLnvg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Client/Close.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Client/Client-Close.md",
+        "sha256": "d06d638e825652489bb0fa772776e02879e4263b2e47edb7734c0ecdedc61cbc"
+      }
+    },
+    {
+      "logical": "Client/GetServerVersion.md",
+      "token": "ZZ1mdvZJVoi5egxObkncej3SnUc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Client/GetServerVersion.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Client/Client-GetServerVersion.md",
+        "sha256": "bf72515cc15939959b0a94a2aebb2742909e62dc960ebbde4f7d05eaf44d26b9"
+      }
+    },
+    {
+      "logical": "Client/GetTelemetry.md",
+      "token": "DfoBdvU6SoC16Yx8zuEcwgw0nHh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Client/GetTelemetry.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Client/Client-GetTelemetry.md",
+        "sha256": "891c6ad925e826f50760c72c85f3967a9e4c37e1cdd04ac966c8045974102c98"
+      }
+    },
+    {
+      "logical": "Client/New.md",
+      "token": "TiJxdTD1yoot4TxXHHUchnERn8e",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Client/New.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Client/Client-New.md",
+        "sha256": "6b4558811a50a1f9c1c7c3d0c96ffbef42f55e488a526b2d5b53ce81fd144dd9"
+      }
+    },
+    {
+      "logical": "Collection/AddCollectionField.md",
+      "token": "NmAwdxspJop8U0xi2DPcNYpmnBe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/AddCollectionField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-AddCollectionField.md",
+        "sha256": "6f85c16a50a50b92364cb9c724e89853f03bf2575acda0d8dc28ad970226af4a"
+      }
+    },
+    {
+      "logical": "Collection/AddCollectionStructField.md",
+      "token": "ZSsxdrxftoPHDhxu0u6c8j2Fntm",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/AddCollectionStructField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-AddCollectionStructField.md",
+        "sha256": "4d7ec04fc8d82fd1b7599e4dfc14600f2f4f6d3438cfcf6961c6221cc916cc50"
+      }
+    },
+    {
+      "logical": "Collection/AddFunctionField.md",
+      "token": "Tn98dTncaoafNVxRazGc47auneY",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/AddFunctionField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-AddFunctionField.md",
+        "sha256": "85b83b579485dba978d655269ed06865da74c238b8ec8606450c048c9618c14a"
+      }
+    },
+    {
+      "logical": "Collection/Alias.md",
+      "token": "GwIxdz90jojeBNx965VcTJHnnFd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/Alias.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-Alias.md",
+        "sha256": "958600bb2e10fd584217eb48d4cd8dd07fcf5c4b14d4539a483d78b9116caf70"
+      }
+    },
+    {
+      "logical": "Collection/AlterAlias.md",
+      "token": "NOBpdRuf2oSRrJxZSYMcOLEcnAE",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/AlterAlias.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-AlterAlias.md",
+        "sha256": "73fbea87d37312010dc11ac9cf50129618efbd07f92f2cfde55cb5bc4bbb808e"
+      }
+    },
+    {
+      "logical": "Collection/AlterCollectionFieldProperty.md",
+      "token": "DcWidpe28otXGSxUzvucDyrhnoc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/AlterCollectionFieldProperty.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-AlterCollectionFieldProperty.md",
+        "sha256": "41e845916ddeedde297bbb01101b5d104a6e46de20c24083688002235fbf22c0"
+      }
+    },
+    {
+      "logical": "Collection/AlterCollectionProperties.md",
+      "token": "Q9Atd2A9LoykWSxJHuXcq09xnRg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/AlterCollectionProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-AlterCollectionProperties.md",
+        "sha256": "e905eaa856274f622aa6d588205deafdeed0a7e4e07e55c40d2e51f980692288"
+      }
+    },
+    {
+      "logical": "Collection/Collection.md",
+      "token": "PNwFdxMMdo6rtIxERDHcVFgdnxc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/Collection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-Collection.md",
+        "sha256": "4e1fa99ed5582d4b92c93e54056c07dd4b33eff85d34a98c270bbb120a5bd94f"
+      }
+    },
+    {
+      "logical": "Collection/ConsistencyLevel.md",
+      "token": "U2DXdRPC4o7hUDx6JECc0LQWnub",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/ConsistencyLevel.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-ConsistencyLevel.md",
+        "sha256": "a98af51864535c6f4f624845aceb1e1fc183e8e1de159e6046166e458ca6e00c"
+      }
+    },
+    {
+      "logical": "Collection/CreateAlias.md",
+      "token": "YJuQdfyRfonHrTxLh6ucA3EDnQf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/CreateAlias.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-CreateAlias.md",
+        "sha256": "676a0b94b1a982f05bed79d5d67043868aabcbf1bf10551236b1e25ba2677bd6"
+      }
+    },
+    {
+      "logical": "Collection/CreateCollection.md",
+      "token": "Jm5IdnexOoFaMpx0HqDcbXeDnGe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/CreateCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-CreateCollection.md",
+        "sha256": "2c6c17e4733aef95c50bc7ffc7fc9b0a7ce97065b0b93fb2e788c120b0b124e1"
+      }
+    },
+    {
+      "logical": "Collection/DescribeAlias.md",
+      "token": "VTjPdvA5XopoUCxDDOLcjpkpnXd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/DescribeAlias.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-DescribeAlias.md",
+        "sha256": "34a7523f31e61e70d6c9945738ffb7649d32fa6c0be2124d4d6bf4171ff33ee1"
+      }
+    },
+    {
+      "logical": "Collection/DescribeCollection.md",
+      "token": "Gqw1dx2TLodFGCx2prYcTgminRe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/DescribeCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-DescribeCollection.md",
+        "sha256": "04bbcdf8758dae6cc2177a0f2f125b90e0c98c41b8c5a087cbd958dacd200b30"
+      }
+    },
+    {
+      "logical": "Collection/DropAlias.md",
+      "token": "Y0S5dzY9coF6EDxHhBkcBKXhnJh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/DropAlias.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-DropAlias.md",
+        "sha256": "96f60501cec8f153e3da1876d980cd0d2d595f2d167065b4a374def7c7d5a834"
+      }
+    },
+    {
+      "logical": "Collection/DropCollection.md",
+      "token": "MPMwdusXRoBFuUxQolHcZBFhn5e",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/DropCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-DropCollection.md",
+        "sha256": "e1281428e674e277f6e26aa5e05df7307afe7a5277767f1e2ad631f74034e806"
+      }
+    },
+    {
+      "logical": "Collection/DropCollectionField.md",
+      "token": "Cx0Mdu2qio3sZpxtxlDcwPpNnEf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/DropCollectionField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-DropCollectionField.md",
+        "sha256": "1f09e5c36e05b3029fc37cf813c31c0fd2c54a896cd68247e3257d0657b327f9"
+      }
+    },
+    {
+      "logical": "Collection/DropCollectionProperties.md",
+      "token": "V7Zydmw53obtpRxMfqCcjj62njH",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/DropCollectionProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-DropCollectionProperties.md",
+        "sha256": "659e9ed1bdb1fc18570236f1e0ba1e278d39fe18ea462276650f1dddf11c1f3d"
+      }
+    },
+    {
+      "logical": "Collection/DropFunctionField.md",
+      "token": "Gp7KdpBhUoFdH0xfPFUcy7A1n7e",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/DropFunctionField.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-DropFunctionField.md",
+        "sha256": "d6429c6326fc6b7816460b8266694feb4174dc59f8b8f0c97ba6cd510c59e042"
+      }
+    },
+    {
+      "logical": "Collection/Field.md",
+      "token": "DPcJdZceFoes0sxeRVKcKhaunq9",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/Field.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-Field.md",
+        "sha256": "b2ab30b3111f537be5d0b3460738adfad3241418a7b9aeb9ea9a202734754e05"
+      }
+    },
+    {
+      "logical": "Collection/FieldType.md",
+      "token": "V6aWdRUh3o1alDxmCo5c29hRnic",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/FieldType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-FieldType.md",
+        "sha256": "471f388c3549caa7e2a9790c3e5176291b066f7e9ad7d8b98788652cc64ce58c"
+      }
+    },
+    {
+      "logical": "Collection/Function.md",
+      "token": "CpbRdh7gOo7yrlxfgTyc65XJnug",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/Function.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-Function.md",
+        "sha256": "b2e16a61790974c8dc57309a1e271bd30073d29fe44d2dae2d91b5e501fdc04b"
+      }
+    },
+    {
+      "logical": "Collection/FunctionScore.md",
+      "token": "XNZ5dgPuHo1PD8xMlAycMzjxnrc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/FunctionScore.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-FunctionScore.md",
+        "sha256": "0a5895154e67453d3f2895c5640dbf218935580f8e2ce286bb329e41e3d2e852"
+      }
+    },
+    {
+      "logical": "Collection/GetCollectionStats.md",
+      "token": "GdghdqEWhon4rpxH4HBcJUddnsf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/GetCollectionStats.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-GetCollectionStats.md",
+        "sha256": "3b90f55c8e312bb8a4e3f87ad33e6e8f4013f62d358d4bf9df073c439b57f670"
+      }
+    },
+    {
+      "logical": "Collection/GetRefreshExternalCollectionProgress.md",
+      "token": "OTM3db7aroAXAYxrTy4cyVbwnGG",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/GetRefreshExternalCollectionProgress.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-GetRefreshExternalCollectionProgress.md",
+        "sha256": "c704546688449ae6dd18fcefa80ff71fe32d551885bb2985da82bfb2ca45d99f"
+      }
+    },
+    {
+      "logical": "Collection/HasCollection.md",
+      "token": "T0tQdxsOBolMhFxvjTZcukxHnqh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/HasCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-HasCollection.md",
+        "sha256": "2f62ea903fd8b20d7eaf67b13c112020b031cb094dba85e3eb8fd3f1b13328af"
+      }
+    },
+    {
+      "logical": "Collection/ListAliases.md",
+      "token": "RXGLdpZ23o3178xZTb4cLZBmnQd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/ListAliases.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-ListAliases.md",
+        "sha256": "147ec8d77bbf748eff7673b64dfb8f70996b3302c1ddca0400897113a292e467"
+      }
+    },
+    {
+      "logical": "Collection/ListCollections.md",
+      "token": "TEBxdE4JvooYMjxHloBcP9k6nE6",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/ListCollections.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-ListCollections.md",
+        "sha256": "4d91762dabeada4a788db6426ef03f4012227e120a07b5ca979681d292054336"
+      }
+    },
+    {
+      "logical": "Collection/ListRefreshExternalCollectionJobs.md",
+      "token": "KTeqdqUI2o3YO1xg3EXcJqGcnbe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/ListRefreshExternalCollectionJobs.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-ListRefreshExternalCollectionJobs.md",
+        "sha256": "2b1761b1971e4e8a7841fba689606caeacb7b8f9a6465080007a28473718b12d"
+      }
+    },
+    {
+      "logical": "Collection/RefreshExternalCollection.md",
+      "token": "Mw42dp2VZoN4gFxdiSYcxDB8n0g",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/RefreshExternalCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-RefreshExternalCollection.md",
+        "sha256": "3c74345dca38e9f0914fc47d7efee5ece0ca6cc42d4509aeacae2d26bd0fa4b7"
+      }
+    },
+    {
+      "logical": "Collection/RefreshExternalCollectionJobInfo.md",
+      "token": "TxIQdcx34oB2CUxHIRMcRGPNnic",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/RefreshExternalCollectionJobInfo.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-RefreshExternalCollectionJobInfo.md",
+        "sha256": "c6e828ea634bee5b384be26f35f6d50784fe9c889a3ee281b0bf6468b01c798d"
+      }
+    },
+    {
+      "logical": "Collection/RefreshExternalCollectionState.md",
+      "token": "Or8Gd2JEIo1swQxD3QTccFoBn9b",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/RefreshExternalCollectionState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-RefreshExternalCollectionState.md",
+        "sha256": "003457a0b18c835ea1197f1fa3e9e3e126393ac5e11fe18569c0e5ca432f5171"
+      }
+    },
+    {
+      "logical": "Collection/RenameCollection.md",
+      "token": "FgIgdfcnBoXz87xXstdcP0b5nFf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/RenameCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-RenameCollection.md",
+        "sha256": "2b80265fc63541b8fbcf728e8dcb0b17abe0fe6d7c7bc4674e4abf8adee0857a"
+      }
+    },
+    {
+      "logical": "Collection/Schema.md",
+      "token": "Du2ZdjCWIorDg4xdwercNnYgnJb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/Schema.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-Schema.md",
+        "sha256": "31fca0237d8567070849aec0a3931bde533535d1be0b754c2bfa9edc35f4dbe3"
+      }
+    },
+    {
+      "logical": "Collection/TruncateCollection.md",
+      "token": "CNcvdxPmgo6P3nx6t1tcW4R6nXf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Collection/TruncateCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Collection/Collection-TruncateCollection.md",
+        "sha256": "5de885ae89a8445719661ae055ae4d3d474af37d65689c133b0c1b410a728cd1"
+      }
+    },
+    {
+      "logical": "DataImport/AbortImport.md",
+      "token": "MYVqdXiLjoYbB2xQeQHcjrf1nmu",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/DataImport/AbortImport.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/DataImport/DataImport-AbortImport.md",
+        "sha256": "781fdeb4d7b54b191041395319df20458619930f0a548eab5cd92ce9ff942e27"
+      }
+    },
+    {
+      "logical": "DataImport/BulkImport.md",
+      "token": "Dgy5deK30oq5pVxoy7lcgt9InPg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/DataImport/BulkImport.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/DataImport/DataImport-BulkImport.md",
+        "sha256": "69bf87727403b1c541b81cec4c2a53a19740777d530760f30c9aed1b28e18572"
+      }
+    },
+    {
+      "logical": "DataImport/CommitImport.md",
+      "token": "YimZdGvFVoS8k6xn4yWczFxqnwg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/DataImport/CommitImport.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/DataImport/DataImport-CommitImport.md",
+        "sha256": "fd792aa1d3f086d36b33e9648dedcc775bda20f70be9359bf2c0315571d37b0e"
+      }
+    },
+    {
+      "logical": "DataImport/GetImportProgress.md",
+      "token": "XwEZdXtExoaU4IxWu4yc6HiQnph",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/DataImport/GetImportProgress.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/DataImport/DataImport-GetImportProgress.md",
+        "sha256": "27a500b94055d0e8626fcfb2a1e4d8af0c19c8dcae99f8eeb178dd24dea8285c"
+      }
+    },
+    {
+      "logical": "DataImport/ListImportJobs.md",
+      "token": "IgHEdnojtokdftxqWfrckpZ1nCg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/DataImport/ListImportJobs.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/DataImport/DataImport-ListImportJobs.md",
+        "sha256": "d6fe7e7679c8bcca3644de7fa4019988ad19c26b243f5928904a2c6bf53c8372"
+      }
+    },
+    {
+      "logical": "Database/AlterDatabaseProperties.md",
+      "token": "P66AdsWbooIL47xykGkcsI5ZnAg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Database/AlterDatabaseProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Database/Database-AlterDatabaseProperties.md",
+        "sha256": "952d39eff3aa2ce2efca344dfed3cd44dd007e6d8f72a99b972e7110d4099930"
+      }
+    },
+    {
+      "logical": "Database/CreateDatabase.md",
+      "token": "KgMSdCS28oPhbWx38NLcrXKanCd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Database/CreateDatabase.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Database/Database-CreateDatabase.md",
+        "sha256": "97cf47387bddad7d8ad0a90b52204164ee93950192bc5e43e03104d748124c30"
+      }
+    },
+    {
+      "logical": "Database/DescribeDatabase.md",
+      "token": "TA9gd2U0moA7oPx2x9Ocsq8dnud",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Database/DescribeDatabase.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Database/Database-DescribeDatabase.md",
+        "sha256": "50e8842b1917fe1a9d1f8ac1b0bc6a47a6fa13e0bc9002f527dcd01a805c58c5"
+      }
+    },
+    {
+      "logical": "Database/DropDatabase.md",
+      "token": "XjDhd3KjUo8gxdxqPvAcUqOUnfe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Database/DropDatabase.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Database/Database-DropDatabase.md",
+        "sha256": "5c726272a57f93b2e7c6552c78728742ef259b2b45c8b4dedf379f02e6ede56a"
+      }
+    },
+    {
+      "logical": "Database/DropDatabaseProperties.md",
+      "token": "RDOmdzzj2o4a6XxHcNZcmR2fnVh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Database/DropDatabaseProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Database/Database-DropDatabaseProperties.md",
+        "sha256": "c7ff7122ed455819b5a0fab366aa001054e30968552b5896b8931a76ba8a47bc"
+      }
+    },
+    {
+      "logical": "Database/ListDatabase.md",
+      "token": "A0bMdNQyvon0rhxJIQpcHbPPn3f",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Database/ListDatabase.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Database/Database-ListDatabase.md",
+        "sha256": "85a4f85366a49e31295422810560ff4ba64a15d2fafb7b7e22606e0dc5e16d36"
+      }
+    },
+    {
+      "logical": "Database/UseDatabase.md",
+      "token": "EwKhdwcBuoINVbxxLopcubz7nxa",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Database/UseDatabase.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Database/Database-UseDatabase.md",
+        "sha256": "fa95ab228941ee75084311c751584bc218a8d87e6f57ef2715dd53af3b231533"
+      }
+    },
+    {
+      "logical": "FileResources/AddFileResource.md",
+      "token": "QDGzd5iVnoxc4jxfOGPcJDxVnKc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/FileResources/AddFileResource.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/FileResources/FileResources-AddFileResource.md",
+        "sha256": "31d4ea645428734409a6a3045cf3866717a11ec2fceb5fe9f6834a7f25fd8601"
+      }
+    },
+    {
+      "logical": "FileResources/ListFileResources.md",
+      "token": "Ubf9dGyiLoRBOyxHBktcvGAdndg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/FileResources/ListFileResources.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/FileResources/FileResources-ListFileResources.md",
+        "sha256": "4c6226d5db20825fb041e64aa7e695a536b58434fb7f5b64a63c9a0b85c855f1"
+      }
+    },
+    {
+      "logical": "FileResources/RemoveFileResource.md",
+      "token": "V6XSdI2msohQzaxLXNdch5ZJnP2",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/FileResources/RemoveFileResource.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/FileResources/FileResources-RemoveFileResource.md",
+        "sha256": "1469f5f92567e7485e0da34f060524e5db4472b7f1887d0fe9909aeed9214088"
+      }
+    },
+    {
+      "logical": "Management/AlterIndexProperties.md",
+      "token": "KAfCd9KE6oD9XmxgntMcfFNTn0c",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/AlterIndexProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-AlterIndexProperties.md",
+        "sha256": "a886e94b911eea0b60df221c3f75a8fefdde7742bb66ac1d877d43d33bba1461"
+      }
+    },
+    {
+      "logical": "Management/Compact.md",
+      "token": "Tex5dSQ3FoaEWGxTo7xcMPISndc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Compact.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-Compact.md",
+        "sha256": "af0fa293ffea8438ce714e93f0b84fea5134e984142d18284af6d2aa2fcd0a26"
+      }
+    },
+    {
+      "logical": "Management/CompactionState.md",
+      "token": "StsddnE0ho6w73xxaGucPja3nMc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/CompactionState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-CompactionState.md",
+        "sha256": "cb0420755b0978da4173112ffa930b071ee82b997488bf1855b8b58d629101c6"
+      }
+    },
+    {
+      "logical": "Management/CreateIndex.md",
+      "token": "Rrx1dlCBVocbLIxGCBycLTScnUg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/CreateIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-CreateIndex.md",
+        "sha256": "a6e70634123fc3027e3f74d531d5b7c047f09756a2eb5cb0ede12083e5364ebf"
+      }
+    },
+    {
+      "logical": "Management/DescribeIndex.md",
+      "token": "PcKJdVvSkolLwnxpiQUcHO9Mnfh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/DescribeIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-DescribeIndex.md",
+        "sha256": "0a021e0844aac54c85c626f632ba630973584eb713e3736efd0e7ea3d16d7bf0"
+      }
+    },
+    {
+      "logical": "Management/DropIndex.md",
+      "token": "Fjo3dPXt5o62BPxPefHcUFbtnoc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/DropIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-DropIndex.md",
+        "sha256": "b89dde914a5c0ea11f79dd7c248c5dfa8d21f4ff5a4a4d34ad3fae446518a722"
+      }
+    },
+    {
+      "logical": "Management/DropIndexProperties.md",
+      "token": "DdDQdWN3OoSwZbxFTebctTRFnZf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/DropIndexProperties.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-DropIndexProperties.md",
+        "sha256": "e0dbdf96325e82da345bcb796d98d770502e19f6975bbfaa92774c443b5543e6"
+      }
+    },
+    {
+      "logical": "Management/Flush.md",
+      "token": "JhQ6djjqiocqgYxLmQOcdgQqnJb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Flush.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-Flush.md",
+        "sha256": "b5e6eef01465d987c8dea78971753c4c33a9608865e7ffdb9728cb12b426e06e"
+      }
+    },
+    {
+      "logical": "Management/GetCompactionState.md",
+      "token": "Uql8dQNxAoemIOxWgoLcORJenKe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/GetCompactionState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-GetCompactionState.md",
+        "sha256": "e3830abfbc1d88fd847b11055d5ce5f067cf610d09e30b83e66e8923fcfc3467"
+      }
+    },
+    {
+      "logical": "Management/GetLoadState.md",
+      "token": "GnxodY26PoUgOIxa5ihc2e0MnK0",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/GetLoadState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-GetLoadState.md",
+        "sha256": "aa2dae1b2e2bd7c619bc4cd6d19374d52e87de95b3bc2a44ece15874b9e80f06"
+      }
+    },
+    {
+      "logical": "Management/GetPersistentSegmentInfo.md",
+      "token": "WYiEdG01Oo8BgHxnjA3ci72insg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/GetPersistentSegmentInfo.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-GetPersistentSegmentInfo.md",
+        "sha256": "79d86faef9dbfe3389321ac8c25e02cd14216874a5210461547f8178491f2122"
+      }
+    },
+    {
+      "logical": "Management/Index/Index.md",
+      "token": "ERQodkjAzotUQ3xKvA8c6jmLn3e",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/Index.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-Index.md",
+        "sha256": "b077b5e2e147f69802cb73d7d79bad013cd2873a643400c3ebb3cc2b5cbf69ad"
+      }
+    },
+    {
+      "logical": "Management/Index/NewAISAQIndex.md",
+      "token": "DIoqdCpn0o0y2sxi2QtcIGsynbc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewAISAQIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewAISAQIndex.md",
+        "sha256": "8f3a0120f5993212f4637344829e5b889fff19546f3c7ef4fa137afd480e71a8"
+      }
+    },
+    {
+      "logical": "Management/Index/NewAutoIndex.md",
+      "token": "GDYxdLJ9HopKQoxJqknckyI1neb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewAutoIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewAutoIndex.md",
+        "sha256": "5bc1c77c72aab7765ce356eabe6e24be3811f0b6c51d2d1f9231d7acadcc0ce4"
+      }
+    },
+    {
+      "logical": "Management/Index/NewBinFlatIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewBinFlatIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewBinFlatIndex.md",
+        "sha256": "77090fbff62e2f40e4b9055bb5908df33b6ca48d5e0959eaaecd65120917f836"
+      }
+    },
+    {
+      "logical": "Management/Index/NewBinIvfFlatIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewBinIvfFlatIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewBinIvfFlatIndex.md",
+        "sha256": "e1ad62e30dc2ff65203b7f900ceac9980dc59b96ba68b60438c7963b2462b9cf"
+      }
+    },
+    {
+      "logical": "Management/Index/NewBitmapIndex.md",
+      "token": "EhzHdkYfUoOsprxhtPNcmMPKnEc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewBitmapIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewBitmapIndex.md",
+        "sha256": "df7f506158feb332741d4234632080bc0dde0ccc1594e79735ab4951ab6afdd2"
+      }
+    },
+    {
+      "logical": "Management/Index/NewDiskANNIndex.md",
+      "token": "HWG7dWY6XoKyapx5L5Mc69kLnld",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewDiskANNIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewDiskANNIndex.md",
+        "sha256": "7cc3ad152f89d80a6eb4823c9b1fff750525fdfb72baac1c0e52605ad4c6e13c"
+      }
+    },
+    {
+      "logical": "Management/Index/NewFMIndex.md",
+      "token": "Ssc4diNLwoorWTxbH6ecs2ZenAd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewFMIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewFMIndex.md",
+        "sha256": "a86c0da24aca7e955351c6261e389f931f2df9dde4721d9dcd57ee0d9d71958c"
+      }
+    },
+    {
+      "logical": "Management/Index/NewFlatIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewFlatIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewFlatIndex.md",
+        "sha256": "079e67d368da4adcad350b6a1e250a8265da161fa0c2864d3288934d934ece04"
+      }
+    },
+    {
+      "logical": "Management/Index/NewGPUBruteForceIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewGPUBruteForceIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewGPUBruteForceIndex.md",
+        "sha256": "e80896c307183a97ece36097528dc5aeb84ea83d442cfc27b0ee799e0649317a"
+      }
+    },
+    {
+      "logical": "Management/Index/NewGPUCagraIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewGPUCagraIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewGPUCagraIndex.md",
+        "sha256": "685fb071ffab9c0df7c44b4fc52d1110f0462d60f1161c3085c0eb8e391ffdd0"
+      }
+    },
+    {
+      "logical": "Management/Index/NewGPUIVPFlatIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewGPUIVPFlatIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewGPUIVPFlatIndex.md",
+        "sha256": "03c9155360e27419e1d70c66636f857a5a59ee125e1c512d8eb738107e7cbd1c"
+      }
+    },
+    {
+      "logical": "Management/Index/NewGPUIVPPQIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewGPUIVPPQIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewGPUIVPPQIndex.md",
+        "sha256": "eedcfff309c2ff290f9f07678030e8cb3e64958a441e55fa1f9cff3692a9f219"
+      }
+    },
+    {
+      "logical": "Management/Index/NewGenericIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewGenericIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewGenericIndex.md",
+        "sha256": "5e6a4bcf72591287b4f9b80e66d5dfa7192f436e4cc347217a37c7e24c834dbe"
+      }
+    },
+    {
+      "logical": "Management/Index/NewHNSWIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewHNSWIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewHNSWIndex.md",
+        "sha256": "201581ed602984b03427e1bcb88f5447d6a9a3e7c810bb7644b14276a9d32e04"
+      }
+    },
+    {
+      "logical": "Management/Index/NewHNSWPQIndex.md",
+      "token": "CSCNdLVEGoURMaxD9iXcw11onhE",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewHNSWPQIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewHNSWPQIndex.md",
+        "sha256": "2b6efa41a48236208c2d9c9e8458fc51770266a37b06bd405819d0d2c34dcbef"
+      }
+    },
+    {
+      "logical": "Management/Index/NewHNSWPRQIndex.md",
+      "token": "NBFFdeNtcoQFP4xUj3vccXWGnJe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewHNSWPRQIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewHNSWPRQIndex.md",
+        "sha256": "9ce2df3d4861b248cc60d0d7ecd71e054a2f0b841a4839f7c6bde30297385843"
+      }
+    },
+    {
+      "logical": "Management/Index/NewHNSWSQIndex.md",
+      "token": "DF4UdECmLoD4mkxNi8scrntlnmf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewHNSWSQIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewHNSWSQIndex.md",
+        "sha256": "76b96ba358d9609ab12bc52f2316dc844bed277f490be0f2e053082877be9881"
+      }
+    },
+    {
+      "logical": "Management/Index/NewInvertedIndex.md",
+      "token": "TxKwd5bEqoHUuLxqENic3Uv6nhg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewInvertedIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewInvertedIndex.md",
+        "sha256": "3b526be53a84e776b9b4258291b39a61be6d006afe992e636c18ecce13ddc691"
+      }
+    },
+    {
+      "logical": "Management/Index/NewIvfFlatIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewIvfFlatIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewIvfFlatIndex.md",
+        "sha256": "b2ba418b5b8354fe2b52614716e4efff6a09536c745fbc34243e3b288eff576b"
+      }
+    },
+    {
+      "logical": "Management/Index/NewIvfPQIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewIvfPQIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewIvfPQIndex.md",
+        "sha256": "63712db88d6bc2d5fac34423e8b3470177f39a7444a5e53dd749bc71ee315bb7"
+      }
+    },
+    {
+      "logical": "Management/Index/NewIvfRabitQIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewIvfRabitQIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewIvfRabitQIndex.md",
+        "sha256": "c6409654f1b895c0d23c621098896386c0bc070fd4a201182530d59afda2a274"
+      }
+    },
+    {
+      "logical": "Management/Index/NewIvfSQ8Index.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewIvfSQ8Index.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewIvfSQ8Index.md",
+        "sha256": "1e1e680fbb16736ca281de3ead4cedfba9df2ea237d602c399c0eb9e4d11404e"
+      }
+    },
+    {
+      "logical": "Management/Index/NewJSONPathIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewJSONPathIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewJSONPathIndex.md",
+        "sha256": "bcfe9be7a02373b8bf14a3b1cf0df1b37467de446bdeaf0e8cb1e22a18246ce4"
+      }
+    },
+    {
+      "logical": "Management/Index/NewMinHashLSHIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewMinHashLSHIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewMinHashLSHIndex.md",
+        "sha256": "9166f33ea6894b6de4501cff29a634b73954e2b0328a40b82068756cfbd658dc"
+      }
+    },
+    {
+      "logical": "Management/Index/NewNgramIndex.md",
+      "token": "L4Trd2cEUoe8zQxtAb8cDNr7nkc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewNgramIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewNgramIndex.md",
+        "sha256": "c4d54ded8c2c1c9e0608be475d18ac3e8d41923578199ca75fed03d824c7948e"
+      }
+    },
+    {
+      "logical": "Management/Index/NewRTreeIndex.md",
+      "token": "I053djRjsob1JJxKXvUcGelbn2d",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewRTreeIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewRTreeIndex.md",
+        "sha256": "29e08070d54a0363a290c59a86639e6cdb658f1019f315d86304d5f8a4496510"
+      }
+    },
+    {
+      "logical": "Management/Index/NewRTreeIndexBuilder.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewRTreeIndexBuilder.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewRTreeIndexBuilder.md",
+        "sha256": "ff8709e702c97c374bc08527bad772f2a0c6b7df61d7d246b7addcae0ac839c1"
+      }
+    },
+    {
+      "logical": "Management/Index/NewRTreeIndexWithParams.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewRTreeIndexWithParams.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewRTreeIndexWithParams.md",
+        "sha256": "f4bb982ed105734f4dd5bedd6dc7a32d18c5f91a05747d5b378efd273236d50b"
+      }
+    },
+    {
+      "logical": "Management/Index/NewSCANNIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewSCANNIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewSCANNIndex.md",
+        "sha256": "1c5cdad7041b2f20059b17dad3e7590a3c726e2db154824f0e048438a93d4f44"
+      }
+    },
+    {
+      "logical": "Management/Index/NewSortedIndex.md",
+      "token": "JTQrddtCJoJBjwxrKZrcn1lPnEe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewSortedIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewSortedIndex.md",
+        "sha256": "21032d1476af9d7885fd193ead54fc990c51a19980c6ffe38ef45f897cb0e16b"
+      }
+    },
+    {
+      "logical": "Management/Index/NewSparseInvertedIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewSparseInvertedIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewSparseInvertedIndex.md",
+        "sha256": "0064da8e1f200e7000967dd8b1e2b4aa23cbeb05395212a1d0876f3f3ed90ee2"
+      }
+    },
+    {
+      "logical": "Management/Index/NewSparseWANDIndex.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewSparseWANDIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewSparseWANDIndex.md",
+        "sha256": "4814fe5dcaa21c308d763d4ac0fae228dec02e6487fb91773b4de22ebaf26a16"
+      }
+    },
+    {
+      "logical": "Management/Index/NewTrieIndex.md",
+      "token": "MSFrdlGjaoh9zdxHuZqcf6VsnDw",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/NewTrieIndex.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-NewTrieIndex.md",
+        "sha256": "809a000eed90555ab4ffa2d607e539ceeeccef66da629de63f905f4d01eaf8b7"
+      }
+    },
+    {
+      "logical": "Management/Index/WithExtraIndexParams.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/Index/WithExtraIndexParams.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Index/Index-WithExtraIndexParams.md",
+        "sha256": "d8c541e731940c857642f3d79519754460ddea671326404aa07ddb02c427c95e"
+      }
+    },
+    {
+      "logical": "Management/IndexType.md",
+      "token": "EJ5EdgllloCp0vxdwN0c2Kw1nyC",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/IndexType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-IndexType.md",
+        "sha256": "eb8cd87a98a0f3db4a70898adc18744473d7c109e8722599f2dfb685012d9210"
+      }
+    },
+    {
+      "logical": "Management/ListIndexes.md",
+      "token": "R53fdYWNAorBuUxdrF7cSuovnnf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/ListIndexes.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-ListIndexes.md",
+        "sha256": "3a1c06f2d42d48ed3781e14338199b044cf5bc42594577ec792a82dc0f5c6dbf"
+      }
+    },
+    {
+      "logical": "Management/LoadCollection.md",
+      "token": "RGDUdquTToKBJJxdGwlcltJYncd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/LoadCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-LoadCollection.md",
+        "sha256": "b492990ebbe63fc3e71ad5d9e7ddf7306923bbeed3f1669c520b232b12aa97c2"
+      }
+    },
+    {
+      "logical": "Management/LoadPartitions.md",
+      "token": "R4nBdOWqtoi6rGx2r4ccEkQ7nl3",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/LoadPartitions.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-LoadPartitions.md",
+        "sha256": "c22bdb396e09f0088b18f53467607447c954e41bd3de6ffca2e890b7f5a590b1"
+      }
+    },
+    {
+      "logical": "Management/LoadState.md",
+      "token": "XWSAdFkdDoaDPnxOtkEcuFETngL",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/LoadState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-LoadState.md",
+        "sha256": "c82ee8e8444b0f703dd2b5c4228d2ebde47aa5c337593d1d6eba6881cf42dcb4"
+      }
+    },
+    {
+      "logical": "Management/MetricType.md",
+      "token": "DWgIdWBkWoypMGx36Dmcf41AnGg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/MetricType.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-MetricType.md",
+        "sha256": "d314b35b5524999511e1f0bbbb82d5bf250537ca76df37bad2f5cf9a836aa9ee"
+      }
+    },
+    {
+      "logical": "Management/RefreshLoad.md",
+      "token": "Ava5d8VRjo9lM2x0fJccDqi5nHd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/RefreshLoad.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-RefreshLoad.md",
+        "sha256": "64e1f3343a4e972ef594e11bb7851493d85b00d4dde2b9f7dd12b80e1b19d07f"
+      }
+    },
+    {
+      "logical": "Management/ReleaseCollection.md",
+      "token": "VQTgdYK3yoNZPxxt9dfct0M4nze",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Management/ReleaseCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Management/Management-ReleaseCollection.md",
+        "sha256": "9767b083eca7346d2ce98bb2bcd4610a4bb3c6b6f29e506efa9971b2b475b991"
+      }
+    },
+    {
+      "logical": "Partition/CreatePartition.md",
+      "token": "J1U2dUEpqo8RiBxWNKZctY72nZs",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Partition/CreatePartition.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Partition/Partition-CreatePartition.md",
+        "sha256": "140c75743590c9f89f2271356d02a06a6563528c55f40d6c687f3f3fd9750f08"
+      }
+    },
+    {
+      "logical": "Partition/DropPartition.md",
+      "token": "FYzrd2bUkosyWexZwKpcWp8znLC",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Partition/DropPartition.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Partition/Partition-DropPartition.md",
+        "sha256": "6a76052924d9e54fd5da85d0d34f93fac11abb3e43d70df92889784bf601e6ae"
+      }
+    },
+    {
+      "logical": "Partition/GetPartitionStats.md",
+      "token": "A8PWdL2x4oQcVXxq6aNc3AAwnEh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Partition/GetPartitionStats.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Partition/Partition-GetPartitionStats.md",
+        "sha256": "a1f5f66f48a9d9ae3b2ffeee1f9a52299f1de449614b529684acd3c19359fbb9"
+      }
+    },
+    {
+      "logical": "Partition/HasPartition.md",
+      "token": "Qn1ddXN3ho1R9ixA2qRcr0JanJb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Partition/HasPartition.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Partition/Partition-HasPartition.md",
+        "sha256": "bfadf37a58ada7519e68561ff9051f3aebbda989d6de8858e38d5be7162b283c"
+      }
+    },
+    {
+      "logical": "Partition/ListPartitions.md",
+      "token": "YMkedZlN9ozHlVx28ERcGYzEn6f",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Partition/ListPartitions.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Partition/Partition-ListPartitions.md",
+        "sha256": "f422009be84f63c826b0b4c418ca9ba44791666ef0bbc14ed4906a5b426aaa08"
+      }
+    },
+    {
+      "logical": "Partition/ReleasePartitions.md",
+      "token": "YIQXdQUHwovep5xVGz2cgusdnXe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Partition/ReleasePartitions.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Partition/Partition-ReleasePartitions.md",
+        "sha256": "4c567d4a26c6a819b9b8ff4f94a8247aae5a6c1cd1186b510a2c56943a3a6eba"
+      }
+    },
+    {
+      "logical": "Snapshot/CreateSnapshot.md",
+      "token": "QFxmdtUNVoy071xXO8Acvkdpnse",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/CreateSnapshot.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-CreateSnapshot.md",
+        "sha256": "4232f564330c09f8b497a4559b5649335231eafc0c8644dae2499bd089169bdc"
+      }
+    },
+    {
+      "logical": "Snapshot/DescribeSnapshot.md",
+      "token": "NM44dNuQtoKR9UxlEbqcZrVUnpb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/DescribeSnapshot.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-DescribeSnapshot.md",
+        "sha256": "337900131081734b052f427535a0ed8cb9de3e13c3e8f85e65b44e9e5e46ce49"
+      }
+    },
+    {
+      "logical": "Snapshot/DropSnapshot.md",
+      "token": "YP0vdMHw9oDlrcxjvg0cihgSnJb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/DropSnapshot.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-DropSnapshot.md",
+        "sha256": "43cbadaac76ab5bbde265383903285d55a13cc5cc75145da6931f3a0cee9e972"
+      }
+    },
+    {
+      "logical": "Snapshot/ExportSnapshot.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/ExportSnapshot.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-ExportSnapshot.md",
+        "sha256": "1e2842ffee05700a74656c474ab364503f170738e5bcbd45dcd1281106fdea44"
+      }
+    },
+    {
+      "logical": "Snapshot/GetExportSnapshotState.md",
+      "token": "Coq7d7x5qoOApzxWQAZcQ2wSnee",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/GetExportSnapshotState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-GetExportSnapshotState.md",
+        "sha256": "7f1305107b674a26f455a48d59395632e94196d23d967d22a93a3b9146800c6f"
+      }
+    },
+    {
+      "logical": "Snapshot/GetRestoreSnapshotState.md",
+      "token": "SxMgdp3ThoMYHaxkKtKc9EWvnZd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/GetRestoreSnapshotState.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-GetRestoreSnapshotState.md",
+        "sha256": "c6ed6c8433b850dc3a30bc91d622486dcdd3b7254679d377b9d3c9afeaf027a3"
+      }
+    },
+    {
+      "logical": "Snapshot/ListRestoreSnapshotJobs.md",
+      "token": "QrOmdt65AooKEkxVmNuc7qunnmf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/ListRestoreSnapshotJobs.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-ListRestoreSnapshotJobs.md",
+        "sha256": "8c7bdacd5d65daaba4bbbfb7ac7e649524107c6f1be095cf727088c2382812a6"
+      }
+    },
+    {
+      "logical": "Snapshot/ListSnapshots.md",
+      "token": "Bs3OdQ56zohZEbx9KaHcInM4nHh",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/ListSnapshots.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-ListSnapshots.md",
+        "sha256": "d7cf48d4a67b39524cd60b8feb8dc128c9e0ee7bda8266cb8420ca2c60c991b8"
+      }
+    },
+    {
+      "logical": "Snapshot/PinSnapshotData.md",
+      "token": "HmEkdVsmRoc2TbxEjtkcKChfnEf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/PinSnapshotData.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-PinSnapshotData.md",
+        "sha256": "423f0fcd2fa636c04470e3903f4e7570ec6b37184f3631861b0c797cf45eb940"
+      }
+    },
+    {
+      "logical": "Snapshot/RestoreExternalSnapshot.md",
+      "token": "HSYWdB6MaoyG2vxEpMSca16fnsb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/RestoreExternalSnapshot.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-RestoreExternalSnapshot.md",
+        "sha256": "7eac4f77d697192ca3428c7a8062252ac8ad709b29e0c372daa4fd2a01577fac"
+      }
+    },
+    {
+      "logical": "Snapshot/RestoreSnapshot.md",
+      "token": "DrQidTj6koNKBkxHi4NcAxBfnDd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/RestoreSnapshot.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-RestoreSnapshot.md",
+        "sha256": "a527bc67b9190c7808ef4bac5651bcbbe2f0c2846d01208fca4110b01b55511e"
+      }
+    },
+    {
+      "logical": "Snapshot/UnpinSnapshotData.md",
+      "token": "NgKmd79aSob0ruxRuUEcZba7nge",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Snapshot/UnpinSnapshotData.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Snapshot/Snapshot-UnpinSnapshotData.md",
+        "sha256": "8ae81e3162810e353674574a07a3c9c169b53ad803cc027ad52f9b3eda02aa84"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/AnnParam.md",
+      "token": "XV3adWSVho0zgfx6CZDc30GAnMc",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/AnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-AnnParam.md",
+        "sha256": "d87b8aada7741d794c1da276eda68324d7dd592a23cef848ab818c81c21943b9"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewAISAQAnnParam.md",
+      "token": "D61ndr0TSocZRbxxLnRcfXr3nVg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewAISAQAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewAISAQAnnParam.md",
+        "sha256": "4e8f5292fef5f72b7d935260fe1a9fba77dcc02e873162dee9b0b9e47b99bbf4"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewAutoAnnParam.md",
+      "token": "VFR6dvKoyo0Pl5x6a44cbIJ8n3f",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewAutoAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewAutoAnnParam.md",
+        "sha256": "d4ae2fbfacf6175ced49ea4e9b7ef49f3a19fcd751bc5dd2f6a08505ac7d3c42"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewCustomAnnParam.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewCustomAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewCustomAnnParam.md",
+        "sha256": "f0bf55326a4d92d3a57ab3035095da7610d89be4a2d828df07a1e97c0a430b9d"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewDiskAnnParam.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewDiskAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewDiskAnnParam.md",
+        "sha256": "a0338210d0077adf36f772c0277c0fb4b1f813192e5d5d3bbb626ddfa831a00a"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewHNSWAnnParam.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewHNSWAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewHNSWAnnParam.md",
+        "sha256": "bc4979d644b0a0d751c40757bc56fd69a0d30b7c12c8d75ed618ef248dc53bd8"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewHNSWPQAnnParam.md",
+      "token": "Fq1YdfEGFof2dixygELcgaomnrb",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewHNSWPQAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewHNSWPQAnnParam.md",
+        "sha256": "27b71bf007cd57e40db650dfde6700906764ed322097f9d4b540077098f8d434"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewHNSWPRQAnnParam.md",
+      "token": "Q0fhdp89yoorcSxu0nxct5unnWe",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewHNSWPRQAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewHNSWPRQAnnParam.md",
+        "sha256": "71861ac0c6e8d5764cae2a486df8a49a472ad9cf1754d1efc4e15d9645e2e07f"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewHNSWSQAnnParam.md",
+      "token": "EYsfdEOCqow86txk8EUcXRB6ndf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewHNSWSQAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewHNSWSQAnnParam.md",
+        "sha256": "99db8768856c635e20be87f63706b637db5e2a7bbbc3f2626aac6100f23e8088"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewIvfAnnParam.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewIvfAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewIvfAnnParam.md",
+        "sha256": "9fac41d3a92fb888cfb34652e3dec85c7fce9df28e2cc74545ac9f5f8fcc77fe"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewIvfRabitQAnnParam.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewIvfRabitQAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewIvfRabitQAnnParam.md",
+        "sha256": "da6d44e391cbf51225116a1076bdd1d682490a50f16e8f8f04a3763802ec8632"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewMinHashLSHAnnParam.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewMinHashLSHAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewMinHashLSHAnnParam.md",
+        "sha256": "2333b45c68a27bb88947d7fef8ba62d3c548436f37ff71dbe45039b2ba7e2bb8"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewSCANNAnnParam.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewSCANNAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewSCANNAnnParam.md",
+        "sha256": "fef74c998559dd1b29b8a0f77db8427331509fda4880d8e79fab319524d143aa"
+      }
+    },
+    {
+      "logical": "Vector/AnnParam/NewSparseAnnParam.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/AnnParam/NewSparseAnnParam.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/AnnParam/AnnParam-NewSparseAnnParam.md",
+        "sha256": "18cdacfdd0643d410ebac94d2fcf3b60351270330077f7c0c587ee71dd6d83e1"
+      }
+    },
+    {
+      "logical": "Vector/Delete.md",
+      "token": "UsNSd8reIoOaBCxH2s7cvMIDnUf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/Delete.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-Delete.md",
+        "sha256": "e4a08274a6860c462d580fc65442ae4adf160ce124daf06f3ca61d16d6629a21"
+      }
+    },
+    {
+      "logical": "Vector/Get.md",
+      "token": "PUZvdUzxzomdrFxCMlSc4UUqnGg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/Get.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-Get.md",
+        "sha256": "a4c57951776af38bdd6a5e2f9ceb0e442e5fe198c3ba53d5ccf53fa6022edb54"
+      }
+    },
+    {
+      "logical": "Vector/HybridSearch.md",
+      "token": "VneHdph9ZoSf9wxQdKBc0046nBT",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/HybridSearch.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-HybridSearch.md",
+        "sha256": "1739429337f1d5e46a9fb668c55d330bf6143b3d2dc72d9eb90b5ebd45982534"
+      }
+    },
+    {
+      "logical": "Vector/Insert.md",
+      "token": "NQsbdUsP8oIAbOxSnEEcKUBMnkg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/Insert.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-Insert.md",
+        "sha256": "88eb53979d91ca0361c855157e64bd749afc36f60cf359c752d9c178868283d1"
+      }
+    },
+    {
+      "logical": "Vector/Query.md",
+      "token": "KwEzdcoZ6o2rkgxUAp4ct66nnDf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/Query.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-Query.md",
+        "sha256": "9f7976b50e8418a2216fa83cccdc8a25edf84dfaf59c923d3083caecab6b315f"
+      }
+    },
+    {
+      "logical": "Vector/QueryIterator.md",
+      "token": "AGM3dTL6Vorr6XxS3IjcBAbBnVg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/QueryIterator.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-QueryIterator.md",
+        "sha256": "6250a458c61e9ec2615f4b7a3c30f976c9965ef2ab48b1ae432c3989a88a5924"
+      }
+    },
+    {
+      "logical": "Vector/Reranker.md",
+      "token": "TkDpdz2mHoZJojx0njDcdtDqnFg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/Reranker.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-Reranker.md",
+        "sha256": "b1caddd3b825eb9e64a5d9e7b60f8057b4a40847b02cc3b0088cd677a07f85de"
+      }
+    },
+    {
+      "logical": "Vector/ResultSet.md",
+      "token": "N4dudTInDoPuE4xPup5c0a60ngO",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/ResultSet.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-ResultSet.md",
+        "sha256": "d98efc4c9567be9acc59d34da43e06553246006db585a145457b554fac370ee4"
+      }
+    },
+    {
+      "logical": "Vector/RunAnalyzer.md",
+      "token": "FMtsdyToloE8zxx6CR2cSycTndd",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/RunAnalyzer.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-RunAnalyzer.md",
+        "sha256": "f4887c800d077d6d8e632e6ce1aaa2037c1597d5db6f8a9f63004b1b55a37c3a"
+      }
+    },
+    {
+      "logical": "Vector/Search.md",
+      "token": "YKm9dpXcVoy277xHVT2cIymfnRj",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/Search.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-Search.md",
+        "sha256": "8b5a44be91f0c1a9bb866051445327e6188977096b4460e7eb24e909e1f23ad7"
+      }
+    },
+    {
+      "logical": "Vector/SearchAggregation.md",
+      "token": "MSU5d8sIDonFYFxLv0Cc88dvnqL",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/SearchAggregation.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-SearchAggregation.md",
+        "sha256": "c78ae1012c2491c3116f34454600f174038b8c03f7a8b176936e4fc229fd3bc0"
+      }
+    },
+    {
+      "logical": "Vector/SearchIterator.md",
+      "token": "O8iodvuRpoZswVxoC8Ncq2Wlnqf",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/SearchIterator.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-SearchIterator.md",
+        "sha256": "8051ae9236635acbdc6e89d9faad3d908287858f44d6206fbcc1c65c02bb8011"
+      }
+    },
+    {
+      "logical": "Vector/Upsert.md",
+      "token": "PB5kdtzs8ok748xwRWacJbEUnze",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-go/v3.0.x/Vector/Upsert.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "go/Vector/Vector-Upsert.md",
+        "sha256": "ff8ed194f1a4ebbe6d3bba290c1ef6805634de9b8fbd21a6c6be8a5b9f62623f"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "path": "go/Authentication/Authentication-AddPrivilegesToGroup.md",
+      "sha256": "1351b59bba0f6a602ff283bff57e592f592fe02f134bec63a73a1b6558a5c8e7"
+    },
+    {
+      "path": "go/Authentication/Authentication-AlterRole.md",
+      "sha256": "3d8c20ff3d9183712b1b3887e2eceda5692d6deb790745c2f7472a7bce585045"
+    },
+    {
+      "path": "go/Authentication/Authentication-BackupRBAC.md",
+      "sha256": "4a300ba64a83f06fa09ffaf2ede90c4ebc8cd16e8ce6bf5121c3e23108ec996c"
+    },
+    {
+      "path": "go/Authentication/Authentication-CreatePrivilegeGroup.md",
+      "sha256": "2caa48cedfcd8ef5ea7e57c3d0839131e3b153f8a3ca4269282de54b3e96cde2"
+    },
+    {
+      "path": "go/Authentication/Authentication-CreateRole.md",
+      "sha256": "ad011a1db2a72b95bd5cbdffb15baa94d7f837cefe4bd031eb31bc5c62b0bb5c"
+    },
+    {
+      "path": "go/Authentication/Authentication-CreateUser.md",
+      "sha256": "73e274acc81123283835b4f8065c14f45387804eb7f2f062faa9bf7f74f7bf61"
+    },
+    {
+      "path": "go/Authentication/Authentication-DescribeRole.md",
+      "sha256": "c0a0fadc39e5af3a1a375c3c0938c9bd9e7190f76b86a9b7668baeb909bfac09"
+    },
+    {
+      "path": "go/Authentication/Authentication-DescribeUser.md",
+      "sha256": "398fa3292ab8c185666cc21fbd39884dfc498116381b48a626823676fcfaf20f"
+    },
+    {
+      "path": "go/Authentication/Authentication-DropPrivilegeGroup.md",
+      "sha256": "b2ff09bb2803a4f1a3f30b09d0818e9b4496301a0e9cea951206c59f59a9836b"
+    },
+    {
+      "path": "go/Authentication/Authentication-DropRole.md",
+      "sha256": "f35440dac8780d726b1954fd8e44e6ab5863e5d4465c4afe549efd8228fe411a"
+    },
+    {
+      "path": "go/Authentication/Authentication-DropUser.md",
+      "sha256": "b3a1b14cd1d205d91c95b6099afe798ff588543fa02b8cafa5c38f3a85b0ac11"
+    },
+    {
+      "path": "go/Authentication/Authentication-GrantPrivilege.md",
+      "sha256": "07dbfd264e61e261d9f3fd382f4fc9a56973c946b40c6de0a74f1ca0f4e310e2"
+    },
+    {
+      "path": "go/Authentication/Authentication-GrantPrivilegeV2.md",
+      "sha256": "02c9556b8fdd6d518cbfaddfff723d9d234f58619b6afbf45c7f6efa99fed5e1"
+    },
+    {
+      "path": "go/Authentication/Authentication-GrantRole.md",
+      "sha256": "91d48cdca858e8a8aa1e8f8503c31dc912ab3f05c94f4dbe6a1fecb4449cc1b2"
+    },
+    {
+      "path": "go/Authentication/Authentication-GrantV2.md",
+      "sha256": "b050f99883a73ee9e1a56f1fc3f04e01c5bcf910071332ee4698e45f6cce9352"
+    },
+    {
+      "path": "go/Authentication/Authentication-ListPrivilegeGroups.md",
+      "sha256": "2ace0f7f6b07a27142c80d66e85d6a7e2ecf529db64b7e8a00882795f33e183b"
+    },
+    {
+      "path": "go/Authentication/Authentication-ListRoles.md",
+      "sha256": "8474eeac945fff95cdad45649300b695da8469360748027eca1e45e17064684d"
+    },
+    {
+      "path": "go/Authentication/Authentication-ListUsers.md",
+      "sha256": "3983c6396f8c644dec77281f5b953c96091103cd071db7e14140e592a6affd2c"
+    },
+    {
+      "path": "go/Authentication/Authentication-OperatePrivilegeGroup.md",
+      "sha256": "522637fd5d7e24356c9c0c2d1662387b83cd6c522d5b8987575725cc7a00beb1"
+    },
+    {
+      "path": "go/Authentication/Authentication-PrivilegeGroup.md",
+      "sha256": "052ea0c872dab0655e205ef015221aa905ff0e623ef778b27a67d25dc062549e"
+    },
+    {
+      "path": "go/Authentication/Authentication-RBACMeta.md",
+      "sha256": "ed84599234afb9e47ec6ff3b5f1d49815a638b5cbb1e3f43f1425418fe293e52"
+    },
+    {
+      "path": "go/Authentication/Authentication-RemovePrivilegesFromGroup.md",
+      "sha256": "973a243b90ad4591fd6227595a3d867e3ecfebcce9b792b4f1ee7dec23655406"
+    },
+    {
+      "path": "go/Authentication/Authentication-RestoreRBAC.md",
+      "sha256": "d73b4c009f27d4929a98b9c504d3ee597e4a6952a2ef78541faa975b8fcfa472"
+    },
+    {
+      "path": "go/Authentication/Authentication-RevokePrivilege.md",
+      "sha256": "5f432fdd43e5291758ce558e98b6d6d455f58d1688b6a5773c0ae196ed2a94a2"
+    },
+    {
+      "path": "go/Authentication/Authentication-RevokePrivilegeV2.md",
+      "sha256": "2c524fe0b46e3e30825680f70097b91d56313caa673fc01a61d68346dbf4fdba"
+    },
+    {
+      "path": "go/Authentication/Authentication-RevokeRole.md",
+      "sha256": "fe57a33b4f3d8c93bc5336f3e7f1e02574842a4c306426e0e3137cf62cc16898"
+    },
+    {
+      "path": "go/Authentication/Authentication-RevokeV2.md",
+      "sha256": "6b13dfec4a9c6760e05ce13488efa432884962ce0f163390c2879a98e5cb72ce"
+    },
+    {
+      "path": "go/Authentication/Authentication-Role.md",
+      "sha256": "c3601e48cdc3b4507d3a1b161978c3e58349614d2163cb0b51e6d25eb12ed0b5"
+    },
+    {
+      "path": "go/Authentication/Authentication-UpdatePassword.md",
+      "sha256": "93c2abb7030e3418dec137362613da213813775dc74d9988622e658a9156f0cd"
+    },
+    {
+      "path": "go/Client/Client-ClientConfig.md",
+      "sha256": "b51819aca939ee64ae47d510fa7dd833c690d06ae666f42b3db0cb6a0a0ac861"
+    },
+    {
+      "path": "go/Client/Client-Close.md",
+      "sha256": "d06d638e825652489bb0fa772776e02879e4263b2e47edb7734c0ecdedc61cbc"
+    },
+    {
+      "path": "go/Client/Client-GetServerVersion.md",
+      "sha256": "bf72515cc15939959b0a94a2aebb2742909e62dc960ebbde4f7d05eaf44d26b9"
+    },
+    {
+      "path": "go/Client/Client-GetTelemetry.md",
+      "sha256": "891c6ad925e826f50760c72c85f3967a9e4c37e1cdd04ac966c8045974102c98"
+    },
+    {
+      "path": "go/Client/Client-New.md",
+      "sha256": "6b4558811a50a1f9c1c7c3d0c96ffbef42f55e488a526b2d5b53ce81fd144dd9"
+    },
+    {
+      "path": "go/Collection/Collection-AddCollectionField.md",
+      "sha256": "6f85c16a50a50b92364cb9c724e89853f03bf2575acda0d8dc28ad970226af4a"
+    },
+    {
+      "path": "go/Collection/Collection-AddCollectionStructField.md",
+      "sha256": "4d7ec04fc8d82fd1b7599e4dfc14600f2f4f6d3438cfcf6961c6221cc916cc50"
+    },
+    {
+      "path": "go/Collection/Collection-AddFunctionField.md",
+      "sha256": "85b83b579485dba978d655269ed06865da74c238b8ec8606450c048c9618c14a"
+    },
+    {
+      "path": "go/Collection/Collection-Alias.md",
+      "sha256": "958600bb2e10fd584217eb48d4cd8dd07fcf5c4b14d4539a483d78b9116caf70"
+    },
+    {
+      "path": "go/Collection/Collection-AlterAlias.md",
+      "sha256": "73fbea87d37312010dc11ac9cf50129618efbd07f92f2cfde55cb5bc4bbb808e"
+    },
+    {
+      "path": "go/Collection/Collection-AlterCollectionFieldProperty.md",
+      "sha256": "41e845916ddeedde297bbb01101b5d104a6e46de20c24083688002235fbf22c0"
+    },
+    {
+      "path": "go/Collection/Collection-AlterCollectionProperties.md",
+      "sha256": "e905eaa856274f622aa6d588205deafdeed0a7e4e07e55c40d2e51f980692288"
+    },
+    {
+      "path": "go/Collection/Collection-Collection.md",
+      "sha256": "4e1fa99ed5582d4b92c93e54056c07dd4b33eff85d34a98c270bbb120a5bd94f"
+    },
+    {
+      "path": "go/Collection/Collection-ConsistencyLevel.md",
+      "sha256": "a98af51864535c6f4f624845aceb1e1fc183e8e1de159e6046166e458ca6e00c"
+    },
+    {
+      "path": "go/Collection/Collection-CreateAlias.md",
+      "sha256": "676a0b94b1a982f05bed79d5d67043868aabcbf1bf10551236b1e25ba2677bd6"
+    },
+    {
+      "path": "go/Collection/Collection-CreateCollection.md",
+      "sha256": "2c6c17e4733aef95c50bc7ffc7fc9b0a7ce97065b0b93fb2e788c120b0b124e1"
+    },
+    {
+      "path": "go/Collection/Collection-DescribeAlias.md",
+      "sha256": "34a7523f31e61e70d6c9945738ffb7649d32fa6c0be2124d4d6bf4171ff33ee1"
+    },
+    {
+      "path": "go/Collection/Collection-DescribeCollection.md",
+      "sha256": "04bbcdf8758dae6cc2177a0f2f125b90e0c98c41b8c5a087cbd958dacd200b30"
+    },
+    {
+      "path": "go/Collection/Collection-DropAlias.md",
+      "sha256": "96f60501cec8f153e3da1876d980cd0d2d595f2d167065b4a374def7c7d5a834"
+    },
+    {
+      "path": "go/Collection/Collection-DropCollection.md",
+      "sha256": "e1281428e674e277f6e26aa5e05df7307afe7a5277767f1e2ad631f74034e806"
+    },
+    {
+      "path": "go/Collection/Collection-DropCollectionField.md",
+      "sha256": "1f09e5c36e05b3029fc37cf813c31c0fd2c54a896cd68247e3257d0657b327f9"
+    },
+    {
+      "path": "go/Collection/Collection-DropCollectionProperties.md",
+      "sha256": "659e9ed1bdb1fc18570236f1e0ba1e278d39fe18ea462276650f1dddf11c1f3d"
+    },
+    {
+      "path": "go/Collection/Collection-DropFunctionField.md",
+      "sha256": "d6429c6326fc6b7816460b8266694feb4174dc59f8b8f0c97ba6cd510c59e042"
+    },
+    {
+      "path": "go/Collection/Collection-Field.md",
+      "sha256": "b2ab30b3111f537be5d0b3460738adfad3241418a7b9aeb9ea9a202734754e05"
+    },
+    {
+      "path": "go/Collection/Collection-FieldType.md",
+      "sha256": "471f388c3549caa7e2a9790c3e5176291b066f7e9ad7d8b98788652cc64ce58c"
+    },
+    {
+      "path": "go/Collection/Collection-Function.md",
+      "sha256": "b2e16a61790974c8dc57309a1e271bd30073d29fe44d2dae2d91b5e501fdc04b"
+    },
+    {
+      "path": "go/Collection/Collection-FunctionScore.md",
+      "sha256": "0a5895154e67453d3f2895c5640dbf218935580f8e2ce286bb329e41e3d2e852"
+    },
+    {
+      "path": "go/Collection/Collection-GetCollectionStats.md",
+      "sha256": "3b90f55c8e312bb8a4e3f87ad33e6e8f4013f62d358d4bf9df073c439b57f670"
+    },
+    {
+      "path": "go/Collection/Collection-GetRefreshExternalCollectionProgress.md",
+      "sha256": "c704546688449ae6dd18fcefa80ff71fe32d551885bb2985da82bfb2ca45d99f"
+    },
+    {
+      "path": "go/Collection/Collection-HasCollection.md",
+      "sha256": "2f62ea903fd8b20d7eaf67b13c112020b031cb094dba85e3eb8fd3f1b13328af"
+    },
+    {
+      "path": "go/Collection/Collection-ListAliases.md",
+      "sha256": "147ec8d77bbf748eff7673b64dfb8f70996b3302c1ddca0400897113a292e467"
+    },
+    {
+      "path": "go/Collection/Collection-ListCollections.md",
+      "sha256": "4d91762dabeada4a788db6426ef03f4012227e120a07b5ca979681d292054336"
+    },
+    {
+      "path": "go/Collection/Collection-ListRefreshExternalCollectionJobs.md",
+      "sha256": "2b1761b1971e4e8a7841fba689606caeacb7b8f9a6465080007a28473718b12d"
+    },
+    {
+      "path": "go/Collection/Collection-RefreshExternalCollection.md",
+      "sha256": "3c74345dca38e9f0914fc47d7efee5ece0ca6cc42d4509aeacae2d26bd0fa4b7"
+    },
+    {
+      "path": "go/Collection/Collection-RefreshExternalCollectionJobInfo.md",
+      "sha256": "c6e828ea634bee5b384be26f35f6d50784fe9c889a3ee281b0bf6468b01c798d"
+    },
+    {
+      "path": "go/Collection/Collection-RefreshExternalCollectionState.md",
+      "sha256": "003457a0b18c835ea1197f1fa3e9e3e126393ac5e11fe18569c0e5ca432f5171"
+    },
+    {
+      "path": "go/Collection/Collection-RenameCollection.md",
+      "sha256": "2b80265fc63541b8fbcf728e8dcb0b17abe0fe6d7c7bc4674e4abf8adee0857a"
+    },
+    {
+      "path": "go/Collection/Collection-Schema.md",
+      "sha256": "31fca0237d8567070849aec0a3931bde533535d1be0b754c2bfa9edc35f4dbe3"
+    },
+    {
+      "path": "go/Collection/Collection-TruncateCollection.md",
+      "sha256": "5de885ae89a8445719661ae055ae4d3d474af37d65689c133b0c1b410a728cd1"
+    },
+    {
+      "path": "go/DataImport/DataImport-AbortImport.md",
+      "sha256": "781fdeb4d7b54b191041395319df20458619930f0a548eab5cd92ce9ff942e27"
+    },
+    {
+      "path": "go/DataImport/DataImport-BulkImport.md",
+      "sha256": "69bf87727403b1c541b81cec4c2a53a19740777d530760f30c9aed1b28e18572"
+    },
+    {
+      "path": "go/DataImport/DataImport-CommitImport.md",
+      "sha256": "fd792aa1d3f086d36b33e9648dedcc775bda20f70be9359bf2c0315571d37b0e"
+    },
+    {
+      "path": "go/DataImport/DataImport-GetImportProgress.md",
+      "sha256": "27a500b94055d0e8626fcfb2a1e4d8af0c19c8dcae99f8eeb178dd24dea8285c"
+    },
+    {
+      "path": "go/DataImport/DataImport-ListImportJobs.md",
+      "sha256": "d6fe7e7679c8bcca3644de7fa4019988ad19c26b243f5928904a2c6bf53c8372"
+    },
+    {
+      "path": "go/Database/Database-AlterDatabaseProperties.md",
+      "sha256": "952d39eff3aa2ce2efca344dfed3cd44dd007e6d8f72a99b972e7110d4099930"
+    },
+    {
+      "path": "go/Database/Database-CreateDatabase.md",
+      "sha256": "97cf47387bddad7d8ad0a90b52204164ee93950192bc5e43e03104d748124c30"
+    },
+    {
+      "path": "go/Database/Database-DescribeDatabase.md",
+      "sha256": "50e8842b1917fe1a9d1f8ac1b0bc6a47a6fa13e0bc9002f527dcd01a805c58c5"
+    },
+    {
+      "path": "go/Database/Database-DropDatabase.md",
+      "sha256": "5c726272a57f93b2e7c6552c78728742ef259b2b45c8b4dedf379f02e6ede56a"
+    },
+    {
+      "path": "go/Database/Database-DropDatabaseProperties.md",
+      "sha256": "c7ff7122ed455819b5a0fab366aa001054e30968552b5896b8931a76ba8a47bc"
+    },
+    {
+      "path": "go/Database/Database-ListDatabase.md",
+      "sha256": "85a4f85366a49e31295422810560ff4ba64a15d2fafb7b7e22606e0dc5e16d36"
+    },
+    {
+      "path": "go/Database/Database-UseDatabase.md",
+      "sha256": "fa95ab228941ee75084311c751584bc218a8d87e6f57ef2715dd53af3b231533"
+    },
+    {
+      "path": "go/FileResources/FileResources-AddFileResource.md",
+      "sha256": "31d4ea645428734409a6a3045cf3866717a11ec2fceb5fe9f6834a7f25fd8601"
+    },
+    {
+      "path": "go/FileResources/FileResources-ListFileResources.md",
+      "sha256": "4c6226d5db20825fb041e64aa7e695a536b58434fb7f5b64a63c9a0b85c855f1"
+    },
+    {
+      "path": "go/FileResources/FileResources-RemoveFileResource.md",
+      "sha256": "1469f5f92567e7485e0da34f060524e5db4472b7f1887d0fe9909aeed9214088"
+    },
+    {
+      "path": "go/Management/Index/Index-Index.md",
+      "sha256": "b077b5e2e147f69802cb73d7d79bad013cd2873a643400c3ebb3cc2b5cbf69ad"
+    },
+    {
+      "path": "go/Management/Index/Index-NewAISAQIndex.md",
+      "sha256": "8f3a0120f5993212f4637344829e5b889fff19546f3c7ef4fa137afd480e71a8"
+    },
+    {
+      "path": "go/Management/Index/Index-NewAutoIndex.md",
+      "sha256": "5bc1c77c72aab7765ce356eabe6e24be3811f0b6c51d2d1f9231d7acadcc0ce4"
+    },
+    {
+      "path": "go/Management/Index/Index-NewBinFlatIndex.md",
+      "sha256": "77090fbff62e2f40e4b9055bb5908df33b6ca48d5e0959eaaecd65120917f836"
+    },
+    {
+      "path": "go/Management/Index/Index-NewBinIvfFlatIndex.md",
+      "sha256": "e1ad62e30dc2ff65203b7f900ceac9980dc59b96ba68b60438c7963b2462b9cf"
+    },
+    {
+      "path": "go/Management/Index/Index-NewBitmapIndex.md",
+      "sha256": "df7f506158feb332741d4234632080bc0dde0ccc1594e79735ab4951ab6afdd2"
+    },
+    {
+      "path": "go/Management/Index/Index-NewDiskANNIndex.md",
+      "sha256": "7cc3ad152f89d80a6eb4823c9b1fff750525fdfb72baac1c0e52605ad4c6e13c"
+    },
+    {
+      "path": "go/Management/Index/Index-NewFMIndex.md",
+      "sha256": "a86c0da24aca7e955351c6261e389f931f2df9dde4721d9dcd57ee0d9d71958c"
+    },
+    {
+      "path": "go/Management/Index/Index-NewFlatIndex.md",
+      "sha256": "079e67d368da4adcad350b6a1e250a8265da161fa0c2864d3288934d934ece04"
+    },
+    {
+      "path": "go/Management/Index/Index-NewGPUBruteForceIndex.md",
+      "sha256": "e80896c307183a97ece36097528dc5aeb84ea83d442cfc27b0ee799e0649317a"
+    },
+    {
+      "path": "go/Management/Index/Index-NewGPUCagraIndex.md",
+      "sha256": "685fb071ffab9c0df7c44b4fc52d1110f0462d60f1161c3085c0eb8e391ffdd0"
+    },
+    {
+      "path": "go/Management/Index/Index-NewGPUIVPFlatIndex.md",
+      "sha256": "03c9155360e27419e1d70c66636f857a5a59ee125e1c512d8eb738107e7cbd1c"
+    },
+    {
+      "path": "go/Management/Index/Index-NewGPUIVPPQIndex.md",
+      "sha256": "eedcfff309c2ff290f9f07678030e8cb3e64958a441e55fa1f9cff3692a9f219"
+    },
+    {
+      "path": "go/Management/Index/Index-NewGenericIndex.md",
+      "sha256": "5e6a4bcf72591287b4f9b80e66d5dfa7192f436e4cc347217a37c7e24c834dbe"
+    },
+    {
+      "path": "go/Management/Index/Index-NewHNSWIndex.md",
+      "sha256": "201581ed602984b03427e1bcb88f5447d6a9a3e7c810bb7644b14276a9d32e04"
+    },
+    {
+      "path": "go/Management/Index/Index-NewHNSWPQIndex.md",
+      "sha256": "2b6efa41a48236208c2d9c9e8458fc51770266a37b06bd405819d0d2c34dcbef"
+    },
+    {
+      "path": "go/Management/Index/Index-NewHNSWPRQIndex.md",
+      "sha256": "9ce2df3d4861b248cc60d0d7ecd71e054a2f0b841a4839f7c6bde30297385843"
+    },
+    {
+      "path": "go/Management/Index/Index-NewHNSWSQIndex.md",
+      "sha256": "76b96ba358d9609ab12bc52f2316dc844bed277f490be0f2e053082877be9881"
+    },
+    {
+      "path": "go/Management/Index/Index-NewInvertedIndex.md",
+      "sha256": "3b526be53a84e776b9b4258291b39a61be6d006afe992e636c18ecce13ddc691"
+    },
+    {
+      "path": "go/Management/Index/Index-NewIvfFlatIndex.md",
+      "sha256": "b2ba418b5b8354fe2b52614716e4efff6a09536c745fbc34243e3b288eff576b"
+    },
+    {
+      "path": "go/Management/Index/Index-NewIvfPQIndex.md",
+      "sha256": "63712db88d6bc2d5fac34423e8b3470177f39a7444a5e53dd749bc71ee315bb7"
+    },
+    {
+      "path": "go/Management/Index/Index-NewIvfRabitQIndex.md",
+      "sha256": "c6409654f1b895c0d23c621098896386c0bc070fd4a201182530d59afda2a274"
+    },
+    {
+      "path": "go/Management/Index/Index-NewIvfSQ8Index.md",
+      "sha256": "1e1e680fbb16736ca281de3ead4cedfba9df2ea237d602c399c0eb9e4d11404e"
+    },
+    {
+      "path": "go/Management/Index/Index-NewJSONPathIndex.md",
+      "sha256": "bcfe9be7a02373b8bf14a3b1cf0df1b37467de446bdeaf0e8cb1e22a18246ce4"
+    },
+    {
+      "path": "go/Management/Index/Index-NewMinHashLSHIndex.md",
+      "sha256": "9166f33ea6894b6de4501cff29a634b73954e2b0328a40b82068756cfbd658dc"
+    },
+    {
+      "path": "go/Management/Index/Index-NewNgramIndex.md",
+      "sha256": "c4d54ded8c2c1c9e0608be475d18ac3e8d41923578199ca75fed03d824c7948e"
+    },
+    {
+      "path": "go/Management/Index/Index-NewRTreeIndex.md",
+      "sha256": "29e08070d54a0363a290c59a86639e6cdb658f1019f315d86304d5f8a4496510"
+    },
+    {
+      "path": "go/Management/Index/Index-NewRTreeIndexBuilder.md",
+      "sha256": "ff8709e702c97c374bc08527bad772f2a0c6b7df61d7d246b7addcae0ac839c1"
+    },
+    {
+      "path": "go/Management/Index/Index-NewRTreeIndexWithParams.md",
+      "sha256": "f4bb982ed105734f4dd5bedd6dc7a32d18c5f91a05747d5b378efd273236d50b"
+    },
+    {
+      "path": "go/Management/Index/Index-NewSCANNIndex.md",
+      "sha256": "1c5cdad7041b2f20059b17dad3e7590a3c726e2db154824f0e048438a93d4f44"
+    },
+    {
+      "path": "go/Management/Index/Index-NewSortedIndex.md",
+      "sha256": "21032d1476af9d7885fd193ead54fc990c51a19980c6ffe38ef45f897cb0e16b"
+    },
+    {
+      "path": "go/Management/Index/Index-NewSparseInvertedIndex.md",
+      "sha256": "0064da8e1f200e7000967dd8b1e2b4aa23cbeb05395212a1d0876f3f3ed90ee2"
+    },
+    {
+      "path": "go/Management/Index/Index-NewSparseWANDIndex.md",
+      "sha256": "4814fe5dcaa21c308d763d4ac0fae228dec02e6487fb91773b4de22ebaf26a16"
+    },
+    {
+      "path": "go/Management/Index/Index-NewTrieIndex.md",
+      "sha256": "809a000eed90555ab4ffa2d607e539ceeeccef66da629de63f905f4d01eaf8b7"
+    },
+    {
+      "path": "go/Management/Index/Index-WithExtraIndexParams.md",
+      "sha256": "d8c541e731940c857642f3d79519754460ddea671326404aa07ddb02c427c95e"
+    },
+    {
+      "path": "go/Management/Management-AlterIndexProperties.md",
+      "sha256": "a886e94b911eea0b60df221c3f75a8fefdde7742bb66ac1d877d43d33bba1461"
+    },
+    {
+      "path": "go/Management/Management-Compact.md",
+      "sha256": "af0fa293ffea8438ce714e93f0b84fea5134e984142d18284af6d2aa2fcd0a26"
+    },
+    {
+      "path": "go/Management/Management-CompactionState.md",
+      "sha256": "cb0420755b0978da4173112ffa930b071ee82b997488bf1855b8b58d629101c6"
+    },
+    {
+      "path": "go/Management/Management-CreateIndex.md",
+      "sha256": "a6e70634123fc3027e3f74d531d5b7c047f09756a2eb5cb0ede12083e5364ebf"
+    },
+    {
+      "path": "go/Management/Management-DescribeIndex.md",
+      "sha256": "0a021e0844aac54c85c626f632ba630973584eb713e3736efd0e7ea3d16d7bf0"
+    },
+    {
+      "path": "go/Management/Management-DropIndex.md",
+      "sha256": "b89dde914a5c0ea11f79dd7c248c5dfa8d21f4ff5a4a4d34ad3fae446518a722"
+    },
+    {
+      "path": "go/Management/Management-DropIndexProperties.md",
+      "sha256": "e0dbdf96325e82da345bcb796d98d770502e19f6975bbfaa92774c443b5543e6"
+    },
+    {
+      "path": "go/Management/Management-Flush.md",
+      "sha256": "b5e6eef01465d987c8dea78971753c4c33a9608865e7ffdb9728cb12b426e06e"
+    },
+    {
+      "path": "go/Management/Management-GetCompactionState.md",
+      "sha256": "e3830abfbc1d88fd847b11055d5ce5f067cf610d09e30b83e66e8923fcfc3467"
+    },
+    {
+      "path": "go/Management/Management-GetLoadState.md",
+      "sha256": "aa2dae1b2e2bd7c619bc4cd6d19374d52e87de95b3bc2a44ece15874b9e80f06"
+    },
+    {
+      "path": "go/Management/Management-GetPersistentSegmentInfo.md",
+      "sha256": "79d86faef9dbfe3389321ac8c25e02cd14216874a5210461547f8178491f2122"
+    },
+    {
+      "path": "go/Management/Management-IndexType.md",
+      "sha256": "eb8cd87a98a0f3db4a70898adc18744473d7c109e8722599f2dfb685012d9210"
+    },
+    {
+      "path": "go/Management/Management-ListIndexes.md",
+      "sha256": "3a1c06f2d42d48ed3781e14338199b044cf5bc42594577ec792a82dc0f5c6dbf"
+    },
+    {
+      "path": "go/Management/Management-LoadCollection.md",
+      "sha256": "b492990ebbe63fc3e71ad5d9e7ddf7306923bbeed3f1669c520b232b12aa97c2"
+    },
+    {
+      "path": "go/Management/Management-LoadPartitions.md",
+      "sha256": "c22bdb396e09f0088b18f53467607447c954e41bd3de6ffca2e890b7f5a590b1"
+    },
+    {
+      "path": "go/Management/Management-LoadState.md",
+      "sha256": "c82ee8e8444b0f703dd2b5c4228d2ebde47aa5c337593d1d6eba6881cf42dcb4"
+    },
+    {
+      "path": "go/Management/Management-MetricType.md",
+      "sha256": "d314b35b5524999511e1f0bbbb82d5bf250537ca76df37bad2f5cf9a836aa9ee"
+    },
+    {
+      "path": "go/Management/Management-RefreshLoad.md",
+      "sha256": "64e1f3343a4e972ef594e11bb7851493d85b00d4dde2b9f7dd12b80e1b19d07f"
+    },
+    {
+      "path": "go/Management/Management-ReleaseCollection.md",
+      "sha256": "9767b083eca7346d2ce98bb2bcd4610a4bb3c6b6f29e506efa9971b2b475b991"
+    },
+    {
+      "path": "go/Partition/Partition-CreatePartition.md",
+      "sha256": "140c75743590c9f89f2271356d02a06a6563528c55f40d6c687f3f3fd9750f08"
+    },
+    {
+      "path": "go/Partition/Partition-DropPartition.md",
+      "sha256": "6a76052924d9e54fd5da85d0d34f93fac11abb3e43d70df92889784bf601e6ae"
+    },
+    {
+      "path": "go/Partition/Partition-GetPartitionStats.md",
+      "sha256": "a1f5f66f48a9d9ae3b2ffeee1f9a52299f1de449614b529684acd3c19359fbb9"
+    },
+    {
+      "path": "go/Partition/Partition-HasPartition.md",
+      "sha256": "bfadf37a58ada7519e68561ff9051f3aebbda989d6de8858e38d5be7162b283c"
+    },
+    {
+      "path": "go/Partition/Partition-ListPartitions.md",
+      "sha256": "f422009be84f63c826b0b4c418ca9ba44791666ef0bbc14ed4906a5b426aaa08"
+    },
+    {
+      "path": "go/Partition/Partition-ReleasePartitions.md",
+      "sha256": "4c567d4a26c6a819b9b8ff4f94a8247aae5a6c1cd1186b510a2c56943a3a6eba"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-CreateSnapshot.md",
+      "sha256": "4232f564330c09f8b497a4559b5649335231eafc0c8644dae2499bd089169bdc"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-DescribeSnapshot.md",
+      "sha256": "337900131081734b052f427535a0ed8cb9de3e13c3e8f85e65b44e9e5e46ce49"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-DropSnapshot.md",
+      "sha256": "43cbadaac76ab5bbde265383903285d55a13cc5cc75145da6931f3a0cee9e972"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-ExportSnapshot.md",
+      "sha256": "1e2842ffee05700a74656c474ab364503f170738e5bcbd45dcd1281106fdea44"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-GetExportSnapshotState.md",
+      "sha256": "7f1305107b674a26f455a48d59395632e94196d23d967d22a93a3b9146800c6f"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-GetRestoreSnapshotState.md",
+      "sha256": "c6ed6c8433b850dc3a30bc91d622486dcdd3b7254679d377b9d3c9afeaf027a3"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-ListRestoreSnapshotJobs.md",
+      "sha256": "8c7bdacd5d65daaba4bbbfb7ac7e649524107c6f1be095cf727088c2382812a6"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-ListSnapshots.md",
+      "sha256": "d7cf48d4a67b39524cd60b8feb8dc128c9e0ee7bda8266cb8420ca2c60c991b8"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-PinSnapshotData.md",
+      "sha256": "423f0fcd2fa636c04470e3903f4e7570ec6b37184f3631861b0c797cf45eb940"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-RestoreExternalSnapshot.md",
+      "sha256": "7eac4f77d697192ca3428c7a8062252ac8ad709b29e0c372daa4fd2a01577fac"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-RestoreSnapshot.md",
+      "sha256": "a527bc67b9190c7808ef4bac5651bcbbe2f0c2846d01208fca4110b01b55511e"
+    },
+    {
+      "path": "go/Snapshot/Snapshot-UnpinSnapshotData.md",
+      "sha256": "8ae81e3162810e353674574a07a3c9c169b53ad803cc027ad52f9b3eda02aa84"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-AnnParam.md",
+      "sha256": "d87b8aada7741d794c1da276eda68324d7dd592a23cef848ab818c81c21943b9"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewAISAQAnnParam.md",
+      "sha256": "4e8f5292fef5f72b7d935260fe1a9fba77dcc02e873162dee9b0b9e47b99bbf4"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewAutoAnnParam.md",
+      "sha256": "d4ae2fbfacf6175ced49ea4e9b7ef49f3a19fcd751bc5dd2f6a08505ac7d3c42"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewCustomAnnParam.md",
+      "sha256": "f0bf55326a4d92d3a57ab3035095da7610d89be4a2d828df07a1e97c0a430b9d"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewDiskAnnParam.md",
+      "sha256": "a0338210d0077adf36f772c0277c0fb4b1f813192e5d5d3bbb626ddfa831a00a"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewHNSWAnnParam.md",
+      "sha256": "bc4979d644b0a0d751c40757bc56fd69a0d30b7c12c8d75ed618ef248dc53bd8"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewHNSWPQAnnParam.md",
+      "sha256": "27b71bf007cd57e40db650dfde6700906764ed322097f9d4b540077098f8d434"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewHNSWPRQAnnParam.md",
+      "sha256": "71861ac0c6e8d5764cae2a486df8a49a472ad9cf1754d1efc4e15d9645e2e07f"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewHNSWSQAnnParam.md",
+      "sha256": "99db8768856c635e20be87f63706b637db5e2a7bbbc3f2626aac6100f23e8088"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewIvfAnnParam.md",
+      "sha256": "9fac41d3a92fb888cfb34652e3dec85c7fce9df28e2cc74545ac9f5f8fcc77fe"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewIvfRabitQAnnParam.md",
+      "sha256": "da6d44e391cbf51225116a1076bdd1d682490a50f16e8f8f04a3763802ec8632"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewMinHashLSHAnnParam.md",
+      "sha256": "2333b45c68a27bb88947d7fef8ba62d3c548436f37ff71dbe45039b2ba7e2bb8"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewSCANNAnnParam.md",
+      "sha256": "fef74c998559dd1b29b8a0f77db8427331509fda4880d8e79fab319524d143aa"
+    },
+    {
+      "path": "go/Vector/AnnParam/AnnParam-NewSparseAnnParam.md",
+      "sha256": "18cdacfdd0643d410ebac94d2fcf3b60351270330077f7c0c587ee71dd6d83e1"
+    },
+    {
+      "path": "go/Vector/Vector-Delete.md",
+      "sha256": "e4a08274a6860c462d580fc65442ae4adf160ce124daf06f3ca61d16d6629a21"
+    },
+    {
+      "path": "go/Vector/Vector-Get.md",
+      "sha256": "a4c57951776af38bdd6a5e2f9ceb0e442e5fe198c3ba53d5ccf53fa6022edb54"
+    },
+    {
+      "path": "go/Vector/Vector-HybridSearch.md",
+      "sha256": "1739429337f1d5e46a9fb668c55d330bf6143b3d2dc72d9eb90b5ebd45982534"
+    },
+    {
+      "path": "go/Vector/Vector-Insert.md",
+      "sha256": "88eb53979d91ca0361c855157e64bd749afc36f60cf359c752d9c178868283d1"
+    },
+    {
+      "path": "go/Vector/Vector-Query.md",
+      "sha256": "9f7976b50e8418a2216fa83cccdc8a25edf84dfaf59c923d3083caecab6b315f"
+    },
+    {
+      "path": "go/Vector/Vector-QueryIterator.md",
+      "sha256": "6250a458c61e9ec2615f4b7a3c30f976c9965ef2ab48b1ae432c3989a88a5924"
+    },
+    {
+      "path": "go/Vector/Vector-Reranker.md",
+      "sha256": "b1caddd3b825eb9e64a5d9e7b60f8057b4a40847b02cc3b0088cd677a07f85de"
+    },
+    {
+      "path": "go/Vector/Vector-ResultSet.md",
+      "sha256": "d98efc4c9567be9acc59d34da43e06553246006db585a145457b554fac370ee4"
+    },
+    {
+      "path": "go/Vector/Vector-RunAnalyzer.md",
+      "sha256": "f4887c800d077d6d8e632e6ce1aaa2037c1597d5db6f8a9f63004b1b55a37c3a"
+    },
+    {
+      "path": "go/Vector/Vector-Search.md",
+      "sha256": "8b5a44be91f0c1a9bb866051445327e6188977096b4460e7eb24e909e1f23ad7"
+    },
+    {
+      "path": "go/Vector/Vector-SearchAggregation.md",
+      "sha256": "c78ae1012c2491c3116f34454600f174038b8c03f7a8b176936e4fc229fd3bc0"
+    },
+    {
+      "path": "go/Vector/Vector-SearchIterator.md",
+      "sha256": "8051ae9236635acbdc6e89d9faad3d908287858f44d6206fbcc1c65c02bb8011"
+    },
+    {
+      "path": "go/Vector/Vector-Upsert.md",
+      "sha256": "ff8ed194f1a4ebbe6d3bba290c1ef6805634de9b8fbd21a6c6be8a5b9f62623f"
+    },
+    {
+      "path": "images.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ]
+}
