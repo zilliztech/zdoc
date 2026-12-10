@@ -68,7 +68,7 @@ from pymilvus import connections
 connections.get_connection_addr(alias="default")
 
 # Output
-# {'address': 'in03-**************.api.ali-cn-hangzhou.cloud.zilliz.com:443', 'user': ''}
+# {'address': 'in03-**************.api.ali-cn-hangzhou.cloud.zilliz.com.cn:443', 'user': ''}
 ```
 
 ## 相关操作\{#related-operations}
