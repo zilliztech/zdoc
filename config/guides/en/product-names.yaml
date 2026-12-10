@@ -125,3 +125,6 @@ allow:
   # Preserve the engine-version compatibility limitation on the CMEK page; the
   # version names the engine, not the product.
   - 'To enable CMEK on existing clusters compatible with Milvus v2.5.x, back up the data and restore it to a new cluster compatible with Milvus v2.6.x.'
+
+  # Exact AWS Marketplace listing selected in the subscription instructions.
+  - 'Milvus Serving Cluster, Zilliz Cloud (Pay-as-you-go)'
