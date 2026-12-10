@@ -70,15 +70,15 @@ AsyncMilvusClient(
 
         - **Free & Serverless**
 
-            `https://{cluster-id}.serverless.{region}.cloud.zilliz.com.cn`
+            `https://{cluster-id}.serverless.{region}.cloud.zilliz.com`
 
         - **Dedicated**
 
-            `https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530`
+            `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`
 
     - **项目 Endpoint（Lake-Search）**
 
-        `https://{project-id}.{region}.api.cloud.zilliz.com.cn`
+        `https://{project-id}.{region}.api.zillizcloud.com`
 
 - **user** (*string*) -
 
@@ -127,7 +127,7 @@ loop = asyncio.get_event_loop()
 
 # Authentication enabled with a cluster user
 client = AsyncMilvusClient(
-    uri="https://inxx-xxxxxxxxxxxx.ali-cn-hangzhou.vectordb.zilliz.com.cn:19530",
+    uri="https://inxx-xxxxxxxxxxxx.api.gcp-us-west1.zillizcloud.com:19530",
     token="user:password", # replace this with your token,
     db_name="default"
 )
@@ -138,3 +138,4 @@ client = AsyncMilvusClient(
 将 **uri** 设置为您的集群 Endpoint。**token** 参数可以是具有足够权限的 Zilliz Cloud API key，也可以是格式为 `username:p@ssw0rd` 的集群用户凭据。
 
 </Admonition>
+
