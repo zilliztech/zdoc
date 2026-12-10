@@ -43,10 +43,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      # Reads are all the workflow token needs; the PAT below is the only writer, exactly like
-      # the refresh and discovery lanes.
-      contents: read
-      pull-requests: read
+      # The registration PR is delivered with the built-in GITHUB_TOKEN (PR author
+      # github-actions[bot], same contract as the refresh lane), and the validation
+      # workflows are dispatched explicitly for it.
+      contents: write
+      pull-requests: write
+      actions: write
     steps:
       - name: Check out master
         uses: actions/checkout@v5
@@ -103,25 +105,22 @@ jobs:
         if: steps.groups.outputs.has_groups == 'true'
         run: pnpm install --frozen-lockfile
 
-      # One registration PR per group. The PAT is the only write credential in the job; the
-      # analysis step is a plain Node process over the checkout and `content/` files.
+      # One registration PR per group. The write credential is the built-in
+      # GITHUB_TOKEN (PR author github-actions[bot]); the analysis step is a plain
+      # Node process over the checkout and `content/` files.
       - name: Register the staged pages that are still missing from manual.yaml
         if: steps.groups.outputs.has_groups == 'true'
         env:
-          SHARED_DOCS_UPDATE_PAT: ${{ secrets.SHARED_DOCS_UPDATE_PAT || secrets.SHARED_DOCS_ADOPT_PAT || secrets.REST_UPSTREAM_REFRESH_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           MERGED_PR: ${{ github.event.pull_request.number || '' }}
           SNAPSHOT_GROUPS: ${{ steps.groups.outputs.groups }}
         run: |
           set -euo pipefail
-          if [ -z "$SHARED_DOCS_UPDATE_PAT" ]; then
-            echo 'SHARED_DOCS_UPDATE_PAT is not configured; the registration cannot be delivered.' >&2
-            exit 1
-          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
-          push_env=(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization")
+          push_url="https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git"
           suffix=$(git rev-parse --short=12 HEAD)
           failures=0
           while IFS= read -r group; do
@@ -141,7 +140,7 @@ jobs:
               continue
             fi
             branch="shared-docs-registration/$group-$suffix"
-            open_for_group=$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr list --repo "$REPOSITORY" --state open --limit 500 \
+            open_for_group=$(gh pr list --repo "$REPOSITORY" --state open --limit 500 \
               --json headRefName --jq '[.[] | select(.headRefName | startswith("shared-docs-registration/'"$group"'-"))] | length')
             if [ "$open_for_group" != 0 ]; then
               echo "::notice::An open registration PR already exists for $group; the next merge or dispatch retries after it closes."
@@ -156,12 +155,12 @@ jobs:
             fi
             git commit -m "chore(shared-docs): register staged $group cloud page(s)"
             # A deterministic branch name is reused after its PR closes; replace the stale one.
-            if [ "$(GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq 'length')" = 0 ] \
-              && env "${push_env[@]}" git ls-remote --exit-code --heads "https://github.com/$REPOSITORY.git" "$branch" > /dev/null 2>&1; then
+            if [ "$(gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq 'length')" = 0 ] \
+              && git ls-remote --exit-code --heads "$push_url" "$branch" > /dev/null 2>&1; then
               echo "::notice::Replacing the stale registration branch $branch (its pull request is closed)."
-              env "${push_env[@]}" git push --delete "https://github.com/$REPOSITORY.git" "$branch"
+              git push --delete "$push_url" "$branch"
             fi
-            env "${push_env[@]}" git push "https://github.com/$REPOSITORY.git" "HEAD:refs/heads/$branch"
+            git push "$push_url" "HEAD:refs/heads/$branch"
             {
               echo "## Register staged Cloud page(s) for \`$group\`"
               echo ''
@@ -175,9 +174,30 @@ jobs:
               echo ''
               cat "$out/cloud-pages-registration.md"
             } > "$RUNNER_TEMP/registration-pr-body-$group.md"
-            GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr create --repo "$REPOSITORY" --base master --head "$branch" \
+            gh pr create --repo "$REPOSITORY" --base master --head "$branch" \
               --title "chore(shared-docs): register staged $group cloud page(s)" \
               --body-file "$RUNNER_TEMP/registration-pr-body-$group.md"
+            # A bot-authored PR gets no native pull_request runs when GitHub holds
+            # them: dispatch the substantive validation plus both required master
+            # checks (same contract as rest-upstream-refresh.yml).
+            pr_number=$(gh pr list --repo "$REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+            test -n "$pr_number" || {
+              echo "the registration PR for ${branch} could not be queried back after creation" >&2
+              exit 1
+            }
+            node scripts/docs-workflow/dispatch-pr-validation.js \
+              --pr "$pr_number" \
+              --repo "$REPOSITORY" \
+              --out tmp/shared-docs-registration-dispatch.json \
+              --execute
+            read -r pr_head_sha pr_base_sha < <(gh pr view "$pr_number" --repo "$REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+            gh workflow run localized-docs-validate.yml \
+              --repo "$REPOSITORY" \
+              --ref "$branch" \
+              -f pr_number="$pr_number" \
+              -f source_sha="$pr_head_sha" \
+              -f base_sha="$pr_base_sha"
+            echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
           done <<< "$SNAPSHOT_GROUPS"
           if [ "$failures" != 0 ]; then
             echo "::error::$failures new page(s) could not be registered; see the run report and the step log."

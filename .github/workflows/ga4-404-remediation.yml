@@ -30,7 +30,14 @@ on:
     types: [created]
 
 permissions:
-  contents: read
+  # The remediation job delivers its branch and PR with the built-in
+  # GITHUB_TOKEN (PR author github-actions[bot], same contract as
+  # rest-upstream-refresh.yml) and dispatches the validation workflows
+  # explicitly. The triage_proposal job re-pins read-only permissions and
+  # apply_reply re-pins its own ceiling; both keep the push PAT confined.
+  contents: write
+  pull-requests: write
+  actions: write
 
 concurrency:
   group: ga4-404-remediation
@@ -119,14 +126,17 @@ jobs:
 
       # Opens one labeled PR per batch through the same generator as every
       # other conf change (apply mode). Gate 10 (house rule from
-      # rest-upstream-refresh.yml): the PR is opened with a PAT so the
-      # pull_request checks actually run; the GITHUB_TOKEN never writes.
+      # rest-upstream-refresh.yml): the branch and the PR are created with the
+      # built-in GITHUB_TOKEN so the PR author is github-actions[bot]. A
+      # GITHUB_TOKEN-created PR may not trigger pull_request workflows (the
+      # bot-PR phantom CI lesson), so the validation workflows are dispatched
+      # explicitly once the PR exists.
       - name: Publish remediation pull request
         id: publish
         if: ${{ steps.credentials.outputs.has_credentials == 'true' }}
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
-          REST_UPSTREAM_REFRESH_PAT: ${{ secrets.REST_UPSTREAM_REFRESH_PAT }}
         run: |
           direct=$(node -e 'const r=require("./tmp/ga4-404-remediation/report.json");process.stdout.write(String(r.stats.direct))')
           if [ "$direct" = "0" ]; then
@@ -138,10 +148,6 @@ jobs:
             echo "::notice::An open ga4-404-remediation PR already exists; the next batch opens after it merges."
             exit 0
           fi
-          test -n "$REST_UPSTREAM_REFRESH_PAT" || {
-            echo 'REST_UPSTREAM_REFRESH_PAT is not configured; the classified batch was not delivered. Provision the PAT and re-dispatch, or apply rules.conf from the run artifact.' >&2
-            exit 1
-          }
           # The publish path is apply mode: the mapping derives from the
           # classification, and the generator writes conf + ledger (never the
           # reverse). --write-conf is the CI-side application of the block.
@@ -162,15 +168,14 @@ jobs:
           git checkout -b "$branch"
           git add deploy/en/nginx.conf scripts/redirects/ga4-404-remediation-ledger.json
           git commit -m "fix(redirects): GA4 404 remediation batch ${batch_date} (${direct} rules)"
-          git push "https://x-access-token:${REST_UPSTREAM_REFRESH_PAT}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
-          GH_TOKEN="$REST_UPSTREAM_REFRESH_PAT" gh label create ga4-404-remediation --color D4C5F9 --description 'Automated GA4 404 remediation batch' 2>/dev/null || true
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
+          gh label create ga4-404-remediation --color D4C5F9 --description 'Automated GA4 404 remediation batch' 2>/dev/null || true
           # Truncate in node so a multibyte character is never split mid-sequence.
           # body_file is the bash-side name gh pr create reads below; BODY_FILE
           # only carries it into the node process.
           body_file="$RUNNER_TEMP/pr-body.md"
           rm -f "$body_file"
           BODY_FILE="$body_file" node -e 'const fs=require("fs");const b=fs.readFileSync("tmp/ga4-404-remediation/proposal.md","utf8");const body=b.length>60000?b.slice(0,60000)+"\n\n(Truncated at 60000 characters; the full proposal is in the run artifact ga4-404-remediation-"+process.env.GITHUB_RUN_ID+".)\n":b;fs.writeFileSync(process.env.BODY_FILE,body)'
-          export GH_TOKEN="$REST_UPSTREAM_REFRESH_PAT"
           test -s "$body_file" || {
             echo "::error::proposal body file missing or empty at $body_file; refusing to open an empty PR."
             exit 1
@@ -186,6 +191,23 @@ jobs:
           }
           echo "pr_url=$pr_url" >> "$GITHUB_OUTPUT"
           echo "pr_number=${pr_url##*/}" >> "$GITHUB_OUTPUT"
+          # A bot-authored PR gets no native pull_request runs when GitHub holds
+          # them: dispatch the substantive validation plus both required master
+          # checks (same contract as rest-upstream-refresh.yml).
+          pr_number=${pr_url##*/}
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --out tmp/ga4-404-remediation/dispatch.json \
+            --execute
+          read -r pr_head_sha pr_base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+          gh workflow run localized-docs-validate.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$branch" \
+            -f pr_number="$pr_number" \
+            -f source_sha="$pr_head_sha" \
+            -f base_sha="$pr_base_sha"
+          echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
           if [ -f tmp/ga4-404-remediation/triage.md ]; then
             gh pr comment "$pr_url" --repo "$GITHUB_REPOSITORY" --body-file tmp/ga4-404-remediation/triage.md
           fi
