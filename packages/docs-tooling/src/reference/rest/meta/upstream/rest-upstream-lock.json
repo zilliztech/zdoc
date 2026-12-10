@@ -28,12 +28,12 @@
         ]
       },
       "pin": {
-        "commit": "2953f3b5b0f2a61b807704b823d96f72419715d4"
+        "commit": "d8bd4f76a2aee8ada8ee6b0fa8ca174bae163cba"
       },
       "trackedRef": "master",
       "apiSurface": "data-plane",
       "publicationTarget": "milvus",
-      "lastVerifiedAt": "2026-12-09T04:27:05.331Z"
+      "lastVerifiedAt": "2026-12-10T04:27:29.914Z"
     }
   ]
 }
