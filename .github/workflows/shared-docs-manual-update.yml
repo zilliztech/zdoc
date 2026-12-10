@@ -286,6 +286,28 @@ jobs:
             exit "$status"
           fi
 
+      # Read-only coverage audit (P1 emancipation): every manual-layout group gets the
+      # cloud-page candidate table on every lane run, configured or not. Advisory by
+      # contract — a failed audit warns and the lane continues without it.
+      - name: Audit cloud-parameter coverage
+        if: steps.single_flight.outputs.proceed == 'true'
+        env:
+          CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
+        run: |
+          set -euo pipefail
+          out="$CANDIDATE_OUT"
+          mkdir -p "$out/cloud-param-audit"
+          if node scripts/docs-workflow/shared-docs-cloud-param-audit.js \
+            --group "$GROUP" --prose-only \
+            --shared-docs shared-docs \
+            --upstream-repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --out "$out/cloud-param-audit"; then
+            count=$(jq -r '.counts.cloud_page_candidates // 0' "$out/cloud-param-audit/cloud-param-audit.json")
+            echo "cloud-page candidates: $count" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '::warning::the prose-only cloud-param audit failed; the lane continues without it'
+          fi
+
       - name: Classify the lane result
         id: classify
         if: steps.single_flight.outputs.proceed == 'true'

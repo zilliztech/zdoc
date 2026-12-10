@@ -877,6 +877,7 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
     'Clone complete tracking history',
     'Check out read-only upstream dev snapshot',
     'Prepare the lane candidate',
+    'Audit cloud-parameter coverage',
     'Classify the lane result',
   ]
   if (gatedSteps.some(name => step('lane', name)?.if !== proceedGuard)) {
@@ -902,6 +903,17 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   if (!candidate.includes('printf \'%s\\n\' "candidate_out=$out" >> "$GITHUB_OUTPUT"') ||
       !candidate.includes('[ "$status" != 0 ] && [ "$status" != 3 ]')) {
     fail('the candidate step must always emit the output directory and pass the blocked exit code through to classify')
+  }
+  const auditStep = step('lane', 'Audit cloud-parameter coverage')
+  const auditRun = run('lane', 'Audit cloud-parameter coverage')
+  if (auditStep?.if !== proceedGuard) {
+    fail('the coverage audit must stay gated behind the per-group single-flight check')
+  }
+  if (!auditRun.includes('shared-docs-cloud-param-audit.js') || !auditRun.includes('--prose-only') ||
+      !auditRun.includes('--upstream-repo "$RUNNER_TEMP/upstream/$GROUP"') ||
+      !auditRun.includes('--out "$out/cloud-param-audit"') ||
+      !auditRun.includes('::warning::the prose-only cloud-param audit failed')) {
+    fail('the coverage audit must run prose-only against the audited clone and warn-and-continue on failure')
   }
   const classify = run('lane', 'Classify the lane result')
   if (!classify.includes("jq -e '.blocked == true'") || !classify.includes("echo 'result=blocked'") ||
@@ -970,6 +982,8 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   const laneStepNames = stepsOf('lane').map(item => item.name)
   const position = name => laneStepNames.indexOf(name)
   if (position('Gate the single-flight lane per group') > position('Install pnpm') ||
+      position('Prepare the lane candidate') > position('Audit cloud-parameter coverage') ||
+      position('Audit cloud-parameter coverage') > position('Classify the lane result') ||
       position('Draft the advisory proposals') > position('Draft cloud-content proposals') ||
       position('Draft cloud-content proposals') > position('Merge the advisory proposals') ||
       position('Merge the advisory proposals') > position('Apply the candidate to the group') ||
