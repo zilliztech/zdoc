@@ -51,7 +51,7 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
       - Use a valid API key with sufficient permissions when connecting to a project endpoint.
     - `Real-time Serving Endpoint`: typically `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530`
       - Use for full collection APIs and low-latency DDL + DML + DQL operations on serving clusters.
-      - Free and Serverless clusters use the serverless form: `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com`
+      - Free and Serverless clusters use the serverless form: `https://{cluster-id}.serverless.{region}.cloud.zilliz.com`
   - Always identify which endpoint family the user needs before generating code.
   - After choosing the endpoint family, explain the access path if relevant:
     - `Public endpoint`

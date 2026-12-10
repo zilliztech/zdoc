@@ -33,7 +33,7 @@ Zilliz Cloud provides various vector database deployment options to accommodate 
 
 | Cluster type | Endpoint pattern | Notes |
 | --- | --- | --- |
-| Free/Serverless | `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com` | Free/Serverless clusters use the real-time serving endpoint without a dedicated port. |
+| Free/Serverless | `https://{cluster-id}.serverless.{region}.cloud.zilliz.com` | Free/Serverless clusters use the real-time serving endpoint without a dedicated port. |
 | Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated clusters use the real-time serving endpoint with port `19530`. |
 
 ## Connect to Free/Serverless clusters\{#connect-to-freeserverless-clusters}

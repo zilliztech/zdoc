@@ -1,118 +1,17 @@
 {
-  "generated_at": "2026-12-10T10:49:30.187Z",
+  "generated_at": "2026-12-10T18:47:19.031Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
   "summary": {
     "canonical_records": 422,
     "scanned_sources": 274,
-    "skipped_noncanonical_sources": 99,
+    "skipped_noncanonical_sources": 96,
     "internal_references": 1571,
-    "valid_references": 1507,
-    "broken_references": 64
+    "valid_references": 1516,
+    "broken_references": 55
   },
   "files": [
-    {
-      "source_file": "A4jhweVMMigHOpkwDlLcKo0SnFe.json",
-      "source_title": "October 2026 Release Notes",
-      "source_token": "A4jhweVMMigHOpkwDlLcKo0SnFe",
-      "source_slug": "release-notes-2610",
-      "source_doc_url": "https://zilliverse.feishu.cn/wiki/A4jhweVMMigHOpkwDlLcKo0SnFe",
-      "broken_references": [
-        {
-          "source_type": "href_link",
-          "source_token": "A4jhweVMMigHOpkwDlLcKo0SnFe",
-          "source_title": "October 2026 Release Notes",
-          "source_slug": "release-notes-2610",
-          "block_id": "MWI6dpnd0oc6GNx1FjwcEc16nHe",
-          "json_path": "$.blocks.items[50].text.elements[1].text_run.text_element_style.link",
-          "link_text": "Google Cloud KMS",
-          "raw_url": "https://zilliverse.feishu.cn/wiki/MKAJwmebRiSsOrkgShUcaHS9nhe",
-          "url": "https://zilliverse.feishu.cn/wiki/MKAJwmebRiSsOrkgShUcaHS9nhe",
-          "token": "MKAJwmebRiSsOrkgShUcaHS9nhe",
-          "kind": "wiki",
-          "anchor": null,
-          "source_file": "A4jhweVMMigHOpkwDlLcKo0SnFe.json",
-          "target_source": {
-            "title": "Google Cloud KMS",
-            "slug": ""
-          },
-          "candidates": [
-            {
-              "record_id": "recvwzEzmdF6u0",
-              "table_id": "tblZMzoITXNsyKmQ",
-              "table_name": "Management",
-              "title": "Google Cloud KMS",
-              "labels": "",
-              "slug": "gcp-kms",
-              "release_channel": "current",
-              "doc_token": null,
-              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/gcp-kms",
-              "source_kind": "cloud-page",
-              "page_url": "tutorials/management/cmek/gcp-kms",
-              "cloud_page": {
-                "group": "guides",
-                "page": "gcp-kms",
-                "page_url": "tutorials/management/cmek/gcp-kms",
-                "record": "generated/en/manifests/cloud-pages/guides/gcp-kms.json",
-                "inputs_sha256": "cb65867f28e3ebb193e6675e4ef9150dafb2de94c484721ffa1cdcb434349d8a",
-                "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
-                "channel": "current",
-                "publish": [
-                  {
-                    "manual": "guides",
-                    "path": "tutorials/management/cmek/gcp-kms"
-                  },
-                  {
-                    "manual": "guides-byoc",
-                    "path": "tutorials/management/cmek/gcp-kms"
-                  }
-                ],
-                "last_seen_record_id": "recvwzEzmdF6u0"
-              },
-              "score": 100,
-              "priority": 44,
-              "reason": "exact title",
-              "query": "Google Cloud KMS",
-              "confidence": "exact"
-            },
-            {
-              "record_id": "recvlW3DLYn8V4",
-              "table_id": "tblWv7PjNDsexddH",
-              "table_name": "Development",
-              "title": "Integrate with Google Cloud Storage",
-              "labels": "Google Cloud Storage",
-              "slug": "integrate-with-gcp",
-              "release_channel": "current",
-              "doc_token": "INoRwFTjfiindPkaNlwc9XAgnkh",
-              "doc_link": "https://zilliverse.feishu.cn/wiki/INoRwFTjfiindPkaNlwc9XAgnkh",
-              "score": 46,
-              "priority": 42,
-              "reason": "similar label",
-              "query": "Google Cloud KMS",
-              "confidence": "weak"
-            },
-            {
-              "record_id": "recvtXgJhgdjur",
-              "table_id": "tblWv7PjNDsexddH",
-              "table_name": "Development",
-              "title": "Integrate with Google Cloud Storage",
-              "labels": "Google Cloud Storage",
-              "slug": "integrate-with-gcp",
-              "release_channel": "current",
-              "doc_token": "Q8LHwWmyjiPOQJkpDq8cU3bxnwg",
-              "doc_link": "https://zilliverse.feishu.cn/wiki/Q8LHwWmyjiPOQJkpDq8cU3bxnwg",
-              "score": 46,
-              "priority": 42,
-              "reason": "similar label",
-              "query": "Google Cloud KMS",
-              "confidence": "weak"
-            }
-          ],
-          "recommended_action": "Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/gcp-kms."
-        }
-      ]
-    },
     {
       "source_file": "A5lpwIZcZiTLqakdt6rcCmPcnEe.json",
       "source_title": "Release Notes (Dec 11, 2023)",
@@ -170,75 +69,6 @@
             }
           ],
           "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"Access Control Explained\" (https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh)."
-        }
-      ]
-    },
-    {
-      "source_file": "AICcwQ55yiNqEPkjdV6cb2i8nqe.json",
-      "source_title": "Global Cluster Explained",
-      "source_token": "AICcwQ55yiNqEPkjdV6cb2i8nqe",
-      "source_slug": "global-cluster-explained",
-      "source_doc_url": "https://zilliverse.feishu.cn/wiki/AICcwQ55yiNqEPkjdV6cb2i8nqe",
-      "broken_references": [
-        {
-          "source_type": "href_link",
-          "source_token": "AICcwQ55yiNqEPkjdV6cb2i8nqe",
-          "source_title": "Global Cluster Explained",
-          "source_slug": "global-cluster-explained",
-          "block_id": "B9gfdGaAKob4xYxbtCycAGJunuH",
-          "json_path": "$.blocks.items[155].bullet.elements[1].text_run.text_element_style.link",
-          "link_text": "CMEK",
-          "raw_url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "token": "GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "kind": "wiki",
-          "anchor": null,
-          "source_file": "AICcwQ55yiNqEPkjdV6cb2i8nqe.json",
-          "target_source": {
-            "title": "Customer-Managed Encryption Keys",
-            "slug": ""
-          },
-          "candidates": [
-            {
-              "record_id": "recvlVRhA4KOpE",
-              "table_id": "tblZMzoITXNsyKmQ",
-              "table_name": "Management",
-              "title": "Customer-Managed Encryption Keys",
-              "labels": "CMEK",
-              "slug": "cmek",
-              "release_channel": "current",
-              "doc_token": null,
-              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek",
-              "source_kind": "cloud-page",
-              "page_url": "tutorials/management/cmek/cmek",
-              "cloud_page": {
-                "group": "guides",
-                "page": "cmek",
-                "page_url": "tutorials/management/cmek/cmek",
-                "record": "generated/en/manifests/cloud-pages/guides/cmek.json",
-                "inputs_sha256": "28161461cc2b615cff74225c40c89dfa1cfa412652cd3e5b8603c2d1eaab29b4",
-                "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
-                "channel": "current",
-                "publish": [
-                  {
-                    "manual": "guides",
-                    "path": "tutorials/management/cmek/cmek"
-                  },
-                  {
-                    "manual": "guides-byoc",
-                    "path": "tutorials/management/cmek/cmek"
-                  }
-                ],
-                "last_seen_record_id": "recvlVRhA4KOpE"
-              },
-              "score": 100,
-              "priority": 44,
-              "reason": "exact title",
-              "query": "Customer-Managed Encryption Keys",
-              "confidence": "exact"
-            }
-          ],
-          "recommended_action": "Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek."
         }
       ]
     },
@@ -442,144 +272,6 @@
       ]
     },
     {
-      "source_file": "CPLrwghdWiSvGBkdeEecGjgLnSb.json",
-      "source_title": "Cloud Providers & Regions",
-      "source_token": "CPLrwghdWiSvGBkdeEecGjgLnSb",
-      "source_slug": "cloud-providers-and-regions",
-      "source_doc_url": "https://zilliverse.feishu.cn/wiki/CPLrwghdWiSvGBkdeEecGjgLnSb",
-      "broken_references": [
-        {
-          "source_type": "href_link",
-          "source_token": "CPLrwghdWiSvGBkdeEecGjgLnSb",
-          "source_title": "Cloud Providers & Regions",
-          "source_slug": "cloud-providers-and-regions",
-          "block_id": "UMm0dWn8voNZiIxLqhFcyCXSnxc",
-          "json_path": "$.blocks.items[615].text.elements[0].text_run.text_element_style.link",
-          "link_text": "CMEK",
-          "raw_url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "token": "GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "kind": "wiki",
-          "anchor": null,
-          "source_file": "CPLrwghdWiSvGBkdeEecGjgLnSb.json",
-          "target_source": {
-            "title": "Customer-Managed Encryption Keys",
-            "slug": ""
-          },
-          "candidates": [
-            {
-              "record_id": "recvlVRhA4KOpE",
-              "table_id": "tblZMzoITXNsyKmQ",
-              "table_name": "Management",
-              "title": "Customer-Managed Encryption Keys",
-              "labels": "CMEK",
-              "slug": "cmek",
-              "release_channel": "current",
-              "doc_token": null,
-              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek",
-              "source_kind": "cloud-page",
-              "page_url": "tutorials/management/cmek/cmek",
-              "cloud_page": {
-                "group": "guides",
-                "page": "cmek",
-                "page_url": "tutorials/management/cmek/cmek",
-                "record": "generated/en/manifests/cloud-pages/guides/cmek.json",
-                "inputs_sha256": "28161461cc2b615cff74225c40c89dfa1cfa412652cd3e5b8603c2d1eaab29b4",
-                "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
-                "channel": "current",
-                "publish": [
-                  {
-                    "manual": "guides",
-                    "path": "tutorials/management/cmek/cmek"
-                  },
-                  {
-                    "manual": "guides-byoc",
-                    "path": "tutorials/management/cmek/cmek"
-                  }
-                ],
-                "last_seen_record_id": "recvlVRhA4KOpE"
-              },
-              "score": 100,
-              "priority": 44,
-              "reason": "exact title",
-              "query": "Customer-Managed Encryption Keys",
-              "confidence": "exact"
-            }
-          ],
-          "recommended_action": "Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek."
-        }
-      ]
-    },
-    {
-      "source_file": "Dd6jwYIGiiz6HWkEPJqcpMA3n6g.json",
-      "source_title": "Restore from Backup Files",
-      "source_token": "Dd6jwYIGiiz6HWkEPJqcpMA3n6g",
-      "source_slug": "restore-from-backup-files",
-      "source_doc_url": "https://zilliverse.feishu.cn/wiki/Dd6jwYIGiiz6HWkEPJqcpMA3n6g",
-      "broken_references": [
-        {
-          "source_type": "mention_doc",
-          "source_token": "Dd6jwYIGiiz6HWkEPJqcpMA3n6g",
-          "source_title": "Restore from Backup Files",
-          "source_slug": "restore-from-backup-files",
-          "block_id": "KE2Bd2U9sowL84xLZ69c2ejinrd",
-          "json_path": "$.blocks.items[15].bullet.elements[1].mention_doc",
-          "link_text": "Customer-Managed Encryption Keys",
-          "raw_url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "token": "GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "kind": "wiki",
-          "anchor": null,
-          "source_file": "Dd6jwYIGiiz6HWkEPJqcpMA3n6g.json",
-          "target_source": {
-            "title": "Customer-Managed Encryption Keys",
-            "slug": ""
-          },
-          "candidates": [
-            {
-              "record_id": "recvlVRhA4KOpE",
-              "table_id": "tblZMzoITXNsyKmQ",
-              "table_name": "Management",
-              "title": "Customer-Managed Encryption Keys",
-              "labels": "CMEK",
-              "slug": "cmek",
-              "release_channel": "current",
-              "doc_token": null,
-              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek",
-              "source_kind": "cloud-page",
-              "page_url": "tutorials/management/cmek/cmek",
-              "cloud_page": {
-                "group": "guides",
-                "page": "cmek",
-                "page_url": "tutorials/management/cmek/cmek",
-                "record": "generated/en/manifests/cloud-pages/guides/cmek.json",
-                "inputs_sha256": "28161461cc2b615cff74225c40c89dfa1cfa412652cd3e5b8603c2d1eaab29b4",
-                "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
-                "channel": "current",
-                "publish": [
-                  {
-                    "manual": "guides",
-                    "path": "tutorials/management/cmek/cmek"
-                  },
-                  {
-                    "manual": "guides-byoc",
-                    "path": "tutorials/management/cmek/cmek"
-                  }
-                ],
-                "last_seen_record_id": "recvlVRhA4KOpE"
-              },
-              "score": 100,
-              "priority": 44,
-              "reason": "exact title",
-              "query": "Customer-Managed Encryption Keys",
-              "confidence": "exact"
-            }
-          ],
-          "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"Customer-Managed Encryption Keys\" (https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek)."
-        }
-      ]
-    },
-    {
       "source_file": "DknbwaLS3iAAiUk9ifPc1Vmvnze.json",
       "source_title": "Connect to Global Cluster",
       "source_token": "DknbwaLS3iAAiUk9ifPc1Vmvnze",
@@ -635,7 +327,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "b171418c49202465a51baff4773b065c16774115b1fa6eb1e95d484e9a2fc638",
+                "inputs_sha256": "89b6b5c889d60e9c44b07fc8d55cf36752f92667d5696107828d61dbdf45457c",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1016,7 +708,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "b171418c49202465a51baff4773b065c16774115b1fa6eb1e95d484e9a2fc638",
+                "inputs_sha256": "89b6b5c889d60e9c44b07fc8d55cf36752f92667d5696107828d61dbdf45457c",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -1330,66 +1022,6 @@
           "source_token": "Ghq9wEiOOivgeIkmj2HcHC9onXe",
           "source_title": "Deployment and Plan Comparison",
           "source_slug": "select-zilliz-cloud-service-plans",
-          "block_id": "LTPRdvm1FoGz7XxZWyXca7WgnIf",
-          "json_path": "$.blocks.items[233].text.elements[0].text_run.text_element_style.link",
-          "link_text": "Customer-managed encryption key (CMEK)",
-          "raw_url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "token": "GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "kind": "wiki",
-          "anchor": null,
-          "source_file": "Ghq9wEiOOivgeIkmj2HcHC9onXe.json",
-          "target_source": {
-            "title": "Customer-Managed Encryption Keys",
-            "slug": ""
-          },
-          "candidates": [
-            {
-              "record_id": "recvlVRhA4KOpE",
-              "table_id": "tblZMzoITXNsyKmQ",
-              "table_name": "Management",
-              "title": "Customer-Managed Encryption Keys",
-              "labels": "CMEK",
-              "slug": "cmek",
-              "release_channel": "current",
-              "doc_token": null,
-              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek",
-              "source_kind": "cloud-page",
-              "page_url": "tutorials/management/cmek/cmek",
-              "cloud_page": {
-                "group": "guides",
-                "page": "cmek",
-                "page_url": "tutorials/management/cmek/cmek",
-                "record": "generated/en/manifests/cloud-pages/guides/cmek.json",
-                "inputs_sha256": "28161461cc2b615cff74225c40c89dfa1cfa412652cd3e5b8603c2d1eaab29b4",
-                "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
-                "channel": "current",
-                "publish": [
-                  {
-                    "manual": "guides",
-                    "path": "tutorials/management/cmek/cmek"
-                  },
-                  {
-                    "manual": "guides-byoc",
-                    "path": "tutorials/management/cmek/cmek"
-                  }
-                ],
-                "last_seen_record_id": "recvlVRhA4KOpE"
-              },
-              "score": 100,
-              "priority": 44,
-              "reason": "exact title",
-              "query": "Customer-Managed Encryption Keys",
-              "confidence": "exact"
-            }
-          ],
-          "recommended_action": "Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek."
-        },
-        {
-          "source_type": "href_link",
-          "source_token": "Ghq9wEiOOivgeIkmj2HcHC9onXe",
-          "source_title": "Deployment and Plan Comparison",
-          "source_slug": "select-zilliz-cloud-service-plans",
           "block_id": "FSG7d6I5UoZ4PCxvj8qc6j76nWe",
           "json_path": "$.blocks.items[241].text.elements[0].text_run.text_element_style.link",
           "link_text": "Audit logs",
@@ -1520,7 +1152,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "analyzer-overview",
-                "inputs_sha256": "e94d4bceca3c2beda5ae5713fb4f3205f08dcb9b7b80c44de123134d3a40055e",
+                "inputs_sha256": "c7e0d52c46f8a0c0beef69f38ae611110dd698679a238c60786ab40dbaac0dd0",
                 "record": "generated/en/manifests/shared-pages/guides/analyzer-overview.json"
               },
               "score": 86,
@@ -1543,7 +1175,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-collections",
-                "inputs_sha256": "5e244a5c485be5d984e27f445e83f7a32c91ed069fcb730a5005ecacabc24171",
+                "inputs_sha256": "161ef1ee80da868b9555da27fc443a49e5ffc51f34920c91ef042902cf7d81ed",
                 "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
               },
               "score": 86,
@@ -1566,7 +1198,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "filtering-overview",
-                "inputs_sha256": "ec07c2932c68f61d1ff1279686648d8f4baa5da0c1e94d3864a16815374200c0",
+                "inputs_sha256": "918e5dfbeea34b6d81d9636938ea62a5d5137e05846cbe6589ce283cfc247faf",
                 "record": "generated/en/manifests/shared-pages/guides/filtering-overview.json"
               },
               "score": 86,
@@ -1605,7 +1237,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "ad375504a5591656de36c298f8732fdc014f3c07e0c755194d716dc07806bd81",
+                "inputs_sha256": "12d1f59eaab799c23d0f1b2b9112cbd9499ce47dce2f288a23b50f02526e1da6",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -1628,7 +1260,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "scalar-index-overview",
-                "inputs_sha256": "ff6878031733c4a7fb1656522f991ed4e7f6b94ac7122464dc34106e6a7791e1",
+                "inputs_sha256": "09c6d16c1965f3ddea12d12d44daa44f02bc3743acc476f0db1ada1b2a0c122f",
                 "record": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json"
               },
               "score": 86,
@@ -1651,7 +1283,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "schema-explained",
-                "inputs_sha256": "30146d994dd6706bda1299a3ec6c22477a4b25966ce52bbca812926b2ed1b80d",
+                "inputs_sha256": "a22a26053ce6089e7d0ec8cd6f623b58fd950fee3cbdcea4adfdf34ebfafb6dd",
                 "record": "generated/en/manifests/shared-pages/guides/schema-explained.json"
               },
               "score": 86,
@@ -1705,7 +1337,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "ad375504a5591656de36c298f8732fdc014f3c07e0c755194d716dc07806bd81",
+                "inputs_sha256": "12d1f59eaab799c23d0f1b2b9112cbd9499ce47dce2f288a23b50f02526e1da6",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -1728,7 +1360,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-filtering-operators",
-                "inputs_sha256": "aabedd0624be0d184c8d41b4992aab56aa347a0c3f5a7147c43557878c1fc0fd",
+                "inputs_sha256": "0f68e1476ecae16f22c31f70a98519ee1560bbca7ab51681e070960b686345b2",
                 "record": "generated/en/manifests/shared-pages/guides/json-filtering-operators.json"
               },
               "score": 86,
@@ -1893,7 +1525,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "b171418c49202465a51baff4773b065c16774115b1fa6eb1e95d484e9a2fc638",
+                "inputs_sha256": "89b6b5c889d60e9c44b07fc8d55cf36752f92667d5696107828d61dbdf45457c",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -2217,66 +1849,6 @@
             }
           ],
           "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"Access Control Explained\" (https://zilliverse.feishu.cn/wiki/NmFBwTRj9iFuC8kXno6cqRbmnfh)."
-        },
-        {
-          "source_type": "mention_doc",
-          "source_token": "KrbjwFhy3iojF3k97XmcvvXMnW7",
-          "source_title": "Create Cluster",
-          "source_slug": "create-cluster",
-          "block_id": "SRTPdUncGozJqYxl39mcpcqBnNf",
-          "json_path": "$.blocks.items[169].text.elements[1].mention_doc",
-          "link_text": "Customer-managed Keys for Data Encryption",
-          "raw_url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "token": "GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "kind": "wiki",
-          "anchor": null,
-          "source_file": "KrbjwFhy3iojF3k97XmcvvXMnW7.json",
-          "target_source": {
-            "title": "Customer-Managed Encryption Keys",
-            "slug": ""
-          },
-          "candidates": [
-            {
-              "record_id": "recvlVRhA4KOpE",
-              "table_id": "tblZMzoITXNsyKmQ",
-              "table_name": "Management",
-              "title": "Customer-Managed Encryption Keys",
-              "labels": "CMEK",
-              "slug": "cmek",
-              "release_channel": "current",
-              "doc_token": null,
-              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek",
-              "source_kind": "cloud-page",
-              "page_url": "tutorials/management/cmek/cmek",
-              "cloud_page": {
-                "group": "guides",
-                "page": "cmek",
-                "page_url": "tutorials/management/cmek/cmek",
-                "record": "generated/en/manifests/cloud-pages/guides/cmek.json",
-                "inputs_sha256": "28161461cc2b615cff74225c40c89dfa1cfa412652cd3e5b8603c2d1eaab29b4",
-                "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
-                "channel": "current",
-                "publish": [
-                  {
-                    "manual": "guides",
-                    "path": "tutorials/management/cmek/cmek"
-                  },
-                  {
-                    "manual": "guides-byoc",
-                    "path": "tutorials/management/cmek/cmek"
-                  }
-                ],
-                "last_seen_record_id": "recvlVRhA4KOpE"
-              },
-              "score": 100,
-              "priority": 44,
-              "reason": "exact title",
-              "query": "Customer-Managed Encryption Keys",
-              "confidence": "exact"
-            }
-          ],
-          "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"Customer-Managed Encryption Keys\" (https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek)."
         }
       ]
     },
@@ -2368,136 +1940,6 @@
       "source_slug": "changelogs",
       "source_doc_url": "https://zilliverse.feishu.cn/wiki/MUL3wkn7Yi3YoFkYk59csf8bnNc",
       "broken_references": [
-        {
-          "source_type": "href_link",
-          "source_token": "MUL3wkn7Yi3YoFkYk59csf8bnNc",
-          "source_title": "Changelogs",
-          "source_slug": "changelogs",
-          "block_id": "TKM5daC5noro7ExbY0fcyFRsn6e",
-          "json_path": "$.blocks.items[58].bullet.elements[1].text_run.text_element_style.link",
-          "link_text": "CMEK with Google Cloud clusters",
-          "raw_url": "https://zilliverse.feishu.cn/wiki/MKAJwmebRiSsOrkgShUcaHS9nhe",
-          "url": "https://zilliverse.feishu.cn/wiki/MKAJwmebRiSsOrkgShUcaHS9nhe",
-          "token": "MKAJwmebRiSsOrkgShUcaHS9nhe",
-          "kind": "wiki",
-          "anchor": null,
-          "source_file": "MUL3wkn7Yi3YoFkYk59csf8bnNc.json",
-          "target_source": {
-            "title": "Google Cloud KMS",
-            "slug": ""
-          },
-          "candidates": [
-            {
-              "record_id": "recvwzEzmdF6u0",
-              "table_id": "tblZMzoITXNsyKmQ",
-              "table_name": "Management",
-              "title": "Google Cloud KMS",
-              "labels": "",
-              "slug": "gcp-kms",
-              "release_channel": "current",
-              "doc_token": null,
-              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/gcp-kms",
-              "source_kind": "cloud-page",
-              "page_url": "tutorials/management/cmek/gcp-kms",
-              "cloud_page": {
-                "group": "guides",
-                "page": "gcp-kms",
-                "page_url": "tutorials/management/cmek/gcp-kms",
-                "record": "generated/en/manifests/cloud-pages/guides/gcp-kms.json",
-                "inputs_sha256": "cb65867f28e3ebb193e6675e4ef9150dafb2de94c484721ffa1cdcb434349d8a",
-                "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
-                "channel": "current",
-                "publish": [
-                  {
-                    "manual": "guides",
-                    "path": "tutorials/management/cmek/gcp-kms"
-                  },
-                  {
-                    "manual": "guides-byoc",
-                    "path": "tutorials/management/cmek/gcp-kms"
-                  }
-                ],
-                "last_seen_record_id": "recvwzEzmdF6u0"
-              },
-              "score": 100,
-              "priority": 44,
-              "reason": "exact title",
-              "query": "Google Cloud KMS",
-              "confidence": "exact"
-            },
-            {
-              "record_id": "recvlVRhA4KOpE",
-              "table_id": "tblZMzoITXNsyKmQ",
-              "table_name": "Management",
-              "title": "Customer-Managed Encryption Keys",
-              "labels": "CMEK",
-              "slug": "cmek",
-              "release_channel": "current",
-              "doc_token": null,
-              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek",
-              "source_kind": "cloud-page",
-              "page_url": "tutorials/management/cmek/cmek",
-              "cloud_page": {
-                "group": "guides",
-                "page": "cmek",
-                "page_url": "tutorials/management/cmek/cmek",
-                "record": "generated/en/manifests/cloud-pages/guides/cmek.json",
-                "inputs_sha256": "28161461cc2b615cff74225c40c89dfa1cfa412652cd3e5b8603c2d1eaab29b4",
-                "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
-                "channel": "current",
-                "publish": [
-                  {
-                    "manual": "guides",
-                    "path": "tutorials/management/cmek/cmek"
-                  },
-                  {
-                    "manual": "guides-byoc",
-                    "path": "tutorials/management/cmek/cmek"
-                  }
-                ],
-                "last_seen_record_id": "recvlVRhA4KOpE"
-              },
-              "score": 86,
-              "priority": 28,
-              "reason": "substring slug",
-              "query": "CMEK with Google Cloud clusters",
-              "confidence": "strong"
-            },
-            {
-              "record_id": "recvlW3DLYn8V4",
-              "table_id": "tblWv7PjNDsexddH",
-              "table_name": "Development",
-              "title": "Integrate with Google Cloud Storage",
-              "labels": "Google Cloud Storage",
-              "slug": "integrate-with-gcp",
-              "release_channel": "current",
-              "doc_token": "INoRwFTjfiindPkaNlwc9XAgnkh",
-              "doc_link": "https://zilliverse.feishu.cn/wiki/INoRwFTjfiindPkaNlwc9XAgnkh",
-              "score": 46,
-              "priority": 42,
-              "reason": "similar label",
-              "query": "Google Cloud KMS",
-              "confidence": "weak"
-            },
-            {
-              "record_id": "recvtXgJhgdjur",
-              "table_id": "tblWv7PjNDsexddH",
-              "table_name": "Development",
-              "title": "Integrate with Google Cloud Storage",
-              "labels": "Google Cloud Storage",
-              "slug": "integrate-with-gcp",
-              "release_channel": "current",
-              "doc_token": "Q8LHwWmyjiPOQJkpDq8cU3bxnwg",
-              "doc_link": "https://zilliverse.feishu.cn/wiki/Q8LHwWmyjiPOQJkpDq8cU3bxnwg",
-              "score": 46,
-              "priority": 42,
-              "reason": "similar label",
-              "query": "Google Cloud KMS",
-              "confidence": "weak"
-            }
-          ],
-          "recommended_action": "Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/gcp-kms."
-        },
         {
           "source_type": "href_link",
           "source_token": "MUL3wkn7Yi3YoFkYk59csf8bnNc",
@@ -2747,7 +2189,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "analyzer-overview",
-                "inputs_sha256": "e94d4bceca3c2beda5ae5713fb4f3205f08dcb9b7b80c44de123134d3a40055e",
+                "inputs_sha256": "c7e0d52c46f8a0c0beef69f38ae611110dd698679a238c60786ab40dbaac0dd0",
                 "record": "generated/en/manifests/shared-pages/guides/analyzer-overview.json"
               },
               "score": 86,
@@ -2770,7 +2212,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-collections",
-                "inputs_sha256": "5e244a5c485be5d984e27f445e83f7a32c91ed069fcb730a5005ecacabc24171",
+                "inputs_sha256": "161ef1ee80da868b9555da27fc443a49e5ffc51f34920c91ef042902cf7d81ed",
                 "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
               },
               "score": 86,
@@ -2793,7 +2235,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "filtering-overview",
-                "inputs_sha256": "ec07c2932c68f61d1ff1279686648d8f4baa5da0c1e94d3864a16815374200c0",
+                "inputs_sha256": "918e5dfbeea34b6d81d9636938ea62a5d5137e05846cbe6589ce283cfc247faf",
                 "record": "generated/en/manifests/shared-pages/guides/filtering-overview.json"
               },
               "score": 86,
@@ -2832,7 +2274,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "ad375504a5591656de36c298f8732fdc014f3c07e0c755194d716dc07806bd81",
+                "inputs_sha256": "12d1f59eaab799c23d0f1b2b9112cbd9499ce47dce2f288a23b50f02526e1da6",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -2855,7 +2297,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "scalar-index-overview",
-                "inputs_sha256": "ff6878031733c4a7fb1656522f991ed4e7f6b94ac7122464dc34106e6a7791e1",
+                "inputs_sha256": "09c6d16c1965f3ddea12d12d44daa44f02bc3743acc476f0db1ada1b2a0c122f",
                 "record": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json"
               },
               "score": 86,
@@ -2878,7 +2320,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "schema-explained",
-                "inputs_sha256": "30146d994dd6706bda1299a3ec6c22477a4b25966ce52bbca812926b2ed1b80d",
+                "inputs_sha256": "a22a26053ce6089e7d0ec8cd6f623b58fd950fee3cbdcea4adfdf34ebfafb6dd",
                 "record": "generated/en/manifests/shared-pages/guides/schema-explained.json"
               },
               "score": 86,
@@ -2889,66 +2331,6 @@
             }
           ],
           "recommended_action": "Edit the hyperlink URL to https://zilliverse.feishu.cn/wiki/KiCTwoFPCiVWCUkJtSecFryfn7g."
-        },
-        {
-          "source_type": "href_link",
-          "source_token": "MUL3wkn7Yi3YoFkYk59csf8bnNc",
-          "source_title": "Changelogs",
-          "source_slug": "changelogs",
-          "block_id": "VdOUd0cFKobwbPxHTKpcYUF5nWc",
-          "json_path": "$.blocks.items[184].bullet.elements[2].text_run.text_element_style.link",
-          "link_text": "Customer-managed encryption keys",
-          "raw_url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "token": "GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "kind": "wiki",
-          "anchor": null,
-          "source_file": "MUL3wkn7Yi3YoFkYk59csf8bnNc.json",
-          "target_source": {
-            "title": "Customer-Managed Encryption Keys",
-            "slug": ""
-          },
-          "candidates": [
-            {
-              "record_id": "recvlVRhA4KOpE",
-              "table_id": "tblZMzoITXNsyKmQ",
-              "table_name": "Management",
-              "title": "Customer-Managed Encryption Keys",
-              "labels": "CMEK",
-              "slug": "cmek",
-              "release_channel": "current",
-              "doc_token": null,
-              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek",
-              "source_kind": "cloud-page",
-              "page_url": "tutorials/management/cmek/cmek",
-              "cloud_page": {
-                "group": "guides",
-                "page": "cmek",
-                "page_url": "tutorials/management/cmek/cmek",
-                "record": "generated/en/manifests/cloud-pages/guides/cmek.json",
-                "inputs_sha256": "28161461cc2b615cff74225c40c89dfa1cfa412652cd3e5b8603c2d1eaab29b4",
-                "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
-                "channel": "current",
-                "publish": [
-                  {
-                    "manual": "guides",
-                    "path": "tutorials/management/cmek/cmek"
-                  },
-                  {
-                    "manual": "guides-byoc",
-                    "path": "tutorials/management/cmek/cmek"
-                  }
-                ],
-                "last_seen_record_id": "recvlVRhA4KOpE"
-              },
-              "score": 100,
-              "priority": 44,
-              "reason": "exact title",
-              "query": "Customer-Managed Encryption Keys",
-              "confidence": "exact"
-            }
-          ],
-          "recommended_action": "Edit the hyperlink URL to https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek."
         },
         {
           "source_type": "href_link",
@@ -3257,7 +2639,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "b171418c49202465a51baff4773b065c16774115b1fa6eb1e95d484e9a2fc638",
+                "inputs_sha256": "89b6b5c889d60e9c44b07fc8d55cf36752f92667d5696107828d61dbdf45457c",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -3429,7 +2811,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "b171418c49202465a51baff4773b065c16774115b1fa6eb1e95d484e9a2fc638",
+                "inputs_sha256": "89b6b5c889d60e9c44b07fc8d55cf36752f92667d5696107828d61dbdf45457c",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -3499,7 +2881,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "analyzer-overview",
-                "inputs_sha256": "e94d4bceca3c2beda5ae5713fb4f3205f08dcb9b7b80c44de123134d3a40055e",
+                "inputs_sha256": "c7e0d52c46f8a0c0beef69f38ae611110dd698679a238c60786ab40dbaac0dd0",
                 "record": "generated/en/manifests/shared-pages/guides/analyzer-overview.json"
               },
               "score": 86,
@@ -3522,7 +2904,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-collections",
-                "inputs_sha256": "5e244a5c485be5d984e27f445e83f7a32c91ed069fcb730a5005ecacabc24171",
+                "inputs_sha256": "161ef1ee80da868b9555da27fc443a49e5ffc51f34920c91ef042902cf7d81ed",
                 "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
               },
               "score": 86,
@@ -3545,7 +2927,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "filtering-overview",
-                "inputs_sha256": "ec07c2932c68f61d1ff1279686648d8f4baa5da0c1e94d3864a16815374200c0",
+                "inputs_sha256": "918e5dfbeea34b6d81d9636938ea62a5d5137e05846cbe6589ce283cfc247faf",
                 "record": "generated/en/manifests/shared-pages/guides/filtering-overview.json"
               },
               "score": 86,
@@ -3584,7 +2966,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "ad375504a5591656de36c298f8732fdc014f3c07e0c755194d716dc07806bd81",
+                "inputs_sha256": "12d1f59eaab799c23d0f1b2b9112cbd9499ce47dce2f288a23b50f02526e1da6",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -3607,7 +2989,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "scalar-index-overview",
-                "inputs_sha256": "ff6878031733c4a7fb1656522f991ed4e7f6b94ac7122464dc34106e6a7791e1",
+                "inputs_sha256": "09c6d16c1965f3ddea12d12d44daa44f02bc3743acc476f0db1ada1b2a0c122f",
                 "record": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json"
               },
               "score": 86,
@@ -3630,7 +3012,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "schema-explained",
-                "inputs_sha256": "30146d994dd6706bda1299a3ec6c22477a4b25966ce52bbca812926b2ed1b80d",
+                "inputs_sha256": "a22a26053ce6089e7d0ec8cd6f623b58fd950fee3cbdcea4adfdf34ebfafb6dd",
                 "record": "generated/en/manifests/shared-pages/guides/schema-explained.json"
               },
               "score": 86,
@@ -4043,7 +3425,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "trie-index-type",
-                "inputs_sha256": "81d806e06119524a83c7fdf2f4275810dc34fd99a0be8cdccc243f177b4d3309",
+                "inputs_sha256": "85396eb2c522c0136652b05b1905d73cd5ddc1b5997cc7b17813dd85947562e8",
                 "record": "generated/en/manifests/shared-pages/guides/trie-index-type.json"
               },
               "score": 86,
@@ -4319,7 +3701,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "b171418c49202465a51baff4773b065c16774115b1fa6eb1e95d484e9a2fc638",
+                "inputs_sha256": "89b6b5c889d60e9c44b07fc8d55cf36752f92667d5696107828d61dbdf45457c",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,
@@ -4488,75 +3870,6 @@
       ]
     },
     {
-      "source_file": "ZBEiwpvlbijhYDkmnNScc7zyn5d.json",
-      "source_title": "January 2026 Release Notes",
-      "source_token": "ZBEiwpvlbijhYDkmnNScc7zyn5d",
-      "source_slug": "release-notes-2601",
-      "source_doc_url": "https://zilliverse.feishu.cn/wiki/ZBEiwpvlbijhYDkmnNScc7zyn5d",
-      "broken_references": [
-        {
-          "source_type": "mention_doc",
-          "source_token": "ZBEiwpvlbijhYDkmnNScc7zyn5d",
-          "source_title": "January 2026 Release Notes",
-          "source_slug": "release-notes-2601",
-          "block_id": "JKi9dpwy1ocUCQxaU6KcnF19nWg",
-          "json_path": "$.blocks.items[12].text.elements[1].mention_doc",
-          "link_text": "Customer-Managed Encryption Keys",
-          "raw_url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "url": "https://zilliverse.feishu.cn/wiki/GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "token": "GLxhwO5vWiWkTBkoNCPcg4ahnbe",
-          "kind": "wiki",
-          "anchor": null,
-          "source_file": "ZBEiwpvlbijhYDkmnNScc7zyn5d.json",
-          "target_source": {
-            "title": "Customer-Managed Encryption Keys",
-            "slug": ""
-          },
-          "candidates": [
-            {
-              "record_id": "recvlVRhA4KOpE",
-              "table_id": "tblZMzoITXNsyKmQ",
-              "table_name": "Management",
-              "title": "Customer-Managed Encryption Keys",
-              "labels": "CMEK",
-              "slug": "cmek",
-              "release_channel": "current",
-              "doc_token": null,
-              "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek",
-              "source_kind": "cloud-page",
-              "page_url": "tutorials/management/cmek/cmek",
-              "cloud_page": {
-                "group": "guides",
-                "page": "cmek",
-                "page_url": "tutorials/management/cmek/cmek",
-                "record": "generated/en/manifests/cloud-pages/guides/cmek.json",
-                "inputs_sha256": "28161461cc2b615cff74225c40c89dfa1cfa412652cd3e5b8603c2d1eaab29b4",
-                "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
-                "channel": "current",
-                "publish": [
-                  {
-                    "manual": "guides",
-                    "path": "tutorials/management/cmek/cmek"
-                  },
-                  {
-                    "manual": "guides-byoc",
-                    "path": "tutorials/management/cmek/cmek"
-                  }
-                ],
-                "last_seen_record_id": "recvlVRhA4KOpE"
-              },
-              "score": 100,
-              "priority": 44,
-              "reason": "exact title",
-              "query": "Customer-Managed Encryption Keys",
-              "confidence": "exact"
-            }
-          ],
-          "recommended_action": "Replace the mention_doc with a new Feishu document mention for \"Customer-Managed Encryption Keys\" (https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/cmek)."
-        }
-      ]
-    },
-    {
       "source_file": "ZOikw2pIUiAZj9kuLYRcdhLnnoc.json",
       "source_title": "Import Data (RESTful API)",
       "source_token": "ZOikw2pIUiAZj9kuLYRcdhLnnoc",
@@ -4612,7 +3925,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-aliases",
-                "inputs_sha256": "b171418c49202465a51baff4773b065c16774115b1fa6eb1e95d484e9a2fc638",
+                "inputs_sha256": "89b6b5c889d60e9c44b07fc8d55cf36752f92667d5696107828d61dbdf45457c",
                 "record": "generated/en/manifests/shared-pages/guides/manage-aliases.json"
               },
               "score": 51,

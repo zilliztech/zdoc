@@ -1,6 +1,6 @@
 # guides Incremental Fetch Plan
 
-Generated: 2026-12-10T02:46:54.137Z
+Generated: 2026-12-10T10:38:59.434Z
 Mode: full
 Build env: uat
 Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
@@ -296,4 +296,4 @@ Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
 
 ## Warnings
 
-- Source cache is incomplete (407/417 canonical sources valid).
+- Source cache is incomplete (404/417 canonical sources valid).

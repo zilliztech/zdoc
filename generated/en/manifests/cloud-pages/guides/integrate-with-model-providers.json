@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "page_id": "integrate-with-model-providers",
-  "master_sha": "8cb21f855830edb75d3b26605a4f1bd70d150a2d",
-  "dev_commit": "d44fd3784d325367a220952ddda4dbc6206a5111",
+  "master_sha": "33f5db6569fd540483e965364e69624b6920e409",
+  "dev_commit": "9cf8bf67708f0253e2914346529736b878fabd81",
   "channel": null,
   "source_sha256": "eb10b497f6c96e6b7acc2746d30dd7585b598da950c76c1084e6af8cd67ec658",
-  "shared_config_sha256": "cf6dfdd2a89aafb1fb55b9728254b00276c4a182ed94661a33c36a98760313bf",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
   "outputs": [
     {
       "manual": "guides",

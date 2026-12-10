@@ -36,7 +36,7 @@ The following code example assumes that you have an external collection named `m
 
 ```python
 client = MilvusClient(
-    uri="https://{project-id}.{region}.vectordb.zillizcloud.com",
+    uri="https://{project-id}.{region}.api.zillizcloud.com",
     token="YOUR_API_KEY"
 )
 
@@ -60,7 +60,7 @@ import io.milvus.v2.service.vector.response.SearchResp;
 import java.util.*;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
-        .uri("https://{project-id}.{region}.vectordb.zillizcloud.com")
+        .uri("https://{project-id}.{region}.api.zillizcloud.com")
         .token("YOUR_API_KEY")
         .build());
 client.hasCollection(HasCollectionReq.builder().collectionName("my_collection").build());
@@ -83,7 +83,7 @@ use milvus::v2::prelude::*;
 
 let client = ClientV2::new(
     &ConnectConfig::new()
-        .uri("https://{project-id}.{region}.vectordb.zillizcloud.com")
+        .uri("https://{project-id}.{region}.api.zillizcloud.com")
         .token("YOUR_API_KEY"),
 )
 .await?;
@@ -101,7 +101,7 @@ let has = client
 #include "milvus/MilvusClientV2.h"
 
 auto client = milvus::MilvusClientV2::Create();
-auto status = client->Connect(milvus::ConnectParam("https://{project-id}.{region}.vectordb.zillizcloud.com", "YOUR_API_KEY"));
+auto status = client->Connect(milvus::ConnectParam("https://{project-id}.{region}.api.zillizcloud.com", "YOUR_API_KEY"));
 
 bool has = client->HasCollection("my_collection");
 ```
@@ -114,7 +114,7 @@ bool has = client->HasCollection("my_collection");
 import { MilvusClient } from "@zilliz/milvus2-sdk-node";
 
 const client = new MilvusClient({
-    address: "https://{project-id}.{region}.vectordb.zillizcloud.com",
+    address: "https://{project-id}.{region}.api.zillizcloud.com",
     token: "YOUR_API_KEY"
 });
 
@@ -133,7 +133,7 @@ using Milvus.Client.V2.Requests.Collection;
 
 var client = new MilvusClientV2(new ConnectConfig
 {
-    Uri = "https://{project-id}.{region}.vectordb.zillizcloud.com",
+    Uri = "https://{project-id}.{region}.api.zillizcloud.com",
     ApiKey = "YOUR_API_KEY"
 });
 await client.ConnectAsync();
@@ -146,7 +146,7 @@ var has = await client.HasCollectionAsync(new HasCollectionReq { CollectionName 
 <TabItem value='bash'>
 
 ```bash
-export PROJECT_ENDPOINT='https://{project-id}.{region}.vectordb.zillizcloud.com'
+export PROJECT_ENDPOINT='https://{project-id}.{region}.api.zillizcloud.com'
 export TOKEN="YOUR_API_KEY"
 
 curl --request POST \
