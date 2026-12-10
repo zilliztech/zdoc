@@ -13,6 +13,8 @@ import { currentBatchLifetime } from './evidence'
 const zdoc = 'zilliztech/zdoc', milvus = 'milvus-io/milvus-docs'
 const githubOrigin = 'https://api.github.com'
 export const BATCH_ASSOCIATION_WINDOW = 8
+export const BATCH_DISCOVERY_IO_CALLS = 2048
+export const BATCH_DISCOVERY_IO_BYTES = 64 * 1024 * 1024
 const retryableDiscoveryStatuses = new Set([429, 502, 503, 504])
 const discoveryRetryDelaysMs = [500, 1500]
 const repoIds = { [zdoc]: 660446555, [milvus]: 267273319 }
@@ -74,6 +76,8 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
   const inFlight = new Set<Promise<void>>()
   let reserved = 0
   let admissionClosed = false
+  const callLimit = mode === 'discovery' ? BATCH_DISCOVERY_IO_CALLS : IO.calls
+  const byteLimit = mode === 'discovery' ? BATCH_DISCOVERY_IO_BYTES : IO.expandedBytes
   // Dispatch shares the same limits as pins and pagination. Near a limit a concurrent
   // read can spend the last allowance, leaving another edge unresolved.
   async function getOnce(repo: keyof typeof clients, suffix: string, allowTransientRetry: boolean) {
@@ -81,9 +85,9 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
     for (;;) {
       budget.remaining()
       if (admissionClosed) stop('METADATA_READ_FAILED')
-      if (budget.calls >= IO.calls) stop('METADATA_CALL_LIMIT')
-      if (budget.apiBytes >= IO.expandedBytes) stop('METADATA_BYTE_LIMIT')
-      available = IO.expandedBytes - budget.apiBytes - reserved
+      if (budget.calls >= callLimit) stop('METADATA_CALL_LIMIT')
+      if (budget.apiBytes >= byteLimit) stop('METADATA_BYTE_LIMIT')
+      available = byteLimit - budget.apiBytes - reserved
       // A partial allowance should reflect bytes already spent, not temporary reservations.
       if (inFlight.size < BATCH_ASSOCIATION_WINDOW && (available >= IO.jsonBytes || !inFlight.size)) break
       await Promise.race(inFlight)
