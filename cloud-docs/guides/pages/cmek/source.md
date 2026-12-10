@@ -5,12 +5,6 @@ description: "Zilliz Cloud encrypts data at rest on disk/object storage using th
 
 # Customer-Managed Encryption Keys
 
-<FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
-
-This feature is available in AWS and Google Cloud. It is not available on Microsoft Azure.
-
-</FeatureNote>
-
 Zilliz Cloud encrypts data at rest on disk/object storage using the 256-bit Advanced Encryption Standard (AES-256) algorithm by default. For customers with the highest security requirements, Zilliz Cloud adds an additional layer of security by leveraging the customer's cloud provider's Key Management Service (KMS) in combination with Zilliz Cloud's Customer-Managed Encryption Key (CMEK) feature.
 
 ## How encryption works
@@ -53,7 +47,7 @@ All data-related files stored in the following locations are encrypted:
 
 <Admonition type="info" title="Notes">
 
-Currently, CMEK is available only in AWS regions. For other regions, please [contact us](https://support.zilliz.com/hc/en-us).
+Currently, CMEK is available in AWS, Google Cloud, and Microsoft Azure regions. For other regions, please [contact us](https://support.zilliz.com/hc/en-us).
 
 </Admonition>
 

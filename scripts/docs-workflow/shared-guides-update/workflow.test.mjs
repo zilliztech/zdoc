@@ -101,7 +101,8 @@ test('only the writer can mutate and batch creation consumes a prior accepted re
     "success() && github.event_name == 'workflow_dispatch' && !inputs.create_draft && steps.prepare.outputs.status == 'prepared' && steps.upload.outcome == 'success'")
   assert.equal(preview.steps.find(step => step.name === 'Validate batch dispatch inputs').if, "github.event_name == 'workflow_dispatch'")
   assert.equal(writer.env.BATCH_ACCEPTED_RUN_ID, '${{ inputs.accepted_run_id }}')
-  assert.equal(batch.if, "needs.preview_batch.outputs.status == 'check'")
+  assert.equal(batch.if,
+    "!cancelled() && needs.preview_batch.result == 'success' && needs.prepare_batch_shard.result == 'success' && needs.preview_batch.outputs.status == 'check'")
   assert.deepEqual(Object.values(config.jobs).filter(job => job.permissions.contents === 'write'),[write])
 })
 
@@ -211,7 +212,7 @@ test('manual-only target Check registration pins approved identities and origina
       producer,
       414826845,
       '.github/workflows/shared-guides-update.yml',
-      'fb4b59341db7d84a61611548752786f5954bd5f3569ef5287766e6c159032252'
+      'dbc6e1ec4388319a1e6e54c137cf51f3ec704da1890dd571c0ceb69c922b70b1'
     ],
     [
       validator,
