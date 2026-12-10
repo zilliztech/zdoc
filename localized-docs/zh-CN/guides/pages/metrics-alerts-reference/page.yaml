@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: metrics-alerts-reference
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/metrics-alerts/metrics-alerts-reference
+  - manual: guides-byoc
+    path: tutorials/management/metrics-alerts/metrics-alerts-reference
