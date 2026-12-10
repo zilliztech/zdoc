@@ -1190,3 +1190,80 @@ it('orders interleaved independent multi-PR components without COMPONENT_ORDER_U
   expect(blocked.selected).toBeNull()
   expect(blocked.reasons).toContain('ADOPTION_DEPENDENCY_UNPROVEN')
 }, 120000)
+
+it('recognizes explicit HTML <a id> and <details id> anchors in effective namespace checks and rejects duplicates', async () => {
+  const f = await simpleFixture(
+    '<a id="Legacy-Alias"></a>\n\n## Overview\n\nSee [Target details](public-target.md#Target-Details).\n',
+    '<details id="Target-Details">\n<summary>Details</summary>\n\nSee [Legacy alias](build-pipeline.md#Legacy-Alias).\n</details>\n',
+  )
+  // Publish matching existing dev outputs for shared-target so incoming and outgoing HTML anchors are exercised.
+  const publishedTarget = '---\nslug: /shared-target\n---\n\n# Target\n\n<details id="Target-Details">\n<summary>Details</summary>\n\nSee [Legacy alias](./build-pipeline#Legacy-Alias).\n</details>\n'
+  await write(f.dev, 'content/en/guides/tutorials/shared-target.mdx', publishedTarget)
+  await write(f.dev, 'content/en/byoc/tutorials/shared-target.md', publishedTarget)
+  await git(f.dev, 'add', '.'); await git(f.dev, 'commit', '-qm', 'publish target with explicit HTML anchors')
+  const dev = await git(f.dev, 'rev-parse', 'HEAD')
+  await git(f.root, 'fetch', '--no-write-fetch-head', '--no-tags', f.dev, dev)
+
+  await f.append('site/en/build-pipeline.md', '\nExpanded introduction text.\n')
+  const pinned = {...f, devCommit: dev,
+    request: async (page = f.ids[0]) => {const request = await f.request(page); return {...request, pins: {...request.pins, dev}}},
+    transport: async (input: Parameters<typeof f.transport>[0]) => input.path === '/repos/zilliztech/zdoc/git/ref/heads/dev'
+      ? {status: 200, headers: {}, body: Buffer.from(JSON.stringify({ref: 'refs/heads/dev', object: {type: 'commit', sha: dev}}))} : f.transport(input)}
+  const {discovery, pages, result} = await observeClosure(pinned)
+  expect(result.reasons).toEqual([])
+  expect(result.selected?.memberIds).toEqual(['build-pipeline'])
+  expect(result.selected?.dispositions[0].disposition).toBe('advance')
+
+  // Duplicate explicit anchor IDs must still fail closed with EFFECTIVE_ANCHOR_UNRESOLVED.
+  const duplicated = pages.map(p => p.header.pageId === 'build-pipeline'
+    ? {...p, observations: p.observations.map(o => o.role === 'target'
+      ? {...o, manuals: o.manuals.map(m => ({...m, explicitAnchors: [...(m.explicitAnchors ?? []), 'Legacy-Alias']}))}
+      : o)}
+    : p)
+  const ambig = batch.analyzeBatchClosure({report: discovery.report, ledger: discovery.ledger, history: discovery.introductionOrder, pages: duplicated})
+  expect(ambig.selected).toBeNull()
+  expect(ambig.reasons).toContain('EFFECTIVE_ANCHOR_UNRESOLVED')
+}, 120000)
+
+it('ignores unrelated pre-oldNext side-branch commits while failing closed if the side branch touches a fragment or asset', async () => {
+  const f = await simpleFixture('## Overview\n\nMilvus legacy mention before onboarding.\n')
+  const preOldNext = f.baseline
+  const cleanSource = '---\nid: build-pipeline.md\ntitle: Build pipeline\nsummary: Source fixture\n---\n\n## Overview\n\nClean Zilliz Cloud wording.\n'
+  const cleanCommit = await f.sourceChange('site/en/build-pipeline.md', cleanSource)
+  await write(f.sharedDocs, 'pages/build-pipeline/lock.yaml', JSON.stringify({schema_version: 1, current: cleanCommit, next: cleanCommit}))
+  await write(f.sharedDocs, 'pages/shared-target/lock.yaml', JSON.stringify({schema_version: 1, current: cleanCommit, next: cleanCommit}))
+  await f.configChange()
+  // Update published outputs on dev to match cleanCommit (so current/oldNext is clean).
+  const publishedClean = '---\nslug: /build-pipeline\n---\n\n# Build pipeline\n\n## Overview\n\nClean Zilliz Cloud wording.\n'
+  await write(f.dev, 'content/en/guides/tutorials/build-pipeline.md', publishedClean)
+  await write(f.dev, 'content/en/byoc/tutorials/build-pipeline.md', publishedClean)
+  await git(f.dev, 'add', '.'); await git(f.dev, 'commit', '-qm', 'publish clean baseline')
+
+  // Create a side branch from preOldNext that modifies only an unrelated markdown file, then merge into v3.0.x.
+  await git(f.repo, 'checkout', '-qb', 'legacy-side-branch', preOldNext)
+  await write(f.repo, 'site/en/unrelated-other-page.md', '---\nid: unrelated-other-page.md\ntitle: Unrelated\n---\n\nTypo fix.\n')
+  await git(f.repo, 'add', '.'); await git(f.repo, 'commit', '-qm', 'unrelated side-branch typo fix')
+  const sideCommit = await git(f.repo, 'rev-parse', 'HEAD')
+  await git(f.repo, 'checkout', '-q', 'v3.0.x')
+  await git(f.repo, 'merge', '--no-ff', '-qm', 'Merge unrelated side branch', 'legacy-side-branch')
+  await f.append('site/en/build-pipeline.md', '\nPost-merge clean documentation improvement.\n')
+
+  const {discovery, pages, result} = await observeClosure(f)
+  const bp = pages.find(p => p.header.pageId === 'build-pipeline')!
+  expect(bp.deferredHistory.some(row => row.commit === sideCommit && row.preOldNext === true)).toBe(true)
+  expect(result.reasons).toEqual([])
+  expect(result.selected?.memberIds).toEqual(['build-pipeline'])
+  expect(result.selected?.dispositions[0].disposition).toBe('advance')
+
+  // If the pre-oldNext side-branch commit touched a fragment or non-doc asset, closure must still fail closed.
+  const sideEdge = discovery.ledger.find(e => e.commit === sideCommit)!
+  const fragmentTouch = discovery.ledger.map(e => e === sideEdge ? {...e, oldPath: 'site/en/fragments/shared.md', newPath: 'site/en/fragments/shared.md'} : e)
+  const heldByFragment = batch.analyzeBatchClosure({report: discovery.report, ledger: fragmentTouch, history: discovery.introductionOrder, pages})
+  expect(heldByFragment.selected).toBeNull()
+  expect(heldByFragment.groups.find(g => g.memberIds.includes('build-pipeline'))?.dispositions[0].disposition).toBe('held')
+
+  const assetTouch = [...discovery.ledger, {...sideEdge, oldPath: 'assets/diagram.png', newPath: 'assets/diagram.png'}]
+  const heldByAsset = batch.analyzeBatchClosure({report: discovery.report, ledger: assetTouch, history: discovery.introductionOrder, pages})
+  expect(heldByAsset.selected).toBeNull()
+  expect(heldByAsset.reasons).toContain('COLLATERAL_INPUT_UNPROVEN')
+}, 120000)

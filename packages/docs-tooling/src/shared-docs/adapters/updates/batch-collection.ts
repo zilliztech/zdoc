@@ -185,7 +185,7 @@ function operation(input: Omit<Operation, 'base' | 'active' | 'pages' | 'issued'
 }
 
 import {parseStrictJson, compareUtf8} from '../../core/updates/canonical'
-import {collectHeadings, collectReferences} from '../../core/links'
+import {collectExplicitAnchors, collectHeadings, collectReferences} from '../../core/links'
 import {analyzeAnchorRelations} from '../../core/updates/anchors'
 import {confirmedAdoptionDependencies, computeUpdateUnits} from '../../core/updates/units'
 import {validateCloudSnapshotRecord} from '../../../cloud-docs/core/handoff/source-state'
@@ -204,7 +204,7 @@ const utf8 = (b: Uint8Array) => new TextDecoder('utf8', {fatal: true}).decode(b)
 const blobOid = (b: Uint8Array) => createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex')
 import {createHash} from 'node:crypto'
 type Role = 'current' | 'oldNext' | 'target'
-interface CompactManual {manual: string; path: string; ref: BatchBlobRef; headings: readonly HeadingObservation[]; references: readonly ReferenceObservation[]}
+interface CompactManual {manual: string; path: string; ref: BatchBlobRef; headings: readonly HeadingObservation[]; explicitAnchors?: readonly string[]; references: readonly ReferenceObservation[]}
 const POST_PREPROCESS_RENDER_ERRORS = new Set([
   'PRODUCT_NAME_FOUND',
   'ANCHOR_NOT_FOUND',
@@ -236,16 +236,20 @@ export interface BatchCompactPage {
   targetRendered?: boolean;
   existing: {manual: string; path: string; route: string | null; ref: BatchBlobRef; headings: string[]; references: ReferenceObservation[]}[];
   sourceSnapshots: {commit: string; consumed: {path: string; oid: string; ref: BatchBlobRef}[]}[];
-  deferredHistory: {commit: string; reasons: string[]}[]
+  deferredHistory: {commit: string; reasons: string[]; preOldNext?: boolean}[]
   registryIds: string[]
 }
 function existingOutput(bytes: Uint8Array, manual: string, path: string, ref: BatchBlobRef) {
   const text = utf8(bytes), slugs = [...text.matchAll(/^slug:\s*([^\r\n]+)\s*$/gm)]
   const route = slugs.length === 1 ? slugs[0][1].trim().replace(/^['"]|['"]$/g, '').replace(/^\//, '') : null
   const lines = text.split(/\r\n|\r|\n/)
-  // Explicit post-transform IDs take precedence over generated visible-text IDs.
-  const headings = collectHeadings(text.replace(/\\?\{#[^\s{}]+\}[ \t]*$/gm, m => ' '.repeat(m.length)))
-    .filter(h => h.level !== 1).map(h => /\\?\{#([^\s{}]+)\}[ \t]*$/.exec(lines[h.line - 1])?.[1] ?? h.cloud)
+  // Explicit post-transform IDs and HTML anchor/disclosure IDs (<a id="...">, <details id="...">)
+  // are valid effective fragment targets in published Cloud MDX.
+  const headings = [
+    ...collectHeadings(text.replace(/\\?\{#[^\s{}]+\}[ \t]*$/gm, m => ' '.repeat(m.length)))
+      .filter(h => h.level !== 1).map(h => /\\?\{#([^\s{}]+)\}[ \t]*$/.exec(lines[h.line - 1])?.[1] ?? h.cloud),
+    ...collectExplicitAnchors(text).map(a => a.id),
+  ]
   return {manual, path, route, ref, headings, references: collectReferences(text).links}
 }
 /** Shared projection is data only. Production calls it only after actual child settlement and CAS re-read. */
@@ -329,7 +333,8 @@ function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnTyp
         else add('MANUAL_RENDER_UNAVAILABLE')
       }
       if (material.output !== null && !new RegExp('^slug: [\"\']?/' + header.pageId + '[\"\']?$','m').test(material.output)) add('MANUAL_ROUTE_UNAVAILABLE')
-      return {manual: m.manual, path: m.path, ref: m.ref, headings: material.headings, references: material.references}
+      const explicitAnchors = material.output === null ? [] : collectExplicitAnchors(material.output).map(a => a.id)
+      return {manual: m.manual, path: m.path, ref: m.ref, headings: material.headings, explicitAnchors, references: material.references}
     })}
   })
   const manualObservation = (m: CompactManual) => ({manual: m.manual, path: m.path, markdown: '', headings: m.headings, references: m.references})
@@ -426,10 +431,16 @@ function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnTyp
       o.dependencies.every(d => d.state === 'resolved') &&
       (nativePlaceholder && emptyImages || hasImageFetchFailed && collateralImagesValid && (nativePlaceholder || o.outputStatus === 'observed'))
     if (collateralInterval) {
+      const preOldNext = !ancestor(header.oldNext, o.commit)
       const firstParent = commits.get(o.commit)?.[0]
       const sameRawAsFirstParent = !localTransformUsesFragment && !!firstParent && rawByCommit.has(firstParent) &&
         same(rawByCommit.get(firstParent), tree.entries.map(e => ({path: e.path, oid: e.oid})))
-      if (sameRawAsFirstParent) {
+      if (preOldNext) {
+        // A pre-oldNext or off-oldNext side-branch commit (e.g. a branch rooted before
+        // oldNext and merged later) only holds this page if an authenticated ledger edge
+        // incident to it could actually touch this page's source or a fragment.
+        deferredHistory.push({commit: o.commit, reasons: sorted(['INTERMEDIATE_OBSERVATION_INCOMPLETE', ...diagnostics.errors.map(e => e.code)]), preOldNext: true})
+      } else if (sameRawAsFirstParent) {
         collateralReasons.add('INTERMEDIATE_OBSERVATION_INCOMPLETE')
         for (const e of diagnostics.errors) collateralReasons.add(e.code)
       } else {
@@ -511,6 +522,13 @@ export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger
   if (prPaths.some(clue => !provedClues.has(clue))) add(prPathReason)
   // Provisional fragment hints are examined above selection; only actual consumed edge/seed evidence creates source connectivity.
   const obligations: BatchObligation[] = []
+  const touchedDeferredCommits = new Map<string, Set<string>>()
+  const markTouchedDeferred = (pageId: string, commit: string | null) => {
+    if (!commit) return
+    let set = touchedDeferredCommits.get(pageId)
+    if (!set) { set = new Set(); touchedDeferredCommits.set(pageId, set) }
+    set.add(commit)
+  }
   for (const [index, edge] of ledger.entries()) {
     const sourcePath = edge.newPath ?? edge.oldPath!
     const pathsToCheck = [edge.oldPath, edge.newPath].filter((p): p is string => p !== null)
@@ -557,6 +575,10 @@ export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger
       if (status === 'consumed') {
         if (!edge.seedKey || !edge.introductionOid || !edge.evidence.length || !edge.evidenceRefs.length) {status = 'held'; add('SOURCE_ASSOCIATION_UNPROVEN')}
         else membership.get(rangeId)!.add(edge.seedKey)
+      }
+      if (status !== 'irrelevant') {
+        markTouchedDeferred(rangeId, edge.commit)
+        markTouchedDeferred(rangeId, edge.parent)
       }
       const subtype = edge.restorationRef ?? edge.copyRef ?? edge.atLockRef
       obligations.push({pageId: rangeId, range: {from: configured.oldNext, to: configured.target}, edge: `${index}:${edge.parent ?? 'root'}:${edge.commit}:${sourcePath}`,
@@ -608,7 +630,11 @@ export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger
       // Unknown discovery/ownership evidence remains global. Positively known
       // inactive/unpublished or collateral-render failures wait with their connected component.
       for (const reason of held) if (!localOwnership.has(reason) && !localCollateral.has(reason)) add(reason)
-      for (const row of page?.deferredHistory ?? []) for (const reason of row.reasons) held.add(reason)
+      const touched = touchedDeferredCommits.get(id)
+      for (const row of page?.deferredHistory ?? []) {
+        if (row.preOldNext && !touched?.has(row.commit)) continue
+        for (const reason of row.reasons) held.add(reason)
+      }
       const before = page?.rawTrees[1].entries ?? [], target = page?.rawTrees[2].entries ?? []
       dispositions.push({pageId: id, beforeSha256: batchSha256(canonicalBytes(before)), targetSha256: batchSha256(canonicalBytes(target)), reasons: sorted(held),
         disposition: held.size ? 'held' : configured.oldNext !== configured.target && !same(before, target) ? 'advance' : 'noop'})
@@ -650,7 +676,7 @@ export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger
       const disposition = group.dispositions.find(d => d.pageId === page.header.pageId)!, role: 'target' | 'oldNext' = disposition.disposition === 'advance' ? 'target' : 'oldNext'
       for (const manual of page.observations.find(o => o.role === role)?.manuals ?? []) {
         const target = {pageId: page.header.pageId, manual: manual.manual, path: manual.path, ref: manual.ref,
-          headings: manual.headings.map(h => h.anchor), references: manual.references, role}
+          headings: [...manual.headings.map(h => h.anchor), ...(manual.explicitAnchors ?? [])], references: manual.references, role}
         append(page.header.pageId, target); groupNamespace.push({pageId: target.pageId, manual: target.manual, path: target.path, role, ref: target.ref})
       }
     }
@@ -738,7 +764,11 @@ export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger
       }
     }
   }
-  const bypassingHeld = pages.some(p => p.deferredHistory.length || (p.collateralReasons?.length ?? 0) > 0) || orderedGroups.some(g => g.dispositions.some(d => d.disposition === 'held'))
+  const hasHoldingDeferredHistory = (page: BatchCompactPage) => {
+    const touched = touchedDeferredCommits.get(page.header.pageId)
+    return page.deferredHistory.some(row => !row.preOldNext || touched?.has(row.commit))
+  }
+  const bypassingHeld = pages.some(p => hasHoldingDeferredHistory(p) || (p.collateralReasons?.length ?? 0) > 0) || orderedGroups.some(g => g.dispositions.some(d => d.disposition === 'held'))
   // Unclassified published routes cannot prove the absence of an incoming
   // link for a batch that would bypass a held component.
   if (bypassingHeld && (outsideRouteUnknown || pages[0]?.existing.some(output => !output.route))) add('COLLATERAL_ROUTE_UNPROVEN')
@@ -748,8 +778,12 @@ export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger
   const selected = reasons.size ? null : multiEdit ?? advances.find(g => g.memberIds.length > 1) ?? advances[0] ?? ready[0] ?? null
   if (!selected) {
     for (const page of pages) {
+      const touched = touchedDeferredCommits.get(page.header.pageId)
       for (const reason of page.collateralReasons ?? []) add(reason)
-      for (const row of page.deferredHistory) for (const reason of row.reasons) add(reason)
+      for (const row of page.deferredHistory) {
+        if (row.preOldNext && !touched?.has(row.commit)) continue
+        for (const reason of row.reasons) add(reason)
+      }
     }
     for (const group of orderedGroups) for (const d of group.dispositions) for (const reason of d.reasons) add(reason)
   }
