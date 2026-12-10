@@ -79,13 +79,17 @@ describe('renderBrokenLinksMarkdown', () => {
   });
 });
 
-function fixtureRoot(log: string, files: string[] = []): string {
+function fixtureRoot(log: string, files: string[] = [], pages: Record<string, string> = {}): string {
   const root = mkdtempSync(path.join(tmpdir(), 'docs-tooling-broken-links-'));
   mkdirSync(path.join(root, 'tmp'), {recursive: true});
   writeFileSync(path.join(root, 'tmp/build.log'), log);
   for (const file of files) {
     mkdirSync(path.dirname(path.join(root, file)), {recursive: true});
     writeFileSync(path.join(root, file), '{"openapi":"3.0.3"}');
+  }
+  for (const [file, html] of Object.entries(pages)) {
+    mkdirSync(path.dirname(path.join(root, file)), {recursive: true});
+    writeFileSync(path.join(root, file), html);
   }
   return root;
 }
@@ -143,6 +147,69 @@ describe('checkBrokenLinks post-build static assets', () => {
       '- Broken anchor on source page path = /reference/restful:',
       '   -> linking to /openapi/zilliz-v2.json#schemas (resolved as: /openapi/zilliz-v2.json#schemas)',
     ].join('\n'), ['build/en/openapi/zilliz-v2.json']);
+    try {
+      const report = await checkBrokenLinks(
+        {repositoryRoot: root, site: 'en', log: 'tmp/build.log', output: 'tmp/en.md'},
+        {now: () => new Date('2026-08-27T00:00:00.000Z'), write: () => {}},
+      );
+      expect(report.broken_anchors).toHaveLength(1);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+});
+
+const BARE_ANCHOR_LOG = [
+  '- Broken anchor on source page path = /docs/scalar-index-overview:',
+  '   -> linking to ./trie-index-type#Queries-accelerated-by-TRIE (resolved as: /docs/trie-index-type#Queries-accelerated-by-TRIE)',
+].join('\n');
+
+// Docusaurus collects neither of these ids: a bare `<a id>` alias compiles to an
+// intrinsic element. Only the rendered HTML proves the anchor exists.
+const TRIE_PAGE = [
+  '<!doctype html><html><body>',
+  '<a id=queries-accelerated-by-trie></a> <a id=Queries-accelerated-by-TRIE></a>',
+  '<h2 id=overview>Overview</h2>',
+  '</body></html>',
+].join('');
+
+describe('checkBrokenLinks rendered anchors', () => {
+  it('excuses an anchor the rendered page declares but Docusaurus did not collect', async () => {
+    const root = fixtureRoot(BARE_ANCHOR_LOG, [], {'build/en/docs/trie-index-type.html': TRIE_PAGE});
+    try {
+      const report = await checkBrokenLinks(
+        {repositoryRoot: root, site: 'en', log: 'tmp/build.log', output: 'tmp/en.md'},
+        {now: () => new Date('2026-08-27T00:00:00.000Z'), write: () => {}},
+      );
+      expect(report.broken_anchors).toEqual([]);
+      expect(report.summary.broken_anchors).toBe(0);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+
+  it('keeps an anchor finding when the rendered page genuinely lacks the id', async () => {
+    // A real defect: the page publishes `...--milvus-30x`, the link says `...-or-milvus-30x`.
+    const log = [
+      '- Broken anchor on source page path = /docs/use-text-field:',
+      '   -> linking to ./add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field-or-milvus-30x (resolved as: /docs/add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field-or-milvus-30x)',
+    ].join('\n');
+    const root = fixtureRoot(log, [], {
+      'build/en/docs/add-fields-to-an-existing-collection.html': '<a id="add-a-function-and-its-generated-vector-field--milvus-30x"></a>',
+    });
+    try {
+      const report = await checkBrokenLinks(
+        {repositoryRoot: root, site: 'en', log: 'tmp/build.log', output: 'tmp/en.md'},
+        {now: () => new Date('2026-08-27T00:00:00.000Z'), write: () => {}},
+      );
+      expect(report.broken_anchors).toHaveLength(1);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+
+  it('keeps the finding when the build output is absent', async () => {
+    const root = fixtureRoot(BARE_ANCHOR_LOG, []);
     try {
       const report = await checkBrokenLinks(
         {repositoryRoot: root, site: 'en', log: 'tmp/build.log', output: 'tmp/en.md'},
