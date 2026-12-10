@@ -201,45 +201,6 @@ const javaV230: Manual = {
     },
 }
 
-// sdk: go =================================
-
-const gov226: Manual = {
-    root: 'Pzejf3x4WlXq1HdtTndcfMjVnxh',
-    base: 'Yc7gbtmgSal2ewsdqlhcLWVanbh',
-    sourceType: 'drive',
-    version: 'v2.6.x',
-    displayedSidebar: 'goSidebar',
-    docSourceDir: './packages/docs-tooling/src/lark/meta/sources/go/v2.6.x',
-    sidebarPath: `generated/${site}/sidebars/go.sidebar.js`,
-    overridePath: `sidebar-overrides/${site}/go.json`,
-    contentRoot: `content/${site}/reference`,
-    targets: {
-        zilliz: {
-            outputDir: `content/${site}/reference/api/go/go/v2`,
-            imageDir: 'static/img',
-        },
-    },
-}
-
-const gov230: Manual = {
-    root: 'F9M3fK4Dbl69PPdSxTXcsIwgnDh',
-    base: 'KQT5bV62QaioKisKZT0crwZDnke',
-    sourceType: 'drive',
-    version: 'v3.0.x',
-    displayedSidebar: 'goSidebar',
-    docSourceDir: './packages/docs-tooling/src/lark/meta/sources/go/v3.0.x',
-    fallbackSourceDir: './packages/docs-tooling/src/lark/meta/sources/go/v2.6.x',
-    sidebarPath: `generated/${site}/sidebars/go.sidebar.js`,
-    overridePath: `sidebar-overrides/${site}/go.json`,
-    contentRoot: `content/${site}/reference`,
-    targets: {
-        zilliz: {
-            outputDir: `content/${site}/reference/api/go/go/v2`,
-            imageDir: 'static/img',
-        },
-    },
-}
-
 export default {
     guides,
     python,
@@ -250,6 +211,4 @@ export default {
     javaV225,
     javaV226,
     javaV230,
-    gov226,
-    gov230,
 }
