@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/access-control/manage-service-accounts
+  - manual: guides-byoc
+    path: tutorials/management/access-control/manage-service-accounts
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "UxGmwzyqLiJhkRkSFHNcv0HBnOc"
+  migrated_from_dev_sha: "8e979433afc17df2a04a616c4f82709fd2054fe2"

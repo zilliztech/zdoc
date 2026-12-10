@@ -122,6 +122,16 @@ allow:
   # Preserve engine-version compatibility wording on the Metrics Reference page.
   - 'Dedicated clusters with tiered storage and Milvus 2.6.x.'
   - 'BYOC clusters with tiered storage and Milvus 2.6.x.'
+  # Engine upgrades, restore versions, privilege compatibility, and the external migration source.
+  - 'upgrading the Milvus version of your Dedicated clusters'
+  - 'Upgrade the cluster to the latest Milvus version immediately.'
+  - 'choose a different target Milvus version'
+  - 'select the Milvus version for the restored cluster'
+  - 'clusters running Milvus 2.5.x or later'
+  - '<p>From Milvus</p>'
   # Preserve the engine-version compatibility limitation on the CMEK page; the
   # version names the engine, not the product.
   - 'To enable CMEK on existing clusters compatible with Milvus v2.5.x, back up the data and restore it to a new cluster compatible with Milvus v2.6.x.'
+
+  # Exact AWS Marketplace listing selected in the subscription instructions.
+  - 'Milvus Serving Cluster, Zilliz Cloud (Pay-as-you-go)'
