@@ -87,7 +87,7 @@ curl --request POST \
 Free および Serverless クラスターでは、以下のサービングエンドポイントのパターンを使用します。
 
 ```bash
-https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com
+https://{cluster-id}.serverless.{region}.cloud.zilliz.com
 ```
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
@@ -237,7 +237,7 @@ Free および Serverless クラスターは、クラスターの詳細ページ
 | Rename | サポートされています。 | サポートされています。 |
 | Resume | Free クラスターは、7 日間連続で非アクティブになると自動的に一時停止され、いつでも再開できます。 | Serverless クラスターは一時停止および再開操作をサポートしていません。 |
 | Upgrade deployment option | Serverless または Dedicated にアップグレードできます。Free から Dedicated へのアップグレードでは、新しい Dedicated クラスターが作成され、Free クラスターからデータが移行されます。 | Dedicated にアップグレードできます。Serverless から Dedicated へのアップグレードでは、新しい Dedicated クラスターが作成され、Serverless クラスターからデータが移行されます。 |
-| Drop | サポートされています。Free クラスターは、削除後にごみ箱から復元できません。 | サポートされています。 |
+| 削除 | サポートされています。Free クラスターは、削除後にごみ箱から復元できません。 | サポートされています。 |
 
 アップグレードによって新しい Dedicated クラスターが作成された場合は、アプリケーションコード内のクラスターエンドポイントを忘れずに更新してください。
 

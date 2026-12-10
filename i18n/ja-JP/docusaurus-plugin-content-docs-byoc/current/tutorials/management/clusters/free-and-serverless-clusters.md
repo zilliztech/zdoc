@@ -87,7 +87,7 @@ curl --request POST \
 Free および Serverless クラスターでは、以下のサービングエンドポイントパターンを使用します。
 
 ```bash
-https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com
+https://{cluster-id}.serverless.{region}.cloud.zilliz.com
 ```
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>

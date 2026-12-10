@@ -33,7 +33,7 @@ Zilliz Cloud は、多様なビジネスニーズに対応するため、さま�
 
 | クラスタータイプ | エンドポイントパターン | 備考 |
 | --- | --- | --- |
-| Free/Serverless | `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com` | Free/Serverless クラスターは、専用ポートを使用せずにリアルタイムサービングエンドポイントを使用します。 |
+| Free/Serverless | `https://{cluster-id}.serverless.{region}.cloud.zilliz.com` | Free/Serverless クラスターは、専用ポートを使用せずにリアルタイムサービングエンドポイントを使用します。 |
 | Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated クラスターは、ポート `19530` を使用するリアルタイムサービングエンドポイントを使用します。 |
 
 ## Free/Serverless クラスターへの接続\{#connect-to-freeserverless-clusters}
