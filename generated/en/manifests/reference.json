@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "279f46bffce44ce07021095800f4261ca0ec7786",
+  "sourceCommit": "5f9e8022d1705416ea22c54e1d499489870b8bd3",
   "records": [
     {
       "manual": "cli",
@@ -965,7 +965,7 @@
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-Status.md",
-      "sourceHash": "d32c5f34fefa6613845a6b0434f790d3bc22a63a996b5de2e560d7b6dbf8c87c"
+      "sourceHash": "52a7d646ceaaac434b6af459d863d586efd42b580bf17b64a2a548f3a7fa4176"
     },
     {
       "manual": "cpp",
