@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import {resolveManualPublication} from '../../manuals/registry'
+import {validateCloudSnapshotRecord} from '../../cloud-docs/core/handoff/source-state'
 import {safeHandoffPath, validateSharedSnapshotRecord} from '../core/handoff/source-state'
 import type { GuidesBase, GuidesRecord } from './types'
 
@@ -22,7 +23,15 @@ export function normalizeGuidesSnapshot(text: string): GuidesRecord[] {
     if (channel !== undefined && !['CURRENT', 'NEXT', 'RETIRE-IN-NEXT'].includes(channel)) {
       throw new Error(`Invalid Guides release_channel for ${record.slug}: ${channel}`)
     }
-    if (record.source_kind !== undefined) validateSharedSnapshotRecord(record)
+    if (record.source_kind === 'cloud-page') {
+      if (record.shared_page !== undefined ||
+          (typeof record.doc_link === 'string' && record.doc_link.startsWith('https://github.com/zilliztech/zdoc/tree/master/shared-docs/'))) {
+        throw new Error(`Invalid Guides cloud-page identity for ${record.slug}`)
+      }
+      validateCloudSnapshotRecord(record)
+    } else if (record.source_kind !== undefined) {
+      validateSharedSnapshotRecord(record)
+    }
     const paths = record.output_paths
     if (paths !== undefined && (!paths || typeof paths !== 'object')) throw new Error(`Invalid Guides output_paths for ${record.slug}`)
     const outputPaths: Record<string, string> = {}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-project-alerts",
+  "en_baseline": {
+    "manual": "guides",
+    "dev_commit": "55e0b5b2fe490b66d56f842b29c587dcd05cb3ca",
+    "en_path": "content/en/guides/tutorials/management/metrics-alerts/manage-project-alerts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-project-alerts.json",
+    "file_sha256": "db362c4c4075735a6156084a98461b68f7d8574bbcd0ed8849b08019e5d39eb4",
+    "channels": {
+      "current_sha256": "32f3b5e1204e9c82e18e96018d60ecaf297bb47bb5a04c0e10ecdad2ab3c72c5",
+      "next_sha256": "32f3b5e1204e9c82e18e96018d60ecaf297bb47bb5a04c0e10ecdad2ab3c72c5"
+    },
+    "cloud_page": "manage-project-alerts"
+  },
+  "zh_reviewed": {
+    "source_sha256": "8f84489be72baa5710e6c10a73174421097075c586ab4e2fe5324e4bdf18ff81",
+    "reviewed_pr": 2028,
+    "updated_at": "2026-12-09T12:35:26.366Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "c65692ef9c36fb0d619467e42a702c438ef6e0110d8430c7a29a5ef485f31a91",
+      "zh_sha256": "f1918640301f9b410b6f959c8d24f67f9ffa65f506b879b0a331af2e728bd041",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "a2857de4e04bd854f64a0f8a96c3562b0c04ad8f3ad25b1bf3d2bcba040c82dc",
+      "zh_sha256": "c0dd80a061cd833c7cc9a1254ec232a551c703c0fc9f84fcc7aaa5057aace8b8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-project-alerts",
+      "en_sha256": "ee7c37486b87a676d335d4ea1b40becff2e309d1056059a829d2f7f4a0faf914",
+      "zh_sha256": "c32e4ea94512b4408af4a1ebb975c3cee332f9389e5e0b4b2f6a4ad7df82f0b1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "alert-history",
+      "en_sha256": "71e8ee5e21006e7523259c89bf41b8d33e36d0bec1579b1759c30574d744aea0",
+      "zh_sha256": "c1e0601f8b209645c48f7546d49f5b971c8536905816341b98f8c25860331133",
+      "code_blocks": []
+    },
+    {
+      "anchor": "alert-settings",
+      "en_sha256": "5ba13edb913c35abdd62978b19b33ac1a13a325c0b986223116720b3a5724226",
+      "zh_sha256": "17b548ddfcff0c54aa8f080451d0bb90824880a352d2889660ec100da9010433",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "ffd0c0a01dcf4d41d86af6adc7f723728e54aa38170f35da0c46d6d96034cfcf"
+        }
+      ]
+    },
+    {
+      "anchor": "create-project-alert",
+      "en_sha256": "aa2bc82371c200b980bb34659b825b720e75de13ab829f6191b271609982e86c",
+      "zh_sha256": "8174b8e74fb9772a90fe48be4fb15040701f22784b7b487327d7f295e1626725",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "0e1e0cb0a56ae19f89662a9999a1f3609d311394f24e1b5f415b0415c4b04303"
+        }
+      ]
+    },
+    {
+      "anchor": "manage-project-alert",
+      "en_sha256": "c0db2e4465a74413b341c897bb432354b0f77737069ac3d6f6cc3f198c0b7a5a",
+      "zh_sha256": "873775d5d3fb401fb77e0f975da6476b14c38577d956cd696fc0baa9560264d3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enable-or-disable-project-alert",
+      "en_sha256": "5a1ff870fc23d63e1ab006e8afbcb19d0bdaf43c6e58b104c874944506ab6a99",
+      "zh_sha256": "766499e794c620f5c7c70a8d7ed92bb2b363b9d1aabe67aecb5cad1880f04001",
+      "code_blocks": []
+    },
+    {
+      "anchor": "edit-project-alert",
+      "en_sha256": "b66cc5b1302e533e71adf68d9c16f43782844bd5c9289be402f0b8ac637d9b95",
+      "zh_sha256": "9243a637ea415093657969acaa61ac3bc6b31f4734089b129bddb609a4204c1f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "clone-project-alert",
+      "en_sha256": "21061dea0efa4880fc0d35bea550dd36234b5fe4cee3f8318a8c5fb688bcd069",
+      "zh_sha256": "1bb683aa33d46abfcbe2a11c93ba22ee2334e63d4a2c5d73786de06b6cf3ade3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "delete-a-project-alert",
+      "en_sha256": "eeff473228ceeeccdf395bb792359250d0676a38adf210f37ef2aaf149d2d331",
+      "zh_sha256": "63a3373dd63fd1994866f99de05cb8e9ad303dd08d9cf96b45049cbe132bc259",
+      "code_blocks": []
+    },
+    {
+      "anchor": "configure-alert-receiver-settings",
+      "en_sha256": "4b98b34a1ac5720b650b0235a9b94105418e360c2dcbdb38bf6b36bd0c645bcd",
+      "zh_sha256": "50f077ff757f71709c74023e746e6ddad0f48b36905ceba2d5876bb04a8b4c75",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "0221597ee292ba78e4aaa0781ff7920112ac8f154d86764ff75835a272b1c2ae",
+      "zh_sha256": "0221597ee292ba78e4aaa0781ff7920112ac8f154d86764ff75835a272b1c2ae",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-often-will-i-receive-alert-notifications-when-an-alert-is-triggered",
+      "en_sha256": "2863c5ef061827b5fb695be83a49b315b05ebf79d6115b6fae7e6fd8d81d264d",
+      "zh_sha256": "cdbe89662570a20f51de29469297eac4b9b46cf69c29b4ea4673a3b927edeced",
+      "code_blocks": []
+    }
+  ]
+}

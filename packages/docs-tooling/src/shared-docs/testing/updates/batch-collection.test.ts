@@ -811,6 +811,56 @@ it('projects original published snapshot fractional metadata without canonicaliz
   expect(discovery.report.inventory).toMatchObject({published: 2, publishedUnknown: 0})
 })
 
+it('collects, projects, and discovers Guides batch materials when the dev snapshot contains cloud-page records', async () => {
+  const f = await simpleFixture(), snapshotPath = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
+  const fs = await import('node:fs/promises'), snapshot = JSON.parse(await fs.readFile(join(f.dev, snapshotPath), 'utf8'))
+  snapshot.records.push({
+    record_id: 'rec-cloud-aws-kms',
+    table_id: 'tblCloud',
+    table_name: 'Management',
+    placement_type: 'canonical',
+    title: 'AWS KMS',
+    labels: 'AWS KMS',
+    slug: 'aws-kms',
+    doc_token: null,
+    doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/aws-kms',
+    source_kind: 'cloud-page',
+    page_url: 'tutorials/management/cmek/aws-kms',
+    cloud_page: {
+      group: 'guides',
+      page: 'aws-kms',
+      page_url: 'tutorials/management/cmek/aws-kms',
+      record: 'generated/en/manifests/cloud-pages/guides/aws-kms.json',
+      inputs_sha256: 'c'.repeat(64),
+      channel: 'current',
+    },
+    source_file: null,
+    source_hash: null,
+    node_metadata: null,
+    parent_record_ids: [],
+    order: 99,
+    publish_targets: ['zilliz.paas', 'zilliz.saas'],
+    publish_status: 'Draft',
+    release_channel: 'current',
+    outgoing_tokens: [],
+    output_paths: [
+      'content/en/byoc/tutorials/management/cmek/aws-kms.md',
+      'content/en/guides/tutorials/management/cmek/aws-kms.md',
+    ],
+  })
+  await write(f.dev, snapshotPath, JSON.stringify(snapshot, null, 2) + '\n')
+  await git(f.dev, 'add', '.'); await git(f.dev, 'commit', '-qm', 'snapshot with cloud-page')
+  const dev = await git(f.dev, 'rev-parse', 'HEAD'); await git(f.root, 'fetch', '--no-write-fetch-head', '--no-tags', f.dev, dev)
+  const request = {...await f.request(), pins: {...(await f.request()).pins, dev}}
+  const wire = await provider.collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
+  const page = batch.projectBatchMaterialFixture(wire, request)
+  expect(page.ownershipReasons).toEqual([])
+  const discovery = readBatchDiscoveryCapture(await replayBatchDiscovery({zdocRepository: f.root, sourceRepository: f.repo, tools: request.pins.trustedTools},
+    {fixtureBytes: Buffer.from('cloud-page-snapshot'), replayClockMs: 0}, {transport: async input => input.path === '/repos/zilliztech/zdoc/git/ref/heads/dev'
+      ? {status: 200, headers: {}, body: Buffer.from(JSON.stringify({ref: 'refs/heads/dev', object: {type: 'commit', sha: dev}}))} : f.transport(input)}))
+  expect(discovery.report.inventory).toMatchObject({published: 2, publishedUnknown: 0})
+})
+
 
 it('closes the complete real three-page raw material group with fractional original snapshots', async () => {
   const {rawBatchLifecycleFixture} = await import('./fixtures/batch-qualification')

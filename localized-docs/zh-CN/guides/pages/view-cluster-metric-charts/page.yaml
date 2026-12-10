@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: view-cluster-metric-charts
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/metrics-alerts/view-cluster-metric-charts
+  - manual: guides-byoc
+    path: tutorials/management/metrics-alerts/view-cluster-metric-charts

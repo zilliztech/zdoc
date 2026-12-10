@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import * as z from 'zod'
 import { resolveManualPublication } from '../../../manuals/registry'
+import { validateCloudSnapshotRecord } from '../../../cloud-docs/core/handoff/source-state'
 import { validateActiveState, validateSharedSnapshotRecord } from '../../core/handoff/source-state'
 import { parseLock } from '../../core/lock'
 import { canonicalBytes, parseStrictJson, compareUtf8 } from '../../core/updates/canonical'
@@ -98,6 +99,12 @@ export async function readBatchPublicationInventory(store: BatchGitStore, input:
       if (record.source_kind === undefined) {
         if (record.shared_page !== undefined || typeof record.doc_token !== 'string' || !record.doc_token ||
             typeof record.doc_link === 'string' && record.doc_link.startsWith('https://github.com/zilliztech/zdoc/tree/master/shared-docs/')) stop('SNAPSHOT_IDENTITY_INVALID')
+        continue
+      }
+      if (record.source_kind === 'cloud-page') {
+        if (record.shared_page !== undefined ||
+            typeof record.doc_link === 'string' && record.doc_link.startsWith('https://github.com/zilliztech/zdoc/tree/master/shared-docs/')) stop('SNAPSHOT_IDENTITY_INVALID')
+        validateCloudSnapshotRecord(record)
         continue
       }
       validateSharedSnapshotRecord(record)
