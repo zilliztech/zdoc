@@ -22,7 +22,7 @@ test("inventory: attribution spot checks", () => {
   const inv = JSON.parse(fs.readFileSync(path.join(HERE, "schema-inventory.json"), "utf8"))
   assert.equal(inv.schemaVersion, 1)
   assert.ok(inv.operationCount >= 200, `expected >=200 ops across fragments, got ${inv.operationCount}`)
-  assert.ok(Object.keys(inv.fragments).length === 40)
+  assert.ok(Object.keys(inv.fragments).length === 41)
 
   const find = (p, m = "post") => inv.operations.find((o) => o.path === p && o.method === m)
 
