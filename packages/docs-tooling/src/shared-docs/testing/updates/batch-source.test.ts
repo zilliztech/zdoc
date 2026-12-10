@@ -377,10 +377,27 @@ next: ${next}
   if (scenario.startsWith('next-')) records[1].release_channel = 'next'
   if (scenario === 'next-record-mismatch') records[1].record_id = 'other-record'
   if (scenario === 'invalid-snapshot') records[0].shared_page.inputs_sha256 = 'bad'
-  const ordinary = scenario.endsWith('-claim') ? [{ record_id: 'ordinary', slug: 'ordinary', placement_type: 'canonical',
+  const ordinary = scenario.endsWith('-claim') && !scenario.startsWith('cloud-page-') ? [{ record_id: 'ordinary', slug: 'ordinary', placement_type: 'canonical',
     release_channel: scenario.endsWith('current-claim') ? 'current' : 'next', doc_token: 'ordinary-token',
     output_paths: [...records[scenario.startsWith('next-') ? 1 : 0].output_paths] }] : []
-  await put(guidesSnapshotPath, { manual: 'guides', schema_version: 3, build_env: 'uat', source_branch: 'dev', targets_built: ['zilliz.saas'], records: [...records, ...ordinary] })
+  const cloudRecords = scenario.startsWith('cloud-page') ? [{
+    record_id: 'rec-cloud-kms', slug: 'aws-kms', placement_type: 'canonical', release_channel: 'current',
+    source_kind: 'cloud-page', doc_token: null,
+    doc_link: scenario === 'cloud-page-invalid'
+      ? 'https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/aws-kms'
+      : 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/aws-kms',
+    page_url: 'tutorials/management/cmek/aws-kms',
+    cloud_page: {
+      group: 'guides', page: 'aws-kms', page_url: 'tutorials/management/cmek/aws-kms',
+      record: 'generated/en/manifests/cloud-pages/guides/aws-kms.json',
+      inputs_sha256: 'b'.repeat(64),
+    },
+    source_file: null, source_hash: null, node_metadata: null, outgoing_tokens: [], publish_targets: ['Zilliz.SaaS'],
+    output_paths: scenario === 'cloud-page-current-claim'
+      ? [...records[0].output_paths]
+      : ['content/en/guides/tutorials/management/cmek/aws-kms.md'],
+  }] : []
+  await put(guidesSnapshotPath, { manual: 'guides', schema_version: 3, build_env: 'uat', source_branch: 'dev', targets_built: ['zilliz.saas'], records: [...records, ...ordinary, ...cloudRecords] })
   for (const id of ids) {
     if ((scenario === 'missing-output' && id === 'a') || (scenario === 'next-missing-output' && id === 'b')) continue
     await put('content/en/guides/tutorials/' + id + '.md', 'published')
@@ -727,6 +744,21 @@ it.each(['ordinary-current-claim', 'ordinary-next-claim'])('checks current share
     expect(report.pages[0].published).toBeNull()
     expect(report.reasons).toContain('PUBLISHED_OUTPUT_OWNERSHIP_AMBIGUOUS')
   } else expect(report.pages[0].published).toBe(true)
+})
+
+it('accepts valid cloud-page records, enforces output-path collision checks, and fails closed on invalid cloud-page identity', async () => {
+  const valid = await (await inventoryFixture('cloud-page')).run()
+  expect(valid.inventory).toMatchObject({ configured: 2, published: 2, publishedUnknown: 0 })
+  expect(valid.reasons).not.toContain('PUBLISHED_INVENTORY_UNAVAILABLE')
+
+  const collision = await (await inventoryFixture('cloud-page-current-claim')).run()
+  expect(collision.pages[0].published).toBeNull()
+  expect(collision.pages[1].published).toBe(true)
+  expect(collision.reasons).toContain('PUBLISHED_OUTPUT_OWNERSHIP_AMBIGUOUS')
+
+  const invalid = await (await inventoryFixture('cloud-page-invalid')).run()
+  expect(invalid.inventory.publishedUnknown).toBe(2)
+  expect(invalid.reasons).toContain('PUBLISHED_INVENTORY_UNAVAILABLE')
 })
 
 it('holds Guides publication inventory when a valid node record shares the Guides page and targets', async () => {
