@@ -312,7 +312,7 @@ res = client.search(
 
     - **Free & Serverless**
 
-        `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com`
+        `https://{cluster-id}.serverless.{region}.cloud.zilliz.com`
 
     - **Dedicated**
 
@@ -323,3 +323,4 @@ res = client.search(
     `https://{project-id}.{region}.api.zillizcloud.com`
 
 </Admonition>
+

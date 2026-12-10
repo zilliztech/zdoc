@@ -70,7 +70,7 @@ AsyncMilvusClient(
 
         - **Free & Serverless**
 
-            `https://{cluster-id}.serverless.{region}.vectordb.zillizcloud.com`
+            `https://{cluster-id}.serverless.{region}.cloud.zilliz.com`
 
         - **Dedicated**
 
@@ -138,3 +138,4 @@ client = AsyncMilvusClient(
 **uri** には、使用するクラスターエンドポイントを設定します。**token** パラメーターには、十分な権限を持つ Zilliz Cloud API キー、または `username:p@ssw0rd` 形式のクラスターユーザーの認証情報を指定できます。
 
 </Admonition>
+
