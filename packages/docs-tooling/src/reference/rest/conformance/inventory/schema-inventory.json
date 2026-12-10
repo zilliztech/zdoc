@@ -32,7 +32,7 @@
   "28-usage-v2.json": "1e1235346350",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9e7a8fde862f",
-  "31-storage-integration-v2.json": "19edbb071c9f",
+  "31-storage-integration-v2.json": "3b2069acf409",
   "32-spark-job-v2.json": "84988fa4346e",
   "33-on-demand-cluster-operations-v2.json": "0aea09ec89af",
   "34-cloud-access-control-operations-v2.json": "4c715a731451",
@@ -42592,6 +42592,12 @@
           },
           {
            "name": "ramPolicy",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "camPolicy",
            "in": "body",
            "type": "string",
            "required": false
