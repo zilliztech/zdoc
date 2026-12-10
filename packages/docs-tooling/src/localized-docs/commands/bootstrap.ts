@@ -32,17 +32,21 @@ import {
 } from '../core/bootstrap.ts'
 import { parseLocalizedVariables, validatePageId } from '../core/config.ts'
 import type { DraftLlmProvider, LocaleContractSupport } from '../core/draft.ts'
-import type { SyncPolicy, Variables } from '../core/types.ts'
+import type { ManualId, PublishTarget, SyncPolicy, Variables } from '../core/types.ts'
 import { formatDiagnostic } from '../core/types.ts'
 
 const ISO_TIMESTAMP_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/
 const VALID_BOOTSTRAP_MODES: readonly BootstrapPageMode[] = ['incremental', 'manual']
 const VALID_SYNC_POLICIES: readonly SyncPolicy[] = ['independent', 'bilingual_sync']
+const VALID_MANUALS: readonly ManualId[] = ['guides', 'guides-byoc']
 const VALID_PROVIDERS = new Set(['fake', 'openai'])
 
 export interface BootstrapOptions {
   page: string
   sharedPage?: string
+  cloudPage?: string
+  manual?: ManualId
+  publish?: PublishTarget[]
   enFile?: string
   enManifest?: string
   enDevCommit?: string
@@ -63,6 +67,22 @@ export interface BootstrapOptions {
   contractSupport?: LocaleContractSupport
 }
 
+function parsePublishSpec(raw: string): PublishTarget {
+  const colonIdx = raw.indexOf(':')
+  if (colonIdx <= 0 || colonIdx === raw.length - 1) {
+    throw new Error(`--publish must use "<manual>:<path>" format (e.g. "guides:tutorials/..."), got: "${raw}"`)
+  }
+  const manual = raw.slice(0, colonIdx) as ManualId
+  const path = raw.slice(colonIdx + 1)
+  if (!VALID_MANUALS.includes(manual)) {
+    throw new Error(`--publish manual must be one of: guides, guides-byoc (got "${manual}")`)
+  }
+  if (!path.trim() || path !== path.trim()) {
+    throw new Error(`--publish path must be a non-empty trimmed path (got "${path}")`)
+  }
+  return { manual, path }
+}
+
 function readFlagValue(argv: readonly string[], index: number, flag: string): string {
   const value = argv[index + 1]
   if (value === undefined || value.length === 0 || value.startsWith('--')) {
@@ -80,6 +100,9 @@ export function parseBootstrapArgs(argv: string[]): BootstrapOptions {
 
   let page: string | undefined
   let sharedPage: string | undefined
+  let cloudPage: string | undefined
+  let manual: ManualId | undefined
+  const publish: PublishTarget[] = []
   let enFile: string | undefined
   let enManifest: string | undefined
   let enDevCommit: string | undefined
@@ -118,6 +141,27 @@ export function parseBootstrapArgs(argv: string[]): BootstrapOptions {
         sharedPage = readFlagValue(argv, i, arg)
         i += 1
         break
+      case '--cloud-page':
+        markSeen(arg)
+        cloudPage = readFlagValue(argv, i, arg)
+        i += 1
+        break
+      case '--manual': {
+        markSeen(arg)
+        const val = readFlagValue(argv, i, arg)
+        if (!VALID_MANUALS.includes(val as ManualId)) {
+          throw new Error(`--manual must be one of: guides, guides-byoc (got "${val}")`)
+        }
+        manual = val as ManualId
+        i += 1
+        break
+      }
+      case '--publish': {
+        const val = readFlagValue(argv, i, arg)
+        publish.push(parsePublishSpec(val))
+        i += 1
+        break
+      }
       case '--en-file':
         markSeen(arg)
         enFile = readFlagValue(argv, i, arg)
@@ -213,11 +257,14 @@ export function parseBootstrapArgs(argv: string[]): BootstrapOptions {
   }
 
   if (!page) throw new Error('--page is required')
-  if (!enFile && !(enManifest && devRoot)) {
-    throw new Error('--en-file is required (or provide both --en-manifest and --dev-root)')
+  if (sharedPage !== undefined && cloudPage !== undefined) {
+    throw new Error('--shared-page and --cloud-page are mutually exclusive')
   }
-  if (!enManifest && !enDevCommit) {
-    throw new Error('Either --en-manifest or --en-dev-commit is required to pin EN provenance')
+  if (!enFile && !devRoot) {
+    throw new Error('--en-file is required (or provide --dev-root)')
+  }
+  if (!enManifest && !enDevCommit && !devRoot) {
+    throw new Error('Either --en-manifest or --en-dev-commit (or --dev-root) is required to pin EN provenance')
   }
   if (!zhLegacyFile) throw new Error('--zh-legacy-file is required')
   if (!out) throw new Error('--out is required')
@@ -225,6 +272,9 @@ export function parseBootstrapArgs(argv: string[]): BootstrapOptions {
   return {
     page,
     ...(sharedPage !== undefined ? { sharedPage } : {}),
+    ...(cloudPage !== undefined ? { cloudPage } : {}),
+    ...(manual !== undefined ? { manual } : {}),
+    ...(publish.length > 0 ? { publish } : {}),
     ...(enFile !== undefined ? { enFile } : {}),
     ...(enManifest !== undefined ? { enManifest } : {}),
     ...(enDevCommit !== undefined ? { enDevCommit } : {}),
@@ -370,7 +420,10 @@ export async function runBootstrap(
   repositoryRoot?: string,
 ): Promise<number> {
   // 1. Validate scalar arguments (exit 2 on invalid arguments)
-  let sharedPage: string
+  let sharedPage: string | undefined
+  let cloudPage: string | undefined
+  let manual: ManualId
+  let publishTargets: PublishTarget[] | undefined
   let mode: BootstrapPageMode
   let syncPolicy: SyncPolicy
   let reviewedPr: number | undefined
@@ -385,9 +438,41 @@ export async function runBootstrap(
     const pageCheck = validatePageId(options.page, { page: options.page })
     if ('errors' in pageCheck) throw new Error(pageCheck.errors[0].message)
 
-    sharedPage = options.sharedPage ?? options.page
-    const sharedCheck = validatePageId(sharedPage, { page: options.page })
-    if ('errors' in sharedCheck) throw new Error(`Invalid --shared-page: ${sharedCheck.errors[0].message}`)
+    if (options.sharedPage !== undefined && options.cloudPage !== undefined) {
+      throw new Error('--shared-page and --cloud-page are mutually exclusive')
+    }
+
+    if (options.cloudPage !== undefined) {
+      cloudPage = options.cloudPage
+      const cloudCheck = validatePageId(cloudPage, { page: options.page })
+      if ('errors' in cloudCheck) throw new Error(`Invalid --cloud-page: ${cloudCheck.errors[0].message}`)
+    } else {
+      sharedPage = options.sharedPage ?? options.page
+      const sharedCheck = validatePageId(sharedPage, { page: options.page })
+      if ('errors' in sharedCheck) throw new Error(`Invalid --shared-page: ${sharedCheck.errors[0].message}`)
+    }
+
+    manual = options.manual ?? 'guides'
+    if (!VALID_MANUALS.includes(manual)) {
+      throw new Error(`--manual must be one of: guides, guides-byoc (got "${String(manual)}")`)
+    }
+
+    if (options.publish !== undefined && options.publish.length > 0) {
+      const seenManuals = new Set<ManualId>()
+      publishTargets = options.publish.map(target => {
+        if (!target || typeof target !== 'object' || !VALID_MANUALS.includes(target.manual)) {
+          throw new Error(`Invalid --publish manual: "${String(target?.manual)}"`)
+        }
+        if (typeof target.path !== 'string' || !target.path.trim() || target.path !== target.path.trim()) {
+          throw new Error(`Invalid --publish path: "${String(target?.path)}"`)
+        }
+        if (seenManuals.has(target.manual)) {
+          throw new Error(`Duplicate --publish manual: "${target.manual}"`)
+        }
+        seenManuals.add(target.manual)
+        return { manual: target.manual, path: target.path }
+      })
+    }
 
     mode = options.mode ?? 'incremental'
     if (!VALID_BOOTSTRAP_MODES.includes(mode)) {
@@ -399,11 +484,11 @@ export async function runBootstrap(
       throw new Error(`--sync-policy must be one of: independent, bilingual_sync (got "${String(syncPolicy)}")`)
     }
 
-    if (!options.enFile && !(options.enManifest && options.devRoot)) {
-      throw new Error('--en-file is required (or provide both --en-manifest and --dev-root)')
+    if (!options.enFile && !options.devRoot) {
+      throw new Error('--en-file is required (or provide --dev-root)')
     }
-    if (!options.enManifest && !options.enDevCommit) {
-      throw new Error('Either --en-manifest or --en-dev-commit is required to pin EN provenance')
+    if (!options.enManifest && !options.enDevCommit && !options.devRoot) {
+      throw new Error('Either --en-manifest or --en-dev-commit (or --dev-root) is required to pin EN provenance')
     }
     if (options.enDevCommit !== undefined && !isCommit(options.enDevCommit)) {
       throw new Error(`--en-dev-commit must be a 40-char lowercase hex SHA, got: ${options.enDevCommit}`)
@@ -452,13 +537,13 @@ export async function runBootstrap(
     // 3. Safely read legacy ZH file (rejecting symlinks)
     const legacyZh = await readSafeRegularFile(options.zhLegacyFile, 'Legacy ZH file')
 
-    // 4. Read & verify EN snapshot (rejects symlinks and verifies SharedReceipt digest when manifest provided)
+    // 4. Read & verify EN snapshot (rejects symlinks and verifies SharedReceipt / CloudPageReceipt digest when manifest or devRoot provided)
     const enRes = await readVerifiedEnSnapshot({
       filePath: options.enFile,
       manifestPath: options.enManifest,
       devRoot: options.devRoot,
-      manual: 'guides',
-      sharedPage,
+      manual,
+      ...(cloudPage !== undefined ? { cloudPage } : { sharedPage }),
       devCommit: options.enDevCommit,
       requireReceipt: Boolean(options.enManifest || options.devRoot),
     })
@@ -507,10 +592,11 @@ export async function runBootstrap(
     // 7. Run pure bootstrap core
     const result = await bootstrapPageCore({
       pageId: options.page,
-      sharedPage,
-      manual: 'guides',
+      ...(cloudPage !== undefined ? { cloudPage } : { sharedPage }),
+      manual,
       mode,
       syncPolicy,
+      ...(publishTargets ? { publish: publishTargets } : {}),
       enSnapshot: enRes.snapshot,
       zhLegacyRaw: legacyZh.text,
       zhLegacyFileLabel: options.zhLegacyFile,
@@ -559,22 +645,29 @@ export async function runBootstrap(
           hasFragmentsDir,
         })
 
-        const assembled = await assembleLocalizedPage({
-          pageId: output.pageId,
-          sourceMd: output.sourceMd,
-          groupVariables,
-          pageConfig: output.pageConfig,
-          context: { file: `pages/${output.pageId}/source.md`, page: output.pageId },
-          preprocessAdapter,
-          mdxAdapter: localizedMdxAdapter,
-          filterCodeVariants,
-        })
+        const manualsToPrecheck: ManualId[] = output.pageConfig.publish?.length
+          ? output.pageConfig.publish.map(target => target.manual)
+          : [manual]
 
-        if ('errors' in assembled) {
-          for (const err of assembled.errors) {
-            writeError(`${formatDiagnostic(err)}\n`)
+        for (const targetManual of manualsToPrecheck) {
+          const assembled = await assembleLocalizedPage({
+            pageId: output.pageId,
+            sourceMd: output.sourceMd,
+            groupVariables,
+            pageConfig: output.pageConfig,
+            manual: targetManual,
+            context: { file: `pages/${output.pageId}/source.md`, page: output.pageId },
+            preprocessAdapter,
+            mdxAdapter: localizedMdxAdapter,
+            filterCodeVariants,
+          })
+
+          if ('errors' in assembled) {
+            for (const err of assembled.errors) {
+              writeError(`${formatDiagnostic(err)}\n`)
+            }
+            return 1
           }
-          return 1
         }
       } finally {
         if (tempGroupRoot) {
