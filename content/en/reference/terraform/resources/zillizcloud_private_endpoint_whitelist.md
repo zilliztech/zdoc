@@ -2,6 +2,7 @@
 title: "zillizcloud_private_endpoint_whitelist (Resource) | Cloud"
 slug: /terraform/resources/zillizcloud_private_endpoint_whitelist
 sidebar_label: "zillizcloud_private_endpoint_whitelist"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -32,9 +33,9 @@ resource "zillizcloud_private_endpoint_whitelist" "azure" {
 ## Schema\{#schema}
 
 - `id` (String) **Read-only**
-- `outer_user_id` (String) **Required**
+- `outer_user_id` (String) **Required**\
     External cloud account identifier (Azure Subscription ID, Alibaba/Tencent/Huawei Account ID).
-- `project_id` (String) **Required**
+- `project_id` (String) **Required**\
     Project ID. Also serves as the resource ID.
-- `region_id` (String) **Required**
+- `region_id` (String) **Required**\
     Cloud region ID.

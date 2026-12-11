@@ -2,6 +2,7 @@
 title: "zillizcloud_private_endpoint_services (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_private_endpoint_services
 sidebar_label: "zillizcloud_private_endpoint_services"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -29,17 +30,17 @@ output "available_services" {
 
 ## Schema\{#schema}
 
-- `current_page` (Number)
+- `current_page` (Number)\
     Page number (defaults to 1).
-- `endpoint_services` (Attributes List) **Read-only**
+- `endpoint_services` (Attributes List) **Read-only**\
     List of endpoint services.
     - `cloud_id` (String) **Read-only**
     - `endpoint_service` (String) **Read-only**
     - `region_id` (String) **Read-only**
     - `whitelist_required` (Boolean) **Read-only**
-- `page_size` (Number)
+- `page_size` (Number)\
     Page size (1-100, defaults to 10).
-- `region_id` (String) **Required**
+- `region_id` (String) **Required**\
     Cloud region ID.
-- `total_count` (Number) **Read-only**
+- `total_count` (Number) **Read-only**\
     Total count of endpoint services.

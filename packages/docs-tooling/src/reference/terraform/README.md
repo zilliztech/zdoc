@@ -101,6 +101,7 @@ Front matter is the CLI shape with the Terraform sidebar:
 title: "zillizcloud_cluster (Resource) | Cloud"   # zh: zillizcloud_cluster（资源）
 slug: /terraform/resources/zillizcloud_cluster
 sidebar_label: "zillizcloud_cluster"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false          # no per-release history at P0; P3 may derive it
 last_modified: false
@@ -109,6 +110,11 @@ description: "<summary first paragraph> | Cloud"
 sidebar_position: 7
 displayed_sidebar: terraformSidebar
 ```
+
+`sidebar_class_name: verbatim-label` opts every Terraform sidebar item out of
+the site-wide `text-transform: capitalize` rules: sidebar labels here are
+provider identifiers (`zillizcloud`, `zillizcloud_cluster`) and must render
+verbatim, not as `Zillizcloud(_cluster)` (2026-12-11 format ruling).
 
 Body sections, in order:
 
@@ -122,10 +128,17 @@ Body sections, in order:
    schema flags the attribute required, `**Read-only**` when it is
    computed-only; Optional is the unmarked default and **no other markers are
    emitted** (no Sensitive, no Deprecated, no Optional tag). The description is
-   the attribute's child node on its own line (every line indented one level,
-   inside the item), and nested object/block attributes indent one level under
-   their parent — no Required/Optional/Read-Only subsections, no "Nested
-   Schema" sections, no cross-links.
+   the attribute's child node, kept on its own rendered line by a trailing
+   backslash hard break on the row — a plain newline collapses back into the
+   row as a soft-break space (2026-12-11 ruling). Every description line stays
+   indented inside the item, and nested object/block attributes indent one
+   level under their parent — no Required/Optional/Read-Only subsections, no
+   "Nested Schema" sections, no cross-links.
+   Callout blockquotes in upstream prose render as Docusaurus admonitions:
+   `> **Note:** …` becomes an indented `:::note` block and `> **Sensitive:** …`
+   becomes `:::caution[Sensitive]`; any other blockquote shape passes through
+   unchanged. zh-CN prose must keep the same `> **X:**` shapes for the
+   conversion to apply.
 4. `## Import\{#import}` for resources whose upstream docs publish an import
    snippet (currently `cluster_restore`, `service_account`,
    `service_account_api_key`). The snippet is copied verbatim.
@@ -157,9 +170,9 @@ The generator sanitizes every embedded prose string (`mdxSafeText`):
 
 The Schema tree renders nothing but the attribute rows themselves — no nested
 section headings and no cross-links, so anchor and translation-key collisions
-cannot occur inside the schema at all. Multi-line descriptions still break out
-of their list item as loose paragraphs (valid MDX); the P3 narrative pass may
-tighten them.
+cannot occur inside the schema at all. Multi-line descriptions stay inside
+their list item as hard-broken paragraphs and blank-line-separated blocks
+(valid MDX); the P3 narrative pass may tighten them.
 
 `meta/summary-overrides.json` supplies summaries for the three upstream data
 sources with no prose (`external_id`, `gcp_service_account`, `project`). It is a

@@ -2,6 +2,7 @@
 title: "zillizcloud_gcp_service_account (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_gcp_service_account
 sidebar_label: "zillizcloud_gcp_service_account"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -39,7 +40,7 @@ output "service_account" {
 
 ## Schema\{#schema}
 
-- `id` (String) **Read-only**
+- `id` (String) **Read-only**\
     The ID of the GCP service account.
-- `service_account` (String) **Read-only**
+- `service_account` (String) **Read-only**\
     The GCP service account.

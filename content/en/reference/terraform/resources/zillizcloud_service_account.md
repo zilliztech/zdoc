@@ -2,6 +2,7 @@
 title: "zillizcloud_service_account (Resource) | Cloud"
 slug: /terraform/resources/zillizcloud_service_account
 sidebar_label: "zillizcloud_service_account"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -44,29 +45,29 @@ resource "zillizcloud_service_account" "project" {
 
 ## Schema\{#schema}
 
-- `create_time` (String) **Read-only**
+- `create_time` (String) **Read-only**\
     Creation time in UTC ISO 8601 format.
-- `created_by` (String) **Read-only**
+- `created_by` (String) **Read-only**\
     Creator email or API key ID.
-- `creator_name` (String) **Read-only**
+- `creator_name` (String) **Read-only**\
     Creator display name.
-- `description` (String)
+- `description` (String)\
     Description. An empty string clears it.
-- `id` (String) **Read-only**
+- `id` (String) **Read-only**\
     Service Account ID.
-- `name` (String) **Required**
+- `name` (String) **Required**\
     Unique account name, 1–128 characters, without leading or trailing whitespace.
-- `org_role_id` (String)
+- `org_role_id` (String)\
     Predefined Billing Admin or Org Owner role ID. Mutually exclusive with project_assignments and project_scope. To clear all access, omit this field and set project_assignments = \{\}.
-- `project_assignments` (Map of Set of String)
+- `project_assignments` (Map of Set of String)\
     Complete map of project IDs to sets of project role IDs for an organization account. Use an empty set to assign a project without roles, or \{\} for no assignments. Removing a map entry unassigns that project. Mutually exclusive with org_role_id and project_scope.
-- `project_role_ids` (Set of String)
+- `project_role_ids` (Set of String)\
     Complete role ID set in project_scope for a project-local account. Omitting this field preserves existing roles or grants none on creation. Use [] to clear roles.
-- `project_scope` (String)
+- `project_scope` (String)\
     Owning project ID for a project-local account. Omit for an organization account. Changes replace the account.
-- `status` (String)
+- `status` (String)\
     Account status: active or disable. New accounts must be active; disable an existing account in a subsequent apply. Disabling makes all associated keys unusable.
-- `sync_pending` (Boolean) **Read-only**
+- `sync_pending` (Boolean) **Read-only**\
     Whether a failed status or permission write still needs synchronization. A subsequent apply retries the pending operation.
 
 ## Import\{#import}

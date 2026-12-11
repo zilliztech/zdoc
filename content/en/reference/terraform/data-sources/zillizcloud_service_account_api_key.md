@@ -2,6 +2,7 @@
 title: "zillizcloud_service_account_api_key (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_service_account_api_key
 sidebar_label: "zillizcloud_service_account_api_key"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -26,19 +27,19 @@ data "zillizcloud_service_account_api_key" "existing" {
 
 ## Schema\{#schema}
 
-- `create_time` (String) **Read-only**
+- `create_time` (String) **Read-only**\
     Creation time in UTC ISO 8601 format.
-- `created_by` (String) **Read-only**
+- `created_by` (String) **Read-only**\
     Creator identifier.
-- `creator_name` (String) **Read-only**
+- `creator_name` (String) **Read-only**\
     Creator display name.
-- `description` (String) **Read-only**
+- `description` (String) **Read-only**\
     Description.
-- `expire_time` (String) **Read-only**
+- `expire_time` (String) **Read-only**\
     Expiration time in UTC ISO 8601 format, or null.
-- `id` (String) **Required**
+- `id` (String) **Required**\
     API key ID.
-- `name` (String) **Read-only**
+- `name` (String) **Read-only**\
     Key name.
-- `service_account_id` (String) **Required**
+- `service_account_id` (String) **Required**\
     Owning Service Account ID.

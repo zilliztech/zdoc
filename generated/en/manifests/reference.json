@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "d97f79ba6cc0ef238d98481c28269e5983c06a20",
+  "sourceCommit": "9b92e223111605de33e96aa67a1df42b6096caa9",
   "records": [
     {
       "manual": "cli",
@@ -8595,237 +8595,237 @@
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_aliases.md",
-      "sourceHash": "1cd1e844c948c0f900bd66ba3bd97cf210eaf9bfc34db0e15f2827ad229fc54b"
+      "sourceHash": "5c98f2e8cd35ed07a73aaf034795f7b2da91adf01dfb6282b6a5dce15689acc6"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_byoc_i_project_settings.md",
-      "sourceHash": "16633741f6d64367fa7d3716cf19053b4b2d0602a1397f28fea9b6366dfe0fc2"
+      "sourceHash": "faeb1f3fa41cd41a5b10196bf4183bb8ffd73a2682c1ac4bec12581dc480919d"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_byoc_vpc_endpoint_service.md",
-      "sourceHash": "0c5f53a4803c91dda9c1bff5dea6e474667bc49994dfb3baccc5f83d0090609a"
+      "sourceHash": "c73c1d57b855121d102c3507dd9300f9781cbe96148c4cc875836d6cd21142a0"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_cloud_providers.md",
-      "sourceHash": "a17732a13fb5ca0d39365fece7b0d4e1c908130a54d3f5faf98ae5039c5bc82f"
+      "sourceHash": "66d60b129ea2f9db269e7a0ca77426eff56f4574929356b601e2ac4a8ebcef4c"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_cluster.md",
-      "sourceHash": "65116b6d7fd7ab495db7e25f594f3587c4ff0e51e3317b4a690d3aa9768e60fe"
+      "sourceHash": "c0c8e9ce1ec2a6d368d0c3d0b766422df2410ee10b8ece984aca214d4e7697cd"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_cluster_versions.md",
-      "sourceHash": "873fcfd6a9e945ba23117bd1efe0648a116e9103ebc30b9eb495b19c0d673eaa"
+      "sourceHash": "0b9971ed0b94016190aa1e8cf9e3c69497e40838220403b3b816f1162a532c24"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_clusters.md",
-      "sourceHash": "c06ad28bdd8e0df655f9a1862f3287cf94c629316731f4869a0a65a8c2f80e21"
+      "sourceHash": "1ddc8bd4f19ef8ef1820925a233aec41bdbc129cecb0efa18ac3c5e39b363c83"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_collections.md",
-      "sourceHash": "d359329bd1ffb9e9a13f6a368906d8fda8907880e317ae0160d3a4748722a815"
+      "sourceHash": "4c36dbaf0b80cc1e4eda064f3cd475fee59aad1cb97d418c256e36306f68f04d"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_databases.md",
-      "sourceHash": "438b1ac67edae948e6d2f2418eb8cdf11b2d4c9edd83d27f2bedd98192d6f4a7"
+      "sourceHash": "ae4d014c3af1c184f34e4927b157d3cf93f93357292e412154e0478528cc695f"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_external_id.md",
-      "sourceHash": "7ccb0cb560f5ebe4bdb336be59cc8c3f0de9963a187c85ee3ff5d964b7c936e7"
+      "sourceHash": "fc057545e430b5122362316cb3cb5867e3e2462e6aaa044c83994db3dc8ba796"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_gcp_service_account.md",
-      "sourceHash": "75d943b2c6a3ea7806b11740bb4b81305d88941509b8f267bf335c0d3437a454"
+      "sourceHash": "dda5968a8fad0f4d820fed412b6b483e9b033e19c3958445f189104c9ffd6b29"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_indexes.md",
-      "sourceHash": "4285d4d4c7efe27aaa97a21408903e146819e16ad43f6bff73df3d076f3b8dd1"
+      "sourceHash": "5d8b72ea60b80a786191710f10be8c6d1836dc69ebdd462ab25a12a74d12bf59"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_partitions.md",
-      "sourceHash": "0011a67fbc25f71a446315f3deebadbf32294001ef9bb0c74de6b9321bd05415"
+      "sourceHash": "c747436467dca9323282829ba67463aa385bb0620f87ed4267bf7b33ad80e58f"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_private_endpoint_services.md",
-      "sourceHash": "dd4ce972914114df5e250236ca0a092527b40de788d362b17a3b83ff0b27cbc7"
+      "sourceHash": "2a4249044735ea4a5b5246dc5d428fef223c14f259baa00e9f99f2ecc3d3e88b"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_private_endpoints.md",
-      "sourceHash": "48ae765fbf5114201ad450dea98ad40badf127ca329e4660e381d70967e1d83c"
+      "sourceHash": "0463494989723a2cf10573429f55a7531ea5fbe23a6fbc3656a0cfedef8eea91"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_project.md",
-      "sourceHash": "e419cce18f2eaca376f931894ac3c4b7be47e79f147ac399c1ee56625682ef47"
+      "sourceHash": "ce23d0b97709a6215e0c456b31fad7ca4a28d0bea265e9d4fc0c748e7a3ddd70"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_regions.md",
-      "sourceHash": "9926c58597db82d00904c5df47e069d3ef8f2521c60d902cb0b574a2a5de5513"
+      "sourceHash": "51d263e0142280484ae4c794d075953280e84fa22155dda8e9300d31af647bab"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_roles.md",
-      "sourceHash": "1377c2b0d796aace99f6e6f7028617f58b1b0b4be33a5ac5f3cf61e60b1c876d"
+      "sourceHash": "c093e03916f5d9da13a61089d12f734db0da61bda9093c8f8fec85b84a7a466d"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_service_account.md",
-      "sourceHash": "f5af4e3737aecaf76aa6d85cac207fd606866db629d977d7b6c1ff6e06900462"
+      "sourceHash": "ca8605390ea4b308a652de917894370e446f7604a65f1c09a7d8bdb8cdcb92c2"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_service_account_api_key.md",
-      "sourceHash": "0d3d4d7e0e788c9b217b106a183b64be49c802f61a80ef28d672704ca0283d67"
+      "sourceHash": "82e65ccef2bd465221fa9d382d5318b8393b71454d3dd8afdbdb7307f89acbb6"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_service_account_api_keys.md",
-      "sourceHash": "951f195c5e9444e2b4dea318f01d14c86b09beb78f9b2c378244d9b0b430cda6"
+      "sourceHash": "4e84ce778475965c07c935120a7ea95c412776c3022a95d6b9bf53f8785030da"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_service_accounts.md",
-      "sourceHash": "bb4ce7d023eec820df5bbbcbb8d9ef5583133c9cc7242c0c4faf94cbebca0fb5"
+      "sourceHash": "930e7291c4dfaa46bf6c8c2507be9e47c8554dbc47ff42204c93bf9d4c658e3c"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/data-sources/zillizcloud_users.md",
-      "sourceHash": "73fe3ab271667c376839be5a20353d8eda21385a9edc1dc1f4d21585cb637801"
+      "sourceHash": "58d5ec3958929bc5593816ddad24c37d7a4c28b59d8895dd1d232c7ea35c8725"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/index.md",
-      "sourceHash": "caea16751ac3001fef8ec607f67ea7d8460487f78bf184d0eaeb030a04a3b7b5"
+      "sourceHash": "59273d7118ca37f53546d3a399df6463a58e6fb45eea0a9ea9311427ae439dfa"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_alias.md",
-      "sourceHash": "41d9496ef15dd68ac4e4f9c75f03b1480b1b984a6b2dc2a1cbb76487387e3a4d"
+      "sourceHash": "c3786fe5bee7d0ec1689d65846780ce3e7b1c0442b23603fffeb5bcda3d1cbbd"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_backup_policy.md",
-      "sourceHash": "62d4fc7303a4f5be2e6a75e15a3e313b518340967d1638116d052f150d56e634"
+      "sourceHash": "4702518d6793a25558054f024c1a46f02069629a82b4fa3912f146a17bfef7c5"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_byoc_i_project.md",
-      "sourceHash": "787527aace8c93e7366538189ae66b39c22f06216ab0ead8bd4d39ad45c9956d"
+      "sourceHash": "2b69665010803b0ef46335eb31c23463c272f5ce2aaeb44617972af6da4a0e83"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_byoc_i_project_agent.md",
-      "sourceHash": "5f1afd2fe5a542b34667694625a0c43d93d74952f8f37104a55b531299ac96b4"
+      "sourceHash": "a5a88f9f4ba77e3367a2d110f90b1616d038a45b568663bde450e7a61ce0d67f"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_byoc_i_project_settings.md",
-      "sourceHash": "286a38702f8e72cc2896080da8f7708e784f365e1e385fc506cad679b39c06e4"
+      "sourceHash": "5bdc3b591ee46ec7ef25d793fc414c1d429357da8600ee004e1532effaac6c71"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_byoc_project.md",
-      "sourceHash": "b6265dd11b7be76a5e8437bf3079028a6fb79920e0e5aac0abf0420aae012967"
+      "sourceHash": "dc297a0beed97c5fae86aeec0583dd3c54e3c2650aa078a91285e1ddc8446ecc"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_cluster.md",
-      "sourceHash": "7c7abe579e0b79212626514dbc234aaca57ed53cd3ce640377fd4691ff8242aa"
+      "sourceHash": "0a35fd40ceb89b2a424eaa6e292da33d981710b24e6a3fa4ec7772d5249794ed"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_cluster_load_balancer_security_groups.md",
-      "sourceHash": "5541d4e37235d3ad0987e606291c276d82866f210f3098666df01d24939df5f1"
+      "sourceHash": "3314438875c66cd710ea9b913808c95c243e0affd6314dfd026a89b907d1947b"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_cluster_restore.md",
-      "sourceHash": "3b9e596f8a7f99e1fa81f658ba13eb9e0537ec525f0b24a240edfad97e793638"
+      "sourceHash": "4bab24c55f9b5aaf5b82caec4539e3f40250bfff1ec3aeeb085afb0db075baae"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_collection.md",
-      "sourceHash": "2f5e5f87aa5e76510f7b3e51ab45740d49a8478f168011c12edef3e30fc7b973"
+      "sourceHash": "7db2633de8d63c6fe252a3459e1f62c0d2afe5cbc4647cc123727f29fea8748f"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_database.md",
-      "sourceHash": "7354184904684878a8d55c4655eaa626bba33e17bb1a34909504800f4030ef77"
+      "sourceHash": "53b519808f2b8e6f41a4620293c1b55d346eacbda4e24e900a1ff81f995b0c01"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_global_cluster.md",
-      "sourceHash": "d74ac62f6fd62b4dd12661c3c8ac2dc3f114c5b32766bb1956e67725f9f90d1b"
+      "sourceHash": "dde4e9cb52c3620462b4bcefafae5c1e76ec54472761437059ccc689db818c20"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_index.md",
-      "sourceHash": "6e68135f776e999a6d3bb7c863b1f9142117f2b08c0302810a882b8e6f3161bb"
+      "sourceHash": "34029d8dd92dcc18acc5211a87a4c5dbab0bef07df895498d5cf2eff6d7cd44b"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_on_demand_cluster.md",
-      "sourceHash": "0d4e9be06456c68226d5603959db612513dbcf681565dc5d006affc57499ee16"
+      "sourceHash": "6e5bb3b372afc40192e23ec7cc31c007ca37823e56d5dc35049c6ab32866146b"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_partitions.md",
-      "sourceHash": "652efa2e8fd957390a0a11ac930ac55a247b14ef16041e3add2319f9dc8e7f59"
+      "sourceHash": "3301d15c97c6dae58cfa28c21ac9a531db1d431a5cd1714e615785bc73d585f0"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_private_endpoint.md",
-      "sourceHash": "6f58514f64f25f211b45ee49e4ff7f443788317d66b8de583543b8c2a5dab718"
+      "sourceHash": "d63e4e9afdf6987be20372b859c0b372bdd72751328fbfdb8597dfb26e1b69ee"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_private_endpoint_whitelist.md",
-      "sourceHash": "23649e7ea8f5931258ff8ba5076338dd86776c4528bde92b5a08b759877bed0f"
+      "sourceHash": "983b5957746f7ec12d0bf64f702899d5a731b05500e4b0b1fb13ed5e5916cdc6"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_project.md",
-      "sourceHash": "2f75871ab14bb56b2b0684eb6bbf3a5e90867015cc9fbc524f00b246d97f454e"
+      "sourceHash": "24627305cdcad38183c75da0fafb13c911cdcea41e427ab136fc7c68648b1ee2"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_service_account.md",
-      "sourceHash": "c5b6d603f4924e19de9907fb34d8fa0a488c0f5d88133d5464f704e69d548dcd"
+      "sourceHash": "97da4460fc488328e08eae82c4175d680d05f5d7bd038698b1867a1a254f052a"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_service_account_api_key.md",
-      "sourceHash": "5088b33569b3d621396348a96363dd5e412647d88ff70fd1be1c682bc0c3d042"
+      "sourceHash": "0b23f1dffe5e0fb6af79823d40d61412a2bf0332b014f862b91d2ebcce405d56"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_user.md",
-      "sourceHash": "769771569ae04c5e6fc4e8158f83f9c9af6b148b6e7f1a28188b5d428b0df739"
+      "sourceHash": "a390eec80134c6928f7c0a2252342ccbc9d24d223339537cb872f156c280110c"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_user_role.md",
-      "sourceHash": "bc6bcc2c113edf1b33dcc08e60901688a0012dcaec168f86e8531bd2bb837be1"
+      "sourceHash": "58f301134f5ca43baec4977dcfaac528087693b887b382c70df84f361cb9ceb6"
     },
     {
       "manual": "terraform",
       "sourcePath": "content/en/reference/terraform/resources/zillizcloud_volume.md",
-      "sourceHash": "b184728aecd17075f9ea6a74529e2c0a3f523cd71dc9319510afd8dff841ff7c"
+      "sourceHash": "ba41cac2a77a4c632e952df6cd014f2ed2a41e53a61ccaea7b0a0dbef2e145dc"
     }
   ]
 }

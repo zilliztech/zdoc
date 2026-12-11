@@ -1334,6 +1334,14 @@ li.sidebar-chapter-hat > span.sidebar-chapter-hat {
   text-transform: capitalize;
 }
 
+/* Pages whose sidebar labels are provider identifiers (the Terraform
+   reference emits `sidebar_class_name: verbatim-label`) must render verbatim:
+   the capitalize rules above turn `zillizcloud` into `Zillizcloud` and would
+   also uppercase any renamed resource. Keep the casing the fragment carries. */
+.theme-doc-sidebar-container .verbatim-label .menu__link {
+  text-transform: none;
+}
+
 .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link:hover,
 .theme-doc-sidebar-item-link-level-1 > .menu__link:hover {
   color: var(--zd-linear-signup-ink) !important;

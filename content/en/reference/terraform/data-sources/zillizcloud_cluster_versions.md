@@ -2,6 +2,7 @@
 title: "zillizcloud_cluster_versions (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_cluster_versions
 sidebar_label: "zillizcloud_cluster_versions"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -37,17 +38,17 @@ output "restore_candidates" {
 
 ## Schema\{#schema}
 
-- `backup_id` (String)
+- `backup_id` (String)\
     Backup ID to query for restoration. The API resolves the source region when region_id is omitted.
-- `region_id` (String)
+- `region_id` (String)\
     Region to query. Required for creation. During restore, a region other than the backup's source region yields an empty list.
-- `regions` (Attributes List) **Read-only**
+- `regions` (Attributes List) **Read-only**\
     Eligible versions grouped by region. The API returns at most one region. List order does not imply a default selection.
-    - `region_id` (String) **Read-only**
+    - `region_id` (String) **Read-only**\
         Region ID.
-    - `versions` (Attributes List) **Read-only**
+    - `versions` (Attributes List) **Read-only**\
         Eligible Milvus versions.
-        - `channel` (String) **Read-only**
+        - `channel` (String) **Read-only**\
             Version channel, such as GA, PUBLIC_PREVIEW, or ORIGIN.
-        - `milvus_version` (String) **Read-only**
+        - `milvus_version` (String) **Read-only**\
             Milvus version series.

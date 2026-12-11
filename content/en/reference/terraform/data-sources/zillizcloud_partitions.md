@@ -2,6 +2,7 @@
 title: "zillizcloud_partitions (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_partitions
 sidebar_label: "zillizcloud_partitions"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -93,9 +94,9 @@ output "partitions" {
 
 ## Schema\{#schema}
 
-- `collection_name` (String) **Required**
+- `collection_name` (String) **Required**\
     Collection name
-- `connect_address` (String) **Required**
+- `connect_address` (String) **Required**\
     The connection address of the target Zilliz Cloud cluster.
     You can obtain this value from the output of the `zillizcloud_cluster` resource, for example:
     `zillizcloud_cluster.example.connect_address`
@@ -103,10 +104,12 @@ output "partitions" {
     **Example:**
     `https://in01-295cd02566647b7.aws-us-east-2.vectordb.zillizcloud.com:19534`
 
-    > **Note:** The address must include the protocol (e.g., `https://`).
-- `db_name` (String) **Required**
+    :::note
+    The address must include the protocol (e.g., `https://`).
+    :::
+- `db_name` (String) **Required**\
     Database name
-- `items` (Attributes List) **Read-only**
+- `items` (Attributes List) **Read-only**\
     List of partitions
-    - `partition_name` (String) **Read-only**
+    - `partition_name` (String) **Read-only**\
         Partition name

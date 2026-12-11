@@ -2,6 +2,7 @@
 title: "zillizcloud_project (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_project
 sidebar_label: "zillizcloud_project"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -42,21 +43,21 @@ output "selected_project_details" {
 
 ## Schema\{#schema}
 
-- `create_time` (String) **Read-only**
+- `create_time` (String) **Read-only**\
     Project creation time returned by the project API.
-- `created_at` (Number) **Read-only**
+- `created_at` (Number) **Read-only**\
     Created At
-- `id` (String)
+- `id` (String)\
     Project Identifier
-- `instance_count` (Number) **Read-only**
+- `instance_count` (Number) **Read-only**\
     Instance Count
-- `name` (String)
+- `name` (String)\
     Project Name
-- `org_type` (String) **Read-only**
+- `org_type` (String) **Read-only**\
     Organization type returned by the project API.
-- `plan` (String) **Read-only**
+- `plan` (String) **Read-only**\
     Project plan.
-- `project_name` (String) **Read-only**
+- `project_name` (String) **Read-only**\
     Project Name
-- `region_ids` (Set of String) **Read-only**
+- `region_ids` (Set of String) **Read-only**\
     Region IDs bound to the project.

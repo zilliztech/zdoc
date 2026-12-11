@@ -2,6 +2,7 @@
 title: "zillizcloud_global_cluster (Resource) | Cloud"
 slug: /terraform/resources/zillizcloud_global_cluster
 sidebar_label: "zillizcloud_global_cluster"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -50,37 +51,37 @@ resource "zillizcloud_global_cluster" "example" {
 
 ## Schema\{#schema}
 
-- `cluster` (Attributes List) **Required**
+- `cluster` (Attributes List) **Required**\
     Ordered member cluster parameters. The first item is the primary cluster; all remaining items are secondary clusters. Updates may add or remove secondary clusters, but existing members cannot be modified in place.
-    - `cluster_id` (String) **Read-only**
+    - `cluster_id` (String) **Read-only**\
         Member cluster identifier assigned by the Global Cluster API.
-    - `cluster_name` (String) **Required**
+    - `cluster_name` (String) **Required**\
         Member cluster name.
-    - `region_id` (String) **Required**
+    - `region_id` (String) **Required**\
         Member cluster region ID.
-    - `role` (String) **Read-only**
+    - `role` (String) **Read-only**\
         Member role. Values are PRIMARY and SECONDARY.
-    - `status` (String) **Read-only**
+    - `status` (String) **Read-only**\
         Current member cluster status.
-- `connect_address` (String) **Read-only**
+- `connect_address` (String) **Read-only**\
     Global endpoint address.
-- `create_job_id` (String) **Read-only**
+- `create_job_id` (String) **Read-only**\
     Create operation job identifier returned by the Global Cluster API.
-- `create_time` (String) **Read-only**
+- `create_time` (String) **Read-only**\
     Creation time.
-- `cu_size` (Number) **Required**
+- `cu_size` (Number) **Required**\
     CU size shared by primary and secondary clusters.
-- `cu_type` (String)
+- `cu_type` (String)\
     CU type shared by primary and secondary clusters.
-- `global_cluster_name` (String) **Required**
+- `global_cluster_name` (String) **Required**\
     Global cluster display name.
-- `id` (String) **Read-only**
+- `id` (String) **Read-only**\
     Global cluster identifier.
-- `password` (String) **Read-only**
+- `password` (String) **Read-only**\
     Initial database password returned by create.
-- `project_id` (String) **Required**
+- `project_id` (String) **Required**\
     Project ID where the global cluster is created.
-- `region_ids` (List of String) **Read-only**
+- `region_ids` (List of String) **Read-only**\
     Region IDs of member clusters in API member order.
-- `username` (String) **Read-only**
+- `username` (String) **Read-only**\
     Initial database username returned by create.

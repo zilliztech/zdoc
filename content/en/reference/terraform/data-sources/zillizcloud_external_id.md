@@ -2,6 +2,7 @@
 title: "zillizcloud_external_id (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_external_id
 sidebar_label: "zillizcloud_external_id"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -39,7 +40,7 @@ output "external_id" {
 
 ## Schema\{#schema}
 
-- `external_id` (String) **Read-only**
+- `external_id` (String) **Read-only**\
     The external ID.
-- `id` (String) **Read-only**
+- `id` (String) **Read-only**\
     The ID of the external ID.

@@ -2,6 +2,7 @@
 title: "zillizcloud_cluster_restore (Resource) | Cloud"
 slug: /terraform/resources/zillizcloud_cluster_restore
 sidebar_label: "zillizcloud_cluster_restore"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -43,50 +44,50 @@ output "restore_status" {
 
 ## Schema\{#schema}
 
-- `backup_id` (String) **Required**
+- `backup_id` (String) **Required**\
     ID of the backup to restore.
-- `cluster_name` (String) **Required**
+- `cluster_name` (String) **Required**\
     Name of the restored cluster.
-- `collection_status` (String)
+- `collection_status` (String)\
     Whether to KEEP or RELEASE the restored collections. Defaults to RELEASE.
-- `connect_address` (String) **Read-only**
+- `connect_address` (String) **Read-only**\
     Endpoint of the restored cluster.
-- `cu_size` (Number) **Required**
+- `cu_size` (Number) **Required**\
     Number of compute units for the restored cluster.
-- `description` (String)
+- `description` (String)\
     Description of the restored cluster. When omitted, track the current description.
-- `id` (String) **Read-only**
+- `id` (String) **Read-only**\
     ID of the new cluster.
-- `job_id` (String) **Read-only**
+- `job_id` (String) **Read-only**\
     ID of the asynchronous restore job.
-- `milvus_version` (String) **Read-only**
+- `milvus_version` (String) **Read-only**\
     Milvus version series currently reported by the restored cluster.
-- `password` (String) **Read-only**
+- `password` (String) **Read-only**\
     Default database password returned when the restore is submitted.
-- `project_id` (String) **Required**
+- `project_id` (String) **Required**\
     ID of the target project.
-- `region_id` (String) **Read-only**
+- `region_id` (String) **Read-only**\
     Region of the restored cluster.
-- `restore_status` (String) **Read-only**
+- `restore_status` (String) **Read-only**\
     Latest known restore job status. If waiting times out, Terraform records the accepted cluster and job so refresh can continue tracking them.
-- `restore_version_policy` (String)
+- `restore_version_policy` (String)\
     Restore using the LATEST or ORIGINAL policy. Conflicts with version. Omit both to use the API default.
-- `source_cluster_id` (String) **Required**
+- `source_cluster_id` (String) **Required**\
     ID of the cluster that owns the backup.
 - `timeouts` (Block)
-    - `create` (String)
+    - `create` (String)\
         Time to wait for the restore to finish. Defaults to 45 minutes. After submission, a timeout produces a warning and keeps the cluster and job IDs in state.
-    - `delete` (String)
+    - `delete` (String)\
         Time allowed for the delete request. Defaults to 2 minutes.
-    - `update` (String)
+    - `update` (String)\
         Time to apply cluster changes. Defaults to 30 minutes.
-- `username` (String) **Read-only**
+- `username` (String) **Read-only**\
     Default database username returned when the restore is submitted.
-- `version` (Attributes)
+- `version` (Attributes)\
     Explicit version selected from the candidates for this backup. Conflicts with restore_version_policy.
-    - `channel` (String) **Required**
+    - `channel` (String) **Required**\
         The channel of the selected Milvus version.
-    - `milvus_version` (String) **Required**
+    - `milvus_version` (String) **Required**\
         Milvus version series, such as `2.6.x`.
 
 ## Import\{#import}

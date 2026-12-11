@@ -2,6 +2,7 @@
 title: "zillizcloud_volume (Resource) | Cloud"
 slug: /terraform/resources/zillizcloud_volume
 sidebar_label: "zillizcloud_volume"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -47,21 +48,21 @@ resource "zillizcloud_volume" "external" {
 
 ## Schema\{#schema}
 
-- `create_time` (String) **Read-only**
+- `create_time` (String) **Read-only**\
     Volume creation time.
-- `id` (String) **Read-only**
+- `id` (String) **Read-only**\
     Volume name used as the Terraform resource ID.
-- `path` (String)
+- `path` (String)\
     Storage path. If specified, it must be empty or end with '/'.
-- `project_id` (String) **Required**
+- `project_id` (String) **Required**\
     Project ID.
-- `region_id` (String) **Required**
+- `region_id` (String) **Required**\
     Cloud region ID.
-- `status` (String) **Read-only**
+- `status` (String) **Read-only**\
     Current volume status.
-- `storage_integration_id` (String)
+- `storage_integration_id` (String)\
     Storage integration ID for external volumes.
-- `type` (String)
+- `type` (String)\
     Volume type. Valid values are MANAGED and EXTERNAL.
-- `volume_name` (String) **Required**
+- `volume_name` (String) **Required**\
     Volume name.
