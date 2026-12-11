@@ -5,6 +5,52 @@
 // Keeping one projection is what makes "fragments == pinned schema" checkable:
 // both sides are reduced by this module before they are compared.
 
+import {isDeepStrictEqual} from 'node:util';
+
+/** Deterministic first difference between two projected values, compared by
+ * name wherever the schema is name-keyed. Null when deeply equal. Shared by
+ * the parity gate and the watchdog's skeleton reproducibility check. */
+export function firstDifference(actual, expected, at = '$') {
+  if (isDeepStrictEqual(actual, expected)) return null;
+  if (Array.isArray(actual) || Array.isArray(expected)) {
+    if (!Array.isArray(actual) || !Array.isArray(expected)) return `${at} (array)`;
+    const named = list => list.every(item => item && typeof item === 'object' && typeof item.name === 'string');
+    if (named(actual) && named(expected)) {
+      const actualByName = new Map(actual.map(item => [item.name, item]));
+      const expectedByName = new Map(expected.map(item => [item.name, item]));
+      const actualNames = [...actualByName.keys()].sort();
+      const expectedNames = [...expectedByName.keys()].sort();
+      if (actualNames.join('\0') !== expectedNames.join('\0')) {
+        return `${at} names (${actualNames.join(',')} != ${expectedNames.join(',')})`;
+      }
+      for (const name of expectedNames) {
+        const difference = firstDifference(actualByName.get(name), expectedByName.get(name), `${at}[${name}]`);
+        if (difference) return difference;
+      }
+      return `${at} (array)`;
+    }
+    if (actual.length !== expected.length) return `${at}.length (${actual.length} != ${expected.length})`;
+    for (let index = 0; index < actual.length; index += 1) {
+      const difference = firstDifference(actual[index], expected[index], `${at}[${index}]`);
+      if (difference) return difference;
+    }
+    return `${at} (array)`;
+  }
+  if (actual && expected && typeof actual === 'object' && typeof expected === 'object') {
+    const actualKeys = Object.keys(actual).sort();
+    const expectedKeys = Object.keys(expected).sort();
+    if (actualKeys.join('\0') !== expectedKeys.join('\0')) {
+      return `${at} keys (${actualKeys.join(',')} != ${expectedKeys.join(',')})`;
+    }
+    for (const key of actualKeys) {
+      const difference = firstDifference(actual[key], expected[key], `${at}.${key}`);
+      if (difference) return difference;
+    }
+    return `${at} (object)`;
+  }
+  return `${at} (${JSON.stringify(actual)} != ${JSON.stringify(expected)})`;
+}
+
 export function normalizePrimitive(type) {
   if (Array.isArray(type)) return {type: type[0], elementType: normalizePrimitive(type[1])};
   return type;

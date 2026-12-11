@@ -1,0 +1,92 @@
+name: terraform upstream drift watchdog
+
+on:
+  schedule:
+    # Disjoint from the REST (17 4) and CLI (43 4) lanes; the lane joins the
+    # shared disjoint-schedule assertion when it registers at P2.
+    - cron: '31 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-upstream-drift-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out immutable tooling revision
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The terraform CLI is the extraction toolchain (design/13 D9): the
+      # watchdog and the future refresh lane install it, the build chain never
+      # does. Pinned to the version the P0 extraction verified. The wrapper is
+      # off so the extraction exec's the real binary.
+      - name: Set up Terraform CLI
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.15.8'
+          terraform_wrapper: false
+
+      - name: Run the terraform upstream suite
+        run: pnpm test:terraform-upstream
+
+      # Read-only: the lock pins a released version and is never written here.
+      # Pins move only through reviewed refresh work. The scan follows the
+      # shared exit contract (design/14 §3.3): a newer stable release is data
+      # in the report, not a failed job; only a real scan error exits non-zero.
+      # There is no dispatch step at P1 — the refresh lane lands at P2 and the
+      # lane registers in common/upstream/lanes.js only once both workflows
+      # exist, at which point the shared lane contract covers this file too.
+      - name: Scan release drift
+        id: scan
+        env:
+          TERRAFORM_UPSTREAM_GITHUB_TOKEN: ${{ secrets.TERRAFORM_UPSTREAM_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/terraform-upstream/drift-watchdog.js --out tmp/terraform-upstream-watchdog
+
+      # Reproducibility gate: download the pinned release, verify both
+      # checksum anchors, re-extract the schema offline through dev_overrides,
+      # and require the committed skeleton to match it exactly (design/13 §4.1;
+      # a mismatch fails the job so a stale baseline cannot pass silently).
+      # Runs after a scan failure too, so the evidence covers the whole lane.
+      - name: Verify the pinned schema against the committed skeleton
+        if: ${{ always() }}
+        env:
+          TERRAFORM_UPSTREAM_GITHUB_TOKEN: ${{ secrets.TERRAFORM_UPSTREAM_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node packages/docs-tooling/src/reference/terraform/upstream/verifyTerraformSkeleton.js --lock packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json --platform linux_amd64 --out tmp/terraform-upstream-watchdog
+
+      - name: Upload drift report
+        if: ${{ always() && hashFiles('tmp/terraform-upstream-watchdog/**') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: terraform-upstream-drift-${{ github.run_id }}
+          path: tmp/terraform-upstream-watchdog
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Append report to step summary
+        if: ${{ always() }}
+        run: |
+          test -f tmp/terraform-upstream-watchdog/watchdog-report.md || { echo '::notice::No watchdog report was produced; see the scan step for the failure.'; exit 0; }
+          cat tmp/terraform-upstream-watchdog/watchdog-report.md >> "$GITHUB_STEP_SUMMARY"
+          test ! -f tmp/terraform-upstream-watchdog/skeleton-verify.md || cat tmp/terraform-upstream-watchdog/skeleton-verify.md >> "$GITHUB_STEP_SUMMARY"
