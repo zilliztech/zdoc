@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "The Zilliz Cloud provider manages Zilliz Cloud projects, clusters, databases, collections, indexes, users and access control through Terraform. | Cloud"
 sidebar_position: 0
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

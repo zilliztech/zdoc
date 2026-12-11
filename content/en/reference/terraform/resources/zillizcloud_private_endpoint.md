@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages a private link endpoint for a Zilliz Cloud project. | Cloud"
 sidebar_position: 16
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

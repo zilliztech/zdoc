@@ -5,6 +5,8 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ICONS from '../navIcons';
 import {useDropdownClose} from '../useDropdownClose';
 import {localizeNavLabel, useDocsUiText} from '../../../shared/i18n/uiText';
+import {referenceNavLeafIsNextChannel} from '../../../shared/navigation/manualReferenceNavigation';
+import {useRuntimeReleaseChannel} from '../../../shared/utils/releaseChannel';
 import styles from './styles.module.css';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -283,6 +285,7 @@ export default function SecondaryNavbar({variant = 'bar'}: {variant?: 'bar' | 't
   const {pathname} = useLocation();
   const {siteConfig} = useDocusaurusContext();
   const uiText = useDocsUiText();
+  const runtimeChannel = useRuntimeReleaseChannel();
   const navItems = (siteConfig.customFields?.secondaryNavbar ?? []) as NavItem[];
 
   // Labels come from the site profile in English; map them through the UI text
@@ -294,7 +297,19 @@ export default function SecondaryNavbar({variant = 'bar'}: {variant?: 'bar' | 't
   });
   const localizedItems = navItems.map(localizeItem);
 
-  const visibleItems = localizedItems.filter(item => !item.hidden);
+  // Release-channel gate: reference leaves whose landing page is NEXT-only
+  // (terraform fragment `nextChannel`) are dead links on CURRENT deployments,
+  // so both the leaf and a dropdown left without children are dropped here.
+  const dropNextChannelLeaf = (item: NavItem): boolean =>
+    referenceNavLeafIsNextChannel({prefix: item.prefix, href: item.href}, runtimeChannel);
+  const channelItems = localizedItems
+    .filter(item => !dropNextChannelLeaf(item))
+    .map(item => (item.items?.length
+      ? {...item, items: item.items.filter(child => !dropNextChannelLeaf(child))}
+      : item))
+    .filter(item => item.items === undefined || item.items.length > 0);
+
+  const visibleItems = channelItems.filter(item => !item.hidden);
   const activePrefixes = findActivePrefixes(localizedItems, pathname);
   const isTopbar = variant === 'topbar';
 

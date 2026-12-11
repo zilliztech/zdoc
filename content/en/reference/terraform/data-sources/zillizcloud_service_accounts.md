@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Lists all matching Service Accounts, including roles and project assignments. Automatically reads all pages. | Cloud"
 sidebar_position: 45
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

@@ -20,6 +20,7 @@ const nunjucks = require('nunjucks')
 const {
   LOCALES,
   LOCALE_ROOTS,
+  NEXT_CHANNEL_VOCABULARY,
   SUPPORTED_LOCALES,
   loadCategories,
   loadPages,
@@ -27,6 +28,7 @@ const {
   assertTranslationsComplete,
   attributeDescription,
   pageSummary,
+  resolveNextChannel,
 } = require('./terraformFragments')
 const {writeTerraformDerivationManifest} = require('./terraformDerivationManifest')
 
@@ -246,6 +248,7 @@ function renderPage(page, locale, translations) {
     sidebarLabel: yamlString(page.name),
     beta: page.lifecycle.beta,
     addedSince: page.lifecycle.addedSince === false ? false : page.lifecycle.addedSince,
+    nextChannel: resolveNextChannel(page),
     description: yamlString(frontMatterDescription(summary)),
     order: page.order,
     h1,
@@ -260,23 +263,32 @@ function renderSidebar(categories, pages, locale) {
   // data source names collide for six pages (cluster, project, partitions, ...).
   // The explicit `key` attributes keep every translation key unique while the
   // visible labels stay the upstream type names, mirroring the CLI sidebar.
+  // NEXT-gated pages carry `customProps.channel` so the docs-ui release-channel
+  // sidebar filters hide them on CURRENT deployments (releaseChannel.ts).
+  const landingPage = pages.find(page => page.file === 'index.md')
+  const landingChannel = landingPage ? resolveNextChannel(landingPage) : null
   const items = [{
     type: 'doc',
     id: categories.landing.documentId,
     label: categories.landing.labels[locale] ?? categories.landing.labels.en,
     key: `doc:${categories.landing.documentId}`,
+    ...(landingChannel ? {customProps: {channel: landingChannel}} : {}),
   }]
   for (const category of categories.categories) {
     const kind = category.dir === 'resources' ? 'resource' : 'data-source'
     const docs = pages
       .filter(page => page.kind === kind)
       .sort((left, right) => left.order - right.order)
-      .map(page => ({
-        type: 'doc',
-        id: `terraform/${page.file.replace(/\.md$/u, '')}`,
-        label: page.name,
-        key: `doc:terraform/${page.file.replace(/\.md$/u, '')}`,
-      }))
+      .map(page => {
+        const channel = resolveNextChannel(page)
+        return {
+          type: 'doc',
+          id: `terraform/${page.file.replace(/\.md$/u, '')}`,
+          label: page.name,
+          key: `doc:terraform/${page.file.replace(/\.md$/u, '')}`,
+          ...(channel ? {customProps: {channel}} : {}),
+        }
+      })
     items.push({
       type: 'category',
       label: category.labels[locale] ?? category.labels.en,
@@ -354,6 +366,7 @@ function generateReference(options) {
 module.exports = {
   CALLOUT_ADMONITIONS,
   MARKER_LABELS,
+  NEXT_CHANNEL_VOCABULARY,
   SECTION_LABELS,
   TYPE_LABELS,
   attributeMarker,
@@ -365,5 +378,6 @@ module.exports = {
   renderPage,
   renderSchema,
   renderSidebar,
+  resolveNextChannel,
   titleFor,
 }

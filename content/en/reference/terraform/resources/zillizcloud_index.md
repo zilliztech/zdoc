@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Defines an index for a collection field. This resource can be attached to or detached from a collection independently. You can update or delete the index without affecting the collection resource itself. | Cloud"
 sidebar_position: 13
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

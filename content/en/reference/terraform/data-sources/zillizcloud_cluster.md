@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Cluster data source | Cloud"
 sidebar_position: 28
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

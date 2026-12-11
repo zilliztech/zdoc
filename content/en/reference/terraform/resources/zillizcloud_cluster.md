@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Cluster resource. If 'plan', 'cu_size' and 'cu_type' are not specified, then a free cluster is created. | Cloud"
 sidebar_position: 7
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

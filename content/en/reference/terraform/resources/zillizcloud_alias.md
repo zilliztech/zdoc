@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages a collection alias in a Zilliz Cloud database. Changing any field will force resource replacement as alias updates require drop and recreate operations. | Cloud"
 sidebar_position: 1
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

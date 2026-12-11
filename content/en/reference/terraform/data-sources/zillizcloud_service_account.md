@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Reads a single Service Account, including roles and project assignments. | Cloud"
 sidebar_position: 42
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

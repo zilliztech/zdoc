@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "List collections of a given database by connect_address and db_name | Cloud"
 sidebar_position: 31
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

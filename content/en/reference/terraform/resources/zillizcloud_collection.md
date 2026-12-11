@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages a collection in a Zilliz Cloud database. The schema block must be defined inline. Changing the schema, db_name, or collection_name will force resource replacement. | Cloud"
 sidebar_position: 10
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

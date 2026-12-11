@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Adds an external cloud account to the private link endpoint whitelist. Limitations: The upstream API only supports adding whitelist entries; there is no list or delete API.Read is a no-op — drift cannot be detected.Destroy is a no-op — the whitelist entry is not removed from Zilliz Cloud; only from Terraform state.Because the resource ID is set to project_id, at most one whitelist resource may be declared per project. | Cloud"
 sidebar_position: 17
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

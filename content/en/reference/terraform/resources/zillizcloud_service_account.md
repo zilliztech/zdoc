@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages an organization or project-local Service Account, including all its roles and project assignments. Creating an organization account requires exactly one of org_role_id or project_assignments. Omit both on an existing account to preserve its access. Project-local accounts use project_scope and optional project_role_ids. Delete all associated API keys before deleting the account. A disabled account must be enabled before editing metadata or permissions; use a separate apply to enable it before creating or updating keys. | Cloud"
 sidebar_position: 19
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

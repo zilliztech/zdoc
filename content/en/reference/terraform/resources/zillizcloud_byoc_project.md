@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "BYOC Project resource for managing bring-your-own-cloud projects. | Cloud"
 sidebar_position: 6
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 
