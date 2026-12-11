@@ -2651,9 +2651,9 @@
       "translatedAt": "2026-12-07T17:50:54.112Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md": {
-      "sourceHash": "75ecea5e831a8ac078cc8b014b5f9e546c22eacc164d4e60ed1a1a497354463b",
+      "sourceHash": "f4ebdcc4427c070c0e5157873316818f6ccbabe2cd37d571943fc08809aae857",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2604.md",
-      "translatedAt": "2026-12-09T13:07:59.682Z"
+      "translatedAt": "2026-12-11T15:01:31.028Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2605.md": {
       "sourceHash": "aa321a9a1faa346609160642ffd32d3c046965065dabc982ebbaa80a36fee183",
@@ -2941,9 +2941,9 @@
       "translatedAt": "2026-12-10T15:02:12.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
-      "sourceHash": "5e58dea15e89fd8b7822e4920b267187a182e4dc2a31d681034b20e46c31e6be",
+      "sourceHash": "b61a5017ae3f40a35658657dd340f71fe80a6af930ce3f6b271219a455aca406",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "translatedAt": "2026-12-07T13:05:11.665Z"
+      "translatedAt": "2026-12-11T15:01:31.028Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
       "sourceHash": "bdd887c66c089be52cf01a444b51e710f36fd446cf22526b95e23a681ded52e1",
@@ -2991,9 +2991,9 @@
       "translatedAt": "2026-12-07T13:05:11.665Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "9041154998b289609eafa8d6607aa9d9955803d3fc45a1067d9fcab4cbbc91f9",
+      "sourceHash": "841bbbfb0166ddba944ed38aa77995fb00dc157961ad3dcbe393418638b71cd9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-12-10T15:02:12.467Z"
+      "translatedAt": "2026-12-11T15:01:31.028Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
       "sourceHash": "b6376229b91d50553fb8083dcc1c57a8947447e1fddef363a35ac485ba96a431",

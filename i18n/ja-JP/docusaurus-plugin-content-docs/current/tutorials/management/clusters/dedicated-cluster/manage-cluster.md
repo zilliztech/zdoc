@@ -125,7 +125,6 @@ curl --request POST \
 
 </Tabs>
 
-
 一時停止操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](./job-center) ページで確認できます。
 
 ## 再開\{#resume}
@@ -228,7 +227,13 @@ curl --request POST \
 
 <Admonition type="info" title="Note">
 
-グローバルクラスターは Milvus 3.0.x と互換性があります。
+- グローバルクラスターは Milvus 3.0.x と互換性があります。
+
+<NextChannel action="include">
+
+- グローバルクラスターではスナップショットを利用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成したスナップショットは利用できなくなります。
+
+</NextChannel>
 
 </Admonition>
 
