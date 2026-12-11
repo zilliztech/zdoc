@@ -2,6 +2,7 @@
 title: "zillizcloud_aliases (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_aliases
 sidebar_label: "zillizcloud_aliases"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -107,9 +108,9 @@ output "collection_aliases" {
 
 ## Schema\{#schema}
 
-- `collection_name` (String)
+- `collection_name` (String)\
     Collection name. If specified, only aliases for this collection are returned. If omitted, all aliases in the database are returned.
-- `connect_address` (String) **Required**
+- `connect_address` (String) **Required**\
     The connection address of the target Zilliz Cloud cluster.
     You can obtain this value from the output of the `zillizcloud_cluster` resource, for example:
     `zillizcloud_cluster.example.connect_address`
@@ -117,10 +118,12 @@ output "collection_aliases" {
     **Example:**
     `https://in01-295cd02566647b7.aws-us-east-2.vectordb.zillizcloud.com:19534`
 
-    > **Note:** The address must include the protocol (e.g., `https://`).
-- `db_name` (String) **Required**
+    :::note
+    The address must include the protocol (e.g., `https://`).
+    :::
+- `db_name` (String) **Required**\
     Database name
-- `items` (Attributes List) **Read-only**
+- `items` (Attributes List) **Read-only**\
     List of aliases
-    - `alias_name` (String) **Read-only**
+    - `alias_name` (String) **Read-only**\
         Alias name

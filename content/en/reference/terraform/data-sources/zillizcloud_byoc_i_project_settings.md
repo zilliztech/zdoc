@@ -2,6 +2,7 @@
 title: "zillizcloud_byoc_i_project_settings (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_byoc_i_project_settings
 sidebar_label: "zillizcloud_byoc_i_project_settings"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -46,98 +47,98 @@ output "node_groups" {
 
 ## Schema\{#schema}
 
-- `agent_bootstrap_required` (Boolean) **Read-only**
+- `agent_bootstrap_required` (Boolean) **Read-only**\
     Whether the BYOC-I agent bootstrap VM should be created.
-- `cloud_provider` (String) **Read-only**
+- `cloud_provider` (String) **Read-only**\
     Cloud provider
-- `data_plane_id` (String) **Required**
+- `data_plane_id` (String) **Required**\
     The ID of the data plane
-- `id` (String) **Read-only**
+- `id` (String) **Read-only**\
     Settings identifier
 - `node_quotas` (Attributes) **Read-only**
-    - `core` (Attributes) **Read-only**
+    - `core` (Attributes) **Read-only**\
         Fundamental VM configuration
-        - `capacity_type` (String) **Read-only**
+        - `capacity_type` (String) **Read-only**\
             Capacity type (ON_DEMAND or SPOT)
-        - `desired_size` (Number) **Read-only**
+        - `desired_size` (Number) **Read-only**\
             Desired number of instances
-        - `disk_size` (Number) **Read-only**
+        - `disk_size` (Number) **Read-only**\
             Disk size in GB
-        - `instance_types` (String) **Read-only**
+        - `instance_types` (String) **Read-only**\
             Instance type
-        - `max_size` (Number) **Read-only**
+        - `max_size` (Number) **Read-only**\
             Maximum number of instances
-        - `min_size` (Number) **Read-only**
+        - `min_size` (Number) **Read-only**\
             Minimum number of instances
-    - `fundamental` (Attributes) **Read-only**
+    - `fundamental` (Attributes) **Read-only**\
         Fundamental VM configuration
-        - `capacity_type` (String) **Read-only**
+        - `capacity_type` (String) **Read-only**\
             Capacity type (ON_DEMAND or SPOT)
-        - `desired_size` (Number) **Read-only**
+        - `desired_size` (Number) **Read-only**\
             Desired number of instances
-        - `disk_size` (Number) **Read-only**
+        - `disk_size` (Number) **Read-only**\
             Disk size in GB
-        - `instance_types` (String) **Read-only**
+        - `instance_types` (String) **Read-only**\
             Instance type
-        - `max_size` (Number) **Read-only**
+        - `max_size` (Number) **Read-only**\
             Maximum number of instances
-        - `min_size` (Number) **Read-only**
+        - `min_size` (Number) **Read-only**\
             Minimum number of instances
-    - `index` (Attributes) **Read-only**
+    - `index` (Attributes) **Read-only**\
         Fundamental VM configuration
-        - `capacity_type` (String) **Read-only**
+        - `capacity_type` (String) **Read-only**\
             Capacity type (ON_DEMAND or SPOT)
-        - `desired_size` (Number) **Read-only**
+        - `desired_size` (Number) **Read-only**\
             Desired number of instances
-        - `disk_size` (Number) **Read-only**
+        - `disk_size` (Number) **Read-only**\
             Disk size in GB
-        - `instance_types` (String) **Read-only**
+        - `instance_types` (String) **Read-only**\
             Instance type
-        - `max_size` (Number) **Read-only**
+        - `max_size` (Number) **Read-only**\
             Maximum number of instances
-        - `min_size` (Number) **Read-only**
+        - `min_size` (Number) **Read-only**\
             Minimum number of instances
-    - `search` (Attributes) **Read-only**
+    - `search` (Attributes) **Read-only**\
         Fundamental VM configuration
-        - `capacity_type` (String) **Read-only**
+        - `capacity_type` (String) **Read-only**\
             Capacity type (ON_DEMAND or SPOT)
-        - `desired_size` (Number) **Read-only**
+        - `desired_size` (Number) **Read-only**\
             Desired number of instances
-        - `disk_size` (Number) **Read-only**
+        - `disk_size` (Number) **Read-only**\
             Disk size in GB
-        - `instance_types` (String) **Read-only**
+        - `instance_types` (String) **Read-only**\
             Instance type
-        - `max_size` (Number) **Read-only**
+        - `max_size` (Number) **Read-only**\
             Maximum number of instances
-        - `min_size` (Number) **Read-only**
+        - `min_size` (Number) **Read-only**\
             Minimum number of instances
-- `op_config` (Attributes) **Read-only**
+- `op_config` (Attributes) **Read-only**\
     Operation configuration settings
-    - `agent_image_url` (String) **Read-only**
+    - `agent_image_url` (String) **Read-only**\
         Agent image URL
-    - `token` (String) **Read-only**
+    - `token` (String) **Read-only**\
         Operation token
-    - `tunnel_client_image_url` (String) **Read-only**
+    - `tunnel_client_image_url` (String) **Read-only**\
         Tunnel client image URL. Empty when the data plane uses the legacy combined agent image.
-- `private_link_enabled` (Boolean) **Read-only**
+- `private_link_enabled` (Boolean) **Read-only**\
     Private link enabled
-- `project_id` (String) **Required**
+- `project_id` (String) **Required**\
     The ID of the project
-- `project_name` (String) **Read-only**
+- `project_name` (String) **Read-only**\
     The name of the project
-- `region` (String) **Read-only**
+- `region` (String) **Read-only**\
     AWS region
-- `tiered_node_quota` (Attributes) **Read-only**
+- `tiered_node_quota` (Attributes) **Read-only**\
     Tiered storage node group quota. Null when tiered storage is not enabled.
-    - `capacity_type` (String) **Read-only**
+    - `capacity_type` (String) **Read-only**\
         Capacity type (ON_DEMAND or SPOT)
-    - `desired_size` (Number) **Read-only**
+    - `desired_size` (Number) **Read-only**\
         Desired number of instances
-    - `disk_size` (Number) **Read-only**
+    - `disk_size` (Number) **Read-only**\
         Disk size in GB
-    - `instance_types` (String) **Read-only**
+    - `instance_types` (String) **Read-only**\
         Instance type
-    - `max_size` (Number) **Read-only**
+    - `max_size` (Number) **Read-only**\
         Maximum number of instances
-    - `min_size` (Number) **Read-only**
+    - `min_size` (Number) **Read-only**\
         Minimum number of instances

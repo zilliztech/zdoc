@@ -2,6 +2,7 @@
 title: "zillizcloud_alias (Resource) | Cloud"
 slug: /terraform/resources/zillizcloud_alias
 sidebar_label: "zillizcloud_alias"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -91,11 +92,11 @@ resource "zillizcloud_alias" "myalias" {
 
 ## Schema\{#schema}
 
-- `alias_name` (String) **Required**
+- `alias_name` (String) **Required**\
     The name of the alias.
-- `collection_name` (String) **Required**
+- `collection_name` (String) **Required**\
     The name of the collection to which the alias points.
-- `connect_address` (String) **Required**
+- `connect_address` (String) **Required**\
     The connection address of the target Zilliz Cloud cluster.
     You can obtain this value from the output of the `zillizcloud_cluster` resource, for example:
     `zillizcloud_cluster.example.connect_address`
@@ -103,10 +104,12 @@ resource "zillizcloud_alias" "myalias" {
     **Example:**
     `https://in01-295cd02566647b7.aws-us-east-2.vectordb.zillizcloud.com:19534`
 
-    > **Note:** The address must include the protocol (e.g., `https://`).
-- `db_name` (String) **Required**
+    :::note
+    The address must include the protocol (e.g., `https://`).
+    :::
+- `db_name` (String) **Required**\
     The name of the database containing the alias.
-- `id` (String) **Read-only**
+- `id` (String) **Read-only**\
     The unique identifier for the alias resource.
 
     **Format:**
@@ -117,4 +120,6 @@ resource "zillizcloud_alias" "myalias" {
 
     `/connections/in01-xxx/databases/testdb/aliases/myalias`
 
-    > **Note:** This value is automatically set and should not be manually specified.
+    :::note
+    This value is automatically set and should not be manually specified.
+    :::

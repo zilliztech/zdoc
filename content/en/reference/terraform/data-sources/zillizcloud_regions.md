@@ -2,6 +2,7 @@
 title: "zillizcloud_regions (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_regions
 sidebar_label: "zillizcloud_regions"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -63,17 +64,17 @@ output "azure_output" {
 
 ## Schema\{#schema}
 
-- `cloud_id` (String)
+- `cloud_id` (String)\
     Cloud ID
-- `items` (Attributes List) **Read-only**
+- `items` (Attributes List) **Read-only**\
     List of Cloud Regions
-    - `api_base_url` (String) **Read-only**
+    - `api_base_url` (String) **Read-only**\
         Cloud Region API Base URL. Deprecated: use `domain` instead.
-    - `cloud_id` (String) **Read-only**
+    - `cloud_id` (String) **Read-only**\
         Cloud Region Identifier
-    - `domain` (String) **Read-only**
+    - `domain` (String) **Read-only**\
         Cloud Region control API domain
-    - `region_id` (String) **Read-only**
+    - `region_id` (String) **Read-only**\
         Cloud Region Id
-    - `supported_cluster_types` (List of String) **Read-only**
+    - `supported_cluster_types` (List of String) **Read-only**\
         Supported cluster types in this region

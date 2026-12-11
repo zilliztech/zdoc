@@ -2,6 +2,7 @@
 title: "zillizcloud_cloud_providers (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_cloud_providers
 sidebar_label: "zillizcloud_cloud_providers"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -38,9 +39,9 @@ output "ouput" {
 
 ## Schema\{#schema}
 
-- `cloud_providers` (Attributes List) **Read-only**
+- `cloud_providers` (Attributes List) **Read-only**\
     List of Cloud Providers
-    - `cloud_id` (String) **Read-only**
+    - `cloud_id` (String) **Read-only**\
         Cloud Provider Identifier
-    - `description` (String) **Read-only**
+    - `description` (String) **Read-only**\
         Cloud Provider Description

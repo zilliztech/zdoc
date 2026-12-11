@@ -2,6 +2,7 @@
 title: "zillizcloud_cluster_load_balancer_security_groups (Resource) | Cloud"
 slug: /terraform/resources/zillizcloud_cluster_load_balancer_security_groups
 sidebar_label: "zillizcloud_cluster_load_balancer_security_groups"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -69,7 +70,7 @@ output "security_groups" {
 
 ## Schema\{#schema}
 
-- `cluster_id` (String) **Required**
+- `cluster_id` (String) **Required**\
     The ID of the cluster to associate security groups with.
 
     You can obtain this value from the output of the `zillizcloud_cluster` resource, for example:
@@ -78,13 +79,17 @@ output "security_groups" {
     **Example:**
     `in01-1234567890abcdef`
 
-    > **Note:** Changing this value will force recreation of the resource.
-- `id` (String) **Read-only**
+    :::note
+    Changing this value will force recreation of the resource.
+    :::
+- `id` (String) **Read-only**\
     The ID of the cluster load balancer security groups.
-- `security_group_ids` (Set of String) **Required**
+- `security_group_ids` (Set of String) **Required**\
     A set of security group IDs to associate with the load balancer of the cluster.
 
     **Example:**
     `["sg-1234567890abcdef0"]`
 
-    > **Note:** The security groups must exist in the same VPC as the cluster and be accessible to the Zilliz Cloud service.
+    :::note
+    The security groups must exist in the same VPC as the cluster and be accessible to the Zilliz Cloud service.
+    :::

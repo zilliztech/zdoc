@@ -2,6 +2,7 @@
 title: "zillizcloud_backup_policy (Resource) | Cloud"
 slug: /terraform/resources/zillizcloud_backup_policy
 sidebar_label: "zillizcloud_backup_policy"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -63,27 +64,27 @@ resource "zillizcloud_backup_policy" "with_cross_region" {
 
 ## Schema\{#schema}
 
-- `cluster_id` (String) **Required**
+- `cluster_id` (String) **Required**\
     The ID of the cluster to configure the backup policy for.
 
     You can obtain this value from the output of the `zillizcloud_cluster` resource.
-- `cross_region_copies` (Attributes List)
+- `cross_region_copies` (Attributes List)\
     Configuration for cross-region backup copies.
 
     This allows you to replicate backups to other regions for disaster recovery purposes.
-    - `region_id` (String) **Required**
+    - `region_id` (String) **Required**\
         The target region ID for the cross-region backup copy.
 
         Example: `aws-us-west-2`
-    - `retention_days` (Number) **Required**
+    - `retention_days` (Number) **Required**\
         The number of days to retain cross-region backup copies.
 
         **Valid range:** 1-30 days
-- `enabled` (Boolean)
+- `enabled` (Boolean)\
     Whether the backup policy is enabled.
 
     Defaults to `true`.
-- `frequency` (String) **Required**
+- `frequency` (String) **Required**\
     The backup frequency specified as days of the week.
 
     Use a comma-separated list of numbers where 1=Monday through 7=Sunday.
@@ -92,19 +93,19 @@ resource "zillizcloud_backup_policy" "with_cross_region" {
     - `"1,2,3,4,5"` - Backup on weekdays
     - `"1,3,5"` - Backup on Monday, Wednesday, Friday
     - `"7"` - Backup on Sunday only
-- `id` (String) **Read-only**
+- `id` (String) **Read-only**\
     The unique identifier for the backup policy resource.
 
     **Format:** `/clusters/{cluster_id}/backups/policy`
-- `region_id` (String) **Required**
+- `region_id` (String) **Required**\
     The region ID where the cluster is located.
 
     Example: `aws-us-east-1`, `gcp-us-west1`
-- `retention_days` (Number) **Required**
+- `retention_days` (Number) **Required**\
     The number of days to retain backups.
 
     **Valid range:** 1-30 days
-- `start_time` (String) **Required**
+- `start_time` (String) **Required**\
     The time window during which backups can start.
 
     **Format:** `HH:MM-HH:MM` (24-hour format, UTC)

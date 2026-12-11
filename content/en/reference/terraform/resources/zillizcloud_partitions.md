@@ -2,6 +2,7 @@
 title: "zillizcloud_partitions (Resource) | Cloud"
 slug: /terraform/resources/zillizcloud_partitions
 sidebar_label: "zillizcloud_partitions"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -91,9 +92,9 @@ resource "zillizcloud_partitions" "mypartition" {
 
 ## Schema\{#schema}
 
-- `collection_name` (String) **Required**
+- `collection_name` (String) **Required**\
     The name of the collection containing the partition.
-- `connect_address` (String) **Required**
+- `connect_address` (String) **Required**\
     The connection address of the target Zilliz Cloud cluster.
     You can obtain this value from the output of the `zillizcloud_cluster` resource, for example:
     `zillizcloud_cluster.example.connect_address`
@@ -101,10 +102,12 @@ resource "zillizcloud_partitions" "mypartition" {
     **Example:**
     `https://in01-295cd02566647b7.aws-us-east-2.vectordb.zillizcloud.com:19534`
 
-    > **Note:** The address must include the protocol (e.g., `https://`).
-- `db_name` (String) **Required**
+    :::note
+    The address must include the protocol (e.g., `https://`).
+    :::
+- `db_name` (String) **Required**\
     The name of the database containing the partition.
-- `id` (String) **Read-only**
+- `id` (String) **Read-only**\
     The unique identifier for the partition resource.
 
     **Format:**
@@ -113,6 +116,8 @@ resource "zillizcloud_partitions" "mypartition" {
     **Example:**
     `/connections/in01-xxx/databases/testdb/collections/testcollection/partitions/mypartition`
 
-    > **Note:** This value is automatically set and should not be manually specified.
-- `partition_name` (String) **Required**
+    :::note
+    This value is automatically set and should not be manually specified.
+    :::
+- `partition_name` (String) **Required**\
     The name of the partition. (Can be updated in-place)

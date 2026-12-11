@@ -2,6 +2,7 @@
 title: "zillizcloud_service_account_api_key (Resource) | Cloud"
 slug: /terraform/resources/zillizcloud_service_account_api_key
 sidebar_label: "zillizcloud_service_account_api_key"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -44,25 +45,25 @@ output "ingestion_secret" {
 
 ## Schema\{#schema}
 
-- `create_time` (String) **Read-only**
+- `create_time` (String) **Read-only**\
     Creation time in UTC ISO 8601 format.
-- `created_by` (String) **Read-only**
+- `created_by` (String) **Read-only**\
     Creator email or API key ID.
-- `creator_name` (String) **Read-only**
+- `creator_name` (String) **Read-only**\
     Creator display name.
-- `description` (String)
+- `description` (String)\
     Description, up to 255 characters. An empty string clears it.
-- `expire_days` (Number) **Required**
+- `expire_days` (Number) **Required**\
     Validity in 24-hour days from creation, from 1 to 730. Changes replace the key. Imported keys with a non-integer-day or unlimited lifetime require replacement.
-- `expire_time` (String) **Read-only**
+- `expire_time` (String) **Read-only**\
     Expiration time in UTC ISO 8601 format; null for a legacy key without expiration.
-- `id` (String) **Read-only**
+- `id` (String) **Read-only**\
     API key ID.
-- `name` (String) **Required**
+- `name` (String) **Required**\
     Key name, 1–128 characters, without leading or trailing whitespace.
-- `secret` (String) **Read-only**
+- `secret` (String) **Read-only**\
     Secret returned only when creating the key. Unavailable for imported keys.
-- `service_account_id` (String) **Required**
+- `service_account_id` (String) **Required**\
     Owning Service Account ID. Changes replace the key.
 
 ## Import\{#import}

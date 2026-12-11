@@ -2,6 +2,7 @@
 title: "zillizcloud Provider | Cloud"
 slug: /terraform
 sidebar_label: "zillizcloud"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -32,13 +33,13 @@ provider "zillizcloud" {
 
 ## Schema\{#schema}
 
-- `api_key` (String)
+- `api_key` (String)\
     Zilliz Cloud API Key
-- `burst` (Number)
+- `burst` (Number)\
     The maximum burst for throttle. Defaults to 10.
-- `host_address` (String)
+- `host_address` (String)\
     Zilliz Cloud Host Address
-- `qps` (Number)
+- `qps` (Number)\
     The maximum queries per second (QPS) to the Zilliz Cloud API for each resource. Defaults to 10.0.
-- `region_id` (String)
+- `region_id` (String)\
     Zilliz Cloud Region Id

@@ -2,6 +2,7 @@
 title: "zillizcloud_private_endpoints (Data Source) | Cloud"
 slug: /terraform/data-sources/zillizcloud_private_endpoints
 sidebar_label: "zillizcloud_private_endpoints"
+sidebar_class_name: verbatim-label
 beta: false
 added_since: false
 last_modified: false
@@ -29,9 +30,9 @@ output "endpoints" {
 
 ## Schema\{#schema}
 
-- `current_page` (Number)
+- `current_page` (Number)\
     Page number (defaults to 1).
-- `endpoints` (Attributes List) **Read-only**
+- `endpoints` (Attributes List) **Read-only**\
     List of endpoints.
     - `cloud_id` (String) **Read-only**
     - `endpoint_id` (String) **Read-only**
@@ -40,9 +41,9 @@ output "endpoints" {
     - `endpoint_status` (String) **Read-only**
     - `gcp_project_id` (String) **Read-only**
     - `region_id` (String) **Read-only**
-- `page_size` (Number)
+- `page_size` (Number)\
     Page size (1-100, defaults to 10).
-- `project_id` (String) **Required**
+- `project_id` (String) **Required**\
     Project ID.
-- `total_count` (Number) **Read-only**
+- `total_count` (Number) **Read-only**\
     Total count of endpoints.
