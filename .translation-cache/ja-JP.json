@@ -4405,6 +4405,16 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-OperatePrivilegeGroup.md",
       "translatedAt": "2026-12-10T12:45:49.302Z"
     },
+    "content/en/reference/api/go/go/Authentication/Authentication-PrivilegeGroup.md": {
+      "sourceHash": "052ea0c872dab0655e205ef015221aa905ff0e623ef778b27a67d25dc062549e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-PrivilegeGroup.md",
+      "translatedAt": "2026-12-11T05:50:53.315Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-RBACMeta.md": {
+      "sourceHash": "ed84599234afb9e47ec6ff3b5f1d49815a638b5cbb1e3f43f1425418fe293e52",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-RBACMeta.md",
+      "translatedAt": "2026-12-11T05:50:53.315Z"
+    },
     "content/en/reference/api/go/go/Authentication/Authentication-RemovePrivilegesFromGroup.md": {
       "sourceHash": "973a243b90ad4591fd6227595a3d867e3ecfebcce9b792b4f1ee7dec23655406",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-RemovePrivilegesFromGroup.md",
@@ -4434,6 +4444,11 @@
       "sourceHash": "6b13dfec4a9c6760e05ce13488efa432884962ce0f163390c2879a98e5cb72ce",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-RevokeV2.md",
       "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Authentication/Authentication-Role.md": {
+      "sourceHash": "c3601e48cdc3b4507d3a1b161978c3e58349614d2163cb0b51e6d25eb12ed0b5",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Authentication/Authentication-Role.md",
+      "translatedAt": "2026-12-11T05:50:53.315Z"
     },
     "content/en/reference/api/go/go/Authentication/Authentication-UpdatePassword.md": {
       "sourceHash": "93c2abb7030e3418dec137362613da213813775dc74d9988622e658a9156f0cd",
@@ -4479,6 +4494,11 @@
       "sourceHash": "85b83b579485dba978d655269ed06865da74c238b8ec8606450c048c9618c14a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-AddFunctionField.md",
       "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Collection/Collection-Alias.md": {
+      "sourceHash": "958600bb2e10fd584217eb48d4cd8dd07fcf5c4b14d4539a483d78b9116caf70",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Collection/Collection-Alias.md",
+      "translatedAt": "2026-12-11T05:50:53.315Z"
     },
     "content/en/reference/api/go/go/Collection/Collection-AlterAlias.md": {
       "sourceHash": "73fbea87d37312010dc11ac9cf50129618efbd07f92f2cfde55cb5bc4bbb808e",
@@ -4705,6 +4725,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/FileResources/FileResources-RemoveFileResource.md",
       "translatedAt": "2026-12-10T12:45:49.302Z"
     },
+    "content/en/reference/api/go/go/Management/Index/Index-Index.md": {
+      "sourceHash": "b077b5e2e147f69802cb73d7d79bad013cd2873a643400c3ebb3cc2b5cbf69ad",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-Index.md",
+      "translatedAt": "2026-12-11T05:50:53.315Z"
+    },
     "content/en/reference/api/go/go/Management/Index/Index-NewAISAQIndex.md": {
       "sourceHash": "8f3a0120f5993212f4637344829e5b889fff19546f3c7ef4fa137afd480e71a8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Index/Index-NewAISAQIndex.md",
@@ -4885,6 +4910,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-Compact.md",
       "translatedAt": "2026-12-10T12:45:49.302Z"
     },
+    "content/en/reference/api/go/go/Management/Management-CompactionState.md": {
+      "sourceHash": "cb0420755b0978da4173112ffa930b071ee82b997488bf1855b8b58d629101c6",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-CompactionState.md",
+      "translatedAt": "2026-12-11T05:50:53.315Z"
+    },
     "content/en/reference/api/go/go/Management/Management-CreateIndex.md": {
       "sourceHash": "a6e70634123fc3027e3f74d531d5b7c047f09756a2eb5cb0ede12083e5364ebf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-CreateIndex.md",
@@ -4944,6 +4974,11 @@
       "sourceHash": "c22bdb396e09f0088b18f53467607447c954e41bd3de6ffca2e890b7f5a590b1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-LoadPartitions.md",
       "translatedAt": "2026-12-10T12:45:49.302Z"
+    },
+    "content/en/reference/api/go/go/Management/Management-LoadState.md": {
+      "sourceHash": "c82ee8e8444b0f703dd2b5c4228d2ebde47aa5c337593d1d6eba6881cf42dcb4",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Management/Management-LoadState.md",
+      "translatedAt": "2026-12-11T05:50:53.315Z"
     },
     "content/en/reference/api/go/go/Management/Management-MetricType.md": {
       "sourceHash": "d314b35b5524999511e1f0bbbb82d5bf250537ca76df37bad2f5cf9a836aa9ee",
