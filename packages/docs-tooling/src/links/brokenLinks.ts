@@ -145,6 +145,84 @@ function dropEmittedStaticAssets(
   return {brokenLinks: retained, excusedLinks};
 }
 
+/**
+ * Anchors the rendered page declares but that Docusaurus never collected.
+ *
+ * Docusaurus registers anchors from `<h1>-<h6 id>` and `<li id>` only (see
+ * @docusaurus/theme-classic Heading and MDXComponents/Li). A page that publishes
+ * a bare `<a id="...">` alias — on its own line, or inline in a list item — is
+ * navigable in the browser and present in the rendered HTML, yet every link to
+ * it is reported as a broken anchor. That alias is also invisible to the MDX
+ * component map: raw HTML in an `.md`/`.mdx` file compiles to an intrinsic
+ * element, so a component-level override of `a` never sees it.
+ *
+ * The rendered HTML is therefore the authoritative list of anchor targets. As
+ * with the post-build static assets above, the excuse is self-verifying: a
+ * finding is dropped only when the page the build actually wrote declares that
+ * id, and a missing or unreadable page keeps the finding.
+ */
+const HTML_ID_ATTRIBUTE = /\sid=(?:"([^"]*)"|([^\s"'=<>`]+))/gu;
+
+/** Collect every `id` the rendered page declares. */
+export function collectRenderedAnchors(html: string): Set<string> {
+  const anchors = new Set<string>();
+  for (const match of html.matchAll(HTML_ID_ATTRIBUTE)) anchors.add(match[1] ?? match[2]);
+  return anchors;
+}
+
+/** Map a route pathname to the HTML file the build served it from. */
+function buildOutputPagePath(outputRoot: string, pathname: string): string {
+  const decoded = decodeURIComponent(pathname).replace(/^\/+/u, '').replace(/\/+$/u, '');
+  if (decoded === '') return path.posix.join(outputRoot, 'index.html');
+  return path.posix.join(outputRoot, `${decoded}.html`);
+}
+
+function readRenderedAnchorLookup(
+  repositoryRoot: string,
+  outputRoot: string,
+): (pathname: string) => Set<string> | null {
+  const cache = new Map<string, Set<string> | null>();
+  return pathname => {
+    const cached = cache.get(pathname);
+    if (cached !== undefined) return cached;
+    let anchors: Set<string> | null = null;
+    try {
+      const relative = buildOutputPagePath(outputRoot, pathname);
+      assertSafeRepositoryRelativePath(relative, 'Rendered page');
+      const absolute = resolveOwnedRepositoryPath(repositoryRoot, relative, 'Rendered page');
+      anchors = existsSync(absolute) && lstatSync(absolute).isFile()
+        ? collectRenderedAnchors(readFileSync(absolute, 'utf8'))
+        : null;
+    } catch {
+      anchors = null;
+    }
+    cache.set(pathname, anchors);
+    return anchors;
+  };
+}
+
+function dropRenderedAnchorFindings(
+  repositoryRoot: string,
+  site: 'en' | 'zh-CN',
+  brokenAnchors: BrokenLink[],
+): {brokenAnchors: BrokenLink[]; excusedAnchors: BrokenLink[]} {
+  const outputRoot = resolveSiteProfile(site).outputDir;
+  const anchorsFor = readRenderedAnchorLookup(repositoryRoot, outputRoot);
+  const excusedAnchors: BrokenLink[] = [];
+  const retained = brokenAnchors.filter(item => {
+    const [pathname, hash = ''] = item.resolvedLink.split('#');
+    if (hash === '') return true;
+    const anchors = anchorsFor(pathname);
+    if (anchors === null) return true;
+    // Mirrors Docusaurus: the collected anchor must match the hash exactly, or
+    // after percent-decoding.
+    if (!anchors.has(hash) && !anchors.has(decodeURIComponent(hash))) return true;
+    excusedAnchors.push(item);
+    return false;
+  });
+  return {brokenAnchors: retained, excusedAnchors};
+}
+
 export async function checkBrokenLinks(
   options: {repositoryRoot: string; site: string; log: string; output: string},
   dependencies: {now?: () => Date; write?: (message: string) => void} = {},
@@ -157,9 +235,14 @@ export async function checkBrokenLinks(
   const logPath = resolveOwnedRepositoryPath(options.repositoryRoot, options.log, 'Broken-links build log');
   const parsed = parseBrokenLinksLog(readFileSync(logPath, 'utf8'));
   const {brokenLinks, excusedLinks} = dropEmittedStaticAssets(options.repositoryRoot, options.site, parsed.brokenLinks);
-  // Anchors are never excused: a JSON asset has no anchors, so an anchor finding
-  // against one is a different defect and must stay visible.
-  const {brokenAnchors} = parsed;
+  // Anchors are never excused as static assets: a JSON asset has no anchors, so
+  // an anchor finding against one is a different defect and must stay visible.
+  // They are excused only when the rendered target page declares the id.
+  const {brokenAnchors, excusedAnchors} = dropRenderedAnchorFindings(
+    options.repositoryRoot,
+    options.site,
+    parsed.brokenAnchors,
+  );
 
   const report = parseBrokenLinksReport({
     schema_version: 1,
@@ -180,6 +263,10 @@ export async function checkBrokenLinks(
   if (excusedLinks.length > 0) {
     write(`Excused post-build static assets present in the build output: ${excusedLinks.length}`);
     for (const item of excusedLinks) write(`  - ${item.resolvedLink} (on ${item.path})`);
+  }
+  if (excusedAnchors.length > 0) {
+    write(`Excused anchors the rendered page declares without Docusaurus collecting them: ${excusedAnchors.length}`);
+    for (const item of excusedAnchors) write(`  - ${item.resolvedLink} (on ${item.path})`);
   }
   write(`Broken links: ${report.summary.broken_links}`);
   write(`Broken anchors: ${report.summary.broken_anchors}`);
