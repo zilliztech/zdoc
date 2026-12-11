@@ -66,6 +66,11 @@ const MDXComponents = {
   // MDXAnchor wraps the theme `<a>` so bare <a id> aliases register as anchors
   // for Docusaurus's build-time broken-anchor report (see MDXAnchor.tsx).
   a: MDXAnchor,
+  // MDX compiles a lower-case JSX name to the literal element and never consults
+  // this map, so an authored `<a id="...">` alias cannot reach MDXAnchor above.
+  // The remarkRegisterBareAnchors policy renames those elements to `AnchorAlias`,
+  // which resolves here. Both keys stay: lower-case `<a href>` links arrive as `a`.
+  AnchorAlias: MDXAnchor,
   pre: Object.assign(MDXPre, {mdxTag: 'pre'}),
   ul: MDXUl,
   li: MDXLi,
