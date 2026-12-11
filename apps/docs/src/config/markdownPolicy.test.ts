@@ -6,6 +6,7 @@ import {
   rehypeWrapTables,
   remarkDedupeHeadingAnchors,
   remarkMathFix,
+  remarkRegisterBareAnchors,
   remarkRewriteDocLinks,
   remarkStripEmptyHeadingAnchors,
   remarkStripHeadingZeroWidthChars,
@@ -92,6 +93,7 @@ describe('heading zero-width normalization policy', () => {
         remarkStripHeadingZeroWidthChars,
         remarkStripEmptyHeadingAnchors,
         remarkDedupeHeadingAnchors,
+        remarkRegisterBareAnchors,
       ]);
     }
   });
@@ -477,5 +479,45 @@ describe('doc-links Markdown policy', () => {
     remarkRewriteDocLinks({site: 'en'})(tree, {path: '/repo/content/en/guides/quick-start.md'});
 
     expect(tree.children[0].url).toBe('/docs/limits');
+  });
+});
+
+describe('bare anchor registration policy', () => {
+  it('renames authored <a id> aliases to AnchorAlias but leaves plain links alone', () => {
+    const tree = {
+      type: 'root',
+      children: [
+        {type: 'mdxJsxFlowElement', name: 'a', attributes: [{type: 'mdxJsxAttribute', name: 'id', value: 'Compatibility-reference'}], children: []},
+        {type: 'mdxJsxTextElement', name: 'a', attributes: [{type: 'mdxJsxAttribute', name: 'id', value: 'in-table'}], children: []},
+        {type: 'mdxJsxTextElement', name: 'a', attributes: [{type: 'mdxJsxAttribute', name: 'href', value: '/docs/foo'}], children: []},
+        {type: 'mdxJsxFlowElement', name: 'details', attributes: [{type: 'mdxJsxAttribute', name: 'id', value: 'filters'}], children: []},
+      ],
+    };
+
+    remarkRegisterBareAnchors()(tree);
+
+    expect(tree.children.map(node => node.name)).toEqual(['AnchorAlias', 'AnchorAlias', 'a', 'details']);
+  });
+
+  it('makes authored aliases resolve through the component provider, end to end', async () => {
+    // MDX 2 compiles a lower-case JSX name to the literal element, so an
+    // `<a id>` alias written in content never reaches the `a` component in the
+    // MDXComponents map; only a capitalised name is looked up on
+    // _provideComponents(), which is where MDXAnchor registers the anchor.
+    const policy = resolveMarkdownPolicy({remarkPlugins: [], rehypePlugins: []}, 'en');
+    const compileSource = async (source: string) => String(await compile(source, {
+      remarkPlugins: [...policy.beforeDefaultRemarkPlugins, ...policy.remarkPlugins],
+      rehypePlugins: policy.rehypePlugins,
+      providerImportSource: '@mdx-js/react',
+    }));
+
+    const alias = await compileSource('text\n\n<a id="Compatibility-reference"></a>\n\nmore\n');
+    expect(alias).toContain('_jsx(AnchorAlias');
+    expect(alias).toContain('"Compatibility-reference"');
+    // The lower-case element would render as a literal anchor and collect nothing.
+    expect(alias).not.toContain('_jsx("a"');
+
+    const link = await compileSource('[Compatibility reference](./json-indexing#compatibility-reference)\n');
+    expect(link).toContain('_jsx(_components.a');
   });
 });
