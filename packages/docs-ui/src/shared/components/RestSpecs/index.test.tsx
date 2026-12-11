@@ -614,6 +614,57 @@ describe('RestSpecs default-value row', () => {
   });
 });
 
+describe('RestSpecs enum dropdown values', () => {
+  const renderResponseEnums = (properties: Record<string, unknown>) => {
+    const specs = {
+      summary: 'List Cluster Version Options',
+      description: 'Lists eligible Milvus major versions and channels.',
+      parameters: [],
+      responses: {
+        '200': {
+          description: 'OK',
+          content: {
+            'application/json': {
+              schema: {type: 'object', properties},
+              example: {code: 0},
+            },
+          },
+        },
+      },
+    };
+
+    return render(<RestSpecs specs={specs} endpoint="/v2/clusters/versions" method="get" target="zilliz" lang="en-US" />).container;
+  };
+
+  it('renders a numeric 0 enum value as a select option', () => {
+    // The list-cluster-version-options response `code` ships `enum: [0]`;
+    // the markdown renderer's falsy collapse used to empty this select.
+    const container = renderResponseEnums({
+      code: {type: 'integer', format: 'int32', enum: [0], description: 'The response code.'},
+    });
+
+    const select = container.querySelector('select') as HTMLSelectElement;
+    expect(select).not.toBeNull();
+    const options = Array.from(select.querySelectorAll('option'));
+    expect(options).toHaveLength(1);
+    expect(options[0].value).toBe('0\n');
+    expect(options[0].textContent).toBe('0\n');
+    // The numeric value is selected like any string enum; the trailing
+    // newline rides the shared markdown pipeline (pinned by the sibling test).
+    expect(select.value).toBe('0\n');
+  });
+
+  it('keeps string enum values rendering as before', () => {
+    const container = renderResponseEnums({
+      channel: {type: 'string', enum: ['GA', 'PUBLIC_PREVIEW'], description: 'The channel.'},
+    });
+
+    const options = Array.from((container.querySelector('select') as HTMLSelectElement).querySelectorAll('option'));
+    expect(options.map(option => option.value)).toEqual(['GA\n', 'PUBLIC_PREVIEW\n']);
+    expect(options.map(option => option.textContent)).toEqual(['GA\n', 'PUBLIC_PREVIEW\n']);
+  });
+});
+
 describe('RestSpecs op-level request examples', () => {
   const baseSpecs = {
     summary: 'List Cluster Version Options',

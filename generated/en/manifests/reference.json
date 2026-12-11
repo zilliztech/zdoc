@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "9b92e223111605de33e96aa67a1df42b6096caa9",
+  "sourceCommit": "62ff25ffa2352952eb5bc904f5faed85fe25cb75",
   "records": [
     {
       "manual": "cli",
@@ -6735,7 +6735,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/create-dedicated-cluster-v2.mdx",
-      "sourceHash": "8eacded4dd839ef24e3c13d054e09e90374653330294a94ab1492d8e5f219274"
+      "sourceHash": "06c5646220cd62ff019d457ae88e8ef5eb7ec6ce8adfc025a782775849359bef"
     },
     {
       "manual": "rest",
