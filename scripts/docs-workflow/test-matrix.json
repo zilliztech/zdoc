@@ -2404,6 +2404,30 @@
         "git diff --check"
       ],
       "reason": "Terraform reference fragments are the source truth for the generated English provider/resource/data-source pages; the contract gate validates the four schemas, inventory, generator, derivation manifest, and the schema-parity gate against the pinned release skeleton, so a fragment or skeleton change cannot silently drift from the upstream provider schema (generated pages and sidebar are dev-owned publication state until the first fetch, per the rust/cpp/go onboarding precedent)."
+    },
+    {
+      "id": "terraform-upstream-watchdog",
+      "paths": [
+        "packages/docs-tooling/src/reference/terraform/upstream/**",
+        "packages/docs-tooling/src/reference/terraform/scripts/schema-projection.mjs",
+        "scripts/terraform-upstream/**",
+        "scripts/verify-terraform-schema-parity.mjs",
+        ".github/workflows/terraform-upstream-drift-watchdog.yml"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRelease.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/upstream/verifyTerraformSkeleton.test.js",
+        "node --test scripts/terraform-upstream/drift-watchdog.test.js",
+        "node --test scripts/terraform-upstream/watchdog-workflow.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:terraform-upstream",
+        "pnpm test:terraform-publication-contract",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The Terraform upstream lane is the read-only release watchdog plus the pinned-schema extraction adapter (design 13 section 4 P1, design 14 section 2.3): tag resolution against the public provider repository, checksum-anchored release download, offline dev_overrides schema extraction, and the skeleton reproducibility gate. Changes here cannot silently drift the committed skeleton from its pin, and the lane registers in common/upstream/lanes.js only at P2 once the refresh workflow exists."
     }
   ]
 }
