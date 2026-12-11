@@ -40,6 +40,40 @@ it('matches the actual Feishu slug helper on all pilot headings and plain specia
     expect(cloudAnchor(text), text).toBe(writer.__heading_slug(text))
   }
 })
+it('strips visibility tags and version scopes instead of leaking the pipe into the slug', () => {
+  // A heading annotation ("| PUBLIC", "| Milvus 3.0.7") is not part of the text.
+  // Left in, slugify turns the "|" separator into "or", so the emitted anchor
+  // read `...-or-public` / `...-or-milvus-307` and every inbound link to the
+  // plain heading was reported as a broken anchor.
+  for (const [text, expected] of [
+    ['Bitwise operators | PUBLIC', 'bitwise-operators'],
+    ['Add a Function and its generated vector field | PUBLIC', 'add-a-function-and-its-generated-vector-field'],
+    ['Use a StructArray field in an external collection | Milvus 3.0.7', 'use-a-structarray-field-in-an-external-collection'],
+    // Without a recognised suffix the pipe stays literal heading content.
+    ['Public API | Notes', 'public-api-or-notes'],
+  ] as const) {
+    expect(cloudAnchor(text), text).toBe(expected)
+  }
+})
+it('keeps the Cloud slug and the Feishu slug helper in step for annotated headings', () => {
+  // Both implementations carry the same alternation; fixing one alone makes the
+  // generated {#id} disagree with the anchor the report resolves against.
+  for (const text of [
+    'Bitwise operators | PUBLIC',
+    'Add a Function and its generated vector field | PUBLIC',
+    'Use a StructArray field in an external collection | Milvus 3.0.7',
+    'Some heading | PRIVATE',
+    'Some heading | ON REQUEST',
+  ]) {
+    expect(cloudAnchor(text), text).toBe(writer.__heading_slug(text))
+  }
+})
+it('resolves a link to an annotated heading through its clean anchor', () => {
+  const markdown = '# T\n\n## Bitwise operators | PUBLIC\n\n[bitwise](#Bitwise-operators--PUBLIC)'
+  expect(collectHeadings(markdown).map(h => h.cloud)).toEqual(['t', 'bitwise-operators'])
+  expect(rewriteLinksAndImages(input(markdown)))
+    .toHaveProperty('markdown', markdown.replace('[bitwise](#Bitwise-operators--PUBLIC)', '[bitwise](#bitwise-operators)'))
+})
 it('extracts visible text while preserving operators, code contents and link labels', () => {
   expect(headingText('**Bold** and *emphasis* ~~old~~ `x < y` [label](page.md) <b>HTML</b> &amp; text'))
     .toBe('Bold and emphasis old x < y label HTML & text')

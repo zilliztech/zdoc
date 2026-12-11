@@ -2514,9 +2514,15 @@ class larkDocWriter {
     }
 
     __clean_heading_title_for_slug(content) {
+        // Kept in step with CLOUD_HEADING_VISIBILITY_SUFFIX in
+        // docs-tooling/src/shared-docs/core/links/anchors.ts: the two slug
+        // implementations are asserted equal, so the alternation must match.
+        // A heading may carry a visibility tag ("| PUBLIC") or a version scope
+        // ("| Milvus 3.0.7"); leaving either in puts "or" into the slug where
+        // the "|" separator was.
         return String(content || '')
             .replace(/\\?\{#[^}]+}/g, '')
-            .replace(/\s*\|\s*(PRIVATE|ONDEMAND|ON REQUEST|BYOC|CLOUD)\s*$/i, '')
+            .replace(/\s*\|\s*(?:(?:PUBLIC|PRIVATE|ONDEMAND|ON REQUEST|BYOC|CLOUD)|Milvus\s+\d+(?:\.\d+)*[^|]*?)\s*$/i, '')
             .trim()
     }
 
