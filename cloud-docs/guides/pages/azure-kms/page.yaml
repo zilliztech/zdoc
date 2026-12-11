@@ -2,6 +2,8 @@ schema_version: 1
 publish:
   - manual: guides
     path: tutorials/management/cmek/azure-kms
+  - manual: guides-byoc
+    path: tutorials/management/cmek/azure-kms
 metadata:
   deprecate_since: false
 legacy_feishu:
