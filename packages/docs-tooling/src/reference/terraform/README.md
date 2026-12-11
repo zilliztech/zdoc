@@ -6,7 +6,7 @@ This is the Terraform lane of design 13: the same architecture as the REST and
 CLI references (fragments + generator + pin + parity/drift gates), with the
 provider schema as the capability truth.
 
-## Status (2026-12-10)
+## Status (2026-12-11)
 
 - **P0 landed:** pinned release, 47 page fragments, generator, manual registry
   wiring, schema-parity gate, publication contract tests, sync-candidate and
@@ -17,8 +17,24 @@ provider schema as the capability truth.
   publishes them, and the sync candidate regenerates them from the committed
   fragments from then on. Reviewers reproduce the full page set locally with
   the generation command below.
-- **Not started:** the P1 release watchdog and schema-extraction refresh lane,
-  P2 production switch, P3 narrative completion, UAT3 L0/L1/L2.
+- **P1 landed (2026-12-11):** the read-only upstream loop —
+  `.github/workflows/terraform-upstream-drift-watchdog.yml` runs daily
+  (`31 5 * * *`, disjoint from REST `17 4` and CLI `43 4`). The scan compares
+  the latest **stable** release against the pin (D10: release candidates are
+  report info only); an `always()` reproducibility gate then re-extracts the
+  pinned schema offline — checksum-anchored download of the SHA256SUMS asset
+  and the platform zip, `terraform providers schema -json` through a
+  dev_overrides config (D9: the CLI is lane toolchain, never build chain) —
+  and requires the committed skeleton to match byte-for-byte. Drift exits 0
+  and rides the report artifact + step summary (design 14 §3.3). The lane is
+  deliberately **not** registered in `common/upstream/lanes.js` yet: design 14
+  §5 onboards a lane with both workflows, so registration plus the refresh
+  workflow, dispatch judgment and kill switch land at P2. First real-run
+  evidence (2026-12-11): scan `no-drift` (pin = latest stable,
+  `v0.6.47-rc1` correctly info-only) and the full extraction verified the
+  committed skeleton against the pinned `darwin_arm64` release.
+- **Not started:** P2 refresh workflow + production switch, P3 narrative
+  completion, UAT3 L0/L1/L2.
 - **English only at P0.** The zh-CN generation path is implemented and tested
   (i18n overlay + derivation manifest), but no zh source or publication is
   registered yet. There are 403 unique schema descriptions (~27k characters,
@@ -173,8 +189,19 @@ node -e "require('./packages/docs-tooling/src/reference/terraform/terraformGen')
 # Gate the fragments against the pinned skeleton (optionally re-derive it)
 node scripts/verify-terraform-schema-parity.mjs [--schema <providers schema -json>]
 
+# Read-only upstream loop (design 13 P1): release scan + pinned-schema
+# reproducibility gate. The gate downloads the pinned release (~30 MB), needs
+# the terraform CLI (D9), and writes evidence into the --out directory.
+node scripts/terraform-upstream/drift-watchdog.js --out tmp/terraform-upstream-watchdog
+node packages/docs-tooling/src/reference/terraform/upstream/verifyTerraformSkeleton.js \
+  --lock packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json \
+  --out tmp/terraform-upstream-watchdog
+
 # P0 contract suite
 pnpm test:terraform-publication-contract
+
+# P1 upstream suite
+pnpm test:terraform-upstream
 ```
 
 The fetch/publish pipeline calls the same generator through
