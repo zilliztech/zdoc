@@ -306,7 +306,7 @@ To match `%`, `_`, or `\` literally, escape the character with a backslash (`\`)
 
 Raw string literals, written as `r"..."` or `r'...'`, keep backslashes verbatim in Zilliz Cloud filter expressions. They are recommended for `LIKE` and regex patterns that contain backslashes. Without a raw string, ordinary string literals still process escape sequences before the pattern is evaluated, so more backslashes may be required.
 
-## Use regex | PUBLIC\{#use-regex-or-public}
+## Use regex | PUBLIC\{#use-regex}
 
 Regex supports character classes, repetition, alternation, anchors, and case-insensitive matching. The right operand of `=~` or `!~` must be a string literal:
 

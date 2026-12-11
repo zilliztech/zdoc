@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "azure-kms",
-  "master_sha": "33f5db6569fd540483e965364e69624b6920e409",
-  "dev_commit": "9cf8bf67708f0253e2914346529736b878fabd81",
+  "master_sha": "d63bf4bafb3c68ed9a1f88405ded87bee82cda7d",
+  "dev_commit": "7b26534ef01a9d48372fa3eacad6a97c18aa501b",
   "channel": null,
   "source_sha256": "87a354b71d38e18b31bd04ea037975b1e654165317db9a2cd2662cc06d1cbe05",
   "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
@@ -14,6 +14,15 @@
       "channels": {
         "current_sha256": "d1666bebc150356393323a748a567c2a5a1b39551914d6bed69f5c03ed4cc789",
         "next_sha256": "d1666bebc150356393323a748a567c2a5a1b39551914d6bed69f5c03ed4cc789"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/cmek/azure-kms.md",
+      "sha256": "f8a9027f8617166337c16940594366bbc0432591c74cb6e92121727e1614ab15",
+      "channels": {
+        "current_sha256": "f1508ce24e83c8506edb02cc3f576c54e78f32465c848772495bc01d6f858df7",
+        "next_sha256": "f1508ce24e83c8506edb02cc3f576c54e78f32465c848772495bc01d6f858df7"
       }
     }
   ],

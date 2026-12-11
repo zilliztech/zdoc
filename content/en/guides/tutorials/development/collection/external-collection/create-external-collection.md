@@ -365,7 +365,7 @@ export schema="{
 
 <Admonition type="info" icon="📘" title="Notes">
 
-- In addition to top-level fields, an external collection can include StructArray fields whose elements are read from a Struct or list-of-Structs column in the external data source. For details, see [Use a StructArray field in an external collection](./create-struct-array#use-a-structarray-field-in-an-external-collection-or-milvus-307).
+- In addition to top-level fields, an external collection can include StructArray fields whose elements are read from a Struct or list-of-Structs column in the external data source. For details, see [Use a StructArray field in an external collection](./create-struct-array#use-a-structarray-field-in-an-external-collection).
 - The dynamic field is available only in external collections that use the `milvus-table` format, where the hidden `$meta` column is supplied by the source snapshot. Enabling the dynamic field in an external collection with any other format fails. For details, see [Enable Dynamic Field](./enable-dynamic-field).
 
 </Admonition>

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "33f5db6569fd540483e965364e69624b6920e409",
-  "dev_baseline_commit": "c9d832352268b75d974ee10834eac7af9fbef29d",
+  "master_commit": "d63bf4bafb3c68ed9a1f88405ded87bee82cda7d",
+  "dev_baseline_commit": "7b26534ef01a9d48372fa3eacad6a97c18aa501b",
   "cache_eligible": true,
   "pages": [
     {
@@ -49,9 +49,14 @@
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/cmek/azure-kms.md",
           "sha256": "2ef6d5dc31f16c712ad6ea46451d6a1790e7cfd423c7b859ee466b7d86686efd"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/cmek/azure-kms.md",
+          "sha256": "f8a9027f8617166337c16940594366bbc0432591c74cb6e92121727e1614ab15"
         }
       ],
-      "inputs_sha256": "2e42edd63d03d07d2981a86331b78cfc0f635945eb87644828153e25340e6a69"
+      "inputs_sha256": "f28ba127563c7b0a4ebc1d6e49dca89331192840175e581944ca5f85fa86248f"
     },
     {
       "page_url": "tutorials/management/cmek/cmek",

@@ -1583,7 +1583,7 @@ zilliz vector search \
 
 </Tabs>
 
-## Sort Search Results by Scalar Fields | PUBLIC\{#sort-search-results-by-scalar-fields-or-public}
+## Sort Search Results by Scalar Fields | PUBLIC\{#sort-search-results-by-scalar-fields}
 
 By default, Zilliz Cloud orders search results by their similarity score to the query vector. If you want the returned entities to follow a scalar field order, add `order_by_fields` to the search request.
 

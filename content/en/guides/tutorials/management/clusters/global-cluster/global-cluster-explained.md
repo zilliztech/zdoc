@@ -142,3 +142,9 @@ Discarded clusters in the recycle bin after a [failover](./switchover-and-failov
 
     - Customer-managed encryption key ([CMEK](/docs/cmek)) is not supported for a global cluster. If a cluster has CMEK enabled, it cannot be converted to a global cluster.
 
+    <NextChannel action="include">
+
+    - Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
+
+    </NextChannel>
+

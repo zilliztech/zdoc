@@ -126,6 +126,10 @@
         {
           "manual": "guides",
           "path": "tutorials/management/cmek/azure-kms"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/cmek/azure-kms"
         }
       ]
     },

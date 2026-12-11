@@ -30,6 +30,12 @@ Instead of managing snapshots programmatically using SDKs, you can also manage t
 
 This feature is available only for Dedicated clusters.
 
+<NextChannel action="include">
+
+Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
+
+</NextChannel>
+
 </Admonition>
 
 ## Create a snapshot\{#create-a-snapshot}

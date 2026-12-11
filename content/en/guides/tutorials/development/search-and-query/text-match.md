@@ -744,7 +744,7 @@ zilliz collection query --collection-name my_collection --filter "not TEXT_MATCH
 
 </Tabs>
 
-### TEXT_MATCH_FUZZY expression syntax | PUBLIC\{#textmatchfuzzy-expression-syntax-or-public}
+### TEXT_MATCH_FUZZY expression syntax | PUBLIC\{#textmatchfuzzy-expression-syntax}
 
 Use `TEXT_MATCH_FUZZY` to tolerate spelling differences between query tokens and indexed tokens. Zilliz Cloud analyzes the query text with the field's analyzer and applies fuzzy matching to each resulting token. If the query produces multiple tokens, the expression matches an entity when any token satisfies the configured edit distance.
 

@@ -932,7 +932,7 @@ Arithmetic operators only support expressions involving a **single field and a c
 
 </Admonition>
 
-## Bitwise operators | PUBLIC\{#bitwise-operators-or-public}
+## Bitwise operators | PUBLIC\{#bitwise-operators}
 
 Bitwise operators are useful when an integer field encodes multiple flags, such as permissions, feature flags, or status bits. You can use these operators in filter expressions to check, combine, or compare individual bits in an integer value.
 

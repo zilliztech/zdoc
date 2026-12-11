@@ -203,7 +203,13 @@ If you need to convert an existing cluster to a [global cluster](./global-cluste
 
 <Admonition type="info" title="Note">
 
-Global clusters are compatible with Milvus 3.0.x.
+- Global clusters are compatible with Milvus 3.0.x.
+
+<NextChannel action="include">
+
+- Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
+
+</NextChannel>
 
 </Admonition>
 

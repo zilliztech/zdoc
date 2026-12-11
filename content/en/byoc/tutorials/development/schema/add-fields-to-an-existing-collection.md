@@ -86,13 +86,13 @@ Choose the workflow based on whether you are adding a user-defined field or a Fu
 
 - [Add user-defined scalar fields](#add-user-defined-scalar-fields) when you need new metadata for filtering, query output, or application logic.
 
-- [Add StructArray fields](#add-structarray-fields-or-public) when you need an array field whose elements share the same Struct schema.
+- [Add StructArray fields](#add-structarray-fields) when you need an array field whose elements share the same Struct schema.
 
 - [Add user-defined vector fields](#add-user-defined-vector-fields) when your application generates embeddings and writes vector values to Zilliz Cloud.
 
-- [Add a Function and its generated vector field](#add-a-function-and-its-generated-vector-field-or-public) when Zilliz Cloud should generate vector values from existing fields, such as BM25 sparse vectors or MinHash signatures from text.
+- [Add a Function and its generated vector field](#add-a-function-and-its-generated-vector-field) when Zilliz Cloud should generate vector values from existing fields, such as BM25 sparse vectors or MinHash signatures from text.
 
-- [Add a sub-field to an existing StructArray field](#add-a-sub-field-to-an-existing-structarray-field-or-public) when existing Struct elements need a new attribute. Supported on Dedicated Clusters compatible with Milvus v3.0.x; not yet available on On-Demand Clusters.
+- [Add a sub-field to an existing StructArray field](#add-a-sub-field-to-an-existing-structarray-field) when existing Struct elements need a new attribute. Supported on Dedicated Clusters compatible with Milvus v3.0.x; not yet available on On-Demand Clusters.
 
 In all cases, the new field name must not already exist in the collection, and the total number of fields cannot exceed the Zilliz Cloud field-count limit. For details, refer to [Zilliz Cloud Limits](./limits).
 
@@ -474,7 +474,7 @@ After the field is added, entities that already existed in the collection return
 <a id="add-structarray-fields-milvus-300"></a>
 <a id="add-structarray-fields--milvus-300"></a>
 
-### Add StructArray fields | PUBLIC\{#add-structarray-fields-or-public}
+### Add StructArray fields | PUBLIC\{#add-structarray-fields}
 
 Use `add_collection_struct_field()` to add a StructArray field that accepts arrays of Struct elements. To add a StructArray field, do as follows:
 
@@ -716,7 +716,7 @@ After the StructArray field is added, entities that already exist in the collect
 <a id="add-a-sub-field-to-an-existing-structarray-field-milvus-306"></a>
 <a id="add-a-sub-field-to-an-existing-structarray-field--milvus-306"></a>
 
-### Add a sub-field to an existing StructArray field | PUBLIC\{#add-a-sub-field-to-an-existing-structarray-field-or-public}
+### Add a sub-field to an existing StructArray field | PUBLIC\{#add-a-sub-field-to-an-existing-structarray-field}
 
 Use `add_collection_field()` with the sub-field path as the field name to add a sub-field to a StructArray field that already holds data. This workflow is supported on Dedicated Clusters compatible with Milvus v3.0.x; it is not yet available on On-Demand Clusters. To add a sub-field, do as follows:
 
@@ -1116,7 +1116,7 @@ Existing entities have `NULL` for `embedding_v2` and are skipped when you search
 <a id="add-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="add-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Add a Function and its generated vector field | PUBLIC\{#add-a-function-and-its-generated-vector-field-or-public}
+### Add a Function and its generated vector field | PUBLIC\{#add-a-function-and-its-generated-vector-field}
 
 Use this workflow when Zilliz Cloud should generate a new vector field from data already stored in an existing collection. The operation adds three related schema elements:
 
@@ -1371,7 +1371,7 @@ You can remove user-defined fields directly when they are no longer part of your
 <a id="drop-user-defined-fields-milvus-30x"></a>
 <a id="drop-user-defined-fields--milvus-30x"></a>
 
-### Drop user-defined fields | PUBLIC\{#drop-user-defined-fields-or-public}
+### Drop user-defined fields | PUBLIC\{#drop-user-defined-fields}
 
 Use `drop_collection_field()` to remove a user-defined scalar, vector, or StructArray field that is no longer part of your collection model.
 
@@ -1672,7 +1672,7 @@ If `image_vector` is the last vector field in the collection, the drop operation
 <a id="drop-a-structarray-sub-field-milvus-306"></a>
 <a id="drop-a-structarray-sub-field--milvus-306"></a>
 
-### Drop a StructArray sub-field | PUBLIC\{#drop-a-structarray-sub-field-or-public}
+### Drop a StructArray sub-field | PUBLIC\{#drop-a-structarray-sub-field}
 
 On Dedicated Clusters compatible with Milvus v3.0.x, you can drop an individual sub-field from a StructArray field with `drop_collection_field()` by passing the sub-field path; this capability is not yet available on On-Demand Clusters. Zilliz Cloud removes the sub-field from the schema together with its index; its data is reclaimed as described in [When is storage space reclaimed after dropping a field?](#when-is-storage-space-reclaimed-after-dropping-a-field).
 
@@ -1754,7 +1754,7 @@ Dropping a sub-field while queries are still running against it can fail transie
 <a id="drop-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="drop-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Drop a Function and its generated vector field | PUBLIC\{#drop-a-function-and-its-generated-vector-field-or-public}
+### Drop a Function and its generated vector field | PUBLIC\{#drop-a-function-and-its-generated-vector-field}
 
 Use this operation when you no longer need a Function or its generated vector field, such as a BM25 Function and its generated sparse vector field.
 
