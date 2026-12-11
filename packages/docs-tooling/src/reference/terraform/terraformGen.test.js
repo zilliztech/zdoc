@@ -68,12 +68,17 @@ test('provider page carries the landing contract and optional schema', () => {
   const page = fs.readFileSync(path.join(root, 'content/en/reference/terraform/index.md'), 'utf8')
   assert.match(page, /^---\ntitle: "zillizcloud Provider \| Cloud"\nslug: \/terraform\n/)
   assert.match(page, /sidebar_label: "zillizcloud"\n/)
+  // Provider identifiers must render verbatim in the sidebar: the global
+  // capitalize rules turn `zillizcloud` into `Zillizcloud` without this opt-out.
+  assert.match(page, /sidebar_class_name: verbatim-label\n/)
   assert.match(page, /added_since: false\n/)
   assert.match(page, /displayed_sidebar: terraformSidebar\n/)
   assert.match(page, /# zillizcloud Provider\n/)
   assert.match(page, /## Example Usage\\\{#example-usage\}/)
   assert.match(page, /## Schema\\\{#schema\}/)
-  assert.match(page, /- `api_key` \(String\)\n    Zilliz Cloud API Key/)
+  // The trailing backslash is a hard line break: without it Docusaurus renders
+  // the description's first line back into the row as a soft-break space.
+  assert.match(page, /- `api_key` \(String\)\\\n    Zilliz Cloud API Key/)
   // Optional is the unmarked default: no marker, no Sensitive/Deprecated tags.
   assert.doesNotMatch(page, /\*\*(Required|Read-only)\*\*/)
   assert.doesNotMatch(page, /Sensitive/)
@@ -86,12 +91,13 @@ test('resource page renders example, indented schema tree and import sections', 
   assert.match(page, /```terraform\nterraform \{/)
   // Single merged list: Required / Read-only inline markers, children indented
   // one level (four spaces) under their parent, no Nested Schema sections.
-  // Row = name + type + marker; the description is the attribute's child node
-  // on its own indented line; nested attributes indent one level further.
-  assert.match(page, /- `cluster_name` \(String\) \*\*Required\*\*\n    The name of the cluster to be created\. It is a string of no more than 32 characters\./)
-  assert.match(page, /- `connect_address` \(String\) \*\*Read-only\*\*\n    The endpoint used to connect to the cluster\./)
-  assert.match(page, /- `bucket_info` \(Attributes\)\n    Bucket information for the cluster\.[^\n]*\n    - `bucket_name` \(String\) \*\*Required\*\*\n        The name of the bucket to be used for the cluster\./)
-  assert.match(page, /- `cu_settings` \(Attributes\)\n    Query CU \(computing unit\) scaling configuration[^\n]*\n    - `dynamic_scaling` \(Attributes\)\n        Dynamic scaling configuration[^\n]*\n        - `max` \(Number\)\n            Maximum number of query CUs/)
+  // Row = name + type + marker, closed by a hard break; the description is the
+  // attribute's child node on its own rendered line; nested attributes indent
+  // one level further.
+  assert.match(page, /- `cluster_name` \(String\) \*\*Required\*\*\\\n    The name of the cluster to be created\. It is a string of no more than 32 characters\./)
+  assert.match(page, /- `connect_address` \(String\) \*\*Read-only\*\*\\\n    The endpoint used to connect to the cluster\./)
+  assert.match(page, /- `bucket_info` \(Attributes\)\\\n    Bucket information for the cluster\.[^\n]*\n    - `bucket_name` \(String\) \*\*Required\*\*\\\n        The name of the bucket to be used for the cluster\./)
+  assert.match(page, /- `cu_settings` \(Attributes\)\\\n    Query CU \(computing unit\) scaling configuration[^\n]*\n    - `dynamic_scaling` \(Attributes\)\\\n        Dynamic scaling configuration[^\n]*\n        - `max` \(Number\)\\\n            Maximum number of query CUs/)
   assert.match(page, /- `timeouts` \(Block\)/)
   assert.doesNotMatch(page, /### (Required|Optional|Read-Only)/)
   assert.doesNotMatch(page, /Nested Schema for/)
@@ -203,14 +209,53 @@ test('renderAttributeRows indents one level per nesting depth', () => {
   }]
   const rows = renderAttributeRows(tree, 'en', null, 0)
   assert.equal(rows, [
-    '- `parent` (Attributes)',
+    '- `parent` (Attributes)\\',
     '    Parent prose.',
-    '    - `child` (String)',
+    '    - `child` (String)\\',
     '        Child prose.',
     '        Second line.',
     '    - `deep` (Attributes)',
     '        - `leaf` (String)',
   ].join('\n'))
+})
+
+test('convertCalloutBlockquotes maps note blockquotes to admonitions', () => {
+  const {convertCalloutBlockquotes} = require('./terraformGen')
+  assert.equal(
+    convertCalloutBlockquotes('Prose intro.\n\n> **Note:** The address must include the protocol.'),
+    'Prose intro.\n\n:::note\nThe address must include the protocol.\n:::',
+  )
+  // Sensitive callouts keep their label as the admonition title.
+  assert.equal(
+    convertCalloutBlockquotes('Use a strong password.\n\n> **Sensitive:** This value will not be displayed in logs.'),
+    'Use a strong password.\n\n:::caution[Sensitive]\nThis value will not be displayed in logs.\n:::',
+  )
+  // Continuation lines of the same blockquote stay inside the admonition.
+  assert.equal(
+    convertCalloutBlockquotes('> **Note:** First line.\n> Second line.'),
+    ':::note\nFirst line.\nSecond line.\n:::',
+  )
+  // Any other blockquote shape passes through untouched.
+  assert.equal(
+    convertCalloutBlockquotes('> Quoted prose without a callout label.'),
+    '> Quoted prose without a callout label.',
+  )
+  assert.equal(convertCalloutBlockquotes('No blockquotes at all.'), 'No blockquotes at all.')
+})
+
+test('callout blockquotes render as admonitions inside the schema tree', () => {
+  const root = tempRoot()
+  generateReference({outputRoot: root, locales: ['en'], sidebarLocales: [], toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, writeManifests: false})
+  const alias = fs.readFileSync(path.join(root, 'content/en/reference/terraform/resources/zillizcloud_alias.md'), 'utf8')
+  assert.match(alias, /- `connect_address` \(String\) \*\*Required\*\*\\\n    The connection address[^\n]*\n[^\n]*\n[^\n]*\n\n    \*\*Example:\*\*\n    `https:\/\/in01-295cd02566647b7\.aws-us-east-2\.vectordb\.zillizcloud\.com:19534`\n\n    :::note\n    The address must include the protocol \(e\.g\., `https:\/\/`\)\.\n    :::/)
+  assert.doesNotMatch(alias, /^> \*\*Note:\*\*/m)
+  const user = fs.readFileSync(path.join(root, 'content/en/reference/terraform/resources/zillizcloud_user.md'), 'utf8')
+  assert.match(user, /:::caution\[Sensitive\]\n    This value will not be displayed in logs or Terraform state files\.\n    :::/)
+  // Notes never leak into front matter: summaries stay plain text.
+  for (const file of fs.readdirSync(path.join(root, 'content/en/reference/terraform/resources'))) {
+    const page = fs.readFileSync(path.join(root, 'content/en/reference/terraform/resources', file), 'utf8')
+    assert.doesNotMatch(page.split('\n---\n')[0], /:::/, file)
+  }
 })
 
 test('titles localize the page kind but keep the resource identifier', () => {

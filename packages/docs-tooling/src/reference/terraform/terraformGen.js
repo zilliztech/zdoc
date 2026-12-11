@@ -143,21 +143,59 @@ function attributeMarker(attribute, locale) {
   return ''
 }
 
-// One indented tree per Schema section (2026-12-10 format ruling): every
-// attribute of a level lives in a single alphabetically sorted list. The row
-// carries only the name, type and the inline Required / Read-only marker; the
-// description is the attribute's child node on its own line (indented one
-// level, every line kept inside the item), and nested attributes indent one
-// level under their parent. No Nested Schema sections, no cross-links.
+// Upstream descriptions carry callout paragraphs as blockquotes, e.g.
+// `> **Note:** The address must include the protocol.`. They render as bare
+// blockquotes, so the 2026-12-11 format ruling converts them to Docusaurus
+// admonitions: Note → :::note, Sensitive → :::caution[Sensitive]. The
+// conversion is line-based and only recognizes whole-line blockquote callouts
+// (`> **X:** …` plus `> …` continuation lines); any other blockquote shape is
+// left untouched. Runs before mdxSafeText, so braces inside the callout body
+// are still escaped for MDX.
+const CALLOUT_ADMONITIONS = Object.freeze({
+  Note: 'note',
+  Sensitive: 'caution[Sensitive]',
+})
+
+function convertCalloutBlockquotes(text) {
+  const lines = String(text).split('\n')
+  const output = []
+  for (let index = 0; index < lines.length; index += 1) {
+    const callout = lines[index].match(/^> \*\*(Note|Sensitive):\*\*\s*(.*)$/)
+    if (!callout) {
+      output.push(lines[index])
+      continue
+    }
+    output.push(`:::${CALLOUT_ADMONITIONS[callout[1]]}`)
+    output.push(callout[2])
+    while (index + 1 < lines.length && /^>(?: |$)/.test(lines[index + 1])) {
+      index += 1
+      output.push(lines[index].replace(/^> ?/, ''))
+    }
+    output.push(':::')
+  }
+  return output.join('\n')
+}
+
+// One indented tree per Schema section (2026-12-10 format ruling, amended
+// 2026-12-11): every attribute of a level lives in a single alphabetically
+// sorted list. The row carries only the name, type and the inline Required /
+// Read-only marker; the description is the attribute's child node on its own
+// rendered line — a trailing backslash hard break on the row keeps Docusaurus
+// from collapsing the first description line back into the row as a soft-break
+// space. Every description line stays indented inside the item, and nested
+// attributes indent one level under their parent. No Nested Schema sections,
+// no cross-links.
 function renderAttributeRows(attributes, locale, translations, depth) {
   const indent = '    '.repeat(depth)
   return [...attributes]
     .sort((left, right) => left.name.localeCompare(right.name, 'en'))
     .map(attribute => {
       const marker = attributeMarker(attribute, locale)
-      const parts = [`${indent}- \`${attribute.name}\` (${formatAttributeType(attribute, locale)})${marker ? ` **${marker}**` : ''}`]
-      const description = mdxSafeText(attributeDescription(attribute, locale, translations))
-      if (description && description.trim() !== '') {
+      const description = mdxSafeText(convertCalloutBlockquotes(attributeDescription(attribute, locale, translations)))
+      const hasDescription = description.trim() !== ''
+      const row = `${indent}- \`${attribute.name}\` (${formatAttributeType(attribute, locale)})${marker ? ` **${marker}**` : ''}${hasDescription ? '\\' : ''}`
+      const parts = [row]
+      if (hasDescription) {
         const childIndent = `${indent}    `
         parts.push(description
           .split('\n')
@@ -314,10 +352,12 @@ function generateReference(options) {
 }
 
 module.exports = {
+  CALLOUT_ADMONITIONS,
   MARKER_LABELS,
   SECTION_LABELS,
   TYPE_LABELS,
   attributeMarker,
+  convertCalloutBlockquotes,
   formatAttributeType,
   generateReference,
   renderAttributeRows,
