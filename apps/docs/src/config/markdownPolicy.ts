@@ -166,6 +166,31 @@ export function remarkRewriteDocLinks({site}: {site: SiteId}) {
   };
 }
 
+// MDX 2 compiles a lower-case JSX name to the literal element, so it never
+// consults the provider's component map: `<a id="X"></a>` emitted by the shared
+// pages renders as a plain anchor that the component override in
+// packages/docs-ui/src/shared/theme/MDXComponents (MDXAnchor) can never wrap.
+// Docusaurus itself solves the same limitation by renaming `<details>` to
+// `Details` (@docusaurus/mdx-loader/lib/remark/details). Rename these anchors to
+// `AnchorAlias` so they resolve through _provideComponents() and register with
+// useBrokenLinks().collectAnchor. Docusaurus only collects anchors from
+// headings, `<li id>` and `<details id>`, so without this every link to a
+// legacy bare `<a id>` alias is reported as a broken anchor even though
+// browsers navigate to it (32 en + 4 zh findings in the 2026-12-09 report).
+// Only elements carrying an id are renamed: a lower-case `<a href>` is a plain
+// link and must keep routing through the same map it uses today.
+export function remarkRegisterBareAnchors() {
+  return (tree: AstNode): void => {
+    for (const jsxType of ['mdxJsxFlowElement', 'mdxJsxTextElement'] as const) {
+      visit(tree as never, jsxType, (node: AstNode) => {
+        if (node.name !== 'a') return;
+        const hasId = (node.attributes ?? []).some(attribute => attribute?.name === 'id');
+        if (hasId) node.name = 'AnchorAlias';
+      });
+    }
+  };
+}
+
 // Zero-width characters are invisible paste artifacts from source wikis. When
 // one lands after a hand-written `\{#anchor}`, Docusaurus's explicit-heading
 // -anchor parser no longer sees `}` as the heading text's last character, so
@@ -321,6 +346,7 @@ export function resolveMarkdownPolicy(markdown: DeepReadonly<MarkdownProfile>, s
       remarkStripHeadingZeroWidthChars,
       remarkStripEmptyHeadingAnchors,
       remarkDedupeHeadingAnchors,
+      remarkRegisterBareAnchors,
     ],
     remarkPlugins,
     rehypePlugins,
