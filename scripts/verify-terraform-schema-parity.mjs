@@ -17,11 +17,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import {isDeepStrictEqual} from 'node:util';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 
-import {projectSchema, skeletonFromProjection, stripDescriptions} from '../packages/docs-tooling/src/reference/terraform/scripts/schema-projection.mjs';
+import {firstDifference, projectSchema, skeletonFromProjection, stripDescriptions} from '../packages/docs-tooling/src/reference/terraform/scripts/schema-projection.mjs';
 
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -48,47 +47,6 @@ function parseArgs(argv) {
 
 function fail(code, message) {
   throw new Error(`${code}: ${message}`);
-}
-
-function firstDifference(actual, expected, at = '$') {
-  if (isDeepStrictEqual(actual, expected)) return null;
-  if (Array.isArray(actual) || Array.isArray(expected)) {
-    if (!Array.isArray(actual) || !Array.isArray(expected)) return `${at} (array)`;
-    const named = list => list.every(item => item && typeof item === 'object' && typeof item.name === 'string');
-    if (named(actual) && named(expected)) {
-      const actualByName = new Map(actual.map(item => [item.name, item]));
-      const expectedByName = new Map(expected.map(item => [item.name, item]));
-      const actualNames = [...actualByName.keys()].sort();
-      const expectedNames = [...expectedByName.keys()].sort();
-      if (actualNames.join('\0') !== expectedNames.join('\0')) {
-        return `${at} names (${actualNames.join(',')} != ${expectedNames.join(',')})`;
-      }
-      for (const name of expectedNames) {
-        const difference = firstDifference(actualByName.get(name), expectedByName.get(name), `${at}[${name}]`);
-        if (difference) return difference;
-      }
-      return `${at} (array)`;
-    }
-    if (actual.length !== expected.length) return `${at}.length (${actual.length} != ${expected.length})`;
-    for (let index = 0; index < actual.length; index += 1) {
-      const difference = firstDifference(actual[index], expected[index], `${at}[${index}]`);
-      if (difference) return difference;
-    }
-    return `${at} (array)`;
-  }
-  if (actual && expected && typeof actual === 'object' && typeof expected === 'object') {
-    const actualKeys = Object.keys(actual).sort();
-    const expectedKeys = Object.keys(expected).sort();
-    if (actualKeys.join('\0') !== expectedKeys.join('\0')) {
-      return `${at} keys (${actualKeys.join(',')} != ${expectedKeys.join(',')})`;
-    }
-    for (const key of actualKeys) {
-      const difference = firstDifference(actual[key], expected[key], `${at}.${key}`);
-      if (difference) return difference;
-    }
-    return `${at} (object)`;
-  }
-  return `${at} (${JSON.stringify(actual)} != ${JSON.stringify(expected)})`;
 }
 
 function comparablePage(page) {
