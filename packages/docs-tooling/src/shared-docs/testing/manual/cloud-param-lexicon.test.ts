@@ -67,8 +67,8 @@ it('loads the shipped lexicon and every class it declares', async () => {
   const lexicon = await realLexicon()
   expect(lexicon.schemaVersion).toBe(1)
   expect(lexicon.classes.map(cloudClass => cloudClass.key)).toEqual([
-    'cluster', 'instance', 'project', 'integration', 'session',
-    'volume', 'region', 'organization', 'import_job', 'telemetry', 'cu', 'tls',
+    'global_cluster', 'cluster', 'instance', 'project', 'integration', 'session',
+    'volume', 'region', 'organization', 'import_job', 'telemetry', 'cu', 'tls', 'api_key',
   ])
   expect(lexicon.modifiers).toEqual(['id', 'name', 'get', 'set', 'is'])
   // Every class carries the notes that justify it, so an extension is reviewable on its own.
@@ -208,6 +208,38 @@ it('recognizes a mid-identifier cloud term in a camel compound', async () => {
   expect(classifyIdentifier(lexicon, 'storageIntegrationId', '').matched?.classKey).toBe('integration')
   expect(classifyIdentifier(lexicon, 'MilvusClientSession', '').matched?.classKey).toBe('session')
   expect(classifyIdentifier(lexicon, 'listImportJobs', '').matched).toMatchObject({ classKey: 'import_job' })
+})
+
+it('classifies GlobalCluster identifiers as global_cluster, not the generic cluster key', async () => {
+  const lexicon = await realLexicon()
+  // The two-token global_cluster class must be declared before cluster: the one-token cluster
+  // key is contained in every GlobalCluster* sequence, so a later class or an alias under
+  // cluster could never fire. The dedicated class is what lets a Global Cluster page bind
+  // `semantic:global_cluster` without also inheriting every plain-cluster hunk.
+  for (const identifier of ['GlobalCluster', 'GlobalClusterId', 'global_cluster', 'GlobalClusterUtils']) {
+    expect(classifyIdentifier(lexicon, identifier, '').matched?.classKey, identifier).toBe('global_cluster')
+  }
+  // Everything that is not global-cluster-shaped still reaches the generic cluster class.
+  expect(classifyIdentifier(lexicon, 'clusterId', '').matched?.classKey).toBe('cluster')
+  expect(classifyIdentifier(lexicon, 'ConnectToCluster', '').matched?.classKey).toBe('cluster')
+})
+
+it('classifies the API-key credential spellings and rejects the generic token word', async () => {
+  const lexicon = await realLexicon()
+  // go `client_config.go` `APIKey`, node `Volume.ts` `apiKey`, and the concatenated lowercase
+  // spelling the node `token` docstring uses ("`username:password` or `apikey`").
+  for (const identifier of ['APIKey', 'apiKey', 'apikey', 'api_key']) {
+    expect(classifyIdentifier(lexicon, identifier, '').matched?.classKey, identifier).toBe('api_key')
+  }
+  // The prose plural reaches the same class through the `api_keys` alias. The sentence starts
+  // at the phrase on purpose: a word before "API" forms a triple ("Cloud API keys") whose span
+  // ends where the pair's ends, and the scanner's same-span dedup keeps the first candidate.
+  const plural = scanCloudParamText(lexicon, 'API keys are managed in the Zilliz Cloud console.')
+  expect(plural.hits.some(hit => hit.classKey === 'api_key' && hit.identifier === 'API keys')).toBe(true)
+  // A bare `token` (how node carries the key) is deliberately not an alias: every SDK has a
+  // token-shaped parameter and matching it would flood the class.
+  expect(classifyIdentifier(lexicon, 'token', '').matched).toBeUndefined()
+  expect(classifyIdentifier(lexicon, 'bearer', '').matched).toBeUndefined()
 })
 
 // ---------------------------------------------------------------------------
