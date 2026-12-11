@@ -107,6 +107,18 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/go/go/Authentication/Authentication-PrivilegeGroup",
+        "label": "PrivilegeGroup",
+        "key": "doc:api/go/go/Authentication/authentication-privilegegroup"
+      },
+      {
+        "type": "doc",
+        "id": "api/go/go/Authentication/Authentication-RBACMeta",
+        "label": "RBACMeta",
+        "key": "doc:api/go/go/Authentication/authentication-rbacmeta"
+      },
+      {
+        "type": "doc",
         "id": "api/go/go/Authentication/Authentication-RemovePrivilegesFromGroup",
         "label": "RemovePrivilegesFromGroup()",
         "key": "doc:api/go/go/Authentication/authentication-removeprivilegesfromgroup"
@@ -134,6 +146,12 @@ module.exports = [
         "id": "api/go/go/Authentication/Authentication-RevokeRole",
         "label": "RevokeRole()",
         "key": "doc:api/go/go/Authentication/authentication-revokerole"
+      },
+      {
+        "type": "doc",
+        "id": "api/go/go/Authentication/Authentication-Role",
+        "label": "Role",
+        "key": "doc:api/go/go/Authentication/authentication-role"
       },
       {
         "type": "doc",
@@ -214,6 +232,12 @@ module.exports = [
         "id": "api/go/go/Collection/Collection-AddCollectionField",
         "label": "AddCollectionField()",
         "key": "doc:api/go/go/Collection/collection-addcollectionfield"
+      },
+      {
+        "type": "doc",
+        "id": "api/go/go/Collection/Collection-Alias",
+        "label": "Alias",
+        "key": "doc:api/go/go/Collection/collection-alias"
       },
       {
         "type": "doc",
@@ -539,6 +563,12 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/go/go/Management/Management-CompactionState",
+        "label": "CompactionState",
+        "key": "doc:api/go/go/Management/management-compactionstate"
+      },
+      {
+        "type": "doc",
         "id": "api/go/go/Management/Management-CreateIndex",
         "label": "CreateIndex()",
         "key": "doc:api/go/go/Management/management-createindex"
@@ -611,6 +641,12 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/go/go/Management/Management-LoadState",
+        "label": "LoadState",
+        "key": "doc:api/go/go/Management/management-loadstate"
+      },
+      {
+        "type": "doc",
         "id": "api/go/go/Management/Management-MetricType",
         "label": "MetricType",
         "key": "doc:api/go/go/Management/management-metrictype"
@@ -632,6 +668,12 @@ module.exports = [
         "label": "Index",
         "key": "category:api/go/go/Management/index",
         "items": [
+          {
+            "type": "doc",
+            "id": "api/go/go/Management/Index/Index-Index",
+            "label": "Index",
+            "key": "doc:api/go/go/Management/Index/index-index"
+          },
           {
             "type": "doc",
             "id": "api/go/go/Management/Index/Index-NewAutoIndex",
