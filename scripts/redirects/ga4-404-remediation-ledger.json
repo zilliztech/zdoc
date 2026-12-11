@@ -655,6 +655,13 @@
       "to": "/reference/restful/delete",
       "note": "GA4 window 7d: unique-basename ladder (1 events / 1 users)",
       "decided_at": "2026-12-10T03:31:29.565Z"
+    },
+    {
+      "from": "/reference/go/v2-Management-GetCompactionState",
+      "status": "fixed",
+      "to": "/reference/go/go/v2-Management-GetCompactionState",
+      "note": "GA4 window 7d: sdk-double-segment ladder (1 events / 1 users)",
+      "decided_at": "2026-12-11T03:31:00.128Z"
     }
   ]
 }
