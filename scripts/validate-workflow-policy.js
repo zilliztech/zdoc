@@ -800,7 +800,9 @@ function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
  *  single-flight open-PR gating inside each per-group concurrency lock, and delivers
  *  at most one candidate PR per group through a PAT without touching master or dev.
  *  Publish-surface safety: a removal that would retire a live route blocks the lane
- *  before staging, additions ride behind exclude entries plus deferred ledger entries,
+ *  before staging and files a per-group adjudication issue (updated in place while
+ *  the block persists, closed once a later run classifies as anything else),
+ *  additions ride behind exclude entries plus deferred ledger entries,
  *  and the model stage drafts advisory proposals only — humans decide. */
 function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) {
   const fail = message => errors.push(`${file}: shared-docs manual lane ${message}`)
@@ -828,7 +830,7 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   if (JSON.stringify(workflow.permissions) !== JSON.stringify({contents: 'write', 'pull-requests': 'write', actions: 'write'}) ||
       JSON.stringify(Object.keys(jobs)) !== JSON.stringify(['discover', 'lane']) ||
       JSON.stringify(jobs.discover?.permissions) !== JSON.stringify({contents: 'read'}) ||
-      JSON.stringify(jobs.lane?.permissions) !== JSON.stringify({contents: 'write', 'pull-requests': 'write', actions: 'write'}) ||
+      JSON.stringify(jobs.lane?.permissions) !== JSON.stringify({contents: 'write', 'pull-requests': 'write', issues: 'write', actions: 'write'}) ||
       jobs.discover?.outputs?.groups !== '${{ steps.groups.outputs.groups }}' ||
       jobs.lane?.needs !== 'discover') {
     fail('discover must stay read-only, lane must carry the built-in-token delivery ceiling, and lane must be wired to discover outputs')
