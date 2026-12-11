@@ -137,7 +137,32 @@ discovery:
 # matched against the normalized token sequence of an identifier. `match` lists extra token
 # sequences that are the same concept in another shape (for example `import_jobs` for
 # `import_job`, so `listImportJobs` hits).
+#
+# Order matters: the first class whose key or an alias is contained in the identifier's token
+# sequence wins, and a one-token key (`cluster`) is contained in every sequence that carries a
+# longer sibling, so `global_cluster` must be declared BEFORE `cluster` (see its notes) — the
+# same shape can never work as an alias under `cluster`, because the key is always checked
+# first and would swallow every `GlobalCluster*` hit.
 classes:
+  - key: global_cluster
+    match: []
+    cloud_only: true
+    evidence:
+      - milvus/utils/GlobalTopology.ts
+    negative_contexts: []
+    notes: >-
+      Source SDKs: cpp (`src/impl/utils/GlobalClusterUtils.cpp`, `src/impl/types/GlobalCluster.cpp`)
+      and node (`milvus/utils/GlobalTopology.ts`). Trigger samples: the `GlobalCluster` topology
+      types and the `glo-<id>.global-cluster.vectordb.zillizcloud.com` connection form — the
+      cross-region cluster federation is a Zilliz Cloud-only capability. Declared as its own
+      class rather than a `cluster` alias and placed before it on purpose: class matching checks
+      each class's key first in list order, and the one-token `cluster` key is contained in every
+      `GlobalCluster*` token sequence, so an alias under `cluster` could never fire while the
+      generic key would keep swallowing the hits. Identifier-level hits report this class; in
+      page prose the word `Cluster` alone already carries the cluster class, so the text scanner
+      still reports the cluster key there. Added 2026-12-11 per the cloud-content coverage-gap
+      word survey (spec O5).
+
   - key: cluster
     match: []
     cloud_only: true
@@ -341,3 +366,23 @@ classes:
       the unmarked TLS sections that need the same insert — cpp `Client/Connect.md`
       (`WithTls`/`EnableTls` chain) and go `Client/ClientConfig.md` (`EnableTLSAuth`,
       `WithTLSConfig`). Added 2026-12-10 per the cloud-content coverage-gap ruling.
+
+  - key: api_key
+    match:
+      - api_keys
+    cloud_only: true
+    evidence:
+      - milvus/types/Volume.ts
+    negative_contexts: []
+    notes: >-
+      Source SDKs: go (`client/milvusclient/client_config.go:119` `APIKey string // API key`,
+      the Zilliz Cloud connection credential) and node (`milvus/types/Volume.ts:40`
+      `apiKey: string`, and the `milvus/types/Client.ts` `token` docstring "Accepts either
+      `username:password` or `apikey` from Zilliz Cloud"). The `api_keys` alias covers the
+      prose plural ("API keys"). Deliberately NOT matched: `bearer` (an `Authorization: Bearer`
+      header is how the key travels but the word is generic, rejected by the 12-10 word survey
+      as a flood risk) and the node `token` option itself (every SDK has a token-shaped
+      parameter; the api_key-named surface in go/node is what this class anchors). API keys are
+      a Zilliz Cloud credential — the open-source server authenticates with user/password, so
+      `cloud_only: true` unlike the TLS behavior delta. Added 2026-12-11 per the cloud-content
+      coverage-gap word survey (spec O5).
