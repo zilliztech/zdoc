@@ -64,6 +64,10 @@
         }
       }
     },
+    "nextChannel": {
+      "description": "Release-channel gate for this page. `include` publishes the page on the NEXT release channel only: the generated page carries front matter `channel: next`, is listed in the build's NEXT route file (nginx 404 on CURRENT deployments), and its sidebar and navigation entries are hidden on CURRENT. Promotion to CURRENT is a reviewed master PR that deletes this field, followed by regeneration (generate-reference-presentation.js locally, then the master-to-dev sync / Fetch regenerates the pages). Absent means the page is on the CURRENT channel.",
+      "enum": ["include"]
+    },
     "attributes": {
       "type": "array",
       "items": {"$ref": "#/$defs/attribute"}

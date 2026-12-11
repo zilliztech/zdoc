@@ -288,7 +288,8 @@ function TwoLevelSidebar(props: Props): ReactNode {
   const uiText = getDocsUiText(site, i18n.currentLocale);
   const locale = resolveDocsLocale(i18n.currentLocale, site);
   const route = parseDocsRoute(pathname, locale);
-  const referenceNavigation = getManualReferenceNavigation(site);
+  const runtimeChannel = useRuntimeReleaseChannel();
+  const referenceNavigation = getManualReferenceNavigation(site, runtimeChannel);
   const docsSidebar = useDocsSidebar();
   const [tooltip, setTooltip] = useState<SidebarTooltipState | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -366,7 +367,6 @@ function TwoLevelSidebar(props: Props): ReactNode {
   // section's landing URL from the guides plugin's doc list (id → path). Plain,
   // non-throwing hooks so the sidebar never crashes if the data is absent.
   const allDocsData = useAllDocsData();
-  const runtimeChannel = useRuntimeReleaseChannel();
   const guidesRail = useMemo<RailSection[]>(() => {
     const guides = allDocsData?.default;
     if (!guides) return [];
@@ -879,7 +879,8 @@ function MobileDocSidebar(props: Props): ReactNode {
   const site = resolveDocsSite(siteConfig.customFields?.site);
   const locale = resolveDocsLocale(i18n.currentLocale, site);
   const route = parseDocsRoute(pathname, locale);
-  const referenceNavigation = getManualReferenceNavigation(site);
+  const runtimeChannel = useRuntimeReleaseChannel();
+  const referenceNavigation = getManualReferenceNavigation(site, runtimeChannel);
   const mobileSubnav = getRefSubnavLabel(route, referenceNavigation);
   const target = referenceNavigation.targets.find(item => item.kind === route.referenceTarget);
   const backHref = withLocalePrefix(

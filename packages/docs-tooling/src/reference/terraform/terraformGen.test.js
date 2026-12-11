@@ -72,6 +72,10 @@ test('provider page carries the landing contract and optional schema', () => {
   // capitalize rules turn `zillizcloud` into `Zillizcloud` without this opt-out.
   assert.match(page, /sidebar_class_name: verbatim-label\n/)
   assert.match(page, /added_since: false\n/)
+  // Every page is staged on the NEXT release channel until the promote PR
+  // deletes the fragments' `nextChannel` field (terraformGen.next-channel.test.js).
+  assert.match(page, /channel: next\n/)
+  assert.match(page, /sidebar_custom_props:\n  channel: next\n/)
   assert.match(page, /displayed_sidebar: terraformSidebar\n/)
   assert.match(page, /# zillizcloud Provider\n/)
   assert.match(page, /## Example Usage\\\{#example-usage\}/)
