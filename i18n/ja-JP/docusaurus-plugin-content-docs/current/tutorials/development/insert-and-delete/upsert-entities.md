@@ -62,7 +62,7 @@ Zilliz Cloud は強整合性クエリで既存のエンティティを取得し�
 
 新しいエンティティには、`insert` または上書きモードの upsert を使用します。個々のフィールドの後続の更新にはマージモードを使用します。
 
-`ARRAY` フィールドでは、マージモードは `ARRAY_APPEND` と `ARRAY_REMOVE` の 2 つの演算子をサポートしています。これらの演算子を使用すると、エンティティをクエリして現在の値を取得しなくても、既存の `ARRAY` フィールドに要素を追加したり、一致する要素を削除したりできます。詳細は、[マージモードでの ARRAY フィールドの Upsert](./upsert-entities#upsert-array-fields-in-merge-mode-or-milvus-2617) を参照してください。
+`ARRAY` フィールドでは、マージモードで `ARRAY_APPEND` と `ARRAY_REMOVE` の 2 つの演算子をサポートしています。これらの演算子を使用すると、エンティティを事前にクエリして現在の値を取得することなく、既存の `ARRAY` フィールドに要素を追加したり、一致する要素を削除したりできます。詳細は、[マージモードでの ARRAY フィールドの Upsert](./upsert-entities#upsert-array-fields-in-merge-mode) を参照してください。
 
 ### フィールド値の更新\{#update-field-values}
 
@@ -108,7 +108,7 @@ Zilliz Cloud は強整合性クエリで既存のエンティティを取得し�
 
     - `ARRAY_REMOVE` は、既存の配列からリクエストペイロード内の値に一致するすべての要素を削除します。
 
-    演算子の構文、サポートされる要素型、その他の制約については、[マージモードでの ARRAY フィールドの Upsert](./upsert-entities#upsert-array-fields-in-merge-mode-or-milvus-2617) を参照してください。
+    演算子の構文、サポートされる要素型、その他の制約については、[マージモードでの ARRAY フィールドの Upsert](./upsert-entities#upsert-array-fields-in-merge-mode) を参照してください。
 
 
 - **StructArray フィールドの Upsert。**
@@ -874,7 +874,7 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/upsert" \
 
 <a id="upsert-array-fields-in-merge-mode"></a>
 
-## マージモードでの ARRAY フィールドの Upsert | Milvus 2.6.17+\{#upsert-array-fields-in-merge-mode-or-milvus-2617}
+## マージモードでの ARRAY フィールドの Upsert | Milvus 2.6.17+\{#upsert-array-fields-in-merge-mode}
 
 部分更新演算子（`ARRAY_APPEND` と `ARRAY_REMOVE`）が導入される前は、`ARRAY` フィールドの一部を更新するには、クライアント側で読み取り・変更・書き込みのフローが必要でした。つまり、既存の配列をクエリし、アプリケーションコードで変更し、置き換える完全な値を upsert します。部分更新演算子を使用すると、追加または削除する要素のみを送信できるため、クライアント側のロジックを削減し、upsert 前の余分な読み取りを回避できます。
 

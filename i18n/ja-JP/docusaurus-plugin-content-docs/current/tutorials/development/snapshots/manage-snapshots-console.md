@@ -30,6 +30,12 @@ SDK を使用してプログラムでスナップショットを管理する代�
 
 この機能は Dedicated クラスターでのみ使用できます。
 
+<NextChannel action="include">
+
+スナップショットはグローバルクラスターでは使用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットは使用できなくなります。
+
+</NextChannel>
+
 </Admonition>
 
 ## スナップショットを作成する\{#create-a-snapshot}

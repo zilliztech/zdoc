@@ -704,7 +704,7 @@ zilliz vector search \
 
 パラメーターの詳細については、[search](https://docs.zilliz.com/reference/python/python/Vector-search) を参照してください。
 
-## スカラーフィールドでグループを並べ替える | PUBLIC\{#order-groups-by-a-scalar-field-or-public}
+## スカラーフィールドでグループを並べ替える | PUBLIC\{#order-groups-by-a-scalar-field}
 
 Grouping Search を `order_by_fields` と組み合わせることで、スカラーフィールドによってグループを並べ替えることができます。これは、グループ間で多様な結果を得ながら、価格や評価などビジネス上有意味な順序にグループを従わせたい場合に役立ちます。
 

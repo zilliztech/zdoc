@@ -86,13 +86,13 @@ import TabItem from '@theme/TabItem';
 
 - [ユーザー定義スカラーフィールドを追加する](#add-user-defined-scalar-fields) は、フィルタリング、クエリ出力、またはアプリケーションロジック用の新しいメタデータが必要な場合に使用します。
 
-- [StructArray フィールドを追加する](#add-structarray-fields-or-public) は、要素が同じ Struct スキーマを共有する配列フィールドが必要な場合に使用します。
+- [StructArray フィールドを追加する](#add-structarray-fields) は、要素が同じ Struct スキーマを共有する配列フィールドが必要な場合に使用します。
 
 - [ユーザー定義ベクトルフィールドを追加する](#add-user-defined-vector-fields) は、アプリケーションが埋め込みを生成し、ベクトル値を Zilliz Cloud に書き込む場合に使用します。
 
-- [Function とその生成ベクトルフィールドを追加する](#add-a-function-and-its-generated-vector-field-or-public) は、Zilliz Cloud が既存のフィールドからベクトル値を生成する場合に使用します。たとえば、テキストから BM25 スパースベクトルや MinHash シグネチャを生成する場合です。
+- [Function とその生成ベクトルフィールドを追加する](#add-a-function-and-its-generated-vector-field) は、Zilliz Cloud が既存のフィールドからベクトル値を生成する必要がある場合に使用します。たとえば、テキストから BM25 スパースベクトルや MinHash シグネチャを生成する場合です。
 
-- [既存の StructArray フィールドにサブフィールドを追加する](#add-a-sub-field-to-an-existing-structarray-field-or-public) は、既存の Struct 要素に新しい属性が必要な場合に使用します。Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされています。On-Demand クラスターではまだ利用できません。
+- [既存の StructArray フィールドにサブフィールドを追加する](#add-a-sub-field-to-an-existing-structarray-field) は、既存の Struct 要素に新しい属性が必要な場合に使用します。Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされていますが、On-Demand クラスターではまだ利用できません。
 
 いずれの場合も、新しいフィールド名はコレクション内にまだ存在していてはならず、フィールドの総数は Zilliz Cloud のフィールド数上限を超えることはできません。詳細については、[Zilliz Cloud の制限事項](./limits) を参照してください。
 
@@ -474,7 +474,7 @@ curl --request POST \
 <a id="add-structarray-fields-milvus-300"></a>
 <a id="add-structarray-fields--milvus-300"></a>
 
-### StructArray フィールドを追加する | PUBLIC\{#add-structarray-fields-or-public}
+### StructArray フィールドを追加する | PUBLIC\{#add-structarray-fields}
 
 `add_collection_struct_field()` を使用して、Struct 要素の配列を受け入れる StructArray フィールドを追加します。StructArray フィールドを追加するには、次の手順を実行します：
 
@@ -716,7 +716,7 @@ StructArray フィールドを追加すると、コレクションにすでに�
 <a id="add-a-sub-field-to-an-existing-structarray-field-milvus-306"></a>
 <a id="add-a-sub-field-to-an-existing-structarray-field--milvus-306"></a>
 
-### 既存の StructArray フィールドにサブフィールドを追加する | PUBLIC\{#add-a-sub-field-to-an-existing-structarray-field-or-public}
+### 既存の StructArray フィールドにサブフィールドを追加する | PUBLIC\{#add-a-sub-field-to-an-existing-structarray-field}
 
 `add_collection_field()` でフィールド名にサブフィールドパスを指定して、すでにデータを保持している StructArray フィールドにサブフィールドを追加します。このワークフローは、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされています。On-Demand クラスターではまだ利用できません。サブフィールドを追加するには、次の手順を実行します：
 
@@ -1116,7 +1116,7 @@ curl --request POST \
 <a id="add-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="add-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Function とその生成ベクトルフィールドを追加する | PUBLIC\{#add-a-function-and-its-generated-vector-field-or-public}
+### Function とその生成ベクトルフィールドを追加する | PUBLIC\{#add-a-function-and-its-generated-vector-field}
 
 このワークフローは、Zilliz Cloud が既存のコレクションにすでに保存されているデータから新しいベクトルフィールドを生成する場合に使用します。この操作では、関連する 3 つのスキーマ要素が追加されます：
 
@@ -1371,7 +1371,7 @@ Zilliz Cloud は、ほぼ重複するデータの検出用に MinHash Function �
 <a id="drop-user-defined-fields-milvus-30x"></a>
 <a id="drop-user-defined-fields--milvus-30x"></a>
 
-### ユーザー定義フィールドを削除する | PUBLIC\{#drop-user-defined-fields-or-public}
+### ユーザー定義フィールドを削除する | PUBLIC\{#drop-user-defined-fields}
 
 `drop_collection_field()` を使用して、コレクションモデルの一部でなくなったユーザー定義のスカラー、ベクトル、または StructArray フィールドを削除します。
 
@@ -1672,7 +1672,7 @@ await client.DropCollectionFieldAsync(new DropCollectionFieldReq
 <a id="drop-a-structarray-sub-field-milvus-306"></a>
 <a id="drop-a-structarray-sub-field--milvus-306"></a>
 
-### StructArray のサブフィールドを削除する | PUBLIC\{#drop-a-structarray-sub-field-or-public}
+### StructArray のサブフィールドを削除する | PUBLIC\{#drop-a-structarray-sub-field}
 
 Milvus v3.0.x と互換性のある Dedicated クラスターでは、サブフィールドパスを渡すことで、`drop_collection_field()` を使用して StructArray フィールドから個々のサブフィールドを削除できます。この機能は On-Demand クラスターではまだ利用できません。Zilliz Cloud は、そのインデックスとともにサブフィールドをスキーマから削除します。データは、[フィールドを削除した後、ストレージ容量はいつ解放されますか？](#when-is-storage-space-reclaimed-after-dropping-a-field) の説明に従って解放されます。
 
@@ -1754,7 +1754,7 @@ StructArray フィールドの最後のサブフィールド、コレクショ�
 <a id="drop-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="drop-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Function とその生成ベクトルフィールドを削除する | PUBLIC\{#drop-a-function-and-its-generated-vector-field-or-public}
+### Function とその生成ベクトルフィールドを削除する | PUBLIC\{#drop-a-function-and-its-generated-vector-field}
 
 Function またはその生成ベクトルフィールド（BM25 Function とその生成スパースベクトルフィールドなど）が不要になった場合は、この操作を使用します。
 

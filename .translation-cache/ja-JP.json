@@ -1270,6 +1270,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/aws-kms.md",
       "translatedAt": "2026-12-10T14:56:28.297Z"
     },
+    "content/en/byoc/tutorials/management/cmek/azure-kms.md": {
+      "sourceHash": "f8a9027f8617166337c16940594366bbc0432591c74cb6e92121727e1614ab15",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/azure-kms.md",
+      "translatedAt": "2026-12-11T14:58:53.225Z"
+    },
     "content/en/byoc/tutorials/management/cmek/cmek.md": {
       "sourceHash": "89e5d367665c13cada17a47c3b3e3b1efa47d15617991d31f91224b557277a65",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/cmek.md",
@@ -1746,9 +1751,9 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/create-external-collection.md": {
-      "sourceHash": "837572a288e9b288d792431a4dffe18afe341541b390f299ffb57ab03e8d9cff",
+      "sourceHash": "4baa739414a0c26ab156e4e25325e8adadcafd7a8d17a30fbb04a3ddf4a71780",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/external-collection/create-external-collection.md",
-      "translatedAt": "2026-12-07T16:06:08.512Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md": {
       "sourceHash": "2c16ae45e916836deb9d91b16da76202ed4950058f27991eb9f735ba06069e7b",
@@ -1786,14 +1791,14 @@
       "translatedAt": "2026-11-13T12:00:34.881Z"
     },
     "content/en/guides/tutorials/development/collection/modify-collections.md": {
-      "sourceHash": "28c91b3e98b0033ad5d93442be0b700e6a374e41b7ba9d3eb8947ca6295596d1",
+      "sourceHash": "920702a950e594fb5fe6e321278de53fa938f6d8c64eab053f3109aaf1c42a39",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/modify-collections.md",
-      "translatedAt": "2026-11-18T19:44:39.793Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/collection/set-collection-ttl.md": {
-      "sourceHash": "14d812f79b1774468caf4a6f25f590518e2f1836922c711ec0799a56a835e09f",
+      "sourceHash": "4023d3b7b68648979fb48a33204f01d62b5fe664b8a53390784503bde64afc94",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/set-collection-ttl.md",
-      "translatedAt": "2026-11-09T13:00:23.467Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/collection/truncate-collection.md": {
       "sourceHash": "a1bd6793244b9e0ca3bf3cbe556825b9d30e12d552b526f1bca47b0c4339d939",
@@ -2051,14 +2056,14 @@
       "translatedAt": "2026-11-13T12:00:34.881Z"
     },
     "content/en/guides/tutorials/development/insert-and-delete/upsert-entities.md": {
-      "sourceHash": "51aea04aab0c1f00bc5fd2461b0e550a6251d9afea476b07ca387b44834c7318",
+      "sourceHash": "259794a5a8829f96c17da1a5694f32f2ad87d23247353b2ed03f50f6df7d65de",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/insert-and-delete/upsert-entities.md",
-      "translatedAt": "2026-11-18T12:31:16.860Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md": {
-      "sourceHash": "7981eb4fb15e139c5ec6f65351654f1d1421b59dde109723591cd790e0cbddc3",
+      "sourceHash": "f1e01250b2c0d26828e02dfadc009d9f3b845e04cdf092f6f8e0565705836944",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "translatedAt": "2026-11-18T12:47:53.169Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/schema/alter-collection-field.md": {
       "sourceHash": "1a49701d0638efc2f98776dc74011754d0f1ff8428be40f0886c4540a16cbbc5",
@@ -2186,9 +2191,9 @@
       "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/use-text-field.md": {
-      "sourceHash": "6569fe7ed8a39dd6411f63f70e7f6b2953d90134bef3ee67c1d4cbb764da03f4",
+      "sourceHash": "5e79682283ddd4fdf6f02c74ddfd8023b37fe5ea857cb3b50f6a9ace9dbe0f76",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-text-field.md",
-      "translatedAt": "2026-12-07T16:25:58.775Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/schema/use-timestamptz-field.md": {
       "sourceHash": "11856a45b4fe67e01babe37285b972d465ce81af7d5bfa9deb242913780adcb2",
@@ -2221,14 +2226,14 @@
       "translatedAt": "2026-11-13T12:00:34.881Z"
     },
     "content/en/guides/tutorials/development/search-and-query/filtering/basic-filtering-operators.md": {
-      "sourceHash": "62e8879427da6ebd9ee3cce1a8f23e6eb5762c1aeee2ac1dfb9cc71c3bdb1cf4",
+      "sourceHash": "05a281fa0700456ed9f97ffcb71dabbf47bde3363826e1847b80f818cdc8eaf0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
-      "translatedAt": "2026-12-07T11:51:23.131Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/search-and-query/filtering/filtering-overview.md": {
-      "sourceHash": "0cf6492a43330a0dfed8f4562b2859a39bf676149c742bcee42845d614ea4378",
+      "sourceHash": "fdf965fd9a0258fd19021efd37e11c105692bd8199a1951c3c8c42a657f74ce3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/filtering/filtering-overview.md",
-      "translatedAt": "2026-12-07T16:45:06.698Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/search-and-query/filtering/filtering-templating.md": {
       "sourceHash": "2545e2f8448169589d2de313e352f70bc097d2e70d09e32e060a3ac428bf39e0",
@@ -2251,9 +2256,9 @@
       "translatedAt": "2026-12-07T16:45:06.698Z"
     },
     "content/en/guides/tutorials/development/search-and-query/filtering/pattern-match.md": {
-      "sourceHash": "ac4d1a057d7f5deb17cec4b259c10163b9d49d11492edfdc533d8f90e59788fd",
+      "sourceHash": "b274fca0551adc5d292963f7d2a4e57a287e1fec2896655a42a24d4317fca61e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/filtering/pattern-match.md",
-      "translatedAt": "2026-12-07T16:45:06.698Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/search-and-query/filtering/ramdom-sampling.md": {
       "sourceHash": "4c9a87bf472b8202c9b8020ad17d42efd4313cd0f01198f0b1fc2c7fe3eb0354",
@@ -2271,14 +2276,14 @@
       "translatedAt": "2026-11-19T03:42:23.854Z"
     },
     "content/en/guides/tutorials/development/search-and-query/get-and-scalar-query.md": {
-      "sourceHash": "9a57de9674ba122688176601f3577a9ba671da7a369abd9637e47fcc53e31f30",
+      "sourceHash": "d0a2717bccacfd5835b2683e6e56e5bfcd4d1b5213207d6186c5f2605f1cca9d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/get-and-scalar-query.md",
-      "translatedAt": "2026-11-18T13:09:46.230Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/search-and-query/grouping-search.md": {
-      "sourceHash": "e396b7971a2ddadf84e843fc13b1c31f12451af4946e627e45ef00d66bd5c9d3",
+      "sourceHash": "19ba5751c03219ae417eb250afad315066307ce133d48971c222acaadc54e50b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/grouping-search.md",
-      "translatedAt": "2026-12-01T02:26:47.777Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/search-and-query/hybrid-search.md": {
       "sourceHash": "ea65063449fd6808ad39e7806d6757eb85628b882b29aeb2b6e63ea0c8a5dd26",
@@ -2311,9 +2316,9 @@
       "translatedAt": "2026-12-07T16:45:06.698Z"
     },
     "content/en/guides/tutorials/development/search-and-query/single-vector-search.md": {
-      "sourceHash": "c4c5cd7b3b6c722c5f1e5b5847d5321ef3655d71e380456ef8d53742a72872b2",
+      "sourceHash": "376050f9aefd91e5f5d9cb8c17d94102c771264e0d6949739d177f1ff2f96d20",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/single-vector-search.md",
-      "translatedAt": "2026-12-07T16:45:06.698Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md": {
       "sourceHash": "28c3df8930386cb6e13f89eae948e4787542b7e24d4878b26c422018d9982941",
@@ -2351,9 +2356,9 @@
       "translatedAt": "2026-12-07T16:45:06.698Z"
     },
     "content/en/guides/tutorials/development/search-and-query/text-match.md": {
-      "sourceHash": "3642e937f96b5fa840cd5527069946b8dccae6ed5a6d4ccb33888826ef51b0d5",
+      "sourceHash": "08afadd00abf8f074a1e3d12e0a7d75b4e199a46308d2949b087f9e441483e4b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/text-match.md",
-      "translatedAt": "2026-12-07T16:45:06.698Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/search-and-query/tune-recall-rate.md": {
       "sourceHash": "4057f0df43c2122d5e63a10448fae58b1b9e177b8a21766234377472f823a57c",
@@ -2376,9 +2381,9 @@
       "translatedAt": "2026-11-09T13:49:19.042Z"
     },
     "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md": {
-      "sourceHash": "2525d482698380e6f92a6ad32a5f238f42a49d0a71af55c7d7bbfc3b4d620cf2",
+      "sourceHash": "9e19df4e8c7830787682f684bad646e4a4d02a25a2c642e6389e72c404507304",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/snapshots/manage-snapshots-console.md",
-      "translatedAt": "2026-12-07T12:07:39.271Z"
+      "translatedAt": "2026-12-11T14:58:53.225Z"
     },
     "content/en/guides/tutorials/development/snapshots/manage-snapshots.md": {
       "sourceHash": "5b06de052b97ea8aac52f1d764b0561ef607ff7cd61c945d87aa602325b6c4ce",
