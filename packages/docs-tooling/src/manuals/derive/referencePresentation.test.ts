@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 
-import {referenceSidebarPaths, validatePathFiltersReferenceSidebars} from './referencePresentation';
+import {docsUiReferenceTargets, referenceSidebarPaths, validatePathFiltersReferenceSidebars} from './referencePresentation';
 
 describe('reference presentation path-filters drift check', () => {
   it('derives the English reference sidebar paths in nav order', () => {
@@ -39,6 +39,20 @@ describe('reference presentation path-filters drift check', () => {
     const problems = validatePathFiltersReferenceSidebars(pathFilters, expected);
     expect(problems.join('\n')).toContain('canonicalEnglishReference.include is missing');
     expect(problems.join('\n')).toContain('siteOwned.en.exclude contains stale generated/en/sidebars/stale.sidebar.js');
+  });
+
+  it('derives the landing release channel from the terraform fragment gate', () => {
+    const targets = docsUiReferenceTargets();
+    // Only the gated manual carries landingChannel; the flag feeds the docs-ui
+    // nav-entry hiding on CURRENT deployments.
+    for (const target of targets.navigation.filter(entry => entry.kind !== 'terraform')) {
+      expect(target.landingChannel).toBeUndefined();
+    }
+    expect(targets.navigation.find(entry => entry.kind === 'terraform')).toMatchObject({
+      landingHref: '/reference/terraform',
+      sites: ['en'],
+      landingChannel: 'next',
+    });
   });
 });
 

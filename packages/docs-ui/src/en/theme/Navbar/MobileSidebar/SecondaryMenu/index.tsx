@@ -15,6 +15,7 @@ import {
 } from '../../../../../shared/navigation/manualReferenceNavigation';
 import {getDocsUiText, useDocsUiText} from '../../../../../shared/i18n/uiText';
 import {cloudConsoleUrl} from '../../../../../shared/utils/cloudConsole';
+import {useRuntimeReleaseChannel} from '../../../../../shared/utils/releaseChannel';
 
 const useBrowserLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -347,7 +348,8 @@ export default function NavbarMobileSidebarSecondaryMenu(): ReactNode {
   const uiText = getDocsUiText(site, i18n.currentLocale);
   const locale = i18n.currentLocale === 'ja-JP' ? 'ja-JP' : site;
   const route = parseDocsRoute(pathname, locale);
-  const referenceNavigation = getManualReferenceNavigation(site);
+  const runtimeChannel = useRuntimeReleaseChannel();
+  const referenceNavigation = getManualReferenceNavigation(site, runtimeChannel);
   const drillDirection = useMobileDrillDirection();
 
   const keepDrillInNav = (event: React.MouseEvent<HTMLDivElement>) => {

@@ -11,6 +11,7 @@
     "beta": false,
     "addedSince": false
   },
+  "nextChannel": "include",
   "attributes": [
     {
       "name": "backup_id",

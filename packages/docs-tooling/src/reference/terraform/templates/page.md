@@ -7,8 +7,15 @@ beta: {{beta}}
 added_since: {{addedSince}}
 last_modified: false
 deprecate_since: false
+{%- if nextChannel %}
+channel: {{nextChannel}}
+{%- endif %}
 description: "{{description}}"
 sidebar_position: {{order}}
+{%- if nextChannel %}
+sidebar_custom_props:
+  channel: {{nextChannel}}
+{%- endif %}
 displayed_sidebar: terraformSidebar
 ---
 
