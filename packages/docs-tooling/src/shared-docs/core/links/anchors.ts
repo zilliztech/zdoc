@@ -96,7 +96,15 @@ export function headingText(headingMarkdown: string): string {
 export function milvusAnchor(text: string): string {
   return text.replace(/\s+/g, '-').replace(/[^A-Za-z0-9-]/g, '')
 }
-const CLOUD_HEADING_VISIBILITY_SUFFIX = /\s*\|\s*(PRIVATE|ONDEMAND|ON REQUEST|BYOC|CLOUD)\s*$/i
+// A heading may carry a channel-visibility suffix ("| PUBLIC") or a version
+// scope ("| Milvus 3.0.7"). Both are rendering annotations, not part of the
+// heading text, so neither belongs in the anchor. Leaving them in put "-or-"
+// into the slug where the "|" separator was (slugify turns the bar into "or"),
+// which produced anchors such as
+// `add-a-function-and-its-generated-vector-field-or-public` and
+// `bitwise-operators-or-public` for headings that read as plain prose.
+const CLOUD_HEADING_VISIBILITY_SUFFIX =
+  /\s*\|\s*(?:(?:PUBLIC|PRIVATE|ONDEMAND|ON REQUEST|BYOC|CLOUD)|Milvus\s+\d+(?:\.\d+)*[^|]*?)\s*$/i
 
 export function cloudAnchor(text: string): string {
   return slugify(text.replace(CLOUD_HEADING_VISIBILITY_SUFFIX, '').trim(), { lower: true, strict: true })
