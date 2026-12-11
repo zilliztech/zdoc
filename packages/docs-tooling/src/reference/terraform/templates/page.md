@@ -2,6 +2,7 @@
 title: "{{title}}"
 slug: {{slug}}
 sidebar_label: "{{sidebarLabel}}"
+sidebar_class_name: verbatim-label
 beta: {{beta}}
 added_since: {{addedSince}}
 last_modified: false
