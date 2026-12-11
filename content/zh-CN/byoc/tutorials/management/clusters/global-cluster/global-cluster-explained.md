@@ -104,4 +104,8 @@ Zilliz Cloud 全球集群支持优雅切换（switchover）和强切（failover�
 
     - 全球 Endpoint 不支持通过 Private Link 访问和设置私有 Endpoint。
 
-    
+    <NextChannel action="include">
+
+    - 全球集群不支持 Snapshot。将 Dedicated 集群转换为全球集群后，转换前创建的所有 Snapshot 将不可用。
+
+    </NextChannel>

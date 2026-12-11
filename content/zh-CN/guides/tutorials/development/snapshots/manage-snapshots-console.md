@@ -30,6 +30,12 @@ import Procedures from '@site/src/components/Procedures';
 
 该功能仅适用于 Dedicated 集群。
 
+<NextChannel action="include">
+
+- 全球集群不支持 Snapshot。将 Dedicated 集群转换为全球集群后，转换前创建的所有 Snapshot 将不可用。
+
+</NextChannel>
+
 </Admonition>
 
 ## 创建 Snapshot\{#create-a-snapshot}
