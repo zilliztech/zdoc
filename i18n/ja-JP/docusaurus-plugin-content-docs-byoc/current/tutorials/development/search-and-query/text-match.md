@@ -744,7 +744,7 @@ zilliz collection query --collection-name my_collection --filter "not TEXT_MATCH
 
 </Tabs>
 
-### TEXT_MATCH_FUZZY 式の構文 | PUBLIC\{#textmatchfuzzy-expression-syntax-or-public}
+### TEXT_MATCH_FUZZY 式の構文 | PUBLIC\{#textmatchfuzzy-expression-syntax}
 
 `TEXT_MATCH_FUZZY` を使用すると、クエリトークンとインデックス付きトークンの間のスペルの違いを許容できます。Zilliz Cloud は、フィールドのアナライザーでクエリテキストを分析し、得られた各トークンにファジーマッチングを適用します。クエリから複数のトークンが生成される場合、いずれかのトークンが設定された編集距離を満たすと、式はエンティティに一致します。
 

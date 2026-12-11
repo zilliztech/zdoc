@@ -365,7 +365,7 @@ export schema="{
 
 <Admonition type="info" icon="📘" title="Notes">
 
-- トップレベルのフィールドに加えて、外部コレクションには、要素が外部データソースの Struct 列または Struct のリスト型の列から読み取られる StructArray フィールドを含めることができます。詳細については、[外部コレクションで StructArray フィールドを使用する](./create-struct-array#use-a-structarray-field-in-an-external-collection-or-milvus-307) を参照してください。
+- トップレベルのフィールドに加えて、外部コレクションには、外部データソースの Struct 列または Struct のリスト列から要素を読み取る StructArray フィールドを含めることができます。詳細については、[外部コレクションで StructArray フィールドを使用する](./create-struct-array#use-a-structarray-field-in-an-external-collection) を参照してください。
 - 動的フィールドは、`milvus-table` 形式を使用する外部コレクションでのみ使用できます。この形式では、非表示の `$meta` 列がソーススナップショットによって提供されます。他の形式の外部コレクションで動的フィールドを有効にすると失敗します。詳細については、[動的フィールドを有効にする](./enable-dynamic-field) を参照してください。
 
 </Admonition>

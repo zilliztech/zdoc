@@ -437,7 +437,7 @@ Zilliz Cloud は、検索結果をクエリベクトルとの類似度スコア�
    </tr>
    <tr>
      <td><p><code>HAMMING</code></p></td>
-    <td><p>値が小さいほど類似度が高くなります。</p></td>
+     <td><p>A smaller value indicates a higher similarity.</p></td>
      <td><p>[0, dim(vector)]</p></td>
    </tr>
 </table>
@@ -1583,7 +1583,7 @@ zilliz vector search \
 
 </Tabs>
 
-## スカラーフィールドで検索結果を並べ替える | PUBLIC\{#sort-search-results-by-scalar-fields-or-public}
+## スカラーフィールドで検索結果を並べ替える | PUBLIC\{#sort-search-results-by-scalar-fields}
 
 デフォルトでは、Zilliz Cloud はクエリベクトルとの類似度スコア順に検索結果を並べ替えます。返されるエンティティをスカラーフィールドの順序に従わせる場合は、`order_by_fields` を検索リクエストに追加します。
 

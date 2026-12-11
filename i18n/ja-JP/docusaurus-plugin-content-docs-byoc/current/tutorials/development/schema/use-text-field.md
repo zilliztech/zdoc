@@ -170,7 +170,7 @@ export contentField='{
 - `TEXT` フィールドは外部コレクションではサポートされていません。
 - `TEXT` フィールドにスカラーインデックスを作成することはできません。`enable_match=True` の場合、Zilliz Cloud はテキストマッチング用のシステム管理テキストインデックスを作成します。この内部インデックスは、ユーザーが作成するスカラーインデックスではありません。
 - 一般的なスカラーフィルター演算子は、`TEXT` フィールドに直接適用できません。これには、`==` や `!=` などの比較演算子、`>`、`>=`、`<`、`<=` などの範囲演算子、`IN`、`LIKE`、正規表現演算子（`=~` および `!~`）、`IS NULL` または `IS NOT NULL` が含まれます。分析済みの用語でフィルタリングするには、`enable_analyzer=True` と `enable_match=True` を指定してフィールドを定義し、[`TEXT_MATCH` または `TEXT_MATCH_FUZZY`](./text-match) を使用します。関連度でランク付けされた全文検索には、BM25 を使用します。
-- `TEXT` フィールドを入力として使用する BM25 または MinHash Function は、コレクションの作成時に定義する必要があります。既存のコレクションが空であっても、Zilliz Cloud は保存されている `TEXT` 値から Function の出力をバックフィルできないため、後から `add_function_field` または `AlterCollectionSchema` を使用して追加することはできません。このような Function を既存のコレクションに追加するには、`VARCHAR` 入力フィールドを使用するか、Function をスキーマに含めてコレクションを再作成します。Function とその生成ベクトルフィールドの追加の詳細については、[コレクションスキーマの変更](./add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field-or-milvus-30x) を参照してください。
+- `TEXT` フィールドを入力として使用する BM25 または MinHash 関数は、コレクションの作成時に定義する必要があります。既存のコレクションが空であっても、`add_function_field` または `AlterCollectionSchema` を使用して後から追加することはできません。これは、Zilliz Cloud が保存済みの `TEXT` 値から関数の出力をバックフィルできないためです。このような関数を既存のコレクションに追加するには、`VARCHAR` 入力フィールドを使用するか、関数をスキーマに含めてコレクションを再作成します。関数とその生成されたベクトルフィールドの追加について詳しくは、[コレクションスキーマの変更](./add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field) を参照してください。
 - テキスト埋め込み関数も、コレクションの作成時に定義する必要があります。実行時の追加はサポートされていません。
 
 ## TEXT または VARCHAR を選択する\{#choose-text-or-varchar}

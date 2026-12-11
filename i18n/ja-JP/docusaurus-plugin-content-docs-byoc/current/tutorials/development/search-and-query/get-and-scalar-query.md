@@ -499,10 +499,9 @@ curl --request POST \
 
 </Tabs>
 
-<a id="sort-query-results"></a>
 <a id="Sort-Query-Results"></a>
 
-### クエリ結果の並べ替え | PUBLIC\{#sort-query-results-or-public}
+### クエリ結果の並べ替え | PUBLIC\{#sort-query-results}
 
 デフォルトでは、Query は結果を不特定の順序で返します。1 つ以上のスカラーフィールドで結果を並べ替えるには、`order_by` パラメーターを使用します。`order_by` を使用する際は、次の点に注意してください。
 
@@ -1131,7 +1130,7 @@ curl --request POST \
 
 </Tabs>
 
-### クエリ結果の集計 | PUBLIC\{#aggregate-query-results-or-public}
+### クエリ結果の集計 | PUBLIC\{#aggregate-query-results}
 
 1 つ以上のスカラーフィールドでクエリ結果をグループ化し、グループごとに集計を計算できます。サポートされる集計演算子は `count`、`min`、`max`、`sum`、`avg` です。
 

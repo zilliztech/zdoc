@@ -203,7 +203,13 @@ curl --request POST \
 
 <Admonition type="info" title="Note">
 
-グローバルクラスターは Milvus 3.0.x と互換性があります。
+- グローバルクラスターは Milvus 3.0.x と互換性があります。
+
+<NextChannel action="include">
+
+- グローバルクラスターでは、スナップショットを利用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットはすべて利用できなくなります。
+
+</NextChannel>
 
 </Admonition>
 

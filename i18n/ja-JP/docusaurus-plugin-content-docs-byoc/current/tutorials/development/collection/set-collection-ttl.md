@@ -945,7 +945,7 @@ curl --request POST \
 
 </Tabs>
 
-## エンティティレベルの TTL を設定する | PUBLIC\{#set-entity-level-ttl-or-public}
+## エンティティレベルの TTL を設定する | PUBLIC\{#set-entity-level-ttl}
 
 エンティティレベルの TTL では、各エンティティが独自の絶対有効期限を持ちます。この時刻は、スキーマで宣言する専用の `TIMESTAMPTZ` 列に保存され、コレクションの `ttl_field` プロパティを通じて TTL フィールドとして指定されます。
 

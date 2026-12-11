@@ -462,7 +462,7 @@ curl --request POST \
 
 </Tabs>
 
-### 例 2: エンティティレベルの TTL を設定する | PUBLIC\{#example-2-set-entity-level-ttl-or-public}
+### 例 2: エンティティレベルの TTL を設定する | PUBLIC\{#example-2-set-entity-level-ttl}
 
 次のコードスニペットは、既存の `TIMESTAMPTZ` フィールド（`expire_at`）をエンティティレベルの TTL の TTL フィールドとして指定します。コレクションには、その名前の `TIMESTAMPTZ` フィールドがすでに含まれている必要があり、`collection.ttl.seconds` を設定することはできません。2 つの TTL モードは相互に排他的です。
 
