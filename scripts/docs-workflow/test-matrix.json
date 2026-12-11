@@ -122,6 +122,21 @@
       "reason": "REST reference rendering must select localized operation and schema text while preserving source-language fallbacks, render allOf schemas as the single schema they denote (merged properties/required), and keep a combinator left with one option by target/language filtering visible outside any tab group."
     },
     {
+      "id": "docs-ui-markdown-renderer",
+      "paths": [
+        "packages/docs-ui/src/shared/markdown/**"
+      ],
+      "focusedTests": [
+        "pnpm vitest run packages/docs-ui/src/shared/markdown/renderMarkdownHtml.test.ts"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The docs-ui runtime MarkdownIt primitive renders REST descriptions and enum dropdown values through the shared textFilter path; scalars pass through exactly (`?? ''`, never `|| ''`), so a numeric 0 enum value renders as an option instead of being filtered into an empty Possible Values select."
+    },
+    {
       "id": "publication-adapters-zh-cn",
       "paths": [
         "packages/publication-adapters/src/**"
