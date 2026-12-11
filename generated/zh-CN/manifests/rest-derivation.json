@@ -21,7 +21,7 @@
     "19-extract-load-and-transform-v2.json": "7a5deedd96308d24eff07cf236ab6c3865504b36aa81896aac8f233612857260",
     "20-volume-operations-v2.json": "f6022ee20469bbd71e389899a32d5e67ae6ce42bd21c2554011b168d0cfd22a9",
     "21-project-operations-v2.json": "9af4e29516f130db5f9147fa887b9be40d53568c500103c3d26fb619fddade3a",
-    "22-cluster-operations-v2.json": "5894ca459f5110533920d0ba532fd57b071d7b416dbb34557048a2b9af5c706e",
+    "22-cluster-operations-v2.json": "f758dbfdd1412efbe4cda0660ce2010107367be2485d7ec4c49e80224f11839e",
     "23-cloud-migration-v2.json": "fedffff06c7e2b83e6cc6c3df0d8d9971b7ad6ec3889e1ce0f1858156c4445ee",
     "24-backup-and-restore-v2.json": "5120d5448a31d1cd1582aebcb4d6f6467f76aa19cdccc5bd129341dcc55f4150",
     "25-metrics-and-alerts-v2.json": "23b8ed766a4670efa5235beeb1f6708335100490b3497fe603d67472d4198d7c",
@@ -42,8 +42,8 @@
     "40-model-integration-operations-v2.json": "3db60d0ae7097a18139067702bdf5339c74de67557fda67d5e7284bda27ba35a",
     "41-customer-managed-encryption-keys-v2.json": "cc91fce8ddd7864c30d88654248c88c122b70230c3b09a4f17f2bb06316c3949"
   },
-  "generatedAt": "2026-12-11T04:31:51.351Z",
+  "generatedAt": "2026-12-11T04:40:10.718Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "918374df36d01bd6a019d5381c47593090cc63de"
+  "toolingSha": "d94b0e04eb2252a5dfb643508aa10cb27211e373"
 }
