@@ -183,18 +183,67 @@ function put(root, relative, value) {
   fs.writeFileSync(file, value)
 }
 
-function refreshReferenceSourceManifest(repository, sourceCommit) {
+// The checkout's committed Reference translation manifest is dev-owned
+// publication state that master only carries as a stale snapshot. A retirement
+// approval withdrawn from the authoritative registry (the go v2 tombstones in
+// #2165) stays valid on dev because the live manifest records
+// checkpoint-deletion evidence, but the master snapshot predates evidence
+// recording, so the reconciliation compose's `validate-reference --site
+// zh-CN` would fail closed on retired records that are neither
+// registry-approved nor evidenced. The snapshot's retired records are
+// themselves the recorded retirement intent, so the fixture restores exactly
+// the approvals its own committed manifest needs and nothing else.
+// parseReferenceRetirementRegistry re-validates canonical sorting, so a
+// drifted comparator fails loudly instead of masking ordering drift.
+function reconcileSnapshotRetirementRegistry(registry, previousTranslationManifest) {
+  const approvedTuples = new Set(registry.retirements.map(record =>
+    `${record.manual}\0${record.sourcePath}\0${record.targetPath}`))
+  const approvedSourcePaths = new Set(registry.retirements.map(record => record.sourcePath))
+  const approvedTargetPaths = new Set(registry.retirements.map(record => record.targetPath))
+  const missing = (previousTranslationManifest.records ?? []).filter(record =>
+    record.status === 'retired'
+    && !record.retirementEvidence
+    && !approvedTuples.has(`${record.manual}\0${record.sourcePath}\0${record.targetPath}`)
+    && defaultReferenceManualForPath(record.sourcePath) === record.manual
+    && defaultReferenceManualForPath(record.targetPath) === record.manual
+    && !approvedSourcePaths.has(record.sourcePath)
+    && !approvedTargetPaths.has(record.targetPath))
+  if (!missing.length) return null
+  const compareText = (left, right) => (left < right ? -1 : left > right ? 1 : 0)
+  const compareRecords = (left, right) => compareText(left.manual ?? '', right.manual ?? '')
+    || compareText(left.sourcePath ?? '', right.sourcePath ?? '')
+    || compareText(left.targetPath ?? '', right.targetPath ?? '')
+  return parseReferenceRetirementRegistry({
+    schemaVersion: 2,
+    retirements: [...registry.retirements, ...missing.map(record => ({
+      manual: record.manual,
+      sourcePath: record.sourcePath,
+      targetPath: record.targetPath,
+      changeKind: null,
+      rationale: 'Snapshot-tombstone approval restored for the replay fixture: the committed manifest records this retirement without evidence and the live registry no longer approves it',
+    }))].sort(compareRecords),
+  })
+}
+
+function refreshReferencePublicationState(repository, sourceCommit) {
   const sourceManifestPath = path.join(repository, 'generated/en/manifests/reference.json')
   const translationManifestPath = path.join(repository, 'generated/zh-CN/manifests/reference-translations.json')
+  const registryPath = path.join(repository, 'config/reference-retirements.json')
+  const registry = parseReferenceRetirementRegistry(JSON.parse(fs.readFileSync(registryPath, 'utf8')))
+  const previousTranslationManifest = JSON.parse(fs.readFileSync(translationManifestPath, 'utf8'))
+  const reconciledRegistry = reconcileSnapshotRetirementRegistry(registry, previousTranslationManifest)
+  if (reconciledRegistry) {
+    fs.writeFileSync(registryPath, `${JSON.stringify(reconciledRegistry, null, 2)}\n`)
+  }
   const manifests = buildReferenceManifests({
     repositoryRoot: repository,
     sourceRoot: 'content/en/reference',
     targetRoot: 'content/zh-CN/reference',
     sourceCommit,
     manualForPath: defaultReferenceManualForPath,
-    retirementRegistry: parseReferenceRetirementRegistry(JSON.parse(fs.readFileSync(path.join(repository, 'config/reference-retirements.json'), 'utf8'))),
+    retirementRegistry: reconciledRegistry ?? registry,
     previousSourceManifest: JSON.parse(fs.readFileSync(sourceManifestPath, 'utf8')),
-    previousTranslationManifest: JSON.parse(fs.readFileSync(translationManifestPath, 'utf8')),
+    previousTranslationManifest,
   })
   fs.writeFileSync(sourceManifestPath, serializeReferenceManifest(manifests.sourceManifest))
 }
@@ -363,22 +412,28 @@ async function realFaultFixture(t) {
   const runRoot = path.join(root, 'run')
   const evidenceRoot = path.join(root, 'evidence')
   fs.mkdirSync(runRoot)
-  const toolingSha = git(process.cwd(), 'rev-parse', 'HEAD')
+  const checkoutSha = git(process.cwd(), 'rev-parse', 'HEAD')
   git(root, 'init', '--bare', sourceRemote)
   git(root, 'clone', process.cwd(), sourceRepository)
-  git(sourceRepository, 'checkout', '-B', 'dev', toolingSha)
+  git(sourceRepository, 'checkout', '-B', 'dev', checkoutSha)
   git(sourceRepository, 'config', 'user.name', 'Replay Test')
   git(sourceRepository, 'config', 'user.email', 'replay@example.com')
   put(sourceRepository, '.translation-cache/ja-JP.json', '{"files":{}}\n')
   put(sourceRepository, 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/python.md', 'old\n')
   put(sourceRepository, 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/java/java/java.md', 'old\n')
-  refreshReferenceSourceManifest(sourceRepository, toolingSha)
+  refreshReferencePublicationState(sourceRepository, checkoutSha)
   git(sourceRepository, 'add', '.')
   git(sourceRepository, 'commit', '-m', 'seed')
   git(sourceRepository, 'remote', 'remove', 'origin')
   git(sourceRepository, 'remote', 'add', 'origin', sourceRemote)
   git(sourceRepository, 'push', '-u', 'origin', 'dev')
   const baselineSha = git(sourceRepository, 'rev-parse', 'HEAD')
+  // The replayed tooling commit is the seeded state rather than the checkout
+  // head: the reconciliation compose validates inside a worktree checked out
+  // at selection.toolingSha, so that commit must carry the fixture's
+  // reconciled retirement registry and refreshed manifests instead of the
+  // checkout's stale dev-owned snapshot.
+  const toolingSha = baselineSha
   const inputHandoff = handoff()
   inputHandoff.toolingSha = toolingSha
   inputHandoff.targetBaselineSha = baselineSha
@@ -533,14 +588,20 @@ async function realReplayFixture(t) {
   const bareRemote = path.join(root, 'replay.git')
   const targetRepository = path.join(root, 'target')
   fs.mkdirSync(runRoot)
-  const toolingSha = git(process.cwd(), 'rev-parse', 'HEAD')
+  const checkoutSha = git(process.cwd(), 'rev-parse', 'HEAD')
   git(root, 'clone', process.cwd(), targetRepository)
   git(targetRepository, 'config', 'user.name', 'Replay Test')
   git(targetRepository, 'config', 'user.email', 'replay@example.com')
-  refreshReferenceSourceManifest(targetRepository, toolingSha)
-  git(targetRepository, 'add', 'generated/en/manifests/reference.json')
+  refreshReferencePublicationState(targetRepository, checkoutSha)
+  git(targetRepository, 'add', 'generated/en/manifests/reference.json', 'config/reference-retirements.json')
   git(targetRepository, 'commit', '-m', 'refresh Reference publication state')
   const targetBaselineSha = git(targetRepository, 'rev-parse', 'HEAD')
+  // The replayed tooling commit is the seeded state rather than the checkout
+  // head: the reconciliation compose validates inside a worktree checked out
+  // at selection.toolingSha, so that commit must carry the fixture's
+  // reconciled retirement registry and refreshed manifests instead of the
+  // checkout's stale dev-owned snapshot.
+  const toolingSha = targetBaselineSha
   const inputHandoff = handoff()
   inputHandoff.toolingSha = toolingSha
   inputHandoff.targetBaselineSha = targetBaselineSha
