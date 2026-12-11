@@ -2,6 +2,8 @@ schema_version: 1
 watchers:
   bulkwriter-options:
     commit: 075cc300025a4c3d0bed00867a1e97987f2bd7f2
+  client-session:
+    commit: 075cc300025a4c3d0bed00867a1e97987f2bd7f2
   client-telemetry:
     commit: 075cc300025a4c3d0bed00867a1e97987f2bd7f2
   flush-event:
