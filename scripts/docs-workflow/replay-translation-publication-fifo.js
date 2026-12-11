@@ -1031,7 +1031,12 @@ function prepareFaultRepository({evidenceRoot, sourceRemote, toolingSha, label})
   git(evidenceRoot, ['--git-dir', remote, 'config', '--remove-section', 'remote.origin'], {allowFailure: true})
   git(evidenceRoot, ['clone', '--branch', 'dev', remote, repository])
   git(evidenceRoot, ['clone', '--branch', 'dev', remote, racer])
-  git(repository, ['fetch', '--no-tags', process.cwd(), toolingSha])
+  // The replayed tooling commit usually arrives with the seeded fixture
+  // remote (the fixtures seed their own reconciled tooling state); only
+  // reach back into the running checkout when it is genuinely missing.
+  if (git(repository, ['cat-file', '-e', `${toolingSha}^{commit}`], {allowFailure: true}).status !== 0) {
+    git(repository, ['fetch', '--no-tags', process.cwd(), toolingSha])
+  }
   for (const checkout of [repository, racer]) {
     git(checkout, ['config', 'user.name', 'Translation replay fault'])
     git(checkout, ['config', 'user.email', 'translation-replay@example.com'])
