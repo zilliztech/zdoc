@@ -32,12 +32,25 @@ sources:
 # `paths` is the narrowing that provides the file-level fallback (T2) and the T1 discovery
 # scope. `discovery: true` lets the lane *propose* unknown cloud-looking identifiers — it never
 # edits this file, the lexicon, or `manual.yaml`.
-#
-# `Client/session.md` is deliberately absent: it publishes the cloud-only
-# `MilvusClient.session(clusterId)`, but registering it as a cloud page is a human decision
-# (D4), and `shared-docs-cloud-param-audit.js --group node` reports it under 云页候选 until
-# someone makes that call.
 watchers:
+  # Client/session.md publishes the cloud-only `MilvusClient.session(clusterId)` (a lightweight
+  # DQL session that injects `cluster_id` into search/query/get requests; the open-source
+  # server has no equivalent). It stayed unregistered until upstream retired the pages it
+  # duplicated in the shared tree: milvus-io/web-content#1383 (closed 2026-12-10, the session
+  # family removed), so the zdoc page is now the only session documentation and its identity is
+  # free (the D4 ruling: keep ours, never mirror an upstream page). `discovery: false` on
+  # purpose: session hunks bind through `semantic:session` (T0) and the rest of the file through
+  # the path tier, while the group-level discovery already proposes unknown identifiers — this
+  # watcher must not pull every unknown `MilvusClient.ts` identifier into the page.
+  - name: client-session
+    source: sdk
+    paths:
+      - milvus/MilvusClient.ts
+    symbols: [semantic:session]
+    discovery: false
+    cloud_pages:
+      - Client/session.md
+
   # Client telemetry is a Cloud-only client option.
   - name: client-telemetry
     source: sdk
