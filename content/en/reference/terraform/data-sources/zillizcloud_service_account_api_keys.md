@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Lists all matching Service Account API key metadata. Secrets are never returned. Automatically reads all pages. | Cloud"
 sidebar_position: 44
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

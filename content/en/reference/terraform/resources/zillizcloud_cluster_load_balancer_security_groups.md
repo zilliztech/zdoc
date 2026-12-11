@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages the load balancer security groups for a Zilliz Cloud cluster. This resource allows you to associate security groups with the load balancer of a specific cluster. This provides network-level security control for cluster access. Typical use case: Configure network access controls and security boundaries for cluster load balancers in cloud environments. | Cloud"
 sidebar_position: 8
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

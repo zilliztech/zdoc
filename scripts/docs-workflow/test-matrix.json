@@ -1709,11 +1709,16 @@
         "packages/docs-ui/src/shared/components/ChannelCode/**",
         "packages/docs-ui/src/shared/components/ReleaseChannelPaginator/**",
         "packages/docs-ui/src/shared/theme/DocItem/Paginator/**",
+        "packages/docs-ui/src/shared/navigation/manualReferenceNavigation*",
+        "packages/docs-ui/src/shared/navigation/referenceTargets.generated.ts",
+        "packages/docs-tooling/src/manuals/derive/referencePresentation.ts",
         "packages/docs-tooling/src/lark/codeVariantFilter*",
         "packages/docs-tooling/src/lark/CODE_VARIANTS.md"
       ],
       "focusedTests": [
         "pnpm vitest run packages/docs-ui/src/shared/utils/releaseChannel.test.ts",
+        "pnpm vitest run packages/docs-ui/src/shared/navigation/manualReferenceNavigation.test.ts",
+        "pnpm vitest run packages/docs-tooling/src/manuals/derive/referencePresentation.test.ts",
         "pnpm vitest run packages/docs-ui/src/shared/i18n/uiText.test.ts",
         "pnpm vitest run apps/docs/src/config/createDocusaurusConfig.test.ts",
         "node --test apps/docs/plugins/release-channel-routes/index.test.js",
@@ -1737,7 +1742,7 @@
         "pnpm typecheck",
         "git diff --check"
       ],
-      "reason": "Release Channel (CURRENT/NEXT/RETIRE-IN-NEXT) front matter and sidebar customProps gate per-channel docs per deployment: runtime env.js injection, client gating with the shared 404 page and banner, server-side route blocking in both directions (NEXT routes blocked on CURRENT deployments, RETIRE-IN-NEXT routes blocked on NEXT deployments), and build capability exclusions must stay aligned. Block-level gating adds the globally registered NextChannel MDX component (CURRENT-fail-closed runtime gate), writer pass-through plus structural lint, and translation output parity for the channel tags; the right-rail TOC filters its build-time entries at runtime, dropping items whose heading anchor the deployment's channel hides. Static AI surfaces (.md copies, llms.txt) and description front matter resolve the CURRENT view of block gates via the shared next-channel-view resolver; RETIRE-IN-NEXT pages stay CURRENT-view everywhere until their record is removed. Code-block channel directives ((next|current)-channel-*) add the ChannelCode renderer wrapper, fence-interior resolution in the static resolver, and Fetch-time structural/ reserved-target lint. The sidebar filter must remove hidden-channel leaves at any nesting depth, and the paginator override keeps Previous/Next from advertising routes the sidebar hides and the nginx gate blocks."
+      "reason": "Release Channel (CURRENT/NEXT/RETIRE-IN-NEXT) front matter and sidebar customProps gate per-channel docs per deployment: runtime env.js injection, client gating with the shared 404 page and banner, server-side route blocking in both directions (NEXT routes blocked on CURRENT deployments, RETIRE-IN-NEXT routes blocked on NEXT deployments), and build capability exclusions must stay aligned. Block-level gating adds the globally registered NextChannel MDX component (CURRENT-fail-closed runtime gate), writer pass-through plus structural lint, and translation output parity for the channel tags; the right-rail TOC filters its build-time entries at runtime, dropping items whose heading anchor the deployment's channel hides. Static AI surfaces (.md copies, llms.txt) and description front matter resolve the CURRENT view of block gates via the shared next-channel-view resolver; RETIRE-IN-NEXT pages stay CURRENT-view everywhere until their record is removed. Code-block channel directives ((next|current)-channel-*) add the ChannelCode renderer wrapper, fence-interior resolution in the static resolver, and Fetch-time structural/ reserved-target lint. The sidebar filter must remove hidden-channel leaves at any nesting depth, and the paginator override keeps Previous/Next from advertising routes the sidebar hides and the nginx gate blocks. Reference navigation entries derive a landingChannel flag from the manual's fragment gate (terraform), so the secondary navbar leaves, the manual-reference sidebar targets, and the mobile menu hide a NEXT-only manual on CURRENT deployments instead of advertising dead links."
     },
     {
       "id": "docs-tooling-runtime-contract",
@@ -2408,6 +2413,7 @@
       "focusedTests": [
         "node --test packages/docs-tooling/src/reference/terraform/terraformFragments.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/terraformGen.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/terraformGen.next-channel.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/terraformDerivationManifest.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/terraformParity.test.mjs",
         "node scripts/verify-terraform-schema-parity.mjs"
@@ -2419,7 +2425,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "Terraform reference fragments are the source truth for the generated English provider/resource/data-source pages; the contract gate validates the four schemas, inventory, generator, derivation manifest, and the schema-parity gate against the pinned release skeleton, so a fragment or skeleton change cannot silently drift from the upstream provider schema (generated pages and sidebar are dev-owned publication state until the first fetch, per the rust/cpp/go onboarding precedent)."
+      "reason": "Terraform reference fragments are the source truth for the generated English provider/resource/data-source pages; the contract gate validates the four schemas, inventory, generator, derivation manifest, and the schema-parity gate against the pinned release skeleton, so a fragment or skeleton change cannot silently drift from the upstream provider schema (generated pages and sidebar are dev-owned publication state until the first fetch, per the rust/cpp/go onboarding precedent). The per-page `nextChannel` fragment gate stages pages on the NEXT release channel (front matter channel, sidebar customProps, navigation landingChannel) and promotion deletes the fragment field, so the gate vocabulary and its generated markers are pinned by the next-channel suite."
     },
     {
       "id": "terraform-upstream-watchdog",

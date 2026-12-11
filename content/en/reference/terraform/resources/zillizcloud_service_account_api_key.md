@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages an API key belonging to a Service Account. The key inherits all account permissions. The secret is returned only on creation and stored in Terraform state; protect your state backend. Import cannot recover the secret. The owning account must be active when creating or editing keys. Changing expire_days replaces the key; use create_before_destroy when rotating credentials. | Cloud"
 sidebar_position: 20
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

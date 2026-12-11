@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages automated backups for a Zilliz Cloud cluster, including backup frequency, retention period, and optional cross-region backup copies. | Cloud"
 sidebar_position: 2
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

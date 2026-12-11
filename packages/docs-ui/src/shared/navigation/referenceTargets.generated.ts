@@ -15,7 +15,7 @@ export const referenceTargetAliases: Readonly<Record<string, ReferenceTargetKind
   "terraform": "terraform",
 };
 
-export const referenceTargetNavigation: ReadonlyArray<Readonly<{kind: ReferenceTargetKind; label: {en: string; 'zh-CN': string}; landingHref: string; hrefPrefixes: readonly string[]; sites: readonly ('en' | 'zh-CN')[]}>> = [
+export const referenceTargetNavigation: ReadonlyArray<Readonly<{kind: ReferenceTargetKind; label: {en: string; 'zh-CN': string}; landingHref: string; hrefPrefixes: readonly string[]; sites: readonly ('en' | 'zh-CN')[]; landingChannel?: 'next'}>> = [
   {kind: "python", label: {en: "Python SDK", 'zh-CN': "Python SDK"}, landingHref: "/reference/python", hrefPrefixes: ["/reference/python"], sites: ["en", "zh-CN"]},
   {kind: "java", label: {en: "Java SDK", 'zh-CN': "Java SDK"}, landingHref: "/reference/java", hrefPrefixes: ["/reference/java"], sites: ["en", "zh-CN"]},
   {kind: "nodejs", label: {en: "Node.js SDK", 'zh-CN': "Node.js SDK"}, landingHref: "/reference/nodejs", hrefPrefixes: ["/reference/nodejs", "/reference/node"], sites: ["en", "zh-CN"]},
@@ -24,5 +24,5 @@ export const referenceTargetNavigation: ReadonlyArray<Readonly<{kind: ReferenceT
   {kind: "cli", label: {en: "CLI", 'zh-CN': "Zilliz CLI"}, landingHref: "/reference/cli", hrefPrefixes: ["/reference/cli"], sites: ["en", "zh-CN"]},
   {kind: "rust", label: {en: "Rust SDK", 'zh-CN': "Rust SDK"}, landingHref: "/reference/rust", hrefPrefixes: ["/reference/rust"], sites: ["en", "zh-CN"]},
   {kind: "restful", label: {en: "REST API", 'zh-CN': "RESTful API"}, landingHref: "/reference/restful", hrefPrefixes: ["/reference/restful"], sites: ["en", "zh-CN"]},
-  {kind: "terraform", label: {en: "Terraform Provider", 'zh-CN': "Terraform Provider"}, landingHref: "/reference/terraform", hrefPrefixes: ["/reference/terraform"], sites: ["en"]},
+  {kind: "terraform", label: {en: "Terraform Provider", 'zh-CN': "Terraform Provider"}, landingHref: "/reference/terraform", hrefPrefixes: ["/reference/terraform"], sites: ["en"], landingChannel: "next"},
 ];

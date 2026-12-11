@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Restores an existing backup into a new Dedicated cluster in the source cluster's region. Name, description, and CU size are updated in place. Changing the source, backup, target project, collection status, or version selection replaces the cluster and can delete data added after the restore. Tracking the restore job requires observability read permission on the target project. A failed or canceled job fails the apply and protects the recorded target from automatic deletion. If the target disappears, a subsequent plan can retry the restore. An observation timeout records the target and job with a warning so refresh can resume tracking. Until success has been observed, a job-read failure blocks refresh and apply. | Cloud"
 sidebar_position: 9
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

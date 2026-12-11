@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "On-demand Query Cluster resource. Configurable fields are replacement-only because the public API does not expose an update endpoint. | Cloud"
 sidebar_position: 14
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

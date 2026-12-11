@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages a project in Zilliz Cloud. This resource allows you to create and manage projects. Typical use case: creating projects with specific plan types and region bindings. Project region bindings are append-only. The project API can add regions to a project but cannot remove them, so removing values from region_ids returns a Terraform error instead of silently ignoring the change. | Cloud"
 sidebar_position: 18
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

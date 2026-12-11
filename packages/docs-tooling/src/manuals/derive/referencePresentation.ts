@@ -1,5 +1,30 @@
+import {createRequire} from 'node:module';
 import {manualRegistry} from '../registry.ts';
 import type {ReferencePresentation, SiteId} from '../schema.ts';
+
+// The terraform axis is the only reference that carries per-page release-channel
+// gates (fragment `nextChannel`, resolved by terraformFragments.js). The
+// landing gate decides whether the manual's navigation entries are hidden on
+// CURRENT deployments (docs-ui releaseChannel.ts).
+const requireFromDerive = createRequire(import.meta.url);
+const {readTerraformLandingGate} = requireFromDerive('../../reference/terraform/terraformFragments.js') as {
+  readTerraformLandingGate: (fragmentRoot?: string) => 'next' | null;
+};
+
+let cachedTerraformLandingChannel: 'next' | null | undefined;
+
+function terraformLandingChannel(): 'next' | null {
+  if (cachedTerraformLandingChannel === undefined) {
+    cachedTerraformLandingChannel = readTerraformLandingGate();
+  }
+  return cachedTerraformLandingChannel;
+}
+
+/** Release channel of a manual's landing page, or null when the manual has no
+ * gate. Only the terraform reference implements the fragment gate today. */
+function landingChannelFor(referenceKind: string): 'next' | null {
+  return referenceKind === 'terraform' ? terraformLandingChannel() : null;
+}
 
 type PresentationManual = Readonly<{
   id: string;
@@ -88,6 +113,7 @@ export type DocsUiReferenceTarget = Readonly<{
   landingHref: string;
   hrefPrefixes: readonly string[];
   sites: readonly ('en' | 'zh-CN')[];
+  landingChannel?: 'next';
 }>;
 
 export function docsUiReferenceTargets(): Readonly<{
@@ -109,12 +135,14 @@ export function docsUiReferenceTargets(): Readonly<{
     // English-only references must not render a zh-CN entry in the docs-ui
     // manual navigation, which is built from this generated module.
     const sites = ['en', ...(manual?.publications['zh-CN']?.enabled === true ? ['zh-CN'] : [])] as ('en' | 'zh-CN')[];
+    const landingChannel = landingChannelFor(presentation.referenceKind);
     return {
       kind: presentation.referenceKind,
       label: {en: presentation.label.en, 'zh-CN': presentation.label['zh-CN']},
       landingHref: presentation.href,
       hrefPrefixes: presentation.referenceKind === 'nodejs' ? [presentation.href, '/reference/node'] : [presentation.href],
       sites,
+      ...(landingChannel ? {landingChannel} : {}),
     };
   });
   return {kinds, aliases, navigation};
@@ -263,8 +291,8 @@ export function generateDocsUiReferenceTargetsModule(): string {
     ...Object.entries(targets.aliases).map(([key, value]) => `  ${quote(key)}: ${quote(value)},`),
     '};',
     '',
-    `export const referenceTargetNavigation: ReadonlyArray<Readonly<{kind: ReferenceTargetKind; label: {en: string; 'zh-CN': string}; landingHref: string; hrefPrefixes: readonly string[]; sites: readonly ('en' | 'zh-CN')[]}>> = [`,
-    ...targets.navigation.map(target => `  {kind: ${quote(target.kind)}, label: {en: ${quote(target.label.en)}, 'zh-CN': ${quote(target.label['zh-CN'])}}, landingHref: ${quote(target.landingHref)}, hrefPrefixes: [${target.hrefPrefixes.map(quote).join(', ')}], sites: [${target.sites.map(quote).join(', ')}]},`),
+    `export const referenceTargetNavigation: ReadonlyArray<Readonly<{kind: ReferenceTargetKind; label: {en: string; 'zh-CN': string}; landingHref: string; hrefPrefixes: readonly string[]; sites: readonly ('en' | 'zh-CN')[]; landingChannel?: 'next'}>> = [`,
+    ...targets.navigation.map(target => `  {kind: ${quote(target.kind)}, label: {en: ${quote(target.label.en)}, 'zh-CN': ${quote(target.label['zh-CN'])}}, landingHref: ${quote(target.landingHref)}, hrefPrefixes: [${target.hrefPrefixes.map(quote).join(', ')}], sites: [${target.sites.map(quote).join(', ')}]${target.landingChannel ? `, landingChannel: ${quote(target.landingChannel)}` : ''}},`),
     '];',
     '',
   ];

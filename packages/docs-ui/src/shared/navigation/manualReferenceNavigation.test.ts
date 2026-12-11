@@ -1,8 +1,8 @@
 import {describe, expect, it} from 'vitest';
-import {getManualReferenceNavigation} from './manualReferenceNavigation';
+import {getManualReferenceNavigation, referenceNavLeafIsNextChannel} from './manualReferenceNavigation';
 
 describe('getManualReferenceNavigation', () => {
-  it('returns the English reference labels, back routes, and target order', () => {
+  it('returns the English reference labels, back routes, and target order on CURRENT (default)', () => {
     const navigation = getManualReferenceNavigation('en');
 
     expect(navigation.clientLibrariesLabel).toBe('Client Libraries');
@@ -10,6 +10,8 @@ describe('getManualReferenceNavigation', () => {
     expect(navigation.installSdksLabel).toBe('Install SDKs');
     expect(navigation.installSdksHref).toBe('/docs/install-sdks');
     expect(navigation.toolsHref).toBe('/docs/agents-and-prompts');
+    // The terraform manual's landing page is gated to NEXT, so the CURRENT
+    // default (fail closed) must not offer a dead entry.
     expect(navigation.targets.map(target => [target.kind, target.label])).toEqual([
       ['python', 'Python SDK'],
       ['java', 'Java SDK'],
@@ -19,7 +21,6 @@ describe('getManualReferenceNavigation', () => {
       ['cli', 'CLI'],
       ['rust', 'Rust SDK'],
       ['restful', 'REST API'],
-      ['terraform', 'Terraform Provider'],
     ]);
     expect(navigation.targets.find(target => target.kind === 'nodejs')).toMatchObject({
       landingHref: '/reference/nodejs',
@@ -32,6 +33,26 @@ describe('getManualReferenceNavigation', () => {
     expect(navigation.entryRedirects).toEqual({
       '/reference/cli/overview': '/reference/cli/cli/overview',
     });
+  });
+
+  it('keeps the NEXT-gated terraform entry on NEXT deployments', () => {
+    const navigation = getManualReferenceNavigation('en', 'next');
+
+    const terraform = navigation.targets.find(target => target.kind === 'terraform');
+    expect(terraform).toMatchObject({
+      label: 'Terraform Provider',
+      landingHref: '/reference/terraform',
+      hrefPrefixes: ['/reference/terraform'],
+      landingChannel: 'next',
+    });
+    expect(navigation.targets.map(target => target.kind)).toContain('restful');
+  });
+
+  it('fails closed for unknown or missing channel values', () => {
+    for (const channel of [undefined, '', 'CURRENT', 'retire-in-next', 'bogus']) {
+      expect(getManualReferenceNavigation('en', channel).targets.map(target => target.kind))
+        .not.toContain('terraform');
+    }
   });
 
   it('uses the English adapter for the Japanese site integration', () => {
@@ -72,5 +93,20 @@ describe('getManualReferenceNavigation', () => {
     expect(Object.isFrozen(navigation.targets[0])).toBe(true);
     expect(Object.isFrozen(navigation.targets[0].hrefPrefixes)).toBe(true);
     expect(Object.isFrozen(navigation.entryRedirects)).toBe(true);
+  });
+});
+
+describe('referenceNavLeafIsNextChannel', () => {
+  it('flags the terraform leaf as a dead link on CURRENT deployments', () => {
+    expect(referenceNavLeafIsNextChannel({prefix: '/reference/terraform'}, 'current')).toBe(true);
+    expect(referenceNavLeafIsNextChannel({href: '/reference/terraform/'}, undefined)).toBe(true);
+  });
+
+  it('keeps the leaf on NEXT deployments and unknown prefixes', () => {
+    expect(referenceNavLeafIsNextChannel({prefix: '/reference/terraform'}, 'next')).toBe(false);
+    expect(referenceNavLeafIsNextChannel({prefix: '/reference/restful'}, 'current')).toBe(false);
+    expect(referenceNavLeafIsNextChannel({prefix: '/reference/node'}, 'current')).toBe(false);
+    expect(referenceNavLeafIsNextChannel({prefix: '/docs'}, 'current')).toBe(false);
+    expect(referenceNavLeafIsNextChannel({}, 'current')).toBe(false);
   });
 });

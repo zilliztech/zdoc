@@ -60,6 +60,51 @@ both directions. **The page set is derived from the pinned schema, never
 hardcoded from the design**: `v0.6.47` has 23 resources + 23 data sources + 1
 provider page = **47 pages** (607 attributes including nested blocks).
 
+## Release channel gate (2026-12-11)
+
+Every page fragment carries a top-level `nextChannel` field — the per-page
+release-channel gate, mirroring the REST `x-next-channel` vocabulary
+(`resolveNextChannel` in `refGen.js`, consumed by the shared docs-ui
+`releaseChannel.ts` machinery):
+
+- `"include"` — the page ships on the **NEXT** release channel only. The
+  generator emits front matter `channel: next` plus
+  `sidebar_custom_props.channel`, marks the sidebar items with
+  `customProps.channel: next`, and the build lists the page's route in
+  `release-channel-routes.txt`, which the container entrypoint turns into
+  nginx 404 rules on CURRENT deployments. The docs-ui sidebar filters, the
+  DocItem 404 swap, `noindex`, and the llms.txt/sitemap exclusions are the
+  existing generic release-channel layers — nothing in them is
+  terraform-specific.
+- absent — the page is on the CURRENT channel (published).
+
+The value domain is fail-closed twice: the fragment schema accepts only
+`include`, and `resolveNextChannel` (`terraformFragments.js`, shared with
+`terraformGen.js`) rejects anything else (`TERRAFORM_NEXT_CHANNEL_INVALID`).
+`retire-in-next` is not modeled on this axis yet; extend the vocabulary and
+schema together if a retirement is ever staged.
+
+**Navigation entries follow the landing gate.**
+`manuals/derive/referencePresentation.ts` reads the landing fragment's gate
+(`readTerraformLandingGate`) and emits `landingChannel: 'next'` on the
+terraform entry of `packages/docs-ui/src/shared/navigation/referenceTargets.generated.ts`
+(run `node scripts/generate-reference-presentation.js` after changing gates).
+The secondary navbar, the manual-reference sidebar and the mobile menu hide
+entries whose landing is NEXT-gated while the deployment serves CURRENT, so a
+fully gated manual leaves no dead navigation links behind. This flag lives
+only in the docs-ui generated module — the site-config dropdown and
+`config/reference-navigation.json` stay channel-free by design (the site
+profile schema is strict).
+
+**Initial state:** all 47 pages are gated (whole-manual NEXT staging, 2026-12-11
+ruling). **Promotion** is a reviewed master PR that deletes the `nextChannel`
+fields (all of them, or per page — the gate is per-page by design), reruns
+`generate-reference-presentation.js` so `landingChannel` clears, and lets the
+master→dev sync / Fetch regenerate the pages without `channel:`; the route
+then leaves the NEXT listing on the next build. **P2 refresh note:** the
+bootstrap script does not stamp gates — after a refresh regenerates fragments
+from a newer provider schema, re-apply `nextChannel` before publishing.
+
 ## Source of truth and parity
 
 - `meta/provider.json`, `meta/resources/*.json`, `meta/data-sources/*.json` are
@@ -106,8 +151,11 @@ beta: false
 added_since: false          # no per-release history at P0; P3 may derive it
 last_modified: false
 deprecate_since: false
+channel: next               # release-channel gate; absent once promoted
 description: "<summary first paragraph> | Cloud"
 sidebar_position: 7
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ```
 

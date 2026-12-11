@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages a Zilliz Cloud Global Cluster. The first cluster entry is created as the primary cluster, and every subsequent entry is created as a secondary cluster. | Cloud"
 sidebar_position: 12
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

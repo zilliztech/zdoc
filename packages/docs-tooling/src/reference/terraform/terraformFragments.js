@@ -225,6 +225,37 @@ function pageSummary(page, locale, translations) {
   return translations.summaries[page.slug]
 }
 
+// Release-channel vocabulary for the per-page gate (fragment `nextChannel`),
+// shared with terraformGen.js and the manuals/derive presentation layer.
+// `include` stages the page on the NEXT release channel only; promotion is a
+// reviewed master PR that deletes the fragment field and regenerates.
+const NEXT_CHANNEL_VOCABULARY = Object.freeze({
+  include: 'next',
+})
+
+function resolveNextChannel(page) {
+  if (page.nextChannel === undefined) return null
+  const channel = NEXT_CHANNEL_VOCABULARY[page.nextChannel]
+  if (channel === undefined) {
+    fail(
+      'TERRAFORM_NEXT_CHANNEL_INVALID',
+      `${page.name}: nextChannel ${JSON.stringify(page.nextChannel)}; vocabulary is ${Object.keys(NEXT_CHANNEL_VOCABULARY).join(', ')}`,
+    )
+  }
+  return channel
+}
+
+/** Release channel of the manual's landing page (the provider fragment), the
+ * signal the reference navigation derives its `landingChannel` entry flag
+ * from. Loads and schema-validates only provider.json. */
+function readTerraformLandingGate(fragmentRoot = META_DIR) {
+  const providerPath = path.join(fragmentRoot, 'provider.json')
+  if (!fs.existsSync(providerPath)) fail('TERRAFORM_PROVIDER_FRAGMENT_MISSING', providerPath)
+  const page = JSON.parse(fs.readFileSync(providerPath, 'utf8'))
+  assertPageShape(page, 'provider.json')
+  return resolveNextChannel(page)
+}
+
 function attributeDescription(attribute, locale, translations) {
   if (locale === 'en') return attribute.description
   return attribute.description ? translations.descriptions[attribute.description] : ''
@@ -278,6 +309,7 @@ module.exports = {
   LOCALES,
   LOCALE_ROOTS,
   META_DIR,
+  NEXT_CHANNEL_VOCABULARY,
   SUPPORTED_LOCALES,
   TRANSLATED_LOCALES,
   assertInventoryMatches,
@@ -291,5 +323,7 @@ module.exports = {
   loadTranslations,
   outputPathFor,
   pageSummary,
+  readTerraformLandingGate,
+  resolveNextChannel,
   walkAttributes,
 }

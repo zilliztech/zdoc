@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages a database in a Zilliz Cloud cluster. This resource allows you to create, read, and delete databases for a specific cluster using its connect address. Typical use case: managing logical databases for multi-tenancy, isolation, and organization of data. | Cloud"
 sidebar_position: 11
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

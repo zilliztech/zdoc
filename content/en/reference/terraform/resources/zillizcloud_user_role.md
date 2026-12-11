@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages the roles assigned to a user in a Zilliz Cloud cluster. This resource allows you to grant or revoke one or more roles for a specific user within a cluster using its connect address. Typical use case: manage user permissions and access control for database security and multi-tenant environments. | Cloud"
 sidebar_position: 22
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 

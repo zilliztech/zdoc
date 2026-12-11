@@ -7,8 +7,11 @@ beta: false
 added_since: false
 last_modified: false
 deprecate_since: false
+channel: next
 description: "Manages a collection partition in a Zilliz Cloud database. Changing db_name, connect_address, or collection_name will force resource replacement. Only partition_name can be updated in-place. | Cloud"
 sidebar_position: 15
+sidebar_custom_props:
+  channel: next
 displayed_sidebar: terraformSidebar
 ---
 
