@@ -463,3 +463,32 @@ test('protects inline code with simple generic arguments before JSX spans', () =
   const protectedInput = protectTranslationInput(source)
   assert.equal(protectedInput.content.includes('vector'), false)
 })
+
+test('accepts a final newline the writer adds to a file that ends at its closing fence', () => {
+  // Reference pages are extracted from source trees in which some files end
+  // exactly at their last closing fence. Translation writes normalize the
+  // missing final newline, which used to fail the fenced-code comparison for
+  // a document whose only difference was that newline: the whole page could
+  // never translate, and the dispatcher blocked the group as stalled.
+  const source = '# Alias\n\nRepresents an alias.\n\n```go\ntype Alias struct {\n\tName string\n}\n```'
+  assert.equal(source.endsWith('\n'), false)
+
+  const target = '# 别名\n\n表示一个别名。\n\n```go\ntype Alias struct {\n\tName string\n}\n```\n'
+  assert.deepEqual(validateProtectedContent(source, target), [])
+
+  const crlf = '# 别名\n\n表示一个别名。\n\n```go\ntype Alias struct {\n\tName string\n}\n```\r\n'
+  assert.deepEqual(validateProtectedContent(source, crlf), [])
+})
+
+test('still rejects a fenced code block altered before an added final newline', () => {
+  const source = '# Alias\n\nRepresents an alias.\n\n```go\ntype Alias struct {\n\tName string\n}\n```'
+  // Only the trailing newline is insignificant: content inside the span stays
+  // byte-compared, so a translator that reformats the block is still stopped.
+  for (const target of [
+    '# 别名\n\n表示一个别名。\n\n```go\ntype Alias struct {\n\tName  string\n}\n```\n',
+    '# 别名\n\n表示一个别名。\n\n```go\ntype Alias struct {\n\n\tName string\n}\n```\n',
+    '# 别名\n\n表示一个别名。\n\n```go\ntype Alias {\n\tName string\n}\n```\n',
+  ]) {
+    assert.equal(validateProtectedContent(source, target).length > 0, true, target)
+  }
+})

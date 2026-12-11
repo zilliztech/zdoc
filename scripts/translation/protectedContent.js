@@ -297,7 +297,16 @@ function manifestEntries(source, options = {}) {
     const newline = original.endsWith('\r\n') ? '\r\n' : original.endsWith('\n') ? '\n' : ''
     const marker = markerFor(index, span.category, original)
     const lineIndex = source.slice(0, span.start).split('\n').length - 1
-    return {...span, marker, transport: `${marker}${newline}`, original, lineIndex}
+    // A span that runs to end-of-file carries whatever the file's final byte
+    // happens to be. Editors, formatters, and the translation writer all
+    // normalize a missing final newline by adding one, so a source that ends
+    // exactly at its closing fence can never be reproduced byte-for-byte: the
+    // gate would report a fenced-code mismatch no matter what the translator
+    // wrote. Whether the file ends with a newline is a file-level formatting
+    // artifact rather than translatable content, so comparisons treat it as
+    // insignificant. Everything inside the span stays strictly byte-compared.
+    const atEof = span.end >= source.length
+    return {...span, atEof, marker, transport: `${marker}${newline}`, original, lineIndex}
   })
   const grouped = entries.map((entry, index) => ({
     ...entry,
@@ -450,7 +459,15 @@ function entryLocation(content, entry, pathLabel) {
 }
 
 function protectedEntryKey(entry) {
-  return `${entry.category}\0${entry.original}`
+  // Compare the EOF-terminated span without its optional final newline. See
+  // manifestEntries: a target that adds the newline a source file lacks is the
+  // writer normalizing the file, not a translator altering protected content.
+  const original = entry.atEof && entry.original.endsWith('\r\n')
+    ? entry.original.slice(0, -2)
+    : entry.atEof && entry.original.endsWith('\n')
+      ? entry.original.slice(0, -1)
+      : entry.original
+  return `${entry.category}\0${original}`
 }
 
 function unmatchedEntries(entries, oppositeEntries) {
