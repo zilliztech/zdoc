@@ -10,7 +10,8 @@ run-name: shared-docs-manual-update ${{ inputs.mode || 'update' }} ${{ github.ev
 # `scripts/docs-workflow/discover-manual-groups.js`; `promote` is a deliberate
 # human dispatch targeting a single explicit `group`.
 # Publish-surface safety (B + tiered blocking): a removed page still published at
-# the current pin blocks the run before anything is staged, and every unadjudicated
+# the current pin blocks the run before anything is staged and files a per-group
+# adjudication issue (closed once the block clears), and every unadjudicated
 # addition rides behind a new `exclude` entry plus a deferred `ledger.json` entry —
 # the advisory model stage only drafts proposals into those entries and never
 # decides, so adoption always needs a human-authored edit.
@@ -162,8 +163,11 @@ jobs:
     permissions:
       # Delivery (branch push, PR creation, validation dispatch) runs on the
       # built-in GITHUB_TOKEN; every analysis step in this job only reads.
+      # A blocked update lane files and later closes the per-group
+      # blocked-surface adjudication issue with the same token.
       contents: write
       pull-requests: write
+      issues: write
       actions: write
     env:
       MODE: ${{ inputs.mode || 'update' }}
@@ -323,8 +327,12 @@ jobs:
         run: |
           set -euo pipefail
           out="$CANDIDATE_OUT"
-          # The command's final stdout line is a JSON contract; authenticate it before use.
-          tail -n 1 "$RUNNER_TEMP/shared-docs-lane.log" | grep -q '^{' || { echo '::error::lane summary line missing'; exit 1; }
+          # The command emits a JSON summary line on stdout. On a non-zero exit —
+          # including the tolerated blocked exit 3 — pnpm appends an ` ELIFECYCLE
+          # Command failed...` line after it on stderr, and the capture step merges
+          # both streams into one log, so authenticate the summary line by presence
+          # rather than by position.
+          grep -q '^{"exitCode"' "$RUNNER_TEMP/shared-docs-lane.log" || { echo '::error::lane summary line missing'; exit 1; }
           if [ "$MODE" = update ]; then
             if jq -e '.blocked == true' "$out/report.json" > /dev/null; then
               echo 'result=blocked' >> "$GITHUB_OUTPUT"
@@ -348,10 +356,14 @@ jobs:
       # Tiered blocking, tier one: a removal that would retire a live route stops the
       # lane before anything is staged. The redirect decision has no default, so the
       # run fails red and the summary carries the adjudication recipe instead of a PR.
+      # The summary dies with the failed run, so the request is also filed as a
+      # per-group issue (one open issue at a time, updated in place while the block
+      # persists, closed by the lane once a later run classifies as anything else).
       - name: Report the blocked surface
         if: steps.single_flight.outputs.proceed == 'true' && steps.classify.outputs.result == 'blocked'
         env:
           CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           {
@@ -365,6 +377,43 @@ jobs:
             echo 'Commit the adjudication on master, then re-run the lane.'
           } >> "$GITHUB_STEP_SUMMARY"
           jq -r '.removedPublished[]' "$CANDIDATE_OUT/report.json" | sed 's/^/blocked-removal: /'
+          title="[shared-docs-lane] $GROUP blocked: removed page(s) still published at the pin"
+          body="$RUNNER_TEMP/shared-docs-blocked-issue.md"
+          {
+            echo "The \`$GROUP\` manual update lane could not stage a candidate: the upstream tracking head removed page(s) that are still published at the current pin. Retiring a live route needs a human redirect decision, so nothing was staged or delivered."
+            echo ''
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo ''
+            echo "Tracking pin: \`$(jq -r '.from' "$CANDIDATE_OUT/report.json")\` → \`$(jq -r '.to' "$CANDIDATE_OUT/report.json")\`"
+            echo ''
+            echo '### Removed but still published'
+            echo ''
+            jq -r '.removedPublished[] | "- `" + . + "`"' "$CANDIDATE_OUT/report.json"
+            echo ''
+            if [ "$(jq -r '.counts.addedPending' "$CANDIDATE_OUT/report.json")" -gt 0 ]; then
+              echo '### Unadjudicated additions (likely rename targets)'
+              echo ''
+              jq -r '.addedPending[] | "- `" + . + "`"' "$CANDIDATE_OUT/report.json"
+              echo ''
+            fi
+            echo '### Adjudication recipe'
+            echo ''
+            echo '- **retire** — add the file to the exclude list, drop its metadata key, and file the redirect.'
+            echo '- **keep** — leave the lock as is.'
+            echo '- **rename** — exclude the old path, adopt the new path, and move the metadata key.'
+            echo ''
+            echo "Commit the adjudication on master, then re-run the lane (\`workflow_dispatch\` → \`update\`, group \`$GROUP\`). The lane opens the candidate PR once the block clears. This issue stays open until then; later blocked runs append a comment with the new run link instead of opening a duplicate."
+          } > "$body"
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json number,title \
+            --jq '.[] | [.number, .title] | @tsv' | awk -F'\t' -v t="$title" '$2 == t {print $1; exit}') || true
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$body" \
+              || echo '::warning::failed to update the blocked-surface issue'
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --label shared-docs-lane --body-file "$body" \
+              || gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body" \
+              || echo '::warning::failed to file the blocked-surface issue'
+          fi
           exit 1
 
       # Advisory model stage (B: suggestion only, degrade-safe). The decide stage exits 0
@@ -719,8 +768,24 @@ jobs:
           CLASSIFY_RESULT: ${{ steps.classify.outputs.result }}
           APPLY_RESULT: ${{ steps.apply.outputs.result }}
           DELIVERED: ${{ steps.deliver.conclusion }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # A definite non-blocked update outcome means the removal block cleared, so
+          # the durable adjudication issue is closed. Promote runs share the group
+          # namespace but never clear the update block, so they must not close it.
+          case "$MODE/$CLASSIFY_RESULT" in
+            update/candidate | update/up-to-date | update/no-op)
+              title="[shared-docs-lane] $GROUP blocked: removed page(s) still published at the pin"
+              issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json number,title \
+                --jq '.[] | [.number, .title] | @tsv' | awk -F'\t' -v t="$title" '$2 == t {print $1; exit}') || true
+              if [ -n "$issue" ]; then
+                gh issue close "$issue" --repo "$GITHUB_REPOSITORY" \
+                  --comment "The block cleared: this lane classified as \`$CLASSIFY_RESULT\` in [$GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)." \
+                  || echo '::warning::failed to close the cleared blocked-surface issue'
+              fi
+              ;;
+          esac
           if [ "$SINGLE_FLIGHT_PROCEED" = false ]; then
             echo "Single-flight gate skipped $GROUP: an open shared-docs lane PR already exists." >> "$GITHUB_STEP_SUMMARY"
           elif [ "$CLASSIFY_RESULT" = blocked ]; then
