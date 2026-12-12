@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "674f6e0ffa5db2abca7a5a91f83a724cdad3faa7025c1e72549164336ebe73f7",
+  "effective_sha256": "0cae6af6de04ff0d52584e6744c79d044f0487fe535ce0411233bdc08939b92d",
   "pages": [
     {
       "page": "add-fields-to-an-existing-collection",
