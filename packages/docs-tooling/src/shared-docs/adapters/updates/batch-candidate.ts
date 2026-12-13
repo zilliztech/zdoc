@@ -114,8 +114,9 @@ const materialTree = (rows: readonly {path: string; ref: BlobRef}[]): MaterialTr
 
 type Baseline = Awaited<ReturnType<typeof openLocalBatchBaseline>>
 
-async function endpointInventories(read: ReturnType<typeof reader>, header: z.infer<typeof BatchPageMaterialHeaderSchema>,
-  history: z.infer<typeof BatchHistorySchema>, retain: (bytes: Uint8Array) => BlobRef, budget: () => void) {
+export async function endpointInventories(read: ReturnType<typeof reader>, header: z.infer<typeof BatchPageMaterialHeaderSchema>,
+  history: z.infer<typeof BatchHistorySchema>, images: z.infer<typeof BatchImagesSchema>,
+  retain: (bytes: Uint8Array) => BlobRef, budget: () => void) {
   if (!history.inventoryProofRef) {
     check(!history.commitProofRef, 'BATCH_HISTORY_PROOF_INVALID')
     return Promise.all(header.inventoryRefs.map(r => read.value(r.ref, BatchInventorySchema)))
@@ -144,6 +145,24 @@ async function endpointInventories(read: ReturnType<typeof reader>, header: z.in
     return leaf.bytes
   })
   const inventories = descriptors.map(descriptor => {budget(); return git.inventory(descriptor)})
+  const verifyRepositoryImage = async (inventory: typeof inventories[number], image: z.infer<typeof BatchImagesSchema>[number]['images'][number]) => {
+    if (!image.ref || image.origin.kind !== 'repository') return
+    budget()
+    const raw = Buffer.from(await read.bytes(image.ref))
+    const expectedOid = createHash('sha1').update(`blob ${raw.length}\0`).update(raw).digest('hex')
+    check(image.origin.commit === inventory.commit && inventory.oidOf(image.origin.path) === expectedOid, 'BATCH_CANDIDATE_IMAGE')
+  }
+  for (const group of images) {
+    const inventory = inventories[batchRoles.indexOf(group.role)]
+    for (const image of group.images) await verifyRepositoryImage(inventory, image)
+  }
+  for (const [k, observation] of history.interval.entries()) {
+    if (!observation.historicalView) continue
+    budget()
+    const intervalInventory = inventories[header.inventoryRefs.length + k]
+    const intervalImages = await read.value(observation.imagesRef, BatchImagesSchema)
+    for (const group of intervalImages) for (const image of group.images) await verifyRepositoryImage(intervalInventory, image)
+  }
   git.finish()
   return inventories.slice(0, header.inventoryRefs.length).map(inventory => ({
     commit: inventory.commit, treeOid: inventory.treeOid, absentPaths: inventory.absentPaths,
@@ -180,7 +199,7 @@ async function preparePlan(readStore: Read, baseline: Baseline, binding: Binding
     validateBatchMaterialDetail(detail, header, configuration, projection)
     check(tree.size === configuration.files.length &&
       configuration.files.every(file => tree.get(file.path)?.oid === file.oid), 'BATCH_CANDIDATE_CONFIG_TREE')
-    const inventories = await endpointInventories(read, header, history, retain, budget)
+    const inventories = await endpointInventories(read, header, history, images, retain, budget)
     const rawTrees = await Promise.all(header.rawMaterialRefs.map(r => read.value(r.ref, BatchRawTreeSchema)))
     const observations: PageObservation[] = []
     for (const [i, endpoint] of detail.observations.entries()) {
