@@ -1313,12 +1313,18 @@ retained, base = json.load(sys.stdin)
 reader = p._BatchReader(root, blobs, {'rootIdentity': p._BatchReader.identity(root), 'blobsIdentity': p._BatchReader.identity(blobs)})
 pre = set()
 p._batch_material(reader, retained, base, pre_old_next_history=pre)
-print(json.dumps(sorted(pre)))
+# Also verify collateral (non-member) mode records pre-oldNext commits in collateral_history
+# before same_raw_as_first_parent, matching batch-collection.ts uncertainCommits parity.
+reader2 = p._BatchReader(root, blobs, {'rootIdentity': p._BatchReader.identity(root), 'blobsIdentity': p._BatchReader.identity(blobs)})
+col_hist, col_err = set(), []
+p._batch_material(reader2, retained, base, collateral_history=col_hist, collateral_errors=col_err)
+print(json.dumps({'pre': sorted(pre), 'col': sorted(col_hist)}))
 `
     const pyOut = JSON.parse(execFileSync('python3', ['-B', '-c', pyRunner, pyDir], {
       encoding: 'utf8', input: JSON.stringify([pyRetained, bpWire.material.base]),
     }).trim())
-    expect(pyOut).toContain(sideCommit)
+    expect(pyOut.pre).toContain(sideCommit)
+    expect(pyOut.col).toContain(sideCommit)
   } finally {
     await rm(pyDir, {recursive: true, force: true})
   }
