@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-13T02:39:36.670Z",
+  "generated_at": "2026-12-13T04:48:48.342Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "Ac7xbs2k1ad7bjsCXr0ccHe9nMh",
   "base_table_id": "*",
   "summary": {
-    "canonical_tokens": 422,
+    "canonical_tokens": 423,
     "scanned_sources": 274,
     "skipped_noncanonical_sources": 96,
     "content_links": 1571,

@@ -1127,6 +1127,12 @@ module.exports = [
                 "id": "tutorials/development/index/scalar-index/trie-index-type",
                 "label": "TRIE",
                 "key": "doc:tutorials/development/index/scalar-index/trie-index-type"
+              },
+              {
+                "type": "doc",
+                "id": "tutorials/development/index/scalar-index/fmindex-index-type",
+                "label": "FMINDEX",
+                "key": "doc:tutorials/development/index/scalar-index/fmindex-index-type"
               }
             ]
           }

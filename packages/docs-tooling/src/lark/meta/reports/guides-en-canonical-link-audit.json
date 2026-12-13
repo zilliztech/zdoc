@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-13T02:40:02.759Z",
+  "generated_at": "2026-12-13T04:52:12.032Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
   "summary": {
-    "canonical_records": 422,
+    "canonical_records": 423,
     "scanned_sources": 274,
     "skipped_noncanonical_sources": 96,
     "internal_references": 1571,
