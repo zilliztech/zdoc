@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T14:21:33.906Z",
+  "generated_at": "2026-12-13T04:48:48.548Z",
   "manual": "guides",
   "build_env": "uat",
   "mode": "full",
@@ -283,7 +283,7 @@
   "removed_tokens": [],
   "reasons_by_token": {},
   "warnings": [
-    "Source cache is incomplete (404/417 canonical sources valid)."
+    "Source cache is incomplete (405/418 canonical sources valid)."
   ],
   "affected_tables": [
     "tbl9BeCMjBmalJVb",
