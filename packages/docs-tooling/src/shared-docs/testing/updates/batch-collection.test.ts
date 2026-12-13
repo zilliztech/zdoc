@@ -375,7 +375,8 @@ it('authenticates repository images stored outside site/en/ via Git tree proofs 
   const f = await simpleFixture()
   await write(f.repo, 'assets/root-diagram.png', new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3]))
   const head = await f.sourceChange('site/en/build-pipeline.md', '---\nid: build-pipeline.md\ntitle: Source\nsummary: Source fixture\n---\n## Source\n\n![Root Diagram](../../assets/root-diagram.png)\n')
-  const request = await f.request()
+  const fixtureRequest = await f.request()
+  const request = {...fixtureRequest, pins: {...fixtureRequest.pins, trustedTools: fixtureRequest.pins.master}}
   expect(request.pins.source).toBe(head)
   const wire = await provider.collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
   const checked = validateBatchWire(wire, request)
@@ -384,12 +385,31 @@ it('authenticates repository images stored outside site/en/ via Git tree proofs 
   const rootImage = targetImages.find(image => image.origin.kind === 'repository' && image.origin.path === 'assets/root-diagram.png')!
   expect(rootImage.ref).toBeTruthy()
   expect(batch.projectBatchMaterialFixture(wire, request).ownershipReasons).toEqual([])
+  const checkPython = await pythonMaterialVerifier()
+  await checkPython(wire, 'accepted')
+  const {endpointInventories} = await import('../../adapters/updates/batch-candidate')
+  const blobMap = new Map(wire.blobs.map(blob => [blob.ref.sha256, Buffer.from(blob.base64, 'base64')]))
+  const candidateRead = {
+    async bytes(ref: ReturnType<typeof batchRef>) { const raw = blobMap.get(ref.sha256); if (!raw) throw Error('MISSING'); return raw },
+    async value<T>(ref: ReturnType<typeof batchRef>, schema: {parse(value: unknown): T}) { return schema.parse(JSON.parse((await this.bytes(ref)).toString('utf8'))) },
+  }
+  const candidateInventories = await endpointInventories(
+    candidateRead as never,
+    wire.material,
+    checked.history,
+    checked.images,
+    bytes => batchRef(bytes),
+    () => {},
+  )
+  expect(candidateInventories).toHaveLength(3)
   const tamperedBlobs = wire.blobs.map(blob => {
     if (blob.ref.sha256 !== rootImage.ref!.sha256) return blob
     const altered = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 9, 9, 9])
     return {ref: blob.ref, base64: altered.toString('base64')}
   })
   expect(() => validateBatchWire({...wire, blobs: tamperedBlobs}, request)).toThrow()
+  const checkPythonTampered = await pythonMaterialVerifier()
+  await checkPythonTampered({...wire, blobs: tamperedBlobs}, 'BATCH_BLOB_BINDING_INVALID')
 }, 120000)
 it('checks BYOC effective anchors against its actual transformed output', async () => {
   const f = await simpleFixture('## Source\n[Target](public-target.md#Only-Cloud)\n', '<exclude target="paas">\n\n## Only Cloud\n\nBody.\n\n</exclude>\n')
@@ -1266,4 +1286,40 @@ it('ignores unrelated pre-oldNext side-branch commits while failing closed if th
   const heldByAsset = batch.analyzeBatchClosure({report: discovery.report, ledger: assetTouch, history: discovery.introductionOrder, pages})
   expect(heldByAsset.selected).toBeNull()
   expect(heldByAsset.reasons).toContain('COLLATERAL_INPUT_UNPROVEN')
+
+  // Verify the independent Python verifier (prepare.py) also accepts the selected member's unrelated
+  // pre-oldNext stopped side-branch commit while recording it in pre_old_next_history.
+  const bpRequest = await f.request('build-pipeline')
+  const bpWire = await provider.collectBatchPageMaterial(
+    {...bpRequest, pins: {...bpRequest.pins, trustedTools: bpRequest.pins.master}},
+    {repositoryRoot: f.root, fetcher: f.fetcher},
+  )
+  const pyDir = await mkdtemp(join(tmpdir(), 'batch-py-preoldnext-'))
+  try {
+    const pyBlobs = join(pyDir, 'blobs')
+    await mkdir(pyBlobs)
+    for (const blob of bpWire.blobs) await writeFile(join(pyBlobs, blob.ref.sha256), Buffer.from(blob.base64, 'base64'))
+    const matBytes = canonicalBytes(bpWire.material), matRef = batchRef(matBytes)
+    await writeFile(join(pyBlobs, matRef.sha256), matBytes)
+    const pyRetained = {pageId: bpWire.material.pageId, requestSha256: 'a'.repeat(64), requestBytes: 1,
+      responseSha256: 'b'.repeat(64), responseBytes: 1, materialRef: matRef, materialDigest: batchDigest('material', bpWire.material)}
+    const pyRunner = `
+import json, os, sys
+sys.path.insert(0, 'scripts/docs-workflow/shared-guides-update')
+import prepare as p
+root = os.open(sys.argv[1], os.O_RDONLY)
+blobs = os.open(os.path.join(sys.argv[1], 'blobs'), os.O_RDONLY)
+retained, base = json.load(sys.stdin)
+reader = p._BatchReader(root, blobs, {'rootIdentity': p._BatchReader.identity(root), 'blobsIdentity': p._BatchReader.identity(blobs)})
+pre = set()
+p._batch_material(reader, retained, base, pre_old_next_history=pre)
+print(json.dumps(sorted(pre)))
+`
+    const pyOut = JSON.parse(execFileSync('python3', ['-B', '-c', pyRunner, pyDir], {
+      encoding: 'utf8', input: JSON.stringify([pyRetained, bpWire.material.base]),
+    }).trim())
+    expect(pyOut).toContain(sideCommit)
+  } finally {
+    await rm(pyDir, {recursive: true, force: true})
+  }
 }, 120000)

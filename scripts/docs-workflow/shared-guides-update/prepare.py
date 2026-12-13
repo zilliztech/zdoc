@@ -1067,11 +1067,18 @@ class _BatchGitInventory:
             self.verify_subtree(en[1], True, set())
 
         def lookup(path):
-            if not en or not path.startswith('site/en/'):
-                return None
-            entry = en
-            for name in path[len('site/en/'):].split('/'):
-                if not entry or entry[0] != b'40000':
+            if path.startswith('site/en/'):
+                if not en:
+                    return None
+                entry = en
+                for name in path[len('site/en/'):].split('/'):
+                    if not entry or entry[0] != b'40000':
+                        return None
+                    entry = self.tree(entry[1]).get(name)
+                return entry[1] if entry and entry[0] in (b'100644', b'100755') else None
+            entry = (b'40000', expected_tree)
+            for name in path.split('/'):
+                if not entry or entry[0] != b'40000' or entry[1] not in self.refs:
                     return None
                 entry = self.tree(entry[1]).get(name)
             return entry[1] if entry and entry[0] in (b'100644', b'100755') else None
@@ -1355,7 +1362,7 @@ def _batch_non_consumable_repo_path(path):
                         'replace-paths.sh', 'version.json'))
 
 
-def _batch_material(reader, retained, base, *, collateral_history=None, collateral_errors=None, source_traces=None, historical_rules=None):
+def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_next_history=None, collateral_errors=None, source_traces=None, historical_rules=None):
     batch_exact(retained, 'pageId requestSha256 requestBytes responseSha256 responseBytes materialRef materialDigest')
     header = reader.blob(retained['materialRef'], parse=True)
     fields = 'kind base pageId configRef lockRef targets current oldNext rawMaterialRefs inventoryRefs historyRef renderedManualRefs imagesRef projectionRef diagnosticsRef'
@@ -1488,7 +1495,7 @@ def _batch_material(reader, retained, base, *, collateral_history=None, collater
         # Only identity/extent is reused after this validation. Drop large text.
         value['markdown'], value['output'] = '', ''
 
-    def images(ref, historical_commit=None, git_lookup=None, allow_missing_external=False):
+    def images(ref, historical_commit=None, git_lookup=None, endpoint_lookups=None, allow_missing_external=False):
         value = reader.blob(ref, parse=True)
         require(type(value) is list and len(value) == 3, 'BATCH_IMAGE_INVALID')
         for index, group in enumerate(value):
@@ -1514,6 +1521,11 @@ def _batch_material(reader, retained, base, *, collateral_history=None, collater
                     else:
                         batch_exact(origin, 'kind uri policy')
                         require(origin['kind'] == 'external' and origin['policy'] == 'paired-read', 'BATCH_IMAGE_INVALID')
+                elif endpoint_lookups is not None and image['origin'].get('kind') == 'repository':
+                    origin = image['origin']
+                    batch_exact(origin, 'kind commit path')
+                    require(origin['commit'] == commits[index]
+                            and endpoint_lookups[index](batch_path(origin['path'])) == reader.blob(image['ref'])[1], 'BATCH_IMAGE_GIT_IDENTITY_INVALID')
                 reader.blob(image['ref'])
 
     page_prefix = f"shared-docs/guides/pages/{header['pageId']}/"
@@ -1524,6 +1536,7 @@ def _batch_material(reader, retained, base, *, collateral_history=None, collater
     )
     commits = [header['current'], header['oldNext'], base['pins']['source']]
     trees = []
+    endpoint_lookups = []
     raw_by_commit = {}
     for index, role in enumerate(('current', 'oldNext', 'target')):
         edge, inv = header['rawMaterialRefs'][index], header['inventoryRefs'][index]
@@ -1535,6 +1548,7 @@ def _batch_material(reader, retained, base, *, collateral_history=None, collater
         consumed.update(f['path'] for f in tree['entries'])
         raw_by_commit[commits[index]] = [(f['path'], f['oid']) for f in tree['entries']]
         trees.append(tree)
+        endpoint_lookups.append(listing)
     batch_sorted(history['interval'], lambda o: o['commit'])
     _batch_verify_equivalent_intervals(reader, config, header['targets'], commits, history, historical_rules[1])
     interval_raws = []
@@ -1546,6 +1560,20 @@ def _batch_material(reader, retained, base, *, collateral_history=None, collater
         raw = raw_tree(observation['rawRef'], observation['commit'])
         raw_by_commit[observation['commit']] = [(f['path'], f['oid']) for f in raw['entries']]
         interval_raws.append((observation, raw))
+    def is_ancestor(ancestor, descendant):
+        pending, seen = [descendant], set()
+        while pending:
+            current = pending.pop()
+            if current == ancestor and current in parents:
+                return True
+            if current in seen:
+                continue
+            seen.add(current)
+            if current not in parents:
+                return False
+            pending.extend(parents[current])
+        return False
+
     for observation, raw in interval_raws:
         listing = inventory(observation['inventoryRef'], observation['commit'])
         if git_inventory:
@@ -1561,7 +1589,10 @@ def _batch_material(reader, retained, base, *, collateral_history=None, collater
         diagnostics = reader.object(observation['diagnosticsRef'], 'errors rawErrors reasons')
         errors = diagnostics['errors'] + diagnostics['rawErrors']
         has_image_fetch_failed = any(e['code'] == 'IMAGE_FETCH_FAILED' for e in diagnostics['errors'])
-        collateral_interval = (collateral_history is not None and observation['sourceFile'] == config['sourceFile']
+        pre_old_next_side_branch = (pre_old_next_history is not None
+                                    and not is_ancestor(commits[1], observation['commit']))
+        collateral_interval = ((collateral_history is not None or pre_old_next_side_branch)
+                               and observation['sourceFile'] == config['sourceFile']
                                and any(entry['path'] == config['sourceFile'] for entry in raw['entries'])
                                and not diagnostics['rawErrors'] and not diagnostics['reasons'] and diagnostics['errors']
                                and all(e['code'] in _COLLATERAL_RENDER_ERRORS for e in diagnostics['errors'])
@@ -1589,7 +1620,9 @@ def _batch_material(reader, retained, base, *, collateral_history=None, collater
             same_raw_as_first_parent = (not local_transform_uses_fragment and first_parent is not None
                                         and first_parent in raw_by_commit
                                         and raw_by_commit[first_parent] == raw_by_commit[observation['commit']])
-            if same_raw_as_first_parent and collateral_errors is not None:
+            if pre_old_next_side_branch and collateral_history is None:
+                pre_old_next_history.add(observation['commit'])
+            elif same_raw_as_first_parent and collateral_errors is not None:
                 collateral_errors.extend(e['code'] for e in diagnostics['errors'])
             else:
                 collateral_history.add(observation['commit'])
@@ -1604,7 +1637,6 @@ def _batch_material(reader, retained, base, *, collateral_history=None, collater
         images(observation['imagesRef'], observation['commit'] if historical_view else None, listing,
                allow_missing_external=collateral_interval and has_image_fetch_failed)
     if git_inventory:
-        git_inventory.finish()
         require([o['commit'] for o in history['interval']] == _batch_render_commits(parents, *commits, legacy=not exact_history),
                 'BATCH_HISTORY_INVALID')
         paths = sorted(consumed, key=lambda path: path.encode('utf-8'))
@@ -1647,7 +1679,9 @@ def _batch_material(reader, retained, base, *, collateral_history=None, collater
                                  headings=[], references=[]), 'BATCH_MANUAL_INVALID')
         else:
             manual(output['ref'], output)
-    images(header['imagesRef'], allow_missing_external=endpoint_has_image_fetch_failed)
+    images(header['imagesRef'], endpoint_lookups=endpoint_lookups if git_inventory else None, allow_missing_external=endpoint_has_image_fetch_failed)
+    if git_inventory:
+        git_inventory.finish()
     if 'detailRef' in header:
         detail = reader.object(header['detailRef'], 'kind pageId configPaths targets observations')
         require(detail['kind'] == 'guides-batch-material-detail-v1' and detail['pageId'] == header['pageId']
@@ -2274,13 +2308,17 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
     for retained in materials['pages']:
         page_id = retained['pageId']
         deferred = set() if page_id not in members else None
+        pre_old_next = set() if page_id in members else None
         collateral = [] if page_id not in members else None
         traces[page_id] = {}
         header, registry = _batch_material(reader, retained, base, collateral_history=deferred,
+                                           pre_old_next_history=pre_old_next,
                                            collateral_errors=collateral, source_traces=traces[page_id],
                                            historical_rules=historical_rules)
         if deferred:
             partial[page_id] = deferred
+        elif pre_old_next:
+            partial[page_id] = pre_old_next
         if collateral:
             collateral_pages.add(page_id)
         require(registry == all_ids, 'BATCH_REGISTRY_INVALID')
