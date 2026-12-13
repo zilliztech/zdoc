@@ -49,7 +49,17 @@ import TabItem from '@theme/TabItem';
 
 式の構文については、[基本演算子](./basic-filtering-operators) と [パターンマッチング](./pattern-match) を参照してください。
 
+<NextChannel action="exclude">
+
 範囲の評価では、インデックス付けされた複数の文字列を走査することがあります。サフィックス、部分文字列、一般的な `LIKE`、および正規表現パターンもインデックス付けされた文字列に対して評価できますが、多数の異なる値を走査する必要がある場合があります。部分文字列または正規表現のワークロードでは、パターン適用規則に基づいて [NGRAM](./ngram-index-type) と比較してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+範囲の評価では、インデックス付けされた複数の文字列を走査することがあります。サフィックス、部分文字列、一般的な `LIKE`、および正規表現パターンもインデックス付けされた文字列に対して評価できますが、多数の異なる値を走査する必要がある場合があります。部分文字列または正規表現のワークロードでは、パターン適用規則に基づいて [FMINDEX](./fmindex-index-type) と [NGRAM](./ngram-index-type) を比較してください。
+
+</NextChannel>
 
 <a id="best-practices"></a>
 <a id="Best-practices"></a>
@@ -64,7 +74,6 @@ import TabItem from '@theme/TabItem';
 > これらはインデックスの機能であり、有効なフィルター式に対する制限ではありません。共通のルックアップ制約については、[スカラーインデックス](./scalar-index-overview#Filter-execution) を参照してください。`AND`、`OR`、`NOT`、NULL テスト（`IS NULL`、`IS NOT NULL`）については、[基本演算子](./basic-filtering-operators) を参照してください。
 
 </Admonition>
-
 
 <a id="how-it-works"></a>
 <a id="How-it-works"></a>
@@ -280,7 +289,6 @@ curl --request POST \
 > スカラーインデックスを削除する際のリリース要件については、[スカラーインデックス](./scalar-index-overview#Drop-index-compatibility) を参照してください。
 
 </Admonition>
-
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

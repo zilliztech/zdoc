@@ -64,7 +64,17 @@ import TabItem from '@theme/TabItem';
 
 ### 使用上の注意\{#usage-notes}
 
+<NextChannel action="exclude">
+
 N-gram の分解は文字ベースで言語に依存せず、空白と句読点を含みます。大文字小文字は保持されます。gram の範囲を広げると gram の数とインデックスのサイズが増加します。メモリが不足している場合は、大きなポスティングリストに対して [mmap](./use-mmap) を検討してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+N-gram の分解は文字ベースで言語に依存せず、空白と句読点を含みます。大文字小文字は保持されます。gram の範囲を広げると gram の数とインデックスのサイズが増加します。メモリが不足している場合は、大きなポスティングリストに対して [mmap](./use-mmap) を検討してください。候補の再確認を伴わない正確なアンカー付き `LIKE` 一致が重要な、`VARCHAR` のみのワークロード（Milvus 3.0.7 以降）では、[FMINDEX](./fmindex-index-type) を比較してください。
+
+</NextChannel>
 
 <Admonition type="info" icon="📘" title="Notes">
 

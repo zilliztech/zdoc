@@ -516,9 +516,9 @@
       "translatedAt": "2026-12-07T15:01:25.013Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/ngram-index-type.md": {
-      "sourceHash": "2d153fb7e43bc30eac89fd8bed9297e8771d1311ae42e69db266e8b54a3ab9ef",
+      "sourceHash": "a20378ab54cf5dba1314c78bd2ef1adebb31244ad6a50f0be374f17d0e7bfdd7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "translatedAt": "2026-12-07T11:47:08.360Z"
+      "translatedAt": "2026-12-13T19:45:41.682Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/rtree-index-type.md": {
       "sourceHash": "0e95a2f29078fb72b4c724948e07ea7db25fcbced7e813bdcb46005b494d9c1d",
@@ -526,9 +526,9 @@
       "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/scalar-index-overview.mdx": {
-      "sourceHash": "39cdf905182cd74a4b518e2162ef38855da280b48a4bdc91b4cfde599d7999df",
+      "sourceHash": "d6c2276f4972dbd45790e90698c1bc3daf181a054e8538f096596eee54c5205e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
-      "translatedAt": "2026-12-07T15:01:25.013Z"
+      "translatedAt": "2026-12-13T19:45:41.682Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/slt-sort-index-type.md": {
       "sourceHash": "470ce72c113a47cbdd281aea6f69072d7f4c310d5d38cd8500ccbaf975cb36c6",
@@ -536,9 +536,9 @@
       "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/trie-index-type.mdx": {
-      "sourceHash": "4bd1cce4af7732ce4aea6a6c1706a0d55e19978ff8efea5e820bf9cb8df4d91c",
+      "sourceHash": "40afcfe039c864bb9cf009a672733d3046923e5cf17941d21988c20744754b76",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/trie-index-type.mdx",
-      "translatedAt": "2026-12-07T11:47:08.360Z"
+      "translatedAt": "2026-12-13T19:45:41.682Z"
     },
     "content/en/byoc/tutorials/development/index/vector-index/minhash-lsh.md": {
       "sourceHash": "1cc026a28d3f65fa28e62e3d79208f8a04e0969d6f589252b4c8076183eb7e48",
@@ -2016,9 +2016,9 @@
       "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/ngram-index-type.md": {
-      "sourceHash": "9d244255acfa83ebac1e2a12fce7263aef3b82db3f6743ea543fe0808b1cf161",
+      "sourceHash": "b69c0bac1076c35d66a62a6fef4c1bc12512959c5b2c9602f4f16fa536a73689",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "translatedAt": "2026-12-07T11:51:23.131Z"
+      "translatedAt": "2026-12-13T19:45:41.682Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/rtree-index-type.md": {
       "sourceHash": "2cb9ddca61fab12849a5696456c3c2861d7e325c8ccc97ecc0907ef40134d672",
@@ -2026,9 +2026,9 @@
       "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/scalar-index-overview.mdx": {
-      "sourceHash": "9f38bc7c7ada1e055d0737762d1bba1584032a046f9776f6477ffb022315cd20",
+      "sourceHash": "4bd3cb0337c6aabd6b7392ca5ce292d89d3aa78e10d1a55a093f24de0ff11404",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
-      "translatedAt": "2026-12-07T16:25:58.775Z"
+      "translatedAt": "2026-12-13T19:45:41.682Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/slt-sort-index-type.md": {
       "sourceHash": "bc70be04c31dd7e086b687ace0dd5a0a687b72f8a42764cfc03823fa4cf9b412",
@@ -2036,9 +2036,9 @@
       "translatedAt": "2026-12-07T11:51:23.131Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/trie-index-type.mdx": {
-      "sourceHash": "d4b2ca9bce0adf3ddf8f0a7da0857483bfbe684e2e6c01bb7af7781c2840e377",
+      "sourceHash": "d0174de11ba32ae34425be6d2b90f14c115db0d8372df1b24e14cd9ff7e3fa5b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/trie-index-type.mdx",
-      "translatedAt": "2026-12-07T11:51:23.131Z"
+      "translatedAt": "2026-12-13T19:45:41.682Z"
     },
     "content/en/guides/tutorials/development/index/vector-index/minhash-lsh.md": {
       "sourceHash": "fdc54e5552ac4bfd17b675624292d12e3515c3acc5bdf8eabf62f72981dd1e8c",
