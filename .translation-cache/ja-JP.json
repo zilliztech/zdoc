@@ -505,6 +505,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/bitmap-index-type.md",
       "translatedAt": "2026-12-07T11:47:08.360Z"
     },
+    "content/en/byoc/tutorials/development/index/scalar-index/fmindex-index-type.mdx": {
+      "sourceHash": "5c0fe14beb2b8ce4f6216c6c7fcc3b1ad9c63a0d384b36f34aaae5b153051491",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/fmindex-index-type.mdx",
+      "translatedAt": "2026-12-13T05:50:24.782Z"
+    },
     "content/en/byoc/tutorials/development/index/scalar-index/inverted-index-type.md": {
       "sourceHash": "a483a0019965a37c10636141d51f0f44f7a7c2e3415809b231516911c1ac9ce2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/inverted-index-type.md",
@@ -1999,6 +2004,11 @@
       "sourceHash": "026ad257965a20bc1ee4eb9170c001cf2d7e22a5a19ebbf4c13ea66c9ac3949a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/bitmap-index-type.md",
       "translatedAt": "2026-12-07T11:51:23.131Z"
+    },
+    "content/en/guides/tutorials/development/index/scalar-index/fmindex-index-type.mdx": {
+      "sourceHash": "700fd8654c3794c6ced172bd1ba3dc31fa514a05ce146808c285dba60484a40d",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/fmindex-index-type.mdx",
+      "translatedAt": "2026-12-13T05:50:24.782Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/inverted-index-type.md": {
       "sourceHash": "99142046c48385029a7ead1c2028202807bf79717abd526b193901a294801bdc",

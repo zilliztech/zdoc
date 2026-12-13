@@ -1,0 +1,415 @@
+---
+title: "FMINDEX | BYOC"
+slug: /fmindex-index-type
+beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
+notebook: FALSE
+description: "VARCHAR フィールドで正確なアンカード LIKE マッチングと高速化された正規表現フィルタリングに FMINDEX を使用します。 | BYOC"
+type: origin
+displayed_sidebar: default
+token: shared-fmindex-index-type
+sidebar_label: "FMINDEX"
+sidebar_position: 8
+custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/indexes/scalar/fmindex.md"
+
+---
+
+import Admonition from '@theme/Admonition';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# FMINDEX
+
+`FMINDEX` は、`VARCHAR` フィールド向けの正確なバイトレベルの部分文字列インデックスであり、Milvus 3.0.7 以降で利用できます。候補の再確認を行わずに、アンカード `LIKE` クエリ（前方一致、後方一致、中間一致）をインデックスから直接処理し、一般的な `LIKE` フィルターと対象となる RE2 正規表現フィルターを高速化するための候補行を生成します。
+
+`VARCHAR` フィールドの部分文字列フィルターおよび正規表現フィルターには、`title LIKE "vector%"`、`title LIKE "%database"`、`title LIKE "%vector database%"`、`message =~ "error.*timeout"` などのように `FMINDEX` を使用します。構文については、[パターンマッチング](./pattern-match) を参照してください。
+
+## 概要\{#overview}
+
+### サポートされるデータ型\{#supported-data-types}
+
+[VARCHAR フィールド](./use-string-field) のみです。`FMINDEX` は、`JSON` フィールドや JSON パス、`ARRAY` フィールド、`TEXT` フィールド、StructArray サブフィールドをサポートしていません。
+
+`FMINDEX` インデックスを作成するには、Milvus 3.0.7 以降（スカラーインデックスエンジンバージョン 5）が必要です。以前のリリースからのローリングアップグレード中は、すべての QueryNode がスカラーインデックスエンジンバージョン 5 をサポートするまで、`FMINDEX` の作成は拒否されます。
+
+<a id="queries-accelerated-by-fmindex"></a>
+<a id="Queries-accelerated-by-FMINDEX"></a>
+
+<a id="supported-filters"></a>
+<a id="Supported-filters"></a>
+
+### フィルターの高速化\{#filter-acceleration}
+
+クエリは、インデックスが作成された `VARCHAR` フィールドを対象とする必要があります。各例は各パターンを示しており、高速化は最後の列の条件によって異なります。
+
+| パターン | 式の例 | 高速化の条件と動作 |
+| --- | --- | --- |
+| 前方一致リテラル | `text LIKE "vector%"` | コストガードの対象となりますが、候補を再確認せずに、インデックスから直接正確な一致を返します。 |
+| 後方一致リテラル | `text LIKE "%database"` | コストガードの対象となりますが、候補を再確認せずに、インデックスから直接正確な一致を返します。 |
+| 部分文字列 / 中間一致リテラル | `text LIKE "%vector database%"` | コストガードの対象となりますが、候補を再確認せずに、インデックスから直接正確な一致を返します。 |
+| 一般的な LIKE | `text LIKE "req-%error%"` または `text LIKE "req-_-error-_"` | シールドセグメント上の選択性の高いリテラル断片から候補行を生成し、元の値を検証します。 |
+| 正規表現 | `text =~ "error.*timeout"` | RE2 パターンから必須の大文字と小文字を区別するリテラルアトム（2～64 バイト）を抽出し、シールドセグメント上で候補行を生成して、RE2 で各候補を検証します。 |
+
+`FMINDEX` はパターンインデックスであり、等値（`==`、`!=`）、メンバーシップ（`in`、`not in`）、範囲（`<`、`<=`、`>`、`>=`）フィルターを高速化しません。これらの式は、スキャンまたは別のインデックスにフォールバックします。これらの規則は、[クエリプランニングの簡略化](./pattern-match#accelerate-pattern-matching-with-indexes) の後に適用されます。
+
+<Admonition type="info" icon="📘" title="Notes">
+
+> これらはインデックスの機能であり、有効なフィルター式に対する制限ではありません。共通のルックアップ制約については、[スカラーインデックス](./scalar-index-overview#Filter-execution) を参照してください。`AND`、`OR`、`NOT`、NULL テスト（`IS NULL`、`IS NOT NULL`）については、[基本演算子](./basic-filtering-operators) を参照してください。
+
+</Admonition>
+
+
+### 使用上の注意\{#usage-notes}
+
+- **コストベースのフォールバック:** 一致を列挙する前に、Zilliz Cloud はインデックス内の出現回数をカウントし、コストガード（`queryNode.fmindexCostRatio`、デフォルト `0.001`）を確認します。出現回数の列挙にかかるコストが生のバイトのスキャンよりも大きくなるヒットの多いパターンでは、Zilliz Cloud は同じ正確な結果を返しながら、自動的にスキャンにフォールバックします。
+- **正規表現の対象条件:** 正規表現候補の高速化には、2～64 バイトの必須の大文字と小文字を区別するリテラルアトムが必要です。使用可能なリテラルを持たないパターン（`[a-z]+`、大文字と小文字を区別しない `(?i)`、空文字列に一致するパターン、2 バイトのリテラルを含まない分岐がある `OR` の選択肢など）は、スキャンにフォールバックします。候補の検証では RE2 の全パターンを使用し、RE2 の正確なセマンティクスを維持します。
+- **バイトレベルのマッチング:** `FMINDEX` は生の UTF-8 バイトで動作し、大文字と小文字を区別します。
+- **メモリマッピング:** `FMINDEX` は [mmap](./use-mmap) をサポートし、大きなインデックスを読み込むときの常駐ヒープ使用量を削減します。
+- **不変性:** `fm_sa_sample_rate` と `fm_block_bytes` はその場で変更できません。調整するにはインデックスを再構築してください。
+- **FMINDEX と NGRAM の選択:** 再確認を行わない正確なアンカード `LIKE` や可変長リテラルの抽出が重要な `VARCHAR` の部分文字列ワークロードと正規表現ワークロードには `FMINDEX` を使用し、JSON 文字列パスをインデックス化する必要がある場合は [NGRAM](./ngram-index-type) を使用してください。
+- **SDK サポート:** Python（`pymilvus`）、Java（v3.0.13 以降）、Go（`client/v3.0.1` 以降）、C++（v3.0.5 以降）、Node.js（v3.0.11 以降）、および RESTful API でサポートされています。
+
+<a id="how-it-works"></a>
+<a id="How-it-works"></a>
+
+### FMINDEX の仕組み\{#how-fmindex-works}
+
+<details>
+<summary><strong>ビルドとクエリのプロセスを表示</strong></summary>
+
+`FMINDEX` は、連結されたフィールド値の Burrows-Wheeler Transform（BWT）から構築される圧縮全文インデックスであり、サンプリングされたサフィックス配列およびランクディレクトリと組み合わせて使用されます。このレイアウトは*後方検索*をサポートします。バイトパターンを指定すると、Zilliz Cloud はパターンを最後のバイトから最初のバイトへたどり、一致を列挙するかどうかを決定する前に、`O(|pattern|)` 時間で出現回数をカウントします。
+
+クエリ時、Zilliz Cloud は次のようにインデックスを使用します。
+
+1. **アンカード `LIKE`（前方一致、後方一致、中間一致）:** 最初に出現回数をカウントします。パターンがコストガードを通過した場合、Zilliz Cloud は候補を再確認せずに、インデックスから一致するエンティティ ID を直接特定します。
+2. **一般的な `LIKE` と RE2 正規表現（`=~`）:** パターンから必須のリテラルアトムを抽出し、セグメントごとのロケートコストを見積もり、選択性がある場合はインデックスから候補エンティティ ID を列挙し、各候補を元の `VARCHAR` 値と照合して検証します。
+
+</details>
+
+## FMINDEX インデックスを作成する\{#create-an-fmindex-index}
+
+`VARCHAR` フィールドに `FMINDEX` インデックスを作成します。両方のビルドパラメーターは省略可能です。省略すると、サーバーのデフォルト値が使用されます。
+
+| パラメーター | 説明 | 許容値 | デフォルト |
+| --- | --- | --- | --- |
+| `fm_sa_sample_rate` | サフィックス配列のサンプリングレートです。値を小さくすると、インデックスサイズが増える代わりにロケートのレイテンシが改善され、値を大きくするとインデックスサイズが縮小されます。カウントのみのチェックには影響しません。 | 4～256 の整数 | `8` |
+| `fm_block_bytes` | ランクディレクトリのブロック粒度（バイト単位）です。ブロックを大きくすると、常駐ディレクトリが小さくなります。 | 8～128 の 2 の累乗（`8`、`16`、`32`、`64`、`128`） | `64` |
+
+次の例では、`VARCHAR` フィールドに `FMINDEX` インデックスを作成します。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+from pymilvus import MilvusClient
+
+client = MilvusClient(uri="YOUR_CLUSTER_ENDPOINT")
+
+# Assume you have defined a VARCHAR field named "text" in your collection schema
+
+# Prepare index parameters
+index_params = client.prepare_index_params()
+
+# Add FMINDEX index on the "text" field
+# highlight-start
+index_params.add_index(
+    field_name="text",           # Target VARCHAR field
+    index_type="FMINDEX",        # Index type is FMINDEX
+    index_name="fmindex_index",  # Custom name for the index
+    fm_sa_sample_rate=8,         # Optional: suffix-array sampling rate (4-256, default 8)
+    fm_block_bytes=64            # Optional: block granularity in bytes (8/16/32/64/128, default 64)
+)
+# highlight-end
+
+# Create the index on the collection
+client.create_index(
+    collection_name="log_catalog",
+    index_params=index_params
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.common.IndexParam;
+import io.milvus.v2.service.index.request.CreateIndexReq;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
+MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .build());
+
+Map<String, Object> params = new HashMap<>();
+params.put("fm_sa_sample_rate", "8");
+params.put("fm_block_bytes", "64");
+
+client.createIndex(CreateIndexReq.builder()
+        .collectionName("log_catalog")
+        .indexParams(Arrays.asList(
+                IndexParam.builder().fieldName("text").indexType(IndexParam.IndexType.FMINDEX)
+                        .indexName("fmindex_index")
+                        .extraParams(params)
+                        .build()))
+        .build());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "context"
+    "log"
+
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx := context.Background()
+
+cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "YOUR_CLUSTER_ENDPOINT",
+})
+
+if err != nil {
+    log.Fatal("failed to connect to milvus server: ", err.Error())
+}
+
+idx := index.NewFMIndex().WithSaSampleRate(8).WithBlockBytes(64)
+
+_, err = cli.CreateIndex(ctx, milvusclient.NewCreateIndexOption("log_catalog", "text", idx).WithIndexName("fmindex_index"))
+
+if err != nil {
+    log.Fatal("failed to create index: ", err.Error())
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include <iostream>
+#include "milvus/MilvusClientV2.h"
+
+auto client = milvus::MilvusClientV2::Create();
+
+auto status = client->Connect(milvus::ConnectParam("YOUR_CLUSTER_ENDPOINT"));
+
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+milvus::IndexDesc fmindex_index("text", "fmindex_index", milvus::IndexType::FMINDEX);
+fmindex_index.AddExtraParam("fm_sa_sample_rate", "8");
+fmindex_index.AddExtraParam("fm_block_bytes", "64");
+
+status = client->CreateIndex(milvus::CreateIndexRequest().WithCollectionName("log_catalog")
+        .AddIndex(fmindex_index));
+
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+import { MilvusClient } from "@zilliz/milvus2-sdk-node";
+
+const client = new MilvusClient({ address: "YOUR_CLUSTER_ENDPOINT" });
+
+await client.createIndex({
+    collection_name: "log_catalog",
+    field_name: "text",
+    index_type: "FMINDEX",
+    index_name: "fmindex_index",
+    params: { fm_sa_sample_rate: 8, fm_block_bytes: 64 },
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/indexes/create" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "log_catalog",
+    "indexParams": [
+        {
+            "fieldName": "text",
+            "indexName": "fmindex_index",
+            "indexType": "FMINDEX",
+            "params": {
+                "fm_sa_sample_rate": 8,
+                "fm_block_bytes": 64
+            }
+        }
+    ]
+}'
+
+# {
+#     "code": 0,
+#     "data": {}
+# }
+```
+
+</TabItem>
+
+</Tabs>
+
+## インデックスを削除する\{#drop-an-index}
+
+コレクションから既存のインデックスを削除するには、`drop_index()` メソッドを使用します。
+
+<Admonition type="info" icon="📘" title="Notes">
+
+> スカラーインデックスを削除する際のリリース要件については、[スカラーインデックス](./scalar-index-overview#Drop-index-compatibility) を参照してください。
+
+</Admonition>
+
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+client.drop_index(
+    collection_name="log_catalog",   # Name of the collection
+    index_name="fmindex_index"       # Name of the index to drop
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.service.index.request.DropIndexReq;
+
+MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .build());
+
+client.dropIndex(DropIndexReq.builder()
+        .collectionName("log_catalog")
+        .indexName("fmindex_index")
+        .build());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "context"
+    "log"
+
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx := context.Background()
+
+cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "YOUR_CLUSTER_ENDPOINT",
+})
+
+if err != nil {
+    log.Fatal("failed to connect to milvus server: ", err.Error())
+}
+
+err = cli.DropIndex(ctx, milvusclient.NewDropIndexOption("log_catalog", "fmindex_index"))
+
+if err != nil {
+    log.Fatal("failed to drop index: ", err.Error())
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include <iostream>
+#include "milvus/MilvusClientV2.h"
+
+auto client = milvus::MilvusClientV2::Create();
+
+auto status = client->Connect(milvus::ConnectParam("YOUR_CLUSTER_ENDPOINT"));
+
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+status = client->DropIndex(milvus::DropIndexRequest()
+        .WithCollectionName("log_catalog")
+        .WithIndexName("fmindex_index"));
+
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+import { MilvusClient } from "@zilliz/milvus2-sdk-node";
+
+const client = new MilvusClient({ address: "YOUR_CLUSTER_ENDPOINT" });
+
+await client.dropIndex({
+    collection_name: "log_catalog",
+    index_name: "fmindex_index",
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/indexes/drop" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "log_catalog",
+    "indexName": "fmindex_index"
+}'
+
+# {
+#     "code": 0,
+#     "data": {}
+# }
+```
+
+</TabItem>
+
+</Tabs>
