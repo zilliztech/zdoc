@@ -1589,8 +1589,8 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
         diagnostics = reader.object(observation['diagnosticsRef'], 'errors rawErrors reasons')
         errors = diagnostics['errors'] + diagnostics['rawErrors']
         has_image_fetch_failed = any(e['code'] == 'IMAGE_FETCH_FAILED' for e in diagnostics['errors'])
-        pre_old_next_side_branch = (pre_old_next_history is not None
-                                    and not is_ancestor(commits[1], observation['commit']))
+        pre_old_next_commit = not is_ancestor(commits[1], observation['commit'])
+        pre_old_next_side_branch = pre_old_next_history is not None and pre_old_next_commit
         collateral_interval = ((collateral_history is not None or pre_old_next_side_branch)
                                and observation['sourceFile'] == config['sourceFile']
                                and any(entry['path'] == config['sourceFile'] for entry in raw['entries'])
@@ -1620,8 +1620,11 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
             same_raw_as_first_parent = (not local_transform_uses_fragment and first_parent is not None
                                         and first_parent in raw_by_commit
                                         and raw_by_commit[first_parent] == raw_by_commit[observation['commit']])
-            if pre_old_next_side_branch and collateral_history is None:
-                pre_old_next_history.add(observation['commit'])
+            if pre_old_next_commit:
+                if collateral_history is not None:
+                    collateral_history.add(observation['commit'])
+                else:
+                    pre_old_next_history.add(observation['commit'])
             elif same_raw_as_first_parent and collateral_errors is not None:
                 collateral_errors.extend(e['code'] for e in diagnostics['errors'])
             else:
