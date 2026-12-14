@@ -67,7 +67,7 @@ Dedicated クラスターでは、次の操作を実行できます。
 
 一時停止中は、クラスターに対して他の操作を実行できないことに注意してください。
 
-クラスターは、ウェブコンソールまたはプログラムから一時停止できます。
+クラスターは、Web コンソールまたはプログラムから一時停止できます。
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -125,7 +125,7 @@ curl --request POST \
 
 </Tabs>
 
-一時停止操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](./job-center) ページで確認できます。
+一時停止操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](/docs/job-center) ページで確認できます。
 
 ## 再開\{#resume}
 
@@ -133,7 +133,7 @@ curl --request POST \
 
 再開中は、クラスターに対して他の操作を実行できないことに注意してください。
 
-クラスターは、ウェブコンソールまたはプログラムから再開できます。
+クラスターは、Web コンソールまたはプログラムから再開できます。
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -189,7 +189,7 @@ curl --request POST \
 
 </Tabs>
 
-再開操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](./job-center) ページで確認できます。
+再開操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](/docs/job-center) ページで確認できます。
 
 ## プレビュー機能のためにクラスターをアップグレードする\{#upgrade-cluster-for-preview-features}
 
@@ -199,7 +199,7 @@ curl --request POST \
 
 <Admonition type="info" title="Notes">
 
-- パブリックプレビュー機能は、評価および非クリティカルな本番ワークロードに適しています。機能は一般提供前に変更される可能性があります。
+- パブリックプレビュー機能は、評価用途やクリティカルでない本番ワークロードに適しています。機能は一般提供前に変更される可能性があります。
 
 - クラスターを以前の Milvus バージョンにダウングレードすることはできません。
 
@@ -255,7 +255,7 @@ curl --request POST \
 
 ## 削除\{#drop}
 
-クラスターが不要になったら、削除できます。クラスターは、ウェブコンソールまたはプログラムから削除できます。
+クラスターが不要になったら、削除できます。クラスターは、Web コンソールまたはプログラムから削除できます。
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 

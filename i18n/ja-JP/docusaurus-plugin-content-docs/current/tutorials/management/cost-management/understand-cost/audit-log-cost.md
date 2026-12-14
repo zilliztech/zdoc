@@ -1,22 +1,20 @@
 ---
 title: "監査ログのコスト | Cloud"
 slug: /audit-log-cost
-sidebar_label: "監査ログ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "監査ログを有効にすると、Zilliz Cloud はロギングサービスをデプロイします。これらのログの収集、処理、転送には追加のシステムリソースが消費されるため、対応する料金が発生します。 | Cloud"
+description: "監査ログ"
 type: origin
-token: GBfswoqhviHfTVk2qhHc4eGXnfh
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-audit-log-cost
+sidebar_label: "監査ログを有効にすると、Zilliz Cloud はロギングサービスをデプロイします。これらのログの収集、処理、転送には追加のシステムリソースが消費されるため、対応する料金が発生します。 | Cloud"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/audit-log-cost/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 監査ログのコスト
 
@@ -24,7 +22,7 @@ import Admonition from '@theme/Admonition';
 
 監査ログ機能の利用にかかる合計コストは、次のコンポーネントの合計です。
 
-- [監査ログ CU コスト](./audit-log-cost#audit-logs-cu-cost): 監査ログの収集および処理で消費されるコンピューティングリソースのコスト
+- [Audit logs CU cost](./audit-log-cost#audit-logs-cu-cost): the cost of the computer resources consumed by audit log コレクション and processing
 
 - [データ転送コスト](./audit-log-cost#data-transfer-cost): ログをオブジェクトストレージに転送するコスト
 
@@ -82,7 +80,7 @@ Audit Logs CU Cost = Audit Logs CU Unit Price x Total Number of Query CU x Audit
 
     合計実行時間は `(24 − 12) + 24 = 36 hours` です。
 
-プロジェクトプラン、クラウドプロバイダー、およびリージョンの情報に基づき、[pricing guide page](https://zilliz.com/pricing/pricing-guide) で監査ログの単価が **&#36;0.031/hour** であることが確認できます。
+With the project plan and cloud provider and region information, you can find on the [pricing guide page](https://zilliz.com/pricing/pricing-guide) that the audit logs unit price is **&#36;0.031/hour**.
 
 CU サイズとレプリカ数の情報に基づくと、クエリ CU の合計サイズは `8 CU x 2 Replica = 16 CU` です。
 
@@ -105,4 +103,3 @@ CU サイズとレプリカ数の情報に基づくと、クエリ CU の合計�
 
 1. **実際に生成されるログの量（例: 高 QPS と低 QPS のワークロード）によって課金は変わりますか？**
 いいえ。監査ログ CU のコストは、生成されるログ量ではなく、クラスターのクエリ CU サイズと実行時間のみに依存します。
-

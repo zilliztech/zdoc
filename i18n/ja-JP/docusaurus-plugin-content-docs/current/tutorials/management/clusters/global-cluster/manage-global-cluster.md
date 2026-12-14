@@ -26,13 +26,13 @@ import Procedures from '@site/src/components/Procedures';
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
-この機能は、Business Critical (SaaS) および BYOC デプロイメントでのみ利用できます。
+この機能は、Business Critical（SaaS）および BYOC デプロイメントでのみ利用できます。
 
 </FeatureNote>
 
 <FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
 
-この機能は、サポートされているすべての AWS リージョンで利用できます。また、Google Cloud のリージョン `us-central1` および `us-east4` では、リクエストに応じて利用できます。この機能は Microsoft Azure では利用できません。
+この機能は、サポートされているすべての AWS リージョンで利用できます。また、Google Cloud の `us-central1` および `us-east4` リージョンでも、リクエストに応じて利用できます。この機能は Microsoft Azure では利用できません。
 
 </FeatureNote>
 
@@ -50,7 +50,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="Notes">
 
-グローバルクラスターに作成できるセカンダリクラスターは最大 5つです。
+グローバルクラスターに追加できるセカンダリクラスターは最大 5つです。
 
 </Admonition>
 
@@ -119,7 +119,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - そのセカンダリクラスターへのデータレプリケーションは即座に停止します。
 
-セカンダリクラスターは、Web コンソールまたは RESTful API のいずれかを使用して削除できます。
+セカンダリクラスターは、Web コンソールまたは RESTful API を使用して削除できます。
 
 - **Web コンソールを使用する場合**
 
@@ -201,7 +201,7 @@ curl --request POST \
 | データレプリケーション | 停止します。データレプリケーションのメトリクスは削除されます。 |
 | グローバルクラスターのメタデータ | クリアされます（グローバルクラスター ID、トポロジー）。 |
 | バックアップポリシー | 元のプライマリクラスターに変更なく保持されます。 |
-| 請求 | [データ転送](./data-transfer-cost) の料金は停止します。残りのクラスターは通常の [Dedicated クラスター](./dedicated-cluster-cost) として課金されます。 |
+| 請求 | [データ転送](/docs/data-transfer-cost) の料金は停止します。残りのクラスターは通常の [Dedicated クラスター](/docs/dedicated-cluster-cost) として課金されます。 |
 
 ## グローバルクラスターを削除する\{#drop-global-cluster}
 
