@@ -3479,7 +3479,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
   try {
     delete require.cache[require.resolve(selectionPath)]
     const {buildTranslationSelection} = require(selectionPath)
-    for (const group of ['rest', 'cli']) {
+    for (const group of ['rest', 'cli', 'terraform']) {
       for (const locale of ['ja-JP', 'all', 'zh-CN']) {
         try {
           buildTranslationSelection({locale, group})
