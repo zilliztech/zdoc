@@ -1,25 +1,23 @@
 ---
 title: "GKE サービスアカウントの作成 | BYOC"
 slug: /create-gke-service-account
-sidebar_label: "GKE サービスアカウントの作成"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud プロジェクト用の Google Kubernetes Engine (GKE) クラスターを Zilliz Cloud がデプロイできるようにするためのサービスアカウントの作成と設定方法について説明します。 | BYOC"
 type: origin
-token: JkXDwmB2QijMfvkLoWEclz9Nnbe
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-create-gke-service-account
+sidebar_label: "GKE サービスアカウントの作成"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-gke-service-account/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # GKE サービスアカウントの作成
@@ -65,17 +63,17 @@ Google Cloud Platform (GCP) ダッシュボードを使用して EKS ロール�
     <Admonition type="info" title="Notes">
 
     上記の式にある 3 つのプレースホルダーは実際の値に置き換える必要があります。
-    
+
     - `PROJECT_ID`
-    
+
         これは GCP プロジェクト ID です。
-    
+
     - `REGION`
-    
+
         これは BYOC プロジェクトのクラウドリージョンです。
-    
+
     - `CLUSTER_NAME`
-    
+
         これは Zilliz Cloud がお客様に代わって作成する GKE クラスターの名前です。
 
     </Admonition>

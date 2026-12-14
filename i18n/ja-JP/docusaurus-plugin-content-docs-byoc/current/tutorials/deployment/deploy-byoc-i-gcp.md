@@ -1,23 +1,22 @@
 ---
 title: "GCP に BYOC-I をデプロイ | BYOC"
 slug: /deploy-byoc-i-gcp
-sidebar_label: "GCP に BYOC-I をデプロイ"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、GCP Virtual Private Cloud (VPC) 内に BYOC エージェントを使用して Bring-Your-Own-Cloud (BYOC) データプレーンをデプロイする方法について説明します。 | BYOC"
 type: origin
-token: JIZEwUFZJilFtVkhlS8cD8GRnyg
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-deploy-byoc-i-gcp
+sidebar_label: "GCP に BYOC-I をデプロイ"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/deploy-byoc-i-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # GCP に BYOC-I をデプロイ
@@ -28,7 +27,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - Zilliz BYOC は現在 **General Availability** で提供されています。アクセス方法および実装の詳細については、[Zilliz Cloud support](https://zilliz.com/contact-sales) までお問い合わせください。
 
-- このガイドでは、GCP コンソール上で必要なリソースを段階的に作成する方法を示します。Terraform スクリプトを使用してインフラストラクチャをプロビジョニングしたい場合は、[Terraform Provider](./terraform-provider) を参照してください。 
+- このガイドでは、GCP コンソールで必要なリソースを作成する方法を段階的に説明します。インフラストラクチャのプロビジョニングに Terraform スクリプトを使用する場合は、[Terraform Provider](./terraform-provider) を参照してください。
 
 </Admonition>
 
@@ -79,7 +78,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ### ステップ 1: デプロイ環境を準備する\{#step-1-prepare-the-deployment-environment}
 
-デプロイ環境とは、Terraform 構成ファイルを実行して BYOC-I プロジェクトのデータプレーンをデプロイするよう構成されたローカルマシン、仮想マシン (GCE)、または CI/CD パイプラインのことです。このステップでは、以下を行う必要があります。 
+デプロイ環境とは、Terraform 構成ファイルを実行し、BYOC-I プロジェクトのデータプレーンをデプロイするように構成されたローカルマシン、仮想マシン（GCE）、または CI/CD パイプラインです。このステップでは、以下を行う必要があります。
 
 - **GCP 認証情報（GCP サービスアカウントまたは access key）を設定します。**
 
@@ -103,7 +102,7 @@ BYOC-I 組織内で **Create Project** ボタンをクリックしてデプロ�
 
 1. **Data Plane Name** と **Cloud Region** を設定し、**Next** をクリックします。
 
-    **Cancel** をクリックするとデータプレーンのデプロイを停止します。ただし、上で作成したプロジェクトは引き続き利用可能です。プロジェクト内でデータプレーンのデプロイはいつでも開始でき、1 つのプロジェクトに複数のデータプレーンを追加できます。 
+    **Cancel** をクリックするとデータプレーンのデプロイを停止します。ただし、上で作成したプロジェクトは引き続き利用できます。プロジェクト内では、いつでもデータプレーンのデプロイを開始でき、1 つのプロジェクトに複数のデータプレーンを追加できます。
 
     ![LMSYw1erBhDRh6bN0QUc17VDndb](https://zdoc-images.s3.us-west-2.amazonaws.com/LMSYw1erBhDRh6bN0QUc17VDndb.png)
 
@@ -111,7 +110,7 @@ BYOC-I 組織内で **Create Project** ボタンをクリックしてデプロ�
 
     このオプションにより、現在のプロジェクト内のクラスターへのプライベート接続が可能になります。このオプションを有効にする場合、プライベート接続用の Private Service Connect Endpoint を作成する必要があります。詳細については、[Prepare for クラスター Connection](./prepare-for-cluster-connection#private-endpoint-access) を参照してください。
 
-1. **Architecture** で、アプリケーションに適したアーキテクチャタイプを選択します。 
+1. **Architecture** で、アプリケーションに合ったアーキテクチャタイプを選択します。
 
     これにより、使用する Zilliz BYOC イメージのアーキテクチャタイプが決まります。利用可能なオプションは **X86** と **ARM** です。
 
@@ -119,9 +118,9 @@ BYOC-I 組織内で **Create Project** ボタンをクリックしてデプロ�
 
     1. **Auto-scaling** を有効または無効にして、定義した範囲内でプロジェクトのワークロードに基づき GCE インスタンス数を Zilliz Cloud が自動調整できるようにし、効率的なリソース利用を実現します。
 
-    1. **Initial Project Size** を構成します。 
+    1. **Initial Project Size** を設定します。
 
-        BYOC プロジェクトでは、クエリノード、インデックスサービス、Milvus コンポーネント、および依存関係で異なるタイプの GCE インスタンスを使用します。これらのサービスおよびコンポーネントごとに、インスタンスタイプと台数を個別に設定できます。 
+        BYOC プロジェクトでは、クエリノード、インデックスサービス、Milvus コンポーネント、および依存関係に、それぞれ異なるタイプの GCE インスタンスが使用されます。これらのサービスとコンポーネントについて、インスタンスタイプと数を個別に設定できます。
 
         **Auto-scaling** が無効な場合は、各プロジェクトコンポーネントに必要な GCE インスタンス数を対応する **Count** フィールドに指定するだけです。
 
@@ -174,22 +173,22 @@ BYOC-I 組織内で **Create Project** ボタンをクリックしてデプロ�
            </tr>
         </table>
 
-        **Initial Project Size** で **Custom** を選択し、すべてのデータプレーンコンポーネントの GCE インスタンスタイプと台数を調整することで、設定をカスタマイズすることもできます。ご希望の GCE インスタンスタイプが一覧にない場合は、追加のサポートについて [Zilliz support](https://zilliz.com/contact) までお問い合わせください。 
+        **Initial Project Size** で **Custom** を選択し、すべてのデータプレーンコンポーネントの GCE インスタンスタイプと数を調整して、設定をカスタマイズすることもできます。希望する GCE インスタンスタイプが一覧にない場合は、[Zilliz サポート](https://zilliz.com/contact) までお問い合わせください。
 
     1. **Tiered Query Node** を有効にするかどうかを決定します。
 
-        このオプションは、階層型ストレージクラスターを作成できるかどうかを決定します。このオプションを選択すると、階層型クエリノードのインスタンスタイプと台数を設定できます。 
+        このオプションは、Tiered Storage クラスターを作成できるかどうかを決定します。このオプションを選択すると、Tiered Query Node のインスタンスタイプと数を設定できます。
 
         ![ZOTXbgWJgoPQbox8PyYcdlwDnqe](https://zdoc-images.s3.us-west-2.amazonaws.com/zotxbgwjgopqbox8pyycdlwdnqe.png "ZOTXbgWJgoPQbox8PyYcdlwDnqe")
 
         <Admonition type="info" title="Notes">
 
         - **Project Size** での選択は、**Tiered Storage Node** の設定には影響しません。
-        
+
         - **Auto-scaling** が無効な場合、**Default Query Node** の台数と **Tiered Query Node** の台数の合計は正の整数である必要があります。
-        
+
         - **Auto-scaling** が有効な場合、**Default Query Node** と **Tiered Query Node** の両方の **Min** 値の合計は正の整数である必要があります。
-        
+
         - BYOC で Tiered Storage が利用可能になる前に作成されたクラスターについては、Tiered Storage を手動で有効化できます。詳細は、[Enable Tiered Storage for Exisiting クラスター](./enable-tiered-storage-aws) を参照してください。
 
         </Admonition>
@@ -223,7 +222,7 @@ terraform apply \
 
 ### Undeploy タグが付いたデータプレーン\{#data-planes-with-an-undeploy-tag}
 
-プロジェクトカード右上のステータスタグが **Undeploy** と表示されている場合、いつでもプロジェクトカード上の **Deploy Data Plane** ボタンをクリックして再度開くことができます。プロジェクトの名前を変更または削除するには、プロジェクトカード内の **...** ボタンをクリックし、ドロップダウンメニューから **Rename** または **Delete** を選択します。  
+プロジェクトカードの右隅にあるステータスタグが **Undeploy** と表示されている場合は、プロジェクトカードの **Deploy Data Plane** ボタンをいつでもクリックして、プロジェクトを再度開くことができます。プロジェクトの名前を変更または削除するには、プロジェクトカードの **...** ボタンをクリックし、ドロップダウンメニューから **Rename** または **Delete** を選択します。
 
 ### Deploying タグが付いたデータプレーン\{#data-planes-with-a-deploying-tag}
 

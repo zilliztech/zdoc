@@ -1,24 +1,24 @@
 ---
 title: "クラスター接続の準備 | BYOC"
 slug: /prepare-for-cluster-connection
-sidebar_label: "クラスター接続の準備"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "すべての BYOC クラスターはお客様自身の仮想ネットワーク（AWS VPC、GCP VPC、または Microsoft Azure VNet）内で完全にホストされており、パブリックエンドポイントを持ちません。このガイドでは、これらの BYOC クラスターに接続する 2 つの方法について説明します。 | BYOC"
 type: origin
-token: Ah0DwMIWsilLa4kVbYocJGCMnlh
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-prepare-for-cluster-connection
+sidebar_label: "クラスター接続の準備"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/prepare-for-cluster-connection/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # クラスター接続の準備
@@ -48,13 +48,13 @@ BYOC クラスターには、次のいずれかのモードで接続できます
 
 - **[Direct VPC アクセス](./prepare-for-cluster-connection#direct-vpc-access)**
 
-    このモードでは、通常 BYOC クラスターとやり取りするアプリケーションであるクライアントが、BYOC クラスターと同じ仮想ネットワーク内に存在します。このモードはデフォルトの選択肢であり、追加のネットワーク設定は不要です。 
+    このモードでは、クライアント（通常は BYOC クラスターとやり取りするアプリケーション）は、BYOC クラスターと同じ仮想ネットワーク内に存在します。このモードはデフォルトの選択肢であり、追加のネットワーク設定は不要です。
 
     これを使用するには、**データプレーンのデプロイ時に private endpoint を選択しないでください。**
 
 - **[Private endpoint アクセス](./prepare-for-cluster-connection#private-endpoint-access)**
 
-    このモードでは、クライアントは複数の仮想ネットワークまたは異なるアカウントにまたがって存在できます。これには一度だけセットアップが必要ですが、private endpoint を配置すれば、新しいクラスターの追加や追加のクライアント仮想ネットワークの接続は簡単になります。 
+    このモードでは、クライアントは複数の仮想ネットワーク内に存在する場合や、異なるアカウントにまたがる場合があります。これには一度だけセットアップが必要ですが、private endpoint が配置されれば、新しいクラスターの追加や追加のクライアント仮想ネットワークの接続が簡単になります。
 
     これを使用するには、**データプレーンのデプロイ時に private endpoint を有効にしてください。**
 
@@ -111,7 +111,7 @@ BYOC クラスターには、次のいずれかのモードで接続できます
 
 ## Private endpoint access\{#private-endpoint-access}
 
-BYOC プロジェクトのデータプレーンのデプロイ中に private endpoint を有効にしている場合、データプレーン仮想ネットワーク内に共有 gateway がデプロイされ、そのエントリポイントとして単一の load balancer が使用されます。gateway は TLS を終端し、リクエストのホスト名に基づいて正しいクラスターにトラフィックをルーティングします。 
+BYOC プロジェクトのデータプレーンのデプロイ時に private endpoint を有効にしている場合は、データプレーン仮想ネットワークに、単一の load balancer をエントリポイントとする共有 gateway がデプロイされます。この gateway は TLS を終端し、リクエストのホスト名に基づいてトラフィックを正しいクラスターにルーティングします。
 
 この場合、その load balancer を virtual network endpoint として公開する必要があります。これにより、他のクラウドプロバイダーアカウント内のものを含む任意の数のクライアント仮想ネットワークが、その endpoint 経由で BYOC クラスターに接続できるようになります。
 
@@ -123,11 +123,11 @@ BYOC プロジェクトのデータプレーンのデプロイ中に private end
 
 <Admonition type="info" title="Notes">
 
-データプレーンのデプロイ時に private endpoint オプションを選択解除していて、private endpoint access が必要な場合は、データプレーンで gateway デプロイメントを有効にできるよう [お問い合わせください](https://support.zilliz.com/hc/en-us/requests/new)。 
+データプレーンのデプロイ時に private endpoint オプションを選択解除し、private endpoint アクセスが必要な場合は、データプレーンで gateway のデプロイを有効にできるよう、[お問い合わせ](https://support.zilliz.com/hc/en-us/requests/new)ください。
 
 </Admonition>
 
-### 前提条件\{#prerequisites}
+### 前提条件\{#prerequisites-1}
 
 - BYOC プロジェクトを所有しており、gateway がデプロイされていることを Zilliz Technical Support が確認していること。
 
@@ -210,7 +210,7 @@ output "endpoint_service_name" {
 
 #### GCP Cloud Shell で\{#in-gcp-cloud-shell}
 
-#### Terraform を使用する\{#using-terraform}
+#### Terraform を使用する\{#using-terraform-1}
 
 </TabItem>
 
@@ -220,7 +220,7 @@ output "endpoint_service_name" {
 
 #### Azure Cloud Shell で\{#in-azure-cloud-shell}
 
-#### Terraform を使用する\{#using-terraform}
+#### Terraform を使用する\{#using-terraform-2}
 
 </TabItem>
 
@@ -232,7 +232,7 @@ output "endpoint_service_name" {
 
 <TabItem value="aws">
 
-#### AWS コンソールで\{#on-aws-console}
+#### AWS コンソールで\{#on-aws-console-1}
 
 BYOC クラスターに接続する必要があるすべてのクライアント VPC について、次の手順を繰り返します。
 
@@ -270,7 +270,7 @@ BYOC クラスターに接続する必要があるすべてのクライアント
 
 </Procedures>
 
-#### AWS CloudShell で\{#in-aws-cloudshell}
+#### AWS CloudShell で\{#in-aws-cloudshell-1}
 
 プレースホルダーを実際の値に置き換えてコマンドを実行します。
 
@@ -289,7 +289,7 @@ aws ec2 create-vpc-endpoint \
   --security-group-ids "$SECURITY_GROUP_ID"
 ```
 
-#### Terraform を使用する\{#using-terraform}
+#### Terraform を使用する\{#using-terraform-3}
 
 プレースホルダーを実際の値に置き換えてコマンドを実行します。
 
@@ -307,21 +307,21 @@ resource "aws_vpc_endpoint" "zilliz_byoc" {
 
 <TabItem value="gcp">
 
-#### GCP コンソールで\{#on-the-gcp-console}
+#### GCP コンソールで\{#on-the-gcp-console-1}
 
-#### GCP Cloud Shell で\{#in-gcp-cloud-shell}
+#### GCP Cloud Shell で\{#in-gcp-cloud-shell-1}
 
-#### Terraform を使用する\{#using-terraform}
+#### Terraform を使用する\{#using-terraform-4}
 
 </TabItem>
 
 <TabItem value="azure">
 
-#### Azure コンソールで\{#on-the-azure-console}
+#### Azure コンソールで\{#on-the-azure-console-1}
 
-#### Azure Cloud Shell で\{#in-azure-cloud-shell}
+#### Azure Cloud Shell で\{#in-azure-cloud-shell-1}
 
-#### Terraform を使用する\{#using-terraform}
+#### Terraform を使用する\{#using-terraform-5}
 
 </TabItem>
 
@@ -333,7 +333,7 @@ resource "aws_vpc_endpoint" "zilliz_byoc" {
 
 <TabItem value="aws">
 
-クラスターエンドポイントドメイン (`*.aws-${region}.byoc.vectordb.zillizcloud.com`) は、パブリックに到達可能な Zilliz 管理の IP アドレスに名前解決されます。これを VPC Endpoint にリダイレクトするには、VPC 内で DNS 解決をオーバーライドする private Route 53 hosted zone を作成する必要があります。 
+クラスターエンドポイントのドメイン（`*.aws-${region}.byoc.vectordb.zillizcloud.com`）は、パブリックに到達可能な Zilliz が管理する IP アドレスに名前解決されます。これを VPC Endpoint にリダイレクトするには、VPC 内の DNS 解決をオーバーライドするプライベート Route 53 hosted zone を作成する必要があります。
 
 BYOC クラスターに接続する必要があるすべてのクライアント VPC について、次の手順を繰り返します。
 
@@ -363,7 +363,7 @@ BYOC クラスターに接続する必要があるすべてのクライアント
 
 </Procedures>
 
-#### AWS CloudShell で\{#in-aws-cloudshell}
+#### AWS CloudShell で\{#in-aws-cloudshell-2}
 
 プレースホルダーを実際の値に置き換えてコマンドを実行します。
 
@@ -406,7 +406,7 @@ aws route53 associate-vpc-with-hosted-zone \
   --vpc "VPCRegion=${REGION},VPCId=${ADDTIONAL_VPC_ID}"
 ```
 
-#### Terraform を使用する\{#using-terraform}
+#### Terraform を使用する\{#using-terraform-6}
 
 プレースホルダーを実際の値に置き換えてコマンドを実行します。
 
@@ -445,21 +445,21 @@ resource "aws_route53_zone_association" "additional_vpc" {
 
 <TabItem value="gcp">
 
-#### GCP コンソールで\{#on-the-gcp-console}
+#### GCP コンソールで\{#on-the-gcp-console-2}
 
-#### GCP Cloud Shell で\{#in-gcp-cloud-shell}
+#### GCP Cloud Shell で\{#in-gcp-cloud-shell-2}
 
-#### Terraform を使用する\{#using-terraform}
+#### Terraform を使用する\{#using-terraform-7}
 
 </TabItem>
 
 <TabItem value="azure">
 
-#### Azure コンソールで\{#on-the-azure-console}
+#### Azure コンソールで\{#on-the-azure-console-2}
 
-#### Azure Cloud Shell で\{#in-azure-cloud-shell}
+#### Azure Cloud Shell で\{#in-azure-cloud-shell-2}
 
-#### Terraform を使用する\{#using-terraform}
+#### Terraform を使用する\{#using-terraform-8}
 
 </TabItem>
 
@@ -471,7 +471,7 @@ resource "aws_route53_zone_association" "additional_vpc" {
 
 ## トラブルシューティング\{#troubshootings}
 
-次の表は、準備中によく発生する問題を示しています。 
+次の表は、準備中に発生する可能性がある一般的な問題を示しています。
 
 | **症状** | **考えられる原因** | **解決方法** |
 | --- | --- | --- |

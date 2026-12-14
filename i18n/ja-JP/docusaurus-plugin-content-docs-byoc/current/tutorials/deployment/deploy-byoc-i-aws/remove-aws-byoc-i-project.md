@@ -1,23 +1,22 @@
 ---
 title: "AWS BYOC-I プロジェクトを削除する | BYOC"
 slug: /remove-aws-byoc-i-project
-sidebar_label: "AWS BYOC-I プロジェクトを削除する"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、まず Zilliz Cloud から AWS BYOC-I データプレーンを削除し、コンソールから表示されなくなるまで待ってから、標準の Terraform CLI を使用して顧客クラウドのインフラストラクチャを削除する方法について説明します。 | BYOC"
 type: origin
-token: Yt3TwxIUMirFhfkkpefcOmT6niQ
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-remove-aws-byoc-i-project
+sidebar_label: "AWS BYOC-I プロジェクトを削除する"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/remove-aws-byoc-i-project/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # AWS BYOC-I プロジェクトを削除する

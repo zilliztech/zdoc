@@ -1,25 +1,23 @@
 ---
 title: "クロスアカウントサービスアカウントを作成する | BYOC"
 slug: /create-cross-account-sa
-sidebar_label: "クロスアカウントサービスアカウントを作成する"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud がプロジェクトのデータプレーンをブートストラップするためのクロスアカウントサービスアカウントを作成および設定する方法について説明します。このサービスアカウントは、Zilliz Cloud に代行で VPC リソースを管理するために必要な権限を付与します。 | BYOC"
 type: origin
-token: GeaswUCLVi04xQkLl4vc7cbdnVh
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-create-cross-account-sa
+sidebar_label: "クロスアカウントサービスアカウントを作成する"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cross-account-sa/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # クロスアカウントサービスアカウントを作成する
@@ -140,23 +138,23 @@ custom role を作成する手順は次のとおりです。
     <Admonition type="info" title="Notes">
 
     上記の式内にある 3 つのプレースホルダーを実際の値に置き換える必要があります。
-    
+
     - `PROJECT_ID`
-    
+
         これは GCP project ID です。
-    
+
     - `REGION`
-    
+
         これは BYOC プロジェクトの cloud region です。
-    
+
     - `CLUSTER_NAME`
-    
-        これは、Zilliz Cloud が代行で作成する GKE クラスターの名前です。 
-    
+
+        これは、Zilliz Cloud が代行で作成する GKE クラスターの名前です。
+
         Google Cloud は、クラスター名の前に `gke-` というプレフィックスを追加することに注意してください。そのため、条件内の `gke-` プレフィックスはそのまま残し、`CLUSTER_NAME` だけを実際の名前に置き換えてください。
-    
-    - `YOUR_BUCKET_NAME` 
-    
+
+    - `YOUR_BUCKET_NAME`
+
         これは前の手順で作成した bucket の名前です。
 
     </Admonition>
@@ -186,7 +184,7 @@ custom role を作成する手順は次のとおりです。
     <Admonition type="info" title="Notes">
 
     GCP project には project ID と project number があります。project ID は GCP コンソールで project を作成するときに入力した文字列であり、project number は作成時に GCP が project に割り当てる文字列です。
-    
+
     `PROJECT_NUMBER` はご自身の GCP project number に置き換える必要があります。
 
     </Admonition>

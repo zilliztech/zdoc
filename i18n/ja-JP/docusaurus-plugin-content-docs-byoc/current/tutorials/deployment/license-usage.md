@@ -1,22 +1,20 @@
 ---
 title: "ライセンス使用量 | BYOC"
 slug: /license-usage
-sidebar_label: "ライセンス使用量"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、Bring Your Own Cloud（BYOC）組織向けのライセンスを提供します。ライセンスが有効な間、Zilliz Cloud は組織で使用された vCPU の数に基づいて課金し、その金額をライセンス済み容量から差し引きます。 | BYOC"
 type: origin
-token: OWt8wevY8id5APkmzNPcsHxwnyc
-sidebar_position: 8
 displayed_sidebar: default
+token: cloud-license-usage
+sidebar_label: "ライセンス使用量"
+sidebar_position: 8
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/license-usage/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # ライセンス使用量
 
@@ -85,4 +83,3 @@ Zilliz Cloud は、組織内のプロジェクトにまたがって、いくつ�
 - **Running CU**
 
     各プロジェクトのクラスターがリアルタイムで使用する CU の合計数を示します。
-

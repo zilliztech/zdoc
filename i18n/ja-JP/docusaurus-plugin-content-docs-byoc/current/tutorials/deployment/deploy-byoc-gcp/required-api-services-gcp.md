@@ -1,22 +1,22 @@
 ---
 title: "必要な GCP API サービス | BYOC"
 slug: /required-api-services-gcp
-sidebar_label: "必要な GCP API サービス"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud Terraform Provider を使用して GCP リソースを作成するために必要な Google Cloud Platform (GCP) API サービスを一覧で示し、それらを有効化するいくつかの方法を提供します。 | BYOC"
 type: origin
-token: WOQHwAlG0ibUgQkM18PcArMWnOc
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-required-api-services-gcp
+sidebar_label: "必要な GCP API サービス"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/required-api-services-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 必要な GCP API サービス
 
@@ -85,4 +85,3 @@ gcloud services list --enabled --project=PROJECT_ID
 上記のコマンド内の `PROJECT_ID` は、使用している GCP プロジェクト ID に置き換える必要があります。
 
 </Admonition>
-

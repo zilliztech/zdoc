@@ -1,25 +1,23 @@
 ---
 title: "コレクションの管理（コンソール） | BYOC"
 slug: /manage-collections-console
-sidebar_label: "コレクションの管理（コンソール）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "コレクションは、ベクトル埋め込みとメタデータを保存するために使用される二次元テーブルです。コレクション内のすべてのエンティティは同じスキーマを共有します。データ管理やマルチテナンシーを目的として複数のコレクションを作成できます。 | BYOC"
 type: origin
-token: CmR5wFcybi3iMokOJBxcXDQcntg
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manage-collections-console
+sidebar_label: "コレクションの管理（コンソール）"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-collections-console/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # コレクションの管理（コンソール）
@@ -88,7 +86,7 @@ Zilliz Cloud コンソールでは、コレクションを作成する 3 つの�
 
 インデックスは、検索およびクエリを高速化するためにデータを整理するデータ構造です。Zilliz Cloud は 2 種類のインデックスをサポートしています。
 
-- **ベクトルインデックス**: [AUTOINDEX](./autoindex-explained) を使用して自動的に作成され、ベクトル検索を高速化します。スキーマに複数のベクトルフィールドがある場合は、ベクトルフィールドごとに個別のインデックスを作成できます。さらに、ベクトル間の距離の計算に使用される[メトリックタイプ](./search-metrics-explained)や、インデックスのコスト、パフォーマンス、容量のトレードオフのために基盤となる量子化戦略を制御するインデックス構築レベルを編集することもできます。
+- **ベクトルインデックス**: [AUTOINDEX](./autoindex-explained) を使用して自動的に作成され、ベクトル検索を高速化します。スキーマに複数のベクトルフィールドがある場合は、ベクトルフィールドごとに個別のインデックスを作成できます。また、ベクトル間の距離の計算に使用する[メトリクスタイプ](./search-metrics-explained) と、インデックスのコスト、パフォーマンス、容量の間でトレードオフを取るための基盤となる量子化戦略を制御するインデックス構築レベルも編集できます。
 
     <Supademo id="cmgk9ynaq290okrn90l496fq7" title=""  />
 
@@ -140,11 +138,14 @@ Zilliz Cloud では、**関数**は、データ挿入時およびクエリ実行
 
 ### mmap\{#mmap}
 
+
+
 メモリマッピング（mmap）は、ディスク上の大きなファイルをメモリにロードせずに直接アクセスできるようにするメモリ使用量の最適化機能です。mmap を有効にすると、同じ CU サイズ仕様の下でより多くのデータを保存できます。
+
 
 クラスターレベルのデフォルト mmap 設定の詳細については、[mmap を使用する](./use-mmap#global-mmap-strategy) を参照してください。
 
-コレクション作成時には、ユースケースに応じて **コレクション** レベルまたは **フィールド** レベルで mmap 設定を任意に構成できます。下位レベルの設定は上位レベルより優先されます：**フィールド > コレクション > クラスター**。
+コレクションの作成時に、ユースケースに応じて **コレクション**レベルまたは **フィールド**レベルで mmap 設定を任意で構成できます。下位レベルの設定は上位レベルの設定よりも優先されます：**フィールド > コレクション > クラスター。**
 
 - **コレクションレベルの mmap:** コレクション全体の生データに対して mmap を有効にします。この設定は後から変更できますが、最初にコレクションをリリースする必要があります。
 
@@ -188,7 +189,7 @@ mmap 設定には十分注意してください。デフォルトの mmap 設定
 
 ### シャード\{#shard}
 
-シャードは、データ入力チャネルに対応するコレクションの水平スライスです。すべてのコレクションにはデフォルトで 1 つのシャードがあります。書き込みスループットを高めるために、シャードを追加できます。
+シャードは、データ入力チャネルに対応するコレクションの水平方向のスライスです。すべてのコレクションにはデフォルトで 1 つのシャードが含まれます。書き込みスループットを向上させるために、シャードを追加できます。
 
 一般的な目安として、データ 1 億行ごとに 1 つのシャードを追加することを検討してください。許可されるシャードの最大数は、クラスタープランとクラスターの CU サイズによって異なります。詳細については、[Zilliz Cloud の制限](./limits#shards) を参照してください。
 
@@ -246,7 +247,7 @@ Zilliz Cloud では、Web コンソールを通じて、作成済みのコレク
 
 - **コレクションの名前変更:** 既存のコレクションの名前を変更できます。
 
-- **コレクションの説明の編集:** 既存のコレクションの説明を変更できます。
+- **コレクションの説明を編集:** 既存のコレクションの説明を変更できます。
 
     ![SBlWwPqMPhqspYbR7pxct59xnle](https://zdoc-images.s3.us-west-2.amazonaws.com/SBlWwPqMPhqspYbR7pxct59xnle.png)
 
@@ -298,7 +299,7 @@ Zilliz Cloud では、Web コンソールを通じて、作成済みのコレク
 
 ## コレクションデータのプレビュー\{#preview-collection-data}
 
-**Data** タブを使用すると、Zilliz Cloud コンソールからコレクション内のエンティティを直接プレビューできます。
+**Data** タブを使用すると、Zilliz Cloud コンソールから直接、コレクション内のエンティティをプレビューできます。
 
 フィルター式を定義し、`limit` パラメーターを構成してプレビューに表示されるエンティティ数を制御し（デフォルトは 100、最大 16,384）、一致するエンティティをクエリして、テーブル内でフィールド値を確認できます。
 

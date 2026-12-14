@@ -1,22 +1,22 @@
 ---
 title: "必要な権限 | BYOC"
 slug: /required-permissions-gcp
-sidebar_label: "必要な権限"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、お客様の VPC ネットワーク上に Zilliz BYOC データプレーンをデプロイする際に必要な IAM ポリシーを一覧表示します。 | BYOC"
 type: origin
-token: ERIwwzvfuiLYIik9R4Ec0gCrnLb
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-required-permissions-gcp
+sidebar_label: "必要な権限"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/required-permissions-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 必要な権限
 
@@ -87,4 +87,3 @@ Zilliz Cloud がこのサービスアカウントを引き受けてネットワ�
      <td><p>--</p></td>
    </tr>
 </table>
-

@@ -1,24 +1,24 @@
 ---
 title: "GCP に BYOC をデプロイ | BYOC"
 slug: /deploy-byoc-gcp
-sidebar_label: "GCP に BYOC をデプロイ"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud コンソールとカスタム GCP 構成を使用して、Google Cloud Platform (GCP) Virtual Private Cloud (VPC) に完全マネージドの Bring-Your-Own-Cloud (BYOC) データプレーンを手動で作成する方法について説明します。 | BYOC"
 type: origin
-token: KmYgwHNOFiPQ9sk4bSDcMuIHnjC
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-deploy-byoc-gcp
+sidebar_label: "GCP に BYOC をデプロイ"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/deploy-byoc-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
+import DocCardList from '@theme/DocCardList';
 
 # GCP に BYOC をデプロイ
 
@@ -28,7 +28,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - Zilliz BYOC は現在 **General Availability** で利用可能です。アクセス方法および実装の詳細については、[Zilliz Cloud sales](https://zilliz.com/contact-sales) にお問い合わせください。
 
-- このガイドでは、GCP コンソールで必要なリソースを段階的に作成する方法を説明します。Terraform スクリプトを使用してインフラストラクチャをプロビジョニングする場合は、[Terraform Provider](./terraform-provider) を参照してください。 
+- このガイドでは、GCP コンソールで必要なリソースを作成する方法をステップごとに説明します。Terraform スクリプトを使用してインフラストラクチャをプロビジョニングする場合は、[Terraform Provider](./terraform-provider) を参照してください。
 
 </Admonition>
 
@@ -54,7 +54,7 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
 1. **Data Plane Name** と **Cloud Region** を設定し、**Next** をクリックします。
 
-    **Cancel** をクリックすると、データプレーンのデプロイを停止できます。ただし、上記で作成したプロジェクトは引き続き利用可能です。プロジェクト内ではいつでもデータプレーンのデプロイを開始でき、1 つのプロジェクトに複数のデータプレーンを追加できます。 
+    **Cancel** をクリックするとデータプレーンのデプロイを停止します。ただし、上で作成したプロジェクトは引き続き利用可能です。プロジェクト内では、いつでもデータプレーンのデプロイを開始でき、1 つのプロジェクトに複数のデータプレーンを追加できます。
 
     ![SVVZwpbNphBfYGb5IgmckSkan6b](https://zdoc-images.s3.us-west-2.amazonaws.com/SVVZwpbNphBfYGb5IgmckSkan6b.png)
 
@@ -62,7 +62,7 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
     このオプションを使用すると、現在のプロジェクト内のクラスターへのプライベート接続が可能になります。このオプションを有効にする場合は、プライベート接続用の Private Service Connect Endpoint を作成する必要があります。詳細については、[Prepare for クラスター Connection](./prepare-for-cluster-connection#private-endpoint-access) を参照してください。
 
-1. **Architecture** で、アプリケーションに一致するアーキテクチャタイプを選択します。 
+1. **Architecture** で、アプリケーションに適したアーキテクチャタイプを選択します。
 
     これにより、使用する Zilliz BYOC イメージのアーキテクチャタイプが決まります。利用可能なオプションは **X86** と **ARM** です。
 
@@ -70,9 +70,9 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
     1. **Auto-scaling** を有効または無効にして、プロジェクトのワークロードに基づき、定義された範囲内で GCE インスタンス数を Zilliz Cloud が自動的に調整できるようにし、効率的なリソース利用を確保します。
 
-    1. **Initial Project Size** を構成します。 
+    1. **Initial Project Size** を設定します。
 
-        BYOC プロジェクトでは、クエリノード、インデックスサービス、Milvus コンポーネント、および依存関係がそれぞれ異なる Google Compute Engine (GCE) インスタンスを使用します。これらのサービスおよびコンポーネントにインスタンスタイプを設定できます。 
+        BYOC プロジェクトでは、クエリノード、インデックスサービス、Milvus コンポーネント、および依存関係に、それぞれ異なる Google Compute Engine（GCE）インスタンスが使用されます。これらのサービスおよびコンポーネントでは、インスタンスタイプを設定できます。
 
         **Auto-scaling** が無効な場合は、各プロジェクトコンポーネントに必要な GCE インスタンス数を、対応する **Count** フィールドに指定するだけです。
 
@@ -125,20 +125,20 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
            </tr>
         </table>
 
-        また、**Initial Project Size** で **Custom** を選択し、すべてのデータプレーンコンポーネントの GCE インスタンスタイプと数を調整して設定をカスタマイズすることもできます。希望する GCE インスタンスタイプが一覧にない場合は、追加のサポートについて [Zilliz support](https://zilliz.com/contact) にお問い合わせください。 
+        **Initial Project Size** で **Custom** を選択し、すべてのデータプレーンコンポーネントの GCE インスタンスタイプと数を調整することで、設定をカスタマイズすることもできます。希望する GCE インスタンスタイプが一覧にない場合は、[Zilliz サポート](https://zilliz.com/contact) にお問い合わせください。
 
     1. **Tiered Query Node** を有効にするかどうかを決定します。
 
-        このオプションにより、階層型ストレージクラスターを作成できるかどうかが決まります。このオプションを選択すると、階層型クエリノードのインスタンスタイプと数を設定できます。 
+        このオプションは、階層型ストレージクラスターを作成できるかどうかを決定します。このオプションを選択すると、階層型クエリノードのインスタンスタイプと数を設定できます。
 
         ![CFISbr4gloeeYoxStjuc7VuanM5](https://zdoc-images.s3.us-west-2.amazonaws.com/cfisbr4gloeeyoxstjuc7vuanm5.png "CFISbr4gloeeYoxStjuc7VuanM5")
 
         <Admonition type="info" title="Notes">
 
         - **Project Size** での選択は、**Tiered Storage Node** の設定には影響しません。
-        
+
         - **Auto-scaling** が無効な場合、**Default Query Node** の数と **Tiered Query Node** の数の合計は正の整数である必要があります。
-        
+
         - **Auto-scaling** が有効な場合、**Default Query Node** と **Tiered Query Node** の両方の **Min** 値の合計は正の整数である必要があります。
 
         </Admonition>
@@ -157,13 +157,13 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
 1. **Google Cloud Platform Project ID** に、GCP プロジェクトの ID を入力します。
 
-1. **Storage settings** で、GCP から取得した **Bucket Name** と **Service Account Email** を設定します。 
+1. **Storage settings** で、GCP から取得した **Bucket Name** と **Service Account Email** を設定します。
 
     Zilliz Cloud は、指定したバケットをデータプレーンのストレージとして使用し、指定したサービスアカウントを使用してお客様に代わってアクセスします。
 
     バケットの設定およびサービスアカウントの作成の詳細については、[Create Cloud Storage Bucket and Service Account](./create-bucket-and-service-account) を参照してください。
 
-1. **GKE Settings** で、GKE 管理用の **GKE クラスター Name** と **Service Account Email** を設定します。 
+1. **GKE Settings** で、GKE 管理用の **GKE Cluster Name** と **Service Account Email** を設定します。
 
     Zilliz Cloud は、指定したサービスアカウントを使用して、指定した名前の GKE クラスターをお客様に代わってデプロイし、その GKE クラスターにデータプレーンをデプロイします。
 
@@ -189,7 +189,7 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
 1. **Network Settings** で、**VPC Name**、**Subnet Names**、およびオプションの **Private Service Connect Endpoint** を設定します。
 
-    指定した VPC 内で、Zilliz Cloud には以下が必要です。 
+    指定した VPC では、Zilliz Cloud に次のものが必要です。
 
     - 2 つのセカンダリサブネットを持つプライマリサブネット
 
@@ -197,7 +197,7 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
     - オプションの Private Service Connect エンドポイント
 
-    **Private Service Connect Endpoint** は、上記の **General Settings** で **GCP Private Service Connect** をオンにした場合にのみ利用可能であることに注意してください。 
+    **Private Service Connect Endpoint** は、上記の **General Settings** で **GCP Private Service Connect** をオンにした場合にのみ使用できる点に注意してください。
 
 1. **Next** をクリックしてサマリーを表示します。
 
@@ -213,7 +213,7 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
 ![BE13bnOpGo9ZAVxTx3acX2J8nEe](https://zdoc-images.s3.us-west-2.amazonaws.com/be13bnopgo9zavxtx3acx2j8nee.png "BE13bnOpGo9ZAVxTx3acX2J8nEe")
 
-プロジェクトのデータプレーンをデプロイしてクラスターを作成すると、直接 VPC アクセスまたは GCP Private Service Connect を介してこれらのクラスターに接続できます。詳細については、[Connect to BYOC Clusters](./prepare-for-cluster-connection) を参照してください。
+プロジェクトのデータプレーンをデプロイし、クラスターを作成したら、直接 VPC アクセス経由または GCP Private Service Connect 経由でこれらのクラスターに接続できます。詳細については、[BYOC クラスターへの接続](./prepare-for-cluster-connection) を参照してください。
 
 ## 一時停止と再開\{#suspend-and-resume}
 
@@ -259,6 +259,5 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
 
 
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

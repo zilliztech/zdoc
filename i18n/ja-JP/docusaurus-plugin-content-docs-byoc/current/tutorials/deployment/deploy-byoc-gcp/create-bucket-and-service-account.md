@@ -1,25 +1,23 @@
 ---
 title: "Cloud Storage バケットとサービスアカウントの作成 | BYOC"
 slug: /create-bucket-and-service-account
-sidebar_label: "Cloud Storage バケットとサービスアカウントの作成"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、適切な権限を使用して Bring-Your-Own-Cloud (BYOC) プロジェクトのルートストレージを作成および設定する手順について説明します。 | BYOC"
 type: origin
-token: RymGwWsFMi3VV1kXGmHckc2WnKc
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-bucket-and-service-account
+sidebar_label: "Cloud Storage バケットとサービスアカウントの作成"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-bucket-and-service-account/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Cloud Storage バケットとサービスアカウントの作成
@@ -94,7 +92,7 @@ GCP ダッシュボードを使用して、バケットとサービスアカウ�
 
 1. **Create service account** をクリックします。
 
-1. 作成するサービスアカウントの名前を設定します。 
+1. 作成するサービスアカウントの名前を設定します。
 
     このデモでは、`your-org-storage-sa` に設定できます。サービスアカウント ID は、サービスアカウント名の先頭 18 文字にする必要があります。適切な値に手動で設定できます。
 

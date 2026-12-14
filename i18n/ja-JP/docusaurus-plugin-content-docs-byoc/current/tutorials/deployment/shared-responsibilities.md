@@ -1,22 +1,20 @@
 ---
 title: "責任の分担 | BYOC"
 slug: /shared-responsibilities
-sidebar_label: "責任の分担"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、クラウド管理、アップグレード、セキュリティ、アクセス制御、サービス可用性、技術サポートに関するタスク分担を明確にするために、Zilliz Cloud と BYOC ユーザーそれぞれの責任を示しています。これにより、安全で効率的な運用環境を維持しながら、円滑なコラボレーションを実現します。 | BYOC"
 type: origin
-token: QqtGwq7lSimnHJk6IuXcM9synWg
-sidebar_position: 9
 displayed_sidebar: default
+token: cloud-shared-responsibilities
+sidebar_label: "責任の分担"
+sidebar_position: 9
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/shared-responsibilities/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 責任の分担
 
@@ -63,4 +61,3 @@ import Admonition from '@theme/Admonition';
 | 監査ログ記録 | ✔ | ✔ |
 | 監視 | ✔ |  |
 | 緊急時アクセス | ✔ | ✔ |
-

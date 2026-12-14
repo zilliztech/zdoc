@@ -1,22 +1,22 @@
 ---
 title: "カスタムバケットの使用 | BYOC"
 slug: /use-custom-bucket-azure
-sidebar_label: "カスタムバケットの使用"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "BYOC プロジェクトでは、同じデータプレーン内のすべての Dedicated クラスターが、デプロイ時にプロビジョニングされた同じオブジェクトストレージバケットを共有します。データガバナンス、コンプライアンス、コスト配分のためにクラスターごとにストレージを分離する場合は、Zilliz Cloud Terraform Provider の `bucketinfo` 設定を通じて、作成時に事前作成済みの Azure ストレージコンテナーを各クラスターにバインドできます。 | BYOC"
 type: origin
-token: DK1WwcuOxipGqBktTPCca8rvnQL
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-use-custom-bucket-azure
+sidebar_label: "カスタムバケットの使用"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-custom-bucket-azure/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # カスタムバケットの使用
 
@@ -172,4 +172,3 @@ resource "zillizcloud_cluster" "per_usecase" {
 - [Microsoft Azure への BYOC-I のデプロイ](/docs/byoc/deploy-byoc-i-azure)
 
 - アップストリームガイド：[Configuring a Custom Bucket for BYOC クラスター](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/configure-custom-bucket-for-byoc-cluster)
-
