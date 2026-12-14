@@ -3733,7 +3733,10 @@ test('localized-docs PR validation workflow policy rejects permission, queue, tr
   const step = (workflow, job, name) => workflow.jobs[job].steps.find(item => item.name === name)
   const fixtures = [
     [objectMutation(w => { w.permissions.contents = 'write' }), 'must remain strictly read-only'],
+    [objectMutation(w => { w.permissions['pull-requests'] = 'write' }), 'must remain strictly read-only'],
     [objectMutation(w => { w.jobs.validate.permissions = { contents: 'write' } }), 'must remain strictly read-only'],
+    [objectMutation(w => { const s = w.jobs.validate.steps; const prIdx = s.findIndex(x => x.name === 'Extract PR body metadata'); const [prStep] = s.splice(prIdx, 1); const instIdx = s.findIndex(x => x.name === 'Install tooling'); s.splice(instIdx + 1, 0, prStep) }), 'fetch live PR body via read-only GitHub API before installing tooling'],
+    [s => s.replace('/repos/${repo}/pulls/${prNumber}', 'GITHUB_EVENT_PATH'), 'fetch live PR body via read-only GitHub API before installing tooling'],
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_TOKEN: '${{ github.token }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_TOKEN: "${{ github['token'] }}" } }), 'must remain strictly read-only without secrets, tokens, or writers'],
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), ALL_SECRETS: '${{ toJSON(secrets) }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
