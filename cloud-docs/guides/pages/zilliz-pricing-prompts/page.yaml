@@ -1,0 +1,9 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "PEYWwW3FoiZ08jkOCQDcZCCrnQe"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"
