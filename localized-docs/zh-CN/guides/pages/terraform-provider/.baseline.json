@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "page_id": "terraform-provider",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "terraform-provider",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/terraform-provider.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/terraform-provider.json",
+    "file_sha256": "f85636c7932adb771333858f3592d388969198d6bbbb73b5926490fb18bcc6af",
+    "channels": {
+      "current_sha256": "fd3e4aa7e9767f9e5ceb2ca638a9e53d9057e298ab387a05042795879be5b4f2",
+      "next_sha256": "fd3e4aa7e9767f9e5ceb2ca638a9e53d9057e298ab387a05042795879be5b4f2"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "8facc1ecd390450c815d4073c52f4034b6787a9a68c202b1b81e6e243595ada2",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:02.800Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "9e6875c70a84732429a3103d35915b2806645d3731b11a6ec5be5576d3dff029",
+      "zh_sha256": "d6176edfa247a81a540441fd712d54dc7080b723120edadccc378ad61349e7e5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "authentication",
+      "en_sha256": "eeb5134fd101c6c90af0425f280a3fc016ef65ea3cd1b263d23267e9d38bdf95",
+      "zh_sha256": "8b60c9c5fee030db18a3c5376ea55b770a653c51ea11bb693d192f97402fefae",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manageable-resources",
+      "en_sha256": "b2850ba9def44ac27ad59ac8eb8247243c140f98b569a53cb54eec58d9111525",
+      "zh_sha256": "30c053ac85927d2868ed95a0700d7d1ed78781693084ff1c99a0139ead0d9471",
+      "code_blocks": []
+    },
+    {
+      "anchor": "clusters",
+      "en_sha256": "5a934b5d485d0bb632233d71add420e52e6cf32a1575108e8cfcfafde8069ed8",
+      "zh_sha256": "bea6dfc66ac3014dce2de65a4532717e4c249e685e7b43493fbf9e99f2a6dc7c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "database",
+      "en_sha256": "800876aa5d2288b95196830c571877c68a678fc10b96bc94227eddc46d59e602",
+      "zh_sha256": "fcddc8847339297b52c7df605b5438bcb5e3b7a0ceb27eebdd6cff0093cc1530",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection-and-aliases",
+      "en_sha256": "43ad6f3eeb4002ebb5a07b94288e0bc259e37f689d04a2c635fc791f45ae46f8",
+      "zh_sha256": "96cc711dd7101e9f2e2c305af06abcb20c11297e01f835f8949fe02947596b6c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "partition",
+      "en_sha256": "817f63a0892300981129b4025475e3ec845070b13a20f0a1743c889ab6439b37",
+      "zh_sha256": "40d8938ff872f6812f551dfac934ead4e3e2e864a193b341dbb3ae2ed5eb8d70",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index",
+      "en_sha256": "1e8b83926272e0979c65cb0e2a7062f330c131592261f454064b299869348213",
+      "zh_sha256": "55358e3816e5de4ebdcb4890e56e79891857f467d42664b3044bcd39c0ab89a9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "users-and-roles",
+      "en_sha256": "489f8ae256fd7287529a5e48be3121db6dee4c3cb079ca4b57aeaafcbfeb1c62",
+      "zh_sha256": "cae1c66cda3f4b91310075c45c20f77404652ebd4477d569d476eedeb26a8194",
+      "code_blocks": []
+    },
+    {
+      "anchor": "backup-and-restore",
+      "en_sha256": "5027caa217c98adeb46090e4f58a952fbb29103ce0301b2a8f58068718f4c3b1",
+      "zh_sha256": "08ab7f91a6a532282ce994041accae938ba328c99ce690ea16e78d2109a53bc9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "projects",
+      "en_sha256": "b20a72ab26eb89d353a0a7f7704cc6b008606ec95980ae5b35fed803cd76ef8b",
+      "zh_sha256": "a350d47d015e0333bb17630ead5c5f953e9e01d770fae4406693a6a2601adc15",
+      "code_blocks": []
+    },
+    {
+      "anchor": "api-keys",
+      "en_sha256": "5d6396b6522175c728eff2a367d417d59da6a2559b5b40f9a602db30079e2d97",
+      "zh_sha256": "e55372f15a11bd4a5fe7645e4485e62ed9ff0e14512ee39d3a0d4a5ac2d89d13",
+      "code_blocks": []
+    },
+    {
+      "anchor": "private-connectivity",
+      "en_sha256": "7f7e02c3fe36fb041843390164fd9dd59279dfddbc5aacfe719fa5c924893dba",
+      "zh_sha256": "e9119564292568f3738ebb49ce274e8c5c647d77bfadac0114719126668b0d25",
+      "code_blocks": []
+    },
+    {
+      "anchor": "volumes",
+      "en_sha256": "cb58c0f10a2a756c5ff9db96bf7d040fefe5da6bddc7df5d3f9b2979741881c6",
+      "zh_sha256": "d34e15f0027308dc578550d954fb23321c7c20f7bc064013addcc841cf19715d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "byoc-projects",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "756bacd0235f7f8371fdf2c692143469d3a821f524122158c2c4d4302776835d",
+      "code_blocks": []
+    }
+  ]
+}

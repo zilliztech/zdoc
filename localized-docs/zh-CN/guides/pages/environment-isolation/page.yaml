@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: environment-isolation
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/product-architecture/best-practices/environment-isolation
+  - manual: guides-byoc
+    path: tutorials/product-architecture/best-practices/environment-isolation

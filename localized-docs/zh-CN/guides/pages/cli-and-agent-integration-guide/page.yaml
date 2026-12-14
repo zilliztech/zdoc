@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: cli-and-agent-integration-guide
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/get-started/quickstarts/cli-and-agent-integration-guide
+  - manual: guides-byoc
+    path: tutorials/get-started/quickstarts/cli-and-agent-integration-guide

@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "page_id": "schema-evolution",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "schema-evolution",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/solution/schema-evolution/schema-evolution.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/schema-evolution.json",
+    "file_sha256": "40fe2d08c5745b9d6adaa5f08a1d6171ad224c886b94a6e37623380479fc18a8",
+    "channels": {
+      "current_sha256": "ac5de7e34e5b84e9f2c3ee971f74484ea2d6d2a1d3f8c05ab8b02d2c2c0519b6",
+      "next_sha256": "ac5de7e34e5b84e9f2c3ee971f74484ea2d6d2a1d3f8c05ab8b02d2c2c0519b6"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "aff5a212f18e6171ab8bc8a514a4821656f1575518c056052795bd3dba2d943d",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:30.490Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "bc96dc9dfdf3b6767059e9393b93693df04b3513d432db0d20e2d40ce0f69c47",
+      "zh_sha256": "f3854ba42537ed314d12c9fbe83786d6546860e0c87fbcc867b88c4332d22901",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-the-workflow",
+      "en_sha256": "58d09a46f1771d8021994fed82fc52daa65af6597e87fec42f4fdca99e2d74c4",
+      "zh_sha256": "51603582d41747ef0debcf7d11ff5d27d2ffdd1b186f06ec6085e26e51c924f1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "3826f3f5e405cb233867103f649c670ba3c54cd722ce049176630662a9be65ce",
+      "zh_sha256": "022f6cf01349b84a96eaaf8afa5a0fdc1626182882c3bda00f7beaada094a067",
+      "code_blocks": []
+    },
+    {
+      "anchor": "step-1-prepare-readers-and-writers",
+      "en_sha256": "a8c4e808f4767f7627f30cb7736184417ead88973a79e6cada7b30ac71a5338c",
+      "zh_sha256": "5b9e33f385fd4b27042362d9efbabaabaa620f2d3b285fc574e20d291cef269a",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "a57b684ab6e7a4aee79368329eaf158a745d3d4abe48358bf79a02258c150e58"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "650b959a49e2517fb4ac16ebc7abaf5325270d225bc1eef1caeb539cfcba8b00"
+        }
+      ]
+    },
+    {
+      "anchor": "step-2-add-the-new-fields",
+      "en_sha256": "fbbcc1f9bd3632db6305673789c5994708c4e204c9035de6bd62fb73cc07dd89",
+      "zh_sha256": "10372adf4a9b266447b548d9994894b433fdccb0d0dcff30fa0d0af4005b1f10",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "514ace4c6e92e8f5df2534a6eda7dca7b815f7ce400572e031983f3c60d38654"
+        }
+      ]
+    },
+    {
+      "anchor": "switch-writes",
+      "en_sha256": "c04443d44597bdcfe6906d1d39d1c89e240681252e5d29a31b6f7a767d04086e",
+      "zh_sha256": "683e52b93ebc96e4f94ca74256638bbce26f002f47a6bd0ff012d8e84d6ce79a",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "171f5a7e532a2c181f300cbf8264b0e394e632a7dcd70c42325de9eb3a93a6ef"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "0c614bb5ee51452d7a2e79fc599c984755822d3afb7468da98b61b615a721d20"
+        }
+      ]
+    },
+    {
+      "anchor": "backfill-existing-entities",
+      "en_sha256": "fa97205f0779fc24f018516f67ca0efca5555ffce8e1ae60b9a6db7e389849e1",
+      "zh_sha256": "6dbdfe317688ab8d6e4aae51b0fe13832600368c70f200efa78e81d023e82c55",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "b6bd603b651a33c118cc30f283a582d048302ba8d6ddb11a3c1594a45cdbe9ab"
+        }
+      ]
+    },
+    {
+      "anchor": "validate-migration",
+      "en_sha256": "e2d2536835373fbe54e51ef6774ca4fb4cd033de85ade62d7bfbc35be97c21c1",
+      "zh_sha256": "ff4b8bb6f9d90dd85de453375ba3a9c295c8247e3fb0dd7a960f18d4d6774168",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "f5021df8e12f9000ed13a4204e435ad0f82ae8aff9635a630a9ffa3b037cc79f"
+        }
+      ]
+    },
+    {
+      "anchor": "switch-reads",
+      "en_sha256": "35afa15a916c51a1c53f705c9224982ce3625d01d6bcfe6501ac349a4bc47a9e",
+      "zh_sha256": "0f2081b125a56d5cb5ebbe00b26c60db1df9f3aab4dc4d455a120605cf20e7bd",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "cb429d4134ff8c316bf19e9ae9512dbfd19ee599fbefc67415b342fc803df5c0"
+        }
+      ]
+    },
+    {
+      "anchor": "failure-handling-and-rollback",
+      "en_sha256": "e04b46c686042cc1d11f027271f117a63d98fe35d33169e1fa9b251eeac97e09",
+      "zh_sha256": "caaaf2e949419b18087a9a30b0f17f616a867e6d6864769856f3bc9f64293e98",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "9806823ff8b215569a54c2fbf6ca3651736beee3ec0335c6bdde85139198d479",
+      "zh_sha256": "ed375d0a22c72e841330a954e555e5b280397de26cbe746a08add729ec86523c",
+      "code_blocks": []
+    }
+  ]
+}

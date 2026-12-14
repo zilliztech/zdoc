@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-import-prompts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-import-prompts",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-import-prompts.json",
+    "file_sha256": "d65eb10a1994cc8a59b87e808a93be1f3e8de9a1277ec3531f9baf5506f1d202",
+    "channels": {
+      "current_sha256": "f1adebaf844082cccdbd95a9bfd23a1cd80e6e8b49f6ea7495e1e8248b6d9a01",
+      "next_sha256": "f1adebaf844082cccdbd95a9bfd23a1cd80e6e8b49f6ea7495e1e8248b6d9a01"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "c44c9c9bd79d7047e4a9008e30a8d08ab116c0627cd42fc37288ac72b799cfee",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:13.308Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "aa61b978bde56a25e01c97e4036640d217e9d6b3c4c709f697507d477706528c",
+      "zh_sha256": "c84c39725aee1a525a3835bd2f94f893da68d1c03a8e9171b16f9e758fb33110",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prompt",
+      "en_sha256": "e4e331caadc84ada4245ba386071bca5fa7b94e0cc93b7899d17bf2a5ec65f7c",
+      "zh_sha256": "efda7590094bc86367a1cf8fdd7154381c98006215436489ac85530798964404",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "28093d137a0d32d1ed09b6268cf52a70b52dad4e4812eca3840d9d273dce8ed6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: install-sdks
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/client-libraries/install-sdks
+  - manual: guides-byoc
+    path: tutorials/client-libraries/install-sdks

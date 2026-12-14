@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "feature-availability",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "feature-availability",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/get-started/feature-availability.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/feature-availability.json",
+    "file_sha256": "aad60a966f9a414f547313c4b998d6f8b61bb376822af54afe761fd7389af4ca",
+    "channels": {
+      "current_sha256": "e76837e11e50fdcf67ff308e4271bd41f966ffa238862c5c794d5bfd4b66586b",
+      "next_sha256": "e76837e11e50fdcf67ff308e4271bd41f966ffa238862c5c794d5bfd4b66586b"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "93857266da17a44a337de7fe2f2b98a80f27cea06047353dd794439f49707b72",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:04.113Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "145536f9db297b3e7de5592b91e5d69b999ca5d5377fe539891571db0144b26b",
+      "zh_sha256": "990998bae68bc666039b9dc809ebc55313ff1cf3ff5b6e17ada85d81e2bed085",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-to-identify-a-feature-s-availability-phase",
+      "en_sha256": "0b12fafee969a5a3f220ccdb6479f384416d1fa20bf9f5e055aac303d608dc59",
+      "zh_sha256": "34b40be91b2dc7b9418de54c16e69bc17fadb084e6872c90d3ae558a545b5ef8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "current-feature-availability",
+      "en_sha256": "6d472c36952a79ac57f774577a0a79b416f2823bf3d190a681796046393c81f9",
+      "zh_sha256": "ddef9dc5efe53f9ed799633f40d32452529b62f9a4ee37f713a6661785566579",
+      "code_blocks": []
+    },
+    {
+      "anchor": "private-preview",
+      "en_sha256": "9d4d75e50d1c534076c2a4a27c50d5d057be986705b9f50e1e6d369beb25a05f",
+      "zh_sha256": "89e0107eaae8f560c1acc36107f7376a3228a9d7b315218e767eb82156be41a9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "public-preview",
+      "en_sha256": "0fa8b959cde798b2c18c7a99aea1c3a92f5e424d49ad21f485be41b1c7ee0521",
+      "zh_sha256": "ca02891da85f0174c4b97abcdf523f1f228000ea65be8b72cf422043cc45f286",
+      "code_blocks": []
+    },
+    {
+      "anchor": "deprecation-notice",
+      "en_sha256": "6e318ab599de74b32bc6d1f8b9fa7f9e7322f8174cd4701371c444de26d1c375",
+      "zh_sha256": "28539cf33c1d794d114d504a2faba924c01790d38cd82931d7473f8847f2aca4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "deprecated",
+      "en_sha256": "ea06b136cb64304b8b03f23ecd6f224fa838beef70706e75863a7db869344420",
+      "zh_sha256": "2e00f921096f7ec25b33315956125fa558ecd467daeec7632dccbd1bdfc64531",
+      "code_blocks": []
+    }
+  ]
+}

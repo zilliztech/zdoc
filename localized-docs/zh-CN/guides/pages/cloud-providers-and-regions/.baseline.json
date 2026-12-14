@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "cloud-providers-and-regions",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "cloud-providers-and-regions",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/get-started/cloud-providers-and-regions.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/cloud-providers-and-regions.json",
+    "file_sha256": "b0e2e114b0b2f6803bf93d15179d9a00081707e2a3aa5723b148aeb000d6e06b",
+    "channels": {
+      "current_sha256": "316b30584114e633ff941fc8af662c4ecd70a35aff5cfa3d6018e35f15678d55",
+      "next_sha256": "316b30584114e633ff941fc8af662c4ecd70a35aff5cfa3d6018e35f15678d55"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "7a4c736583e6c6fabcd67d7e0d385986edb76d50ba4f12b3774c60297a84bb97",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:03.545Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a00c78cfa14f8b68099f55d419b10af1089b69c6021106fbdf72023ef477b508",
+      "zh_sha256": "52cd32f4369baf82c919bdeb5801abc9e4fd3b0ba1a5b5d8aa7befcbdb6978d9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-to-choose-a-cloud-region",
+      "en_sha256": "e10835988f8ac235387e89e127db5c2de2cb2e427c55bd37a4205e36f821332b",
+      "zh_sha256": "e27a02fd6a9a8660cd06eb48786c523a5c5db92d795895d49197079b294182fb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "supported-regions",
+      "en_sha256": "636df5060a5318570b065d9b298ee6f75795c17eec58bbdb9d3a2e7e64b3b3b9",
+      "zh_sha256": "e05499297aa9975a822a9674e67ccbce76d961958773da9fc279b87e732b5f7d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "alibaba-cloud",
+      "en_sha256": "820325587a32cf37e2be0b143e6b28dcbfa1868e2a65746ff533cd1cca2e4672",
+      "zh_sha256": "de9442746cff1961a6f05e4c0820cb653be6e78778901138d82ed65edf42f933",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tencent-cloud",
+      "en_sha256": "09ae9a862a17d931d837fd498d45efdd16faa3a68e5affc043eee10edae644cf",
+      "zh_sha256": "65db765f2d746bbe8932b05a903daf48d86f1f0e71e9b808edd226be27696390",
+      "code_blocks": []
+    },
+    {
+      "anchor": "amazon-cn",
+      "en_sha256": "681d6b6f6e06a41745b85e38ea711bd4bc36335da74f5fc611727c49b5c83b00",
+      "zh_sha256": "08637730c12faa1cfe9076d543469f98c579eed1264a38a98e309aeedfcbbf18",
+      "code_blocks": []
+    },
+    {
+      "anchor": "feature-support-by-cloud-region",
+      "en_sha256": "0431f2d681d454ed65646be804eaa2c69224a59c30512080ede7b0bda3e9a5a8",
+      "zh_sha256": "d32f46f9ec50548fe98682f99744e5c051292963feefcb2170f63dd662af660e",
+      "code_blocks": []
+    }
+  ]
+}
