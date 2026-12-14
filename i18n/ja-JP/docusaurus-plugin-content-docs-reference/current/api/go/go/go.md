@@ -12,7 +12,7 @@ import Admonition from '@theme/Admonition';
 
 # Go SDK リファレンス
 
-Go SDK は、Zilliz Cloud 向けのネイティブな Go クライアントを提供します。現在の v2 モジュールは、Milvus 本体のリポジトリの `client/` ディレクトリでメンテナンスされており、接続管理、コレクション操作、データ書き込み、ベクトル検索、クラスター管理のための `milvusclient` パッケージを公開しています。
+Go SDK は、Zilliz Cloud 向けのネイティブ Go クライアントを提供します。現在の v3 モジュールはメインの Milvus リポジトリの `client/` ディレクトリで管理されており、接続管理、コレクション操作、データ書き込み、ベクトル検索、クラスター管理のための `milvusclient` パッケージを公開しています。
 
 ## 機能
 
@@ -25,10 +25,10 @@ Go SDK は、Zilliz Cloud 向けのネイティブな Go クライアントを�
 
 ## インストール
 
-`go get` を使用して、現在の v2 モジュールとその依存関係をインストールします。
+`go get` を使用して、現在の v3 モジュールとその依存関係をインストールしてください。
 
 ```bash
-go get -u github.com/milvus-io/milvus/client/v2
+go get -u github.com/milvus-io/milvus/client/v3
 ```
 
 選択した SDK モジュールの `go.mod` ファイルで要求される Go のバージョンを使用してください。
@@ -43,7 +43,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/milvus-io/milvus/client/v2/milvusclient"
+	"github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -71,9 +71,9 @@ fmt.Println(collectionNames)
 
 ## リソース
 
-- [Go SDK v2 Reference](./go/go/v2-Client-ClientConfig)
-- [Go SDK v2 のソース](https://github.com/milvus-io/milvus/tree/master/client)
-- [Go パッケージのドキュメント](https://pkg.go.dev/github.com/milvus-io/milvus/client/v2)
+- [Go SDK v3 リファレンス](./go/go/Client-ClientConfig)
+- [Go SDK v3 ソース](https://github.com/milvus-io/milvus/tree/master/client)
+- [Go パッケージドキュメント](https://pkg.go.dev/github.com/milvus-io/milvus/client/v3)
 
 import DocCardList from '@theme/DocCardList';
 
