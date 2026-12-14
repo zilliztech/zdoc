@@ -9,9 +9,9 @@ description: "随着 Collection 从开发阶段进入生产阶段，其 Schema �
 
 <Admonition type="info" title="说明">
 
-- 本指南介绍托管 Collection 中用户自定义字段，以及 Function 及其生成的向量字段的 Schema 变更。对于字段属性变更，例如修改 `max_length`（针对 `VARCHAR` 字段）或 `max_capacity`（针对 `ARRAY` 字段），请参阅[修改字段设置](./alter-collection-field)。对于动态字段行为，请参阅[动态字段](./enable-dynamic-field)和[修改 Collection](./modify-collections)。
+- 本指南介绍 Managed Collection 中用户自定义字段，以及 Function 及其生成的向量字段的 Schema 变更。对于字段属性变更，例如修改 `max_length`（针对 `VARCHAR` 字段）或 `max_capacity`（针对 `ARRAY` 字段），请参阅[修改字段设置](./alter-collection-field)。对于动态字段行为，请参阅[动态字段](./enable-dynamic-field)和[修改 Collection](./modify-collections)。
 
-- 本页介绍如何向托管 Collection 添加字段。若要向外部 Collection 添加字段，请参阅[修改外部 Collection Schema](./alter-external-collection-schema)。
+- 本页介绍如何向 Managed Collection 添加字段。若要向 External Collection 添加字段，请参阅[修改 External Collection Schema](./alter-external-collection-schema)。
 
 </Admonition>
 
