@@ -43,14 +43,16 @@ const LANES = Object.freeze({
     branchPrefix: 'cli-upstream-refresh',
     prLabel: 'cli-upstream-refresh',
     killSwitchVar: 'CLI_UPSTREAM_AUTO_REFRESH_DISABLED',
-    // The CLI refresh lane reuses the REST PAT (design/14 §2.3): the
-    // capability is production-proven and the alias CLI_UPSTREAM_REFRESH_PAT
-    // is only a shell-level name inside that workflow, so no new secret is
-    // needed. The notice text names this secret, not the alias.
+    // The CLI lane reuses the REST PAT (design/14 §2.3): the capability is
+    // production-proven, so no new secret is needed. The notice text names
+    // this secret, not an alias.
     patSecret: 'REST_UPSTREAM_REFRESH_PAT',
-    // The CLI refresh still delivers with the PAT so its native pull_request
-    // checks run; only the REST lane switched to bot delivery.
-    refreshDeliveryToken: 'pat',
+    // Delivered with the repo-scoped GITHUB_TOKEN (2026-12-14 ruling, matching
+    // the REST and Terraform lanes) so the PR author is github-actions[bot];
+    // the PAT above stays watchdog-dispatch only. The refresh workflow
+    // dispatches the validation workflows explicitly because a bot PR never
+    // triggers pull_request runs.
+    refreshDeliveryToken: 'github-token',
     privateTokenEnvs: ['CLI_UPSTREAM_GITHUB_TOKEN', 'REST_UPSTREAM_GITHUB_TOKEN', 'PRODUCT_DOC_LINKS_GITHUB_TOKEN'],
     publicTokenEnvs: ['GITHUB_TOKEN'],
     driftDir: 'tmp/cli-upstream-watchdog',

@@ -567,11 +567,17 @@ test('loadLocaleContract(zh-CN-guides) inherits zh-CN-common glossary and enforc
   assert.ok(guides.styleRules.some(rule => rule.includes('<NextChannel action="include">')))
   assert.ok(guides.styleRules.some(rule => /Global-only/i.test(rule)))
 
-  assert.deepEqual(guides.mandatoryTerms, common.mandatoryTerms)
-  assert.deepEqual(guides.forbiddenTranslations, common.forbiddenTranslations)
+  assert.deepEqual(guides.mandatoryTerms.slice(0, common.mandatoryTerms.length), common.mandatoryTerms)
+  assert.equal(guides.mandatoryTerms.length, common.mandatoryTerms.length + 4)
+  assert.deepEqual(
+    guides.forbiddenTranslations.slice(0, common.forbiddenTranslations.length),
+    common.forbiddenTranslations,
+  )
+  assert.equal(guides.forbiddenTranslations.length, common.forbiddenTranslations.length + 4)
   assert.deepEqual(guides.doNotTranslate, common.doNotTranslate)
   assert.deepEqual(guides.contextualTerms, common.contextualTerms)
-  assert.deepEqual(guides.examples, common.examples)
+  assert.deepEqual(guides.examples.slice(0, common.examples.length), common.examples)
+  assert.equal(guides.examples.length, common.examples.length + 2)
 
   assert.equal(
     validateLocaleContractDraft('Compaction plans merge segments.', '压缩计划会合并 Segment。', guides).length,
@@ -779,4 +785,29 @@ test('loadLocaleContract rejects invalid extends schemas, cycles, mismatches, an
     }),
   })
   assert.throws(() => loadLocaleContract('zh-CN-guides', duplicateTokenRepo), /doNotTranslate contains duplicate values/i)
+})
+
+test('zh-CN-guides locale contract enforces External Collection, Managed Collection, Partition Key, and Clustering Key in English', () => {
+  const contract = loadLocaleContract('zh-CN-guides', REPO_ROOT)
+  const source = [
+    'Create an external collection instead of a managed collection.',
+    'A TEXT field cannot be used as a partition key or clustering key.',
+  ].join('\n')
+
+  const badDraft = [
+    '创建外部 Collection 而非托管 Collection。',
+    'TEXT 字段不能用作分区键或聚类键。',
+  ].join('\n')
+  const badIssues = validateLocaleContractDraft(source, badDraft, contract)
+  const flaggedSources = new Set(badIssues.map(issue => issue.required_term?.source))
+  assert.equal(flaggedSources.has('external collection'), true)
+  assert.equal(flaggedSources.has('managed collection'), true)
+  assert.equal(flaggedSources.has('partition key'), true)
+  assert.equal(flaggedSources.has('clustering key'), true)
+
+  const goodDraft = [
+    '创建 External Collection 而非 Managed Collection。',
+    'TEXT 字段不能用作 Partition Key 或 Clustering Key。',
+  ].join('\n')
+  assert.deepEqual(validateLocaleContractDraft(source, goodDraft, contract), [])
 })

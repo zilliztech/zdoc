@@ -30,7 +30,9 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // built-in GITHUB_TOKEN and opens a draft PR; it never pushes master or dev.
   ['rest-upstream-refresh.yml', new Set(['refresh'])],
   // The CLI upstream refresh follows the same contract: one pin-bump branch per
-  // published release, opened as a master PR, never master or dev directly.
+  // published release, pushed with the built-in GITHUB_TOKEN (PR author
+  // github-actions[bot], validation dispatched explicitly), opened as a master
+  // PR, never master or dev directly.
   ['cli-upstream-refresh.yml', new Set(['refresh'])],
   // The Terraform provider upstream refresh follows the same contract: one
   // pin-bump branch per stable release, pushed with the built-in GITHUB_TOKEN
@@ -100,6 +102,10 @@ const publishingWorkflows = new Set([
   // the validation workflows explicitly, so it carries a real contents: write ceiling like
   // the REST refresh lane.
   'terraform-upstream-refresh.yml',
+  // The CLI upstream refresh delivers the same way (2026-12-14 ruling): GITHUB_TOKEN
+  // push + PR (author github-actions[bot]) with the validation workflows dispatched
+  // explicitly, so it carries a real contents: write ceiling like the REST refresh lane.
+  'cli-upstream-refresh.yml',
   // The following lanes deliver their PR with the built-in GITHUB_TOKEN (PR author
   // github-actions[bot]) and dispatch the validation workflows explicitly, so they carry a
   // real contents: write ceiling like the REST refresh lane. The remediation pair keeps the
@@ -528,10 +534,15 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
     fail('must use isolated per-PR and per-event concurrency without the production queue')
   }
 
-  if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read' }) ||
+  const nonPrBodySteps = allSteps.filter(item => item.name !== 'Extract PR body metadata')
+  const tokenExprPattern = /\bgithub\s*(?:\.\s*token|\[\s*['"]token['"]\s*\])|\bGH_TOKEN\b|\bGITHUB_TOKEN\b/i
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read', 'pull-requests': 'read' }) ||
       Object.keys(jobs).join(',') !== 'validate' ||
       jobs.validate?.permissions !== undefined ||
-      /\bsecrets\s*[.[\])]|\btoJSON\s*\(\s*secrets\b|\bgithub\s*(?:\.\s*token|\[\s*['"]token['"]\s*\])|\bGH_TOKEN\b|\bGITHUB_TOKEN\b|git push|report-card/i.test(source)) {
+      /\bsecrets\s*[.[\])]|\btoJSON\s*\(\s*secrets\b|\bGH_TOKEN\b|\bGITHUB_TOKEN\b|git push|report-card/i.test(source) ||
+      tokenExprPattern.test(JSON.stringify(workflow.env || {})) ||
+      tokenExprPattern.test(JSON.stringify(jobs.validate?.env || {})) ||
+      nonPrBodySteps.some(item => tokenExprPattern.test(JSON.stringify(item)))) {
     fail('must remain strictly read-only without secrets, tokens, or writers')
   }
 
@@ -607,13 +618,24 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
     fail('must detect localized Chinese Guides input changes via detect-changes.cjs after checkout and short-circuit unchanged PRs cleanly')
   }
 
+  const installStep = step('validate', 'Install tooling')
+  const expectedPrBodyEnv = {
+    PR_NUMBER: '${{ steps.identity.outputs.pr_number }}',
+    GH_API_URL: '${{ github.api_url }}',
+    GH_PR_READ_TOKEN: '${{ github.token }}',
+  }
   if (prBodyStep?.id !== 'pr_body' ||
       prBodyStep?.if !== "steps.changes.outputs.changed == 'true'" ||
-      !prBodyRun.includes('GITHUB_EVENT_PATH') ||
+      JSON.stringify(prBodyStep?.env || {}) !== JSON.stringify(expectedPrBodyEnv) ||
+      prBodyRun.includes('GITHUB_EVENT_PATH') ||
+      prBodyRun.includes("GITHUB_EVENT_NAME !== 'pull_request'") ||
+      !prBodyRun.includes('/repos/${repo}/pulls/${prNumber}') ||
       !prBodyRun.includes('localized-docs-pr-body.md') ||
       steps.indexOf(prBodyStep) < 0 ||
+      steps.indexOf(installStep) < 0 ||
+      steps.indexOf(prBodyStep) >= steps.indexOf(installStep) ||
       steps.indexOf(prBodyStep) >= steps.indexOf(checkStep)) {
-    fail('must safely extract PR body from GITHUB_EVENT_PATH before running pr-check')
+    fail('must fetch live PR body via read-only GitHub API before installing tooling and running pr-check')
   }
 
   if (checkStep?.['continue-on-error'] === true ||
