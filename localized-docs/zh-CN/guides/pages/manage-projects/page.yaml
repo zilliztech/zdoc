@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: manage-projects
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/projects/manage-projects
+  - manual: guides-byoc
+    path: tutorials/management/projects/manage-projects

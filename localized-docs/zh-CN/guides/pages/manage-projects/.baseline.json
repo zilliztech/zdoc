@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-projects",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-projects",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/projects/manage-projects.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-projects.json",
+    "file_sha256": "2f9ebec720c507a80e10178d31f66d424672e22e894dd2e675384a960ad3fdfc",
+    "channels": {
+      "current_sha256": "9e5dbd0cf32f889232f2f5ae72f0373bb135045ac45b4e253c1c774aebbea7de",
+      "next_sha256": "9e5dbd0cf32f889232f2f5ae72f0373bb135045ac45b4e253c1c774aebbea7de"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "8140e8f5fbf8568cdd073c2ed01449c00871d534351b5c31b664eead8914ee95",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:50.761Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "c08155a289bec1e5964edf691da8f72da6fea3ee4e2bcf59f45ac9d47eecd1f2",
+      "zh_sha256": "1b80dd31e943f00cca76ded6fefa8aba5a902f0a59e35c5ce742f41d6cb5f523",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-project",
+      "en_sha256": "14aaf8cd9e18562f369362c1e0fb97754af04424bdc6c409be2609d29a6d1605",
+      "zh_sha256": "ef01bde03413de91dcf527ad45f31072b3635a0a6d300e803be3810408bb2cc7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits",
+      "en_sha256": "4b6b7a7192829eed5a80dfe24bb49bb545da103011efb110a1a69cc08ec1113d",
+      "zh_sha256": "31ed19cee4f18e2abc0f8fb842a0433309386d65f311db398173e71ef34a87e8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "procedures",
+      "en_sha256": "6ae9de5c3013c1dc3667afe72556e0bfb77ede4460d9db7d2fae9f4068e5f8fd",
+      "zh_sha256": "d5c9326f590266611bdc0871704a74abc769a8c2e0875cd32518393c75d3bf87",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "803b869be4d240e0325509d14dae7594b13f1836dcfef510ad7506bdd6804f03"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "42fb9e9046e3e8ed0f9bc2cb1ab43884ee70c002a073298846877d395a2b5b31"
+        }
+      ]
+    },
+    {
+      "anchor": "add-project-regions",
+      "en_sha256": "bb02f3abe1780176f76056d6b3eeb1a2bdfca014e10be48aea748cb70b553077",
+      "zh_sha256": "246c98a974f15e28b28739ea25448c4ee773f1252e757442da5ac6ea221254e8",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "77ead27ea2bf73fe4e3b5542b5f69fe429ce0205b75da00be5eb88c77eb62633"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "463f7b1db6283c7075d831485bceb8c35be557e2d17ae4535cd800bc1a8c8760"
+        }
+      ]
+    },
+    {
+      "anchor": "delete-project-regions",
+      "en_sha256": "97f315ecde78a1baeb436020ba36c0689c53110eafd22ba73d06362cd604c597",
+      "zh_sha256": "1a780784a50fc54c9bdf28e70de731c1b65bbae439d3237ffd8ac9a1a1fdc9ff",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "022ea037aa3f87b247b47ca84de145f1718edb2ff9b299b024334a1f5a7aa31e"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "7459a5e3b7c0e4fde3dc1a29b6a4b91d312b07233d18c3f04fd195a52a61aa62"
+        }
+      ]
+    },
+    {
+      "anchor": "view-all-projects",
+      "en_sha256": "d0948f955acb3cfb74d2017aeb3eb00bdf7382f5fa1fe0662ae5447eab77720e",
+      "zh_sha256": "a86c5ab8521bde200556d129ba204b283491f3957ff11ba32159a78b9b942a42",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "82fae00a91a6cd8c87ddda6118e2033afc9a2e16b3394cc5b598152a1f299c21"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "cdbef34e3eff65d5e928c5079c15b59ddf189190e9cc8e7bcb8cfe40cad9fac7"
+        }
+      ]
+    },
+    {
+      "anchor": "view-project-details",
+      "en_sha256": "b521fbc32d1defb18c35eb7830b51a4bdf3b3ba96d3446f2a547d7366a2b0984",
+      "zh_sha256": "c57d9aae336ae6f6b70c78272a600b6dcdc078ac2bd2ac583079ad75e333d575",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "8ba6b2077c849aef601862b13159972759dd3e3ae0f7463f698319e502277d86"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": true,
+          "en_sha256": "30d69cde1f907119b1a68dcdf6b1b5c4e883f99b73be386fbb3c8c3643f1c856"
+        }
+      ]
+    },
+    {
+      "anchor": "edit-project-details",
+      "en_sha256": "92ffeac89cba5e25db21b9096ae2bbd432e67d90c9aac606fd245050d374450a",
+      "zh_sha256": "001f426b73a958331f296455063aadeb9975822d721a9348e09ea398d9655b11",
+      "code_blocks": []
+    },
+    {
+      "anchor": "delete-a-project",
+      "en_sha256": "c7930a70c9b093c097d872534b40bf8dd23bc4fba2cadd3ffc12ad31bcdfee53",
+      "zh_sha256": "f12914e04f9204c61434f5b94d3773775ad2eaf8c96fc6f1cbd52f871b6e5068",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "936c79916b726210201b5133b1ec7f22b5480ecb6e89680b42b949a74ff772e9",
+      "zh_sha256": "2f0225cb1082e5e786157e2761e0ca043bfe52c8127f58cc465908a10cd99677",
+      "code_blocks": []
+    }
+  ]
+}

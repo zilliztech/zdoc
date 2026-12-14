@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "page_id": "platform-privileges",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "platform-privileges",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/access-control/privilege-reference/platform-privileges.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/platform-privileges.json",
+    "file_sha256": "d2d3c4eb2b803f2e3f360ec50fab2c2d655543a95e75dcc70467dd2f85f75fcf",
+    "channels": {
+      "current_sha256": "ab20b366229a3e083a43ae454bd44c0b1172f98645b8edc505051415a5a97700",
+      "next_sha256": "ab20b366229a3e083a43ae454bd44c0b1172f98645b8edc505051415a5a97700"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "7b65d8ac9e7b945dd900a5900101a16b07bb03815ddaaf44297c1430606f57f7",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:54.922Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "ff3a937cefd4344a2a3a40d86ae15bd70c4ca7ab4019cac1fd4061a06ab15b6c",
+      "zh_sha256": "3bdac883740287ebe049a2de75e165f9e2932d365e73871a700bf5e83540b0e9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-to-read-this-reference",
+      "en_sha256": "119b2c9ff75e5c68a70c1d1165fa2534387286b4fed08abb6c5ca3c27c99727d",
+      "zh_sha256": "aa617639c7c44bd4a3b5a7271e4341dfc971a8c5af4e9805ee1dab6fc202e1a3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "predefined-roles-covered",
+      "en_sha256": "39c6c35fa76c0742fad130c8d1fd5f623e2fad26a62a7462f617e63183a2371d",
+      "zh_sha256": "61725ee5a06279fac737bcf57e6153f9fec889932db9a89783076d632bb343d1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "rbac-resources",
+      "en_sha256": "0708132a532e6a9ca2a0326a2f004bda3953063f4bb4ab6334dcedb15abac6c5",
+      "zh_sha256": "33f872439f9dccf052690c6e16391d128121eb5e76c4c6467715bb9fa8af5314",
+      "code_blocks": []
+    },
+    {
+      "anchor": "organization-resources",
+      "en_sha256": "c1ce1afb6f1cb0f07c7c4165a2eadc3db1f5d046ae8a61c65526cc5d8d4c064f",
+      "zh_sha256": "129aab2868cfc85cee1ed3280520e4809f9db3a9f45202b8af61f6359c46a859",
+      "code_blocks": []
+    },
+    {
+      "anchor": "project-resources",
+      "en_sha256": "c15e0a19875d799c6e9bf3571f8b66503e33039f90cae7b506427d89fdc3871d",
+      "zh_sha256": "f8b87ed0c75f8bdedc158344175ec1627003d9bb53cd251639d402e00ceca654",
+      "code_blocks": []
+    },
+    {
+      "anchor": "project-lifecycle",
+      "en_sha256": "b236841da600f53ed06c807b7854a9c9ac8143aa5b0ee9cab4db010c3eda9419",
+      "zh_sha256": "196742ebbb21795b56bc56178e06893e2ca6c828ffb5b13f8c69d4d98f712a2e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "project-control-capabilities",
+      "en_sha256": "ec688e1d2a356b45e1fa79348e17ab4366c3c4ad058cc9ae5b7ffd2f05c9c360",
+      "zh_sha256": "bcf1351b4f1c50c9881ac99dd581b59daf04ffc5361eaa496400804e8eadb1c1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "resource-provisioning",
+      "en_sha256": "540328880ecaa8c65e771a0c28d9b3e111c6da9fec561bea7657742e42cef828",
+      "zh_sha256": "2229cee7be04cbc2dbf34e129595bda5df042d152aec36686cfeced15ec65c29",
+      "code_blocks": []
+    },
+    {
+      "anchor": "resource-lifecycle",
+      "en_sha256": "0267452188984e111df0a0a5326b6e64aa6899e85c6151ba36ee51bdaf3b3ea3",
+      "zh_sha256": "82affcaa6f198916eec9d8fd267c595d27966b9648233b494ed5badb9d36a8be",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-resources",
+      "en_sha256": "29442d2ef461ff0d7fdc3eda42bd8937613abd84fdd658496b11ca462f203e0b",
+      "zh_sha256": "f08174d64d2c5e3d272770a5830b14584bba090443179bef29f31cd402044ba7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "object-level-grants",
+      "en_sha256": "e655d8804e2141bde664c7b89da7723eccd63c098a9159d4c0403df3ab886b71",
+      "zh_sha256": "4bc1f7f97c705b1c51be8ffb69581af7c603ff7cf6abfa3edbc604193f0aa247",
+      "code_blocks": []
+    }
+  ]
+}
