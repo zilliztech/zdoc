@@ -289,6 +289,44 @@ schema = schema.
 
 </TabItem>
 
+<TabItem value='rust'>
+
+```rust
+let schema = schema
+    .add_field(
+        FieldSchema::new()
+            .name("product_id")
+            .data_type(DataType::Int64)
+            .external_field("id"),
+    )
+    .add_field(
+        FieldSchema::new()
+            .name("product_name")
+            .data_type(DataType::VarChar)
+            .max_length(512)
+            .external_field("name"),
+    )
+    .add_field(
+        FieldSchema::new()
+            .name("embedding")
+            .data_type(DataType::FloatVector)
+            .dimension(768)
+            .external_field("vector"),
+    );
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+schema.AddField(milvus::FieldSchema("product_id", milvus::DataType::INT64, "").WithExternalField("id"));
+schema.AddField(milvus::FieldSchema("product_name", milvus::DataType::VARCHAR, "").WithMaxLength(512).WithExternalField("name"));
+schema.AddField(milvus::FieldSchema("embedding", milvus::DataType::FLOAT_VECTOR, "").WithDimension(768).WithExternalField("vector"));
+```
+
+</TabItem>
+
 <TabItem value='javascript'>
 
 ```javascript
