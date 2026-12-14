@@ -23,21 +23,17 @@ const DEFAULT_ROOT = path.join(__dirname, '..', '..')
 const {
     latestPreRelease,
     latestStableRelease,
-    listProviderTags,
     loadTerraformUpstreamLock,
     releaseState,
+    scanProviderTags,
 } = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'terraform', 'upstream', 'terraformUpstreamRelease'))
+const {laneById} = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'lanes'))
 const {parseVersion} = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'semver'))
 const {reportStatus} = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'report'))
 const {runWatchdogLoop} = require(path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'watchdog'))
 
 const DEFAULT_LOCK = path.join(DEFAULT_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'terraform', 'meta', 'upstream', 'terraform-upstream-lock.json')
-
-// P1 has the watchdog workflow only; the lane registers in
-// common/upstream/lanes.js (with the refresh workflow, dispatch judgment and
-// kill switch) at P2. The shared runner consumes the id; the loop contract
-// test starts covering the lane when registration lands.
-const lane = Object.freeze({id: 'terraform'})
+const lane = laneById('terraform')
 
 async function runWatchdog({lockPath = DEFAULT_LOCK, fetchImpl = globalThis.fetch, token = null, outDir, now = new Date()} = {}) {
     const {source} = loadTerraformUpstreamLock(lockPath)
@@ -49,7 +45,7 @@ async function runWatchdog({lockPath = DEFAULT_LOCK, fetchImpl = globalThis.fetc
         outDir,
         markdown: renderWatchdogMarkdown,
         scan: async () => {
-            const tags = await listProviderTags(fetchImpl, {repository: source.repository, token})
+            const {tags, truncated: tagsTruncated} = await scanProviderTags(fetchImpl, {repository: source.repository, token})
             const latestStable = latestStableRelease(tags)
             const latestPre = latestPreRelease(tags)
             const state = releaseState({pinned, latestStable})
@@ -72,6 +68,7 @@ async function runWatchdog({lockPath = DEFAULT_LOCK, fetchImpl = globalThis.fetc
                         latestPreRelease: latestPre
                             ? {version: latestPre.version, tag: latestPre.tag, note: 'release candidates are informational only (D10)'}
                             : null,
+                        ...(tagsTruncated ? {tagsTruncated: true} : {}),
                     },
                 }],
             }
@@ -90,8 +87,11 @@ function renderWatchdogMarkdown(report) {
     if (details.latestPreRelease) {
         lines.push(`- info: release candidate ${details.latestPreRelease.version} (\`${details.latestPreRelease.tag}\`) exists; pre-releases are never a drift signal (D10)`)
     }
+    if (details.tagsTruncated) {
+        lines.push('- warning: tag listing reached its page limit and may be truncated')
+    }
     if (source.status === 'drift') {
-        lines.push(`- action: stable release ${source.drift.to} is newer than the pin — re-pin through the refresh lane (P2; until it lands, follow the design 13 §4.3.1 P0 bootstrap recipe and keep the parity gate red)`)
+        lines.push(`- action: stable release ${source.drift.to} is newer than the pin — dispatch the Terraform refresh workflow to open a reviewed draft PR`)
     }
     return `${lines.join('\n')}\n`
 }
@@ -101,7 +101,6 @@ module.exports = {
     lane,
     latestPreRelease,
     latestStableRelease,
-    listProviderTags,
     renderWatchdogMarkdown,
     runWatchdog,
 }
@@ -137,6 +136,7 @@ if (require.main === module) {
         })
         .catch(error => {
             process.stderr.write(`${error.message}\n`)
+            if (error?.stderr) process.stderr.write(`${String(error.stderr).trimEnd()}\n`)
             process.exitCode = 1
         })
 }

@@ -18,9 +18,12 @@ test('every registered lane has unique ids, on-disk contracts and a real test co
       assert.equal(typeof lane[key] === 'string' && lane[key].length > 0, true, `${id}: ${key}`)
     }
     assert.equal(['pat', 'github-token'].includes(lane.refreshDeliveryToken), true, `${id}: refreshDeliveryToken`)
-    for (const key of ['privateTokenEnvs', 'publicTokenEnvs']) {
+    for (const key of ['publicTokenEnvs']) {
       assert.equal(Array.isArray(lane[key]) && lane[key].length > 0 && lane[key].every(value => typeof value === 'string' && value.length > 0), true, `${id}: ${key}`)
     }
+    // privateTokenEnvs is a fallback chain for private-repo probes; a fully
+    // public lane (Terraform) legitimately carries none.
+    assert.equal(Array.isArray(lane.privateTokenEnvs) && lane.privateTokenEnvs.every(value => typeof value === 'string' && value.length > 0), true, `${id}: privateTokenEnvs`)
     for (const file of [lane.lockPath, `.github/workflows/${lane.watchdogWorkflow}`, `.github/workflows/${lane.refreshWorkflow}`]) {
       assert.equal(fs.existsSync(path.join(ROOT, file)), true, `${id}: ${file}`)
     }
