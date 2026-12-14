@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "page_id": "understand-byoc-billing",
+  "en_baseline": {
+    "manual": "guides-byoc",
+    "cloud_page": "understand-byoc-billing",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/byoc/tutorials/management/billing-management/understand-byoc-billing.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/understand-byoc-billing.json",
+    "file_sha256": "0b7bdb8bc00c5d16debc87a9cb1bc228bb003b0039dbb8ee0cf402b482b8574b",
+    "channels": {
+      "current_sha256": "8b71f89c15566cf134c233a30df177ca93c825a5c159cc46ff94cf616142ef8e",
+      "next_sha256": "8b71f89c15566cf134c233a30df177ca93c825a5c159cc46ff94cf616142ef8e"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "2eb5f9028377647de4a496ecef4ae891a6fc8509e9c73d74a3ac713cfd044502",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:59.769Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "05661255595f57e7b888c9c392dba002f9d66c629a5e33e580b33d9a250e31e9",
+      "zh_sha256": "05350e278454bd2404e1145ad065b93e0abfe12b96e50da6db09b923c6766e34",
+      "code_blocks": []
+    },
+    {
+      "anchor": "byoc-purchase-options",
+      "en_sha256": "a09a0d28e15d9e20d69ec5d6228df3cbd06c1679034191f8e88360b51dac1223",
+      "zh_sha256": "5235e48ab40e9d79b5a3fff925d20186d52c63df95870b73967c362751e95a7f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "committed-vcpu",
+      "en_sha256": "b0864247fdf3ceed9e994cd5a9153cb02039eeea5b3e186bfc0ac59c97b20170",
+      "zh_sha256": "44c279ac87a0d66648d256e944af8aa82e901c2b359175aaabb766b7e0426584",
+      "code_blocks": []
+    },
+    {
+      "anchor": "on-demand-vcpu",
+      "en_sha256": "cadde860c7fb1579a4a4b34bd1c423a813b9a30f290f66ba60f0a5203d06e1bb",
+      "zh_sha256": "537309cff878c6f5d0b6963d0eff199a8e446db5f2ccca0ff38f911f6e92b620",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "21b63e530c5a4c9bbfd2044fdff1d0f64535fe85523c05f1bd2f46879f4d567a"
+        }
+      ]
+    },
+    {
+      "anchor": "example",
+      "en_sha256": "0a1f54dcd46da2d3868f87ce253e2572190bbfa26b6e1bf2a5bbb5e74611112f",
+      "zh_sha256": "f902f5abe53480df70ca152d3df0c9e787a17d3f831db3b7f2d18d8892fad33d",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "cc6254ea62fa2ae2efaec16d8d3060c59213fa7d60989c3a3a18c8debf4cb8bb"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "c81f6fb23427bd0bb0c8285e7104de08fac0fb86a88685ac243f5e22315c1b52"
+        }
+      ]
+    },
+    {
+      "anchor": "when-licensed-capacity-is-reached",
+      "en_sha256": "05b32574d280ab4417c93c5fb4fc13c20a95a34ad6bd7feffbe60ee46be2d171",
+      "zh_sha256": "0353b94486e14601efabcb5172b10ccdaff9225cb65e5633b44bbc68784a9368",
+      "code_blocks": []
+    },
+    {
+      "anchor": "invoices",
+      "en_sha256": "219cd7104372485d15b1cd4114061aee071485ed9af72c68d48454a30c3404fd",
+      "zh_sha256": "1cb7cbfabf97c2e167b7f46236b6e3cf9bec9f9392d8118d5f7645827b342f73",
+      "code_blocks": []
+    },
+    {
+      "anchor": "usage-page",
+      "en_sha256": "fc5ada5a3cda6155b20a08c72624ef47a2869179ec4df6282bd16012d5d121af",
+      "zh_sha256": "4717c0f43a3061d97272dd84776d8dc91fed11e1e32ca63899228c6adc8d43d5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "best-practices",
+      "en_sha256": "c24c75f7c92c55343c4f2e71e6a1a7bf397286ab369fbe40ba5d35436bb165fc",
+      "zh_sha256": "2b23e685412c2e563c3ffe51ce4ec0788bb85d7cf9bec5094d97090a9e5dddaf",
+      "code_blocks": []
+    }
+  ]
+}

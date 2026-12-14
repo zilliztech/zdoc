@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-invoice",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-invoice",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/billing-management/manage-invoice.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-invoice.json",
+    "file_sha256": "03033a60751dddec0d8a036ed30f605652b823c42198781bc878b153dbcda1f6",
+    "channels": {
+      "current_sha256": "fd5bc54a57a856d098336d916c9932d48d7688fda5ba65ac211f226a29e10d54",
+      "next_sha256": "fd5bc54a57a856d098336d916c9932d48d7688fda5ba65ac211f226a29e10d54"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "18f73ca3d2df39662c75b57599e6f81028ae68321c3a27b38e02a0e6916aa235",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:57.019Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "8ca79c07ef039981dfe775760f982c0611240c9e2316f337e0a8b05da2aedace",
+      "zh_sha256": "d0e40f84e18d0acf86d5dbf48cd23b4cb4ef2e7168d20404bbbe2f48934837b2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "invoicing-method",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "c4becfdbc6c3da65cd1eb63677722fe85727fa1a0a22940b5275a95417f76557",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "856cc41685ecec316b02fb54af7bf1cc89481c149b561de3865c9e27fec799e3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "auto-invoicing-for-cash-recharge",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "0f339299a15583457b2cf9e54b3c857bb41537296cb544df025d4d4ea7cbfe0e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "invoicing-rules",
+      "en_sha256": "1767f353f9d3b2d300df43e5bf5fbe7b6a17fddf408591cf6b42dcf0e96e12d7",
+      "zh_sha256": "de29d9084d0d6ee7abac7db99b3c5d8c3e0f038fde86158c31acb48d6acbfc75",
+      "code_blocks": []
+    },
+    {
+      "anchor": "invoicing-procedures",
+      "en_sha256": "2e800f6ae32a305d1977ad2bf52793a5cd01cc4edb559b4ed8bf6324b30b0668",
+      "zh_sha256": "2e30f6e1200edb6de6f44ad661c5447d18c6357680b9aa8b8663cbd00b3b7385",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-and-download-invoices",
+      "en_sha256": "f07d3327116e3ffbf97c67b3e4fb3c8ce60c1c963acf9c5ebd2fef6c6400bef6",
+      "zh_sha256": "54b3c70cff95067b8699c269b373c274dba4b213c31d459887c47bfdffbdae31",
+      "code_blocks": []
+    },
+    {
+      "anchor": "invoicing-settings",
+      "en_sha256": "0f362c887e77d20b0158ad4390e481693e0c3701380f2b8b9b82db9f036ddfdb",
+      "zh_sha256": "32c1d705f54d0e167e012629a3f40ed49936130fd3da82331eab5f489d6bb417",
+      "code_blocks": []
+    },
+    {
+      "anchor": "invoicing-for-bills",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "ffcae04e790dee47f366477c96c1c9a829a4f0bbdeeb74f67dc858586fff68a1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "invoice-amount",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "75b9440f7410669b0fc493198d65710cef16e35b0fec7853478fbedb9a491061",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manual-invoicing",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "b6b2261f02a590bf46495a6c04e595b3510891228b25d53115aee8d7c1477d31",
+      "code_blocks": []
+    },
+    {
+      "anchor": "refund-and-invoicing-adjustment",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "c13661f4bcaffc9137d47f0917d65c488d9c8ddc9e0bcf1fdec4417a8ba05b5d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "invoicing-via-marketplace",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "51e33fb2eda9cb973299e040791f304b07de3fb7de6d9f79ac1c9b8e64e13c77",
+      "code_blocks": []
+    },
+    {
+      "anchor": "aliyun-marketplace",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "693b0f64aabb3009ba8a72a5ee045380df9f87820801ab0b0564e53639faf021",
+      "code_blocks": []
+    },
+    {
+      "anchor": "aws-marketplace",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "da387c2e5cba4c348c3f26026a11a311a703d3d245a70a7ca6ef4da8aaebd18f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "06352b985a01e0e434837a704fdf6d5128684df5f72bb1523aa4e221117823b6",
+      "code_blocks": []
+    }
+  ]
+}

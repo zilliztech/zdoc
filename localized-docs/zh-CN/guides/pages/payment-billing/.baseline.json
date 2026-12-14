@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "payment-billing",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "payment-billing",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/billing-management/payment-billing.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/payment-billing.json",
+    "file_sha256": "978f124529ba9d6654f68b21b02676d5ec2a1f09b0b15eb79febd64c62432dee",
+    "channels": {
+      "current_sha256": "269a584133afed14f7c31f5f76aff9b8170a67f2b535ca318ab146755672f325",
+      "next_sha256": "269a584133afed14f7c31f5f76aff9b8170a67f2b535ca318ab146755672f325"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "d9d4497c904f628b603759c7a06390c04e65eff3a4cc0b5a5afd5a3da440316e",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:59.056Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "1847dff0c1cfa6886a2a0e533ee1635044610f207227514d361c412a64bc7959",
+      "zh_sha256": "799356e9df36f2634f49e8432b282e2d958a3bbe70bdc1e541200f246e47193f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "payment-methods",
+      "en_sha256": "1724967e634e28f5d5c22badf848e4ded9602442bbc853d3293bb2fcbd1b6003",
+      "zh_sha256": "651769e0b563347f179e695ca00d92e789ba951394a9a6b9db748529179367ca",
+      "code_blocks": []
+    },
+    {
+      "anchor": "payment-method-priority",
+      "en_sha256": "30196ba12275613168fd8466794b1ac540925b71e7bea1cd8e000711ffdd8a5a",
+      "zh_sha256": "0c9411ef5257caa40d311eb76be5fe946acd83b500c6cc2f0dc49c6dc2df7f9e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "marketplace-subscription",
+      "en_sha256": "3a074ccd428ae82f5ad49f656f19498df6677da2a6b1242012ca0b12cef43f7c",
+      "zh_sha256": "ec0407e8e6b61d48d37a558b24f233d429b5e38dd1ad3969dbe806a039316f09",
+      "code_blocks": []
+    },
+    {
+      "anchor": "roles-and-permissions",
+      "en_sha256": "e972605689d5ee570a227bf66244ad21b30648fbbb90423dea8909895d6dfb10",
+      "zh_sha256": "9bc5edfbde6493b9f908b4ebd786a681e71b2ebcc9371a1cb49889db2702385e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "billing-status-and-service-impact",
+      "en_sha256": "fa17d756077024fd4fc59c830db6f69869d33618a0a817beb179547873cc6ec4",
+      "zh_sha256": "7e5142f785cb5a60374a823bd4586ac90719ad505c86cb313c3c28799451abd3",
+      "code_blocks": []
+    }
+  ]
+}

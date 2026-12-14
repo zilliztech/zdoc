@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "page_id": "audit-log-cost",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "audit-log-cost",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
+    "file_sha256": "0fe43fe949c31bc88ca8bbfd05aa65e707172acd71ba91800bb83f73c64da75c",
+    "channels": {
+      "current_sha256": "9418243d31393fe36d0f0993b2af26bb696f0d7d0c01c505ec5131c0a921ee51",
+      "next_sha256": "9418243d31393fe36d0f0993b2af26bb696f0d7d0c01c505ec5131c0a921ee51"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "e91b5480d0564d61634cd510f5891e073dc2755ae6640acd955f67997557eecf",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:54.898Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "7dd09a0f00da0b20a2aff3d6fd1b0b7390dadc635086d64bfabec1202e27daf5",
+      "zh_sha256": "65d40610c05ca4b683c40a39bb4322d7121acccd37f62452329b5edeb67cddcd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "audit-log-cu-cost",
+      "en_sha256": "ed529338611df4d09695569752a45a554b595e9562688d2c5512d5205e9fd27c",
+      "zh_sha256": "0dc836ce070d1fd8b25c4a13368c32aebc63f3ec0653666b9fcfa0085b478ea2",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "5f40e5eb921b07d9269f7f47fb9e89fde8affc57b62d1a729c9adef60cbc4691"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "19bc9240db3d2aeefda66d7f4d4810e7c87209dc8476aa7a030edc294808d4e5"
+        }
+      ]
+    },
+    {
+      "anchor": "data-transfer-cost",
+      "en_sha256": "5f688e3e54007bce9a6294ae35f6faf32ae01578c68bc32745670f8f66151c04",
+      "zh_sha256": "ddbb0a28fdcb9e0f6e1321ea0d050ae848655ef76e9f968cc5712c687c6ec92a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example",
+      "en_sha256": "2485ff5af9185afa57c119ccc2b7ae9c623cce2f4564eba1a171142b34fc394f",
+      "zh_sha256": "5fa7cb99cae7229bac964e8c97b8b08efe4013d513c20dbc1c824a0ab3cb34d7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "47472183d704d3348c5cdb743f2ad0b07c445a7a07bde6fdc556586a9872f1e7",
+      "zh_sha256": "01797b0a97f2ad6a1a5cca12e97cdfce0b1bfc1848b3e650c0178bdf4386f522",
+      "code_blocks": []
+    }
+  ]
+}
