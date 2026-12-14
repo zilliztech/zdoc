@@ -20,6 +20,10 @@ function navigationConfig(landingPage = 'api/python/landing.md') {
       {manual: 'rust', sidebarKey: 'rustSidebar', sidebar: 'rust'},
       {manual: 'rest', sidebarKey: 'restfulSidebar', sidebar: 'restful'},
       {manual: 'cli', sidebarKey: 'cliSidebar', sidebar: 'cli'},
+      // The zh-CN schema requires a target for every zh-localized manual. The
+      // fixture never seeds a terraform English sidebar, so validateTarget
+      // skips it (dev-owned generated sidebars are absent until first fetch).
+      {manual: 'terraform', sidebarKey: 'terraformSidebar', sidebar: 'terraform'},
     ].map(target => ({
       ...target,
       documentIdPrefix: 'api/python',

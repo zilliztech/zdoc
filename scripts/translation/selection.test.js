@@ -74,7 +74,19 @@ test('selects Japanese and all-locale Reference landings', () => {
 
 test('derives the canonical source-group set from the manual registry', () => {
   const groups = [...new Set(buildTranslationSelection({locale: 'all', group: 'all'}).map(item => item.sourceGroup))];
-  assert.deepEqual(groups, [...sourcePublicationGroups()].filter(group => !['rest', 'cli'].includes(group)));
+  assert.deepEqual(groups, [...sourcePublicationGroups()].filter(group => !['rest', 'cli', 'terraform'].includes(group)));
+});
+
+test('spec-generated reference groups are never selected for translation', () => {
+  // REST, CLI, and Terraform publish zh from the in-repo generators; the
+  // generic Translation chain must reject every locale for them. Terraform ja
+  // is additionally absent from localizedSites (D8 deferral).
+  for (const group of ['rest', 'cli', 'terraform']) {
+    for (const locale of ['ja-JP', 'zh-CN', 'all']) {
+      assert.throws(() => buildTranslationSelection({locale, group}), /Unsupported translation selection/, `${locale}/${group}`);
+    }
+    assert.throws(() => buildTranslationSelection({locale: 'all', group: `guides,${group}`}), /Unsupported translation selection/);
+  }
 });
 
 test('fails unsupported locale and group combinations before translation', () => {

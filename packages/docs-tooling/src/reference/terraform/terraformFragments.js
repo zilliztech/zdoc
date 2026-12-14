@@ -68,8 +68,9 @@ const categoriesSchema = {
 // locale root here.
 const LOCALE_ROOTS = Object.freeze({
   en: 'content/en/reference/terraform',
+  'zh-CN': 'content/zh-CN/reference/terraform',
 })
-const LOCALES = Object.freeze(['en'])
+const LOCALES = Object.freeze(['en', 'zh-CN'])
 const SUPPORTED_LOCALES = Object.freeze(['en', 'zh-CN'])
 const TRANSLATED_LOCALES = Object.freeze(['zh-CN'])
 

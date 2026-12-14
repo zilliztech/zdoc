@@ -55,22 +55,29 @@ function landingsReviewRule(preservedRoots: readonly string[]): PolicyRule {
 }
 
 export function generateReconciliationPolicyJson(): string {
-  // English-only references (Terraform P0, localizedSites: []) never enter the
-  // translation/reconciliation surface, and the runtime TARGET_GROUPS whitelist
-  // in scripts/translation/reconciliation-policy.js validates each target's
+  // Reference manuals without a localized site (none today; Terraform P0 was
+  // the last) never enter the translation/reconciliation surface, and the
+  // runtime TARGET_GROUPS whitelist in
+  // scripts/translation/reconciliation-policy.js validates each target's
   // groups against an exact static list — so filtered manuals must not appear
-  // in this derivation at all.
-  const manuals = referenceManuals().filter(
-    (manual) => (manual.presentation!.localizedSites ?? ['zh-CN', 'ja-JP']).length > 0,
-  );
+  // in this derivation at all. Each site section follows manualSites (the
+  // same localizedSites predicate the runtime groups derive from): a zh-only
+  // manual (Terraform, D8 defers ja) joins zh-CN-reference but not ja-JP.
+  const includesSite = (manual: ReturnType<typeof referenceManuals>[number], site: 'zh-CN' | 'ja-JP'): boolean =>
+    (manual.presentation!.localizedSites ?? ['zh-CN', 'ja-JP']).includes(site);
+  const jaManuals = referenceManuals().filter((manual) => includesSite(manual, 'ja-JP'));
+  const zhManuals = referenceManuals().filter((manual) => includesSite(manual, 'zh-CN'));
   const jaJp: Record<string, PolicyRule> = {
     guides: automaticRule([]),
   };
   const zhCnReference: Record<string, PolicyRule> = {};
   const landingRoots: string[] = [];
-  for (const manual of manuals) {
+  for (const manual of jaManuals) {
     const root = enLandingPath(manual);
     jaJp[manual.id] = manual.presentation!.referenceKind === 'restful' ? REST_REVIEW_RULE : automaticRule(root ? [root] : []);
+  }
+  for (const manual of zhManuals) {
+    const root = enLandingPath(manual);
     if (manual.presentation!.referenceKind === 'restful') {
       zhCnReference[manual.id] = REST_REVIEW_RULE;
     } else {
