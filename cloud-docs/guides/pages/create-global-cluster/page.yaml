@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/clusters/global-cluster/create-global-cluster
+  - manual: guides-byoc
+    path: tutorials/management/clusters/global-cluster/create-global-cluster
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "MZ2WwklE5ifX4hkO4ZOcXz0indc"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"
