@@ -959,8 +959,10 @@ test('[CD-WP6-8] real retained guides-uat-last-success.json + checkpoint preflig
     true,
   )
 
-  // Validate real 10-record slice from guides-uat-last-success.json through real routing, snapshot validation, and incremental planning
-  const fx = replay.createIsolatedFixture(t)
+  // Validate real 10-record slice from guides-uat-last-success.json through real routing, snapshot validation, and incremental planning.
+  // The slice is the snapshot's head, which legitimately contains cloud-cut-over records: seed the real
+  // pinned pages so routing resolves them exactly as production's pinned master commit would.
+  const fx = replay.createIsolatedFixture(t, { seedRealCloudPages: true })
   const realSliceRecords = realAssets.snapshotJson.records.slice(0, 10).map((row, index) => ({
     record_id: row.record_id,
     base_table_id: row.table_id,
@@ -996,8 +998,8 @@ test('[CD-WP6-8] real retained guides-uat-last-success.json + checkpoint preflig
       )
     }
   }
-  const realNav = createGuidesNavigationState(realSliceRecords)
-  const prevSliceNav = createGuidesNavigationState(realSliceRecords.slice(0, 8))
+  const realNav = createGuidesNavigationState(realSliceRecords, { routingContext: realRouting })
+  const prevSliceNav = createGuidesNavigationState(realSliceRecords.slice(0, 8), { routingContext: realRouting })
   const upgradedRealSlice = createSourceSnapshot({
     manualName: 'guides',
     buildEnv: realAssets.snapshotJson.build_env || 'uat',

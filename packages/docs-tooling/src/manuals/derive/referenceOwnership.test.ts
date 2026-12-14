@@ -1,8 +1,15 @@
 import {describe, expect, it} from 'vitest';
 
-import {referenceManualForPath} from './referenceOwnership';
+import {referenceManualForPath, specGeneratedReferenceManuals} from './referenceOwnership';
 
 describe('reference ownership derivation', () => {
+  it('derives the spec-generated reference manuals from the registry', () => {
+    // Pin the exact set: validation skips translation provenance for these manuals,
+    // and cli.ts excludes them from landing derivation — a registry change that
+    // adds or drops one must update this expectation deliberately.
+    expect([...specGeneratedReferenceManuals()].sort()).toEqual(['cli', 'rest', 'terraform']);
+  });
+
   it('maps published and retired reference paths to their owning manual', () => {
     expect(referenceManualForPath('content/en/reference/api/python/python/pymilvus/v3.0.x/Collection.md')).toBe('python');
     expect(referenceManualForPath('content/en/reference/api/rust/rust/v3.0.x/Vector.md')).toBe('rust');

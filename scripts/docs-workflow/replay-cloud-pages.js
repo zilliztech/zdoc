@@ -388,7 +388,7 @@ function createInMemoryImageStore(baseUrl = EN_IMAGE_BED_URL) {
   }
 }
 
-function createIsolatedFixture(t, { useRealAssets = true } = {}) {
+function createIsolatedFixture(t, { useRealAssets = true, seedRealCloudPages = false } = {}) {
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'cd-wp6-replay-')))
   if (t) t.after(() => fs.rmSync(root, { recursive: true, force: true }))
 
@@ -577,6 +577,24 @@ description: Access control overview.
 Review [Billing Overview](./billing-overview#billing-cycles) before assigning roles.
 `,
   )
+
+  // Real retained snapshots legitimately contain cloud-cut-over records whose
+  // Docs links point at cloud-docs pages pinned on master. Seed those pages from
+  // the real checkout so the synthetic pinned master root routes them the way
+  // production does, instead of failing every slice record as unavailable.
+  if (seedRealCloudPages && realAssets) {
+    const cloudLink = /\/cloud-docs\/guides\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*)/
+    const cloudPageIds = new Set()
+    for (const row of realAssets.snapshotJson.records || []) {
+      const match = cloudLink.exec(String(row.doc_link || ''))
+      if (match) cloudPageIds.add(match[1])
+    }
+    for (const pageId of [...cloudPageIds].sort()) {
+      const source = path.join(TOOLING, 'cloud-docs', 'guides', 'pages', pageId)
+      if (!fs.existsSync(source)) continue
+      fs.cpSync(source, path.join(masterRoot, 'cloud-docs', 'guides', 'pages', pageId), { recursive: true })
+    }
+  }
 
   const masterCommit = commitAll(masterRoot, 'initial pinned cloud guides config and pages')
 
@@ -1170,7 +1188,10 @@ async function runAllReplayScenarios({ evidenceRoot = null, retainedCheckpointRo
     report.retained_checkpoints = await verifyRetainedCheckpointRoot(retainedCheckpointRoot)
   }
 
-  const fx = createIsolatedFixture(null)
+  // Scenarios 1-7 use fixture-local records, so seeding the real snapshot's cloud pages
+  // into the pinned master root only widens routing availability; scenario 8 needs it to
+  // route the real slice's cloud-cut-over records exactly as production's master would.
+  const fx = createIsolatedFixture(null, { seedRealCloudPages: true })
   const initialDevSha = fx.devCommit
 
   try {
@@ -1779,8 +1800,8 @@ metadata:
         )
       }
     }
-    const realNav = createGuidesNavigationState(realSliceRecords)
-    const prevSliceNav = createGuidesNavigationState(realSliceRecords.slice(0, 8))
+    const realNav = createGuidesNavigationState(realSliceRecords, { routingContext: realSliceCtx })
+    const prevSliceNav = createGuidesNavigationState(realSliceRecords.slice(0, 8), { routingContext: realSliceCtx })
     const realSliceSnapshot = createSourceSnapshot({
       manualName: 'guides',
       buildEnv: realAssets.snapshotJson.build_env || 'uat',
