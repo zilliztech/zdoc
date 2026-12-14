@@ -305,6 +305,462 @@
       "facts": [
         "SparkApiExceptionAdvice answers Spark route errors as real HTTP statuses with SparkApiErrorResponse {code,message,details}"
       ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "OpenSparkJobService.validateListJobs",
+          "SPARK_TYPE",
+          "ErrorCode.INVALID_PARAMETER"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "get /v2/jobs",
+      "scope": "parameter",
+      "fieldPath": "type",
+      "facts": [
+        "OpenSparkJobService.validateListJobs rejects a blank type with 'type=SPARK is required' and any non-SPARK value with INVALID_PARAMETER"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "isSparkApiRequest",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "get /v2/jobs",
+      "scope": "response",
+      "responseStatus": "400",
+      "fieldPath": "400",
+      "facts": [
+        "SparkApiExceptionAdvice.isSparkApiRequest matches the exact URI /v2/jobs; INVALID_PARAMETER answers HttpStatus.BAD_REQUEST with SparkApiErrorResponse {code,message,details}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "PROJECT_SPARK_JOB_PATH",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "get /v2/projects/{projectId}/jobs/{jobId}",
+      "scope": "response",
+      "responseStatus": "400",
+      "fieldPath": "400",
+      "facts": [
+        "SparkApiExceptionAdvice PROJECT_SPARK_JOB_PATH covers GET /v2/projects/{projectId}/jobs/{jobId}; INVALID_PARAMETER answers HttpStatus.BAD_REQUEST with SparkApiErrorResponse {code,message,details}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "PROJECT_SPARK_JOB_PATH",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "get /v2/projects/{projectId}/jobs/{jobId}",
+      "scope": "response",
+      "responseStatus": "404",
+      "fieldPath": "404",
+      "facts": [
+        "SparkApiExceptionAdvice PROJECT_SPARK_JOB_PATH covers GET /v2/projects/{projectId}/jobs/{jobId}; an unknown job answers HttpStatus.NOT_FOUND with SparkApiErrorResponse {code,message,details}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "OpenSparkJobService.validateTopLevelTask",
+          "OpenSparkJobService.requireBuiltinParameter",
+          "CreateSparkAnomalyDetectionJobRequest"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/anomaly-detection",
+      "scope": "requestBody",
+      "fieldPath": "regionId",
+      "facts": [
+        "OpenSparkJobService.validateTopLevelTask rejects a missing regionId ('regionId is required') and missing input/output ('input is required'/'output is required') for every built-in kind",
+        "OpenSparkJobService.requireBuiltinParameter rejects a missing vector-field for anomaly detection"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "OpenSparkJobController.createSparkJob",
+          "HttpStatus.CREATED"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/anomaly-detection",
+      "scope": "response",
+      "responseStatus": "201",
+      "fieldPath": "201",
+      "facts": [
+        "OpenSparkJobController.createSparkJob answers HttpStatus.CREATED for every built-in kind"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/anomaly-detection",
+      "scope": "response",
+      "responseStatus": "400",
+      "fieldPath": "400",
+      "facts": [
+        "SparkApiExceptionAdvice answers SparkApiException INVALID_PARAMETER as HttpStatus.BAD_REQUEST with SparkApiErrorResponse {code,message,details}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "OpenSparkJobService.validateTopLevelTask",
+          "OpenSparkJobService.requireBuiltinParameter",
+          "CreateSparkPkDedupJobRequest"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/dedup/pk",
+      "scope": "requestBody",
+      "fieldPath": "primaryKeyField",
+      "facts": [
+        "OpenSparkJobService.validateTopLevelTask rejects a missing regionId and missing input/output for the PK deduplication kind",
+        "OpenSparkJobService.requireBuiltinParameter rejects a missing primary-key-field for PK deduplication"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "OpenSparkJobController.createSparkJob",
+          "HttpStatus.CREATED"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/dedup/pk",
+      "scope": "response",
+      "responseStatus": "201",
+      "fieldPath": "201",
+      "facts": [
+        "OpenSparkJobController.createSparkJob answers HttpStatus.CREATED for every built-in kind"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/dedup/pk",
+      "scope": "response",
+      "responseStatus": "400",
+      "fieldPath": "400",
+      "facts": [
+        "SparkApiExceptionAdvice answers SparkApiException INVALID_PARAMETER as HttpStatus.BAD_REQUEST with SparkApiErrorResponse {code,message,details}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "OpenSparkJobService.validateVectorDeduplicateParameterKeys",
+          "OpenSparkJobService.SEM_DEDUP_METRICS"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/dedup/vector",
+      "scope": "requestBody",
+      "fieldPath": "metric",
+      "facts": [
+        "OpenSparkJobService.validateVectorDeduplicateParameterKeys rejects a missing metric and validates it against SEM_DEDUP_METRICS {cosine, l2}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "OpenSparkJobService.validateBuiltinParameterValue",
+          "OpenSparkJobService.SEM_DEDUP_OUTPUT_MODES"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/dedup/vector",
+      "scope": "requestBody",
+      "fieldPath": "outputMode",
+      "facts": [
+        "OpenSparkJobService.validateBuiltinParameterValue validates output-mode against SEM_DEDUP_OUTPUT_MODES {map, deduped_rows}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "OpenSparkJobController.createSparkJob",
+          "HttpStatus.CREATED"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/dedup/vector",
+      "scope": "response",
+      "responseStatus": "201",
+      "fieldPath": "201",
+      "facts": [
+        "OpenSparkJobController.createSparkJob answers HttpStatus.CREATED for every built-in kind"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/dedup/vector",
+      "scope": "response",
+      "responseStatus": "400",
+      "fieldPath": "400",
+      "facts": [
+        "SparkApiExceptionAdvice answers SparkApiException INVALID_PARAMETER as HttpStatus.BAD_REQUEST with SparkApiErrorResponse {code,message,details}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "OpenSparkJobService.validateTopLevelTask",
+          "CreateSparkKmeansJobRequest"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/kmeans",
+      "scope": "requestBody",
+      "fieldPath": "regionId",
+      "facts": [
+        "OpenSparkJobService.validateTopLevelTask rejects a missing regionId with 'regionId is required' for every built-in kind"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "OpenSparkJobService.validateInlineDataResource"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/kmeans",
+      "scope": "requestBody",
+      "fieldPath": "input",
+      "facts": [
+        "OpenSparkJobService.validateInlineDataResource rejects a missing input and missing input.type/input.path/input.volumeName with INVALID_PARAMETER"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "OpenSparkJobService.validateInlineDataResource"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/kmeans",
+      "scope": "requestBody",
+      "fieldPath": "output",
+      "facts": [
+        "OpenSparkJobService.validateInlineDataResource rejects a missing output and missing output.type/output.path/output.volumeName with INVALID_PARAMETER"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "OpenSparkJobService.requireBuiltinParameter"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/kmeans",
+      "scope": "requestBody",
+      "fieldPath": "vectorField",
+      "facts": [
+        "OpenSparkJobService.requireBuiltinParameter rejects a missing vector-field for kmeans"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "OpenSparkJobService.validateClusterParameterKeys",
+          "OpenSparkJobService.SEM_DEDUP_METRICS"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/kmeans",
+      "scope": "requestBody",
+      "fieldPath": "metric",
+      "facts": [
+        "OpenSparkJobService.validateClusterParameterKeys requires metric and validates it against SEM_DEDUP_METRICS {cosine, l2}"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12107",
+        "goSymbols": [
+          "OpenSparkJobService.validatePositiveIntegerParameter",
+          "CreateSparkKmeansJobRequest"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/kmeans",
+      "scope": "requestBody",
+      "fieldPath": "numClusters",
+      "facts": [
+        "OpenSparkJobService.validatePositiveIntegerParameter rejects numClusters below 1 ('must be positive')"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "OpenSparkJobController.createSparkJob",
+          "HttpStatus.CREATED"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/kmeans",
+      "scope": "response",
+      "responseStatus": "201",
+      "fieldPath": "201",
+      "facts": [
+        "OpenSparkJobController.createSparkJob answers HttpStatus.CREATED for every built-in kind"
+      ]
+    },
+    {
+      "source": "zilliz-cloud-control-plane",
+      "decision": "spec-divergence",
+      "evidence": {
+        "upstreamIssue": "https://github.com/zilliztech/zilliz-cloud/issues/12106",
+        "goSymbols": [
+          "SparkApiExceptionAdvice",
+          "SparkApiErrorResponse"
+        ],
+        "validatedBy": "code-verification-at-pin-f2d028e"
+      },
+      "decidedAt": "2026-12-14",
+      "decidedBy": "code-verification-at-pin-f2d028e",
+      "opKey": "post /v2/projects/{projectId}/jobs/kmeans",
+      "scope": "response",
+      "responseStatus": "400",
+      "fieldPath": "400",
+      "facts": [
+        "SparkApiExceptionAdvice answers SparkApiException INVALID_PARAMETER as HttpStatus.BAD_REQUEST with SparkApiErrorResponse {code,message,details}"
+      ]
     }
   ]
 }
