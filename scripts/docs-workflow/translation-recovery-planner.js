@@ -881,19 +881,20 @@ function resolveReferenceManifestCheckpoint({repository, sourceCheckpointSha, so
     }
   }
   const preserved = new Set(preservedSourcePaths(group, 'zh-CN-reference'))
+  const isPreserved = filePath => [...preserved].some(preservedPath => (
+    filePath === preservedPath || filePath.startsWith(`${preservedPath}/`)))
   for (const sourceRoot of ownedSourcePaths(group, 'zh-CN-reference')) {
     const trees = [sourceCheckpointSha, manifestSourceCommit].map(commit => {
-      const resolved = spawnSync('git', ['ls-tree', '-r', commit, '--', sourceRoot], {cwd: repository, encoding: 'utf8'})
+      const resolved = spawnSync('git', ['ls-tree', '-r', commit, '--', sourceRoot], {cwd: repository, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024})
       if (resolved.status !== 0) throw new Error(String(resolved.stderr || '').trim() || `Unable to resolve ${sourceRoot} at ${commit}`)
       const files = new Map()
       for (const line of resolved.stdout.split('\n')) {
         if (!line) continue
         const separator = line.indexOf('\t')
         if (separator < 0) continue
-        files.set(line.slice(separator + 1), line.slice(0, separator).split(/\s+/)[2])
-      }
-      for (const preservedPath of preserved) {
-        if (preservedPath === sourceRoot || preservedPath.startsWith(`${sourceRoot}/`)) files.delete(preservedPath)
+        const filePath = line.slice(separator + 1)
+        if (isPreserved(filePath)) continue
+        files.set(filePath, line.slice(0, separator).split(/\s+/)[2])
       }
       return files
     })

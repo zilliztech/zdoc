@@ -1204,7 +1204,14 @@ test('forwardReferenceManifestCheckpoints rejects a non-SHA resolved checkpoint'
 // Models the production shape that broke run 39892871378: the baseline's
 // Reference source manifest binds a fetch commit newer than the immutable
 // source checkpoint, with the recovered group's own sources unchanged.
-function referenceForwardingRepository(t) {
+// Java is the fixture's unchanged drift-checked group (python carries a
+// MilvusClientV2 advance between the checkpoint and the manifest commit, so
+// python is the fixture's drift group). Landing-page tests opt out of that
+// advance: `skipPythonAdvance` moves the manifest commit's content outside
+// every owned root, and `pythonLandingAtCheckpoint` puts the master-authored
+// python landing page inside the checkpoint tree so its later removal is a
+// preserved-path-only change.
+function referenceForwardingRepository(t, {skipPythonAdvance = false, pythonLandingAtCheckpoint = false} = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'reference-forwarding-'))
   t.after(() => fs.rmSync(root, {recursive: true, force: true}))
   const {execFileSync} = require('node:child_process')
@@ -1221,13 +1228,18 @@ function referenceForwardingRepository(t) {
   }
   const bindManifest = sourceCommit => write('generated/en/manifests/reference.json', `${JSON.stringify({schemaVersion: 1, sourceCommit})}\n`)
   run(['init', '-b', 'main'])
+  if (pythonLandingAtCheckpoint) write('content/en/reference/api/python/python/python.md', 'landing page\n')
   write('content/en/reference/api/java/java/v2/Collections.md', 'collections\n')
   write('content/en/reference/api/python/python/MilvusClient.md', 'client\n')
   const sourceBaseline = commit('source baseline')
   bindManifest(sourceBaseline)
   const sourceCheckpoint = commit('source checkpoint')
-  write('content/en/reference/api/python/python/MilvusClientV2.md', 'client v2\n')
-  const manifestCommit = commit('python source advances, checkpoint manifest binding kept')
+  if (skipPythonAdvance) {
+    write('content/en/reference/api/RELEASE-NOTES.md', 'side advance outside every owned root\n')
+  } else {
+    write('content/en/reference/api/python/python/MilvusClientV2.md', 'client v2\n')
+  }
+  const manifestCommit = commit('manifest commit advances, checkpoint manifest binding kept')
   bindManifest(manifestCommit)
   write('content/zh-CN/reference/api/python/python/MilvusClient.md', '客户端\n')
   const targetBaseline = commit('target baseline keeps the manifest binding')
@@ -1288,13 +1300,16 @@ test('resolveReferenceManifestCheckpoint rejects when the recovered group source
 })
 
 test('resolveReferenceManifestCheckpoint forwards when only a preserved landing page changed', async t => {
-  const repository = referenceForwardingRepository(t)
-  // The java landing page is master-authoritative: it reaches the content
+  const repository = referenceForwardingRepository(t, {skipPythonAdvance: true})
+  // The python landing page is master-authoritative: it reaches the content
   // branch through the master→dev sync (which re-binds the manifest to the
   // sync candidate) and never through a fetch publish, so the checkpoint
-  // cannot advance for it.
-  repository.write('content/en/reference/api/java/java/java.md', 'landing page advanced\n')
-  const landingCommit = repository.commit('java landing page moves outside a fetch publish')
+  // cannot advance for it. Python (like go) owns the parent root that
+  // contains the landing page, so this exercises the preserved-path
+  // exclusion; java's landing page sits outside its owned v1/v2 roots and
+  // would make this test vacuous.
+  repository.write('content/en/reference/api/python/python/python.md', 'landing page advanced\n')
+  const landingCommit = repository.commit('python landing page moves outside a fetch publish')
   repository.bindManifest(landingCommit)
   const targetBaseline = repository.commit('baseline binds the landing commit')
   const resolved = resolveReferenceManifestCheckpoint({
@@ -1302,9 +1317,25 @@ test('resolveReferenceManifestCheckpoint forwards when only a preserved landing 
     sourceCheckpointSha: repository.sourceCheckpoint,
     sourceBaselineSha: repository.sourceBaseline,
     targetBaselineSha: targetBaseline,
-    group: 'java',
+    group: 'python',
   })
   assert.equal(resolved, landingCommit)
+})
+
+test('resolveReferenceManifestCheckpoint forwards when a preserved landing page was deleted at the manifest commit', async t => {
+  const repository = referenceForwardingRepository(t, {skipPythonAdvance: true, pythonLandingAtCheckpoint: true})
+  repository.run(['rm', '-q', 'content/en/reference/api/python/python/python.md'])
+  const deletionCommit = repository.commit('python landing page deleted outside a fetch publish')
+  repository.bindManifest(deletionCommit)
+  const targetBaseline = repository.commit('baseline binds the deletion commit')
+  const resolved = resolveReferenceManifestCheckpoint({
+    repository: repository.root,
+    sourceCheckpointSha: repository.sourceCheckpoint,
+    sourceBaselineSha: repository.sourceBaseline,
+    targetBaselineSha: targetBaseline,
+    group: 'python',
+  })
+  assert.equal(resolved, deletionCommit)
 })
 
 test('resolveReferenceManifestCheckpoint rejects a manifest commit outside the checkpoint lineage', async t => {
