@@ -172,6 +172,8 @@ function createRoutingContext(input = {}) {
       publishByPageId: input.publishByPageId,
       cloudInputsByPageUrl: input.cloudInputsByPageUrl,
       claimedOutputPaths: claimedCloudOutputPaths,
+      pendingLegacyAliases: input.pendingLegacyAliases,
+      pendingLegacyAliasConflicts: input.pendingLegacyAliasConflicts,
     })
     cloudResult = {routing, pinned: null}
   }

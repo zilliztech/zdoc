@@ -476,6 +476,28 @@ export function createCloudFetchRoutingContext(input: {
     })
   }
 
+  // Cut-over bootstrap aliases: canonical records already pointing at a pinned
+  // cloud page claim that page's legacy Feishu token until the activation run
+  // records it in the active registry, so ref records keep resolving.
+  const pendingCandidates = new Map<string, Set<string>>()
+  for (const record of input.records) {
+    if (record.placement_type && record.placement_type !== 'canonical') continue
+    const link = String(record.doc_link || '').trim()
+    const match = /\/cloud-docs\/guides\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(link)
+    if (!match) continue
+    const token = pinned.byPageId.get(match[1])?.legacyFeishuDocToken
+    const pageUrl = tryNormalizeCloudPageUrl(record.page_url)
+    if (!token || !pageUrl) continue
+    if (!pendingCandidates.has(token)) pendingCandidates.set(token, new Set())
+    pendingCandidates.get(token)!.add(pageUrl)
+  }
+  const pendingLegacyAliases = new Map<string, string>()
+  const pendingLegacyAliasConflicts: Array<{ token: string; page_urls: string[] }> = []
+  for (const [token, pageUrls] of pendingCandidates) {
+    if (pageUrls.size === 1) pendingLegacyAliases.set(token, [...pageUrls][0])
+    else pendingLegacyAliasConflicts.push({ token, page_urls: [...pageUrls].sort() })
+  }
+
   const routing = createCloudRoutingContext({
     site,
     records: input.records,
@@ -489,6 +511,8 @@ export function createCloudFetchRoutingContext(input: {
     publishByPageId: pinned.publishByPageId,
     cloudInputsByPageUrl,
     claimedOutputPaths,
+    pendingLegacyAliases,
+    pendingLegacyAliasConflicts,
   })
 
   return { routing, pinned }

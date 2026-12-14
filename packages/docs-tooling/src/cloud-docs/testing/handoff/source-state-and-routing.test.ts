@@ -441,4 +441,108 @@ describe('cloud-docs core handoff source-state and routing', () => {
     })
     expect(dup.errors.some(e => e.code === 'CLOUD_FEISHU_DUPLICATE' && /slug/i.test(e.message))).toBe(true)
   })
+
+  it('merges pending legacy aliases and reports conflicts for cut-over bootstrap', () => {
+    const pending = createCloudRoutingContext({
+      site: 'en',
+      availablePages: new Set(['create-cluster']),
+      publishByPageId: new Map([
+        ['create-cluster', [{ manual: 'guides', path: 'tutorials/custom/create-cluster' }]],
+      ]),
+      records: [
+        {
+          record_id: 'rec-cut',
+          placement_type: 'canonical',
+          doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/create-cluster',
+          slug: 'create-cluster',
+          page_url: 'tutorials/clusters/create-cluster',
+        },
+      ],
+      pendingLegacyAliases: new Map([['wiki-pending-1', 'tutorials/clusters/create-cluster']]),
+    })
+    expect(pending.errors).toEqual([])
+    expect(pending.aliasesByToken.get('wiki-pending-1')).toBe('tutorials/clusters/create-cluster')
+
+    const active = validateActiveCloudRegistry({
+      schema_version: 1,
+      locale: 'en',
+      group: 'guides',
+      pages: [
+        {
+          page_url: 'tutorials/clusters/create-cluster',
+          page: 'create-cluster',
+          feishu_doc_token: 'doc-legacy-1',
+          feishu_aliases: ['doc-legacy-1'],
+          anchors: {},
+          last_seen_record_id: 'rec-old',
+          record: 'generated/en/manifests/cloud-pages/guides/create-cluster.json',
+        },
+      ],
+    })
+    const conflicting = createCloudRoutingContext({
+      site: 'en',
+      active,
+      records: [],
+      pendingLegacyAliases: new Map([['doc-legacy-1', 'tutorials/other/url']]),
+    })
+    expect(conflicting.errors.map(e => e.code)).toContain('CLOUD_PENDING_ALIAS_CONFLICT')
+    expect(conflicting.aliasesByToken.get('doc-legacy-1')).toBe('tutorials/clusters/create-cluster')
+
+    const ambiguous = createCloudRoutingContext({
+      site: 'en',
+      records: [],
+      pendingLegacyAliasConflicts: [{ token: 'wiki-pending-1', page_urls: ['tutorials/a/x', 'tutorials/b/y'] }],
+    })
+    expect(ambiguous.errors.map(e => e.code)).toContain('CLOUD_PENDING_ALIAS_CONFLICT')
+  })
+
+  it('derives pending legacy aliases from pinned page.yaml so cut-over refs resolve before activation', () => {
+    const repo = makeTempDir()
+    git(repo, ['init', '-b', 'master'])
+    git(repo, ['config', 'user.email', 'test@example.com'])
+    git(repo, ['config', 'user.name', 'Test'])
+
+    mkdirSync(join(repo, 'config/guides/en/fragments'), { recursive: true })
+    writeFileSync(join(repo, 'config/guides/en/Variables.json'), JSON.stringify({ CLOUD_NAME: 'Zilliz Cloud' }))
+    writeFileSync(join(repo, 'config/guides/en/fragments/note.md'), 'Pinned fragment\n')
+    mkdirSync(join(repo, 'cloud-docs/guides/pages/pending-page'), { recursive: true })
+    writeFileSync(
+      join(repo, 'cloud-docs/guides/pages/pending-page/page.yaml'),
+      'schema_version: 1\npublish:\n  - manual: guides\n    path: tutorials/pending-page\nlegacy_feishu:\n  doc_token: "wiki-not-yet-active"\n  migrated_from_dev_sha: "0000000000000000000000000000000000000000"\n',
+    )
+    writeFileSync(
+      join(repo, 'cloud-docs/guides/pages/pending-page/source.md'),
+      '---\ntitle: Pending Page\nsummary: Intro\n---\n\n# Pending Page\n\nBody\n',
+    )
+    git(repo, ['add', '.'])
+    git(repo, ['commit', '-m', 'v1'])
+    const commit = git(repo, ['rev-parse', 'HEAD'])
+
+    const cutOverRecord = {
+      record_id: 'rec-cut-1',
+      placement_type: 'canonical',
+      doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/pending-page',
+      slug: 'pending-page',
+      page_url: 'tutorials/pending-page',
+    }
+    const ctx = createCloudFetchRoutingContext({
+      repositoryRoot: repo,
+      baselineRoot: repo,
+      masterCommit: commit,
+      site: 'en',
+      records: [cutOverRecord],
+    })
+    expect(ctx.routing.errors).toEqual([])
+    expect(ctx.routing.aliasesByToken.get('wiki-not-yet-active')).toBe('tutorials/pending-page')
+
+    // A non-canonical record must not mint a pending alias claim.
+    const refOnly = createCloudFetchRoutingContext({
+      repositoryRoot: repo,
+      baselineRoot: repo,
+      masterCommit: commit,
+      site: 'en',
+      records: [{ ...cutOverRecord, record_id: 'rec-ref-1', placement_type: 'ref' }],
+    })
+    expect(refOnly.routing.aliasesByToken.has('wiki-not-yet-active')).toBe(false)
+  })
 })
