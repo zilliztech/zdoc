@@ -3667,8 +3667,12 @@ milvus_values:
   token: root:Milvus
   example_endpoint: http://localhost:19530
 cloud_pages:
+  Client/close.md:
+    file: close.md
   Client/getTelemetry.md:
     file: getTelemetry.md
+  Client/session.md:
+    file: session.md
   Volume/VolumeManager.md:
     file: VolumeManager.md
   DataImport/BulkWriterOptions.md:
