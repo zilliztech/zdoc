@@ -28,6 +28,7 @@ export type CloudRoutingErrorCode =
   | 'OWNERSHIP_REVERTED'
   | 'OWNERSHIP_WRITE_DENIED'
   | 'CLOUD_FEISHU_DUPLICATE'
+  | 'CLOUD_PENDING_ALIAS_CONFLICT'
 
 export interface CloudRoutingError {
   code: CloudRoutingErrorCode
@@ -151,6 +152,8 @@ export function createCloudRoutingContext(input: {
   claimedOutputPaths?:
     | Map<string, { page: string; page_url: string }>
     | ReadonlyArray<{ path: string; page: string; page_url: string }>
+  pendingLegacyAliases?: ReadonlyMap<string, string>
+  pendingLegacyAliasConflicts?: ReadonlyArray<{ token: string; page_urls: string[] }>
 }): CloudRoutingContext {
   const site = input.site || 'en'
   const active: ActiveCloudRegistry = input.active || {
@@ -174,6 +177,27 @@ export function createCloudRoutingContext(input: {
   const recordsByPageUrl = new Map<string, CloudResolvedRecordEntry>()
   const cloudInputsByPageUrl = new Map<string, CloudSnapshotMetadata>(input.cloudInputsByPageUrl || [])
   const errors: CloudRoutingError[] = []
+
+  // Cut-over bootstrap: a cloud page that is pinned on master but not yet activated
+  // owns its legacy Feishu token only through this pending alias map, so sibling ref
+  // records keep resolving until the activation run writes the active registry.
+  for (const conflict of input.pendingLegacyAliasConflicts || []) {
+    errors.push({
+      code: 'CLOUD_PENDING_ALIAS_CONFLICT',
+      message: `Pinned page.yaml legacy_feishu.doc_token "${conflict.token}" is claimed by multiple cloud pages (${conflict.page_urls.join(', ')})`,
+    })
+  }
+  for (const [token, pageUrl] of input.pendingLegacyAliases || []) {
+    const existing = aliasesByToken.get(token)
+    if (existing && existing !== pageUrl) {
+      errors.push({
+        code: 'CLOUD_PENDING_ALIAS_CONFLICT',
+        message: `Pending legacy alias "${token}" (${pageUrl}) conflicts with existing alias owner (${existing})`,
+      })
+      continue
+    }
+    if (!existing) aliasesByToken.set(token, pageUrl)
+  }
 
   interface CanonicalOwnerInfo {
     kind: 'cloud-page' | 'feishu'
