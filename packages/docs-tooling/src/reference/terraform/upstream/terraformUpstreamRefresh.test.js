@@ -173,9 +173,35 @@ test('runRefresh: dry-run reports refresh-available and diff without modifying l
         assert.equal(fs.readFileSync(fixture.skeletonPath, 'utf8'), skeletonBefore)
         const markdown = renderRefreshReportMarkdown(report)
         assert.match(markdown, /`zillizcloud_byoc`/)
+        assert.match(markdown, /### UAT3 validation checklist/)
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})
     }
+})
+
+test('renderRefreshReportMarkdown: UAT3 checklist tracks added or changed resources only', () => {
+    const base = {
+        schemaVersion: '1.0',
+        generatedAt: '2026-12-14T00:00:00Z',
+        status: 'applied',
+        source: {id: 'zillizcloud-provider', repository: 'zilliztech/terraform-provider-zillizcloud'},
+        from: {version: '0.6.47', tag: 'v0.6.47', commit: '9f67b4c80443b497c0604e6cdef4590930895bc2'},
+    }
+    const emptyDiff = {added: [], removed: [], changed: []}
+    const dataOnly = renderRefreshReportMarkdown({
+        ...base,
+        diff: {providerChanged: false, resources: emptyDiff, dataSources: {added: ['zillizcloud_new'], removed: [], changed: []}},
+    })
+    assert.doesNotMatch(dataOnly, /UAT3 validation checklist/)
+    const changedResource = renderRefreshReportMarkdown({
+        ...base,
+        diff: {providerChanged: false, resources: {added: [], removed: [], changed: ['zillizcloud_cluster']}, dataSources: emptyDiff},
+    })
+    assert.match(changedResource, /### UAT3 validation checklist/)
+    assert.match(changedResource, /- \[ \] L1: `terraform plan` with a missing required attribute/)
+    assert.match(changedResource, /- \[ \] L2: minimal apply \+ destroy in a UAT3 window/)
+    const noDiff = renderRefreshReportMarkdown({...base})
+    assert.doesNotMatch(noDiff, /UAT3 validation checklist/)
 })
 
 test('runRefresh: --apply atomically updates lock and skeleton together', async () => {
