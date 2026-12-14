@@ -86,6 +86,7 @@ test('defines a bounded translation-only landing group', () => {
     'content/en/reference/cli/cli/Overview.md',
     'content/en/reference/api/cpp/cpp/cpp.md',
     'content/en/reference/api/rust/rust/rust.md',
+    'content/en/reference/terraform/index.md',
   ]);
   assert.deepEqual(landings.forceTranslationPaths, landings.ownedPaths);
   assert.equal(Object.isFrozen(landings.forceTranslationPaths), true);
