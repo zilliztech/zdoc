@@ -62,7 +62,7 @@ Zilliz Cloud 提供以下集群类型：性能型、容量型、分层存储型�
 
 集群可容纳的实体数量取决于其 Query CU 容量。
 
-如需估算您的数据量所需的 Query CU 数量，请使用[价格计算器](https://zilliz.com/pricing#calculator)。
+如需估算您的数据量所需的 Query CU 数量，请使用[价格计算器](https://zilliz.com.cn/pricing#calculator)。
 
 ### 性能评估\{#evaluate-performance}
 
