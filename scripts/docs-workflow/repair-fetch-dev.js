@@ -17,10 +17,11 @@ const MANIFEST_PATHS = Object.freeze([
   'generated/zh-CN/manifests/reference-translations.json',
 ])
 
-// `reference-manifest --write` regenerates every reference sidebar on both
-// sites (not just the repaired groups), so the allowlist must cover the full
-// set. This exactly matches what the normal `reconcile_reference_state` job
-// publishes, including its restful-specific retirement exclusion.
+// `reference-manifest --write` rewrites every English reference sidebar and
+// every zh sidebar that is not generator-published (not just the repaired
+// groups), so the allowlist must cover the full set. This exactly matches what
+// the normal `reconcile_reference_state` job publishes, including its
+// restful-specific retirement exclusion.
 function sidebarPaths() {
   return Object.freeze(referenceSidebars().flatMap(name => [
     `generated/en/sidebars/${name}.sidebar.js`,
