@@ -1770,6 +1770,283 @@ echo "sh"
     expect(goOpen).toBeGreaterThan(-1)
     expect(goCode).toBeGreaterThan(goOpen)
   })
+
+  it('pairs badge-suffix anchor cleanup (-or-public / -or-milvus-*) without heading-rename TODO and cleans stale ZH suffix anchor', async () => {
+    const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
+    const baseEnRaw = `---
+title: "Query"
+---
+
+# Query
+
+### Sort Query Results | PUBLIC\\{#sort-query-results-or-public}
+
+Default sort prose.
+
+### Add a Field | MILVUS 2.6.17\\{#add-a-field-or-milvus-2617}
+
+Old field prose.
+`
+    const newEnRaw = `---
+title: "Query"
+---
+
+# Query
+
+### Sort Query Results | PUBLIC\\{#sort-query-results}
+
+Default sort prose.
+
+### Add a Field | MILVUS 2.6.17\\{#add-a-field}
+
+Updated field prose.
+`
+    // First section already has clean ZH anchor; second still carries stale -or-milvus-2617 suffix + has prose update
+    const curZhRaw = `# 查询
+
+### 对查询结果排序 | PUBLIC\\{#sort-query-results}
+
+默认排序说明。
+
+### 添加字段 | MILVUS 2.6.17\\{#add-a-field-or-milvus-2617}
+
+旧字段说明。
+`
+    const baseEn = makeEnSnapshot(baseEnRaw, 'get-and-scalar-query', 'a'.repeat(40))
+    const newEn = makeEnSnapshot(newEnRaw, 'get-and-scalar-query', 'b'.repeat(40))
+    const baseline = makeBaseline('get-and-scalar-query', baseEn, curZhRaw)
+    const calls: string[] = []
+    const provider = new FakeDraftLlmProvider({
+      responder: unit => {
+        calls.push(unit.blockId)
+        return '更新后的字段说明。'
+      },
+    })
+
+    const res = await executeDraftEngine({
+      pageId: 'get-and-scalar-query',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'incremental',
+        en_source: { manual: 'guides', shared_page: 'get-and-scalar-query' },
+        publish: [{ manual: 'guides', path: 'tutorials/get-and-scalar-query' }],
+      },
+      curZh: {
+        hasSourceMd: true,
+        sourceMdText: curZhRaw,
+        hasBaselineJson: true,
+        baseline,
+        lifecycleState: 'ready',
+      },
+      newEn,
+      baseEn,
+      llmProvider: provider,
+      contractSupport,
+    })
+
+    expect(res.status).toBe('drafted')
+    if (res.status !== 'drafted') return
+    expect(res.todos).toHaveLength(0)
+    // Only the updated body paragraph went to the LLM — neither heading called the LLM
+    expect(calls).toHaveLength(1)
+    expect(res.candidateSourceMd).toContain('### 对查询结果排序 | PUBLIC\\{#sort-query-results}')
+    expect(res.candidateSourceMd).toContain('默认排序说明。')
+    expect(res.candidateSourceMd).toContain('### 添加字段 | MILVUS 2.6.17\\{#add-a-field}')
+    expect(res.candidateSourceMd).not.toContain('-or-milvus-2617')
+    expect(res.candidateSourceMd).toContain('更新后的字段说明。')
+    expect(res.updatedBaseline.sections.map(s => s.anchor)).toEqual([
+      '__h1__',
+      'sort-query-results',
+      'add-a-field',
+    ])
+  })
+
+  it('cleans stale ZH -or-public anchor with zero LLM calls and zero TODOs when prose is unchanged', async () => {
+    const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
+    const baseEnRaw = `---
+title: "Filter"
+---
+
+# Filter
+
+### Bitwise Operators | PUBLIC\\{#bitwise-operators-or-public}
+
+Use bitwise operators.
+`
+    const newEnRaw = `---
+title: "Filter"
+---
+
+# Filter
+
+### Bitwise Operators | PUBLIC\\{#bitwise-operators}
+
+Use bitwise operators.
+`
+    const curZhRaw = `# 过滤
+
+### 位运算符 | PUBLIC\\{#bitwise-operators-or-public}
+
+使用位运算符。
+`
+    const baseEn = makeEnSnapshot(baseEnRaw, 'basic-filtering-operators', 'a'.repeat(40))
+    const newEn = makeEnSnapshot(newEnRaw, 'basic-filtering-operators', 'b'.repeat(40))
+    const baseline = makeBaseline('basic-filtering-operators', baseEn, curZhRaw)
+    let llmCalled = 0
+    const provider = new FakeDraftLlmProvider({
+      responder: () => {
+        llmCalled += 1
+        return 'should-not-be-called'
+      },
+    })
+
+    const res = await executeDraftEngine({
+      pageId: 'basic-filtering-operators',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'incremental',
+        en_source: { manual: 'guides', shared_page: 'basic-filtering-operators' },
+        publish: [{ manual: 'guides', path: 'tutorials/basic-filtering-operators' }],
+      },
+      curZh: {
+        hasSourceMd: true,
+        sourceMdText: curZhRaw,
+        hasBaselineJson: true,
+        baseline,
+        lifecycleState: 'ready',
+      },
+      newEn,
+      baseEn,
+      llmProvider: provider,
+      contractSupport,
+    })
+
+    expect(res.status).toBe('drafted')
+    if (res.status !== 'drafted') return
+    expect(llmCalled).toBe(0)
+    expect(res.todos).toHaveLength(0)
+    expect(res.candidateSourceMd).toContain('### 位运算符 | PUBLIC\\{#bitwise-operators}')
+    expect(res.candidateSourceMd).not.toContain('-or-public')
+    expect(res.candidateSourceMd).toContain('使用位运算符。')
+    const anchorSec = res.diff.sections.find(s => s.anchor === 'bitwise-operators')
+    expect(anchorSec?.anchorCleanedFrom).toBe('bitwise-operators-or-public')
+  })
+
+  it('skips cleanly when EN only strips -or-public and ZH already has the clean anchor', async () => {
+    const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
+    const baseEnRaw = `---
+title: "Filter"
+---
+
+# Filter
+
+### Bitwise Operators | PUBLIC\\{#bitwise-operators-or-public}
+
+Use bitwise operators.
+`
+    const newEnRaw = `---
+title: "Filter"
+---
+
+# Filter
+
+### Bitwise Operators | PUBLIC\\{#bitwise-operators}
+
+Use bitwise operators.
+`
+    const curZhRaw = `# 过滤
+
+### 位运算符 | PUBLIC\\{#bitwise-operators}
+
+使用位运算符。
+`
+    const baseEn = makeEnSnapshot(baseEnRaw, 'basic-filtering-operators', 'a'.repeat(40))
+    const newEn = makeEnSnapshot(newEnRaw, 'basic-filtering-operators', 'b'.repeat(40))
+    const baseline = makeBaseline('basic-filtering-operators', baseEn, curZhRaw)
+    const provider = new FakeDraftLlmProvider({ responder: () => 'unused' })
+
+    const res = await executeDraftEngine({
+      pageId: 'basic-filtering-operators',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'incremental',
+        en_source: { manual: 'guides', shared_page: 'basic-filtering-operators' },
+        publish: [{ manual: 'guides', path: 'tutorials/basic-filtering-operators' }],
+      },
+      curZh: {
+        hasSourceMd: true,
+        sourceMdText: curZhRaw,
+        hasBaselineJson: true,
+        baseline,
+        lifecycleState: 'ready',
+      },
+      newEn,
+      baseEn,
+      llmProvider: provider,
+      contractSupport,
+    })
+
+    expect(res.status).toBe('skipped')
+  })
+
+  it('still emits heading-rename TODO for ordinary -or-* prose anchors like choose-text-or-varchar', async () => {
+    const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
+    const baseEnRaw = `---
+title: "Text"
+---
+
+# Text
+
+## Choose TEXT or VARCHAR\\{#choose-text-or-varchar}
+
+Compare both types.
+`
+    const newEnRaw = `---
+title: "Text"
+---
+
+# Text
+
+## Choose TEXT\\{#choose-text}
+
+Compare both types.
+`
+    const curZhRaw = `# 文本
+
+## 选择 TEXT 还是 VARCHAR\\{#choose-text-or-varchar}
+
+比较两种类型。
+`
+    const baseEn = makeEnSnapshot(baseEnRaw, 'use-text-field', 'a'.repeat(40))
+    const newEn = makeEnSnapshot(newEnRaw, 'use-text-field', 'b'.repeat(40))
+    const baseline = makeBaseline('use-text-field', baseEn, curZhRaw)
+    const provider = new FakeDraftLlmProvider({ responder: () => 'unused' })
+
+    const res = await executeDraftEngine({
+      pageId: 'use-text-field',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'incremental',
+        en_source: { manual: 'guides', shared_page: 'use-text-field' },
+        publish: [{ manual: 'guides', path: 'tutorials/use-text-field' }],
+      },
+      curZh: {
+        hasSourceMd: true,
+        sourceMdText: curZhRaw,
+        hasBaselineJson: true,
+        baseline,
+        lifecycleState: 'ready',
+      },
+      newEn,
+      baseEn,
+      llmProvider: provider,
+      contractSupport,
+    })
+
+    expect(res.status).toBe('drafted')
+    if (res.status !== 'drafted') return
+    expect(res.todos.some(t => t.kind === 'heading-rename')).toBe(true)
+  })
 })
 
 function joinPath(...parts: string[]): string {

@@ -642,11 +642,22 @@ export function buildPrBodyInputFromDraftResult(
       const changedProse = sec.blocks.filter(
         b => (b.status === 'modified' || b.status === 'added') && b.kind !== 'code',
       )
-      if (changedProse.length > 0) {
+      if (changedProse.length > 0 && sec.anchorCleanedFrom) {
+        const verb = isInitial || sec.status === 'added' ? '新增' : '更新'
+        sectionChanges.push({
+          sectionAnchor: sec.anchor,
+          summary: `${verb} ${changedProse.length} 处正文（已同步清理标题锚点后缀）`,
+        })
+      } else if (changedProse.length > 0) {
         const verb = isInitial || sec.status === 'added' ? '新增' : '更新'
         sectionChanges.push({
           sectionAnchor: sec.anchor,
           summary: `${verb} ${changedProse.length} 处正文`,
+        })
+      } else if (sec.anchorCleanedFrom) {
+        sectionChanges.push({
+          sectionAnchor: sec.anchor,
+          summary: `同步清理标题锚点后缀（#${sec.anchorCleanedFrom} -> #${sec.anchor}）`,
         })
       }
     }

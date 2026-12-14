@@ -1338,7 +1338,11 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   for (const sec of diff.sections) {
     if (sec.status === 'removed') continue
     if (sec.lockedRawSpan) {
-      const prevBaseSec = resolvedBaseline?.sections.find(s => s.anchor === sec.anchor)
+      const prevBaseSec =
+        resolvedBaseline?.sections.find(s => s.anchor === sec.anchor) ??
+        (sec.baseEnSection
+          ? resolvedBaseline?.sections.find(s => s.anchor === sec.baseEnSection!.anchor)
+          : undefined)
       const zhCodeCount = sec.curZhSection
         ? sec.curZhSection.blocks.filter(b => b.kind === 'code').length
         : 0

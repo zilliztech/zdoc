@@ -78,6 +78,7 @@ export interface DiffBlockItem {
 
 export interface DiffSectionPlan {
   anchor: string
+  anchorCleanedFrom?: string
   status:
     | 'unchanged'
     | 'modified'
@@ -164,6 +165,56 @@ function alignByPredicate<T>(
   }
   flush()
   return result
+}
+
+const EXPLICIT_HEADING_ANCHOR_RE = /(\s*(?:\\)?\{#)([A-Za-z0-9][\w.-]*)(\}\s*)$/
+const BADGE_ANCHOR_SUFFIX_RE =
+  /-or-(?:public|public-preview|private-preview|preview|beta|alpha|ga|early-access|deprecated|legacy|dedicated|serverless|byoc|cloud|milvus-[0-9a-z.-]+)$/i
+
+export function stripBadgeAnchorSuffix(anchor: string): string {
+  return anchor.replace(BADGE_ANCHOR_SUFFIX_RE, '')
+}
+
+function splitHeadingExplicitAnchor(raw: string): {
+  prefix: string
+  anchor: string
+  suffix: string
+  startIndex: number
+} | null {
+  const match = EXPLICIT_HEADING_ANCHOR_RE.exec(raw)
+  if (!match || match.index === undefined) return null
+  return {
+    prefix: match[1],
+    anchor: match[2],
+    suffix: match[3],
+    startIndex: match.index,
+  }
+}
+
+function isHeadingAnchorOnlyBadgeSuffixChange(
+  baseRaw: string,
+  newRaw: string,
+  baseSecAnchor: string,
+  newSecAnchor: string,
+): { baseAnchor: string; newAnchor: string } | null {
+  if (baseSecAnchor === newSecAnchor) return null
+  if (stripBadgeAnchorSuffix(baseSecAnchor) !== stripBadgeAnchorSuffix(newSecAnchor)) {
+    return null
+  }
+  const baseText = baseRaw.replace(EXPLICIT_HEADING_ANCHOR_RE, '').trimEnd()
+  const newText = newRaw.replace(EXPLICIT_HEADING_ANCHOR_RE, '').trimEnd()
+  if (baseText !== newText) return null
+  return { baseAnchor: baseSecAnchor, newAnchor: newSecAnchor }
+}
+
+function rewriteHeadingExplicitAnchor(
+  zhHeadingRaw: string,
+  expectedOldAnchor: string,
+  cleanNewAnchor: string,
+): string | null {
+  const zhParts = splitHeadingExplicitAnchor(zhHeadingRaw)
+  if (!zhParts || zhParts.anchor !== expectedOldAnchor) return null
+  return `${zhHeadingRaw.slice(0, zhParts.startIndex)}${zhParts.prefix}${cleanNewAnchor}${zhParts.suffix}`
 }
 
 function isStructuralAnchorKind(kind: BlockUnitKind): boolean {
@@ -627,6 +678,7 @@ function alignSectionBlocks(options: {
   let blockCounter = 0
   let codeCounter = 0
   let lastZhBlockEmitted: BlockUnit | null = null
+  let anchorCleanedFrom: string | undefined
 
   const nextBlockId = () => `sec:${anchor}:b${blockCounter++}`
 
@@ -1711,6 +1763,12 @@ function alignSectionBlocks(options: {
           leadingRaw: status === 'unchanged' ? computeLeadingRaw(zb) : computeLeadingRaw(null),
         })
       } else if (bb.kind === 'heading') {
+        const badgeSuffixChange = isHeadingAnchorOnlyBadgeSuffixChange(
+          bb.raw,
+          nb.raw,
+          baseEnSec.anchor,
+          newEnSec.anchor,
+        )
         if (bb.sha256 === nb.sha256) {
           pushEmitted({
             id: nextBlockId(),
@@ -1721,6 +1779,32 @@ function alignSectionBlocks(options: {
             baseEn: bb,
             newEn: nb,
             curZh: zb,
+            leadingRaw: computeLeadingRaw(zb),
+          })
+        } else if (badgeSuffixChange) {
+          const rewrittenRaw = rewriteHeadingExplicitAnchor(
+            zb.raw,
+            badgeSuffixChange.baseAnchor,
+            badgeSuffixChange.newAnchor,
+          )
+          let effectiveZhHeading = zb
+          if (rewrittenRaw !== null) {
+            effectiveZhHeading = { ...zb, raw: rewrittenRaw, sha256: sha256Hex(rewrittenRaw) }
+            const origIdx = zhBlockIndexByRef.get(zb)
+            if (origIdx !== undefined) {
+              zhBlockIndexByRef.set(effectiveZhHeading, origIdx)
+            }
+            anchorCleanedFrom = badgeSuffixChange.baseAnchor
+          }
+          pushEmitted({
+            id: nextBlockId(),
+            sectionAnchor: anchor,
+            status: 'unchanged',
+            kind: 'heading',
+            channel: nb.channel,
+            baseEn: bb,
+            newEn: nb,
+            curZh: effectiveZhHeading,
             leadingRaw: computeLeadingRaw(zb),
           })
         } else if (zhEdited) {
@@ -1802,9 +1886,11 @@ function alignSectionBlocks(options: {
   }
 
   const hasConflict = emittedItems.some(it => it.status === 'manual-zh-conflict')
-  const hasAnyNonUnchanged = emittedItems.some(
-    it => it.status !== 'unchanged' && it.status !== 'zh-only-preserved',
-  )
+  const hasAnyNonUnchanged =
+    anchorCleanedFrom !== undefined ||
+    emittedItems.some(
+      it => it.status !== 'unchanged' && it.status !== 'zh-only-preserved',
+    )
   const sectionStatus: DiffSectionPlan['status'] = !hasAnyNonUnchanged
     ? 'unchanged'
     : emittedItems.every(it => it.status === 'ambiguous' || it.status === 'unchanged' || it.status === 'zh-only-preserved') &&
@@ -1817,6 +1903,7 @@ function alignSectionBlocks(options: {
   return {
     plan: {
       anchor,
+      ...(anchorCleanedFrom !== undefined ? { anchorCleanedFrom } : {}),
       status: sectionStatus,
       baseEnSection: baseEnSec,
       newEnSection: newEnSec,
@@ -1956,13 +2043,6 @@ export function computeThreeWayDiff(input: {
     }
   }
 
-  // 3. Section-level alignment baseEn <-> newEn by anchor
-  const sectionHunks = alignByPredicate(
-    baseEn.sections,
-    newEn.sections,
-    (a, b) => a.anchor === b.anchor,
-  )
-
   const curZhByAnchor = new Map(curZh.sections.map(s => [s.anchor, s]))
   const baselineByAnchor = new Map(baseline?.sections.map(s => [s.anchor, s]) ?? [])
   const newEnByAnchor = new Map(newEn.sections.map(s => [s.anchor, s]))
@@ -1970,6 +2050,23 @@ export function computeThreeWayDiff(input: {
   const newAnchorsSet = new Set(newEn.sections.map(s => s.anchor))
   const unmappedZhSections = curZh.sections.filter(
     s => !baseAnchorsSet.has(s.anchor) && !newAnchorsSet.has(s.anchor),
+  )
+
+  // 3. Section-level alignment baseEn <-> newEn by exact anchor, or by equivalent
+  // badge-stripped anchor (e.g. `#sort-query-results-or-public` -> `#sort-query-results`)
+  // when neither side has a conflicting exact-anchor match elsewhere.
+  const sectionHunks = alignByPredicate(
+    baseEn.sections,
+    newEn.sections,
+    (a, b) => {
+      if (a.anchor === b.anchor) return true
+      if (a.headingLevel !== b.headingLevel) return false
+      const normA = stripBadgeAnchorSuffix(a.anchor)
+      const normB = stripBadgeAnchorSuffix(b.anchor)
+      if (normA !== normB) return false
+      if (newAnchorsSet.has(a.anchor) || baseAnchorsSet.has(b.anchor)) return false
+      return true
+    },
   )
 
   const plans: DiffSectionPlan[] = []
@@ -2206,11 +2303,11 @@ export function computeThreeWayDiff(input: {
     if (hunk.kind === 'common' && hunk.baseIdx !== undefined && hunk.newIdx !== undefined) {
       const baseSec = baseEn.sections[hunk.baseIdx]
       const newSec = newEn.sections[hunk.newIdx]
-      const zhSec = curZhByAnchor.get(baseSec.anchor) ?? null
-      const baselineSec = baselineByAnchor.get(baseSec.anchor)
+      const zhSec = curZhByAnchor.get(newSec.anchor) ?? curZhByAnchor.get(baseSec.anchor) ?? null
+      const baselineSec = baselineByAnchor.get(baseSec.anchor) ?? baselineByAnchor.get(newSec.anchor)
 
       if (zhSec) {
-        emitZhOnlyPreservedBefore(baseSec.anchor)
+        emitZhOnlyPreservedBefore(zhSec.anchor)
         emittedZhAnchors.add(zhSec.anchor)
       }
 
