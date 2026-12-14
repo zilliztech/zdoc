@@ -645,6 +645,7 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
+
 ## スカラー配列サブフィールドを追加する\{#add-a-scalar-array-subfield}
 
 Struct サブフィールドはスカラー `ARRAY` にできます。各 Struct 要素は、たとえば各チャンクのタグのリストなど、1 つの内部配列を保持します。サブフィールドは、`DataType.ARRAY`、スカラーの `element_type`、および内部配列の `max_capacity` を指定して定義します。
@@ -1529,6 +1530,130 @@ NULL は StructArray フィールド全体に適用されます。個々の Stru
 </Admonition>
 
 
+## 外部コレクションで StructArray フィールドを使用する | Milvus 3.0.7\{#use-a-structarray-field-in-an-external-collection}
+
+外部コレクションには、外部データソースの Struct 列または Struct のリスト列から要素を読み取る StructArray フィールドを含めることができます。管理対象コレクションとは異なり、外部 StructArray フィールドは `external_field` を介してソース列にマップされ、次のルールが適用されます。
+
+- 外部コレクション内のすべての StructArray フィールドでは、Struct ペイロードを格納するソース列を `external_field` に設定する必要があります。これは、`parquet`、`lance-table`、`vortex`、`iceberg-table`、`milvus-table` などのすべての外部形式に適用されます。マッピングがない場合、コレクションの作成は失敗します。
+- 親の名前は変更できます。Zilliz Cloud のフィールド名は、`external_field` で指定されたソース列名と異なっていてもかまいません。
+- サブフィールドは、マップされたソース列の下にある同名の子フィールドを選択します。ソースの子フィールドのサブセットを選択できます。サブフィールドの名前変更はサポートされていません。各サブフィールドは、同じ名前のソース子フィールドを読み取ります。
+- ベクトル配列を保持するサブフィールドでは、`ArrayOfVector` 要素タイプを使用します。スカラーサブフィールドでは、対応するデータ型を使用します。
+
+ソース列には、単一の Struct オブジェクトまたは Struct オブジェクトのリストを格納できます。Milvus は、これを次のように StructArray の行に読み取ります。
+
+| ソース値 | StructArray の行 |
+| --- | --- |
+| null 以外の Struct オブジェクト | 1 要素の配列 |
+| null の Struct オブジェクト | null の行 |
+| null 以外の Struct オブジェクトのリスト | 要素の順序が同じ配列 |
+| 空のリスト | null 以外の空の配列 |
+| null のリスト | null の行 |
+
+null 以外のリスト内にある null の Struct オブジェクトは無効であり、リフレッシュに失敗します。サブフィールドの null 許容性は、[StructArray Limits](./struct-array-limits) で説明されているサブフィールドの仕様に従います。null のサブフィールド値は、そのサブフィールドが null 許容として宣言されている場合にのみ許可されます。
+
+次の例では、同じく `clips` という名前のソース列にマップされる `clips` StructArray フィールドを公開します。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+from pymilvus import MilvusClient, DataType
+
+client = MilvusClient(
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN",
+)
+
+schema = client.create_schema()
+
+schema.add_field(
+    field_name="product_id",
+    datatype=DataType.INT64,
+    # highlight-next-line
+    external_field="id",
+)
+schema.add_field(
+    field_name="embedding",
+    datatype=DataType.FLOAT_VECTOR,
+    dim=768,
+    external_field="vector",
+)
+
+# highlight-start
+clips_schema = client.create_struct_field_schema(nullable=True, external_field="clips")
+clips_schema.add_field("score", DataType.INT64, nullable=True)
+clips_schema.add_field("tag", DataType.VARCHAR, max_length=512, nullable=True)
+schema.add_field(
+    field_name="clips",
+    datatype=DataType.ARRAY,
+    element_type=DataType.STRUCT,
+    max_capacity=1000,
+    nullable=True,
+    external_field="clips",
+    struct_schema=clips_schema,
+)
+# highlight-end
+
+schema.external_source = "s3://s3.<region-id>.amazonaws.com/<bucket>/videos/"
+schema.external_spec = '''{
+    "format": "parquet",
+    "extfs": {
+        "cloud_provider": "aws",
+        "region": "us-west-2",
+        "use_iam": "true"
+    }
+}'''
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "video_clips",
+    "schema": {
+        "fields": [
+            {"fieldName": "product_id", "dataType": "Int64", "externalField": "id"},
+            {"fieldName": "embedding", "dataType": "FloatVector", "externalField": "vector", "elementTypeParams": {"dim": "768"}}
+        ],
+        "structFields": [
+            {
+                "fieldName": "clips",
+                "externalField": "clips",
+                "nullable": true,
+                "fields": [
+                    {"fieldName": "score", "dataType": "Array", "elementDataType": "Int64", "elementNullable": true},
+                    {"fieldName": "tag", "dataType": "Array", "elementDataType": "VarChar", "elementNullable": true, "elementTypeParams": {"max_length": "512"}}
+                ]
+            }
+        ],
+        "externalSource": "s3://s3.<region-id>.amazonaws.com/<bucket>/videos/",
+        "externalSpec": "{\"format\": \"parquet\", \"extfs\": {\"cloud_provider\": \"aws\", \"region\": \"us-west-2\", \"use_iam\": \"true\"}}"
+    }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+<Admonition type="info" icon="📘" title="Notes">
+
+- cURL の例では、スカラーサブフィールドは RESTful API 上でスカラー型の `Array` として宣言され、`elementNullable` は個々の Struct 要素で null 値を許可するかどうかを指定します。
+- `clips[score]` などのサブフィールドパスは自動的に解決されます。コレクションをクエリすると、StructArray フィールドはオブジェクトの配列として返され、null のソース値は `null` として返されます。
+
+</Admonition>
+
+`milvus-table` の外部コレクションでは、StructArray の親定義がソーススナップショットのスキーマと一致している必要がありますが、選択したサブフィールドはソースの子フィールドのサブセットにできます。詳細については、[Expose snapshot data as an external コレクション](https://milvus.io/docs/snapshot-use-cases.md) を参照してください。
+
+コレクションを作成した後、[Create an External コレクション](./create-external-collection) の説明に従ってインデックスを作成し、リフレッシュします。後でソースフィールドを追加で公開するには、[Alter External コレクション Schema](./alter-external-collection-schema) を参照してください。
+
+
 ## 既存のコレクションに StructArray フィールドを追加する\{#add-a-structarray-field-to-an-existing-collection}
 
 上記の可用性の条件に従い、既存のコレクションに StructArray フィールドを追加できます。追加する StructArray フィールドは NULL 許容である必要があります。これは、コレクションに既に存在するエンティティには、新しいフィールドの値がないためです。
@@ -2205,6 +2330,7 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
+
 ### StructArray フィールドからサブフィールドを削除する\{#drop-a-subfield-from-a-structarray-field}
 
 既存の StructArray フィールドから、そのパスを指定してサブフィールドを削除できます。Zilliz Cloud は、サブフィールド、そのデータ、およびそのインデックスを削除します。

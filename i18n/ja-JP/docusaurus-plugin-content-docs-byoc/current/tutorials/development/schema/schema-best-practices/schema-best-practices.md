@@ -1,27 +1,25 @@
 ---
 title: "スキーマ設計のベストプラクティス | BYOC"
 slug: /schema-best-practices
-sidebar_label: "ベストプラクティス"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "この章では、データセットに関連するスキーマ設計のベストプラクティスについて説明します。 | BYOC"
 type: origin
-token: Gi6KwjOlKiBhdOkxlL3cdobBnLe
-sidebar_position: 20
 displayed_sidebar: default
+token: cloud-schema-best-practices
+sidebar_label: "ベストプラクティス"
+sidebar_position: 20
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/schema-best-practices/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # スキーマ設計のベストプラクティス
 
 この章では、データセットに関連するスキーマ設計のベストプラクティスについて説明します。
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

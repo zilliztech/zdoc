@@ -32,7 +32,7 @@ Lake-Search の Search で使用するデータベースは、Zilliz Cloud が�
 
 <Admonition type="info" title="Notes">
 
-このページは、Lake-Search の Search で使用するプロジェクトレベルのデータベースを対象としています。ベクトルデータベースでホストされるデータベースについては、[Serving クラスターのデータベース](./database) を参照してください。データベースモデルの比較については、[データベースの説明](./database-concept) を参照してください。
+このページでは、Lake-Search の Search で使用するプロジェクトレベルのデータベースについて説明します。ベクトルデータベースでホストされるデータベースについては、[Serving クラスターのデータベース](./database) を参照してください。データベースモデルの比較については、[データベースの概要](/docs/byoc/database-concept) を参照してください。
 
 </Admonition>
 
@@ -129,6 +129,6 @@ Zilliz Cloud コンソールからデータベースを削除するには、プ�
 
 ## 次のステップ\{#next-steps}
 
-- [データベースの説明](./database-concept)
+- [データベースの概要](/docs/byoc/database-concept)
 
 - [Serving クラスターのデータベース](./database)

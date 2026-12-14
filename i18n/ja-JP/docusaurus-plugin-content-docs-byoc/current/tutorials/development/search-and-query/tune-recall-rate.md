@@ -1,17 +1,18 @@
 ---
 title: "Recall Rate を調整する | BYOC"
 slug: /tune-recall-rate
-sidebar_label: "Recall Rate を調整する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、検索の Recall Rate とパフォーマンスのバランスを取るための検索パラメーター `level` を提供しています。また、現在の検索の推定 Recall Rate を取得するための別の検索パラメーター `enablerecallcalculation` も提供しています。これら 2 つのパラメーターを組み合わせて、ベクトル検索の Recall Rate を調整できます。 | BYOC"
 type: origin
-token: Fz9swr5WwixkH8kKHircWCejnye
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-tune-recall-rate
+sidebar_label: "Recall Rate を調整する"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/tune-recall-rate/source.md"
 
 ---
 
@@ -625,4 +626,3 @@ curl --request POST \
 ## 制限\{#limits}
 
 現在、この機能は Zilliz Cloud クラスターの基本ベクトル検索、フィルター検索、範囲検索でのみ使用できます。
-

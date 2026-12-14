@@ -1,17 +1,18 @@
 ---
 title: "Lake-Search DQL 操作 | BYOC"
 slug: /dql-sessions-external-collection
-sidebar_label: "DQL セッション"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "オンデマンドコンピューティング向けのコレクションでの DQL 操作（検索、クエリ、取得、ハイブリッド検索など）では、Lake-Search クラスターのコンピューティングリソースをアタッチする必要があります。Zilliz Cloud では、Lake-Search のニーズに合わせてセッションを作成できます。 | BYOC"
 type: origin
-token: BcjLwmXTni1fiMkkyx9ct5iWngc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-dql-sessions-external-collection
+sidebar_label: "DQL セッション"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/dql-sessions-external-collection/source.md"
 
 ---
 
@@ -483,4 +484,3 @@ session.Close();
 
 </TabItem>
 </Tabs>
-

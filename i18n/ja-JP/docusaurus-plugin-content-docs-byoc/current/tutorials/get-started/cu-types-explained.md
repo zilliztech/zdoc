@@ -1,22 +1,20 @@
 ---
 title: "適切なクラスタータイプを選択する | BYOC"
 slug: /cu-types-explained
-sidebar_label: "クラスタータイプ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud でクラスターを作成する際には、適切な Compute Unit (CU) を選択することが重要です。CU はデータの並列処理に使用される計算リソースの基本単位であり、クラスタータイプごとに CPU、メモリ、ストレージの組み合わせが異なります。 | BYOC"
 type: origin
-token: UgqvwKh2QiKE1kkYNLJcaHt0nkg
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-cu-types-explained
+sidebar_label: "クラスタータイプ"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cu-types-explained/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 適切なクラスタータイプを選択する
 
@@ -28,11 +26,14 @@ Zilliz Cloud では、**Performance-optimized、Capacity-optimized、Tiered-stor
 
 次の表では、3 つのクラスタータイプをさまざまな観点から簡単に比較しています。クラスタータイプ間の容量とパフォーマンスの詳細な比較については、[最適なクラスタータイプを選択する](./cu-types-explained#select-an-optimal-cluster-type) に進んでください。
 
+
+
 | クラスタータイプ | 検索 QPS | 検索レイテンシ | クエリ CU あたりの容量 |
 | --- | --- | --- | --- |
 | **Performance-optimized** | 500-1500 | 10 ms | 200 万個の 768 次元ベクトル |
 | **Capacity-optimized** | 100-300 | 50-100 ms | 800 万個の 768 次元ベクトル |
 | **Tiered-storage** | 10-50 | 100-1000 ms | 4000 万個の 768 次元ベクトル |
+
 
 *&ast;上記の容量見積もりは、768 次元ベクトルとデフォルトの Balanced `build_level` に基づいています。スカラーフィールドを追加すると、1 つの CU で収容できるベクトル数が減る可能性があります。必要な容量を判断するには、実際のデータ構造とワークロードでテストしてください。`build_level` が容量に与える影響の詳細については、[インデックスの構築レベル: 容量と再現率](/docs/cost-optimization#index-build-level-capacity-vs-recall) を参照してください。*
 
@@ -66,7 +67,7 @@ Zilliz Cloud では、**Performance-optimized、Capacity-optimized、Tiered-stor
 
 ### パフォーマンスを評価する\{#evaluate-performance}
 
-パフォーマンス指標、特にレイテンシと 1 秒あたりのクエリ数（QPS）は重要です。 
+パフォーマンスメトリクス、特にレイテンシと 1 秒あたりのクエリ数（QPS）は重要です。
 
 Performance-optimized クラスターは、特に標準的な `top-k` の値が 10 ～ 250 の範囲において、レイテンシとスループットの両面で Capacity-optimized クラスターを明確に上回ります。
 

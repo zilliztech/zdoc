@@ -421,14 +421,14 @@
       "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-import/import-data/import-data.md": {
-      "sourceHash": "33e9babafad491f63b4ecd530714bbb5870ac1223753274cc703a205f5d32acd",
+      "sourceHash": "eca8e061710cfe904e3d3232ede27db98de4db9894157b390793480505775be4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/import-data/import-data.md",
-      "translatedAt": "2026-08-04T05:09:22.888Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/data-import/prepare-data-import/prepare-data-import.md": {
-      "sourceHash": "aef090e3b0d89ad3260ef7cfd9c1783db19caab62458acd1aebcaafa459e77ce",
+      "sourceHash": "56f32ade201e6fb2e1fb160b9600692e3c7e900ea2a78e8ee953ac9a4d8a034f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/prepare-data-import/prepare-data-import.md",
-      "translatedAt": "2026-08-04T05:09:21.576Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/data-import/prepare-data-import/use-bulkwriter.md": {
       "sourceHash": "8c8a7dfcd1e5bb806b4c44399398dc100d4ddddbcdb31631cd89ec628b1696ba",
@@ -436,9 +436,9 @@
       "translatedAt": "2026-12-07T17:44:34.297Z"
     },
     "content/en/byoc/tutorials/development/database/database-concept.md": {
-      "sourceHash": "00b7769ebd7c94ea11c807a06ed20eb6bc34e4d54e0e5d78cb3f1a95a6ac7d5e",
+      "sourceHash": "09ed8aca0513733af25c91d5cbcc3bf030ceba0a25b6990c55c9c776c54055b7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/database/database-concept.md",
-      "translatedAt": "2026-12-01T02:07:13.781Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/database/database.md": {
       "sourceHash": "b0d0ca63b013d3d47e7240bc8d9e752252905512d89e0758319225a0ce3e3fe5",
@@ -446,14 +446,19 @@
       "translatedAt": "2026-12-01T02:07:13.781Z"
     },
     "content/en/byoc/tutorials/development/database/lake-search-database.md": {
-      "sourceHash": "293c822a9423ac2395d0b8e8286fba8c5e2eea74c237052d173f51767e85309a",
+      "sourceHash": "82a9d37bfcde8b352714e38352a2ba724a70fed8b5197ed9297c26fd2ca29380",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/database/lake-search-database.md",
-      "translatedAt": "2026-11-30T17:46:13.173Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/function/bm25-function.md": {
       "sourceHash": "c881809c1aa4a8413323de92be367f84508ab00070f8b11451d4d1d67c5a337b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/bm25-function.md",
       "translatedAt": "2026-11-19T03:42:23.854Z"
+    },
+    "content/en/byoc/tutorials/development/function/function-and-model-inference-overview.md": {
+      "sourceHash": "1565ad529c3189d536ab7c4150111d7f49fec9daaf66bf15d8fe30382cb7efb1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/function-and-model-inference-overview.md",
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/function/minhash-function.md": {
       "sourceHash": "d4a57ca1dba29e6d35f0b2d1851cb720cf7073952ffbfc09e55b1d37898594f5",
@@ -501,9 +506,9 @@
       "translatedAt": "2026-11-09T12:46:01.582Z"
     },
     "content/en/byoc/tutorials/development/index/autoindex-explained.md": {
-      "sourceHash": "67a8af1c136b37cd29208a4a4fd3034d1f79c3ddc998e28fc03d998502873e8b",
+      "sourceHash": "4e3fd9220de97ec29338d94f2d01f55d24aaa8132b19839c560ab05a1cea0a2c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/autoindex-explained.md",
-      "translatedAt": "2026-11-30T07:12:09.305Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/bitmap-index-type.md": {
       "sourceHash": "d7e44542a6957eb95b6d903144695eb6ed3c420cb3e824aa22950165c47cf108",
@@ -551,14 +556,14 @@
       "translatedAt": "2026-12-07T15:01:25.013Z"
     },
     "content/en/byoc/tutorials/development/index/vector-index/tune-index-build-level.md": {
-      "sourceHash": "11dafdcdca883d106cc10f5c74f32d6d194aba1fcc19a11cf02e4af5cd45d4ca",
+      "sourceHash": "157a0a1e3a53b966ccbe923e60baa461a38b74c69a6f3401b9aadddfe3b959c8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "translatedAt": "2026-12-03T04:51:25.068Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/insert-and-delete/count-entities.md": {
-      "sourceHash": "f384dbe21ff1ff43be4b4eb57fd59b805312f9316396b1e4e1c72d7f4e10d1dc",
+      "sourceHash": "726ac8811850ac3b0ed0912fd61ec76d739faee55fbaa5bd1b5d33d7cbd36552",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/insert-and-delete/count-entities.md",
-      "translatedAt": "2026-11-30T07:12:09.305Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/insert-and-delete/delete-entities.md": {
       "sourceHash": "4e7345f1b09d9615923d4a38a9784aae7cfdb0ef9f8e0941714f61fa749d4026",
@@ -626,9 +631,9 @@
       "translatedAt": "2026-11-09T12:49:41.519Z"
     },
     "content/en/byoc/tutorials/development/schema/schema-best-practices/schema-best-practices.md": {
-      "sourceHash": "6c226920701a6d630c4140a3ce22d759cb874bdc4f95b5ec1ce5f7877829ec7e",
+      "sourceHash": "7e39c7ddf11cac9eba5d3fa7ea31671e1b9e88f293c16ebe500b1b2316eaa6f7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/schema-best-practices/schema-best-practices.md",
-      "translatedAt": "2026-08-04T05:11:19.322Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md": {
       "sourceHash": "dd5f24a8bf976ecd59253085a2dc45aca881606ca4cec2e99a6486699bc1d7ad",
@@ -646,9 +651,9 @@
       "translatedAt": "2026-12-07T15:23:39.628Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/create-struct-array.md": {
-      "sourceHash": "2e57550447d1bcaeee4e8c949e422b3c6f01b0c41f9d96e54e3eca9708d5e117",
+      "sourceHash": "f0169d610b80b4bd8fb63c8dcdea725a036fedff7c273529676210b148fd45f4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/struct-array/create-struct-array.md",
-      "translatedAt": "2026-11-13T11:48:21.672Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/index-struct-array.md": {
       "sourceHash": "9e439fdf1c61cbe90e2420235d99670c03c85735783a9f7d9fbc0229396b7842",
@@ -721,9 +726,9 @@
       "translatedAt": "2026-12-07T15:23:39.628Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/dql-sessions-external-collection.md": {
-      "sourceHash": "d56d50eb628b5a0adffb183b0dd208ae5484e6099e122a1097aab167fb7d7c30",
+      "sourceHash": "8f0f7a4fadb24f2ae28a57c18602b12a9bb4b9917b41a1600013e6b5fbcd8712",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/dql-sessions-external-collection.md",
-      "translatedAt": "2026-12-10T19:45:29.586Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/elasticsearch-queries-to-milvus.md": {
       "sourceHash": "9c25a6f60edeb2f3a8c6d83c76e7c2d229214e5bb307a6c85e2f3b5894a17bb8",
@@ -876,9 +881,9 @@
       "translatedAt": "2026-12-11T14:51:37.674Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/tune-recall-rate.md": {
-      "sourceHash": "6c4250e2bf3a6b88a5b73b4aae3cae9a242a923053af32900ef19fa36b3e83c0",
+      "sourceHash": "07517eb405e28bc05710e859431b5e11bf5adb95ec03685975cdd5d6ce97fff9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/tune-recall-rate.md",
-      "translatedAt": "2026-11-05T11:21:18.028Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/use-mmap.md": {
       "sourceHash": "d9c91657e2c30e7da33821d10f2eeb43abf85ec1a0287d39923098287f09551f",
@@ -896,9 +901,9 @@
       "translatedAt": "2026-11-09T12:54:24.094Z"
     },
     "content/en/byoc/tutorials/development/volume/external-volume.md": {
-      "sourceHash": "4543a904e20c726625fd62cd1393cfab6e087031d594dfc27158338f4f562cb5",
+      "sourceHash": "182c300f7b7a92bb17a3637b14cd2fd4ed558ef1cf24a31b2d4d587e370cc7bd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/volume/external-volume.md",
-      "translatedAt": "2026-11-10T12:54:37.831Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md": {
       "sourceHash": "043e2b43a429bc7f43e9ae13efb9c464d7700094e80e88b7f2321da6cdfd702e",
@@ -916,9 +921,9 @@
       "translatedAt": "2026-09-19T13:55:44.409Z"
     },
     "content/en/byoc/tutorials/get-started/cu-types-explained.md": {
-      "sourceHash": "817b7afdb86e00e99818580c4b3d1a6f029f3cf9b8dfea814e03a0206d9ffbca",
+      "sourceHash": "a65e0ee4a86ddc05471f0144656b5eb33edbe852c59fa59a03a206943b86843c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/cu-types-explained.md",
-      "translatedAt": "2026-12-04T03:47:21.003Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-authentication.md": {
       "sourceHash": "b619cce3579dfe3a3694d199e71a100a06021c6235b4184f65614520c114f180",
@@ -931,9 +936,9 @@
       "translatedAt": "2026-12-07T12:07:39.271Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-cluster.md": {
-      "sourceHash": "fc5721a3cbd43ad662da27c7795c0f9004477580f8f2deb112f85d3fde29fb75",
+      "sourceHash": "72fcbd30d19f61eff1719c91f0b1ae7b4b6ef1fd6d4bcba14317640b42589c15",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-cluster.md",
-      "translatedAt": "2026-11-30T07:20:02.264Z"
+      "translatedAt": "2026-12-14T15:25:22.828Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-collection.md": {
       "sourceHash": "f85e8f75dadb3c619f8c4daea2a048b126a6b4a960e74022ba1fda5bea8aade7",

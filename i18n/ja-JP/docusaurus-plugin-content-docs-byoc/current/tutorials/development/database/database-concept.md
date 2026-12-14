@@ -1,22 +1,22 @@
 ---
 title: "データベースの概要 | BYOC"
 slug: /database-concept
-sidebar_label: "データベースの概要"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "データベースは、プロジェクト内でコレクションを格納する論理コンテナです。アプリケーション、テナント、環境ごとにデータを整理しつつ、コレクション名と操作のスコープを選択したデータベースに限定できます。 | BYOC"
 type: origin
-token: B7SFwbn76iUM06kkYzBcffE8nYf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-database-concept
+sidebar_label: "データベースの概要"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/database-concept/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # データベースの概要
 
@@ -99,4 +99,3 @@ Project
 - [サービングクラスター内のデータベース](./database)
 
 - [Lake-Search での検索用データベース](./lake-search-database)
-

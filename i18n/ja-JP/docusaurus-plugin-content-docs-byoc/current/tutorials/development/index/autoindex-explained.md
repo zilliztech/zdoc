@@ -1,17 +1,18 @@
 ---
 title: "AUTOINDEX の詳細 | BYOC"
 slug: /autoindex-explained
-sidebar_label: "AUTOINDEX"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud では、さまざまな構成のクラスターを提供しています。これらのクラスターでインデックスを構築するには、それぞれ異なるアプローチが必要です。インデックスパラメーターのチューニングや微調整にユーザーが手間をかけずに済むよう、AUTOINDEX が役立ちます。 | BYOC"
 type: origin
-token: EA2twSf5oiERMDkriKScU9GInc4
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-autoindex-explained
+sidebar_label: "AUTOINDEX"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/autoindex-explained/source.md"
 
 ---
 
@@ -97,7 +98,7 @@ Milvus と Zilliz Cloud のインデックス構築設定の違いを以下に�
 # On Milvus
 index_params = {
     # Another option is IP.
-    "metric_type": "L2", 
+    "metric_type": "L2",
     # There are six more options available there.
     "index_type": "IVF_FLAT",
     # This varies with the specified index type.
@@ -110,7 +111,7 @@ index_params = {
 # On Zilliz Cloud
 index_params = {
     # Always set this to AUTOINDEX
-    "index_type": "AUTOINDEX", 
+    "index_type": "AUTOINDEX",
     # This is the only parameter you should think about.
     "metric_type": "L2"
 }
@@ -253,7 +254,7 @@ index_params='{
 cloud_index_params='{
   "index_type": "AUTOINDEX",
   "metric_type": "L2"
-}' 
+}'
 ```
 
 </TabItem>
@@ -277,7 +278,7 @@ search_params = {
 # On Zilliz Cloud
 search_params = {
     # highlight-next-line
-    "params": { 
+    "params": {
         "level": 1 # The default value applies when left unspecified
     }
 }
@@ -396,7 +397,7 @@ search_params='{
 # On Zilliz Cloud
 cloud_search_params='{
   "params": { "level": 1 }
-}' 
+}'
 ```
 
 </TabItem>
@@ -406,7 +407,7 @@ cloud_search_params='{
 
 検索パフォーマンスをチューニングするには、インデックスタイプによって異なるパラメーターセットを調整する必要があります。たとえば、HNSW を使用する場合に調整するパラメーターは `ef` であり、IVF を使用する場合に調整するパラメーターは `nprobe` です。最適な再現率と検索パフォーマンスのバランスを取るには、使用するインデックスのタイプに応じてこれらのパラメーターを微調整する必要があります。
 
-Zilliz Cloud は、前述の複雑なパラメーターセットを扱う代わりに、統一されたパラメーター `level` を使用して検索パラメーターのチューニングを簡素化します。
+Zilliz Cloud では、上記のような複雑なパラメーターセットを扱う代わりに、統一されたパラメーター `level` を使用して検索パラメーターのチューニングを簡素化しています。
 
 `level` パラメーターを大きくすると再現率は高くなりますが、検索パフォーマンスが低下する可能性もあります。この値はデフォルトで `1` で、`1` から `10` の範囲です。デフォルト値では再現率が 90% になり、通常はほとんどのユースケースで十分です。ただし、より高い再現率が必要な場合は、この値を大きくしてください。
 

@@ -32,7 +32,7 @@ displayed_sidebar: default
 
 ### "quota exceeded\[reason=disk quota exceeded, please allocate more resources" というエラーが発生した場合はどうすればよいですか？\{#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources}
 
-データを挿入またはアップサートするときに、データがベクトルデータベースの CU 容量を超えているため、このエラーが発生します。クラスターの容量は、[クラスタータイプと CU サイズ](./cu-types-explained#assess-capacity)によって異なります。
+このエラーは、データを挿入またはアップサートする際に、データがベクトルデータベースの CU 容量を超えているために発生します。クラスターの容量は、[クラスタータイプと CU サイズ](/docs/byoc/cu-types-explained)によって異なります。
 
 この問題に対処するには、以下の手順に従ってください。
 
