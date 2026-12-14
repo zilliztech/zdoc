@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "basic-filtering-operators",
-    "dev_commit": "d8ed7de309517f93e163a048bfcfc11e7962925d",
+    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
     "en_path": "content/en/guides/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/basic-filtering-operators.json",
-    "file_sha256": "62e8879427da6ebd9ee3cce1a8f23e6eb5762c1aeee2ac1dfb9cc71c3bdb1cf4",
+    "file_sha256": "05a281fa0700456ed9f97ffcb71dabbf47bde3363826e1847b80f818cdc8eaf0",
     "channels": {
-      "current_sha256": "896a034543cac7f5fa7a84989d6a34cde399372f2afc5eb536d3d32a22ae561a",
-      "next_sha256": "896a034543cac7f5fa7a84989d6a34cde399372f2afc5eb536d3d32a22ae561a"
+      "current_sha256": "1f4a25aee1089eab8eca9a61f97875b749c9c184bdea91399004aba1d33454ef",
+      "next_sha256": "1f4a25aee1089eab8eca9a61f97875b749c9c184bdea91399004aba1d33454ef"
     }
   },
   "zh_reviewed": {
     "source_sha256": "d46346b10ef28f4af8cce6cec5746de6ca3131dd161f5bbfd0dcc7ffa41b5c29",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-09T03:50:01.519Z"
+    "updated_at": "2026-12-14T00:14:47.356Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -602,7 +602,7 @@
     },
     {
       "anchor": "bitwise-operators-or-public",
-      "en_sha256": "cd817d08d6f746ada876e7b4c66ebf23636e91fd529577bf16761e4dc171ee9f",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "089ebaba90245526c8f7ded50db3fcc4033cf935da023feb63a8eecef281f832",
       "code_blocks": []
     },
