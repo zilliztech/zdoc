@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "page_id": "cluster-credentials",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "cluster-credentials",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/authentication/cluster-credentials.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/cluster-credentials.json",
+    "file_sha256": "76ee40cb8b884bc672aa5c6566b6f7a8888861ac184c52d3a7be68a401c66cf1",
+    "channels": {
+      "current_sha256": "1216158cffb382529b72bf4c5a46ebac11d85a503c01662e2693c7597da760ab",
+      "next_sha256": "1216158cffb382529b72bf4c5a46ebac11d85a503c01662e2693c7597da760ab"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "6aa8146ad5884e6196201dd4cbf0907474277291f5b8c927fde0c72d72e5ba06",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:57.007Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4e0a68e9599d9112a00a427ab8f40e0520fa8d77f43e0d0a1e26f36c2e1ada01",
+      "zh_sha256": "4e8ff99b4abc566471d08faeaed0a192a23c2e60056e2aa647f1307c6a5a305b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "reset-the-password-of-a-cluster-user",
+      "en_sha256": "165aba7b1e85521425ab709d9dc49f48b16dd6f6c218bd3ccf6f1caec33d2781",
+      "zh_sha256": "521786ba2b443d4bd92bf919d12be403fc09eef39c4ec9a00a118cad3df7aff7",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "17f32aa2b840ac50b5983025c232e8cd065d4044dd325aeebbdf86823522aa40"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": true,
+          "en_sha256": "da348b5b000af1f0fd54485c8e3e8a5ccf96ee744398dd3628d2d7d1dbe735bd"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "ce76ba186b33930090f12668d87f5c1b763f953167cf16f87c9e94db28345b0d"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": true,
+          "en_sha256": "57004a786350f4809f78abbd52c4b69b1125c5c38105e3391ea9d7802234d14e"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "06c234f9a253028bbe767a2f3f852206baecb85c758e800ed1a45e852561d61e"
+        }
+      ]
+    }
+  ]
+}

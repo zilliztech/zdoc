@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-service-accounts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-service-accounts",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/access-control/manage-service-accounts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-service-accounts.json",
+    "file_sha256": "73953fa70726d475fdc0fc0030fd63c7572daa751e1b96d7674518bed00f9801",
+    "channels": {
+      "current_sha256": "7a5b417b2843de4ea59e45178f201e8083b44f06fb43815989716a769551bf62",
+      "next_sha256": "7a5b417b2843de4ea59e45178f201e8083b44f06fb43815989716a769551bf62"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "cd572d5f8e872dcf0bc64da14a48717773a72004be1c60a29eb2ecd90ce98fd8",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:55.645Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "804fa9cd62fbfd5f6884750f91771b54e3d5cfb8b352c97d1195088af63b6b36",
+      "zh_sha256": "09c96f5dcd036eca12cf00fd8c0771b645a4024e9e60911040104e576d5448b6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "ffb4ece22a9eee72368ee81a366e7e75e5f6b3fb3cc9c97c60769034b5730c02",
+      "zh_sha256": "58b330c7eb532fc3e89e52c4226672e1951116d3a259506df3ec417904db4acd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-service-account",
+      "en_sha256": "82361f1af0376fed580cec1e082945582559a0adf2ad417c1a7b775ddb422636",
+      "zh_sha256": "e7ce1e5349689d7ec5bb4bbec21ce26f2aa7905f46019229b3b4ef352d0f7727",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-an-organization-service-account",
+      "en_sha256": "0c67820310cedfedb195153cfc0943ac1192f7a2537d5a48a5aa81bb8616d730",
+      "zh_sha256": "fdc6bb71f2a355eb66aa24c0482047675defc0a728f54da9105afe9ff070fe41",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-project-service-account",
+      "en_sha256": "7eb342fefb3e4b70aa82bc042415f3b0b87c013a50007498ad5afcc3a542c38a",
+      "zh_sha256": "eaaaa50c247c73a44b91e93a00cb8400dd431e760773ebc8acafe75270ccc8e9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manage-service-accounts",
+      "en_sha256": "7903196333c80822e93326c4cfab23e026c2c267ed68249ba6c6adbd443fbdbc",
+      "zh_sha256": "8480210bc8b2a37c725c1560cc5bfc58e30e5ad5a7cd0db2938e93d8085656fe",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-service-accounts",
+      "en_sha256": "b29d2dfd8d778d7779d0b81272fcd6ef9eb9e3c13005ea8b6c49aa5bf7cdf109",
+      "zh_sha256": "51aa90fba2c7ff3937229acc8820586a6e6e9d73901b87a3fb56b4476e19def6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "edit-a-service-account",
+      "en_sha256": "d57ff6fb7056ce3c1d7cf9fec1654e97d9c16cfca1f23485a20f0221fe3d57c2",
+      "zh_sha256": "287d5c5acf7503f79873a6a341f26a743652f34ec5352fc1f47eb150856ea254",
+      "code_blocks": []
+    },
+    {
+      "anchor": "disable-or-enable-a-service-account",
+      "en_sha256": "703f69029c740b232b5a97685c8890c2b0188b4e708ff66e1bd8b9fb104bbaaf",
+      "zh_sha256": "98b83e61c058219c7bb6ffedc7f6d443fbf9b2a0800857113e51c9d6f6af3548",
+      "code_blocks": []
+    },
+    {
+      "anchor": "delete-a-service-account",
+      "en_sha256": "b662b0fc34b71aad5345df25c91ba91495f3a62574be0c223e87be0ada1b429e",
+      "zh_sha256": "6730b73cda92331d5279ac49be14f724037cd8d1e34ebae10920fb2fba1cbd67",
+      "code_blocks": []
+    },
+    {
+      "anchor": "existing-customized-api-keys",
+      "en_sha256": "f93020cee6db1050217d1de5a1d6828f6881e378a71ee5831c3402c166d82111",
+      "zh_sha256": "b9008031453f9583d92222265032a45b71a893ab63e6b9db20cd0415135dca23",
+      "code_blocks": []
+    }
+  ]
+}

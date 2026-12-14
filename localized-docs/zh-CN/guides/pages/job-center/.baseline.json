@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "job-center",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "job-center",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/projects/job-center.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/job-center.json",
+    "file_sha256": "dd03baeb4d7065cbd48bf0bce74a13dd680ae4527dfe8d1e1af2a1469bf6b740",
+    "channels": {
+      "current_sha256": "9cac86838d7ce8906db9f1e3a27fc943f0e6d79989a0a5eefb565179d3ba61c9",
+      "next_sha256": "9cac86838d7ce8906db9f1e3a27fc943f0e6d79989a0a5eefb565179d3ba61c9"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "ee4e45bb933cc71e562d6e326105069bbdead3ac41efc7da64fb28759f92c4bc",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:51.457Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d4f91ec73ae99b3114b96a7d668e6edb792e19be4a14a435c411d06bcc180602",
+      "zh_sha256": "250bf5050e030ee956ce893c6d279622e1e04a1b96560fc2587efbafb2f448de",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-project-jobs",
+      "en_sha256": "88f4f257344d0479cc9806f869800212fd4b96b07ee15528c685ee8d24dd173d",
+      "zh_sha256": "6535aaa66025b3d913eecbc9d958b915159cf61b702d58cad999f7284ff23e31",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-job-details",
+      "en_sha256": "b35cee50789fd314d75d262e70468a0b6d70b6ee1a783a42d9ee4bc4a1549f8d",
+      "zh_sha256": "ba168ce8345e660f4bdaa8bf8b58302c21068f825dd4200ad8f5da020cf28680",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cancel-job",
+      "en_sha256": "8165d87d48a70c7b82b11f73a02d0fae0f6de06622b3865741b33fef767c2511",
+      "zh_sha256": "38235b4730fccb78015c784e84b4189206b4c40443bbabe6d9a19a68c18aa9bb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "retry-failed-job",
+      "en_sha256": "2b55f898fae8bb4125444558d492cf8793e3e85674947c9d34aa02d2c17d8936",
+      "zh_sha256": "dfe64cbcdc936b94f960489aef4aff1b893585cd916d5937e06ca23b57ad7da5",
+      "code_blocks": []
+    }
+  ]
+}

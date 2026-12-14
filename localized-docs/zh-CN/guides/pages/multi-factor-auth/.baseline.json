@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "multi-factor-auth",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "multi-factor-auth",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/authentication/multi-factor-auth.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/multi-factor-auth.json",
+    "file_sha256": "84d99427bc8706504e9d119f15899e0b13d32b02750f64abd6706abfdbb11593",
+    "channels": {
+      "current_sha256": "738881d0e1fa6c955a12b58a75ee42eabdbbbc0673eef0c105d524b3c59b1084",
+      "next_sha256": "738881d0e1fa6c955a12b58a75ee42eabdbbbc0673eef0c105d524b3c59b1084"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "9cd370aeadbae70277217838a5828e0d522e2e69bed408cae4fb1a7a69efe124",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:57.679Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "8af1fa924fccee6fbef9aaf74bb57e3cd5c35309a3c90775768432f68359c0f7",
+      "zh_sha256": "92ecffc419684eec93f12a77ecd35efe930978dd750d8eaee1684397653dc863",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enable-mfa",
+      "en_sha256": "b8183a7446dc37ef66ba481b348e32d0f745afa99e534bedaace882d768fde5c",
+      "zh_sha256": "d8e7d431ed1438bae1e86ccf95eaf2af21c961bcdde4a2fe59c325cc632a4936",
+      "code_blocks": []
+    },
+    {
+      "anchor": "disable-mfa",
+      "en_sha256": "ad2db6e932c9d0bd5978cb94fb4fa65fda3e9b592888d8ee06ae617e89736733",
+      "zh_sha256": "9dbff927b3e9642c07b0c4d5e1ac8c2d728cfea7c61a8ddee241af7eff09da96",
+      "code_blocks": []
+    }
+  ]
+}

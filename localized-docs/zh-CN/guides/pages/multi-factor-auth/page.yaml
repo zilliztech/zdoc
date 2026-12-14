@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: multi-factor-auth
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/authentication/multi-factor-auth
+  - manual: guides-byoc
+    path: tutorials/management/authentication/multi-factor-auth
