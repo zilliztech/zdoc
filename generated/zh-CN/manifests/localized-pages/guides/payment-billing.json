@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "payment-billing",
+  "page_url": "tutorials/management/billing-management/payment-billing",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/payment-billing/.baseline.json",
+        "sha256": "cbf8d335fb901efe9293a0eb6449b8dd48320ae8c090d82c9eaaa155f29ef51f"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/payment-billing/page.yaml",
+        "sha256": "d6c205d16332ea4987f2bdcdfeb62fa8e0e5a91f52813e0cff3b15eb4a8bb5c3"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/payment-billing/source.md",
+        "sha256": "d9d4497c904f628b603759c7a06390c04e65eff3a4cc0b5a5afd5a3da440316e"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "2f139e3c86184b8bb6d4085862036542c6d47e7bec68c728fe64c1a3cb226e6c",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/billing-management/payment-billing.md",
+    "sha256": "830236972744d3eeb85643897f4638246cb588f29bcb8121198a8ce72d0ad29f"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/billing-management/payment-billing.md",
+      "sha256": "830236972744d3eeb85643897f4638246cb588f29bcb8121198a8ce72d0ad29f"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/billing-management/payment-billing.md",
+      "sha256": "2e73ad07e1d5dc0552854f1f11f4d78ca4285a3091a97f9b102043e014fd27ef"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFyy3xAp1"
+}

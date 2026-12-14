@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "支付失败可能会影响您组织的账单状态，以及对 Zilliz Cloud 付费功能的访问。 | Cloud"
 type: origin
-token: OzZfwGPsaiFv7zkFpPOcOKddnSd
-sidebar_position: 9
+token: zh-failed-payments-organization-recovery
+sidebar_position: 130
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/failed-payments-organization-recovery/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 处理支付失败与组织冻结
@@ -119,4 +118,3 @@ import Procedures from '@site/src/components/Procedures';
 - 为使用量、优惠券和现金余额配置告警。
 
 - 确认云市场订阅已关联到正确的 Zilliz Cloud 组织。
-

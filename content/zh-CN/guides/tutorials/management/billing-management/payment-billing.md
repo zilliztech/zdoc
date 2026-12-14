@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本指南介绍 Zilliz Cloud 支持的支付方式、支付优先级，以及管理发票和订阅时需要注意的事项。 | Cloud"
 type: origin
-token: Uj7IwJpneijPROkAZN7cJRLInrc
-sidebar_position: 2
+token: zh-payment-billing
+sidebar_position: 119
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/payment-billing/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 支付方式与账单
 

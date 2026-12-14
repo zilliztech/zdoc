@@ -292,7 +292,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔍︎ Collection 级[大 Top-K](./use-large-topk) 功能可用，已将启用集合的最大返回实体数从 16,384 扩展到 1,000,000。
 
-        - 🗺️ 项目中已支持[地](./manage-projects#add-project-regions)[域约束](./manage-projects#add-project-regions)，帮助企业管理数据驻留，并让区域数据平面访问边界更清晰。
+        - 🗺️ 项目中已支持[地](./manage-projects)[域约束](./manage-projects)，帮助企业管理数据驻留，并让区域数据平面访问边界更清晰。
 
     </div>
 
@@ -314,7 +314,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📋 [访问日志进入公测](./access-log-overview)。
 
-        - ⚙️[ 运维窗口](./organization-settings#set-up-preferred-maintenance-window)功能经过重新设计，为您提供更多地升级计划及主动通知。
+        - ⚙️[ 运维窗口](./organization-settings)功能经过重新设计，为您提供更多地升级计划及主动通知。
 
         - 👥 全新的 [Cluster Admin 角色](./cluster-roles)为您的团队成员提供部分或所有集群的项目管理员权限。
 

@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "监控账单告警可帮助您跟踪 Zilliz Cloud 组织的近期使用量、优惠券有效期、和现金余额。这些告警有助于您及时发现异常支出，并及时更新支付方式，从而降低服务中断风险。 | Cloud"
 type: origin
-token: VHz6wyqArieXOpkujoRctW0hnng
-sidebar_position: 10
+token: zh-monitor-billing-alerts
+sidebar_position: 131
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/monitor-billing-alerts/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 设置账单告警
 
@@ -71,4 +71,3 @@ Zilliz Cloud 提供以下账单告警指标。
 - 在测试或 PoC 期间监控剩余优惠券。如果需要申请更多优惠券，请联系[销售团队](http://zilliz.com.cn/contact-sales)。
 
 - 监控现金余额，并及时充值或其他更新支付方式，以防止服务中断。
-

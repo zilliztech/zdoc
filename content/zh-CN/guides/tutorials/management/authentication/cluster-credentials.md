@@ -9,16 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 通过集群身份凭证或 API 密钥认证您的身份。本文将介绍如何使用集群身份凭证完成身份认证。 | Cloud"
 type: origin
-token: VNWiwtYwGi9m0Okhj3Zce8wAnte
-sidebar_position: 3
+token: zh-cluster-credentials
+sidebar_position: 108
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cluster-credentials/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 集群身份凭证
@@ -39,7 +38,7 @@ Zilliz Cloud 通过集群身份凭证或 API 密钥认证您的身份。本文�
 
     ![reset-cluster-user-password-zh](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/reset-cluster-user-password-zh.png "reset-cluster-user-password-zh")
 
-    <Procedures>  
+    <Procedures>
 
     1. 进入目标集群的详情页面，点击 **用户** 页签。
 
@@ -64,7 +63,7 @@ Zilliz Cloud 通过集群身份凭证或 API 密钥认证您的身份。本文�
         uri="https://inxx-xxxxxxxxxxxx.ali-cn-hangzhou.vectordb.zilliz.com.cn:19530",
         token="user:password"
     )
-    
+
     client.update_password(
         user_name="user_1",
         old_password="P@ssw0rd",
@@ -107,12 +106,12 @@ Zilliz Cloud 通过集群身份凭证或 API 密钥认证您的身份。本文�
        "google.golang.org/grpc"
        "github.com/milvus-io/milvus/v2/milvusclient"
     )
-    
+
     userName := "user_1"
     oldpass := "P@ssw0rd"
     newpass := "NewP@ssw0rd"
     opts := client.NewUpdatePasswordOption(userName, oldpass, newpass)
-    
+
     onFinish := func(ctx context.Context, err error) {
         if err != nil {
             fmt.Printf("gRPC call finished with error: %v\n", err)
@@ -120,9 +119,9 @@ Zilliz Cloud 通过集群身份凭证或 API 密钥认证您的身份。本文�
             fmt.Printf("gRPC call finished successfully")
         }
     }
-    
+
     callOption := grpc.OnFinish(onFinish)
-    
+
     err := mclient.UpdatePassword(context.Background(), opts, callOpts)
     ```
 
@@ -144,4 +143,3 @@ Zilliz Cloud 通过集群身份凭证或 API 密钥认证您的身份。本文�
 
     </TabItem>
     </Tabs>
-

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "audit-log-cost",
+  "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/audit-log-cost/.baseline.json",
+        "sha256": "8f81bc6e21aefb556db36ed45fcd88af25a081b6121f623f145f6a1959c0067a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/audit-log-cost/page.yaml",
+        "sha256": "d09b3b49611600270e37a8b8b23f66957931938328dfe63a814a13a17217eaa9"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/audit-log-cost/source.md",
+        "sha256": "e91b5480d0564d61634cd510f5891e073dc2755ae6640acd955f67997557eecf"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "ac34509939278359ab0fe757f33289be942593715ac10244aff9e4278e1c3b84",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md",
+    "sha256": "9b71661822e22fbd00f83a6ad30744c318d002316589ea48dd5a56e4e08e49ca"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md",
+      "sha256": "9b71661822e22fbd00f83a6ad30744c318d002316589ea48dd5a56e4e08e49ca"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFIWzGouf"
+}

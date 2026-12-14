@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "multi-factor-auth",
+  "page_url": "tutorials/management/authentication/multi-factor-auth",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/multi-factor-auth/.baseline.json",
+        "sha256": "84c1019eea63870c507993da4a134074e98f12ad5ee5148781255a65a64e9112"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/multi-factor-auth/page.yaml",
+        "sha256": "c5e9b4d50f9c3e55fbddeef19975fd6082978ba88b36941938ff75af1e60e18d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/multi-factor-auth/source.md",
+        "sha256": "9cd370aeadbae70277217838a5828e0d522e2e69bed408cae4fb1a7a69efe124"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "4103f2aed6a9cc2c8b6f9ebe00f8bfc0bab0a156f3335e37b967c43a4998e625",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/authentication/multi-factor-auth.md",
+    "sha256": "b5a058a271e2492c08537e6219d92c8c15165aebd611e719c16fb0d35f0c517b"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/authentication/multi-factor-auth.md",
+      "sha256": "b5a058a271e2492c08537e6219d92c8c15165aebd611e719c16fb0d35f0c517b"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/authentication/multi-factor-auth.md",
+      "sha256": "ecde8445547dd061e68a5dad8a8d6105420d4df53025f402b6d4e688b6217187"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFnivOuko"
+}

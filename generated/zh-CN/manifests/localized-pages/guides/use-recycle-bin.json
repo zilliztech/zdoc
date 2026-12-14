@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "use-recycle-bin",
+  "page_url": "tutorials/management/organizations/use-recycle-bin",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-recycle-bin/.baseline.json",
+        "sha256": "69f8beac280078598259e3b21600b7929e43296c06bb69407d1398f481f4e55a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-recycle-bin/page.yaml",
+        "sha256": "28938d5cdd067df3c9d70c0df881f2c21b907dbf9dcbaef6a2fb88dff6dc2991"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/use-recycle-bin/source.md",
+        "sha256": "cddb65973d75728ce649f3a35c83fabe53069cb2d7c64e24d400fc662b5f4682"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "4a292c0a7c495e971f1f9a65cdec4049e63eaadd07921d70e0217b65e0cb3239",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/organizations/use-recycle-bin.md",
+    "sha256": "12775c2c8a5ff76ffc3706e5d44fba80d46af2ee1f5dd93077dd60c352d1a84f"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/organizations/use-recycle-bin.md",
+      "sha256": "12775c2c8a5ff76ffc3706e5d44fba80d46af2ee1f5dd93077dd60c352d1a84f"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/organizations/use-recycle-bin.md",
+      "sha256": "08af252da27d4a720bead004f87120dfc6d133399bc7d974d9b5c4a17753a962"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSEOSy8Ltr"
+}

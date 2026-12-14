@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中，当您启用审计日志功能时，系统会部署日志服务。日志的采集、处理与转发过程会消耗额外的系统资源，因此会产生相应的费用。 | Cloud"
 type: origin
-token: HrONwUQ4riQnbgkZGY0ceLp9nUg
-sidebar_position: 7
+token: zh-audit-log-cost
+sidebar_position: 141
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/audit-log-cost/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 审计日志费用
 
@@ -108,4 +106,3 @@ import Admonition from '@theme/Admonition';
 
 1. **费用是否会因日志量不同而变化？**
  不会。审计日志 CU 费用仅与 Query CU 总数和运行时长相关，与日志量无关。
-

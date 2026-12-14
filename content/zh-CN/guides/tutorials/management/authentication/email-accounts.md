@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 注册账户后，您可对账户信息进行管理。您可以编辑账号设置以及删除账号。 | Cloud"
 type: origin
-token: SVnkw5IkNiOfALkijr1cw91vn3L
-sidebar_position: 1
+token: zh-email-accounts
+sidebar_position: 106
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/email-accounts/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 邮箱账号
@@ -46,7 +45,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ![update_email_address_cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/updateemailaddresscn.png "update_email_address_cn")
 
-<Procedures>  
+<Procedures>
 
 1. 进入 **账号设置**，点击 **邮箱地址** 旁的 **修改**。
 
@@ -66,7 +65,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ![update_mobile_phone_number_cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/updatemobilephonenumbercn.png "update_mobile_phone_number_cn")
 
-<Procedures>  
+<Procedures>
 
 1. 进入 **账号设置**，点击 **手机号码** 旁的 **修改**。
 
@@ -86,7 +85,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ![change_password_cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/changepasswordcn.png "change_password_cn")
 
-<Procedures>  
+<Procedures>
 
 1. 进入 **账号设置**，点击 **密码** 旁的 **更改密码**。
 
@@ -146,5 +145,4 @@ import Procedures from '@site/src/components/Procedures';
 
 - [管理组织设置](./organization-settings)
 
-- [查看事件](./view-activities) 
-
+- [查看事件](./view-activities)

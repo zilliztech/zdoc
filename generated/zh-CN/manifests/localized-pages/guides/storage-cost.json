@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "storage-cost",
+  "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/storage-cost/.baseline.json",
+        "sha256": "f6299377201eb7d53b40685a2480a240bb23e90a0a5bcab7c9f09d1118d0d244"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/storage-cost/page.yaml",
+        "sha256": "82af46c7b1243ff814929d6c3a148bbf583100ad8b3c7a6b1f038dc504ed8cc0"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/storage-cost/source.md",
+        "sha256": "2d8324059480b2fe62e6ae02ae0b71aa63d07f330badccb312c23f80f083e130"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "a328bfca23531ab0a56efe791211490e73089d60a4fc876b06cee50bdc3e83a0",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
+    "sha256": "79ac1d068d7b7824cbbc6f90ca4fe2cf2ef29bf871277ab298abf18f20c70109"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
+      "sha256": "79ac1d068d7b7824cbbc6f90ca4fe2cf2ef29bf871277ab298abf18f20c70109"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFGZPDQQZ"
+}

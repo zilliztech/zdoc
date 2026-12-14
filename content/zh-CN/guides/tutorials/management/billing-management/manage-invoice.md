@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "一般情况下，现金充值到账后，Zilliz Cloud 会自动发起开票申请，您无需手动申请。如果您已与 Zilliz Cloud 签订合同，且合同中约定了账期，则继续按原有流程手动申请开票。通过云市场结算的费用，由对应云市场开具发票。 | Cloud"
 type: origin
-token: VtUpwheHgiB0E2kZIRIcyW3Nnth
-sidebar_position: 6
+token: zh-manage-invoice
+sidebar_position: 127
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-invoice/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 开具发票
@@ -280,4 +279,3 @@ import Procedures from '@site/src/components/Procedures';
 - **退款后是否需要红冲？**
 
     退款退回组织现金余额时，不红冲，也不开新票。已开票资金退回银行账户时，按退款金额处理对应发票红冲。详情请参考[退款与发票调整](./manage-invoice#refund-and-invoicing-adjustment)。
-

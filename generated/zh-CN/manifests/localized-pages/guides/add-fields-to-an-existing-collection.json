@@ -5,8 +5,8 @@
   "page": "add-fields-to-an-existing-collection",
   "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/add-fields-to-an-existing-collection/.baseline.json",
-        "sha256": "419caf1a39d68803d43e191e3d4e88ffa96f1c1c427321f8393927508a122898"
+        "sha256": "97f3ec17d4d5ec38d9b9cb3a236b8e8b16907503f5f017e6a10d162b71e16023"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/add-fields-to-an-existing-collection/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/add-fields-to-an-existing-collection/source.md",
-        "sha256": "c625d449f50015de5c2e0f71516c9869bed1c54a8c226d60d80102dafab0f8ee"
+        "sha256": "b691b6f3a3457345da144f86a5b8a46ac502f6f2da9edc2175f41b5f5fc3d115"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-    "sha256": "6d78de4224a81ea003128ce694f3d29dfbb5cde810a44629d7d91ef378f72614"
+    "sha256": "a15d69a5ffaee4a0d69bde67766d48e655f1465e206ead9aadfa69e64431d481"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49299178836",
   "reference_record_id": "recvmzOUWSRZkp"
 }

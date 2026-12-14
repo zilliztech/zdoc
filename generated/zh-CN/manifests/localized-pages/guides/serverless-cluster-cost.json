@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "serverless-cluster-cost",
+  "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/serverless-cluster-cost/.baseline.json",
+        "sha256": "5acb2765a3cbb23ea7d2b72be67d780f5e81c47a42971cdebf9502778c5df943"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/serverless-cluster-cost/page.yaml",
+        "sha256": "b3a8ead5063a3d8e6e94d12d2ab269d26321bf502144fce76d5e312f466380ec"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/serverless-cluster-cost/source.md",
+        "sha256": "9978bc6fb8dd587df0fa488c78a494274cbfe368535be36b575447a56207771e"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "fe088de03fd362bbd815793fa212dad73a688cba6eb1984e1f4ae7bfce524a53",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md",
+    "sha256": "b7f245defe3d339f1f7819043c6f0701b3520fd287624c2ffdaa876f7c3b2368"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md",
+      "sha256": "b7f245defe3d339f1f7819043c6f0701b3520fd287624c2ffdaa876f7c3b2368"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFGj3wr0l"
+}

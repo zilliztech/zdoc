@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "email-accounts",
+  "page_url": "tutorials/management/authentication/email-accounts",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/email-accounts/.baseline.json",
+        "sha256": "0c8c8e87f7b191c6af899646c32395948b258982d7de86e0c4fc6a3918f818ff"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/email-accounts/page.yaml",
+        "sha256": "0539cbaea28cd89f8cded4c4007586dace0e0cea7652d4a5fbcf2bc5a314e7f5"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/email-accounts/source.md",
+        "sha256": "03424b848760cf9cd46a54b297b31f6ff8bcfc4ac8edf83518eb890f9d5984f9"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "086ecae3de9c98cb6cff2499b64ab47e9710fb11c7c827f02bd0d6ae13291f04",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/authentication/email-accounts.md",
+    "sha256": "5a0c2b09f1a2fc710bf40b0d4f12fb3bbf0ec3319c15b2e4b341744073e259cc"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/authentication/email-accounts.md",
+      "sha256": "5a0c2b09f1a2fc710bf40b0d4f12fb3bbf0ec3319c15b2e4b341744073e259cc"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/authentication/email-accounts.md",
+      "sha256": "18f43be578988ff55e9cb7ee657673ed140ea3bde69dea3edf4874b56f49db49"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFlC3VdDF"
+}

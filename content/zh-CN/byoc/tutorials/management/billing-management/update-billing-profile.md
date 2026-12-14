@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "账单接收信息包含用于接收账单和发票的联系人信息和地址。请及时更新账单接收信息。 | BYOC"
 type: origin
-token: YJNZwKdCTia9L7k5o93cdAUynOg
-sidebar_position: 4
+token: zh-update-billing-profile
+sidebar_position: 125
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/update-billing-profile/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 更新账单接收信息
@@ -49,4 +48,3 @@ import Procedures from '@site/src/components/Procedures';
 账单信息更新后，后续发票将使用新的账单信息。
 
 已开具的发票不会更改。如果您需要更新已有发票上的信息，请联系 Zilliz 财务团队：finance@zilliz.com。
-

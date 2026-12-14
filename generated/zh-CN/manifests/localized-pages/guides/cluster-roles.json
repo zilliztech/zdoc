@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "cluster-roles",
+  "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cluster-roles/.baseline.json",
+        "sha256": "8657a86d1a13d72fd1ed8f787a7fe0e9c92be6f8e36d7c016edf7c7bf68addc7"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cluster-roles/page.yaml",
+        "sha256": "1f85ba8e6597d186c2df9b3fb4ad999e60c86cb482025595199e497766bcaad3"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cluster-roles/source.md",
+        "sha256": "604d40a4cbb38e54ff200e6743e9077600caf8994d39f986123e0d8680a71d1f"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "64f57b312a9b5d663e63b230f7f93d1abe260e74efcfb371c42e919db00c2c15",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
+    "sha256": "223fd901c8772b0f5b0bd5b581e81170e609f990a2cdd21c015f3c2fb9f72d9e"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
+      "sha256": "223fd901c8772b0f5b0bd5b581e81170e609f990a2cdd21c015f3c2fb9f72d9e"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
+      "sha256": "57512d4dc9ac0360c9bbe5d6a1267c8c4b888029af4e65e2484366beebf8aa47"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFk0RRqRN"
+}

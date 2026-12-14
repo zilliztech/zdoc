@@ -38,4 +38,4 @@ displayed_sidebar: default
 
 ### 为何我被自动登出了？\{#why-was-i-signed-out-of-the-zilliz-cloud-console}
 
-出于安全考虑，您的 Zilliz Cloud 控制台会话将在闲置 6 小时后过期。如果会话过期，请重新登录以继续使用控制台。更多详情，可参考[控制台会话](./email-accounts#console-session)。
+出于安全考虑，您的 Zilliz Cloud 控制台会话将在闲置 6 小时后过期。如果会话过期，请重新登录以继续使用控制台。更多详情，可参考[控制台会话](./email-accounts)。

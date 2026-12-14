@@ -164,7 +164,7 @@ Zilliz Cloud 现已登录阿里云云市场。本章主要介绍如何在阿里�
 
     1. 如需更新组织已绑定的云市场订阅，请先[解绑](./aliyun-marketplace#unsubscribe-alibaba-marketplace)订阅，再重新绑定新的云市场订阅。
 
-    1. 如果您需要多个组织，每个分别绑定不同的云市场订阅，您可以[提交工单](http://support.zilliz.com.cn)开通多组织功能。开通后，您可以自行[创建组织](./organization-settings#create-an-organization)。
+    1. 如果您需要多个组织，每个分别绑定不同的云市场订阅，您可以[提交工单](http://support.zilliz.com.cn)开通多组织功能。开通后，您可以自行[创建组织](./organization-settings)。
 
 1. **组织列表中无组织**
 
@@ -174,7 +174,7 @@ Zilliz Cloud 现已登录阿里云云市场。本章主要介绍如何在阿里�
 
     这种情况下，您可以：
 
-    1. [提交工单](http://support.zilliz.com.cn)开通多组织功能。开通后，您可以自行[创建组织](./organization-settings#create-an-organization)。
+    1. [提交工单](http://support.zilliz.com.cn)开通多组织功能。开通后，您可以自行[创建组织](./organization-settings)。
 
     1. 等待其他用户向您[发送组织邀请](./manage-platform-users#invite-organization-users)，并将您设置为组织管理员。
 

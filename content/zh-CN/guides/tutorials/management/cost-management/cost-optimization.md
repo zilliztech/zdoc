@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "向量数据库正在成为 AI 应用的核心基础设施。随着数据规模增长和查询量攀升，成本控制变得至关重要。本文从部署选型、索引调优、弹性伸缩、折扣获取和账单分析五个维度，系统梳理 Zilliz Cloud 的成本优化策略。 | Cloud"
 type: origin
-token: ObcZwiYelidyeTk8HGaclpWTnFe
-sidebar_position: 3
+token: zh-cost-optimization
+sidebar_position: 143
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cost-optimization/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 成本优化
 

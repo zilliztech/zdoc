@@ -66,53 +66,49 @@ Zilliz Cloud 会通过强一致性查询获取已有 Entity，将您提供的字
 
 在使用合并功能之前，您应该考虑以下几个特别注意事项。以下情况假设您有一个 Collection，其中包含两个标量字段，分别名为`标题`和`问题`，以及一个主键`id`和一个名为`向量`的向量字段。
 
-- **更新插入字段，允许为空已启用。**
+- **对启用了** `nullable` **的字段执行 Upsert。**
 
-    假设 `issue` 字段可以为空。当您更新插入这些字段时，请注意：
+    假设 `issue` 字段可以为空。当您 upsert 这些字段时，请注意：
 
-    - 如果您在 `upsert` 请求中省略 `issue` 字段并禁用 `partial_update`，则 `issue` 字段将更新为 `null`，而不是保留其原始值。
+    - 如果您在 `upsert` 请求中省略 `issue` 字段并禁用 `partial_update`，`issue` 字段将更新为 `null`，而不是保留其原始值。
 
     - 要保留 `issue` 字段的原始值，您需要启用 `partial_update` 并省略 `issue` 字段，或者在 `upsert` 请求中包含带有其原始值的 `issue` 字段。
 
-- **在 Dynamic Field 中更新插入键**。
+- **在 Dynamic Field 中 upsert 键。**
 
-    假设您已在示例 Collection 中启用 Dynamic Field，并且 Entity Dynamic Field中的键值对类似于`{"author": "John", "year": 2020, "tags": ["fiction"]}`。
+    假设您已在示例 Collection 中启用 Dynamic Field，并且某个 Entity 的 Dynamic Field 中的键值对类似于 `{"author": "John", "year": 2020, "tags": ["fiction"]}`。
 
-    当你使用键（如 `author`、`year` 或 `tags`）更新插入 Entity，或添加其他键时，请注意：
+    当您使用诸如 `author`、`year` 或 `tags` 等键 upsert 该 Entity，或添加其他键时，请注意：
 
-    - 如果在禁用 `partial_update` 的情况下进行 `upsert` 操作，默认行为是**覆盖**。这意味着 Dynamic Field 的值将被请求中包含的所有非模式定义字段及其值覆盖。
+    - 如果在禁用 `partial_update` 的情况下进行 upsert，默认行为是**覆盖**。这意味着 Dynamic Field 的值将被请求中包含的所有非 Schema 定义的字段及其值覆盖。
 
-        例如，如果请求中包含的数据是`{"author": "Jane", "genre": "fantasy"}`，则目标 Entity Dynamic Field中的键值对将更新为该数据。
+        例如，如果请求中包含的数据是 `{"author": "Jane", "genre": "fantasy"}`，则目标 Entity 的 Dynamic Field 中的键值对将更新为该数据。
 
-    - 如果在启用`partial_update`的情况下进行插入或更新操作，默认行为是**合并**。这意味着Dynamic Field的值将与请求中包含的所有非模式定义字段及其值进行合并。
+    - 如果在启用 `partial_update` 的情况下进行 upsert，默认行为是**合并**。这意味着 Dynamic Field 的值将与请求中包含的所有非 Schema 定义的字段及其值合并。
 
-        例如，如果请求中包含的数据是`{"author": "John", "year": 2020, "tags": ["fiction"]}`，则目标 Entity Dynamic Field 中的键值对在插入更新后将变为`{"author": "Jane", "year": 2020, "tags": ["fiction"], "genre": "fantasy"}`。
+        例如，如果请求中包含的数据是 `{"author": "John", "year": 2020, "tags": ["fiction"]}`，则在 upsert 之后，目标 Entity 的 Dynamic Field 中的键值对将变为 `{"author": "John", "year": 2020, "tags": ["fiction"], "genre": "fantasy"}`。
 
-- **更新插入一个 JSON 字段。**
+- **Upsert JSON 字段。**
 
-    假设示例 Collection 有一个名为 `extras` 的 JSON 字段，并且 Entity 的这个 JSON 字段中的键值对类似于`{"author": "John", "year": 2020, "tags": ["fiction"]}`。
+    假设示例 Collection 中有一个由 Schema 定义的、名为 `extras` 的 JSON 字段，并且某个 Entity 的该 JSON 字段中的键值对类似于 `{"author": "John", "year": 2020, "tags": ["fiction"]}`。
 
-    当您使用修改后的JSON数据更新 Entity 的 `extras` 字段时，请注意：
-
-    - 如果在禁用 `partial_update` 的情况下进行插入或更新操作，默认行为是**覆盖**。这意味着请求中包含的JSON字段的值将覆盖目标 Entity 的 JSON 字段的原始值。
-
-        例如，如果请求中包含的数据是`{extras: {"author": "Jane", "genre": "fantasy"}}`，则目标Entity 的 `extras` 字段中的键值对将更新为`{"author": "Jane", "genre": "fantasy"}`。
-
-    - 如果在启用 `partial_update` 的情况下进行 `upsert` 操作，默认行为是**合并**。这意味着请求中包含的JSON 字段的值将与目标 Entity 的 JSON 字段的原始值合并。
-
-        例如，如果请求中包含的数据是`{extras: {"author": "Jane", "genre": "fantasy"}}`，则更新后目标 Entity 的`extras`字段中的键值对将变为`{"author": "Jane", "year": 2020, "tags": ["fiction"], "genre": "fantasy"}`。
+    当您使用修改后的 JSON 数据对某个 Entity 的 `extras` 字段执行 upsert 时，请注意，该 JSON 字段会被视为一个整体，您无法选择性地更新其中的单个键。换言之，该 JSON 字段**不支持**在**合并**模式下执行 upsert。
 
 - **Upsert** `ARRAY` **字段。**
 
-    默认情况下，`ARRAY` 字段在合并模式下遵循 **REPLACE** 语义：请求中携带的值会完整覆盖现有数组。如需进行更细粒度的更新，Zilliz Cloud 还支持两个操作符：
+    默认情况下，`ARRAY` 字段在合并模式下遵循 **REPLACE** 语义：请求中携带的值会覆盖现有数组。如需进行更细粒度的更新，Zilliz Cloud 还支持两个操作符：
 
-    - `ARRAY_APPEND` 将请求载荷中的元素追加到现有数组中。
+    - `ARRAY_APPEND` 会将请求载荷中的元素追加到现有数组中。
 
-    - `ARRAY_REMOVE` 从现有数组中移除与请求载荷中的值匹配的所有元素。
+    - `ARRAY_REMOVE` 会从现有数组中移除与请求载荷中的值匹配的所有元素。
 
-    使用任一操作符都会隐式启用部分更新语义；您无需额外将 `partial_update` 设置为 `True`。有关操作符语法、支持的元素类型和其他限制，请参阅[使用部分更新操作符对 ARRAY 字段执行 Upsert](./upsert-entities#upsert-array-fields-with-partial-update-operators)。
+    有关操作符语法、支持的元素类型及其他限制，请参阅[在合并模式下 Upsert ARRAY 字段](./upsert-entities#upsert-array-fields-in-merge-mode)。
 
-- <strong>Upsert StructArray 字段。</strong>对 StructArray 字段执行 upsert 会覆盖该字段的字段值。为此，您需要提供一个字典列表，其中包含 Struct schema 中定义的所有子字段，即使在合并模式下执行 upsert 也是如此。您可以省略 element-nullable 子字段；Zilliz Cloud 会在该 Struct 元素中为其存储 null。包含 StructArray 字段的 Collection 暂不支持在湖检索型上执行 upsert，bulk import 是唯一的 StructArray 数据写入路径。详情请参阅「在合并模式下 Upsert StructArray 字段」一节。
+- **Upsert StructArray 字段。**
+
+    对 Entity 中的 StructArray 字段执行 upsert 会覆盖该字段的值。为此，您需要提供一个字典列表，其中每个字典都包含 Struct Schema 中定义的所有子字段，即使在合并模式下执行 upsert 也是如此。在兼容 Milvus v3.0.x 的 Dedicated 集群上，您可以省略元素可为空的子字段；Zilliz Cloud 会在相应 Struct 元素中为其存储 null。对于包含 StructArray 字段的 Collection，On-Demand 集群目前尚不支持执行 upsert，bulk import 是写入 StructArray 数据的唯一路径。
+
+    有关详情，请参阅[在合并模式下 Upsert StructArray 字段](./upsert-entities#upsert-structarray-field-in-merge-mode)。
 
 ### 限制与约束\{#limits-and-restrictions}
 

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "view-invoice",
+  "page_url": "tutorials/management/billing-management/view-invoice",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/view-invoice/.baseline.json",
+        "sha256": "6170f7ca7f8e1690528738b20b13597c57f43194c1f6f51381b3c09d67fd5f6d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/view-invoice/page.yaml",
+        "sha256": "1867eefe9e5a42827b4e2071ceff7cfacb40df9ff64a2937de358c6ab2208c29"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/view-invoice/source.md",
+        "sha256": "e72cde6e7bad6826b9874c9644d1d503931139efaf0d3664c87cd98e6404a793"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "e9f3e5fb1981b2a6892c3c671df872c2d0068ec461981a560d8f9aea27bd6985",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/billing-management/view-invoice.md",
+    "sha256": "894bb271b43386af0e94ebd2dea6ff071fc20d3302e64e0a2e0a6b075b7bd8dd"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/billing-management/view-invoice.md",
+      "sha256": "894bb271b43386af0e94ebd2dea6ff071fc20d3302e64e0a2e0a6b075b7bd8dd"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/billing-management/view-invoice.md",
+      "sha256": "102a94dba7935af6ce08bbf630c73931d09958b2e7b1be9680674cce518b4131"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFAPhusFb"
+}

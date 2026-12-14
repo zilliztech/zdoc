@@ -9,17 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中，项目位于组织和集群层级之间，用于分组集群、Volume 和相关资源。同一项目下所有资源都部署在同一云地域中。 | Cloud"
 type: origin
-token: KHwEwoWy3iSRO1kTpIjc21jNnsb
-sidebar_position: 1
+token: zh-manage-projects
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-projects/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 项目管理
@@ -110,7 +107,7 @@ import Procedures from '@site/src/components/Procedures';
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
          --url "${BASE_URL}/v2/projects/proj-a0195d6acacaf2bb985173/regions" \
          --header "Authorization: Bearer ${TOKEN}" \
@@ -166,14 +163,14 @@ import Procedures from '@site/src/components/Procedures';
     {
       "code": 0,
       "data": ["ali-cn-hangzhou"]
-    } 
+    }
     ```
 
 - **通过 Web 控制台**
 
     ![AreXwfoJvhIFcYbYbhHcxbVCnRc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/AreXwfoJvhIFcYbYbhHcxbVCnRc.png)
 
-    <Procedures>  
+    <Procedures>
 
     1. 进入目标组织，在左侧导航栏中点击 **项目**。
 
@@ -195,7 +192,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/projects" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -229,7 +226,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ![XJTIwuEapharu1bRUmCcICTsnEo](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/XJTIwuEapharu1bRUmCcICTsnEo.png)
 
-    <Procedures>  
+    <Procedures>
 
     1. 切换至目标组织。
 
@@ -248,7 +245,7 @@ import Procedures from '@site/src/components/Procedures';
     ```bash
     export TOKEN="YOUR_API_KEY"
     export projectId="proj-xx"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/projects/${projectId}" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -287,7 +284,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmhiwsw4r607mfati5u089sae" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标组织的 **项目** 页面，找到目标项目。
 
@@ -309,7 +306,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmhiwxmer60exfati32g2fbdi" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标组织的 **项目** 页面，找到目标项目。
 
@@ -323,5 +320,5 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 常见问题\{#faq}
 
-**能否降级项目版本？**                                                                                              暂不支持直接降级。如需切换至更低版本，请创建一个新项目并选择所需的版本，然后将数据[迁移](./offline-migration)至该项目。 
+**能否降级项目版本？**                                                                                              暂不支持直接降级。如需切换至更低版本，请创建一个新项目并选择所需的版本，然后将数据[迁移](./offline-migration)至该项目。
 

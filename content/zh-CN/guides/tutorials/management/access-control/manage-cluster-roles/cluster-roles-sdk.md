@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "集群角色定义了用户在集群内的权限。具体而言，集群角色控制集群用户在集群、Database 和 Collection 层级的权限。 | Cloud"
 type: origin
-token: IrLSwdkWWiSeshkNHfVcYhIjnHy
-sidebar_position: 2
+token: zh-cluster-roles-sdk
+sidebar_position: 90
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cluster-roles-sdk/source.md"
 displayed_sidebar: default
 
 ---
@@ -213,7 +214,7 @@ curl --request POST \
 -d '{
     "roleName": "role_a",
     "description": "a cluster read only role"
-}' 
+}'
 ```
 
 </TabItem>
@@ -307,7 +308,7 @@ curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/roles/list" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
--d '{}' 
+-d '{}'
 ```
 
 </TabItem>
@@ -517,7 +518,7 @@ curl --request POST \
     "privilege": "ClusterReadOnly",
     "collectionName": "*",
     "dbName":"*"
-}' 
+}'
 ```
 
 </TabItem>
@@ -665,7 +666,7 @@ curl --request POST \
 --header "Content-Type: application/json" \
 -d '{
     "roleName": "role_a"
-}' 
+}'
 ```
 
 </TabItem>
@@ -867,7 +868,7 @@ curl --request POST \
     "privilege": "ClusterReadOnly",
     "collectionName": "*",
     "dbName":"*"
-}' 
+}'
 ```
 
 </TabItem>
@@ -968,7 +969,7 @@ curl --request POST \
 --header "Content-Type: application/json" \
 -d '{
     "roleName": "role_a"
-}' 
+}'
 ```
 
 </TabItem>
@@ -1060,7 +1061,7 @@ curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/roles/list" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
--d '{}' 
+-d '{}'
 ```
 
 </TabItem>
@@ -1071,4 +1072,3 @@ curl --request POST \
 ```bash
 ['admin']
 ```
-

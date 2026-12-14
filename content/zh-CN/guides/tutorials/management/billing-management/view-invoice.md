@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 按月度出账单，您可以根据账单数据与 Zilliz Cloud 进行实际结算。 | Cloud"
 type: origin
-token: NhbHwPiL2i4KWskrcO4cDrSNnzh
-sidebar_position: 5
+token: zh-view-invoice
+sidebar_position: 126
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/view-invoice/source.md"
 displayed_sidebar: default
 
 ---
@@ -18,7 +19,6 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 了解账单
@@ -199,7 +199,7 @@ curl --request GET \
 --url "https://api.cloud.zilliz.com.cn/v2/invoices" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json"
-      
+
 # {
 #     "code": 0,
 #     "data": {
@@ -273,7 +273,7 @@ curl --request GET \
 --url "https://api.cloud.zilliz.com.cn/v2/invoices/${INVOICE_ID}" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json"
-      
+
 # {
 #     "code": 0,
 #     "data": {
@@ -331,7 +331,7 @@ API 返回的结果中，所有金额单位为分。
 
 ![pay-invoice-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/pay-invoice-cn.png "pay-invoice-cn")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标组织，在左侧导航栏中点击 **账单**。
 

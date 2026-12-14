@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "cost-optimization",
+  "page_url": "tutorials/management/cost-management/cost-optimization",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cost-optimization/.baseline.json",
+        "sha256": "8c090951d45cb16905d0f6ae0c033df1e433e171f6e063b922b7749c33435c52"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cost-optimization/page.yaml",
+        "sha256": "ade3d21e15cca62d5d84e667f83cd23b188ee4d5403be9d510cf2eef83355e03"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cost-optimization/source.md",
+        "sha256": "7c44d7fd63261084c93a684047853e7345c7e32569820dfe7dbf291cadf6f8cf"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "9f2babbcd69b7699ec200e3471f07c520f48630f318d518c2d71747b0509f190",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/cost-management/cost-optimization.md",
+    "sha256": "3ecdff2e5c0f9ae3ff05ea6e4b05338e4619f45d52de9e261b7d960e3eb11a26"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/cost-management/cost-optimization.md",
+      "sha256": "3ecdff2e5c0f9ae3ff05ea6e4b05338e4619f45d52de9e261b7d960e3eb11a26"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFKabl6E9"
+}

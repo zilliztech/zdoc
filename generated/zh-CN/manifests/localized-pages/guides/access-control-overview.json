@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "access-control-overview",
+  "page_url": "tutorials/management/access-control/access-control-overview",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/access-control-overview/.baseline.json",
+        "sha256": "f299a961b8f16eda2088568870060511659f14457ec0b287b346598f5fa89f2d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/access-control-overview/page.yaml",
+        "sha256": "046f6e30197a74635fbb1853db5fa723420721f0f7f141428faa2eb1c04cae85"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/access-control-overview/source.md",
+        "sha256": "12b8a23674ea1b3c2df307bfefa20c10c905b224d92e14f246ec78165c24d8cd"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "d8b95fad666e04ebbafaa4705e580e86e0a3c9e99f990f02e58f6f602ed4af68",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/access-control/access-control-overview.md",
+    "sha256": "33207d46c1bded584f6460ade3bfbdf77a65b561ebc053d35c4e18c80bd06b7d"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/access-control/access-control-overview.md",
+      "sha256": "33207d46c1bded584f6460ade3bfbdf77a65b561ebc053d35c4e18c80bd06b7d"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/access-control/access-control-overview.md",
+      "sha256": "d05114012a706cf8a3a97ea4e8fc67974d7dba566dd87bc93b8e7ad48b5dbe00"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFiko38Pn"
+}

@@ -1,5 +1,5 @@
 ---
-title: "修改外部 Collection Schema | Cloud"
+title: "修改 External Collection Schema | Cloud"
 slug: /alter-external-collection-schema
 sidebar_label: "修改外部 Collection Schema"
 beta: FALSE
@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "创建外部 Collection 后，外部数据源通常还会继续演进。例如，已经存储 Embedding 的 Lakehouse 表之后可能会新增 score、category 或 timestamp 等标量字段，而你可能希望在查询结果中返回这些字段，或在过滤表达式中使用它们。 | Cloud"
+description: "创建 External Collection 后，外部数据源通常还会继续演进。例如，已经存储 Embedding 的 Lakehouse 表之后可能会新增 score、category 或 timestamp 等标量字段，而你可能希望在查询结果中返回这些字段，或在过滤表达式中使用它们。 | Cloud"
 type: origin
 token: zh-alter-external-collection-schema
 sidebar_position: 99
@@ -19,27 +19,27 @@ displayed_sidebar: default
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# 修改外部 Collection Schema
+# 修改 External Collection Schema
 
-创建外部 Collection 后，外部数据源通常还会继续演进。例如，已经存储 Embedding 的 Lakehouse 表之后可能会新增 score、category 或 timestamp 等标量字段，而你可能希望在查询结果中返回这些字段，或在过滤表达式中使用它们。
+创建 External Collection 后，外部数据源通常还会继续演进。例如，已经存储 Embedding 的 Lakehouse 表之后可能会新增 score、category 或 timestamp 等标量字段，而你可能希望在查询结果中返回这些字段，或在过滤表达式中使用它们。
 
-无需重新创建外部 Collection，也无需将源数据复制到 Zilliz Cloud。你可以添加一个 Zilliz Cloud 字段，并将其映射到外部数据源中已有的字段。添加字段后，刷新外部 Collection，即可在查询和搜索中使用新字段。
+无需重新创建 External Collection，也无需将源数据复制到 Zilliz Cloud。你可以添加一个 Zilliz Cloud 字段，并将其映射到外部数据源中已有的字段。添加字段后，刷新 External Collection，即可在查询和搜索中使用新字段。
 
 ## 限制\{#limits}
 
-- 外部 Collection 目前支持在创建后添加字段。其他 Schema 修改（例如删除字段、重命名字段、更改字段数据类型、更改向量维度或重新映射 `external_field`）均不受支持。
+- External Collection 目前支持在创建后添加字段。其他 Schema 修改（例如删除字段、重命名字段、更改字段数据类型、更改向量维度或重新映射 `external_field`）均不受支持。
 
 - 只能添加外部数据源中已经存在的字段。此操作会将现有外部字段映射到 Zilliz Cloud 字段，不会在外部数据源中创建新字段，也不会回填源数据。
 
-- 不支持向现有外部 Collection 添加 `SPARSE_FLOAT_VECTOR` 字段。
+- 不支持向现有 External Collection 添加 `SPARSE_FLOAT_VECTOR` 字段。
 
-- 不支持向现有外部 Collection 添加 StructArray 字段。如果外部 Collection 需要 StructArray 字段，请在创建 Collection 时在 Collection Schema 中定义该字段。
+- 不支持向现有 External Collection 添加 StructArray 字段。如果 External Collection 需要 StructArray 字段，请在创建 Collection 时在 Collection Schema 中定义该字段。
 
 ## 添加字段\{#add-a-field}
 
-向外部 Collection 添加字段之前，请确认该字段已经存在于外部数据源中。然后调用 `add_collection_field()`，将 `external_field` 设置为外部数据源中的字段名称，以便在 Zilliz Cloud 中公开该字段。将 `data_type` 设置为与外部数据源中该字段匹配的 Zilliz Cloud 数据类型。例如，如果映射字段存储双精度值，请使用 `DataType.DOUBLE`。
+向 External Collection 添加字段之前，请确认该字段已经存在于外部数据源中。然后调用 `add_collection_field()`，将 `external_field` 设置为外部数据源中的字段名称，以便在 Zilliz Cloud 中公开该字段。将 `data_type` 设置为与外部数据源中该字段匹配的 Zilliz Cloud 数据类型。例如，如果映射字段存储双精度值，请使用 `DataType.DOUBLE`。
 
-与托管 Collection 不同，刷新外部 Collection 后，新增字段的值会从外部数据源中读取。
+与 Managed Collection 不同，刷新 External Collection 后，新增字段的值会从外部数据源中读取。
 
 ### 添加标量字段\{#add-a-scalar-field}
 
@@ -283,7 +283,7 @@ await client.addCollectionField({
 </TabItem>
 </Tabs>
 
-如果计划在新增的向量字段上执行向量搜索，请在刷新外部 Collection 之前为该字段创建索引。
+如果计划在新增的向量字段上执行向量搜索，请在刷新 External Collection 之前为该字段创建索引。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -476,9 +476,9 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## 刷新外部 Collection\{#refresh-the-external-collection}
+## 刷新 External Collection\{#refresh-the-external-collection}
 
-修改外部 Collection Schema 后，请刷新外部 Collection，使 Zilliz Cloud 更新外部 Collection 的元数据，并让 Schema 修改在查询、搜索和过滤结果中生效。
+修改 External Collection Schema 后，请刷新 External Collection，使 Zilliz Cloud 更新 External Collection 的元数据，并让 Schema 修改在查询、搜索和过滤结果中生效。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

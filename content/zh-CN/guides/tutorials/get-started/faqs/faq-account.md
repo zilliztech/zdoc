@@ -32,11 +32,11 @@ displayed_sidebar: default
 
 ### 如何修改账号电子邮箱？\{#how-can-i-change-my-account-email-address}
 
-如需修改账号邮箱，请参考[邮箱账号](./email-accounts#update-account-email-address)。
+如需修改账号邮箱，请参考[邮箱账号](./email-accounts)。
 
 ### 如何删除账号？\{#how-to-delete-my-account}
 
-如需删除账号，请参见[邮箱账号](./email-accounts#delete-your-account)。
+如需删除账号，请参见[邮箱账号](./email-accounts)。
 
 ### 我的帐号为什么被锁定了？如何解锁账号？\{#why-is-my-account-locked-and-how-to-unlock-it}
 

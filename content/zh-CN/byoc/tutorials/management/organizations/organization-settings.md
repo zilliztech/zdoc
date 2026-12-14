@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "组织管理员具备管理组织设置的权限。 | BYOC"
 type: origin
-token: AkYpwsObJihszLkXBz6ca0XDnOc
+token: zh-organization-settings
 sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/organization-settings/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 组织设置
@@ -44,7 +42,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ![XQCpw5364hU7Sfb4D0JcDmDJnpc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/XQCpw5364hU7Sfb4D0JcDmDJnpc.png)
 
-<Procedures>  
+<Procedures>
 
 1. 进入组织列表页面。
 
@@ -68,7 +66,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ![timezone-settings](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/timezone-settings.png "timezone-settings")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标组织，在左侧导航栏中点击 **系统设置**。
 
@@ -94,7 +92,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmn5e3ep53bovz3qmb2i4x0cb" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标组织，在左侧导航栏中点击 **组织设置**。
 
@@ -153,4 +151,3 @@ import Procedures from '@site/src/components/Procedures';
 </Admonition>
 
 ![delete-organization-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/delete-organization-cn.png "delete-organization-cn")
-

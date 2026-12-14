@@ -3,13 +3,19 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "38bbd38d43e9b58f58296f59bdd09d9c3f1b537da9fcd84203eba66bf888b169",
+  "effective_sha256": "257ea6bc66779bf1169bb4c98d468ea465ee5bc59bea1901bee71353cdd7a822",
   "pages": [
+    {
+      "page": "access-control-overview",
+      "page_url": "tutorials/management/access-control/access-control-overview",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/access-control-overview.json",
+      "output_sha256": "33207d46c1bded584f6460ade3bfbdf77a65b561ebc053d35c4e18c80bd06b7d"
+    },
     {
       "page": "add-fields-to-an-existing-collection",
       "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json",
-      "output_sha256": "6d78de4224a81ea003128ce694f3d29dfbb5cde810a44629d7d91ef378f72614"
+      "output_sha256": "a15d69a5ffaee4a0d69bde67766d48e655f1465e206ead9aadfa69e64431d481"
     },
     {
       "page": "alphanumonly-filter",
@@ -27,7 +33,13 @@
       "page": "alter-external-collection-schema",
       "page_url": "tutorials/development/schema/alter-external-collection-schema",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/alter-external-collection-schema.json",
-      "output_sha256": "97591c106fa74823429f58ec1184fe4cbc66dc9e21f438f461703a17c97dbef5"
+      "output_sha256": "077d395764c74b3adfe8e06ee987a3af14c71fa9a0cfb367bc5d4c7262bb6aaf"
+    },
+    {
+      "page": "analyze-cost",
+      "page_url": "tutorials/management/cost-management/analyze-cost",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
+      "output_sha256": "ef643f7307f1aa3aac8f1f0347ec87960e5b91ec78623163a5ee372f9e226d55"
     },
     {
       "page": "analyzer-overview",
@@ -58,6 +70,12 @@
       "page_url": "tutorials/development/analyzer/analyzer-filters/ascii-folding-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/ascii-folding-filter.json",
       "output_sha256": "9542583e59f4be08237ea0022585f06bad88737b11375023e8f7802b5a3ac11f"
+    },
+    {
+      "page": "audit-log-cost",
+      "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/audit-log-cost.json",
+      "output_sha256": "9b71661822e22fbd00f83a6ad30744c318d002316589ea48dd5a56e4e08e49ca"
     },
     {
       "page": "basic-filtering-operators",
@@ -96,10 +114,28 @@
       "output_sha256": "55e054423e3829de945755df5c6f4a1fc90b62b6e521bd2d899f178ffd6f12f2"
     },
     {
+      "page": "cluster-credentials",
+      "page_url": "tutorials/management/authentication/cluster-credentials",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-credentials.json",
+      "output_sha256": "df2cf5cd278829ca5b23a51872deb6ed78c04481494a6a4d05119469ad0cf68e"
+    },
+    {
       "page": "cluster-privileges",
       "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-privileges.json",
       "output_sha256": "d1a369d28f21e830edc2c5b5af51bc8e0287bf6bedd3c40d7a062c1095487af5"
+    },
+    {
+      "page": "cluster-roles",
+      "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-roles.json",
+      "output_sha256": "223fd901c8772b0f5b0bd5b581e81170e609f990a2cdd21c015f3c2fb9f72d9e"
+    },
+    {
+      "page": "cluster-roles-sdk",
+      "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-roles-sdk.json",
+      "output_sha256": "62cbba26d88567806175f1776d213bb8d22e1b43034d94eb2cecb6f45963d7fd"
     },
     {
       "page": "cnalphanumonly-filter",
@@ -120,16 +156,28 @@
       "output_sha256": "e5b9a0c5babe2a28eccf3cddaa87e96f98093d4dc38089bb0c2bbe31b390db46"
     },
     {
+      "page": "cost-optimization",
+      "page_url": "tutorials/management/cost-management/cost-optimization",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/cost-optimization.json",
+      "output_sha256": "3ecdff2e5c0f9ae3ff05ea6e4b05338e4619f45d52de9e261b7d960e3eb11a26"
+    },
+    {
       "page": "create-external-collection",
       "page_url": "tutorials/development/collection/external-collection/create-external-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json",
-      "output_sha256": "8d1a873696a128a412a9cf86e61e9c5ed1cf7f9e333845638553908c5aeb083c"
+      "output_sha256": "9add5724349cc56b73b70c9d87f99f1f3717537b206aa7ba9a15fb1d19542205"
     },
     {
       "page": "create-struct-array",
       "page_url": "tutorials/development/schema/struct-array/create-struct-array",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-struct-array.json",
       "output_sha256": "b72dbf122d0745f2af8413de5e31b7b91625199df8247f483a6aa4fc066b7c0c"
+    },
+    {
+      "page": "data-transfer-cost",
+      "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/data-transfer-cost.json",
+      "output_sha256": "6463a0aeb252b55ef153cbd2b029d69da93d0e877ca523d10ee36fe1a67ba64b"
     },
     {
       "page": "database",
@@ -148,6 +196,12 @@
       "page_url": "tutorials/development/analyzer/analyzer-filters/decompounder-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/decompounder-filter.json",
       "output_sha256": "c56fdb72a34ef1f9d441c8018c03778655de542556e884a9e3d3b7e9b2d65b17"
+    },
+    {
+      "page": "dedicated-cluster-cost",
+      "page_url": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/dedicated-cluster-cost.json",
+      "output_sha256": "47bdae7bdf438f665a28f7bc14d89f2e79a01bf293562e8e2fc4005a766c8328"
     },
     {
       "page": "default-fields",
@@ -174,6 +228,12 @@
       "output_sha256": "707758b535db97b9fff57888acde34828a782e87b6e71ee30c504d20783ee09e"
     },
     {
+      "page": "email-accounts",
+      "page_url": "tutorials/management/authentication/email-accounts",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/email-accounts.json",
+      "output_sha256": "5a0c2b09f1a2fc710bf40b0d4f12fb3bbf0ec3319c15b2e4b341744073e259cc"
+    },
+    {
       "page": "enable-dynamic-field",
       "page_url": "tutorials/development/schema/enable-dynamic-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/enable-dynamic-field.json",
@@ -190,6 +250,12 @@
       "page_url": "tutorials/development/function/reranking-functions/decay-rankers/exponential-decay",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/exponential-decay.json",
       "output_sha256": "26d6e38f5413b8c1902e941c457fe02271fcdf467d91100954fdbf78d47d3d28"
+    },
+    {
+      "page": "failed-payments-organization-recovery",
+      "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/failed-payments-organization-recovery.json",
+      "output_sha256": "0cbf40c4388a38b14f48be0e9b4f2628d1e3da544f6e127a260ef83ff5c05520"
     },
     {
       "page": "filtered-search",
@@ -237,7 +303,7 @@
       "page": "get-and-scalar-query",
       "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json",
-      "output_sha256": "1444e30cd40619e747c2710ace73192b293485a3c9ee950aacd1f66dadea4531"
+      "output_sha256": "5449bb6f4c85ac043e73692b682537d249e4319fa859263d083cfd48fe509b26"
     },
     {
       "page": "grouping-search",
@@ -312,6 +378,12 @@
       "output_sha256": "bc3dfed9eef4a86d6f02e2fbcd936172867ce945e67585683808346f92d13f45"
     },
     {
+      "page": "job-center",
+      "page_url": "tutorials/management/projects/job-center",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/job-center.json",
+      "output_sha256": "26f554b618b443c545225b25f5f6052207280621fda573c7d03c871279031764"
+    },
+    {
       "page": "json-field-overview",
       "page_url": "tutorials/development/schema/json-fields/json-field-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-field-overview.json",
@@ -334,6 +406,12 @@
       "page_url": "tutorials/development/schema/json-fields/json-shredding",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-shredding.json",
       "output_sha256": "0242a6fb40cedd5f1837775ee619ff6ec9befb0e70d356a4dec6f15d590f38f4"
+    },
+    {
+      "page": "lake-search-cost",
+      "page_url": "tutorials/management/cost-management/understand-cost/lake-search-cost",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/lake-search-cost.json",
+      "output_sha256": "38acc36dc5f1fb443c1a33d4f290e4fe61223cf005c2f60c835ef029524823c3"
     },
     {
       "page": "language-identifier-tokenizer",
@@ -378,6 +456,12 @@
       "output_sha256": "d970455931ef67229f020d44716cddccdd6289d2bb87ae94be1dc7fd67796a9e"
     },
     {
+      "page": "manage-api-keys",
+      "page_url": "tutorials/management/authentication/manage-api-keys",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-api-keys.json",
+      "output_sha256": "b3f115331685082a24e438dd7dd1c87c5a9ee51c709a753bbe0662453a4bd78d"
+    },
+    {
       "page": "manage-collections",
       "page_url": "tutorials/development/collection/manage-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-collections.json",
@@ -388,6 +472,12 @@
       "page_url": "tutorials/development/collection/manage-collections-sdks",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-collections-sdks.json",
       "output_sha256": "312177366dd5ebdcbac07855cde60a0c0761e9933de46df817960ae4bebaacc0"
+    },
+    {
+      "page": "manage-invoice",
+      "page_url": "tutorials/management/billing-management/manage-invoice",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-invoice.json",
+      "output_sha256": "9f2ad2ce2e4fd14de66de4646726837f6e67cadf1a8e3916d3d5cc3137ed2858"
     },
     {
       "page": "manage-notification-channels",
@@ -408,10 +498,28 @@
       "output_sha256": "7979bade5825321c7ded936040120457a41eb3b056eb15ed606b2088c5c1c766"
     },
     {
+      "page": "manage-platform-roles",
+      "page_url": "tutorials/management/access-control/manage-platform-roles",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-platform-roles.json",
+      "output_sha256": "231b023ec1f58b6ccf70ccd26054a970d8157df3193c617a657c94adbff40bd7"
+    },
+    {
       "page": "manage-project-alerts",
       "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-project-alerts.json",
       "output_sha256": "4d256d61c088f56940cfe39ec14b72de4dd6c14f6a3d3c85f9a89a8577c26417"
+    },
+    {
+      "page": "manage-projects",
+      "page_url": "tutorials/management/projects/manage-projects",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-projects.json",
+      "output_sha256": "1fc9adeabf3b1fb6fe72101bed22263027829600e5d5577149ea784cc38eca64"
+    },
+    {
+      "page": "manage-service-accounts",
+      "page_url": "tutorials/management/identity-management/manage-service-accounts",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-service-accounts.json",
+      "output_sha256": "c54c31419821c9eaee468a4564f9ce7a26bb5eb55cb00cda277921cf707cb741"
     },
     {
       "page": "manage-snapshots",
@@ -450,6 +558,18 @@
       "output_sha256": "c76713dad84c2f5f7a2b606f86258ce5a196ec7ed096f51f96942c46f200281b"
     },
     {
+      "page": "monitor-billing-alerts",
+      "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/monitor-billing-alerts.json",
+      "output_sha256": "e5f2ed6ca77eea40a00b8ee5045df62e96beaceb712e953616a74fc013998329"
+    },
+    {
+      "page": "multi-factor-auth",
+      "page_url": "tutorials/management/authentication/multi-factor-auth",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/multi-factor-auth.json",
+      "output_sha256": "b5a058a271e2492c08537e6219d92c8c15165aebd611e719c16fb0d35f0c517b"
+    },
+    {
       "page": "multi-language-analyzers",
       "page_url": "tutorials/development/analyzer/multi-language-analyzers",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/multi-language-analyzers.json",
@@ -459,7 +579,7 @@
       "page": "multi-tenancy",
       "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/multi-tenancy.json",
-      "output_sha256": "28dca02592f66b88b7a4e109f8b49c7ce29389c8c521a050e19fe339fe661883"
+      "output_sha256": "64f44bd266d66b5038b5a527ad452c16c9360f3c139fb582b6c6ce773c9ef523"
     },
     {
       "page": "ngram-index-type",
@@ -474,10 +594,22 @@
       "output_sha256": "1dab393bcf1e4866449027ff94e6920f019148ee767c89f2f105b6a089db407e"
     },
     {
+      "page": "organization-settings",
+      "page_url": "tutorials/management/organizations/organization-settings",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/organization-settings.json",
+      "output_sha256": "1cf175a5f75089e13574251cc7d7198e9a8d4d23f6ef3a323aeabdefffe6c835"
+    },
+    {
       "page": "pattern-match",
       "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json",
       "output_sha256": "871b84ea0d3ac97f93d61b13a9f838f095ee30c4674708800593dfdf23f787aa"
+    },
+    {
+      "page": "payment-billing",
+      "page_url": "tutorials/management/billing-management/payment-billing",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/payment-billing.json",
+      "output_sha256": "830236972744d3eeb85643897f4638246cb588f29bcb8121198a8ce72d0ad29f"
     },
     {
       "page": "phrase-match",
@@ -490,6 +622,12 @@
       "page_url": "tutorials/development/analyzer/analyzer-filters/pinyin-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/pinyin-filter.json",
       "output_sha256": "4d258f3242146adf5dbe7fe7eb46130e631575c2a21cb8b6be0c5eeabea103f6"
+    },
+    {
+      "page": "platform-privileges",
+      "page_url": "tutorials/management/access-control/privilege-reference/platform-privileges",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/platform-privileges.json",
+      "output_sha256": "c8c99dbac569d93101f6e40fe4136abd084185b06e99392a806dff4cb6fc1aac"
     },
     {
       "page": "primary-field-auto-id",
@@ -600,6 +738,12 @@
       "output_sha256": "75bc3dc0e1ef8faa22e66f9acd7f3378649142896f1811c6cff911989b4775ae"
     },
     {
+      "page": "serverless-cluster-cost",
+      "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/serverless-cluster-cost.json",
+      "output_sha256": "b7f245defe3d339f1f7819043c6f0701b3520fd287624c2ffdaa876f7c3b2368"
+    },
+    {
       "page": "set-collection-ttl",
       "page_url": "tutorials/development/collection/set-collection-ttl",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/set-collection-ttl.json",
@@ -633,7 +777,7 @@
       "page": "snapshots",
       "page_url": "tutorials/development/snapshots/snapshots",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json",
-      "output_sha256": "950436aaee8a0e3050043ab54dccb209c2f6d7d1ecfabcff401a60aaa16367f8"
+      "output_sha256": "03547fda7620747511be7dd4150ae8eeaae1d214a9a3a73be7c6111bdedc1ebe"
     },
     {
       "page": "standard-analyzer",
@@ -658,6 +802,18 @@
       "page_url": "tutorials/development/analyzer/analyzer-filters/stop-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/stop-filter.json",
       "output_sha256": "b8854b14c19239b402d56ae13623d8be0ba0360aafcbd593f085a54f459660fe"
+    },
+    {
+      "page": "storage-cost",
+      "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/storage-cost.json",
+      "output_sha256": "79ac1d068d7b7824cbbc6f90ca4fe2cf2ef29bf871277ab298abf18f20c70109"
+    },
+    {
+      "page": "storage-request-cost",
+      "page_url": "tutorials/management/cost-management/understand-cost/storage-request-cost",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/storage-request-cost.json",
+      "output_sha256": "b3f461cc76be483df62b2e0e9bb90fdfed12376e7bda3f706e2910ef695c5433"
     },
     {
       "page": "struct-array-filtering",
@@ -714,10 +870,22 @@
       "output_sha256": "3944eeaf95dd48654cae573c47b4ef601a4039d5a1ec5b356be97aab67a4c863"
     },
     {
+      "page": "understand-byoc-billing",
+      "page_url": "tutorials/management/billing-management/understand-byoc-billing",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/understand-byoc-billing.json",
+      "output_sha256": "8557481805f0777181bf00b04cb59561baaefaf973f84994a6235e1fdd1ad419"
+    },
+    {
+      "page": "update-billing-profile",
+      "page_url": "tutorials/management/billing-management/update-billing-profile",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/update-billing-profile.json",
+      "output_sha256": "1c50aaafa534c9f001107b1e81dbd9293e7dba88c48c4477f5df7d1fb666f249"
+    },
+    {
       "page": "upsert-entities",
       "page_url": "tutorials/development/insert-and-delete/upsert-entities",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/upsert-entities.json",
-      "output_sha256": "b6afca8d05eb8afac256afb23b4c14e9b32b60e7c7976ed04903ded832e373a8"
+      "output_sha256": "3a96d9c5cc5f7f883ffa5f6a6792a6d81137c9c0d527aeb7516a1b6ad67c776a"
     },
     {
       "page": "use-array-fields",
@@ -765,13 +933,19 @@
       "page": "use-number-field",
       "page_url": "tutorials/development/schema/use-number-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-number-field.json",
-      "output_sha256": "62c036505d295edc94e1974e1c0933f58e69df7bbaba26ce389e9a8d59efd2ea"
+      "output_sha256": "64a512dea7d06b2d1cd8f9f0cc9f85f63417e471849f5c36d723d7320931f55e"
     },
     {
       "page": "use-partition-key",
       "page_url": "tutorials/development/search-and-query/use-partition-key",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-partition-key.json",
       "output_sha256": "49d55551363266ac7bb847f928d906f36214b45af89f2e041d77accdef3babae"
+    },
+    {
+      "page": "use-recycle-bin",
+      "page_url": "tutorials/management/organizations/use-recycle-bin",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-recycle-bin.json",
+      "output_sha256": "12775c2c8a5ff76ffc3706e5d44fba80d46af2ee1f5dd93077dd60c352d1a84f"
     },
     {
       "page": "use-sparse-vector",
@@ -789,7 +963,7 @@
       "page": "use-text-field",
       "page_url": "tutorials/development/schema/use-text-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json",
-      "output_sha256": "dfae02cf149177b1c8b9e6a6013c23f05e7604d5d62eea85b6580da77c3b007c"
+      "output_sha256": "7d62135923d71fc442bf298cbb7e17e6732532385a4074053b64884dfa621743"
     },
     {
       "page": "use-timestamptz-field",
@@ -808,6 +982,12 @@
       "page_url": "tutorials/development/collection/view-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-collections.json",
       "output_sha256": "c2220348268ad04a6a8a200b338b175f7ae078767c753d51c3f4d622bcd27353"
+    },
+    {
+      "page": "view-invoice",
+      "page_url": "tutorials/management/billing-management/view-invoice",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-invoice.json",
+      "output_sha256": "894bb271b43386af0e94ebd2dea6ff071fc20d3302e64e0a2e0a6b075b7bd8dd"
     },
     {
       "page": "whitespace-tokenizer",

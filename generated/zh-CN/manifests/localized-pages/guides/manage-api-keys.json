@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "manage-api-keys",
+  "page_url": "tutorials/management/authentication/manage-api-keys",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-api-keys/.baseline.json",
+        "sha256": "308de49cba1a4cb2e3a25a40f0181e02c2efac3534e7f9d8fa2b9eb74a6ee88d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-api-keys/page.yaml",
+        "sha256": "05d54a5bd4b07ee8f8cd6ba201e151b358d2b423a92739676e29f264f0de0526"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-api-keys/source.md",
+        "sha256": "860a60de32f7c2d6046cfd370970e8d76db87f49cfd3ae46c59008610d39e55e"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "4f5d1b9116b8d325de3de778f0e88a76b7295a2cb40286322166313cd577a849",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys.md",
+    "sha256": "b3f115331685082a24e438dd7dd1c87c5a9ee51c709a753bbe0662453a4bd78d"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys.md",
+      "sha256": "b3f115331685082a24e438dd7dd1c87c5a9ee51c709a753bbe0662453a4bd78d"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/authentication/manage-api-keys.md",
+      "sha256": "b1b8684e7b138df557f90baa915ff2d684bdfcc25d69a73050ec22877a570fa3"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "reczz28ga02qfRDN"
+}

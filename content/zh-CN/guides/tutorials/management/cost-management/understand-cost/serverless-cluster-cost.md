@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud Serverless 集群主要根据读写操作所消耗的资源收费。您只需为实际产生的用量付费，无需提前预留固定资源。 | Cloud"
 type: origin
-token: MfZawdBV9iFGi4k7HRbcyyj2nCh
-sidebar_position: 3
+token: zh-serverless-cluster-cost
+sidebar_position: 137
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/serverless-cluster-cost/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Serverless 集群费用
 
@@ -39,7 +39,7 @@ Import 和 bulk insert 操作**不产生**写入费用。
 ### 计算公式\{#cost-calculation}
 
 ```plaintext
-向量数据库费用（写入操作） = vCU 单价 x 写入操作 vCU 用量 
+向量数据库费用（写入操作） = vCU 单价 x 写入操作 vCU 用量
 ```
 
 - **vCU 单价:** ¥21/一百万 vCU
@@ -87,10 +87,10 @@ Import 和 bulk insert 操作**不产生**写入费用。
 
 读取费用针对 [search](./single-vector-search)、[hybrid search](./hybrid-search) 和 [query](./get-and-scalar-query) 操作消耗的资源收费。
 
-### 计算公式\{#cost-calculation}
+### 计算公式\{#cost-calculation-1}
 
 ```plaintext
-向量数据库费用（读取操作） = vCU 单价 x 读取操作 vCU 用量 
+向量数据库费用（读取操作） = vCU 单价 x 读取操作 vCU 用量
 ```
 
 - **vCU 单价:** ¥21/一百万 vCU
@@ -111,7 +111,7 @@ Import 和 bulk insert 操作**不产生**写入费用。
 
     </Admonition>
 
-### 计算示例\{#example}
+### 计算示例\{#example-1}
 
 下表能够帮助您快速计算针对不同规模数据做 100 万次读取操作所消耗的 vCU 用量和读取费用。
 

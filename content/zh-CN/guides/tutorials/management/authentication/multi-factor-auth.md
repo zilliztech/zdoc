@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本教程将介绍如何在 Zilliz Cloud 账号设置中管理多重身份认证（MFA）。目前，Zilliz Cloud 仅支持通过邮箱进行多重身份认证。 | Cloud"
 type: origin
-token: EWAWwESijisVHFkoAEbcfhvPnZb
-sidebar_position: 4
+token: zh-multi-factor-auth
+sidebar_position: 109
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/multi-factor-auth/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理 MFA
@@ -83,4 +82,3 @@ import Procedures from '@site/src/components/Procedures';
 1. MFA 关闭成功后，界面右上角弹出确认信息"关闭邮箱验证"。
 
 </Procedures>
-

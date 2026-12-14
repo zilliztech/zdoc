@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "存储请求费用属于存储费用，包含由湖检索、索引构建任务以及 Volume 文件读写等操作产生的费用。 | Cloud"
 type: origin
-token: LuNmwpQRKiOz4ZkEkl4cTkNtnpk
-sidebar_position: 5
+token: zh-storage-request-cost
+sidebar_position: 139
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/storage-request-cost/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 存储请求费用
 
@@ -74,4 +72,3 @@ Zilliz Cloud 中以下操作会产生存储请求费用：
 则，
 
 `存储请求费用总和 = (0.2 × ¥10) + (1.2 × ¥10) = ¥14.00`。
-

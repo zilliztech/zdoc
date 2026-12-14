@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "cluster-roles-sdk",
+  "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cluster-roles-sdk/.baseline.json",
+        "sha256": "5b6d0202700728b725a8af561337d1c1cf3d54cd3358a5474397331c8ea1ceda"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cluster-roles-sdk/page.yaml",
+        "sha256": "5aa77e48d842aa967d1e317296c353d516243d2dfed5860f33f41ecd5a6d07c1"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/cluster-roles-sdk/source.md",
+        "sha256": "6137bc52b787dfe80b23a91108724a759621b17346be29c3ae3d8e50e481abcd"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "e55f560a2c212cf11ef9dad801ed013af6d81719c1d89b99215ee18b70dbd1bb",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
+    "sha256": "62cbba26d88567806175f1776d213bb8d22e1b43034d94eb2cecb6f45963d7fd"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
+      "sha256": "62cbba26d88567806175f1776d213bb8d22e1b43034d94eb2cecb6f45963d7fd"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
+      "sha256": "b6bd0b8dcf6837559b108ecdd0fe684e5db66373dd6e9eccbb767b8b4ae40a4c"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFkyN2iPv"
+}

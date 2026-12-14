@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "manage-platform-roles",
+  "page_url": "tutorials/management/access-control/manage-platform-roles",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-platform-roles/.baseline.json",
+        "sha256": "95ec68681ad326d416db18ac6200dfa92a9acfed4f520cde1a6df4a04509e173"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-platform-roles/page.yaml",
+        "sha256": "328ebda65ff6cc4f25b2cfe26af0cf17396b3fe23269579159c35fe11f71e372"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-platform-roles/source.md",
+        "sha256": "e32f1d9b511f020248841ea90c79d692482438e90bf33968579f48b7a799af76"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "493b5e2139868819a08a6a140ff73be930dc4d76e9676e366b3e2d96d2d5020c",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/access-control/manage-platform-roles.md",
+    "sha256": "231b023ec1f58b6ccf70ccd26054a970d8157df3193c617a657c94adbff40bd7"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/access-control/manage-platform-roles.md",
+      "sha256": "231b023ec1f58b6ccf70ccd26054a970d8157df3193c617a657c94adbff40bd7"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/access-control/manage-platform-roles.md",
+      "sha256": "31120ce9c21692daa1adf41d83ed13d451645f0e2460a34f4fe387ca91384895"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvsD0ybkGHdy"
+}

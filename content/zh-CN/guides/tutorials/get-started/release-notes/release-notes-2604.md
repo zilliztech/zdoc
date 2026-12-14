@@ -78,7 +78,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 运维窗口\{#maintenance-window}
 
-        运维窗口功能体验已全面升级：最短窗口时长由 2 小时延长至 4 小时，升级前 7/3/1 天自动发送邮件及控制台通知，支持推迟升级最多 7 天，且已向所有企业版订阅组织开放。更多详情，请参考[配置运维窗口](./organization-settings#set-up-preferred-maintenance-window)。
+        运维窗口功能体验已全面升级：最短窗口时长由 2 小时延长至 4 小时，升级前 7/3/1 天自动发送邮件及控制台通知，支持推迟升级最多 7 天，且已向所有企业版订阅组织开放。更多详情，请参考[配置运维窗口](./organization-settings)。
 
         ## Cluster Admin 角色\{#cluster-admin-role}
 

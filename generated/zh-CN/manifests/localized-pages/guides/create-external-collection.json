@@ -5,8 +5,8 @@
   "page": "create-external-collection",
   "page_url": "tutorials/development/collection/external-collection/create-external-collection",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-external-collection/.baseline.json",
-        "sha256": "e575ce0d207d9590528d9ba80f6a4eac5c3f956876cf649c6234574a2c2d9d75"
+        "sha256": "b7f3feffdd10d7793e7f42caaeb896ed59ce20bd6ce3de5002e5be9076f5b96e"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-external-collection/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-external-collection/source.md",
-        "sha256": "4238f227eb314bb2f5c0efed502e37e081ff4580c072c9b5d61387cd4c2a645a"
+        "sha256": "4f1910d4c42aa961726107898ecae5f100fc102e8988056be73bb09a17182642"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/collection/external-collection/create-external-collection.md",
-    "sha256": "8d1a873696a128a412a9cf86e61e9c5ed1cf7f9e333845638553908c5aeb083c"
+    "sha256": "9add5724349cc56b73b70c9d87f99f1f3717537b206aa7ba9a15fb1d19542205"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49299178836",
   "reference_record_id": "recvmzPysmtFPz"
 }

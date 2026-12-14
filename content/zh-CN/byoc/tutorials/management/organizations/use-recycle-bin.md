@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "如果您手动删除集群或因试用结束等原因而自动删除的所有集群，其对应的数据备份会进入 Zilliz Cloud 回收站，并提供 30 天的宽限期，后续您可以使用这些备份数据恢复到新集群。 | BYOC"
 type: origin
-token: FgDZw6JJuiICETkqrqHckN4pneb
+token: zh-use-recycle-bin
 sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/use-recycle-bin/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 回收站
@@ -53,4 +52,3 @@ import Procedures from '@site/src/components/Procedures';
 </Admonition>
 
 ![recycle-bin-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/recycle-bin-cn.png "recycle-bin-cn")
-

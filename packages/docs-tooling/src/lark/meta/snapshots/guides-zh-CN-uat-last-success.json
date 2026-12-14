@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-14T02:53:08.653Z",
+  "generated_at": "2026-12-14T13:48:58.012Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -64,7 +64,7 @@
       "doc_token": "VLvsdfwWZo2tf5xqwGdcYBE7nyh",
       "doc_link": "https://zilliverse.feishu.cn/docx/VLvsdfwWZo2tf5xqwGdcYBE7nyh?from=from_copylink",
       "source_file": "VLvsdfwWZo2tf5xqwGdcYBE7nyh.json",
-      "source_hash": "6df34d9456e446d3ea33eebc79455ffe5ada35ecee3ac034eb6d030b5693ae13",
+      "source_hash": "ac15f1624ef7a4d88ffb863e0b69f34f8aeaf1bf1d6e7ecb2c8dab5921412467",
       "node_metadata": {
         "requested_token": "VLvsdfwWZo2tf5xqwGdcYBE7nyh",
         "requested_node_token": "VLvsdfwWZo2tf5xqwGdcYBE7nyh",
@@ -79,14 +79,14 @@
         "node_create_time": null,
         "obj_create_time": null,
         "obj_edit_time": null,
-        "revision_id": "66"
+        "revision_id": "69"
       },
       "node_token": "VLvsdfwWZo2tf5xqwGdcYBE7nyh",
       "origin_node_token": "VLvsdfwWZo2tf5xqwGdcYBE7nyh",
       "obj_token": "VLvsdfwWZo2tf5xqwGdcYBE7nyh",
       "obj_type": "docx",
       "obj_edit_time": null,
-      "revision_id": "66",
+      "revision_id": "69",
       "publish_targets": [
         "Zilliz.PaaS",
         "Zilliz.SaaS"
@@ -2766,7 +2766,7 @@
         "group": "guides",
         "page": "get-and-scalar-query",
         "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
-        "inputs_sha256": "464905924c204b424784ba33a2ac379f03d71eaf25af7c2ee6116fac992ee4d4",
+        "inputs_sha256": "2ace130682254a591d93ad8fd34f32bd97da29223a09fc55c0a7eec9367ab3f4",
         "record": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json"
       },
       "source_file": null,
@@ -4447,7 +4447,7 @@
         "group": "guides",
         "page": "create-external-collection",
         "page_url": "tutorials/development/collection/external-collection/create-external-collection",
-        "inputs_sha256": "a69f9742866f2e42fccb8b57097c087600767e64819910f96f116315c7a8b03b",
+        "inputs_sha256": "e8b0409c786897422df32ad8fc12c6ce1a17d0fa50d13580666ea87ec8351081",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json"
       },
       "source_file": null,
@@ -5068,7 +5068,7 @@
         "group": "guides",
         "page": "use-text-field",
         "page_url": "tutorials/development/schema/use-text-field",
-        "inputs_sha256": "d6fced331a6e0d17ed8efc4a6b683dbc126f68324d1e5e2c3e451ffdb887af13",
+        "inputs_sha256": "f715b3173e3987628c37332a51b50de7ad472196d4797f0999deafc52ccda766",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json"
       },
       "source_file": null,
@@ -5106,7 +5106,7 @@
         "group": "guides",
         "page": "use-number-field",
         "page_url": "tutorials/development/schema/use-number-field",
-        "inputs_sha256": "0b5712e0e86e3ca7478681621133cef8f39f940a01be48be68a48cda3ad108c3",
+        "inputs_sha256": "a22e51666b9c22697261012a3abad4c1bf8ee7d6df663cd6c81f1053a8dd5a6b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-number-field.json"
       },
       "source_file": null,
@@ -5714,7 +5714,7 @@
         "group": "guides",
         "page": "add-fields-to-an-existing-collection",
         "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
-        "inputs_sha256": "9e93db1b98a0c6f6c94c43df214e1c016a5cc46a35aab6f980f304c1668c2f54",
+        "inputs_sha256": "3e21e29c298eff7290ac31b69036019b586e26b34fc6810b4a45d841f08b476c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json"
       },
       "source_file": null,
@@ -5752,7 +5752,7 @@
         "group": "guides",
         "page": "alter-external-collection-schema",
         "page_url": "tutorials/development/schema/alter-external-collection-schema",
-        "inputs_sha256": "d034e3443249ef4e4aee607fe72a6cd16c38f79005ff94ca9b639dc191074a9a",
+        "inputs_sha256": "8093e70a2145875032eab9e4b0f30865c79e61cd66ad0f17ddd6c4a599d2c068",
         "record": "generated/zh-CN/manifests/localized-pages/guides/alter-external-collection-schema.json"
       },
       "source_file": null,
@@ -5904,7 +5904,7 @@
         "group": "guides",
         "page": "upsert-entities",
         "page_url": "tutorials/development/insert-and-delete/upsert-entities",
-        "inputs_sha256": "51057af68aa6f489062cfb9f107b61cf2c789cb69fc612ea6ec60b479a6c0662",
+        "inputs_sha256": "72a375bb2180a7ce9e63e50473609421a109a7ccda7c6fa981b34fa5038a435f",
         "record": "generated/zh-CN/manifests/localized-pages/guides/upsert-entities.json"
       },
       "source_file": null,
@@ -8513,7 +8513,7 @@
         "group": "guides",
         "page": "snapshots",
         "page_url": "tutorials/development/snapshots/snapshots",
-        "inputs_sha256": "4b31a3f58de8ee644784f1a4642602e4aee0c5a2d5470026028086c1ee559a0f",
+        "inputs_sha256": "15797b1cc752784cf77a67731e72847cec346dd219dca4d19fc9da92292ff7fd",
         "record": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json"
       },
       "source_file": null,
@@ -9015,48 +9015,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "组织设置",
+      "labels": "组织设置",
       "slug": "organization-settings",
-      "doc_token": "AkYpwsObJihszLkXBz6ca0XDnOc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/AkYpwsObJihszLkXBz6ca0XDnOc",
-      "source_file": "AkYpwsObJihszLkXBz6ca0XDnOc.json",
-      "source_hash": "67d42195739812bebac705f44515fb30fc14b52211bf223c9bbbe12133feb334",
-      "node_metadata": {
-        "requested_token": "AkYpwsObJihszLkXBz6ca0XDnOc",
-        "requested_node_token": "AkYpwsObJihszLkXBz6ca0XDnOc",
-        "node_token": "AkYpwsObJihszLkXBz6ca0XDnOc",
-        "origin_node_token": "AkYpwsObJihszLkXBz6ca0XDnOc",
-        "obj_token": "RcE0dCR1mojYgTxbLfxc0PlUn2U",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "组织设置",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "B1rYwr4rJi0UM7kpppxcQvwin7l",
-        "node_create_time": "1735029932",
-        "obj_create_time": "1735029932",
-        "obj_edit_time": "1796719717",
-        "revision_id": "478"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/organization-settings",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "organization-settings",
+        "page_url": "tutorials/management/organizations/organization-settings",
+        "inputs_sha256": "880d5313843c3af0c632624af783e02a7cadeaf7ac40e6b2b7cb482e903050b7",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/organization-settings.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/organizations/organization-settings"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/organizations/organization-settings"
+          }
+        ]
       },
-      "node_token": "AkYpwsObJihszLkXBz6ca0XDnOc",
-      "origin_node_token": "AkYpwsObJihszLkXBz6ca0XDnOc",
-      "obj_token": "RcE0dCR1mojYgTxbLfxc0PlUn2U",
-      "obj_type": "docx",
-      "obj_edit_time": "1796719717",
-      "revision_id": "478",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/organizations/organization-settings",
+      "parent_record_ids": [
+        "recvmSEqjQPqef"
+      ],
+      "order": 1,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "IRirwe30tilo1qkJlR7ca2MUnvn",
-        "JVtGwoZ0Ni6ZEmkTZvyc58kAnjc",
-        "Jo4bwNi6zi4zlHkN2bWcewFYnDc",
-        "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-        "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-        "UTRZwxLf3ikwvbkXrKjcWAwOnmg"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/organizations/organization-settings.md",
+        "content/zh-CN/byoc/tutorials/management/organizations/organization-settings.md"
+      ]
     },
     {
       "record_id": "recvmSEOSy8Ltr",
@@ -9064,41 +9064,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "回收站",
+      "labels": "回收站",
       "slug": "use-recycle-bin",
-      "doc_token": "FgDZw6JJuiICETkqrqHckN4pneb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/FgDZw6JJuiICETkqrqHckN4pneb",
-      "source_file": "FgDZw6JJuiICETkqrqHckN4pneb.json",
-      "source_hash": "5be95244abd8d3e643bd114d2b662689c2ca3e4283a72d34de9b0527237c8922",
-      "node_metadata": {
-        "requested_token": "FgDZw6JJuiICETkqrqHckN4pneb",
-        "requested_node_token": "FgDZw6JJuiICETkqrqHckN4pneb",
-        "node_token": "FgDZw6JJuiICETkqrqHckN4pneb",
-        "origin_node_token": "FgDZw6JJuiICETkqrqHckN4pneb",
-        "obj_token": "Pg0ydXF3Lo7YPJxMl59cWHBdnie",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "回收站",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "B1rYwr4rJi0UM7kpppxcQvwin7l",
-        "node_create_time": "1735029974",
-        "obj_create_time": "1735029974",
-        "obj_edit_time": "1780394666",
-        "revision_id": "340"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-recycle-bin",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-recycle-bin",
+        "page_url": "tutorials/management/organizations/use-recycle-bin",
+        "inputs_sha256": "3d1b71112b87288c53fa2dbd44fad52b017c98292d03489072c73fd2b29375db",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-recycle-bin.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/organizations/use-recycle-bin"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/organizations/use-recycle-bin"
+          }
+        ]
       },
-      "node_token": "FgDZw6JJuiICETkqrqHckN4pneb",
-      "origin_node_token": "FgDZw6JJuiICETkqrqHckN4pneb",
-      "obj_token": "Pg0ydXF3Lo7YPJxMl59cWHBdnie",
-      "obj_type": "docx",
-      "obj_edit_time": "1780394666",
-      "revision_id": "340",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/organizations/use-recycle-bin",
+      "parent_record_ids": [
+        "recvmSEqjQPqef"
+      ],
+      "order": 2,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/organizations/use-recycle-bin.md",
+        "content/zh-CN/byoc/tutorials/management/organizations/use-recycle-bin.md"
+      ]
     },
     {
       "record_id": "recvmSEPvO4a7c",
@@ -9106,49 +9113,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "项目管理",
+      "labels": "项目管理",
       "slug": "manage-projects",
-      "doc_token": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/KHwEwoWy3iSRO1kTpIjc21jNnsb",
-      "source_file": "KHwEwoWy3iSRO1kTpIjc21jNnsb.json",
-      "source_hash": "4cba21ed5e74d215b5f6556ca1faeab69458ca3975249750d989976f9e43570f",
-      "node_metadata": {
-        "requested_token": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-        "requested_node_token": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-        "node_token": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-        "origin_node_token": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-        "obj_token": "ZzEzdZc5Ro67FgxwX1XcAWzSnFc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "项目管理",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "FqTCwzQ7pifaAKkajQdchERrnEd",
-        "node_create_time": "1735029996",
-        "obj_create_time": "1735029996",
-        "obj_edit_time": "1796260305",
-        "revision_id": "1075"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-projects",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-projects",
+        "page_url": "tutorials/management/projects/manage-projects",
+        "inputs_sha256": "406db5aa2e5c3a13ead53f359588530ec05706d5d5031c6b1a6455ce99947b78",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-projects.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/projects/manage-projects"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/projects/manage-projects"
+          }
+        ]
       },
-      "node_token": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-      "origin_node_token": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-      "obj_token": "ZzEzdZc5Ro67FgxwX1XcAWzSnFc",
-      "obj_type": "docx",
-      "obj_edit_time": "1796260305",
-      "revision_id": "1075",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/projects/manage-projects",
+      "parent_record_ids": [
+        "recvmSEGBgz0Nq"
+      ],
+      "order": 4,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "AICcwQ55yiNqEPkjdV6cb2i8nqe",
-        "DP6Fw8vkzi7pD7kAMB3cjunYn6g",
-        "IRirwe30tilo1qkJlR7ca2MUnvn",
-        "LdpTwpzkFinz6lkW3Jpce7QQnJd",
-        "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-        "N6tlwTPPvi0FXvkj4fccCgtTnOg",
-        "XNCIwt9i6iFgEDkEQE9cTMf8nSe"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/projects/manage-projects.md",
+        "content/zh-CN/byoc/tutorials/management/projects/manage-projects.md"
+      ]
     },
     {
       "record_id": "recvmSEQPN3tSU",
@@ -9156,47 +9162,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "项目任务",
+      "labels": "项目任务",
       "slug": "job-center",
-      "doc_token": "YtLLwrOl0in7OqkdMpPc4ZkxnVd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/YtLLwrOl0in7OqkdMpPc4ZkxnVd",
-      "source_file": "YtLLwrOl0in7OqkdMpPc4ZkxnVd.json",
-      "source_hash": "61796ada6ffb8887fdcf15351a4beec0a1959ed3660edd581210f2e161d1bda7",
-      "node_metadata": {
-        "requested_token": "YtLLwrOl0in7OqkdMpPc4ZkxnVd",
-        "requested_node_token": "YtLLwrOl0in7OqkdMpPc4ZkxnVd",
-        "node_token": "YtLLwrOl0in7OqkdMpPc4ZkxnVd",
-        "origin_node_token": "YtLLwrOl0in7OqkdMpPc4ZkxnVd",
-        "obj_token": "FrdBdcMsQog4lxxWtBocknp7nTf",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "项目任务",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "FqTCwzQ7pifaAKkajQdchERrnEd",
-        "node_create_time": "1735030029",
-        "obj_create_time": "1735030029",
-        "obj_edit_time": "1794299647",
-        "revision_id": "252"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/job-center",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "job-center",
+        "page_url": "tutorials/management/projects/job-center",
+        "inputs_sha256": "e23e56240c73670b9b39db9a87e81bb33ff8f8ab5fd96be7f22c7b7156059f46",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/job-center.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/projects/job-center"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/projects/job-center"
+          }
+        ]
       },
-      "node_token": "YtLLwrOl0in7OqkdMpPc4ZkxnVd",
-      "origin_node_token": "YtLLwrOl0in7OqkdMpPc4ZkxnVd",
-      "obj_token": "FrdBdcMsQog4lxxWtBocknp7nTf",
-      "obj_type": "docx",
-      "obj_edit_time": "1794299647",
-      "revision_id": "252",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/projects/job-center",
+      "parent_record_ids": [
+        "recvmSEGBgz0Nq"
+      ],
+      "order": 5,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "Cy4swPPaeiZgbmkN4wUc9wAdnwd",
-        "GFFswc3z1iQtjQkpmyScL00dnSx",
-        "IRirwe30tilo1qkJlR7ca2MUnvn",
-        "NtkswF6UEi3kB0k8XSEcOKkhnld",
-        "WXBjwo4sgiCDX8kZvBwcJrJCnyg"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/projects/job-center.md",
+        "content/zh-CN/byoc/tutorials/management/projects/job-center.md"
+      ]
     },
     {
       "record_id": "reczz28iVQsX67vC",
@@ -11563,43 +11570,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "管理服务账号",
+      "labels": "",
       "slug": "manage-service-accounts",
-      "doc_token": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-      "source_file": "Bz43wpwj4i6pPdkLV5AcHdFOnIc.json",
-      "source_hash": "1f5905bd05815fd5357b273df6b253f01b00fde149b76d5fa8bffcbfb3591837",
-      "node_metadata": {
-        "requested_token": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-        "requested_node_token": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-        "node_token": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-        "origin_node_token": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-        "obj_token": "TonKdrm5GotCcaxnzNZcRVmqnpe",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "管理服务账号",
-        "space_id": "7314489394450956292",
-        "parent_node_token": "JllQwk6CHiOKMXktFmAcKpP4nCe",
-        "node_create_time": "1796106392",
-        "obj_create_time": "1796106392",
-        "obj_edit_time": "1796284019",
-        "revision_id": "41"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-service-accounts",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-service-accounts",
+        "page_url": "tutorials/management/identity-management/manage-service-accounts",
+        "inputs_sha256": "21875068cbc2a087a21f09bf406bddb69c4caf2eadc6bef73054d3b9e5120585",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-service-accounts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/identity-management/manage-service-accounts"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/identity-management/manage-service-accounts"
+          }
+        ]
       },
-      "node_token": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-      "origin_node_token": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-      "obj_token": "TonKdrm5GotCcaxnzNZcRVmqnpe",
-      "obj_type": "docx",
-      "obj_edit_time": "1796284019",
-      "revision_id": "41",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/identity-management/manage-service-accounts",
+      "parent_record_ids": [
+        "recvsCYQxNrK0q"
+      ],
+      "order": 79,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "Fjz9wIldqis3VPkrBJncZGmKnRc"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/identity-management/manage-service-accounts.md",
+        "content/zh-CN/byoc/tutorials/management/identity-management/manage-service-accounts.md"
+      ]
     },
     {
       "record_id": "recvsCZj1qcN4V",
@@ -11785,51 +11797,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "访问控制概览",
+      "labels": "访问控制概览",
       "slug": "access-control-overview",
-      "doc_token": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/HA7nwc7s2i1mmDkdT62cAyZxnwb",
-      "source_file": "HA7nwc7s2i1mmDkdT62cAyZxnwb.json",
-      "source_hash": "8e86824c36f9f58b2725afa2fa8e8e0d0bc050ff97c1a549d8422ae5937775d5",
-      "node_metadata": {
-        "requested_token": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
-        "requested_node_token": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
-        "node_token": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
-        "origin_node_token": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
-        "obj_token": "X57tdVm4zoue8Yx5rkuccaWonue",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "访问控制概览",
-        "space_id": "7314489394450956292",
-        "parent_node_token": "MKEwwjcrviYiGLkDRdwcxmvznBe",
-        "node_create_time": "1787018195",
-        "obj_create_time": "1787018195",
-        "obj_edit_time": "1796614615",
-        "revision_id": "226"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/access-control-overview",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "access-control-overview",
+        "page_url": "tutorials/management/access-control/access-control-overview",
+        "inputs_sha256": "c476697431b1fb91072869957ea15c6b23be15a87e7f0dfff27f82dd6c14f8b3",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/access-control-overview.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/access-control/access-control-overview"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/access-control/access-control-overview"
+          }
+        ]
       },
-      "node_token": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
-      "origin_node_token": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
-      "obj_token": "X57tdVm4zoue8Yx5rkuccaWonue",
-      "obj_type": "docx",
-      "obj_edit_time": "1796614615",
-      "revision_id": "226",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/access-control/access-control-overview",
+      "parent_record_ids": [
+        "recvmSEJJddd4T"
+      ],
+      "order": 86,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-        "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-        "Fjz9wIldqis3VPkrBJncZGmKnRc",
-        "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-        "KKSvwII0Ni7CQ7khuiBcU1gYnQc",
-        "MFCMwKsYVi5VLUkag4HcC0yGnZd",
-        "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-        "PTadwccZmiQ6PpkcQYtcH9OAnSe",
-        "UX6ew8AtoillJskKRthcZyqinZb"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/access-control/access-control-overview.md",
+        "content/zh-CN/byoc/tutorials/management/access-control/access-control-overview.md"
+      ]
     },
     {
       "record_id": "recvsD0ybkGHdy",
@@ -11837,43 +11846,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "管理平台角色",
+      "labels": "",
       "slug": "manage-platform-roles",
-      "doc_token": "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/MNqIwPF2diSEbtkWO0TcoRGRn3i",
-      "source_file": "MNqIwPF2diSEbtkWO0TcoRGRn3i.json",
-      "source_hash": "2a36f640420f62838c3c10fc648969eaa07faa5b2e7077392ffa459529d50678",
-      "node_metadata": {
-        "requested_token": "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-        "requested_node_token": "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-        "node_token": "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-        "origin_node_token": "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-        "obj_token": "S9Lud4ZLnoLg3RxTthOcVTjznjg",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "管理平台角色",
-        "space_id": "7314489394450956292",
-        "parent_node_token": "MKEwwjcrviYiGLkDRdwcxmvznBe",
-        "node_create_time": "1787018201",
-        "obj_create_time": "1787018201",
-        "obj_edit_time": "1796614707",
-        "revision_id": "162"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-platform-roles",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-platform-roles",
+        "page_url": "tutorials/management/access-control/manage-platform-roles",
+        "inputs_sha256": "20af90a473dde2fe4c560d25da1bf551e5b53a94ab93bdaf8c8255940b333970",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-platform-roles.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/access-control/manage-platform-roles"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/access-control/manage-platform-roles"
+          }
+        ]
       },
-      "node_token": "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-      "origin_node_token": "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-      "obj_token": "S9Lud4ZLnoLg3RxTthOcVTjznjg",
-      "obj_type": "docx",
-      "obj_edit_time": "1796614707",
-      "revision_id": "162",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/access-control/manage-platform-roles",
+      "parent_record_ids": [
+        "recvmSEJJddd4T"
+      ],
+      "order": 87,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "VUtXwhev1ibEBakSLqaciuWSnte"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/access-control/manage-platform-roles.md",
+        "content/zh-CN/byoc/tutorials/management/access-control/manage-platform-roles.md"
+      ]
     },
     {
       "record_id": "recvmSFk0RRqRN",
@@ -11881,44 +11895,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "管理集群角色（控制台）",
+      "labels": "管理集群角色（控制台）",
       "slug": "cluster-roles",
-      "doc_token": "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-      "source_file": "A1MewOIxbi6Lq3kmiFkcqVt7nZf.json",
-      "source_hash": "4db0fba52dd72099dc95ce8c9978c5d838c44ebe44aeeea0808ca5b5d0038afa",
-      "node_metadata": {
-        "requested_token": "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-        "requested_node_token": "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-        "node_token": "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-        "origin_node_token": "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-        "obj_token": "SHZMdDYZAoDLkzxPuI9cpDN7nLF",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "管理集群角色（控制台）",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "EoZvwmbpfiPqIdk0cxocyw9mnlX",
-        "node_create_time": "1735030373",
-        "obj_create_time": "1735030373",
-        "obj_edit_time": "1794298572",
-        "revision_id": "667"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/cluster-roles",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "cluster-roles",
+        "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
+        "inputs_sha256": "a21766d0577c6fdbf79ffd583309cc3447b7fceb60f1422ef364b4b2f25cae78",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-roles.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles"
+          }
+        ]
       },
-      "node_token": "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-      "origin_node_token": "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-      "obj_token": "SHZMdDYZAoDLkzxPuI9cpDN7nLF",
-      "obj_type": "docx",
-      "obj_edit_time": "1794298572",
-      "revision_id": "667",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
+      "parent_record_ids": [
+        "recvsD0DZYrEii"
+      ],
+      "order": 89,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "KKSvwII0Ni7CQ7khuiBcU1gYnQc",
-        "PTadwccZmiQ6PpkcQYtcH9OAnSe"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
+        "content/zh-CN/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md"
+      ]
     },
     {
       "record_id": "recvmSFkyN2iPv",
@@ -11926,43 +11944,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "管理集群角色（SDK）",
+      "labels": "管理集群角色（SDK）",
       "slug": "cluster-roles-sdk",
-      "doc_token": "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/IrLSwdkWWiSeshkNHfVcYhIjnHy",
-      "source_file": "IrLSwdkWWiSeshkNHfVcYhIjnHy.json",
-      "source_hash": "4aec4afb26c1b671e2618cb50f256dbc14d62bac3309675dcfa6e2eeb24a9940",
-      "node_metadata": {
-        "requested_token": "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-        "requested_node_token": "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-        "node_token": "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-        "origin_node_token": "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-        "obj_token": "Z8OfdmJnRo3YSgxX1rYcHIpPn6f",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "管理集群角色（SDK）",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "EoZvwmbpfiPqIdk0cxocyw9mnlX",
-        "node_create_time": "1735030393",
-        "obj_create_time": "1735030393",
-        "obj_edit_time": "1780453271",
-        "revision_id": "477"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/cluster-roles-sdk",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "cluster-roles-sdk",
+        "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk",
+        "inputs_sha256": "e171402a601988a0e494da0aad6b1ba4537090fc07217226a78021007dce807e",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-roles-sdk.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk"
+          }
+        ]
       },
-      "node_token": "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-      "origin_node_token": "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-      "obj_token": "Z8OfdmJnRo3YSgxX1rYcHIpPn6f",
-      "obj_type": "docx",
-      "obj_edit_time": "1780453271",
-      "revision_id": "477",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk",
+      "parent_record_ids": [
+        "recvsD0DZYrEii"
+      ],
+      "order": 90,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "PTadwccZmiQ6PpkcQYtcH9OAnSe"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
+        "content/zh-CN/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md"
+      ]
     },
     {
       "record_id": "recvsD0RE96PhW",
@@ -11970,43 +11993,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "平台资源权限",
+      "labels": "平台权限",
       "slug": "platform-privileges",
-      "doc_token": "VUtXwhev1ibEBakSLqaciuWSnte",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/VUtXwhev1ibEBakSLqaciuWSnte?from=from_copylink",
-      "source_file": "VUtXwhev1ibEBakSLqaciuWSnte.json",
-      "source_hash": "3a043126ee590a0d52fdf66842ede5cfc9444e8b022f769d6057b90a0e936ca9",
-      "node_metadata": {
-        "requested_token": "VUtXwhev1ibEBakSLqaciuWSnte",
-        "requested_node_token": "VUtXwhev1ibEBakSLqaciuWSnte",
-        "node_token": "VUtXwhev1ibEBakSLqaciuWSnte",
-        "origin_node_token": "VUtXwhev1ibEBakSLqaciuWSnte",
-        "obj_token": "Unx2dZBW9oAvdmxzFpGcc8a8nlc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "平台资源权限",
-        "space_id": "7314489394450956292",
-        "parent_node_token": "MKEwwjcrviYiGLkDRdwcxmvznBe",
-        "node_create_time": "1787018216",
-        "obj_create_time": "1787018216",
-        "obj_edit_time": "1796615079",
-        "revision_id": "154"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/platform-privileges",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "platform-privileges",
+        "page_url": "tutorials/management/access-control/privilege-reference/platform-privileges",
+        "inputs_sha256": "d42b784c96dae28d824b77e206205b135c17ee369231add04fb36c2db07b221d",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/platform-privileges.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/access-control/privilege-reference/platform-privileges"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/access-control/privilege-reference/platform-privileges"
+          }
+        ]
       },
-      "node_token": "VUtXwhev1ibEBakSLqaciuWSnte",
-      "origin_node_token": "VUtXwhev1ibEBakSLqaciuWSnte",
-      "obj_token": "Unx2dZBW9oAvdmxzFpGcc8a8nlc",
-      "obj_type": "docx",
-      "obj_edit_time": "1796615079",
-      "revision_id": "154",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/access-control/privilege-reference/platform-privileges",
+      "parent_record_ids": [
+        "recvsD0PhM4Omg"
+      ],
+      "order": 92,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "PTadwccZmiQ6PpkcQYtcH9OAnSe"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/access-control/privilege-reference/platform-privileges.md",
+        "content/zh-CN/byoc/tutorials/management/access-control/privilege-reference/platform-privileges.md"
+      ]
     },
     {
       "record_id": "recvmSFl4OkMMV",
@@ -12413,46 +12441,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "邮箱账号",
+      "labels": "邮箱账号",
       "slug": "email-accounts",
-      "doc_token": "SVnkw5IkNiOfALkijr1cw91vn3L",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/SVnkw5IkNiOfALkijr1cw91vn3L",
-      "source_file": "SVnkw5IkNiOfALkijr1cw91vn3L.json",
-      "source_hash": "240f967a1c4c9769cf1c38ca10f0620aba23a3713fb84c335988b46dcd972922",
-      "node_metadata": {
-        "requested_token": "SVnkw5IkNiOfALkijr1cw91vn3L",
-        "requested_node_token": "SVnkw5IkNiOfALkijr1cw91vn3L",
-        "node_token": "SVnkw5IkNiOfALkijr1cw91vn3L",
-        "origin_node_token": "SVnkw5IkNiOfALkijr1cw91vn3L",
-        "obj_token": "ArBTdYKdIobUhGxY885cGQmHnbh",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "邮箱账号",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "ZdQxwDlFbiPLCNkXISXcyqtBn3r",
-        "node_create_time": "1693539107",
-        "obj_create_time": "1693539107",
-        "obj_edit_time": "1794298285",
-        "revision_id": "537"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/email-accounts",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "email-accounts",
+        "page_url": "tutorials/management/authentication/email-accounts",
+        "inputs_sha256": "50a5f787b8695d1748cd9e2ebed90d51c88cb98dd065278ffd38102471837afb",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/email-accounts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/authentication/email-accounts"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/authentication/email-accounts"
+          }
+        ]
       },
-      "node_token": "SVnkw5IkNiOfALkijr1cw91vn3L",
-      "origin_node_token": "SVnkw5IkNiOfALkijr1cw91vn3L",
-      "obj_token": "ArBTdYKdIobUhGxY885cGQmHnbh",
-      "obj_type": "docx",
-      "obj_edit_time": "1794298285",
-      "revision_id": "537",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/authentication/email-accounts",
+      "parent_record_ids": [
+        "recvmSELGHnvfD"
+      ],
+      "order": 106,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "AkYpwsObJihszLkXBz6ca0XDnOc",
-        "EWAWwESijisVHFkoAEbcfhvPnZb",
-        "IRirwe30tilo1qkJlR7ca2MUnvn",
-        "L7IZwws2oiiByGk53YWcJJ3ynFg"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/authentication/email-accounts.md",
+        "content/zh-CN/byoc/tutorials/management/authentication/email-accounts.md"
+      ]
     },
     {
       "record_id": "reczz28ga02qfRDN",
@@ -12460,43 +12490,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "API 密钥",
+      "labels": "API 密钥",
       "slug": "manage-api-keys",
-      "doc_token": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Fjz9wIldqis3VPkrBJncZGmKnRc",
-      "source_file": "Fjz9wIldqis3VPkrBJncZGmKnRc.json",
-      "source_hash": "48b093fedd982f23e33c61f7f6cb35fe90dd0dcf0d8a3351de4fb4ad935aa597",
-      "node_metadata": {
-        "requested_token": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-        "requested_node_token": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-        "node_token": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-        "origin_node_token": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-        "obj_token": "KCmZdJSsHogZF8xDylUcKMdLnWd",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "API 密钥",
-        "space_id": "7314489394450956292",
-        "parent_node_token": "JllQwk6CHiOKMXktFmAcKpP4nCe",
-        "node_create_time": "1796108290",
-        "obj_create_time": "1796108290",
-        "obj_edit_time": "1796284418",
-        "revision_id": "88"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-api-keys",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-api-keys",
+        "page_url": "tutorials/management/authentication/manage-api-keys",
+        "inputs_sha256": "603ec34281d9dcd6e8da30c4fa496ccde4652055438f41d641b136ef80741a01",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-api-keys.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/authentication/manage-api-keys"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/authentication/manage-api-keys"
+          }
+        ]
       },
-      "node_token": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-      "origin_node_token": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-      "obj_token": "KCmZdJSsHogZF8xDylUcKMdLnWd",
-      "obj_type": "docx",
-      "obj_edit_time": "1796284418",
-      "revision_id": "88",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/authentication/manage-api-keys",
+      "parent_record_ids": [
+        "recvmSELGHnvfD"
+      ],
+      "order": 107,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "Bz43wpwj4i6pPdkLV5AcHdFOnIc"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys.md",
+        "content/zh-CN/byoc/tutorials/management/authentication/manage-api-keys.md"
+      ]
     },
     {
       "record_id": "recvmSFmIU7rHf",
@@ -12504,43 +12539,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "集群身份凭证",
+      "labels": "集群身份凭证",
       "slug": "cluster-credentials",
-      "doc_token": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/VNWiwtYwGi9m0Okhj3Zce8wAnte",
-      "source_file": "VNWiwtYwGi9m0Okhj3Zce8wAnte.json",
-      "source_hash": "d04ad40db1e152914a20f1ce9b65b7d4ebc018f4b08cf28e991de71ac6a28fae",
-      "node_metadata": {
-        "requested_token": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
-        "requested_node_token": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
-        "node_token": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
-        "origin_node_token": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
-        "obj_token": "NnvudOgI0oZ1ukx7GCRcWhM5nUc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "集群身份凭证",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "ZdQxwDlFbiPLCNkXISXcyqtBn3r",
-        "node_create_time": "1687229691",
-        "obj_create_time": "1687229691",
-        "obj_edit_time": "1794298499",
-        "revision_id": "448"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/cluster-credentials",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "cluster-credentials",
+        "page_url": "tutorials/management/authentication/cluster-credentials",
+        "inputs_sha256": "dccd1f5c5022eb5fb871a686c19c54921c1b1c73e1dc0316756f4e3dec629632",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-credentials.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/authentication/cluster-credentials"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/authentication/cluster-credentials"
+          }
+        ]
       },
-      "node_token": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
-      "origin_node_token": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
-      "obj_token": "NnvudOgI0oZ1ukx7GCRcWhM5nUc",
-      "obj_type": "docx",
-      "obj_edit_time": "1794298499",
-      "revision_id": "448",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/authentication/cluster-credentials",
+      "parent_record_ids": [
+        "recvmSELGHnvfD"
+      ],
+      "order": 108,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "KKSvwII0Ni7CQ7khuiBcU1gYnQc"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/authentication/cluster-credentials.md",
+        "content/zh-CN/byoc/tutorials/management/authentication/cluster-credentials.md"
+      ]
     },
     {
       "record_id": "recvmSFnivOuko",
@@ -12548,41 +12588,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "管理 MFA",
+      "labels": "管理 MFA",
       "slug": "multi-factor-auth",
-      "doc_token": "EWAWwESijisVHFkoAEbcfhvPnZb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/EWAWwESijisVHFkoAEbcfhvPnZb",
-      "source_file": "EWAWwESijisVHFkoAEbcfhvPnZb.json",
-      "source_hash": "d9f0c40a84717a08c9bee7991387541b76f44cdc0f2c58d1d8ef71cf72fb7400",
-      "node_metadata": {
-        "requested_token": "EWAWwESijisVHFkoAEbcfhvPnZb",
-        "requested_node_token": "EWAWwESijisVHFkoAEbcfhvPnZb",
-        "node_token": "EWAWwESijisVHFkoAEbcfhvPnZb",
-        "origin_node_token": "EWAWwESijisVHFkoAEbcfhvPnZb",
-        "obj_token": "XAQzdD6AJoYgURxnPgNcr7pmnMg",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "管理 MFA",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "ZdQxwDlFbiPLCNkXISXcyqtBn3r",
-        "node_create_time": "1688529429",
-        "obj_create_time": "1688529429",
-        "obj_edit_time": "1774018053",
-        "revision_id": "405"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/multi-factor-auth",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "multi-factor-auth",
+        "page_url": "tutorials/management/authentication/multi-factor-auth",
+        "inputs_sha256": "58620df81aa57151cd17e5daef47aa406f331bddd1d97d7500725c15300af83c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/multi-factor-auth.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/authentication/multi-factor-auth"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/authentication/multi-factor-auth"
+          }
+        ]
       },
-      "node_token": "EWAWwESijisVHFkoAEbcfhvPnZb",
-      "origin_node_token": "EWAWwESijisVHFkoAEbcfhvPnZb",
-      "obj_token": "XAQzdD6AJoYgURxnPgNcr7pmnMg",
-      "obj_type": "docx",
-      "obj_edit_time": "1774018053",
-      "revision_id": "405",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/authentication/multi-factor-auth",
+      "parent_record_ids": [
+        "recvmSELGHnvfD"
+      ],
+      "order": 109,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/authentication/multi-factor-auth.md",
+        "content/zh-CN/byoc/tutorials/management/authentication/multi-factor-auth.md"
+      ]
     },
     {
       "record_id": "recvmSFqLMk6j9",
@@ -12804,44 +12851,42 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "BYOC 计费模式",
+      "labels": "",
       "slug": "understand-byoc-billing",
-      "doc_token": "HnUxw64aKibN0RkFBEsceIi2noL",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/HnUxw64aKibN0RkFBEsceIi2noL?from=from_copylink",
-      "source_file": "HnUxw64aKibN0RkFBEsceIi2noL.json",
-      "source_hash": "683650cd1b0a3c6262e63eb9255102b2dd40960c8b37c7049d3ddb46005d8dca",
-      "node_metadata": {
-        "requested_token": "HnUxw64aKibN0RkFBEsceIi2noL",
-        "requested_node_token": "HnUxw64aKibN0RkFBEsceIi2noL",
-        "node_token": "HnUxw64aKibN0RkFBEsceIi2noL",
-        "origin_node_token": "HnUxw64aKibN0RkFBEsceIi2noL",
-        "obj_token": "SxiRdzDgcoBavBxRUnrchWEFnGb",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "了解 BYOC 账单",
-        "space_id": "7314489394450956292",
-        "parent_node_token": "RDMDwm8ojizBA7keZgjcakTOnGd",
-        "node_create_time": "1785392681",
-        "obj_create_time": "1785392681",
-        "obj_edit_time": "1785401706",
-        "revision_id": "258"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/understand-byoc-billing",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "understand-byoc-billing",
+        "page_url": "tutorials/management/billing-management/understand-byoc-billing",
+        "inputs_sha256": "aacb9d6ae4c929d34453eec45c74e75bff34857203f28820289c2aa45b3759e0",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/understand-byoc-billing.json",
+        "publish": [
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/billing-management/understand-byoc-billing"
+          }
+        ]
       },
-      "node_token": "HnUxw64aKibN0RkFBEsceIi2noL",
-      "origin_node_token": "HnUxw64aKibN0RkFBEsceIi2noL",
-      "obj_token": "SxiRdzDgcoBavBxRUnrchWEFnGb",
-      "obj_type": "docx",
-      "obj_edit_time": "1785401706",
-      "revision_id": "258",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/billing-management/understand-byoc-billing",
+      "parent_record_ids": [
+        "recvmSFx3sk92S"
+      ],
+      "order": 118,
       "publish_targets": [
-        "Zilliz.PaaS"
+        "zilliz.paas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "DeRWwlqYKiH76okxiaBcVFPjnMg",
-        "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-        "Uj7IwJpneijPROkAZN7cJRLInrc"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/byoc/tutorials/management/billing-management/understand-byoc-billing.md"
+      ]
     },
     {
       "record_id": "recvmSFyy3xAp1",
@@ -12849,48 +12894,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "支付方式与账单",
+      "labels": "支付方式与账单",
       "slug": "payment-billing",
-      "doc_token": "Uj7IwJpneijPROkAZN7cJRLInrc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Uj7IwJpneijPROkAZN7cJRLInrc",
-      "source_file": "Uj7IwJpneijPROkAZN7cJRLInrc.json",
-      "source_hash": "ced7e55033d5cf54827e97a5320d674930861d2357fc9480b8e4f0dd1dfc61c2",
-      "node_metadata": {
-        "requested_token": "Uj7IwJpneijPROkAZN7cJRLInrc",
-        "requested_node_token": "Uj7IwJpneijPROkAZN7cJRLInrc",
-        "node_token": "Uj7IwJpneijPROkAZN7cJRLInrc",
-        "origin_node_token": "Uj7IwJpneijPROkAZN7cJRLInrc",
-        "obj_token": "YrF5dDrkiowIkdxQMlfc9rLVnAd",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "支付方式与账单",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Dhb6w8X1IiZgFskollvcvjvYnsf",
-        "node_create_time": "1687158762",
-        "obj_create_time": "1687158762",
-        "obj_edit_time": "1793675932",
-        "revision_id": "319"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/payment-billing",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "payment-billing",
+        "page_url": "tutorials/management/billing-management/payment-billing",
+        "inputs_sha256": "533a4d1377556286ee2b714ee0423de2248da65242b8f9973cab6da1d9d00ab9",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/payment-billing.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/payment-billing"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/billing-management/payment-billing"
+          }
+        ]
       },
-      "node_token": "Uj7IwJpneijPROkAZN7cJRLInrc",
-      "origin_node_token": "Uj7IwJpneijPROkAZN7cJRLInrc",
-      "obj_token": "YrF5dDrkiowIkdxQMlfc9rLVnAd",
-      "obj_type": "docx",
-      "obj_edit_time": "1793675932",
-      "revision_id": "319",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/billing-management/payment-billing",
+      "parent_record_ids": [
+        "recvmSFx3sk92S"
+      ],
+      "order": 119,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "JZqrwH8V8i6a3jktSQgcyXAEnAg",
-        "LNxnwCaoeiwvxVkQqCTcWmMFn5g",
-        "MFCMwKsYVi5VLUkag4HcC0yGnZd",
-        "OzZfwGPsaiFv7zkFpPOcOKddnSd",
-        "UTRZwxLf3ikwvbkXrKjcWAwOnmg",
-        "VRLOw9Mc7iPWnCkZs2YcoGwSnLh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/billing-management/payment-billing.md",
+        "content/zh-CN/byoc/tutorials/management/billing-management/payment-billing.md"
+      ]
     },
     {
       "record_id": "recvmSFWqXNitK",
@@ -13080,41 +13125,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "更新账单接收信息",
+      "labels": "更新账单接收信息",
       "slug": "update-billing-profile",
-      "doc_token": "YJNZwKdCTia9L7k5o93cdAUynOg",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/YJNZwKdCTia9L7k5o93cdAUynOg",
-      "source_file": "YJNZwKdCTia9L7k5o93cdAUynOg.json",
-      "source_hash": "cf4bac21a51c76ed1920b2b8ac2e60e2d63c8d07149f204a26845ff2f9d7704e",
-      "node_metadata": {
-        "requested_token": "YJNZwKdCTia9L7k5o93cdAUynOg",
-        "requested_node_token": "YJNZwKdCTia9L7k5o93cdAUynOg",
-        "node_token": "YJNZwKdCTia9L7k5o93cdAUynOg",
-        "origin_node_token": "YJNZwKdCTia9L7k5o93cdAUynOg",
-        "obj_token": "H0FHdAn6foU995xQCCvck16QnMg",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "更新账单接收信息",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Dhb6w8X1IiZgFskollvcvjvYnsf",
-        "node_create_time": "1780973263",
-        "obj_create_time": "1780973263",
-        "obj_edit_time": "1780973585",
-        "revision_id": "80"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/update-billing-profile",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "update-billing-profile",
+        "page_url": "tutorials/management/billing-management/update-billing-profile",
+        "inputs_sha256": "813d1c1762dd6af54cae7ab3c6d06609494a6ee80b4d8e8fe18ed783fe648308",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/update-billing-profile.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/update-billing-profile"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/billing-management/update-billing-profile"
+          }
+        ]
       },
-      "node_token": "YJNZwKdCTia9L7k5o93cdAUynOg",
-      "origin_node_token": "YJNZwKdCTia9L7k5o93cdAUynOg",
-      "obj_token": "H0FHdAn6foU995xQCCvck16QnMg",
-      "obj_type": "docx",
-      "obj_edit_time": "1780973585",
-      "revision_id": "80",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/billing-management/update-billing-profile",
+      "parent_record_ids": [
+        "recvmSFx3sk92S"
+      ],
+      "order": 125,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/billing-management/update-billing-profile.md",
+        "content/zh-CN/byoc/tutorials/management/billing-management/update-billing-profile.md"
+      ]
     },
     {
       "record_id": "recvmSFAPhusFb",
@@ -13122,44 +13174,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "了解账单",
+      "labels": "了解账单",
       "slug": "view-invoice",
-      "doc_token": "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/NhbHwPiL2i4KWskrcO4cDrSNnzh",
-      "source_file": "NhbHwPiL2i4KWskrcO4cDrSNnzh.json",
-      "source_hash": "f4727568082b8738138575bef28c5e1261de9d206b3313fa667135aa1c3f23d1",
-      "node_metadata": {
-        "requested_token": "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-        "requested_node_token": "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-        "node_token": "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-        "origin_node_token": "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-        "obj_token": "EHvmdnkZpo211ExKVeNcjaeUnHb",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "了解账单",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Dhb6w8X1IiZgFskollvcvjvYnsf",
-        "node_create_time": "1687233264",
-        "obj_create_time": "1687233264",
-        "obj_edit_time": "1794394023",
-        "revision_id": "3608"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/view-invoice",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "view-invoice",
+        "page_url": "tutorials/management/billing-management/view-invoice",
+        "inputs_sha256": "50887903e68f5bd49ffb90c6df93ae7d4e810cb0410eb07c571b41e0f47fcd94",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/view-invoice.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/view-invoice"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/billing-management/view-invoice"
+          }
+        ]
       },
-      "node_token": "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-      "origin_node_token": "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-      "obj_token": "EHvmdnkZpo211ExKVeNcjaeUnHb",
-      "obj_type": "docx",
-      "obj_edit_time": "1794394023",
-      "revision_id": "3608",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/billing-management/view-invoice",
+      "parent_record_ids": [
+        "recvmSFx3sk92S"
+      ],
+      "order": 126,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "FJU5wklQuiAJASkHAFlcQShDn9e",
-        "MNqIwPF2diSEbtkWO0TcoRGRn3i"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/billing-management/view-invoice.md",
+        "content/zh-CN/byoc/tutorials/management/billing-management/view-invoice.md"
+      ]
     },
     {
       "record_id": "recvmSFBqVYToJ",
@@ -13167,45 +13223,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "开具发票",
+      "labels": "开具发票",
       "slug": "manage-invoice",
-      "doc_token": "VtUpwheHgiB0E2kZIRIcyW3Nnth",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/VtUpwheHgiB0E2kZIRIcyW3Nnth?from=from_copylink",
-      "source_file": "VtUpwheHgiB0E2kZIRIcyW3Nnth.json",
-      "source_hash": "aef80a5d2dfafd4c484b12bd75f0955b5c1d1a0c20ab90177d6e652c43d7d3af",
-      "node_metadata": {
-        "requested_token": "VtUpwheHgiB0E2kZIRIcyW3Nnth",
-        "requested_node_token": "VtUpwheHgiB0E2kZIRIcyW3Nnth",
-        "node_token": "VtUpwheHgiB0E2kZIRIcyW3Nnth",
-        "origin_node_token": "VtUpwheHgiB0E2kZIRIcyW3Nnth",
-        "obj_token": "I67LdxGzkocsgdxTKjMcRkkmned",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "开具发票",
-        "space_id": "7314489394450956292",
-        "parent_node_token": "JLkbwolTEiP5aMkueXtcfrYMnCh",
-        "node_create_time": "1793672450",
-        "obj_create_time": "1793672450",
-        "obj_edit_time": "1794394167",
-        "revision_id": "419"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-invoice",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-invoice",
+        "page_url": "tutorials/management/billing-management/manage-invoice",
+        "inputs_sha256": "a0923ec40bb4a21ba535927f169dfea2d41fa0d19750c625bbabca2415c58992",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-invoice.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/manage-invoice"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/billing-management/manage-invoice"
+          }
+        ]
       },
-      "node_token": "VtUpwheHgiB0E2kZIRIcyW3Nnth",
-      "origin_node_token": "VtUpwheHgiB0E2kZIRIcyW3Nnth",
-      "obj_token": "I67LdxGzkocsgdxTKjMcRkkmned",
-      "obj_type": "docx",
-      "obj_edit_time": "1794394167",
-      "revision_id": "419",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/billing-management/manage-invoice",
+      "parent_record_ids": [
+        "recvmSFx3sk92S"
+      ],
+      "order": 127,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-        "VRLOw9Mc7iPWnCkZs2YcoGwSnLh",
-        "VtUpwheHgiB0E2kZIRIcyW3Nnth"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/billing-management/manage-invoice.md",
+        "content/zh-CN/byoc/tutorials/management/billing-management/manage-invoice.md"
+      ]
     },
     {
       "record_id": "recvqQyjHS7gAr",
@@ -13299,40 +13358,42 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "处理支付失败与组织冻结",
+      "labels": "处理支付失败与组织冻结",
       "slug": "failed-payments-organization-recovery",
-      "doc_token": "OzZfwGPsaiFv7zkFpPOcOKddnSd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/OzZfwGPsaiFv7zkFpPOcOKddnSd",
-      "source_file": "OzZfwGPsaiFv7zkFpPOcOKddnSd.json",
-      "source_hash": "f074ba2c930541ba85b7258aa6aee5ab9f8752d4d17fc6e64102753db25701c1",
-      "node_metadata": {
-        "requested_token": "OzZfwGPsaiFv7zkFpPOcOKddnSd",
-        "requested_node_token": "OzZfwGPsaiFv7zkFpPOcOKddnSd",
-        "node_token": "OzZfwGPsaiFv7zkFpPOcOKddnSd",
-        "origin_node_token": "OzZfwGPsaiFv7zkFpPOcOKddnSd",
-        "obj_token": "IWBgdJxvhobKqzxUJhzcNC9Fnid",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "处理支付失败与组织冻结",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Dhb6w8X1IiZgFskollvcvjvYnsf",
-        "node_create_time": "1780972411",
-        "obj_create_time": "1780972411",
-        "obj_edit_time": "1787574648",
-        "revision_id": "245"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/failed-payments-organization-recovery",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "failed-payments-organization-recovery",
+        "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
+        "inputs_sha256": "c7756eb59f560bb82cf95613bc9962190d759b933506313f5e8f15cc42568652",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/failed-payments-organization-recovery.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/failed-payments-organization-recovery"
+          }
+        ]
       },
-      "node_token": "OzZfwGPsaiFv7zkFpPOcOKddnSd",
-      "origin_node_token": "OzZfwGPsaiFv7zkFpPOcOKddnSd",
-      "obj_token": "IWBgdJxvhobKqzxUJhzcNC9Fnid",
-      "obj_type": "docx",
-      "obj_edit_time": "1787574648",
-      "revision_id": "245",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
+      "parent_record_ids": [
+        "recvmSFx3sk92S"
+      ],
+      "order": 130,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md"
+      ]
     },
     {
       "record_id": "recvmSFDtM9e5z",
@@ -13340,42 +13401,42 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "设置账单告警",
+      "labels": "设置账单告警",
       "slug": "monitor-billing-alerts",
-      "doc_token": "VHz6wyqArieXOpkujoRctW0hnng",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/VHz6wyqArieXOpkujoRctW0hnng",
-      "source_file": "VHz6wyqArieXOpkujoRctW0hnng.json",
-      "source_hash": "1aaa3df5eaec1a2572f614444f99b949ad22929715ecb7cd9bd996d0f5f114af",
-      "node_metadata": {
-        "requested_token": "VHz6wyqArieXOpkujoRctW0hnng",
-        "requested_node_token": "VHz6wyqArieXOpkujoRctW0hnng",
-        "node_token": "VHz6wyqArieXOpkujoRctW0hnng",
-        "origin_node_token": "VHz6wyqArieXOpkujoRctW0hnng",
-        "obj_token": "JjGSdWrJeogDEOxttQicpsXQnOc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "设置账单告警",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "Dhb6w8X1IiZgFskollvcvjvYnsf",
-        "node_create_time": "1780973648",
-        "obj_create_time": "1780973648",
-        "obj_edit_time": "1787801543",
-        "revision_id": "104"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/monitor-billing-alerts",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "monitor-billing-alerts",
+        "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
+        "inputs_sha256": "8a58d9e0b6f4df040b698e05152e4717102f88f8c40b32fefa0407abc70c5896",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/monitor-billing-alerts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/monitor-billing-alerts"
+          }
+        ]
       },
-      "node_token": "VHz6wyqArieXOpkujoRctW0hnng",
-      "origin_node_token": "VHz6wyqArieXOpkujoRctW0hnng",
-      "obj_token": "JjGSdWrJeogDEOxttQicpsXQnOc",
-      "obj_type": "docx",
-      "obj_edit_time": "1787801543",
-      "revision_id": "104",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
+      "parent_record_ids": [
+        "recvmSFx3sk92S"
+      ],
+      "order": 131,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "WpDVwYaHMizLWuklBJlcypTzn2d"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/billing-management/monitor-billing-alerts.md"
+      ]
     },
     {
       "record_id": "recvmSFZhMr3lA",
@@ -13428,45 +13489,42 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "湖检索型费用",
+      "labels": "湖检索型费用",
       "slug": "lake-search-cost",
-      "doc_token": "XEvpwUMfFirFkNkQZofcwUTcnvd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XEvpwUMfFirFkNkQZofcwUTcnvd",
-      "source_file": "XEvpwUMfFirFkNkQZofcwUTcnvd.json",
-      "source_hash": "012823e3d06d1968919deae40b129c39ea9fc38ae9a99adc0a2f9a38ffcf9580",
-      "node_metadata": {
-        "requested_token": "XEvpwUMfFirFkNkQZofcwUTcnvd",
-        "requested_node_token": "XEvpwUMfFirFkNkQZofcwUTcnvd",
-        "node_token": "XEvpwUMfFirFkNkQZofcwUTcnvd",
-        "origin_node_token": "XEvpwUMfFirFkNkQZofcwUTcnvd",
-        "obj_token": "YniQd20B8o6RkkxfpU8c8Uu1nMg",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "湖检索型费用",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "AePpwfzfrifSRPkj9xvcq1XvnVg",
-        "node_create_time": "1778139582",
-        "obj_create_time": "1778139582",
-        "obj_edit_time": "1796036140",
-        "revision_id": "291"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/lake-search-cost",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "lake-search-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/lake-search-cost",
+        "inputs_sha256": "2f9b3fd6e44c38c3dca16b4e8fc5360561d921308a71f621f1c23ba5233f78ae",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/lake-search-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/lake-search-cost"
+          }
+        ]
       },
-      "node_token": "XEvpwUMfFirFkNkQZofcwUTcnvd",
-      "origin_node_token": "XEvpwUMfFirFkNkQZofcwUTcnvd",
-      "obj_token": "YniQd20B8o6RkkxfpU8c8Uu1nMg",
-      "obj_type": "docx",
-      "obj_edit_time": "1796036140",
-      "revision_id": "291",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/cost-management/understand-cost/lake-search-cost",
+      "parent_record_ids": [
+        "recvmSFE8Fp67L"
+      ],
+      "order": 135,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "DeRWwlqYKiH76okxiaBcVFPjnMg",
-        "Ksgpw0XJqibTvnkMlPwcHtKinBc",
-        "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-        "SQQowEMkwiwYvWkwETbczgj8nUh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/lake-search-cost.md"
+      ]
     },
     {
       "record_id": "recvmSFFBBJBiA",
@@ -13474,45 +13532,42 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "Dedicated 集群费用",
+      "labels": "Dedicated 集群费用",
       "slug": "dedicated-cluster-cost",
-      "doc_token": "Gc0Cw50sPikX4vkCxU7cw7kunzb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Gc0Cw50sPikX4vkCxU7cw7kunzb",
-      "source_file": "Gc0Cw50sPikX4vkCxU7cw7kunzb.json",
-      "source_hash": "aa9de8d94cd1fe65967523076f6f967925dba793a093b58a45487e900dc1222c",
-      "node_metadata": {
-        "requested_token": "Gc0Cw50sPikX4vkCxU7cw7kunzb",
-        "requested_node_token": "Gc0Cw50sPikX4vkCxU7cw7kunzb",
-        "node_token": "Gc0Cw50sPikX4vkCxU7cw7kunzb",
-        "origin_node_token": "Gc0Cw50sPikX4vkCxU7cw7kunzb",
-        "obj_token": "BNEYdog3Eolxhpx8iEnc7jMvnNe",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Dedicated 集群费用",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "AePpwfzfrifSRPkj9xvcq1XvnVg",
-        "node_create_time": "1755141528",
-        "obj_create_time": "1755141528",
-        "obj_edit_time": "1786505902",
-        "revision_id": "409"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/dedicated-cluster-cost",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "dedicated-cluster-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost",
+        "inputs_sha256": "3585f8bb824f5f45f01841a71e91b5af96032e6b373f05e20f62b8f65d7055a8",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/dedicated-cluster-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost"
+          }
+        ]
       },
-      "node_token": "Gc0Cw50sPikX4vkCxU7cw7kunzb",
-      "origin_node_token": "Gc0Cw50sPikX4vkCxU7cw7kunzb",
-      "obj_token": "BNEYdog3Eolxhpx8iEnc7jMvnNe",
-      "obj_type": "docx",
-      "obj_edit_time": "1786505902",
-      "revision_id": "409",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost",
+      "parent_record_ids": [
+        "recvmSFE8Fp67L"
+      ],
+      "order": 136,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "Gc0Cw50sPikX4vkCxU7cw7kunzb",
-        "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-        "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-        "RZoSwcpJniF0ZxkfhaDcFUHin4A"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/dedicated-cluster-cost.md"
+      ]
     },
     {
       "record_id": "recvmSFGj3wr0l",
@@ -13520,51 +13575,42 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "Serverless 集群费用",
+      "labels": "Serverless 集群费用",
       "slug": "serverless-cluster-cost",
-      "doc_token": "MfZawdBV9iFGi4k7HRbcyyj2nCh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/MfZawdBV9iFGi4k7HRbcyyj2nCh",
-      "source_file": "MfZawdBV9iFGi4k7HRbcyyj2nCh.json",
-      "source_hash": "940759cf94f4403239c2783c5f3b5e0dbe67cd3f7f6564e455acd118977b6518",
-      "node_metadata": {
-        "requested_token": "MfZawdBV9iFGi4k7HRbcyyj2nCh",
-        "requested_node_token": "MfZawdBV9iFGi4k7HRbcyyj2nCh",
-        "node_token": "MfZawdBV9iFGi4k7HRbcyyj2nCh",
-        "origin_node_token": "MfZawdBV9iFGi4k7HRbcyyj2nCh",
-        "obj_token": "XfYgdeZ2hoNeacxBfRbcDZhhnad",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Serverless 集群费用",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "AePpwfzfrifSRPkj9xvcq1XvnVg",
-        "node_create_time": "1755141537",
-        "obj_create_time": "1755141537",
-        "obj_edit_time": "1793781366",
-        "revision_id": "378"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/serverless-cluster-cost",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "serverless-cluster-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
+        "inputs_sha256": "41dcb0f5ddf57eaf3da115509d69c8fc64931e0f7dc933d98496e973e1bd6f5e",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/serverless-cluster-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost"
+          }
+        ]
       },
-      "node_token": "MfZawdBV9iFGi4k7HRbcyyj2nCh",
-      "origin_node_token": "MfZawdBV9iFGi4k7HRbcyyj2nCh",
-      "obj_token": "XfYgdeZ2hoNeacxBfRbcDZhhnad",
-      "obj_type": "docx",
-      "obj_edit_time": "1793781366",
-      "revision_id": "378",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
+      "parent_record_ids": [
+        "recvmSFE8Fp67L"
+      ],
+      "order": 137,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "GMOpwnUH0iYRN1kbRidcET0cnKg",
-        "HtzdwrGPZi4bvnksR75ccetInrf",
-        "J7kywlJIki4aG3kUSj8cErcynnf",
-        "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-        "MfZawdBV9iFGi4k7HRbcyyj2nCh",
-        "PIvfwBrhRimh41kWjB1cFj21nqf",
-        "QT2Vw3FvJiuwzBkeZvicRBlsnae",
-        "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-        "SU1DwjEeii0p2ik3odJcQ55Unbf",
-        "WzdvwWV9tiM4lRkhg3JcMPv3ngb"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md"
+      ]
     },
     {
       "record_id": "recvmSFGZPDQQZ",
@@ -13572,43 +13618,42 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "存储费用",
+      "labels": "存储费用",
       "slug": "storage-cost",
-      "doc_token": "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-      "source_file": "Lv3Awu3uHiZ99AkGKXYc7D0JnCd.json",
-      "source_hash": "07647c21e3783cee4f2cba9184a067cc53b5f43bee5a4c38807f529bdaf03b96",
-      "node_metadata": {
-        "requested_token": "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-        "requested_node_token": "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-        "node_token": "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-        "origin_node_token": "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-        "obj_token": "PXW5dObaooTqOrxdHtzcY10Vnsc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "存储费用",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "AePpwfzfrifSRPkj9xvcq1XvnVg",
-        "node_create_time": "1755141601",
-        "obj_create_time": "1755141601",
-        "obj_edit_time": "1796038529",
-        "revision_id": "586"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/storage-cost",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "storage-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
+        "inputs_sha256": "c0a54b283998c9003335d2917a65436348ac360e27a07c8edd54575b89fd08d6",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/storage-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/storage-cost"
+          }
+        ]
       },
-      "node_token": "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-      "origin_node_token": "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-      "obj_token": "PXW5dObaooTqOrxdHtzcY10Vnsc",
-      "obj_type": "docx",
-      "obj_edit_time": "1796038529",
-      "revision_id": "586",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
+      "parent_record_ids": [
+        "recvmSFE8Fp67L"
+      ],
+      "order": 138,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "JVtGwoZ0Ni6ZEmkTZvyc58kAnjc",
-        "Lv3Awu3uHiZ99AkGKXYc7D0JnCd"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-cost.md"
+      ]
     },
     {
       "record_id": "recvmSFHDumTDA",
@@ -13616,40 +13661,42 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "存储请求费用",
+      "labels": "存储请求费用",
       "slug": "storage-request-cost",
-      "doc_token": "LuNmwpQRKiOz4ZkEkl4cTkNtnpk",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/LuNmwpQRKiOz4ZkEkl4cTkNtnpk",
-      "source_file": "LuNmwpQRKiOz4ZkEkl4cTkNtnpk.json",
-      "source_hash": "0c3aedb25e1515e033892f2cb730db0f5cc2746cb663285fda2494a7a05d942d",
-      "node_metadata": {
-        "requested_token": "LuNmwpQRKiOz4ZkEkl4cTkNtnpk",
-        "requested_node_token": "LuNmwpQRKiOz4ZkEkl4cTkNtnpk",
-        "node_token": "LuNmwpQRKiOz4ZkEkl4cTkNtnpk",
-        "origin_node_token": "LuNmwpQRKiOz4ZkEkl4cTkNtnpk",
-        "obj_token": "EjBLdWEHCoVcLYxvLEJchRJOnHe",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "存储请求费用",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "AePpwfzfrifSRPkj9xvcq1XvnVg",
-        "node_create_time": "1778139638",
-        "obj_create_time": "1778139638",
-        "obj_edit_time": "1796038529",
-        "revision_id": "198"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/storage-request-cost",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "storage-request-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/storage-request-cost",
+        "inputs_sha256": "7002787df4a69782216b77f967d52fa14ecc7586995268abf4aebd7beef4eaa7",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/storage-request-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/storage-request-cost"
+          }
+        ]
       },
-      "node_token": "LuNmwpQRKiOz4ZkEkl4cTkNtnpk",
-      "origin_node_token": "LuNmwpQRKiOz4ZkEkl4cTkNtnpk",
-      "obj_token": "EjBLdWEHCoVcLYxvLEJchRJOnHe",
-      "obj_type": "docx",
-      "obj_edit_time": "1796038529",
-      "revision_id": "198",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/cost-management/understand-cost/storage-request-cost",
+      "parent_record_ids": [
+        "recvmSFE8Fp67L"
+      ],
+      "order": 139,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
       "outgoing_tokens": [],
-      "output_paths": []
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md"
+      ]
     },
     {
       "record_id": "recvmSFIifzD97",
@@ -13657,44 +13704,42 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "数据传输费用",
+      "labels": "数据传输费用",
       "slug": "data-transfer-cost",
-      "doc_token": "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/RZoSwcpJniF0ZxkfhaDcFUHin4A",
-      "source_file": "RZoSwcpJniF0ZxkfhaDcFUHin4A.json",
-      "source_hash": "ee9aba0a83bc9e894506a6eba4f44389f44cee4d52e0673e0014605f66cde91a",
-      "node_metadata": {
-        "requested_token": "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-        "requested_node_token": "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-        "node_token": "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-        "origin_node_token": "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-        "obj_token": "UHDzdmS57oClsjxVKhocAtmVndf",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "数据传输费用",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "AePpwfzfrifSRPkj9xvcq1XvnVg",
-        "node_create_time": "1755141609",
-        "obj_create_time": "1755141609",
-        "obj_edit_time": "1786505508",
-        "revision_id": "401"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/data-transfer-cost",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "data-transfer-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
+        "inputs_sha256": "6ec512db78e9741a62e580a98be9df7f7fc999b1154cf8cabdf628f68dea8561",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/data-transfer-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/data-transfer-cost"
+          }
+        ]
       },
-      "node_token": "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-      "origin_node_token": "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-      "obj_token": "UHDzdmS57oClsjxVKhocAtmVndf",
-      "obj_type": "docx",
-      "obj_edit_time": "1786505508",
-      "revision_id": "401",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
+      "parent_record_ids": [
+        "recvmSFE8Fp67L"
+      ],
+      "order": 140,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "LWMXw6sG3i0cogkIUa5ctndHnGb",
-        "N6tlwTPPvi0FXvkj4fccCgtTnOg",
-        "OcSgw7LJwiyuC2kdymbcWDV6nNg"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/data-transfer-cost.md"
+      ]
     },
     {
       "record_id": "recvmSFIWzGouf",
@@ -13702,44 +13747,42 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "审计日志费用",
+      "labels": "审计日志费用",
       "slug": "audit-log-cost",
-      "doc_token": "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/HrONwUQ4riQnbgkZGY0ceLp9nUg",
-      "source_file": "HrONwUQ4riQnbgkZGY0ceLp9nUg.json",
-      "source_hash": "e84dd5ca6ef8c677fd9d9566dac92888fb0401da9b389a52348c6e2c75c314c2",
-      "node_metadata": {
-        "requested_token": "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-        "requested_node_token": "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-        "node_token": "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-        "origin_node_token": "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-        "obj_token": "YucLdLmhyoM68ox7PR3cEjqlnqe",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "审计日志费用",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "AePpwfzfrifSRPkj9xvcq1XvnVg",
-        "node_create_time": "1755141618",
-        "obj_create_time": "1755141618",
-        "obj_edit_time": "1787800894",
-        "revision_id": "273"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/audit-log-cost",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "audit-log-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
+        "inputs_sha256": "f6471f58e4e56b471fee4f3a52a2b6701ca456929e18b57e9d7b69959c92d59c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/audit-log-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/audit-log-cost"
+          }
+        ]
       },
-      "node_token": "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-      "origin_node_token": "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-      "obj_token": "YucLdLmhyoM68ox7PR3cEjqlnqe",
-      "obj_type": "docx",
-      "obj_edit_time": "1787800894",
-      "revision_id": "273",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
+      "parent_record_ids": [
+        "recvmSFE8Fp67L"
+      ],
+      "order": 141,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-        "OcSgw7LJwiyuC2kdymbcWDV6nNg",
-        "RZoSwcpJniF0ZxkfhaDcFUHin4A"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md"
+      ]
     },
     {
       "record_id": "recvmSFJxYw7J8",
@@ -13747,44 +13790,48 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "分析成本",
+      "labels": "分析成本",
       "slug": "analyze-cost",
-      "doc_token": "DeRWwlqYKiH76okxiaBcVFPjnMg",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/DeRWwlqYKiH76okxiaBcVFPjnMg",
-      "source_file": "DeRWwlqYKiH76okxiaBcVFPjnMg.json",
-      "source_hash": "19922b4057781cc1150d84be56891dabc08060a223c19fe102609d27e7fa4538",
-      "node_metadata": {
-        "requested_token": "DeRWwlqYKiH76okxiaBcVFPjnMg",
-        "requested_node_token": "DeRWwlqYKiH76okxiaBcVFPjnMg",
-        "node_token": "DeRWwlqYKiH76okxiaBcVFPjnMg",
-        "origin_node_token": "DeRWwlqYKiH76okxiaBcVFPjnMg",
-        "obj_token": "Fyjvd8UWkoOkI6x3cQkcha8Ynuc",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "分析成本",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "FSOZwAyqpihFYpklKLUczzEBng3",
-        "node_create_time": "1732609973",
-        "obj_create_time": "1732609973",
-        "obj_edit_time": "1792581498",
-        "revision_id": "713"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/analyze-cost",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "analyze-cost",
+        "page_url": "tutorials/management/cost-management/analyze-cost",
+        "inputs_sha256": "2ba63a0fa77b7c7a42f16a82acf1b5364a09475a8fdae2d1c979fe0f972280b1",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/analyze-cost"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/cost-management/analyze-cost"
+          }
+        ]
       },
-      "node_token": "DeRWwlqYKiH76okxiaBcVFPjnMg",
-      "origin_node_token": "DeRWwlqYKiH76okxiaBcVFPjnMg",
-      "obj_token": "Fyjvd8UWkoOkI6x3cQkcha8Ynuc",
-      "obj_type": "docx",
-      "obj_edit_time": "1792581498",
-      "revision_id": "713",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/cost-management/analyze-cost",
+      "parent_record_ids": [
+        "recvmSFxOlMLgQ"
+      ],
+      "order": 142,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "DeRWwlqYKiH76okxiaBcVFPjnMg",
-        "FJU5wklQuiAJASkHAFlcQShDn9e"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/cost-management/analyze-cost.md",
+        "content/zh-CN/byoc/tutorials/management/cost-management/analyze-cost.md"
+      ]
     },
     {
       "record_id": "recvmSFKabl6E9",
@@ -13792,56 +13839,42 @@
       "table_name": "运维指南",
       "placement_type": "canonical",
       "title": "成本优化",
+      "labels": "成本优化",
       "slug": "cost-optimization",
-      "doc_token": "ObcZwiYelidyeTk8HGaclpWTnFe",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/ObcZwiYelidyeTk8HGaclpWTnFe",
-      "source_file": "ObcZwiYelidyeTk8HGaclpWTnFe.json",
-      "source_hash": "f1498d26bcd189a85ad9481c479fcf5e52df62d65889602a1a565bc814b87f58",
-      "node_metadata": {
-        "requested_token": "ObcZwiYelidyeTk8HGaclpWTnFe",
-        "requested_node_token": "ObcZwiYelidyeTk8HGaclpWTnFe",
-        "node_token": "ObcZwiYelidyeTk8HGaclpWTnFe",
-        "origin_node_token": "ObcZwiYelidyeTk8HGaclpWTnFe",
-        "obj_token": "USxXd1x1sosPYrxfVhPcdpstngf",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "成本优化",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "FSOZwAyqpihFYpklKLUczzEBng3",
-        "node_create_time": "1773280681",
-        "obj_create_time": "1773280681",
-        "obj_edit_time": "1796348793",
-        "revision_id": "827"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/cost-optimization",
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "cost-optimization",
+        "page_url": "tutorials/management/cost-management/cost-optimization",
+        "inputs_sha256": "dbea67662f1c6afeb1844e918c092d04bc46aabcabaccaaf4cd32c5ea8e04a79",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/cost-optimization.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/cost-optimization"
+          }
+        ]
       },
-      "node_token": "ObcZwiYelidyeTk8HGaclpWTnFe",
-      "origin_node_token": "ObcZwiYelidyeTk8HGaclpWTnFe",
-      "obj_token": "USxXd1x1sosPYrxfVhPcdpstngf",
-      "obj_type": "docx",
-      "obj_edit_time": "1796348793",
-      "revision_id": "827",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "page_url": "tutorials/management/cost-management/cost-optimization",
+      "parent_record_ids": [
+        "recvmSFxOlMLgQ"
+      ],
+      "order": 143,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "CZ2KwDHqki8aPok1p0EcJnlWnKW",
-        "DeRWwlqYKiH76okxiaBcVFPjnMg",
-        "Dm7dwQQvxib74AkgoITcfy5Wnfe",
-        "Gc0Cw50sPikX4vkCxU7cw7kunzb",
-        "GsLqwoJK6iZgfZkyNMscbpzmn5l",
-        "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-        "HtzdwrGPZi4bvnksR75ccetInrf",
-        "I64FwCeMBi2DmokaO2McbxTQn9f",
-        "IRH1wYwjXicDLFkRcZwcMJl1n3g",
-        "KCIawSSnKiuwBWk0PJ9ci5TYnBS",
-        "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-        "MfZawdBV9iFGi4k7HRbcyyj2nCh",
-        "QT2Vw3FvJiuwzBkeZvicRBlsnae",
-        "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-        "Wb3KwVJBDiQvzikvXNbcUiZonEf"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/zh-CN/guides/tutorials/management/cost-management/cost-optimization.md"
+      ]
     },
     {
       "record_id": "recvmSFKOVOzcA",
@@ -15191,7 +15224,7 @@
         "group": "guides",
         "page": "multi-tenancy",
         "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
-        "inputs_sha256": "f91378213600a0ccf3342c6dc8d8ff0fe5d11e1f4e5c59fe95bd969a63c22bf5",
+        "inputs_sha256": "a6a146a04c358833c49d05bd863d6a5dbac49e87337fc495299e4e027115b7ba",
         "record": "generated/zh-CN/manifests/localized-pages/guides/multi-tenancy.json"
       },
       "source_file": null,
@@ -15473,11 +15506,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "AkYpwsObJihszLkXBz6ca0XDnOc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/AkYpwsObJihszLkXBz6ca0XDnOc",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/organization-settings",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "organization-settings",
+        "page_url": "tutorials/management/organizations/organization-settings",
+        "inputs_sha256": "880d5313843c3af0c632624af783e02a7cadeaf7ac40e6b2b7cb482e903050b7",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/organization-settings.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/organizations/organization-settings"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/organizations/organization-settings"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSEOSy8Ltr",
@@ -15496,11 +15548,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "FgDZw6JJuiICETkqrqHckN4pneb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/FgDZw6JJuiICETkqrqHckN4pneb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/use-recycle-bin",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "use-recycle-bin",
+        "page_url": "tutorials/management/organizations/use-recycle-bin",
+        "inputs_sha256": "3d1b71112b87288c53fa2dbd44fad52b017c98292d03489072c73fd2b29375db",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/use-recycle-bin.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/organizations/use-recycle-bin"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/organizations/use-recycle-bin"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSEGBgz0Nq",
@@ -15537,11 +15608,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/KHwEwoWy3iSRO1kTpIjc21jNnsb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-projects",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-projects",
+        "page_url": "tutorials/management/projects/manage-projects",
+        "inputs_sha256": "406db5aa2e5c3a13ead53f359588530ec05706d5d5031c6b1a6455ce99947b78",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-projects.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/projects/manage-projects"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/projects/manage-projects"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSEQPN3tSU",
@@ -15560,11 +15650,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "YtLLwrOl0in7OqkdMpPc4ZkxnVd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/YtLLwrOl0in7OqkdMpPc4ZkxnVd",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/job-center",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "job-center",
+        "page_url": "tutorials/management/projects/job-center",
+        "inputs_sha256": "e23e56240c73670b9b39db9a87e81bb33ff8f8ab5fd96be7f22c7b7156059f46",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/job-center.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/projects/job-center"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/projects/job-center"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSEHdJ6fzT",
@@ -17305,11 +17414,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Bz43wpwj4i6pPdkLV5AcHdFOnIc",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-service-accounts",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-service-accounts",
+        "page_url": "tutorials/management/identity-management/manage-service-accounts",
+        "inputs_sha256": "21875068cbc2a087a21f09bf406bddb69c4caf2eadc6bef73054d3b9e5120585",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-service-accounts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/identity-management/manage-service-accounts"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/identity-management/manage-service-accounts"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvsCZj1qcN4V",
@@ -17458,11 +17586,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/HA7nwc7s2i1mmDkdT62cAyZxnwb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/access-control-overview",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "access-control-overview",
+        "page_url": "tutorials/management/access-control/access-control-overview",
+        "inputs_sha256": "c476697431b1fb91072869957ea15c6b23be15a87e7f0dfff27f82dd6c14f8b3",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/access-control-overview.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/access-control/access-control-overview"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/access-control/access-control-overview"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvsD0ybkGHdy",
@@ -17481,11 +17628,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/MNqIwPF2diSEbtkWO0TcoRGRn3i",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-platform-roles",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-platform-roles",
+        "page_url": "tutorials/management/access-control/manage-platform-roles",
+        "inputs_sha256": "20af90a473dde2fe4c560d25da1bf551e5b53a94ab93bdaf8c8255940b333970",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-platform-roles.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/access-control/manage-platform-roles"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/access-control/manage-platform-roles"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvsD0DZYrEii",
@@ -17524,11 +17690,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/A1MewOIxbi6Lq3kmiFkcqVt7nZf",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/cluster-roles",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "cluster-roles",
+        "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
+        "inputs_sha256": "a21766d0577c6fdbf79ffd583309cc3447b7fceb60f1422ef364b4b2f25cae78",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-roles.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFkyN2iPv",
@@ -17547,11 +17732,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/IrLSwdkWWiSeshkNHfVcYhIjnHy",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/cluster-roles-sdk",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "cluster-roles-sdk",
+        "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk",
+        "inputs_sha256": "e171402a601988a0e494da0aad6b1ba4537090fc07217226a78021007dce807e",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-roles-sdk.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvsD0PhM4Omg",
@@ -17590,11 +17794,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "VUtXwhev1ibEBakSLqaciuWSnte",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/VUtXwhev1ibEBakSLqaciuWSnte?from=from_copylink",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/platform-privileges",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "platform-privileges",
+        "page_url": "tutorials/management/access-control/privilege-reference/platform-privileges",
+        "inputs_sha256": "d42b784c96dae28d824b77e206205b135c17ee369231add04fb36c2db07b221d",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/platform-privileges.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/access-control/privilege-reference/platform-privileges"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/access-control/privilege-reference/platform-privileges"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFl4OkMMV",
@@ -17901,11 +18124,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "SVnkw5IkNiOfALkijr1cw91vn3L",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/SVnkw5IkNiOfALkijr1cw91vn3L",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/email-accounts",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "email-accounts",
+        "page_url": "tutorials/management/authentication/email-accounts",
+        "inputs_sha256": "50a5f787b8695d1748cd9e2ebed90d51c88cb98dd065278ffd38102471837afb",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/email-accounts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/authentication/email-accounts"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/authentication/email-accounts"
+          }
+        ]
+      }
     },
     {
       "record_id": "reczz28ga02qfRDN",
@@ -17924,11 +18166,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Fjz9wIldqis3VPkrBJncZGmKnRc",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-api-keys",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-api-keys",
+        "page_url": "tutorials/management/authentication/manage-api-keys",
+        "inputs_sha256": "603ec34281d9dcd6e8da30c4fa496ccde4652055438f41d641b136ef80741a01",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-api-keys.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/authentication/manage-api-keys"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/authentication/manage-api-keys"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFmIU7rHf",
@@ -17947,11 +18208,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/VNWiwtYwGi9m0Okhj3Zce8wAnte",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/cluster-credentials",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "cluster-credentials",
+        "page_url": "tutorials/management/authentication/cluster-credentials",
+        "inputs_sha256": "dccd1f5c5022eb5fb871a686c19c54921c1b1c73e1dc0316756f4e3dec629632",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-credentials.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/authentication/cluster-credentials"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/authentication/cluster-credentials"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFnivOuko",
@@ -17970,11 +18250,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "EWAWwESijisVHFkoAEbcfhvPnZb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/EWAWwESijisVHFkoAEbcfhvPnZb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/multi-factor-auth",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "multi-factor-auth",
+        "page_url": "tutorials/management/authentication/multi-factor-auth",
+        "inputs_sha256": "58620df81aa57151cd17e5daef47aa406f331bddd1d97d7500725c15300af83c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/multi-factor-auth.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/authentication/multi-factor-auth"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/authentication/multi-factor-auth"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSEMn6bZ9o",
@@ -18157,11 +18456,26 @@
         "zilliz.paas"
       ],
       "progress": "Draft",
-      "doc_token": "HnUxw64aKibN0RkFBEsceIi2noL",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/HnUxw64aKibN0RkFBEsceIi2noL?from=from_copylink",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/understand-byoc-billing",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "understand-byoc-billing",
+        "page_url": "tutorials/management/billing-management/understand-byoc-billing",
+        "inputs_sha256": "aacb9d6ae4c929d34453eec45c74e75bff34857203f28820289c2aa45b3759e0",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/understand-byoc-billing.json",
+        "publish": [
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/billing-management/understand-byoc-billing"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFyy3xAp1",
@@ -18180,11 +18494,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Uj7IwJpneijPROkAZN7cJRLInrc",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Uj7IwJpneijPROkAZN7cJRLInrc",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/payment-billing",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "payment-billing",
+        "page_url": "tutorials/management/billing-management/payment-billing",
+        "inputs_sha256": "533a4d1377556286ee2b714ee0423de2248da65242b8f9973cab6da1d9d00ab9",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/payment-billing.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/payment-billing"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/billing-management/payment-billing"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFzeOxFXt",
@@ -18318,11 +18651,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "YJNZwKdCTia9L7k5o93cdAUynOg",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/YJNZwKdCTia9L7k5o93cdAUynOg",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/update-billing-profile",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "update-billing-profile",
+        "page_url": "tutorials/management/billing-management/update-billing-profile",
+        "inputs_sha256": "813d1c1762dd6af54cae7ab3c6d06609494a6ee80b4d8e8fe18ed783fe648308",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/update-billing-profile.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/update-billing-profile"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/billing-management/update-billing-profile"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFAPhusFb",
@@ -18341,11 +18693,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/NhbHwPiL2i4KWskrcO4cDrSNnzh",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/view-invoice",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "view-invoice",
+        "page_url": "tutorials/management/billing-management/view-invoice",
+        "inputs_sha256": "50887903e68f5bd49ffb90c6df93ae7d4e810cb0410eb07c571b41e0f47fcd94",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/view-invoice.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/view-invoice"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/billing-management/view-invoice"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFBqVYToJ",
@@ -18364,11 +18735,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "VtUpwheHgiB0E2kZIRIcyW3Nnth",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/VtUpwheHgiB0E2kZIRIcyW3Nnth?from=from_copylink",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/manage-invoice",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "manage-invoice",
+        "page_url": "tutorials/management/billing-management/manage-invoice",
+        "inputs_sha256": "a0923ec40bb4a21ba535927f169dfea2d41fa0d19750c625bbabca2415c58992",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/manage-invoice.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/manage-invoice"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/billing-management/manage-invoice"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvqQyjHS7gAr",
@@ -18430,11 +18820,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "OzZfwGPsaiFv7zkFpPOcOKddnSd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/OzZfwGPsaiFv7zkFpPOcOKddnSd",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/failed-payments-organization-recovery",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "failed-payments-organization-recovery",
+        "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
+        "inputs_sha256": "c7756eb59f560bb82cf95613bc9962190d759b933506313f5e8f15cc42568652",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/failed-payments-organization-recovery.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/failed-payments-organization-recovery"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFDtM9e5z",
@@ -18452,11 +18857,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "VHz6wyqArieXOpkujoRctW0hnng",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/VHz6wyqArieXOpkujoRctW0hnng",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/monitor-billing-alerts",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "monitor-billing-alerts",
+        "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
+        "inputs_sha256": "8a58d9e0b6f4df040b698e05152e4717102f88f8c40b32fefa0407abc70c5896",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/monitor-billing-alerts.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/billing-management/monitor-billing-alerts"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFZhMr3lA",
@@ -18534,11 +18954,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "XEvpwUMfFirFkNkQZofcwUTcnvd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/XEvpwUMfFirFkNkQZofcwUTcnvd",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/lake-search-cost",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "lake-search-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/lake-search-cost",
+        "inputs_sha256": "2f9b3fd6e44c38c3dca16b4e8fc5360561d921308a71f621f1c23ba5233f78ae",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/lake-search-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/lake-search-cost"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFFBBJBiA",
@@ -18556,11 +18991,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Gc0Cw50sPikX4vkCxU7cw7kunzb",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Gc0Cw50sPikX4vkCxU7cw7kunzb",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/dedicated-cluster-cost",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "dedicated-cluster-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost",
+        "inputs_sha256": "3585f8bb824f5f45f01841a71e91b5af96032e6b373f05e20f62b8f65d7055a8",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/dedicated-cluster-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFGj3wr0l",
@@ -18578,11 +19028,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "MfZawdBV9iFGi4k7HRbcyyj2nCh",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/MfZawdBV9iFGi4k7HRbcyyj2nCh",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/serverless-cluster-cost",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "serverless-cluster-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
+        "inputs_sha256": "41dcb0f5ddf57eaf3da115509d69c8fc64931e0f7dc933d98496e973e1bd6f5e",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/serverless-cluster-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFGZPDQQZ",
@@ -18600,11 +19065,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/storage-cost",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "storage-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
+        "inputs_sha256": "c0a54b283998c9003335d2917a65436348ac360e27a07c8edd54575b89fd08d6",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/storage-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/storage-cost"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFHDumTDA",
@@ -18622,11 +19102,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "LuNmwpQRKiOz4ZkEkl4cTkNtnpk",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/LuNmwpQRKiOz4ZkEkl4cTkNtnpk",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/storage-request-cost",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "storage-request-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/storage-request-cost",
+        "inputs_sha256": "7002787df4a69782216b77f967d52fa14ecc7586995268abf4aebd7beef4eaa7",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/storage-request-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/storage-request-cost"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFIifzD97",
@@ -18644,11 +19139,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/RZoSwcpJniF0ZxkfhaDcFUHin4A",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/data-transfer-cost",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "data-transfer-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
+        "inputs_sha256": "6ec512db78e9741a62e580a98be9df7f7fc999b1154cf8cabdf628f68dea8561",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/data-transfer-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/data-transfer-cost"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFIWzGouf",
@@ -18666,11 +19176,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/HrONwUQ4riQnbgkZGY0ceLp9nUg",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/audit-log-cost",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "audit-log-cost",
+        "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
+        "inputs_sha256": "f6471f58e4e56b471fee4f3a52a2b6701ca456929e18b57e9d7b69959c92d59c",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/audit-log-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/understand-cost/audit-log-cost"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFJxYw7J8",
@@ -18689,11 +19214,30 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "DeRWwlqYKiH76okxiaBcVFPjnMg",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/DeRWwlqYKiH76okxiaBcVFPjnMg",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/analyze-cost",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "analyze-cost",
+        "page_url": "tutorials/management/cost-management/analyze-cost",
+        "inputs_sha256": "2ba63a0fa77b7c7a42f16a82acf1b5364a09475a8fdae2d1c979fe0f972280b1",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/analyze-cost"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/management/cost-management/analyze-cost"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFKabl6E9",
@@ -18711,11 +19255,26 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "ObcZwiYelidyeTk8HGaclpWTnFe",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/ObcZwiYelidyeTk8HGaclpWTnFe",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/localized-docs/zh-CN/guides/pages/cost-optimization",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "localized-page",
+      "localized_page": {
+        "locale": "zh-CN",
+        "group": "guides",
+        "page": "cost-optimization",
+        "page_url": "tutorials/management/cost-management/cost-optimization",
+        "inputs_sha256": "dbea67662f1c6afeb1844e918c092d04bc46aabcabaccaaf4cd32c5ea8e04a79",
+        "record": "generated/zh-CN/manifests/localized-pages/guides/cost-optimization.json",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/management/cost-management/cost-optimization"
+          }
+        ]
+      }
     },
     {
       "record_id": "recvmSFKOVOzcA",
@@ -21029,7 +21588,7 @@
         "group": "guides",
         "page": "get-and-scalar-query",
         "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
-        "inputs_sha256": "464905924c204b424784ba33a2ac379f03d71eaf25af7c2ee6116fac992ee4d4",
+        "inputs_sha256": "2ace130682254a591d93ad8fd34f32bd97da29223a09fc55c0a7eec9367ab3f4",
         "record": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json"
       }
     },
@@ -22466,7 +23025,7 @@
         "group": "guides",
         "page": "create-external-collection",
         "page_url": "tutorials/development/collection/external-collection/create-external-collection",
-        "inputs_sha256": "a69f9742866f2e42fccb8b57097c087600767e64819910f96f116315c7a8b03b",
+        "inputs_sha256": "e8b0409c786897422df32ad8fc12c6ce1a17d0fa50d13580666ea87ec8351081",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json"
       }
     },
@@ -22924,7 +23483,7 @@
         "group": "guides",
         "page": "use-text-field",
         "page_url": "tutorials/development/schema/use-text-field",
-        "inputs_sha256": "d6fced331a6e0d17ed8efc4a6b683dbc126f68324d1e5e2c3e451ffdb887af13",
+        "inputs_sha256": "f715b3173e3987628c37332a51b50de7ad472196d4797f0999deafc52ccda766",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json"
       }
     },
@@ -22956,7 +23515,7 @@
         "group": "guides",
         "page": "use-number-field",
         "page_url": "tutorials/development/schema/use-number-field",
-        "inputs_sha256": "0b5712e0e86e3ca7478681621133cef8f39f940a01be48be68a48cda3ad108c3",
+        "inputs_sha256": "a22e51666b9c22697261012a3abad4c1bf8ee7d6df663cd6c81f1053a8dd5a6b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-number-field.json"
       }
     },
@@ -23508,7 +24067,7 @@
         "group": "guides",
         "page": "add-fields-to-an-existing-collection",
         "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
-        "inputs_sha256": "9e93db1b98a0c6f6c94c43df214e1c016a5cc46a35aab6f980f304c1668c2f54",
+        "inputs_sha256": "3e21e29c298eff7290ac31b69036019b586e26b34fc6810b4a45d841f08b476c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json"
       }
     },
@@ -23540,7 +24099,7 @@
         "group": "guides",
         "page": "alter-external-collection-schema",
         "page_url": "tutorials/development/schema/alter-external-collection-schema",
-        "inputs_sha256": "d034e3443249ef4e4aee607fe72a6cd16c38f79005ff94ca9b639dc191074a9a",
+        "inputs_sha256": "8093e70a2145875032eab9e4b0f30865c79e61cd66ad0f17ddd6c4a599d2c068",
         "record": "generated/zh-CN/manifests/localized-pages/guides/alter-external-collection-schema.json"
       }
     },
@@ -23706,7 +24265,7 @@
         "group": "guides",
         "page": "upsert-entities",
         "page_url": "tutorials/development/insert-and-delete/upsert-entities",
-        "inputs_sha256": "51057af68aa6f489062cfb9f107b61cf2c789cb69fc612ea6ec60b479a6c0662",
+        "inputs_sha256": "72a375bb2180a7ce9e63e50473609421a109a7ccda7c6fa981b34fa5038a435f",
         "record": "generated/zh-CN/manifests/localized-pages/guides/upsert-entities.json"
       }
     },
@@ -25841,7 +26400,7 @@
         "group": "guides",
         "page": "snapshots",
         "page_url": "tutorials/development/snapshots/snapshots",
-        "inputs_sha256": "4b31a3f58de8ee644784f1a4642602e4aee0c5a2d5470026028086c1ee559a0f",
+        "inputs_sha256": "15797b1cc752784cf77a67731e72847cec346dd219dca4d19fc9da92292ff7fd",
         "record": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json"
       }
     },
@@ -26346,7 +26905,7 @@
         "group": "guides",
         "page": "multi-tenancy",
         "page_url": "tutorials/product-architecture/best-practices/multi-tenancy",
-        "inputs_sha256": "f91378213600a0ccf3342c6dc8d8ff0fe5d11e1f4e5c59fe95bd969a63c22bf5",
+        "inputs_sha256": "a6a146a04c358833c49d05bd863d6a5dbac49e87337fc495299e4e027115b7ba",
         "record": "generated/zh-CN/manifests/localized-pages/guides/multi-tenancy.json"
       }
     },
@@ -26399,12 +26958,12 @@
   ],
   "table_digests": {
     "tblkdIEI58OHEJn0": "d517d72b132c73aa7c9c5b22637f444849ccff91f26ac05891f8fa81993eb92f",
-    "tblMuHkoG4qMugeX": "ec6bccb2b563e7167a8d6d31d3eac10454c0d61f5521805426c13744b4817dd5",
+    "tblMuHkoG4qMugeX": "3d51e9d614de651895cbcf0ffbe184803f9f0aa295c5f6b0906b8e27b75af1bb",
     "tbloC4PVprwYo0P0": "e3e2203ffccb340201aebf0a0d0a3e274b4f0492feecdca888cc44d5230b871d",
     "tblr7Zec2ReTfRmw": "7b532c3ab1f58f4faaf677da42b0c842ca15bf5fa14bd4b4518abb4ad8bd9be4",
     "tblRaa3JnIhllHb9": "39e4ff2388f265b0445a2dc41871b7ffb386e86013148e447dc0adecfe1b80c7",
     "tblsw6S3J0ekcgNB": "c4d222c0b3da2ba2c92a7a065227dd26f519c451fcc55fc0890f1634c6e39bc7",
-    "tblYpqCgevikMomb": "a208ab317ff49e853ef09d45f9fcb01d75e80b69733860588d4615fd7f2cf0e0",
-    "tblzcM4ERJ00Wjjx": "5e265cd2b7c4fa5c3608a169be00e750c04caaff33854d53f23ba3b1eea3adf5"
+    "tblYpqCgevikMomb": "e27600fde418594de1193684b0b85d6f761f8f016040545814878e41b2467a75",
+    "tblzcM4ERJ00Wjjx": "f2319c44182738c6f7d6f189b73afb61b97c9cf87692f615c7e62b9ee6c2a786"
   }
 }

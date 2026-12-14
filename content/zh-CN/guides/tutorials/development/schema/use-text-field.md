@@ -173,10 +173,10 @@ TEXT 字段支持空值。要启用此功能，请将 nullable 设置为 True。
 
 ## 限制\{#limits}
 
-- 一个 `TEXT` 字段不能用作主字段、分区键或聚类键。
+- 一个 `TEXT` 字段不能用作主字段、Partition Key 或 Clustering Key。
 - `TEXT` 不能用作 `ARRAY` 字段的元素类型，包括 `StructArray` 中的标量子字段。
 - `TEXT` 字段不支持默认值。
-- 外部 Collection 不支持 `TEXT` 字段。
+- External Collection 不支持 `TEXT` 字段。
 - 用户无法在 `TEXT` 字段上创建标量索引。当 `enable_match=True` 时，Zilliz Cloud 会构建一个系统管理的文本索引用于文本匹配。此内部索引并非用户创建的标量索引。
 - 常规标量过滤运算符无法直接应用于 `TEXT` 字段。这些运算符包括 `==` 和 `!=` 等比较运算符，`>`、`>=`、`<` 和 `<=` 等范围运算符，以及 `IN`、`LIKE`、正则运算符（`=~` 和 `!~`），以及 `IS NULL` 或 `IS NOT NULL`。要按分析后的词元过滤，请在定义字段时设置 `enable_analyzer=True` 和 `enable_match=True`，并使用 [`TEXT_MATCH` 或 `TEXT_MATCH_FUZZY`](./text-match)。如需按相关性排序的全文检索，请使用 BM25。
 - 使用 `TEXT` 字段作为输入的 BM25 或 MinHash Function 必须在创建 Collection 时定义。之后无法通过 `add_function_field` 或 `AlterCollectionSchema` 添加，即使现有 Collection 为空，因为 Zilliz Cloud 无法根据已存储的 `TEXT` 值回填 Function 的输出。要向现有 Collection 添加此类 Function，请使用 `VARCHAR` 输入字段，或在 Schema 中包含该 Function 重新创建 Collection。有关添加 Function 及其生成的向量字段的详细信息，请参阅[修改 Collection Schema](./add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field)。

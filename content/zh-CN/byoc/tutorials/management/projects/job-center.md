@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 提供了一个直观的任务中心页面，将同一项目下的所有历史和异步数据任务整合在一起。 | BYOC"
 type: origin
-token: YtLLwrOl0in7OqkdMpPc4ZkxnVd
-sidebar_position: 2
+token: zh-job-center
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/job-center/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 项目任务
@@ -124,7 +123,7 @@ Zilliz Cloud 提供了一个直观的任务中心页面，将同一项目下的�
 
 ![cancel_job_cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/canceljobcn.png "cancel_job_cn")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **任务中心**。
 
@@ -150,7 +149,7 @@ Zilliz Cloud 提供了一个直观的任务中心页面，将同一项目下的�
 
 ![retry_failed_job_cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/retryfailedjobcn.png "retry_failed_job_cn")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **任务中心**。
 

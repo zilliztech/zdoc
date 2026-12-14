@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文介绍如何在 Zilliz Cloud 中创建和管理服务账号。 | BYOC"
 type: origin
-token: Bz43wpwj4i6pPdkLV5AcHdFOnIc
-sidebar_position: 2
+token: zh-manage-service-accounts
+sidebar_position: 79
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-service-accounts/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理服务账号

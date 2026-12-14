@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "湖检索型在 Zilliz Cloud 中采用基于用量的计费模式。系统会根据您的工作负载所消耗的查询计算资源和索引构建计算资源进行计费。 | Cloud"
 type: origin
-token: XEvpwUMfFirFkNkQZofcwUTcnvd
-sidebar_position: 1
+token: zh-lake-search-cost
+sidebar_position: 135
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/lake-search-cost/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 湖检索型费用
 
@@ -62,7 +62,7 @@ Indexing CU 费用用于衡量在湖检索型中为 [Managed Collection](./manag
 
 - 由 `Refresh` 触发的增量索引构建
 
-### 计算公式\{#cost-calculation}
+### 计算公式\{#cost-calculation-1}
 
 ```plaintext
 Indexing CU 费用 = Indexing CU 单价 × Indexing CU 数量 x 时长
@@ -107,4 +107,3 @@ Indexing CU 费用 = Indexing CU 单价 × Indexing CU 数量 x 时长
 `Indexing CU 费用 = (120 ÷ 60) × ¥1.88 = ¥3.76`
 
 `湖检索型总费用 = ¥7.52 + ¥3.76 = ¥11.28`
-

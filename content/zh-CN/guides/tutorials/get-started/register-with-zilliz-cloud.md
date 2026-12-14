@@ -72,7 +72,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - 在使用邮箱和密码首次登录后，请您完成问卷调查。我们希望了解您的数据规模及用例，从而更有效地为您提供服务。
 
-- 出于安全考虑，您的 Zilliz Cloud 控制台会话将在闲置 6 小时后过期。如果会话过期，请重新登录以继续使用控制台。更多详情，可参考[控制台会话](./email-accounts#console-session)。
+- 出于安全考虑，您的 Zilliz Cloud 控制台会话将在闲置 6 小时后过期。如果会话过期，请重新登录以继续使用控制台。更多详情，可参考[控制台会话](./email-accounts)。
 
 </Admonition>
 
@@ -83,7 +83,7 @@ import Procedures from '@site/src/components/Procedures';
 | 资源 | 说明 |
 | --- | --- |
 | Free 集群 | 免费使用基础的向量数据库功能，提供 5 GB 存储（可容纳 100 万个 768 维向量）、每月 250 万免费 vCU 额度和 5 个 Collection。如需更多资源或使用高级功能，请免费试用 Serverless 或 Dedicated 版本。 |
-| 免费试用优惠券 | 首次使用企业邮箱注册 Zilliz Cloud 账号时，您的组织将获赠 **¥300** 优惠券，有效期为 **30 天**，可用于试用 Serverless 和按量计费的 Dedicated 集群。优惠券使用完毕或过期时即视为免费试用结束。 |
+| 免费试用优惠券 | 首次使用企业邮箱注册 Zilliz Cloud 账号时，您的组织将获赠 **¥300** 优惠券。使用个人邮箱注册的组织不符合该优惠券的领取条件。优惠券有效期为 **30 天**，可用于试用 Serverless 集群和按量计费的 Dedicated 集群。优惠券用完或到期后，免费试用即告结束。 |
 | 延长优惠券有效期 | 如果您绑定了云市场支付方式，注册时获得的 ¥300 优惠券有效期可延长至 **1 年**。如需更多优惠券或延长试用期，请[联系销售](https://zilliz.com.cn/contact-sales)。 |
 
 <Admonition type="info" title="说明">

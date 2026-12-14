@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "集群角色定义了用户在集群中的权限。具体而言，集群角色控制集群用户在集群、Database 和 Collection 层级的权限。 | BYOC"
 type: origin
-token: A1MewOIxbi6Lq3kmiFkcqVt7nZf
-sidebar_position: 1
+token: zh-cluster-roles
+sidebar_position: 89
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cluster-roles/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理集群角色（控制台）
@@ -141,7 +140,7 @@ Zilliz Cloud 提供 3 种内置的集群角色，每种内置角色都包含了�
 
 ![edit-custom-role-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/edit-custom-role-cn.png "edit-custom-role-cn")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标集群的详情页面，点击 **角色** 页签。
 
@@ -157,7 +156,7 @@ Zilliz Cloud 提供 3 种内置的集群角色，每种内置角色都包含了�
 
 ![delete-cluster-role-cn](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/delete-cluster-role-cn.png "delete-cluster-role-cn")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标集群的详情页面，点击 **角色** 页签。
 
@@ -168,4 +167,3 @@ Zilliz Cloud 提供 3 种内置的集群角色，每种内置角色都包含了�
 1. 点击 **删除**。
 
 </Procedures>
-

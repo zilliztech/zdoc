@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中，数据传输可以指流入 Zilliz Cloud 的流量、从 Zilliz Cloud 输出到公网的流量，或在 Zilliz Cloud 内部两个资源之间的流量。数据传输费用基于传输的数据量计费。 | Cloud"
 type: origin
-token: RZoSwcpJniF0ZxkfhaDcFUHin4A
-sidebar_position: 6
+token: zh-data-transfer-cost
+sidebar_position: 140
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/data-transfer-cost/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 数据传输费用
 
@@ -122,4 +122,3 @@ import Admonition from '@theme/Admonition';
 ### 示例 3：同地域传输\{#example-3-intra-region transfer}
 
 假设您的集群部署在阿里云华东1（杭州）并启用了审计日志功能，需要将此集群的审计日志转发到同区域创建的阿里云对象存储（OSS）桶中。由于是同地域数据传输，因此数据传输费用为 ¥0。
-

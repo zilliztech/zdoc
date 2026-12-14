@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "BYOC 计费基于承诺 vCPU 容量。当您购买 BYOC 时，需要签订一份包含特定承诺 vCPU 容量的合同，该容量决定了您的 BYOC 组织可使用的许可容量。 | BYOC"
 type: origin
-token: HnUxw64aKibN0RkFBEsceIi2noL
-sidebar_position: 1
+token: zh-understand-byoc-billing
+sidebar_position: 118
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/understand-byoc-billing/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 了解 BYOC 账单
 
@@ -120,4 +120,3 @@ $900 / (365 × 24 × 60) ≈ $0.0017 / vCPU / 分钟
 - 如果超额用量变得频繁或可预测，请增加承诺用量。
 
 - 在进行大规模扩容之前，确认您的许可用量和按需设置是否能够支持目标配置。
-

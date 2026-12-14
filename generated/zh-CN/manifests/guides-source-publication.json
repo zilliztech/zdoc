@@ -843,7 +843,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/collection/external-collection/create-external-collection.md",
-      "sha256": "ea38ab5389b282fe72337416b1a26401cb9189da1969454233fca2957ce9fa58",
+      "sha256": "753547a5d3f73406692d75715f1f3a8df76de3ff201b53352ac979f1728a33c6",
       "docToken": "zh-create-external-collection",
       "revisionId": null
     },
@@ -1161,13 +1161,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/insert-and-delete/upsert-entities.md",
-      "sha256": "8a496fbdae4f2dcf4236d0958020b44e44ddcb7deece58a98adaa3a0c2b1ef8b",
+      "sha256": "f3dbb67b5b91f1e321ab28bd8b2e47ed54b48e2e2a3db44528daf1baa08c24a1",
       "docToken": "zh-upsert-entities",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "sha256": "28491b259356c73294907b3a43394cfb0864ef517a40dd37da7cd78259edb0c6",
+      "sha256": "33e5eb866e8092da037698ba25baa6e16774f4624b9b816f48e6c1e5698712f0",
       "docToken": "zh-add-fields-to-an-existing-collection",
       "revisionId": null
     },
@@ -1179,7 +1179,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/alter-external-collection-schema.md",
-      "sha256": "51a4ea5e274a465d41ae4eb5397c8a2d3580d87bd8f8b671ca5bbfebfa725ce2",
+      "sha256": "dbb6b24de9d59702c8dfefccbc8210fe2ad6618f25af8cc7749ced53058ab378",
       "docToken": "zh-alter-external-collection-schema",
       "revisionId": null
     },
@@ -1299,7 +1299,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/use-number-field.md",
-      "sha256": "462d35645c1aec08ee213646548c383a82d734b97104f4715de621aa52709902",
+      "sha256": "d39b02e625f45e686bdabba2d65ec4dc9a3485d56598988e662acbd989f800df",
       "docToken": "zh-use-number-field",
       "revisionId": null
     },
@@ -1317,7 +1317,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/use-text-field.md",
-      "sha256": "280b56cf27afb7982c53c0282fc2e1d1a56c8225e58d2f42a65601010138cb2c",
+      "sha256": "9f0ba09ad4609ca3849cbf0e7e15627634c9d6a5f7510233c614239e1f599cfc",
       "docToken": "zh-use-text-field",
       "revisionId": null
     },
@@ -1419,7 +1419,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/get-and-scalar-query.md",
-      "sha256": "2bb111477102f29e8dac34bc46af7e6c32c5acf44bd4ca4c1b34c00a8a521aec",
+      "sha256": "2c3023c4b66085e455cc99c7b216800217b2f84e34e863a408116a66e6dafe88",
       "docToken": "zh-get-and-scalar-query",
       "revisionId": null
     },
@@ -1575,7 +1575,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-authentication.md",
-      "sha256": "e08e6fb6fcb4963c69ccaadd4ebb07b281a0b28dafef22f7120a0ea1baa1605a",
+      "sha256": "ccebeee72e9795f5759c0d9c8c14f570c60e79aef1ffdc46b36ed166108374a5",
       "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
       "revisionId": "4855"
     },
@@ -1671,9 +1671,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/register-with-zilliz-cloud.md",
-      "sha256": "2985cbb267234b9dd859e0b0be173c1fcae9475b66f291da5bf2600028f5df68",
+      "sha256": "c7b6101a6627e5fd0654281076b06cf4be3f4b6484956afbd118a7bfce3c36a2",
       "docToken": "VLvsdfwWZo2tf5xqwGdcYBE7nyh",
-      "revisionId": "66"
+      "revisionId": "69"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/select-zilliz-cloud-service-plans.md",
@@ -1689,27 +1689,27 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-control/access-control-overview.md",
-      "sha256": "3fa5e4f4b42b2f2aa43c7091a6237fc6a0239b9d846d44508c975b71ad83f88d",
-      "docToken": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
-      "revisionId": "226"
+      "sha256": "d05114012a706cf8a3a97ea4e8fc67974d7dba566dd87bc93b8e7ad48b5dbe00",
+      "docToken": "zh-access-control-overview",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
-      "sha256": "a14968ef46320a218727d860f617f1a73a72282ba333778bfbada8cc45d6377a",
-      "docToken": "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-      "revisionId": "477"
+      "sha256": "b6bd0b8dcf6837559b108ecdd0fe684e5db66373dd6e9eccbb767b8b4ae40a4c",
+      "docToken": "zh-cluster-roles-sdk",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-      "sha256": "5e4bb9cc1304e183712f799b26eb049e974d6e837025145718e5fc89b196b95f",
-      "docToken": "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-      "revisionId": "667"
+      "sha256": "57512d4dc9ac0360c9bbe5d6a1267c8c4b888029af4e65e2484366beebf8aa47",
+      "docToken": "zh-cluster-roles",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-control/manage-platform-roles.md",
-      "sha256": "7cf17565285833521b6bd83731fe74437e52676bf9d506df04aba2cd481cb164",
-      "docToken": "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-      "revisionId": "162"
+      "sha256": "31120ce9c21692daa1adf41d83ed13d451645f0e2460a34f4fe387ca91384895",
+      "docToken": "zh-manage-platform-roles",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
@@ -1719,9 +1719,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-control/privilege-reference/platform-privileges.md",
-      "sha256": "28513f17cc96006b1bdd71875a95aa9a53e6acfd37f54350c40a389e1fbbbd02",
-      "docToken": "VUtXwhev1ibEBakSLqaciuWSnte",
-      "revisionId": "154"
+      "sha256": "7434e362de06c1a892822014e2b04bde2c7a7c3058e8dbbc274642b1afc11660",
+      "docToken": "zh-platform-privileges",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-logs/access-log-overview.md",
@@ -1761,27 +1761,27 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/authentication/cluster-credentials.md",
-      "sha256": "25137aca5788c91bc1d9b9d21c36925a8ae3bde10ede99d7038ebac1fea6f689",
-      "docToken": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
-      "revisionId": "448"
+      "sha256": "d9ade259ea01f15a602923e1dbb6fb86b97f6d328d75cf70ff875171d5a7437c",
+      "docToken": "zh-cluster-credentials",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/authentication/email-accounts.md",
-      "sha256": "1609fb6c0b6fa01dfc1b41b00e5c5cd55517a2e8a6ee24ba752132e14138d7a4",
-      "docToken": "SVnkw5IkNiOfALkijr1cw91vn3L",
-      "revisionId": "537"
+      "sha256": "18f43be578988ff55e9cb7ee657673ed140ea3bde69dea3edf4874b56f49db49",
+      "docToken": "zh-email-accounts",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/authentication/manage-api-keys.md",
-      "sha256": "b6b9363f160766e6fdda61deb631d7095b25747b2fe8c49f89731bd15d5ada1e",
-      "docToken": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-      "revisionId": "88"
+      "sha256": "b1b8684e7b138df557f90baa915ff2d684bdfcc25d69a73050ec22877a570fa3",
+      "docToken": "zh-manage-api-keys",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/authentication/multi-factor-auth.md",
-      "sha256": "02fb86bcfb5829061d6e9312d1dde6fd392f60046a2b00bae94c1c371c95de93",
-      "docToken": "EWAWwESijisVHFkoAEbcfhvPnZb",
-      "revisionId": "405"
+      "sha256": "ecde8445547dd061e68a5dad8a8d6105420d4df53025f402b6d4e688b6217187",
+      "docToken": "zh-multi-factor-auth",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/create-backup.md",
@@ -1809,25 +1809,25 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/manage-invoice.md",
-      "sha256": "1faa68d42d4946b2198957b79e5129e86ccb55c657c94c0f024720d145a38cbd",
-      "docToken": "VtUpwheHgiB0E2kZIRIcyW3Nnth",
-      "revisionId": "419"
+      "sha256": "39e42f39f80c84c18afd08a420ee8d23689f033df4f37455371f7c61128bc4ec",
+      "docToken": "zh-manage-invoice",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/payment-billing.md",
-      "sha256": "1bd1b848fd7475643e2b95d70f55d14eb68df74851bb2626333d484834903e32",
-      "docToken": "Uj7IwJpneijPROkAZN7cJRLInrc",
-      "revisionId": "319"
+      "sha256": "2e73ad07e1d5dc0552854f1f11f4d78ca4285a3091a97f9b102043e014fd27ef",
+      "docToken": "zh-payment-billing",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace.md",
-      "sha256": "a7e42aaf9b08b532cb26a51c42a698a1613c02b714eaf2d18961567fe213e39f",
+      "sha256": "5c5b6c53d99fc4e0d043dd40c198708581b5e31cf7799a0104cdb2406a54bb62",
       "docToken": "UTRZwxLf3ikwvbkXrKjcWAwOnmg",
       "revisionId": "2198"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/set-up-payment-method/amazon-marketplace-cn.md",
-      "sha256": "f65432727dc3ba7be79a724cf1b2e3c0c9c0b508e82885f0d691aaba8465617a",
+      "sha256": "1b466d829361fec6da073730adb4a772b624845a08b7d1c4a600c947a1b243a1",
       "docToken": "LNxnwCaoeiwvxVkQqCTcWmMFn5g",
       "revisionId": "368"
     },
@@ -1845,21 +1845,21 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/understand-byoc-billing.md",
-      "sha256": "5fc883bde609f644ab03771161a62aa7c8d21868b6046f9b946580b033520ca2",
-      "docToken": "HnUxw64aKibN0RkFBEsceIi2noL",
-      "revisionId": "258"
+      "sha256": "8557481805f0777181bf00b04cb59561baaefaf973f84994a6235e1fdd1ad419",
+      "docToken": "zh-understand-byoc-billing",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/update-billing-profile.md",
-      "sha256": "b6c690aaaa18d3c74f914d0c45783f5773bacf7e365ba16dc4a806870ab5674b",
-      "docToken": "YJNZwKdCTia9L7k5o93cdAUynOg",
-      "revisionId": "80"
+      "sha256": "07daead369a09950d51259ad100f2b708bb8e46d22c1f90c6fdc6c6550cd3390",
+      "docToken": "zh-update-billing-profile",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "8a761aaf7d612fa32004d1ce3f4f00b203c774118dae2c63d2485eebbcc24ef1",
-      "docToken": "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-      "revisionId": "3608"
+      "sha256": "102a94dba7935af6ce08bbf630c73931d09958b2e7b1be9680674cce518b4131",
+      "docToken": "zh-view-invoice",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
@@ -2001,9 +2001,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "a847a643a4ded136667c16289938698f66940a25b1e3818f565ec78d89e581a8",
-      "docToken": "DeRWwlqYKiH76okxiaBcVFPjnMg",
-      "revisionId": "713"
+      "sha256": "5902814a7399f8f3b3ed621c1843ec6f2c56e9eb2c80667128cd375690e19915",
+      "docToken": "zh-analyze-cost",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/identity-management-overview.md",
@@ -2031,9 +2031,9 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/manage-service-accounts.md",
-      "sha256": "c2232cdbba78f68ca6030e763dd2175a6597afa447e9a7dbecb37120fced86a0",
-      "docToken": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-      "revisionId": "41"
+      "sha256": "1eca52c54f6f742168eb448725208e7e833cd888572d3948e8584994c3c3f967",
+      "docToken": "zh-manage-service-accounts",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/single-sign-on-with-okta.md",
@@ -2127,27 +2127,27 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/organizations/organization-settings.md",
-      "sha256": "b999b57748f57b8d00c61c0ab2c2b0e24cdd81877066d16661fa64df0a8f4d7c",
-      "docToken": "AkYpwsObJihszLkXBz6ca0XDnOc",
-      "revisionId": "478"
+      "sha256": "b0cddd0e708c6d5da067393aa0057f1eec2a705e5536f6c76b32d92497ed66c1",
+      "docToken": "zh-organization-settings",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/organizations/use-recycle-bin.md",
-      "sha256": "f9da4adeb8429ea54cc5b427131e42c402025dac2e1cd8ebf54a5d70d0d1adb8",
-      "docToken": "FgDZw6JJuiICETkqrqHckN4pneb",
-      "revisionId": "340"
+      "sha256": "08af252da27d4a720bead004f87120dfc6d133399bc7d974d9b5c4a17753a962",
+      "docToken": "zh-use-recycle-bin",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/projects/job-center.md",
-      "sha256": "fa04ff2e0fefafc4f1fe758f84821a323c12b6179810a4c1ce7fd388bac649ac",
-      "docToken": "YtLLwrOl0in7OqkdMpPc4ZkxnVd",
-      "revisionId": "252"
+      "sha256": "1798dc7c25df6f79d064414282b5b5f914ec5cc0a0e6eff072a1fea3644f387d",
+      "docToken": "zh-job-center",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/projects/manage-projects.md",
-      "sha256": "7f15aff21d8a03e7002e1a9a601f6cca1f5458d1fd60f7a4709c8c2acc747286",
-      "docToken": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-      "revisionId": "1075"
+      "sha256": "c4b521c3a7db42ebe793b38c710431c845b01a2641b0abac63e3b7ace42a83ef",
+      "docToken": "zh-manage-projects",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/slow-logs/configure-slow-logs.md",
@@ -2175,7 +2175,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/product-architecture/best-practices/multi-tenancy.md",
-      "sha256": "f5a463ecc730088f8719f42925bd3fe744c393840323e4f1fe8734cdaf1c6aec",
+      "sha256": "25586e5c624c258b07e4186514527259a5e05aa462f6596875a5a108b6bfc660",
       "docToken": "zh-multi-tenancy",
       "revisionId": null
     },
@@ -2553,7 +2553,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/external-collection/create-external-collection.md",
-      "sha256": "8d1a873696a128a412a9cf86e61e9c5ed1cf7f9e333845638553908c5aeb083c",
+      "sha256": "9add5724349cc56b73b70c9d87f99f1f3717537b206aa7ba9a15fb1d19542205",
       "docToken": "zh-create-external-collection",
       "revisionId": null
     },
@@ -2895,13 +2895,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/insert-and-delete/upsert-entities.md",
-      "sha256": "b6afca8d05eb8afac256afb23b4c14e9b32b60e7c7976ed04903ded832e373a8",
+      "sha256": "3a96d9c5cc5f7f883ffa5f6a6792a6d81137c9c0d527aeb7516a1b6ad67c776a",
       "docToken": "zh-upsert-entities",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "sha256": "6d78de4224a81ea003128ce694f3d29dfbb5cde810a44629d7d91ef378f72614",
+      "sha256": "a15d69a5ffaee4a0d69bde67766d48e655f1465e206ead9aadfa69e64431d481",
       "docToken": "zh-add-fields-to-an-existing-collection",
       "revisionId": null
     },
@@ -2913,7 +2913,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/alter-external-collection-schema.md",
-      "sha256": "97591c106fa74823429f58ec1184fe4cbc66dc9e21f438f461703a17c97dbef5",
+      "sha256": "077d395764c74b3adfe8e06ee987a3af14c71fa9a0cfb367bc5d4c7262bb6aaf",
       "docToken": "zh-alter-external-collection-schema",
       "revisionId": null
     },
@@ -3033,7 +3033,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/use-number-field.md",
-      "sha256": "62c036505d295edc94e1974e1c0933f58e69df7bbaba26ce389e9a8d59efd2ea",
+      "sha256": "64a512dea7d06b2d1cd8f9f0cc9f85f63417e471849f5c36d723d7320931f55e",
       "docToken": "zh-use-number-field",
       "revisionId": null
     },
@@ -3051,7 +3051,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/use-text-field.md",
-      "sha256": "dfae02cf149177b1c8b9e6a6013c23f05e7604d5d62eea85b6580da77c3b007c",
+      "sha256": "7d62135923d71fc442bf298cbb7e17e6732532385a4074053b64884dfa621743",
       "docToken": "zh-use-text-field",
       "revisionId": null
     },
@@ -3153,7 +3153,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/get-and-scalar-query.md",
-      "sha256": "1444e30cd40619e747c2710ace73192b293485a3c9ee950aacd1f66dadea4531",
+      "sha256": "5449bb6f4c85ac043e73692b682537d249e4319fa859263d083cfd48fe509b26",
       "docToken": "zh-get-and-scalar-query",
       "revisionId": null
     },
@@ -3291,7 +3291,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/snapshots/snapshots.md",
-      "sha256": "950436aaee8a0e3050043ab54dccb209c2f6d7d1ecfabcff401a60aaa16367f8",
+      "sha256": "03547fda7620747511be7dd4150ae8eeaae1d214a9a3a73be7c6111bdedc1ebe",
       "docToken": "zh-snapshots",
       "revisionId": null
     },
@@ -3333,13 +3333,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-account.md",
-      "sha256": "bbedd38ddef39d579c27eb5cddb5d9bb4d4ce12b20528a04e0cf1a06dcaa6ab7",
+      "sha256": "c4522e54b04d2c44207a837093b01dc1315da0a36f9c4b5e17d63b993f5a4913",
       "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
       "revisionId": "4855"
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-authentication.md",
-      "sha256": "ade9f7ac6d22743a49be934ab98a61cb644e2322d7abb8e162e289ad05511db1",
+      "sha256": "f6fcef39f66d21e8f7e6c5c2b3573ddef55ca23d66168eeec55981f4d79eeb19",
       "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
       "revisionId": "4855"
     },
@@ -3447,13 +3447,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/register-with-zilliz-cloud.md",
-      "sha256": "ee5ae04bca9609b2ddfb5e57c2b59f76ab1844e551723087eb3b233bbc2bcbdb",
+      "sha256": "7ae52da03e68208621c2b5ccd607131db722402c7dad223ef2ab063bc72aa128",
       "docToken": "VLvsdfwWZo2tf5xqwGdcYBE7nyh",
-      "revisionId": "66"
+      "revisionId": "69"
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/changelogs.md",
-      "sha256": "e85a27ead3aa204d4428a410c192a929cfccd3ce51fed7c42c25c760bd1d0eaf",
+      "sha256": "dda94a614d18c6e912fce01c8ce1e225490a0f90380c4a0fa8269016b8b98f0c",
       "docToken": "JziCwn071iCV1tkX4NZcwGSDnmc",
       "revisionId": "2262"
     },
@@ -3531,7 +3531,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-230.md",
-      "sha256": "53f541f862c27b55ef3a435f3f4c05614218d846b36db66e6a5d715f5b0b8182",
+      "sha256": "ac330e6b445fe812322ec06e89e37a521fd43db0f4978115136c1e26b8ebb415",
       "docToken": "BuuSwsbhEiIHDJkB9YSc63xAnrh",
       "revisionId": "237"
     },
@@ -3585,7 +3585,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2604.md",
-      "sha256": "c01a09b9b59a1b6fdc860e95b654aebffc84d215d39a292457b699e9c19ecb01",
+      "sha256": "06afa2286351184223e718b51e56ea42f9b7d07e4a407e0e5a1351b790488099",
       "docToken": "Ahgkw1upqiFne0kMJBaciMyEnac",
       "revisionId": "1241"
     },
@@ -3663,27 +3663,27 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-control/access-control-overview.md",
-      "sha256": "ec6642060ca3ff7f00da994f5aadf471c54b01dda9712077ea282300a3689580",
-      "docToken": "HA7nwc7s2i1mmDkdT62cAyZxnwb",
-      "revisionId": "226"
+      "sha256": "33207d46c1bded584f6460ade3bfbdf77a65b561ebc053d35c4e18c80bd06b7d",
+      "docToken": "zh-access-control-overview",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
-      "sha256": "33c8af2825c6b7699e9a369241d84aff62d01be5ac1b05b725651dc30760ebe9",
-      "docToken": "IrLSwdkWWiSeshkNHfVcYhIjnHy",
-      "revisionId": "477"
+      "sha256": "62cbba26d88567806175f1776d213bb8d22e1b43034d94eb2cecb6f45963d7fd",
+      "docToken": "zh-cluster-roles-sdk",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
-      "sha256": "6cc24b90643ed10c8846326d3aedcdc5fad69dab5681629d9489397fa67f9dde",
-      "docToken": "A1MewOIxbi6Lq3kmiFkcqVt7nZf",
-      "revisionId": "667"
+      "sha256": "223fd901c8772b0f5b0bd5b581e81170e609f990a2cdd21c015f3c2fb9f72d9e",
+      "docToken": "zh-cluster-roles",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-control/manage-platform-roles.md",
-      "sha256": "75dc34d63e41ab20e9cddd343e6c3685ae8b8c6421a455e94cc7c0c0972c6f6b",
-      "docToken": "MNqIwPF2diSEbtkWO0TcoRGRn3i",
-      "revisionId": "162"
+      "sha256": "231b023ec1f58b6ccf70ccd26054a970d8157df3193c617a657c94adbff40bd7",
+      "docToken": "zh-manage-platform-roles",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
@@ -3693,9 +3693,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-control/privilege-reference/platform-privileges.md",
-      "sha256": "732b1586c362be830cc6753962258fb99d338a0f3315636748ab00757e8eedce",
-      "docToken": "VUtXwhev1ibEBakSLqaciuWSnte",
-      "revisionId": "154"
+      "sha256": "c8c99dbac569d93101f6e40fe4136abd084185b06e99392a806dff4cb6fc1aac",
+      "docToken": "zh-platform-privileges",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-logs/access-log-overview.md",
@@ -3735,27 +3735,27 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/authentication/cluster-credentials.md",
-      "sha256": "64eed726b42db5cc6c2726e701d30833d4f4c240a6fce4a98cb7d0de62ee4ed4",
-      "docToken": "VNWiwtYwGi9m0Okhj3Zce8wAnte",
-      "revisionId": "448"
+      "sha256": "df2cf5cd278829ca5b23a51872deb6ed78c04481494a6a4d05119469ad0cf68e",
+      "docToken": "zh-cluster-credentials",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/authentication/email-accounts.md",
-      "sha256": "fbb5a02e521a22902925cf960340eb25e645626cc0cabed6f65a30515a853cb6",
-      "docToken": "SVnkw5IkNiOfALkijr1cw91vn3L",
-      "revisionId": "537"
+      "sha256": "5a0c2b09f1a2fc710bf40b0d4f12fb3bbf0ec3319c15b2e4b341744073e259cc",
+      "docToken": "zh-email-accounts",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/authentication/manage-api-keys.md",
-      "sha256": "73072e19907b9c70c2868f197839589fe11b8d8207d69da5121cbaa353f4e52a",
-      "docToken": "Fjz9wIldqis3VPkrBJncZGmKnRc",
-      "revisionId": "88"
+      "sha256": "b3f115331685082a24e438dd7dd1c87c5a9ee51c709a753bbe0662453a4bd78d",
+      "docToken": "zh-manage-api-keys",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/authentication/multi-factor-auth.md",
-      "sha256": "8b5fb1c5a8921e55dcb67deb475a8e4d7ac24bf2b0f9574473d4163ffb0bd7df",
-      "docToken": "EWAWwESijisVHFkoAEbcfhvPnZb",
-      "revisionId": "405"
+      "sha256": "b5a058a271e2492c08537e6219d92c8c15165aebd611e719c16fb0d35f0c517b",
+      "docToken": "zh-multi-factor-auth",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md",
@@ -3795,15 +3795,15 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
-      "sha256": "f075c947478d3655aae3cc562c7b4c2d189adfe3e8fc197edac2b36663ad9d3c",
-      "docToken": "OzZfwGPsaiFv7zkFpPOcOKddnSd",
-      "revisionId": "245"
+      "sha256": "0cbf40c4388a38b14f48be0e9b4f2628d1e3da544f6e127a260ef83ff5c05520",
+      "docToken": "zh-failed-payments-organization-recovery",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/manage-invoice.md",
-      "sha256": "7df4c5d4f5a7aeaa2f713c5aa0bb3d10fc7a343b35ac99f6e7fb91481defd4de",
-      "docToken": "VtUpwheHgiB0E2kZIRIcyW3Nnth",
-      "revisionId": "419"
+      "sha256": "9f2ad2ce2e4fd14de66de4646726837f6e67cadf1a8e3916d3d5cc3137ed2858",
+      "docToken": "zh-manage-invoice",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/manage-orders.md",
@@ -3813,9 +3813,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/monitor-billing-alerts.md",
-      "sha256": "e1d9b888591830b28e8f8cf542368ac3b583b33e2a371cfd1c4d37cf780efb40",
-      "docToken": "VHz6wyqArieXOpkujoRctW0hnng",
-      "revisionId": "104"
+      "sha256": "e5f2ed6ca77eea40a00b8ee5045df62e96beaceb712e953616a74fc013998329",
+      "docToken": "zh-monitor-billing-alerts",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/notice-on-config-changes.md",
@@ -3825,9 +3825,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/payment-billing.md",
-      "sha256": "2ed4b320ec6183f07bd36125a20e47caec92898cb39d96ceea93b91fab40ffb7",
-      "docToken": "Uj7IwJpneijPROkAZN7cJRLInrc",
-      "revisionId": "319"
+      "sha256": "830236972744d3eeb85643897f4638246cb588f29bcb8121198a8ce72d0ad29f",
+      "docToken": "zh-payment-billing",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/renew-annual-subscription.md",
@@ -3837,13 +3837,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/aliyun-marketplace.md",
-      "sha256": "beab36332a425e95059e82299f60f7898da420218bd8e24c34189b3b08068607",
+      "sha256": "1bf66a246f0d675907ef5a34029542c6503381abc2620b75ced45253aea0a8ef",
       "docToken": "UTRZwxLf3ikwvbkXrKjcWAwOnmg",
       "revisionId": "2198"
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/set-up-payment-method/amazon-marketplace-cn.md",
-      "sha256": "736fce8bede4991f3ebd72f89e1a121a18e404d01067a458c36de7b67f430149",
+      "sha256": "001651dafb3054b115b38da679e654716adca94485c2d1c222ff6517dad171e5",
       "docToken": "LNxnwCaoeiwvxVkQqCTcWmMFn5g",
       "revisionId": "368"
     },
@@ -3861,15 +3861,15 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/update-billing-profile.md",
-      "sha256": "2964bb4e932c7783f9cd13f4fd03dd1abff7cdee105791409198ded21898dad1",
-      "docToken": "YJNZwKdCTia9L7k5o93cdAUynOg",
-      "revisionId": "80"
+      "sha256": "1c50aaafa534c9f001107b1e81dbd9293e7dba88c48c4477f5df7d1fb666f249",
+      "docToken": "zh-update-billing-profile",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "9e779307ceb8b89f7b0fd4361d6aec5cdc991c78a788e66d4b0d8951dd606956",
-      "docToken": "NhbHwPiL2i4KWskrcO4cDrSNnzh",
-      "revisionId": "3608"
+      "sha256": "894bb271b43386af0e94ebd2dea6ff071fc20d3302e64e0a2e0a6b075b7bd8dd",
+      "docToken": "zh-view-invoice",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
@@ -4017,57 +4017,57 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "f0d1c727662e3db8d1a394a31115bf415ef3683f8a3d4ecfb2a97ff16b48fd08",
-      "docToken": "DeRWwlqYKiH76okxiaBcVFPjnMg",
-      "revisionId": "713"
+      "sha256": "ef643f7307f1aa3aac8f1f0347ec87960e5b91ec78623163a5ee372f9e226d55",
+      "docToken": "zh-analyze-cost",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/cost-optimization.md",
-      "sha256": "5925bc6d63b91d013df6ab259041b21d215c46b6adc7e9ec7c0c46bcb466d93f",
-      "docToken": "ObcZwiYelidyeTk8HGaclpWTnFe",
-      "revisionId": "827"
+      "sha256": "3ecdff2e5c0f9ae3ff05ea6e4b05338e4619f45d52de9e261b7d960e3eb11a26",
+      "docToken": "zh-cost-optimization",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md",
-      "sha256": "054d4a9f243f7c011472a6f9e8afa473efb890740b1b6aea9cbf967754f9c0f3",
-      "docToken": "HrONwUQ4riQnbgkZGY0ceLp9nUg",
-      "revisionId": "273"
+      "sha256": "9b71661822e22fbd00f83a6ad30744c318d002316589ea48dd5a56e4e08e49ca",
+      "docToken": "zh-audit-log-cost",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/data-transfer-cost.md",
-      "sha256": "a4f542681518514dcda311d19b50e06ab0daf71424800e0829fe0cf5bcf206c5",
-      "docToken": "RZoSwcpJniF0ZxkfhaDcFUHin4A",
-      "revisionId": "401"
+      "sha256": "6463a0aeb252b55ef153cbd2b029d69da93d0e877ca523d10ee36fe1a67ba64b",
+      "docToken": "zh-data-transfer-cost",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/dedicated-cluster-cost.md",
-      "sha256": "ad53b412094b6d6c96b3f2f23b6c05317f9400378bd3f19fbd7cd35498733853",
-      "docToken": "Gc0Cw50sPikX4vkCxU7cw7kunzb",
-      "revisionId": "409"
+      "sha256": "47bdae7bdf438f665a28f7bc14d89f2e79a01bf293562e8e2fc4005a766c8328",
+      "docToken": "zh-dedicated-cluster-cost",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/lake-search-cost.md",
-      "sha256": "6a5afe3df311fa884d64c25783d1dacda0babb653404ad089b353620c2cdd21c",
-      "docToken": "XEvpwUMfFirFkNkQZofcwUTcnvd",
-      "revisionId": "291"
+      "sha256": "38acc36dc5f1fb443c1a33d4f290e4fe61223cf005c2f60c835ef029524823c3",
+      "docToken": "zh-lake-search-cost",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md",
-      "sha256": "b937d0848e2c3cfe8098cb438c62505934905309636ba4300ed541ca30d94242",
-      "docToken": "MfZawdBV9iFGi4k7HRbcyyj2nCh",
-      "revisionId": "378"
+      "sha256": "b7f245defe3d339f1f7819043c6f0701b3520fd287624c2ffdaa876f7c3b2368",
+      "docToken": "zh-serverless-cluster-cost",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
-      "sha256": "220dc825cae7da6ad98ba73a49bffe0cb5df4d7cd9d8ddaa4fac672942d186ab",
-      "docToken": "Lv3Awu3uHiZ99AkGKXYc7D0JnCd",
-      "revisionId": "586"
+      "sha256": "79ac1d068d7b7824cbbc6f90ca4fe2cf2ef29bf871277ab298abf18f20c70109",
+      "docToken": "zh-storage-cost",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
-      "sha256": "0e9a5c49af6813edfcbc541a6cd6432251410e006d487a51dbcdb8076e7ef14c",
-      "docToken": "LuNmwpQRKiOz4ZkEkl4cTkNtnpk",
-      "revisionId": "198"
+      "sha256": "b3f461cc76be483df62b2e0e9bb90fdfed12376e7bda3f706e2910ef695c5433",
+      "docToken": "zh-storage-request-cost",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/identity-management-overview.md",
@@ -4095,9 +4095,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-service-accounts.md",
-      "sha256": "8f2d53e8b781b161c257afa87ee4f27929b7a9865e434ef68b820d323cfb6c62",
-      "docToken": "Bz43wpwj4i6pPdkLV5AcHdFOnIc",
-      "revisionId": "41"
+      "sha256": "c54c31419821c9eaee468a4564f9ce7a26bb5eb55cb00cda277921cf707cb741",
+      "docToken": "zh-manage-service-accounts",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/single-sign-on-with-okta.md",
@@ -4251,15 +4251,15 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/organizations/organization-settings.md",
-      "sha256": "800dd80bc8d2dcf463e5b2f69bbd5be085a998cbb8abd623349099d3005ac892",
-      "docToken": "AkYpwsObJihszLkXBz6ca0XDnOc",
-      "revisionId": "478"
+      "sha256": "1cf175a5f75089e13574251cc7d7198e9a8d4d23f6ef3a323aeabdefffe6c835",
+      "docToken": "zh-organization-settings",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/organizations/use-recycle-bin.md",
-      "sha256": "29ef589e0e2877da6ca74241d817dd984c5d4cebe19ed602b306067de930c73b",
-      "docToken": "FgDZw6JJuiICETkqrqHckN4pneb",
-      "revisionId": "340"
+      "sha256": "12775c2c8a5ff76ffc3706e5d44fba80d46af2ee1f5dd93077dd60c352d1a84f",
+      "docToken": "zh-use-recycle-bin",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/private-endpoint/aliyun-private-link.md",
@@ -4281,15 +4281,15 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/projects/job-center.md",
-      "sha256": "471d5f76f62edc091f2643ea70cf2b5dd454e4276601b2ca827c342c8fc14523",
-      "docToken": "YtLLwrOl0in7OqkdMpPc4ZkxnVd",
-      "revisionId": "252"
+      "sha256": "26f554b618b443c545225b25f5f6052207280621fda573c7d03c871279031764",
+      "docToken": "zh-job-center",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/projects/manage-projects.md",
-      "sha256": "56853cddc0d3f92e02ac7a7e4bc1da0d70d8dea91bead5cfc014fb8b74f9f0ef",
-      "docToken": "KHwEwoWy3iSRO1kTpIjc21jNnsb",
-      "revisionId": "1075"
+      "sha256": "1fc9adeabf3b1fb6fe72101bed22263027829600e5d5577149ea784cc38eca64",
+      "docToken": "zh-manage-projects",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/slow-logs/configure-slow-logs.md",
@@ -4317,7 +4317,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/product-architecture/best-practices/multi-tenancy.md",
-      "sha256": "28dca02592f66b88b7a4e109f8b49c7ce29389c8c521a050e19fe339fe661883",
+      "sha256": "64f44bd266d66b5038b5a527ad452c16c9360f3c139fb582b6c6ce773c9ef523",
       "docToken": "zh-multi-tenancy",
       "revisionId": null
     },

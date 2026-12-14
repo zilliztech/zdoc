@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本参考列出了 Zilliz Cloud 访问控制使用的平台资源权限，并展示内置组织角色和项目角色如何映射到这些权限。 | BYOC"
 type: origin
-token: VUtXwhev1ibEBakSLqaciuWSnte
-sidebar_position: 1
+token: zh-platform-privileges
+sidebar_position: 92
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/platform-privileges/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 平台资源权限
 

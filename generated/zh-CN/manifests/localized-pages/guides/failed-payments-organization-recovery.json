@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "failed-payments-organization-recovery",
+  "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/failed-payments-organization-recovery/.baseline.json",
+        "sha256": "be069502eea1918f4b4ff7dd3e087a25dc010eb0fd1943afc4355e41f77d6ba2"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/failed-payments-organization-recovery/page.yaml",
+        "sha256": "86919ea3e3de8d7bea807b98ead3c859126d02fc119a9a324bee85c570b9f8c0"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/failed-payments-organization-recovery/source.md",
+        "sha256": "9867ffe021d0f8227b0239810e039ad5be2445584f8c14496352999810a1fefc"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "066bceaa279faa07e5ec7bd8cc28510dbd4e2cd922bd27f390681f97a5d9317f",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
+    "sha256": "0cbf40c4388a38b14f48be0e9b4f2628d1e3da544f6e127a260ef83ff5c05520"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
+      "sha256": "0cbf40c4388a38b14f48be0e9b4f2628d1e3da544f6e127a260ef83ff5c05520"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSFC6cH09g"
+}

@@ -5,8 +5,8 @@
   "page": "use-text-field",
   "page_url": "tutorials/development/schema/use-text-field",
   "inputs": {
-    "master_commit": "6895a03a846c4add8049cd425a5fabfc2e04740a",
-    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-text-field/.baseline.json",
-        "sha256": "90b8411c82352dbe6fe98b16088e3c36c2bcba8dfbab99c8b96316ea3eb31307"
+        "sha256": "1cfe94f03db899d034082cff5852586a788026e55760680da462a2a47b06a103"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-text-field/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-text-field/source.md",
-        "sha256": "80b8cdb11394b5ba270bfeb30da9ac3f92f25658a89b83843e665749b6172f4c"
+        "sha256": "5e493024ddc1614f1d4c1220be7353c78b739d5ea70435dc700a89a02f5a6c64"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-text-field.md",
-    "sha256": "dfae02cf149177b1c8b9e6a6013c23f05e7604d5d62eea85b6580da77c3b007c"
+    "sha256": "7d62135923d71fc442bf298cbb7e17e6732532385a4074053b64884dfa621743"
   },
   "channel": null,
-  "fetch_run_id": "49197812199",
+  "fetch_run_id": "49299178836",
   "reference_record_id": "recvmzOh1c7yck"
 }

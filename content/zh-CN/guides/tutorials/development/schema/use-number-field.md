@@ -277,7 +277,7 @@ export schema="{
 
 为标量数值字段设置索引参数可以提供查询和搜索效率。在 Zilliz Cloud clusters 中，为向量字段创建索引为必选操作。对于包括布尔和数值类型的标量字段而言，该操作为可选。
 
-以下示例中，我们为向量字段 `embedding` 和 标量字段 `age` 创建了 `AUTOINDEX` 类型的索引，表示 Milvus 会自动根据数据类型创建合适的索引。有关更多信息，请参考 [AUTOINDEX](./autoindex-explained)。
+以下示例为向量字段 `embedding` 和标量字段 `age` 创建索引，二者均使用 `AUTOINDEX` 索引类型。使用该类型时，Zilliz Cloud 会根据数据类型自动选择最合适的索引。有关详细信息，请参阅 [索引详解](./autoindex-explained)。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>

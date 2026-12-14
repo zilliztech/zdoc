@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中，无论集群是否运行，只要存储了数据或备份文件，就会产生存储费用。 | Cloud"
 type: origin
-token: Lv3Awu3uHiZ99AkGKXYc7D0JnCd
-sidebar_position: 4
+token: zh-storage-cost
+sidebar_position: 138
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/storage-cost/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 存储费用
 
@@ -133,4 +133,3 @@ import Admonition from '@theme/Admonition';
     - 集群数据存储：最低收取 1 小时费用。即集群数据如果存储不满 1 小时，按 1 小时计费。
 
     - 备份存储：最低收取 1 天费用。即备份如果存储不满 1 天，按 1 天计费。
-

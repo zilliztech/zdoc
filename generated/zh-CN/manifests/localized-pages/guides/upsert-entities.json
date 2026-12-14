@@ -5,8 +5,8 @@
   "page": "upsert-entities",
   "page_url": "tutorials/development/insert-and-delete/upsert-entities",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/upsert-entities/.baseline.json",
-        "sha256": "fd87948164336b022f07a47c2eaabd2e800dd2a17aae024fa08814f7c861548c"
+        "sha256": "dc0a8d18a6d87ae1b5f3fe39be2739a460ee44567249b075dd13041147053f5c"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/upsert-entities/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/upsert-entities/source.md",
-        "sha256": "4c3696fe6719ed5fd76e9d1629614ed5f7918674c11943aa854c4797ffa9b1b9"
+        "sha256": "453a66b0a926a8f47502a839d94315d71d4ba79dc6aea16c574274155280833e"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/insert-and-delete/upsert-entities.md",
-    "sha256": "b6afca8d05eb8afac256afb23b4c14e9b32b60e7c7976ed04903ded832e373a8"
+    "sha256": "3a96d9c5cc5f7f883ffa5f6a6792a6d81137c9c0d527aeb7516a1b6ad67c776a"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49299178836",
   "reference_record_id": "recvmzKFiXsobA"
 }

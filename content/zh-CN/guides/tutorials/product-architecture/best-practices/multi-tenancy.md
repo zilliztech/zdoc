@@ -68,7 +68,7 @@ Zilliz Cloud 支持以下四个级别的多租户策略：Database 级别、Coll
 
 **其他**：该级别不支持 RBAC。支持对单个或多个 Partition 进行查询，适用于需要跨租户聚合查询或分析的场景。同时支持按租户加载或释放数据，实现冷热数据管理。
 
-### 分区键级多租户\{#partition-key-level-multi-tenancy}
+### Partition Key 级多租户\{#partition-key-level-multi-tenancy}
 
 在 Partition key 级别的策略下，所有租户共享同一个 Collection 和 schema，但系统会根据 [Partition key](./use-partition-key) 的值自动将数据分配到 16 个自动创建的 Partition 中。虽然单个 Partition 中可能包含多个租户，但各租户数据在逻辑上是相互隔离的。
 

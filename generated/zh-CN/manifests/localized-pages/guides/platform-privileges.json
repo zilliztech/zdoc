@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "platform-privileges",
+  "page_url": "tutorials/management/access-control/privilege-reference/platform-privileges",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/platform-privileges/.baseline.json",
+        "sha256": "635ff8ddcd44f4649580e8f0a2523753bf7f636928ac3a67ecc11ae8e651ff6b"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/platform-privileges/page.yaml",
+        "sha256": "0cab9f6d4fea96c9a6c8da47bbc60bab33b065b31feb937e81e84e918b4b6870"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/platform-privileges/source.md",
+        "sha256": "7b65d8ac9e7b945dd900a5900101a16b07bb03815ddaaf44297c1430606f57f7"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "aadcd81814ce91163e485b398b06b3db0049395f8fa23ebf437b932307d55a5a",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/access-control/privilege-reference/platform-privileges.md",
+    "sha256": "c8c99dbac569d93101f6e40fe4136abd084185b06e99392a806dff4cb6fc1aac"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/access-control/privilege-reference/platform-privileges.md",
+      "sha256": "c8c99dbac569d93101f6e40fe4136abd084185b06e99392a806dff4cb6fc1aac"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/access-control/privilege-reference/platform-privileges.md",
+      "sha256": "7434e362de06c1a892822014e2b04bde2c7a7c3058e8dbbc274642b1afc11660"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvsD0RE96PhW"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "organization-settings",
+  "page_url": "tutorials/management/organizations/organization-settings",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/organization-settings/.baseline.json",
+        "sha256": "44242326e1f1b47311bf6dfcfcd13230213c077243e5b7ea37d83c02c8399160"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/organization-settings/page.yaml",
+        "sha256": "a84fbd8d7595fc7e65560f3e94d43494f27879699b320891b508341123d81bd4"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/organization-settings/source.md",
+        "sha256": "1449b00ebcb18d9bd6ba9a3cce75bac834d9b8f059b3d9596097b812800d40f4"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "e5104542a74e58736b4a05829be8b551a0c3a4d2702885614fd0f1441b62e21d",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/organizations/organization-settings.md",
+    "sha256": "1cf175a5f75089e13574251cc7d7198e9a8d4d23f6ef3a323aeabdefffe6c835"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/organizations/organization-settings.md",
+      "sha256": "1cf175a5f75089e13574251cc7d7198e9a8d4d23f6ef3a323aeabdefffe6c835"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/organizations/organization-settings.md",
+      "sha256": "b0cddd0e708c6d5da067393aa0057f1eec2a705e5536f6c76b32d92497ed66c1"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSEOe6XUxP"
+}

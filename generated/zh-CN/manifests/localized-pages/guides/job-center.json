@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "job-center",
+  "page_url": "tutorials/management/projects/job-center",
+  "inputs": {
+    "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/job-center/.baseline.json",
+        "sha256": "58759939ef35a2ebbf4f3eeee583e28f5b1ffa95bb7ab05bcfb520deca909a4c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/job-center/page.yaml",
+        "sha256": "775ed6ac5c092f543e3f8acff630b9cfba5e148bd687644309baabf7474683cf"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/job-center/source.md",
+        "sha256": "ee4e45bb933cc71e562d6e326105069bbdead3ac41efc7da64fb28759f92c4bc"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "a3690c5a9e0c995596c538ae6fdb87539564d22d99aac6b89ccf80a43c2672cd",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/projects/job-center.md",
+    "sha256": "26f554b618b443c545225b25f5f6052207280621fda573c7d03c871279031764"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/projects/job-center.md",
+      "sha256": "26f554b618b443c545225b25f5f6052207280621fda573c7d03c871279031764"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/projects/job-center.md",
+      "sha256": "1798dc7c25df6f79d064414282b5b5f914ec5cc0a0e6eff072a1fea3644f387d"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49299178836",
+  "reference_record_id": "recvmSEQPN3tSU"
+}
