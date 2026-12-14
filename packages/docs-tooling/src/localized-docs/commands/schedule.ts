@@ -1142,12 +1142,15 @@ export async function runSchedule(
         continue
       }
 
+      const prBodyBaseEn = usePrBranchCurZh ? prBaseEn : masterBaseEn
       const prBodyInput = buildPrBodyInputFromDraftResult(draftResult, {
         baseCommit: decision.baseEnCommit ?? undefined,
         newCommit: decision.newEnCommit,
         repo,
         branch: decision.branch,
         sourcePath: `localized-docs/zh-CN/guides/pages/${page.pageId}/source.md`,
+        baseEnBody: prBodyBaseEn?.stripped.body,
+        newEnBody: newEn?.stripped.body,
       })
       let prBody = renderPrBody(prBodyInput)
 
