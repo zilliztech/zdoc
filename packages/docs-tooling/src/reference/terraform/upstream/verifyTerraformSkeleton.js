@@ -132,9 +132,73 @@ async function runProviderSchema({workDir, terraformBin, exec}) {
     }
 }
 
-async function deriveSkeleton(schema) {
-    const projection = await import(pathToFileURL(path.join(__dirname, '..', 'scripts', 'schema-projection.mjs')).href)
-    return projection.skeletonFromProjection(projection.projectSchema(schema))
+let projectionPromise = null
+
+function loadProjection() {
+    if (!projectionPromise) {
+        projectionPromise = import(pathToFileURL(path.join(__dirname, '..', 'scripts', 'schema-projection.mjs')).href)
+    }
+    return projectionPromise
+}
+
+function defaultPlatform() {
+    return `${process.platform === 'darwin' ? 'darwin' : 'linux'}_${process.arch === 'arm64' ? 'arm64' : 'amd64'}`
+}
+
+// Download a stable provider release, verify its checksums, extract the binary,
+// and run `terraform providers schema -json` offline via dev_overrides.
+// When `expectedSumsSha256` is provided (verifySkeleton), the SHA256SUMS asset
+// itself is anchored against the lock before any zip is fetched. When omitted
+// (refresh), the computed SHA256SUMS digest is returned so the new lock pins it.
+async function extractReleaseSkeleton({
+    repository,
+    tag,
+    version,
+    sumsName = `terraform-provider-zillizcloud_${version}_SHA256SUMS`,
+    expectedSumsSha256 = null,
+    platform = defaultPlatform(),
+    terraformBin = 'terraform',
+    fetchImpl = globalThis.fetch,
+    exec = execFileImpl,
+    token = null,
+}) {
+    const parsedTag = parseProviderTag(tag)
+    if (!parsedTag || parsedTag.preRelease !== null) {
+        fail('TERRAFORM_UPSTREAM_PIN_TAG_INVALID', `${tag} is not a stable provider tag (D10)`)
+    }
+    const zipName = `terraform-provider-zillizcloud_${version}_${platform}.zip`
+    const release = await githubJson(fetchImpl, `https://api.github.com/repos/${repository}/releases/tags/${tag}`, token, {
+        errorPrefix: 'TERRAFORM_UPSTREAM_GITHUB_API_FAILED',
+    })
+
+    const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'terraform-skeleton-'))
+    try {
+        const sumsBuffer = await downloadBuffer(fetchImpl, assetOf(release, sumsName), token, sumsName)
+        const sumsSha256 = sha256Hex(sumsBuffer)
+        if (expectedSumsSha256) verifyDigest(sumsBuffer, expectedSumsSha256, sumsName)
+        const checksums = parseChecksums(sumsBuffer.toString('utf8'))
+        const zipDigest = checksums.get(zipName)
+        if (!zipDigest) fail('TERRAFORM_UPSTREAM_CHECKSUMS_INVALID', `${sumsName} has no checksum for ${zipName}`)
+        const zipPath = path.join(workDir, zipName)
+        fs.writeFileSync(zipPath, await downloadBuffer(fetchImpl, assetOf(release, zipName), token, zipName))
+        verifyDigest(fs.readFileSync(zipPath), zipDigest, zipName)
+
+        await extractProviderBinary(zipPath, path.join(workDir, 'binary'), exec)
+        const schema = await runProviderSchema({workDir, terraformBin, exec})
+        const projection = await loadProjection()
+        const skeleton = projection.skeletonFromProjection(projection.projectSchema(schema))
+        return {
+            platform,
+            sumsName,
+            sumsSha256,
+            zipName,
+            zipSha256: zipDigest,
+            schema,
+            skeleton,
+        }
+    } finally {
+        fs.rmSync(workDir, {recursive: true, force: true})
+    }
 }
 
 // Full pinned-release verification. Returns the verify facts and writes
@@ -144,7 +208,7 @@ async function deriveSkeleton(schema) {
 async function verifySkeleton({
     lockPath,
     outDir,
-    platform = `${process.platform === 'darwin' ? 'darwin' : 'linux'}_${process.arch === 'arm64' ? 'arm64' : 'amd64'}`,
+    platform = defaultPlatform(),
     terraformBin = 'terraform',
     fetchImpl = globalThis.fetch,
     exec = execFileImpl,
@@ -154,61 +218,42 @@ async function verifySkeleton({
     if (!lockPath) throw new Error('TERRAFORM_UPSTREAM_LOCK_PATH_REQUIRED: pass lockPath')
     if (!outDir) throw new Error('TERRAFORM_UPSTREAM_OUT_DIR_REQUIRED: pass outDir')
     const {source} = loadTerraformUpstreamLock(lockPath)
-    const tag = parseProviderTag(source.release.tag)
-    if (!tag || tag.preRelease !== null) {
-        fail('TERRAFORM_UPSTREAM_PIN_TAG_INVALID', `${source.release.tag} is not a stable provider tag (D10)`)
-    }
-    const {version} = source.release
-    const sumsName = source.release.asset.name
-    const zipName = `terraform-provider-zillizcloud_${version}_${platform}.zip`
-
-    const release = await githubJson(fetchImpl, `https://api.github.com/repos/${source.repository}/releases/tags/${source.release.tag}`, token, {
-        errorPrefix: 'TERRAFORM_UPSTREAM_GITHUB_API_FAILED',
+    const extracted = await extractReleaseSkeleton({
+        repository: source.repository,
+        tag: source.release.tag,
+        version: source.release.version,
+        sumsName: source.release.asset.name,
+        expectedSumsSha256: source.release.asset.sha256,
+        platform,
+        terraformBin,
+        fetchImpl,
+        exec,
+        token,
     })
 
-    const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'terraform-skeleton-'))
-    try {
-        // The lock anchors the checksum file itself: a re-tagged release that
-        // swaps the SUMS contents cannot pass even before the zip is fetched.
-        const sumsBuffer = await downloadBuffer(fetchImpl, assetOf(release, sumsName), token, sumsName)
-        verifyDigest(sumsBuffer, source.release.asset.sha256, sumsName)
-        const checksums = parseChecksums(sumsBuffer.toString('utf8'))
-        const zipDigest = checksums.get(zipName)
-        if (!zipDigest) fail('TERRAFORM_UPSTREAM_CHECKSUMS_INVALID', `${sumsName} has no checksum for ${zipName}`)
-        const zipPath = path.join(workDir, zipName)
-        fs.writeFileSync(zipPath, await downloadBuffer(fetchImpl, assetOf(release, zipName), token, zipName))
-        verifyDigest(fs.readFileSync(zipPath), zipDigest, zipName)
+    const committedPath = path.join(path.dirname(lockPath), 'terraform-upstream-skeleton.json')
+    const committed = JSON.parse(fs.readFileSync(committedPath, 'utf8'))
+    const {firstDifference} = await loadProjection()
+    const difference = firstDifference(committed, extracted.skeleton)
 
-        const extractDir = await extractProviderBinary(zipPath, path.join(workDir, 'binary'), exec)
-        const schema = await runProviderSchema({workDir, terraformBin, exec})
-        const derived = await deriveSkeleton(schema)
-
-        const committedPath = path.join(path.dirname(lockPath), 'terraform-upstream-skeleton.json')
-        const committed = JSON.parse(fs.readFileSync(committedPath, 'utf8'))
-        const {firstDifference} = await import(pathToFileURL(path.join(__dirname, '..', 'scripts', 'schema-projection.mjs')).href)
-        const difference = firstDifference(committed, derived)
-
-        const fact = {
-            generatedOn: now.toISOString(),
-            source: {id: source.id, repository: source.repository},
-            release: {version, tag: source.release.tag},
-            platform,
-            checksumAnchor: {asset: sumsName, sha256: source.release.asset.sha256, verified: true},
-            zip: {name: zipName, sha256: zipDigest, verified: true},
-            status: difference ? 'stale' : 'verified',
-            ...(difference ? {difference} : {}),
-        }
-        fs.mkdirSync(outDir, {recursive: true})
-        fs.writeFileSync(path.join(outDir, 'skeleton-verify.json'), `${JSON.stringify(fact, null, 2)}\n`)
-        fs.writeFileSync(path.join(outDir, 'skeleton-verify.md'), renderVerifyMarkdown(fact))
-        fs.writeFileSync(path.join(outDir, 'provider-schema.json'), JSON.stringify(schema))
-        if (difference) {
-            fail('TERRAFORM_SKELETON_STALE', `the committed skeleton differs from the pinned release at ${difference}`)
-        }
-        return fact
-    } finally {
-        fs.rmSync(workDir, {recursive: true, force: true})
+    const fact = {
+        generatedOn: now.toISOString(),
+        source: {id: source.id, repository: source.repository},
+        release: {version: source.release.version, tag: source.release.tag},
+        platform: extracted.platform,
+        checksumAnchor: {asset: extracted.sumsName, sha256: extracted.sumsSha256, verified: true},
+        zip: {name: extracted.zipName, sha256: extracted.zipSha256, verified: true},
+        status: difference ? 'stale' : 'verified',
+        ...(difference ? {difference} : {}),
     }
+    fs.mkdirSync(outDir, {recursive: true})
+    fs.writeFileSync(path.join(outDir, 'skeleton-verify.json'), `${JSON.stringify(fact, null, 2)}\n`)
+    fs.writeFileSync(path.join(outDir, 'skeleton-verify.md'), renderVerifyMarkdown(fact))
+    fs.writeFileSync(path.join(outDir, 'provider-schema.json'), JSON.stringify(extracted.schema))
+    if (difference) {
+        fail('TERRAFORM_SKELETON_STALE', `the committed skeleton differs from the pinned release at ${difference}`)
+    }
+    return fact
 }
 
 function renderVerifyMarkdown(fact) {
@@ -228,8 +273,11 @@ function renderVerifyMarkdown(fact) {
 
 module.exports = {
     CONFIG_MAIN_TF,
+    defaultPlatform,
     downloadBuffer,
     extractProviderBinary,
+    extractReleaseSkeleton,
+    loadProjection,
     parseChecksums,
     renderVerifyMarkdown,
     runProviderSchema,
@@ -273,6 +321,7 @@ if (require.main === module) {
         })
         .catch(error => {
             process.stderr.write(`${error.message}\n`)
+            if (error?.stderr) process.stderr.write(`${String(error.stderr).trimEnd()}\n`)
             process.exitCode = 1
         })
 }

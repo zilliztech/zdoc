@@ -59,6 +59,34 @@ const LANES = Object.freeze({
     refreshArtifact: 'cli-upstream-refresh',
     testCommand: 'pnpm test:cli-upstream',
   }),
+  terraform: Object.freeze({
+    id: 'terraform',
+    displayName: 'Terraform',
+    watchdogWorkflow: 'terraform-upstream-drift-watchdog.yml',
+    refreshWorkflow: 'terraform-upstream-refresh.yml',
+    lockPath: 'packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json',
+    lockApiPath: 'packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json',
+    branchPrefix: 'terraform-upstream-refresh',
+    prLabel: 'terraform-upstream-refresh',
+    killSwitchVar: 'TERRAFORM_UPSTREAM_AUTO_REFRESH_DISABLED',
+    // The Terraform refresh lane reuses the REST PAT (design/14 §2.3) for the
+    // watchdog dispatch step only (the watchdog job holds contents: read, so
+    // dispatching needs the PAT's actions:write). The refresh PR itself is
+    // delivered with the repo-scoped GITHUB_TOKEN so the PR author is
+    // github-actions[bot], and the refresh workflow dispatches the validation
+    // workflows explicitly (a bot PR never triggers pull_request runs).
+    patSecret: 'REST_UPSTREAM_REFRESH_PAT',
+    refreshDeliveryToken: 'github-token',
+    // The provider repository is public, so the scan needs no private-repo
+    // probe; a token only lifts rate limits and GITHUB_TOKEN suffices.
+    privateTokenEnvs: [],
+    publicTokenEnvs: ['TERRAFORM_UPSTREAM_GITHUB_TOKEN', 'GITHUB_TOKEN'],
+    driftDir: 'tmp/terraform-upstream-watchdog',
+    refreshDir: 'tmp/terraform-upstream-refresh',
+    driftArtifact: 'terraform-upstream-drift',
+    refreshArtifact: 'terraform-upstream-refresh',
+    testCommand: 'pnpm test:terraform-upstream',
+  }),
 })
 
 const LANE_IDS = Object.freeze(Object.keys(LANES))

@@ -50,12 +50,10 @@ jobs:
         run: pnpm test:terraform-upstream
 
       # Read-only: the lock pins a released version and is never written here.
-      # Pins move only through reviewed refresh work. The scan follows the
-      # shared exit contract (design/14 §3.3): a newer stable release is data
-      # in the report, not a failed job; only a real scan error exits non-zero.
-      # There is no dispatch step at P1 — the refresh lane lands at P2 and the
-      # lane registers in common/upstream/lanes.js only once both workflows
-      # exist, at which point the shared lane contract covers this file too.
+      # Pins move only through reviewed refresh PRs. The scan follows the shared
+      # exit contract (design/14 §3.3): a newer stable release is data in the
+      # report and the dispatch plan, not a failed job; only a real scan error
+      # exits non-zero.
       - name: Scan release drift
         id: scan
         env:
@@ -63,12 +61,41 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/terraform-upstream/drift-watchdog.js --out tmp/terraform-upstream-watchdog
 
+      # Auto-refresh linkage (design/14 §3.4): turn the drift report into a
+      # validated dispatch plan and, unless the kill switch var is set, dispatch
+      # one terraform-upstream-refresh run for the drifting source. Runs before
+      # the skeleton verification so the dispatch plan always lands even if the
+      # baseline is stale; the reproducibility gate still runs with always().
+      - name: Dispatch refresh for the drifting source
+        id: dispatch
+        if: ${{ steps.scan.conclusion == 'success' }}
+        env:
+          GH_TOKEN: ${{ secrets.REST_UPSTREAM_REFRESH_PAT }}
+          TERRAFORM_UPSTREAM_AUTO_REFRESH_DISABLED: ${{ vars.TERRAFORM_UPSTREAM_AUTO_REFRESH_DISABLED || '' }}
+        run: |
+          args=()
+          if [ -n "$TERRAFORM_UPSTREAM_AUTO_REFRESH_DISABLED" ]; then
+            echo "::notice::TERRAFORM_UPSTREAM_AUTO_REFRESH_DISABLED is set; the dispatch plan is computed but nothing is dispatched."
+          elif [ -z "$GH_TOKEN" ]; then
+            echo "::notice::REST_UPSTREAM_REFRESH_PAT is not configured; the dispatch plan stays unverified and nothing is dispatched."
+          else
+            args+=(--execute)
+          fi
+          node scripts/terraform-upstream/dispatch-refresh.js \
+            --report tmp/terraform-upstream-watchdog/watchdog-report.json \
+            --lock packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json \
+            --out tmp/terraform-upstream-watchdog/dispatch-plan.json \
+            --repo "$GITHUB_REPOSITORY" \
+            --token-env GH_TOKEN \
+            "${args[@]}"
+
       # Reproducibility gate: download the pinned release, verify both
       # checksum anchors, re-extract the schema offline through dev_overrides,
       # and require the committed skeleton to match it exactly (design/13 §4.1;
       # a mismatch fails the job so a stale baseline cannot pass silently).
       # Runs after a scan failure too, so the evidence covers the whole lane.
       - name: Verify the pinned schema against the committed skeleton
+        id: verify
         if: ${{ always() }}
         env:
           TERRAFORM_UPSTREAM_GITHUB_TOKEN: ${{ secrets.TERRAFORM_UPSTREAM_GITHUB_TOKEN }}
@@ -89,4 +116,5 @@ jobs:
         run: |
           test -f tmp/terraform-upstream-watchdog/watchdog-report.md || { echo '::notice::No watchdog report was produced; see the scan step for the failure.'; exit 0; }
           cat tmp/terraform-upstream-watchdog/watchdog-report.md >> "$GITHUB_STEP_SUMMARY"
+          test ! -f tmp/terraform-upstream-watchdog/dispatch-plan.md || cat tmp/terraform-upstream-watchdog/dispatch-plan.md >> "$GITHUB_STEP_SUMMARY"
           test ! -f tmp/terraform-upstream-watchdog/skeleton-verify.md || cat tmp/terraform-upstream-watchdog/skeleton-verify.md >> "$GITHUB_STEP_SUMMARY"

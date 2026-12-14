@@ -216,7 +216,8 @@ async function runDispatch({lane, adapter, argv = process.argv.slice(2), env = p
 
   const report = JSON.parse(fs.readFileSync(args.report, 'utf8'))
   const lock = JSON.parse(fs.readFileSync(args.lock, 'utf8'))
-  const lockSourceIds = new Set((Array.isArray(lock?.sources) ? lock.sources : []).map(source => source?.id).filter(Boolean))
+  const lockSources = Array.isArray(lock?.sources) ? lock.sources : (lock?.source ? [lock.source] : [])
+  const lockSourceIds = new Set(lockSources.map(source => source?.id).filter(Boolean))
   validateReport(report, {lane})
   if (typeof adapter.validateReport !== 'function') fail('UPSTREAM_DISPATCH_ADAPTER_INVALID: adapter.validateReport is required')
   adapter.validateReport(report, {lane, lock, lockSourceIds})
