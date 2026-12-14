@@ -63,6 +63,10 @@ const execFileAsync = promisify(execFile)
 
 const ISO_TIMESTAMP_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/
 const DEFAULT_VALIDATION_WORKFLOW = 'localized-docs-validate.yml'
+const COMPANION_REQUIRED_VALIDATION_WORKFLOWS = [
+  'shared-docs-validate.yml',
+  'cloud-docs-validate.yml',
+] as const
 
 export interface ScheduleOptions {
   root: string
@@ -1308,24 +1312,33 @@ export async function runSchedule(
         }
 
         if (dispatchValidate && githubAdapter.dispatchValidationWorkflow) {
-          const requestId = `translate-zh-guides-${page.pageId}-${pushed.headSha.slice(0, 12)}`
-          const dispatchRes = await githubAdapter.dispatchValidationWorkflow({
-            repo,
-            workflowFile: validationWorkflow,
-            ref: decision.branch,
-            prNumber: prSummary.number,
-            sourceSha: pushed.headSha,
-            baseSha: pushed.baseSha,
-            requestId,
-          })
-          summary.validation_dispatches.push({
-            page_id: page.pageId,
-            pr_number: prSummary.number,
-            source_sha: pushed.headSha,
-            base_sha: pushed.baseSha,
-            request_id: dispatchRes.requestId,
-            dispatched: dispatchRes.dispatched,
-          })
+          const workflowsToDispatch = Array.from(
+            new Set([validationWorkflow, ...COMPANION_REQUIRED_VALIDATION_WORKFLOWS]),
+          )
+          for (const wf of workflowsToDispatch) {
+            const requestId =
+              wf === validationWorkflow
+                ? `translate-zh-guides-${page.pageId}-${pushed.headSha.slice(0, 12)}`
+                : `translate-zh-guides-${wf.replace(/\.yml$/, '')}-${page.pageId}-${pushed.headSha.slice(0, 12)}`
+            const dispatchRes = await githubAdapter.dispatchValidationWorkflow({
+              repo,
+              workflowFile: wf,
+              ref: decision.branch,
+              prNumber: prSummary.number,
+              sourceSha: pushed.headSha,
+              baseSha: pushed.baseSha,
+              requestId,
+            })
+            summary.validation_dispatches.push({
+              page_id: page.pageId,
+              workflow: wf,
+              pr_number: prSummary.number,
+              source_sha: pushed.headSha,
+              base_sha: pushed.baseSha,
+              request_id: dispatchRes.requestId,
+              dispatched: dispatchRes.dispatched,
+            })
+          }
         }
 
         write(`[${page.pageId}] ${decision.action} -> PR #${prSummary.number} (${prSummary.url})\n`)

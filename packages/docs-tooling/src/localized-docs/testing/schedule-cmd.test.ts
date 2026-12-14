@@ -377,8 +377,12 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     expect(code1).toBe(0)
     expect(fakeGh.createCalls).toHaveLength(1)
     expect(fakeGh.createCalls[0].headBranch).toBe('translate/zh-guides-delete-entities')
-    expect(fakeGh.dispatchCalls).toHaveLength(1)
-    expect(fakeGh.dispatchCalls[0].workflowFile).toBe('localized-docs-validate.yml')
+    expect(fakeGh.dispatchCalls).toHaveLength(3)
+    expect(fakeGh.dispatchCalls.map(c => c.workflowFile)).toEqual([
+      'localized-docs-validate.yml',
+      'shared-docs-validate.yml',
+      'cloud-docs-validate.yml',
+    ])
     const sum1 = JSON.parse(await readFile(join(out1, 'schedule-summary.json'), 'utf8')) as ScheduleSummaryFile
     expect(sum1.prs).toHaveLength(1)
     expect(sum1.prs[0].action).toBe('opened')
@@ -412,7 +416,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     expect(fakeGh.updateCalls).toHaveLength(1)
     expect(fakeGh.updateCalls[0].body).toContain('自暂缓后新变化')
     expect(fakeGh.updateCalls[0].body).toContain('自上次合入累计变化')
-    expect(fakeGh.dispatchCalls).toHaveLength(2)
+    expect(fakeGh.dispatchCalls).toHaveLength(6)
     const sum3 = JSON.parse(await readFile(join(out3, 'schedule-summary.json'), 'utf8')) as ScheduleSummaryFile
     expect(sum3.deferred).toHaveLength(1)
     expect(sum3.deferred[0].kind).toBe('new-en-changes')

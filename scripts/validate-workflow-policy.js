@@ -628,6 +628,7 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
       prBodyStep?.if !== "steps.changes.outputs.changed == 'true'" ||
       JSON.stringify(prBodyStep?.env || {}) !== JSON.stringify(expectedPrBodyEnv) ||
       prBodyRun.includes('GITHUB_EVENT_PATH') ||
+      prBodyRun.includes("GITHUB_EVENT_NAME !== 'pull_request'") ||
       !prBodyRun.includes('/repos/${repo}/pulls/${prNumber}') ||
       !prBodyRun.includes('localized-docs-pr-body.md') ||
       steps.indexOf(prBodyStep) < 0 ||

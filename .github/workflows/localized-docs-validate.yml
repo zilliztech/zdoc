@@ -119,10 +119,6 @@ jobs:
           const fs = require('node:fs');
           const path = require('node:path');
           (async () => {
-            if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
-              fs.appendFileSync(process.env.GITHUB_OUTPUT, 'has_file=false\n');
-              return;
-            }
             const repo = process.env.GITHUB_REPOSITORY;
             const prNumber = process.env.PR_NUMBER;
             const apiUrl = (process.env.GH_API_URL || 'https://api.github.com').replace(/\/+$/, '');
