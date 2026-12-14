@@ -30,7 +30,9 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // built-in GITHUB_TOKEN and opens a draft PR; it never pushes master or dev.
   ['rest-upstream-refresh.yml', new Set(['refresh'])],
   // The CLI upstream refresh follows the same contract: one pin-bump branch per
-  // published release, opened as a master PR, never master or dev directly.
+  // published release, pushed with the built-in GITHUB_TOKEN (PR author
+  // github-actions[bot], validation dispatched explicitly), opened as a master
+  // PR, never master or dev directly.
   ['cli-upstream-refresh.yml', new Set(['refresh'])],
   // The Terraform provider upstream refresh follows the same contract: one
   // pin-bump branch per stable release, pushed with the built-in GITHUB_TOKEN
@@ -100,6 +102,10 @@ const publishingWorkflows = new Set([
   // the validation workflows explicitly, so it carries a real contents: write ceiling like
   // the REST refresh lane.
   'terraform-upstream-refresh.yml',
+  // The CLI upstream refresh delivers the same way (2026-12-14 ruling): GITHUB_TOKEN
+  // push + PR (author github-actions[bot]) with the validation workflows dispatched
+  // explicitly, so it carries a real contents: write ceiling like the REST refresh lane.
+  'cli-upstream-refresh.yml',
   // The following lanes deliver their PR with the built-in GITHUB_TOKEN (PR author
   // github-actions[bot]) and dispatch the validation workflows explicitly, so they carry a
   // real contents: write ceiling like the REST refresh lane. The remediation pair keeps the
