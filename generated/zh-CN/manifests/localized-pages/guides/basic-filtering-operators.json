@@ -5,8 +5,8 @@
   "page": "basic-filtering-operators",
   "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
   "inputs": {
-    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
-    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+    "master_commit": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/basic-filtering-operators/.baseline.json",
-        "sha256": "8eed5aec6df20ca29291eec93dc191cd527a2aed4d048dad9c7c72763c2079fa"
+        "sha256": "277010bb13709e0b60be7ff4720c1359afae666db67342c0c0af288329d6c674"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/basic-filtering-operators/page.yaml",
@@ -35,6 +35,6 @@
     "sha256": "93aaa06e9dc4a7f60c00b2fcfbba61e659d41134a407bf2d4075998a623e90e4"
   },
   "channel": null,
-  "fetch_run_id": "48279005867",
+  "fetch_run_id": "49197812199",
   "reference_record_id": "recvmB4n2hM4OM"
 }

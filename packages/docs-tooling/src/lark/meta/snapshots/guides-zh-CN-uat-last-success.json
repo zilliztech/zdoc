@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-13T18:24:06.953Z",
+  "generated_at": "2026-12-14T02:53:08.653Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
@@ -2414,7 +2414,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "6aecff857b886fe6e06a8dffd4e5db8d7fa9f54885ae0863b98e7e40415cd5f7",
+        "inputs_sha256": "0792805cfe11f89f41abffedb56741b1b6c1f12c7f9173905864b7a929f9f640",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       },
       "source_file": null,
@@ -2614,7 +2614,7 @@
         "group": "guides",
         "page": "grouping-search",
         "page_url": "tutorials/development/search-and-query/grouping-search",
-        "inputs_sha256": "38c01df984b26562df1ccbeec46c60436435a4cb761df757307db6c1ec332c32",
+        "inputs_sha256": "89722623d180e7a2986eee200bdf67dd972906a4573a90f52f51a24cf3991bfb",
         "record": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json"
       },
       "source_file": null,
@@ -2804,7 +2804,7 @@
         "group": "guides",
         "page": "filtering-overview",
         "page_url": "tutorials/development/search-and-query/filtering/filtering-overview",
-        "inputs_sha256": "54e2830cde23cf25bd12c9aaa9158a0e3fe3d4a9f7d6963dc73b79f3bff38746",
+        "inputs_sha256": "da4697885e729d39209eb42147dc67af6b7bb48eb3a8b03564b95e82aa98d4f5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/filtering-overview.json"
       },
       "source_file": null,
@@ -2842,7 +2842,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "c873d968fd2120426eb1682b737c3d5cbbef7c82c58869c3cce4fa104b9a20e2",
+        "inputs_sha256": "4486db3bb88019781ab4fa163ddcc80537f5e1f52230be35f07957218d9f1908",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       },
       "source_file": null,
@@ -2880,7 +2880,7 @@
         "group": "guides",
         "page": "pattern-match",
         "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
-        "inputs_sha256": "097606d8dfe6ce09471661ede0b011bfc968e720931683aa174c1dbd8653f1e0",
+        "inputs_sha256": "73bf2f4bf582b72340967d7cedf8dddcad24d0d6a274a9d80f49bf4bdf817fc5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json"
       },
       "source_file": null,
@@ -3222,7 +3222,7 @@
         "group": "guides",
         "page": "text-match",
         "page_url": "tutorials/development/search-and-query/text-match",
-        "inputs_sha256": "b1be95248fe15d3d8f334519618ebe4521c199b682d1c4d3819a2b327af4f5ac",
+        "inputs_sha256": "ba789b73fd037a6a8d0f11e01aae28df2f5f48f96dc0af81b5d21cd164bcfa35",
         "record": "generated/zh-CN/manifests/localized-pages/guides/text-match.json"
       },
       "source_file": null,
@@ -4033,7 +4033,7 @@
         "group": "guides",
         "page": "modify-collections",
         "page_url": "tutorials/development/collection/modify-collections",
-        "inputs_sha256": "38f137722f6dc0d1cf7744c5df3093d3093c529acdc8c7abcb461d6f5cc3013c",
+        "inputs_sha256": "1df8ab77a02f032c2c4bda914f5ed375b636ea5cc653c01fcdc01dd1c5489e12",
         "record": "generated/zh-CN/manifests/localized-pages/guides/modify-collections.json"
       },
       "source_file": null,
@@ -4071,7 +4071,7 @@
         "group": "guides",
         "page": "set-collection-ttl",
         "page_url": "tutorials/development/collection/set-collection-ttl",
-        "inputs_sha256": "6eaff91caa4751e84ddf5e0d7eac5587eb3733b20ff3d87c5b30616920def96d",
+        "inputs_sha256": "a6df7ee518bc0a708232dba64c6d611dacc008799d8d3bcd51d96aae0d6996aa",
         "record": "generated/zh-CN/manifests/localized-pages/guides/set-collection-ttl.json"
       },
       "source_file": null,
@@ -5068,7 +5068,7 @@
         "group": "guides",
         "page": "use-text-field",
         "page_url": "tutorials/development/schema/use-text-field",
-        "inputs_sha256": "92969d28314aa9a6f02446d692e4b5d62b3eae3c5f806fd2650d59b1348fd4f5",
+        "inputs_sha256": "d6fced331a6e0d17ed8efc4a6b683dbc126f68324d1e5e2c3e451ffdb887af13",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json"
       },
       "source_file": null,
@@ -8784,7 +8784,7 @@
         "group": "guides",
         "page": "ngram-index-type",
         "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
-        "inputs_sha256": "0fa6c2d03b8a313db5ae95c3f3e7df6065e7beb9abaf3afd34ec6d4a0021cc14",
+        "inputs_sha256": "81cfa3414986abb7bc547613a57b3f35ff4501c7842a59a39104da6e3c363729",
         "record": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json"
       },
       "source_file": null,
@@ -8898,7 +8898,7 @@
         "group": "guides",
         "page": "scalar-index-overview",
         "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
-        "inputs_sha256": "33b17b510795183499026913a767eb5086b4dbb5e7c25bab2cde736a8c69f7a1",
+        "inputs_sha256": "f39bd29d327cc26aac21fc38f1e1ce36efd1680da2594d0d5d264d02d1e0b3d1",
         "record": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json"
       },
       "source_file": null,
@@ -8936,7 +8936,7 @@
         "group": "guides",
         "page": "trie-index-type",
         "page_url": "tutorials/development/index/scalar-index/trie-index-type",
-        "inputs_sha256": "5640c0d2e0887b1c2cab69d61f40485f5631e275385e44af160e57099cf0f837",
+        "inputs_sha256": "8925310f56b75f3b8603e2f549d76de55c39b3afd21ebc7207f754749b0d5288",
         "record": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json"
       },
       "source_file": null,
@@ -20759,7 +20759,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "6aecff857b886fe6e06a8dffd4e5db8d7fa9f54885ae0863b98e7e40415cd5f7",
+        "inputs_sha256": "0792805cfe11f89f41abffedb56741b1b6c1f12c7f9173905864b7a929f9f640",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       }
     },
@@ -20901,7 +20901,7 @@
         "group": "guides",
         "page": "grouping-search",
         "page_url": "tutorials/development/search-and-query/grouping-search",
-        "inputs_sha256": "38c01df984b26562df1ccbeec46c60436435a4cb761df757307db6c1ec332c32",
+        "inputs_sha256": "89722623d180e7a2986eee200bdf67dd972906a4573a90f52f51a24cf3991bfb",
         "record": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json"
       }
     },
@@ -21081,7 +21081,7 @@
         "group": "guides",
         "page": "filtering-overview",
         "page_url": "tutorials/development/search-and-query/filtering/filtering-overview",
-        "inputs_sha256": "54e2830cde23cf25bd12c9aaa9158a0e3fe3d4a9f7d6963dc73b79f3bff38746",
+        "inputs_sha256": "da4697885e729d39209eb42147dc67af6b7bb48eb3a8b03564b95e82aa98d4f5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/filtering-overview.json"
       }
     },
@@ -21113,7 +21113,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "c873d968fd2120426eb1682b737c3d5cbbef7c82c58869c3cce4fa104b9a20e2",
+        "inputs_sha256": "4486db3bb88019781ab4fa163ddcc80537f5e1f52230be35f07957218d9f1908",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       }
     },
@@ -21145,7 +21145,7 @@
         "group": "guides",
         "page": "pattern-match",
         "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
-        "inputs_sha256": "097606d8dfe6ce09471661ede0b011bfc968e720931683aa174c1dbd8653f1e0",
+        "inputs_sha256": "73bf2f4bf582b72340967d7cedf8dddcad24d0d6a274a9d80f49bf4bdf817fc5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json"
       }
     },
@@ -21433,7 +21433,7 @@
         "group": "guides",
         "page": "text-match",
         "page_url": "tutorials/development/search-and-query/text-match",
-        "inputs_sha256": "b1be95248fe15d3d8f334519618ebe4521c199b682d1c4d3819a2b327af4f5ac",
+        "inputs_sha256": "ba789b73fd037a6a8d0f11e01aae28df2f5f48f96dc0af81b5d21cd164bcfa35",
         "record": "generated/zh-CN/manifests/localized-pages/guides/text-match.json"
       }
     },
@@ -22143,7 +22143,7 @@
         "group": "guides",
         "page": "modify-collections",
         "page_url": "tutorials/development/collection/modify-collections",
-        "inputs_sha256": "38f137722f6dc0d1cf7744c5df3093d3093c529acdc8c7abcb461d6f5cc3013c",
+        "inputs_sha256": "1df8ab77a02f032c2c4bda914f5ed375b636ea5cc653c01fcdc01dd1c5489e12",
         "record": "generated/zh-CN/manifests/localized-pages/guides/modify-collections.json"
       }
     },
@@ -22175,7 +22175,7 @@
         "group": "guides",
         "page": "set-collection-ttl",
         "page_url": "tutorials/development/collection/set-collection-ttl",
-        "inputs_sha256": "6eaff91caa4751e84ddf5e0d7eac5587eb3733b20ff3d87c5b30616920def96d",
+        "inputs_sha256": "a6df7ee518bc0a708232dba64c6d611dacc008799d8d3bcd51d96aae0d6996aa",
         "record": "generated/zh-CN/manifests/localized-pages/guides/set-collection-ttl.json"
       }
     },
@@ -22924,7 +22924,7 @@
         "group": "guides",
         "page": "use-text-field",
         "page_url": "tutorials/development/schema/use-text-field",
-        "inputs_sha256": "92969d28314aa9a6f02446d692e4b5d62b3eae3c5f806fd2650d59b1348fd4f5",
+        "inputs_sha256": "d6fced331a6e0d17ed8efc4a6b683dbc126f68324d1e5e2c3e451ffdb887af13",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json"
       }
     },
@@ -26103,7 +26103,7 @@
         "group": "guides",
         "page": "ngram-index-type",
         "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
-        "inputs_sha256": "0fa6c2d03b8a313db5ae95c3f3e7df6065e7beb9abaf3afd34ec6d4a0021cc14",
+        "inputs_sha256": "81cfa3414986abb7bc547613a57b3f35ff4501c7842a59a39104da6e3c363729",
         "record": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json"
       }
     },
@@ -26199,7 +26199,7 @@
         "group": "guides",
         "page": "scalar-index-overview",
         "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
-        "inputs_sha256": "33b17b510795183499026913a767eb5086b4dbb5e7c25bab2cde736a8c69f7a1",
+        "inputs_sha256": "f39bd29d327cc26aac21fc38f1e1ce36efd1680da2594d0d5d264d02d1e0b3d1",
         "record": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json"
       }
     },
@@ -26231,7 +26231,7 @@
         "group": "guides",
         "page": "trie-index-type",
         "page_url": "tutorials/development/index/scalar-index/trie-index-type",
-        "inputs_sha256": "5640c0d2e0887b1c2cab69d61f40485f5631e275385e44af160e57099cf0f837",
+        "inputs_sha256": "8925310f56b75f3b8603e2f549d76de55c39b3afd21ebc7207f754749b0d5288",
         "record": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json"
       }
     },
@@ -26404,7 +26404,7 @@
     "tblr7Zec2ReTfRmw": "7b532c3ab1f58f4faaf677da42b0c842ca15bf5fa14bd4b4518abb4ad8bd9be4",
     "tblRaa3JnIhllHb9": "39e4ff2388f265b0445a2dc41871b7ffb386e86013148e447dc0adecfe1b80c7",
     "tblsw6S3J0ekcgNB": "c4d222c0b3da2ba2c92a7a065227dd26f519c451fcc55fc0890f1634c6e39bc7",
-    "tblYpqCgevikMomb": "712918cb9222ac1c78f26c756676b20261886ceb0a115aed6f81b3eb0ad194e8",
+    "tblYpqCgevikMomb": "a208ab317ff49e853ef09d45f9fcb01d75e80b69733860588d4615fd7f2cf0e0",
     "tblzcM4ERJ00Wjjx": "5e265cd2b7c4fa5c3608a169be00e750c04caaff33854d53f23ba3b1eea3adf5"
   }
 }

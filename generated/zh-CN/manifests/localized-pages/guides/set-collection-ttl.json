@@ -5,8 +5,8 @@
   "page": "set-collection-ttl",
   "page_url": "tutorials/development/collection/set-collection-ttl",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/set-collection-ttl/.baseline.json",
-        "sha256": "d62cca40630b1375e2a1e178f2f127a6b47264624dd680a91ab374f40b3cb0c5"
+        "sha256": "96ed4dd48c025c28da72973d7fbd96191deaffc190e7ef2a0211c842f7bafdc2"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/set-collection-ttl/page.yaml",
@@ -35,6 +35,6 @@
     "sha256": "87115c9298b4ba29f7184287a02746a707795b34f27799426022cd1a7c93f728"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49197812199",
   "reference_record_id": "recvmzPF2N8uhD"
 }

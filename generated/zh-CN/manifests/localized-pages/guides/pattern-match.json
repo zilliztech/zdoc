@@ -5,8 +5,8 @@
   "page": "pattern-match",
   "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
   "inputs": {
-    "master_commit": "bd6a3b1f5f2b97596ca1fdacc036ded561cde518",
-    "dev_commit": "d6a29efaf6a36eba1c99abb0fbce4938a3686c0b",
+    "master_commit": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/pattern-match/.baseline.json",
-        "sha256": "da7ee00e3f4d8926aca0cc582203bec98b83d8e3c5aaae9b9aa00949009009f2"
+        "sha256": "11a7e675c0e18940bf5185c7355cc469074e192b19c802c7cdcd66df386f6af2"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/pattern-match/page.yaml",
@@ -35,6 +35,6 @@
     "sha256": "871b84ea0d3ac97f93d61b13a9f838f095ee30c4674708800593dfdf23f787aa"
   },
   "channel": null,
-  "fetch_run_id": "48279005867",
+  "fetch_run_id": "49197812199",
   "reference_record_id": "recvmB4osrQ1mk"
 }

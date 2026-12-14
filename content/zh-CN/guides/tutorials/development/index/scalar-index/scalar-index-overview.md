@@ -38,6 +38,8 @@ import Admonition from '@theme/Admonition';
 
 打开相应的索引指南，了解其支持的过滤条件、参数和创建步骤：
 
+<NextChannel action="exclude">
+
 | 索引类型 | 适用场景 |
 | --- | --- |
 | [INVERTED](./inverted-index-type) | 等值、成员关系和范围过滤。 |
@@ -47,9 +49,26 @@ import Admonition from '@theme/Admonition';
 | [NGRAM](./ngram-index-type) | LIKE 和符合条件的正则过滤。 |
 | [RTREE](./rtree-index-type) | 对 `GEOMETRY` 字段进行空间过滤。 |
 
+</NextChannel>
+
+<NextChannel action="include">
+
+| 索引类型 | 适用场景 |
+| --- | --- |
+| [INVERTED](./inverted-index-type) | 等值、成员关系和范围过滤。 |
+| [BITMAP](./bitmap-index-type) | 具有少量不同值的字段，例如状态码。 |
+| [STL_SORT](./slt-sort-index-type) | 值查找和范围过滤。 |
+| [TRIE](./trie-index-type) | 对 `VARCHAR` 字段进行精确字符串查找和前缀匹配。 |
+| [NGRAM](./ngram-index-type) | 对 `VARCHAR` 字段和 JSON 字符串路径进行 LIKE 和符合条件的正则过滤。 |
+| [FMINDEX](./fmindex-index-type) | 对 `VARCHAR` 字段进行精确锚定的 LIKE 匹配和符合条件的正则过滤（Milvus 3.0.7 或更高版本）。 |
+| [RTREE](./rtree-index-type) | 对 `GEOMETRY` 字段进行空间过滤。 |
+
+</NextChannel>
+
 在创建索引之前，请查看下方的字段兼容性表和所选索引支持的过滤条件。
 
 <a id="filter-execution"></a>
+
 <details id="Filter-execution">
 <summary><strong>过滤器如何使用索引</strong></summary>
 
@@ -78,6 +97,8 @@ import Admonition from '@theme/Admonition';
 
 查找您的字段的数据类型，查看其支持的显式索引。在数组行中，`ARRAY<T>` 表示带有 `element_type=T` 的 `ARRAY`：
 
+<NextChannel action="exclude">
+
 | 字段类型 | 显式索引类型 | 条件 |
 | --- | --- | --- |
 | `BOOL` | `INVERTED`, `BITMAP` | 标量 Boolean 字段不支持 `STL_SORT`。 |
@@ -94,6 +115,28 @@ import Admonition from '@theme/Admonition';
 | StructArray 非向量子字段 | 取决于子字段的数据类型。 | 请分别对子字段创建索引；`BOOL` 子字段不能使用显式 `STL_SORT`。请参见 [子字段规则](./index-struct-array#create-scalar-indexes)。 |
 | `TEXT` | 无 | 用户创建的标量索引（包括 `AUTOINDEX`）不可用。 |
 
+</NextChannel>
+
+<NextChannel action="include">
+
+| 字段类型 | 显式索引类型 | 条件 |
+| --- | --- | --- |
+| `BOOL` | `INVERTED`、`BITMAP` | 标量 Boolean 字段不支持 `STL_SORT`。 |
+| `INT8`、`INT16`、`INT32`、`INT64` | `INVERTED`、`BITMAP`、`STL_SORT` | `BITMAP` 不可用于主键字段。 |
+| `FLOAT`、`DOUBLE` | `INVERTED`、`STL_SORT` | 显式 `BITMAP` 不可用。 |
+| `VARCHAR` | `INVERTED`、`BITMAP`、`STL_SORT`、`TRIE`、`NGRAM`、`FMINDEX` | `BITMAP` 不可用于主键字段。`FMINDEX` 需要 Milvus 3.0.7 或更高版本。请参见 [按过滤条件选择索引](#String-pattern-indexes)。 |
+| `TIMESTAMPTZ` | `STL_SORT` | 请参见 [TIMESTAMPTZ 字段](./use-timestamptz-field)。 |
+| `GEOMETRY` | `RTREE` | 请参见 [RTREE](./rtree-index-type)。 |
+| `ARRAY<BOOL>` | `INVERTED`、`BITMAP` | 请参见 [Array 索引支持](./use-array-fields#Array-index-support)。 |
+| `ARRAY<INT8>`、`ARRAY<INT16>`、`ARRAY<INT32>`、`ARRAY<INT64>` | `INVERTED`、`BITMAP` | 请参见 [Array 索引支持](./use-array-fields#Array-index-support)。 |
+| `ARRAY<FLOAT>`、`ARRAY<DOUBLE>` | `INVERTED` | 请参见 [Array 索引支持](./use-array-fields#Array-index-support)。 |
+| `ARRAY<VARCHAR>` | `INVERTED`、`BITMAP` | 请参见 [Array 索引支持](./use-array-fields#Array-index-support)。 |
+| `JSON` | 取决于索引路径和转换类型。 | 请查看 [JSON 路径兼容性和要求](./json-indexing#understand-cast-types)。 |
+| StructArray 非向量子字段 | 取决于子字段的数据类型。 | 请分别索引子字段；`BOOL` 子字段不能使用显式 `STL_SORT`。请参见 [子字段规则](./index-struct-array#create-scalar-indexes)。 |
+| `TEXT` | 无 | 用户创建的标量索引（包括 `AUTOINDEX`）不可用。 |
+
+</NextChannel>
+
 <Admonition type="info" icon="📘" title="Notes">
 
 > 标量索引（包括 `AUTOINDEX`）不支持递归 ARRAY 字段或包含可空元素的数组。有关普通数组过滤条件，请参见 [数组索引支持](./use-array-fields#Array-index-support)；有关子字段规则，请参见 [为 StructArray 字段创建索引](./index-struct-array#create-scalar-indexes)。
@@ -101,6 +144,9 @@ import Admonition from '@theme/Admonition';
 </Admonition>
 
 <a id="string-pattern-indexes"></a>
+
+<NextChannel action="exclude">
+
 <details id="String-pattern-indexes">
 <summary><strong>为 VARCHAR 过滤条件选择索引</strong></summary>
 
@@ -116,6 +162,28 @@ import Admonition from '@theme/Admonition';
 对 `VARCHAR` 的范围查询使用字符串排序，即使字符串中包含数字也是如此。索引使用取决于查询规划、可提取的字面量、基数以及数据分布。有关规划规则，请参见 [模式匹配](./pattern-match#accelerate-pattern-matching-with-indexes)。对于 JSON 字符串路径，请查看 [JSON 索引](./json-indexing) 中的路径和类型转换要求。
 
 </details>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<details id="String-pattern-indexes">
+<summary><strong>为 VARCHAR 过滤选择索引</strong></summary>
+
+对于 `VARCHAR` 字段，请根据您的过滤条件比较兼容的索引：
+
+| 过滤需求 | 索引指南和条件 |
+| --- | --- |
+| 精确字符串查找和前缀匹配 | [TRIE](./trie-index-type#Queries-accelerated-by-TRIE)、[STL_SORT](./slt-sort-index-type#Queries-accelerated-by-STLSORT) 或 [INVERTED](./inverted-index-type#Queries-accelerated-by-INVERTED)。 |
+| 少量不同字符串值 | [BITMAP](./bitmap-index-type#Queries-accelerated-by-BITMAP)；模式会基于索引值进行求值。 |
+| 带有合适固定字面量的 LIKE 或正则 | 在 `VARCHAR` 字段上使用 [FMINDEX](./fmindex-index-type#Queries-accelerated-by-FMINDEX)（Milvus 3.0.7 或更高版本；精确锚定的 `LIKE` 无需复核，一般 `LIKE` 和正则需进行候选复核），或在 `VARCHAR` 字段和 JSON 字符串路径上使用 [NGRAM](./ngram-index-type#Queries-accelerated-by-NGRAM)（受 gram 长度和复核条件限制）。 |
+| 没有可用固定字面量的正则 | 查询可以扫描数据或评估大量索引值；请查看所选索引的条件。 |
+
+`VARCHAR` 字段上的范围查询使用字符串排序，即使字符串包含数字也是如此。索引的使用取决于查询规划、可提取的字面量、基数和数据分布。有关规划规则，请参见 [模式匹配](./pattern-match#accelerate-pattern-matching-with-indexes)。对于 JSON 字符串路径，请查看 [JSON 索引](./json-indexing) 中的路径和类型转换要求。
+
+</details>
+
+</NextChannel>
 
 <a id="how-autoindex-selects"></a>
 <a id="How-AUTOINDEX-selects"></a>

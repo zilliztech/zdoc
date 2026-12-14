@@ -5,8 +5,8 @@
   "page": "grouping-search",
   "page_url": "tutorials/development/search-and-query/grouping-search",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/grouping-search/.baseline.json",
-        "sha256": "fe08ecccaea5b1c14698578d93a323584d1beeb4957ddaf84cc600c0af6aed59"
+        "sha256": "b080f97aa018a1dcf4d6a0f642b1fb5278ee155c64355b31055eb7653a488076"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/grouping-search/page.yaml",
@@ -35,6 +35,6 @@
     "sha256": "2bea990ba2bd4939f5b2b3dcb0df2be68f8133fe5f162b557003ffb2837fede7"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49197812199",
   "reference_record_id": "recvmB48u5IXwC"
 }

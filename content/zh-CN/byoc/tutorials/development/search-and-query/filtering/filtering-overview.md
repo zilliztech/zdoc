@@ -26,15 +26,15 @@ Zilliz Cloud 支持使用多种基本操作符来过滤数据：
 
 - **比较操作符**：`==`、`!=`、`>`、`<`、`>=` 和 `<=` 支持基于数值或文本字段进行过滤。
 
-- **范围和模式过滤器**：`IN`、`LIKE`、`=~` 和 `!~` 用于匹配值、通配符模式或正则表达式模式。有关字符串模式的详细信息，请参阅[模式匹配](https://milvus.io/docs/pattern-matching.md)。
+- **范围和模式过滤器**：`IN`、`LIKE`、`=~` 和 `!~` 用于匹配值、通配符模式或正则表达式模式。有关字符串模式的详细信息，请参阅[模式匹配](./pattern-match)。
 
 - **算术操作符**：`+`、`-`、`*`、`/`、`%` 和 `**` 用于针对数值字段进行计算。
 
-- **按位操作符**：在  及更高版本中，`&`、`|` 和 `^` 可用于过滤编码了多个标志（例如权限位或状态位）的整数字段。详细信息请参阅[基本操作符](https://milvus.io/docs/basic-operators.md#Bitwise-operators)。
+- **按位操作符**：在 Zilliz Cloud 3.0.0 及更高版本中，`&`、`|` 和 `^` 可用于过滤编码了多个标志（例如权限位或状态位）的整数字段。有关详细信息，请参阅[基本操作符](./basic-filtering-operators#bitwise-operators)。
 
 - **逻辑操作符**：`AND`、`OR` 和 `NOT` 可将多个条件组合成复杂表达式。
 
-- **IS NULL 和 IS NOT NULL 操作符**：使用 `IS NULL` 筛选指定字段值为 NULL 的实体，或使用 `IS NOT NULL` 筛选指定字段值为非 NULL 的实体。这两个操作符支持标量字段。支持的类型、语法和示例，请参阅[IS NULL 和 IS NOT NULL 操作符](./basic-filtering-operators)。
+- **IS NULL 和 IS NOT NULL 操作符**：根据字段是否为 NULL 或非 NULL 来选择 Entity。有关标量和向量字段支持、版本要求及示例，请参阅[基本操作符](./basic-filtering-operators#is-null-and-is-not-null-operators)。
 
 ### 示例：按颜色过滤\{#example-filtering-by-color}
 

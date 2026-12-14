@@ -5,8 +5,8 @@
   "page": "scalar-index-overview",
   "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
   "inputs": {
-    "master_commit": "bd17e58feae08d5dbc3e03cabed7bf23a8c38f95",
-    "dev_commit": "59841e23a5f864699e85d61e8997d25ef0885fc5",
+    "master_commit": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/scalar-index-overview/.baseline.json",
-        "sha256": "8289e43f5e3477efce551287cb3ba24ca9888b7accabbc6b574686243f63f8d8"
+        "sha256": "abe8c8f6cf7973a6089b2819025824d5b1ffadc2fe3f5c3ddb02a41d39282911"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/scalar-index-overview/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/scalar-index-overview/source.md",
-        "sha256": "66f2961de0d5a179c3f23b5f88f5e4d415b739a8e01dffca900c78a60a17d813"
+        "sha256": "9eb44f366c7f02cb832a11076b3b6bd24d5663ae11d5231acd251684b266b22b"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/scalar-index-overview.md",
-    "sha256": "86597d69adeb3f054f18c49c10a01ddc7444f4a4199ae8c3e000473234ae25ef"
+    "sha256": "3890b7bda6597824216c20b6837c907cba505b59c683294b2b7b26b09243d0f3"
   },
   "channel": null,
-  "fetch_run_id": "48127823336",
+  "fetch_run_id": "49197812199",
   "reference_record_id": "reczz28i70ruLHKb"
 }

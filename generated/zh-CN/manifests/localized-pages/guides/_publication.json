@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "5507537643c7dd1f39eeed23eec195fc1fef7816338e844506ff2ccce6b464e4",
+  "effective_sha256": "38bbd38d43e9b58f58296f59bdd09d9c3f1b537da9fcd84203eba66bf888b169",
   "pages": [
     {
       "page": "add-fields-to-an-existing-collection",
@@ -207,7 +207,7 @@
       "page": "filtering-overview",
       "page_url": "tutorials/development/search-and-query/filtering/filtering-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/filtering-overview.json",
-      "output_sha256": "42fc7bf37b91f326890f41747d72d68c5b5fb4aea091d5abec6f1dc45b444fe2"
+      "output_sha256": "8b66e74747c13a5dcfb9cb803f78804daed7e1065e8950d2743ea7bc5b17ea5a"
     },
     {
       "page": "filtering-templating",
@@ -465,7 +465,7 @@
       "page": "ngram-index-type",
       "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json",
-      "output_sha256": "96ce72916409071770dc06f217f705729a0db36ec1a084a12ce6e9698fd9370c"
+      "output_sha256": "509661ac79a58889ebdea11ca238ee388c5f3040bd637e8f5f4a3b9712984b87"
     },
     {
       "page": "nullable-fields",
@@ -561,7 +561,7 @@
       "page": "scalar-index-overview",
       "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json",
-      "output_sha256": "86597d69adeb3f054f18c49c10a01ddc7444f4a4199ae8c3e000473234ae25ef"
+      "output_sha256": "3890b7bda6597824216c20b6837c907cba505b59c683294b2b7b26b09243d0f3"
     },
     {
       "page": "schema-design-hands-on",
@@ -699,7 +699,7 @@
       "page": "trie-index-type",
       "page_url": "tutorials/development/index/scalar-index/trie-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json",
-      "output_sha256": "0581f35ed6a4b16f406bdd21a10c37d8d02bf8fa5a17ab1abacd2724d3257f3b"
+      "output_sha256": "a79dbc1bca3a4a05519f537d4c3ae843e1a4ae1c4c8b8aa0d83ca58501e2406e"
     },
     {
       "page": "tutorial-colbert-colpali",
@@ -789,7 +789,7 @@
       "page": "use-text-field",
       "page_url": "tutorials/development/schema/use-text-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json",
-      "output_sha256": "da533cbbd6f4f2e68d6a76e7bcd76a0ac153894a200f9470ed73ec1212771ecb"
+      "output_sha256": "dfae02cf149177b1c8b9e6a6013c23f05e7604d5d62eea85b6580da77c3b007c"
     },
     {
       "page": "use-timestamptz-field",
