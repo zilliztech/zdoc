@@ -968,7 +968,8 @@
         "apps/docs/**",
         "config/applyOverrides.js",
         "config/applyOverrides.test.js",
-        "packages/site-config/**"
+        "packages/site-config/**",
+        "sidebar-overrides/zh-CN/**"
       ],
       "focusedTests": [
         "pnpm vitest run apps/docs/src/config/createDocusaurusConfig.test.ts",
