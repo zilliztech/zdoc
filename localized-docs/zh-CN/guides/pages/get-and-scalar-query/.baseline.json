@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "get-and-scalar-query",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "8d627b355ef6f8d9ec1aae685f7dab709f6766d3",
     "en_path": "content/en/guides/tutorials/development/search-and-query/get-and-scalar-query.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/get-and-scalar-query.json",
-    "file_sha256": "9a57de9674ba122688176601f3577a9ba671da7a369abd9637e47fcc53e31f30",
+    "file_sha256": "d0a2717bccacfd5835b2683e6e56e5bfcd4d1b5213207d6186c5f2605f1cca9d",
     "channels": {
-      "current_sha256": "dab27147e2ad1f4708b5a153b39790bce43c56fe49a40ec6fd8130cc7a25d4ce",
-      "next_sha256": "dab27147e2ad1f4708b5a153b39790bce43c56fe49a40ec6fd8130cc7a25d4ce"
+      "current_sha256": "84ab74164c83b5f13d6f7af333cb4876bdef72bd753e2a5636ae3f0def3bff40",
+      "next_sha256": "84ab74164c83b5f13d6f7af333cb4876bdef72bd753e2a5636ae3f0def3bff40"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "9a3ed3e512f8af82f9ca267bb4d276e8510cd33802a44bd318daa43aacfb8acd",
+    "source_sha256": "b0fad85ea8bd4150ff5109854514b5d4cc06e27ba1ccec9875b99ba1dcb95dbd",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:40:34.519Z"
+    "updated_at": "2026-12-14T02:28:31.037Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -97,8 +97,8 @@
     },
     {
       "anchor": "basic-query",
-      "en_sha256": "e4ee20c81a5568ceb391f1cde673361b2cab4c587601bf3b4a1459f0b96967b4",
-      "zh_sha256": "a252939e1d2a27e4fd3ecaffb5ef6f8214ebbc1f2fc083662e8ba770007aa597",
+      "en_sha256": "5883abb8210b3e8ba7fe59d1e3f0671a06202f8a55b77ecbda83f8a6bf4a1467",
+      "zh_sha256": "e130238a3d760c4c9817245c1f1a0cdc07f898a3e80cc631ab247073fab5df3d",
       "code_blocks": [
         {
           "lang": "python",
@@ -121,7 +121,7 @@
           "en_sha256": "c68e239ec9bf488d0e90af242c183ba843cf0b4a58f90f3fd00e9a6aad6df40c"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "ac81a396a806fb0c0918ac4829879c9d3e3c1670b6ab7f33d588a8de9d6437fe"
         },
@@ -149,7 +149,7 @@
     },
     {
       "anchor": "sort-query-results",
-      "en_sha256": "bc77ff1d608690cbde83e5e0236ac60002afed5044f2773af2ae570d4aa702e7",
+      "en_sha256": "67cfeae5b012c88a74f6393a1848e5b3fc90e7234866f3c12d887dd2f2675a9f",
       "zh_sha256": "f6012f57ea01deed45d4c8d0b9b44a2702e989590e7aeda39e98bec5a12357f3",
       "code_blocks": []
     },
@@ -311,7 +311,7 @@
     },
     {
       "anchor": "aggregate-query-results",
-      "en_sha256": "4e7629ede4180f93315ac451e7226f4c69afd123c09c986e74a240f9b8d95315",
+      "en_sha256": "9657999252a96e38c3ba8161eb5c1e01b8f73e579bda73550700ddf81dbc4d0e",
       "zh_sha256": "28c0298a1bc5fc8f779b9518e6daaaf23e9bb01185ab5808dcdb166c85e8d864",
       "code_blocks": [
         {
@@ -498,7 +498,7 @@
     },
     {
       "anchor": "use-query-iterator",
-      "en_sha256": "04e60d0d4b091bc3f4605190f3c0cc2dac3aba4827c8e6436b09444391b6a3fe",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "832186d56b8642da42369f5931531af7bcd4e4dbcb38c05bbf8a4fa3298b23b2",
       "code_blocks": [
         {
@@ -550,7 +550,7 @@
     },
     {
       "anchor": "query-in-partitions",
-      "en_sha256": "30e3be9e379e69d2ca305d47b8ae0fedbf9d00bdb55abfd4e0a94b5a3aaef2f4",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "486dea3767442ba827567a96ec4ef50d3bc44cb35d353b7790280cb82e030b12",
       "code_blocks": [
         {
