@@ -107,11 +107,17 @@ test('the refresh gate keys on the source slug and the delivery names the same b
 
   const delivery = stepNamed(refresh.jobs.refresh, 'Open the refresh pull request')
   assert.equal(delivery.env.SOURCE, '${{ inputs.source }}')
+  assert.equal(delivery.env.GITHUB_TOKEN, '${{ github.token }}', 'the refresh PR is delivered as github-actions[bot]')
   assert.match(delivery.run, /slug=\$\(echo "\$SOURCE" \| tr '\[:upper:\]' '\[:lower:\]'\)/)
   assert.match(delivery.run, /branch="cli-upstream-refresh\/\$\{slug\}-\$\{pin_short\}"/)
   assert.match(refreshSource, /--label 'cli-upstream-refresh'/)
   assert.match(refreshSource, /--draft/)
   assert.doesNotMatch(refreshSource, /git push\s+-f|--force/)
-  // The PAT appears once, in the final delivery step's environment.
-  assert.equal((refreshSource.match(/secrets\.REST_UPSTREAM_REFRESH_PAT/g) || []).length, 1)
+  // Bot delivery: the workflow never reads the refresh PAT (it stays
+  // watchdog-dispatch only), and it dispatches the validation workflows
+  // explicitly because a GITHUB_TOKEN-created PR never triggers
+  // pull_request workflows.
+  assert.doesNotMatch(refreshSource, /secrets\.REST_UPSTREAM_REFRESH_PAT/)
+  assert.match(delivery.run, /dispatch-pr-validation\.js/)
+  assert.match(delivery.run, /localized-docs-validate\.yml/)
 })
