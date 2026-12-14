@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "single-vector-search",
-    "dev_commit": "7c198d85ec4ac94d003297aa723361299c9004a5",
+    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
     "en_path": "content/en/guides/tutorials/development/search-and-query/single-vector-search.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/single-vector-search.json",
-    "file_sha256": "c4c5cd7b3b6c722c5f1e5b5847d5321ef3655d71e380456ef8d53742a72872b2",
+    "file_sha256": "376050f9aefd91e5f5d9cb8c17d94102c771264e0d6949739d177f1ff2f96d20",
     "channels": {
-      "current_sha256": "7873183f149b5e684fb99b0dd32f74999f94cbf8eb2f762818afa00e5fc3c04e",
-      "next_sha256": "7873183f149b5e684fb99b0dd32f74999f94cbf8eb2f762818afa00e5fc3c04e"
+      "current_sha256": "8d4b2905f303b4d07799cec6498bba4964eceff33cfddd8214968400adb32123",
+      "next_sha256": "8d4b2905f303b4d07799cec6498bba4964eceff33cfddd8214968400adb32123"
     }
   },
   "zh_reviewed": {
     "source_sha256": "a21d986e9d0429e80d02a1c7a9539fe7357434e1f81319cfb6666812890895fa",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-09T00:11:44.171Z"
+    "updated_at": "2026-12-14T00:14:47.356Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -294,7 +294,7 @@
     },
     {
       "anchor": "sort-search-results-by-scalar-fields-or-public",
-      "en_sha256": "152b86b87aed8767e5f515e4000686f7eaf03bfaa81c1e99bc91b63d2b448568",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "fabcadf682950e2845bd2a1338de8601b30ca2986e4f71ab53dde97595d285b2",
       "code_blocks": [
         {
