@@ -1,27 +1,27 @@
 ---
 title: "Install SDKs | Cloud"
 slug: /install-sdks
-sidebar_label: "Install SDKs"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud offers a managed Milvus vector database as a service. Six SDK options exist to facilitate cluster connections Python](./install-sdks#install-pymilvus-python-sdk), [Java](./install-sdks#install-java-sdk), [Go](./install-sdks#install-go-sdk), [Node.js](./install-sdks#install-nodejs-sdk), [C++](./install-sdks#install-c-sdk), and [Rust. | Cloud"
 type: origin
-token: J274wT61xiEM4fkYeL8cMb4Pnbd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-install-sdks
+sidebar_label: "Install SDKs"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/install-sdks/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 # Install SDKs
 
 Zilliz Cloud offers a managed Milvus vector database as a service. Six SDK options exist to facilitate cluster connections: [Python](./install-sdks#install-pymilvus-python-sdk), [Java](./install-sdks#install-java-sdk), [Go](./install-sdks#install-go-sdk), [Node.js](./install-sdks#install-nodejs-sdk), [C++](./install-sdks#install-c-sdk), and [Rust](./install-sdks#install-rust-sdk).
+
 
 <Admonition type="info" title="Notes">
 
@@ -30,6 +30,8 @@ Zilliz Cloud offers a managed Milvus vector database as a service. Six SDK optio
 - All SDKs below offer both a stable version and a beta version. The stable version is intended for common clusters, while the beta version corresponds to beta clusters. If you have upgraded your clusters to the beta version, ensure that you also upgraded your SDKs to the beta version.
 
 </Admonition>
+
+
 
 ## SDK Compatibility\{#sdk-compatibility}
 
@@ -184,7 +186,7 @@ For Milvus's Rust SDK, use [Cargo](https://crates.io/crates/milvus-sdk-rust). Ac
 milvus-sdk-rust = "3.0.6"
 ```
 
-## Install C# SDK\{#install-c-sdk}
+## Install C# SDK\{#install-c-sdk-1}
 
 ```bash
 # Install the C# SDK compatible with Milvus v3.0.x

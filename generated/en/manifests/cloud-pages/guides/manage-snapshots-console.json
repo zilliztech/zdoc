@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-snapshots-console",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "fbd1f5fcdde742cb09ab5fdad3148911869725c17134635ad3fa9721b0d7944b",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md",
+      "sha256": "b722a47e5be3fd90a99274d816b05326636a87b2ff394e10b53d37229cc894a4",
+      "channels": {
+        "current_sha256": "50f6cc8c93f64595fe33ee91224eae134ba1babe8251f4e2a406e2dbc221af5b",
+        "next_sha256": "c8d35f6c1383e2e9f848e01c15391d2604a8d32e3158fee1d1decdaf03077a7f"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "PSK1wxf6Qi2EENkCjc2cyNBSn0g"
+}

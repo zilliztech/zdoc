@@ -1,22 +1,22 @@
 ---
 title: "Feature Availability | Cloud"
 slug: /feature-availability
-sidebar_label: "Feature Availability"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Last updated Oct 13, 2025 | Cloud"
 type: origin
-token: HpbSwzS6kiW9gikHpQ0cUZLWnlc
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-feature-availability
+sidebar_label: "Feature Availability"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/feature-availability/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Feature Availability
 
@@ -26,7 +26,7 @@ The **availability phase** of a feature indicates its maturity, stability, and r
 
 ![YBh6wiorGhbetoba42DchATjnVm](https://zdoc-images.s3.us-west-2.amazonaws.com/YBh6wiorGhbetoba42DchATjnVm.png)
 
-- **Private Preview:** 
+- **Private Preview:**
 
     - **Definition:** Features in private preview are under active development and subject to change. While they have been implemented and tested within Zilliz Cloud, full usability, stability, and corner-case coverage may not be complete.
 
@@ -34,7 +34,7 @@ The **availability phase** of a feature indicates its maturity, stability, and r
 
     - **Usage**: Not intended for production workloads.
 
-- **Public Preview:** 
+- **Public Preview:**
 
     - **Definition:** Features in public preview are close to production-ready and unlikely to change significantly before reaching General Availability (GA).
 
@@ -42,7 +42,7 @@ The **availability phase** of a feature indicates its maturity, stability, and r
 
     - **Usage:** Not recommended for production use.
 
-- **General Availability (GA):** 
+- **General Availability (GA):**
 
     - <strong>Definition:</strong> GA features are fully released, production-ready, and actively supported.
 
@@ -50,7 +50,7 @@ The **availability phase** of a feature indicates its maturity, stability, and r
 
     - **Usage**: For production use.
 
-- **Deprecation Notice:** 
+- **Deprecation Notice:**
 
     - <strong>Definition:</strong> Features in this phase are still functional and accessible but are no longer under active development except for critical bug fixes.
 
@@ -58,7 +58,7 @@ The **availability phase** of a feature indicates its maturity, stability, and r
 
     - **Usage**: [Talk to our expert](https://zilliz.com/contact-sales) to begin migrating to a new solution as the feature will be removed on a future date.
 
-- **Deprecated:** 
+- **Deprecated:**
 
     - <strong>Definition:</strong> The feature has been fully removed from Zilliz Cloud and is no longer accessible or supported.
 
@@ -78,7 +78,7 @@ The availability phase of each feature is indicated in the Zilliz Cloud document
 
 <Admonition type="info" title="Notes">
 
-Contact [Zilliz Support](http://support.zilliz.com) to request access to these features. 
+Contact [Zilliz Support](http://support.zilliz.com) to request access to these features.
 
 </Admonition>
 
@@ -123,4 +123,3 @@ Upgrade your cluster Milvus version to access the following features. For detail
 ### Deprecated\{#deprecated}
 
 - Pipelines
-

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "prepare-for-cluster-connection",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "7ec087fe9e1be456151523946439cf4d3da31e4b8b1538026b2ccec43ae69c32",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/prepare-for-cluster-connection.md",
+      "sha256": "2b251ece6c995272776420291300dc2719a7cc9069953db6ced1096ac49d9753",
+      "channels": {
+        "current_sha256": "f660a5b7c7ce5af85a1d2b9cf3c114de836e9c420e53d0bbc691219c1dd8c2b7",
+        "next_sha256": "f660a5b7c7ce5af85a1d2b9cf3c114de836e9c420e53d0bbc691219c1dd8c2b7"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "Ah0DwMIWsilLa4kVbYocJGCMnlh"
+}

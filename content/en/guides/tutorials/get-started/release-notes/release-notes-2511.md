@@ -54,7 +54,7 @@ import Grid from '@site/src/components/Grid';
 
         From now on, **new projects** will require a Plan selection (Standard, Enterprise, or Business Critical), while **Clusters** will choose a Deployment Option (Free, Serverless, or Dedicated). 
 
-        For details, refer to the [Detailed Plan Comparison](./select-zilliz-cloud-service-plans).
+        For details, refer to the [Detailed Plan Comparison](/docs/select-zilliz-cloud-service-plans).
 
         ## Enhancements\{#enhancements}
 

@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Refresh the collection.** Refresh your External Collection to pick up changes from the source. Use an API key with read access to the source and read and write access to the target.
 
-        For details, refer to [Use a Collection from a Dedicated Cluster as Data Source](/docs/use-collection-from-a-dedicated-cluster-as-data-source) and [External Collection Limits](./external-collection-limits).
+        For details, refer to [Use a Collection from a Dedicated Cluster as Data Source](/docs/use-collection-from-a-dedicated-cluster-as-data-source) and [External Collection Limits](/docs/external-collection-limits).
 
         ## BYOC encryption, storage, and migration\{#byoc-encryption-storage-and-migration}
 
@@ -130,11 +130,11 @@ import Grid from '@site/src/components/Grid';
 
         - **Lake-Search metering on Google Cloud and Microsoft Azure.** Lake-Search now meters storage and storage requests in supported Google Cloud and Microsoft Azure regions. For details, refer to [Lake-Search Cost](/docs/lake-search-cost).
 
-        - **Schedule collection snapshots (On Request).** Once the feature is enabled, use the Zilliz Cloud console to automatically create point-in-time snapshots of individual collections on eligible Dedicated clusters. In the collection's **Snapshots** tab, set a schedule and time zone. Snapshots are kept for 7 days by default, with retention configurable up to 30 days. To request access, [contact Zilliz Cloud Support](https://support.zilliz.com/hc/en-us). For details, refer to [Manage Snapshots (Console)](./manage-snapshots-console#configure-schedule-policies).
+        - **Schedule collection snapshots (On Request).** Once the feature is enabled, use the Zilliz Cloud console to automatically create point-in-time snapshots of individual collections on eligible Dedicated clusters. In the collection's **Snapshots** tab, set a schedule and time zone. Snapshots are kept for 7 days by default, with retention configurable up to 30 days. To request access, [contact Zilliz Cloud Support](https://support.zilliz.com/hc/en-us). For details, refer to [Manage Snapshots (Console)](/docs/manage-snapshots-console).
 
         - **Filter by vector availability.** On supported Milvus 3.0.x clusters, use `IS NULL` and `IS NOT NULL` in query and search filters on ordinary vector fields. For example, query with `embedding IS NULL` to find entities that still need embeddings. For details, refer to [Basic Operators](/docs/basic-filtering-operators).
 
-        - **Multi-stage reranking with Function Chain (Public Preview).** In the Milvus 3.0 Public Preview for Dedicated clusters, you can use the Python SDK to combine vector similarity with signals such as popularity and freshness in a single search request, then sort and limit the results. For details, refer to [Multi-Stage Reranking](./multi-stage-reranking).
+        - **Multi-stage reranking with Function Chain (Public Preview).** In the Milvus 3.0 Public Preview for Dedicated clusters, you can use the Python SDK to combine vector similarity with signals such as popularity and freshness in a single search request, then sort and limit the results. For details, refer to [Multi-Stage Reranking](/docs/multi-stage-reranking).
 
     </div>
 

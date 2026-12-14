@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "import-data-via-restful-api",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "8329432565ce8e31abeb71f99c9532db5ab0ea01a195a2f0db28703f38048b52",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
+      "sha256": "5fa177e5158c96fe24f778c99610e6899d6746c18106cee6b9a05323d0d94e29",
+      "channels": {
+        "current_sha256": "ffe968dfc79c4ef761740160a898e3dcd9078c374af42b6565671c52efe5c2a2",
+        "next_sha256": "ffe968dfc79c4ef761740160a898e3dcd9078c374af42b6565671c52efe5c2a2"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
+      "sha256": "0e9db6529eaf2503dbc742fe598cef59df20b4b8ad71bfd91356a19ad0ac1e34",
+      "channels": {
+        "current_sha256": "69929113dcd7607da8fb2bbf7f933de46d1ec2a0a54fefcd19ea110f0ef54cdb",
+        "next_sha256": "69929113dcd7607da8fb2bbf7f933de46d1ec2a0a54fefcd19ea110f0ef54cdb"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "ZOikw2pIUiAZj9kuLYRcdhLnnoc"
+}

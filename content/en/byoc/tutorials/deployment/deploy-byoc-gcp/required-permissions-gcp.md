@@ -1,22 +1,22 @@
 ---
 title: "Required Permissions | BYOC"
 slug: /required-permissions-gcp
-sidebar_label: "Required Permissions"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page lists the IAM policies required during the deployment of Zilliz BYOC data plane on your VPC network. | BYOC"
 type: origin
-token: ERIwwzvfuiLYIik9R4Ec0gCrnLb
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-required-permissions-gcp
+sidebar_label: "Required Permissions"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/required-permissions-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Required Permissions
 
@@ -87,4 +87,3 @@ The following table lists the roles that should be assigned to the cross-account
      <td><p>--</p></td>
    </tr>
 </table>
-

@@ -1,22 +1,20 @@
 ---
 title: "Function Overview | Cloud"
 slug: /function-and-model-inference-overview
-sidebar_label: "Overview"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud provides a unified search architecture for building modern retrieval systems, including semantic search, lexical search, hybrid search, and intelligent reranking. Rather than exposing these capabilities as isolated features, Zilliz Cloud organizes them around a single core abstraction the Function. | Cloud"
 type: origin
-token: V7xfwDariioU5GkcmfXctzSEnyc
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-function-and-model-inference-overview
+sidebar_label: "Overview"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/function-and-model-inference-overview/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Function Overview
 

@@ -1,25 +1,23 @@
 ---
 title: "Manage External Collections (Console) | BYOC"
 slug: /manage-external-collections-console
-sidebar_label: "Manage External Collections (Console)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page covers how to manage an external collection via the Zilliz Cloud web console. | BYOC"
 type: origin
-token: W04nwxHqNiqyrykxMZOcu4ianle
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-manage-external-collections-console
+sidebar_label: "Manage External Collections (Console)"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-external-collections-console/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage External Collections (Console)
@@ -44,6 +42,8 @@ Before you start, ensure you have created an [external volume](./external-volume
 
 </Procedures>
 
+
+
 <Admonition type="info" title="Notes">
 
 - External collections created in a Lake-Search database do not support dropping indexes.
@@ -51,6 +51,7 @@ Before you start, ensure you have created an [external volume](./external-volume
 - You can create an external collection only in a Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
 
 </Admonition>
+
 
 ## Refresh data\{#refresh-data}
 

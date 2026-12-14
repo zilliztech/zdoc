@@ -1,22 +1,22 @@
 ---
 title: "Cloud Providers & Regions | Cloud"
 slug: /cloud-providers-and-regions
-sidebar_label: "Cloud Providers & Regions"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud is available on AWS, Google Cloud, and Microsoft Azure. Use this page to find a region and check whether it supports your deployment option and required features. | Cloud"
 type: origin
-token: CPLrwghdWiSvGBkdeEecGjgLnSb
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-cloud-providers-and-regions
+sidebar_label: "Cloud Providers & Regions"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cloud-providers-and-regions/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Cloud Providers & Regions
 
@@ -40,7 +40,7 @@ The following tables list the supported regions for each cloud provider. Under Z
 
 <Admonition type="info" title="Note">
 
-If your required region is not listed, [submit a region request](https://zilliz.com/all-regions#region-request). 
+If your required region is not listed, [submit a region request](https://zilliz.com/all-regions#region-request).
 
 To deploy Zilliz Cloud in your own cloud environment (BYOC), [contact sales](https://zilliz.com/contact-sales).
 
@@ -67,4 +67,3 @@ To deploy Zilliz Cloud in your own cloud environment (BYOC), [contact sales](htt
 Regional availability does not guarantee availability for every deployment option or project plan. See each feature’s documentation for configuration and version requirements, and [Deployment and Plan Comparison](./select-zilliz-cloud-service-plans) for plan availability.
 
 </Admonition>
-

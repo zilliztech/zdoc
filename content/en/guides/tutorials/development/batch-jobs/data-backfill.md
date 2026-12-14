@@ -1,26 +1,24 @@
 ---
-title: "Data Backfill  | Cloud"
+title: "Data Backfill | Cloud"
 slug: /data-backfill
-sidebar_label: "Data Backfill "
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Data backfill lets you update selected fields of existing entities in a Zilliz Cloud collection using data stored in Parquet files on a Zilliz Cloud volume. The backfill job matches input records to existing entities by primary key and writes the specified field values back to the collection. You can use it to populate newly added fields, fill missing values, or replace existing field values at scale. | Cloud"
 type: origin
-token: CdmcwKYHZimNZ2kw5wqcQDDOned
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-data-backfill
+sidebar_label: "Data Backfill "
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-backfill/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
-# Data Backfill 
+# Data Backfill
 
 <FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
 
@@ -133,7 +131,7 @@ Prepare the input data files to include a column corresponding to the primary ke
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/backfill/precheck" \
         --header "Authorization: Bearer ${API_KEY}" \
@@ -182,7 +180,7 @@ Prepare the input data files to include a column corresponding to the primary ke
 
     </details>
 
-    **Check the precheck result.** A successfully completed precheck job does not necessarily mean that the input passed validation. Check `passed`; if it is `false`, review `errors` and correct the input or configuration before running the backfill. 
+    **Check the precheck result.** A successfully completed precheck job does not necessarily mean that the input passed validation. Check `passed`; if it is `false`, review `errors` and correct the input or configuration before running the backfill.
 
     The following table lists possible validation errors.
 
@@ -193,7 +191,7 @@ Prepare the input data files to include a column corresponding to the primary ke
 
 1. Submit the backfill.
 
-    The backfill request uses the same input and field configuration as the precheck request. In addition, set `mode` to control how the input values are applied to the target collection. `coalesce` is the default mode. For details, see [Choose a backfill mode](./data-backfill#choose-a-backfill-mode). 
+    The backfill request uses the same input and field configuration as the precheck request. In addition, set `mode` to control how the input values are applied to the target collection. `coalesce` is the default mode. For details, see [Choose a backfill mode](./data-backfill#choose-a-backfill-mode).
 
     ```bash
     export backfill_payload='{
@@ -224,7 +222,7 @@ Prepare the input data files to include a column corresponding to the primary ke
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/backfill" \
         --header "Authorization: Bearer ${API_KEY}" \
@@ -310,4 +308,3 @@ For large backfills, consider checking the coverage of the updated fields to ide
 After validating the backfilled data, you can start using the updated fields in your application or continue with the workflow that required the backfill.
 
 For example, if you are backfilling data as part of a schema change, see [Schema Evolution](./schema-evolution) for the complete migration workflow.
-

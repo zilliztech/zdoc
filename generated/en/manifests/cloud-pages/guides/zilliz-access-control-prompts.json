@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-access-control-prompts",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "737f6995b2f322ba4dfa376bd4ab1f73a2c494a6585c1547085df869cd203134",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md",
+      "sha256": "7d1761ecd029c6eb84b7edd648c58123f10415ccc03275bd88dace1ff18b40d8",
+      "channels": {
+        "current_sha256": "8dab0efc07ae59d13fe9ce1c540b1552c3c443087ef2c9dd8fdba51823d801e3",
+        "next_sha256": "8dab0efc07ae59d13fe9ce1c540b1552c3c443087ef2c9dd8fdba51823d801e3"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md",
+      "sha256": "0209fe0f6f74c8e6e7f4db50eba3b2949d96364d3666ad288dcd8616b427b18e",
+      "channels": {
+        "current_sha256": "6135ac5e1da09056a530ee9a866c6e1c727b43ca0031dfa28952f7161661928d",
+        "next_sha256": "6135ac5e1da09056a530ee9a866c6e1c727b43ca0031dfa28952f7161661928d"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "QxYZwB4SKiLz5HkDE9LcISZsnCf"
+}

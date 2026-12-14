@@ -1,22 +1,20 @@
 ---
 title: "Enable Tiered Storage for Exisiting Clusters | BYOC"
 slug: /enable-tiered-storage-aws
-sidebar_label: "Enable Tiered Storage for Exisiting Clusters"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide is for users who have already deployed a BYOC/BYOC-I cluster using a previous version of the terraform examples and now want to enable tiered storage. | BYOC"
 type: origin
-token: EgovwOjveikizfkIk2Accq72nRh
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-enable-tiered-storage-aws
+sidebar_label: "Enable Tiered Storage for Exisiting Clusters"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/enable-tiered-storage-aws/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Enable Tiered Storage for Exisiting Clusters
 
@@ -128,4 +126,3 @@ Expected plan output:
 | Tiered storage **enabled** | aws_eks_node_group.tiered[0] will be created (1 to add) |
 
 Existing resources should show **no destroy or recreate** actions.
-

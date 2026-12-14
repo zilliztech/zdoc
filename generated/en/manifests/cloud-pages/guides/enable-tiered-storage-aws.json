@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "enable-tiered-storage-aws",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "bf7eda3b224ff575d50bb3c97b9c4ff3a11e232ee4b84f8dc9d9080a6f3cb4b0",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/enable-tiered-storage-aws.md",
+      "sha256": "3e9fc134deb3e08918078cf4dc8e871508aecc6da3439a1903aff07402efdbb9",
+      "channels": {
+        "current_sha256": "a4cfa6aedf434a515c2d78a168fa4333ceae3615bba76a6e4cdd80bb5ab9d332",
+        "next_sha256": "a4cfa6aedf434a515c2d78a168fa4333ceae3615bba76a6e4cdd80bb5ab9d332"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "EgovwOjveikizfkIk2Accq72nRh"
+}

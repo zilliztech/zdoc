@@ -1,22 +1,20 @@
 ---
 title: "Import | BYOC"
 slug: /zilliz-import-prompts
-sidebar_label: "Import"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can use this prompt for AI-powered IDEs, helping AI assistants implement Zilliz Cloud features correctly and efficiently. | BYOC"
 type: origin
-token: WRuXwuBYli07B5kudtCc1Omanyh
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-zilliz-import-prompts
+sidebar_label: "Import"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-import-prompts/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Import
 
@@ -59,16 +57,16 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
     - up to 10,000 running or pending import jobs per collection
     - local console upload limit of 1 GB
     - object storage import limits depending on plan
-    
+
   ## Import method comparison
-   |---| Local File Import | Volume Import | External Storage Import |                                                                     
-   |---|---|---|---|                                                                                             
-   | *Data location* | Your local machine | Zilliz Cloud managed volume | Your own S3 / GCS / Azure |                                                    
-   | *Data movement* | Upload from local to Zilliz Cloud | Upload to volume first, then import | Direct — no staging step |                                        
-   | *Credentials* | Cluster token only | Volume access managed by platform | You provide access key / secret in the request |                                       
+   |---| Local File Import | Volume Import | External Storage Import |
+   |---|---|---|---|
+   | *Data location* | Your local machine | Zilliz Cloud managed volume | Your own S3 / GCS / Azure |
+   | *Data movement* | Upload from local to Zilliz Cloud | Upload to volume first, then import | Direct — no staging step |
+   | *Credentials* | Cluster token only | Volume access managed by platform | You provide access key / secret in the request |
    | *Best for* | Small datasets, quick testing, prototyping | Repeated imports, data already in volume | One-time imports, data stays in your bucket |
-   | *File format* | Parquet, JSON | Parquet, JSON | Parquet, JSON |                                                                    
-   | *Scale* | Limited by local machine and network bandwidth | Large-scale, server-side transfer | Large-scale, server-side transfer |  
+   | *File format* | Parquet, JSON | Parquet, JSON | Parquet, JSON |
+   | *Scale* | Limited by local machine and network bandwidth | Large-scale, server-side transfer | Large-scale, server-side transfer |
 
   ## When answering:
   1. choose the right ingestion path
@@ -94,14 +92,14 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
   - not checking import job status after submission
 
   ## Examples
-  ### Import via Volume                                                                                                                                                                                      
+  ### Import via Volume
   ```
-  from pymilvus import MilvusClient                                                                                                                                                                         
-  from pymilvus.bulk_writer import RemoteBulkWriter, BulkFileType                                                                                                                                         
-                                                                                                                                                                                                            
+  from pymilvus import MilvusClient
+  from pymilvus.bulk_writer import RemoteBulkWriter, BulkFileType
+
   client = MilvusClient(
-      uri="https://YOUR_CLUSTER_ENDPOINT",                                                                                                                                                                  
-      token="YOUR_CLUSTER_TOKEN",                                                                                                                                                                         
+      uri="https://YOUR_CLUSTER_ENDPOINT",
+      token="YOUR_CLUSTER_TOKEN",
   )
 
   # Step 1: List volumes
@@ -114,89 +112,89 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
   writer = RemoteBulkWriter(
       schema=schema,
       remote_path="my_import_batch/",
-      connect_param=RemoteBulkWriter.S3ConnectParam(                                                                                                                                                        
+      connect_param=RemoteBulkWriter.S3ConnectParam(
           bucket_name="YOUR_VOLUME_BUCKET",
-          access_key="YOUR_ACCESS_KEY",                                                                                                                                                                     
-          secret_key="YOUR_SECRET_KEY",                                                                                                                                                                   
+          access_key="YOUR_ACCESS_KEY",
+          secret_key="YOUR_SECRET_KEY",
           endpoint="https://s3.amazonaws.com",
-      ),                                                                                                                                                                                                    
+      ),
       file_type=BulkFileType.PARQUET,
-  )                                                                                                                                                                                                         
-                                                                                                                                                                                                          
-  for i in range(1000):                                                                                                                                                                                     
+  )
+
+  for i in range(1000):
       writer.append_row({
-          "id": i,                                                                                                                                                                                          
-          "text": f"document {i}",                                                                                                                                                                        
-          "dense_vector": [0.1] * 768,                                                                                                                                                                      
+          "id": i,
+          "text": f"document {i}",
+          "dense_vector": [0.1] * 768,
       })
-  writer.commit()                                                                                                                                                                                           
-                                                                                                                                                                                                          
+  writer.commit()
+
   # Step 3: Import from volume into collection
   resp = client.bulk_import(
       collection_name="my_collection",
-      files=[["my_import_batch/1.parquet"]],                                                                                                                                                                
+      files=[["my_import_batch/1.parquet"]],
   )
-  job_id = resp.data["jobId"]                                                                                                                                                                               
-                                                                                                                                                                                                          
-  # Step 4: Check progress                                                                                                                                                                                  
+  job_id = resp.data["jobId"]
+
+  # Step 4: Check progress
   progress = client.get_import_progress(job_id=job_id)
-  print(progress)                                                                                                                                                                                           
-  ```                                                                                                                                                                                                          
-  
-  ### Import via External Storage                                                                                                                                                                            
-  ```                                                                                                                                                                                                        
+  print(progress)
+  ```
+
+  ### Import via External Storage
+  ```
   from pymilvus import MilvusClient
 
   client = MilvusClient(
       uri="https://YOUR_CLUSTER_ENDPOINT",
       token="YOUR_CLUSTER_TOKEN",
-  )                                                                                                                                                                                                         
-   
-  # From AWS S3                                                                                                                                                                                                 
-  resp = client.bulk_import(                                                                                                                                                                              
+  )
+
+  # From AWS S3
+  resp = client.bulk_import(
       collection_name="my_collection",
       files=[["data/batch_001.parquet"]],
       options={
           "sourceType": "s3",
-          "bucketName": "my-data-bucket",                                                                                                                                                                   
+          "bucketName": "my-data-bucket",
           "rootPath": "exports/embeddings/",
-          "region": "us-east-1",                                                                                                                                                                            
-          "accessKey": "YOUR_AWS_ACCESS_KEY",                                                                                                                                                             
+          "region": "us-east-1",
+          "accessKey": "YOUR_AWS_ACCESS_KEY",
           "secretKey": "YOUR_AWS_SECRET_KEY",
-      },                                                                                                                                                                                                    
+      },
   )
-  job_id = resp.data["jobId"]                                                                                                                                                                               
-                                                                                                                                                                                                          
-  # From Google Cloud Storage 
+  job_id = resp.data["jobId"]
+
+  # From Google Cloud Storage
   resp = client.bulk_import(
       collection_name="my_collection",
       files=[["data/batch_001.parquet"]],
-      options={                                                                                                                                                                                             
+      options={
           "sourceType": "gcs",
-          "bucketName": "my-gcs-bucket",                                                                                                                                                                    
-          "rootPath": "exports/embeddings/",                                                                                                                                                              
+          "bucketName": "my-gcs-bucket",
+          "rootPath": "exports/embeddings/",
           "gcpCredential": "BASE64_ENCODED_SERVICE_ACCOUNT_JSON",
-      },                                                                                                                                                                                                    
+      },
   )
-                                                                                                                                                                                                            
-  # From Azure Blob                                                                                                                                                                                       
+
+  # From Azure Blob
   resp = client.bulk_import(
       collection_name="my_collection",
       files=[["data/batch_001.parquet"]],
       options={
           "sourceType": "azure",
           "bucketName": "my-azure-container",
-          "rootPath": "exports/embeddings/",                                                                                                                                                                
+          "rootPath": "exports/embeddings/",
           "accountName": "YOUR_STORAGE_ACCOUNT",
-          "accountKey": "YOUR_STORAGE_KEY",                                                                                                                                                                 
-      },                                                                                                                                                                                                  
+          "accountKey": "YOUR_STORAGE_KEY",
+      },
   )
 
   # Check progress
   progress = client.get_import_progress(job_id=job_id)
-  print(progress)  
+  print(progress)
   ```
-  
+
   ## Validation step
 
   After starting the import, verify:

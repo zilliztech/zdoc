@@ -1,25 +1,23 @@
 ---
 title: "Create Cross-Account IAM Role | BYOC"
 slug: /create-cross-account-role
-sidebar_label: "Create Cross-Account IAM Role"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page describes how to create and configure a cross-account role for Zilliz Cloud to bootstrap your project data plane. This role gives Zilliz Cloud restricted permissions to manage VPC resources on your behalf. | BYOC"
 type: origin
-token: TQpDw2mkViTQ98k9RbfcxUarneb
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-create-cross-account-role
+sidebar_label: "Create Cross-Account IAM Role"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cross-account-role/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Create Cross-Account IAM Role
@@ -54,7 +52,7 @@ In this step, you will create a cross-account IAM role for the communications be
 
 1. In **An AWS account**, select the **Another AWS account** checkbox.
 
-1. In **Account ID**, enter the Zilliz Cloud account ID `965570967084`. 
+1. In **Account ID**, enter the Zilliz Cloud account ID `965570967084`.
 
     This is not the external ID you copied from the Zilliz Cloud console.
 

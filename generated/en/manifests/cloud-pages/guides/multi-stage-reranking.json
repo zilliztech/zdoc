@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "multi-stage-reranking",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "68e93a9aba73dc8f6f023480edbac5323a9c2b44fa2cad3a6d97470c6c7c51eb",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/architecture/best-practices/multi-stage-reranking.md",
+      "sha256": "e8fafbe2ddcbb2b1aba8566a1918c5a77d7290ad0a0e45b7313f96c1a41797d3",
+      "channels": {
+        "current_sha256": "3121b16f265c5f0668e40fe24625c6771dda45692d4f595cdbd2376f9761a47d",
+        "next_sha256": "3121b16f265c5f0668e40fe24625c6771dda45692d4f595cdbd2376f9761a47d"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/architecture/best-practices/multi-stage-reranking.md",
+      "sha256": "29b6c9945321b16cdb669ea28f293356f5288a13f681ab2fd79b688b18d3cad5",
+      "channels": {
+        "current_sha256": "9cf895dbaff7a0cab1503717fde068344eb4655e5904951d52dbf5a20c3ff998",
+        "next_sha256": "9cf895dbaff7a0cab1503717fde068344eb4655e5904951d52dbf5a20c3ff998"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "JG7pw4AmkijJuWkBmLnc21pVnMe"
+}

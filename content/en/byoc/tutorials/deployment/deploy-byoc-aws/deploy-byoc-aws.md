@@ -1,24 +1,24 @@
 ---
 title: "Deploy BYOC on AWS | BYOC"
 slug: /deploy-byoc-aws
-sidebar_label: "Deploy BYOC on AWS"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page describes how to manually create a fully managed Bring-Your-Own-Cloud (BYOC) data plane in your AWS Virtual Private Cloud (VPC) using the Zilliz Cloud console and custom AWS configurations. | BYOC"
 type: origin
-token: DsqzwjegpiYSdtk1k75c1zXsnZc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-deploy-byoc-aws
+sidebar_label: "Deploy BYOC on AWS"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/deploy-byoc-aws/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
+import DocCardList from '@theme/DocCardList';
 
 # Deploy BYOC on AWS
 
@@ -28,7 +28,7 @@ This page describes how to manually create a fully managed Bring-Your-Own-Cloud 
 
 - Zilliz BYOC is currently available in **General Availability**. For access and implementation details, please contact [Zilliz Cloud sales](https://zilliz.com/contact-sales).
 
-- This guide demonstrates how to create the necessary resources on the AWS console step-by-step. If you prefer to use a Terraform script to provision the infrastructure,  see [Terraform Provider](./terraform-provider). 
+- This guide demonstrates how to create the necessary resources on the AWS console step-by-step. If you prefer to use a Terraform script to provision the infrastructure,  see [Terraform Provider](./terraform-provider).
 
 </Admonition>
 
@@ -56,7 +56,7 @@ Set **Zilliz BYOC Project Name**, and click **Create and Next**.The project is c
 
 1. Set **Data Plane Name** and **Cloud Region**, and click **Next**.
 
-    Click **Cancel** to stop deploying the data plane. However, the project created above is still available. You can start deploying a data plane in the project at any time and add multiple data planes to a project. 
+    Click **Cancel** to stop deploying the data plane. However, the project created above is still available. You can start deploying a data plane in the project at any time and add multiple data planes to a project.
 
     ![W1BNwopYAht6oxb9m9FccJXDnRc](https://zdoc-images.s3.us-west-2.amazonaws.com/W1BNwopYAht6oxb9m9FccJXDnRc.png)
 
@@ -66,7 +66,7 @@ Set **Zilliz BYOC Project Name**, and click **Create and Next**.The project is c
 
     ![EfRbwxMhIhlIKfbCaTPcPZPlnJd](https://zdoc-images.s3.us-west-2.amazonaws.com/EfRbwxMhIhlIKfbCaTPcPZPlnJd.png)
 
-1. Select an architecture type that matches your application in **Architecture**. 
+1. Select an architecture type that matches your application in **Architecture**.
 
     This determines the architecture type of the Zilliz BYOC image to use. Available options are **X86** and **ARM**.
 
@@ -74,9 +74,9 @@ Set **Zilliz BYOC Project Name**, and click **Create and Next**.The project is c
 
     1. Enable or disable **Auto-scaling** to allow Zilliz Cloud to automatically adjust the number of EC2 instances within a defined range based on your project workloads, ensuring efficient resource use.
 
-    1. Configure **Initial Project Size**. 
+    1. Configure **Initial Project Size**.
 
-        In a BYOC project, the query node, tiered query node, index services, Milvus components, and dependencies use different types of EC2 instances. You can set instance types and counts for these services and components individually. 
+        In a BYOC project, the query node, tiered query node, index services, Milvus components, and dependencies use different types of EC2 instances. You can set instance types and counts for these services and components individually.
 
         If **Auto-scaling** is disabled, simply specify the number of EC2 instances required for each project component in the corresponding **Count** field.
 
@@ -129,22 +129,22 @@ Set **Zilliz BYOC Project Name**, and click **Create and Next**.The project is c
            </tr>
         </table>
 
-        You can also customize the settings by selecting **Custom** in **Initial Project Size** and adjusting the EC2 instance types and counts for all data plane components. If your preferred EC2 instance types are not listed, please [contact Zilliz support](https://zilliz.com/contact) for further assistance. 
+        You can also customize the settings by selecting **Custom** in **Initial Project Size** and adjusting the EC2 instance types and counts for all data plane components. If your preferred EC2 instance types are not listed, please [contact Zilliz support](https://zilliz.com/contact) for further assistance.
 
     1. Determine whether to enable **Tiered Query Node**.
 
-        This option determines whether you can create tiered-storage clusters. Once you select this option, you can set the instance type and count for the tiered query nodes. 
+        This option determines whether you can create tiered-storage clusters. Once you select this option, you can set the instance type and count for the tiered query nodes.
 
         ![LWMFbm73GoM8mFxjajCcaGqPnMO](https://zdoc-images.s3.us-west-2.amazonaws.com/lwmfbm73gom8mfxjajccagqpnmo.png "LWMFbm73GoM8mFxjajCcaGqPnMO")
 
         <Admonition type="info" title="Notes">
 
         - Your choice in **Project Size** does not affect the settings in **Tiered Storage Node**.
-        
+
         - If **Auto-scaling** is disabled, the sum of the **Default Query Node** count and the **Tiered Query Node** count should be a positive integer.
-        
+
         - If **Auto-scaling** is enabled, the sum of the **Min** values of both the **Default Query Node** and the **Tiered Query Node** should be a positive integer.
-        
+
         - For clusters created before Tiered Storage becomes available for BYOC, you can manually enable Tiered Storage. For details, refer to  [Enable Tiered Storage for Exisiting Clusters](./enable-tiered-storage-aws).
 
         </Admonition>
@@ -165,15 +165,15 @@ Set **Zilliz BYOC Project Name**, and click **Create and Next**.The project is c
 
     - **Use a Terraform script to provision the infrastructure.**
 
-        If you prefer to use a Terraform script to provision the infrastructure, you need to copy and paste the script output back to Zilliz Cloud. For details, see [Terraform Provider](./terraform-provider). 
+        If you prefer to use a Terraform script to provision the infrastructure, you need to copy and paste the script output back to Zilliz Cloud. For details, see [Terraform Provider](./terraform-provider).
 
         Note that you still need to fill in the information returned by the Terraform script to the Zilliz Cloud console, as specified in [Credential Settings](./deploy-byoc-aws#step-2-set-up-credentials) and [Network Settings](./deploy-byoc-aws#step-3-configure-network-settings).
 
     - **Use the AWS console to create** the **necessary resources and roles.**
 
-        You need to create necessary resources, such as a storage bucket and several IAM roles, on the AWS console. Then, copy and paste their names and IDs back to the Zilliz Cloud console. If you prefer to create the project this way, select the **Manually** tile in the **Deploy Method** section and click **Next**. 
+        You need to create necessary resources, such as a storage bucket and several IAM roles, on the AWS console. Then, copy and paste their names and IDs back to the Zilliz Cloud console. If you prefer to create the project this way, select the **Manually** tile in the **Deploy Method** section and click **Next**.
 
-        Zilliz Cloud splits the process into [Credential Settings](./deploy-byoc-aws#step-2-set-up-credentials) and [Network Settings](./deploy-byoc-aws#step-3-configure-network-settings) to facilitate your configurations. 
+        Zilliz Cloud splits the process into [Credential Settings](./deploy-byoc-aws#step-2-set-up-credentials) and [Network Settings](./deploy-byoc-aws#step-3-configure-network-settings) to facilitate your configurations.
 
 1. Click **Next** to set up credentials.
 
@@ -187,13 +187,13 @@ In **Credential Settings**, you must set up the storage and several IAM roles fo
 
 <Procedures>
 
-1. In **Storage settings**, set **Bucket Name** and **IAM Role ARN** obtained from AWS. 
+1. In **Storage settings**, set **Bucket Name** and **IAM Role ARN** obtained from AWS.
 
     Zilliz Cloud will use the specified bucket as the data-plane storage and access it on your behalf using the specified IAM role.
 
-     For more on the procedure for creating an S3 bucket, read [Create S3 Bucket and IAM Role](./create-bucket-and-role). 
+     For more on the procedure for creating an S3 bucket, read [Create S3 Bucket and IAM Role](./create-bucket-and-role).
 
-1. In **EKS Settings**, set **IAM Role ARN** for EKS management. 
+1. In **EKS Settings**, set **IAM Role ARN** for EKS management.
 
     Zilliz Cloud will use the specified role to deploy an EKS cluster on your behalf and deploy the data plane in the EKS cluster.
 
@@ -201,7 +201,7 @@ In **Credential Settings**, you must set up the storage and several IAM roles fo
 
 1. In **Cross-Account Settings**, set **IAM Role ARN** for data-plane deployment.
 
-    You need to copy the **External ID** provided in the dialog box. Zilliz Cloud will use the specified role to deploy the data plane of the Zilliz Cloud BYOC project. 
+    You need to copy the **External ID** provided in the dialog box. Zilliz Cloud will use the specified role to deploy the data plane of the Zilliz Cloud BYOC project.
 
     For more on the procedure for creating the cross-account role, read [Create Cross-Account IAM Role](./create-cross-account-role).
 
@@ -219,7 +219,7 @@ In **Network Settings**, create a VPC and several types of resources, such as su
 
 1. In **Network Settings**, set the **VPC ID**, **Subnet IDs**, the **Security Group ID**, and the optional **VPC endpoint ID**.
 
-    In the specified VPC, Zilliz Cloud requires 
+    In the specified VPC, Zilliz Cloud requires
 
     - A public subnet and three private subnets.
 
@@ -287,6 +287,5 @@ The following procedure demonstrates how to enable technical support access agai
 
 
 
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

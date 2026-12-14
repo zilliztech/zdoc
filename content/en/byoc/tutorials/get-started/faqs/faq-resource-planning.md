@@ -32,7 +32,7 @@ This topic lists the possible issues that you may encounter while planning your 
 
 A compute unit (CU) is a group of hardware resources for serving your indexes and search requests. You can simply consider a CU as a fully-managed physical node for deploying search service.
 
-For more details, see [Select the Right CU](./cu-types-explained).
+For more details, see [Select the Right CU](/docs/byoc/cu-types-explained).
 
 ### How can I avoid expenses on unused clusters?\{#how-can-i-avoid-expenses-on-unused-clusters}
 

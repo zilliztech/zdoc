@@ -43,7 +43,7 @@ This page is for connecting to a project endpoint for Search in Lake-Search. If 
 
 - Create an API key with sufficient permissions for the project and target data.
 
-- Install a Milvus SDK for your use case. For details, refer to [Install SDKs](./install-sdks).
+- Install a Milvus SDK for your use case. For details, refer to [Install SDKs](/docs/install-sdks).
 
 ## Connect to a Project Endpoint\{#connect-to-a-project-endpoint}
 

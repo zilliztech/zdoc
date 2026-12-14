@@ -1,17 +1,18 @@
 ---
 title: "Quickstart to Lake-Search (Managed Collection) | Cloud"
 slug: /quick-start-to-lake-search
-sidebar_label: "Quickstart to Lake-Search (Managed Collection)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud provides Lake-Search resources, allowing you to run similarity searches and queries on demand. As shown in the figure below, compute resources automatically suspend when no requests arrive, and suspended compute resources do not incur charges. | Cloud"
 type: origin
-token: GQN0wDCrni4n36kyeVQcF41Lned
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-quick-start-to-lake-search
+sidebar_label: "Quickstart to Lake-Search (Managed Collection)"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start-to-lake-search/source.md"
 
 ---
 
@@ -276,7 +277,7 @@ zilliz database create --name my_database
 
 ## Step 3: Create a managed collection.\{#step-3-create-a-managed-collection}
 
-Once the database is ready, you can create managed collections in it. Unlike an external collection that maps collection columns to external data files, a managed collection asks you to import data for significant performance gains. 
+Once the database is ready, you can create managed collections in it. Unlike an external collection that maps collection columns to external data files, a managed collection asks you to import data for significant performance gains.
 
 The following example demonstrates how to set up the collection schema and create a collection.
 
@@ -630,7 +631,7 @@ index_params.add_index(
 )
 
 index_params.add_index(
-    field_name="product_name", 
+    field_name="product_name",
     index_type="AUTOINDEX"
 )
 
@@ -1131,7 +1132,7 @@ curl --request POST \
 # inxx-xxxxxxxxxxxxx
 ```
 
-By default, the cluster automatically suspends for 60 seconds after the last request, and you can set it to a value that suits your use cases. 
+By default, the cluster automatically suspends for 60 seconds after the last request, and you can set it to a value that suits your use cases.
 
 ## Step 7: Conduct searches.\{#step-7-conduct-searches}
 
@@ -1141,18 +1142,18 @@ When you need to conduct searches, queries, or hybrid searches, you can attach t
 <TabItem value='python'>
 
 ```python
-session = client.session(cluster_id="inxx-xxxxxxxxxxxxxxx")                                                                  
+session = client.session(cluster_id="inxx-xxxxxxxxxxxxxxx")
 
-# Must match collection vector dimension (example: 768)                                                                      
-query_vector = [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, ..., 0.9029438446296592]                                
+# Must match collection vector dimension (example: 768)
+query_vector = [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, ..., 0.9029438446296592]
 
-res = session.search(                                                                                                        
-    db_name="my_database",                                                                                                   
-    collection_name="prod_collection",                                                                                       
-    anns_field="embedding",                                                                                                  
-    data=[query_vector],                                                                                                     
-    limit=3,                                                                                                                 
-    output_fields=["product_id", "product_name"]                                                                                
+res = session.search(
+    db_name="my_database",
+    collection_name="prod_collection",
+    anns_field="embedding",
+    data=[query_vector],
+    limit=3,
+    output_fields=["product_id", "product_name"]
 )
 ```
 
@@ -1340,4 +1341,3 @@ zilliz vector search \
 </Tabs>
 
 Then, you can explore your data and find the most valuable subset. Then you can connect to a vector database, import the data into it, and serve it for production.
-

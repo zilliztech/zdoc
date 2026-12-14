@@ -1,26 +1,24 @@
 ---
 title: "License Usage | BYOC"
 slug: /license-usage
-sidebar_label: "License Usage"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud offers a license for your Bring Your Own Cloud (BYOC) organization. While the license is active, Zilliz Cloud charges based on the number of vCPUs used in the organization and deducts that amount from the licensed capacity. | BYOC"
 type: origin
-token: OWt8wevY8id5APkmzNPcsHxwnyc
-sidebar_position: 8
 displayed_sidebar: default
+token: cloud-license-usage
+sidebar_label: "License Usage"
+sidebar_position: 8
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/license-usage/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # License Usage
 
-Zilliz Cloud offers a license for your Bring Your Own Cloud (BYOC) organization. While the license is active, Zilliz Cloud charges based on the number of vCPUs used in the organization and deducts that amount from the licensed capacity. 
+Zilliz Cloud offers a license for your Bring Your Own Cloud (BYOC) organization. While the license is active, Zilliz Cloud charges based on the number of vCPUs used in the organization and deducts that amount from the licensed capacity.
 
 ## Usage dashboard\{#usage-dashboard}
 
@@ -38,7 +36,7 @@ On the dashboard, you can find:
 
 ## Total capacity\{#total-capacity}
 
-The total capacity is the maximum number of vCPUs you can use in the project while your license is active. 
+The total capacity is the maximum number of vCPUs you can use in the project while your license is active.
 
 Zilliz Cloud offers several resource groups across projects in your organization: **Query Nodes**, **Milvus Components**, **Index Nodes**, and **Dependencies**.
 
@@ -72,7 +70,7 @@ Your license is only valid for a specific period. On the **Usage** dashboard, yo
 
 ## Usage by projects\{#usage-by-projects}
 
-On the **Usage** dashboard, you will also see the usage breakdown across the projects in your organization. 
+On the **Usage** dashboard, you will also see the usage breakdown across the projects in your organization.
 
 ![EjcKbOknXoAfegxflkWcfC62nJh](https://zdoc-images.s3.us-west-2.amazonaws.com/ejckboknxoafegxflkwcfc62njh.png "EjcKbOknXoAfegxflkWcfC62nJh")
 
@@ -85,4 +83,3 @@ In the breakdown, you will see vCPU usage and Running CU for each project.
 - **Running CU**
 
     Indicates the total number of CUs used by the clusters in each project in real time.
-

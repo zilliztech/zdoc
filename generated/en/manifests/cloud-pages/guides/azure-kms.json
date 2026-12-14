@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "azure-kms",
-  "master_sha": "d63bf4bafb3c68ed9a1f88405ded87bee82cda7d",
-  "dev_commit": "7b26534ef01a9d48372fa3eacad6a97c18aa501b",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
   "channel": null,
-  "source_sha256": "87a354b71d38e18b31bd04ea037975b1e654165317db9a2cd2662cc06d1cbe05",
-  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "source_sha256": "3e5a44da23a2b7392f244ed345e3b0c8e2c3370d9b5fbe8a767ffc2585596e78",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cmek/azure-kms.md",
-      "sha256": "2ef6d5dc31f16c712ad6ea46451d6a1790e7cfd423c7b859ee466b7d86686efd",
+      "sha256": "494de71766ceb5ad39290ca341e3da6e6be1d87b60235194db9edb29dae990de",
       "channels": {
         "current_sha256": "d1666bebc150356393323a748a567c2a5a1b39551914d6bed69f5c03ed4cc789",
-        "next_sha256": "d1666bebc150356393323a748a567c2a5a1b39551914d6bed69f5c03ed4cc789"
+        "next_sha256": "9759cd655ca0ab1f152b293390732f26f877e6af024347ad089ad5dc46245390"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/cmek/azure-kms.md",
-      "sha256": "f8a9027f8617166337c16940594366bbc0432591c74cb6e92121727e1614ab15",
+      "sha256": "6365b4eee0a8292ffa5d5f54cc2e77b540448c92c7b8f730e96dc3987a36c753",
       "channels": {
         "current_sha256": "f1508ce24e83c8506edb02cc3f576c54e78f32465c848772495bc01d6f858df7",
-        "next_sha256": "f1508ce24e83c8506edb02cc3f576c54e78f32465c848772495bc01d6f858df7"
+        "next_sha256": "f9c599c496fe41fd03b97ac6cce67037f5cf4119f09842c7ebdc53d627be5229"
       }
     }
   ],

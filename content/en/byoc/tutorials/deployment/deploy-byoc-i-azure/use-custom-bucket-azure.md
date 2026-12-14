@@ -1,22 +1,22 @@
 ---
 title: "Use Custom Buckets | BYOC"
 slug: /use-custom-bucket-azure
-sidebar_label: "Use Custom Buckets"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "In a BYOC project, all Dedicated clusters within the same data plane share the same object storage bucket provisioned at deployment time. If you want to isolate storage for each cluster — for data governance, compliance, or cost attribution — you can bind a pre-created Azure storage container to each cluster at creation time through the `bucketinfo` setting of the Zilliz Cloud Terraform Provider. | BYOC"
 type: origin
-token: DK1WwcuOxipGqBktTPCca8rvnQL
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-use-custom-bucket-azure
+sidebar_label: "Use Custom Buckets"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-custom-bucket-azure/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Use Custom Buckets
 
@@ -172,4 +172,3 @@ No. Containers are created and managed by you, by any means you prefer — Azure
 - [Deploy BYOC-I on Microsoft Azure](/docs/byoc/deploy-byoc-i-azure)
 
 - Upstream guide: [Configuring a Custom Bucket for BYOC Clusters](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/configure-custom-bucket-for-byoc-cluster)
-

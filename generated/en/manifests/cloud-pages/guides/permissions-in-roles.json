@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "permissions-in-roles",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "10f712d6d1ae5255ac67cf47c86c0f6a3ad252085b5f97a8c5a3f4b3a0508dd8",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/permissions-in-roles.md",
+      "sha256": "272c0cfdaaa791fd0cb7be7f2699ce8c0a554cf33bf36d70db46add6f4ffbab7",
+      "channels": {
+        "current_sha256": "7913c216e97672e97d07012b4e47b516fb950f5773001a0a538f9978f083a013",
+        "next_sha256": "7913c216e97672e97d07012b4e47b516fb950f5773001a0a538f9978f083a013"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "IOPFwYrC2iJDw3k2iElcBrkMnef"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "cu-types-explained",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "32160af9f1abff24ff277911d21703b4adb286a116fda51f999115e41b4e51dc",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/cu-types-explained.md",
+      "sha256": "efbe06ca297efdc22d760cda836757fc29b9f4e5b1f2da729e1b38066b838897",
+      "channels": {
+        "current_sha256": "5476ec33688198db979b9f70a7e4268f49a05affb1e812e815d9fdc6135ff0ec",
+        "next_sha256": "5476ec33688198db979b9f70a7e4268f49a05affb1e812e815d9fdc6135ff0ec"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/get-started/cu-types-explained.md",
+      "sha256": "a65e0ee4a86ddc05471f0144656b5eb33edbe852c59fa59a03a206943b86843c",
+      "channels": {
+        "current_sha256": "7b54c284019127436d3e366dd506f5b8e0f282e9f286458f3776c22768e3db51",
+        "next_sha256": "7b54c284019127436d3e366dd506f5b8e0f282e9f286458f3776c22768e3db51"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "UgqvwKh2QiKE1kkYNLJcaHt0nkg"
+}

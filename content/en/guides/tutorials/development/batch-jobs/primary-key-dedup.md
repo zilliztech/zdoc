@@ -1,22 +1,20 @@
 ---
 title: "Primary-Key Deduplication | Cloud"
 slug: /primary-key-dedup
-sidebar_label: "Primary-Key Deduplication"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Primary-key deduplication identifies records that share the same primary key and removes redundant copies from a large dataset. Use this job to clean up duplicates introduced by repeated imports, pipeline retries, migrations, or overlapping data sources. | Cloud"
 type: origin
-token: Wh2Kw8tn7ivDZOkDy2jcqFU7nje
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-primary-key-dedup
+sidebar_label: "Primary-Key Deduplication"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/primary-key-dedup/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -117,7 +115,7 @@ Create a primary-key deduplication job by specifying the input and output paths 
     | `primaryKeyField` | Yes | The name of a scalar field that will serve as the primary key in the target collection after the data cleanup.<br/>The data type of its values should be either string or integer, as required by Zilliz Cloud collections. |
     | `keepBy` | No | The retention strategy that determines which duplicate will be retained. Set the value in the format of `<field-name>:<strategy>`, such as `timestamp:max`. |
 
-    The following strategies are supported:  
+    The following strategies are supported:
 
     - `max`: Retains the record with the greatest value in the specified field.
 
@@ -131,7 +129,7 @@ Create a primary-key deduplication job by specifying the input and output paths 
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/dedup/pk" \
         --header "Authorization: Bearer ${API_KEY}" \
@@ -187,5 +185,4 @@ You may also compare the input and output record counts to confirm that the numb
 
 ## Next step\{#next-step}
 
-Primary-key deduplication removes records that share the same primary-key value, but additional cleanup may be useful depending on your dataset. Use [Vector Similarity Deduplication](./vector-similarity-dedup) to identify records with different primary keys but highly similar content. For model-training or large-scale data analysis, use [K-Means Clustering](./k-means-clustering) to examine the embedding distribution and [Outlier Detection](./anomaly-detection) to find unusual records that may need further review. 
-
+Primary-key deduplication removes records that share the same primary-key value, but additional cleanup may be useful depending on your dataset. Use [Vector Similarity Deduplication](./vector-similarity-dedup) to identify records with different primary keys but highly similar content. For model-training or large-scale data analysis, use [K-Means Clustering](./k-means-clustering) to examine the embedding distribution and [Outlier Detection](./anomaly-detection) to find unusual records that may need further review.

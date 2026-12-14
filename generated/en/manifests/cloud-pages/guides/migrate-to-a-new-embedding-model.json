@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-to-a-new-embedding-model",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "16013a0f327b329952b1a139f85612bc6b4f5927866b31a1805c33354793b81a",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/solution/schema-evolution/migrate-to-a-new-embedding-model.md",
+      "sha256": "b222f47f93fb411292b3eb3166e0fc3f20cf39edb52202f5ddbddf1f5c7a4fd5",
+      "channels": {
+        "current_sha256": "563052c65df37d8a0bfcb198f0f03464f8a7ddf50b6b2c61d2f39bc81bbb8b1f",
+        "next_sha256": "563052c65df37d8a0bfcb198f0f03464f8a7ddf50b6b2c61d2f39bc81bbb8b1f"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "QTdywCXmKi0q10kWnencBLQinuc"
+}

@@ -1,22 +1,20 @@
 ---
 title: "K-Means Clustering | Cloud"
 slug: /k-means-clustering
-sidebar_label: "K-Means Clustering"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "K-Means clustering groups records with similar embeddings into a specified number of clusters. Use this job to explore the distribution of your vector data, organize records into coarse semantic groups, or prepare datasets for sampling, analysis, and other downstream workflows. | Cloud"
 type: origin
-token: SpMPwIX9diuiqfkHEAZcBSmnnOc
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-k-means-clustering
+sidebar_label: "K-Means Clustering"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/k-means-clustering/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -34,7 +32,7 @@ The job retains every input record and adds a `cluster_id` field that indicates 
 
 ## Overview\{#overview}
 
-The following diagram shows how a K-Means clustering job organizes vector data. The job reads the specified vector field, assigns each record to one of the requested clusters, and writes the original record with an additional `cluster_id` field.  
+The following diagram shows how a K-Means clustering job organizes vector data. The job reads the specified vector field, assigns each record to one of the requested clusters, and writes the original record with an additional `cluster_id` field.
 
 Records assigned the same `cluster_id` belong to the same cluster. The job does not currently write cluster centroids as separate output files.
 
@@ -125,7 +123,7 @@ Create a K-Means clustering job by specifying the input and output locations, th
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/kmeans" \
         --header "Authorization: Bearer ${API_KEY}" \
@@ -182,4 +180,3 @@ After the job succeeds, verify that:
 ## Next steps\{#next-steps}
 
 Use the generated `cluster_id` values to analyze the embedding distribution, sample records from different semantic groups, or organize records for downstream processing. To identify semantically redundant records within these groups, use [Vector Similarity Deduplication](./vector-similarity-dedup). To find unusual records that do not fit the broader distribution, use [Anomaly Detection](./anomaly-detection).
-

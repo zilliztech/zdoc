@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-resource-planning-prompts",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "1baac93c28de48800cd7e08f3ca496084a8f468a0901d23bc560b3bf9b549740",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts.md",
+      "sha256": "350bde303d1f7caf09031a2a7817aeaad2a04a855a6238fa9a59d95ef5b59a2c",
+      "channels": {
+        "current_sha256": "5e6ca21cb6dad74d6c0ec47ee0142e5486946573774901419eaac39494e99c9a",
+        "next_sha256": "5e6ca21cb6dad74d6c0ec47ee0142e5486946573774901419eaac39494e99c9a"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "HrWfwz48aizTXRkJ7eCc5kzAncR"
+}

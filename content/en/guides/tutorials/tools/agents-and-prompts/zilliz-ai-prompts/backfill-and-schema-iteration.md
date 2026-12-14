@@ -1,22 +1,20 @@
 ---
 title: "Backfill and Schema Iteration | Cloud"
 slug: /backfill-and-schema-iteration
-sidebar_label: "Backfill and Schema Iteration"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can use this prompt for AI-powered IDEs, helping AI assistants implement Zilliz Cloud features correctly and efficiently. | Cloud"
 type: origin
-token: VeDpwQV7wiodggkf10pcJbxMnjf
-sidebar_position: 12
 displayed_sidebar: default
+token: cloud-backfill-and-schema-iteration
+sidebar_label: "Backfill and Schema Iteration"
+sidebar_position: 12
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/backfill-and-schema-iteration/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Backfill and Schema Iteration
 

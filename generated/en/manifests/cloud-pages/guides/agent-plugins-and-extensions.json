@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "agent-plugins-and-extensions",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "db07d473cfbfb84e8cb5f04af168003e681b85833655cfc376d61f829b7bc7e7",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",
+      "sha256": "7514214960a448d0b5c0db9be7a8c6311453d1ff684d6a7484de5ce1d487afc6",
+      "channels": {
+        "current_sha256": "a3c2fbee5f4edbb35243dc48ecd04dc1c72f0a19c10ddad82169f600e0f4ce2e",
+        "next_sha256": "a3c2fbee5f4edbb35243dc48ecd04dc1c72f0a19c10ddad82169f600e0f4ce2e"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",
+      "sha256": "25ec6304ec4e7247dd8e8082810f64d728c97e823a3b8794f58fc70212d8c73f",
+      "channels": {
+        "current_sha256": "4d345af9aeb054a71400e037544b6ec6748acd43f8eaa520b6a2d7dcdc4c53e2",
+        "next_sha256": "4d345af9aeb054a71400e037544b6ec6748acd43f8eaa520b6a2d7dcdc4c53e2"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "IvO9woB5viX59WkEzfucPSdvnrf"
+}

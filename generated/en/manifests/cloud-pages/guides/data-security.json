@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "data-security",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "3324085a91000b357c320951a71056031568711823c6d655c2d28f8a4be7eb1f",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/architecture/data-security.md",
+      "sha256": "ff1f287b5d85213963a66465929a97651f2ecfb4ea604de4667922da25b0a4e4",
+      "channels": {
+        "current_sha256": "4a4508dfb096efaefea72b162eb3838ee16bc7169188c3f8d1e133f646f29d9b",
+        "next_sha256": "4a4508dfb096efaefea72b162eb3838ee16bc7169188c3f8d1e133f646f29d9b"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/architecture/data-security.md",
+      "sha256": "de639d7647e754340a4d90a50d8d8f6077f3ea17fe75a4c6c046d2743d680112",
+      "channels": {
+        "current_sha256": "f1eba898df195d0d1c007f452abf1361d284d06aac141a8a6e73de648bbcb1b5",
+        "next_sha256": "f1eba898df195d0d1c007f452abf1361d284d06aac141a8a6e73de648bbcb1b5"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "SIhBwKFJri4u2CkyD3ucnO7an3g"
+}

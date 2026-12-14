@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "data-import-format-options",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "971f1a5c7e8b274d665ce6137e6c77e432deed8dbfc84b2e08f106226a4e859a",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-format-options.md",
+      "sha256": "5a76418477136fb045ff1d64003d8ca8113e4cd40713eb2b4ba2b5f7dddb74c4",
+      "channels": {
+        "current_sha256": "aec945c7ae3ee91b8232a9899466a33b8ecd2e167825f20879bb2e33177e532d",
+        "next_sha256": "aec945c7ae3ee91b8232a9899466a33b8ecd2e167825f20879bb2e33177e532d"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-format-options.md",
+      "sha256": "8f2a6b3613c70c8d559902835e55a4670a3211e3a7d22c6f35661dcaea1463ee",
+      "channels": {
+        "current_sha256": "0095f94ef4d1b9c81d1c854249f769f673a91c27ec17636d948fc6c90683bb8e",
+        "next_sha256": "0095f94ef4d1b9c81d1c854249f769f673a91c27ec17636d948fc6c90683bb8e"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "MtGywZwmXiHg0AkJMavcWAtxnCg"
+}

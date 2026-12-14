@@ -41,19 +41,19 @@ Before connecting to a Dedicated cluster, ensure that:
 
 - You have deployed a BYOC project. For details, see 
 
-    - [Deploy BYOC on AWS](./deploy-byoc-aws)
+    - [Deploy BYOC on AWS](/docs/byoc/deploy-byoc-aws)
 
-    - [Deploy BYOC-I on AWS](./deploy-byoc-i-aws)
+    - [Deploy BYOC-I on AWS](/docs/byoc/deploy-byoc-i-aws)
 
-    - [Deploy BYOC on GCP](./deploy-byoc-gcp)
+    - [Deploy BYOC on GCP](/docs/byoc/deploy-byoc-gcp)
 
-    - [Deploy BYOC-I on Microsoft Azure](./deploy-byoc-i-azure)
+    - [Deploy BYOC-I on Microsoft Azure](/docs/byoc/deploy-byoc-i-azure)
 
-- You have completed the network configurations between your application and the clusters in the BYOC project. For details, refer to [Prepare for Cluster Connection](./prepare-for-cluster-connection).
+- You have completed the network configurations between your application and the clusters in the BYOC project. For details, refer to [Prepare for Cluster Connection](/docs/byoc/prepare-for-cluster-connection).
 
 - You have created a cluster.
 
-- You have installed a Milvus SDK for your use case. For details, refer to [Install SDKs](./install-sdks).
+- You have installed a Milvus SDK for your use case. For details, refer to [Install SDKs](/docs/byoc/install-sdks).
 
 - You have the cluster public endpoint.
 

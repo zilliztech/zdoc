@@ -1,17 +1,18 @@
 ---
 title: "Tune Recall Rate | Cloud"
 slug: /tune-recall-rate
-sidebar_label: "Tune Recall Rate"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud introduces a search parameter `level` to allow users to balance search recall and performance. It also provides another search parameter, `enablerecallcalculation`, to give users the estimated recall rate of the current search. You can combine these two parameters to tune the recall rate of vector searches. | Cloud"
 type: origin
-token: Fz9swr5WwixkH8kKHircWCejnye
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-tune-recall-rate
+sidebar_label: "Tune Recall Rate"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/tune-recall-rate/source.md"
 
 ---
 
@@ -303,7 +304,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-The `level` parameter ranges from `1` to `10` and defaults to `1`. The default value results in a recall rate of 90%, which is typically sufficient for most use cases. 
+The `level` parameter ranges from `1` to `10` and defaults to `1`. The default value results in a recall rate of 90%, which is typically sufficient for most use cases.
 
 For scenarios that require a high recall rate (**99%** or above), try setting the `level` parameter to an integer between `6` and `10`. If search efficiency is not a concern, you can set this parameter to `10` to get the most precise results.
 
@@ -625,4 +626,3 @@ Enabling `enable_recall_calculation` may impact search performance and is not re
 ## Limits\{#limits}
 
 Currently, this feature is available only for Zilliz Cloud clusters in basic vector searches, filtered searches, and range searches.
-

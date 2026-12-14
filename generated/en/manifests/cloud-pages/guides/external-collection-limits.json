@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "external-collection-limits",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "645c225ac8878f5d2c15c3d33fb3e95183014de183541fcd60fe020a3c9097af",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md",
+      "sha256": "8eac282832f145ee10ff5ef6718285f946d30cc1f63219b6f22a5d5bef810005",
+      "channels": {
+        "current_sha256": "2f77fae1e8025db4136a6ba3e1ffc60a65fdca6840c2fe5e5b9372f430362ac2",
+        "next_sha256": "af4bc670117c0b83abc77eae7b2e20d13903555d3aa32281e97a3f08c9a78a52"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/collection/external-collection/external-collection-limits.md",
+      "sha256": "65324ed707e915c95da7285c747e6f4f386d19b59558d9d20e81ae361c8f534d",
+      "channels": {
+        "current_sha256": "7950952f8764e56d81cc5a3a02945cb4e5391114f736a32f14dc010ee071fae4",
+        "next_sha256": "7950952f8764e56d81cc5a3a02945cb4e5391114f736a32f14dc010ee071fae4"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "P9HuwHZyXilwRTkVoDBcjAMlnrb"
+}

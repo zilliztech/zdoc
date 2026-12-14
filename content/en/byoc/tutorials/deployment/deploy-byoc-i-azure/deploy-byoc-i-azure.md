@@ -1,24 +1,24 @@
 ---
 title: "Deploy BYOC-I on Microsoft Azure | BYOC"
 slug: /deploy-byoc-i-azure
-sidebar_label: "Deploy BYOC-I on Microsoft Azure"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page explains how to deploy a Bring-Your-Own-Cloud (BYOC) data plane with a BYOC agent in your Microsoft Azure Virtual Network. | BYOC"
 type: origin
-token: QuBiwrIJdiDw3ckVDKBcPofinfe
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-deploy-byoc-i-azure
+sidebar_label: "Deploy BYOC-I on Microsoft Azure"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/deploy-byoc-i-azure/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
+import DocCardList from '@theme/DocCardList';
 
 # Deploy BYOC-I on Microsoft Azure
 
@@ -28,7 +28,7 @@ This page explains how to deploy a Bring-Your-Own-Cloud (BYOC) data plane with a
 
 - Zilliz BYOC is currently available in **General Availability**. For access and implementation details, please contact [Zilliz Cloud support](https://zilliz.com/contact-sales).
 
-- This guide demonstrates how to create the necessary resources on the Microsoft Azure console step-by-step. If you prefer to use a Terraform script to provision the infrastructure,  see [Terraform Provider](./terraform-provider). 
+- This guide demonstrates how to create the necessary resources on the Microsoft Azure console step-by-step. If you prefer to use a Terraform script to provision the infrastructure,  see [Terraform Provider](./terraform-provider).
 
 </Admonition>
 
@@ -40,7 +40,7 @@ To isolate storage for each cluster, you can bind a pre-created Azure storage co
 
 ## Prerequisites\{#prerequisites}
 
-Ensure that 
+Ensure that
 
 - You are the owner of a BYOC-I organization.
 
@@ -89,11 +89,11 @@ The following table lists the AWS cloud regions the Zilliz Cloud BYOC solution s
 
 ### Step 1: Prepare the deployment environment\{#step-1-prepare-the-deployment-environment}
 
-A deployment environment is a local machine, a virtual machine (VM), or a CI/CD pipeline configured to run the Terraform configuration files and deploy the data plane of your BYOC-I project. In this step, you need to 
+A deployment environment is a local machine, a virtual machine (VM), or a CI/CD pipeline configured to run the Terraform configuration files and deploy the data plane of your BYOC-I project. In this step, you need to
 
 - **Configure Microsoft Azure credentials.**
 
-    Microsoft Azure credentials include your subscription ID and resource group name. 
+    Microsoft Azure credentials include your subscription ID and resource group name.
 
     **Azure Portal (UI)**
 
@@ -113,7 +113,7 @@ A deployment environment is a local machine, a virtual machine (VM), or a CI/CD 
 
     - **Resource Group Name:**
 
-        A resource group is a container that holds related resources for an Azure solution. 
+        A resource group is a container that holds related resources for an Azure solution.
 
         ![HY2ybEyBHoOrwTxvvsxcvBDFnOe](https://zdoc-images.s3.us-west-2.amazonaws.com/hy2ybeybhoorwtxvvsxcvbdfnoe.png "HY2ybEyBHoOrwTxvvsxcvBDFnOe")
 
@@ -121,7 +121,7 @@ A deployment environment is a local machine, a virtual machine (VM), or a CI/CD 
 
         1. Navigate to **Resource groups** in the left-hand menu.
 
-        1. The name is listed in the **Name** column. 
+        1. The name is listed in the **Name** column.
 
             If none is displayed, you may need to create one and provide it to Zilliz Cloud. When you run the Terraform scripts later, all necessary resources will be added to the resource group, including virtual machines (VMs), virtual networks (VNets), and Azure Kubernetes Service (AKS) clusters.
 
@@ -169,7 +169,7 @@ The project is created at the end of this step, and you will be redirected to th
 
 1. Set **Data Plane Name** and **Cloud Region**, and click **Next**.
 
-    Click **Cancel** to stop deploying the data plane. However, the project created above is still available. You can start deploying a data plane in the project at any time and add multiple data planes to a project. 
+    Click **Cancel** to stop deploying the data plane. However, the project created above is still available. You can start deploying a data plane in the project at any time and add multiple data planes to a project.
 
     ![M8EWwH1WJhTkVBbyJLOcWEDjnqN](https://zdoc-images.s3.us-west-2.amazonaws.com/M8EWwH1WJhTkVBbyJLOcWEDjnqN.png)
 
@@ -179,7 +179,7 @@ The project is created at the end of this step, and you will be redirected to th
 
 1. Fill in your Azure **Subscription ID** and **Resource Group Name** obtained in [Step 1](./deploy-byoc-i-azure#step-1-prepare-the-deployment-environment).
 
-1. Select an architecture type that matches your application in **Architecture**. 
+1. Select an architecture type that matches your application in **Architecture**.
 
     This determines the architecture type of the Zilliz BYOC image to use. Available options are **X86** and **ARM**.
 
@@ -187,9 +187,9 @@ The project is created at the end of this step, and you will be redirected to th
 
     1. Enable or disable **Auto-scaling** to allow Zilliz Cloud to automatically adjust the number of VM instances within a defined range based on your project workloads, ensuring efficient resource use.
 
-    1. Configure **Initial Project Size**. 
+    1. Configure **Initial Project Size**.
 
-        In a BYOC project, the query node, index services, Milvus components, and dependencies use different types of VM instances. You can set instance types and counts for these services and components individually. 
+        In a BYOC project, the query node, index services, Milvus components, and dependencies use different types of VM instances. You can set instance types and counts for these services and components individually.
 
         If **Auto-scaling** is disabled, simply specify the number of VM instances required for each project component in the corresponding **Count** field.
 
@@ -242,20 +242,20 @@ The project is created at the end of this step, and you will be redirected to th
            </tr>
         </table>
 
-        You can also customize the settings by selecting **Custom** in **Initial Project Size** and adjusting the VM instance types and counts for all data plane components. If your preferred VM instance types are not listed, please [contact Zilliz support](https://zilliz.com/contact) for further assistance. 
+        You can also customize the settings by selecting **Custom** in **Initial Project Size** and adjusting the VM instance types and counts for all data plane components. If your preferred VM instance types are not listed, please [contact Zilliz support](https://zilliz.com/contact) for further assistance.
 
     1. Determine whether to enable **Tiered Query Node**.
 
-        This option determines whether you can create tiered-storage clusters. Once you select this option, you can set the instance type and count for the tiered query nodes. 
+        This option determines whether you can create tiered-storage clusters. Once you select this option, you can set the instance type and count for the tiered query nodes.
 
         ![KM0vbGKTwoy1EcxitHWc2NNgnqf](https://zdoc-images.s3.us-west-2.amazonaws.com/km0vbgktwoy1ecxithwc2nngnqf.png "KM0vbGKTwoy1EcxitHWc2NNgnqf")
 
         <Admonition type="info" title="Notes">
 
         - Your choice in **Project Size** does not affect the settings in **Tiered Storage Node**.
-        
+
         - If **Auto-scaling** is disabled, the sum of the **Default Query Node** count and the **Tiered Query Node** count should be a positive integer.
-        
+
         - If **Auto-scaling** is enabled, the sum of the **Min** values of both the **Default Query Node** and the **Tiered Query Node** should be a positive integer.
 
         </Admonition>
@@ -280,7 +280,7 @@ Once you have deployed the project's data plane and created clusters, you can co
 
 ### Data planes with an Undeploy tag\{#data-planes-with-an-undeploy-tag}
 
-If the status tag on the right corner of a project card reads **Undeploy**, you can always click the **Deploy Data Plane** button on the project card to reopen it. To rename or delete the project, click the **...** button in the project card and select **Rename** or **Delete** from the drop-down menu.  
+If the status tag on the right corner of a project card reads **Undeploy**, you can always click the **Deploy Data Plane** button on the project card to reopen it. To rename or delete the project, click the **...** button in the project card and select **Rename** or **Delete** from the drop-down menu.
 
 ### Data planes with a Deploying tag\{#data-planes-with-a-deploying-tag}
 
@@ -320,6 +320,5 @@ The following procedure demonstrates how to enable technical support access agai
 
 
 
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

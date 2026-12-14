@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "cli-and-agent-integration-guide",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "943439ed38ed070f9941a4f72630fab9996cf6c1aea8ca52c20079acd6379a08",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
+      "sha256": "241ace75d1ee49d839dfb21a39c566212b3acc0ae21f493f70eeee35ca04faa7",
+      "channels": {
+        "current_sha256": "30b3aa9020f20d6a77eafb66f455dcf5644cec2e8d64d9570dbb8c770c0a695e",
+        "next_sha256": "30b3aa9020f20d6a77eafb66f455dcf5644cec2e8d64d9570dbb8c770c0a695e"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
+      "sha256": "7174e2b23ac33aab7350c0d0d1444d578e3f86409034aa5a5ac470f5251ef796",
+      "channels": {
+        "current_sha256": "5bacf062b45779095afc04e2d11999cb3336e619352a6b3c74953301ab098214",
+        "next_sha256": "5bacf062b45779095afc04e2d11999cb3336e619352a6b3c74953301ab098214"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "HxWmwteOEi1Egukx26pcBnnknSd"
+}

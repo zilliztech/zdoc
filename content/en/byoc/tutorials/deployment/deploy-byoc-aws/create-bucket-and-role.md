@@ -1,25 +1,23 @@
 ---
 title: "Create S3 Bucket and IAM Role | BYOC"
 slug: /create-bucket-and-role
-sidebar_label: "Create S3 Bucket and IAM Role"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page describes the procedure for creating and configuring the root storage for a Bring-Your-Own-Cloud (BYOC) project with proper permissions. | BYOC"
 type: origin
-token: Lv1Pw8lORiaX44kjGL0cNnpPnub
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-bucket-and-role
+sidebar_label: "Create S3 Bucket and IAM Role"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-bucket-and-role/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Create S3 Bucket and IAM Role

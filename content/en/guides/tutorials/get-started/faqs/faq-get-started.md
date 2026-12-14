@@ -43,7 +43,7 @@ Yes. You can use [VectorDBBench](https://zilliz.com/vector-database-benchmark-to
 
 ### Which type of index is supported by Zilliz Cloud?\{#which-type-of-index-is-supported-by-zilliz-cloud}
 
-Currently, Zilliz Cloud only supports AUTOINDEX, a proprietary index type that can help you achieve better search performance. For more details, see [AUTOINDEX Explained](./autoindex-explained).
+Currently, Zilliz Cloud only supports AUTOINDEX, a proprietary index type that can help you achieve better search performance. For more details, see [AUTOINDEX Explained](/docs/autoindex-explained).
 
 However, please[ submit a request](https://support.zilliz.com/hc/en-us) if you are familiar with using [any of the indexes](https://milvus.io/docs/index.md) we support. We can help you evaluate your application demand and enable the indexes for you.
 
@@ -58,7 +58,7 @@ The search latency depends on the cluster type and data volume.
 | 250 | < 10 ms | < 50 ms |
 | 1000 | 10 - 20 ms | 50 - 100 ms |
 
-For more details about the test result, see [Select the Right CU](./cu-types-explained).
+For more details about the test result, see [Select the Right CU](/docs/cu-types-explained).
 
 ### Is pricing the same in every region?\{#is-pricing-the-same-in-every-region}
 
@@ -78,7 +78,7 @@ For pricing questions, please [contact sales](http://zilliz.com/contact-sales).
 
 ### Can I apply for more credits?\{#can-i-apply-for-more-credits}
 
-When you register on Zilliz Cloud with a work email you’ll receive &#36;100 in free credits. You can earn an extra &#36;100 credits by subscribing to Zilliz Cloud on [Marketplaces](/docs/subscribe-on-aws-marketplace). For extra credits and discounts, please [contact sales](https://zilliz.com/contact-sales).
+When you sign up with a work email address, your organization receives &#36;100 in free trial credits valid for 30 days. To earn an additional &#36;100 in credits, [add a payment method](/docs/payment-billing), such as a credit card or a marketplace subscription. Adding a payment method also extends the validity of any remaining trial credits to one year.
 
 ### Can I extend my free trial?\{#can-i-extend-my-free-trial}
 

@@ -1,22 +1,20 @@
 ---
 title: "Resource Planning | Cloud"
 slug: /zilliz-resource-planning-prompts
-sidebar_label: "Resource Planning"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can use this prompt for AI-powered IDEs, helping AI assistants implement Zilliz Cloud features correctly and efficiently. | Cloud"
 type: origin
-token: HrWfwz48aizTXRkJ7eCc5kzAncR
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-zilliz-resource-planning-prompts
+sidebar_label: "Resource Planning"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-resource-planning-prompts/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Resource Planning
 
@@ -140,4 +138,3 @@ Your job is to recommend the right Zilliz Cloud plan, deployment option, and siz
   - CMEK
   - stronger HA / support expectations
 ```
-

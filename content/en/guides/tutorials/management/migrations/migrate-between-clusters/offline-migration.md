@@ -138,7 +138,7 @@ The following demo shows how to run an offline migration between two Zilliz Clou
 
 1. Open **Select Target Location** and choose the target cluster and database. Review the selected collections, then click **Next**.
 
-1. On the **Index Build Level** page, select a collection to review its indexes. You can choose **Capacity-first**, **Balanced**, or **Precision-first** for each indexed FloatVector, Float16Vector, or BFloat16Vector field. To compare the storage capacity and search recall of the three levels, see [Tune Index Build Level](./tune-index-build-level). The wizard shows the source build level when available. To use the default migration rules, leave the selection unchanged. Other indexes follow those rules automatically.
+1. On the **Index Build Level** page, select a collection to review its indexes. You can choose **Capacity-first**, **Balanced**, or **Precision-first** for each indexed FloatVector, Float16Vector, or BFloat16Vector field. To compare the storage capacity and search recall of the three levels, see [Tune Index Build Level](/docs/tune-index-build-level). The wizard shows the source build level when available. To use the default migration rules, leave the selection unchanged. Other indexes follow those rules automatically.
 
 1. Click **Migrate** to start the migration. Open **Jobs** to track its progress.
 

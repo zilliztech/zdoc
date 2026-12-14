@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "create-cross-account-role",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "c48645c9cc881dfdad6fe19761c07ad5e267a0b48734899498cbee52e2306e0d",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/create-cross-account-role.md",
+      "sha256": "7b4e8225a9fa9d1a0c25b0e1b8a0edd17b0616ea302bd1b48721c444b247ab3a",
+      "channels": {
+        "current_sha256": "8aafe4ea8cd28ac4487590784db4b2bad3e02732861fb9263c5c1510e60ef3cd",
+        "next_sha256": "8aafe4ea8cd28ac4487590784db4b2bad3e02732861fb9263c5c1510e60ef3cd"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "TQpDw2mkViTQ98k9RbfcxUarneb"
+}

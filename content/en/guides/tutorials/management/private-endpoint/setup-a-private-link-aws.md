@@ -50,7 +50,7 @@ Zilliz Cloud offers you an intuitive web console to add a private endpoint. Navi
 
 To create a private endpoint for a cluster deployed in an AWS region, select **AWS** from the **Cloud Provider** drop-down list. In **Region**, select the region that accommodates the cluster you want to access privately. Click **Next**. 
 
-For more information on available cloud providers and regions, see [Cloud Providers & Regions](./cloud-providers-and-regions). 
+For more information on available cloud providers and regions, see [Cloud Providers & Regions](/docs/cloud-providers-and-regions). 
 
 ![NxuFbXh41oA53VxB4sPcfR9snVg](https://zdoc-images.s3.us-west-2.amazonaws.com/nxufbxh41oa53vxb4spcfr9snvg.png "NxuFbXh41oA53VxB4sPcfR9snVg")
 

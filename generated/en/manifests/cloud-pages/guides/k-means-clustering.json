@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "k-means-clustering",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "f5acfeaa65b429d2a0caea7c6b89e498d31bf9e9d4b65b09e5dcf6f43d8ecea1",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/batch-jobs/k-means-clustering.md",
+      "sha256": "7823e96665ab40d753530a2952e60aed28bbd3d8769e15dcb2baa457f506e593",
+      "channels": {
+        "current_sha256": "a6966edf45ecc046771e20111683348be2704a9dbc7e7423c0c55fe538f0f3a9",
+        "next_sha256": "a6966edf45ecc046771e20111683348be2704a9dbc7e7423c0c55fe538f0f3a9"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "SpMPwIX9diuiqfkHEAZcBSmnnOc"
+}

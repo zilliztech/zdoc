@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "register-with-zilliz-cloud",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "35f0d45d276a34425bcccaa8e15921a21ae780913edd9e819a7cb0dc361b6e14",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/register-with-zilliz-cloud.md",
+      "sha256": "1e9be507dfbdc3ce531db021113cf67f17dd864b277fbc9e8c7ec1e915518ec7",
+      "channels": {
+        "current_sha256": "e00438fcbe2e68ac4f8ac22f45aee5adac6a1163c2a2d9c5f9781ea5f537ea92",
+        "next_sha256": "e00438fcbe2e68ac4f8ac22f45aee5adac6a1163c2a2d9c5f9781ea5f537ea92"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/get-started/register-with-zilliz-cloud.md",
+      "sha256": "f2f4f21ae04b716304c1ba376bd7a7dff3361dfd0dc23490490ccea392d9e5c4",
+      "channels": {
+        "current_sha256": "32fb5d89521c28774e3dd825a614a6f5874cb4fd019efc8ea64e0376ae0a6ccc",
+        "next_sha256": "32fb5d89521c28774e3dd825a614a6f5874cb4fd019efc8ea64e0376ae0a6ccc"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "B3JxwyvmHiI8CZkUFp4cvRp9nrh"
+}

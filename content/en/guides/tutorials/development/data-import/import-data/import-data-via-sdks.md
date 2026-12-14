@@ -1,17 +1,18 @@
 ---
 title: "Import Data (SDK) | Cloud"
 slug: /import-data-via-sdks
-sidebar_label: "SDKs"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide helps you learn how to use our SDKs to import data into a collection with the bulk-writer and bulk-import APIs. | Cloud"
 type: origin
-token: MvgAwL4HIiuRRJkH0FwcJhxSnld
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-import-data-via-sdks
+sidebar_label: "SDKs"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-via-sdks/source.md"
 
 ---
 
@@ -193,6 +194,7 @@ For the schema-side limits, see [StructArray Limits](/docs/struct-array-limits).
 
 ## Import data\{#import-data}
 
+
 Once your data and collection are ready, you can import your data into a specific collection either via a volume or via an external storage, such as an object storage bucket and a block storage blob container.
 
 ### Import data via volume\{#import-data-via-volume}
@@ -354,6 +356,8 @@ curl --request POST \
 </Tabs>
 
 ### Import data via external storage\{#import-data-via-external-storage}
+
+
 
 If you prefer to import data via external storage, do as follows:
 
@@ -831,6 +835,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
+
 ## FAQ\{#faq}
 
 **What is the difference between an external volume and importing directly from external storage?**
@@ -841,6 +846,7 @@ Both allow you to import data from your own S3 or GCS bucket. The key difference
 
 - Direct [external storage import](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) requires you to provide credentials (access key and secret key) with each import request. This is simpler for one-time imports but does not offer credential separation or reusability.
 
+
 ## Related topics\{#related-topics}
 
 - [Storage Options](./data-import-storage-options)
@@ -849,5 +855,4 @@ Both allow you to import data from your own S3 or GCS bucket. The key difference
 
 - [Import Data via RESTful API](./import-data-via-restful-api)
 
-- [Data Import from Zero to Hero](./data-import-zero-to-hero) 
-
+- [Data Import from Zero to Hero](./data-import-zero-to-hero)

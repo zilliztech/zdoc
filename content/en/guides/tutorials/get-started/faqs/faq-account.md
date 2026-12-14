@@ -50,7 +50,7 @@ Please refer to [Email Accounts](/docs/email-accounts) for detailed instructions
 
 ### How to delete my account?\{#how-to-delete-my-account}
 
-Zilliz Cloud supports deleting account on the web console. For more information, see [Manage Your Account](./undefined#close-your-account).
+Zilliz Cloud supports deleting account on the web console. For more information, see Manage Your Account.
 
 ### Why is my organization frozen?\{#why-is-my-organization-frozen}
 

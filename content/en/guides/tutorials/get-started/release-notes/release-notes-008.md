@@ -30,7 +30,7 @@ We're excited to announce the general availability of a major Zilliz Cloud updat
 
 - Supports importing data from local files and AWS S3 buckets.
 
-- Supports [auto-indexing](./autoindex-explained) and you do not need to select indexing types anymore.
+- Supports [auto-indexing](/docs/autoindex-explained) and you do not need to select indexing types anymore.
 
 - Supports settings up [resource monitors](/docs/metrics-alerts-reference) for QPS and query latency.
 

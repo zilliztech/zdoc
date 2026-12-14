@@ -1,22 +1,20 @@
 ---
 title: "Agent Plugins and Extensions | Cloud"
 slug: /agent-plugins-and-extensions
-sidebar_label: "Agent Plugins and Extensions"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can use this prompt for AI-powered IDEs, helping AI assistants implement Zilliz Cloud features correctly and efficiently. | Cloud"
 type: origin
-token: IvO9woB5viX59WkEzfucPSdvnrf
-sidebar_position: 14
 displayed_sidebar: default
+token: cloud-agent-plugins-and-extensions
+sidebar_label: "Agent Plugins and Extensions"
+sidebar_position: 14
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/agent-plugins-and-extensions/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Agent Plugins and Extensions
 
@@ -176,4 +174,3 @@ List my clusters
 - Both require initial CLI installation, authentication, and cluster context setup.
 - Both provide a faster path for agent-driven cloud operations than manually composing CLI commands each time.
 ````
-

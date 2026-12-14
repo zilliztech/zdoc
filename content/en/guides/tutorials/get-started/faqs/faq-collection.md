@@ -108,7 +108,7 @@ For details, refer to [Manage Partitions](./manage-partitions) and [Use Partitio
 
 ### Can I modify the number of shards in a collection?\{#can-i-modify-the-number-of-shards-in-a-collection}
 
-Yes. To change the number of shards, use the "[clone collection](./manage-collections-console#create-a-collection)" feature:
+Yes. To change the number of shards, use the "[clone collection](/docs/manage-collections-console)" feature:
 
 1. Go to the **Overview** page of the target collection.
 

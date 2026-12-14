@@ -1,22 +1,20 @@
 ---
 title: "External Collection Limits | Cloud"
 slug: /external-collection-limits
-sidebar_label: "External Collection Limits"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Because Zilliz Cloud does not store raw data for external collections and only maintains metadata and mappings to the external data source, external collections are read-only. As a result, you cannot perform write or maintenance operations from the Zilliz Cloud side, including `insert`, `upsert`, `delete`, `import`, `flush`, and `compact`. | Cloud"
 type: origin
-token: P9HuwHZyXilwRTkVoDBcjAMlnrb
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-external-collection-limits
+sidebar_label: "External Collection Limits"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/external-collection-limits/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # External Collection Limits
 
@@ -37,6 +35,7 @@ Compared with managed collections, external collections have the following limit
 - Backup, restore, and migration are currently not supported for external collections.
 
 - You can create an external collection only in a Lake-Search database. Support for creating external collections in serving Dedicated clusters is coming soon.
+
 
 - For cross-cluster sources: the source must be a regular collection on a dedicated cluster compatible with Milvus v3.0.x in the same project and region; the target must be a database for Search in Lake-Search; access requires an API key; SDK and REST only in the current release; AWS regions are supported.
 
@@ -319,4 +318,3 @@ The following table compares the operations supported by external collections an
      <td><p>❌</p></td>
    </tr>
 </table>
-

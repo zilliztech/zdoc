@@ -677,7 +677,7 @@ Both allow you to import data from your own S3 or GCS bucket. The key difference
 
 - External volume requires you to integrate an [Amazon S3 bucket](./integrate-with-aws-s3) with Zilliz Cloud for credential management. Credentials are set up once and reused across multiple volumes and operations. Data engineers do not need direct access to cloud storage keys.
 
-- Direct [external storage import](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) requires you to provide credentials (access key and secret key) with each import request. This is simpler for one-time imports but does not offer credential separation or reusability.
+- Direct [external storage import](/docs/byoc/import-data-on-web-ui) requires you to provide credentials (access key and secret key) with each import request. This is simpler for one-time imports but does not offer credential separation or reusability.
 
 **Can I modify the storage integration or path of an external volume after creation?**
 

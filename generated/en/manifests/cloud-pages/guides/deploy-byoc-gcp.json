@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "deploy-byoc-gcp",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "8631992616e3ef5cc610a0aa8068f1debbfd424b6574bf1be8353386b49df897",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/deploy-byoc-gcp.md",
+      "sha256": "3de85b41fe90ec13e490cead0802af7729f5e69f169bba5143217b514ef412f6",
+      "channels": {
+        "current_sha256": "a4fb771c84070babf63dd48a7a110a133157b37e6f4522e27e7e44fefc4b7407",
+        "next_sha256": "a4fb771c84070babf63dd48a7a110a133157b37e6f4522e27e7e44fefc4b7407"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "KmYgwHNOFiPQ9sk4bSDcMuIHnjC"
+}

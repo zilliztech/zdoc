@@ -1,23 +1,22 @@
 ---
 title: "Terraform Provider | BYOC"
 slug: /terraform-provider
-sidebar_label: "Terraform Provider"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz offers a fully managed Milvus service, streamlining the deployment and scaling of vector search applications with security in mind, and eliminating the need to build and maintain complex infrastructure, including both the cloud infrastructure Zilliz provides and your own. | BYOC"
 type: origin
-token: BX6iwjUzLi7udfksJoxc7jK1nsW
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-terraform-provider
+sidebar_label: "Terraform Provider"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/terraform-provider/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Terraform Provider
@@ -32,6 +31,8 @@ Before using the Terraform provider, configure it with a Zilliz Cloud API key th
 
 To obtain a service account API key:
 
+
+
 <Procedures>
 
 1. [Create a service account](/docs/byoc/manage-service-accounts) and assign only the roles required for your Terraform operations.
@@ -44,6 +45,7 @@ To obtain a service account API key:
 
 For API key management and rotation, see [API Keys](/docs/byoc/manage-api-keys).
 
+
 The provider accepts the following arguments:
 
 - `api_key`: The Zilliz Cloud API key used for authentication. It can also be provided through the `ZILLIZCLOUD_API_KEY` environment variable.
@@ -54,9 +56,11 @@ The provider accepts the following arguments:
 
 - `qps` / `burst`: Rate-limit controls for API calls, defaulting to 10.0 and 10 respectively.
 
+
 To perform data-plane operations, such as collection manipulation, search, and query, you need to use a colon-separated username and password of the target cluster, in the format `username:password`, as the cluster access token.
 
 Among the resources listed below, use Zilliz Cloud APIs for clusters, users & roles, and BYOC projects resources. And use the cluster access token for database, collection & aliases, partition, and index resources.
+
 
 ## Manageable Resources\{#manageable-resources}
 
@@ -112,7 +116,9 @@ When using the Terraform Provider with BYOC, only dedicated and BYOC cluster typ
 
 - [Import Existing Clusters into Terraform Management](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/guides/import-cluster)
 
+
 For a step-by-step walkthrough of binding a pre-created storage container to each cluster in Azure BYOC projects, see [Use Custom Buckets](./use-custom-bucket-azure).
+
 
 ### Database\{#database}
 
@@ -211,6 +217,7 @@ You can use the provider to manage private link endpoints for a project and thei
 You can use the provider to manage volumes in a Zilliz Cloud project. For details, refer to the resource below:
 
 - [Volume (Resource)](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs/resources/volume)
+
 
 ### BYOC projects\{#byoc-projects}
 

@@ -1,22 +1,22 @@
 ---
 title: "Database Explained | Cloud"
 slug: /database-concept
-sidebar_label: "Database Explained"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A database is a logical container for collections within a project. It helps you organize data for different applications, tenants, or environments while keeping collection names and operations scoped to the database you choose. | Cloud"
 type: origin
-token: B7SFwbn76iUM06kkYzBcffE8nYf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-database-concept
+sidebar_label: "Database Explained"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/database-concept/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Database Explained
 
@@ -99,4 +99,3 @@ Project
 - [Database in Serving Clusters](./database)
 
 - [Database for Search in Lake-Search](./lake-search-database)
-

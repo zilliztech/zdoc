@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "license-usage",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "ab950bfdd65a4274595d49b071307b5dddbed331afe685e40f260fbcb20dd333",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/license-usage.md",
+      "sha256": "599dc901f21eaa356e5880e71ed2ce2e193f32e550686d909b3ab6c61e035cfd",
+      "channels": {
+        "current_sha256": "7a0d4e814a116897ee9ab5fd0de883eba2b93680593cbeccc82bf9e4a2e1b39d",
+        "next_sha256": "7a0d4e814a116897ee9ab5fd0de883eba2b93680593cbeccc82bf9e4a2e1b39d"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "OWt8wevY8id5APkmzNPcsHxwnyc"
+}

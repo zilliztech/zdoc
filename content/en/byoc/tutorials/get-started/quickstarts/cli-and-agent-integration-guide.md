@@ -1,24 +1,23 @@
 ---
 title: "Quickstart to CLI & Agent Integration | BYOC"
 slug: /cli-and-agent-integration-guide
-sidebar_label: "Quickstart to CLI & Agent Integration"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Install Zilliz CLI and the agent integration that matches your local workflow. Zilliz supports agent integration through the Zilliz Plugin for Claude Code and OpenAI Codex, the Zilliz Skill for skill-compatible agents, and the Zilliz CLI for direct terminal or automation workflows. | BYOC"
-type: shortcut
-token: HxWmwteOEi1Egukx26pcBnnknSd
-sidebar_position: 1
+type: origin
 displayed_sidebar: default
+token: cloud-cli-and-agent-integration-guide
+sidebar_label: "Quickstart to CLI & Agent Integration"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cli-and-agent-integration-guide/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Quickstart to CLI & Agent Integration
@@ -244,4 +243,3 @@ After installation, describe the task directly. Your agent should translate the 
     zilliz role grant-privilege --role analytics_readonly --object-type Collection --object-name analytics --privilege Search
     zilliz role grant-privilege --role analytics_readonly --object-type Collection --object-name analytics --privilege Query
     ```
-

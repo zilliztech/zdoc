@@ -1,17 +1,18 @@
 ---
 title: "Export Data Using Iterators | BYOC"
 slug: /export-data-iterators
-sidebar_label: "Using Iterators"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide provides an example of how to export data from a Zilliz Cloud collection. | BYOC"
 type: origin
-token: N6fZwCUXqiqoJEkFiVNcvDJEnnc
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-export-data-iterators
+sidebar_label: "Using Iterators"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/export-data-iterators/source.md"
 
 ---
 
@@ -63,7 +64,7 @@ TOKEN = "YOUR_CLUSTER_TOKEN"
 # 1. Set up a Milvus client
 client = MilvusClient(
     uri=CLUSTER_ENDPOINT,
-    token=TOKEN 
+    token=TOKEN
 )
 
 # 2. Create a collection
@@ -540,7 +541,7 @@ To export data using iterators, do as follows:
 
 1. Call the `close()` method to close the iterator once all data has been retrieved.
 
-The following code snippets demonstrate how to append the exported data into a file using the **QueryIterator** API.  
+The following code snippets demonstrate how to append the exported data into a file using the **QueryIterator** API.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -796,4 +797,3 @@ Console.WriteLine($"exported {count} rows");
 
 </TabItem>
 </Tabs>
-

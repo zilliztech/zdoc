@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "shared-responsibilities",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "7ee3f544c96506d77fb3ca82d8867568a61b75db5b7430a5f1eb1cae12ca6685",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/shared-responsibilities.md",
+      "sha256": "09e1b52607b7a06f4aa7b443172db9f8b840c28609e16089186edb3a11dc2a03",
+      "channels": {
+        "current_sha256": "958648d09c39457053bc1c9f470922e6832261841dcd54503fece09a73744694",
+        "next_sha256": "958648d09c39457053bc1c9f470922e6832261841dcd54503fece09a73744694"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "QqtGwq7lSimnHJk6IuXcM9synWg"
+}

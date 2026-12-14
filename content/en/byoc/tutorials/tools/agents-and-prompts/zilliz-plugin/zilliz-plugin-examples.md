@@ -1,22 +1,20 @@
 ---
 title: "Zilliz Claude Code Plugin Examples | BYOC"
 slug: /zilliz-plugin-examples
-sidebar_label: "More Examples"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "In this guide, you will find more examples that use natural language to provision infrastructure, perform data operations, back up and restore your data across clusters, and implement access control for the sake of cluster security. | BYOC"
 type: origin
-token: JiHgw9rQsibSugklTvBcpS1unGe
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-zilliz-plugin-examples
+sidebar_label: "More Examples"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin-examples/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Zilliz Claude Code Plugin Examples
 

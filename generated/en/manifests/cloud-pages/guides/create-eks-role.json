@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "create-eks-role",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "54cc39f1c56b33ec686d00524161ed3fabced2d1ab0a2cd215c7faa43774e0a8",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/create-eks-role.md",
+      "sha256": "ec34449e823857b20931330d098d97da4cca6cda238c3fc08d0d9ab58af554c6",
+      "channels": {
+        "current_sha256": "0cb868b1fb38913d50359db7aafb408de554870a96b61000211d765a2a6fbdea",
+        "next_sha256": "0cb868b1fb38913d50359db7aafb408de554870a96b61000211d765a2a6fbdea"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "IJBcwPCeGirLRGkVt1Vc580ynff"
+}

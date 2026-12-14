@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-migration-prompts",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "d8129fe1d91193b1b9577b8d3b49c0dae0324fc02a8b9189843b495ba7a9e4b8",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts.md",
+      "sha256": "58a2d6491681d3c1d5186a3b78fb1ec6141597aea58772050189219388c78496",
+      "channels": {
+        "current_sha256": "04cd2cf000c45e96b9ac10883b982516ab3baeac20460df4a6faef7bae5534c5",
+        "next_sha256": "04cd2cf000c45e96b9ac10883b982516ab3baeac20460df4a6faef7bae5534c5"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts.md",
+      "sha256": "445070f1dad83d5739c5924543a9eeac093c8976492181da507a6af2d15d10f2",
+      "channels": {
+        "current_sha256": "40a695125187726091d8ce4c5b30608d0f004120b808a59db24ccfffd881cd08",
+        "next_sha256": "40a695125187726091d8ce4c5b30608d0f004120b808a59db24ccfffd881cd08"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "U1dnw1bYyid9pTkjBhkcjOkenVc"
+}

@@ -1,22 +1,22 @@
 ---
 title: "Zilliz Claude Code Plugin | BYOC"
 slug: /zilliz-plugin
-sidebar_label: "Claude Code Plugin"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "The Zilliz Cloud plugin for Claude Code is a natural language interface that brings Zilliz Cloud operations directly into your IDE. Instead of memorizing CLI commands or switching to the web console, describe what you want in plain language and the plugin handles it. | BYOC"
 type: origin
-token: LFepwAKeGiURJUksNA4cqYPYnIb
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-zilliz-plugin
+sidebar_label: "Claude Code Plugin"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Zilliz Claude Code Plugin
 
@@ -95,9 +95,5 @@ This guides you through:
 1. First operations
 
 ## Next Steps\{#next-steps}
-
-
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

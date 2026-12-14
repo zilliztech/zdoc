@@ -1,24 +1,23 @@
 ---
 title: "Zilliz Claude Code Plugin Setup | BYOC"
 slug: /zilliz-plugin-setup
-sidebar_label: "Setup"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide explains how to install and set up the Zilliz Plugin in Claude Code. | BYOC"
 type: origin
-token: UDxnwONhSidaQikY6NGcRdmOnUh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-zilliz-plugin-setup
+sidebar_label: "Setup"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin-setup/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Zilliz Claude Code Plugin Setup
@@ -207,4 +206,3 @@ The plugin should display your Zilliz Cloud clusters.
 - [Capabilities Reference](./zilliz-plugin-capabilities)
 
 - [Examples](./zilliz-plugin-examples)
-

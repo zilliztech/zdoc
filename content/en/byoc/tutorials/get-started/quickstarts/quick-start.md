@@ -1,17 +1,18 @@
 ---
 title: "Quickstart to Serving Cluster | BYOC"
 slug: /quick-start
-sidebar_label: "Quickstart to Serving Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A vector database is a self-contained server that combines both compute and storage for real-time production serving. Once you have cleaned your data through your Extract-Transform-Load (ETL) pipelines, you can import it into a vector database to deliver significant performance gains. | BYOC"
 type: origin
-token: B1XTwQgNRizAMTkZQvrclGSonyc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-quick-start
+sidebar_label: "Quickstart to Serving Cluster"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start/source.md"
 
 ---
 
@@ -25,6 +26,7 @@ A vector database is a self-contained server that combines both compute and stor
 
 ## Before you start\{#before-you-start}
 
+
 Zilliz Cloud provides a Bring-Your-Own-Cloud (BYOC) solution, allowing organizations to host applications and data in their own cloud accounts rather than on Zilliz Cloud's infrastructure. For details about our BYOC solution, read [BYOC Overview](./byoc-intro).
 
 The following figure illustrates the steps to get started with our BYOC solution.
@@ -33,7 +35,7 @@ The following figure illustrates the steps to get started with our BYOC solution
 
 Before going through this quick start, ensure that:
 
-- You have registered an account with Zilliz Cloud. 
+- You have registered an account with Zilliz Cloud.
 
     For instructions, refer to Register with Zilliz Cloud.
 
@@ -61,11 +63,15 @@ Before going through this quick start, ensure that:
 
 - You have determined the way to connect to your BYOC cluster. For details, refer to [Prepare for Cluster Connection](./prepare-for-cluster-connection).
 
+
 The following procedure assumes that you have already created a vector database and obtained its endpoint and access credentials.
 
 ## Step 1: Set up connection\{#step-1-set-up-connection}
 
+
+
 Once you have obtained the cluster credentials, you can use it to connect to your cluster.
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -346,7 +352,7 @@ curl --request POST \
 
 ## Step 3: Create a collection.\{#step-3-create-a-collection}
 
-Once the database is ready, you can create managed collections in it. Unlike an external collection that maps collection columns to external data files, a managed collection asks you to import data for significant performance gains. 
+Once the database is ready, you can create managed collections in it. Unlike an external collection that maps collection columns to external data files, a managed collection asks you to import data for significant performance gains.
 
 The following example demonstrates how to set up the collection schema and create a collection.
 
@@ -658,7 +664,7 @@ index_params.add_index(
 )
 
 index_params.add_index(
-    field_name="product_name", 
+    field_name="product_name",
     index_type="AUTOINDEX"
 )
 
@@ -952,13 +958,13 @@ For the data format in your bucket or storage integrations, refer to [Format Opt
 <TabItem value='python'>
 
 ```python
-# The path should be relative to the root 
+# The path should be relative to the root
 # of a zilliz cloud volume or an external storage
-OBJECT_URLS = [[                                                                                                             
-    "https://s3.us-west-2.amazonaws.com/your-bucket/path/in/external/storage.json"                                           
-]]                                                                                                                           
+OBJECT_URLS = [[
+    "https://s3.us-west-2.amazonaws.com/your-bucket/path/in/external/storage.json"
+]]
 
-ACCESS_KEY = "YOUR_STORAGE_ACCESS_KEY"                                                                                       
+ACCESS_KEY = "YOUR_STORAGE_ACCESS_KEY"
 SECRET_KEY = "YOUR_STORAGE_SECRET_KEY"
 
 res = bulk_import(
@@ -1434,7 +1440,7 @@ curl --request POST \
     "outputFields": [
         "product_name"
     ]
-}' 
+}'
 ```
 
 </TabItem>

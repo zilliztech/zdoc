@@ -1,22 +1,20 @@
 ---
 title: "Cluster Connection | Cloud"
 slug: /zilliz-cluster-connection-prompts
-sidebar_label: "Cluster Connection"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can use this prompt for AI-powered IDEs, helping AI assistants implement Zilliz Cloud features correctly and efficiently. | Cloud"
 type: origin
-token: XgbAwy9ZUimC1Pk7kBtcEKsIn7d
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-zilliz-cluster-connection-prompts
+sidebar_label: "Cluster Connection"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-cluster-connection-prompts/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Cluster Connection
 

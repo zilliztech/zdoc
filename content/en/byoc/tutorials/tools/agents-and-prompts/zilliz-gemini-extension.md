@@ -1,24 +1,23 @@
 ---
 title: "Zilliz Gemini CLI Extension | BYOC"
 slug: /zilliz-gemini-extension
-sidebar_label: "Gemini CLI Extension"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "The Zilliz Cloud extension for Gemini CLI is a natural language interface that brings Zilliz Cloud operations directly into your IDE. Instead of memorizing CLI commands or switching to the web console, describe what you want in plain language and the plugin handles it. | BYOC"
 type: origin
-token: FDwgwyDbMi98nckzPxkc2qWynW4
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-zilliz-gemini-extension
+sidebar_label: "Gemini CLI Extension"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-gemini-extension/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Zilliz Gemini CLI Extension

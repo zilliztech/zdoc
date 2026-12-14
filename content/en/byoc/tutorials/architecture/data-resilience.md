@@ -1,22 +1,22 @@
 ---
 title: "Data Resilience | BYOC"
 slug: /data-resilience
-sidebar_label: "Data Resilience"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud, as a fully managed vector database service, delivers enterprise-grade High Availability (HA) and Disaster Recovery (DR) capabilities to ensure the continuous availability of your mission-critical data and services under various failure scenarios. | BYOC"
 type: origin
-token: YBDGwmFYkiRmRIkKGsscRjDmnIb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-data-resilience
+sidebar_label: "Data Resilience"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-resilience/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Data Resilience
 
@@ -65,7 +65,7 @@ Zilliz Cloud, as a fully managed vector database service, delivers enterprise-gr
 
 <Admonition type="info" title="Notes">
 
-Cross-region HA will be available in November 2025. 
+Cross-region HA will be available in November 2025.
 
 </Admonition>
 
@@ -133,9 +133,9 @@ Cross-region HA will be available in November 2025.
 
 **Q1: How do Standard and Enterprise plans achieve high availability?**
 
-**Architecture Design**  
+**Architecture Design**
 
-Zilliz Cloud uses a compute-storage disaggregated architecture with three data types:  
+Zilliz Cloud uses a compute-storage disaggregated architecture with three data types:
 
 - **Metadata:** Stored in etcd (3 replicas, RAFT protocol)
 
@@ -143,7 +143,7 @@ Zilliz Cloud uses a compute-storage disaggregated architecture with three data t
 
 - **Raw & Index Data:** Stored in object storage, inheriting cloud storage’s native HA
 
-**Compute Node HA**  
+**Compute Node HA**
 
 - Managed by Kubernetes for automatic scheduling
 
@@ -153,9 +153,9 @@ Zilliz Cloud uses a compute-storage disaggregated architecture with three data t
 
 - Indexes and data are reloaded from storage; recovery time < 1 minute
 
-**Cost Optimization**  
+**Cost Optimization**
 
-- Uses **multiple persistent replicas** + **dynamic in-memory loading**  
+- Uses **multiple persistent replicas** + **dynamic in-memory loading**
 
     - Avoids cost explosion from maintaining multiple in-memory replicas
 
@@ -165,19 +165,19 @@ Zilliz Cloud uses a compute-storage disaggregated architecture with three data t
 
 **Q2: How does the multi-replica mechanism work?**
 
-**Core Mechanism**  
+**Core Mechanism**
 
 - **Shard Level:** Multiple StreamNodes load the same shard with primary/standby roles
 
 - **Segment Level:** Multiple QueryNodes load the same segment; data persists as a single copy
 
-**Read/Write Separation**  
+**Read/Write Separation**
 
 - **Writes:** Handled by the primary StreamNode
 
 - **Reads:** Served by any standby StreamNode or QueryNode
 
-**Key Benefits**  
+**Key Benefits**
 
 - **Fast Failover:** Proxy automatically redirects traffic to standby nodes
 
@@ -187,7 +187,7 @@ Zilliz Cloud uses a compute-storage disaggregated architecture with three data t
 
 **Q3: How does Global Database enable cross-region high availability?**
 
-**CDC Synchronization**  
+**CDC Synchronization**
 
 - Change Data Capture (CDC) synchronizes DDL, DML, and bulk import operations
 
@@ -195,7 +195,7 @@ Zilliz Cloud uses a compute-storage disaggregated architecture with three data t
 
 - Enables cross-region/cross-cloud DR with very low RPO
 
-**Data Write Strategy**  
+**Data Write Strategy**
 
 - Data written synchronously across multiple AZs within the same region
 
@@ -209,7 +209,7 @@ Zilliz Cloud uses a compute-storage disaggregated architecture with three data t
 
 </Admonition>
 
-**Failover Modes**  
+**Failover Modes**
 
 - **Manual:** Via OpenAPI or Web Console
 
@@ -224,4 +224,3 @@ Zilliz Cloud uses a compute-storage disaggregated architecture with three data t
 | **Multi-Primary** *(Coming in 2026)* | Both regions accept writes; the user must avoid data conflicts | Cell-based or sharded deployments |
 
 For the latest feature updates or technical support, please contact [Zilliz Cloud support](https://support.zilliz.com/hc/en-us).
-

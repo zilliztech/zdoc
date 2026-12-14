@@ -1082,11 +1082,11 @@ Beyond technical optimization, taking full advantage of Zilliz's promotional pro
 
 | Channel | Credits | Validity | Notes |
 | --- | --- | --- | --- |
-| New user registration | &#36;100 credits | 30 days | Ready to use immediately, no credit card required |
-| Add a payment method | — | Extended to 1 year | Any unused credits are automatically extended upon adding a payment method |
+| Sign up with a work email address | &#36;100 in free trial credits | 30 days | No payment method is required at sign-up. |
+| Add a payment method after signing up with a work email address | An additional &#36;100 in credits | 1 year | Add a credit card or a marketplace subscription. Adding a payment method also extends the validity of any remaining sign-up credits to 1 year. |
 | Recycle Bin | Free | — | Deleted data incurs no charges while in the Recycle Bin |
 
-**Recommendation:** Add a payment method as soon as possible after your initial registration to extend the validity of your &#36;100 credits from 30 days to 1 year, giving you ample time for technical evaluation.
+For details on earning credits and extending their validity, see [Start with free resources](https://docs.zilliz.com/docs/register-with-zilliz-cloud#start-with-free-resources).
 
 ### Dedicated programs\{#dedicated-programs}
 

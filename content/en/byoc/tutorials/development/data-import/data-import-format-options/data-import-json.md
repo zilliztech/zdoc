@@ -1,22 +1,22 @@
 ---
 title: "Import from a JSON/JSON Lines File | BYOC"
 slug: /data-import-json
-sidebar_label: "JSON/JSON Line"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "JSON is a lightweight, human-readable data format that machines can parse and generate easily. Language-independent, it follows conventions familiar to C-family language programmers, making it an ideal data interchange format. | BYOC"
 type: origin
-token: EHmOwLz5qi3tPDkb0gZcb5ExnJb
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-data-import-json
+sidebar_label: "JSON/JSON Line"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-json/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Import from a JSON/JSON Lines File
 
@@ -57,7 +57,7 @@ You are advised to use [the BulkWriter tool](./use-bulkwriter) to prepare your r
 
 - **Case-sensitive**
 
-    Dictionary keys and collection field names are case-sensitive. Ensure that the dictionary keys in your data exactly match the field names in the target collection. If there is a field named **id** in the target collection, each entity dictionary should have a key named **id.** Using **ID** or **Id** results in errors. 
+    Dictionary keys and collection field names are case-sensitive. Ensure that the dictionary keys in your data exactly match the field names in the target collection. If there is a field named **id** in the target collection, each entity dictionary should have a key named **id.** Using **ID** or **Id** results in errors.
 
 </Admonition>
 
@@ -177,7 +177,7 @@ Zilliz Cloud supports data import from your cloud storage. The table below lists
 
 ## Limits\{#limits}
 
-There are some limits you need to observe when you import data in a local JSON file or JSON files from your cloud storage. 
+There are some limits you need to observe when you import data in a local JSON file or JSON files from your cloud storage.
 
 <Admonition type="info" title="Notes">
 
@@ -185,10 +185,12 @@ A valid JSON file has a root key named **rows**, the corresponding value of whic
 
 </Admonition>
 
+
+
 | **Import Method** | **Max Files per Import** | **Max File Size** | **Max Total Import Size** |
 | --- | --- | --- | --- |
 | From local file | 1 File | 1 GB | 1 GB |
 | From object storage | 1,000 Files | 10 GB | 1 TB |
 
-You can either rebuild your data on your own by referring to [Prepare the data file](https://milvus.io/docs/bulk_insert.md#Prepare-the-data-file) or use [the BulkWriter tool](./use-bulkwriter) to generate the source data file. [Click here to download the prepared sample data based on the schema in the above diagram](https://assets.zilliz.com/prepared_json_data.json).
 
+You can either rebuild your data on your own by referring to [Prepare the data file](https://milvus.io/docs/bulk_insert.md#Prepare-the-data-file) or use [the BulkWriter tool](./use-bulkwriter) to generate the source data file. [Click here to download the prepared sample data based on the schema in the above diagram](https://assets.zilliz.com/prepared_json_data.json).

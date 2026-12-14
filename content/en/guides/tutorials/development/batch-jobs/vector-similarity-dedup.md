@@ -1,23 +1,22 @@
 ---
 title: "Vector Similarity Deduplication | Cloud"
 slug: /vector-similarity-dedup
-sidebar_label: "Vector Similarity Deduplication"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Vector similarity deduplication identifies records with highly similar embeddings and groups them as semantic duplicates. Use this job to reduce semantic redundancy, such as paraphrased text, slightly modified images, or multiple versions of similar content. | Cloud"
 type: origin
-token: Dr1SwNSqriPKTEkeNjDcDE2XnGb
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-vector-similarity-dedup
+sidebar_label: "Vector Similarity Deduplication"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/vector-similarity-dedup/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Vector Similarity Deduplication
@@ -238,7 +237,7 @@ Create a vector similarity deduplication job by specifying the input and output 
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/dedup/vector" \
         --header "Authorization: Bearer ${API_KEY}" \
@@ -308,5 +307,4 @@ After the job succeeds, verify that:
 
 ## Next step\{#next-step}
 
-If you have not already done so, use [Primary-Key Deduplication](./primary-key-dedup) to identify records with the same primary-key value. For model-training or large-scale data analysis, use [K-Means Clustering](./k-means-clustering) to examine the embedding distribution and [Anomaly Detection](./anomaly-detection) to find unusual records that may need further review. 
-
+If you have not already done so, use [Primary-Key Deduplication](./primary-key-dedup) to identify records with the same primary-key value. For model-training or large-scale data analysis, use [K-Means Clustering](./k-means-clustering) to examine the embedding distribution and [Anomaly Detection](./anomaly-detection) to find unusual records that may need further review.

@@ -265,7 +265,7 @@ Zilliz Cloud also imposes limits on the files to import on the web console.
 | Parquet | 1 GB | The maximum total import size is 1 TB and the maximum size of each file is 10 GB with up to 1,000 files. |
 | Numpy | Not support | The maximum total import size is 1 TB and the maximum size of each subdirectory is 10 GB with up to 1,000 subdirectories. |
 
-For details, refer to [Storage Options](./data-import-storage-options) and [Format Options](./data-import-format-options).
+For details, refer to [Storage Options](/docs/byoc/data-import-storage-options) and [Format Options](/docs/byoc/data-import-format-options).
 
 ## Backup on Console\{#backup-on-console}
 

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "use-custom-bucket-azure",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "5a01857d2c47180fd9bf4d899327ee61cdbf8cf2006eb06ceb8aebeb68746cbf",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure.md",
+      "sha256": "3579db4708a0aaed076859800b5cb20bb08560dd0c1abc7fe8043d17acb6b28e",
+      "channels": {
+        "current_sha256": "7b18bddddf387d2704998f399cdfaaa89c222d9fa22d67b820d936bbeeee2976",
+        "next_sha256": "7b18bddddf387d2704998f399cdfaaa89c222d9fa22d67b820d936bbeeee2976"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "DK1WwcuOxipGqBktTPCca8rvnQL"
+}

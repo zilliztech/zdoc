@@ -155,7 +155,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Collection TTL and AutoID Settings**: You can now monitor and modify the collection TTL and Allow insert AutoID settings directly from the Collection Overview GUI. For details, refer to [Set Collection TTL](./set-collection-ttl) and [Modify Collection](./modify-collections#example-6-enable-allowinsertautoid).
 
-        - **Data Import**: Support for JSON lines format (.JSONL and .NDJSON extensions) is now available. For details, refer to [Import from a JSON/JSON Lines File](./data-import-json).
+        - **Data Import**: Support for JSON lines format (.JSONL and .NDJSON extensions) is now available. For details, refer to [Import from a JSON/JSON Lines File](/docs/data-import-json).
 
         - **Milvus Endpoint Migration**: Now supports **Geometry** and **Struct** data types, enabling seamless migration of collections with spatial shapes and deeply nested attributes.
 

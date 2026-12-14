@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-plugin-capabilities",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "0f6090416122f6123010cf3fb057aaafbf727f7ff50445380a02f21e50b3a44b",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md",
+      "sha256": "374c190c764e1b1540893ff8a79030227d406cfa65b5c82efe633c5df99a3b1b",
+      "channels": {
+        "current_sha256": "e4ee985cbce038331b03d81b9d3d0585249b89a528afadc95b34f4ecc98fc8be",
+        "next_sha256": "e4ee985cbce038331b03d81b9d3d0585249b89a528afadc95b34f4ecc98fc8be"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md",
+      "sha256": "6a0bcc7cdae6dd4fb86c936a672841f6bb7e75412b94b57ea0d58f5c3b55e620",
+      "channels": {
+        "current_sha256": "08b09659a208bef0947eee4afc8dda166546be2f16871354bca4983c48984ccb",
+        "next_sha256": "08b09659a208bef0947eee4afc8dda166546be2f16871354bca4983c48984ccb"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "A6q4wqxGViorDmkD5iKcoDBOnRh"
+}

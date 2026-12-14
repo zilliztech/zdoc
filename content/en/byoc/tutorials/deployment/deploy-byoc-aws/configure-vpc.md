@@ -1,30 +1,29 @@
 ---
 title: "Configure a Customer-Managed VPC on AWS | BYOC"
 slug: /configure-vpc
-sidebar_label: "Configure a Customer-Managed VPC on AWS"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "The Zilliz Cloud Bring-Your-Own-Cloud (BYOC) solution enables you to set up a project within your own Virtual Private Cloud (VPC). With a Zilliz Cloud project running in a customer-managed VPC, you gain greater control over your network configurations, allowing you to meet specific cloud security and governance standards required by your organization. | BYOC"
 type: origin
-token: U3mEwtr42i7GJsk25nzcc4KonUc
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-configure-vpc
+sidebar_label: "Configure a Customer-Managed VPC on AWS"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-vpc/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Configure a Customer-Managed VPC on AWS
 
-The Zilliz Cloud Bring-Your-Own-Cloud (BYOC) solution enables you to set up a project within your own Virtual Private Cloud (VPC). With a Zilliz Cloud project running in a customer-managed VPC, you gain greater control over your network configurations, allowing you to meet specific cloud security and governance standards required by your organization. 
+The Zilliz Cloud Bring-Your-Own-Cloud (BYOC) solution enables you to set up a project within your own Virtual Private Cloud (VPC). With a Zilliz Cloud project running in a customer-managed VPC, you gain greater control over your network configurations, allowing you to meet specific cloud security and governance standards required by your organization.
 
-This page enumerates the minimum requirements for you to host a Zilliz Cloud BYOC project in a customer-managed VPC that meets these requirements. 
+This page enumerates the minimum requirements for you to host a Zilliz Cloud BYOC project in a customer-managed VPC that meets these requirements.
 
 <Admonition type="info" title="Notes">
 
@@ -34,7 +33,7 @@ Zilliz BYOC is currently available in **General Availability**. For access and i
 
 ## VPC requirements\{#vpc-requirements}
 
-Your VPC must meet the requirements enumerated in this section to host a Zilliz Cloud project. If you prefer to use an existing VPC for your BYOC project, ensure that your VPC meets these requirements. 
+Your VPC must meet the requirements enumerated in this section to host a Zilliz Cloud project. If you prefer to use an existing VPC for your BYOC project, ensure that your VPC meets these requirements.
 
 **Requirements**
 
@@ -124,9 +123,9 @@ Zilliz Cloud currently supports only IPv4 CIDR blocks.
 
 ### Subnets\{#subnets}
 
-A Zilliz Cloud project requires one public subnet and three private subnets, with each private subnet in a different availability zone. 
+A Zilliz Cloud project requires one public subnet and three private subnets, with each private subnet in a different availability zone.
 
-The public subnet hosts the NAT gateway and has a netmask of **/24**. Each private subnet has a netmask of **/18** and must be tagged with `kubernetes.io/role/internal-elb=1` to allow the use of Application Load Balancer (ALB) Ingress routing within the EKS cluster. 
+The public subnet hosts the NAT gateway and has a netmask of **/24**. Each private subnet has a netmask of **/18** and must be tagged with `kubernetes.io/role/internal-elb=1` to allow the use of Application Load Balancer (ALB) Ingress routing within the EKS cluster.
 
 For details on how ALB routes application and HTTP traffic for the pods in the EKS cluster, refer to [this article](https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html).
 
@@ -196,7 +195,7 @@ On the AWS console, you can create the VPC and related resources enumerated in [
 
     ![VecQbx7epoBqABx8vKOcaIS7nDd](https://zdoc-images.s3.us-west-2.amazonaws.com/vecqbx7epobqabx8vkocais7ndd.png "VecQbx7epoBqABx8vKOcaIS7nDd")
 
-1. On the **Subnet Details** page, copy the subnet ID. 
+1. On the **Subnet Details** page, copy the subnet ID.
 
     ![GPimbEY2Aoz5UtxUCxkcqrAYnjc](https://zdoc-images.s3.us-west-2.amazonaws.com/gpimbey2aoz5utxucxkcqraynjc.png "GPimbEY2Aoz5UtxUCxkcqrAYnjc")
 
@@ -262,7 +261,7 @@ The VPC endpoint created in this section is used to set up an AWS PrivateLink. O
 
     ![GRIrbg4sYoN75oxCnRsci3JnnLO](https://zdoc-images.s3.us-west-2.amazonaws.com/grirbg4syon75oxcnrsci3jnnlo.png "GRIrbg4sYoN75oxCnRsci3JnnLO")
 
-1. In **Service settings**, fill Zilliz Cloud VPC endpoint of your region in **Service name** and click **Verify service**. 
+1. In **Service settings**, fill Zilliz Cloud VPC endpoint of your region in **Service name** and click **Verify service**.
 
     The following table lists the cloud regions currently available. If your cloud region is not listed in the table, please contact us at support@zilliz.com.
 
@@ -277,7 +276,7 @@ The VPC endpoint created in this section is used to set up an AWS PrivateLink. O
 
     ![DyH3b9kOro2wf6xGcsUcD2DbnVo](https://zdoc-images.s3.us-west-2.amazonaws.com/dyh3b9koro2wf6xgcsucd2dbnvo.png "DyH3b9kOro2wf6xGcsUcD2DbnVo")
 
-1. In **Subnet**, select [the private subnets created along with the VPC](./configure-vpc#step-1-create-vpc-and-resources). 
+1. In **Subnet**, select [the private subnets created along with the VPC](./configure-vpc#step-1-create-vpc-and-resources).
 
     ![IdcebwU1Ao4QffxGwYTceh9AnVe](https://zdoc-images.s3.us-west-2.amazonaws.com/idcebwu1ao4qffxgwytceh9anve.png "IdcebwU1Ao4QffxGwYTceh9AnVe")
 
@@ -289,9 +288,9 @@ The VPC endpoint created in this section is used to set up an AWS PrivateLink. O
 
     ![KhRBbAbSAoU2X0xdnMtc0Gmunvf](https://zdoc-images.s3.us-west-2.amazonaws.com/khrbbabsaou2x0xdnmtc0gmunvf.png "KhRBbAbSAoU2X0xdnMtc0Gmunvf")
 
-1. Check whether the value in **Private DNS names** is similar to `*.aws-{region}.byoc.cloud.zilliz.com`. 
+1. Check whether the value in **Private DNS names** is similar to `*.aws-{region}.byoc.cloud.zilliz.com`.
 
-    1. If so, copy the **Endpoint ID** and paste it back into the Zilliz Cloud console. 
+    1. If so, copy the **Endpoint ID** and paste it back into the Zilliz Cloud console.
 
         ![BUejbgXWJoXi5jxDmZnc7Ogdnah](https://zdoc-images.s3.us-west-2.amazonaws.com/buejbgxwjoxi5jxdmznc7ogdnah.png "BUejbgXWJoXi5jxDmZnc7Ogdnah")
 
@@ -304,4 +303,3 @@ The VPC endpoint created in this section is used to set up an AWS PrivateLink. O
 Once you have completed the above procedures on AWS, go back to Zilliz Cloud, enter the VPC ID, the subnet IDs, the security group ID, and the optional VPC endpoint ID in **Network settings**, and click **Next** to view the summary of the entire project deployment process. If everything is configured as expected, click **Deploy** to start the process.
 
 ![VDXYbAfS2oQ04YxcMs0cEETbn2c](https://zdoc-images.s3.us-west-2.amazonaws.com/vdxybafs2oq04yxcms0ceetbn2c.png "VDXYbAfS2oQ04YxcMs0cEETbn2c")
-

@@ -1,25 +1,23 @@
 ---
 title: "Create a Cross-Account Service Account | BYOC"
 slug: /create-cross-account-sa
-sidebar_label: "Create a Cross-Account Service Account"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page describes how to create and configure a cross-account service account for Zilliz Cloud to bootstrap your project data plane. This service account grants Zilliz Cloud the necessary permissions to manage VPC resources on your behalf. | BYOC"
 type: origin
-token: GeaswUCLVi04xQkLl4vc7cbdnVh
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-create-cross-account-sa
+sidebar_label: "Create a Cross-Account Service Account"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cross-account-sa/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Create a Cross-Account Service Account
@@ -140,23 +138,23 @@ The steps for creating a service account are as follows:
     <Admonition type="info" title="Notes">
 
     You need to replace the three placeholders in the above expression with actual values:
-    
+
     - `PROJECT_ID`
-    
+
         This should be your GCP project ID.
-    
+
     - `REGION`
-    
+
         This should be the cloud region of your BYOC project.
-    
+
     - `CLUSTER_NAME`
-    
-        This should be the name of the GKE cluster that Zilliz Cloud will create on your behalf. 
-    
+
+        This should be the name of the GKE cluster that Zilliz Cloud will create on your behalf.
+
         Note that Google Cloud will add a prefix `gke-` in front of your cluster name. Therefore, you should keep the `gke-` prefix in the condition, and just replace `CLUSTER_NAME` with the actual name.
-    
-    - `YOUR_BUCKET_NAME` 
-    
+
+    - `YOUR_BUCKET_NAME`
+
         This should be the name of the bucket created in the previous step.
 
     </Admonition>
@@ -186,7 +184,7 @@ Follow the steps below to grant the cross-account service account access to thes
     <Admonition type="info" title="Notes">
 
     A GCP project has a project ID and a project number: A project ID is a string you have entered when you create the project on the GCP console, while a project number is a string that GCP allocates to the project upon its creation.
-    
+
     You need to replace `PROJECT_NUMBER` with your own GCP project number.
 
     </Admonition>

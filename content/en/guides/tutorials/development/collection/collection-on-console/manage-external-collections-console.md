@@ -1,25 +1,23 @@
 ---
 title: "Manage External Collections (Console) | Cloud"
 slug: /manage-external-collections-console
-sidebar_label: "Manage External Collections (Console)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page covers how to manage an external collection via the Zilliz Cloud web console. | Cloud"
 type: origin
-token: W04nwxHqNiqyrykxMZOcu4ianle
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-manage-external-collections-console
+sidebar_label: "Manage External Collections (Console)"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-external-collections-console/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage External Collections (Console)
@@ -44,6 +42,7 @@ Before you start, ensure you have created an [external volume](./external-volume
 
 </Procedures>
 
+
 <Admonition type="info" title="Notes">
 
 - External collections created in a Lake-Search database do not support dropping indexes.
@@ -53,6 +52,8 @@ Before you start, ensure you have created an [external volume](./external-volume
 - Creating an external collection from a collection on another dedicated cluster (the `milvus://` source) is currently available through SDKs and the RESTful API only — the console does not support this source type.
 
 </Admonition>
+
+
 
 ## Refresh data\{#refresh-data}
 

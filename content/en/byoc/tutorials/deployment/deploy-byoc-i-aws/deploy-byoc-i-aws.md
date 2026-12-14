@@ -1,24 +1,24 @@
 ---
 title: "Deploy BYOC-I on AWS | BYOC"
 slug: /deploy-byoc-i-aws
-sidebar_label: "Deploy BYOC-I on AWS"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page explains how to deploy a Bring-Your-Own-Cloud (BYOC) data plane with a BYOC agent in your AWS Virtual Private Cloud (VPC). | BYOC"
 type: origin
-token: D1E4wLr5xiuHoFkJgblcHZ1FnLb
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-deploy-byoc-i-aws
+sidebar_label: "Deploy BYOC-I on AWS"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/deploy-byoc-i-aws/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
+import DocCardList from '@theme/DocCardList';
 
 # Deploy BYOC-I on AWS
 
@@ -28,13 +28,13 @@ This page explains how to deploy a Bring-Your-Own-Cloud (BYOC) data plane with a
 
 - Zilliz BYOC is currently available in **General Availability**. For access and implementation details, please contact [Zilliz Cloud support](https://zilliz.com/contact-sales).
 
-- This guide demonstrates how to create the necessary resources on the AWS console step-by-step. If you prefer to use a Terraform script to provision the infrastructure,  see [Terraform Provider](./terraform-provider). 
+- This guide demonstrates how to create the necessary resources on the AWS console step-by-step. If you prefer to use a Terraform script to provision the infrastructure,  see [Terraform Provider](./terraform-provider).
 
 </Admonition>
 
 ## Prerequisites\{#prerequisites}
 
-Ensure that 
+Ensure that
 
 - You are the owner of a BYOC-I organization.
 
@@ -104,7 +104,7 @@ The following table lists the AWS cloud regions the Zilliz Cloud BYOC solution s
 
 ### Step 1: Prepare the deployment environment\{#step-1-prepare-the-deployment-environment}
 
-A deployment environment is a local machine, a virtual machine (VM), or a CI/CD pipeline configured to run the Terraform configuration files and deploy the data plane of your BYOC-I project. In this step, you need to 
+A deployment environment is a local machine, a virtual machine (VM), or a CI/CD pipeline configured to run the Terraform configuration files and deploy the data plane of your BYOC-I project. In this step, you need to
 
 - **Configure AWS credentials (AWS profile or access key).**
 
@@ -128,7 +128,7 @@ The project is created at the end of this step, and you will be redirected to th
 
 1. Set **Data Plane Name** and **Cloud Region**, and click **Next**.
 
-    Click **Cancel** to stop deploying the data plane. However, the project created above is still available. You can start deploying a data plane in the project at any time and add multiple data planes to a project. 
+    Click **Cancel** to stop deploying the data plane. However, the project created above is still available. You can start deploying a data plane in the project at any time and add multiple data planes to a project.
 
     ![Lxi8wtMwmhRETHbRDqucLMx1nvb](https://zdoc-images.s3.us-west-2.amazonaws.com/Lxi8wtMwmhRETHbRDqucLMx1nvb.png)
 
@@ -138,7 +138,7 @@ The project is created at the end of this step, and you will be redirected to th
 
     ![WIjGwV6bvhzqk1ba4YecWQGonTh](https://zdoc-images.s3.us-west-2.amazonaws.com/WIjGwV6bvhzqk1ba4YecWQGonTh.png)
 
-1. Select an architecture type that matches your application in **Architecture**. 
+1. Select an architecture type that matches your application in **Architecture**.
 
     This determines the architecture type of the Zilliz BYOC image to use. Available options are **X86** and **ARM**.
 
@@ -146,9 +146,9 @@ The project is created at the end of this step, and you will be redirected to th
 
     1. Enable or disable **Auto-scaling** to allow Zilliz Cloud to automatically adjust the number of EC2 instances within a defined range based on your project workloads, ensuring efficient resource use.
 
-    1. Configure **Initial Project Size**. 
+    1. Configure **Initial Project Size**.
 
-        In a BYOC project, the query node, index services, Milvus components, and dependencies use different types of EC2 instances. You can set instance types and counts for these services and components individually. 
+        In a BYOC project, the query node, index services, Milvus components, and dependencies use different types of EC2 instances. You can set instance types and counts for these services and components individually.
 
         If **Auto-scaling** is disabled, simply specify the number of EC2 instances required for each project component in the corresponding **Count** field.
 
@@ -201,22 +201,22 @@ The project is created at the end of this step, and you will be redirected to th
            </tr>
         </table>
 
-        You can also customize the settings by selecting **Custom** in **Initial Project Size** and adjusting the EC2 instance types and counts for all data plane components. If your preferred EC2 instance types are not listed, please [contact Zilliz support](https://zilliz.com/contact) for further assistance. 
+        You can also customize the settings by selecting **Custom** in **Initial Project Size** and adjusting the EC2 instance types and counts for all data plane components. If your preferred EC2 instance types are not listed, please [contact Zilliz support](https://zilliz.com/contact) for further assistance.
 
     1. Determine whether to enable **Tiered Query Node**.
 
-        This option determines whether you can create tiered-storage clusters. Once you select this option, you can set the instance type and count for the tiered query nodes. 
+        This option determines whether you can create tiered-storage clusters. Once you select this option, you can set the instance type and count for the tiered query nodes.
 
         ![FKDsbxbUuoEqMJxniZGcSZMQnb3](https://zdoc-images.s3.us-west-2.amazonaws.com/fkdsbxbuuoeqmjxnizgcszmqnb3.png "FKDsbxbUuoEqMJxniZGcSZMQnb3")
 
         <Admonition type="info" title="Notes">
 
         - Your choice in **Project Size** does not affect the settings in **Tiered Storage Node**.
-        
+
         - If **Auto-scaling** is disabled, the sum of the **Default Query Node** count and the **Tiered Query Node** count should be a positive integer.
-        
+
         - If **Auto-scaling** is enabled, the sum of the **Min** values of both the **Default Query Node** and the **Tiered Query Node** should be a positive integer.
-        
+
         - For clusters created before Tiered Storage becomes available for BYOC, you can manually enable Tiered Storage. For details, refer to  [Enable Tiered Storage for Exisiting Clusters](./enable-tiered-storage-aws).
 
         </Admonition>
@@ -241,7 +241,7 @@ Once you have deployed the project's data plane and created clusters, you can co
 
 ### Data planes with an Undeploy tag\{#data-planes-with-an-undeploy-tag}
 
-If the status tag on the right corner of a project card reads **Undeploy**, you can always click the **Deploy Data Plane** button on the project card to reopen it. To rename or delete the project, click the **...** button in the project card and select **Rename** or **Delete** from the drop-down menu.  
+If the status tag on the right corner of a project card reads **Undeploy**, you can always click the **Deploy Data Plane** button on the project card to reopen it. To rename or delete the project, click the **...** button in the project card and select **Rename** or **Delete** from the drop-down menu.
 
 ### Data planes with a Deploying tag\{#data-planes-with-a-deploying-tag}
 
@@ -345,6 +345,5 @@ In this section, you will find all the key permissions required to deploy BYOC-I
 
 
 
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

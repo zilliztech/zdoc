@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "6895a03a846c4add8049cd425a5fabfc2e04740a",
-  "dev_baseline_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_baseline_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
   "cache_eligible": true,
   "pages": [
     {
@@ -18,7 +18,1219 @@
           "sha256": "4928a3bad3778936f7d6026b65f4e41c63dbe06a10294147d7bb1e00b311db87"
         }
       ],
-      "inputs_sha256": "7f9394b5d610f6a4beee0373da7e847b65935fd535054d8ab7926412e8e6464b"
+      "inputs_sha256": "7df0c21f2cfe80e611a193767b1758873630f155d23a7acf0d50d6d2a5e1bcd5"
+    },
+    {
+      "page_url": "tutorials/architecture/best-practices/environment-isolation",
+      "page": "environment-isolation",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/environment-isolation.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/architecture/best-practices/environment-isolation.md",
+          "sha256": "56294cfd224ea6d885cf5c2aaff2e4d24048e50b8e5435908940e71609fc5d7d"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/architecture/best-practices/environment-isolation.md",
+          "sha256": "1afebbb4676f43ffa46d7559a9ec9e717f3178390033635ac07843cebd7c71ed"
+        }
+      ],
+      "inputs_sha256": "4af55e8fa7d5f6bb8cc8051e1510162dfb3639d1a15b0120a2d2b598292d4dcb"
+    },
+    {
+      "page_url": "tutorials/architecture/best-practices/multi-stage-reranking",
+      "page": "multi-stage-reranking",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/multi-stage-reranking.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/architecture/best-practices/multi-stage-reranking.md",
+          "sha256": "e8fafbe2ddcbb2b1aba8566a1918c5a77d7290ad0a0e45b7313f96c1a41797d3"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/architecture/best-practices/multi-stage-reranking.md",
+          "sha256": "29b6c9945321b16cdb669ea28f293356f5288a13f681ab2fd79b688b18d3cad5"
+        }
+      ],
+      "inputs_sha256": "2be42d6f78399dcb13a4495b28e85c761cc3f2e5c0538fbab37aca8dbad58f24"
+    },
+    {
+      "page_url": "tutorials/architecture/best-practices/perf-benchmark-vectordb",
+      "page": "perf-benchmark-vectordb",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/perf-benchmark-vectordb.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/architecture/best-practices/perf-benchmark-vectordb.md",
+          "sha256": "9770aae251955db607d7fa42d0746a3343e38a9142b4b1e9b51f6a8903113577"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/architecture/best-practices/perf-benchmark-vectordb.md",
+          "sha256": "08d73ca41e549cce1c9b40869fc662c9a003a981cbe3bd28ee999e8ad2e980ae"
+        }
+      ],
+      "inputs_sha256": "3fb04e710c3b264a79055d795fccd4061964882bc721c6b7323f4beddb7d9edb"
+    },
+    {
+      "page_url": "tutorials/architecture/data-resilience",
+      "page": "data-resilience",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/data-resilience.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/architecture/data-resilience.md",
+          "sha256": "de04829955432353f566dc31142990e0d5f42457637ff0dc01a3d6457ff463ff"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/architecture/data-resilience.md",
+          "sha256": "281b1baf4a05f86062a3ec35e2208fa80c1b7daac161ae898441fd702095c782"
+        }
+      ],
+      "inputs_sha256": "a0735abf81cc117e4d30ffb70e8b74fed2918eebb326b6eb25ef961613e488f4"
+    },
+    {
+      "page_url": "tutorials/architecture/data-security",
+      "page": "data-security",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/data-security.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/architecture/data-security.md",
+          "sha256": "ff1f287b5d85213963a66465929a97651f2ecfb4ea604de4667922da25b0a4e4"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/architecture/data-security.md",
+          "sha256": "de639d7647e754340a4d90a50d8d8f6077f3ea17fe75a4c6c046d2743d680112"
+        }
+      ],
+      "inputs_sha256": "14a6d95e75770e67fdb4f22cab5b7c834aa3f2021b64bca71259447367bda42b"
+    },
+    {
+      "page_url": "tutorials/client-libraries/install-sdks",
+      "page": "install-sdks",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/install-sdks.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/client-libraries/install-sdks.md",
+          "sha256": "b8a9a6d6752cbaf50fa032220e0b4b5213aaa8c91926dedb1ed5f3e00c6f3470"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/client-libraries/install-sdks.md",
+          "sha256": "51a4109f4bb64ac419594f1ed5d175177e80bf34c3ff7e26ddb2bc3f86ec84cd"
+        }
+      ],
+      "inputs_sha256": "b9f2d0c1b268aead7990310c4764358f46ff2310d05e59d1c2ac1ee052486390"
+    },
+    {
+      "page_url": "tutorials/deployment/byoc-intro",
+      "page": "byoc-intro",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/byoc-intro.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/byoc-intro.md",
+          "sha256": "e8b27a494af2032e1db272b2818acd28f3f099f9b8295826f135984fd66e14d2"
+        }
+      ],
+      "inputs_sha256": "9ec527302f62f2064ca17977020832d67c89c8ed4229be62a69d896e673f03f8"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/configure-vpc",
+      "page": "configure-vpc",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-vpc.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/configure-vpc.md",
+          "sha256": "59f4c8e4e86920b7ffc8488a6ca95f0e858fedba60fe36a516b2bd8637398cb6"
+        }
+      ],
+      "inputs_sha256": "758a60776497a43a181f6eb240700e0da80c58e897a5b1d3701990b4c56cec3d"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/create-bucket-and-role",
+      "page": "create-bucket-and-role",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/create-bucket-and-role.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/create-bucket-and-role.md",
+          "sha256": "5ef5180ff118578bac744b81bf395e837584aa4d32e959118fab9ab98c060ed8"
+        }
+      ],
+      "inputs_sha256": "dba7c9411046dd52f8c3a875595391ac5c3258fb4c83031a610604485a2af8fa"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/create-cross-account-role",
+      "page": "create-cross-account-role",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/create-cross-account-role.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/create-cross-account-role.md",
+          "sha256": "7b4e8225a9fa9d1a0c25b0e1b8a0edd17b0616ea302bd1b48721c444b247ab3a"
+        }
+      ],
+      "inputs_sha256": "cdb94694b30d74419ba1f37146675a58362fbc439f8236712857bf9259893d7f"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/create-eks-role",
+      "page": "create-eks-role",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/create-eks-role.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/create-eks-role.md",
+          "sha256": "ec34449e823857b20931330d098d97da4cca6cda238c3fc08d0d9ab58af554c6"
+        }
+      ],
+      "inputs_sha256": "321d4860749e1a5402605ef3dc23d0fea6eb56d3dc5fe118e8d4586576452722"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/deploy-byoc-aws",
+      "page": "deploy-byoc-aws",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-aws.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/deploy-byoc-aws.md",
+          "sha256": "2d9baa38bac265849254a38e2c1cbff26e50d18057a11d874ad37a74a1f81236"
+        }
+      ],
+      "inputs_sha256": "7717b288c3aaf7a7186859716e6a32ec49e5a0f595c9cdf43e49ca8c2da5bb88"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/enable-tiered-storage-aws",
+      "page": "enable-tiered-storage-aws",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/enable-tiered-storage-aws.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/enable-tiered-storage-aws.md",
+          "sha256": "3e9fc134deb3e08918078cf4dc8e871508aecc6da3439a1903aff07402efdbb9"
+        }
+      ],
+      "inputs_sha256": "a57e5fd613cd7c837b5519728eb709d79786c6ca38f02c27ab0530c90d76f286"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/permissions-in-roles",
+      "page": "permissions-in-roles",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/permissions-in-roles.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/permissions-in-roles.md",
+          "sha256": "272c0cfdaaa791fd0cb7be7f2699ce8c0a554cf33bf36d70db46add6f4ffbab7"
+        }
+      ],
+      "inputs_sha256": "57af12205472549f4ec9e17ad0e30b0faf30dfe54717107c9566bdbb6cdfef20"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/configure-vpc-gcp",
+      "page": "configure-vpc-gcp",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-vpc-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/configure-vpc-gcp.md",
+          "sha256": "293bd854954cc72af095f38280ea1c3fd7cbeafcb7d8f6ed08595323fa36ca7b"
+        }
+      ],
+      "inputs_sha256": "17a0bb442f344338182270f85cde5e966d825caf4f296ed13222893b4d4e8abc"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/create-bucket-and-service-account",
+      "page": "create-bucket-and-service-account",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/create-bucket-and-service-account.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/create-bucket-and-service-account.md",
+          "sha256": "09767a9b70a2ccd73ea16ff9a243d96a7da459f2d7bee26482ad37f6846ad68d"
+        }
+      ],
+      "inputs_sha256": "f31c983490d2c05d492f9b75c482ebe4dae75490e705808dcd059ccbb19b7789"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/create-cross-account-sa",
+      "page": "create-cross-account-sa",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/create-cross-account-sa.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/create-cross-account-sa.md",
+          "sha256": "571294c9b686db360c27f5f64fe72d793adacf1570d0ca0449d79ee607888596"
+        }
+      ],
+      "inputs_sha256": "8d03c3f8cf2839e56ffb26545b7a7187123c3bceb1bf72a4e4353620279222b2"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/create-gke-service-account",
+      "page": "create-gke-service-account",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/create-gke-service-account.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/create-gke-service-account.md",
+          "sha256": "7fb9b38b5cc6a14374f55bfaa2659bfda8e09c6d634585b30475a4a6c18d2c67"
+        }
+      ],
+      "inputs_sha256": "a5252e348c8395fab5686e97dbb0ad421bba8f991852386ad36da1ea2c8031e4"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/deploy-byoc-gcp",
+      "page": "deploy-byoc-gcp",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/deploy-byoc-gcp.md",
+          "sha256": "3de85b41fe90ec13e490cead0802af7729f5e69f169bba5143217b514ef412f6"
+        }
+      ],
+      "inputs_sha256": "7a638be7a8d23d52ea1aae1177ef4ab8596478160f72d2faf8dd6fbdca4ef9d1"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/required-api-services-gcp",
+      "page": "required-api-services-gcp",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/required-api-services-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/required-api-services-gcp.md",
+          "sha256": "5e4c3fd61febe919f7b204a8944f355f625f16deb08fd785fd73ca5e01e8cfe2"
+        }
+      ],
+      "inputs_sha256": "1846b6e55fe8b8d08176bb8425d7851db0faf8005a73fbd31020add13cb9d0e3"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/required-permissions-gcp",
+      "page": "required-permissions-gcp",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/required-permissions-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/required-permissions-gcp.md",
+          "sha256": "a0dde4d9ce69ff60cfeeb6fcd9332df53d7c609936dbfa2a30d97f685729aaca"
+        }
+      ],
+      "inputs_sha256": "c4629fd538281025e5f7c0330cc6e50d946f574773052e5eea2d788a88078d54"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-i-aws/deploy-byoc-i-aws",
+      "page": "deploy-byoc-i-aws",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-i-aws.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-i-aws/deploy-byoc-i-aws.md",
+          "sha256": "62194492ec58a23d76e28e4d5d30f1fe9f4e2831539e6e13d98f410cb217e934"
+        }
+      ],
+      "inputs_sha256": "d001beddff05367d4fe75867d43467f980f010ea646ee24669ddf452138be7f9"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-i-aws/remove-aws-byoc-i-project",
+      "page": "remove-aws-byoc-i-project",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/remove-aws-byoc-i-project.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-i-aws/remove-aws-byoc-i-project.md",
+          "sha256": "cf4358fcb5265ae02489c5b27266f6a04e638e3254b31b8fb46a3d0c91448f4a"
+        }
+      ],
+      "inputs_sha256": "326989129dd00c0ef4cef40c4cbfb6cf508c7d0e70f6e69989b833cfdb3cbc27"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure",
+      "page": "deploy-byoc-i-azure",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-i-azure.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure.md",
+          "sha256": "b3c86b9b9f21c83107992c15bd210cd665bee3bbfdca926f674ff26864a9490a"
+        }
+      ],
+      "inputs_sha256": "e6bffa601546425238b9b9b07fd1bf87493841aba6275447f261ccd6a52478c1"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure",
+      "page": "use-custom-bucket-azure",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/use-custom-bucket-azure.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure.md",
+          "sha256": "3579db4708a0aaed076859800b5cb20bb08560dd0c1abc7fe8043d17acb6b28e"
+        }
+      ],
+      "inputs_sha256": "daf59fdbc12664205da34b43ad30b4b7d4b2ceb426817173014f2936f9953a42"
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-i-gcp",
+      "page": "deploy-byoc-i-gcp",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-i-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/deploy-byoc-i-gcp.md",
+          "sha256": "f68222242259db2ae5112897d9fc7bfec1b06584fea7538a84155a14de242856"
+        }
+      ],
+      "inputs_sha256": "228c9eab2a1dcd1b3d1f153001c5ba40d17a1dc2d6142570f2cb28a431d683c0"
+    },
+    {
+      "page_url": "tutorials/deployment/license-usage",
+      "page": "license-usage",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/license-usage.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/license-usage.md",
+          "sha256": "599dc901f21eaa356e5880e71ed2ce2e193f32e550686d909b3ab6c61e035cfd"
+        }
+      ],
+      "inputs_sha256": "d924d400c246da743178764fd5254eba9a7bc8e0a5d5eb701f2490a21c57b9de"
+    },
+    {
+      "page_url": "tutorials/deployment/prepare-for-cluster-connection",
+      "page": "prepare-for-cluster-connection",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/prepare-for-cluster-connection.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/prepare-for-cluster-connection.md",
+          "sha256": "2b251ece6c995272776420291300dc2719a7cc9069953db6ced1096ac49d9753"
+        }
+      ],
+      "inputs_sha256": "432b3fd7cfbd80d5380d6c7cf1672fb97e982322edcaea65d9bf089ed1fa1324"
+    },
+    {
+      "page_url": "tutorials/deployment/shared-responsibilities",
+      "page": "shared-responsibilities",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/shared-responsibilities.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/deployment/shared-responsibilities.md",
+          "sha256": "09e1b52607b7a06f4aa7b443172db9f8b840c28609e16089186edb3a11dc2a03"
+        }
+      ],
+      "inputs_sha256": "a10563797a0ca3aa450e12f89e52b4f6d5d47cc06ed710cec4d4548720906fa6"
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/anomaly-detection",
+      "page": "anomaly-detection",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/anomaly-detection.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/batch-jobs/anomaly-detection.md",
+          "sha256": "1885e49f6df7cddaeb84e000fb9f7293db5c895ab134a4db8cfc679290d96ecb"
+        }
+      ],
+      "inputs_sha256": "d6d8424fa33f5069840697bc616548a5c92d6da088b489cf9f95677466ee7804"
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/batch-jobs",
+      "page": "batch-jobs",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/batch-jobs.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/batch-jobs/batch-jobs.md",
+          "sha256": "b34a24a2883e4c4ea9e2db21e20e06a9529b5c5ba345d571d4a4ff2ac1426cef"
+        }
+      ],
+      "inputs_sha256": "6884fc6697e7b976781733c4b7cd153c56c4470764dbdcf4a3f08c15c53954db"
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/data-backfill",
+      "page": "data-backfill",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/data-backfill.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/batch-jobs/data-backfill.md",
+          "sha256": "9d486e6a4c36bc02ad1ab1f1afb7b6a5b1f4398b440ac341e110da7f14fcad8c"
+        }
+      ],
+      "inputs_sha256": "23cf6bc38fa8db548a3de8700ad3c5ed2c0d9b74b14381e715148ae21052bf73"
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/k-means-clustering",
+      "page": "k-means-clustering",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/k-means-clustering.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/batch-jobs/k-means-clustering.md",
+          "sha256": "7823e96665ab40d753530a2952e60aed28bbd3d8769e15dcb2baa457f506e593"
+        }
+      ],
+      "inputs_sha256": "7cc555b8d041b64f146828a71f0055f8b59c67040e62542e5d2625de15cc2e4c"
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/manage-batch-jobs",
+      "page": "manage-batch-jobs",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-batch-jobs.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/batch-jobs/manage-batch-jobs.md",
+          "sha256": "b50488bb357ed52155ce6dcbac18f30147511539ac002f4e259d04c995f37004"
+        }
+      ],
+      "inputs_sha256": "5d5deeedb78d6a812305366d4b024917fb797510e2a18891516fcdb4c372c649"
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/primary-key-dedup",
+      "page": "primary-key-dedup",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/primary-key-dedup.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/batch-jobs/primary-key-dedup.md",
+          "sha256": "59fe132f19521ce61603b672224c7e143634435bbdb2c53e95c5c36075b36cc3"
+        }
+      ],
+      "inputs_sha256": "786488a8990217569e7bc2b51746600402a8db01c20a47dc03f0fae3a2b8e1db"
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/vector-similarity-dedup",
+      "page": "vector-similarity-dedup",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/vector-similarity-dedup.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/batch-jobs/vector-similarity-dedup.md",
+          "sha256": "31683d73c5cff398a5c40f6255da1d29dfbb19d82344088fa7331527bc632738"
+        }
+      ],
+      "inputs_sha256": "9e712f41c8d2f4041514fb15ac230c4bd55b3af061ff136d1047f283467c2e02"
+    },
+    {
+      "page_url": "tutorials/development/collection/collection-on-console/manage-collections-console",
+      "page": "manage-collections-console",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-collections-console.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/collection/collection-on-console/manage-collections-console.md",
+          "sha256": "1dd90520e1a569d8233649f96275ad746c07ee652f00bfd55676357af8329846"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/collection/collection-on-console/manage-collections-console.md",
+          "sha256": "5c22e18aac8d81e5358791f2850f7597ca9cc027992d94c37dd7bad37605c882"
+        }
+      ],
+      "inputs_sha256": "ec67bdcd2af288e2154728a97cd9e88a4cf40a99bd9a43249b53e98d52cee524"
+    },
+    {
+      "page_url": "tutorials/development/collection/collection-on-console/manage-external-collections-console",
+      "page": "manage-external-collections-console",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-external-collections-console.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/collection/collection-on-console/manage-external-collections-console.md",
+          "sha256": "c1734011482d13c28a276c25cfc9ec07ea69490e86c0b172fd5e81e88ec18fcc"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/collection/collection-on-console/manage-external-collections-console.md",
+          "sha256": "fc929c126b091d761c7e058b282f5047d4f9d5e7390bc7db4e368bab3ee61aed"
+        }
+      ],
+      "inputs_sha256": "ba66772649f239a55cf51474bcafc23840d3adb785595eab1f44d13c230bdfe6"
+    },
+    {
+      "page_url": "tutorials/development/collection/external-collection/external-collection-limits",
+      "page": "external-collection-limits",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/external-collection-limits.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md",
+          "sha256": "8eac282832f145ee10ff5ef6718285f946d30cc1f63219b6f22a5d5bef810005"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/collection/external-collection/external-collection-limits.md",
+          "sha256": "65324ed707e915c95da7285c747e6f4f386d19b59558d9d20e81ae361c8f534d"
+        }
+      ],
+      "inputs_sha256": "52b183fe9494c465c5dce71aa86b244895191e8cc6c2fd99aeedd6d4280344ac"
+    },
+    {
+      "page_url": "tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source",
+      "page": "use-collection-from-a-dedicated-cluster-as-data-source",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/use-collection-from-a-dedicated-cluster-as-data-source.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source.md",
+          "sha256": "5d3f25dce261980f29d4e92ef1a9bcbcbeb3567201af6971029cfb12e69f6df0"
+        }
+      ],
+      "inputs_sha256": "a6e9c559f9e17481bb632fc1d1aedb72e920aabf6df1008478b246f4e3a262c3"
+    },
+    {
+      "page_url": "tutorials/development/collection/truncate-collection",
+      "page": "truncate-collection",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/truncate-collection.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/collection/truncate-collection.md",
+          "sha256": "d32c64e73fd7c5a43645390661be4edf493d2561a5b981ecde8cea0a90b991ba"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/collection/truncate-collection.md",
+          "sha256": "3093e52f25526b0fcd07935ef05f382fde0a6c8eb991c150bf527d8746b52eaf"
+        }
+      ],
+      "inputs_sha256": "c169c995a253dac14b6132fc1aeaf63861e25e96180f4346c9e83078e474fa8b"
+    },
+    {
+      "page_url": "tutorials/development/collection/use-large-topk",
+      "page": "use-large-topk",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/use-large-topk.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/collection/use-large-topk.md",
+          "sha256": "abf074ac49de7312939131e17748071e2886ec50bb3880a43957cf83062e3b73"
+        }
+      ],
+      "inputs_sha256": "eda8c13e3e20a633875bc8e77dfdb1143ed1be72626a28becd3ddaccf27b52dc"
+    },
+    {
+      "page_url": "tutorials/development/connect-to-serving-cluster",
+      "page": "connect-to-serving-cluster",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/connect-to-serving-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/connect-to-serving-cluster.md",
+          "sha256": "520886c760ebef8f86ea611ca8f365b9d3164d4643a774b25aec1c97fc2771cb"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/connect-to-serving-cluster.md",
+          "sha256": "0cd8d99da0363783b8c0b40b164a0ea9a8453aa4fbd29f66f46758165bc4e831"
+        }
+      ],
+      "inputs_sha256": "deb09c39d1731b3030b33911dd3d7f7b65d0626aabfb0560b8dbf0c14072a959"
+    },
+    {
+      "page_url": "tutorials/development/data-export/export-data-iterators",
+      "page": "export-data-iterators",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/export-data-iterators.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-export/export-data-iterators.md",
+          "sha256": "345bbf11e3e3e7a68adbc05aaa1497962ae03ab4806c731bfe9799aa6aac9fa4"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-export/export-data-iterators.md",
+          "sha256": "caf035773e21008321a7776b0a6033813434bf82b9517dcaad5e38b6e8069bb0"
+        }
+      ],
+      "inputs_sha256": "2b9d495c38c5c3d1a5719d15986f2f0a808636bea566cf97b44b3e3982948779"
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-format-options",
+      "page": "data-import-format-options",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-format-options.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-format-options.md",
+          "sha256": "5a76418477136fb045ff1d64003d8ca8113e4cd40713eb2b4ba2b5f7dddb74c4"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-format-options.md",
+          "sha256": "8f2a6b3613c70c8d559902835e55a4670a3211e3a7d22c6f35661dcaea1463ee"
+        }
+      ],
+      "inputs_sha256": "8c2b1bfc858ac163f85aa0636674d49ea00e9cc93a872e8c2ef8c7afac459cf7"
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-json",
+      "page": "data-import-json",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-json.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-json.md",
+          "sha256": "3e6ac3440565d7261bf8551782709ef2928d0870f60ed6b0314064f0f50cadc6"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-json.md",
+          "sha256": "c02788d6d65625c96e4374326fe9edcc159df321e7d2f554e6825ed8668d274f"
+        }
+      ],
+      "inputs_sha256": "f708b0bc56f97793025814cc2263181a869b4ac3116fdf07077dcd105fb38891"
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-numpy",
+      "page": "data-import-numpy",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-numpy.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
+          "sha256": "58ef975de5ab73c58b994c5873cbe65bece288f381de65397597423c207b4420"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
+          "sha256": "53c535bbe96fd259c9d16661d90add427162e8c33a93c1da1914006e42a10046"
+        }
+      ],
+      "inputs_sha256": "02b349a4f8bba09ca9de8db3845f34f9c70cff9f61b349f613d76e4bab2d5760"
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-parquet",
+      "page": "data-import-parquet",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-parquet.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-parquet.md",
+          "sha256": "399bda488c2f06777da3150fd46f79317f9a5358a3b8d5cc1b17acdddde3f1f8"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-parquet.md",
+          "sha256": "93ff3e98b29ddd9a59339fc851e63c4481a7b08bce2d4bf93c068745847072d2"
+        }
+      ],
+      "inputs_sha256": "5a23674fdf9860d1e96dce2e5b95df0a982f721516ad07b7d04ce81d07b8208a"
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-storage-options",
+      "page": "data-import-storage-options",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-storage-options.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-import/data-import-storage-options.md",
+          "sha256": "b8d5b52621c9f2e560d92048842df4dba325554c3da8746f2d7244fdcfad56b4"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-import/data-import-storage-options.md",
+          "sha256": "e52245c221ca6dc181a5e70a013e4721ddcdffa3f0a2387046060c4671d23b2a"
+        }
+      ],
+      "inputs_sha256": "cd3a2a73dec99fb46d1544f17a9c64201849574815089a277b6766d752a7be7f"
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-zero-to-hero",
+      "page": "data-import-zero-to-hero",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-zero-to-hero.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-import/data-import-zero-to-hero.md",
+          "sha256": "a62a34419997fb44aebbd331b1522f690c422ec04029efcd9266afe265491db6"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-import/data-import-zero-to-hero.md",
+          "sha256": "f217732ab23328dcecd7107f45cecabc71189e883ade8948b5367e6e567cb785"
+        }
+      ],
+      "inputs_sha256": "e9cdc5aecacf373be7c81254fc7e28391868ee0b313965303192bc140b56cf84"
+    },
+    {
+      "page_url": "tutorials/development/data-import/import-data/import-data",
+      "page": "import-data",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/import-data.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-import/import-data/import-data.md",
+          "sha256": "fa23d4ac9257020074e8b41c7737aba414f4d8709a25254e96f94ad15b8ac372"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-import/import-data/import-data.md",
+          "sha256": "eca8e061710cfe904e3d3232ede27db98de4db9894157b390793480505775be4"
+        }
+      ],
+      "inputs_sha256": "639bb3ba9fb7abf79e8b0ac9e09cce44093da249f15e24061191c66a284e2f41"
+    },
+    {
+      "page_url": "tutorials/development/data-import/import-data/import-data-on-web-ui",
+      "page": "import-data-on-web-ui",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/import-data-on-web-ui.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
+          "sha256": "4f546cc33ea785fc2d9ad00cc26a1d38c67927536de7164c613e60b3090fec7c"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
+          "sha256": "e4da0137cd9bb497c4f1164c48414dff0a65a48a3a72befc58f4f020ba1027b5"
+        }
+      ],
+      "inputs_sha256": "6c1b7c6c191428734e86e95d62955c835128bb20541418bde473aa2668d1d7de"
+    },
+    {
+      "page_url": "tutorials/development/data-import/import-data/import-data-via-restful-api",
+      "page": "import-data-via-restful-api",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/import-data-via-restful-api.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
+          "sha256": "5fa177e5158c96fe24f778c99610e6899d6746c18106cee6b9a05323d0d94e29"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
+          "sha256": "0e9db6529eaf2503dbc742fe598cef59df20b4b8ad71bfd91356a19ad0ac1e34"
+        }
+      ],
+      "inputs_sha256": "a39dd61b79e798864f59b28e3b328eabe4b3ecd6d769b9cd99c7e0fadd0e3905"
+    },
+    {
+      "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
+      "page": "import-data-via-sdks",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/import-data-via-sdks.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
+          "sha256": "6a85c203c895eefd545817a98a71b728fcec151e43470b87de6f102c5a9514da"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-import/import-data/import-data-via-sdks.md",
+          "sha256": "9707de52b2788c1c6f572791ce955929b2e72f9a3747a3a105c676470445b293"
+        }
+      ],
+      "inputs_sha256": "5e200c5b2e2ab3feaaa82e21a307f8069b2f280cd869432cf80a13c0cb7f9f6e"
+    },
+    {
+      "page_url": "tutorials/development/data-import/prepare-data-import/prepare-data-import",
+      "page": "prepare-data-import",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/prepare-data-import.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/data-import/prepare-data-import/prepare-data-import.md",
+          "sha256": "200f72df99a02dea5158b810ca8032bd3998037f6bb31a5d76f4ccfb3a997dc2"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/data-import/prepare-data-import/prepare-data-import.md",
+          "sha256": "56f32ade201e6fb2e1fb160b9600692e3c7e900ea2a78e8ee953ac9a4d8a034f"
+        }
+      ],
+      "inputs_sha256": "0b87f90e67f5c754918004162771eab5708c1c888031c7cb1846c22a1a09d56a"
+    },
+    {
+      "page_url": "tutorials/development/database/database-concept",
+      "page": "database-concept",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/database-concept.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/database/database-concept.md",
+          "sha256": "b71feb2eeaf4d55ebc356b080f5ccdedf358ceda4a3a54371c947b2c357a84ff"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/database/database-concept.md",
+          "sha256": "09ed8aca0513733af25c91d5cbcc3bf030ceba0a25b6990c55c9c776c54055b7"
+        }
+      ],
+      "inputs_sha256": "7e3a8ae4f51cf89a704128b4781d67fec5a40fe6e2d2be429655fdd37ab5d6d2"
+    },
+    {
+      "page_url": "tutorials/development/function/function-and-model-inference-overview",
+      "page": "function-and-model-inference-overview",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/function-and-model-inference-overview.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/function/function-and-model-inference-overview.md",
+          "sha256": "7b3c9b8246ba83afc9b1478581fbab7e01b7cd7a855bf113096c5cce9b63c4c9"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/function/function-and-model-inference-overview.md",
+          "sha256": "1565ad529c3189d536ab7c4150111d7f49fec9daaf66bf15d8fe30382cb7efb1"
+        }
+      ],
+      "inputs_sha256": "8eb76807cdea15114bfce29194b70eed6359736323a7939499a9d4ee3dcb71f9"
+    },
+    {
+      "page_url": "tutorials/development/index/autoindex-explained",
+      "page": "autoindex-explained",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/autoindex-explained.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/index/autoindex-explained.md",
+          "sha256": "5edb6a5136fd921d3eca49b48c66053af6cf3ff073ac31898c2caf06b09ff782"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/index/autoindex-explained.md",
+          "sha256": "4e3fd9220de97ec29338d94f2d01f55d24aaa8132b19839c560ab05a1cea0a2c"
+        }
+      ],
+      "inputs_sha256": "5d999ad9d1271d896abca3b242fd96ed1a866cb2c4aec465030b190554d16ddc"
+    },
+    {
+      "page_url": "tutorials/development/index/vector-index/tune-index-build-level",
+      "page": "tune-index-build-level",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/tune-index-build-level.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
+          "sha256": "4f76d5c73a2eb66f97dd7d58775a626b5f562f0f4159e41f2cbd4e1f7879dd64"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/index/vector-index/tune-index-build-level.md",
+          "sha256": "157a0a1e3a53b966ccbe923e60baa461a38b74c69a6f3401b9aadddfe3b959c8"
+        }
+      ],
+      "inputs_sha256": "878dc06eb9e4bf65a3defc84a30e7f662486367c262ef8de19840012d3542b2b"
+    },
+    {
+      "page_url": "tutorials/development/insert-and-delete/count-entities",
+      "page": "count-entities",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/count-entities.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/insert-and-delete/count-entities.md",
+          "sha256": "9479be4eb8a5860f43e948b63315ea8154f9be0a5c2f35a4a479653fdcfcafb7"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/insert-and-delete/count-entities.md",
+          "sha256": "726ac8811850ac3b0ed0912fd61ec76d739faee55fbaa5bd1b5d33d7cbd36552"
+        }
+      ],
+      "inputs_sha256": "47c70c507c52cca4d669e9af6a30f239ca948b0c56beb9fdb6695be96e4a7cba"
+    },
+    {
+      "page_url": "tutorials/development/schema/schema-best-practices/schema-best-practices",
+      "page": "schema-best-practices",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/schema-best-practices.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/schema/schema-best-practices/schema-best-practices.md",
+          "sha256": "996dcd5a9fe9ae28a53492d9e32457a61b4e9505463d348e4fceeb5f0d6774c8"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/schema/schema-best-practices/schema-best-practices.md",
+          "sha256": "7e39c7ddf11cac9eba5d3fa7ea31671e1b9e88f293c16ebe500b1b2316eaa6f7"
+        }
+      ],
+      "inputs_sha256": "af9c2b930ffa07677c2f91dc0d9004432b69abfa972e47fa470b2bb1d970e189"
+    },
+    {
+      "page_url": "tutorials/development/search-and-query/dql-sessions-external-collection",
+      "page": "dql-sessions-external-collection",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/dql-sessions-external-collection.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/search-and-query/dql-sessions-external-collection.md",
+          "sha256": "4c6648558425caf04720fd5866f95fa39ca241fc047b9be04f9fbcb9e5eb12af"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/search-and-query/dql-sessions-external-collection.md",
+          "sha256": "8f0f7a4fadb24f2ae28a57c18602b12a9bb4b9917b41a1600013e6b5fbcd8712"
+        }
+      ],
+      "inputs_sha256": "40392e3a575cd5c969a0d1623e95809c982cdaee94003c68aa8eb2fe11de2df6"
+    },
+    {
+      "page_url": "tutorials/development/search-and-query/tune-recall-rate",
+      "page": "tune-recall-rate",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/tune-recall-rate.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/search-and-query/tune-recall-rate.md",
+          "sha256": "4d7af33f29e6909f62ead07c842d299bd752b22522b5c5374ed3140198824ad5"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/search-and-query/tune-recall-rate.md",
+          "sha256": "07517eb405e28bc05710e859431b5e11bf5adb95ec03685975cdd5d6ce97fff9"
+        }
+      ],
+      "inputs_sha256": "09492560a1fb3841155cb31f1b9483b65c3eb7c189a9c58e08c972594504ea52"
+    },
+    {
+      "page_url": "tutorials/development/snapshots/manage-snapshots-console",
+      "page": "manage-snapshots-console",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-snapshots-console.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md",
+          "sha256": "b722a47e5be3fd90a99274d816b05326636a87b2ff394e10b53d37229cc894a4"
+        }
+      ],
+      "inputs_sha256": "b68a9e8b479b022985b5388cb5d8deb16a62eccdd42392d676ba3e395f149ec9"
+    },
+    {
+      "page_url": "tutorials/get-started/cloud-providers-and-regions",
+      "page": "cloud-providers-and-regions",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/cloud-providers-and-regions.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/cloud-providers-and-regions.md",
+          "sha256": "b0e2e114b0b2f6803bf93d15179d9a00081707e2a3aa5723b148aeb000d6e06b"
+        }
+      ],
+      "inputs_sha256": "8875ee9f6003d0a39cf2b1d27753cfaefbb5b44691825c6632f293db144f938b"
+    },
+    {
+      "page_url": "tutorials/get-started/cu-types-explained",
+      "page": "cu-types-explained",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/cu-types-explained.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/cu-types-explained.md",
+          "sha256": "efbe06ca297efdc22d760cda836757fc29b9f4e5b1f2da729e1b38066b838897"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/get-started/cu-types-explained.md",
+          "sha256": "a65e0ee4a86ddc05471f0144656b5eb33edbe852c59fa59a03a206943b86843c"
+        }
+      ],
+      "inputs_sha256": "546081017add2daf7481c26d34d76440293a7a01480590b0ebe6b94fdcbbe647"
+    },
+    {
+      "page_url": "tutorials/get-started/feature-availability",
+      "page": "feature-availability",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/feature-availability.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/feature-availability.md",
+          "sha256": "aad60a966f9a414f547313c4b998d6f8b61bb376822af54afe761fd7389af4ca"
+        }
+      ],
+      "inputs_sha256": "7c69747e57add2c787bec8dc4d62015789b67a9ce34f52ad912611d4a0644cce"
+    },
+    {
+      "page_url": "tutorials/get-started/quickstarts/cli-and-agent-integration-guide",
+      "page": "cli-and-agent-integration-guide",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/cli-and-agent-integration-guide.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
+          "sha256": "241ace75d1ee49d839dfb21a39c566212b3acc0ae21f493f70eeee35ca04faa7"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
+          "sha256": "7174e2b23ac33aab7350c0d0d1444d578e3f86409034aa5a5ac470f5251ef796"
+        }
+      ],
+      "inputs_sha256": "147af8d7c86fc7f425fba1031d7a1c2597b9fc49ed5cbcbb6989c033d59b7ac8"
+    },
+    {
+      "page_url": "tutorials/get-started/quickstarts/quick-start",
+      "page": "quick-start",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/quick-start.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start.md",
+          "sha256": "16012fe713913731d9c5d407032d9f773239d6f3af08613d8358faf6611e1b6e"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/get-started/quickstarts/quick-start.md",
+          "sha256": "cc8cf9c9c31297133097f158935e77baf4cbfc8ad223ac2b18cbd2ade516e293"
+        }
+      ],
+      "inputs_sha256": "e3e2891b3aca486d2cb68b35e31cefd2d849014b75c4d739a78e7f3a72a111bb"
+    },
+    {
+      "page_url": "tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search",
+      "page": "quick-start-to-external-data-lake-search",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/quick-start-to-external-data-lake-search.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
+          "sha256": "88503b066582e0d95ccd1f4d36854a91cd4d173989899527aadb97d308828595"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
+          "sha256": "24d7559030ffd0fe6696cec04a39311d4a05efd7f0da2bd333b10dacedeff5fe"
+        }
+      ],
+      "inputs_sha256": "e31b45a807e91964b5692417349d62ac0c8eb87a0bbd0181ffdd4b6e9b8482e4"
+    },
+    {
+      "page_url": "tutorials/get-started/quickstarts/quick-start-to-lake-search",
+      "page": "quick-start-to-lake-search",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/quick-start-to-lake-search.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
+          "sha256": "9b89a5025926eaf8b64089062cf0fe74ca6028f087494dee735711ddf847f72f"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
+          "sha256": "4a9869fd4e0b99e39b5637feb3a30b2e622dbc5b79d7b15ef68ffa80285c7c55"
+        }
+      ],
+      "inputs_sha256": "e19ae2c9891d464db9e15517544848079c2165fec7d2093976a1a80b0eb241c9"
+    },
+    {
+      "page_url": "tutorials/get-started/register-with-zilliz-cloud",
+      "page": "register-with-zilliz-cloud",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/register-with-zilliz-cloud.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/register-with-zilliz-cloud.md",
+          "sha256": "1e9be507dfbdc3ce531db021113cf67f17dd864b277fbc9e8c7ec1e915518ec7"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/get-started/register-with-zilliz-cloud.md",
+          "sha256": "f2f4f21ae04b716304c1ba376bd7a7dff3361dfd0dc23490490ccea392d9e5c4"
+        }
+      ],
+      "inputs_sha256": "7ca5fedadb5518bf640e56a358004eedb9ebf074f30addd2662ab5aeda2c11bb"
+    },
+    {
+      "page_url": "tutorials/get-started/select-zilliz-cloud-service-plans",
+      "page": "select-zilliz-cloud-service-plans",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/select-zilliz-cloud-service-plans.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md",
+          "sha256": "80595b87de05c942a2a91c298e8a216b242fb23b0830be2df87973c005dc74be"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/get-started/select-zilliz-cloud-service-plans.md",
+          "sha256": "a7938d51573d8defb170249dfefddf70c497ca57f2b34ac4647b7938bbbaa95f"
+        }
+      ],
+      "inputs_sha256": "459a505cc8a7f4a3f2293df37938deddc62c30d6dcc489df2af1b4480b1e35ba"
     },
     {
       "page_url": "tutorials/management/access-control/access-control-overview",
@@ -37,7 +1249,7 @@
           "sha256": "b630f1ec263299b2bd03454b50bcd39aa161cad5b2d864dd6da4f3bb5731f535"
         }
       ],
-      "inputs_sha256": "63805048290536547f1356ed6fb9bd59c94375ce58b003e504df0f50b2ae36a3"
+      "inputs_sha256": "ec9eeacc400091b4211cb86c81b4283647d51a28ff4a6b1279edfc3fbf535729"
     },
     {
       "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
@@ -56,7 +1268,7 @@
           "sha256": "b8a27b7572b0dafe054373f39f8116423c0c22ebda6060b360a911bb4eb898dd"
         }
       ],
-      "inputs_sha256": "db4e8fbfd88f5c5a4d618b64e4d097ecf8b3eb9b91abd49ae3bf4af7130586dd"
+      "inputs_sha256": "6748050557093bfb7b8bf508dad996b8faa3c1c4790bb32257ca3092e035c4a1"
     },
     {
       "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk",
@@ -75,7 +1287,7 @@
           "sha256": "5206fd301b8c49c9c66a87fee720db1292cefa0e5d347c0fbbf75c621e62b39c"
         }
       ],
-      "inputs_sha256": "c2b5e8e35bd12f43c5507b7ec83a34ed403ec6f10cf962dda2bd05c47dd5ca81"
+      "inputs_sha256": "057f1ae45c1540b035a3f60579644e71b867e40a5fdee79686b70724849dde90"
     },
     {
       "page_url": "tutorials/management/access-control/manage-platform-roles",
@@ -94,7 +1306,7 @@
           "sha256": "f5eb3dce7d09a6c7131f05d51b0f6e65df413630e4e71a340229c235773be8a1"
         }
       ],
-      "inputs_sha256": "6cb20c3cc16e3414a8bcb605f04feccec8bc92d724e2c77dcc37c769dce11e11"
+      "inputs_sha256": "4c734ba57315d19700b136dc7514e470a14c771b20a998bbf47bfd271533cd8b"
     },
     {
       "page_url": "tutorials/management/access-control/manage-service-accounts",
@@ -113,7 +1325,7 @@
           "sha256": "ced57dda60a06d3c7dba76c9f5443ee943aa4497a8a3fff8c8a2be4349d3bc73"
         }
       ],
-      "inputs_sha256": "c9c5a3cd80a23111eb6fcdf13e3dfdd325ad42bfcffb43a0cb8f16e46dba5f40"
+      "inputs_sha256": "229a010b5d2f76f031a6d39689a2f6fc5730d1d128457aae52d97218ba7fd616"
     },
     {
       "page_url": "tutorials/management/access-control/privilege-reference/platform-privileges",
@@ -132,7 +1344,7 @@
           "sha256": "ab308d5a5ce3810d7aa046302339eafd02c4f5091a21f0d90ed07df7420dca7f"
         }
       ],
-      "inputs_sha256": "31ed39b0de1d3a62f50176289e27f7686b745090608d86896337932cde389c51"
+      "inputs_sha256": "60639326818667bcb51d1387f72a18cb8de3b6e0a922d6352d14b0d81e20a2ad"
     },
     {
       "page_url": "tutorials/management/authentication/cluster-credentials",
@@ -151,7 +1363,7 @@
           "sha256": "8635fc5d41797ffd1daada54bf0bf984a71f810c1e8467248b16b38c492d613a"
         }
       ],
-      "inputs_sha256": "4ff8f10325109de43c5c85704604bf89003da3410eb2c38048010a1517f3ea25"
+      "inputs_sha256": "326bde3af661b65c431afd2c182dc07d9447b2dadfe682408e46a8e93ffc0250"
     },
     {
       "page_url": "tutorials/management/authentication/email-accounts",
@@ -170,7 +1382,7 @@
           "sha256": "96e86d919f322ab41b6db2a3fbef21e6ee50271ac9d6c6c3ffdf881036da0a61"
         }
       ],
-      "inputs_sha256": "f94e6a406fead2b4a405aedc9b70c431aa94bff896a111814e2829af00a4c9c9"
+      "inputs_sha256": "4c549feaa105a75aff5d52ec55b217d92aca518fd47af05aae804c2c90c7e6dc"
     },
     {
       "page_url": "tutorials/management/authentication/manage-api-keys",
@@ -189,7 +1401,7 @@
           "sha256": "b444432ea0169c2b4aaa462978db2a7aa5258e9fcd2a669288858c5630e5b461"
         }
       ],
-      "inputs_sha256": "4fdabbfbb3da97acef651909e7ee656d66a534215cb21c8bfc3722b98a4a8b3f"
+      "inputs_sha256": "4fe2d9bbd7f4727fc782b91ba05d71db7fe38370a0c0dcbea0dabaf52652db98"
     },
     {
       "page_url": "tutorials/management/authentication/multi-factor-auth",
@@ -208,7 +1420,7 @@
           "sha256": "7cbfb491b5d08f994c376cc61a9961bd7505bc9199fd178622189c12684a7632"
         }
       ],
-      "inputs_sha256": "65ee834f383c9a16232c080f1f0747888e5fa5930bfb5856632e53d471398099"
+      "inputs_sha256": "57e149aa2ba3fbbf61b8f16d08ff346dfb1416280957f9b1f4d80b5e9cc470d0"
     },
     {
       "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
@@ -222,7 +1434,7 @@
           "sha256": "6070b4b802d8c2a9023648fe488667b142c9fb5c144f27c5ac69786bd56bab73"
         }
       ],
-      "inputs_sha256": "aaad7bdcc7ea7295c4951dfd157218856380f25c44962800a2378bbf77bfbebb"
+      "inputs_sha256": "07508ec4ee5b10260af70ce842a9f084dcd3c20968d341e522f137ffbc920142"
     },
     {
       "page_url": "tutorials/management/billing-management/manage-invoice",
@@ -241,7 +1453,7 @@
           "sha256": "d47985821a25d50f3a30c3e263379a780ff215f317309968c0506148e3341bd3"
         }
       ],
-      "inputs_sha256": "e02351cf17f90c3d45b1ce009b84afd231b2bdd92eb9ba3e4775ba4f5b165cf9"
+      "inputs_sha256": "76057680d5565919933729acf3e5f9888de8ef6bb06ee874b287873042b1ea49"
     },
     {
       "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
@@ -255,7 +1467,7 @@
           "sha256": "3c1f3042a94b26a7489138a536bc26f5cf705164ce41130568ab4df85d1b9c4c"
         }
       ],
-      "inputs_sha256": "9cc85087c95c4213c6dd25900e6310ec13ac7fee13dcf3f6c95bb624334fd138"
+      "inputs_sha256": "abe1491db6dd3537343b6c231e121920f763d688f6440f4aa3c71e0295a56ead"
     },
     {
       "page_url": "tutorials/management/billing-management/payment-billing",
@@ -274,7 +1486,7 @@
           "sha256": "d592e1e42fd5aa13b6e96f4844a0369bd7c268a1feb8ad85554ef55e4d50ad99"
         }
       ],
-      "inputs_sha256": "7c294d014e525f90fcdf6a1387bc9e5dc4bc02263d42241e0fe9c33afa6477a3"
+      "inputs_sha256": "a2cf6dbfc7ef020d56e8f2f22b059e0d7bc620173214dc39b0051964130d54fc"
     },
     {
       "page_url": "tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace",
@@ -288,7 +1500,7 @@
           "sha256": "17005c7b54bfd94d5c0930e4951e1c4630d02b8ca204558fed91b6666c2a5d7d"
         }
       ],
-      "inputs_sha256": "db815c62e22f4e9c03410e676d3d36030a3b702053e761904dec8ff34c941efd"
+      "inputs_sha256": "d9b9d3be0e083f16ae14339b8cf95692aaefe8c7924d65415f254fb93b9d7217"
     },
     {
       "page_url": "tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace",
@@ -302,7 +1514,7 @@
           "sha256": "307feb6eda633bf6727e20b26e05f23b58cd30b3e0cbf0e02e86b7df33803873"
         }
       ],
-      "inputs_sha256": "7939e6a08783b830eee0b1fc4f41ba2a2aee284c5cd12c87611f45a556b8b7d3"
+      "inputs_sha256": "3372373f7a404fae1f3f97e722f661769cb34fbd90aa929ab1928402161c79d0"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/advance-pay",
@@ -321,7 +1533,7 @@
           "sha256": "d92be2efc48f262a515e4b41c17549568b094f8ad35d533fa88603fe30f3d0d3"
         }
       ],
-      "inputs_sha256": "eae4c1806205ea62a4f265527c12544441777ed26221af0b85f1068f7232a58b"
+      "inputs_sha256": "a3dd3e80c400eea0bf211ffda67153bcd59206ca1205b28249d1fb2de89f1bc6"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/credits",
@@ -340,7 +1552,7 @@
           "sha256": "eda9fa02b1f6fa397bcd0fa3c98d4f455b48563646ed895bd4e052323015fec2"
         }
       ],
-      "inputs_sha256": "c25369e8fb24200d412ad72ea7074e263ac108f9a519f6e66d3203f30a875f27"
+      "inputs_sha256": "8636ba8bc80ce6f00d67bb203f8b060a1a24d9ca512a22eddf877b5ded35a283"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription",
@@ -359,7 +1571,7 @@
           "sha256": "7e4bc80a54488f9a8a177064434c1b4c78318a2f044d8488ae141a773725c9f8"
         }
       ],
-      "inputs_sha256": "15fbde3e5389a810e92756b4ec3fe7fba169350fbbbe00c5bd97ae285f96e034"
+      "inputs_sha256": "5458b8fba6e872698bcaec23c27ccd11d2445c108e2af84f4532dff85f0255c5"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace",
@@ -378,7 +1590,7 @@
           "sha256": "b312620f57017dc8698deb4e0e5fc2f120afa3ca5b8d6ffc5031559f2c01ec29"
         }
       ],
-      "inputs_sha256": "c7ac6ac18e1de00104abfbfde306b8b8c06b3839df1cf601945e7f2d73606ec0"
+      "inputs_sha256": "edc79d2446bb450fa82ec1a93eaf20bcac0baab573b274735362a00668ed9344"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial",
@@ -392,7 +1604,7 @@
           "sha256": "c06952219e31641888ef8769b2dcbcc4f838ff7b81bd9ecb0e5060a8bdc1f822"
         }
       ],
-      "inputs_sha256": "ef154b0d2b67e68e571b787553b173d5bdde0008c01a97671f8ee6ea9034dd55"
+      "inputs_sha256": "9415a530414b5350aede01003cc4eef77bde19f7bf860a030eb71537255b3438"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer",
@@ -411,7 +1623,7 @@
           "sha256": "71b09ed778d06e760948a19816392937335ffc6cbc69e9bddf03cc834b04c2db"
         }
       ],
-      "inputs_sha256": "78988dd5168b0166f735a055fc0afbfcc7e0c889a382464eb32d3101583ba74c"
+      "inputs_sha256": "cd6367ae32271aff89a7a0c60aa620d3e13b3c37dfa26a18c3cdd8c5db52680c"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace",
@@ -430,7 +1642,7 @@
           "sha256": "0e781f17688b559fc58166cc4c98ef61684dbacabdc3f63c7f177aaf3fbd3810"
         }
       ],
-      "inputs_sha256": "ee66855df2b8c7c4de1e0168fe4eeb78bb1321e3a560dcc0be94ea19ecd13d58"
+      "inputs_sha256": "322eb04bd7ee0c96479872a5f0f126e483854b59c7dfac5dc94a5214972ead61"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace",
@@ -449,7 +1661,7 @@
           "sha256": "456822cdfeff7f56ce852400f363dcc7c779f8eb0926dc0ae3a179a5727e2ada"
         }
       ],
-      "inputs_sha256": "1e5a1e305219d78863ac7885145b16859f80b1be424fb7b67c9538a00d768123"
+      "inputs_sha256": "e0c861c83fe12649c97a87b6682eaceff05b0235048d9dea1ec9638226239a5d"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer",
@@ -468,7 +1680,7 @@
           "sha256": "b712cd58a0cd613b1f86f5998be0f7fc436c0969c6aa2479816d268a19188a03"
         }
       ],
-      "inputs_sha256": "115cb55f35394b59e44ba269b4c79df8359f002275571caf0843ae12372c2179"
+      "inputs_sha256": "f9ee4cdc05fbd8aa7ac50b67a2c01fd91a9002729f3b01bbef84c094187d6011"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card",
@@ -487,7 +1699,7 @@
           "sha256": "f402c7d0322abbd3a262f278fb817e816e90c934e02ecf09ba75a206d6e8fe82"
         }
       ],
-      "inputs_sha256": "66c99ccf94f0eef44e1848a3a2644b429670b6ac5646236b12a7058ee214c8c8"
+      "inputs_sha256": "5043dd9fef72f1269289cedb2a80d936a45866c12255ef451603f1a424498b39"
     },
     {
       "page_url": "tutorials/management/billing-management/understand-byoc-billing",
@@ -501,7 +1713,7 @@
           "sha256": "0b7bdb8bc00c5d16debc87a9cb1bc228bb003b0039dbb8ee0cf402b482b8574b"
         }
       ],
-      "inputs_sha256": "694fc8f188d6ae5f4162648bf8f125eac525295d3a19b5edd1900da6762c63ee"
+      "inputs_sha256": "a1f18ea7da890bb2550efe1b05b4c5282ba42d13ceeb117a9b58920994dbfb96"
     },
     {
       "page_url": "tutorials/management/billing-management/update-billing-profile",
@@ -520,7 +1732,7 @@
           "sha256": "6e842364dd28ffb82dfae11c2bfc0631e8a240fc0335da49d0400d5cb45047c8"
         }
       ],
-      "inputs_sha256": "d2ff1fe5a2c83a07a0c4742ebf1e34dba904f3ce93b7e4c409db144f006cc823"
+      "inputs_sha256": "05050bdf0142ae22058ac04634f72eb3342114d61885ddcd23a3b3a592561c39"
     },
     {
       "page_url": "tutorials/management/billing-management/update-payment-method",
@@ -539,7 +1751,7 @@
           "sha256": "0dd5ae6edae4e158ba52d187d5b631689e84c756b376c2d4e80384f9ac970687"
         }
       ],
-      "inputs_sha256": "4947a88c6d97b8a915b41e1cebeb4b68e7d5afc29f4a81647ccfa15d7b2642ce"
+      "inputs_sha256": "4a94f9916d29cdffe5a867a513d30f4a51b8a60ae645d4b16884fcf7eecf84fa"
     },
     {
       "page_url": "tutorials/management/billing-management/view-invoice",
@@ -558,7 +1770,7 @@
           "sha256": "826d5ee8b0b557f35572f7654d49927164fdac82cd729106f5c9da43e962ee89"
         }
       ],
-      "inputs_sha256": "063a90521c6a8ad7aa97aa316fc7a9d59ea279f7e989aac7e7db12718eae0d9e"
+      "inputs_sha256": "cacf9504f73c0c4f089bec3cf1fd458de2945a43ae14dd996a5e49dfe14f9218"
     },
     {
       "page_url": "tutorials/management/cmek/aws-kms",
@@ -569,15 +1781,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/cmek/aws-kms.md",
-          "sha256": "761ef5ecd0d477e6f7b0c24d97229406675977887bed8d1a234e9b51c9d22f7d"
+          "sha256": "a095ecd3e92285191c99ef2969421e65274c82ac1215da0c22f4114009df4742"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/management/cmek/aws-kms.md",
-          "sha256": "ae3426192a324715f0672b873f23dba59b46a25a07c16aa5e2fbfcc3fe95548d"
+          "sha256": "e107887645be755cfd56d8cb7cb612ae415ca30d3978435d342925fb1b5a49db"
         }
       ],
-      "inputs_sha256": "d51ad17f42082cbd0bebb7bb293288bd3de9f33a1a606dc54bad2b5b8a7ba685"
+      "inputs_sha256": "7f2ffc003a1b1eb75fd864eacffcff586ae8659d809706a78ee34385078ebf98"
     },
     {
       "page_url": "tutorials/management/cmek/azure-kms",
@@ -588,15 +1800,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/cmek/azure-kms.md",
-          "sha256": "2ef6d5dc31f16c712ad6ea46451d6a1790e7cfd423c7b859ee466b7d86686efd"
+          "sha256": "494de71766ceb5ad39290ca341e3da6e6be1d87b60235194db9edb29dae990de"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/management/cmek/azure-kms.md",
-          "sha256": "f8a9027f8617166337c16940594366bbc0432591c74cb6e92121727e1614ab15"
+          "sha256": "6365b4eee0a8292ffa5d5f54cc2e77b540448c92c7b8f730e96dc3987a36c753"
         }
       ],
-      "inputs_sha256": "f28ba127563c7b0a4ebc1d6e49dca89331192840175e581944ca5f85fa86248f"
+      "inputs_sha256": "df3ce07298737c10e828ac8178ba9c6d0e35b5d80bc63ee0a679c5a3c15dc98d"
     },
     {
       "page_url": "tutorials/management/cmek/cmek",
@@ -615,7 +1827,7 @@
           "sha256": "89e5d367665c13cada17a47c3b3e3b1efa47d15617991d31f91224b557277a65"
         }
       ],
-      "inputs_sha256": "a8555d9a2a3562fb5eebec32e1d18322abffe541c304a3d754cb078c834e7371"
+      "inputs_sha256": "643d18ba2d88a4813fbbcf18994ae6e8fdad17d6d10f0e849b2d1b6594575ff4"
     },
     {
       "page_url": "tutorials/management/cmek/gcp-kms",
@@ -626,15 +1838,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/cmek/gcp-kms.md",
-          "sha256": "6f84374cb1e78bd69fb29ac0613f8b92572919a107434d262b9a5d46414635c4"
+          "sha256": "301281884ca78116bd7cbd33d6b9110e927546718f15444ad2455d871b53342a"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/management/cmek/gcp-kms.md",
-          "sha256": "0af28b84845f3833fb4eb853a2f0933e2185bb8c471a4f49a11689c675828096"
+          "sha256": "cb74534297dac132b84b3263e046b9657d804bcdd8f2270d98db3040a46d3aa3"
         }
       ],
-      "inputs_sha256": "d32c3fa15d67126f4f23c048d56c1564c876f8e7dd3d4187e7e47a9b962c67e3"
+      "inputs_sha256": "bc6ccf4ef7db2dda06bee8cc7df8c5cd01972eb33a47012eb59e28a728c08ecb"
     },
     {
       "page_url": "tutorials/management/cost-management/analyze-cost",
@@ -653,7 +1865,7 @@
           "sha256": "6b5bf7c8ec3f1670638b6ef78f2d508ef9599ff7eb8ac21ff08f10cbd00167ed"
         }
       ],
-      "inputs_sha256": "b3138b4011e8eb5083d86e4cf37931e35688434bfba7f7945ec28064b7c42f13"
+      "inputs_sha256": "7ff4fa28c5848da2854690ca61a3e5e10df24ee1cc3546d0a975aa7e5f38b571"
     },
     {
       "page_url": "tutorials/management/cost-management/cost-optimization",
@@ -664,10 +1876,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/cost-management/cost-optimization.md",
-          "sha256": "018d4aebc46edcdbc21cf52e4da17e4a57219f22fda832ca2e29902191b504c2"
+          "sha256": "a714be0da82885db36832ec5e8b1d5575b447ec57a0a711c67581088408b4630"
         }
       ],
-      "inputs_sha256": "8f0d78c524039410dde48212639ccf838945afa73b332baa2e905df84210c6f7"
+      "inputs_sha256": "6162ee23f8a2a5788789d6ad3dcb0e99a984b5f914b1aebc302a456d8ce397e3"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
@@ -681,7 +1893,7 @@
           "sha256": "0fe43fe949c31bc88ca8bbfd05aa65e707172acd71ba91800bb83f73c64da75c"
         }
       ],
-      "inputs_sha256": "5cd63c17c590ef6181ec51834a13b3a841a63fca86d612205dd17ee44a894083"
+      "inputs_sha256": "d3f18b930fec71f8eb0ff6aebdb78584f8e22330bfcc87637392eaa8331e949e"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
@@ -695,7 +1907,7 @@
           "sha256": "0e7153475837d8871a33b3f55077430de07123e7f51674869dbe9e69cddc8bb2"
         }
       ],
-      "inputs_sha256": "4003ed0808f9e13ef9f05d3065c19ddd1a2fceeed5bfa1a375887e490326a4d7"
+      "inputs_sha256": "dab064ea9c79e9d8bac13a94402c229cb345ffc590436ae1a68baa4643d7570c"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost",
@@ -709,7 +1921,7 @@
           "sha256": "35792c19ac9fde770afffeb7c5facf2dd9ff2f50469436eb0ae0e74f507f3e82"
         }
       ],
-      "inputs_sha256": "294b7db7d23576fa94b153d6408758f06f1f5751fd5992f56fc38a8abc191150"
+      "inputs_sha256": "428686bba5a8504b39d1f6f54bf6e2075778739428f5ba7e9e79c265b2b8a644"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/lake-search-cost",
@@ -723,7 +1935,7 @@
           "sha256": "38ca80b232cea85745c4d25a7a7068353dbd481467f73c8104f6f55388a9faae"
         }
       ],
-      "inputs_sha256": "34465c7f0b4246422b679bca34ffcb2b85e05d5334d8861323d5bae0c67620b9"
+      "inputs_sha256": "3075020764e80cebfa6f148d86f9cca9002ecc30fba1d5bf127cf367087d8287"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
@@ -737,7 +1949,7 @@
           "sha256": "092e3c543d5b4a2901ae22ce7d419108fe8832fcf5362cd341fd6e05e265a643"
         }
       ],
-      "inputs_sha256": "09164ddf2e42f531304e6400e80b11a5fd6bc582d96713e024d9107d03998cfd"
+      "inputs_sha256": "c9c946ed7ec2a1e974b825ead5e1904b851acd6f99da55223cd35698a6c540ed"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
@@ -751,7 +1963,7 @@
           "sha256": "e975976c609b48f24d6426623a917f3b407e519758e9b4f2deba14e73dc49ce2"
         }
       ],
-      "inputs_sha256": "082b7f372101598ebb8d17d4500fcc2bec308df27ec4d01029b5c3606a766eae"
+      "inputs_sha256": "fab5b5bbff13aa90301d5d89c95284cdfe4d7dd83322c7cdddc07336be5590be"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/storage-request-cost",
@@ -765,7 +1977,7 @@
           "sha256": "8d98b0cc7e8f989a3489cc143c38b6a48f30ee710ed413618e4a073dc49e2abb"
         }
       ],
-      "inputs_sha256": "89f4cc7aea19aec347f474b54a7ac8122ca6693c80b87d92be635983673c3b18"
+      "inputs_sha256": "dbd9626e2e3a3829a376d63863e729ce7b262fec2f6995ba8251b28be750ed6f"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
@@ -784,7 +1996,7 @@
           "sha256": "614740a8fefbf10bac26da747a194994a6d891e5112e2df8d6a9dbb5e54e83eb"
         }
       ],
-      "inputs_sha256": "40d18338e78d989d277a64c978730dc8972cd70b7ef97cc8d855af48320117cc"
+      "inputs_sha256": "48c90a10f29e80fbb20abc1b4bd725fc133077e6dd47c3db2f057acf21c3823f"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/manage-organization-alerts",
@@ -803,7 +2015,7 @@
           "sha256": "de83bff8d142889b06677d3fc9eca917f156bf21059624e78252aeed8e7c5498"
         }
       ],
-      "inputs_sha256": "aed93a28c833d96223e4f21d14089e150cb677436e746ae29c5e6de3a315cbc1"
+      "inputs_sha256": "a0cbd8c67d71c4eb0b3786ef0b32426b4e95deae5da5884fb7b715276e9452f0"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
@@ -822,7 +2034,7 @@
           "sha256": "14ea65b81fa6870649f5aa2acaade453c1d69665151c7211b0c05b2c19ec8169"
         }
       ],
-      "inputs_sha256": "e7b1412f819b17eb6fff08568bb85a8f4aa943ec9368160f70caf0b0932a7128"
+      "inputs_sha256": "62840cc8b8edf461aa402e478a5eccf66431fa368560bf4985c2a747a5a9062d"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/metrics-alerts-reference",
@@ -841,7 +2053,7 @@
           "sha256": "34ddff19a39d1ab6474cecc127b865af30c1bbbd25753352c06229d9f20e98a2"
         }
       ],
-      "inputs_sha256": "46f3c55c11cf38c19d658401b54693bdb6e050f0ace210a3677ee7f53e330b8b"
+      "inputs_sha256": "1821feca2deca8dd615cb469259a8fbfec16954344c11b9e063d0c56afccf9c4"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/observability-integrations/integrate-with-datadog",
@@ -855,7 +2067,7 @@
           "sha256": "c3ed24f3b6f2722e673fd8e8924d77f382883deb69f433ccd8427981f5af9896"
         }
       ],
-      "inputs_sha256": "ba6a43470005ec096c9631d04114a8875004da25b1bfb8c91f7352c4cdaefa88"
+      "inputs_sha256": "da45ce02d606302bdfc0c1af2e150a3dbb2eb0e0849bce34f4f7d1e13bd6d01a"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint",
@@ -874,7 +2086,7 @@
           "sha256": "3aa2be4f631cf8b944dcb5dc9808bd52e27bb60c8e5aed9b781a22a3aa7e1800"
         }
       ],
-      "inputs_sha256": "ede411d70ac67df882222f62daebdf2a67f861ddcd743fc59147cd73f76e1e0c"
+      "inputs_sha256": "922f2745eff26098687a91c124348314247a09571d88d586112b8b3691de50bc"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring",
@@ -893,7 +2105,7 @@
           "sha256": "8b9d71864a95a73d9249405c2dc2dd34b476297dc5427d58798c42d21d86fc07"
         }
       ],
-      "inputs_sha256": "583704e0d439480d688b2806e6f0e151bc154457c6e372d59a4268379863d88b"
+      "inputs_sha256": "f961cd796a70e6a6b698936e3d76492ee3adae3e5591809ad5054ad6cc9e2596"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
@@ -912,7 +2124,7 @@
           "sha256": "25a8a41f07acb5b993c8ccca14fed97ecf23b050a3ffcd9879dd8850371e4672"
         }
       ],
-      "inputs_sha256": "acfc4b18a2b2e0a1999f1df20774aa1de302c49954e2f5357fe75a8f4a158b5c"
+      "inputs_sha256": "bae82cddc579aa1ca764d99ea622426736424cf869e0de17826b8ef7b0923771"
     },
     {
       "page_url": "tutorials/management/organizations/organization-settings",
@@ -931,7 +2143,7 @@
           "sha256": "092059246abc93bb4f95f5dacbcc12c05dd72ad9f09f899ec1664030878aa681"
         }
       ],
-      "inputs_sha256": "9d4c4ef1b811aebc706e17eb5a714154e813dfa49f92c50a23464ec6b2646f8e"
+      "inputs_sha256": "8b11398443777f066768862a368ae8ab1eefc87749f31e1bab28ee32b629be93"
     },
     {
       "page_url": "tutorials/management/organizations/use-recycle-bin",
@@ -950,7 +2162,7 @@
           "sha256": "14041692203a2df729c96cc359dc11bcfe4108a14613af85cdc0dd30bb8bab17"
         }
       ],
-      "inputs_sha256": "1961b67503d930685fe53db5ce72022d6b217b286245632f8a87da4c4a9f91f3"
+      "inputs_sha256": "dbed624b96b97780ac783b01c3cb6048b8ba4c4519be477091913d26d7151391"
     },
     {
       "page_url": "tutorials/management/projects/job-center",
@@ -969,7 +2181,7 @@
           "sha256": "5974b7c80a05a143834e49b591605c627cb2a7e06a1ed677d3ad5b96e80bc130"
         }
       ],
-      "inputs_sha256": "17521785524a9e7beab36055e866832573e318f7b29e373f9a45b9ba14a4308c"
+      "inputs_sha256": "ff818f514ceda110c9281fa2e6eaadf0c7339c69f55deac079fbd80bc1714999"
     },
     {
       "page_url": "tutorials/management/projects/manage-projects",
@@ -988,7 +2200,466 @@
           "sha256": "5575108faa1022844274ce01d092cf828e9180b7d47086c204a53bd32665a051"
         }
       ],
-      "inputs_sha256": "48d98f4c57d92136556ff06b9397f9d72de40db8b6fe61aceaff99bf5e42455f"
+      "inputs_sha256": "0e45563617ed44af62af153f64f380b43eb270b301e0aa7cd00182dd8b802905"
+    },
+    {
+      "page_url": "tutorials/solution/schema-evolution/migrate-to-a-new-embedding-model",
+      "page": "migrate-to-a-new-embedding-model",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-to-a-new-embedding-model.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/solution/schema-evolution/migrate-to-a-new-embedding-model.md",
+          "sha256": "b222f47f93fb411292b3eb3166e0fc3f20cf39edb52202f5ddbddf1f5c7a4fd5"
+        }
+      ],
+      "inputs_sha256": "0401bc2ee72590c01ef25859069cf15fa47a8be94275f726233b864f9705e525"
+    },
+    {
+      "page_url": "tutorials/solution/schema-evolution/schema-evolution",
+      "page": "schema-evolution",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/schema-evolution.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/solution/schema-evolution/schema-evolution.md",
+          "sha256": "40fe2d08c5745b9d6adaa5f08a1d6171ad224c886b94a6e37623380479fc18a8"
+        }
+      ],
+      "inputs_sha256": "74fb9dce2090a9a77836ddb6462b421a7817b746da375899cbd2bf2d3f5133e0"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/agents-and-prompts",
+      "page": "agents-and-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/agents-and-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
+          "sha256": "bda065a29b114592135ee8569bf44023239b05f60e658121f046b275671fd14f"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
+          "sha256": "fc4d8c651eb96273a056c160474a605bf7e7cc892a7a4e22d19a0249bc255162"
+        }
+      ],
+      "inputs_sha256": "adac012f772de52ddf4b457948a7a56b00650b4d3ad599fd96cd4d9fee41c630"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions",
+      "page": "agent-plugins-and-extensions",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/agent-plugins-and-extensions.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",
+          "sha256": "7514214960a448d0b5c0db9be7a8c6311453d1ff684d6a7484de5ce1d487afc6"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",
+          "sha256": "25ec6304ec4e7247dd8e8082810f64d728c97e823a3b8794f58fc70212d8c73f"
+        }
+      ],
+      "inputs_sha256": "6ca7bcd30022d6091b514e07d7032a3a07010fc164325ddb0eec888a49d8a0dc"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration",
+      "page": "backfill-and-schema-iteration",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/backfill-and-schema-iteration.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration.md",
+          "sha256": "70858a398834c8619b64684b52e44496a543c204728e98c7bfa41b003443bb52"
+        }
+      ],
+      "inputs_sha256": "2f87079e83c67b446d63240a4f9ca5bb8d572c7b5eddfa863679aae859e637e6"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes",
+      "page": "indexes",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/indexes.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
+          "sha256": "ad8f0fa8221370f893790785be28757bf051fd5b98eb68be86c912f517cb23e7"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
+          "sha256": "9666dab1b0978058519a91a4fa6df794d0f8e2add141e605c05a1cf22d373b3d"
+        }
+      ],
+      "inputs_sha256": "a5a23e0ff61cd8617c3721e0e897985f9d2a9bf0c44538b52735c74669bedf20"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search",
+      "page": "search-in-lake-search",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/search-in-lake-search.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
+          "sha256": "ed38158fabcc0ff02d0781beb622a3387c3112bd31f67502833e16d6c65c29a4"
+        }
+      ],
+      "inputs_sha256": "512978e6e116eb616f382ae4581cb9f4e0367d9568ef61b9215ea5f110ce5002"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts",
+      "page": "zilliz-access-control-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-access-control-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md",
+          "sha256": "7d1761ecd029c6eb84b7edd648c58123f10415ccc03275bd88dace1ff18b40d8"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md",
+          "sha256": "0209fe0f6f74c8e6e7f4db50eba3b2949d96364d3666ad288dcd8616b427b18e"
+        }
+      ],
+      "inputs_sha256": "15feb038b7a1898d825e28c78436b183d12a1e981e880d16eb2982914bb803ee"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts",
+      "page": "zilliz-ai-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-ai-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md",
+          "sha256": "44530368c4f6ca52c44c6e312acdf145e33af80931e52c5a4c6f9f0b676bd4ba"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md",
+          "sha256": "f13d08fd066f067fcb1e3aa526ba827334f20aa83d6a4cd08cb50215c7200728"
+        }
+      ],
+      "inputs_sha256": "a0060e0c407a82e2c86abe6d0ad966e5f72c578966c5925d8e511aeca6b1a0eb"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts",
+      "page": "zilliz-base-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-base-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts.md",
+          "sha256": "814053141b73ccdd849bbc98c7fd1f23f4cb1341022cd8fcd62953421b460b9a"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts.md",
+          "sha256": "29a4ba6d82b3a649a8174f324332190b5fa3d9a14c069ee6204f6a8dfb66f63d"
+        }
+      ],
+      "inputs_sha256": "9d3f43acd0e3fe0906e6933c4c878166d1cd52459377da929a325f809d968516"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts",
+      "page": "zilliz-cluster-connection-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-cluster-connection-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts.md",
+          "sha256": "a7a5e6160222c6177fa0ff6a8fe58e41c681abd835dd4fbfd3776833e7a4219b"
+        }
+      ],
+      "inputs_sha256": "48fa41325d5ba6bdd73803c14e1e30d646708f86e41057e02dfd18867674b598"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts",
+      "page": "zilliz-import-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-import-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts.md",
+          "sha256": "d65eb10a1994cc8a59b87e808a93be1f3e8de9a1277ec3531f9baf5506f1d202"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts.md",
+          "sha256": "bc8cadf324d5a0c174f015388ea66c7703516f196fc98f9405f47f25826874a2"
+        }
+      ],
+      "inputs_sha256": "2591a03b120cff5120b89907584c9c38d2e25b2d999f0bb2897f8fe19bb03c17"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts",
+      "page": "zilliz-integrations-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-integrations-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md",
+          "sha256": "b2cf4ac73674d2890b8da8f7158c770869aeef339c0f52a2213dbbf8dacc2887"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md",
+          "sha256": "df73c2af6385db3a30105aeccb4dbdd735d1208fb45c1c84706aa20daf69e57a"
+        }
+      ],
+      "inputs_sha256": "6d2cd6b8af492bc4795e56e11e61d05d3ef31ea325d4dff3f17e55a2183bf03d"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts",
+      "page": "zilliz-migration-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-migration-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts.md",
+          "sha256": "58a2d6491681d3c1d5186a3b78fb1ec6141597aea58772050189219388c78496"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts.md",
+          "sha256": "445070f1dad83d5739c5924543a9eeac093c8976492181da507a6af2d15d10f2"
+        }
+      ],
+      "inputs_sha256": "e7a20208ef42cf749cc60c8ad9654d6d091530241d2c856e77d58e9db6a7b4aa"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts",
+      "page": "zilliz-pricing-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-pricing-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts.md",
+          "sha256": "a56e2276720cea05ff7a0dadbbd4fad9a1e132b060f9c8fe8bafe77502fba1fd"
+        }
+      ],
+      "inputs_sha256": "579b511d3ef291e39d4fe164e5abb6aaf44b5a5eae8f2e00bc18786c04d3cde3"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts",
+      "page": "zilliz-resource-planning-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-resource-planning-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts.md",
+          "sha256": "350bde303d1f7caf09031a2a7817aeaad2a04a855a6238fa9a59d95ef5b59a2c"
+        }
+      ],
+      "inputs_sha256": "9c9d5df4e9b774daa9237a97b38dbef68e63800be962b94fd6a738b09fc7fa23"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts",
+      "page": "zilliz-schema-design-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-schema-design-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts.md",
+          "sha256": "207a7e3c0f3636df6302c15d1996309736ff71642e20328e69cd6efd8526b0fe"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts.md",
+          "sha256": "e5bba3d97a84dae75fc5fbb23f9c970542a0edf02f60b23200d1265b5d99c23b"
+        }
+      ],
+      "inputs_sha256": "67f0e8f11918954322d53b74241486ce4c7ce5d055bb808de2cd05645749bd3d"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts",
+      "page": "zilliz-search-prompts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-search-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts.md",
+          "sha256": "453f72ea0912e32a68b62bd02f733a3fa9d451a1b284c986bd26babc00ca5e0a"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts.md",
+          "sha256": "d4f43b0b0481b848d83f2405429d8d652b606692599ec2c1e9b255ef629dc432"
+        }
+      ],
+      "inputs_sha256": "5dd3be9de44e02f5604149e5b4aded150e7df4ec7f566d82ba358619fc5e3da0"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-codex-plugin",
+      "page": "zilliz-codex-plugin",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-codex-plugin.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-codex-plugin.md",
+          "sha256": "f153c058e67c64a9be1ca226beba871c683cf48aa25ae189222e8d7e436d8f94"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-codex-plugin.md",
+          "sha256": "28108a60714b08d6447cdfa2ee5e81a31f2c296772b8ef2ffa6a3197e35cd63c"
+        }
+      ],
+      "inputs_sha256": "ebc3616ebf77f45ba498682cad87d92f620ad6847347e07f2ec33b7945db9ff1"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-gemini-extension",
+      "page": "zilliz-gemini-extension",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-gemini-extension.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-gemini-extension.md",
+          "sha256": "3da663b6665a4c52e4d5cdd4595b31af7217cb9747df6ad6ae97166d619a8b6b"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-gemini-extension.md",
+          "sha256": "e4cbffbd95f0d53b05b34b7674527a11dc77fd65d3c06e52abb3a3142b922fff"
+        }
+      ],
+      "inputs_sha256": "f88c8cbedd55f189bbd311170db3fa3080c6683f47d7745f509bd1507205258b"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin",
+      "page": "zilliz-plugin",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md",
+          "sha256": "1cd42b1e575d8ccc2549e80821d7a2c2d95322128845a77a51089d9b14f1d26e"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md",
+          "sha256": "7063b0ae904c30572dc95bf3d0a85fa9bcf8a0b1b9267dce5f39e5e870a62114"
+        }
+      ],
+      "inputs_sha256": "60e5f91e0aa5daf1110a70f6531d76745299140ec628e00c29a288964c042bee"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities",
+      "page": "zilliz-plugin-capabilities",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-capabilities.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md",
+          "sha256": "374c190c764e1b1540893ff8a79030227d406cfa65b5c82efe633c5df99a3b1b"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md",
+          "sha256": "6a0bcc7cdae6dd4fb86c936a672841f6bb7e75412b94b57ea0d58f5c3b55e620"
+        }
+      ],
+      "inputs_sha256": "1876f3e5a755c30e82337f589129e2a582ef34e64f435c8f315044f175a95050"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples",
+      "page": "zilliz-plugin-examples",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-examples.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples.md",
+          "sha256": "fba2863c68ccf4d1fcd70f7d25205752c416849efe89e78ffe0c955519d5c484"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples.md",
+          "sha256": "a275f2900c474bcd4cf96dafec7681284171aa97371e350936786084ec91d056"
+        }
+      ],
+      "inputs_sha256": "e9b8170abec5628476ce4b0e4801817e7fc320ab488782666331a58495fe9124"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup",
+      "page": "zilliz-plugin-setup",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-setup.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup.md",
+          "sha256": "5156e7abb7c27f3b5622ebb58e23d9d9f1edc84f6ca815ce6a88a604af615018"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup.md",
+          "sha256": "fc87e5b22531b950da606596c23e3df2705afbb96e13646e76b037e51eb38f91"
+        }
+      ],
+      "inputs_sha256": "d6c257006253399a44cca9a4a8bdfedaedafc042f6607c854cf4338308cce19d"
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-skill",
+      "page": "zilliz-skill",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-skill.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-skill.md",
+          "sha256": "93b388b845b631207aab15b90d24e6adab5dc628bd70009351b6f4b7627c2d76"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-skill.md",
+          "sha256": "980ff09d575c1e8c30979807cd9080b555f122d03d42d0008a0475ac58e937f7"
+        }
+      ],
+      "inputs_sha256": "4390e32d134ea5be18253cf32d18aa4f74b0a4d6996fed45ebd1823d14ed46b3"
+    },
+    {
+      "page_url": "tutorials/tools/terraform-provider",
+      "page": "terraform-provider",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/terraform-provider.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/tools/terraform-provider.md",
+          "sha256": "f85636c7932adb771333858f3592d388969198d6bbbb73b5926490fb18bcc6af"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/tools/terraform-provider.md",
+          "sha256": "e0a30c88a5ac0b0403ff6dee158d9ffe4f2e262b75d910cd7d5d63d025ef02fd"
+        }
+      ],
+      "inputs_sha256": "e7ae889469e700912a6629bb1d808e199a71fba9442136319caea70dd951a106"
     }
   ]
 }

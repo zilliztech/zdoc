@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-skill",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "de53ee5c32697722b3b9ce8ecd1279e2ff2642fd806b252e5f06bf6003c422d8",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-skill.md",
+      "sha256": "93b388b845b631207aab15b90d24e6adab5dc628bd70009351b6f4b7627c2d76",
+      "channels": {
+        "current_sha256": "1100e6a1bbc95a7966f6a7cb015f9b07817d909e9a160947a37d3f98392e00ac",
+        "next_sha256": "1100e6a1bbc95a7966f6a7cb015f9b07817d909e9a160947a37d3f98392e00ac"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-skill.md",
+      "sha256": "980ff09d575c1e8c30979807cd9080b555f122d03d42d0008a0475ac58e937f7",
+      "channels": {
+        "current_sha256": "63c845f8b2c1a6c8b56a8c3af50404945a3cc29743ef5b6e6fda14b018ff91de",
+        "next_sha256": "63c845f8b2c1a6c8b56a8c3af50404945a3cc29743ef5b6e6fda14b018ff91de"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "EXj3wKsw8ijsqJk8uYPcmfXWn3g"
+}

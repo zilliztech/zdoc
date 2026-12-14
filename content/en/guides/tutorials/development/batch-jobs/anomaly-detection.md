@@ -1,23 +1,22 @@
 ---
 title: "Anomaly Detection | Cloud"
 slug: /anomaly-detection
-sidebar_label: "Anomaly Detection"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Anomaly detection identifies records whose vector embeddings differ substantially from the broader data distribution. Use this job to find unusual records that may represent data-quality issues, rare cases, processing errors, or samples that require further review. | Cloud"
 type: origin
-token: IQDjwxyWIi2V3VkuxKCcJV6fndb
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-anomaly-detection
+sidebar_label: "Anomaly Detection"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/anomaly-detection/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Anomaly Detection
@@ -48,7 +47,7 @@ As shown in the diagram above, the job uses Isolation Forest to identify records
 
 ### Understand the anomaly score\{#understand-the-anomaly-score}
 
-For each record, the job calculates the average path length across all isolation trees and converts it into an `outlier_score`. A shorter average path produces a higher score, while a longer average path produces a lower score. A higher score means that a record is more unusual relative to the other records in the dataset; it does not necessarily mean that the record is incorrect or should be removed. 
+For each record, the job calculates the average path length across all isolation trees and converts it into an `outlier_score`. A shorter average path produces a higher score, while a longer average path produces a lower score. A higher score means that a record is more unusual relative to the other records in the dataset; it does not necessarily mean that the record is incorrect or should be removed.
 
 Review the highest-scoring records to determine whether they represent data-quality issues, rare but valid cases, or expected variation.
 
@@ -122,7 +121,7 @@ Create an anomaly detection job by specifying the input and output locations, th
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/anomaly-detection" \
         --header "Authorization: Bearer ${API_KEY}" \
@@ -200,4 +199,4 @@ After the job succeeds, verify that:
 
 Review the highest-scoring records to determine whether they represent data-quality issues, rare but valid cases, or records that require further processing. Based on the results, you can correct or remove invalid data, preserve meaningful edge cases, or route selected records for manual review.
 
-To explore the broader structure of the vector data, use [K-Means Clustering](./k-means-clustering). To identify semantically redundant records, use [Vector Similarity Deduplication](./vector-similarity-dedup). 
+To explore the broader structure of the vector data, use [K-Means Clustering](./k-means-clustering). To identify semantically redundant records, use [Vector Similarity Deduplication](./vector-similarity-dedup).

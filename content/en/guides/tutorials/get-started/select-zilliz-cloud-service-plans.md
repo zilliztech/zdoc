@@ -1,34 +1,36 @@
 ---
 title: "Deployment and Plan Comparison | Cloud"
 slug: /select-zilliz-cloud-service-plans
-sidebar_label: "Plan Comparison"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud offers multiple deployment and project plan options to match different workload, reliability, compliance, data sovereignty, and infrastructure requirements. | Cloud"
 type: origin
-token: Ghq9wEiOOivgeIkmj2HcHC9onXe
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-select-zilliz-cloud-service-plans
+sidebar_label: "Plan Comparison"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/select-zilliz-cloud-service-plans/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
 # Deployment and Plan Comparison
 
 Zilliz Cloud offers multiple deployment and project plan options to match different workload, reliability, compliance, data sovereignty, and infrastructure requirements.
 
-Before deploying any resources, you need to first decide whether to use **SaaS** or **BYOC**. This determines who operates the infrastructure and where the data-plane environment runs. 
+Before deploying any resources, you need to first decide whether to use **SaaS** or **BYOC**. This determines who operates the infrastructure and where the data-plane environment runs.
 
 - If you choose SaaS, you then select a project plan that defines the features, SLA, and compliance capabilities available to resources in that project.
 
 - If you choose BYOC, feature support aligns with the SaaS Business Critical plan.
 
+
 Use this guide to compare Zilliz Cloud plans and choose the right plan before [creating a project](/docs/manage-projects).
+
 
 ## Select Deployment (SaaS vs. BYOC)\{#select-deployment-saas-vs-byoc}
 
@@ -50,6 +52,7 @@ If you choose BYOC, you do not need to further choose the plan. The feature supp
 - **Enterprise:** The Enterprise plan provides enterprise-grade reliability and controls. It is best suited for production applications. See [Zilliz Cloud Pricing](https://zilliz.com/pricing) for details.
 
 - **Business Critical**: The Business Critical plan is regulated-ready with maximum resilience. It is best suited for healthcare, finance, mission-critical systems. To select the Business Critical plan, [contact sales](http://zilliz.com/contact-sales).
+
 
 <table>
    <tr>
@@ -197,4 +200,5 @@ If you choose BYOC, you do not need to further choose the plan. The feature supp
      <td><p>✅</p></td>
    </tr>
 </table>
+
 

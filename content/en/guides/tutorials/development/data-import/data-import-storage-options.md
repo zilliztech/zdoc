@@ -1,22 +1,22 @@
 ---
 title: "Storage Options | Cloud"
 slug: /data-import-storage-options
-sidebar_label: "Storage Options"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Before importing data, it's important to understand the supported cloud storage options and their corresponding URL formats. This ensures that your requests can be properly processed without undergoing validation errors. | Cloud"
 type: origin
-token: TjxAw7lx6iNluBkR4a6czoHpn0f
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-data-import-storage-options
+sidebar_label: "Storage Options"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-storage-options/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Storage Options
 
@@ -138,4 +138,3 @@ You are advised to use a bucket or a blob container from the same provider and i
     - If you prefer to authenticate with long-term credentials, read [View account access keys](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage?tabs=azure-portal#view-account-access-keys) for details
 
     - If you prefer to authenticate with short-term credentials, refer to [this FAQ](/docs/faq-data-import#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service).
-

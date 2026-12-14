@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-schema-design-prompts",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "27b00ace512113b3e720741d7c3199942e747d554a8613e211cac96c7fbb428f",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts.md",
+      "sha256": "207a7e3c0f3636df6302c15d1996309736ff71642e20328e69cd6efd8526b0fe",
+      "channels": {
+        "current_sha256": "6313fd902131540af00e63048c605ed6604990cb9c49c5020661268c4535bc5b",
+        "next_sha256": "6313fd902131540af00e63048c605ed6604990cb9c49c5020661268c4535bc5b"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts.md",
+      "sha256": "e5bba3d97a84dae75fc5fbb23f9c970542a0edf02f60b23200d1265b5d99c23b",
+      "channels": {
+        "current_sha256": "325ec6e26739602d1d1a1d1acecaa535ae0f641caed6420a6848661a0ed6fccf",
+        "next_sha256": "325ec6e26739602d1d1a1d1acecaa535ae0f641caed6420a6848661a0ed6fccf"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "IcSOwHl8nikfM1kOhQxcOdgLnPf"
+}

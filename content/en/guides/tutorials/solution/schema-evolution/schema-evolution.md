@@ -1,23 +1,24 @@
 ---
 title: "Schema Evolution | Cloud"
 slug: /schema-evolution
-sidebar_label: "Schema Evolution"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Schema evolution lets you add fields to an existing collection without rebuilding it or taking production traffic offline. However, adding a field changes only the collection schema. Existing entities do not automatically receive values for the new field, while new and updated entities may continue to arrive during the migration. | Cloud"
 type: origin
-token: P5q7wCCk5i3rlEkceyjcQMi0nSc
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-schema-evolution
+sidebar_label: "Schema Evolution"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/schema-evolution/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import DocCardList from '@theme/DocCardList';
 
 # Schema Evolution
 
@@ -33,27 +34,27 @@ To evolve the schema of a live collection safely, follow a coordinated sequence:
 
 As illustrated in the sequence above, the entire migration flow is as follows:
 
-1. **[Prepare readers and writers](./schema-evolution#step-1-prepare-readers-and-writers).** 
+1. **[Prepare readers and writers](./schema-evolution#step-1-prepare-readers-and-writers).**
 
     Ensure that your application is ready to write and read the new fields.
 
-1. **[Add the new fields](./schema-evolution#step-2-add-the-new-fields).** 
+1. **[Add the new fields](./schema-evolution#step-2-add-the-new-fields).**
 
-    Extend the collection schema with the required fields. 
+    Extend the collection schema with the required fields.
 
-1. **[Switch writes](./schema-evolution#step-3-switch-writes).** 
+1. **[Switch writes](./schema-evolution#step-3-switch-writes).**
 
-    Make all new and updated entities populate the new fields. 
+    Make all new and updated entities populate the new fields.
 
-1. **[Backfill existing entities](./schema-evolution#step-4-backfill-existing-entities).** 
+1. **[Backfill existing entities](./schema-evolution#step-4-backfill-existing-entities).**
 
-    Populate the new fields for historical data. 
+    Populate the new fields for historical data.
 
-1. **[Validate migration](./schema-evolution#step-5-validate-migration).** 
+1. **[Validate migration](./schema-evolution#step-5-validate-migration).**
 
-    Verify that both historical and newly written entities contain the expected values. 
+    Verify that both historical and newly written entities contain the expected values.
 
-1. **[Switch reads](./schema-evolution#step-6-switch-reads).** 
+1. **[Switch reads](./schema-evolution#step-6-switch-reads).**
 
     Start using the new fields for production reads.
 
@@ -1226,6 +1227,5 @@ Use this workflow as the foundation for more specific schema evolution scenarios
 
 
 
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

@@ -43,8 +43,6 @@ For details on how encryption works and its scope, refer to [this section](./cme
 
 Each project allows up to **20** keys, regardless of the KMS providers. You can either add an existing KMS key or follow the instructions in the Zilliz Cloud console to create a KMS key and add it to Zilliz Cloud.
 
-
-
 If the drop-down list in the **Select AWS IAM Role** step is empty, you need to add a CMEK role using [Zilliz Cloud Terraform provider](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs) in advance.
 
 <Procedures>
@@ -109,6 +107,62 @@ If the drop-down list in the **Select AWS IAM Role** step is empty, you need to 
 
 </Procedures>
 
+<NextChannel action="include">
+
+Alternatively, you can run the [Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) and [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) APIs instead of clicking **Validate KMS Key** and **Add** in the dialog box. The following `POST` request verifies the IAM role, the key metadata, and the enabled state of the key without registering it.
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/validate" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "aws-us-west-2",
+    "keyIdentifier": "arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+    "externalCred": {
+        "roleArn": "arn:aws:iam::111122223333:role/my-zilliz-cmek-role",
+        "externalId": "af5e7b2c-3d4e-4f5a-8b9c-0d1e2f3a4b5c"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "success": true,
+#         "message": ""
+#     }
+# }
+```
+
+Once the validation succeeds, send the same request body to the [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) endpoint to add the key:
+
+```bash
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "aws-us-west-2",
+    "keyIdentifier": "arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+    "externalCred": {
+        "roleArn": "arn:aws:iam::111122223333:role/my-zilliz-cmek-role",
+        "externalId": "af5e7b2c-3d4e-4f5a-8b9c-0d1e2f3a4b5c"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
 
 <Admonition type="info" title="Notes">
 
@@ -134,6 +188,60 @@ You can view the added AWS KMS keys on the Zilliz Cloud console.
 
 </Procedures>
 
+<NextChannel action="include">
+
+Alternatively, you can manage the added keys programmatically. The following `GET` request lists all KMS keys added to the target project. For details of a specific key, call [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) with its `integrationId`.
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request GET \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys?projectId=proj-xxxxxx&currentPage=1&pageSize=10" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "customerManagedEncryptionKeys": [
+#             {
+#                 "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+#                 "regionId": "aws-us-west-2",
+#                 "keyIdentifier": "arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+#                 "externalCred": {
+#                     "roleArn": "arn:aws:iam::111122223333:role/my-zilliz-cmek-role",
+#                     "externalId": "af5e7b2c-3d4e-4f5a-8b9c-0d1e2f3a4b5c"
+#                 },
+#                 "status": "AVAILABLE",
+#                 "message": "",
+#                 "createTime": "2026-01-15T08:00:00Z"
+#             }
+#         ],
+#         "count": 1,
+#         "currentPage": 1,
+#         "pageSize": 10
+#     }
+# }
+```
+
+When a KMS key is no longer needed, you can also remove it by calling the [Delete Customer Managed Encryption Key Configuration](/reference/restful/delete-customer-managed-encryption-key-configuration-v2) API. Deleting only removes the key registration from Zilliz Cloud and does not delete the key or revoke any IAM permissions in AWS KMS.
+
+```bash
+export TOKEN="YOUR_API_KEY"
+export INTEGRATION_ID="integ-xxxxxxxxxxxxxxxxxxx"
+
+curl --request DELETE \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/${INTEGRATION_ID}" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
 
 When a KMS key is no longer needed, you can delete it if any clusters do not use it.
 

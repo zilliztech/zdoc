@@ -1,42 +1,50 @@
 ---
 title: "Manage Snapshots (Console) | Cloud"
 slug: /manage-snapshots-console
-sidebar_label: "Manage Snapshots (Console)"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Instead of managing snapshots programmatically using SDKs, you can also manage them in the Zilliz Cloud console. In this guide, you will learn how to create a snapshot, restore it to a new collection, drop it, and configure snapshot policies for Zilliz Cloud to create snapshots on a schedule. | Cloud"
 type: origin
-token: PSK1wxf6Qi2EENkCjc2cyNBSn0g
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manage-snapshots-console
+sidebar_label: "Manage Snapshots (Console)"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-snapshots-console/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Snapshots (Console)
 
 Instead of managing snapshots programmatically using SDKs, you can also manage them in the Zilliz Cloud console. In this guide, you will learn how to create a snapshot, restore it to a new collection, drop it, and configure snapshot policies for Zilliz Cloud to create snapshots on a schedule.
 
+<NextChannel action="exclude">
+
 <Admonition type="info" title="Note">
 
 This feature is available only for Dedicated clusters.
 
-<NextChannel action="include">
-
-Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
+</Admonition>
 
 </NextChannel>
 
+<NextChannel action="include">
+
+<Admonition type="info" title="Note">
+
+This feature is available only for Dedicated clusters.
+
+Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
+
 </Admonition>
+
+</NextChannel>
 
 ## Create a snapshot\{#create-a-snapshot}
 
@@ -72,7 +80,7 @@ With a listed snapshot, you can restore it to a new collection.
 
 1. Click **...** In **Actions**, and click **Restore** from the drop-down list.
 
-1. In the prompted **Restore snapshot** dialog, 
+1. In the prompted **Restore snapshot** dialog,
 
     1. Set the target database.
 

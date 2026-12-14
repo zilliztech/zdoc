@@ -37,7 +37,7 @@ This topic lists the possible issues that you may encounter while planning your 
 
 A compute unit (CU) is a group of hardware resources for serving your indexes and search requests. You can simply consider a CU as a fully-managed physical node for deploying search service.
 
-For more details, see [Select the Right CU](./cu-types-explained).
+For more details, see [Select the Right CU](/docs/cu-types-explained).
 
 ### What is a vCU? How does it get calculated?\{#what-is-a-vcu-how-does-it-get-calculated}
 
@@ -53,7 +53,7 @@ You can use our [calculator](https://zilliz.com/pricing) to get a cost estimate 
 
 ### Does Zilliz Cloud support deployment on Azure?\{#does-zilliz-cloud-support-deployment-on-azure}
 
-Yes. Zilliz Cloud now supports deployment on Azure. See [Cloud Providers & Regions](./cloud-providers-and-regions)
+Yes. Zilliz Cloud now supports deployment on Azure. See [Cloud Providers & Regions](/docs/cloud-providers-and-regions)
 
 ### How can I request a new cloud region?\{#how-can-i-request-a-new-cloud-region}
 

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "quick-start-to-external-data-lake-search",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "1f4af1f333ddfc294af2c3bc43d1411c83c8187f2016849107d79c8f32a2e5e4",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
+      "sha256": "88503b066582e0d95ccd1f4d36854a91cd4d173989899527aadb97d308828595",
+      "channels": {
+        "current_sha256": "40513fb72d2b549a539e1001e74984c0a4fc4245de9d9d0755cf748d9931f292",
+        "next_sha256": "40513fb72d2b549a539e1001e74984c0a4fc4245de9d9d0755cf748d9931f292"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search.md",
+      "sha256": "24d7559030ffd0fe6696cec04a39311d4a05efd7f0da2bd333b10dacedeff5fe",
+      "channels": {
+        "current_sha256": "90537079b964a40360aecae28a6857df244736a297b3bb41564364d2291d8240",
+        "next_sha256": "90537079b964a40360aecae28a6857df244736a297b3bb41564364d2291d8240"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "KdwFwQnDNisT4skHH6Hc16uInji"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "search-in-lake-search",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "4b04067869812389eff50ce2144fc182949398e85fbb3cd4e935efe8454e2637",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
+      "sha256": "ed38158fabcc0ff02d0781beb622a3387c3112bd31f67502833e16d6c65c29a4",
+      "channels": {
+        "current_sha256": "38c06c898205af0b56ea3a37cdb174423d2d80f8a9db5a8440003ac8eb6e61da",
+        "next_sha256": "38c06c898205af0b56ea3a37cdb174423d2d80f8a9db5a8440003ac8eb6e61da"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "Rru4wUtrfiPkeYkuuTIc7pQGnLh"
+}

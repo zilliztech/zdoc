@@ -1,25 +1,23 @@
 ---
 title: "Create EKS IAM Role | BYOC"
 slug: /create-eks-role
-sidebar_label: "Create EKS IAM Role"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page describes how to create and configure an IAM role for Zilliz Cloud to deploy an EKS cluster for your Zilliz Cloud project. | BYOC"
 type: origin
-token: IJBcwPCeGirLRGkVt1Vc580ynff
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-create-eks-role
+sidebar_label: "Create EKS IAM Role"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-eks-role/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Create EKS IAM Role
@@ -152,7 +150,7 @@ The following table lists the permissions to add as attached policies. Click the
 | [AmazonEKSClusterPolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonEKSClusterPolicy.html) | AWS | Provides Kubernetes the permissions it requires to manage resources on your behalf. |
 | [AmazonEKSVPCResourceController](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonEKSVPCResourceController.html) | AWS | Allows VPC Resource Controller to manage ENI and IPs for worker nodes. |
 
-After you choose **Attach policies**, in the **Other permissions policies** section on the page that opens, fill in the name of each AWS-managed policy listed above in the search box and select the radio box in front of it. Once you have selected all the required policies, click **Add permissions**. 
+After you choose **Attach policies**, in the **Other permissions policies** section on the page that opens, fill in the name of each AWS-managed policy listed above in the search box and select the radio box in front of it. Once you have selected all the required policies, click **Add permissions**.
 
 You will find that these policies are listed in the **Permissions** policies list.
 
@@ -175,4 +173,3 @@ The following table lists the policies that need to be added as customer inline 
 After you choose **Create inline policy**, on the **Specify permissions** page, click **JSON** in the **Policy editor** section to open the policy editor. Then copy one of the above permissions and paste it into the policy editor.
 
 Click **Next**, and set **Policy name** in **Policy details**. Once you have added all the listed inline policies, click **Create policy**. You will find that these policies are listed in the **Permissions** policies list.
-

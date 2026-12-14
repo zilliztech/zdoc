@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "quick-start-to-lake-search",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "86fac4a0e7bb46c9f54c63a651b6c94497b38e902f8bd396d2eccc95785cc3e6",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
+      "sha256": "9b89a5025926eaf8b64089062cf0fe74ca6028f087494dee735711ddf847f72f",
+      "channels": {
+        "current_sha256": "4d41613218c677e80f33a91ec6bdf9209d680eb9c41a973627bdc20680befac0",
+        "next_sha256": "4d41613218c677e80f33a91ec6bdf9209d680eb9c41a973627bdc20680befac0"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
+      "sha256": "4a9869fd4e0b99e39b5637feb3a30b2e622dbc5b79d7b15ef68ffa80285c7c55",
+      "channels": {
+        "current_sha256": "735163566c32758cff406bcc2130628eba9468d829d253d643a47f3eea707fe2",
+        "next_sha256": "735163566c32758cff406bcc2130628eba9468d829d253d643a47f3eea707fe2"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "GQN0wDCrni4n36kyeVQcF41Lned"
+}

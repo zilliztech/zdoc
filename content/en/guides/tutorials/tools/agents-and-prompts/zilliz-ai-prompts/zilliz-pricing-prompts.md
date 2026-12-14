@@ -1,22 +1,20 @@
 ---
 title: "Pricing | Cloud"
 slug: /zilliz-pricing-prompts
-sidebar_label: "Pricing"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can use this prompt for AI-powered IDEs, helping AI assistants implement Zilliz Cloud features correctly and efficiently. | Cloud"
 type: origin
-token: PEYWwW3FoiZ08jkOCQDcZCCrnQe
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-zilliz-pricing-prompts
+sidebar_label: "Pricing"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-pricing-prompts/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Pricing
 
@@ -90,4 +88,3 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
   - private networking needs
   - whether the workload is dev/test or production
 ```
-

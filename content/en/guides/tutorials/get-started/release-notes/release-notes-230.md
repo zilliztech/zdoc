@@ -28,7 +28,7 @@ This release is compatible with **Milvus 2.2.x** and **Milvus 2.3.x (Beta)**.
 
 ## New AWS Region: Frankfurt (aws-eu-central-1) - Now Live\{#new-aws-region-frankfurt-aws-eu-central-1-now-live}
 
-We're delighted to unveil our new AWS Frankfurt region, designed to better cater to our European user base. This region not only provides enhanced support but also offers the convenience of AWS Marketplace payment options. For all available cloud regions, refer to [Cloud Providers & Regions](./cloud-providers-and-regions).
+We're delighted to unveil our new AWS Frankfurt region, designed to better cater to our European user base. This region not only provides enhanced support but also offers the convenience of AWS Marketplace payment options. For all available cloud regions, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions).
 
 ## Innovative Beta Features\{#innovative-beta-features}
 
@@ -80,7 +80,7 @@ We've also implemented several enhancements to improve your overall experience:
 
 - ***Self-Service Account Deletion***
 
-    Easily [delete your own accounts](./undefined#close-your-account) or [organizations](/docs/organization-settings) for greater control over your profile.
+    Easily delete your own accounts or [organizations](/docs/organization-settings) for greater control over your profile.
 
 - ***Stability Enhancements***
 

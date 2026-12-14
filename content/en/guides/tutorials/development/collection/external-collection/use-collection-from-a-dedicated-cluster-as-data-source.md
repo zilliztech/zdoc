@@ -1,17 +1,18 @@
 ---
 title: "Use a Collection from a Dedicated Cluster as Data Source | Cloud"
 slug: /use-collection-from-a-dedicated-cluster-as-data-source
-sidebar_label: "Collection as Source"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can use a collection on another Zilliz Cloud dedicated cluster as the data source of an external collection. | Cloud"
 type: origin
-token: AzxFwQpn4iRElfkDrbVcorGqnYd
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-use-collection-from-a-dedicated-cluster-as-data-source
+sidebar_label: "Collection as Source"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-collection-from-a-dedicated-cluster-as-data-source/source.md"
 
 ---
 

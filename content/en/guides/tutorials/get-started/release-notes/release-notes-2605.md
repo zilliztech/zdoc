@@ -84,7 +84,7 @@ import Grid from '@site/src/components/Grid';
 
         For these non-always-on workloads, both Search in Lake-Search and Serverless follow a pay-as-you-go model. However, as our experiment shows, for a 1B-vector workload with 10 hours of accumulated active compute per month, the total cost of Search in Lake-Search is only about 1/15 that of Serverless (&#36;318 vs. &#36;4,937).
 
-        For details, please refer to [Quickstart to Lake-Search (Managed Collection)](./quick-start-to-lake-search) and [Lake-Search Cost](/docs/lake-search-cost).
+        For details, please refer to [Quickstart to Lake-Search (Managed Collection)](/docs/quick-start-to-lake-search) and [Lake-Search Cost](/docs/lake-search-cost).
 
         **External Data Lake Search**
 
@@ -94,7 +94,7 @@ import Grid from '@site/src/components/Grid';
 
         To address this, Zilliz provides an External Collection mode — a zero-copy logical mapping to customer-owned lake tables with high-performance indexing and full-spectrum search capabilities built on top.
 
-        Learn how to index and accelerate your existing data lake, refer to [Quickstart to External Data Lake Search](./quick-start-to-external-data-lake-search).
+        Learn how to index and accelerate your existing data lake, refer to [Quickstart to External Data Lake Search](/docs/quick-start-to-external-data-lake-search).
 
         Lake-Search is accessible through the Zilliz Cloud console, REST API, PyMilvus, and Zilliz CLI. It introduces usage-based billing across compute, storage, and storage requests — including Query CU, Indexing CU, Project Database Storage, and Storage Requests.
 
@@ -174,7 +174,7 @@ import Grid from '@site/src/components/Grid';
 
         Large TopK is now supported at the collection level, expanding the maximum number of returned entities from 16,384 to 1,000,000 for enabled collections. Available on both Serving Cluster and Lake-Search, it is ideal for data mining and batch analysis workloads — enabling broader candidate recall for use cases such as candidate generation, model evaluation, and large-scale similarity search.
 
-        For details, refer to [Use Large TopK](./use-large-topk).
+        For details, refer to [Use Large TopK](/docs/use-large-topk).
 
         ## Enhancements\{#enhancements}
 

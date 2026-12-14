@@ -1,22 +1,22 @@
 ---
 title: "Agents & Prompts | Cloud"
 slug: /agents-and-prompts
-sidebar_label: "Agents & Prompts"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "The Zilliz Cloud Agents and Prompts ecosystem provides AI-powered tools to help developers build with Zilliz Cloud more efficiently using natural language and intelligent assistance. | Cloud"
 type: origin
-token: GEw3wMvvti0FoNk4194c4GHBn8d
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-agents-and-prompts
+sidebar_label: "Agents & Prompts"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/agents-and-prompts/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Agents & Prompts
 
@@ -129,7 +129,7 @@ Curated prompt library for AI-powered IDEs to help AI assistants implement Zilli
 
 - **Zilliz CLI**: Command-line interface for scripting and automation. For details, refer to [Zilliz CLI Reference](/reference/cli/cli/overview).
 
-- **SDKs**: Python, Java, Node.js, Go, and Rust for programmatic access. For details, refer to 
+- **SDKs**: Python, Java, Node.js, Go, and Rust for programmatic access. For details, refer to
 
     - [Python](/reference/python)
 
@@ -152,7 +152,5 @@ Curated prompt library for AI-powered IDEs to help AI assistants implement Zilli
 1. **For any IDE**: Add AI Prompts to your project
 
 ## What's more\{#whats-more}
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

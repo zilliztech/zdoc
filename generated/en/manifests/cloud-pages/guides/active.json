@@ -34,6 +34,2730 @@
       ]
     },
     {
+      "page_url": "tutorials/architecture/best-practices/environment-isolation",
+      "page": "environment-isolation",
+      "feishu_doc_token": "LQwnwNY73iCd8Hkj55ZczQTOn6g",
+      "feishu_aliases": [
+        "LQwnwNY73iCd8Hkj55ZczQTOn6g"
+      ],
+      "anchors": {
+        "Environment Isolation": "environment-isolation",
+        "environment-isolation": "environment-isolation",
+        "Organization-level isolation": "organization-level-isolation",
+        "organization-level-isolation": "organization-level-isolation",
+        "Project-level isolation": "project-level-isolation",
+        "project-level-isolation": "project-level-isolation",
+        "Cluster-level isolation": "cluster-level-isolation",
+        "cluster-level-isolation": "cluster-level-isolation",
+        "Choosing the right isolation strategy": "choosing-the-right-isolation-strategy",
+        "choosing-the-right-isolation-strategy": "choosing-the-right-isolation-strategy"
+      },
+      "last_seen_record_id": "recvm2llPcQKpN",
+      "record": "generated/en/manifests/cloud-pages/guides/environment-isolation.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/architecture/best-practices/environment-isolation"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/architecture/best-practices/environment-isolation"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/architecture/best-practices/multi-stage-reranking",
+      "page": "multi-stage-reranking",
+      "feishu_doc_token": "JG7pw4AmkijJuWkBmLnc21pVnMe",
+      "feishu_aliases": [
+        "JG7pw4AmkijJuWkBmLnc21pVnMe"
+      ],
+      "anchors": {
+        "Multi-Stage Reranking": "multi-stage-reranking",
+        "multi-stage-reranking": "multi-stage-reranking",
+        "How multi-stage reranking works": "how-multi-stage-reranking-works",
+        "how-multi-stage-reranking-works": "how-multi-stage-reranking-works",
+        "Function Chain operations": "function-chain-operations",
+        "function-chain-operations": "function-chain-operations",
+        "Example: Rerank news articles": "example-rerank-news-articles",
+        "example-rerank-news-articles": "example-rerank-news-articles",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create a collection": "create-a-collection",
+        "create-a-collection": "create-a-collection",
+        "Insert sample data": "insert-sample-data",
+        "insert-sample-data": "insert-sample-data",
+        "Configure Function Chains": "configure-function-chains",
+        "configure-function-chains": "configure-function-chains",
+        "Run vector search": "run-vector-search",
+        "run-vector-search": "run-vector-search",
+        "Understand the results": "understand-the-results",
+        "understand-the-results": "understand-the-results",
+        "1. Initial segment candidates": "1-initial-segment-candidates",
+        "1-initial-segment-candidates": "1-initial-segment-candidates",
+        "2. L0: Combine similarity and popularity": "2-l0-combine-similarity-and-popularity",
+        "2-l0-combine-similarity-and-popularity": "2-l0-combine-similarity-and-popularity",
+        "3. L1: Incorporate freshness": "3-l1-incorporate-freshness",
+        "3-l1-incorporate-freshness": "3-l1-incorporate-freshness",
+        "4. L2: Sort and limit global candidates": "4-l2-sort-and-limit-global-candidates",
+        "4-l2-sort-and-limit-global-candidates": "4-l2-sort-and-limit-global-candidates",
+        "Candidates ranked before the L2 limit": "candidates-ranked-before-the-l2-limit",
+        "candidates-ranked-before-the-l2-limit": "candidates-ranked-before-the-l2-limit",
+        "Returned search results": "returned-search-results",
+        "returned-search-results": "returned-search-results",
+        "Control candidate counts with limits": "control-candidate-counts-with-limits",
+        "control-candidate-counts-with-limits": "control-candidate-counts-with-limits",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps",
+        "Limits and considerations": "limits-and-considerations",
+        "limits-and-considerations": "limits-and-considerations"
+      },
+      "last_seen_record_id": "reczz28gWrxD04y4",
+      "record": "generated/en/manifests/cloud-pages/guides/multi-stage-reranking.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/architecture/best-practices/multi-stage-reranking"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/architecture/best-practices/multi-stage-reranking"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/architecture/best-practices/perf-benchmark-vectordb",
+      "page": "perf-benchmark-vectordb",
+      "feishu_doc_token": "Za3QwAcfjiSSvxk8UzUcTPmfnmb",
+      "feishu_aliases": [
+        "Za3QwAcfjiSSvxk8UzUcTPmfnmb"
+      ],
+      "anchors": {
+        "Performance Benchmarking with VectorDBBench": "performance-benchmarking-with-vectordbbench",
+        "performance-benchmarking-with-vectordbbench": "performance-benchmarking-with-vectordbbench",
+        "Overview": "overview",
+        "overview": "overview",
+        "Benchmark metrics": "benchmark-metrics",
+        "benchmark-metrics": "benchmark-metrics",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Procedures": "procedures",
+        "procedures": "procedures",
+        "Set up testing environment": "set-up-testing-environment",
+        "set-up-testing-environment": "set-up-testing-environment",
+        "Install and start VectorDBBench": "install-and-start-vectordbbench",
+        "install-and-start-vectordbbench": "install-and-start-vectordbbench",
+        "Configure your benchmarking test": "configure-your-benchmarking-test",
+        "configure-your-benchmarking-test": "configure-your-benchmarking-test",
+        "View benchmarking results": "view-benchmarking-results",
+        "view-benchmarking-results": "view-benchmarking-results"
+      },
+      "last_seen_record_id": "recvm2lpUlriws",
+      "record": "generated/en/manifests/cloud-pages/guides/perf-benchmark-vectordb.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/architecture/best-practices/perf-benchmark-vectordb"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/architecture/best-practices/perf-benchmark-vectordb"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/architecture/data-resilience",
+      "page": "data-resilience",
+      "feishu_doc_token": "YBDGwmFYkiRmRIkKGsscRjDmnIb",
+      "feishu_aliases": [
+        "YBDGwmFYkiRmRIkKGsscRjDmnIb"
+      ],
+      "anchors": {
+        "Data Resilience": "data-resilience",
+        "data-resilience": "data-resilience",
+        "Core Capabilities": "core-capabilities",
+        "core-capabilities": "core-capabilities",
+        "Key Concepts": "key-concepts",
+        "key-concepts": "key-concepts",
+        "Core Metrics": "core-metrics",
+        "core-metrics": "core-metrics",
+        "Fault Tolerance Scope": "fault-tolerance-scope",
+        "fault-tolerance-scope": "fault-tolerance-scope",
+        "Resilience Architecture Tiers": "resilience-architecture-tiers",
+        "resilience-architecture-tiers": "resilience-architecture-tiers",
+        "High Availability (HA) Tiers": "high-availability-ha-tiers",
+        "high-availability-ha-tiers": "high-availability-ha-tiers",
+        "Disaster Recovery (DR) Tiers": "disaster-recovery-dr-tiers",
+        "disaster-recovery-dr-tiers": "disaster-recovery-dr-tiers",
+        "Quick Selection Guide": "quick-selection-guide",
+        "quick-selection-guide": "quick-selection-guide",
+        "Business Tiering & Resilience Recommendations": "business-tiering-and-resilience-recommendations",
+        "business-tiering-and-resilience-recommendations": "business-tiering-and-resilience-recommendations",
+        "Tier 1 – Mission-Critical Workloads": "tier-1-mission-critical-workloads",
+        "tier-1-mission-critical-workloads": "tier-1-mission-critical-workloads",
+        "Tier 2 – Important Business Systems": "tier-2-important-business-systems",
+        "tier-2-important-business-systems": "tier-2-important-business-systems",
+        "Tier 3 – General Applications": "tier-3-general-applications",
+        "tier-3-general-applications": "tier-3-general-applications",
+        "Tier 4 – Non-Critical Workloads": "tier-4-non-critical-workloads",
+        "tier-4-non-critical-workloads": "tier-4-non-critical-workloads",
+        "Cost Optimization Decision Matrix": "cost-optimization-decision-matrix",
+        "cost-optimization-decision-matrix": "cost-optimization-decision-matrix",
+        "Frequently Asked Questions (FAQ)": "frequently-asked-questions-faq",
+        "frequently-asked-questions-faq": "frequently-asked-questions-faq"
+      },
+      "last_seen_record_id": "recvm2l2JQGMEd",
+      "record": "generated/en/manifests/cloud-pages/guides/data-resilience.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/architecture/data-resilience"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/architecture/data-resilience"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/architecture/data-security",
+      "page": "data-security",
+      "feishu_doc_token": "SIhBwKFJri4u2CkyD3ucnO7an3g",
+      "feishu_aliases": [
+        "SIhBwKFJri4u2CkyD3ucnO7an3g"
+      ],
+      "anchors": {
+        "Data Security": "data-security",
+        "data-security": "data-security",
+        "Account and Privacy Protection": "account-and-privacy-protection",
+        "account-and-privacy-protection": "account-and-privacy-protection",
+        "Data Isolation & Residency": "data-isolation-and-residency",
+        "data-isolation-and-residency": "data-isolation-and-residency",
+        "Authentication": "authentication",
+        "authentication": "authentication",
+        "Access Control": "access-control",
+        "access-control": "access-control",
+        "Secure Network Access": "secure-network-access",
+        "secure-network-access": "secure-network-access",
+        "Data Encryption": "data-encryption",
+        "data-encryption": "data-encryption",
+        "In Transit": "in-transit",
+        "in-transit": "in-transit",
+        "At Rest": "at-rest",
+        "at-rest": "at-rest",
+        "Audit Logging and Monitoring": "audit-logging-and-monitoring",
+        "audit-logging-and-monitoring": "audit-logging-and-monitoring",
+        "Data Integrity and Backup": "data-integrity-and-backup",
+        "data-integrity-and-backup": "data-integrity-and-backup",
+        "Certificates and TLS": "certificates-and-tls",
+        "certificates-and-tls": "certificates-and-tls",
+        "Summary": "summary",
+        "summary": "summary",
+        "VPC Isolation in BYOC": "vpc-isolation-in-byoc",
+        "vpc-isolation-in-byoc": "vpc-isolation-in-byoc"
+      },
+      "last_seen_record_id": "recvm2l3Q2MoBD",
+      "record": "generated/en/manifests/cloud-pages/guides/data-security.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/architecture/data-security"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/architecture/data-security"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/client-libraries/install-sdks",
+      "page": "install-sdks",
+      "feishu_doc_token": "J274wT61xiEM4fkYeL8cMb4Pnbd",
+      "feishu_aliases": [
+        "J274wT61xiEM4fkYeL8cMb4Pnbd"
+      ],
+      "anchors": {
+        "Install SDKs": "install-sdks",
+        "install-sdks": "install-sdks",
+        "SDK Compatibility": "sdk-compatibility",
+        "sdk-compatibility": "sdk-compatibility",
+        "Install PyMilvus: Python SDK": "install-pymilvus-python-sdk",
+        "install-pymilvus-python-sdk": "install-pymilvus-python-sdk",
+        "Install Node.js SDK": "install-nodejs-sdk",
+        "install-nodejs-sdk": "install-nodejs-sdk",
+        "Install Java SDK": "install-java-sdk",
+        "install-java-sdk": "install-java-sdk",
+        "Install Go SDK": "install-go-sdk",
+        "install-go-sdk": "install-go-sdk",
+        "Install C++ SDK": "install-c-sdk",
+        "install-c-sdk": "install-c-sdk",
+        "Install Rust SDK": "install-rust-sdk",
+        "install-rust-sdk": "install-rust-sdk",
+        "Install C# SDK": "install-c-sdk-1",
+        "install-c-sdk-1": "install-c-sdk-1"
+      },
+      "last_seen_record_id": "recvm27Y8Z4pkq",
+      "record": "generated/en/manifests/cloud-pages/guides/install-sdks.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/client-libraries/install-sdks"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/client-libraries/install-sdks"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/byoc-intro",
+      "page": "byoc-intro",
+      "feishu_doc_token": "RZqzw4UPkiikHOkdoa4chGDgnWX",
+      "feishu_aliases": [
+        "RZqzw4UPkiikHOkdoa4chGDgnWX"
+      ],
+      "anchors": {
+        "BYOC Overview": "byoc-overview",
+        "byoc-overview": "byoc-overview",
+        "Why use Zilliz BYOC": "why-use-zilliz-byoc",
+        "why-use-zilliz-byoc": "why-use-zilliz-byoc",
+        "How it works": "how-it-works",
+        "how-it-works": "how-it-works",
+        "BYOC": "byoc",
+        "byoc": "byoc",
+        "BYOC-I": "byoc-i",
+        "byoc-i": "byoc-i",
+        "Security assurance": "security-assurance",
+        "security-assurance": "security-assurance",
+        "Network security": "network-security",
+        "network-security": "network-security",
+        "Access control": "access-control",
+        "access-control": "access-control",
+        "Encryption in transit": "encryption-in-transit",
+        "encryption-in-transit": "encryption-in-transit",
+        "Encryption at rest": "encryption-at-rest",
+        "encryption-at-rest": "encryption-at-rest",
+        "Cost management": "cost-management",
+        "cost-management": "cost-management"
+      },
+      "last_seen_record_id": "recvlPkewx7TAt",
+      "record": "generated/en/manifests/cloud-pages/guides/byoc-intro.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/byoc-intro"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/configure-vpc",
+      "page": "configure-vpc",
+      "feishu_doc_token": "U3mEwtr42i7GJsk25nzcc4KonUc",
+      "feishu_aliases": [
+        "U3mEwtr42i7GJsk25nzcc4KonUc"
+      ],
+      "anchors": {
+        "Configure a Customer-Managed VPC on AWS": "configure-a-customer-managed-vpc-on-aws",
+        "configure-a-customer-managed-vpc-on-aws": "configure-a-customer-managed-vpc-on-aws",
+        "VPC requirements": "vpc-requirements",
+        "vpc-requirements": "vpc-requirements",
+        "VPC regions": "vpc-regions",
+        "vpc-regions": "vpc-regions",
+        "VPC IP address ranges": "vpc-ip-address-ranges",
+        "vpc-ip-address-ranges": "vpc-ip-address-ranges",
+        "Subnets": "subnets",
+        "subnets": "subnets",
+        "DNS support": "dns-support",
+        "dns-support": "dns-support",
+        "NAT gateway": "nat-gateway",
+        "nat-gateway": "nat-gateway",
+        "Security group": "security-group",
+        "security-group": "security-group",
+        "VPC endpoint": "vpc-endpoint",
+        "vpc-endpoint": "vpc-endpoint",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Step 1: Create VPC and resources": "step-1-create-vpc-and-resources",
+        "step-1-create-vpc-and-resources": "step-1-create-vpc-and-resources",
+        "Step 2: Create a security group": "step-2-create-a-security-group",
+        "step-2-create-a-security-group": "step-2-create-a-security-group",
+        "Step 3: (Optional) Create a VPC endpoint": "step-3-optional-create-a-vpc-endpoint",
+        "step-3-optional-create-a-vpc-endpoint": "step-3-optional-create-a-vpc-endpoint",
+        "Step 4: Submit VPC information to Zilliz Cloud": "step-4-submit-vpc-information-to-zilliz-cloud",
+        "step-4-submit-vpc-information-to-zilliz-cloud": "step-4-submit-vpc-information-to-zilliz-cloud"
+      },
+      "last_seen_record_id": "recvlPlsU9loYA",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-vpc.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-aws/configure-vpc"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/create-bucket-and-role",
+      "page": "create-bucket-and-role",
+      "feishu_doc_token": "Lv1Pw8lORiaX44kjGL0cNnpPnub",
+      "feishu_aliases": [
+        "Lv1Pw8lORiaX44kjGL0cNnpPnub"
+      ],
+      "anchors": {
+        "Create S3 Bucket and IAM Role": "create-s3-bucket-and-iam-role",
+        "create-s3-bucket-and-iam-role": "create-s3-bucket-and-iam-role",
+        "Best practices for the S3 bucket": "best-practices-for-the-s3-bucket",
+        "best-practices-for-the-s3-bucket": "best-practices-for-the-s3-bucket",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Step 1: Create the S3 bucket": "step-1-create-the-s3-bucket",
+        "step-1-create-the-s3-bucket": "step-1-create-the-s3-bucket",
+        "Step 2: Create an IAM role to access the S3 bucket": "step-2-create-an-iam-role-to-access-the-s3-bucket",
+        "step-2-create-an-iam-role-to-access-the-s3-bucket": "step-2-create-an-iam-role-to-access-the-s3-bucket",
+        "Step 3: Add permissions": "step-3-add-permissions",
+        "step-3-add-permissions": "step-3-add-permissions"
+      },
+      "last_seen_record_id": "recvlPlkNObtb4",
+      "record": "generated/en/manifests/cloud-pages/guides/create-bucket-and-role.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-aws/create-bucket-and-role"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/create-cross-account-role",
+      "page": "create-cross-account-role",
+      "feishu_doc_token": "TQpDw2mkViTQ98k9RbfcxUarneb",
+      "feishu_aliases": [
+        "TQpDw2mkViTQ98k9RbfcxUarneb"
+      ],
+      "anchors": {
+        "Create Cross-Account IAM Role": "create-cross-account-iam-role",
+        "create-cross-account-iam-role": "create-cross-account-iam-role",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Step 1: Create a cross-account IAM role": "step-1-create-a-cross-account-iam-role",
+        "step-1-create-a-cross-account-iam-role": "step-1-create-a-cross-account-iam-role",
+        "Step 2: Add permissions": "step-2-add-permissions",
+        "step-2-add-permissions": "step-2-add-permissions"
+      },
+      "last_seen_record_id": "recvlPlsMowtcY",
+      "record": "generated/en/manifests/cloud-pages/guides/create-cross-account-role.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-aws/create-cross-account-role"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/create-eks-role",
+      "page": "create-eks-role",
+      "feishu_doc_token": "IJBcwPCeGirLRGkVt1Vc580ynff",
+      "feishu_aliases": [
+        "IJBcwPCeGirLRGkVt1Vc580ynff"
+      ],
+      "anchors": {
+        "Create EKS IAM Role": "create-eks-iam-role",
+        "create-eks-iam-role": "create-eks-iam-role",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Step 1: Create an IAM role": "step-1-create-an-iam-role",
+        "step-1-create-an-iam-role": "step-1-create-an-iam-role",
+        "Step 2: Add permissions": "step-2-add-permissions",
+        "step-2-add-permissions": "step-2-add-permissions",
+        "Attach AWS-managed policies": "attach-aws-managed-policies",
+        "attach-aws-managed-policies": "attach-aws-managed-policies",
+        "Create inline policies": "create-inline-policies",
+        "create-inline-policies": "create-inline-policies"
+      },
+      "last_seen_record_id": "recvlPlpRvcKRo",
+      "record": "generated/en/manifests/cloud-pages/guides/create-eks-role.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-aws/create-eks-role"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/deploy-byoc-aws",
+      "page": "deploy-byoc-aws",
+      "feishu_doc_token": "DsqzwjegpiYSdtk1k75c1zXsnZc",
+      "feishu_aliases": [
+        "DsqzwjegpiYSdtk1k75c1zXsnZc"
+      ],
+      "anchors": {
+        "Deploy BYOC on AWS": "deploy-byoc-on-aws",
+        "deploy-byoc-on-aws": "deploy-byoc-on-aws",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Step 1: Create a project": "step-1-create-a-project",
+        "step-1-create-a-project": "step-1-create-a-project",
+        "Step 2: Deploy the data plane": "step-2-deploy-the-data-plane",
+        "step-2-deploy-the-data-plane": "step-2-deploy-the-data-plane",
+        "Step 2: Set up credentials": "step-2-set-up-credentials",
+        "step-2-set-up-credentials": "step-2-set-up-credentials",
+        "Step 3: Configure network settings": "step-3-configure-network-settings",
+        "step-3-configure-network-settings": "step-3-configure-network-settings",
+        "View deployment details": "view-deployment-details",
+        "view-deployment-details": "view-deployment-details",
+        "Suspend & Resume": "suspend-and-resume",
+        "suspend-and-resume": "suspend-and-resume",
+        "Technical support access": "technical-support-access",
+        "technical-support-access": "technical-support-access",
+        "Procedures": "procedures",
+        "procedures": "procedures"
+      },
+      "last_seen_record_id": "recvlPkm4XQO6N",
+      "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-aws.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-aws/deploy-byoc-aws"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/enable-tiered-storage-aws",
+      "page": "enable-tiered-storage-aws",
+      "feishu_doc_token": "EgovwOjveikizfkIk2Accq72nRh",
+      "feishu_aliases": [
+        "EgovwOjveikizfkIk2Accq72nRh"
+      ],
+      "anchors": {
+        "Enable Tiered Storage for Exisiting Clusters": "enable-tiered-storage-for-exisiting-clusters",
+        "enable-tiered-storage-for-exisiting-clusters": "enable-tiered-storage-for-exisiting-clusters",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Step 1: Upgrade the Provider": "step-1-upgrade-the-provider",
+        "step-1-upgrade-the-provider": "step-1-upgrade-the-provider",
+        "Step 2: Update data.tf": "step-2-update-datatf",
+        "step-2-update-datatf": "step-2-update-datatf",
+        "Step 3: Update EKS Module": "step-3-update-eks-module",
+        "step-3-update-eks-module": "step-3-update-eks-module",
+        "Step 4: Pass enable_tiered to the EKS Module": "step-4-pass-enabletiered-to-the-eks-module",
+        "step-4-pass-enabletiered-to-the-eks-module": "step-4-pass-enabletiered-to-the-eks-module",
+        "Step 5: Enable Tiered Storage in Zilliz Cloud Console": "step-5-enable-tiered-storage-in-zilliz-cloud-console",
+        "step-5-enable-tiered-storage-in-zilliz-cloud-console": "step-5-enable-tiered-storage-in-zilliz-cloud-console",
+        "Step 6: Verify": "step-6-verify",
+        "step-6-verify": "step-6-verify"
+      },
+      "last_seen_record_id": "recvlPlt4incmE",
+      "record": "generated/en/manifests/cloud-pages/guides/enable-tiered-storage-aws.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-aws/enable-tiered-storage-aws"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-aws/permissions-in-roles",
+      "page": "permissions-in-roles",
+      "feishu_doc_token": "IOPFwYrC2iJDw3k2iElcBrkMnef",
+      "feishu_aliases": [
+        "IOPFwYrC2iJDw3k2iElcBrkMnef"
+      ],
+      "anchors": {
+        "Permissions in Roles": "permissions-in-roles",
+        "permissions-in-roles": "permissions-in-roles",
+        "Storage role permissions": "storage-role-permissions",
+        "storage-role-permissions": "storage-role-permissions",
+        "EKS role permissions": "eks-role-permissions",
+        "eks-role-permissions": "eks-role-permissions",
+        "AWS-managed permissions": "aws-managed-permissions",
+        "aws-managed-permissions": "aws-managed-permissions",
+        "Permissions from Kubernetes SIGs": "permissions-from-kubernetes-sigs",
+        "permissions-from-kubernetes-sigs": "permissions-from-kubernetes-sigs",
+        "Cross-account role permissions": "cross-account-role-permissions",
+        "cross-account-role-permissions": "cross-account-role-permissions"
+      },
+      "last_seen_record_id": "recvlW7txLxq0L",
+      "record": "generated/en/manifests/cloud-pages/guides/permissions-in-roles.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-aws/permissions-in-roles"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/configure-vpc-gcp",
+      "page": "configure-vpc-gcp",
+      "feishu_doc_token": "C94rw7r38ij0eCkvQKBcEFJ1n0e",
+      "feishu_aliases": [
+        "C94rw7r38ij0eCkvQKBcEFJ1n0e"
+      ],
+      "anchors": {
+        "Configure a Customer-Managed VPC on GCP": "configure-a-customer-managed-vpc-on-gcp",
+        "configure-a-customer-managed-vpc-on-gcp": "configure-a-customer-managed-vpc-on-gcp",
+        "VPC requirements": "vpc-requirements",
+        "vpc-requirements": "vpc-requirements",
+        "VPC regions": "vpc-regions",
+        "vpc-regions": "vpc-regions",
+        "VPC IP address ranges": "vpc-ip-address-ranges",
+        "vpc-ip-address-ranges": "vpc-ip-address-ranges",
+        "Subnets": "subnets",
+        "subnets": "subnets",
+        "Cloud Router and NAT": "cloud-router-and-nat",
+        "cloud-router-and-nat": "cloud-router-and-nat",
+        "Firewall Rules": "firewall-rules",
+        "firewall-rules": "firewall-rules",
+        "Private Service Connect (PSC) endpoint": "private-service-connect-psc-endpoint",
+        "private-service-connect-psc-endpoint": "private-service-connect-psc-endpoint",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Step 1: Create a VPC network and add the primary subnet": "step-1-create-a-vpc-network-and-add-the-primary-subnet",
+        "step-1-create-a-vpc-network-and-add-the-primary-subnet": "step-1-create-a-vpc-network-and-add-the-primary-subnet",
+        "Step 2: Add the load-balancing subnet": "step-2-add-the-load-balancing-subnet",
+        "step-2-add-the-load-balancing-subnet": "step-2-add-the-load-balancing-subnet",
+        "Step 3: Set up the Cloud Router and NAT gateway": "step-3-set-up-the-cloud-router-and-nat-gateway",
+        "step-3-set-up-the-cloud-router-and-nat-gateway": "step-3-set-up-the-cloud-router-and-nat-gateway",
+        "Step 4: Add firewall rules": "step-4-add-firewall-rules",
+        "step-4-add-firewall-rules": "step-4-add-firewall-rules",
+        "Step 5: (Optional) Create a PSC endpoint": "step-5-optional-create-a-psc-endpoint",
+        "step-5-optional-create-a-psc-endpoint": "step-5-optional-create-a-psc-endpoint"
+      },
+      "last_seen_record_id": "recvlPlToCnpPD",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-vpc-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-gcp/configure-vpc-gcp"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/create-bucket-and-service-account",
+      "page": "create-bucket-and-service-account",
+      "feishu_doc_token": "RymGwWsFMi3VV1kXGmHckc2WnKc",
+      "feishu_aliases": [
+        "RymGwWsFMi3VV1kXGmHckc2WnKc"
+      ],
+      "anchors": {
+        "Create Cloud Storage Bucket and Service Account": "create-cloud-storage-bucket-and-service-account",
+        "create-cloud-storage-bucket-and-service-account": "create-cloud-storage-bucket-and-service-account",
+        "Best practices for the Cloud Storage bucket": "best-practices-for-the-cloud-storage-bucket",
+        "best-practices-for-the-cloud-storage-bucket": "best-practices-for-the-cloud-storage-bucket",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Step 1: Create a Cloud Storage bucket": "step-1-create-a-cloud-storage-bucket",
+        "step-1-create-a-cloud-storage-bucket": "step-1-create-a-cloud-storage-bucket",
+        "Step 2: Create a service account to access the bucket": "step-2-create-a-service-account-to-access-the-bucket",
+        "step-2-create-a-service-account-to-access-the-bucket": "step-2-create-a-service-account-to-access-the-bucket"
+      },
+      "last_seen_record_id": "recvlPlNC0A1sL",
+      "record": "generated/en/manifests/cloud-pages/guides/create-bucket-and-service-account.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-gcp/create-bucket-and-service-account"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/create-cross-account-sa",
+      "page": "create-cross-account-sa",
+      "feishu_doc_token": "GeaswUCLVi04xQkLl4vc7cbdnVh",
+      "feishu_aliases": [
+        "GeaswUCLVi04xQkLl4vc7cbdnVh"
+      ],
+      "anchors": {
+        "Create a Cross-Account Service Account": "create-a-cross-account-service-account",
+        "create-a-cross-account-service-account": "create-a-cross-account-service-account",
+        "Procedures": "procedures",
+        "procedures": "procedures",
+        "Step 1: Create custom roles": "step-1-create-custom-roles",
+        "step-1-create-custom-roles": "step-1-create-custom-roles",
+        "Create an instance group manager custom role": "create-an-instance-group-manager-custom-role",
+        "create-an-instance-group-manager-custom-role": "create-an-instance-group-manager-custom-role",
+        "Create an IAM custom role": "create-an-iam-custom-role",
+        "create-an-iam-custom-role": "create-an-iam-custom-role",
+        "Step 2: Create a service account": "step-2-create-a-service-account",
+        "step-2-create-a-service-account": "step-2-create-a-service-account",
+        "Grant access to other service accounts": "grant-access-to-other-service-accounts",
+        "grant-access-to-other-service-accounts": "grant-access-to-other-service-accounts",
+        "Impersonate Zilliz Cloud's service account": "impersonate-zilliz-clouds-service-account",
+        "impersonate-zilliz-clouds-service-account": "impersonate-zilliz-clouds-service-account"
+      },
+      "last_seen_record_id": "recvlPlR3CmUaN",
+      "record": "generated/en/manifests/cloud-pages/guides/create-cross-account-sa.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-gcp/create-cross-account-sa"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/create-gke-service-account",
+      "page": "create-gke-service-account",
+      "feishu_doc_token": "JkXDwmB2QijMfvkLoWEclz9Nnbe",
+      "feishu_aliases": [
+        "JkXDwmB2QijMfvkLoWEclz9Nnbe"
+      ],
+      "anchors": {
+        "Create GKE Service Account": "create-gke-service-account",
+        "create-gke-service-account": "create-gke-service-account",
+        "Procedure": "procedure",
+        "procedure": "procedure"
+      },
+      "last_seen_record_id": "recvlPlPupwziJ",
+      "record": "generated/en/manifests/cloud-pages/guides/create-gke-service-account.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-gcp/create-gke-service-account"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/deploy-byoc-gcp",
+      "page": "deploy-byoc-gcp",
+      "feishu_doc_token": "KmYgwHNOFiPQ9sk4bSDcMuIHnjC",
+      "feishu_aliases": [
+        "KmYgwHNOFiPQ9sk4bSDcMuIHnjC"
+      ],
+      "anchors": {
+        "Deploy BYOC on GCP": "deploy-byoc-on-gcp",
+        "deploy-byoc-on-gcp": "deploy-byoc-on-gcp",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Step 1: Deploy the data plane": "step-1-deploy-the-data-plane",
+        "step-1-deploy-the-data-plane": "step-1-deploy-the-data-plane",
+        "Step 2: Set up credentials": "step-2-set-up-credentials",
+        "step-2-set-up-credentials": "step-2-set-up-credentials",
+        "Step 3: Configure network settings": "step-3-configure-network-settings",
+        "step-3-configure-network-settings": "step-3-configure-network-settings",
+        "View deployment details": "view-deployment-details",
+        "view-deployment-details": "view-deployment-details",
+        "Suspend & Resume": "suspend-and-resume",
+        "suspend-and-resume": "suspend-and-resume",
+        "Technical support access": "technical-support-access",
+        "technical-support-access": "technical-support-access",
+        "Procedures": "procedures",
+        "procedures": "procedures"
+      },
+      "last_seen_record_id": "recvlPlLPRBcIZ",
+      "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-gcp/deploy-byoc-gcp"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/required-api-services-gcp",
+      "page": "required-api-services-gcp",
+      "feishu_doc_token": "WOQHwAlG0ibUgQkM18PcArMWnOc",
+      "feishu_aliases": [
+        "WOQHwAlG0ibUgQkM18PcArMWnOc"
+      ],
+      "anchors": {
+        "Required GCP API Services": "required-gcp-api-services",
+        "required-gcp-api-services": "required-gcp-api-services",
+        "Required API services": "required-api-services",
+        "required-api-services": "required-api-services",
+        "Enable required API services": "enable-required-api-services",
+        "enable-required-api-services": "enable-required-api-services",
+        "Verify the results": "verify-the-results",
+        "verify-the-results": "verify-the-results",
+        "On the GCP console": "on-the-gcp-console",
+        "on-the-gcp-console": "on-the-gcp-console",
+        "Using the gcloud CLI": "using-the-gcloud-cli",
+        "using-the-gcloud-cli": "using-the-gcloud-cli"
+      },
+      "last_seen_record_id": "recvlPlXeWA4cy",
+      "record": "generated/en/manifests/cloud-pages/guides/required-api-services-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-gcp/required-api-services-gcp"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-gcp/required-permissions-gcp",
+      "page": "required-permissions-gcp",
+      "feishu_doc_token": "ERIwwzvfuiLYIik9R4Ec0gCrnLb",
+      "feishu_aliases": [
+        "ERIwwzvfuiLYIik9R4Ec0gCrnLb"
+      ],
+      "anchors": {
+        "Required Permissions": "required-permissions",
+        "required-permissions": "required-permissions",
+        "Storage service account": "storage-service-account",
+        "storage-service-account": "storage-service-account",
+        "GKE service account": "gke-service-account",
+        "gke-service-account": "gke-service-account",
+        "Cross-account service account": "cross-account-service-account",
+        "cross-account-service-account": "cross-account-service-account"
+      },
+      "last_seen_record_id": "recvlPlVNYA39i",
+      "record": "generated/en/manifests/cloud-pages/guides/required-permissions-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-gcp/required-permissions-gcp"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-i-aws/deploy-byoc-i-aws",
+      "page": "deploy-byoc-i-aws",
+      "feishu_doc_token": "D1E4wLr5xiuHoFkJgblcHZ1FnLb",
+      "feishu_aliases": [
+        "D1E4wLr5xiuHoFkJgblcHZ1FnLb"
+      ],
+      "anchors": {
+        "Deploy BYOC-I on AWS": "deploy-byoc-i-on-aws",
+        "deploy-byoc-i-on-aws": "deploy-byoc-i-on-aws",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Applicable VPC regions": "applicable-vpc-regions",
+        "applicable-vpc-regions": "applicable-vpc-regions",
+        "Procedures": "procedures",
+        "procedures": "procedures",
+        "Step 1: Prepare the deployment environment": "step-1-prepare-the-deployment-environment",
+        "step-1-prepare-the-deployment-environment": "step-1-prepare-the-deployment-environment",
+        "Step 2: Create a project": "step-2-create-a-project",
+        "step-2-create-a-project": "step-2-create-a-project",
+        "Step 3: Prepare the data plane": "step-3-prepare-the-data-plane",
+        "step-3-prepare-the-data-plane": "step-3-prepare-the-data-plane",
+        "Step 4: Deploy the data plane": "step-4-deploy-the-data-plane",
+        "step-4-deploy-the-data-plane": "step-4-deploy-the-data-plane",
+        "Manage dataplanes": "manage-dataplanes",
+        "manage-dataplanes": "manage-dataplanes",
+        "Data planes with an Undeploy tag": "data-planes-with-an-undeploy-tag",
+        "data-planes-with-an-undeploy-tag": "data-planes-with-an-undeploy-tag",
+        "Data planes with a Deploying tag": "data-planes-with-a-deploying-tag",
+        "data-planes-with-a-deploying-tag": "data-planes-with-a-deploying-tag",
+        "Data planes with a Running tag": "data-planes-with-a-running-tag",
+        "data-planes-with-a-running-tag": "data-planes-with-a-running-tag",
+        "Technical support access": "technical-support-access",
+        "technical-support-access": "technical-support-access",
+        "Required permissions": "required-permissions",
+        "required-permissions": "required-permissions",
+        "VPC and networking resource permissions": "vpc-and-networking-resource-permissions",
+        "vpc-and-networking-resource-permissions": "vpc-and-networking-resource-permissions",
+        "IAM roles and BYOC-I deployment permissions": "iam-roles-and-byoc-i-deployment-permissions",
+        "iam-roles-and-byoc-i-deployment-permissions": "iam-roles-and-byoc-i-deployment-permissions",
+        "S3 bucket permissions": "s3-bucket-permissions",
+        "s3-bucket-permissions": "s3-bucket-permissions",
+        "EKS cluster and related resource permissions": "eks-cluster-and-related-resource-permissions",
+        "eks-cluster-and-related-resource-permissions": "eks-cluster-and-related-resource-permissions"
+      },
+      "last_seen_record_id": "recvlPltDGGu9S",
+      "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-i-aws.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-i-aws/deploy-byoc-i-aws"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-i-aws/remove-aws-byoc-i-project",
+      "page": "remove-aws-byoc-i-project",
+      "feishu_doc_token": "Yt3TwxIUMirFhfkkpefcOmT6niQ",
+      "feishu_aliases": [
+        "Yt3TwxIUMirFhfkkpefcOmT6niQ"
+      ],
+      "anchors": {
+        "Remove an AWS BYOC-I Project": "remove-an-aws-byoc-i-project",
+        "remove-an-aws-byoc-i-project": "remove-an-aws-byoc-i-project",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Step 1: Delete every vector database.": "step-1-delete-every-vector-database",
+        "step-1-delete-every-vector-database": "step-1-delete-every-vector-database",
+        "Step 2: Delete the data plane in Zilliz Cloud.": "step-2-delete-the-data-plane-in-zilliz-cloud",
+        "step-2-delete-the-data-plane-in-zilliz-cloud": "step-2-delete-the-data-plane-in-zilliz-cloud",
+        "Step 3: Wait until the data plane disappears.": "step-3-wait-until-the-data-plane-disappears",
+        "step-3-wait-until-the-data-plane-disappears": "step-3-wait-until-the-data-plane-disappears",
+        "Step 4: Apply the deletion-preparation change.": "step-4-apply-the-deletion-preparation-change",
+        "step-4-apply-the-deletion-preparation-change": "step-4-apply-the-deletion-preparation-change",
+        "Terraform file map": "terraform-file-map",
+        "terraform-file-map": "terraform-file-map",
+        "Enable S3 force destroy": "enable-s3-force-destroy",
+        "enable-s3-force-destroy": "enable-s3-force-destroy",
+        "Disable project deletion protection": "disable-project-deletion-protection",
+        "disable-project-deletion-protection": "disable-project-deletion-protection",
+        "Set credentials and required IDs": "set-credentials-and-required-ids",
+        "set-credentials-and-required-ids": "set-credentials-and-required-ids",
+        "Initialize and select the original workspace": "initialize-and-select-the-original-workspace",
+        "initialize-and-select-the-original-workspace": "initialize-and-select-the-original-workspace",
+        "Run Terraform apply from the root module": "run-terraform-apply-from-the-root-module",
+        "run-terraform-apply-from-the-root-module": "run-terraform-apply-from-the-root-module",
+        "Step 5: Destroy the AWS infrastructure.": "step-5-destroy-the-aws-infrastructure",
+        "step-5-destroy-the-aws-infrastructure": "step-5-destroy-the-aws-infrastructure"
+      },
+      "last_seen_record_id": "recvtW1on9E6ot",
+      "record": "generated/en/manifests/cloud-pages/guides/remove-aws-byoc-i-project.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-i-aws/remove-aws-byoc-i-project"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure",
+      "page": "deploy-byoc-i-azure",
+      "feishu_doc_token": "QuBiwrIJdiDw3ckVDKBcPofinfe",
+      "feishu_aliases": [
+        "QuBiwrIJdiDw3ckVDKBcPofinfe"
+      ],
+      "anchors": {
+        "Deploy BYOC-I on Microsoft Azure": "deploy-byoc-i-on-microsoft-azure",
+        "deploy-byoc-i-on-microsoft-azure": "deploy-byoc-i-on-microsoft-azure",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Applicable regions": "applicable-regions",
+        "applicable-regions": "applicable-regions",
+        "Procedures": "procedures",
+        "procedures": "procedures",
+        "Step 1: Prepare the deployment environment": "step-1-prepare-the-deployment-environment",
+        "step-1-prepare-the-deployment-environment": "step-1-prepare-the-deployment-environment",
+        "Step 2: Create a project": "step-2-create-a-project",
+        "step-2-create-a-project": "step-2-create-a-project",
+        "Step 3: Prepare the data plane": "step-3-prepare-the-data-plane",
+        "step-3-prepare-the-data-plane": "step-3-prepare-the-data-plane",
+        "Step 4: Deploy the data plane": "step-4-deploy-the-data-plane",
+        "step-4-deploy-the-data-plane": "step-4-deploy-the-data-plane",
+        "Manage dataplanes": "manage-dataplanes",
+        "manage-dataplanes": "manage-dataplanes",
+        "Data planes with an Undeploy tag": "data-planes-with-an-undeploy-tag",
+        "data-planes-with-an-undeploy-tag": "data-planes-with-an-undeploy-tag",
+        "Data planes with a Deploying tag": "data-planes-with-a-deploying-tag",
+        "data-planes-with-a-deploying-tag": "data-planes-with-a-deploying-tag",
+        "Data plans with a Running tag": "data-plans-with-a-running-tag",
+        "data-plans-with-a-running-tag": "data-plans-with-a-running-tag",
+        "Technical support access": "technical-support-access",
+        "technical-support-access": "technical-support-access"
+      },
+      "last_seen_record_id": "recvlPlZDprhGU",
+      "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-i-azure.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure",
+      "page": "use-custom-bucket-azure",
+      "feishu_doc_token": "DK1WwcuOxipGqBktTPCca8rvnQL",
+      "feishu_aliases": [
+        "DK1WwcuOxipGqBktTPCca8rvnQL"
+      ],
+      "anchors": {
+        "Use Custom Buckets": "use-custom-buckets",
+        "use-custom-buckets": "use-custom-buckets",
+        "Constraints": "constraints",
+        "constraints": "constraints",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Prepare a custom container": "prepare-a-custom-container",
+        "prepare-a-custom-container": "prepare-a-custom-container",
+        "Create a cluster bound to the container": "create-a-cluster-bound-to-the-container",
+        "create-a-cluster-bound-to-the-container": "create-a-cluster-bound-to-the-container",
+        "One container per cluster across use cases": "one-container-per-cluster-across-use-cases",
+        "one-container-per-cluster-across-use-cases": "one-container-per-cluster-across-use-cases",
+        "Verify": "verify",
+        "verify": "verify",
+        "FAQs": "faqs",
+        "faqs": "faqs",
+        "Related": "related",
+        "related": "related"
+      },
+      "last_seen_record_id": "reczz28hIxX0ZHnT",
+      "record": "generated/en/manifests/cloud-pages/guides/use-custom-bucket-azure.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/deploy-byoc-i-gcp",
+      "page": "deploy-byoc-i-gcp",
+      "feishu_doc_token": "JIZEwUFZJilFtVkhlS8cD8GRnyg",
+      "feishu_aliases": [
+        "JIZEwUFZJilFtVkhlS8cD8GRnyg"
+      ],
+      "anchors": {
+        "Deploy BYOC-I on GCP": "deploy-byoc-i-on-gcp",
+        "deploy-byoc-i-on-gcp": "deploy-byoc-i-on-gcp",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Applicable VPC regions": "applicable-vpc-regions",
+        "applicable-vpc-regions": "applicable-vpc-regions",
+        "Procedures": "procedures",
+        "procedures": "procedures",
+        "Step 1: Prepare the deployment environment": "step-1-prepare-the-deployment-environment",
+        "step-1-prepare-the-deployment-environment": "step-1-prepare-the-deployment-environment",
+        "Step 2: Create a project": "step-2-create-a-project",
+        "step-2-create-a-project": "step-2-create-a-project",
+        "Step 3: Prepare the data plane": "step-3-prepare-the-data-plane",
+        "step-3-prepare-the-data-plane": "step-3-prepare-the-data-plane",
+        "Step 4: Deploy the data plane": "step-4-deploy-the-data-plane",
+        "step-4-deploy-the-data-plane": "step-4-deploy-the-data-plane",
+        "Manage dataplanes": "manage-dataplanes",
+        "manage-dataplanes": "manage-dataplanes",
+        "Data planes with an Undeploy tag": "data-planes-with-an-undeploy-tag",
+        "data-planes-with-an-undeploy-tag": "data-planes-with-an-undeploy-tag",
+        "Data planes with a Deploying tag": "data-planes-with-a-deploying-tag",
+        "data-planes-with-a-deploying-tag": "data-planes-with-a-deploying-tag",
+        "Data planes with a Running tag": "data-planes-with-a-running-tag",
+        "data-planes-with-a-running-tag": "data-planes-with-a-running-tag",
+        "Technical support access": "technical-support-access",
+        "technical-support-access": "technical-support-access",
+        "Required permissions": "required-permissions",
+        "required-permissions": "required-permissions",
+        "Required APIs": "required-apis",
+        "required-apis": "required-apis",
+        "Terraform Runner Permissions": "terraform-runner-permissions",
+        "terraform-runner-permissions": "terraform-runner-permissions",
+        "Service Accounts Created By Terraform": "service-accounts-created-by-terraform",
+        "service-accounts-created-by-terraform": "service-accounts-created-by-terraform",
+        "GKE Node Service Account": "gke-node-service-account",
+        "gke-node-service-account": "gke-node-service-account",
+        "Maintenance Service Account": "maintenance-service-account",
+        "maintenance-service-account": "maintenance-service-account",
+        "Storage Service Account": "storage-service-account",
+        "storage-service-account": "storage-service-account",
+        "Booter VM Permissions": "booter-vm-permissions",
+        "booter-vm-permissions": "booter-vm-permissions"
+      },
+      "last_seen_record_id": "recvoEluHmFlFG",
+      "record": "generated/en/manifests/cloud-pages/guides/deploy-byoc-i-gcp.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/deploy-byoc-i-gcp"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/license-usage",
+      "page": "license-usage",
+      "feishu_doc_token": "OWt8wevY8id5APkmzNPcsHxwnyc",
+      "feishu_aliases": [
+        "OWt8wevY8id5APkmzNPcsHxwnyc"
+      ],
+      "anchors": {
+        "License Usage": "license-usage",
+        "license-usage": "license-usage",
+        "Usage dashboard": "usage-dashboard",
+        "usage-dashboard": "usage-dashboard",
+        "Total capacity": "total-capacity",
+        "total-capacity": "total-capacity",
+        "License status": "license-status",
+        "license-status": "license-status",
+        "Usage by projects": "usage-by-projects",
+        "usage-by-projects": "usage-by-projects"
+      },
+      "last_seen_record_id": "recvu1zXgsALeP",
+      "record": "generated/en/manifests/cloud-pages/guides/license-usage.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/license-usage"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/prepare-for-cluster-connection",
+      "page": "prepare-for-cluster-connection",
+      "feishu_doc_token": "Ah0DwMIWsilLa4kVbYocJGCMnlh",
+      "feishu_aliases": [
+        "Ah0DwMIWsilLa4kVbYocJGCMnlh"
+      ],
+      "anchors": {
+        "Prepare for Cluster Connection": "prepare-for-cluster-connection",
+        "prepare-for-cluster-connection": "prepare-for-cluster-connection",
+        "Available connection modes": "available-connection-modes",
+        "available-connection-modes": "available-connection-modes",
+        "Direct VPC access": "direct-vpc-access",
+        "direct-vpc-access": "direct-vpc-access",
+        "Prerequisites": "prerequisites-1",
+        "prerequisites": "prerequisites",
+        "Step 1: Get your cluster endpoint": "step-1-get-your-cluster-endpoint",
+        "step-1-get-your-cluster-endpoint": "step-1-get-your-cluster-endpoint",
+        "Step 2: Connect to the cluster": "step-2-connect-to-the-cluster",
+        "step-2-connect-to-the-cluster": "step-2-connect-to-the-cluster",
+        "Private endpoint access": "private-endpoint-access",
+        "private-endpoint-access": "private-endpoint-access",
+        "prerequisites-1": "prerequisites-1",
+        "Step 1: Create a Virtual Network Endpoint Service": "step-1-create-a-virtual-network-endpoint-service",
+        "step-1-create-a-virtual-network-endpoint-service": "step-1-create-a-virtual-network-endpoint-service",
+        "On AWS Console": "on-aws-console-1",
+        "on-aws-console": "on-aws-console",
+        "In AWS CloudShell": "in-aws-cloudshell-2",
+        "in-aws-cloudshell": "in-aws-cloudshell",
+        "Using Terraform": "using-terraform-8",
+        "using-terraform": "using-terraform",
+        "On the GCP Console": "on-the-gcp-console-2",
+        "on-the-gcp-console": "on-the-gcp-console",
+        "In GCP Cloud Shell": "in-gcp-cloud-shell-2",
+        "in-gcp-cloud-shell": "in-gcp-cloud-shell",
+        "using-terraform-1": "using-terraform-1",
+        "On the Azure Console": "on-the-azure-console-2",
+        "on-the-azure-console": "on-the-azure-console",
+        "In Azure Cloud Shell": "in-azure-cloud-shell-2",
+        "in-azure-cloud-shell": "in-azure-cloud-shell",
+        "using-terraform-2": "using-terraform-2",
+        "Step 2: Create a Virtual Network Endpoint in each client virtual network": "step-2-create-a-virtual-network-endpoint-in-each-client-virtual-network",
+        "step-2-create-a-virtual-network-endpoint-in-each-client-virtual-network": "step-2-create-a-virtual-network-endpoint-in-each-client-virtual-network",
+        "on-aws-console-1": "on-aws-console-1",
+        "in-aws-cloudshell-1": "in-aws-cloudshell-1",
+        "using-terraform-3": "using-terraform-3",
+        "on-the-gcp-console-1": "on-the-gcp-console-1",
+        "in-gcp-cloud-shell-1": "in-gcp-cloud-shell-1",
+        "using-terraform-4": "using-terraform-4",
+        "on-the-azure-console-1": "on-the-azure-console-1",
+        "in-azure-cloud-shell-1": "in-azure-cloud-shell-1",
+        "using-terraform-5": "using-terraform-5",
+        "Step 3: Configure DNS records": "step-3-configure-dns-records",
+        "step-3-configure-dns-records": "step-3-configure-dns-records",
+        "in-aws-cloudshell-2": "in-aws-cloudshell-2",
+        "using-terraform-6": "using-terraform-6",
+        "on-the-gcp-console-2": "on-the-gcp-console-2",
+        "in-gcp-cloud-shell-2": "in-gcp-cloud-shell-2",
+        "using-terraform-7": "using-terraform-7",
+        "on-the-azure-console-2": "on-the-azure-console-2",
+        "in-azure-cloud-shell-2": "in-azure-cloud-shell-2",
+        "using-terraform-8": "using-terraform-8",
+        "Step 4: Connect to the cluster": "step-4-connect-to-the-cluster",
+        "step-4-connect-to-the-cluster": "step-4-connect-to-the-cluster",
+        "Troubshootings": "troubshootings",
+        "troubshootings": "troubshootings"
+      },
+      "last_seen_record_id": "recvlPm4T2tg5R",
+      "record": "generated/en/manifests/cloud-pages/guides/prepare-for-cluster-connection.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/prepare-for-cluster-connection"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/deployment/shared-responsibilities",
+      "page": "shared-responsibilities",
+      "feishu_doc_token": "QqtGwq7lSimnHJk6IuXcM9synWg",
+      "feishu_aliases": [
+        "QqtGwq7lSimnHJk6IuXcM9synWg"
+      ],
+      "anchors": {
+        "Shared Responsibilities": "shared-responsibilities",
+        "shared-responsibilities": "shared-responsibilities",
+        "Cloud Management": "cloud-management",
+        "cloud-management": "cloud-management",
+        "Upgrade and security": "upgrade-and-security",
+        "upgrade-and-security": "upgrade-and-security",
+        "Access control": "access-control",
+        "access-control": "access-control",
+        "Service availability": "service-availability",
+        "service-availability": "service-availability",
+        "Technical support": "technical-support",
+        "technical-support": "technical-support"
+      },
+      "last_seen_record_id": "recvlPm697qiE0",
+      "record": "generated/en/manifests/cloud-pages/guides/shared-responsibilities.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/deployment/shared-responsibilities"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/anomaly-detection",
+      "page": "anomaly-detection",
+      "feishu_doc_token": "IQDjwxyWIi2V3VkuxKCcJV6fndb",
+      "feishu_aliases": [
+        "IQDjwxyWIi2V3VkuxKCcJV6fndb"
+      ],
+      "anchors": {
+        "Anomaly Detection": "anomaly-detection",
+        "anomaly-detection": "anomaly-detection",
+        "Overview": "overview",
+        "overview": "overview",
+        "How anomalies are identified": "how-anomalies-are-identified",
+        "how-anomalies-are-identified": "how-anomalies-are-identified",
+        "Understand the anomaly score": "understand-the-anomaly-score",
+        "understand-the-anomaly-score": "understand-the-anomaly-score",
+        "Choose how many records to return": "choose-how-many-records-to-return",
+        "choose-how-many-records-to-return": "choose-how-many-records-to-return",
+        "Choose whether to retain the vector field": "choose-whether-to-retain-the-vector-field",
+        "choose-whether-to-retain-the-vector-field": "choose-whether-to-retain-the-vector-field",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create an anomaly detection job": "create-an-anomaly-detection-job",
+        "create-an-anomaly-detection-job": "create-an-anomaly-detection-job",
+        "Monitor the job": "monitor-the-job",
+        "monitor-the-job": "monitor-the-job",
+        "Understand and validate the output": "understand-and-validate-the-output",
+        "understand-and-validate-the-output": "understand-and-validate-the-output",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvsp9YoOB931",
+      "record": "generated/en/manifests/cloud-pages/guides/anomaly-detection.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/batch-jobs/anomaly-detection"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/batch-jobs",
+      "page": "batch-jobs",
+      "feishu_doc_token": "K4F3wDpFciHWwJkZd5qc302OnWg",
+      "feishu_aliases": [
+        "K4F3wDpFciHWwJkZd5qc302OnWg"
+      ],
+      "anchors": {
+        "Batch Jobs": "batch-jobs",
+        "batch-jobs": "batch-jobs",
+        "Problems you may encounter": "problems-you-may-encounter",
+        "problems-you-may-encounter": "problems-you-may-encounter",
+        "Duplicate vector embeddings": "duplicate-vector-embeddings",
+        "duplicate-vector-embeddings": "duplicate-vector-embeddings",
+        "Unclear embedding distributions": "unclear-embedding-distributions",
+        "unclear-embedding-distributions": "unclear-embedding-distributions",
+        "Hidden anomalies in embedding data": "hidden-anomalies-in-embedding-data",
+        "hidden-anomalies-in-embedding-data": "hidden-anomalies-in-embedding-data",
+        "Choose a job type": "choose-a-job-type",
+        "choose-a-job-type": "choose-a-job-type",
+        "How batch jobs work": "how-batch-jobs-work",
+        "how-batch-jobs-work": "how-batch-jobs-work",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Configure External Volume permissions": "configure-external-volume-permissions",
+        "configure-external-volume-permissions": "configure-external-volume-permissions",
+        "Input Volume": "input-volume",
+        "input-volume": "input-volume",
+        "Output Volume": "output-volume",
+        "output-volume": "output-volume",
+        "Submit and run a batch job": "submit-and-run-a-batch-job",
+        "submit-and-run-a-batch-job": "submit-and-run-a-batch-job",
+        "Idempotent submission": "idempotent-submission",
+        "idempotent-submission": "idempotent-submission",
+        "Request payload": "request-payload",
+        "request-payload": "request-payload",
+        "Submission response": "submission-response",
+        "submission-response": "submission-response",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvsp9OcjDGNq",
+      "record": "generated/en/manifests/cloud-pages/guides/batch-jobs.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/batch-jobs/batch-jobs"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/data-backfill",
+      "page": "data-backfill",
+      "feishu_doc_token": "CdmcwKYHZimNZ2kw5wqcQDDOned",
+      "feishu_aliases": [
+        "CdmcwKYHZimNZ2kw5wqcQDDOned"
+      ],
+      "anchors": {
+        "Data Backfill": "data-backfill",
+        "data-backfill": "data-backfill",
+        "Overview": "overview",
+        "overview": "overview",
+        "Match source records to existing entities": "match-source-records-to-existing-entities",
+        "match-source-records-to-existing-entities": "match-source-records-to-existing-entities",
+        "Validate before backfill": "validate-before-backfill",
+        "validate-before-backfill": "validate-before-backfill",
+        "Choose a backfill mode": "choose-a-backfill-mode",
+        "choose-a-backfill-mode": "choose-a-backfill-mode",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create a data backfill job with prechecks": "create-a-data-backfill-job-with-prechecks",
+        "create-a-data-backfill-job-with-prechecks": "create-a-data-backfill-job-with-prechecks",
+        "Monitor the job": "monitor-the-job",
+        "monitor-the-job": "monitor-the-job",
+        "Validate the results": "validate-the-results",
+        "validate-the-results": "validate-the-results",
+        "Next step": "next-step",
+        "next-step": "next-step"
+      },
+      "last_seen_record_id": "recvtjEZOgM47k",
+      "record": "generated/en/manifests/cloud-pages/guides/data-backfill.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/batch-jobs/data-backfill"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/k-means-clustering",
+      "page": "k-means-clustering",
+      "feishu_doc_token": "SpMPwIX9diuiqfkHEAZcBSmnnOc",
+      "feishu_aliases": [
+        "SpMPwIX9diuiqfkHEAZcBSmnnOc"
+      ],
+      "anchors": {
+        "K-Means Clustering": "k-means-clustering",
+        "k-means-clustering": "k-means-clustering",
+        "Overview": "overview",
+        "overview": "overview",
+        "Choose the number of clusters": "choose-the-number-of-clusters",
+        "choose-the-number-of-clusters": "choose-the-number-of-clusters",
+        "Choose a distance metric": "choose-a-distance-metric",
+        "choose-a-distance-metric": "choose-a-distance-metric",
+        "Understand the output": "understand-the-output",
+        "understand-the-output": "understand-the-output",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create a K-Means clustering job": "create-a-k-means-clustering-job",
+        "create-a-k-means-clustering-job": "create-a-k-means-clustering-job",
+        "Monitor the job": "monitor-the-job",
+        "monitor-the-job": "monitor-the-job",
+        "Validate the output": "validate-the-output",
+        "validate-the-output": "validate-the-output",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvsp9X8DpI2F",
+      "record": "generated/en/manifests/cloud-pages/guides/k-means-clustering.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/batch-jobs/k-means-clustering"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/manage-batch-jobs",
+      "page": "manage-batch-jobs",
+      "feishu_doc_token": "LYncwOT8Mi9Lfqk9asdcNPvFnWe",
+      "feishu_aliases": [
+        "LYncwOT8Mi9Lfqk9asdcNPvFnWe"
+      ],
+      "anchors": {
+        "Manage Batch Jobs": "manage-batch-jobs",
+        "manage-batch-jobs": "manage-batch-jobs",
+        "Understand job states": "understand-job-states",
+        "understand-job-states": "understand-job-states",
+        "List batch jobs in a region": "list-batch-jobs-in-a-region",
+        "list-batch-jobs-in-a-region": "list-batch-jobs-in-a-region",
+        "Request examples": "request-examples",
+        "request-examples": "request-examples",
+        "Filter the results": "filter-the-results",
+        "filter-the-results": "filter-the-results",
+        "Paginate through the results": "paginate-through-the-results",
+        "paginate-through-the-results": "paginate-through-the-results",
+        "Understand the response": "understand-the-response-1",
+        "understand-the-response": "understand-the-response",
+        "View a batch job details in a project": "view-a-batch-job-details-in-a-project",
+        "view-a-batch-job-details-in-a-project": "view-a-batch-job-details-in-a-project",
+        "Request example": "request-example-1",
+        "request-example": "request-example",
+        "understand-the-response-1": "understand-the-response-1",
+        "Understand the output contract": "understand-the-output-contract",
+        "understand-the-output-contract": "understand-the-output-contract",
+        "Cancel a batch job": "cancel-a-batch-job",
+        "cancel-a-batch-job": "cancel-a-batch-job",
+        "request-example-1": "request-example-1",
+        "Understand the cancel request behaviors": "understand-the-cancel-request-behaviors",
+        "understand-the-cancel-request-behaviors": "understand-the-cancel-request-behaviors"
+      },
+      "last_seen_record_id": "recvspa1EIhuIs",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-batch-jobs.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/batch-jobs/manage-batch-jobs"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/primary-key-dedup",
+      "page": "primary-key-dedup",
+      "feishu_doc_token": "Wh2Kw8tn7ivDZOkDy2jcqFU7nje",
+      "feishu_aliases": [
+        "Wh2Kw8tn7ivDZOkDy2jcqFU7nje"
+      ],
+      "anchors": {
+        "Primary-Key Deduplication": "primary-key-deduplication",
+        "primary-key-deduplication": "primary-key-deduplication",
+        "Overview": "overview",
+        "overview": "overview",
+        "How duplicates are identified": "how-duplicates-are-identified",
+        "how-duplicates-are-identified": "how-duplicates-are-identified",
+        "Which record is retained": "which-record-is-retained",
+        "which-record-is-retained": "which-record-is-retained",
+        "What the job produces": "what-the-job-produces",
+        "what-the-job-produces": "what-the-job-produces",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create a primary-key deduplication job": "create-a-primary-key-deduplication-job",
+        "create-a-primary-key-deduplication-job": "create-a-primary-key-deduplication-job",
+        "Monitor the job": "monitor-the-job",
+        "monitor-the-job": "monitor-the-job",
+        "Validate the output": "validate-the-output",
+        "validate-the-output": "validate-the-output",
+        "Next step": "next-step",
+        "next-step": "next-step"
+      },
+      "last_seen_record_id": "recvsp9UCXcgMN",
+      "record": "generated/en/manifests/cloud-pages/guides/primary-key-dedup.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/batch-jobs/primary-key-dedup"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/batch-jobs/vector-similarity-dedup",
+      "page": "vector-similarity-dedup",
+      "feishu_doc_token": "Dr1SwNSqriPKTEkeNjDcDE2XnGb",
+      "feishu_aliases": [
+        "Dr1SwNSqriPKTEkeNjDcDE2XnGb"
+      ],
+      "anchors": {
+        "Vector Similarity Deduplication": "vector-similarity-deduplication",
+        "vector-similarity-deduplication": "vector-similarity-deduplication",
+        "Overview": "overview",
+        "overview": "overview",
+        "Decide what counts as a duplicate": "decide-what-counts-as-a-duplicate",
+        "decide-what-counts-as-a-duplicate": "decide-what-counts-as-a-duplicate",
+        "Choose which record to keep": "choose-which-record-to-keep",
+        "choose-which-record-to-keep": "choose-which-record-to-keep",
+        "Choose a distance metric": "choose-a-distance-metric",
+        "choose-a-distance-metric": "choose-a-distance-metric",
+        "Choose an output mode": "choose-an-output-mode",
+        "choose-an-output-mode": "choose-an-output-mode",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create a vector similarity deduplication job": "create-a-vector-similarity-deduplication-job",
+        "create-a-vector-similarity-deduplication-job": "create-a-vector-similarity-deduplication-job",
+        "Monitor the job": "monitor-the-job",
+        "monitor-the-job": "monitor-the-job",
+        "Validate the output": "validate-the-output",
+        "validate-the-output": "validate-the-output",
+        "Next step": "next-step",
+        "next-step": "next-step"
+      },
+      "last_seen_record_id": "recvsp9VXckkUB",
+      "record": "generated/en/manifests/cloud-pages/guides/vector-similarity-dedup.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/batch-jobs/vector-similarity-dedup"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/collection/collection-on-console/manage-collections-console",
+      "page": "manage-collections-console",
+      "feishu_doc_token": "CmR5wFcybi3iMokOJBxcXDQcntg",
+      "feishu_aliases": [
+        "CmR5wFcybi3iMokOJBxcXDQcntg"
+      ],
+      "anchors": {
+        "Manage Collections (Console)": "manage-collections-console",
+        "manage-collections-console": "manage-collections-console",
+        "Create a collection": "create-a-collection",
+        "create-a-collection": "create-a-collection",
+        "Collection basic information": "collection-basic-information",
+        "collection-basic-information": "collection-basic-information",
+        "Collection schema": "collection-schema",
+        "collection-schema": "collection-schema",
+        "Index": "index",
+        "index": "index",
+        "Functions": "functions",
+        "functions": "functions",
+        "Partition & partition key": "partition-and-partition-key",
+        "partition-and-partition-key": "partition-and-partition-key",
+        "mmap": "mmap",
+        "Shard": "shard",
+        "shard": "shard",
+        "Full text search": "full-text-search",
+        "full-text-search": "full-text-search",
+        "Text Match": "text-match",
+        "text-match": "text-match",
+        "Manage collection": "manage-collection",
+        "manage-collection": "manage-collection",
+        "Preview collection data": "preview-collection-data",
+        "preview-collection-data": "preview-collection-data"
+      },
+      "last_seen_record_id": "recvlPsvZigTEf",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-collections-console.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/collection/collection-on-console/manage-collections-console"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/collection/collection-on-console/manage-collections-console"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/collection/collection-on-console/manage-external-collections-console",
+      "page": "manage-external-collections-console",
+      "feishu_doc_token": "W04nwxHqNiqyrykxMZOcu4ianle",
+      "feishu_aliases": [
+        "W04nwxHqNiqyrykxMZOcu4ianle"
+      ],
+      "anchors": {
+        "Manage External Collections (Console)": "manage-external-collections-console",
+        "manage-external-collections-console": "manage-external-collections-console",
+        "Create an external collection": "create-an-external-collection",
+        "create-an-external-collection": "create-an-external-collection",
+        "Refresh data": "refresh-data",
+        "refresh-data": "refresh-data",
+        "Enable query mode": "enable-query-mode",
+        "enable-query-mode": "enable-query-mode",
+        "Drop an external collection": "drop-an-external-collection",
+        "drop-an-external-collection": "drop-an-external-collection"
+      },
+      "last_seen_record_id": "recvlPsAL7yguD",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-external-collections-console.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/collection/collection-on-console/manage-external-collections-console"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/collection/collection-on-console/manage-external-collections-console"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/collection/external-collection/external-collection-limits",
+      "page": "external-collection-limits",
+      "feishu_doc_token": "P9HuwHZyXilwRTkVoDBcjAMlnrb",
+      "feishu_aliases": [
+        "P9HuwHZyXilwRTkVoDBcjAMlnrb"
+      ],
+      "anchors": {
+        "External Collection Limits": "external-collection-limits",
+        "external-collection-limits": "external-collection-limits"
+      },
+      "last_seen_record_id": "recvm1Rp4w1C43",
+      "record": "generated/en/manifests/cloud-pages/guides/external-collection-limits.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/collection/external-collection/external-collection-limits"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/collection/external-collection/external-collection-limits"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source",
+      "page": "use-collection-from-a-dedicated-cluster-as-data-source",
+      "feishu_doc_token": "AzxFwQpn4iRElfkDrbVcorGqnYd",
+      "feishu_aliases": [
+        "AzxFwQpn4iRElfkDrbVcorGqnYd"
+      ],
+      "anchors": {
+        "Use a Collection from a Dedicated Cluster as Data Source": "use-a-collection-from-a-dedicated-cluster-as-data-source",
+        "use-a-collection-from-a-dedicated-cluster-as-data-source": "use-a-collection-from-a-dedicated-cluster-as-data-source",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create the collection": "create-the-collection",
+        "create-the-collection": "create-the-collection",
+        "Verify with describe": "verify-with-describe",
+        "verify-with-describe": "verify-with-describe",
+        "Refresh data": "refresh-data",
+        "refresh-data": "refresh-data",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting"
+      },
+      "last_seen_record_id": "reczz28WMex1Nyk4",
+      "record": "generated/en/manifests/cloud-pages/guides/use-collection-from-a-dedicated-cluster-as-data-source.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/collection/truncate-collection",
+      "page": "truncate-collection",
+      "feishu_doc_token": "JMtVw2kCYiunF9khkmHcFWbFnxf",
+      "feishu_aliases": [
+        "JMtVw2kCYiunF9khkmHcFWbFnxf"
+      ],
+      "anchors": {
+        "Truncate Collection": "truncate-collection",
+        "truncate-collection": "truncate-collection",
+        "Overview": "overview",
+        "overview": "overview",
+        "Example": "example",
+        "example": "example"
+      },
+      "last_seen_record_id": "recvlPsme8E56N",
+      "record": "generated/en/manifests/cloud-pages/guides/truncate-collection.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/collection/truncate-collection"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/collection/truncate-collection"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/collection/use-large-topk",
+      "page": "use-large-topk",
+      "feishu_doc_token": "RH6MwFlaCig6LRkR6Qec206OnUc",
+      "feishu_aliases": [
+        "RH6MwFlaCig6LRkR6Qec206OnUc"
+      ],
+      "anchors": {
+        "Use Large TopK": "use-large-topk",
+        "use-large-topk": "use-large-topk",
+        "Overview": "overview",
+        "overview": "overview",
+        "When to use Large TopK": "when-to-use-large-topk",
+        "when-to-use-large-topk": "when-to-use-large-topk",
+        "Prerequisites and trade-offs": "prerequisites-and-trade-offs",
+        "prerequisites-and-trade-offs": "prerequisites-and-trade-offs",
+        "Enable Large TopK": "enable-large-topk",
+        "enable-large-topk": "enable-large-topk",
+        "During collection creation (recommended)": "during-collection-creation-recommended",
+        "during-collection-creation-recommended": "during-collection-creation-recommended",
+        "On an existing collection": "on-an-existing-collection",
+        "on-an-existing-collection": "on-an-existing-collection",
+        "Check current query mode": "check-current-query-mode",
+        "check-current-query-mode": "check-current-query-mode",
+        "Disable Large TopK": "disable-large-topk",
+        "disable-large-topk": "disable-large-topk",
+        "Perform a Large TopK search": "perform-a-large-topk-search",
+        "perform-a-large-topk-search": "perform-a-large-topk-search",
+        "Online search (Serving Cluster)": "online-search-serving-cluster",
+        "online-search-serving-cluster": "online-search-serving-cluster",
+        "Offline search (Lake-Search)": "offline-search-lake-search",
+        "offline-search-lake-search": "offline-search-lake-search",
+        "Export search results": "export-search-results",
+        "export-search-results": "export-search-results",
+        "Performance expectations": "performance-expectations",
+        "performance-expectations": "performance-expectations",
+        "Limitations": "limitations",
+        "limitations": "limitations",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlPse1fBhGM",
+      "record": "generated/en/manifests/cloud-pages/guides/use-large-topk.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/collection/use-large-topk"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/connect-to-serving-cluster",
+      "page": "connect-to-serving-cluster",
+      "feishu_doc_token": "SFPlwOh8cigh8wkm9xLcXHlfnVh",
+      "feishu_aliases": [
+        "SFPlwOh8cigh8wkm9xLcXHlfnVh"
+      ],
+      "anchors": {
+        "Connect to Serving Clusters": "connect-to-serving-clusters",
+        "connect-to-serving-clusters": "connect-to-serving-clusters",
+        "Endpoint formats": "endpoint-formats",
+        "endpoint-formats": "endpoint-formats",
+        "Connect to Free/Serverless clusters": "connect-to-freeserverless-clusters",
+        "connect-to-freeserverless-clusters": "connect-to-freeserverless-clusters",
+        "Connect to Dedicated clusters": "connect-to-dedicated-clusters",
+        "connect-to-dedicated-clusters": "connect-to-dedicated-clusters"
+      },
+      "last_seen_record_id": "recvlPnjpHEiSf",
+      "record": "generated/en/manifests/cloud-pages/guides/connect-to-serving-cluster.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/connect-to-serving-cluster"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/connect-to-serving-cluster"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-export/export-data-iterators",
+      "page": "export-data-iterators",
+      "feishu_doc_token": "N6fZwCUXqiqoJEkFiVNcvDJEnnc",
+      "feishu_aliases": [
+        "N6fZwCUXqiqoJEkFiVNcvDJEnnc"
+      ],
+      "anchors": {
+        "Export Data Using Iterators": "export-data-using-iterators",
+        "export-data-using-iterators": "export-data-using-iterators",
+        "Overview": "overview",
+        "overview": "overview",
+        "Preparations": "preparations",
+        "preparations": "preparations",
+        "Step 1: Create a collection": "step-1-create-a-collection",
+        "step-1-create-a-collection": "step-1-create-a-collection",
+        "Step 2: Insert randomly generated entities": "step-2-insert-randomly-generated-entities",
+        "step-2-insert-randomly-generated-entities": "step-2-insert-randomly-generated-entities",
+        "Export data using iterators": "export-data-using-iterators"
+      },
+      "last_seen_record_id": "recvlWdDHOGnJI",
+      "record": "generated/en/manifests/cloud-pages/guides/export-data-iterators.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-export/export-data-iterators"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-export/export-data-iterators"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-format-options",
+      "page": "data-import-format-options",
+      "feishu_doc_token": "MtGywZwmXiHg0AkJMavcWAtxnCg",
+      "feishu_aliases": [
+        "MtGywZwmXiHg0AkJMavcWAtxnCg"
+      ],
+      "anchors": {
+        "Format Options": "format-options",
+        "format-options": "format-options"
+      },
+      "last_seen_record_id": "recvlPtZzDu4ca",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-format-options.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-import/data-import-format-options/data-import-format-options"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-import/data-import-format-options/data-import-format-options"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-json",
+      "page": "data-import-json",
+      "feishu_doc_token": "EHmOwLz5qi3tPDkb0gZcb5ExnJb",
+      "feishu_aliases": [
+        "EHmOwLz5qi3tPDkb0gZcb5ExnJb"
+      ],
+      "anchors": {
+        "Import from a JSON/JSON Lines File": "import-from-a-jsonjson-lines-file",
+        "import-from-a-jsonjson-lines-file": "import-from-a-jsonjson-lines-file",
+        "Directory structure": "directory-structure",
+        "directory-structure": "directory-structure",
+        "Import data": "import-data",
+        "import-data": "import-data",
+        "Import files from multiple paths (Recommended)": "import-files-from-multiple-paths-recommended",
+        "import-files-from-multiple-paths-recommended": "import-files-from-multiple-paths-recommended",
+        "Import files from a folder": "import-files-from-a-folder",
+        "import-files-from-a-folder": "import-files-from-a-folder",
+        "Import a single file": "import-a-single-file",
+        "import-a-single-file": "import-a-single-file",
+        "Storage paths": "storage-paths",
+        "storage-paths": "storage-paths",
+        "Limits": "limits",
+        "limits": "limits"
+      },
+      "last_seen_record_id": "recvlPualU1bR2",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-json.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-import/data-import-format-options/data-import-json"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-import/data-import-format-options/data-import-json"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-numpy",
+      "page": "data-import-numpy",
+      "feishu_doc_token": "FOwZwuxaWiuthnkZdedcGbJOnZf",
+      "feishu_aliases": [
+        "FOwZwuxaWiuthnkZdedcGbJOnZf"
+      ],
+      "anchors": {
+        "Import from NumPy Files": "import-from-numpy-files",
+        "import-from-numpy-files": "import-from-numpy-files",
+        "Directory structure": "directory-structure",
+        "directory-structure": "directory-structure",
+        "Import data": "import-data",
+        "import-data": "import-data",
+        "Import files from a list of NumPy file folders (Recommended)": "import-files-from-a-list-of-numpy-file-folders-recommended",
+        "import-files-from-a-list-of-numpy-file-folders-recommended": "import-files-from-a-list-of-numpy-file-folders-recommended",
+        "Import files from a NumPy file folder": "import-files-from-a-numpy-file-folder",
+        "import-files-from-a-numpy-file-folder": "import-files-from-a-numpy-file-folder",
+        "Storage paths": "storage-paths",
+        "storage-paths": "storage-paths",
+        "Limits": "limits",
+        "limits": "limits"
+      },
+      "last_seen_record_id": "recvlPubU2YRFc",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-numpy.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-import/data-import-format-options/data-import-numpy"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-import/data-import-format-options/data-import-numpy"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-format-options/data-import-parquet",
+      "page": "data-import-parquet",
+      "feishu_doc_token": "WtkSwXgDdiB0eTkEkorcDCFlnme",
+      "feishu_aliases": [
+        "WtkSwXgDdiB0eTkEkorcDCFlnme"
+      ],
+      "anchors": {
+        "Import from a Parquet File": "import-from-a-parquet-file",
+        "import-from-a-parquet-file": "import-from-a-parquet-file",
+        "Directory structure": "directory-structure",
+        "directory-structure": "directory-structure",
+        "Import data": "import-data",
+        "import-data": "import-data",
+        "Import files from multiple paths (Recommended)": "import-files-from-multiple-paths-recommended",
+        "import-files-from-multiple-paths-recommended": "import-files-from-multiple-paths-recommended",
+        "Import files from a folder": "import-files-from-a-folder",
+        "import-files-from-a-folder": "import-files-from-a-folder",
+        "Import a single file": "import-a-single-file",
+        "import-a-single-file": "import-a-single-file",
+        "Storage paths": "storage-paths",
+        "storage-paths": "storage-paths",
+        "Limits": "limits",
+        "limits": "limits"
+      },
+      "last_seen_record_id": "recvlPu8ywM1Rh",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-parquet.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-import/data-import-format-options/data-import-parquet"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-import/data-import-format-options/data-import-parquet"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-storage-options",
+      "page": "data-import-storage-options",
+      "feishu_doc_token": "TjxAw7lx6iNluBkR4a6czoHpn0f",
+      "feishu_aliases": [
+        "TjxAw7lx6iNluBkR4a6czoHpn0f"
+      ],
+      "anchors": {
+        "Storage Options": "storage-options",
+        "storage-options": "storage-options",
+        "Amazon Simple Storage Service (S3)": "amazon-simple-storage-service-s3",
+        "amazon-simple-storage-service-s3": "amazon-simple-storage-service-s3",
+        "Google Cloud Storage": "google-cloud-storage",
+        "google-cloud-storage": "google-cloud-storage",
+        "Azure Blob Storage": "azure-blob-storage",
+        "azure-blob-storage": "azure-blob-storage"
+      },
+      "last_seen_record_id": "recvlPtWHvLUet",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-storage-options.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-import/data-import-storage-options"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-import/data-import-storage-options"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-import/data-import-zero-to-hero",
+      "page": "data-import-zero-to-hero",
+      "feishu_doc_token": "BjHZwBkk0iFScik49QMc1Wwjndb",
+      "feishu_aliases": [
+        "BjHZwBkk0iFScik49QMc1Wwjndb"
+      ],
+      "anchors": {
+        "Data Import Hands-On": "data-import-hands-on",
+        "data-import-hands-on": "data-import-hands-on",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Set up your Zilliz Cloud cluster": "set-up-your-zilliz-cloud-cluster",
+        "set-up-your-zilliz-cloud-cluster": "set-up-your-zilliz-cloud-cluster",
+        "Install dependencies": "install-dependencies",
+        "install-dependencies": "install-dependencies",
+        "Configure your remote storage bucket": "configure-your-remote-storage-bucket",
+        "configure-your-remote-storage-bucket": "configure-your-remote-storage-bucket",
+        "Set up target collection schema": "set-up-target-collection-schema",
+        "set-up-target-collection-schema": "set-up-target-collection-schema",
+        "Prepare source data": "prepare-source-data",
+        "prepare-source-data": "prepare-source-data",
+        "Create RemoteBulkWriter": "create-remotebulkwriter",
+        "create-remotebulkwriter": "create-remotebulkwriter",
+        "Use the writer": "use-the-writer",
+        "use-the-writer": "use-the-writer",
+        "Import prepared data": "import-prepared-data",
+        "import-prepared-data": "import-prepared-data",
+        "Start importing": "start-importing",
+        "start-importing": "start-importing",
+        "Check task progress": "check-task-progress",
+        "check-task-progress": "check-task-progress",
+        "Recaps": "recaps",
+        "recaps": "recaps"
+      },
+      "last_seen_record_id": "recvlPu4NZkHZo",
+      "record": "generated/en/manifests/cloud-pages/guides/data-import-zero-to-hero.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-import/data-import-zero-to-hero"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-import/data-import-zero-to-hero"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-import/import-data/import-data",
+      "page": "import-data",
+      "feishu_doc_token": "VTZZwCkkCi7FwnklLDhcMJwvnQb",
+      "feishu_aliases": [
+        "VTZZwCkkCi7FwnklLDhcMJwvnQb"
+      ],
+      "anchors": {
+        "Import Data": "import-data",
+        "import-data": "import-data"
+      },
+      "last_seen_record_id": "recvlPu38A4xlI",
+      "record": "generated/en/manifests/cloud-pages/guides/import-data.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-import/import-data/import-data"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-import/import-data/import-data"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-import/import-data/import-data-on-web-ui",
+      "page": "import-data-on-web-ui",
+      "feishu_doc_token": "KkdswLx2bi4bgCkY6bEc7Do9neh",
+      "feishu_aliases": [
+        "KkdswLx2bi4bgCkY6bEc7Do9neh"
+      ],
+      "anchors": {
+        "Import Data (Console)": "import-data-console",
+        "import-data-console": "import-data-console",
+        "Import data on the web UI": "import-data-on-the-web-ui",
+        "import-data-on-the-web-ui": "import-data-on-the-web-ui",
+        "Local file": "local-file",
+        "local-file": "local-file",
+        "Remote files from an object storage bucket": "remote-files-from-an-object-storage-bucket",
+        "remote-files-from-an-object-storage-bucket": "remote-files-from-an-object-storage-bucket",
+        "From a volume": "from-a-volume",
+        "from-a-volume": "from-a-volume",
+        "Verify results": "verify-results",
+        "verify-results": "verify-results",
+        "Supported object paths": "supported-object-paths",
+        "supported-object-paths": "supported-object-paths",
+        "FAQ": "faq",
+        "faq": "faq",
+        "Related topics": "related-topics",
+        "related-topics": "related-topics"
+      },
+      "last_seen_record_id": "recvlPueZxSlxt",
+      "record": "generated/en/manifests/cloud-pages/guides/import-data-on-web-ui.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-import/import-data/import-data-on-web-ui"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-import/import-data/import-data-on-web-ui"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-import/import-data/import-data-via-restful-api",
+      "page": "import-data-via-restful-api",
+      "feishu_doc_token": "ZOikw2pIUiAZj9kuLYRcdhLnnoc",
+      "feishu_aliases": [
+        "ZOikw2pIUiAZj9kuLYRcdhLnnoc"
+      ],
+      "anchors": {
+        "Import Data (RESTful API)": "import-data-restful-api",
+        "import-data-restful-api": "import-data-restful-api",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Import data from volumes": "import-data-from-volumes",
+        "import-data-from-volumes": "import-data-from-volumes",
+        "Import data from external storage": "import-data-from-external-storage",
+        "import-data-from-external-storage": "import-data-from-external-storage",
+        "Verify the result": "verify-the-result",
+        "verify-the-result": "verify-the-result",
+        "FAQ": "faq",
+        "faq": "faq",
+        "Import data": "import-data",
+        "import-data": "import-data"
+      },
+      "last_seen_record_id": "recvlPuhDenl1t",
+      "record": "generated/en/manifests/cloud-pages/guides/import-data-via-restful-api.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-import/import-data/import-data-via-restful-api"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-import/import-data/import-data-via-restful-api"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
+      "page": "import-data-via-sdks",
+      "feishu_doc_token": "MvgAwL4HIiuRRJkH0FwcJhxSnld",
+      "feishu_aliases": [
+        "MvgAwL4HIiuRRJkH0FwcJhxSnld"
+      ],
+      "anchors": {
+        "Import Data (SDK)": "import-data-sdk",
+        "import-data-sdk": "import-data-sdk",
+        "Install dependencies": "install-dependencies",
+        "install-dependencies": "install-dependencies",
+        "Check prepared data": "check-prepared-data",
+        "check-prepared-data": "check-prepared-data",
+        "StructArray fields in source files": "structarray-fields-in-source-files",
+        "structarray-fields-in-source-files": "structarray-fields-in-source-files",
+        "Import data": "import-data-1",
+        "import-data": "import-data",
+        "Import data via volume": "import-data-via-volume",
+        "import-data-via-volume": "import-data-via-volume",
+        "Import data via external storage": "import-data-via-external-storage",
+        "import-data-via-external-storage": "import-data-via-external-storage",
+        "Check import progress": "check-import-progress",
+        "check-import-progress": "check-import-progress",
+        "List all import jobs": "list-all-import-jobs",
+        "list-all-import-jobs": "list-all-import-jobs",
+        "FAQ": "faq",
+        "faq": "faq",
+        "Related topics": "related-topics",
+        "related-topics": "related-topics",
+        "import-data-1": "import-data-1"
+      },
+      "last_seen_record_id": "recvlPuj4t62Jm",
+      "record": "generated/en/manifests/cloud-pages/guides/import-data-via-sdks.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-import/import-data/import-data-via-sdks"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-import/import-data/import-data-via-sdks"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/data-import/prepare-data-import/prepare-data-import",
+      "page": "prepare-data-import",
+      "feishu_doc_token": "YNbGwiEjAinaQfkSdNlcTehwn8I",
+      "feishu_aliases": [
+        "YNbGwiEjAinaQfkSdNlcTehwn8I"
+      ],
+      "anchors": {
+        "Convert Your Data": "convert-your-data",
+        "convert-your-data": "convert-your-data"
+      },
+      "last_seen_record_id": "recvlPu1cVScQt",
+      "record": "generated/en/manifests/cloud-pages/guides/prepare-data-import.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/data-import/prepare-data-import/prepare-data-import"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/data-import/prepare-data-import/prepare-data-import"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/database/database-concept",
+      "page": "database-concept",
+      "feishu_doc_token": "B7SFwbn76iUM06kkYzBcffE8nYf",
+      "feishu_aliases": [
+        "B7SFwbn76iUM06kkYzBcffE8nYf"
+      ],
+      "anchors": {
+        "Database Explained": "database-explained",
+        "database-explained": "database-explained",
+        "Database in vector databases": "database-in-vector-databases",
+        "database-in-vector-databases": "database-in-vector-databases",
+        "Database for Search in Lake-Search": "database-for-search-in-lake-search",
+        "database-for-search-in-lake-search": "database-for-search-in-lake-search",
+        "Comparison": "comparison",
+        "comparison": "comparison",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvlPpBubkdio",
+      "record": "generated/en/manifests/cloud-pages/guides/database-concept.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/database/database-concept"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/database/database-concept"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/function/function-and-model-inference-overview",
+      "page": "function-and-model-inference-overview",
+      "feishu_doc_token": "V7xfwDariioU5GkcmfXctzSEnyc",
+      "feishu_aliases": [
+        "V7xfwDariioU5GkcmfXctzSEnyc"
+      ],
+      "anchors": {
+        "Function Overview": "function-overview",
+        "function-overview": "function-overview",
+        "What is a Function?": "what-is-a-function",
+        "what-is-a-function": "what-is-a-function",
+        "Function categories": "function-categories",
+        "function-categories": "function-categories",
+        "Pre-search Functions: Convert text to vector embeddings": "pre-search-functions-convert-text-to-vector-embeddings",
+        "pre-search-functions-convert-text-to-vector-embeddings": "pre-search-functions-convert-text-to-vector-embeddings",
+        "Post-search Functions: Rerank candidate results": "post-search-functions-rerank-candidate-results",
+        "post-search-functions-rerank-candidate-results": "post-search-functions-rerank-candidate-results"
+      },
+      "last_seen_record_id": "recvlPuOwcPncT",
+      "record": "generated/en/manifests/cloud-pages/guides/function-and-model-inference-overview.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/function/function-and-model-inference-overview"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/function/function-and-model-inference-overview"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/index/autoindex-explained",
+      "page": "autoindex-explained",
+      "feishu_doc_token": "EA2twSf5oiERMDkriKScU9GInc4",
+      "feishu_aliases": [
+        "EA2twSf5oiERMDkriKScU9GInc4"
+      ],
+      "anchors": {
+        "AUTOINDEX Explained": "autoindex-explained",
+        "autoindex-explained": "autoindex-explained",
+        "Features and benefits": "features-and-benefits",
+        "features-and-benefits": "features-and-benefits",
+        "Cost efficiency": "cost-efficiency",
+        "cost-efficiency": "cost-efficiency",
+        "Autonomous tuning": "autonomous-tuning",
+        "autonomous-tuning": "autonomous-tuning",
+        "Index building and search settings": "index-building-and-search-settings",
+        "index-building-and-search-settings": "index-building-and-search-settings",
+        "About the level parameter": "about-the-level-parameter",
+        "about-the-level-parameter": "about-the-level-parameter",
+        "Conclusion": "conclusion",
+        "conclusion": "conclusion"
+      },
+      "last_seen_record_id": "recvm207OeMoGa",
+      "record": "generated/en/manifests/cloud-pages/guides/autoindex-explained.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/index/autoindex-explained"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/index/autoindex-explained"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/index/vector-index/tune-index-build-level",
+      "page": "tune-index-build-level",
+      "feishu_doc_token": "WQvUw9c9lifskGkgz0fcmUWvnFb",
+      "feishu_aliases": [
+        "WQvUw9c9lifskGkgz0fcmUWvnFb"
+      ],
+      "anchors": {
+        "Tune Index Build Level": "tune-index-build-level",
+        "tune-index-build-level": "tune-index-build-level",
+        "Overview": "overview",
+        "overview": "overview",
+        "Performance-optimized clusters": "performance-optimized-clusters",
+        "performance-optimized-clusters": "performance-optimized-clusters",
+        "Capacity-optimized clusters": "capacity-optimized-clusters",
+        "capacity-optimized-clusters": "capacity-optimized-clusters",
+        "Tiered-storage clusters": "tiered-storage-clusters",
+        "tiered-storage-clusters": "tiered-storage-clusters",
+        "Limits": "limits",
+        "limits": "limits",
+        "Procedure": "procedure",
+        "procedure": "procedure",
+        "Set build_level programmatically": "set-buildlevel-programmatically",
+        "set-buildlevel-programmatically": "set-buildlevel-programmatically",
+        "Set build_level on the Zilliz Cloud console": "set-buildlevel-on-the-zilliz-cloud-console",
+        "set-buildlevel-on-the-zilliz-cloud-console": "set-buildlevel-on-the-zilliz-cloud-console"
+      },
+      "last_seen_record_id": "recvlPuraXJQ1v",
+      "record": "generated/en/manifests/cloud-pages/guides/tune-index-build-level.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/index/vector-index/tune-index-build-level"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/index/vector-index/tune-index-build-level"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/insert-and-delete/count-entities",
+      "page": "count-entities",
+      "feishu_doc_token": "OfUIwNWVuimZgFk3gBVc61GnnKW",
+      "feishu_aliases": [
+        "OfUIwNWVuimZgFk3gBVc61GnnKW"
+      ],
+      "anchors": {
+        "Count Entities": "count-entities",
+        "count-entities": "count-entities",
+        "Overview": "overview",
+        "overview": "overview",
+        "Query with count(*) as the output field": "query-with-count-as-the-output-field",
+        "query-with-count-as-the-output-field": "query-with-count-as-the-output-field",
+        "Use get_collection_stats()": "use-getcollectionstats",
+        "use-getcollectionstats": "use-getcollectionstats",
+        "Entity counts on the Zilliz Cloud console": "entity-counts-on-the-zilliz-cloud-console",
+        "entity-counts-on-the-zilliz-cloud-console": "entity-counts-on-the-zilliz-cloud-console",
+        "Metrics": "metrics",
+        "metrics": "metrics",
+        "Collection Details": "collection-details",
+        "collection-details": "collection-details",
+        "Partitions": "partitions",
+        "partitions": "partitions",
+        "FAQs": "faqs",
+        "faqs": "faqs"
+      },
+      "last_seen_record_id": "recvlPtSQmCgeP",
+      "record": "generated/en/manifests/cloud-pages/guides/count-entities.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/insert-and-delete/count-entities"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/insert-and-delete/count-entities"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/schema/schema-best-practices/schema-best-practices",
+      "page": "schema-best-practices",
+      "feishu_doc_token": "Gi6KwjOlKiBhdOkxlL3cdobBnLe",
+      "feishu_aliases": [
+        "Gi6KwjOlKiBhdOkxlL3cdobBnLe"
+      ],
+      "anchors": {
+        "Best Practices for Schema Design": "best-practices-for-schema-design",
+        "best-practices-for-schema-design": "best-practices-for-schema-design"
+      },
+      "last_seen_record_id": "recvlPtAbhhqgZ",
+      "record": "generated/en/manifests/cloud-pages/guides/schema-best-practices.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/schema/schema-best-practices/schema-best-practices"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/schema/schema-best-practices/schema-best-practices"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/search-and-query/dql-sessions-external-collection",
+      "page": "dql-sessions-external-collection",
+      "feishu_doc_token": "BcjLwmXTni1fiMkkyx9ct5iWngc",
+      "feishu_aliases": [
+        "BcjLwmXTni1fiMkkyx9ct5iWngc"
+      ],
+      "anchors": {
+        "Lake-Search DQL Operations": "lake-search-dql-operations",
+        "lake-search-dql-operations": "lake-search-dql-operations",
+        "Connect to a project endpoint": "connect-to-a-project-endpoint",
+        "connect-to-a-project-endpoint": "connect-to-a-project-endpoint",
+        "Create a session": "create-a-session",
+        "create-a-session": "create-a-session",
+        "Conduct DQL operations": "conduct-dql-operations",
+        "conduct-dql-operations": "conduct-dql-operations",
+        "Close a session": "close-a-session",
+        "close-a-session": "close-a-session"
+      },
+      "last_seen_record_id": "recvlPqVRsdBRM",
+      "record": "generated/en/manifests/cloud-pages/guides/dql-sessions-external-collection.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/search-and-query/dql-sessions-external-collection"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/search-and-query/dql-sessions-external-collection"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/search-and-query/tune-recall-rate",
+      "page": "tune-recall-rate",
+      "feishu_doc_token": "Fz9swr5WwixkH8kKHircWCejnye",
+      "feishu_aliases": [
+        "Fz9swr5WwixkH8kKHircWCejnye"
+      ],
+      "anchors": {
+        "Tune Recall Rate": "tune-recall-rate",
+        "tune-recall-rate": "tune-recall-rate",
+        "Overview": "overview",
+        "overview": "overview",
+        "Set up a search request": "set-up-a-search-request",
+        "set-up-a-search-request": "set-up-a-search-request",
+        "Tune recall rate": "tune-recall-rate",
+        "Limits": "limits",
+        "limits": "limits"
+      },
+      "last_seen_record_id": "recvlPoWlGoImL",
+      "record": "generated/en/manifests/cloud-pages/guides/tune-recall-rate.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/search-and-query/tune-recall-rate"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/search-and-query/tune-recall-rate"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/snapshots/manage-snapshots-console",
+      "page": "manage-snapshots-console",
+      "feishu_doc_token": "PSK1wxf6Qi2EENkCjc2cyNBSn0g",
+      "feishu_aliases": [
+        "PSK1wxf6Qi2EENkCjc2cyNBSn0g"
+      ],
+      "anchors": {
+        "Manage Snapshots (Console)": "manage-snapshots-console",
+        "manage-snapshots-console": "manage-snapshots-console",
+        "Create a snapshot": "create-a-snapshot",
+        "create-a-snapshot": "create-a-snapshot",
+        "Restore a snapshot": "restore-a-snapshot",
+        "restore-a-snapshot": "restore-a-snapshot",
+        "Drop a snapshot": "drop-a-snapshot",
+        "drop-a-snapshot": "drop-a-snapshot",
+        "Configure schedule policies": "configure-schedule-policies",
+        "configure-schedule-policies": "configure-schedule-policies"
+      },
+      "last_seen_record_id": "reczz28axHoNBF5v",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-snapshots-console.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/snapshots/manage-snapshots-console"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/cloud-providers-and-regions",
+      "page": "cloud-providers-and-regions",
+      "feishu_doc_token": "CPLrwghdWiSvGBkdeEecGjgLnSb",
+      "feishu_aliases": [
+        "CPLrwghdWiSvGBkdeEecGjgLnSb"
+      ],
+      "anchors": {
+        "Cloud Providers & Regions": "cloud-providers-and-regions",
+        "cloud-providers-and-regions": "cloud-providers-and-regions",
+        "Choose a cloud region": "choose-a-cloud-region",
+        "choose-a-cloud-region": "choose-a-cloud-region",
+        "Supported regions": "supported-regions",
+        "supported-regions": "supported-regions",
+        "AWS": "aws",
+        "aws": "aws",
+        "Google Cloud": "google-cloud",
+        "google-cloud": "google-cloud",
+        "Microsoft Azure": "microsoft-azure",
+        "microsoft-azure": "microsoft-azure",
+        "Feature availability by region": "feature-availability-by-region",
+        "feature-availability-by-region": "feature-availability-by-region"
+      },
+      "last_seen_record_id": "recvlPmVTwwa51",
+      "record": "generated/en/manifests/cloud-pages/guides/cloud-providers-and-regions.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/cloud-providers-and-regions"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/cu-types-explained",
+      "page": "cu-types-explained",
+      "feishu_doc_token": "UgqvwKh2QiKE1kkYNLJcaHt0nkg",
+      "feishu_aliases": [
+        "UgqvwKh2QiKE1kkYNLJcaHt0nkg"
+      ],
+      "anchors": {
+        "Select the Right Cluster Type": "select-the-right-cluster-type",
+        "select-the-right-cluster-type": "select-the-right-cluster-type",
+        "Understand cluster types": "understand-cluster-types",
+        "understand-cluster-types": "understand-cluster-types",
+        "Performance-optimized cluster": "performance-optimized-cluster",
+        "performance-optimized-cluster": "performance-optimized-cluster",
+        "Capacity-optimized cluster": "capacity-optimized-cluster",
+        "capacity-optimized-cluster": "capacity-optimized-cluster",
+        "Tiered-storage cluster": "tiered-storage-cluster",
+        "tiered-storage-cluster": "tiered-storage-cluster",
+        "Select an optimal cluster type": "select-an-optimal-cluster-type",
+        "select-an-optimal-cluster-type": "select-an-optimal-cluster-type",
+        "Assess capacity": "assess-capacity",
+        "assess-capacity": "assess-capacity",
+        "Evaluate performance": "evaluate-performance",
+        "evaluate-performance": "evaluate-performance",
+        "Scenario breakdown": "scenario-breakdown",
+        "scenario-breakdown": "scenario-breakdown"
+      },
+      "last_seen_record_id": "recvlPmOb5GXqE",
+      "record": "generated/en/manifests/cloud-pages/guides/cu-types-explained.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/cu-types-explained"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/cu-types-explained"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/feature-availability",
+      "page": "feature-availability",
+      "feishu_doc_token": "HpbSwzS6kiW9gikHpQ0cUZLWnlc",
+      "feishu_aliases": [
+        "HpbSwzS6kiW9gikHpQ0cUZLWnlc"
+      ],
+      "anchors": {
+        "Feature Availability": "feature-availability",
+        "feature-availability": "feature-availability",
+        "How to identify a feature's availability phase": "how-to-identify-a-features-availability-phase",
+        "how-to-identify-a-features-availability-phase": "how-to-identify-a-features-availability-phase",
+        "Current feature availability": "current-feature-availability",
+        "current-feature-availability": "current-feature-availability",
+        "Private preview": "private-preview",
+        "private-preview": "private-preview",
+        "Public preview": "public-preview",
+        "public-preview": "public-preview",
+        "Deprecation notice": "deprecation-notice",
+        "deprecation-notice": "deprecation-notice",
+        "Deprecated": "deprecated",
+        "deprecated": "deprecated"
+      },
+      "last_seen_record_id": "recvoRVD6RV6E0",
+      "record": "generated/en/manifests/cloud-pages/guides/feature-availability.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/feature-availability"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/quickstarts/cli-and-agent-integration-guide",
+      "page": "cli-and-agent-integration-guide",
+      "feishu_doc_token": "HxWmwteOEi1Egukx26pcBnnknSd",
+      "feishu_aliases": [
+        "HxWmwteOEi1Egukx26pcBnnknSd"
+      ],
+      "anchors": {
+        "Quickstart to CLI & Agent Integration": "quickstart-to-cli-and-agent-integration",
+        "quickstart-to-cli-and-agent-integration": "quickstart-to-cli-and-agent-integration",
+        "Installation": "installation",
+        "installation": "installation",
+        "Install Zilliz Plugin for OpenAI Codex": "install-zilliz-plugin-for-openai-codex",
+        "install-zilliz-plugin-for-openai-codex": "install-zilliz-plugin-for-openai-codex",
+        "Install Zilliz Plugin for Claude Code": "install-zilliz-plugin-for-claude-code",
+        "install-zilliz-plugin-for-claude-code": "install-zilliz-plugin-for-claude-code",
+        "Install Zilliz Skill for common agent frameworks": "install-zilliz-skill-for-common-agent-frameworks",
+        "install-zilliz-skill-for-common-agent-frameworks": "install-zilliz-skill-for-common-agent-frameworks",
+        "Install Zilliz CLI": "install-zilliz-cli",
+        "install-zilliz-cli": "install-zilliz-cli",
+        "When to use CLI, Plugin, or Skill": "when-to-use-cli-plugin-or-skill",
+        "when-to-use-cli-plugin-or-skill": "when-to-use-cli-plugin-or-skill",
+        "Tool comparison": "tool-comparison",
+        "tool-comparison": "tool-comparison",
+        "Supported capabilities": "supported-capabilities",
+        "supported-capabilities": "supported-capabilities",
+        "What you can ask your agent to do": "what-you-can-ask-your-agent-to-do",
+        "what-you-can-ask-your-agent-to-do": "what-you-can-ask-your-agent-to-do"
+      },
+      "last_seen_record_id": "recvlPmALp9l1K",
+      "record": "generated/en/manifests/cloud-pages/guides/cli-and-agent-integration-guide.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/quickstarts/cli-and-agent-integration-guide"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/quickstarts/cli-and-agent-integration-guide"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/quickstarts/quick-start",
+      "page": "quick-start",
+      "feishu_doc_token": "B1XTwQgNRizAMTkZQvrclGSonyc",
+      "feishu_aliases": [
+        "B1XTwQgNRizAMTkZQvrclGSonyc"
+      ],
+      "anchors": {
+        "Quickstart to Serving Cluster": "quickstart-to-serving-cluster",
+        "quickstart-to-serving-cluster": "quickstart-to-serving-cluster",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Step 1: Set up connection": "step-1-set-up-connection",
+        "step-1-set-up-connection": "step-1-set-up-connection",
+        "Step 2: (Optional) Create a database.": "step-2-optional-create-a-database",
+        "step-2-optional-create-a-database": "step-2-optional-create-a-database",
+        "Step 3: Create a collection.": "step-3-create-a-collection",
+        "step-3-create-a-collection": "step-3-create-a-collection",
+        "Step 4: Create indexes.": "step-4-create-indexes",
+        "step-4-create-indexes": "step-4-create-indexes",
+        "Step 5: Load the collection.": "step-5-load-the-collection",
+        "step-5-load-the-collection": "step-5-load-the-collection",
+        "Step 6: Import data.": "step-6-import-data",
+        "step-6-import-data": "step-6-import-data",
+        "Step 7: Serve your data.": "step-7-serve-your-data",
+        "step-7-serve-your-data": "step-7-serve-your-data"
+      },
+      "last_seen_record_id": "recvlPmEYWEaFY",
+      "record": "generated/en/manifests/cloud-pages/guides/quick-start.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/quickstarts/quick-start"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/quickstarts/quick-start"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search",
+      "page": "quick-start-to-external-data-lake-search",
+      "feishu_doc_token": "KdwFwQnDNisT4skHH6Hc16uInji",
+      "feishu_aliases": [
+        "KdwFwQnDNisT4skHH6Hc16uInji"
+      ],
+      "anchors": {
+        "Quickstart to Lake-Search (External Collection)": "quickstart-to-lake-search-external-collection",
+        "quickstart-to-lake-search-external-collection": "quickstart-to-lake-search-external-collection",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Step 1: Connect to a project endpoint.": "step-1-connect-to-a-project-endpoint",
+        "step-1-connect-to-a-project-endpoint": "step-1-connect-to-a-project-endpoint",
+        "Step 2: (Optional) Create a database.": "step-2-optional-create-a-database",
+        "step-2-optional-create-a-database": "step-2-optional-create-a-database",
+        "Step 3: Create an external collection.": "step-3-create-an-external-collection",
+        "step-3-create-an-external-collection": "step-3-create-an-external-collection",
+        "Use a collection from a dedicated cluster as the data source": "use-a-collection-from-a-dedicated-cluster-as-the-data-source",
+        "use-a-collection-from-a-dedicated-cluster-as-the-data-source": "use-a-collection-from-a-dedicated-cluster-as-the-data-source",
+        "Step 4: Create indexes and refresh the collection.": "step-4-create-indexes-and-refresh-the-collection",
+        "step-4-create-indexes-and-refresh-the-collection": "step-4-create-indexes-and-refresh-the-collection",
+        "Step 5: Create a Lake-Search": "step-5-create-a-lake-search",
+        "step-5-create-a-lake-search": "step-5-create-a-lake-search",
+        "Step 6: Conduct searches.": "step-6-conduct-searches",
+        "step-6-conduct-searches": "step-6-conduct-searches"
+      },
+      "last_seen_record_id": "recvlPmHUapDaN",
+      "record": "generated/en/manifests/cloud-pages/guides/quick-start-to-external-data-lake-search.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/quickstarts/quick-start-to-lake-search",
+      "page": "quick-start-to-lake-search",
+      "feishu_doc_token": "GQN0wDCrni4n36kyeVQcF41Lned",
+      "feishu_aliases": [
+        "GQN0wDCrni4n36kyeVQcF41Lned"
+      ],
+      "anchors": {
+        "Quickstart to Lake-Search (Managed Collection)": "quickstart-to-lake-search-managed-collection",
+        "quickstart-to-lake-search-managed-collection": "quickstart-to-lake-search-managed-collection",
+        "Step 1: Connect to a project endpoint.": "step-1-connect-to-a-project-endpoint",
+        "step-1-connect-to-a-project-endpoint": "step-1-connect-to-a-project-endpoint",
+        "Step 2: (Optional) Create a database.": "step-2-optional-create-a-database",
+        "step-2-optional-create-a-database": "step-2-optional-create-a-database",
+        "Step 3: Create a managed collection.": "step-3-create-a-managed-collection",
+        "step-3-create-a-managed-collection": "step-3-create-a-managed-collection",
+        "Step 4: Create indexes.": "step-4-create-indexes",
+        "step-4-create-indexes": "step-4-create-indexes",
+        "Step 5: Import data.": "step-5-import-data",
+        "step-5-import-data": "step-5-import-data",
+        "Step 6: Create a Lake-Search Cluster": "step-6-create-a-lake-search-cluster",
+        "step-6-create-a-lake-search-cluster": "step-6-create-a-lake-search-cluster",
+        "Step 7: Conduct searches.": "step-7-conduct-searches",
+        "step-7-conduct-searches": "step-7-conduct-searches"
+      },
+      "last_seen_record_id": "recvlPmGw8hWwY",
+      "record": "generated/en/manifests/cloud-pages/guides/quick-start-to-lake-search.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/quickstarts/quick-start-to-lake-search"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/quickstarts/quick-start-to-lake-search"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/register-with-zilliz-cloud",
+      "page": "register-with-zilliz-cloud",
+      "feishu_doc_token": "B3JxwyvmHiI8CZkUFp4cvRp9nrh",
+      "feishu_aliases": [
+        "B3JxwyvmHiI8CZkUFp4cvRp9nrh"
+      ],
+      "anchors": {
+        "Create Your Account": "create-your-account",
+        "create-your-account": "create-your-account",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Choose a sign-up method": "choose-a-sign-up-method",
+        "choose-a-sign-up-method": "choose-a-sign-up-method",
+        "Sign up with a work email and password": "sign-up-with-a-work-email-and-password",
+        "sign-up-with-a-work-email-and-password": "sign-up-with-a-work-email-and-password",
+        "Sign up with Google": "sign-up-with-google",
+        "sign-up-with-google": "sign-up-with-google",
+        "Sign up with GitHub": "sign-up-with-github",
+        "sign-up-with-github": "sign-up-with-github",
+        "Log in to your Zilliz Cloud account": "log-in-to-your-zilliz-cloud-account",
+        "log-in-to-your-zilliz-cloud-account": "log-in-to-your-zilliz-cloud-account",
+        "Start with free resources": "start-with-free-resources",
+        "start-with-free-resources": "start-with-free-resources",
+        "FAQ": "faq",
+        "faq": "faq",
+        "Why did my registration fail?": "why-did-my-registration-fail",
+        "why-did-my-registration-fail": "why-did-my-registration-fail",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvlPmobt0mM2",
+      "record": "generated/en/manifests/cloud-pages/guides/register-with-zilliz-cloud.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/register-with-zilliz-cloud"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/register-with-zilliz-cloud"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/select-zilliz-cloud-service-plans",
+      "page": "select-zilliz-cloud-service-plans",
+      "feishu_doc_token": "Ghq9wEiOOivgeIkmj2HcHC9onXe",
+      "feishu_aliases": [
+        "Ghq9wEiOOivgeIkmj2HcHC9onXe"
+      ],
+      "anchors": {
+        "Deployment and Plan Comparison": "deployment-and-plan-comparison",
+        "deployment-and-plan-comparison": "deployment-and-plan-comparison",
+        "Select Deployment (SaaS vs. BYOC)": "select-deployment-saas-vs-byoc",
+        "select-deployment-saas-vs-byoc": "select-deployment-saas-vs-byoc",
+        "Select Plan": "select-plan",
+        "select-plan": "select-plan"
+      },
+      "last_seen_record_id": "recvlPmS9UHKQT",
+      "record": "generated/en/manifests/cloud-pages/guides/select-zilliz-cloud-service-plans.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/select-zilliz-cloud-service-plans"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/get-started/select-zilliz-cloud-service-plans"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/management/access-control/access-control-overview",
       "page": "access-control-overview",
       "feishu_doc_token": "NmFBwTRj9iFuC8kXno6cqRbmnfh",
@@ -2085,6 +4809,830 @@
         {
           "manual": "guides-byoc",
           "path": "tutorials/management/projects/manage-projects"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/solution/schema-evolution/migrate-to-a-new-embedding-model",
+      "page": "migrate-to-a-new-embedding-model",
+      "feishu_doc_token": "QTdywCXmKi0q10kWnencBLQinuc",
+      "feishu_aliases": [
+        "QTdywCXmKi0q10kWnencBLQinuc"
+      ],
+      "anchors": {
+        "Migrate to a New Embedding Model": "migrate-to-a-new-embedding-model",
+        "migrate-to-a-new-embedding-model": "migrate-to-a-new-embedding-model",
+        "When to use this runbook": "when-to-use-this-runbook",
+        "when-to-use-this-runbook": "when-to-use-this-runbook",
+        "How migration works": "how-migration-works",
+        "how-migration-works": "how-migration-works",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Step 1: Prepare the migration data": "step-1-prepare-the-migration-data",
+        "step-1-prepare-the-migration-data": "step-1-prepare-the-migration-data",
+        "Step 2: Prepare readers and writers": "step-2-prepare-readers-and-writers",
+        "step-2-prepare-readers-and-writers": "step-2-prepare-readers-and-writers",
+        "Step 3: Add and index the v2 field": "step-3-add-and-index-the-v2-field",
+        "step-3-add-and-index-the-v2-field": "step-3-add-and-index-the-v2-field",
+        "Step 4: Switch production writes": "step-4-switch-production-writes",
+        "step-4-switch-production-writes": "step-4-switch-production-writes",
+        "Step 5: Backfill existing entities": "step-5-backfill-existing-entities",
+        "step-5-backfill-existing-entities": "step-5-backfill-existing-entities",
+        "Step 6: Reconcile changes made after the backfill": "step-6-reconcile-changes-made-after-the-backfill",
+        "step-6-reconcile-changes-made-after-the-backfill": "step-6-reconcile-changes-made-after-the-backfill",
+        "Step 7: Validate the migration results": "step-7-validate-the-migration-results",
+        "step-7-validate-the-migration-results": "step-7-validate-the-migration-results",
+        "Step 8: Switch production reads": "step-8-switch-production-reads",
+        "step-8-switch-production-reads": "step-8-switch-production-reads",
+        "Step 9: Complete the migration": "step-9-complete-the-migration",
+        "step-9-complete-the-migration": "step-9-complete-the-migration",
+        "Failure handling and rollback": "failure-handling-and-rollback",
+        "failure-handling-and-rollback": "failure-handling-and-rollback"
+      },
+      "last_seen_record_id": "recvtW3Frcstkf",
+      "record": "generated/en/manifests/cloud-pages/guides/migrate-to-a-new-embedding-model.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/solution/schema-evolution/migrate-to-a-new-embedding-model"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/solution/schema-evolution/schema-evolution",
+      "page": "schema-evolution",
+      "feishu_doc_token": "P5q7wCCk5i3rlEkceyjcQMi0nSc",
+      "feishu_aliases": [
+        "P5q7wCCk5i3rlEkceyjcQMi0nSc"
+      ],
+      "anchors": {
+        "Schema Evolution": "schema-evolution",
+        "schema-evolution": "schema-evolution",
+        "Understand the workflow": "understand-the-workflow",
+        "understand-the-workflow": "understand-the-workflow",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Step 1: Prepare readers and writers": "step-1-prepare-readers-and-writers",
+        "step-1-prepare-readers-and-writers": "step-1-prepare-readers-and-writers",
+        "Step 2: Add the new fields": "step-2-add-the-new-fields",
+        "step-2-add-the-new-fields": "step-2-add-the-new-fields",
+        "Step 3: Switch writes": "step-3-switch-writes",
+        "step-3-switch-writes": "step-3-switch-writes",
+        "Step 4: Backfill existing entities": "step-4-backfill-existing-entities",
+        "step-4-backfill-existing-entities": "step-4-backfill-existing-entities",
+        "Step 5: Validate migration": "step-5-validate-migration",
+        "step-5-validate-migration": "step-5-validate-migration",
+        "Step 6: Switch reads": "step-6-switch-reads",
+        "step-6-switch-reads": "step-6-switch-reads",
+        "Failure handling and rollback": "failure-handling-and-rollback",
+        "failure-handling-and-rollback": "failure-handling-and-rollback",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvtW3En35MmW",
+      "record": "generated/en/manifests/cloud-pages/guides/schema-evolution.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/solution/schema-evolution/schema-evolution"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/agents-and-prompts",
+      "page": "agents-and-prompts",
+      "feishu_doc_token": "GEw3wMvvti0FoNk4194c4GHBn8d",
+      "feishu_aliases": [
+        "GEw3wMvvti0FoNk4194c4GHBn8d"
+      ],
+      "anchors": {
+        "Agents & Prompts": "agents-and-prompts",
+        "agents-and-prompts": "agents-and-prompts",
+        "Zilliz Skill": "zilliz-skill",
+        "zilliz-skill": "zilliz-skill",
+        "Zilliz Plugin": "zilliz-plugin",
+        "zilliz-plugin": "zilliz-plugin",
+        "MCP Server": "mcp-server",
+        "mcp-server": "mcp-server",
+        "AI Prompts": "ai-prompts",
+        "ai-prompts": "ai-prompts",
+        "Decision Matrix": "decision-matrix",
+        "decision-matrix": "decision-matrix",
+        "Related Tools": "related-tools",
+        "related-tools": "related-tools",
+        "Getting Started": "getting-started",
+        "getting-started": "getting-started",
+        "What's more": "whats-more",
+        "whats-more": "whats-more"
+      },
+      "last_seen_record_id": "recvlW4qxS4J5B",
+      "record": "generated/en/manifests/cloud-pages/guides/agents-and-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/agents-and-prompts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/agents-and-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions",
+      "page": "agent-plugins-and-extensions",
+      "feishu_doc_token": "IvO9woB5viX59WkEzfucPSdvnrf",
+      "feishu_aliases": [
+        "IvO9woB5viX59WkEzfucPSdvnrf"
+      ],
+      "anchors": {
+        "Agent Plugins and Extensions": "agent-plugins-and-extensions",
+        "agent-plugins-and-extensions": "agent-plugins-and-extensions",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW5lulwdG9",
+      "record": "generated/en/manifests/cloud-pages/guides/agent-plugins-and-extensions.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration",
+      "page": "backfill-and-schema-iteration",
+      "feishu_doc_token": "VeDpwQV7wiodggkf10pcJbxMnjf",
+      "feishu_aliases": [
+        "VeDpwQV7wiodggkf10pcJbxMnjf"
+      ],
+      "anchors": {
+        "Backfill and Schema Iteration": "backfill-and-schema-iteration",
+        "backfill-and-schema-iteration": "backfill-and-schema-iteration",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW5g7cmaw5",
+      "record": "generated/en/manifests/cloud-pages/guides/backfill-and-schema-iteration.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes",
+      "page": "indexes",
+      "feishu_doc_token": "I8K6wRTMmiyt64k4b5CcBb32nuh",
+      "feishu_aliases": [
+        "I8K6wRTMmiyt64k4b5CcBb32nuh"
+      ],
+      "anchors": {
+        "Indexes": "indexes",
+        "indexes": "indexes",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW5kIX3Z0z",
+      "record": "generated/en/manifests/cloud-pages/guides/indexes.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search",
+      "page": "search-in-lake-search",
+      "feishu_doc_token": "Rru4wUtrfiPkeYkuuTIc7pQGnLh",
+      "feishu_aliases": [
+        "Rru4wUtrfiPkeYkuuTIc7pQGnLh"
+      ],
+      "anchors": {
+        "Search in Lake-Search": "search-in-lake-search",
+        "search-in-lake-search": "search-in-lake-search",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW5emKwvoz",
+      "record": "generated/en/manifests/cloud-pages/guides/search-in-lake-search.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts",
+      "page": "zilliz-access-control-prompts",
+      "feishu_doc_token": "QxYZwB4SKiLz5HkDE9LcISZsnCf",
+      "feishu_aliases": [
+        "QxYZwB4SKiLz5HkDE9LcISZsnCf"
+      ],
+      "anchors": {
+        "Access Control": "access-control",
+        "access-control": "access-control",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW5aqH4Grd",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-access-control-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts",
+      "page": "zilliz-ai-prompts",
+      "feishu_doc_token": "Li1gwPA8HiBgsokLgO4cKA7nnDg",
+      "feishu_aliases": [
+        "Li1gwPA8HiBgsokLgO4cKA7nnDg"
+      ],
+      "anchors": {
+        "AI Prompts": "ai-prompts",
+        "ai-prompts": "ai-prompts",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Best practices": "best-practices",
+        "best-practices": "best-practices",
+        "Prompts": "prompts",
+        "prompts": "prompts"
+      },
+      "last_seen_record_id": "recvlW4yumWZ5U",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-ai-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts",
+      "page": "zilliz-base-prompts",
+      "feishu_doc_token": "Fb4Ywqocai1i56ktDT4cquNwnke",
+      "feishu_aliases": [
+        "Fb4Ywqocai1i56ktDT4cquNwnke"
+      ],
+      "anchors": {
+        "Base Prompt": "base-prompt",
+        "base-prompt": "base-prompt",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW4QT5InBq",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-base-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts",
+      "page": "zilliz-cluster-connection-prompts",
+      "feishu_doc_token": "XgbAwy9ZUimC1Pk7kBtcEKsIn7d",
+      "feishu_aliases": [
+        "XgbAwy9ZUimC1Pk7kBtcEKsIn7d"
+      ],
+      "anchors": {
+        "Cluster Connection": "cluster-connection",
+        "cluster-connection": "cluster-connection",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW4YPQjhY7",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-cluster-connection-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts",
+      "page": "zilliz-import-prompts",
+      "feishu_doc_token": "WRuXwuBYli07B5kudtCc1Omanyh",
+      "feishu_aliases": [
+        "WRuXwuBYli07B5kudtCc1Omanyh"
+      ],
+      "anchors": {
+        "Import": "import",
+        "import": "import",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW56W7cqka",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-import-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts",
+      "page": "zilliz-integrations-prompts",
+      "feishu_doc_token": "SHy1wIJ58iGIhykpBW6cZ3Ibndf",
+      "feishu_aliases": [
+        "SHy1wIJ58iGIhykpBW6cZ3Ibndf"
+      ],
+      "anchors": {
+        "Integrations": "integrations",
+        "integrations": "integrations",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW5cvc1wgl",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-integrations-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts",
+      "page": "zilliz-migration-prompts",
+      "feishu_doc_token": "U1dnw1bYyid9pTkjBhkcjOkenVc",
+      "feishu_aliases": [
+        "U1dnw1bYyid9pTkjBhkcjOkenVc"
+      ],
+      "anchors": {
+        "Migration": "migration",
+        "migration": "migration",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW58JEaRR5",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-migration-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts",
+      "page": "zilliz-pricing-prompts",
+      "feishu_doc_token": "PEYWwW3FoiZ08jkOCQDcZCCrnQe",
+      "feishu_aliases": [
+        "PEYWwW3FoiZ08jkOCQDcZCCrnQe"
+      ],
+      "anchors": {
+        "Pricing": "pricing",
+        "pricing": "pricing",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW4XhGzKeG",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-pricing-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts",
+      "page": "zilliz-resource-planning-prompts",
+      "feishu_doc_token": "HrWfwz48aizTXRkJ7eCc5kzAncR",
+      "feishu_aliases": [
+        "HrWfwz48aizTXRkJ7eCc5kzAncR"
+      ],
+      "anchors": {
+        "Resource Planning": "resource-planning",
+        "resource-planning": "resource-planning",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW4VCo7t21",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-resource-planning-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts",
+      "page": "zilliz-schema-design-prompts",
+      "feishu_doc_token": "IcSOwHl8nikfM1kOhQxcOdgLnPf",
+      "feishu_aliases": [
+        "IcSOwHl8nikfM1kOhQxcOdgLnPf"
+      ],
+      "anchors": {
+        "Schema Design": "schema-design",
+        "schema-design": "schema-design",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW54dFkL24",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-schema-design-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts",
+      "page": "zilliz-search-prompts",
+      "feishu_doc_token": "ANK0wJQ8DibXxIkpYDEcScMHnYe",
+      "feishu_aliases": [
+        "ANK0wJQ8DibXxIkpYDEcScMHnYe"
+      ],
+      "anchors": {
+        "Search": "search",
+        "search": "search",
+        "How to use these prompts": "how-to-use-these-prompts",
+        "how-to-use-these-prompts": "how-to-use-these-prompts",
+        "Prompt": "prompt",
+        "prompt": "prompt"
+      },
+      "last_seen_record_id": "recvlW54V0JjMs",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-search-prompts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-codex-plugin",
+      "page": "zilliz-codex-plugin",
+      "feishu_doc_token": "HgQBwNTmGiRJ5xkp3OecH5KZn3d",
+      "feishu_aliases": [
+        "HgQBwNTmGiRJ5xkp3OecH5KZn3d"
+      ],
+      "anchors": {
+        "Zilliz Codex Plugin": "zilliz-codex-plugin",
+        "zilliz-codex-plugin": "zilliz-codex-plugin",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Setup procedure": "setup-procedure",
+        "setup-procedure": "setup-procedure",
+        "Initial setup": "initial-setup",
+        "initial-setup": "initial-setup",
+        "Verification": "verification",
+        "verification": "verification",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting",
+        "Next step": "next-step",
+        "next-step": "next-step"
+      },
+      "last_seen_record_id": "recvtosSQMOgUL",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-codex-plugin.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-codex-plugin"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-codex-plugin"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-gemini-extension",
+      "page": "zilliz-gemini-extension",
+      "feishu_doc_token": "FDwgwyDbMi98nckzPxkc2qWynW4",
+      "feishu_aliases": [
+        "FDwgwyDbMi98nckzPxkc2qWynW4"
+      ],
+      "anchors": {
+        "Zilliz Gemini CLI Extension": "zilliz-gemini-cli-extension",
+        "zilliz-gemini-cli-extension": "zilliz-gemini-cli-extension",
+        "What it does": "what-it-does",
+        "what-it-does": "what-it-does",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Setup Procedure": "setup-procedure",
+        "setup-procedure": "setup-procedure",
+        "Initial Setup": "initial-setup",
+        "initial-setup": "initial-setup",
+        "Verification": "verification",
+        "verification": "verification",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting",
+        "Next Step": "next-step",
+        "next-step": "next-step"
+      },
+      "last_seen_record_id": "recvlW4uHXoxv2",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-gemini-extension.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-gemini-extension"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-gemini-extension"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin",
+      "page": "zilliz-plugin",
+      "feishu_doc_token": "LFepwAKeGiURJUksNA4cqYPYnIb",
+      "feishu_aliases": [
+        "LFepwAKeGiURJUksNA4cqYPYnIb"
+      ],
+      "anchors": {
+        "Zilliz Claude Code Plugin": "zilliz-claude-code-plugin",
+        "zilliz-claude-code-plugin": "zilliz-claude-code-plugin",
+        "What is the Zilliz Plugin?": "what-is-the-zilliz-plugin",
+        "what-is-the-zilliz-plugin": "what-is-the-zilliz-plugin",
+        "Key Features": "key-features",
+        "key-features": "key-features",
+        "14 Capability Areas": "14-capability-areas",
+        "14-capability-areas": "14-capability-areas",
+        "Natural Language Interface": "natural-language-interface",
+        "natural-language-interface": "natural-language-interface",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Quick Example": "quick-example",
+        "quick-example": "quick-example",
+        "Next Steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvlW4sOVxHHv",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities",
+      "page": "zilliz-plugin-capabilities",
+      "feishu_doc_token": "A6q4wqxGViorDmkD5iKcoDBOnRh",
+      "feishu_aliases": [
+        "A6q4wqxGViorDmkD5iKcoDBOnRh"
+      ],
+      "anchors": {
+        "Zilliz Claude Code Plugin Capabilities": "zilliz-claude-code-plugin-capabilities",
+        "zilliz-claude-code-plugin-capabilities": "zilliz-claude-code-plugin-capabilities",
+        "Cluster Management": "cluster-management",
+        "cluster-management": "cluster-management",
+        "Collection Management": "collection-management",
+        "collection-management": "collection-management",
+        "Vector Operations": "vector-operations",
+        "vector-operations": "vector-operations"
+      },
+      "last_seen_record_id": "recvlW4Ex50rBt",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-capabilities.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples",
+      "page": "zilliz-plugin-examples",
+      "feishu_doc_token": "JiHgw9rQsibSugklTvBcpS1unGe",
+      "feishu_aliases": [
+        "JiHgw9rQsibSugklTvBcpS1unGe"
+      ],
+      "anchors": {
+        "Zilliz Claude Code Plugin Examples": "zilliz-claude-code-plugin-examples",
+        "zilliz-claude-code-plugin-examples": "zilliz-claude-code-plugin-examples",
+        "Example 1: Infrastructure Provisioning": "example-1-infrastructure-provisioning",
+        "example-1-infrastructure-provisioning": "example-1-infrastructure-provisioning",
+        "Example 2: Data Operations Workflow": "example-2-data-operations-workflow",
+        "example-2-data-operations-workflow": "example-2-data-operations-workflow",
+        "Example 3: Backup and Restore": "example-3-backup-and-restore",
+        "example-3-backup-and-restore": "example-3-backup-and-restore",
+        "Example 4: Access Control": "example-4-access-control",
+        "example-4-access-control": "example-4-access-control"
+      },
+      "last_seen_record_id": "recvlW4G6REY5x",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-examples.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup",
+      "page": "zilliz-plugin-setup",
+      "feishu_doc_token": "UDxnwONhSidaQikY6NGcRdmOnUh",
+      "feishu_aliases": [
+        "UDxnwONhSidaQikY6NGcRdmOnUh"
+      ],
+      "anchors": {
+        "Zilliz Claude Code Plugin Setup": "zilliz-claude-code-plugin-setup",
+        "zilliz-claude-code-plugin-setup": "zilliz-claude-code-plugin-setup",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Setup Procedure": "setup-procedure",
+        "setup-procedure": "setup-procedure",
+        "Initial Setup": "initial-setup",
+        "initial-setup": "initial-setup",
+        "Verification": "verification",
+        "verification": "verification",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting",
+        "Next Steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvlW4E2IKVAH",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-setup.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/agents-and-prompts/zilliz-skill",
+      "page": "zilliz-skill",
+      "feishu_doc_token": "EXj3wKsw8ijsqJk8uYPcmfXWn3g",
+      "feishu_aliases": [
+        "EXj3wKsw8ijsqJk8uYPcmfXWn3g"
+      ],
+      "anchors": {
+        "Zilliz Skill": "zilliz-skill",
+        "zilliz-skill": "zilliz-skill",
+        "What are Zilliz Skills?": "what-are-zilliz-skills",
+        "what-are-zilliz-skills": "what-are-zilliz-skills",
+        "Setup": "setup",
+        "setup": "setup",
+        "Available Skills": "available-skills",
+        "available-skills": "available-skills",
+        "How to Use": "how-to-use",
+        "how-to-use": "how-to-use",
+        "Next Steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvlW4ree1sUf",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-skill.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-skill"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/agents-and-prompts/zilliz-skill"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/tools/terraform-provider",
+      "page": "terraform-provider",
+      "feishu_doc_token": "BX6iwjUzLi7udfksJoxc7jK1nsW",
+      "feishu_aliases": [
+        "BX6iwjUzLi7udfksJoxc7jK1nsW"
+      ],
+      "anchors": {
+        "Terraform Provider": "terraform-provider",
+        "terraform-provider": "terraform-provider",
+        "Authentication": "authentication",
+        "authentication": "authentication",
+        "Manageable Resources": "manageable-resources",
+        "manageable-resources": "manageable-resources",
+        "Clusters": "clusters",
+        "clusters": "clusters",
+        "Database": "database",
+        "database": "database",
+        "Collection & Aliases": "collection-and-aliases",
+        "collection-and-aliases": "collection-and-aliases",
+        "Partition": "partition",
+        "partition": "partition",
+        "Index": "index",
+        "index": "index",
+        "Users & Roles": "users-and-roles",
+        "users-and-roles": "users-and-roles",
+        "Backup and Restore": "backup-and-restore",
+        "backup-and-restore": "backup-and-restore",
+        "Projects": "projects",
+        "projects": "projects",
+        "API Keys": "api-keys",
+        "api-keys": "api-keys",
+        "Private Connectivity": "private-connectivity",
+        "private-connectivity": "private-connectivity",
+        "Volumes": "volumes",
+        "volumes": "volumes",
+        "BYOC projects": "byoc-projects",
+        "byoc-projects": "byoc-projects"
+      },
+      "last_seen_record_id": "recvm21VNxG0wN",
+      "record": "generated/en/manifests/cloud-pages/guides/terraform-provider.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/tools/terraform-provider"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/tools/terraform-provider"
         }
       ]
     }

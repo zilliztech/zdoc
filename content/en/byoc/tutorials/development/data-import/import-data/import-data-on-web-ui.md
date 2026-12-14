@@ -1,25 +1,23 @@
 ---
 title: "Import Data (Console) | BYOC"
 slug: /import-data-on-web-ui
-sidebar_label: "Console"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page introduces how to import the prepared data on the Zilliz Cloud console. | BYOC"
 type: origin
-token: KkdswLx2bi4bgCkY6bEc7Do9neh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-import-data-on-web-ui
+sidebar_label: "Console"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-on-web-ui/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Import Data (Console)
@@ -28,7 +26,10 @@ This page introduces how to import the prepared data on the Zilliz Cloud console
 
 ## Import data on the web UI\{#import-data-on-the-web-ui}
 
+
+
 Once data files are ready, you can upload them to an object storage bucket for data imports.
+
 
 <Admonition type="info" title="Notes">
 
@@ -38,13 +39,14 @@ Once data files are ready, you can upload them to an object storage bucket for d
 
 </Admonition>
 
+
 ### Remote files from an object storage bucket\{#remote-files-from-an-object-storage-bucket}
 
-To import remote files, you must first upload them to a remote bucket. You can easily convert your raw data into supported formats and upload the result files [using the BulkWriter tool](./use-bulkwriter). 
+To import remote files, you must first upload them to a remote bucket. You can easily convert your raw data into supported formats and upload the result files [using the BulkWriter tool](./use-bulkwriter).
 
-Once you have uploaded the prepared files to a remote bucket, select the object storage service and fill in the path to the files in the remote bucket and bucket credentials for Zilliz Cloud to pull data from your bucket. 
+Once you have uploaded the prepared files to a remote bucket, select the object storage service and fill in the path to the files in the remote bucket and bucket credentials for Zilliz Cloud to pull data from your bucket.
 
-Based on your data security requirements, you can use either long-term credentials or short-term tokens during data import. 
+Based on your data security requirements, you can use either long-term credentials or short-term tokens during data import.
 
 For more information about obtaining credentials, refer to:
 
@@ -88,13 +90,18 @@ You are advised to use a bucket or a blob container from the same provider and i
 
 </Procedures>
 
+
 ## Verify results\{#verify-results}
 
+
+
 You can view the progress and status of the import job on the [Jobs](/docs/byoc/job-center) page.
+
 
 ## Supported object paths\{#supported-object-paths}
 
 For applicable object paths, refer to [Storage Options](./data-import-storage-options) and [Format Options](./data-import-format-options).
+
 
 ## Related topics\{#related-topics}
 
@@ -107,4 +114,3 @@ For applicable object paths, refer to [Storage Options](./data-import-storage-op
 - [Import Data via SDKs](./import-data-via-sdks)
 
 - [Data Import Hands-On](./data-import-zero-to-hero)
-

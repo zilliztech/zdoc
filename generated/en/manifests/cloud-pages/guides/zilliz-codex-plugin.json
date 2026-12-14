@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-codex-plugin",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "1c3e386ff391f1f33612d2f09d34172d58f34af9faa471d794ae86905958ffe2",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-codex-plugin.md",
+      "sha256": "f153c058e67c64a9be1ca226beba871c683cf48aa25ae189222e8d7e436d8f94",
+      "channels": {
+        "current_sha256": "b2fc0889f7d25ce8d0c0640fbbe09bbc24c9537fe69442052d6023475ea1ac96",
+        "next_sha256": "b2fc0889f7d25ce8d0c0640fbbe09bbc24c9537fe69442052d6023475ea1ac96"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-codex-plugin.md",
+      "sha256": "28108a60714b08d6447cdfa2ee5e81a31f2c296772b8ef2ffa6a3197e35cd63c",
+      "channels": {
+        "current_sha256": "abc5b3e745467ac0e65a074a3ca7d8e1cebcf7940ff0ee0764c2093695d4cbc7",
+        "next_sha256": "abc5b3e745467ac0e65a074a3ca7d8e1cebcf7940ff0ee0764c2093695d4cbc7"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "HgQBwNTmGiRJ5xkp3OecH5KZn3d"
+}

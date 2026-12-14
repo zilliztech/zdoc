@@ -1,27 +1,27 @@
 ---
 title: "Connect to Serving Clusters | Cloud"
 slug: /connect-to-serving-cluster
-sidebar_label: "Connect to Serving Clusters"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud provides various vector database deployment options to accommodate the distinct business needs. | Cloud"
 type: origin
-token: SFPlwOh8cigh8wkm9xLcXHlfnVh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-connect-to-serving-cluster
+sidebar_label: "Connect to Serving Clusters"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-to-serving-cluster/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Connect to Serving Clusters
 
-Zilliz Cloud provides various vector database deployment options to accommodate the distinct business needs. 
+Zilliz Cloud provides various vector database deployment options to accommodate the distinct business needs.
 
 - **Free**: provides a starting point for learning and personal projects with limitations on storage, vCU consumption, and the number of collections.
 

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "truncate-collection",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "3798310b4ad39c4207c46d8ce6c7d7960bff10ce6458268c56d6f25229679e53",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/collection/truncate-collection.md",
+      "sha256": "d32c64e73fd7c5a43645390661be4edf493d2561a5b981ecde8cea0a90b991ba",
+      "channels": {
+        "current_sha256": "e36c1a5eb2e267ada053864ed1c9398c1d9c8a7aae90381fe46bd7024665250f",
+        "next_sha256": "e36c1a5eb2e267ada053864ed1c9398c1d9c8a7aae90381fe46bd7024665250f"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/collection/truncate-collection.md",
+      "sha256": "3093e52f25526b0fcd07935ef05f382fde0a6c8eb991c150bf527d8746b52eaf",
+      "channels": {
+        "current_sha256": "3c14c48224350b86b9f27b5b41430a72c004e22f5e0b8e550c935a84445936c7",
+        "next_sha256": "3c14c48224350b86b9f27b5b41430a72c004e22f5e0b8e550c935a84445936c7"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "JMtVw2kCYiunF9khkmHcFWbFnxf"
+}

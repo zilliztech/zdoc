@@ -1,22 +1,20 @@
 ---
 title: "Manage Batch Jobs | Cloud"
 slug: /manage-batch-jobs
-sidebar_label: "Manage Batch Jobs"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Batch jobs run asynchronously and move through several states from submission to completion. This page explains the job lifecycle and then shows how to list jobs, retrieve job details, and cancel jobs that are still in a cancelable state. | Cloud"
 type: origin
-token: LYncwOT8Mi9Lfqk9asdcNPvFnWe
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-manage-batch-jobs
+sidebar_label: "Manage Batch Jobs"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-batch-jobs/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Manage Batch Jobs
 
@@ -34,7 +32,7 @@ The following diagram shows the job lifecycle and cancellation flow.
 
 ![SWfawcEqhhLaP2bltqkcy9bUn8g](https://zdoc-images.s3.us-west-2.amazonaws.com/SWfawcEqhhLaP2bltqkcy9bUn8g.png)
 
-A job normally progresses from `PENDING` to `PREPARING` and then to `RUNNING`, before reaching a terminal state. 
+A job normally progresses from `PENDING` to `PREPARING` and then to `RUNNING`, before reaching a terminal state.
 
 Jobs in `PENDING`, `PREPARING`, or `RUNNING` accept cancellation requests, while jobs that have reached `SUCCEEDED`, `FAILED`, or `TIMEOUT` can no longer be canceled. Repeated cancellation requests for jobs already in the cancellation flow are handled idempotently.
 
@@ -158,7 +156,7 @@ curl --request GET \
   --header "Authorization: Bearer ${API_KEY}"
 ```
 
-### Understand the response\{#understand-the-response}
+### Understand the response\{#understand-the-response-1}
 
 The following example shows a successful API response for a failed K-Means clustering job.
 
@@ -238,7 +236,7 @@ For example, a K-Means job with `preservesInputColumns` set to `true` and `gener
 
 You can submit a cancellation request for a job in `PENDING`, `PREPARING`, or `RUNNING`.
 
-### Request example\{#request-example}
+### Request example\{#request-example-1}
 
 ```bash
 export PROJECT_ID="proj-xxxxxxxxxxxxxxxxxxxxxxx"
@@ -260,4 +258,3 @@ Cancellation behavior depends on the job's current state. A job in a non-termina
 | `CANCELLING` | Continues the existing cancellation process. |
 | `CANCELED` | Returns the current job without starting another cancellation operation. |
 | `SUCCEEDED`, `FAILED`, `TIMEOUT` | Rejects the request with a state error. |
-

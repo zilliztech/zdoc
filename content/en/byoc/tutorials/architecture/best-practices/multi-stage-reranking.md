@@ -1,22 +1,22 @@
 ---
 title: "Multi-Stage Reranking | BYOC"
 slug: /multi-stage-reranking
-sidebar_label: "Multi-Stage Reranking"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Vector search ranks candidates by vector similarity. Applications may also need to account for other factors, such as popularity or freshness. Multi-stage reranking lets you apply different ranking logic at different points in a search, before and after candidate results are merged. | BYOC"
 type: origin
-token: JG7pw4AmkijJuWkBmLnc21pVnMe
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-multi-stage-reranking
+sidebar_label: "Multi-Stage Reranking"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/multi-stage-reranking/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Multi-Stage Reranking
 
@@ -85,7 +85,7 @@ To implement multi-stage reranking, use a Function Chain to define the processin
 
 ## Example: Rerank news articles\{#example-rerank-news-articles}
 
-This example uses Function Chains to implement multi-stage reranking for a news search application. It configures one chain at each stage: 
+This example uses Function Chains to implement multi-stage reranking for a news search application. It configures one chain at each stage:
 
 - L0 combines the ANN score and popularity.
 
@@ -617,4 +617,3 @@ To refine the globally merged candidates with a model, explore the [Model Ranker
 - <strong>Search aggregation:</strong>`L1_RERANK` cannot be used with `search_aggregation`.
 
 - **System columns:**`$score` is the only writable system column. Other system columns, such as `$id`, cannot be written.
-

@@ -264,6 +264,63 @@ If the drop-down list in **Select an Existing Application** on the **Existing Ap
 
 </Procedures>
 
+<NextChannel action="include">
+
+Alternatively, you can run the [Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) and [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) APIs instead of clicking **Validate Key** and **Add**. Use the versionless key identifier as the `keyIdentifier`, and supply your application and tenant IDs in `externalCred`.
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/validate" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "az-westus3",
+    "keyIdentifier": "https://my-zilliz-cmek-kv.vault.azure.net/keys/my-zilliz-cmek-key",
+    "externalCred": {
+        "clientId": "00001111-aaaa-2222-bbbb-3333cccc4444",
+        "tenantId": "11112222-aaaa-3333-bbbb-4444dddd5555"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "success": true,
+#         "message": ""
+#     }
+# }
+```
+
+Once the validation succeeds, send the same request body to the [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) endpoint to add the key:
+
+```bash
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "az-westus3",
+    "keyIdentifier": "https://my-zilliz-cmek-kv.vault.azure.net/keys/my-zilliz-cmek-key",
+    "externalCred": {
+        "clientId": "00001111-aaaa-2222-bbbb-3333cccc4444",
+        "tenantId": "11112222-aaaa-3333-bbbb-4444dddd5555"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
+
 ### Add an Azure Key Vault key using a new app\{#add-an-azure-key-vault-key-using-a-new-app}
 
 If the drop-down list in **Select an Existing Application** on the **Existing Application** tab does not contain the application you need, switch to the **New Application** tab and follow the steps in this section. Otherwise, refer to [Add an Azure Key Vault key using an existing app](./azure-kms#add-an-azure-key-vault-key-using-an-existing-app).
@@ -342,6 +399,38 @@ If the drop-down list in **Select an Existing Application** on the **Existing Ap
 
 </Procedures>
 
+<NextChannel action="include">
+
+Alternatively, you can call the [Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API to obtain the values of **Cluster issuer URL**, **Namespace**, and **Service account name**, instead of copying them from the Zilliz Cloud console.
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/authorizationMaterials" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "az-westus3"
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "credential": {
+#             "clusterIssuerUrl": "<cluster-issuer-url>",
+#             "namespace": "<namespace>",
+#             "serviceAccountName": "<service-account-name>"
+#         }
+#     }
+# }
+```
+
+After adding the federated credential to your Entra application with the returned values, you can validate and add the key via the RESTful API as described in [Add an Azure Key Vault key using an existing app](./azure-kms#add-an-azure-key-vault-key-using-an-existing-app).
+
+</NextChannel>
+
 ## Manage Azure Key Vault keys\{#manage-azure-key-vault-keys}
 
 You can view the added Azure Key Vault keys on the Zilliz Cloud console.
@@ -359,6 +448,61 @@ You can view the added Azure Key Vault keys on the Zilliz Cloud console.
 1. (Optional) Click **Remove** to remove obsolete ones.
 
 </Procedures>
+
+<NextChannel action="include">
+
+Alternatively, you can manage the added keys programmatically. The following `GET` request lists all Key Vault keys added to the target project. For details of a specific key, call [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) with its `integrationId`.
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request GET \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys?projectId=proj-xxxxxx&currentPage=1&pageSize=10" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "customerManagedEncryptionKeys": [
+#             {
+#                 "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+#                 "regionId": "az-westus3",
+#                 "keyIdentifier": "https://my-zilliz-cmek-kv.vault.azure.net/keys/my-zilliz-cmek-key",
+#                 "externalCred": {
+#                     "clientId": "00001111-aaaa-2222-bbbb-3333cccc4444",
+#                     "tenantId": "11112222-aaaa-3333-bbbb-4444dddd5555"
+#                 },
+#                 "status": "AVAILABLE",
+#                 "message": "",
+#                 "createTime": "2026-01-15T08:00:00Z"
+#             }
+#         ],
+#         "count": 1,
+#         "currentPage": 1,
+#         "pageSize": 10
+#     }
+# }
+```
+
+When a key is no longer needed, you can also remove it by calling the [Delete Customer Managed Encryption Key Configuration](/reference/restful/delete-customer-managed-encryption-key-configuration-v2) API. Deleting only removes the key registration from Zilliz Cloud and does not delete the key or revoke any role assignments in Azure.
+
+```bash
+export TOKEN="YOUR_API_KEY"
+export INTEGRATION_ID="integ-xxxxxxxxxxxxxxxxxxx"
+
+curl --request DELETE \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/${INTEGRATION_ID}" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
 
 Zilliz Cloud will scan the availability of the listed keys every 10 minutes. You can also create project alerts regarding the status of the listed KMS keys. For details, refer to [Manage Project Alerts](/docs/manage-project-alerts).
 

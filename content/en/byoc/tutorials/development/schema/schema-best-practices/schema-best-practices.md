@@ -1,27 +1,25 @@
 ---
 title: "Best Practices for Schema Design | BYOC"
 slug: /schema-best-practices
-sidebar_label: "Best Practices"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This chapter covers best practices for schema design related to your dataset. | BYOC"
 type: origin
-token: Gi6KwjOlKiBhdOkxlL3cdobBnLe
-sidebar_position: 20
 displayed_sidebar: default
+token: cloud-schema-best-practices
+sidebar_label: "Best Practices"
+sidebar_position: 20
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/schema-best-practices/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Best Practices for Schema Design
 
 This chapter covers best practices for schema design related to your dataset.
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

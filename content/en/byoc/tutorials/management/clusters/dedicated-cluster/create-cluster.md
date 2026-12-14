@@ -33,7 +33,7 @@ This topic describes how to create a Dedicated cluster. To create a Free or Serv
 
 <Admonition type="info" title="Note">
 
-By default, all Dedicated clusters in a BYOC data plane share the same storage bucket provisioned at deployment. To bind a pre-created storage container to each cluster at creation time, see [Use Custom Buckets](./use-custom-bucket-azure).
+By default, all Dedicated clusters in a BYOC data plane share the same storage bucket provisioned at deployment. To bind a pre-created storage container to each cluster at creation time, see [Use Custom Buckets](/docs/byoc/use-custom-bucket-azure).
 
 </Admonition>
 
@@ -43,13 +43,13 @@ Ensure:
 
 - A BYOC project. For details, refer to the following pages:
 
-    - [Deploy BYOC on AWS](./deploy-byoc-aws)
+    - [Deploy BYOC on AWS](/docs/byoc/deploy-byoc-aws)
 
-    - [Deploy BYOC-I on AWS](./deploy-byoc-i-aws)
+    - [Deploy BYOC-I on AWS](/docs/byoc/deploy-byoc-i-aws)
 
-    - [Deploy BYOC on GCP](./deploy-byoc-gcp)
+    - [Deploy BYOC on GCP](/docs/byoc/deploy-byoc-gcp)
 
-    - [Deploy BYOC-I on Microsoft Azure](./deploy-byoc-i-azure)
+    - [Deploy BYOC-I on Microsoft Azure](/docs/byoc/deploy-byoc-i-azure)
 
 - Ownership of the organization or project where the cluster is to be established. For details on roles and permissions, see Access Control Explained.
 
@@ -79,7 +79,7 @@ Ensure:
 
     - **Cluster Settings**:
 
-        - **Cluster Type**: Select a cluster type that aligns with your cluster's performance requirements. For more information, refer to [Select the Right CU](./cu-types-explained).
+        - **Cluster Type**: Select a cluster type that aligns with your cluster's performance requirements. For more information, refer to [Select the Right CU](/docs/byoc/cu-types-explained).
 
         - **Query CU**: Select the number of query CUs of the cluster.
 

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "create-cross-account-sa",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "06d5457c6516d4d19320f0d14ad27f51695873d5922c411977124b567486c782",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/create-cross-account-sa.md",
+      "sha256": "571294c9b686db360c27f5f64fe72d793adacf1570d0ca0449d79ee607888596",
+      "channels": {
+        "current_sha256": "c22ad597465ca5b6582f82a394866e9df17cdd55d27cc00c960ee9896cbca84b",
+        "next_sha256": "c22ad597465ca5b6582f82a394866e9df17cdd55d27cc00c960ee9896cbca84b"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "GeaswUCLVi04xQkLl4vc7cbdnVh"
+}

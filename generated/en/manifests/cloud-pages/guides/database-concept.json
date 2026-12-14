@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "database-concept",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "dfe630bdc174f435187511c4d7f7c6f0e18f976cd8a702b14505e2c5660de5d2",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/database/database-concept.md",
+      "sha256": "b71feb2eeaf4d55ebc356b080f5ccdedf358ceda4a3a54371c947b2c357a84ff",
+      "channels": {
+        "current_sha256": "3e52634ea580f1858f8b5751deeb054a2c2cc5ceb381facafa95c3bde4d7b6cb",
+        "next_sha256": "3e52634ea580f1858f8b5751deeb054a2c2cc5ceb381facafa95c3bde4d7b6cb"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/database/database-concept.md",
+      "sha256": "09ed8aca0513733af25c91d5cbcc3bf030ceba0a25b6990c55c9c776c54055b7",
+      "channels": {
+        "current_sha256": "034cc010c4dcc06750131a21824defe12f666bad4b138614b7ed3654927dae91",
+        "next_sha256": "034cc010c4dcc06750131a21824defe12f666bad4b138614b7ed3654927dae91"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "B7SFwbn76iUM06kkYzBcffE8nYf"
+}

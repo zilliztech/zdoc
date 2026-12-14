@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "primary-key-dedup",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "cc126f491b4a2d8e5248f4f1fa69e9e6974974c0cfb7782a9d6d525a01e2470a",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/batch-jobs/primary-key-dedup.md",
+      "sha256": "59fe132f19521ce61603b672224c7e143634435bbdb2c53e95c5c36075b36cc3",
+      "channels": {
+        "current_sha256": "df8b92ae9edf051c183c3c0957a4d3bbc302233ae127f67d05ce365c0cb5deaa",
+        "next_sha256": "df8b92ae9edf051c183c3c0957a4d3bbc302233ae127f67d05ce365c0cb5deaa"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "Wh2Kw8tn7ivDZOkDy2jcqFU7nje"
+}

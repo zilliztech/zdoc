@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-integrations-prompts",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "63532e93c0094d50be44bd478ec5057dd621002c852296008fc914ed58914776",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md",
+      "sha256": "b2cf4ac73674d2890b8da8f7158c770869aeef339c0f52a2213dbbf8dacc2887",
+      "channels": {
+        "current_sha256": "5fe0a80b0460416f25193474c8f99aca2498c8890e2d829cdf15862287bd7ae1",
+        "next_sha256": "5fe0a80b0460416f25193474c8f99aca2498c8890e2d829cdf15862287bd7ae1"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md",
+      "sha256": "df73c2af6385db3a30105aeccb4dbdd735d1208fb45c1c84706aa20daf69e57a",
+      "channels": {
+        "current_sha256": "57463abc8c0675b9e82e2944569117998bfdd249b9d3f0af0f62b9ae1041761f",
+        "next_sha256": "57463abc8c0675b9e82e2944569117998bfdd249b9d3f0af0f62b9ae1041761f"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "SHy1wIJ58iGIhykpBW6cZ3Ibndf"
+}

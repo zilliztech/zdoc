@@ -26,7 +26,7 @@ In this release, Zilliz Cloud introduces several powerful enhancements aimed at 
 
 All Zilliz Cloud clusters created after this release are compatible with **Milvus v2.5.x**, and all features from Milvus v2.5.x are **Generally Available**. 
 
-For details on feature availabilities, refer to [Current Feature Availability](./feature-availability#current-feature-availability).
+For details on feature availabilities, refer to [Current Feature Availability](/docs/feature-availability).
 
 ## Schema Evolution via Merge Data API | PRIVATE\{#schema-evolution-via-merge-data-api}
 

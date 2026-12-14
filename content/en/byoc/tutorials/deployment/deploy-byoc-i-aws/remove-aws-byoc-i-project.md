@@ -1,23 +1,22 @@
 ---
 title: "Remove an AWS BYOC-I Project | BYOC"
 slug: /remove-aws-byoc-i-project
-sidebar_label: "Remove an AWS BYOC-I Project"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide explains how to delete an AWS BYOC-I data plane from Zilliz Cloud first, wait until it disappears from the console, and then use the standard Terraform CLI to remove the customer-cloud infrastructure. | BYOC"
 type: origin
-token: Yt3TwxIUMirFhfkkpefcOmT6niQ
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-remove-aws-byoc-i-project
+sidebar_label: "Remove an AWS BYOC-I Project"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/remove-aws-byoc-i-project/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Remove an AWS BYOC-I Project
@@ -371,4 +370,3 @@ Use exactly the same IDs and optional `env` or variable-file arguments as the su
 Enter `yes` to start deletion only after the displayed plan passes every check above.
 
 Common blockers include S3 Object Lock or retention policies, Kubernetes-created load balancers and ENIs, attached EBS volumes, IAM roles still in use, and insufficient AWS permissions.
-

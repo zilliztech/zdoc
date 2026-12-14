@@ -110,7 +110,7 @@ The following table compares SDK connection with RESTful API connection.
 
 Before connecting to a global cluster, install an SDK compatible with the cluster’s Milvus version.
 
-For a global cluster compatible with Milvus 3.0.x, the following SDK versions are listed in the [SDK compatibility table](./install-sdks):
+For a global cluster compatible with Milvus 3.0.x, the following SDK versions are listed in the [SDK compatibility table](/docs/byoc/install-sdks):
 
 | SDK | Compatible version |
 | --- | --- |

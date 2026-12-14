@@ -1,22 +1,20 @@
 ---
 title: "Integrations | BYOC"
 slug: /zilliz-integrations-prompts
-sidebar_label: "Integrations"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can use this prompt for AI-powered IDEs, helping AI assistants implement Zilliz Cloud features correctly and efficiently. | BYOC"
 type: origin
-token: SHy1wIJ58iGIhykpBW6cZ3Ibndf
-sidebar_position: 10
 displayed_sidebar: default
+token: cloud-zilliz-integrations-prompts
+sidebar_label: "Integrations"
+sidebar_position: 10
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-integrations-prompts/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Integrations
 
@@ -58,7 +56,7 @@ Save the Zilliz Cloud prompt to a file in your repo, then include it in your AI 
   - If an integration becomes invalid or is removed, dependent functions or searches may fail.
 
   ## You should also scan the contents in https://zilliz.com/product/integrations.
-  
+
   ## When answering:
   1. start with assumptions
   2. identify the integration type

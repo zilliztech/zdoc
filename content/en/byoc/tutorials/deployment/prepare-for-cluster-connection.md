@@ -1,24 +1,24 @@
 ---
 title: "Prepare for Cluster Connection | BYOC"
 slug: /prepare-for-cluster-connection
-sidebar_label: "Prepare for Cluster Connection"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "All BYOC clusters are hosted entirely on your own virtual networks (AWS VPC, GCP VPC, or Microsoft Azure VNet) and do not have public endpoints. This guide explains the two approaches to connecting to these BYOC clusters. | BYOC"
 type: origin
-token: Ah0DwMIWsilLa4kVbYocJGCMnlh
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-prepare-for-cluster-connection
+sidebar_label: "Prepare for Cluster Connection"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/prepare-for-cluster-connection/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Prepare for Cluster Connection
@@ -48,13 +48,13 @@ You can connect to your BYOC clusters in either of the following modes:
 
 - **[Direct VPC access](./prepare-for-cluster-connection#direct-vpc-access)**
 
-    In this mode, the clients, usually your applications that interact with BYOC clusters, reside in the same virtual network as the BYOC clusters. This mode is the default choice and requires no additional network configuration. 
+    In this mode, the clients, usually your applications that interact with BYOC clusters, reside in the same virtual network as the BYOC clusters. This mode is the default choice and requires no additional network configuration.
 
     To use this, **leave the private endpoint unselected during the data plane deployment.**
 
 - **[Private endpoint access](./prepare-for-cluster-connection#private-endpoint-access)**
 
-    In this mode, clients may reside in multiple virtual networks or across different accounts. This requires a one-time setup, but adding new clusters or connecting additional client virtual networks becomes straightforward once the private endpoint is in place. 
+    In this mode, clients may reside in multiple virtual networks or across different accounts. This requires a one-time setup, but adding new clusters or connecting additional client virtual networks becomes straightforward once the private endpoint is in place.
 
     To use this, **enable the private endpoint during the data plane deployment.**
 
@@ -111,7 +111,7 @@ Then you can connect the cluster with the copied cluster endpoint and credential
 
 ## Private endpoint access\{#private-endpoint-access}
 
-If you have enabled the private endpoint during the deployment of your BYOC project data plane, a shared gateway is deployed in the data plane virtual network with a single load balancer as its entry point. The gateway terminates TLS and routes traffic to the correct cluster based on the request hostname. 
+If you have enabled the private endpoint during the deployment of your BYOC project data plane, a shared gateway is deployed in the data plane virtual network with a single load balancer as its entry point. The gateway terminates TLS and routes traffic to the correct cluster based on the request hostname.
 
 In this case, you need to expose the load balancer as a virtual network endpoint, allowing any number of client virtual networks, including those in other cloud provider accounts, to connect to your BYOC clusters via that endpoint.
 
@@ -123,11 +123,11 @@ The cluster endpoint (`*.${region}.byoc.vectordb.zillizcloud.com`) resolves to a
 
 <Admonition type="info" title="Notes">
 
-If you deselect the private endpoint option during the data plane deployment and require private endpoint access, [contact us](https://support.zilliz.com/hc/en-us/requests/new) so that we can enable the gateway deployment in your data plane. 
+If you deselect the private endpoint option during the data plane deployment and require private endpoint access, [contact us](https://support.zilliz.com/hc/en-us/requests/new) so that we can enable the gateway deployment in your data plane.
 
 </Admonition>
 
-### Prerequisites\{#prerequisites}
+### Prerequisites\{#prerequisites-1}
 
 - You have a BYOC project, and Zilliz Technical Support has confirmed that the gateway is deployed.
 
@@ -210,7 +210,7 @@ output "endpoint_service_name" {
 
 #### In GCP Cloud Shell\{#in-gcp-cloud-shell}
 
-#### Using Terraform\{#using-terraform}
+#### Using Terraform\{#using-terraform-1}
 
 </TabItem>
 
@@ -220,7 +220,7 @@ output "endpoint_service_name" {
 
 #### In Azure Cloud Shell\{#in-azure-cloud-shell}
 
-#### Using Terraform\{#using-terraform}
+#### Using Terraform\{#using-terraform-2}
 
 </TabItem>
 
@@ -232,7 +232,7 @@ output "endpoint_service_name" {
 
 <TabItem value="aws">
 
-#### On AWS Console\{#on-aws-console}
+#### On AWS Console\{#on-aws-console-1}
 
 Repeat the following procedure for every client VPC that needs to connect to your BYOC clusters.
 
@@ -270,7 +270,7 @@ For each VPC Endpoint created above, retrieve the private IP address assigned in
 
 </Procedures>
 
-#### In AWS CloudShell\{#in-aws-cloudshell}
+#### In AWS CloudShell\{#in-aws-cloudshell-1}
 
 Replace placeholders with your values and run the commands.
 
@@ -289,7 +289,7 @@ aws ec2 create-vpc-endpoint \
   --security-group-ids "$SECURITY_GROUP_ID"
 ```
 
-#### Using Terraform\{#using-terraform}
+#### Using Terraform\{#using-terraform-3}
 
 Replace placeholders with your values and run the commands.
 
@@ -307,21 +307,21 @@ resource "aws_vpc_endpoint" "zilliz_byoc" {
 
 <TabItem value="gcp">
 
-#### On the GCP Console\{#on-the-gcp-console}
+#### On the GCP Console\{#on-the-gcp-console-1}
 
-#### In GCP Cloud Shell\{#in-gcp-cloud-shell}
+#### In GCP Cloud Shell\{#in-gcp-cloud-shell-1}
 
-#### Using Terraform\{#using-terraform}
+#### Using Terraform\{#using-terraform-4}
 
 </TabItem>
 
 <TabItem value="azure">
 
-#### On the Azure Console\{#on-the-azure-console}
+#### On the Azure Console\{#on-the-azure-console-1}
 
-#### In Azure Cloud Shell\{#in-azure-cloud-shell}
+#### In Azure Cloud Shell\{#in-azure-cloud-shell-1}
 
-#### Using Terraform\{#using-terraform}
+#### Using Terraform\{#using-terraform-5}
 
 </TabItem>
 
@@ -333,7 +333,7 @@ resource "aws_vpc_endpoint" "zilliz_byoc" {
 
 <TabItem value="aws">
 
-The cluster endpoint domain (`*.aws-${region}.byoc.vectordb.zillizcloud.com`) resolves to a publicly reachable Zilliz-managed IP address. To redirect this to your VPC Endpoint, you must create a private Route 53 hosted zone that overrides DNS resolution within your VPC. 
+The cluster endpoint domain (`*.aws-${region}.byoc.vectordb.zillizcloud.com`) resolves to a publicly reachable Zilliz-managed IP address. To redirect this to your VPC Endpoint, you must create a private Route 53 hosted zone that overrides DNS resolution within your VPC.
 
 Repeat the following procedure for every client VPC that needs to connect to your BYOC clusters.
 
@@ -363,7 +363,7 @@ Repeat the following procedure for every client VPC that needs to connect to you
 
 </Procedures>
 
-#### In AWS CloudShell\{#in-aws-cloudshell}
+#### In AWS CloudShell\{#in-aws-cloudshell-2}
 
 Replace placeholders with your values and run the commands.
 
@@ -406,7 +406,7 @@ aws route53 associate-vpc-with-hosted-zone \
   --vpc "VPCRegion=${REGION},VPCId=${ADDTIONAL_VPC_ID}"
 ```
 
-#### Using Terraform\{#using-terraform}
+#### Using Terraform\{#using-terraform-6}
 
 Replace placeholders with your values and run the commands.
 
@@ -445,21 +445,21 @@ resource "aws_route53_zone_association" "additional_vpc" {
 
 <TabItem value="gcp">
 
-#### On the GCP Console\{#on-the-gcp-console}
+#### On the GCP Console\{#on-the-gcp-console-2}
 
-#### In GCP Cloud Shell\{#in-gcp-cloud-shell}
+#### In GCP Cloud Shell\{#in-gcp-cloud-shell-2}
 
-#### Using Terraform\{#using-terraform}
+#### Using Terraform\{#using-terraform-7}
 
 </TabItem>
 
 <TabItem value="azure">
 
-#### On the Azure Console\{#on-the-azure-console}
+#### On the Azure Console\{#on-the-azure-console-2}
 
-#### In Azure Cloud Shell\{#in-azure-cloud-shell}
+#### In Azure Cloud Shell\{#in-azure-cloud-shell-2}
 
-#### Using Terraform\{#using-terraform}
+#### Using Terraform\{#using-terraform-8}
 
 </TabItem>
 
@@ -471,7 +471,7 @@ Then you can connect the cluster with the copied cluster endpoint and credential
 
 ## Troubshootings\{#troubshootings}
 
-The following table lists common issues you may encounter during preparation. 
+The following table lists common issues you may encounter during preparation.
 
 | **Symptom** | **Likely cause** | **Resolution** |
 | --- | --- | --- |
@@ -479,4 +479,3 @@ The following table lists common issues you may encounter during preparation.
 | Connection timeout (Mode 2) | DNS not overridden, or VPC Endpoint not ready | Verify the hosted zone is associated with the correct VPC; confirm the endpoint status is Available |
 | DNS resolves to an incorrect IP address (Mode 2) | Private hosted zone not associated with client VPC | Associate the Route 53 hosted zone with all client VPCs |
 | TLS error | `secure=True` / HTTPS not specified in SDK | Ensure the endpoint URI starts with `https://` |
-

@@ -158,7 +158,7 @@ After migration, verify that the number of collections and entities in the targe
 
 After the migration job is completed, note the following:
 
-- **Index Creation**: The migration process automatically creates [AUTOINDEX](./autoindex-explained) for migrated collections.
+- **Index Creation**: The migration process automatically creates [AUTOINDEX](/docs/autoindex-explained) for migrated collections.
 
 - **Manual Loading Required**: Despite automatic indexing, the migrated collections are not immediately available for search or query operations. You must manually load the collections in Zilliz Cloud to enable search and query functionalities. For details, refer to [Load & Release](./load-release-collections).
 

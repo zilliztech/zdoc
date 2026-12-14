@@ -1,29 +1,29 @@
 ---
 title: "Tune Index Build Level | Cloud"
 slug: /tune-index-build-level
-sidebar_label: "Tune Build Level"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud introduces a parameter called `buildlevel`, which allows users to balance storage capacity and search recall rate for the target collection. For collections that are infrequently used or need more storage space, you can sacrifice a small recall rate degradation in exchange for a huge increase in storage capacity, and vice versa. This guide explains the available options and how to use them to build indexes for collections. | Cloud"
 type: origin
-token: WQvUw9c9lifskGkgz0fcmUWvnFb
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-tune-index-build-level
+sidebar_label: "Tune Build Level"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/tune-index-build-level/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
 
 # Tune Index Build Level
 
-Zilliz Cloud introduces a parameter called `build_level`, which allows users to balance storage capacity and search recall rate for the target collection. For collections that are infrequently used or need more storage space, you can sacrifice a small recall rate degradation in exchange for a huge increase in storage capacity, and vice versa. This guide explains the available options and how to use them to build indexes for collections. 
+Zilliz Cloud introduces a parameter called `build_level`, which allows users to balance storage capacity and search recall rate for the target collection. For collections that are infrequently used or need more storage space, you can sacrifice a small recall rate degradation in exchange for a huge increase in storage capacity, and vice versa. This guide explains the available options and how to use them to build indexes for collections.
 
 <Admonition type="info" title="Notes">
 
@@ -55,7 +55,7 @@ The `build_level` parameter has three options: **Precision-first** (2), **Balanc
 
     This option emphasizes storage capacity, ideal for collections that require additional storage space.
 
-As shown in an internal benchmark test, the default option increases the storage capacity of all clusters regardless of their types. For performance-optimized clusters, the default option even yields a **60%** boost in storage capacity and a **17%** improvement in performance (QPS). 
+As shown in an internal benchmark test, the default option increases the storage capacity of all clusters regardless of their types. For performance-optimized clusters, the default option even yields a **60%** boost in storage capacity and a **17%** improvement in performance (QPS).
 
 ### Performance-optimized clusters\{#performance-optimized-clusters}
 
@@ -99,7 +99,7 @@ Before starting the operations, familiarize yourself with the following limits:
 
 ## Procedure\{#procedure}
 
-In most cases, you do not need to set `build_level`. The default setting helps you strike a balance between search performance, precision, and storage capacity. 
+In most cases, you do not need to set `build_level`. The default setting helps you strike a balance between search performance, precision, and storage capacity.
 
 Zilliz Cloud allows you to set `build_level` either programmatically or on the Zilliz Cloud console.
 
@@ -399,7 +399,7 @@ curl --request POST \
   --url "YOUR_CLUSTER_ENDPOINT/v2/vectordb/indexes/list" \
   --header "Authorization: Bearer YOUR_CLUSTER_TOKEN" \
   --header "Content-Type: application/json" \
-  --data '{"collectionName": "customized_setup"}' 
+  --data '{"collectionName": "customized_setup"}'
 ```
 
 </TabItem>
@@ -420,4 +420,3 @@ Instead of setting `build_level` programmatically, you can also set it on the Zi
 1. In the **Create Index** section, click **Edit Index**.
 
 1. In the prompted Edit Vector Index field, you can set **Metric Type** and **Index Build Level**.
-

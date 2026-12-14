@@ -1,22 +1,20 @@
 ---
 title: "Search in Lake-Search | Cloud"
 slug: /search-in-lake-search
-sidebar_label: "Search in Lake-Search"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can use this prompt for AI-powered IDEs, helping AI assistants implement Zilliz Cloud features correctly and efficiently. | Cloud"
 type: origin
-token: Rru4wUtrfiPkeYkuuTIc7pQGnLh
-sidebar_position: 11
 displayed_sidebar: default
+token: cloud-search-in-lake-search
+sidebar_label: "Search in Lake-Search"
+sidebar_position: 11
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/search-in-lake-search/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Search in Lake-Search
 

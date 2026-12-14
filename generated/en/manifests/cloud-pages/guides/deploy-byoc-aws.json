@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "deploy-byoc-aws",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "2dd6fe2b4b1b0c80aff1f369acacb3fb8827462e5becf2ce64cc5b74d971db99",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/deploy-byoc-aws.md",
+      "sha256": "2d9baa38bac265849254a38e2c1cbff26e50d18057a11d874ad37a74a1f81236",
+      "channels": {
+        "current_sha256": "4e0bf445e32bd048764dafca693f3db4259868908aa6b452297a8495a94e94df",
+        "next_sha256": "4e0bf445e32bd048764dafca693f3db4259868908aa6b452297a8495a94e94df"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "DsqzwjegpiYSdtk1k75c1zXsnZc"
+}

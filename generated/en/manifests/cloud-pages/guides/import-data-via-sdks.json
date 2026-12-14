@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "import-data-via-sdks",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "449ff5114c07618e86d2430434d2a4beb15121fb75fa5eaee749e01656ee04d2",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md",
+      "sha256": "6a85c203c895eefd545817a98a71b728fcec151e43470b87de6f102c5a9514da",
+      "channels": {
+        "current_sha256": "375312e2f4fb2e96d2bd83c4aa690374d41cc2ebfbbdcee06c379f00d15ec9c7",
+        "next_sha256": "375312e2f4fb2e96d2bd83c4aa690374d41cc2ebfbbdcee06c379f00d15ec9c7"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/data-import/import-data/import-data-via-sdks.md",
+      "sha256": "9707de52b2788c1c6f572791ce955929b2e72f9a3747a3a105c676470445b293",
+      "channels": {
+        "current_sha256": "714afb238d9ef36e4644e1320b5db31fc381eae9f2186be4f99cb2ded8c5802b",
+        "next_sha256": "714afb238d9ef36e4644e1320b5db31fc381eae9f2186be4f99cb2ded8c5802b"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "MvgAwL4HIiuRRJkH0FwcJhxSnld"
+}

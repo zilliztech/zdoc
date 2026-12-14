@@ -1,17 +1,18 @@
 ---
 title: "Quickstart to Lake-Search (External Collection) | Cloud"
 slug: /quick-start-to-external-data-lake-search
-sidebar_label: "Quickstart to Lake-Search (External Collection)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "External data lake search lets you search massive datasets with zero-copy access to data in external storage or imported into Zilliz Cloud, without keeping compute resources running continuously. You can create collections from external volumes or imported files, build indexes and refresh metadata via the project data plane endpoint, and start a Lake-Search only when you need to run search or query workloads. | Cloud"
 type: origin
-token: KdwFwQnDNisT4skHH6Hc16uInji
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-quick-start-to-external-data-lake-search
+sidebar_label: "Quickstart to Lake-Search (External Collection)"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start-to-external-data-lake-search/source.md"
 
 ---
 
@@ -824,6 +825,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
+
 ### Use a collection from a dedicated cluster as the data source\{#use-a-collection-from-a-dedicated-cluster-as-the-data-source}
 
 The steps above create an external collection from data files on an external volume. You can also use a collection on another dedicated cluster as the data source: when creating the schema, set `external_source` to the `milvus://` URI of the source collection.
@@ -970,6 +972,7 @@ curl --request POST \
 
 Once the refresh completes, create a Lake-Search and conduct searches as described in Step 5 and Step 6. For details, see [Use a Collection from a Serving Cluster as Data Source](./use-collection-from-a-dedicated-cluster-as-data-source).
 
+
 ## Step 4: Create indexes and refresh the collection.\{#step-4-create-indexes-and-refresh-the-collection}
 
 You can create indexes in an external database as you do in managed collections. All vector fields should be indexed, and you can select to index some scalar fields for fast metadata filtering. However, you need to call refresh to build the index.
@@ -988,7 +991,7 @@ index_params.add_index(
 )
 
 index_params.add_index(
-    field_name="main_category", 
+    field_name="main_category",
     index_type="AUTOINDEX"
 )
 
@@ -1377,7 +1380,7 @@ curl --request POST \
 # inxx-xxxxxxxxxxxxx
 ```
 
-By default, the cluster automatically suspends for 60 seconds after the last request, and you can set it to a value that suits your use cases. 
+By default, the cluster automatically suspends for 60 seconds after the last request, and you can set it to a value that suits your use cases.
 
 ## Step 6: Conduct searches.\{#step-6-conduct-searches}
 

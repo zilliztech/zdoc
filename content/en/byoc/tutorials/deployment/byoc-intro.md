@@ -1,22 +1,22 @@
 ---
 title: "BYOC Overview | BYOC"
 slug: /byoc-intro
-sidebar_label: "BYOC Overview"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Bring Your Own Cloud (BYOC) is a deployment option for organizations to host applications and data in their own cloud accounts instead of using Zilliz Cloud's infrastructure. This solution is ideal for organizations with specific security requirements or regulatory compliance needs that require maintaining full data control sovereignty. | BYOC"
 type: origin
-token: RZqzw4UPkiikHOkdoa4chGDgnWX
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-byoc-intro
+sidebar_label: "BYOC Overview"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/byoc-intro/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # BYOC Overview
 
@@ -52,7 +52,7 @@ Zilliz BYOC delivers unique deployment options that let you keep complete contro
 
 ## How it works\{#how-it-works}
 
-BYOC involves deploying Milvus alongside Zilliz-managed backend services, such as the upgrade workflow, resource scheduler, Open API service, and the web console, within your cloud environment, typically inside your own Virtual Private Cloud (VPC). This setup ensures that your data is stored and processed within your own infrastructure. 
+BYOC involves deploying Milvus alongside Zilliz-managed backend services, such as the upgrade workflow, resource scheduler, Open API service, and the web console, within your cloud environment, typically inside your own Virtual Private Cloud (VPC). This setup ensures that your data is stored and processed within your own infrastructure.
 
 Zilliz BYOC implements two deployment modes to adapt to diversified enterprise governance requirements, and they are
 
@@ -66,7 +66,7 @@ In this fully managed mode of Zilliz BYOC, you employ the cross-account role ass
 
 ![PCAOw33vKhCLHubzOiCciDDMnGg](https://zdoc-images.s3.us-west-2.amazonaws.com/PCAOw33vKhCLHubzOiCciDDMnGg.png)
 
-According to the architecture outlined above, you need to provide a VPC, an S3 bucket, and the minimum permissions for Zilliz Cloud to start an EKS cluster and deploy the necessary components, such as the Milvus Operator, Import/Backup tools, the monitoring stack, including Grafana and Prometheus, and a Milvus instance on your behalf. 
+According to the architecture outlined above, you need to provide a VPC, an S3 bucket, and the minimum permissions for Zilliz Cloud to start an EKS cluster and deploy the necessary components, such as the Milvus Operator, Import/Backup tools, the monitoring stack, including Grafana and Prometheus, and a Milvus instance on your behalf.
 
 Notes that the monitoring stack is integrated locally within your BYOC infrastructure, not through the Zilliz Cloud control plane. To enable and configure monitoring integrations, please contact [Zilliz Technical Support](https://support.zilliz.com/hc/en-us).
 
@@ -98,7 +98,7 @@ Zilliz Cloud ensures secure communication across network boundaries through comp
 
 - **Internal Traffic**: Full TCP/UDP communication within the cluster security group.
 
-- **External Traffic**: Encrypted outbound-only TCP connections on port 443 enable: 
+- **External Traffic**: Encrypted outbound-only TCP connections on port 443 enable:
 
     - Connectivity to the Zilliz control plane.
 
@@ -129,4 +129,3 @@ The data plane of Zilliz Cloud encrypts the stored data on AWS S3 using the AES-
 Zilliz BYOC charges for the services you use in a BYOC project through resource management. However, you will still incur infrastructure expenses from cloud service providers, as illustrated in the following diagram.
 
 ![TudFwgMGthlQmvbeH9qcXx0jnzn](https://zdoc-images.s3.us-west-2.amazonaws.com/TudFwgMGthlQmvbeH9qcXx0jnzn.png)
-

@@ -32,7 +32,7 @@ A database for Search in Lake-Search is a project-level database managed by Zill
 
 <Admonition type="info" title="Notes">
 
-This page is for project-level databases used by Search in Lake-Search. For databases hosted by vector databases, see [Database in Serving Clusters](./database). For a comparison of database models, see [Database Explained](./database-concept).
+This page is for project-level databases used by Search in Lake-Search. For databases hosted by vector databases, see [Database in Serving Clusters](./database). For a comparison of database models, see [Database Explained](/docs/byoc/database-concept).
 
 </Admonition>
 
@@ -129,7 +129,7 @@ To drop a database from the Zilliz Cloud console, navigate to your project, clic
 
 ## Next steps\{#next-steps}
 
-- [Database Explained](./database-concept)
+- [Database Explained](/docs/byoc/database-concept)
 
 - [Database in Serving Clusters](./database)
 

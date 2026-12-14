@@ -1,22 +1,22 @@
 ---
 title: "Required GCP API Services | BYOC"
 slug: /required-api-services-gcp
-sidebar_label: "Required GCP API Services"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page lists the Google Cloud Platform (GCP) API services required to create GCP resources using the Zilliz Cloud Terraform Provider and provides several ways to enable them. | BYOC"
 type: origin
-token: WOQHwAlG0ibUgQkM18PcArMWnOc
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-required-api-services-gcp
+sidebar_label: "Required GCP API Services"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/required-api-services-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Required GCP API Services
 
@@ -85,4 +85,3 @@ gcloud services list --enabled --project=PROJECT_ID
 You must replace `PROJECT_ID` in the above command with your GCP project ID.
 
 </Admonition>
-

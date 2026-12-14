@@ -1,25 +1,23 @@
 ---
 title: "Create Cloud Storage Bucket and Service Account | BYOC"
 slug: /create-bucket-and-service-account
-sidebar_label: "Create Cloud Storage Bucket and Service Account"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page describes the procedure for creating and configuring the root storage for your Bring-Your-Own-Cloud (BYOC) project with proper permissions. | BYOC"
 type: origin
-token: RymGwWsFMi3VV1kXGmHckc2WnKc
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-bucket-and-service-account
+sidebar_label: "Create Cloud Storage Bucket and Service Account"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-bucket-and-service-account/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Create Cloud Storage Bucket and Service Account
@@ -94,7 +92,7 @@ The steps to create the storage service account are as follows:
 
 1. Click **Create service account**.
 
-1. Set a name for the service account to create. 
+1. Set a name for the service account to create.
 
     In this demo, you can set it to `your-org-storage-sa`. The service account ID should be the first 18 characters of the service account name. You can manually set it to a proper value.
 

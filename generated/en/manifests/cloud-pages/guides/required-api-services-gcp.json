@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "required-api-services-gcp",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "ad3936ae160a42b213b6fcb0fbe3035da4f44a8291cf1bf27bf7a99863fbf1ef",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/required-api-services-gcp.md",
+      "sha256": "5e4c3fd61febe919f7b204a8944f355f625f16deb08fd785fd73ca5e01e8cfe2",
+      "channels": {
+        "current_sha256": "96c3f4697d86d2d13de0f4dc3ad80a58ecc7a0c9d0c943098183343e9f89fafa",
+        "next_sha256": "96c3f4697d86d2d13de0f4dc3ad80a58ecc7a0c9d0c943098183343e9f89fafa"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "WOQHwAlG0ibUgQkM18PcArMWnOc"
+}

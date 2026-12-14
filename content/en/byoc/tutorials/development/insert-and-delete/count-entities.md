@@ -1,17 +1,18 @@
 ---
 title: "Count Entities | BYOC"
 slug: /count-entities
-sidebar_label: "Count"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This article demonstrates how to count entities in a collection and explains why the entity count might differ from the actual figure. | BYOC"
 type: origin
-token: OfUIwNWVuimZgFk3gBVc61GnnKW
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-count-entities
+sidebar_label: "Count"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/count-entities/source.md"
 
 ---
 
@@ -25,7 +26,7 @@ This article demonstrates how to count entities in a collection and explains why
 
 ## Overview\{#overview}
 
-Zilliz Cloud provides two ways for you to count entities in a collection. 
+Zilliz Cloud provides two ways for you to count entities in a collection.
 
 - **Query with `count(*)` as the output field**
 
@@ -43,15 +44,15 @@ Zilliz Cloud provides two ways for you to count entities in a collection.
 
 - **Use `get_collection_stats()`**
 
-    Although you can get the exact count of a collection using the method above, it is not recommended to use it everywhere. The process is basically a query, and frequent calls can cause network jitters or affect searches and queries related to your business. 
+    Although you can get the exact count of a collection using the method above, it is not recommended to use it everywhere. The process is basically a query, and frequent calls can cause network jitters or affect searches and queries related to your business.
 
-    If precision is not the main concern, you should use `get_collection_stats()` and `get_partition_stats()` instead. Although this call provides an estimated entity count, you do not need to load the target collection to run it, and the cost is small enough to ignore because it only reports what an internal tracker records. 
+    If precision is not the main concern, you should use `get_collection_stats()` and `get_partition_stats()` instead. Although this call provides an estimated entity count, you do not need to load the target collection to run it, and the cost is small enough to ignore because it only reports what an internal tracker records.
 
     For your information, all data manipulation operations are asynchronous, which is why the internal tracker cannot reflect the entity count in real time. For details, see [Use get_collection_stats()](./count-entities#use-getcollectionstats).
 
 <Admonition type="info" title="Notes">
 
-Both methods mentioned above count entities with the same primary key as separate entities. 
+Both methods mentioned above count entities with the same primary key as separate entities.
 
 </Admonition>
 
@@ -424,7 +425,7 @@ curl --request POST \
 
 ## Use `get_collection_stats()`\{#use-getcollectionstats}
 
-As described above, the `get_collection_stats()` returns an estimated number of entities in a collection, which may differ from the actual entity count. You can use this as a reference without loading a collection. 
+As described above, the `get_collection_stats()` returns an estimated number of entities in a collection, which may differ from the actual entity count. You can use this as a reference without loading a collection.
 
 The following example assumes that a collection named `test_collection` exists.
 
@@ -437,7 +438,7 @@ The following example assumes that a collection named `test_collection` exists.
 client.get_collection_stats(collection_name="test_collection")
 
 # Output
-# 
+#
 # {
 #     'row_count': 1000
 # }
@@ -449,7 +450,7 @@ client.get_partition_stats(
 )
 
 # Output
-# 
+#
 # {
 #     'row_count': 1000
 # }
@@ -652,7 +653,7 @@ You can also use the **Partitions** tab of a collection to find the estimated nu
 
 ## FAQs\{#faqs}
 
-- **Why does the entity count obtained using `get_collection_stats()` or `get_partition_stats()` not reflect the actual number of entities in the target collection or partition after I have inserted some entities?** 
+- **Why does the entity count obtained using `get_collection_stats()` or `get_partition_stats()` not reflect the actual number of entities in the target collection or partition after I have inserted some entities?**
 
     These methods only report what an internal tracker records, which may differ from the actual entity counts because all data operations are asynchronous.
 
@@ -666,7 +667,6 @@ You can also use the **Partitions** tab of a collection to find the estimated nu
 
 - **Why does the value displayed in Loaded Entities on the Overview tab of a collection not reflect the actual number of entities in the collection?**
 
-    The value displayed in **Loaded Entities** is accurate. If there is a gap between this value and the number of entities obtained from a typical query, some entities in the collection may have identical primary keys. 
+    The value displayed in **Loaded Entities** is accurate. If there is a gap between this value and the number of entities obtained from a typical query, some entities in the collection may have identical primary keys.
 
     Note that queries with `count(*)` as the output field treat entities with identical primary keys as separate entities, while other queries will omit entities with the same primary keys before returning the final results.
-

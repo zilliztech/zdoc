@@ -106,7 +106,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - You can now sort collection data previews in ascending or descending order by primary key, numeric, or other scalar fields. For details, refer to the Preview collection data section in [Manage Collections (Console)](./manage-collections-console).
+        - You can now sort collection data previews in ascending or descending order by primary key, numeric, or other scalar fields. For details, refer to the Preview collection data section in [Manage Collections (Console)](/docs/manage-collections-console).
 
     </div>
 

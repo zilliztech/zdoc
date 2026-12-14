@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "agents-and-prompts",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "eeb86b0bc0dc5d3edbe292fabc7888c115ce635cae4ac4ebfdf05c528e0f4b3f",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
+      "sha256": "bda065a29b114592135ee8569bf44023239b05f60e658121f046b275671fd14f",
+      "channels": {
+        "current_sha256": "b87d14edf63d80768bd7c4ac9f23cf0125c3c70991c56d99eeb4b92ca60becba",
+        "next_sha256": "b87d14edf63d80768bd7c4ac9f23cf0125c3c70991c56d99eeb4b92ca60becba"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
+      "sha256": "fc4d8c651eb96273a056c160474a605bf7e7cc892a7a4e22d19a0249bc255162",
+      "channels": {
+        "current_sha256": "31d7fb8aa2703fc58b450010c5e378009fda0d7ab194289f76487493cf657553",
+        "next_sha256": "31d7fb8aa2703fc58b450010c5e378009fda0d7ab194289f76487493cf657553"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "GEw3wMvvti0FoNk4194c4GHBn8d"
+}

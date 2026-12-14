@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "data-import-parquet",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "4d67b9c984e37326729e227f8d43b007286da278fa4e2833f064e6c88121759d",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-parquet.md",
+      "sha256": "399bda488c2f06777da3150fd46f79317f9a5358a3b8d5cc1b17acdddde3f1f8",
+      "channels": {
+        "current_sha256": "5dedd4cb74d63c60bb4be7691d7b688ee9603a91b7375a9199c7f580b5c966b9",
+        "next_sha256": "5dedd4cb74d63c60bb4be7691d7b688ee9603a91b7375a9199c7f580b5c966b9"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-parquet.md",
+      "sha256": "93ff3e98b29ddd9a59339fc851e63c4481a7b08bce2d4bf93c068745847072d2",
+      "channels": {
+        "current_sha256": "49a4ef0e204307e84ee8e81b71ee6df04c5e834aaeca44e1cc542dad5721f709",
+        "next_sha256": "49a4ef0e204307e84ee8e81b71ee6df04c5e834aaeca44e1cc542dad5721f709"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "WtkSwXgDdiB0eTkEkorcDCFlnme"
+}

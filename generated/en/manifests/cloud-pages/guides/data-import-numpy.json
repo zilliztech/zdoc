@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "data-import-numpy",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "e663d74dc2a6fd281ec1cdbb969d487afec7897bb5b93d752f1866976e0dc074",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
+      "sha256": "58ef975de5ab73c58b994c5873cbe65bece288f381de65397597423c207b4420",
+      "channels": {
+        "current_sha256": "b0ddaafde4d5025b84be184e47ae25d57d7fedad63a303feb481f5bf3e863fc2",
+        "next_sha256": "b0ddaafde4d5025b84be184e47ae25d57d7fedad63a303feb481f5bf3e863fc2"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
+      "sha256": "53c535bbe96fd259c9d16661d90add427162e8c33a93c1da1914006e42a10046",
+      "channels": {
+        "current_sha256": "1e2f245d9a1c0f6e0b6f70152356561edc5a699f1e78dc57af3c4ff12b00d42b",
+        "next_sha256": "1e2f245d9a1c0f6e0b6f70152356561edc5a699f1e78dc57af3c4ff12b00d42b"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "FOwZwuxaWiuthnkZdedcGbJOnZf"
+}

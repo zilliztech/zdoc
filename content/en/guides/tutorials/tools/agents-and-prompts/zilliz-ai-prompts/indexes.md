@@ -1,22 +1,20 @@
 ---
 title: "Indexes | Cloud"
 slug: /indexes
-sidebar_label: "Indexes"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can use this prompt for AI-powered IDEs, helping AI assistants implement Zilliz Cloud features correctly and efficiently. | Cloud"
 type: origin
-token: I8K6wRTMmiyt64k4b5CcBb32nuh
-sidebar_position: 13
 displayed_sidebar: default
+token: cloud-indexes
+sidebar_label: "Indexes"
+sidebar_position: 13
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/indexes/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Indexes
 

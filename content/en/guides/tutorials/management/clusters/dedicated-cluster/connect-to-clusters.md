@@ -43,7 +43,7 @@ Before connecting to a Dedicated cluster, ensure that:
 
 - You have created a Dedicated cluster.
 
-- You have installed a Milvus SDK for your use case. For details, refer to [Install SDKs](./install-sdks).
+- You have installed a Milvus SDK for your use case. For details, refer to [Install SDKs](/docs/install-sdks).
 
 - You have the cluster public endpoint.
 

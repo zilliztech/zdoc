@@ -1,22 +1,22 @@
 ---
 title: "Import from a Parquet File | BYOC"
 slug: /data-import-parquet
-sidebar_label: "Parquet (Recommended)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Apache Parquet is an open-source, column-oriented data file format designed for efficient data storage and retrieval. It offers high-performance compression and encoding schemes to manage complex data in bulk and is supported in various programming languages and analytics tools tools. | BYOC"
 type: origin
-token: WtkSwXgDdiB0eTkEkorcDCFlnme
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-data-import-parquet
+sidebar_label: "Parquet (Recommended)"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-parquet/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Import from a Parquet File
 
@@ -38,7 +38,7 @@ You are advised to use [the BulkWriter tool](./use-bulkwriter) to prepare your r
 
 - **Case-sensitive**
 
-    Dictionary keys and collection field names are case-sensitive. Ensure that the dictionary keys in your data exactly match the field names in the target collection. If there is a field named **id** in the target collection, each entity dictionary should have a key named **id.** Using **ID** or **Id** results in errors. 
+    Dictionary keys and collection field names are case-sensitive. Ensure that the dictionary keys in your data exactly match the field names in the target collection. If there is a field named **id** in the target collection, each entity dictionary should have a key named **id.** Using **ID** or **Id** results in errors.
 
 </Admonition>
 
@@ -49,7 +49,7 @@ If you prefer to prepare your data into Parquet files, place all Parquet files d
 ```plaintext
 ├── parquet-folder
 │       ├── 1.parquet
-│       └── 2.parquet 
+│       └── 2.parquet
 ```
 
 ## Import data\{#import-data}
@@ -164,9 +164,12 @@ Zilliz Cloud supports data import from your cloud storage. The table below lists
 
 There are some limits you need to observe when you import data in a local Parquet file or Parquet files from your cloud storage.
 
+
+
 | **Import Method** | **Max Files per Import** | **Max File Size** | **Max Total Import Size** |
 | --- | --- | --- | --- |
 | From local file | 1 File | 1 GB | 1 GB |
 | From object storage | 1,000 Files | 10 GB | 1 TB |
+
 
 You are advised to use [the BulkWriter tool](./use-bulkwriter) to prepare your raw data into parquet files. [Click here to download the prepared sample data based on the schema in the above diagram](https://assets.zilliz.com/prepared_parquet_data.parquet).

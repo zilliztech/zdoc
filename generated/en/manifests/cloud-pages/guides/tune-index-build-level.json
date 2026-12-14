@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "tune-index-build-level",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "e47008620472518214d5b8869ca104ee1e938a5088b9b24da47d714cf92747b3",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
+      "sha256": "4f76d5c73a2eb66f97dd7d58775a626b5f562f0f4159e41f2cbd4e1f7879dd64",
+      "channels": {
+        "current_sha256": "a45e7656658468a4c37630e6a706df1a990e01264771706b4c4231167740fc38",
+        "next_sha256": "a45e7656658468a4c37630e6a706df1a990e01264771706b4c4231167740fc38"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/index/vector-index/tune-index-build-level.md",
+      "sha256": "157a0a1e3a53b966ccbe923e60baa461a38b74c69a6f3401b9aadddfe3b959c8",
+      "channels": {
+        "current_sha256": "1d81dba3961ddfc34db3263866361ac8f74adee81208ea40b5fa0c51d502182c",
+        "next_sha256": "1d81dba3961ddfc34db3263866361ac8f74adee81208ea40b5fa0c51d502182c"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "WQvUw9c9lifskGkgz0fcmUWvnFb"
+}

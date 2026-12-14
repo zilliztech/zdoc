@@ -1,26 +1,26 @@
 ---
 title: "Permissions in Roles | BYOC"
 slug: /permissions-in-roles
-sidebar_label: "Permissions in Roles"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page lists all IAM permissions that Zilliz Cloud requires to perform operations during the setup of the control plan on your behalf. | BYOC"
 type: origin
-token: IOPFwYrC2iJDw3k2iElcBrkMnef
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-permissions-in-roles
+sidebar_label: "Permissions in Roles"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/permissions-in-roles/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
 # Permissions in Roles
 
-This page lists all IAM permissions that Zilliz Cloud requires to perform operations during the setup of the control plan on your behalf. 
+This page lists all IAM permissions that Zilliz Cloud requires to perform operations during the setup of the control plan on your behalf.
 
 <Admonition type="info" title="Notes">
 
@@ -57,7 +57,7 @@ These permissions are managed by AWS and you can attach them to the EKS role. Fo
 
 ### Permissions from Kubernetes SIGs\{#permissions-from-kubernetes-sigs}
 
-These permissions are managed by contributors in the [Kubernetes SIGs](https://github.com/kubernetes-sigs) repository. Zilliz Cloud references the permissions to install AWS Load Balancer Controller, Amazon EBS CSI driver, and Cluster AutoScaler. 
+These permissions are managed by contributors in the [Kubernetes SIGs](https://github.com/kubernetes-sigs) repository. Zilliz Cloud references the permissions to install AWS Load Balancer Controller, Amazon EBS CSI driver, and Cluster AutoScaler.
 
 The following tables list the specific sets of permissions. For details on each of these permissions, you can click the item in the **Permissions** column to learn more.
 

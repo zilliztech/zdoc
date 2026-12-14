@@ -1,25 +1,23 @@
 ---
 title: "Import Data (Console) | Cloud"
 slug: /import-data-on-web-ui
-sidebar_label: "Console"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page introduces how to import the prepared data on the Zilliz Cloud console. | Cloud"
 type: origin
-token: KkdswLx2bi4bgCkY6bEc7Do9neh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-import-data-on-web-ui
+sidebar_label: "Console"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-on-web-ui/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Import Data (Console)
@@ -28,7 +26,10 @@ This page introduces how to import the prepared data on the Zilliz Cloud console
 
 ## Import data on the web UI\{#import-data-on-the-web-ui}
 
+
 Once data files are ready, you can import them directly from your local drive or upload them to an object storage bucket, such as AWS S3 or Google Cloud GCS, Azure Blob Storage for data imports.
+
+
 
 <Admonition type="info" title="Notes">
 
@@ -37,6 +38,7 @@ Once data files are ready, you can import them directly from your local drive or
 - The web console supports uploading a local JSON or Parquet file of up to 1 GB. For larger files, it is recommended to [upload from an object storage](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) instead. If you have any difficulties with data import, please [create a support ticket](https://support.zilliz.com/hc/en-us).
 
 </Admonition>
+
 
 ### Local file\{#local-file}
 
@@ -68,13 +70,14 @@ To import data from a local file, you can follow the demo below.
 
 </Procedures>
 
+
 ### Remote files from an object storage bucket\{#remote-files-from-an-object-storage-bucket}
 
-To import remote files, you must first upload them to a remote bucket. You can easily convert your raw data into supported formats and upload the result files [using the BulkWriter tool](./use-bulkwriter). 
+To import remote files, you must first upload them to a remote bucket. You can easily convert your raw data into supported formats and upload the result files [using the BulkWriter tool](./use-bulkwriter).
 
-Once you have uploaded the prepared files to a remote bucket, select the object storage service and fill in the path to the files in the remote bucket and bucket credentials for Zilliz Cloud to pull data from your bucket. 
+Once you have uploaded the prepared files to a remote bucket, select the object storage service and fill in the path to the files in the remote bucket and bucket credentials for Zilliz Cloud to pull data from your bucket.
 
-Based on your data security requirements, you can use either long-term credentials or short-term tokens during data import. 
+Based on your data security requirements, you can use either long-term credentials or short-term tokens during data import.
 
 For more information about obtaining credentials, refer to:
 
@@ -118,6 +121,7 @@ You are advised to use a bucket or a blob container from the same provider and i
 
 </Procedures>
 
+
 ### From a volume\{#from-a-volume}
 
 - **Managed volume**: If your local file is extremely large (> 1GB), you can [upload the file to a managed volume](./managed-volume) first and them import from the volume. Once you have uploaded the prepared files to a volume, copy the file path and continue to import the file into a collection.
@@ -154,13 +158,18 @@ The following demo shows how to import data from a managed volume.
 
 </Procedures>
 
+
 ## Verify results\{#verify-results}
 
+
 You can view the progress and status of the import job on the [Jobs](/docs/job-center) page.
+
+
 
 ## Supported object paths\{#supported-object-paths}
 
 For applicable object paths, refer to [Storage Options](./data-import-storage-options) and [Format Options](./data-import-format-options).
+
 
 ## FAQ\{#faq}
 
@@ -171,6 +180,7 @@ Both allow you to import data from your own S3 or GCS bucket. The key difference
 - External volume requires you to integrate an [AWS S3 bucket](./integrate-with-aws-s3), a [Google Cloud Storage bucket](./integrate-with-gcp), or a [Microsoft Azure blob storage container](./integrate-with-azure-blob-storage) with Zilliz Cloud for credential management. Credentials are set up once and reused across multiple volumes and operations. Data engineers do not need direct access to cloud storage keys.
 
 - Direct [external storage import](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) requires you to provide credentials (access key and secret key) with each import request. This is simpler for one-time imports but does not offer credential separation or reusability.
+
 
 ## Related topics\{#related-topics}
 
@@ -183,4 +193,3 @@ Both allow you to import data from your own S3 or GCS bucket. The key difference
 - [Import Data via SDKs](./import-data-via-sdks)
 
 - [Data Import Hands-On](./data-import-zero-to-hero)
-

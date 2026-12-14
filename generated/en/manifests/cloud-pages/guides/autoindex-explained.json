@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "autoindex-explained",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "9c6b6f6f5dff7a8c50a90418a39c2e45d7425a698e63c5c98fe8cab0bf2cc401",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/index/autoindex-explained.md",
+      "sha256": "5edb6a5136fd921d3eca49b48c66053af6cf3ff073ac31898c2caf06b09ff782",
+      "channels": {
+        "current_sha256": "f5601ab6103db6f2b790efd879974d57b87d18041373639a2dc6a46ee1e5a249",
+        "next_sha256": "f5601ab6103db6f2b790efd879974d57b87d18041373639a2dc6a46ee1e5a249"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/index/autoindex-explained.md",
+      "sha256": "4e3fd9220de97ec29338d94f2d01f55d24aaa8132b19839c560ab05a1cea0a2c",
+      "channels": {
+        "current_sha256": "a8e1558f92848174492934dc1252fdb811270982fb462bffd83e10749c0600b0",
+        "next_sha256": "a8e1558f92848174492934dc1252fdb811270982fb462bffd83e10749c0600b0"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "EA2twSf5oiERMDkriKScU9GInc4"
+}

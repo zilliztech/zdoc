@@ -114,7 +114,7 @@ If you skip index creation, the job details show **Indexes skipped** after a suc
 
 After the migration job completes successfully, prepare the target collections for searches and queries:
 
-- **Automatic index creation enabled:** The migration job creates [AUTOINDEX](./autoindex-explained) according to the existing Milvus migration rules. Verify that index creation succeeded in the job details.
+- **Automatic index creation enabled:** The migration job creates [AUTOINDEX](/docs/autoindex-explained) according to the existing Milvus migration rules. Verify that index creation succeeded in the job details.
 
 - **Index creation skipped:** The migration job creates neither vector nor scalar indexes. Manually create indexes on all vector fields, and create scalar indexes as needed for your workload. For a REST API example, see [Create Index (V2)](/reference/restful/create-index-v2).
 

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "terraform-provider",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "433359edf2130b5b87e6ce6c50d6de32bc99dc2abc87fd7a9ad2bf1add5163bb",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/tools/terraform-provider.md",
+      "sha256": "f85636c7932adb771333858f3592d388969198d6bbbb73b5926490fb18bcc6af",
+      "channels": {
+        "current_sha256": "254cca3499059b0985853a14aa501f3f38c4583570a1a618514c34d2136bb9cb",
+        "next_sha256": "254cca3499059b0985853a14aa501f3f38c4583570a1a618514c34d2136bb9cb"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/tools/terraform-provider.md",
+      "sha256": "e0a30c88a5ac0b0403ff6dee158d9ffe4f2e262b75d910cd7d5d63d025ef02fd",
+      "channels": {
+        "current_sha256": "f4f53991f58a0964a50b1e4169db9f9e4b11d1314e1864189247346babcc3010",
+        "next_sha256": "f4f53991f58a0964a50b1e4169db9f9e4b11d1314e1864189247346babcc3010"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "BX6iwjUzLi7udfksJoxc7jK1nsW"
+}

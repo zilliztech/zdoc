@@ -1,21 +1,21 @@
 ---
 title: "Truncate Collection | Cloud"
 slug: /truncate-collection
-sidebar_label: "Truncate Collection"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Truncating a collection removes all entities while preserving the collection's schema, constraints, and indexes. It is more efficient than deleting entities because it hides all entities flushed before the current timestamp from searches and queries and drops them in the background. | Cloud"
 type: origin
-token: JMtVw2kCYiunF9khkmHcFWbFnxf
-sidebar_position: 11
 displayed_sidebar: default
+token: cloud-truncate-collection
+sidebar_label: "Truncate Collection"
+sidebar_position: 11
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/truncate-collection/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

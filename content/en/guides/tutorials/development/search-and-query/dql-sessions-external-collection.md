@@ -1,17 +1,18 @@
 ---
 title: "Lake-Search DQL Operations | Cloud"
 slug: /dql-sessions-external-collection
-sidebar_label: "DQL sessions"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "DQL operations in collections for on-demand computing, such as search, query, get, and hybrid search, require attaching compute resources from a Lake-Search cluster. Zilliz Cloud allows you to create a session to meet your Lake-Search needs. | Cloud"
 type: origin
-token: BcjLwmXTni1fiMkkyx9ct5iWngc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-dql-sessions-external-collection
+sidebar_label: "DQL sessions"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/dql-sessions-external-collection/source.md"
 
 ---
 
@@ -483,4 +484,3 @@ session.Close();
 
 </TabItem>
 </Tabs>
-

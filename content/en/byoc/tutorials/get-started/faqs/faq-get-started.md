@@ -38,7 +38,7 @@ Yes. You can use [VectorDBBench](https://zilliz.com/vector-database-benchmark-to
 
 ### Which type of index is supported by Zilliz Cloud?\{#which-type-of-index-is-supported-by-zilliz-cloud}
 
-Currently, Zilliz Cloud only supports AUTOINDEX, a proprietary index type that can help you achieve better search performance. For more details, see [AUTOINDEX Explained](./autoindex-explained).
+Currently, Zilliz Cloud only supports AUTOINDEX, a proprietary index type that can help you achieve better search performance. For more details, see [AUTOINDEX Explained](/docs/byoc/autoindex-explained).
 
 However, please[ submit a request](https://support.zilliz.com/hc/en-us) if you are familiar with using [any of the indexes](https://milvus.io/docs/index.md) we support. We can help you evaluate your application demand and enable the indexes for you.
 
@@ -53,7 +53,7 @@ The search latency depends on the cluster type and data volume.
 | 250 | < 10 ms | < 50 ms |
 | 1000 | 10 - 20 ms | 50 - 100 ms |
 
-For more details about the test result, see [Select the Right CU](./cu-types-explained).
+For more details about the test result, see [Select the Right CU](/docs/byoc/cu-types-explained).
 
 ### How can I get further technical support?\{#how-can-i-get-further-technical-support}
 

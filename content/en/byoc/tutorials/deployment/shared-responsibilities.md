@@ -1,22 +1,20 @@
 ---
 title: "Shared Responsibilities | BYOC"
 slug: /shared-responsibilities
-sidebar_label: "Shared Responsibilities"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page outlines the responsibilities of Zilliz Cloud and BYOC users to clarify the division of tasks related to cloud management, upgrades, security, access control, service availability, and technical support, ensuring smooth collaboration while maintaining a secure and efficient operation environment. | BYOC"
 type: origin
-token: QqtGwq7lSimnHJk6IuXcM9synWg
-sidebar_position: 9
 displayed_sidebar: default
+token: cloud-shared-responsibilities
+sidebar_label: "Shared Responsibilities"
+sidebar_position: 9
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/shared-responsibilities/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Shared Responsibilities
 
@@ -63,4 +61,3 @@ This page outlines the responsibilities of Zilliz Cloud and BYOC users to clarif
 | Audit logging | ✔ | ✔ |
 | Monitoring | ✔ |  |
 | Break-glass access | ✔ | ✔ |
-

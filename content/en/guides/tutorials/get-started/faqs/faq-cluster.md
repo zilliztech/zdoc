@@ -40,11 +40,11 @@ This topic lists the possible issues that you may encounter while you use Zilliz
 
 Generally, a free cluster can handle 1 million 768-dimensional vectors. However, the actual capacity depends on your schema. 
 
-If your data exceeds the maximum capacity of a free cluster, please [upgrade](./select-zilliz-cloud-service-plans) to the Serverless or Dedicated deployment option to create a new cluster and [migrate your data](./offline-migration) there. For more information about the capacity of a  cluster, please refer to [Select the Right CU](./cu-types-explained#assess-capacity)
+If your data exceeds the maximum capacity of a free cluster, please [upgrade](/docs/select-zilliz-cloud-service-plans) to the Serverless or Dedicated deployment option to create a new cluster and [migrate your data](./offline-migration) there. For more information about the capacity of a  cluster, please refer to [Select the Right CU](/docs/cu-types-explained)
 
 ### What can I do if I receive the error "quota exceeded\[reason=disk quota exceeded, please allocate more resources"?\{#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources}
 
-When inserting or upserting data, you will receive this error because your data exceeds the vector database CU capacity. A free cluster can handle 1 million 768-dimensional vectors. The capacity of a dedicated cluster depends on its [cluster type and CU size](./cu-types-explained#assess-capacity).
+When inserting or upserting data, you will receive this error because your data exceeds the vector database CU capacity. A free cluster can handle 1 million 768-dimensional vectors. The capacity of a dedicated cluster depends on its [cluster type and CU size](/docs/cu-types-explained).
 
 To address this issue, you can follow the instructions below.
 
@@ -158,7 +158,7 @@ When your cluster is suspended, you will only be charged for storage, not comput
 
 ### How to obtain a connection endpoint?\{#how-to-obtain-a-connection-endpoint}
 
-You can obtain the endpoints from the Zilliz Cloud web console. For details about which type of endpoints to use, refer to [Connect to Serving Clusters](./connect-to-serving-cluster) and [Connect for Lake-Search](./connect-for-lake-search).
+You can obtain the endpoints from the Zilliz Cloud web console. For details about which type of endpoints to use, refer to [Connect to Serving Clusters](/docs/connect-to-serving-cluster) and [Connect for Lake-Search](./connect-for-lake-search).
 
 ### Can I connect Zilliz Cloud to Attu?\{#can-i-connect-zilliz-cloud-to-attu}
 

@@ -1,17 +1,18 @@
 ---
 title: "AUTOINDEX Explained | BYOC"
 slug: /autoindex-explained
-sidebar_label: "AUTOINDEX"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud offers clusters running different configurations. Building indexes on these clusters requires different approaches. To save users the trouble of tuning and tweaking index parameters, AUTOINDEX comes into play. | BYOC"
 type: origin
-token: EA2twSf5oiERMDkriKScU9GInc4
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-autoindex-explained
+sidebar_label: "AUTOINDEX"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/autoindex-explained/source.md"
 
 ---
 
@@ -97,7 +98,7 @@ The differences between the index-building settings on Milvus and Zilliz Cloud a
 # On Milvus
 index_params = {
     # Another option is IP.
-    "metric_type": "L2", 
+    "metric_type": "L2",
     # There are six more options available there.
     "index_type": "IVF_FLAT",
     # This varies with the specified index type.
@@ -110,7 +111,7 @@ index_params = {
 # On Zilliz Cloud
 index_params = {
     # Always set this to AUTOINDEX
-    "index_type": "AUTOINDEX", 
+    "index_type": "AUTOINDEX",
     # This is the only parameter you should think about.
     "metric_type": "L2"
 }
@@ -253,7 +254,7 @@ index_params='{
 cloud_index_params='{
   "index_type": "AUTOINDEX",
   "metric_type": "L2"
-}' 
+}'
 ```
 
 </TabItem>
@@ -277,7 +278,7 @@ search_params = {
 # On Zilliz Cloud
 search_params = {
     # highlight-next-line
-    "params": { 
+    "params": {
         "level": 1 # The default value applies when left unspecified
     }
 }
@@ -396,7 +397,7 @@ search_params='{
 # On Zilliz Cloud
 cloud_search_params='{
   "params": { "level": 1 }
-}' 
+}'
 ```
 
 </TabItem>
@@ -406,7 +407,7 @@ cloud_search_params='{
 
 Tunning search performance requires adjusting different sets of parameters that vary with index types. For instance, when using HNSW, the parameter you should tune is `ef`, whereas when using IVF, the parameter to adjust is `nprobe`. To reach a balance between an optimal recall rate and search performance, it is necessary to fine-tune these parameters specific to the type of index being used.
 
-Zilliz Cloud uses a unified parameter `level` to simplify search parameter tuning instead of leaving you to work with the above-mentioned complex parameter sets. 
+Zilliz Cloud uses a unified parameter `level` to simplify search parameter tuning instead of leaving you to work with the above-mentioned complex parameter sets.
 
 Increasing the `level` parameter will result in a higher recall rate, but may also lead to degraded search performance. The value defaults to `1` and ranges from `1` to `10`. The default value results in a recall rate of 90%, which is typically sufficient for most use cases. However, if you require a higher recall rate, increase this value.
 

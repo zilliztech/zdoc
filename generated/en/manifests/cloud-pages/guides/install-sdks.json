@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "install-sdks",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "88e5b7e4982a08ff39d9464e5e8973f2587e0f8cff632d092be23b6603a41b24",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/client-libraries/install-sdks.md",
+      "sha256": "b8a9a6d6752cbaf50fa032220e0b4b5213aaa8c91926dedb1ed5f3e00c6f3470",
+      "channels": {
+        "current_sha256": "22b6eb5759a05389ed7f5ccd5b94b33bb6f174373136ee55189144ba301a17eb",
+        "next_sha256": "22b6eb5759a05389ed7f5ccd5b94b33bb6f174373136ee55189144ba301a17eb"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/client-libraries/install-sdks.md",
+      "sha256": "51a4109f4bb64ac419594f1ed5d175177e80bf34c3ff7e26ddb2bc3f86ec84cd",
+      "channels": {
+        "current_sha256": "300bc41fd997421b03a8ad783c09dd4800d7a6989074c69d3689af4f37103e24",
+        "next_sha256": "300bc41fd997421b03a8ad783c09dd4800d7a6989074c69d3689af4f37103e24"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "J274wT61xiEM4fkYeL8cMb4Pnbd"
+}

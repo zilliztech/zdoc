@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "data-resilience",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "bc150efb65b2a8fef065adf8997ccfffcbcc92b0eb6c172e17330e5c80776c6b",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/architecture/data-resilience.md",
+      "sha256": "de04829955432353f566dc31142990e0d5f42457637ff0dc01a3d6457ff463ff",
+      "channels": {
+        "current_sha256": "e1101c3f806f9cdd5424a41b123e091ee73450e41464ed840f894076987df0ff",
+        "next_sha256": "e1101c3f806f9cdd5424a41b123e091ee73450e41464ed840f894076987df0ff"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/architecture/data-resilience.md",
+      "sha256": "281b1baf4a05f86062a3ec35e2208fa80c1b7daac161ae898441fd702095c782",
+      "channels": {
+        "current_sha256": "e68ac777ea0adb7d9d8d6ae07e7fa557fdd3f6bf862fe2d195dbd9fe6c4fef27",
+        "next_sha256": "e68ac777ea0adb7d9d8d6ae07e7fa557fdd3f6bf862fe2d195dbd9fe6c4fef27"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "YBDGwmFYkiRmRIkKGsscRjDmnIb"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "byoc-intro",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "250a44c822fe05c085e1313da4db93665bf2dc007f2e21468ea2b7db3ede2421",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/byoc-intro.md",
+      "sha256": "e8b27a494af2032e1db272b2818acd28f3f099f9b8295826f135984fd66e14d2",
+      "channels": {
+        "current_sha256": "7a8f040de7b7782179c1926bad4b9fec930fa4f9161e0bb789291043043e05fb",
+        "next_sha256": "7a8f040de7b7782179c1926bad4b9fec930fa4f9161e0bb789291043043e05fb"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "RZqzw4UPkiikHOkdoa4chGDgnWX"
+}

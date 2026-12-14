@@ -32,7 +32,7 @@ The Serverless plan is tailored for applications with variable or sporadic query
 
 Serverless is now provided in **BETA** and available on **GCP us-west1 (Oregon)**. A free trial allows you to create up to one Serverless cluster without needing to add a payment method.
 
-Refer to [Deployment and Plan Comparison](./select-zilliz-cloud-service-plans) to get more details.
+Refer to [Deployment and Plan Comparison](/docs/select-zilliz-cloud-service-plans) to get more details.
 
 ## More Available regions\{#more-available-regions}
 
@@ -46,7 +46,7 @@ New GCP region：
 
 - us-east-4 (Virginia)
 
-For all available cloud regions, refer to [Cloud Providers & Regions](./cloud-providers-and-regions).
+For all available cloud regions, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions).
 
 ## Pipelines\{#pipelines}
 
@@ -66,7 +66,7 @@ This release also includes a series of enhancements:
 
 - More [metrics](/docs/metrics-alerts-reference) for monitoring your clusters.
 
-- Search parameter for precision control, providing five levels for the trade-off between recall and search performance. Read [about the level parameter](./autoindex-explained#about-the-level-parameter) for more details.
+- Search parameter for precision control, providing five levels for the trade-off between recall and search performance. Read [about the level parameter](/docs/autoindex-explained) for more details.
 
 - Allows for up to 10 running or pending import jobs for a single collection.
 

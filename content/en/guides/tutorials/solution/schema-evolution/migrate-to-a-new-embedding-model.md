@@ -1,22 +1,20 @@
 ---
 title: "Migrate to a New Embedding Model | Cloud"
 slug: /migrate-to-a-new-embedding-model
-sidebar_label: "Migrate to a New Embedding Model"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This runbook explains how to migrate an existing collection from one embedding model to another without rebuilding the collection. You add a new vector field for the new embedding representation, migrate existing and incoming data to it, validate the new representation, and then move production search to the new field. | Cloud"
 type: origin
-token: QTdywCXmKi0q10kWnencBLQinuc
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-migrate-to-a-new-embedding-model
+sidebar_label: "Migrate to a New Embedding Model"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/migrate-to-a-new-embedding-model/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -90,7 +88,7 @@ Before changing the collection or production application, prepare a clean and va
         filter="",
         output_fields=["id", "text", "content_version"],
     )
-    
+
     for batch in iterator:
         save(batch, "migration-source")
     ```
@@ -114,10 +112,10 @@ Before changing the collection or production application, prepare a clean and va
     ```python
     # Pseudocode
     source_records = read("migration-source.parquet")
-    
+
     generated = []
     failed = []
-    
+
     for record in source_records:
         try:
             generated.append({
@@ -133,7 +131,7 @@ Before changing the collection or production application, prepare a clean and va
                 "id": record["id"],
                 "reason": str(error),
             })
-    
+
     save(generated, "embedding-v2.parquet")
     save(failed, "embedding-v2-failures.json")
     ```
@@ -159,23 +157,23 @@ Before changing the collection or production application, prepare a clean and va
     source_records = read("migration-source.parquet")
     generated = read("embedding-v2.parquet")
     failed = read("embedding-v2-failures.json")
-    
+
     EXPECTED_DIM = 1024
-    
+
     source_ids = {record["id"] for record in source_records}
     generated_ids = {record["id"] for record in generated}
     failed_ids = {record["id"] for record in failed}
-    
+
     assert len(generated_ids) == len(generated)
-    
+
     for record in generated:
         vector = record["embedding_v2"]
         assert record["id"] is not None
         assert len(vector) == EXPECTED_DIM
         assert all(is_valid_number(value) for value in vector)
-    
+
     unaccounted_ids = source_ids - generated_ids - failed_ids
-    
+
     if unaccounted_ids:
         raise ValueError(
             f"{len(unaccounted_ids)} source records are unaccounted for"

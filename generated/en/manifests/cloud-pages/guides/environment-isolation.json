@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "environment-isolation",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "102b9225eb897dea6de004ee91484454da20fd59f39c7373f0ba20903eab5d08",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/architecture/best-practices/environment-isolation.md",
+      "sha256": "56294cfd224ea6d885cf5c2aaff2e4d24048e50b8e5435908940e71609fc5d7d",
+      "channels": {
+        "current_sha256": "7e3d491fae1c6b18888116ee156a4df5a43036d006852e24c7aee182c02f63e3",
+        "next_sha256": "7e3d491fae1c6b18888116ee156a4df5a43036d006852e24c7aee182c02f63e3"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/architecture/best-practices/environment-isolation.md",
+      "sha256": "1afebbb4676f43ffa46d7559a9ec9e717f3178390033635ac07843cebd7c71ed",
+      "channels": {
+        "current_sha256": "b5e579c18589b4e18b5aa5b129701a5e6c8ac98f35ddcf86c0f5c2fb75b6b4b6",
+        "next_sha256": "b5e579c18589b4e18b5aa5b129701a5e6c8ac98f35ddcf86c0f5c2fb75b6b4b6"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "LQwnwNY73iCd8Hkj55ZczQTOn6g"
+}

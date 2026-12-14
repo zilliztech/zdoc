@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "anomaly-detection",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "85f519285fafe2029011fcbdf2a565ac6defde6c11f3fd4996c22e23eb2e3c1f",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/batch-jobs/anomaly-detection.md",
+      "sha256": "1885e49f6df7cddaeb84e000fb9f7293db5c895ab134a4db8cfc679290d96ecb",
+      "channels": {
+        "current_sha256": "f9a0e742d4dce36dd8e0a28dd25459c9a6e93f84cba4171c417d92423ba90365",
+        "next_sha256": "f9a0e742d4dce36dd8e0a28dd25459c9a6e93f84cba4171c417d92423ba90365"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "IQDjwxyWIi2V3VkuxKCcJV6fndb"
+}

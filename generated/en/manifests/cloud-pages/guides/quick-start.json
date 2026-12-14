@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "quick-start",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "ed09a569bac8719e2684cceb77cf28d95ed5e35a9a06e7666bde452249c37e77",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start.md",
+      "sha256": "16012fe713913731d9c5d407032d9f773239d6f3af08613d8358faf6611e1b6e",
+      "channels": {
+        "current_sha256": "41ace65eb97b060ff6f71f7d02399b397edfb58f5fdb360407549df23abcdda5",
+        "next_sha256": "41ace65eb97b060ff6f71f7d02399b397edfb58f5fdb360407549df23abcdda5"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/get-started/quickstarts/quick-start.md",
+      "sha256": "cc8cf9c9c31297133097f158935e77baf4cbfc8ad223ac2b18cbd2ade516e293",
+      "channels": {
+        "current_sha256": "4b78ae18c99d257721d949cd36583ba790355ca775f4b3da974eb48fbc04d9b6",
+        "next_sha256": "4b78ae18c99d257721d949cd36583ba790355ca775f4b3da974eb48fbc04d9b6"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "B1XTwQgNRizAMTkZQvrclGSonyc"
+}

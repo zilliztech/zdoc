@@ -1,30 +1,28 @@
 ---
 title: "Manage Collections (Console) | BYOC"
 slug: /manage-collections-console
-sidebar_label: "Manage Collections (Console)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A collection is a two-dimensional table used to store vector embeddings and metadata. All entities in a collection share the same schema. You can create multiple collections for data management or multi-tenancy purposes. | BYOC"
 type: origin
-token: CmR5wFcybi3iMokOJBxcXDQcntg
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manage-collections-console
+sidebar_label: "Manage Collections (Console)"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-collections-console/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Collections (Console)
 
-A collection is a two-dimensional table used to store vector embeddings and metadata. All entities in a collection share the same schema. You can create multiple collections for data management or multi-tenancy purposes. 
+A collection is a two-dimensional table used to store vector embeddings and metadata. All entities in a collection share the same schema. You can create multiple collections for data management or multi-tenancy purposes.
 
 This guide walks you through the collection creation and management operations on the web console. It is intended for users who prefer a visual interface. If you are familiar with SDKs, you can also create and manage collections through them. For details, see [Create Collection](./manage-collections-sdks).
 
@@ -88,7 +86,7 @@ Most of the schema configurations cannot be modified once the collection is crea
 
 An index is a data structure that organizes data to accelerate searches and queries. Zilliz Cloud supports two types of indexes:
 
-- **Vector index**: Automatically created using [AUTOINDEX](./autoindex-explained) to accelerate vector searches. If you have multiple vector fields in the schema, you can create a separate index for each vector field. In addition, you can also edit the [metric type](./search-metrics-explained) used to calculate the distance between vectors and the index build level that controls the underlying quantization strategy for tradeoffs between index cost, performance and capacity. 
+- **Vector index**: Automatically created using [AUTOINDEX](./autoindex-explained) to accelerate vector searches. If you have multiple vector fields in the schema, you can create a separate index for each vector field. In addition, you can also edit the [metric type](./search-metrics-explained) used to calculate the distance between vectors and the index build level that controls the underlying quantization strategy for tradeoffs between index cost, performance and capacity.
 
     <Supademo id="cmgk9ynaq290okrn90l496fq7" title=""  />
 
@@ -140,11 +138,14 @@ To decide whether you need to create partitions or use partition key, you can co
 
 ### mmap\{#mmap}
 
+
+
 Memory mapping (mmap) is a memory usage optimization that enables direct access to large files on disk without loading them to memory. After enabling mmap, you can store more data under the same CU size specifications.
+
 
 For details about the cluster-level default mmap settings, see [Use mmap](./use-mmap#global-mmap-strategy).
 
-During collection creation, you can optionally configure mmap settings at the **collection** or **field** level, depending on your use case. Settings at lower levels take precedence over higher levels: **Field > Collection > Cluster.** 
+During collection creation, you can optionally configure mmap settings at the **collection** or **field** level, depending on your use case. Settings at lower levels take precedence over higher levels: **Field > Collection > Cluster.**
 
 - **Collection-level mmap:** Enable mmap for raw data across the entire collection. This setting can be modified later, but requires releasing the collection first.
 
@@ -188,7 +189,7 @@ The demo below shows the entrance of this feature on the Zilliz Cloud web consol
 
 ### Shard\{#shard}
 
-A shard is a horizontal slice of a collection that corresponds to a data input channel. Every collection comes with one shard by default. You can add more shards to increase write throughput. 
+A shard is a horizontal slice of a collection that corresponds to a data input channel. Every collection comes with one shard by default. You can add more shards to increase write throughput.
 
 As a general guideline, consider adding 1 shard for every 100 million rows of data. The maximum number of shards allowed depends on the cluster plan and cluster CU size. For details, see [Zilliz Cloud Limits](./limits#shards).
 
@@ -246,7 +247,7 @@ Zilliz Cloud supports the following management operations on created collections
 
 - **Rename a collection:** You can change the name of an existing collection.
 
-- **Edit collection description:** You can change the description of an existing collection. 
+- **Edit collection description:** You can change the description of an existing collection.
 
     ![SBlWwPqMPhqspYbR7pxct59xnle](https://zdoc-images.s3.us-west-2.amazonaws.com/SBlWwPqMPhqspYbR7pxct59xnle.png)
 
@@ -298,7 +299,7 @@ Zilliz Cloud supports the following management operations on created collections
 
 ## Preview collection data\{#preview-collection-data}
 
-Use the **Data** tab to preview entities in a collection directly from the Zilliz Cloud console. 
+Use the **Data** tab to preview entities in a collection directly from the Zilliz Cloud console.
 
 You can define a filter expression, configure the `limit` parameter to control the number of entities displayed in preview (100 by default, up to 16,384), and query matching entities to inspect field values in a table.
 

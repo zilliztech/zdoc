@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "configure-vpc",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "3cd0911852a988de64955903e9c8735785a3bb0e8ac42cb38ce9b028af9f4c84",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/configure-vpc.md",
+      "sha256": "59f4c8e4e86920b7ffc8488a6ca95f0e858fedba60fe36a516b2bd8637398cb6",
+      "channels": {
+        "current_sha256": "8ce9c3b6fc58e20a658ab1a3530d7198c28d9996412a5145458234f37882fa3e",
+        "next_sha256": "8ce9c3b6fc58e20a658ab1a3530d7198c28d9996412a5145458234f37882fa3e"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "U3mEwtr42i7GJsk25nzcc4KonUc"
+}

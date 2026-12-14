@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-external-collections-console",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "aedbb97be374ac95c67bfad697962d33e394e712175eb1112f00b22a379e3bea",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/collection/collection-on-console/manage-external-collections-console.md",
+      "sha256": "c1734011482d13c28a276c25cfc9ec07ea69490e86c0b172fd5e81e88ec18fcc",
+      "channels": {
+        "current_sha256": "50f7001e26f3f89b4a015ab428c4c10b40fe87eeb90ea57a6cd93cd542e4b65c",
+        "next_sha256": "50f7001e26f3f89b4a015ab428c4c10b40fe87eeb90ea57a6cd93cd542e4b65c"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/collection/collection-on-console/manage-external-collections-console.md",
+      "sha256": "fc929c126b091d761c7e058b282f5047d4f9d5e7390bc7db4e368bab3ee61aed",
+      "channels": {
+        "current_sha256": "b2069f88778b1e55e0d44fef03e5f79e52e96a5205cbef85ee5d2bd3001ec9c7",
+        "next_sha256": "b2069f88778b1e55e0d44fef03e5f79e52e96a5205cbef85ee5d2bd3001ec9c7"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "W04nwxHqNiqyrykxMZOcu4ianle"
+}

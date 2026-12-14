@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-batch-jobs",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "d3a7704788170385a3ce1e28f95cf01a4633049ca3cef5e6b5a8fa53f4f414c1",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/batch-jobs/manage-batch-jobs.md",
+      "sha256": "b50488bb357ed52155ce6dcbac18f30147511539ac002f4e259d04c995f37004",
+      "channels": {
+        "current_sha256": "bb815ade0576f4bcd98dcb279534d9c2475331d218dcfa9e8acfb447988e5708",
+        "next_sha256": "bb815ade0576f4bcd98dcb279534d9c2475331d218dcfa9e8acfb447988e5708"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "LYncwOT8Mi9Lfqk9asdcNPvFnWe"
+}

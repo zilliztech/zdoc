@@ -160,11 +160,11 @@ Last updated: Dec 7, 2026
 
         - 🚚 [Zero Downtime Migration](./zero-downtime-migration) migrates collections into an existing Dedicated cluster with no downtime, syncing incremental changes for up to 7 days before cutover.
 
-        - 📥 [Data Backfill](./data-backfill) bulk-updates selected fields of existing entities from Parquet files by primary key, with `coalesce`, `overwrite`, and `replace` modes plus a no-change precheck.
+        - 📥 [Data Backfill](/docs/data-backfill) bulk-updates selected fields of existing entities from Parquet files by primary key, with `coalesce`, `overwrite`, and `replace` modes plus a no-change precheck.
 
         - 🔐 [CMEK with Google Cloud clusters](/docs/gcp-kms): `Business Critical` projects can select a Google Cloud KMS key when creating a Dedicated cluster or restoring an encrypted backup.
 
-        - 🌍 Two [more BYOC regions](./cloud-providers-and-regions): Google Cloud europe-west9 (Paris) and AWS ap-southeast-7 (Thailand).
+        - 🌍 Two [more BYOC regions](/docs/cloud-providers-and-regions): Google Cloud europe-west9 (Paris) and AWS ap-southeast-7 (Thailand).
 
         - 🔑 SSO enforcement can now [exempt Organization Owners](./enforce-sso-in-your-organization), and [Ping Identity (PingOne)](./single-sign-on-with-ping-one) joins the SSO options via SAML 2.0.
 
@@ -376,9 +376,9 @@ Last updated: Dec 7, 2026
 
         - 🏠 Zilliz Cloud evolves from a vector database product into a Lake-Search platform with the following highlighted features:
 
-            - [Search in Lake-Search](./quick-start-to-lake-search)
+            - [Search in Lake-Search](/docs/quick-start-to-lake-search)
 
-            - [External data lake search](./quick-start-to-external-data-lake-search)
+            - [External data lake search](/docs/quick-start-to-external-data-lake-search)
 
         - 🐦 Milvus v3.0.x enters Private Review for Lake-Search in Zilliz Cloud with the following features:
 
@@ -404,7 +404,7 @@ Last updated: Dec 7, 2026
 
         - 💾 The read-only [external volumes](./external-volume) for import, migration, and external-collection workflows become online.
 
-        - 🔍︎ Collection-level [large top-K](./use-large-topk) becomes available, expanding the maximum number of returned entities from 16,384 to 1,000,000 for enabled collections
+        - 🔍︎ Collection-level [large top-K](/docs/use-large-topk) becomes available, expanding the maximum number of returned entities from 16,384 to 1,000,000 for enabled collections
 
         - 🗺️ [Regional constraints are available in projects](/docs/manage-projects), helping enterprises manage data residency and keep regional data-plane access explicit.
 
@@ -606,7 +606,7 @@ Last updated: Dec 7, 2026
 
         - 🔧  The [dynamic field can be enabled for existing collections](./modify-collections#example-5-enable-dynamic-field) without collection recreations.
 
-        - 💳  Subscription plans have been shifted to the project level, while clusters have several deployment options. Read [Detailed Plan Comparison](./select-zilliz-cloud-service-plans) to find more.
+        - 💳  Subscription plans have been shifted to the project level, while clusters have several deployment options. Read [Detailed Plan Comparison](/docs/select-zilliz-cloud-service-plans) to find more.
 
     </div>
 
@@ -638,7 +638,7 @@ Last updated: Dec 7, 2026
 
         - [🔄 Cross-region backup](./backup-to-other-regions) for business continuity strategy
 
-        - [⚙️  Index build levels](./tune-index-build-level) for you to tailor index settings for scenarios
+        - [⚙️  Index build levels](/docs/tune-index-build-level) for you to tailor index settings for scenarios
 
         - 🚧 Pipelines become deprecated
 
@@ -806,7 +806,7 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 🎯  High recall rate by [turning the search level](./tune-recall-rate)
+        - 🎯  High recall rate by [turning the search level](/docs/tune-recall-rate)
 
         - [🔐  Collection-level RBAC support](./cluster-privileges#collection-level-privilege-groups)
 
@@ -1000,7 +1000,7 @@ Last updated: Dec 7, 2026
 
         - [📊  Metric monitoring through RESTful API](/reference/restful/query-metrics) is available
 
-        - 🌐  Cross-cloud [data import](./data-import-zero-to-hero) and [migration](./migrate-between-clusters)
+        - 🌐  Cross-cloud [data import](/docs/data-import-zero-to-hero) and [migration](./migrate-between-clusters)
 
     </div>
 
@@ -1034,7 +1034,7 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 📥  [Data import](./data-import-zero-to-hero) from Parquet files
+        - 📥  [Data import](/docs/data-import-zero-to-hero) from Parquet files
 
         - [🔐  API keys](./undefined) enhanced with RBAC principles
 
@@ -1096,7 +1096,7 @@ Last updated: Dec 7, 2026
 
             - [JSON_CONTAINS filter](./json-filtering-operators)
 
-            - [Entity count](./count-entities)
+            - [Entity count](/docs/count-entities)
 
     </div>
 
@@ -1134,7 +1134,7 @@ Last updated: Dec 7, 2026
 
         - [🚀  Easy migration from Elasticsearch](./migrate-from-elasticsearch)
 
-        - [📥  Data import enhancements](./prepare-data-import)
+        - [📥  Data import enhancements](/docs/prepare-data-import)
 
     </div>
 
@@ -1204,7 +1204,7 @@ Last updated: Dec 7, 2026
 
         - [⏰  Custom timezone](/docs/organization-settings)
 
-        - [🔄  Collection renaming](./manage-collections-console)
+        - [🔄  Collection renaming](/docs/manage-collections-console)
 
     </div>
 
@@ -1288,7 +1288,7 @@ Last updated: Dec 7, 2026
 
         - 🔐  [Private Link](./setup-a-private-link-aws) becomes available
 
-        - 📥  [Data import](./data-import-zero-to-hero) becomes available
+        - 📥  [Data import](/docs/data-import-zero-to-hero) becomes available
 
     </div>
 

@@ -44,6 +44,40 @@ Each project allows up to **20** keys, regardless of the KMS providers. To add a
 
 To add a Google Cloud CryptoKey, log in to the [Zilliz Cloud console](https://cloud.zilliz.com/login), choose **Network** > **CMEK** from the left navigation pane, go into one of your projects with an applicable Google Cloud region, click **+ CMEK**, and follow the steps in the **Add CMEK (Google Cloud KMS)** dialog box to complete the process.
 
+<NextChannel action="include">
+
+Alternatively, you can call the [Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API to obtain the dedicated service account and the permissions to grant on the key, instead of clicking **Prepare Service Account** in the dialog box.
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/authorizationMaterials" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "gcp-us-west1"
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "googleCloudServiceAccount": "cmek-sa-xxxxxx@zilliz-cmek-xxxxxx.iam.gserviceaccount.com",
+#         "gcpProjectId": "zilliz-cmek-xxxxxx",
+#         "permission": [
+#             "cloudkms.cryptoKeyVersions.useToEncrypt",
+#             "cloudkms.cryptoKeyVersions.useToDecrypt",
+#             "cloudkms.cryptoKeys.get"
+#         ]
+#     }
+# }
+```
+
+This API only prepares the authorization materials: creating the key ring and the CryptoKey is not covered, so create them with `gcloud`, or with the commands prepared by the console dialog, before validating and registering the key.
+
+</NextChannel>
+
 <Procedures>
 
 1. Select region and prepare service account.
@@ -82,6 +116,63 @@ To add a Google Cloud CryptoKey, log in to the [Zilliz Cloud console](https://cl
 
 </Procedures>
 
+<NextChannel action="include">
+
+Alternatively, you can run the [Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) and [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) APIs instead of clicking **Validate KMS Key** and **Add**. Use the key resource name returned by the gcloud commands as the `keyIdentifier`, and supply the service account prepared above in `externalCred`.
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/validate" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "gcp-us-west1",
+    "keyIdentifier": "projects/my-gcp-project/locations/us-west1/keyRings/my-zilliz-cmek-ring/cryptoKeys/my-zilliz-cmek-key",
+    "externalCred": {
+        "gcpProjectId": "zilliz-cmek-xxxxxx",
+        "serviceAccountEmail": "cmek-sa-xxxxxx@zilliz-cmek-xxxxxx.iam.gserviceaccount.com"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "success": true,
+#         "message": ""
+#     }
+# }
+```
+
+Once the validation succeeds, send the same request body to the [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) endpoint to add the key:
+
+```bash
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "gcp-us-west1",
+    "keyIdentifier": "projects/my-gcp-project/locations/us-west1/keyRings/my-zilliz-cmek-ring/cryptoKeys/my-zilliz-cmek-key",
+    "externalCred": {
+        "gcpProjectId": "zilliz-cmek-xxxxxx",
+        "serviceAccountEmail": "cmek-sa-xxxxxx@zilliz-cmek-xxxxxx.iam.gserviceaccount.com"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
+
 ## Manage Google Cloud KMS Keys\{#manage-google-cloud-kms-keys}
 
 You can view the added Google Cloud KMS keys on the Zilliz Cloud console.
@@ -100,9 +191,62 @@ You can view the added Google Cloud KMS keys on the Zilliz Cloud console.
 
 </Procedures>
 
+<NextChannel action="include">
+
+Alternatively, you can manage the added keys programmatically. The following `GET` request lists all CryptoKeys added to the target project. For details of a specific key, call [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) with its `integrationId`.
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request GET \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys?projectId=proj-xxxxxx&currentPage=1&pageSize=10" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "customerManagedEncryptionKeys": [
+#             {
+#                 "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+#                 "regionId": "gcp-us-west1",
+#                 "keyIdentifier": "projects/my-gcp-project/locations/us-west1/keyRings/my-zilliz-cmek-ring/cryptoKeys/my-zilliz-cmek-key",
+#                 "externalCred": {
+#                     "gcpProjectId": "zilliz-cmek-xxxxxx",
+#                     "serviceAccountEmail": "cmek-sa-xxxxxx@zilliz-cmek-xxxxxx.iam.gserviceaccount.com"
+#                 },
+#                 "status": "AVAILABLE",
+#                 "message": "",
+#                 "createTime": "2026-01-15T08:00:00Z"
+#             }
+#         ],
+#         "count": 1,
+#         "currentPage": 1,
+#         "pageSize": 10
+#     }
+# }
+```
+
+When a key is no longer needed, you can also remove it by calling the [Delete Customer Managed Encryption Key Configuration](/reference/restful/delete-customer-managed-encryption-key-configuration-v2) API. Deleting only removes the key registration from Zilliz Cloud and does not delete the key or revoke any granted permissions in Google Cloud KMS.
+
+```bash
+export TOKEN="YOUR_API_KEY"
+export INTEGRATION_ID="integ-xxxxxxxxxxxxxxxxxxx"
+
+curl --request DELETE \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/${INTEGRATION_ID}" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
 
 Zilliz Cloud will scan the availability of the listed keys every 10 minutes. You can also create project alerts regarding the status of the listed KMS keys. For details, refer to [Manage Project Alerts](/docs/manage-project-alerts).
-
 
 When a KMS key is no longer needed, you can delete it if any clusters do not use it.
 

@@ -1,22 +1,22 @@
 ---
 title: "Import from NumPy Files | BYOC"
 slug: /data-import-numpy
-sidebar_label: "NumPy"
 beta: NEAR DEPRECATE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "The `.npy` format is NumPy's standard binary format](https//numpy.org/devdocs/reference/generated/numpy.lib.format.html) for saving a single array, including its shape and dtype information, ensuring it can be correctly reconstructed on different machines. You are advised to use [the BulkWriter tool to prepare your raw data into Parquet files. The following figure demonstrates how your raw data can be mapped into a set of `.npy` file. | BYOC"
 type: origin
-token: FOwZwuxaWiuthnkZdedcGbJOnZf
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-data-import-numpy
+sidebar_label: "NumPy"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-numpy/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Import from NumPy Files
 
@@ -42,7 +42,7 @@ This feature has been deprecated. You are not recommended to use it in productio
 
 - **Case-sensitive**
 
-    Dictionary keys and collection field names are case-sensitive. Ensure that the dictionary keys in your data exactly match the field names in the target collection. If there is a field named **id** in the target collection, each entity dictionary should have a key named **id.** Using **ID** or **Id** results in errors. 
+    Dictionary keys and collection field names are case-sensitive. Ensure that the dictionary keys in your data exactly match the field names in the target collection. If there is a field named **id** in the target collection, each entity dictionary should have a key named **id.** Using **ID** or **Id** results in errors.
 
 </Admonition>
 
@@ -57,13 +57,13 @@ To prepare your data as NumPy files, place all files from the same subset into a
 │       │   ├── vector.npy
 │       │   ├── scalar_1.npy
 │       │   ├── scalar_2.npy
-│       │   └── $meta.npy 
+│       │   └── $meta.npy
 │       └── 2
 │           ├── id.npy
 │           ├── vector.npy
 │           ├── scalar_1.npy
 │           ├── scalar_2.npy
-│           └── $meta.npy  
+│           └── $meta.npy
 ```
 
 ## Import data\{#import-data}
@@ -150,13 +150,15 @@ Zilliz Cloud supports data import from your cloud storage. The table below lists
 
 ## Limits\{#limits}
 
-There are some limits you need to observe when you import data in NumPy files from your cloud storage. 
+There are some limits you need to observe when you import data in NumPy files from your cloud storage.
 
 <Admonition type="info" title="Notes">
 
 A valid set of NumPy files should be named after the fields in the schema of the target collection, and the data in them should match the corresponding field definitions.
 
 </Admonition>
+
+
 
 <table>
    <tr>
@@ -176,5 +178,6 @@ A valid set of NumPy files should be named after the fields in the schema of the
      <td><p>1 TB</p></td>
    </tr>
 </table>
+
 
 You can either rebuild your data on your own by referring to [Prepare the data file](https://milvus.io/docs/bulk_insert.md#Prepare-the-data-file) or use [the BulkWriter tool](./use-bulkwriter) to generate the source data file. [Click here to download the prepared sample data based on the schema in the above diagram](https://assets.zilliz.com/prepared_numpy_data.zip).

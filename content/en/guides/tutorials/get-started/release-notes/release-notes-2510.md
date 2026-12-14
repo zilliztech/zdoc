@@ -86,7 +86,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Capacity-first:** Optimized for data density, reduces query recall, but allows you to store more vectors for the budget.
 
-        For details, refer to [Tune Index Build Level](./tune-index-build-level).
+        For details, refer to [Tune Index Build Level](/docs/tune-index-build-level).
 
         ## Enhancements\{#enhancements}
 

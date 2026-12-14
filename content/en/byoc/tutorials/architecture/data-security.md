@@ -1,22 +1,22 @@
 ---
 title: "Data Security | BYOC"
 slug: /data-security
-sidebar_label: "Data Security"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Data security is integral to Zilliz Cloud. This document summarizes key measures and policies that Zilliz Cloud implements to safeguard your data comprehensively. | BYOC"
 type: origin
-token: SIhBwKFJri4u2CkyD3ucnO7an3g
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-data-security
+sidebar_label: "Data Security"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-security/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Data Security
 
@@ -30,15 +30,20 @@ Zilliz Cloud protects user data from registration onwards by:
 
 - Adhering to strict policies against internal storage of usernames and passwords.
 
+
 ## VPC Isolation in BYOC\{#vpc-isolation-in-byoc}
 
 Zilliz implements isolation between your VPC and ours to ensure data security in our BYOC solution. For details, refer to [Security assurance](/docs/byoc/byoc-intro#security-assurance) in [BYOC Overview](/docs/byoc/byoc-intro).
+
 
 ## Data Isolation & Residency\{#data-isolation-and-residency}
 
 Zilliz Cloud provides robust isolation and protection for your clusters:
 
+
+
 - **Multiple data residency options**: You can create clusters in your preferred cloud providers and regions.
+
 
 - **Dedicated Namespaces:** Each dedicated cluster operates in an isolated namespace with tailored network policies.
 
@@ -56,7 +61,10 @@ Zilliz Cloud utilizes OAuth0 for secure user authentication:
 
 - Provides cluster access through API keys and cluster credentials.
 
+
+
 For details, refer to [Single Sign-on (SSO)](./single-sign-on), [MFA](/docs/byoc/multi-factor-auth), and [Cluster Credentials](/docs/byoc/cluster-credentials).
+
 
 ## Access Control\{#access-control}
 
@@ -76,7 +84,9 @@ Zilliz Cloud secures your network interactions through:
 
 - **Console IP Allowlisting:** Restrict console access by allowed IP ranges (CIDR blocks).
 
+
 - **Private Links:** Establish secure, private connections between your VPC and Zilliz Cloud control plane.
+
 
 ## Data Encryption\{#data-encryption}
 
@@ -110,7 +120,10 @@ Ensure data availability and recovery:
 
 - Recycle bin functionality for data restoration (with defined retention).
 
+
+
 For details, refer to [Create Backup](./create-backup) and [Use Recycle Bin](/docs/byoc/use-recycle-bin).
+
 
 ## Certificates and TLS\{#certificates-and-tls}
 
@@ -124,7 +137,7 @@ Zilliz Cloud ensures secure connections:
 
 <Admonition type="info" title="Notes">
 
-Two-way TLS (mTLS) is currently not available. 
+Two-way TLS (mTLS) is currently not available.
 
 </Admonition>
 

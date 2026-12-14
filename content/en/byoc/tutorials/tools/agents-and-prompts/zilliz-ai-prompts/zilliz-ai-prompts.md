@@ -1,22 +1,22 @@
 ---
 title: "AI Prompts | BYOC"
 slug: /zilliz-ai-prompts
-sidebar_label: "AI Prompts"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "The Zilliz Cloud AI prompt library offers curated prompts for AI-powered IDEs, helping AI assistants implement Zilliz Cloud features correctly and efficiently. | BYOC"
 type: origin
-token: Li1gwPA8HiBgsokLgO4cKA7nnDg
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-zilliz-ai-prompts
+sidebar_label: "AI Prompts"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-ai-prompts/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # AI Prompts
 
@@ -42,9 +42,5 @@ Add the module prompt that matches the job you want the AI tool to help with.
 If you are building against the API or an SDK, tell the AI tool which interface you want to use: RESTful API, Python SDK, Java SDK, Go SDK, Node.js SDK, or Terraform.
 
 ## Prompts\{#prompts}
-
-
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

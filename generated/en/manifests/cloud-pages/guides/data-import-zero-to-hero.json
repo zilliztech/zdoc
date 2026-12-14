@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "data-import-zero-to-hero",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "4b2fa326a9a9301e321c0314488f889eecc5949ddcf60ca0ec631a390e0168a1",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/data-import/data-import-zero-to-hero.md",
+      "sha256": "a62a34419997fb44aebbd331b1522f690c422ec04029efcd9266afe265491db6",
+      "channels": {
+        "current_sha256": "ac32ea1187097d54987bdb7e392d2c762880dae26162d99f0a4f36749961a0fa",
+        "next_sha256": "ac32ea1187097d54987bdb7e392d2c762880dae26162d99f0a4f36749961a0fa"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/data-import/data-import-zero-to-hero.md",
+      "sha256": "f217732ab23328dcecd7107f45cecabc71189e883ade8948b5367e6e567cb785",
+      "channels": {
+        "current_sha256": "4c0bebaaccdc2030c59971131f8788c738a990fd3fb98e4104410068df70f319",
+        "next_sha256": "4c0bebaaccdc2030c59971131f8788c738a990fd3fb98e4104410068df70f319"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "BjHZwBkk0iFScik49QMc1Wwjndb"
+}

@@ -122,7 +122,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Spark batch job:** Data Backfill runs as a Spark batch job through the RESTful API and is available in all applicable AWS regions.
 
-        This feature is available on request. To enable it, [contact us](https://support.zilliz.com/hc/en-us). For details, refer to [Data Backfill](./data-backfill).
+        This feature is available on request. To enable it, [contact us](https://support.zilliz.com/hc/en-us). For details, refer to [Data Backfill](/docs/data-backfill).
 
         ## CMEK is supported with Google Cloud clusters\{#cmek-is-supported-with-google-cloud-clusters}
 
@@ -134,7 +134,7 @@ import Grid from '@site/src/components/Grid';
 
         - BYOC projects can now be deployed in two more regions: Google Cloud europe-west9 (Paris, France) and AWS ap-southeast-7 (Thailand).
 
-        For details, refer to [Cloud Providers & Regions](./cloud-providers-and-regions).
+        For details, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions).
 
         ## Enhancements\{#enhancements}
 

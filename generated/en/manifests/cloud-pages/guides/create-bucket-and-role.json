@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "create-bucket-and-role",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "c67c2e04471242e77a951076636b509b245dec30318061393ff659a329c9a0cb",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/deployment/deploy-byoc-aws/create-bucket-and-role.md",
+      "sha256": "5ef5180ff118578bac744b81bf395e837584aa4d32e959118fab9ab98c060ed8",
+      "channels": {
+        "current_sha256": "a96190e0ad49a92767aa9011e5c872c6926518cca873ee134ada9e5907ab9643",
+        "next_sha256": "a96190e0ad49a92767aa9011e5c872c6926518cca873ee134ada9e5907ab9643"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "Lv1Pw8lORiaX44kjGL0cNnpPnub"
+}

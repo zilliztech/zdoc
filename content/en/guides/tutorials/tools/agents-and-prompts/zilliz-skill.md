@@ -1,22 +1,20 @@
 ---
 title: "Zilliz Skill | Cloud"
 slug: /zilliz-skill
-sidebar_label: "Zilliz Skill"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Skills are reusable skill modules for Claude Code that provide specialized capabilities for working with Zilliz Cloud. | Cloud"
 type: origin
-token: EXj3wKsw8ijsqJk8uYPcmfXWn3g
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-zilliz-skill
+sidebar_label: "Zilliz Skill"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-skill/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Zilliz Skill
 
@@ -70,4 +68,3 @@ Skills are invoked with proper natural language prompts as follows:
 - [Zilliz Plugin](./zilliz-plugin)
 
 - [GitHub Repository](https://github.com/zilliztech/zilliz-skill)
-

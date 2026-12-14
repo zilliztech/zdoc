@@ -1,22 +1,20 @@
 ---
 title: "Base Prompt | Cloud"
 slug: /zilliz-base-prompts
-sidebar_label: "Base Prompt"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can use this prompt for AI-powered IDEs, helping AI assistants implement Zilliz Cloud features correctly and efficiently. | Cloud"
 type: origin
-token: Fb4Ywqocai1i56ktDT4cquNwnke
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-zilliz-base-prompts
+sidebar_label: "Base Prompt"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-base-prompts/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Base Prompt
 

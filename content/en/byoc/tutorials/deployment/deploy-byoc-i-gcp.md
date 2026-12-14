@@ -1,23 +1,22 @@
 ---
 title: "Deploy BYOC-I on GCP | BYOC"
 slug: /deploy-byoc-i-gcp
-sidebar_label: "Deploy BYOC-I on GCP"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This page explains how to deploy a Bring-Your-Own-Cloud (BYOC) data plane with a BYOC agent in your GCP Virtual Private Cloud (VPC). | BYOC"
 type: origin
-token: JIZEwUFZJilFtVkhlS8cD8GRnyg
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-deploy-byoc-i-gcp
+sidebar_label: "Deploy BYOC-I on GCP"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/deploy-byoc-i-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Deploy BYOC-I on GCP
@@ -28,7 +27,7 @@ This page explains how to deploy a Bring-Your-Own-Cloud (BYOC) data plane with a
 
 - Zilliz BYOC is currently available in **General Availability**. For access and implementation details, please contact [Zilliz Cloud support](https://zilliz.com/contact-sales).
 
-- This guide demonstrates how to create the necessary resources on the GCP console step-by-step. If you prefer to use a Terraform script to provision the infrastructure,  see [Terraform Provider](./terraform-provider). 
+- This guide demonstrates how to create the necessary resources on the GCP console step-by-step. If you prefer to use a Terraform script to provision the infrastructure,  see [Terraform Provider](./terraform-provider).
 
 </Admonition>
 
@@ -79,7 +78,7 @@ The following table lists the Google Cloud Platform (GCP) regions the Zilliz Clo
 
 ### Step 1: Prepare the deployment environment\{#step-1-prepare-the-deployment-environment}
 
-A deployment environment is a local machine, a virtual machine (GCE), or a CI/CD pipeline configured to run the Terraform configuration files and deploy the data plane of your BYOC-I project. In this step, you need to 
+A deployment environment is a local machine, a virtual machine (GCE), or a CI/CD pipeline configured to run the Terraform configuration files and deploy the data plane of your BYOC-I project. In this step, you need to
 
 - **Configure GCP credentials (GCP service account or access key).**
 
@@ -103,7 +102,7 @@ The project is created at the end of this step, and you will be redirected to th
 
 1. Set **Data Plane Name** and **Cloud Region**, and click **Next**.
 
-    Click **Cancel** to stop deploying the data plane. However, the project created above is still available. You can start deploying a data plane in the project at any time and add multiple data planes to a project. 
+    Click **Cancel** to stop deploying the data plane. However, the project created above is still available. You can start deploying a data plane in the project at any time and add multiple data planes to a project.
 
     ![LMSYw1erBhDRh6bN0QUc17VDndb](https://zdoc-images.s3.us-west-2.amazonaws.com/LMSYw1erBhDRh6bN0QUc17VDndb.png)
 
@@ -111,7 +110,7 @@ The project is created at the end of this step, and you will be redirected to th
 
     This option allows private connectivity to the clusters within the current project. If you enable this option, you must create a Private Service Connect Endpoint for private connectivity. For details, refer to [Prepare for Cluster Connection](./prepare-for-cluster-connection#private-endpoint-access).
 
-1. Select an architecture type that matches your application in **Architecture**. 
+1. Select an architecture type that matches your application in **Architecture**.
 
     This determines the architecture type of the Zilliz BYOC image to use. Available options are **X86** and **ARM**.
 
@@ -119,9 +118,9 @@ The project is created at the end of this step, and you will be redirected to th
 
     1. Enable or disable **Auto-scaling** to allow Zilliz Cloud to automatically adjust the number of GCE instances within a defined range based on your project workloads, ensuring efficient resource use.
 
-    1. Configure **Initial Project Size**. 
+    1. Configure **Initial Project Size**.
 
-        In a BYOC project, the query node, index services, Milvus components, and dependencies use different types of GCE instances. You can set instance types and counts for these services and components individually. 
+        In a BYOC project, the query node, index services, Milvus components, and dependencies use different types of GCE instances. You can set instance types and counts for these services and components individually.
 
         If **Auto-scaling** is disabled, simply specify the number of GCE instances required for each project component in the corresponding **Count** field.
 
@@ -174,22 +173,22 @@ The project is created at the end of this step, and you will be redirected to th
            </tr>
         </table>
 
-        You can also customize the settings by selecting **Custom** in **Initial Project Size** and adjusting the GCE instance types and counts for all data plane components. If your preferred GCE instance types are not listed, please [contact Zilliz support](https://zilliz.com/contact) for further assistance. 
+        You can also customize the settings by selecting **Custom** in **Initial Project Size** and adjusting the GCE instance types and counts for all data plane components. If your preferred GCE instance types are not listed, please [contact Zilliz support](https://zilliz.com/contact) for further assistance.
 
     1. Determine whether to enable **Tiered Query Node**.
 
-        This option determines whether you can create tiered-storage clusters. Once you select this option, you can set the instance type and count for the tiered query nodes. 
+        This option determines whether you can create tiered-storage clusters. Once you select this option, you can set the instance type and count for the tiered query nodes.
 
         ![ZOTXbgWJgoPQbox8PyYcdlwDnqe](https://zdoc-images.s3.us-west-2.amazonaws.com/zotxbgwjgopqbox8pyycdlwdnqe.png "ZOTXbgWJgoPQbox8PyYcdlwDnqe")
 
         <Admonition type="info" title="Notes">
 
         - Your choice in **Project Size** does not affect the settings in **Tiered Storage Node**.
-        
+
         - If **Auto-scaling** is disabled, the sum of the **Default Query Node** count and the **Tiered Query Node** count should be a positive integer.
-        
+
         - If **Auto-scaling** is enabled, the sum of the **Min** values of both the **Default Query Node** and the **Tiered Query Node** should be a positive integer.
-        
+
         - For clusters created before Tiered Storage becomes available for BYOC, you can manually enable Tiered Storage. For details, refer to  [Enable Tiered Storage for Exisiting Clusters](./enable-tiered-storage-aws).
 
         </Admonition>
@@ -223,7 +222,7 @@ Once you have deployed the project's data plane and created clusters, you can co
 
 ### Data planes with an Undeploy tag\{#data-planes-with-an-undeploy-tag}
 
-If the status tag on the right corner of a project card reads **Undeploy**, you can always click the **Deploy Data Plane** button on the project card to reopen it. To rename or delete the project, click the **...** button in the project card and select **Rename** or **Delete** from the drop-down menu.  
+If the status tag on the right corner of a project card reads **Undeploy**, you can always click the **Deploy Data Plane** button on the project card to reopen it. To rename or delete the project, click the **...** button in the project card and select **Rename** or **Delete** from the drop-down menu.
 
 ### Data planes with a Deploying tag\{#data-planes-with-a-deploying-tag}
 

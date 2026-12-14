@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "gcp-kms",
-  "master_sha": "33f5db6569fd540483e965364e69624b6920e409",
-  "dev_commit": "9cf8bf67708f0253e2914346529736b878fabd81",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
   "channel": null,
-  "source_sha256": "bea892bb88af5f1cb2d219d8de5599a072d92ebbe62f0cadb1f1b6fd9515018c",
-  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "source_sha256": "f0d8c2269c4b9102d0388a4f195c253a8e1f6525ae0fad5d15e11bc33c856a52",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cmek/gcp-kms.md",
-      "sha256": "6f84374cb1e78bd69fb29ac0613f8b92572919a107434d262b9a5d46414635c4",
+      "sha256": "301281884ca78116bd7cbd33d6b9110e927546718f15444ad2455d871b53342a",
       "channels": {
         "current_sha256": "874324986a22d7904878d7f09bd63f507bf8e912af87a1e720563f6af71706d3",
-        "next_sha256": "874324986a22d7904878d7f09bd63f507bf8e912af87a1e720563f6af71706d3"
+        "next_sha256": "ae7eec68739e9ff8cc7496d1644fa3ab2950f95cdcb56119130e9dd709ee4d5f"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/cmek/gcp-kms.md",
-      "sha256": "0af28b84845f3833fb4eb853a2f0933e2185bb8c471a4f49a11689c675828096",
+      "sha256": "cb74534297dac132b84b3263e046b9657d804bcdd8f2270d98db3040a46d3aa3",
       "channels": {
         "current_sha256": "158f086bde136ca993152339c8830294931422d0c1ba039967e659ddd9e5266a",
-        "next_sha256": "158f086bde136ca993152339c8830294931422d0c1ba039967e659ddd9e5266a"
+        "next_sha256": "d97aeb4bed4d8323d627e058d3c81c8c60b1c55e14cac97399b1c8b1738a9ddc"
       }
     }
   ],

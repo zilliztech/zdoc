@@ -1,32 +1,30 @@
 ---
 title: "Configure a Customer-Managed VPC on GCP | BYOC"
 slug: /configure-vpc-gcp
-sidebar_label: "Configure a Customer-Managed VPC on GCP"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "The Zilliz Cloud Bring-Your-Own-Cloud (BYOC) solution enables you to set up a project within your own Virtual Private Cloud (VPC). With a Zilliz Cloud project running in a customer-managed VPC, you gain greater control over your network configurations, allowing you to meet specific cloud security and governance standards required by your organization. | BYOC"
 type: origin
-token: C94rw7r38ij0eCkvQKBcEFJ1n0e
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-configure-vpc-gcp
+sidebar_label: "Configure a Customer-Managed VPC on GCP"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-vpc-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Configure a Customer-Managed VPC on GCP
 
-The Zilliz Cloud Bring-Your-Own-Cloud (BYOC) solution enables you to set up a project within your own Virtual Private Cloud (VPC). With a Zilliz Cloud project running in a customer-managed VPC, you gain greater control over your network configurations, allowing you to meet specific cloud security and governance standards required by your organization. 
+The Zilliz Cloud Bring-Your-Own-Cloud (BYOC) solution enables you to set up a project within your own Virtual Private Cloud (VPC). With a Zilliz Cloud project running in a customer-managed VPC, you gain greater control over your network configurations, allowing you to meet specific cloud security and governance standards required by your organization.
 
-This page enumerates the minimum requirements for hosting a Zilliz Cloud BYOC project in a customer-managed VPC that meets these requirements. 
+This page enumerates the minimum requirements for hosting a Zilliz Cloud BYOC project in a customer-managed VPC that meets these requirements.
 
 <Admonition type="info" title="Notes">
 
@@ -36,7 +34,7 @@ Zilliz BYOC is currently available in **General Availability**. For access and i
 
 ## VPC requirements\{#vpc-requirements}
 
-Your VPC must meet the requirements enumerated in this section to host a Zilliz Cloud project. If you prefer to use an existing VPC for your BYOC project, ensure that your VPC meets these requirements. 
+Your VPC must meet the requirements enumerated in this section to host a Zilliz Cloud project. If you prefer to use an existing VPC for your BYOC project, ensure that your VPC meets these requirements.
 
 **Requirements**
 
@@ -111,7 +109,7 @@ You need to create two ingress firewall rules: One is for Zilliz Cloud to perfor
 
 ### Private Service Connect (PSC) endpoint\{#private-service-connect-psc-endpoint}
 
-The PSC endpoint is optional and will be used when you configure private endpoints for your BYOC clusters. 
+The PSC endpoint is optional and will be used when you configure private endpoints for your BYOC clusters.
 
 ## Procedure\{#procedure}
 

@@ -1,26 +1,25 @@
 ---
 title: "Environment Isolation | Cloud"
 slug: /environment-isolation
-sidebar_label: "Environment Isolation"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Proper environment isolation and access control are essential in enterprise application development and deployment. Zilliz Cloud offers flexible isolation through a hierarchical structure of Organizations, Projects, and Clusters. This guide helps you select the most appropriate strategy based on your operational, security, and financial requirements. | Cloud"
 type: origin
-token: LQwnwNY73iCd8Hkj55ZczQTOn6g
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-environment-isolation
+sidebar_label: "Environment Isolation"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/environment-isolation/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Environment Isolation
 
 Proper environment isolation and access control are essential in enterprise application development and deployment. Zilliz Cloud offers flexible isolation through a hierarchical structure of **Organizations**, **Projects**, and **Clusters**. This guide helps you select the most appropriate strategy based on your operational, security, and financial requirements.
+
 
 ## Organization-level isolation\{#organization-level-isolation}
 
@@ -42,11 +41,13 @@ Organization-level isolation is the most secure option.
 
 - By default, only one single organization is supported by Zilliz Cloud. If you need multiple organizations, please submit a request in the [Support Portal](https://support.zilliz.com/hc/en-us).
 
+
 ## Project-level isolation\{#project-level-isolation}
 
 This option is recommended for most enterprise-grade production deployments where billing separation is not a requirement.
 
 **Best suited for:**
+
 
 - Shared billing across environments under a single payment method
 
@@ -54,9 +55,14 @@ This option is recommended for most enterprise-grade production deployments wher
 
 - Managing user [roles](/docs/manage-platform-roles) with moderate isolation
 
+
+
 **Benefits:**
 
+
 - Fine-grained user access control at the [project](/docs/manage-projects) level
+
+
 
 - Consolidated billing with per-environment usage tracking
 
@@ -80,7 +86,10 @@ This is the most agile and lightweight option.
 
 - Each cluster has dedicated compute/storage resources for workload isolation
 
+
 - Centralized [monitoring](/docs/metrics-alerts-reference) for easier operation and management
+
+
 
 ## Choosing the right isolation strategy\{#choosing-the-right-isolation-strategy}
 
@@ -96,4 +105,3 @@ Use the following flow to guide your decision:
  → Use **Cluster-level isolation** for simplicity
 
 For tailored recommendations, please contact the [Zilliz Cloud Support Team](https://support.zilliz.com/hc/en-us).
-

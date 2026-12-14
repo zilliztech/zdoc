@@ -102,7 +102,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Global Cluster:** The global cluster supports both RESTful APIs and Terraform for your automation workflows.
 
-        - **Expanded Azure availability for Search in Lake-Search:** Search in Lake-Search with managed collections is now available in Azure East US. For details, refer to [Cloud Providers & Regions](./cloud-providers-and-regions) and [Lake-Search](/docs/on-demand-cluster).
+        - **Expanded Azure availability for Search in Lake-Search:** Search in Lake-Search with managed collections is now available in Azure East US. For details, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions) and [Lake-Search](/docs/on-demand-cluster).
 
         - **Higher scale limits:** The maximum replica count is now 100, and the Dedicated Query CU limit is now 2,048. For details, refer to [Zilliz Cloud Limits](./limits).
 

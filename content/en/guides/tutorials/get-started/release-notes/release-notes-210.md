@@ -30,7 +30,7 @@ This release is compatible with **Milvus 2.1.x**.
 
 Zilliz Cloud has expanded its services to include public cloud regions in Singapore, specifically **ap-southeast-1** of AWS and **asia-southeast-1** of GCP. This expansion ensures that our users in Southeast Asia have a broader reach and better performance.
 
-For all supported public cloud regions, refer to [Cloud Providers & Regions](./cloud-providers-and-regions).
+For all supported public cloud regions, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions).
 
 ## Enhanced Usability Features\{#enhanced-usability-features}
 

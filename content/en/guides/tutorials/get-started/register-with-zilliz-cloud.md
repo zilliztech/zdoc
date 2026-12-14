@@ -1,22 +1,22 @@
 ---
 title: "Create Your Account | Cloud"
 slug: /register-with-zilliz-cloud
-sidebar_label: "Create Your Account"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Create a Zilliz Cloud account to start building with managed vector search. You can sign up with a work email, Google account, or GitHub account. | Cloud"
 type: origin
-token: B3JxwyvmHiI8CZkUFp4cvRp9nrh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-register-with-zilliz-cloud
+sidebar_label: "Create Your Account"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/register-with-zilliz-cloud/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Create Your Account
 
@@ -116,9 +116,10 @@ If sign-up fails because of GitHub-managed MFA, [disable GitHub-managed MFA](htt
 
 Always use the same method you chose for registration when logging in to your Zilliz Cloud account.
 
+
 <Admonition type="info" title="Notes">
 
-For security, your Zilliz Cloud console session expires after 6 hours of inactivity. If your session expires, sign in again to continue using the console. 
+For security, your Zilliz Cloud console session expires after 6 hours of inactivity. If your session expires, sign in again to continue using the console.
 
 For details, refer to [Console sessions](/docs/email-accounts).
 
@@ -140,6 +141,8 @@ If your free trial ends without a valid payment method, your organization is fro
 
 </Admonition>
 
+
+
 ## FAQ\{#faq}
 
 ### Why did my registration fail?\{#why-did-my-registration-fail}
@@ -147,6 +150,7 @@ If your free trial ends without a valid payment method, your organization is fro
 You may have already registered an account with the same email address. Try logging in directly.
 
 If the issue persists, [create a support ticket](http://support.zilliz.com).
+
 
 ## Next steps\{#next-steps}
 

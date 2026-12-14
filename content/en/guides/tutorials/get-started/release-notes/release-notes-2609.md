@@ -102,7 +102,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Delete the default project** — The default project can now be deleted like any other project once it holds no clusters or volumes, e.t.c. For details, refer to [Manage Projects](/docs/manage-projects).
 
-        - **Manage collection aliases in the console** — The collection list and Overview pages now show aliases, and you can create, alter, and delete aliases from the Actions menu without SDK calls. For details, refer to [Manage Collections (Console)](./manage-collections-console).
+        - **Manage collection aliases in the console** — The collection list and Overview pages now show aliases, and you can create, alter, and delete aliases from the Actions menu without SDK calls. For details, refer to [Manage Collections (Console)](/docs/manage-collections-console).
 
         - **Clearer source and target selection for migration** — The cross-cluster migration wizard now filters clusters by the project selected on each side, so only valid source and target clusters are shown. For details, refer to [Offline Migration](./offline-migration).
 

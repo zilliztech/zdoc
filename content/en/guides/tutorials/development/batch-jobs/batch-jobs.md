@@ -1,24 +1,24 @@
 ---
 title: "Batch Jobs | Cloud"
 slug: /batch-jobs
-sidebar_label: "Batch Jobs"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Batch jobs let you run distributed, offline processing on large datasets managed in Zilliz Cloud. Use built-in jobs to deduplicate, cluster, or inspect vector data. | Cloud"
 type: origin
-token: K4F3wDpFciHWwJkZd5qc302OnWg
-sidebar_position: 12
 displayed_sidebar: default
+token: cloud-batch-jobs
+sidebar_label: "Batch Jobs"
+sidebar_position: 12
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/batch-jobs/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
+import DocCardList from '@theme/DocCardList';
 
 # Batch Jobs
 
@@ -372,6 +372,5 @@ You can tell the error from `details.errorCode` and the HTTP CODE the error resp
 
 Use the following guides to create the batch job that matches your goal, or to monitor and manage an existing job.
 
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

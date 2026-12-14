@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "schema-evolution",
+  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
+  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "channel": null,
+  "source_sha256": "3b49f48e927e4c9436dab41692a3e260e42c305e0044ac7422b7d1ea49a8c216",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/solution/schema-evolution/schema-evolution.md",
+      "sha256": "40fe2d08c5745b9d6adaa5f08a1d6171ad224c886b94a6e37623380479fc18a8",
+      "channels": {
+        "current_sha256": "2a7293e0e5cd232f1e82ccde3d0f35299f7a2dea128541ab244e800a4155d651",
+        "next_sha256": "2a7293e0e5cd232f1e82ccde3d0f35299f7a2dea128541ab244e800a4155d651"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "P5q7wCCk5i3rlEkceyjcQMi0nSc"
+}

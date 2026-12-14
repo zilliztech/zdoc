@@ -1,17 +1,18 @@
 ---
 title: "Data Import Hands-On | Cloud"
 slug: /data-import-zero-to-hero
-sidebar_label: "Zero to Hero"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This is a fast-track course to help you quickly start importing data on Zilliz Cloud, from data preparation and collection setup to the actual data import process. Throughout this tutorial, you will learn | Cloud"
 type: origin
-token: BjHZwBkk0iFScik49QMc1Wwjndb
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-data-import-zero-to-hero
+sidebar_label: "Zero to Hero"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-zero-to-hero/source.md"
 
 ---
 
@@ -93,7 +94,10 @@ compile 'io.milvus:milvus-sdk-java-bulkwriter:3.0.10'
 
 ### Configure your remote storage bucket\{#configure-your-remote-storage-bucket}
 
+
 - Set up a remote bucket using AWS S3, Google GCS, or Azure Blob.
+
+
 
 - Note down
 
@@ -214,7 +218,7 @@ schema.verify()
 print(schema)
 ```
 
-The parameters in the above code are described as follows: 
+The parameters in the above code are described as follows:
 
 - fields:
 
@@ -232,11 +236,11 @@ The parameters in the above code are described as follows:
 
 - `auto_id=False`
 
-    This is the default value. Setting this to **True** prevents **BulkWriter** from including the primary field in generated files. 
+    This is the default value. Setting this to **True** prevents **BulkWriter** from including the primary field in generated files.
 
 - `enable_dynamic_field=True`
 
-    The value defaults to **False**. Setting this to **True** allows **BulkWriter** to include undefined fields and their values from the generated files as key-value pairs and place them in a reserved JSON field named **&#36;meta**. 
+    The value defaults to **False**. Setting this to **True** allows **BulkWriter** to include undefined fields and their values from the generated files as key-value pairs and place them in a reserved JSON field named **&#36;meta**.
 
 </TabItem>
 
@@ -368,7 +372,7 @@ private static CreateCollectionReq.CollectionSchema createSchema() {
 }
 ```
 
-In the above code block, 
+In the above code block,
 
 - The `id` field is the primary field that has `withAutoID` set to `false`, indicating that you should include the `id` field in the data to import.
 
@@ -508,14 +512,14 @@ Once the schema is ready, you can use the schema to create a **RemoteBulkWriter*
 
 ```python
 # Use `from pymilvus import RemoteBulkWriter, BulkFileType`
-# if your pymilvus version is earlier than 2.4.2 
+# if your pymilvus version is earlier than 2.4.2
 
 # Connections parameters to access the remote bucket
 conn = RemoteBulkWriter.S3ConnectParam(
     endpoint="s3.amazonaws.com", # Use "storage.googleapis.com" for Google Cloud Storage
     access_key=ACCESS_KEY,
     secret_key=SECRET_KEY,
-    bucket_name=BUCKET_NAME, 
+    bucket_name=BUCKET_NAME,
     secure=True
 )
 ```
@@ -593,7 +597,7 @@ storageConnectParam = AzureConnectParam.newBuilder()
 
 <Admonition type="info" title="Notes">
 
-The **endpoint** parameter refers to the storage service URI of your cloud provider. 
+The **endpoint** parameter refers to the storage service URI of your cloud provider.
 
 For an S3-compatible storage service, possible URIs are as follows:
 
@@ -634,7 +638,7 @@ The above writer generates files in JSON format and uploads them to the root fol
 
 - `remote_path="/"`
 
-    This determines the output path of the generated files in the remote bucket. 
+    This determines the output path of the generated files in the remote bucket.
 
     Setting it to `"/"` makes the **RemoteBulkWriter** place the generated files in the root folder of the remote bucket. To use other paths, set it to a path relative to the remote bucket root.
 
@@ -682,7 +686,7 @@ The above writer generates files in Parquet format and uploads them to the root 
 
 - `withRemotePath("/")`
 
-    This determines the output path of the generated files in the remote bucket. 
+    This determines the output path of the generated files in the remote bucket.
 
     Setting it to `"/"` makes the **RemoteBulkWriter** place the generated files in the root folder of the remote bucket. To use other paths, set it to a path relative to the remote bucket root.
 
@@ -882,7 +886,7 @@ for (int i = 0; i < 2000; ++i) {
 </TabItem>
 </Tabs>
 
-The **append_row()** method of the writer accepts a row dictionary. 
+The **append_row()** method of the writer accepts a row dictionary.
 
 A row dictionary should contain all schema-defined fields as keys. If dynamic fields are allowed, it can also include undefined fields. For details, refer to [Use BulkWriter](./use-bulkwriter#dynamic-schema-support).
 
@@ -1017,7 +1021,7 @@ If the data and target collection are hosted by AWS, the object URL should be si
 
 ### Check task progress\{#check-task-progress}
 
-The following code checks the bulk-import progress every 5 seconds and outputs the progress in percentage. 
+The following code checks the bulk-import progress every 5 seconds and outputs the progress in percentage.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
@@ -1164,4 +1168,3 @@ In this course, we have covered the entire process of importing data, and here a
     - Do not forget to call **commit()** after appending all rows.
 
 - When using **bulk_import()**, build the object URL by concatenating the endpoint of the cloud provider hosting the prepared data and the data path returned by the writer.
-

@@ -81,7 +81,7 @@ Zilliz Cloud allows you to integrate with Amazon Simple Storage Service (Amazon 
 
     <Admonition type="info" title="Notes">
 
-    - The AWS region to create a bucket should be consistent with the region where your Zilliz Cloud cluster or external volume resides. For Zilliz Cloud-supported regions, refer to [Cloud Providers & Regions](./cloud-providers-and-regions).
+    - The AWS region to create a bucket should be consistent with the region where your Zilliz Cloud cluster or external volume resides. For Zilliz Cloud-supported regions, refer to [Cloud Providers & Regions](/docs/cloud-providers-and-regions).
     
     - For clusters running in different regions, create separate integrations for each region to ensure backup files or audit logs can be exported properly.
 

@@ -32,7 +32,7 @@ This topic lists the possible issues that you may encounter while you use Zilliz
 
 ### What can I do if I receive the error "quota exceeded\[reason=disk quota exceeded, please allocate more resources"?\{#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources}
 
-When inserting or upserting data, you will receive this error because your data exceeds the vector database CU capacity.  The capacity of a cluster depends on its [cluster type and CU size](./cu-types-explained#assess-capacity).
+When inserting or upserting data, you will receive this error because your data exceeds the vector database CU capacity.  The capacity of a cluster depends on its [cluster type and CU size](/docs/byoc/cu-types-explained).
 
 To address this issue, you can follow the instructions below.
 

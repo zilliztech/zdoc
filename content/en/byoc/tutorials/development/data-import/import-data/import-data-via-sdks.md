@@ -1,17 +1,18 @@
 ---
 title: "Import Data (SDK) | BYOC"
 slug: /import-data-via-sdks
-sidebar_label: "SDKs"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide helps you learn how to use our SDKs to import data into a collection with the bulk-writer and bulk-import APIs. | BYOC"
 type: origin
-token: MvgAwL4HIiuRRJkH0FwcJhxSnld
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-import-data-via-sdks
+sidebar_label: "SDKs"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-via-sdks/source.md"
 
 ---
 
@@ -193,9 +194,12 @@ For the schema-side limits, see [StructArray Limits](/docs/struct-array-limits).
 
 ## Import data\{#import-data}
 
+
+
 Once your data and collection are ready, you can import your data into a specific collection via an external storage, such as an object storage bucket and a block storage blob container.
 
-### Import data\{#import-data}
+### Import data\{#import-data-1}
+
 
 If you prefer to import data via external storage, do as follows:
 
@@ -673,6 +677,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
+
 ## Related topics\{#related-topics}
 
 - [Storage Options](./data-import-storage-options)
@@ -681,5 +686,4 @@ curl --request POST \
 
 - [Import Data via RESTful API](./import-data-via-restful-api)
 
-- [Data Import from Zero to Hero](./data-import-zero-to-hero) 
-
+- [Data Import from Zero to Hero](./data-import-zero-to-hero)
