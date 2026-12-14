@@ -1136,44 +1136,44 @@
       "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md": {
-      "sourceHash": "56ce40ceabac1a6c6cbf0e230cd6a356757ad1be08a015341a9f8d13153a509a",
+      "sourceHash": "0e781f17688b559fc58166cc4c98ef61684dbacabdc3f63c7f177aaf3fbd3810",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md",
-      "translatedAt": "2026-10-28T02:47:20.007Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer.md": {
-      "sourceHash": "20b8b78c84dde7a0c79114a25cb2464b7de355055e81d50d6810df077d93fe07",
+      "sourceHash": "b712cd58a0cd613b1f86f5998be0f7fc436c0969c6aa2479816d268a19188a03",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer.md",
-      "translatedAt": "2026-09-19T13:58:15.656Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace.md": {
-      "sourceHash": "bc26757c97e898f828a40ad6a865bc35444d1c994eec811f0fc690b249e7bf86",
+      "sourceHash": "456822cdfeff7f56ce852400f363dcc7c779f8eb0926dc0ae3a179a5727e2ada",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace.md",
-      "translatedAt": "2026-10-28T02:47:20.007Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md": {
-      "sourceHash": "2ba098109509fadfa6e007bf82527bf4a1bebe271adb0a9b008b7c3fe613ac71",
+      "sourceHash": "f402c7d0322abbd3a262f278fb817e816e90c934e02ecf09ba75a206d6e8fe82",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md",
-      "translatedAt": "2026-12-09T12:56:36.019Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/billing-management/understand-byoc-billing.md": {
-      "sourceHash": "213b5fcd5ab5f859ce0a2f265d54e89412995b0f08eeaaac98628af68713ba68",
+      "sourceHash": "0b7bdb8bc00c5d16debc87a9cb1bc228bb003b0039dbb8ee0cf402b482b8574b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/understand-byoc-billing.md",
-      "translatedAt": "2026-11-30T16:48:46.984Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/billing-management/update-billing-profile.md": {
-      "sourceHash": "9c4cc66ca3bb679c6e4cdddfe74f9056d825392774483980f25fe301c9d273ce",
+      "sourceHash": "6e842364dd28ffb82dfae11c2bfc0631e8a240fc0335da49d0400d5cb45047c8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/update-billing-profile.md",
-      "translatedAt": "2026-12-08T11:44:15.616Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/billing-management/update-payment-method.md": {
-      "sourceHash": "15173510e0abea2e56563fcfff5bb3520928d7626046eb9b677af0e26fdf9fdc",
+      "sourceHash": "0dd5ae6edae4e158ba52d187d5b631689e84c756b376c2d4e80384f9ac970687",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/update-payment-method.md",
-      "translatedAt": "2026-09-19T13:58:15.656Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/billing-management/view-invoice.md": {
-      "sourceHash": "294fa344dae3843b965ce36ddfb371e1fb2de5b4f577944c56f1b1b58c4df328",
+      "sourceHash": "826d5ee8b0b557f35572f7654d49927164fdac82cd729106f5c9da43e962ee89",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/view-invoice.md",
-      "translatedAt": "2026-11-03T02:45:36.946Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md": {
       "sourceHash": "16592e808e40da2d63a9010c546b54da5bb4285d735e746c6d41396c1a0bde51",
@@ -1186,9 +1186,9 @@
       "translatedAt": "2026-12-14T15:39:13.045Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
-      "sourceHash": "70691d0477ae39696bffe301ce16bcea45f714e40345fd6226a0dc58403e4140",
+      "sourceHash": "8c2bcc9f83378ddb3120b81e20dc5818fd165247c0840c2686486742eaeb0ac4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "translatedAt": "2026-12-11T14:51:37.674Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
       "sourceHash": "9f92b63cad91deaf07b04c458fc73acd59451ded77d735e19f24d5d733af5c16",
@@ -1236,9 +1236,9 @@
       "translatedAt": "2026-12-07T12:38:28.524Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "fb74291c250717932fa2c69bd66ffedc42895908fd236f9acae74f97bea8df06",
+      "sourceHash": "b06016f4803a51529a05da1b8adbeb800dd2b6faa5d8e8af30bc992433d56d73",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-12-11T14:51:37.674Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
       "sourceHash": "b3315f164e2321a2c11a41b5da24ed0100bfe9859f49179c52ecea87f91c070b",
@@ -1256,9 +1256,9 @@
       "translatedAt": "2026-12-07T12:38:28.524Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/switchover-and-failover.md": {
-      "sourceHash": "c70d8e66ed94b0d27d69d8eed8ea700838fdd76fe60b53ba80600a81ba0f71a6",
+      "sourceHash": "8f2fae9ea7e57ee70398d5d44f734b1eef9d28a7e3eae86459cb9c89dc7c902e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "translatedAt": "2026-12-07T12:38:28.524Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md": {
       "sourceHash": "52ff90e6fd6ffed371e7f4260a72219cf670a72963a17a6361f7158b0f953c03",
@@ -1306,24 +1306,24 @@
       "translatedAt": "2026-12-14T15:50:53.827Z"
     },
     "content/en/byoc/tutorials/management/cost-management/analyze-cost.md": {
-      "sourceHash": "f12689f36adc8943278f61e197e216547262b53899dc0e602bd350e3ef70804c",
+      "sourceHash": "6b5bf7c8ec3f1670638b6ef78f2d508ef9599ff7eb8ac21ff08f10cbd00167ed",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cost-management/analyze-cost.md",
-      "translatedAt": "2026-11-09T12:57:16.914Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/identity-management/identity-management-overview.md": {
-      "sourceHash": "323ad956ba25cb1d7bae564b4f1b819758b5ecc610c59cd29211af17bd88397e",
+      "sourceHash": "4e1ffc2a98cf6b98ec468769eda50c13afa3f196687c92a2ed453cd2556540d4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/identity-management-overview.md",
-      "translatedAt": "2026-12-07T12:38:28.524Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md": {
-      "sourceHash": "afd6f910f8288fca6fb6f812539985f80cccb6e1497dcd019491cd81ad9584a0",
+      "sourceHash": "6feb80ffff12b65c354162242d82a8cd085586aa845077424866d6ed3551d950",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
-      "translatedAt": "2026-11-05T11:27:22.390Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users.md": {
-      "sourceHash": "9a427b22116820054eefdd746c784aefe44b10acaee955bf0d5a1f23b9478577",
+      "sourceHash": "610b790ed3501da26d0ba6c1596686504a14a931fd42bf27526cdf4fddbcf881",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "translatedAt": "2026-12-04T11:53:46.959Z"
+      "translatedAt": "2026-12-14T18:20:41.149Z"
     },
     "content/en/byoc/tutorials/management/identity-management/manage-platform-users.md": {
       "sourceHash": "878bf03d4fc6c1924a410ab8750cfbcbcd5d53105563970ce31bcad3d943baf5",

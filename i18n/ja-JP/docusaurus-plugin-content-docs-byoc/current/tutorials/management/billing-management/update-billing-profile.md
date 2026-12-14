@@ -1,23 +1,22 @@
 ---
 title: "請求プロファイルを更新 | BYOC"
 slug: /update-billing-profile
-sidebar_label: "請求プロファイルを更新"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "請求プロファイルには、請求、請求書、税務記録に使用される組織情報および連絡先情報が含まれます。請求書が正しい会社名、住所、連絡先情報で発行されるよう、請求プロファイルを最新の状態に保ってください。 | BYOC"
 type: origin
-token: M6PLwhVqAipx7wkQNFscmuNPnWc
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-update-billing-profile
+sidebar_label: "請求プロファイルを更新"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/update-billing-profile/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 請求プロファイルを更新

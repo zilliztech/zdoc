@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このガイドでは、目標を達成するために Zilliz Cloud コンソールを最大限に活用できるよう、クラスターのライフサイクルについて説明します。 | BYOC"
+description: "このガイドでは、Zilliz Cloud コンソールを最大限に活用して目的を達成できるよう、クラスターのライフサイクルについて説明します。 | BYOC"
 type: origin
 token: PharwAysCiBzvgkuqqecmNzunQf
 sidebar_position: 3
@@ -25,7 +25,7 @@ import Procedures from '@site/src/components/Procedures';
 
 # クラスターの管理
 
-このガイドでは、目標を達成するために Zilliz Cloud コンソールを最大限に活用できるよう、クラスターのライフサイクルについて説明します。
+このガイドでは、Zilliz Cloud コンソールを最大限に活用して目的を達成できるよう、クラスターのライフサイクルについて説明します。
 
 Dedicated クラスターでは、次の操作を実行できます。
 
@@ -35,7 +35,7 @@ Dedicated クラスターでは、次の操作を実行できます。
 
 1. 対象クラスターの **クラスター Details** ページに移動します。
 
-1. **Actions** をクリックし、**Rename** を選択します。
+1. **Actions** をクリックし、続いて **Rename** を選択します。
 
     ![XR4QbJtm1o1My7xPp5ecuwnonAf](https://zdoc-images.s3.us-west-2.amazonaws.com/xr4qbjtm1o1my7xpp5ecuwnonaf.png "XR4QbJtm1o1My7xPp5ecuwnonAf")
 
@@ -51,7 +51,7 @@ Dedicated クラスターでは、次の操作を実行できます。
 
 1. 対象クラスターの **クラスター Details** ページに移動します。
 
-1. クラスターの説明の上にカーソルを合わせ、**Edit** **description** アイコンをクリックします。
+1. クラスターの説明にカーソルを合わせ、**Edit** **description** アイコンをクリックします。
 
     ![VVDNbEWIcoEiWrxUtYbcfy5snRg](https://zdoc-images.s3.us-west-2.amazonaws.com/vvdnbewicoeiwrxutybcfy5snrg.png "VVDNbEWIcoEiWrxUtYbcfy5snRg")
 
@@ -61,9 +61,9 @@ Dedicated クラスターでは、次の操作を実行できます。
 
 </Procedures>
 
-## サスペンド\{#suspend}
+## 一時停止\{#suspend}
 
-クラスターは、Web コンソールまたはプログラムからサスペンドできます。
+クラスターは、Web コンソールまたはプログラムから一時停止できます。
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -87,9 +87,9 @@ Dedicated クラスターでは、次の操作を実行できます。
 
 <TabItem value="Bash">
 
-リクエストは次の例のようになります。ここで、`{API_KEY}` は認証に使用する API キーです。
+リクエストは、認証に使用する API キーを `{API_KEY}` とする次の例のようになります。
 
-次の `POST` リクエストは、リクエスト本文を受け取り、Dedicated クラスターをサスペンドします。
+次の `POST` リクエストはリクエストボディを受け取り、Dedicated クラスターを一時停止します。
 
 ```bash
 export API_KEY="YOUR_API_KEY"
@@ -111,21 +111,21 @@ curl --request POST \
 
 上記のコマンドでは、
 
-- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値をご自身の値に置き換えてください。API キーは Platform API（Control Plane）リクエストの認証に使用されることに注意してください。データプレーン接続には、代わりにクラスター認証情報（`username:password`）を使用します。
+- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値を自身の値に置き換えてください。API キーは Platform API（Control Plane）リクエストを認証することに注意してください。データプレーンの接続には、代わりにクラスター認証情報（`username:password`）を使用してください。
 
-- `{CLUSTER_ID}`: サスペンドする Dedicated クラスターの ID です。
+- `{CLUSTER_ID}`: 一時停止する Dedicated クラスターの ID です。
 
-詳細は、[Suspend クラスター](/reference/restful/suspend-cluster-v2) を参照してください。
+詳細については、[Suspend クラスター](/reference/restful/suspend-cluster-v2) を参照してください。
 
 </TabItem>
 
 </Tabs>
 
-サスペンド操作が成功すると、ジョブレコードが生成されます。[ジョブ](./job-center) ページで進捗を確認できます。
+一時停止操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](/docs/byoc/job-center) ページで確認できます。
 
 ## 再開\{#resume}
 
-再開中は、クラスターで他の操作を実行できないことに注意してください。
+再開中は、クラスターに対して他の操作を実行できないことに注意してください。
 
 クラスターは、Web コンソールまたはプログラムから再開できます。
 
@@ -149,11 +149,11 @@ curl --request POST \
 
 <Admonition type="info" title="Notes">
 
-**Resume クラスター** ダイアログボックスで **Resume** をクリックすると、プロジェクトのリソースクォータを確認するよう求められます。リソースが十分にある場合、確認の完了後にダイアログボックスが消えます。そうでない場合は、次の操作を実行できます。
+**Resume クラスター** ダイアログボックスで **Resume** をクリックすると、プロジェクトのリソースクォータの確認を求められます。リソースが十分な場合、確認の完了後にダイアログボックスが消えます。そうでない場合は、次のいずれかを実行できます。
 
-- **Go To Project Resource Settings** をクリックしてプロジェクトのリソース設定を編集するか、
+- **Go To Project Resource Settings** をクリックして、プロジェクトのリソース設定を編集します。
 
-- **Back to Last Step** をクリックしてクラスター設定を変更します。
+- **Back to Last Step** をクリックして、クラスター設定を変更します。
 
 このプロセスでは、ローリングのために追加のリソースが必要になります。これらのリソースは使用後に解放されます。
 
@@ -163,9 +163,9 @@ curl --request POST \
 
 <TabItem value="Bash">
 
-リクエストは次の例のようになります。ここで、`{API_KEY}` は認証に使用する API キーです。
+リクエストは、認証に使用する API キーを `{API_KEY}` とする次の例のようになります。
 
-次の `POST` リクエストは、リクエスト本文を受け取り、クラスターを再開します。
+次の `POST` リクエストはリクエストボディを受け取り、クラスターを再開します。
 
 ```bash
 curl --request POST \
@@ -185,21 +185,21 @@ curl --request POST \
 
 上記のコマンドでは、
 
-- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値をご自身の値に置き換えてください。API キーは Platform API（Control Plane）リクエストの認証に使用されることに注意してください。データプレーン接続には、代わりにクラスター認証情報（`username:password`）を使用します。
+- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値を自身の値に置き換えてください。API キーは Platform API（Control Plane）リクエストを認証することに注意してください。データプレーンの接続には、代わりにクラスター認証情報（`username:password`）を使用してください。
 
 - `{CLUSTER_ID}`: 再開するクラスターの ID です。
 
-詳細は、[Resume クラスター](/reference/restful/resume-cluster-v2) を参照してください。
+詳細については、[Resume クラスター](/reference/restful/resume-cluster-v2) を参照してください。
 
 </TabItem>
 
 </Tabs>
 
-再開操作が成功すると、ジョブレコードが生成されます。[ジョブ](./job-center) ページで進捗を確認できます。
+再開操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](/docs/byoc/job-center) ページで確認できます。
 
 ## グローバルクラスターへの変換\{#convert-to-a-global-cluster}
 
-既存のクラスターを [グローバルクラスター](./global-cluster-explained) に変換する必要がある場合は、以下の手順に従ってください。
+既存のクラスターを [グローバルクラスター](./global-cluster-explained) に変換する必要がある場合は、次の手順に従ってください。
 
 <Admonition type="info" title="Note">
 
@@ -207,7 +207,7 @@ curl --request POST \
 
 <NextChannel action="include">
 
-- グローバルクラスターでは、スナップショットを利用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットはすべて利用できなくなります。
+- グローバルクラスターではスナップショットを使用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットは使用できなくなります。
 
 </NextChannel>
 
@@ -223,7 +223,7 @@ curl --request POST \
 
 1. **Convert to Global クラスター** を選択します。
 
-1. グローバルクラスターの名前とセカンダリクラスターを構成します。現在のクラスターがプライマリクラスターになります。
+1. グローバルクラスターの名前とセカンダリクラスターを設定します。現在のクラスターがプライマリークラスターになります。
 
 1. **Create** をクリックします。
 
@@ -231,7 +231,7 @@ curl --request POST \
 
 ## 削除\{#drop}
 
-クラスターが不要になったら削除できます。クラスターは、Web コンソールまたはプログラムから削除できます。
+クラスターが不要になった場合は、削除できます。クラスターは、Web コンソールまたはプログラムから削除できます。
 
 <Tabs groupId="cluster" defaultValue="Cloud Console" values={[{"label":"Cloud Console","value":"Cloud Console"},{"label":"cURL","value":"Bash"}]}>
 
@@ -255,9 +255,9 @@ curl --request POST \
 
 <TabItem value="Bash">
 
-リクエストは次の例のようになります。ここで、`{API_KEY}` は認証に使用する API キーです。
+リクエストは、認証に使用する API キーを `{API_KEY}` とする次の例のようになります。
 
-次の `DELETE` リクエストは、リクエスト本文を受け取り、クラスターを削除します。
+次の `DELETE` リクエストはリクエストボディを受け取り、クラスターを削除します。
 
 ```bash
 curl --request POST \
@@ -277,11 +277,11 @@ curl --request POST \
 
 上記のコマンドでは、
 
-- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値をご自身の値に置き換えてください。API キーは Platform API（Control Plane）リクエストの認証に使用されることに注意してください。データプレーン接続には、代わりにクラスター認証情報（`username:password`）を使用します。
+- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値を自身の値に置き換えてください。API キーは Platform API（Control Plane）リクエストを認証することに注意してください。データプレーンの接続には、代わりにクラスター認証情報（`username:password`）を使用してください。
 
 - `{CLUSTER_ID}`: 削除する Dedicated クラスターの ID です。
 
-詳細は、[Drop クラスター](/reference/restful/drop-cluster-v2) を参照してください。
+詳細については、[Drop クラスター](/reference/restful/drop-cluster-v2) を参照してください。
 
 </TabItem>
 

@@ -1,23 +1,22 @@
 ---
 title: "Google Cloud Marketplace でパブリックオファーをサブスクライブする | BYOC"
 slug: /subscribe-on-gcp-marketplace
-sidebar_label: "Google Cloud Marketplace（パブリックオファー）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、サブスクリプションの手順を順を追って説明し、GCP Marketplace における Zilliz Cloud の価格条件について概説します。 | BYOC"
 type: origin
-token: MIqTw7iJ4iQAtVkYKiEc98a7nsh
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-subscribe-on-gcp-marketplace
+sidebar_label: "Google Cloud Marketplace（パブリックオファー）"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-gcp-marketplace/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Google Cloud Marketplace でパブリックオファーをサブスクライブする
@@ -44,7 +43,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Procedures>
 
-1. 検索ボックスに **Zilliz Cloud** と入力するか、[GCP Marketplace に移動](https://console.cloud.google.com/marketplace/product/zilliz-public/zilliz-cloud?project=zilliz-public&pli=1)して Zilliz Cloud のポータルページを表示します。
+1. 検索ボックスで **Zilliz Cloud** を検索するか、[GCP Marketplace に移動](https://console.cloud.google.com/marketplace/product/zilliz-public/zilliz-cloud?project=zilliz-public&pli=1)して Zilliz Cloud のポータルページを表示します。
 
     ![search_for_zilliz_on_gcp](https://zdoc-images.s3.us-west-2.amazonaws.com/searchforzillizongcp.png "search_for_zilliz_on_gcp")
 
@@ -70,15 +69,15 @@ import Procedures from '@site/src/components/Procedures';
 
     <Admonition type="info" title="Notes">
 
-    サインアップを完了できない場合は、GCP Marketplace の **[Your Orders](https://console.cloud.google.com/marketplace/orders)** ページに移動して再試行できます。
+    サインアッププロセスを完了できない場合は、GCP Marketplace の **[Your Orders](https://console.cloud.google.com/marketplace/orders)** ページに移動して再試行できます。
 
     </Admonition>
 
     ![gcp_flash_message](https://zdoc-images.s3.us-west-2.amazonaws.com/gcpflashmessage.png "gcp_flash_message")
 
-1. 新しいタブで、以下の手順に従ってサブスクリプションを完了してください。
+1. 新しいタブで、以下の手順に従ってサブスクリプションを完了します。
 
-    1. すでに Zilliz Cloud アカウントをお持ちの場合は、そのままログインしてください。お持ちでない場合は、サインアップオプションを選択し、手順に従ってください。
+    1. すでに Zilliz Cloud アカウントをお持ちの場合は、そのままログインします。お持ちでない場合は、サインアップオプションを選択し、手順に従います。
 
     1. サブスクリプションを既存の Zilliz Cloud 組織にリンクします。
 
@@ -94,9 +93,9 @@ import Procedures from '@site/src/components/Procedures';
 
 ## サブスクリプションまたは支払い方法の更新\{#update-subscription-or-payment-method}
 
-Marketplace からサブスクリプションに成功した後は、必要に応じていつでもサブスクリプションを更新できます。
+Marketplace でサブスクリプションを正常に完了した後は、必要に応じていつでもサブスクリプションを更新できます。
 
-具体的には、以下のいずれかを実行できます。
+具体的には、次のいずれかを実行できます。
 
 - サブスクリプションに使用する Marketplace アカウントを別のアカウントに変更する。
 
@@ -108,7 +107,7 @@ Marketplace からサブスクリプションに成功した後は、必要に�
 
 <Admonition type="info" title="Note">
 
-サブスクリプションをキャンセルすると、組織は Zilliz Cloud の高度な機能にアクセスできなくなります。組織に残りのクレジットがない場合、またはすべてのクレジットの有効期限が切れている場合は、直ちに凍結されます。
+サブスクリプションをキャンセルすると、組織は Zilliz Cloud の高度な機能にアクセスできなくなります。組織に残りのクレジットがない場合、またはすべてのクレジットの有効期限が切れている場合は、組織は直ちに凍結されます。
 
 </Admonition>
 
@@ -138,7 +137,7 @@ Marketplace からサブスクリプションに成功した後は、必要に�
 
     ![insufficient-permission-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/insufficient-permission-subscription.png "insufficient-permission-subscription")
 
-    組織を Marketplace サブスクリプションにリンクするには、**Organization Owner** または **Organization Billing Admin** である必要があります。ただし、Organization Member のみの場合は必要な権限がありません。組織のオーナーに問い合わせてください。
+    組織を Marketplace サブスクリプションにリンクするには、**Organization Owner** または **Organization Billing Admin** である必要があります。ただし、Organization Member のみの場合は必要な権限がありません。支援については、組織のオーナーにお問い合わせください。
 
 - **すべての組織がすでに Marketplace サブスクリプションに正常にリンクされている**
 
@@ -146,7 +145,7 @@ Marketplace からサブスクリプションに成功した後は、必要に�
 
     ![marketplace-already-linked-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/marketplace-already-linked-subscription.png "marketplace-already-linked-subscription")
 
-    この場合は、以下の対応を行ってください。
+    この場合は、次のように対応します。
 
     - 既存の Marketplace サブスクリプションを更新する必要がある場合は、まず組織の現在のサブスクリプションのリンクを解除してから、新しいサブスクリプションを設定してください。
 
@@ -154,12 +153,12 @@ Marketplace からサブスクリプションに成功した後は、必要に�
 
 - **リストに組織がない**
 
-    - アカウントが閉鎖された場合や、すべての組織から退出した場合に発生します。UI は以下のようになります。
+    - アカウントが閉鎖された場合、またはすべての組織から退出した場合に発生します。UI は次のようになります。
 
     ![no-organization-during-subcription](https://zdoc-images.s3.us-west-2.amazonaws.com/no-organization-during-subcription.png "no-organization-during-subcription")
 
-    この場合は、以下のいずれかを実行できます。
+    この場合は、次のいずれかを実行できます。
 
-    - [新しい組織を作成](./organization-settings#create-an-organization) する。
+    - [新しい組織を作成する](./organization-settings#create-an-organization)。
 
-    - 他のユーザーに依頼し、そのユーザーの組織へ[招待](./manage-platform-users#invite-organization-members)してもらい、Organization Owner ロールを付与してもらう。
+    - 他のユーザーに、自分をそのユーザーの組織に[招待](./manage-platform-users#invite-organization-members)し、Organization Owner ロールを付与するよう依頼する。

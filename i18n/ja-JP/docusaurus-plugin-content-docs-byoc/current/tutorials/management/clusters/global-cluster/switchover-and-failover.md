@@ -84,7 +84,7 @@ Zilliz Cloud のグローバルクラスターは、どのリージョンがプ�
    <tr>
      <td><p><strong>旧プライマリクラスターの処理</strong></p></td>
      <td><p>セカンダリクラスターに降格されます。</p></td>
-     <td><p>破棄され、<a href="./use-recycle-bin">ごみ箱</a>に移動されます。新しいセカンダリが自動的に作成されます。</p></td>
+     <td><p>破棄され、<a href="/docs/byoc/use-recycle-bin">ごみ箱</a>に移動されます。新しいセカンダリが自動的に作成されます。</p></td>
    </tr>
    <tr>
      <td><p><strong>アプリケーションの変更</strong></p></td>

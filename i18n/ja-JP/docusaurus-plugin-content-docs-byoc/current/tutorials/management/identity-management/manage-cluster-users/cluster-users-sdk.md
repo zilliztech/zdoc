@@ -1,5 +1,5 @@
 ---
-title: "クラスターユーザーの管理（SDK）| BYOC"
+title: "クラスターユーザーの管理（SDK） | BYOC"
 slug: /cluster-users-sdk
 sidebar_label: "クラスターユーザーの管理（SDK）"
 beta: FALSE
@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud では、クラスターユーザーを作成し、クラスターロールを割り当てて権限を定義することで、データセキュリティを実現できます。| BYOC"
+description: "Zilliz Cloud では、クラスターユーザーを作成してクラスターロールを割り当て、権限を定義することで、データセキュリティを実現できます。 | BYOC"
 type: origin
 token: I2CHwfDHKilTMukoZ13cR2M4nzb
 sidebar_position: 2
@@ -23,17 +23,17 @@ import TabItem from '@theme/TabItem';
 
 Zilliz Cloud では、クラスターユーザーを作成し、クラスターロールを割り当てて権限を定義することで、データセキュリティを実現できます。
 
-このガイドでは、クラスターユーザーの作成、ユーザーへのロールの付与、ユーザーからのロールの取り消し、最後にユーザーの削除の方法を説明します。クラスターロールの詳細については、[クラスターロールの管理（コンソール）](./cluster-roles) を参照してください。
+このガイドでは、クラスターユーザーの作成、ユーザーへのロールの付与、ユーザーからのロールの取り消し、最後にユーザーの削除の手順を説明します。クラスターロールの詳細については、[クラスターロールの管理（コンソール）](/docs/byoc/cluster-roles) を参照してください。
 
 ## ユーザーを作成する\{#create-a-user}
 
-次の例では、ユーザー名 `user_1`、パスワード `P@ssw0rd` のユーザーを作成する方法を示します。ユーザーのユーザー名とパスワードは、次のルールに従う必要があります。
+次の例では、ユーザー名 `user_1`、パスワード `P@ssw0rd` を持つユーザーを作成する方法を示します。ユーザー名とパスワードは、次のルールに従う必要があります。
 
-- ユーザー名: 文字で始まる必要があり、大文字または小文字の英字、数字、アンダースコアのみを含めることができます。
+- ユーザー名：英字で始まる必要があり、大文字または小文字の英字、数字、アンダースコアのみを含めることができます。
 
-- パスワード: 8-64 文字である必要があり、大文字、小文字、数字、特殊文字のうち3つを含める必要があります。
+- パスワード：8-64 文字である必要があり、大文字の英字、小文字の英字、数字、特殊文字のうち 3 種類を含める必要があります。
 
-- （任意）説明: 最大 1024（UTF-8 バイト）。
+- （任意）説明：最大 1,024（UTF-8 バイト単位）。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -227,7 +227,7 @@ curl --request POST \
 
 ## ユーザーを一覧表示する\{#list-users}
 
-複数のユーザーを作成したあと、既存のすべてのユーザーを一覧表示して確認できます。
+複数のユーザーを作成した後、既存のすべてのユーザーを一覧表示して確認できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -310,7 +310,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-以下は出力例です。`root` は自動生成されるデフォルトユーザーです。`user_1` は作成したばかりの新しいユーザーです。
+以下は出力例です。`root` は自動的に生成されるデフォルトユーザーです。`user_1` は作成したばかりの新しいユーザーです。
 
 ```bash
 ['root', 'user_1']
@@ -431,9 +431,9 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## ユーザーの詳細を表示する\{#describe-user}
+## ユーザーを詳細表示する\{#describe-user}
 
-ユーザーにロールを付与したあと、`describe_user()` メソッドを使用して、付与操作が成功したかどうかを確認できます。
+ユーザーにロールを付与した後、`describe_user()` メソッドを使用して、付与操作が成功したかどうかを確認できます。
 
 次の例では、ユーザー `user_1` のロールを確認する方法を示します。
 
@@ -745,7 +745,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-ユーザーを削除したあと、既存のすべてのユーザーを一覧表示して、削除操作が成功したかどうかを確認できます。
+ユーザーを削除した後、既存のすべてのユーザーを一覧表示して、削除操作が成功したかどうかを確認できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -828,7 +828,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-以下は出力例です。リストに `user_1` はありません。削除操作は成功しています。
+以下は出力例です。一覧に `user_1` は存在しません。削除操作は成功しています。
 
 ```bash
 ['root']

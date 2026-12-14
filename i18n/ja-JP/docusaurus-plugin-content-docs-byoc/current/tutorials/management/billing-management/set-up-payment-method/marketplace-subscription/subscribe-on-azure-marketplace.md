@@ -1,38 +1,36 @@
 ---
 title: "Microsoft Marketplace でパブリックオファーをサブスクライブする | BYOC"
 slug: /subscribe-on-azure-marketplace
-sidebar_label: "Microsoft Marketplace（パブリックオファー）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "このガイドでは、サブスクリプションの手順を順を追って説明し、Azure Marketplace における Zilliz Cloud の価格条件について概説します。 | BYOC"
+description: "このガイドでは、サブスクリプションのプロセスを順を追って説明し、Azure Marketplace での Zilliz Cloud の料金条件を概説します。 | BYOC"
 type: origin
-token: LbFXwpruviFWWokwtkhcVmnhnFh
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-subscribe-on-azure-marketplace
+sidebar_label: "Microsoft Marketplace（パブリックオファー）"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-azure-marketplace/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
-import Grid from '@site/src/components/Grid';
-
 import Procedures from '@site/src/components/Procedures';
+import Grid from '@site/src/components/Grid';
 
 # Microsoft Marketplace でパブリックオファーをサブスクライブする
 
-このガイドでは、サブスクリプションの手順を順を追って説明し、Azure Marketplace における Zilliz Cloud の価格条件について概説します。
+このガイドでは、サブスクリプションのプロセスを順を追って説明し、Azure Marketplace での Zilliz Cloud の料金条件を概説します。
+
 
 ## 事前準備\{#before-you-start}
 
 Azure Marketplace でサブスクライブするには、[Azure Marketplace](https://learn.microsoft.com/en-us/marketplace/azure-marketplace-overview) アカウントと Azure の[請求先アカウント](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts)が必要です。
 
-また、請求先の国または地域がサポート対象市場に含まれていることを確認してください。税務およびコンプライアンス上の理由により、Zilliz Cloud は Azure Marketplace の一部の市場をサポートしていません。サポート対象外の市場からサブスクライブしようとすると、`"No plans are available for market '<market_code>'."` というエラーメッセージが表示される場合があります。その場合は、エラーメッセージのスクリーンショットと市場コードを添えて[サポートにお問い合わせ](http://support.zilliz.com/)ください。可能な解決策についてご案内いたします。
+また、請求先の国または地域がサポート対象市場の一覧に含まれていることを確認してください。税務およびコンプライアンス上の理由により、Zilliz Cloud は Azure Marketplace の一部の市場をサポートしていません。サポート対象外の市場からサブスクライブしようとすると、`"No plans are available for market '<market_code>'."` というエラーメッセージが表示される場合があります。その場合は、エラーメッセージのスクリーンショットと市場コードを添えて[サポートにお問い合わせ](http://support.zilliz.com/)ください。可能な解決策についてご案内いたします。
 
 ![YaPcbHnQXovDLIxks0xcItOJnpf](https://zdoc-images.s3.us-west-2.amazonaws.com/yapcbhnqxovdlixks0xcitojnpf.png "YaPcbHnQXovDLIxks0xcItOJnpf")
 
@@ -210,13 +208,13 @@ Azure Marketplace でサブスクライブするには、[Azure Marketplace](htt
 
 ## Azure Marketplace でサブスクライブする\{#subscribe-on-azure-marketplace}
 
-[Azure Marketplace](https://azuremarketplace.microsoft.com/en-us) にアクセスし、以下の手順で Zilliz Cloud にサブスクライブします。
+[Azure Marketplace](https://azuremarketplace.microsoft.com/en-us) にアクセスし、以下の手順で Zilliz Cloud のサブスクリプションを開始します。
 
 <Supademo id="cm9jmpiac3eq2ljv5itt1tn7s" title="Zilliz Cloud - Azure Marketplace Subscription Demo" />
 
 <Procedures>
 
-1. 検索ボックスに **Zilliz Cloud** と入力するか、[Azure Marketplace に移動](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/zillizinc1703056661329.zilliz_cloud?tab=Overview)して Zilliz Cloud のポータルページを表示します。
+1. 検索ボックスで **Zilliz Cloud** を検索するか、[Azure Marketplace に移動](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/zillizinc1703056661329.zilliz_cloud?tab=Overview) して Zilliz Cloud のポータルページを表示します。
 
     ![search_for_zilliz_on_azure](https://zdoc-images.s3.us-west-2.amazonaws.com/searchforzillizonazure.png "search_for_zilliz_on_azure")
 
@@ -224,7 +222,7 @@ Azure Marketplace でサブスクライブするには、[Azure Marketplace](htt
 
     サービス内容と料金を確認します。
 
-1. **Plans + Pricing** タブに切り替え、**Get it now** をクリックします。
+1. **Plans + Pricing** タブに切り替えます。**Get it now** をクリックします。
 
     ![get_it_now_on_azure](https://zdoc-images.s3.us-west-2.amazonaws.com/getitnowonazure.png "get_it_now_on_azure")
 
@@ -234,7 +232,7 @@ Azure Marketplace でサブスクライブするには、[Azure Marketplace](htt
 
 1. **Subscribe to Zilliz Cloud** ページで、以下の手順を実行します。
 
-    1. 適切な **Subscription** と **Resource group** を選択して **Project Details** を設定します。Resource group が存在しない場合は作成してください。サブスクリプションとリソースグループの詳細については、Azure の [The SaaS Purchase Experience](https://learn.microsoft.com/en-us/marketplace/purchase-saas-offer-in-azure-portal#the-saas-purchase-experience) を参照してください。
+    1. 適切な **Subscription** と **Resource group** を選択して、**Project Details** を設定します。Resource group がない場合は作成してください。サブスクリプションとリソースグループの詳細については、Azure の [The SaaS Purchase Experience](https://learn.microsoft.com/en-us/marketplace/purchase-saas-offer-in-azure-portal#the-saas-purchase-experience) を参照してください。
 
     1. **SaaS Details** を設定します。
 
@@ -246,7 +244,7 @@ Azure Marketplace でサブスクライブするには、[Azure Marketplace](htt
 
             <Admonition type="info" title="Note">
 
-            自動更新がオンの場合、契約期間の終了時に Azure 上の Zilliz Cloud へのサブスクリプションが自動的に更新されます。オフの場合、契約期間の終了とともにサブスクリプションが終了し、Zilliz Cloud の組織とアカウントがこの Azure Marketplace サブスクリプションから自動的にリンク解除されます。
+            **Auto-renew** がオンの場合、契約期間の終了時に、Azure 上の Zilliz Cloud に対するサブスクリプションが自動的に行われます。オフの場合、サブスクリプションは契約期間の終了時に終了し、Zilliz Cloud の組織とアカウントはこの Azure Marketplace サブスクリプションから自動的にリンク解除されます。
 
             </Admonition>
 
@@ -258,9 +256,9 @@ Azure Marketplace でサブスクライブするには、[Azure Marketplace](htt
 
     ![configure_account_azure](https://zdoc-images.s3.us-west-2.amazonaws.com/configureaccountazure.png "configure_account_azure")
 
-1. 新しく開いたタブで、以下の手順に従ってサブスクリプションを完了します。
+1. 新しいタブで、以下の手順に従ってサブスクリプションを完了します。
 
-    1. すでに Zilliz Cloud アカウントをお持ちの場合は、ログインするだけで済みます。お持ちでない場合は、サインアップオプションを選択し、手順に従ってください。
+    1. すでに Zilliz Cloud アカウントをお持ちの場合は、ログインするだけで済みます。お持ちでない場合は、サインアップオプションを選択して、その手順に従ってください。
 
     1. サブスクリプションを既存の Zilliz Cloud 組織にリンクします。
 
@@ -276,13 +274,13 @@ Azure Marketplace でサブスクライブするには、[Azure Marketplace](htt
 
 ## サブスクリプションまたは支払い方法の更新\{#update-subscription-or-payment-method}
 
-Marketplace でのサブスクライブ完了後は、必要に応じていつでもサブスクリプションを更新できます。
+Marketplace から正常にサブスクライブした後は、必要に応じていつでもサブスクリプションを更新できます。
 
-具体的には、以下の操作が可能です。
+具体的には、次のいずれかを行えます。
 
-- サブスクリプションに使用する Marketplace アカウントを別のアカウントに変更する。
+- サブスクリプションに使用する Marketplace アカウントを別のアカウントに変更できます。
 
-- 支払い方法を Marketplace サブスクリプションからクレジットカードに切り替える。
+- 支払い方法を Marketplace サブスクリプションからクレジットカードに切り替えることができます。
 
 詳細については、[支払い方法の更新](./update-payment-method) を参照してください。
 
@@ -296,7 +294,7 @@ Marketplace でのサブスクライブ完了後は、必要に応じていつ�
 
     ![azure_all_resources](https://zdoc-images.s3.us-west-2.amazonaws.com/azureallresources.png "azure_all_resources")
 
-1. キャンセルしたいサブスクリプションに移動し、**Cancel subscription** をクリックします。Azure Marketplace での処理が完了するまで数分間お待ちください。
+1. キャンセルするサブスクリプションに移動します。**Cancel subscription** をクリックします。Azure Marketplace で処理が完了するまで数分間お待ちください。
 
     ![cancel_azure_subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/cancelazuresubscription.png "cancel_azure_subscription")
 
@@ -308,7 +306,7 @@ Azure Marketplace でのサブスクリプションのキャンセル方法の�
 
 **Azure Marketplace 経由でサブスクライブする際に「No plans are available for market '&lt;country_code&gt;'」と表示されるのはなぜですか？**
 
-このメッセージは、Zilliz Cloud が請求先の国または地域の Azure Marketplace でまだ利用できない場合に表示されます。詳細については、[サポート対象市場](./subscribe-on-azure-marketplace#before-you-start) を参照してください。[サポートにお問い合わせ](http://support.zilliz.com)のうえ、エラーメッセージのスクリーンショットと市場コードをお知らせください。代替手段のご提案や、提供状況の更新が可能な場合があります。
+このメッセージは、Zilliz Cloud が請求先の国または地域の Azure Marketplace でまだ利用できない場合に表示されます。詳細については、[サポート対象市場](./subscribe-on-azure-marketplace#before-you-start) を参照してください。エラーメッセージのスクリーンショットと市場コードを添えて[サポートにお問い合わせ](http://support.zilliz.com)ください。代替となる解決策をご提案できる場合や、提供状況を更新できる場合があります。
 
 **Marketplace サブスクリプションを Zilliz Cloud にリンクする際に、利用可能な組織がない場合はどうすればよいですか？**
 
@@ -316,32 +314,32 @@ Azure Marketplace でのサブスクリプションのキャンセル方法の�
 
 - **権限不足**
 
-    十分な権限がない場合に発生します。利用できない組織の横に **「Insufficient Permissions」** タグが表示されます。
+    十分な権限がない場合に発生します。利用できない組織の横に **"Insufficient Permissions"** タグが表示されます。
 
     ![insufficient-permission-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/insufficient-permission-subscription.png "insufficient-permission-subscription")
 
-    組織を Marketplace サブスクリプションにリンクするには、**Organization Owner** または **Organization Billing Admin** のロールが必要です。Organization Member のみでは必要な権限がありませんので、組織のオーナーにお問い合わせください。
+    組織を Marketplace サブスクリプションにリンクするには、**Organization Owner** または **Organization Billing Admin** である必要があります。ただし、Organization Member のみの場合は必要な権限がありません。組織のオーナーにお問い合わせください。
 
 - **すべての組織がすでに Marketplace サブスクリプションにリンクされている**
 
-    所有するすべての組織がすでに Marketplace サブスクリプションにリンクされている場合に発生します。利用できない組織の横に **「Marketplace Linked」** タグが表示されます。
+    所有するすべての組織がすでに Marketplace サブスクリプションにリンクされている場合に発生します。利用できない組織の横に **"Marketplace Linked"** タグが表示されます。
 
     ![marketplace-already-linked-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/marketplace-already-linked-subscription.png "marketplace-already-linked-subscription")
 
-    この場合、以下の対応が可能です。
+    この場合、次のいずれかを実行できます。
 
     - 既存の Marketplace サブスクリプションを更新する必要がある場合は、まず組織の現在のサブスクリプションのリンクを解除してから、新しいサブスクリプションを設定してください。
 
-    - 異なる Marketplace サブスクリプション用に複数の組織が必要な場合は、[組織を作成](./organization-settings#create-an-organization)できます。
+    - 異なる Marketplace サブスクリプション用に複数の組織が必要な場合は、[組織を作成](./organization-settings#create-an-organization) できます。
 
-- **一覧に組織が表示されない**
+- **一覧に組織がない**
 
-    - アカウントが閉鎖された場合や、すべての組織から脱退した場合に発生します。UI は次のように表示されます。
+    - アカウントが閉鎖されている場合、またはすべての組織から脱退している場合に発生します。UI は次のように表示されます。
 
     ![no-organization-during-subcription](https://zdoc-images.s3.us-west-2.amazonaws.com/no-organization-during-subcription.png "no-organization-during-subcription")
 
-    この場合は、次の操作を行えます。
+    この場合、次の操作を行えます。
 
-    - [新しい組織を作成](./organization-settings#create-an-organization) する。
+    - [新しい組織を作成](./organization-settings#create-an-organization) できます。
 
-    - 他のユーザーに、自身の組織への[招待](./manage-platform-users#invite-organization-members) と Organization Owner ロールの付与を依頼する。
+    - 他のユーザーに、そのユーザーの組織への[招待](./manage-platform-users#invite-organization-members) と Organization Owner ロールの付与を依頼できます。
