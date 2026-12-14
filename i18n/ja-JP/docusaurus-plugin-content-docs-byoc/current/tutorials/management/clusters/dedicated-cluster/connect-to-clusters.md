@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 <Admonition type="info" title="Note">
 
-このページでは、Dedicated ベクトルデータベースに接続する方法を説明します。Free または Serverless クラスターに接続する場合は、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用の接続](./connect-for-lake-search) を参照してください。
+このページでは、Dedicated ベクトルデータベースへの接続方法を説明します。Free または Serverless クラスターに接続するには、[Free および Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用接続](/docs/byoc/connect-for-lake-search) を参照してください。
 
 </Admonition>
 
@@ -224,4 +224,4 @@ print(collections)
 
 接続後は、同じクライアントインスタンスを使用して、Dedicated クラスターに対してコレクションの作成、データのロード、リアルタイム検索またはクエリ操作を実行します。
 
-Free または Serverless ベクトルデータベースについては、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用の接続](./connect-for-lake-search) を参照してください。
+Free または Serverless ベクトルデータベースについては、[Free および Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用接続](/docs/byoc/connect-for-lake-search) を参照してください。

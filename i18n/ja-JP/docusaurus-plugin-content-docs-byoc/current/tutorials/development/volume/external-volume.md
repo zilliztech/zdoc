@@ -1,31 +1,32 @@
 ---
 title: "外部ボリューム | BYOC"
 slug: /external-volume
-sidebar_label: "外部ボリューム"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "外部ボリュームは、ご自身のクラウドオブジェクトストレージ内のバケットまたはパス（AWS S3 など）への読み取り専用参照であり、Zilliz Cloud がデータをコピーまたは移動せずにその場でアクセスできるようにします。 | BYOC"
 type: origin
-token: JaLdw76LPiX003kLpKHcA0n8n2d
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-external-volume
+sidebar_label: "外部ボリューム"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/external-volume/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 外部ボリューム
 
+
+
 外部ボリュームは、ご自身のクラウドオブジェクトストレージ内のバケットまたはパス（AWS S3 など）への読み取り専用参照であり、Zilliz Cloud がデータをコピーまたは移動せずにその場でアクセスできるようにします。
+
 
 このページでは、Web コンソールと SDK を使用して外部ボリュームを作成および削除する方法について説明します。
 
@@ -45,7 +46,10 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 事前準備\{#before-you-start}
 
+
+
 外部ボリュームを作成する前に、[Amazon S3 バケット](./integrate-with-aws-s3) を統合する必要があります。ストレージ統合は、作成する外部ボリュームと同じクラウドプロバイダーおよびリージョンにある必要があることに注意してください。
+
 
 ## 外部ボリュームを作成する\{#create-an-external-volume}
 
@@ -56,16 +60,16 @@ import Procedures from '@site/src/components/Procedures';
 
     ```python
     from pymilvus.bulk_writer.volume_manager import VolumeManager
-    
+
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     volume_name = "external_volume"
-    
+
     # Create an EXTERNAL volume
     volume_manager.create_volume(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
@@ -75,9 +79,9 @@ import Procedures from '@site/src/components/Procedures';
         storage_integration_id="integ-xxxx",
         path="data/"
     )
-    
+
     print(f"\nVolume {volume_name} created")
-    
+
     # Note: description is not supported by VolumeManager.create_volume as of pymilvus v3.0.2.
     ```
 
@@ -95,19 +99,19 @@ import Procedures from '@site/src/components/Procedures';
     import io.milvus.bulkwriter.request.volume.DescribeVolumeRequest;
     import io.milvus.bulkwriter.response.volume.VolumeInfo;
     import io.milvus.bulkwriter.request.volume.DeleteVolumeRequest;
-    
+
     String cloudEndpoint = "https://api.cloud.zilliz.com";
     String apiKey = "YOUR_API_KEY";
     String projectId = "proj-xxxxxxxxxxxxxxxxxxxxxxx";
     String regionId = "aws-us-west-2";
     String volumeName = "external_volume";
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
             .withCloudEndpoint(cloudEndpoint)
             .withApiKey(apiKey)
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     CreateVolumeRequest request = CreateVolumeRequest.builder()
             .projectId(projectId)
             .regionId(regionId)
@@ -116,10 +120,10 @@ import Procedures from '@site/src/components/Procedures';
             .storageIntegrationId("integ-xxxx")
             .path("data/")
             .build();
-    
+
     volumeManager.createVolume(request);
     System.out.printf("%nVolume %s created%n", volumeName);
-    
+
     // Note: description is not supported by CreateVolumeRequest as of milvus-sdk-java-bulkwriter v3.0.10.
     ```
 
@@ -153,12 +157,12 @@ import Procedures from '@site/src/components/Procedures';
 
     ```javascript
     import { VolumeManager } from "@zilliz/milvus2-sdk-node";
-    
+
     const volumeManager = new VolumeManager({
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.createVolume({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
         regionId: "aws-us-west-2",
@@ -167,9 +171,9 @@ import Procedures from '@site/src/components/Procedures';
         storageIntegrationId: "integ-xxxx",
         path: "data/"
     });
-    
+
     console.log(res.data);
-    
+
     // Note: description is not supported by VolumeCreateReq as of @zilliz/milvus2-sdk-node v3.0.6.
     ```
 
@@ -188,7 +192,7 @@ import Procedures from '@site/src/components/Procedures';
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/volumes/create" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -203,7 +207,7 @@ import Procedures from '@site/src/components/Procedures';
         "path": "data/",
         "description": "A volume for storing collection data."
     }'
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -231,6 +235,8 @@ import Procedures from '@site/src/components/Procedures';
 
     <Supademo id="cmo15qfif005fy90jzr8ov1sd" title=""  />
 
+
+
     <Procedures>
 
     1. 左側のナビゲーションで **Volumes** をクリックします。
@@ -253,6 +259,7 @@ import Procedures from '@site/src/components/Procedures';
 
     </Procedures>
 
+
 ## ボリュームを一覧表示する\{#list-volumes}
 
 プロジェクト内の既存のボリュームをすべて表示できます。
@@ -264,19 +271,19 @@ import Procedures from '@site/src/components/Procedures';
 
     ```python
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     # List volumes
     volume_list = volume_manager.list_volumes(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
         current_page=1,
         page_size=10
     )
-    
+
     print("\nlistVolumes results:\n", volume_list.json()["data"])
     ```
 
@@ -290,7 +297,7 @@ import Procedures from '@site/src/components/Procedures';
             .withApiKey("YOUR_API_KEY")
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     ListVolumesRequest request = ListVolumesRequest.builder()
             .projectId("proj-xxxxxxxxxxxxxxxxxxxxxxx")
             .currentPage(1)
@@ -333,13 +340,13 @@ import Procedures from '@site/src/components/Procedures';
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.listVolumes({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
         currentPage: 1,
         pageSize: 10
     });
-    
+
     console.log(res.data);
     ```
 
@@ -358,7 +365,7 @@ import Procedures from '@site/src/components/Procedures';
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/volumes?projectId=proj-xxxxxxxxxxxxxxxxxxxxxxx&currentPage=1&pageSize=10" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -391,19 +398,19 @@ import Procedures from '@site/src/components/Procedures';
 
     ```python
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     volume_name = "external_volume"
-    
+
     # Describe an external volume
     volume_info = volume_manager.describe_volume(
         volume_name=volume_name
     )
-    
+
     print("\ndescribeVolume result:\n", volume_info.json()["data"])
     ```
 
@@ -415,13 +422,13 @@ import Procedures from '@site/src/components/Procedures';
     String cloudEndpoint = "https://api.cloud.zilliz.com";
     String apiKey = "YOUR_API_KEY";
     String volumeName = "external_volume";
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
             .withCloudEndpoint(cloudEndpoint)
             .withApiKey(apiKey)
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     DescribeVolumeRequest request = DescribeVolumeRequest.builder()
             .volumeName(volumeName)
             .build();
@@ -462,11 +469,11 @@ import Procedures from '@site/src/components/Procedures';
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.describeVolume({
         volumeName: "external_volume"
     });
-    
+
     console.log(res.data);
     ```
 
@@ -486,12 +493,12 @@ import Procedures from '@site/src/components/Procedures';
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     export VOLUME_NAME="external_volume"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/volumes/${VOLUME_NAME}" \
     --header "Authorization: Bearer ${TOKEN}" \
     --header "Content-Type: application/json"
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -527,7 +534,7 @@ import Procedures from '@site/src/components/Procedures';
 
 外部ボリュームが不要になった場合は、いつでも削除できます。
 
-外部ボリュームを削除すると、Zilliz Cloud からボリュームのメタデータのみが削除されます。データはクラウドオブジェクトストレージ内にそのまま保持されます。
+外部ボリュームを削除すると、Zilliz Cloud からボリュームのメタデータのみが削除されます。データはクラウドオブジェクトストレージ内にそのまま残ります。
 
 - **SDK を使用する**
 
@@ -536,19 +543,19 @@ import Procedures from '@site/src/components/Procedures';
 
     ```python
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     volume_name = "external_volume"
-    
+
     # Delete an external volume
     volume_manager.delete_volume(
         volume_name=volume_name
     )
-    
+
     print(f"\nVolume {volume_name} deleted")
     ```
 
@@ -560,17 +567,17 @@ import Procedures from '@site/src/components/Procedures';
     String cloudEndpoint = "https://api.cloud.zilliz.com";
     String apiKey = "YOUR_API_KEY";
     String volumeName = "external_volume";
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
             .withCloudEndpoint(cloudEndpoint)
             .withApiKey(apiKey)
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     DeleteVolumeRequest request = DeleteVolumeRequest.builder()
             .volumeName(volumeName)
             .build();
-    
+
     volumeManager.deleteVolume(request);
     System.out.printf("%nVolume %s deleted%n", volumeName);
     ```
@@ -608,11 +615,11 @@ import Procedures from '@site/src/components/Procedures';
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.deleteVolume({
         volumeName: "external_volume"
     });
-    
+
     console.log(res.data);
     ```
 
@@ -632,12 +639,12 @@ import Procedures from '@site/src/components/Procedures';
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     export VOLUME_NAME="external_volume"
-    
+
     curl --request DELETE \
     --url "${BASE_URL}/v2/volumes/${VOLUME_NAME}" \
     --header "Authorization: Bearer ${TOKEN}" \
     --header "Content-Type: application/json"
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -663,6 +670,7 @@ import Procedures from '@site/src/components/Procedures';
 
     </Procedures>
 
+
 ## FAQ\{#faqs}
 
 **請求書の支払い遅延により組織が凍結された場合、ボリュームはどうなりますか？**
@@ -675,9 +683,12 @@ import Procedures from '@site/src/components/Procedures';
 
 どちらも、ご自身の S3 または GCS バケットからデータをインポートできます。主な違いは次のとおりです。
 
+
+
 - 外部ボリュームでは、認証情報管理のために [Amazon S3 バケット](./integrate-with-aws-s3) を Zilliz Cloud と統合する必要があります。認証情報は一度設定すると、複数のボリュームや操作で再利用されます。データエンジニアは、クラウドストレージのキーに直接アクセスする必要はありません。
 
-- [外部ストレージからの直接インポート](/docs/byoc/import-data-on-web-ui) では、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を指定する必要があります。一度限りのインポートにはより簡単ですが、認証情報の分離や再利用はできません。
+
+- 外部ストレージから直接[インポート](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket)する場合は、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を指定する必要があります。1 回限りのインポートでは簡単ですが、認証情報の分離や再利用には対応していません。
 
 **外部ボリュームの作成後に、ストレージ統合またはパスを変更できますか？**
 
@@ -694,6 +705,8 @@ import Procedures from '@site/src/components/Procedures';
 **ボリュームのステータスにはどのような意味がありますか？**
 
 次の表に、考えられるボリュームのステータスを示します。
+
+
 
 <table>
    <tr>

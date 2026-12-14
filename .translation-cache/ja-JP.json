@@ -361,9 +361,9 @@
       "translatedAt": "2026-11-09T12:44:47.358Z"
     },
     "content/en/byoc/tutorials/development/connect-for-lake-search.md": {
-      "sourceHash": "e0d78cd34a463b2c0dae5fa5bbafd41188e6397ee43ffbd10c8b09ebbebd4a30",
+      "sourceHash": "c46b17f6dbce44075ca0596f2b3bcb2452ac6733e4f1122545e90f781a5ff0f5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/connect-for-lake-search.md",
-      "translatedAt": "2026-12-14T15:18:17.729Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/byoc/tutorials/development/connect-to-serving-cluster.md": {
       "sourceHash": "0cd8d99da0363783b8c0b40b164a0ea9a8453aa4fbd29f66f46758165bc4e831",
@@ -446,9 +446,9 @@
       "translatedAt": "2026-12-01T02:07:13.781Z"
     },
     "content/en/byoc/tutorials/development/database/lake-search-database.md": {
-      "sourceHash": "82a9d37bfcde8b352714e38352a2ba724a70fed8b5197ed9297c26fd2ca29380",
+      "sourceHash": "6015593914c77cca370e841ee62af4de037f4331c1cbb301c584d1b8ece59b0b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/database/lake-search-database.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/byoc/tutorials/development/function/bm25-function.md": {
       "sourceHash": "c881809c1aa4a8413323de92be367f84508ab00070f8b11451d4d1d67c5a337b",
@@ -901,9 +901,9 @@
       "translatedAt": "2026-11-09T12:54:24.094Z"
     },
     "content/en/byoc/tutorials/development/volume/external-volume.md": {
-      "sourceHash": "182c300f7b7a92bb17a3637b14cd2fd4ed558ef1cf24a31b2d4d587e370cc7bd",
+      "sourceHash": "e5c146e51062edc7a9e4703e266913d42f5313ed46d2137d2f6a68535c7cf32a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/volume/external-volume.md",
-      "translatedAt": "2026-12-14T15:25:22.828Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/byoc/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md": {
       "sourceHash": "043e2b43a429bc7f43e9ae13efb9c464d7700094e80e88b7f2321da6cdfd702e",
@@ -1176,9 +1176,9 @@
       "translatedAt": "2026-11-03T02:45:36.946Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md": {
-      "sourceHash": "2f061a382e35bf194f8c42d9d64bdeb15ae8407cd98727d6d5bc0274908519ec",
+      "sourceHash": "16592e808e40da2d63a9010c546b54da5bb4285d735e746c6d41396c1a0bde51",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "translatedAt": "2026-12-14T15:39:13.045Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
       "sourceHash": "41e0b0b7e0237808eb989d9e29fa266e7d3a259c2494e454b22d874bd2dbfefb",
@@ -1221,9 +1221,9 @@
       "translatedAt": "2026-11-30T07:20:02.264Z"
     },
     "content/en/byoc/tutorials/management/clusters/free-and-serverless-clusters.md": {
-      "sourceHash": "84ca67afc29792b9806f5ec49e4cd455a97d02dae38d62b88503141605fe339c",
+      "sourceHash": "3359cccbf22d58d8f3ca0af09df2f796aec247aa4d39762f12f30e4447ec5030",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/free-and-serverless-clusters.md",
-      "translatedAt": "2026-12-10T19:45:29.586Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md": {
       "sourceHash": "f5c66830a17c3a799315b3b12152af08e6119bf8bd908bdedafaa75fbb1c3bec",
@@ -1261,9 +1261,9 @@
       "translatedAt": "2026-12-07T12:38:28.524Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md": {
-      "sourceHash": "e3646fe7f65a82d3989703bfc7c862396eac44f9aa9605384e4ff0d969318c9f",
+      "sourceHash": "52ff90e6fd6ffed371e7f4260a72219cf670a72963a17a6361f7158b0f953c03",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "translatedAt": "2026-12-07T12:38:28.524Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md": {
       "sourceHash": "da79c45c91fc9c45a79a67c2e852acf3345ff456ee62739ebf2abcaf02bd0acb",
@@ -1271,9 +1271,9 @@
       "translatedAt": "2026-12-07T12:38:28.524Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md": {
-      "sourceHash": "673a356da7242d0fe6fedd89dce895e4709583fdeaca3d0a607f3cae149cc734",
+      "sourceHash": "f43aa525dea78c42e619bbdbcf171bcf86e8a12ce06bf1dbd26646ce3c72f18e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "translatedAt": "2026-12-01T02:15:40.798Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/byoc/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md": {
       "sourceHash": "21a76149c1f5e9d4e159030c228dd020287853782d9cdee8f882266edf7ce8c9",
@@ -1881,9 +1881,9 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/connect-for-lake-search.md": {
-      "sourceHash": "16a707e54c309b7761f7efd342d25b14ea6b31a912660e2d970e20a7780d45ab",
+      "sourceHash": "d0b4176e035703a7f952d4b25a48558586db32fa5b47c40373d3787a84e53918",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/connect-for-lake-search.md",
-      "translatedAt": "2026-12-14T16:08:15.290Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/guides/tutorials/development/connect-to-serving-cluster.md": {
       "sourceHash": "520886c760ebef8f86ea611ca8f365b9d3164d4643a774b25aec1c97fc2771cb",
@@ -1966,9 +1966,9 @@
       "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/guides/tutorials/development/database/lake-search-database.md": {
-      "sourceHash": "81899ce3edd683a3866a9d7f64141001c801ee687f0a0f4790145ab71e7d4c70",
+      "sourceHash": "7e945dceb2f75f889b27fe92f47e3e2afd16b6d9295c2fba989bc20f8e960a48",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/database/lake-search-database.md",
-      "translatedAt": "2026-12-14T16:15:38.393Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/guides/tutorials/development/function/bm25-function.md": {
       "sourceHash": "16b2fd926baa417c94121142c771adffa9121d06b89c9dc24dbb00ac4fdbb46d",
@@ -2471,19 +2471,19 @@
       "translatedAt": "2026-11-30T07:40:39.074Z"
     },
     "content/en/guides/tutorials/development/volume/external-volume.md": {
-      "sourceHash": "8dc6dc440a60792eecce8f83d4689ccd6a86b051c94bccec9b0fd557d40bab9a",
+      "sourceHash": "c950c9bccb4265418f3773c26f0f23adf33c99b08c1822b6a6b46fbe3f019a4b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/volume/external-volume.md",
-      "translatedAt": "2026-12-14T16:26:00.586Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/guides/tutorials/development/volume/managed-volume.md": {
-      "sourceHash": "8a2b832a059c6308c78dfd743b622c62b2408bd6ead7f39f7e92b0349a6651d9",
+      "sourceHash": "47ed9ce1b8ccc5a51728120f0609be8ae94483cab4a430bf2988a87958f8f991",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/volume/managed-volume.md",
-      "translatedAt": "2026-12-07T12:38:28.524Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/guides/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md": {
-      "sourceHash": "9e10c17b8086463587040db27dc9e2aaef54e65b3845333a9351fbfe8d94b6db",
+      "sourceHash": "4409b8150e68e8f415cbdfbf8794b332815d33b2cc04c859ac5d86f1cf33d2c5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/volume/storage-integration/integrate-with-aws-s3.md",
-      "translatedAt": "2026-12-14T16:26:00.586Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/guides/tutorials/development/volume/storage-integration/integrate-with-azure-blob-storage.md": {
       "sourceHash": "67f2f49abf37baa1443c7d5f3b6998457f04a1c232d9e67f64f68f70de649aa4",
@@ -2521,9 +2521,9 @@
       "translatedAt": "2026-12-07T12:38:28.524Z"
     },
     "content/en/guides/tutorials/get-started/faqs/faq-cluster.md": {
-      "sourceHash": "fc5a134eb7399d754a74d6a317c2e73718579191bd8e3dbab831e2f047e50eb5",
+      "sourceHash": "9ebd69095a743b4711bf8b04d1c0664705e0230b86d67ce88fa6a6cded7ccb07",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/faqs/faq-cluster.md",
-      "translatedAt": "2026-12-14T16:26:00.586Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/guides/tutorials/get-started/faqs/faq-collection.md": {
       "sourceHash": "5381fda200d3ebbbafc61c0f390d7b514dfa09676db3f451f208d7aa056b0d43",
@@ -2581,9 +2581,9 @@
       "translatedAt": "2026-10-28T02:47:20.007Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/changelogs.md": {
-      "sourceHash": "64077240a5ea977ffc7bf0b1032bdea46be402c2977df8f1aea0f66b6f66bf03",
+      "sourceHash": "1586ea37d2f33c2b5a74c5bcdd7b60d7a865dc1c47324ed78f81a548d30bc7c6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/changelogs.md",
-      "translatedAt": "2026-12-10T14:56:28.297Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-008.md": {
       "sourceHash": "724d2df906b311ac6ef602fdd70e146683f877faa5b9d1760e5a9b5ac6e0271e",
@@ -2711,9 +2711,9 @@
       "translatedAt": "2026-12-09T13:07:59.682Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2512.md": {
-      "sourceHash": "6fb5ac23e9b846cde19cae1cb85f3cbd211d16742304b94ec843727910087aaa",
+      "sourceHash": "eba6b94894684b3bbc55783e3eed2c09de5807ec51d95dc40adb63f34a1d6ef8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2512.md",
-      "translatedAt": "2026-12-07T17:46:08.587Z"
+      "translatedAt": "2026-12-14T17:51:08.557Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-260.md": {
       "sourceHash": "9914da40a8d76bf572a2fe0ff566a181497024f000d8243f6fc22c9579391a53",

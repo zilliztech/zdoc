@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "(プレースホルダー) | Cloud"
+description: "（プレースホルダー） | Cloud"
 type: origin
 token: LX0RwtoEEihhNukmt1DcSQGfnjb
 sidebar_position: 12
@@ -34,7 +34,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Milvus v2.6 GA\{#milvus-v26-ga}
 
-        今回のリリースは Milvus v2.6.x の GA マイルストーンであり、Geometry、Struct、TimestampTz データ型、ダウンタイムなしのフィールド追加、強化された全文検索、高速化された JSON フィルタリング、新しい reranking 関数、INT8 ベクトルへの対応、partial upserts、MINHASH_LSH インデックスなどを含め、本番運用に対応した安定性と完全な機能サポートを Zilliz Cloud にもたらします。
+        このリリースは Milvus v2.6.x の GA マイルストーンであり、Zilliz Cloud 上で本番環境に対応した安定性と全機能のサポートを実現します。Geometry、Struct、TimestampTz データ型、ダウンタイムなしのフィールド追加、強化された全文検索、高速化された JSON フィルタリング、新しいリランキング関数、INT8 ベクトルのサポート、部分アップサート、MINHASH_LSH インデックスが含まれます。
 
     </div>
 
@@ -52,15 +52,15 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - Milvus Endpoint migration が Geometry および Struct データ型に対応し、空間形状や深くネストされた属性を持つコレクションをシームレスに移行できるようになりました。
+        - Milvus Endpoint の移行で Geometry データ型と Struct データ型がサポートされるようになり、空間形状や深くネストされた属性を持つコレクションをシームレスに移行できるようになりました。
 
-        - 請求コンソールに Advance balance が表示されるようになり、前払いの利用額と残高をより明確に把握できるようになりました。
+        - 請求コンソールに Advance 残高が表示されるようになり、前払いの使用状況と残高をより明確に確認できるようになりました。
 
-        - RESTful API が Auto Scaling 設定に対応し、クラスターの伸縮ポリシーをプログラムで管理できるようになりました。
+        - RESTful API で Auto Scaling 構成がサポートされるようになり、クラスターの伸縮ポリシーをプログラムから管理できるようになりました。
 
-        - Job Center がより詳細な進捗状況の更新を提供するようになり、ジョブのステータスと実行段階をより明確に把握できるようになりました。
+        - Job Center では、ジョブのステータスと実行段階をより明確に把握できるよう、より詳細な進捗情報を提供します。
 
-        - 登録フローが簡素化されたフォームで最適化され、オンボーディングの効率と全体的なユーザー体験が向上しました。
+        - 登録フローが簡素化されたフォームで最適化され、オンボーディングの効率と全体的なユーザーエクスペリエンスが向上しました。
 
     </div>
 
@@ -78,51 +78,50 @@ import Grid from '@site/src/components/Grid';
 
         ## ボリューム GA（旧 Stage）\{#volume-ga-formerly-stage}
 
-        **Stage が GA に到達**し、正式に **ボリューム** へ名称変更されたことをお知らせします。ボリュームは、構造化テーブルまたは非構造化データファイルのコレクションを格納するマネージドオブジェクトストアであり、Zilliz Cloud におけるスケーラブルなデータオンボーディングと ETL ワークフローのための統合データレイヤーとして機能します。
+        **Stage が GA に到達し**、正式に **ボリューム** へ名称変更されたことをお知らせできることを嬉しく思います。ボリュームは、構造化テーブルまたは非構造化データファイルのコレクションを格納するマネージドオブジェクトストアであり、Zilliz Cloud におけるスケーラブルなデータオンボーディングと ETL ワークフローのための統合データレイヤーとして機能します。
 
-        この GA リリースの新機能：
+        この GA リリースの新機能は次のとおりです。
 
         - **ボリュームレベルの RBAC** 
 
-            read/write 権限に対する、きめ細かなロールベースのアクセス制御。
+            read/write 権限に対する、きめ細かなロールベースのアクセス制御です。
 
-        - **コンソールサポート**
+        - **コンソールでのサポート**
 
-            Zilliz Cloud コンソールから直接ボリュームを作成、管理、監視できます。
+            Zilliz Cloud コンソールでボリュームを直接作成、管理、監視できます。
 
-        - **GCP サポート** 
+        - **GCP のサポート** 
 
-            ボリュームが **AWS と GCP** をサポートするようになり、マルチクラウドの柔軟性を実現します。
+            ボリュームは **AWS および GCP** をサポートするようになり、マルチクラウドの柔軟性を実現します。
 
-        GA により、ボリュームは Free Trial Volume と Pay-as-you-go Volume の 2 つの課金モードをサポートするようになりました。Pay-as-you-go Volume では、ストレージ使用量に基づく課金が開始されます。
+        GA に伴い、ボリュームは無料トライアルボリュームと従量課金ボリュームの 2 つの課金モードをサポートするようになりました。従量課金ボリュームでは、ストレージ使用量に基づく課金が開始されます。
 
-        詳細については、[マネージドボリューム](./managed-volume) を参照してください。
+        詳細は、[マネージドボリューム](/docs/managed-volume) を参照してください。
 
-        ## 組織レベルの IP Access Allowlist\{#organization-level-ip-access-allowlist}
+        ## 組織レベルの IP アクセス許可リスト\{#organization-level-ip-access-allowlist}
 
-        セキュリティの強化とエンタープライズのコンプライアンス要件への対応のため、Zilliz Cloud は Enterprise および Business Critical プラン向けに組織レベルの IP Access Allowlist をサポートするようになりました。
+        セキュリティを強化し、エンタープライズのコンプライアンス要件を満たすため、Zilliz Cloud は Enterprise プランと Business Critical プランで組織レベルの IP アクセス許可リストをサポートするようになりました。
 
-        - **きめ細かなアクセス制御** 
+        - **詳細なアクセス制御** 
 
-            Organization owner は、コンソールアクセス用に信頼できる IPv4 アドレスまたは CIDR 範囲を定義できます。承認されていないソースからのトラフィックはブロックされます。
+            組織のオーナーは、コンソールアクセス用の信頼できる IPv4 アドレスまたは CIDR 範囲を定義できます。承認されていないソースからのトラフィックはブロックされます。
 
         - **包括的な監査**
 
-            allowlist のライフサイクルイベント（有効化、無効化、ルール変更）はすべて Platform Audit Logs に記録されます。
+            許可リストのライフサイクルイベント（有効化、無効化、ルールの変更）はすべて、Platform Audit Logs に記録されます。
 
-        詳細については、[Console IP Allowlist を設定する](./setup-console-ip-allowlist) を参照してください。
+        詳細は、[コンソール IP 許可リストの設定](./setup-console-ip-allowlist) を参照してください。
 
         ## MFA セキュリティアップグレード：\{#mfa-security-upgrade}
 
-        Zilliz Cloud は **TOTP ベースの MFA**（例：Google/Microsoft Authenticator）をサポートするようになり、メールベースの検証よりも強力な保護を提供します。
+        Zilliz Cloud は **TOTP ベースの MFA**（例：Google/Microsoft Authenticator）をサポートするようになり、メールベースの認証より強力な保護を提供します。
 
-        - **組織レベルでの強制適用**: Enterprise Plan の管理者は、コンプライアンス基準を確実に満たすために、組織のすべてのメンバーに MFA ポリシーを必須として適用できるようになりました。
+        - **組織レベルの適用**: Enterprise プランの管理者は、コンプライアンス基準を確保するために、組織の全メンバーに必須の MFA ポリシーを適用できるようになりました。
 
-        - **レガシーからの移行**: メールのみの MFA は廃止される予定です。既存のユーザーには、認証アプリへの移行が促されます。
+        - **レガシー移行**: メールのみの MFA は非推奨になります。既存のユーザーには、認証アプリへの移行が求められます。
 
-        詳細については、[MFA](./multi-factor-auth) を参照してください。
+        詳細は、[MFA](/docs/multi-factor-auth) を参照してください。
 
     </div>
 
 </Grid>
-

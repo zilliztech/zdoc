@@ -1,17 +1,18 @@
 ---
 title: "Lake-Search への接続 | BYOC"
 slug: /connect-for-lake-search
-sidebar_label: "Lake-Search への接続"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Lake-Search で Search を実行する場合、または Lake-Search クラスターのコンピューティングでクエリワークロードを実行する場合は、プロジェクトエンドポイントを使用します。 | BYOC"
 type: origin
-token: BTrNwoEfYii1e9kf0BScWDpcnA2
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-connect-for-lake-search
+sidebar_label: "Lake-Search への接続"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-for-lake-search/source.md"
 
 ---
 
@@ -43,7 +44,7 @@ Lake-Search で Search を実行する場合、または Lake-Search クラス�
 
 - プロジェクトと対象データに十分な権限を持つ API キーを作成すること。
 
-- 用途に応じた Milvus SDK をインストールすること。詳細については、[SDK のインストール](/docs/byoc/install-sdks) を参照してください。
+- ユースケースに適した Milvus SDK をインストールすること。詳細は、[SDK のインストール](./install-sdks) を参照してください。
 
 ## プロジェクトエンドポイントに接続する\{#connect-to-a-project-endpoint}
 

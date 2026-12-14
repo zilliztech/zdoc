@@ -1,23 +1,22 @@
 ---
 title: "Lake-Search のデータベース | BYOC"
 slug: /lake-search-database
-sidebar_label: "Lake-Search のデータベース"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Lake-Search の Search で使用するデータベースは、Zilliz Cloud が管理するプロジェクトレベルのデータベースです。ベクトルデータベースには関連付けられていません。このページでは、プロジェクトエンドポイントを通じてデータベースを作成、表示、削除する方法について説明します。 | BYOC"
 type: origin
-token: KTWtw4V6SiTpDMkeGMQc8lChn8b
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-lake-search-database
+sidebar_label: "Lake-Search のデータベース"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/lake-search-database/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Lake-Search のデータベース
@@ -32,7 +31,7 @@ Lake-Search の Search で使用するデータベースは、Zilliz Cloud が�
 
 <Admonition type="info" title="Notes">
 
-このページでは、Lake-Search の Search で使用するプロジェクトレベルのデータベースについて説明します。ベクトルデータベースでホストされるデータベースについては、[Serving クラスターのデータベース](./database) を参照してください。データベースモデルの比較については、[データベースの概要](/docs/byoc/database-concept) を参照してください。
+このページは、Lake-Search の Search で使用するプロジェクトレベルのデータベースを対象としています。ベクトルデータベースでホストされるデータベースについては、[Serving クラスターのデータベース](./database) を参照してください。データベースモデルの比較については、[データベースの説明](./database-concept) を参照してください。
 
 </Admonition>
 
@@ -129,6 +128,6 @@ Zilliz Cloud コンソールからデータベースを削除するには、プ�
 
 ## 次のステップ\{#next-steps}
 
-- [データベースの概要](/docs/byoc/database-concept)
+- [データベースの説明](./database-concept)
 
 - [Serving クラスターのデータベース](./database)

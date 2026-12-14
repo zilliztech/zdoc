@@ -240,7 +240,7 @@ Lake-Search は、リクエストのアクティビティに基づいて自動�
 
     1. **Description** に新しい説明を入力し、**Save** をクリックします。
 
-        ![Description and Save in the Edit On-demand クラスター dialog.](https://zdoc-images.s3.us-west-2.amazonaws.com/description-and-save-in-the-edit-on-demand-cluster-dialog.png "Description and Save in the Edit On-demand Cluster dialog.")
+        ![Edit On-demand クラスター ダイアログの Description と Save。](https://zdoc-images.s3.us-west-2.amazonaws.com/description-and-save-in-the-edit-on-demand-cluster-dialog.png "Edit On-demand クラスター ダイアログの Description と Save。")
 
     </Procedures>
 
@@ -602,5 +602,4 @@ curl --request DELETE \
 
 - Lake-Search クラスターを作成するには、[Lake-Search を作成する](./create-lake-search-cluster) を参照してください。
 
-- プロジェクトエンドポイント経由で接続するには、[Lake-Search の Search 用の接続](./connect-for-lake-search) を参照してください。
-
+- プロジェクトエンドポイント経由で接続するには、[Search in Lake-Search への接続](/docs/byoc/connect-for-lake-search) を参照してください。

@@ -60,7 +60,7 @@ Zilliz Cloud では、Amazon Simple Storage Service（Amazon S3）と連携し�
 
         | **権限** | **説明** |
         | --- | --- |
-        | Read only | Zilliz Cloud はバケット内のファイルを読み取ることのみできます。外部コレクションを支える[外部ボリューム](./external-volume)に使用します。 |
+        | Read only | Zilliz Cloud はバケットからファイルを読み取ることのみできます。外部コレクションの基盤となる[外部ボリューム](/docs/external-volume)に使用します。 |
         | Read write | Zilliz Cloud はバケットに対する読み取りと書き込みの両方を行うことができます。[バックアップのエクスポート](./export-backup-files)、[監査ログの転送](./audit-logs)、[アクセスログの転送](./configure-access-logs)に使用します。 |
 
 1. **Next** をクリックします。**Create Amazon S3 Bucket** ステップにリダイレクトされます。

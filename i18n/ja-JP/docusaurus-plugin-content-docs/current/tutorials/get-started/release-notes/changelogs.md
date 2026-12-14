@@ -160,11 +160,11 @@ import Grid from '@site/src/components/Grid';
 
         - 🚚 [Zero Downtime Migration](./zero-downtime-migration) は、ダウンタイムなしで既存の Dedicated クラスターにコレクションを移行し、切り替え前に最大 7 日間、増分変更を同期します。
 
-        - 📥 [Data Backfill](./data-backfill) は、プライマリキーを使用して Parquet ファイルから既存エンティティの選択したフィールドを一括更新します。`coalesce`、`overwrite`、`replace` モードに加え、変更がないかを確認する事前チェックを備えています。
+        - 📥 [Data Backfill](/docs/data-backfill) は、プライマリキーを使用して Parquet ファイルから既存エンティティの選択したフィールドを一括更新します。`coalesce`、`overwrite`、`replace` モードに加え、変更がないかを確認する事前チェックを備えています。
 
         - 🔐 [Google Cloud クラスターでの CMEK](/docs/gcp-kms): `Business Critical` プロジェクトでは、Dedicated クラスターの作成時または暗号化されたバックアップの復元時に、Google Cloud KMS キーを選択できます。
 
-        - 🌍 2 つの[新しい BYOC リージョン](./cloud-providers-and-regions): Google Cloud europe-west9（パリ）と AWS ap-southeast-7（タイ）。
+        - 🌍 2 つの[新しい BYOC リージョン](/docs/cloud-providers-and-regions): Google Cloud europe-west9（パリ）と AWS ap-southeast-7（タイ）。
 
         - 🔑 SSO 強制適用で[Organization Owner を除外](./enforce-sso-in-your-organization)できるようになり、[Ping Identity (PingOne)](./single-sign-on-with-ping-one) が SAML 2.0 経由の SSO オプションに加わりました。
 
@@ -190,17 +190,17 @@ import Grid from '@site/src/components/Grid';
 
         - [検索集約](/docs/search-aggregation)
 
-        - [検索](/docs/single-vector-search#sort-search-results-by-scalar-fields-or-public)と[クエリ](/docs/get-and-scalar-query#sort-query-results-or-public)の並べ替え
+        - [検索](/docs/single-vector-search#sort-search-results-by-scalar-fields)と[クエリ](/docs/get-and-scalar-query#sort-query-results)の並べ替え
 
-        - [クエリ集約](/docs/get-and-scalar-query#aggregate-query-results-or-public)
+        - [クエリ集約](/docs/get-and-scalar-query#aggregate-query-results)
 
-        - [正規表現フィルタリング](/docs/pattern-match#use-regex-or-public)
+        - [正規表現フィルタリング](/docs/pattern-match#use-regex)
 
         - StructArray フィールドの[要素レベルの検索](/docs/search-with-struct-array#run-element-level-search)と[一致演算子](/docs/struct-array-filtering)
 
         - [MinHash 関数](/docs/minhash-function)
 
-        - [エンティティレベル TTL](/docs/set-collection-ttl#set-entity-level-ttl-or-public)
+        - [エンティティレベル TTL](/docs/set-collection-ttl#set-entity-level-ttl)
 
         - 既存のコレクションからの[フィールドと関数の削除](/docs/add-fields-to-an-existing-collection#drop-fields-and-functions-from-an-existing-collection)
 
@@ -218,13 +218,13 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 🔐 **強化された[アクセス制御](./access-control-overview)** — 組織ロールとプロジェクトロールを分離し、カスタムプロジェクトロールを作成し、IdP と同期されたグループにロールを割り当て、[SCIM でユーザーとグループをプロビジョニング](./scim-provisioning-overview)し、API を通じてロールを管理します。
+        - 🔐 **強化された[アクセス制御](/docs/access-control-overview)** — 組織ロールとプロジェクトロールを分離し、カスタムプロジェクトロールを作成し、IdP と同期されたグループにロールを割り当て、[SCIM でユーザーとグループをプロビジョニング](./scim-provisioning-overview)し、API を通じてロールを管理します。
 
         - 🐢 **Dedicated クラスターのスローログ** — 低速な検索、ハイブリッド検索、クエリのリクエストをキャプチャし、ログを分析用に独自のオブジェクトストレージへ配信します。
 
         - 📈 **クラスター作成時のレプリカとオートスケーリングの構成** — Dedicated クラスターまたは Global クラスターの作成時に、[レプリカ数と Query CU](./create-cluster) のオートスケーリング範囲を設定します。
 
-        - 🌎 **リージョンを考慮したプロジェクトナビゲーション** — [プロジェクト](./manage-projects)のリソースをリージョンごとに管理し、リージョンの追加と削除をより簡単にできるようにし、マルチリージョンプロジェクトでのクラスター作成を合理化します。
+        - 🌎 **リージョンを考慮したプロジェクトナビゲーション** — [プロジェクト](/docs/manage-projects)のリソースをリージョンごとに管理し、リージョンの追加と削除をより簡単にできるようにし、マルチリージョンプロジェクトでのクラスター作成を合理化します。
 
     </div>
 
@@ -276,7 +276,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📈 Lake-Search の[コレクションレベルメトリクス](/docs/metrics-alerts-reference)が公開されました。
 
-        - 💳 Lake-Search と外部ボリュームで料金が発生するようになりました。内訳については、[Lake-Search Cost](./lake-search-cost) と [ストレージリクエストコスト](./storage-request-cost) を参照してください。
+        - 💳 Lake-Search と外部ボリュームで料金が発生するようになりました。内訳については、[Lake-Search Cost](/docs/lake-search-cost) と [ストレージリクエストコスト](/docs/storage-request-cost) を参照してください。
 
         - 💻 [プログラム可能なストレージ統合](/reference/restful/storage-integration-operations-v2)が RESTful API を通じて利用できます。
 
@@ -326,7 +326,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 💾 クラスターの復元時に互換性のある Milvus バージョンを指定できるようになりました。詳細については、[バックアップファイルからの復元](./restore-from-backup-files)と[リサイクルビンの使用](./use-recycle-bin)を参照してください。
+        - 💾 クラスターの復元時に互換性のある Milvus バージョンを指定できるようになりました。詳細については、[バックアップファイルからの復元](./restore-from-backup-files)と[リサイクルビンの使用](/docs/use-recycle-bin)を参照してください。
 
     </div>
 
@@ -376,9 +376,9 @@ import Grid from '@site/src/components/Grid';
 
         - 🏠 Zilliz Cloud は、ベクトルデータベース製品から Lake-Search プラットフォームへ進化し、次の主要な機能を提供します：
 
-            - [Lake-Search での検索](./quick-start-to-lake-search)
+            - [Lake-Search での検索](/docs/quick-start-to-lake-search)
 
-            - [外部データレイク検索](./quick-start-to-external-data-lake-search)
+            - [外部データレイク検索](/docs/quick-start-to-external-data-lake-search)
 
         - 🐦 Milvus v3.0.x が Zilliz Cloud の Lake-Search 向けに Private Review に入り、次の機能を提供します：
 
@@ -402,11 +402,11 @@ import Grid from '@site/src/components/Grid';
 
             - Spark のセマンティック重複排除と異常検出
 
-        - 💾 インポート、移行、外部コレクションワークフロー向けの読み取り専用[外部ボリューム](./external-volume)が利用可能になりました。
+        - 💾 インポート、移行、外部コレクションワークフロー向けの読み取り専用[外部ボリューム](/docs/external-volume)が利用可能になりました。
 
-        - 🔍︎ コレクションレベルの[大規模 top-K](./use-large-topk)が利用可能になり、有効化されたコレクションでは返されるエンティティの最大数が 16,384 から 1,000,000 に拡大されます
+        - 🔍︎ コレクションレベルの[大規模 top-K](/docs/use-large-topk)が利用可能になり、有効化されたコレクションでは返されるエンティティの最大数が 16,384 から 1,000,000 に拡大されます
 
-        - 🗺️ [プロジェクトでリージョン制約を利用できるようになり](./manage-projects#add-project-regions)、企業がデータレジデンシーを管理し、リージョンデータプレーンへのアクセスを明示的に維持できるようにします。
+        - 🗺️ [プロジェクトでリージョン制約を利用できるようになり](/docs/manage-projects)、企業がデータレジデンシーを管理し、リージョンデータプレーンへのアクセスを明示的に維持できるようにします。
 
     </div>
 
@@ -444,9 +444,9 @@ import Grid from '@site/src/components/Grid';
 
         - 📋 [アクセスログ](./access-log-overview)がパブリックプレビューで利用できます。
 
-        - ⚙️ [メンテナンスウィンドウ](./organization-settings#set-up-preferred-maintenance-window)が再設計され、より予測可能なアップグレードスケジュールと事前通知を提供します。
+        - ⚙️ [メンテナンスウィンドウ](/docs/organization-settings)が再設計され、より予測可能なアップグレードスケジュールと事前通知を提供します。
 
-        - 👥 新しい[クラスター管理者](./manage-platform-roles#predefined-project-roles)ロールにより、チームメンバーはプロジェクトレベルの完全な管理者権限なしで特定のクラスターに運用アクセスできます。
+        - 👥 新しい[クラスター管理者](/docs/manage-platform-roles)ロールにより、チームメンバーはプロジェクトレベルの完全な管理者権限なしで特定のクラスターに運用アクセスできます。
 
         - 💾 階層型ストレージが BYOC プロジェクトのクラスターで利用可能になりました。
 
@@ -466,7 +466,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔐 [SSO 強制適用](./enforce-sso-in-your-organization)により、SSO 以外の認証からのアクセスを制限します。
 
-        - 👥 クラスターレベルのアクセス制御を[組織](./manage-platform-roles)[および](./manage-platform-roles)[プロジェクト](./manage-platform-roles)レベルで構成し、きめ細かなデータアクセスを実現します。
+        - 👥 クラスターレベルのアクセス制御を[組織](/docs/manage-platform-roles)[および](/docs/manage-platform-roles)[プロジェクト](/docs/manage-platform-roles)レベルで構成し、きめ細かなデータアクセスを実現します。
 
     </div>
 
@@ -574,11 +574,11 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 📦  Stage は [Volume](./managed-volume) に名前が変更され、GA になりました
+        - 📦  Stage は [Volume](/docs/managed-volume) に名前が変更され、GA になりました
 
         - [🔐  組織レベルの IP ホワイトリスト](./setup-console-ip-allowlist)が利用可能になりました
 
-        - [🔐  TOTP ベースの MFA](./multi-factor-auth)が利用可能になりました
+        - [🔐  TOTP ベースの MFA](/docs/multi-factor-auth)が利用可能になりました
 
     </div>
 
@@ -606,7 +606,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔧  [既存のコレクションで動的フィールドを有効にできます](./modify-collections#example-5-enable-dynamic-field)。コレクションを再作成する必要はありません。
 
-        - 💳  サブスクリプションプランはプロジェクトレベルに移行され、クラスターには複数のデプロイオプションが用意されています。詳細については、[プランの詳細比較](./select-zilliz-cloud-service-plans)を参照してください。
+        - 💳  サブスクリプションプランはプロジェクトレベルに移行され、クラスターには複数のデプロイオプションが用意されています。詳細については、[プランの詳細比較](/docs/select-zilliz-cloud-service-plans)を参照してください。
 
     </div>
 
@@ -638,7 +638,7 @@ import Grid from '@site/src/components/Grid';
 
         - ビジネス継続性戦略のための[🔄 クロスリージョンバックアップ](./backup-to-other-regions)
 
-        - シナリオに合わせてインデックス設定を調整できる[⚙️ インデックス構築レベル](./tune-index-build-level)
+        - シナリオに合わせてインデックス設定を調整できる[⚙️ インデックス構築レベル](/docs/tune-index-build-level)
 
         - 🚧 Pipelines は非推奨になりました
 
@@ -694,7 +694,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔗  スキーマ進化のためのデータマージ API。
 
-        - 📦  移行とデータインポートのための共有ステージングレイヤーとしての [Stage](./managed-volume)
+        - 📦  移行とデータインポートのための共有ステージングレイヤーとしての [Stage](/docs/managed-volume)
 
         - 📅  [スケジュールベースのクラスターオートスケーリング](./scheduled-scaling)
 
@@ -806,7 +806,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 🎯  [検索レベルを調整](./tune-recall-rate)することによる高い再現率
+        - 🎯  [検索レベルを調整](/docs/tune-recall-rate)することによる高い再現率
 
         - [🔐  コレクションレベルの RBAC サポート](./cluster-privileges#collection-level-privilege-groups)
 
@@ -842,7 +842,7 @@ import Grid from '@site/src/components/Grid';
 
             - [Tencent Cloud](./migrate-from-tencent-cloud)
 
-        - 💳  支払いプロセスを改善し、[請求書ページ](./view-invoice)を再設計しました
+        - 💳  支払いプロセスを改善し、[請求書ページ](/docs/view-invoice)を再設計しました
 
     </div>
 
@@ -920,7 +920,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🤖  情報を簡単に取得できるチャットボット
 
-        - バックアップ、復元、移行、データインポート用の[📋  一元化されたジョブ監視](./job-center)
+        - バックアップ、復元、移行、データインポート用の[📋  一元化されたジョブ監視](/docs/job-center)
 
         - [📈  オートスケーリング](./manage-cluster)がプライベートプレビューで利用可能になりました
 
@@ -1000,7 +1000,7 @@ import Grid from '@site/src/components/Grid';
 
         - [📊  RESTful API によるメトリック監視](/reference/restful/query-metrics)が利用可能になりました
 
-        - 🌐  クロスクラウドの[データインポート](./data-import-zero-to-hero)と[移行](./migrate-between-clusters)
+        - 🌐  クロスクラウドの[データインポート](/docs/data-import-zero-to-hero)と[移行](./migrate-between-clusters)
 
     </div>
 
@@ -1034,9 +1034,9 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 📥  Parquet ファイルからの[データインポート](./data-import-zero-to-hero)
+        - 📥  Parquet ファイルからの[データインポート](/docs/data-import-zero-to-hero)
 
-        - [🔐  API キー](./manage-api-keys)が RBAC の原則で強化されました
+        - [🔐  API キー](./undefined)が RBAC の原則で強化されました
 
         - 📊  [メトリクスボードとアラートシステム](/docs/metrics-alerts-reference)をリファクタリングしました。
 
@@ -1096,7 +1096,7 @@ import Grid from '@site/src/components/Grid';
 
             - [JSON_CONTAINS フィルター](./json-filtering-operators)
 
-            - [エンティティ数](./count-entities)
+            - [エンティティ数](/docs/count-entities)
 
     </div>
 
@@ -1134,7 +1134,7 @@ import Grid from '@site/src/components/Grid';
 
         - [🚀  Elasticsearch からの簡単な移行](./migrate-from-elasticsearch)
 
-        - [📥  データインポートの機能強化](./prepare-data-import)
+        - [📥  データインポートの機能強化](/docs/prepare-data-import)
 
     </div>
 
@@ -1202,9 +1202,9 @@ import Grid from '@site/src/components/Grid';
 
         - 💾  GCP での[バックアップと復元](./create-backup)
 
-        - [⏰  カスタムタイムゾーン](./organization-settings#manage-timezone)
+        - [⏰  カスタムタイムゾーン](/docs/organization-settings)
 
-        - [🔄  コレクション名の変更](./manage-collections-console)
+        - [🔄  コレクション名の変更](/docs/manage-collections-console)
 
     </div>
 
@@ -1226,7 +1226,7 @@ import Grid from '@site/src/components/Grid';
 
         - [💾  バックアップと復元](./create-backup)が AWS で利用可能になりました
 
-        - データ継続性戦略のための[🗑️  リサイクルビン](./use-recycle-bin)
+        - データ継続性戦略のための[🗑️  リサイクルビン](/docs/use-recycle-bin)
 
         - 🔄  [Milvus からの移行](./migrate-from-milvus)
 
@@ -1288,7 +1288,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔐  [Private Link](./setup-a-private-link-aws)が利用可能になりました
 
-        - 📥  [データインポート](./data-import-zero-to-hero)が利用可能になりました
+        - 📥  [データインポート](/docs/data-import-zero-to-hero)が利用可能になりました
 
     </div>
 
@@ -1334,7 +1334,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🧑‍💻  Google でのサインアップが利用可能になりました
 
-        - [⚙️  システムメンテナンス設定](./organization-settings)が利用可能になりました
+        - [⚙️  システムメンテナンス設定](/docs/organization-settings)が利用可能になりました
 
     </div>
 
