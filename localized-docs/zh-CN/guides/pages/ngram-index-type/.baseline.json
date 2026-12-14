@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "ngram-index-type",
-    "dev_commit": "73d6a16ed12b1ee4f13bf760bedae0b3cd8543e3",
+    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/ngram-index-type.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/ngram-index-type.json",
-    "file_sha256": "9d244255acfa83ebac1e2a12fce7263aef3b82db3f6743ea543fe0808b1cf161",
+    "file_sha256": "b69c0bac1076c35d66a62a6fef4c1bc12512959c5b2c9602f4f16fa536a73689",
     "channels": {
       "current_sha256": "fe8b3ece5ad9792207220f2dc382bfcd0f0fdaab488ef0d71ead5118ed551e96",
-      "next_sha256": "27e221a40f7f33ff344a3201d12cdef0a9a42c3fec5ee04d1105b650dfbf77c7"
+      "next_sha256": "9533c7a36f76332b6d11ec8e985ee5748f8cccdd8e62526a15d2df804cf548d2"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "679bd9c110977059e89e7dfe84f498fe6b724feb01602afeefed729cfad53afd",
+    "source_sha256": "162899255ab0a29a9552bc79d5b0503065312440b2890fff11fb5a0a2fa742b8",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-09T08:00:52.781Z"
+    "updated_at": "2026-12-14T00:14:47.356Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -46,8 +46,8 @@
     },
     {
       "anchor": "usage-notes",
-      "en_sha256": "0eb08e4416e7f7e3f6600ebf21e9b2c637f78d7701fb808612faec7211260501",
-      "zh_sha256": "e44f534da871c0a78721846d6fe71a0a67c98b638a957adbcb7da43b87ca34bf",
+      "en_sha256": "e3d8093f4b7d66de5edf5bda90db9480cf3b2e093e1822429282f57327569951",
+      "zh_sha256": "be9414dc93ffef1feb9c2d06ef44c6ca21ccead7bed5c5280df1eb47def4faf2",
       "code_blocks": []
     },
     {
