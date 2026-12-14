@@ -12,6 +12,7 @@ import {
   type ReferenceTranslationManifest,
 } from '../reference/translationManifest.ts';
 import {manualHasLocalizedSite} from '../manuals/registry.ts';
+import {specGeneratedReferenceManuals} from '../manuals/derive/referenceOwnership.ts';
 import {
   parseReferenceReconciliationLedger,
   type ReferenceReconciliationLedger,
@@ -20,7 +21,9 @@ import {
 // Reference manuals whose zh-CN (and ja-JP) pages are produced by the in-repo
 // generators from fragments (OpenAPI x-i18n, Click fragments, Terraform
 // fragments + the i18n overlay), not by the generic Translation chain.
-const SPEC_GENERATED_REFERENCE = ['rest', 'cli', 'terraform'] as const;
+// Derived from the registry so adding a spec-generated manual needs only its
+// registry declaration (see referenceOwnership.ts).
+const SPEC_GENERATED_REFERENCE = specGeneratedReferenceManuals();
 
 export type TranslationSourceProvenance = Readonly<{
   sourceCommit: string;
@@ -226,7 +229,7 @@ export function validateReferenceTranslation(options: ValidateReferenceTranslati
   for (const source of sourceManifest.records) {
     if (options.manualForPath) {
       const manual = options.manualForPath(source.sourcePath);
-      if (SPEC_GENERATED_REFERENCE.includes(manual) || !manualHasLocalizedSite(manual, 'zh-CN')) continue;
+      if (SPEC_GENERATED_REFERENCE.has(manual) || !manualHasLocalizedSite(manual, 'zh-CN')) continue;
     }
     if (!translationsBySource.has(source.sourcePath) && !pendingBySource.has(source.sourcePath) && !languageExcludedBySource.has(source.sourcePath)) {
       throw new Error(`Active Reference source lacks coverage by a translation record, pending record, or language-excluded record: ${source.sourcePath}`);
@@ -287,7 +290,7 @@ export function validateReferenceTranslation(options: ValidateReferenceTranslati
   for (const [filePath] of targetFiles) {
     if (options.manualForPath) {
       const manual = options.manualForPath(filePath);
-      if (SPEC_GENERATED_REFERENCE.includes(manual) || !manualHasLocalizedSite(manual, 'zh-CN')) continue;
+      if (SPEC_GENERATED_REFERENCE.has(manual) || !manualHasLocalizedSite(manual, 'zh-CN')) continue;
     }
     if (!mappingForTarget(filePath, mappings)) throw new Error(`Active target is outside canonical mappings: ${filePath}`);
     if (!targetPaths.has(filePath)) throw new Error(`Orphan target is absent from the translation manifest: ${filePath}`);
