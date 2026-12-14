@@ -1,0 +1,36 @@
+schema_version: 1
+sources:
+  - id: "sdk"
+    repository: "milvus-io/milvus-sdk-cpp"
+    track: "master"
+    paths:
+      - "src/include/milvus/request/import/**"
+watchers:
+  - name: "cloud-describe-import-request"
+    source: "sdk"
+    paths:
+      - "src/include/milvus/request/import/CloudDescribeImportRequest.h"
+    discovery: true
+    cloud_pages:
+      - "Milvus/CloudDescribeImportRequest.md"
+  - name: "cloud-import-request"
+    source: "sdk"
+    paths:
+      - "src/include/milvus/request/import/CloudImportRequest.h"
+    discovery: true
+    cloud_pages:
+      - "Milvus/CloudImportRequest.md"
+  - name: "cloud-list-import-jobs-request"
+    source: "sdk"
+    paths:
+      - "src/include/milvus/request/import/CloudListImportJobsRequest.h"
+    discovery: true
+    cloud_pages:
+      - "Milvus/CloudListImportJobsRequest.md"
+  - name: "volume-import-request"
+    source: "sdk"
+    paths:
+      - "src/include/milvus/request/import/VolumeImportRequest.h"
+    discovery: true
+    cloud_pages:
+      - "Milvus/VolumeImportRequest.md"
