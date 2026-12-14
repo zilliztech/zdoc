@@ -162,6 +162,7 @@ manage-api-keys.md: manage-api-keys
 manage-snapshots.md: manage-snapshots
 minhash-function.md: minhash-function
 privilege_group.md: cluster-privileges
+snapshot-use-cases.md: https://milvus.io/docs/snapshot-use-cases.md
 storage-v3.md: https://milvus.io/docs/storage-v3.md
 use-collection-from-a-dedicated-cluster-as-data-source.md: use-collection-from-a-dedicated-cluster-as-data-source
 
