@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "organization-settings",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "organization-settings",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/organizations/organization-settings.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/organization-settings.json",
+    "file_sha256": "704065c9c142ad0ff0d8ff6380f45e95a2a0aef3afaf8044376dcc0b24ee87b8",
+    "channels": {
+      "current_sha256": "06b1202e347c7aec2f0eef96eefbf93fa9157a0330b2c605f8b832dbf8e12f5f",
+      "next_sha256": "06b1202e347c7aec2f0eef96eefbf93fa9157a0330b2c605f8b832dbf8e12f5f"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "1449b00ebcb18d9bd6ba9a3cce75bac834d9b8f059b3d9596097b812800d40f4",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:49.399Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "f24571bb89e3ba71af2e2bdd20a53a4224f43b20419783f8fb23ea224faefb0f",
+      "zh_sha256": "066a3c32d947a5b2d14d547df43c7b19cc99544265fb1490af7d971fd2032af8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-organizations",
+      "en_sha256": "14b17cd48c6cc953d403e77b8848c47d987413f2c4ccb57ca78ec8382d7ed16f",
+      "zh_sha256": "363fe6a691dab116db635d70ef94caf1dd366bd42f5c6de3c810e27372081221",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-an-organization",
+      "en_sha256": "e9c455302e63c3494d2636fea3a7749ba5a3bd4d1826a64fe98bd552120b6c1b",
+      "zh_sha256": "2d2105d05bbb6cf600fb7f5a99ccd042b20f0af37b7107b489491a0da889167a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "edit-organization-name",
+      "en_sha256": "603571feaa7e65505b4ae1dca2b784c9d249db40cb0c52ecbb37271f05d1d4c5",
+      "zh_sha256": "88a4ce6bffec191bbf3529e962f926b8bca35c675fc0b857cfb31f640b8aa6bd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manage-timezone",
+      "en_sha256": "f18150e7b449e8c0c73bd1ea3775f768650ab19cc3e73e77a21bf900d35c9baf",
+      "zh_sha256": "4bbe9f4f6ce9beaf951b321e1c3b94cfb6db27226393c6e807402463ec9fe119",
+      "code_blocks": []
+    },
+    {
+      "anchor": "set-up-preferred-maintenance-window",
+      "en_sha256": "b7378344d00ad2a1fedde5b288ede7c89a80352cf1c6ccb8232c2d2883c69c94",
+      "zh_sha256": "137ecb3c28cfb0b2112f9e4bdf0e923567e19ab2305c8ac6577be027637087e4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "delete-organization",
+      "en_sha256": "937a46c3a9c2d9f9686c20d01286603bf537c6b8e107ad11fab3c0c5d7e728e6",
+      "zh_sha256": "6ba2e2af696d9b0b0dc16dc9e36168b1b91e05a7a1fec4fc055e72174fa35b2d",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: cluster-roles-sdk
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk
+  - manual: guides-byoc
+    path: tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk

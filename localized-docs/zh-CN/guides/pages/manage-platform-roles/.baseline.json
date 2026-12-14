@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-platform-roles",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-platform-roles",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/access-control/manage-platform-roles.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-platform-roles.json",
+    "file_sha256": "309cd193afd50ae79d07000cc0930d5c919c93f53207f121b7462def733b4153",
+    "channels": {
+      "current_sha256": "cd8213bce746137aab1aacddc95cd7691e9e7d8a2f6854a7ba096cf04f67c77e",
+      "next_sha256": "cd8213bce746137aab1aacddc95cd7691e9e7d8a2f6854a7ba096cf04f67c77e"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "e32f1d9b511f020248841ea90c79d692482438e90bf33968579f48b7a799af76",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:54.250Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "5be58d1c6e2fccbe3ac3b4cd861b729a439fe716aa6d43f30ee60ac270a9a46b",
+      "zh_sha256": "0e5fc9ac54f9521a5c6bec650a1824cc9c77df68f3a1893dc51b3b784a6366cf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manage-organization-roles",
+      "en_sha256": "78669fafaf14b75c1627ee284a330ad203d523895003fa27be082c5b24a6aa32",
+      "zh_sha256": "ba0f177fe6f4a37d141a55cfeff2c45d8152737784e71e703bdf30ad9baf9a60",
+      "code_blocks": []
+    },
+    {
+      "anchor": "predefined-organization-roles",
+      "en_sha256": "bbd29fc2ebcbac35e739089c6ee24ffb0e022a28ddb4ae50f0368869ff905ed4",
+      "zh_sha256": "d75266d08512e8448aa98f15d1e68b6a8b8349bb653bbfe73dbe77adbd4b0644",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manage-project-roles",
+      "en_sha256": "60f39124749374dbfdef1b603ff930ad678a55ab66b9911e155f9228a69c31d6",
+      "zh_sha256": "ffeba07d47d7107a646db5eb7c6f8bbf7e72973ebf976cea419aa4d38e1c1590",
+      "code_blocks": []
+    },
+    {
+      "anchor": "predefined-project-roles",
+      "en_sha256": "affac79bf62be1aa5593db0550dd71ef0b432147c683712bd0e6a4ec10d150d0",
+      "zh_sha256": "311d7a198ff74c2825a54d83c56f5ca24a989ad950de8974af4d989f4d34af9f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "custom-project-roles",
+      "en_sha256": "8725177c0c5bdeba8cf48eb5cf5b67421c98297923d3eb3576524dc6cd079ea0",
+      "zh_sha256": "0b39d5a50d7a9c990fc068420bd5dcfe76f033f10d600d8c901d575315f8ad57",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-custom-project-role",
+      "en_sha256": "1bee14ea96e515324043357c974dbe0c00d6e20623d311f493c1c2140dc4efbc",
+      "zh_sha256": "f9be8e81b20b2fa9d2380a66c5f5b12750cf6b7f94e74ca12169bb64a9ef9625",
+      "code_blocks": []
+    },
+    {
+      "anchor": "edit-a-custom-project-role",
+      "en_sha256": "5efacf190e6a2abdb7540eb3f2021bb01ff81d993bffaaeb0e843f52f85abb59",
+      "zh_sha256": "f7904ea355099d66313cf34247d5dcf5ea0d218901b08ce769d9245d65a66766",
+      "code_blocks": []
+    },
+    {
+      "anchor": "delete-a-custom-project-role",
+      "en_sha256": "532d70424be6613d236a85827537a8c775e31a2085f80e7181933c26545a20ba",
+      "zh_sha256": "bb6c7ee431fd1948dd7ff58bb994857717b7149a0f6e14316f1e8b163c4aafcb",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "access-control-overview",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "access-control-overview",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/access-control/access-control-overview.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/access-control-overview.json",
+    "file_sha256": "c26ee65053b4941ea3cb550d44cf08bafb8074238b4f8d3b1cae5b8fa51ac599",
+    "channels": {
+      "current_sha256": "85594317aa9b24da66235f455ee1e53d4812e6f2dd3f091149ebf89e18acabe1",
+      "next_sha256": "85594317aa9b24da66235f455ee1e53d4812e6f2dd3f091149ebf89e18acabe1"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "12b8a23674ea1b3c2df307bfefa20c10c905b224d92e14f246ec78165c24d8cd",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:52.154Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d21ed0a9a456b395a141870031fb3e12c3b849f2b95e0912f8926a0ad73268e9",
+      "zh_sha256": "0e9cfa0293471e19703e15aa591c613a092743cff498c91e1f86238f8bcabd22",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-access-control-is-organized",
+      "en_sha256": "62540e96b646f3c31da8e3d74e7c5228adecfbb2f6a8b01536be01dd01e898d4",
+      "zh_sha256": "e34a64e10fae8aefd2800df683b84c6f8c07e2de661c4daedf332a4020472392",
+      "code_blocks": []
+    },
+    {
+      "anchor": "organization-level-access",
+      "en_sha256": "b27dfd03fd37d8f6236a6bfea30f0132631d3f7135b6de43bfff3c24095463f4",
+      "zh_sha256": "db7212453bc9ccd24c1024027ae9e967aecb922405edc0e9a134fb9767e69841",
+      "code_blocks": []
+    },
+    {
+      "anchor": "project-level-access",
+      "en_sha256": "f4fc5eec061590850400d33f16e62cfe0fb68414b162ae150b09ea02da67e9ef",
+      "zh_sha256": "30c8279aa008862602f6e4502f02da64fb8883d57415cdf22d3b7fcbd260bcda",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cluster-level-access",
+      "en_sha256": "eb65d5a2a23d83db0687f1575842c0df0b61148ab2f7f962307c86dabfcf7129",
+      "zh_sha256": "535dc23e9c12034cd77bbda0db5b81f65d229634ac5cf6754b5aea86b2986004",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-effective-access-is-determined",
+      "en_sha256": "375bba727b41710a397d6b95841e194819a1628a2e6b3a05422aa99fceec025a",
+      "zh_sha256": "0e69ede9a93d848384e8974fd08208cfd7ebe5335d65518e9bc89e873666f89e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example-access-patterns",
+      "en_sha256": "022a5ac6dd6ab83b2a19aa3ac3aec03f378b59c155df7be8f284218523d7389e",
+      "zh_sha256": "973735acd3080cf97e386f261b3164318120a86b49d288a981dc96be43712663",
+      "code_blocks": []
+    },
+    {
+      "anchor": "best-practices",
+      "en_sha256": "4f8b63036d6b7c2772570862ce7ed4fa566406c45397ebcbcf016918c67bc284",
+      "zh_sha256": "76e67bd61e7dfc3736ed050c26c7e8a9e45c2f53cacfe0bc8efd79305e3dfa8e",
+      "code_blocks": []
+    }
+  ]
+}

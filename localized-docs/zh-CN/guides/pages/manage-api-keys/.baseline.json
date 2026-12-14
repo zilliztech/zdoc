@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-api-keys",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-api-keys",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/authentication/manage-api-keys.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-api-keys.json",
+    "file_sha256": "f3383e0fe272abbc605811b27f0f7c5a169077edd7c165d738546b8ec6a270d6",
+    "channels": {
+      "current_sha256": "16983f5300f1e722aff594622a10e2747b083f4556707cda4833eb09b009557c",
+      "next_sha256": "16983f5300f1e722aff594622a10e2747b083f4556707cda4833eb09b009557c"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "860a60de32f7c2d6046cfd370970e8d76db87f49cfd3ae46c59008610d39e55e",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:58.360Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "3f8b5611ef0cb9d67dcf8ed04c8dfb15221b2c6db0e9b8c7efd28751ca26f119",
+      "zh_sha256": "1da42a5957a414f761b908b1efb1e39ff0eb390c3802ec44bd5449212ab712a2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "2b19c310e7b3642c697a8ce0cac799c3c089fe30194025403f55643e8df0eb4f",
+      "zh_sha256": "be5d68fdd209aceb77c8b54132c0646a4f8420815dc2e3473bc59f09c8e6c283",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manage-service-account-api-keys",
+      "en_sha256": "d8aef2b91f9571ee8aeba3f96b8a712f4d9ad97baa05d7ebf66c0fc97ea2938e",
+      "zh_sha256": "4f4d244122fb1639cd424640f7e283a7a10ecc8178c266523d773f301a29451a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-an-api-key",
+      "en_sha256": "28d562bbd5d3674f418467920fe850decb8c9dac2aea731aaffb140f3d0b6708",
+      "zh_sha256": "6efb3e2adc9d74da5437ee297116060b267d1c81842c97649e50c712f26051f9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-api-key-details",
+      "en_sha256": "231526f0003dced6f889a6a0671b831c6cf7215589f543a9bc5b2c0e4ccb4844",
+      "zh_sha256": "0eb33471fe7557144b1a88b6c6b6d9539391e27ee41d756427174c47d77d2735",
+      "code_blocks": []
+    },
+    {
+      "anchor": "rotate-an-api-key",
+      "en_sha256": "23806817bb8a05b7268f86508b420606de5a46710d86a0b830632c24975d583a",
+      "zh_sha256": "9f25b6c3f2aa3453c89ecb3322ace06032468a7555c3badf69b6aa5eac590845",
+      "code_blocks": []
+    },
+    {
+      "anchor": "delete-an-api-key",
+      "en_sha256": "061777ad9fa734867a4b1abf701e8b2795043378088638e78f741e32ad47e8ee",
+      "zh_sha256": "c9c1551571bf7d7cc888c63054617c436c0eb291607b4f4b3ad466261e3d2028",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manage-your-personal-api-key",
+      "en_sha256": "fb7eeecc394bfc1e08466c8e93b34a0508c8f01c54ca1700943859ad476e4e68",
+      "zh_sha256": "1ca173b925e38c706230d68f96477a3dd88515d653ba9fc915cd02315175d689",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-personal-api-key",
+      "en_sha256": "6959f0340f56d617f5bc324435aeab6ca87d7a30d22d67ed954b02f088f1bb1e",
+      "zh_sha256": "b403a2b5e0f3f16a7ba6ba0a01216078edfdca5d9fa0d949344cd7946a766f45",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-personal-api-key-details",
+      "en_sha256": "c2d4f63d9a1dc9155b222ad7d182f8d1ce7fbe00561d0e41fcba001f957c9059",
+      "zh_sha256": "239ba636152fc57731de6879e25912ff0260e1d8274529d55eb2733d66ec6fab",
+      "code_blocks": []
+    },
+    {
+      "anchor": "reset-a-personal-api-key",
+      "en_sha256": "541b19fc65df7db11d877ed421ad2e76dad7f5f01de32887ff0d89f893895fda",
+      "zh_sha256": "9eb06147f3dbe7a7d6989425c1670cd6a744dc6220b2558fe7f540171322529e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "existing-customized-api-keys",
+      "en_sha256": "8d8512be2e53071ad7c0de6cbf9bc0f0c44d1e23e0c19f90f9e60056e269416a",
+      "zh_sha256": "98ecf121bee93e97d8fa1613f73e4544815d3d0ed196d544613d5606ff8f492a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "0221597ee292ba78e4aaa0781ff7920112ac8f154d86764ff75835a272b1c2ae",
+      "zh_sha256": "26aef60cd764267c9da4ef31641d98dbb481d0989090b362f8e907580d65c29b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "can-i-retrieve-a-key-secret-later",
+      "en_sha256": "33ddda0c9f05bf928adee05f3986867e9b67ffbcd964b8866ae3ce34ac8ce177",
+      "zh_sha256": "484eb4f3577aa83a49ed44f229f165db7d350dc2a8d7a9f925bc1fb4d3154708",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-happens-when-a-service-accounts-roles-change",
+      "en_sha256": "f6eb3096787715e9718db94d90e1f67b3cca15ed5fc6e8b703b2b2d48a423f19",
+      "zh_sha256": "9391bd4ca7a2dd137a6e4a9e064d8eeb36a0a10dcd08bb1e2e085e9291153e49",
+      "code_blocks": []
+    },
+    {
+      "anchor": "can-i-use-my-personal-api-key-in-production",
+      "en_sha256": "ec2b8c93e57b48f44136e8d1afdd3551548ad91c7c5a80bed47427400ddfa5f1",
+      "zh_sha256": "bf779f1a95407b5487df34aca906862f3e6ed5d57c0198ea533f69bdcb21be56",
+      "code_blocks": []
+    }
+  ]
+}
