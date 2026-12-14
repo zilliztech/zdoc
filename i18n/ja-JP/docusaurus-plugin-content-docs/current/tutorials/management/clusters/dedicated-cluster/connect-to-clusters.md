@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "アプリケーションでスキーマ管理、insert、upsert、delete、search、query、ハイブリッド検索を含む完全な コレクション API が必要な場合は、Dedicated クラスターエンドポイントを使用します。 | Cloud"
+description: "アプリケーションで、スキーマ管理、挿入、アップサート、削除、検索、クエリ、ハイブリッド検索を含む完全なコレクション API が必要な場合は、Dedicated クラスターのエンドポイントを使用します。 | Cloud"
 type: origin
 token: ZWwJwKjeDi7SJGkzUQ0c7XfBnqh
 sidebar_position: 2
@@ -21,11 +21,11 @@ import TabItem from '@theme/TabItem';
 
 # クラスターへの接続
 
-アプリケーションでスキーマ管理、insert、upsert、delete、search、query、ハイブリッド検索を含む完全な コレクション API が必要な場合は、Dedicated クラスターエンドポイントを使用します。
+アプリケーションで、スキーマ管理、挿入、アップサート、削除、検索、クエリ、ハイブリッド検索を含む完全なコレクション API が必要な場合は、Dedicated クラスターのエンドポイントを使用します。
 
 <Admonition type="info" title="Note">
 
-このページでは、Dedicated ベクトルデータベースへの接続方法を説明します。Free または Serverless クラスターに接続するには、[Free および Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用接続](./connect-for-lake-search) を参照してください。
+このページでは、Dedicated ベクトルデータベースに接続する方法を説明します。Free または Serverless クラスターに接続するには、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイント経由の Lake-Search については、[Connect for Search in Lake-Search](/docs/connect-for-lake-search) を参照してください。
 
 </Admonition>
 
@@ -33,33 +33,33 @@ import TabItem from '@theme/TabItem';
 
 | クラスタータイプ | エンドポイントパターン | 注記 |
 | --- | --- | --- |
-| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated クラスターは、ポート `19530` のリアルタイムサービスエンドポイントを使用します。 |
+| Dedicated | `https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530` | Dedicated クラスターは、ポート `19530` のリアルタイムサービングエンドポイントを使用します。 |
 
 ## 事前準備\{#before-you-begin}
 
-Dedicated クラスターに接続する前に、次の条件を満たしていることを確認してください。
+Dedicated クラスターに接続する前に、以下を確認してください。
 
-- Zilliz Cloud のアカウントを登録していること。詳細については、Zilliz Cloud への登録を参照してください。
+- Zilliz Cloud のアカウントを登録していること。詳細は、Zilliz Cloud への登録を参照してください。
 
 - Dedicated クラスターを作成していること。
 
-- ユースケースに合わせて Milvus SDK をインストールしていること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
+- ユースケースに合った Milvus SDK をインストールしていること。詳細は、[Install SDKs](/docs/install-sdks) を参照してください。
 
-- クラスターのパブリックエンドポイントを保有していること。
+- クラスターのパブリックエンドポイントを取得していること。
 
-- 認証トークンを保有していること。対象クラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報を使用できます。
+- 認証トークンを用意していること。ターゲットクラスターへのアクセス権を持つ API キー、または `username:password` 形式のクラスター認証情報を使用できます。
 
 クラスターのパブリックエンドポイントは、Zilliz Cloud コンソールから取得できます。対象クラスターの **クラスター Details** ページに移動します。**Connect** カードで、クラスターのパブリックエンドポイントをコピーします。
 
-本番アプリケーションでは、対象クラスターに必要なアクセス権を持つ [サービスアカウント](./manage-service-accounts) に関連付けられた API キーを使用してください。キーは、[API キー](./manage-api-keys) の説明に従って作成し、保存します。BYOC では、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用してください。
+本番アプリケーションでは、対象クラスターに必要なアクセス権を持つ [サービスアカウント](/docs/manage-service-accounts) に関連付けられた API キーを使用してください。[API Keys](/docs/manage-api-keys) の説明に従ってキーを作成して保存します。BYOC の場合は、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用します。
 
 <Admonition type="info" title="Note">
 
-SDK ではなく RESTful API を使用する場合、HTTP はリクエスト・レスポンス型の通信モデルに従うため、継続的な接続は確立されません。
+SDK の代わりに RESTful API を使用する場合、HTTP は要求と応答の通信モデルに従うため、継続的な接続は確立されません。
 
 </Admonition>
 
-## SDK のインストール\{#install-sdks}
+## SDK をインストールする\{#install-sdks}
 
 アプリケーションの言語に対応する SDK をインストールします。
 
@@ -67,9 +67,9 @@ SDK ではなく RESTful API を使用する場合、HTTP はリクエスト・�
 pip install pymilvus
 ```
 
-Java、Node.js、Go プロジェクトでは、以下の例を使用する前に、プロジェクトに対応する Milvus SDK をインストールしてください。
+Java、Node.js、Go プロジェクトでは、以下の例を使用する前に、対応する Milvus SDK をプロジェクトにインストールしてください。
 
-## Dedicated クラスターへの接続\{#connect-to-a-dedicated-cluster}
+## Dedicated クラスターに接続する\{#connect-to-a-dedicated-cluster}
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -201,7 +201,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-## 接続の確認\{#verify-the-connection}
+## 接続を確認する\{#verify-the-connection}
 
 SDK で接続した後、コレクションの一覧表示などの軽量な操作を実行します。
 
@@ -212,6 +212,6 @@ print(collections)
 
 ## 次のステップ\{#next-steps}
 
-接続したら、同じクライアントインスタンスを使用して、コレクションの作成、データの読み込み、および Dedicated クラスターに対するリアルタイムの検索またはクエリ操作を実行します。
+接続後は、同じクライアントインスタンスを使用して、Dedicated クラスターに対してコレクションの作成、データのロード、リアルタイムの検索またはクエリ操作を実行します。
 
-Free または Serverless ベクトルデータベースについては、[Free および Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイントを介した Lake-Search については、[Lake-Search での検索用接続](./connect-for-lake-search) を参照してください。
+Free または Serverless ベクトルデータベースについては、[Free & Serverless クラスター](./free-and-serverless-clusters) を参照してください。プロジェクトエンドポイント経由の Lake-Search については、[Connect for Search in Lake-Search](/docs/connect-for-lake-search) を参照してください。

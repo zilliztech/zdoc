@@ -4,7 +4,7 @@ slug: /faq-authentication
 sidebar_label: "FAQ: 認証"
 beta: FALSE
 notebook: FALSE
-description: "このトピックでは、Zilliz Cloud で認証を行う際に発生する可能性のある問題と、それに対応する解決策を示します。 | BYOC"
+description: "このトピックでは、Zilliz Cloud で ID を認証する際に発生する可能性のある問題と、対応する解決方法について説明します。 | BYOC"
 type: origin
 token: EV41wG08BiOWW8kbo9xcTGoPnKd
 sidebar_position: 10
@@ -14,7 +14,7 @@ displayed_sidebar: default
 
 # FAQ: 認証
 
-このトピックでは、Zilliz Cloud で認証を行う際に発生する可能性のある問題と、それに対応する解決策を示します。
+このトピックでは、Zilliz Cloud で ID を認証する際に発生する可能性のある問題と、対応する解決方法について説明します。
 
 ## 目次
 
@@ -26,12 +26,12 @@ displayed_sidebar: default
 
 
 
-BYOC デプロイでは、データプレーン RESTful API エンドポイントを呼び出す際の認証トークンとして、対象クラスターのユーザー名とパスワードをコロンで区切った `username:password` の形式を使用します。
+BYOC デプロイでは、データプレーン RESTful API エンドポイントを呼び出す際に、対象クラスターのユーザー名とパスワードをコロンで区切ったもの（例：`username:password`）を認証トークンとして使用します。
 
 ### Zilliz Cloud クラスターへの接続に使用するパスワードを忘れた場合はどうすればよいですか？\{#what-can-i-do-if-i-forget-the-password-used-to-connect-to-my-zilliz-cloud-cluster}
 
-パスワードを忘れた場合は、パスワードをリセットできます。ただし、デフォルトユーザーのパスワードを忘れた場合は、新しいパスワードで新しいユーザーを作成できます。詳細については、[クラスター Credentials (Console)](./cluster-credentials) および [クラスター Credentials (Console)](./cluster-credentials) を参照してください。
+パスワードを忘れた場合は、パスワードをリセットできます。ただし、デフォルトユーザーのパスワードを忘れた場合は、新しいパスワードを設定した新しいユーザーを作成できます。詳細については、[クラスター認証情報（コンソール）](/docs/byoc/cluster-credentials) および [クラスター認証情報（コンソール）](/docs/byoc/cluster-credentials) を参照してください。
 
 ### Zilliz Cloud コンソールからサインアウトされたのはなぜですか？\{#why-was-i-signed-out-of-the-zilliz-cloud-console}
 
-セキュリティのため、Zilliz Cloud コンソールのセッションは、6 時間操作がないと失効します。セッションが失効した場合は、再度サインインするとコンソールを引き続き使用できます。詳細については、[Console sessions](./email-accounts#console-session) を参照してください。
+セキュリティのため、Zilliz Cloud コンソールのセッションは 6 時間操作がない場合に期限切れになります。セッションの有効期限が切れた場合は、再度サインインしてコンソールの使用を続けてください。詳細については、[コンソールセッション](/docs/byoc/email-accounts) を参照してください。

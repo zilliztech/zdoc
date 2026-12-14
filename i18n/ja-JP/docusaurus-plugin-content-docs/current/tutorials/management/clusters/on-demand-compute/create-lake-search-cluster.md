@@ -36,13 +36,13 @@ Lake-Search は、Search in Lake-Search とクエリワークロード向けの�
 
 Lake-Search クラスターを作成する前に、以下の条件を満たしていることを確認してください。
 
-- 対象プロジェクトで **Project Admin** であること。ロールと権限の詳細については、[プラットフォームロールの管理](./manage-platform-roles#predefined-project-roles) を参照してください。
+- 対象プロジェクトで **Project Admin** であること。ロールと権限の詳細については、[プラットフォームロールの管理](/docs/manage-platform-roles) を参照してください。
 
 - Lake-Search を作成するプロジェクトの ID を保有していること。
 
 - プロジェクト内のリソースを管理する権限を持つ API キーを保有していること。
 
-- プロジェクトが Lake-Search と同じリージョンにあり、現在サポートされているリージョンが `aws-us-west-2` であること。
+- プロジェクトが Lake-Search と同じリージョンにあること。現在サポートされているリージョンは `aws-us-west-2` です。
 
 ## 制限事項\{#limitations}
 
@@ -132,6 +132,6 @@ curl --request POST \
 
 ## 次のステップ\{#next-steps}
 
-クラスターの作成後、Search in Lake-Search のプロジェクトエンドポイントに接続する際に、クラスター ID を使用します。詳細については、[Search in Lake-Search への接続](./connect-for-lake-search) を参照してください。
+クラスターの作成後、Search in Lake-Search のプロジェクトエンドポイントに接続する際に、クラスター ID を使用します。詳細については、[Search in Lake-Search への接続](/docs/connect-for-lake-search) を参照してください。
 
 Lake-Search の一覧表示、詳細確認、削除を行うには、[Lake-Search の管理](./manage-lake-search-clusters) を参照してください。

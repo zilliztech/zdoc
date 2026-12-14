@@ -602,5 +602,4 @@ curl --request DELETE \
 
 - Lake-Search クラスターを作成するには、[Lake-Search の作成](./create-lake-search-cluster) を参照してください。
 
-- プロジェクトエンドポイントを介して接続するには、[Lake-Search での検索のための接続](./connect-for-lake-search) を参照してください。
-
+- プロジェクトエンドポイント経由で接続するには、[Lake-Search で検索するための接続](/docs/connect-for-lake-search) を参照してください。

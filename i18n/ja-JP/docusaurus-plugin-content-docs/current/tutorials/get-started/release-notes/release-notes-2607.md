@@ -58,7 +58,7 @@ import Grid from '@site/src/components/Grid';
 
         - **IAM ベースの認可:** 長期的なクラウド認証情報を埋め込むことなく、IAM を通じてバケットアクセスを認可します。
 
-        詳細は、[Integrate with AWS S3](./integrate-with-aws-s3) および [External Volumes](./external-volume) を参照してください。
+        詳細は、[Integrate with AWS S3](./integrate-with-aws-s3) および [External Volumes](/docs/external-volume) を参照してください。
 
         ## BYOC がクラスターアクセス用の API Key をサポート\{#byoc-supports-api-key-for-cluster-access}
 
@@ -76,7 +76,7 @@ import Grid from '@site/src/components/Grid';
 
         Lake-Search は、AWS 上の Lake-Search データベースのストレージ容量を計測し、課金するようになりました。ストレージリクエストは、Lake-Search データベースと有料ボリュームの両方に対して課金され、コストの要因となるストレージリソースと操作をより明確に把握できます。
 
-        詳細は、[Lake-Search Cost](./lake-search-cost) および [ストレージリクエストコスト](./storage-request-cost) を参照してください。
+        詳細は、[Lake-Search Cost](/docs/lake-search-cost) および [ストレージリクエストコスト](/docs/storage-request-cost) を参照してください。
 
         ## RESTful API による Storage Integration の管理\{#manage-storage-integrations-through-restful-apis}
 
@@ -94,15 +94,15 @@ import Grid from '@site/src/components/Grid';
 
         - [クラスターユーザーの管理（SDK）](./cluster-users-sdk)
 
-        - [クラスターロールの管理（コンソール）](./cluster-roles)
+        - [クラスターロールの管理（コンソール）](/docs/cluster-roles)
 
-        - [クラスターロールの管理（SDK）](./cluster-roles-sdk)
+        - [クラスターロールの管理（SDK）](/docs/cluster-roles-sdk)
 
         ## 機能強化\{#enhancements}
 
         - **グローバルクラスター:** グローバルクラスターは、自動化ワークフロー向けに RESTful API と Terraform の両方をサポートするようになりました。
 
-        - **Search in Lake-Search の Azure 可用性拡大:** マネージドコレクションを使用する Search in Lake-Search が、Azure East US で利用できるようになりました。詳細は、[クラウドプロバイダーとリージョン](./cloud-providers-and-regions) および [Lake-Search](/docs/on-demand-cluster) を参照してください。
+        - **Search in Lake-Search の Azure 可用性拡大:** マネージドコレクションを使用する Search in Lake-Search が、Azure East US で利用できるようになりました。詳細は、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions) および [Lake-Search](/docs/on-demand-cluster) を参照してください。
 
         - **スケール上限の引き上げ:** 最大レプリカ数が 100 になり、Dedicated Query CU の上限が 2,048 になりました。詳細は、[Zilliz Cloud Limits](./limits) を参照してください。
 
