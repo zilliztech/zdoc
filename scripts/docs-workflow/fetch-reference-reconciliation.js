@@ -34,8 +34,8 @@ const LOCALIZATION_INPUT_INVENTORY_PATH = 'deploy/contracts/localization-inputs.
 function sidebarPublicationPaths(group) {
   const file = group === 'rest' ? 'restful' : group
   const manual = manualRegistry.find(candidate => candidate.id === group)
-  // English-only references (Terraform P0) publish no zh sidebar; listing one
-  // would put a non-existent path into the reconciliation commit.
+  // References whose manual declares no zh-CN publication list no zh sidebar;
+  // listing one would put a non-existent path into the reconciliation commit.
   const sites = ['en', ...(manual?.publications?.['zh-CN']?.enabled === true ? ['zh-CN'] : [])]
   return sites.map(site => `generated/${site}/sidebars/${file}.sidebar.js`)
 }
