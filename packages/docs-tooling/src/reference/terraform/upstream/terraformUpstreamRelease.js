@@ -63,19 +63,31 @@ function parseProviderTag(tag) {
     return null
 }
 
-async function listProviderTags(fetchImpl, {repository, token, maxPages = 5}) {
-    const pages = githubPages(fetchImpl, `${GITHUB_API}/repos/${repository}/tags?per_page=100`, token, {
+const TAGS_PAGE_SIZE = 100
+
+async function scanProviderTags(fetchImpl, {repository, token, maxPages = 10}) {
+    const pages = githubPages(fetchImpl, `${GITHUB_API}/repos/${repository}/tags?per_page=${TAGS_PAGE_SIZE}`, token, {
         pagination: 'link',
         maxPages,
         errorPrefix: 'TERRAFORM_UPSTREAM_GITHUB_API_FAILED',
     })
     const tags = []
+    let pageCount = 0
+    let lastPageLength = 0
     for await (const page of pages) {
+        pageCount += 1
+        lastPageLength = Array.isArray(page) ? page.length : 0
         for (const entry of page) {
             const parsed = parseProviderTag(entry?.name)
             if (parsed) tags.push({...parsed, commit: typeof entry.commit?.sha === 'string' ? entry.commit.sha : null})
         }
     }
+    const truncated = pageCount >= maxPages && lastPageLength >= TAGS_PAGE_SIZE
+    return {tags, truncated}
+}
+
+async function listProviderTags(fetchImpl, options) {
+    const {tags} = await scanProviderTags(fetchImpl, options)
     return tags
 }
 
@@ -107,4 +119,5 @@ module.exports = {
     loadTerraformUpstreamLock,
     parseProviderTag,
     releaseState,
+    scanProviderTags,
 }

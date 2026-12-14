@@ -2434,13 +2434,16 @@
         "packages/docs-tooling/src/reference/terraform/scripts/schema-projection.mjs",
         "scripts/terraform-upstream/**",
         "scripts/verify-terraform-schema-parity.mjs",
-        ".github/workflows/terraform-upstream-drift-watchdog.yml"
+        ".github/workflows/terraform-upstream-drift-watchdog.yml",
+        ".github/workflows/terraform-upstream-refresh.yml"
       ],
       "focusedTests": [
         "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRelease.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/upstream/verifyTerraformSkeleton.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRefresh.test.js",
         "node --test scripts/terraform-upstream/drift-watchdog.test.js",
-        "node --test scripts/terraform-upstream/watchdog-workflow.test.js"
+        "node --test scripts/terraform-upstream/dispatch-refresh.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/lane-contract.test.js"
       ],
       "harnesses": [],
       "gates": [
@@ -2449,7 +2452,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The Terraform upstream lane is the read-only release watchdog plus the pinned-schema extraction adapter (design 13 section 4 P1, design 14 section 2.3): tag resolution against the public provider repository, checksum-anchored release download, offline dev_overrides schema extraction, and the skeleton reproducibility gate. Changes here cannot silently drift the committed skeleton from its pin, and the lane registers in common/upstream/lanes.js only at P2 once the refresh workflow exists."
+      "reason": "The Terraform upstream lane rides the shared upstream loop (design 13 section 6 P2, design 14): daily release watchdog with auto-refresh dispatch, pinned-schema reproducibility gate, and reviewed draft-PR refresh workflow. Registered in common/upstream/lanes.js and enforced by lane-contract.test.js."
     }
   ]
 }

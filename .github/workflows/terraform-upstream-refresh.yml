@@ -1,0 +1,240 @@
+name: terraform upstream refresh
+
+# Reviewed pin bumps for the Terraform provider reference (design/13 §6 P2,
+# design/14 §3.4). The daily watchdog dispatches this workflow when a newer
+# stable release appears; a manual dispatch is the fallback. Either way it
+# turns the signal into one draft PR that moves the lock and the skeleton
+# baseline together, it opens no PR on its own beyond that dispatch, and the PR
+# never targets dev. The watchdog dispatch step rides the REST PAT; this
+# workflow delivers its PR with the built-in GITHUB_TOKEN so the PR author is
+# github-actions[bot], and dispatches the validation workflows explicitly
+# (a GITHUB_TOKEN-created PR never triggers pull_request workflows).
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'Lock source id to refresh (must be zillizcloud-provider)'
+        required: true
+        default: 'zillizcloud-provider'
+        type: string
+      release:
+        description: 'Stable release version to pin (x.y.z; empty = newest stable release)'
+        required: false
+        default: ''
+        type: string
+      base_ref:
+        description: 'Branch the refresh PR targets (only master is supported)'
+        required: true
+        default: 'master'
+        type: string
+      draft_pr:
+        description: 'Open the refresh PR as a draft for human review'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+# One refresh at a time for the single Terraform provider source.
+concurrency:
+  group: terraform-upstream-refresh-zillizcloud-provider
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      proceed: ${{ steps.single_flight.outputs.proceed }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: ${{ inputs.source }}
+    steps:
+      - name: Gate the single-flight refresh
+        id: single_flight
+        run: |
+          # The branch shape is the discriminator, matching the dispatch
+          # engine's branchShapeRegex: <prefix>/<source slug>-<7-40 hex>.
+          slug=$(echo "$SOURCE" | tr '[:upper:]' '[:lower:]')
+          open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json headRefName --jq '.[].headRefName')
+          matching=$(printf '%s\n' "$open_prs" | grep -E "^terraform-upstream-refresh/${slug}-[0-9a-f]{7,40}$" || true)
+          if [ -n "$matching" ]; then
+            echo "::notice::An open terraform-upstream-refresh PR already exists for ${SOURCE}; the next bump opens after it merges."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  refresh:
+    needs: gate
+    if: ${{ needs.gate.outputs.proceed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the refresh base
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.base_ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The terraform CLI is the extraction toolchain (design/13 D9): the
+      # watchdog and refresh lanes install it, the build chain never does.
+      - name: Set up Terraform CLI
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.15.8'
+          terraform_wrapper: false
+
+      - name: Validate dispatch inputs
+        env:
+          BASE_REF: ${{ inputs.base_ref }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          test "$BASE_REF" = 'master' || {
+            echo "base_ref must be 'master' (got '$BASE_REF')" >&2
+            exit 1
+          }
+          expected=$(node -p "require('./packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json').source.id")
+          test "$SOURCE" = "$expected" || {
+            echo "source must be '$expected' (got '$SOURCE')" >&2
+            exit 1
+          }
+
+      # Downloads the target stable release, verifies its SHA256SUMS + platform
+      # zip checksums, re-extracts the provider schema offline via
+      # dev_overrides, and only then rewrites the lock and skeleton baseline.
+      # A current pin is a no-op.
+      - name: Resolve and apply the pin bump
+        id: refresh
+        env:
+          TERRAFORM_UPSTREAM_GITHUB_TOKEN: ${{ secrets.TERRAFORM_UPSTREAM_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_INPUT: ${{ inputs.release }}
+        run: |
+          args=()
+          if [ -n "$RELEASE_INPUT" ]; then args+=(--release "$RELEASE_INPUT"); fi
+          node scripts/terraform-upstream/refresh.js --apply --platform linux_amd64 --out tmp/terraform-upstream-refresh "${args[@]}"
+          lock=packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json
+          skeleton=packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-skeleton.json
+          changed=false
+          pin=''
+          version=''
+          if ! git diff --quiet -- "$lock" "$skeleton"; then
+            changed=true
+            pin=$(node -p "require('./tmp/terraform-upstream-refresh/refresh-plan.json').to.commit")
+            version=$(node -p "require('./tmp/terraform-upstream-refresh/refresh-plan.json').to.version")
+          fi
+          {
+            echo "changed=$changed"
+            if [ "$changed" = 'true' ]; then
+              echo "pin=$pin"
+              echo "version=$version"
+            fi
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Run the terraform upstream suite
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        run: pnpm test:terraform-upstream
+
+      - name: Check whitespace
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        run: git diff --check
+
+      - name: Commit the pin bump
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        env:
+          VERSION: ${{ steps.refresh.outputs.version }}
+          PIN: ${{ steps.refresh.outputs.pin }}
+        run: |
+          test -n "$PIN" && test -n "$VERSION"
+          git config user.name 'zdoc terraform-upstream bot'
+          git config user.email 'bot@zilliz.com'
+          git add packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json \
+            packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-skeleton.json
+          git commit -m "chore(terraform-upstream): pin zillizcloud provider ${VERSION} @ $(echo "$PIN" | cut -c1-7)"
+
+      # Gate 10 (REST-lane pattern): create the branch and PR with the
+      # built-in GITHUB_TOKEN so the PR author is github-actions[bot]. A
+      # GITHUB_TOKEN-created PR never triggers pull_request workflows (the
+      # bot-PR phantom CI lesson), so the validation workflows are dispatched
+      # explicitly once the PR exists. The PAT is never read here.
+      - name: Open the refresh pull request
+        if: ${{ steps.refresh.outputs.changed == 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.refresh.outputs.version }}
+          PIN: ${{ steps.refresh.outputs.pin }}
+          DRAFT: ${{ inputs.draft_pr }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          set -euo pipefail
+          pin_short=$(echo "$PIN" | cut -c1-7)
+          slug=$(echo "$SOURCE" | tr '[:upper:]' '[:lower:]')
+          branch="terraform-upstream-refresh/${slug}-${pin_short}"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
+          gh label create terraform-upstream-refresh --color D4C5F9 --description 'Automated Terraform provider upstream pin bump' 2>/dev/null || true
+          draft_args=()
+          test "$DRAFT" = 'true' && draft_args+=(--draft)
+          gh pr create \
+            --base master \
+            --head "$branch" \
+            --title "chore(terraform-upstream): pin zillizcloud provider ${VERSION} @ ${pin_short}" \
+            --body-file tmp/terraform-upstream-refresh/refresh-plan.md \
+            --label 'terraform-upstream-refresh' \
+            "${draft_args[@]}"
+
+          # A bot-authored PR gets no native pull_request runs: dispatch the
+          # substantive validation plus both required master checks.
+          pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+          test -n "$pr_number" || {
+            echo "the refresh PR for ${branch} could not be queried back after creation" >&2
+            exit 1
+          }
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --out tmp/terraform-upstream-dispatch.json \
+            --execute
+          read -r head_sha base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+          gh workflow run localized-docs-validate.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$branch" \
+            -f pr_number="$pr_number" \
+            -f source_sha="$head_sha" \
+            -f base_sha="$base_sha"
+          echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
+
+      - name: Upload refresh evidence
+        if: ${{ always() && hashFiles('tmp/terraform-upstream-refresh/refresh-plan.json') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: terraform-upstream-refresh-${{ github.run_id }}
+          path: tmp/terraform-upstream-refresh
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Append the plan to the step summary
+        if: ${{ always() }}
+        run: |
+          test -f tmp/terraform-upstream-refresh/refresh-plan.md || {
+            echo '::notice::No refresh plan was produced; see the resolve step for the failure.'
+            exit 0
+          }
+          cat tmp/terraform-upstream-refresh/refresh-plan.md >> "$GITHUB_STEP_SUMMARY"
