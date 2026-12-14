@@ -47,7 +47,7 @@ External Collection 可用于湖检索型 Database 中。
 
 <NextChannel action="include">
 
-- 跨集群源：源为与目标**同项目、同地域**的另一 Serving 集群（**兼容 Milvus v3.0.x**）上的普通 Collection（不能是另一张外表）；目标为湖检索型数据库，经项目端点 + 查询集群访问。
+- 跨集群源：源为与目标**同项目、同地域**的另一 Serving 集群（**兼容 Milvus v3.0.x**）上的普通 Collection（不能是另一个 External Collection）；目标为湖检索型数据库，经项目端点 + 查询集群访问。
 
 - 跨集群源（`milvus://`）当前仅支持 SDK 与 RESTful API，控制台不支持此源类型。云厂商：**阿里云、腾讯云即将支持。**
 
@@ -715,7 +715,7 @@ Refresh 操作是异步操作，因此您需要通过轮询来监控其进度。
 
 对于以 `milvus://` 源创建的 Collection：
 
-refresh 的本质是将外部 Collection 重新绑定到本次请求传入的 `external_source` 并同步最新数据。省略 `external_source` 时将复用已持久化的源，refresh 同样会同步最新数据。
+refresh 的本质是将 External Collection 重新绑定到本次请求传入的 `external_source` 并同步最新数据。省略 `external_source` 时将复用已持久化的源，refresh 同样会同步最新数据。
 
 任务状态从 `RefreshInProgress` 变为 `RefreshCompleted` 或 `RefreshFailed`。若已有刷新任务进行中，新请求会被拒绝。Zilliz Cloud 上的 refresh 需等待索引构建完成，耗时随数据量增长——从秒级到小时级。
 

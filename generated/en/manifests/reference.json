@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "03c45b64b463111ac641b8caab047ba9a78f1215",
+  "sourceCommit": "92439f50011723b7f5257eedee6b17b12175ed43",
   "records": [
     {
       "manual": "cli",
@@ -2530,7 +2530,7 @@
     {
       "manual": "go",
       "sourcePath": "content/en/reference/api/go/go/go.md",
-      "sourceHash": "218599e17d7de91e389aeeb273df8b77460e10dc8c268b05010e9e52480962ee"
+      "sourceHash": "acca4d3f5b76bc37cd10acc4d831fdb43a5a5357a84fe9149d829f7b7179578d"
     },
     {
       "manual": "java",

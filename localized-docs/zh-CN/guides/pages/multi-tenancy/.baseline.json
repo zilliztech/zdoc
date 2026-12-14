@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "8645921d287ce522a02522417a94a348ef5bb982d3665f0bfad7a3922b57e69c",
+    "source_sha256": "0a7060a4096afa656d8f9c2cd8175a382566b8b93f229354979d5821b9ced88e",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-02T03:19:40.768Z"
+    "updated_at": "2026-12-14T03:17:08.971Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -53,7 +53,7 @@
     {
       "anchor": "partition-key-level-multi-tenancy",
       "en_sha256": "1cc257099f3097890ec4e7d670b5f80c605fa52de57b44c344b0a1ea8899acfb",
-      "zh_sha256": "94f83d3be811757354e94002dea9523d1fdcde50a0c53d3374ff3616f17cfb8e",
+      "zh_sha256": "e38a53a5161aba79a91bd47a871545cf5c4bef348f963f53a71d7ca856ac0ce8",
       "code_blocks": []
     },
     {

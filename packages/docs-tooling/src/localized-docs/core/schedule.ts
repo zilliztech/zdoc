@@ -268,6 +268,7 @@ export interface ScheduleRunSummary {
   }[]
   validation_dispatches: {
     page_id: string
+    workflow?: string
     pr_number: number
     source_sha: string
     base_sha: string
