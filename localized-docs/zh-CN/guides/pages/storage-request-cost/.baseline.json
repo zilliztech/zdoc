@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "storage-request-cost",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "storage-request-cost",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/storage-request-cost.json",
+    "file_sha256": "8d98b0cc7e8f989a3489cc143c38b6a48f30ee710ed413618e4a073dc49e2abb",
+    "channels": {
+      "current_sha256": "c0e0660ce0d31957f341b66d82f3ddba8cb70220126431d287acf8b1ecf7cbdd",
+      "next_sha256": "c0e0660ce0d31957f341b66d82f3ddba8cb70220126431d287acf8b1ecf7cbdd"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "bbec4b632f7bf98a58ccc0851574e8b1c9c35ba5a2aecdf2bc3119ab3f3e07fe",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:53.538Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "3597fc914eb245a589c5e43b73ba522ed25039fae0ef1eba053d33bf5e980e36",
+      "zh_sha256": "b9241cb98ca063c77990c04a5b8734db1d098c61de60b46df553b91d49626ee4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "sources-of-storage-request-cost",
+      "en_sha256": "c3db5263f63554f837b3fcc56cb6a262cf658ca2085fed32e141521ca69aae44",
+      "zh_sha256": "7b0a8ad0a515c4e6f4e0267b4c0ef3a823f872163380d9a14460b59fa3966825",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-calculation",
+      "en_sha256": "d2b9613b9feb57bb47549d38ce986d064622128ff04086afdd8ba43f665c2759",
+      "zh_sha256": "41436684adddd10830779498eaf3e1c750918c833d838174aa47a8769773429b",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "07c4ef13416f2b9a888d15eaabf4b238f905bb2964952642033c7cde00214ad0"
+        }
+      ]
+    },
+    {
+      "anchor": "example",
+      "en_sha256": "d22cb7066ee84f3698ad956b10fa3e637ec1631aca2ea5540a7f203055287820",
+      "zh_sha256": "e841561cb78ac1c067d299aafaf6cd431b71a26c7922f7e917fe89913ae433b0",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "update-billing-profile",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "update-billing-profile",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/billing-management/update-billing-profile.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/update-billing-profile.json",
+    "file_sha256": "4849f73cf4ee751750a8ff258ba857355fbf7906e18622d75dcc9188b0ebddec",
+    "channels": {
+      "current_sha256": "dcade5422b13efffcbeb1d2648b74384cf9eecb1701d14eab3d03e475c5186aa",
+      "next_sha256": "dcade5422b13efffcbeb1d2648b74384cf9eecb1701d14eab3d03e475c5186aa"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "ec527fc7563f57612a2b2136740926f26e65f160112a209fb4cbf5183d75f954",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:55.627Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "6eb00d0065d57dc566daa382a5cc533cc3b4d245642e5b45c1e8af78b8f286f7",
+      "zh_sha256": "f94dc72a281c0feab6514f1e0ccfbd5322eb22f3ba9c173379d42717ba406765",
+      "code_blocks": []
+    },
+    {
+      "anchor": "update-billing-profile",
+      "en_sha256": "b5dfbcbf5bd8fef14cd4ee87f98701db2cd9ca02470e3ac4d4e548a0932658c7",
+      "zh_sha256": "46adf0259dce0f675d8d0174cfa18974a92e4ebe402b685953f88ef6d5920085",
+      "code_blocks": []
+    },
+    {
+      "anchor": "after-you-update-the-billing-profile",
+      "en_sha256": "6522805cad413ad3d5bf5a08347ee6b910dc04656c4c1a50c8e7a3a4762bb2db",
+      "zh_sha256": "53fd1d5a80de8a84061e9ebb0db33bdcff05cf24ea3d61a330e708104976e763",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: monitor-billing-alerts
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/billing-management/monitor-billing-alerts

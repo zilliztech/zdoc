@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "page_id": "monitor-billing-alerts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "monitor-billing-alerts",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/billing-management/monitor-billing-alerts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/monitor-billing-alerts.json",
+    "file_sha256": "3c1f3042a94b26a7489138a536bc26f5cf705164ce41130568ab4df85d1b9c4c",
+    "channels": {
+      "current_sha256": "967c0a4bfa9be0a14dd02558de7cc40beb51d2fa29489c1b395c1ef7bcc4eb57",
+      "next_sha256": "967c0a4bfa9be0a14dd02558de7cc40beb51d2fa29489c1b395c1ef7bcc4eb57"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "007ae10a10eafa4c8555b64d2404deecf02b898694bf6e5ec66c667d3d8945a9",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:58.378Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a25e86634b74239906feaadc9e2b671467c95ad0db682b25d7290c3e5b24b131",
+      "zh_sha256": "ec976b0996e1b4e6bd2f330934550336d35ab49cdfe675f28afd1e4ca66b1ad8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "billing-alert-metrics",
+      "en_sha256": "168ee659f698f66cd57e85c5785bf6fead14433b55d925a324ed4424548d5396",
+      "zh_sha256": "0a99241b60c2863ce0c5d609c4a1b3f796f5f5d4011d7b5213b8e2d7ee9e4062",
+      "code_blocks": []
+    },
+    {
+      "anchor": "recommended-alerts",
+      "en_sha256": "9a1b55e0081b28cbdb06ce654c1d634bb97ac9905522c57a93fc2e30749c69a6",
+      "zh_sha256": "d4c9bb51983e26264927c5e76ade5d09c470db77d9414343caa3cc645828e5c9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "best-practices",
+      "en_sha256": "98c9c35107bbf3d54fe25e515a0b16d55adeefc3ad3ae5b2a186f984f66e3365",
+      "zh_sha256": "70d8fd5a0d656195e7a3004166ae7d59b1b566ecbb2adf614dfc6ad7789efbc6",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "page_id": "cost-optimization",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "cost-optimization",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/cost-management/cost-optimization.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/cost-optimization.json",
+    "file_sha256": "018d4aebc46edcdbc21cf52e4da17e4a57219f22fda832ca2e29902191b504c2",
+    "channels": {
+      "current_sha256": "b7e65b61f63442563e83f92cd5f0be5a9b557c3d236cdea6baaa65c27688a6fd",
+      "next_sha256": "b7e65b61f63442563e83f92cd5f0be5a9b557c3d236cdea6baaa65c27688a6fd"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "7c44d7fd63261084c93a684047853e7345c7e32569820dfe7dbf291cadf6f8cf",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:50.107Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "8470f3f2b98d88486582324dbf133d435713e6c7615aa552ddc26aad41dff80d",
+      "zh_sha256": "5300a92e03f0d6ed48645fe80f929cc8756db0f81272fd077f414cc5c877c37f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-your-bill",
+      "en_sha256": "58e2aaa5e65145d4a9389cddadde91df26f0ee8a7911a02e780ddce8cd0ed05d",
+      "zh_sha256": "e658298b22c00a4f9ae03f6fb4eab90407ad46de78b1a8836faad9f2a53b3663",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-the-right-deployment-mode",
+      "en_sha256": "4fa40e9ef0b420760a26ef5af296f2ca3764e6f666be6ed3609155514bab698c",
+      "zh_sha256": "a31ed82d713233e72fd690d411801893e5edc404c9ac5313ad4f754a9c1c0583",
+      "code_blocks": []
+    },
+    {
+      "anchor": "deployment-methods-at-a-glance",
+      "en_sha256": "55a8bf2a99239fd8afcbd04cca387932702d54382319db1d848452eba0ed0051",
+      "zh_sha256": "9aee1ca911fb3517a414e936611835cd029dee3769072383c2a12d6a56c4d677",
+      "code_blocks": []
+    },
+    {
+      "anchor": "selection-decision-tree",
+      "en_sha256": "d99016c7e5a2345697d2504d8d76de1d1c1fe7f786816e976a5a465bddecabae",
+      "zh_sha256": "27f31c997c54d43a3fa0d5ebe72c36f9550c48421cb5b1720519050f9f0916af",
+      "code_blocks": []
+    },
+    {
+      "anchor": "recommendation-capacity-optimized-the-best-fit-for-most-scenarios",
+      "en_sha256": "1f1935ce78545a6b258ee293665b6f89f939ef51e3750996d03573d32b8a2f6f",
+      "zh_sha256": "952d922bbe8d6c277f90c77c1e6bdaf06802e8648ca681640bc25da5b19ce1dd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "common-pitfalls",
+      "en_sha256": "cd7afc6fae581ce3706b37f8b995901095fbfe7e353b949e5b146b2348984def",
+      "zh_sha256": "7e4b0faa7f213f3e2b19ed308ef549fecbf255ba0b5e685e0f7628aef40c640e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index-and-storage-optimization",
+      "en_sha256": "c1e790b1d189b5d39f81ba5cc1bd65ef9e96874ac53a5e55a30f415d0bc5ba21",
+      "zh_sha256": "1fdd33887fc0f7a9b72c952ab95adb4ad9353e68c218b31d8149639a9afbb686",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index-build-level-capacity-vs-recall",
+      "en_sha256": "a19db094f879c7c0b94fe4b4bd8b4d3563deb5c20f7c370a721c5d3c0729e2c7",
+      "zh_sha256": "eb95ff660400658340e7cc0d402455f67719f70a4610fd10d042b89d14c1a092",
+      "code_blocks": []
+    },
+    {
+      "anchor": "search-level-performance-vs-cost",
+      "en_sha256": "e91b2886adcb203b3924d6754f85ff7bc3d4591fa5e9737d3eadf3ec883a3c3a",
+      "zh_sha256": "69ea4546863de313b4b7eb807555e3dfb0243d5970ac3bf3f254cd080ee655f4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "mmap-configuration-balancing-memory-and-disk",
+      "en_sha256": "416b0775cbe996797eda041fe5d5dfb4e4026113d25149efa63a12e6e890c741",
+      "zh_sha256": "40d953db80915a8beba322e84d48ada00b7c2e749551b2b395e5059bbee136d7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "query-optimization",
+      "en_sha256": "eee528bc52645a7f58d9b1a2cc4951e7efdc14fea6ad0f781e9aa543331245f6",
+      "zh_sha256": "d0c0d57c716bd702773b193163cd500000a1c055ad6bc5d266bdf114d442934a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index-scalar-fields",
+      "en_sha256": "036a07ac6f372c608475aef20b477d392f499b731137e57659c7d656f4d668d6",
+      "zh_sha256": "285d99a83e72a0115b7f3484ce78445168f9590e5298bb1301c1b3babfb37960",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "405a40133f085dbd90f4db54b57bdebc7ebc5294f768ced27f7a1eb42ed79095"
+        }
+      ]
+    },
+    {
+      "anchor": "select-appropriate-topk",
+      "en_sha256": "43d565353feae20441ce1dae6d975c09ae3f6be04bc3486b47ef58b076c61ceb",
+      "zh_sha256": "6417143d3dc041f34b029586e891f629ab3e8df0cdfb8e824faeea721ff215e2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "refine-output-fields",
+      "en_sha256": "73d199e6a2784514a333aa79c0505eb973d37c3d79edb7665d2b2b9438a52da8",
+      "zh_sha256": "8c41553a77be49b62b818b021b05a89f685b8b6b317ca08d02afd2a8896f46cb",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "4fd00ecd4616f20f592542b5abeb3a25c99b2451ae8f027bf02b31a006b7b17c"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "732cbd85ea9932572e0cc83ef57963a6cba884ea07b15129528d1846ceb112e2"
+        }
+      ]
+    },
+    {
+      "anchor": "utilize-partition-keys",
+      "en_sha256": "273714df5da7e870b51e081deb8bea1d63cad7361ad8286d0eff14357061462f",
+      "zh_sha256": "43f06fe8f60071e2d7d7b83862a27013a9ffee4fd55366f3aefb869267ca8768",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "12bd6eff8a15c5a80a9ef8083c614fb90cf61ac1f0a0411764695ada72e4cfac"
+        }
+      ]
+    },
+    {
+      "anchor": "elastic-scaling",
+      "en_sha256": "0c903c45e3b49c4700828da05707bff2fb95d6d591bde0a5aee06cd9335c6485",
+      "zh_sha256": "3172489822d1cca39b71f099b2183cbf4afbc95aa8081aee78e0cd86c0ff6475",
+      "code_blocks": []
+    },
+    {
+      "anchor": "dynamic-scaling",
+      "en_sha256": "fcff11876b15054676bd3f35bd64e05e238cd9954607ce6b859255ad4048366f",
+      "zh_sha256": "2722e97a5bcc31e0cec3aee0608e3e1dbfb14cc550ec70c7e7599e6073b600bc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "scheduled-scaling",
+      "en_sha256": "cbda51ae08e011afb6af40d56ed47ca28d18b8da838964c2fdbf14402e234dcd",
+      "zh_sha256": "93201be707213a9f3512cdaa8a91f48f409ddacc847743818070a51f46d4c8de",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manual-scaling",
+      "en_sha256": "371032b7244204eff2346875ffffb5dc150a14cfa74e4dbf25ad5595adc951f5",
+      "zh_sha256": "aa0f370e76768fbc460a7a050d28e28589ce3f76642722f2e482e97344b4b57b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "scaling-constraints",
+      "en_sha256": "d6a16397fae41929cd71ab4a944aca3e0689074219f82abd9e54e90da475c508",
+      "zh_sha256": "ea7084106ce2756aaeafeb0cc3143722dfba7da50bf054eca86dea78ce979e12",
+      "code_blocks": []
+    },
+    {
+      "anchor": "get-more-credits-and-discounts",
+      "en_sha256": "3cb84c89953a7c469510b6d52d715d76703b70b950cc52887354951b7069cf58",
+      "zh_sha256": "fe7f46cbe7d29a857350339fea6746ee2fc8286a0b51b90312ce8035112bbe98",
+      "code_blocks": []
+    },
+    {
+      "anchor": "credits",
+      "en_sha256": "9ec32e690aa80df683ad2796aac09ebb488a72f8aff200d29d278c9a5c1b029f",
+      "zh_sha256": "892f5a981258edba49015174703c802e58819ab050ea5b2549b2fbe455f40293",
+      "code_blocks": []
+    },
+    {
+      "anchor": "dedicated-programs",
+      "en_sha256": "90db8250d49a8213b7d351fda4d888ae4897d160e62fc738d7036cbb81e595e4",
+      "zh_sha256": "5ea820261e339f1df76129a86c9713dfa339a46775090fa661bf8176ee8ec5ce",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enterprise-customers",
+      "en_sha256": "c0d5119f161733e90dd667cbd193b403ecd3c09ca4e63bdd35ef646155e5c704",
+      "zh_sha256": "dcd66114d53dd44bd61d4295e8da440acc342242c27ed806e692177d7fa08009",
+      "code_blocks": []
+    },
+    {
+      "anchor": "monitor-usage-page",
+      "en_sha256": "674fdd95b1c69a794bb2659cea93d25b23f772e4ae2676a66884acc409a90ea4",
+      "zh_sha256": "b231ac85ae27d41584fc0f45fb3b558bb0be574b7f079d0170f500221a2fd7ad",
+      "code_blocks": []
+    },
+    {
+      "anchor": "visualized-cost-analysis",
+      "en_sha256": "8caaf52e6a958b194960135c65b2367ecdf5a9c8c5397e85d41a577fd809efa9",
+      "zh_sha256": "2408fa67d2adeb7212e9c8816f092f404f5e3f375e20c2134ef1e9b2d97e3ffc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "restful-api",
+      "en_sha256": "e9acd3723a71819f7061df8f25248ec87dd93fecf3effdba39c20a331b61c475",
+      "zh_sha256": "a8ad5d8245640f69f5840075553a84dd4dc7eee9376247b2c7096fd5d44e5d65",
+      "code_blocks": []
+    },
+    {
+      "anchor": "usage-alerts",
+      "en_sha256": "f790f7239d845d2bae74dfd2e26e7c1be8d2c8d240c46d81a5ed530f7fa104c3",
+      "zh_sha256": "e85201b31c370d1e6e6abdcca5b042973dc161941849a24bbd3ac5f54c94c847",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-optimization-checklist",
+      "en_sha256": "630e35cae29ffd15ec327413f694026b81da04567b23e70b4720793077e0d067",
+      "zh_sha256": "cfaacc8698904f2bda7ef60c5574f64d6ccc888b0526951e6889cea1ced10d89",
+      "code_blocks": []
+    },
+    {
+      "anchor": "summary",
+      "en_sha256": "14a52feecb7bffea6e8291494e4382fe40335c032354f9bb8091e32117a890ed",
+      "zh_sha256": "7b08aa46ae25102abeffae904985f4beb669aba87d56559a04c6f840bf62bb24",
+      "code_blocks": []
+    }
+  ]
+}
