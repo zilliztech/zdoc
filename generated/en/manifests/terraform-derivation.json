@@ -69,6 +69,7 @@
     "examples/resources/zillizcloud_user.tf": "d8db7b68a5650cbf8fe9d45e64be18cc68ee6f7f28f77cccfdb0b3ec6c4544b0",
     "examples/resources/zillizcloud_user_role.tf": "1c74ce0c2d99137b6740b776c00d15f03e0fb7caa03434c5dffc066781f4900c",
     "examples/resources/zillizcloud_volume.tf": "a7d7e13d386f7e7bf5c5c6267ce37f533c2bd2a31d3f303cb13d04352d251c15",
+    "i18n/zh-CN.json": "687c88167f5247440bba7aac32ebba5f832d179294a6e57b244fbaee55d3c732",
     "provider.json": "e2085dcc04b1c2c1a18e9b654afc0ad57f1147ec5d64bca7fd415ed19f167f5c",
     "resources/zillizcloud_alias.json": "7fb1749a3231a869bf9a3bbadb8bcecabc9d4528411bfd0efcb8ff68b111937a",
     "resources/zillizcloud_backup_policy.json": "5ee8eed2fffbb8af3d11b9ad02e00ac29457b3e0d5184c60b2f4c822792cf8ff",
@@ -94,8 +95,8 @@
     "resources/zillizcloud_user_role.json": "a6a6932c78c0c1f958fcc4dc9ecdb722b39f664da80cca10608b8f3adba35370",
     "resources/zillizcloud_volume.json": "ed9c474fab9446b053e7cfd71260c9cdb77a44958e91c361e12b06bdf6e29423"
   },
-  "generatedAt": "2026-12-14T06:39:24.888Z",
+  "generatedAt": "2026-12-14T10:06:45.568Z",
   "locale": "en",
   "schemaVersion": 1,
-  "toolingSha": "bf45b642eef5a196075ea38fc7c85e8e7218f906"
+  "toolingSha": "c85d2d4d84857b89845a83d797a77ba8e8c1dd9c"
 }

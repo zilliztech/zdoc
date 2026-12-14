@@ -1,0 +1,10 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/migrations/migrate-between-clusters/zero-downtime-migration
+metadata:
+  beta: ON REQUEST
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "XDoSwZodyigAEVkjkWfc9nsfnCg"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"

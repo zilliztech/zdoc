@@ -18,6 +18,7 @@ const sidebars = {
   cliSidebar: loadPublishedSidebar("cli", () => tryRequire('../../../../../generated/zh-CN/sidebars/cli.sidebar'), require.resolve('../../../../../sidebar-overrides/zh-CN/cli.json')),
   rustSidebar: loadPublishedSidebar("rust", () => tryRequire('../../../../../generated/zh-CN/sidebars/rust.sidebar'), require.resolve('../../../../../sidebar-overrides/zh-CN/rust.json')),
   restfulSidebar: loadPublishedSidebar("restful", () => tryRequire('../../../../../generated/zh-CN/sidebars/restful.sidebar'), require.resolve('../../../../../sidebar-overrides/zh-CN/restful.json')),
+  terraformSidebar: loadPublishedSidebar("terraform", () => tryRequire('../../../../../generated/zh-CN/sidebars/terraform.sidebar'), require.resolve('../../../../../sidebar-overrides/zh-CN/terraform.json')),
 } satisfies SidebarsConfig;
 
 export default sidebars;

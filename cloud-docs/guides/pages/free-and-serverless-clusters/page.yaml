@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/clusters/free-and-serverless-clusters
+  - manual: guides-byoc
+    path: tutorials/management/clusters/free-and-serverless-clusters
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "EO58wVRLpiTBXQkceRjccN28nrh"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"

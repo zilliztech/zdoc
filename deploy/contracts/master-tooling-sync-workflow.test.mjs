@@ -133,6 +133,7 @@ test('the ownership contract covers every generated publication root and keeps r
     'content/en/reference/terraform',
     'content/zh-CN/reference/api/restful/restful',
     'content/zh-CN/reference/cli/cli',
+    'content/zh-CN/reference/terraform',
     'deploy/contracts/localization-inputs.inventory.json',
     'generated/en/manifests/cli-derivation.json',
     'generated/en/manifests/reference.json',
@@ -146,8 +147,10 @@ test('the ownership contract covers every generated publication root and keeps r
     'generated/zh-CN/manifests/cli-derivation.json',
     'generated/zh-CN/manifests/reference-translations.json',
     'generated/zh-CN/manifests/rest-derivation.json',
+    'generated/zh-CN/manifests/terraform-derivation.json',
     'generated/zh-CN/sidebars/cli.sidebar.js',
     'generated/zh-CN/sidebars/restful.sidebar.js',
+    'generated/zh-CN/sidebars/terraform.sidebar.js',
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful',
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli',
   ]);

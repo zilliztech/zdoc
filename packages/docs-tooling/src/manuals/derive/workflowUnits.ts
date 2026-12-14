@@ -47,6 +47,7 @@ export const FETCH_BUSINESS_ORDER = Object.freeze([
   ...sdkGroupIds().map((id) => `source/${id}`),
   'source/rest-zh-CN',
   'source/cli-zh-CN',
+  'source/terraform-zh-CN',
   'source/guides-en', 'source/guides-zh-CN',
 ]) as readonly string[];
 
@@ -54,8 +55,9 @@ export function sdkGroupIds(): readonly string[] {
   return Object.freeze(referenceManuals().map((manual) => manual.id));
 }
 
-// Non-REST reference manuals (SDKs and CLI) whose zh-CN-reference translations
-// use SDK/CLI completeness receipts rather than spec-generated REST receipts.
+// Non-REST localized reference manuals (SDKs, CLI, Terraform) whose
+// zh-CN-reference reconciliation uses SDK/CLI completeness receipts rather
+// than spec-generated REST receipts.
 export function sdkCliGroupIds(): readonly string[] {
   return Object.freeze(
     referenceManuals()
@@ -88,6 +90,7 @@ export function fetchUnitDefinitions(): readonly FetchUnitDefinition[] {
     ...sdk,
     {unitKey: 'source/rest-zh-CN', producerJob: 'publish_rest_zh-CN', site: 'zh-CN' as SiteId, group: 'rest', translationSourceGroup: null, commitMessage: 'docs(rest): publish REST reference'},
     {unitKey: 'source/cli-zh-CN', producerJob: 'publish_cli_zh-CN', site: 'zh-CN' as SiteId, group: 'cli', translationSourceGroup: null, commitMessage: 'docs(cli): publish CLI reference'},
+    {unitKey: 'source/terraform-zh-CN', producerJob: 'publish_terraform_zh-CN', site: 'zh-CN' as SiteId, group: 'terraform', translationSourceGroup: null, commitMessage: 'docs(terraform): publish Terraform reference'},
     {unitKey: 'source/guides-en', producerJob: 'produce_guides', site: 'en' as SiteId, group: 'guides', translationSourceGroup: 'guides', commitMessage: 'docs(guides): publish fetched content'},
     {unitKey: 'source/guides-zh-CN', producerJob: 'produce_zh_guides', site: 'zh-CN' as SiteId, group: 'guides', translationSourceGroup: null, commitMessage: 'docs(guides): publish fetched content'},
   ];
@@ -181,12 +184,13 @@ export function referenceSidebarsByGroup(): Readonly<Record<string, readonly str
 }
 
 // Stable translation unit order matching the committed Translation
-// publication selection. REST units are intentionally absent for both
-// ja-JP and zh-CN-reference (the REST reference is spec-generated).
+// publication selection. REST, CLI, and Terraform units are intentionally
+// absent for both ja-JP and zh-CN-reference (spec-generated references; the
+// generic Translation chain never selects them — see selection.js).
 export const TRANSLATION_UNIT_ORDER = Object.freeze([
   'translation/ja-JP/guides',
   ...sdkGroupIds().flatMap((id) => {
-    if (id === 'rest' || id === 'cli') return [];
+    if (id === 'rest' || id === 'cli' || id === 'terraform') return [];
     const sites = manualSites(referenceManual(id));
     return [
       ...(sites.includes('ja-JP') ? [`translation/ja-JP/${id}`] : []),
