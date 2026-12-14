@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "scalar-index-overview",
-    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
+    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/scalar-index-overview.mdx",
     "manifest_path": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json",
-    "file_sha256": "9f38bc7c7ada1e055d0737762d1bba1584032a046f9776f6477ffb022315cd20",
+    "file_sha256": "4bd3cb0337c6aabd6b7392ca5ce292d89d3aa78e10d1a55a093f24de0ff11404",
     "channels": {
-      "current_sha256": "723435be636eaa01ee6cacd8e3bf4655779ba26c28b7a39374f28edb5fbebc6c",
-      "next_sha256": "723435be636eaa01ee6cacd8e3bf4655779ba26c28b7a39374f28edb5fbebc6c"
+      "current_sha256": "9d5653f9636e68ff7c26b0a99687931074a6cbced0e75d82957d2bf965164932",
+      "next_sha256": "3f0e74fa1311631b62e8fdb8db7cbbcc25687c35b1569f2f7aa2f4188d0f9b47"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "66f2961de0d5a179c3f23b5f88f5e4d415b739a8e01dffca900c78a60a17d813",
+    "source_sha256": "9eb44f366c7f02cb832a11076b3b6bd24d5663ae11d5231acd251684b266b22b",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-08T00:11:38.203Z"
+    "updated_at": "2026-12-14T00:14:47.356Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,14 +28,14 @@
     },
     {
       "anchor": "index-types",
-      "en_sha256": "efbac978b7b5eddd913b3e7c763ddc8bb38e717ee3db539df1be8df35fe76c06",
-      "zh_sha256": "fada85c0d20a5591971920dbb579f11a1c879847b57b7b369ab76fe38f1a04df",
+      "en_sha256": "4ad2708ff88cc4ee712de204bdffe0bd1a9aae6de10faa1a02ab52ee0124d1a9",
+      "zh_sha256": "ab5ad5b8e0f2bb83c230ce0b64985e1e1288717b5dc140b19758fb160b027808",
       "code_blocks": []
     },
     {
       "anchor": "supported-field-types",
-      "en_sha256": "4760fee8f412d52bfd7e3566b4ac0c5748480f7bd882457e114d1242d4e056ab",
-      "zh_sha256": "0c0ec31cf29b4ad0571fb20a6d6aee53ed0406ad752e3df0f929817dd4d1cb47",
+      "en_sha256": "10422efa063966511317adc7e1a1e9a25e9da955c2c83ad466aa8be16a4404a0",
+      "zh_sha256": "eeda096b1340551334c082ffc6d1bf601e47c7a64619cb19f49eb27db7b4ac17",
       "code_blocks": []
     },
     {
