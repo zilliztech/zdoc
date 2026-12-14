@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/development/search-and-query/tune-recall-rate
+  - manual: guides-byoc
+    path: tutorials/development/search-and-query/tune-recall-rate
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "Fz9swr5WwixkH8kKHircWCejnye"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"
