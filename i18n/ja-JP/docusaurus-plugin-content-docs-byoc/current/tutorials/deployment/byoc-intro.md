@@ -1,22 +1,22 @@
 ---
 title: "BYOC の概要 | BYOC"
 slug: /byoc-intro
-sidebar_label: "BYOC の概要"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Bring Your Own Cloud (BYOC) は、Zilliz Cloud のインフラストラクチャを使用する代わりに、組織が自社のクラウドアカウントでアプリケーションとデータをホストするためのデプロイメントオプションです。このソリューションは、データに対する完全な管理主権を維持する必要がある、特定のセキュリティ要件や規制コンプライアンス要件を持つ組織に最適です。 | BYOC"
 type: origin
-token: RZqzw4UPkiikHOkdoa4chGDgnWX
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-byoc-intro
+sidebar_label: "BYOC の概要"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/byoc-intro/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # BYOC の概要
 
@@ -52,7 +52,7 @@ Zilliz BYOC は、以下の利点により運用オーバーヘッドを排除�
 
 ## 仕組み\{#how-it-works}
 
-BYOC では、Milvus を、アップグレードワークフロー、リソーススケジューラ、Open API サービス、Web コンソールなどの Zilliz 管理バックエンドサービスとともに、お客様のクラウド環境内、通常はお客様自身の Virtual Private Cloud (VPC) 内にデプロイします。この構成により、データはお客様自身のインフラストラクチャ内で保存および処理されます。 
+BYOC では、アップグレードワークフロー、リソーススケジューラー、Open API サービス、Web コンソールなど、Zilliz が管理するバックエンドサービスとともに、Milvus をお客様のクラウド環境内、通常はお客様の Virtual Private Cloud（VPC）内にデプロイします。この構成により、データはお客様のインフラストラクチャ内で保存および処理されます。
 
 Zilliz BYOC は、多様なエンタープライズガバナンス要件に対応するために 2 つのデプロイメントモードを実装しており、それは次のとおりです。
 
@@ -66,7 +66,7 @@ Zilliz BYOC は、多様なエンタープライズガバナンス要件に対�
 
 ![PCAOw33vKhCLHubzOiCciDDMnGg](https://zdoc-images.s3.us-west-2.amazonaws.com/PCAOw33vKhCLHubzOiCciDDMnGg.png)
 
-上記のアーキテクチャに従って、Zilliz Cloud がお客様に代わって EKS クラスターを起動し、Milvus Operator、Import/Backup ツール、Grafana と Prometheus を含む monitoring stack、Milvus インスタンスなどの必要なコンポーネントをデプロイするために、VPC、S3 バケット、および最小限の権限を提供する必要があります。 
+前述のアーキテクチャに従い、Zilliz Cloud がお客様に代わって EKS クラスターを起動し、Milvus Operator、Import/Backup ツール、Grafana と Prometheus を含む monitoring stack、および Milvus インスタンスなどの必要なコンポーネントをデプロイするための、VPC、S3 バケット、および最小限の権限を提供する必要があります。
 
 monitoring stack は Zilliz Cloud control plane を介するのではなく、お客様の BYOC インフラストラクチャ内にローカル統合される点に注意してください。監視統合を有効化および設定するには、[Zilliz Technical Support](https://support.zilliz.com/hc/en-us) にお問い合わせください。
 
@@ -98,7 +98,7 @@ Zilliz Cloud は、包括的な暗号化と厳格なアクセス制御により�
 
 - **内部トラフィック**: クラスターのセキュリティグループ内での完全な TCP/UDP 通信。
 
-- **外部トラフィック**: ポート 443 上の暗号化されたアウトバウンド専用 TCP 接続により、以下を実現します。 
+- **外部トラフィック**: ポート 443 上の暗号化されたアウトバウンド専用 TCP 接続により、次のことが可能になります。
 
     - Zilliz control plane への接続。
 

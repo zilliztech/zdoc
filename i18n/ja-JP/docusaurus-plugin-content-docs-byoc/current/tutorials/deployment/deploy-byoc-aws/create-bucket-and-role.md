@@ -1,25 +1,23 @@
 ---
 title: "S3 バケットと IAM ロールの作成 | BYOC"
 slug: /create-bucket-and-role
-sidebar_label: "S3 バケットと IAM ロールの作成"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、適切な権限を持つ Bring-Your-Own-Cloud (BYOC) プロジェクトのルートストレージを作成および設定する手順について説明します。 | BYOC"
 type: origin
-token: Lv1Pw8lORiaX44kjGL0cNnpPnub
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-bucket-and-role
+sidebar_label: "S3 バケットと IAM ロールの作成"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-bucket-and-role/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # S3 バケットと IAM ロールの作成

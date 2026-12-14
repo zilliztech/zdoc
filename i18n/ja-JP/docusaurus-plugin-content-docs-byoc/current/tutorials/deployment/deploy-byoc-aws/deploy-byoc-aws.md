@@ -1,24 +1,24 @@
 ---
 title: "AWS に BYOC をデプロイする | BYOC"
 slug: /deploy-byoc-aws
-sidebar_label: "AWS に BYOC をデプロイする"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud コンソールとカスタム AWS 設定を使用して、AWS Virtual Private Cloud (VPC) 内に完全マネージドの Bring-Your-Own-Cloud (BYOC) データプレーンを手動で作成する方法について説明します。 | BYOC"
 type: origin
-token: DsqzwjegpiYSdtk1k75c1zXsnZc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-deploy-byoc-aws
+sidebar_label: "AWS に BYOC をデプロイする"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/deploy-byoc-aws/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
+import DocCardList from '@theme/DocCardList';
 
 # AWS に BYOC をデプロイする
 
@@ -28,7 +28,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - Zilliz BYOC は現在 **General Availability** で提供されています。アクセス方法および実装の詳細については、[Zilliz Cloud sales](https://zilliz.com/contact-sales) にお問い合わせください。
 
-- このガイドでは、AWS コンソール上で必要なリソースを段階的に作成する方法を示します。Terraform スクリプトを使用してインフラストラクチャをプロビジョニングする場合は、[Terraform Provider](./terraform-provider) を参照してください。
+- このガイドでは、AWS コンソールで必要なリソースを段階的に作成する方法を説明します。Terraform スクリプトを使用してインフラストラクチャをプロビジョニングする場合は、[Terraform Provider](./terraform-provider) を参照してください。
 
 </Admonition>
 
@@ -56,7 +56,7 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
 1. **Data Plane Name** と **Cloud Region** を設定し、**Next** をクリックします。
 
-    **Cancel** をクリックするとデータプレーンのデプロイを停止します。ただし、上で作成したプロジェクトは引き続き利用可能です。プロジェクト内でデータプレーンのデプロイはいつでも開始でき、1 つのプロジェクトに複数のデータプレーンを追加できます。
+    **Cancel** をクリックすると、データプレーンのデプロイを停止します。ただし、上記で作成したプロジェクトは引き続き利用できます。プロジェクト内ではいつでもデータプレーンのデプロイを開始でき、1 つのプロジェクトに複数のデータプレーンを追加できます。
 
     ![W1BNwopYAht6oxb9m9FccJXDnRc](https://zdoc-images.s3.us-west-2.amazonaws.com/W1BNwopYAht6oxb9m9FccJXDnRc.png)
 
@@ -66,17 +66,17 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
     ![EfRbwxMhIhlIKfbCaTPcPZPlnJd](https://zdoc-images.s3.us-west-2.amazonaws.com/EfRbwxMhIhlIKfbCaTPcPZPlnJd.png)
 
-1. **Architecture** で、アプリケーションに適したアーキテクチャタイプを選択します。
+1. **Architecture** でアプリケーションに一致するアーキテクチャタイプを選択します。
 
     これにより、使用する Zilliz BYOC イメージのアーキテクチャタイプが決まります。利用可能なオプションは **X86** と **ARM** です。
 
-1. **Resource Settings** では、以下を行う必要があります。
+1.  **Resource Settings** では、以下を行う必要があります。
 
     1. **Auto-scaling** を有効または無効にして、定義した範囲内でプロジェクトのワークロードに基づき EC2 インスタンス数を Zilliz Cloud が自動調整できるようにし、効率的なリソース利用を実現します。
 
-    1. **Initial Project Size** を構成します。
+    1. **Initial Project Size** を設定します。
 
-        BYOC プロジェクトでは、クエリノード、階層型クエリノード、インデックスサービス、Milvus コンポーネント、および依存関係で異なるタイプの EC2 インスタンスを使用します。これらのサービスおよびコンポーネントごとに、インスタンスタイプと台数を個別に設定できます。
+        BYOC プロジェクトでは、クエリノード、階層型クエリノード、インデックスサービス、Milvus コンポーネント、依存関係がそれぞれ異なるタイプの EC2 インスタンスを使用します。これらのサービスとコンポーネントごとに、インスタンスタイプと数を個別に設定できます。
 
         **Auto-scaling** が無効な場合は、各プロジェクトコンポーネントに必要な EC2 インスタンス数を対応する **Count** フィールドに指定するだけです。
 
@@ -129,11 +129,11 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
            </tr>
         </table>
 
-        **Initial Project Size** で **Custom** を選択し、すべてのデータプレーンコンポーネントの EC2 インスタンスタイプと台数を調整することで、設定をカスタマイズすることもできます。ご希望の EC2 インスタンスタイプが一覧にない場合は、追加のサポートについて [Zilliz support](https://zilliz.com/contact) までお問い合わせください。
+        **Initial Project Size** で **Custom** を選択し、すべてのデータプレーンコンポーネントの EC2 インスタンスタイプと数を調整することで、設定をカスタマイズすることもできます。希望する EC2 インスタンスタイプが一覧にない場合は、[Zilliz サポート](https://zilliz.com/contact) までお問い合わせください。
 
     1. **Tiered Query Node** を有効にするかどうかを決定します。
 
-        このオプションは、階層型ストレージクラスターを作成できるかどうかを決定します。このオプションを選択すると、階層型クエリノードのインスタンスタイプと台数を設定できます。
+        このオプションは、階層型ストレージクラスターを作成できるかどうかを決定します。このオプションを選択すると、階層型クエリノードのインスタンスタイプと数を設定できます。
 
         ![LWMFbm73GoM8mFxjajCcaGqPnMO](https://zdoc-images.s3.us-west-2.amazonaws.com/lwmfbm73gom8mfxjajccagqpnmo.png "LWMFbm73GoM8mFxjajCcaGqPnMO")
 
@@ -171,9 +171,9 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
     - **AWS コンソールを使用して**、**必要なリソースとロールを作成します。**
 
-        AWS コンソールで、ストレージバケットや複数の IAM ロールなど、必要なリソースを作成する必要があります。その後、それらの名前と ID をコピーして Zilliz Cloud コンソールに貼り付けます。この方法でプロジェクトを作成する場合は、**Deploy Method** セクションで **Manually** タイルを選択し、**Next** をクリックします。
+        AWS コンソールで、ストレージバケットや複数の IAM ロールなど、必要なリソースを作成する必要があります。次に、それらの名前と ID をコピーして Zilliz Cloud コンソールに貼り付けます。この方法でプロジェクトを作成する場合は、**Deploy Method** セクションで **Manually** タイルを選択し、**Next** をクリックします。
 
-        設定を容易にするために、Zilliz Cloud ではプロセスを [Credential Settings](./deploy-byoc-aws#step-2-set-up-credentials) と [Network Settings](./deploy-byoc-aws#step-3-configure-network-settings) に分割しています。
+        設定を行いやすくするため、Zilliz Cloud はこのプロセスを [Credential Settings](./deploy-byoc-aws#step-2-set-up-credentials) と [Network Settings](./deploy-byoc-aws#step-3-configure-network-settings) に分割しています。
 
 1. **Next** をクリックして認証情報を設定します。
 
@@ -191,7 +191,7 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
     Zilliz Cloud は、指定されたバケットをデータプレーンのストレージとして使用し、指定された IAM ロールを使用してお客様に代わってアクセスします。
 
-     S3 バケットを作成する手順の詳細については、[S3 バケットと IAM ロールの作成](./create-bucket-and-role) を参照してください。
+     S3 バケットを作成する手順の詳細については、[Create S3 Bucket and IAM Role](./create-bucket-and-role) を参照してください。
 
 1. **EKS Settings** で、EKS 管理用の **IAM Role ARN** を設定します。
 
@@ -219,7 +219,7 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
 1. **Network Settings** で、**VPC ID**、**Subnet IDs**、**Security Group ID**、およびオプションの **VPC endpoint ID** を設定します。
 
-    指定した VPC では、Zilliz Cloud は次のものを必要とします。
+    指定した VPC 内で、Zilliz Cloud には以下が必要です。
 
     - パブリックサブネット 1 つとプライベートサブネット 3 つ。
 
@@ -287,6 +287,5 @@ BYOC 組織内で、**Create Project** ボタンをクリックしてデプロ�
 
 
 
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

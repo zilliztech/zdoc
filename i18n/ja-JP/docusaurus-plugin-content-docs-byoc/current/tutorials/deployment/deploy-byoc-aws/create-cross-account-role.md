@@ -1,25 +1,23 @@
 ---
 title: "クロスアカウント IAM ロールの作成 | BYOC"
 slug: /create-cross-account-role
-sidebar_label: "クロスアカウント IAM ロールの作成"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud がプロジェクトのデータプレーンをブートストラップするためのクロスアカウントロールを作成して設定する方法について説明します。このロールにより、Zilliz Cloud はお客様に代わって VPC リソースを管理するための制限付き権限を得ます。 | BYOC"
 type: origin
-token: TQpDw2mkViTQ98k9RbfcxUarneb
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-create-cross-account-role
+sidebar_label: "クロスアカウント IAM ロールの作成"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cross-account-role/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # クロスアカウント IAM ロールの作成
@@ -54,7 +52,7 @@ AWS コンソールを使用してブートストラップロールを作成で�
 
 1. **An AWS account** で、**Another AWS account** チェックボックスを選択します。
 
-1. **Account ID** に、Zilliz Cloud のアカウント ID `965570967084` を入力します。 
+1. **Account ID** に、Zilliz Cloud のアカウント ID `965570967084` を入力します。
 
     これは Zilliz Cloud コンソールからコピーした外部 ID ではありません。
 

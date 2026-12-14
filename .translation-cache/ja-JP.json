@@ -1,14 +1,14 @@
 {
   "files": {
     "content/en/byoc/tutorials/architecture/best-practices/environment-isolation.md": {
-      "sourceHash": "ff44170629d86aea81f038867109c47c76adcd667d5aad81fe1ed194eabf6ac7",
+      "sourceHash": "1afebbb4676f43ffa46d7559a9ec9e717f3178390033635ac07843cebd7c71ed",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/architecture/best-practices/environment-isolation.md",
-      "translatedAt": "2026-12-09T12:56:36.019Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/architecture/best-practices/multi-stage-reranking.md": {
-      "sourceHash": "9679ecca8e094333fa386d796a4fceb0449ca70a77ca32f5d142a8eea9b8eb08",
+      "sourceHash": "29b6c9945321b16cdb669ea28f293356f5288a13f681ab2fd79b688b18d3cad5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/architecture/best-practices/multi-stage-reranking.md",
-      "translatedAt": "2026-12-02T12:03:50.613Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/architecture/best-practices/multi-tenancy.md": {
       "sourceHash": "1f1f81c97ffc56ec9bc2b4fdf15730e856611a12821f7171db657a662ab58d86",
@@ -16,64 +16,69 @@
       "translatedAt": "2026-11-05T10:46:45.050Z"
     },
     "content/en/byoc/tutorials/architecture/best-practices/perf-benchmark-vectordb.md": {
-      "sourceHash": "3d17c63fb08d5d4f46e44bb592de5748345eed05c132d9f3651c74a0cbe5707c",
+      "sourceHash": "08d73ca41e549cce1c9b40869fc662c9a003a981cbe3bd28ee999e8ad2e980ae",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/architecture/best-practices/perf-benchmark-vectordb.md",
-      "translatedAt": "2026-09-19T13:43:11.314Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/architecture/data-resilience.md": {
-      "sourceHash": "a33f6ad0160ccdf7fc886c18d57d88556a1c81acf8d0b913471fa9f50f1ab443",
+      "sourceHash": "281b1baf4a05f86062a3ec35e2208fa80c1b7daac161ae898441fd702095c782",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/architecture/data-resilience.md",
-      "translatedAt": "2026-09-19T13:43:11.314Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/architecture/data-security.md": {
-      "sourceHash": "5ef890981e4b7b6a321ff7ccb887f2977be7752657ea770774582028642f2f9b",
+      "sourceHash": "de639d7647e754340a4d90a50d8d8f6077f3ea17fe75a4c6c046d2743d680112",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/architecture/data-security.md",
-      "translatedAt": "2026-10-10T05:41:19.585Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/client-libraries/install-sdks.md": {
-      "sourceHash": "a5054a4b95dbbafce8fd1aeec3f4626d57a0995d46b64bd691b6ae2e60a1f5e9",
+      "sourceHash": "51a4109f4bb64ac419594f1ed5d175177e80bf34c3ff7e26ddb2bc3f86ec84cd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/client-libraries/install-sdks.md",
-      "translatedAt": "2026-12-10T14:56:28.297Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/deployment/byoc-intro.md": {
-      "sourceHash": "596b7006022a6899173d379ca8732e83fe696eede302f1b7c6efcb7651e541fe",
+      "sourceHash": "e8b27a494af2032e1db272b2818acd28f3f099f9b8295826f135984fd66e14d2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/byoc-intro.md",
-      "translatedAt": "2026-09-19T13:44:37.664Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-aws/configure-vpc.md": {
-      "sourceHash": "824300ac6756644ccc01aaa80d30ca3bf23432216c27c1d8feafc9d868f69b21",
+      "sourceHash": "59f4c8e4e86920b7ffc8488a6ca95f0e858fedba60fe36a516b2bd8637398cb6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-aws/configure-vpc.md",
-      "translatedAt": "2026-09-19T13:44:37.664Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-aws/create-bucket-and-role.md": {
-      "sourceHash": "9807257a968c7ab22ab9024930d661cac5fc966b6b477bc7376c4f2186d5c457",
+      "sourceHash": "5ef5180ff118578bac744b81bf395e837584aa4d32e959118fab9ab98c060ed8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-aws/create-bucket-and-role.md",
-      "translatedAt": "2026-09-19T13:44:37.664Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-aws/create-cross-account-role.md": {
-      "sourceHash": "dc748e01060d3c2fe196beb84c3b04f3a608c85d99593a2a597311190fe34135",
+      "sourceHash": "7b4e8225a9fa9d1a0c25b0e1b8a0edd17b0616ea302bd1b48721c444b247ab3a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-aws/create-cross-account-role.md",
-      "translatedAt": "2026-09-19T13:44:37.664Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-aws/create-eks-role.md": {
-      "sourceHash": "851e90e319ff0097a15d003e52abb9630e5456ffe258b23a75496af5d1661a82",
+      "sourceHash": "ec34449e823857b20931330d098d97da4cca6cda238c3fc08d0d9ab58af554c6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-aws/create-eks-role.md",
-      "translatedAt": "2026-09-19T13:44:37.664Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-aws/deploy-byoc-aws.md": {
-      "sourceHash": "7aff0d378fc9bc7b63c618b185280b82ee45abbb81eeaccd11d3fe7abac3ea74",
+      "sourceHash": "2d9baa38bac265849254a38e2c1cbff26e50d18057a11d874ad37a74a1f81236",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-aws/deploy-byoc-aws.md",
-      "translatedAt": "2026-09-19T13:44:37.664Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
+    },
+    "content/en/byoc/tutorials/deployment/deploy-byoc-aws/enable-tiered-storage-aws.md": {
+      "sourceHash": "3e9fc134deb3e08918078cf4dc8e871508aecc6da3439a1903aff07402efdbb9",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-aws/enable-tiered-storage-aws.md",
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-aws/permissions-in-roles.md": {
-      "sourceHash": "9ad6b9b64948c888c252a5d4fd7312660ee2031fb384e1d8f4350d3b49ad2512",
+      "sourceHash": "272c0cfdaaa791fd0cb7be7f2699ce8c0a554cf33bf36d70db46add6f4ffbab7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-aws/permissions-in-roles.md",
-      "translatedAt": "2026-09-19T13:44:37.664Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/configure-vpc-gcp.md": {
-      "sourceHash": "693148e3f6a8546a698cbe2aaf574771afb4f6aed8f36e05c1b495b998683330",
+      "sourceHash": "293bd854954cc72af095f38280ea1c3fd7cbeafcb7d8f6ed08595323fa36ca7b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/deployment/deploy-byoc-gcp/configure-vpc-gcp.md",
-      "translatedAt": "2026-09-19T13:44:37.664Z"
+      "translatedAt": "2026-12-14T14:59:41.878Z"
     },
     "content/en/byoc/tutorials/deployment/deploy-byoc-gcp/create-bucket-and-service-account.md": {
       "sourceHash": "f3959e28dbac97a742e9f4918ccbf8d613029b364cea0a7b0c1cd5fb73e0cbc5",

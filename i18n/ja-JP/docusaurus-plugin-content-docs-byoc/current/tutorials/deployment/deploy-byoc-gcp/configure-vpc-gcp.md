@@ -1,32 +1,30 @@
 ---
 title: "GCP 上でカスタマー管理 VPC を設定する | BYOC"
 slug: /configure-vpc-gcp
-sidebar_label: "GCP 上でカスタマー管理 VPC を設定する"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud Bring-Your-Own-Cloud (BYOC) ソリューションを使用すると、ご自身の Virtual Private Cloud (VPC) 内にプロジェクトを設定できます。カスタマー管理 VPC 上で実行される Zilliz Cloud プロジェクトにより、ネットワーク構成をより細かく制御でき、組織で必要とされる特定のクラウドセキュリティおよびガバナンス標準を満たせます。 | BYOC"
 type: origin
-token: C94rw7r38ij0eCkvQKBcEFJ1n0e
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-configure-vpc-gcp
+sidebar_label: "GCP 上でカスタマー管理 VPC を設定する"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-vpc-gcp/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # GCP 上でカスタマー管理 VPC を設定する
 
-Zilliz Cloud Bring-Your-Own-Cloud (BYOC) ソリューションを使用すると、ご自身の Virtual Private Cloud (VPC) 内にプロジェクトを設定できます。カスタマー管理 VPC 上で実行される Zilliz Cloud プロジェクトにより、ネットワーク構成をより細かく制御でき、組織で必要とされる特定のクラウドセキュリティおよびガバナンス標準を満たせます。 
+Zilliz Cloud の Bring-Your-Own-Cloud（BYOC）ソリューションを使用すると、お客様自身の Virtual Private Cloud（VPC）内にプロジェクトをセットアップできます。カスタマー管理 VPC で Zilliz Cloud プロジェクトを実行すると、ネットワーク設定をより細かく制御できるようになり、組織で求められる特定のクラウドセキュリティ標準およびガバナンス標準を満たすことができます。
 
-このページでは、これらの要件を満たすカスタマー管理 VPC で Zilliz Cloud BYOC プロジェクトをホストするための最小要件を列挙します。 
+このページでは、これらの要件を満たすカスタマー管理 VPC で Zilliz Cloud BYOC プロジェクトをホストするための最小要件を列挙します。
 
 <Admonition type="info" title="Notes">
 
@@ -36,7 +34,7 @@ Zilliz BYOC は現在 **General Availability** として利用可能です。ア
 
 ## VPC の要件\{#vpc-requirements}
 
-Zilliz Cloud プロジェクトをホストするには、このセクションに列挙された要件を VPC が満たしている必要があります。BYOC プロジェクトで既存の VPC を使用したい場合は、その VPC がこれらの要件を満たしていることを確認してください。 
+Zilliz Cloud プロジェクトをホストするには、VPC がこのセクションに列挙されている要件を満たしている必要があります。BYOC プロジェクトに既存の VPC を使用する場合は、その VPC がこれらの要件を満たしていることを確認してください。
 
 **要件**
 
@@ -111,7 +109,7 @@ Google Cloud Router は、VPC と他のネットワーク間で動的ルート�
 
 ### Private Service Connect (PSC) endpoint\{#private-service-connect-psc-endpoint}
 
-PSC endpoint はオプションであり、BYOC クラスター用にプライベートエンドポイントを設定する際に使用されます。
+PSC endpoint はオプションであり、BYOC クラスター用のプライベートエンドポイントを設定するときに使用されます。
 
 ## 手順\{#procedure}
 

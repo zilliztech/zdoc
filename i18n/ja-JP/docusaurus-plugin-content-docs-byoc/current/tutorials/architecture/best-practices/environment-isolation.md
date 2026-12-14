@@ -1,74 +1,82 @@
 ---
-title: "Environment Isolation | BYOC"
+title: "環境分離 | BYOC"
 slug: /environment-isolation
-sidebar_label: "環境の分離"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "Proper environment isolation and access control are essential in enterprise application development and deployment. Zilliz Cloud offers flexible isolation through a hierarchical structure of Organizations, Projects, and クラスター. This guide helps you select the most appropriate strategy based on your operational, security, and financial requirements. | BYOC"
+description: "エンタープライズアプリケーションの開発とデプロイでは、適切な環境分離とアクセス制御が不可欠です。Zilliz Cloud は、組織、プロジェクト、クラスターの階層構造を通じて柔軟な分離を提供します。このガイドでは、運用、セキュリティ、財務の要件に基づいて最適な戦略を選択する方法を説明します。 | BYOC"
 type: origin
-token: LQwnwNY73iCd8Hkj55ZczQTOn6g
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-environment-isolation
+sidebar_label: "環境分離"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/environment-isolation/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
+# 環境分離
 
+エンタープライズアプリケーションの開発とデプロイでは、適切な環境分離とアクセス制御が不可欠です。Zilliz Cloud は、**組織**、**プロジェクト**、**クラスター**の階層構造を通じて柔軟な分離を提供します。このガイドでは、運用、セキュリティ、財務の要件に基づいて、最適な戦略を選択するのに役立ちます。
 
-# 環境の分離
-
-適切な環境の分離とアクセス制御は、エンタープライズアプリケーションの開発とデプロイにおいて不可欠です。Zilliz Cloud は、**Organizations**、**Projects**、**クラスター** の階層構造を通じて柔軟な分離を提供します。このガイドでは、運用、セキュリティ、財務の要件に基づいて最適な戦略を選択する方法を説明します。
 
 ## プロジェクトレベルの分離\{#project-level-isolation}
 
-このオプションは、請求の分離が不要なほとんどのエンタープライズ向け本番デプロイに推奨されます。
+このオプションは、請求の分離が必須でない、ほとんどのエンタープライズグレードの本番デプロイに推奨されます。
 
 **最適な用途:**
 
-- 中程度の分離レベルでユーザーの [roles](./manage-platform-roles#manage-project-roles) を管理する場合
+
+
+- 中程度の分離でユーザーの [ロール](/docs/byoc/manage-platform-roles) を管理する場合
+
 
 **メリット:**
 
-- [project](./manage-projects) レベルでのきめ細かなユーザーアクセス制御
 
-- 環境ごとの使用量追跡に対応した一括請求
 
-- ほとんどのエンタープライズユースケースに十分な分離レベル
+- [プロジェクト](/docs/byoc/manage-projects) レベルでのきめ細かなユーザーアクセス制御
+
+
+- 環境別の使用量を追跡できる統合請求
+
+- ほとんどのエンタープライズユースケースに対応する十分な分離
 
 ## クラスターレベルの分離\{#cluster-level-isolation}
 
-最も俊敏かつ軽量なオプションです。
+これは最も俊敏かつ軽量なオプションです。
 
 **最適な用途:**
 
-- 迅速なイテレーションを重視する小規模チーム
+- 迅速な反復開発に重点を置く小規模チーム
 
-- 最小限のアクセス制御要件
+- アクセス制御のニーズが最小限
 
 - 基本的なワークロード分離
 
-**特徴:**
+**機能:**
 
-- 同じプロジェクト内の複数の [クラスター](./manage-cluster)
+- 同じプロジェクト内の複数の[クラスター](./manage-cluster)
 
-- 各クラスターはワークロード分離専用の compute/storage リソースを保有
+- 各クラスターは、ワークロードを分離するための専用の compute/storage リソースを備えています。
 
-- 運用と管理を容易にする一元化された [monitoring](/docs/byoc/metrics-alerts-reference)
+
+
+- 運用と管理を容易にする一元化された[モニタリング](/docs/byoc/metrics-alerts-reference)
+
 
 ## 適切な分離戦略の選択\{#choosing-the-right-isolation-strategy}
 
-以下のフローに沿って判断してください。
+判断の指針として、次のフローを使用してください。
 
-1. **請求や請求書の分離が必要ですか？**
- → はい：**組織レベルの分離**を使用
+1. **請求や請求書を分ける必要がありますか？**
+ → はい：**組織レベルの分離**を使用します
 
-1. **環境ごとにロールベースのアクセス制御が必要ですか？**
- → はい：**プロジェクトレベルの分離**を使用
+1. **環境ごとのロールベースアクセス制御が必要ですか？**
+ → はい：**プロジェクトレベルの分離**を使用します
 
-1. **上記のいずれにも該当しない場合**
- → シンプルな **クラスターレベルの分離** を使用
+1. **上記のいずれにも該当しませんか？**
+ → シンプルにするには、**クラスターレベルの分離**を使用します
 
-個別のご相談については、[Zilliz Cloud Support Team](https://support.zilliz.com/hc/en-us) までお問い合わせください。
+個別の推奨事項については、[Zilliz Cloud サポートチーム](https://support.zilliz.com/hc/en-us) にお問い合わせください。

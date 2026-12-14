@@ -1,25 +1,23 @@
 ---
 title: "EKS IAM ロールの作成 | BYOC"
 slug: /create-eks-role
-sidebar_label: "EKS IAM ロールの作成"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud プロジェクト用の EKS クラスターを Zilliz Cloud がデプロイできるようにするための IAM ロールの作成および設定方法について説明します。 | BYOC"
 type: origin
-token: IJBcwPCeGirLRGkVt1Vc580ynff
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-create-eks-role
+sidebar_label: "EKS IAM ロールの作成"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-eks-role/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # EKS IAM ロールの作成
@@ -152,7 +150,7 @@ AWS コンソールを使用して EKS ロールを作成できます。別の�
 | [AmazonEKSClusterPolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonEKSClusterPolicy.html) | AWS | Kubernetes がお客様に代わってリソースを管理するために必要な権限を提供します。 |
 | [AmazonEKSVPCResourceController](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonEKSVPCResourceController.html) | AWS | VPC Resource Controller がワーカーノードの ENI と IP を管理できるようにします。 |
 
-**Attach policies** を選択した後、開いたページの **Other permissions policies** セクションで、上記に示した各 AWS 管理ポリシーの名前を検索ボックスに入力し、その前のラジオボックスを選択します。必要なポリシーをすべて選択したら、**Add permissions** をクリックします。 
+**Attach policies** を選択した後、開いたページの **Other permissions policies** セクションで、上記に記載されている各 AWS 管理ポリシーの名前を検索ボックスに入力し、その前にあるラジオボタンを選択します。必要なポリシーをすべて選択したら、**Add permissions** をクリックします。
 
 これらのポリシーが **Permissions** policies リストに表示されます。
 

@@ -1,26 +1,26 @@
 ---
 title: "ロール内の権限 | BYOC"
 slug: /permissions-in-roles
-sidebar_label: "ロール内の権限"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud がお客様に代わって control plan のセットアップ中に操作を実行するために必要なすべての IAM 権限を一覧表示します。 | BYOC"
 type: origin
-token: IOPFwYrC2iJDw3k2iElcBrkMnef
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-permissions-in-roles
+sidebar_label: "ロール内の権限"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/permissions-in-roles/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
 # ロール内の権限
 
-このページでは、Zilliz Cloud がお客様に代わって control plan のセットアップ中に操作を実行するために必要なすべての IAM 権限を一覧表示します。 
+このページでは、Zilliz Cloud がお客様に代わって control plan のセットアップ中に操作を実行するために必要なすべての IAM 権限を一覧表示します。
 
 <Admonition type="info" title="Notes">
 
@@ -57,7 +57,7 @@ Zilliz BYOC は現在 **General Availability** で利用可能です。アクセ
 
 ### Permissions from Kubernetes SIGs\{#permissions-from-kubernetes-sigs}
 
-これらの権限は、[Kubernetes SIGs](https://github.com/kubernetes-sigs) リポジトリのコントリビューターによって管理されています。Zilliz Cloud は、AWS Load Balancer Controller、Amazon EBS CSI driver、クラスター AutoScaler をインストールするためにこれらの権限を参照します。 
+次の権限は、[Kubernetes SIGs](https://github.com/kubernetes-sigs) リポジトリのコントリビューターによって管理されています。Zilliz Cloud は、AWS Load Balancer Controller、Amazon EBS CSI driver、クラスター AutoScaler をインストールするためにこれらの権限を参照します。
 
 以下の表に、具体的な権限セットを示します。各権限の詳細については、**Permissions** 列の項目をクリックして確認できます。
 

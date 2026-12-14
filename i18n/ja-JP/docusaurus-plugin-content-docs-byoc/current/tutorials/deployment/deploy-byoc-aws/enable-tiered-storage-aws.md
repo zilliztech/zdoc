@@ -1,26 +1,24 @@
 ---
 title: "既存クラスターで階層型ストレージを有効にする | BYOC"
 slug: /enable-tiered-storage-aws
-sidebar_label: "既存クラスターで階層型ストレージを有効にする"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "このガイドは、以前のバージョンの terraform examples を使用して BYOC/BYOC-I cluster をすでにデプロイしており、階層型ストレージを有効にしたいユーザー向けです。 | BYOC"
+description: "This guide is for users who have already deployed a BYOC/BYOC-I クラスター using a previous version of the terraform examples and now want to enable tiered storage. | BYOC"
 type: origin
-token: EgovwOjveikizfkIk2Accq72nRh
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-enable-tiered-storage-aws
+sidebar_label: "既存クラスターで階層型ストレージを有効にする"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/enable-tiered-storage-aws/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # 既存クラスターで階層型ストレージを有効にする
 
-このガイドは、以前のバージョンの [terraform examples](https://github.com/zilliztech/terraform-zilliz-examples/tree/master/examples/aws-project-byoc-I) を使用して BYOC/BYOC-I cluster をすでにデプロイしており、**階層型ストレージ**を有効にしたいユーザー向けです。
+This guide is for users who have already deployed a BYOC/BYOC-I クラスター using a previous version of the [terraform examples](https://github.com/zilliztech/terraform-zilliz-examples/tree/master/examples/aws-project-byoc-I) and now want to enable **tiered storage**.
 
 ## 前提条件\{#prerequisites}
 
@@ -128,4 +126,3 @@ terraform plan
 | Tiered storage **enabled** | aws_eks_node_group.tiered[0] が作成されます (1 to add) |
 
 既存のリソースには、**destroy または recreate が発生しない**ことが想定されます。
-

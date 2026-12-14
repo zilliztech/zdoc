@@ -1,30 +1,29 @@
 ---
 title: "AWS でカスタマー管理 VPC を設定する | BYOC"
 slug: /configure-vpc
-sidebar_label: "AWS でカスタマー管理 VPC を設定する"
 beta: CONTACT SALES
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud Bring-Your-Own-Cloud (BYOC) ソリューションを使用すると、お客様自身の Virtual Private Cloud (VPC) 内にプロジェクトをセットアップできます。Zilliz Cloud プロジェクトをカスタマー管理 VPC で実行することで、ネットワーク設定をより細かく制御でき、組織で求められる特定のクラウドセキュリティおよびガバナンス標準を満たせるようになります。 | BYOC"
 type: origin
-token: U3mEwtr42i7GJsk25nzcc4KonUc
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-configure-vpc
+sidebar_label: "AWS でカスタマー管理 VPC を設定する"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-vpc/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # AWS でカスタマー管理 VPC を設定する
 
-Zilliz Cloud Bring-Your-Own-Cloud (BYOC) ソリューションを使用すると、お客様自身の Virtual Private Cloud (VPC) 内にプロジェクトをセットアップできます。Zilliz Cloud プロジェクトをカスタマー管理 VPC で実行することで、ネットワーク設定をより細かく制御でき、組織で求められる特定のクラウドセキュリティおよびガバナンス標準を満たせるようになります。 
+Zilliz Cloud の Bring-Your-Own-Cloud（BYOC）ソリューションを使用すると、お客様自身の Virtual Private Cloud（VPC）内にプロジェクトをセットアップできます。カスタマー管理 VPC で Zilliz Cloud プロジェクトを実行すると、ネットワーク設定をより細かく制御できるようになり、組織で求められる特定のクラウドセキュリティ標準およびガバナンス標準を満たすことができます。
 
-このページでは、これらの要件を満たすカスタマー管理 VPC で Zilliz Cloud BYOC プロジェクトをホストするための最小要件を示します。 
+このページでは、これらの要件を満たすカスタマー管理 VPC で Zilliz Cloud BYOC プロジェクトをホストするための最小要件を説明します。
 
 <Admonition type="info" title="Notes">
 
@@ -34,7 +33,7 @@ Zilliz BYOC は現在 **General Availability** で利用可能です。アクセ
 
 ## VPC 要件\{#vpc-requirements}
 
-Zilliz Cloud プロジェクトをホストするには、このセクションに記載された要件を VPC が満たしている必要があります。BYOC プロジェクトに既存の VPC を使用したい場合は、その VPC がこれらの要件を満たしていることを確認してください。 
+Zilliz Cloud プロジェクトをホストするには、VPC がこのセクションに記載されている要件を満たしている必要があります。BYOC プロジェクトに既存の VPC を使用する場合は、その VPC がこれらの要件を満たしていることを確認してください。
 
 **要件**
 
@@ -124,9 +123,9 @@ Zilliz Cloud は現在、IPv4 CIDR ブロックのみをサポートしていま
 
 ### サブネット\{#subnets}
 
-Zilliz Cloud プロジェクトには、1 つのパブリックサブネットと 3 つのプライベートサブネットが必要で、各プライベートサブネットは異なるアベイラビリティゾーンに配置されている必要があります。 
+Zilliz Cloud プロジェクトには、1 つのパブリックサブネットと 3 つのプライベートサブネットが必要です。各プライベートサブネットは、それぞれ異なるアベイラビリティゾーンに配置します。
 
-パブリックサブネットは NAT gateway をホストし、ネットマスクは **/24**. 各プライベートサブネットのネットマスクは **/18** で、EKS クラスター内で Application Load Balancer (ALB) Ingress ルーティングを使用できるようにするため、`kubernetes.io/role/internal-elb=1` のタグを付ける必要があります。 
+パブリックサブネットは NAT gateway をホストし、ネットマスクは **/24**. 各プライベートサブネットのネットマスクは **/18** であり、EKS クラスター内で Application Load Balancer（ALB）Ingress ルーティングを使用できるようにするには、`kubernetes.io/role/internal-elb=1` のタグを付ける必要があります。
 
 ALB が EKS クラスター内の pod に対してアプリケーションおよび HTTP トラフィックをどのようにルーティングするかの詳細については、[この記事](https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html)を参照してください。
 
@@ -196,7 +195,7 @@ AWS コンソールでは、[VPC 要件](./configure-vpc#vpc-requirements) に�
 
     ![VecQbx7epoBqABx8vKOcaIS7nDd](https://zdoc-images.s3.us-west-2.amazonaws.com/vecqbx7epobqabx8vkocais7ndd.png "VecQbx7epoBqABx8vKOcaIS7nDd")
 
-1. **Subnet Details** ページで、サブネット ID をコピーします。 
+1. **Subnet Details** ページで、サブネット ID をコピーします。
 
     ![GPimbEY2Aoz5UtxUCxkcqrAYnjc](https://zdoc-images.s3.us-west-2.amazonaws.com/gpimbey2aoz5utxucxkcqraynjc.png "GPimbEY2Aoz5UtxUCxkcqrAYnjc")
 
@@ -262,7 +261,7 @@ VPC endpoint は、安全なクラスター接続リレーを確保し、Zilliz 
 
     ![GRIrbg4sYoN75oxCnRsci3JnnLO](https://zdoc-images.s3.us-west-2.amazonaws.com/grirbg4syon75oxcnrsci3jnnlo.png "GRIrbg4sYoN75oxCnRsci3JnnLO")
 
-1. **Service settings** で、**Service name** にリージョンに対応する Zilliz Cloud VPC endpoint を入力し、**Verify service** をクリックします。 
+1. **Service settings** で、お使いのリージョンの Zilliz Cloud VPC endpoint を **Service name** に入力し、**Verify service** をクリックします。
 
     現在利用可能なクラウドリージョンは次の表のとおりです。お使いのクラウドリージョンが表にない場合は、support@zilliz.com までお問い合わせください。
 
@@ -277,7 +276,7 @@ VPC endpoint は、安全なクラスター接続リレーを確保し、Zilliz 
 
     ![DyH3b9kOro2wf6xGcsUcD2DbnVo](https://zdoc-images.s3.us-west-2.amazonaws.com/dyh3b9koro2wf6xgcsucd2dbnvo.png "DyH3b9kOro2wf6xGcsUcD2DbnVo")
 
-1. **Subnet** で、[VPC と一緒に作成したプライベートサブネット](./configure-vpc#step-1-create-vpc-and-resources) を選択します。 
+1. **Subnet** で、[VPC とともに作成したプライベートサブネット](./configure-vpc#step-1-create-vpc-and-resources) を選択します。
 
     ![IdcebwU1Ao4QffxGwYTceh9AnVe](https://zdoc-images.s3.us-west-2.amazonaws.com/idcebwu1ao4qffxgwytceh9anve.png "IdcebwU1Ao4QffxGwYTceh9AnVe")
 
@@ -289,9 +288,9 @@ VPC endpoint は、安全なクラスター接続リレーを確保し、Zilliz 
 
     ![KhRBbAbSAoU2X0xdnMtc0Gmunvf](https://zdoc-images.s3.us-west-2.amazonaws.com/khrbbabsaou2x0xdnmtc0gmunvf.png "KhRBbAbSAoU2X0xdnMtc0Gmunvf")
 
-1. **Private DNS names** の値が `*.aws-{region}.byoc.cloud.zilliz.com` に似ているか確認します。 
+1. **Private DNS names** の値が `*.aws-{region}.byoc.cloud.zilliz.com` に類似しているか確認します。
 
-    1. その場合は、**Endpoint ID** をコピーして Zilliz Cloud コンソールに貼り付けます。 
+    1. その場合は、**Endpoint ID** をコピーして Zilliz Cloud コンソールに貼り付けます。
 
         ![BUejbgXWJoXi5jxDmZnc7Ogdnah](https://zdoc-images.s3.us-west-2.amazonaws.com/buejbgxwjoxi5jxdmznc7ogdnah.png "BUejbgXWJoXi5jxDmZnc7Ogdnah")
 
@@ -304,4 +303,3 @@ VPC endpoint は、安全なクラスター接続リレーを確保し、Zilliz 
 AWS で上記の手順を完了したら、Zilliz Cloud に戻り、**Network settings** に VPC ID、サブネット ID、セキュリティグループ ID、およびオプションの VPC endpoint ID を入力し、**Next** をクリックしてプロジェクト全体のデプロイプロセスの概要を表示します。すべてが想定どおりに設定されている場合は、**Deploy** をクリックしてプロセスを開始します。
 
 ![VDXYbAfS2oQ04YxcMs0cEETbn2c](https://zdoc-images.s3.us-west-2.amazonaws.com/vdxybafs2oq04yxcms0ceetbn2c.png "VDXYbAfS2oQ04YxcMs0cEETbn2c")
-
