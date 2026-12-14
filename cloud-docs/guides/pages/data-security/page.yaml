@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/architecture/data-security
+  - manual: guides-byoc
+    path: tutorials/architecture/data-security
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "SIhBwKFJri4u2CkyD3ucnO7an3g"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"
