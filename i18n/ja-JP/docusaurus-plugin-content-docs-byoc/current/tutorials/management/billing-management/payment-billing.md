@@ -1,22 +1,22 @@
 ---
 title: "支払いと請求の概要 | BYOC"
 slug: /payment-billing
-sidebar_label: "支払いと請求の概要"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、Zilliz Cloud で利用可能な支払い方法、支払いの優先順位の仕組み、および請求書やサブスクリプションを管理する際に考慮すべき点について説明します。 | BYOC"
 type: origin
-token: Y6Qqw4a3XiWPlCkQYMqcLEORnAU
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-payment-billing
+sidebar_label: "支払いと請求の概要"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/payment-billing/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 支払いと請求の概要
 
@@ -134,7 +134,10 @@ Zilliz Cloud には、以下のマーケットプレイスからサブスクラ�
 
 Marketplace サブスクリプションを利用すると、組織のクラウドマーケットプレイス請求アカウントを通じて Zilliz Cloud の料金を請求できます。これは、経理部門や調達部門が Zilliz Cloud の利用料金を既存のクラウド請求書に表示したい場合に便利です。
 
+
+
 料金の詳細については、[営業チームにお問い合わせください](http://zilliz.com/contact-sales)。
+
 
 ## ロールと権限\{#roles-and-permissions}
 

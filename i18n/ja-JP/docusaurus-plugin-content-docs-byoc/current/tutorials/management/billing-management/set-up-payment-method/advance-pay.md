@@ -1,26 +1,26 @@
 ---
 title: "Advance Pay | BYOC"
 slug: /advance-pay
-sidebar_label: "Advance Pay"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud では、クレジットカードの追加や AWS Marketplace でのサブスクリプションに代わる支払い方法として advance pay（銀行振込）を受け付けています。 | BYOC"
+description: "Zilliz Cloud では、クレジットカードの追加や AWS Marketplace でのサブスクリプションに代わる支払い方法として、前払い（銀行振込）を受け付けています。 | BYOC"
 type: origin
-token: K8hFwmeBQiCSO4ktT9ScD9zMnua
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-advance-pay
+sidebar_label: "Advance Pay"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/advance-pay/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
 # Advance Pay
 
-Zilliz Cloud では、クレジットカードの追加や AWS Marketplace でのサブスクリプションに代わる支払い方法として、advance pay（銀行振込）を受け付けています。 
+Zilliz Cloud では、クレジットカードの追加や AWS Marketplace でのサブスクリプションに代わる支払い方法として、前払い（銀行振込）を受け付けています。
 
 <Admonition type="info" title="Note">
 
@@ -38,9 +38,12 @@ Zilliz Cloud では、クレジットカードの追加や AWS Marketplace で�
 
 ![add-fund-en](https://zdoc-images.s3.us-west-2.amazonaws.com/add-fund-en.png "add-fund-en")
 
-## Advance Pay 残高のモニタリングを設定する\{#set-monitor-for-advance-pay-balance}
+## Advance Pay 残高の監視を設定する\{#set-monitor-for-advance-pay-balance}
 
-デフォルトでは、Advance Pay 残高のモニタリングは無効になっています。ただし、モニタリングを有効にすると、監視条件で指定した金額を Advance Pay 残高が下回ったときに通知を受け取ることができます。詳細については、[組織アラートの管理](/docs/byoc/manage-organization-alerts) を参照してください。 
+
+
+デフォルトでは、Advance Pay 残高の監視は無効になっています。ただし、監視を有効にすると、監視条件で指定した金額を Advance Pay 残高が下回ったときに通知を受け取ることができます。詳細については、[組織アラートの管理](/docs/byoc/manage-organization-alerts) を参照してください。
+
 
 ## Advance Pay の資金を払い戻す\{#refund-advance-pay-funds}
 

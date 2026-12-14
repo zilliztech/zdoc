@@ -1026,9 +1026,9 @@
       "translatedAt": "2026-12-07T17:44:34.297Z"
     },
     "content/en/byoc/tutorials/management/access-control/privilege-reference/platform-privileges.md": {
-      "sourceHash": "ead75a95a781f746188340a7c05fa6c93ac1145ada807f9e636acc0d7b66bd39",
+      "sourceHash": "ab308d5a5ce3810d7aa046302339eafd02c4f5091a21f0d90ed07df7420dca7f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-control/privilege-reference/platform-privileges.md",
-      "translatedAt": "2026-12-07T12:07:39.271Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/access-logs/access-log-overview.md": {
       "sourceHash": "11018912fbf4655767b903828452669f9a00a87f0dace73167073c1717d96603",
@@ -1051,9 +1051,9 @@
       "translatedAt": "2026-11-18T12:31:16.860Z"
     },
     "content/en/byoc/tutorials/management/auditing/audit-logs.md": {
-      "sourceHash": "d948d975b8475ce886d530fe33de6a8733fdfbfd4fe8737bcca8aa25af957dc5",
+      "sourceHash": "a0607d0599b18a82323c6e60783596fe754f0c30c2492511ee9085a95fd6c19c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/auditing/audit-logs.md",
-      "translatedAt": "2026-12-09T12:56:36.019Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/auditing/view-activities.md": {
       "sourceHash": "c581759b398a6cc3e3cf871ba5dd4e7c9cb99106ae1ff488c875fa565f5d5988",
@@ -1061,29 +1061,29 @@
       "translatedAt": "2026-12-09T12:56:36.019Z"
     },
     "content/en/byoc/tutorials/management/authentication/cluster-credentials.md": {
-      "sourceHash": "26b0f49c69e781e1520b1d78a60496a0e1f6aeec51f84d09d2795cb6cc10fb8c",
+      "sourceHash": "8635fc5d41797ffd1daada54bf0bf984a71f810c1e8467248b16b38c492d613a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/authentication/cluster-credentials.md",
-      "translatedAt": "2026-11-10T12:54:37.831Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/authentication/email-accounts.md": {
-      "sourceHash": "791695831d02ce52190b457ec4e25a4d75ab3bca5ffbc61d680656df4617bf65",
+      "sourceHash": "96e86d919f322ab41b6db2a3fbef21e6ee50271ac9d6c6c3ffdf881036da0a61",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/authentication/email-accounts.md",
-      "translatedAt": "2026-11-10T12:54:37.831Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/authentication/manage-api-keys.md": {
-      "sourceHash": "3c7bf84e17a539efbdf9905a92e9dbd5ec0a44bae4e3ad53ea37b6a64a08494c",
+      "sourceHash": "b444432ea0169c2b4aaa462978db2a7aa5258e9fcd2a669288858c5630e5b461",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/authentication/manage-api-keys.md",
-      "translatedAt": "2026-12-07T12:07:39.271Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/authentication/multi-factor-auth.md": {
-      "sourceHash": "7fc51e5f1d01725f77bcc6d85d43c1edc3a661b9a59317c1ddb1b2b891e9e0a2",
+      "sourceHash": "7cbfb491b5d08f994c376cc61a9961bd7505bc9199fd178622189c12684a7632",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/authentication/multi-factor-auth.md",
-      "translatedAt": "2026-12-03T04:51:25.068Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/create-backup.md": {
-      "sourceHash": "d564bb44825f37f3e9cca29700be9a07b9b601bfddacc86d3d4648a7f3be639f",
+      "sourceHash": "281ebb50653de1ef4cb643f2256302d894b6c29a2bec71f26ea43d821106810f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/backup-and-restore/create-backup.md",
-      "translatedAt": "2026-11-09T12:54:24.094Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/manage-backup-files.md": {
       "sourceHash": "6767820f1bfc7d285d42639b5aa04f40e5d39d6e26c3c2f11d77dbb397422a44",
@@ -1091,9 +1091,9 @@
       "translatedAt": "2026-11-10T12:54:37.831Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "1236811dc6f3d17f4eecb2e8069d89e988375dd57537376057d10fcaf2ca0260",
+      "sourceHash": "e1d4c9abbd9e83ac3378140c376e662b3dd270ddcb2aae4f2b3f03b2343d6635",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-12-10T14:56:28.297Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
       "sourceHash": "0480a0141cb47cab6a074914718e352eaaec855b2d7140268a5f4ba0ce37ea89",
@@ -1101,39 +1101,39 @@
       "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/management/billing-management/manage-invoice.md": {
-      "sourceHash": "7db5faf818efc16b012c95fecbd90209ff5317b4fb31f3a21ab70979fc1e9beb",
+      "sourceHash": "d47985821a25d50f3a30c3e263379a780ff215f317309968c0506148e3341bd3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/manage-invoice.md",
-      "translatedAt": "2026-11-10T13:08:08.036Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/billing-management/payment-billing.md": {
-      "sourceHash": "c5ac0e8f6433ea861619f80e89ff68c351bc21aa827169473b04f175be2ebe3e",
+      "sourceHash": "d592e1e42fd5aa13b6e96f4844a0369bd7c268a1feb8ad85554ef55e4d50ad99",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/payment-billing.md",
-      "translatedAt": "2026-09-19T13:58:15.656Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/advance-pay.md": {
-      "sourceHash": "6288c76073a239967a85b0173ffbdb137e18ece05ffa556aae10259b8d3178ae",
+      "sourceHash": "d92be2efc48f262a515e4b41c17549568b094f8ad35d533fa88603fe30f3d0d3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/advance-pay.md",
-      "translatedAt": "2026-12-09T12:56:36.019Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/credits.md": {
-      "sourceHash": "df34afa864e55f107faee440e77bd1615530c656bb2fd2e9550db3293df5f92d",
+      "sourceHash": "eda9fa02b1f6fa397bcd0fa3c98d4f455b48563646ed895bd4e052323015fec2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/credits.md",
-      "translatedAt": "2026-12-05T03:44:14.048Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md": {
-      "sourceHash": "84f72124d6d1661c21ea6c10ab0dc20536d95681f60d031a2fa1ea0531429e3e",
+      "sourceHash": "7e4bc80a54488f9a8a177064434c1b4c78318a2f044d8488ae141a773725c9f8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
-      "translatedAt": "2026-09-19T13:58:15.656Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md": {
-      "sourceHash": "8645bc9b875718ae0d78338266e28e83db454855f26168ecb4e9c9c09fca22d3",
+      "sourceHash": "71b09ed778d06e760948a19816392937335ffc6cbc69e9bddf03cc834b04c2db",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md",
-      "translatedAt": "2026-09-19T13:58:15.656Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace.md": {
-      "sourceHash": "d0fd958e07c0ebff1587b699f80bd4573dc908af91a1bbc546d920ebd1d64522",
+      "sourceHash": "b312620f57017dc8698deb4e0e5fc2f120afa3ca5b8d6ffc5031559f2c01ec29",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace.md",
-      "translatedAt": "2026-11-30T15:22:54.453Z"
+      "translatedAt": "2026-12-14T18:10:23.829Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md": {
       "sourceHash": "56ce40ceabac1a6c6cbf0e230cd6a356757ad1be08a015341a9f8d13153a509a",

@@ -1,13 +1,13 @@
 ---
-title: "Create Backup | BYOC"
+title: "バックアップの作成 | BYOC"
 slug: /create-backup
-sidebar_label: "Create Backup"
+sidebar_label: "バックアップの作成"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "In Zilliz Cloud, a backup is a copy of the data that allows you to restore the entire クラスター or specific コレクション in the event of data loss or system failure. | BYOC"
+description: "Zilliz Cloud では、バックアップとは、データ損失やシステム障害が発生した際にクラスター全体または特定のコレクションを復元できるようにするデータのコピーです。 | BYOC"
 type: origin
 token: HHXewT7wTiM1zqkySjHcMNX5n9b
 sidebar_position: 1
@@ -22,45 +22,45 @@ import Supademo from '@site/src/components/Supademo';
 
 import Procedures from '@site/src/components/Procedures';
 
-# Create Backup
+# バックアップの作成
 
-Zilliz Cloud におけるバックアップとは、データ損失やシステム障害の発生時にクラスター全体または特定のコレクションを復元するためのデータのコピーです。
+Zilliz Cloud では、バックアップとは、データ損失やシステム障害が発生した際にクラスター全体または特定のコレクションを復元できるようにするデータのコピーです。
 
-このガイドでは、**バックアップを手動で作成する方法**について説明します。バックアップ作成を自動化する場合は、[Schedule Automatic Backups](./schedule-automatic-backups) を参照してください。
+このガイドでは、**バックアップを手動で作成する方法**について説明します。バックアップの作成を自動化する場合は、[自動バックアップのスケジュール](./schedule-automatic-backups) を参照してください。
 
-## Limits\{#limits}
+## 制限事項\{#limits}
 
-- **アクセス制御**: **プロジェクト管理者**、**組織オーナー**、またはバックアップ権限を持つ**カスタムロール**である必要があります。
+- **アクセス制御**: **Project Admin**、**Organization Owner**、またはバックアップ権限を持つ**カスタムロール**である必要があります。
 
 - **バックアップの対象外**:
 
     - コレクションの TTL 設定
 
-    - デフォルトユーザー `db_admin` のパスワード（[restore](./restore-from-backup-files) 時に新しいパスワードが生成されます）
+    - デフォルトユーザー `db_admin` のパスワード（[復元](./restore-from-backup-files) 時に新しいパスワードが生成されます）
 
     - クラスターの動的スケーリングおよびスケジュールされたスケーリングの設定
 
-- **クラスターのシャード設定**: バックアップに含まれますが、復元時にクラスターの CU サイズが縮小されている場合、CU あたりのシャード数制限により調整される可能性があります。詳細は [Zilliz Cloud Limits](./limits#shards) を参照してください。
+- **クラスターのシャード設定**: バックアップの対象にはなりますが、クラスターの CU サイズが縮小された場合は、CU あたりのシャード数の制限により、復元時に調整されることがあります。詳細については、[Zilliz Cloud Limits](./limits#shards) を参照してください。
 
 - **バックアップジョブの制限**:
 
-    - 同時に実行中または保留中にできる**手動バックアップは 1 つだけ**です。
+    - 同時にアクティブまたは保留状態にできる**手動バックアップは 1 つだけ**です。
 
     - **自動バックアップ**が有効な場合:
 
         - 自動バックアップの実行中は、手動バックアップを開始できません。
 
-        - 手動バックアップが実行中の場合でも、自動バックアップは通常通り実行されます。
+        - 手動バックアップがすでに実行中でも、自動バックアップは引き続き実行されます。
 
-- 請求書の未払いにより組織が凍結された場合、その 60 日後にバックアップは自動的に削除されます。
+- 組織が請求書の未払いにより凍結された場合、バックアップは凍結から 60 日後に自動的に削除されます。
 
-## クラスター バックアップの作成\{#create-cluster-backup}
+## クラスターバックアップの作成\{#create-cluster-backup}
 
-クラスター全体のバックアップを作成しておくと、後でクラスター全体または選択したコレクションを復元できます。
+クラスター全体のバックアップを作成し、後でクラスター全体または選択したコレクションを復元できます。
 
-### Via web console\{#via-web-console}
+### Web コンソールを使用する場合\{#via-web-console}
 
-以下のデモでは、Zilliz Cloud Web コンソールでクラスターバックアップを作成する方法を紹介しています。
+以下のデモでは、Zilliz Cloud Web コンソールでクラスターバックアップを作成する方法を説明します。
 
 <Supademo id="cmcske0x90dpa9st802gnvbz9" title=""  />
 
@@ -72,7 +72,7 @@ Zilliz Cloud におけるバックアップとは、データ損失やシステ�
 
 1. **+ Manual Backup** をクリックします。
 
-1. **Backup Scope** で **クラスター** を選択します。
+1. **Backup Scope** として **クラスター** を選択します。
 
 1. バックアップする対象のクラスターを選択します。
 
@@ -80,7 +80,7 @@ Zilliz Cloud におけるバックアップとは、データ損失やシステ�
 
 </Procedures>
 
-### Via RESTful API\{#via-restful-api}
+### RESTful API を使用する場合\{#via-restful-api}
 
 次の例では、クラスター `in01-xxxxxxxxxxxxxx` のバックアップを作成します。RESTful API の詳細については、[Create Backup](/reference/restful/create-backup-v2) を参照してください。
 
@@ -98,7 +98,7 @@ curl --request POST \
       }'
 ```
 
-以下は出力例です。バックアップジョブが生成され、[project job center](./job-center) で進捗状況を確認できます。
+以下は出力例です。バックアップジョブが生成され、進捗状況は[プロジェクトのジョブセンター](/docs/byoc/job-center) で確認できます。
 
 ```bash
 {
@@ -111,13 +111,13 @@ curl --request POST \
 }
 ```
 
-## コレクション バックアップの作成\{#create-collection-backup}
+## コレクションバックアップの作成\{#create-collection-backup}
 
 クラスター内の特定のコレクションまたは一部のコレクションをバックアップするには、コレクションレベルのバックアップを作成します。
 
-### Via web console\{#via-web-console}
+### Web コンソールを使用する場合\{#via-web-console}
 
-以下のデモでは、Web コンソールでコレクションバックアップを作成する方法を紹介しています。
+以下のデモでは、Web コンソールでコレクションバックアップを作成する方法を説明します。
 
 <Supademo id="cmcskksub0dra9st8cy34b2vi" title=""  />
 
@@ -129,7 +129,7 @@ curl --request POST \
 
 1. **+ Manual Backup** をクリックします。
 
-1. **Backup Scope** で **コレクション** を選択します。
+1. **Backup Scope** として **コレクション** を選択します。
 
 1. バックアップする対象のコレクションを選択します。
 
@@ -137,7 +137,7 @@ curl --request POST \
 
 </Procedures>
 
-### Via RESTful API\{#via-restful-api}
+### RESTful API を使用する場合\{#via-restful-api}
 
 次の例では、クラスター `in01-xxxxxxxxxxxxxx` 内のコレクション `medium_articles` のバックアップを作成します。RESTful API の詳細については、[Create Backup](/reference/restful/create-backup-v2) を参照してください。
 
@@ -158,7 +158,7 @@ curl --request POST \
 }'
 ```
 
-以下は出力例です。バックアップジョブが生成され、[project job center](./job-center) で進捗状況を確認できます。
+以下は出力例です。バックアップジョブが生成され、進捗状況は[プロジェクトのジョブセンター](/docs/byoc/job-center) で確認できます。
 
 ```bash
 {
@@ -171,16 +171,16 @@ curl --request POST \
 }
 ```
 
-## FAQs\{#faqs}
+## よくある質問\{#faqs}
 
-### How long does a backup job take?\{#how-long-does-a-backup-job-take}
+### バックアップジョブにはどのくらいの時間がかかりますか？\{#how-long-does-a-backup-job-take}
 
-バックアップにかかる時間はデータサイズによって異なります。目安として、700 MB のバックアップには通常約 1 秒かかります。クラスターに 1,000 を超えるコレクションが含まれる場合は、処理に若干時間がかかることがあります。
+バックアップの所要時間はデータのサイズによって異なります。目安として、700 MB のバックアップには通常約 1 秒かかります。クラスターに 1,000 を超えるコレクションが含まれている場合、処理に少し時間がかかることがあります。
 
-### Can I perform DDL (Data Definition Language) operations during a backup?\{#can-i-perform-ddl-data-definition-language-operations-during-a-backup}
+### バックアップ中に DDL（データ定義言語）操作を実行できますか？\{#can-i-perform-ddl-data-definition-language-operations-during-a-backup}
 
-バックアップの実行中は、コレクションの作成や削除といった大規模な DDL（Data Definition Language）操作を避けることを推奨します。これらの操作はバックアップ処理に影響を与えたり、不整合な結果を引き起こしたりする可能性があります。
+バックアップの実行中は、コレクションの作成や削除など、主要な DDL（データ定義言語）操作を避けることをお勧めします。これらの操作はバックアップ処理に影響を及ぼしたり、結果に不整合を生じさせたりする可能性があるためです。
 
-### 元のクラスターが削除された場合、バックアップファイルは削除されますか？\{#will-backup-files-be-deleted-if-the-original-cluster-is-dropped}
+### 元のクラスターが削除された場合、バックアップファイルも削除されますか？\{#will-backup-files-be-deleted-if-the-original-cluster-is-dropped}
 
-これはバックアップファイルの作成方法によって異なります。[自動バックアップ](./schedule-automatic-backups) は元のクラスターとともに削除されますが、手動で作成したクラスターバックアップは永続的に保持され、クラスター削除時にも自動的には削除されません。不要になった場合は手動で削除する必要があります。
+これはバックアップファイルの作成方法によって異なります。[自動バックアップ](./schedule-automatic-backups) はすべて元のクラスターとともに削除されます。ただし、手動で作成したクラスターバックアップは永続的に保持され、クラスターが削除されても削除されることはありません。不要になった場合は、手動で削除する必要があります。

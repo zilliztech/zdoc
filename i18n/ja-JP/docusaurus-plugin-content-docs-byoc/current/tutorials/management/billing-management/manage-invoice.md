@@ -1,31 +1,31 @@
 ---
 title: "請求書の管理 | BYOC"
 slug: /manage-invoice
-sidebar_label: "請求書の管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "このガイドでは、Zilliz Cloud 組織の請求書を表示、ダウンロード、および追跡する方法について説明します。 | BYOC"
+description: "このガイドでは、Zilliz Cloud 組織の請求書を表示、ダウンロード、追跡する方法について説明します。 | BYOC"
 type: origin
-token: A3YdwRQwoiDLfkkPbwOcEOr3nLe
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-manage-invoice
+sidebar_label: "請求書の管理"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-invoice/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 請求書の管理
 
-このガイドでは、Zilliz Cloud 組織の請求書を表示、ダウンロード、および追跡する方法について説明します。
+このガイドでは、Zilliz Cloud 組織の請求書を表示、ダウンロード、追跡する方法について説明します。
 
-お支払い方法に応じて、請求書は Zilliz Cloud または契約したクラウドマーケットプレイスから発行される場合があります。
+お支払い方法に応じて、請求書は Zilliz Cloud またはサブスクリプションを登録したクラウドマーケットプレイスによって発行される場合があります。
 
 <Admonition type="info" title="Note">
 
@@ -39,7 +39,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <TabItem value="Cloud Console">
 
-![view-invoices](https://zdoc-images.s3.us-west-2.amazonaws.com/view-invoices.png "view-invoices")
+![請求書の一覧表示](https://zdoc-images.s3.us-west-2.amazonaws.com/view-invoices.png "請求書の一覧表示")
 
 <Procedures>
 
@@ -53,7 +53,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <TabItem value="Bash">
 
-リクエストは以下の例のようになります。ここで、`{TOKEN}` は [Organization Owner または Billing Admin ロール](./manage-platform-roles#predefined-organization-roles) を持つ認証用 API キーです。以下の `GET` リクエストは、組織のすべての請求書を一覧表示します。
+リクエストは次の例のようになります。ここで、`{TOKEN}` は、[Organization Owner または Billing Admin ロール](./manage-platform-roles#predefined-organization-roles) を持つ認証用 API キーです。次の `GET` リクエストは、組織のすべての請求書を一覧表示します。
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -95,7 +95,7 @@ curl --request GET \
 
 <Admonition type="info" title="Notes">
 
-API から返される結果では、金額はすべてセント単位です。
+API から返される結果では、すべての金額はセント単位です。
 
 </Admonition>
 
@@ -109,7 +109,7 @@ API から返される結果では、金額はすべてセント単位です。
 
 <TabItem value="Cloud Console">
 
-![view-invoice-detail](https://zdoc-images.s3.us-west-2.amazonaws.com/view-invoice-detail.png "view-invoice-detail")
+![請求書の詳細表示](https://zdoc-images.s3.us-west-2.amazonaws.com/view-invoice-detail.png "請求書の詳細表示")
 
 <Procedures>
 
@@ -117,7 +117,7 @@ API から返される結果では、金額はすべてセント単位です。
 
 1. **Invoices** タブに切り替えます。
 
-1. 対象の請求書の請求期間をクリックすると、詳細が表示されます。
+1. 対象の請求書の請求期間をクリックして、詳細を表示します。
 
 </Procedures>
 
@@ -125,7 +125,7 @@ API から返される結果では、金額はすべてセント単位です。
 
 <TabItem value="Bash">
 
-リクエストは以下の例のようになります。ここで、`{TOKEN}` は [Organization Owner または Billing Admin ロール](./manage-platform-roles#predefined-organization-roles) を持つ認証用 API キーです。以下の `GET` リクエストは、指定した請求書を記述します。
+リクエストは次の例のようになります。ここで、`{TOKEN}` は、[Organization Owner または Billing Admin ロール](./manage-platform-roles#predefined-organization-roles) を持つ認証用 API キーです。次の `GET` リクエストは、指定した請求書の詳細を取得します。
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -161,13 +161,13 @@ curl --request GET \
 
 上記のコマンドでは、
 
-- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値をご自身のものに置き換えてください。
+- `{API_KEY}`: API リクエストの認証に使用する認証情報です。値を自身の値に置き換えてください。
 
-- `{INVOICE_ID}`: 記述する請求書の ID です。
+- `{INVOICE_ID}`: 対象の請求書の ID です。
 
 <Admonition type="info" title="Notes">
 
-API から返される結果では、金額はすべてセント単位です。
+API から返される結果では、すべての金額はセント単位です。
 
 </Admonition>
 
@@ -175,11 +175,11 @@ API から返される結果では、金額はすべてセント単位です。
 
 </Tabs>
 
-### 請求書の支払い\{#pay-invoice}
+### 請求書を支払う\{#pay-invoice}
 
-請求書の支払い期限を過ぎた場合は、まずお支払い方法を確認・更新してから、Zilliz Cloud Web コンソールで支払いを再試行できます。
+請求書の支払期限が過ぎている場合は、まず支払い方法を確認して更新し、その後、Zilliz Cloud Web コンソールで支払いを再試行できます。
 
-![pay-invoice](https://zdoc-images.s3.us-west-2.amazonaws.com/pay-invoice.png "pay-invoice")
+![請求書の支払い](https://zdoc-images.s3.us-west-2.amazonaws.com/pay-invoice.png "請求書の支払い")
 
 <Procedures>
 
@@ -193,11 +193,11 @@ API から返される結果では、金額はすべてセント単位です。
 
 </Procedures>
 
-### 請求書のダウンロード\{#download-invoice}
+### 請求書をダウンロードする\{#download-invoice}
 
-以下に示す手順に従って、請求書をダウンロードすることもできます。
+次の手順に従って、請求書をダウンロードすることもできます。
 
-![download-invoices](https://zdoc-images.s3.us-west-2.amazonaws.com/download-invoices.png "download-invoices")
+![請求書のダウンロード](https://zdoc-images.s3.us-west-2.amazonaws.com/download-invoices.png "請求書のダウンロード")
 
 <Procedures>
 

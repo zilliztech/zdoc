@@ -1,40 +1,40 @@
 ---
 title: "クレジット | BYOC"
 slug: /credits
-sidebar_label: "クレジット"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "クレジットは、Zilliz Cloud の利用料金の支払いに充当できます。仕事用のメールアドレスで Zilliz Cloud に登録した場合、対象となる Zilliz Cloud のプログラムやイベントに参加した場合、または概念実証（PoC）のために Zilliz からクレジットを受け取った場合に、クレジットが付与されることがあります。 | BYOC"
+description: "クレジットは、Zilliz Cloud の利用料金の支払いに充当できます。仕事用のメールアドレスを使用して Zilliz Cloud に登録した場合、対象となる Zilliz Cloud のプログラムやイベントに参加した場合、または概念実証（PoC）のために Zilliz からクレジットを受け取った場合に、クレジットを受け取れることがあります。 | BYOC"
 type: origin
-token: YWhwwvlxOiGk9gkTm0Pc2w00npe
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-credits
+sidebar_label: "クレジット"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/credits/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # クレジット
 
-クレジットは、Zilliz Cloud の利用料金の支払いに充当できます。仕事用のメールアドレスで Zilliz Cloud に登録した場合、対象となる Zilliz Cloud のプログラムやイベントに参加した場合、または概念実証（PoC）のために Zilliz からクレジットを受け取った場合に、クレジットが付与されることがあります。
+クレジットは、Zilliz Cloud の利用料金の支払いに充当できます。仕事用のメールアドレスを使用して Zilliz Cloud に登録した場合、対象となる Zilliz Cloud のプログラムやイベントに参加した場合、または概念実証（PoC）のために Zilliz からクレジットを受け取った場合に、クレジットを受け取れることがあります。
+
 
 <Admonition type="info" title="Note">
 
-クレジットと支払い方法を管理するには、**Organization Owner** または **Organization Billing Admin** であることが必要です。
+クレジットと支払い方法を管理するには、**Organization Owner** または **Organization Billing Admin** である必要があります。
 
 </Admonition>
 
 ## クレジットの仕組み\{#how-credits-work}
 
-クレジットは、他の[支払い方法](./payment-billing#payment-methods)より先に、利用料金へ自動的に適用されます。
+クレジットは、他の [支払い方法](./payment-billing#payment-methods) より先に利用料金へ自動的に適用されます。
 
-複数の支払い方法または残高が利用可能な場合、Zilliz Cloud はそれらを次の順序で適用します。
+複数の支払い方法または残高が利用可能な場合、Zilliz Cloud は次の順序で適用します：
 
 1. クレジット
 
@@ -42,29 +42,32 @@ import Procedures from '@site/src/components/Procedures';
 
 1. クレジットカードまたは Marketplace サブスクリプション
 
-## クレジットの有効期限\{#credit-validity}
+## クレジットの有効期間\{#credit-validity}
 
-クレジットには有効期限があります。有効期限が切れたクレジットは、今後の利用料金の支払いに使用できません。
+クレジットには有効期限があります。有効期限が切れたクレジットは、将来の利用料金に充当できません。
 
-利用可能なクレジットを失わないようにするには、次の点を確認してください。
+利用可能なクレジットを失わないために、次の対応を行ってください：
 
-- 残りのクレジット残高を定期的に確認します。
+- 残りのクレジット残高を定期的に確認してください。
 
-- クレジットの有効期限までの残り日数を確認します。
+- クレジットの有効期限が切れるまでの日数を確認してください。
 
-- クレジットは有効期限内に使用します。
+- クレジットを有効期限前に使用してください。
 
-- 有効な支払い方法を追加して、クレジットの有効期限を 30 日から 1 年に延長します。
+- 有効な支払い方法を追加して、クレジットの有効期間を 30 日から 1 年に延長してください。
 
-- クレジットの有効期限について不明な点がある場合は、[Zilliz Support](http://support.zilliz.com) または担当営業にお問い合わせください。
+- クレジットの有効期間について不明点がある場合は、[Zilliz サポート](http://support.zilliz.com)またはアカウントエグゼクティブにお問い合わせください。
 
 ## クレジットと支払い方法\{#credits-and-payment-methods}
 
-クレジットは、Advance Pay 残高または Marketplace サブスクリプションのいずれかと併用できます。
 
-ただし、クレジットは長期的な支払い方法の代わりにはなりません。クレジットを使い切るか有効期限が切れ、他に有効な支払い方法がない場合、組織は高度な機能へのアクセスを失い、凍結状態になります。
 
-クレジットを使い切った後も Zilliz Cloud を引き続き利用するには、次のいずれかの支払い方法を設定してください。
+クレジットは、Advance Pay 残高または Marketplace サブスクリプションのいずれかと組み合わせて使用できます。
+
+
+ただし、クレジットは長期的な支払い方法の代わりにはなりません。クレジットがなくなるか有効期限が切れ、他に有効な支払い方法がない場合、組織は高度な機能へのアクセスを失い、凍結されます。
+
+クレジットの使用後も Zilliz Cloud の使用を続けるには、次のいずれかの支払い方法を設定してください：
 
 - [クレジットカード](./subscribe-by-adding-credit-card)
 
@@ -78,17 +81,17 @@ import Procedures from '@site/src/components/Procedures';
 
 ## クレジットを申請する\{#apply-for-credits}
 
-PoC のためにさらにクレジットが必要な場合は、[営業担当にお問い合わせ](http://zilliz.com/contact-sales)いただくか、担当営業にご連絡ください。
+PoC にさらにクレジットが必要な場合は、[営業担当者](http://zilliz.com/contact-sales)またはアカウントエグゼクティブにお問い合わせください。
 
-## クレジット残高を確認する\{#view-credit-balance}
+## クレジット残高を表示する\{#view-credit-balance}
 
-![残りの残高を示す Credits カードが表示された Billing Overview ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/billing-overview-page-with-the-credits-card-showing-the-remaining-balance.png "残りの残高を示す Credits カードが表示された Billing Overview ページ")
+![残りの残高を示す Credits カードがある Billing Overview ページ](https://zdoc-images.s3.us-west-2.amazonaws.com/billing-overview-page-with-the-credits-card-showing-the-remaining-balance.png "残りの残高を示す Credits カードがある Billing Overview ページ")
 
-クレジット残高を確認するには、次の手順を実行します。
+クレジット残高を表示するには、次の手順を実行します。
 
 <Procedures>
 
-1. Zilliz Cloud で対象の組織に移動します。
+1. Zilliz Cloud で組織に移動します。
 
 1. **Billing** に移動します。
 
@@ -98,9 +101,9 @@ PoC のためにさらにクレジットが必要な場合は、[営業担当に
 
 ## クレジットアラートを監視する\{#monitor-credit-alerts}
 
-Zilliz Cloud には、クレジットと支払いの健全性を監視するのに役立つ請求アラートが用意されています。
+Zilliz Cloud は、クレジットと支払い状況の監視に役立つ請求アラートを提供します。
 
 | **メトリクス** | **説明** | **推奨される対応** |
 | --- | --- | --- |
-| Credit Validity (days) | 無料クレジットの有効期限が切れるまでの日数。 | 対象となるクレジットを期限切れ前に使用するか、PoC を完全に完了するためにクレジットの有効期限を延長する必要がある場合は [Zilliz sales](http://zilliz.com/contact-sales) にお問い合わせください。 |
-| Remaining Credits (&#36;) | 残りのクレジット残高。 | クレジットを使い切る前に、別の支払い方法を追加または設定してください。PoC 用のクレジットを追加する場合は [Zilliz sales](http://zilliz.com/contact-sales) にお問い合わせいただけます。 |
+| クレジット有効期間（日） | 無料クレジットの有効期限が切れるまでの日数です。 | 対象となるクレジットを有効期限前に使用してください。PoC を完全に完了するためにクレジットの有効期限を延長する必要がある場合は、[Zilliz 営業担当者](http://zilliz.com/contact-sales)にお問い合わせください。 |
+| 残りのクレジット（&#36;） | 残りのクレジット残高です。 | クレジットがなくなる前に、別の支払い方法を追加または設定してください。PoC 用のクレジットを追加で希望する場合は、[Zilliz 営業担当者](http://zilliz.com/contact-sales)にお問い合わせいただけます。 |
