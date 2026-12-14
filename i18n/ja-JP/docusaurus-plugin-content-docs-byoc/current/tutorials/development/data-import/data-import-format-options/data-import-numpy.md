@@ -1,22 +1,22 @@
 ---
 title: "NumPy ファイルからのインポート | BYOC"
 slug: /data-import-numpy
-sidebar_label: "NumPy"
 beta: NEAR DEPRECATE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "`.npy` 形式は、単一の配列を保存するための NumPy の標準バイナリ形式](https//numpy.org/devdocs/reference/generated/numpy.lib.format.html) です。配列の shape と dtype 情報が含まれているため、異なるマシンでも正しく再構築できることが保証されます。生データを Parquet ファイルとして準備するには、BulkWriter ツールの使用をお勧めします。以下の図は、生データを一連の `.npy` ファイルにマッピングする方法を示しています。 | BYOC"
 type: origin
-token: FOwZwuxaWiuthnkZdedcGbJOnZf
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-data-import-numpy
+sidebar_label: "NumPy"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-numpy/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # NumPy ファイルからのインポート
 
@@ -42,7 +42,7 @@ import Admonition from '@theme/Admonition';
 
 - **大文字と小文字の区別**
 
-    辞書のキーとコレクションのフィールド名は大文字と小文字が区別されます。データ内の辞書のキーが、ターゲットコレクションのフィールド名と完全に一致していることを確認してください。ターゲットコレクションに **id** という名前のフィールドがある場合、各エンティティの辞書には **id** という名前のキーが必要です。**ID** や **Id** を使用するとエラーになります。 
+    ディクショナリのキーとコレクションのフィールド名では、大文字と小文字が区別されます。データ内のディクショナリのキーが、ターゲットコレクションのフィールド名と完全に一致していることを確認してください。ターゲットコレクションに **id** という名前のフィールドがある場合、各エンティティのディクショナリには **id.** という名前のキーが必要です。**ID** や **Id** を使用するとエラーが発生します。
 
 </Admonition>
 
@@ -57,13 +57,13 @@ import Admonition from '@theme/Admonition';
 │       │   ├── vector.npy
 │       │   ├── scalar_1.npy
 │       │   ├── scalar_2.npy
-│       │   └── $meta.npy 
+│       │   └── $meta.npy
 │       └── 2
 │           ├── id.npy
 │           ├── vector.npy
 │           ├── scalar_1.npy
 │           ├── scalar_2.npy
-│           └── $meta.npy  
+│           └── $meta.npy
 ```
 
 ## データのインポート\{#import-data}
@@ -150,13 +150,15 @@ Zilliz Cloud は、お使いのクラウドストレージからのデータイ�
 
 ## 制限事項\{#limits}
 
-クラウドストレージから NumPy ファイルでデータをインポートする際には、遵守すべきいくつかの制限があります。 
+クラウドストレージから NumPy ファイルでデータをインポートする際には、いくつかの制限に従う必要があります。
 
 <Admonition type="info" title="Notes">
 
 有効な NumPy ファイルのセットは、ターゲットコレクションのスキーマ内のフィールドにちなんで命名する必要があり、そのデータは対応するフィールド定義と一致している必要があります。
 
 </Admonition>
+
+
 
 <table>
    <tr>
@@ -176,5 +178,6 @@ Zilliz Cloud は、お使いのクラウドストレージからのデータイ�
      <td><p>1 TB</p></td>
    </tr>
 </table>
+
 
 データを自身で再構築するには [Prepare the data file](https://milvus.io/docs/bulk_insert.md#Prepare-the-data-file) を参照するか、[BulkWriter ツール](./use-bulkwriter) を使用してソースデータファイルを生成してください。[ここをクリックすると、上記の図のスキーマに基づいて準備されたサンプルデータをダウンロードできます](https://assets.zilliz.com/prepared_numpy_data.zip)。

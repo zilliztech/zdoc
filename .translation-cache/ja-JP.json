@@ -296,9 +296,9 @@
       "translatedAt": "2026-12-14T15:09:56.631Z"
     },
     "content/en/byoc/tutorials/development/collection/collection-on-console/manage-external-collections-console.md": {
-      "sourceHash": "6d077c69ac7561cf88e8d45e32195803ee7a6015e64e000ea6427ba91e949d17",
+      "sourceHash": "fc929c126b091d761c7e058b282f5047d4f9d5e7390bc7db4e368bab3ee61aed",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/collection-on-console/manage-external-collections-console.md",
-      "translatedAt": "2026-11-30T17:46:13.173Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/collection/drop-collection.md": {
       "sourceHash": "499849b8bb848daf1e1faca45e793183e34c71269f5901ff1f56c7610b96e23e",
@@ -311,9 +311,9 @@
       "translatedAt": "2026-12-11T14:51:37.674Z"
     },
     "content/en/byoc/tutorials/development/collection/external-collection/external-collection-limits.md": {
-      "sourceHash": "563d0845bf16f24c994e408468bd79f30450b8bf602bb14a5b94949c904a2001",
+      "sourceHash": "65324ed707e915c95da7285c747e6f4f386d19b59558d9d20e81ae361c8f534d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/external-collection/external-collection-limits.md",
-      "translatedAt": "2026-11-30T17:46:13.173Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/collection/load-release-collections.md": {
       "sourceHash": "d370a7469f2268f21e1658db4bf0ee0f456b119180ea761fbb39c846b846edaf",
@@ -351,9 +351,9 @@
       "translatedAt": "2026-12-11T14:51:37.674Z"
     },
     "content/en/byoc/tutorials/development/collection/truncate-collection.md": {
-      "sourceHash": "76ff8d2e23e534a384c351ee63d4cdc403db968c18e05a1c5fbf6f94c481ff07",
+      "sourceHash": "3093e52f25526b0fcd07935ef05f382fde0a6c8eb991c150bf527d8746b52eaf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/truncate-collection.md",
-      "translatedAt": "2026-11-05T12:48:14.916Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/collection/view-collections.md": {
       "sourceHash": "3e5d5d900f34509abffe69d21a490f1fbfd9c68c9a555eedb0bc9486c38f06b2",
@@ -361,64 +361,64 @@
       "translatedAt": "2026-11-09T12:44:47.358Z"
     },
     "content/en/byoc/tutorials/development/connect-for-lake-search.md": {
-      "sourceHash": "9dcff4207aea59f144a857ccf37134ca5ecc0b3f6881e45b09e56302614fa2cd",
+      "sourceHash": "e0d78cd34a463b2c0dae5fa5bbafd41188e6397ee43ffbd10c8b09ebbebd4a30",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/connect-for-lake-search.md",
-      "translatedAt": "2026-12-01T02:07:13.781Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/connect-to-serving-cluster.md": {
-      "sourceHash": "465eacf5ad52b72b28a2f6bb6da2f49f146bca1ee277880830df59ed51bc61cc",
+      "sourceHash": "0cd8d99da0363783b8c0b40b164a0ea9a8453aa4fbd29f66f46758165bc4e831",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/connect-to-serving-cluster.md",
-      "translatedAt": "2026-12-10T19:45:29.586Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-export/export-data-iterators.md": {
-      "sourceHash": "69224996b1cb66834cacd2813edf33e64ff40a961a5f891d8a42c3bc8b2f725b",
+      "sourceHash": "caf035773e21008321a7776b0a6033813434bf82b9517dcaad5e38b6e8069bb0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-export/export-data-iterators.md",
-      "translatedAt": "2026-11-09T12:44:47.358Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-format-options.md": {
-      "sourceHash": "cdf87f5843d3b025245195c3dddcc10719b969809c9e3fbdebe3bf47bd733244",
+      "sourceHash": "8f2a6b3613c70c8d559902835e55a4670a3211e3a7d22c6f35661dcaea1463ee",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/data-import-format-options/data-import-format-options.md",
-      "translatedAt": "2026-08-04T05:09:10.433Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-json.md": {
-      "sourceHash": "ce8d2a50ba406f07fde1a53006bcbe11e94b9635abe6260331a54c430c84d93e",
+      "sourceHash": "c02788d6d65625c96e4374326fe9edcc159df321e7d2f554e6825ed8668d274f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/data-import-format-options/data-import-json.md",
-      "translatedAt": "2026-11-09T12:46:01.582Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-numpy.md": {
-      "sourceHash": "4ee8c2f831f700403287e8ca86e1d4189ab55191dfbc0fb0d682e4bfd746cd4d",
+      "sourceHash": "53c535bbe96fd259c9d16661d90add427162e8c33a93c1da1914006e42a10046",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
-      "translatedAt": "2026-10-10T05:43:58.386Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-import/data-import-format-options/data-import-parquet.md": {
-      "sourceHash": "f8f0f989061a876e4cbccf1c09ec774e994fb89c2e8ecf85a89e132370af7405",
+      "sourceHash": "93ff3e98b29ddd9a59339fc851e63c4481a7b08bce2d4bf93c068745847072d2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/data-import-format-options/data-import-parquet.md",
-      "translatedAt": "2026-11-09T12:46:01.582Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-import/data-import-storage-options.md": {
-      "sourceHash": "f0a9b6c4d1c580f56db1803530bd06b4022ecbf721b0c070a58eacf7161346ae",
+      "sourceHash": "e52245c221ca6dc181a5e70a013e4721ddcdffa3f0a2387046060c4671d23b2a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/data-import-storage-options.md",
-      "translatedAt": "2026-09-19T13:47:07.007Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-import/data-import-zero-to-hero.md": {
-      "sourceHash": "64013c0f987d3fc81b6c6cc5fc1aa93111dbd30c30af34aa6c4d8726be53ac9d",
+      "sourceHash": "f217732ab23328dcecd7107f45cecabc71189e883ade8948b5367e6e567cb785",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/data-import-zero-to-hero.md",
-      "translatedAt": "2026-11-27T11:41:09.691Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-import/import-data/import-data-on-web-ui.md": {
-      "sourceHash": "09f67eac9885b716bed73221b4f8c4b2fa1b4c16d25e447c848305882897881f",
+      "sourceHash": "e4da0137cd9bb497c4f1164c48414dff0a65a48a3a72befc58f4f020ba1027b5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
-      "translatedAt": "2026-12-03T04:51:25.068Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-import/import-data/import-data-via-restful-api.md": {
-      "sourceHash": "981606160523a1180022f54246216420a92d386954174d1690648cef91de5665",
+      "sourceHash": "0e9db6529eaf2503dbc742fe598cef59df20b4b8ad71bfd91356a19ad0ac1e34",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
-      "translatedAt": "2026-11-11T04:48:46.318Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-import/import-data/import-data-via-sdks.md": {
-      "sourceHash": "406f73878db6c82cf00e490aab0e5151aa194406a248d29a35c0a79cceba96c9",
+      "sourceHash": "9707de52b2788c1c6f572791ce955929b2e72f9a3747a3a105c676470445b293",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "translatedAt": "2026-11-11T04:48:46.318Z"
+      "translatedAt": "2026-12-14T15:18:17.729Z"
     },
     "content/en/byoc/tutorials/development/data-import/import-data/import-data.md": {
       "sourceHash": "33e9babafad491f63b4ecd530714bbb5870ac1223753274cc703a205f5d32acd",

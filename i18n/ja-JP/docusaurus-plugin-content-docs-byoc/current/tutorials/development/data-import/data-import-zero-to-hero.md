@@ -1,17 +1,18 @@
 ---
 title: "データインポート実践 | BYOC"
 slug: /data-import-zero-to-hero
-sidebar_label: "ゼロから実践まで"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "データの準備とコレクションの設定から実際のデータインポートまで、Zilliz Cloud でデータのインポートをすばやく開始できる短期集中コースです。このチュートリアルでは、以下について学びます | BYOC"
 type: origin
-token: BjHZwBkk0iFScik49QMc1Wwjndb
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-data-import-zero-to-hero
+sidebar_label: "ゼロから実践まで"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-zero-to-hero/source.md"
 
 ---
 
@@ -93,7 +94,10 @@ compile 'io.milvus:milvus-sdk-java-bulkwriter:3.0.10'
 
 ### リモートストレージバケットを設定する\{#configure-your-remote-storage-bucket}
 
+
+
 - AWS S3 を使用してリモートバケットを設定します。
+
 
 - 次の情報を記録します。
 
@@ -214,7 +218,7 @@ schema.verify()
 print(schema)
 ```
 
-上記のコードのパラメーターは次のとおりです。
+上記のコードのパラメーターは以下のとおりです。
 
 - fields:
 
@@ -232,11 +236,11 @@ print(schema)
 
 - `auto_id=False`
 
-    これがデフォルト値です。**True** に設定すると、**BulkWriter** が生成ファイルにプライマリフィールドを含めなくなります。
+    これはデフォルト値です。**True** に設定すると、**BulkWriter** は生成ファイルにプライマリフィールドを含めなくなります。
 
 - `enable_dynamic_field=True`
 
-    デフォルト値は **False** です。**True** に設定すると、**BulkWriter** は生成ファイルに未定義のフィールドとその値をキーと値のペアとして含め、**&#36;meta** という名前の予約済み JSON フィールドに配置できます。
+    値のデフォルトは **False** です。**True** に設定すると、**BulkWriter** が未定義フィールドとその値をキーと値のペアとして生成ファイルに含め、**&#36;meta** という名前の予約済み JSON フィールドに配置できるようになります。
 
 </TabItem>
 
@@ -508,14 +512,14 @@ client.createCollection(request);
 
 ```python
 # Use `from pymilvus import RemoteBulkWriter, BulkFileType`
-# if your pymilvus version is earlier than 2.4.2 
+# if your pymilvus version is earlier than 2.4.2
 
 # Connections parameters to access the remote bucket
 conn = RemoteBulkWriter.S3ConnectParam(
     endpoint="s3.amazonaws.com", # Use "storage.googleapis.com" for Google Cloud Storage
     access_key=ACCESS_KEY,
     secret_key=SECRET_KEY,
-    bucket_name=BUCKET_NAME, 
+    bucket_name=BUCKET_NAME,
     secure=True
 )
 ```
@@ -1017,7 +1021,7 @@ System.out.println(jobId);
 
 ### タスクの進行状況を確認する\{#check-task-progress}
 
-次のコードは、5 秒ごとに一括インポートの進行状況を確認し、その進行状況をパーセンテージで出力します。
+次のコードは、5 秒ごとに一括インポートの進行状況を確認し、進行状況をパーセントで出力します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
@@ -1164,4 +1168,3 @@ System.out.println(listImportJobsResult);
     - すべての行を追加した後に **commit()** を呼び出すことを忘れないでください。
 
 - **bulk_import()** を使用する場合は、準備したデータをホストしているクラウドプロバイダーのエンドポイントと、ライターから返されたデータパスを連結してオブジェクト URL を構築します。
-

@@ -1,17 +1,18 @@
 ---
 title: "データのインポート（SDK） | BYOC"
 slug: /import-data-via-sdks
-sidebar_label: "SDK"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、SDK を使用して bulk-writer API と bulk-import API でコレクションにデータをインポートする方法について説明します。 | BYOC"
 type: origin
-token: MvgAwL4HIiuRRJkH0FwcJhxSnld
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-import-data-via-sdks
+sidebar_label: "SDK"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-via-sdks/source.md"
 
 ---
 
@@ -193,9 +194,12 @@ pymilvus BulkWriter は、要素が null を許容するサブフィールドと
 
 ## データをインポートする\{#import-data}
 
+
+
 データとコレクションの準備ができたら、オブジェクトストレージバケットやブロックストレージの blob コンテナーなどの外部ストレージを介して、データを特定のコレクションにインポートできます。
 
-### データをインポートする\{#import-data}
+### データをインポートする\{#import-data-1}
+
 
 外部ストレージを介してデータをインポートする場合は、次のようにします：
 
@@ -673,6 +677,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
+
 ## 関連トピック\{#related-topics}
 
 - [ストレージオプション](./data-import-storage-options)
@@ -681,4 +686,4 @@ curl --request POST \
 
 - [RESTful API を使用したデータのインポート](./import-data-via-restful-api)
 
-- [ゼロから始めるデータインポート](./data-import-zero-to-hero) 
+- [ゼロから学ぶデータインポート](./data-import-zero-to-hero)

@@ -1,22 +1,20 @@
 ---
 title: "外部コレクションの制限 | BYOC"
 slug: /external-collection-limits
-sidebar_label: "外部コレクションの制限"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は外部コレクションの生データを保存せず、外部データソースへのメタデータとマッピングのみを保持するため、外部コレクションは読み取り専用です。そのため、`insert`、`upsert`、`delete`、`import`、`flush`、`compact` などの書き込み操作やメンテナンス操作を Zilliz Cloud 側から実行することはできません。 | BYOC"
 type: origin
-token: P9HuwHZyXilwRTkVoDBcjAMlnrb
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-external-collection-limits
+sidebar_label: "外部コレクションの制限"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/external-collection-limits/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 外部コレクションの制限
 
@@ -37,6 +35,7 @@ Zilliz Cloud は外部コレクションの生データを保存せず、外部�
 - 外部コレクションでは、バックアップ、復元、および移行は現在サポートされていません。
 
 - 外部コレクションは、Lake-Search データベース内でのみ作成できます。サービング Dedicated クラスターでの外部コレクションの作成については、近日サポートを提供予定です。
+
 
 次の表では、外部コレクションとマネージドコレクションでサポートされる操作を詳しく比較します。
 

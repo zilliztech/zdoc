@@ -1,17 +1,18 @@
 ---
 title: "イテレーターを使用したデータのエクスポート | BYOC"
 slug: /export-data-iterators
-sidebar_label: "イテレーターの使用"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、Zilliz Cloud コレクションからデータをエクスポートする方法の例を説明します。 | BYOC"
 type: origin
-token: N6fZwCUXqiqoJEkFiVNcvDJEnnc
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-export-data-iterators
+sidebar_label: "イテレーターの使用"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/export-data-iterators/source.md"
 
 ---
 
@@ -63,7 +64,7 @@ TOKEN = "YOUR_CLUSTER_TOKEN"
 # 1. Set up a Milvus client
 client = MilvusClient(
     uri=CLUSTER_ENDPOINT,
-    token=TOKEN 
+    token=TOKEN
 )
 
 # 2. Create a collection
@@ -540,7 +541,7 @@ await client.InsertAsync(new InsertReq { CollectionName = "quick_setup", RowsDat
 
 1. すべてのデータを取得したら、`close()` メソッドを呼び出してイテレーターを閉じます。
 
-以下のコードスニペットは、**QueryIterator** API を使用して、エクスポートしたデータをファイルに追加する方法を示しています。  
+次のコードスニペットは、**QueryIterator** API を使用して、エクスポートしたデータをファイルに追加する方法を示しています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -796,4 +797,3 @@ Console.WriteLine($"exported {count} rows");
 
 </TabItem>
 </Tabs>
-

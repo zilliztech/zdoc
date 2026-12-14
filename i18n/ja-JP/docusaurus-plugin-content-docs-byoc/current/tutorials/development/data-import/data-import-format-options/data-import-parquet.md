@@ -1,22 +1,22 @@
 ---
 title: "Parquet ファイルからのインポート | BYOC"
 slug: /data-import-parquet
-sidebar_label: "Parquet（推奨）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Apache Parquet は、効率的なデータの保存と取得のために設計されたオープンソースの列指向データファイルフォーマットです。高性能な圧縮およびエンコーディング方式により複雑なデータを一括で管理でき、さまざまなプログラミング言語や分析ツールでサポートされています。 | BYOC"
 type: origin
-token: WtkSwXgDdiB0eTkEkorcDCFlnme
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-data-import-parquet
+sidebar_label: "Parquet（推奨）"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-parquet/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Parquet ファイルからインポートする
 
@@ -38,7 +38,7 @@ import Admonition from '@theme/Admonition';
 
 - **大文字と小文字の区別**
 
-    辞書のキーとコレクションのフィールド名は大文字と小文字を区別します。データ内の辞書のキーがターゲットコレクションのフィールド名と完全に一致することを確認してください。ターゲットコレクションに **id** という名前のフィールドがある場合、各エンティティの辞書には **id.** という名前のキーが必要です。**ID** または **Id** を使用するとエラーになります。 
+    辞書のキーとコレクションのフィールド名では、大文字と小文字が区別されます。データ内の辞書のキーがターゲットコレクションのフィールド名と完全に一致していることを確認してください。ターゲットコレクションに **id** という名前のフィールドが存在する場合、各エンティティの辞書には **id.** という名前のキーが必要です。**ID** または **Id** を使用するとエラーが発生します。
 
 </Admonition>
 
@@ -49,7 +49,7 @@ import Admonition from '@theme/Admonition';
 ```plaintext
 ├── parquet-folder
 │       ├── 1.parquet
-│       └── 2.parquet 
+│       └── 2.parquet
 ```
 
 ## データをインポートする\{#import-data}
@@ -164,9 +164,12 @@ Zilliz Cloud は、クラウドストレージからのデータインポート�
 
 ローカルの Parquet ファイルまたはクラウドストレージの Parquet ファイルからデータをインポートする際には、いくつかの制限事項に注意する必要があります。
 
+
+
 | **インポート方法** | **1 回のインポートあたりの最大ファイル数** | **最大ファイルサイズ** | **最大合計インポートサイズ** |
 | --- | --- | --- | --- |
 | ローカルファイルから | 1 ファイル | 1 GB | 1 GB |
 | オブジェクトストレージから | 1,000 ファイル | 10 GB | 1 TB |
+
 
 生データを Parquet ファイルに変換するには、[BulkWriter ツール](./use-bulkwriter) の使用をお勧めします。上記の図のスキーマに基づいて準備されたサンプルデータは、[こちらからダウンロードできます](https://assets.zilliz.com/prepared_parquet_data.parquet)。

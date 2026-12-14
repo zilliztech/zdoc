@@ -1,27 +1,27 @@
 ---
 title: "Serving クラスターへの接続 | BYOC"
 slug: /connect-to-serving-cluster
-sidebar_label: "Serving クラスターへの接続"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、多様なビジネスニーズに対応するさまざまなベクトルデータベースのデプロイオプションを提供します。 | BYOC"
 type: origin
-token: SFPlwOh8cigh8wkm9xLcXHlfnVh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-connect-to-serving-cluster
+sidebar_label: "Serving クラスターへの接続"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-to-serving-cluster/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Serving クラスターへの接続
 
-Zilliz Cloud は、多様なビジネスニーズに対応するため、さまざまなベクトルデータベースのデプロイオプションを提供しています。
+Zilliz Cloud は、多様なビジネスニーズに対応するさまざまなベクトルデータベースのデプロイオプションを提供します。
 
 - **Free**: 学習や個人プロジェクトの出発点となるオプションで、ストレージ、vCU の消費量、コレクション数に制限があります。
 

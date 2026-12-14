@@ -1,22 +1,22 @@
 ---
 title: "ストレージオプション | BYOC"
 slug: /data-import-storage-options
-sidebar_label: "ストレージオプション"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "データをインポートする前に、サポートされているクラウドストレージのオプションと、それぞれに対応する URL 形式を理解しておくことが重要です。これにより、リクエストが検証エラーを起こすことなく適切に処理されます。 | BYOC"
 type: origin
-token: TjxAw7lx6iNluBkR4a6czoHpn0f
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-data-import-storage-options
+sidebar_label: "ストレージオプション"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-storage-options/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # ストレージオプション
 
@@ -138,4 +138,3 @@ Zilliz Cloud では現在、クラスターをホストしているクラウド�
     - 長期認証情報を使用して認証する場合は、詳細について [アカウントアクセスキーを表示する](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage?tabs=azure-portal#view-account-access-keys) を参照してください
 
     - 短期認証情報を使用して認証する場合は、[この FAQ](/docs/faq-data-import#can-i-use-short-term-credentials-when-importing-data-from-an-object-storage-service) を参照してください。
-

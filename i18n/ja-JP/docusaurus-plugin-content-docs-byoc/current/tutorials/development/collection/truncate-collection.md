@@ -1,21 +1,21 @@
 ---
 title: "コレクションの Truncate | BYOC"
 slug: /truncate-collection
-sidebar_label: "コレクションの Truncate"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "コレクションの Truncate では、コレクションのスキーマ、制約、およびインデックスを保持したまま、すべてのエンティティを削除します。現在のタイムスタンプより前にフラッシュされたすべてのエンティティを検索およびクエリから隠し、バックグラウンドで削除するため、エンティティを削除するよりも効率的です。 | BYOC"
 type: origin
-token: JMtVw2kCYiunF9khkmHcFWbFnxf
-sidebar_position: 11
 displayed_sidebar: default
+token: cloud-truncate-collection
+sidebar_label: "コレクションの Truncate"
+sidebar_position: 11
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/truncate-collection/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
