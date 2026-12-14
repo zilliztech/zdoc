@@ -82,10 +82,13 @@ function cliPublicationCommands() {
 }
 
 function terraformPublicationCommands() {
-  return REST_PUBLICATION_STAGES.map(stage => Object.freeze({
+  // Terraform is zh-CN-localized since P3 (ja-JP stays deferred, D8): the sync
+  // candidate regenerates the zh pages, sidebar and derivation manifest from
+  // the same committed fragments + i18n overlay, mirroring rest/cli.
+  return REST_PUBLICATION_SITES.flatMap(site => REST_PUBLICATION_STAGES.map(stage => Object.freeze({
     command: 'pnpm',
-    args: Object.freeze(['docs-tooling', 'publish-group', '--site', 'en', '--group', 'terraform', '--stage', stage]),
-  }));
+    args: Object.freeze(['docs-tooling', 'publish-group', '--site', site, '--group', 'terraform', '--stage', stage]),
+  })));
 }
 
 function referenceManifestCommand(sourceCommit) {
