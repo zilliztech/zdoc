@@ -42,7 +42,7 @@
   "38-snapshot-operations-v2.json": "a0ef4f538ad0",
   "39-service-account-operations-v2.json": "f86fd7421414",
   "40-model-integration-operations-v2.json": "3db60d0ae709",
-  "41-customer-managed-encryption-keys-v2.json": "cc91fce8ddd7"
+  "41-customer-managed-encryption-keys-v2.json": "3fe25dd7c72a"
  },
  "operationCount": 280,
  "operations": [
@@ -56236,7 +56236,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -56611,7 +56612,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": true
+         "required": true,
+         "format": "int32"
         },
         {
          "name": "message",
@@ -56670,7 +56672,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -56924,7 +56927,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -57082,7 +57086,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
@@ -57338,7 +57343,8 @@
          "name": "code",
          "in": "body",
          "type": "integer",
-         "required": false
+         "required": false,
+         "format": "int32"
         },
         {
          "name": "data",
