@@ -8,11 +8,11 @@
     "upstream": {
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/milvus-sdk-node/v3.0.x",
-      "current": "2faadf15bc19c2b48fb88e73b70a52176be4f11c",
-      "next": "2faadf15bc19c2b48fb88e73b70a52176be4f11c"
+      "current": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "next": "6661ee1dc5243329b1ca89e8f7e838de9df6a151"
     },
     "tools": {
-      "zdoc": "6895a03a846c4add8049cd425a5fabfc2e04740a"
+      "zdoc": "ffdfe3c9348f63d4096b4defea5803ec74bf657c"
     },
     "config": {
       "files": [
@@ -57,6 +57,10 @@
           "sha256": "41a0c1f3bd846962c6bc3ad5628ed93a7ef75c62b3e393679dc2845ebf06dafa"
         },
         {
+          "path": "content/close.md",
+          "sha256": "cee9f20d2ea8384c5b047bb6595e9c992171e094ce19ee70f53c0980997732d2"
+        },
+        {
           "path": "content/create-collection-external-source.md",
           "sha256": "53fd62805eb9faaa954b52f5e75a77ead0e14f9f6291b9bd0a60782f8c60e534"
         },
@@ -85,8 +89,12 @@
           "sha256": "419dfe2d0c459a97bf16193f7edc9a3c6282d7a33729e84a0285fadcfe3b7efd"
         },
         {
+          "path": "content/session.md",
+          "sha256": "df9000160a4ce7112d0a530bdd0a0388cf15b9f7ef3de9fa54d2071f8b4cbd7c"
+        },
+        {
           "path": "manual.yaml",
-          "sha256": "2759f8f297f09118eb7317e9fb5d4445390511b522e8f0f40768778218357fd7"
+          "sha256": "06dac53f9b643d06c9612d3364d26bf0c86b95b74cd34d3096ee6e25e748fd2b"
         },
         {
           "path": "product-names.yaml",
@@ -577,7 +585,7 @@
       "channel": "current",
       "output": {
         "path": "node/Client/Client-MilvusClient.md",
-        "sha256": "da135fe0d1e3e453545afcb6f50eb29bfadb643c9291125218040273589aec5b"
+        "sha256": "7b45d62b59d7cf606bc1368c289ad5babd4f71781ea45997894c89484abdeac4"
       }
     },
     {
@@ -612,14 +620,13 @@
       "logical": "Client/close.md",
       "token": "Xwg8dMovYoRP94xNDjOc1TSNnsg",
       "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-node/v3.0.x/Client/close.md",
-        "commit": null
+        "kind": "cloud",
+        "file": "content/close.md"
       },
       "channel": "current",
       "output": {
         "path": "node/Client/Client-close.md",
-        "sha256": "d2ca661941c6712cc9642a9801b5c731040f5868e89040b36822f65acc642c71"
+        "sha256": "dc19109d6ed0ff1b24d9476ca44bc0c4477bd8fed089e61740165d75b4b75a06"
       }
     },
     {
@@ -694,14 +701,13 @@
       "logical": "Client/session.md",
       "token": "LPfrdnntOogNMRxwqvCccBgnnve",
       "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-node/v3.0.x/Client/session.md",
-        "commit": null
+        "kind": "cloud",
+        "file": "content/session.md"
       },
       "channel": "current",
       "output": {
         "path": "node/Client/Client-session.md",
-        "sha256": "eee4712dc2c33de125e1216c3c766b53751bad3b05462c7677cba5e673c0de05"
+        "sha256": "270b93b1f2269def83da8fb99e7aa2ad141f39fa604b08fead6e59f4ddd2c9e4"
       }
     },
     {
@@ -2775,7 +2781,7 @@
     },
     {
       "path": "node/Client/Client-MilvusClient.md",
-      "sha256": "da135fe0d1e3e453545afcb6f50eb29bfadb643c9291125218040273589aec5b"
+      "sha256": "7b45d62b59d7cf606bc1368c289ad5babd4f71781ea45997894c89484abdeac4"
     },
     {
       "path": "node/Client/Client-checkCompatibility.md",
@@ -2787,7 +2793,7 @@
     },
     {
       "path": "node/Client/Client-close.md",
-      "sha256": "d2ca661941c6712cc9642a9801b5c731040f5868e89040b36822f65acc642c71"
+      "sha256": "dc19109d6ed0ff1b24d9476ca44bc0c4477bd8fed089e61740165d75b4b75a06"
     },
     {
       "path": "node/Client/Client-closeConnection.md",
@@ -2811,7 +2817,7 @@
     },
     {
       "path": "node/Client/Client-session.md",
-      "sha256": "eee4712dc2c33de125e1216c3c766b53751bad3b05462c7677cba5e673c0de05"
+      "sha256": "270b93b1f2269def83da8fb99e7aa2ad141f39fa604b08fead6e59f4ddd2c9e4"
     },
     {
       "path": "node/Client/Client-use.md",

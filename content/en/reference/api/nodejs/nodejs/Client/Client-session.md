@@ -25,9 +25,17 @@ displayed_sidebar: nodeSidebar
 
 ---
 
+import Admonition from '@theme/Admonition';
+
 # session()
 
 This operation creates a lightweight DQL session bound to a target cluster ID. The session injects `cluster_id` into search/query/get requests.
+
+<Admonition type="info" icon="📘" title="Notes">
+
+This operation applies to Zilliz Cloud only.
+
+</Admonition>
 
 ```javascript
 const session = milvusClient.session(clusterId: string)
