@@ -199,7 +199,14 @@ test('renderRefreshReportMarkdown: UAT3 checklist tracks added or changed resour
     })
     assert.match(changedResource, /### UAT3 validation checklist/)
     assert.match(changedResource, /- \[ \] L1: `terraform plan` with a missing required attribute/)
+    assert.match(changedResource, /- \[ \] L1: `terraform plan` with an out-of-enum value/)
     assert.match(changedResource, /- \[ \] L2: minimal apply \+ destroy in a UAT3 window/)
+    assert.match(changedResource, /- BYOC-class resources stay not verifiable in UAT3/)
+    const removedOnly = renderRefreshReportMarkdown({
+        ...base,
+        diff: {providerChanged: false, resources: {added: [], removed: ['zillizcloud_old'], changed: []}, dataSources: emptyDiff},
+    })
+    assert.doesNotMatch(removedOnly, /UAT3 validation checklist/)
     const noDiff = renderRefreshReportMarkdown({...base})
     assert.doesNotMatch(noDiff, /UAT3 validation checklist/)
 })
