@@ -72,6 +72,7 @@ test('landing paths remain a bounded translation-only group', () => {
     'content/en/reference/cli/cli/Overview.md',
     'content/en/reference/api/cpp/cpp/cpp.md',
     'content/en/reference/api/rust/rust/rust.md',
+    'content/en/reference/terraform/index.md',
   ]);
   assert.deepEqual(paths.translationOutputs, [
     'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/home.md',
@@ -82,6 +83,7 @@ test('landing paths remain a bounded translation-only group', () => {
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli/Overview.md',
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/cpp.md',
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/rust.md',
+    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform/index.md',
   ]);
   assert.deepEqual(paths.sidebars, []);
 });

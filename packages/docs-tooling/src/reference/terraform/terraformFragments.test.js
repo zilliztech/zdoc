@@ -70,8 +70,9 @@ test('inventory matches the committed fragments exactly', () => {
   assertInventoryMatches(inventory, pages)
   const expected = buildInventory(pages)
   assert.deepEqual(inventory.locales, expected.locales)
-  assert.deepEqual(Object.keys(inventory.locales), ['en'])
+  assert.deepEqual(Object.keys(inventory.locales), ['en', 'zh-CN'])
   assert.equal(LOCALE_ROOTS.en, 'content/en/reference/terraform')
+  assert.equal(LOCALE_ROOTS['zh-CN'], 'content/zh-CN/reference/terraform')
 })
 
 test('attributes without an upstream description stay empty and are tolerated', () => {
@@ -89,9 +90,14 @@ test('attributes without an upstream description stay empty and are tolerated', 
   assert.ok(missing.every(value => typeof value === 'string' && value.includes('.')))
 })
 
-test('zh-CN generation fails closed until a complete translation overlay exists', () => {
+test('the committed zh-CN overlay is complete, and the completeness gate still fails closed', () => {
   const {pages} = committedPages()
-  assert.equal(loadTranslations(META_DIR, 'zh-CN'), null)
+  // The committed overlay (P3) must satisfy the fail-closed gate as-is: any
+  // fragment refresh that adds a description breaks zh generation until the
+  // overlay gains the translation.
+  const committed = loadTranslations(META_DIR, 'zh-CN')
+  assert.equal(committed.locale, 'zh-CN')
+  assert.doesNotThrow(() => assertTranslationsComplete(pages, committed, 'zh-CN'))
   assert.throws(
     () => assertTranslationsComplete(pages, null, 'zh-CN'),
     /TERRAFORM_TRANSLATION_MISSING: zh-CN/,
