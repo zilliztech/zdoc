@@ -122,6 +122,21 @@ function renderRefreshReportMarkdown(report) {
         list('added data sources', dataSources.added)
         list('changed data sources', dataSources.changed)
         list('removed data sources', dataSources.removed)
+        // design/13 §4.4: L1/L2 probes belong on the refresh PR review
+        // checklist, not in Fetch runtime. They render only when resources are
+        // added or changed — data-source-only and provider-only diffs need no
+        // cluster lifecycle validation.
+        if (resources.added.length + resources.changed.length > 0) {
+            lines.push('')
+            lines.push('### UAT3 validation checklist (new or changed resources)')
+            lines.push('')
+            lines.push('Behavior-level probes to run before merging (ladder: design/13 §4.4; the 2026-12-14 L0-L2 run is the working recipe):')
+            lines.push('')
+            lines.push('- [ ] L1: `terraform plan` with a missing required attribute — the rejection names exactly the documented required set')
+            lines.push('- [ ] L1: `terraform plan` with an out-of-enum value — the rejection lists the accepted set; a mismatch with the schema descriptions is an upstream issue (see zilliztech/terraform-provider-zillizcloud#250)')
+            lines.push('- [ ] L2: minimal apply + destroy in a UAT3 window — teardown is verified by `describe` reaching its terminal state, not by the destroy command returning')
+            lines.push('- BYOC-class resources stay not verifiable in UAT3 (schema comparison and upstream examples only)')
+        }
     }
     if (report.status === 'applied') {
         lines.push('')
