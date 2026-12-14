@@ -43,7 +43,12 @@ export const zhCNProfile = deepFreeze(SiteProfileSchema.parse({
         icon: 'code',
         items: referenceNavigation['zh-CN'].dropdown,
       },
-      referenceNavigation['zh-CN'].standalone,
+      {
+        label: 'Terraform 与 CLI',
+        prefix: '/reference',
+        icon: 'terminal',
+        items: referenceNavigation['zh-CN'].ops,
+      },
       {label: '版本说明书', href: '/docs/changelogs', prefix: '/docs/changelogs', icon: 'tag'},
     ],
   },
