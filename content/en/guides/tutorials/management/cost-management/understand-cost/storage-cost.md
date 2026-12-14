@@ -1,22 +1,20 @@
 ---
 title: "Storage Cost | Cloud"
 slug: /storage-cost
-sidebar_label: "Storage"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "In Zilliz Cloud, storage costs are incurred when you store data or backup files, regardless of whether your cluster is running. | Cloud"
 type: origin
-token: PNj2w5fY9ifr82kbX8ucKgXAn0r
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-storage-cost
+sidebar_label: "Storage"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/storage-cost/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Storage Cost
 
@@ -116,4 +114,3 @@ If you upload **10 GB** of data to a volume for import and keep it for **1 month
     - Cluster and volume storage: Minimum 1 hour charge.
 
     - Backup storage: Minimum 1 day charge.
-

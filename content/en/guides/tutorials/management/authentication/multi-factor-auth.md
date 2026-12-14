@@ -1,25 +1,23 @@
 ---
 title: "MFA | Cloud"
 slug: /multi-factor-auth
-sidebar_label: "MFA"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Authentication verifies your identity when you sign in to Zilliz Cloud. To strengthen this process, Zilliz Cloud supports multi-factor authentication (MFA). | Cloud"
 type: origin
-token: KHAMwm0HUiU6qdkH2LOcu0FFnug
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-multi-factor-auth
+sidebar_label: "MFA"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/multi-factor-auth/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # MFA
@@ -178,9 +176,8 @@ The following demo shows how to disable MFA enforcement for an organization.
 
 1. **Why can't I disable MFA?**
 
-    If your organization has enabled MFA enforcement, you cannot turn off MFA for your own account. 
+    If your organization has enabled MFA enforcement, you cannot turn off MFA for your own account.
 
 1.  **I’m an Organization Owner and some users are locked out after MFA enforcement. What should I do?**
 
     Ask those users to complete MFA setup when prompted at login. If they still cannot access the organization, [contact Zilliz Cloud support](http://support.zilliz.com) for assistance.
-

@@ -73,9 +73,9 @@ Ensure the following prerequisites are met before proceeding:
 
 ## Related topics\{#related-topics}
 
-- [API Keys](./manage-api-keys)
+- [API Keys](./undefined)
 
-- [Cluster Credentials (Console)](./cluster-credentials)
+- [Cluster Credentials (Console)](/docs/cluster-credentials)
 
 - [Set up a PrivateLink (AWS)](./setup-a-private-link-aws)
 

@@ -1,22 +1,22 @@
 ---
 title: "Lake-Search Cost | Cloud"
 slug: /lake-search-cost
-sidebar_label: "Lake-Search Cost"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Lake-Search in Zilliz Cloud follows a usage-based billing model. You are charged for query compute and index-building compute consumed by your workloads. | Cloud"
 type: origin
-token: O1qjwpv0Ri9afmkSUwWcU2aTn5f
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-lake-search-cost
+sidebar_label: "Lake-Search Cost"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/lake-search-cost/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Lake-Search Cost
 
@@ -62,7 +62,7 @@ You incur Indexing CU cost in the following scenarios:
 
 - Incremental index builds triggered by `Refresh`
 
-### Cost calculation\{#cost-calculation}
+### Cost calculation\{#cost-calculation-1}
 
 ```plaintext
 Indexing CU Cost = Indexing CU Unit Price × Number of Indexing CU x Time
@@ -76,7 +76,7 @@ Indexing CU Cost = Indexing CU Unit Price × Number of Indexing CU x Time
 
 <Admonition type="info" title="Note">
 
-On the [Usage](./analyze-cost) and [Invoice](./view-invoice) pages, indexing CU costs are shown as totals by database rather than by individual job.  
+On the [Usage](./analyze-cost) and [Invoice](./view-invoice) pages, indexing CU costs are shown as totals by database rather than by individual job.
 
 </Admonition>
 
@@ -107,4 +107,3 @@ Then:
 `Indexing CU Cost = (120 ÷ 60) x $0.41 = $0.82`
 
 `Total Lake-Search Cost = $1.64 + $0.82 = $2.46`
-

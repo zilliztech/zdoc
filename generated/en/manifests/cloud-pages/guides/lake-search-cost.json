@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "lake-search-cost",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "50c043f605721a848dffc87959e4791f112cfc79e7891b32be129651a0c98108",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/cost-management/understand-cost/lake-search-cost.md",
+      "sha256": "38ca80b232cea85745c4d25a7a7068353dbd481467f73c8104f6f55388a9faae",
+      "channels": {
+        "current_sha256": "815d703fc7e27c6eba2c202947f6fce7c7a37b075de5b1ede77e4e7d140dc0c9",
+        "next_sha256": "815d703fc7e27c6eba2c202947f6fce7c7a37b075de5b1ede77e4e7d140dc0c9"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "O1qjwpv0Ri9afmkSUwWcU2aTn5f"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "subscribe-on-gcp-marketplace",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "6c8f21ceca86e57d6dd48534bae08f246aacb4d8c242620f790423dd72d74fd8",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace.md",
+      "sha256": "45eff8810173fcddbf02dc9ed3fd01ff5cd48f6a8d31af88f5e0db1268934e23",
+      "channels": {
+        "current_sha256": "7ae449ae9abbb9ff26913f6ab83df73da8199de255f81a220174085281cd16bf",
+        "next_sha256": "7ae449ae9abbb9ff26913f6ab83df73da8199de255f81a220174085281cd16bf"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace.md",
+      "sha256": "456822cdfeff7f56ce852400f363dcc7c779f8eb0926dc0ae3a179a5727e2ada",
+      "channels": {
+        "current_sha256": "8aa0260cbbc46de532aba2a5449d92a93edbe81d7e37a7fd48faa48f9610aeec",
+        "next_sha256": "8aa0260cbbc46de532aba2a5449d92a93edbe81d7e37a7fd48faa48f9610aeec"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "MIqTw7iJ4iQAtVkYKiEc98a7nsh"
+}

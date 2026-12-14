@@ -1,32 +1,32 @@
 ---
 title: "Understand Invoices | Cloud"
 slug: /view-invoice
-sidebar_label: "Understand Invoices"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud charges at the organization level. | Cloud"
 type: origin
-token: PBEbwjRu9iyyaFkZnuzcINHCnke
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-view-invoice
+sidebar_label: "Understand Invoices"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-invoice/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
 # Understand Invoices
 
-Zilliz Cloud charges at the organization level. 
+Zilliz Cloud charges at the organization level.
 
 To access invoices, you must have either **Organization Owner** or **Organization Billing Admin** permissions.
 
 <Admonition type="info" title="Notes">
 
-If you subscribe on Marketplace, you will receive invoices for your Zilliz Cloud usage through the Marketplace. 
+If you subscribe on Marketplace, you will receive invoices for your Zilliz Cloud usage through the Marketplace.
 
 </Admonition>
 
@@ -38,17 +38,22 @@ Each invoice is composed of several key components. This section will walk throu
 
 The billing cycle, displayed at the top of your invoice, shows the period during which charges are calculated, along with the payment due date.
 
+
 ![Vp6Rwz3Eph1IuXbQgKScVcSEnZg](https://zdoc-images.s3.us-west-2.amazonaws.com/Vp6Rwz3Eph1IuXbQgKScVcSEnZg.png)
+
 
 - **Billing Cycle:** Typically a month-long period starting at 00:00:00 (UTC) on the first day of the previous month and ending at 23:59:59 (UTC) on the last day of that month. For example, Zilliz Cloud issues the invoice for August on September 1, 2024, with the billing period running from August 1, 2024, at 00:00:00 (UTC) to August 31, 2024, at 23:59:59 (UTC). Charges accumulate for your usage throughout this period and your invoice status remains “**unbilled**”.
 
 - **Data of Issue:** The date your invoice is generated. On this day, the invoice status changes to “**unpaid**,” and payment can be made. If you have added a payment method (e.g., credit card or marketplace subscription), it will be charged automatically. Upon successful payment, the invoice status updates to “**paid**”. In case of a failed payment, notification emails will be sent to the **Organization Owner(s)** and **Billing Admin(s)**.
+
 
 - **Due Date:** The final day to make your payment.  If payment is not received by this date, your invoice enters the **Grace Period**.
 
 - **Grace Period:** A 14-day window during which payments can still be made. During this time, daily email reminders are sent, and the invoice status remains “**unpaid**” until successful payment.
 
 - **Overdue Date:** If the payment remains unpaid, the invoice status becomes “**overdue**”. It is recommended to pay promptly, as your organization may be frozen the next day. Without payment within one day of freezing, all clusters (Serverless and Dedicated) will be automatically moved to [recycle bin](./use-recycle-bin) and will be retained there for 30 days.
+
+
 
 ## Invoice status\{#invoice-status}
 
@@ -80,6 +85,7 @@ The summary section provides a high-level overview of the charges on your invoic
 
 - **Amount Due/Amount Paid:** The final amount you need to pay or have paid.
 
+
 ## Summary by cluster plan\{#summary-by-cluster-plan}
 
 Zilliz Cloud offers three cluster types: Free, Serverless, and Dedicated. Charges apply only for Serverless and Dedicated clusters.
@@ -88,7 +94,7 @@ Zilliz Cloud offers three cluster types: Free, Serverless, and Dedicated. Charge
 
     <Admonition type="info" title="Notes">
 
-    For Dedicated cluster cost, runtime is defined as the period during which the cluster status is "**Running**", "**Modifying**", "**Frozen**", etc. Cluster under the following four statuses is not charged: "**Creating**", "**Suspending**", "**Resuming**", or "**Suspended**." 
+    For Dedicated cluster cost, runtime is defined as the period during which the cluster status is "**Running**", "**Modifying**", "**Frozen**", etc. Cluster under the following four statuses is not charged: "**Creating**", "**Suspending**", "**Resuming**", or "**Suspended**."
 
     </Admonition>
 
@@ -98,7 +104,7 @@ Additional charges include:
 
 - **Backup Costs:** Calculated as `Backup File Size x Backup Retention Period` and measured in  "GB-month", which refers to the usage of 1 GB of backup file retained for 1 month. <strong>Backup is billed at a minimum of 1 day, even for shorter retention period.</strong> This means if the backup file is created but kept for less than one day, it will still be charged at the rate for one day.
 
-- **Storage Costs:** Calculated as `Current Storage Size x Cluster Runtime` and measured in "GB-Hour", which refers to the usage of 1 GB of data stored for 1 hour. **Storage is billed at a minimum of 1 hour, even for shorter storage durations.** 
+- **Storage Costs:** Calculated as `Current Storage Size x Cluster Runtime` and measured in "GB-Hour", which refers to the usage of 1 GB of data stored for 1 hour. **Storage is billed at a minimum of 1 hour, even for shorter storage durations.**
 
     <Admonition type="info" title="Notes">
 
@@ -106,9 +112,10 @@ Additional charges include:
 
     </Admonition>
 
+
 ## Invoice details\{#invoice-details}
 
-This section provides a detailed breakdown of charges for each billable item. 
+This section provides a detailed breakdown of charges for each billable item.
 
 ## Billing profile\{#billing-profile}
 
@@ -120,9 +127,9 @@ To edit the billing profile, refer to [Update Billing Profile](./update-billing-
 
 1. **What is the start and end time of an invoice?**
 
-    **Explanation:** The billing period starts at 00:00:00 (UTC) on the first day of the previous month and ending at 23:59:59 (UTC) on the last day of that month. 
+    **Explanation:** The billing period starts at 00:00:00 (UTC) on the first day of the previous month and ending at 23:59:59 (UTC) on the last day of that month.
 
-    <strong>Example:</strong> Zilliz Cloud issues the invoice for August on September 1, 2024, with the billing period running from August 1, 2024, at 00:00:00 (UTC) to August 31, 2024, at 23:59:59 (UTC). 
+    <strong>Example:</strong> Zilliz Cloud issues the invoice for August on September 1, 2024, with the billing period running from August 1, 2024, at 00:00:00 (UTC) to August 31, 2024, at 23:59:59 (UTC).
 
 1. **How precise are the amounts displayed in the usage details on Zilliz Cloud?**
 
@@ -137,6 +144,7 @@ To edit the billing profile, refer to [Update Billing Profile](./update-billing-
     **Possible Cause:** Only **Organization Owners** or **Billing Admins** have access to invoices.
 
     **Solution:** Ensure you have the necessary permissions. Contact your Organization Owner or Billing Admin if you're not able to access invoices.
+
 
 1. **What happens if my payment method fails?**
 
@@ -172,7 +180,7 @@ To edit the billing profile, refer to [Update Billing Profile](./update-billing-
 
     **Explanation:** If you have received an email indicating that your organization has been frozen, it means your payment is overdue and access to Zilliz Cloud services is limited.
 
-    **Solution:** 
+    **Solution:**
 
     To unfreeze the organization:
 
@@ -192,7 +200,7 @@ To edit the billing profile, refer to [Update Billing Profile](./update-billing-
 
     - When payment is successful, go to Recycle Bin to restore your deleted cluster.
 
-    **Tip:** 
+    **Tip:**
 
     - Deleted clusters are retained in the recycle bin for 30 days. If you still need the clusters, pease make the overdue payments within 30 days from cluster deletion.
 

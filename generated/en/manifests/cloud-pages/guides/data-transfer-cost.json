@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "data-transfer-cost",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "09aab83ffa93be67093f9d4aae51772a8db294f839ce9d6eba33cea5d48e9165",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/cost-management/understand-cost/data-transfer-cost.md",
+      "sha256": "0e7153475837d8871a33b3f55077430de07123e7f51674869dbe9e69cddc8bb2",
+      "channels": {
+        "current_sha256": "5d3dff5f13df27abcbc80be30f9d90fb54ec70488c5a0546a00564e0be6464c4",
+        "next_sha256": "5d3dff5f13df27abcbc80be30f9d90fb54ec70488c5a0546a00564e0be6464c4"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "BClgwKlHaiushBkPPssclTkYnef"
+}

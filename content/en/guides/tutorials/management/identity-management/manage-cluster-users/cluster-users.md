@@ -52,9 +52,9 @@ This feature is available only to **Dedicated** clusters.
 
     - (Optional) Enter the description of the user.
 
-    - Grant this user either a built-in cluster role or [a custom cluster role](./cluster-roles).
+    - Grant this user either a built-in cluster role or [a custom cluster role](/docs/cluster-roles).
 
-    - Set the password for this cluster user. This password will be used for [authentication](./cluster-credentials).
+    - Set the password for this cluster user. This password will be used for [authentication](/docs/cluster-credentials).
 
 1. Click on **Create**.
 
@@ -82,7 +82,7 @@ Each cluster can have up to 500 cluster users.
 
     - (Optional) Enter the description of the user.
 
-    - Grant this user either a built-in cluster role or [a custom cluster role](./cluster-roles).
+    - Grant this user either a built-in cluster role or [a custom cluster role](/docs/cluster-roles).
 
 1. Click on **Confirm**.
 

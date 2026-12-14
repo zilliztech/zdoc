@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-platform-roles",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "e424ab884ed1ea7b1aada09b1d14775f969b06227f36473755bdabe9161125a1",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/access-control/manage-platform-roles.md",
+      "sha256": "309cd193afd50ae79d07000cc0930d5c919c93f53207f121b7462def733b4153",
+      "channels": {
+        "current_sha256": "c77fbb411acdb42d353d343767c44e8341cc4f1bfda5618c70ec247fcafb783d",
+        "next_sha256": "c77fbb411acdb42d353d343767c44e8341cc4f1bfda5618c70ec247fcafb783d"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/access-control/manage-platform-roles.md",
+      "sha256": "f5eb3dce7d09a6c7131f05d51b0f6e65df413630e4e71a340229c235773be8a1",
+      "channels": {
+        "current_sha256": "979362f342313b712efe24a3d3a78dd0bac1914f08938f4b9cef83965fdfc0e1",
+        "next_sha256": "979362f342313b712efe24a3d3a78dd0bac1914f08938f4b9cef83965fdfc0e1"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "MyKpwdBxUizDsukJm5Kc8orenbT"
+}

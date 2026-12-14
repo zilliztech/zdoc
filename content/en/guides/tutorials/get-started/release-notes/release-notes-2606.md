@@ -58,7 +58,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Enhancements\{#enhancements}
 
-        - **Restore to a specific major version** — When restoring a cluster from a backup created within the last 30 days, you can now choose which Milvus major version to restore to. For example, restore a 2.5.x backup to a new 2.5.x cluster instead of being forced to upgrade to 2.6.x — critical for disaster recovery scenarios where version consistency matters. For details, refer to [Restore from Backup Files](./restore-from-backup-files) and [Use Recycle Bin](./use-recycle-bin).
+        - **Restore to a specific major version** — When restoring a cluster from a backup created within the last 30 days, you can now choose which Milvus major version to restore to. For example, restore a 2.5.x backup to a new 2.5.x cluster instead of being forced to upgrade to 2.6.x — critical for disaster recovery scenarios where version consistency matters. For details, refer to [Restore from Backup Files](./restore-from-backup-files) and [Use Recycle Bin](/docs/use-recycle-bin).
 
         - **Description field for clusters, projects, and API keys** — You can now add and update descriptions for your clusters and projects through both the web console and REST API. API key descriptions are currently supported through the web console only, making it easier to organize and identify resources at scale.
 

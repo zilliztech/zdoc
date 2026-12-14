@@ -120,7 +120,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Legacy Migration**: Email-only MFA will be deprecated. Existing users will be prompted to migrate to an authenticator app.
 
-        For details, refer to [MFA](./multi-factor-auth).
+        For details, refer to [MFA](/docs/multi-factor-auth).
 
     </div>
 

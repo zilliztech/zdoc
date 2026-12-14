@@ -1,23 +1,22 @@
 ---
 title: "Manage Project Jobs | BYOC"
 slug: /job-center
-sidebar_label: "Project Jobs"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud offers an intuitive Jobs page that integrates all historical and asynchronous data tasks within the same project. | BYOC"
 type: origin
-token: RY8ww0NDQi8yU9kNpjicHP7Gn4b
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-job-center
+sidebar_label: "Project Jobs"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/job-center/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Project Jobs
@@ -31,6 +30,8 @@ Select a project. In the left navigation pane, choose **Jobs**. On the displayed
 The following job information is displayed:
 
 - Type and Description: The purpose and information of the job. There are certain types of job on this page.
+
+
 
     <table>
        <tr>
@@ -55,7 +56,7 @@ The following job information is displayed:
          <td><p>Restore a collection or several collections from a backup file</p></td>
        </tr>
        <tr>
-         <td><p><a href="./export-backup-files">Export Backup File</a></p></td>
+         <td><p><a href="/docs/export-backup-files">Export Backup File</a></p></td>
          <td><p>Export a backup file to the specified object storage service</p></td>
        </tr>
        <tr>
@@ -91,6 +92,7 @@ The following job information is displayed:
          <td><p>Increase or decrease the number of replicas of a cluster.</p></td>
        </tr>
     </table>
+
 
 - Status: Job status, which can be Successful, In Progress, Pending, Failed, Canceled.
 

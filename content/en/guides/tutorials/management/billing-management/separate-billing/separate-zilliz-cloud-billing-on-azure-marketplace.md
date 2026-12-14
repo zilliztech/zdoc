@@ -1,23 +1,22 @@
 ---
 title: "Separate Zilliz Cloud Billing on Microsoft Marketplace | Cloud"
 slug: /separate-zilliz-cloud-billing-on-azure-marketplace
-sidebar_label: "Microsoft Marketplace"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "If you need to separate Zilliz Cloud billing on Microsoft Marketplace by business unit, team, use case, application, or cost center, the recommended pattern is to use one Azure subcription, one Microsoft Marketplace subscription and one Zilliz Cloud organization per business unit. | Cloud"
 type: origin
-token: RLu1wO0FpiisJxkkViQcq039nff
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-separate-zilliz-cloud-billing-on-azure-marketplace
+sidebar_label: "Microsoft Marketplace"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/separate-zilliz-cloud-billing-on-azure-marketplace/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Separate Zilliz Cloud Billing on Microsoft Marketplace
@@ -197,4 +196,3 @@ Use the following components to reconcile the Microsoft billing view and the Zil
 - Separate Microsoft invoice PDFs depend on the Microsoft billing account type and are not guaranteed by Zilliz Cloud architecture alone.
 
 - Commercial terms such as committed spend, private offers, or shared commitments across multiple Marketplace subscriptions should be confirmed with Microsoft Sales or Marketplace Operations.
-

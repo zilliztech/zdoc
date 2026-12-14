@@ -28,11 +28,11 @@ This option is recommended for most enterprise-grade production deployments wher
 
 **Best suited for:**
 
-- Managing user [roles](./manage-platform-roles#manage-project-roles) with moderate isolation
+- Managing user [roles](/docs/byoc/manage-platform-roles) with moderate isolation
 
 **Benefits:**
 
-- Fine-grained user access control at the [project](./manage-projects) level
+- Fine-grained user access control at the [project](/docs/byoc/manage-projects) level
 
 - Consolidated billing with per-environment usage tracking
 

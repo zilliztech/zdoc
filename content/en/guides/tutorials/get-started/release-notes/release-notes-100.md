@@ -50,7 +50,7 @@ We are pleased to announce the general availability of a significant update to Z
 
     Another advantage is the ability to view costs through AWS Cost Explorer. This tool lets you easily track expenses and gain insight into billing and cost management processes.
 
-    For details, refer to [Subscribe on AWS Marketplace](./subscribe-on-aws-marketplace).
+    For details, refer to [Subscribe on AWS Marketplace](/docs/subscribe-on-aws-marketplace).
 
 - Rolling Upgrade
 
@@ -70,7 +70,7 @@ We are pleased to announce the general availability of a significant update to Z
 
     Data security is always our top priority. With this release, we are introducing the Recycler Bin on Zilliz Cloud, which makes your data even safer. For example, suppose your users drop your databases or automatically delete them due to prolonged inactivity in free trials or service suspension due to outstanding fees. In that case, Zilliz cloud will automatically move your database/collection to the recycler bin, and you can recover the data any time in the next 30 days.
 
-    For details, refer to [Use Recycle Bin](./use-recycle-bin).
+    For details, refer to [Use Recycle Bin](/docs/use-recycle-bin).
 
 - Database Migration from Open Source Milvus
 

@@ -20,7 +20,7 @@ import Admonition from '@theme/Admonition';
 
 # Identity Management Overview
 
-Zilliz Cloud uses identities to represent the people, groups, and applications that access its resources. Identity management controls how these identities are created, invited, synchronized, removed, or authenticated. [Access Control Explained](./access-control-overview) determines what each identity can access and which actions it can perform.
+Zilliz Cloud uses identities to represent the people, groups, and applications that access its resources. Identity management controls how these identities are created, invited, synchronized, removed, or authenticated. [Access Control Explained](/docs/byoc/access-control-overview) determines what each identity can access and which actions it can perform.
 
 # Identity and access model\{#identity-and-access-model}
 
@@ -73,5 +73,5 @@ Applications authenticate as a service account using its API keys. All API keys 
 
 You can create a service account at the organization or project level. An organization service account can be assigned access to selected projects, while a project service account is limited to the project where it was created.
 
-For instructions, see [Manage Service Accounts](./manage-service-accounts) and [API Keys](./manage-api-keys).
+For instructions, see [Manage Service Accounts](/docs/byoc/manage-service-accounts) and [API Keys](/docs/byoc/manage-api-keys).
 

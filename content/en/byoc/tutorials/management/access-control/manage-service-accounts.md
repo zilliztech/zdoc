@@ -1,23 +1,22 @@
 ---
 title: "Manage Service Accounts | BYOC"
 slug: /manage-service-accounts
-sidebar_label: "Manage Service Accounts"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide explains how to create and manage service accounts in Zilliz Cloud. | BYOC"
 type: origin
-token: UxGmwzyqLiJhkRkSFHNcv0HBnOc
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-manage-service-accounts
+sidebar_label: "Manage Service Accounts"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-service-accounts/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Service Accounts
@@ -54,7 +53,7 @@ Create an organization service account when an application needs organization-le
 
 1. Enter a **Name** and an optional **Description**.
 
-1. Select the use case that matches the required access. 
+1. Select the use case that matches the required access.
 
     Select **Project Management and Data Access** for project-level access, or select the appropriate organization-level management option.
 
@@ -162,7 +161,7 @@ The available actions depend on your permissions and the service account's creat
 
 ### Delete a service account\{#delete-a-service-account}
 
-Delete a service account when it is no longer needed. 
+Delete a service account when it is no longer needed.
 
 You need to delete all associated API keys before deleting the service account.
 

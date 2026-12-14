@@ -88,7 +88,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Maintenance Window\{#maintenance-window}
 
-        The maintenance window experience has been redesigned with an extended 4-hour minimum duration, email and in-console notifications at 7/3/1 days before upgrades, the ability to defer upgrades by 7 days, and availability for all Business Critical and Enterprise plans. For details, refer to [Configure Maintenance Windows](./organization-settings#set-up-preferred-maintenance-window).
+        The maintenance window experience has been redesigned with an extended 4-hour minimum duration, email and in-console notifications at 7/3/1 days before upgrades, the ability to defer upgrades by 7 days, and availability for all Business Critical and Enterprise plans. For details, refer to [Configure Maintenance Windows](/docs/organization-settings).
 
         ## Cluster Admin Role\{#cluster-admin-role}
 
@@ -98,7 +98,7 @@ import Grid from '@site/src/components/Grid';
 
         - Per-Cluster Scoping: The role can be assigned to specific clusters, enabling fine-grained separation of duties across environments and workloads.
 
-        - Note: Customized API Keys do not currently support the Cluster Admin role. For details, refer to [Manage Platform Roles](./manage-platform-roles#manage-project-roles).
+        - Note: Customized API Keys do not currently support the Cluster Admin role. For details, refer to [Manage Platform Roles](/docs/manage-platform-roles).
 
         ## Zilliz Cloud BYOC supports Tiered-Storage Cluster\{#zilliz-cloud-byoc-supports-tiered-storage-cluster}
 

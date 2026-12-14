@@ -23,7 +23,7 @@ import TabItem from '@theme/TabItem';
 
 In Zilliz Cloud, you can create cluster users and assign them cluster roles to define the privileges, achieving data security.
 
-This guide will walk you through how to create a cluster user, grant a role to a user, revoke a role from a user, and finally drop a user. For details about cluster roles, refer to [Manage Cluster Roles (Console)](./cluster-roles).
+This guide will walk you through how to create a cluster user, grant a role to a user, revoke a role from a user, and finally drop a user. For details about cluster roles, refer to [Manage Cluster Roles (Console)](/docs/byoc/cluster-roles).
 
 ## Create a user\{#create-a-user}
 

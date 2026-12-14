@@ -1,26 +1,26 @@
 ---
 title: "Data Transfer Cost | Cloud"
 slug: /data-transfer-cost
-sidebar_label: "Data Transfer"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Data transfer can be traffic coming into Zilliz Cloud, leaving Zilliz Cloud out into the internet, or in between two resources within Zilliz Cloud. Data transfer costs in Zilliz Cloud are billed based on the amount of data transferred. | Cloud"
 type: origin
-token: BClgwKlHaiushBkPPssclTkYnef
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-data-transfer-cost
+sidebar_label: "Data Transfer"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-transfer-cost/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
 # Data Transfer Cost
 
-Data transfer can be traffic coming into Zilliz Cloud, leaving Zilliz Cloud out into the internet, or in between two resources within Zilliz Cloud. Data transfer costs in Zilliz Cloud are billed based on the amount of data transferred. 
+Data transfer can be traffic coming into Zilliz Cloud, leaving Zilliz Cloud out into the internet, or in between two resources within Zilliz Cloud. Data transfer costs in Zilliz Cloud are billed based on the amount of data transferred.
 
 <Admonition type="info" title="Notes">
 
@@ -115,7 +115,7 @@ Suppose your cluster is deployed in GCP us-west1 (Oregon) and you need to back u
 
 - **Destination Continent**: North America & Europe
 
-- **Unit Price**: 
+- **Unit Price**:
 
     - Data transfer from North America (GCP us-west1) to North America (GCP us-central1) is billed at the rate of **&#36;0.02/GB**.
 
@@ -126,4 +126,3 @@ The data transfer cost is `$0.02 × 20 + $0.05 x 20 = $1.40`.
 ### Example 3: Intra-region transfer\{#example-3-intra-region-transfer}
 
 Suppose you have enabled audit logging for your cluster deployed in AWS us-east-1 (Virginia) and you need to forward the audit logs of this cluster to an AWS S3 bucket created in the same cloud region. The data transfer cost in this case will be **&#36;0** because intra-region data transfer is free of charge.
-

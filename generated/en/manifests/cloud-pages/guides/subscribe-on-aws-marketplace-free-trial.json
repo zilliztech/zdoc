@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "subscribe-on-aws-marketplace-free-trial",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "0f37b557162fa02bdd1cdc962d2ad2675e757b35162c9cd606bd9725dcd1c47e",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial.md",
+      "sha256": "c06952219e31641888ef8769b2dcbcc4f838ff7b81bd9ecb0e5060a8bdc1f822",
+      "channels": {
+        "current_sha256": "5168b057ffd49b872d7588d2e0940028d27d71995bac65d2eb21cfc249e38bb0",
+        "next_sha256": "5168b057ffd49b872d7588d2e0940028d27d71995bac65d2eb21cfc249e38bb0"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "X6nAwrgYAiJ3Lzku8mBczdbXnuo"
+}

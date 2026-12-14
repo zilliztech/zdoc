@@ -77,7 +77,7 @@ In this procedure, you will use Milvus Backup to prepare the backup files, uploa
 
         - `cloud.apikey`
 
-            A valid Zilliz Cloud API key with sufficient permissions to operate the target cluster of the migration. For details, refer to [API Keys](./manage-api-keys).
+            A valid Zilliz Cloud API key with sufficient permissions to operate the target cluster of the migration. For details, refer to [API Keys](./undefined).
 
     1. Check whether the following configuration items are correct:
 
@@ -144,7 +144,7 @@ In this procedure, you will use Milvus Backup to prepare the backup files, uploa
 
 ## Monitor the migration process\{#monitor-the-migration-process}
 
-Once you click **Migrate**, a migration job will be generated. You can check the migration progress on the [Jobs](./job-center) page. When the job status switches from **In Progress** to **Successful**, the migration is complete.
+Once you click **Migrate**, a migration job will be generated. You can check the migration progress on the [Jobs](/docs/job-center) page. When the job status switches from **In Progress** to **Successful**, the migration is complete.
 
 <Admonition type="info" title="Notes">
 
@@ -168,7 +168,7 @@ If the migration process encounters any issues, you can take the following steps
 
 <Procedures>
 
-1. On the [Jobs](./job-center) page, identify the failed migration job and cancel it.
+1. On the [Jobs](/docs/job-center) page, identify the failed migration job and cancel it.
 
 1. Click **View Details** in the **Actions** column to access the error log.
 

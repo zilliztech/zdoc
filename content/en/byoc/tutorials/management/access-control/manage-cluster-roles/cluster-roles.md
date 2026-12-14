@@ -1,30 +1,29 @@
 ---
 title: "Manage Cluster Roles (Console) | BYOC"
 slug: /cluster-roles
-sidebar_label: "Manage Cluster Roles (Console)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A cluster role defines the privileges that a user has within the cluster. More specifically, the cluster role controls a cluster user's privileges on the cluster, database, and collection level. | BYOC"
 type: origin
-token: YHG0wCYxfiZILvkZ2VLclmvsn7g
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-cluster-roles
+sidebar_label: "Manage Cluster Roles (Console)"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-roles/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Cluster Roles (Console)
 
 A cluster role defines the privileges that a user has within the cluster. More specifically, the cluster role controls a cluster user's privileges on the cluster, database, and collection level.
 
-Zilliz Cloud provides two types of cluster roles: built-in roles and customs roles. 
+Zilliz Cloud provides two types of cluster roles: built-in roles and customs roles.
 
 To manage cluster roles, you must be an **Organization Owner** or a **Project Admin** or have a role with **Cluster_Admin** privileges.
 
@@ -43,7 +42,7 @@ Zilliz Cloud provides three built-in cluster roles with different privileges com
        </tr>
        <tr>
          <td><ul><li><p>Manage the cluster properties (CU size, Replica count, auto-scale)</p></li><li><p>Manage collections and indexes</p></li><li><p>View cluster metrics</p></li><li><p>Manage cluster users and roles</p></li><li><p>Manage cluster backups</p></li></ul></td>
-         <td><ul><li><p><a href="/reference/restful/collection-operations-v2">All collection operations</a></p></li><li><p><a href="/reference/restful/index-operations-v2">All index operations</a></p></li><li><p><a href="/reference/restful/partition-operations-v2">All partition operations</a></p></li><li><p><a href="/reference/restful/vector-operations-v2">All vector operations</a></p></li><li><p><a href="/reference/restful/alias-operations-v2">All alias operations</a></p></li><li><p><a href="/reference/restful/role-operations-v2">All role operations</a></p></li><li><p><a href="/reference/restful/user-operations-v2">All user operations</a></p></li></ul></td>
+         <td><ul><li><p><a href="/reference/restful/collection-operations-v2">All collection operations</a></p></li><li><p><a href="/reference/restful/index-operations-v2">All index operations</a></p></li><li><p><a href="/reference/restful/partition-operations-v2">All partition operations</a></p></li><li><p><a href="/reference/restful/vector-operations-v2">All vector operations</a></p></li><li><p><a href="/reference/restful/alias-operations-v2">All alias operations</a></p></li><li><p><a href="/reference/restful/cluster-role-operations-v2">All role operations</a></p></li><li><p><a href="/reference/restful/cluster-user-operations-v2">All user operations</a></p></li></ul></td>
        </tr>
     </table>
 
@@ -79,7 +78,7 @@ Zilliz Cloud provides three built-in cluster roles with different privileges com
 
 ## Custom cluster roles\{#custom-cluster-roles}
 
-Custom roles provide the flexibility to grant tailored privileges at the cluster, database, and collection levels, unlike built-in roles which offer predefined access. 
+Custom roles provide the flexibility to grant tailored privileges at the cluster, database, and collection levels, unlike built-in roles which offer predefined access.
 
 For collection-level access control, it is recommended to create custom roles.
 
@@ -101,9 +100,9 @@ Currently, Zilliz Cloud only supports creating custom roles with built-in privil
 
 1. Enter the role name and description (optional).
 
-1. Configure the privileges on the collection, database, and cluster level.  Select a built-in privilege group and then select the target resource. 
+1. Configure the privileges on the collection, database, and cluster level.  Select a built-in privilege group and then select the target resource.
 
-    Zilliz Cloud provides 9 built-in privilege groups in total: 
+    Zilliz Cloud provides 9 built-in privilege groups in total:
 
     - Collection Privilege Group: Admin (`COLL_ADMIN`), Read-Write (`COLL_RW`), Read-Only (`COLL_RO`)
 
@@ -133,7 +132,7 @@ Once a cluster role is created, you can grant it to users. Navigate to the **Use
 
 ## Revoke a role from a user\{#revoke-a-role-from-a-user}
 
-When a cluster role is no longer fit for a user, you can revoke the role. Navigate to the **Users** tab, find the target user, and click [edit role](./cluster-users#edit-the-role-or-desrciption-of-a-cluster-user). Select a different role in the dialog box. 
+When a cluster role is no longer fit for a user, you can revoke the role. Navigate to the **Users** tab, find the target user, and click [edit role](./cluster-users#edit-the-role-or-desrciption-of-a-cluster-user). Select a different role in the dialog box.
 
 ![revoke-role-from-user](https://zdoc-images.s3.us-west-2.amazonaws.com/revoke-role-from-user.png "revoke-role-from-user")
 
@@ -161,7 +160,7 @@ You can adjust the privileges of a custom cluster role. The adjustment will be a
 
 When a role is no longer necessary, you can delete a custom cluster role.
 
-Roles that have been granted to users cannot be delete. You need to first identify the users who are granted the target role, and then assign them a different role. 
+Roles that have been granted to users cannot be delete. You need to first identify the users who are granted the target role, and then assign them a different role.
 
 ![delete-cluster-role](https://zdoc-images.s3.us-west-2.amazonaws.com/delete-cluster-role.png "delete-cluster-role")
 

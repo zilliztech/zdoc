@@ -179,7 +179,7 @@ If full text search is already enabled for the source collection, Zilliz Cloud w
 
 ## Monitor the migration process\{#monitor-the-migration-process}
 
-Once you click **Migrate**, a migration job will be generated. You can check the migration progress on the [Jobs](./job-center) page. When the job status switches from **In Progress** to **Successful**, the migration is complete.
+Once you click **Migrate**, a migration job will be generated. You can check the migration progress on the [Jobs](/docs/job-center) page. When the job status switches from **In Progress** to **Successful**, the migration is complete.
 
 <Supademo id="cme9my2nn4b64h3pyiyvsakqb" title=""  />
 
@@ -215,7 +215,7 @@ If the migration process encounters any issues, you can take the following steps
 
 <Procedures>
 
-1. On the [Jobs](./job-center) page, identify the failed migration job and cancel it.
+1. On the [Jobs](/docs/job-center) page, identify the failed migration job and cancel it.
 
 1. Click **View Details** in the **Actions** column to access the error log.
 

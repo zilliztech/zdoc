@@ -1,22 +1,20 @@
 ---
 title: "Access Control Explained | BYOC"
 slug: /access-control-overview
-sidebar_label: "Access Control Explained"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud uses role-based access control (RBAC) to manage access to resources. In this model, privileges are granted to roles, and roles are assigned to principals, such as users, groups, and service accounts. A principal receives the privileges included in its assigned roles within the applicable scope. | BYOC"
 type: origin
-token: NmFBwTRj9iFuC8kXno6cqRbmnfh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-access-control-overview
+sidebar_label: "Access Control Explained"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/access-control-overview/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -50,7 +48,7 @@ For programmatic access using an API key, the key authenticates the request as i
 
 ## Organization-level access\{#organization-level-access}
 
-An organization is the top-level boundary for Zilliz Cloud account access. 
+An organization is the top-level boundary for Zilliz Cloud account access.
 
 The following is the workflow to implement organization-level RBAC in Zilliz Cloud.
 
@@ -191,4 +189,3 @@ If a user receives access from multiple sources, Zilliz Cloud evaluates the comb
 - Review the impact on all applications using a service account before changing its roles.
 
 - Remove stale users, groups, and cluster users as part of regular access reviews.
-

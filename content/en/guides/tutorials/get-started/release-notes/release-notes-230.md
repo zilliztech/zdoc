@@ -48,7 +48,7 @@ Explore the future with our latest beta features, available for dedicated cluste
 
 - ***Access Control***
 
-    Securely access dedicated clusters and serverless instances with [API Key](./manage-api-keys) or [username password authentication](./cluster-credentials).
+    Securely access dedicated clusters and serverless instances with [API Key](./undefined) or [username password authentication](/docs/cluster-credentials).
 
 - ***Return Raw Vectors***
 
@@ -68,7 +68,7 @@ We've also implemented several enhancements to improve your overall experience:
 
 - ***New Role for RBAC***
 
-    Grant Project Member [Role](./manage-platform-roles#predefined-project-roles) to project collaborators for more streamlined collaboration.
+    Grant Project Member [Role](/docs/manage-platform-roles) to project collaborators for more streamlined collaboration.
 
 - ***Billing Optimizations***
 
@@ -80,7 +80,7 @@ We've also implemented several enhancements to improve your overall experience:
 
 - ***Self-Service Account Deletion***
 
-    Easily [delete your own accounts](./email-accounts#close-your-account) or [organizations](./organization-settings#delete-organization) for greater control over your profile.
+    Easily [delete your own accounts](./undefined#close-your-account) or [organizations](/docs/organization-settings) for greater control over your profile.
 
 - ***Stability Enhancements***
 

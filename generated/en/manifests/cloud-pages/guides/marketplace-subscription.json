@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "marketplace-subscription",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "02722948b008c719694324b8e282d4d1c5ce312279c6862a79f74eb9cf7eadf1",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
+      "sha256": "376cdc37e351fe8f8cd25146756e079a1345d6e0d1ff5ff5d40d609b7b097d02",
+      "channels": {
+        "current_sha256": "6b7e4caf7e896a9c5c9d72d12fcaaebd622a7e46625e2c55eb7ff0ffb036a852",
+        "next_sha256": "6b7e4caf7e896a9c5c9d72d12fcaaebd622a7e46625e2c55eb7ff0ffb036a852"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
+      "sha256": "7e4bc80a54488f9a8a177064434c1b4c78318a2f044d8488ae141a773725c9f8",
+      "channels": {
+        "current_sha256": "85053d96155dcec8cd90ee5d7349b936011ae81733ddbc58de6050251785e628",
+        "next_sha256": "85053d96155dcec8cd90ee5d7349b936011ae81733ddbc58de6050251785e628"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "OFjswbvuoit64pk5eGqc9Yx3nGg"
+}

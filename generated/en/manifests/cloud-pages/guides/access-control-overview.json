@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "access-control-overview",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "ca57377a60de59ebc36841dea1f82727e412ce6ae6402b535b47135eb158083e",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/access-control/access-control-overview.md",
+      "sha256": "c26ee65053b4941ea3cb550d44cf08bafb8074238b4f8d3b1cae5b8fa51ac599",
+      "channels": {
+        "current_sha256": "be5564fee29727129e73222f230602f1939b29c3d52ef273801c9a5d65bca258",
+        "next_sha256": "be5564fee29727129e73222f230602f1939b29c3d52ef273801c9a5d65bca258"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/access-control/access-control-overview.md",
+      "sha256": "b630f1ec263299b2bd03454b50bcd39aa161cad5b2d864dd6da4f3bb5731f535",
+      "channels": {
+        "current_sha256": "58ba795992c82f8955e3cac45ebe2677fed7ba4d66472750f59bad10669f4ced",
+        "next_sha256": "58ba795992c82f8955e3cac45ebe2677fed7ba4d66472750f59bad10669f4ced"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "NmFBwTRj9iFuC8kXno6cqRbmnfh"
+}

@@ -90,7 +90,7 @@ You are advised to use a bucket or a blob container from the same provider and i
 
 ## Verify results\{#verify-results}
 
-You can view the progress and status of the import job on the [Jobs](./job-center) page.
+You can view the progress and status of the import job on the [Jobs](/docs/byoc/job-center) page.
 
 ## Supported object paths\{#supported-object-paths}
 

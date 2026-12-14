@@ -104,7 +104,7 @@ Review the index setting in the confirmation information before clicking **Migra
 
 ## Monitor the migration process\{#monitor-the-migration-process}
 
-Once you click **Migrate**, a migration job will be generated. You can check the migration progress on the [Jobs](./job-center) page. When the job status switches from **In Progress** to **Successful**, the migration is complete.
+Once you click **Migrate**, a migration job will be generated. You can check the migration progress on the [Jobs](/docs/job-center) page. When the job status switches from **In Progress** to **Successful**, the migration is complete.
 
 If you skip index creation, the job details show **Indexes skipped** after a successful migration. Follow the [post-migration steps](./via-endpoint#post-migration) to create indexes and load the collections.
 
@@ -132,7 +132,7 @@ If the migration process encounters any issues, you can take the following steps
 
 <Procedures>
 
-1. On the [Jobs](./job-center) page, identify the failed migration job and cancel it.
+1. On the [Jobs](/docs/job-center) page, identify the failed migration job and cancel it.
 
 1. Click **View Details** in the **Actions** column to access the error log.
 

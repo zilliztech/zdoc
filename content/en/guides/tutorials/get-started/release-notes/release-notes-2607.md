@@ -76,7 +76,7 @@ import Grid from '@site/src/components/Grid';
 
         Lake-Search now meters and bills storage capacity for Lake-Search databases on AWS. Storage requests are billed for both Lake-Search databases and paid volumes, giving you a clearer view of the storage resources and operations that contribute to your costs.
 
-        For details, refer to [Lake-Search Cost](./lake-search-cost) and [Storage Request Cost](./storage-request-cost).
+        For details, refer to [Lake-Search Cost](/docs/lake-search-cost) and [Storage Request Cost](/docs/storage-request-cost).
 
         ## Manage storage integrations through RESTful APIs\{#manage-storage-integrations-through-restful-apis}
 
@@ -94,9 +94,9 @@ import Grid from '@site/src/components/Grid';
 
         - [Manage Cluster User (SDK)](./cluster-users-sdk)
 
-        - [Manage Cluster Roles (Console)](./cluster-roles)
+        - [Manage Cluster Roles (Console)](/docs/cluster-roles)
 
-        - [Manage Cluster Roles (SDK)](./cluster-roles-sdk)
+        - [Manage Cluster Roles (SDK)](/docs/cluster-roles-sdk)
 
         ## Enhancements\{#enhancements}
 

@@ -84,7 +84,7 @@ The following table compares the two operations.
    <tr>
      <td><p><strong>Handling of the old primary cluster</strong></p></td>
      <td><p>Demoted to a secondary cluster.</p></td>
-     <td><p>Discarded and moved to the <a href="./use-recycle-bin">recycle bin</a>. A new secondary is automatically created.</p></td>
+     <td><p>Discarded and moved to the <a href="/docs/byoc/use-recycle-bin">recycle bin</a>. A new secondary is automatically created.</p></td>
    </tr>
    <tr>
      <td><p><strong>Application changes</strong></p></td>

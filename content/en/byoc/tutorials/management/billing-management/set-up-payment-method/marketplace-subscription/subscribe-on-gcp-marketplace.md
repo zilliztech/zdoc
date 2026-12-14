@@ -1,23 +1,22 @@
 ---
 title: "Subscribe to a Public Offer on Google Cloud Marketplace | BYOC"
 slug: /subscribe-on-gcp-marketplace
-sidebar_label: "Google Cloud Marketplace (Public Offer)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide provides a step-by-step walkthrough of the subscription process and outlines the pricing terms of Zilliz Cloud on GCP Marketplace. | BYOC"
 type: origin
-token: MIqTw7iJ4iQAtVkYKiEc98a7nsh
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-subscribe-on-gcp-marketplace
+sidebar_label: "Google Cloud Marketplace (Public Offer)"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-gcp-marketplace/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Subscribe to a Public Offer on Google Cloud Marketplace
@@ -52,7 +51,7 @@ Visit [GCP](https://console.cloud.google.com/marketplace)[ Marketplace](https://
 
     Familiarize yourself with the services and pricing.
 
-1. Select the project for subscription and click **Subscribe**. 
+1. Select the project for subscription and click **Subscribe**.
 
     ![click_subscribe_on_gcp](https://zdoc-images.s3.us-west-2.amazonaws.com/clicksubscribeongcp.png "click_subscribe_on_gcp")
 
@@ -94,7 +93,7 @@ Visit [GCP](https://console.cloud.google.com/marketplace)[ Marketplace](https://
 
 ## Update subscription or payment method\{#update-subscription-or-payment-method}
 
-After successfully subscribing from Marketplace, you can always update your subscription at any time that you see fit. 
+After successfully subscribing from Marketplace, you can always update your subscription at any time that you see fit.
 
 More specifically, you can either:
 
@@ -132,7 +131,7 @@ For details, refer to [Canceling your plan](https://docs.cloud.google.com/market
 
 There could be several reasons.
 
-- **Insufficient permissions** 
+- **Insufficient permissions**
 
     This can happen when you do not have sufficient privileges. You will see an **"Insufficient Permissions"** tag next to the unavailable organization.
 
@@ -163,4 +162,3 @@ There could be several reasons.
     - [Create a new organization](./organization-settings#create-an-organization).
 
     - Ask other users to [invite](./manage-platform-users#invite-organization-members) you to their organizations and grant you the role of an Organization Owner.
-

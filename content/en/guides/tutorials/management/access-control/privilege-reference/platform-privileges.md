@@ -1,24 +1,24 @@
 ---
-title: "Platform Resource Privilege  | Cloud"
+title: "Platform Resource Privilege | Cloud"
 slug: /platform-privileges
-sidebar_label: "Platform Privileges"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This reference lists the platform resource privileges used by Zilliz Cloud access control and shows how the built-in organization and project roles map to those privileges. | Cloud"
 type: origin
-token: GsofwhPKqi0Bfkkk7YqcRzndnah
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-platform-privileges
+sidebar_label: "Platform Privileges"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/platform-privileges/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
-# Platform Resource Privilege 
+# Platform Resource Privilege
 
 This reference lists the platform resource privileges used by Zilliz Cloud access control and shows how the built-in organization and project roles map to those privileges.
 

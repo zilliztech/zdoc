@@ -26,7 +26,7 @@ This page introduces how to import the prepared data via the Zilliz Cloud RESTfu
 
 Make sure the following conditions are met:
 
-- You have obtained an API key for your cluster. For details, see [API Keys](./manage-api-keys).
+- You have obtained an API key for your cluster. For details, see [API Keys](./undefined).
 
 - You have prepared your data in either of the supported formats. 
 
@@ -122,5 +122,5 @@ If the command output is similar as follows, the import job is successfully subm
 }
 ```
 
-You can also call RESTful APIs to [get the progress of the current import job](/reference/restful/get-import-job-progress-v2) and [list all import jobs](/reference/restful/list-import-jobs-v2) to get more. As an alternative, you can also go to the [job center](./job-center) on the Zilliz Cloud console to view the result and job details.
+You can also call RESTful APIs to [get the progress of the current import job](/reference/restful/get-import-job-progress-v2) and [list all import jobs](/reference/restful/list-import-jobs-v2) to get more. As an alternative, you can also go to the [job center](/docs/byoc/job-center) on the Zilliz Cloud console to view the result and job details.
 

@@ -34,15 +34,15 @@ To obtain a service account API key:
 
 <Procedures>
 
-1. [Create a service account](./manage-service-accounts) and assign only the roles required for your Terraform operations.
+1. [Create a service account](/docs/manage-service-accounts) and assign only the roles required for your Terraform operations.
 
-1. [Create an API key](./manage-api-keys) for the service account. Copy or download the key when it is displayed and store it securely.
+1. [Create an API key](/docs/manage-api-keys) for the service account. Copy or download the key when it is displayed and store it securely.
 
 1. Configure the provider to use the API key.
 
 </Procedures>
 
-For API key management and rotation, see [API Keys](./manage-api-keys).
+For API key management and rotation, see [API Keys](/docs/manage-api-keys).
 
 The provider accepts the following arguments:
 

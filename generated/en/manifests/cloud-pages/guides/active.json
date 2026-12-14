@@ -34,6 +34,1106 @@
       ]
     },
     {
+      "page_url": "tutorials/management/access-control/access-control-overview",
+      "page": "access-control-overview",
+      "feishu_doc_token": "NmFBwTRj9iFuC8kXno6cqRbmnfh",
+      "feishu_aliases": [
+        "NmFBwTRj9iFuC8kXno6cqRbmnfh"
+      ],
+      "anchors": {
+        "Access Control Explained": "access-control-explained",
+        "access-control-explained": "access-control-explained",
+        "How access control is organized": "how-access-control-is-organized",
+        "how-access-control-is-organized": "how-access-control-is-organized",
+        "Organization-level access": "organization-level-access",
+        "organization-level-access": "organization-level-access",
+        "Project-Level access": "project-level-access",
+        "project-level-access": "project-level-access",
+        "Cluster-Level access": "cluster-level-access",
+        "cluster-level-access": "cluster-level-access",
+        "How effective access is determined": "how-effective-access-is-determined",
+        "how-effective-access-is-determined": "how-effective-access-is-determined",
+        "Example Access Patterns": "example-access-patterns",
+        "example-access-patterns": "example-access-patterns",
+        "Best Practices": "best-practices",
+        "best-practices": "best-practices"
+      },
+      "last_seen_record_id": "recvlVYS5vciEa",
+      "record": "generated/en/manifests/cloud-pages/guides/access-control-overview.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/access-control/access-control-overview"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/access-control/access-control-overview"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
+      "page": "cluster-roles",
+      "feishu_doc_token": "YHG0wCYxfiZILvkZ2VLclmvsn7g",
+      "feishu_aliases": [
+        "YHG0wCYxfiZILvkZ2VLclmvsn7g"
+      ],
+      "anchors": {
+        "Manage Cluster Roles (Console)": "manage-cluster-roles-console",
+        "manage-cluster-roles-console": "manage-cluster-roles-console",
+        "Built-in cluster roles": "built-in-cluster-roles",
+        "built-in-cluster-roles": "built-in-cluster-roles",
+        "Custom cluster roles": "custom-cluster-roles",
+        "custom-cluster-roles": "custom-cluster-roles",
+        "Create a custom cluster role": "create-a-custom-cluster-role",
+        "create-a-custom-cluster-role": "create-a-custom-cluster-role",
+        "Grant a role to a user": "grant-a-role-to-a-user",
+        "grant-a-role-to-a-user": "grant-a-role-to-a-user",
+        "Revoke a role from a user": "revoke-a-role-from-a-user",
+        "revoke-a-role-from-a-user": "revoke-a-role-from-a-user",
+        "Edit a custom cluster role": "edit-a-custom-cluster-role",
+        "edit-a-custom-cluster-role": "edit-a-custom-cluster-role",
+        "Delete a custom cluster role": "delete-a-custom-cluster-role",
+        "delete-a-custom-cluster-role": "delete-a-custom-cluster-role"
+      },
+      "last_seen_record_id": "recvlVZcCPYZXo",
+      "record": "generated/en/manifests/cloud-pages/guides/cluster-roles.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk",
+      "page": "cluster-roles-sdk",
+      "feishu_doc_token": "PBZwwNqWjiikeYkXgHPcGhLznTh",
+      "feishu_aliases": [
+        "PBZwwNqWjiikeYkXgHPcGhLznTh"
+      ],
+      "anchors": {
+        "Manage Cluster Roles (SDK)": "manage-cluster-roles-sdk",
+        "manage-cluster-roles-sdk": "manage-cluster-roles-sdk",
+        "Create a role": "create-a-role",
+        "create-a-role": "create-a-role",
+        "List roles": "list-roles",
+        "list-roles": "list-roles",
+        "Grant a privilege group to a role": "grant-a-privilege-group-to-a-role",
+        "grant-a-privilege-group-to-a-role": "grant-a-privilege-group-to-a-role",
+        "Describe a role": "describe-a-role",
+        "describe-a-role": "describe-a-role",
+        "Revoke a privilege group from a role": "revoke-a-privilege-group-from-a-role",
+        "revoke-a-privilege-group-from-a-role": "revoke-a-privilege-group-from-a-role",
+        "Drop a role": "drop-a-role",
+        "drop-a-role": "drop-a-role"
+      },
+      "last_seen_record_id": "recvlVZeAFVAWY",
+      "record": "generated/en/manifests/cloud-pages/guides/cluster-roles-sdk.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/access-control/manage-platform-roles",
+      "page": "manage-platform-roles",
+      "feishu_doc_token": "MyKpwdBxUizDsukJm5Kc8orenbT",
+      "feishu_aliases": [
+        "MyKpwdBxUizDsukJm5Kc8orenbT"
+      ],
+      "anchors": {
+        "Manage Platform Roles": "manage-platform-roles",
+        "manage-platform-roles": "manage-platform-roles",
+        "Manage organization roles": "manage-organization-roles",
+        "manage-organization-roles": "manage-organization-roles",
+        "Predefined organization roles": "predefined-organization-roles",
+        "predefined-organization-roles": "predefined-organization-roles",
+        "Manage project roles": "manage-project-roles",
+        "manage-project-roles": "manage-project-roles",
+        "Predefined project roles": "predefined-project-roles",
+        "predefined-project-roles": "predefined-project-roles",
+        "Custom project roles": "custom-project-roles",
+        "custom-project-roles": "custom-project-roles",
+        "Create a custom project role": "create-a-custom-project-role",
+        "create-a-custom-project-role": "create-a-custom-project-role",
+        "Edit a custom project role": "edit-a-custom-project-role",
+        "edit-a-custom-project-role": "edit-a-custom-project-role",
+        "Delete a custom project role": "delete-a-custom-project-role",
+        "delete-a-custom-project-role": "delete-a-custom-project-role"
+      },
+      "last_seen_record_id": "recvsCW1ZmsqfY",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-platform-roles.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/access-control/manage-platform-roles"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/access-control/manage-platform-roles"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/access-control/manage-service-accounts",
+      "page": "manage-service-accounts",
+      "feishu_doc_token": "UxGmwzyqLiJhkRkSFHNcv0HBnOc",
+      "feishu_aliases": [
+        "UxGmwzyqLiJhkRkSFHNcv0HBnOc"
+      ],
+      "anchors": {
+        "Manage Service Accounts": "manage-service-accounts",
+        "manage-service-accounts": "manage-service-accounts",
+        "Overview": "overview",
+        "overview": "overview",
+        "Create a service account": "create-a-service-account",
+        "create-a-service-account": "create-a-service-account",
+        "Create an organization service account": "create-an-organization-service-account",
+        "create-an-organization-service-account": "create-an-organization-service-account",
+        "Create a project service account": "create-a-project-service-account",
+        "create-a-project-service-account": "create-a-project-service-account",
+        "Manage service accounts": "manage-service-accounts",
+        "View service accounts": "view-service-accounts",
+        "view-service-accounts": "view-service-accounts",
+        "Edit a service account": "edit-a-service-account",
+        "edit-a-service-account": "edit-a-service-account",
+        "Disable or enable a service account": "disable-or-enable-a-service-account",
+        "disable-or-enable-a-service-account": "disable-or-enable-a-service-account",
+        "Delete a service account": "delete-a-service-account",
+        "delete-a-service-account": "delete-a-service-account",
+        "Existing customized API keys": "existing-customized-api-keys",
+        "existing-customized-api-keys": "existing-customized-api-keys"
+      },
+      "last_seen_record_id": "reczz28gZwp6TSM9",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-service-accounts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/access-control/manage-service-accounts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/access-control/manage-service-accounts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/access-control/privilege-reference/platform-privileges",
+      "page": "platform-privileges",
+      "feishu_doc_token": "GsofwhPKqi0Bfkkk7YqcRzndnah",
+      "feishu_aliases": [
+        "GsofwhPKqi0Bfkkk7YqcRzndnah"
+      ],
+      "anchors": {
+        "Platform Resource Privilege": "platform-resource-privilege",
+        "platform-resource-privilege": "platform-resource-privilege",
+        "How to read this reference": "how-to-read-this-reference",
+        "how-to-read-this-reference": "how-to-read-this-reference",
+        "Predefined roles covered": "predefined-roles-covered",
+        "predefined-roles-covered": "predefined-roles-covered",
+        "RBAC resources": "rbac-resources",
+        "rbac-resources": "rbac-resources",
+        "Organization resources": "organization-resources",
+        "organization-resources": "organization-resources",
+        "Project resources": "project-resources",
+        "project-resources": "project-resources",
+        "Project lifecycle": "project-lifecycle",
+        "project-lifecycle": "project-lifecycle",
+        "Project control capabilities": "project-control-capabilities",
+        "project-control-capabilities": "project-control-capabilities",
+        "Resource provisioning": "resource-provisioning",
+        "resource-provisioning": "resource-provisioning",
+        "Resource lifecycle": "resource-lifecycle",
+        "resource-lifecycle": "resource-lifecycle",
+        "Data resources": "data-resources",
+        "data-resources": "data-resources",
+        "Object-level grants": "object-level-grants",
+        "object-level-grants": "object-level-grants"
+      },
+      "last_seen_record_id": "recvsCYtneQZ73",
+      "record": "generated/en/manifests/cloud-pages/guides/platform-privileges.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/access-control/privilege-reference/platform-privileges"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/access-control/privilege-reference/platform-privileges"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/authentication/cluster-credentials",
+      "page": "cluster-credentials",
+      "feishu_doc_token": "YmsVwIzOBinv4OklCfmc2nyznAe",
+      "feishu_aliases": [
+        "YmsVwIzOBinv4OklCfmc2nyznAe"
+      ],
+      "anchors": {
+        "Cluster Credentials": "cluster-credentials",
+        "cluster-credentials": "cluster-credentials",
+        "Reset Password": "reset-password",
+        "reset-password": "reset-password"
+      },
+      "last_seen_record_id": "recvlVZrsuk75x",
+      "record": "generated/en/manifests/cloud-pages/guides/cluster-credentials.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/authentication/cluster-credentials"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/authentication/cluster-credentials"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/authentication/email-accounts",
+      "page": "email-accounts",
+      "feishu_doc_token": "GMdhwQQCRi2QaLkimNOcc3qNnbh",
+      "feishu_aliases": [
+        "GMdhwQQCRi2QaLkimNOcc3qNnbh"
+      ],
+      "anchors": {
+        "Email Accounts": "email-accounts",
+        "email-accounts": "email-accounts",
+        "Console session": "console-session",
+        "console-session": "console-session",
+        "Modify your profile information": "modify-your-profile-information",
+        "modify-your-profile-information": "modify-your-profile-information",
+        "Update account email address": "update-account-email-address",
+        "update-account-email-address": "update-account-email-address",
+        "Change account password": "change-account-password",
+        "change-account-password": "change-account-password",
+        "Enable and disable MFA": "enable-and-disable-mfa",
+        "enable-and-disable-mfa": "enable-and-disable-mfa",
+        "Switch login method": "switch-login-method",
+        "switch-login-method": "switch-login-method",
+        "Switch from password login to third-party login": "switch-from-password-login-to-third-party-login",
+        "switch-from-password-login-to-third-party-login": "switch-from-password-login-to-third-party-login",
+        "Switch from third-party login to password login": "switch-from-third-party-login-to-password-login",
+        "switch-from-third-party-login-to-password-login": "switch-from-third-party-login-to-password-login",
+        "Switch between third-party logins": "switch-between-third-party-logins",
+        "switch-between-third-party-logins": "switch-between-third-party-logins",
+        "Unlink from third-party authentication": "unlink-from-third-party-authentication",
+        "unlink-from-third-party-authentication": "unlink-from-third-party-authentication",
+        "Unlink from your Google account": "unlink-from-your-google-account",
+        "unlink-from-your-google-account": "unlink-from-your-google-account",
+        "Unlink from your GitHub account": "unlink-from-your-github-account",
+        "unlink-from-your-github-account": "unlink-from-your-github-account",
+        "Close your account": "close-your-account",
+        "close-your-account": "close-your-account",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Procedures": "procedures",
+        "procedures": "procedures"
+      },
+      "last_seen_record_id": "recvlVZjpSkRuw",
+      "record": "generated/en/manifests/cloud-pages/guides/email-accounts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/authentication/email-accounts"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/authentication/email-accounts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/authentication/manage-api-keys",
+      "page": "manage-api-keys",
+      "feishu_doc_token": "BUzzwfdtgi026ykbQarcLD0CnrY",
+      "feishu_aliases": [
+        "BUzzwfdtgi026ykbQarcLD0CnrY"
+      ],
+      "anchors": {
+        "API Keys": "api-keys",
+        "api-keys": "api-keys",
+        "Overview": "overview",
+        "overview": "overview",
+        "Manage service account API keys": "manage-service-account-api-keys",
+        "manage-service-account-api-keys": "manage-service-account-api-keys",
+        "Create an API key": "create-an-api-key",
+        "create-an-api-key": "create-an-api-key",
+        "View API key details": "view-api-key-details",
+        "view-api-key-details": "view-api-key-details",
+        "Rotate an API key": "rotate-an-api-key",
+        "rotate-an-api-key": "rotate-an-api-key",
+        "Delete an API key": "delete-an-api-key",
+        "delete-an-api-key": "delete-an-api-key",
+        "Manage your personal API key": "manage-your-personal-api-key",
+        "manage-your-personal-api-key": "manage-your-personal-api-key",
+        "Create a personal API key": "create-a-personal-api-key",
+        "create-a-personal-api-key": "create-a-personal-api-key",
+        "View personal API key details": "view-personal-api-key-details",
+        "view-personal-api-key-details": "view-personal-api-key-details",
+        "Reset a personal API key": "reset-a-personal-api-key",
+        "reset-a-personal-api-key": "reset-a-personal-api-key",
+        "Existing customized API keys": "existing-customized-api-keys",
+        "existing-customized-api-keys": "existing-customized-api-keys",
+        "FAQ": "faq",
+        "faq": "faq",
+        "Can I retrieve a key secret later?": "can-i-retrieve-a-key-secret-later",
+        "can-i-retrieve-a-key-secret-later": "can-i-retrieve-a-key-secret-later",
+        "What happens when a service account's roles change?": "what-happens-when-a-service-accounts-roles-change",
+        "what-happens-when-a-service-accounts-roles-change": "what-happens-when-a-service-accounts-roles-change",
+        "Can I use my personal API key in production?": "can-i-use-my-personal-api-key-in-production",
+        "can-i-use-my-personal-api-key-in-production": "can-i-use-my-personal-api-key-in-production"
+      },
+      "last_seen_record_id": "reczz28gZyyTTGZ8",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-api-keys.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/authentication/manage-api-keys"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/authentication/manage-api-keys"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/authentication/multi-factor-auth",
+      "page": "multi-factor-auth",
+      "feishu_doc_token": "KHAMwm0HUiU6qdkH2LOcu0FFnug",
+      "feishu_aliases": [
+        "KHAMwm0HUiU6qdkH2LOcu0FFnug"
+      ],
+      "anchors": {
+        "MFA": "mfa",
+        "mfa": "mfa",
+        "Considerations": "considerations",
+        "considerations": "considerations",
+        "Enable MFA": "enable-mfa",
+        "enable-mfa": "enable-mfa",
+        "Disable MFA": "disable-mfa",
+        "disable-mfa": "disable-mfa",
+        "Enforce MFA for all organization users": "enforce-mfa-for-all-organization-users",
+        "enforce-mfa-for-all-organization-users": "enforce-mfa-for-all-organization-users",
+        "Disable MFA enforcement for organization": "disable-mfa-enforcement-for-organization",
+        "disable-mfa-enforcement-for-organization": "disable-mfa-enforcement-for-organization",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting"
+      },
+      "last_seen_record_id": "recvlVZvCcHckn",
+      "record": "generated/en/manifests/cloud-pages/guides/multi-factor-auth.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/authentication/multi-factor-auth"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/authentication/multi-factor-auth"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
+      "page": "failed-payments-organization-recovery",
+      "feishu_doc_token": "JYXswRlj9i5KE5kJ2U0cdaM5nBh",
+      "feishu_aliases": [
+        "JYXswRlj9i5KE5kJ2U0cdaM5nBh"
+      ],
+      "anchors": {
+        "Failed Payments and Organization Recovery": "failed-payments-and-organization-recovery",
+        "failed-payments-and-organization-recovery": "failed-payments-and-organization-recovery",
+        "Common causes for failed payments": "common-causes-for-failed-payments",
+        "common-causes-for-failed-payments": "common-causes-for-failed-payments",
+        "Credit card interim charges": "credit-card-interim-charges",
+        "credit-card-interim-charges": "credit-card-interim-charges",
+        "Service impact": "service-impact",
+        "service-impact": "service-impact",
+        "Recover your organization": "recover-your-organization",
+        "recover-your-organization": "recover-your-organization",
+        "If credits expired or ran out": "if-credits-expired-or-ran-out",
+        "if-credits-expired-or-ran-out": "if-credits-expired-or-ran-out",
+        "If your credit card payment failed": "if-your-credit-card-payment-failed",
+        "if-your-credit-card-payment-failed": "if-your-credit-card-payment-failed",
+        "If your Advance Pay balance is insufficient": "if-your-advance-pay-balance-is-insufficient",
+        "if-your-advance-pay-balance-is-insufficient": "if-your-advance-pay-balance-is-insufficient",
+        "If your Marketplace subscription expired or was canceled": "if-your-marketplace-subscription-expired-or-was-canceled",
+        "if-your-marketplace-subscription-expired-or-was-canceled": "if-your-marketplace-subscription-expired-or-was-canceled",
+        "After recovering your organization": "after-recovering-your-organization",
+        "after-recovering-your-organization": "after-recovering-your-organization",
+        "Avoid payment issues": "avoid-payment-issues",
+        "avoid-payment-issues": "avoid-payment-issues"
+      },
+      "last_seen_record_id": "recvlW1JOvm3DV",
+      "record": "generated/en/manifests/cloud-pages/guides/failed-payments-organization-recovery.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/failed-payments-organization-recovery"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/manage-invoice",
+      "page": "manage-invoice",
+      "feishu_doc_token": "A3YdwRQwoiDLfkkPbwOcEOr3nLe",
+      "feishu_aliases": [
+        "A3YdwRQwoiDLfkkPbwOcEOr3nLe"
+      ],
+      "anchors": {
+        "Manage Invoices": "manage-invoices",
+        "manage-invoices": "manage-invoices",
+        "List all invoices": "list-all-invoices",
+        "list-all-invoices": "list-all-invoices",
+        "View the details of a specific invoice": "view-the-details-of-a-specific-invoice",
+        "view-the-details-of-a-specific-invoice": "view-the-details-of-a-specific-invoice",
+        "Pay Invoice": "pay-invoice",
+        "pay-invoice": "pay-invoice",
+        "Download Invoice": "download-invoice",
+        "download-invoice": "download-invoice"
+      },
+      "last_seen_record_id": "recvlW1HTEKqMX",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-invoice.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/manage-invoice"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/manage-invoice"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
+      "page": "monitor-billing-alerts",
+      "feishu_doc_token": "XCZaw6aKbixxWIkMssEchOtOnlg",
+      "feishu_aliases": [
+        "XCZaw6aKbixxWIkMssEchOtOnlg"
+      ],
+      "anchors": {
+        "Monitor Billing Alerts": "monitor-billing-alerts",
+        "monitor-billing-alerts": "monitor-billing-alerts",
+        "Billing alert metrics": "billing-alert-metrics",
+        "billing-alert-metrics": "billing-alert-metrics",
+        "Recommended alerts": "recommended-alerts",
+        "recommended-alerts": "recommended-alerts",
+        "Best practices": "best-practices",
+        "best-practices": "best-practices"
+      },
+      "last_seen_record_id": "recvlW1Ojwsn6p",
+      "record": "generated/en/manifests/cloud-pages/guides/monitor-billing-alerts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/monitor-billing-alerts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/payment-billing",
+      "page": "payment-billing",
+      "feishu_doc_token": "Y6Qqw4a3XiWPlCkQYMqcLEORnAU",
+      "feishu_aliases": [
+        "Y6Qqw4a3XiWPlCkQYMqcLEORnAU"
+      ],
+      "anchors": {
+        "Payment and Billing Overview": "payment-and-billing-overview",
+        "payment-and-billing-overview": "payment-and-billing-overview",
+        "Payment methods": "payment-methods",
+        "payment-methods": "payment-methods",
+        "Payment method priority": "payment-method-priority",
+        "payment-method-priority": "payment-method-priority",
+        "Marketplace subscription": "marketplace-subscription",
+        "marketplace-subscription": "marketplace-subscription",
+        "Roles and permissions": "roles-and-permissions",
+        "roles-and-permissions": "roles-and-permissions",
+        "Billing cycle and invoices": "billing-cycle-and-invoices",
+        "billing-cycle-and-invoices": "billing-cycle-and-invoices",
+        "Billing status and service impact": "billing-status-and-service-impact",
+        "billing-status-and-service-impact": "billing-status-and-service-impact",
+        "Related topics": "related-topics",
+        "related-topics": "related-topics"
+      },
+      "last_seen_record_id": "recvlW1vKq20wB",
+      "record": "generated/en/manifests/cloud-pages/guides/payment-billing.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/payment-billing"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/payment-billing"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace",
+      "page": "separate-zilliz-cloud-billing-on-aws-marketplace",
+      "feishu_doc_token": "V7nZwzmpFiOokGksfTqcAcjcnXh",
+      "feishu_aliases": [
+        "V7nZwzmpFiOokGksfTqcAcjcnXh"
+      ],
+      "anchors": {
+        "Separate Zilliz Cloud Billing on AWS Marketplace": "separate-zilliz-cloud-billing-on-aws-marketplace",
+        "separate-zilliz-cloud-billing-on-aws-marketplace": "separate-zilliz-cloud-billing-on-aws-marketplace",
+        "Overview": "overview",
+        "overview": "overview",
+        "Comparison": "comparison",
+        "comparison": "comparison",
+        "Multi-organization setup": "multi-organization-setup",
+        "multi-organization-setup": "multi-organization-setup",
+        "Prepare multiple organizations": "prepare-multiple-organizations",
+        "prepare-multiple-organizations": "prepare-multiple-organizations",
+        "Bind one Marketplace subscription to each organization": "bind-one-marketplace-subscription-to-each-organization",
+        "bind-one-marketplace-subscription-to-each-organization": "bind-one-marketplace-subscription-to-each-organization",
+        "Receive AWS invoices and view charges Separately": "receive-aws-invoices-and-view-charges-separately",
+        "receive-aws-invoices-and-view-charges-separately": "receive-aws-invoices-and-view-charges-separately",
+        "Check usage separately in each organization": "check-usage-separately-in-each-organization",
+        "check-usage-separately-in-each-organization": "check-usage-separately-in-each-organization",
+        "Reconcile AWS Billing and Zilliz Cloud Usage": "reconcile-aws-billing-and-zilliz-cloud-usage",
+        "reconcile-aws-billing-and-zilliz-cloud-usage": "reconcile-aws-billing-and-zilliz-cloud-usage",
+        "Considerations": "considerations",
+        "considerations": "considerations"
+      },
+      "last_seen_record_id": "recvlW1Te1J9Wq",
+      "record": "generated/en/manifests/cloud-pages/guides/separate-zilliz-cloud-billing-on-aws-marketplace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace",
+      "page": "separate-zilliz-cloud-billing-on-azure-marketplace",
+      "feishu_doc_token": "RLu1wO0FpiisJxkkViQcq039nff",
+      "feishu_aliases": [
+        "RLu1wO0FpiisJxkkViQcq039nff"
+      ],
+      "anchors": {
+        "Separate Zilliz Cloud Billing on Microsoft Marketplace": "separate-zilliz-cloud-billing-on-microsoft-marketplace",
+        "separate-zilliz-cloud-billing-on-microsoft-marketplace": "separate-zilliz-cloud-billing-on-microsoft-marketplace",
+        "Overview": "overview",
+        "overview": "overview",
+        "Comparison": "comparison",
+        "comparison": "comparison",
+        "Multi-organization setup": "multi-organization-setup",
+        "multi-organization-setup": "multi-organization-setup",
+        "Prepare multiple organizations": "prepare-multiple-organizations",
+        "prepare-multiple-organizations": "prepare-multiple-organizations",
+        "Bind one Marketplace subscription to each organization": "bind-one-marketplace-subscription-to-each-organization",
+        "bind-one-marketplace-subscription-to-each-organization": "bind-one-marketplace-subscription-to-each-organization",
+        "Receive Microsoft invoices and view charges separately": "receive-microsoft-invoices-and-view-charges-separately",
+        "receive-microsoft-invoices-and-view-charges-separately": "receive-microsoft-invoices-and-view-charges-separately",
+        "Check usage separately in each organization": "check-usage-separately-in-each-organization",
+        "check-usage-separately-in-each-organization": "check-usage-separately-in-each-organization",
+        "Reconcile Microsoft billing and Zilliz Cloud usage": "reconcile-microsoft-billing-and-zilliz-cloud-usage",
+        "reconcile-microsoft-billing-and-zilliz-cloud-usage": "reconcile-microsoft-billing-and-zilliz-cloud-usage",
+        "Considerations": "considerations",
+        "considerations": "considerations"
+      },
+      "last_seen_record_id": "recvlW1U4pYuXC",
+      "record": "generated/en/manifests/cloud-pages/guides/separate-zilliz-cloud-billing-on-azure-marketplace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/advance-pay",
+      "page": "advance-pay",
+      "feishu_doc_token": "K8hFwmeBQiCSO4ktT9ScD9zMnua",
+      "feishu_aliases": [
+        "K8hFwmeBQiCSO4ktT9ScD9zMnua"
+      ],
+      "anchors": {
+        "Advance Pay": "advance-pay",
+        "advance-pay": "advance-pay",
+        "Add funds to Advance Pay": "add-funds-to-advance-pay",
+        "add-funds-to-advance-pay": "add-funds-to-advance-pay",
+        "View Advance Pay history": "view-advance-pay-history",
+        "view-advance-pay-history": "view-advance-pay-history",
+        "Set monitor for Advance Pay balance": "set-monitor-for-advance-pay-balance",
+        "set-monitor-for-advance-pay-balance": "set-monitor-for-advance-pay-balance",
+        "Refund Advance Pay funds": "refund-advance-pay-funds",
+        "refund-advance-pay-funds": "refund-advance-pay-funds"
+      },
+      "last_seen_record_id": "recvlW1ZshHQS1",
+      "record": "generated/en/manifests/cloud-pages/guides/advance-pay.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/set-up-payment-method/advance-pay"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/set-up-payment-method/advance-pay"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/credits",
+      "page": "credits",
+      "feishu_doc_token": "YWhwwvlxOiGk9gkTm0Pc2w00npe",
+      "feishu_aliases": [
+        "YWhwwvlxOiGk9gkTm0Pc2w00npe"
+      ],
+      "anchors": {
+        "Credits": "credits",
+        "credits": "credits",
+        "How credits work": "how-credits-work",
+        "how-credits-work": "how-credits-work",
+        "Credit validity": "credit-validity",
+        "credit-validity": "credit-validity",
+        "Credits and payment methods": "credits-and-payment-methods",
+        "credits-and-payment-methods": "credits-and-payment-methods",
+        "Apply for credits": "apply-for-credits",
+        "apply-for-credits": "apply-for-credits",
+        "View credit balance": "view-credit-balance",
+        "view-credit-balance": "view-credit-balance",
+        "Monitor credit alerts": "monitor-credit-alerts",
+        "monitor-credit-alerts": "monitor-credit-alerts"
+      },
+      "last_seen_record_id": "recvlW1XqYcJyc",
+      "record": "generated/en/manifests/cloud-pages/guides/credits.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/set-up-payment-method/credits"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/set-up-payment-method/credits"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription",
+      "page": "marketplace-subscription",
+      "feishu_doc_token": "OFjswbvuoit64pk5eGqc9Yx3nGg",
+      "feishu_aliases": [
+        "OFjswbvuoit64pk5eGqc9Yx3nGg"
+      ],
+      "anchors": {
+        "Marketplace Subscription": "marketplace-subscription",
+        "marketplace-subscription": "marketplace-subscription",
+        "Subscription options": "subscription-options",
+        "subscription-options": "subscription-options",
+        "Considerations": "considerations",
+        "considerations": "considerations"
+      },
+      "last_seen_record_id": "recvlW22dFcBHg",
+      "record": "generated/en/manifests/cloud-pages/guides/marketplace-subscription.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace",
+      "page": "subscribe-on-aws-marketplace",
+      "feishu_doc_token": "LDlOweEzmiLkdQkvPFec5lrcnbf",
+      "feishu_aliases": [
+        "LDlOweEzmiLkdQkvPFec5lrcnbf"
+      ],
+      "anchors": {
+        "Subscribe to a Public Offer on AWS Marketplace": "subscribe-to-a-public-offer-on-aws-marketplace",
+        "subscribe-to-a-public-offer-on-aws-marketplace": "subscribe-to-a-public-offer-on-aws-marketplace",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Subscribe to a public offer": "subscribe-to-a-public-offer",
+        "subscribe-to-a-public-offer": "subscribe-to-a-public-offer",
+        "Update subscription or payment method": "update-subscription-or-payment-method",
+        "update-subscription-or-payment-method": "update-subscription-or-payment-method",
+        "Switch to a private offer": "switch-to-a-private-offer",
+        "switch-to-a-private-offer": "switch-to-a-private-offer",
+        "Cancel public offer subscription": "cancel-public-offer-subscription",
+        "cancel-public-offer-subscription": "cancel-public-offer-subscription",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting"
+      },
+      "last_seen_record_id": "recvlW26qXHBdZ",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-aws-marketplace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial",
+      "page": "subscribe-on-aws-marketplace-free-trial",
+      "feishu_doc_token": "X6nAwrgYAiJ3Lzku8mBczdbXnuo",
+      "feishu_aliases": [
+        "X6nAwrgYAiJ3Lzku8mBczdbXnuo"
+      ],
+      "anchors": {
+        "Subscribe to a Free Trial on AWS Marketplace": "subscribe-to-a-free-trial-on-aws-marketplace",
+        "subscribe-to-a-free-trial-on-aws-marketplace": "subscribe-to-a-free-trial-on-aws-marketplace",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Subscribe to a free trial": "subscribe-to-a-free-trial",
+        "subscribe-to-a-free-trial": "subscribe-to-a-free-trial",
+        "Upgrade to paid subscription": "upgrade-to-paid-subscription",
+        "upgrade-to-paid-subscription": "upgrade-to-paid-subscription",
+        "Cancel free trial subscription": "cancel-free-trial-subscription",
+        "cancel-free-trial-subscription": "cancel-free-trial-subscription",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlW24lwv4bc",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-aws-marketplace-free-trial.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer",
+      "page": "subscribe-on-aws-marketplace-private-offer",
+      "feishu_doc_token": "QGVxwmnGTidbjtk1LcYcEfqbnOe",
+      "feishu_aliases": [
+        "QGVxwmnGTidbjtk1LcYcEfqbnOe"
+      ],
+      "anchors": {
+        "Subscribe to a Private Offer on AWS Marketplace": "subscribe-to-a-private-offer-on-aws-marketplace",
+        "subscribe-to-a-private-offer-on-aws-marketplace": "subscribe-to-a-private-offer-on-aws-marketplace",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Subscribe to a private offer": "subscribe-to-a-private-offer",
+        "subscribe-to-a-private-offer": "subscribe-to-a-private-offer",
+        "Renew your private offer": "renew-your-private-offer",
+        "renew-your-private-offer": "renew-your-private-offer",
+        "Switch from a public offer to a private offer": "switch-from-a-public-offer-to-a-private-offer",
+        "switch-from-a-public-offer-to-a-private-offer": "switch-from-a-public-offer-to-a-private-offer",
+        "Cancel private offer subscription": "cancel-private-offer-subscription",
+        "cancel-private-offer-subscription": "cancel-private-offer-subscription",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlW2815YQmY",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-aws-marketplace-private-offer.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace",
+      "page": "subscribe-on-azure-marketplace",
+      "feishu_doc_token": "LbFXwpruviFWWokwtkhcVmnhnFh",
+      "feishu_aliases": [
+        "LbFXwpruviFWWokwtkhcVmnhnFh"
+      ],
+      "anchors": {
+        "Subscribe to a Public Offer on Microsoft Marketplace": "subscribe-to-a-public-offer-on-microsoft-marketplace",
+        "subscribe-to-a-public-offer-on-microsoft-marketplace": "subscribe-to-a-public-offer-on-microsoft-marketplace",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Subscribe on Azure Marketplace": "subscribe-on-azure-marketplace",
+        "subscribe-on-azure-marketplace": "subscribe-on-azure-marketplace",
+        "Update subscription or payment method": "update-subscription-or-payment-method",
+        "update-subscription-or-payment-method": "update-subscription-or-payment-method",
+        "Cancel Azure Marketplace subscription": "cancel-azure-marketplace-subscription",
+        "cancel-azure-marketplace-subscription": "cancel-azure-marketplace-subscription",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting"
+      },
+      "last_seen_record_id": "recvlW2f6U37Y8",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-azure-marketplace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace",
+      "page": "subscribe-on-gcp-marketplace",
+      "feishu_doc_token": "MIqTw7iJ4iQAtVkYKiEc98a7nsh",
+      "feishu_aliases": [
+        "MIqTw7iJ4iQAtVkYKiEc98a7nsh"
+      ],
+      "anchors": {
+        "Subscribe to a Public Offer on Google Cloud Marketplace": "subscribe-to-a-public-offer-on-google-cloud-marketplace",
+        "subscribe-to-a-public-offer-on-google-cloud-marketplace": "subscribe-to-a-public-offer-on-google-cloud-marketplace",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Subscribe on GCP Marketplace": "subscribe-on-gcp-marketplace",
+        "subscribe-on-gcp-marketplace": "subscribe-on-gcp-marketplace",
+        "Update subscription or payment method": "update-subscription-or-payment-method",
+        "update-subscription-or-payment-method": "update-subscription-or-payment-method",
+        "Cancel GCP Marketplace subscription": "cancel-gcp-marketplace-subscription",
+        "cancel-gcp-marketplace-subscription": "cancel-gcp-marketplace-subscription",
+        "Troubleshooting": "troubleshooting",
+        "troubleshooting": "troubleshooting"
+      },
+      "last_seen_record_id": "recvlW29OgAfUL",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-gcp-marketplace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer",
+      "page": "subscribe-on-gcp-marketplace-private-offer",
+      "feishu_doc_token": "Fd8EwsD0JiIt98kmps4c5wGlnrh",
+      "feishu_aliases": [
+        "Fd8EwsD0JiIt98kmps4c5wGlnrh"
+      ],
+      "anchors": {
+        "Subscribe to a Private Offer on Google Cloud Marketplace": "subscribe-to-a-private-offer-on-google-cloud-marketplace",
+        "subscribe-to-a-private-offer-on-google-cloud-marketplace": "subscribe-to-a-private-offer-on-google-cloud-marketplace",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Subscribe to a private offer": "subscribe-to-a-private-offer",
+        "subscribe-to-a-private-offer": "subscribe-to-a-private-offer",
+        "Renew your private offer": "renew-your-private-offer",
+        "renew-your-private-offer": "renew-your-private-offer",
+        "Switch from a public offer to a private offer": "switch-from-a-public-offer-to-a-private-offer",
+        "switch-from-a-public-offer-to-a-private-offer": "switch-from-a-public-offer-to-a-private-offer",
+        "Cancel private offer subscription": "cancel-private-offer-subscription",
+        "cancel-private-offer-subscription": "cancel-private-offer-subscription",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlW2bB8cWgp",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-gcp-marketplace-private-offer.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card",
+      "page": "subscribe-by-adding-credit-card",
+      "feishu_doc_token": "TVnkwXupUiX3zDkzYPWcxKP3nvg",
+      "feishu_aliases": [
+        "TVnkwXupUiX3zDkzYPWcxKP3nvg"
+      ],
+      "anchors": {
+        "Credit Card": "credit-card",
+        "credit-card": "credit-card",
+        "Add a credit card": "add-a-credit-card",
+        "add-a-credit-card": "add-a-credit-card",
+        "Replace a credit card": "replace-a-credit-card",
+        "replace-a-credit-card": "replace-a-credit-card",
+        "Switch to Marketplace subscription": "switch-to-marketplace-subscription",
+        "switch-to-marketplace-subscription": "switch-to-marketplace-subscription",
+        "Set monitor for credit card expiration": "set-monitor-for-credit-card-expiration",
+        "set-monitor-for-credit-card-expiration": "set-monitor-for-credit-card-expiration",
+        "Remove credit card": "remove-credit-card",
+        "remove-credit-card": "remove-credit-card"
+      },
+      "last_seen_record_id": "recvlW1XViHcwy",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-by-adding-credit-card.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/understand-byoc-billing",
+      "page": "understand-byoc-billing",
+      "feishu_doc_token": "VsLcwDK6SiGs0CkJ7i0cmRYWnof",
+      "feishu_aliases": [
+        "VsLcwDK6SiGs0CkJ7i0cmRYWnof"
+      ],
+      "anchors": {
+        "Understand BYOC Billing": "understand-byoc-billing",
+        "understand-byoc-billing": "understand-byoc-billing",
+        "BYOC purchase options": "byoc-purchase-options",
+        "byoc-purchase-options": "byoc-purchase-options",
+        "Committed vCPU": "committed-vcpu",
+        "committed-vcpu": "committed-vcpu",
+        "Lake-Search vCPU": "lake-search-vcpu",
+        "lake-search-vcpu": "lake-search-vcpu",
+        "Example": "example",
+        "example": "example",
+        "When licensed capacity is reached": "when-licensed-capacity-is-reached",
+        "when-licensed-capacity-is-reached": "when-licensed-capacity-is-reached",
+        "Invoices": "invoices",
+        "invoices": "invoices",
+        "Usage page": "usage-page",
+        "usage-page": "usage-page",
+        "Best practices": "best-practices",
+        "best-practices": "best-practices"
+      },
+      "last_seen_record_id": "recvoaZ4IIbWVp",
+      "record": "generated/en/manifests/cloud-pages/guides/understand-byoc-billing.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/understand-byoc-billing"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/update-billing-profile",
+      "page": "update-billing-profile",
+      "feishu_doc_token": "M6PLwhVqAipx7wkQNFscmuNPnWc",
+      "feishu_aliases": [
+        "M6PLwhVqAipx7wkQNFscmuNPnWc"
+      ],
+      "anchors": {
+        "Update Billing Profile": "update-billing-profile",
+        "update-billing-profile": "update-billing-profile",
+        "Update billing profile": "update-billing-profile",
+        "After you update the billing profile": "after-you-update-the-billing-profile",
+        "after-you-update-the-billing-profile": "after-you-update-the-billing-profile"
+      },
+      "last_seen_record_id": "recvlW1DGbADMk",
+      "record": "generated/en/manifests/cloud-pages/guides/update-billing-profile.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/update-billing-profile"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/update-billing-profile"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/update-payment-method",
+      "page": "update-payment-method",
+      "feishu_doc_token": "TfzMwdLsWibd0UkGpGAcLhuInvb",
+      "feishu_aliases": [
+        "TfzMwdLsWibd0UkGpGAcLhuInvb"
+      ],
+      "anchors": {
+        "Update Payment Method": "update-payment-method",
+        "update-payment-method": "update-payment-method",
+        "Supported payment method changes": "supported-payment-method-changes",
+        "supported-payment-method-changes": "supported-payment-method-changes",
+        "Replace a credit card": "replace-a-credit-card",
+        "replace-a-credit-card": "replace-a-credit-card",
+        "Switch from credit card to marketplace subscription": "switch-from-credit-card-to-marketplace-subscription",
+        "switch-from-credit-card-to-marketplace-subscription": "switch-from-credit-card-to-marketplace-subscription",
+        "Switch from marketplace subscription to credit card": "switch-from-marketplace-subscription-to-credit-card",
+        "switch-from-marketplace-subscription-to-credit-card": "switch-from-marketplace-subscription-to-credit-card",
+        "Switch between marketplace subscriptions": "switch-between-marketplace-subscriptions",
+        "switch-between-marketplace-subscriptions": "switch-between-marketplace-subscriptions",
+        "Change Marketplace account": "change-marketplace-account",
+        "change-marketplace-account": "change-marketplace-account",
+        "Upgrade AWS Marketplace free trial": "upgrade-aws-marketplace-free-trial",
+        "upgrade-aws-marketplace-free-trial": "upgrade-aws-marketplace-free-trial",
+        "Switch from public offer to private offer": "switch-from-public-offer-to-private-offer",
+        "switch-from-public-offer-to-private-offer": "switch-from-public-offer-to-private-offer"
+      },
+      "last_seen_record_id": "recvlW1BENR5z2",
+      "record": "generated/en/manifests/cloud-pages/guides/update-payment-method.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/update-payment-method"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/update-payment-method"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/billing-management/view-invoice",
+      "page": "view-invoice",
+      "feishu_doc_token": "PBEbwjRu9iyyaFkZnuzcINHCnke",
+      "feishu_aliases": [
+        "PBEbwjRu9iyyaFkZnuzcINHCnke"
+      ],
+      "anchors": {
+        "Understand Invoices": "understand-invoices",
+        "understand-invoices": "understand-invoices",
+        "Billing cycle": "billing-cycle",
+        "billing-cycle": "billing-cycle",
+        "Invoice status": "invoice-status",
+        "invoice-status": "invoice-status",
+        "Invoice summary": "invoice-summary",
+        "invoice-summary": "invoice-summary",
+        "Summary by cluster plan": "summary-by-cluster-plan",
+        "summary-by-cluster-plan": "summary-by-cluster-plan",
+        "Invoice details": "invoice-details",
+        "invoice-details": "invoice-details",
+        "Billing profile": "billing-profile",
+        "billing-profile": "billing-profile",
+        "Troubleshooting / FAQ": "troubleshooting-faq",
+        "troubleshooting-faq": "troubleshooting-faq"
+      },
+      "last_seen_record_id": "recvlW1GbozHzN",
+      "record": "generated/en/manifests/cloud-pages/guides/view-invoice.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/billing-management/view-invoice"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/billing-management/view-invoice"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/management/cmek/aws-kms",
       "page": "aws-kms",
       "feishu_doc_token": "FOamwIi07ia7kpkBPW8cEuIpniu",
@@ -200,6 +1300,337 @@
         {
           "manual": "guides-byoc",
           "path": "tutorials/management/cmek/gcp-kms"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cost-management/analyze-cost",
+      "page": "analyze-cost",
+      "feishu_doc_token": "LJplw7Q9Gi09GMkiy8PcbYp6nrg",
+      "feishu_aliases": [
+        "LJplw7Q9Gi09GMkiy8PcbYp6nrg"
+      ],
+      "anchors": {
+        "Analyze Cost": "analyze-cost",
+        "analyze-cost": "analyze-cost",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Procedures": "procedures",
+        "procedures": "procedures",
+        "Via Web UI": "via-web-ui",
+        "via-web-ui": "via-web-ui",
+        "Via RESTful API": "via-restful-api",
+        "via-restful-api": "via-restful-api",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlW2CC3yvXZ",
+      "record": "generated/en/manifests/cloud-pages/guides/analyze-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cost-management/analyze-cost"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/cost-management/analyze-cost"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cost-management/cost-optimization",
+      "page": "cost-optimization",
+      "feishu_doc_token": "MYHwwhKtri4MMJku6BbcMjF4n1d",
+      "feishu_aliases": [
+        "MYHwwhKtri4MMJku6BbcMjF4n1d"
+      ],
+      "anchors": {
+        "Cost Optimization": "cost-optimization",
+        "cost-optimization": "cost-optimization",
+        "Understand your bill": "understand-your-bill",
+        "understand-your-bill": "understand-your-bill",
+        "Choose the right deployment method": "choose-the-right-deployment-method",
+        "choose-the-right-deployment-method": "choose-the-right-deployment-method",
+        "Deployment methods at a glance": "deployment-methods-at-a-glance",
+        "deployment-methods-at-a-glance": "deployment-methods-at-a-glance",
+        "Selection decision tree": "selection-decision-tree",
+        "selection-decision-tree": "selection-decision-tree",
+        "Recommendation: capacity-optimized—the best fit for most scenarios": "recommendation-capacity-optimizedthe-best-fit-for-most-scenarios",
+        "recommendation-capacity-optimizedthe-best-fit-for-most-scenarios": "recommendation-capacity-optimizedthe-best-fit-for-most-scenarios",
+        "Project plans: Standard vs. Enterprise vs. Business Critical": "project-plans-standard-vs-enterprise-vs-business-critical",
+        "project-plans-standard-vs-enterprise-vs-business-critical": "project-plans-standard-vs-enterprise-vs-business-critical",
+        "Common pitfalls": "common-pitfalls",
+        "common-pitfalls": "common-pitfalls",
+        "Index and storage optimization": "index-and-storage-optimization",
+        "index-and-storage-optimization": "index-and-storage-optimization",
+        "Index build level: capacity vs. recall": "index-build-level-capacity-vs-recall",
+        "index-build-level-capacity-vs-recall": "index-build-level-capacity-vs-recall",
+        "Search level: performance vs. cost": "search-level-performance-vs-cost",
+        "search-level-performance-vs-cost": "search-level-performance-vs-cost",
+        "Mmap configuration: balancing memory and disk": "mmap-configuration-balancing-memory-and-disk",
+        "mmap-configuration-balancing-memory-and-disk": "mmap-configuration-balancing-memory-and-disk",
+        "Query optimization": "query-optimization",
+        "query-optimization": "query-optimization",
+        "Index scalar fields": "index-scalar-fields",
+        "index-scalar-fields": "index-scalar-fields",
+        "Select appropriate TopK": "select-appropriate-topk",
+        "select-appropriate-topk": "select-appropriate-topk",
+        "Refine output fields": "refine-output-fields",
+        "refine-output-fields": "refine-output-fields",
+        "Utilize partition keys": "utilize-partition-keys",
+        "utilize-partition-keys": "utilize-partition-keys",
+        "Elastic scaling": "elastic-scaling",
+        "elastic-scaling": "elastic-scaling",
+        "Auto-scaling": "auto-scaling",
+        "auto-scaling": "auto-scaling",
+        "Scheduled scaling": "scheduled-scaling",
+        "scheduled-scaling": "scheduled-scaling",
+        "Manual scaling": "manual-scaling",
+        "manual-scaling": "manual-scaling",
+        "Scaling constraints": "scaling-constraints",
+        "scaling-constraints": "scaling-constraints",
+        "Get more credits and discounts": "get-more-credits-and-discounts",
+        "get-more-credits-and-discounts": "get-more-credits-and-discounts",
+        "Credits": "credits",
+        "credits": "credits",
+        "Dedicated programs": "dedicated-programs",
+        "dedicated-programs": "dedicated-programs",
+        "Enterprise customers": "enterprise-customers",
+        "enterprise-customers": "enterprise-customers",
+        "Monitor usage page": "monitor-usage-page",
+        "monitor-usage-page": "monitor-usage-page",
+        "Visualized Cost Analysis": "visualized-cost-analysis",
+        "visualized-cost-analysis": "visualized-cost-analysis",
+        "RESTful API": "restful-api",
+        "restful-api": "restful-api",
+        "Usage alerts": "usage-alerts",
+        "usage-alerts": "usage-alerts",
+        "Cost optimization checklist": "cost-optimization-checklist",
+        "cost-optimization-checklist": "cost-optimization-checklist",
+        "Summary": "summary",
+        "summary": "summary"
+      },
+      "last_seen_record_id": "recvlW2F306pmm",
+      "record": "generated/en/manifests/cloud-pages/guides/cost-optimization.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cost-management/cost-optimization"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
+      "page": "audit-log-cost",
+      "feishu_doc_token": "GBfswoqhviHfTVk2qhHc4eGXnfh",
+      "feishu_aliases": [
+        "GBfswoqhviHfTVk2qhHc4eGXnfh"
+      ],
+      "anchors": {
+        "Audit Logs Cost": "audit-logs-cost",
+        "audit-logs-cost": "audit-logs-cost",
+        "Audit logs CU cost": "audit-logs-cu-cost",
+        "audit-logs-cu-cost": "audit-logs-cu-cost",
+        "Data transfer cost": "data-transfer-cost",
+        "data-transfer-cost": "data-transfer-cost",
+        "Example": "example",
+        "example": "example",
+        "FAQs": "faqs",
+        "faqs": "faqs"
+      },
+      "last_seen_record_id": "recvlW2zEf7DBX",
+      "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cost-management/understand-cost/audit-log-cost"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
+      "page": "data-transfer-cost",
+      "feishu_doc_token": "BClgwKlHaiushBkPPssclTkYnef",
+      "feishu_aliases": [
+        "BClgwKlHaiushBkPPssclTkYnef"
+      ],
+      "anchors": {
+        "Data Transfer Cost": "data-transfer-cost",
+        "data-transfer-cost": "data-transfer-cost",
+        "Sources of data transfer cost": "sources-of-data-transfer-cost",
+        "sources-of-data-transfer-cost": "sources-of-data-transfer-cost",
+        "Cost calculation": "cost-calculation",
+        "cost-calculation": "cost-calculation",
+        "Examples": "examples",
+        "examples": "examples",
+        "Example 1: Public internet egress": "example-1-public-internet-egress",
+        "example-1-public-internet-egress": "example-1-public-internet-egress",
+        "Example 2: Cross-region transfer": "example-2-cross-region-transfer",
+        "example-2-cross-region-transfer": "example-2-cross-region-transfer",
+        "Example 3: Intra-region transfer": "example-3-intra-region-transfer",
+        "example-3-intra-region-transfer": "example-3-intra-region-transfer"
+      },
+      "last_seen_record_id": "recvlW2xuZnpJa",
+      "record": "generated/en/manifests/cloud-pages/guides/data-transfer-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cost-management/understand-cost/data-transfer-cost"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost",
+      "page": "dedicated-cluster-cost",
+      "feishu_doc_token": "J2prwh2KLis9oqkqNIAcU1d6nsd",
+      "feishu_aliases": [
+        "J2prwh2KLis9oqkqNIAcU1d6nsd"
+      ],
+      "anchors": {
+        "Dedicated Cluster Cost": "dedicated-cluster-cost",
+        "dedicated-cluster-cost": "dedicated-cluster-cost",
+        "Vector database cost": "vector-database-cost",
+        "vector-database-cost": "vector-database-cost",
+        "Cost calculation": "cost-calculation",
+        "cost-calculation": "cost-calculation",
+        "Example": "example",
+        "example": "example",
+        "Storage cost": "storage-cost",
+        "storage-cost": "storage-cost",
+        "FAQs": "faqs",
+        "faqs": "faqs"
+      },
+      "last_seen_record_id": "recvlW2pQmq3dU",
+      "record": "generated/en/manifests/cloud-pages/guides/dedicated-cluster-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/lake-search-cost",
+      "page": "lake-search-cost",
+      "feishu_doc_token": "O1qjwpv0Ri9afmkSUwWcU2aTn5f",
+      "feishu_aliases": [
+        "O1qjwpv0Ri9afmkSUwWcU2aTn5f"
+      ],
+      "anchors": {
+        "Lake-Search Cost": "lake-search-cost",
+        "lake-search-cost": "lake-search-cost",
+        "Query CU cost": "query-cu-cost",
+        "query-cu-cost": "query-cu-cost",
+        "Cost calculation": "cost-calculation-1",
+        "cost-calculation": "cost-calculation",
+        "Indexing CU cost": "indexing-cu-cost",
+        "indexing-cu-cost": "indexing-cu-cost",
+        "Sources of indexing CU cost": "sources-of-indexing-cu-cost",
+        "sources-of-indexing-cu-cost": "sources-of-indexing-cu-cost",
+        "cost-calculation-1": "cost-calculation-1",
+        "Example": "example",
+        "example": "example"
+      },
+      "last_seen_record_id": "recvlW2nZUCBal",
+      "record": "generated/en/manifests/cloud-pages/guides/lake-search-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cost-management/understand-cost/lake-search-cost"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
+      "page": "serverless-cluster-cost",
+      "feishu_doc_token": "Uk0Nw1ZdbiOEBtkAOKacLTf8nGe",
+      "feishu_aliases": [
+        "Uk0Nw1ZdbiOEBtkAOKacLTf8nGe"
+      ],
+      "anchors": {
+        "Serverless Cluster Cost": "serverless-cluster-cost",
+        "serverless-cluster-cost": "serverless-cluster-cost",
+        "Vector database costs (write)": "vector-database-costs-write",
+        "vector-database-costs-write": "vector-database-costs-write",
+        "Cost calculation": "cost-calculation-1",
+        "cost-calculation": "cost-calculation",
+        "Example": "example-1",
+        "example": "example",
+        "Vector database costs (read)": "vector-database-costs-read",
+        "vector-database-costs-read": "vector-database-costs-read",
+        "cost-calculation-1": "cost-calculation-1",
+        "example-1": "example-1",
+        "Storage cost": "storage-cost",
+        "storage-cost": "storage-cost"
+      },
+      "last_seen_record_id": "recvlW2rFjP8Q1",
+      "record": "generated/en/manifests/cloud-pages/guides/serverless-cluster-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
+      "page": "storage-cost",
+      "feishu_doc_token": "PNj2w5fY9ifr82kbX8ucKgXAn0r",
+      "feishu_aliases": [
+        "PNj2w5fY9ifr82kbX8ucKgXAn0r"
+      ],
+      "anchors": {
+        "Storage Cost": "storage-cost",
+        "storage-cost": "storage-cost",
+        "Sources of storage costs": "sources-of-storage-costs",
+        "sources-of-storage-costs": "sources-of-storage-costs",
+        "Cost calculation": "cost-calculation",
+        "cost-calculation": "cost-calculation",
+        "Billing rules": "billing-rules",
+        "billing-rules": "billing-rules",
+        "Examples": "examples",
+        "examples": "examples",
+        "Example 1: Dedicated cluster storage cost": "example-1-dedicated-cluster-storage-cost",
+        "example-1-dedicated-cluster-storage-cost": "example-1-dedicated-cluster-storage-cost",
+        "Example 2: Backup storage cost": "example-2-backup-storage-cost",
+        "example-2-backup-storage-cost": "example-2-backup-storage-cost",
+        "Example 3: Managed volume storage cost": "example-3-managed-volume-storage-cost",
+        "example-3-managed-volume-storage-cost": "example-3-managed-volume-storage-cost",
+        "FAQs": "faqs",
+        "faqs": "faqs"
+      },
+      "last_seen_record_id": "recvlW2tk3N880",
+      "record": "generated/en/manifests/cloud-pages/guides/storage-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cost-management/understand-cost/storage-cost"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/storage-request-cost",
+      "page": "storage-request-cost",
+      "feishu_doc_token": "YMYFwJhUuibUTxkJ1lTcNVSxnhg",
+      "feishu_aliases": [
+        "YMYFwJhUuibUTxkJ1lTcNVSxnhg"
+      ],
+      "anchors": {
+        "Storage Request Cost": "storage-request-cost",
+        "storage-request-cost": "storage-request-cost",
+        "Sources of storage request cost": "sources-of-storage-request-cost",
+        "sources-of-storage-request-cost": "sources-of-storage-request-cost",
+        "Cost calculation": "cost-calculation",
+        "cost-calculation": "cost-calculation",
+        "Example": "example",
+        "example": "example"
+      },
+      "last_seen_record_id": "recvlW2vwEKKSL",
+      "record": "generated/en/manifests/cloud-pages/guides/storage-request-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/cost-management/understand-cost/storage-request-cost"
         }
       ]
     },
@@ -512,6 +1943,148 @@
         {
           "manual": "guides-byoc",
           "path": "tutorials/management/metrics-alerts/view-cluster-metric-charts"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/organizations/organization-settings",
+      "page": "organization-settings",
+      "feishu_doc_token": "AAqUwQW3qia3akkjfDNc0kwanlh",
+      "feishu_aliases": [
+        "AAqUwQW3qia3akkjfDNc0kwanlh"
+      ],
+      "anchors": {
+        "Manage Organization Settings": "manage-organization-settings",
+        "manage-organization-settings": "manage-organization-settings",
+        "View organizations": "view-organizations",
+        "view-organizations": "view-organizations",
+        "Create an organization": "create-an-organization",
+        "create-an-organization": "create-an-organization",
+        "Rename an organization": "rename-an-organization",
+        "rename-an-organization": "rename-an-organization",
+        "Manage timezone": "manage-timezone",
+        "manage-timezone": "manage-timezone",
+        "Set up preferred maintenance window": "set-up-preferred-maintenance-window",
+        "set-up-preferred-maintenance-window": "set-up-preferred-maintenance-window",
+        "Delete organization": "delete-organization",
+        "delete-organization": "delete-organization"
+      },
+      "last_seen_record_id": "recvlVTqYVeQsH",
+      "record": "generated/en/manifests/cloud-pages/guides/organization-settings.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/organizations/organization-settings"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/organizations/organization-settings"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/organizations/use-recycle-bin",
+      "page": "use-recycle-bin",
+      "feishu_doc_token": "JQvjwCDxhiMcj0kpaWicqXsTn1e",
+      "feishu_aliases": [
+        "JQvjwCDxhiMcj0kpaWicqXsTn1e"
+      ],
+      "anchors": {
+        "Use Recycle Bin": "use-recycle-bin",
+        "use-recycle-bin": "use-recycle-bin",
+        "Prerequisites": "prerequisites",
+        "prerequisites": "prerequisites",
+        "Restore a dropped cluster in the recycle bin": "restore-a-dropped-cluster-in-the-recycle-bin",
+        "restore-a-dropped-cluster-in-the-recycle-bin": "restore-a-dropped-cluster-in-the-recycle-bin"
+      },
+      "last_seen_record_id": "recvlVTsRSZdhY",
+      "record": "generated/en/manifests/cloud-pages/guides/use-recycle-bin.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/organizations/use-recycle-bin"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/organizations/use-recycle-bin"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/projects/job-center",
+      "page": "job-center",
+      "feishu_doc_token": "RY8ww0NDQi8yU9kNpjicHP7Gn4b",
+      "feishu_aliases": [
+        "RY8ww0NDQi8yU9kNpjicHP7Gn4b"
+      ],
+      "anchors": {
+        "Manage Project Jobs": "manage-project-jobs",
+        "manage-project-jobs": "manage-project-jobs",
+        "View project jobs": "view-project-jobs",
+        "view-project-jobs": "view-project-jobs",
+        "View job details": "view-job-details",
+        "view-job-details": "view-job-details",
+        "Cancel job": "cancel-job",
+        "cancel-job": "cancel-job",
+        "Retry failed job": "retry-failed-job",
+        "retry-failed-job": "retry-failed-job"
+      },
+      "last_seen_record_id": "recvlVTzdN7K41",
+      "record": "generated/en/manifests/cloud-pages/guides/job-center.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/projects/job-center"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/projects/job-center"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/management/projects/manage-projects",
+      "page": "manage-projects",
+      "feishu_doc_token": "NXypwJ2ySiv7RAkyKb5cZ9SKnvf",
+      "feishu_aliases": [
+        "NXypwJ2ySiv7RAkyKb5cZ9SKnvf"
+      ],
+      "anchors": {
+        "Manage Projects": "manage-projects",
+        "manage-projects": "manage-projects",
+        "Create a project": "create-a-project",
+        "create-a-project": "create-a-project",
+        "Limits": "limits",
+        "limits": "limits",
+        "Procedures": "procedures",
+        "procedures": "procedures",
+        "Add project regions": "add-project-regions",
+        "add-project-regions": "add-project-regions",
+        "Delete project regions": "delete-project-regions",
+        "delete-project-regions": "delete-project-regions",
+        "Upgrade a project": "upgrade-a-project",
+        "upgrade-a-project": "upgrade-a-project",
+        "View all projects": "view-all-projects",
+        "view-all-projects": "view-all-projects",
+        "View project details": "view-project-details",
+        "view-project-details": "view-project-details",
+        "Edit project details": "edit-project-details",
+        "edit-project-details": "edit-project-details",
+        "Delete a project": "delete-a-project",
+        "delete-a-project": "delete-a-project",
+        "FAQ": "faq",
+        "faq": "faq"
+      },
+      "last_seen_record_id": "recvlVTvgmcd0O",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-projects.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/management/projects/manage-projects"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/management/projects/manage-projects"
         }
       ]
     }

@@ -74,7 +74,7 @@ For details, see [Switchover and Failover](./switchover-and-failover).
 
 ## Considerations\{#considerations}
 
-- **Project plan availability**: You need to have a multi-regional project on the Business Critical plan to access the global cluster feature. In addition, secondary cluster regions in a Global Cluster are limited to the regions supported by your [project](./manage-projects).
+- **Project plan availability**: You need to have a multi-regional project on the Business Critical plan to access the global cluster feature. In addition, secondary cluster regions in a Global Cluster are limited to the regions supported by your [project](/docs/byoc/manage-projects).
 
 - **Access Control**: You need to be a Project Admin to configure a global cluster
 

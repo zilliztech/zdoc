@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "a796717f0ecb62138cf6dd1758f0b8335e2ad62e",
-  "dev_baseline_commit": "b71df870bc8333bd6265142cee1724a5c05b04a0",
+  "master_commit": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_baseline_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
   "cache_eligible": true,
   "pages": [
     {
@@ -19,6 +19,546 @@
         }
       ],
       "inputs_sha256": "7f9394b5d610f6a4beee0373da7e847b65935fd535054d8ab7926412e8e6464b"
+    },
+    {
+      "page_url": "tutorials/management/access-control/access-control-overview",
+      "page": "access-control-overview",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/access-control-overview.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/access-control/access-control-overview.md",
+          "sha256": "c26ee65053b4941ea3cb550d44cf08bafb8074238b4f8d3b1cae5b8fa51ac599"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/access-control/access-control-overview.md",
+          "sha256": "b630f1ec263299b2bd03454b50bcd39aa161cad5b2d864dd6da4f3bb5731f535"
+        }
+      ],
+      "inputs_sha256": "63805048290536547f1356ed6fb9bd59c94375ce58b003e504df0f50b2ae36a3"
+    },
+    {
+      "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
+      "page": "cluster-roles",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/cluster-roles.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
+          "sha256": "28322e0b0dff5e99a4a057f405bad2fe9cf5c4f71ac1d04eeba81ec05b50f9b1"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles.md",
+          "sha256": "b8a27b7572b0dafe054373f39f8116423c0c22ebda6060b360a911bb4eb898dd"
+        }
+      ],
+      "inputs_sha256": "db4e8fbfd88f5c5a4d618b64e4d097ecf8b3eb9b91abd49ae3bf4af7130586dd"
+    },
+    {
+      "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk",
+      "page": "cluster-roles-sdk",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/cluster-roles-sdk.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
+          "sha256": "dd0ba08a03de3392ed28011135d6483fe156cea1475a43425177180657eeb897"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk.md",
+          "sha256": "5206fd301b8c49c9c66a87fee720db1292cefa0e5d347c0fbbf75c621e62b39c"
+        }
+      ],
+      "inputs_sha256": "c2b5e8e35bd12f43c5507b7ec83a34ed403ec6f10cf962dda2bd05c47dd5ca81"
+    },
+    {
+      "page_url": "tutorials/management/access-control/manage-platform-roles",
+      "page": "manage-platform-roles",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-platform-roles.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/access-control/manage-platform-roles.md",
+          "sha256": "309cd193afd50ae79d07000cc0930d5c919c93f53207f121b7462def733b4153"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/access-control/manage-platform-roles.md",
+          "sha256": "f5eb3dce7d09a6c7131f05d51b0f6e65df413630e4e71a340229c235773be8a1"
+        }
+      ],
+      "inputs_sha256": "6cb20c3cc16e3414a8bcb605f04feccec8bc92d724e2c77dcc37c769dce11e11"
+    },
+    {
+      "page_url": "tutorials/management/access-control/manage-service-accounts",
+      "page": "manage-service-accounts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-service-accounts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/access-control/manage-service-accounts.md",
+          "sha256": "73953fa70726d475fdc0fc0030fd63c7572daa751e1b96d7674518bed00f9801"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/access-control/manage-service-accounts.md",
+          "sha256": "ced57dda60a06d3c7dba76c9f5443ee943aa4497a8a3fff8c8a2be4349d3bc73"
+        }
+      ],
+      "inputs_sha256": "c9c5a3cd80a23111eb6fcdf13e3dfdd325ad42bfcffb43a0cb8f16e46dba5f40"
+    },
+    {
+      "page_url": "tutorials/management/access-control/privilege-reference/platform-privileges",
+      "page": "platform-privileges",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/platform-privileges.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/access-control/privilege-reference/platform-privileges.md",
+          "sha256": "d2d3c4eb2b803f2e3f360ec50fab2c2d655543a95e75dcc70467dd2f85f75fcf"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/access-control/privilege-reference/platform-privileges.md",
+          "sha256": "ab308d5a5ce3810d7aa046302339eafd02c4f5091a21f0d90ed07df7420dca7f"
+        }
+      ],
+      "inputs_sha256": "31ed39b0de1d3a62f50176289e27f7686b745090608d86896337932cde389c51"
+    },
+    {
+      "page_url": "tutorials/management/authentication/cluster-credentials",
+      "page": "cluster-credentials",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/cluster-credentials.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/authentication/cluster-credentials.md",
+          "sha256": "76ee40cb8b884bc672aa5c6566b6f7a8888861ac184c52d3a7be68a401c66cf1"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/authentication/cluster-credentials.md",
+          "sha256": "8635fc5d41797ffd1daada54bf0bf984a71f810c1e8467248b16b38c492d613a"
+        }
+      ],
+      "inputs_sha256": "4ff8f10325109de43c5c85704604bf89003da3410eb2c38048010a1517f3ea25"
+    },
+    {
+      "page_url": "tutorials/management/authentication/email-accounts",
+      "page": "email-accounts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/email-accounts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/authentication/email-accounts.md",
+          "sha256": "3ebdb0bdd7e02a9a8d62c704716e1bea5b17d5f6252763b2550d3885d07afcea"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/authentication/email-accounts.md",
+          "sha256": "96e86d919f322ab41b6db2a3fbef21e6ee50271ac9d6c6c3ffdf881036da0a61"
+        }
+      ],
+      "inputs_sha256": "f94e6a406fead2b4a405aedc9b70c431aa94bff896a111814e2829af00a4c9c9"
+    },
+    {
+      "page_url": "tutorials/management/authentication/manage-api-keys",
+      "page": "manage-api-keys",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-api-keys.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/authentication/manage-api-keys.md",
+          "sha256": "f3383e0fe272abbc605811b27f0f7c5a169077edd7c165d738546b8ec6a270d6"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/authentication/manage-api-keys.md",
+          "sha256": "b444432ea0169c2b4aaa462978db2a7aa5258e9fcd2a669288858c5630e5b461"
+        }
+      ],
+      "inputs_sha256": "4fdabbfbb3da97acef651909e7ee656d66a534215cb21c8bfc3722b98a4a8b3f"
+    },
+    {
+      "page_url": "tutorials/management/authentication/multi-factor-auth",
+      "page": "multi-factor-auth",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/multi-factor-auth.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/authentication/multi-factor-auth.md",
+          "sha256": "84d99427bc8706504e9d119f15899e0b13d32b02750f64abd6706abfdbb11593"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/authentication/multi-factor-auth.md",
+          "sha256": "7cbfb491b5d08f994c376cc61a9961bd7505bc9199fd178622189c12684a7632"
+        }
+      ],
+      "inputs_sha256": "65ee834f383c9a16232c080f1f0747888e5fa5930bfb5856632e53d471398099"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
+      "page": "failed-payments-organization-recovery",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/failed-payments-organization-recovery.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
+          "sha256": "6070b4b802d8c2a9023648fe488667b142c9fb5c144f27c5ac69786bd56bab73"
+        }
+      ],
+      "inputs_sha256": "aaad7bdcc7ea7295c4951dfd157218856380f25c44962800a2378bbf77bfbebb"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/manage-invoice",
+      "page": "manage-invoice",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-invoice.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/manage-invoice.md",
+          "sha256": "03033a60751dddec0d8a036ed30f605652b823c42198781bc878b153dbcda1f6"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/manage-invoice.md",
+          "sha256": "d47985821a25d50f3a30c3e263379a780ff215f317309968c0506148e3341bd3"
+        }
+      ],
+      "inputs_sha256": "e02351cf17f90c3d45b1ce009b84afd231b2bdd92eb9ba3e4775ba4f5b165cf9"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
+      "page": "monitor-billing-alerts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/monitor-billing-alerts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/monitor-billing-alerts.md",
+          "sha256": "3c1f3042a94b26a7489138a536bc26f5cf705164ce41130568ab4df85d1b9c4c"
+        }
+      ],
+      "inputs_sha256": "9cc85087c95c4213c6dd25900e6310ec13ac7fee13dcf3f6c95bb624334fd138"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/payment-billing",
+      "page": "payment-billing",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/payment-billing.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/payment-billing.md",
+          "sha256": "978f124529ba9d6654f68b21b02676d5ec2a1f09b0b15eb79febd64c62432dee"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/payment-billing.md",
+          "sha256": "d592e1e42fd5aa13b6e96f4844a0369bd7c268a1feb8ad85554ef55e4d50ad99"
+        }
+      ],
+      "inputs_sha256": "7c294d014e525f90fcdf6a1387bc9e5dc4bc02263d42241e0fe9c33afa6477a3"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace",
+      "page": "separate-zilliz-cloud-billing-on-aws-marketplace",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/separate-zilliz-cloud-billing-on-aws-marketplace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace.md",
+          "sha256": "17005c7b54bfd94d5c0930e4951e1c4630d02b8ca204558fed91b6666c2a5d7d"
+        }
+      ],
+      "inputs_sha256": "db815c62e22f4e9c03410e676d3d36030a3b702053e761904dec8ff34c941efd"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace",
+      "page": "separate-zilliz-cloud-billing-on-azure-marketplace",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/separate-zilliz-cloud-billing-on-azure-marketplace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace.md",
+          "sha256": "307feb6eda633bf6727e20b26e05f23b58cd30b3e0cbf0e02e86b7df33803873"
+        }
+      ],
+      "inputs_sha256": "7939e6a08783b830eee0b1fc4f41ba2a2aee284c5cd12c87611f45a556b8b7d3"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/advance-pay",
+      "page": "advance-pay",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/advance-pay.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/advance-pay.md",
+          "sha256": "5a5afd3b52cffeba3a03cfb119adcac1b03fc8e091800e7a3913cebbce99c3d1"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/advance-pay.md",
+          "sha256": "d92be2efc48f262a515e4b41c17549568b094f8ad35d533fa88603fe30f3d0d3"
+        }
+      ],
+      "inputs_sha256": "eae4c1806205ea62a4f265527c12544441777ed26221af0b85f1068f7232a58b"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/credits",
+      "page": "credits",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/credits.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/credits.md",
+          "sha256": "1e8e60a37d67416c6a3dbac1ea8ed21f48f4a6e47b56c2723bae9f7c5ca77859"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/credits.md",
+          "sha256": "eda9fa02b1f6fa397bcd0fa3c98d4f455b48563646ed895bd4e052323015fec2"
+        }
+      ],
+      "inputs_sha256": "c25369e8fb24200d412ad72ea7074e263ac108f9a519f6e66d3203f30a875f27"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription",
+      "page": "marketplace-subscription",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/marketplace-subscription.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
+          "sha256": "376cdc37e351fe8f8cd25146756e079a1345d6e0d1ff5ff5d40d609b7b097d02"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
+          "sha256": "7e4bc80a54488f9a8a177064434c1b4c78318a2f044d8488ae141a773725c9f8"
+        }
+      ],
+      "inputs_sha256": "15fbde3e5389a810e92756b4ec3fe7fba169350fbbbe00c5bd97ae285f96e034"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace",
+      "page": "subscribe-on-aws-marketplace",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-aws-marketplace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace.md",
+          "sha256": "b1a7a2622122410af6bb4e9ead89e85019d4954329708e42efd93000e94424b9"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace.md",
+          "sha256": "b312620f57017dc8698deb4e0e5fc2f120afa3ca5b8d6ffc5031559f2c01ec29"
+        }
+      ],
+      "inputs_sha256": "c7ac6ac18e1de00104abfbfde306b8b8c06b3839df1cf601945e7f2d73606ec0"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial",
+      "page": "subscribe-on-aws-marketplace-free-trial",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-aws-marketplace-free-trial.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial.md",
+          "sha256": "c06952219e31641888ef8769b2dcbcc4f838ff7b81bd9ecb0e5060a8bdc1f822"
+        }
+      ],
+      "inputs_sha256": "ef154b0d2b67e68e571b787553b173d5bdde0008c01a97671f8ee6ea9034dd55"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer",
+      "page": "subscribe-on-aws-marketplace-private-offer",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-aws-marketplace-private-offer.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md",
+          "sha256": "1644427afc8394209c14e23e891bd0fd30c308f3d75bdc1267de56392c3cc38b"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md",
+          "sha256": "71b09ed778d06e760948a19816392937335ffc6cbc69e9bddf03cc834b04c2db"
+        }
+      ],
+      "inputs_sha256": "78988dd5168b0166f735a055fc0afbfcc7e0c889a382464eb32d3101583ba74c"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace",
+      "page": "subscribe-on-azure-marketplace",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-azure-marketplace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md",
+          "sha256": "c5e82a4b0e596c48c62ff14bd4dea8010bb7c9b6ee200c5794327ccb410fa39c"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md",
+          "sha256": "0e781f17688b559fc58166cc4c98ef61684dbacabdc3f63c7f177aaf3fbd3810"
+        }
+      ],
+      "inputs_sha256": "ee66855df2b8c7c4de1e0168fe4eeb78bb1321e3a560dcc0be94ea19ecd13d58"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace",
+      "page": "subscribe-on-gcp-marketplace",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-gcp-marketplace.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace.md",
+          "sha256": "45eff8810173fcddbf02dc9ed3fd01ff5cd48f6a8d31af88f5e0db1268934e23"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace.md",
+          "sha256": "456822cdfeff7f56ce852400f363dcc7c779f8eb0926dc0ae3a179a5727e2ada"
+        }
+      ],
+      "inputs_sha256": "1e5a1e305219d78863ac7885145b16859f80b1be424fb7b67c9538a00d768123"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer",
+      "page": "subscribe-on-gcp-marketplace-private-offer",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-on-gcp-marketplace-private-offer.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer.md",
+          "sha256": "7d145f76e192d04ba82bba40f39834a150217c9c1f7702fb09880476c96a948b"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer.md",
+          "sha256": "b712cd58a0cd613b1f86f5998be0f7fc436c0969c6aa2479816d268a19188a03"
+        }
+      ],
+      "inputs_sha256": "115cb55f35394b59e44ba269b4c79df8359f002275571caf0843ae12372c2179"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card",
+      "page": "subscribe-by-adding-credit-card",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/subscribe-by-adding-credit-card.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md",
+          "sha256": "82d7bc4724ef3dc1bc0d8afa6f89d9d6c7574608abc63ee2db34f387ebb6e47a"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md",
+          "sha256": "f402c7d0322abbd3a262f278fb817e816e90c934e02ecf09ba75a206d6e8fe82"
+        }
+      ],
+      "inputs_sha256": "66c99ccf94f0eef44e1848a3a2644b429670b6ac5646236b12a7058ee214c8c8"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/understand-byoc-billing",
+      "page": "understand-byoc-billing",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/understand-byoc-billing.json",
+      "outputs": [
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/understand-byoc-billing.md",
+          "sha256": "0b7bdb8bc00c5d16debc87a9cb1bc228bb003b0039dbb8ee0cf402b482b8574b"
+        }
+      ],
+      "inputs_sha256": "694fc8f188d6ae5f4162648bf8f125eac525295d3a19b5edd1900da6762c63ee"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/update-billing-profile",
+      "page": "update-billing-profile",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/update-billing-profile.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/update-billing-profile.md",
+          "sha256": "4849f73cf4ee751750a8ff258ba857355fbf7906e18622d75dcc9188b0ebddec"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/update-billing-profile.md",
+          "sha256": "6e842364dd28ffb82dfae11c2bfc0631e8a240fc0335da49d0400d5cb45047c8"
+        }
+      ],
+      "inputs_sha256": "d2ff1fe5a2c83a07a0c4742ebf1e34dba904f3ce93b7e4c409db144f006cc823"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/update-payment-method",
+      "page": "update-payment-method",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/update-payment-method.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/update-payment-method.md",
+          "sha256": "9f8e37127ab66a0879c43e093eb969c79838571c5378cb3568f93a1cccedef4e"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/update-payment-method.md",
+          "sha256": "0dd5ae6edae4e158ba52d187d5b631689e84c756b376c2d4e80384f9ac970687"
+        }
+      ],
+      "inputs_sha256": "4947a88c6d97b8a915b41e1cebeb4b68e7d5afc29f4a81647ccfa15d7b2642ce"
+    },
+    {
+      "page_url": "tutorials/management/billing-management/view-invoice",
+      "page": "view-invoice",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/view-invoice.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/billing-management/view-invoice.md",
+          "sha256": "07fbbcd21708d8c38c4f7be9e52c2e840a517a2e0dee999a0f40f65ef63b2895"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/billing-management/view-invoice.md",
+          "sha256": "826d5ee8b0b557f35572f7654d49927164fdac82cd729106f5c9da43e962ee89"
+        }
+      ],
+      "inputs_sha256": "063a90521c6a8ad7aa97aa316fc7a9d59ea279f7e989aac7e7db12718eae0d9e"
     },
     {
       "page_url": "tutorials/management/cmek/aws-kms",
@@ -95,6 +635,137 @@
         }
       ],
       "inputs_sha256": "d32c3fa15d67126f4f23c048d56c1564c876f8e7dd3d4187e7e47a9b962c67e3"
+    },
+    {
+      "page_url": "tutorials/management/cost-management/analyze-cost",
+      "page": "analyze-cost",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/analyze-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/cost-management/analyze-cost.md",
+          "sha256": "9f3716e299ac555e4a59806ed40ff9a0b6561192360fa6432c67f0ad74dc5f85"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/cost-management/analyze-cost.md",
+          "sha256": "6b5bf7c8ec3f1670638b6ef78f2d508ef9599ff7eb8ac21ff08f10cbd00167ed"
+        }
+      ],
+      "inputs_sha256": "b3138b4011e8eb5083d86e4cf37931e35688434bfba7f7945ec28064b7c42f13"
+    },
+    {
+      "page_url": "tutorials/management/cost-management/cost-optimization",
+      "page": "cost-optimization",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/cost-optimization.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/cost-management/cost-optimization.md",
+          "sha256": "018d4aebc46edcdbc21cf52e4da17e4a57219f22fda832ca2e29902191b504c2"
+        }
+      ],
+      "inputs_sha256": "8f0d78c524039410dde48212639ccf838945afa73b332baa2e905df84210c6f7"
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
+      "page": "audit-log-cost",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/cost-management/understand-cost/audit-log-cost.md",
+          "sha256": "0fe43fe949c31bc88ca8bbfd05aa65e707172acd71ba91800bb83f73c64da75c"
+        }
+      ],
+      "inputs_sha256": "5cd63c17c590ef6181ec51834a13b3a841a63fca86d612205dd17ee44a894083"
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
+      "page": "data-transfer-cost",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/data-transfer-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/cost-management/understand-cost/data-transfer-cost.md",
+          "sha256": "0e7153475837d8871a33b3f55077430de07123e7f51674869dbe9e69cddc8bb2"
+        }
+      ],
+      "inputs_sha256": "4003ed0808f9e13ef9f05d3065c19ddd1a2fceeed5bfa1a375887e490326a4d7"
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost",
+      "page": "dedicated-cluster-cost",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/dedicated-cluster-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/cost-management/understand-cost/dedicated-cluster-cost.md",
+          "sha256": "35792c19ac9fde770afffeb7c5facf2dd9ff2f50469436eb0ae0e74f507f3e82"
+        }
+      ],
+      "inputs_sha256": "294b7db7d23576fa94b153d6408758f06f1f5751fd5992f56fc38a8abc191150"
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/lake-search-cost",
+      "page": "lake-search-cost",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/lake-search-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/cost-management/understand-cost/lake-search-cost.md",
+          "sha256": "38ca80b232cea85745c4d25a7a7068353dbd481467f73c8104f6f55388a9faae"
+        }
+      ],
+      "inputs_sha256": "34465c7f0b4246422b679bca34ffcb2b85e05d5334d8861323d5bae0c67620b9"
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
+      "page": "serverless-cluster-cost",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/serverless-cluster-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md",
+          "sha256": "092e3c543d5b4a2901ae22ce7d419108fe8832fcf5362cd341fd6e05e265a643"
+        }
+      ],
+      "inputs_sha256": "09164ddf2e42f531304e6400e80b11a5fd6bc582d96713e024d9107d03998cfd"
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
+      "page": "storage-cost",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/storage-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
+          "sha256": "e975976c609b48f24d6426623a917f3b407e519758e9b4f2deba14e73dc49ce2"
+        }
+      ],
+      "inputs_sha256": "082b7f372101598ebb8d17d4500fcc2bec308df27ec4d01029b5c3606a766eae"
+    },
+    {
+      "page_url": "tutorials/management/cost-management/understand-cost/storage-request-cost",
+      "page": "storage-request-cost",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/storage-request-cost.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-request-cost.md",
+          "sha256": "8d98b0cc7e8f989a3489cc143c38b6a48f30ee710ed413618e4a073dc49e2abb"
+        }
+      ],
+      "inputs_sha256": "89f4cc7aea19aec347f474b54a7ac8122ca6693c80b87d92be635983673c3b18"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
@@ -242,6 +913,82 @@
         }
       ],
       "inputs_sha256": "acfc4b18a2b2e0a1999f1df20774aa1de302c49954e2f5357fe75a8f4a158b5c"
+    },
+    {
+      "page_url": "tutorials/management/organizations/organization-settings",
+      "page": "organization-settings",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/organization-settings.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/organizations/organization-settings.md",
+          "sha256": "704065c9c142ad0ff0d8ff6380f45e95a2a0aef3afaf8044376dcc0b24ee87b8"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/organizations/organization-settings.md",
+          "sha256": "092059246abc93bb4f95f5dacbcc12c05dd72ad9f09f899ec1664030878aa681"
+        }
+      ],
+      "inputs_sha256": "9d4c4ef1b811aebc706e17eb5a714154e813dfa49f92c50a23464ec6b2646f8e"
+    },
+    {
+      "page_url": "tutorials/management/organizations/use-recycle-bin",
+      "page": "use-recycle-bin",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/use-recycle-bin.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/organizations/use-recycle-bin.md",
+          "sha256": "fc568c697c92528a72bbffb1fe6e5b73616a180c26d00c218bab4390c258026f"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/organizations/use-recycle-bin.md",
+          "sha256": "14041692203a2df729c96cc359dc11bcfe4108a14613af85cdc0dd30bb8bab17"
+        }
+      ],
+      "inputs_sha256": "1961b67503d930685fe53db5ce72022d6b217b286245632f8a87da4c4a9f91f3"
+    },
+    {
+      "page_url": "tutorials/management/projects/job-center",
+      "page": "job-center",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/job-center.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/projects/job-center.md",
+          "sha256": "dd03baeb4d7065cbd48bf0bce74a13dd680ae4527dfe8d1e1af2a1469bf6b740"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/projects/job-center.md",
+          "sha256": "5974b7c80a05a143834e49b591605c627cb2a7e06a1ed677d3ad5b96e80bc130"
+        }
+      ],
+      "inputs_sha256": "17521785524a9e7beab36055e866832573e318f7b29e373f9a45b9ba14a4308c"
+    },
+    {
+      "page_url": "tutorials/management/projects/manage-projects",
+      "page": "manage-projects",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-projects.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/management/projects/manage-projects.md",
+          "sha256": "2f9ebec720c507a80e10178d31f66d424672e22e894dd2e675384a960ad3fdfc"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/management/projects/manage-projects.md",
+          "sha256": "5575108faa1022844274ce01d092cf828e9180b7d47086c204a53bd32665a051"
+        }
+      ],
+      "inputs_sha256": "48d98f4c57d92136556ff06b9397f9d72de40db8b6fe61aceaff99bf5e42455f"
     }
   ]
 }

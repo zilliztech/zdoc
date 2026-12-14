@@ -1,22 +1,23 @@
 ---
 title: "Marketplace Subscription | Cloud"
 slug: /marketplace-subscription
-sidebar_label: "Marketplace Subscription"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can subscribe to Zilliz Cloud through supported cloud marketplaces and receive Zilliz Cloud charges through your existing cloud billing account. | Cloud"
 type: origin
-token: OFjswbvuoit64pk5eGqc9Yx3nGg
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-marketplace-subscription
+sidebar_label: "Marketplace Subscription"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/marketplace-subscription/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Marketplace Subscription
 
@@ -40,7 +41,9 @@ Zilliz Cloud supports subscriptions through the following marketplaces:
 
 Each marketplace may support multiple subscription options:
 
+
 - Marketplace Free trial
+
 
 - Marketplace Public offer
 
@@ -48,11 +51,14 @@ Each marketplace may support multiple subscription options:
 
 The following table compares the subscription options.
 
+
 | **Subscription option** | **Description** | **Best for** | **Commercial terms** | **Availability** |
 | --- | --- | --- | --- | --- |
 | Marketplace Free Trial | A trial subscription that lets you evaluate Zilliz Cloud through a cloud marketplace before moving to a paid subscription. | Initial evaluation and short-term testing. | Free trial for 30 days. Once the free trial ends, you need to [upgrade](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription) to a paid subscription. | Available only for Zilliz Cloud **SaaS** deployments through **AWS** Marketplace. |
 | Marketplace Public Offer | The standard Zilliz Cloud listing available on a cloud marketplace. | Self-service subscription with standard pricing and terms. | Uses the public pricing, contract terms, and billing rules shown on the marketplace listing page. | Available only for Zilliz Cloud **SaaS** deployments through **AWS, Google Cloud, Mircosoft** Marketplace. |
 | Marketplace Private Offer | A custom offer created by Zilliz for your organization. | Enterprise procurement, discounts, committed spend, custom terms, or BYOC purchases. | Can include negotiated pricing, custom contract duration, payment schedule, and other commercial terms. | Available for both Zilliz Cloud **SaaS** and **BYOC** deployments through **AWS, Google Cloud, Mircosoft** Marketplace. |
+
+
 
 <Admonition type="info" title="Note">
 
@@ -65,7 +71,5 @@ A Zilliz Cloud Free Trial is started directly from the Zilliz Cloud console and 
 ## Considerations\{#considerations}
 
 A Marketplace subscription is only a payment method. It does not determine the cloud provider where you create projects, clusters, and relevant resources. For example, after subscribing through AWS Marketplace, you can still create Zilliz Cloud projects and clusters on AWS, Google Cloud, or Azure, as long as the selected cloud provider and region are supported.
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

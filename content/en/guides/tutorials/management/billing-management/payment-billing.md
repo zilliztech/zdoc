@@ -1,22 +1,22 @@
 ---
 title: "Payment and Billing Overview | Cloud"
 slug: /payment-billing
-sidebar_label: "Payment and Billing Overview"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide explains the payment methods available for Zilliz Cloud, how payment priority works, and what to consider when managing invoices and subscriptions. | Cloud"
 type: origin
-token: Y6Qqw4a3XiWPlCkQYMqcLEORnAU
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-payment-billing
+sidebar_label: "Payment and Billing Overview"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/payment-billing/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Payment and Billing Overview
 
@@ -134,7 +134,10 @@ You can subscribe to Zilliz Cloud through the following marketplaces:
 
 Marketplace subscriptions let your organization receive Zilliz Cloud charges through your cloud marketplace billing account. This is useful when your finance or procurement team wants Zilliz Cloud usage to appear on an existing cloud bill.
 
+
 Marketplace pricing can vary by cloud provider, region, cluster type, and cluster plan. For detailed pricing, see [Zilliz Cloud Pricing](https://zilliz.com/pricing).
+
+
 
 ## Roles and permissions\{#roles-and-permissions}
 
@@ -147,6 +150,7 @@ Payment and billing settings are managed at the organization level. To view or u
 | Other Organization Roles | Have no access to billing information. To view or update billing settings, contact Organization Owner or Organization Billing Admin. |
 
 For details, see [Manage Platform Users](./manage-platform-users).
+
 
 ## Billing cycle and invoices\{#billing-cycle-and-invoices}
 

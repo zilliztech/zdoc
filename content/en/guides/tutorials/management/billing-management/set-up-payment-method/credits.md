@@ -1,30 +1,31 @@
 ---
 title: "Credits | Cloud"
 slug: /credits
-sidebar_label: "Credits"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Credits can be used to cover Zilliz Cloud usage charges. You may receive credits when you register for Zilliz Cloud with a work email, participate in eligible Zilliz Cloud programs or events, or receive credits from Zilliz for a proof of concept (PoC). | Cloud"
 type: origin
-token: YWhwwvlxOiGk9gkTm0Pc2w00npe
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-credits
+sidebar_label: "Credits"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/credits/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Credits
 
 Credits can be used to cover Zilliz Cloud usage charges. You may receive credits when you register for Zilliz Cloud with a work email, participate in eligible Zilliz Cloud programs or events, or receive credits from Zilliz for a proof of concept (PoC).
 
+
 Credits help you try Zilliz Cloud or run evaluation workloads before setting up a long-term payment method.
+
 
 <Admonition type="info" title="Note">
 
@@ -62,7 +63,10 @@ To avoid losing available credits:
 
 ## Credits and payment methods\{#credits-and-payment-methods}
 
+
 Credits can be used together with either a credit card,  Advance Pay balance, or a Marketplace subscription.
+
+
 
 However, credits are not a replacement for a long-term payment method. If your credits run out or expire and no other valid payment method is available, your organization will lose access to advanced features and will become frozen.
 
@@ -106,4 +110,3 @@ Zilliz Cloud provides billing alerts that help you monitor credits and payment h
 | --- | --- | --- |
 | Credit Validity (days) | Number of days before free credits expire. | Use eligible credits before expiry or contact [Zilliz sales](http://zilliz.com/contact-sales) if you need to extend the credit expiration to fully complete your PoC. |
 | Remaining Credits (&#36;) | Remaining credit balance. | Add or configure another payment method before credits run out. You can contact [Zilliz sales](http://zilliz.com/contact-sales) for more PoC credits. |
-

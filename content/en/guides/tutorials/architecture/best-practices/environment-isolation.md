@@ -36,7 +36,7 @@ Organization-level isolation is the most secure option.
 
 **How to implement:**
 
-- Create a distinct [organization](./organization-settings) for each environment (e.g., production, development, testing)
+- Create a distinct [organization](/docs/organization-settings) for each environment (e.g., production, development, testing)
 
 - Each organization can be linked to a unique [payment method](/docs/payment-billing)
 
@@ -52,11 +52,11 @@ This option is recommended for most enterprise-grade production deployments wher
 
 - Tracking resource [usage](/docs/analyze-cost) by environment
 
-- Managing user [roles](./manage-platform-roles#manage-project-roles) with moderate isolation
+- Managing user [roles](/docs/manage-platform-roles) with moderate isolation
 
 **Benefits:**
 
-- Fine-grained user access control at the [project](./manage-projects) level
+- Fine-grained user access control at the [project](/docs/manage-projects) level
 
 - Consolidated billing with per-environment usage tracking
 

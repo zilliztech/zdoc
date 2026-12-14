@@ -1,23 +1,22 @@
 ---
 title: "Update Payment Method | BYOC"
 slug: /update-payment-method
-sidebar_label: "Update Payment Method"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "You can update your payment method when your organization needs to replace an expired card, move billing to a cloud marketplace, switch between marketplace accounts, or return from marketplace billing to credit card billing. | BYOC"
 type: origin
-token: TfzMwdLsWibd0UkGpGAcLhuInvb
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-update-payment-method
+sidebar_label: "Update Payment Method"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/update-payment-method/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Update Payment Method
@@ -137,11 +136,11 @@ We recommend completing the operations within 1 hour to avoid service interrupti
 
 </Procedures>
 
+
 ### Switch from public offer to private offer\{#switch-from-public-offer-to-private-offer}
 
 To switch from a marketplace public offer to a private offer, accept the private offer provided by Zilliz.
 
 The new private offer automatically replaces the previous public offer after you accept it. You still need to link the new offer to your Zilliz Cloud organization.
 
-For details, see [switch from a public offer to a private offer](./subscribe-on-aws-marketplace-private-offer#switch-from-a-public-offer-to-a-private-offer). 
-
+For details, see [switch from a public offer to a private offer](./subscribe-on-aws-marketplace-private-offer#switch-from-a-public-offer-to-a-private-offer).

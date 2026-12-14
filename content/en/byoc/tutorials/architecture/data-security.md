@@ -56,7 +56,7 @@ Zilliz Cloud utilizes OAuth0 for secure user authentication:
 
 - Provides cluster access through API keys and cluster credentials.
 
-For details, refer to [Single Sign-on (SSO)](./single-sign-on), [MFA](./multi-factor-auth), and [Cluster Credentials](./cluster-credentials).
+For details, refer to [Single Sign-on (SSO)](./single-sign-on), [MFA](/docs/byoc/multi-factor-auth), and [Cluster Credentials](/docs/byoc/cluster-credentials).
 
 ## Access Control\{#access-control}
 
@@ -110,7 +110,7 @@ Ensure data availability and recovery:
 
 - Recycle bin functionality for data restoration (with defined retention).
 
-For details, refer to [Create Backup](./create-backup) and [Use Recycle Bin](./use-recycle-bin).
+For details, refer to [Create Backup](./create-backup) and [Use Recycle Bin](/docs/byoc/use-recycle-bin).
 
 ## Certificates and TLS\{#certificates-and-tls}
 

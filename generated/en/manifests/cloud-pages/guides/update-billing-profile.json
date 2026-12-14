@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "update-billing-profile",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "4189902743b677070fe4093a98c84115367bcf0df0ac5b9834095cf1e04e04fc",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/billing-management/update-billing-profile.md",
+      "sha256": "4849f73cf4ee751750a8ff258ba857355fbf7906e18622d75dcc9188b0ebddec",
+      "channels": {
+        "current_sha256": "6fefb8f0c06aff7f1599814066a1290288ea49e37b54152374c11712146b2e7c",
+        "next_sha256": "6fefb8f0c06aff7f1599814066a1290288ea49e37b54152374c11712146b2e7c"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/billing-management/update-billing-profile.md",
+      "sha256": "6e842364dd28ffb82dfae11c2bfc0631e8a240fc0335da49d0400d5cb45047c8",
+      "channels": {
+        "current_sha256": "05994e1c8763e01b2f018729514bc605a4de5a5dde77672b848985ea07c771f4",
+        "next_sha256": "05994e1c8763e01b2f018729514bc605a4de5a5dde77672b848985ea07c771f4"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "M6PLwhVqAipx7wkQNFscmuNPnWc"
+}

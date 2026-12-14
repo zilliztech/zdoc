@@ -1,23 +1,22 @@
 ---
 title: "Manage Platform Roles | BYOC"
 slug: /manage-platform-roles
-sidebar_label: "Manage Platform Roles"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide introduces the two types of platform roles in Zilliz Cloud organization roles and project roles, and explains how to manage them. | BYOC"
 type: origin
-token: MyKpwdBxUizDsukJm5Kc8orenbT
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manage-platform-roles
+sidebar_label: "Manage Platform Roles"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-platform-roles/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Platform Roles

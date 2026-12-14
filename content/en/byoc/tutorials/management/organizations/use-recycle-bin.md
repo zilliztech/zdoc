@@ -1,34 +1,40 @@
 ---
 title: "Use Recycle Bin | BYOC"
 slug: /use-recycle-bin
-sidebar_label: "Use Recycle Bin"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud's Recycle Bin feature safeguards your data by keeping a record of all clusters that have been dropped, whether intentionally or as a result of trial expiration or service suspension. If you have changed your mind or dropped a cluster by mistake, the recycle bin offers a 30-day grace period for cluster restoration. | BYOC"
 type: origin
-token: JQvjwCDxhiMcj0kpaWicqXsTn1e
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-use-recycle-bin
+sidebar_label: "Use Recycle Bin"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-recycle-bin/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Use Recycle Bin
 
+
+
 Zilliz Cloud's Recycle Bin feature safeguards your data by keeping a record of all clusters that have been dropped, whether intentionally or as a result of trial expiration or service suspension. If you have changed your mind or dropped a cluster by mistake, the recycle bin offers a 30-day grace period for cluster restoration.
+
 
 To use recycle bin, you must be an **Organization Owner**.
 
+
 ## Restore a dropped cluster in the recycle bin\{#restore-a-dropped-cluster-in-the-recycle-bin}
 
+
+
 ![byoc-use-recycle-bin](https://zdoc-images.s3.us-west-2.amazonaws.com/byoc-use-recycle-bin.png "byoc-use-recycle-bin")
+
 
 <Procedures>
 

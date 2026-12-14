@@ -36,9 +36,9 @@ import Grid from '@site/src/components/Grid';
 
         Zilliz Cloud now separates organization roles from project roles, lets you define custom project roles, and provisions users and groups from your identity provider through SCIM, so you can grant least-privilege access at each level and keep it in step with your organization.
 
-        - **Separate organization and project roles:** Organization roles (Organization Owner, Billing Admin, Public) govern organization settings and billing. Project roles (Project Admin, Data Admin, Data Operator, Data Viewer) govern clusters and data within a project. A user or group can hold several roles, and the effective permissions are the union. For details, refer to [Access Control Explained](./access-control-overview).
+        - **Separate organization and project roles:** Organization roles (Organization Owner, Billing Admin, Public) govern organization settings and billing. Project roles (Project Admin, Data Admin, Data Operator, Data Viewer) govern clusters and data within a project. A user or group can hold several roles, and the effective permissions are the union. For details, refer to [Access Control Explained](/docs/access-control-overview).
 
-        - **Custom project roles:** Build a role from a predefined template, combine platform, compute, and data-access permissions, and scope compute and data access to all clusters or to specific clusters in the project. For details, refer to [Manage Platform Roles](./manage-platform-roles) and [Platform Resource Privilege Reference](./platform-privileges).
+        - **Custom project roles:** Build a role from a predefined template, combine platform, compute, and data-access permissions, and scope compute and data access to all clusters or to specific clusters in the project. For details, refer to [Manage Platform Roles](/docs/manage-platform-roles) and [Platform Resource Privilege Reference](/docs/platform-privileges).
 
         - **Group-based role assignment:** Assign organization and project roles to groups synced from your identity provider, so access follows team membership. For details, refer to [View SCIM-Synced Groups](./view-scim-synced-groups).
 
@@ -94,13 +94,13 @@ import Grid from '@site/src/components/Grid';
 
         - **Remove a region from a multi-region project** — Business Critical projects can now remove a bound region from the console or API once it holds no clusters, volumes, backups, or integrations. At least one region must remain. Not available for BYOC projects.
 
-        For details, refer to [Manage Projects](./manage-projects).
+        For details, refer to [Manage Projects](/docs/manage-projects).
 
         ## Enhancements\{#enhancements}
 
         - **Resize Lake-Search in place** — You can now change the number of query CUs, along with the name, description, and auto-suspend interval, on an existing Lake-Search from the console or the Update Lake-Search API. For details, refer to [Manage Lake-Search](./manage-lake-search-clusters).
 
-        - **Delete the default project** — The default project can now be deleted like any other project once it holds no clusters or volumes, e.t.c. For details, refer to [Manage Projects](./manage-projects).
+        - **Delete the default project** — The default project can now be deleted like any other project once it holds no clusters or volumes, e.t.c. For details, refer to [Manage Projects](/docs/manage-projects).
 
         - **Manage collection aliases in the console** — The collection list and Overview pages now show aliases, and you can create, alter, and delete aliases from the Actions menu without SDK calls. For details, refer to [Manage Collections (Console)](./manage-collections-console).
 

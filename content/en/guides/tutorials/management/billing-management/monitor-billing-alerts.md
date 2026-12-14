@@ -1,22 +1,22 @@
 ---
 title: "Monitor Billing Alerts | Cloud"
 slug: /monitor-billing-alerts
-sidebar_label: "Monitor Billing Alerts"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Monitor billing alerts to track recent usage, credit status, payment method validity, and prepaid balance for your Zilliz Cloud organization. These alerts help you detect unexpected spend and update payment methods in time to reduce the risk of service interruption. | Cloud"
 type: origin
-token: XCZaw6aKbixxWIkMssEchOtOnlg
-sidebar_position: 10
 displayed_sidebar: default
+token: cloud-monitor-billing-alerts
+sidebar_label: "Monitor Billing Alerts"
+sidebar_position: 10
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/monitor-billing-alerts/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Monitor Billing Alerts
 
@@ -80,4 +80,3 @@ Configure alerts based on your organization’s payment method and usage pattern
 - Monitor remaining credits during tests or PoCs. [Contact sales](http://zilliz.com/contact-sales) if you need to apply for more credits.
 
 - Monitor credit card validity or Advance Pay balance and update your payment method timely to prevent service interruption.
-

@@ -1,30 +1,28 @@
 ---
 title: "Subscribe to a Public Offer on AWS Marketplace | Cloud"
 slug: /subscribe-on-aws-marketplace
-sidebar_label: "AWS Marketplace (Public Offer)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide provides a step-by-step walkthrough of the subscription process and outlines the pricing terms of Zilliz Cloud on AWS Marketplace. | Cloud"
 type: origin
-token: LDlOweEzmiLkdQkvPFec5lrcnbf
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-subscribe-on-aws-marketplace
+sidebar_label: "AWS Marketplace (Public Offer)"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-aws-marketplace/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Subscribe to a Public Offer on AWS Marketplace
 
-This guide provides a step-by-step walkthrough of the subscription process and outlines the pricing terms of Zilliz Cloud on AWS Marketplace. 
+This guide provides a step-by-step walkthrough of the subscription process and outlines the pricing terms of Zilliz Cloud on AWS Marketplace.
 
 <Admonition type="info" title="Note">
 
@@ -50,7 +48,7 @@ Visit [AWS Marketplace](https://aws.amazon.com/marketplace) and start subscribin
 
 1. Search for **Zilliz Cloud** in the search box, then click **Milvus Serving Cluster, Zilliz Cloud (Pay-as-you-go)**.
 
-    Or you can directly visit [this page](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio?trk=8d276e92-b310-40ce-908f-23a198ca7ffc&sc_channel=el&source=zilliz). 
+    Or you can directly visit [this page](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio?trk=8d276e92-b310-40ce-908f-23a198ca7ffc&sc_channel=el&source=zilliz).
 
     ![UNGcb105Oo319KxghYwciqeCntf](https://zdoc-images.s3.us-west-2.amazonaws.com/ungcb105oo319kxghywciqecntf.png "UNGcb105Oo319KxghYwciqeCntf")
 
@@ -58,7 +56,7 @@ Visit [AWS Marketplace](https://aws.amazon.com/marketplace) and start subscribin
 
     ![UQ0Bbe7huojVMUxpjWccXT6enkb](https://zdoc-images.s3.us-west-2.amazonaws.com/uq0bbe7huojvmuxpjwccxt6enkb.png "UQ0Bbe7huojVMUxpjWccXT6enkb")
 
-1. Scroll down the page and click **Subscribe**. 
+1. Scroll down the page and click **Subscribe**.
 
     ![XAn8bszmeoIRJbxUml1cmXJQned](https://zdoc-images.s3.us-west-2.amazonaws.com/xan8bszmeoirjbxuml1cmxjqned.png "XAn8bszmeoIRJbxUml1cmXJQned")
 
@@ -90,7 +88,7 @@ Visit [AWS Marketplace](https://aws.amazon.com/marketplace) and start subscribin
 
 ## Update subscription or payment method\{#update-subscription-or-payment-method}
 
-After successfully subscribing from Marketplace, you can always update your subscription at any time that you see fit. 
+After successfully subscribing from Marketplace, you can always update your subscription at any time that you see fit.
 
 More specifically, you can either:
 
@@ -134,7 +132,7 @@ For details, refer to [Canceling product subscriptions](https://docs.aws.amazon.
 
 There could be several reasons.
 
-- **Insufficient permissions** 
+- **Insufficient permissions**
 
     This can happen when you do not have sufficient privileges. You will see an **"Insufficient Permissions"** tag next to the unavailable organization.
 
@@ -165,4 +163,3 @@ There could be several reasons.
     - [Create a new organization](./organization-settings#create-an-organization).
 
     - Ask other users to [invite](./manage-platform-users#invite-organization-members) you to their organizations and grant you the role of an Organization Owner.
-

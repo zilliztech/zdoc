@@ -129,7 +129,7 @@ The following table explains the parameters.
    </tr>
 </table>
 
-The following is an example output. A restore job is generated and you can check the progress in the [project job center](./job-center).
+The following is an example output. A restore job is generated and you can check the progress in the [project job center](/docs/job-center).
 
 ```bash
 {
@@ -233,7 +233,7 @@ curl --request POST \
 }'
 ```
 
-The following is an example output. A restore job is generated and you can check the progress in the [project job center](./job-center).
+The following is an example output. A restore job is generated and you can check the progress in the [project job center](/docs/job-center).
 
 ```bash
 {

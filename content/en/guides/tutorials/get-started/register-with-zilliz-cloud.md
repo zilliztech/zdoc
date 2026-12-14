@@ -120,7 +120,7 @@ Always use the same method you chose for registration when logging in to your Zi
 
 For security, your Zilliz Cloud console session expires after 6 hours of inactivity. If your session expires, sign in again to continue using the console. 
 
-For details, refer to [Console sessions](./email-accounts#console-session).
+For details, refer to [Console sessions](/docs/email-accounts).
 
 </Admonition>
 
@@ -131,7 +131,7 @@ After you create an account, you can use free resources to try Zilliz Cloud. Kee
 | Resource | What you get |
 | --- | --- |
 | Free cluster | 5 GB storage, 2.5 million vCUs per month, and up to 5 collections for basic vector database use cases. |
-| Free trial credits | When you sign up with a work email, your organization receives &#36;100 in free credits. Credits expire after 30 days and can be used to evaluate Serverless and Dedicated clusters. |
+| Free trial credits | When you sign up with a work email address, your organization receives &#36;100 in free trial credits. If you sign up with a personal email address, your organization is ineligible for these credits. The credits expire after 30 days and can be used to evaluate Serverless and Dedicated clusters. |
 | Additional credits | You can earn an additional &#36;100 in credits by adding a payment method, such as a [credit card](/docs/subscribe-by-adding-credit-card) or [marketplace subscription](/docs/marketplace-subscription). Adding a payment method also extends the credit expiration period to 1 year. |
 
 <Admonition type="info" title="Note">

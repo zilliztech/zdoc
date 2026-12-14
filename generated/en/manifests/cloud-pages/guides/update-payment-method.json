@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "update-payment-method",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "36cc6c2781af0f88b71c055eed99be9b4ccb1fc9c99a07c425ff11b3b2cd8378",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/billing-management/update-payment-method.md",
+      "sha256": "9f8e37127ab66a0879c43e093eb969c79838571c5378cb3568f93a1cccedef4e",
+      "channels": {
+        "current_sha256": "3ba9587bd452860d59acb355ea1c367a28425cfc6f2cba8b39015e6a79699c27",
+        "next_sha256": "3ba9587bd452860d59acb355ea1c367a28425cfc6f2cba8b39015e6a79699c27"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/billing-management/update-payment-method.md",
+      "sha256": "0dd5ae6edae4e158ba52d187d5b631689e84c756b376c2d4e80384f9ac970687",
+      "channels": {
+        "current_sha256": "473fb4c3f86e14d9437680d2c684db7855b1e0a94242eea022bccb0153751094",
+        "next_sha256": "473fb4c3f86e14d9437680d2c684db7855b1e0a94242eea022bccb0153751094"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "TfzMwdLsWibd0UkGpGAcLhuInvb"
+}

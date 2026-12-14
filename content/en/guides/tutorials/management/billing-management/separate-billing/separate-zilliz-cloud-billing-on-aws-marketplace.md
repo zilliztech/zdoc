@@ -1,23 +1,22 @@
 ---
 title: "Separate Zilliz Cloud Billing on AWS Marketplace | Cloud"
 slug: /separate-zilliz-cloud-billing-on-aws-marketplace
-sidebar_label: "AWS Marketplace"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "If you need to separate Zilliz Cloud billing on AWS Marketplace by business unit, team, use case, application, or cost center, the recommended pattern is to use one AWS member account, one AWS Marketplace subscription, and one Zilliz Cloud organization per business unit. | Cloud"
 type: origin
-token: V7nZwzmpFiOokGksfTqcAcjcnXh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-separate-zilliz-cloud-billing-on-aws-marketplace
+sidebar_label: "AWS Marketplace"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/separate-zilliz-cloud-billing-on-aws-marketplace/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Separate Zilliz Cloud Billing on AWS Marketplace
@@ -215,4 +214,3 @@ Use the following components to reconcile the AWS billing view and the Zilliz Cl
 - Separate AWS invoice PDFs depend on the AWS account structure, AWS Organizations setup, billing configuration, and Marketplace agreement terms. They are not guaranteed by Zilliz Cloud architecture alone.
 
 - Commercial terms such as committed spend, private offers, purchase orders, or shared commitments across multiple Marketplace subscriptions should be confirmed with AWS Sales or Marketplace Operations.
-

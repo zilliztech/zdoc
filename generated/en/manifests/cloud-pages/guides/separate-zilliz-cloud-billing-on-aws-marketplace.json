@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "separate-zilliz-cloud-billing-on-aws-marketplace",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "981ec6f3feca13791255ad9be85b4fc27c46abfdfd80efcfda3c3ed707ba2514",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace.md",
+      "sha256": "17005c7b54bfd94d5c0930e4951e1c4630d02b8ca204558fed91b6666c2a5d7d",
+      "channels": {
+        "current_sha256": "2cc87efd26ba93714fb22eae1fe1e1d8913fabfb8c8e4d063c764e2707586518",
+        "next_sha256": "2cc87efd26ba93714fb22eae1fe1e1d8913fabfb8c8e4d063c764e2707586518"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "V7nZwzmpFiOokGksfTqcAcjcnXh"
+}

@@ -1,23 +1,22 @@
 ---
 title: "Email Accounts | Cloud"
 slug: /email-accounts
-sidebar_label: "Email Accounts"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Once you have registered an account with Zilliz Cloud, you can manage your account information, switch your login method, and unlink from your Google or GitHub account. | Cloud"
 type: origin
-token: GMdhwQQCRi2QaLkimNOcc3qNnbh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-email-accounts
+sidebar_label: "Email Accounts"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/email-accounts/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Email Accounts
@@ -146,7 +145,7 @@ If you have already linked your Zilliz Cloud account with a third-party account 
 
 1. Click **Unlink from Google**.
 
-1. Click **Unlink**. 
+1. Click **Unlink**.
 
     - If you have already set a password, your Google account will be unlinked directly and you can log in with your original email and password.
 
@@ -164,7 +163,7 @@ If you have already linked your Zilliz Cloud account with a third-party account 
 
 1. Click **Unlink from GitHub**.
 
-1. Click **Unlink**. 
+1. Click **Unlink**.
 
     - If you have already set a password, your GitHub account will be unlinked directly and you can log in with your original email and password.
 

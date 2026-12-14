@@ -190,17 +190,17 @@ Last updated: Dec 7, 2026
 
         - [Search aggregation](/docs/search-aggregation)
 
-        - Order by for [searches](/docs/single-vector-search#sort-search-results-by-scalar-fields-or-public) and [queries](/docs/get-and-scalar-query#sort-query-results-or-public)
+        - Order by for [searches](/docs/single-vector-search#sort-search-results-by-scalar-fields) and [queries](/docs/get-and-scalar-query#sort-query-results)
 
-        - [Query aggregation](/docs/get-and-scalar-query#aggregate-query-results-or-public)
+        - [Query aggregation](/docs/get-and-scalar-query#aggregate-query-results)
 
-        - [Regular expression filtering](/docs/pattern-match#use-regex-or-public)
+        - [Regular expression filtering](/docs/pattern-match#use-regex)
 
         - [Element-level search](/docs/search-with-struct-array#run-element-level-search) and [match operators](/docs/struct-array-filtering) for StructArray fields
 
         - [MinHash function](/docs/minhash-function)
 
-        - [Entity-level TTL](/docs/set-collection-ttl#set-entity-level-ttl-or-public)
+        - [Entity-level TTL](/docs/set-collection-ttl#set-entity-level-ttl)
 
         - [Dropping fields and functions](/docs/add-fields-to-an-existing-collection#drop-fields-and-functions-from-an-existing-collection) from existing collections
 
@@ -218,13 +218,13 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 🔐 **Enhanced [access control](./access-control-overview)** — Separate organization and project roles, create custom project roles, assign roles to IdP-synced groups, [provision users and groups with SCIM](./scim-provisioning-overview), and manage roles through APIs.
+        - 🔐 **Enhanced [access control](/docs/access-control-overview)** — Separate organization and project roles, create custom project roles, assign roles to IdP-synced groups, [provision users and groups with SCIM](./scim-provisioning-overview), and manage roles through APIs.
 
         - 🐢 **Slow logs for Dedicated clusters** — Capture slow Search, Hybrid Search, and Query requests and deliver the logs to your own object storage for analysis.
 
         - 📈 **Configure replicas and autoscaling at cluster creation** — Set [replica counts and Query CU](./create-cluster) autoscaling ranges when creating Dedicated or Global Clusters.
 
-        - 🌎 **Region-aware project navigation** — [Manage project](./manage-projects) resources by region, add or remove regions more easily, and streamline cluster creation in multi-region projects.
+        - 🌎 **Region-aware project navigation** — [Manage project](/docs/manage-projects) resources by region, add or remove regions more easily, and streamline cluster creation in multi-region projects.
 
     </div>
 
@@ -276,7 +276,7 @@ Last updated: Dec 7, 2026
 
         - 📈 [Collection-level metrics](/docs/metrics-alerts-reference) go online for Lake-Search.
 
-        - 💳 Lake-Search and external volumes now incur charges. For the breakdown, see [Lake-Search Cost](./lake-search-cost) and [Storage Request Cost](./storage-request-cost).
+        - 💳 Lake-Search and external volumes now incur charges. For the breakdown, see [Lake-Search Cost](/docs/lake-search-cost) and [Storage Request Cost](/docs/storage-request-cost).
 
         - 💻 [Programmable storage integrations](/reference/restful/storage-integration-operations-v2) are available through RESTful APIs.
 
@@ -326,7 +326,7 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 💾 You can now specify the compatible Milvus version when you restore a cluster. For details, see [Restore from Backup Files](./restore-from-backup-files) and [Use Recycle Bin](./use-recycle-bin).
+        - 💾 You can now specify the compatible Milvus version when you restore a cluster. For details, see [Restore from Backup Files](./restore-from-backup-files) and [Use Recycle Bin](/docs/use-recycle-bin).
 
     </div>
 
@@ -406,7 +406,7 @@ Last updated: Dec 7, 2026
 
         - 🔍︎ Collection-level [large top-K](./use-large-topk) becomes available, expanding the maximum number of returned entities from 16,384 to 1,000,000 for enabled collections
 
-        - 🗺️ [Regional constraints are available in projects](./manage-projects#add-project-regions), helping enterprises manage data residency and keep regional data-plane access explicit.
+        - 🗺️ [Regional constraints are available in projects](/docs/manage-projects), helping enterprises manage data residency and keep regional data-plane access explicit.
 
     </div>
 
@@ -444,9 +444,9 @@ Last updated: Dec 7, 2026
 
         - 📋 [Access logs](./access-log-overview) are available in Public Preview.
 
-        - ⚙️ The [maintenance window](./organization-settings#set-up-preferred-maintenance-window) has been redesigned to provide more predictable upgrade scheduling and proactive notifications.
+        - ⚙️ The [maintenance window](/docs/organization-settings) has been redesigned to provide more predictable upgrade scheduling and proactive notifications.
 
-        - 👥 A new [cluster admin](./manage-platform-roles#predefined-project-roles) role grants team members operational access to specific clusters without full project-level admin privileges.
+        - 👥 A new [cluster admin](/docs/manage-platform-roles) role grants team members operational access to specific clusters without full project-level admin privileges.
 
         - 💾 Tiered storage becomes available to clusters in BYOC projects.
 
@@ -466,7 +466,7 @@ Last updated: Dec 7, 2026
 
         - 🔐 [SSO enforcement](./enforce-sso-in-your-organization) to restrict access from non-SSO authentication.
 
-        - 👥 Cluster-level access control configured at the [organization-](./manage-platform-roles)[ and ](./manage-platform-roles)[project-level](./manage-platform-roles) for fine-grained data access.
+        - 👥 Cluster-level access control configured at the [organization-](/docs/manage-platform-roles)[ and ](/docs/manage-platform-roles)[project-level](/docs/manage-platform-roles) for fine-grained data access.
 
     </div>
 
@@ -578,7 +578,7 @@ Last updated: Dec 7, 2026
 
         - [🔐  Organization-level IP Whitelist](./setup-console-ip-allowlist) becomes available
 
-        - [🔐  TOTP-based MFA](./multi-factor-auth) becomes available
+        - [🔐  TOTP-based MFA](/docs/multi-factor-auth) becomes available
 
     </div>
 
@@ -842,7 +842,7 @@ Last updated: Dec 7, 2026
 
             - [Tencent Cloud](./migrate-from-tencent-cloud)
 
-        - 💳  Improved payment process and redesigned [invoice page](./view-invoice)
+        - 💳  Improved payment process and redesigned [invoice page](/docs/view-invoice)
 
     </div>
 
@@ -920,7 +920,7 @@ Last updated: Dec 7, 2026
 
         - 🤖  Chatbot for easy information retrieval
 
-        - [📋  One-stop job monitoring](./job-center) for backup, restore, migration, and data import
+        - [📋  One-stop job monitoring](/docs/job-center) for backup, restore, migration, and data import
 
         - [📈  Autoscaling](./manage-cluster) becomes available for private preview
 
@@ -1036,7 +1036,7 @@ Last updated: Dec 7, 2026
 
         - 📥  [Data import](./data-import-zero-to-hero) from Parquet files
 
-        - [🔐  API keys](./manage-api-keys) enhanced with RBAC principles
+        - [🔐  API keys](./undefined) enhanced with RBAC principles
 
         - 📊  [Metric boards and alert system](/docs/metrics-alerts-reference) refactored
 
@@ -1202,7 +1202,7 @@ Last updated: Dec 7, 2026
 
         - 💾  [Back & restore](./create-backup) on GCP
 
-        - [⏰  Custom timezone](./organization-settings#manage-timezone)
+        - [⏰  Custom timezone](/docs/organization-settings)
 
         - [🔄  Collection renaming](./manage-collections-console)
 
@@ -1226,7 +1226,7 @@ Last updated: Dec 7, 2026
 
         - [💾  Backup & Restore](./create-backup) becomes available on AWS
 
-        - [🗑️  Recycle bin](./use-recycle-bin) for data continuity strategy
+        - [🗑️  Recycle bin](/docs/use-recycle-bin) for data continuity strategy
 
         - 🔄  [Migration from Milvus](./migrate-from-milvus)
 
@@ -1334,7 +1334,7 @@ Last updated: Dec 7, 2026
 
         - 🧑‍💻  Signup with Google becomes available
 
-        - [⚙️  System maintenance settings](./organization-settings) become available
+        - [⚙️  System maintenance settings](/docs/organization-settings) become available
 
     </div>
 

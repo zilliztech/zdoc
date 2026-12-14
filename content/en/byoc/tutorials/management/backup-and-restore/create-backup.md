@@ -98,7 +98,7 @@ curl --request POST \
       }'
 ```
 
-The following is an example output. A backup job is generated and you can check the progress in the [project job center](./job-center).
+The following is an example output. A backup job is generated and you can check the progress in the [project job center](/docs/byoc/job-center).
 
 ```bash
 {
@@ -158,7 +158,7 @@ curl --request POST \
 }'
 ```
 
-The following is an example output. A backup job is generated and you can check the progress in the [project job center](./job-center).
+The following is an example output. A backup job is generated and you can check the progress in the [project job center](/docs/byoc/job-center).
 
 ```bash
 {

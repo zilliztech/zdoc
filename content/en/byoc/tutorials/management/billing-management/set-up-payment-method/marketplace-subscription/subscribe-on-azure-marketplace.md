@@ -1,32 +1,30 @@
 ---
 title: "Subscribe to a Public Offer on Microsoft Marketplace | BYOC"
 slug: /subscribe-on-azure-marketplace
-sidebar_label: "Microsoft Marketplace (Public Offer)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide provides a step-by-step walkthrough of the subscription process and outlines the pricing terms of Zilliz Cloud on Azure Marketplace. | BYOC"
 type: origin
-token: LbFXwpruviFWWokwtkhcVmnhnFh
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-subscribe-on-azure-marketplace
+sidebar_label: "Microsoft Marketplace (Public Offer)"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-azure-marketplace/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
-import Grid from '@site/src/components/Grid';
-
 import Procedures from '@site/src/components/Procedures';
+import Grid from '@site/src/components/Grid';
 
 # Subscribe to a Public Offer on Microsoft Marketplace
 
 This guide provides a step-by-step walkthrough of the subscription process and outlines the pricing terms of Zilliz Cloud on Azure Marketplace.
+
 
 ## Before you start\{#before-you-start}
 
@@ -236,7 +234,7 @@ Visit [Azure Marketplace](https://azuremarketplace.microsoft.com/en-us) and star
 
     1. Configure the **Project Details** by selecting an appropriate **Subscription** and **Resource group**. If there is no Resource group, please create one. For details about subscription and resource group, refer to Azures' [The SaaS Purchase Experience](https://learn.microsoft.com/en-us/marketplace/purchase-saas-offer-in-azure-portal#the-saas-purchase-experience).
 
-    1. Configure the **SaaS Details**. 
+    1. Configure the **SaaS Details**.
 
         1. Name your subscription to easily identify it later.
 
@@ -276,7 +274,7 @@ Visit [Azure Marketplace](https://azuremarketplace.microsoft.com/en-us) and star
 
 ## Update subscription or payment method\{#update-subscription-or-payment-method}
 
-After successfully subscribing from Marketplace, you can always update your subscription at any time that you see fit. 
+After successfully subscribing from Marketplace, you can always update your subscription at any time that you see fit.
 
 More specifically, you can either:
 
@@ -314,7 +312,7 @@ This message appears because Zilliz Cloud is not yet available in the Azure Mark
 
 There could be several reasons.
 
-- **Insufficient permissions** 
+- **Insufficient permissions**
 
     This can happen when you do not have sufficient privileges. You will see an **"Insufficient Permissions"** tag next to the unavailable organization.
 
@@ -345,4 +343,3 @@ There could be several reasons.
     - [Create a new organization](./organization-settings#create-an-organization).
 
     - Ask other users to [invite](./manage-platform-users#invite-organization-members) you to their organizations and grant you the role of an Organization Owner.
-

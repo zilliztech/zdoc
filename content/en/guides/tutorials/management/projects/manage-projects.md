@@ -1,25 +1,22 @@
 ---
 title: "Manage Projects | Cloud"
 slug: /manage-projects
-sidebar_label: "Projects"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "In Zilliz Cloud, a project serves as a logical container within an organization, grouping clusters, volumes, and related resources. All resources within a project share the same cloud provider and region. | Cloud"
 type: origin
-token: NXypwJ2ySiv7RAkyKb5cZ9SKnvf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-manage-projects
+sidebar_label: "Projects"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-projects/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Projects
@@ -28,7 +25,9 @@ In Zilliz Cloud, a project serves as a logical container within an organization,
 
 You can create multiple projects tailored to different aspects of your business. For example, if your company offers multimedia recommendation services, you can create one project for video recommendations and another for music recommendations.
 
+
 This guide will walk you through the steps of managing projects.
+
 
 ## Create a project\{#create-a-project}
 
@@ -110,7 +109,7 @@ If your applications serve users across different geographic locations, you can 
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
          --url "${BASE_URL}/v2/projects/proj-a0195d6acacaf2bb985173/regions" \
          --header "Authorization: Bearer ${TOKEN}" \
@@ -172,7 +171,7 @@ You can remove regions from a multi-region project.
     {
       "code": 0,
       "data": ["aws-us-west-2"]
-    } 
+    }
     ```
 
 - **Via Web console**
@@ -210,7 +209,7 @@ If you need to upgrade a project to the **Business Critical** or **BYOC** plan, 
     ```bash
     export TOKEN="YOUR_API_KEY"
     export projectId="proj-xx"
-    
+
     curl --request PATCH \
     --url "${BASE_URL}/v2/projects/${projectId}/plan" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -249,6 +248,7 @@ If you need to upgrade a project to the **Business Critical** or **BYOC** plan, 
 
     </Procedures>
 
+
 ## View all projects\{#view-all-projects}
 
 You can view the list of all projects in your permission scope in the organization.
@@ -259,7 +259,7 @@ You can view the list of all projects in your permission scope in the organizati
 
     ```bash
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/projects" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -312,7 +312,7 @@ You can also check the details of a certain project.
     ```bash
     export TOKEN="YOUR_API_KEY"
     export projectId="proj-xx"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/projects/${projectId}" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -367,9 +367,12 @@ To rename a project or edit the description of a project, you must be an [Organi
 
 ## Delete a project\{#delete-a-project}
 
-To delete a project, you must be an [Organization Owner](./manage-platform-roles#predefined-organization-roles). 
+To delete a project, you must be an [Organization Owner](./manage-platform-roles#predefined-organization-roles).
+
 
 Before you delete a project, you must drop all [clusters](./manage-cluster#drop) and [volumes](./managed-volume) within the project.
+
+
 
 Once a project is deleted, all its associated data and resources will be irreversibly cleaned as well.
 
@@ -395,5 +398,4 @@ You can delete a project via the web console.
 
 **Can I downgrade my project plan?**
 
-Direct plan downgrades are not supported. To switch to a lower plan, create a new project on the desired plan and [migrate](./offline-migration) your data to it.    
-
+Direct plan downgrades are not supported. To switch to a lower plan, create a new project on the desired plan and [migrate](./offline-migration) your data to it.

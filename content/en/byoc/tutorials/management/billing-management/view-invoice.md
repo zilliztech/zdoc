@@ -1,32 +1,32 @@
 ---
 title: "Understand Invoices | BYOC"
 slug: /view-invoice
-sidebar_label: "Understand Invoices"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud charges at the organization level. | BYOC"
 type: origin
-token: PBEbwjRu9iyyaFkZnuzcINHCnke
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-view-invoice
+sidebar_label: "Understand Invoices"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-invoice/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
 # Understand Invoices
 
-Zilliz Cloud charges at the organization level. 
+Zilliz Cloud charges at the organization level.
 
 To access invoices, you must have either **Organization Owner** or **Organization Billing Admin** permissions.
 
 <Admonition type="info" title="Notes">
 
-If you subscribe on Marketplace, you will receive invoices for your Zilliz Cloud usage through the Marketplace. 
+If you subscribe on Marketplace, you will receive invoices for your Zilliz Cloud usage through the Marketplace.
 
 </Admonition>
 
@@ -38,13 +38,17 @@ Each invoice is composed of several key components. This section will walk throu
 
 The billing cycle, displayed at the top of your invoice, shows the period during which charges are calculated, along with the payment due date.
 
+
 - **Billing Cycle:** Typically a month-long period starting at 00:00:00 (UTC) on the first day of the previous month and ending at 23:59:59 (UTC) on the last day of that month. For example, Zilliz Cloud issues the invoice for August on September 1, 2024, with the billing period running from August 1, 2024, at 00:00:00 (UTC) to August 31, 2024, at 23:59:59 (UTC). Charges accumulate for your usage throughout this period and your invoice status remains “**unbilled**”.
 
 - **Data of Issue:** The date your invoice is generated. On this day, the invoice status changes to “**unpaid**,” and payment can be made. If you have added a payment method (e.g., credit card or marketplace subscription), it will be charged automatically. Upon successful payment, the invoice status updates to “**paid**”. In case of a failed payment, notification emails will be sent to the **Organization Owner(s)** and **Billing Admin(s)**.
 
+
+
 - **Due Date:** The final day to make your payment.
 
 - **Overdue Date:** If the payment remains unpaid, the invoice status becomes “**overdue**”. If an invoice becomes overdue, operations that increase resource usage may be blocked, including creating clusters, increasing query CUs or replicas, and enabling or using autoscaling. It is recommended to pay your invoice promptly.
+
 
 ## Invoice status\{#invoice-status}
 
@@ -76,9 +80,10 @@ The summary section provides a high-level overview of the charges on your invoic
 
 - **Amount Due/Amount Paid:** The final amount you need to pay or have paid.
 
+
 ## Invoice details\{#invoice-details}
 
-This section provides a detailed breakdown of charges for each billable item. 
+This section provides a detailed breakdown of charges for each billable item.
 
 ## Billing profile\{#billing-profile}
 
@@ -90,9 +95,9 @@ To edit the billing profile, refer to [Update Billing Profile](./update-billing-
 
 1. **What is the start and end time of an invoice?**
 
-    **Explanation:** The billing period starts at 00:00:00 (UTC) on the first day of the previous month and ending at 23:59:59 (UTC) on the last day of that month. 
+    **Explanation:** The billing period starts at 00:00:00 (UTC) on the first day of the previous month and ending at 23:59:59 (UTC) on the last day of that month.
 
-    <strong>Example:</strong> Zilliz Cloud issues the invoice for August on September 1, 2024, with the billing period running from August 1, 2024, at 00:00:00 (UTC) to August 31, 2024, at 23:59:59 (UTC). 
+    <strong>Example:</strong> Zilliz Cloud issues the invoice for August on September 1, 2024, with the billing period running from August 1, 2024, at 00:00:00 (UTC) to August 31, 2024, at 23:59:59 (UTC).
 
 1. **How precise are the amounts displayed in the usage details on Zilliz Cloud?**
 

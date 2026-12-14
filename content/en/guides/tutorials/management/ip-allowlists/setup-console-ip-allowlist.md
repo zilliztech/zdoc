@@ -146,7 +146,7 @@ The following demo shows how to delete an IP address from the allowlist.
 
 1. **Does SSO or MFA bypass the console IP allowlist?**
 
-    No. [SSO](./single-sign-on), [MFA](./multi-factor-auth) and organization console IP allowlists are separate controls. 
+    No. [SSO](./single-sign-on), [MFA](/docs/multi-factor-auth) and organization console IP allowlists are separate controls. 
 
 1. **Does the organization console IP allowlist affect cluster access?**
 

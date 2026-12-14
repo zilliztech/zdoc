@@ -75,7 +75,7 @@ It is recommended to use the global endpoint for production workloads. It elimin
 
     ![OPCTbMaYIoUXHKxDf0ycdMNBnze](https://zdoc-images.s3.us-west-2.amazonaws.com/opctbmayiouxhkxdf0ycdmnbnze.png "OPCTbMaYIoUXHKxDf0ycdMNBnze")
 
-1. Prepare your authentication token. This can be either an [API key](./manage-api-keys) or a [cluster credential](./cluster-credentials) (`username:password`).
+1. Prepare your authentication token. This can be either an [API key](./undefined) or a [cluster credential](/docs/cluster-credentials) (`username:password`).
 
 </Procedures>
 

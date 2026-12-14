@@ -156,7 +156,7 @@ The following demo shows how to import data from a managed volume.
 
 ## Verify results\{#verify-results}
 
-You can view the progress and status of the import job on the [Jobs](./job-center) page.
+You can view the progress and status of the import job on the [Jobs](/docs/job-center) page.
 
 ## Supported object paths\{#supported-object-paths}
 

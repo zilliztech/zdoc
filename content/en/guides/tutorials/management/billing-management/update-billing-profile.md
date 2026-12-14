@@ -1,28 +1,27 @@
 ---
 title: "Update Billing Profile | Cloud"
 slug: /update-billing-profile
-sidebar_label: "Update Billing Profile"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "The billing profile contains the organization and contact information used for billing, invoices, and tax records. Keep your billing profile up to date so invoices are issued with the correct company, address, and contact details. | Cloud"
 type: origin
-token: M6PLwhVqAipx7wkQNFscmuNPnWc
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-update-billing-profile
+sidebar_label: "Update Billing Profile"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/update-billing-profile/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Update Billing Profile
 
-The billing profile contains the organization and contact information used for billing, invoices, and tax records. Keep your billing profile up to date so invoices are issued with the correct company, address, and contact details. 
+The billing profile contains the organization and contact information used for billing, invoices, and tax records. Keep your billing profile up to date so invoices are issued with the correct company, address, and contact details.
 
 <Admonition type="info" title="Note">
 

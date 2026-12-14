@@ -50,7 +50,7 @@ Zilliz Cloud now offers an intuitive Jobs page, integrating all historical and a
 
 - Clone Collection
 
-See [Manage Project Jobs](./job-center) for details.
+See [Manage Project Jobs](/docs/job-center) for details.
 
 ### Auto-scaling for Dedicated Clusters [Private Preview]\{#auto-scaling-for-dedicated-clusters-private-preview}
 

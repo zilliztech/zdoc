@@ -62,7 +62,7 @@ Yes. To change the cluster type, you need to follow the steps below.
 
 ### Can I change the cloud region of my project after it is created?\{#can-i-change-the-cloud-region-of-my-project-after-it-is-created}
 
-No. The project region cannot be changed once the project is created. To use a different region, create a new project. For details, see [Manage Projects](./manage-projects).
+No. The project region cannot be changed once the project is created. To use a different region, create a new project. For details, see [Manage Projects](/docs/manage-projects).
 
 ### How can I scale down the query CUs of my vector database?\{#how-can-i-scale-down-the-query-cus-of-my-vector-database}
 

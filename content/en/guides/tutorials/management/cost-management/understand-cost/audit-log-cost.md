@@ -1,22 +1,20 @@
 ---
 title: "Audit Logs Cost | Cloud"
 slug: /audit-log-cost
-sidebar_label: "Audit Logs"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "When you enable audit logs, Zilliz Cloud deploys a logging service. Collecting, processing, and forwarding these logs consumes additional system resources, which is why corresponding charges apply. | Cloud"
 type: origin
-token: GBfswoqhviHfTVk2qhHc4eGXnfh
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-audit-log-cost
+sidebar_label: "Audit Logs"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/audit-log-cost/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Audit Logs Cost
 
@@ -68,11 +66,11 @@ Suppose your cluster configuration is as follows:
 
 - **Replica Count:** 2
 
-- **Audit Logs Runtime:** 
+- **Audit Logs Runtime:**
 
     ![JKGIwkjiyhRr2ebq4eKcUsZOn8d](https://zdoc-images.s3.us-west-2.amazonaws.com/JKGIwkjiyhRr2ebq4eKcUsZOn8d.png)
 
-    As illustrated above, 
+    As illustrated above,
 
     - Audit logs enabled at 12:00 on Aug 1, 2025.
 
@@ -88,7 +86,7 @@ According to the CU size and replica count information, the total query CU size 
 
 The total audit logs CU cost is `$0.031 x 16 x 36 = $17.856`.
 
-Data Transfer Cost is **&#36;0**  because of same-region forwarding. 
+Data Transfer Cost is **&#36;0**  because of same-region forwarding.
 
 The total audit logs cost is `$17.856 + $0.00 = $17.856`.
 
@@ -105,4 +103,3 @@ Yes. Audit logs CU charges are based on the cluster query CU size and runtime wh
 
 1. **Does the billing vary depending on the actual volume of logs generated (e.g., high QPS vs. low QPS workloads)?**
  No. Audit logs CU costs depend only on your cluster’s query CU size and runtime, not on the volume of logs generated.
-

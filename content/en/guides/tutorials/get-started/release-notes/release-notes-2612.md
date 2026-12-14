@@ -44,7 +44,7 @@ import Grid from '@site/src/components/Grid';
 
         Existing personal API keys remain linked to their users. New users who need a personal API key must request one after the change.
 
-        For details, refer to [Manage Service Accounts](./manage-service-accounts) and [API Keys](./manage-api-keys).
+        For details, refer to [Manage Service Accounts](/docs/manage-service-accounts) and [API Keys](/docs/manage-api-keys).
 
         ## Choose the Milvus version when creating a Dedicated cluster\{#choose-the-milvus-version-when-creating-a-dedicated-cluster}
 

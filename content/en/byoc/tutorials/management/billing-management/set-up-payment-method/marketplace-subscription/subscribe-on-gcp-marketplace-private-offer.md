@@ -1,23 +1,22 @@
 ---
 title: "Subscribe to a Private Offer on Google Cloud Marketplace | BYOC"
 slug: /subscribe-on-gcp-marketplace-private-offer
-sidebar_label: "Google Cloud Marketplace (Private Offer)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A private offer on Google Cloud Marketplace is a custom purchasing option created for your organization by Zilliz. Unlike a public offer, which uses the standard pricing and terms shown on the Google Cloud Marketplace product page, a private offer can include negotiated pricing, custom contract terms, a specific contract duration, and a defined payment schedule. | BYOC"
 type: origin
-token: Fd8EwsD0JiIt98kmps4c5wGlnrh
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-subscribe-on-gcp-marketplace-private-offer
+sidebar_label: "Google Cloud Marketplace (Private Offer)"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-gcp-marketplace-private-offer/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Subscribe to a Private Offer on Google Cloud Marketplace
@@ -56,7 +55,7 @@ You can follow the detailed step-by-step guide below to subscribe to a Private O
 
 1. Contact Zilliz account executive for the private offer.
 
-    While [contacting your Zilliz account executive](https://zilliz.com/contact-sales), you need to provide your [Google Cloud Billling account ID](https://docs.cloud.google.com/billing/docs/how-to/find-billing-account-id) and your email address to receive the private offer. 
+    While [contacting your Zilliz account executive](https://zilliz.com/contact-sales), you need to provide your [Google Cloud Billling account ID](https://docs.cloud.google.com/billing/docs/how-to/find-billing-account-id) and your email address to receive the private offer.
 
 1. Check your email inbox.
 
@@ -120,7 +119,7 @@ For Google Cloud Marketplace, renewal is handled on the existing private offer o
 
 </Admonition>
 
-The following is an overview of the renewal process. 
+The following is an overview of the renewal process.
 
 ![CbdUwGifPh2rvFbk0F4c1OVFnxh](https://zdoc-images.s3.us-west-2.amazonaws.com/CbdUwGifPh2rvFbk0F4c1OVFnxh.png)
 
@@ -162,7 +161,7 @@ Similar to [private offer renewal](./subscribe-on-gcp-marketplace-private-offer#
 
 ## Cancel private offer subscription\{#cancel-private-offer-subscription}
 
-You can cancel your private offer subscription from Google Cloud Marketplace. 
+You can cancel your private offer subscription from Google Cloud Marketplace.
 
 <Admonition type="info" title="Note">
 
@@ -220,7 +219,7 @@ To complete the setup,
 
 There could be several reasons.
 
-- **Insufficient permissions** 
+- **Insufficient permissions**
 
     This can happen when you do not have sufficient privileges. You will see an **"Insufficient Permissions"** tag next to the unavailable organization.
 
@@ -251,4 +250,3 @@ There could be several reasons.
     - [Create a new organization](./organization-settings#create-an-organization).
 
     - Ask other users to [invite](./manage-platform-users#invite-organization-members) you to their organizations and grant you the role of an Organization Owner.
-

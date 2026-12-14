@@ -32,7 +32,7 @@ This topic lists the possible issues about accounts that you may encounter on Zi
 
 ### How can I change my account email address?\{#how-can-i-change-my-account-email-address}
 
-For more information, please refer to [Email Accounts](./email-accounts#update-account-email-address).
+For more information, please refer to [Email Accounts](/docs/email-accounts).
 
 ### Why is my account locked and how to unlock it?\{#why-is-my-account-locked-and-how-to-unlock-it}
 
@@ -46,11 +46,11 @@ To unlock your account, you can choose one of the following methods.
 
 ### How to unlink my account from Google?\{#how-to-unlink-my-account-from-google}
 
-Please refer to [Email Accounts](./email-accounts#unlink-from-your-google-account) for detailed instructions.
+Please refer to [Email Accounts](/docs/email-accounts) for detailed instructions.
 
 ### How to delete my account?\{#how-to-delete-my-account}
 
-Zilliz Cloud supports deleting account on the web console. For more information, see [Manage Your Account](./email-accounts#close-your-account).
+Zilliz Cloud supports deleting account on the web console. For more information, see [Manage Your Account](./undefined#close-your-account).
 
 ### Why is my organization frozen?\{#why-is-my-organization-frozen}
 

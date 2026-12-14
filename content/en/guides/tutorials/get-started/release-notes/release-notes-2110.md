@@ -54,7 +54,7 @@ In this release, Zilliz Cloud has streamlined the payment process and refreshed 
 
 - Itemized invoices with visibility into costs and download options
 
-For further details on these updates, please read [Invoices](./view-invoice).
+For further details on these updates, please read [Invoices](/docs/view-invoice).
 
 ### Enhancements\{#enhancements}
 

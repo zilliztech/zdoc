@@ -121,7 +121,7 @@ For details, refer to [Suspend Cluster](/reference/restful/suspend-cluster-v2).
 
 </Tabs>
 
-Once the suspend operation is successful, a job record will be generated. You can check the progress on the [Jobs](./job-center) page.
+Once the suspend operation is successful, a job record will be generated. You can check the progress on the [Jobs](/docs/byoc/job-center) page.
 
 ## Resume\{#resume}
 
@@ -195,7 +195,7 @@ For details, refer to [Resume Cluster](/reference/restful/resume-cluster-v2).
 
 </Tabs>
 
-Once the resume operation is successful, a job record will be generated. You can check the progress on the [Jobs](./job-center) page.
+Once the resume operation is successful, a job record will be generated. You can check the progress on the [Jobs](/docs/byoc/job-center) page.
 
 ## Convert to a global cluster\{#convert-to-a-global-cluster}
 

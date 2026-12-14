@@ -1,28 +1,28 @@
 ---
 title: "Understand BYOC Billing | BYOC"
 slug: /understand-byoc-billing
-sidebar_label: "Understand BYOC Billing"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "BYOC billing is based on committed vCPU capacity. When you purchase BYOC, you sign a contract for a certain amount of committed vCPU capacity, which defines the licensed capacity available to your BYOC organization. | BYOC"
 type: origin
-token: VsLcwDK6SiGs0CkJ7i0cmRYWnof
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-understand-byoc-billing
+sidebar_label: "Understand BYOC Billing"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/understand-byoc-billing/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
 # Understand BYOC Billing
 
 BYOC billing is based on committed vCPU capacity. When you purchase BYOC, you sign a contract for a certain amount of committed vCPU capacity, which defines the licensed capacity available to your BYOC organization.
 
-Zilliz Cloud supports two BYOC purchase options: **Commit only** and **Commit + on-demand**. 
+Zilliz Cloud supports two BYOC purchase options: **Commit only** and **Commit + on-demand**.
 
 This guide explains how BYOC purchase options and how billing works in Zilliz Cloud.
 
@@ -39,7 +39,7 @@ Zilliz Cloud supports two BYOC purchase options: **Commit only** and **Commit + 
 
 Committed vCPU is the vCPU capacity included in your BYOC contract. Your committed capacity defines the licensed usage baseline for your BYOC organization.
 
-Committed vCPU pricing is contract-based and may use tiered pricing. Larger committed capacities may unlock lower unit prices. 
+Committed vCPU pricing is contract-based and may use tiered pricing. Larger committed capacities may unlock lower unit prices.
 
 For exact pricing, refer to your contract or contact your executive account team.
 
@@ -107,7 +107,7 @@ The **Usage** page helps you review BYOC usage against your committed capacity.
 
 When on-demand usage is enabled, the page can show daily overage usage in `vCPU-minute`. The committed portion is shown as the baseline capacity, and only usage beyond the commitment is counted as on-demand usage.
 
-Use this page to understand when overage occurred, which projects or regions contributed to the overage, and how much usage exceeded your committed capacity. 
+Use this page to understand when overage occurred, which projects or regions contributed to the overage, and how much usage exceeded your committed capacity.
 
 For details, see [Analyze Cost](./analyze-cost).
 
@@ -122,4 +122,3 @@ For details, see [Analyze Cost](./analyze-cost).
 - Increase committed capacity if overage becomes frequent or predictable.
 
 - Before large scaling events, confirm whether your licensed capacity and on-demand settings can support the target configuration.
-

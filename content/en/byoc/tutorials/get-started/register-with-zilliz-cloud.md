@@ -120,7 +120,7 @@ Always use the same method you chose for registration when logging in to your Zi
 
 For security, your Zilliz Cloud console session expires after 6 hours of inactivity. If your session expires, sign in again to continue using the console. 
 
-For details, refer to [Console sessions](./email-accounts#console-session).
+For details, refer to [Console sessions](/docs/byoc/email-accounts).
 
 </Admonition>
 

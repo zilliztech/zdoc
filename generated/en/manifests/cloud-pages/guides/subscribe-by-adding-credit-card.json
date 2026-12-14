@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "subscribe-by-adding-credit-card",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "22735c859d68b496507973a6fbae5034b14659afd8189da1b552ffd74826896b",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md",
+      "sha256": "82d7bc4724ef3dc1bc0d8afa6f89d9d6c7574608abc63ee2db34f387ebb6e47a",
+      "channels": {
+        "current_sha256": "e47a35f6f9c5c3d989743eccef01dccc04c7e05539370536b0da95f199db5787",
+        "next_sha256": "e47a35f6f9c5c3d989743eccef01dccc04c7e05539370536b0da95f199db5787"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md",
+      "sha256": "f402c7d0322abbd3a262f278fb817e816e90c934e02ecf09ba75a206d6e8fe82",
+      "channels": {
+        "current_sha256": "93f0b6b11aa9c63395808fab0375aa39fe7b2653d4bca43ef7b7cc95f3c0a967",
+        "next_sha256": "93f0b6b11aa9c63395808fab0375aa39fe7b2653d4bca43ef7b7cc95f3c0a967"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "TVnkwXupUiX3zDkzYPWcxKP3nvg"
+}

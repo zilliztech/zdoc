@@ -74,7 +74,7 @@ For details, see [Switchover and Failover](./switchover-and-failover).
 
 ## Billing\{#billing}
 
-In a global cluster, both the primary and secondary clusters are billed as regular Zilliz Cloud [Dedicated clusters](./dedicated-cluster-cost) for their compute and storage usage, plus additional [data transfer](./data-transfer-cost) charges for data replication between clusters. 
+In a global cluster, both the primary and secondary clusters are billed as regular Zilliz Cloud [Dedicated clusters](/docs/dedicated-cluster-cost) for their compute and storage usage, plus additional [data transfer](/docs/data-transfer-cost) charges for data replication between clusters. 
 
 Suppose your global cluster configuration is as follows:
 
@@ -104,7 +104,7 @@ Discarded clusters in the recycle bin after a [failover](./switchover-and-failov
 
 ## Considerations\{#considerations}
 
-- **Project plan availability**: You need to have a multi-regional project on the Business Critical plan to access the global cluster feature. In addition, secondary cluster regions in a Global Cluster are limited to the regions supported by your [project](./manage-projects).
+- **Project plan availability**: You need to have a multi-regional project on the Business Critical plan to access the global cluster feature. In addition, secondary cluster regions in a Global Cluster are limited to the regions supported by your [project](/docs/manage-projects).
 
 - **Access Control**: You need to be a Project Admin to configure a global cluster
 

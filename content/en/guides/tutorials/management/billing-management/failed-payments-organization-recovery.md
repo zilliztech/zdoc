@@ -1,23 +1,22 @@
 ---
 title: "Failed Payments and Organization Recovery | Cloud"
 slug: /failed-payments-organization-recovery
-sidebar_label: "Failed Payments and Organization Recovery"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Failed payments can affect your organization’s billing status and access to paid Zilliz Cloud features. This guide explains common causes of payment failure, what happens when payment cannot be completed, and how to restore your organization. | Cloud"
 type: origin
-token: JYXswRlj9i5KE5kJ2U0cdaM5nBh
-sidebar_position: 8
 displayed_sidebar: default
+token: cloud-failed-payments-organization-recovery
+sidebar_label: "Failed Payments and Organization Recovery"
+sidebar_position: 8
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/failed-payments-organization-recovery/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Failed Payments and Organization Recovery
@@ -140,7 +139,7 @@ To restore access, resolve the billing issue and make sure your organization has
 
 After your organization is unfrozen, data and resources that were moved to the recycle bin are not automatically restored.
 
-To recover them, go to the [recycle bin](./use-recycle-bin) and manually restore the required data and resources. 
+To recover them, go to the [recycle bin](./use-recycle-bin) and manually restore the required data and resources.
 
 After restoration, verify that your applications can access the recovered resources as expected.
 
@@ -161,4 +160,3 @@ To reduce the risk of service interruption:
 - Confirm that [Marketplace subscription](./marketplace-subscription)s are linked to the correct Zilliz Cloud organization.
 
 - If your organization recently added a credit card for the first time, make sure the card has sufficient available balance for interim charges when accumulated usage first reaches billing thresholds.
-

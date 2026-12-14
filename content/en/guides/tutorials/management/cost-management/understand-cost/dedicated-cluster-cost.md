@@ -1,22 +1,22 @@
 ---
 title: "Dedicated Cluster Cost | Cloud"
 slug: /dedicated-cluster-cost
-sidebar_label: "Dedicated Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Dedicated clusters in Zilliz Cloud follows a pay-as-you-go model, where you are mainly charged for the compute resources consumed by your clusters. This ensures you only pay for what you actually use, without the need to over-provision resources in advance. | Cloud"
 type: origin
-token: J2prwh2KLis9oqkqNIAcU1d6nsd
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-dedicated-cluster-cost
+sidebar_label: "Dedicated Cluster"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/dedicated-cluster-cost/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Dedicated Cluster Cost
 
@@ -114,4 +114,4 @@ No vector database costs are charged while in Creating, Suspending, Resuming, or
 
 **When I scale a Dedicated cluster, am I billed based on the old configuration or the new configuration during scaling?**
 
-During [scaling](./auto-scaling), you are billed based on the previous configuration. The new configuration is used for billing only after the scaling job completes successfully. 
+During [scaling](./auto-scaling), you are billed based on the previous configuration. The new configuration is used for billing only after the scaling job completes successfully.

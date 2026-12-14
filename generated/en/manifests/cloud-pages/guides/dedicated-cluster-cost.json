@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "dedicated-cluster-cost",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "d23b0aa13e08a3195197f4aba2ee578c01dc9fc44c0bc08b11d9f0b4f899ae37",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/cost-management/understand-cost/dedicated-cluster-cost.md",
+      "sha256": "35792c19ac9fde770afffeb7c5facf2dd9ff2f50469436eb0ae0e74f507f3e82",
+      "channels": {
+        "current_sha256": "0ab3080673fddf3f17fcbbac5c0d5ba75f05d81c95a3e6d7ec7dfdaef7022536",
+        "next_sha256": "0ab3080673fddf3f17fcbbac5c0d5ba75f05d81c95a3e6d7ec7dfdaef7022536"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "J2prwh2KLis9oqkqNIAcU1d6nsd"
+}

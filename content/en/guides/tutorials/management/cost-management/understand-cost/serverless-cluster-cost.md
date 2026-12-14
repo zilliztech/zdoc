@@ -1,22 +1,22 @@
 ---
 title: "Serverless Cluster Cost | Cloud"
 slug: /serverless-cluster-cost
-sidebar_label: "Serverless Cluster"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Serverless clusters in Zilliz Cloud use a pay-per-operation model, where you are mainly charged for the resources consumed by your read and write operations. This ensures you only pay for the actual workload processed, without the need to provision fixed capacity in advance. | Cloud"
 type: origin
-token: Uk0Nw1ZdbiOEBtkAOKacLTf8nGe
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-serverless-cluster-cost
+sidebar_label: "Serverless Cluster"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/serverless-cluster-cost/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Serverless Cluster Cost
 
@@ -43,7 +43,7 @@ Import and bulk insert operations do **not** incur costs.
 ### Cost calculation\{#cost-calculation}
 
 ```bash
-Vector Database Cost (Write) = vCU Unit Price x Write vCU Usage 
+Vector Database Cost (Write) = vCU Unit Price x Write vCU Usage
 ```
 
 - **vCU Unit Price:** &#36;4 per million vCUs.
@@ -52,7 +52,7 @@ Vector Database Cost (Write) = vCU Unit Price x Write vCU Usage
 
 ### Example\{#example}
 
-The table below provides a quick reference chart of vCU usage and costs for writing specific amounts of data into a Serverless cluster. 
+The table below provides a quick reference chart of vCU usage and costs for writing specific amounts of data into a Serverless cluster.
 
 For larger datasets, simply scale the vCU usage and cost proportionately. For example, writing 10 million 768-dimensional vectors would use approximately 7.5 million vCUs and cost around &#36;30.
 
@@ -89,12 +89,12 @@ Suppose you inserted 3 GB (3,145,728 KB) of entities into a Serverless cluster a
 
 ## Vector database costs (read)\{#vector-database-costs-read}
 
-This cost item measures the resources consumed by [search](./single-vector-search), [hybrid search](./hybrid-search), and [query](./get-and-scalar-query) operations. 
+This cost item measures the resources consumed by [search](./single-vector-search), [hybrid search](./hybrid-search), and [query](./get-and-scalar-query) operations.
 
-### Cost calculation\{#cost-calculation}
+### Cost calculation\{#cost-calculation-1}
 
 ```bash
-Vector Database Cost (Read) = vCU Unit Price x Read vCU Usage 
+Vector Database Cost (Read) = vCU Unit Price x Read vCU Usage
 ```
 
 - **vCU Unit Price:** &#36;4 per million vCUs
@@ -115,7 +115,7 @@ Vector Database Cost (Read) = vCU Unit Price x Read vCU Usage
 
     </Admonition>
 
-### Example\{#example}
+### Example\{#example-1}
 
 The table below provides examples of vCU usage and costs for 1 million read requests on varying amounts of data:
 
@@ -131,9 +131,9 @@ The table below provides examples of vCU usage and costs for 1 million read requ
 | 10 billion 1536-dim vectors | 1,495 | &#36;5980 |
 | 1 million 2560-dim vectors | 30 | &#36;120 |
 
-*&ast;The data size in the table above excludes scalars.* 
+*&ast;The data size in the table above excludes scalars.*
 
-In the table above, it can be noted that when the data size grow from 1 million to 10 million and even to 100 million, the vCU usage does not increase proportionately. 
+In the table above, it can be noted that when the data size grow from 1 million to 10 million and even to 100 million, the vCU usage does not increase proportionately.
 
 ## Storage cost\{#storage-cost}
 
@@ -144,4 +144,3 @@ Storage costs are charged separately from vector database costs and depend on:
 - Storage usage
 
 For details, see [Storage](./storage-cost).
-

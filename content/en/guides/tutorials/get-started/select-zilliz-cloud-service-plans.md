@@ -28,7 +28,7 @@ Before deploying any resources, you need to first decide whether to use **SaaS**
 
 - If you choose BYOC, feature support aligns with the SaaS Business Critical plan.
 
-Use this guide to compare Zilliz Cloud plans and choose the right plan before [creating a project](./manage-projects#create-a-project).
+Use this guide to compare Zilliz Cloud plans and choose the right plan before [creating a project](/docs/manage-projects).
 
 ## Select Deployment (SaaS vs. BYOC)\{#select-deployment-saas-vs-byoc}
 
@@ -143,7 +143,7 @@ If you choose BYOC, you do not need to further choose the plan. The feature supp
      <td><p>✅</p></td>
    </tr>
    <tr>
-     <td><p><a href="./access-control-overview">Role-based access control (RBAC)</a></p></td>
+     <td><p><a href="/docs/access-control-overview">Role-based access control (RBAC)</a></p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>
      <td><p>✅</p></td>

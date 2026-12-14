@@ -1,23 +1,22 @@
 ---
 title: "API Keys | Cloud"
 slug: /manage-api-keys
-sidebar_label: "API Keys"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "API keys authenticate users and applications making requests to Zilliz Cloud. This guide describes the available key types and how to manage them. | Cloud"
 type: origin
-token: BUzzwfdtgi026ykbQarcLD0CnrY
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manage-api-keys
+sidebar_label: "API Keys"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-api-keys/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # API Keys
@@ -26,7 +25,7 @@ API keys authenticate users and applications making requests to Zilliz Cloud. Th
 
 ## Overview\{#overview}
 
-A personal API key represents an individual user and inherits that user's access. 
+A personal API key represents an individual user and inherits that user's access.
 
 A service account API key authenticates an application as its service account. The service account's roles determine its permissions, and all keys under the account share those permissions.
 
@@ -126,9 +125,9 @@ Applications using a deleted key can no longer authenticate with it.
 
 ## Manage your personal API key\{#manage-your-personal-api-key}
 
-A personal API key is tied to your user account and inherits your access. 
+A personal API key is tied to your user account and inherits your access.
 
-New users can create one when needed; it is not created automatically. 
+New users can create one when needed; it is not created automatically.
 
 For production applications, use a service account API key.
 
@@ -150,7 +149,7 @@ For production applications, use a service account API key.
 
 ### View personal API key details\{#view-personal-api-key-details}
 
-Open your personal key settings to review the available metadata. 
+Open your personal key settings to review the available metadata.
 
 ![TvP3brmaCogx3TxFYefcR4ktnNb](https://zdoc-images.s3.us-west-2.amazonaws.com/tvp3brmacogx3txfyefcr4ktnnb.png "TvP3brmaCogx3TxFYefcR4ktnNb")
 
@@ -168,7 +167,7 @@ Open your personal key settings to review the available metadata.
 
 ### Reset a personal API key\{#reset-a-personal-api-key}
 
-Use the reset action in your personal key settings if you need a replacement. Update any tools or applications using the old key. 
+Use the reset action in your personal key settings if you need a replacement. Update any tools or applications using the old key.
 
 <Procedures>
 
@@ -190,7 +189,7 @@ Use the reset action in your personal key settings if you need a replacement. Up
 
 ## Existing customized API keys\{#existing-customized-api-keys}
 
-Existing customized API keys are migrated to service accounts. The existing key continues to authenticate as its associated service account, which carries the corresponding access. 
+Existing customized API keys are migrated to service accounts. The existing key continues to authenticate as its associated service account, which carries the corresponding access.
 
 Some legacy organization and project role combinations may not be editable in the new interface. If an entry cannot be edited, review its access and follow the console guidance to create a replacement service account.
 

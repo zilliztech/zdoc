@@ -91,7 +91,7 @@ Before enabling SSO enforcement, complete the following checks:
 
 - Prepare to provision organization members through your IdP. Enabling enforcement disables direct organization member invitations. Project-level invitations are limited to existing organization members.
 
-- If you require multi-factor authentication (MFA), configure it in your IdP. Any [MFA](./multi-factor-auth) enabled for your organization on Zilliz Cloud is automatically disabled when you enable SSO enforcement.
+- If you require multi-factor authentication (MFA), configure it in your IdP. Any [MFA](/docs/byoc/multi-factor-auth) enabled for your organization on Zilliz Cloud is automatically disabled when you enable SSO enforcement.
 
 ## Enable SSO enforcement\{#enable-sso-enforcement}
 

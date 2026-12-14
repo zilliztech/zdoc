@@ -1,28 +1,30 @@
 ---
 title: "Analyze Cost | Cloud"
 slug: /analyze-cost
-sidebar_label: "Analyze Cost"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "The Usage page in Zilliz Cloud provides you with a visualized cost analysis tool, enabling you to view and track Zilliz Cloud usage and expenses from multiple dimensions. | Cloud"
 type: origin
-token: LJplw7Q9Gi09GMkiy8PcbYp6nrg
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-analyze-cost
+sidebar_label: "Analyze Cost"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/analyze-cost/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
 # Analyze Cost
 
 The **Usage** page in Zilliz Cloud provides you with a visualized cost analysis tool, enabling you to view and track Zilliz Cloud usage and expenses from multiple dimensions.
 
+
 If you subscribe through a marketplace and want to separate billing by marketplace account, see [Separate Zilliz Cloud Billing on AWS Marketplace](./separate-zilliz-cloud-billing-on-aws-marketplace) and its sibling pages.
+
 
 ## Prerequisites\{#prerequisites}
 
@@ -30,7 +32,7 @@ To access and analyze costs via the Zilliz Cloud usage page, you must have **Org
 
 ## Procedures\{#procedures}
 
-There are two ways to analyze costs on Zilliz Cloud. 
+There are two ways to analyze costs on Zilliz Cloud.
 
 - [Via Web UI](./analyze-cost#via-web-ui): If you need to visualize the cost trends, we recommend using the web UI. Usage details on the web UI are rounded to **10 decimal places**.
 
@@ -56,11 +58,13 @@ Usage data is updated on an hourly basis.
 
     The Usage Amount bar chart will visually represent daily usage changes, and the Usage Amount Details table provides data in tabular form.
 
+
 - **By Cluster**
 
-    If you have created multiple different clusters based on your business, you can filter and view the specific usage and cost of a particular cluster according to the clusters. 
+    If you have created multiple different clusters based on your business, you can filter and view the specific usage and cost of a particular cluster according to the clusters.
 
     For example, if you have created two different clusters for user information and order information respectively, when you need to check the usage and cost of the cluster storing order information, you can select the corresponding cluster in the filter.
+
 
 - **By Time Period**
 
@@ -70,6 +74,7 @@ Usage data is updated on an hourly basis.
 
     For instance, to analyze daily usage and expenses for August 2024, select August 1, 2024 to August 31, 2024 in the date filter. The Usage Amount bar chart will display daily cost trends for the selected time frame.
 
+
 - **By Cost Type**
 
     To examine usage and cost trends for a specific cost type, you can select the desired billing item in the filter.
@@ -78,13 +83,17 @@ Usage data is updated on an hourly basis.
 
     For example, to analyze total backup costs across all projects over the past month, select Backup Costs in the cost type filter. The Usage Amount bar chart will show the total daily backup costs for the selected time range.
 
+
 - **By Cloud Region**
 
     If you have deployed services across multiple cloud regions, you can filter by cloud region to view region-specific usage and costs.
 
     For instance, if you deployed clusters in both AWS us-east-1 (Virginia) and GCP europe-west3 (Frankfurt), you can filter and view usage and costs for the AWS us-east-1 (Virginia) region.
 
+
 You can combine multiple filters based on your analysis needs to view visualized usage and cost data. For example, you can filter by project, time period, cost type, and region to gain a comprehensive understanding of your usage trends and costs.
+
+
 
 ### Via RESTful API\{#via-restful-api}
 
@@ -126,4 +135,3 @@ Zilliz Cloud calculates charges with a precision of **10 decimal places**, and a
 - **RESTful API**: All numeric values (e.g., Unit Price, Usage, Usage Amount) are always returned with exactly 10 decimal places. If the value has fewer than 10 decimal digits, trailing zeros are padded to reach 10 digits. For more information about how to use the RESTful API, see [Query Daily Usage](/reference/restful/query-daily-usage-v2).
 
 - **Web Console UI**: The displayed amounts are consistent with the API values, but trailing zeros are omitted for readability. For example, `0.1234000000` would be displayed as `0.1234` in the UI.
-

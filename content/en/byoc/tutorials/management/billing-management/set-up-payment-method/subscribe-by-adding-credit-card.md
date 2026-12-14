@@ -1,25 +1,23 @@
 ---
 title: "Credit Card | BYOC"
 slug: /subscribe-by-adding-credit-card
-sidebar_label: "Credit Card"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide provides comprehensive instructions on how to add a payment credit card for your organization on Zilliz Cloud. | BYOC"
 type: origin
-token: TVnkwXupUiX3zDkzYPWcxKP3nvg
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-subscribe-by-adding-credit-card
+sidebar_label: "Credit Card"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-by-adding-credit-card/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Credit Card
@@ -110,7 +108,7 @@ The following demo shows how to replace your existing credit card to a new card.
 
 ## Switch to Marketplace subscription\{#switch-to-marketplace-subscription}
 
-If you want to transition from a credit card payment method to a Marketplace subscription, subscribe on the corresponding Marketplace directly. 
+If you want to transition from a credit card payment method to a Marketplace subscription, subscribe on the corresponding Marketplace directly.
 
 Upon successful subscription, your existing credit card information will be automatically replaced. You can verify the update in the **Payment Method** section on the **Billing Overview** page.
 
@@ -126,7 +124,10 @@ For details about updating a payment method, see [Update Payment Method](./updat
 
 ## Set monitor for credit card expiration\{#set-monitor-for-credit-card-expiration}
 
-By default, monitoring for credit card expiration is disabled. However, you can enable it to receive notifications when your credit card will expire in 7 or 30 days. For more information, refer to [Manage Organization Alerts](/docs/byoc/manage-organization-alerts). 
+
+
+By default, monitoring for credit card expiration is disabled. However, you can enable it to receive notifications when your credit card will expire in 7 or 30 days. For more information, refer to [Manage Organization Alerts](/docs/byoc/manage-organization-alerts).
+
 
 ## Remove credit card\{#remove-credit-card}
 

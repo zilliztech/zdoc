@@ -1,29 +1,29 @@
 ---
 title: "Manage Invoices | Cloud"
 slug: /manage-invoice
-sidebar_label: "Manage Invoices"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide provides instructions on how to view, download, and track invoices for your Zilliz Cloud organization. | Cloud"
 type: origin
-token: A3YdwRQwoiDLfkkPbwOcEOr3nLe
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-manage-invoice
+sidebar_label: "Manage Invoices"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-invoice/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Invoices
 
-This guide provides instructions on how to view, download, and track invoices for your Zilliz Cloud organization. 
+This guide provides instructions on how to view, download, and track invoices for your Zilliz Cloud organization.
 
 Depending on your payment method, invoices may be issued by Zilliz Cloud or by the cloud marketplace where you subscribed.
 
@@ -208,4 +208,3 @@ You can also download an invoice as instructed below.
 1. Click on the **Download** button in the **Actions** column.
 
 </Procedures>
-

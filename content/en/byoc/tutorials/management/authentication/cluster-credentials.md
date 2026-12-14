@@ -1,24 +1,23 @@
 ---
 title: "Cluster Credentials | BYOC"
 slug: /cluster-credentials
-sidebar_label: "Cluster Credentials"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud authenticates your identity using a token. A token can be either the cluster credential or an API key. This guide introduces authentication with cluster credentials. | BYOC"
 type: origin
-token: YmsVwIzOBinv4OklCfmc2nyznAe
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-cluster-credentials
+sidebar_label: "Cluster Credentials"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-credentials/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Cluster Credentials
@@ -62,12 +61,12 @@ If you forget a user's password or suspect it has been leaked, you can reset the
 
     ```python
     from pymilvus import MilvusClient
-    
+
     client = MilvusClient(
         uri="https://inxx-xxxxxxxxxxxx.api.gcp-us-west1.zillizcloud.com:19530",
         token="user:password"
     )
-    
+
     client.update_password(
         user_name="user_1",
         old_password="P@ssw0rd",
@@ -81,7 +80,7 @@ If you forget a user's password or suspect it has been leaked, you can reset the
 
     ```java
     import io.milvus.v2.service.rbac.request.UpdatePasswordReq;
-    
+
     UpdatePasswordReq updatePasswordReq = UpdatePasswordReq.builder()
             .userName("user_1")
             .password("P@ssw0rd")
@@ -98,12 +97,12 @@ If you forget a user's password or suspect it has been leaked, you can reset the
     import (
         "context"
         "fmt"
-    
+
         "github.com/milvus-io/milvus/client/v3/milvusclient"
     )
-    
+
     ctx := context.Background()
-    
+
     client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
         Address: "https://inxx-xxxxxxxxxxxx.api.gcp-us-west1.zillizcloud.com:19530",
         APIKey:  "user:password",
@@ -113,7 +112,7 @@ If you forget a user's password or suspect it has been leaked, you can reset the
         // handle error
     }
     defer client.Close(ctx)
-    
+
     err = client.UpdatePassword(ctx, milvusclient.NewUpdatePasswordOption("user_1", "P@ssw0rd", "NewP@ssw0rd"))
     if err != nil {
         fmt.Println(err.Error())
@@ -127,11 +126,11 @@ If you forget a user's password or suspect it has been leaked, you can reset the
 
     ```rust
     use milvus::v2::prelude::*;
-    
+
     let client = ClientV2::new(&ConnectConfig::new()
         .uri("https://inxx-xxxxxxxxxxxx.api.gcp-us-west1.zillizcloud.com:19530")
         .token("user:password")).await?;
-    
+
     client.update_password(UpdatePasswordRequest::builder()
         .username("user_1")
         .old_password("P@ssw0rd")
@@ -146,22 +145,22 @@ If you forget a user's password or suspect it has been leaked, you can reset the
     ```c++
     #include <iostream>
     #include "milvus/MilvusClientV2.h"
-    
+
     auto client = milvus::MilvusClientV2::Create();
-    
+
     milvus::ConnectParam connect_param{"https://inxx-xxxxxxxxxxxx.api.gcp-us-west1.zillizcloud.com:19530", "user:password"};
     auto status = client->Connect(connect_param);
     if (!status.IsOk()) {
         std::cout << status.Message() << std::endl;
     }
-    
+
     status = client->UpdatePassword(
         milvus::UpdatePasswordRequest()
             .WithUserName("user_1")
             .WithOldPassword("P@ssw0rd")
             .WithNewPassword("NewP@ssw0rd")
     );
-    
+
     if (!status.IsOk()) {
         std::cout << status.Message() << std::endl;
     }

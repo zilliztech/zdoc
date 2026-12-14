@@ -32,7 +32,7 @@ We are excited to announce support for the Parquet data format in our latest rel
 
 ## API Key\{#api-key}
 
-In this release, Zilliz Cloud introduced a unified design for the [API Key](./manage-api-keys). Each user can access the Zilliz Cloud platform and multiple Clusters using a single unified API key.
+In this release, Zilliz Cloud introduced a unified design for the [API Key](./undefined). Each user can access the Zilliz Cloud platform and multiple Clusters using a single unified API key.
 
 The permission design of Zilliz Cloud follows the RBAC (Role-Based Access Control) principles, divided into two layers: the Operation Layer and the Data Layer. In the Operation Layer, roles govern the operational permissions of resources such as Clusters, Projects, Users, and Billing. In the Data Layer, roles focus on controlling the capabilities of adding, deleting, modifying, and querying data.
 

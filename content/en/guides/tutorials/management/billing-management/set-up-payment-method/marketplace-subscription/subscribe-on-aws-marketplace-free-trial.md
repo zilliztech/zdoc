@@ -1,30 +1,28 @@
 ---
 title: "Subscribe to a Free Trial on AWS Marketplace | Cloud"
 slug: /subscribe-on-aws-marketplace-free-trial
-sidebar_label: "AWS Marketplace (Free Trial)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "This guide provides a step-by-step walkthrough of the subscription process. | Cloud"
 type: origin
-token: X6nAwrgYAiJ3Lzku8mBczdbXnuo
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-subscribe-on-aws-marketplace-free-trial
+sidebar_label: "AWS Marketplace (Free Trial)"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-aws-marketplace-free-trial/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Subscribe to a Free Trial on AWS Marketplace
 
-This guide provides a step-by-step walkthrough of the subscription process. 
+This guide provides a step-by-step walkthrough of the subscription process.
 
 ## Before you start\{#before-you-start}
 
@@ -46,17 +44,17 @@ Visit [AWS Marketplace](https://aws.amazon.com/marketplace) and start subscribin
 
 1. Search for **Zilliz Cloud** in the search box, then click **Milvus Serving Cluster, Zilliz Cloud (Pay-as-you-go)**.
 
-    Or you can directly visit [this page](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio?trk=8d276e92-b310-40ce-908f-23a198ca7ffc&sc_channel=el&source=zilliz). 
+    Or you can directly visit [this page](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio?trk=8d276e92-b310-40ce-908f-23a198ca7ffc&sc_channel=el&source=zilliz).
 
     ![CGffbQ9Jro826Rxupwvc42Vmn1c](https://zdoc-images.s3.us-west-2.amazonaws.com/cgffbq9jro826rxupwvc42vmn1c.png "CGffbQ9Jro826Rxupwvc42Vmn1c")
 
-1. Click **Try for free**. 
+1. Click **Try for free**.
 
     This option is a 30-day free trial offered by AWS. Once the free trial ends, you need to [upgrade the subscription](./subscribe-on-aws-marketplace) to continue using Zilliz Cloud.
 
     ![KCGqbey5monHEdxTouNcJkIVneg](https://zdoc-images.s3.us-west-2.amazonaws.com/kcgqbey5monhedxtouncjkivneg.png "KCGqbey5monHEdxTouNcJkIVneg")
 
-1. Scroll down the page and click **Subscribe**. 
+1. Scroll down the page and click **Subscribe**.
 
     ![PllVbyXrMo9ydWxOG2DcjHkZnGf](https://zdoc-images.s3.us-west-2.amazonaws.com/pllvbyxrmo9ydwxog2dcjhkzngf.png "PllVbyXrMo9ydWxOG2DcjHkZnGf")
 
@@ -114,7 +112,7 @@ For more advanced features, you can upgrade to a paid AWS subscription anytime. 
 
 For detailed step-by-step guide, see [Subscribe to a Public Offer on AWS Marketplace](./subscribe-on-aws-marketplace).
 
-You can check if the upgrade is successful by navigating to the **Payment Method** card on the **Billing Overview** page. If the `Free Trial` tag next to AWS Marketplace Subscription disappears, the upgrade is successful. 
+You can check if the upgrade is successful by navigating to the **Payment Method** card on the **Billing Overview** page. If the `Free Trial` tag next to AWS Marketplace Subscription disappears, the upgrade is successful.
 
 ## Cancel free trial subscription\{#cancel-free-trial-subscription}
 
@@ -154,7 +152,7 @@ Yes. AWS Marketplace sends email notifications before your free trial expires. T
 
 There could be several reasons.
 
-- **Insufficient permissions** 
+- **Insufficient permissions**
 
     This can happen when you do not have sufficient privileges. You will see an **"Insufficient Permissions"** tag next to the unavailable organization.
 
@@ -185,4 +183,3 @@ There could be several reasons.
     - [Create a new organization](./organization-settings#create-an-organization).
 
     - Ask other users to [invite](./manage-platform-users#invite-organization-members) you to their organizations and grant you the role of an Organization Owner.
-

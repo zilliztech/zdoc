@@ -1,17 +1,18 @@
 ---
 title: "Cost Optimization | Cloud"
 slug: /cost-optimization
-sidebar_label: "Cost Optimization"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "As data scales and query volumes rise, cost control becomes critical. This guide systematically outlines cost optimization strategies for Zilliz Cloud across five dimensions deployment selection, index tuning, elastic scaling, discounts, and billing analysis. | Cloud"
 type: origin
-token: MYHwwhKtri4MMJku6BbcMjF4n1d
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-cost-optimization
+sidebar_label: "Cost Optimization"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cost-optimization/source.md"
 
 ---
 
@@ -142,7 +143,7 @@ The `build_level` parameter cannot be modified once set. Changing it requires dr
 
 ### Search level: performance vs. cost\{#search-level-performance-vs-cost}
 
-The [`level`](./tune-recall-rate)[ parameter](./tune-recall-rate) (1–10) controls search precision. 
+The [`level`](./tune-recall-rate)[ parameter](./tune-recall-rate) (1–10) controls search precision.
 
 - **Level 1–3:** Ideal for most scenarios (90–95% recall).
 
@@ -447,7 +448,7 @@ curl --request POST \
 
 ### Select appropriate TopK\{#select-appropriate-topk}
 
-[TopK](./single-vector-search) directly affects compute and network overhead. 
+[TopK](./single-vector-search) directly affects compute and network overhead.
 
 | TopK | Relative Latency | Relative RU Cost (Serverless) | Typical Use Case |
 | --- | --- | --- | --- |

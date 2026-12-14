@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "cost-optimization",
+  "master_sha": "6895a03a846c4add8049cd425a5fabfc2e04740a",
+  "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+  "channel": null,
+  "source_sha256": "33af35cb733cebab4584cab8a6c20e417be09ef3c5f32d5a15c890adf334feee",
+  "shared_config_sha256": "f702bd51d11258711b47cb24954b55a014c46a6ba1da2e1259a3afdc09b0d265",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/management/cost-management/cost-optimization.md",
+      "sha256": "018d4aebc46edcdbc21cf52e4da17e4a57219f22fda832ca2e29902191b504c2",
+      "channels": {
+        "current_sha256": "5ead7b5e140ee60b8fe74d149e6d3eb72bc6ec8dec47c0fc14d1d045d1da3fbe",
+        "next_sha256": "5ead7b5e140ee60b8fe74d149e6d3eb72bc6ec8dec47c0fc14d1d045d1da3fbe"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "MYHwwhKtri4MMJku6BbcMjF4n1d"
+}

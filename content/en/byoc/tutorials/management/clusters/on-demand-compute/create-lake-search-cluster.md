@@ -36,7 +36,7 @@ A Lake-Search provides compute resources for Search in Lake-Search and query wor
 
 Before you create a Lake-Search cluster, ensure that:
 
-- You are a **Project Admin** in the target project. For details about the roles and permissions, see [Manage Platform Roles](./manage-platform-roles#predefined-project-roles).
+- You are a **Project Admin** in the target project. For details about the roles and permissions, see [Manage Platform Roles](/docs/byoc/manage-platform-roles).
 
 - You have the project ID where the Lake-Search will be created.
 

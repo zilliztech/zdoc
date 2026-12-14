@@ -1,23 +1,22 @@
 ---
 title: "Subscribe to a Private Offer on AWS Marketplace | BYOC"
 slug: /subscribe-on-aws-marketplace-private-offer
-sidebar_label: "AWS Marketplace (Private Offer)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A private offer on AWS Marketplace is a custom purchasing option created for your organization by Zilliz. Unlike a public offer, which uses the standard pricing and terms shown on the AWS Marketplace product page, a private offer can include negotiated pricing, custom contract terms, a specific contract duration, and a defined payment schedule. | BYOC"
 type: origin
-token: QGVxwmnGTidbjtk1LcYcEfqbnOe
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-subscribe-on-aws-marketplace-private-offer
+sidebar_label: "AWS Marketplace (Private Offer)"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-aws-marketplace-private-offer/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Subscribe to a Private Offer on AWS Marketplace
@@ -52,7 +51,7 @@ You can follow the detailed step-by-step guide below to subscribe to a Private O
 
 1.  Contact your Zilliz account executive for the private offer.
 
-    While [contacting your Zilliz account executive](https://zilliz.com/contact-sales), you need to provide your AWS account ID to receive the private offer. 
+    While [contacting your Zilliz account executive](https://zilliz.com/contact-sales), you need to provide your AWS account ID to receive the private offer.
 
 1. Check your email inbox.
 
@@ -165,7 +164,7 @@ You can follow the detailed step-by-step guide below to subscribe to a Private O
     <Admonition type="info" title="Note">
 
     Do **not** click "Set up your account" at this point. Please wait until the request is complete.
-    
+
     If you click it before the request is complete, you may see "No organization available" when linking the offer to a Zilliz Cloud organization. This happens because the previous private offer has not been unlinked yet.
 
     </Admonition>
@@ -212,7 +211,7 @@ Similar to [private offer renewal](./subscribe-on-aws-marketplace-private-offer#
 
 ## Cancel private offer subscription\{#cancel-private-offer-subscription}
 
-You can cancel your private offer subscription from AWS Marketplace. 
+You can cancel your private offer subscription from AWS Marketplace.
 
 <Admonition type="info" title="Note">
 
@@ -246,7 +245,7 @@ If your private offer expires and is not renewed, your AWS Marketplace subscript
 
 There could be several reasons.
 
-- **Insufficient permissions** 
+- **Insufficient permissions**
 
     This can happen when you do not have sufficient privileges. You will see an **"Insufficient Permissions"** tag next to the unavailable organization.
 
@@ -277,4 +276,3 @@ There could be several reasons.
     - [Create a new organization](./organization-settings#create-an-organization).
 
     - Ask other users to [invite](./manage-platform-users#invite-organization-members) you to their organizations and grant you the role of an Organization Owner.
-

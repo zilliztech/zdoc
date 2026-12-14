@@ -136,15 +136,15 @@ The output will be similar to the following:
 }
 ```
 
-In the [Jobs](./job-center) list, you will first see the original backup job. Once it completes, additional jobs appear for copying the backup file to each selected region, with one record per region.
+In the [Jobs](/docs/job-center) list, you will first see the original backup job. Once it completes, additional jobs appear for copying the backup file to each selected region, with one record per region.
 
 ## Billing implications\{#billing-implications}
 
 When you choose cross-region backup, two types of charges may apply:
 
-- **Storage cost:** Based on the region where the copied backup file is stored. To understand how storage cost is calculated, see [Storage Cost](./storage-cost).
+- **Storage cost:** Based on the region where the copied backup file is stored. To understand how storage cost is calculated, see [Storage Cost](/docs/storage-cost).
 
-- **Data transfer cost:** Based on the traffic between the source region and the target regions. To understand how storage cost is calculated, see [Data Transfer Cost](./data-transfer-cost).
+- **Data transfer cost:** Based on the traffic between the source region and the target regions. To understand how storage cost is calculated, see [Data Transfer Cost](/docs/data-transfer-cost).
 
 For detailed rates, see [Pricing Guide](https://zilliz.com/pricing/pricing-guide).
 

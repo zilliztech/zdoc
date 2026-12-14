@@ -1,25 +1,23 @@
 ---
 title: "Manage Organization Settings | BYOC"
 slug: /organization-settings
-sidebar_label: "Organization Settings"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "If you are an Organization Owner, you have the privileges to manage the organization settings. | BYOC"
 type: origin
-token: AAqUwQW3qia3akkjfDNc0kwanlh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-organization-settings
+sidebar_label: "Organization Settings"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/organization-settings/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Manage Organization Settings
@@ -30,7 +28,7 @@ This guide will walk you through the steps of managing organization settings.
 
 ## View organizations\{#view-organizations}
 
-Once you sign up for Zilliz Cloud, a default organization will be created for you. While you cannot create new organizations, you can join other user's organizations by invitation. 
+Once you sign up for Zilliz Cloud, a default organization will be created for you. While you cannot create new organizations, you can join other user's organizations by invitation.
 
 After logging into the [Zilliz Cloud console](https://cloud.zilliz.com/login), you'll land on the page listing the organizations you're part of. You can check out and enter these organizations.
 
@@ -60,6 +58,8 @@ If you need multiple organizations, please [submit a support ticket](http://supp
 
 To rename an organization, you must be an [Organization Owner](./manage-platform-roles#predefined-organization-roles).
 
+
+
     ![edit-organization-name-byoc](https://zdoc-images.s3.us-west-2.amazonaws.com/edit-organization-name-byoc.png "edit-organization-name-byoc")
 
     <Procedures>
@@ -72,11 +72,14 @@ To rename an organization, you must be an [Organization Owner](./manage-platform
 
     </Procedures>
 
+
 ## Manage timezone\{#manage-timezone}
 
 The system time zone is set to where your first login occurs and applies to all time strings displayed on Zilliz Cloud.
 
 To view the current time zone, you can either be an Organization Owner or an Organization Member. For details on roles in an organization, refer to [Manage Platform Roles](./manage-platform-roles).
+
+
 
 ![byoc-timezone-settings](https://zdoc-images.s3.us-west-2.amazonaws.com/byoc-timezone-settings.png "byoc-timezone-settings")
 
@@ -89,6 +92,7 @@ To view the current time zone, you can either be an Organization Owner or an Org
 1. Select your preferred system time zone and click **Save**.
 
 </Procedures>
+
 
 To modify the system time zone, you must be an [Organization Owner](./manage-platform-roles#predefined-organization-roles). Click **Edit** to open the **Time Zone Settings** dialog box, and select a time zone from the drop-down list. You can also enter the name of a time zone to quickly filter the desired time zone.
 
@@ -140,11 +144,13 @@ Before you start, make sure the following conditions are met:
 
 - All clusters in the current organization are [deleted](./manage-cluster).
 
+
 - You are granted the [Organization Owner](./manage-platform-roles#predefined-organization-roles) role in the target organization.
 
 - All remaining advance pay funds need to be refunded.
 
-To delete an organization: 
+
+To delete an organization:
 
 <Procedures>
 
@@ -168,7 +174,10 @@ The action of deleting an organization cannot be undone. Please take extra cauti
 
 </Admonition>
 
+
+
 ![byoc-delete-organization](https://zdoc-images.s3.us-west-2.amazonaws.com/byoc-delete-organization.png "byoc-delete-organization")
+
 
 <Procedures>
 
@@ -177,4 +186,3 @@ The action of deleting an organization cannot be undone. Please take extra cauti
 1. Click **Delete Organization**.
 
 </Procedures>
-
