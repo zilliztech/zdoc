@@ -2936,79 +2936,79 @@
       "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace.md": {
-      "sourceHash": "065ba665f696adc2550d8728e705005f4f21923ba15e2169851f3918f11a0332",
+      "sourceHash": "17005c7b54bfd94d5c0930e4951e1c4630d02b8ca204558fed91b6666c2a5d7d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace.md",
-      "translatedAt": "2026-12-06T12:45:29.375Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace.md": {
-      "sourceHash": "a440cf898b9ce7539f690efd710fd9418e41b0d1a5f113293205a5e49bcd71d7",
+      "sourceHash": "307feb6eda633bf6727e20b26e05f23b58cd30b3e0cbf0e02e86b7df33803873",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace.md",
-      "translatedAt": "2026-12-06T12:45:29.375Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/advance-pay.md": {
-      "sourceHash": "0f89a4773a325d377931fc1fa770aab2aee1ffd66f374e69ba724977d035eebe",
+      "sourceHash": "5a5afd3b52cffeba3a03cfb119adcac1b03fc8e091800e7a3913cebbce99c3d1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/advance-pay.md",
-      "translatedAt": "2026-12-09T13:17:07.701Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/credits.md": {
-      "sourceHash": "adc27ac3feadf24f928e9445d619dc0368e1ab6b6dcbb86ea2044cc641998653",
+      "sourceHash": "1e8e60a37d67416c6a3dbac1ea8ed21f48f4a6e47b56c2723bae9f7c5ca77859",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/credits.md",
-      "translatedAt": "2026-12-05T03:44:14.048Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md": {
-      "sourceHash": "58cde2905a234fc0be6fdb5ec6815bfad565983aba8f9f0fac1c3314043d6905",
+      "sourceHash": "376cdc37e351fe8f8cd25146756e079a1345d6e0d1ff5ff5d40d609b7b097d02",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
-      "translatedAt": "2026-09-19T14:19:41.492Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial.md": {
-      "sourceHash": "e50a3195c7fe27d6d187093590ff242c00a4ac456d7334c04ac6f5ba3f622336",
+      "sourceHash": "c06952219e31641888ef8769b2dcbcc4f838ff7b81bd9ecb0e5060a8bdc1f822",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial.md",
-      "translatedAt": "2026-11-30T16:11:44.009Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md": {
-      "sourceHash": "70b595b9b7460f4f45d31336686f21bcfae600fc62da0d9da94e563786d4d5cf",
+      "sourceHash": "1644427afc8394209c14e23e891bd0fd30c308f3d75bdc1267de56392c3cc38b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md",
-      "translatedAt": "2026-09-19T14:20:52.976Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace.md": {
-      "sourceHash": "81d70e74c0f5d89391781735d051a47ea34d01c91259f81f93e0ce8960cd5564",
+      "sourceHash": "b1a7a2622122410af6bb4e9ead89e85019d4954329708e42efd93000e94424b9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace.md",
-      "translatedAt": "2026-11-30T16:28:01.715Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md": {
-      "sourceHash": "e982889f049d6b4f47d29970f63f742e18419846f20270e1a9d62b911528da27",
+      "sourceHash": "c5e82a4b0e596c48c62ff14bd4dea8010bb7c9b6ee200c5794327ccb410fa39c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace.md",
-      "translatedAt": "2026-10-28T02:47:20.007Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer.md": {
-      "sourceHash": "2e216ec8ac136a606cc6ec5d8a5369915419a49174bcb02a1da0702c3fe1bdc4",
+      "sourceHash": "7d145f76e192d04ba82bba40f39834a150217c9c1f7702fb09880476c96a948b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer.md",
-      "translatedAt": "2026-09-19T14:20:52.976Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace.md": {
-      "sourceHash": "62eea06de2cc73ee73b14ab1f708c7ce4702145ca68e5fc15675d9e868b7862e",
+      "sourceHash": "45eff8810173fcddbf02dc9ed3fd01ff5cd48f6a8d31af88f5e0db1268934e23",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace.md",
-      "translatedAt": "2026-10-28T02:47:20.007Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md": {
-      "sourceHash": "ad3660efa608adacb96d06552062aefa4daa07708c64614c1a51ef3c7ca64a6c",
+      "sourceHash": "82d7bc4724ef3dc1bc0d8afa6f89d9d6c7574608abc63ee2db34f387ebb6e47a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card.md",
-      "translatedAt": "2026-12-09T13:17:07.701Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/update-billing-profile.md": {
-      "sourceHash": "70ae7b3456a3db8144f72ba53494c1ec618ddce9736f9a16c901734ea2ab5019",
+      "sourceHash": "4849f73cf4ee751750a8ff258ba857355fbf7906e18622d75dcc9188b0ebddec",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/update-billing-profile.md",
-      "translatedAt": "2026-12-08T11:44:15.616Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/update-payment-method.md": {
-      "sourceHash": "334223364dce8c76759b9bdc485b69a422f285af8274290555bb950a1e8142f4",
+      "sourceHash": "9f8e37127ab66a0879c43e093eb969c79838571c5378cb3568f93a1cccedef4e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/update-payment-method.md",
-      "translatedAt": "2026-09-19T14:20:52.976Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/billing-management/view-invoice.md": {
-      "sourceHash": "a1d62517e5ff885c3af8ed23532f9b33b00c67c5669cc16a54442201f8db78bc",
+      "sourceHash": "07fbbcd21708d8c38c4f7be9e52c2e840a517a2e0dee999a0f40f65ef63b2895",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/view-invoice.md",
-      "translatedAt": "2026-11-03T02:45:36.946Z"
+      "translatedAt": "2026-12-14T19:21:06.287Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md": {
       "sourceHash": "017ddc105d4c9a32e258177a1f92cef5d3a78ddb0747f7ccc9730825065756f2",

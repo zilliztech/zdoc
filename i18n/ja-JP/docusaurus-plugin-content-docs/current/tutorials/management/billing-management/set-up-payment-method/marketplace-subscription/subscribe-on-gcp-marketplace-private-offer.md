@@ -1,76 +1,75 @@
 ---
-title: "Google Cloud Marketplace でプライベートオファーに登録する | Cloud"
+title: "Google Cloud Marketplace のプライベートオファーをサブスクライブする | Cloud"
 slug: /subscribe-on-gcp-marketplace-private-offer
-sidebar_label: "Google Cloud Marketplace（プライベートオファー）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "Google Cloud Marketplace のプライベートオファーは、Zilliz がお客様の組織向けに作成するカスタム購入オプションです。Google Cloud Marketplace の製品ページに記載された標準価格・条件が適用されるパブリックオファーとは異なり、プライベートオファーでは交渉済みの価格、カスタム契約条件、特定の契約期間、指定した支払いスケジュールを含めることができます。 | Cloud"
+description: "Google Cloud Marketplace のプライベートオファーは、Zilliz が組織向けに作成するカスタム購入オプションです。Google Cloud Marketplace の製品ページに表示される標準の料金と条件を使用するパブリックオファーとは異なり、プライベートオファーには、交渉済みの料金、カスタム契約条件、特定の契約期間、定義済みの支払いスケジュールを含めることができます。 | Cloud"
 type: origin
-token: Fd8EwsD0JiIt98kmps4c5wGlnrh
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-subscribe-on-gcp-marketplace-private-offer
+sidebar_label: "Google Cloud Marketplace（プライベートオファー）"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-gcp-marketplace-private-offer/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
-# Google Cloud Marketplace でプライベートオファーに登録する
+# Google Cloud Marketplace のプライベートオファーをサブスクライブする
 
-Google Cloud Marketplace のプライベートオファーは、Zilliz がお客様の組織向けに作成するカスタム購入オプションです。Google Cloud Marketplace の製品ページに記載された標準価格・条件が適用されるパブリックオファーとは異なり、プライベートオファーでは交渉済みの価格、カスタム契約条件、特定の契約期間、指定した支払いスケジュールを含めることができます。
+Google Cloud Marketplace のプライベートオファーは、Zilliz が組織向けに作成するカスタム購入オプションです。Google Cloud Marketplace の製品ページに表示される標準の料金と条件を使用するパブリックオファーとは異なり、プライベートオファーには、交渉済みの料金、カスタム契約条件、特定の契約期間、定義済みの支払いスケジュールを含めることができます。
 
-Zilliz Cloud のプライベートオファーをご希望の場合は、[Zilliz のアカウントエグゼクティブにお問い合わせください](https://zilliz.com/contact-sales)。その際、オファーを受け取るための Google Cloud 請求先アカウント ID とメールアドレス、想定される契約期間、利用要件、および組織で必要な調達・請求関連の要件をお伝えください。
+Zilliz Cloud のプライベートオファーが必要な場合は、[Zilliz アカウントエグゼクティブに問い合わせてください](https://zilliz.com/contact-sales)。オファーを受け取る Google Cloud 請求先アカウント ID とメールアドレス、想定される契約期間、使用量要件、組織で含める必要がある調達または請求に関する要件を提供してください。
 
-このガイドでは、Google Cloud Marketplace で Zilliz Cloud のプライベートオファーを承諾し、Zilliz Cloud 組織にリンクする手順を説明します。
+このガイドでは、Google Cloud Marketplace で Zilliz Cloud のプライベートオファーを受け入れ、Zilliz Cloud 組織にリンクする方法について説明します。
 
 ## 事前準備\{#before-you-start}
 
-プライベートオファーを承諾する前に、以下の条件を満たしていることを確認してください。
+プライベートオファーを受け入れる前に、以下を確認してください。
 
-- 有料の Google Cloud 請求先アカウントを保有していること。無料トライアルの Google Cloud 請求先アカウントは使用できません。
+- 有料の Google Cloud 請求先アカウントを所有していること。Google Cloud の無料トライアル請求先アカウントは使用できません。
 
-- Cloud 請求先アカウントに対して、次のいずれかの必要な権限を持っていること。
+- Cloud 請求先アカウントで、次のいずれかの必要な権限を持っていること。
 
     - Billing Account Administrator（`roles/billing.admin`）
 
     - Billing Account User（`roles/billing.user`）および Consumer Procurement Order Administrator（`roles/consumerprocurement.orderAdmin`）
 
-    必要な権限がない場合は、Billing Administrator または Organization Administrator に、アクセス権の付与またはオファーの承諾を依頼してください。
+    必要な権限がない場合は、請求管理者または組織管理者にアクセス権の付与、またはオファーの受け入れを依頼してください。
 
-- Zilliz Cloud で Organization Owner または Organization Billing Admin であること。これらの権限は、Marketplace サブスクリプションを Zilliz Cloud 組織にリンクするために必要です。
+- Zilliz Cloud の Organization Owner または Organization Billing Admin であること。これらの権限は、Marketplace サブスクリプションを Zilliz Cloud 組織にリンクするために必要です。
 
-## プライベートオファーへの登録\{#subscribe-to-a-private-offer}
+## プライベートオファーをサブスクライブする\{#subscribe-to-a-private-offer}
 
-以下に登録プロセスの概要を示します。
+サブスクリプションのプロセスの概要は次のとおりです。
 
 ![YSY9wG2TNhNlvMbFCZ9cLrIDnDh](https://zdoc-images.s3.us-west-2.amazonaws.com/YSY9wG2TNhNlvMbFCZ9cLrIDnDh.png)
 
-以下の詳細な手順に従って、Google Cloud Marketplace でプライベートオファーに登録してください。
+以下の詳細なステップバイステップガイドに従って、Google Cloud Marketplace のプライベートオファーをサブスクライブできます。
 
 <Procedures>
 
-1. プライベートオファーについて Zilliz のアカウントエグゼクティブに連絡します。
+1. プライベートオファーについて Zilliz アカウントエグゼクティブに問い合わせます。
 
-    [Zilliz のアカウントエグゼクティブに連絡する](https://zilliz.com/contact-sales)際は、[Google Cloud 請求先アカウント ID](https://docs.cloud.google.com/billing/docs/how-to/find-billing-account-id)とプライベートオファーの受取先メールアドレスをお伝えください。
+    [Zilliz アカウントエグゼクティブに問い合わせる](https://zilliz.com/contact-sales)際には、オファー受け取り用の [Google Cloud 請求先アカウント ID](https://docs.cloud.google.com/billing/docs/how-to/find-billing-account-id) とメールアドレスを提供する必要があります。
 
 1. メールの受信トレイを確認します。
 
-    件名が **New Private Offer from Zilliz** となっている Google Cloud Marketplace からのメールを探し、メール内の **Review Offer** ボタンをクリックします。
+    件名が **New Private Offer from Zilliz** の Google Cloud Marketplace からのメールを探します。メール内の **Review Offer** ボタンをクリックします。
 
     ![Oawqwr3rDheYWibpPwQclqh0n3d](https://zdoc-images.s3.us-west-2.amazonaws.com/Oawqwr3rDheYWibpPwQclqh0n3d.png)
 
     <Admonition type="info" title="Note">
 
-    オファーは有効期限内に承諾する必要があります。有効期限が切れている場合は、アカウントエグゼクティブにお問い合わせください。
+    オファーの有効期限が切れる前に、オファーを受け入れる必要があります。オファーの有効期限が切れている場合は、アカウントエグゼクティブに問い合わせてください。
 
     </Admonition>
 
-1. オファーの詳細を確認し、承諾します。
+1. オファーの詳細を確認し、オファーを受け入れます。
 
     ![NGJ1w2fVKh9ED1bMqK4cuzq2n5w](https://zdoc-images.s3.us-west-2.amazonaws.com/NGJ1w2fVKh9ED1bMqK4cuzq2n5w.png)
 
@@ -78,11 +77,11 @@ Zilliz Cloud のプライベートオファーをご希望の場合は、[Zilliz
 
     オファーの購入が完了すると、**Accepted! Now sign up with Zilliz** というタイトルのダイアログボックスがページに表示されます。
 
-    **Sign up** をクリックすると、Zilliz Cloud にリダイレクトされます。
+    **Sign up** をクリックします。Zilliz Cloud にリダイレクトされます。
 
     <Admonition type="info" title="Note">
 
-    この手順は必須です。完了しないと、プライベートオファーのサブスクリプションが Zilliz Cloud 組織にリンクされません。
+    このステップを完了する必要があります。完了しない場合、プライベートオファーのサブスクリプションはどの Zilliz Cloud 組織にもリンクされません。
 
     </Admonition>
 
@@ -96,45 +95,45 @@ Zilliz Cloud のプライベートオファーをご希望の場合は、[Zilliz
 
     1. Marketplace サブスクリプションにリンクする Zilliz Cloud 組織を選択します。
 
-        選択できる組織がない場合やご不明な点がある場合は、[Zilliz サポート](http://support.zilliz.com)にお問い合わせください。
+        選択できる組織がない場合、または質問がある場合は、[Zilliz サポート](http://support.zilliz.com) に問い合わせてください。
 
         ![EGjCbIHRGoDylPxCNQdc4YT6nTd](https://zdoc-images.s3.us-west-2.amazonaws.com/egjcbihrgodylpxcnqdc4yt6ntd.png "EGjCbIHRGoDylPxCNQdc4YT6nTd")
 
-    1. 処理が完了すると、以下の確認ウィンドウが表示されます。
+    1. プロセスが完了すると、次の確認ウィンドウが表示されます。
 
         ![Hcy6bjddpoGiJfxszMBccAalnoe](https://zdoc-images.s3.us-west-2.amazonaws.com/hcy6bjddpogijfxszmbccaalnoe.png "Hcy6bjddpoGiJfxszMBccAalnoe")
 
-    1. Zilliz Cloud の **Billing** ページにある **Payment Method** セクションで、ID アイコンにカーソルを合わせるとサブスクリプションを確認できます。
+    1. Zilliz Cloud の **Billing** ページで **Payment Method** セクションを確認します。ID アイコンにカーソルを合わせると、サブスクリプションを確認できます。
 
         ![XoiTbm6HzoZMCMxCttVco12GnAn](https://zdoc-images.s3.us-west-2.amazonaws.com/xoitbm6hzozmcmxcttvco12gnan.png "XoiTbm6HzoZMCMxCttVco12GnAn")
 
 </Procedures>
 
-## プライベートオファーの更新\{#renew-your-private-offer}
+## プライベートオファーを更新する\{#renew-your-private-offer}
 
-プライベートオファーの有効期限が近づくと、Zilliz から更新用の新しいプライベートオファーリンクが送信されます。更新手続きについてご不明な点がある場合は、アカウントエグゼクティブにお問い合わせください。
+プライベートオファーの有効期限が近づくと、Zilliz から更新用の新しいプライベートオファーのリンクが送信されます。更新プロセスについて質問がある場合は、アカウントエグゼクティブに問い合わせてください。
 
 <Admonition type="info" title="Note">
 
-Google Cloud Marketplace では、更新は既存のプライベートオファー注文に対して行われます。更新が有効になると現在のプライベートオファーサブスクリプションから継続されるため、サブスクリプションを Zilliz Cloud 組織に再度リンクする必要はありません。
+Google Cloud Marketplace では、更新は既存のプライベートオファーの注文で処理されます。更新が有効になると、現在のプライベートオファーのサブスクリプションから継続されるため、サブスクリプションを Zilliz Cloud 組織に再度リンクする必要はありません。
 
 </Admonition>
 
-以下に更新プロセスの概要を示します。
+更新プロセスの概要は次のとおりです。
 
 ![CbdUwGifPh2rvFbk0F4c1OVFnxh](https://zdoc-images.s3.us-west-2.amazonaws.com/CbdUwGifPh2rvFbk0F4c1OVFnxh.png)
 
-以下の詳細な手順に従って、Google Cloud Marketplace でプライベートオファーに登録してください。
+以下の詳細なステップバイステップガイドに従って、Google Cloud Marketplace のプライベートオファーをサブスクライブできます。
 
 <Procedures>
 
 1. メールの受信トレイを確認します。
 
-    1. 件名が **New Private Offer from Zilliz** となっている Google Cloud Marketplace からのメールを探し、メール内の **Review Offer** ボタンをクリックします。
+    1. 件名が **New Private Offer from Zilliz** の Google Cloud Marketplace からのメールを探します。メール内の **Review Offer** ボタンをクリックします。
 
         ![DYogwUgizhEYNnbIks9cqZVcn1f](https://zdoc-images.s3.us-west-2.amazonaws.com/DYogwUgizhEYNnbIks9cqZVcn1f.png)
 
-1. オファーの詳細を確認し、承諾します。
+1. オファーの詳細を確認し、オファーを受け入れます。
 
     ![Y6cAwGfu0hBF5obUyWScaR63njf](https://zdoc-images.s3.us-west-2.amazonaws.com/Y6cAwGfu0hBF5obUyWScaR63njf.png)
 
@@ -144,29 +143,29 @@ Google Cloud Marketplace では、更新は既存のプライベートオファ�
 
     ![O7r8wYN4lhED5qbVkrScNkpAned](https://zdoc-images.s3.us-west-2.amazonaws.com/O7r8wYN4lhED5qbVkrScNkpAned.png)
 
-1. 更新内容を確認します。
+1. 更新を確認します。
 
-    1. [Google Cloud Orders](https://console.cloud.google.com/marketplace/orders) ページに移動し、請求先アカウントを選択してから注文 ID をクリックして詳細を表示します。
+    1. [Google Cloud Orders](https://console.cloud.google.com/marketplace/orders) ページに移動できます。請求先アカウントを選択し、注文 ID をクリックして詳細を表示します。
 
         ![A3piwyJD6hz3qwbzry0cAYSunRc](https://zdoc-images.s3.us-west-2.amazonaws.com/A3piwyJD6hz3qwbzry0cAYSunRc.png)
 
-    1. **Key Events** セクションで、既存の注文が正常に変更され、プライベートオファーが新しい契約終了日で更新されたことを確認できます。
+    1. **Key Events** セクションで、既存の注文が正常に修正され、プライベートオファーが新しい契約終了日で更新されたことを確認できます。
 
         ![SlGfwioVMhP8uqbFi0ucDEMOnmd](https://zdoc-images.s3.us-west-2.amazonaws.com/SlGfwioVMhP8uqbFi0ucDEMOnmd.png)
 
 </Procedures>
 
-## パブリックオファーからプライベートオファーへの切り替え\{#switch-from-a-public-offer-to-a-private-offer}
+## パブリックオファーからプライベートオファーに切り替える\{#switch-from-a-public-offer-to-a-private-offer}
 
-[プライベートオファーの更新](./subscribe-on-gcp-marketplace-private-offer#renew-your-private-offer)と同様に、パブリックオファーからプライベートオファーへ切り替えるには、新しいプライベートオファーを承諾する必要があります。承諾後、新しいプライベートオファーが以前のパブリックオファーを自動的に置き換えます。なお、新しいオファーを Zilliz Cloud 組織に再度リンクする必要があります。
+[プライベートオファーの更新](./subscribe-on-gcp-marketplace-private-offer#renew-your-private-offer)と同様に、パブリックオファーからプライベートオファーに切り替えるには、新しいプライベートオファーを受け入れる必要があります。受け入れると、新しいプライベートオファーが以前のパブリックオファーを自動的に置き換えます。新しいオファーは引き続き Zilliz Cloud 組織に再度リンクする必要があります。
 
 ## プライベートオファーのサブスクリプションをキャンセルする\{#cancel-private-offer-subscription}
 
-プライベートオファーのサブスクリプションは、Google Cloud Marketplace からキャンセルできます。
+Google Cloud Marketplace からプライベートオファーのサブスクリプションをキャンセルできます。
 
 <Admonition type="info" title="Note">
 
-サブスクリプションをキャンセルすると、組織は高度な Zilliz Cloud 機能にアクセスできなくなります。組織に残りのクレジットがない場合、またはすべてのクレジットが期限切れの場合、組織は直ちに凍結されます。
+サブスクリプションをキャンセルすると、組織は Zilliz Cloud の高度な機能にアクセスできなくなります。組織に残りのクレジットがない場合、またはすべてのクレジットの有効期限が切れている場合、組織は直ちに凍結されます。
 
 </Admonition>
 
@@ -176,33 +175,33 @@ Google Cloud Marketplace では、更新は既存のプライベートオファ�
 
 1. 該当する **Cloud Billing account** を選択します。
 
-1. プライベートオファーの注文を探します。
+1. プライベートオファーの注文を見つけます。
 
-1. **Actions** で **Contact support** をクリックします。Zilliz Cloud サポートポータルにリダイレクトされるので、有効なプライベートオファー注文のキャンセルを依頼するチケットを作成します。
+1. **Actions** で **Contact support** をクリックします。Zilliz Cloud サポートポータルにリダイレクトされます。アクティブなプライベートオファーの注文のキャンセルをリクエストするチケットを作成します。
 
-    アカウントエグゼクティブに連絡してキャンセルを依頼することもできます。
+    アカウントエグゼクティブに問い合わせてキャンセルを依頼することもできます。
 
-1. Zilliz がキャンセルリクエストを処理した後、Cloud Marketplace で注文をキャンセルできる旨の通知が Google Cloud に届きます。
+1. Zilliz がキャンセルリクエストを処理すると、Cloud Marketplace で注文をキャンセルできるという通知が Google Cloud から届きます。
 
 </Procedures>
 
-詳細については、[Manage your accepted offers](https://docs.cloud.google.com/marketplace/docs/offers/manage-accepted-offer) を参照してください。
+詳細については、[受け入れ済みのオファーを管理する](https://docs.cloud.google.com/marketplace/docs/offers/manage-accepted-offer) を参照してください。
 
 ## FAQ\{#faq}
 
 **プライベートオファーの有効期限が切れ、更新されなかった場合はどうなりますか？**
 
-プライベートオファーが更新されずに有効期限を迎えた場合、Google Cloud Marketplace のサブスクリプションからプライベートオファーの条件が失われます。Zilliz Cloud 組織に有効な支払い方法や残りのクレジットがない場合、高度な機能へのアクセスが無効になり、組織は凍結されます。
+プライベートオファーの有効期限が切れ、更新されない場合、Google Cloud Marketplace のサブスクリプションはプライベートオファーの条件を失います。Zilliz Cloud 組織で有効な支払い方法または残りのクレジットがない場合、高度な機能へのアクセスが無効になり、組織は凍結されます。
 
-**プライベートオファーを承諾したものの、Zilliz Cloud での Sign up を完了しなかった場合はどうなりますか？**
+**プライベートオファーを受け入れたものの、Zilliz Cloud へのサインアップを完了しなかった場合はどうなりますか？**
 
-プライベートオファーを承諾しても **Sign up with Zilliz Cloud** を完了しなかった場合、Marketplace サブスクリプションは作成されますが、どの Zilliz Cloud 組織にもリンクされません。その結果、組織はプライベートオファーを支払い方法として使用できません。
+プライベートオファーを受け入れたものの、**Sign up with Zilliz Cloud** を完了しなかった場合、Marketplace サブスクリプションは作成されますが、どの Zilliz Cloud 組織にもリンクされません。その結果、組織はプライベートオファーを支払い方法として使用できません。
 
-セットアップを完了するには、次の手順を実行します。
+セットアップを完了するには、次の操作を行います。
 
 <Procedures>
 
-1. **Google Cloud Marketplace > Your orders** に移動し、Zilliz Cloud の注文を見つけて製品名をクリックします。
+1. **Google Cloud Marketplace > Your orders** に移動し、Zilliz Cloud の注文を見つけます。製品名をクリックします。
 
     ![YgzQwi6xDh8eVFbgOSLcNElVnNh](https://zdoc-images.s3.us-west-2.amazonaws.com/YgzQwi6xDh8eVFbgOSLcNElVnNh.png)
 
@@ -216,38 +215,38 @@ Google Cloud Marketplace では、更新は既存のプライベートオファ�
 
 </Procedures>
 
-**Marketplace サブスクリプションを Zilliz Cloud にリンクする際に、利用可能な組織がない場合はどうすればよいですか？**
+**Marketplace サブスクリプションを Zilliz Cloud にリンクする際に、選択可能な組織がない場合はどうすればよいですか？**
 
-いくつかの原因が考えられます。
+考えられる理由はいくつかあります。
 
-- **権限不足**
+- **権限が不足している**
 
-    十分な権限がない場合に発生します。利用できない組織の横に **"Insufficient Permissions"** タグが表示されます。
+    これは、十分な権限がない場合に発生することがあります。選択できない組織の横に **"Insufficient Permissions"** タグが表示されます。
 
     ![insufficient-permission-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/insufficient-permission-subscription.png "insufficient-permission-subscription")
 
-    組織を Marketplace サブスクリプションにリンクするには、**Organization Owner** または **Organization Billing Admin** である必要があります。Organization Member のみの場合は必要な権限がないため、組織のオーナーに連絡して対応を依頼してください。
+    組織を Marketplace サブスクリプションにリンクするには、**Organization Owner** または **Organization Billing Admin** である必要があります。ただし、Organization Member にすぎない場合は、必要な権限がありません。組織の所有者に問い合わせて支援を求めてください。
 
 - **すべての組織がすでに Marketplace サブスクリプションに正常にリンクされている**
 
-    すべての組織がすでに Marketplace サブスクリプションに正常にリンクされている場合に発生します。利用できない組織の横に **"Marketplace Linked"** タグが表示されます。
+    これは、すべての組織がすでに Marketplace サブスクリプションにリンクされている場合に発生することがあります。選択できない組織の横に **"Marketplace Linked"** タグが表示されます。
 
     ![marketplace-already-linked-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/marketplace-already-linked-subscription.png "marketplace-already-linked-subscription")
 
-    この場合は、以下の対応を行ってください。
+    この場合、
 
-    - 既存の Marketplace サブスクリプションを更新する必要がある場合は、まず組織の現在のサブスクリプションのリンクを解除してから、新しいサブスクリプションを設定してください。
+    - 既存の Marketplace サブスクリプションを更新する必要がある場合は、まず組織の現在のサブスクリプションのリンクを解除し、その後で新しいサブスクリプションを設定してください。
 
-    - 異なる Marketplace サブスクリプション用に複数の組織が必要な場合は、[組織を作成](./organization-settings#create-an-organization)できます。
+    - 異なる Marketplace サブスクリプション用に複数の組織が必要な場合は、[組織を作成する](./organization-settings#create-an-organization)ことができます。
 
-- **リストに組織が表示されない**
+- **リストに組織がない**
 
-    - アカウントが閉鎖された場合や、すべての組織から脱退した場合に発生します。UI は次のように表示されます。
+    - これは、アカウントが閉鎖されている場合、またはすべての組織から退出している場合に発生することがあります。UI は次のようになります。
 
     ![no-organization-during-subcription](https://zdoc-images.s3.us-west-2.amazonaws.com/no-organization-during-subcription.png "no-organization-during-subcription")
 
-    この場合は、以下のいずれかの操作を行えます。
+    この場合、次の操作を行えます。
 
-    - [新しい組織を作成](./organization-settings#create-an-organization)します。
+    - [新しい組織を作成する](./organization-settings#create-an-organization)。
 
-    - 他のユーザーに、そのユーザーの組織へ[招待](./manage-platform-users#invite-organization-members)してもらい、Organization Owner ロールを付与してもらうよう依頼します。
+    - 他のユーザーに依頼して、[招待](./manage-platform-users#invite-organization-members)してもらい、Organization Owner ロールを付与してもらいます。

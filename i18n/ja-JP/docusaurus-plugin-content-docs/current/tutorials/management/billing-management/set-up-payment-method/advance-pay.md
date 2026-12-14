@@ -1,26 +1,26 @@
 ---
 title: "Advance Pay | Cloud"
 slug: /advance-pay
-sidebar_label: "Advance Pay"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、クレジットカードの追加や AWS Marketplace でのサブスクリプションに代わる支払い方法として、前払い（銀行振込）に対応しています。 | Cloud"
 type: origin
-token: K8hFwmeBQiCSO4ktT9ScD9zMnua
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-advance-pay
+sidebar_label: "Advance Pay"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/advance-pay/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 
-
 # Advance Pay
 
-Zilliz Cloud は、クレジットカードの追加や AWS Marketplace でのサブスクリプションに代わる支払い方法として、前払い（銀行振込）に対応しています。 
+Zilliz Cloud は、クレジットカードの追加や AWS Marketplace でのサブスクリプションに代わる支払い方法として、前払い（銀行振込）に対応しています。
 
 <Admonition type="info" title="Note">
 
@@ -32,16 +32,19 @@ Zilliz Cloud は、クレジットカードの追加や AWS Marketplace での�
 
 現在、Advance Pay の残高に資金を追加するには、[お問い合わせ](https://zilliz.com/contact-sales)いただく必要があります。
 
-## Advance Pay 履歴を表示する\{#view-advance-pay-history}
+## Advance Pay の履歴を表示する\{#view-advance-pay-history}
 
-銀行振込の履歴を表示するには、上部のナビゲーションバーまたは左側のナビゲーションペインで Billing をクリックします。次に、Advance Pay セクションの History をクリックします。**Bank Transfer History** ページでは、振込を行った時刻、追加した資金の金額など、過去のすべての振込の詳細を確認できます。
+銀行振込の履歴を表示するには、上部のナビゲーションバーまたは左側のナビゲーションペインで Billing をクリックします。次に、Advance Pay セクションの History をクリックします。**Bank Transfer History** ページでは、振込を行った日時、追加した資金の金額など、過去のすべての振込の詳細を確認できます。
 
 ![add-fund-en](https://zdoc-images.s3.us-west-2.amazonaws.com/add-fund-en.png "add-fund-en")
 
 ## Advance Pay 残高の監視を設定する\{#set-monitor-for-advance-pay-balance}
 
-既定では、Advance Pay 残高の監視は無効になっています。ただし、監視を有効にすると、Advance Pay 残高が監視条件で指定した金額を下回ったときに通知を受け取ることができます。詳細については、[組織アラートの管理](/docs/manage-organization-alerts) を参照してください。 
 
-## Advance Pay 資金を返金する\{#refund-advance-pay-funds}
+既定では、Advance Pay 残高の監視は無効になっています。ただし、監視を有効にすると、Advance Pay 残高が監視条件で指定した金額を下回ったときに通知を受け取ることができます。詳細については、[組織アラートの管理](/docs/manage-organization-alerts) を参照してください。
+
+
+
+## Advance Pay の資金を返金する\{#refund-advance-pay-funds}
 
 現在、Zilliz Cloud は Web コンソールでの返金に対応していません。返金を受けるには、Zilliz Cloud の[サポートポータル](https://support.zilliz.com/hc/en-us)でお問い合わせのうえ、リクエストを送信してください。

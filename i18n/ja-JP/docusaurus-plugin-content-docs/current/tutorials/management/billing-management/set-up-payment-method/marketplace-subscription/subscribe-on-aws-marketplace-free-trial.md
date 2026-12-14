@@ -1,25 +1,23 @@
 ---
 title: "AWS Marketplace で無料トライアルをサブスクライブする | Cloud"
 slug: /subscribe-on-aws-marketplace-free-trial
-sidebar_label: "AWS Marketplace（無料トライアル）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、サブスクリプションの手順をステップごとに説明します。 | Cloud"
 type: origin
-token: X6nAwrgYAiJ3Lzku8mBczdbXnuo
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-subscribe-on-aws-marketplace-free-trial
+sidebar_label: "AWS Marketplace（無料トライアル）"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/subscribe-on-aws-marketplace-free-trial/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # AWS Marketplace で無料トライアルをサブスクライブする
@@ -30,15 +28,15 @@ import Procedures from '@site/src/components/Procedures';
 
 - トライアルではなくフルバージョンが必要な場合は、[パブリックオファー](./subscribe-on-aws-marketplace) または [プライベートオファー](./subscribe-on-aws-marketplace-private-offer) を通じて再度サブスクライブする必要があります。
 
-- AWS Marketplace アカウントを持っていることを確認してください。
+- AWS Marketplace アカウントを持っていること。
 
-- AWS バイヤー ID のデフォルトの支払い方法を Invoicing Plan に設定してください。[デフォルトの支払い方法の変更方法](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-payment-method.html) を参照してください。
+- AWS バイヤー ID のデフォルトの支払い方法を Invoicing Plan に設定すること。[デフォルトの支払い方法を変更する方法](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-payment-method.html) を参照してください。
 
-- AWS アカウントが組織の一部である場合は、購入を行うために `AWSMarketplaceManageSubscriptions` マネージドポリシーなどの権限が必要です。
+- AWS アカウントが組織に属している場合は、購入を行うために `AWSMarketplaceManageSubscriptions` マネージドポリシーなどの権限を持っていること。
 
 ## 無料トライアルをサブスクライブする\{#subscribe-to-a-free-trial}
 
-[AWS Marketplace](https://aws.amazon.com/marketplace) にアクセスし、次の手順で Zilliz Cloud のサブスクリプションを開始します:
+[AWS Marketplace](https://aws.amazon.com/marketplace) にアクセスし、次の手順で Zilliz Cloud のサブスクリプションを開始します。
 
 <Supademo id="cmpf98x1j009u0l0jk5t2s6j3" title=""  />
 
@@ -52,7 +50,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. **Try for free** をクリックします。
 
-    このオプションは、AWS が提供する 30 日間の無料トライアルです。無料トライアルが終了した後も Zilliz Cloud を利用し続けるには、[サブスクリプションをアップグレード](./subscribe-on-aws-marketplace)する必要があります。
+    このオプションは、AWS が提供する 30 日間の無料トライアルです。無料トライアルが終了した後も Zilliz Cloud を利用し続けるには、[サブスクリプションをアップグレードする](./subscribe-on-aws-marketplace) 必要があります。
 
     ![KCGqbey5monHEdxTouNcJkIVneg](https://zdoc-images.s3.us-west-2.amazonaws.com/kcgqbey5monhedxtouncjkivneg.png "KCGqbey5monHEdxTouNcJkIVneg")
 
@@ -66,11 +64,11 @@ import Procedures from '@site/src/components/Procedures';
 
 1.  新しいタブで、以下の手順に従ってサブスクリプションを完了します。
 
-    1. Zilliz Cloud アカウントをすでにお持ちの場合は、ログインするだけで済みます。お持ちでない場合は、サインアップオプションを選択し、その手順に従います。AWS の ID を Zilliz Cloud アカウントにリンクするため、URL 内のすべてのクエリ文字列を保持してください。
+    1. Zilliz Cloud アカウントをすでにお持ちの場合は、そのままログインします。お持ちでない場合は、サインアップオプションを選択して手続きに従います。AWS の ID を Zilliz Cloud アカウントにリンクするため、URL 内のすべてのクエリ文字列を保持してください。
 
         <Admonition type="info" title="Notes">
 
-        AWS Marketplace は URL 内のクエリ文字列を使用して、ID 情報を Zilliz Cloud に渡します。サインアップに失敗すると、これらのクエリ文字列が失われることがあります。その結果、Zilliz Cloud が AWS の ID を当社に登録されたアカウントに関連付けられない場合があります。この問題が発生した場合は、AWS Marketplace に戻り、<b>Set up your account</b> を再度クリックしてください。
+        AWS Marketplace は、URL 内のクエリ文字列を使用して ID 情報を Zilliz Cloud に渡します。サインアップに失敗すると、これらのクエリ文字列が失われる可能性があります。その結果、Zilliz Cloud が AWS の ID を当社に登録されたアカウントに関連付けられない場合があります。この場合は、AWS Marketplace に戻り、<b>Set up your account</b> を再度クリックしてください。
 
         </Admonition>
 
@@ -96,7 +94,7 @@ AWS Marketplace で Zilliz Cloud の無料トライアルを開始すると、�
 
 ![OJtZbGmhAoKOC7xlpQsceYtDn0c](https://zdoc-images.s3.us-west-2.amazonaws.com/ojtzbgmhaokoc7xlpqsceytdn0c.png "OJtZbGmhAoKOC7xlpQsceYtDn0c")
 
-より高度な機能を利用するには、いつでも有料の AWS サブスクリプションにアップグレードできます。アップグレードするには、[パブリックオファーをサブスクライブ](./subscribe-on-aws-marketplace)するだけです。新しいパブリックオファーのサブスクリプションは、以前の無料トライアルサブスクリプションを自動的に置き換えます。
+より高度な機能を利用するには、いつでも有料の AWS サブスクリプションにアップグレードできます。アップグレードするには、[パブリックオファーをサブスクライブする](./subscribe-on-aws-marketplace) だけです。新しいパブリックオファーのサブスクリプションは、以前の無料トライアルのサブスクリプションを自動的に置き換えます。
 
 <Procedures>
 
@@ -112,7 +110,7 @@ AWS Marketplace で Zilliz Cloud の無料トライアルを開始すると、�
 
 </Procedures>
 
-詳細なステップバイステップガイドについては、[AWS Marketplace でパブリックオファーをサブスクライブ](./subscribe-on-aws-marketplace) を参照してください。
+詳細なステップバイステップガイドについては、[AWS Marketplace でパブリックオファーをサブスクライブする](./subscribe-on-aws-marketplace) を参照してください。
 
 **Billing Overview** ページの **Payment Method** カードに移動すると、アップグレードが成功したかどうかを確認できます。AWS Marketplace Subscription の横にある `Free Trial` タグが消えていれば、アップグレードは成功しています。
 
@@ -120,7 +118,7 @@ AWS Marketplace で Zilliz Cloud の無料トライアルを開始すると、�
 
 <Admonition type="info" title="Note">
 
-サブスクリプションをキャンセルすると、組織は Zilliz Cloud の高度な機能にアクセスできなくなります。組織に残っているクレジットがない場合、またはすべてのクレジットの有効期限が切れている場合、組織は直ちに凍結されます。
+サブスクリプションをキャンセルすると、組織は Zilliz Cloud の高度な機能にアクセスできなくなります。組織に残りのクレジットがない場合、またはすべてのクレジットの有効期限が切れている場合は、組織は直ちに凍結されます。
 
 </Admonition>
 
@@ -144,11 +142,11 @@ AWS Marketplace で Zilliz Cloud の無料トライアルを開始すると、�
 
 **AWS Marketplace の無料トライアルは、期限が切れると自動的にアップグレードされますか？**
 
-いいえ。AWS Marketplace の無料トライアルが終了した後も Zilliz Cloud を利用し続けるには、有料サブスクリプションに手動でアップグレードする必要があります。
+いいえ。AWS Marketplace の無料トライアルが終了したら、Zilliz Cloud を引き続き使用するには、有料サブスクリプションに手動でアップグレードする必要があります。
 
-**無料トライアルの期限が近づくと通知が届きますか？**
+**AWS Marketplace の無料トライアルの期限が近づくと、通知を受け取りますか？**
 
-はい。AWS Marketplace は、無料トライアルの有効期限が切れる前にメール通知を送信します。通知は、トライアルを開始した AWS アカウントに関連付けられたメールアドレスに送信されます。
+はい。AWS Marketplace は、無料トライアルの期限が切れる前にメール通知を送信します。通知は、トライアルを開始した AWS アカウントに関連付けられたメールアドレスに送信されます。
 
 **マーケットプレイスのサブスクリプションを Zilliz Cloud にリンクする際に、利用可能な組織がない場合はどうすればよいですか？**
 
@@ -156,15 +154,15 @@ AWS Marketplace で Zilliz Cloud の無料トライアルを開始すると、�
 
 - **権限が不足している**
 
-    これは、十分な権限がない場合に発生します。利用できない組織の横に **"Insufficient Permissions"** タグが表示されます。
+    十分な権限がない場合に発生します。利用できない組織の横に **"Insufficient Permissions"** タグが表示されます。
 
     ![insufficient-permission-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/insufficient-permission-subscription.png "insufficient-permission-subscription")
 
-    組織をマーケットプレイスのサブスクリプションにリンクするには、**Organization Owner** または **Organization Billing Admin** である必要があります。ただし、Organization Member にすぎない場合は、必要な権限がありません。組織のオーナーに問い合わせて支援を受けてください。
+    組織をマーケットプレイスのサブスクリプションにリンクするには、**Organization Owner** または **Organization Billing Admin** である必要があります。ただし、**Organization Member** のみである場合は、必要な権限がありません。組織のオーナーに問い合わせて支援を依頼してください。
 
 - **すべての組織がすでにマーケットプレイスのサブスクリプションに正常にリンクされている**
 
-    これは、すべての組織がすでにマーケットプレイスのサブスクリプションにリンクされている場合に発生します。利用できない組織の横に **"Marketplace Linked"** タグが表示されます。
+    すべての組織がすでにマーケットプレイスのサブスクリプションにリンクされている場合に発生します。利用できない組織の横に **"Marketplace Linked"** タグが表示されます。
 
     ![marketplace-already-linked-subscription](https://zdoc-images.s3.us-west-2.amazonaws.com/marketplace-already-linked-subscription.png "marketplace-already-linked-subscription")
 
@@ -172,16 +170,16 @@ AWS Marketplace で Zilliz Cloud の無料トライアルを開始すると、�
 
     - 既存のマーケットプレイスのサブスクリプションを更新する必要がある場合は、まず組織の現在のサブスクリプションのリンクを解除してから、新しいサブスクリプションを設定してください。
 
-    - 異なるマーケットプレイスのサブスクリプション用に複数の組織が必要な場合は、[組織を作成](./organization-settings#create-an-organization)できます。
+    - 異なるマーケットプレイスのサブスクリプション用に複数の組織が必要な場合は、[組織を作成する](./organization-settings#create-an-organization) ことができます。
 
 - **リストに組織がない**
 
-    - これは、アカウントが閉鎖されている場合、またはすべての組織から退出した場合に発生します。UI は以下のようになります。
+    - アカウントが閉鎖されている場合、またはすべての組織から退出している場合に発生します。UI は次のようになります。
 
     ![no-organization-during-subcription](https://zdoc-images.s3.us-west-2.amazonaws.com/no-organization-during-subcription.png "no-organization-during-subcription")
 
     この場合、次のことができます。
 
-    - [新しい組織を作成](./organization-settings#create-an-organization)します。
+    - [新しい組織を作成する](./organization-settings#create-an-organization)。
 
-    - 他のユーザーに、[招待](./manage-platform-users#invite-organization-members) して組織に追加し、Organization Owner のロールを付与するよう依頼します。
+    - 他のユーザーに、それぞれの組織へ[招待](./manage-platform-users#invite-organization-members)してもらい、Organization Owner のロールを付与するよう依頼します。
