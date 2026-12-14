@@ -255,7 +255,7 @@ curl --request POST \
 # }
 ```
 
-After creating the IAM role with the returned trust policy and attaching the returned IAM policy to your KMS key, you can validate and add the key via the RESTful API as described in [Add a KMS key using an existing role](./aws-kms#add-a-kms-key-using-an-existing-role).
+This API only returns the authorization materials: it does not create the IAM role or the KMS key. After creating the IAM role with the returned trust policy, attaching the returned IAM policy to the role, and creating or reusing a KMS key covered by that policy, you can validate and add the key via the RESTful API as described in [Add a KMS key using an existing role](./aws-kms#add-a-kms-key-using-an-existing-role).
 
 </NextChannel>
 

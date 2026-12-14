@@ -59,6 +59,8 @@ curl --request POST \
 # }
 ```
 
+This API only prepares the authorization materials: creating the key ring and the CryptoKey is not covered, so create them with `gcloud`, or with the commands prepared by the console dialog, before validating and registering the key.
+
 </NextChannel>
 
 <Procedures>
