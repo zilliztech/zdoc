@@ -38,7 +38,7 @@ displayed_sidebar: default
 
 ### Zilliz Cloud はどの種類のインデックスをサポートしていますか？\{#which-type-of-index-is-supported-by-zilliz-cloud}
 
-現在、Zilliz Cloud は AUTOINDEX のみをサポートしています。これは、より優れた検索性能の実現に役立つ独自のインデックスタイプです。詳細については、[AUTOINDEX Explained](./autoindex-explained) を参照してください。
+現在、Zilliz Cloud は、より優れた検索性能を実現するのに役立つ独自のインデックスタイプである AUTOINDEX のみをサポートしています。詳細については、[AUTOINDEX Explained](/docs/byoc/autoindex-explained) を参照してください。
 
 ただし、当社がサポートしている [いずれかのインデックス](https://milvus.io/docs/index.md) の使用に慣れている場合は、[リクエストを送信](https://support.zilliz.com/hc/en-us) してください。お客様のアプリケーション要件の評価を支援し、それらのインデックスを有効化できます。
 
@@ -53,7 +53,7 @@ displayed_sidebar: default
 | 250 | < 10 ms | < 50 ms |
 | 1000 | 10 - 20 ms | 50 - 100 ms |
 
-テスト結果の詳細については、[適切な CU を選択する](./cu-types-explained) を参照してください。
+テスト結果の詳細については、[適切な CU の選択](/docs/byoc/cu-types-explained) を参照してください。
 
 ### さらに技術サポートを受けるにはどうすればよいですか？\{#how-can-i-get-further-technical-support}
 

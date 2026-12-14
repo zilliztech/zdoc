@@ -103,7 +103,7 @@ Partition Key は、partition に基づく検索最適化ソリューション�
 
 ### コレクション内の shard 数を変更できますか？\{#can-i-modify-the-number-of-shards-in-a-collection}
 
-はい。shard 数を変更するには、"[clone コレクション](./manage-collections-console#create-a-collection)" 機能を使用します。
+はい。シャード数を変更するには、"[コレクションの複製](/docs/byoc/manage-collections-console)" 機能を使用します。
 
 1. 対象コレクションの **Overview** ページに移動します。
 

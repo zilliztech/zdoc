@@ -1,17 +1,18 @@
 ---
 title: "Lake-Search（外部コレクション）のクイックスタート | BYOC"
 slug: /quick-start-to-external-data-lake-search
-sidebar_label: "Lake-Search（外部コレクション）のクイックスタート"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "外部データレイク検索では、コンピュートリソースを継続的に稼働させることなく、外部ストレージ内のデータまたは Zilliz Cloud にインポートされたデータへのゼロコピーアクセスを使用して、大規模なデータセットを検索できます。外部ボリュームまたはインポートしたファイルからコレクションを作成し、プロジェクトのデータプレーンエンドポイントを介してインデックスを構築してメタデータをリフレッシュし、検索またはクエリのワークロードを実行する必要がある場合にのみ Lake-Search を起動できます。 | BYOC"
 type: origin
-token: KdwFwQnDNisT4skHH6Hc16uInji
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-quick-start-to-external-data-lake-search
+sidebar_label: "Lake-Search（外部コレクション）のクイックスタート"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start-to-external-data-lake-search/source.md"
 
 ---
 
@@ -692,7 +693,7 @@ export schema='{
 </TabItem>
 </Tabs>
 
-Then you can create a コレクション with the above スキーマ. If you decide to use the default database, you can safely skip the `db_name` parameter.
+次に、上記のスキーマを使用してコレクションを作成できます。デフォルトのデータベースを使用する場合は、`db_name` パラメーターを安全に省略できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -824,6 +825,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
+
 ## ステップ 4: インデックスを作成してコレクションをリフレッシュする\{#step-4-create-indexes-and-refresh-the-collection}
 
 外部データベースでも、マネージドコレクションの場合と同じようにインデックスを作成できます。すべてのベクトルフィールドにはインデックスを作成する必要があり、高速なメタデータフィルタリングのために一部のスカラーフィールドを選択してインデックスを作成できます。ただし、インデックスを構築するには、リフレッシュを呼び出す必要があります。
@@ -842,7 +844,7 @@ index_params.add_index(
 )
 
 index_params.add_index(
-    field_name="main_category", 
+    field_name="main_category",
     index_type="AUTOINDEX"
 )
 
@@ -1231,7 +1233,7 @@ curl --request POST \
 # inxx-xxxxxxxxxxxxx
 ```
 
-デフォルトでは、クラスターは最後のリクエストの 60 秒後に自動的にサスペンドされます。この値は、ユースケースに合わせて設定できます。
+デフォルトでは、クラスターは最後のリクエストから 60 秒後に自動的にサスペンドされます。この値は、ユースケースに合わせて設定できます。
 
 ## ステップ 6: 検索を実行する\{#step-6-conduct-searches}
 

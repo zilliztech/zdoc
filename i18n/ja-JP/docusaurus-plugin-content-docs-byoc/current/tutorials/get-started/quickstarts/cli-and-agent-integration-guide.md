@@ -1,24 +1,23 @@
 ---
 title: "CLI とエージェント統合のクイックスタート | BYOC"
 slug: /cli-and-agent-integration-guide
-sidebar_label: "CLI とエージェント統合のクイックスタート"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz CLI と、ローカルのワークフローに合ったエージェント統合をインストールします。Zilliz は、Claude Code と OpenAI Codex 向けの Zilliz Plugin、スキル互換エージェント向けの Zilliz Skill、およびターミナルや自動化ワークフローで直接使用できる Zilliz CLI を通じて、エージェント統合をサポートしています。 | BYOC"
-type: shortcut
-token: HxWmwteOEi1Egukx26pcBnnknSd
-sidebar_position: 1
+type: origin
 displayed_sidebar: default
+token: cloud-cli-and-agent-integration-guide
+sidebar_label: "CLI とエージェント統合のクイックスタート"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cli-and-agent-integration-guide/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # CLI とエージェント統合のクイックスタート

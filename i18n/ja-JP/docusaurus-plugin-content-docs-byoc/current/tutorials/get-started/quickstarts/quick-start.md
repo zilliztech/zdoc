@@ -1,17 +1,18 @@
 ---
 title: "サービングクラスターのクイックスタート | BYOC"
 slug: /quick-start
-sidebar_label: "サービングクラスターのクイックスタート"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "ベクトルデータベースは、リアルタイムの本番環境での提供のために、コンピューティングとストレージの両方を組み合わせた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインを通じてデータをクレンジングした後、そのデータをベクトルデータベースにインポートすると、パフォーマンスを大幅に向上できます。 | BYOC"
 type: origin
-token: B1XTwQgNRizAMTkZQvrclGSonyc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-quick-start
+sidebar_label: "サービングクラスターのクイックスタート"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start/source.md"
 
 ---
 
@@ -24,6 +25,7 @@ import TabItem from '@theme/TabItem';
 ベクトルデータベースは、リアルタイムの本番環境での提供のために、コンピューティングとストレージの両方を組み合わせた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインを通じてデータをクレンジングした後、そのデータをベクトルデータベースにインポートすると、パフォーマンスを大幅に向上できます。
 
 ## 事前準備\{#before-you-start}
+
 
 Zilliz Cloud は Bring-Your-Own-Cloud（BYOC）ソリューションを提供しており、組織は Zilliz Cloud のインフラストラクチャではなく、自社のクラウドアカウントでアプリケーションとデータをホストできます。BYOC ソリューションの詳細については、[BYOC の概要](./byoc-intro) を参照してください。
 
@@ -61,11 +63,15 @@ Zilliz Cloud は Bring-Your-Own-Cloud（BYOC）ソリューションを提供し
 
 - BYOC クラスターへの接続方法を決定していること。詳細については、[クラスター接続の準備](./prepare-for-cluster-connection) を参照してください。
 
+
 次の手順では、ベクトルデータベースをすでに作成し、そのエンドポイントとアクセス認証情報を取得していることを前提としています。
 
 ## ステップ 1：接続を設定する\{#step-1-set-up-connection}
 
+
+
 クラスターの認証情報を取得したら、それを使用してクラスターに接続できます。
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -346,7 +352,7 @@ curl --request POST \
 
 ## ステップ 3：コレクションを作成する\{#step-3-create-a-collection}
 
-データベースの準備ができたら、その中にマネージドコレクションを作成できます。コレクションの列を外部データファイルにマッピングする外部コレクションとは異なり、マネージドコレクションでは、大幅なパフォーマンス向上のためにデータをインポートすることが求められます。
+データベースの準備ができたら、その中にマネージドコレクションを作成できます。コレクションの列を外部データファイルにマッピングする外部コレクションとは異なり、マネージドコレクションでは、大幅なパフォーマンス向上を得るためにデータをインポートする必要があります。
 
 次の例では、コレクションスキーマを設定し、コレクションを作成する方法を示します。
 
@@ -658,7 +664,7 @@ index_params.add_index(
 )
 
 index_params.add_index(
-    field_name="product_name", 
+    field_name="product_name",
     index_type="AUTOINDEX"
 )
 
@@ -952,13 +958,13 @@ curl --request POST \
 <TabItem value='python'>
 
 ```python
-# The path should be relative to the root 
+# The path should be relative to the root
 # of a zilliz cloud volume or an external storage
-OBJECT_URLS = [[                                                                                                             
-    "https://s3.us-west-2.amazonaws.com/your-bucket/path/in/external/storage.json"                                           
-]]                                                                                                                           
+OBJECT_URLS = [[
+    "https://s3.us-west-2.amazonaws.com/your-bucket/path/in/external/storage.json"
+]]
 
-ACCESS_KEY = "YOUR_STORAGE_ACCESS_KEY"                                                                                       
+ACCESS_KEY = "YOUR_STORAGE_ACCESS_KEY"
 SECRET_KEY = "YOUR_STORAGE_SECRET_KEY"
 
 res = bulk_import(
@@ -1434,7 +1440,7 @@ curl --request POST \
     "outputFields": [
         "product_name"
     ]
-}' 
+}'
 ```
 
 </TabItem>

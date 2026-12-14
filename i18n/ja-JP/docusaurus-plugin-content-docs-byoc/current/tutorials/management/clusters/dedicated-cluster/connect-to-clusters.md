@@ -41,19 +41,19 @@ Dedicated クラスターに接続する前に、以下の条件を満たして�
 
 - BYOC プロジェクトをデプロイ済みであること。詳細については、次を参照してください。
 
-    - [AWS での BYOC のデプロイ](./deploy-byoc-aws)
+    - [AWS での BYOC のデプロイ](/docs/byoc/deploy-byoc-aws)
 
-    - [AWS での BYOC-I のデプロイ](./deploy-byoc-i-aws)
+    - [AWS での BYOC-I のデプロイ](/docs/byoc/deploy-byoc-i-aws)
 
-    - [GCP での BYOC のデプロイ](./deploy-byoc-gcp)
+    - [GCP での BYOC のデプロイ](/docs/byoc/deploy-byoc-gcp)
 
-    - [Microsoft Azure での BYOC-I のデプロイ](./deploy-byoc-i-azure)
+    - [Microsoft Azure での BYOC-I のデプロイ](/docs/byoc/deploy-byoc-i-azure)
 
-- アプリケーションと BYOC プロジェクト内のクラスター間のネットワーク構成を完了していること。詳細については、[クラスター接続の準備](./prepare-for-cluster-connection) を参照してください。
+- アプリケーションと BYOC プロジェクト内のクラスター間のネットワーク構成を完了していること。詳細については、[クラスター接続の準備](/docs/byoc/prepare-for-cluster-connection) を参照してください。
 
 - クラスターを作成済みであること。
 
-- ユースケースに応じた Milvus SDK をインストール済みであること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
+- ユースケースに応じた Milvus SDK をインストール済みであること。詳細については、[SDK のインストール](/docs/byoc/install-sdks) を参照してください。
 
 - クラスターのパブリックエンドポイントを用意していること。
 
@@ -61,7 +61,7 @@ Dedicated クラスターに接続する前に、以下の条件を満たして�
 
 クラスターのパブリックエンドポイントは、Zilliz Cloud コンソールから取得できます。対象クラスターの **クラスター Details** ページに移動します。**Connect** カードで、クラスターのパブリックエンドポイントをコピーします。
 
-本番アプリケーションでは、対象クラスターに必要なアクセス権を持つ [サービスアカウント](./manage-service-accounts) に関連付けられた API キーを使用してください。[API キー](./manage-api-keys) の説明に従って、キーを作成して保存します。BYOC の場合は、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用してください。
+本番アプリケーションでは、対象クラスターに必要なアクセス権を持つ [サービスアカウント](/docs/byoc/manage-service-accounts) に関連付けられた API キーを使用してください。[API キー](/docs/byoc/manage-api-keys) の説明に従って、キーを作成して保存します。BYOC の場合は、クラスターデータ操作に `username:password` 形式のクラスター認証情報を使用してください。
 
 <Admonition type="info" title="Note">
 

@@ -32,7 +32,7 @@ displayed_sidebar: default
 
 compute unit (CU) は、インデックスと検索リクエストを処理するためのハードウェアリソースのグループです。CU は、検索サービスをデプロイするためのフルマネージドな物理ノードとシンプルに考えることができます。
 
-詳細については、[適切な CU を選択する](./cu-types-explained) を参照してください。
+詳細については、[適切な CU の選択](/docs/byoc/cu-types-explained) を参照してください。
 
 ### 未使用のクラスターにかかる費用を回避するにはどうすればよいですか？\{#how-can-i-avoid-expenses-on-unused-clusters}
 

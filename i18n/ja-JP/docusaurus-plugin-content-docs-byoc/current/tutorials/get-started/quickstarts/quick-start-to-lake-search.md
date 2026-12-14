@@ -1,17 +1,18 @@
 ---
 title: "Lake-Search（マネージドコレクション）クイックスタート | BYOC"
 slug: /quick-start-to-lake-search
-sidebar_label: "Lake-Search（マネージドコレクション）クイックスタート"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は Lake-Search リソースを提供しており、オンデマンドで類似性検索とクエリを実行できます。次の図に示すように、リクエストがないときはコンピューティングリソースが自動的に一時停止し、一時停止中のコンピューティングリソースには料金が発生しません。 | BYOC"
 type: origin
-token: GQN0wDCrni4n36kyeVQcF41Lned
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-quick-start-to-lake-search
+sidebar_label: "Lake-Search（マネージドコレクション）クイックスタート"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start-to-lake-search/source.md"
 
 ---
 
@@ -276,7 +277,7 @@ zilliz database create --name my_database
 
 ## ステップ 3: マネージドコレクションを作成する\{#step-3-create-a-managed-collection}
 
-データベースの準備ができたら、その中にマネージドコレクションを作成できます。コレクションの列を外部データファイルにマッピングする外部コレクションとは異なり、マネージドコレクションでは、大幅なパフォーマンス向上のためにデータをインポートする必要があります。
+データベースの準備ができたら、その中にマネージドコレクションを作成できます。外部データファイルにコレクションのカラムをマッピングする外部コレクションとは異なり、マネージドコレクションでは、パフォーマンスを大幅に向上させるためにデータをインポートする必要があります。
 
 次の例では、コレクションスキーマを設定してコレクションを作成する方法を示します。
 
@@ -630,7 +631,7 @@ index_params.add_index(
 )
 
 index_params.add_index(
-    field_name="product_name", 
+    field_name="product_name",
     index_type="AUTOINDEX"
 )
 
@@ -1131,7 +1132,7 @@ curl --request POST \
 # inxx-xxxxxxxxxxxxx
 ```
 
-デフォルトでは、クラスターは最後のリクエストから 60 秒後に自動的に一時停止します。ユースケースに適した値に設定できます。
+デフォルトでは、クラスターは最後のリクエストから 60 秒後に自動的に一時停止し、ユースケースに合わせた値に設定できます。
 
 ## ステップ 7: 検索を実行する\{#step-7-conduct-searches}
 
@@ -1141,18 +1142,18 @@ curl --request POST \
 <TabItem value='python'>
 
 ```python
-session = client.session(cluster_id="inxx-xxxxxxxxxxxxxxx")                                                                  
+session = client.session(cluster_id="inxx-xxxxxxxxxxxxxxx")
 
-# Must match collection vector dimension (example: 768)                                                                      
-query_vector = [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, ..., 0.9029438446296592]                                
+# Must match collection vector dimension (example: 768)
+query_vector = [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, ..., 0.9029438446296592]
 
-res = session.search(                                                                                                        
-    db_name="my_database",                                                                                                   
-    collection_name="prod_collection",                                                                                       
-    anns_field="embedding",                                                                                                  
-    data=[query_vector],                                                                                                     
-    limit=3,                                                                                                                 
-    output_fields=["product_id", "product_name"]                                                                                
+res = session.search(
+    db_name="my_database",
+    collection_name="prod_collection",
+    anns_field="embedding",
+    data=[query_vector],
+    limit=3,
+    output_fields=["product_id", "product_name"]
 )
 ```
 

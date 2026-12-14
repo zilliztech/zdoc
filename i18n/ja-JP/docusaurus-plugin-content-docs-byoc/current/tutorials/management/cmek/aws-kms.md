@@ -43,8 +43,6 @@ AWS Key Management Service（KMS）は、データの暗号化と署名に使用
 
 各プロジェクトでは、KMS プロバイダーに関係なく、最大 **20** 個のキーを追加できます。既存の KMS キーを追加するか、Zilliz Cloud コンソールの指示に従って KMS キーを作成し、Zilliz Cloud に追加できます。
 
-
-
 **Select AWS IAM Role** ステップのドロップダウンリストが空の場合は、事前に [Zilliz Cloud Terraform provider](https://registry.terraform.io/providers/zilliztech/zillizcloud/latest/docs) を使用して CMEK ロールを追加する必要があります。
 
 <Procedures>
@@ -109,6 +107,62 @@ AWS Key Management Service（KMS）は、データの暗号化と署名に使用
 
 </Procedures>
 
+<NextChannel action="include">
+
+または、ダイアログボックスで **Validate KMS Key** と **Add** をクリックする代わりに、[Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) および [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) API を実行することもできます。次の `POST` リクエストは、キーを登録せずに、IAM ロール、キーのメタデータ、キーの有効状態を検証します。
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/validate" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "aws-us-west-2",
+    "keyIdentifier": "arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+    "externalCred": {
+        "roleArn": "arn:aws:iam::111122223333:role/my-zilliz-cmek-role",
+        "externalId": "af5e7b2c-3d4e-4f5a-8b9c-0d1e2f3a4b5c"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "success": true,
+#         "message": ""
+#     }
+# }
+```
+
+検証が成功したら、同じリクエストボディを [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) エンドポイントに送信してキーを追加します：
+
+```bash
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "aws-us-west-2",
+    "keyIdentifier": "arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+    "externalCred": {
+        "roleArn": "arn:aws:iam::111122223333:role/my-zilliz-cmek-role",
+        "externalId": "af5e7b2c-3d4e-4f5a-8b9c-0d1e2f3a4b5c"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
 
 <Admonition type="info" title="Notes">
 
@@ -134,6 +188,60 @@ KMS キーを使用して Zilliz Cloud クラスターを暗号化すると、�
 
 </Procedures>
 
+<NextChannel action="include">
+
+または、追加したキーをプログラムで管理することもできます。次の `GET` リクエストは、ターゲットプロジェクトに追加されたすべての KMS キーを一覧表示します。特定のキーの詳細については、その `integrationId` を指定して [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) を呼び出してください。
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request GET \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys?projectId=proj-xxxxxx&currentPage=1&pageSize=10" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "customerManagedEncryptionKeys": [
+#             {
+#                 "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+#                 "regionId": "aws-us-west-2",
+#                 "keyIdentifier": "arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+#                 "externalCred": {
+#                     "roleArn": "arn:aws:iam::111122223333:role/my-zilliz-cmek-role",
+#                     "externalId": "af5e7b2c-3d4e-4f5a-8b9c-0d1e2f3a4b5c"
+#                 },
+#                 "status": "AVAILABLE",
+#                 "message": "",
+#                 "createTime": "2026-01-15T08:00:00Z"
+#             }
+#         ],
+#         "count": 1,
+#         "currentPage": 1,
+#         "pageSize": 10
+#     }
+# }
+```
+
+KMS キーが不要になった場合は、[Delete Customer Managed Encryption Key Configuration](/reference/restful/delete-customer-managed-encryption-key-configuration-v2) API を呼び出してキーを削除することもできます。削除すると Zilliz Cloud からキーの登録が削除されるだけで、AWS KMS のキーは削除されず、IAM 権限も取り消されません。
+
+```bash
+export TOKEN="YOUR_API_KEY"
+export INTEGRATION_ID="integ-xxxxxxxxxxxxxxxxxxx"
+
+curl --request DELETE \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/${INTEGRATION_ID}" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
 
 KMS キーが不要になった場合は、どのクラスターでも使用されていなければ削除できます。
 
@@ -157,7 +265,7 @@ KMS キーを追加すると、次のように暗号化されたクラスター�
 
 1. **Encryption at Rest with CMEK** を有効にし、既存の KMS キーを選択します。作成するクラスターと同じリージョンにある KMS キーのみを選択できます。
 
-1. Review the summary, then click **Create Cluster**.
+1. 概要を確認して、**Create Cluster** をクリックします。
 
     ![Iy8JbR19eoBQ4YxV1PjcLfUinl7](https://zdoc-images.s3.us-west-2.amazonaws.com/iy8jbr19eobq4yxv1pjclfuinl7.png "Iy8JbR19eoBQ4YxV1PjcLfUinl7")
 

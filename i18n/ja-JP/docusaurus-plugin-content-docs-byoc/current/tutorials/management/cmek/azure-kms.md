@@ -264,6 +264,63 @@ Azure Key Vault キーを追加するには、[Zilliz Cloud コンソール](htt
 
 </Procedures>
 
+<NextChannel action="include">
+
+または、**Validate Key** と **Add** をクリックする代わりに、[Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) API と [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) API を実行することもできます。`keyIdentifier` にはバージョン サフィックスのないキー識別子を指定し、`externalCred` にはアプリケーション ID とテナント ID を指定します。
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/validate" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "az-westus3",
+    "keyIdentifier": "https://my-zilliz-cmek-kv.vault.azure.net/keys/my-zilliz-cmek-key",
+    "externalCred": {
+        "clientId": "00001111-aaaa-2222-bbbb-3333cccc4444",
+        "tenantId": "11112222-aaaa-3333-bbbb-4444dddd5555"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "success": true,
+#         "message": ""
+#     }
+# }
+```
+
+検証が成功したら、キーを追加するために、同じリクエスト本文を [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) エンドポイントに送信します。
+
+```bash
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "az-westus3",
+    "keyIdentifier": "https://my-zilliz-cmek-kv.vault.azure.net/keys/my-zilliz-cmek-key",
+    "externalCred": {
+        "clientId": "00001111-aaaa-2222-bbbb-3333cccc4444",
+        "tenantId": "11112222-aaaa-3333-bbbb-4444dddd5555"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
+
 ### Add an Azure Key Vault key using a new app\{#add-an-azure-key-vault-key-using-a-new-app}
 
 **Existing Application** タブの **Select an Existing Application** のドロップダウン リストに必要なアプリケーションが含まれていない場合は、**New Application** タブに切り替えて、このセクションの手順に従います。それ以外の場合は、[既存のアプリを使用して Key Vault キーを追加する](./azure-kms#add-an-azure-key-vault-key-using-an-existing-app) を参照してください。
@@ -342,6 +399,38 @@ Azure Key Vault キーを追加するには、[Zilliz Cloud コンソール](htt
 
 </Procedures>
 
+<NextChannel action="include">
+
+または、Zilliz Cloud コンソールからコピーする代わりに、[Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API を呼び出して、**クラスター issuer URL**、**Namespace**、および **Service account name** の値を取得することもできます。
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/authorizationMaterials" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "az-westus3"
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "credential": {
+#             "clusterIssuerUrl": "<cluster-issuer-url>",
+#             "namespace": "<namespace>",
+#             "serviceAccountName": "<service-account-name>"
+#         }
+#     }
+# }
+```
+
+返された値を使用して Entra アプリケーションにフェデレーテッド資格情報を追加した後、[既存のアプリを使用して Key Vault キーを追加する](./azure-kms#add-an-azure-key-vault-key-using-an-existing-app) の説明に従って、RESTful API を使用してキーを検証および追加できます。
+
+</NextChannel>
+
 ## Manage Azure Key Vault keys\{#manage-azure-key-vault-keys}
 
 Zilliz Cloud コンソールで、追加した Azure Key Vault キーを表示できます。
@@ -359,6 +448,61 @@ Zilliz Cloud コンソールで、追加した Azure Key Vault キーを表示�
 1. （任意）不要になったキーを削除するには、**Remove** をクリックします。
 
 </Procedures>
+
+<NextChannel action="include">
+
+または、追加したキーをプログラムで管理することもできます。次の `GET` リクエストは、対象プロジェクトに追加されたすべての Key Vault キーを一覧表示します。特定のキーの詳細については、その `integrationId` を指定して [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) を呼び出してください。
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request GET \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys?projectId=proj-xxxxxx&currentPage=1&pageSize=10" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "customerManagedEncryptionKeys": [
+#             {
+#                 "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+#                 "regionId": "az-westus3",
+#                 "keyIdentifier": "https://my-zilliz-cmek-kv.vault.azure.net/keys/my-zilliz-cmek-key",
+#                 "externalCred": {
+#                     "clientId": "00001111-aaaa-2222-bbbb-3333cccc4444",
+#                     "tenantId": "11112222-aaaa-3333-bbbb-4444dddd5555"
+#                 },
+#                 "status": "AVAILABLE",
+#                 "message": "",
+#                 "createTime": "2026-01-15T08:00:00Z"
+#             }
+#         ],
+#         "count": 1,
+#         "currentPage": 1,
+#         "pageSize": 10
+#     }
+# }
+```
+
+キーが不要になったら、[Delete Customer Managed Encryption Key Configuration](/reference/restful/delete-customer-managed-encryption-key-configuration-v2) API を呼び出して削除することもできます。削除しても、Zilliz Cloud からキーの登録が削除されるだけで、Azure のキーは削除されず、ロールの割り当ても取り消されません。
+
+```bash
+export TOKEN="YOUR_API_KEY"
+export INTEGRATION_ID="integ-xxxxxxxxxxxxxxxxxxx"
+
+curl --request DELETE \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/${INTEGRATION_ID}" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
 
 Zilliz Cloud は、一覧表示されたキーの可用性を 10 分ごとにスキャンします。一覧表示された KMS キーのステータスに関するプロジェクト アラートを作成することもできます。詳細については、[プロジェクト アラートの管理](/docs/manage-project-alerts) を参照してください。
 
