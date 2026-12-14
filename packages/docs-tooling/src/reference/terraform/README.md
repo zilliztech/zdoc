@@ -42,11 +42,15 @@ provider schema as the capability truth.
   `.github/workflows/terraform-upstream-refresh.yml` turns a dispatched drift
   signal into one draft PR that moves the lock and the skeleton baseline
   together (`scripts/terraform-upstream/refresh.js --apply`), gated by the same
-  checksum-anchored offline extraction chain. Dispatch and PR delivery reuse
-  the REST PAT (design 14 §2.3); the kill switch is a repo variable, default
-  off. Review polish absorbed from the P1 review: tag listing truncation is
-  surfaced as report data, the projection module is imported once, and the
-  extraction entry point is shared between the verify gate and the refresh.
+  checksum-anchored offline extraction chain. The watchdog dispatch step rides
+  the REST PAT (the job only holds `contents: read`); the refresh PR itself is
+  delivered with the repo-scoped GITHUB_TOKEN, so the PR author is
+  `github-actions[bot]`, and the refresh workflow dispatches the validation
+  workflows explicitly (a bot PR never triggers pull_request runs). The kill
+  switch is a repo variable, default off. Review polish absorbed from the P1
+  review: tag listing truncation is surfaced as report data, the projection
+  module is imported once, and the extraction entry point is shared between
+  the verify gate and the refresh.
 - **Not started:** P3 narrative completion + zh translation, UAT3 L0/L1/L2.
 - **English only at P0.** The zh-CN generation path is implemented and tested
   (i18n overlay + derivation manifest), but no zh source or publication is

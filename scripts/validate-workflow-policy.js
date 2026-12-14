@@ -33,8 +33,9 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // published release, opened as a master PR, never master or dev directly.
   ['cli-upstream-refresh.yml', new Set(['refresh'])],
   // The Terraform provider upstream refresh follows the same contract: one
-  // pin-bump branch per stable release, opened as a master PR, never master or
-  // dev directly.
+  // pin-bump branch per stable release, pushed with the built-in GITHUB_TOKEN
+  // (PR author github-actions[bot], validation dispatched explicitly), opened
+  // as a master PR, never master or dev directly.
   ['terraform-upstream-refresh.yml', new Set(['refresh'])],
   // The GA4 404 remediation pushes one remediation branch per classified
   // batch with the built-in GITHUB_TOKEN (remediation job) and applies triage
@@ -94,6 +95,11 @@ const publishingWorkflows = new Set([
   // the built-in GITHUB_TOKEN and opens a master PR; it needs the write ceiling for its own
   // branch and PR.
   'shared-docs-cloud-pages-register.yml',
+  // The Terraform provider upstream refresh pushes its pin-bump branch and opens a draft
+  // master PR with the built-in GITHUB_TOKEN (PR author github-actions[bot]) and dispatches
+  // the validation workflows explicitly, so it carries a real contents: write ceiling like
+  // the REST refresh lane.
+  'terraform-upstream-refresh.yml',
   // The following lanes deliver their PR with the built-in GITHUB_TOKEN (PR author
   // github-actions[bot]) and dispatch the validation workflows explicitly, so they carry a
   // real contents: write ceiling like the REST refresh lane. The remediation pair keeps the

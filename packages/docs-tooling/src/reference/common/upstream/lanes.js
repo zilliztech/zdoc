@@ -69,11 +69,14 @@ const LANES = Object.freeze({
     branchPrefix: 'terraform-upstream-refresh',
     prLabel: 'terraform-upstream-refresh',
     killSwitchVar: 'TERRAFORM_UPSTREAM_AUTO_REFRESH_DISABLED',
-    // The Terraform refresh lane reuses the REST PAT (design/14 §2.3), matching
-    // CLI: one production-proven capability covers dispatch and the final PR
-    // delivery, and the PAT lets the draft PR's native pull_request checks run.
+    // The Terraform refresh lane reuses the REST PAT (design/14 §2.3) for the
+    // watchdog dispatch step only (the watchdog job holds contents: read, so
+    // dispatching needs the PAT's actions:write). The refresh PR itself is
+    // delivered with the repo-scoped GITHUB_TOKEN so the PR author is
+    // github-actions[bot], and the refresh workflow dispatches the validation
+    // workflows explicitly (a bot PR never triggers pull_request runs).
     patSecret: 'REST_UPSTREAM_REFRESH_PAT',
-    refreshDeliveryToken: 'pat',
+    refreshDeliveryToken: 'github-token',
     // The provider repository is public, so the scan needs no private-repo
     // probe; a token only lifts rate limits and GITHUB_TOKEN suffices.
     privateTokenEnvs: [],
