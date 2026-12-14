@@ -81,8 +81,8 @@ jobs:
         with:
           ref: ${{ inputs.base_ref }}
           fetch-depth: 0
-          # The PAT is only used by the final push/PR step; the workspace git
-          # config must not retain the default checkout token.
+          # The push/PR step below uses its own explicit token URL; the
+          # workspace git config must not retain the default checkout token.
           persist-credentials: false
 
       - uses: pnpm/action-setup@v5

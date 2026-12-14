@@ -212,6 +212,14 @@ to git as an `http.extraHeader` through the environment (the child also refuses
 caller), and every captured git output is scrubbed before it can reach an error
 message or an artifact.
 
+PR delivery (2026-12-14 ruling, matching the REST and Terraform lanes): the
+refresh workflow pushes its branch and opens the draft PR with the repo-scoped
+`GITHUB_TOKEN`, so the PR author is `github-actions[bot]`. A
+GITHUB_TOKEN-created PR never triggers pull_request workflows, so the workflow
+dispatches site-validation, shared-docs-validate and localized-docs-validate
+explicitly once the PR exists. The shared `REST_UPSTREAM_REFRESH_PAT` is read
+only by the watchdog's dispatch step (the watchdog job holds `contents: read`).
+
 ## Expected normalizations (shadow audit classifies these)
 
 The lark-lane pages drifted in presentation, not in content. The generator

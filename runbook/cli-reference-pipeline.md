@@ -59,9 +59,10 @@ verification failed — that is the error signal.
   and uploaded; a notice explains the suppression.
 - **Stop everything**: disable the watchdog workflow. The refresh workflow is
   dispatch-only, so it cannot start on its own.
-- **No PAT**: `REST_UPSTREAM_REFRESH_PAT` is the shared secret (the CLI refresh
-  workflow aliases it as `CLI_UPSTREAM_REFRESH_PAT` in shell). Without it the
-  plan stays unverified and nothing is dispatched; the scan still reports.
+- **No PAT**: `REST_UPSTREAM_REFRESH_PAT` is the shared secret (read only by the
+  watchdog's dispatch step). Without it the plan stays unverified and nothing is
+  dispatched; the scan still reports. The refresh PR itself is delivered with the
+  built-in `GITHUB_TOKEN` (author `github-actions[bot]`).
 - **Credentials for the scan**: `CLI_UPSTREAM_GITHUB_TOKEN`, falling back to
   `REST_UPSTREAM_GITHUB_TOKEN` then `PRODUCT_DOC_LINKS_GITHUB_TOKEN` (all
   `contents:read` on `zilliztech/zilliz-cloud`); the public tag read uses the

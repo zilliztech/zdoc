@@ -43,10 +43,9 @@ const LANES = Object.freeze({
     branchPrefix: 'cli-upstream-refresh',
     prLabel: 'cli-upstream-refresh',
     killSwitchVar: 'CLI_UPSTREAM_AUTO_REFRESH_DISABLED',
-    // The CLI refresh lane reuses the REST PAT (design/14 §2.3): the
-    // capability is production-proven and the alias CLI_UPSTREAM_REFRESH_PAT
-    // is only a shell-level name inside that workflow, so no new secret is
-    // needed. The notice text names this secret, not the alias.
+    // The CLI lane reuses the REST PAT (design/14 §2.3): the capability is
+    // production-proven, so no new secret is needed. The notice text names
+    // this secret, not an alias.
     patSecret: 'REST_UPSTREAM_REFRESH_PAT',
     // Delivered with the repo-scoped GITHUB_TOKEN (2026-12-14 ruling, matching
     // the REST and Terraform lanes) so the PR author is github-actions[bot];
