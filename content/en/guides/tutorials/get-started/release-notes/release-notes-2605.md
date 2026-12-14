@@ -168,7 +168,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Controlled, regional access** — Access is managed through Storage Integration and Zilliz Cloud RBAC, ensuring only authorized project users can create or manage External Volumes.
 
-        For details, refer to [External Volumes](./external-volume).
+        For details, refer to [External Volumes](/docs/external-volume).
 
         ## Large TopK\{#large-topk}
 

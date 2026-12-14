@@ -108,7 +108,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Enhanced Data Preview** — The Data Preview page now supports upsert for editing individual records in place, one-click insertion of 10, 50, or 100 sample records, and infinite paging for smoother navigation through large datasets.
 
-        - **Collection Creation: Redesigned fields section** — A more intuitive layout for field configuration, making schema setup faster and easier. For details, refer to the Create a collection - Collection schema section in [Manage Collections (Console)](./undefined).
+        - **Collection Creation: Redesigned fields section** — A more intuitive layout for field configuration, making schema setup faster and easier. For details, refer to the Create a collection - Collection schema section in Manage Collections (Console).
 
     </div>
 

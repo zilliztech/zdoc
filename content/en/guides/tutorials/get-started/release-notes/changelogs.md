@@ -402,7 +402,7 @@ Last updated: Dec 7, 2026
 
             - Spark semantic deduplication and abnormal detection
 
-        - 💾 The read-only [external volumes](./external-volume) for import, migration, and external-collection workflows become online.
+        - 💾 The read-only [external volumes](/docs/external-volume) for import, migration, and external-collection workflows become online.
 
         - 🔍︎ Collection-level [large top-K](/docs/use-large-topk) becomes available, expanding the maximum number of returned entities from 16,384 to 1,000,000 for enabled collections
 
@@ -574,7 +574,7 @@ Last updated: Dec 7, 2026
 
     <div>
 
-        - 📦  Stage has been renamed to [Volume](./managed-volume), and becomes GA
+        - 📦  Stage has been renamed to [Volume](/docs/managed-volume), and becomes GA
 
         - [🔐  Organization-level IP Whitelist](./setup-console-ip-allowlist) becomes available
 
@@ -694,7 +694,7 @@ Last updated: Dec 7, 2026
 
         - 🔗  Merge data API for schema evolution.
 
-        - 📦  [Stage](./managed-volume) as a shared staging layer for migration and data import
+        - 📦  [Stage](/docs/managed-volume) as a shared staging layer for migration and data import
 
         - 📅  [Schedule-based cluster autoscaling](./scheduled-scaling)
 

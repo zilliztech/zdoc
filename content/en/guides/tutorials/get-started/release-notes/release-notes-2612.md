@@ -120,7 +120,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Import data into a Global Cluster.** Run the import on the primary cluster. Zilliz Cloud replicates the imported data to secondary clusters. For details, refer to [Global Cluster Explained](./global-cluster-explained).
 
-        - **Upload files to a Managed Volume from the console.** On the volume's **Files** tab, click **Upload Files** to upload local files or a folder. For details, refer to [Managed Volumes](./managed-volume).
+        - **Upload files to a Managed Volume from the console.** On the volume's **Files** tab, click **Upload Files** to upload local files or a folder. For details, refer to [Managed Volumes](/docs/managed-volume).
 
         - **Choose index build levels during offline migration.** When migrating between Zilliz Cloud organizations under the same account, choose Capacity-first, Balanced, or Precision-first for eligible indexed FloatVector, Float16Vector, and BFloat16Vector fields. For details, refer to [Offline Migration](/docs/offline-migration#getting-started).
 

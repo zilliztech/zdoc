@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "connect-for-lake-search",
+  "master_sha": "ffdfe3c9348f63d4096b4defea5803ec74bf657c",
+  "dev_commit": "15a42d694be32e14fa8dbb1dbe4174acde15a4e3",
+  "channel": null,
+  "source_sha256": "f167942476e8315f57afa27e4a2ed90ad346a26f084890e68d3cb804bd4facc9",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/connect-for-lake-search.md",
+      "sha256": "d0b4176e035703a7f952d4b25a48558586db32fa5b47c40373d3787a84e53918",
+      "channels": {
+        "current_sha256": "c198c756fd1b73c97b29f327456ec5ab981549ce7e7ceab7d2cface8d1f6d0d1",
+        "next_sha256": "c198c756fd1b73c97b29f327456ec5ab981549ce7e7ceab7d2cface8d1f6d0d1"
+      }
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/en/byoc/tutorials/development/connect-for-lake-search.md",
+      "sha256": "c46b17f6dbce44075ca0596f2b3bcb2452ac6733e4f1122545e90f781a5ff0f5",
+      "channels": {
+        "current_sha256": "b1e0419f1cda61a683f3f3dfd6fb7dbf69c3b7b7874cb1b93482680fcaa6099e",
+        "next_sha256": "b1e0419f1cda61a683f3f3dfd6fb7dbf69c3b7b7874cb1b93482680fcaa6099e"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "BTrNwoEfYii1e9kf0BScWDpcnA2"
+}

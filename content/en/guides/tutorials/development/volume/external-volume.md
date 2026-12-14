@@ -1,33 +1,34 @@
 ---
 title: "External Volumes | Cloud"
 slug: /external-volume
-sidebar_label: "External Volumes"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "An external volume is a read-only reference to a bucket or path in your own cloud object storage (such as AWS S3 , Google Cloud Storage, or Azure Blob Storage), allowing Zilliz Cloud to access your data in place without copying or moving it. | Cloud"
 type: origin
-token: JaLdw76LPiX003kLpKHcA0n8n2d
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-external-volume
+sidebar_label: "External Volumes"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/external-volume/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # External Volumes
 
-An external volume is a read-only reference to a bucket or path in your own cloud object storage (such as AWS S3 , Google Cloud Storage, or Azure Blob Storage), allowing Zilliz Cloud to access your data in place without copying or moving it. 
 
-This page explains how to create and delete external volumes via the web console and SDKs.                      
+An external volume is a read-only reference to a bucket or path in your own cloud object storage (such as AWS S3 , Google Cloud Storage, or Azure Blob Storage), allowing Zilliz Cloud to access your data in place without copying or moving it.
+
+
+
+This page explains how to create and delete external volumes via the web console and SDKs.
 
 ## Considerations\{#considerations}
 
@@ -45,7 +46,10 @@ This page explains how to create and delete external volumes via the web console
 
 ## Before you start\{#before-you-start}
 
+
 Before creating an external volume, you need to integrate your [AWS S3 bucket](./integrate-with-aws-s3), [Google GCS bucket](./integrate-with-gcp), and [Azure Storage Blob](./integrate-with-azure-blob-storage). Note that the storage integration should be in the same cloud provider and region as the external volume you wish to create.
+
+
 
 ## Create an external volume\{#create-an-external-volume}
 
@@ -56,16 +60,16 @@ Before creating an external volume, you need to integrate your [AWS S3 bucket](.
 
     ```python
     from pymilvus.bulk_writer.volume_manager import VolumeManager
-    
+
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     volume_name = "external_volume"
-    
+
     # Create an EXTERNAL volume
     volume_manager.create_volume(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
@@ -75,9 +79,9 @@ Before creating an external volume, you need to integrate your [AWS S3 bucket](.
         storage_integration_id="integ-xxxx",
         path="data/"
     )
-    
+
     print(f"\nVolume {volume_name} created")
-    
+
     # Note: description is not supported by VolumeManager.create_volume as of pymilvus v3.0.2.
     ```
 
@@ -95,19 +99,19 @@ Before creating an external volume, you need to integrate your [AWS S3 bucket](.
     import io.milvus.bulkwriter.request.volume.DescribeVolumeRequest;
     import io.milvus.bulkwriter.response.volume.VolumeInfo;
     import io.milvus.bulkwriter.request.volume.DeleteVolumeRequest;
-    
+
     String cloudEndpoint = "https://api.cloud.zilliz.com";
     String apiKey = "YOUR_API_KEY";
     String projectId = "proj-xxxxxxxxxxxxxxxxxxxxxxx";
     String regionId = "aws-us-west-2";
     String volumeName = "external_volume";
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
             .withCloudEndpoint(cloudEndpoint)
             .withApiKey(apiKey)
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     CreateVolumeRequest request = CreateVolumeRequest.builder()
             .projectId(projectId)
             .regionId(regionId)
@@ -116,10 +120,10 @@ Before creating an external volume, you need to integrate your [AWS S3 bucket](.
             .storageIntegrationId("integ-xxxx")
             .path("data/")
             .build();
-    
+
     volumeManager.createVolume(request);
     System.out.printf("%nVolume %s created%n", volumeName);
-    
+
     // Note: description is not supported by CreateVolumeRequest as of milvus-sdk-java-bulkwriter v3.0.10.
     ```
 
@@ -153,12 +157,12 @@ Before creating an external volume, you need to integrate your [AWS S3 bucket](.
 
     ```javascript
     import { VolumeManager } from "@zilliz/milvus2-sdk-node";
-    
+
     const volumeManager = new VolumeManager({
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.createVolume({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
         regionId: "aws-us-west-2",
@@ -167,9 +171,9 @@ Before creating an external volume, you need to integrate your [AWS S3 bucket](.
         storageIntegrationId: "integ-xxxx",
         path: "data/"
     });
-    
+
     console.log(res.data);
-    
+
     // Note: description is not supported by VolumeCreateReq as of @zilliz/milvus2-sdk-node v3.0.6.
     ```
 
@@ -188,7 +192,7 @@ Before creating an external volume, you need to integrate your [AWS S3 bucket](.
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/volumes/create" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -203,7 +207,7 @@ Before creating an external volume, you need to integrate your [AWS S3 bucket](.
         "path": "data/",
         "description": "A volume for storing collection data."
     }'
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -231,6 +235,7 @@ Before creating an external volume, you need to integrate your [AWS S3 bucket](.
 
     <Supademo id="cmo15qfif005fy90jzr8ov1sd" title=""  />
 
+
     <Procedures>
 
     1. In the left navigation, click on **Volumes**.
@@ -253,6 +258,8 @@ Before creating an external volume, you need to integrate your [AWS S3 bucket](.
 
     </Procedures>
 
+
+
 ## List volumes\{#list-volumes}
 
 You can view all existing volumes in a project.
@@ -264,19 +271,19 @@ You can view all existing volumes in a project.
 
     ```python
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     # List volumes
     volume_list = volume_manager.list_volumes(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
         current_page=1,
         page_size=10
     )
-    
+
     print("\nlistVolumes results:\n", volume_list.json()["data"])
     ```
 
@@ -290,7 +297,7 @@ You can view all existing volumes in a project.
             .withApiKey("YOUR_API_KEY")
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     ListVolumesRequest request = ListVolumesRequest.builder()
             .projectId("proj-xxxxxxxxxxxxxxxxxxxxxxx")
             .currentPage(1)
@@ -333,13 +340,13 @@ You can view all existing volumes in a project.
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.listVolumes({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
         currentPage: 1,
         pageSize: 10
     });
-    
+
     console.log(res.data);
     ```
 
@@ -358,7 +365,7 @@ You can view all existing volumes in a project.
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/volumes?projectId=proj-xxxxxxxxxxxxxxxxxxxxxxx&currentPage=1&pageSize=10" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -391,19 +398,19 @@ You can check the details of a specific volume.
 
     ```python
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     volume_name = "external_volume"
-    
+
     # Describe an external volume
     volume_info = volume_manager.describe_volume(
         volume_name=volume_name
     )
-    
+
     print("\ndescribeVolume result:\n", volume_info.json()["data"])
     ```
 
@@ -415,13 +422,13 @@ You can check the details of a specific volume.
     String cloudEndpoint = "https://api.cloud.zilliz.com";
     String apiKey = "YOUR_API_KEY";
     String volumeName = "external_volume";
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
             .withCloudEndpoint(cloudEndpoint)
             .withApiKey(apiKey)
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     DescribeVolumeRequest request = DescribeVolumeRequest.builder()
             .volumeName(volumeName)
             .build();
@@ -462,11 +469,11 @@ You can check the details of a specific volume.
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.describeVolume({
         volumeName: "external_volume"
     });
-    
+
     console.log(res.data);
     ```
 
@@ -486,12 +493,12 @@ You can check the details of a specific volume.
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     export VOLUME_NAME="external_volume"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/volumes/${VOLUME_NAME}" \
     --header "Authorization: Bearer ${TOKEN}" \
     --header "Content-Type: application/json"
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -527,7 +534,7 @@ You can check the details of a specific volume.
 
 You can delete an external volume at any time if it is no longer needed.
 
-Deleting an external volume removes only the volume metadata from Zilliz Cloud; your data remains intact in your cloud object storage. 
+Deleting an external volume removes only the volume metadata from Zilliz Cloud; your data remains intact in your cloud object storage.
 
 - **Via SDKs**
 
@@ -536,19 +543,19 @@ Deleting an external volume removes only the volume metadata from Zilliz Cloud; 
 
     ```python
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     volume_name = "external_volume"
-    
+
     # Delete an external volume
     volume_manager.delete_volume(
         volume_name=volume_name
     )
-    
+
     print(f"\nVolume {volume_name} deleted")
     ```
 
@@ -560,17 +567,17 @@ Deleting an external volume removes only the volume metadata from Zilliz Cloud; 
     String cloudEndpoint = "https://api.cloud.zilliz.com";
     String apiKey = "YOUR_API_KEY";
     String volumeName = "external_volume";
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
             .withCloudEndpoint(cloudEndpoint)
             .withApiKey(apiKey)
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     DeleteVolumeRequest request = DeleteVolumeRequest.builder()
             .volumeName(volumeName)
             .build();
-    
+
     volumeManager.deleteVolume(request);
     System.out.printf("%nVolume %s deleted%n", volumeName);
     ```
@@ -608,11 +615,11 @@ Deleting an external volume removes only the volume metadata from Zilliz Cloud; 
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.deleteVolume({
         volumeName: "external_volume"
     });
-    
+
     console.log(res.data);
     ```
 
@@ -632,12 +639,12 @@ Deleting an external volume removes only the volume metadata from Zilliz Cloud; 
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     export VOLUME_NAME="external_volume"
-    
+
     curl --request DELETE \
     --url "${BASE_URL}/v2/volumes/${VOLUME_NAME}" \
     --header "Authorization: Bearer ${TOKEN}" \
     --header "Content-Type: application/json"
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -663,11 +670,13 @@ Deleting an external volume removes only the volume metadata from Zilliz Cloud; 
 
     </Procedures>
 
+
 ## Billing\{#billing}
 
 Creating and using an external volume incurs no Zilliz Cloud charges. No payment method is required.
 
 However, your cloud provider may charge data request fees when Zilliz Cloud reads from your bucket during import or migration. For details, see [Amazon S3 Pricing](https://aws.amazon.com/s3/pricing/), [Google Cloud Storage Pricing](https://cloud.google.com/storage/pricing), or [Azure Blob Storage Pricing](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/).
+
 
 ## FAQs\{#faqs}
 
@@ -681,9 +690,12 @@ To continue using volumes, first settle all outstanding invoices.
 
 Both allow you to import data from your own S3 or GCS bucket. The key differences are:
 
+
 - External volume requires you to integrate an [AWS S3 bucket](./integrate-with-aws-s3), a [Google Cloud Storage bucket](./integrate-with-gcp), or a [Microsoft Azure blob storage container](./integrate-with-azure-blob-storage) with Zilliz Cloud for credential management. Credentials are set up once and reused across multiple volumes and operations. Data engineers do not need direct access to cloud storage keys.
 
-- Direct [external storage import](/docs/import-data-on-web-ui) requires you to provide credentials (access key and secret key) with each import request. This is simpler for one-time imports but does not offer credential separation or reusability.
+
+
+- Direct [external storage import](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) requires you to provide credentials (access key and secret key) with each import request. This is simpler for one-time imports but does not offer credential separation or reusability.
 
 **Can I modify the storage integration or path of an external volume after creation?**
 
@@ -700,6 +712,7 @@ No. External volumes must be in the same cloud provider and region as your clust
 **What do the volume statuses mean?**
 
 The following table lists the possible volume statuses.
+
 
 <table>
    <tr>
@@ -719,4 +732,5 @@ The following table lists the possible volume statuses.
      <td><p>The storage integration validation failed. Check the configuration and retry.</p><p>Application storage integrations are as follows:</p><ul><li><p><a href="./integrate-with-aws-s3">AWS S3 bucket</a>,</p></li><li><p><a href="./integrate-with-gcp">Google Cloud Storage bucket</a>, or</p></li><li><p><a href="./integrate-with-azure-blob-storage">Microsoft Azure blob storage container</a></p></li></ul></td>
    </tr>
 </table>
+
 

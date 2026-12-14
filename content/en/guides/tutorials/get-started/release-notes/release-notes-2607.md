@@ -58,7 +58,7 @@ import Grid from '@site/src/components/Grid';
 
         - **IAM-based authorization:** Authorize bucket access through IAM without embedding long-lived cloud credentials.
 
-        For details, refer to [Integrate with AWS S3](./integrate-with-aws-s3) and [External Volumes](./external-volume).
+        For details, refer to [Integrate with AWS S3](./integrate-with-aws-s3) and [External Volumes](/docs/external-volume).
 
         ## BYOC supports API Key for Cluster Access\{#byoc-supports-api-key-for-cluster-access}
 

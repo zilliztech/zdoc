@@ -132,6 +132,6 @@ The following is an example output.
 
 ## Next steps\{#next-steps}
 
-After the cluster is created, use the cluster ID when connecting to a project endpoint for Search in Lake-Search. For details, see [Connect for Search in Lake-Search](./connect-for-lake-search).
+After the cluster is created, use the cluster ID when connecting to a project endpoint for Search in Lake-Search. For details, see [Connect for Search in Lake-Search](/docs/connect-for-lake-search).
 
 To list, inspect, or drop Lake-Search, see [Manage Lake-Search](./manage-lake-search-clusters).

@@ -96,7 +96,7 @@ import Grid from '@site/src/components/Grid';
 
         With GA, Volume now supports two billing modes: Free Trial Volume and Pay-as-you-go Volume. Pay-as-you-go Volumes will begin billing based on storage usage.
 
-        For details, refer to [Managed Volumes](./managed-volume).
+        For details, refer to [Managed Volumes](/docs/managed-volume).
 
         ## Organization-Level IP Access Allowlist\{#organization-level-ip-access-allowlist}
 

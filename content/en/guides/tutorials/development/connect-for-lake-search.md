@@ -1,17 +1,18 @@
 ---
 title: "Connect for Lake-Search | Cloud"
 slug: /connect-for-lake-search
-sidebar_label: "Connect for Lake-Search"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Use a project endpoint when you want to run Search in Lake-Search or query workloads with compute from a Lake-Search cluster. | Cloud"
 type: origin
-token: BTrNwoEfYii1e9kf0BScWDpcnA2
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-connect-for-lake-search
+sidebar_label: "Connect for Lake-Search"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-for-lake-search/source.md"
 
 ---
 
@@ -43,7 +44,7 @@ This page is for connecting to a project endpoint for Search in Lake-Search. If 
 
 - Create an API key with sufficient permissions for the project and target data.
 
-- Install a Milvus SDK for your use case. For details, refer to [Install SDKs](/docs/install-sdks).
+- Install a Milvus SDK for your use case. For details, refer to [Install SDKs](./install-sdks).
 
 ## Connect to a Project Endpoint\{#connect-to-a-project-endpoint}
 

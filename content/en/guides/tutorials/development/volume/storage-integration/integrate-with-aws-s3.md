@@ -60,7 +60,7 @@ Zilliz Cloud allows you to integrate with Amazon Simple Storage Service (Amazon 
 
         | **Permission** | **Description** |
         | --- | --- |
-        | Read only | Zilliz Cloud can only read files from the bucket. Use for [external volumes](./external-volume) that back external collections. |
+        | Read only | Zilliz Cloud can only read files from the bucket. Use for [external volumes](/docs/external-volume) that back external collections. |
         | Read write | Zilliz Cloud can both read from and write to the bucket. Use for [backup export](./export-backup-files), [audit log forwarding](./audit-logs), or [access log forwarding](./configure-access-logs). |
 
 1. Click **Next**. You'll be redirected to the **Create Amazon S3 Bucket** step:

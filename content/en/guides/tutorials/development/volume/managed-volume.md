@@ -1,26 +1,25 @@
 ---
 title: "Managed Volumes | Cloud"
 slug: /managed-volume
-sidebar_label: "Managed Volumes"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A managed volume is a Zilliz Cloud-hosted object store for holding data files used in import and migration. This page explains how to create, manage, and delete managed volumes via the web console and SDKs. | Cloud"
 type: origin
-token: A33MwQX84iXyQNkzopece3oenye
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-managed-volume
+sidebar_label: "Managed Volumes"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/managed-volume/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Managed Volumes
@@ -31,7 +30,7 @@ This feature is available in all AWS and Google Cloud regions. To use managed vo
 
 </FeatureNote>
 
-A managed volume is a Zilliz Cloud-hosted object store for holding data files used in import and migration. This page explains how to create, manage, and delete managed volumes via the web console and SDKs. 
+A managed volume is a Zilliz Cloud-hosted object store for holding data files used in import and migration. This page explains how to create, manage, and delete managed volumes via the web console and SDKs.
 
 ## Considerations\{#considerations}
 
@@ -49,7 +48,7 @@ A managed volume is a Zilliz Cloud-hosted object store for holding data files us
 
 If you need to create and manage volumes via SDK, you need to initiate a volume manager first.
 
-A volume manager maintains the connection to Zilliz Cloud's volume service. You need to initiate a volume manager before managing volumes. 
+A volume manager maintains the connection to Zilliz Cloud's volume service. You need to initiate a volume manager before managing volumes.
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -140,25 +139,25 @@ You can create a volume on the web console or via SDK.
 
     ```python
     from pymilvus.bulk_writer.volume_manager import VolumeManager
-    
+
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     volume_name = "managed_volume"
-    
+
     # Create a managed volume
     volume_manager.create_volume(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
         region_id="aws-us-west-2",
         volume_name=volume_name
     )
-    
+
     print(f"\nVolume {volume_name} created")
-    
+
     # Volume managed_volume created
     ```
 
@@ -174,28 +173,28 @@ You can create a volume on the web console or via SDK.
     import io.milvus.bulkwriter.request.volume.DescribeVolumeRequest;
     import io.milvus.bulkwriter.response.volume.VolumeInfo;
     import io.milvus.bulkwriter.request.volume.DeleteVolumeRequest;
-    
+
     String cloudEndpoint = "https://api.cloud.zilliz.com";
     String apiKey = "YOUR_API_KEY";
     String projectId = "proj-xxxxxxxxxxxxxxxxxxxxxxx";
     String regionId = "aws-us-west-2";
     String volumeName = "managed_volume";
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
             .withCloudEndpoint(cloudEndpoint)
             .withApiKey(apiKey)
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     CreateVolumeRequest request = CreateVolumeRequest.builder()
             .projectId(projectId)
             .regionId(regionId)
             .volumeName(volumeName)
             .build();
-    
+
     volumeManager.createVolume(request);
     System.out.printf("%nVolume %s created%n", volumeName);
-    
+
     // Volume managed_volume created
     ```
 
@@ -229,20 +228,20 @@ You can create a volume on the web console or via SDK.
 
     ```javascript
     import { VolumeManager } from "@zilliz/milvus2-sdk-node";
-    
+
     const volumeManager = new VolumeManager({
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.createVolume({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
         regionId: "aws-us-west-2",
         volumeName: "managed_volume"
     });
-    
+
     console.log(res.data);
-    
+
     // { volumeName: "managed_volume" }
     ```
 
@@ -261,7 +260,7 @@ You can create a volume on the web console or via SDK.
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/volumes/create" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -273,7 +272,7 @@ You can create a volume on the web console or via SDK.
         "volumeName": "managed_volume",
         "description": "A volume for storing collection data."
     }'
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -351,19 +350,19 @@ You can view all existing volumes in a project.
 
     ```python
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     # List volumes
     volume_list = volume_manager.list_volumes(
         project_id="proj-xxxxxxxxxxxxxxxxxxxxxxx",
         current_page=1,
         page_size=10
     )
-    
+
     print("\nlistVolumes results:\n", volume_list.json()["data"])
     ```
 
@@ -377,7 +376,7 @@ You can view all existing volumes in a project.
             .withApiKey("YOUR_API_KEY")
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     ListVolumesRequest request = ListVolumesRequest.builder()
             .projectId("proj-xxxxxxxxxxxxxxxxxxxxxxx")
             .currentPage(1)
@@ -420,13 +419,13 @@ You can view all existing volumes in a project.
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.listVolumes({
         projectId: "proj-xxxxxxxxxxxxxxxxxxxxxxx",
         currentPage: 1,
         pageSize: 10
     });
-    
+
     console.log(res.data);
     ```
 
@@ -445,7 +444,7 @@ You can view all existing volumes in a project.
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/volumes?projectId=proj-xxxxxxxxxxxxxxxxxxxxxxx&currentPage=1&pageSize=10" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -478,21 +477,21 @@ You can also check the details of a specific managed volume.
 
     ```python
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     volume_name = "managed_volume"
-    
+
     # Describe a volume
     volume_info = volume_manager.describe_volume(
         volume_name=volume_name
     )
-    
+
     print("\ndescribeVolume result:\n", volume_info.json()["data"])
-    
+
     # describeVolume result:
     # {
     #     "volumeName": "managed_volume",
@@ -511,19 +510,19 @@ You can also check the details of a specific managed volume.
     String cloudEndpoint = "https://api.cloud.zilliz.com";
     String apiKey = "YOUR_API_KEY";
     String volumeName = "managed_volume";
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
             .withCloudEndpoint(cloudEndpoint)
             .withApiKey(apiKey)
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     DescribeVolumeRequest request = DescribeVolumeRequest.builder()
             .volumeName(volumeName)
             .build();
     VolumeInfo volumeInfo = volumeManager.describeVolume(request);
     System.out.println("describeVolume result: " + new Gson().toJson(volumeInfo));
-    
+
     // describeVolume result:
     //{
     //    "volumeName": "managed_volume",
@@ -567,11 +566,11 @@ You can also check the details of a specific managed volume.
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.describeVolume({
         volumeName: "managed_volume"
     });
-    
+
     console.log(res.data);
     ```
 
@@ -591,12 +590,12 @@ You can also check the details of a specific managed volume.
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     export VOLUME_NAME="managed_volume"
-    
+
     curl --request GET \
     --url "${BASE_URL}/v2/volumes/${VOLUME_NAME}" \
     --header "Authorization: Bearer ${TOKEN}" \
     --header "Content-Type: application/json"
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -643,7 +642,7 @@ You can upload your data file or folder into a managed volume via SDKs or the we
 
         ```python
         from pymilvus.bulk_writer.volume_file_manager import VolumeFileManager
-        
+
         volume_file_manager = VolumeFileManager(
             cloud_endpoint='https://api.cloud.zilliz.com',
             api_key='YOUR_API_KEY',
@@ -658,13 +657,13 @@ You can upload your data file or folder into a managed volume via SDKs or the we
         ```java
         import io.milvus.bulkwriter.VolumeFileManager;
         import io.milvus.bulkwriter.VolumeFileManagerParam;
-        
+
         VolumeFileManagerParam volumeFileManagerParam = VolumeFileManagerParam.newBuilder()
             .withCloudEndpoint("https://api.cloud.zilliz.com")
             .withApiKey("YOUR_API_KEY")
             .withVolumeName("managed_volume")
             .build();
-        
+
         VolumeFileManager volumeFileManager = new VolumeFileManager(volumeFileManagerParam);
         ```
 
@@ -713,7 +712,7 @@ You can upload your data file or folder into a managed volume via SDKs or the we
 
     1. **Upload file or folder**
 
-        Once the volume file manager is ready, use it to upload file or folder to the specified managed volume. 
+        Once the volume file manager is ready, use it to upload file or folder to the specified managed volume.
 
         - **Upload a file**
 
@@ -724,14 +723,14 @@ You can upload your data file or folder into a managed volume via SDKs or the we
 
             ```python
             result = volume_file_manager.upload_file_to_volume(
-                source_file_path="/path/to/your/local/data/file", 
+                source_file_path="/path/to/your/local/data/file",
                 target_volume_path="data/"
             )
-            
+
             print(f"\nuploadFileToVolume results: {result}")
-            
-            # uploadFileToVolume results: 
-            # 
+
+            # uploadFileToVolume results:
+            #
             # {
             #     "volumeName": "managed_volume",
             #     "path": "data/"
@@ -746,18 +745,18 @@ You can upload your data file or folder into a managed volume via SDKs or the we
             import com.google.gson.Gson;
             import io.milvus.bulkwriter.model.UploadFilesResult;
             import io.milvus.bulkwriter.request.volume.UploadFilesRequest;
-            
+
             UploadFilesRequest request = UploadFilesRequest.builder()
                 .sourceFilePath("/path/to/your/local/data/file")
                 .targetVolumePath("data/")
                 .build();
-            
+
             UploadFilesResult result = volumeFileManager.uploadFilesAsync(request).get();
-            
+
             System.out.println("\nuploadFiles results: " + new Gson().toJson(result));
-            
-            // uploadFileToVolume results: 
-            // 
+
+            // uploadFileToVolume results:
+            //
             // {
             //     "volumeName": "managed_volume",
             //     "path": "data/"
@@ -819,9 +818,9 @@ You can upload your data file or folder into a managed volume via SDKs or the we
                 source_file_path="/path/to/your/local/data/folder/",
                 target_volume_path="data/"
             )
-            
+
             print(f"\nuploadFileToVolume results: {result}")
-            
+
             # uploadFileToVolume results:
             #
             # {
@@ -838,15 +837,15 @@ You can upload your data file or folder into a managed volume via SDKs or the we
             import com.google.gson.Gson;
             import io.milvus.bulkwriter.model.UploadFilesResult;
             import io.milvus.bulkwriter.request.volume.UploadFilesRequest;
-            
+
             UploadFilesRequest request = UploadFilesRequest.builder()
                     .sourceFilePath("/path/to/your/local/data/folder/")
                     .targetVolumePath("data/")
                     .build();
-            
+
             UploadFilesResult result = volumeFileManager.uploadFilesAsync(request).get();
             System.out.println("uploadFiles results: " + new Gson().toJson(result));
-            
+
             // uploadFileToVolume results:
             //
             // {
@@ -965,21 +964,21 @@ Deleted volumes **cannot be recovered**. Proceed with caution.
 
     ```python
     # Initiate a volume manager
-    
+
     volume_manager = VolumeManager(
         cloud_endpoint="https://api.cloud.zilliz.com",
         api_key="YOUR_API_KEY"
     )
-    
+
     volume_name = "managed_volume"
-    
+
     # Delete a volume
     volume_manager.delete_volume(
         volume_name=volume_name
     )
-    
+
     print(f"\nVolume {volume_name} deleted")
-    
+
     # Volume managed_volume deleted
     ```
 
@@ -991,20 +990,20 @@ Deleted volumes **cannot be recovered**. Proceed with caution.
     String cloudEndpoint = "https://api.cloud.zilliz.com";
     String apiKey = "YOUR_API_KEY";
     String volumeName = "managed_volume";
-    
+
     VolumeManagerParam volumeManagerParam = VolumeManagerParam.newBuilder()
             .withCloudEndpoint(cloudEndpoint)
             .withApiKey(apiKey)
             .build();
     VolumeManager volumeManager = new VolumeManager(volumeManagerParam);
-    
+
     DeleteVolumeRequest request = DeleteVolumeRequest.builder()
             .volumeName(volumeName)
             .build();
-    
+
     volumeManager.deleteVolume(request);
     System.out.printf("%nVolume %s deleted%n", volumeName);
-    
+
     // Volume managed_volume deleted
     ```
 
@@ -1041,11 +1040,11 @@ Deleted volumes **cannot be recovered**. Proceed with caution.
         cloudEndpoint: "https://api.cloud.zilliz.com",
         apiKey: "YOUR_API_KEY"
     });
-    
+
     const res = await volumeManager.deleteVolume({
         volumeName: "managed_volume"
     });
-    
+
     console.log(res.data);
     ```
 
@@ -1065,12 +1064,12 @@ Deleted volumes **cannot be recovered**. Proceed with caution.
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
     export VOLUME_NAME="managed_volume"
-    
+
     curl --request DELETE \
     --url "${BASE_URL}/v2/volumes/${VOLUME_NAME}" \
     --header "Authorization: Bearer ${TOKEN}" \
     --header "Content-Type: application/json"
-    
+
     # {
     #     "code": 0,
     #     "data": {
@@ -1147,4 +1146,3 @@ The following table lists the possible volume statuses.
 | --- | --- |
 | **Available** | The volume is active and usable. |
 | **Frozen** | The organization is frozen due to overdue [invoices](/docs/manage-invoice). The volume cannot be used for new operations. Please pay your bill to continue using volumes. |
-

@@ -1,6 +1,6 @@
 # guides Incremental Fetch Plan
 
-Generated: 2026-12-14T03:08:56.778Z
+Generated: 2026-12-14T13:52:32.096Z
 Mode: full
 Build env: uat
 Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
@@ -8,7 +8,7 @@ Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
 ## Summary
 
 - Changed docs: 0 (0 with Feishu tokens)
-- Expanded docs: 129
+- Expanded docs: 125
 - Removed docs: 0
 - Warnings: 1
 
@@ -18,11 +18,9 @@ Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
 
 ## Expanded Tokens
 
-- A33MwQX84iXyQNkzopece3oenye
 - A4jhweVMMigHOpkwDlLcKo0SnFe
 - A5lpwIZcZiTLqakdt6rcCmPcnEe
 - AICcwQ55yiNqEPkjdV6cb2i8nqe
-- BTrNwoEfYii1e9kf0BScWDpcnA2
 - BcXMwUYQ3iD7mEkWKFhcU5PUnB5
 - ByBTwOfgIie7e2k090Mc1EPknSf
 - CEJrwt9sYizQgtkPlBBcJXvRnff
@@ -70,12 +68,10 @@ Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
 - IzXPwUlJ5isTa4kH9KTcC6SfnvZ
 - JNWZwEqkwiDmeSkVPBlc4hnanEe
 - JPNiwF6rPiNe0pkx460cr321nTc
-- JaLdw76LPiX003kLpKHcA0n8n2d
 - JaTxw9EtHivMv9kMSAnckG0vn1b
 - JzapwWCp7iRPDhky5qWczpTonZf
 - KC0pwk70zibIcKkKQdMcysHnn3f
 - KIPiw0RqSieKkjkACwGcvgfLnSe
-- KTWtw4V6SiTpDMkeGMQc8lChn8b
 - KfgvwJKPDi8uDekl2aHcPOvgnSb
 - KhJhw2lOBirGhekK8jbcZkb2nVg
 - KiCTwoFPCiVWCUkJtSecFryfn7g
@@ -154,4 +150,4 @@ Source dir: `packages/docs-tooling/src/lark/meta/sources/guides`
 
 ## Warnings
 
-- Source cache is incomplete (362/418 canonical sources valid).
+- Source cache is incomplete (263/418 canonical sources valid).

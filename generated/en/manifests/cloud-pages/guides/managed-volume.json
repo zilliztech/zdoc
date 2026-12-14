@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "page_id": "managed-volume",
+  "master_sha": "ffdfe3c9348f63d4096b4defea5803ec74bf657c",
+  "dev_commit": "15a42d694be32e14fa8dbb1dbe4174acde15a4e3",
+  "channel": null,
+  "source_sha256": "a92e876aa5a8be6f2881b13066ddb98d67277b6565716bff37ba2e51fb2e6a27",
+  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/development/volume/managed-volume.md",
+      "sha256": "47ed9ce1b8ccc5a51728120f0609be8ae94483cab4a430bf2988a87958f8f991",
+      "channels": {
+        "current_sha256": "91c5f41a0f0d006cbd76ed762ca328853f0b36b082e22807e53bded0e9bc77d8",
+        "next_sha256": "91c5f41a0f0d006cbd76ed762ca328853f0b36b082e22807e53bded0e9bc77d8"
+      }
+    }
+  ],
+  "legacy_feishu_doc_token": "A33MwQX84iXyQNkzopece3oenye"
+}

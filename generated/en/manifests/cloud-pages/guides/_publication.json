@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-  "dev_baseline_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "master_commit": "ffdfe3c9348f63d4096b4defea5803ec74bf657c",
+  "dev_baseline_commit": "15a42d694be32e14fa8dbb1dbe4174acde15a4e3",
   "cache_eligible": true,
   "pages": [
     {
@@ -659,6 +659,25 @@
       "inputs_sha256": "eda8c13e3e20a633875bc8e77dfdb1143ed1be72626a28becd3ddaccf27b52dc"
     },
     {
+      "page_url": "tutorials/development/connect-for-lake-search",
+      "page": "connect-for-lake-search",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/connect-for-lake-search.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/connect-for-lake-search.md",
+          "sha256": "d0b4176e035703a7f952d4b25a48558586db32fa5b47c40373d3787a84e53918"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/connect-for-lake-search.md",
+          "sha256": "c46b17f6dbce44075ca0596f2b3bcb2452ac6733e4f1122545e90f781a5ff0f5"
+        }
+      ],
+      "inputs_sha256": "6a1fce52203892530e68cc129e1632124e783fe07874f5ef47d3ce739d6fed94"
+    },
+    {
       "page_url": "tutorials/development/connect-to-serving-cluster",
       "page": "connect-to-serving-cluster",
       "status": "published",
@@ -925,6 +944,25 @@
       "inputs_sha256": "7e3a8ae4f51cf89a704128b4781d67fec5a40fe6e2d2be429655fdd37ab5d6d2"
     },
     {
+      "page_url": "tutorials/development/database/lake-search-database",
+      "page": "lake-search-database",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/lake-search-database.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/database/lake-search-database.md",
+          "sha256": "7e945dceb2f75f889b27fe92f47e3e2afd16b6d9295c2fba989bc20f8e960a48"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/database/lake-search-database.md",
+          "sha256": "6015593914c77cca370e841ee62af4de037f4331c1cbb301c584d1b8ece59b0b"
+        }
+      ],
+      "inputs_sha256": "1f7995eaf3614fc413ade6bade03b5505e8257b4a202183583cb97745cc90945"
+    },
+    {
       "page_url": "tutorials/development/function/function-and-model-inference-overview",
       "page": "function-and-model-inference-overview",
       "status": "published",
@@ -1070,6 +1108,39 @@
         }
       ],
       "inputs_sha256": "b68a9e8b479b022985b5388cb5d8deb16a62eccdd42392d676ba3e395f149ec9"
+    },
+    {
+      "page_url": "tutorials/development/volume/external-volume",
+      "page": "external-volume",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/external-volume.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/volume/external-volume.md",
+          "sha256": "c950c9bccb4265418f3773c26f0f23adf33c99b08c1822b6a6b46fbe3f019a4b"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "content/en/byoc/tutorials/development/volume/external-volume.md",
+          "sha256": "e5c146e51062edc7a9e4703e266913d42f5313ed46d2137d2f6a68535c7cf32a"
+        }
+      ],
+      "inputs_sha256": "e37e0f1eee9444c3c5009c0b95ab951c3c04cbaca16e8b17e289c5b524888e8b"
+    },
+    {
+      "page_url": "tutorials/development/volume/managed-volume",
+      "page": "managed-volume",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/managed-volume.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/volume/managed-volume.md",
+          "sha256": "47ed9ce1b8ccc5a51728120f0609be8ae94483cab4a430bf2988a87958f8f991"
+        }
+      ],
+      "inputs_sha256": "12aa74d9855a1042f6afb4c30fdb18949ccad24737d59659e3bf8783c60d6597"
     },
     {
       "page_url": "tutorials/get-started/cloud-providers-and-regions",

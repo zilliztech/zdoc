@@ -1681,6 +1681,42 @@
       ]
     },
     {
+      "page_url": "tutorials/development/connect-for-lake-search",
+      "page": "connect-for-lake-search",
+      "feishu_doc_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
+      "feishu_aliases": [
+        "BTrNwoEfYii1e9kf0BScWDpcnA2"
+      ],
+      "anchors": {
+        "Connect for Lake-Search": "connect-for-lake-search",
+        "connect-for-lake-search": "connect-for-lake-search",
+        "Endpoint format": "endpoint-format",
+        "endpoint-format": "endpoint-format",
+        "Before you begin": "before-you-begin",
+        "before-you-begin": "before-you-begin",
+        "Connect to a Project Endpoint": "connect-to-a-project-endpoint",
+        "connect-to-a-project-endpoint": "connect-to-a-project-endpoint",
+        "Create a Search Session": "create-a-search-session",
+        "create-a-search-session": "create-a-search-session",
+        "Authentication": "authentication",
+        "authentication": "authentication",
+        "When to Use This Connection": "when-to-use-this-connection",
+        "when-to-use-this-connection": "when-to-use-this-connection"
+      },
+      "last_seen_record_id": "recvlURuqRVAAw",
+      "record": "generated/en/manifests/cloud-pages/guides/connect-for-lake-search.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/connect-for-lake-search"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/connect-for-lake-search"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/development/connect-to-serving-cluster",
       "page": "connect-to-serving-cluster",
       "feishu_doc_token": "SFPlwOh8cigh8wkm9xLcXHlfnVh",
@@ -2159,6 +2195,42 @@
       ]
     },
     {
+      "page_url": "tutorials/development/database/lake-search-database",
+      "page": "lake-search-database",
+      "feishu_doc_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
+      "feishu_aliases": [
+        "KTWtw4V6SiTpDMkeGMQc8lChn8b"
+      ],
+      "anchors": {
+        "Databases in Lake-Search": "databases-in-lake-search",
+        "databases-in-lake-search": "databases-in-lake-search",
+        "Before you begin": "before-you-begin",
+        "before-you-begin": "before-you-begin",
+        "Supported operations": "supported-operations",
+        "supported-operations": "supported-operations",
+        "Create database": "create-database",
+        "create-database": "create-database",
+        "View databases": "view-databases",
+        "view-databases": "view-databases",
+        "Drop database": "drop-database",
+        "drop-database": "drop-database",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "recvlPqqbOUNjn",
+      "record": "generated/en/manifests/cloud-pages/guides/lake-search-database.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/database/lake-search-database"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/database/lake-search-database"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/development/function/function-and-model-inference-overview",
       "page": "function-and-model-inference-overview",
       "feishu_doc_token": "V7xfwDariioU5GkcmfXctzSEnyc",
@@ -2418,6 +2490,86 @@
         {
           "manual": "guides",
           "path": "tutorials/development/snapshots/manage-snapshots-console"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/volume/external-volume",
+      "page": "external-volume",
+      "feishu_doc_token": "JaLdw76LPiX003kLpKHcA0n8n2d",
+      "feishu_aliases": [
+        "JaLdw76LPiX003kLpKHcA0n8n2d"
+      ],
+      "anchors": {
+        "External Volumes": "external-volumes",
+        "external-volumes": "external-volumes",
+        "Considerations": "considerations",
+        "considerations": "considerations",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create an external volume": "create-an-external-volume",
+        "create-an-external-volume": "create-an-external-volume",
+        "List volumes": "list-volumes",
+        "list-volumes": "list-volumes",
+        "Describe  external volume": "describe-external-volume",
+        "describe-external-volume": "describe-external-volume",
+        "Delete an external volume": "delete-an-external-volume",
+        "delete-an-external-volume": "delete-an-external-volume",
+        "Billing": "billing",
+        "billing": "billing",
+        "FAQs": "faqs",
+        "faqs": "faqs"
+      },
+      "last_seen_record_id": "recvlPsPG3qxgt",
+      "record": "generated/en/manifests/cloud-pages/guides/external-volume.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/volume/external-volume"
+        },
+        {
+          "manual": "guides-byoc",
+          "path": "tutorials/development/volume/external-volume"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/development/volume/managed-volume",
+      "page": "managed-volume",
+      "feishu_doc_token": "A33MwQX84iXyQNkzopece3oenye",
+      "feishu_aliases": [
+        "A33MwQX84iXyQNkzopece3oenye"
+      ],
+      "anchors": {
+        "Managed Volumes": "managed-volumes",
+        "managed-volumes": "managed-volumes",
+        "Considerations": "considerations",
+        "considerations": "considerations",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create a managed volume": "create-a-managed-volume",
+        "create-a-managed-volume": "create-a-managed-volume",
+        "List managed volumes": "list-managed-volumes",
+        "list-managed-volumes": "list-managed-volumes",
+        "Describe managed volume": "describe-managed-volume",
+        "describe-managed-volume": "describe-managed-volume",
+        "Upload data into a managed volume": "upload-data-into-a-managed-volume",
+        "upload-data-into-a-managed-volume": "upload-data-into-a-managed-volume",
+        "Delete data from a managed volume": "delete-data-from-a-managed-volume",
+        "delete-data-from-a-managed-volume": "delete-data-from-a-managed-volume",
+        "Delete a managed volume": "delete-a-managed-volume",
+        "delete-a-managed-volume": "delete-a-managed-volume",
+        "Billing": "billing",
+        "billing": "billing",
+        "FAQs": "faqs",
+        "faqs": "faqs"
+      },
+      "last_seen_record_id": "recvlPsP1kFL8k",
+      "record": "generated/en/manifests/cloud-pages/guides/managed-volume.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/volume/managed-volume"
         }
       ]
     },

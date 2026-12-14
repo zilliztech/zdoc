@@ -602,5 +602,5 @@ Example response:
 
 - To create a Lake-Search cluster, see [Create Lake-Search](./create-lake-search-cluster).
 
-- To connect through a project endpoint, see [Connect for Search in Lake-Search](./connect-for-lake-search).
+- To connect through a project endpoint, see [Connect for Search in Lake-Search](/docs/byoc/connect-for-lake-search).
 

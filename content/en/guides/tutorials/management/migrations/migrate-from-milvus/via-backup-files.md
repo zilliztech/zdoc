@@ -44,9 +44,9 @@ Make sure the following prerequisites are met:
 
     - **From Volume**: 
 
-        - **Managed volume**: For very large local backup files, upload the file to a Zilliz Cloud [managed volume](./managed-volume) first, then specify the file path in that volume.
+        - **Managed volume**: For very large local backup files, upload the file to a Zilliz Cloud [managed volume](/docs/managed-volume) first, then specify the file path in that volume.
 
-        - **External volume**: If your backup files are in a cloud object storage bucket, create an [external volume](./external-volume) that maps to that bucket. You can then migrate data directly from the external volume without providing credentials each time.
+        - **External volume**: If your backup files are in a cloud object storage bucket, create an [external volume](/docs/external-volume) that maps to that bucket. You can then migrate data directly from the external volume without providing credentials each time.
 
 - You have been granted the **Organization Owner** or **Project Admin** role. If you do not have the necessary permissions, contact your Zilliz Cloud Organization Owner.
 

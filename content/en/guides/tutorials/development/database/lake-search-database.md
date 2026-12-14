@@ -1,23 +1,22 @@
 ---
 title: "Databases in Lake-Search | Cloud"
 slug: /lake-search-database
-sidebar_label: "Databases in Lake-Search"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "A database for Search in Lake-Search is a project-level database managed by Zilliz Cloud. It is not tied to a vector database. Use this page to create, view, and drop databases through a project endpoint. | Cloud"
 type: origin
-token: KTWtw4V6SiTpDMkeGMQc8lChn8b
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-lake-search-database
+sidebar_label: "Databases in Lake-Search"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/lake-search-database/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # Databases in Lake-Search
@@ -32,7 +31,7 @@ A database for Search in Lake-Search is a project-level database managed by Zill
 
 <Admonition type="info" title="Notes">
 
-This page is for project-level databases used by Search in Lake-Search. For databases hosted by vector databases, see [Database in Serving Clusters](./database). For a comparison of database models, see [Database Explained](/docs/database-concept).
+This page is for project-level databases used by Search in Lake-Search. For databases hosted by vector databases, see [Database in Serving Clusters](./database). For a comparison of database models, see [Database Explained](./database-concept).
 
 </Admonition>
 
@@ -129,7 +128,6 @@ To drop a database from the Zilliz Cloud console, navigate to your project, clic
 
 ## Next steps\{#next-steps}
 
-- [Database Explained](/docs/database-concept)
+- [Database Explained](./database-concept)
 
 - [Database in Serving Clusters](./database)
-

@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-14T13:52:32.096Z",
+  "generated_at": "2026-12-14T15:48:49.132Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "Ac7xbs2k1ad7bjsCXr0ccHe9nMh",
   "records": [
@@ -2148,45 +2148,50 @@
       "table_name": "Development",
       "placement_type": "canonical",
       "title": "Databases in Lake-Search",
+      "labels": "",
       "slug": "lake-search-database",
-      "doc_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/KTWtw4V6SiTpDMkeGMQc8lChn8b",
-      "source_file": "KTWtw4V6SiTpDMkeGMQc8lChn8b.json",
-      "source_hash": "ac411c45033431c0b0ff9e3f563ce92daaa7f0647cfa980a7f919b42bd63b2a7",
-      "node_metadata": {
-        "requested_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
-        "requested_node_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
-        "node_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
-        "origin_node_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
-        "obj_token": "Y0P3d0FoOoxhTbxOA0mcFprjnZb",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Databases in Lake-Search",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "BZNuwqh6di0QOFkrS7ncW8AnnSd",
-        "node_create_time": "1781246568",
-        "obj_create_time": "1781246568",
-        "obj_edit_time": "1796047507",
-        "revision_id": "74"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/lake-search-database",
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/development/database/lake-search-database",
+      "cloud_page": {
+        "group": "guides",
+        "page": "lake-search-database",
+        "page_url": "tutorials/development/database/lake-search-database",
+        "record": "generated/en/manifests/cloud-pages/guides/lake-search-database.json",
+        "inputs_sha256": "1f7995eaf3614fc413ade6bade03b5505e8257b4a202183583cb97745cc90945",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "current",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/database/lake-search-database"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/development/database/lake-search-database"
+          }
+        ],
+        "last_seen_record_id": "recvlPqqbOUNjn"
       },
-      "node_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
-      "origin_node_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
-      "obj_token": "Y0P3d0FoOoxhTbxOA0mcFprjnZb",
-      "obj_type": "docx",
-      "obj_edit_time": "1796047507",
-      "revision_id": "74",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "parent_record_ids": [
+        "recvlPnpn6mhCU"
+      ],
+      "order": 44,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "B7SFwbn76iUM06kkYzBcffE8nYf",
-        "DtLVw8EUyi6MqMkXh3Cc3rfZnic",
-        "XvTLwH1TEiEHdJksnyIcMCixnic"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/en/byoc/tutorials/development/database/lake-search-database.md",
+        "content/en/guides/tutorials/development/database/lake-search-database.md"
+      ]
     },
     {
       "record_id": "recvlPqRV02Ocr",
@@ -2968,44 +2973,44 @@
       "table_name": "Development",
       "placement_type": "canonical",
       "title": "Managed Volumes",
+      "labels": "Managed Volumes",
       "slug": "managed-volume",
-      "doc_token": "A33MwQX84iXyQNkzopece3oenye",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/A33MwQX84iXyQNkzopece3oenye",
-      "source_file": "A33MwQX84iXyQNkzopece3oenye.json",
-      "source_hash": "beae0f8bfce8ff5e7cd50837d256c7bcc8cb5331362323b56525f4066973b8b5",
-      "node_metadata": {
-        "requested_token": "A33MwQX84iXyQNkzopece3oenye",
-        "requested_node_token": "A33MwQX84iXyQNkzopece3oenye",
-        "node_token": "A33MwQX84iXyQNkzopece3oenye",
-        "origin_node_token": "A33MwQX84iXyQNkzopece3oenye",
-        "obj_token": "IQ0UdsCwboRXzkxPsnXcbWCtnwd",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Managed Volumes",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "ExhcwMGPEiFysQkk37kcj4Q0nQg",
-        "node_create_time": "1775704929",
-        "obj_create_time": "1775704929",
-        "obj_edit_time": "1796615587",
-        "revision_id": "1306"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/managed-volume",
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/development/volume/managed-volume",
+      "cloud_page": {
+        "group": "guides",
+        "page": "managed-volume",
+        "page_url": "tutorials/development/volume/managed-volume",
+        "record": "generated/en/manifests/cloud-pages/guides/managed-volume.json",
+        "inputs_sha256": "12aa74d9855a1042f6afb4c30fdb18949ccad24737d59659e3bf8783c60d6597",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "current",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/volume/managed-volume"
+          }
+        ],
+        "last_seen_record_id": "recvlPsP1kFL8k"
       },
-      "node_token": "A33MwQX84iXyQNkzopece3oenye",
-      "origin_node_token": "A33MwQX84iXyQNkzopece3oenye",
-      "obj_token": "IQ0UdsCwboRXzkxPsnXcbWCtnwd",
-      "obj_type": "docx",
-      "obj_edit_time": "1796615587",
-      "revision_id": "1306",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "parent_record_ids": [
+        "recvlPnt69nRDV"
+      ],
+      "order": 65,
       "publish_targets": [
-        "Zilliz.SaaS"
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "A33MwQX84iXyQNkzopece3oenye",
-        "A3YdwRQwoiDLfkkPbwOcEOr3nLe",
-        "PNj2w5fY9ifr82kbX8ucKgXAn0r"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/en/guides/tutorials/development/volume/managed-volume.md"
+      ]
     },
     {
       "record_id": "recvlPsPG3qxgt",
@@ -3013,47 +3018,50 @@
       "table_name": "Development",
       "placement_type": "canonical",
       "title": "External Volumes",
+      "labels": "External Volumes",
       "slug": "external-volume",
-      "doc_token": "JaLdw76LPiX003kLpKHcA0n8n2d",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/JaLdw76LPiX003kLpKHcA0n8n2d",
-      "source_file": "JaLdw76LPiX003kLpKHcA0n8n2d.json",
-      "source_hash": "0ce8a675507de9428e4a3fdf810a08d9d64d177e4a671c266236884f19fe2700",
-      "node_metadata": {
-        "requested_token": "JaLdw76LPiX003kLpKHcA0n8n2d",
-        "requested_node_token": "JaLdw76LPiX003kLpKHcA0n8n2d",
-        "node_token": "JaLdw76LPiX003kLpKHcA0n8n2d",
-        "origin_node_token": "JaLdw76LPiX003kLpKHcA0n8n2d",
-        "obj_token": "YJZmdK0BKo9dBwxk72Ucv3Fnnab",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "External Volumes",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "ExhcwMGPEiFysQkk37kcj4Q0nQg",
-        "node_create_time": "1775704989",
-        "obj_create_time": "1775704989",
-        "obj_edit_time": "1794289673",
-        "revision_id": "1335"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/external-volume",
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/development/volume/external-volume",
+      "cloud_page": {
+        "group": "guides",
+        "page": "external-volume",
+        "page_url": "tutorials/development/volume/external-volume",
+        "record": "generated/en/manifests/cloud-pages/guides/external-volume.json",
+        "inputs_sha256": "e37e0f1eee9444c3c5009c0b95ab951c3c04cbaca16e8b17e289c5b524888e8b",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "current",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/volume/external-volume"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/development/volume/external-volume"
+          }
+        ],
+        "last_seen_record_id": "recvlPsPG3qxgt"
       },
-      "node_token": "JaLdw76LPiX003kLpKHcA0n8n2d",
-      "origin_node_token": "JaLdw76LPiX003kLpKHcA0n8n2d",
-      "obj_token": "YJZmdK0BKo9dBwxk72Ucv3Fnnab",
-      "obj_type": "docx",
-      "obj_edit_time": "1794289673",
-      "revision_id": "1335",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "parent_record_ids": [
+        "recvlPnt69nRDV"
+      ],
+      "order": 66,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "FuX7w7cfZisGBmk8chnco3msnud",
-        "INoRwFTjfiindPkaNlwc9XAgnkh",
-        "IzXPwUlJ5isTa4kH9KTcC6SfnvZ",
-        "KkdswLx2bi4bgCkY6bEc7Do9neh",
-        "PAViwMSb3iVMzuk56z3c1zfRnwh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/en/byoc/tutorials/development/volume/external-volume.md",
+        "content/en/guides/tutorials/development/volume/external-volume.md"
+      ]
     },
     {
       "record_id": "recvlPsV5bHaSt",
@@ -5893,44 +5901,48 @@
       "table_name": "Development",
       "placement_type": "canonical",
       "title": "Connect for Lake-Search",
+      "labels": "",
       "slug": "connect-for-lake-search",
-      "doc_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/BTrNwoEfYii1e9kf0BScWDpcnA2",
-      "source_file": "BTrNwoEfYii1e9kf0BScWDpcnA2.json",
-      "source_hash": "e50e3c74c1575be5a21e3674d54657c106a71b02ba7e8a163c56f45ab2d32de5",
-      "node_metadata": {
-        "requested_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
-        "requested_node_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
-        "node_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
-        "origin_node_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
-        "obj_token": "EZNKd6sP5oyCc8xOpmgcIy3Pnfd",
-        "obj_type": "docx",
-        "node_type": "origin",
-        "title": "Connect for Lake-Search",
-        "space_id": "7167193056431783939",
-        "parent_node_token": "YIJlw9EUpit195kOx5GcYvHCn1e",
-        "node_create_time": "1781243072",
-        "obj_create_time": "1781243072",
-        "obj_edit_time": "1796055165",
-        "revision_id": "125"
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/connect-for-lake-search",
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/development/connect-for-lake-search",
+      "cloud_page": {
+        "group": "guides",
+        "page": "connect-for-lake-search",
+        "page_url": "tutorials/development/connect-for-lake-search",
+        "record": "generated/en/manifests/cloud-pages/guides/connect-for-lake-search.json",
+        "inputs_sha256": "6a1fce52203892530e68cc129e1632124e783fe07874f5ef47d3ce739d6fed94",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "current",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/connect-for-lake-search"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/development/connect-for-lake-search"
+          }
+        ],
+        "last_seen_record_id": "recvlURuqRVAAw"
       },
-      "node_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
-      "origin_node_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
-      "obj_token": "EZNKd6sP5oyCc8xOpmgcIy3Pnfd",
-      "obj_type": "docx",
-      "obj_edit_time": "1796055165",
-      "revision_id": "125",
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "parent_record_ids": [],
+      "order": 1,
       "publish_targets": [
-        "Zilliz.PaaS",
-        "Zilliz.SaaS"
+        "zilliz.paas",
+        "zilliz.saas"
       ],
       "publish_status": "Draft",
       "release_channel": "current",
-      "outgoing_tokens": [
-        "J274wT61xiEM4fkYeL8cMb4Pnbd",
-        "ZWwJwKjeDi7SJGkzUQ0c7XfBnqh"
-      ],
-      "output_paths": []
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/en/byoc/tutorials/development/connect-for-lake-search.md",
+        "content/en/guides/tutorials/development/connect-for-lake-search.md"
+      ]
     },
     {
       "record_id": "recvlUSVyvMKjY",
@@ -22637,11 +22649,33 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "BTrNwoEfYii1e9kf0BScWDpcnA2",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/BTrNwoEfYii1e9kf0BScWDpcnA2",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/connect-for-lake-search",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/development/connect-for-lake-search",
+      "cloud_page": {
+        "group": "guides",
+        "page": "connect-for-lake-search",
+        "page_url": "tutorials/development/connect-for-lake-search",
+        "record": "generated/en/manifests/cloud-pages/guides/connect-for-lake-search.json",
+        "inputs_sha256": "12bc0a8f4217071786b98c9b832efbefd7295765352908db9e6cb5a297c042e0",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "current",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/connect-for-lake-search"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/development/connect-for-lake-search"
+          }
+        ],
+        "last_seen_record_id": "recvlURuqRVAAw"
+      }
     },
     {
       "record_id": "recvlPnndXsUTo",
@@ -23921,11 +23955,33 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "KTWtw4V6SiTpDMkeGMQc8lChn8b",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/KTWtw4V6SiTpDMkeGMQc8lChn8b",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/lake-search-database",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/development/database/lake-search-database",
+      "cloud_page": {
+        "group": "guides",
+        "page": "lake-search-database",
+        "page_url": "tutorials/development/database/lake-search-database",
+        "record": "generated/en/manifests/cloud-pages/guides/lake-search-database.json",
+        "inputs_sha256": "8e644ec9814fe501714611ab11324803cf38aebaed91c24045fb81af7557fcea",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "current",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/database/lake-search-database"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/development/database/lake-search-database"
+          }
+        ],
+        "last_seen_record_id": "recvlPqqbOUNjn"
+      }
     },
     {
       "record_id": "recvlPnrtMmScA",
@@ -24579,11 +24635,29 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "A33MwQX84iXyQNkzopece3oenye",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/A33MwQX84iXyQNkzopece3oenye",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/managed-volume",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/development/volume/managed-volume",
+      "cloud_page": {
+        "group": "guides",
+        "page": "managed-volume",
+        "page_url": "tutorials/development/volume/managed-volume",
+        "record": "generated/en/manifests/cloud-pages/guides/managed-volume.json",
+        "inputs_sha256": "3b13bea16c007397e7be4dff234b328e5e17e85e80a9bc46726f9df1f01510f2",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "current",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/volume/managed-volume"
+          }
+        ],
+        "last_seen_record_id": "recvlPsP1kFL8k"
+      }
     },
     {
       "record_id": "recvlPsPG3qxgt",
@@ -24602,11 +24676,33 @@
         "zilliz.saas"
       ],
       "progress": "Draft",
-      "doc_token": "JaLdw76LPiX003kLpKHcA0n8n2d",
-      "doc_link": "https://zilliverse.feishu.cn/wiki/JaLdw76LPiX003kLpKHcA0n8n2d",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/external-volume",
       "ref_target": null,
       "ref_target_token": null,
-      "ref_target_anchor": null
+      "ref_target_anchor": null,
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/development/volume/external-volume",
+      "cloud_page": {
+        "group": "guides",
+        "page": "external-volume",
+        "page_url": "tutorials/development/volume/external-volume",
+        "record": "generated/en/manifests/cloud-pages/guides/external-volume.json",
+        "inputs_sha256": "2c04bf6f2c15c36297eda40e34b0992c19be70d790ab706088f4bf6a03985684",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "current",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/development/volume/external-volume"
+          },
+          {
+            "manual": "guides-byoc",
+            "path": "tutorials/development/volume/external-volume"
+          }
+        ],
+        "last_seen_record_id": "recvlPsPG3qxgt"
+      }
     },
     {
       "record_id": "recvlW3nt9PgV8",
@@ -33856,7 +33952,7 @@
   "table_digests": {
     "tbl9BeCMjBmalJVb": "addb5338ec2d49fb4338546781bf4c0c7793c8f4ddd322b50a920f84bd9d505e",
     "tblLMqwkNDtAEK5p": "71b944e3ecee603b5e4c31ae6c463cc11f6a218b81fe76bf85a550f6d07e2600",
-    "tblWv7PjNDsexddH": "55894a7af5eb8ed2cad941d938eacacdd98cdd7e518559a45afded845cec701a",
+    "tblWv7PjNDsexddH": "9cc32071a9acd4170f5e9d45558a2c980582107c06b24af7ea789f0c621334cf",
     "tblZMzoITXNsyKmQ": "6921708d5a9803cd693563f7d28d600c88a125a989d4eeca87c06486d89f6a35",
     "tblb929onfgAPW90": "02d3dab1efc1197245ef1f28d230fccb291c80932befa95767d1957fbb99195c",
     "tblbIuN0ns3QWcQR": "fe9ce75515640501aaa6059f4cdd52e43138768a88d368b2e95d25281976389d",
