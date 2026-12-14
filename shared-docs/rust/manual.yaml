@@ -65,6 +65,9 @@ exclude:
 milvus_values:
   endpoint: http://localhost:19530
   token: root:Milvus
+cloud_pages:
+  Client/MilvusClientV2Session.md:
+    file: MilvusClientV2Session.md
 transforms:
   Client/ConnectConfig.md:
     - operation: replace
