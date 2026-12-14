@@ -15,6 +15,7 @@ const names = [
   'cliSidebar',
   'rustSidebar',
   'restfulSidebar',
+  'terraformSidebar',
 ] as const;
 
 // References with a published zh-CN translation must be non-empty. cpp is
@@ -23,7 +24,10 @@ const names = [
 // rust is excluded for now: its zh-CN tree is machine-translated from the first
 // production fetch, so it starts empty like cpp and the exclusion flips when the
 // translation lands.
-const translatedNames = names.filter(name => name !== 'cppSidebar' && name !== 'rustSidebar');
+// terraform is excluded: its generated sidebar is candidate-derived (the sync's
+// generated phase produces it), so a master checkout legitimately resolves an
+// empty sidebar until the first sync publishes it onto dev.
+const translatedNames = names.filter(name => name !== 'cppSidebar' && name !== 'rustSidebar' && name !== 'terraformSidebar');
 
 type SidebarNode = Readonly<{
   label?: string;
@@ -39,7 +43,7 @@ function collectCategoryLabels(items: readonly SidebarNode[]): string[] {
 }
 
 describe('zh-CN reference sidebars', () => {
-  it('loads eight isolated published sidebars', () => {
+  it('loads nine isolated published sidebars', () => {
     expect(Object.keys(sidebars)).toEqual(names);
     for (const name of names) {
       expect(Array.isArray(sidebars[name])).toBe(true);
