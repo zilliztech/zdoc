@@ -33,15 +33,24 @@ sources:
 # scope. `discovery: true` lets the lane *propose* unknown cloud-looking identifiers — it never
 # edits this file, the lexicon, or `manual.yaml`.
 watchers:
-  # Client/session.md publishes the cloud-only `MilvusClient.session(clusterId)` (a lightweight
-  # DQL session that injects `cluster_id` into search/query/get requests; the open-source
-  # server has no equivalent). It stayed unregistered until upstream retired the pages it
-  # duplicated in the shared tree: milvus-io/web-content#1383 (closed 2026-12-10, the session
-  # family removed), so the zdoc page is now the only session documentation and its identity is
-  # free (the D4 ruling: keep ours, never mirror an upstream page). `discovery: false` on
-  # purpose: session hunks bind through `semantic:session` (T0) and the rest of the file through
-  # the path tier, while the group-level discovery already proposes unknown identifiers — this
-  # watcher must not pull every unknown `MilvusClient.ts` identifier into the page.
+  # Client/session.md and Client/close.md publish the cloud-only `MilvusClient.session(clusterId)`
+  # and `session.close()` APIs (a lightweight DQL session that injects `cluster_id` into
+  # search/query/get requests; the open-source server has no equivalent). They stayed unregistered
+  # until upstream retired the session family in the shared tree: milvus-io/web-content#1383/#1385
+  # (closed 2026-12-10), freeing both page identities (the D4 ruling: keep ours, never mirror an
+  # upstream page). `discovery: false` on purpose: session hunks bind through `semantic:session`
+  # (T0) and the rest of the file through the path tier, while the group-level discovery already
+  # proposes unknown identifiers — these watchers must not pull every unknown `MilvusClient.ts`
+  # identifier into the pages.
+  - name: client-close
+    source: sdk
+    paths:
+      - milvus/MilvusClient.ts
+    symbols: [semantic:session]
+    discovery: false
+    cloud_pages:
+      - Client/close.md
+
   - name: client-session
     source: sdk
     paths:

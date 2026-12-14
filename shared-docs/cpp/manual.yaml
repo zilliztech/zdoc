@@ -1198,6 +1198,25 @@ metadata:
       - cloud
       - GetCollectionStats()
       - cppv30
+  Collections/GetRefreshExternalCollectionProgress.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation gets progress for a refresh-external-collection job. Use it to poll job completion and inspect failure reasons.
+    notebook: false
+    type: docx
+    token: X9AodAxugobD0Yxt7S9c27z9nNg
+    sidebar_position: 39
+    keywords:
+      - Zilliz Cloud
+      - what is milvus
+      - milvus database
+      - milvus lite
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - GetRefreshExternalCollectionProgress()
+      - cppv30
   Collections/HasCollection.md:
     beta: false
     deprecate_since: false
@@ -1254,6 +1273,46 @@ metadata:
       - zilliz cloud
       - cloud
       - ListCollections()
+      - cppv30
+  Collections/ListRefreshExternalCollectionJobs.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation lists refresh jobs for external collections. Use it to inspect historical or in-flight external collection refresh activity.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: M9b1dFp2ioszBwxqFKUcs6gYn2e
+    sidebar_position: 40
+    keywords:
+      - milvus db
+      - milvus vector db
+      - Zilliz Cloud
+      - what is milvus
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - ListRefreshExternalCollectionJobs()
+      - cppv30
+  Collections/RefreshExternalCollection.md:
+    beta: false
+    deprecate_since: false
+    added_since: v3.0.x
+    description: This operation starts a refresh job for an external collection. Use it after external data changes and the collection metadata needs to be refreshed.
+    last_modified: v3.0.x
+    notebook: false
+    type: docx
+    token: BRFNded7LoGTfJxgz9kcq20Vnmg
+    sidebar_position: 41
+    keywords:
+      - Vector search
+      - knn algorithm
+      - HNSW
+      - What is unstructured data
+      - zilliz
+      - zilliz cloud
+      - cloud
+      - RefreshExternalCollection()
       - cppv30
   Collections/RenameCollection.md:
     beta: false
@@ -1814,25 +1873,6 @@ metadata:
       - cloud
       - GetLoadState()
       - cppv30
-  Management/GetRefreshExternalCollectionProgress.md:
-    beta: false
-    deprecate_since: false
-    added_since: v3.0.x
-    description: This operation gets progress for a refresh-external-collection job. Use it to poll job completion and inspect failure reasons.
-    notebook: false
-    type: docx
-    token: X9AodAxugobD0Yxt7S9c27z9nNg
-    sidebar_position: 23
-    keywords:
-      - Zilliz Cloud
-      - what is milvus
-      - milvus database
-      - milvus lite
-      - zilliz
-      - zilliz cloud
-      - cloud
-      - GetRefreshExternalCollectionProgress()
-      - cppv30
   Management/IndexDesc.md:
     beta: false
     deprecate_since: false
@@ -1932,26 +1972,6 @@ metadata:
       - cloud
       - ListQuerySegments()
       - cppv30
-  Management/ListRefreshExternalCollectionJobs.md:
-    beta: false
-    deprecate_since: false
-    added_since: v3.0.x
-    description: This operation lists refresh jobs for external collections. Use it to inspect historical or in-flight external collection refresh activity.
-    last_modified: v3.0.x
-    notebook: false
-    type: docx
-    token: M9b1dFp2ioszBwxqFKUcs6gYn2e
-    sidebar_position: 24
-    keywords:
-      - milvus db
-      - milvus vector db
-      - Zilliz Cloud
-      - what is milvus
-      - zilliz
-      - zilliz cloud
-      - cloud
-      - ListRefreshExternalCollectionJobs()
-      - cppv30
   Management/LoadCollection.md:
     beta: false
     deprecate_since: false
@@ -2010,26 +2030,6 @@ metadata:
       - zilliz cloud
       - cloud
       - Optimize()
-      - cppv30
-  Management/RefreshExternalCollection.md:
-    beta: false
-    deprecate_since: false
-    added_since: v3.0.x
-    description: This operation starts a refresh job for an external collection. Use it after external data changes and the collection metadata needs to be refreshed.
-    last_modified: v3.0.x
-    notebook: false
-    type: docx
-    token: BRFNded7LoGTfJxgz9kcq20Vnmg
-    sidebar_position: 25
-    keywords:
-      - Vector search
-      - knn algorithm
-      - HNSW
-      - What is unstructured data
-      - zilliz
-      - zilliz cloud
-      - cloud
-      - RefreshExternalCollection()
       - cppv30
   Management/RefreshLoad.md:
     beta: false
@@ -2621,3 +2621,8 @@ exclude:
 milvus_values:
   endpoint: http://localhost:19530
   token: root:Milvus
+cloud_pages:
+  Client/MilvusClientV2Session.md:
+    file: MilvusClientV2Session.md
+  Client/Session.md:
+    file: Session.md
