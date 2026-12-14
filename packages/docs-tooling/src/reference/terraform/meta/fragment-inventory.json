@@ -4,6 +4,9 @@
   "locales": {
     "en": {
       "root": "content/en/reference/terraform"
+    },
+    "zh-CN": {
+      "root": "content/zh-CN/reference/terraform"
     }
   },
   "pages": [

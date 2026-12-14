@@ -24,6 +24,7 @@ export const referenceNavigation = {
       {label: "C++ SDK", href: "/reference/cpp", prefix: "/reference/cpp", icon: "cpp"},
       {label: "Rust SDK", href: "/reference/rust", prefix: "/reference/rust", icon: "rust"},
       {label: "RESTful API", href: "/reference/restful", prefix: "/reference/restful", icon: "rest"},
+      {label: "Terraform Provider", href: "/reference/terraform", prefix: "/reference/terraform", icon: "code"},
     ],
     standalone: {label: "Zilliz CLI", href: "/reference/cli/cli/overview", prefix: "/reference/cli", icon: "terminal"},
   },
