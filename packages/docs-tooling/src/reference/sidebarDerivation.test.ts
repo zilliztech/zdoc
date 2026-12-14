@@ -10,6 +10,7 @@ import {
   deriveReferenceSidebar,
   deriveReferenceSidebarPublicationEntries,
   deriveZhCnReferenceSidebarEntries,
+  deriveZhCnReferenceSidebarGroupEntries,
 } from './sidebarDerivation';
 
 const roots: string[] = [];
@@ -322,5 +323,70 @@ describe('Chinese Reference sidebar derivation', () => {
       .replace(/\n$/u, '')) as Array<{label: string}>;
     expect(keyedEntry[0].label).toBe(`${keyed} provider`);
     expect(keyedEntry[1].label).toBe(`${keyed} 分类`);
+  });
+
+  it('keeps generator-owned zh sidebars byte-identical in group entries while re-deriving translated ones', () => {
+    const repositoryRoot = fixture();
+    const sidebars = referenceSidebarNames();
+    const zhSidebars = zhReferenceSidebarNames();
+    // The registry projection of GENERATOR_OWNED_ZH_REFERENCE_SIDEBARS.
+    const generatorOwned = new Set(zhSidebars.filter(sidebar => manualRegistry
+      .find(manual => manual.presentation?.sidebar === sidebar)
+      ?.presentation?.specGenerated === true));
+    expect(generatorOwned.size).toBeGreaterThan(0);
+    // Leave one generator-owned member of the group without a published zh
+    // sidebar so the bootstrap fallback (derive from the English template)
+    // stays covered alongside the passthrough.
+    const fallbackName = [...generatorOwned].find(name => name !== 'restful')!;
+    write(repositoryRoot, 'config/reference-navigation.json', JSON.stringify({
+      targets: sidebars.map(sidebar => ({sidebar, landingPage: `api/${sidebar}/${sidebar}/${sidebar}.md`})),
+    }));
+    for (const sidebar of sidebars) {
+      write(repositoryRoot, `content/en/reference/api/${sidebar}/${sidebar}/${sidebar}.md`, [
+        '---',
+        `sidebar_label: ${sidebar} overview`,
+        '---',
+        `# ${sidebar}`,
+        '',
+      ].join('\n'));
+      write(repositoryRoot, `generated/en/sidebars/${sidebar}.sidebar.js`, [
+        `module.exports = [{type: 'doc', id: 'api/${sidebar}/${sidebar}/${sidebar}', label: '${sidebar} English'}]`,
+        '',
+      ].join('\n'));
+      if (!zhSidebars.includes(sidebar)) continue;
+      write(repositoryRoot, `content/zh-CN/reference/api/${sidebar}/${sidebar}/${sidebar}.md`, `# ${sidebar} 概览\n`);
+      // Generator-owned manuals publish their zh sidebar from the i18n overlay;
+      // translated manuals' zh sidebar files are stale lane products whose
+      // labels a translation refresh must still be able to relabel.
+      if (sidebar !== fallbackName) {
+        const generatorZhSidebar = [
+          {type: 'doc', id: `api/${sidebar}/${sidebar}/${sidebar}`, label: `${sidebar} generator`, key: `doc:api/${sidebar}/${sidebar}/${sidebar}`},
+          {type: 'category', label: `${sidebar} 分类`, key: `category:api/${sidebar}/${sidebar}`, items: []},
+        ];
+        write(repositoryRoot, `generated/zh-CN/sidebars/${sidebar}.sidebar.js`, `module.exports = ${JSON.stringify(generatorZhSidebar, null, 2)}\n`);
+      }
+    }
+
+    const entries = Object.fromEntries(
+      deriveZhCnReferenceSidebarGroupEntries(repositoryRoot, 'reference-landings')
+        .map(([relativePath, contents]) => [relativePath, contents]),
+    );
+    const parse = (contents: string): Array<{label?: string}> => JSON.parse(
+      contents.replace(/^module\.exports = /u, '').replace(/\n$/u, ''),
+    ) as Array<{label?: string}>;
+
+    for (const sidebar of zhSidebars.filter(name => name !== 'restful')) {
+      const item = parse(entries[`generated/zh-CN/sidebars/${sidebar}.sidebar.js`]!)[0];
+      if (generatorOwned.has(sidebar) && existsSync(path.join(repositoryRoot, `generated/zh-CN/sidebars/${sidebar}.sidebar.js`))) {
+        // Generator bytes survive the group refresh untouched.
+        const seeded = readFileSync(path.join(repositoryRoot, `generated/zh-CN/sidebars/${sidebar}.sidebar.js`), 'utf8');
+        expect(entries[`generated/zh-CN/sidebars/${sidebar}.sidebar.js`]).toBe(seeded);
+        expect(item.label).toBe(`${sidebar} generator`);
+      } else {
+        // Translated manuals and generator-owned manuals without a published zh
+        // sidebar still derive labels from the zh content metadata.
+        expect(item.label).toBe(`${sidebar} 概览`);
+      }
+    }
   });
 });
