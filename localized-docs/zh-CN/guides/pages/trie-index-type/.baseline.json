@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "trie-index-type",
-    "dev_commit": "084d70306588d3f38073e569daf5ee40711d9097",
+    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/trie-index-type.mdx",
     "manifest_path": "generated/en/manifests/shared-pages/guides/trie-index-type.json",
-    "file_sha256": "2735b58ebe36611a630f8dee49032769b5aa0f428215d79fec702f4d4eb09013",
+    "file_sha256": "d0174de11ba32ae34425be6d2b90f14c115db0d8372df1b24e14cd9ff7e3fa5b",
     "channels": {
       "current_sha256": "06cdf957b5329aa17596454997f41614bff14c43a4658231e8963b18c52950c3",
-      "next_sha256": "06cdf957b5329aa17596454997f41614bff14c43a4658231e8963b18c52950c3"
+      "next_sha256": "9cfa60de6ac034b50ab7b31a9dbef2cc92a1dd470d04152e3123c7da9af8ca01"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "b3c6b696d29d2491167f5332c814810f3de081d173ea48c658ae7275d1586311",
+    "source_sha256": "8ce08e643533f3ef00eb856236a062e7485da8ce058664c4480b0784aaf8528b",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-07T00:12:57.186Z"
+    "updated_at": "2026-12-14T00:14:47.356Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -40,8 +40,8 @@
     },
     {
       "anchor": "filter-acceleration",
-      "en_sha256": "1c770dcdbaf00b358f9f5b8c583f37cfa5894050ba0c0cb3bce530651106e27b",
-      "zh_sha256": "cbc3ecd5407c551d6a0ce88e0082fca750bf4f49799c5b35830508630c6b248a",
+      "en_sha256": "0b6a1cb437cc2fd71ae9d9e75eb3043c0fbfe504c6eb38a2dc7d4249f59ba8e2",
+      "zh_sha256": "6882d8995e9c12cde4320fd5ac2ec4e6ce6d9c1a97a3124fe74dfe55c12db730",
       "code_blocks": []
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "anchor": "drop-an-index",
-      "en_sha256": "569b72a6d985865ffec6ee8829d4202b64d4dcace0c29f9d403974de06bc22d0",
+      "en_sha256": "8e438f41b564fc8b09ac404f905be0313672ef48fafc6c3d6c724823f04df7c1",
       "zh_sha256": "2b3e28351d6f080fb9943fc64830deb32501251e27aa944533ceacd5313876b7",
       "code_blocks": [
         {
