@@ -1,22 +1,22 @@
 ---
 title: "データレジリエンス | Cloud"
 slug: /data-resilience
-sidebar_label: "データレジリエンス"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、フルマネージドのベクトルデータベースサービスとして、エンタープライズグレードの高可用性（HA）と災害復旧（DR）機能を提供し、さまざまな障害シナリオ下でミッションクリティカルなデータとサービスの継続的な可用性を確保します。 | Cloud"
 type: origin
-token: YBDGwmFYkiRmRIkKGsscRjDmnIb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-data-resilience
+sidebar_label: "データレジリエンス"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-resilience/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # データレジリエンス
 
@@ -65,7 +65,7 @@ Zilliz Cloud は、フルマネージドのベクトルデータベースサー�
 
 <Admonition type="info" title="Notes">
 
-Cross-region HA は 2025 年 11 月に利用可能になる予定です。 
+Cross-region HA は 2025 年 11 月に提供予定です。
 
 </Admonition>
 
@@ -133,9 +133,9 @@ Cross-region HA は 2025 年 11 月に利用可能になる予定です。
 
 **Q1: Standard および Enterprise プランはどのように高可用性を実現しますか？**
 
-**アーキテクチャ設計**  
+**アーキテクチャ設計**
 
-Zilliz Cloud は、コンピューティングとストレージを分離したアーキテクチャを採用し、3 つのデータタイプを使用します。  
+Zilliz Cloud は、コンピューティングとストレージを分離したアーキテクチャを採用し、次の 3 種類のデータを扱います。
 
 - **Metadata:** etcd に保存（3 レプリカ、RAFT プロトコル）
 
@@ -143,7 +143,7 @@ Zilliz Cloud は、コンピューティングとストレージを分離した�
 
 - **Raw & インデックスデータ:** オブジェクトストレージに保存され、クラウドストレージのネイティブ HA を継承
 
-**コンピューティングノードの HA**  
+**コンピューティングノードの HA**
 
 - Kubernetes によって管理され、自動スケジューリングされます
 
@@ -153,9 +153,9 @@ Zilliz Cloud は、コンピューティングとストレージを分離した�
 
 - インデックスとデータはストレージから再ロードされ、復旧時間は 1 分未満です
 
-**コスト最適化**  
+**コスト最適化**
 
-- **複数の永続レプリカ** + **動的なインメモリロード**を使用します  
+- **複数の永続レプリカ** + **動的なインメモリロード**を使用します
 
     - 複数のインメモリレプリカを維持することによるコストの急増を回避します
 
@@ -165,19 +165,19 @@ Zilliz Cloud は、コンピューティングとストレージを分離した�
 
 **Q2: マルチレプリカメカニズムはどのように機能しますか？**
 
-**コアメカニズム**  
+**コアメカニズム**
 
 - **Shard レベル:** 複数の StreamNodes が primary/standby ロールで同じシャードをロードします
 
 - **Segment レベル:** 複数の QueryNodes が同じセグメントをロードします。データは単一のコピーとして保持されます
 
-**Read/Write 分離**  
+**Read/Write の分離**
 
 - **書き込み:** primary の StreamNode が処理します
 
 - **読み取り:** 任意の standby StreamNode または QueryNode が処理します
 
-**主なメリット**  
+**主なメリット**
 
 - **高速フェイルオーバー:** Proxy がトラフィックを standby ノードに自動的にリダイレクトします
 
@@ -187,7 +187,7 @@ Zilliz Cloud は、コンピューティングとストレージを分離した�
 
 **Q3: Global データベースはどのようにクロスリージョンの高可用性を実現しますか？**
 
-**CDC 同期**  
+**CDC 同期**
 
 - Change Data Capture（CDC）は、DDL、DML、および一括インポート操作を同期します
 
@@ -195,7 +195,7 @@ Zilliz Cloud は、コンピューティングとストレージを分離した�
 
 - 非常に低い RPO で cross-region/cross-cloud の DR を実現します
 
-**データ書き込み戦略**  
+**データ書き込み戦略**
 
 - データは同一リージョン内の複数の AZ に同期的に書き込まれます
 
@@ -209,7 +209,7 @@ Zilliz Cloud は、コンピューティングとストレージを分離した�
 
 </Admonition>
 
-**フェイルオーバーモード**  
+**フェイルオーバーモード**
 
 - **手動:** OpenAPI または Web Console 経由
 
@@ -224,4 +224,3 @@ Zilliz Cloud は、コンピューティングとストレージを分離した�
 | **Multi-Primary** *（2026 年提供予定）* | 両方のリージョンが書き込みを受け付けます。ユーザーはデータ競合を回避する必要があります | セルベースまたはシャーディングされたデプロイメント |
 
 最新の機能アップデートまたは技術サポートについては、[Zilliz Cloud サポート](https://support.zilliz.com/hc/en-us) にお問い合わせください。
-

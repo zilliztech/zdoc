@@ -1,22 +1,20 @@
 ---
 title: "Zilliz Claude Code Plugin の機能 | BYOC"
 slug: /zilliz-plugin-capabilities
-sidebar_label: "主要な機能"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Plugin は、自然言語を使用して Zilliz Cloud リソースを管理するための、さまざまな領域にわたる機能を提供します。このガイドでは、クラスターとコレクションの管理、およびベクトル操作に関連する主な機能を紹介します。 | BYOC"
 type: origin
-token: A6q4wqxGViorDmkD5iKcoDBOnRh
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-zilliz-plugin-capabilities
+sidebar_label: "主要な機能"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin-capabilities/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Zilliz Claude Code Plugin の機能
 

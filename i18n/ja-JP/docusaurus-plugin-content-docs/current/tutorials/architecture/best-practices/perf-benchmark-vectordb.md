@@ -1,38 +1,37 @@
 ---
 title: "VectorDBBench によるパフォーマンスベンチマーク | Cloud"
 slug: /perf-benchmark-vectordb
-sidebar_label: "VectorDBBench によるパフォーマンスベンチマーク"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "VectorDBBench は、ベクトルデータベース向けに特別に設計されたオープンソースのベンチマークツールです。 | Cloud"
 type: origin
-token: Za3QwAcfjiSSvxk8UzUcTPmfnmb
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-perf-benchmark-vectordb
+sidebar_label: "VectorDBBench によるパフォーマンスベンチマーク"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/perf-benchmark-vectordb/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Grid from '@site/src/components/Grid';
 
 # VectorDBBench によるパフォーマンスベンチマーク
 
-[VectorDBBench](https://github.com/zilliztech/VectorDBBench) は、ベクトルデータベース向けに特別に設計されたオープンソースのベンチマークツールです。 
+[VectorDBBench](https://github.com/zilliztech/VectorDBBench) は、ベクトルデータベース向けに特別に設計されたオープンソースのベンチマークツールです。
 
-このトピックでは、VectorDBBench を使用して Zilliz Cloud のパフォーマンステスト結果を再現する方法を説明します。 
+このトピックでは、VectorDBBench を使用して Zilliz Cloud のパフォーマンステスト結果を再現する方法を説明します。
 
 ## 概要\{#overview}
 
-VectorDBBench は、主流のベクトルデータベースおよびクラウドサービスのベンチマーク結果を提供するだけではなく、究極のパフォーマンスとコスト効率を比較するためのツールでもあります。 
+VectorDBBench は、主要なベクトルデータベースおよびクラウドサービスのベンチマーク結果を提供するだけでなく、究極のパフォーマンスと費用対効果を比較するためのツールでもあります。
 
-VectorDBBench は直感的なビジュアルインターフェースを提供します。これにより、ユーザーは簡単にベンチマークを開始できるだけでなく、比較結果レポートを表示できるため、ベンチマーク結果を手間なく再現できます。 
+VectorDBBench は直感的なビジュアルインターフェースを提供します。これにより、ユーザーは簡単にベンチマークを開始できるだけでなく、比較結果レポートを表示できるため、ベンチマーク結果を手間なく再現できます。
 
-VectorDBBench は、実際の本番環境を忠実に模倣し、挿入、検索、フィルタリング検索などの多様なテストシナリオを用意しています。信頼できる確かなデータを提供するため、VectorDBBench には、[SIFT](http://corpus-texmex.irisa.fr/)、[GIST](http://corpus-texmex.irisa.fr/)、[Cohere](https://huggingface.co/datasets/Cohere/wikipedia-22-12/tree/main/en) などの実際の本番シナリオの公開データセットや、OpenAI がオープンソースの [raw dataset](https://huggingface.co/datasets/allenai/c4) から生成したデータセットも含まれています。 
+VectorDBBench は、実際の本番環境を忠実に模倣した、挿入、検索、フィルタリング検索を含む多様なテストシナリオを設定しています。信頼できる確かなデータを提供するため、[SIFT](http://corpus-texmex.irisa.fr/)、[GIST](http://corpus-texmex.irisa.fr/)、[Cohere](https://huggingface.co/datasets/Cohere/wikipedia-22-12/tree/main/en)、および OpenAI がオープンソースの[生データセット](https://huggingface.co/datasets/allenai/c4)から生成したデータセットなど、実際の本番シナリオの公開データセットも含めています。
 
 ## ベンチマークメトリクス\{#benchmark-metrics}
 
@@ -48,7 +47,10 @@ VectorDBBench は、実際の本番環境を忠実に模倣し、挿入、検索
 
 - [登録済みの Zilliz Cloud アカウント](/docs/register-with-zilliz-cloud) を持っていること。
 
+
 - 少なくとも 1 つの[クラスター](/docs/create-cluster)を作成していること。Zilliz Cloud では、すぐに利用を開始して Zilliz Cloud ベクトルデータベースの探索を始められる[無料](./free-and-serverless-clusters)クラスターを提供しています。
+
+
 
 - Python 3.11 以降がインストールされていること。
 
@@ -66,7 +68,9 @@ VectorDBBench は、実際の本番環境を忠実に模倣し、挿入、検索
 
     - Zilliz Cloud クラスターと同じクラウドプロバイダーおよびリージョンにクライアントをデプロイすること。
 
+
     - クライアントが Zilliz Cloud クラスターと同じ VPC を共有するように構成すること。パブリックインターネットと比較して、VPC はレイテンシを低くできます。詳細については、[PrivateLink（AWS）を設定する](./setup-a-private-link-aws) および関連ページを参照してください。
+
 
 ### VectorDBBench をインストールして起動する\{#install-and-start-vectordbbench}
 
@@ -87,7 +91,7 @@ $ init_bench
       and the occasional swag, please enter your email address below. Otherwise,
       leave this field blank.
 
-      Email:  
+      Email:
   You can find our privacy policy at https://streamlit.io/privacy-policy
 
   Summary:
@@ -127,7 +131,7 @@ Web ページを一番下までスクロールし、**Run Your Test >** をク�
 
 <Admonition type="info" title="Notes">
 
-データベース名は [database_name]-[db_label] の形式です。 
+データベースの名前は [database_name]-[db_label] の形式です。
 
 </Admonition>
 

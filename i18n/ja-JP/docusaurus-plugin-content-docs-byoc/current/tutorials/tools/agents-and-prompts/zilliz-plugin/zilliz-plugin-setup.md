@@ -1,24 +1,23 @@
 ---
 title: "Zilliz Claude Code Plugin セットアップ | BYOC"
 slug: /zilliz-plugin-setup
-sidebar_label: "セットアップ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、Claude Code で Zilliz Plugin をインストールしてセットアップする方法を説明します。 | BYOC"
 type: origin
-token: UDxnwONhSidaQikY6NGcRdmOnUh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-zilliz-plugin-setup
+sidebar_label: "セットアップ"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin-setup/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Zilliz Claude Code Plugin セットアップ
@@ -194,7 +193,7 @@ You: "List my clusters"
     zilliz login
     ```
 
-1. **"No cluster configured"**
+1. **"No クラスター configured"**
 
     **解決策**: デフォルトのクラスターを設定します。
 
@@ -207,4 +206,3 @@ You: "List my clusters"
 - [機能リファレンス](./zilliz-plugin-capabilities)
 
 - [例](./zilliz-plugin-examples)
-

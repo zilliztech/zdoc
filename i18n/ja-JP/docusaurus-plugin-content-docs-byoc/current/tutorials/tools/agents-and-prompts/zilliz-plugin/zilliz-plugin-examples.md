@@ -1,22 +1,20 @@
 ---
 title: "Zilliz Claude Code Plugin の例 | BYOC"
 slug: /zilliz-plugin-examples
-sidebar_label: "その他の例"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、自然言語を使用してインフラストラクチャをプロビジョニングし、データ操作を実行し、クラスター間でデータをバックアップおよび復元し、クラスターのセキュリティのためにアクセス制御を実装する、より多くの例を紹介します。 | BYOC"
 type: origin
-token: JiHgw9rQsibSugklTvBcpS1unGe
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-zilliz-plugin-examples
+sidebar_label: "その他の例"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin-examples/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Zilliz Claude Code Plugin の例
 

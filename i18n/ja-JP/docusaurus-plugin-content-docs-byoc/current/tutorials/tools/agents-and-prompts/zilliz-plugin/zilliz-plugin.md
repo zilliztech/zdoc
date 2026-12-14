@@ -1,22 +1,22 @@
 ---
 title: "Zilliz Claude Code Plugin | BYOC"
 slug: /zilliz-plugin
-sidebar_label: "Claude Code Plugin"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Claude Code 向けの Zilliz Cloud プラグインは、Zilliz Cloud の操作を IDE に直接もたらす自然言語インターフェースです。CLI コマンドを覚えたり Web コンソールに切り替えたりする代わりに、実行したい内容を平易な言葉で記述すれば、プラグインがそれを処理します。 | BYOC"
 type: origin
-token: LFepwAKeGiURJUksNA4cqYPYnIb
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-zilliz-plugin
+sidebar_label: "Claude Code Plugin"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Zilliz Claude Code Plugin
 
@@ -95,9 +95,5 @@ Plugin: Executes vector search with filters
 1. 最初の操作
 
 ## 次のステップ\{#next-steps}
-
-
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

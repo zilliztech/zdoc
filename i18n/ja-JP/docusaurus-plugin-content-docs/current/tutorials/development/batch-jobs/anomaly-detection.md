@@ -1,23 +1,22 @@
 ---
 title: "異常検出 | Cloud"
 slug: /anomaly-detection
-sidebar_label: "異常検出"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "異常検出は、ベクトル埋め込みがデータ全体の分布から大きく異なるレコードを特定します。このジョブを使用して、データ品質の問題、まれなケース、処理エラー、または追加の確認が必要なサンプルに該当する可能性がある通常とは異なるレコードを見つけます。 | Cloud"
 type: origin
-token: IQDjwxyWIi2V3VkuxKCcJV6fndb
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-anomaly-detection
+sidebar_label: "異常検出"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/anomaly-detection/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 異常検出
@@ -48,7 +47,7 @@ Isolation Forest では、検査対象データセットに最低 368 件のレ�
 
 ### 異常スコアを理解する\{#understand-the-anomaly-score}
 
-ジョブはレコードごとに、すべての分離ツリーにわたる平均パス長を計算し、それを `outlier_score` に変換します。平均パスが短いほどスコアが高くなり、平均パスが長いほどスコアが低くなります。スコアが高いほど、データセット内の他のレコードと比べてそのレコードがより通常とは異なることを意味します。ただし、そのレコードが誤っている、または削除すべきであることを必ずしも意味するわけではありません。 
+各レコードについて、ジョブはすべての分離ツリーにわたる平均パス長を計算し、それを `outlier_score` に変換します。平均パス長が短いほどスコアは高くなり、平均パス長が長いほどスコアは低くなります。スコアが高いほど、そのレコードはデータセット内の他のレコードと比べて通常とは異なることを示します。ただし、そのレコードが誤っている、または削除すべきであることを必ずしも示すものではありません。
 
 最もスコアの高いレコードを確認し、データ品質の問題、まれではあるものの有効なケース、予想される変動のいずれを表しているかを判断してください。
 
@@ -122,7 +121,7 @@ Isolation Forest では、検査対象データセットに最低 368 件のレ�
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/anomaly-detection" \
         --header "Authorization: Bearer ${API_KEY}" \
@@ -200,4 +199,4 @@ Isolation Forest では、検査対象データセットに最低 368 件のレ�
 
 最もスコアの高いレコードを確認し、データ品質の問題、まれではあるものの有効なケース、追加の処理が必要なレコードのいずれを表しているかを判断してください。結果に基づいて、無効なデータを修正または削除したり、意味のあるエッジケースを保持したり、選択したレコードを手動レビューに回したりできます。
 
-ベクトルデータの全体的な構造を調べるには、[K-Means クラスタリング](./k-means-clustering) を使用します。意味的に重複するレコードを特定するには、[ベクトル類似度による重複排除](./vector-similarity-dedup) を使用します。
+ベクトルデータのより広範な構造を調べるには、[K-Means クラスタリング](./k-means-clustering) を使用します。意味的に冗長なレコードを特定するには、[ベクトル類似性による重複排除](./vector-similarity-dedup) を使用します。

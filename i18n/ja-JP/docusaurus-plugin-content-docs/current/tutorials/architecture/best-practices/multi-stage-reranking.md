@@ -1,22 +1,22 @@
 ---
 title: "マルチステージ再ランキング | Cloud"
 slug: /multi-stage-reranking
-sidebar_label: "マルチステージ再ランキング"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "ベクトル検索は、ベクトル類似度に基づいて候補をランク付けします。アプリケーションでは、人気度や鮮度など他の要素も考慮する必要がある場合があります。マルチステージ再ランキングを使用すると、候補結果がマージされる前と後の、検索内の異なるポイントで異なるランキングロジックを適用できます。 | Cloud"
 type: origin
-token: JG7pw4AmkijJuWkBmLnc21pVnMe
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-multi-stage-reranking
+sidebar_label: "マルチステージ再ランキング"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/multi-stage-reranking/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # マルチステージ再ランキング
 
@@ -85,7 +85,7 @@ Zilliz Cloud はコレクションのデータをセグメントに分割し、Q
 
 ## 例：ニュース記事の再ランキング\{#example-rerank-news-articles}
 
-この例では、Function Chain を使用してニュース検索アプリケーションのマルチステージ再ランキングを実装します。各ステージに 1 つのチェーンを構成します。
+この例では、Function Chain を使用して、ニュース検索アプリケーションのマルチステージ再ランキングを実装します。各ステージに 1 つのチェーンを構成します：
 
 - L0 は ANN スコアと人気度を組み合わせます。
 

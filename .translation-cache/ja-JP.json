@@ -1545,30 +1545,45 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts.md",
       "translatedAt": "2026-12-14T15:50:53.827Z"
     },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-codex-plugin.md": {
+      "sourceHash": "28108a60714b08d6447cdfa2ee5e81a31f2c296772b8ef2ffa6a3197e35cd63c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-codex-plugin.md",
+      "translatedAt": "2026-12-14T16:00:26.698Z"
+    },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-gemini-extension.md": {
-      "sourceHash": "3be1b82eafc09eabc141235117bf5aeacf60cd1f7d4b7a67c8dc75d15a7f3aef",
+      "sourceHash": "e4cbffbd95f0d53b05b34b7674527a11dc77fd65d3c06e52abb3a3142b922fff",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-gemini-extension.md",
-      "translatedAt": "2026-09-19T14:03:19.679Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md": {
-      "sourceHash": "188dff989f99cce02171ab518a1532486f546b44171db89a445afd7780231896",
+      "sourceHash": "6a0bcc7cdae6dd4fb86c936a672841f6bb7e75412b94b57ea0d58f5c3b55e620",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities.md",
-      "translatedAt": "2026-12-10T14:56:28.297Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
+    },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples.md": {
+      "sourceHash": "a275f2900c474bcd4cf96dafec7681284171aa97371e350936786084ec91d056",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples.md",
+      "translatedAt": "2026-12-14T16:00:26.698Z"
+    },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup.md": {
+      "sourceHash": "fc87e5b22531b950da606596c23e3df2705afbb96e13646e76b037e51eb38f91",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup.md",
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md": {
-      "sourceHash": "9848b7eb43cc99aaa68c752657777d68ec685a139188f49caf74d224b15cf112",
+      "sourceHash": "7063b0ae904c30572dc95bf3d0a85fa9bcf8a0b1b9267dce5f39e5e870a62114",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin.md",
-      "translatedAt": "2026-09-19T14:03:19.679Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-skill.md": {
-      "sourceHash": "866f4112763ccd99a82746d02554e1220eee696c248f9e2fa8be2fd79bb7e1a9",
+      "sourceHash": "980ff09d575c1e8c30979807cd9080b555f122d03d42d0008a0475ac58e937f7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-skill.md",
-      "translatedAt": "2026-12-10T14:56:28.297Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/byoc/tutorials/tools/terraform-provider.md": {
-      "sourceHash": "79301ef9f2c675d67eefc391818ddd211fe5f074b05f3613109e40aecadaacb4",
+      "sourceHash": "e0a30c88a5ac0b0403ff6dee158d9ffe4f2e262b75d910cd7d5d63d025ef02fd",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/terraform-provider.md",
-      "translatedAt": "2026-12-07T12:38:28.524Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/guides/tutorials/ai-models/integrate-with-model-providers.md": {
       "sourceHash": "4928a3bad3778936f7d6026b65f4e41c63dbe06a10294147d7bb1e00b311db87",
@@ -1576,14 +1591,14 @@
       "translatedAt": "2026-12-09T13:07:59.682Z"
     },
     "content/en/guides/tutorials/architecture/best-practices/environment-isolation.md": {
-      "sourceHash": "4756bafb4eff520160148d7d91432c664cbd57f25e943df0193caf8d689e8370",
+      "sourceHash": "56294cfd224ea6d885cf5c2aaff2e4d24048e50b8e5435908940e71609fc5d7d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/architecture/best-practices/environment-isolation.md",
-      "translatedAt": "2026-12-09T13:07:59.682Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/guides/tutorials/architecture/best-practices/multi-stage-reranking.md": {
-      "sourceHash": "f43b76d5a49536102fb84aabc5f0135c004cce046295ca276df242b00a7c4ed7",
+      "sourceHash": "e8fafbe2ddcbb2b1aba8566a1918c5a77d7290ad0a0e45b7313f96c1a41797d3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/architecture/best-practices/multi-stage-reranking.md",
-      "translatedAt": "2026-12-02T12:03:50.613Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/guides/tutorials/architecture/best-practices/multi-tenancy.md": {
       "sourceHash": "ba6d71b70deb83727663e16706a4a4ec6d081f87857bf65b22d2bf427e8e1169",
@@ -1591,24 +1606,24 @@
       "translatedAt": "2026-11-05T11:27:22.390Z"
     },
     "content/en/guides/tutorials/architecture/best-practices/perf-benchmark-vectordb.md": {
-      "sourceHash": "354e76d8b80811ef54c94dbccab5485f3b1df59fa194b32a03a39e7a87e7fecc",
+      "sourceHash": "9770aae251955db607d7fa42d0746a3343e38a9142b4b1e9b51f6a8903113577",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/architecture/best-practices/perf-benchmark-vectordb.md",
-      "translatedAt": "2026-10-28T03:14:38.024Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/guides/tutorials/architecture/data-resilience.md": {
-      "sourceHash": "198cea322e373c044b36689e50951afff37874dba79d2e584532e89621d4f946",
+      "sourceHash": "de04829955432353f566dc31142990e0d5f42457637ff0dc01a3d6457ff463ff",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/architecture/data-resilience.md",
-      "translatedAt": "2026-09-19T14:03:19.679Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/guides/tutorials/architecture/data-security.md": {
-      "sourceHash": "26ccbae9cc279287cf3d025a8c2c198a875e93b0bfe2c41eda650131a835990f",
+      "sourceHash": "ff1f287b5d85213963a66465929a97651f2ecfb4ea604de4667922da25b0a4e4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/architecture/data-security.md",
-      "translatedAt": "2026-10-10T05:49:11.808Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/guides/tutorials/client-libraries/install-sdks.md": {
-      "sourceHash": "3b4c1b2df1a1d8604c4b0ad2581d3457ac58a715c9ad68b26539d33a7d793078",
+      "sourceHash": "b8a9a6d6752cbaf50fa032220e0b4b5213aaa8c91926dedb1ed5f3e00c6f3470",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/client-libraries/install-sdks.md",
-      "translatedAt": "2026-12-10T14:56:28.297Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-filters/alphanumonly-filter.md": {
       "sourceHash": "02e41c0d78c55e37b7cb6161685b267d1f27839c7f387f28279eef7426bfc04b",
@@ -1751,9 +1766,9 @@
       "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/anomaly-detection.md": {
-      "sourceHash": "f22cdd489d7e81a05b0eba6f62d4813c861864a6e0f267310af085ce31406951",
+      "sourceHash": "1885e49f6df7cddaeb84e000fb9f7293db5c895ab134a4db8cfc679290d96ecb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/anomaly-detection.md",
-      "translatedAt": "2026-11-13T11:48:21.672Z"
+      "translatedAt": "2026-12-14T16:00:26.698Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/batch-jobs.md": {
       "sourceHash": "1479f5c9273b8b721901181e8d3083fe2d30dda07eb1fd63bfff8019b396d750",

@@ -1,35 +1,37 @@
 ---
 title: "SDK のインストール | Cloud"
 slug: /install-sdks
-sidebar_label: "SDK のインストール"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud は、マネージド Milvus ベクトルデータベースをサービスとして提供しています。クラスター接続を容易にする 6 つの SDK オプションがあります Python](./install-sdks#install-pymilvus-python-sdk)、[Java](./install-sdks#install-java-sdk)、[Go](./install-sdks#install-go-sdk)、[Node.js](./install-sdks#install-nodejs-sdk)、[C++](./install-sdks#install-c-sdk)、[Rust. | Cloud"
+description: "Zilliz Cloud は、マネージド Milvus ベクトルデータベースをサービスとして提供しています。クラスター接続を容易にする 6つの SDK オプションがあります Python](./install-sdks#install-pymilvus-python-sdk)、[Java](./install-sdks#install-java-sdk)、[Go](./install-sdks#install-go-sdk)、[Node.js](./install-sdks#install-nodejs-sdk)、[C++](./install-sdks#install-c-sdk)、[Rust. | Cloud"
 type: origin
-token: J274wT61xiEM4fkYeL8cMb4Pnbd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-install-sdks
+sidebar_label: "SDK のインストール"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/install-sdks/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 # SDK のインストール
 
-Zilliz Cloud は、マネージド Milvus ベクトルデータベースをサービスとして提供しています。クラスター接続を容易にする 6 つの SDK オプションとして、[Python](./install-sdks#install-pymilvus-python-sdk)、[Java](./install-sdks#install-java-sdk)、[Go](./install-sdks#install-go-sdk)、[Node.js](./install-sdks#install-nodejs-sdk)、[C++](./install-sdks#install-c-sdk)、[Rust](./install-sdks#install-rust-sdk) があります。
+Zilliz Cloud は、マネージド Milvus ベクトルデータベースをサービスとして提供しています。クラスター接続を容易にする 6つの SDK オプションとして、[Python](./install-sdks#install-pymilvus-python-sdk)、[Java](./install-sdks#install-java-sdk)、[Go](./install-sdks#install-go-sdk)、[Node.js](./install-sdks#install-nodejs-sdk)、[C++](./install-sdks#install-c-sdk)、[Rust](./install-sdks#install-rust-sdk) があります。
+
 
 <Admonition type="info" title="Notes">
 
-- Zilliz Cloud は、バージョンの互換性を確保するためにクラスターを継続的にアップグレードします。詳細については、[Manage Organization Settings](./organization-settings) ページを参照してください。SDK のバージョンの不一致によって接続の問題が発生した場合は、表示されるプロンプトに従って互換性のある SDK バージョンに戻してください。メンテナンスが完了したらお知らせしますので、その後は問題なく SDK をアップグレードできます。
+- Zilliz Cloud は、バージョンの互換性を確保するためにクラスターを継続的にアップグレードします。詳細については、[組織設定の管理](/docs/organization-settings) ページを参照してください。SDK バージョンの不一致によって接続の問題が発生した場合は、表示されるプロンプトに従って互換性のある SDK バージョンに戻してください。メンテナンス完了後に通知しますので、その後は問題なく SDK をアップグレードできます。
 
 - 以下のすべての SDK には、安定版とベータ版の両方が用意されています。安定版は通常のクラスター向けで、ベータ版はベータクラスターに対応します。クラスターをベータ版にアップグレードした場合は、SDK もベータ版にアップグレードしてください。
 
 </Admonition>
+
+
 
 ## SDK の互換性\{#sdk-compatibility}
 
@@ -50,7 +52,7 @@ PyMilvus は Milvus の Python SDK です。[GitHub のソースコード](https
 
 <Admonition type="info" title="Notes">
 
-インストールする前に、**Python** のバージョンが **3.8** を超えていることを確認してください。
+インストールする前に、**Python** のバージョンが **3.8** より新しいことを確認してください。
 
 </Admonition>
 
@@ -91,7 +93,7 @@ npm list | grep @zilliz/milvus2-sdk-node
 yarn list | grep @zilliz/milvus2-sdk-node
 ```
 
-この SDK は、CommonJS モジュールまたは ES6 モジュールとして使用できます。通常、`npm init` プロジェクトでは CommonJS を使用します。`npm init es6` プロジェクトでは ES6 が推奨されます。
+この SDK は、CommonJS モジュールまたは ES6 モジュールとして使用できます。通常、`npm init` プロジェクトでは CommonJS を使用します。`npm init es6` プロジェクトでは、ES6 が推奨されます。
 
 ```javascript
 // Import the SDK as a CommonJS module
@@ -103,7 +105,7 @@ import { MilvusClient } from "@zilliz/milvus2-sdk-node"
 
 ## Java SDK のインストール\{#install-java-sdk}
 
-SDK を取得するには、Apache Maven または Gradle/Grails を使用します。[GitHub のソースコード](https://github.com/milvus-io/milvus-sdk-java) にアクセスしてください。
+SDK を取得するには、Apache Maven または Gradle/Grails を使用します。[GitHub のソースコード](https://github.com/milvus-io/milvus-sdk-java) を参照してください。
 
 - Apache Maven の場合は、`pom.xml` の依存関係に以下を追加します。
 
@@ -172,7 +174,7 @@ conan remote add milvus-artifactor \
 conan install --requires="milvus-sdk-cpp/3.0.7@milvus/dev" --build=never
 ```
 
-または、[GitHub のリリースページ](https://github.com/milvus-io/milvus-sdk-cpp/releases/tag/v3.0.4) から、お使いのプラットフォーム向けにビルド済みのバイナリパッケージをダウンロードできます（アセット名は `libmilvus-3.0.4-<arch>-<OS>.deb`、`.rpm`、`.tar.gz`）。
+または、[GitHub のリリースページ](https://github.com/milvus-io/milvus-sdk-cpp/releases/tag/v3.0.4) から、お使いのプラットフォーム向けのビルド済みバイナリパッケージをダウンロードできます（アセット名は `libmilvus-3.0.4-<arch>-<OS>.deb`、`.rpm`、`.tar.gz`）。
 
 ## Rust SDK のインストール\{#install-rust-sdk}
 
@@ -184,7 +186,7 @@ Milvus の Rust SDK では、[Cargo](https://crates.io/crates/milvus-sdk-rust) �
 milvus-sdk-rust = "3.0.6"
 ```
 
-## C# SDK のインストール\{#install-c-sdk}
+## C# SDK のインストール\{#install-c-sdk-1}
 
 ```bash
 # Install the C# SDK compatible with Milvus v3.0.x
