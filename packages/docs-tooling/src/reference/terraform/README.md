@@ -33,8 +33,21 @@ provider schema as the capability truth.
   evidence (2026-12-11): scan `no-drift` (pin = latest stable,
   `v0.6.47-rc1` correctly info-only) and the full extraction verified the
   committed skeleton against the pinned `darwin_arm64` release.
-- **Not started:** P2 refresh workflow + production switch, P3 narrative
-  completion, UAT3 L0/L1/L2.
+- **P2 landed (2026-12-14):** the lane joins the shared upstream loop
+  (design 14). `terraform` is registered in `common/upstream/lanes.js` and both
+  workflows are asserted by the shared `lane-contract.test.js`; the P1-local
+  shape test retired. The watchdog gained a dispatch step (validated plan,
+  single-flight, 24-hour failure backoff, TOCTOU re-read of the master lock,
+  `TERRAFORM_UPSTREAM_AUTO_REFRESH_DISABLED` kill switch) and
+  `.github/workflows/terraform-upstream-refresh.yml` turns a dispatched drift
+  signal into one draft PR that moves the lock and the skeleton baseline
+  together (`scripts/terraform-upstream/refresh.js --apply`), gated by the same
+  checksum-anchored offline extraction chain. Dispatch and PR delivery reuse
+  the REST PAT (design 14 §2.3); the kill switch is a repo variable, default
+  off. Review polish absorbed from the P1 review: tag listing truncation is
+  surfaced as report data, the projection module is imported once, and the
+  extraction entry point is shared between the verify gate and the refresh.
+- **Not started:** P3 narrative completion + zh translation, UAT3 L0/L1/L2.
 - **English only at P0.** The zh-CN generation path is implemented and tested
   (i18n overlay + derivation manifest), but no zh source or publication is
   registered yet. There are 403 unique schema descriptions (~27k characters,
@@ -250,18 +263,24 @@ node -e "require('./packages/docs-tooling/src/reference/terraform/terraformGen')
 # Gate the fragments against the pinned skeleton (optionally re-derive it)
 node scripts/verify-terraform-schema-parity.mjs [--schema <providers schema -json>]
 
-# Read-only upstream loop (design 13 P1): release scan + pinned-schema
-# reproducibility gate. The gate downloads the pinned release (~30 MB), needs
-# the terraform CLI (D9), and writes evidence into the --out directory.
+# Read-only upstream loop (design 13 P1/P2): release scan, dispatch plan,
+# pinned-schema reproducibility gate. The gate downloads the pinned release
+# (~30 MB), needs the terraform CLI (D9), and writes evidence into --out.
 node scripts/terraform-upstream/drift-watchdog.js --out tmp/terraform-upstream-watchdog
 node packages/docs-tooling/src/reference/terraform/upstream/verifyTerraformSkeleton.js \
   --lock packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json \
   --out tmp/terraform-upstream-watchdog
 
+# Refresh (P2): dry-run report, or --apply to rewrite the lock + skeleton
+# together. The refresh workflow runs this on a dispatched drift signal and
+# opens one draft PR.
+node scripts/terraform-upstream/refresh.js --out tmp/terraform-upstream-refresh
+node scripts/terraform-upstream/refresh.js --apply --out tmp/terraform-upstream-refresh
+
 # P0 contract suite
 pnpm test:terraform-publication-contract
 
-# P1 upstream suite
+# P1/P2 upstream suite
 pnpm test:terraform-upstream
 ```
 

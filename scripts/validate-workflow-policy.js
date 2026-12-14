@@ -32,6 +32,10 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // The CLI upstream refresh follows the same contract: one pin-bump branch per
   // published release, opened as a master PR, never master or dev directly.
   ['cli-upstream-refresh.yml', new Set(['refresh'])],
+  // The Terraform provider upstream refresh follows the same contract: one
+  // pin-bump branch per stable release, opened as a master PR, never master or
+  // dev directly.
+  ['terraform-upstream-refresh.yml', new Set(['refresh'])],
   // The GA4 404 remediation pushes one remediation branch per classified
   // batch with the built-in GITHUB_TOKEN (remediation job) and applies triage
   // replies to that branch with the PAT so the synchronize event keeps re-running
