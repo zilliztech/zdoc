@@ -29,17 +29,23 @@ function selectionItem(locale, group, order) {
   };
 }
 
+// Spec-generated reference groups: their zh pages come from the in-repo
+// generators (OpenAPI x-i18n, Click fragments, Terraform fragments + overlay),
+// so the generic Translation chain never selects them. ja follows
+// localizedSites (Terraform ja stays deferred, D8).
+const SPEC_GENERATED_GROUPS = ['rest', 'cli', 'terraform'];
+
 function targetsFor(group, locale) {
-  if (locale === 'ja-JP') return ['rest', 'cli'].includes(group) || !hasLocalizedSite(group, 'ja-JP') ? [] : ['ja-JP'];
+  if (locale === 'ja-JP') return SPEC_GENERATED_GROUPS.includes(group) || !hasLocalizedSite(group, 'ja-JP') ? [] : ['ja-JP'];
   if (locale === 'zh-CN') {
     if (group === 'reference-landings') return ['zh-CN'];
-    if (['rest', 'cli'].includes(group)) return [];
+    if (SPEC_GENERATED_GROUPS.includes(group)) return [];
     if (!hasLocalizedSite(group, 'zh-CN')) return [];
     return group === 'guides' ? [] : ['zh-CN'];
   }
   if (locale === 'all') {
     if (group === 'reference-landings') return ['ja-JP', 'zh-CN'];
-    if (['rest', 'cli'].includes(group)) return [];
+    if (SPEC_GENERATED_GROUPS.includes(group)) return [];
     if (!hasLocalizedSite(group, 'zh-CN')) return [];
     return group === 'guides' ? ['ja-JP'] : ['ja-JP', 'zh-CN'];
   }
@@ -59,7 +65,7 @@ function buildTranslationSelection({locale, group}) {
     // Comma lists are dispatch-group sets for budgeted producer runs; the
     // landings-only selector stays a single-token form, matching the manual
     // handoff builder which rejects landings inside comma lists.
-    if (requested.size === 0 || [...requested].some(token => !GROUPS.includes(token) || ['rest', 'cli'].includes(token) || (token !== 'guides' && !hasLocalizedSite(token, 'zh-CN')))) {
+    if (requested.size === 0 || [...requested].some(token => !GROUPS.includes(token) || SPEC_GENERATED_GROUPS.includes(token) || (token !== 'guides' && !hasLocalizedSite(token, 'zh-CN')))) {
       throw new Error(`Unsupported translation selection: ${locale}/${group}`);
     }
     groups = GROUPS.filter(candidate => requested.has(candidate));

@@ -35,7 +35,7 @@
   "31-storage-integration-v2.json": "3b2069acf409",
   "32-spark-job-v2.json": "84988fa4346e",
   "33-on-demand-cluster-operations-v2.json": "0aea09ec89af",
-  "34-cloud-access-control-operations-v2.json": "4c715a731451",
+  "34-cloud-access-control-operations-v2.json": "17e972c12b14",
   "35-cloud-api-key-operations-v2.json": "924f5feaeffb",
   "36-private-endpoint-operations-v2.json": "049729f6e45d",
   "37-file-resource-operations-v2.json": "d784ea094593",
@@ -46764,7 +46764,7 @@
                  "enum": [
                   "org_member",
                   "group",
-                  "api_key",
+                  "service_account",
                   "org_role",
                   "project_role",
                   "project",
@@ -46951,7 +46951,7 @@
           "enum": [
            "org_member",
            "group",
-           "api_key",
+           "service_account",
            "org_role",
            "project_role",
            "project",
@@ -47101,7 +47101,7 @@
               "enum": [
                "org_member",
                "group",
-               "api_key",
+               "service_account",
                "org_role",
                "project_role",
                "project",
@@ -47332,7 +47332,7 @@
               "enum": [
                "org_member",
                "group",
-               "api_key",
+               "service_account",
                "org_role",
                "project_role",
                "project",
@@ -47520,7 +47520,7 @@
           "enum": [
            "org_member",
            "group",
-           "api_key",
+           "service_account",
            "org_role",
            "project_role",
            "project",
@@ -47666,7 +47666,7 @@
               "enum": [
                "org_member",
                "group",
-               "api_key",
+               "service_account",
                "org_role",
                "project_role",
                "project",
