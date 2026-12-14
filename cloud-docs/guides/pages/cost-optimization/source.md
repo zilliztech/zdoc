@@ -1069,7 +1069,7 @@ Beyond technical optimization, taking full advantage of Zilliz's promotional pro
 | Add a payment method after signing up with a work email address | An additional &#36;100 in credits | 1 year | Add a credit card or a marketplace subscription. Adding a payment method also extends the validity of any remaining sign-up credits to 1 year. |
 | Recycle Bin | Free | — | Deleted data incurs no charges while in the Recycle Bin |
 
-For details on earning credits and extending their validity, see [Try Zilliz Cloud for Free](./free-trials#earn-credits-and-extend-credit-expiration).
+For details on earning credits and extending their validity, see [Start with free resources](https://docs.zilliz.com/docs/register-with-zilliz-cloud#start-with-free-resources).
 
 ### Dedicated programs
 
