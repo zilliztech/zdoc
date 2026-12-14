@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "modify-collections",
-    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
     "en_path": "content/en/guides/tutorials/development/collection/modify-collections.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/modify-collections.json",
-    "file_sha256": "28c91b3e98b0033ad5d93442be0b700e6a374e41b7ba9d3eb8947ca6295596d1",
+    "file_sha256": "920702a950e594fb5fe6e321278de53fa938f6d8c64eab053f3109aaf1c42a39",
     "channels": {
-      "current_sha256": "fe492da164e358fce18118767652968549e0be2e7f5c852a941e4a113ee275dc",
-      "next_sha256": "fe492da164e358fce18118767652968549e0be2e7f5c852a941e4a113ee275dc"
+      "current_sha256": "d5885a137b579885e1104723bff804140a49c2fac4ccdcf3a6e1df9735a0038a",
+      "next_sha256": "d5885a137b579885e1104723bff804140a49c2fac4ccdcf3a6e1df9735a0038a"
     }
   },
   "zh_reviewed": {
     "source_sha256": "d2d7741a8c72d03b37a17ab3e08df6dbe04929e5f3d4194ca2933c0ad2439757",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T01:53:16.383Z"
+    "updated_at": "2026-12-14T00:14:47.356Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -87,7 +87,7 @@
     },
     {
       "anchor": "example-1-set-collection-ttl",
-      "en_sha256": "d5cc0d95057373cd0045c7e1bebe5a109525ef5f20cf809e4bfdc938e6214b4c",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "64e9959769925a271a1ba441eec099fda3d0ad54ef1b8a67f23ba765dbfadcd1",
       "code_blocks": [
         {
@@ -134,7 +134,7 @@
     },
     {
       "anchor": "example-2-set-entity-ttl",
-      "en_sha256": "b3c34bb003241963bcd0a456ed6d89a769644b86b5e869a67ef82f963d043248",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "fb63f80f297b97040df0da83de48855fc0e0dae54e56934eafa97f37e75e59fc",
       "code_blocks": [
         {
@@ -322,7 +322,7 @@
     },
     {
       "anchor": "example-6-enable-allow_insert_auto_id",
-      "en_sha256": "52ca44fe247da7064d6a2229b3c0f0d93d02a076012c6f1236d07ef708c1e030",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "3c8b17bd295838bc84b92fde879ec9538e0ba7bed2fbb19f2c39084cd24e74b3",
       "code_blocks": [
         {
