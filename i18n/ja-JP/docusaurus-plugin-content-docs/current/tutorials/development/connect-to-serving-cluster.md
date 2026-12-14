@@ -1,21 +1,21 @@
 ---
 title: "Serving クラスターへの接続 | Cloud"
 slug: /connect-to-serving-cluster
-sidebar_label: "Serving クラスターへの接続"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、さまざまなビジネスニーズに対応する多様なベクトルデータベースのデプロイオプションを提供しています。 | Cloud"
 type: origin
-token: SFPlwOh8cigh8wkm9xLcXHlfnVh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-connect-to-serving-cluster
+sidebar_label: "Serving クラスターへの接続"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/connect-to-serving-cluster/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

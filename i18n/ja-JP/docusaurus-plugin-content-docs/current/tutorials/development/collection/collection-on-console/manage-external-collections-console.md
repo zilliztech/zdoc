@@ -1,25 +1,23 @@
 ---
 title: "外部コレクションの管理（コンソール） | Cloud"
 slug: /manage-external-collections-console
-sidebar_label: "外部コレクションの管理（コンソール）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、Zilliz Cloud Web コンソールから外部コレクションを管理する方法について説明します。 | Cloud"
 type: origin
-token: W04nwxHqNiqyrykxMZOcu4ianle
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-manage-external-collections-console
+sidebar_label: "外部コレクションの管理（コンソール）"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-external-collections-console/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 外部コレクションの管理（コンソール）
@@ -44,6 +42,7 @@ import Procedures from '@site/src/components/Procedures';
 
 </Procedures>
 
+
 <Admonition type="info" title="Notes">
 
 - Lake-Search データベースで作成した外部コレクションでは、インデックスの削除はサポートされていません。
@@ -53,6 +52,8 @@ import Procedures from '@site/src/components/Procedures';
 - 別の Dedicated クラスター上のコレクションから外部コレクションを作成する場合（`milvus://` ソース）、現在は SDK および RESTful API を通じてのみ利用でき、コンソールではこのソースタイプはサポートされていません。
 
 </Admonition>
+
+
 
 ## データの更新\{#refresh-data}
 

@@ -1,24 +1,24 @@
 ---
 title: "バッチジョブ | Cloud"
 slug: /batch-jobs
-sidebar_label: "バッチジョブ"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "バッチジョブでは、Zilliz Cloud で管理されている大規模データセットに対して分散オフライン処理を実行できます。組み込みジョブを使用して、ベクトルデータの重複排除、クラスター化、検査を行えます。 | Cloud"
 type: origin
-token: K4F3wDpFciHWwJkZd5qc302OnWg
-sidebar_position: 12
 displayed_sidebar: default
+token: cloud-batch-jobs
+sidebar_label: "バッチジョブ"
+sidebar_position: 12
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/batch-jobs/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
+import DocCardList from '@theme/DocCardList';
 
 # バッチジョブ
 
@@ -372,6 +372,5 @@ HTTP コードは異なりますが、次の共通のペイロード構造を持
 
 目的に合ったバッチジョブを作成する場合、または既存のジョブを監視・管理する場合は、次のガイドを使用してください。
 
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

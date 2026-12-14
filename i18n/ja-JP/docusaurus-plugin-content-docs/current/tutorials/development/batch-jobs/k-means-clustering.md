@@ -1,22 +1,20 @@
 ---
 title: "K-Means クラスタリング | Cloud"
 slug: /k-means-clustering
-sidebar_label: "K-Means クラスタリング"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "K-Means クラスタリングは、類似した埋め込みを持つレコードを指定した数のクラスターにグループ化します。このジョブは、ベクトルデータの分布を調べたり、レコードを大まかな意味グループに整理したり、サンプリングや分析、その他のダウンストリームワークフロー用にデータセットを準備したりするために使用します。 | Cloud"
 type: origin
-token: SpMPwIX9diuiqfkHEAZcBSmnnOc
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-k-means-clustering
+sidebar_label: "K-Means クラスタリング"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/k-means-clustering/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -34,7 +32,7 @@ K-Means クラスタリングは、類似した埋め込みを持つレコード
 
 ## 概要\{#overview}
 
-次の図は、K-Means クラスタリングジョブがベクトルデータをどのように整理するかを示しています。このジョブは、指定されたベクトルフィールドを読み取り、各レコードを要求されたクラスターのいずれかに割り当て、元のレコードに `cluster_id` フィールドを追加して書き込みます。  
+次の図は、K-Means クラスタリングジョブがベクトルデータをどのように整理するかを示しています。ジョブは、指定したベクトルフィールドを読み取り、各レコードを要求されたクラスターの 1 つに割り当て、元のレコードに `cluster_id` フィールドを追加して書き込みます。
 
 同じ `cluster_id` が割り当てられたレコードは、同じクラスターに属します。現在、このジョブはクラスター重心を個別の出力ファイルとして書き込みません。
 
@@ -75,7 +73,7 @@ K-Means クラスタリングジョブを作成する前に、次の点を確認
 
 ## K-Means クラスタリングジョブを作成する\{#create-a-k-means-clustering-job}
 
-入力と出力の場所、クラスタリング対象のベクトルフィールド、距離メトリック、クラスター数を指定して、K-Means クラスタリングジョブを作成します。ジョブは非同期で実行され、ステータスの監視に使用できるジョブ ID を返します。ジョブが成功すると、設定された出力パスで出力ファイルを利用できるようになります。
+入力と出力の場所、クラスタリング対象のベクトルフィールド、距離メトリック、クラスター数を指定して、K-Means クラスタリングジョブを作成します。ジョブは非同期で実行され、ステータスの監視に使用できるジョブ ID を返します。ジョブが成功すると、出力ファイルが設定された出力パスで利用可能になります。
 
 <Procedures>
 
@@ -115,7 +113,7 @@ K-Means クラスタリングジョブを作成する前に、次の点を確認
     | **パラメーター** | **必須** | **説明** |
     | --- | --- | --- |
     | `primaryKeyField` | いいえ | 各レコードを識別し、割り当てられた `cluster_id` に関連付けるために使用する入力フィールドです。省略すると、ジョブは出力内の各レコードの識別子を生成します。 |
-    | `vectorField` | はい | クラスタリング対象のベクトルフィールドです。サポートされる表現には、`array<float>`、数値配列、ベクトル、カンマ区切り文字列があります。 |
+    | `vectorField` | はい | クラスタリング対象のベクトルフィールドです。サポートされる表現形式には、`array<float>`、数値配列、ベクトル、カンマ区切り文字列が含まれます。 |
     | `metric` | はい | ベクトルの比較に使用するメトリックです。指定できる値は `cosine` と `l2` です。 |
     | `numClusters` | はい | 作成するクラスター数です。値は正の整数である必要があります。 |
 
@@ -125,7 +123,7 @@ K-Means クラスタリングジョブを作成する前に、次の点を確認
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/kmeans" \
         --header "Authorization: Bearer ${API_KEY}" \

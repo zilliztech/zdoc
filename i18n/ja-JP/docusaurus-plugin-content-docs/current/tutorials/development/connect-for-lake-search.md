@@ -43,7 +43,7 @@ Lake-Search で検索を実行する場合、または Lake-Search クラスタ�
 
 - プロジェクトおよび対象データに対して十分な権限を持つ API キーを作成すること。
 
-- 用途に応じた Milvus SDK をインストールすること。詳細については、[SDK のインストール](./install-sdks) を参照してください。
+- ユースケースに適した Milvus SDK をインストールすること。詳細は、[SDK のインストール](/docs/install-sdks) を参照してください。
 
 ## プロジェクトエンドポイントへの接続\{#connect-to-a-project-endpoint}
 

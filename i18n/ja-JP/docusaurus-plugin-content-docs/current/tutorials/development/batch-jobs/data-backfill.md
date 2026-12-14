@@ -1,26 +1,24 @@
 ---
-title: "データバックフィル  | Cloud"
+title: "データバックフィル | Cloud"
 slug: /data-backfill
-sidebar_label: "データバックフィル "
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "データバックフィルを使用すると、Zilliz Cloud ボリューム上の Parquet ファイルに保存されているデータを使って、Zilliz Cloud コレクション内の既存エンティティの選択したフィールドを更新できます。バックフィルジョブは、主キーによって入力レコードを既存エンティティと照合し、指定されたフィールド値をコレクションに書き戻します。新しく追加したフィールドへのデータ投入、欠損値の補完、既存フィールド値の大規模な置換に使用できます。 | Cloud"
 type: origin
-token: CdmcwKYHZimNZ2kw5wqcQDDOned
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-data-backfill
+sidebar_label: "データバックフィル "
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-backfill/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
-# データバックフィル 
+# データバックフィル
 
 <FeatureNote variant="region" titleHref="/docs/cloud-providers-and-regions">
 
@@ -133,7 +131,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/backfill/precheck" \
         --header "Authorization: Bearer ${API_KEY}" \
@@ -182,7 +180,7 @@ import Procedures from '@site/src/components/Procedures';
 
     </details>
 
-    **事前チェックの結果を確認します。** 事前チェックジョブが正常に完了したからといって、入力が検証に合格したとは限りません。`passed` を確認し、`false` の場合は、`errors` を確認して、バックフィルを実行する前に入力または構成を修正してください。
+    **事前チェックの結果を確認してください。** 事前チェックジョブが正常に完了しても、入力が検証に合格したことを意味するわけではありません。`passed` を確認し、`false` の場合は、バックフィルを実行する前に `errors` を確認して、入力または構成を修正してください。
 
     次の表に、発生する可能性のある検証エラーを示します。
 
@@ -193,7 +191,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. バックフィルを送信します。
 
-    バックフィルリクエストでは、事前チェックリクエストと同じ入力およびフィールド構成を使用します。さらに、`mode` を設定して、入力値が対象コレクションにどのように適用されるかを制御します。`coalesce` がデフォルトモードです。詳細については、[バックフィルモードを選択する](./data-backfill#choose-a-backfill-mode) を参照してください。
+    バックフィルリクエストでは、事前チェックリクエストと同じ入力とフィールド構成を使用します。さらに、入力値が対象コレクションにどのように適用されるかを制御するには、`mode` を設定します。`coalesce` がデフォルトモードです。詳細については、[バックフィルモードを選択する](./data-backfill#choose-a-backfill-mode) を参照してください。
 
     ```bash
     export backfill_payload='{
@@ -224,7 +222,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/backfill" \
         --header "Authorization: Bearer ${API_KEY}" \

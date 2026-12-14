@@ -1,17 +1,18 @@
 ---
 title: "Dedicated クラスターのコレクションをデータソースとして使用する | Cloud"
 slug: /use-collection-from-a-dedicated-cluster-as-data-source
-sidebar_label: "ソースとしてのコレクション"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "別の Zilliz Cloud Dedicated クラスター上のコレクションを、外部コレクションのデータソースとして使用できます。 | Cloud"
 type: origin
-token: AzxFwQpn4iRElfkDrbVcorGqnYd
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-use-collection-from-a-dedicated-cluster-as-data-source
+sidebar_label: "ソースとしてのコレクション"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-collection-from-a-dedicated-cluster-as-data-source/source.md"
 
 ---
 

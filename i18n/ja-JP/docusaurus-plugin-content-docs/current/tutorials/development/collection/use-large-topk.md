@@ -1,17 +1,18 @@
 ---
 title: "Large TopK の使用 | Cloud"
 slug: /use-large-topk
-sidebar_label: "Large TopK"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のコレクションでは、検索またはクエリの結果で最大 16,384 エンティティを取得できます。topK の上限を超えてさらに多くのエンティティを取得するには、複雑で時間のかかるイテレーターを使用する代わりに、クエリモードを設定して、Zilliz Cloud が単一の検索またはクエリ結果に数百万のエンティティを含められるようにします。 | Cloud"
 type: origin
-token: RH6MwFlaCig6LRkR6Qec206OnUc
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-use-large-topk
+sidebar_label: "Large TopK"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/use-large-topk/source.md"
 
 ---
 
@@ -548,7 +549,7 @@ curl --request POST \
   --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" \
   --header "Authorization: Bearer ${TOKEN}" \
   --header "Content-Type: application/json" \
-  --data '{"collectionName": "scenarios_corpus"}' 
+  --data '{"collectionName": "scenarios_corpus"}'
 ```
 
 </TabItem>
@@ -786,7 +787,7 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/indexes/create" \
 
 curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" \
   --header "Authorization: Bearer ${TOKEN}" --header "Content-Type: application/json" \
-  --data '{"collectionName": "scenarios_corpus"}' 
+  --data '{"collectionName": "scenarios_corpus"}'
 ```
 
 </TabItem>
@@ -887,7 +888,7 @@ curl --request POST \
   --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/describe" \
   --header "Authorization: Bearer ${TOKEN}" \
   --header "Content-Type: application/json" \
-  --data '{"collectionName": "scenarios_corpus"}' 
+  --data '{"collectionName": "scenarios_corpus"}'
 ```
 
 </TabItem>
@@ -1126,7 +1127,7 @@ curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/indexes/create" \
 
 curl --request POST --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" \
   --header "Authorization: Bearer ${TOKEN}" --header "Content-Type: application/json" \
-  --data '{"collectionName": "scenarios_corpus"}' 
+  --data '{"collectionName": "scenarios_corpus"}'
 ```
 
 </TabItem>
@@ -1261,7 +1262,7 @@ curl --request POST \
     "data": [[0.1, 0.2, 0.3, 0.4]],
     "annsField": "vector",
     "limit": 500000
-  }' 
+  }'
 ```
 
 </TabItem>
@@ -1392,7 +1393,7 @@ curl --request POST \
     "data": [[0.1, 0.2, 0.3, 0.4]],
     "annsField": "vector",
     "limit": 500000
-  }' 
+  }'
 ```
 
 </TabItem>

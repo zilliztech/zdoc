@@ -1,22 +1,20 @@
 ---
 title: "プライマリキー重複排除 | Cloud"
 slug: /primary-key-dedup
-sidebar_label: "プライマリキー重複排除"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "プライマリキー重複排除は、同じプライマリキーを共有するレコードを識別し、大規模なデータセットから冗長なコピーを削除します。このジョブは、繰り返しのインポート、パイプラインの再試行、移行、または重複するデータソースによって発生した重複をクリーンアップするために使用します。 | Cloud"
 type: origin
-token: Wh2Kw8tn7ivDZOkDy2jcqFU7nje
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-primary-key-dedup
+sidebar_label: "プライマリキー重複排除"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/primary-key-dedup/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -117,7 +115,7 @@ Zilliz Cloud Volumes 内の入力パスと出力パス、プライマリキー�
     | `primaryKeyField` | はい | データクリーンアップ後に、対象コレクションでプライマリキーとして使用するスカラーフィールドの名前です。<br/>値のデータ型は、Zilliz Cloud コレクションの要件に従い、文字列または整数である必要があります。 |
     | `keepBy` | いいえ | 保持する重複レコードを決定する保持戦略です。値は `<field-name>:<strategy>` の形式で設定します（例: `timestamp:max`）。 |
 
-    次の戦略がサポートされています：  
+    以下の戦略がサポートされています。
 
     - `max`: 指定したフィールドの値が最も大きいレコードを保持します。
 
@@ -131,7 +129,7 @@ Zilliz Cloud Volumes 内の入力パスと出力パス、プライマリキー�
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/dedup/pk" \
         --header "Authorization: Bearer ${API_KEY}" \
@@ -187,4 +185,4 @@ Zilliz Cloud Volumes 内の入力パスと出力パス、プライマリキー�
 
 ## 次のステップ\{#next-step}
 
-プライマリキー重複排除では、同じプライマリキー値を共有するレコードが削除されますが、データセットによっては追加のクリーンアップが役立つ場合があります。プライマリキーが異なるものの、コンテンツが非常に類似しているレコードを特定するには、[ベクトル類似度重複排除](./vector-similarity-dedup) を使用します。モデルトレーニングや大規模なデータ分析では、[K-Means クラスタリング](./k-means-clustering) を使用して埋め込み分布を調べ、[外れ値検出](./anomaly-detection) を使用して、さらに確認が必要となる可能性がある異常なレコードを見つけます。
+プライマリキー重複排除は、同じプライマリキー値を共有するレコードを削除しますが、データセットによっては追加のクリーンアップが有用な場合があります。[ベクトル類似性重複排除](./vector-similarity-dedup) を使用して、プライマリキーは異なるもののコンテンツが非常に類似しているレコードを特定します。モデルトレーニングまたは大規模なデータ分析では、[K-Means クラスタリング](./k-means-clustering) を使用して埋め込み分布を調べ、[外れ値検出](./anomaly-detection) を使用して、さらに確認が必要となる可能性がある異常なレコードを見つけます。

@@ -1,23 +1,22 @@
 ---
 title: "ベクトル類似性による重複排除 | Cloud"
 slug: /vector-similarity-dedup
-sidebar_label: "ベクトル類似性による重複排除"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "ベクトル類似性による重複排除は、類似度の高い埋め込みを持つレコードを特定し、意味的な重複としてグループ化します。このジョブを使用して、言い換えられたテキスト、わずかに変更された画像、類似コンテンツの複数バージョンなど、意味的な冗長性を削減できます。 | Cloud"
 type: origin
-token: Dr1SwNSqriPKTEkeNjDcDE2XnGb
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-vector-similarity-dedup
+sidebar_label: "ベクトル類似性による重複排除"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/vector-similarity-dedup/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # ベクトル類似性による重複排除
@@ -238,7 +237,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     export API_KEY="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
         --url "https://api.cloud.zilliz.com/v2/projects/{projectId}/jobs/dedup/vector" \
         --header "Authorization: Bearer ${API_KEY}" \
@@ -308,4 +307,4 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 次のステップ\{#next-step}
 
-まだ行っていない場合は、[主キー重複排除](./primary-key-dedup) を使用して、同じ主キー値を持つレコードを特定します。モデルトレーニングや大規模なデータ分析では、[K-Means クラスタリング](./k-means-clustering) を使用して埋め込みの分布を調べ、[異常検出](./anomaly-detection) を使用して、さらに確認が必要な可能性のある異常なレコードを見つけます。 
+まだ実施していない場合は、[主キー重複排除](./primary-key-dedup) を使用して、同じ主キー値を持つレコードを特定してください。モデルのトレーニングまたは大規模なデータ分析では、[K-Means クラスタリング](./k-means-clustering) を使用して埋め込みの分布を確認し、[異常検出](./anomaly-detection) を使用して、さらに確認が必要になる可能性がある異常なレコードを見つけてください。

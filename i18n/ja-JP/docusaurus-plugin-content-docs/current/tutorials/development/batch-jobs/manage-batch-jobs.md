@@ -1,22 +1,20 @@
 ---
 title: "バッチジョブの管理 | Cloud"
 slug: /manage-batch-jobs
-sidebar_label: "バッチジョブの管理"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "バッチジョブは非同期で実行され、送信から完了までの間に複数の状態を遷移します。このページでは、ジョブのライフサイクルについて説明したうえで、ジョブの一覧表示、ジョブの詳細の取得、およびキャンセル可能な状態にあるジョブのキャンセル方法を説明します。 | Cloud"
 type: origin
-token: LYncwOT8Mi9Lfqk9asdcNPvFnWe
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-manage-batch-jobs
+sidebar_label: "バッチジョブの管理"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-batch-jobs/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # バッチジョブの管理
 
@@ -34,7 +32,7 @@ import Admonition from '@theme/Admonition';
 
 ![SWfawcEqhhLaP2bltqkcy9bUn8g](https://zdoc-images.s3.us-west-2.amazonaws.com/SWfawcEqhhLaP2bltqkcy9bUn8g.png)
 
-ジョブは通常、`PENDING` から `PREPARING`、次に `RUNNING` へと進み、その後終了状態に達します。 
+ジョブは通常、`PENDING` から `PREPARING`、そして `RUNNING` へと進み、その後で終了状態に達します。
 
 `PENDING`、`PREPARING`、または `RUNNING` のジョブはキャンセルリクエストを受け付けますが、`SUCCEEDED`、`FAILED`、または `TIMEOUT` に達したジョブはキャンセルできません。すでにキャンセルフローにあるジョブに対する繰り返しのキャンセルリクエストは、冪等に処理されます。
 
@@ -158,7 +156,7 @@ curl --request GET \
   --header "Authorization: Bearer ${API_KEY}"
 ```
 
-### レスポンスを理解する\{#understand-the-response}
+### レスポンスを理解する\{#understand-the-response-1}
 
 次の例は、失敗した K-Means クラスタリングジョブに対する成功した API レスポンスを示しています。
 
@@ -238,7 +236,7 @@ curl --request GET \
 
 `PENDING`、`PREPARING`、または `RUNNING` のジョブに対してキャンセルリクエストを送信できます。
 
-### リクエストの例\{#request-example}
+### リクエストの例\{#request-example-1}
 
 ```bash
 export PROJECT_ID="proj-xxxxxxxxxxxxxxxxxxxxxxx"
