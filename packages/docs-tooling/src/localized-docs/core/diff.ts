@@ -718,6 +718,11 @@ function alignSectionBlocks(options: {
       else if (!isNonProseGapKind(baseBlocks[bi].kind)) gapBaseProseIndices.push(bi)
     }
 
+    const gapNewIndices: number[] = []
+    for (let ni = newPos; ni < sentinel.newIdx; ni += 1) {
+      gapNewIndices.push(ni)
+    }
+
     const gapZhNonCodeIndices: number[] = []
     const gapZhProseIndices: number[] = []
     const gapZhCodeIndices: number[] = []
@@ -726,17 +731,6 @@ function alignSectionBlocks(options: {
       const zb = zhBlocks[zi]
       if (zb.kind === 'fragment-include') {
         gapHasFragmentInclude = true
-        pushEmitted({
-          id: nextBlockId(),
-          sectionAnchor: anchor,
-          status: 'zh-only-preserved',
-          kind: zb.kind,
-          channel: zb.channel,
-          baseEn: null,
-          newEn: null,
-          curZh: zb,
-          leadingRaw: computeLeadingRaw(zb),
-        })
       } else if (zb.kind === 'code') {
         gapZhCodeIndices.push(zi)
       } else {
@@ -747,92 +741,7 @@ function alignSectionBlocks(options: {
       }
     }
 
-    const emitGapCodePair = (bi: number | undefined, zi: number | undefined) => {
-      const bb = bi !== undefined ? baseBlocks[bi] : null
-      const zb = zi !== undefined ? zhBlocks[zi] : null
-      const blockId = nextBlockId()
-
-      if (!bb && zb) {
-        pushEmitted({
-          id: blockId,
-          sectionAnchor: anchor,
-          status: 'zh-only-preserved',
-          kind: 'code',
-          channel: zb.channel,
-          baseEn: null,
-          newEn: null,
-          curZh: zb,
-          codeTriplet: {
-            sectionAnchor: anchor,
-            blockId,
-            channel: zb.channel,
-            ...(zb.tabValue !== undefined ? { tabValue: zb.tabValue } : {}),
-            baseEn: null,
-            newEn: null,
-            curZh: zb,
-            baselineCodeMeta: null,
-          },
-          leadingRaw: computeLeadingRaw(zb),
-        })
-        return
-      }
-
-      const baselineCodeMeta = findBaselineCodeMeta(baselineSec, bb, codeCounter++)
-      pushEmitted({
-        id: blockId,
-        sectionAnchor: anchor,
-        status: 'removed',
-        kind: 'code',
-        channel: bb?.channel ?? zb?.channel ?? 'shared',
-        baseEn: bb,
-        newEn: null,
-        curZh: zb,
-        codeTriplet: {
-          sectionAnchor: anchor,
-          blockId,
-          channel: bb?.channel ?? zb?.channel ?? 'shared',
-          ...(bb?.tabValue !== undefined ? { tabValue: bb.tabValue } : {}),
-          baseEn: bb,
-          newEn: null,
-          curZh: zb,
-          baselineCodeMeta,
-        },
-        leadingRaw: zb ? computeLeadingRaw(zb) : computeLeadingRaw(null),
-      })
-    }
-
-    const gapCodeHunks = alignByWeightedScore(gapBaseCodeIndices, gapZhCodeIndices, (bi, zi) =>
-      scoreCodeBlockPair({
-        baseBlock: baseBlocks[bi],
-        otherBlock: zhBlocks[zi],
-        mode: 'base-zh',
-        baselineSec,
-        zhCodeCount,
-        zhCodeOrdinal: zhCodeOrdinalByIdx.get(zi),
-      }),
-    )
-    for (const codeHunk of gapCodeHunks) {
-      if (codeHunk.kind === 'common' && codeHunk.baseIdx !== undefined && codeHunk.newIdx !== undefined) {
-        emitGapCodePair(gapBaseCodeIndices[codeHunk.baseIdx], gapZhCodeIndices[codeHunk.newIdx])
-      } else {
-        for (const baseSubIdx of codeHunk.baseIndices) {
-          emitGapCodePair(gapBaseCodeIndices[baseSubIdx], undefined)
-        }
-        for (const zhSubIdx of codeHunk.newIndices) {
-          emitGapCodePair(undefined, gapZhCodeIndices[zhSubIdx])
-        }
-      }
-    }
-
-    const gapNewIndices: number[] = []
-    for (let ni = newPos; ni < sentinel.newIdx; ni += 1) {
-      gapNewIndices.push(ni)
-    }
-
-    const gapNewCodeIndices = gapNewIndices.filter(ni => newBlocks[ni].kind === 'code')
     const enGapIdentical =
-      gapBaseCodeIndices.length === 0 &&
-      gapNewCodeIndices.length === 0 &&
       gapBaseIndices.length === gapNewIndices.length &&
       gapBaseIndices.every((bi, idx) => {
         const bb = baseBlocks[bi]
@@ -841,6 +750,50 @@ function alignSectionBlocks(options: {
       })
 
     if (enGapIdentical) {
+      // English did not change at all across this gap. Preserve every curZh block
+      // strictly in original document order so ZH-only or differently ordered
+      // <TabItem> wrappers and their enclosed code blocks are never reordered or split.
+      const baseCodePosByIdx = new Map<number, number>()
+      gapBaseIndices.forEach((bi, idx) => {
+        if (baseBlocks[bi].kind === 'code') {
+          baseCodePosByIdx.set(bi, idx)
+        }
+      })
+      const baseCodeMetaByIdx = new Map<number, BaselineCodeBlock | null>()
+      for (const bi of gapBaseCodeIndices) {
+        baseCodeMetaByIdx.set(bi, findBaselineCodeMeta(baselineSec, baseBlocks[bi], codeCounter++))
+      }
+      const matchedBaseByZhCodeIdx = new Map<number, { bi: number; ni: number }>()
+      if (gapBaseCodeIndices.length > 0 && gapZhCodeIndices.length > 0) {
+        const identicalCodeHunks = alignByWeightedScore(
+          gapBaseCodeIndices,
+          gapZhCodeIndices,
+          (bi, zi) =>
+            scoreCodeBlockPair({
+              baseBlock: baseBlocks[bi],
+              otherBlock: zhBlocks[zi],
+              mode: 'base-zh',
+              baselineSec,
+              zhCodeCount,
+              zhCodeOrdinal: zhCodeOrdinalByIdx.get(zi),
+            }),
+        )
+        for (const codeHunk of identicalCodeHunks) {
+          if (
+            codeHunk.kind === 'common' &&
+            codeHunk.baseIdx !== undefined &&
+            codeHunk.newIdx !== undefined
+          ) {
+            const bi = gapBaseCodeIndices[codeHunk.baseIdx]
+            const zi = gapZhCodeIndices[codeHunk.newIdx]
+            const gapPos = baseCodePosByIdx.get(bi)
+            if (gapPos !== undefined) {
+              matchedBaseByZhCodeIdx.set(zi, { bi, ni: gapNewIndices[gapPos] })
+            }
+          }
+        }
+      }
+
       const has1To1Prose =
         gapBaseProseIndices.length === gapZhProseIndices.length &&
         gapZhNonCodeIndices.length === gapZhProseIndices.length
@@ -848,24 +801,186 @@ function alignSectionBlocks(options: {
         ? gapNewIndices.filter(ni => !isNonProseGapKind(newBlocks[ni].kind))
         : []
       let proseCursor = 0
-      for (const zi of gapZhNonCodeIndices) {
+
+      for (let zi = zhPos; zi < sentinel.zhIdx; zi += 1) {
         const zb = zhBlocks[zi]
-        const bb = has1To1Prose ? baseBlocks[gapBaseProseIndices[proseCursor]] : null
-        const nb = has1To1Prose ? (newBlocks[gapNewProseForIdentical[proseCursor]] ?? null) : null
-        proseCursor += 1
-        pushEmitted({
-          id: nextBlockId(),
-          sectionAnchor: anchor,
-          status: 'unchanged',
-          kind: zb.kind,
-          channel: zb.channel,
-          baseEn: bb,
-          newEn: nb,
-          curZh: zb,
-          leadingRaw: computeLeadingRaw(zb),
-        })
+        if (zb.kind === 'fragment-include') {
+          pushEmitted({
+            id: nextBlockId(),
+            sectionAnchor: anchor,
+            status: 'zh-only-preserved',
+            kind: zb.kind,
+            channel: zb.channel,
+            baseEn: null,
+            newEn: null,
+            curZh: zb,
+            leadingRaw: computeLeadingRaw(zb),
+          })
+        } else if (zb.kind === 'code') {
+          const blockId = nextBlockId()
+          const matched = matchedBaseByZhCodeIdx.get(zi)
+          if (matched) {
+            const bb = baseBlocks[matched.bi]
+            const nb = newBlocks[matched.ni]
+            pushEmitted({
+              id: blockId,
+              sectionAnchor: anchor,
+              status: 'unchanged',
+              kind: 'code',
+              channel: zb.channel,
+              baseEn: bb,
+              newEn: nb,
+              curZh: zb,
+              codeTriplet: {
+                sectionAnchor: anchor,
+                blockId,
+                channel: zb.channel,
+                ...(zb.tabValue !== undefined
+                  ? { tabValue: zb.tabValue }
+                  : nb.tabValue !== undefined
+                    ? { tabValue: nb.tabValue }
+                    : {}),
+                baseEn: bb,
+                newEn: nb,
+                curZh: zb,
+                baselineCodeMeta: baseCodeMetaByIdx.get(matched.bi) ?? null,
+              },
+              leadingRaw: computeLeadingRaw(zb),
+            })
+          } else {
+            pushEmitted({
+              id: blockId,
+              sectionAnchor: anchor,
+              status: 'zh-only-preserved',
+              kind: 'code',
+              channel: zb.channel,
+              baseEn: null,
+              newEn: null,
+              curZh: zb,
+              codeTriplet: {
+                sectionAnchor: anchor,
+                blockId,
+                channel: zb.channel,
+                ...(zb.tabValue !== undefined ? { tabValue: zb.tabValue } : {}),
+                baseEn: null,
+                newEn: null,
+                curZh: zb,
+                baselineCodeMeta: null,
+              },
+              leadingRaw: computeLeadingRaw(zb),
+            })
+          }
+        } else {
+          const bb = has1To1Prose ? baseBlocks[gapBaseProseIndices[proseCursor]] : null
+          const nb = has1To1Prose ? (newBlocks[gapNewProseForIdentical[proseCursor]] ?? null) : null
+          proseCursor += 1
+          pushEmitted({
+            id: nextBlockId(),
+            sectionAnchor: anchor,
+            status: 'unchanged',
+            kind: zb.kind,
+            channel: zb.channel,
+            baseEn: bb,
+            newEn: nb,
+            curZh: zb,
+            leadingRaw: computeLeadingRaw(zb),
+          })
+        }
       }
     } else {
+      for (let zi = zhPos; zi < sentinel.zhIdx; zi += 1) {
+        const zb = zhBlocks[zi]
+        if (zb.kind === 'fragment-include') {
+          pushEmitted({
+            id: nextBlockId(),
+            sectionAnchor: anchor,
+            status: 'zh-only-preserved',
+            kind: zb.kind,
+            channel: zb.channel,
+            baseEn: null,
+            newEn: null,
+            curZh: zb,
+            leadingRaw: computeLeadingRaw(zb),
+          })
+        }
+      }
+
+      const emitGapCodePair = (bi: number | undefined, zi: number | undefined) => {
+        const bb = bi !== undefined ? baseBlocks[bi] : null
+        const zb = zi !== undefined ? zhBlocks[zi] : null
+        const blockId = nextBlockId()
+
+        if (!bb && zb) {
+          pushEmitted({
+            id: blockId,
+            sectionAnchor: anchor,
+            status: 'zh-only-preserved',
+            kind: 'code',
+            channel: zb.channel,
+            baseEn: null,
+            newEn: null,
+            curZh: zb,
+            codeTriplet: {
+              sectionAnchor: anchor,
+              blockId,
+              channel: zb.channel,
+              ...(zb.tabValue !== undefined ? { tabValue: zb.tabValue } : {}),
+              baseEn: null,
+              newEn: null,
+              curZh: zb,
+              baselineCodeMeta: null,
+            },
+            leadingRaw: computeLeadingRaw(zb),
+          })
+          return
+        }
+
+        const baselineCodeMeta = findBaselineCodeMeta(baselineSec, bb, codeCounter++)
+        pushEmitted({
+          id: blockId,
+          sectionAnchor: anchor,
+          status: 'removed',
+          kind: 'code',
+          channel: bb?.channel ?? zb?.channel ?? 'shared',
+          baseEn: bb,
+          newEn: null,
+          curZh: zb,
+          codeTriplet: {
+            sectionAnchor: anchor,
+            blockId,
+            channel: bb?.channel ?? zb?.channel ?? 'shared',
+            ...(bb?.tabValue !== undefined ? { tabValue: bb.tabValue } : {}),
+            baseEn: bb,
+            newEn: null,
+            curZh: zb,
+            baselineCodeMeta,
+          },
+          leadingRaw: zb ? computeLeadingRaw(zb) : computeLeadingRaw(null),
+        })
+      }
+
+      const gapCodeHunks = alignByWeightedScore(gapBaseCodeIndices, gapZhCodeIndices, (bi, zi) =>
+        scoreCodeBlockPair({
+          baseBlock: baseBlocks[bi],
+          otherBlock: zhBlocks[zi],
+          mode: 'base-zh',
+          baselineSec,
+          zhCodeCount,
+          zhCodeOrdinal: zhCodeOrdinalByIdx.get(zi),
+        }),
+      )
+      for (const codeHunk of gapCodeHunks) {
+        if (codeHunk.kind === 'common' && codeHunk.baseIdx !== undefined && codeHunk.newIdx !== undefined) {
+          emitGapCodePair(gapBaseCodeIndices[codeHunk.baseIdx], gapZhCodeIndices[codeHunk.newIdx])
+        } else {
+          for (const baseSubIdx of codeHunk.baseIndices) {
+            emitGapCodePair(gapBaseCodeIndices[baseSubIdx], undefined)
+          }
+          for (const zhSubIdx of codeHunk.newIndices) {
+            emitGapCodePair(undefined, gapZhCodeIndices[zhSubIdx])
+          }
+        }
+      }
       // If curZh has no NEXT-channel blocks in this gap, any NEXT-only blocks that existed in
       // baseEn were never present in curZh (e.g. legacy Feishu seed). When EN promotes such a
       // NEXT block to shared/current, treat the promoted block (and its enclosing <Admonition>

@@ -1529,6 +1529,247 @@ publish:
     expect(todo.kind).toBe('en-deleted')
     expect(todo.enAfter).toBe('')
   })
+
+  it('preserves ZH-only <TabItem> and enclosed code block order inside unchanged Tabs gaps (get-and-scalar-query regression)', async () => {
+    const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
+    const baseEnRaw = `---
+title: "Get and Scalar Query"
+---
+
+# Get and Scalar Query
+
+## Query\\{#query}
+
+Run a query.
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+\`\`\`python
+res = client.query(collection_name="test")
+\`\`\`
+
+</TabItem>
+
+<TabItem value='bash'>
+
+\`\`\`bash
+curl --request POST https://example.com
+\`\`\`
+
+</TabItem>
+</Tabs>
+`
+    const newEnRaw = baseEnRaw.replace('Run a query.', 'Run a scalar query.')
+    const curZhRaw = `# 查询
+
+## 查询\\{#query}
+
+执行查询。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
+<TabItem value='python'>
+
+\`\`\`python
+res = client.query(collection_name="test")
+\`\`\`
+
+</TabItem>
+
+<TabItem value='bash'>
+
+\`\`\`bash
+curl --request POST https://example.com
+\`\`\`
+
+</TabItem>
+
+<TabItem value='shell'>
+
+\`\`\`shell
+# Zilliz CLI
+\`\`\`
+
+</TabItem>
+</Tabs>
+`
+    const baseEn = makeEnSnapshot(baseEnRaw, 'get-and-scalar-query', 'a'.repeat(40))
+    const newEn = makeEnSnapshot(newEnRaw, 'get-and-scalar-query', 'b'.repeat(40))
+    const baseline = makeBaseline('get-and-scalar-query', baseEn, curZhRaw)
+    const provider = new FakeDraftLlmProvider({
+      responder: () => '执行标量查询。',
+    })
+
+    const res = await executeDraftEngine({
+      pageId: 'get-and-scalar-query',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'incremental',
+        en_source: { manual: 'guides', shared_page: 'get-and-scalar-query' },
+        publish: [{ manual: 'guides', path: 'tutorials/get-and-scalar-query' }],
+      },
+      curZh: {
+        hasSourceMd: true,
+        sourceMdText: curZhRaw,
+        hasBaselineJson: true,
+        baseline,
+        lifecycleState: 'ready',
+      },
+      newEn,
+      baseEn,
+      llmProvider: provider,
+      contractSupport,
+    })
+
+    expect(res.status).toBe('drafted')
+    if (res.status !== 'drafted') return
+    expect(res.candidateSourceMd).toContain('执行标量查询。')
+    const shellOpen = res.candidateSourceMd.indexOf("<TabItem value='shell'>")
+    const shellCode = res.candidateSourceMd.indexOf('```shell\n# Zilliz CLI\n```')
+    expect(shellOpen).toBeGreaterThan(-1)
+    expect(shellCode).toBeGreaterThan(shellOpen)
+  })
+
+  it('preserves differently ordered/subset ZH <Tabs> verbatim when EN Tabs gap is unchanged (use-number-field regression)', async () => {
+    const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
+    const baseEnRaw = `---
+title: "Use Number Field"
+---
+
+# Use Number Field
+
+## Set index params\\{#set-index-params}
+
+Refer to [Index Explained](./indexes).
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+\`\`\`python
+idx = "py"
+\`\`\`
+
+</TabItem>
+
+<TabItem value='go'>
+
+\`\`\`go
+idx := "go"
+\`\`\`
+
+</TabItem>
+
+<TabItem value='rust'>
+
+\`\`\`rust
+let idx = "rs";
+\`\`\`
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+\`\`\`javascript
+const idx = "js";
+\`\`\`
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+\`\`\`csharp
+var idx = "cs";
+\`\`\`
+
+</TabItem>
+
+<TabItem value='bash'>
+
+\`\`\`bash
+echo "sh"
+\`\`\`
+
+</TabItem>
+</Tabs>
+`
+    const newEnRaw = baseEnRaw.replace('./indexes', './autoindex-explained')
+    const curZhRaw = `# 使用数值字段
+
+## 设置索引参数\\{#set-index-params}
+
+请参考 [索引说明](./indexes)。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"NodeJS","value":"javascript"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+\`\`\`python
+idx = "py"
+\`\`\`
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+\`\`\`javascript
+const idx = "js";
+\`\`\`
+
+</TabItem>
+
+<TabItem value='go'>
+
+\`\`\`go
+idx := "go"
+\`\`\`
+
+</TabItem>
+
+<TabItem value='bash'>
+
+\`\`\`bash
+echo "sh"
+\`\`\`
+
+</TabItem>
+</Tabs>
+`
+    const baseEn = makeEnSnapshot(baseEnRaw, 'use-number-field', 'a'.repeat(40))
+    const newEn = makeEnSnapshot(newEnRaw, 'use-number-field', 'b'.repeat(40))
+    const baseline = makeBaseline('use-number-field', baseEn, curZhRaw)
+    const provider = new FakeDraftLlmProvider({
+      responder: unit => `请参考 [AUTOINDEX]${unit.expectedPlaceholders.join('')}。`,
+    })
+
+    const res = await executeDraftEngine({
+      pageId: 'use-number-field',
+      pageConfig: {
+        schema_version: 1,
+        mode: 'incremental',
+        en_source: { manual: 'guides', shared_page: 'use-number-field' },
+        publish: [{ manual: 'guides', path: 'tutorials/use-number-field' }],
+      },
+      curZh: {
+        hasSourceMd: true,
+        sourceMdText: curZhRaw,
+        hasBaselineJson: true,
+        baseline,
+        lifecycleState: 'ready',
+      },
+      newEn,
+      baseEn,
+      llmProvider: provider,
+      contractSupport,
+    })
+
+    expect(res.status).toBe('drafted')
+    if (res.status !== 'drafted') return
+    expect(res.candidateSourceMd).toContain('请参考 [AUTOINDEX](./autoindex-explained)。')
+    expect(res.candidateSourceMd).not.toContain("<TabItem value='csharp'>")
+    const goOpen = res.candidateSourceMd.indexOf("<TabItem value='go'>")
+    const goCode = res.candidateSourceMd.indexOf('```go\nidx := "go"\n```')
+    expect(goOpen).toBeGreaterThan(-1)
+    expect(goCode).toBeGreaterThan(goOpen)
+  })
 })
 
 function joinPath(...parts: string[]): string {
