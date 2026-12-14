@@ -1,6 +1,6 @@
 ---
 title: "RefreshExternalCollectionStateCode | C++"
-slug: /cpp/cpp/Management-RefreshExternalCollectionStateCode
+slug: /cpp/cpp/Collections-RefreshExternalCollectionStateCode
 sidebar_label: "RefreshExternalCollectionStateCode"
 beta: FALSE
 added_since: FALSE
@@ -9,7 +9,7 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "This enum describes the state of an external collection refresh job. A refresh job transitions from `IN_PROGRESS` to `COMPLETED` or `FAILED`. | C++"
 type: origin
-token: shared-Management-RefreshExternalCollectionStateCode
+token: shared-Collections-RefreshExternalCollectionStateCode
 displayed_sidebar: cppSidebar
 
 ---

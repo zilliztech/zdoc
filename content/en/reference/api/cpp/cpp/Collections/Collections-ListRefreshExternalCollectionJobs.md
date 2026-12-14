@@ -1,6 +1,6 @@
 ---
 title: "ListRefreshExternalCollectionJobs() | C++"
-slug: /cpp/cpp/Management-ListRefreshExternalCollectionJobs
+slug: /cpp/cpp/Collections-ListRefreshExternalCollectionJobs
 sidebar_label: "ListRefreshExternalCollectionJobs()"
 beta: false
 added_since: v3.0.x
@@ -10,7 +10,7 @@ notebook: false
 description: "This operation lists refresh jobs for external collections. Use it to inspect historical or in-flight external collection refresh activity. | C++"
 type: docx
 token: M9b1dFp2ioszBwxqFKUcs6gYn2e
-sidebar_position: 24
+sidebar_position: 40
 keywords: 
   - milvus db
   - milvus vector db
@@ -70,7 +70,7 @@ Returns a [Status](./Client-Status) indicating whether the operation succeeded. 
     - **Jobs** (*const std::vector&lt;RefreshExternalCollectionJobInfo&gt;&*)
 
         Get the refresh jobs. Each entry is a `RefreshExternalCollectionJobInfo` with the members documented on its own page.
-        See [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo).
+        See [RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo).
 **ERROR HANDLING:**
 
 - **[Status](./Client-Status)**

@@ -1,6 +1,6 @@
 ---
 title: "RefreshExternalCollectionJobInfo | C++"
-slug: /cpp/cpp/Management-RefreshExternalCollectionJobInfo
+slug: /cpp/cpp/Collections-RefreshExternalCollectionJobInfo
 sidebar_label: "RefreshExternalCollectionJobInfo"
 beta: FALSE
 added_since: FALSE
@@ -9,7 +9,7 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "This class holds the information of an external collection refresh job, as returned by `ListRefreshExternalCollectionJobs()` and `GetRefreshExternalCollectionProgress()`. Each field has a corresponding `Set*()` setter. | C++"
 type: origin
-token: shared-Management-RefreshExternalCollectionJobInfo
+token: shared-Collections-RefreshExternalCollectionJobInfo
 displayed_sidebar: cppSidebar
 
 ---
@@ -30,7 +30,7 @@ This class holds the information of an external collection refresh job, as retur
 
 - `RefreshExternalCollectionStateCode State() const`
 
-    The current state of the refresh job. See [RefreshExternalCollectionStateCode](./Management-RefreshExternalCollectionStateCode).
+    The current state of the refresh job. See [RefreshExternalCollectionStateCode](./Collections-RefreshExternalCollectionStateCode).
 
 - `int32_t Progress() const`
 

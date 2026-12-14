@@ -456,6 +456,36 @@ module.exports = [
         "key": "doc:api/cpp/cpp/Collections/collections-functiontype"
       },
       {
+        "type": "doc",
+        "id": "api/cpp/cpp/Collections/Collections-GetRefreshExternalCollectionProgress",
+        "label": "GetRefreshExternalCollectionProgress()",
+        "key": "doc:api/cpp/cpp/Collections/collections-getrefreshexternalcollectionprogress"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Collections/Collections-ListRefreshExternalCollectionJobs",
+        "label": "ListRefreshExternalCollectionJobs()",
+        "key": "doc:api/cpp/cpp/Collections/collections-listrefreshexternalcollectionjobs"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Collections/Collections-RefreshExternalCollection",
+        "label": "RefreshExternalCollection()",
+        "key": "doc:api/cpp/cpp/Collections/collections-refreshexternalcollection"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Collections/Collections-RefreshExternalCollectionJobInfo",
+        "label": "RefreshExternalCollectionJobInfo",
+        "key": "doc:api/cpp/cpp/Collections/collections-refreshexternalcollectionjobinfo"
+      },
+      {
+        "type": "doc",
+        "id": "api/cpp/cpp/Collections/Collections-RefreshExternalCollectionStateCode",
+        "label": "RefreshExternalCollectionStateCode",
+        "key": "doc:api/cpp/cpp/Collections/collections-refreshexternalcollectionstatecode"
+      },
+      {
         "type": "category",
         "label": "Function",
         "key": "category:api/cpp/cpp/Collections/function",
@@ -756,24 +786,6 @@ module.exports = [
       },
       {
         "type": "doc",
-        "id": "api/cpp/cpp/Management/Management-GetRefreshExternalCollectionProgress",
-        "label": "GetRefreshExternalCollectionProgress()",
-        "key": "doc:api/cpp/cpp/Management/management-getrefreshexternalcollectionprogress"
-      },
-      {
-        "type": "doc",
-        "id": "api/cpp/cpp/Management/Management-ListRefreshExternalCollectionJobs",
-        "label": "ListRefreshExternalCollectionJobs()",
-        "key": "doc:api/cpp/cpp/Management/management-listrefreshexternalcollectionjobs"
-      },
-      {
-        "type": "doc",
-        "id": "api/cpp/cpp/Management/Management-RefreshExternalCollection",
-        "label": "RefreshExternalCollection()",
-        "key": "doc:api/cpp/cpp/Management/management-refreshexternalcollection"
-      },
-      {
-        "type": "doc",
         "id": "api/cpp/cpp/Management/Management-CompactionPlan",
         "label": "CompactionPlan",
         "key": "doc:api/cpp/cpp/Management/management-compactionplan"
@@ -795,18 +807,6 @@ module.exports = [
         "id": "api/cpp/cpp/Management/Management-IndexStateCode",
         "label": "IndexStateCode",
         "key": "doc:api/cpp/cpp/Management/management-indexstatecode"
-      },
-      {
-        "type": "doc",
-        "id": "api/cpp/cpp/Management/Management-RefreshExternalCollectionJobInfo",
-        "label": "RefreshExternalCollectionJobInfo",
-        "key": "doc:api/cpp/cpp/Management/management-refreshexternalcollectionjobinfo"
-      },
-      {
-        "type": "doc",
-        "id": "api/cpp/cpp/Management/Management-RefreshExternalCollectionStateCode",
-        "label": "RefreshExternalCollectionStateCode",
-        "key": "doc:api/cpp/cpp/Management/management-refreshexternalcollectionstatecode"
       }
     ]
   },

@@ -1,6 +1,6 @@
 ---
 title: "RefreshExternalCollection() | C++"
-slug: /cpp/cpp/Management-RefreshExternalCollection
+slug: /cpp/cpp/Collections-RefreshExternalCollection
 sidebar_label: "RefreshExternalCollection()"
 beta: false
 added_since: v3.0.x
@@ -10,7 +10,7 @@ notebook: false
 description: "This operation starts a refresh job for an external collection. Use it after external data changes and the collection metadata needs to be refreshed. | C++"
 type: docx
 token: BRFNded7LoGTfJxgz9kcq20Vnmg
-sidebar_position: 25
+sidebar_position: 41
 keywords: 
   - Vector search
   - knn algorithm

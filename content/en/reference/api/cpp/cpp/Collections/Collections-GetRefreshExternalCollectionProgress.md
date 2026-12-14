@@ -1,6 +1,6 @@
 ---
 title: "GetRefreshExternalCollectionProgress() | C++"
-slug: /cpp/cpp/Management-GetRefreshExternalCollectionProgress
+slug: /cpp/cpp/Collections-GetRefreshExternalCollectionProgress
 sidebar_label: "GetRefreshExternalCollectionProgress()"
 beta: false
 added_since: v3.0.x
@@ -10,7 +10,7 @@ notebook: false
 description: "This operation gets progress for a refresh-external-collection job. Use it to poll job completion and inspect failure reasons. | C++"
 type: docx
 token: X9AodAxugobD0Yxt7S9c27z9nNg
-sidebar_position: 23
+sidebar_position: 39
 keywords: 
   - Zilliz Cloud
   - what is milvus
@@ -61,7 +61,7 @@ Returns a [Status](./Client-Status) indicating whether the operation succeeded. 
     - **JobInfo** (*const RefreshExternalCollectionJobInfo&*)
 
         Get the refresh job information. The following members belong to `RefreshExternalCollectionJobInfo`.
-        See [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo).
+        See [RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo).
 **ERROR HANDLING:**
 
 - **[Status](./Client-Status)**

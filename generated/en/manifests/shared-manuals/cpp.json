@@ -8,11 +8,11 @@
     "upstream": {
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/milvus-sdk-cpp/v3.0.x",
-      "current": "2faadf15bc19c2b48fb88e73b70a52176be4f11c",
-      "next": "d8958a94a16c1f2dccb862d20099041f91929c0f"
+      "current": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "next": "6661ee1dc5243329b1ca89e8f7e838de9df6a151"
     },
     "tools": {
-      "zdoc": "6895a03a846c4add8049cd425a5fabfc2e04740a"
+      "zdoc": "ffdfe3c9348f63d4096b4defea5803ec74bf657c"
     },
     "config": {
       "files": [
@@ -21,8 +21,16 @@
           "sha256": "770a7aa7537339dd84eabea83e191acc6d48c9f7d54cfb10c6b7170fcc653fe3"
         },
         {
+          "path": "content/MilvusClientV2Session.md",
+          "sha256": "6805b833ecab8a0b649915e529129faa1c4c3ee02353d0385687390162ce683c"
+        },
+        {
+          "path": "content/Session.md",
+          "sha256": "a48418787cad14b89939ed0aa8514400302dbe7b022abf0e47d7f16a2193e8ca"
+        },
+        {
           "path": "manual.yaml",
-          "sha256": "f5e86375b6b683b732027feb65b22b09f0f22875ae264bd1c8e714dfafe5e718"
+          "sha256": "61dd1cf73209589fc6e406b0d3395018156d8431a49cd602e80c85a48d6a2dca"
         },
         {
           "path": "product-names.yaml",
@@ -483,9 +491,8 @@
     {
       "logical": "Client/MilvusClientV2Session.md",
       "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Client/MilvusClientV2Session.md",
-        "commit": null
+        "kind": "cloud",
+        "file": "content/MilvusClientV2Session.md"
       },
       "channel": "current",
       "output": {
@@ -497,9 +504,8 @@
       "logical": "Client/Session.md",
       "token": "VTkhdUYKvoYBPRx7EDiczhJhnhe",
       "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Client/Session.md",
-        "commit": null
+        "kind": "cloud",
+        "file": "content/Session.md"
       },
       "channel": "current",
       "output": {
@@ -545,7 +551,7 @@
       "channel": "current",
       "output": {
         "path": "cpp/Client/Client-Status.md",
-        "sha256": "52a7d646ceaaac434b6af459d863d586efd42b580bf17b64a2a548f3a7fa4176"
+        "sha256": "18acd054504ea2fc71f4bf1c14db7d4e35efac24f86e1422393bfbd845f475f8"
       }
     },
     {
@@ -1034,6 +1040,20 @@
       }
     },
     {
+      "logical": "Collections/GetRefreshExternalCollectionProgress.md",
+      "token": "X9AodAxugobD0Yxt7S9c27z9nNg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Collections/GetRefreshExternalCollectionProgress.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "cpp/Collections/Collections-GetRefreshExternalCollectionProgress.md",
+        "sha256": "5efe2fd5cdcdabb37bc8c600b6a93ac0cedc2c80ca0ab777e5fb177e37482105"
+      }
+    },
+    {
       "logical": "Collections/HasCollection.md",
       "token": "ZLfgdRLpXolwPYx2ZOrcDmxGnnw",
       "source": {
@@ -1073,6 +1093,60 @@
       "output": {
         "path": "cpp/Collections/Collections-ListCollections.md",
         "sha256": "ef4a04ba47d424c9de606fda55a3505e1df423e61be9754f12d4866d04946580"
+      }
+    },
+    {
+      "logical": "Collections/ListRefreshExternalCollectionJobs.md",
+      "token": "M9b1dFp2ioszBwxqFKUcs6gYn2e",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Collections/ListRefreshExternalCollectionJobs.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "cpp/Collections/Collections-ListRefreshExternalCollectionJobs.md",
+        "sha256": "7b01817006ee5bcb178309186490aa78aafdd8245172f2c9b97e52b29a3c1f50"
+      }
+    },
+    {
+      "logical": "Collections/RefreshExternalCollection.md",
+      "token": "BRFNded7LoGTfJxgz9kcq20Vnmg",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Collections/RefreshExternalCollection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "cpp/Collections/Collections-RefreshExternalCollection.md",
+        "sha256": "29df1775306bba3d29dce87cd7835762587db77748ca446d6659de22101fe0d1"
+      }
+    },
+    {
+      "logical": "Collections/RefreshExternalCollectionJobInfo.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Collections/RefreshExternalCollectionJobInfo.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "cpp/Collections/Collections-RefreshExternalCollectionJobInfo.md",
+        "sha256": "eb6fda92ee5cb1f691472e3dae29d40be4da725f7192720a35932b41b771cc75"
+      }
+    },
+    {
+      "logical": "Collections/RefreshExternalCollectionStateCode.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Collections/RefreshExternalCollectionStateCode.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "cpp/Collections/Collections-RefreshExternalCollectionStateCode.md",
+        "sha256": "af3777289c269c8a1b2ff3f25d8d1d031d4a0625ddb7f6dddadd0ee21da275bb"
       }
     },
     {
@@ -1534,20 +1608,6 @@
       }
     },
     {
-      "logical": "Management/GetRefreshExternalCollectionProgress.md",
-      "token": "X9AodAxugobD0Yxt7S9c27z9nNg",
-      "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Management/GetRefreshExternalCollectionProgress.md",
-        "commit": null
-      },
-      "channel": "current",
-      "output": {
-        "path": "cpp/Management/Management-GetRefreshExternalCollectionProgress.md",
-        "sha256": "4a5e323337d86da78d6b6cbd65a9f42a451a6341a5a78fbf37616515aa1b8f67"
-      }
-    },
-    {
       "logical": "Management/IndexDesc.md",
       "token": "C4kSd9x2GobYZGxDTkacZsX2nlc",
       "source": {
@@ -1644,20 +1704,6 @@
       }
     },
     {
-      "logical": "Management/ListRefreshExternalCollectionJobs.md",
-      "token": "M9b1dFp2ioszBwxqFKUcs6gYn2e",
-      "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Management/ListRefreshExternalCollectionJobs.md",
-        "commit": null
-      },
-      "channel": "current",
-      "output": {
-        "path": "cpp/Management/Management-ListRefreshExternalCollectionJobs.md",
-        "sha256": "6cbf64254d22e8d0b5f66a8a3641b16734c3e28a6b98de920c7d38461c92e76d"
-      }
-    },
-    {
       "logical": "Management/LoadCollection.md",
       "token": "TqIzdhIkFoR8KYxBXfscml0Ln8c",
       "source": {
@@ -1697,46 +1743,6 @@
       "output": {
         "path": "cpp/Management/Management-Optimize.md",
         "sha256": "b7b67901cbbbea7bc79c13d6026162b2b0fbeb78a614ebc95b4f3be88cfefc6e"
-      }
-    },
-    {
-      "logical": "Management/RefreshExternalCollection.md",
-      "token": "BRFNded7LoGTfJxgz9kcq20Vnmg",
-      "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Management/RefreshExternalCollection.md",
-        "commit": null
-      },
-      "channel": "current",
-      "output": {
-        "path": "cpp/Management/Management-RefreshExternalCollection.md",
-        "sha256": "c7c9938fc6134762014d990b0bcd382c6a9f1b57cb91d9798fc20af70170f4ee"
-      }
-    },
-    {
-      "logical": "Management/RefreshExternalCollectionJobInfo.md",
-      "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Management/RefreshExternalCollectionJobInfo.md",
-        "commit": null
-      },
-      "channel": "current",
-      "output": {
-        "path": "cpp/Management/Management-RefreshExternalCollectionJobInfo.md",
-        "sha256": "667254bad65787a096041cfd9a27c5ac5eb77195b3cc032bc05547c385f85767"
-      }
-    },
-    {
-      "logical": "Management/RefreshExternalCollectionStateCode.md",
-      "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-cpp/v3.0.x/Management/RefreshExternalCollectionStateCode.md",
-        "commit": null
-      },
-      "channel": "current",
-      "output": {
-        "path": "cpp/Management/Management-RefreshExternalCollectionStateCode.md",
-        "sha256": "6611579b7a8d8355286551fc76241a88d2b642e3df0b684ab54c5903fce77ed8"
       }
     },
     {
@@ -2475,7 +2481,7 @@
     },
     {
       "path": "cpp/Client/Client-Status.md",
-      "sha256": "52a7d646ceaaac434b6af459d863d586efd42b580bf17b64a2a548f3a7fa4176"
+      "sha256": "18acd054504ea2fc71f4bf1c14db7d4e35efac24f86e1422393bfbd845f475f8"
     },
     {
       "path": "cpp/Client/Client-UseDatabase.md",
@@ -2594,6 +2600,10 @@
       "sha256": "68abc07ba1000f3b83723e91651e5018f60ba7f7a4fdec19b46d0cdb49687a3d"
     },
     {
+      "path": "cpp/Collections/Collections-GetRefreshExternalCollectionProgress.md",
+      "sha256": "5efe2fd5cdcdabb37bc8c600b6a93ac0cedc2c80ca0ab777e5fb177e37482105"
+    },
+    {
       "path": "cpp/Collections/Collections-HasCollection.md",
       "sha256": "8f717dce2ae461a34fe44d35968ea0d3b18ff041099971f460c8bcf2c7a239fa"
     },
@@ -2604,6 +2614,22 @@
     {
       "path": "cpp/Collections/Collections-ListCollections.md",
       "sha256": "ef4a04ba47d424c9de606fda55a3505e1df423e61be9754f12d4866d04946580"
+    },
+    {
+      "path": "cpp/Collections/Collections-ListRefreshExternalCollectionJobs.md",
+      "sha256": "7b01817006ee5bcb178309186490aa78aafdd8245172f2c9b97e52b29a3c1f50"
+    },
+    {
+      "path": "cpp/Collections/Collections-RefreshExternalCollection.md",
+      "sha256": "29df1775306bba3d29dce87cd7835762587db77748ca446d6659de22101fe0d1"
+    },
+    {
+      "path": "cpp/Collections/Collections-RefreshExternalCollectionJobInfo.md",
+      "sha256": "eb6fda92ee5cb1f691472e3dae29d40be4da725f7192720a35932b41b771cc75"
+    },
+    {
+      "path": "cpp/Collections/Collections-RefreshExternalCollectionStateCode.md",
+      "sha256": "af3777289c269c8a1b2ff3f25d8d1d031d4a0625ddb7f6dddadd0ee21da275bb"
     },
     {
       "path": "cpp/Collections/Collections-RenameCollection.md",
@@ -2762,10 +2788,6 @@
       "sha256": "1f70960ce70e761ca402196c66c62c73f0e62ab77c3a04eb462a160860a72636"
     },
     {
-      "path": "cpp/Management/Management-GetRefreshExternalCollectionProgress.md",
-      "sha256": "4a5e323337d86da78d6b6cbd65a9f42a451a6341a5a78fbf37616515aa1b8f67"
-    },
-    {
       "path": "cpp/Management/Management-IndexDesc.md",
       "sha256": "842004fc0b42204dbf94f58a74db62a5161a5f3649c141c06d020abec75bfd9c"
     },
@@ -2794,10 +2816,6 @@
       "sha256": "fc0bf513f80b88f8d6956ec251c6f72ec2762f74acdca6afcde8e21530d0ce2f"
     },
     {
-      "path": "cpp/Management/Management-ListRefreshExternalCollectionJobs.md",
-      "sha256": "6cbf64254d22e8d0b5f66a8a3641b16734c3e28a6b98de920c7d38461c92e76d"
-    },
-    {
       "path": "cpp/Management/Management-LoadCollection.md",
       "sha256": "6d5b87cc3290f1d82020dfe72fed95d96e8da89d39808a02839d3fccc54b8ce3"
     },
@@ -2808,18 +2826,6 @@
     {
       "path": "cpp/Management/Management-Optimize.md",
       "sha256": "b7b67901cbbbea7bc79c13d6026162b2b0fbeb78a614ebc95b4f3be88cfefc6e"
-    },
-    {
-      "path": "cpp/Management/Management-RefreshExternalCollection.md",
-      "sha256": "c7c9938fc6134762014d990b0bcd382c6a9f1b57cb91d9798fc20af70170f4ee"
-    },
-    {
-      "path": "cpp/Management/Management-RefreshExternalCollectionJobInfo.md",
-      "sha256": "667254bad65787a096041cfd9a27c5ac5eb77195b3cc032bc05547c385f85767"
-    },
-    {
-      "path": "cpp/Management/Management-RefreshExternalCollectionStateCode.md",
-      "sha256": "6611579b7a8d8355286551fc76241a88d2b642e3df0b684ab54c5903fce77ed8"
     },
     {
       "path": "cpp/Management/Management-RefreshLoad.md",
