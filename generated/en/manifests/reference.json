@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "92439f50011723b7f5257eedee6b17b12175ed43",
+  "sourceCommit": "55b92a4c9d749c8837500a902a6787d72116822b",
   "records": [
     {
       "manual": "cli",
@@ -6585,17 +6585,17 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/create-cloud-role-v2.mdx",
-      "sourceHash": "7ad95faa0a75bd4e0579d2fafb8b8077f9f88c6e1f241b60cbc2362b0dee8399"
+      "sourceHash": "e2a0ddd323a747b84e1c6f92d4f6ae6f710e7f500bb3d0636f87b497736eeb42"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/delete-cloud-role-v2.mdx",
-      "sourceHash": "b5b3662e0f66a1e24f0ae76ed11fc7355c3870fe981618720bba64a9201a507d"
+      "sourceHash": "634152cdfa3b046f6e1a1c46e2fc6f8badd385455b3143e1110089309fee25d6"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/describe-cloud-role-v2.mdx",
-      "sourceHash": "7a118fa3abc1c1dfc5b198717734844deb452feceaaf369c463a3334a011b40e"
+      "sourceHash": "aaf6ad1c707e7a56900290477f2c17f1d7dd06feed26a08ac7ccb710476a0ad4"
     },
     {
       "manual": "rest",
@@ -6615,7 +6615,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/list-cloud-roles-v2.mdx",
-      "sourceHash": "707f2e1fc31ead723009d60e9233b3cdfbbdd58da5ef861fe0c28ef05d11486e"
+      "sourceHash": "76d3ccef44ea9811937609489cefbd5d68759c72383e8c9e1c6492a263ddf257"
     },
     {
       "manual": "rest",
@@ -6655,7 +6655,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cloud-access-control-operations-v2/update-cloud-role-v2.mdx",
-      "sourceHash": "178e6fcd6a1f7eb676b90549e7c646b9c78540588930bc4cf9937055887f3e24"
+      "sourceHash": "0caf8494a430c586ded1017cdab26412fea45891a22664782312f70e10670354"
     },
     {
       "manual": "rest",
