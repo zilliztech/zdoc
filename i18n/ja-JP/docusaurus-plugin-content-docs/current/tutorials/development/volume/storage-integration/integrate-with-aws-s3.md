@@ -81,7 +81,7 @@ Zilliz Cloud では、Amazon Simple Storage Service（Amazon S3）と連携し�
 
     <Admonition type="info" title="Notes">
 
-    - バケットを作成する AWS リージョンは、Zilliz Cloud クラスターまたは外部ボリュームが存在するリージョンと一致させる必要があります。Zilliz Cloud がサポートするリージョンについては、[クラウドプロバイダーとリージョン](./cloud-providers-and-regions) を参照してください。
+    - バケットを作成する AWS リージョンは、Zilliz Cloud クラスターまたは外部ボリュームが存在するリージョンと一致している必要があります。Zilliz Cloud でサポートされているリージョンについては、[Cloud Providers & Regions](/docs/cloud-providers-and-regions) を参照してください。
     
     - 異なるリージョンで実行されているクラスターの場合は、バックアップファイルまたは監査ログを正しくエクスポートできるように、リージョンごとに個別の連携を作成してください。
 

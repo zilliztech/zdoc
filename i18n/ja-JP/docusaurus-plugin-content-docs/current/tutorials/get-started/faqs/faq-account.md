@@ -32,7 +32,7 @@ displayed_sidebar: default
 
 ### アカウントのメールアドレスを変更するにはどうすればよいですか？\{#how-can-i-change-my-account-email-address}
 
-詳しくは、[Email Accounts](./email-accounts#update-account-email-address) を参照してください。
+詳細については、[メールアカウント](/docs/email-accounts) を参照してください。
 
 ### アカウントがロックされるのはなぜですか？また、どのように解除できますか？\{#why-is-my-account-locked-and-how-to-unlock-it}
 
@@ -46,11 +46,11 @@ displayed_sidebar: default
 
 ### Google からアカウントのリンクを解除するにはどうすればよいですか？\{#how-to-unlink-my-account-from-google}
 
-詳細な手順については、[Email Accounts](./email-accounts#unlink-from-your-google-account) を参照してください。
+詳細な手順については、[メールアカウント](/docs/email-accounts) を参照してください。
 
 ### アカウントを削除するにはどうすればよいですか？\{#how-to-delete-my-account}
 
-Zilliz Cloud は、Web コンソールでのアカウント削除をサポートしています。詳しくは、[Manage Your Account](./email-accounts#close-your-account) を参照してください。
+Zilliz Cloud では、ウェブコンソールでアカウントを削除できます。詳細については、アカウントの管理を参照してください。
 
 ### 組織が凍結されるのはなぜですか？\{#why-is-my-organization-frozen}
 

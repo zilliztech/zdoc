@@ -1,22 +1,20 @@
 ---
 title: "適切なクラスタータイプを選択する | Cloud"
 slug: /cu-types-explained
-sidebar_label: "クラスタータイプ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud でクラスターを作成する際、適切な Compute Unit (CU) を選択することは重要なステップです。CU はデータの並列処理に使用されるコンピュートリソースの基本単位であり、クラスタータイプごとに CPU、メモリ、ストレージの組み合わせが異なります。 | Cloud"
 type: origin
-token: UgqvwKh2QiKE1kkYNLJcaHt0nkg
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-cu-types-explained
+sidebar_label: "クラスタータイプ"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cu-types-explained/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 適切なクラスタータイプを選択する
 
@@ -28,11 +26,14 @@ Zilliz Cloud では、**Performance-optimized、Capacity-optimized、Tiered-stor
 
 次の表は、3 つのクラスタータイプをさまざまな観点から簡単に比較したものです。クラスタータイプ間の容量とパフォーマンスの詳細な比較については、[最適なクラスタータイプを選択する](./cu-types-explained#select-an-optimal-cluster-type) に進んでください。
 
+
 | クラスタータイプ | 検索 QPS | 検索レイテンシー | クエリ CU あたりの容量 | 100 万ベクトルあたりのコスト |
 | --- | --- | --- | --- | --- |
 | **Performance-optimized** | 500-1500 | 10 ms | 768 次元ベクトル 200 万件 | from &#36;63/mo. |
 | **Capacity-optimized** | 100-300 | 50-100 ms | 768 次元ベクトル 800 万件 | from &#36;16/mo. |
 | **Tiered-storage** | 10-50 | 100-1000 ms | 768 次元ベクトル 4,000 万件 | from &#36;5/mo. |
+
+
 
 *&ast;上記の容量見積もりは、768 次元ベクトルとデフォルトの Balanced `build_level` に基づいています。スカラーフィールドを追加すると、CU が収容できるベクトル数が減少する可能性があります。必要な容量を判断するには、実際のデータ構造とワークロードでテストしてください。`build_level` が容量に与える影響の詳細については、[インデックス構築レベル: 容量と再現率](/docs/cost-optimization#index-build-level-capacity-vs-recall) を参照してください。*
 
@@ -66,7 +67,7 @@ Zilliz Cloud では、**Performance-optimized、Capacity-optimized、Tiered-stor
 
 ### パフォーマンスを評価する\{#evaluate-performance}
 
-パフォーマンス指標、特にレイテンシーと 1 秒あたりのクエリ数 (QPS) は重要です。 
+パフォーマンスメトリクス、特にレイテンシーと 1 秒あたりのクエリ数（QPS）は重要です。
 
 The Performance-optimized クラスター distinctly outperforms Capacity-optimized クラスター in latency and throughput, particularly for standard `top-k` values ranging from 10 to 250.
 

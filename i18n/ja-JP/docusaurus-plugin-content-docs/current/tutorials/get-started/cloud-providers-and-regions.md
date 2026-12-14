@@ -1,22 +1,22 @@
 ---
 title: "クラウドプロバイダーとリージョン | Cloud"
 slug: /cloud-providers-and-regions
-sidebar_label: "クラウドプロバイダーとリージョン"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は AWS、Google Cloud、Microsoft Azure で利用できます。このページを使用してリージョンを探し、目的のデプロイオプションと必要な機能がそのリージョンでサポートされているかどうかを確認してください。 | Cloud"
 type: origin
-token: CPLrwghdWiSvGBkdeEecGjgLnSb
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-cloud-providers-and-regions
+sidebar_label: "クラウドプロバイダーとリージョン"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cloud-providers-and-regions/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # クラウドプロバイダーとリージョン
 

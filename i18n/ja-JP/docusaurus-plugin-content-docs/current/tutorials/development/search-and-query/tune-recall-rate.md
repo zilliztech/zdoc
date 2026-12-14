@@ -1,17 +1,18 @@
 ---
 title: "再現率の調整 | Cloud"
 slug: /tune-recall-rate
-sidebar_label: "再現率の調整"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、検索の再現率とパフォーマンスのバランスを取るための検索パラメーター `level` を提供しています。また、現在の検索の推定再現率を取得するための別の検索パラメーター `enablerecallcalculation` も提供しています。これら 2 つのパラメーターを組み合わせて、ベクトル検索の再現率を調整できます。 | Cloud"
 type: origin
-token: Fz9swr5WwixkH8kKHircWCejnye
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-tune-recall-rate
+sidebar_label: "再現率の調整"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/tune-recall-rate/source.md"
 
 ---
 
@@ -303,7 +304,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-`level` パラメーターの範囲は `1` から `10` で、デフォルトは `1` です。デフォルト値では再現率が 90% になり、通常はほとんどのユースケースで十分です。
+`level` パラメーターの範囲は `1` から `10` で、デフォルト値は `1` です。デフォルト値では再現率が 90% になり、通常はほとんどのユースケースで十分です。
 
 高い再現率（**99%** 以上）が必要なシナリオでは、`level` パラメーターを `6` から `10` の整数に設定してみてください。検索効率を気にする必要がない場合は、このパラメーターを `10` に設定すると、最も精度の高い結果を得られます。
 

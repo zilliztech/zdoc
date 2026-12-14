@@ -1,29 +1,29 @@
 ---
 title: "インデックスのビルドレベルを調整する | Cloud"
 slug: /tune-index-build-level
-sidebar_label: "ビルドレベルを調整する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は `buildlevel` というパラメーターを導入し、対象コレクションのストレージ容量と検索再現率のバランスを調整できるようにします。使用頻度が低いコレクションや、より多くのストレージ容量が必要なコレクションでは、再現率のわずかな低下と引き換えにストレージ容量を大幅に増やすことができ、その逆も可能です。このガイドでは、利用可能なオプションと、それらを使用してコレクションのインデックスを構築する方法について説明します。 | Cloud"
 type: origin
-token: WQvUw9c9lifskGkgz0fcmUWvnFb
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-tune-index-build-level
+sidebar_label: "ビルドレベルを調整する"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/tune-index-build-level/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
 
 # インデックスのビルドレベルを調整する
 
-Zilliz Cloud は `build_level` というパラメーターを導入し、対象コレクションのストレージ容量と検索再現率のバランスを取れるようにします。使用頻度が低いコレクションや、より多くのストレージ容量が必要なコレクションでは、再現率がわずかに低下する代わりにストレージ容量を大幅に増やすことができ、その逆も可能です。このガイドでは、利用可能なオプションと、それらを使用してコレクションのインデックスを構築する方法について説明します。
+Zilliz Cloud は `build_level` というパラメーターを導入し、対象コレクションのストレージ容量と検索再現率を調整できるようにします。使用頻度の低いコレクションや、より多くのストレージ容量が必要なコレクションでは、再現率のわずかな低下と引き換えにストレージ容量を大幅に増やすことができ、その逆も可能です。このガイドでは、利用可能なオプションと、それらを使用してコレクションのインデックスを構築する方法について説明します。
 
 <Admonition type="info" title="Notes">
 
@@ -55,7 +55,7 @@ Zilliz Cloud のクラスターはタイプによって、公称ストレージ�
 
     このオプションはストレージ容量を重視し、追加のストレージ容量が必要なコレクションに最適です。
 
-社内ベンチマークテストで示されているように、デフォルトのオプションはクラスターのタイプにかかわらず、すべてのクラスターのストレージ容量を増やします。Performance-optimized クラスターでは、デフォルトのオプションによりストレージ容量が **60%** 増加し、パフォーマンス（QPS）が **17%** 向上することさえあります。
+社内ベンチマークテストで示されているように、デフォルトのオプションはクラスターの種類に関係なく、すべてのクラスターのストレージ容量を増やします。Performance-optimized クラスターでは、デフォルトのオプションにより、ストレージ容量が **60%** 増加し、パフォーマンス（QPS）も **17%** 向上します。
 
 ### Performance-optimized クラスター\{#performance-optimized-clusters}
 
@@ -399,7 +399,7 @@ curl --request POST \
   --url "YOUR_CLUSTER_ENDPOINT/v2/vectordb/indexes/list" \
   --header "Authorization: Bearer YOUR_CLUSTER_TOKEN" \
   --header "Content-Type: application/json" \
-  --data '{"collectionName": "customized_setup"}' 
+  --data '{"collectionName": "customized_setup"}'
 ```
 
 </TabItem>
@@ -411,13 +411,12 @@ curl --request POST \
 
 <Supademo id="cmfkua8whed1839ozdau9fzqp" title=""  />
 
-1. Click **+ Create コレクション** on the Collection tab in the target cluster.
+1. 対象クラスターの コレクション タブで **+ Create Collection** をクリックします。
 
-1. On the **Create Collection** page, set up the スキーマ.
+1. **Create Collection** ページでスキーマを設定します。
 
     ベクトルフィールドのデータ型が、有効なオプションである **FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** のいずれかであることを確認してください。
 
-1. In the **Create インデックス** section, click **Edit Index**.
+1. **Create インデックス** セクションで **Edit Index** をクリックします。
 
-1. In the prompted Edit ベクトル Index field, you can set **Metric Type** and **Index Build Level**.
-
+1. 表示される Edit ベクトル Index フィールドで、**Metric Type** と **Index Build Level** を設定できます。

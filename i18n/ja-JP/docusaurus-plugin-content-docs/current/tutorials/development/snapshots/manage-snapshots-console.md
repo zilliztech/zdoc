@@ -1,42 +1,50 @@
 ---
 title: "スナップショットの管理（コンソール） | Cloud"
 slug: /manage-snapshots-console
-sidebar_label: "スナップショットの管理（コンソール）"
 beta: ON REQUEST
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "SDK を使用してプログラムでスナップショットを管理する代わりに、Zilliz Cloud コンソールでも管理できます。このガイドでは、スナップショットの作成、新しいコレクションへの復元、削除、および Zilliz Cloud がスケジュールに従ってスナップショットを作成するためのスナップショットポリシーの設定方法について説明します。 | Cloud"
 type: origin
-token: PSK1wxf6Qi2EENkCjc2cyNBSn0g
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manage-snapshots-console
+sidebar_label: "スナップショットの管理（コンソール）"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-snapshots-console/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # スナップショットの管理（コンソール）
 
 SDK を使用してプログラムでスナップショットを管理する代わりに、Zilliz Cloud コンソールでもスナップショットを管理できます。このガイドでは、スナップショットの作成、新しいコレクションへの復元、削除、および Zilliz Cloud がスケジュールに従ってスナップショットを作成するためのスナップショットポリシーの設定方法について説明します。
 
+<NextChannel action="exclude">
+
 <Admonition type="info" title="Note">
 
 この機能は Dedicated クラスターでのみ使用できます。
 
-<NextChannel action="include">
-
-スナップショットはグローバルクラスターでは使用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットは使用できなくなります。
+</Admonition>
 
 </NextChannel>
 
+<NextChannel action="include">
+
+<Admonition type="info" title="Note">
+
+この機能は Dedicated クラスターでのみ使用できます。
+
+スナップショットはグローバルクラスターでは使用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットは使用できなくなります。
+
 </Admonition>
+
+</NextChannel>
 
 ## スナップショットを作成する\{#create-a-snapshot}
 

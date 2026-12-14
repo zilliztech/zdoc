@@ -49,7 +49,7 @@ displayed_sidebar: default
 
 ### Zilliz Cloud のベクトルデータベースにデータを一括挿入できますか？\{#can-i-bulk-insert-data-into-the-zilliz-cloud-vector-databases}
 
-はい。詳細については、[Import](./zilliz-import-prompts) を参照してください。
+はい。詳細については、[Import](/docs/zilliz-import-prompts) を参照してください。
 
 ### Node.js SDK を使用して Zilliz Cloud クラスターにデータをインポートするとき、またはクエリを実行するときに `ECONNRESET` エラーが発生した場合はどうすればよいですか？\{#what-can-i-do-if-i-receive-econnreset-errors-when-importing-data-to-or-querying-zilliz-cloud-clusters-with-nodejs-sdk}
 

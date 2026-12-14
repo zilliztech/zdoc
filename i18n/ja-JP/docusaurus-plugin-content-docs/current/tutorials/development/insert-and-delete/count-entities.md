@@ -1,17 +1,18 @@
 ---
 title: "エンティティ数のカウント | Cloud"
 slug: /count-entities
-sidebar_label: "カウント"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "この記事では、コレクション内のエンティティ数をカウントする方法を説明し、エンティティ数が実際の数と異なることがある理由を解説します。 | Cloud"
 type: origin
-token: OfUIwNWVuimZgFk3gBVc61GnnKW
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-count-entities
+sidebar_label: "カウント"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/count-entities/source.md"
 
 ---
 
@@ -43,15 +44,15 @@ Zilliz Cloud では、コレクション内のエンティティ数をカウン�
 
 - **`get_collection_stats()` を使用する**
 
-    上記の方法を使用するとコレクションの正確な数を取得できますが、どこでも使用することはお勧めしません。この処理は基本的にクエリであり、頻繁に呼び出すとネットワークのジッターが発生したり、ビジネスに関連する検索やクエリに影響を与えたりする可能性があります。
+    上記の方法を使用するとコレクションの正確なエンティティ数を取得できますが、すべての場面で使用することは推奨されません。この処理は基本的にクエリであり、頻繁に呼び出すとネットワークジッターが発生したり、ビジネスに関連する検索やクエリに影響を与えたりする可能性があります。
 
-    精度が主な関心事でない場合は、代わりに `get_collection_stats()` と `get_partition_stats()` を使用してください。この呼び出しはエンティティ数の推定値を返しますが、実行するために対象のコレクションをロードする必要はなく、内部トラッカーが記録した内容のみを報告するため、コストは無視できるほど小さくなります。
+    精度が主な関心事でない場合は、代わりに `get_collection_stats()` と `get_partition_stats()` を使用してください。この呼び出しでは推定エンティティ数が得られますが、実行するために対象のコレクションをロードする必要はなく、内部トラッカーが記録した内容を報告するだけなので、コストは無視できるほど小さくなります。
 
     参考として、すべてのデータ操作は非同期で実行されるため、内部トラッカーはエンティティ数をリアルタイムに反映できません。詳細については、[Use get_collection_stats()](./count-entities#use-getcollectionstats) を参照してください。
 
 <Admonition type="info" title="Notes">
 
-上記の両方の方法では、同じプライマリキーを持つエンティティを別々のエンティティとしてカウントします。
+前述の 2つの方法は、いずれも同じプライマリキーを持つエンティティを別々のエンティティとしてカウントします。
 
 </Admonition>
 
@@ -424,7 +425,7 @@ curl --request POST \
 
 ## Use `get_collection_stats()`\{#use-getcollectionstats}
 
-As described above, the `get_collection_stats()` returns an estimated number of entities in a コレクション, which may differ from the actual entity count. You can use this as a reference without loading a コレクション. 
+前述したように、`get_collection_stats()` はコレクション内の推定エンティティ数を返しますが、これは実際のエンティティ数と異なる場合があります。コレクションをロードしなくても、これを参考値として使用できます。
 
 The following example assumes that a コレクション named `test_collection` exists.
 
@@ -437,7 +438,7 @@ The following example assumes that a コレクション named `test_collection` 
 client.get_collection_stats(collection_name="test_collection")
 
 # Output
-# 
+#
 # {
 #     'row_count': 1000
 # }
@@ -449,7 +450,7 @@ client.get_partition_stats(
 )
 
 # Output
-# 
+#
 # {
 #     'row_count': 1000
 # }
@@ -652,7 +653,7 @@ curl --request POST \
 
 ## よくある質問\{#faqs}
 
-- **`get_collection_stats()` または `get_partition_stats()` を使用して取得したエンティティ数が、一部のエンティティを挿入した後に対象のコレクションまたはパーティション内の実際のエンティティ数を反映しないのはなぜですか？**
+- **一部のエンティティを挿入した後、`get_collection_stats()` または `get_partition_stats()` を使用して取得したエンティティ数が、対象のコレクションまたはパーティション内の実際のエンティティ数を反映しないのはなぜですか？**
 
     これらの方法は、内部トラッカーが記録した内容のみを報告します。すべてのデータ操作は非同期で実行されるため、これは実際のエンティティ数と異なる場合があります。
 
@@ -669,4 +670,3 @@ curl --request POST \
     **Loaded Entities** に表示される値は正確です。この値と通常のクエリで取得したエンティティ数との間に差がある場合、コレクション内の一部のエンティティが同じプライマリキーを持っている可能性があります。
 
     `count(*)` を出力フィールドとして使用するクエリでは、同じプライマリキーを持つエンティティを別々のエンティティとして扱いますが、その他のクエリでは、最終的な結果を返す前に同じプライマリキーを持つエンティティを省略します。
-

@@ -683,7 +683,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - 外部ボリュームでは、認証情報管理のために [AWS S3 バケット](./integrate-with-aws-s3)、[Google Cloud Storage バケット](./integrate-with-gcp)、または [Microsoft Azure BLOB ストレージコンテナー](./integrate-with-azure-blob-storage) を Zilliz Cloud と統合する必要があります。認証情報は一度設定すると、複数のボリュームと操作で再利用されます。データエンジニアはクラウドストレージのキーに直接アクセスする必要がありません。
 
-- 外部ストレージからの直接[インポート](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket)では、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を指定する必要があります。これは 1 回限りのインポートには簡単ですが、認証情報の分離や再利用はできません。
+- [外部ストレージから直接インポート](/docs/import-data-on-web-ui)する場合は、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を指定する必要があります。1 回限りのインポートでは簡単ですが、認証情報の分離や再利用には対応していません。
 
 **作成後に外部ボリュームのストレージ統合またはパスを変更できますか？**
 

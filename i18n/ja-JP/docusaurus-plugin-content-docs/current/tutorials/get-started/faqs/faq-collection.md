@@ -108,7 +108,7 @@ Partition Key は、partition に基づく検索最適化ソリューション�
 
 ### コレクションのシャード数を変更できますか？\{#can-i-modify-the-number-of-shards-in-a-collection}
 
-はい。シャード数を変更するには、"[コレクションの複製](./manage-collections-console#create-a-collection)" 機能を使用します。
+はい。シャード数を変更するには、「[コレクションのクローン](/docs/manage-collections-console)」機能を使用します。
 
 1. 対象のコレクションの **Overview** ページに移動します。
 
