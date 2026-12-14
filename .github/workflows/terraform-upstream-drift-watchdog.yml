@@ -95,6 +95,7 @@ jobs:
       # a mismatch fails the job so a stale baseline cannot pass silently).
       # Runs after a scan failure too, so the evidence covers the whole lane.
       - name: Verify the pinned schema against the committed skeleton
+        id: verify
         if: ${{ always() }}
         env:
           TERRAFORM_UPSTREAM_GITHUB_TOKEN: ${{ secrets.TERRAFORM_UPSTREAM_GITHUB_TOKEN }}

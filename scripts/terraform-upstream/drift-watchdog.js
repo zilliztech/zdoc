@@ -23,7 +23,6 @@ const DEFAULT_ROOT = path.join(__dirname, '..', '..')
 const {
     latestPreRelease,
     latestStableRelease,
-    listProviderTags,
     loadTerraformUpstreamLock,
     releaseState,
     scanProviderTags,
@@ -102,7 +101,6 @@ module.exports = {
     lane,
     latestPreRelease,
     latestStableRelease,
-    listProviderTags,
     renderWatchdogMarkdown,
     runWatchdog,
 }

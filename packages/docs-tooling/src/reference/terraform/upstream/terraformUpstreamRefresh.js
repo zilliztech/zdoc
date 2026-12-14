@@ -125,7 +125,17 @@ function renderRefreshReportMarkdown(report) {
     }
     if (report.status === 'applied') {
         lines.push('')
+        // Two sequential atomic renames, not one transaction: a crash between
+        // them leaves lock != skeleton. The backstop is the watchdog's
+        // reproducibility gate — that intermediate state is exactly what it
+        // flags as TERRAFORM_SKELETON_STALE, and the refresh workflow commits
+        // both files only when `git diff --quiet` covers both paths, so a
+        // partial move never becomes a PR.
         lines.push('Lock and skeleton baseline updated together. Review schema diff and update any affected fragments before merging.')
+    }
+    if (report.tagsTruncated) {
+        lines.push('')
+        lines.push('- warning: tag listing reached its page limit and may be truncated; verify the target release exists before relying on this report')
     }
     return `${lines.join('\n')}\n`
 }
