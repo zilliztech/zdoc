@@ -528,10 +528,15 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
     fail('must use isolated per-PR and per-event concurrency without the production queue')
   }
 
-  if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read' }) ||
+  const nonPrBodySteps = allSteps.filter(item => item.name !== 'Extract PR body metadata')
+  const tokenExprPattern = /\bgithub\s*(?:\.\s*token|\[\s*['"]token['"]\s*\])|\bGH_TOKEN\b|\bGITHUB_TOKEN\b/i
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read', 'pull-requests': 'read' }) ||
       Object.keys(jobs).join(',') !== 'validate' ||
       jobs.validate?.permissions !== undefined ||
-      /\bsecrets\s*[.[\])]|\btoJSON\s*\(\s*secrets\b|\bgithub\s*(?:\.\s*token|\[\s*['"]token['"]\s*\])|\bGH_TOKEN\b|\bGITHUB_TOKEN\b|git push|report-card/i.test(source)) {
+      /\bsecrets\s*[.[\])]|\btoJSON\s*\(\s*secrets\b|\bGH_TOKEN\b|\bGITHUB_TOKEN\b|git push|report-card/i.test(source) ||
+      tokenExprPattern.test(JSON.stringify(workflow.env || {})) ||
+      tokenExprPattern.test(JSON.stringify(jobs.validate?.env || {})) ||
+      nonPrBodySteps.some(item => tokenExprPattern.test(JSON.stringify(item)))) {
     fail('must remain strictly read-only without secrets, tokens, or writers')
   }
 
@@ -607,13 +612,23 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
     fail('must detect localized Chinese Guides input changes via detect-changes.cjs after checkout and short-circuit unchanged PRs cleanly')
   }
 
+  const installStep = step('validate', 'Install tooling')
+  const expectedPrBodyEnv = {
+    PR_NUMBER: '${{ steps.identity.outputs.pr_number }}',
+    GH_API_URL: '${{ github.api_url }}',
+    GH_PR_READ_TOKEN: '${{ github.token }}',
+  }
   if (prBodyStep?.id !== 'pr_body' ||
       prBodyStep?.if !== "steps.changes.outputs.changed == 'true'" ||
-      !prBodyRun.includes('GITHUB_EVENT_PATH') ||
+      JSON.stringify(prBodyStep?.env || {}) !== JSON.stringify(expectedPrBodyEnv) ||
+      prBodyRun.includes('GITHUB_EVENT_PATH') ||
+      !prBodyRun.includes('/repos/${repo}/pulls/${prNumber}') ||
       !prBodyRun.includes('localized-docs-pr-body.md') ||
       steps.indexOf(prBodyStep) < 0 ||
+      steps.indexOf(installStep) < 0 ||
+      steps.indexOf(prBodyStep) >= steps.indexOf(installStep) ||
       steps.indexOf(prBodyStep) >= steps.indexOf(checkStep)) {
-    fail('must safely extract PR body from GITHUB_EVENT_PATH before running pr-check')
+    fail('must fetch live PR body via read-only GitHub API before installing tooling and running pr-check')
   }
 
   if (checkStep?.['continue-on-error'] === true ||
