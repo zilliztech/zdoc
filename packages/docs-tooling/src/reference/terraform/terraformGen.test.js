@@ -168,9 +168,15 @@ test('renders a zh-CN page when the overlay supplies every string', () => {
 })
 
 test('zh-CN generation without an overlay fails closed', () => {
+  // Copy the committed meta and strip the overlay: the fail-closed contract is
+  // about the missing file, so the test keeps exercising it on real fragments.
+  const stripped = path.join(os.tmpdir(), `terraform-gen-stripped-${process.pid}-${Date.now()}`)
+  fs.cpSync(META_DIR, stripped, {recursive: true})
+  fs.rmSync(path.join(stripped, 'i18n'), {recursive: true, force: true})
   const root = tempRoot()
   assert.throws(
     () => generateReference({
+      fragmentRoot: stripped,
       outputRoot: root,
       locales: ['zh-CN'],
       localeRoots: {'zh-CN': 'content/zh-CN/reference/terraform'},

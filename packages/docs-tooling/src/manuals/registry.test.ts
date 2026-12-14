@@ -260,11 +260,12 @@ describe('manual registry contract', () => {
       if (definition.kind !== 'reference' || site !== 'zh-CN' || !publication.enabled) continue;
       const source = definition.sources[publication.source];
       if (definition.presentation?.specGenerated === true) {
-        // REST and CLI are spec-generated rather than translated: their zh-CN
-        // source comes from the in-repo fragments (OpenAPI x-i18n / command
-        // fragments), not committed local content.
-        expect(['rest', 'cli']).toContain(source.sourceType);
-        expect(source.sourceDir).toMatch(/^packages\/docs-tooling\/src\/reference\/(?:rest\/meta\/openapi|cli\/meta\/commands)$/u);
+        // REST, CLI, and Terraform are spec-generated rather than translated:
+        // their zh-CN source comes from the in-repo fragments (OpenAPI x-i18n
+        // / command fragments / Terraform fragments + the i18n overlay), not
+        // committed local content.
+        expect(['rest', 'cli', 'terraform']).toContain(source.sourceType);
+        expect(source.sourceDir).toMatch(/^packages\/docs-tooling\/src\/reference\/(?:rest\/meta\/openapi|cli\/meta\/commands|terraform\/meta)$/u);
       } else {
         expect(source.sourceType).toBe('local');
         expect(source.sourceDir).toMatch(/^content\/zh-CN\/reference(?:\/|$)/);

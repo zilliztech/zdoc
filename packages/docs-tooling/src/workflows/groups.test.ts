@@ -72,11 +72,11 @@ describe('site-owned publication groups', () => {
       ],
     });
     expect(listPublicationGroups('en')).toEqual(['guides', 'python', 'java', 'node', 'go', 'cli', 'cpp', 'rust', 'rest', 'terraform']);
-    expect(listPublicationGroups('zh-CN')).toEqual(['guides', 'cli', 'onpremise', 'rest']);
+    expect(listPublicationGroups('zh-CN')).toEqual(['guides', 'cli', 'onpremise', 'rest', 'terraform']);
   });
 
   it('rejects Agent-produced Chinese Reference and Tools groups', () => {
-    for (const group of ['python', 'java', 'node', 'go', 'rust', 'cpp', 'terraform', 'reference']) {
+    for (const group of ['python', 'java', 'node', 'go', 'rust', 'cpp', 'reference']) {
       expect(() => resolvePublicationGroup('zh-CN', group)).toThrow(/Agent-produced Chinese Reference/i);
     }
     expect(() => resolvePublicationGroup('zh-CN', 'tools')).toThrow(/Agent-produced Chinese Tools/i);

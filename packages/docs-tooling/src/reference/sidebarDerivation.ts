@@ -20,8 +20,8 @@ const REFERENCE_SIDEBARS = Object.freeze(
 ) as readonly string[];
 const REFERENCE_NAVIGATION_PATH = 'config/reference-navigation.json';
 
-// Sidebars whose manual publishes a zh-CN site. An English-only reference
-// (Terraform P0) has no zh documents, so deriving a zh sidebar for it would
+// Sidebars whose manual publishes a zh-CN site. A manual without a zh-CN
+// publication has no zh documents, so deriving a zh sidebar for it would
 // fail on the first required document.
 const ZH_REFERENCE_SIDEBARS = new Set(
   referencePresentations
@@ -149,6 +149,28 @@ function englishSidebarPresent(repositoryRoot: string, name: ReferenceSidebarNam
 // group zh lane and the en site sidebar loader).
 function publishedReferenceSidebars(repositoryRoot: string, names: readonly ReferenceSidebarName[] = REFERENCE_SIDEBARS): readonly ReferenceSidebarName[] {
   return names.filter(name => englishSidebarPresent(repositoryRoot, name));
+}
+
+function publishedZhSidebarPresent(repositoryRoot: string, name: ReferenceSidebarName): boolean {
+  return existsSync(path.join(repositoryRoot, `generated/zh-CN/sidebars/${name}.sidebar.js`));
+}
+
+function loadPublishedZhTemplate(repositoryRoot: string, name: ReferenceSidebarName): SidebarItem[] | null {
+  const relativePath = `generated/zh-CN/sidebars/${name}.sidebar.js`;
+  if (!publishedZhSidebarPresent(repositoryRoot, name)) return null;
+  const templatePath = path.join(repositoryRoot, relativePath);
+  let template: unknown;
+  try {
+    const resolved = require.resolve(templatePath);
+    delete require.cache[resolved];
+    template = require(resolved);
+  } catch (error) {
+    throw new Error(`Cannot load published Chinese Reference sidebar template: ${relativePath}`, {cause: error});
+  }
+  if (!Array.isArray(template) || template.length === 0) {
+    throw new Error(`Published Chinese Reference sidebar template must be a non-empty array: ${relativePath}`);
+  }
+  return template as SidebarItem[];
 }
 
 function loadEnglishTemplate(repositoryRoot: string, name: ReferenceSidebarName): SidebarItem[] {
@@ -358,6 +380,21 @@ export function deriveReferenceSidebarPublicationEntries(
       : excludedDocIds;
     englishEntries.push([`generated/en/sidebars/${name}.sidebar.js`, serializeSidebar(normalized)]);
     if (!ZH_REFERENCE_SIDEBARS.has(name)) continue;
+    // A zh sidebar that its manual's publication already wrote (publish-group
+    // zh lanes, e.g. terraform since P3) is a generator product: the generator
+    // localizes category and landing labels from its own i18n overlay, which
+    // the content-metadata derivation below cannot reproduce. Mirror the
+    // English path — keep the generator's bytes and only re-anchor the landing
+    // document — so the reference reconciliation stays a byte-level no-op for
+    // the sync candidate and the Fetch lane preserves the localized labels.
+    const publishedZhTemplate = loadPublishedZhTemplate(repositoryRoot, name);
+    if (publishedZhTemplate) {
+      chineseEntries.push([
+        `generated/zh-CN/sidebars/${name}.sidebar.js`,
+        serializeSidebar(normalizeLandingDocument(publishedZhTemplate, sourceDocuments, target.landingId)),
+      ]);
+      continue;
+    }
     const derived = deriveReferenceSidebar({targetRoot, template: normalized, excludedDocIds: derivedExcludedDocIds});
     chineseEntries.push([`generated/zh-CN/sidebars/${name}.sidebar.js`, serializeSidebar(derived)]);
   }

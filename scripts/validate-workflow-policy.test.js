@@ -48,12 +48,17 @@ test('workflow policy keeps spec-generated references out of canonical Translati
   const selection = path.join(directory, 'selection.js')
   try {
     const source = fs.readFileSync('scripts/translation/selection.js', 'utf8')
-    fs.writeFileSync(selection, source.replaceAll("['rest', 'cli']", "['__rest__', '__cli__']"))
+    fs.writeFileSync(selection, source.replaceAll("['rest', 'cli', 'terraform']", "['__rest__', '__cli__', '__terraform__']"))
     const errors = validateWorkflowPolicies(undefined, {translationSelectionPath: selection})
-    for (const group of ['rest', 'cli']) {
-      assert.ok(errors.includes(`translation selection: canonical spec-generated selection must reject ja-JP/${group}`))
+    for (const group of ['rest', 'cli', 'terraform']) {
       assert.ok(errors.includes(`translation selection: canonical spec-generated selection must reject all/${group}`))
       assert.ok(errors.includes(`translation selection: canonical spec-generated selection must reject zh-CN/${group}`))
+    }
+    // ja-JP: only manuals that actually carry ja lanes flip when the
+    // spec-generated exclusion is neutralized. Terraform ja stays rejected by
+    // localizedSites (D8 deferral) whether or not the exclusion is present.
+    for (const group of ['rest', 'cli']) {
+      assert.ok(errors.includes(`translation selection: canonical spec-generated selection must reject ja-JP/${group}`))
     }
   } finally {
     fs.rmSync(directory, {recursive: true, force: true})

@@ -32,9 +32,13 @@ test('committed lock, ledger, and ruleset parse and pin real upstream sources', 
     // model-proposed drafts as deferred entries and human review adopts or
     // reclassifies them, so the suite pins the bootstrap floor, not exact
     // counts (this suite also runs on refresh branches whose tree already
-    // carries the landed drafts).
+    // carries the landed drafts). The external floor shrank from 64 to 20 in
+    // the 2026-12-14 external-reconciliation adjudication of PR #2239: 23
+    // bootstrap operations flipped to adopted and 8 renamed-path zombies to
+    // rejected, and later rounds may keep reducing the stock, so the floor
+    // only asserts the stock still exists.
     assert.ok(ledger.entries.length >= 80, `ledger entries ${ledger.entries.length}`)
-    assert.ok(ledger.entries.filter(entry => entry.classification === 'external').length >= 64)
+    assert.ok(ledger.entries.filter(entry => entry.classification === 'external').length >= 20)
     assert.ok(ledger.entries.filter(entry => entry.classification === 'rejected').length >= 2)
     assert.ok(ledger.entries.filter(entry => entry.source === 'milvus-data-plane').length >= 26)
     const ruleset = loadRuleset(DEFAULTS.rules)
