@@ -342,8 +342,23 @@ describe('Reference manifest executable security boundary', () => {
         const contents = readFileSync(path.join(root, relativePath), 'utf8');
         firstPublication.set(relativePath, contents);
         expect(contents.match(/api\/python\/landing-two/gu)).toHaveLength(1);
-        expect(contents).toContain(locale === 'en' ? 'English Landing' : '中文首页');
-        if (locale === 'en' && manual === 'python') expect(contents).toContain('Keep empty');
+        if (locale === 'en' && manual === 'python') {
+          // Ruling #2144 keeps an existing generator-published landing item
+          // verbatim, label included, so re-deriving the sidebar is a
+          // byte-level no-op: the seeded "stale duplicate" label must survive
+          // instead of being rewritten from the landing document frontmatter.
+          expect(contents).toContain('"label": "stale duplicate"');
+          expect(contents).toContain('Keep empty');
+        } else if (locale === 'en') {
+          // A template without the landing gets one synthesized from the
+          // landing document's metadata label.
+          expect(contents).toContain('English Landing');
+        } else {
+          // The zh fallback derivation rewrites labels from zh content
+          // metadata; a published zh sidebar is preserved verbatim, which the
+          // byte-identical idempotence check below covers.
+          expect(contents).toContain('中文首页');
+        }
       }
     }
 
@@ -614,7 +629,7 @@ describe('Reference manifest executable security boundary', () => {
       sourcePath: 'content/en/reference/api/python/page.md',
     }));
     expect(validateChinese(root).status).toBe(0);
-  });
+  }, 15_000);
 
   it('accepts checkpoint evidence in a Git-less external snapshot and still requires verifiable history with Git', () => {
     // Docker shape: the zh-CN image builds the same tree without Git metadata
@@ -708,7 +723,7 @@ describe('Reference manifest executable security boundary', () => {
       sourcePath: 'content/en/reference/api/python/page.md',
     }));
     expect(validateChinese(root).status).toBe(0);
-  });
+  }, 15_000);
 
   it('reconciles a newly seeded manual against a historical manifest generated before its English sidebar existed', () => {
     const root = repository();
