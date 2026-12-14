@@ -100,19 +100,28 @@ test('derives a schema-v3 handoff from published dev history and self-validates'
 // Advances the fixture's dev tip with a Reference source manifest that binds a
 // commit newer than every group publish, mirroring a queue tip whose manifest
 // was advanced by another group's fetch (plus the reconcile commit itself).
-function advanceReferenceManifest(setup, {touchOwnedSourceOf} = {}) {
+// `touchPreservedLandingOf` edits a master-authoritative landing page (the
+// group's preserved path) the way a master→dev sync does; `touchOwnedSourceOf`
+// edits fetch-owned source the way a real fetch publish does. Both may combine.
+function advanceReferenceManifest(setup, {touchOwnedSourceOf, touchPreservedLandingOf} = {}) {
   const repository = setup.repository;
-  if (touchOwnedSourceOf) {
-    fs.mkdirSync(path.join(repository, `content/en/reference/api/${touchOwnedSourceOf}/${touchOwnedSourceOf}`), {recursive: true});
-    fs.writeFileSync(path.join(repository, `content/en/reference/api/${touchOwnedSourceOf}/${touchOwnedSourceOf}/new.md`), 'new source\n');
+  if (!touchOwnedSourceOf && !touchPreservedLandingOf) {
+    fs.writeFileSync(path.join(repository, 'NOTES.md'), 'reconcile\n');
+    git(repository, 'add', 'NOTES.md');
+    git(repository, 'commit', '-m', 'side content');
+  } else {
+    if (touchPreservedLandingOf) {
+      fs.mkdirSync(path.join(repository, `content/en/reference/api/${touchPreservedLandingOf}/${touchPreservedLandingOf}`), {recursive: true});
+      fs.writeFileSync(path.join(repository, `content/en/reference/api/${touchPreservedLandingOf}/${touchPreservedLandingOf}/${touchPreservedLandingOf}.md`), `landing page advanced\n`);
+    }
+    if (touchOwnedSourceOf) {
+      fs.mkdirSync(path.join(repository, `content/en/reference/api/${touchOwnedSourceOf}/${touchOwnedSourceOf}`), {recursive: true});
+      fs.writeFileSync(path.join(repository, `content/en/reference/api/${touchOwnedSourceOf}/${touchOwnedSourceOf}/new.md`), 'new source\n');
+    }
     git(repository, 'add', '.');
     // Not the group's publish message: resolvePublishedSourceUnit must keep
     // finding the older real publish as the group checkpoint.
     git(repository, 'commit', '-m', 'chore: reference content advanced outside a group publish');
-  } else {
-    fs.writeFileSync(path.join(repository, 'NOTES.md'), 'reconcile\n');
-    git(repository, 'add', 'NOTES.md');
-    git(repository, 'commit', '-m', 'side content');
   }
   const boundCommit = git(repository, 'rev-parse', 'HEAD');
   fs.mkdirSync(path.join(repository, 'generated/en/manifests'), {recursive: true});
@@ -143,6 +152,29 @@ test('rejects a Reference manifest binding that changed a selected group source 
   const setup = fixture(t);
   // The binding commit publishes new python source: python's checkpoint predates it.
   advanceReferenceManifest(setup, {touchOwnedSourceOf: 'python'});
+  assert.throws(() => buildManualTranslationHandoff({
+    repository: setup.repository, sourceBranch: 'dev', group: 'all', locale: 'all',
+  }), /changed between the source checkpoint and the target baseline manifest commit/);
+});
+
+test('forwards a Reference group checkpoint when only its preserved landing page changed', t => {
+  const setup = fixture(t);
+  // A master→dev sync edits the python landing page (master-authoritative,
+  // preserved by the fetch unit) and the derived-state reconcile re-binds the
+  // manifest to the sync candidate; python's fetch checkpoint cannot advance
+  // for a preserved page, so the handoff must still forward.
+  const advanced = advanceReferenceManifest(setup, {touchPreservedLandingOf: 'python'});
+  const handoff = buildManualTranslationHandoff({
+    repository: setup.repository, sourceBranch: 'dev', group: 'all', locale: 'all',
+  });
+  const python = handoff.units.find(unit => unit.target === 'zh-CN-reference' && unit.group === 'python');
+  assert.ok(python, 'missing zh-CN-reference/python');
+  assert.equal(python.sourceCheckpointSha, advanced.boundCommit);
+});
+
+test('still rejects a Reference manifest binding that changed group source alongside a preserved landing page', t => {
+  const setup = fixture(t);
+  advanceReferenceManifest(setup, {touchOwnedSourceOf: 'python', touchPreservedLandingOf: 'python'});
   assert.throws(() => buildManualTranslationHandoff({
     repository: setup.repository, sourceBranch: 'dev', group: 'all', locale: 'all',
   }), /changed between the source checkpoint and the target baseline manifest commit/);
