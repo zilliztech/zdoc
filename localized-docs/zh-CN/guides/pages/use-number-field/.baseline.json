@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "use-number-field",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "3263248ffe8c24b63308f859ecba1524cdd1a641",
     "en_path": "content/en/guides/tutorials/development/schema/use-number-field.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/use-number-field.json",
-    "file_sha256": "b6656c43a0c287d78fcd7cf6e754c153f381e569ecb56975c83a3d6999bf35b5",
+    "file_sha256": "4e08b5ed5cb5aad93ae48d232fc914a63655bc1f6881232a693e71db368fa4ef",
     "channels": {
-      "current_sha256": "fa1d1a51fa43100f01b8ea3b21d5bd6b9e0208a78ce7501c22eb5196e471d17c",
-      "next_sha256": "fa1d1a51fa43100f01b8ea3b21d5bd6b9e0208a78ce7501c22eb5196e471d17c"
+      "current_sha256": "972ead048235f82e77c9c101570f5fe147f6efcbde654d3746c96589ce27d36f",
+      "next_sha256": "972ead048235f82e77c9c101570f5fe147f6efcbde654d3746c96589ce27d36f"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "3aa26711107fe7684e7d64c285b445acb44def323d1456ee85f781456b36701a",
+    "source_sha256": "673e0e909d849322a0bcce6b188fb6c8e13f3e8d9f71d391eed6fd275ca432c1",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:04.775Z"
+    "updated_at": "2026-12-14T02:29:41.878Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -60,8 +60,8 @@
     },
     {
       "anchor": "set-index-params",
-      "en_sha256": "cf57a87f954f115ce4a1adb881a50a21eb7fb893f7eb5a40486bc1638f654a76",
-      "zh_sha256": "f94a820f3f6a644453115bcd1b5151c4e95eda599403653568dadba938447ab8",
+      "en_sha256": "10617f0582605dd7fc3be957837137b1fb0c49cfdfb8ae0e9c8844a413691e43",
+      "zh_sha256": "0dc5245013d853cd3d2bda4c6ba029b64f4b12af6e85a1f83f01f8d59e3deea9",
       "code_blocks": [
         {
           "lang": "python",
@@ -81,7 +81,7 @@
         {
           "lang": "go",
           "customized_for_zh": true,
-          "en_sha256": "5709c0143907dd1bc7341746f7a8019ec6ec44d0b8997b089e52ae52f9df34e0"
+          "en_sha256": "42b386fab08b301e23ff88e95357d982eb7bf2fc6d46318c286711bdef22874a"
         },
         {
           "lang": "bash",
