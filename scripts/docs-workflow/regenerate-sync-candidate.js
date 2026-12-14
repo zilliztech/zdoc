@@ -28,12 +28,16 @@ const CLI_DERIVED_PATHS = Object.freeze([
   'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli',
 ]);
 
-// Terraform publishes English only at P0: no ja-JP or zh-CN output paths and no
-// localized manifest targets exist yet.
+// Terraform is zh-CN-localized since P3 (ja-JP stays deferred, D8): the sync
+// candidate regenerates the zh pages, sidebar and derivation manifest from the
+// same committed fragments + i18n overlay.
 const TERRAFORM_DERIVED_PATHS = Object.freeze([
   'content/en/reference/terraform',
+  'content/zh-CN/reference/terraform',
   'generated/en/manifests/terraform-derivation.json',
   'generated/en/sidebars/terraform.sidebar.js',
+  'generated/zh-CN/manifests/terraform-derivation.json',
+  'generated/zh-CN/sidebars/terraform.sidebar.js',
 ]);
 
 const REST_DERIVED_PATHS = Object.freeze([

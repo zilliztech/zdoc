@@ -120,3 +120,24 @@ test('the committed zh-CN overlay is complete, and the completeness gate still f
     /TERRAFORM_TRANSLATION_INCOMPLETE: zh-CN/,
   )
 })
+
+test('every committed zh description preserves the key Markdown byte structure', () => {
+  // The overlay is hand-editable data, so the assembly-time preservation
+  // checks are pinned as a gate: code spans and fenced blocks survive
+  // verbatim (their braces and identifiers must not be translated), and
+  // inline placeholders (<x>, {y}) keep their exact sets. A translation that
+  // drops or reshapes any of these fails here before generation.
+  const committed = loadTranslations(META_DIR, 'zh-CN')
+  const failures = []
+  for (const [key, value] of Object.entries(committed.descriptions)) {
+    const count = (text, pattern) => (text.match(pattern) ?? []).length
+    if (count(key, /`/gu) !== count(value, /`/gu)) failures.push(`backticks: ${key.slice(0, 60)}`)
+    if (count(key, /```/gu) !== count(value, /```/gu)) failures.push(`fences: ${key.slice(0, 60)}`)
+    const spans = text => (text.match(/`[^`\n]+`/gu) ?? []).sort().join('|')
+    if (!key.includes('```') && spans(key) !== spans(value)) failures.push(`spans: ${key.slice(0, 60)}`)
+    const placeholders = text => ((text.match(/<[^<>\n]+>|\{[^{}\n]+\}/gu) ?? []).sort().join('|'))
+    if (placeholders(key) !== placeholders(value)) failures.push(`placeholders: ${key.slice(0, 60)}`)
+    if (typeof value !== 'string' || value.trim() === '') failures.push(`empty: ${key.slice(0, 60)}`)
+  }
+  assert.deepEqual(failures, [])
+})

@@ -104,7 +104,7 @@
     "Storage bucket ID": "存储桶 ID",
     "Azure configuration for the BYOC project": "BYOC 项目的 Azure 配置",
     "Optional Milvus client-side encryption using an existing Azure AES Key Vault key and a dedicated user-assigned managed identity. The identity must be authorized for the key and trusted by the DataPlane workload.": "可选的 Milvus 客户端加密，使用现有的 Azure AES Key Vault 密钥和专用的用户分配托管标识。该标识必须获得针对该密钥的授权，并受 DataPlane 工作负载信任。",
-    "Existing Azure AES Key Vault key URL without a version, for example https://customer-kms.vault.azure.net/keys/cmek-key. Requires encrypt, decrypt and get permissions; RSA and Managed HSM are not supported.": "不带版本的现有 Azure AES Key Vault 密钥 URL，例如 https://customer-kms.vault.azure.net/keys/cmek-key。需要 encrypt、decrypt 和 get 权限；不支持 RSA 和 Managed HSM。",
+    "Existing Azure AES Key Vault key URL without a version, for example https://customer-kms.vault.azure.net/keys/cmek-key. Requires encrypt, decrypt and get permissions; RSA and Managed HSM are not supported.": "不带版本的现有 Azure AES Key Vault 密钥 URL，例如 https://customer-kms.vault.azure.net/keys/cmek-key 。需要 encrypt、decrypt 和 get 权限；不支持 RSA 和 Managed HSM。",
     "Dedicated user-assigned managed identity for CMEK; separate from storage identities.": "专用于 CMEK 的用户分配托管标识；与存储标识分开。",
     "CMEK identity application (client) ID.": "CMEK 标识的应用程序（客户端）ID。",
     "CMEK identity principal (object) ID.": "CMEK 标识的主体（对象）ID。",

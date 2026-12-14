@@ -20,8 +20,8 @@ const REFERENCE_SIDEBARS = Object.freeze(
 ) as readonly string[];
 const REFERENCE_NAVIGATION_PATH = 'config/reference-navigation.json';
 
-// Sidebars whose manual publishes a zh-CN site. An English-only reference
-// (Terraform P0) has no zh documents, so deriving a zh sidebar for it would
+// Sidebars whose manual publishes a zh-CN site. A manual without a zh-CN
+// publication has no zh documents, so deriving a zh sidebar for it would
 // fail on the first required document.
 const ZH_REFERENCE_SIDEBARS = new Set(
   referencePresentations

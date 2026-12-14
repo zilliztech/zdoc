@@ -63,11 +63,17 @@ provider schema as the capability truth.
   and the overlay hash rides the derivation manifest so a translation edit
   registers as derivation drift. The spec-generated exclusions (translation
   selection, bootstrap resolution, translation-manifest pairing, zh validation
-  coverage) now name all three generated references: REST, CLI, Terraform. ja
-  stays deferred (D8): `localizedSites` carries no ja entry, so every ja
-  selector returns no targets. As with P0, the 47 zh pages, the zh sidebar and
-  the zh derivation manifest are dev-owned publication state — the next
-  `fetch-docs.yml --group terraform` dispatch publishes them.
+  coverage) now name all three generated references: REST, CLI, Terraform. The
+  zh publication lane is wired like the CLI lane's: the `source/terraform-zh-CN`
+  fetch unit, the `publish_terraform_zh-CN` fetch job, the zh derivation
+  manifest in the `zh-CN:terraform` group ownership, and the zh paths in the
+  sync-candidate/sync-contract lists. ja stays deferred (D8):
+  `localizedSites` carries no ja entry, so every ja selector returns no targets
+  (the derived ja landing-page path in the reference-landings group is a known
+  D8 exception — an orphan URL, not linked from ja navigation). As with P0,
+  the 47 zh pages, the zh sidebar and the zh derivation manifest are dev-owned
+  publication state — the next `fetch-docs.yml --group terraform` dispatch
+  publishes them.
 - **Not started:** UAT3 L0/L1/L2 (needs the UAT3 control plane; BYOC resources
   stay marked "not verifiable against UAT3").
 
