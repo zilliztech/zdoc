@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   REVIEW_TODOS_END_MARKER,
   REVIEW_TODOS_START_MARKER,
+  buildSingleFileEnglishDiff,
   extractChannelDiffSections,
   projectChannelPreview,
   renderPrBody,
@@ -32,8 +33,8 @@ function makeBasePrBodyInput(overrides: Partial<PrBodyInput> = {}): PrBodyInput 
     links: {
       enSourceUrl:
         'https://github.com/zilliztech/zdoc/blob/9f8e7d6c5b4a3210fedcba9876543210abcdef12/content/en/guides/tutorials/development/insert-and-delete/delete-entities.md',
-      enCompareUrl:
-        'https://github.com/zilliztech/zdoc/compare/5a62906a45a4e3250c619a5efcfa4de3f83a8eb6...9f8e7d6c5b4a3210fedcba9876543210abcdef12',
+      enHistoryUrl:
+        'https://github.com/zilliztech/zdoc/commits/9f8e7d6c5b4a3210fedcba9876543210abcdef12/content/en/guides/tutorials/development/insert-and-delete/delete-entities.md',
       zhRenderedUrl:
         'https://github.com/zilliztech/zdoc/blob/translate/zh-guides-delete-entities/localized-docs/zh-CN/guides/pages/delete-entities/source.md',
     },
@@ -80,7 +81,8 @@ describe('localized-docs core/pr-body (Option A concise template & WP4 controlle
 
     expect(md).toContain('## 中文 Guides 翻译审校：`delete-entities`')
     expect(md).toContain('`dev@5a62906` ➔ [`dev@9f8e7d6`](https://github.com/zilliztech/zdoc/blob/')
-    expect(md).toContain('[查看英文 Diff](https://github.com/zilliztech/zdoc/compare/')
+    expect(md).toContain('[英文单文件提交历史](https://github.com/zilliztech/zdoc/commits/')
+    expect(md).not.toContain('/compare/')
     expect(md).toContain('[查看完整中文渲染页（`source.md`）](https://github.com/zilliztech/zdoc/blob/translate/zh-guides-delete-entities/')
     expect(md).toContain('### 变更摘要')
     expect(md).toContain('| `#delete-entities-by-filtering-conditions` | 更新 2 处正文 |')
@@ -324,5 +326,62 @@ uri = "next"
     expect(md).toContain('  - 原中文：`旧概览正文。`\n  - 更新后中文：（已同步删除）')
     expect(md).toContain('  - 原中文：`人工修订过的设置说明。`\n  - 更新后中文：（未自动改写，已逐字保留，请按需人工调整）')
     expect(md).not.toContain('候选建议')
+  })
+
+  it('builds single-file unified English diff, auto-opens short diffs (<=30 lines), and uses a safe outer backtick fence', () => {
+    const before = [
+      '# Use TEXT Field',
+      '',
+      '## Limits\\{#limits}',
+      '',
+      '- Refer to [Alter Collection Schema](./add-fields#old-anchor).',
+      '```python',
+      'x = 1',
+      '```',
+    ].join('\n')
+    const after = [
+      '# Use TEXT Field',
+      '',
+      '## Limits\\{#limits}',
+      '',
+      '- Refer to [Alter Collection Schema](./add-fields#new-anchor).',
+      '```python',
+      'x = 1',
+      '```',
+    ].join('\n')
+
+    const diff = buildSingleFileEnglishDiff(before, after, 'use-text-field.md')
+    expect(diff).not.toBeNull()
+    expect(diff!.addedLines).toBe(1)
+    expect(diff!.removedLines).toBe(1)
+    expect(diff!.omittedLines).toBe(0)
+    expect(diff!.unifiedDiff).toContain('- - Refer to [Alter Collection Schema](./add-fields#old-anchor).'.slice(2))
+    expect(diff!.unifiedDiff).toContain('+- Refer to [Alter Collection Schema](./add-fields#new-anchor).')
+
+    const md = renderPrBody(makeBasePrBodyInput({ englishDiff: diff }))
+    expect(md).toContain('### 本次英文改动')
+    expect(md).toContain('<details open>')
+    expect(md).toContain('本次英文正文 Diff（<code>use-text-field.md</code>，+1 / -1 行）')
+    expect(md).toContain('````diff')
+    expect(md).toContain('_对照中文逐行改动，请切换至上方 **Files changed** 查看 `source.md`。_')
+  })
+
+  it('collapses long English diffs (>30 lines), truncates >200 lines cleanly, and sanitizes review-todos markers', () => {
+    const beforeLines = Array.from({ length: 260 }, (_, idx) => `Line ${idx + 1}`)
+    const afterLines = beforeLines.map((line, idx) =>
+      idx % 2 === 0
+        ? `${line} updated ${idx === 0 ? REVIEW_TODOS_END_MARKER : ''}`.trim()
+        : line,
+    )
+    const diff = buildSingleFileEnglishDiff(beforeLines.join('\n'), afterLines.join('\n'), 'large.md')
+    expect(diff).not.toBeNull()
+    expect(diff!.totalLines).toBeGreaterThan(200)
+    expect(diff!.omittedLines).toBeGreaterThan(0)
+    expect(diff!.unifiedDiff).not.toContain(REVIEW_TODOS_END_MARKER)
+
+    const md = renderPrBody(makeBasePrBodyInput({ englishDiff: diff }))
+    expect(md).toContain('<details>\n<summary>展开查看本次英文正文 Diff（<code>large.md</code>')
+    expect(md).toContain(`_……已省略后续 ${diff!.omittedLines} 行，完整历史请点上方「英文单文件提交历史」。_`)
+    expect(md.split(REVIEW_TODOS_END_MARKER)).toHaveLength(2)
   })
 })
