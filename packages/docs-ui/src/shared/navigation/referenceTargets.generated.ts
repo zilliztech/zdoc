@@ -24,5 +24,5 @@ export const referenceTargetNavigation: ReadonlyArray<Readonly<{kind: ReferenceT
   {kind: "cli", label: {en: "CLI", 'zh-CN': "Zilliz CLI"}, landingHref: "/reference/cli", hrefPrefixes: ["/reference/cli"], sites: ["en", "zh-CN"]},
   {kind: "rust", label: {en: "Rust SDK", 'zh-CN': "Rust SDK"}, landingHref: "/reference/rust", hrefPrefixes: ["/reference/rust"], sites: ["en", "zh-CN"]},
   {kind: "restful", label: {en: "REST API", 'zh-CN': "RESTful API"}, landingHref: "/reference/restful", hrefPrefixes: ["/reference/restful"], sites: ["en", "zh-CN"]},
-  {kind: "terraform", label: {en: "Terraform Provider", 'zh-CN': "Terraform Provider"}, landingHref: "/reference/terraform", hrefPrefixes: ["/reference/terraform"], sites: ["en"], landingChannel: "next"},
+  {kind: "terraform", label: {en: "Terraform Provider", 'zh-CN': "Terraform Provider"}, landingHref: "/reference/terraform", hrefPrefixes: ["/reference/terraform"], sites: ["en", "zh-CN"], landingChannel: "next"},
 ];
