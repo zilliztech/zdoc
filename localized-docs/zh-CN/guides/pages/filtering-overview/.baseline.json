@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "filtering-overview",
-    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
     "en_path": "content/en/guides/tutorials/development/search-and-query/filtering/filtering-overview.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/filtering-overview.json",
-    "file_sha256": "0cf6492a43330a0dfed8f4562b2859a39bf676149c742bcee42845d614ea4378",
+    "file_sha256": "fdf965fd9a0258fd19021efd37e11c105692bd8199a1951c3c8c42a657f74ce3",
     "channels": {
-      "current_sha256": "38ff4753aa34b38f999d9cbb11c833a1c538fd4aa7f2102636909bb26ba18a0d",
-      "next_sha256": "38ff4753aa34b38f999d9cbb11c833a1c538fd4aa7f2102636909bb26ba18a0d"
+      "current_sha256": "6a9798aaa67762183f0ab49090f1e4f7e451cd18eca184dd501c47b717910509",
+      "next_sha256": "6a9798aaa67762183f0ab49090f1e4f7e451cd18eca184dd501c47b717910509"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "7d5b61c9f2d777caaee592e9ec940169cd9909eccbc74662b67f4c1c113231d1",
+    "source_sha256": "8fe80e4194d382cb2ddf62e3129617dd539fc10580f6a3042fdcd0778531ea16",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-07T15:24:58.136Z"
+    "updated_at": "2026-12-14T00:14:47.356Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,8 +28,8 @@
     },
     {
       "anchor": "basic-operators",
-      "en_sha256": "922bc686b861aeda438e015af21f96723de3a245ec2a583f4d51934068799eb2",
-      "zh_sha256": "10ed2b8ea0023d4e25ff4454798cd449a8061dfbe2a3cfc408c3f099e1728bed",
+      "en_sha256": "bd87cc4df0f1177a440e13e80c1f88fe34fe92d2ce4c921e6efe32a8a9ab6836",
+      "zh_sha256": "68db40cc7f66a69c914fbd46f1970caf44b43b5969856a2f2cd1d16b34d822d4",
       "code_blocks": []
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "anchor": "example-filtering-array_fields",
-      "en_sha256": "1d336e8684f632a9615a59f6cf22298d640c26712c5a68cf258344ce55396d6c",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "e1060ea036bc156352dbc6e311900c6ae9263046f449f7fc5ce866f1f411be67",
       "code_blocks": [
         {
@@ -178,13 +178,13 @@
     },
     {
       "anchor": "text-match-operator",
-      "en_sha256": "ae85214e7b19e97ec1a84cf919d40c3eb136a164cd4f2dfcc304ba2bea3f2837",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "93ce02e678a2ecd555fa0f3a6d07c8680fc6c3867c6d65f579cf7766c30f8c25",
       "code_blocks": []
     },
     {
       "anchor": "phrase-match-operator",
-      "en_sha256": "1c7fdc5d25d885ee15eb6eed76bd99756bee36c51df61e681a042328936d2a6c",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "2a4071b78c1e52bed5769f9f9dca240c2d7c651f25df006b79126a49f32a5102",
       "code_blocks": []
     }
