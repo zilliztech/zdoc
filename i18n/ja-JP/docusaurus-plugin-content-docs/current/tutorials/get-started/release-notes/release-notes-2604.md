@@ -88,17 +88,17 @@ import Grid from '@site/src/components/Grid';
 
         ## メンテナンスウィンドウ\{#maintenance-window}
 
-        メンテナンスウィンドウの操作性が再設計され、最小継続時間が 4 時間に延長されました。また、アップグレードの 7/3/1 日前にメールおよびコンソール内通知を受け取れるようになり、アップグレードを 7 日間延期する機能、およびすべての Business Critical プランと Enterprise プランでの利用が可能になりました。詳細については、[Configure Maintenance Windows](./organization-settings#set-up-preferred-maintenance-window) を参照してください。
+        メンテナンスウィンドウの操作性が再設計され、最小継続時間が 4 時間に延長されました。また、アップグレードの 7/3/1 日前にメールおよびコンソール内通知を受け取れるようになり、アップグレードを 7 日間延期する機能、およびすべての Business Critical プランと Enterprise プランでの利用が可能になりました。詳細については、[Configure Maintenance Windows](/docs/organization-settings) を参照してください。
 
         ## クラスター管理者ロール\{#cluster-admin-role}
 
         新しいクラスター管理者ロールにより、プロジェクトレベルの完全な管理者権限を付与することなく、チームメンバーに特定のクラスターへの運用アクセス権を付与できるようになりました。
 
-        - クラスターの運用: クラスター管理者は、スケーリング、suspend/resume, backup/restore, DB ユーザー管理など、日常的な運用タスクを実行できます。
+        - クラスターの運用: クラスター管理者は、スケーリング、suspend/resume, backup/restore, および DB ユーザー管理など、日常的な運用タスクを実行できます。
 
         - クラスター単位のスコープ設定: このロールは特定のクラスターに割り当てることができ、環境やワークロードごとに職務をきめ細かく分離できます。
 
-        - 注: Customized API Keys は現在、クラスター管理者ロールをサポートしていません。詳細については、[プラットフォームロールの管理](./manage-platform-roles#manage-project-roles) を参照してください。
+        - 注: Customized API Keys は現在、クラスター管理者ロールをサポートしていません。詳細については、[プラットフォームロールの管理](/docs/manage-platform-roles) を参照してください。
 
         ## Zilliz Cloud BYOC が Tiered Storage クラスターをサポート\{#zilliz-cloud-byoc-supports-tiered-storage-cluster}
 
@@ -106,9 +106,8 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - コレクションデータのプレビューを、主キー、数値、その他のスカラーフィールドで昇順または降順に並べ替えられるようになりました。詳細については、[コレクションの管理（Console）](./manage-collections-console) の「コレクションデータをプレビューする」セクションを参照してください。
+        - コレクションデータのプレビューを、主キー、数値、その他のスカラーフィールドで昇順または降順に並べ替えられるようになりました。詳細については、[コレクションの管理（Console）](/docs/manage-collections-console) の「コレクションデータをプレビューする」セクションを参照してください。
 
     </div>
 
 </Grid>
-

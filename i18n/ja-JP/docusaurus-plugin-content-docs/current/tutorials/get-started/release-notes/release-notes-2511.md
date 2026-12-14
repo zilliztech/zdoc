@@ -1,5 +1,5 @@
 ---
-title: "2025年11月 リリースノート | Cloud"
+title: " 2025年11月のリリースノート  | Cloud"
 slug: /release-notes-2511
 sidebar_label: "2025年11月"
 beta: FALSE
@@ -20,7 +20,7 @@ import Admonition from '@theme/Admonition';
 
 import Grid from '@site/src/components/Grid';
 
-#  2025年11月 リリースノート 
+#  2025年11月のリリースノート 
 
 <Grid columnSize="2" widthRatios="16,83">
 
@@ -34,33 +34,33 @@ import Grid from '@site/src/components/Grid';
 
         ## Business Critical プランの提供開始\{#business-critical-plan-availability}
 
-        Zilliz Cloud では、最高水準のセキュリティ、コンプライアンス、可用性を必要とする組織向けに設計された **Business Critical** プランを提供するようになりました。既存の HIPAA および SOC 2 Type II への対応に加え、このプランでは、グローバルクラスター、自動フェイルオーバーを備えたマルチリージョンレプリケーション、ポイントインタイムリカバリ（PITR）などの高度な機能を提供し、グローバル規模でより強力なデータ保護、規制への適合、運用上のレジリエンスを実現します。詳細を知りたい場合や、このプランがお使いの環境に適しているかどうかを評価する場合は、[お問い合わせください](https://zilliz.com/contact-sales)。
+        Zilliz Cloud は、最高水準のセキュリティ、コンプライアンス、可用性を必要とする組織向けに、**Business Critical** プランを提供するようになりました。既存の HIPAA および SOC 2 Type II への準拠準備に加え、このプランでは、Global クラスター、自動フェイルオーバーを備えたマルチリージョンレプリケーション、ポイントインタイムリカバリ（PITR）などの高度な機能を提供し、グローバル規模でより強固なデータ保護、規制への適合、運用レジリエンスを実現します。詳細の確認や、このプランがお使いの環境に適しているかの評価については、[お問い合わせください](https://zilliz.com/contact-sales)。
 
         ## Milvus v2.6.x の新機能\{#milvus-v26x-new-features}
 
-        - **Geometry データ型のサポート** — 地理空間検索、ジオフェンシング、ルーティング、地図ベースのアプリケーション向けに、複雑な空間形状（POINT、LINESTRING、POLYGON）を格納してクエリできます。詳細については、[Geometry Field](./use-geometry-field) を参照してください。
+        - **Geometry データ型のサポート** — 地理空間検索、ジオフェンシング、ルーティング、地図ベースのアプリケーション向けに、複雑な空間シェイプ（POINT、LINESTRING、POLYGON）を保存およびクエリできます。詳細は、[Geometry Field](./use-geometry-field) を参照してください。
 
-        - **Struct データ型のサポート** — ネストされた複数属性のレコードをより自然にモデル化し、スキーマ設計を簡素化するとともに、メタデータが豊富な AI ワークロードでのクエリを改善できます。詳細については、[StructArray Overview](./use-array-of-structs) を参照してください。
+        - **Struct データ型のサポート** — ネストされた複数属性のレコードをより自然にモデル化し、スキーマ設計を簡素化するとともに、メタデータが豊富な AI ワークロードでのクエリを改善します。詳細は、[StructArray の概要](./use-array-of-structs) を参照してください。
 
-        - **既存コレクションでの動的フィールドの有効化** — コレクションを再作成せずに動的フィールドのサポートを有効にし、ビジネス属性の進化に合わせてスキーマの柔軟性を確保できます。詳細については、[コレクションの変更](./modify-collections#example-5-enable-dynamic-field) を参照してください。
+        - **既存のコレクションで Dynamic Field を有効化** — コレクションを再作成せずに Dynamic Field のサポートを有効にできるため、ビジネス属性の変化に合わせてスキーマを柔軟に変更できます。詳細は、[コレクションの変更](./modify-collections#example-5-enable-dynamic-field) を参照してください。
 
-        - **ロード中のスカラーインデックスの削除をサポート** — コレクションがロード中の状態でも、スカラーインデックスの削除と再構築を実行できます。
+        - **Loading ステータスでのスカラーインデックス削除をサポート** — コレクションが Loading ステータスの間も、スカラーインデックスの削除と再構築を可能にします。
 
-        ## プランがプロジェクトレベルに移行\{#plan-moved-to-the-project-level}
+        ## プランのプロジェクトレベルへの移行\{#plan-moved-to-the-project-level}
 
-        このリリースにより、サブスクリプションプランはクラスターレベルではなく **Project** レベルで管理されるようになり、構成の一貫性が向上し、機能のガバナンスが簡素化されます。特に複数のクラスターを運用する組織に有効です。
+        今回のリリースにより、サブスクリプションプランは、クラスターレベルではなく **Project** レベルで管理されるようになりました。これにより、構成の一貫性が向上し、機能ガバナンスが簡素化されます。特に、複数のクラスターを運用する組織に有効です。
 
-        既存のワークロード、機能、請求は変更されず、構成を更新する必要もありません。
+        既存のワークロード、機能、課金は変更されず、構成の更新も必要ありません。
 
-        今後は、**新規プロジェクト**でプランの選択（Standard、Enterprise、Business Critical）が必要になり、**クラスター**ではデプロイオプション（Free、Serverless、Dedicated）を選択します。
+        今後は、**新しいプロジェクト**でプラン（Standard、Enterprise、Business Critical）の選択が必要になり、**クラスター**ではデプロイオプション（Free、Serverless、Dedicated）を選択するようになります。
 
-        詳細については、[プランの詳細比較](./select-zilliz-cloud-service-plans) を参照してください。
+        詳細は、[プランの詳細比較](/docs/select-zilliz-cloud-service-plans) を参照してください。
 
         ## 機能強化\{#enhancements}
 
-        - **全文検索を可能にする移行サポート** - 一般的なベクトルデータベースから移行する際に、BM25 関数を有効化して、Milvus が提供する全文検索機能を最大限に活用できるようになりました。詳細については、[エンドポイント経由での Milvus から Zilliz Cloud への移行](./via-endpoint#getting-started) および [外部移行の基本](./external-migration-basics#configure-full-text-search-for-text-data) を参照してください。
+        - **全文検索を可能にする移行サポート** - 一般的なベクトルデータベースから移行する際に、BM25 関数を有効にして、Milvus が提供する全文検索機能を最大限に活用できるようになりました。詳細は、[エンドポイント経由での Milvus から Zilliz Cloud への移行](./via-endpoint#getting-started) および [外部移行の基本](./external-migration-basics#configure-full-text-search-for-text-data) を参照してください。
 
-        - <strong>アラートサポート間隔設定 -</strong> 継続中のアラートの通知間隔をカスタマイズすると、アラートを引き続き認識できる一方で、通知が煩わしくなりすぎないようにできます。新しいアラートの間隔はデフォルトで 1 時間です。詳細については、[プロジェクトアラートの管理](/docs/manage-project-alerts) を参照してください。
+        - <strong>アラートの通知間隔設定をサポート -</strong> 進行中のアラートの通知間隔をカスタマイズして、煩わしくなりすぎずに確実に気付けるようにできます。新しいアラートはデフォルトで 1 時間間隔になります。詳細は、[プロジェクトアラートの管理](/docs/manage-project-alerts) を参照してください。
 
     </div>
 

@@ -1,23 +1,22 @@
 ---
 title: "プラットフォームロールの管理 | Cloud"
 slug: /manage-platform-roles
-sidebar_label: "プラットフォームロールの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、Zilliz Cloud のプラットフォームロールである組織ロールとプロジェクトロールの 2 種類を紹介し、その管理方法を説明します。 | Cloud"
 type: origin
-token: MyKpwdBxUizDsukJm5Kc8orenbT
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manage-platform-roles
+sidebar_label: "プラットフォームロールの管理"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-platform-roles/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # プラットフォームロールの管理
@@ -91,7 +90,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ![Menu Access で開いた Role Template ドロップダウン](https://zdoc-images.s3.us-west-2.amazonaws.com/role-template-dropdown-open-in-menu-access.png "Menu Access で開いた Role Template ドロップダウン")
 
-1. ロールのアクセス権を設定し、**Create** をクリックします。カスタムプロジェクトロールに追加できる権限の一覧については、[Resource Privilege Reference](./platform-privileges) を参照してください。
+1. ロールのアクセス権を設定し、**Create** をクリックします。カスタムプロジェクトロールに追加できる権限の完全な一覧については、[Resource Privilege Reference](./platform-privileges) を参照してください。
 
     ![Project Role ウィザードの Data Access セクションと External Integration セクション](https://zdoc-images.s3.us-west-2.amazonaws.com/data-access-and-external-integration-sections-of-the-project-role-wizard.png "Project Role ウィザードの Data Access セクションと External Integration セクション")
 
@@ -123,11 +122,11 @@ import Procedures from '@site/src/components/Procedures';
 
 <Admonition type="info" title="Note">
 
-ユーザー、グループ、またはサービスアカウントに割り当てられているプロジェクトロールは削除できません。ロールを削除する前に、既存の割り当てを解除してください。
+ユーザー、グループ、またはサービスアカウントにまだ割り当てられているプロジェクトロールは削除できません。ロールを削除する前に、既存の割り当てを解除してください。
 
 </Admonition>
 
-![Project Role の削除確認ダイアログ。role-01 と入力して確認します](https://zdoc-images.s3.us-west-2.amazonaws.com/delete-project-role-confirmation-dialog-type-role-01-to-confirm.png "Project Role の削除確認ダイアログ。role-01 と入力して確認します")
+![Project Role の削除確認ダイアログ（role-01 を入力して確認）](https://zdoc-images.s3.us-west-2.amazonaws.com/delete-project-role-confirmation-dialog-type-role-01-to-confirm.png "Project Role の削除確認ダイアログ（role-01 を入力して確認）")
 
 <Procedures>
 

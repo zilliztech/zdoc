@@ -155,7 +155,7 @@ import Grid from '@site/src/components/Grid';
 
         - **コレクション TTL と AutoID 設定**: コレクション Overview GUI から、コレクション TTL と Allow insert AutoID 設定を直接監視および変更できるようになりました。詳細は、[Set コレクション TTL](./set-collection-ttl) および [Modify コレクション](./modify-collections#example-6-enable-allowinsertautoid) を参照してください。
 
-        - **データインポート**: JSON Lines 形式（.JSONL および .NDJSON 拡張子）のサポートが利用可能になりました。詳細は、[JSON/JSON Lines ファイルからのインポート](./data-import-json) を参照してください。
+        - **データインポート**: JSON Lines 形式（.JSONL および .NDJSON 拡張子）のサポートが利用可能になりました。詳細は、[JSON/JSON Lines ファイルからのインポート](/docs/data-import-json) を参照してください。
 
         - **Milvus Endpoint Migration**: **Geometry** および **Struct** データ型をサポートするようになり、空間形状や深くネストされた属性を持つコレクションをシームレスに移行できます。
 

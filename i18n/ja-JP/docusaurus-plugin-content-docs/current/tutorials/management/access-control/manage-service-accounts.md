@@ -1,23 +1,22 @@
 ---
 title: "サービスアカウントの管理 | Cloud"
 slug: /manage-service-accounts
-sidebar_label: "サービスアカウントの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、Zilliz Cloud でサービスアカウントを作成および管理する方法について説明します。 | Cloud"
 type: origin
-token: UxGmwzyqLiJhkRkSFHNcv0HBnOc
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-manage-service-accounts
+sidebar_label: "サービスアカウントの管理"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-service-accounts/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # サービスアカウントの管理

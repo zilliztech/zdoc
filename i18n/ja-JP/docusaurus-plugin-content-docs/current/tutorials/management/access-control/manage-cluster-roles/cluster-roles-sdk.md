@@ -1,17 +1,18 @@
 ---
 title: "クラスターロールの管理（SDK） | Cloud"
 slug: /cluster-roles-sdk
-sidebar_label: "クラスターロールの管理（SDK）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "クラスターロールは、ユーザーがクラスター内で持つ権限を定義します。より具体的には、クラスターロールは、クラスター、データベース、コレクションレベルでのクラスターユーザーの権限を制御します。 | Cloud"
 type: origin
-token: PBZwwNqWjiikeYkXgHPcGhLznTh
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-cluster-roles-sdk
+sidebar_label: "クラスターロールの管理（SDK）"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/cluster-roles-sdk/source.md"
 
 ---
 
@@ -213,7 +214,7 @@ curl --request POST \
 -d '{
     "roleName": "role_a",
     "description": "a cluster read only role"
-}' 
+}'
 ```
 
 </TabItem>
@@ -307,7 +308,7 @@ curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/roles/list" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
--d '{}' 
+-d '{}'
 ```
 
 </TabItem>
@@ -517,7 +518,7 @@ curl --request POST \
     "privilege": "ClusterReadOnly",
     "collectionName": "*",
     "dbName":"*"
-}' 
+}'
 ```
 
 </TabItem>
@@ -570,7 +571,7 @@ curl --request POST \
        </tr>
     </table>
 
-## ロールを詳細表示する\{#describe-a-role}
+## ロールの詳細を表示する\{#describe-a-role}
 
 次の例では、`describe_role` メソッドを使用して、`role_a` ロールに付与されている権限を表示する方法を示します。
 
@@ -665,7 +666,7 @@ curl --request POST \
 --header "Content-Type: application/json" \
 -d '{
     "roleName": "role_a"
-}' 
+}'
 ```
 
 </TabItem>
@@ -867,7 +868,7 @@ curl --request POST \
     "privilege": "ClusterReadOnly",
     "collectionName": "*",
     "dbName":"*"
-}' 
+}'
 ```
 
 </TabItem>
@@ -875,7 +876,7 @@ curl --request POST \
 
 ## ロールを削除する\{#drop-a-role}
 
-次の例では、`role_a` ロールを削除する方法を示します。
+次の例では、ロール `role_a` を削除する方法を示します。
 
 <Admonition type="info" title="Notes">
 
@@ -968,7 +969,7 @@ curl --request POST \
 --header "Content-Type: application/json" \
 -d '{
     "roleName": "role_a"
-}' 
+}'
 ```
 
 </TabItem>
@@ -1060,7 +1061,7 @@ curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/roles/list" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
--d '{}' 
+-d '{}'
 ```
 
 </TabItem>
@@ -1071,4 +1072,3 @@ curl --request POST \
 ```bash
 ['admin']
 ```
-
