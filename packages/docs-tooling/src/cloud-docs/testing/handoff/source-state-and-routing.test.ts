@@ -488,6 +488,16 @@ describe('cloud-docs core handoff source-state and routing', () => {
     expect(conflicting.errors.map(e => e.code)).toContain('CLOUD_PENDING_ALIAS_CONFLICT')
     expect(conflicting.aliasesByToken.get('doc-legacy-1')).toBe('tutorials/clusters/create-cluster')
 
+    // An identical pending claim under an active owner is a no-op, not a conflict.
+    const identical = createCloudRoutingContext({
+      site: 'en',
+      active,
+      records: [],
+      pendingLegacyAliases: new Map([['doc-legacy-1', 'tutorials/clusters/create-cluster']]),
+    })
+    expect(identical.errors).toEqual([])
+    expect(identical.aliasesByToken.get('doc-legacy-1')).toBe('tutorials/clusters/create-cluster')
+
     const ambiguous = createCloudRoutingContext({
       site: 'en',
       records: [],
@@ -544,5 +554,55 @@ describe('cloud-docs core handoff source-state and routing', () => {
       records: [{ ...cutOverRecord, record_id: 'rec-ref-1', placement_type: 'ref' }],
     })
     expect(refOnly.routing.aliasesByToken.has('wiki-not-yet-active')).toBe(false)
+  })
+
+  it('reports a pending alias conflict when two pinned pages share one legacy token', () => {
+    const repo = makeTempDir()
+    git(repo, ['init', '-b', 'master'])
+    git(repo, ['config', 'user.email', 'test@example.com'])
+    git(repo, ['config', 'user.name', 'Test'])
+
+    mkdirSync(join(repo, 'config/guides/en/fragments'), { recursive: true })
+    writeFileSync(join(repo, 'config/guides/en/Variables.json'), JSON.stringify({ CLOUD_NAME: 'Zilliz Cloud' }))
+    writeFileSync(join(repo, 'config/guides/en/fragments/note.md'), 'Pinned fragment\n')
+    for (const [page, path] of [['conflict-a', 'tutorials/conflict-a'], ['conflict-b', 'tutorials/conflict-b']] as const) {
+      mkdirSync(join(repo, `cloud-docs/guides/pages/${page}`), { recursive: true })
+      writeFileSync(
+        join(repo, `cloud-docs/guides/pages/${page}/page.yaml`),
+        `schema_version: 1\npublish:\n  - manual: guides\n    path: ${path}\nlegacy_feishu:\n  doc_token: "wiki-shared-token"\n  migrated_from_dev_sha: "0000000000000000000000000000000000000000"\n`,
+      )
+      writeFileSync(
+        join(repo, `cloud-docs/guides/pages/${page}/source.md`),
+        `---\ntitle: ${page}\nsummary: Intro\n---\n\n# ${page}\n\nBody\n`,
+      )
+    }
+    git(repo, ['add', '.'])
+    git(repo, ['commit', '-m', 'v1'])
+    const commit = git(repo, ['rev-parse', 'HEAD'])
+
+    const ctx = createCloudFetchRoutingContext({
+      repositoryRoot: repo,
+      baselineRoot: repo,
+      masterCommit: commit,
+      site: 'en',
+      records: [
+        {
+          record_id: 'rec-a',
+          placement_type: 'canonical',
+          doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/conflict-a',
+          slug: 'conflict-a',
+          page_url: 'tutorials/conflict-a',
+        },
+        {
+          record_id: 'rec-b',
+          placement_type: 'canonical',
+          doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/conflict-b',
+          slug: 'conflict-b',
+          page_url: 'tutorials/conflict-b',
+        },
+      ],
+    })
+    expect(ctx.routing.errors.map(e => e.code)).toContain('CLOUD_PENDING_ALIAS_CONFLICT')
+    expect(ctx.routing.aliasesByToken.has('wiki-shared-token')).toBe(false)
   })
 })

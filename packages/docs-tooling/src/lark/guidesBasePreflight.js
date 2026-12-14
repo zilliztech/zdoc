@@ -120,6 +120,14 @@ function validateGuidesBasePreflight({site, tables, records, routingContext = nu
     const {message, ...rest} = cloudError
     throw Object.assign(new Error(`${cloudError.code}: ${message}`), rest)
   }
+  const pendingAliasConflict = (routingContext.errors || []).find(error => error.code === 'CLOUD_PENDING_ALIAS_CONFLICT')
+  if (pendingAliasConflict) {
+    const {message, ...rest} = pendingAliasConflict
+    throw Object.assign(
+      new Error(`${pendingAliasConflict.code}: ${message}`),
+      {code: pendingAliasConflict.code, ...rest},
+    )
+  }
   for (const record of navigation) {
     if (record.placement_type !== 'canonical' || !record.doc_token) continue
     if (!canonicalByToken.has(record.doc_token)) canonicalByToken.set(record.doc_token, [])

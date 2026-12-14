@@ -185,8 +185,6 @@ export function createCloudRoutingContext(input: {
     errors.push({
       code: 'CLOUD_PENDING_ALIAS_CONFLICT',
       message: `Pinned page.yaml legacy_feishu.doc_token "${conflict.token}" is claimed by multiple cloud pages (${conflict.page_urls.join(', ')})`,
-      page: conflict.token,
-      page_url: conflict.page_urls[0],
     })
   }
   for (const [token, pageUrl] of input.pendingLegacyAliases || []) {
@@ -195,9 +193,6 @@ export function createCloudRoutingContext(input: {
       errors.push({
         code: 'CLOUD_PENDING_ALIAS_CONFLICT',
         message: `Pending legacy alias "${token}" (${pageUrl}) conflicts with existing alias owner (${existing})`,
-        page: token,
-        page_url: pageUrl,
-        conflicting_page: existing,
       })
       continue
     }

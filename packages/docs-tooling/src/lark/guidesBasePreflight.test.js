@@ -147,6 +147,61 @@ test('Guides Base preflight resolves ref to a cut-over cloud page via pending le
   }), {tables: 1, records: 2})
 })
 
+test('Guides Base preflight keeps the multiple-owners guard ahead of a pending claim', () => {
+  const liveFeishuTarget = canonical({
+    base_table_name: 'Get Started',
+    fields: {
+      'Placement Type': 'canonical', Progress: 'Draft', Slug: 'intro', Targets: ['zilliz.saas'],
+      Docs: {text: 'Intro', link: 'https://zilliverse.feishu.cn/wiki/pending-token'},
+    },
+  })
+  const cutOverTarget = canonical({
+    record_id: 'record-2', base_record_index: 1,
+    base_table_name: 'Get Started',
+    fields: {
+      'Placement Type': 'canonical', Progress: 'Draft', Slug: 'intro-cloud', Targets: ['zilliz.saas'],
+      Docs: {text: 'Intro Cloud', link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/intro-cloud'},
+    },
+  })
+  const ref = {
+    record_id: 'ref-1', base_table_id: 'table-1', base_table_name: 'Get Started', base_record_index: 2,
+    fields: {
+      'Placement Type': 'ref', Labels: 'Reference',
+      'Ref Target Doc': {text: 'Intro', link: 'https://zilliverse.feishu.cn/wiki/pending-token'},
+    },
+  }
+  const tables = [{table_id: 'table-1', name: 'Get Started'}]
+  const records = [liveFeishuTarget, cutOverTarget, ref]
+  const routingContext = createRoutingContext({
+    site: 'en', records, tables,
+    availableCloudPages: new Set(['intro-cloud']),
+    pendingLegacyAliases: new Map([['pending-token', 'tutorials/get-started/intro-cloud']]),
+  })
+  assert.throws(() => validateGuidesBasePreflight({
+    site: 'en', tables, records, routingContext,
+  }), /multiple canonical records own Feishu document pending-token/)
+})
+
+test('Guides Base preflight fails on conflicting pending legacy aliases', () => {
+  const cutOverTarget = canonical({
+    base_table_name: 'Get Started',
+    fields: {
+      'Placement Type': 'canonical', Progress: 'Draft', Slug: 'intro', Targets: ['zilliz.saas'],
+      Docs: {text: 'Intro', link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/intro'},
+    },
+  })
+  const tables = [{table_id: 'table-1', name: 'Get Started'}]
+  const records = [cutOverTarget]
+  const routingContext = createRoutingContext({
+    site: 'en', records, tables,
+    availableCloudPages: new Set(['intro']),
+    pendingLegacyAliasConflicts: [{token: 'pending-token', page_urls: ['tutorials/get-started/intro', 'tutorials/get-started/intro-copy']}],
+  })
+  assert.throws(() => validateGuidesBasePreflight({
+    site: 'en', tables, records, routingContext,
+  }), /CLOUD_PENDING_ALIAS_CONFLICT[\s\S]*claimed by multiple cloud pages/)
+})
+
 test('Guides Base preflight requires an explicit placement type with repair guidance', () => {
   const record = canonical({fields: {...canonical().fields}})
   delete record.fields['Placement Type']
