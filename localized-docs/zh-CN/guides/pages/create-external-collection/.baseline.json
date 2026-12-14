@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "create-external-collection",
-    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
     "en_path": "content/en/guides/tutorials/development/collection/external-collection/create-external-collection.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/create-external-collection.json",
-    "file_sha256": "837572a288e9b288d792431a4dffe18afe341541b390f299ffb57ab03e8d9cff",
+    "file_sha256": "4baa739414a0c26ab156e4e25325e8adadcafd7a8d17a30fbb04a3ddf4a71780",
     "channels": {
-      "current_sha256": "d8fe19667c19de3b04b754b806518ed533ce8703ecb51731ea6bbcba0fc9e1a5",
-      "next_sha256": "fa12f692c7f0dbf819e962b433a29f3150b85aabbf2addb71c6c2c9c218d3665"
+      "current_sha256": "59017f6cd682b913ddbb0d7bdefeb8d254174e8875e360b3ce75ca683da13cbf",
+      "next_sha256": "1e6fa5cccdcc8dab020186168356a79d055ba11205e0f9e253cc137b3ea8e5dc"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "4238f227eb314bb2f5c0efed502e37e081ff4580c072c9b5d61387cd4c2a645a",
+    "source_sha256": "d8dffba658d3579e48f24d312f53b80d3f104d782a0a09f556ba4b6eb4428667",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-07T15:25:16.481Z"
+    "updated_at": "2026-12-14T00:14:47.356Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -90,8 +90,8 @@
     },
     {
       "anchor": "step-2-add-fields",
-      "en_sha256": "79f327cf9194981d9430dcedf6079b55ce82e941640db57c5a1cd694bf38dc87",
-      "zh_sha256": "47dffd358abdf04dcc02c5d2ddfa57476eb5c4d0cf3e16e93aace165fc4789da",
+      "en_sha256": "f136b84a758e8ff24f7ab4b5cf2adeab85f9983c41147827fac617c40abc8e0d",
+      "zh_sha256": "9a73106cd20016ca33878ab1fa46a12065004f3f7441d56944edffedf76c8b4c",
       "code_blocks": [
         {
           "lang": "python",
@@ -107,6 +107,16 @@
           "lang": "go",
           "customized_for_zh": true,
           "en_sha256": "46ae0ce2b9711951aa7fbd67a4548d1ac4016fc73abdd273e3141e52d173c3ae"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "3cfddb5ae44303873dd83dc449d8974de74e6456155e8fc8157f9278cb156b10"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "14621430ec32ca3e78ac608ba42dca5f3553b6f2a584f0f5f2fc1be5722c78d3"
         },
         {
           "lang": "javascript",
