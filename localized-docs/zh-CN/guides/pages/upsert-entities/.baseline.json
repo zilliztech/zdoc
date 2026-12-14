@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "upsert-entities",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
     "en_path": "content/en/guides/tutorials/development/insert-and-delete/upsert-entities.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/upsert-entities.json",
-    "file_sha256": "51aea04aab0c1f00bc5fd2461b0e550a6251d9afea476b07ca387b44834c7318",
+    "file_sha256": "259794a5a8829f96c17da1a5694f32f2ad87d23247353b2ed03f50f6df7d65de",
     "channels": {
-      "current_sha256": "e1a76997728a7bf45798315434a140135076259c99ffb29f941863cb76dc8aa8",
-      "next_sha256": "e1a76997728a7bf45798315434a140135076259c99ffb29f941863cb76dc8aa8"
+      "current_sha256": "717cfcd82e2cddde0b8b510bb37877a5c66ea2299143152ee8a2f0965a057359",
+      "next_sha256": "717cfcd82e2cddde0b8b510bb37877a5c66ea2299143152ee8a2f0965a057359"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "4c3696fe6719ed5fd76e9d1629614ed5f7918674c11943aa854c4797ffa9b1b9",
+    "source_sha256": "453a66b0a926a8f47502a839d94315d71d4ba79dc6aea16c574274155280833e",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:44:04.842Z"
+    "updated_at": "2026-12-14T00:14:47.356Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,13 +34,13 @@
     },
     {
       "anchor": "update-in-override-mode",
-      "en_sha256": "be8ad6ae42cd4b4185e906f8cb98c44848f421c3f526a007ed07cfa71187d0fc",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "527e00cf31cdc729642a804a453763dc03cc947a2ad97b489aead2fc33e01735",
       "code_blocks": []
     },
     {
       "anchor": "update-in-merge-mode",
-      "en_sha256": "707571bd82a83d5265abbf613741a6548ee44db761eef95f35e5e4593754eea0",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "a550495849ced63da2c9b984d00bb43d1af9fce149c060bdc6c28ff3622dc104",
       "code_blocks": []
     },
@@ -52,8 +52,8 @@
     },
     {
       "anchor": "upsert-behaviors-special-notes",
-      "en_sha256": "e5a7fe440c8a8d1ed63c014f027bb495cfff15cd816aec34767bf2876252822e",
-      "zh_sha256": "6ed8bf1eee01e75a26bb6fef9704e3226979c8367058b4c6c736d5ab52e22a23",
+      "en_sha256": "af458350fd75445253ba7cca69d8bd5766352a5364c528a81a18fc434bdf1d3d",
+      "zh_sha256": "25cb60bf55d17f2824619f10d62e235171c2b8fdd8a053fe552db4c373287289",
       "code_blocks": []
     },
     {
@@ -190,7 +190,7 @@
     },
     {
       "anchor": "upsert-array-fields-with-partial-update-operators",
-      "en_sha256": "7c0578ebfa6c03462b80a1097aca4e5b8be2b099cf7f4cb9555d364aeaa44480",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "26aa9252c0d16b7d3f2f64d18fcf83a840b8a96989f25c2636548dfec2064207",
       "code_blocks": [
         {
