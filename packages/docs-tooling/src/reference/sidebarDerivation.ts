@@ -151,6 +151,28 @@ function publishedReferenceSidebars(repositoryRoot: string, names: readonly Refe
   return names.filter(name => englishSidebarPresent(repositoryRoot, name));
 }
 
+function publishedZhSidebarPresent(repositoryRoot: string, name: ReferenceSidebarName): boolean {
+  return existsSync(path.join(repositoryRoot, `generated/zh-CN/sidebars/${name}.sidebar.js`));
+}
+
+function loadPublishedZhTemplate(repositoryRoot: string, name: ReferenceSidebarName): SidebarItem[] | null {
+  const relativePath = `generated/zh-CN/sidebars/${name}.sidebar.js`;
+  if (!publishedZhSidebarPresent(repositoryRoot, name)) return null;
+  const templatePath = path.join(repositoryRoot, relativePath);
+  let template: unknown;
+  try {
+    const resolved = require.resolve(templatePath);
+    delete require.cache[resolved];
+    template = require(resolved);
+  } catch (error) {
+    throw new Error(`Cannot load published Chinese Reference sidebar template: ${relativePath}`, {cause: error});
+  }
+  if (!Array.isArray(template) || template.length === 0) {
+    throw new Error(`Published Chinese Reference sidebar template must be a non-empty array: ${relativePath}`);
+  }
+  return template as SidebarItem[];
+}
+
 function loadEnglishTemplate(repositoryRoot: string, name: ReferenceSidebarName): SidebarItem[] {
   const relativePath = `generated/en/sidebars/${name}.sidebar.js`;
   const templatePath = path.join(repositoryRoot, relativePath);
@@ -358,6 +380,21 @@ export function deriveReferenceSidebarPublicationEntries(
       : excludedDocIds;
     englishEntries.push([`generated/en/sidebars/${name}.sidebar.js`, serializeSidebar(normalized)]);
     if (!ZH_REFERENCE_SIDEBARS.has(name)) continue;
+    // A zh sidebar that its manual's publication already wrote (publish-group
+    // zh lanes, e.g. terraform since P3) is a generator product: the generator
+    // localizes category and landing labels from its own i18n overlay, which
+    // the content-metadata derivation below cannot reproduce. Mirror the
+    // English path — keep the generator's bytes and only re-anchor the landing
+    // document — so the reference reconciliation stays a byte-level no-op for
+    // the sync candidate and the Fetch lane preserves the localized labels.
+    const publishedZhTemplate = loadPublishedZhTemplate(repositoryRoot, name);
+    if (publishedZhTemplate) {
+      chineseEntries.push([
+        `generated/zh-CN/sidebars/${name}.sidebar.js`,
+        serializeSidebar(normalizeLandingDocument(publishedZhTemplate, sourceDocuments, target.landingId)),
+      ]);
+      continue;
+    }
     const derived = deriveReferenceSidebar({targetRoot, template: normalized, excludedDocIds: derivedExcludedDocIds});
     chineseEntries.push([`generated/zh-CN/sidebars/${name}.sidebar.js`, serializeSidebar(derived)]);
   }
