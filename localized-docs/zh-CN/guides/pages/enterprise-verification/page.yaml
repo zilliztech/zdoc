@@ -1,0 +1,7 @@
+schema_version: 1
+mode: zh_only
+publish:
+  - manual: guides
+    path: tutorials/management/billing-management/set-up-payment-method/enterprise-verification
+  - manual: guides-byoc
+    path: tutorials/management/billing-management/set-up-payment-method/enterprise-verification

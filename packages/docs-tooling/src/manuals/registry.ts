@@ -601,17 +601,17 @@ const definitions = [
     id: 'terraform',
     kind: 'reference',
     // Greenfield generated reference (design 13 §4), pinned to the provider's
-    // latest stable release. English publishes now; zh-CN waits for the P3
-    // content pass (403 unique schema descriptions with code blocks), so the
-    // manual declares no zh source/publication and localizedSites is empty.
-    // Enabling zh is a data change: add meta/i18n/zh-CN.json, the
-    // chineseTranslation source/publication and localizedSites ['zh-CN'].
+    // latest stable release. Both locales are generated from the same
+    // fragment set; zh-CN rides the `meta/i18n/zh-CN.json` overlay (P3,
+    // 2026-12-14). ja-JP stays deferred (D8).
     sources: {
       canonical: terraform('packages/docs-tooling/src/reference/terraform/meta'),
+      chineseTranslation: terraform('packages/docs-tooling/src/reference/terraform/meta'),
     },
-    sourceOrder: ['canonical'],
+    sourceOrder: ['canonical', 'chineseTranslation'],
     publications: {
       en: publication('en', 'canonical', 'reference/terraform', 'reference', 'terraform', 'zilliz'),
+      'zh-CN': publication('zh-CN', 'chineseTranslation', 'reference/terraform', 'reference', 'terraform', 'zilliz'),
     },
     presentation: {
       referenceKind: 'terraform',
@@ -630,7 +630,7 @@ const definitions = [
       minimumHeadingCount: 3,
       requireSourceDifference: false,
       specGenerated: true,
-      localizedSites: [],
+      localizedSites: ['zh-CN'],
     },
   },
 ] as const satisfies readonly DeepReadonly<ManualDefinition>[];

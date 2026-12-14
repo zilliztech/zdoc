@@ -60,16 +60,14 @@ const categoriesSchema = {
   },
 }
 
-// P0 publishes the English reference only. The zh-CN path is implemented (the
-// generator, the i18n overlay contract and the derivation manifest all accept
-// it) but the publication stays disabled until the P3 content pass translates
-// the 403 unique schema descriptions. Enabling it is a data change: add
-// meta/i18n/zh-CN.json, register the zh-CN source/publication, and add the
-// locale root here.
+// Both locales generate from the same fragments: English from the fragments'
+// own prose, zh-CN from meta/i18n/zh-CN.json (fail-closed completeness + the
+// derivation-manifest hash). ja-JP stays deferred (D8).
 const LOCALE_ROOTS = Object.freeze({
   en: 'content/en/reference/terraform',
+  'zh-CN': 'content/zh-CN/reference/terraform',
 })
-const LOCALES = Object.freeze(['en'])
+const LOCALES = Object.freeze(['en', 'zh-CN'])
 const SUPPORTED_LOCALES = Object.freeze(['en', 'zh-CN'])
 const TRANSLATED_LOCALES = Object.freeze(['zh-CN'])
 
