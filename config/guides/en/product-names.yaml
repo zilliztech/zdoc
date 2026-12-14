@@ -235,3 +235,91 @@ allow:
   - 'compatible with Milvus v2.4.x or later'
   - 'Zilliz Cloud operates slightly differently from Milvus'
   - 'planning to migrate from Milvus to Zilliz Cloud'
+
+  # AUTOINDEX compares open-source behavior with Cloud in prose and code comments.
+  - "performance advantage over open-source Milvus"
+  - "When migrating your Milvus codebase to Zilliz Cloud"
+  - "index-building settings on Milvus and Zilliz Cloud"
+  - "# On Milvus"
+  - "// On Milvus"
+
+  # Client setup, SDK names, and API support in import and export examples.
+  - "Install a Milvus SDK for your use case."
+  - "1. Connect to Milvus"
+  - "1. Set up a Milvus client"
+  - "Zilliz Cloud console using Milvus SDKs"
+  - "Both Milvus' Python and Java SDKs"
+  - "The Milvus RESTful API does not support iterator-based data export."
+  - "clusters that are compatible with Milvus 2.3.x and above."
+  - "clusters that are compatible with Milvus v2.6.x."
+  - "Managed Volume upload has no Milvus RESTful endpoint as of v3.0.x."
+
+  # Backfill and indexing prompts describe engine behavior and Cloud differences.
+  - "avoid the Milvus online insert path"
+  - "the new field types must match the Milvus schema"
+  - "commits the result back to Milvus or Zilliz Cloud."
+  - "A failed job does not directly modify Milvus metadata by itself."
+  - "avoid generic Milvus advice unless it applies directly."
+  - "other Milvus vector index types"
+  - "another Milvus vector index type"
+  - "another Milvus index type can be enabled?"
+  - "all Milvus-supported scalar index types"
+  - "Zilliz Cloud supports all Milvus scalar index types."
+  - "All scalar index types supported by Milvus are supported on Zilliz Cloud."
+
+  # Terraform provider description and resource title.
+  - "Zilliz offers a fully managed Milvus service"
+  - "a Milvus instance that operates on Zilliz Cloud."
+  - "Manage Milvus Cluster in BYOC Environments"
+
+  # LangChain class and source-side backup examples in migration prompts.
+  - "from langchain_milvus import Milvus"
+  - "vectorstore = Milvus("
+  - "Milvus to Zilliz Cloud"
+  - "Migrate from Milvus via backup tool"
+  - "Configure source Milvus (backup.yaml)"
+  - "Create backup from source Milvus"
+  - "# password: Milvus"
+
+  # Feature availability, quick start, benchmark output, and model migration.
+  - "upgrading your cluster Milvus version"
+  - "running an older version of Milvus."
+  - "Upgrade your cluster Milvus version"
+  - "cluster is upgraded to Milvus 3.0.x (Public Preview)."
+  - "Local URL: http://localhost:8501"
+  - "To export the data from Milvus, use the query iterator"
+  - "collection is compatible with Milvus v3.0.x or above"
+
+  # SDK names, compatibility matrix, and installation commands.
+  - "Zilliz Cloud offers a managed Milvus vector database as a service."
+  - "compatible SDK versions of each Milvus version."
+  - "| **SDK** | **Milvus 3.0.x** | **Milvus 2.6.x** | **Milvus 2.5.x** |"
+  - "PyMilvus is Milvus's Python SDK."
+  - "For Milvus's Node.js SDK"
+  - "For Milvus's Rust SDK"
+  - "Install the Java SDK compatible with Milvus v3.0.x"
+  - "Install the Go SDK compatible with Milvus v3.0.x"
+  - "Install the C# SDK compatible with Milvus v3.0.x"
+  - "Install the C++ SDK (Milvus 3.0.x, release v3.0.7)"
+  - "Add the Milvus Conan remote first (one-time)"
+
+  # BYOC architecture, provisioning, and metered components.
+  - "BYOC involves deploying Milvus alongside Zilliz-managed backend services"
+  - "the Milvus Operator, Import/Backup tools"
+  - "a Milvus instance on your behalf."
+  - "upgrading Milvus instances, and providing access"
+  - "the Milvus instance deployed in your VPC"
+  - "index services, Milvus components, and dependencies"
+  - "**Query Nodes**, **Milvus Components**,"
+
+  # S3 permission descriptions, cluster networking, and removal warnings.
+  - "Allows Milvus delete data"
+  - "Allows Milvus read data from S3 bucket"
+  - "Allows Milvus write data to bucket"
+  - "Milvus Proxy in each cluster."
+  - "permanently removes Milvus data."
+  - "The Milvus S3 bucket is included."
+
+  # BYOC shared responsibility matrix.
+  - "| Provision Milvus instance |"
+  - "| Upgrade Milvus instance |"
