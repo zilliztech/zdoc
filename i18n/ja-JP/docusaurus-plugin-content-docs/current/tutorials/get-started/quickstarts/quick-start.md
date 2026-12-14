@@ -1,21 +1,21 @@
 ---
 title: "Serving クラスターのクイックスタート | Cloud"
 slug: /quick-start
-sidebar_label: "Serving クラスターのクイックスタート"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "ベクトルデータベースは、本番環境でのリアルタイムサービス提供向けに、コンピュートとストレージの両方を組み合わせた自己完結型のサーバーです。Extract-Transform-Load（ETL）パイプラインでデータをクレンジングしたら、ベクトルデータベースにインポートすることで、大幅なパフォーマンス向上を実現できます。 | Cloud"
 type: origin
-token: B1XTwQgNRizAMTkZQvrclGSonyc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-quick-start
+sidebar_label: "Serving クラスターのクイックスタート"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/quick-start/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -25,11 +25,15 @@ import TabItem from '@theme/TabItem';
 
 ## 事前準備\{#before-you-start}
 
+
 次の手順は、ベクトルデータベースをすでに作成し、そのエンドポイントとアクセス認証情報を取得していることを前提としています。
 
 ## ステップ 1: 接続をセットアップする\{#step-1-set-up-connection}
 
+
 クラスターの認証情報または API キーを取得したら、それを使用してクラスターに接続できます。
+
+
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -622,7 +626,7 @@ index_params.add_index(
 )
 
 index_params.add_index(
-    field_name="product_name", 
+    field_name="product_name",
     index_type="AUTOINDEX"
 )
 
@@ -916,13 +920,13 @@ curl --request POST \
 <TabItem value='python'>
 
 ```python
-# The path should be relative to the root 
+# The path should be relative to the root
 # of a zilliz cloud volume or an external storage
-OBJECT_URLS = [[                                                                                                             
-    "https://s3.us-west-2.amazonaws.com/your-bucket/path/in/external/storage.json"                                           
-]]                                                                                                                           
+OBJECT_URLS = [[
+    "https://s3.us-west-2.amazonaws.com/your-bucket/path/in/external/storage.json"
+]]
 
-ACCESS_KEY = "YOUR_STORAGE_ACCESS_KEY"                                                                                       
+ACCESS_KEY = "YOUR_STORAGE_ACCESS_KEY"
 SECRET_KEY = "YOUR_STORAGE_SECRET_KEY"
 
 res = bulk_import(
@@ -1398,7 +1402,7 @@ curl --request POST \
     "outputFields": [
         "product_name"
     ]
-}' 
+}'
 ```
 
 </TabItem>
