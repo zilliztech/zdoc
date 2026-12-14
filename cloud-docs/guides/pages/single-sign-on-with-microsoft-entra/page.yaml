@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra
+  - manual: guides-byoc
+    path: tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "Qkm3wPF9Titu1MkQ0fgcENs4nZc"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"
