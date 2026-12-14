@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters
+  - manual: guides-byoc
+    path: tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "NcIMw9y7Wi8O6BkRc7HcBbbrnPg"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"

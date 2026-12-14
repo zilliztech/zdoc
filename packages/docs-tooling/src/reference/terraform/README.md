@@ -51,12 +51,31 @@ provider schema as the capability truth.
   review: tag listing truncation is surfaced as report data, the projection
   module is imported once, and the extraction entry point is shared between
   the verify gate and the refresh.
-- **Not started:** P3 narrative completion + zh translation, UAT3 L0/L1/L2.
-- **English only at P0.** The zh-CN generation path is implemented and tested
-  (i18n overlay + derivation manifest), but no zh source or publication is
-  registered yet. There are 403 unique schema descriptions (~27k characters,
-  many with code blocks); translating them is the P3 content pass. Enabling zh
-  is a data change, not a code change (see "Localization" below).
+- **P3 zh-CN landed (2026-12-14):** `meta/i18n/zh-CN.json` carries all 47 page
+  summaries and all 403 unique schema description translations (keys are the
+  verbatim English strings; inline code spans and fences are preserved
+  byte-for-byte). The lane generates both locales: `LOCALE_ROOTS` gained the
+  zh-CN content root, `LOCALES` generates both, the manual registry adds the
+  `chineseTranslation` source, the zh-CN publication and
+  `localizedSites: ['zh-CN']`, and the committed fragment inventory records
+  both roots. Generation stays fail-closed (a fragment refresh that adds a
+  description breaks zh generation until the overlay gains the translation),
+  and the overlay hash rides the derivation manifest so a translation edit
+  registers as derivation drift. The spec-generated exclusions (translation
+  selection, bootstrap resolution, translation-manifest pairing, zh validation
+  coverage) now name all three generated references: REST, CLI, Terraform. The
+  zh publication lane is wired like the CLI lane's: the `source/terraform-zh-CN`
+  fetch unit, the `publish_terraform_zh-CN` fetch job, the zh derivation
+  manifest in the `zh-CN:terraform` group ownership, and the zh paths in the
+  sync-candidate/sync-contract lists. ja stays deferred (D8):
+  `localizedSites` carries no ja entry, so every ja selector returns no targets
+  (the derived ja landing-page path in the reference-landings group is a known
+  D8 exception — an orphan URL, not linked from ja navigation). As with P0,
+  the 47 zh pages, the zh sidebar and the zh derivation manifest are dev-owned
+  publication state — the next `fetch-docs.yml --group terraform` dispatch
+  publishes them.
+- **Not started:** UAT3 L0/L1/L2 (needs the UAT3 control plane; BYOC resources
+  stay marked "not verifiable against UAT3").
 
 ## Pin
 
@@ -252,11 +271,17 @@ bootstrap input, not part of the derivation hash.
   `{schemaVersion, locale, summaries: {<slug>: text}, descriptions: {<english>: text}}`.
   Generation fails closed (`TERRAFORM_TRANSLATION_INCOMPLETE`) if any summary or
   non-empty description is missing.
-- To enable zh: add the overlay, register a `chineseTranslation` source and a
-  `zh-CN` publication in `manuals/registry.ts`, set
-  `presentation.localizedSites: ['zh-CN']`, and add
-  `'zh-CN': 'content/zh-CN/reference/terraform'` to `LOCALE_ROOTS`.
-  ja-JP remains deferred (D8).
+- zh-CN is enabled (P3, 2026-12-14): the overlay exists, the registry carries
+  the `chineseTranslation` source, the `zh-CN` publication and
+  `presentation.localizedSites: ['zh-CN']`, and `LOCALE_ROOTS` maps
+  `'zh-CN': 'content/zh-CN/reference/terraform'`. The zh pages and sidebar are
+  dev-owned until the next `--group terraform` fetch publishes them.
+- Updating translations: edit `meta/i18n/zh-CN.json` (keys stay the verbatim
+  English strings). The overlay hash rides the derivation manifest, so a
+  translation-only edit is derivation drift by design — regenerate the
+  manifest in the same change. A fragment refresh that adds a new description
+  fails zh generation closed until the overlay gains the translation.
+- ja-JP remains deferred (D8).
 
 ## Commands
 
