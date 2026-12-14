@@ -1,0 +1,10 @@
+schema_version: 1
+publish:
+  - manual: guides-byoc
+    path: tutorials/deployment/deploy-byoc-gcp/create-cross-account-sa
+metadata:
+  beta: CONTACT SALES
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "GeaswUCLVi04xQkLl4vc7cbdnVh"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"
