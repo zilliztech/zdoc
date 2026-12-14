@@ -1,6 +1,6 @@
 ---
 title: "RefreshExternalCollectionJobInfo | Rust"
-slug: /rust/rust/Management-RefreshExternalCollectionJobInfo
+slug: /rust/rust/Collections-RefreshExternalCollectionJobInfo
 sidebar_label: "RefreshExternalCollectionJobInfo"
 beta: FALSE
 added_since: FALSE
@@ -9,7 +9,7 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Information of an external collection refresh job, as returned by `list_refresh_external_collection_jobs()` and `get_refresh_external_collection_progress()`. | Rust"
 type: origin
-token: shared-Management-RefreshExternalCollectionJobInfo
+token: shared-Collections-RefreshExternalCollectionJobInfo
 displayed_sidebar: rustSidebar
 
 ---
@@ -30,7 +30,41 @@ Information of an external collection refresh job, as returned by `list_refresh_
 
 - `get_state()` (*RefreshExternalCollectionStateCode*)
 
-    The current state of the refresh job. See [RefreshExternalCollectionStateCode](./Management-RefreshExternalCollectionStateCode).
+    The current state of the refresh job.
+
+    This enum represents the state of an external collection refresh job. A refresh job transitions from `InProgress` to `Completed` or `Failed`.
+
+    ```rust
+    pub enum RefreshExternalCollectionStateCode {
+        Unknown,
+        Pending,
+        InProgress,
+        Completed,
+        Failed,
+    }
+    ```
+
+    **Constants:**
+
+    - **Unknown**
+
+        The refresh state is unknown. This is the default.
+
+    - **Pending**
+
+        The refresh task has been created but has not started running.
+
+    - **InProgress**
+
+        The refresh task is running.
+
+    - **Completed**
+
+        The refresh task completed successfully.
+
+    - **Failed**
+
+        The refresh task failed.
 
 - `get_progress()` (*i32*)
 

@@ -29,6 +29,12 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/rust/rust/Client/Client-MilvusClientV2Session",
+        "label": "MilvusClientV2Session",
+        "key": "doc:api/rust/rust/Client/client-milvusclientv2session"
+      },
+      {
+        "type": "doc",
         "id": "api/rust/rust/Client/Client-RetryConfig",
         "label": "RetryConfig",
         "key": "doc:api/rust/rust/Client/client-retryconfig"
@@ -216,6 +222,12 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/rust/rust/Collections/Collections-get_refresh_external_collection_progress",
+        "label": "get_refresh_external_collection_progress()",
+        "key": "doc:api/rust/rust/Collections/collections-getrefreshexternalcollectionprogress"
+      },
+      {
+        "type": "doc",
         "id": "api/rust/rust/Collections/Collections-has_collection",
         "label": "has_collection()",
         "key": "doc:api/rust/rust/Collections/collections-hascollection"
@@ -240,15 +252,33 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/rust/rust/Collections/Collections-list_refresh_external_collection_jobs",
+        "label": "list_refresh_external_collection_jobs()",
+        "key": "doc:api/rust/rust/Collections/collections-listrefreshexternalcollectionjobs"
+      },
+      {
+        "type": "doc",
         "id": "api/rust/rust/Collections/Collections-load_collection",
         "label": "load_collection()",
         "key": "doc:api/rust/rust/Collections/collections-loadcollection"
       },
       {
         "type": "doc",
+        "id": "api/rust/rust/Collections/Collections-refresh_external_collection",
+        "label": "refresh_external_collection()",
+        "key": "doc:api/rust/rust/Collections/collections-refreshexternalcollection"
+      },
+      {
+        "type": "doc",
         "id": "api/rust/rust/Collections/Collections-refresh_load",
         "label": "refresh_load()",
         "key": "doc:api/rust/rust/Collections/collections-refreshload"
+      },
+      {
+        "type": "doc",
+        "id": "api/rust/rust/Collections/Collections-RefreshExternalCollectionJobInfo",
+        "label": "RefreshExternalCollectionJobInfo",
+        "key": "doc:api/rust/rust/Collections/collections-refreshexternalcollectionjobinfo"
       },
       {
         "type": "doc",
@@ -453,12 +483,6 @@ module.exports = [
       },
       {
         "type": "doc",
-        "id": "api/rust/rust/Management/Management-get_refresh_external_collection_progress",
-        "label": "get_refresh_external_collection_progress()",
-        "key": "doc:api/rust/rust/Management/management-getrefreshexternalcollectionprogress"
-      },
-      {
-        "type": "doc",
         "id": "api/rust/rust/Management/Management-IndexDesc",
         "label": "IndexDesc",
         "key": "doc:api/rust/rust/Management/management-indexdesc"
@@ -477,33 +501,9 @@ module.exports = [
       },
       {
         "type": "doc",
-        "id": "api/rust/rust/Management/Management-list_refresh_external_collection_jobs",
-        "label": "list_refresh_external_collection_jobs()",
-        "key": "doc:api/rust/rust/Management/management-listrefreshexternalcollectionjobs"
-      },
-      {
-        "type": "doc",
         "id": "api/rust/rust/Management/Management-MetricType",
         "label": "MetricType",
         "key": "doc:api/rust/rust/Management/management-metrictype"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Management/Management-refresh_external_collection",
-        "label": "refresh_external_collection()",
-        "key": "doc:api/rust/rust/Management/management-refreshexternalcollection"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Management/Management-RefreshExternalCollectionJobInfo",
-        "label": "RefreshExternalCollectionJobInfo",
-        "key": "doc:api/rust/rust/Management/management-refreshexternalcollectionjobinfo"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Management/Management-RefreshExternalCollectionStateCode",
-        "label": "RefreshExternalCollectionStateCode",
-        "key": "doc:api/rust/rust/Management/management-refreshexternalcollectionstatecode"
       },
       {
         "type": "doc",
@@ -577,12 +577,6 @@ module.exports = [
         "id": "api/rust/rust/Snapshots/Snapshots-RestoreSnapshotJobInfo",
         "label": "RestoreSnapshotJobInfo",
         "key": "doc:api/rust/rust/Snapshots/snapshots-restoresnapshotjobinfo"
-      },
-      {
-        "type": "doc",
-        "id": "api/rust/rust/Snapshots/Snapshots-RestoreSnapshotStateCode",
-        "label": "RestoreSnapshotStateCode",
-        "key": "doc:api/rust/rust/Snapshots/snapshots-restoresnapshotstatecode"
       },
       {
         "type": "doc",

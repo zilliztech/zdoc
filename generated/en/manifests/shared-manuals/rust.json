@@ -8,11 +8,11 @@
     "upstream": {
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/milvus-sdk-rust/v3.0.x",
-      "current": "c23838704240036de2b3d33e9848a9e69881838d",
-      "next": "c23838704240036de2b3d33e9848a9e69881838d"
+      "current": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "next": "6661ee1dc5243329b1ca89e8f7e838de9df6a151"
     },
     "tools": {
-      "zdoc": "6895a03a846c4add8049cd425a5fabfc2e04740a"
+      "zdoc": "ffdfe3c9348f63d4096b4defea5803ec74bf657c"
     },
     "config": {
       "files": [
@@ -21,12 +21,16 @@
           "sha256": "770a7aa7537339dd84eabea83e191acc6d48c9f7d54cfb10c6b7170fcc653fe3"
         },
         {
+          "path": "content/MilvusClientV2Session.md",
+          "sha256": "16d7ea6faf9de99f10bb30d94973cb85da5a40e606a7f7fd4444a863813d3eec"
+        },
+        {
           "path": "content/rust-connectconfig-parameters.md",
           "sha256": "9f4bbd1f04eb924c42dad4b4652ed062625e1e6fa4a91d0b0d7fd5dbefdba93b"
         },
         {
           "path": "manual.yaml",
-          "sha256": "71178e5d153b2bb7cf3b2b12f1963e617f26cc7cb5986ff363371987d6ba4cad"
+          "sha256": "707e571d9a46e37c56ffda8188d421df59595222b28dc7181e5f5404778f9ffc"
         },
         {
           "path": "product-names.yaml",
@@ -337,7 +341,19 @@
       "channel": "current",
       "output": {
         "path": "rust/Client/Client-MilvusClientV2.md",
-        "sha256": "15f361830ffbcf948529a89d2ccfcb9b0620bca387a9316ddddc9dbeb6597362"
+        "sha256": "cb37965f280f8ffa719869022775a674cc7f3f6f429aee71d8dbfbe5da10d896"
+      }
+    },
+    {
+      "logical": "Client/MilvusClientV2Session.md",
+      "source": {
+        "kind": "cloud",
+        "file": "content/MilvusClientV2Session.md"
+      },
+      "channel": "current",
+      "output": {
+        "path": "rust/Client/Client-MilvusClientV2Session.md",
+        "sha256": "87db3cd4d9d3b9ba5c4aa26174d5a431d169a33772bf11edc10a7585fcce1d86"
       }
     },
     {
@@ -533,6 +549,19 @@
       "output": {
         "path": "rust/Collections/Collections-IndexParam.md",
         "sha256": "93078328e0eb718c25d3c19481272a15b28d1b412595013559b7da300423f0cf"
+      }
+    },
+    {
+      "logical": "Collections/RefreshExternalCollectionJobInfo.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-rust/v3.0.x/Collections/RefreshExternalCollectionJobInfo.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "rust/Collections/Collections-RefreshExternalCollectionJobInfo.md",
+        "sha256": "1eeeba98e742cdd25ce607f0bf2bbcb5deadf9cab385a29b899f6e95c597b567"
       }
     },
     {
@@ -835,6 +864,19 @@
       }
     },
     {
+      "logical": "Collections/get_refresh_external_collection_progress.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-rust/v3.0.x/Collections/get_refresh_external_collection_progress.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "rust/Collections/Collections-get_refresh_external_collection_progress.md",
+        "sha256": "4fa18a288dcdbf080c1142883cec9e3e077d910abdc0926d55538f6ce0c3cdea"
+      }
+    },
+    {
       "logical": "Collections/has_collection.md",
       "source": {
         "kind": "upstream",
@@ -874,6 +916,19 @@
       }
     },
     {
+      "logical": "Collections/list_refresh_external_collection_jobs.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-rust/v3.0.x/Collections/list_refresh_external_collection_jobs.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "rust/Collections/Collections-list_refresh_external_collection_jobs.md",
+        "sha256": "991c1568d86f3916ec379ffff4cd0855c46ed2314a889d1418531a43dd85860d"
+      }
+    },
+    {
       "logical": "Collections/load_collection.md",
       "source": {
         "kind": "upstream",
@@ -884,6 +939,19 @@
       "output": {
         "path": "rust/Collections/Collections-load_collection.md",
         "sha256": "f2223d7c53be94d419c1daae3fa74711ba10822282efb6ec161135ee979a609b"
+      }
+    },
+    {
+      "logical": "Collections/refresh_external_collection.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-rust/v3.0.x/Collections/refresh_external_collection.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "rust/Collections/Collections-refresh_external_collection.md",
+        "sha256": "86bcaffd9d1fd9ba131a3ca8947795b1b7bbee5c0e101d6ba79dee6fd7508da0"
       }
     },
     {
@@ -1212,32 +1280,6 @@
       }
     },
     {
-      "logical": "Management/RefreshExternalCollectionJobInfo.md",
-      "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-rust/v3.0.x/Management/RefreshExternalCollectionJobInfo.md",
-        "commit": null
-      },
-      "channel": "current",
-      "output": {
-        "path": "rust/Management/Management-RefreshExternalCollectionJobInfo.md",
-        "sha256": "ca24a9adc67fc86997c9b70dd355dea003fe81713dc54b02436bbc197c5bfe77"
-      }
-    },
-    {
-      "logical": "Management/RefreshExternalCollectionStateCode.md",
-      "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-rust/v3.0.x/Management/RefreshExternalCollectionStateCode.md",
-        "commit": null
-      },
-      "channel": "current",
-      "output": {
-        "path": "rust/Management/Management-RefreshExternalCollectionStateCode.md",
-        "sha256": "f38b6fbcbd808e5b8266ad1fee6bccee02be1ff6f6cc0160a71560b683733a8d"
-      }
-    },
-    {
       "logical": "Management/alter_index_properties.md",
       "source": {
         "kind": "upstream",
@@ -1394,19 +1436,6 @@
       }
     },
     {
-      "logical": "Management/get_refresh_external_collection_progress.md",
-      "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-rust/v3.0.x/Management/get_refresh_external_collection_progress.md",
-        "commit": null
-      },
-      "channel": "current",
-      "output": {
-        "path": "rust/Management/Management-get_refresh_external_collection_progress.md",
-        "sha256": "76bd083e9c9d1e4d7eb3bf92cd4c5cba958d13cc9babf4c4e8e035f0bd9bef81"
-      }
-    },
-    {
       "logical": "Management/list_indexes.md",
       "source": {
         "kind": "upstream",
@@ -1417,32 +1446,6 @@
       "output": {
         "path": "rust/Management/Management-list_indexes.md",
         "sha256": "4f8eb24b78c2e315cb124fe2a09ca4dec71912376ffd9d1f4ee98cf4b01c86c5"
-      }
-    },
-    {
-      "logical": "Management/list_refresh_external_collection_jobs.md",
-      "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-rust/v3.0.x/Management/list_refresh_external_collection_jobs.md",
-        "commit": null
-      },
-      "channel": "current",
-      "output": {
-        "path": "rust/Management/Management-list_refresh_external_collection_jobs.md",
-        "sha256": "c49c0253f24aef761ee185cf1fe1e6bc0d815127f4e02c853c3524e9b150c728"
-      }
-    },
-    {
-      "logical": "Management/refresh_external_collection.md",
-      "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-rust/v3.0.x/Management/refresh_external_collection.md",
-        "commit": null
-      },
-      "channel": "current",
-      "output": {
-        "path": "rust/Management/Management-refresh_external_collection.md",
-        "sha256": "5db337faefcff4cc95ffa79a6d6b5141998db384dce704dd48bbf756cd813928"
       }
     },
     {
@@ -1572,20 +1575,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
-        "sha256": "3622399ded598a694c05b008d532f64ad7be07cf2da5b2bc10d8cfcc602299db"
-      }
-    },
-    {
-      "logical": "Snapshots/RestoreSnapshotStateCode.md",
-      "source": {
-        "kind": "upstream",
-        "file": "API_Reference/milvus-sdk-rust/v3.0.x/Snapshots/RestoreSnapshotStateCode.md",
-        "commit": null
-      },
-      "channel": "current",
-      "output": {
-        "path": "rust/Snapshots/Snapshots-RestoreSnapshotStateCode.md",
-        "sha256": "c80dcfc77673f274d183403f712f1179b960d559726d4387d35bc5ef3bcf5a45"
+        "sha256": "bdad64e7fb47eeaa61275440b8b8fac2c1680cd11fd0519d9ba3fcdeee6070aa"
       }
     },
     {
@@ -1845,7 +1835,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-ResultRowIter.md",
-        "sha256": "f8c40e6b3f8c2f4bd563e688184cc71b2e5099fc02cc43ba70db50709b6961c7"
+        "sha256": "792facfbaf90d6781efde0ddade80d538bc40ae2890cf577f1af180a9bf0401c"
       }
     },
     {
@@ -1962,7 +1952,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Vector/Vector-search.md",
-        "sha256": "cb0ac587b9c60caa48220efeceb10fa0994ae38218232bb913ea00400a749ab2"
+        "sha256": "bc2ac6b924d76aac793160407d03ee0a63c6e63609bf4d7604d1339fb6eb4aa5"
       }
     },
     {
@@ -2087,7 +2077,11 @@
     },
     {
       "path": "rust/Client/Client-MilvusClientV2.md",
-      "sha256": "15f361830ffbcf948529a89d2ccfcb9b0620bca387a9316ddddc9dbeb6597362"
+      "sha256": "cb37965f280f8ffa719869022775a674cc7f3f6f429aee71d8dbfbe5da10d896"
+    },
+    {
+      "path": "rust/Client/Client-MilvusClientV2Session.md",
+      "sha256": "87db3cd4d9d3b9ba5c4aa26174d5a431d169a33772bf11edc10a7585fcce1d86"
     },
     {
       "path": "rust/Client/Client-RetryConfig.md",
@@ -2124,6 +2118,10 @@
     {
       "path": "rust/Collections/Collections-IndexParam.md",
       "sha256": "93078328e0eb718c25d3c19481272a15b28d1b412595013559b7da300423f0cf"
+    },
+    {
+      "path": "rust/Collections/Collections-RefreshExternalCollectionJobInfo.md",
+      "sha256": "1eeeba98e742cdd25ce607f0bf2bbcb5deadf9cab385a29b899f6e95c597b567"
     },
     {
       "path": "rust/Collections/Collections-StructFieldSchema.md",
@@ -2218,6 +2216,10 @@
       "sha256": "c31dd5b844f349f1b9b6aaf08b296dc0478a6c38421de94831be84eeee7b6d1c"
     },
     {
+      "path": "rust/Collections/Collections-get_refresh_external_collection_progress.md",
+      "sha256": "4fa18a288dcdbf080c1142883cec9e3e077d910abdc0926d55538f6ce0c3cdea"
+    },
+    {
       "path": "rust/Collections/Collections-has_collection.md",
       "sha256": "1678830d6f532a1706746ea6a408d86fc5ba77e5bc09bb604bf1f7fb8a217069"
     },
@@ -2230,8 +2232,16 @@
       "sha256": "2de25e09fe235d041d47b82b98ef04a18dcc5242b353ef7eab1398085813ee2d"
     },
     {
+      "path": "rust/Collections/Collections-list_refresh_external_collection_jobs.md",
+      "sha256": "991c1568d86f3916ec379ffff4cd0855c46ed2314a889d1418531a43dd85860d"
+    },
+    {
       "path": "rust/Collections/Collections-load_collection.md",
       "sha256": "f2223d7c53be94d419c1daae3fa74711ba10822282efb6ec161135ee979a609b"
+    },
+    {
+      "path": "rust/Collections/Collections-refresh_external_collection.md",
+      "sha256": "86bcaffd9d1fd9ba131a3ca8947795b1b7bbee5c0e101d6ba79dee6fd7508da0"
     },
     {
       "path": "rust/Collections/Collections-refresh_load.md",
@@ -2358,14 +2368,6 @@
       "sha256": "a243814ef00e35bc435611da1f2a0e1a0aa4035e0cf01ec3c40b8fa962c0d041"
     },
     {
-      "path": "rust/Management/Management-RefreshExternalCollectionJobInfo.md",
-      "sha256": "ca24a9adc67fc86997c9b70dd355dea003fe81713dc54b02436bbc197c5bfe77"
-    },
-    {
-      "path": "rust/Management/Management-RefreshExternalCollectionStateCode.md",
-      "sha256": "f38b6fbcbd808e5b8266ad1fee6bccee02be1ff6f6cc0160a71560b683733a8d"
-    },
-    {
       "path": "rust/Management/Management-alter_index_properties.md",
       "sha256": "88ed89c9e6fa75fa8499aabeae759a47878d9fa87d4ba1f0740e7a00c2b05e7d"
     },
@@ -2414,20 +2416,8 @@
       "sha256": "c3c89853a8e35d408fa2fed95d4f5200da85afe81dad1cb51188a3c3e55f4b61"
     },
     {
-      "path": "rust/Management/Management-get_refresh_external_collection_progress.md",
-      "sha256": "76bd083e9c9d1e4d7eb3bf92cd4c5cba958d13cc9babf4c4e8e035f0bd9bef81"
-    },
-    {
       "path": "rust/Management/Management-list_indexes.md",
       "sha256": "4f8eb24b78c2e315cb124fe2a09ca4dec71912376ffd9d1f4ee98cf4b01c86c5"
-    },
-    {
-      "path": "rust/Management/Management-list_refresh_external_collection_jobs.md",
-      "sha256": "c49c0253f24aef761ee185cf1fe1e6bc0d815127f4e02c853c3524e9b150c728"
-    },
-    {
-      "path": "rust/Management/Management-refresh_external_collection.md",
-      "sha256": "5db337faefcff4cc95ffa79a6d6b5141998db384dce704dd48bbf756cd813928"
     },
     {
       "path": "rust/Management/Management-sdk_version.md",
@@ -2467,11 +2457,7 @@
     },
     {
       "path": "rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
-      "sha256": "3622399ded598a694c05b008d532f64ad7be07cf2da5b2bc10d8cfcc602299db"
-    },
-    {
-      "path": "rust/Snapshots/Snapshots-RestoreSnapshotStateCode.md",
-      "sha256": "c80dcfc77673f274d183403f712f1179b960d559726d4387d35bc5ef3bcf5a45"
+      "sha256": "bdad64e7fb47eeaa61275440b8b8fac2c1680cd11fd0519d9ba3fcdeee6070aa"
     },
     {
       "path": "rust/Snapshots/Snapshots-create_snapshot.md",
@@ -2551,7 +2537,7 @@
     },
     {
       "path": "rust/Vector/Vector-ResultRowIter.md",
-      "sha256": "f8c40e6b3f8c2f4bd563e688184cc71b2e5099fc02cc43ba70db50709b6961c7"
+      "sha256": "792facfbaf90d6781efde0ddade80d538bc40ae2890cf577f1af180a9bf0401c"
     },
     {
       "path": "rust/Vector/Vector-SearchVectors.md",
@@ -2587,7 +2573,7 @@
     },
     {
       "path": "rust/Vector/Vector-search.md",
-      "sha256": "cb0ac587b9c60caa48220efeceb10fa0994ae38218232bb913ea00400a749ab2"
+      "sha256": "bc2ac6b924d76aac793160407d03ee0a63c6e63609bf4d7604d1339fb6eb4aa5"
     },
     {
       "path": "rust/Vector/Vector-search_iterator.md",

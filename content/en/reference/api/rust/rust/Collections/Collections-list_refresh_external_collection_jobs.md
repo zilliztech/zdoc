@@ -1,6 +1,6 @@
 ---
 title: "list_refresh_external_collection_jobs() | Rust"
-slug: /rust/rust/Management-list_refresh_external_collection_jobs
+slug: /rust/rust/Collections-list_refresh_external_collection_jobs
 sidebar_label: "list_refresh_external_collection_jobs()"
 beta: FALSE
 added_since: FALSE
@@ -9,7 +9,7 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Lists refresh-external-collection jobs for a collection, or for the whole database when the collection name is omitted. | Rust"
 type: origin
-token: shared-Management-list_refresh_external_collection_jobs
+token: shared-Collections-list_refresh_external_collection_jobs
 displayed_sidebar: rustSidebar
 
 ---
@@ -57,7 +57,7 @@ ListRefreshExternalCollectionJobsResponse
 
 - `jobs()` (*&[RefreshExternalCollectionJobInfo]*)
 
-    The refresh jobs. See [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo).
+    The refresh jobs. See [RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo).
 
 ## Example\{#example}
 

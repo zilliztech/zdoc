@@ -1,6 +1,6 @@
 ---
 title: "get_refresh_external_collection_progress() | Rust"
-slug: /rust/rust/Management-get_refresh_external_collection_progress
+slug: /rust/rust/Collections-get_refresh_external_collection_progress
 sidebar_label: "get_refresh_external_collection_progress()"
 beta: FALSE
 added_since: FALSE
@@ -9,7 +9,7 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Retrieves the state and progress of a refresh-external-collection job. | Rust"
 type: origin
-token: shared-Management-get_refresh_external_collection_progress
+token: shared-Collections-get_refresh_external_collection_progress
 displayed_sidebar: rustSidebar
 
 ---
@@ -34,7 +34,7 @@ let request = GetRefreshExternalCollectionProgressRequest::builder()
 
 - `job_id: i64`
 
-    Identifier of the refresh job, as returned by [RefreshExternalCollection](./Management-refresh_external_collection). Must be greater than zero.
+    Identifier of the refresh job, as returned by [RefreshExternalCollection](./Collections-refresh_external_collection). Must be greater than zero.
 
 **RETURN TYPE:**
 
@@ -53,7 +53,7 @@ GetRefreshExternalCollectionProgressResponse
 
 - `job_info()` (*&RefreshExternalCollectionJobInfo*)
 
-    The refresh job information. See [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo).
+    The refresh job information. See [RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo).
 
 ## Example\{#example}
 

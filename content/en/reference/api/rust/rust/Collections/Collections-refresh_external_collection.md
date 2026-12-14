@@ -1,6 +1,6 @@
 ---
 title: "refresh_external_collection() | Rust"
-slug: /rust/rust/Management-refresh_external_collection
+slug: /rust/rust/Collections-refresh_external_collection
 sidebar_label: "refresh_external_collection()"
 beta: FALSE
 added_since: FALSE
@@ -9,7 +9,7 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Refreshes an external collection from its external data source. | Rust"
 type: origin
-token: shared-Management-refresh_external_collection
+token: shared-Collections-refresh_external_collection
 displayed_sidebar: rustSidebar
 
 ---
@@ -22,7 +22,7 @@ Refreshes an external collection from its external data source.
 pub async fn refresh_external_collection(&self, request: RefreshExternalCollectionRequest) -> Result<RefreshExternalCollectionResponse>
 ```
 
-The operation is asynchronous and returns a job id that can be polled through [GetRefreshExternalCollectionProgress](./Management-get_refresh_external_collection_progress).
+The operation is asynchronous and returns a job id that can be polled through [GetRefreshExternalCollectionProgress](./Collections-get_refresh_external_collection_progress).
 
 ## Request Syntax\{#request-syntax}
 
