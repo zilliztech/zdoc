@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "use-recycle-bin",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "use-recycle-bin",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/organizations/use-recycle-bin.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/use-recycle-bin.json",
+    "file_sha256": "fc568c697c92528a72bbffb1fe6e5b73616a180c26d00c218bab4390c258026f",
+    "channels": {
+      "current_sha256": "b10e2043a55245ea17dde91ce726a57f4d4fb6702a42bad14b97252857b91547",
+      "next_sha256": "b10e2043a55245ea17dde91ce726a57f4d4fb6702a42bad14b97252857b91547"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "cddb65973d75728ce649f3a35c83fabe53069cb2d7c64e24d400fc662b5f4682",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:50.075Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4f3e6c3b60974fb50e36d913b6f28d444347baec7096e8ee0d80d12c04fd3f55",
+      "zh_sha256": "b2fc669d75f6dc2c496f52c463f96549e30395217649959ffd1e5b39ee9f7660",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prerequisites",
+      "en_sha256": "6f7aeddf7f28198f14f54feb69d363e3e5126f8dd9ddc992f6576355ddcd4b3b",
+      "zh_sha256": "c0a06cce5875af0972a84775216c6d438426b4550f5c7ad6193d8109f8025e19",
+      "code_blocks": []
+    },
+    {
+      "anchor": "restore-a-dropped-usage-based-cluster-in-the-recycle-bin",
+      "en_sha256": "7c99be61252a00c3b99a91c895e4a48003cb9a11f34bcab2857bba2ee5bce3ad",
+      "zh_sha256": "cbf57ec69943e1913e96f2ebc8a466e85da3eab407cf626b02c88e3a9177aa10",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "page_id": "email-accounts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "email-accounts",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/authentication/email-accounts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/email-accounts.json",
+    "file_sha256": "3ebdb0bdd7e02a9a8d62c704716e1bea5b17d5f6252763b2550d3885d07afcea",
+    "channels": {
+      "current_sha256": "f76ec43a7468945a7237116f7ab24a50e37175b85173d21b613bc48096ff723e",
+      "next_sha256": "f76ec43a7468945a7237116f7ab24a50e37175b85173d21b613bc48096ff723e"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "03424b848760cf9cd46a54b297b31f6ff8bcfc4ac8edf83518eb890f9d5984f9",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:56.332Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "15a798d2797c7827426e4392aaf87511f261c4a56b0a094cb842484b0ad01724",
+      "zh_sha256": "6f0a1d8c23b6312d03329452c2a40c0d1e2ffa57c4a1abc231997247c3c5a95f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "console-session",
+      "en_sha256": "0980985ed1689f3247810934684a51f8e4a1aeb56820e5ea25d41f1b5a502259",
+      "zh_sha256": "1b3384291305a04257f82e1efbd70f7b44c41d97124019eb27d5c0ed74d5169f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "modify-your-account-information",
+      "en_sha256": "cd6fd940d12a86bd1c9b87b4ee7cbb8f2b45ab28888d6c1b5bec25bab90c9655",
+      "zh_sha256": "d71702a54f2be9521fb464d02778a0d77d834d5b1fbfdf012a68e3ddd2396b6a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "update-account-email-address",
+      "en_sha256": "ac98022d44e39c398151d00f8bc163cd6be47d8451f77bf648758c0c7d489280",
+      "zh_sha256": "c3a4d59a75a910857d57d7537789e9d7ce5f82013d1c0641fa4e1bb0f1abf22f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "update-mobile-phone-number",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "6fb5f31d26aa109a272dc8d280d985d4d10643e1406a7c93eb449b6a8e0adc98",
+      "code_blocks": []
+    },
+    {
+      "anchor": "change-account-password",
+      "en_sha256": "11ab4a8c6fb1fa39de1120569d588b6f38832d45437f69d7350074a79a138ec7",
+      "zh_sha256": "0b6a4be94f0dcf055176188917e2d2e12ccd2bbc85f357074d6df48953835c3a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enable-and-disable-mfa",
+      "en_sha256": "5683320588ef5ff289a873e44f4a662579182a72a63bc7115200064d41a40fbd",
+      "zh_sha256": "dff4248ac5f1e5d268dcee539b67415bc1af839c45fc642874b610473589f624",
+      "code_blocks": []
+    },
+    {
+      "anchor": "delete-your-account",
+      "en_sha256": "99548e59695414aea15acf12262f51a38694df274186eb1acd9e1f89561b6de1",
+      "zh_sha256": "4309d34e30f0126e0d8925cc3de837ef36bcd13198b62954dbf86e0a8804211d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "6a3fe895336a7307d59d4454a6e6a708a73ccbbb6179f9dab4918faf271c2c4b",
+      "zh_sha256": "da09aa236602733e8d0d75d4f8cc6e58231865fb9e5abf22f4f6264b64c0b8aa",
+      "code_blocks": []
+    },
+    {
+      "anchor": "procedures",
+      "en_sha256": "2d12cbd26363bb00e1cda174377a6292a838ab87640559b282becc5e234835af",
+      "zh_sha256": "fb01c7cdfbfc262a3cb2a1624576355d2e5c368da23c2fe562f5a3fa09a0962e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "related-topics",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "2ed3702e926270c63fe0f7ef021bf40e36c431cc81b4401843bc3386259b707d",
+      "code_blocks": []
+    }
+  ]
+}
