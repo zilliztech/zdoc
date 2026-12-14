@@ -1,28 +1,27 @@
 ---
 title: "支払いの失敗と組織の復旧 | Cloud"
 slug: /failed-payments-organization-recovery
-sidebar_label: "支払いの失敗と組織の復旧"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "支払いの失敗は、組織の請求ステータスや有料の Zilliz Cloud 機能へのアクセスに影響を及ぼす可能性があります。このガイドでは、支払いが失敗する一般的な原因、支払いを完了できない場合に何が起こるか、および組織を復旧する方法について説明します。 | Cloud"
+description: "支払いの失敗は、組織の請求ステータスや有料の Zilliz Cloud 機能へのアクセスに影響を及ぼす可能性があります。このガイドでは、支払いが失敗する一般的な原因、支払いを完了できない場合に発生する事象、組織を復旧する方法について説明します。 | Cloud"
 type: origin
-token: JYXswRlj9i5KE5kJ2U0cdaM5nBh
-sidebar_position: 8
 displayed_sidebar: default
+token: cloud-failed-payments-organization-recovery
+sidebar_label: "支払いの失敗と組織の復旧"
+sidebar_position: 8
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/failed-payments-organization-recovery/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 支払いの失敗と組織の復旧
 
-支払いの失敗は、組織の請求ステータスや有料の Zilliz Cloud 機能へのアクセスに影響を及ぼす可能性があります。このガイドでは、支払いが失敗する一般的な原因、支払いを完了できない場合に何が起こるか、および組織を復旧する方法について説明します。
+支払いの失敗は、組織の請求ステータスや有料の Zilliz Cloud 機能へのアクセスに影響を及ぼす可能性があります。このガイドでは、支払いが失敗する一般的な原因、支払いを完了できない場合に発生する事象、組織を復旧する方法について説明します。
 
 <Admonition type="info" title="Note">
 
@@ -36,21 +35,21 @@ import Procedures from '@site/src/components/Procedures';
 
 - 保存されているクレジットカードの有効期限が切れています。
 
-- クレジットカードがカード発行会社によって拒否されます。
+- クレジットカードがカード発行会社によって利用を拒否されています。
 
 - Advance Pay の残高が不足しています。
 
 - クレジットを使い切っているか、有効期限が切れています。
 
-- Marketplace のパブリックオファーのサブスクリプションが失効しているか、キャンセルされているか、Zilliz Cloud 組織にリンクされていません。
+- Marketplace のパブリックオファーサブスクリプションが期限切れになっているか、キャンセルされているか、Zilliz Cloud 組織にリンクされていません。
 
-- Marketplace のプライベートオファーのサブスクリプションが失効しており、更新されていません。
+- Marketplace のプライベートオファーサブスクリプションが期限切れになり、更新されていません。
 
-- Marketplace の無料トライアルのサブスクリプションが失効しており、Zilliz Cloud に他の支払い方法が登録されていません。
+- Marketplace の無料トライアルサブスクリプションが期限切れになり、Zilliz Cloud に他の支払い方法が用意されていません。
 
 ## クレジットカードの中間請求\{#credit-card-interim-charges}
 
-Zilliz Cloud SaaS の請求書は毎月発行されます。ただし、支払い方法として初めてクレジットカードを追加する新規組織の場合、Zilliz Cloud は月次請求書が発行される前に中間請求を行うことがあります。
+Zilliz Cloud SaaS の請求書は毎月発行されます。ただし、支払い方法として初めてクレジットカードを追加する新規組織では、Zilliz Cloud が月次請求書の発行前に中間請求を実施する場合があります。
 
 中間請求は、累積使用量が &#36;100 や &#36;1,000 などの特定の請求閾値に初めて達したときに発生します。これらの閾値での中間請求が正常に完了すると、その後の請求は通常の月次請求サイクルに従います。
 
@@ -60,17 +59,17 @@ Zilliz Cloud SaaS の請求書は毎月発行されます。ただし、支払�
 
 ## サービスへの影響\{#service-impact}
 
-Zilliz Cloud が支払いを回収できず、有効なクレジットや Advance Pay 残高もない場合、組織には未払いの請求書が発生し、凍結されます。
+Zilliz Cloud が支払いを回収できず、有効なクレジットや Advance Pay 残高もない場合、組織に未払いの請求書が発生し、組織は凍結されます。
 
 組織が凍結されると、次のようになります。
 
-- Zilliz Cloud はメール通知を送信し、未払いの請求書を支払うための 15 日間の猶予期間を設けます。猶予期間を過ぎても請求書が未払いのままの場合、データとリソースはごみ箱に移動されます。
+- Zilliz Cloud からメール通知が送信され、未払いの請求書を支払うための 15 日間の猶予期間が設けられます。猶予期間を過ぎても請求書が未払いのままの場合、データとリソースはごみ箱に移動されます。
 
-- 実行中のサービスや高度な機能が制限される場合があります。
+- 実行中のサービスおよび高度な機能が制限される場合があります。
 
 - 新しい有料リソースを作成できません。
 
-- 影響を受けた Zilliz Cloud リソースに依存するアプリケーションが中断される可能性があります。
+- 影響を受ける Zilliz Cloud リソースに依存するアプリケーションが中断される可能性があります。
 
 - バックアップは、組織が凍結されてから 60 日後に自動的に削除されます。
 
@@ -96,11 +95,11 @@ Zilliz Cloud が支払いを回収できず、有効なクレジットや Advanc
 
 1. Zilliz Cloud コンソールに移動します。
 
-1. 対象の組織を開きます。
+1. 組織を開きます。
 
 1. **Billing** に移動します。
 
-1. クレジットカードを[変更](./subscribe-by-adding-credit-card#replace-a-credit-card)します。
+1. クレジットカードを[交換](./subscribe-by-adding-credit-card#replace-a-credit-card)します。
 
 1. 支払いを[再試行](./manage-invoice#pay-invoice)します。それでも未払いの請求書を支払えない場合は、[Zilliz Support](http://support.zilliz.com) にお問い合わせください。
 
@@ -118,17 +117,17 @@ Zilliz Cloud が支払いを回収できず、有効なクレジットや Advanc
 
 </Procedures>
 
-### Marketplace のサブスクリプションが失効またはキャンセルされた場合\{#if-your-marketplace-subscription-expired-or-was-canceled}
+### Marketplace のサブスクリプションが期限切れまたはキャンセルされた場合\{#if-your-marketplace-subscription-expired-or-was-canceled}
 
 <Procedures>
 
 1. Marketplace のサブスクリプションを確認します。
 
-    1. Marketplace の **無料トライアル** サブスクリプションが失効している場合は、有料サブスクリプションに[アップグレード](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription)します。
+    1. Marketplace の **無料トライアル** サブスクリプションが期限切れになっている場合は、有料サブスクリプションに[アップグレード](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription)します。
 
-    1. Marketplace の **パブリックオファー** サブスクリプションがキャンセルされている場合は、再度[サブスクライブ](./subscribe-on-aws-marketplace)するか、[別の支払い方法に切り替え](./update-payment-method)ます。
+    1. Marketplace の **パブリックオファー** サブスクリプションがキャンセルされている場合は、再度[サブスクライブ](./subscribe-on-aws-marketplace)するか、[別の支払い方法への切り替え](./update-payment-method)を行います。
 
-    1. Marketplace の **プライベートオファー** サブスクリプションが失効している場合は、プライベートオファーを[更新](./subscribe-on-aws-marketplace-private-offer#renew-your-private-offer)するか、担当のアカウントエグゼクティブにお問い合わせください。
+    1. Marketplace の **プライベートオファー** サブスクリプションが期限切れになっている場合は、プライベートオファーを[更新](./subscribe-on-aws-marketplace-private-offer#renew-your-private-offer)するか、担当のアカウントエグゼクティブにお問い合わせください。
 
 1. Billing ページの **Payment Method** セクションで、更新後のサブスクリプションを確認します。
 
@@ -140,7 +139,7 @@ Zilliz Cloud が支払いを回収できず、有効なクレジットや Advanc
 
 組織の凍結が解除されても、ごみ箱に移動されたデータとリソースは自動的に復元されません。
 
-これらを復旧するには、[ごみ箱](./use-recycle-bin) に移動し、必要なデータとリソースを手動で復元してください。
+これらを復旧するには、[ごみ箱](./use-recycle-bin) にアクセスし、必要なデータとリソースを手動で復元してください。
 
 復元後、アプリケーションが復旧したリソースに想定どおりにアクセスできることを確認してください。
 
@@ -154,10 +153,10 @@ Zilliz Cloud が支払いを回収できず、有効なクレジットや Advanc
 
 - 残高がなくなる前に [Advance Pay](./advance-pay) に資金を追加します。
 
-- Marketplace の[プライベートオファー](./subscribe-on-aws-marketplace-private-offer)は有効期限が切れる前に更新します。
+- Marketplace の[プライベートオファー](./subscribe-on-aws-marketplace-private-offer)は、有効期限が切れる前に更新します。
 
 - 使用量、クレジット、カードの有効性、Advance Pay 残高について[請求アラートを設定](./monitor-billing-alerts)します。
 
 - [Marketplace サブスクリプション](./marketplace-subscription)が正しい Zilliz Cloud 組織にリンクされていることを確認します。
 
-- 組織で初めてクレジットカードを追加した場合は、累積使用量が請求閾値に初めて達したときの中間請求に備えて、カードに利用可能な残高が十分にあることを確認してください。
+- 組織で最近初めてクレジットカードを追加した場合は、累積使用量が初めて請求閾値に達したときの中間請求に備えて、カードに十分な利用可能残高があることを確認してください。

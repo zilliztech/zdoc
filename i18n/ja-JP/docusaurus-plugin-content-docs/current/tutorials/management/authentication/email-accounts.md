@@ -1,23 +1,22 @@
 ---
 title: "メールアカウント | Cloud"
 slug: /email-accounts
-sidebar_label: "メールアカウント"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud でアカウントを登録すると、アカウント情報の管理、ログイン方法の切り替え、Google または GitHub アカウントとの連携解除ができます。 | Cloud"
 type: origin
-token: GMdhwQQCRi2QaLkimNOcc3qNnbh
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-email-accounts
+sidebar_label: "メールアカウント"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/email-accounts/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # メールアカウント
@@ -26,9 +25,9 @@ Zilliz Cloud でアカウントを登録すると、アカウント情報の管�
 
 ## コンソールセッション\{#console-session}
 
-Zilliz Cloud コンソールにサインインすると、コンソールを使い続けている限り、ログインセッションは有効なまま維持されます。6 時間操作がない場合、セッションは期限切れとなり、再度サインインする必要があります。
+Zilliz Cloud コンソールにサインインすると、コンソールの使用を続けている間は、ログインセッションが有効なまま維持されます。6 時間操作がない場合、セッションは期限切れとなり、再度サインインする必要があります。
 
-この非アクティブタイムアウトは、Zilliz Cloud コンソールのセッションに適用されます。API キー、クラスターの認証情報、既存の Zilliz Cloud クラスターへの接続には影響しません。
+この非アクティブタイムアウトは、Zilliz Cloud コンソールのセッションに適用されます。API キー、クラスターの認証情報、Zilliz Cloud クラスターへの既存の接続には影響しません。
 
 ## プロフィール情報を変更する\{#modify-your-profile-information}
 
@@ -94,7 +93,7 @@ Zilliz Cloud コンソールにサインインすると、コンソールを使�
 
     - 数字（0–9）
 
-    - 特殊文字（例: !@#&#36;%^&&ast;）
+    - 特殊文字（例：!@#&#36;%^&&ast;）
 
 1. **Reset** をクリックして、新しいパスワードを保存します。
 
@@ -106,11 +105,11 @@ Zilliz Cloud コンソールにサインインすると、コンソールを使�
 
 ## ログイン方法を切り替える\{#switch-login-method}
 
-初回登録時と同じログイン方法を維持する必要がありますが、ログイン方法を切り替える必要がある場合、Zilliz Cloud は柔軟性を提供します。
+初回登録時と同じログイン方法を維持する必要がありますが、ログイン方法を切り替える場合は、Zilliz Cloud が柔軟に対応します。
 
 <Admonition type="info" title="Notes">
 
-組織のユーザーの場合は、ID プロバイダー（IdP）の Okta を使用してシングルサインオン（SSO）を設定できます。これにより、組織のユーザーは Okta で認証した後、別途 Zilliz Cloud アカウントを作成することなく、業務用メールアドレスを使用してシームレスに Zilliz Cloud にアクセスできます。詳細については、[Okta を使用したシングルサインオン](./single-sign-on-with-okta) を参照してください。
+組織のユーザーは、ID プロバイダー（IdP）である Okta を使用してシングルサインオン（SSO）を設定できます。これにより、組織のユーザーは Okta で認証した後、別途 Zilliz Cloud アカウントを作成することなく、業務用メールアドレスを使用してシームレスに Zilliz Cloud にアクセスできます。詳細については、[Okta を使用したシングルサインオン](./single-sign-on-with-okta) を参照してください。
 
 </Admonition>
 
@@ -176,7 +175,7 @@ Zilliz Cloud アカウントをサードパーティアカウントに連携し�
 
 <Admonition type="warning" title="Warning">
 
-アカウントを閉鎖すると、そのアカウントを使用して Zilliz Cloud にログインできなくなります。気が変わってアカウントを再開する必要がある場合は、[Zilliz Cloud サポートポータル](https://support.zilliz.com/hc/en-us) からサポートチケットを作成してください。30 日後、このアカウント内のすべてのデータは削除されます。
+アカウントを閉鎖すると、そのアカウントを使用して Zilliz Cloud にログインできなくなります。気が変わってアカウントを再開する必要がある場合は、[Zilliz Cloud サポートポータル](https://support.zilliz.com/hc/en-us) でサポートチケットを作成してください。30 日後、このアカウント内のすべてのデータは削除されます。
 
 </Admonition>
 
@@ -184,9 +183,9 @@ Zilliz Cloud アカウントをサードパーティアカウントに連携し�
 
 続行する前に、以下の条件を満たしていることを確認してください。
 
-- クラスターがあるプロジェクトで唯一のプロジェクト管理者である場合は、[プロジェクトのクラスターを削除](./manage-cluster)してください。
+- クラスターがあるプロジェクトで唯一のプロジェクト管理者である場合は、[プロジェクトのクラスターを削除](./manage-cluster)すること。
 
-- 唯一の組織オーナーである場合は、組織を削除してください。
+- 唯一の組織オーナーである場合は、組織を削除すること。
 
 ### 手順\{#procedures}
 

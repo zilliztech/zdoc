@@ -1,44 +1,43 @@
 ---
 title: "API キー | Cloud"
 slug: /manage-api-keys
-sidebar_label: "API キー"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "API キーは、Zilliz Cloud にリクエストを行うユーザーとアプリケーションを認証します。このガイドでは、使用可能なキーの種類とその管理方法について説明します。 | Cloud"
+description: "API キーは、Zilliz Cloud に対してリクエストを行うユーザーとアプリケーションを認証します。このガイドでは、利用可能なキーの種類とその管理方法について説明します。 | Cloud"
 type: origin
-token: BUzzwfdtgi026ykbQarcLD0CnrY
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manage-api-keys
+sidebar_label: "API キー"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-api-keys/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # API キー
 
-API キーは、Zilliz Cloud にリクエストを行うユーザーとアプリケーションを認証します。このガイドでは、使用可能なキーの種類とその管理方法について説明します。
+API キーは、Zilliz Cloud に対してリクエストを行うユーザーとアプリケーションを認証します。このガイドでは、利用可能なキーの種類とその管理方法について説明します。
 
 ## 概要\{#overview}
 
 個人用 API キーは個々のユーザーを表し、そのユーザーのアクセス権を継承します。
 
-サービスアカウント API キーは、アプリケーションをそのサービスアカウントとして認証します。サービスアカウントのロールによって権限が決まり、そのアカウントのすべてのキーが同じ権限を共有します。
+サービスアカウント API キーは、アプリケーションをそのサービスアカウントとして認証します。サービスアカウントのロールが権限を決定し、アカウント配下のすべてのキーはそれらの権限を共有します。
 
 アプリケーションと自動化されたワークロードには、サービスアカウント API キーを使用してください。詳細については、[サービスアカウントの管理](./manage-service-accounts) を参照してください。
 
-## サービスアカウント API キーを管理する\{#manage-service-account-api-keys}
+## サービスアカウント API キーの管理\{#manage-service-account-api-keys}
 
 サービスアカウント API キーは、関連付けられたサービスアカウントとして認証します。キーを作成する前に、[サービスアカウントを作成](./manage-service-accounts#create-a-service-account) し、必要なロールを付与してください。
 
-### API キーを作成する\{#create-an-api-key}
+### API キーの作成\{#create-an-api-key}
 
-各 API キーは 1 つのサービスアカウントに属します。キーシークレットは表示されたときに保存してください。後から取得することはできません。
+各 API キーはサービスアカウントに属します。キーのシークレットは表示されたときに保存してください。後から取得することはできません。
 
 <Procedures>
 
@@ -46,7 +45,7 @@ API キーは、Zilliz Cloud にリクエストを行うユーザーとアプリ
 
 1. **Access Control** をクリックし、**Service Account** タブに切り替えます。
 
-1. サービスアカウントを探し、**Actions** の **...** をクリックします。その後、**Manage API Keys** を選択します。
+1. サービスアカウントを見つけ、**Actions** の **...** をクリックし、**Manage API Keys** を選択します。
 
     ![YdetwTqS9hX51Jblueicub4Nntb](https://zdoc-images.s3.us-west-2.amazonaws.com/YdetwTqS9hX51Jblueicub4Nntb.png)
 
@@ -54,21 +53,21 @@ API キーは、Zilliz Cloud にリクエストを行うユーザーとアプリ
 
     ![Rbkxwgqxkhacx3bKrUdc5sMxnyd](https://zdoc-images.s3.us-west-2.amazonaws.com/Rbkxwgqxkhacx3bKrUdc5sMxnyd.png)
 
-1. キーをコピーまたはダウンロードし、安全な場所に保管します。
+1. キーをコピーまたはダウンロードし、安全に保管します。
 
     ![GtvKbGwfuoM9L1xrULacdb5Pn6d](https://zdoc-images.s3.us-west-2.amazonaws.com/gtvkbgwfuom9l1xrulacdb5pn6d.png "GtvKbGwfuoM9L1xrULacdb5Pn6d")
 
 </Procedures>
 
-### API キーの詳細を表示する\{#view-api-key-details}
+### API キーの詳細表示\{#view-api-key-details}
 
 ![Xv9ywvdrKh8mFEbKErucJYyvnwh](https://zdoc-images.s3.us-west-2.amazonaws.com/Xv9ywvdrKh8mFEbKErucJYyvnwh.png)
 
 <Procedures>
 
-1. **Service Account** タブで、対象のサービスアカウントを探します。
+1. **Service Account** タブで、対象のサービスアカウントを見つけます。
 
-1. **API Keys** 列の数値をクリックして、その API キーの一覧を開きます。
+1. **API Keys** 列の数値をクリックして、その API キー一覧を開きます。
 
 1. 利用可能なキーの詳細とステータスを確認します。
 
@@ -78,31 +77,31 @@ API キーは、Zilliz Cloud にリクエストを行うユーザーとアプリ
 
 <Admonition type="info" title="Note">
 
-キーシークレットは作成時にのみ表示され、一覧から取得することはできません。
+キーのシークレットは作成時にのみ表示され、一覧から取得することはできません。
 
 </Admonition>
 
-### API キーをローテーションする\{#rotate-an-api-key}
+### API キーのローテーション\{#rotate-an-api-key}
 
-アプリケーションを中断なく切り替えられるよう、現在のキーを削除する前に代替のキーを作成します。
+現在のキーを削除する前に代替キーを作成し、アプリケーションが中断なく切り替えられるようにします。
 
 <Procedures>
 
 1. 同じサービスアカウントで新しい API キーを作成し、そのシークレットを保存します。
 
-1. 現在のキーを使用しているアプリケーションを更新して、新しいキーを使用するようにします。
+1. 現在のキーを使用しているアプリケーションを、新しいキーを使用するように更新します。
 
-1. アプリケーションが新しいキーで動作することを確認します。
+1. 新しいキーでアプリケーションが動作することを確認します。
 
-1. 依存するすべてのアプリケーションを切り替えた後、古いキーを削除します。
+1. 依存するアプリケーションがすべて切り替わった後に、古いキーを削除します。
 
 </Procedures>
 
-どちらのキーも、有効な間はサービスアカウントの権限を使用します。古いキーを削除すると、そのキーを引き続き使用しているアプリケーションでは無効になります。
+両方のキーは、有効な間はサービスアカウントの権限を使用します。古いキーを削除すると、そのキーを引き続き使用しているアプリケーションではキーが無効になります。
 
-### API キーを削除する\{#delete-an-api-key}
+### API キーの削除\{#delete-an-api-key}
 
-キーを削除する前に、そのキーに依存しているアプリケーションがないことを確認してください。
+キーを削除する前に、そのキーに依存するアプリケーションが残っていないことを確認してください。
 
 <Procedures>
 
@@ -110,7 +109,7 @@ API キーは、Zilliz Cloud にリクエストを行うユーザーとアプリ
 
     ![SdQfwvvuNhoInbb5CDMczWBgn2e](https://zdoc-images.s3.us-west-2.amazonaws.com/SdQfwvvuNhoInbb5CDMczWBgn2e.png)
 
-1. キーを探し、削除操作を選択します。
+1. キーを見つけ、削除操作を選択します。
 
     ![MXsZbkVdAoODGWxfAM8cyCHpn4b](https://zdoc-images.s3.us-west-2.amazonaws.com/mxszbkvdaoodgwxfam8cychpn4b.png "MXsZbkVdAoODGWxfAM8cyCHpn4b")
 
@@ -124,15 +123,15 @@ API キーは、Zilliz Cloud にリクエストを行うユーザーとアプリ
 
 </Admonition>
 
-## 個人用 API キーを管理する\{#manage-your-personal-api-key}
+## 個人用 API キーの管理\{#manage-your-personal-api-key}
 
-個人用 API キーはユーザーアカウントに関連付けられ、そのアクセス権を継承します。
+個人用 API キーはユーザーアカウントに紐付けられ、ユーザーのアクセス権を継承します。
 
-新しいユーザーは必要に応じて作成できます。自動的には作成されません。
+新規ユーザーは必要に応じて作成できます。自動的には作成されません。
 
-本番環境のアプリケーションには、サービスアカウント API キーを使用してください。
+本番アプリケーションには、サービスアカウント API キーを使用してください。
 
-### 個人用 API キーを作成する\{#create-a-personal-api-key}
+### 個人用 API キーの作成\{#create-a-personal-api-key}
 
 ![CRvKbFbkWogcMIx9V7icJmxsnmc](https://zdoc-images.s3.us-west-2.amazonaws.com/crvkbfbkwogcmix9v7icjmxsnmc.png "CRvKbFbkWogcMIx9V7icJmxsnmc")
 
@@ -148,7 +147,7 @@ API キーは、Zilliz Cloud にリクエストを行うユーザーとアプリ
 
 </Procedures>
 
-### 個人用 API キーの詳細を表示する\{#view-personal-api-key-details}
+### 個人用 API キーの詳細表示\{#view-personal-api-key-details}
 
 個人用キーの設定を開き、利用可能なメタデータを確認します。
 
@@ -166,9 +165,9 @@ API キーは、Zilliz Cloud にリクエストを行うユーザーとアプリ
 
 </Procedures>
 
-### 個人用 API キーをリセットする\{#reset-a-personal-api-key}
+### 個人用 API キーのリセット\{#reset-a-personal-api-key}
 
-置き換えが必要な場合は、個人用キーの設定でリセット操作を使用します。古いキーを使用しているツールやアプリケーションをすべて更新してください。
+交換用のキーが必要な場合は、個人用キーの設定でリセット操作を使用します。古いキーを使用しているすべてのツールまたはアプリケーションを更新してください。
 
 <Procedures>
 
@@ -190,20 +189,20 @@ API キーは、Zilliz Cloud にリクエストを行うユーザーとアプリ
 
 ## 既存のカスタマイズされた API キー\{#existing-customized-api-keys}
 
-既存のカスタマイズされた API キーはサービスアカウントに移行されます。既存のキーは、関連付けられたサービスアカウントとして引き続き認証され、そのアカウントが対応するアクセス権を持ちます。
+既存のカスタマイズされた API キーはサービスアカウントに移行されます。既存のキーは、関連付けられたサービスアカウントとして引き続き認証し、そのアカウントが対応するアクセス権を持ちます。
 
-一部のレガシーな組織ロールとプロジェクトロールの組み合わせは、新しいインターフェースで編集できない場合があります。エントリを編集できない場合は、そのアクセス権を確認し、コンソールのガイダンスに従って代替のサービスアカウントを作成してください。
+一部のレガシーな組織およびプロジェクトのロールの組み合わせは、新しいインターフェースで編集できない場合があります。エントリを編集できない場合は、そのアクセス権を確認し、コンソールのガイダンスに従って代替のサービスアカウントを作成してください。
 
 ## FAQ\{#faq}
 
-### キーシークレットを後から取得できますか？\{#can-i-retrieve-a-key-secret-later}
+### キーのシークレットを後から取得できますか？\{#can-i-retrieve-a-key-secret-later}
 
-いいえ。シークレットは最初に表示されたときに保存してください。サービスアカウントキーを紛失した場合は、代替のキーを作成し、依存するアプリケーションを更新して、古いキーを削除します。
+いいえ。シークレットは最初に表示されたときに保存してください。サービスアカウントのキーを紛失した場合は、代替キーを作成し、依存するアプリケーションを更新して、古いキーを削除してください。
 
 ### サービスアカウントのロールが変更されるとどうなりますか？\{#what-happens-when-a-service-accounts-roles-change}
 
-有効なキーは同じアカウントとして認証され、更新されたアクセス権を使用します。権限を変更する前に、そのアカウントを使用しているすべてのワークロードを確認してください。
+有効なキーは同じアカウントとして認証を行い、更新されたアクセス権を使用します。権限を変更する前に、そのアカウントを使用しているすべてのワークロードを確認してください。
 
 ### 個人用 API キーを本番環境で使用できますか？\{#can-i-use-my-personal-api-key-in-production}
 
-本番環境のアプリケーションには、サービスアカウント API キーを使用してください。個人用キーは個人に関連付けられているため、そのユーザーが組織を離れるとアクセスできなくなる可能性があります。
+本番アプリケーションには、サービスアカウント API キーを使用してください。個人用キーは個人に紐付けられており、そのユーザーが組織を離れるとアクセス権を失う可能性があります。

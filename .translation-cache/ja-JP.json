@@ -2831,9 +2831,9 @@
       "translatedAt": "2026-12-07T17:53:14.034Z"
     },
     "content/en/guides/tutorials/management/access-control/privilege-reference/platform-privileges.md": {
-      "sourceHash": "7d2fcaa2e78668ad7a937d6ad9ed182ee63345178849c0cbd49babf54d7186d0",
+      "sourceHash": "d2d3c4eb2b803f2e3f360ec50fab2c2d655543a95e75dcc70467dd2f85f75fcf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-control/privilege-reference/platform-privileges.md",
-      "translatedAt": "2026-12-07T13:05:11.665Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/access-logs/access-log-overview.md": {
       "sourceHash": "583d82134e9b4272a828ab6145dbfa2d3477db4cc0324eec77f9cea2acbfaea8",
@@ -2856,9 +2856,9 @@
       "translatedAt": "2026-11-18T13:09:46.230Z"
     },
     "content/en/guides/tutorials/management/auditing/audit-logs.md": {
-      "sourceHash": "4eb43303a64f78ac54b0a3eb27dc710297de9a99ce57d7386d7aebda3ebdfaf7",
+      "sourceHash": "46f896d7043d02433d2fcbe17770a29c2b59e2e2fdb28585b256bf3551d6e8c4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/auditing/audit-logs.md",
-      "translatedAt": "2026-12-09T13:17:07.701Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/auditing/view-activities.md": {
       "sourceHash": "7a35c2e22f816b62e50e5b9de5ab7075f7257fae3fe12b3226a3b420248c3a8f",
@@ -2866,39 +2866,39 @@
       "translatedAt": "2026-12-09T13:17:07.701Z"
     },
     "content/en/guides/tutorials/management/authentication/cluster-credentials.md": {
-      "sourceHash": "ca28ad2a28e7724cbd3b7636a3f3f8e9024c77273d055943ba05238fb8a3928b",
+      "sourceHash": "76ee40cb8b884bc672aa5c6566b6f7a8888861ac184c52d3a7be68a401c66cf1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/cluster-credentials.md",
-      "translatedAt": "2026-11-10T13:30:20.760Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/authentication/email-accounts.md": {
-      "sourceHash": "3ecdfbb6003419d40905be10fd80247ea6b01144c3af031e398ab4722e14e08a",
+      "sourceHash": "3ebdb0bdd7e02a9a8d62c704716e1bea5b17d5f6252763b2550d3885d07afcea",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/email-accounts.md",
-      "translatedAt": "2026-11-10T13:30:20.760Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/authentication/manage-api-keys.md": {
-      "sourceHash": "ad009d718b01c4273661d9588993e73ea82b7659221267f6e2789f2035aa7a19",
+      "sourceHash": "f3383e0fe272abbc605811b27f0f7c5a169077edd7c165d738546b8ec6a270d6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/manage-api-keys.md",
-      "translatedAt": "2026-12-07T13:05:11.665Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/authentication/multi-factor-auth.md": {
-      "sourceHash": "3629c8a167fabfd88361baf8bd7e7af8ffe22c30fb14695682a71693fadb0cdf",
+      "sourceHash": "84d99427bc8706504e9d119f15899e0b13d32b02750f64abd6706abfdbb11593",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/authentication/multi-factor-auth.md",
-      "translatedAt": "2026-12-03T04:52:48.226Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md": {
-      "sourceHash": "aaff6006cf6f2d6fc38595567da3d63ad495a51070d3beba118b10ffd4eab2e2",
+      "sourceHash": "e652380e94b6dafa886d7ea0aa2c8f046039e017d98a3fc0475ff53b048e55c0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/backup-to-other-regions.md",
-      "translatedAt": "2026-12-03T04:52:48.226Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/create-backup.md": {
-      "sourceHash": "6c3b00ebcfc84f4f1e19ed04dcf5eda00836fe3c4b28f92a1a98392bacf166b9",
+      "sourceHash": "f52e825bc476260340444410e9cf5105c6b15f04d39586b92ea3099244f13f95",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/create-backup.md",
-      "translatedAt": "2026-11-09T13:53:59.156Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/export-backup-files.md": {
-      "sourceHash": "4667376a91ecf51be767dd13a7cb223a5faf4faf0c0b12dd532fd1e0b42e446c",
+      "sourceHash": "d3b2cd5c99278334ddc786a9711c628345435bdaf9610cb0617bf09a47614619",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/export-backup-files.md",
-      "translatedAt": "2026-09-19T14:19:41.492Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/manage-backup-files.md": {
       "sourceHash": "5ff7478d6eeaa738515d53ddbb148f2bf0f29abc89ad37fd61d1d4db19577b8a",
@@ -2906,34 +2906,34 @@
       "translatedAt": "2026-11-10T13:30:20.760Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "29d368fa65514a02e5564cceb60f0d125c089f529be7484afd8c6d5a03eaa446",
+      "sourceHash": "bf42340cc638ca8483bd6ad2cd6e477e7fc416fe650392322b72a43ea49de932",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-12-10T14:56:28.297Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
-      "sourceHash": "7ba4ce9c7a6214add749d8cbe0748fb7acd3c9c353f523ed2778761e42ab94e7",
+      "sourceHash": "3c7cd3816b22cc354e743cc496cca94ef245a505804d37b00af67dce5994752b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "translatedAt": "2026-12-03T04:52:48.226Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md": {
-      "sourceHash": "875eb71210c933359f93b4765fe4520c7d8e78c9e9e2474f7dc7e2691dbafec8",
+      "sourceHash": "6070b4b802d8c2a9023648fe488667b142c9fb5c144f27c5ac69786bd56bab73",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/failed-payments-organization-recovery.md",
-      "translatedAt": "2026-09-19T14:19:41.492Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/billing-management/manage-invoice.md": {
-      "sourceHash": "021ea8ed493f6f1e6e010e71d5317e3efca79b08e2877f44bf822c39675ccea3",
+      "sourceHash": "03033a60751dddec0d8a036ed30f605652b823c42198781bc878b153dbcda1f6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/manage-invoice.md",
-      "translatedAt": "2026-11-10T13:30:20.760Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/billing-management/monitor-billing-alerts.md": {
-      "sourceHash": "69b595798f50d8c6acfa8dbcbefff0f86bfda664efee610cef9071ca2e3b332b",
+      "sourceHash": "3c1f3042a94b26a7489138a536bc26f5cf705164ce41130568ab4df85d1b9c4c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/monitor-billing-alerts.md",
-      "translatedAt": "2026-12-09T13:17:07.701Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/billing-management/payment-billing.md": {
-      "sourceHash": "e1b7c733c29ac92ea39f6f0f0525c723a8f3df7614d57175277d3fbf5dcd4fbd",
+      "sourceHash": "978f124529ba9d6654f68b21b02676d5ec2a1f09b0b15eb79febd64c62432dee",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/payment-billing.md",
-      "translatedAt": "2026-09-19T14:19:41.492Z"
+      "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace.md": {
       "sourceHash": "065ba665f696adc2550d8728e705005f4f21923ba15e2169851f3918f11a0332",

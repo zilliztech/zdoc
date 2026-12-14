@@ -24,51 +24,51 @@ Zilliz Cloud コンソールを使用して、バックアップファイルを�
 
 <Admonition type="info" title="Notes">
 
-This feature is in **Private Preview** for **Dedicated** クラスター in **Enterprise** projects. To enable this feature or learn about the associated costs, contact [Zilliz Cloud support](https://support.zilliz.com/hc/en-us).
+この機能は、**Enterprise** プロジェクトの **Dedicated** クラスター向けの **Private Preview** です。この機能を有効にする方法、または関連するコストについては、[Zilliz Cloud サポート](https://support.zilliz.com/hc/en-us) にお問い合わせください。
 
 </Admonition>
 
-## 始める前に\{#before-you-start}
+## 事前準備\{#before-you-start}
 
-- Zilliz Cloud をオブジェクトストレージと統合済みであること。詳細な手順については、[AWS S3 との統合](./integrate-with-aws-s3)、[Azure Blob Storage との統合](./integrate-with-azure-blob-storage)、または [Google Cloud Storage との統合](./integrate-with-gcp)を参照してください。
+- Zilliz Cloud をオブジェクトストレージと連携済みであること。詳細な手順については、[AWS S3 との連携](./integrate-with-aws-s3)、[Azure Blob Storage との連携](./integrate-with-azure-blob-storage)、または [Google Cloud Storage との連携](./integrate-with-gcp) を参照してください。
 
 - プロジェクトに対する **Organization Owner** または **Project Admin** のアクセス権限を持っていること。必要な権限がない場合は、Zilliz Cloud 管理者にお問い合わせください。
 
 ## 手順\{#procedure}
 
-Zilliz Cloud からのバックアップファイルのエクスポートは、Zilliz Cloud コンソールまたは RESTful API のいずれかを使用して行えます。 
+Zilliz Cloud コンソールまたは RESTful API のいずれかを使用して、Zilliz Cloud からバックアップファイルをエクスポートできます。
 
-### Zilliz Cloud コンソールでエクスポートする\{#export-via-zilliz-cloud-console}
+### Zilliz Cloud コンソールを使用したエクスポート\{#export-via-zilliz-cloud-console}
 
-1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login)にログインします。
+1. [Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインします。
 
 1. 左側のナビゲーションペインで **Backups** を選択します。
 
-1. 表示されたページで対象のバックアップファイルを見つけ、**Actions** 列の **...** をクリックしてから **Export** を選択します。
+1. 表示されたページで対象のバックアップファイルを見つけ、**Actions** 列の **...** をクリックしてから、**Export** を選択します。
 
     <Admonition type="info" title="Notes">
 
-    エクスポートできるのは、ステータスが **Available** のバックアップファイルのみです。
+    エクスポートできるのは、**Available** 状態のバックアップファイルのみです。
 
     </Admonition>
 
 1. **Export Backup File** ダイアログボックスで、バックアップ設定を構成します。
 
-    - **Cloud Region of クラスター in Backup File**: Displays the cloud region where the backup file was created.
+    - **Cloud Region of クラスター in Backup File**: バックアップファイルが作成されたクラウドリージョンが表示されます。
 
-    - **Integration**: Zilliz Cloud と統合されているオブジェクトストレージプロバイダーを選択します。
+    - **Integration**: Zilliz Cloud と連携しているオブジェクトストレージプロバイダーを選択します。
 
-    - **Integration Configuration**: バックアップのエクスポート用に設定した特定のバケットを選択します。
+    - **Integration Configuration**: バックアップのエクスポート用に構成した特定のバケットを選択します。
 
     - **Directory**: エクスポートしたバックアップファイルを保存する、オブジェクトストレージバケット内のディレクトリパスを入力します。
 
-1. 次に、**Export** をクリックします。
+1. **Export** をクリックします。
 
-![export-backup-file](https://zdoc-images.s3.us-west-2.amazonaws.com/export-backup-file.png "export-backup-file")
+![バックアップファイルのエクスポート](https://zdoc-images.s3.us-west-2.amazonaws.com/export-backup-file.png "export-backup-file")
 
-### RESTful API によるエクスポート\{#export-through-restful-api}
+### RESTful API を使用したエクスポート\{#export-through-restful-api}
 
-[Export Backup Files](/reference/restful/export-backup-files-v2) RESTful API エンドポイントを介して Zilliz Cloud からバックアップファイルをエクスポートする前に、AWS S3 バケットのいずれかを Zilliz Cloud と統合し、その integration ID を取得する必要があります。詳細については、[integration ID を取得する](./integrate-with-aws-s3#obtain-the-integration-id)を参照してください。
+Zilliz Cloud から [Export Backup Files](/reference/restful/export-backup-files-v2) RESTful API エンドポイントを使用してバックアップファイルをエクスポートするには、まず AWS S3 バケットの 1 つを Zilliz Cloud と連携し、その連携 ID を取得する必要があります。詳細については、[連携 ID の取得](./integrate-with-aws-s3#obtain-the-integration-id) を参照してください。
 
 ```bash
 export BASE_URL="https://api.cloud.zilliz.com"
@@ -86,7 +86,7 @@ curl --request POST \
 }'
 ```
 
-上記のリクエストに対するレスポンスは、次のような Job ID になります。
+上記のリクエストのレスポンスは、次のようなジョブ ID です。
 
 ```bash
 {
@@ -101,25 +101,24 @@ curl --request POST \
 
 **Export** をクリックすると、エクスポートジョブが自動的に生成されます。
 
-1. 左側のナビゲーションペインで [Jobs](./job-center) ページに移動します。
+1. 左側のナビゲーションペインで [ジョブ](/docs/job-center) ページに移動します。
 
 1. ジョブの **Status** を監視します。
 
-    - **IN PROGRESS**: ファイルはエクスポート中です。
+    - **IN PROGRESS**: ファイルをエクスポートしています。
 
-    - **SUCCESSFUL**: バックアップファイルのエクスポートが正常に完了しました。指定した S3 バケットでアクセスできます。
+    - **SUCCESSFUL**: バックアップファイルは正常にエクスポートされました。指定した S3 バケットでアクセスできます。
 
-    - **ERROR**: ジョブは失敗しました。これは、Role ARN やバックアップファイルなど、エクスポート処理で使用されるリソースがジョブ実行中に削除された場合に発生することがあります。
+    - **ERROR**: ジョブが失敗しました。これは、Role ARN やバックアップファイルなど、エクスポート処理で使用されるリソースがジョブの実行中に削除された場合に発生することがあります。
 
-![monitor-export-job](https://zdoc-images.s3.us-west-2.amazonaws.com/monitor-export-job.png "monitor-export-job")
+![エクスポートジョブの監視](https://zdoc-images.s3.us-west-2.amazonaws.com/monitor-export-job.png "monitor-export-job")
 
 ## エクスポートジョブをキャンセルする\{#cancel-export-job}
 
-ジョブが **IN PROGRESS** ステータスのままで、続行しないことにした場合は、**Actions** 列の **Cancel** をクリックしてジョブをキャンセルできます。
+ジョブが **IN PROGRESS** 状態のままで、処理を続行しない場合は、**Actions** 列の **Cancel** をクリックしてジョブをキャンセルできます。
 
 <Admonition type="info" title="Notes">
 
 途中でキャンセルしても、すでにバケットにアップロードされたデータは削除されません。
 
 </Admonition>
-
