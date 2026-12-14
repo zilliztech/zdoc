@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "failed-payments-organization-recovery",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "failed-payments-organization-recovery",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/failed-payments-organization-recovery.json",
+    "file_sha256": "6070b4b802d8c2a9023648fe488667b142c9fb5c144f27c5ac69786bd56bab73",
+    "channels": {
+      "current_sha256": "793560b40c573f632d5eaf8292d7ef5e4fcf817007a357e9b106a977d45a4fcf",
+      "next_sha256": "793560b40c573f632d5eaf8292d7ef5e4fcf817007a357e9b106a977d45a4fcf"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "9867ffe021d0f8227b0239810e039ad5be2445584f8c14496352999810a1fefc",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:57.679Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "734bdb8be471ef0996713d57e2127be42cae53cb0b93105e9a2a79e496f6678b",
+      "zh_sha256": "85812af7b02981990a343d3bcf841f99f82893765306126c0fcd2a13d8e1fcef",
+      "code_blocks": []
+    },
+    {
+      "anchor": "common-causes-for-failed-payments",
+      "en_sha256": "cb299e175efa2d00a26d9b75442d04e05a74563c1281a44cfcf7fade2148a982",
+      "zh_sha256": "d1db37a9b70e2c62acd5d41345201308f285ef5654345aacf71168e0ba26b5c2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "service-impact",
+      "en_sha256": "279f2fc326fc0ca37ac6f59f5a117407569e504288fbd4337166f7e1e320f1f7",
+      "zh_sha256": "956a95c993ddd0da9da7510e1f2de2e7685225b0fd00921c64299c521df0e3a3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "recover-your-organization",
+      "en_sha256": "fa145dd4abd012c0124759249670fc1f4c05206978fede838ea98f38fffdff6b",
+      "zh_sha256": "c66dbfd9684ecdd64007f742096f77d092c88a457010e1f9d4aa142e01c3d72d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "if-credits-expired-or-ran-out",
+      "en_sha256": "9d4d5a5aabd016040d42245de74fdde47a6ceb27c9de652dd11462232cf5c07e",
+      "zh_sha256": "d26a36534af3304a9aff6ab4a15ae3286bb2fc9400508e2a538c3d313c121040",
+      "code_blocks": []
+    },
+    {
+      "anchor": "if-your-advance-pay-balance-is-insufficient",
+      "en_sha256": "fb8cd79ba724ec246562bfa5a1d943722787e9e2c166c9b0da24b4e80638f4ec",
+      "zh_sha256": "bbc4257ec18cf0b0f15f30febd91f4b8278568d9290a6fcb480eddc567f4fe31",
+      "code_blocks": []
+    },
+    {
+      "anchor": "if-your-marketplace-subscription-expired-or-was-canceled",
+      "en_sha256": "0278488093ffd74265a93e2fcd1e879aa669f8103f9a9ada00dedb1ff00cca00",
+      "zh_sha256": "bd633a8dd4783270bdf09b75f6ff34fbeba788ffb47ec6c0d1ff30650ae25fbd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "after-recovering-your-organization",
+      "en_sha256": "c2c764e61b52a786abb1bad5b348f567249b9b236400dd862d8c6e85873d1ccb",
+      "zh_sha256": "054282e7d1c10339716951ffa23c432171bb8fb316c42578d415756566cd2cf0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "avoid-payment-issues",
+      "en_sha256": "e0402b2042610c0c4324bd66f0b48ae7e2ed810452c033bd5d050eac0b2214cf",
+      "zh_sha256": "b6a0388d133aed6959fe9db740254c39c0a7bbc6f9a2aab4818488b40bbd7f33",
+      "code_blocks": []
+    }
+  ]
+}

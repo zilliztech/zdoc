@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "page_id": "dedicated-cluster-cost",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "dedicated-cluster-cost",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/dedicated-cluster-cost.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/dedicated-cluster-cost.json",
+    "file_sha256": "35792c19ac9fde770afffeb7c5facf2dd9ff2f50469436eb0ae0e74f507f3e82",
+    "channels": {
+      "current_sha256": "c8855763c60676619bac3bfd0aaccfa473668737b981a049f3c470d6b2e28d7c",
+      "next_sha256": "c8855763c60676619bac3bfd0aaccfa473668737b981a049f3c470d6b2e28d7c"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "f975b3ef7cbac53803b24b1d64c162ae9ca8dfd01cd3216d46933615089622f1",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:51.485Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "c432499b519a65139823bb2de9136dc02c551dca97cc759fd8ef15ad6d2afbcc",
+      "zh_sha256": "74dc81e0533cf6d35f099ae01460fd7ccb318cfe1aa73bc50401a1f6a04e3561",
+      "code_blocks": []
+    },
+    {
+      "anchor": "vector-database-cost",
+      "en_sha256": "79c76e47607341f05bbf47b8492f321813a61ca3c27318f407a41bd43045cbaf",
+      "zh_sha256": "d464d06ca2cbd9ce3a12809abded7fc7a2beab56d3a4fb159424a52dab2500e0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-calculation",
+      "en_sha256": "d041e9bb58c7e5b5f07975a751a58a04e956b6fcfcc59d487b30b150cc14ca19",
+      "zh_sha256": "469893a9b7017e77227173e8599152ac78fc13f2cdfdfe90ddd2f3794d245997",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "50ad0b0b2cf821ba281cc98f107c7788ce246eaee9fb6c6584cd27eb90c765f9"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "27f0a6cee2571ee6be2986ecd1a07bc9a08413ed8046e260523dd11a80d0fa2c"
+        }
+      ]
+    },
+    {
+      "anchor": "example",
+      "en_sha256": "053c0e6a63bb733495c107ff373b075fb36addead9197df0c5b1ed5a3658d55a",
+      "zh_sha256": "15f414e112570e6b41e8952795e74068a3ac8cb6c0acb3d562bc82ed6ecda638",
+      "code_blocks": []
+    },
+    {
+      "anchor": "storage-cost",
+      "en_sha256": "909f9937b653828e591114fe5a6b96a09647c5edbba481c79400684782e75e87",
+      "zh_sha256": "ffb8b30283b743989a8d94af3cf228bf39e6910f200f2e03752f24004662b00f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "other-costs",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "ccd59fe4cfa318b6eebaa7002932146a0213c8bfaa1be839f49fb54c61f4e024",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "3978934f4873941fdc2ae490da4e12abe4890065b7de933535849807216b3b09",
+      "zh_sha256": "9ff6247d66995ff8a8c824a0ec1c9425c3814922bf852e1637a91d4c30123e69",
+      "code_blocks": []
+    }
+  ]
+}

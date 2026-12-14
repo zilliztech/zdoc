@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "page_id": "storage-cost",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "storage-cost",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/storage-cost.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/storage-cost.json",
+    "file_sha256": "e975976c609b48f24d6426623a917f3b407e519758e9b4f2deba14e73dc49ce2",
+    "channels": {
+      "current_sha256": "d9206c649c59c041a719241cf894ddef6de78898ce6b6cf9baaa317ef49fe9b1",
+      "next_sha256": "d9206c649c59c041a719241cf894ddef6de78898ce6b6cf9baaa317ef49fe9b1"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "2d8324059480b2fe62e6ae02ae0b71aa63d07f330badccb312c23f80f083e130",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:52.868Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "451261c82fb1746763b97cbda3197a653005cd964f30e851d1f0d8607826058c",
+      "zh_sha256": "2ff40cbf33f812a0648471989e226b2f84989e6639446e99fc8146c5e1a38a1d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "sources-of-storage-costs",
+      "en_sha256": "c0d381a5830930aa88ce546be9eec1d494f2fbbc0ceb39b72f1fc55befdd69fb",
+      "zh_sha256": "18059f6dae53e1cd59f4a7473d46e6eb64b7ce476b6f58ccaa5ea81e25960fe4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-calculation",
+      "en_sha256": "bc8959f8b9f7b043e7cb2cbb53d27c386d27dbb383a6e77b68a23ea2edbb82d6",
+      "zh_sha256": "a78ad5594d3e8c9c0cc9e9a9856c0eccbc3519c08c50672da0ba9fa993886eda",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "8a1bb01399ac35a02ac5cf68181c252788400beed3783fbdc88a1ac0a9277d0d"
+        }
+      ]
+    },
+    {
+      "anchor": "cold-data-access",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "e8a2107ad9d4de392d1f5a00cfbc5b0f6f9bd05f24928883309a59e29f122c6c",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "ff2eb568a45c2db9daa11db790801b93322310601ffdf1093b77bdd20107635c"
+        }
+      ]
+    },
+    {
+      "anchor": "billing-rules",
+      "en_sha256": "1977c7446826a7fe382c1322f124fc20e83574227444d7dff32ed88e79306eee",
+      "zh_sha256": "07505290fe22cd122b936458495f85897cc569dc1289f6d1fdbf4ec027e51282",
+      "code_blocks": []
+    },
+    {
+      "anchor": "examples",
+      "en_sha256": "a0023e3a33011c97fcd95e900d4f121c6cf24e8aa4713bf9f159ff9ef80219a5",
+      "zh_sha256": "23ea8407f18b1d118a3e51ea6f3cab001ca2ac632b31cabacbd57968d95638dd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example-1-cluster-storage-cost",
+      "en_sha256": "603b78b53194b4b72a9ffb6564de589dc227401708768658ef22a48ef5c03c19",
+      "zh_sha256": "5348656af250828ce37a27a9b76a06a245cfe53e2de52165e2b6b3681ed8f43d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example-2-backup-storage-cost",
+      "en_sha256": "75d4de80f013c4e24101b68cb460548dd183394ea831ffeb21927c57e4244a8c",
+      "zh_sha256": "775a6091e677730e6b72c6a9fbf044a00031b45b2c1fa6fdb375f141c894f79b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example-3-volume-storage-cost",
+      "en_sha256": "52ec24758b84880f75d3526f48b5aeb5521807593dc4ab5eeecbb482e25c42a1",
+      "zh_sha256": "0a58b075cec571320729226c183c5b76bd70996cee73113cd05f79509b7cbe15",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "06d25a27792bdad3419339923ce81a9f289a036dc40079b29c9bf870a71439dd",
+      "zh_sha256": "f36fa994247542bf752028cea0c44799aa2cf829428cf5dc26a0dad41efe82ab",
+      "code_blocks": []
+    }
+  ]
+}

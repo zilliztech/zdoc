@@ -1,0 +1,9 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides-byoc
+  cloud_page: understand-byoc-billing
+sync_policy: independent
+publish:
+  - manual: guides-byoc
+    path: tutorials/management/billing-management/understand-byoc-billing
