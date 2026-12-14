@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-14T13:48:58.012Z",
+  "generated_at": "2026-12-14T15:43:12.300Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "I6YUb1M0JajHrqsJGcLcZNh7neP",
   "records": [
