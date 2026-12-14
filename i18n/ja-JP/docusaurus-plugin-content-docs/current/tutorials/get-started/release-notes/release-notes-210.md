@@ -30,7 +30,7 @@ Zilliz Cloud のローンチを発表できることを嬉しく思います。�
 
 Zilliz Cloud は、シンガポールのパブリッククラウドリージョン、具体的には AWS の **ap-southeast-1** および GCP の **asia-southeast-1** にサービスを拡大しました。これにより、東南アジアのユーザーはより広い提供範囲とより優れたパフォーマンスを利用できます。
 
-サポートされているすべてのパブリッククラウドリージョンについては、[Cloud Providers & Regions](./cloud-providers-and-regions) を参照してください。
+サポートされているすべてのパブリッククラウドリージョンについては、[Cloud Providers & Regions](/docs/cloud-providers-and-regions) を参照してください。
 
 ## 使いやすさを向上させる機能\{#enhanced-usability-features}
 
@@ -44,15 +44,14 @@ Zilliz Cloud は、シンガポールのパブリッククラウドリージョ�
 
     スケーリングと運用の柔軟性をさらに高めるため、Serverless インスタンスから Dedicated クラスターへのコレクションのシームレスな移行もサポートするようになりました。
 
-詳細については、[Manage クラスター](./manage-cluster) を参照してください。
+詳細は、[クラスターの管理](./manage-cluster) を参照してください。
 
-## RESTful API の強化\{#restful-api-enhancements}
+## RESTful API の機能強化\{#restful-api-enhancements}
 
 - Bulk Insert
 
-    データ取り込みプロセスを効率化するために、大量データのインポート向けに特別に設計された新しい RESTful API を導入しました。この機能により、データアップロードにかかる時間と複雑さを大幅に削減することを目指しています。詳細については、[API reference](/reference/restful/import-operations) を参照してください。
+    データ取り込みプロセスを効率化するため、大量データのインポート向けに特別に設計された新しい RESTful API を導入しました。この機能により、データアップロードにかかる時間と複雑さを大幅に削減することを目指しています。詳細は、[API reference](/reference/restful/import-operations) を参照してください。
 
-- Dedicated クラスターアクセス
+- Dedicated クラスターへのアクセス
 
-    ユーザーにより広い制御性と柔軟性を提供するため、Dedicated クラスターに RESTful API 経由でアクセスおよび管理できるようになり、統合や自動化がより簡単になりました。詳細については、[API reference](/reference/restful/cloud-meta) を参照してください。
-
+    ユーザーにより幅広い制御と柔軟性を提供するため、Dedicated クラスターに RESTful API 経由でアクセスおよび管理できるようになり、統合と自動化がより簡単になりました。詳細は、[API reference](/reference/restful/cloud-meta) を参照してください。

@@ -38,7 +38,7 @@ import Admonition from '@theme/Admonition';
 
     タイムゾーン設定のサポートを追加しました。これにより、ユーザーはタイムゾーンの設定をカスタマイズでき、すべてのデータで正確なタイムスタンプを確保できます。
 
-    詳細については、[タイムゾーンの管理](./organization-settings#manage-timezone) を参照してください。
+    詳細については、[タイムゾーンの管理](/docs/organization-settings) を参照してください。
 
 - コレクション名の変更
 

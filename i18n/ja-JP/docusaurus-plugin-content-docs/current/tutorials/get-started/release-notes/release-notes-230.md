@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "EU における AWS Frankfurt リージョンの提供開始をお知らせします。この拡張にあわせて、検索機能とデータ管理の効率を向上させるベータ機能として、Range Search、Upsert、Cosine Metric Type を導入します。さらに、API Key Access、Retrieve Raw ベクトル、JSONCONTAINS Filter、Entity Count などの機能も追加されています。また、RBAC、課金、価格計算、アカウント管理、サービス安定性に関する注目すべき改善も実施し、ユーザー体験を向上させています。 | Cloud"
+description: "EU における AWS フランクフルトリージョンの提供開始をお知らせします。この拡張にあわせて、検索機能とデータ管理の効率を向上させるベータ機能として、Range Search、Upsert、Cosine Metric Type を導入します。さらに、API Key アクセス、生ベクトルの取得、JSONCONTAINS Filter、Entity Count などの機能も追加されています。また、RBAC、課金、価格計算、アカウント管理、サービスの安定性に関する注目すべき改善も実施し、ユーザーエクスペリエンスを向上させています。 | Cloud"
 type: origin
 token: MocQwCCItiHYEbkkJtOcROPTnod
 sidebar_position: 32
@@ -20,69 +20,69 @@ import Admonition from '@theme/Admonition';
 
 # リリースノート（2023年10月17日）
 
-EU における AWS Frankfurt リージョンの提供開始をお知らせできることを嬉しく思います。この拡張にあわせて、検索機能とデータ管理の効率を向上させるベータ機能として、Range Search、Upsert、Cosine Metric Type を導入します。さらに、API Key Access、Retrieve Raw ベクトル、JSON_CONTAINS Filter、Entity Count などの機能も追加されています。また、RBAC、課金、価格計算、アカウント管理、サービス安定性に関する注目すべき改善も実施し、ユーザー体験を向上させています。
+EU における AWS フランクフルトリージョンの提供開始をお知らせできることをうれしく思います。この拡張にあわせて、検索機能とデータ管理の効率を向上させるベータ機能として、Range Search、Upsert、Cosine Metric Type を導入します。さらに、API Key アクセス、生ベクトルの取得、JSON_CONTAINS フィルター、エンティティ数などの機能も追加されています。また、RBAC、課金、価格計算、アカウント管理、サービスの安定性に関する注目すべき改善も実施し、ユーザーエクスペリエンスを向上させています。
 
 ## Milvus 互換性\{#milvus-compatibility}
 
-このリリースは **Milvus 2.2.x** および **Milvus 2.3.x (Beta)** と互換性があります。
+このリリースは、**Milvus 2.2.x** および **Milvus 2.3.x（Beta）** と互換性があります。
 
-## 新しい AWS リージョン: Frankfurt (aws-eu-central-1) - 提供開始\{#new-aws-region-frankfurt-aws-eu-central-1-now-live}
+## 新しい AWS リージョン：フランクフルト（aws-eu-central-1）の提供開始\{#new-aws-region-frankfurt-aws-eu-central-1-now-live}
 
-ヨーロッパのユーザー基盤により適切に対応できるよう設計された新しい AWS Frankfurt リージョンを公開できることを嬉しく思います。このリージョンは強化されたサポートを提供するだけでなく、AWS Marketplace による支払いオプションも利用できます。利用可能なすべてのクラウドリージョンについては、[Cloud Providers & Regions](./cloud-providers-and-regions) を参照してください。
+ヨーロッパのユーザー基盤により適切に対応できるよう設計された新しい AWS フランクフルトリージョンを公開できることをうれしく思います。このリージョンは、サポートの強化だけでなく、AWS Marketplace による支払いオプションを利用できる利便性も提供します。利用可能なすべてのクラウドリージョンについては、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions) を参照してください。
 
 ## 革新的なベータ機能\{#innovative-beta-features}
 
-Dedicated クラスターで利用可能な最新のベータ機能で、未来を体験してください。今すぐアップグレードして、これらの機能強化をご利用ください。
+Dedicated クラスターで利用できる最新のベータ機能で、未来を体験してください。今すぐアップグレードして、これらの機能強化を体験してください：
 
-- ***Range Search***
+- ***範囲検索***
 
-    [Range Search](./range-search) でクエリを再定義し、検索の半径を設定できるようになります。従来の ANN Search とは異なり、Range Search は指定した半径内のすべてのベクトルを確実に含めるため、より包括的な全体像を把握できます。
+    検索の半径を設定できる [範囲検索](./range-search) により、クエリを再定義できます。従来の ANN 検索とは異なり、範囲検索は指定した半径内のすべてのベクトルを確実に含めるため、より包括的なビューを提供します。
 
 - ***Upsert***
 
-    「update」と「insert」を融合させた [Upsert](./upsert-entities) により、動的なデータセットをシームレスに管理できます。変更が頻繁に発生するデータセットでは、効率の向上を実感できます。
+    「update」と「insert」を組み合わせた [Upsert](./upsert-entities) により、動的なデータセットをシームレスに管理できます。変更が頻繁に発生するデータセットでは、効率の向上を実感できます。
 
-- ***Cosine Metric Type***
+- ***コサイン類似度メトリクスタイプ***
 
-    [Cosine](./search-metrics-explained#cosine-similarity)、[Inner Product](./search-metrics-explained#inner-product-ip)、[Euclidean Distance](./search-metrics-explained#euclidean-distance-l2) のサポートにより、高度なベクトル検索を体験できます。Cosine metric は事前のベクトル正規化を不要にし、検索プロセスを簡素化します。
+    [コサイン](./search-metrics-explained#cosine-similarity)、[内積](./search-metrics-explained#inner-product-ip)、[ユークリッド距離](./search-metrics-explained#euclidean-distance-l2) のサポートにより、高度なベクトル検索を体験できます。コサイン類似度メトリクスは事前のベクトル正規化を不要にし、検索プロセスを簡素化します。
 
-- ***Access Control***
+- ***アクセス制御***
 
-    [API Key](./manage-api-keys) または [username password authentication](./cluster-credentials) を使用して、Dedicated クラスターや Serverless インスタンスに安全にアクセスできます。
+    [API Key](./undefined) または [ユーザー名とパスワードによる認証](/docs/cluster-credentials) を使用して、Dedicated クラスターおよび Serverless インスタンスに安全にアクセスできます。
 
-- ***Return Raw ベクトル***
+- ***Raw ベクトルの取得***
 
     検索結果の一部として受け取るには、[検索パラメーター](./single-vector-search#use-output-fields) でベクトルフィールドを指定します。
 
-- ***JSON_CONTAINS Filter***
+- ***JSON_CONTAINS フィルター***
 
-    [JSON_CONTAINS operator](./json-filtering-operators) を使用すると、JSON フィールド値に基づいたフィルタリング条件を指定でき、検索をさらに絞り込めます。
+    [JSON_CONTAINS 演算子](./json-filtering-operators) を使用すると、JSON フィールドの値に基づいてフィルター条件を指定でき、検索をさらに絞り込めます。
 
-- ***Entity Count***
+- ***エンティティ数***
 
     データ管理を改善するために、[ロード済みコレクション内のエンティティの総数](./single-vector-search#use-output-fields) をすばやく把握できます。
 
 ## 機能強化\{#enhancements}
 
-全体的なユーザー体験を向上させるために、以下の機能強化も実施しました。
+全体的なユーザーエクスペリエンスを向上させるために、以下の機能強化も実施しました。
 
-- ***New Role for RBAC***
+- ***RBAC の新しいロール***
 
-    より円滑なコラボレーションのために、プロジェクトの共同作業者に Project Member [Role](./manage-platform-roles#predefined-project-roles) を付与できます。
+    より円滑なコラボレーションのために、プロジェクトのコラボレーターに Project Member [ロール](/docs/manage-platform-roles) を付与できます。
 
-- ***Billing Optimizations***
+- ***請求の最適化***
 
-    合理化されたプロセスにより、より効率的な課金管理を利用できます。
+    合理化されたプロセスにより、より効率的な請求管理を実現できます。
 
-- ***Advanced [Pricing Calculator*](https://zilliz.com/pricing#calculator)***
+- ***高度な [Pricing Calculator*](https://zilliz.com/pricing#calculator)**
 
-    primary key、ベクトルフィールド、文字列フィールドを組み合わせた包括的な見積もりにより、より正確な価格の概要を取得できます。
+    プライマリキー、ベクトルフィールド、文字列フィールドを組み合わせた包括的な見積もりにより、より正確な価格の概要を取得できます。
 
-- ***Self-Service Account Deletion***
+- ***セルフサービスによるアカウント削除***
 
-    プロフィールをより細かく制御できるように、[自分のアカウント](./email-accounts#close-your-account)や[組織](./organization-settings#delete-organization)を簡単に削除できます。
+    プロフィールをより細かく制御できるように、自分のアカウントや[組織](/docs/organization-settings)を簡単に削除できます。
 
-- ***Stability Enhancements***
+- ***安定性の向上***
 
     サービスの信頼性を高めるために、既知の問題に対応しました。
 

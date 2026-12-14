@@ -22,15 +22,15 @@ import Admonition from '@theme/Admonition';
 
 このリリースには、新しい Web コンソールのユーザーインターフェース、Qdrant、Pinecone Serverless、Tencent VectorDB からのデータ移行のサポート、よりスムーズな支払いプロセス、詳細な支払い情報を備えた刷新された Invoice ページが含まれます。
 
-## Milvus compatibility\{#milvus-compatibility}
+## Milvus の互換性\{#milvus-compatibility}
 
 このリリースは **Milvus 2.4.x** と互換性があります。
 
 ## まったく新しい Web コンソールのユーザーインターフェース\{#a-brand-new-web-console-user-interface}
 
-このリリースでは、Zilliz Cloud は Web コンソールの UI を全面的にアップグレードしました。使い慣れたワークフローは維持しつつ、新しいインターフェースによって、ユーザーの操作性と視覚体験の両方が大幅に向上しています。
+このリリースでは、Zilliz Cloud は Web コンソールの UI を全面的にアップグレードしました。使い慣れたワークフローは維持しつつ、新しいインターフェースによって、ユーザーのインタラクティブ体験と視覚体験の両方が大幅に向上しています。
 
-ご自身で新しいインターフェースを試すには、[Zilliz Cloud](https://cloud.zilliz.com) アカウントにログインしてください。
+新しいインターフェースを実際にお試しになるには、[Zilliz Cloud](https://cloud.zilliz.com) アカウントにログインしてください。
 
 ## ソースサポートの拡張によるデータ移行機能の強化\{#enhanced-data-migration-with-expanded-source-support}
 
@@ -50,13 +50,12 @@ import Admonition from '@theme/Admonition';
 
 - 支払期日が来た際のタイムリーな通知
 
-- 請求サイクルの延長に対応し、支払い条件をエンタープライズの財務ワークフローに合わせることで、サービスの中断を防止
+- 請求サイクルの延長に対応し、支払い条件を企業の財務ワークフローに合わせることで、サービスの中断を防止
 
 - 費用の内訳が確認でき、ダウンロードオプションも備えた明細付き請求書
 
-これらの更新の詳細については、[Invoices](./view-invoice) を参照してください。
+これらの更新の詳細については、[Invoices](/docs/view-invoice) を参照してください。
 
 ### 機能強化\{#enhancements}
 
-- replica 構成プロセスを最適化しました。この新しいバージョンでは、すべての コレクション を事前にリリースする必要なく、ユーザーは replica 数を直接調整できるようになりました。
-
+- レプリカの構成プロセスを最適化しました。この新しいバージョンでは、すべてのコレクションを事前にリリースしなくても、ユーザーがレプリカ数を直接調整できるようになりました。

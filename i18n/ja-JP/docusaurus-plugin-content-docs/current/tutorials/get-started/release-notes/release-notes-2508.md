@@ -52,7 +52,7 @@ import Grid from '@site/src/components/Grid';
 
         - 利用方法の詳細については、[VectorDB Audit Logs ユーザーガイド](./audit-logs) を参照してください。
 
-        - 料金情報については、[Audit Log のコスト](./audit-log-cost) を参照してください。
+        - 料金情報については、[Audit Log のコスト](/docs/audit-log-cost) を参照してください。
 
         ## SSO エクスペリエンスの向上\{#improved-sso-experience}
 
@@ -101,4 +101,3 @@ import Grid from '@site/src/components/Grid';
     </div>
 
 </Grid>
-
