@@ -1,27 +1,25 @@
 ---
 title: "データのインポート | Cloud"
 slug: /import-data
-sidebar_label: "データのインポート"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Prepare Data Import の手順に従ってデータを準備したら、Zilliz Cloud コンソール、RESTful API、または SDK を介してデータのインポートを開始できます。 | Cloud"
 type: origin
-token: VTZZwCkkCi7FwnklLDhcMJwvnQb
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-import-data
+sidebar_label: "データのインポート"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # データのインポート
 
 [Prepare Data Import](./prepare-data-import) の手順に従ってデータを準備したら、Zilliz Cloud コンソール、RESTful API、または SDK を介してデータのインポートを開始できます。
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

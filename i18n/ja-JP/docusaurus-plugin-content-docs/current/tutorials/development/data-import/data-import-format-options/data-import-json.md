@@ -1,22 +1,22 @@
 ---
 title: "JSON/JSON Lines ファイルからのインポート | Cloud"
 slug: /data-import-json
-sidebar_label: "JSON/JSON Line"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "JSON は軽量で人間が読みやすく、マシンが容易に解析・生成できるデータ形式です。言語に依存せず、C 系言語のプログラマーにとって馴染みのある規約に従うため、データ交換形式として理想的です。 | Cloud"
 type: origin
-token: EHmOwLz5qi3tPDkb0gZcb5ExnJb
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-data-import-json
+sidebar_label: "JSON/JSON Line"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-json/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # JSON/JSON Lines ファイルからのインポート
 
@@ -57,7 +57,7 @@ JSON Line は、各行が完全で有効な JSON オブジェクトであるテ�
 
 - **大文字と小文字の区別**
 
-    ディクショナリのキーとコレクションのフィールド名は大文字と小文字を区別します。データ内のディクショナリのキーが、ターゲットコレクションのフィールド名と完全に一致することを確認してください。ターゲットコレクションに **id** という名前のフィールドがある場合、各エンティティのディクショナリには **id** という名前のキーが必要です。**ID** または **Id** を使用するとエラーになります。
+    ディクショナリのキーとコレクションのフィールド名は大文字と小文字を区別します。データ内のディクショナリキーが、ターゲットコレクションのフィールド名と完全に一致していることを確認してください。ターゲットコレクションに **id** という名前のフィールドがある場合、各エンティティディクショナリには **id.** という名前のキーが必要です。**ID** または **Id** を使用すると、エラーが発生します。
 
 </Admonition>
 
@@ -177,13 +177,14 @@ Zilliz Cloud は、お使いのクラウドストレージからのデータイ�
 
 ## 制限事項\{#limits}
 
-ローカルの JSON ファイルまたはクラウドストレージの JSON ファイルからデータをインポートする際には、守る必要があるいくつかの制限があります。
+ローカルの JSON ファイル、またはクラウドストレージから取得した JSON ファイルにデータをインポートする場合は、いくつかの制限事項に留意する必要があります。
 
 <Admonition type="info" title="Notes">
 
 有効な JSON ファイルには **rows** という名前のルートキーがあり、その対応する値はディクショナリのリストで、各ディクショナリはターゲットコレクションのスキーマに一致するエンティティを表します。
 
 </Admonition>
+
 
 <table>
    <tr>
@@ -215,5 +216,6 @@ Zilliz Cloud は、お使いのクラウドストレージからのデータイ�
    </tr>
 </table>
 
-[Prepare the data file](https://milvus.io/docs/bulk_insert.md#Prepare-the-data-file) を参照してデータを自分で再構築するか、[the BulkWriter tool](./use-bulkwriter) を使用してソースデータファイルを生成できます。[上の図のスキーマに基づいて準備されたサンプルデータをダウンロードするには、ここをクリックしてください](https://assets.zilliz.com/prepared_json_data.json)。
 
+
+[Prepare the data file](https://milvus.io/docs/bulk_insert.md#Prepare-the-data-file) を参照してデータを自分で再構築するか、[the BulkWriter tool](./use-bulkwriter) を使用してソースデータファイルを生成できます。[上の図のスキーマに基づいて準備されたサンプルデータをダウンロードするには、ここをクリックしてください](https://assets.zilliz.com/prepared_json_data.json)。

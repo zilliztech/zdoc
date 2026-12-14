@@ -1,17 +1,18 @@
 ---
 title: "データのインポート（SDK） | Cloud"
 slug: /import-data-via-sdks
-sidebar_label: "SDK"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、bulk-writer API と bulk-import API を使用して、当社の SDK でコレクションにデータをインポートする方法について説明します。 | Cloud"
 type: origin
-token: MvgAwL4HIiuRRJkH0FwcJhxSnld
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-import-data-via-sdks
+sidebar_label: "SDK"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/import-data-via-sdks/source.md"
 
 ---
 
@@ -193,6 +194,7 @@ pymilvus BulkWriter は、要素が null を許容するサブフィールドと
 
 ## データをインポートする\{#import-data}
 
+
 データとコレクションの準備ができたら、ボリュームまたは外部ストレージ（オブジェクトストレージバケットやブロックストレージ BLOB コンテナーなど）を介して、特定のコレクションにデータをインポートできます。
 
 ### ボリューム経由でデータをインポートする\{#import-data-via-volume}
@@ -354,6 +356,8 @@ curl --request POST \
 </Tabs>
 
 ### 外部ストレージ経由でデータをインポートする\{#import-data-via-external-storage}
+
+
 
 外部ストレージを介してデータをインポートする場合は、次のようにします：
 
@@ -831,6 +835,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
+
 ## FAQ\{#faq}
 
 **外部ボリュームと、外部ストレージから直接インポートする場合の違いは何ですか？**
@@ -841,6 +846,7 @@ curl --request POST \
 
 - 直接の [外部ストレージインポート](./import-data-on-web-ui#remote-files-from-an-object-storage-bucket) では、インポートリクエストごとに認証情報（アクセスキーとシークレットキー）を指定する必要があります。これは 1 回限りのインポートには簡単ですが、認証情報の分離や再利用性は提供されません。
 
+
 ## 関連トピック\{#related-topics}
 
 - [ストレージオプション](./data-import-storage-options)
@@ -849,4 +855,4 @@ curl --request POST \
 
 - [RESTful API 経由でデータをインポートする](./import-data-via-restful-api)
 
-- [ゼロから学ぶデータインポート](./data-import-zero-to-hero) 
+- [ゼロから始めるデータインポート](./data-import-zero-to-hero)

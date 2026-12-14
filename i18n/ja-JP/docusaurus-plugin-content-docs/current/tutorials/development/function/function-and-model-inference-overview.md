@@ -1,22 +1,20 @@
 ---
 title: "Function の概要 | Cloud"
 slug: /function-and-model-inference-overview
-sidebar_label: "概要"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、semantic search、lexical search、hybrid search、intelligent reranking を含む、モダンな検索システムを構築するための統合検索アーキテクチャを提供します。これらの機能を個別の機能として公開するのではなく、Zilliz Cloud はそれらを単一の中核抽象である Function を中心に構成しています。 | Cloud"
 type: origin
-token: V7xfwDariioU5GkcmfXctzSEnyc
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-function-and-model-inference-overview
+sidebar_label: "概要"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/function-and-model-inference-overview/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Function の概要
 

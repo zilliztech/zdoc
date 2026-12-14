@@ -1,22 +1,22 @@
 ---
 title: "データベースの説明 | Cloud"
 slug: /database-concept
-sidebar_label: "データベースの説明"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "データベースは、プロジェクト内のコレクションの論理コンテナです。アプリケーション、テナント、環境ごとにデータを整理しやすくなり、コレクション名と操作を選択したデータベースのスコープ内に保つことができます。 | Cloud"
 type: origin
-token: B7SFwbn76iUM06kkYzBcffE8nYf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-database-concept
+sidebar_label: "データベースの説明"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/database-concept/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # データベースの説明
 
@@ -99,4 +99,3 @@ Project
 - [Serving クラスターのデータベース](./database)
 
 - [Search in Lake-Search 用のデータベース](./lake-search-database)
-

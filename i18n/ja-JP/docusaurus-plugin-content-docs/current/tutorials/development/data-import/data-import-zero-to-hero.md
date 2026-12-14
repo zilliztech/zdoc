@@ -1,17 +1,18 @@
 ---
 title: "データインポートハンズオン | Cloud"
 slug: /data-import-zero-to-hero
-sidebar_label: "ゼロから実践まで"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "これは、データの準備とコレクションの設定から実際のデータインポート処理まで、Zilliz Cloud でのデータインポートをすぐに開始できるようにする速習コースです。このチュートリアルでは、次の内容を学びます | Cloud"
 type: origin
-token: BjHZwBkk0iFScik49QMc1Wwjndb
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-data-import-zero-to-hero
+sidebar_label: "ゼロから実践まで"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/data-import-zero-to-hero/source.md"
 
 ---
 
@@ -45,7 +46,7 @@ Zilliz Cloud では、クラスターをホストしているクラウドプロ�
 
 - クラスターをまだ作成していない場合は、[クラスターを作成](./create-cluster) してください。
 
-- Gather these details: **クラスター Endpoint**, **API Key**, **Cluster ID**.
+- **クラスター Endpoint**、**API Key**、**クラスター ID** を確認します。
 
 ### 依存関係のインストール\{#install-dependencies}
 
@@ -93,7 +94,10 @@ compile 'io.milvus:milvus-sdk-java-bulkwriter:3.0.10'
 
 ### リモートストレージバケットの設定\{#configure-your-remote-storage-bucket}
 
+
 - AWS S3、Google GCS、または Azure Blob を使用してリモートバケットを設定してください。
+
+
 
 - 次の詳細を記録してください。
 
@@ -214,7 +218,7 @@ schema.verify()
 print(schema)
 ```
 
-上記のコードのパラメーターは次のとおりです：
+上記のコードのパラメーターは次のとおりです。
 
 - fields：
 
@@ -232,11 +236,11 @@ print(schema)
 
 - `auto_id=False`
 
-    これはデフォルト値です。**True** に設定すると、**BulkWriter** が生成ファイルにプライマリフィールドを含めなくなります。
+    これがデフォルト値です。**True** に設定すると、**BulkWriter** が生成ファイルにプライマリフィールドを含めなくなります。
 
 - `enable_dynamic_field=True`
 
-    値はデフォルトで **False** です。**True** に設定すると、**BulkWriter** は生成ファイルから未定義のフィールドとその値をキーと値のペアとして含め、**&#36;meta** という名前の予約済み JSON フィールドに格納できます。
+    デフォルト値は **False** です。**True** に設定すると、**BulkWriter** は生成ファイルに未定義のフィールドとその値をキーと値のペアとして含め、**&#36;meta** という名前の予約済み JSON フィールドに配置できます。
 
 </TabItem>
 
@@ -508,14 +512,14 @@ client.createCollection(request);
 
 ```python
 # Use `from pymilvus import RemoteBulkWriter, BulkFileType`
-# if your pymilvus version is earlier than 2.4.2 
+# if your pymilvus version is earlier than 2.4.2
 
 # Connections parameters to access the remote bucket
 conn = RemoteBulkWriter.S3ConnectParam(
     endpoint="s3.amazonaws.com", # Use "storage.googleapis.com" for Google Cloud Storage
     access_key=ACCESS_KEY,
     secret_key=SECRET_KEY,
-    bucket_name=BUCKET_NAME, 
+    bucket_name=BUCKET_NAME,
     secure=True
 )
 ```
@@ -634,7 +638,7 @@ writer = RemoteBulkWriter(
 
 - `remote_path="/"`
 
-    生成されたファイルのリモートバケット内の出力パスを指定します。
+    生成されたファイルのリモートバケット内の出力パスを決定します。
 
     `"/"` に設定すると、**RemoteBulkWriter** は生成されたファイルをリモートバケットのルートフォルダに配置します。他のパスを使用する場合は、リモートバケットのルートからの相対パスを設定します。
 
@@ -682,7 +686,7 @@ RemoteBulkWriter writer = new RemoteBulkWriter(remoteBulkWriterParam);
 
 - `withRemotePath("/")`
 
-    生成されたファイルのリモートバケット内の出力パスを指定します。
+    生成されたファイルのリモートバケット内の出力パスを決定します。
 
     `"/"` に設定すると、**RemoteBulkWriter** は生成されたファイルをリモートバケットのルートフォルダに配置します。他のパスを使用する場合は、リモートバケットのルートからの相対パスを設定します。
 
@@ -882,7 +886,7 @@ for (int i = 0; i < 2000; ++i) {
 </TabItem>
 </Tabs>
 
-ライターの **append_row()** メソッドは、行ディクショナリを受け取ります。
+ライターの **append_row()** メソッドは、行ディクショナリを受け入れます。
 
 行ディクショナリには、スキーマで定義されたすべてのフィールドをキーとして含める必要があります。動的フィールドが許可されている場合は、未定義のフィールドを含めることもできます。詳細は、[Use BulkWriter](./use-bulkwriter#dynamic-schema-support) を参照してください。
 
@@ -1017,7 +1021,7 @@ System.out.println(jobId);
 
 ### タスクの進捗確認\{#check-task-progress}
 
-次のコードは、5 秒ごとに bulk-import の進捗を確認し、進捗をパーセンテージで出力します。
+次のコードは、5 秒ごとに一括インポートの進行状況を確認し、その進行状況をパーセンテージで出力します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
@@ -1164,4 +1168,3 @@ System.out.println(listImportJobsResult);
     - すべての行を追加した後、**commit()** を呼び出すことを忘れないでください。
 
 - **bulk_import()** を使用する場合は、準備したデータをホストしているクラウドプロバイダーのエンドポイントと、ライターから返されたデータパスを連結してオブジェクト URL を構築します。
-

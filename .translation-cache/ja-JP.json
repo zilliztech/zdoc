@@ -1896,59 +1896,59 @@
       "translatedAt": "2026-12-14T16:08:15.290Z"
     },
     "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-format-options.md": {
-      "sourceHash": "9e5a9387a82e8c299a975b8237865a3a59230f91aa006d348005f30fd4767d3b",
+      "sourceHash": "5a76418477136fb045ff1d64003d8ca8113e4cd40713eb2b4ba2b5f7dddb74c4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/data-import-format-options/data-import-format-options.md",
-      "translatedAt": "2026-08-04T05:16:18.746Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-json.md": {
-      "sourceHash": "f2a318dce379781b76ec63e3d555a72ebdc2820e6a4df075babec9708a53724d",
+      "sourceHash": "3e6ac3440565d7261bf8551782709ef2928d0870f60ed6b0314064f0f50cadc6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/data-import-format-options/data-import-json.md",
-      "translatedAt": "2026-11-09T13:42:33.325Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-numpy.md": {
-      "sourceHash": "ff5264a6f2897387aa21aedaf48a333ed6bb9cf0ecfa4b1c8fb16bcaea4510c8",
+      "sourceHash": "58ef975de5ab73c58b994c5873cbe65bece288f381de65397597423c207b4420",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/data-import-format-options/data-import-numpy.md",
-      "translatedAt": "2026-10-10T05:51:48.141Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-parquet.md": {
-      "sourceHash": "3e798fc0af426d9c0ba9cabdc1c160042b3c6d8d2380049bcc3d6cbb82326875",
+      "sourceHash": "399bda488c2f06777da3150fd46f79317f9a5358a3b8d5cc1b17acdddde3f1f8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/data-import-format-options/data-import-parquet.md",
-      "translatedAt": "2026-11-09T13:42:33.325Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/data-import-storage-options.md": {
-      "sourceHash": "a9fc2e43e828009118b5270a299f8f6cf282f2d876a095e490bef071569009d1",
+      "sourceHash": "b8d5b52621c9f2e560d92048842df4dba325554c3da8746f2d7244fdcfad56b4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/data-import-storage-options.md",
-      "translatedAt": "2026-09-19T14:05:52.293Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/data-import-zero-to-hero.md": {
-      "sourceHash": "5a36e179f3fb35567c4984fa92eff5de26cfcdc68522f3c74c604a88b54c16bd",
+      "sourceHash": "a62a34419997fb44aebbd331b1522f690c422ec04029efcd9266afe265491db6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/data-import-zero-to-hero.md",
-      "translatedAt": "2026-11-27T11:41:09.691Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data-on-web-ui.md": {
-      "sourceHash": "38eb502c531c53709c65a4245c4e5be0e024fa75ce46f489192c5c3673e5368e",
+      "sourceHash": "4f546cc33ea785fc2d9ad00cc26a1d38c67927536de7164c613e60b3090fec7c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/import-data/import-data-on-web-ui.md",
-      "translatedAt": "2026-12-03T04:51:25.068Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data-via-restful-api.md": {
-      "sourceHash": "0ff5478f99ab939578a08dcfff603332df0d65844a464082fa7feb55454518ce",
+      "sourceHash": "5fa177e5158c96fe24f778c99610e6899d6746c18106cee6b9a05323d0d94e29",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
-      "translatedAt": "2026-11-30T16:48:46.984Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data-via-sdks.md": {
-      "sourceHash": "9491d308779b3665601c138c17e9367c5edd791f3ead3c152c37930d95d901b0",
+      "sourceHash": "6a85c203c895eefd545817a98a71b728fcec151e43470b87de6f102c5a9514da",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/import-data/import-data-via-sdks.md",
-      "translatedAt": "2026-11-11T04:48:46.318Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/import-data/import-data.md": {
-      "sourceHash": "9933a105105b091b87086357445a9082b3cf10b9276821113828b31caf6ca70c",
+      "sourceHash": "fa23d4ac9257020074e8b41c7737aba414f4d8709a25254e96f94ad15b8ac372",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/import-data/import-data.md",
-      "translatedAt": "2026-08-04T05:03:51.485Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/prepare-data-import/prepare-data-import.md": {
-      "sourceHash": "c2466c2566cd220fc48e222e7de3bf40616672881b879aff40cadcacdf2e3414",
+      "sourceHash": "200f72df99a02dea5158b810ca8032bd3998037f6bb31a5d76f4ccfb3a997dc2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/prepare-data-import/prepare-data-import.md",
-      "translatedAt": "2026-08-04T05:03:50.791Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/data-import/prepare-data-import/use-bulkwriter.md": {
       "sourceHash": "3f0daa33c5fbcfb11147aa65a21ae7893d7ef81cd014d1f897e0ad5f5bd9dd1a",
@@ -1956,9 +1956,9 @@
       "translatedAt": "2026-12-07T17:44:34.297Z"
     },
     "content/en/guides/tutorials/development/database/database-concept.md": {
-      "sourceHash": "9e85b68463f19285bb0297268721f7d11ffc11d1f0c1a2f3148591d0ab4b1480",
+      "sourceHash": "b71feb2eeaf4d55ebc356b080f5ccdedf358ceda4a3a54371c947b2c357a84ff",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/database/database-concept.md",
-      "translatedAt": "2026-12-01T02:15:40.798Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/database/database.md": {
       "sourceHash": "b881894b489083a42b70b5a247c1ac9174faa0b7fb95c3dc6fabaedf4e5d14c4",
@@ -1966,14 +1966,19 @@
       "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/guides/tutorials/development/database/lake-search-database.md": {
-      "sourceHash": "51c775b92ffcb590f72c76b5f60f46567b25c9fb52fb10e40f7be4e8d3a38685",
+      "sourceHash": "81899ce3edd683a3866a9d7f64141001c801ee687f0a0f4790145ab71e7d4c70",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/database/lake-search-database.md",
-      "translatedAt": "2026-11-30T17:46:13.173Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/function/bm25-function.md": {
       "sourceHash": "16b2fd926baa417c94121142c771adffa9121d06b89c9dc24dbb00ac4fdbb46d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/bm25-function.md",
       "translatedAt": "2026-11-19T03:42:23.854Z"
+    },
+    "content/en/guides/tutorials/development/function/function-and-model-inference-overview.md": {
+      "sourceHash": "7b3c9b8246ba83afc9b1478581fbab7e01b7cd7a855bf113096c5cce9b63c4c9",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/function-and-model-inference-overview.md",
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/function/minhash-function.md": {
       "sourceHash": "c88de076adcf6e744815bcd4459af9f4fb778070f534a189cab1308e557b83e7",
@@ -2056,9 +2061,9 @@
       "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/index/autoindex-explained.md": {
-      "sourceHash": "5a1d144755d3bbb234b8274cefc257aecb6878d70946498c0f30a7e2985f6a5e",
+      "sourceHash": "5edb6a5136fd921d3eca49b48c66053af6cf3ff073ac31898c2caf06b09ff782",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/autoindex-explained.md",
-      "translatedAt": "2026-11-30T07:40:39.074Z"
+      "translatedAt": "2026-12-14T16:15:38.393Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/bitmap-index-type.md": {
       "sourceHash": "026ad257965a20bc1ee4eb9170c001cf2d7e22a5a19ebbf4c13ea66c9ac3949a",

@@ -32,7 +32,7 @@ Search in Lake-Search 用のデータベースは、Zilliz Cloud が管理する
 
 <Admonition type="info" title="Notes">
 
-このページでは、Search in Lake-Search で使用されるプロジェクトレベルのデータベースについて説明します。ベクトルデータベースでホストされるデータベースについては、[サービングクラスター内のデータベース](./database) を参照してください。データベースモデルの比較については、[データベースの概要](./database-concept) を参照してください。
+このページは、Search in Lake-Search で使用するプロジェクトレベルのデータベースを対象としています。ベクトルデータベースでホストされるデータベースについては、[サービングクラスター内のデータベース](./database) を参照してください。データベースモデルの比較については、[データベースの説明](/docs/database-concept) を参照してください。
 
 </Admonition>
 
@@ -129,6 +129,6 @@ Zilliz Cloud コンソールからデータベースを削除するには、プ�
 
 ## 次のステップ\{#next-steps}
 
-- [データベースの概要](./database-concept)
+- [データベースの説明](/docs/database-concept)
 
 - [サービングクラスター内のデータベース](./database)
