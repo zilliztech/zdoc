@@ -12,7 +12,7 @@ import Admonition from '@theme/Admonition';
 
 # Go SDK 参考
 
-Go SDK 为 Zilliz Cloud 提供原生 Go 客户端。当前的 v2 模块在 Milvus 主仓库的 `client/` 目录下维护，并通过 `milvusclient` 包提供连接管理、Collection 操作、数据写入、向量搜索和集群管理能力。
+Go SDK 为 Zilliz Cloud 提供原生 Go 客户端。当前 v3 模块维护在 Milvus 主仓库的 `client/` 目录下，并提供 `milvusclient` 包，用于连接管理、Collection 操作、数据写入、向量搜索和集群管理。
 
 ## 功能特性
 
@@ -25,10 +25,10 @@ Go SDK 为 Zilliz Cloud 提供原生 Go 客户端。当前的 v2 模块在 Milvu
 
 ## 安装
 
-使用 `go get` 安装当前 v2 模块及其依赖项：
+使用 `go get` 安装当前 v3 模块及其依赖项：
 
 ```bash
-go get -u github.com/milvus-io/milvus/client/v2
+go get -u github.com/milvus-io/milvus/client/v3
 ```
 
 请使用所选 SDK 模块的 `go.mod` 文件所要求的 Go 版本。
@@ -43,7 +43,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/milvus-io/milvus/client/v2/milvusclient"
+	"github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -71,9 +71,9 @@ fmt.Println(collectionNames)
 
 ## 资源
 
-- [Go SDK v2 参考](./go/go/v2-Client-ClientConfig)
-- [Go SDK v2 源代码](https://github.com/milvus-io/milvus/tree/master/client)
-- [Go 包文档](https://pkg.go.dev/github.com/milvus-io/milvus/client/v2)
+- [Go SDK v3 参考](./go/go/Client-ClientConfig)
+- [Go SDK v3 源代码](https://github.com/milvus-io/milvus/tree/master/client)
+- [Go 包文档](https://pkg.go.dev/github.com/milvus-io/milvus/client/v3)
 
 import DocCardList from '@theme/DocCardList';
 
