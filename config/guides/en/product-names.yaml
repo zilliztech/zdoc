@@ -138,3 +138,8 @@ allow:
 
   # Preserve explicit engine-version availability wording on FMINDEX and scalar-index pages.
   - 'Milvus 3.0.7 or later'
+
+  # Preserve the engine-subject sentence introducing the external-collection
+  # StructArray section on the Create a StructArray Field page; the sentence
+  # names the engine semantics, not the product.
+  - 'Milvus reads it into StructArray rows as follows:'
