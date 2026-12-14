@@ -13,6 +13,10 @@ const SAFE_BRANCH_RE = /^[A-Za-z0-9._/-]+$/
 const SAFE_COMMIT_RE = /^[0-9a-f]{7,40}$/
 const SAFE_REL_PATH_RE = /^[A-Za-z0-9._/@-]+$/
 const MAX_DIFF_SECTION_LINES = 60
+const EN_DIFF_CONTEXT_LINES = 3
+const EN_DIFF_AUTO_OPEN_MAX_LINES = 30
+const EN_DIFF_MAX_LINES = 200
+const MAX_LCS_CELLS = 4_000_000
 
 export interface PrBodySectionChange {
   sectionAnchor: string
@@ -27,8 +31,17 @@ export interface PrBodyChannelDiffSection {
 
 export interface PrBodyLinks {
   enSourceUrl?: string
-  enCompareUrl?: string
+  enHistoryUrl?: string
   zhRenderedUrl?: string
+}
+
+export interface PrBodyEnglishDiff {
+  fileLabel: string
+  addedLines: number
+  removedLines: number
+  unifiedDiff: string
+  totalLines: number
+  omittedLines: number
 }
 
 export interface PrBodyInput {
@@ -38,6 +51,7 @@ export interface PrBodyInput {
   enBaseVersion?: { devCommit: string; summary?: string } | null
   enNewVersion: { devCommit: string; summary: string }
   links?: PrBodyLinks
+  englishDiff?: PrBodyEnglishDiff | null
   sectionChanges: PrBodySectionChange[]
   codeBlockSyncNotes?: string[]
   autoChecks: {
@@ -119,17 +133,7 @@ function buildSafeGitHubLinks(options: {
   const enPath = options.enPath?.trim().replace(/^\/+/, '')
   if (newCommit && SAFE_COMMIT_RE.test(newCommit) && enPath && SAFE_REL_PATH_RE.test(enPath) && !enPath.includes('..')) {
     links.enSourceUrl = `https://github.com/${repo}/blob/${newCommit}/${enPath}`
-  }
-
-  const baseCommit = options.baseCommit?.trim()
-  if (
-    baseCommit &&
-    newCommit &&
-    baseCommit !== newCommit &&
-    SAFE_COMMIT_RE.test(baseCommit) &&
-    SAFE_COMMIT_RE.test(newCommit)
-  ) {
-    links.enCompareUrl = `https://github.com/${repo}/compare/${baseCommit}...${newCommit}`
+    links.enHistoryUrl = `https://github.com/${repo}/commits/${newCommit}/${enPath}`
   }
 
   const branch = options.branch?.trim()
@@ -257,13 +261,188 @@ export function extractChannelDiffSections(
   return diffs
 }
 
+function chooseSafeBacktickFence(text: string): string {
+  let maxRun = 2
+  for (const match of text.matchAll(/`+/g)) {
+    if (match[0].length > maxRun) maxRun = match[0].length
+  }
+  return '`'.repeat(maxRun + 1)
+}
+
+interface DiffOp {
+  type: 'equal' | 'delete' | 'insert'
+  oldLine: number
+  newLine: number
+  text: string
+}
+
+export function buildSingleFileEnglishDiff(
+  beforeText: string,
+  afterText: string,
+  fileLabel: string,
+): PrBodyEnglishDiff | null {
+  const normBefore = beforeText.replace(/^\uFEFF/, '').replace(/\r\n|\r/g, '\n')
+  const normAfter = afterText.replace(/^\uFEFF/, '').replace(/\r\n|\r/g, '\n')
+  if (normBefore === normAfter) return null
+
+  const oldLines = normBefore.length === 0 ? [] : normBefore.split('\n')
+  const newLines = normAfter.length === 0 ? [] : normAfter.split('\n')
+
+  let prefix = 0
+  while (prefix < oldLines.length && prefix < newLines.length && oldLines[prefix] === newLines[prefix]) {
+    prefix += 1
+  }
+  let suffix = 0
+  while (
+    suffix < oldLines.length - prefix &&
+    suffix < newLines.length - prefix &&
+    oldLines[oldLines.length - 1 - suffix] === newLines[newLines.length - 1 - suffix]
+  ) {
+    suffix += 1
+  }
+
+  const oldMid = oldLines.slice(prefix, oldLines.length - suffix)
+  const newMid = newLines.slice(prefix, newLines.length - suffix)
+  const ops: DiffOp[] = []
+
+  for (let i = 0; i < prefix; i += 1) {
+    ops.push({ type: 'equal', oldLine: i + 1, newLine: i + 1, text: oldLines[i] })
+  }
+
+  if (oldMid.length * newMid.length <= MAX_LCS_CELLS) {
+    const m = oldMid.length
+    const n = newMid.length
+    const dp = new Int32Array((m + 1) * (n + 1))
+    const stride = n + 1
+    for (let i = m - 1; i >= 0; i -= 1) {
+      for (let j = n - 1; j >= 0; j -= 1) {
+        if (oldMid[i] === newMid[j]) {
+          dp[i * stride + j] = dp[(i + 1) * stride + (j + 1)] + 1
+        } else {
+          const down = dp[(i + 1) * stride + j]
+          const right = dp[i * stride + (j + 1)]
+          dp[i * stride + j] = down >= right ? down : right
+        }
+      }
+    }
+    let i = 0
+    let j = 0
+    while (i < m && j < n) {
+      if (oldMid[i] === newMid[j]) {
+        ops.push({ type: 'equal', oldLine: prefix + i + 1, newLine: prefix + j + 1, text: oldMid[i] })
+        i += 1
+        j += 1
+      } else if (dp[(i + 1) * stride + j] >= dp[i * stride + (j + 1)]) {
+        ops.push({ type: 'delete', oldLine: prefix + i + 1, newLine: prefix + j + 1, text: oldMid[i] })
+        i += 1
+      } else {
+        ops.push({ type: 'insert', oldLine: prefix + i + 1, newLine: prefix + j + 1, text: newMid[j] })
+        j += 1
+      }
+    }
+    while (i < m) {
+      ops.push({ type: 'delete', oldLine: prefix + i + 1, newLine: prefix + j + 1, text: oldMid[i] })
+      i += 1
+    }
+    while (j < n) {
+      ops.push({ type: 'insert', oldLine: prefix + i + 1, newLine: prefix + j + 1, text: newMid[j] })
+      j += 1
+    }
+  } else {
+    for (let i = 0; i < oldMid.length; i += 1) {
+      ops.push({ type: 'delete', oldLine: prefix + i + 1, newLine: prefix + 1, text: oldMid[i] })
+    }
+    for (let j = 0; j < newMid.length; j += 1) {
+      ops.push({ type: 'insert', oldLine: prefix + oldMid.length + 1, newLine: prefix + j + 1, text: newMid[j] })
+    }
+  }
+
+  for (let k = 0; k < suffix; k += 1) {
+    const oi = oldLines.length - suffix + k
+    const ni = newLines.length - suffix + k
+    ops.push({ type: 'equal', oldLine: oi + 1, newLine: ni + 1, text: oldLines[oi] })
+  }
+
+  let addedLines = 0
+  let removedLines = 0
+  const changeIndices: number[] = []
+  for (let idx = 0; idx < ops.length; idx += 1) {
+    if (ops[idx].type === 'insert') {
+      addedLines += 1
+      changeIndices.push(idx)
+    } else if (ops[idx].type === 'delete') {
+      removedLines += 1
+      changeIndices.push(idx)
+    }
+  }
+  if (changeIndices.length === 0) return null
+
+  const ranges: { start: number; end: number }[] = []
+  for (const idx of changeIndices) {
+    const start = Math.max(0, idx - EN_DIFF_CONTEXT_LINES)
+    const end = Math.min(ops.length - 1, idx + EN_DIFF_CONTEXT_LINES)
+    const last = ranges[ranges.length - 1]
+    if (last && start <= last.end + 1) {
+      last.end = Math.max(last.end, end)
+    } else {
+      ranges.push({ start, end })
+    }
+  }
+
+  const hunks: string[][] = []
+  for (const range of ranges) {
+    const slice = ops.slice(range.start, range.end + 1)
+    let oldCount = 0
+    let newCount = 0
+    for (const op of slice) {
+      if (op.type !== 'insert') oldCount += 1
+      if (op.type !== 'delete') newCount += 1
+    }
+    const oldStart = oldCount === 0 ? Math.max(0, slice[0].oldLine - 1) : slice[0].oldLine
+    const newStart = newCount === 0 ? Math.max(0, slice[0].newLine - 1) : slice[0].newLine
+    const hunkLines = [`@@ -${oldStart},${oldCount} +${newStart},${newCount} @@`]
+    for (const op of slice) {
+      const marker = op.type === 'insert' ? '+' : op.type === 'delete' ? '-' : ' '
+      hunkLines.push(`${marker}${op.text}`)
+    }
+    hunks.push(hunkLines)
+  }
+
+  const allDiffLines = hunks.flat()
+  const totalLines = allDiffLines.length
+  let keptLines: string[]
+  if (totalLines <= EN_DIFF_MAX_LINES) {
+    keptLines = allDiffLines
+  } else {
+    // Prefer truncating cleanly on a complete hunk boundary when at least one hunk fits.
+    const byHunk: string[] = []
+    for (const hunk of hunks) {
+      if (byHunk.length > 0 && byHunk.length + hunk.length > EN_DIFF_MAX_LINES) break
+      byHunk.push(...hunk)
+    }
+    keptLines = byHunk.length > EN_DIFF_MAX_LINES ? byHunk.slice(0, EN_DIFF_MAX_LINES) : byHunk
+  }
+
+  const omittedLines = Math.max(0, totalLines - keptLines.length)
+  const sanitizedDiff = sanitizeControlledMarkerText(keptLines.join('\n'))
+
+  return {
+    fileLabel: sanitizeInline(fileLabel),
+    addedLines,
+    removedLines,
+    unifiedDiff: sanitizedDiff,
+    totalLines,
+    omittedLines,
+  }
+}
+
 export function renderPrBody(input: PrBodyInput): string {
   const manualLabel = input.manualLabel ?? 'Cloud Guides'
   const isInitial = input.mode === 'initial'
   const modeLabel = isInitial ? '新页首译' : '增量更新'
 
   const enSourceUrl = formatSafeUrl(input.links?.enSourceUrl)
-  const enCompareUrl = formatSafeUrl(input.links?.enCompareUrl)
+  const enHistoryUrl = formatSafeUrl(input.links?.enHistoryUrl)
   const zhRenderedUrl = formatSafeUrl(input.links?.zhRenderedUrl)
 
   const newCommitShort = shortCommit(input.enNewVersion.devCommit)
@@ -275,7 +454,7 @@ export function renderPrBody(input: PrBodyInput): string {
     ? `${newCommitLink}（新页首译，无上次基线）`
     : [
         input.enBaseVersion ? `\`dev@${shortCommit(input.enBaseVersion.devCommit)}\` ➔ ${newCommitLink}` : newCommitLink,
-        enCompareUrl ? `（[查看英文 Diff](${enCompareUrl})）` : '',
+        enHistoryUrl ? `（[英文单文件提交历史](${enHistoryUrl})）` : '',
         input.enNewVersion.summary ? ` · ${sanitizeInline(input.enNewVersion.summary)}` : '',
       ].join('')
 
@@ -334,6 +513,32 @@ export function renderPrBody(input: PrBodyInput): string {
       }
       lines.push('')
     }
+  }
+
+  if (!isInitial && input.englishDiff) {
+    const diff = input.englishDiff
+    const openAttr = diff.totalLines <= EN_DIFF_AUTO_OPEN_MAX_LINES ? ' open' : ''
+    const fence = chooseSafeBacktickFence(diff.unifiedDiff)
+    const actionVerb = diff.totalLines <= EN_DIFF_AUTO_OPEN_MAX_LINES ? '本次英文正文 Diff' : '展开查看本次英文正文 Diff'
+    lines.push('### 本次英文改动')
+    lines.push('')
+    lines.push(`<details${openAttr}>`)
+    lines.push(
+      `<summary>${actionVerb}（<code>${sanitizeInline(diff.fileLabel)}</code>，+${diff.addedLines} / -${diff.removedLines} 行）</summary>`,
+    )
+    lines.push('')
+    lines.push(`${fence}diff`)
+    lines.push(diff.unifiedDiff)
+    lines.push(fence)
+    if (diff.omittedLines > 0) {
+      lines.push('')
+      lines.push(`_……已省略后续 ${diff.omittedLines} 行，完整历史请点上方「英文单文件提交历史」。_`)
+    }
+    lines.push('')
+    lines.push('</details>')
+    lines.push('')
+    lines.push('_对照中文逐行改动，请切换至上方 **Files changed** 查看 `source.md`。_')
+    lines.push('')
   }
 
   if (input.localeContractWarnings && input.localeContractWarnings.length > 0) {
@@ -423,6 +628,8 @@ export function buildPrBodyInputFromDraftResult(
     repo?: string
     branch?: string
     sourcePath?: string
+    baseEnBody?: string
+    newEnBody?: string
   } = {},
 ): PrBodyInput {
   const newCommit = options.newCommit ?? result.updatedBaseline.en_baseline.dev_commit
@@ -474,6 +681,13 @@ export function buildPrBodyInputFromDraftResult(
       options.sourcePath ?? `localized-docs/zh-CN/guides/pages/${result.pageId}/source.md`,
   })
 
+  const enPath = result.updatedBaseline.en_baseline.en_path
+  const fileLabel = enPath.split('/').pop() || enPath
+  const englishDiff =
+    !isInitial && options.baseEnBody !== undefined && options.newEnBody !== undefined
+      ? buildSingleFileEnglishDiff(options.baseEnBody, options.newEnBody, fileLabel)
+      : null
+
   return {
     pageId: result.pageId,
     manualLabel: options.manualLabel ?? 'Cloud Guides',
@@ -484,6 +698,7 @@ export function buildPrBodyInputFromDraftResult(
       summary: channelSummaryText,
     },
     links,
+    englishDiff,
     sectionChanges,
     codeBlockSyncNotes,
     autoChecks: {

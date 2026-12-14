@@ -492,6 +492,8 @@ export async function runDraft(
     const prBodyInput = buildPrBodyInputFromDraftResult(result, {
       baseCommit: baseEn?.provenance.devCommit,
       newCommit: newEn.provenance.devCommit,
+      baseEnBody: baseEn?.stripped.body,
+      newEnBody: newEn.stripped.body,
     })
     const prBodyMd = renderPrBody(prBodyInput)
 
