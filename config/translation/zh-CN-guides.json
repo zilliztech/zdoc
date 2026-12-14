@@ -8,5 +8,71 @@
     "Preserve <UI>...</UI> console interface terms verbatim without translating them freely so reviewers can align them with the Chinese console UI.",
     "Preserve <NextChannel action=\"include\"> and <NextChannel action=\"exclude\"> release-channel boundaries without inventing, dropping, or flipping tags.",
     "Do not introduce Global-only product claims, quotas, regions, or behaviors into Simplified Chinese site documentation."
+  ],
+  "mandatoryTerms": [
+    {
+      "source": "external collection",
+      "target": "External Collection",
+      "caseSensitive": false
+    },
+    {
+      "source": "managed collection",
+      "target": "Managed Collection",
+      "caseSensitive": false
+    },
+    {
+      "source": "partition key",
+      "target": "Partition Key",
+      "caseSensitive": false
+    },
+    {
+      "source": "clustering key",
+      "target": "Clustering Key",
+      "caseSensitive": false
+    }
+  ],
+  "forbiddenTranslations": [
+    {
+      "source": "external collection",
+      "targets": [
+        "外部 Collection",
+        "外部集合"
+      ]
+    },
+    {
+      "source": "managed collection",
+      "targets": [
+        "托管 Collection",
+        "托管集合"
+      ]
+    },
+    {
+      "source": "partition key",
+      "targets": [
+        "分区键"
+      ]
+    },
+    {
+      "source": "clustering key",
+      "targets": [
+        "聚类键"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "zh-external-and-managed-collection",
+      "source": "Create an external collection instead of a managed collection.",
+      "bad": "创建外部 Collection 而非托管 Collection。",
+      "good": "创建 External Collection 而非 Managed Collection。",
+      "explanation": "External Collection and Managed Collection are product concepts kept in English across Simplified Chinese Guides."
+    },
+    {
+      "id": "zh-partition-and-clustering-key",
+      "source": "A TEXT field cannot be used as a partition key or clustering key.",
+      "bad": "TEXT 字段不能用作分区键或聚类键。",
+      "good": "TEXT 字段不能用作 Partition Key 或 Clustering Key。",
+      "explanation": "Partition Key and Clustering Key remain in English across Simplified Chinese Guides."
+    }
   ]
 }
