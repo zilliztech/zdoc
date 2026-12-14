@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "data-transfer-cost",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "data-transfer-cost",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/data-transfer-cost.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/data-transfer-cost.json",
+    "file_sha256": "0e7153475837d8871a33b3f55077430de07123e7f51674869dbe9e69cddc8bb2",
+    "channels": {
+      "current_sha256": "157bff3a7b1c575fc3726df596b915d479903fec7865bd48d2d46352f9668be4",
+      "next_sha256": "157bff3a7b1c575fc3726df596b915d479903fec7865bd48d2d46352f9668be4"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "9c9b49d4f4c64a5411d7a01c274f90a607fe4006f755d2d6020cfdb33b949617",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:54.214Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "97d0b322aa114355c8ca5db9a7048b48067995593979de5c5c372f47d90b3064",
+      "zh_sha256": "a7eb69106762b175b96e557c1d01814795e73c10ddbf337cd78949f14ad18b15",
+      "code_blocks": []
+    },
+    {
+      "anchor": "sources-of-data-transfer-cost",
+      "en_sha256": "40f5a315a69a04ae305ddbdbd2800806f335598dc37eba7ef3ed809d5da8f4fd",
+      "zh_sha256": "92dcc021323f096733ad82c636b0fe58d7a9cadd71b5ceb69c9c85af748d33ab",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-calculation",
+      "en_sha256": "909ce3e68142031f77c451649870307e329640f382e0799b3852d6ca772aca0f",
+      "zh_sha256": "8db74449e87d5836e8d0fb404e1d2f560244092076ad14863e7e6085e6ef0608",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "1789b93b66c693f836b9c91153fcc62a9bb78dd6d3faaa97c5a9cafd93aea6b7"
+        }
+      ]
+    },
+    {
+      "anchor": "examples",
+      "en_sha256": "a0023e3a33011c97fcd95e900d4f121c6cf24e8aa4713bf9f159ff9ef80219a5",
+      "zh_sha256": "24df519e9e8d74146b22a1bb310140ab91f57f520a14e676ee89b451d5f1fced",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example-1-public-internet-egress",
+      "en_sha256": "7b3270eac8f14de0d8e65024cb8ac412b8988262685909ab909af1c8c14b32ef",
+      "zh_sha256": "3f09e0be41f7835d1452317bb945f5cb80ed32faac2471bf010ed926b0cc60c2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "示例-2跨地域传输example-2-cross-region-transfer",
+      "en_sha256": "1fb3a9cb1334bb944b30a4cb36b692a5693984e5c716e1fa87066a15f26d47d6",
+      "zh_sha256": "aab8844b1a80bb49771668257e016470eba1def60d528f0ac37d410fec02bcea",
+      "code_blocks": []
+    },
+    {
+      "anchor": "示例-3同地域传输example-3-intra-region-transfer",
+      "en_sha256": "9c4a611eb2dd0b8093f455cfe6a1978d4e913b021241a53fbf9752d7cbcbbcf5",
+      "zh_sha256": "fcf9f4525a2f4fd84654d2bb512f70a3c02c91206b116365dcbe37541512cd8f",
+      "code_blocks": []
+    }
+  ]
+}

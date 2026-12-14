@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "page_id": "serverless-cluster-cost",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "serverless-cluster-cost",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/serverless-cluster-cost.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/serverless-cluster-cost.json",
+    "file_sha256": "092e3c543d5b4a2901ae22ce7d419108fe8832fcf5362cd341fd6e05e265a643",
+    "channels": {
+      "current_sha256": "c0f0c268d133246cfb0170a93dbf5c6e2d3f8d4292dc032b631514665e45590d",
+      "next_sha256": "c0f0c268d133246cfb0170a93dbf5c6e2d3f8d4292dc032b631514665e45590d"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "9978bc6fb8dd587df0fa488c78a494274cbfe368535be36b575447a56207771e",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:52.166Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4837152be2fcd512cfe0c8aecbd36e95470b01457b45cc610d7c0e85f45e65c2",
+      "zh_sha256": "f1e713d172c002f65b7bbb19ef24637be8fa74cb09e66e7713800b6412491898",
+      "code_blocks": []
+    },
+    {
+      "anchor": "vector-database-costs-write",
+      "en_sha256": "c66695ad3ff2fe5e8978ad4c34b102522b3168869448affbddc45ab18f90acd6",
+      "zh_sha256": "16d797788efa8b6b9cb348d39541e9b48f5f2d8342ca18bd199545ea9cf7c0cc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-calculation",
+      "en_sha256": "83b1265e113590210e34430d6e69c6ba5d02ddf3b074603f0010d53b16088510",
+      "zh_sha256": "32e795ecb7062023138f2d32db3dc9c74f3c7133aa7a5f3246907f4d7b5b670a",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "3df3cdf2b5930204fc53889f74ef831d5045a6df1fd47503cbdc9cca0bd5213b"
+        }
+      ]
+    },
+    {
+      "anchor": "example",
+      "en_sha256": "3ecc63af31d006098e465bd94a99aeb5e54b112c4ab038fa5463024e6c59c3fb",
+      "zh_sha256": "9ee828d190b044d51bd42ecd6e402a08d514ea25f6f2c119fde444297bd5813c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "vector-database-costs-read",
+      "en_sha256": "e46f4dde5685415ffe911568410521939aa4b16431c9e7c50bb32d93cf9dc390",
+      "zh_sha256": "8236e35dafdd2310d65b2fe3d45f77a94793bf32c39ed7fe4d2a902737da2dd3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-calculation-1",
+      "en_sha256": "10a5ac720e9cb3b43944a02d727403d63ea57f525cd373b79fd612207c5634df",
+      "zh_sha256": "4f076315d80aa7521c8f60447b035558ef9f21b00c24e382fca32c02505e244b",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "99585aa9e2d727f50172a6c54f39970f775a5a6226cc42de4bfe8597a71553a2"
+        }
+      ]
+    },
+    {
+      "anchor": "example-1",
+      "en_sha256": "8c4311db9cbda045b3c446278d72dfb8750c95fbe3db6245af40fc47175a4508",
+      "zh_sha256": "3cdc2cc458633b2ac4adeb2ace3b40939b54573f445bdded809d4699befb9f47",
+      "code_blocks": []
+    },
+    {
+      "anchor": "storage-cost",
+      "en_sha256": "2751532e572528c116891f1bef4785b5b7df5bfd39b97199bb4c24cefd947422",
+      "zh_sha256": "ffb8b30283b743989a8d94af3cf228bf39e6910f200f2e03752f24004662b00f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "other-costs",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "45a402ae7b6e1680cab9d88a6a8853eacd5872b1e90b7b6bbdce211e0ae45db4",
+      "code_blocks": []
+    }
+  ]
+}

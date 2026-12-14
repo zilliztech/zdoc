@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "lake-search-cost",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "lake-search-cost",
+    "dev_commit": "24b12df7f543aafe68caa00e144181c23a678a4a",
+    "en_path": "content/en/guides/tutorials/management/cost-management/understand-cost/lake-search-cost.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/lake-search-cost.json",
+    "file_sha256": "38ca80b232cea85745c4d25a7a7068353dbd481467f73c8104f6f55388a9faae",
+    "channels": {
+      "current_sha256": "3c72175a6511eab7d28d57175b3c35b87096a0d83e5b65803434582eb2226323",
+      "next_sha256": "3c72175a6511eab7d28d57175b3c35b87096a0d83e5b65803434582eb2226323"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "4323a69cf6000aeb899cb868ed98750c524bc80c02fe58ca7dc6f14df64da504",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T03:52:50.800Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d2c13831362e6b2d1845ace0393fbb8da7318e9b8618eef7656fda665219f2b5",
+      "zh_sha256": "5ec9ec85fcdb38806fcd0c4fc4859fe324a1f95670c81743c7f8c48414dc88b6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "query-cu-cost",
+      "en_sha256": "0f3ca29c6af03dd308b52a9bc453ca64c8815aaaa65a4f010340ff918830ca3e",
+      "zh_sha256": "c73c2afbdf699081fc85c6c4f78ca46a78320f63598a8cdd17b30d4f9b6048e1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-calculation",
+      "en_sha256": "475ebcab88ce700e6723bd942a774ee870fb6d0fa05ee143c86dae64f4a45a53",
+      "zh_sha256": "a76da8ac29cf1ff2929bf6e5d2f63d5f2e6409e121983087f8d43d92aa49ddb8",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "4099aa638a3c8f6e4adf94f8194304e5fd5fb28116bc545380d301563064a144"
+        }
+      ]
+    },
+    {
+      "anchor": "indexing-cu-cost",
+      "en_sha256": "ae205cf2f27357a90bdc3ee690128cf3237298d03f5c152da14d0299f81ffd86",
+      "zh_sha256": "84ce7cd7a8dcc169b38eb4240d1732bd924a13c577e6881d50bbd1fd9f1b755a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "sources-of-indexing-cu-cost",
+      "en_sha256": "d4a50dd0de117457b8f3fb1b59b1d01d6fc1fc4f90d115d8d59f21c7433b8329",
+      "zh_sha256": "cf9554474f3442f834c9893592adc85f83907ab153744bcb6d978cc43185e38d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-calculation-1",
+      "en_sha256": "395957297d701e94a1fecede30dfcf050eadec8106a6d9ae5e06cbeb771a17d4",
+      "zh_sha256": "477a22b14a95fd773d8dbb39bafb242b3359bd02501ef8c6e7d72a61aaedde14",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "6417a96598e75e02b113fc60685dc359f6a4a8ac624aef79f28b97fff922a894"
+        }
+      ]
+    },
+    {
+      "anchor": "example",
+      "en_sha256": "d040edcb5c6e7529a552934111fe75e65063a75c0e39ae8f88749965919a8937",
+      "zh_sha256": "408ba8bb6c2c8274775939298f765a2998b2de6b71821bfd1a134590b0aa3faa",
+      "code_blocks": []
+    }
+  ]
+}
