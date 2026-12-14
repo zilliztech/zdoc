@@ -91,10 +91,10 @@ const BaseReferenceNavigationSchema = z.object({
 });
 
 // The config is one file shared by both sites. A site only requires targets for
-// manuals it publishes: the English-only Terraform entry is not a zh-CN
-// requirement (the zh validator skips it), while the English validator still
-// requires it. Extra targets remain valid so the shared file can list every
-// registered manual.
+// manuals it publishes: an entry whose manual is not localized for the site is
+// not a requirement there (the zh validator skips it), while the English
+// validator still requires every registered manual. Extra targets remain valid
+// so the shared file can list every registered manual.
 function referenceNavigationSchemaFor(site: Site) {
   const required = referencePresentations
     .filter(manual => manual.publications[site]?.enabled === true)
@@ -371,8 +371,9 @@ function validateTarget(
   retirements: ReferenceRetirementRegistry,
   excludedDocumentIds: ReadonlySet<string>,
 ): void {
-  // An English-only reference (Terraform P0) has no zh-CN documents; the shared
-  // navigation file lists it, but it is not a zh target.
+  // A manual not localized for zh-CN (localizedSites without 'zh-CN') has no
+  // zh-CN documents; the shared navigation file lists it, but it is not a
+  // zh target.
   if (site === 'zh-CN' && !manualHasLocalizedSite(target.manual, 'zh-CN')) return;
   // A reference manual whose canonical English sidebar has not been seeded on this
   // branch (its content and generated sidebars are dev-owned, produced by the fetch
