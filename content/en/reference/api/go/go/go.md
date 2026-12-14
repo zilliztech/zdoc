@@ -12,7 +12,7 @@ import Admonition from '@theme/Admonition';
 
 # Go SDK Reference
 
-The Go SDK provides a native Go client for Zilliz Cloud. The current v2 module is maintained under the `client/` directory of the main Milvus repository and exposes the `milvusclient` package for connection management, collection operations, data writes, vector search, and cluster administration.
+The Go SDK provides a native Go client for Zilliz Cloud. The current v3 module is maintained under the `client/` directory of the main Milvus repository and exposes the `milvusclient` package for connection management, collection operations, data writes, vector search, and cluster administration.
 
 ## Features
 
@@ -25,10 +25,10 @@ The Go SDK provides a native Go client for Zilliz Cloud. The current v2 module i
 
 ## Installation
 
-Install the current v2 module and its dependencies with `go get`:
+Install the current v3 module and its dependencies with `go get`:
 
 ```bash
-go get -u github.com/milvus-io/milvus/client/v2
+go get -u github.com/milvus-io/milvus/client/v3
 ```
 
 Use the Go version required by the selected SDK module's `go.mod` file.
@@ -43,7 +43,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/milvus-io/milvus/client/v2/milvusclient"
+	"github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -71,9 +71,9 @@ fmt.Println(collectionNames)
 
 ## Resources
 
-- [Go SDK v2 Reference](./go/go/v2-Client-ClientConfig)
-- [Go SDK v2 source](https://github.com/milvus-io/milvus/tree/master/client)
-- [Go package documentation](https://pkg.go.dev/github.com/milvus-io/milvus/client/v2)
+- [Go SDK v3 Reference](./go/go/Client-ClientConfig)
+- [Go SDK v3 source](https://github.com/milvus-io/milvus/tree/master/client)
+- [Go package documentation](https://pkg.go.dev/github.com/milvus-io/milvus/client/v3)
 
 import DocCardList from '@theme/DocCardList';
 
