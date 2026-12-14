@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: data-backfill
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/development/batch-jobs/data-backfill
+metadata:
+  beta: "ON REQUEST"

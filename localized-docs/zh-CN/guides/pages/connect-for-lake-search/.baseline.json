@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "page_id": "connect-for-lake-search",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "connect-for-lake-search",
+    "dev_commit": "15a42d694be32e14fa8dbb1dbe4174acde15a4e3",
+    "en_path": "content/en/guides/tutorials/development/connect-for-lake-search.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/connect-for-lake-search.json",
+    "file_sha256": "d0b4176e035703a7f952d4b25a48558586db32fa5b47c40373d3787a84e53918",
+    "channels": {
+      "current_sha256": "411a2f16c720ad9a85c4a94502215400743b0bf637c65450bc7a15e033530b10",
+      "next_sha256": "411a2f16c720ad9a85c4a94502215400743b0bf637c65450bc7a15e033530b10"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "1311a0645311ee6c3d6d3e2b0dbfe11959f313e89a7c6a37c5d2bd4758a9dd13",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:02.859Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4b04eb8ec16a8aeeda757ed61a28d564be5972c22b7788accbecd9cc48e93876",
+      "zh_sha256": "da9db82d5c4fd16a236ea06537332db42a5b2c62a673ea7fde8715d915d93ca3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "endpoint-format",
+      "en_sha256": "2bca923fe62acd83b23169838543267e7eb0c5bddf7aae83eedaa31080df5d07",
+      "zh_sha256": "0446774f7dabb3caa2a44dd9bf57fa3185f8084e3b325de3600fd3204f4dea08",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-begin",
+      "en_sha256": "96c6bd8d922b12e7142695968ac1bdd00726b4d128ad48f33b0470f0ca3e8d25",
+      "zh_sha256": "fb3f9b8ddf7a1b24abce01c4a848222753436d0a1833f99064ff9dfdde4b447a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "connect-to-a-project-endpoint",
+      "en_sha256": "6d72a5533668f73df88e887460c5b30d8e40b7aaacb66fffb252647819a34848",
+      "zh_sha256": "2ce9d2c553d699f07149dea5c0c52533580aa2c1cc6bac84f589de64fbb4f9ce",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "1e379c528d997695af1f6f881a5aeabe2757d4b73d1b4bc71f4366b32ff5e805"
+        }
+      ]
+    },
+    {
+      "anchor": "create-a-search-session",
+      "en_sha256": "7643faa0f9c0f2297949507f865ac66babb62b9dbc7f043dfd6d5bc21ff53c46",
+      "zh_sha256": "2adfb95592873a0221704ca9f8bb4aa9628c519d81aad9462d88b518f08a3760",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "e9a86f52ca81bd69bc97f18ec13b193a53adb200b210280b0466f5f9ab4c68c3"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "975435f93d63fec08b6c7fae2580c339e5b9a6eb446baf925ce1c5d6e4c5c4f1"
+        }
+      ]
+    },
+    {
+      "anchor": "authentication",
+      "en_sha256": "6c85126e3e822f07164c1dd1530d72a139c3e77b6475a6b85151567531688455",
+      "zh_sha256": "f0134e448fef70306a262f862abd2b12304ad346d53cae90e56460aa1e58c6d1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "when-to-use-this-connection",
+      "en_sha256": "bfef0f80ced2f22c598aa65ad268d7bdda1d93d4a0f75d169da16f30d783f7ad",
+      "zh_sha256": "8b4087a86bd49a9970a03a5ad8a9b0d4ef251f5621787cf50e4b8aeda7f01cd8",
+      "code_blocks": []
+    }
+  ]
+}

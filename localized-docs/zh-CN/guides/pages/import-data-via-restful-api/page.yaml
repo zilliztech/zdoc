@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: import-data-via-restful-api
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/development/data-import/import-data/import-data-via-restful-api
+  - manual: guides-byoc
+    path: tutorials/development/data-import/import-data/import-data-via-restful-api
