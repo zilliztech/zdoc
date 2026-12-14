@@ -1,22 +1,22 @@
 ---
 title: "Agents & Prompts | BYOC"
 slug: /agents-and-prompts
-sidebar_label: "Agents & Prompts"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud Agents and Prompts エコシステムは、自然言語とインテリジェントな支援を使用して、開発者が Zilliz Cloud を使った開発をより効率的に行えるよう支援する AI 搭載ツールを提供します。 | BYOC"
 type: origin
-token: GEw3wMvvti0FoNk4194c4GHBn8d
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-agents-and-prompts
+sidebar_label: "Agents & Prompts"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/agents-and-prompts/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Agents & Prompts
 
@@ -129,7 +129,7 @@ AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI ア
 
 - **Zilliz CLI**: スクリプト作成と自動化のためのコマンドラインインターフェース。詳細は [Zilliz CLI Reference](/reference/cli/cli/overview) を参照してください。
 
-- **SDKs**: プログラムによるアクセスのための Python、Java、Node.js、Go、Rust。詳細は以下を参照してください。
+- **SDKs**: Python、Java、Node.js、Go、Rust によるプログラムからのアクセス。詳細は以下を参照してください。
 
     - [Python](/reference/python)
 
@@ -152,7 +152,5 @@ AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI ア
 1. **任意の IDE 向け**: AI Prompts をプロジェクトに追加します
 
 ## What's more\{#whats-more}
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

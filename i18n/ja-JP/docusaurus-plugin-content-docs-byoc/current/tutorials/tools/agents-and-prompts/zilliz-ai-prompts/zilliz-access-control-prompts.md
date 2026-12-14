@@ -1,22 +1,20 @@
 ---
 title: "アクセス制御 | BYOC"
 slug: /zilliz-access-control-prompts
-sidebar_label: "アクセス制御"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正しく効率的に実装するのに役立ちます。 | BYOC"
 type: origin
-token: QxYZwB4SKiLz5HkDE9LcISZsnCf
-sidebar_position: 9
 displayed_sidebar: default
+token: cloud-zilliz-access-control-prompts
+sidebar_label: "アクセス制御"
+sidebar_position: 9
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-access-control-prompts/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # アクセス制御
 

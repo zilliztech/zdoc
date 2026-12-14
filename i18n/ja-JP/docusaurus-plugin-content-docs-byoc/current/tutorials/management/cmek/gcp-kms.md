@@ -44,6 +44,40 @@ Google Cloud KMS では、暗号化キーは **CryptoKey** として表され、
 
 Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/login) にログインし、左側のナビゲーションペインで **Network** > **CMEK** を選択して、該当する Google Cloud リージョンを含むプロジェクトのいずれかに移動します。次に、**+ CMEK** をクリックし、**Add CMEK (Google Cloud KMS)** ダイアログボックスで手順に従ってプロセスを完了します。
 
+<NextChannel action="include">
+
+または、ダイアログボックスで **Prepare Service Account** をクリックする代わりに、[Prepare Customer Managed Encryption Key Authorization Materials](/reference/restful/prepare-customer-managed-encryption-key-authorization-materials-v2) API を呼び出して、専用のサービスアカウントとキーに対して付与する権限を取得することもできます。
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/authorizationMaterials" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "gcp-us-west1"
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "googleCloudServiceAccount": "cmek-sa-xxxxxx@zilliz-cmek-xxxxxx.iam.gserviceaccount.com",
+#         "gcpProjectId": "zilliz-cmek-xxxxxx",
+#         "permission": [
+#             "cloudkms.cryptoKeyVersions.useToEncrypt",
+#             "cloudkms.cryptoKeyVersions.useToDecrypt",
+#             "cloudkms.cryptoKeys.get"
+#         ]
+#     }
+# }
+```
+
+この API は認可マテリアルの準備のみを行います。キーリングと CryptoKey の作成は対象外であるため、キーを検証して登録する前に、`gcloud` またはコンソールのダイアログボックスで用意されたコマンドを使用して、これらを作成してください。
+
+</NextChannel>
+
 <Procedures>
 
 1. リージョンを選択し、サービスアカウントを準備します。
@@ -82,6 +116,63 @@ Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](ht
 
 </Procedures>
 
+<NextChannel action="include">
+
+または、**Validate KMS Key** と **Add** をクリックする代わりに、[Validate Customer Managed Encryption Key Configuration](/reference/restful/validate-customer-managed-encryption-key-configuration-v2) および [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) API を実行することもできます。`keyIdentifier` には、gcloud コマンドから返されたキーリソース名を指定し、`externalCred` には、上記で準備したサービスアカウントを指定します。
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/validate" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "gcp-us-west1",
+    "keyIdentifier": "projects/my-gcp-project/locations/us-west1/keyRings/my-zilliz-cmek-ring/cryptoKeys/my-zilliz-cmek-key",
+    "externalCred": {
+        "gcpProjectId": "zilliz-cmek-xxxxxx",
+        "serviceAccountEmail": "cmek-sa-xxxxxx@zilliz-cmek-xxxxxx.iam.gserviceaccount.com"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "success": true,
+#         "message": ""
+#     }
+# }
+```
+
+検証が成功したら、同じリクエスト本文を [Create Customer Managed Encryption Key Configuration](/reference/restful/create-customer-managed-encryption-key-configuration-v2) エンドポイントに送信してキーを追加します：
+
+```bash
+curl --request POST \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "projectId": "proj-xxxxxx",
+    "regionId": "gcp-us-west1",
+    "keyIdentifier": "projects/my-gcp-project/locations/us-west1/keyRings/my-zilliz-cmek-ring/cryptoKeys/my-zilliz-cmek-key",
+    "externalCred": {
+        "gcpProjectId": "zilliz-cmek-xxxxxx",
+        "serviceAccountEmail": "cmek-sa-xxxxxx@zilliz-cmek-xxxxxx.iam.gserviceaccount.com"
+    }
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
+
 ## Google Cloud KMS キーを管理する\{#manage-google-cloud-kms-keys}
 
 追加した Google Cloud KMS キーは、Zilliz Cloud コンソールで確認できます。
@@ -100,6 +191,60 @@ Google Cloud CryptoKey を追加するには、[Zilliz Cloud コンソール](ht
 
 </Procedures>
 
+<NextChannel action="include">
+
+または、追加したキーをプログラムで管理することもできます。次の `GET` リクエストは、対象プロジェクトに追加されたすべての CryptoKey を一覧表示します。特定のキーの詳細については、その `integrationId` を指定して [Describe Customer Managed Encryption Key](/reference/restful/describe-customer-managed-encryption-key-v2) を呼び出してください。
+
+```bash
+export TOKEN="YOUR_API_KEY"
+
+curl --request GET \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys?projectId=proj-xxxxxx&currentPage=1&pageSize=10" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "customerManagedEncryptionKeys": [
+#             {
+#                 "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+#                 "regionId": "gcp-us-west1",
+#                 "keyIdentifier": "projects/my-gcp-project/locations/us-west1/keyRings/my-zilliz-cmek-ring/cryptoKeys/my-zilliz-cmek-key",
+#                 "externalCred": {
+#                     "gcpProjectId": "zilliz-cmek-xxxxxx",
+#                     "serviceAccountEmail": "cmek-sa-xxxxxx@zilliz-cmek-xxxxxx.iam.gserviceaccount.com"
+#                 },
+#                 "status": "AVAILABLE",
+#                 "message": "",
+#                 "createTime": "2026-01-15T08:00:00Z"
+#             }
+#         ],
+#         "count": 1,
+#         "currentPage": 1,
+#         "pageSize": 10
+#     }
+# }
+```
+
+キーが不要になった場合は、[Delete Customer Managed Encryption Key Configuration](/reference/restful/delete-customer-managed-encryption-key-configuration-v2) API を呼び出して削除することもできます。削除しても Zilliz Cloud からキーの登録が削除されるだけで、Google Cloud KMS のキーは削除されず、Google Cloud KMS で付与された権限も取り消されません。
+
+```bash
+export TOKEN="YOUR_API_KEY"
+export INTEGRATION_ID="integ-xxxxxxxxxxxxxxxxxxx"
+
+curl --request DELETE \
+--url "https://api.cloud.zilliz.com/v2/customerManagedEncryptionKeys/${INTEGRATION_ID}" \
+--header "Authorization: Bearer ${TOKEN}"
+
+# {
+#     "code": 0,
+#     "data": {
+#         "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+#     }
+# }
+```
+
+</NextChannel>
 
 KMS キーが不要になった場合は、クラスターがそのキーを使用していない場合に削除できます。
 
@@ -123,7 +268,7 @@ KMS キーを追加すると、次のようにして暗号化されたクラス�
 
 1. **Encryption at Rest with CMEK** を有効にし、既存の KMS キーを選択します。作成するクラスターと同じリージョンにある KMS キーのみ選択できます。
 
-1. 概要を確認してから、**Create Cluster** をクリックします。
+1. サマリーを確認し、**Create Cluster** をクリックします。
 
     ![Iy8JbR19eoBQ4YxV1PjcLfUinl7](https://zdoc-images.s3.us-west-2.amazonaws.com/iy8jbr19eobq4yxv1pjclfuinl7.png "Iy8JbR19eoBQ4YxV1PjcLfUinl7")
 

@@ -1,22 +1,22 @@
 ---
 title: "AI プロンプト | BYOC"
 slug: /zilliz-ai-prompts
-sidebar_label: "AI プロンプト"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud AI プロンプトライブラリは、AI 搭載 IDE 向けに厳選されたプロンプトを提供し、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるよう支援します。 | BYOC"
 type: origin
-token: Li1gwPA8HiBgsokLgO4cKA7nnDg
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-zilliz-ai-prompts
+sidebar_label: "AI プロンプト"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-ai-prompts/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # AI プロンプト
 
@@ -42,9 +42,5 @@ AI ツールに支援してほしい作業に一致するモジュールプロ�
 API または SDK を使用して開発する場合は、使用するインターフェースを AI ツールに伝えてください：RESTful API、Python SDK、Java SDK、Go SDK、Node.js SDK、または Terraform。
 
 ## プロンプト\{#prompts}
-
-
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

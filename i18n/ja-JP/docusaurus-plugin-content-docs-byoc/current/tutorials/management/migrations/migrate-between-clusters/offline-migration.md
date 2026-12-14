@@ -104,7 +104,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. **Select Target Location** を開き、ターゲットクラスターとデータベースを選択します。選択したコレクションを確認し、**Next** をクリックします。
 
-1. **Index Build Level** ページでコレクションを選択し、そのインデックスを確認します。インデックスが作成された各 FloatVector、Float16Vector、BFloat16Vector フィールドに対して、**Capacity-first**、**Balanced**、**Precision-first** のいずれかを選択できます。3 つのレベルのストレージ容量と検索再現率を比較するには、[Tune Index Build Level](./tune-index-build-level) を参照してください。ウィザードには、利用可能な場合、ソースのビルドレベルが表示されます。デフォルトの移行ルールを使用するには、選択を変更しないでください。その他のインデックスには、これらのルールが自動的に適用されます。
+1. **Index Build Level** ページでコレクションを選択し、そのインデックスを確認します。インデックス付きの各 FloatVector、Float16Vector、BFloat16Vector フィールドに対して、**Capacity-first**、**Balanced**、**Precision-first** のいずれかを選択できます。3 つのレベルのストレージ容量と検索再現率を比較するには、[Tune Index Build Level](/docs/byoc/tune-index-build-level) を参照してください。利用可能な場合は、ウィザードにソースのビルドレベルが表示されます。デフォルトの移行ルールを使用するには、選択内容を変更しないでください。他のインデックスには、これらのルールが自動的に適用されます。
 
 1. **Migrate** をクリックして移行を開始します。**Jobs** を開いて進行状況を追跡します。
 

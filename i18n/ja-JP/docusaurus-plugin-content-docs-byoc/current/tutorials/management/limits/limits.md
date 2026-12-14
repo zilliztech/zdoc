@@ -265,7 +265,7 @@ Zilliz Cloud では、Web コンソールでインポートするファイルに
 | Parquet | 1 GB | インポートの合計最大サイズは 1 TB で、最大 1,000 ファイルまで、各ファイルの最大サイズは 10 GB です。 |
 | Numpy | サポート対象外 | インポートの合計最大サイズは 1 TB で、最大 1,000 サブディレクトリまで、各サブディレクトリの最大サイズは 10 GB です。 |
 
-詳細については、[Storage Options](./data-import-storage-options) および [Format Options](./data-import-format-options) を参照してください。
+詳細については、[Storage Options](/docs/byoc/data-import-storage-options) と [Format Options](/docs/byoc/data-import-format-options) を参照してください。
 
 ## コンソールでのバックアップ\{#backup-on-console}
 

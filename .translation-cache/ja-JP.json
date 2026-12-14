@@ -1301,9 +1301,9 @@
       "translatedAt": "2026-12-10T14:56:28.297Z"
     },
     "content/en/byoc/tutorials/management/cmek/gcp-kms.md": {
-      "sourceHash": "0af28b84845f3833fb4eb853a2f0933e2185bb8c471a4f49a11689c675828096",
+      "sourceHash": "cb74534297dac132b84b3263e046b9657d804bcdd8f2270d98db3040a46d3aa3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cmek/gcp-kms.md",
-      "translatedAt": "2026-12-10T14:56:28.297Z"
+      "translatedAt": "2026-12-14T15:50:53.827Z"
     },
     "content/en/byoc/tutorials/management/cost-management/analyze-cost.md": {
       "sourceHash": "f12689f36adc8943278f61e197e216547262b53899dc0e602bd350e3ef70804c",
@@ -1396,9 +1396,9 @@
       "translatedAt": "2026-12-03T04:51:25.068Z"
     },
     "content/en/byoc/tutorials/management/limits/limits.md": {
-      "sourceHash": "8b742607a259bfa48afcbdc80730804d96b5bdfe1f512e6ca608b6988394af21",
+      "sourceHash": "91f63426b93a71325bb8bf22b65d883f8121daccf2820db940432965a56426d6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/limits/limits.md",
-      "translatedAt": "2026-12-07T12:38:28.524Z"
+      "translatedAt": "2026-12-14T15:50:53.827Z"
     },
     "content/en/byoc/tutorials/management/metrics-alerts/manage-notification-channels.md": {
       "sourceHash": "614740a8fefbf10bac26da747a194994a6d891e5112e2df8d6a9dbb5e54e83eb",
@@ -1441,9 +1441,9 @@
       "translatedAt": "2026-09-19T14:01:58.853Z"
     },
     "content/en/byoc/tutorials/management/migrations/migrate-between-clusters/offline-migration.md": {
-      "sourceHash": "449d4356a7aabf02a47891a11a2adf0001a6269fcf3da01e417e8f38ff4ed25d",
+      "sourceHash": "5082b8b729c5e1c373dca5a7d1586764579b345b4b8207a1896e9c1f2dd9a02e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
-      "translatedAt": "2026-11-24T11:59:48.651Z"
+      "translatedAt": "2026-12-14T15:50:53.827Z"
     },
     "content/en/byoc/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md": {
       "sourceHash": "34666328637a665930612b66aeb7ff96e87e3605a15a000c6ab5e9e6ee014d5a",
@@ -1451,9 +1451,9 @@
       "translatedAt": "2026-10-23T14:57:40.280Z"
     },
     "content/en/byoc/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md": {
-      "sourceHash": "b089074b8d5f2a9d19e5eed80599f4ad923ca8e3cc165bb511c0030f193b3fcc",
+      "sourceHash": "d3f8645002f3350f0aa315daff3de23f8cf97ae5f32b25023cf9b17cc30b2232",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md",
-      "translatedAt": "2026-11-10T13:08:08.036Z"
+      "translatedAt": "2026-12-14T15:50:53.827Z"
     },
     "content/en/byoc/tutorials/management/organizations/organization-settings.md": {
       "sourceHash": "03d7b2503339084f40cb7f2144a1889e6d2f65466a5a60618b49bf9a22d18a17",
@@ -1486,34 +1486,64 @@
       "translatedAt": "2026-11-18T12:31:16.860Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/agents-and-prompts.md": {
-      "sourceHash": "74958a17ffd1b4d2256081d93bb0bc5770aa5798b7a35355a414b7c3ab40f747",
+      "sourceHash": "fc4d8c651eb96273a056c160474a605bf7e7cc892a7a4e22d19a0249bc255162",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
-      "translatedAt": "2026-12-02T16:59:50.942Z"
+      "translatedAt": "2026-12-14T15:50:53.827Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md": {
       "sourceHash": "14a02c733a72a1972fb7aab24a743eb76b5fa17dcb7746a84fee9b44e0ca2299",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
       "translatedAt": "2026-12-04T11:53:46.959Z"
     },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md": {
+      "sourceHash": "25ec6304ec4e7247dd8e8082810f64d728c97e823a3b8794f58fc70212d8c73f",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",
+      "translatedAt": "2026-12-14T15:50:53.827Z"
+    },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md": {
-      "sourceHash": "400884dd149b96214c822932c5b6dd3bbeb952f1d67ea84a3d19f906af760792",
+      "sourceHash": "9666dab1b0978058519a91a4fa6df794d0f8e2add141e605c05a1cf22d373b3d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
-      "translatedAt": "2026-12-01T02:15:40.798Z"
+      "translatedAt": "2026-12-14T15:50:53.827Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md": {
-      "sourceHash": "04194b87cb4b32ba646e973f73461f426c925f3c00ad6012b4d6dac75bd42b15",
+      "sourceHash": "0209fe0f6f74c8e6e7f4db50eba3b2949d96364d3666ad288dcd8616b427b18e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md",
-      "translatedAt": "2026-12-07T12:38:28.524Z"
+      "translatedAt": "2026-12-14T15:50:53.827Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md": {
-      "sourceHash": "86301508504c27132f45082d67b3e13d9b1072cd06dbd2f709f6c5d580e943a3",
+      "sourceHash": "f13d08fd066f067fcb1e3aa526ba827334f20aa83d6a4cd08cb50215c7200728",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md",
-      "translatedAt": "2026-12-04T11:53:46.959Z"
+      "translatedAt": "2026-12-14T15:50:53.827Z"
+    },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts.md": {
+      "sourceHash": "29a4ba6d82b3a649a8174f324332190b5fa3d9a14c069ee6204f6a8dfb66f63d",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts.md",
+      "translatedAt": "2026-12-14T15:50:53.827Z"
+    },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts.md": {
+      "sourceHash": "bc8cadf324d5a0c174f015388ea66c7703516f196fc98f9405f47f25826874a2",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts.md",
+      "translatedAt": "2026-12-14T15:50:53.827Z"
+    },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md": {
+      "sourceHash": "df73c2af6385db3a30105aeccb4dbdd735d1208fb45c1c84706aa20daf69e57a",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md",
+      "translatedAt": "2026-12-14T15:50:53.827Z"
+    },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts.md": {
+      "sourceHash": "445070f1dad83d5739c5924543a9eeac093c8976492181da507a6af2d15d10f2",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts.md",
+      "translatedAt": "2026-12-14T15:50:53.827Z"
+    },
+    "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts.md": {
+      "sourceHash": "e5bba3d97a84dae75fc5fbb23f9c970542a0edf02f60b23200d1265b5d99c23b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts.md",
+      "translatedAt": "2026-12-14T15:50:53.827Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts.md": {
-      "sourceHash": "7a2e9af8dcf1e6eaac53c973759ac96f2b133db2576e38fd4a93dee7776b9290",
+      "sourceHash": "d4f43b0b0481b848d83f2405429d8d652b606692599ec2c1e9b255ef629dc432",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts.md",
-      "translatedAt": "2026-11-19T03:42:23.854Z"
+      "translatedAt": "2026-12-14T15:50:53.827Z"
     },
     "content/en/byoc/tutorials/tools/agents-and-prompts/zilliz-gemini-extension.md": {
       "sourceHash": "3be1b82eafc09eabc141235117bf5aeacf60cd1f7d4b7a67c8dc75d15a7f3aef",

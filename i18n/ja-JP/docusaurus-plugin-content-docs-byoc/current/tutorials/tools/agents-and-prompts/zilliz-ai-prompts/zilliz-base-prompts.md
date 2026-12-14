@@ -1,22 +1,20 @@
 ---
 title: "Base Prompt | BYOC"
 slug: /zilliz-base-prompts
-sidebar_label: "Base Prompt"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正しく効率的に実装するのに役立ちます。 | BYOC"
 type: origin
-token: Fb4Ywqocai1i56ktDT4cquNwnke
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-zilliz-base-prompts
+sidebar_label: "Base Prompt"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-base-prompts/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Base Prompt
 

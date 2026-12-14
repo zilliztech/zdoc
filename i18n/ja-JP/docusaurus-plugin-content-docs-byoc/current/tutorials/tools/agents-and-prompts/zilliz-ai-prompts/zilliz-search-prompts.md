@@ -1,22 +1,20 @@
 ---
 title: "Search | BYOC"
 slug: /zilliz-search-prompts
-sidebar_label: "Search"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このプロンプトを AI 搭載 IDE で使用すると、AI アシスタントが Zilliz Cloud の機能を正しく効率的に実装できるようになります。 | BYOC"
 type: origin
-token: ANK0wJQ8DibXxIkpYDEcScMHnYe
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-zilliz-search-prompts
+sidebar_label: "Search"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-search-prompts/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Search
 
@@ -149,7 +147,7 @@ Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し�
   )
   ```
 
-  ## BM25 full text search 
+  ## BM25 full text search
   ### Setup
 
   ```
