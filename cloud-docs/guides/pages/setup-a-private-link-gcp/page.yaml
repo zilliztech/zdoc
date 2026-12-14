@@ -1,0 +1,9 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/private-endpoint/setup-a-private-link-gcp
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "IojuwADAwiRK0hkl4pgcvC2QnQd"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"

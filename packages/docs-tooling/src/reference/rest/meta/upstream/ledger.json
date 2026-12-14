@@ -378,10 +378,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "rejected",
+      "reason": "Rejected 2026-12-14: opKey predates the api-keys to apiKeys family rename; the renamed family is adopted (see sibling entries) and neither the fragment nor the upstream spec carries this path.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "35-cloud-api-key-operations-v2.json"
     },
     {
@@ -411,10 +411,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the ACL role/group family; field sets match the fragment recursively and the upstream additions are format metadata plus a typed reserved scope map. Local enums, required arrays and minItems survive the mirror via preserveLocalRequired/preserveLocalScalarConstraints.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -422,10 +422,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "rejected",
+      "reason": "Rejected 2026-12-14: opKey predates the members/{userId} to members/{user_id} placeholder respelling; the renamed family is adopted (see sibling entries) and neither the fragment nor the upstream spec carries this path.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -455,10 +455,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the PrivateLink family and a recursive schema diff against the fragment shows identical field sets; remaining drift is prose-only (private endpoint vs PrivateLink terminology).",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "36-private-endpoint-operations-v2.json"
     },
     {
@@ -466,10 +466,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the ACL role/group family; field sets match the fragment recursively and the upstream additions are format metadata plus a typed reserved scope map. Local enums, required arrays and minItems survive the mirror via preserveLocalRequired/preserveLocalScalarConstraints.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -598,10 +598,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "rejected",
+      "reason": "Rejected 2026-12-14: opKey predates the api-keys to apiKeys family rename; the renamed family is adopted (see sibling entries) and neither the fragment nor the upstream spec carries this path.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "35-cloud-api-key-operations-v2.json"
     },
     {
@@ -609,10 +609,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "rejected",
+      "reason": "Rejected 2026-12-14: opKey predates the api-keys to apiKeys family rename; the renamed family is adopted (see sibling entries) and neither the fragment nor the upstream spec carries this path.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "35-cloud-api-key-operations-v2.json"
     },
     {
@@ -686,10 +686,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the ACL role/group family; field sets match the fragment recursively and the upstream additions are format metadata plus a typed reserved scope map. Local enums, required arrays and minItems survive the mirror via preserveLocalRequired/preserveLocalScalarConstraints.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -697,10 +697,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the ACL role/group family; field sets match the fragment recursively and the upstream additions are format metadata plus a typed reserved scope map. Local enums, required arrays and minItems survive the mirror via preserveLocalRequired/preserveLocalScalarConstraints.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -708,10 +708,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the ACL role/group family; field sets match the fragment recursively and the upstream additions are format metadata plus a typed reserved scope map. Local enums, required arrays and minItems survive the mirror via preserveLocalRequired/preserveLocalScalarConstraints.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -730,10 +730,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239: every structural divergence is settled by spec-divergence facts citing zilliz-cloud#12106/#12107 (201 creation responses, real 4xx error statuses, handler-enforced required fields and closed enum sets).",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "32-spark-job-v2.json"
     },
     {
@@ -752,10 +752,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "rejected",
+      "reason": "Rejected 2026-12-14: opKey predates the members/{userId} to members/{user_id} placeholder respelling; the renamed family is adopted (see sibling entries) and neither the fragment nor the upstream spec carries this path.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -796,10 +796,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the PrivateLink family and a recursive schema diff against the fragment shows identical field sets; remaining drift is prose-only (private endpoint vs PrivateLink terminology).",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "36-private-endpoint-operations-v2.json"
     },
     {
@@ -807,10 +807,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239: every structural divergence is settled by spec-divergence facts citing zilliz-cloud#12106/#12107 (201 creation responses, real 4xx error statuses, handler-enforced required fields and closed enum sets).",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "32-spark-job-v2.json"
     },
     {
@@ -829,10 +829,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the PrivateLink family and a recursive schema diff against the fragment shows identical field sets; remaining drift is prose-only (private endpoint vs PrivateLink terminology).",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "36-private-endpoint-operations-v2.json"
     },
     {
@@ -840,10 +840,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the ACL role/group family; field sets match the fragment recursively and the upstream additions are format metadata plus a typed reserved scope map. Local enums, required arrays and minItems survive the mirror via preserveLocalRequired/preserveLocalScalarConstraints.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -851,10 +851,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the ACL role/group family; field sets match the fragment recursively and the upstream additions are format metadata plus a typed reserved scope map. Local enums, required arrays and minItems survive the mirror via preserveLocalRequired/preserveLocalScalarConstraints.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -862,10 +862,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the ACL role/group family; field sets match the fragment recursively and the upstream additions are format metadata plus a typed reserved scope map. Local enums, required arrays and minItems survive the mirror via preserveLocalRequired/preserveLocalScalarConstraints.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -1059,10 +1059,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "rejected",
+      "reason": "Rejected 2026-12-14: opKey predates the api-keys to apiKeys family rename; the renamed family is adopted (see sibling entries) and neither the fragment nor the upstream spec carries this path.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "35-cloud-api-key-operations-v2.json"
     },
     {
@@ -1200,10 +1200,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239: every structural divergence is settled by spec-divergence facts citing zilliz-cloud#12106/#12107 (201 creation responses, real 4xx error statuses, handler-enforced required fields and closed enum sets).",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "32-spark-job-v2.json"
     },
     {
@@ -1212,9 +1212,9 @@
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
       "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
+      "reason": "Bootstrap external; 2026-12-14 external-reconciliation review: kept external until zilliz-cloud#12107 replaces the JsonNode backfill request bodies with typed schemas. The hand-authored field set (clusterId required plus the regional passthrough fields) stays authoritative meanwhile.",
       "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "decidedAt": "2026-12-14",
       "fragment": "32-spark-job-v2.json"
     },
     {
@@ -1223,9 +1223,9 @@
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
       "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
+      "reason": "Bootstrap external; 2026-12-14 external-reconciliation review: kept external until zilliz-cloud#12107 replaces the JsonNode backfill request bodies with typed schemas. The hand-authored field set (clusterId required plus the regional passthrough fields) stays authoritative meanwhile.",
       "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "decidedAt": "2026-12-14",
       "fragment": "32-spark-job-v2.json"
     },
     {
@@ -1233,10 +1233,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239: every structural divergence is settled by spec-divergence facts citing zilliz-cloud#12106/#12107 (201 creation responses, real 4xx error statuses, handler-enforced required fields and closed enum sets).",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "32-spark-job-v2.json"
     },
     {
@@ -1244,10 +1244,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239: every structural divergence is settled by spec-divergence facts citing zilliz-cloud#12106/#12107 (201 creation responses, real 4xx error statuses, handler-enforced required fields and closed enum sets).",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "32-spark-job-v2.json"
     },
     {
@@ -1266,10 +1266,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239: every structural divergence is settled by spec-divergence facts citing zilliz-cloud#12106/#12107 (201 creation responses, real 4xx error statuses, handler-enforced required fields and closed enum sets).",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "32-spark-job-v2.json"
     },
     {
@@ -1288,10 +1288,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239: the three 4xx responses were already settled as spec divergences (zilliz-cloud#12106) and the 202 payload mirrors the shared SparkJobPublicDetailResponse shape the describe operation already documents.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "32-spark-job-v2.json"
     },
     {
@@ -1299,10 +1299,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the PrivateLink family and a recursive schema diff against the fragment shows identical field sets; remaining drift is prose-only (private endpoint vs PrivateLink terminology).",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "36-private-endpoint-operations-v2.json"
     },
     {
@@ -1310,10 +1310,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the PrivateLink family and a recursive schema diff against the fragment shows identical field sets; remaining drift is prose-only (private endpoint vs PrivateLink terminology).",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "36-private-endpoint-operations-v2.json"
     },
     {
@@ -1321,10 +1321,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the ACL role/group family; field sets match the fragment recursively and the upstream additions are format metadata plus a typed reserved scope map. Local enums, required arrays and minItems survive the mirror via preserveLocalRequired/preserveLocalScalarConstraints.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -1420,10 +1420,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "rejected",
+      "reason": "Rejected 2026-12-14: opKey predates the api-keys to apiKeys family rename; the renamed family is adopted (see sibling entries) and neither the fragment nor the upstream spec carries this path.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "35-cloud-api-key-operations-v2.json"
     },
     {
@@ -1453,10 +1453,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the ACL role/group family; field sets match the fragment recursively and the upstream additions are format metadata plus a typed reserved scope map. Local enums, required arrays and minItems survive the mirror via preserveLocalRequired/preserveLocalScalarConstraints.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -1464,10 +1464,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "rejected",
+      "reason": "Rejected 2026-12-14: opKey predates the members/{userId} to members/{user_id} placeholder respelling; the renamed family is adopted (see sibling entries) and neither the fragment nor the upstream spec carries this path.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {
@@ -1497,10 +1497,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
       "firstSeenAt": "2026-10-28",
-      "classification": "external",
-      "reason": "Bootstrap: operation exists in the zdoc fragment but is not covered by the zilliz-cloud-control-plane upstream spec at the pinned commit. Confirm the intent (external surface, adopted legacy, or retirement with the nginx 301 checklist).",
-      "owner": "rest-upstream-bootstrap",
-      "decidedAt": "2026-10-28",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-14 external-reconciliation adjudication of refresh PR #2239 (control-plane @ f2d028e): the upstream now documents the ACL role/group family; field sets match the fragment recursively and the upstream additions are format metadata plus a typed reserved scope map. Local enums, required arrays and minItems survive the mirror via preserveLocalRequired/preserveLocalScalarConstraints.",
+      "owner": "doc-team",
+      "decidedAt": "2026-12-14",
       "fragment": "34-cloud-access-control-operations-v2.json"
     },
     {

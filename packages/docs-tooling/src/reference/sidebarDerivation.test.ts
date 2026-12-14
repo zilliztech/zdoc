@@ -28,8 +28,8 @@ function referenceSidebarNames(): string[] {
     .map(manual => manual.presentation.sidebar);
 }
 
-// English-only references (Terraform P0) declare no zh-CN publication, so the
-// zh derivation must not expect a sidebar for them.
+// Manuals without a zh-CN publication declare no zh sidebar, so the zh
+// derivation must not expect a sidebar for them.
 function zhReferenceSidebarNames(): string[] {
   return referenceSidebarNames().filter(sidebar => manualRegistry
     .find(manual => manual.presentation?.sidebar === sidebar)
@@ -266,5 +266,61 @@ describe('Chinese Reference sidebar derivation', () => {
     const seeded = readFileSync(path.join(repositoryRoot, `generated/en/sidebars/${keyed}.sidebar.js`), 'utf8');
     expect(entries.find(([relativePath]) => relativePath === `generated/en/sidebars/${keyed}.sidebar.js`))
       .toEqual([`generated/en/sidebars/${keyed}.sidebar.js`, seeded]);
+  });
+
+  it('keeps a generator-published zh sidebar byte-identical in the publication entries', () => {
+    const repositoryRoot = fixture();
+    const sidebars = referenceSidebarNames();
+    const keyed = sidebars[0];
+    write(repositoryRoot, 'config/reference-navigation.json', JSON.stringify({
+      targets: sidebars.map(sidebar => ({sidebar, landingPage: `api/${sidebar}/${sidebar}/${sidebar}.md`})),
+    }));
+    for (const sidebar of sidebars) {
+      write(repositoryRoot, `content/en/reference/api/${sidebar}/${sidebar}/${sidebar}.md`, [
+        '---',
+        `sidebar_label: ${sidebar} overview`,
+        '---',
+        `# ${sidebar}`,
+        '',
+      ].join('\n'));
+      write(repositoryRoot, `generated/en/sidebars/${sidebar}.sidebar.js`, [
+        `module.exports = [{type: 'doc', id: 'api/${sidebar}/${sidebar}/${sidebar}', label: '${sidebar} English'}]`,
+        '',
+      ].join('\n'));
+      if (!zhReferenceSidebarNames().includes(sidebar)) continue;
+      write(repositoryRoot, `content/zh-CN/reference/api/${sidebar}/${sidebar}/${sidebar}.md`, `# ${sidebar} 概览\n`);
+      // The zh publication (publish-group zh lane) writes its own sidebar with
+      // labels the content-metadata derivation cannot reproduce: the landing
+      // label differs from the zh page's sidebar_label, and categories carry
+      // i18n-overlay labels with no zh landing page to derive them from. The
+      // reconciliation must keep those bytes, or the sync candidate's
+      // reconcile-derived-set assert fails and the Fetch lane regresses the
+      // localized labels to English.
+      const generatorZhSidebar = [
+        {
+          type: 'doc',
+          id: `api/${sidebar}/${sidebar}/${sidebar}`,
+          label: `${sidebar} provider`,
+          key: `doc:api/${sidebar}/${sidebar}/${sidebar}`,
+        },
+        {type: 'category', label: `${sidebar} 分类`, key: `category:api/${sidebar}/${sidebar}`, items: []},
+      ];
+      write(repositoryRoot, `generated/zh-CN/sidebars/${sidebar}.sidebar.js`, `module.exports = ${JSON.stringify(generatorZhSidebar, null, 2)}\n`);
+    }
+
+    const entries = deriveReferenceSidebarPublicationEntries(repositoryRoot);
+    for (const sidebar of zhReferenceSidebarNames()) {
+      const seeded = readFileSync(path.join(repositoryRoot, `generated/zh-CN/sidebars/${sidebar}.sidebar.js`), 'utf8');
+      expect(entries.find(([relativePath]) => relativePath === `generated/zh-CN/sidebars/${sidebar}.sidebar.js`))
+        .toEqual([`generated/zh-CN/sidebars/${sidebar}.sidebar.js`, seeded]);
+    }
+    // The keyed manual's generator landing label ("provider") must survive: the
+    // zh page's own metadata ("概览") must not clobber it.
+    const keyedEntry = JSON.parse(entries
+      .find(([relativePath]) => relativePath === `generated/zh-CN/sidebars/${keyed}.sidebar.js`)![1]
+      .replace(/^module\.exports = /u, '')
+      .replace(/\n$/u, '')) as Array<{label: string}>;
+    expect(keyedEntry[0].label).toBe(`${keyed} provider`);
+    expect(keyedEntry[1].label).toBe(`${keyed} 分类`);
   });
 });

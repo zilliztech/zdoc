@@ -1,0 +1,10 @@
+schema_version: 1
+watchers:
+  cloud-describe-import-request:
+    commit: fd463383e3300587d6523684f8d7a78516695196
+  cloud-import-request:
+    commit: fd463383e3300587d6523684f8d7a78516695196
+  cloud-list-import-jobs-request:
+    commit: fd463383e3300587d6523684f8d7a78516695196
+  volume-import-request:
+    commit: fd463383e3300587d6523684f8d7a78516695196

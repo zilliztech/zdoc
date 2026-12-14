@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/limits/api-comparison
+  - manual: guides-byoc
+    path: tutorials/management/limits/api-comparison
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "DAk8w3GCJiuUTTkms6IcMtnAnMf"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"
