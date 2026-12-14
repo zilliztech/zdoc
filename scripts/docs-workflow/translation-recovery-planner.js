@@ -11,7 +11,7 @@ const {readPublicationDocument} = require('./publication-contracts')
 const {validatePublicationHandoffMetadata} = require('./monitor-translation-progress')
 const {validateTranslationRecoveryHandoff} = require('./translation-handoff')
 const {resolveAuthorityCheckpoint} = require('./translation-batch-set')
-const {ownedSourcePaths} = require('../translation/reconciliation-discovery')
+const {ownedSourcePaths, preservedSourcePaths} = require('../translation/reconciliation-discovery')
 const {loadTypeScript} = require('../lib/load-typescript')
 const {resolveTranslationTarget} = loadTypeScript('../../packages/docs-tooling/src/translation/targets.ts')
 
@@ -851,6 +851,16 @@ function resolveQueueOwnedTarget(repositoryRoot, targetBranch) {
 // commit restores the pairing, provided the recovered group's own source
 // content did not change in between; otherwise the retained translations are
 // no longer restorable and a fresh translation run is required.
+//
+// Preserved (master-authoritative) landing pages are not the group's own
+// source content: Fetch never publishes them, so the group's publish
+// checkpoint never advances for them, while master→dev sync and the derived
+// state reconciliation legitimately re-bind the manifest to sync candidates
+// at which those pages differ. Their Chinese translations belong to the
+// reference-landings group anchored at the branch tip, and the reconciliation
+// rebuild's bootstrap already accepts a translated record that lags an
+// English landing change. The drift check therefore ignores preserved paths;
+// any other difference is still fatal.
 function resolveReferenceManifestCheckpoint({repository, sourceCheckpointSha, sourceBaselineSha, targetBaselineSha, group}) {
   const manifestResult = spawnSync('git', ['show', `${targetBaselineSha}:generated/en/manifests/reference.json`], {cwd: repository, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024})
   let manifestSourceCommit = null
@@ -870,18 +880,37 @@ function resolveReferenceManifestCheckpoint({repository, sourceCheckpointSha, so
       throw new Error(`Reference source manifest commit is not a descendant of the ${label}; manual confirmation required`)
     }
   }
-  for (const sourcePath of ownedSourcePaths(group, 'zh-CN-reference')) {
+  const preserved = new Set(preservedSourcePaths(group, 'zh-CN-reference'))
+  const isPreserved = filePath => [...preserved].some(preservedPath => (
+    filePath === preservedPath || filePath.startsWith(`${preservedPath}/`)))
+  for (const sourceRoot of ownedSourcePaths(group, 'zh-CN-reference')) {
     const trees = [sourceCheckpointSha, manifestSourceCommit].map(commit => {
-      const resolved = spawnSync('git', ['ls-tree', commit, '--', sourcePath], {cwd: repository, encoding: 'utf8'})
-      if (resolved.status !== 0) throw new Error(String(resolved.stderr || '').trim() || `Unable to resolve ${sourcePath} at ${commit}`)
-      const entry = resolved.stdout.trim()
-      return entry === '' ? null : entry.split('\t')[0].split(/\s+/)[2]
+      const resolved = spawnSync('git', ['ls-tree', '-r', commit, '--', sourceRoot], {cwd: repository, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024})
+      if (resolved.status !== 0) throw new Error(String(resolved.stderr || '').trim() || `Unable to resolve ${sourceRoot} at ${commit}`)
+      const files = new Map()
+      for (const line of resolved.stdout.split('\n')) {
+        if (!line) continue
+        const separator = line.indexOf('\t')
+        if (separator < 0) continue
+        const filePath = line.slice(separator + 1)
+        if (isPreserved(filePath)) continue
+        files.set(filePath, line.slice(0, separator).split(/\s+/)[2])
+      }
+      return files
     })
-    if (trees[0] !== trees[1]) {
+    if (!sameFileTree(trees[0], trees[1])) {
       throw new Error(`Reference source for zh-CN-reference/${group} changed between the source checkpoint and the target baseline manifest commit; a fresh translation run is required`)
     }
   }
   return manifestSourceCommit
+}
+
+function sameFileTree(left, right) {
+  if (left.size !== right.size) return false
+  for (const [filePath, blob] of left) {
+    if (right.get(filePath) !== blob) return false
+  }
+  return true
 }
 
 function parseArgs(argv) {
