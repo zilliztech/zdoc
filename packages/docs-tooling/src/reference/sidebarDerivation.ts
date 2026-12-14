@@ -29,6 +29,20 @@ const ZH_REFERENCE_SIDEBARS = new Set(
     .map(manual => manual.presentation.sidebar),
 );
 
+// Sidebars whose zh bytes are written by the manual's own publish-group lane:
+// specGenerated reference manuals (REST, CLI, terraform) generate Chinese from
+// in-repo fragments plus a per-locale i18n overlay — the same predicate
+// chineseGroupOrder() uses to keep them resolvable zh-CN publication groups.
+// Their generators localize category and landing labels the content-metadata
+// derivation below cannot reproduce (terraform P3), so group-scoped zh refreshes
+// must keep the published bytes instead of re-deriving them.
+const GENERATOR_OWNED_ZH_REFERENCE_SIDEBARS = new Set(
+  referencePresentations
+    .filter(manual => manual.presentation.specGenerated === true
+      && manual.publications['zh-CN']?.enabled === true)
+    .map(manual => manual.presentation.sidebar),
+);
+
 export type SidebarItem = string | Readonly<Record<string, unknown>>;
 
 type DocumentMetadata = Readonly<{
@@ -415,6 +429,23 @@ export function deriveZhCnReferenceSidebarGroupEntries(
   return publishedReferenceSidebars(repositoryRoot, names.filter(name => ZH_REFERENCE_SIDEBARS.has(name)))
     .map(name => {
       const target = targets.get(name)!;
+      // A generator-owned manual's published zh sidebar is the product of its
+      // publish-group lane, not of translated content: re-deriving it here
+      // would silently commit English category labels (and a clobbered landing
+      // label) onto dev whenever the translation lane refreshes a group that
+      // contains the manual — `reference-landings` includes every non-restful
+      // reference. Mirror the publication-entries path: keep the generator's
+      // bytes and only re-anchor the landing; a manual whose zh sidebar has not
+      // been published yet still derives from the English template.
+      const publishedZhTemplate = GENERATOR_OWNED_ZH_REFERENCE_SIDEBARS.has(name)
+        ? loadPublishedZhTemplate(repositoryRoot, name)
+        : null;
+      if (publishedZhTemplate) {
+        return [
+          `generated/zh-CN/sidebars/${name}.sidebar.js`,
+          serializeSidebar(normalizeLandingDocument(publishedZhTemplate, sourceDocuments, target.landingId)),
+        ] as const;
+      }
       const normalized = normalizeLandingDocument(loadEnglishTemplate(repositoryRoot, name), sourceDocuments, target.landingId);
       const derived = deriveReferenceSidebar({targetRoot, template: normalized, excludedDocIds});
       return [`generated/zh-CN/sidebars/${name}.sidebar.js`, serializeSidebar(derived)] as const;
