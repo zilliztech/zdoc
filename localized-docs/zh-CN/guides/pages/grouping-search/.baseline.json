@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "grouping-search",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
     "en_path": "content/en/guides/tutorials/development/search-and-query/grouping-search.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/grouping-search.json",
-    "file_sha256": "e396b7971a2ddadf84e843fc13b1c31f12451af4946e627e45ef00d66bd5c9d3",
+    "file_sha256": "19ba5751c03219ae417eb250afad315066307ce133d48971c222acaadc54e50b",
     "channels": {
-      "current_sha256": "fb443882be98c1ec651132ac0ab4560859610bddbcd5c7576db13fd616aabbf8",
-      "next_sha256": "fb443882be98c1ec651132ac0ab4560859610bddbcd5c7576db13fd616aabbf8"
+      "current_sha256": "c9097226d728ad3729f8f0a4c3e8d41251b7b79e5e38b38e9ea7616220989891",
+      "next_sha256": "c9097226d728ad3729f8f0a4c3e8d41251b7b79e5e38b38e9ea7616220989891"
     }
   },
   "zh_reviewed": {
     "source_sha256": "3ff138f6bb2179f1397f8f7bf40c0345e7ebeeab053ae1ab69a28575272b3d0d",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:40:35.077Z"
+    "updated_at": "2026-12-14T00:14:47.356Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,7 +34,7 @@
     },
     {
       "anchor": "grouping-search",
-      "en_sha256": "157e9d902a050f34ad90391e67b26a3031891e1f88249e4b844333f2d04165b4",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "2b690399ab02c8e3b3ceb4c0742ae09a464700d8a8e43e13d71261fde316d22d",
       "code_blocks": [
         {
@@ -91,7 +91,7 @@
     },
     {
       "anchor": "set-group-size",
-      "en_sha256": "4302185550a37cd9bbdb7a648bd37bd252cb877f920f309d953d97cec1b9d6d3",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "4bc2656dcf12bdb9046189557972c9896900e3c1c30d423ea92dc0be0a689b99",
       "code_blocks": [
         {
@@ -143,7 +143,7 @@
     },
     {
       "anchor": "order-groups-by-a-scalar-field",
-      "en_sha256": "3b6dcfdb1fb7dbc56fd4bc18a6adcf7b36f09add5ebd019485971dcd547d212a",
+      "en_sha256": "7f925bed95bd9e3fcea0affe271fc262f05487534f2d3bc4d7fceb361ff2b625",
       "zh_sha256": "e88f82a2db930cd09b15ea5f220d16fe19499b586a15bddaed106d798db22cf7",
       "code_blocks": [
         {
