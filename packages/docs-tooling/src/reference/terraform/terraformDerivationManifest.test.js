@@ -36,7 +36,11 @@ test('hashes the complete derivation input set and nothing else', () => {
   assert.ok(!files.includes('categories.json'))
   assert.ok(!files.includes('summary-overrides.json'))
   assert.ok(!files.some(file => file.startsWith('upstream/')))
-  assert.ok(!files.some(file => file.startsWith('i18n/')))
+  // The zh overlay is a derivation input since P3: zh generation reads it, so
+  // a translation edit must register as derivation drift. Nothing else under
+  // i18n/ may join the hash set.
+  assert.ok(files.includes('i18n/zh-CN.json'))
+  assert.ok(files.every(file => file === 'i18n/zh-CN.json' || !file.startsWith('i18n/')))
   for (const value of Object.values(hashes)) assert.match(value, /^[a-f0-9]{64}$/)
 })
 

@@ -50,7 +50,7 @@ describe('reference presentation path-filters drift check', () => {
     }
     expect(targets.navigation.find(entry => entry.kind === 'terraform')).toMatchObject({
       landingHref: '/reference/terraform',
-      sites: ['en'],
+      sites: ['en', 'zh-CN'],
       landingChannel: 'next',
     });
   });

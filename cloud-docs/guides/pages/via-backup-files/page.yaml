@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/management/migrations/migrate-from-milvus/via-backup-files
+  - manual: guides-byoc
+    path: tutorials/management/migrations/migrate-from-milvus/via-backup-files
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "IO4fwm5fJiroaoktKeIcbdkDnRb"
+  migrated_from_dev_sha: "55896fd40f40170ed46b0263e0f0bf1a99abf8c8"
