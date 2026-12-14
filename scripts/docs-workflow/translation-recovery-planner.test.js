@@ -1287,6 +1287,26 @@ test('resolveReferenceManifestCheckpoint rejects when the recovered group source
   }), /changed between the source checkpoint and the target baseline manifest commit/)
 })
 
+test('resolveReferenceManifestCheckpoint forwards when only a preserved landing page changed', async t => {
+  const repository = referenceForwardingRepository(t)
+  // The java landing page is master-authoritative: it reaches the content
+  // branch through the master→dev sync (which re-binds the manifest to the
+  // sync candidate) and never through a fetch publish, so the checkpoint
+  // cannot advance for it.
+  repository.write('content/en/reference/api/java/java/java.md', 'landing page advanced\n')
+  const landingCommit = repository.commit('java landing page moves outside a fetch publish')
+  repository.bindManifest(landingCommit)
+  const targetBaseline = repository.commit('baseline binds the landing commit')
+  const resolved = resolveReferenceManifestCheckpoint({
+    repository: repository.root,
+    sourceCheckpointSha: repository.sourceCheckpoint,
+    sourceBaselineSha: repository.sourceBaseline,
+    targetBaselineSha: targetBaseline,
+    group: 'java',
+  })
+  assert.equal(resolved, landingCommit)
+})
+
 test('resolveReferenceManifestCheckpoint rejects a manifest commit outside the checkpoint lineage', async t => {
   const repository = referenceForwardingRepository(t)
   repository.run(['checkout', '-q', '-b', 'side', repository.sourceBaseline])
