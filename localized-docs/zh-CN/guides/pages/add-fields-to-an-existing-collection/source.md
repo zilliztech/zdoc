@@ -63,13 +63,20 @@ description: "随着 Collection 从开发阶段进入生产阶段，其 Schema �
 
 请根据要添加的是用户自定义字段，还是生成向量字段的 Function 来选择工作流：
 
-- [添加用户自定义标量字段](./add-fields-to-an-existing-collection#add-user-defined-scalar-fields)，适用于需要用于过滤、查询输出或应用逻辑的新 Metadata 的场景。
+- [添加用户自定义标量字段](#add-user-defined-scalar-fields)，适用于需要用于过滤、查询输出或应用逻辑的新 Metadata 的场景。
 
-- [添加用户自定义向量字段](./add-fields-to-an-existing-collection#add-user-defined-vector-fields)，适用于应用生成 Embedding，并将向量值写入 Zilliz Cloud 的场景。
+- [添加 StructArray 字段](#add-structarray-fields)，适用于需要一个数组字段，且该字段的元素共享相同 Struct Schema 的场景。
 
-- [添加 Function 及其生成的向量字段](./add-fields-to-an-existing-collection)，适用于需要由 Zilliz Cloud 根据现有字段生成向量值的场景，例如根据文本生成 BM25 稀疏向量或 MinHash 签名。
+- [添加用户自定义向量字段](#add-user-defined-vector-fields)，适用于应用生成 Embedding，并将向量值写入 Zilliz Cloud 的场景。
+
+- [添加 Function 及其生成的向量字段](#add-a-function-and-its-generated-vector-field)，适用于需要由 Zilliz Cloud 根据现有字段生成向量值的场景，例如根据文本生成 BM25 稀疏向量或 MinHash 签名。
+
+- [向现有 StructArray 字段添加子字段](#add-a-sub-field-to-an-existing-structarray-field)，适用于现有 Struct 元素需要新增属性的场景。该功能在与 Milvus v3.0.x 兼容的 Dedicated 集群上受支持；目前尚不适用于 On-Demand 集群。
 
 在这些情况下，字段总数不能超过 Zilliz Cloud 的字段数量限制。详情请参阅 [Zilliz Cloud 限制](./limits#fields)。
+
+<a id="add-user-defined-scalar-fields-milvus-26x"></a>
+<a id="add-user-defined-scalar-fields--milvus-26x"></a>
 
 ### 添加用户自定义标量字段\{#add-user-defined-scalar-fields}
 
@@ -1723,80 +1730,6 @@ curl --request POST \
 
 如果 `image_vector` 是 Collection 中的最后一个向量字段，删除操作会被拒绝。
 
-### 删除 StructArray 子字段 \{#drop-a-structarray-subfield}
-
-通过 `drop_collection_field()` 传入子字段路径，即可从 StructArray 字段中删除单个子字段。Milvus 会将该子字段及其索引一并从 Schema 中移除；其数据的回收方式见下文「删除字段后何时回收存储空间？」。该能力在兼容 Milvus v3.0.x 的 Dedicated 集群上支持；湖检索型暂不支持。
-
-以下示例假设 `my_collection` 中存在带有 `lang` 子字段的 StructArray 字段 `chunks`，并仅删除该子字段。
-
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
-<TabItem value='python'>
-
-```python
-from pymilvus import MilvusClient
-
-client = MilvusClient(uri="YOUR_CLUSTER_ENDPOINT")
-
-# highlight-start
-client.drop_collection_field(
-    collection_name="my_collection",
-    field_name="chunks[lang]",
-)
-# highlight-end
-```
-
-</TabItem>
-
-<TabItem value='go'>
-
-```go
-import (
-    "context"
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
-ctx := context.Background()
-
-cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "YOUR_CLUSTER_ENDPOINT",
-})
-if err != nil {
-    fmt.Println(err)
-    return
-}
-
-// highlight-start
-err = cli.DropCollectionField(ctx, milvusclient.NewDropCollectionFieldOption("my_collection", "chunks[lang]"))
-// highlight-end
-if err != nil {
-    fmt.Println(err)
-    return
-}
-```
-
-</TabItem>
-
-<TabItem value='bash'>
-
-```bash
-curl --request POST \
-  --url "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/fields/drop" \
-  --header "Content-Type: application/json" \
-  --data-raw '{
-    "collectionName": "my_collection",
-    "fieldName": "chunks[lang]"
-  }'
-```
-
-</TabItem>
-</Tabs>
-
-不能删除 StructArray 字段的最后一个子字段、Collection 的最后一个向量字段，或被 Function 使用的子字段。如需删除整个 StructArray 字段，请按上文示例直接按字段名删除。子字段被删除后，仍携带该子字段的 insert 和 upsert 请求会被拒绝。
-
-在仍有查询针对某个子字段运行时删除它可能出现瞬时失败：基于旧 Schema 构建的查询计划会继续执行一小段时间并报内部错误。请在删除子字段前等待针对它的查询结束，或在查询结束后重试删除操作。
-
 ### 删除 Function 及其生成的向量字段 | PUBLIC\{#drop-a-function-and-its-generated-vector-field}
 
 当不再需要某个 Function 或其生成的向量字段时，请使用此操作，例如删除 BM25 Function 及其生成的稀疏向量字段。
@@ -1912,6 +1845,80 @@ await client.DropFunctionFieldAsync(new DropFunctionFieldReq
 操作成功后，`describe_collection()` 不再返回已删除的 Function 或其生成的向量字段。Function 的输入字段仍保留在 Schema 中。
 
 如果删除 Function 输出字段会导致 Collection 中不再包含任何向量字段，则该操作会被拒绝。
+
+### 删除 StructArray 子字段 \{#drop-a-structarray-subfield}
+
+通过 `drop_collection_field()` 传入子字段路径，即可从 StructArray 字段中删除单个子字段。Milvus 会将该子字段及其索引一并从 Schema 中移除；其数据的回收方式见下文「删除字段后何时回收存储空间？」。该能力在兼容 Milvus v3.0.x 的 Dedicated 集群上支持；湖检索型暂不支持。
+
+以下示例假设 `my_collection` 中存在带有 `lang` 子字段的 StructArray 字段 `chunks`，并仅删除该子字段。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+from pymilvus import MilvusClient
+
+client = MilvusClient(uri="YOUR_CLUSTER_ENDPOINT")
+
+# highlight-start
+client.drop_collection_field(
+    collection_name="my_collection",
+    field_name="chunks[lang]",
+)
+# highlight-end
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "context"
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx := context.Background()
+
+cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "YOUR_CLUSTER_ENDPOINT",
+})
+if err != nil {
+    fmt.Println(err)
+    return
+}
+
+// highlight-start
+err = cli.DropCollectionField(ctx, milvusclient.NewDropCollectionFieldOption("my_collection", "chunks[lang]"))
+// highlight-end
+if err != nil {
+    fmt.Println(err)
+    return
+}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+  --url "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/fields/drop" \
+  --header "Content-Type: application/json" \
+  --data-raw '{
+    "collectionName": "my_collection",
+    "fieldName": "chunks[lang]"
+  }'
+```
+
+</TabItem>
+</Tabs>
+
+不能删除 StructArray 字段的最后一个子字段、Collection 的最后一个向量字段，或被 Function 使用的子字段。如需删除整个 StructArray 字段，请按上文示例直接按字段名删除。子字段被删除后，仍携带该子字段的 insert 和 upsert 请求会被拒绝。
+
+在仍有查询针对某个子字段运行时删除它可能出现瞬时失败：基于旧 Schema 构建的查询计划会继续执行一小段时间并报内部错误。请在删除子字段前等待针对它的查询结束，或在查询结束后重试删除操作。
 
 ## 常见问题\{#faq}
 
