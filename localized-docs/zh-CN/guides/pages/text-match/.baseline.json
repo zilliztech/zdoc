@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "text-match",
-    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
+    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
     "en_path": "content/en/guides/tutorials/development/search-and-query/text-match.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/text-match.json",
-    "file_sha256": "3642e937f96b5fa840cd5527069946b8dccae6ed5a6d4ccb33888826ef51b0d5",
+    "file_sha256": "08afadd00abf8f074a1e3d12e0a7d75b4e199a46308d2949b087f9e441483e4b",
     "channels": {
-      "current_sha256": "26b6407bd8e83f94d0788b86bfbe8660de4d84ac1905bcc79f8b24db2dda712f",
-      "next_sha256": "26b6407bd8e83f94d0788b86bfbe8660de4d84ac1905bcc79f8b24db2dda712f"
+      "current_sha256": "5bdaae00292a21a3d8d95fedad99b554457fe473568ce4957607df4f345b6e26",
+      "next_sha256": "5bdaae00292a21a3d8d95fedad99b554457fe473568ce4957607df4f345b6e26"
     }
   },
   "zh_reviewed": {
     "source_sha256": "9761490fde2a2b29c2695c8c9040d567e909280ad9d78acfcaa3b42eb7406d17",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-08T00:11:38.203Z"
+    "updated_at": "2026-12-14T00:14:47.356Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -272,7 +272,7 @@
     },
     {
       "anchor": "textmatchfuzzy-expression-syntax-or-public",
-      "en_sha256": "7a76d72b668f65855deceee897362b86a872359371e0a7e3ee31f8f16cb23c28",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "36176c592048ed7f09122459585ba19b90e9f45c4e1caf05d088b1ac106a72be",
       "code_blocks": [
         {
