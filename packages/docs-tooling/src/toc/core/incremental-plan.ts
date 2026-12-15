@@ -106,13 +106,25 @@ function compareCodePoints(left: string, right: string): number {
 }
 
 function normalizePath(rawPath: string): string {
-  const normalized = String(rawPath ?? '')
-    .trim()
-    .replaceAll('\\', '/')
-    .replace(/^(?:\.\/)+/u, '')
-    .replace(/\/+/gu, '/')
-    .replace(/\/+$/u, '')
-  return normalized
+  if (typeof rawPath !== 'string') {
+    throw new Error(`Repository path must be a string; received ${typeof rawPath}`)
+  }
+  if (/[\x00-\x1f\x7f]/u.test(rawPath)) {
+    throw new Error(`Unsafe repository path contains control characters: ${JSON.stringify(rawPath)}`)
+  }
+  const trimmed = rawPath.trim().replaceAll('\\', '/')
+  if (!trimmed) return ''
+  const stripped = trimmed.replace(/^\/+/u, '').replace(/\/+$/u, '')
+  if (!stripped) return ''
+  const segments: string[] = []
+  for (const segment of stripped.split('/')) {
+    if (!segment || segment === '.') continue
+    if (segment === '..') {
+      throw new Error(`Unsafe repository path contains parent traversal: ${rawPath}`)
+    }
+    segments.push(segment)
+  }
+  return segments.join('/')
 }
 
 function matchesPathRoot(filePath: string, root: string): boolean {
@@ -238,6 +250,7 @@ export function planGuidesIncrementalPublish(
     if (matchesPathRoot(filePath, 'toc/en/guides')) {
       guidesPaths.push(filePath)
       enTocChanged = true
+      enNeedsUpstreamMilvusRepo = true
       enChangedTocFiles.push(filePath)
       enReasons.add('toc-en-guides')
       continue
@@ -269,6 +282,7 @@ export function planGuidesIncrementalPublish(
     if (matchesPathRoot(filePath, 'releases')) {
       guidesPaths.push(filePath)
       enRebuildAll = true
+      enNeedsUpstreamMilvusRepo = true
       zhRebuildAll = true
       enReasons.add('releases')
       zhReasons.add('releases')
@@ -278,12 +292,19 @@ export function planGuidesIncrementalPublish(
     // 7. Production compiler kernels -> tooling + Guides site full rebuild (mixed route)
     //    Test-only files (*.test.*, *.spec.*, */testing/*) stay tooling-only.
     if (!isTestOnlyPath(filePath)) {
-      if (matchesPathRoot(filePath, 'packages/docs-tooling/src/shared-docs')) {
+      if (
+        matchesPathRoot(filePath, 'packages/docs-tooling/src/shared-docs') ||
+        matchesPathRoot(filePath, 'packages/docs-tooling/src/mdx')
+      ) {
         toolingPaths.push(filePath)
         compilerKernelPaths.push(filePath)
         enRebuildAll = true
         enNeedsUpstreamMilvusRepo = true
-        enReasons.add('compiler-kernel:shared-docs')
+        enReasons.add(
+          matchesPathRoot(filePath, 'packages/docs-tooling/src/mdx')
+            ? 'compiler-kernel:mdx'
+            : 'compiler-kernel:shared-docs',
+        )
         continue
       }
       if (matchesPathRoot(filePath, 'packages/docs-tooling/src/cloud-docs')) {

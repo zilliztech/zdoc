@@ -127,7 +127,7 @@ describe('planGuidesIncrementalPublish', () => {
     expect(root.zh.localizedPages).toEqual([])
   })
 
-  it('classifies toc/en/guides/** and toc/zh-CN/guides/** independently without forcing upstream milvus repo', () => {
+  it('classifies toc/en/guides/** (with needsUpstreamMilvusRepo) and toc/zh-CN/guides/** independently', () => {
     const enToc = planGuidesIncrementalPublish({
       changedPaths: ['toc/en/guides/management.yaml', 'toc/en/guides/index.yaml'],
     })
@@ -135,7 +135,7 @@ describe('planGuidesIncrementalPublish', () => {
     expect(enToc.en.affected).toBe(true)
     expect(enToc.en.tocChanged).toBe(true)
     expect(enToc.en.rebuildAll).toBe(false)
-    expect(enToc.en.needsUpstreamMilvusRepo).toBe(false)
+    expect(enToc.en.needsUpstreamMilvusRepo).toBe(true)
     expect(enToc.en.changedTocFiles).toEqual(['toc/en/guides/index.yaml', 'toc/en/guides/management.yaml'])
     expect(enToc.zh.affected).toBe(false)
 
@@ -172,11 +172,12 @@ describe('planGuidesIncrementalPublish', () => {
     expect(releases.route).toBe('guides-only')
     expect(releases.en.affected).toBe(true)
     expect(releases.en.rebuildAll).toBe(true)
+    expect(releases.en.needsUpstreamMilvusRepo).toBe(true)
     expect(releases.zh.affected).toBe(true)
     expect(releases.zh.rebuildAll).toBe(true)
   })
 
-  it('routes production compiler kernels to mixed with exact site rebuildAll flags', () => {
+  it('routes production compiler kernels (including mdx) to mixed with exact site rebuildAll flags', () => {
     const sharedKernel = planGuidesIncrementalPublish({
       changedPaths: ['packages/docs-tooling/src/shared-docs/core/compile.ts'],
     })
@@ -187,6 +188,17 @@ describe('planGuidesIncrementalPublish', () => {
     expect(sharedKernel.en.needsUpstreamMilvusRepo).toBe(true)
     expect(sharedKernel.zh.affected).toBe(false)
     expect(sharedKernel.compilerKernelPaths).toEqual(['packages/docs-tooling/src/shared-docs/core/compile.ts'])
+
+    const mdxKernel = planGuidesIncrementalPublish({
+      changedPaths: ['packages/docs-tooling/src/mdx/validate.cjs'],
+    })
+    expect(mdxKernel.route).toBe('mixed')
+    expect(mdxKernel.needsToolingSync).toBe(true)
+    expect(mdxKernel.needsGuidesPublish).toBe(true)
+    expect(mdxKernel.en.rebuildAll).toBe(true)
+    expect(mdxKernel.en.needsUpstreamMilvusRepo).toBe(true)
+    expect(mdxKernel.zh.affected).toBe(false)
+    expect(mdxKernel.compilerKernelPaths).toEqual(['packages/docs-tooling/src/mdx/validate.cjs'])
 
     const cloudKernel = planGuidesIncrementalPublish({
       changedPaths: ['packages/docs-tooling/src/cloud-docs/core/compile.ts'],
@@ -232,6 +244,8 @@ describe('planGuidesIncrementalPublish', () => {
         'packages/docs-tooling/src/cloud-docs/core/compile.spec.ts',
         'packages/docs-tooling/src/cloud-docs/testing/fixtures/sample.md',
         'packages/docs-tooling/src/localized-docs/testing/check.test.ts',
+        'packages/docs-tooling/src/mdx/validate.test.cjs',
+        'packages/docs-tooling/src/mdx/cli.test.ts',
         'packages/docs-tooling/src/toc/testing/incremental-plan.test.ts',
         'packages/docs-tooling/src/manuals/registry.test.ts',
         'packages/docs-tooling/src/markdown/accidentalMathSpans.test.js',
@@ -315,6 +329,35 @@ describe('planGuidesIncrementalPublish', () => {
     })
     expect(plan.forbiddenDevOwned).toEqual(['custom-dev/page.md'])
     expect(plan.toolingPaths).toEqual(['custom-dev/allowed.md'])
+  })
+
+  it('hardens path normalization against leading slashes, dot segments, traversal, and control characters', () => {
+    const normalizedBypass = planGuidesIncrementalPublish({
+      changedPaths: [
+        '/content/en/guides/tutorials/foo.md',
+        './content/./en/guides/tutorials/bar.md',
+        '.',
+        './',
+      ],
+    })
+    expect(normalizedBypass.forbiddenDevOwned).toEqual([
+      'content/en/guides/tutorials/bar.md',
+      'content/en/guides/tutorials/foo.md',
+    ])
+    expect(normalizedBypass.changedPaths).toEqual([
+      'content/en/guides/tutorials/bar.md',
+      'content/en/guides/tutorials/foo.md',
+    ])
+
+    for (const unsafe of [
+      'deploy/../content/en/foo.md',
+      'shared-docs/guides/pages/../source.yaml',
+      '../escape.md',
+      'cloud-docs/guides/pages/foo\u0000/source.md',
+      'cloud-docs/guides/pages/foo\n/source.md',
+    ]) {
+      expect(() => planGuidesIncrementalPublish({ changedPaths: [unsafe] }), unsafe).toThrow(/Unsafe repository path/u)
+    }
   })
 
   it('classifies mixed guides + tooling changes as mixed and normalizes paths deterministically', () => {

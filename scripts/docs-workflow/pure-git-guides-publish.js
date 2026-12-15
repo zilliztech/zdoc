@@ -24,11 +24,16 @@ const { validateGuidesSite } = require('../validate-guides-coverage')
 const { validateGeneratedSidebarsForSite } = require('../validate-generated-sidebars')
 const sharedPagePublication = require('../../packages/docs-tooling/src/lark/sharedPagePublication')
 const sharedPageRouting = require('../../packages/docs-tooling/src/lark/sharedPageRouting')
+const renderIdentity = require('../../packages/docs-tooling/src/lark/sharedPageRenderIdentity')
 const cloudPageBundle = require('../../packages/docs-tooling/src/lark/cloudPageBundle')
 const { assertSourceCompleteness, hashSnapshot } = require('../../packages/docs-tooling/src/lark/sourceCompleteness')
 const { promoteCandidateSnapshot, writeSnapshot } = require('../../packages/docs-tooling/src/lark/sourceSnapshot')
 
-const { planGuidesIncrementalPublish } = loadTypeScript(
+const {
+  DEFAULT_DEV_OWNED_PATHS,
+  DEFAULT_MASTER_AUTHORITATIVE_PATHS,
+  planGuidesIncrementalPublish,
+} = loadTypeScript(
   path.resolve(__dirname, '../../packages/docs-tooling/src/toc/core/incremental-plan.ts'),
 )
 const { resolvePublicationGroupWorkflow } = loadTypeScript(
@@ -56,6 +61,14 @@ const SHARED_PUBLICATION_AUTHORITY_PATH = 'generated/en/manifests/shared-pages/g
 const CLOUD_PUBLICATION_AUTHORITY_PATH = 'generated/en/manifests/cloud-pages/guides/_publication.json'
 const LOCALIZED_PUBLICATION_AUTHORITY_PATH = 'generated/zh-CN/manifests/localized-pages/guides/_publication.json'
 const MASTER_TOOLING_SYNC_CONTRACT_PATH = 'deploy/contracts/master-tooling-sync.json'
+
+const SEED_DEV_OWNED_DIRS = Object.freeze([
+  'content',
+  'generated',
+  'packages/docs-tooling/src/lark/meta/assembly',
+  'packages/docs-tooling/src/lark/meta/reports',
+  'packages/docs-tooling/src/lark/meta/snapshots',
+])
 
 const NON_GUIDES_CHECKPOINT_PASSTHROUGHS = new Set([
   'content/en/reference/content-manifest.json',
@@ -216,16 +229,21 @@ function installSignalCleanup() {
   }
 }
 
-function writeAtomicJson(filePath, value) {
+function writeAtomicBytes(filePath, bytes) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true })
-  const temp = `${filePath}.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2, 8)}.tmp`
-  fs.writeFileSync(temp, `${JSON.stringify(value, null, 2)}\n`, 'utf8')
+  const nonce = crypto.randomBytes(8).toString('hex')
+  const temp = `${filePath}.${process.pid}.${Date.now()}.${nonce}.tmp`
+  fs.writeFileSync(temp, bytes, { flag: 'wx' })
   try {
     fs.renameSync(temp, filePath)
   } catch (error) {
     fs.rmSync(temp, { force: true })
     throw error
   }
+}
+
+function writeAtomicJson(filePath, value) {
+  writeAtomicBytes(filePath, Buffer.from(`${JSON.stringify(value, null, 2)}\n`, 'utf8'))
 }
 
 function readJsonIfExists(filePath) {
@@ -274,15 +292,6 @@ function isCommitAncestor(repositoryRoot, ancestorSha, descendantSha) {
 }
 
 function resolveDiffBase({ repositoryRoot, masterSha, devBaselineSha, explicitBaseMasterSha = null, publishState = null }) {
-  if (publishState && SHA40_RE.test(publishState.last_published_master_sha || '')) {
-    if (isCommitAncestor(repositoryRoot, publishState.last_published_master_sha, masterSha)) {
-      return {
-        baseMasterSha: publishState.last_published_master_sha,
-        source: 'publish_state',
-        forceBootstrap: false,
-      }
-    }
-  }
   if (explicitBaseMasterSha) {
     const verified = requireSha40(explicitBaseMasterSha, 'baseMasterSha')
     if (!isCommitAncestor(repositoryRoot, verified, masterSha)) {
@@ -292,6 +301,15 @@ function resolveDiffBase({ repositoryRoot, masterSha, devBaselineSha, explicitBa
       baseMasterSha: verified,
       source: 'explicit',
       forceBootstrap: false,
+    }
+  }
+  if (publishState && SHA40_RE.test(publishState.last_published_master_sha || '')) {
+    if (isCommitAncestor(repositoryRoot, publishState.last_published_master_sha, masterSha)) {
+      return {
+        baseMasterSha: publishState.last_published_master_sha,
+        source: 'publish_state',
+        forceBootstrap: false,
+      }
     }
   }
   const mergeBase = git(repositoryRoot, ['merge-base', devBaselineSha, masterSha], { allowFailure: true })
@@ -328,14 +346,69 @@ function diffChangedPaths(repositoryRoot, baseSha, headSha) {
   return output.split('\0').filter(Boolean).sort(compareCodePoints)
 }
 
-function seedWorktreeFromBaseline(buildWorktree, baselineWorktree) {
-  for (const dir of ['content', 'generated', 'packages/docs-tooling/src/lark/meta']) {
+function copyDevTreeRespectingMasterAuthoritative({ sourceRoot, targetRoot, relativeRoot, preservedPaths, mirrorDeletes = false }) {
+  const excluded = new Set(preservedPaths || [])
+  const srcFiles = collectRegularFiles(sourceRoot, relativeRoot, new Set())
+  const resolvedTarget = fs.realpathSync(path.resolve(targetRoot))
+
+  if (mirrorDeletes) {
+    const dstFiles = collectRegularFiles(targetRoot, relativeRoot, excluded)
+    for (const relPath of dstFiles.keys()) {
+      if (srcFiles.has(relPath) || excluded.has(relPath)) continue
+      const absTarget = path.resolve(resolvedTarget, relPath)
+      if (!absTarget.startsWith(`${resolvedTarget}${path.sep}`)) {
+        throw new Error(`Deletion target escapes worktree: ${relPath}`)
+      }
+      fs.rmSync(absTarget, { force: true })
+      pruneEmptyDirsUpTo(path.dirname(absTarget), resolvedTarget)
+    }
+  }
+
+  for (const [relPath, srcBytes] of srcFiles.entries()) {
+    const absTarget = path.resolve(resolvedTarget, relPath)
+    if (!absTarget.startsWith(`${resolvedTarget}${path.sep}`)) {
+      throw new Error(`Copy target escapes worktree: ${relPath}`)
+    }
+    if (excluded.has(relPath) && fs.existsSync(absTarget)) continue
+    writeAtomicBytes(absTarget, srcBytes)
+  }
+}
+
+function seedWorktreeFromBaseline(buildWorktree, baselineWorktree, masterAuthoritativePaths = DEFAULT_MASTER_AUTHORITATIVE_PATHS) {
+  for (const dir of SEED_DEV_OWNED_DIRS) {
     const src = path.join(baselineWorktree, dir)
     if (!fs.existsSync(src)) continue
-    const dst = path.join(buildWorktree, dir)
-    fs.mkdirSync(path.dirname(dst), { recursive: true })
-    fs.cpSync(src, dst, { recursive: true, force: true })
+    copyDevTreeRespectingMasterAuthoritative({
+      sourceRoot: baselineWorktree,
+      targetRoot: buildWorktree,
+      relativeRoot: dir,
+      preservedPaths: masterAuthoritativePaths,
+      mirrorDeletes: false,
+    })
   }
+  // Remove any pre-existing effective snapshot copied from baseline reports so
+  // cloud-only finalization always starts from the fresh candidate snapshot.
+  const staleEffectiveAbs = path.join(buildWorktree, EN_EFFECTIVE_SNAPSHOT_PATH)
+  if (fs.existsSync(staleEffectiveAbs)) {
+    const stat = fs.lstatSync(staleEffectiveAbs)
+    if (stat.isSymbolicLink() || !stat.isFile()) {
+      throw new Error(`Refusing to remove non-regular effective snapshot path: ${EN_EFFECTIVE_SNAPSHOT_PATH}`)
+    }
+    fs.rmSync(staleEffectiveAbs, { force: true })
+  }
+}
+
+function recomputeTableDigests(snapshot) {
+  const recordsByTable = new Map()
+  for (const row of snapshot.navigation_records || []) {
+    if (!recordsByTable.has(row.table_id)) recordsByTable.set(row.table_id, [])
+    recordsByTable.get(row.table_id).push(row)
+  }
+  snapshot.table_digests = Object.fromEntries(
+    [...recordsByTable.entries()]
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([tableId, tableRecords]) => [tableId, sha256Hex(JSON.stringify(tableRecords))]),
+  )
 }
 
 function countStatuses(outcomes) {
@@ -374,17 +447,68 @@ function readSharedSourceConfig(workspace) {
  * requiring an upstream `milvus-docs` checkout. Fail-closed: any mismatch or
  * doubt returns `{ skip: false }` so `generateSharedSources` runs normally.
  */
-function canSkipSharedGeneration({ preparation, candidateSnapshot, baselineRoot }) {
-  if (!preparation) {
-    return { skip: true, noSharedPages: true, reason: 'no-shared-preparation' }
-  }
-  const inputIds = Object.keys(preparation.inputs || {}).sort(compareCodePoints)
-  const hasErrors = Array.isArray(preparation.errors) && preparation.errors.length > 0
-  const hasRetired = Array.isArray(preparation.retired) && preparation.retired.length > 0
-  const hasLeftovers = Array.isArray(preparation.leftover_directories) && preparation.leftover_directories.length > 0
+function canSkipSharedGeneration({
+  preparation,
+  candidateSnapshot,
+  baselineRoot,
+  imageBaseUrl = 'https://assets.zilliz.com',
+  allowDevPageIndexDrift = false,
+}) {
+  const inputIds = Object.keys(preparation?.inputs || {}).sort(compareCodePoints)
+  const hasErrors = Array.isArray(preparation?.errors) && preparation.errors.length > 0
+  const hasRetired = Array.isArray(preparation?.retired) && preparation.retired.length > 0
+  const hasLeftovers = Array.isArray(preparation?.leftover_directories) && preparation.leftover_directories.length > 0
 
-  if (inputIds.length === 0 && !hasErrors && !hasRetired && !hasLeftovers) {
-    return { skip: true, noSharedPages: true, reason: 'zero-shared-pages' }
+  if (!preparation || (inputIds.length === 0 && !hasErrors && !hasRetired && !hasLeftovers)) {
+    const authorityPath = path.join(baselineRoot, SHARED_PUBLICATION_AUTHORITY_PATH)
+    if (!fs.existsSync(authorityPath)) {
+      return {
+        skip: true,
+        noSharedPages: true,
+        reason: preparation ? 'zero-shared-pages' : 'no-shared-preparation',
+        outputsByRecordId: new Map(),
+        receiptsByRecordId: new Map(),
+        preservedSharedPageByRecordId: new Map(),
+        previousSnapshot: null,
+        baselineAuthority: null,
+      }
+    }
+    const previousSnapshotPath = path.join(baselineRoot, EN_SNAPSHOT_PATH)
+    const previousSnapshot = readJsonIfExists(previousSnapshotPath)
+    const baselineAuthority = readJsonIfExists(authorityPath)
+    if (!previousSnapshot || !baselineAuthority) {
+      return { skip: false, noSharedPages: false, reason: 'missing-baseline-snapshot-or-authority' }
+    }
+    if (
+      baselineAuthority.schema_version !== 1 ||
+      baselineAuthority.effective_sha256 !== hashSnapshot(previousSnapshot)
+    ) {
+      return { skip: false, noSharedPages: false, reason: 'baseline-authority-hash-mismatch' }
+    }
+    if (!Array.isArray(baselineAuthority.active?.pages) || baselineAuthority.active.pages.length > 0) {
+      return { skip: false, noSharedPages: false, reason: 'retained-authority-still-has-active-shared-pages' }
+    }
+    if ((previousSnapshot.records || []).some(row => row.source_kind === 'shared-page')) {
+      return { skip: false, noSharedPages: false, reason: 'previous-snapshot-still-has-shared-records' }
+    }
+    if ((candidateSnapshot?.records || []).some(row => row.source_kind === 'shared-page')) {
+      return { skip: false, noSharedPages: false, reason: 'candidate-snapshot-has-shared-records' }
+    }
+    try {
+      sharedPagePublication.publishedEvidence(baselineRoot, previousSnapshot)
+    } catch (error) {
+      return { skip: false, noSharedPages: false, reason: `retained-authority-evidence-failed:${error.message}` }
+    }
+    return {
+      skip: true,
+      noSharedPages: true,
+      reason: 'zero-shared-pages-with-retained-authority',
+      outputsByRecordId: new Map(),
+      receiptsByRecordId: new Map(),
+      preservedSharedPageByRecordId: new Map(),
+      previousSnapshot,
+      baselineAuthority,
+    }
   }
   if (hasErrors || hasRetired || hasLeftovers) {
     return { skip: false, noSharedPages: false, reason: 'shared-errors-or-retirements-present' }
@@ -433,7 +557,9 @@ function canSkipSharedGeneration({ preparation, candidateSnapshot, baselineRoot 
 
   const outputsByRecordId = new Map()
   const receiptsByRecordId = new Map()
+  const preservedSharedPageByRecordId = new Map()
   const candidateClone = structuredClone(candidateSnapshot)
+  let matchedViaDevPageIndexDrift = false
 
   for (const recordId of inputIds) {
     const input = preparation.inputs[recordId]
@@ -452,9 +578,6 @@ function canSkipSharedGeneration({ preparation, candidateSnapshot, baselineRoot 
     if (previousRecord.source_kind !== 'shared-page' || candidateRecord.source_kind !== 'shared-page') {
       return { skip: false, noSharedPages: false, reason: `source-kind-changed:${recordId}` }
     }
-    if (JSON.stringify(input.identity) !== JSON.stringify(previousRecord.shared_page)) {
-      return { skip: false, noSharedPages: false, reason: `shared-identity-changed:${recordId}` }
-    }
     if (JSON.stringify(stripIdentity(candidateRecord)) !== JSON.stringify(stripIdentity(previousRecord))) {
       return { skip: false, noSharedPages: false, reason: `shared-record-metadata-changed:${recordId}` }
     }
@@ -471,6 +594,39 @@ function canSkipSharedGeneration({ preparation, candidateSnapshot, baselineRoot 
     } catch {
       return { skip: false, noSharedPages: false, reason: `unreadable-baseline-receipt:${recordId}` }
     }
+    if (
+      Array.isArray(receipt.inputs?.images) &&
+      receipt.inputs.images.length > 0 &&
+      receipt.inputs?.fetch?.image_base_url !== imageBaseUrl
+    ) {
+      return { skip: false, noSharedPages: false, reason: `image-base-url-changed:${recordId}` }
+    }
+
+    if (JSON.stringify(input.identity) !== JSON.stringify(previousRecord.shared_page)) {
+      let onlyDevPageIndexChanged = false
+      if (
+        allowDevPageIndexDrift &&
+        Array.isArray(preparation.dev_files) &&
+        Object.hasOwn(receipt.inputs?.fetch || {}, 'active')
+      ) {
+        const prevProj = renderIdentity.receiptProjection(receipt.inputs, page, 'guides')
+        const expectedWithCurrentDev = renderIdentity.renderIdentity({
+          ...prevProj,
+          devPagePaths: renderIdentity.devMdPaths(preparation.dev_files, 'guides'),
+        })
+        onlyDevPageIndexChanged = JSON.stringify(input.identity) === JSON.stringify(expectedWithCurrentDev)
+      }
+      if (!onlyDevPageIndexChanged) {
+        return { skip: false, noSharedPages: false, reason: `shared-identity-changed:${recordId}` }
+      }
+      matchedViaDevPageIndexDrift = true
+      preservedSharedPageByRecordId.set(recordId, structuredClone(previousRecord.shared_page))
+      candidateRecord.shared_page = structuredClone(previousRecord.shared_page)
+      if (candidateNav.shared_page) {
+        candidateNav.shared_page = structuredClone(previousRecord.shared_page)
+      }
+    }
+
     const outputPaths = []
     for (const output of receipt.outputs || []) {
       const absOutput = path.resolve(baselineRoot, output.path)
@@ -497,6 +653,10 @@ function canSkipSharedGeneration({ preparation, candidateSnapshot, baselineRoot 
     receiptsByRecordId.set(recordId, receipt)
   }
 
+  if (preservedSharedPageByRecordId.size > 0) {
+    recomputeTableDigests(candidateClone)
+  }
+
   // Authenticate baseline publication evidence and every receipt against the candidate projection.
   try {
     sharedPagePublication.publishedEvidence(baselineRoot, previousSnapshot)
@@ -514,9 +674,10 @@ function canSkipSharedGeneration({ preparation, candidateSnapshot, baselineRoot 
   return {
     skip: true,
     noSharedPages: false,
-    reason: 'baseline-verbatim-match',
+    reason: matchedViaDevPageIndexDrift ? 'baseline-match-dev-page-index-only-drift' : 'baseline-verbatim-match',
     outputsByRecordId,
     receiptsByRecordId,
+    preservedSharedPageByRecordId,
     previousSnapshot,
     baselineAuthority,
   }
@@ -610,7 +771,7 @@ function preserveUnchangedCloudPublicationAuthority({ buildWorktree, baselineWor
     baselineAuthority.cache_eligible === currentAuthority.cache_eligible &&
     JSON.stringify(baselineAuthority.pages) === JSON.stringify(currentAuthority.pages)
   ) {
-    fs.writeFileSync(currentPath, fs.readFileSync(baselinePath))
+    writeAtomicBytes(currentPath, fs.readFileSync(baselinePath))
     return true
   }
   return false
@@ -627,8 +788,6 @@ async function buildAndValidateEnglishSite({
   runId,
   imageTimeout,
   enImageBaseUrl,
-  dependencyRoot,
-  validationCommands,
   environment,
   dependencies,
 }) {
@@ -656,10 +815,27 @@ async function buildAndValidateEnglishSite({
   const candidateSnapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'))
   const fetchPlan = JSON.parse(fs.readFileSync(planPath, 'utf8'))
 
+  const forceCloudRebuild = Boolean(sitePlan.rebuildAll)
+  const forceSharedRebuild = Boolean(sitePlan.rebuildAll && sitePlan.needsUpstreamMilvusRepo)
   const preparation = fs.existsSync(prepPath) ? JSON.parse(fs.readFileSync(prepPath, 'utf8')) : null
-  const skipCheck = !sitePlan.needsUpstreamMilvusRepo
-    ? canSkipSharedGeneration({ preparation, candidateSnapshot, baselineRoot: baselineWorktree })
-    : { skip: false, noSharedPages: !preparation, reason: 'needs-upstream-milvus-repo' }
+  const hasPreparationWork = Boolean(
+    preparation &&
+      (Object.keys(preparation.inputs || {}).length > 0 ||
+        (preparation.errors || []).length > 0 ||
+        (preparation.retired || []).length > 0 ||
+        (preparation.leftover_directories || []).length > 0),
+  )
+
+  const skipCheck =
+    !hasPreparationWork || (!sitePlan.needsUpstreamMilvusRepo && !forceSharedRebuild)
+      ? canSkipSharedGeneration({
+          preparation,
+          candidateSnapshot,
+          baselineRoot: baselineWorktree,
+          imageBaseUrl: enImageBaseUrl,
+          allowDevPageIndexDrift: !sitePlan.needsUpstreamMilvusRepo && !forceSharedRebuild,
+        })
+      : { skip: false, noSharedPages: false, reason: forceSharedRebuild ? 'rebuild-all' : 'needs-upstream-milvus-repo' }
 
   let sharedBundle = null
   let sharedSkipped = false
@@ -672,21 +848,28 @@ async function buildAndValidateEnglishSite({
         if (record.source_kind === 'shared-page' && skipCheck.outputsByRecordId.has(record.record_id)) {
           record.output_paths = skipCheck.outputsByRecordId.get(record.record_id)
         }
+        if (record.source_kind === 'shared-page' && skipCheck.preservedSharedPageByRecordId?.has(record.record_id)) {
+          record.shared_page = structuredClone(skipCheck.preservedSharedPageByRecordId.get(record.record_id))
+        }
+      }
+      if (skipCheck.preservedSharedPageByRecordId?.size > 0) {
+        for (const navRow of candidateSnapshot.navigation_records || []) {
+          if (navRow.shared_page && skipCheck.preservedSharedPageByRecordId.has(navRow.record_id)) {
+            navRow.shared_page = structuredClone(skipCheck.preservedSharedPageByRecordId.get(navRow.record_id))
+          }
+        }
+        recomputeTableDigests(candidateSnapshot)
       }
       writeAtomicJson(snapshotPath, candidateSnapshot)
+    }
+    if (skipCheck.baselineAuthority) {
       sharedRebindContext = {
         previousSnapshot: skipCheck.previousSnapshot,
         baselineAuthority: skipCheck.baselineAuthority,
-        receiptsByRecordId: skipCheck.receiptsByRecordId,
+        receiptsByRecordId: skipCheck.receiptsByRecordId || new Map(),
       }
     }
-  } else if (
-    preparation &&
-    (Object.keys(preparation.inputs || {}).length > 0 ||
-      (preparation.errors || []).length > 0 ||
-      (preparation.retired || []).length > 0 ||
-      (preparation.leftover_directories || []).length > 0)
-  ) {
+  } else if (hasPreparationWork) {
     if (!milvusRepo) {
       const error = new Error(
         `Upstream milvus-docs repository (--milvus-repo) is required for EN shared-docs build (reason: ${skipCheck.reason})`,
@@ -719,6 +902,7 @@ async function buildAndValidateEnglishSite({
         imageTimeout,
         imageBaseUrl: enImageBaseUrl,
         group: 'guides',
+        forceRebuild: forceSharedRebuild,
       },
       {
         ...(dependencies.assertToolIdentity ? { assertToolIdentity: dependencies.assertToolIdentity } : {}),
@@ -736,7 +920,9 @@ async function buildAndValidateEnglishSite({
     writeAtomicJson(snapshotPath, candidateSnapshot)
     writeAtomicJson(planPath, fetchPlan)
   } else {
-    sharedSkipped = true
+    throw new Error(
+      `Retained shared publication authority could not be authenticated with zero active shared pages (reason: ${skipCheck.reason})`,
+    )
   }
 
   const previousEnSnapshotPath = path.join(baselineWorktree, EN_SNAPSHOT_PATH)
@@ -749,6 +935,7 @@ async function buildAndValidateEnglishSite({
     previousSnapshotPath: fs.existsSync(previousEnSnapshotPath) ? previousEnSnapshotPath : null,
     outDir: path.join(buildWorktree, 'tmp/docs-tooling/en/cloud-pages/guides'),
     runId: String(runId),
+    forceRebuild: forceCloudRebuild,
     ...(dependencies.buildCloudPageFn ? { buildPageFn: dependencies.buildCloudPageFn } : {}),
   })
   const cloudFallbacks = findFallbackOutcomes(cloudResult?.bundle?.outcomes)
@@ -763,7 +950,7 @@ async function buildAndValidateEnglishSite({
   // Write empty valid media manifest (pure-Git mode has 0 Feishu media refs)
   writeAtomicJson(path.join(buildWorktree, mediaManifestRel), { schemaVersion: 1, entries: [] })
 
-  if (sharedRebindContext) {
+  if (sharedRebindContext && sharedRebindContext.receiptsByRecordId.size > 0) {
     let completenessSnapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'))
     let cloudReceiptsByPageUrl
     const authenticatedFallbackIds = new Set()
@@ -882,11 +1069,13 @@ async function buildAndValidateEnglishSite({
         masterSha,
         devBaselineSha,
       })
-      preserveUnchangedCloudPublicationAuthority({
-        buildWorktree,
-        baselineWorktree,
-        cloudResult,
-      })
+      if (!forceCloudRebuild) {
+        preserveUnchangedCloudPublicationAuthority({
+          buildWorktree,
+          baselineWorktree,
+          cloudResult,
+        })
+      }
     }
 
     const promotedSnapshotAbs = path.join(buildWorktree, EN_SNAPSHOT_PATH)
@@ -963,14 +1152,6 @@ async function buildAndValidateEnglishSite({
     })
     validateGeneratedSidebarsForSite({ site: 'en', cwd: buildWorktree })
 
-    runCallerValidationCommands({
-      commands: validationCommands,
-      worktree: buildWorktree,
-      dependencyRoot,
-      site: 'en',
-      environment,
-    })
-
     return {
       site: 'en',
       tocTreeSha256: synth.tocTreeSha256,
@@ -992,10 +1173,9 @@ async function buildAndValidateChineseSite({
   masterSha,
   devBaselineSha,
   targetBranch,
+  sitePlan,
   runId,
   zhImageBaseUrl,
-  dependencyRoot,
-  validationCommands,
   environment,
   dependencies,
 }) {
@@ -1035,6 +1215,9 @@ async function buildAndValidateChineseSite({
   ]
   if (fs.existsSync(previousZhSnapshotPath)) {
     localizedArgs.push('--previous-snapshot', ZH_SNAPSHOT_PATH)
+  }
+  if (sitePlan?.rebuildAll) {
+    localizedArgs.push('--force-rebuild')
   }
   await localizedSources.main(localizedArgs)
 
@@ -1203,14 +1386,6 @@ async function buildAndValidateChineseSite({
     })
     validateGeneratedSidebarsForSite({ site: 'zh-CN', cwd: buildWorktree })
 
-    runCallerValidationCommands({
-      commands: validationCommands,
-      worktree: buildWorktree,
-      dependencyRoot,
-      site: 'zh-CN',
-      environment,
-    })
-
     return {
       site: 'zh-CN',
       tocTreeSha256: synth.tocTreeSha256,
@@ -1328,26 +1503,23 @@ function mirrorAndStageSiteOutputs({ site, sourceRoot, publicationWorktree }) {
       if (!absTarget.startsWith(`${resolvedTarget}${path.sep}`)) {
         throw new Error(`Write target escapes publication worktree: ${relPath}`)
       }
-      fs.mkdirSync(path.dirname(absTarget), { recursive: true })
-      fs.writeFileSync(absTarget, srcBytes)
+      writeAtomicBytes(absTarget, srcBytes)
     }
   }
 
   // Stage ONLY managed paths that exist on disk or in the git index
-  const stagePathspecs = []
+  const positivePathspecs = []
   for (const managedPath of managedPaths) {
     const absTarget = path.join(resolvedTarget, managedPath)
     const existsOnDisk = fs.existsSync(absTarget)
     const trackedInGit = git(publicationWorktree, ['ls-files', '--', managedPath]).stdout.trim().length > 0
     if (existsOnDisk || trackedInGit) {
-      stagePathspecs.push(managedPath)
+      positivePathspecs.push(managedPath)
     }
   }
-  for (const excludedPath of excluded) {
-    stagePathspecs.push(`:!${excludedPath}`)
-  }
 
-  if (stagePathspecs.length > 0) {
+  if (positivePathspecs.length > 0) {
+    const stagePathspecs = [...positivePathspecs, ...[...excluded].map(excludedPath => `:!${excludedPath}`)]
     git(publicationWorktree, ['add', '-A', '--', ...stagePathspecs])
   }
 
@@ -1381,7 +1553,7 @@ async function refreshLocalizationInputInventory(publicationWorktree) {
   fs.mkdirSync(path.dirname(outputPath), { recursive: true })
   const previousBytes = fs.existsSync(outputPath) ? fs.readFileSync(outputPath, 'utf8') : null
   if (previousBytes !== expectedBytes) {
-    fs.writeFileSync(outputPath, expectedBytes, 'utf8')
+    writeAtomicBytes(outputPath, Buffer.from(expectedBytes, 'utf8'))
   }
   git(publicationWorktree, ['add', '--', localizationInputInventoryFile])
 
@@ -1396,6 +1568,62 @@ async function refreshLocalizationInputInventory(publicationWorktree) {
     path: localizationInputInventoryFile,
     changed: previousBytes !== expectedBytes,
     count: verifiedPaths.length,
+  }
+}
+
+async function hydrateValidationWorktree({
+  validationWorktree,
+  publicationWorktree,
+  devOwnedPaths,
+  masterAuthoritativePaths,
+  authorName,
+  authorEmail,
+}) {
+  const { localizationInputInventoryFile } = await loadWriteProvenance()
+  const resolvedValidation = fs.realpathSync(path.resolve(validationWorktree))
+  const resolvedPublication = fs.realpathSync(path.resolve(publicationWorktree))
+  const preservedSet = new Set(masterAuthoritativePaths || DEFAULT_MASTER_AUTHORITATIVE_PATHS)
+  const devRoots = Array.isArray(devOwnedPaths) && devOwnedPaths.length > 0 ? devOwnedPaths : DEFAULT_DEV_OWNED_PATHS
+
+  for (const devPath of devRoots) {
+    const srcAbs = path.join(resolvedPublication, devPath)
+    const dstAbs = path.join(resolvedValidation, devPath)
+    if (!fs.existsSync(srcAbs) && !fs.existsSync(dstAbs)) continue
+    copyDevTreeRespectingMasterAuthoritative({
+      sourceRoot: resolvedPublication,
+      targetRoot: resolvedValidation,
+      relativeRoot: devPath,
+      preservedPaths: preservedSet,
+      mirrorDeletes: true,
+    })
+  }
+
+  const invSrcAbs = path.join(resolvedPublication, localizationInputInventoryFile)
+  if (fs.existsSync(invSrcAbs)) {
+    const invStat = fs.lstatSync(invSrcAbs)
+    if (invStat.isSymbolicLink() || !invStat.isFile()) {
+      throw new Error(`Localization input inventory must be a regular file: ${localizationInputInventoryFile}`)
+    }
+    writeAtomicBytes(path.join(resolvedValidation, localizationInputInventoryFile), fs.readFileSync(invSrcAbs))
+  }
+
+  const positivePathspecs = []
+  for (const candidatePath of [...devRoots, localizationInputInventoryFile]) {
+    const existsOnDisk = fs.existsSync(path.join(resolvedValidation, candidatePath))
+    const trackedInGit = git(validationWorktree, ['ls-files', '--', candidatePath]).stdout.trim().length > 0
+    if (existsOnDisk || trackedInGit) {
+      positivePathspecs.push(candidatePath)
+    }
+  }
+  if (positivePathspecs.length > 0) {
+    const stagePathspecs = [...positivePathspecs, ...[...preservedSet].map(excludedPath => `:!${excludedPath}`)]
+    git(validationWorktree, ['add', '-A', '--', ...stagePathspecs])
+  }
+  const hasStaged = git(validationWorktree, ['diff', '--cached', '--quiet'], { allowFailure: true }).status !== 0
+  if (hasStaged) {
+    git(validationWorktree, ['config', 'user.name', authorName])
+    git(validationWorktree, ['config', 'user.email', authorEmail])
+    git(validationWorktree, ['commit', '-m', 'chore(validation): hydrate pure-git validation worktree'])
   }
 }
 
@@ -1537,6 +1765,7 @@ async function publishPureGitGuides(options = {}) {
     let enBuildWorktree = null
     let zhBuildWorktree = null
     let publicationWorktree = null
+    let validationWorktree = null
     let devBaselineSha = null
     let plan = null
     let diffBaseInfo = null
@@ -1551,6 +1780,8 @@ async function publishPureGitGuides(options = {}) {
       zhBuildWorktree = null
       removeTemporaryWorktree(repositoryRoot, publicationWorktree)
       publicationWorktree = null
+      removeTemporaryWorktree(repositoryRoot, validationWorktree)
+      validationWorktree = null
       git(repositoryRoot, ['worktree', 'prune'], { allowFailure: true })
     }
     activeCleanups.add(cleanup)
@@ -1579,16 +1810,17 @@ async function publishPureGitGuides(options = {}) {
 
       const effectiveForceBootstrap = Boolean(options.forceBootstrap) || diffBaseInfo.forceBootstrap
       const ownership = loadOwnershipContractFromCommit(repositoryRoot, masterSha)
+      const effectiveDevOwnedPaths = ownership?.devOwnedPaths || DEFAULT_DEV_OWNED_PATHS
+      const effectiveMasterAuthoritativePaths =
+        ownership?.masterAuthoritativePaths || DEFAULT_MASTER_AUTHORITATIVE_PATHS
       const changedPaths = Array.isArray(options.changedPaths)
         ? options.changedPaths
         : diffChangedPaths(repositoryRoot, diffBaseInfo.baseMasterSha, masterSha)
 
       plan = planGuidesIncrementalPublish({
         changedPaths,
-        ...(ownership?.devOwnedPaths ? { devOwnedPaths: ownership.devOwnedPaths } : {}),
-        ...(ownership?.masterAuthoritativePaths
-          ? { masterAuthoritativePaths: ownership.masterAuthoritativePaths }
-          : {}),
+        devOwnedPaths: effectiveDevOwnedPaths,
+        masterAuthoritativePaths: effectiveMasterAuthoritativePaths,
         forceBootstrap: effectiveForceBootstrap,
       })
 
@@ -1619,7 +1851,8 @@ async function publishPureGitGuides(options = {}) {
       if (
         previousState &&
         previousState.last_published_master_sha === masterSha &&
-        !effectiveForceBootstrap
+        !effectiveForceBootstrap &&
+        !options.baseMasterSha
       ) {
         return makeResult(
           {
@@ -1668,7 +1901,7 @@ async function publishPureGitGuides(options = {}) {
       if (plan.en.affected) {
         phase = 'build_en'
         enBuildWorktree = createTemporaryWorktree(repositoryRoot, runnerTemp, 'pure-git-en.', masterSha)
-        seedWorktreeFromBaseline(enBuildWorktree, baselineWorktree)
+        seedWorktreeFromBaseline(enBuildWorktree, baselineWorktree, effectiveMasterAuthoritativePaths)
         enSummary = await buildAndValidateEnglishSite({
           buildWorktree: enBuildWorktree,
           baselineWorktree,
@@ -1680,8 +1913,6 @@ async function publishPureGitGuides(options = {}) {
           runId,
           imageTimeout,
           enImageBaseUrl,
-          dependencyRoot,
-          validationCommands: siteValidationCommands.en || [],
           environment,
           dependencies: deps,
         })
@@ -1690,17 +1921,16 @@ async function publishPureGitGuides(options = {}) {
       if (plan.zh.affected) {
         phase = 'build_zh'
         zhBuildWorktree = createTemporaryWorktree(repositoryRoot, runnerTemp, 'pure-git-zh.', masterSha)
-        seedWorktreeFromBaseline(zhBuildWorktree, baselineWorktree)
+        seedWorktreeFromBaseline(zhBuildWorktree, baselineWorktree, effectiveMasterAuthoritativePaths)
         zhSummary = await buildAndValidateChineseSite({
           buildWorktree: zhBuildWorktree,
           baselineWorktree,
           masterSha,
           devBaselineSha,
           targetBranch,
+          sitePlan: plan.zh,
           runId,
           zhImageBaseUrl,
-          dependencyRoot,
-          validationCommands: siteValidationCommands['zh-CN'] || [],
           environment,
           dependencies: deps,
         })
@@ -1825,6 +2055,41 @@ async function publishPureGitGuides(options = {}) {
         ])
         stateCommitSha = git(publicationWorktree, ['rev-parse', 'HEAD']).stdout.trim()
         commitShas.push(stateCommitSha)
+      }
+
+      const enValidationCommands =
+        enBuildWorktree && Array.isArray(siteValidationCommands.en) ? siteValidationCommands.en : []
+      const zhValidationCommands =
+        zhBuildWorktree && Array.isArray(siteValidationCommands['zh-CN']) ? siteValidationCommands['zh-CN'] : []
+      if (enValidationCommands.length > 0 || zhValidationCommands.length > 0) {
+        phase = 'validation'
+        validationWorktree = createTemporaryWorktree(repositoryRoot, runnerTemp, 'pure-git-validate.', masterSha)
+        await hydrateValidationWorktree({
+          validationWorktree,
+          publicationWorktree,
+          devOwnedPaths: effectiveDevOwnedPaths,
+          masterAuthoritativePaths: effectiveMasterAuthoritativePaths,
+          authorName,
+          authorEmail,
+        })
+        if (enValidationCommands.length > 0) {
+          runCallerValidationCommands({
+            commands: enValidationCommands,
+            worktree: validationWorktree,
+            dependencyRoot,
+            site: 'en',
+            environment,
+          })
+        }
+        if (zhValidationCommands.length > 0) {
+          runCallerValidationCommands({
+            commands: zhValidationCommands,
+            worktree: validationWorktree,
+            dependencyRoot,
+            site: 'zh-CN',
+            environment,
+          })
+        }
       }
 
       const candidateSha = commitShas[commitShas.length - 1]
@@ -1988,9 +2253,11 @@ async function publishPureGitGuides(options = {}) {
       const code =
         error?.code === 'GUIDES_FALLBACK_ABORT' || error?.code === 'MISSING_MILVUS_REPO'
           ? error.code
-          : phase === 'composition'
-            ? 'COMPOSITION_FAILED'
-            : 'GUIDES_BUILD_FAILED'
+          : phase === 'validation'
+            ? 'VALIDATION_FAILED'
+            : phase === 'composition'
+              ? 'COMPOSITION_FAILED'
+              : 'GUIDES_BUILD_FAILED'
       return makeResult(
         {
           status: 'publish_failed',
@@ -2091,8 +2358,7 @@ async function main(argv = process.argv.slice(2)) {
 
   const serialized = `${JSON.stringify(result, null, 2)}\n`
   if (args.output) {
-    fs.mkdirSync(path.dirname(path.resolve(args.output)), { recursive: true })
-    fs.writeFileSync(path.resolve(args.output), serialized, 'utf8')
+    writeAtomicBytes(path.resolve(args.output), Buffer.from(serialized, 'utf8'))
   }
   process.stdout.write(serialized)
   if (result.status === 'publish_failed') {
