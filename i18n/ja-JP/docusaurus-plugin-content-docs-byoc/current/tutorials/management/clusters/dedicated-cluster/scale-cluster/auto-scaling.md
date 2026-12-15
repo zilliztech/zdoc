@@ -1,25 +1,23 @@
 ---
 title: "自動スケーリング | BYOC"
 slug: /auto-scaling
-sidebar_label: "自動スケーリング"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "自動スケーリングは、設定した最小値と最大値の範囲内で Dedicated ベクトルデータベースを自動的に調整します。ワークロードの急増時にクエリ性能を保護し、トラフィックが減少したときにはリソース使用量を削減するのに役立ちます。 | BYOC"
 type: origin
-token: I5qmw4fxDiBxBQksrNwcLHQpnTc
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-auto-scaling
+sidebar_label: "自動スケーリング"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/auto-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 自動スケーリング
@@ -230,4 +228,3 @@ curl --request POST \
 - スケールダウンが成功するのは、現在のデータ量と現在のコレクション数およびパーティション数が対象の仕様に収まる場合だけです。
 
 - スケジュールスケーリングでは、30 分を超えるスケジュール間隔が必要です。
-

@@ -1,26 +1,25 @@
 ---
 title: "クラスターの管理 | BYOC"
 slug: /manage-cluster
-sidebar_label: "クラスターの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、Zilliz Cloud コンソールを最大限に活用して目的を達成できるよう、クラスターのライフサイクルについて説明します。 | BYOC"
 type: origin
-token: PharwAysCiBzvgkuqqecmNzunQf
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-manage-cluster
+sidebar_label: "クラスターの管理"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-cluster/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # クラスターの管理
@@ -106,7 +105,7 @@ curl --request POST \
 #         "clusterId": "inxx-xxxxxxxxxxxxxxx",
 #         "prompt": "Successfully Submitted. The cluster will not incur any computing costs when suspended. You will only be billed for the storage costs during this time."
 #     }
-# }     
+# }
 ```
 
 上記のコマンドでは、
@@ -149,7 +148,7 @@ curl --request POST \
 
 <Admonition type="info" title="Notes">
 
-**Resume クラスター** ダイアログボックスで **Resume** をクリックすると、プロジェクトのリソースクォータの確認を求められます。リソースが十分な場合、確認の完了後にダイアログボックスが消えます。そうでない場合は、次のいずれかを実行できます。
+**Resume クラスター** ダイアログボックスで **Resume** をクリックすると、プロジェクトのリソースクォータを確認するよう求められます。リソースが十分な場合は、確認が完了するとダイアログボックスが消えます。十分でない場合は、次のいずれかを実行できます。
 
 - **Go To Project Resource Settings** をクリックして、プロジェクトのリソース設定を編集します。
 
@@ -180,7 +179,7 @@ curl --request POST \
 #         "clusterId": "inxx-xxxxxxxxxxxxxxx",
 #         "prompt": "successfully Submitted. Cluster is being resumed, which is expected to takes several minutes. You can access data about the creation progress and status of your cluster by DescribeCluster API. Once the cluster status is RUNNING, you may access your vector database using the SDK."
 #     }
-# }     
+# }
 ```
 
 上記のコマンドでは、
@@ -201,17 +200,27 @@ curl --request POST \
 
 既存のクラスターを [グローバルクラスター](./global-cluster-explained) に変換する必要がある場合は、次の手順に従ってください。
 
+<NextChannel action="exclude">
+
 <Admonition type="info" title="Note">
 
 - グローバルクラスターは Milvus 3.0.x と互換性があります。
 
-<NextChannel action="include">
-
-- グローバルクラスターではスナップショットを使用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットは使用できなくなります。
+</Admonition>
 
 </NextChannel>
 
+<NextChannel action="include">
+
+<Admonition type="info" title="Note">
+
+- グローバルクラスターは Milvus 3.0.x と互換性があります。
+
+- グローバルクラスターではスナップショットを使用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットは使用できなくなります。
+
 </Admonition>
+
+</NextChannel>
 
 <Supademo id="cmm5p53sh3hogdtfhemesjhv0" title=""  />
 
@@ -272,7 +281,7 @@ curl --request POST \
 #         "clusterId": "inxx-xxxxxxxxxxxxxxx",
 #         "prompt": "The cluster has been deleted. If you consider this action to be an error, you have the option to restore the deleted cluster from the recycle bin within a 30-day period."
 #     }
-# }     
+# }
 ```
 
 上記のコマンドでは、

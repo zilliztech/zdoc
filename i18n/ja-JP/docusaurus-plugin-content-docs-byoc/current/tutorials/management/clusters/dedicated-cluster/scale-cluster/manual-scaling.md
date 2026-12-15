@@ -1,25 +1,23 @@
 ---
 title: "手動スケーリング | BYOC"
 slug: /manual-scaling
-sidebar_label: "手動スケーリング"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "必要なターゲットリソース構成がわかっている場合、手動スケーリングを使用して Dedicated ベクトルデータベースのサイズを変更できます。Query CU を増減してクラスター容量を調整するか、レプリカを増減してクエリのスループットと可用性を調整できます。 | BYOC"
 type: origin
-token: ByBTwOfgIie7e2k090Mc1EPknSf
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-manual-scaling
+sidebar_label: "手動スケーリング"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manual-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 手動スケーリング
@@ -62,9 +60,10 @@ replicas の手動スケーリングは、Enterprise プラン以上でサポー
 
 </Procedures>
 
+
 <Admonition type="info" title="Notes">
 
-**Scale Query Node CU** ダイアログボックスで **Save** をクリックすると、プロジェクトのリソースクォータを確認するよう求められます。リソースが十分であれば、確認完了後にダイアログボックスは閉じます。十分でない場合は、次のいずれかを実行できます。 
+**Scale Query Node CU** ダイアログボックスで **Save** をクリックすると、プロジェクトのリソースクォータを確認するように求められます。リソースが十分な場合、確認が完了するとダイアログボックスが閉じます。十分でない場合は、以下のいずれかを実行できます。
 
 - **Go To Project Resource Settings** をクリックして、プロジェクトのリソース設定を編集する、または
 
@@ -73,6 +72,7 @@ replicas の手動スケーリングは、Enterprise プラン以上でサポー
 この処理中、ローリングのために追加のリソースが一時的に必要になります。これらのリソースは使用後に解放されます。
 
 </Admonition>
+
 
 ### Replica を手動でスケーリングする\{#scale-replica-manually}
 
@@ -90,9 +90,10 @@ replicas の手動スケーリングは、Enterprise プラン以上でサポー
 
 </Procedures>
 
+
 <Admonition type="info" title="Notes">
 
-**Scale クラスター Replicas** ダイアログボックスで **Save** をクリックすると、プロジェクトのリソースクォータを確認するよう求められます。リソースが十分であれば、確認完了後にダイアログボックスは閉じます。十分でない場合は、次のいずれかを実行できます。 
+**Scale クラスター Replicas** ダイアログボックスで **Save** をクリックすると、プロジェクトのリソースクォータを確認するように求められます。リソースが十分な場合、確認が完了するとダイアログボックスが閉じます。十分でない場合は、以下のいずれかを実行できます。
 
 - **Go To Project Resource Settings** をクリックして、プロジェクトのリソース設定を編集する、または
 
@@ -101,6 +102,7 @@ replicas の手動スケーリングは、Enterprise プラン以上でサポー
 この処理中、ローリングのために追加のリソースが一時的に必要になります。これらのリソースは使用後に解放されます。
 
 </Admonition>
+
 
 ## RESTful API による手動スケーリング\{#manual-scaling-via-restful-api}
 
@@ -153,4 +155,3 @@ curl --request POST \
 **手動スケーリング、スケジュールスケーリング、または動的スケーリングのどれを使うべきですか？**
 
 いつ、どの程度スケーリングするかが正確に分かっている場合は、手動スケーリングを使用してください。定期的に繰り返すトラフィックパターンには、スケジュールスケーリングを使用してください。予測不可能なワークロードで、Zilliz Cloud が設定済みの範囲内で自動的にリソースを調整すべき場合は、動的スケーリングを使用してください。
-

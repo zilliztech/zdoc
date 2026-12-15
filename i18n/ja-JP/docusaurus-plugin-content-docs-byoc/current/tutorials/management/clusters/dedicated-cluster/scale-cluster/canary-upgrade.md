@@ -1,22 +1,22 @@
 ---
 title: "スケーリングにおける Canary Upgrade の手法 | BYOC"
 slug: /canary-upgrade
-sidebar_label: "Canary Upgrade"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud は、スケーリング操作に Canary Upgrade の手法を採用しています。プラットフォームはまず限定的な範囲でターゲット構成を検証し、ヘルスチェックに合格した後に段階的にロールアウトします。 | BYOC"
 type: origin
-token: JzapwWCp7iRPDhky5qWczpTonZf
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-canary-upgrade
+sidebar_label: "Canary Upgrade"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/canary-upgrade/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # スケーリングにおける Canary Upgrade の手法
 
@@ -96,6 +96,7 @@ Canary Upgrade を用いたスケーリング操作中には、次のような�
 - 新しい構成は、スケーリングジョブが正常に完了した後にのみ有効になります。
 
 - Canary またはそれ以降のロールアウトステージを正常に完了できない場合、クラスターは以前の利用可能な構成の使用を継続します。
+
 
 <Admonition type="info" title="Note">
 

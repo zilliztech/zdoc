@@ -1,25 +1,23 @@
 ---
 title: "スケジュールスケーリング | BYOC"
 slug: /scheduled-scaling
-sidebar_label: "スケジュールスケーリング"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "スケジュールスケーリングを使用すると、事前に定義した時刻に Dedicated ベクトルデータベースのサイズを変更できます。平日の業務時間帯のトラフィック増加、週末の低トラフィック期間、予測可能なバッチ/query ウィンドウなど、ワークロードに定期的なパターンがある場合に有効です。 | BYOC"
 type: origin
-token: ZACVwXqTbiCqR3kS9YAccuaQnId
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-scheduled-scaling
+sidebar_label: "スケジュールスケーリング"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/scheduled-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # スケジュールスケーリング
@@ -62,7 +60,7 @@ Query CU の手動スケーリングは、すべてのプランで利用でき�
 
 ## Web コンソールでのスケジュールスケーリング設定\{#configure-scheduled-scaling-via-web-console}
 
-スケジュールの間隔は 30 分以上空けてください。
+スケジュールの間隔は 30 分より長くしてください。
 
 ### Query CU のスケジュールスケーリング\{#query-cu-scheduled-scaling}
 

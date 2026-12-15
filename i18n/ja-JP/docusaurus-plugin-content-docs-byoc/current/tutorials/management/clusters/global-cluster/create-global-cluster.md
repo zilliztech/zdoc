@@ -1,22 +1,20 @@
 ---
 title: "グローバルクラスターの作成 | BYOC"
 slug: /create-global-cluster
-sidebar_label: "グローバルクラスターの作成"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、グローバルクラスターの作成方法について説明します。 | BYOC"
 type: origin
-token: MZ2WwklE5ifX4hkO4ZOcXz0indc
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-create-global-cluster
+sidebar_label: "グローバルクラスターの作成"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-global-cluster/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 
@@ -54,7 +52,7 @@ import Procedures from '@site/src/components/Procedures';
 
     1. **Cluster Settings** で **Global Cluster** の横にあるスイッチをオンにします。
 
-    1. グローバルクラスターの名前を入力します。 
+    1. グローバルクラスターの名前を指定します。
 
         ![C33Vw8MCshNOoAbDTbjcegOIndd](https://zdoc-images.s3.us-west-2.amazonaws.com/C33Vw8MCshNOoAbDTbjcegOIndd.png)
 
@@ -96,17 +94,17 @@ import Procedures from '@site/src/components/Procedures';
 
     1. プライマリクラスターとセカンダリクラスターの両方のプロビジョニングが完了すると、クラスターは **RUNNING** ステータスで表示され、データレプリケーションをサポートします。
 
-    データ同期のステータスと遅延は、**Global Cluster** ページの **Global Topology** タブで監視できます。
+    データ同期の状態と遅延は、**Global Cluster** ページの **Global Topology** タブで監視できます。
 
     ![CLpZwH1e3hd3F1bIXisc6u7GnDg](https://zdoc-images.s3.us-west-2.amazonaws.com/CLpZwH1e3hd3F1bIXisc6u7GnDg.png)
 
 - **RESTful API を使用する場合**
 
-    次の例では、AWS us-west-2 にデプロイされた 1つのプライマリクラスターと、AWS eu-west-1 にデプロイされた 1つのセカンダリクラスターを持つグローバルクラスターを作成します。API の詳細については、[Create Global Cluster](/reference/restful/create-global-cluster-v2) を参照してください。
+    次の例では、AWS us-west-2 にデプロイされた 1 個のプライマリクラスターと、AWS eu-west-1 にデプロイされた 1 個のセカンダリクラスターを含むグローバルクラスターを作成します。API の詳細については、[Create Global Cluster](/reference/restful/create-global-cluster-v2) を参照してください。
 
     ```bash
     export API_KEY="YOUR_API_KEY"
-    
+
     curl --request POST \
       --url "https://api.cloud.zilliz.com/v2/globalClusters/create" \
       --header "Authorization: Bearer ${API_KEY}" \

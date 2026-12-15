@@ -1,22 +1,20 @@
 ---
 title: "グローバルクラスターの解説 | BYOC"
 slug: /global-cluster-explained
-sidebar_label: "グローバルクラスターの解説"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のグローバルクラスターでは、同じクラウドプロバイダー上の複数のリージョンに、プライマリクラスターと複数の読み取り専用セカンダリクラスターをデプロイできます。 | BYOC"
 type: origin
-token: AICcwQ55yiNqEPkjdV6cb2i8nqe
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-global-cluster-explained
+sidebar_label: "グローバルクラスターの解説"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/global-cluster-explained/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # グローバルクラスターの解説
 
@@ -44,7 +42,7 @@ Zilliz Cloud の**グローバルクラスター**は、同じクラウドプロ
 
 - セカンダリクラスター: 地理的に分散されたフォロワーです。これらには、災害復旧用のスタンバイとして機能することと、そのリージョン内のユーザーにローカルの読み取り専用トラフィックを提供することという、2 つの重要な目的があります。
 
-すべての書き込みはプライマリクラスターに送信されます。その後、Zilliz Cloud はプライマリクラスターからすべてのセカンダリクラスターにデータ変更を自動的にレプリケートします。
+すべての書き込みはプライマリクラスターに送信されます。次に、Zilliz Cloud は、プライマリクラスターからすべてのセカンダリクラスターへデータの変更を自動的にレプリケートします。
 
 次の図は、Zilliz Cloud でグローバルクラスターがどのように機能するかを示しています。
 
@@ -72,9 +70,13 @@ Zilliz Cloud のグローバルクラスターは、スイッチオーバーと�
 
 詳細については、[スイッチオーバーとフェイルオーバー](./switchover-and-failover) を参照してください。
 
+
 ## 考慮事項\{#considerations}
 
+
+
 - **プロジェクトプランの可用性**: グローバルクラスター機能にアクセスするには、Business Critical プランのマルチリージョンプロジェクトが必要です。さらに、グローバルクラスターのセカンダリクラスターリージョンは、[プロジェクト](/docs/byoc/manage-projects)でサポートされているリージョンに限定されます。
+
 
 - **アクセス制御**: グローバルクラスターを構成するには、Project Admin である必要があります。
 
@@ -110,7 +112,10 @@ Zilliz Cloud のグローバルクラスターは、スイッチオーバーと�
 
     - プライベートグローバルエンドポイントの設定はサポートされていません。グローバルエンドポイントにはパブリックインターネットアクセスが必要です。
 
+
+
     - 顧客管理の暗号化キー（[CMEK](/docs/byoc/cmek)）は、グローバルクラスターではサポートされていません。クラスターで CMEK が有効になっている場合、そのクラスターをグローバルクラスターに変換することはできません。
+
 
     <NextChannel action="include">
 

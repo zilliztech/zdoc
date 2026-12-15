@@ -1,22 +1,22 @@
 ---
 title: "クラスタースケーリングを計画する | BYOC"
 slug: /plan-cluster-scaling
-sidebar_label: "クラスタースケーリングを計画する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "スケーリングは、データ量、コレクション数、トラフィック、または可用性の要件が増加するにつれて、Dedicated ベクトルデータベースを正常な状態に保つのに役立ちます。Zilliz Cloud では、通常、次の 2 つの理由でスケーリングします | BYOC"
 type: origin
-token: GOCJwJktXizGTXkRfCEc9GGLnsb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-plan-cluster-scaling
+sidebar_label: "クラスタースケーリングを計画する"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/plan-cluster-scaling/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # クラスタースケーリングを計画する
 
@@ -114,6 +114,7 @@ Zilliz Cloud は、Query CU とレプリカのどちらをスケーリングす�
 スケーリング操作により、一時的なサービスのジッターが発生する場合があります。
 
 進行状況は Jobs ページで追跡できます。ジョブが完了すると、クラスターのステータスは Running に戻ります。
+
 
 ## 制限事項と要件を確認する\{#review-limits-and-requirements}
 

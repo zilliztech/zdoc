@@ -1,25 +1,23 @@
 ---
 title: "グローバルクラスターの管理 | BYOC"
 slug: /manage-global-cluster
-sidebar_label: "グローバルクラスターの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、セカンダリクラスターの追加と削除、グローバルクラスターの通常クラスターへの変換、およびグローバルクラスター全体の削除について説明します。 | BYOC"
 type: origin
-token: DW9wwFlgAiwOhBk2PgucY4URnke
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-manage-global-cluster
+sidebar_label: "グローバルクラスターの管理"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-global-cluster/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # グローバルクラスターの管理
@@ -82,7 +80,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     export API_KEY="YOUR_API_KEY"
-    
+
     curl --request POST \
       --url "https://api.cloud.zilliz.com/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/secondaryClusters" \
       --header "Authorization: Bearer ${API_KEY}" \
@@ -145,7 +143,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     export API_KEY="YOUR_API_KEY"
-    
+
     curl --request DELETE \
       --url "https://api.cloud.zilliz.com/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/clusters/in01-xxxxxxxxxxxxxxx" \
       --header "Authorization: Bearer ${API_KEY}" \
@@ -167,7 +165,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ## グローバルクラスターを通常クラスターに変換する\{#convert-a-global-cluster-to-a-regular-cluster}
 
-マルチリージョン機能が不要になったものの、プライマリクラスターとそのデータは保持したい場合は、グローバルクラスターを通常の Dedicated クラスターに戻すことができます。
+マルチリージョン機能が不要になったものの、プライマリクラスターとそのデータを保持したい場合は、グローバルクラスターを通常の Dedicated クラスターに戻すことができます。
 
 グローバルクラスターを通常クラスターに変換するには、次の手順を実行する必要があります。
 
@@ -194,6 +192,8 @@ curl --request POST \
 
 グローバルエンドポイントが削除されると、グローバルエンドポイント経由で接続しているアプリケーションは直ちに切断されます。アプリケーションコード内の接続エンドポイントを必ず更新してください。変換後に何が起こるかを次の表に示します。
 
+
+
 | **項目** | **動作** |
 | --- | --- |
 | グローバルエンドポイント | 直ちに削除されます。これを使用しているクライアントは切断されます。 |
@@ -201,6 +201,7 @@ curl --request POST \
 | データレプリケーション | 停止します。データレプリケーションメトリクスは削除されます。 |
 | グローバルクラスターメタデータ | クリアされます（グローバルクラスター ID、トポロジー）。 |
 | バックアップポリシー | 以前のプライマリクラスターにそのまま残り、変更されません。 |
+
 
 ## グローバルクラスターを削除する\{#drop-global-cluster}
 

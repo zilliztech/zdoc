@@ -1,22 +1,20 @@
 ---
 title: "グローバルクラスターの監視 | BYOC"
 slug: /monitor-global-cluster
-sidebar_label: "グローバルクラスターの監視"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このページでは、グローバルクラスターの健全性、レプリケーション状態、パフォーマンスを監視する方法について説明します。 | BYOC"
 type: origin
-token: ZQqowpu4Oi0xIPkyRSTconB6nnb
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-monitor-global-cluster
+sidebar_label: "グローバルクラスターの監視"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/monitor-global-cluster/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # グローバルクラスターの監視
 
@@ -36,7 +34,7 @@ import Admonition from '@theme/Admonition';
 
 ## グローバルトポロジー\{#global-topology}
 
-グローバルクラスターページの **Global Topology** カードでは、グローバルクラスターの構造と健全性をリアルタイムで確認できます。 
+グローバルクラスターページの **Global Topology** カードでは、グローバルクラスターの構造と健全性をリアルタイムで確認できます。
 
 ![GbpRw8cuyhmqKLbVHmUcUugenNb](https://zdoc-images.s3.us-west-2.amazonaws.com/GbpRw8cuyhmqKLbVHmUcUugenNb.png)
 
@@ -81,5 +79,7 @@ import Admonition from '@theme/Admonition';
 同期ラグが高い状態で [フェイルオーバー](./switchover-and-failover#perform-a-failover) を実行すると、新しいプライマリクラスターに最近の書き込みが欠けている可能性があります。潜在的なデータ損失量（RPO）は、フェイルオーバー時点の同期ラグに等しくなります。
 
 ## クラスターメトリクスとアラート\{#cluster-metrics-and-alerts}
+
+
 
 グローバルクラスター内の各クラスター（プライマリとセカンダリの両方）は、通常の Dedicated クラスターと同じメトリクスを公開します。これらのメトリクスは、クラスターの詳細ページで表示したり、メトリクスに対するアラートを作成したり、外部監視システムにエクスポートしたりできます。詳細については、[Metrics Reference](/docs/byoc/metrics-alerts-reference) を参照してください。

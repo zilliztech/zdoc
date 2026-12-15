@@ -1,24 +1,24 @@
 ---
 title: "クラスターを作成 | BYOC"
 slug: /create-cluster
-sidebar_label: "クラスターを作成"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Dedicated クラスターは、一貫した予測可能なパフォーマンスを必要とする本番ワークロード向けに、分離された予約済み環境を提供します。このオプションは、持続的な高スループットとレイテンシに敏感なアプリケーションに最適です。 | BYOC"
 type: origin
-token: KrbjwFhy3iojF3k97XmcvvXMnW7
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-cluster
+sidebar_label: "クラスターを作成"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-cluster/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # クラスターを作成
@@ -31,27 +31,34 @@ Dedicated クラスターは、一貫した予測可能なパフォーマンス�
 
 </Admonition>
 
+
 <Admonition type="info" title="Note">
 
-既定では、BYOC データプレーン内のすべての Dedicated クラスターは、デプロイ時にプロビジョニングされた同じストレージバケットを共有します。作成時に事前作成済みのストレージコンテナーを各クラスターにバインドするには、[カスタムバケットの使用](/docs/byoc/use-custom-bucket-azure) を参照してください。
+デフォルトでは、BYOC データプレーン内のすべての Dedicated クラスターが、デプロイ時にプロビジョニングされた同じストレージバケットを共有します。作成時に事前に作成したストレージコンテナを各クラスターにバインドするには、[カスタムバケットの使用](./use-custom-bucket-azure) を参照してください。
 
 </Admonition>
+
 
 ## 事前準備\{#prerequisites}
 
 以下を満たしていることを確認してください。
 
+
+
 - BYOC プロジェクトがあること。詳細については、以下のページを参照してください。
 
-    - [AWS に BYOC をデプロイする](/docs/byoc/deploy-byoc-aws)
+    - [AWS に BYOC をデプロイする](./deploy-byoc-aws)
 
-    - [AWS に BYOC-I をデプロイする](/docs/byoc/deploy-byoc-i-aws)
+    - [AWS に BYOC-I をデプロイする](./deploy-byoc-i-aws)
 
-    - [GCP に BYOC をデプロイする](/docs/byoc/deploy-byoc-gcp)
+    - [GCP に BYOC をデプロイ](./deploy-byoc-gcp)
 
-    - [Microsoft Azure での BYOC-I のデプロイ](/docs/byoc/deploy-byoc-i-azure)
+    - [Microsoft Azure での BYOC-I のデプロイ](./deploy-byoc-i-azure)
+
 
 - クラスターを確立する組織またはプロジェクトの所有権を持っていること。ロールと権限の詳細については、アクセス制御の説明を参照してください。
+
+
 
 ## クラスターを作成する\{#create-a-cluster}
 
@@ -71,7 +78,7 @@ Dedicated クラスターは、一貫した予測可能なパフォーマンス�
 
 1. **Create New クラスター** ページで、関連するパラメーターを入力します。
 
-    ![クラスター-クラスター-byoc](https://zdoc-images.s3.us-west-2.amazonaws.com/cluster-cluster-byoc.png "クラスター-cluster-byoc")
+    ![クラスター-クラスター-byoc](https://zdoc-images.s3.us-west-2.amazonaws.com/cluster-cluster-byoc.png "クラスター-クラスター-byoc")
 
     - **クラスター Name**: クラスターの一意の識別子を割り当てます。
 
@@ -79,7 +86,7 @@ Dedicated クラスターは、一貫した予測可能なパフォーマンス�
 
     - **クラスター Settings**:
 
-        - **Cluster Type**: クラスターのパフォーマンス要件に合ったクラスタータイプを選択します。詳細については、[適切なクラスタータイプを選択する](/docs/byoc/cu-types-explained) を参照してください。
+        - **Cluster Type**: クラスターのパフォーマンス要件に合ったクラスタータイプを選択します。詳細については、[適切な CU の選択](./cu-types-explained) を参照してください。
 
         - **Query CU**: クラスターのクエリ CU 数を選択します。
 
@@ -97,7 +104,7 @@ Dedicated クラスターは、一貫した予測可能なパフォーマンス�
 
 1. **Create クラスター** をクリックします。
 
-    プロジェクトのリソースクォータを確認するよう求められます。リソースが十分な場合、確認の完了後にダイアログボックスが消えます。そうでない場合は、次のいずれかを実行できます。
+    プロジェクトのリソースクォータを確認するよう求められます。リソースが十分であれば、確認完了後にダイアログボックスは閉じます。十分でない場合は、次のいずれかを実行できます。
 
     - **Go To Project Resource Settings** をクリックしてプロジェクトのリソース設定を編集するか、
 
@@ -119,7 +126,7 @@ Dedicated クラスターは、一貫した予測可能なパフォーマンス�
 
 <TabItem value="Bash">
 
-リクエストは以下の例のようになります。ここで、`{API_KEY}` は認証に使用する API キーです。詳細については、[Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2) を参照してください。
+リクエストは次の例のようになります。ここで、`{API_KEY}` は認証に使用する API キーです。詳細については、[Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2) を参照してください。
 
 ```json
 export BASE_URL="https://api.cloud.zilliz.com"
@@ -175,6 +182,7 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
+
 
 ## FAQ\{#faq}
 
