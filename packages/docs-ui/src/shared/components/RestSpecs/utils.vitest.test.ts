@@ -8,7 +8,7 @@ const planeConfig = {
     milvus: [],
   },
   controlPlaneKeywords: {
-    zilliz: ['cluster', 'import', 'volume', '/v2/roles', '/v2/members', '/v2/groups', '/v2/api-keys'],
+    zilliz: ['cluster', 'import', 'volume', '/v2/roles', '/v2/members', '/v2/groups', '/v2/api-keys', 'customermanagedencryptionkeys'],
     milvus: [],
   },
 };
@@ -40,6 +40,26 @@ describe('RestSpecs plane configuration', () => {
     for (const endpoint of ['/v2/roles', '/v2/members/alice@example.com/roles', '/v2/groups', '/v2/api-keys']) {
       expect(getBaseUrl(endpoint, 'en-US', 'zilliz', planeConfig)).toMatchObject({
         server: 'https://api.cloud.zilliz.com',
+      });
+      expect(getTokenPlaceholder(endpoint, 'zilliz', planeConfig)).toBe('YOUR_API_KEY');
+    }
+  });
+
+  it('classifies the CMEK operation paths as control-plane endpoints (CD-69/CD-70)', () => {
+    // The UI receives the lowercased operation path, not the page slug, so the
+    // keyword must match /v2/customerManagedEncryptionKeys... — the slug-form
+    // keyword in docs-tooling meta/plane-config.json (#2133) never reaches
+    // this branch, which is what left the six CMEK pages on the data-plane
+    // endpoint block and the db_admin token placeholder.
+    for (const endpoint of [
+      '/v2/customerManagedEncryptionKeys',
+      '/v2/customerManagedEncryptionKeys/{integrationId}',
+      '/v2/customerManagedEncryptionKeys/authorizationMaterials',
+      '/v2/customerManagedEncryptionKeys/validate',
+    ]) {
+      expect(getBaseUrl(endpoint, 'en-US', 'zilliz', planeConfig)).toMatchObject({
+        server: 'https://api.cloud.zilliz.com',
+        children: 'export BASE_URL="https://api.cloud.zilliz.com"',
       });
       expect(getTokenPlaceholder(endpoint, 'zilliz', planeConfig)).toBe('YOUR_API_KEY');
     }
