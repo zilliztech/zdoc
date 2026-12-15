@@ -78,6 +78,12 @@ export const zhCNProfile = deepFreeze(SiteProfileSchema.parse({
             'on-demand', 'region', 'migration', 'job', 'spark', 'alert',
             'etl', 'stage', 'storage-integration', 'storageIntegrations',
             '/v2/roles', '/v2/members', '/v2/groups', '/v2/api-keys',
+            // UI classification matches the lowercased operation path
+            // (/v2/customerManagedEncryptionKeys...), not the page slug — the
+            // slug-form keyword lives in docs-tooling meta/plane-config.json
+            // (#2133); without the path-form entry the six CMEK pages render
+            // the data-plane endpoint block and db_admin token (CD-69/70).
+            'customermanagedencryptionkeys',
           ],
           milvus: [],
         },
