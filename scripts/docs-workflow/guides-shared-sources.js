@@ -314,7 +314,9 @@ async function generateSharedSources(options, dependencies = {}) {
           throw Object.assign(new Error('Changing an active shared page target set requires an explicit migration'), {code: 'OWNERSHIP_PATH_MISMATCH'})
         }
       }
-      const reuse = planReuse(record, input, page, targets, active, previousReceipt, previousSnapshot)
+      const reuse = options.forceRebuild
+        ? null
+        : planReuse(record, input, page, targets, active, previousReceipt, previousSnapshot)
       if (reuse) {
         for (const output of reuse.outputs) write(out, output.file, fetch.regularBytes(baselineRoot, output.path))
         write(out, reuse.receipt.file, reuse.receiptBytes)

@@ -177,6 +177,7 @@ async function generateCloudSources({
   runId = 'local',
   buildPageFn = cloudFetchBuild.buildCloudFetchPage,
   siteIndex = null,
+  forceRebuild = false,
 }) {
   if (!SHA40_RE.test(String(masterSha || ''))) {
     throw new Error(`guides-cloud-sources requires full 40-char masterSha: ${String(masterSha)}`)
@@ -197,7 +198,7 @@ async function generateCloudSources({
     ...(candidate.records || []),
   ])
   const cloudRecords = (candidate.records || []).filter(record => record.source_kind === 'cloud-page')
-  if (cloudRecords.length === 0) {
+  if (cloudRecords.length === 0 && baselineActive.pages.length === 0) {
     fs.rmSync(outDir, { recursive: true, force: true })
     return { skipped: true, outcomes: [], outDir }
   }
@@ -221,11 +222,13 @@ async function generateCloudSources({
     if (prevUrl) prevByUrl.set(prevUrl, prev)
   }
 
-  const effectiveSiteIndex = siteIndex || await buildZdocSiteIndex({
-    repositoryRoot: workspace,
-    devRoot: baselineRoot || workspace,
-    includeSharedDocs: true,
-  })
+  const effectiveSiteIndex = cloudRecords.length === 0
+    ? null
+    : (siteIndex || await buildZdocSiteIndex({
+        repositoryRoot: workspace,
+        devRoot: baselineRoot || workspace,
+        includeSharedDocs: true,
+      }))
 
   fs.rmSync(outDir, { recursive: true, force: true })
   fs.mkdirSync(outDir, { recursive: true })
@@ -328,15 +331,17 @@ async function generateCloudSources({
       },
     })
 
-    const reused = tryReuseBaselinePage({
-      baselineRoot,
-      baselineActiveEntry: baselineEntry,
-      previousRecord,
-      pageId,
-      pageUrl,
-      publish: effectivePublish,
-      inputsSha256,
-    })
+    const reused = forceRebuild
+      ? null
+      : tryReuseBaselinePage({
+          baselineRoot,
+          baselineActiveEntry: baselineEntry,
+          previousRecord,
+          pageId,
+          pageUrl,
+          publish: effectivePublish,
+          inputsSha256,
+        })
 
     if (reused) {
       const outputs = reused.outputs.map(out => {
@@ -859,13 +864,19 @@ function validateCloudPublication({ workspace, snapshotPath }) {
 
 function parseArgs(argv) {
   const args = {}
-  for (let index = 0; index < argv.length; index += 2) {
+  for (let index = 0; index < argv.length; index += 1) {
     const flag = argv[index]
-    const value = argv[index + 1]
-    if (!flag?.startsWith('--') || value === undefined) throw new Error(`Invalid arguments near ${flag || ''}`)
+    if (!flag?.startsWith('--')) throw new Error(`Invalid arguments near ${flag || ''}`)
     const key = flag.slice(2)
     if (Object.hasOwn(args, key)) throw new Error(`Duplicate argument: ${flag}`)
-    args[key] = value
+    const next = argv[index + 1]
+    if (key === 'force-rebuild' && (next === undefined || next.startsWith('--'))) {
+      args[key] = 'true'
+      continue
+    }
+    if (next === undefined) throw new Error(`Invalid arguments near ${flag || ''}`)
+    args[key] = next
+    index += 1
   }
   return args
 }
@@ -884,6 +895,7 @@ async function main(argv = process.argv.slice(2)) {
       previousSnapshotPath: args['previous-snapshot'] ? path.resolve(workspace, args['previous-snapshot']) : null,
       outDir: path.resolve(workspace, args.out || CLOUD_BUNDLE_ROOT),
       runId: args['run-id'] || 'local',
+      forceRebuild: args['force-rebuild'] === 'true' || args['force-rebuild'] === true,
     })
     process.stdout.write(`${JSON.stringify({ skipped: result.skipped, outcomes: (result.bundle?.outcomes || []).length })}\n`)
     return result

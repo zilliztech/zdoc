@@ -260,6 +260,7 @@ async function generateLocalizedSources(options) {
     runId,
     imageBaseUrl = localized.DEFAULT_ZH_CN_IMAGE_BASE_URL,
     outputExtension = '.md',
+    forceRebuild = false,
   } = options
 
   localized.assertPinnedCommitExists(repositoryRoot, masterCommit, 'master_commit')
@@ -409,7 +410,7 @@ async function generateLocalizedSources(options) {
 
       // Check zero-drift reuse by `page_url` (immune to Feishu `record_id` changes!).
       let reused = null
-      if (activeEntry && activeEntry.page === page && !promote) {
+      if (!forceRebuild && activeEntry && activeEntry.page === page && !promote) {
         try {
           const prevReceipt = localized.readLocalizedReceipt(baselineRoot, {
             locale: 'zh-CN',
@@ -658,11 +659,17 @@ async function generateLocalizedSources(options) {
     })
   }
 
-  // Deletion protection: active localized pages omitted from current Base records are
-  // preserved via baseline fallback rather than silently dropped!
+  // Deletion protection: in Feishu mode, active localized pages omitted from current Base records
+  // are preserved via baseline fallback rather than silently dropped. In pure-Git TOC mode
+  // (`control_plane_source === 'git-toc'`), `toc/zh-CN/guides/` is the reviewed source of truth,
+  // so removing a page retires its active entry, outputs, and receipt cleanly.
   for (const missingActive of missingActiveEntries) {
     const pageUrl = missingActive.page_url
     if (outcomes.some(item => item.page_url === pageUrl)) continue
+    if (isGitTocCandidate) {
+      nextActiveByUrl.delete(pageUrl)
+      continue
+    }
     const baseline = stageBaselineFallbackByPageUrl({
       pageUrl,
       baselineRoot,
@@ -1228,6 +1235,24 @@ function finalizeLocalizedPublication({ workspace, bundleRoot, candidate = null,
 
   reconcileGuidesSourcePublicationManifest(resolvedWorkspace, finalizedOutputs, supersededOutputs)
 
+  const activePageIds = new Set((bundle.effective_active?.pages || []).map(entry => entry.page))
+  for (const prevEntry of bundle.baseline_active?.pages || []) {
+    if (activePageIds.has(prevEntry.page)) continue
+    const staleReceiptRel = localized.localizedReceiptPath('zh-CN', 'guides', prevEntry.page)
+    const staleReceiptAbs = path.resolve(canonicalWorkspace, staleReceiptRel)
+    if (!staleReceiptAbs.startsWith(`${canonicalWorkspace}${path.sep}`)) {
+      throw new Error(`Retired localized receipt escapes workspace: ${staleReceiptRel}`)
+    }
+    if (fs.existsSync(staleReceiptAbs)) {
+      const stat = fs.lstatSync(staleReceiptAbs)
+      if (stat.isSymbolicLink() || !stat.isFile()) {
+        throw new Error(`Retired localized receipt must be a regular file: ${staleReceiptRel}`)
+      }
+      fs.rmSync(staleReceiptAbs, { force: true })
+      removedPaths.push(staleReceiptRel)
+    }
+  }
+
   const activeBytes = Buffer.from(`${JSON.stringify(bundle.effective_active, null, 2)}\n`, 'utf8')
   safeWriteAtomic(resolvedWorkspace, LOCALIZED_ACTIVE_PATH, activeBytes)
 
@@ -1387,13 +1412,22 @@ function promoteLocalizedSnapshot({ workspace, outputPath, sourceDir, sourceBran
 
 function parseCliArgs(argv) {
   const args = {}
-  for (let i = 0; i < argv.length; i += 2) {
+  for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i]
-    const value = argv[i + 1]
-    if (!flag?.startsWith('--') || value === undefined) {
+    if (!flag?.startsWith('--')) {
       throw new Error(`Invalid CLI argument near "${String(flag)}"`)
     }
-    args[flag.slice(2)] = value
+    const key = flag.slice(2)
+    const next = argv[i + 1]
+    if (key === 'force-rebuild' && (next === undefined || next.startsWith('--'))) {
+      args[key] = 'true'
+      continue
+    }
+    if (next === undefined) {
+      throw new Error(`Invalid CLI argument near "${String(flag)}"`)
+    }
+    args[key] = next
+    i += 1
   }
   return args
 }
@@ -1512,6 +1546,7 @@ async function main(argv = process.argv.slice(2)) {
       out,
       runId: String(args['run-id'] || process.env.GITHUB_RUN_ID || 'local'),
       imageBaseUrl: args['image-base-url'] || process.env.IMAGE_BED_URL || localized.DEFAULT_ZH_CN_IMAGE_BASE_URL,
+      forceRebuild: args['force-rebuild'] === 'true' || args['force-rebuild'] === true,
     })
 
     if (bundle && snapshotFile && candidate) {
