@@ -1,25 +1,23 @@
 ---
 title: "コンソール IP 許可リストを設定する | Cloud"
 slug: /setup-console-ip-allowlist
-sidebar_label: "コンソール IP 許可リストを設定する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "デフォルトでは、組織の Web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、ユーザーがオフィスネットワークの IP など、指定したアドレスからのみ Web コンソールにアクセスできるように、コンソール IP 許可リストを構成します。 | Cloud"
 type: origin
-token: E1BCwXVouiDrtpkWp5ecvdXHnAb
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-setup-console-ip-allowlist
+sidebar_label: "コンソール IP 許可リストを設定する"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-console-ip-allowlist/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # コンソール IP 許可リストを設定する
@@ -32,13 +30,18 @@ import Procedures from '@site/src/components/Procedures';
 
 デフォルトでは、組織の Web コンソールには任意の IP アドレスからアクセスできます。アクセスを制限してセキュリティを強化するには、ユーザーがオフィスネットワークの IP など、指定したアドレスからのみ Web コンソールにアクセスできるように、コンソール IP 許可リストを構成します。
 
+
 コンソール IP 許可リストは、組織の Web コンソールにのみ適用されます。プロジェクトのクラスターへのアクセスは制御しません。クラスターへのアクセスを制限するには、[クラスター IP 許可リストを設定する](./setup-whitelist) を参照してください。
 
+
+
 ## 制限\{#limits}
+
 
 - Zilliz Cloud 組織では、**Enterprise** プロジェクト内に **実行中の Dedicated** クラスターを少なくとも 1 つ用意する必要があります。
 
 - 組織には有効な支払い方法が必要です。
+
 
 - Organization Owner である必要があります。
 
@@ -48,7 +51,7 @@ import Procedures from '@site/src/components/Procedures';
 
 許可リストには、IPv4 アドレス（例：`192.168.0.0`）または CIDR ブロック（`192.168.0.0/24`）を追加できます。
 
-ロックアウトを避けるため、現在の IP アドレスと頻繁に使用する IP アドレスを追加することをお勧めします。
+ロックアウトを避けるため、現在の IP アドレスと頻繁に使用する IP アドレスを追加することを推奨します。
 
 <Admonition type="info" title="Notes">
 
@@ -146,13 +149,18 @@ IP または CIDR のエントリを削除することで、そのソースか�
 
 1. **SSO または MFA はコンソール IP 許可リストをバイパスしますか？**
 
-    いいえ。[SSO](./single-sign-on)、[MFA](/docs/multi-factor-auth)、組織のコンソール IP 許可リストは別々の制御です。
+
+    いいえ。[SSO](./single-sign-on)、[MFA](/docs/multi-factor-auth)、および組織のコンソール IP 許可リストは、それぞれ別のコントロールです。
+
+
 
 1. **組織のコンソール IP 許可リストは、クラスターへのアクセスに影響しますか？**
 
+
     いいえ。コンソール IP 許可リストは、Web コンソールへのアクセスのみを制限します。クラスターへのアクセスを制限するには、[クラスター IP 許可リスト](./setup-whitelist) を構成してください。
+
+
 
 1. **動的 IP を使用している場合はどうすればよいですか？**
 
     インターネットサービスプロバイダー（ISP）が IP アドレスをローテーションする場合は、対象範囲をカバーする小さな CIDR（例：`/29` または `/28`）を許可することを検討してください。
-

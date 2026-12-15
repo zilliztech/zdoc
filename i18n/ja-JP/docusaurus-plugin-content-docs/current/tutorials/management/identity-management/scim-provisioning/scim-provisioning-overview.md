@@ -1,22 +1,20 @@
 ---
 title: "SCIM プロビジョニングの概要 | Cloud"
 slug: /scim-provisioning-overview
-sidebar_label: "SCIM プロビジョニングの概要"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "企業環境では、Zilliz Cloud にアクセスすべきユーザーのリストは常に変化します。新しい従業員が入社し、ユーザーがチーム間で異動し、退職する人もいます。自動プロビジョニングがない場合、組織の管理者は、ユーザーを招待し、ユーザーレコードを更新し、グループメンバーシップを維持し、アクセス割り当てが現在のチーム構成と引き続き一致していることを確認する作業を手動で行い、Zilliz Cloud をこれらの変更に合わせ続ける必要があります。 | Cloud"
 type: origin
-token: KhJhw2lOBirGhekK8jbcZkb2nVg
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-scim-provisioning-overview
+sidebar_label: "SCIM プロビジョニングの概要"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/scim-provisioning-overview/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # SCIM プロビジョニングの概要
 

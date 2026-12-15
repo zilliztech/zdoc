@@ -1,23 +1,22 @@
 ---
 title: "クラスター IP 許可リストを設定する | Cloud"
 slug: /setup-whitelist
-sidebar_label: "クラスター IP 許可リストを設定する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のクラスター IP 許可リストは、プロジェクトレベルで堅牢なセキュリティレイヤーとして機能し、指定したプロジェクト内のすべてのクラスターにその利点をもたらします。IP 許可リストを実装すると、プロジェクト内のクラスターへのアクセスを特定の IP アドレス群に効果的に絞り込み、悪意のある攻撃のリスクを大幅に軽減できます。 | Cloud"
 type: origin
-token: FnS1wY0iuia4qgkMycVclZyHnOf
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-setup-whitelist
+sidebar_label: "クラスター IP 許可リストを設定する"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/setup-whitelist/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # クラスター IP 許可リストを設定する
@@ -73,7 +72,7 @@ Zilliz Cloud のクラスター IP 許可リストは、プロジェクトレベ
 
 ## 関連トピック\{#related-topics}
 
-- [API キー](./undefined)
+- [API キー](./manage-api-keys)
 
 - [クラスター認証情報（コンソール）](/docs/cluster-credentials)
 
@@ -82,4 +81,3 @@ Zilliz Cloud のクラスター IP 許可リストは、プロジェクトレベ
 - [Private Service Connect の設定（GCP）](./setup-a-private-link-gcp)
 
 - [Private Link の設定（Azure）](./setup-a-private-link-azure)
-

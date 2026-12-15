@@ -1,25 +1,23 @@
 ---
 title: "組織で SSO を強制する | Cloud"
 slug: /enforce-sso-in-your-organization
-sidebar_label: "組織で SSO を強制する"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "組織でメンバーが ID プロバイダー（IdP）経由でのサインインを必須としている場合、シングルサインオン（SSO）を構成するだけではその要件を満たしません。メンバーは依然として、email/password または Google、GitHub などのサードパーティアカウントを使用して Zilliz Cloud にログインできます。 | Cloud"
 type: origin
-token: MvE5wUlFli3gJOk0MkeclZCqnib
-sidebar_position: 7
 displayed_sidebar: default
+token: cloud-enforce-sso-in-your-organization
+sidebar_label: "組織で SSO を強制する"
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/enforce-sso-in-your-organization/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 組織で SSO を強制する
@@ -91,7 +89,10 @@ SSO の強制を有効にする前に、次の確認を行ってください。
 
 - IdP を介して組織メンバーをプロビジョニングする準備をすること。強制を有効にすると、組織メンバーの直接招待が無効になります。プロジェクトレベルの招待は、既存の組織メンバーに限定されます。
 
+
 - 多要素認証（MFA）が必要な場合は、IdP で構成すること。Zilliz Cloud で組織に対して有効になっている [MFA](/docs/multi-factor-auth) は、SSO の強制を有効にすると自動的に無効になります。
+
+
 
 ## SSO の強制を有効にする\{#enable-sso-enforcement}
 

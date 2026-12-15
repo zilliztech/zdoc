@@ -1,25 +1,23 @@
 ---
 title: "PingOne (SAML 2.0) | Cloud"
 slug: /single-sign-on-with-ping-one
-sidebar_label: "PingOne (SAML 2.0)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このトピックでは、SAML 2.0 プロトコルを使用して Ping Identity（PingOne）とのシングルサインオン（SSO）を構成する方法について説明します。 | Cloud"
 type: origin
-token: KIPiw0RqSieKkjkACwGcvgfLnSe
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-single-sign-on-with-ping-one
+sidebar_label: "PingOne (SAML 2.0)"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on-with-ping-one/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # PingOne (SAML 2.0)
@@ -109,7 +107,7 @@ Zilliz Cloud は、PingOne で SAML アプリケーションを作成するた�
     <Admonition type="info" title="Notes">
 
     両方のメールマッピングを構成してください。NameID 形式を設定するだけでは、`email` 属性は設定されません。
-    
+
     PingOne アプリケーションを Zilliz Cloud にインポートする前に、そのアプリケーションを有効にしてください。無効なアプリケーションのメタデータ URL は `404` を返し、インポートが失敗する可能性があります。
 
     </Admonition>
@@ -139,7 +137,7 @@ PingOne アプリケーションの設定の詳細については、[Adding an a
     <Admonition type="info" title="Notes">
 
     手動で構成する場合は、`-----BEGIN CERTIFICATE-----` と `-----END CERTIFICATE-----` を含む完全な PEM 証明書を含めてください。
-    
+
     Zilliz Cloud は、拡張子が `.pem`、`.cer`、または `.cert` の証明書のアップロードを受け付けます。PingOne が X509 PEM 証明書を `.crt` としてダウンロードする場合は、その内容を貼り付けるか、アップロード前に拡張子を `.pem` に変更してください。バイナリ証明書の名前を変更しても、PEM に変換されるわけではありません。
 
     </Admonition>

@@ -1,25 +1,23 @@
 ---
 title: "Google Workspace (SAML 2.0) | Cloud"
 slug: /single-sign-on-with-google-workspace
-sidebar_label: "Google Workspace (SAML 2.0)"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このトピックでは、SAML 2.0 プロトコルを使用して Google Workspace とのシングルサインオン（SSO）を構成する方法について説明します。 | Cloud"
 type: origin
-token: OLAEwETZtitiNFkkA9JcE5YZnXf
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-single-sign-on-with-google-workspace
+sidebar_label: "Google Workspace (SAML 2.0)"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on-with-google-workspace/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Google Workspace (SAML 2.0)
@@ -129,9 +127,9 @@ SP である Zilliz Cloud は、Google Admin で SAML アプリを設定する�
     <Admonition type="info" title="Notes">
 
     または、IdP 詳細の構成で **Manual** モードを選択する場合は、以下を構成します。
-    
+
     - **SSO URL**: [手順 2](./single-sign-on-with-google-workspace#step-2-create-a-custom-saml-app-in-google-admin-console) でコピーした **SSO URL** をここに貼り付けます。
-    
+
     - **Certificate**: [手順 2](./single-sign-on-with-google-workspace#step-2-create-a-custom-saml-app-in-google-admin-console) でコピーした **Certificate** をここに貼り付けます。
 
     </Admonition>

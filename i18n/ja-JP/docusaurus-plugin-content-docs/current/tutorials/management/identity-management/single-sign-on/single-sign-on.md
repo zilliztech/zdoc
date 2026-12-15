@@ -1,22 +1,22 @@
 ---
 title: "シングルサインオン（SSO） | Cloud"
 slug: /single-sign-on
-sidebar_label: "シングルサインオン（SSO）"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "シングルサインオン（SSO）は、各アプリケーションやサービスごとに個別のログインを必要とせず、単一の認証情報セットで複数のアプリケーションまたはサービスにログインできるようにする機能です。 | Cloud"
 type: origin
-token: SXBNw91txiJhL6kq2ARcvYbRntg
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-single-sign-on
+sidebar_label: "シングルサインオン（SSO）"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/single-sign-on/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # シングルサインオン（SSO）
 
@@ -29,9 +29,5 @@ Zilliz Cloud では、OpenID Connect（[OIDC](https://help.okta.com/en-us/conten
 この機能は、Enterprise プラン以上および BYOC デプロイメントでのみ利用できます。
 
 </FeatureNote>
-
-
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

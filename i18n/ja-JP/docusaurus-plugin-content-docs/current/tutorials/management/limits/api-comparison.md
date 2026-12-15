@@ -1,22 +1,20 @@
 ---
 title: "API の利用可否 | Cloud"
 slug: /api-comparison
-sidebar_label: "API の利用可否"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "より優れたユーザー体験を提供するために、Zilliz Cloud は Milvus とはやや異なる動作をします。この記事では、API の観点から両プラットフォームの違いを明確にすることを目的としています。 | Cloud"
 type: origin
-token: DAk8w3GCJiuUTTkms6IcMtnAnMf
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-api-comparison
+sidebar_label: "API の利用可否"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/api-comparison/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # API の利用可否
 
@@ -26,7 +24,10 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
 
 ## シナリオ別の権限\{#scenario-specific-privileges}
 
+
 以下の表では、サービスティアごとの API の利用可否を比較しています。[Bring Your Own Cloud (BYOC)](/docs/byoc/byoc-intro) ソリューションの API の利用可否は、**Standard and Enterprise** ティアと一致していることに注意してください。
+
+
 
 <table>
    <tr>
@@ -125,7 +126,7 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
      <td><p>✔︎</p></td>
    </tr>
    <tr>
-     <td rowspan="16"><p>Collection</p></td>
+     <td rowspan="16"><p>コレクション</p></td>
      <td><p>getCollectionStatistics()</p></td>
      <td><p>✘</p></td>
      <td><p>✔︎</p></td>
@@ -238,7 +239,7 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
      <td><p>✔︎</p></td>
    </tr>
    <tr>
-     <td rowspan="3"><p>Database</p></td>
+     <td rowspan="3"><p>データベース</p></td>
      <td><p>ListDatabases</p></td>
      <td><p>✔︎</p></td>
      <td><p>✘</p></td>
@@ -260,7 +261,7 @@ Milvus から Zilliz Cloud への移行を計画している場合は、既存�
      <td><p>✔︎</p></td>
    </tr>
    <tr>
-     <td rowspan="5"><p>Index</p></td>
+     <td rowspan="5"><p>インデックス</p></td>
      <td><p>createIndex()</p></td>
      <td><p>✔︎</p></td>
      <td><p>✔︎</p></td>
