@@ -687,9 +687,13 @@ const ExampleRequests = ({ endpoint, method, headersExample, pathExample, queryE
     const condition = isControlPlane(endpoint, target, planeConfig)
     const effectiveBaseUrl = baseUrl ? baseUrl : (condition ? "\${BASE_URL}" : "\${CLUSTER_ENDPOINT}")
     const token = getTokenPlaceholder(endpoint, target, planeConfig, selectedBaseUrl)
+    // Request-Timeout is a data-plane connection header; the control plane
+    // does not accept it, so control-plane examples only carry Authorization
+    // and Content-Type (CD-70).
+    const timeoutHeader = condition ? '' : ` \\\n--header "Request-Timeout: 5"`
     var req = `export TOKEN="${token}"${pathExample ? "\n"+pathExample : ''}\n\ncurl --request ${method.toUpperCase()} \\\n--url "${effectiveBaseUrl}${endpoint}`
     req = (queryExample ? `${req}?${queryExample}` : req) + `"`
-    req = headersExample ? `${req} \\\n${headersExample + ` \\\n--header "Request-Timeout: 5"`  + ` \\\n--header "Content-Type: application/json"`}` : req
+    req = headersExample ? `${req} \\\n${headersExample + timeoutHeader + ` \\\n--header "Content-Type: application/json"`}` : req
 
     if (requestBody?.content['application/json']?.example) {
         req += ` \\\n-d '${JSON.stringify(requestBody.content['application/json'].example, null, 4)}'`
@@ -713,7 +717,7 @@ const ExampleRequests = ({ endpoint, method, headersExample, pathExample, queryE
         const entryReq = (entry) => {
             const envLines = Object.entries(entry.exports || {}).map(([name, value]) => `export ${name}="${value}"`).join('\n')
             let entryCurl = `export TOKEN="${token}"${envLines ? '\n' + envLines : ''}${pathExample ? '\n' + pathExample : ''}\n\ncurl --request ${method.toUpperCase()} \\\n--url "${effectiveBaseUrl}${endpoint}${entry.query ? `?${entry.query}` : ''}"`
-            return headersExample ? `${entryCurl}" \\\n${headersExample + ` \\\n--header "Request-Timeout: 5"`  + ` \\\n--header "Content-Type: application/json"`}` : `${entryCurl}"`
+            return headersExample ? `${entryCurl}" \\\n${headersExample + timeoutHeader + ` \\\n--header "Content-Type: application/json"`}` : `${entryCurl}"`
         }
         if (validEntries.length === 1) {
             return (
