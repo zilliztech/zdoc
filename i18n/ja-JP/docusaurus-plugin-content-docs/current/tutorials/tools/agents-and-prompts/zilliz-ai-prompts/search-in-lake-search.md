@@ -1,37 +1,35 @@
 ---
 title: "Lake-Search での検索 | Cloud"
 slug: /search-in-lake-search
-sidebar_label: "Lake-Search での検索"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。 | Cloud"
+description: "AI を活用した IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるようになります。 | Cloud"
 type: origin
-token: Rru4wUtrfiPkeYkuuTIc7pQGnLh
-sidebar_position: 11
 displayed_sidebar: default
+token: cloud-search-in-lake-search
+sidebar_label: "Lake-Search での検索"
+sidebar_position: 11
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/search-in-lake-search/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Lake-Search での検索
 
-このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。
+AI を活用した IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるようになります。
 
 ## これらのプロンプトの使用方法\{#how-to-use-these-prompts}
 
-Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールへ含めます。次の表は、各ツールでプロンプトを配置する場所を示しています。
+Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールに含めます。次の表は、各ツールでプロンプトを配置する場所を示しています。
 
-| **ツール** | **プロンプトを配置する場所** | **参照** |
+| **ツール** | **プロンプトを配置する場所** | **リファレンス** |
 | --- | --- | --- |
-| Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [指示とメモリーを保存する](https://code.claude.com/docs/en/memory) |
+| Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [指示とメモリを保存する](https://code.claude.com/docs/en/memory) |
 | Cursor | プロンプトをプロジェクトルールに追加します。 | [プロジェクトルールを設定する](https://docs.cursor.com/en/context/rules) |
 | GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使用して参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
-| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI コードラボ](https://codelabs.developers.google.com/gemini-cli-hands-on) |
+| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI の Codelab](https://codelabs.developers.google.com/gemini-cli-hands-on) |
 
 ## プロンプト\{#prompt}
 

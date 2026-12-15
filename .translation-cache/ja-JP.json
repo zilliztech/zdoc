@@ -3401,39 +3401,39 @@
       "translatedAt": "2026-12-15T06:07:54.247Z"
     },
     "content/en/guides/tutorials/management/organizations/organization-settings.md": {
-      "sourceHash": "a17711420948c99d7135f85917595567c335736161601c90f2c406a657f88010",
+      "sourceHash": "704065c9c142ad0ff0d8ff6380f45e95a2a0aef3afaf8044376dcc0b24ee87b8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/organizations/organization-settings.md",
-      "translatedAt": "2026-12-06T12:45:29.375Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/management/organizations/use-recycle-bin.md": {
-      "sourceHash": "f6f0884151582cba176f520e1df05ab5222afd35fc9b7d5a1337d1434f3bdad2",
+      "sourceHash": "fc568c697c92528a72bbffb1fe6e5b73616a180c26d00c218bab4390c258026f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/organizations/use-recycle-bin.md",
-      "translatedAt": "2026-09-19T14:25:42.714Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-aws.md": {
-      "sourceHash": "334a9afada9e166672cc0af2b24c7a173be31739156ac616354a039b155f5af4",
+      "sourceHash": "09eba7b8b71f356d9eb0f44d2b2bfc5e0cd1fb45f9386b354b66d1bd3db5cc8f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-aws.md",
-      "translatedAt": "2026-12-01T02:28:51.880Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-azure.md": {
-      "sourceHash": "8e244888ba144a0e08e6c4ac9b0cf5478be5839b5e5c622b9c534fb945387f9b",
+      "sourceHash": "e2e1975779f3fcc5b1296a4f96614b17dcebc6a8b21672b18ddf46ad4ebfb1d6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-azure.md",
-      "translatedAt": "2026-12-01T02:28:51.880Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/management/private-endpoint/setup-a-private-link-gcp.md": {
-      "sourceHash": "879b9fcda423d9bcdd3f2bc77c11b695976fd4592174610b5581bea5194091e9",
+      "sourceHash": "e9d3311af1d2cca3acba8fccc28589f1bf0960153457c146699b2312889844e5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/private-endpoint/setup-a-private-link-gcp.md",
-      "translatedAt": "2026-12-01T02:28:51.880Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/management/projects/job-center.md": {
-      "sourceHash": "01638a05bbfaaaf18a59f457fa6ff8d247421c57f929166653ee6cc4277977ad",
+      "sourceHash": "dd03baeb4d7065cbd48bf0bce74a13dd680ae4527dfe8d1e1af2a1469bf6b740",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/projects/job-center.md",
-      "translatedAt": "2026-11-10T13:46:21.178Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/management/projects/manage-projects.md": {
-      "sourceHash": "c6f82c9d0cb932bb8ba39acfe424e83eb63d5728781a4fafe03ef91fd94fc904",
+      "sourceHash": "2f9ebec720c507a80e10178d31f66d424672e22e894dd2e675384a960ad3fdfc",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/projects/manage-projects.md",
-      "translatedAt": "2026-12-04T14:49:47.743Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/management/slow-logs/configure-slow-logs.md": {
       "sourceHash": "96115d9f5a315403b7f61533508539bf01b4e833943a14d896583a0ef2362800",
@@ -3446,39 +3446,49 @@
       "translatedAt": "2026-11-18T13:09:46.230Z"
     },
     "content/en/guides/tutorials/solution/schema-evolution/migrate-to-a-new-embedding-model.md": {
-      "sourceHash": "77d1b51ee7637e8fefc1dc4fb9964f6ec250a29b6c75e5ea38f9bbd897b4fd80",
+      "sourceHash": "b222f47f93fb411292b3eb3166e0fc3f20cf39edb52202f5ddbddf1f5c7a4fd5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/solution/schema-evolution/migrate-to-a-new-embedding-model.md",
-      "translatedAt": "2026-10-19T15:32:03.235Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/solution/schema-evolution/schema-evolution.md": {
-      "sourceHash": "e100b378f50ba1aab5f7b4e6ceba2a063b80ffcf82558c3449895c493de8b7d5",
+      "sourceHash": "40fe2d08c5745b9d6adaa5f08a1d6171ad224c886b94a6e37623380479fc18a8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/solution/schema-evolution/schema-evolution.md",
-      "translatedAt": "2026-11-05T15:06:20.053Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/agents-and-prompts.md": {
-      "sourceHash": "0fffe6ed0f6daf5f1154cfacd4e27a7275105bc5be89e03b220245f74e553418",
+      "sourceHash": "bda065a29b114592135ee8569bf44023239b05f60e658121f046b275671fd14f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/agents-and-prompts.md",
-      "translatedAt": "2026-12-02T17:03:34.779Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md": {
       "sourceHash": "8da619cba7fcb6370dc93d45b71f3b79478a6805b65063256325d26533134966",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/google-antigravity-plugin.md",
       "translatedAt": "2026-12-04T11:53:46.959Z"
     },
+    "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md": {
+      "sourceHash": "7514214960a448d0b5c0db9be7a8c6311453d1ff684d6a7484de5ce1d487afc6",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions.md",
+      "translatedAt": "2026-12-15T06:24:02.367Z"
+    },
+    "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration.md": {
+      "sourceHash": "70858a398834c8619b64684b52e44496a543c204728e98c7bfa41b003443bb52",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration.md",
+      "translatedAt": "2026-12-15T06:24:02.367Z"
+    },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md": {
-      "sourceHash": "0f35e52fc226c996b4f2ca72386a53e8e23044969f91850e9d6e7f384c11e680",
+      "sourceHash": "ad8f0fa8221370f893790785be28757bf051fd5b98eb68be86c912f517cb23e7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes.md",
-      "translatedAt": "2026-12-01T02:28:51.880Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md": {
-      "sourceHash": "7e50870d473e485ee2c3eade57adf0f91ee27f15a20f70e74140b0258e1ca739",
+      "sourceHash": "ed38158fabcc0ff02d0781beb622a3387c3112bd31f67502833e16d6c65c29a4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
-      "translatedAt": "2026-12-10T15:02:12.467Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md": {
-      "sourceHash": "b93e23a253b2a0544d25c1a2976dc42cbfd2dd343d842ce91d9ae40448cb29a6",
+      "sourceHash": "7d1761ecd029c6eb84b7edd648c58123f10415ccc03275bd88dace1ff18b40d8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts.md",
-      "translatedAt": "2026-12-07T13:23:56.350Z"
+      "translatedAt": "2026-12-15T06:24:02.367Z"
     },
     "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts.md": {
       "sourceHash": "03b0616bf88679797d46b5bb483d82361f08137f9009ab26f1fbeca029b763ec",

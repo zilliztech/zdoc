@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このガイドでは、異なる GCP VPC でホストされているサービスに対して、Zilliz Cloud クラスターからプライベートリンクを設定する手順を説明します。 | Cloud"
+description: "このガイドでは、Zilliz Cloud クラスターから、異なる GCP VPC 内でホストされているサービスへのプライベートリンクを設定する手順について説明します。 | Cloud"
 type: origin
 token: IojuwADAwiRK0hkl4pgcvC2QnQd
 sidebar_position: 2
@@ -22,43 +22,43 @@ import Procedures from '@site/src/components/Procedures';
 
 # Private Service Connect（GCP）を設定する
 
-このガイドでは、異なる GCP VPC でホストされているサービスに対して、Zilliz Cloud クラスターからプライベートリンクを設定する手順を説明します。
+このガイドでは、Zilliz Cloud クラスターから、異なる GCP VPC 内でホストされているサービスへのプライベートリンクを設定する手順について説明します。
 
-プライベートリンクはプロジェクトレベルで設定され、このプロジェクトの下で同じクラウドプロバイダーおよびリージョンにデプロイされたすべての **Dedicated** ベクトルデータベースと **Lake-Search** クラスターに対して有効です。
+プライベートリンクはプロジェクトレベルで設定され、このプロジェクト内の同じクラウドプロバイダーおよびリージョンにデプロイされているすべての **Dedicated** ベクトルデータベースと **Lake-Search** クラスターに適用されます。
 
 <Admonition type="info" title="Note">
 
-プライベートエンドポイントはプロジェクトごとに最大 10 個まで作成できます。
+プロジェクトごとに最大 10 個のプライベートエンドポイントを作成できます。
 
 </Admonition>
 
-Zilliz Cloud は、プライベートエンドポイントの作成および使用に対して課金しません。ただし、Zilliz Cloud へのアクセスのために作成するエンドポイントごとに、クラウドプロバイダーから[課金される場合があります](https://aws.amazon.com/privatelink/pricing/)。
+Zilliz Cloud では、プライベートエンドポイントの作成と使用に対する料金は発生しません。ただし、クラウドプロバイダーは、Zilliz Cloud へのアクセスに作成する各エンドポイントに対して[料金を請求する場合があります](https://aws.amazon.com/privatelink/pricing/)。
 
 ## 事前準備\{#before-you-start}
 
 以下の条件を満たしていることを確認してください。
 
-- サービスと Zilliz Cloud クラスターが異なるリージョンにあり、そのサービスから Private Service Connect エンドポイント経由でクラスターにアクセスする場合は、エンドポイントの作成時にグローバルアクセスを有効にすること。
+- サービスと Zilliz Cloud クラスターが異なるリージョンにあり、Private Service Connect エンドポイントを介してサービスからクラスターにアクセスする場合は、エンドポイントの作成時にグローバルアクセスを有効にすること。
 
 ## プライベートエンドポイントを作成する\{#create-private-endpoint}
 
-Zilliz Cloud では、直感的な Web コンソールからプライベートエンドポイントを追加できます。対象のプロジェクトに移動し、左側のナビゲーションで **Network > Private Endpoint** をクリックします。**+ Private Endpoint** をクリックします。
+Zilliz Cloud では、直感的なウェブコンソールを使用してプライベートエンドポイントを追加できます。対象のプロジェクトに移動し、左側のナビゲーションで **Network > Private Endpoint** をクリックします。**+ Private Endpoint** をクリックします。
 
 ![Yz5Cb5PMooxAIExRkEvcoBr9noc](https://zdoc-images.s3.us-west-2.amazonaws.com/yz5cb5pmooxaiexrkevcobr9noc.png "Yz5Cb5PMooxAIExRkEvcoBr9noc")
 
 ### クラウドプロバイダーとリージョンを選択する\{#select-a-cloud-provider-and-region}
 
-GCP リージョンにデプロイされたクラスター用のプライベートエンドポイントを作成するには、**Cloud Provider** ドロップダウンリストから **GCP** を選択します。**Region** では、プライベートにアクセスするクラスターが配置されているリージョンを選択します。**Next** をクリックします。
+GCP リージョンにデプロイされたクラスター用のプライベートエンドポイントを作成するには、**Cloud Provider** ドロップダウンリストから **GCP** を選択します。**Region** で、プライベートでアクセスするクラスターが配置されているリージョンを選択します。**Next** をクリックします。
 
-利用可能なクラウドプロバイダーとリージョンの詳細については、[Cloud Providers & Regions](./cloud-providers-and-regions) を参照してください。
+利用可能なクラウドプロバイダーとリージョンの詳細については、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions) を参照してください。
 
 ![F8jBbJcdnoqMBBxMQZZcJfvKnny](https://zdoc-images.s3.us-west-2.amazonaws.com/f8jbbjcdnoqmbbxmqzzcjfvknny.png "F8jBbJcdnoqMBBxMQZZcJfvKnny")
 
 ### エンドポイントを作成する\{#create-an-endpoint}
 
-エンドポイントは、Google Cloud Dashboard（**via UI Console**）または gCloud CLI（**via CLI**）のいずれかで作成できます。以下の手順を実行する前に、VPC をすでに作成し、Zilliz Cloud に接続する必要があるサービスをその VPC 内で実行していることを確認してください。
+エンドポイントは、Google Cloud ダッシュボード（**via UI Console**）または gCloud CLI（**via CLI**）のいずれかを使用して作成できます。以下の手順に進む前に、VPC をすでに作成し、Zilliz Cloud に接続する必要があるサービスをその VPC 内で実行していることを確認してください。
 
-#### UI コンソール経由\{#via-ui-console}
+#### UI コンソールを使用する\{#via-ui-console}
 
 ![CicmbETm0oALKkxGh3Xc2wz0nVa](https://zdoc-images.s3.us-west-2.amazonaws.com/cicmbetm0oalkkxgh3xc2wz0nva.png "CicmbETm0oALKkxGh3Xc2wz0nVa")
 
@@ -70,17 +70,17 @@ Zilliz Cloud コンソールで **Copy and Go** をクリックして GCP の Pr
 
 1. **Target** で **Published service** を選択します。
 
-1. **Target Service** には、Zilliz Cloud コンソールからコピーした値を貼り付けます。
+1. **Target Service** に、Zilliz Cloud コンソールからコピーしたサービスを貼り付けます。
 
-1. **Endpoint name** には、エンドポイントに使用する名前を入力します。
+1. **Endpoint name** に、エンドポイントで使用する名前を入力します。
 
 1. エンドポイントの **Network** を選択します。Zilliz Cloud クラスターに接続する必要があるサービスは、指定した VPC 内で実行されている必要があります。
 
 1. エンドポイントの **Subnetwork** を選択します。
 
-1. エンドポイントの **IP address** を選択するか、新しく作成します。
+1. エンドポイントの **IP address** を選択するか、新しい IP アドレスを作成します。
 
-1. サービスと対象の Zilliz Cloud クラスターが異なるリージョンにあり、そのサービスから Private Service Connect エンドポイント経由でクラスターにアクセスする場合は、エンドポイントの **Enable global access** を選択します。
+1. サービスと対象の Zilliz Cloud クラスターが異なるリージョンにあり、Private Service Connect エンドポイントを介してサービスからクラスターにアクセスする場合は、エンドポイントの **Enable global access** を選択します。
 
 1. ドロップダウンリストから **Namespace** を選択するか、新しい名前空間を作成します。
 
@@ -90,7 +90,7 @@ Zilliz Cloud コンソールで **Copy and Go** をクリックして GCP の Pr
 
 </Procedures>
 
-#### CLI 経由\{#via-cli}
+#### CLI を使用する\{#via-cli}
 
 ![OurbbN4HdodjSNx9ph2cWTwWnIc](https://zdoc-images.s3.us-west-2.amazonaws.com/ourbbn4hdodjsnx9ph2cwtwwnic.png "OurbbN4HdodjSNx9ph2cWTwWnIc")
 
@@ -100,23 +100,23 @@ Zilliz Cloud コンソールで **Copy and Go** をクリックして GCP の Pr
 
 1. **Project ID** を入力します。
 
-    Google Cloud のプロジェクト ID を取得するには、次のようにします。
+    Google Cloud プロジェクト ID を取得するには、次のとおりです。
 
     1. [Google Cloud Dashboard](https://console.cloud.google.com/home/dashboard) を開きます。
 
-    1. 目的のプロジェクト ID を見つけて、その ID をコピーします。
+    1. 目的のプロジェクト ID を検索し、その ID をコピーします。
 
-    1. この ID を Zilliz Cloud の Google Cloud Project ID に入力します。
+    1. Zilliz Cloud の Google Cloud Project ID にこの ID を入力します。
 
 1. **VPC Name** を入力します。
 
-    VPC エンドポイントを作成する前に、GCP コンソール上に VPC が必要です。VPC を表示するには、次のようにします。
+    VPC エンドポイントを作成する前に、GCP コンソールに VPC が必要です。VPC を表示するには、次のとおりです。
 
     1. [Google Cloud VPC Dashboard](https://console.cloud.google.com/networking/networks/list) を開きます。
 
     1. ナビゲーションペインで **VPC networks** を選択します。
 
-    1. 目的の VPC を見つけて、その名前をコピーします。
+    1. 目的の VPC を検索し、その名前をコピーします。
 
     1. Zilliz Cloud の **VPC Name** にこの名前を入力します。
 
@@ -124,7 +124,7 @@ Zilliz Cloud コンソールで **Copy and Go** をクリックして GCP の Pr
 
 1. **Subnet Name** を入力します。
 
-    サブネットは VPC の下位区分です。作成するプライベートリンクと同じリージョンに存在するサブネットが必要です。サブネットを表示するには、次のようにします。
+    サブネットは VPC の下位区分です。作成するプライベートリンクと同じリージョンに存在するサブネットが必要です。サブネットを表示するには、次のとおりです。
 
     1. [VPC network list](https://console.cloud.google.com/networking/networks/list) を開きます。
 
@@ -132,17 +132,17 @@ Zilliz Cloud コンソールで **Copy and Go** をクリックして GCP の Pr
 
     1. 目的の VPC の名前をクリックします。
 
-    1. 目的のサブネットを見つけて、その名前をコピーします。
+    1. 目的のサブネットを検索し、その名前をコピーします。
 
     1. Zilliz Cloud の **Subnet Name** にこの名前を入力します。
 
 1. **Private Service Connect Endpoint Prefix** を入力します。
 
-    便宜上、作成するすべての転送ルールにこのプレフィックスが付くように、**Private Service Connect Endpoint prefix** でエンドポイントプレフィックスを設定する必要があります。
+    便宜上、作成するすべての転送ルールにこのプレフィックスが付くように、**Private Service Connect Endpoint prefix** にエンドポイントのプレフィックスを設定する必要があります。
 
-1. コードブロック内のコピーアイコンをクリックし、Google Cloud コンソールに移動します。
+1. コードブロックのコピーアイコンをクリックし、Google Cloud コンソールに移動します。
 
-    上部のナビゲーションで Google Cloud Cloud Shell を起動します。Zilliz Cloud から先ほどコピーした CLI コマンドを Cloud Shell で実行します。
+    上部ナビゲーションで Google Cloud Cloud Shell を起動します。Zilliz Cloud からコピーした CLI コマンドを Cloud Shell で実行します。
 
     ![vpc_networks_gcp](https://zdoc-images.s3.us-west-2.amazonaws.com/vpcnetworksgcp.png "vpc_networks_gcp")
 
@@ -152,23 +152,23 @@ Zilliz Cloud コンソールで **Copy and Go** をクリックして GCP の Pr
 
 ### エンドポイントを承認する\{#authorize-your-endpoint}
 
-Google Cloud コンソールから取得したエンドポイント ID とプロジェクト ID を、Zilliz Cloud の **Endpoint ID** と **Project ID** の各ボックスにそれぞれ貼り付けます。**Create** をクリックします。
+Google Cloud コンソールから取得したエンドポイント ID とプロジェクト ID を、Zilliz Cloud の **Endpoint ID** および **Project ID** ボックスにそれぞれ貼り付けます。**Create** をクリックします。
 
 ![VOy4blyfmoi7RLxO0GWcXmzDnFe](https://zdoc-images.s3.us-west-2.amazonaws.com/voy4blyfmoi7rlxo0gwcxmzdnfe.png "VOy4blyfmoi7RLxO0GWcXmzDnFe")
 
 ## プライベートリンクを取得する\{#obtain-a-private-link}
 
-送信した上記の属性が検証および承認されると、Zilliz Cloud はこのエンドポイントにプライベートリンクを割り当てます。この処理には約 5 分かかります。
+送信した前述の属性が確認および承認されると、Zilliz Cloud はこのエンドポイントにプライベートリンクを割り当てます。この処理には約 5 分かかります。
 
 プライベートリンクの準備ができると、Zilliz Cloud の **Private Link** ページで確認できます。
 
 ## ファイアウォールルールと DNS レコードを設定する\{#set-up-firewall-rules-and-a-dns-record}
 
-Zilliz Cloud によって割り当てられたプライベートリンクを介してクラスターにアクセスするには、プライベートリンクを VPC エンドポイントの DNS 名に解決する CNAME レコードを DNS ゾーンに作成する必要があります。
+Zilliz Cloud によって割り当てられたプライベートリンクを介してクラスターにアクセスするには、事前に DNS ゾーンに CNAME レコードを作成し、プライベートリンクを VPC エンドポイントの DNS 名に解決する必要があります。
 
 ### ファイアウォールルールを作成する\{#create-firewall-rules}
 
-マネージドクラスターへのプライベートアクセスを許可するには、適切なファイアウォールルールを追加します。次のスニペットは、TCP ポート 22 経由のトラフィックを許可する方法を示しています。**`VPC_NAME`** を VPC の名前に設定する必要があることに注意してください。
+マネージドクラスターへのプライベートアクセスを許可するには、適切なファイアウォールルールを追加します。次のスニペットは、TCP ポート 22 を介したトラフィックを許可する方法を示しています。**`VPC_NAME`** を VPC の名前に設定する必要があることに注意してください。
 
 ```bash
 VPC_NAME={{vpc-name}};
@@ -204,7 +204,7 @@ GCP コンソールで [Cloud DNS](https://console.cloud.google.com/net-services
 
 1. 上で作成したゾーンで、**RECORD SETS** タブの **ADD STANDARD** をクリックします。
 
-1. **Create record set** ページで、デフォルト設定の **A** レコードを作成します。
+1. **Create record set** ページで、デフォルト設定のまま **A** レコードを作成します。
 
     ![Zys4bZxploNNTex5h2OcGGwnnYd](https://zdoc-images.s3.us-west-2.amazonaws.com/zys4bzxplonntex5h2ocggwnnyd.png "Zys4bZxploNNTex5h2OcGGwnnYd")
 
@@ -220,15 +220,15 @@ GCP コンソールで [Cloud DNS](https://console.cloud.google.com/net-services
 
 プライベートエンドポイントを設定した後、クラスターのパブリックエンドポイントを無効にして、プロジェクトへのインターネットアクセスを制限できます。パブリックエンドポイントを無効にすると、ユーザーはプライベートリンクを使用してのみクラスターに接続できます。
 
-パブリックエンドポイントを無効にするには、次の手順を実行します。
+パブリックエンドポイントを無効にするには、次のとおりです。
 
 <Procedures>
 
-1. 対象クラスターの **クラスター Details** ページに移動します。
+1. 対象のクラスターの **クラスター Details** ページに移動します。
 
 1. **Connection** セクションに移動します。
 
-1. クラスターのパブリックエンドポイントの横にある設定アイコンをクリックします。
+1. クラスターのパブリックエンドポイントの横にある構成アイコンをクリックします。
 
 1. 情報を確認し、**Disable Public Endpoint** ダイアログボックスで **Disable** をクリックします。
 
@@ -236,28 +236,28 @@ GCP コンソールで [Cloud DNS](https://console.cloud.google.com/net-services
 
 <Admonition type="info" title="Notes">
 
-- プライベートエンドポイントが影響するのは [data plane](/reference/restful/data-plane-v2) へのアクセスのみです。[control plane](/reference/restful/control-plane-v2) には引き続きパブリックインターネット経由でアクセスできます。
+- プライベートエンドポイントは [data plane](/reference/restful/data-plane-v2) へのアクセスのみに影響します。[Control plane](/reference/restful/control-plane-v2) には引き続きパブリックインターネット経由でアクセスできます。
 
-- パブリックエンドポイントを再度有効にした後、パブリックエンドポイントにアクセスできるようになるまで、ローカル DNS キャッシュが期限切れになるのを待つ必要がある場合があります。
+- パブリックエンドポイントを再度有効にした後、パブリックエンドポイントにアクセスするには、ローカル DNS キャッシュが期限切れになるまで待つ必要がある場合があります。
 
 </Admonition>
 
-![disable_public_endpoint](https://zdoc-images.s3.us-west-2.amazonaws.com/disablepublicendpoint.png "disable_public_endpoint")
+![パブリックエンドポイントを無効化](https://zdoc-images.s3.us-west-2.amazonaws.com/disablepublicendpoint.png "disable_public_endpoint")
 
 ## FAQ\{#faq}
 
-### GCP 上でプライベートリンクに ping を実行すると、常に `Name or service not known` が報告されるのはなぜですか？\{#why-does-it-always-report-name-or-service-not-known-when-i-ping-the-private-link-on-gcp}
+### GCP でプライベートリンクを ping すると、常に `Name or service not known` と報告されるのはなぜですか？\{#why-does-it-always-report-name-or-service-not-known-when-i-ping-the-private-link-on-gcp}
 
-[ファイアウォールルールと DNS レコードを設定する](./setup-a-private-link-gcp#set-up-firewall-rules-and-a-dns-record) を参照して、DNS 設定を確認してください。
+DNS 設定を確認するには、[ファイアウォールルールと DNS レコードを設定する](./setup-a-private-link-gcp#set-up-firewall-rules-and-a-dns-record) を参照してください。
 
-- 設定が正しい場合、プライベートリンクに ping を実行すると、次のように表示されるはずです。
+- 設定が正しい場合、プライベートリンクを ping すると、次のように表示されます。
 
-    ![private_link_gcp_ts_01](https://zdoc-images.s3.us-west-2.amazonaws.com/privatelinkgcpts01.png "private_link_gcp_ts_01")
+    ![プライベートリンクの ping（正常な場合）](https://zdoc-images.s3.us-west-2.amazonaws.com/privatelinkgcpts01.png "private_link_gcp_ts_01")
 
-- 設定が正しくない場合、プライベートリンクに ping を実行すると、次のように表示される場合があります。
+- 設定が正しくない場合、プライベートリンクを ping すると、次のように表示される場合があります。
 
-    ![private_link_gcp_ts_02](https://zdoc-images.s3.us-west-2.amazonaws.com/privatelinkgcpts02.png "private_link_gcp_ts_02")
+    ![プライベートリンクの ping（異常な場合）](https://zdoc-images.s3.us-west-2.amazonaws.com/privatelinkgcpts02.png "private_link_gcp_ts_02")
 
-### 既存のクラスターに対してプライベートエンドポイントを作成できますか？\{#can-i-create-a-private-endpoint-for-an-existing-cluster}
+### 既存のクラスター用にプライベートエンドポイントを作成できますか？\{#can-i-create-a-private-endpoint-for-an-existing-cluster}
 
-はい。プライベートエンドポイントを作成すると、同じリージョンおよびプロジェクトに存在する既存および今後作成されるすべての Dedicated (Enterprise) クラスターに対して有効になります。必要なのは、異なるクラスターごとに異なる DNS レコードを追加することだけです。
+はい。プライベートエンドポイントを作成すると、同じリージョンおよびプロジェクトにある既存および将来のすべての Dedicated（Enterprise）クラスターに適用されます。必要な作業は、クラスターごとに異なる DNS レコードを追加することだけです。

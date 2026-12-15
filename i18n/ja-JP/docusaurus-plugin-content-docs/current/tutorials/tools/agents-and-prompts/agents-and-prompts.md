@@ -1,22 +1,22 @@
 ---
 title: "Agents & Prompts | Cloud"
 slug: /agents-and-prompts
-sidebar_label: "Agents & Prompts"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud の Agents and Prompts エコシステムは、自然言語とインテリジェントな支援を通じて、開発者が Zilliz Cloud を使った開発をより効率的に行えるよう支援する AI 搭載ツールを提供します。 | Cloud"
 type: origin
-token: GEw3wMvvti0FoNk4194c4GHBn8d
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-agents-and-prompts
+sidebar_label: "Agents & Prompts"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/agents-and-prompts/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Agents & Prompts
 
@@ -42,13 +42,13 @@ Zilliz Skills は Claude Code 向けの再利用可能なスキルモジュー�
 
 - 自然言語インターフェース
 
-- スキル対応コードエージェントと統合
+- スキル対応コードエージェントとの統合
 
-- 実行のために Zilliz CLI をラップ
+- 実行のために Zilliz CLI をラップします。
 
 ## Zilliz Plugin\{#zilliz-plugin}
 
-自然言語コマンドを使って、Zilliz Cloud の操作を直接 IDE に取り込む Claude Code プラグインです。
+自然言語コマンドを使って、Zilliz Cloud の操作を IDE に直接取り込む Claude Code プラグインです。
 
 **最適な用途:**
 
@@ -66,9 +66,9 @@ Zilliz Skills は Claude Code 向けの再利用可能なスキルモジュー�
 
 - 自然言語インターフェース
 
-- Claude Code IDE と統合
+- Claude Code IDE との統合
 
-- 実行のために Zilliz CLI をラップ
+- 実行のために Zilliz CLI をラップします。
 
 ## MCP Server\{#mcp-server}
 
@@ -82,15 +82,15 @@ Zilliz Skills は Claude Code 向けの再利用可能なスキルモジュー�
 
 - プログラムによる AI エージェントワークフロー
 
-- 共有サーバーデプロイメント
+- 共有サーバーへのデプロイ
 
 **主な機能:**
 
 - 16 の標準化ツール（control plane + data plane）
 
-- あらゆる MCP 対応 AI アプリケーションで動作
+- あらゆる MCP 対応 AI アプリケーションで動作します。
 
-- ローカルまたはサーバーデプロイモード
+- ローカルまたはサーバーへのデプロイモード
 
 - RESTful HTTP トランスポートオプション
 
@@ -110,7 +110,7 @@ AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI ア
 
 **主な機能:**
 
-- ベースプロンプト + 9 つの特化モジュール
+- ベースプロンプト + 9つの特化モジュール
 
 - IDE 非依存（複数のツールで動作）
 
@@ -122,14 +122,14 @@ AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI ア
 | --- | --- | --- | --- |
 | **Zilliz Skill** | 任意の Skill 対応 AI ツールで作業するとき | `npx skills add` | ✅ フルサポート |
 | **Zilliz Plugin** | Claude Code IDE で作業するとき | Plugin marketplace | ✅ フルサポート |
-| **AI Prompts** | 一貫した AI ガイダンスが必要なとき | プロジェクトファイルにコピー | ✅ AI の振る舞いをガイド |
+| **AI Prompts** | 一貫した AI ガイダンスが必要なとき | プロジェクトファイルにコピー | ✅ AI の動作をガイド |
 | **CLI** | スクリプト作成と自動化 | pip install | ❌ コマンドラインのみ |
 
 ## 関連ツール\{#related-tools}
 
-- **Zilliz CLI**: スクリプト作成と自動化のためのコマンドラインインターフェース。詳細については、[Zilliz CLI Reference](/reference/cli/cli/overview) を参照してください。
+- **Zilliz CLI**: スクリプト作成と自動化のためのコマンドラインインターフェースです。詳細については、[Zilliz CLI Reference](/reference/cli/cli/overview) を参照してください。
 
-- **SDKs**: プログラムによるアクセスのための Python、Java、Node.js、Go、Rust。詳細については、以下を参照してください。
+- **SDKs**: プログラムによるアクセスに使用する Python、Java、Node.js、Go、Rust です。詳細については、以下を参照してください。
 
     - [Python](/reference/python)
 
@@ -152,7 +152,5 @@ AI 搭載 IDE 向けに厳選されたプロンプトライブラリで、AI ア
 1. **任意の IDE 向け**: AI Prompts をプロジェクトに追加してください
 
 ## さらに詳しく\{#whats-more}
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

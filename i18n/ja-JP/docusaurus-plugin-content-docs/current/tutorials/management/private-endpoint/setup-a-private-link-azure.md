@@ -50,7 +50,7 @@ Zilliz Cloud では、直感的な Web コンソールでプライベートエ�
 
 Azure リージョンにデプロイされたクラスター用のプライベートエンドポイントを作成するには、**Cloud Provider** ドロップダウンリストから **Azure** を選択します。**Region** では、プライベートにアクセスしたいクラスターが配置されているリージョンを選択します。**Next** をクリックします。
 
-利用可能なクラウドプロバイダーとリージョンの詳細については、[Cloud Providers & Regions](./cloud-providers-and-regions) を参照してください。
+利用可能なクラウドプロバイダーとリージョンの詳細については、[Cloud Providers & Regions](/docs/cloud-providers-and-regions) を参照してください。
 
 ![CguAbg90loxAJ4x0cl6c58rqnvO](https://zdoc-images.s3.us-west-2.amazonaws.com/cguabg90loxaj4x0cl6c58rqnvo.png "CguAbg90loxAJ4x0cl6c58rqnvO")
 

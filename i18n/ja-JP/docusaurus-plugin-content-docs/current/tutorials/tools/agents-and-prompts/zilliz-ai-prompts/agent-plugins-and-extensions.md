@@ -1,39 +1,37 @@
 ---
-title: "Agent Plugins and Extensions | Cloud"
+title: "エージェントプラグインと拡張機能 | Cloud"
 slug: /agent-plugins-and-extensions
-sidebar_label: "Agent Plugins and Extensions"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "このプロンプトを AI 搭載 IDE で使用すると、AI アシスタントが Zilliz Cloud 機能を正しく効率的に実装できるようになります。 | Cloud"
+description: "AI を活用した IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるようになります。 | Cloud"
 type: origin
-token: IvO9woB5viX59WkEzfucPSdvnrf
-sidebar_position: 14
 displayed_sidebar: default
+token: cloud-agent-plugins-and-extensions
+sidebar_label: "エージェントプラグインと拡張機能"
+sidebar_position: 14
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/agent-plugins-and-extensions/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
+# エージェントプラグインと拡張機能
 
-
-# Agent Plugins and Extensions
-
-このプロンプトを AI 搭載 IDE で使用すると、AI アシスタントが Zilliz Cloud 機能を正しく効率的に実装できるようになります。
+AI を活用した IDE でこのプロンプトを使用すると、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装できるようになります。
 
 ## これらのプロンプトの使用方法\{#how-to-use-these-prompts}
 
-Zilliz Cloud プロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールへ含めてください。以下の表は、異なるツールでプロンプトを配置する場所を示しています。
+Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールへ含めます。次の表は、さまざまなツールでプロンプトを配置する場所を示しています。
 
-| **Tool** | **Where to place the prompt** | **Reference** |
+| **ツール** | **プロンプトの配置場所** | **参照** |
 | --- | --- | --- |
-| Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [指示とメモリを保存する](https://code.claude.com/docs/en/memory) |
+| Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [指示とメモリの保存](https://code.claude.com/docs/en/memory) |
 | Cursor | プロンプトをプロジェクトルールに追加します。 | [プロジェクトルールを設定する](https://docs.cursor.com/en/context/rules) |
 | GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使用して参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
-| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI codelab](https://codelabs.developers.google.com/gemini-cli-hands-on) |
+| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI コードラボ](https://codelabs.developers.google.com/gemini-cli-hands-on) |
 
-## Prompt\{#prompt}
+## プロンプト\{#prompt}
 
 ````plaintext
 Help me use Zilliz Cloud agent integrations, including the Zilliz Plugin for Claude Code and the Zilliz Gemini CLI Extension.
@@ -176,4 +174,3 @@ List my clusters
 - Both require initial CLI installation, authentication, and cluster context setup.
 - Both provide a faster path for agent-driven cloud operations than manually composing CLI commands each time.
 ````
-
