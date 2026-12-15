@@ -11,7 +11,7 @@ import {
   DEFAULT_CODE_SYNC_RULES,
   type CodeSyncRule,
 } from './code-sync.ts'
-import { parseLocalizedPageConfig, validatePageId } from './config.ts'
+import { parseLocalizedPageConfig, VALID_DISPLAYED_SIDEBARS, validatePageId } from './config.ts'
 import type { ReviewTodo } from './diff.ts'
 import {
   executeDraftEngine,
@@ -37,9 +37,11 @@ import type {
   BaselineJson,
   BaselineSection,
   DiagnosticContext,
+  DisplayedSidebar,
   LocalizedDocsError,
   ManualId,
   PageConfig,
+  PageConfigMetadata,
   PublishTarget,
   SyncPolicy,
 } from './types.ts'
@@ -59,6 +61,7 @@ export interface StrippedLegacyZhResult {
   description?: string
   rawDescription?: string
   keywords?: string[]
+  displayedSidebar?: string
   strippedFrontMatterKeys: string[]
   strippedImports: string[]
   body: string
@@ -178,7 +181,7 @@ export interface BootstrapPageOutput {
 
 const TITLE_SUFFIX_RE = / \| (?:Cloud|BYOC)$/
 const DOCUSAURUS_IMPORT_SPECIFIER_RE = /^@(?:theme|site|docusaurus)\//
-const HEADING_RE = /^(#{1,6})[ \t]+(.+?)[ \t]*$/
+const HEADING_RE = /^[ \t]*(#{1,6})[ \t]+(.+?)[ \t]*$/
 const EXPLICIT_ANCHOR_RE = /\s*(?:\\)?\{#([A-Za-z0-9][\w.-]*)\}\s*$/
 
 const FEISHU_HOST_RE = /(?:^|\.)(?:feishu\.cn|larksuite\.com|larkoffice\.com|feishucdn\.com|byteimg\.com)$/i
@@ -269,6 +272,7 @@ export function stripLegacyZhShell(
   let description: string | undefined
   let rawDescription: string | undefined
   let keywords: string[] | undefined
+  let displayedSidebar: string | undefined
   const strippedFrontMatterKeys: string[] = []
 
   if (/^---[ \t]*$/.test(lines[0] ?? '')) {
@@ -338,6 +342,19 @@ export function stripLegacyZhShell(
           fm.keywords.every(item => typeof item === 'string' && item.trim().length > 0)
         ) {
           keywords = (fm.keywords as string[]).map(item => item.trim())
+        }
+        if (
+          Object.hasOwn(fm, 'displayed_sidebar') &&
+          fm.displayed_sidebar !== undefined &&
+          fm.displayed_sidebar !== null
+        ) {
+          if (typeof fm.displayed_sidebar === 'string') {
+            if (fm.displayed_sidebar.trim()) {
+              displayedSidebar = fm.displayed_sidebar.trim()
+            }
+          } else {
+            displayedSidebar = String(fm.displayed_sidebar)
+          }
         }
 
         for (const key of Object.keys(fm)) {
@@ -414,12 +431,23 @@ export function stripLegacyZhShell(
     ...(resolvedDescription !== undefined ? { description: resolvedDescription } : {}),
     ...(rawDescription !== undefined ? { rawDescription } : {}),
     ...(keywords !== undefined ? { keywords } : {}),
+    ...(displayedSidebar !== undefined ? { displayedSidebar } : {}),
     strippedFrontMatterKeys,
     strippedImports,
     body,
     sourceMd,
     sha256: sha256Hex(sourceMd),
   }
+}
+
+function yamlScalar(value: string): string {
+  return value.length === 0 ||
+    /^[\s-?:,[\]{}#&*!|>'"%@`\\]|\s$/.test(value) ||
+    /[\r\n\t\x00-\x1f\x7f]/.test(value) ||
+    /(:\s)|(:$)|(\s#)|#$/.test(value) ||
+    /^(?:true|false|null|~)$/i.test(value)
+    ? JSON.stringify(value)
+    : value
 }
 
 export function renderPageYaml(config: PageConfig): string {
@@ -450,6 +478,15 @@ export function renderPageYaml(config: PageConfig): string {
     for (const target of config.publish) {
       lines.push(`  - manual: ${target.manual}`)
       lines.push(`    path: ${target.path}`)
+    }
+  }
+  if (config.metadata && Object.keys(config.metadata).length > 0) {
+    lines.push('metadata:')
+    if (config.metadata.beta !== undefined) {
+      lines.push(`  beta: ${config.metadata.beta}`)
+    }
+    if (config.metadata.displayed_sidebar !== undefined) {
+      lines.push(`  displayed_sidebar: ${yamlScalar(config.metadata.displayed_sidebar)}`)
     }
   }
   return `${lines.join('\n')}\n`
@@ -1277,7 +1314,35 @@ export async function bootstrapPageCore(
     }
   }
 
-  // 2. Construct & strictly validate page.yaml (NEVER emits owner or feishu_record_id)
+  // 2. Strip legacy ZH shell (front matter + top-level Docusaurus imports)
+  const strippedLegacyZh = stripLegacyZhShell(input.zhLegacyRaw, {
+    file: zhLegacyFileLabel,
+    page: pageId,
+  })
+  if ('errors' in strippedLegacyZh) {
+    return { errors: strippedLegacyZh.errors }
+  }
+
+  // 3. Construct & strictly validate page.yaml (NEVER emits owner or feishu_record_id)
+  const metadata: PageConfigMetadata = {}
+  if (strippedLegacyZh.displayedSidebar !== undefined) {
+    if (!VALID_DISPLAYED_SIDEBARS.includes(strippedLegacyZh.displayedSidebar as DisplayedSidebar)) {
+      return {
+        errors: [
+          localizedError(
+            'CONFIG_FIELD_INVALID',
+            `displayed_sidebar must be one of: ${VALID_DISPLAYED_SIDEBARS.join(', ')}`,
+            { file: zhLegacyFileLabel, page: pageId },
+            1,
+            { field: 'displayed_sidebar', value: strippedLegacyZh.displayedSidebar },
+          ),
+        ],
+      }
+    }
+    if (strippedLegacyZh.displayedSidebar !== 'default') {
+      metadata.displayed_sidebar = strippedLegacyZh.displayedSidebar as DisplayedSidebar
+    }
+  }
   const pageConfigObj: PageConfig = {
     schema_version: 1,
     mode,
@@ -1288,6 +1353,7 @@ export async function bootstrapPageCore(
     sync_policy: syncPolicy,
     ...(mode === 'manual' ? { notify_on_en_change: true } : {}),
     ...(input.publish && input.publish.length > 0 ? { publish: [...input.publish] } : {}),
+    ...(Object.keys(metadata).length > 0 ? { metadata } : {}),
   }
   const pageYamlText = renderPageYaml(pageConfigObj)
   const parsedConfig = parseLocalizedPageConfig(pageId, pageYamlText, {
@@ -1296,15 +1362,6 @@ export async function bootstrapPageCore(
   })
   if ('errors' in parsedConfig) {
     return { errors: parsedConfig.errors }
-  }
-
-  // 3. Strip legacy ZH shell (front matter + top-level Docusaurus imports)
-  const strippedLegacyZh = stripLegacyZhShell(input.zhLegacyRaw, {
-    file: zhLegacyFileLabel,
-    page: pageId,
-  })
-  if ('errors' in strippedLegacyZh) {
-    return { errors: strippedLegacyZh.errors }
   }
 
   // Validate stripped legacy ZH source.md shell, channel tags, and UI tags

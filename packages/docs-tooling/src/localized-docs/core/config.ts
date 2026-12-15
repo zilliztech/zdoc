@@ -3,6 +3,7 @@ import { parseVariables } from '../../shared-docs/core/variables.ts'
 import { ConfigValidation, isRepositoryPath, parseYaml } from '../../shared-docs/core/yaml.ts'
 import type {
   DiagnosticContext,
+  DisplayedSidebar,
   LocalizedDocsError,
   ManualId,
   PageConfig,
@@ -26,6 +27,7 @@ export const DEFAULT_LOCALIZED_BETA_VALUES: readonly string[] = DOC_HEADING_TAGS
 const VALID_MODES: readonly PageMode[] = ['incremental', 'manual', 'paused', 'zh_only']
 const VALID_MANUALS: readonly ManualId[] = ['guides', 'guides-byoc']
 const VALID_SYNC_POLICIES = ['independent', 'bilingual_sync'] as const
+export const VALID_DISPLAYED_SIDEBARS: readonly DisplayedSidebar[] = ['default', 'releasesSidebar']
 const ROOT_ALLOWED_FIELDS = [
   'schema_version',
   'mode',
@@ -316,7 +318,7 @@ export function parseLocalizedPageConfig(
 
     if (Object.hasOwn(value, 'metadata')) {
       const betaValues = context.betaValues ?? DEFAULT_LOCALIZED_BETA_VALUES
-      if (check.object(value.metadata, ['metadata'], ['beta'])) {
+      if (check.object(value.metadata, ['metadata'], ['beta', 'displayed_sidebar'])) {
         const metadata = value.metadata
         if (Object.hasOwn(metadata, 'beta')) {
           const beta = metadata.beta === false ? 'FALSE' : metadata.beta
@@ -329,6 +331,18 @@ export function parseLocalizedPageConfig(
             )
           } else {
             metadata.beta = beta
+          }
+        }
+        if (Object.hasOwn(metadata, 'displayed_sidebar')) {
+          if (
+            typeof metadata.displayed_sidebar !== 'string' ||
+            !VALID_DISPLAYED_SIDEBARS.includes(metadata.displayed_sidebar as DisplayedSidebar)
+          ) {
+            check.error(
+              ['metadata', 'displayed_sidebar'],
+              `displayed_sidebar must be one of: ${VALID_DISPLAYED_SIDEBARS.join(', ')}`,
+              'CONFIG_FIELD_INVALID',
+            )
           }
         }
       }

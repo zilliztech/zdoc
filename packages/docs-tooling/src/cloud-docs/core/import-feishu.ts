@@ -10,12 +10,14 @@ import {
   type RewrittenFeishuLink,
 } from './feishu-link-rewriter.ts'
 import { extractImageReferences } from './images.ts'
+import { prepareMdxHeadingMarkdown } from './links.ts'
 import {
   diffSaasAndByocBodies,
   type SaasByocDiffFinding,
   type SaasByocVariablePair,
 } from './saas-byoc-diff.ts'
 import type {
+  CloudDisplayedSidebar,
   CloudDocsError,
   CloudManual,
   CloudPageConfig,
@@ -48,7 +50,7 @@ export const IMPORT_STRIPPED_FRONTMATTER_KEYS = new Set([
 
 const SITE_SUFFIX_RE = / \| (?:Cloud|BYOC|PRIVATE)$/i
 const DOCUSAURUS_IMPORT_SPECIFIER_RE = /^@(?:theme|site|docusaurus)\//
-const EXPLICIT_HEADING_ANCHOR_RE = /^( {0,3}#{1,6}[ \t]+.+?)[ \t]*\\?\{#([A-Za-z0-9_.:-]+)\}[ \t]*$/u
+const EXPLICIT_HEADING_ANCHOR_RE = /^([ \t]*#{1,6}[ \t]+.+?)[ \t]*\\?\{#([A-Za-z0-9_.:-]+)\}[ \t]*$/u
 
 export interface StrippedDevMdxShell {
   title?: string
@@ -61,6 +63,7 @@ export interface StrippedDevMdxShell {
   lastModified?: string
   deprecateSince?: string | false
   notebook?: boolean
+  displayedSidebar?: string
   token?: string
   slug?: string
   strippedFrontMatterKeys: string[]
@@ -167,31 +170,13 @@ function normalizeBodyHeadingAnchors(
   options: { preserveAllExplicitAnchors?: boolean } = {},
 ): string {
   const lines = body.split('\n')
+  const liveLines = prepareMdxHeadingMarkdown(body, { stripFrontMatter: false }).split('\n')
   const out: string[] = []
-  let fenceChar: string | null = null
-  let fenceLen = 0
 
-  for (const line of lines) {
-    const fenceMatch = /^\s*(`{3,}|~{3,})/.exec(line)
-    if (!fenceChar && fenceMatch) {
-      fenceChar = fenceMatch[1][0]
-      fenceLen = fenceMatch[1].length
-      out.push(line)
-      continue
-    }
-    if (
-      fenceChar &&
-      fenceMatch &&
-      fenceMatch[1][0] === fenceChar &&
-      fenceMatch[1].length >= fenceLen &&
-      /^\s*(`{3,}|~{3,})\s*$/.test(line)
-    ) {
-      fenceChar = null
-      fenceLen = 0
-      out.push(line)
-      continue
-    }
-    if (fenceChar) {
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i]
+    const liveLine = liveLines[i] ?? ''
+    if (!/^#{1,6}[ \t]+/.test(liveLine)) {
       out.push(line)
       continue
     }
@@ -204,7 +189,7 @@ function normalizeBodyHeadingAnchors(
 
     const prefixAndText = headingMatch[1]
     const anchorId = headingMatch[2]
-    const contentText = prefixAndText.replace(/^ {0,3}#{1,6}[ \t]+/, '')
+    const contentText = prefixAndText.replace(/^[ \t]*#{1,6}[ \t]+/, '')
     const autoAnchor = cloudAnchor(headingText(contentText))
 
     if (options.preserveAllExplicitAnchors || anchorId !== autoAnchor) {
@@ -236,6 +221,7 @@ export function stripDevMdxShell(
   let lastModified: string | undefined
   let deprecateSince: string | false | undefined
   let notebook: boolean | undefined
+  let displayedSidebar: string | undefined
   let token: string | undefined
   let slug: string | undefined
   const strippedFrontMatterKeys: string[] = []
@@ -312,6 +298,9 @@ export function stripDevMdxShell(
         } else if (typeof fm.notebook === 'string' && fm.notebook.trim().toUpperCase() === 'TRUE') {
           notebook = true
         }
+        if (typeof fm.displayed_sidebar === 'string' && fm.displayed_sidebar.trim()) {
+          displayedSidebar = fm.displayed_sidebar.trim()
+        }
         if (typeof fm.token === 'string' && fm.token.trim()) {
           token = fm.token.trim()
         }
@@ -353,6 +342,7 @@ export function stripDevMdxShell(
     ...(lastModified !== undefined ? { lastModified } : {}),
     ...(deprecateSince !== undefined ? { deprecateSince } : {}),
     ...(notebook !== undefined ? { notebook } : {}),
+    ...(displayedSidebar !== undefined ? { displayedSidebar } : {}),
     ...(token !== undefined ? { token } : {}),
     ...(slug !== undefined ? { slug } : {}),
     strippedFrontMatterKeys,
@@ -434,6 +424,9 @@ export function renderCloudPageYaml(config: CloudPageConfig): string {
     }
     if (config.metadata.notebook !== undefined) {
       lines.push(`  notebook: ${config.metadata.notebook ? 'true' : 'false'}`)
+    }
+    if (config.metadata.displayed_sidebar !== undefined) {
+      lines.push(`  displayed_sidebar: ${yamlScalar(config.metadata.displayed_sidebar)}`)
     }
   }
 
@@ -601,6 +594,23 @@ export function importSingleFeishuPage(input: {
   if (resolvedDeprecate !== undefined) metadata.deprecate_since = resolvedDeprecate
   const resolvedNotebook = guidesShell?.notebook ?? byocShell?.notebook
   if (resolvedNotebook !== undefined) metadata.notebook = resolvedNotebook
+  const resolvedDisplayedSidebar = guidesShell
+    ? (guidesShell.displayedSidebar ?? 'default')
+    : byocShell?.displayedSidebar
+  if (
+    guidesShell &&
+    byocShell &&
+    (guidesShell.displayedSidebar ?? 'default') !== (byocShell.displayedSidebar ?? 'default')
+  ) {
+    needsManualReview = true
+    diffFindings.push({
+      kind: 'substantive-diff',
+      summary: `Front matter displayed_sidebar differs between SaaS (${JSON.stringify(guidesShell.displayedSidebar ?? 'default')}) and BYOC (${JSON.stringify(byocShell.displayedSidebar ?? 'default')})`,
+    })
+  }
+  if (resolvedDisplayedSidebar && resolvedDisplayedSidebar !== 'default') {
+    metadata.displayed_sidebar = resolvedDisplayedSidebar as CloudDisplayedSidebar
+  }
 
   const publishTargets: CloudPublishTarget[] = orderedManuals.map(item => ({
     manual: item.manual,

@@ -443,4 +443,62 @@ en_source:
     expect(result.receipt.output.path).toBe('content/zh-CN/byoc/tutorials/byoc/byoc-cloud-only.md')
     expect(result.mdx).toContain('title: "删除实体 | BYOC"')
   })
+
+  it('preserves metadata.displayed_sidebar: releasesSidebar from page.yaml through buildLocalizedFetchPage', async () => {
+    const repo = makeTempDir('localized-releases-sidebar-repo-')
+    initGitRepo(repo)
+    const devCommit = 'f'.repeat(40)
+    writeRel(repo, 'config/guides/zh-CN/Variables.json', '{}')
+    writeRel(
+      repo,
+      'localized-docs/zh-CN/guides/pages/release-notes-2612/page.yaml',
+      `schema_version: 1
+mode: zh_only
+publish:
+  - manual: guides
+    path: tutorials/get-started/release-notes/release-notes-2612
+metadata:
+  displayed_sidebar: releasesSidebar
+`,
+    )
+    writeRel(
+      repo,
+      'localized-docs/zh-CN/guides/pages/release-notes-2612/source.md',
+      `# December 2026 Release Notes
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-07**
+
+    </div>
+
+    <div>
+
+        ## Service Accounts\\{#manage-service-accounts}
+
+        Manage service accounts independently.
+
+    </div>
+
+</Grid>
+`,
+    )
+    const masterSha = commitAll(repo, 'release notes with releasesSidebar')
+
+    const result = await buildLocalizedFetchPage({
+      repositoryRoot: repo,
+      masterCommit: masterSha,
+      devCommit,
+      page: 'release-notes-2612',
+      pageUrl: 'tutorials/get-started/release-notes/release-notes-2612',
+      fetchRunId: 'run-releases-1',
+    })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.outputPath).toBe('content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2612.md')
+    expect(result.mdx).toContain('displayed_sidebar: releasesSidebar')
+    expect(result.mdx).not.toContain('displayed_sidebar: default')
+  })
 })

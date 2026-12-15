@@ -128,6 +128,44 @@ metadata:
     expect('errors' in forbiddenTitleSuffix).toBe(true)
   })
 
+  it('validates optional metadata.displayed_sidebar against supported guides sidebars', () => {
+    for (const sidebar of ['default', 'releasesSidebar'] as const) {
+      const parsed = parseCloudPageConfig(
+        'release-notes-2612',
+        `schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/release-notes/release-notes-2612
+metadata:
+  displayed_sidebar: ${sidebar}
+`,
+        { betaValues: BETA_VALUES },
+      )
+      expect('config' in parsed, sidebar).toBe(true)
+      if ('config' in parsed) {
+        expect(parsed.config.metadata?.displayed_sidebar).toBe(sidebar)
+      }
+    }
+
+    for (const invalid of ['releaseSidebar', '""', '123', 'true']) {
+      const parsed = parseCloudPageConfig(
+        'release-notes-2612',
+        `schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/release-notes/release-notes-2612
+metadata:
+  displayed_sidebar: ${invalid}
+`,
+        { betaValues: BETA_VALUES },
+      )
+      expect('errors' in parsed, invalid).toBe(true)
+      if ('errors' in parsed) {
+        expect(parsed.errors.some(e => e.code === 'CONFIG_FIELD_INVALID')).toBe(true)
+      }
+    }
+  })
+
   it('detects publish[].path changes and computes ja-JP retranslation impact warnings', () => {
     const base = parseCloudPageConfig(
       'cluster-privileges',

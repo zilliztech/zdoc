@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { findForbiddenImageFiles, validateMarkdownImages } from '../core/images.ts'
-import { validateInternalLinks } from '../core/links.ts'
+import { collectPageAnchors, prepareMdxHeadingMarkdown, validateInternalLinks } from '../core/links.ts'
 import type { ZdocSiteIndex } from '../core/types.ts'
 import { verifyImageUrlsReachable } from '../adapters/image-reachability.ts'
 import { buildZdocSiteIndex } from '../adapters/zdoc-site-index.ts'
@@ -156,5 +156,216 @@ slug: /rbac
     } finally {
       rmSync(tempDir, { recursive: true, force: true })
     }
+  })
+
+  it('extracts 8-space indented headings inside <Grid><div> while ignoring headings inside fenced code blocks and comments', () => {
+    const releaseNoteMdx = `---
+title: "December 2026 Release Notes | Cloud"
+slug: /release-notes-2612
+displayed_sidebar: releasesSidebar
+---
+
+# December 2026 Release Notes
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-07**
+
+    </div>
+
+    <div>
+
+        ## Manage Service Accounts\\{#manage-service-accounts}
+
+        See [plain section](#heading-without-explicit-id).
+
+        ## Heading Without Explicit Id
+
+        ## Custom Alias Title{#custom-alias-anchor}
+
+        Release highlight \u{1F680} with a non-BMP character before code blocks.
+
+        \`\`\`markdown
+        ## Indented Backtick Fenced Heading{#fenced-backtick-id}
+        \`\`\`
+
+\`\`\`markdown
+        ## Unindented Backtick Fenced Heading{#unindented-fenced-id}
+\`\`\`
+
+        ~~~markdown
+        ## Indented Tilde Fenced Heading{#fenced-tilde-id}
+        ~~~
+
+        <!--
+        ## Commented HTML Heading{#html-comment-id}
+        -->
+
+        {/*
+        ## Commented MDX Heading{#mdx-comment-id}
+        */}
+
+    </div>
+
+</Grid>
+`
+    const anchors = collectPageAnchors(releaseNoteMdx)
+    expect(anchors.has('manage-service-accounts')).toBe(true)
+    expect(anchors.has('heading-without-explicit-id')).toBe(true)
+    expect(anchors.has('custom-alias-anchor')).toBe(true)
+    expect(anchors.has('fenced-backtick-id')).toBe(false)
+    expect(anchors.has('unindented-fenced-id')).toBe(false)
+    expect(anchors.has('fenced-tilde-id')).toBe(false)
+    expect(anchors.has('html-comment-id')).toBe(false)
+    expect(anchors.has('mdx-comment-id')).toBe(false)
+
+    // Cross-page anchor validation from changelogs -> ./release-notes-2612#...
+    const releaseIndex: ZdocSiteIndex = {
+      routes: new Map([['/docs/release-notes-2612', { route: '/docs/release-notes-2612', anchors }]]),
+    }
+    expect(
+      validateInternalLinks({
+        markdown: `# Changelogs
+
+- [Service Accounts](./release-notes-2612#manage-service-accounts)
+- [Plain](./release-notes-2612#heading-without-explicit-id)
+- [Custom](./release-notes-2612#custom-alias-anchor)
+`,
+        manual: 'guides',
+        pageId: 'changelogs',
+        siteIndex: releaseIndex,
+      }),
+    ).toEqual([])
+
+    const fencedLinkErrors = validateInternalLinks({
+      markdown: `# Changelogs
+
+- [Bad Backtick](./release-notes-2612#fenced-backtick-id)
+- [Bad Tilde](./release-notes-2612#fenced-tilde-id)
+`,
+      manual: 'guides',
+      pageId: 'changelogs',
+      siteIndex: releaseIndex,
+    })
+    expect(fencedLinkErrors).toHaveLength(2)
+    expect(fencedLinkErrors.every(e => e.code === 'CLOUD_BROKEN_LINK')).toBe(true)
+  })
+
+  it('ignores masked comment/HTML prefixes before ## and preserves headings after JSX expressions, <pre> fences, and indented blockquotes', () => {
+    const trickyMdx = `---
+title: "Edge Cases"
+slug: /edge-cases
+---
+
+# Edge Cases
+
+<!-- note --> ## Not a Heading HTML
+
+{/* note */} ## Not a Heading MDX
+
+<code>x</code> ## Not a Heading Code
+
+<!--
+multiline
+-->## Not a Heading Multiline Close
+
+{/* spaced */ }
+
+## After Spaced MDX Comment
+
+<Admonition type="note" title={/* c */ "Note"}>
+
+## Inside Admonition With Comment Prop
+
+</Admonition>
+
+<Component title="{/*" />
+
+## After Attr Comment Opener
+
+<pre>
+\`\`\`js
+## Fake Heading Inside Pre Fence
+</pre>
+
+## After Pre With Backticks
+
+\`\`\`html
+<pre>
+\`\`\`
+
+## After Fenced Unclosed Pre
+
+        > ## Quoted Indented Heading
+
+        > \`\`\`markdown
+        > ## Fake Heading Inside Quoted Fence
+        > \`\`\`
+`
+    const anchors = collectPageAnchors(trickyMdx)
+
+    // Masked prefixes must NEVER turn into phantom headings
+    expect(anchors.has('not-a-heading-html')).toBe(false)
+    expect(anchors.has('not-a-heading-mdx')).toBe(false)
+    expect(anchors.has('not-a-heading-code')).toBe(false)
+    expect(anchors.has('not-a-heading-multiline-close')).toBe(false)
+    expect(anchors.has('fake-heading-inside-pre-fence')).toBe(false)
+    expect(anchors.has('fake-heading-inside-quoted-fence')).toBe(false)
+
+    // Real headings after valid MDX constructs and indented blockquote headings MUST be preserved
+    expect(anchors.has('after-spaced-mdx-comment')).toBe(true)
+    expect(anchors.has('inside-admonition-with-comment-prop')).toBe(true)
+    expect(anchors.has('after-attr-comment-opener')).toBe(true)
+    expect(anchors.has('after-pre-with-backticks')).toBe(true)
+    expect(anchors.has('after-fenced-unclosed-pre')).toBe(true)
+    expect(anchors.has('quoted-indented-heading')).toBe(true)
+  })
+
+  it('preserves headings after inline triple-backticks, JSX expression <pre> strings, and thematic rules, while masking unclosed MDX comments and unclosed JSX-indented fences', () => {
+    const inlineTripleBackticksMdx = `# Title
+
+\`\`\`foo\`\`\`
+
+## After Inline Triple Backticks
+
+<Demo label={flag ? "<pre>" : "ok"} />
+
+## After JSX Expr Pre String
+`
+    const anchors = collectPageAnchors(inlineTripleBackticksMdx)
+    expect(anchors.has('after-inline-triple-backticks')).toBe(true)
+    expect(anchors.has('after-jsx-expr-pre-string')).toBe(true)
+
+    const betweenRulesBody = `---
+
+## Between Rules
+
+---
+`
+    const preparedWithoutFmStrip = prepareMdxHeadingMarkdown(betweenRulesBody, { stripFrontMatter: false })
+    expect(preparedWithoutFmStrip).toContain('## Between Rules')
+
+    const unclosedCommentMdx = `# Title
+
+## Before Unclosed Comment
+
+{/* unclosed comment
+## Fake After Unclosed Comment
+`
+    const unclosedCommentAnchors = collectPageAnchors(unclosedCommentMdx)
+    expect(unclosedCommentAnchors.has('before-unclosed-comment')).toBe(true)
+    expect(unclosedCommentAnchors.has('fake-after-unclosed-comment')).toBe(false)
+
+    const unclosedJsxFenceMdx = `# Title
+
+<Grid>
+  <div>
+    \`\`\`md
+    ## Fake Inside Unclosed JSX Fence
+`
+    const unclosedJsxFenceAnchors = collectPageAnchors(unclosedJsxFenceMdx)
+    expect(unclosedJsxFenceAnchors.has('fake-inside-unclosed-jsx-fence')).toBe(false)
   })
 })

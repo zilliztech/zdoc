@@ -742,4 +742,192 @@ Lifecycle numeric metadata test.
       rmSync(workspace, { recursive: true, force: true })
     }
   })
+
+  it('preserves non-default displayed_sidebar (releasesSidebar), omits default, and normalizes indented headings while ignoring indented fenced code blocks', () => {
+    const releaseNoteDevMdx = `---
+title: "December 2026 Release Notes | Cloud"
+slug: /release-notes-2612
+sidebar_label: "Dec, 2026"
+beta: FALSE
+added_since: FALSE
+last_modified: FALSE
+deprecate_since: FALSE
+notebook: FALSE
+description: "(placeholder) | Cloud"
+type: origin
+token: Z4Oqw0A5sixJf9k8T0zc4B8vnfc
+sidebar_position: 2
+displayed_sidebar: releasesSidebar
+
+---
+
+import Grid from '@site/src/components/Grid';
+
+# December 2026 Release Notes
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-07**
+
+    </div>
+
+    <div>
+
+        ## Manage Service Accounts\\{#manage-service-accounts}
+
+        Overview paragraph.
+
+        ## Custom Entry Title\\{#custom-entry-anchor}
+
+        Custom anchor paragraph.
+
+        \`\`\`markdown
+        ## Fenced Backtick Heading\\{#keep-verbatim-backtick}
+        \`\`\`
+
+        ~~~markdown
+        ## Fenced Tilde Heading\\{#keep-verbatim-tilde}
+        ~~~
+
+    </div>
+
+</Grid>
+`
+
+    const imported = importSingleFeishuPage({
+      pageId: 'release-notes-2612',
+      docToken: 'Z4Oqw0A5sixJf9k8T0zc4B8vnfc',
+      migratedFromDevSha: 'd'.repeat(40),
+      manuals: [
+        {
+          manual: 'guides',
+          path: 'tutorials/get-started/release-notes/release-notes-2612',
+          rawMdx: releaseNoteDevMdx,
+        },
+      ],
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+    })
+
+    expect('errors' in imported).toBe(false)
+    if ('errors' in imported) return
+
+    expect(imported.pageYamlText).toContain('  displayed_sidebar: releasesSidebar\n')
+    expect(imported.config.metadata?.displayed_sidebar).toBe('releasesSidebar')
+    expect(imported.sourceMdText).not.toContain('displayed_sidebar:')
+    // Default indented anchor stripped; custom indented anchor preserved unescaped
+    expect(imported.sourceMdText).toContain('        ## Manage Service Accounts\n')
+    expect(imported.sourceMdText).toContain('        ## Custom Entry Title{#custom-entry-anchor}\n')
+    // Headings inside indented fenced code blocks remain untouched
+    expect(imported.sourceMdText).toContain('        ## Fenced Backtick Heading\\{#keep-verbatim-backtick}\n')
+    expect(imported.sourceMdText).toContain('        ## Fenced Tilde Heading\\{#keep-verbatim-tilde}\n')
+
+    // Default displayed_sidebar is omitted from page.yaml so existing Wave 0-3 pages remain unchanged
+    const defaultSidebarImport = importSingleFeishuPage({
+      pageId: 'regular-guide',
+      docToken: 'RegularToken123',
+      manuals: [
+        {
+          manual: 'guides',
+          path: 'tutorials/get-started/regular-guide',
+          rawMdx: `---
+title: "Regular Guide | Cloud"
+slug: /regular-guide
+beta: FALSE
+description: "Regular guide. | Cloud"
+displayed_sidebar: default
+---
+
+# Regular Guide
+
+Regular guide.
+`,
+        },
+      ],
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+    })
+    expect('errors' in defaultSidebarImport).toBe(false)
+    if ('errors' in defaultSidebarImport) return
+    expect(defaultSidebarImport.pageYamlText).not.toContain('displayed_sidebar')
+    expect(defaultSidebarImport.pageYamlText).not.toContain('metadata:')
+    expect(defaultSidebarImport.config.metadata).toBeUndefined()
+  })
+
+  it('skips HTML/MDX comments when normalizing heading anchors and gives SaaS consistent displayed_sidebar precedence over BYOC', () => {
+    const saasWithoutSidebar = `---
+title: "Dual Manual Guide | Cloud"
+slug: /dual-manual-guide
+description: "Dual manual guide. | Cloud"
+---
+
+# Dual Manual Guide
+
+<!--
+## Commented HTML Heading\\{#commented-html-heading}
+-->
+
+{/*
+## Commented MDX Heading\\{#commented-mdx-heading}
+*/}
+
+## Live Heading\\{#live-heading}
+
+Body text.
+`
+    const byocWithReleasesSidebar = `---
+title: "Dual Manual Guide | BYOC"
+slug: /dual-manual-guide
+description: "Dual manual guide. | BYOC"
+displayed_sidebar: releasesSidebar
+---
+
+# Dual Manual Guide
+
+<!--
+## Commented HTML Heading\\{#commented-html-heading}
+-->
+
+{/*
+## Commented MDX Heading\\{#commented-mdx-heading}
+*/}
+
+## Live Heading\\{#live-heading}
+
+Body text.
+`
+
+    const imported = importSingleFeishuPage({
+      pageId: 'dual-manual-guide',
+      docToken: 'DualToken123',
+      manuals: [
+        {
+          manual: 'guides',
+          path: 'tutorials/get-started/dual-manual-guide',
+          rawMdx: saasWithoutSidebar,
+        },
+        {
+          manual: 'guides-byoc',
+          path: 'tutorials/get-started/dual-manual-guide',
+          rawMdx: byocWithReleasesSidebar,
+        },
+      ],
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+    })
+
+    expect('errors' in imported).toBe(false)
+    if ('errors' in imported) return
+
+    // P2-1: Commented-out headings must remain verbatim (not stripped/rewritten)
+    expect(imported.sourceMdText).toContain('## Commented HTML Heading\\{#commented-html-heading}\n')
+    expect(imported.sourceMdText).toContain('## Commented MDX Heading\\{#commented-mdx-heading}\n')
+    expect(imported.sourceMdText).toContain('## Live Heading\n')
+
+    // P2-2: Omitted SaaS displayed_sidebar resolves to 'default' (consistent SaaS precedence)
+    // while flagging a manual-review substantive-diff against BYOC's releasesSidebar
+    expect(imported.config.metadata?.displayed_sidebar).toBeUndefined()
+    expect(imported.pageYamlText).not.toContain('displayed_sidebar')
+    expect(imported.needsManualReview).toBe(true)
+    expect(imported.diffFindings.some(f => f.summary.includes('displayed_sidebar differs'))).toBe(true)
+  })
 })
