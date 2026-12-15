@@ -14,6 +14,7 @@ const productionEntries = [
   'scripts/docs-workflow/guides-render-readiness.js',
   'scripts/docs-workflow/guides-toc-control-plane.js',
   'scripts/docs-workflow/guides-toc-shadow-compare.js',
+  'scripts/docs-workflow/pure-git-guides-publish.js',
   'scripts/translation/sourceChanges.js',
   'scripts/translation/apply-reconciliation-plan.js',
   'scripts/translation/prepare-reconciliation-plan.js',
