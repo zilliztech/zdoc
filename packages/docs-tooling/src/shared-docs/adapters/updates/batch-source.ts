@@ -557,6 +557,7 @@ export class BatchGitStore {
 import {mkdir, writeFile, statfs} from 'node:fs/promises'
 import {dirname} from 'node:path'
 import {batchAllocatedTree, checkBatchAllocation, reserveBatchAllocation, type EvidenceStore} from './evidence'
+import {detectGuidesControlPlaneSource, GUIDES_TOC_DIR} from '../toc-guides-store'
 const exportBlobLimit = 32 * 1024 * 1024
 const exportBatchBytes = 4 * 1024 * 1024
 async function verifyExportParent(parent: string, root: string) {
@@ -642,7 +643,17 @@ type BatchContentStores = {masterRepository: string; master: string; devReposito
  * them. The coordinator waits for every child to exit before retaining CAS. */
 export async function reserveBatchContentWindow(store: EvidenceStore, inputs: BatchContentStores, pages: readonly (readonly string[])[]) {
   if (pages.length < 1 || pages.length > 2 || pages.some(commits => commits.length !== 3)) stop('BATCH_CONTENT_WINDOW_INVALID')
-  const master = await measureBatchExport(inputs.masterRepository, inputs.master, ['shared-docs/guides', 'config/guides/en', 'toc/en/guides'])
+  const controlPlaneSource = detectGuidesControlPlaneSource({
+    masterRepository: inputs.masterRepository,
+    masterCommit: inputs.master,
+    devRepository: inputs.devRepository,
+    devCommit: inputs.dev,
+  })
+  const master = await measureBatchExport(inputs.masterRepository, inputs.master, [
+    'shared-docs/guides',
+    'config/guides/en',
+    ...(controlPlaneSource === 'git-toc' ? [GUIDES_TOC_DIR, 'cloud-docs/guides/pages'] : []),
+  ])
   const dev = await measureBatchExport(inputs.devRepository, inputs.dev, ['content/en/guides', 'content/en/byoc',
     'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json', 'generated/en/manifests/shared-pages/guides/active.json'])
   let bytes = pages.length * (master.bytes + dev.bytes)

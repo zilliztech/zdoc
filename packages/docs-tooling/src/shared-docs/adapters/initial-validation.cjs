@@ -134,6 +134,7 @@ function prepareInitialValidation({repository, dev, base, head, devSha, out, sou
     ? readTocSlugs().has(page)
     : Boolean(readSnapshot()?.records.some(record => record.slug === page))
   const betaValues = DOC_HEADING_TAGS.filter(tag => tag !== 'BYOC')
+  const locationCache = new Map()
   const initial = []
   for (const file of names) {
     const page = pageYamlPattern.exec(file)[1], text = git(repository, 'show', `${head}:${file}`)
@@ -144,9 +145,11 @@ function prepareInitialValidation({repository, dev, base, head, devSha, out, sou
     if (exists.every(Boolean)) continue // Ordinary generation validates real existing metadata.
     // In git-toc mode a PR may add page.yaml and register the page in toc/en/guides/*.yaml
     // together (Design 13 §7.1 Scenario 2); determine pre-existence strictly from dev state
-    // (content files and dev receipts), never from head:toc/en/guides/.
+    // (content files at target or alternate paths and dev receipts), never from head:toc/en/guides/.
+    const devHasSlugAnywhere = controlPlaneSource === 'git-toc'
+      && manuals.some(manual => (devSlugLocations(dev, manualRoots[manual], locationCache).get(page)?.length ?? 0) > 0)
     const alreadyExistsOnDev = controlPlaneSource === 'git-toc'
-      ? exists.some(Boolean) || hasDevReceipt(page)
+      ? exists.some(Boolean) || hasDevReceipt(page) || devHasSlugAnywhere
       : exists.some(Boolean) || Boolean(readSnapshot()?.records.some(record => record.slug === page))
     if (alreadyExistsOnDev) throw new Error(`Cannot fixture an existing or partially present page: ${page}`)
     const lock = parseLock(git(repository, 'show', `${head}:${path.posix.dirname(file)}/lock.yaml`))
@@ -154,7 +157,6 @@ function prepareInitialValidation({repository, dev, base, head, devSha, out, sou
     initial.push({page, targets, source: parsed.config.source.file, pin: lock.lock.current})
   }
   // In-flight path moves: head contract paths the dev snapshot has not caught up with yet.
-  const locationCache = new Map()
   const relocations = []
   for (const file of execFileSync('git', ['-C', repository, 'ls-tree', '-r', '--name-only', '-z', head, '--', 'shared-docs/guides/pages/'], {encoding: 'utf8'}).split('\0').filter(name => pageYamlPattern.test(name))) {
     if (names.includes(file)) continue

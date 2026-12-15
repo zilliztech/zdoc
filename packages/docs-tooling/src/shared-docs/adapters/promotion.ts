@@ -242,13 +242,16 @@ async function collectPinnedPromotion(
           .filter(entry => !entry.hidden && entry.owner === 'shared-docs')
           .map(entry => entry.pageId),
       )
-      const manifestEntries = await listTree(input.dev, dev, [dirname(activePath)])
-      const devReceiptPages = new Set<string>()
-      for (const entry of manifestEntries) {
+      const [devManifestEntries, deployedManifestEntries] = await Promise.all([
+        listTree(input.dev, dev, [dirname(activePath)]),
+        deployed === dev ? Promise.resolve([]) : listTree(input.dev, deployed, [dirname(activePath)]),
+      ])
+      const receiptPages = new Set<string>()
+      for (const entry of [...devManifestEntries, ...deployedManifestEntries]) {
         const match = receiptFilePattern.exec(entry.path)
-        if (match && promotionPageId(match[1])) devReceiptPages.add(match[1])
+        if (match && promotionPageId(match[1])) receiptPages.add(match[1])
       }
-      ids = [...tocSharedPages].filter(page => devReceiptPages.has(page)).sort(compareUtf8)
+      ids = [...tocSharedPages].filter(page => receiptPages.has(page)).sort(compareUtf8)
     }
   } else {
     ;[acceptedActive, currentActive, acceptedSnapshot, currentSnapshot] = await Promise.all([
@@ -362,13 +365,14 @@ async function collectPinnedPromotion(
           throw new Error('UAT receipt outputs do not match Guides TOC render targets')
         }
         const receiptNav = receipt.inputs.fetch.navigation
-        if (recordObject(receiptNav) && Array.isArray(receiptNav.navigationRecords)) {
-          const matchingNav = receiptNav.navigationRecords.filter(row =>
-            recordObject(row) && row.source_kind === 'shared-page' && row.slug === page
-            && recordObject(row.shared_page) && row.shared_page.group === 'guides' && row.shared_page.page === page)
-          if (matchingNav.length !== 1) {
-            throw new Error('Receipt navigation record does not match Guides TOC shared page')
-          }
+        if (!recordObject(receiptNav) || !Array.isArray(receiptNav.navigationRecords) || !recordObject(receiptNav.tableDigests)) {
+          throw new Error('Draft navigation is not publication authority')
+        }
+        const matchingNav = receiptNav.navigationRecords.filter(row =>
+          recordObject(row) && row.source_kind === 'shared-page' && row.slug === page
+          && recordObject(row.shared_page) && row.shared_page.group === 'guides' && row.shared_page.page === page)
+        if (matchingNav.length !== 1) {
+          throw new Error('Receipt navigation record does not match Guides TOC shared page')
         }
       } else {
         const accepted = activeSnapshotEvidence(acceptedSnapshot!.snapshot, active!)

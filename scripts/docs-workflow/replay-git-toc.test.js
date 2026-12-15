@@ -1560,6 +1560,70 @@ test('[TOC-WP3b-2] shared-docs promote-guides promotes current pages and gates n
   assert.ok(prepared.patch.includes(`+current: ${commitB}`))
   assert.equal(prepared.patch.includes('promo-next'), false)
   assert.equal(prepared.patch.includes('promo-retire'), false)
+
+  // P0-3: Reject draft receipts (navigation as SHA-256 string) in git-toc mode
+  const deployedGoodSha = fx.devCommit
+  const currentReceiptPath = path.join(fx.devRoot, 'generated/en/manifests/shared-pages/guides/promo-current.json')
+  const originalReceiptRaw = fs.readFileSync(currentReceiptPath, 'utf8')
+  const draftReceipt = JSON.parse(originalReceiptRaw)
+  draftReceipt.inputs.fetch.navigation = 'a'.repeat(64)
+  fs.writeFileSync(currentReceiptPath, JSON.stringify(draftReceipt, null, 2) + '\n')
+  const draftDevSha = commitAll(fx.devRoot, 'tamper promo-current receipt with draft string navigation')
+  const draftRecordPath = path.join(fx.root, 'uat-draft-record.json')
+  writeRel(fx.root, 'uat-draft-record.json', JSON.stringify({
+    schema_version: 1,
+    observation: 'replay',
+    openUpdatePages: [],
+    release: {
+      site: 'en',
+      environment: 'uat',
+      status: 'succeeded',
+      mode: 'rebuild',
+      sourceRepository: 'zdoc',
+      sourceSha: draftDevSha,
+      finalDeployedDigest: `sha256:${'3'.repeat(64)}`,
+      jenkinsBuildIdentity: 'vdc-jenkins/english-uat/6002',
+    },
+  }, null, 2) + '\n')
+  const draftCollected = await collectPromotionPreview({
+    master: fx.masterRoot,
+    upstream: fx.upstream.workDir,
+    dev: fx.devRoot,
+    record: draftRecordPath,
+    controlPlaneSource: 'git-toc',
+  }, path.join(fx.root, 'promote-draft-scratch'))
+  const draftEntry = draftCollected.preview.pages.find(p => p.page === 'promo-current')
+  assert.equal(draftEntry?.status, 'blocked')
+  assert.ok(draftEntry?.reason?.includes('Draft navigation is not publication authority'), JSON.stringify(draftEntry))
+
+  // P2-1: A deployed-only receipt (present at deployed, removed at dev) must surface as blocked instead of disappearing
+  fs.rmSync(currentReceiptPath, { force: true })
+  commitAll(fx.devRoot, 'remove promo-current receipt on dev while deployed still has it')
+  const deployedOnlyRecordPath = path.join(fx.root, 'uat-deployed-only-record.json')
+  writeRel(fx.root, 'uat-deployed-only-record.json', JSON.stringify({
+    schema_version: 1,
+    observation: 'replay',
+    openUpdatePages: [],
+    release: {
+      site: 'en',
+      environment: 'uat',
+      status: 'succeeded',
+      mode: 'rebuild',
+      sourceRepository: 'zdoc',
+      sourceSha: deployedGoodSha,
+      finalDeployedDigest: `sha256:${'4'.repeat(64)}`,
+      jenkinsBuildIdentity: 'vdc-jenkins/english-uat/6003',
+    },
+  }, null, 2) + '\n')
+  const deployedOnlyCollected = await collectPromotionPreview({
+    master: fx.masterRoot,
+    upstream: fx.upstream.workDir,
+    dev: fx.devRoot,
+    record: deployedOnlyRecordPath,
+    controlPlaneSource: 'git-toc',
+  }, path.join(fx.root, 'promote-deployed-only-scratch'))
+  const deployedOnlyEntry = deployedOnlyCollected.preview.pages.find(p => p.page === 'promo-current')
+  assert.equal(deployedOnlyEntry?.status, 'blocked', JSON.stringify(deployedOnlyCollected.preview.pages))
 })
 
 test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, selected-lifecycle, and discover.mjs work offline in git-toc mode', { timeout }, async t => {
@@ -1637,34 +1701,62 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
   git(fx.masterRoot, 'push', 'replay', 'master')
 
   const r2 = await runFullPureGitSiteRound({ fx, site: 'en', runId: '7002', workspaceName: 'ws-batch-r2' })
-  // Promote round 2 outputs + receipts + _publication.json into devRoot — DELIBERATELY REMOVE guides-uat-last-success.json AND active.json!
-  fs.rmSync(path.join(fx.devRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'), { force: true })
+  // Authentic Round 2 _publication.json MUST carry BOTH single-round retired_pages AND cumulative retired_shared_pages without hand-patching (P0-5)
+  const r2PubPath = path.join(r2.workspace, 'generated/en/manifests/shared-pages/guides/_publication.json')
+  const r2Pub = JSON.parse(fs.readFileSync(r2PubPath, 'utf8'))
+  assert.ok(Array.isArray(r2Pub.retired_pages) && r2Pub.retired_pages.some(e => e.page === 'batch-deleted'), JSON.stringify(r2Pub))
+  assert.deepEqual(r2Pub.retired_shared_pages, ['batch-deleted'])
+
+  // Publish Round 2 outputs + receipts + snapshot into devRoot so Round 3 runs authentically on top of Round 2
   fs.rmSync(path.join(fx.devRoot, 'content/en'), { recursive: true, force: true })
   fs.cpSync(path.join(r2.workspace, 'content/en'), path.join(fx.devRoot, 'content/en'), { recursive: true })
   fs.rmSync(devReceipts, { recursive: true, force: true })
   fs.mkdirSync(devReceipts, { recursive: true })
-  const r2Receipts = path.join(r2.workspace, 'generated/en/manifests/shared-pages/guides')
-  for (const name of fs.readdirSync(r2Receipts)) {
+  fs.cpSync(path.join(r2.workspace, 'generated/en/manifests/shared-pages/guides'), devReceipts, { recursive: true })
+  writeRel(
+    fx.devRoot,
+    'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
+    fs.readFileSync(r2.validationSnapshotPath, 'utf8'),
+  )
+  const devRound2Sha = commitAll(fx.devRoot, 'dev round 2 baseline after retiring batch-deleted')
+  fx.devCommit = devRound2Sha
+  git(fx.devRoot, 'push', 'replay', 'dev')
+
+  // Round 3 (P0-5 multi-round retirement persistence): perform an unrelated update to batch-active (no pages retired in Round 3)
+  writeRel(
+    fx.upstream.workDir,
+    'site/en/userGuide/batch-active.md',
+    '---\nid: batch-active.md\ntitle: Batch Active\nsummary: Active v2.\n---\n# Batch Active\n\nActive body round 3.\n',
+  )
+  const upstreamR3 = commitAll(fx.upstream.workDir, 'upstream round 3 edit for batch-active')
+  fx.upstream.commit = upstreamR3
+  writeRel(
+    fx.masterRoot,
+    'shared-docs/guides/pages/batch-active/lock.yaml',
+    `schema_version: 1\ncurrent: ${upstreamR3}\nnext: ${upstreamR3}\n`,
+  )
+  fx.masterCommit = commitAll(fx.masterRoot, 'advance batch-active lock for round 3')
+  git(fx.masterRoot, 'push', 'replay', 'master')
+
+  const r3 = await runFullPureGitSiteRound({ fx, site: 'en', runId: '7003', workspaceName: 'ws-batch-r3' })
+  // Authentic Round 3 _publication.json MUST omit single-round retired_pages while preserving cumulative retired_shared_pages (P0-5)!
+  const r3PubPath = path.join(r3.workspace, 'generated/en/manifests/shared-pages/guides/_publication.json')
+  const r3Pub = JSON.parse(fs.readFileSync(r3PubPath, 'utf8'))
+  assert.equal(r3Pub.retired_pages, undefined, JSON.stringify(r3Pub))
+  assert.deepEqual(r3Pub.retired_shared_pages, ['batch-deleted'])
+
+  // Promote authentic Round 3 outputs + receipts + _publication.json into devRoot — DELIBERATELY REMOVE guides-uat-last-success.json AND active.json!
+  fs.rmSync(path.join(fx.devRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'), { force: true })
+  fs.rmSync(path.join(fx.devRoot, 'content/en'), { recursive: true, force: true })
+  fs.cpSync(path.join(r3.workspace, 'content/en'), path.join(fx.devRoot, 'content/en'), { recursive: true })
+  fs.rmSync(devReceipts, { recursive: true, force: true })
+  fs.mkdirSync(devReceipts, { recursive: true })
+  const r3Receipts = path.join(r3.workspace, 'generated/en/manifests/shared-pages/guides')
+  for (const name of fs.readdirSync(r3Receipts)) {
     if (name === 'active.json') continue
-    fs.copyFileSync(path.join(r2Receipts, name), path.join(devReceipts, name))
+    fs.copyFileSync(path.join(r3Receipts, name), path.join(devReceipts, name))
   }
-  // Ensure _publication.json records both retired pages cleanly (batch-retire & batch-deleted)
-  const pubJsonPath = path.join(devReceipts, '_publication.json')
-  const pubJson = fs.existsSync(pubJsonPath) ? JSON.parse(fs.readFileSync(pubJsonPath, 'utf8')) : { schema_version: 1, retired_pages: [] }
-  const retiredEntries = Array.isArray(pubJson.retired_pages) ? pubJson.retired_pages : []
-  if (!retiredEntries.some(e => e.page === 'batch-deleted')) {
-    retiredEntries.push({ page: 'batch-deleted', record: tocRecordId('en', 'batch-deleted') })
-  }
-  if (!retiredEntries.some(e => e.page === 'batch-retire')) {
-    retiredEntries.push({
-      page: 'batch-retire',
-      record: tocRecordId('en', 'batch-retire'),
-      removed_outputs: ['content/en/guides/tutorials/get-started/batch-retire.mdx'],
-    })
-  }
-  pubJson.retired_pages = retiredEntries
-  fs.writeFileSync(pubJsonPath, JSON.stringify(pubJson, null, 2) + '\n')
-  const publishedDevSha = commitAll(fx.devRoot, 'publish round 2 pure git-toc outputs without snapshot or active.json')
+  const publishedDevSha = commitAll(fx.devRoot, 'publish round 3 pure git-toc outputs without snapshot or active.json')
   fx.devCommit = publishedDevSha
   git(fx.devRoot, 'push', 'replay', 'dev')
 
@@ -1717,8 +1809,8 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
   assert.equal(depResult.snapshotOid, null)
   assert.equal(depResult.pages.find(p => p.pageId === 'batch-active').manuals[0].publication, 'observed')
 
-  // 3. selected-lifecycle readReviewedObservation + untouched classifyLifecycle for active, retire-in-next, and TOC-deleted
-  const candidateSnapshot = JSON.parse(fs.readFileSync(r2.snapshotPath, 'utf8'))
+  // 3. selected-lifecycle readReviewedObservation + untouched classifyLifecycle on Round 3 (unrelated round after retirement!)
+  const candidateSnapshot = JSON.parse(fs.readFileSync(r3.snapshotPath, 'utf8'))
   const scanStart = Date.parse(candidateSnapshot.generated_at) - 5_000
   const scanEnd = Date.parse(candidateSnapshot.generated_at) + 5_000
   const uploadStart = scanEnd + 1_000
@@ -1733,12 +1825,12 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
     document: 'publication-results',
     workflow: 'fetch',
     repository: 'zilliztech/zdoc',
-    runId: 7002,
+    runId: 7003,
     runAttempt: 1,
     selectionSha256: '1'.repeat(64),
     mode: 'publish',
     targetBranch: 'dev',
-    initialTargetSha: devBaselineSha,
+    initialTargetSha: devRound2Sha,
     finalTargetSha: publishedDevSha,
     startedAt: new Date(publishStart).toISOString(),
     completedAt: new Date(publishedAt).toISOString(),
@@ -1752,7 +1844,7 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
       sequence: 1,
       publishStartedAt: new Date(publishStart).toISOString(),
       publishCompletedAt: new Date(publishedAt).toISOString(),
-      baseSha: devBaselineSha,
+      baseSha: devRound2Sha,
       resultSha: publishedDevSha,
       commitShas: [publishedDevSha],
       attempts: 1,
@@ -1764,7 +1856,7 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
   const pubZip = buildStoredZip({ 'publication-results.json': JSON.stringify(publicationResults) })
   const pubZipDigest = 'sha256:' + crypto.createHash('sha256').update(pubZip).digest('hex')
   const runObj = {
-    id: 7002,
+    id: 7003,
     run_attempt: 1,
     workflow_id: 83360731,
     path: '.github/workflows/fetch-docs.yml',
@@ -1783,17 +1875,17 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
     artifact: { id: 8001, created_at: new Date(uploadAt).toISOString() },
     artifacts: [{
       id: 8002,
-      name: 'publication-results-fetch-7002-1',
+      name: 'publication-results-fetch-7003-1',
       expired: false,
       size_in_bytes: pubZip.length,
       digest: pubZipDigest,
       created_at: new Date(publishedAt).toISOString(),
-      workflow_run: { id: 7002, repository_id: 660446555, head_repository_id: 660446555, head_sha: fx.masterCommit, head_branch: 'master' },
+      workflow_run: { id: 7003, repository_id: 660446555, head_repository_id: 660446555, head_sha: fx.masterCommit, head_branch: 'master' },
     }],
     jobs: [
       {
         id: 9001,
-        run_id: 7002,
+        run_id: 7003,
         run_attempt: 1,
         head_sha: fx.masterCommit,
         name: 'produce_guides_sources / fetch',
@@ -1807,7 +1899,7 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
       },
       {
         id: 9002,
-        run_id: 7002,
+        run_id: 7003,
         run_attempt: 1,
         head_sha: fx.masterCommit,
         name: 'produce_guides / assemble',
@@ -1817,7 +1909,7 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
       },
       {
         id: 9003,
-        run_id: 7002,
+        run_id: 7003,
         run_attempt: 1,
         head_sha: fx.masterCommit,
         name: 'publish_ready',
@@ -1842,12 +1934,12 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
     },
   }
   const stageManifest = {
-    devBaselineSha,
+    devBaselineSha: devRound2Sha,
     files: [{ path: 'tmp/docs-tooling/en/shared-pages/guides/bundle.json' }],
   }
 
-  // 3a. Active current page in git-toc mode
-  const activeObs = await readReviewedObservation(mockApi, facts, stageManifest, candidateSnapshot, r2.workspace, {
+  // 3a. Active current page in git-toc mode (Round 3 authentic output & receipt)
+  const activeObs = await readReviewedObservation(mockApi, facts, stageManifest, candidateSnapshot, r3.workspace, {
     page: 'batch-active',
     producerRepo: fx.masterRoot,
     devRepo: fx.devRoot,
@@ -1879,8 +1971,8 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
   assert.equal(activeClass.state, 'active')
   assert.equal(activeClass.recordId, tocRecordId('en', 'batch-active'))
 
-  // 3b. TOC-deleted page -> retiredDeletion: true -> classifyLifecycle(..., completeCensus: true) -> record-deleted
-  const deletedObs = await readReviewedObservation(mockApi, facts, stageManifest, candidateSnapshot, r2.workspace, {
+  // 3b. TOC-deleted page across Round 3 (unrelated Fetch round, NO retired_pages in _publication.json, only cumulative retired_shared_pages!) -> retiredDeletion: true -> record-deleted
+  const deletedObs = await readReviewedObservation(mockApi, facts, stageManifest, candidateSnapshot, r3.workspace, {
     page: 'batch-deleted',
     producerRepo: fx.masterRoot,
     devRepo: fx.devRoot,

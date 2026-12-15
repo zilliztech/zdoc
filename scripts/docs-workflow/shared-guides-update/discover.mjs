@@ -607,127 +607,301 @@ function parseFlowMapping(raw) {
   return out
 }
 
-function parseTocIndexSpec(text) {
-  const files = []
-  const indexPages = []
-  let inSections = false
-  let inExtraSidebars = false
-  let inReleasesSidebar = false
-  for (const rawLine of text.split(/\r?\n/)) {
-    const line = stripYamlComment(rawLine).replace(/\s+$/, '')
-    if (!line.trim()) continue
-    const indent = line.length - line.trimStart().length
-    const trimmed = line.trim()
-    if (indent === 0) {
-      inSections = trimmed === 'sections:'
-      inExtraSidebars = trimmed === 'extra_sidebars:'
-      inReleasesSidebar = false
-      continue
-    }
-    if (inSections) {
-      if (trimmed.startsWith('- {')) {
-        const map = parseFlowMapping(trimmed.slice(2))
-        check(typeof map.file === 'string' && tocYamlFilePattern.test(map.file), 'INVALID_MASTER_TOC_YAML')
-        files.push(map.file)
-        if (typeof map.index === 'string' && map.index) indexPages.push({ page: map.index, channel: map.channel || 'current' })
-      } else if (/^(?:-\s+)?file:\s*/.test(trimmed)) {
-        const file = unquoteYamlScalar(trimmed.replace(/^(?:-\s+)?file:\s*/, ''))
-        check(tocYamlFilePattern.test(file), 'INVALID_MASTER_TOC_YAML')
-        files.push(file)
-      } else if (/^(?:-\s+)?index:\s*/.test(trimmed)) {
-        const indexPage = unquoteYamlScalar(trimmed.replace(/^(?:-\s+)?index:\s*/, ''))
-        if (indexPage) indexPages.push({ page: indexPage, channel: 'current' })
-      }
-      continue
-    }
-    if (inExtraSidebars) {
-      if (trimmed === 'releasesSidebar:') { inReleasesSidebar = true; continue }
-      if (indent <= 2) { inReleasesSidebar = false; continue }
-      if (inReleasesSidebar && /^file:\s*/.test(trimmed)) {
-        const file = unquoteYamlScalar(trimmed.replace(/^file:\s*/, ''))
-        check(tocYamlFilePattern.test(file), 'INVALID_MASTER_TOC_YAML')
-        files.push(file)
-      }
-    }
-  }
-  check(files.length > 0, 'INVALID_MASTER_TOC_YAML')
-  return { files, indexPages }
+function parseTargetValue(raw) {
+  const val = unquoteYamlScalar(raw)
+  check(val === 'saas' || val === 'paas' || val === 'byoc', 'INVALID_MASTER_TOC_YAML')
+  return val === 'byoc' ? 'paas' : val
 }
 
-function parseTargetsList(raw, fallback) {
-  if (raw === undefined || raw === null || raw === '') return new Set(fallback)
+function parseTargetsList(raw) {
   const trimmed = String(raw).trim()
   check(trimmed.startsWith('[') && trimmed.endsWith(']'), 'INVALID_MASTER_TOC_YAML')
   const inner = trimmed.slice(1, -1).trim()
   check(inner.length > 0, 'INVALID_MASTER_TOC_YAML')
   const targets = new Set()
   for (const part of inner.split(',')) {
-    const val = unquoteYamlScalar(part.trim())
-    check(val === 'saas' || val === 'paas' || val === 'byoc', 'INVALID_MASTER_TOC_YAML')
-    targets.add(val === 'byoc' ? 'paas' : val)
+    targets.add(parseTargetValue(part))
   }
   return targets
+}
+
+function intersectTargetSets(parent, own) {
+  if (!own) return new Set(parent)
+  const out = new Set()
+  for (const t of own) {
+    if (parent.has(t)) out.add(t)
+  }
+  return out
+}
+
+function viewsForTocChannel(channel) {
+  if (channel === 'next') return ['next']
+  if (channel === 'retire-in-next') return ['current']
+  return ['current', 'next']
+}
+
+function parseTocIndexSpec(text) {
+  const defaultMainTargets = ['saas', 'paas']
+  const defaultReleasesTargets = ['saas']
+  const sections = []
+  let mode = null // 'sections' | 'extra_sidebars' | null
+  let currentSection = null
+  let inReleasesSidebar = false
+  let releasesEntry = null
+  let collectingTargetsFor = null // { owner, keyIndent, items }
+
+  const finishCollectingTargets = () => {
+    if (!collectingTargetsFor) return
+    check(collectingTargetsFor.items.size > 0, 'INVALID_MASTER_TOC_YAML')
+    collectingTargetsFor.owner.targets = new Set(collectingTargetsFor.items)
+    collectingTargetsFor = null
+  }
+
+  const flushSection = () => {
+    finishCollectingTargets()
+    if (!currentSection) return
+    check(typeof currentSection.file === 'string' && tocYamlFilePattern.test(currentSection.file), 'INVALID_MASTER_TOC_YAML')
+    sections.push({
+      file: currentSection.file,
+      index: currentSection.index || null,
+      channel: currentSection.channel || 'current',
+      targets: currentSection.targets ? new Set(currentSection.targets) : new Set(defaultMainTargets),
+      isExtraSidebar: false,
+    })
+    currentSection = null
+  }
+
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = stripYamlComment(rawLine).replace(/\s+$/, '')
+    if (!line.trim()) continue
+    const indent = line.length - line.trimStart().length
+    const trimmed = line.trim()
+
+    if (collectingTargetsFor) {
+      if (indent > collectingTargetsFor.keyIndent && (trimmed.startsWith('- ') || trimmed === '-')) {
+        const itemRaw = trimmed.slice(2).trim()
+        check(itemRaw.length > 0, 'INVALID_MASTER_TOC_YAML')
+        collectingTargetsFor.items.add(parseTargetValue(itemRaw))
+        continue
+      }
+      if (indent === collectingTargetsFor.keyIndent && trimmed.startsWith('- ') && collectingTargetsFor.allowSameIndent) {
+        const itemRaw = trimmed.slice(2).trim()
+        check(itemRaw.length > 0, 'INVALID_MASTER_TOC_YAML')
+        collectingTargetsFor.items.add(parseTargetValue(itemRaw))
+        continue
+      }
+      finishCollectingTargets()
+    }
+
+    if (indent === 0) {
+      flushSection()
+      inReleasesSidebar = false
+      mode = trimmed === 'sections:' ? 'sections' : trimmed === 'extra_sidebars:' ? 'extra_sidebars' : null
+      continue
+    }
+
+    if (mode === 'sections') {
+      if (trimmed.startsWith('- ') || trimmed === '-') {
+        flushSection()
+        const rest = trimmed.slice(2).trim()
+        if (rest.startsWith('{')) {
+          const map = parseFlowMapping(rest)
+          check(typeof map.file === 'string' && tocYamlFilePattern.test(map.file), 'INVALID_MASTER_TOC_YAML')
+          if (map.channel) check(validTocChannels.has(map.channel), 'INVALID_MASTER_TOC_YAML')
+          sections.push({
+            file: map.file,
+            index: typeof map.index === 'string' && map.index ? map.index : null,
+            channel: map.channel || 'current',
+            targets: map.targets ? parseTargetsList(map.targets) : new Set(defaultMainTargets),
+            isExtraSidebar: false,
+          })
+          continue
+        }
+        currentSection = { file: null, index: null, channel: 'current', targets: null }
+        if (!rest) continue
+        const kv = /^([a-zA-Z0-9_-]+):\s*(.*)$/.exec(rest)
+        if (!kv) continue
+        const [, key, valRaw] = kv
+        if (key === 'file') currentSection.file = unquoteYamlScalar(valRaw)
+        else if (key === 'index') currentSection.index = unquoteYamlScalar(valRaw) || null
+        else if (key === 'channel') {
+          const ch = unquoteYamlScalar(valRaw)
+          check(validTocChannels.has(ch), 'INVALID_MASTER_TOC_YAML')
+          currentSection.channel = ch
+        } else if (key === 'targets') {
+          if (valRaw.trim()) currentSection.targets = parseTargetsList(valRaw)
+          else collectingTargetsFor = { owner: currentSection, keyIndent: indent + 2, allowSameIndent: true, items: new Set() }
+        }
+        continue
+      }
+      if (!currentSection) continue
+      const kv = /^([a-zA-Z0-9_-]+):\s*(.*)$/.exec(trimmed)
+      if (!kv) continue
+      const [, key, valRaw] = kv
+      if (key === 'file') currentSection.file = unquoteYamlScalar(valRaw)
+      else if (key === 'index') currentSection.index = unquoteYamlScalar(valRaw) || null
+      else if (key === 'channel') {
+        const ch = unquoteYamlScalar(valRaw)
+        check(validTocChannels.has(ch), 'INVALID_MASTER_TOC_YAML')
+        currentSection.channel = ch
+      } else if (key === 'targets') {
+        if (valRaw.trim()) currentSection.targets = parseTargetsList(valRaw)
+        else collectingTargetsFor = { owner: currentSection, keyIndent: indent, allowSameIndent: true, items: new Set() }
+      }
+      continue
+    }
+
+    if (mode === 'extra_sidebars') {
+      if (trimmed.startsWith('releasesSidebar:')) {
+        const rhs = trimmed.slice('releasesSidebar:'.length).trim()
+        if (rhs.startsWith('{')) {
+          const map = parseFlowMapping(rhs)
+          check(typeof map.file === 'string' && tocYamlFilePattern.test(map.file), 'INVALID_MASTER_TOC_YAML')
+          releasesEntry = {
+            file: map.file,
+            index: null,
+            channel: 'current',
+            targets: map.targets ? parseTargetsList(map.targets) : new Set(defaultReleasesTargets),
+            isExtraSidebar: true,
+          }
+          inReleasesSidebar = false
+        } else {
+          inReleasesSidebar = true
+          releasesEntry = { file: null, index: null, channel: 'current', targets: null, isExtraSidebar: true }
+        }
+        continue
+      }
+      if (indent <= 2) { inReleasesSidebar = false; continue }
+      if (inReleasesSidebar && releasesEntry) {
+        const kv = /^([a-zA-Z0-9_-]+):\s*(.*)$/.exec(trimmed)
+        if (!kv) continue
+        const [, key, valRaw] = kv
+        if (key === 'file') releasesEntry.file = unquoteYamlScalar(valRaw)
+        else if (key === 'targets') {
+          if (valRaw.trim()) releasesEntry.targets = parseTargetsList(valRaw)
+          else collectingTargetsFor = { owner: releasesEntry, keyIndent: indent, allowSameIndent: true, items: new Set() }
+        }
+      }
+    }
+  }
+  flushSection()
+  if (releasesEntry) {
+    check(typeof releasesEntry.file === 'string' && tocYamlFilePattern.test(releasesEntry.file), 'INVALID_MASTER_TOC_YAML')
+    sections.push({
+      file: releasesEntry.file,
+      index: null,
+      channel: 'current',
+      targets: releasesEntry.targets ? new Set(releasesEntry.targets) : new Set(defaultReleasesTargets),
+      isExtraSidebar: true,
+    })
+  }
+  check(sections.length > 0, 'INVALID_MASTER_TOC_YAML')
+  return { sections }
 }
 
 /** Zero-dependency parser for toc/en/guides/*.yaml returning mounted page channels and visibility. */
 export function parseMasterTocPages(filesByName) {
   check(filesByName instanceof Map && filesByName.has('index.yaml'), 'INVALID_MASTER_TOC_YAML')
-  const { files: referencedFiles, indexPages } = parseTocIndexSpec(filesByName.get('index.yaml'))
+  const { sections } = parseTocIndexSpec(filesByName.get('index.yaml'))
+  const referencedFiles = sections.map(s => s.file)
   const referencedSet = new Set(['index.yaml', ...referencedFiles])
   for (const file of referencedFiles) check(filesByName.has(file), 'TOC_INDEX_FILE_MISMATCH')
   for (const file of filesByName.keys()) check(referencedSet.has(file), 'TOC_INDEX_FILE_MISMATCH')
 
-  const defaultTargets = ['saas', 'paas']
-  const pages = new Map()
-  const targetsByPage = new Map()
-  const recordPage = (page, channel, hidden, targets) => {
+  const mountsByPage = new Map()
+  const slotsByTargetPage = new Map()
+  const recordPage = (page, channel, hidden, targets, navOnly = false) => {
     check(pageIdPattern.test(page), 'INVALID_MASTER_TOC_YAML')
     check(validTocChannels.has(channel), 'INVALID_MASTER_TOC_YAML')
-    const normalizedTargets = targets instanceof Set ? targets : new Set(targets || defaultTargets)
-    const existing = pages.get(page)
-    if (existing) {
-      check(existing.channel === channel && existing.hidden === Boolean(hidden), 'CONFLICTING_MASTER_TOC_PAGE')
-      const prevTargets = targetsByPage.get(page)
-      for (const t of normalizedTargets) {
-        check(!prevTargets.has(t), 'DUPLICATE_MASTER_TOC_PAGE')
-        prevTargets.add(t)
+    const normalizedTargets = targets instanceof Set ? new Set(targets) : new Set(targets || ['saas', 'paas'])
+    const isHidden = Boolean(hidden)
+    const isNavOnly = Boolean(navOnly)
+    const mount = { channel, hidden: isHidden, navOnly: isNavOnly, targets: normalizedTargets }
+    for (const target of normalizedTargets) {
+      const slotKey = `${target}:${page}`
+      const priorMounts = slotsByTargetPage.get(slotKey) ?? []
+      for (const prior of priorMounts) {
+        if (prior.hidden || isHidden) {
+          throw new Error('CONFLICTING_MASTER_TOC_PAGE')
+        }
+        const priorViews = viewsForTocChannel(prior.channel)
+        const candViews = viewsForTocChannel(channel)
+        if (priorViews.some(view => candViews.includes(view))) {
+          throw new Error('DUPLICATE_MASTER_TOC_PAGE')
+        }
       }
-      return
+      priorMounts.push(mount)
+      slotsByTargetPage.set(slotKey, priorMounts)
     }
-    pages.set(page, { channel, hidden: Boolean(hidden) })
-    targetsByPage.set(page, new Set(normalizedTargets))
+    const pageMounts = mountsByPage.get(page) ?? []
+    pageMounts.push(mount)
+    mountsByPage.set(page, pageMounts)
   }
-  for (const entry of indexPages) recordPage(entry.page, entry.channel, false, defaultTargets)
 
-  for (const file of referencedFiles) {
-    const text = filesByName.get(file)
-    // Stack frames: { kind: 'group' | 'page' | 'link', indent, channel, targets, page?, index?, hidden? }
+  for (const section of sections) {
+    if (section.index) {
+      recordPage(section.index, section.channel, false, section.targets, false)
+    }
+    const text = filesByName.get(section.file)
+    const rootTargets = new Set(section.targets)
+    const rootChannel = section.channel
+    // Stack frames: { kind, indent, channel, parentTargets, ownTargets, targets, page?, index?, indexRecorded?, hidden?, navOnly?, collectingTargets?, targetsKeyIndent? }
     const stack = []
+    const finalizeTargets = frame => {
+      if (!frame || !frame.collectingTargets) return
+      check(frame.ownTargets && frame.ownTargets.size > 0, 'INVALID_MASTER_TOC_YAML')
+      frame.targets = intersectTargetSets(frame.parentTargets, frame.ownTargets)
+      frame.collectingTargets = false
+      frame.targetsKeyIndent = null
+    }
+    const flushGroupIndexIfPending = frame => {
+      if (frame && frame.kind === 'group' && frame.index && !frame.indexRecorded) {
+        finalizeTargets(frame)
+        recordPage(frame.index, frame.channel, frame.hidden, frame.targets, frame.navOnly)
+        frame.indexRecorded = true
+      }
+    }
     const flushFrame = frame => {
+      finalizeTargets(frame)
       if (frame.kind === 'page' && frame.page) {
-        recordPage(frame.page, frame.channel, frame.hidden, frame.targets)
-      } else if (frame.kind === 'group' && frame.index) {
-        recordPage(frame.index, frame.channel, false, frame.targets)
+        recordPage(frame.page, frame.channel, frame.hidden, frame.targets, frame.navOnly)
+      } else if (frame.kind === 'group' && frame.index && !frame.indexRecorded) {
+        recordPage(frame.index, frame.channel, frame.hidden, frame.targets, frame.navOnly)
+        frame.indexRecorded = true
       }
     }
     const inheritedChannel = () => {
       for (let i = stack.length - 1; i >= 0; i--) {
         if (stack[i].kind === 'group') return stack[i].channel
       }
-      return 'current'
+      return rootChannel
     }
     const inheritedTargets = () => {
       for (let i = stack.length - 1; i >= 0; i--) {
-        if (stack[i].kind === 'group') return new Set(stack[i].targets)
+        if (stack[i].kind === 'group') {
+          finalizeTargets(stack[i])
+          return new Set(stack[i].targets)
+        }
       }
-      return new Set(defaultTargets)
+      return new Set(rootTargets)
     }
     for (const rawLine of text.split(/\r?\n/)) {
       const line = stripYamlComment(rawLine).replace(/\s+$/, '')
       if (!line.trim()) continue
       const indent = line.length - line.trimStart().length
       const trimmed = line.trim()
-      if (indent === 0 && trimmed === 'pages:') continue
+      if (indent === 0 && (trimmed === 'pages:' || trimmed.startsWith('schema_version:'))) continue
+
+      const top = stack[stack.length - 1]
+      if (top && top.collectingTargets) {
+        if (indent >= top.targetsKeyIndent && indent > top.indent && (trimmed.startsWith('- ') || trimmed === '-')) {
+          const itemRaw = trimmed.slice(2).trim()
+          check(itemRaw.length > 0, 'INVALID_MASTER_TOC_YAML')
+          top.ownTargets.add(parseTargetValue(itemRaw))
+          continue
+        }
+        finalizeTargets(top)
+      }
 
       if (trimmed.startsWith('- ') || trimmed === '-') {
         while (stack.length > 0 && stack[stack.length - 1].indent >= indent) {
@@ -738,31 +912,57 @@ export function parseMasterTocPages(filesByName) {
         const parentTargets = inheritedTargets()
         if (rest.startsWith('{')) {
           const map = parseFlowMapping(rest)
-          const nodeTargets = map.targets ? parseTargetsList(map.targets, parentTargets) : parentTargets
+          const ownTargets = map.targets ? parseTargetsList(map.targets) : null
+          const nodeTargets = intersectTargetSets(parentTargets, ownTargets)
+          const navOnly = map.nav_only === 'true'
           if (typeof map.page === 'string' && map.page) {
-            recordPage(map.page, map.channel || parentChannel, map.status === 'hidden', nodeTargets)
+            recordPage(map.page, map.channel || parentChannel, map.status === 'hidden', nodeTargets, navOnly)
           } else if (typeof map.group === 'string' && typeof map.index === 'string' && map.index) {
-            recordPage(map.index, map.channel || parentChannel, false, nodeTargets)
+            recordPage(map.index, map.channel || parentChannel, map.status === 'hidden', nodeTargets, navOnly)
           }
           continue
         }
         const kv = /^([a-zA-Z0-9_-]+):\s*(.*)$/.exec(rest)
         if (!kv) {
           const slug = unquoteYamlScalar(rest)
-          if (slug) recordPage(slug, parentChannel, false, parentTargets)
+          if (slug) recordPage(slug, parentChannel, false, parentTargets, false)
           continue
         }
         const [, key, valRaw] = kv
         const val = unquoteYamlScalar(valRaw)
-        if (key === 'group') {
-          stack.push({ kind: 'group', indent, channel: parentChannel, targets: parentTargets, index: null })
-        } else if (key === 'page') {
-          stack.push({ kind: 'page', indent, channel: parentChannel, targets: parentTargets, page: val, hidden: false })
-        } else if (key === 'link' || key === 'label') {
-          stack.push({ kind: 'link', indent, channel: parentChannel, targets: parentTargets })
-        } else {
-          stack.push({ kind: 'other', indent, channel: parentChannel, targets: parentTargets })
+        const frame = {
+          kind: key === 'group' ? 'group' : key === 'page' ? 'page' : (key === 'link' || key === 'label') ? 'link' : 'other',
+          indent,
+          channel: parentChannel,
+          parentTargets,
+          ownTargets: null,
+          targets: new Set(parentTargets),
+          page: key === 'page' ? val : null,
+          index: null,
+          indexRecorded: false,
+          hidden: false,
+          navOnly: false,
+          collectingTargets: false,
+          targetsKeyIndent: null,
         }
+        if (key === 'channel' && val) {
+          check(validTocChannels.has(val), 'INVALID_MASTER_TOC_YAML')
+          frame.channel = val
+        } else if (key === 'targets') {
+          if (valRaw.trim()) {
+            frame.ownTargets = parseTargetsList(valRaw)
+            frame.targets = intersectTargetSets(parentTargets, frame.ownTargets)
+          } else {
+            frame.collectingTargets = true
+            frame.ownTargets = new Set()
+            frame.targetsKeyIndent = indent + 2
+          }
+        } else if (key === 'status' && val === 'hidden') {
+          frame.hidden = true
+        } else if (key === 'nav_only' && val === 'true') {
+          frame.navOnly = true
+        }
+        stack.push(frame)
         continue
       }
 
@@ -775,13 +975,24 @@ export function parseMasterTocPages(filesByName) {
       if (!kv) continue
       const [, key, valRaw] = kv
       const val = unquoteYamlScalar(valRaw)
-      if (key === 'channel' && val) {
+      if (key === 'pages') {
+        flushGroupIndexIfPending(current)
+      } else if (key === 'channel' && val) {
         check(validTocChannels.has(val), 'INVALID_MASTER_TOC_YAML')
         current.channel = val
-      } else if (key === 'targets' && valRaw.trim()) {
-        current.targets = parseTargetsList(valRaw.trim(), current.targets)
+      } else if (key === 'targets') {
+        if (valRaw.trim()) {
+          current.ownTargets = parseTargetsList(valRaw)
+          current.targets = intersectTargetSets(current.parentTargets, current.ownTargets)
+        } else {
+          current.collectingTargets = true
+          current.ownTargets = new Set()
+          current.targetsKeyIndent = indent
+        }
       } else if (key === 'status') {
         if (val === 'hidden') current.hidden = true
+      } else if (key === 'nav_only') {
+        if (val === 'true') current.navOnly = true
       } else if (key === 'page' && val) {
         current.kind = 'page'
         current.page = val
@@ -790,6 +1001,26 @@ export function parseMasterTocPages(filesByName) {
       }
     }
     while (stack.length > 0) flushFrame(stack.pop())
+  }
+
+  const pages = new Map()
+  for (const [page, mounts] of mountsByPage) {
+    const active = mounts.filter(m => !m.hidden)
+    if (active.length === 0) {
+      pages.set(page, { channel: mounts[0]?.channel ?? 'current', hidden: true })
+      continue
+    }
+    const hasCurrent = active.some(m => m.channel === 'current')
+    const hasNext = active.some(m => m.channel === 'next')
+    const hasRetire = active.some(m => m.channel === 'retire-in-next')
+    const hasNonNavOnlyRetire = active.some(m => m.channel === 'retire-in-next' && !m.navOnly)
+    let channel = 'current'
+    if (hasNext && !hasCurrent && !hasRetire) {
+      channel = 'next'
+    } else if (hasNonNavOnlyRetire && !hasCurrent && !hasNext) {
+      channel = 'retire-in-next'
+    }
+    pages.set(page, { channel, hidden: false })
   }
   return pages
 }
@@ -954,6 +1185,9 @@ export async function findRetiredOpenPulls({ token, read = githubReader(token), 
     ...(Array.isArray(snapshot?.retired_shared_pages)
       ? snapshot.retired_shared_pages.filter(id => typeof id === 'string' && pageIdPattern.test(id))
       : []),
+    ...(Array.isArray(publicationManifest?.retired_shared_pages)
+      ? publicationManifest.retired_shared_pages.filter(id => typeof id === 'string' && pageIdPattern.test(id))
+      : []),
     ...(Array.isArray(publicationManifest?.retired_pages)
       ? publicationManifest.retired_pages
           .map(entry => (entry && typeof entry === 'object' ? entry.page : null))
@@ -1017,7 +1251,17 @@ export async function findRetiredOpenPulls({ token, read = githubReader(token), 
   for (const pageId of [...referencedPageIds].sort()) {
     if (controlPlaneSource === 'git-toc') {
       const tocEntry = tocPages.get(pageId)
-      if (tocEntry && !tocEntry.hidden) {
+      if (tocEntry) {
+        if (tocEntry.hidden) {
+          pages.push({
+            pageId,
+            lifecycle: {
+              state: 'unknown',
+              reasons: ['NO_RECORD_NOT_DELETION'],
+            },
+          })
+          continue
+        }
         if (tocEntry.channel === 'retire-in-next') {
           pages.push({
             pageId,
@@ -1045,7 +1289,7 @@ export async function findRetiredOpenPulls({ token, read = githubReader(token), 
         }
       }
       const receiptBlob = await readDevTreeBlob(read, dev, `generated/en/manifests/shared-pages/guides/${pageId}.json`, 4 * 1024 * 1024, true)
-      if (retiredSharedSet.has(pageId) && !activePageSet.has(pageId) && receiptBlob === null) {
+      if (retiredSharedSet.has(pageId) && receiptBlob === null) {
         pages.push({
           pageId,
           lifecycle: {

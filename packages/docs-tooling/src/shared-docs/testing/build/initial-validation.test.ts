@@ -189,6 +189,13 @@ it('[git-toc] allows same-PR page.yaml + toc/en/guides onboarding without guides
   git(f.dev, 'add', '.'); git(f.dev, 'commit', '-qm', 'add dev receipt')
   f.devSha = git(f.dev, 'rev-parse', 'HEAD')
   expect(() => prepareInitialValidation({...f, out: f.out + '-receipt'})).toThrow(/existing or partially/)
+
+  // Still rejects when the slug already exists on dev at a DIFFERENT path (P1-3)
+  unlinkSync(join(f.dev, 'generated/en/manifests/shared-pages/guides/new-page.json'))
+  put(f.dev, 'content/en/guides/tutorials/legacy-dir/new-page.mdx', '---\nslug: /new-page\nsidebar_label: New Page\nsidebar_position: 1\n---\n')
+  git(f.dev, 'add', '-A'); git(f.dev, 'commit', '-qm', 'add existing dev page at different path')
+  f.devSha = git(f.dev, 'rev-parse', 'HEAD')
+  expect(() => prepareInitialValidation({...f, out: f.out + '-other-path'})).toThrow(/existing or partially/)
 })
 
 it('[git-toc] fabricates in-flight path relocations using head:toc/en/guides without guides-uat-last-success.json', () => {

@@ -142,6 +142,10 @@ test('drops unrelated credentials and executable configuration from the collecto
     assert.equal(Object.hasOwn(child, key), false)
   }
   assert.throws(() => collectorEnvironment({...validEnv, GH_TOKEN: 'bad\nvalue'}), /BATCH_PREPARE_TOKEN/)
+  assert.equal(Object.hasOwn(child, 'GUIDES_TOC_SOURCE'), false)
+  assert.equal(collectorEnvironment({...validEnv, GH_TOKEN: 'tok', GUIDES_TOC_SOURCE: 'git'}).GUIDES_TOC_SOURCE, 'git')
+  assert.equal(collectorEnvironment({...validEnv, GH_TOKEN: 'tok', GUIDES_TOC_SOURCE: 'feishu'}).GUIDES_TOC_SOURCE, 'feishu')
+  assert.throws(() => collectorEnvironment({...validEnv, GH_TOKEN: 'tok', GUIDES_TOC_SOURCE: 'invalid'}), /BATCH_PREPARE_CONTEXT/)
 })
 
 test('retains only the positively bound handoff and exposes only counts', t => {

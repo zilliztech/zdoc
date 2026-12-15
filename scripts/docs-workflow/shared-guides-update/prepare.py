@@ -275,10 +275,23 @@ def setup(root, tool, pins, fetch):
         "subjects": [subject], "existing": None, "lifecycle": {"runId": fetch["id"], "archive": None}})
 
 
+def _guides_toc_source_env(environ=None):
+    source = os.environ if environ is None else environ
+    raw = source.get("GUIDES_TOC_SOURCE")
+    if raw is None:
+        return {}
+    normalized = str(raw).strip()
+    if not normalized:
+        return {}
+    if normalized not in ("git", "feishu"):
+        raise RuntimeError("INVALID_GUIDES_TOC_SOURCE")
+    return {"GUIDES_TOC_SOURCE": normalized}
+
+
 def run_b2(root, tool, node, phase, extra=(), page_id=PAGE):
     proc = subprocess.run([node, "scripts/docs-tooling.js", "shared-docs", "update-" + phase,
                            "--request", str(root / "request.json"), "--out", str(root / phase), *extra],
-                          cwd=tool, env={**CLEAN, "GH_TOKEN": os.environ["GH_TOKEN"]},
+                          cwd=tool, env={**CLEAN, **_guides_toc_source_env(), "GH_TOKEN": os.environ["GH_TOKEN"]},
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=35 * 60)
     path = root / phase / "result.json"
     if proc.returncode:
@@ -1362,7 +1375,7 @@ def _batch_non_consumable_repo_path(path):
                         'replace-paths.sh', 'version.json'))
 
 
-def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_next_history=None, collateral_errors=None, source_traces=None, historical_rules=None):
+def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_next_history=None, collateral_errors=None, source_traces=None, historical_rules=None, namespace_sources=None):
     batch_exact(retained, 'pageId requestSha256 requestBytes responseSha256 responseBytes materialRef materialDigest')
     header = reader.blob(retained['materialRef'], parse=True)
     fields = 'kind base pageId configRef lockRef targets current oldNext rawMaterialRefs inventoryRefs historyRef renderedManualRefs imagesRef projectionRef diagnosticsRef'
@@ -1402,6 +1415,8 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
     batch_exact(namespace, 'commit activeRef snapshotRef outputs' + ns_opt)
     if ns_opt:
         require(namespace['controlPlaneSource'] in ('git-toc', 'feishu-snapshot'), 'BATCH_NAMESPACE_INVALID')
+    if namespace_sources is not None:
+        namespace_sources[header['pageId']] = namespace.get('controlPlaneSource')
     require(namespace['commit'] == base['pins']['dev'], 'BATCH_NAMESPACE_INVALID')
     reader.blob(namespace['activeRef'])
     reader.blob(namespace['snapshotRef'])
@@ -2277,17 +2292,37 @@ def _batch_verify_adoption_boundary(reader, headers, members):
                                 'BATCH_COLLATERAL_ADOPTION_UNPROVEN')
 
 
-def _batch_verify_receipt_navigation(nav, row):
-    if row.get('controlPlaneSource') == 'git-toc':
+_TOC_TABLE_ID_RE = re.compile(r'^toctbl[0-9a-f]{18}$')
+_ALNUM_ID_RE = re.compile(r'^[A-Za-z0-9]{1,64}$')
+
+
+def _toc_record_id_en(page_id):
+    return 'toc' + sha256(f'guides-record:en:{page_id}'.encode('utf-8'))[:24]
+
+
+def _batch_verify_receipt_navigation(nav, row, batch_control_plane='feishu-snapshot'):
+    row_source = row.get('controlPlaneSource') or 'feishu-snapshot'
+    require(row_source == batch_control_plane, 'BATCH_ROW_BINDING_INVALID')
+    if batch_control_plane == 'git-toc':
+        require(row.get('controlPlaneSource') == 'git-toc', 'BATCH_ROW_BINDING_INVALID')
+        require(isinstance(row.get('tableId'), str) and bool(_TOC_TABLE_ID_RE.fullmatch(row['tableId']))
+                and isinstance(row.get('recordId'), str) and bool(_ALNUM_ID_RE.fullmatch(row['recordId'])),
+                'BATCH_RECEIPT_INVALID')
         owners = [
             n for n in nav
             if n.get('slug') == row['pageId']
             and n.get('shared_page') == {'group': 'guides', 'page': row['pageId']}
         ]
         require(len(owners) == 1, 'BATCH_RECEIPT_INVALID')
+        owner = owners[0]
+        require(isinstance(owner.get('record_id'), str) and bool(_ALNUM_ID_RE.fullmatch(owner['record_id']))
+                and isinstance(owner.get('table_id'), str) and bool(_ALNUM_ID_RE.fullmatch(owner['table_id'])),
+                'BATCH_RECEIPT_INVALID')
         if row['outcomeKind'] == 'success':
-            require(owners[0].get('record_id') == row['recordId'] and owners[0].get('table_id') == row['tableId'], 'BATCH_RECEIPT_INVALID')
-        return owners[0]
+            require(owner['record_id'] == row['recordId'] and owner['table_id'] == row['tableId'], 'BATCH_RECEIPT_INVALID')
+        else:
+            require(owner['record_id'] == row['recordId'] or row['recordId'] == _toc_record_id_en(row['pageId']), 'BATCH_RECEIPT_INVALID')
+        return owner
     owners = [n for n in nav if n.get('record_id') == row['recordId']]
     require(len(owners) == 1 and owners[0]['table_id'] == row['tableId'] and owners[0]['slug'] == row['pageId']
             and owners[0]['shared_page'] == {'group': 'guides', 'page': row['pageId']}, 'BATCH_RECEIPT_INVALID')
@@ -2329,6 +2364,7 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
     all_ids = [p['pageId'] for p in materials['pages']]
     require(all_ids == sorted([p['pageId'] for p in report['pages']], key=lambda s: s.encode()), 'BATCH_REGISTRY_INVALID')
     headers, partial, collateral_pages, traces = {}, {}, set(), {}
+    namespace_sources = {}
     historical_rules = _batch_load_historical_rules()
     for retained in materials['pages']:
         page_id = retained['pageId']
@@ -2339,7 +2375,7 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
         header, registry = _batch_material(reader, retained, base, collateral_history=deferred,
                                            pre_old_next_history=pre_old_next,
                                            collateral_errors=collateral, source_traces=traces[page_id],
-                                           historical_rules=historical_rules)
+                                           historical_rules=historical_rules, namespace_sources=namespace_sources)
         if deferred:
             partial[page_id] = deferred
         elif pre_old_next:
@@ -2411,6 +2447,10 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
     receipts = batch_exact(control['receiptsRoot'], 'base scopeDigest qualifierRawSha256 pages' + receipts_opt)
     if receipts_opt:
         require(receipts['controlPlaneSource'] in ('git-toc', 'feishu-snapshot'), 'BATCH_RECEIPTS_BINDING_INVALID')
+    expected_control_plane_field = receipts.get('controlPlaneSource')
+    batch_control_plane = expected_control_plane_field or 'feishu-snapshot'
+    unique_ns_fields = set(namespace_sources.values())
+    require(len(unique_ns_fields) == 1 and next(iter(unique_ns_fields)) == expected_control_plane_field, 'BATCH_NAMESPACE_INVALID')
     require(receipts['base'] == base and receipts['scopeDigest'] == control['scopeDigest'] and receipts['qualifierRawSha256'] == control['qualifierRef']['sha256']
             and [p['pageId'] for p in receipts['pages']] == members, 'BATCH_RECEIPTS_BINDING_INVALID')
     index = reader.object(control['indexRef'], 'kind base run discoveryRef discoveryDigest scopeDigest closureRef groupSha256 materialRoot materialDigest qualifierRef qualifierDigest method receiptsRoot pages obligationsRef writeEligible operations')
@@ -2425,6 +2465,7 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
         batch_exact(row, 'pageId materialDigest configuredTargets current oldNext target observedTrackHead runId attempt method recordId tableId sourceJobId baseline resultSha sampledDev outcomeKind receiptPath receiptOid receiptBytes receiptSha256 outputTuples bundleSha256 publicationSnapshotSha256 publishedOutputsSha256 classification' + row_opt)
         if row_opt:
             require(row['controlPlaneSource'] in ('git-toc', 'feishu-snapshot'), 'BATCH_ROW_BINDING_INVALID')
+        require(row.get('controlPlaneSource') == expected_control_plane_field, 'BATCH_ROW_BINDING_INVALID')
         header = headers[row['pageId']]
         require(row['materialDigest'] == scope['pages'][number]['materialSha256'] == batch_digest('material', header)
                 and row['current'] == header['current'] and row['oldNext'] == header['oldNext'] and row['configuredTargets'] == header['targets']
@@ -2447,7 +2488,7 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
             require(receipt['inputs']['tools']['zdoc'] == receipt['inputs']['zdoc']['commit'] == run['head']
                     and receipt['inputs']['dev']['commit'] == row['baseline'], 'BATCH_RECEIPT_INVALID')
         nav = receipt['inputs']['fetch']['navigation']['navigationRecords']
-        _batch_verify_receipt_navigation(nav, row)
+        _batch_verify_receipt_navigation(nav, row, batch_control_plane)
         batch_sorted(row['outputTuples'], lambda o: o['manual'] + ':' + o['path'])
         require(len(row['outputTuples']) == len(row['configuredTargets']) == len(retained['outputs']), 'BATCH_OUTPUT_INVALID')
         render_targets = receipt['inputs']['fetch']['render_targets']['targets']

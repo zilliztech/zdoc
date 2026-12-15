@@ -31,7 +31,7 @@ import type {
   TocSite,
   TocTreeDocument,
 } from '../core/types.ts'
-import { hasInlineChannelDirectives, validateToc } from '../core/validate.ts'
+import { hasInlineChannelDirectives } from '../core/validate.ts'
 import {
   assertNoSymlinkedComponents,
   formatSidebarJsModule,
@@ -41,6 +41,7 @@ import {
 import {
   assertMountedPagesResolvable,
   assertTreeSectionCompleteness,
+  assertValidTocControlPlane,
   buildRecordIdOverrides,
   buildTocGuidesControlPlaneFromBlobs as buildTocGuidesControlPlaneFromBlobsBase,
   buildTocTreeFromYamlBlobs,
@@ -70,24 +71,12 @@ export {
   type LoadedTocGuidesControlPlane,
 }
 
-function assertValidTocControlPlane(
-  tree: TocTreeDocument,
-  inventory: TocPageInventory,
-  checkOrphans: boolean,
-): void {
-  const validation = validateToc({ tree, inventory, checkOrphans })
-  if (validation.errors.length > 0) {
-    throw formatDiagnosticsError(`TOC validation failed for site "${tree.site}"`, validation.errors)
-  }
-}
-
 export function buildTocGuidesControlPlaneFromBlobs(
   options: BuildTocGuidesControlPlaneFromBlobsOptions,
 ): LoadedTocGuidesControlPlane {
   return buildTocGuidesControlPlaneFromBlobsBase({
     extractAnchors: collectPageAnchors,
     detectInlineChannelDirectives: hasInlineChannelDirectives,
-    validateControlPlane: assertValidTocControlPlane,
     ...options,
   })
 }
@@ -825,17 +814,38 @@ function isGitRepoWithCommit(directory: string, sha: string): boolean {
 
 function readPreviousRetiredSharedPages(baselineRoot: string, site: TocSite): string[] {
   if (site !== 'en') return []
-  const prevPath = join(resolve(baselineRoot), 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')
-  if (!existsSync(prevPath)) return []
-  const stat = lstatSync(prevPath)
-  if (stat.isSymbolicLink() || !stat.isFile()) return []
-  try {
-    const parsed = JSON.parse(readFileSync(prevPath, 'utf8')) as { retired_shared_pages?: unknown }
-    if (!Array.isArray(parsed.retired_shared_pages)) return []
-    return parsed.retired_shared_pages.filter((entry): entry is string => typeof entry === 'string' && entry.length > 0)
-  } catch {
-    return []
+  const retired = new Set<string>()
+  const readRegularJson = (rel: string): Record<string, unknown> | null => {
+    const filePath = join(resolve(baselineRoot), rel)
+    if (!existsSync(filePath)) return null
+    const stat = lstatSync(filePath)
+    if (stat.isSymbolicLink() || !stat.isFile()) return null
+    try {
+      const parsed = JSON.parse(readFileSync(filePath, 'utf8'))
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : null
+    } catch {
+      return null
+    }
   }
+  const prevSnapshot = readRegularJson('packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')
+  if (Array.isArray(prevSnapshot?.retired_shared_pages)) {
+    for (const entry of prevSnapshot.retired_shared_pages) {
+      if (typeof entry === 'string' && entry.length > 0) retired.add(entry)
+    }
+  }
+  const prevPub = readRegularJson('generated/en/manifests/shared-pages/guides/_publication.json')
+  if (Array.isArray(prevPub?.retired_shared_pages)) {
+    for (const entry of prevPub.retired_shared_pages) {
+      if (typeof entry === 'string' && entry.length > 0) retired.add(entry)
+    }
+  }
+  if (Array.isArray(prevPub?.retired_pages)) {
+    for (const entry of prevPub.retired_pages) {
+      const page = entry && typeof entry === 'object' ? (entry as { page?: unknown }).page : undefined
+      if (typeof page === 'string' && page.length > 0) retired.add(page)
+    }
+  }
+  return [...retired].sort(compareCodePoints)
 }
 
 export async function synthesizeFetchInputs(

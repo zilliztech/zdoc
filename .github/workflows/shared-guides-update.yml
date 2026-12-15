@@ -161,6 +161,7 @@ jobs:
         name: Verify published evidence and prepare the single-page candidate
         env:
           GH_TOKEN: ${{ github.token }}
+          GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}
           DISCOVERY_JSON: ${{ needs.discover.outputs.observation }}
           PILOT_PAGE: ${{ inputs.page }}
           PILOT_SOURCE_SHA: ${{ inputs.source_sha }}

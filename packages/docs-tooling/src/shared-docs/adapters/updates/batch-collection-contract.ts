@@ -132,7 +132,9 @@ export type BatchRetiredPage = z.infer<typeof BatchRetiredPageSchema>
 export const BatchQualificationSchema = z.strictObject({kind: z.literal('guides-batch-qualification-v1'), base: BatchBaseSchema,
   run: BatchRunSchema, scopeDigest: DigestSchema, method: BatchMethodSchema, sourceArtifact: BatchArtifactSchema,
   publicationArtifact: BatchArtifactSchema.refine(a => a.bytes <= 1024 * 1024), selectionArtifact: BatchSelectionArtifactSchema.optional(), scanStartMs: BatchCountSchema,
-  rows: z.array(BatchQualificationRowSchema).min(1).refine(v => ordered(v, r => r.pageId)),
+  rows: z.array(BatchQualificationRowSchema).min(1)
+    .refine(v => ordered(v, r => r.pageId))
+    .refine(v => new Set(v.map(r => r.controlPlaneSource ?? 'feishu-snapshot')).size === 1 && new Set(v.map(r => r.controlPlaneSource)).size === 1),
   retiredPages: z.array(BatchRetiredPageSchema).refine(v => ordered(v, r => r.pageId)).optional()})
 export type BatchQualification = z.infer<typeof BatchQualificationSchema>
 export const BatchReceiptsRootSchema = z.strictObject({base: BatchBaseSchema, scopeDigest: DigestSchema, qualifierRawSha256: DigestSchema,

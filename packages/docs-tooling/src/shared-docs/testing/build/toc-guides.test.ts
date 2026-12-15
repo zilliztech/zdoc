@@ -167,6 +167,32 @@ describe('createGuidesControlPlaneAdapter & shared-docs build in git-toc mode', 
     expect(code).toBe(0)
     expect(output).toContain('RETIRE_DIR_LEFTOVER')
     expect(output).toContain('retired-leftover')
+
+    // Multi-round Fetch persistence: Round N+1 clears single-round retired_pages but retains cumulative retired_shared_pages
+    put(dev, 'generated/en/manifests/shared-pages/guides/_publication.json', JSON.stringify({
+      schema_version: 1,
+      retired_shared_pages: ['retired-leftover'],
+    }))
+    let round2Output = ''
+    const round2Code = await runBuild(
+      { sharedDocs: join(repo, 'shared-docs/guides'), repo: upstream, dev, out: join(root, 'out-round2') },
+      chunk => { round2Output += chunk },
+      { repositoryRoot: repo },
+    )
+    expect(round2Code).toBe(0)
+    expect(round2Output).toContain('RETIRE_DIR_LEFTOVER')
+    expect(round2Output).toContain('retired-leftover')
+
+    // Malformed toc/en/guides/ must NOT be swallowed during RETIRE_DIR_LEFTOVER check (P1-2)
+    put(repo, 'toc/en/guides/get-started.yaml', 'pages:\n  - alpha-page\n  - alpha-page\n')
+    let malformedOutput = ''
+    const malformedCode = await runBuild(
+      { sharedDocs: join(repo, 'shared-docs/guides'), repo: upstream, dev, out: join(root, 'out-bad-toc') },
+      chunk => { malformedOutput += chunk },
+      { repositoryRoot: repo },
+    )
+    expect(malformedCode).toBe(1)
+    expect(malformedOutput).toContain('TOC_DUPLICATE_SLUG')
   })
 
   it('fails closed with CONFIG_PATH_UNKNOWN when a page is absent from toc/en/guides in git-toc mode', async () => {

@@ -586,6 +586,7 @@ export async function runBuild(options: BuildOptions, write: (text: string) => v
       const pubJson = await readOptionalJson(`generated/en/manifests/shared-pages/${group.name}/_publication.json`)
       const retiredNames = [
         ...(Array.isArray(snapshotJson?.retired_shared_pages) ? snapshotJson.retired_shared_pages : []),
+        ...(Array.isArray(pubJson?.retired_shared_pages) ? pubJson.retired_shared_pages : []),
         ...(Array.isArray(pubJson?.retired_pages) ? pubJson.retired_pages.map((entry: any) => entry?.page) : []),
       ].filter((value): value is string => typeof value === 'string' && value.length > 0)
       if (retiredNames.length) {
@@ -596,7 +597,17 @@ export async function runBuild(options: BuildOptions, write: (text: string) => v
               .filter(record => record.placement_type === 'canonical')
               .map(record => record.slug),
           )
-        } catch {
+        } catch (error) {
+          const errno = error as NodeJS.ErrnoException
+          const message = error instanceof Error ? error.message : String(error)
+          const isMissingFeishuSnapshot =
+            (errno?.code === 'ENOENT' || /ENOENT/i.test(message)) &&
+            /guides-uat-last-success\.json/i.test(message)
+          if (!isMissingFeishuSnapshot) {
+            write(`Build failed while loading Guides control plane: ${message}\n`)
+            await reader.dispose()
+            return 1
+          }
           knownGuidesSlugs = new Set()
         }
       }

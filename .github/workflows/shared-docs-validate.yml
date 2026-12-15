@@ -155,6 +155,7 @@ jobs:
             /content/en/guides/
             /content/en/byoc/
             /packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json
+            /generated/en/manifests/shared-pages/guides/
             /content/en/reference/
 
       - name: Prepare validation metadata for initial pages
@@ -166,12 +167,14 @@ jobs:
           DEV_SHA: ${{ steps.dev.outputs.sha }}
           DEV_SNAPSHOT: .shared-docs-dev
           VALIDATION_FIXTURE: ${{ runner.temp }}/shared-docs-initial-validation
+          GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}
         run: node packages/docs-tooling/src/shared-docs/adapters/initial-validation.cjs
 
       - name: Generate all shared pages
         if: steps.changes.outputs.changed == 'true'
         env:
           VALIDATION_DEV: ${{ steps.initial.outputs.dev }}
+          GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}
         run: |
           set -euo pipefail
           status=0

@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url'
 import {canonicalBytes} from '../../core/updates/canonical'
 import {immutable} from '../../core/updates/types'
 import {createPageBlobRetainer, writeOwnedBlob, initializeEvidence, type EvidenceStore} from './evidence'
-import {BatchRenderRequestSchema, BatchShardManifestSchema, batchDigest, batchRef, batchSha256, batchSorted, decodeBatchBlob, isIsolatedBatchCandidateOrigin, validateBatchMaterial, validateBatchWire,
+import {BatchConfigSchema, BatchNamespaceSchema, BatchRenderRequestSchema, BatchShardManifestSchema, batchDigest, batchRef, batchSha256, batchSorted, decodeBatchBlob, isIsolatedBatchCandidateOrigin, validateBatchMaterial, validateBatchWire,
   type BatchRenderRequest, type BatchBase, type BatchOrigin, type RetainedPage, type BatchBlobRef, type BatchShardManifest, type PortableToolsetSections} from './batch-collection-contract'
 import {captureTrustedToolset, describeTrustedToolset, prepareTrustedLauncher, takeMeasuredBatchContent, batchContentLauncher, type BatchMeasuredChild,
   type TrustedToolsetCapture} from './toolset'
@@ -356,8 +356,10 @@ function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnTyp
     return value
   }) as Record<string, any>
   if (snapshot.schema_version !== 3 || snapshot.build_env !== 'uat' || snapshot.manual !== 'guides' || snapshot.source_branch !== 'dev' || !Array.isArray(snapshot.records) || !Array.isArray(snapshot.targets_built)) invalid()
-  const isGitTocNamespace = namespace.controlPlaneSource === 'git-toc' || snapshot.control_plane_source === 'git-toc'
-  if (isGitTocNamespace && (snapshot.control_plane_source !== 'git-toc' || snapshot.base_app_token !== tocBaseAppToken('en'))) invalid()
+  const namespaceIsGitToc = namespace.controlPlaneSource === 'git-toc'
+  const snapshotIsGitToc = snapshot.control_plane_source === 'git-toc'
+  if (namespaceIsGitToc !== snapshotIsGitToc) invalid()
+  if (namespaceIsGitToc && snapshot.base_app_token !== tocBaseAppToken('en')) invalid()
   const ids = new Set<string>(), records: Record<string, any>[] = []
   const outputOwners = new Map<string, Set<string>>()
   for (const record of snapshot.records) {
@@ -1622,6 +1624,10 @@ async function executeQualification(operation: QualificationOperation, publish: 
   const dev = await BatchGitStore.open(sealed.devRepository, batchBudget()); check()
   const receipts = []
   const outputPaths = new Set<string>()
+  const normalizedRowSources = new Set(q.rows.map(row => row.controlPlaneSource ?? 'feishu-snapshot'))
+  const exactRowSources = new Set(q.rows.map(row => row.controlPlaneSource))
+  if (normalizedRowSources.size !== 1 || exactRowSources.size !== 1) invalid()
+  const batchControlPlaneSource = [...normalizedRowSources][0]
   for (const [i, row] of q.rows.entries()) {
     if (row.pageId !== scope.pages[i].pageId || row.materialDigest !== scope.pages[i].materialSha256 || !same(row.method, q.method) ||
       row.runId !== scope.run.id || row.attempt !== 1 || row.sampledDev !== scope.base.pins.dev || row.target !== scope.base.pins.source || row.observedTrackHead !== scope.base.pins.source) invalid()
@@ -1629,6 +1635,10 @@ async function executeQualification(operation: QualificationOperation, publish: 
     if (!original || original.materialDigest !== row.materialDigest) invalid()
     const header = parseBatchCanonical(await store.readBlob(original.materialRef), BatchPageMaterialHeaderSchema); check()
     if (batchDigest('material', header) !== row.materialDigest || !same(header.base, scope.base) || header.current !== row.current || header.oldNext !== row.oldNext || !same(header.targets, row.configuredTargets)) invalid()
+    const pageConfig = parseBatchCanonical(await store.readBlob(header.configRef), BatchConfigSchema); check()
+    const pageNamespace = parseBatchCanonical(await store.readBlob(pageConfig.namespaceRef), BatchNamespaceSchema); check()
+    if ((pageNamespace.controlPlaneSource ?? 'feishu-snapshot') !== batchControlPlaneSource ||
+      pageNamespace.controlPlaneSource !== row.controlPlaneSource) invalid()
     const outputs = []
     const receipt = await dev.file(row.sampledDev, row.receiptPath); check()
     if (receipt.oid !== row.receiptOid || receipt.bytes.length !== row.receiptBytes || batchSha256(receipt.bytes) !== row.receiptSha256) invalid()
@@ -1651,11 +1661,8 @@ async function executeQualification(operation: QualificationOperation, publish: 
     receipts.push({pageId: row.pageId, recordId: row.recordId, receiptPath: row.receiptPath, receiptRef, outputs})
   }
   await dev.verify(); check()
-  const rowControlPlaneSources = new Set(q.rows.map(row => row.controlPlaneSource).filter((v): v is 'git-toc' | 'feishu-snapshot' => v !== undefined))
-  if (rowControlPlaneSources.size > 1) invalid()
-  const receiptsControlPlaneSource = rowControlPlaneSources.size === 1 ? [...rowControlPlaneSources][0] : undefined
   const receiptsRoot = BatchReceiptsRootSchema.parse({base: scope.base, scopeDigest, qualifierRawSha256: qualifierRef.sha256,
-    ...(receiptsControlPlaneSource === 'git-toc' ? {controlPlaneSource: 'git-toc' as const} : {}), pages: receipts})
+    ...(batchControlPlaneSource === 'git-toc' ? {controlPlaneSource: 'git-toc' as const} : {}), pages: receipts})
   const closure = parseBatchCanonical(await store.readBlob(scope.closureRef), BatchClosureSchema); check()
   if (batchDigest('closure', closure) !== scope.groupSha256 || !same(closure.memberIds, scope.pages.map(p => p.pageId))) invalid()
   const dispositions = parseBatchCanonical(await store.readBlob(closure.dispositionsRef), BatchDispositionsSchema); check()

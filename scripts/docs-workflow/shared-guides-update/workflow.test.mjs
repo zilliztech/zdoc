@@ -63,6 +63,7 @@ test('only the writer can mutate and batch creation consumes a prior accepted re
   assert.equal(shard.steps.find(s => s.id === 'upload').name, 'Upload batch shard artifact')
   assert.equal(shard.steps.find(s => s.id === 'upload').with.path, '${{ steps.shard.outputs.shard_path }}')
   assert.equal(prepare['runs-on'], 'macos-15')
+  assert.equal(prepare.steps.find(s => s.id === 'prepare').env.GUIDES_TOC_SOURCE, "${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}")
   assert.equal(prepare.steps.find(s => s.id === 'report').with.path, '${{ steps.prepare.outputs.report_evidence }}')
   assert.equal(prepare.steps.find(s => s.id === 'upload').with.path, '${{ steps.prepare.outputs.evidence }}')
   assert.equal(prepare.outputs.artifact_id, '${{ steps.upload.outputs.artifact-id }}')
@@ -216,7 +217,7 @@ test('manual-only target Check registration pins approved identities and origina
       producer,
       414826845,
       '.github/workflows/shared-guides-update.yml',
-      'dfaab313ad932cc491bfd756fdf2f20c7cd8f48979d953d6886e922941825ff6'
+      'd50a4b8fecad79601af8825d695e253666b9de6c630d235fa51140d63fb2966b'
     ],
     [
       validator,

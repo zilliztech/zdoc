@@ -1215,7 +1215,10 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
     const facts = await retainedMetadata(api, scope.run.id), {run} = facts
     if (!isBatchFetchRun(run) || run.id !== scope.run.id || run.head_sha !== scope.run.head) throw Error('BATCH_RUN_BINDING_INVALID')
     const stage = immutable(await acquireLifecycleStage(api, facts, directory, ['Ac7xbs2k1ad7bjsCXr0ccHe9nMh', tocBaseAppToken('en')]))
-    const isGitTocStage = stage.snapshot.control_plane_source === 'git-toc' || stage.snapshot.base_app_token === tocBaseAppToken('en')
+    const hasGitTocSource = stage.snapshot.control_plane_source === 'git-toc'
+    const hasGitTocToken = stage.snapshot.base_app_token === tocBaseAppToken('en')
+    if (hasGitTocSource !== hasGitTocToken) throw Error('BASE_SCAN_PRODUCER_UNPROVEN')
+    const isGitTocStage = hasGitTocSource
     const common = await acquireReviewedCommon(api, facts, pins.dev, stage), trusted = await context.facts()
     const scan = stepWindow(successfulJob(facts.jobs, 'produce_guides_sources / fetch', run), 'Fetch shared guides sources')
     if (!scan) throw Error('BASE_SCAN_ATTEMPT_UNPROVEN')

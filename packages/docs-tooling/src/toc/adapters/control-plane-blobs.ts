@@ -10,6 +10,7 @@ import {
   type TocGuidesControlPlaneView,
 } from '../core/control-plane.ts'
 import { parseTocIndexYaml, parseTocSectionYaml } from '../core/schema.ts'
+import { hasInlineChannelDirectivesLite, validateToc } from '../core/validate-toc.ts'
 import type {
   TocDiagnostic,
   TocManual,
@@ -312,7 +313,6 @@ export interface BuildTocGuidesControlPlaneFromBlobsOptions {
   readonly checkOrphans?: boolean
   readonly extractAnchors?: (markdown: string) => ReadonlySet<string>
   readonly detectInlineChannelDirectives?: (markdown: string) => boolean
-  readonly validateControlPlane?: (tree: TocTreeDocument, inventory: TocPageInventory, checkOrphans: boolean) => void
 }
 
 export function buildTocTreeFromYamlBlobs(
@@ -384,6 +384,17 @@ export function buildTocTreeFromYamlBlobs(
   }
 }
 
+export function assertValidTocControlPlane(
+  tree: TocTreeDocument,
+  inventory: TocPageInventory,
+  checkOrphans: boolean,
+): void {
+  const validation = validateToc({ tree, inventory, checkOrphans })
+  if (validation.errors.length > 0) {
+    throw formatDiagnosticsError(`TOC validation failed for site "${tree.site}"`, validation.errors)
+  }
+}
+
 export function buildTocGuidesControlPlaneFromBlobs(
   options: BuildTocGuidesControlPlaneFromBlobsOptions,
 ): LoadedTocGuidesControlPlane {
@@ -398,8 +409,7 @@ export function buildTocGuidesControlPlaneFromBlobs(
     pageUrlOverrides = new Map<string, string>(),
     checkOrphans = true,
     extractAnchors,
-    detectInlineChannelDirectives,
-    validateControlPlane,
+    detectInlineChannelDirectives = hasInlineChannelDirectivesLite,
   } = options
 
   const { tree, tocTreeSha256 } = buildTocTreeFromYamlBlobs(site, tocYamlBlobs, 'blob input')
@@ -498,9 +508,7 @@ export function buildTocGuidesControlPlaneFromBlobs(
   }
 
   const inventory: TocPageInventory = { site, pages }
-  if (validateControlPlane) {
-    validateControlPlane(tree, inventory, checkOrphans)
-  }
+  assertValidTocControlPlane(tree, inventory, checkOrphans)
 
   const compiled = compileToc({ tree, inventory })
   const view = buildTocControlPlaneView({
