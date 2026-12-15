@@ -20,16 +20,18 @@ run-name: shared-docs-cloud-pages-refresh ${{ github.event_name == 'workflow_dis
 #     its head at once; a draft reported as "not staged" will not be re-proposed unless its
 #     source changes again. Closing the PR without merging is the retry path.
 #
-# Read-only lane: it writes only its own candidate branch through a PAT and never master or dev,
-# so it must not reacquire the production queue (`concurrency.group: docs-production-dev`).
+# Candidate lane: it writes only its own candidate branch through the built-in GITHUB_TOKEN and
+# never master or dev, so it must not reacquire the production queue
+# (`concurrency.group: docs-production-dev`).
 #
 # Credential isolation (decision D9): every analysis step — the configuration readers, the
-# clones, and the whole model stage — runs with `contents: read`, `persist-credentials: false`
-# and no write credential in its environment. Only `Deliver the refresh as a PR` sees a write
-# credential, and it is the built-in GITHUB_TOKEN (PR author github-actions[bot]) rather than a
-# PAT. A future SDK source repository that is private needs its own read-only credential on the
-# clone step; that credential must never carry write scopes, because one secret that can read
-# private source and push branches would collapse the "analysis cannot write" boundary.
+# clones, and the whole model stage — runs with `persist-credentials: false` and never
+# references a write credential. Only `Deliver the refresh as a PR` uses the built-in
+# GITHUB_TOKEN (PR author github-actions[bot]) to push the candidate branch, open the PR and
+# dispatch the validation chain. A future SDK source repository that is private needs its own
+# read-only credential on the clone step; that credential must never carry write scopes,
+# because one secret that can read private source and push branches would collapse the
+# "analysis cannot write" boundary.
 # Today's SDKs (`milvus-io/milvus-sdk-node`, `milvus-io/web-content`) are public and every clone
 # below is anonymous.
 
@@ -152,8 +154,11 @@ jobs:
       group: shared-docs-cloud-pages-lane-${{ matrix.group }}
       cancel-in-progress: false
     permissions:
-      contents: read
-      pull-requests: read
+      # Delivery (branch push, PR creation, validation dispatch) runs on the
+      # built-in GITHUB_TOKEN; every analysis step in this job only reads.
+      contents: write
+      pull-requests: write
+      actions: write
     env:
       GROUP: ${{ matrix.group }}
       BASE_REF: ${{ inputs.base_ref || 'master' }}

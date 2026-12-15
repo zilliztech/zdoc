@@ -3702,6 +3702,38 @@ test('shared-docs manual update lane policy rejects trigger, permission, discove
   } finally { fs.rmSync(directory, {recursive: true, force: true}) }
 })
 
+test('built-in-token Git writer jobs must hold the contents write ceiling', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'builtin-token-writer-policy-'))
+  try {
+    fs.cpSync('.github/workflows', directory, {recursive: true})
+    const refresh = fs.readFileSync('.github/workflows/shared-docs-cloud-pages-refresh.yml', 'utf8')
+    // The refresh lane delivers with the built-in GITHUB_TOKEN; a job-level read-only pin
+    // overrides the workflow ceiling and makes every delivery push fail with 403.
+    const pinnedReadOnly = refresh.replace(
+      '      contents: write\n      pull-requests: write\n      actions: write',
+      '      contents: read\n      pull-requests: read',
+    )
+    assert.notStrictEqual(pinnedReadOnly, refresh, 'the lane permission pin must be present to mutate')
+    fs.writeFileSync(path.join(directory, 'shared-docs-cloud-pages-refresh.yml'), pinnedReadOnly)
+    assert.ok(
+      validateWorkflowPolicies(directory).includes('shared-docs-cloud-pages-refresh.yml: Git writer job lane pushes with the built-in GITHUB_TOKEN but does not hold contents: write'),
+      'a lane pinned contents: read must fail the built-in-token writer check',
+    )
+    // An unpinned writer inherits the workflow ceiling, so dropping the ceiling there fails
+    // the check for the pushing job that relies on it.
+    const adopt = fs.readFileSync('.github/workflows/shared-docs-adopt-variant.yml', 'utf8')
+    const ceilingRead = adopt.replace('  contents: write\n  pull-requests: write\n  actions: write', '  contents: read\n  pull-requests: read')
+    assert.notStrictEqual(ceilingRead, adopt, 'the adoption workflow ceiling must be present to mutate')
+    fs.writeFileSync(path.join(directory, 'shared-docs-adopt-variant.yml'), ceilingRead)
+    assert.ok(
+      validateWorkflowPolicies(directory).includes('shared-docs-adopt-variant.yml: Git writer job adopt pushes with the built-in GITHUB_TOKEN but does not hold contents: write'),
+      'an unpinned writer under a read-only workflow ceiling must fail the check',
+    )
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
+
 test('the GA4 404 remediation Git writer inventory rejects renamed or extra pushing jobs', () => {
   const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'ga4-remediation-writer-policy-'))
   try {
