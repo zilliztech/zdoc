@@ -1153,6 +1153,83 @@ class AuthorityMethodTest(unittest.TestCase):
             (root / "units").symlink_to(root / "nonexistent-target")
             self.assertEqual(p.held_diagnostic_codes(root), ["B2_DIAGNOSTICS_UNAVAILABLE"])
 
+    def test_batch_git_toc_receipt_navigation_handles_success_and_cross_cutover_reused(self):
+        git_row = {
+            "pageId": "alpha-page",
+            "recordId": "tocen1234567890ab",
+            "tableId": "tblen1234567890ab",
+            "outcomeKind": "success",
+            "controlPlaneSource": "git-toc",
+        }
+        git_nav = [{
+            "record_id": "tocen1234567890ab",
+            "table_id": "tblen1234567890ab",
+            "slug": "alpha-page",
+            "shared_page": {"group": "guides", "page": "alpha-page"},
+        }]
+        self.assertEqual(p._batch_verify_receipt_navigation(git_nav, git_row), git_nav[0])
+
+        # Success under git-toc must still reject mismatched record_id / table_id.
+        legacy_nav = [{
+            "record_id": "recLegacyFeishu123",
+            "table_id": "tblLegacyFeishu",
+            "slug": "alpha-page",
+            "shared_page": {"group": "guides", "page": "alpha-page"},
+        }]
+        with self.assertRaisesRegex(p.Hold, "BATCH_RECEIPT_INVALID"):
+            p._batch_verify_receipt_navigation(legacy_nav, git_row)
+
+        # Cross-cutover reused receipt under git-toc authenticates unique slug + shared_page.
+        reused_git_row = {**git_row, "outcomeKind": "reused"}
+        self.assertEqual(p._batch_verify_receipt_navigation(legacy_nav, reused_git_row), legacy_nav[0])
+
+        # Duplicate slug/shared_page entries or mismatched pageId fail closed even for reused.
+        with self.assertRaisesRegex(p.Hold, "BATCH_RECEIPT_INVALID"):
+            p._batch_verify_receipt_navigation(legacy_nav + git_nav, reused_git_row)
+        with self.assertRaisesRegex(p.Hold, "BATCH_RECEIPT_INVALID"):
+            p._batch_verify_receipt_navigation(
+                [{**legacy_nav[0], "shared_page": {"group": "guides", "page": "other-page"}}],
+                reused_git_row,
+            )
+
+        # Legacy feishu-snapshot (or omitted controlPlaneSource) preserves exact record_id/table_id matching.
+        legacy_row = {
+            "pageId": "alpha-page",
+            "recordId": "recLegacyFeishu123",
+            "tableId": "tblLegacyFeishu",
+            "outcomeKind": "reused",
+        }
+        self.assertEqual(p._batch_verify_receipt_navigation(legacy_nav, legacy_row), legacy_nav[0])
+        with self.assertRaisesRegex(p.Hold, "BATCH_RECEIPT_INVALID"):
+            p._batch_verify_receipt_navigation(git_nav, legacy_row)
+
+    def test_batch_namespace_accepts_optional_control_plane_source_and_rejects_invalid(self):
+        # Verify batch_exact + allowlist used for optional controlPlaneSource on namespace/receiptsRoot/row.
+        for valid in ("git-toc", "feishu-snapshot"):
+            ns = {
+                "commit": DEV,
+                "activeRef": {"path": "blobs/" + "1" * 64, "sha256": "1" * 64, "bytes": 1},
+                "snapshotRef": {"path": "blobs/" + "2" * 64, "sha256": "2" * 64, "bytes": 1},
+                "outputs": [],
+                "controlPlaneSource": valid,
+            }
+            self.assertEqual(
+                p.batch_exact(ns, "commit activeRef snapshotRef outputs controlPlaneSource"),
+                ns,
+            )
+        with self.assertRaises(p.Hold):
+            p.batch_exact(
+                {
+                    "commit": DEV,
+                    "activeRef": {"path": "blobs/" + "1" * 64, "sha256": "1" * 64, "bytes": 1},
+                    "snapshotRef": {"path": "blobs/" + "2" * 64, "sha256": "2" * 64, "bytes": 1},
+                    "outputs": [],
+                    "controlPlaneSource": "git-toc",
+                    "unexpected": True,
+                },
+                "commit activeRef snapshotRef outputs controlPlaneSource",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

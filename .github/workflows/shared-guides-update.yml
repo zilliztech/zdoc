@@ -88,6 +88,7 @@ jobs:
         name: Check upstream pins and open updates
         env:
           GH_TOKEN: ${{ github.token }}
+          GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}
           PILOT_PAGE: ${{ inputs.page }}
           PILOT_SOURCE_SHA: ${{ inputs.source_sha }}
         run: |
@@ -108,6 +109,7 @@ jobs:
         if: steps.discover.outputs.history_verified == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}
         run: node scripts/docs-workflow/shared-guides-update/discover.mjs --check-retired
 
   history_checkpoint:
@@ -248,6 +250,7 @@ jobs:
         if: (github.event_name == 'schedule' || inputs.create_draft) && steps.history.outputs.history_verified == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}
         run: node scripts/docs-workflow/shared-guides-update/discover.mjs --check-retired
       - name: Require accepted run ID or retired PRs for batch write
         if: github.event_name == 'workflow_dispatch' && inputs.create_draft && inputs.accepted_run_id == ''
@@ -331,6 +334,7 @@ jobs:
           BATCH_SESSION: ${{ needs.preview_batch.outputs.session }}
           BATCH_DEV_SHA: ${{ needs.preview_batch.outputs.dev_sha }}
           BATCH_SOURCE_SHA: ${{ needs.preview_batch.outputs.source_sha }}
+          GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}
         run: node scripts/docs-workflow/shared-guides-update/batch-prepare-shard.mjs
       - id: upload
         name: Upload batch shard artifact
@@ -408,6 +412,7 @@ jobs:
           BATCH_SESSION: ${{ needs.preview_batch.outputs.session }}
           BATCH_DEV_SHA: ${{ needs.preview_batch.outputs.dev_sha }}
           BATCH_SOURCE_SHA: ${{ needs.preview_batch.outputs.source_sha }}
+          GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}
         run: node scripts/docs-workflow/shared-guides-update/batch-prepare.mjs
       - name: Retain the batch preparation decision
         if: success()
@@ -483,6 +488,7 @@ jobs:
         name: Recheck inputs and create the draft
         env:
           GH_TOKEN: ${{ github.token }}
+          GUIDES_TOC_SOURCE: ${{ vars.GUIDES_TOC_SOURCE || 'feishu' }}
           PILOT_PAGE: ${{ inputs.page }}
           PILOT_SOURCE_SHA: ${{ inputs.source_sha }}
           HAS_RETIRED_PRS: ${{ needs.preview_batch.outputs.has_retired_prs == 'true' || needs.discover.outputs.has_retired_prs == 'true' }}

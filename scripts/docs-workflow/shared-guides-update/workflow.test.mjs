@@ -216,7 +216,7 @@ test('manual-only target Check registration pins approved identities and origina
       producer,
       414826845,
       '.github/workflows/shared-guides-update.yml',
-      '1a54538a11f93d9fe22350e7b5d9398851c51493c6102be6cf90c3ee21d30ba7'
+      'dfaab313ad932cc491bfd756fdf2f20c7cd8f48979d953d6886e922941825ff6'
     ],
     [
       validator,

@@ -10,7 +10,7 @@ import { collectHistoricalUpdateObservation, collectUpdateInputs, readUpdateConf
 import { GitMilvusDocsReader } from '../git-milvus-docs-reader'
 import { RealMd2md } from '../md2md'
 import { HttpImageFetcher, type ImageFetcher } from '../images'
-import { createGuidesSnapshot } from '../guides-snapshot'
+import { createGuidesControlPlaneAdapter } from '../toc-guides'
 import { createZdocContentReader } from '../zdoc-content'
 import type { FixedVersions } from '../../core/updates/types'
 import type { toMdx } from '../mdx'
@@ -50,12 +50,12 @@ export async function readReportConfiguration(directory: string, repositoryRoot:
 }
 
 interface CandidateSource {
-  repo: string; dev: string; pageId: string; target: string; configuration: UpdateConfiguration; fetcher?: ImageFetcher
+  repo: string; dev: string; repositoryRoot?: string; pageId: string; target: string; configuration: UpdateConfiguration; fetcher?: ImageFetcher
   invalidPageIds?: readonly string[]
 }
 type CandidateServices = Pick<CollectUpdateInput, 'reader' | 'md2md' | 'build'>
-function createCandidateDevInputs(dev: string) {
-  const guides = createGuidesSnapshot(dev)
+function createCandidateDevInputs(dev: string, repositoryRoot?: string) {
+  const guides = createGuidesControlPlaneAdapter({ repositoryRoot, devRoot: dev })
   const zdoc = new Map(['guides', 'guides-byoc'].map(manual => [manual,
     createZdocContentReader({ checkout: dev, manualDirectory: `content/en/${manual === 'guides' ? 'guides' : 'byoc'}` })]))
   return { guides, zdoc }
@@ -72,7 +72,7 @@ async function withCandidateServices<T>(input: CandidateSource, use: (services: 
     isAncestor: (a, b) => (historical?.links ?? git).isAncestor(a, b),
     withFragments: (commit, use) => (historical?.fragments ?? git).withFragments(commit, use),
   }, historical?.links)
-  const {guides, zdoc} = historical?.devInputs ?? createCandidateDevInputs(input.dev)
+  const {guides, zdoc} = historical?.devInputs ?? createCandidateDevInputs(input.dev, input.repositoryRoot)
   // The cached promise must also be observed if source collection fails before build.
   const records = await guides.getRecords()
   try {
@@ -124,7 +124,7 @@ export function createHistoricalCandidateCollector(input: Omit<CandidateSource, 
   let devInputs: ReturnType<typeof createCandidateDevInputs> | undefined
   return (target: string) => {
     if (!devInputs) {
-      devInputs = createCandidateDevInputs(input.dev)
+      devInputs = createCandidateDevInputs(input.dev, input.repositoryRoot)
       for (const [manual, reader] of devInputs.zdoc) {
         let pages: ReturnType<typeof reader.listPages> | undefined
         devInputs.zdoc.set(manual, { ...reader, listPages: () => pages ??= reader.listPages() })

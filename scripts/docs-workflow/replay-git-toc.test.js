@@ -1255,3 +1255,745 @@ test('[TOC-WP3a-5] Path moves and manual drops prune superseded cloud-docs and l
   assert.ok(zhR2.localizedStaged.removed.includes('tmp/docs-tooling/zh-CN/guides/content/zh-CN/guides/tutorials/get-started/old-dir/movable-zh.md'))
   assert.ok(zhR2.localizedStaged.removed.includes('tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials/get-started/old-dir/movable-zh.md'))
 })
+
+function buildStoredZip(files) {
+  const localParts = []
+  const centralParts = []
+  let offset = 0
+  for (const [name, data] of Object.entries(files)) {
+    const raw = Buffer.isBuffer(data) ? data : Buffer.from(data, 'utf8')
+    const nameBytes = Buffer.from(name, 'utf8')
+    let crc = 0xffffffff
+    for (const byte of raw) {
+      crc ^= byte
+      for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0)
+    }
+    crc = (crc ^ 0xffffffff) >>> 0
+    const local = Buffer.alloc(30 + nameBytes.length)
+    local.writeUInt32LE(0x04034b50, 0)
+    local.writeUInt16LE(20, 4)
+    local.writeUInt16LE(0, 8)
+    local.writeUInt32LE(crc, 14)
+    local.writeUInt32LE(raw.length, 18)
+    local.writeUInt32LE(raw.length, 22)
+    local.writeUInt16LE(nameBytes.length, 26)
+    nameBytes.copy(local, 30)
+    localParts.push(local, raw)
+
+    const central = Buffer.alloc(46 + nameBytes.length)
+    central.writeUInt32LE(0x02014b50, 0)
+    central.writeUInt16LE(20, 4)
+    central.writeUInt16LE(20, 6)
+    central.writeUInt16LE(0, 10)
+    central.writeUInt32LE(crc, 16)
+    central.writeUInt32LE(raw.length, 20)
+    central.writeUInt32LE(raw.length, 24)
+    central.writeUInt16LE(nameBytes.length, 28)
+    central.writeUInt32LE(offset, 42)
+    nameBytes.copy(central, 46)
+    centralParts.push(central)
+    offset += local.length + raw.length
+  }
+  const centralBuf = Buffer.concat(centralParts)
+  const eocd = Buffer.alloc(22)
+  eocd.writeUInt32LE(0x06054b50, 0)
+  eocd.writeUInt16LE(Object.keys(files).length, 8)
+  eocd.writeUInt16LE(Object.keys(files).length, 10)
+  eocd.writeUInt32LE(centralBuf.length, 12)
+  eocd.writeUInt32LE(offset, 16)
+  return Buffer.concat([...localParts, centralBuf, eocd])
+}
+
+test('[TOC-WP3b-1] shared-docs build & initial-validation.cjs work offline in git-toc mode with same-PR onboarding and RETIRE_DIR_LEFTOVER', { timeout }, async t => {
+  const { prepareInitialValidation } = require(
+    path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/adapters/initial-validation.cjs'),
+  )
+  const { runBuild } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/commands/build.ts'),
+  )
+  const { tocRecordId } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/toc/adapters/control-plane.ts'),
+  )
+
+  const fx = createIsolatedReplayFixture(t, {
+    upstreamFiles: {
+      'site/en/userGuide/existing-shared.md': '---\nid: existing-shared.md\ntitle: Existing Shared\nsummary: Existing.\n---\n# Existing Shared\n\nExisting body.\n',
+      'site/en/userGuide/new-onboarded.md': '---\nid: new-onboarded.md\ntitle: New Onboarded\nsummary: New.\n---\n# New Onboarded\n\nNew body.\n',
+      'site/en/userGuide/retired-leftover.md': '---\nid: retired-leftover.md\ntitle: Retired Leftover\nsummary: Leftover.\n---\n# Retired Leftover\n\nLeftover body.\n',
+    },
+    masterFiles: {
+      'toc/en/guides/index.yaml': 'sections:\n  - { group: Get Started, file: get-started.yaml, key: category:tutorials/get-started }\n',
+      'toc/en/guides/get-started.yaml': 'pages:\n  - existing-shared\n',
+      'shared-docs/guides/pages/existing-shared/page.yaml': [
+        'schema_version: 1',
+        'source:',
+        '  file: site/en/userGuide/existing-shared.md',
+        'publish:',
+        '  - manual: guides',
+        '    path: tutorials/get-started/existing-shared',
+        '',
+      ].join('\n'),
+      'shared-docs/guides/pages/existing-shared/lock.yaml': 'schema_version: 1\ncurrent: __UPSTREAM_SHA__\nnext: __UPSTREAM_SHA__\n',
+      'shared-docs/guides/pages/retired-leftover/page.yaml': [
+        'schema_version: 1',
+        'source:',
+        '  file: site/en/userGuide/retired-leftover.md',
+        'publish:',
+        '  - manual: guides',
+        '    path: tutorials/get-started/retired-leftover',
+        '',
+      ].join('\n'),
+      'shared-docs/guides/pages/retired-leftover/lock.yaml': 'schema_version: 1\ncurrent: __UPSTREAM_SHA__\nnext: __UPSTREAM_SHA__\n',
+    },
+    devFiles: {
+      // ZERO guides-uat-last-success.json and ZERO active.json on dev
+      'content/en/guides/tutorials/get-started/existing-shared.mdx': '---\nslug: /existing-shared\nsidebar_label: Existing Shared\nsidebar_position: 1\n---\n# Existing Shared\n',
+      'generated/en/manifests/shared-pages/guides/_publication.json': JSON.stringify({
+        schema_version: 1,
+        retired_pages: [{ page: 'retired-leftover', record: tocRecordId('en', 'retired-leftover') }],
+      }, null, 2) + '\n',
+    },
+  })
+
+  // Confirm zero legacy control-plane files exist on dev
+  assert.equal(fs.existsSync(path.join(fx.devRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')), false)
+  assert.equal(fs.existsSync(path.join(fx.devRoot, 'generated/en/manifests/shared-pages/guides/active.json')), false)
+
+  // PR commit adds shared-docs/guides/pages/new-onboarded/{page.yaml,lock.yaml} AND mounts new-onboarded in toc/en/guides/get-started.yaml in the same PR (Design 13 §7.1 Scenario 2)
+  const baseCommit = fx.masterCommit
+  writeRel(fx.masterRoot, 'toc/en/guides/get-started.yaml', 'pages:\n  - existing-shared\n  - new-onboarded\n')
+  writeRel(fx.masterRoot, 'shared-docs/guides/pages/new-onboarded/page.yaml', [
+    'schema_version: 1',
+    'source:',
+    '  file: site/en/userGuide/new-onboarded.md',
+    'publish:',
+    '  - manual: guides',
+    '    path: tutorials/get-started/new-onboarded',
+    '',
+  ].join('\n'))
+  writeRel(fx.masterRoot, 'shared-docs/guides/pages/new-onboarded/lock.yaml', `schema_version: 1\ncurrent: ${fx.upstream.commit}\nnext: ${fx.upstream.commit}\n`)
+  const prCommit = commitAll(fx.masterRoot, 'onboard new-onboarded in page.yaml and toc/en/guides in same PR')
+
+  const synthDev = path.join(fx.root, 'synth-dev')
+  const prepResult = prepareInitialValidation({
+    repository: fx.masterRoot,
+    dev: fx.devRoot,
+    base: baseCommit,
+    head: prCommit,
+    devSha: fx.devCommit,
+    out: synthDev,
+    env: cleanLarkEnv({ GUIDES_TOC_SOURCE: 'git' }),
+  })
+  assert.deepEqual(prepResult.initialPages, ['new-onboarded'])
+  const manifest = JSON.parse(fs.readFileSync(path.join(synthDev, 'initial-validation.json'), 'utf8'))
+  assert.equal(manifest.controlPlaneSource, 'git-toc')
+  assert.equal(manifest.initialPages.length, 1)
+  assert.equal(manifest.initialPages[0].page, 'new-onboarded')
+  // Must NOT fabricate guides-uat-last-success.json in git-toc mode
+  assert.equal(fs.existsSync(path.join(synthDev, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')), false)
+
+  // Run shared-docs build offline with GUIDES_TOC_SOURCE=git and zero Lark env vars
+  const prevTocSource = process.env.GUIDES_TOC_SOURCE
+  process.env.GUIDES_TOC_SOURCE = 'git'
+  let buildLog = ''
+  try {
+    const outDir = path.join(fx.root, 'build-out')
+    const exitCode = await runBuild(
+      {
+        sharedDocs: path.join(fx.masterRoot, 'shared-docs/guides'),
+        repo: fx.upstream.workDir,
+        dev: synthDev,
+        out: outDir,
+      },
+      chunk => { buildLog += chunk },
+      { repositoryRoot: fx.masterRoot },
+    )
+    assert.equal(exitCode, 0, `shared-docs build failed:\n${buildLog}`)
+    assert.ok(fs.existsSync(path.join(outDir, 'guides/tutorials/get-started/existing-shared.mdx')))
+    assert.ok(fs.existsSync(path.join(outDir, 'guides/tutorials/get-started/new-onboarded.mdx')))
+    assert.match(buildLog, /RETIRE_DIR_LEFTOVER/)
+    assert.match(buildLog, /retired-leftover/)
+  } finally {
+    if (prevTocSource === undefined) delete process.env.GUIDES_TOC_SOURCE
+    else process.env.GUIDES_TOC_SOURCE = prevTocSource
+  }
+})
+
+test('[TOC-WP3b-2] shared-docs promote-guides promotes current pages and gates next/retire-in-next purely from Git TOC without snapshot or active.json', { timeout }, async t => {
+  const { collectPromotionPreview, preparePromotion } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/adapters/promotion.ts'),
+  )
+  const { loadTocGuidesControlPlaneFromGit } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/toc/adapters/control-plane.ts'),
+  )
+
+  const fx = createIsolatedReplayFixture(t, {
+    upstreamFiles: {
+      'site/en/userGuide/promo-current.md': '---\nid: promo-current.md\ntitle: Promo Current\nsummary: Promo current page.\n---\n\n## Overview\n\nVersion 1.\n',
+      'site/en/userGuide/promo-next.md': '---\nid: promo-next.md\ntitle: Promo Next\nsummary: Promo next page.\n---\n\n## Overview\n\nNext v1.\n',
+      'site/en/userGuide/promo-retire.md': '---\nid: promo-retire.md\ntitle: Promo Retire\nsummary: Promo retire page.\n---\n\n## Overview\n\nRetire v1.\n',
+    },
+    masterFiles: {
+      'toc/en/guides/index.yaml': 'sections:\n  - { group: Get Started, file: get-started.yaml, key: category:tutorials/get-started }\n',
+      'toc/en/guides/get-started.yaml': [
+        'pages:',
+        '  - promo-current',
+        '  - { page: promo-next, channel: next }',
+        '  - { page: promo-retire, channel: retire-in-next }',
+        '',
+      ].join('\n'),
+    },
+  })
+
+  // Create second upstream commit B (current = A, next = B)
+  const commitA = fx.upstream.commit
+  writeRel(fx.upstream.workDir, 'site/en/userGuide/promo-current.md', '---\nid: promo-current.md\ntitle: Promo Current\nsummary: Promo current page.\n---\n\n## Overview\n\nVersion 2 updated.\n')
+  writeRel(fx.upstream.workDir, 'site/en/userGuide/promo-next.md', '---\nid: promo-next.md\ntitle: Promo Next\nsummary: Promo next page.\n---\n\n## Overview\n\nNext v2 updated.\n')
+  writeRel(fx.upstream.workDir, 'site/en/userGuide/promo-retire.md', '---\nid: promo-retire.md\ntitle: Promo Retire\nsummary: Promo retire page.\n---\n\n## Overview\n\nRetire v2 updated.\n')
+  const commitB = commitAll(fx.upstream.workDir, 'upstream v2 update')
+
+  // Seed shared-docs pages on master with current: commitA, next: commitB
+  for (const pageId of ['promo-current', 'promo-next', 'promo-retire']) {
+    writeRel(fx.masterRoot, `shared-docs/guides/pages/${pageId}/page.yaml`, [
+      'schema_version: 1',
+      'source:',
+      `  file: site/en/userGuide/${pageId}.md`,
+      'publish:',
+      '  - manual: guides',
+      `    path: tutorials/get-started/${pageId}`,
+      '',
+    ].join('\n'))
+    writeRel(fx.masterRoot, `shared-docs/guides/pages/${pageId}/lock.yaml`, `schema_version: 1\ncurrent: ${commitA}\nnext: ${commitB}\n`)
+  }
+  fx.masterCommit = commitAll(fx.masterRoot, 'seed promotion pages with current=A next=B')
+  git(fx.masterRoot, 'push', 'replay', 'master')
+
+  // Run pure-Git Fetch round to produce authentic receipts & MDX outputs
+  const round = await runFullPureGitSiteRound({ fx, site: 'en', runId: '6001', workspaceName: 'ws-promo-r1' })
+
+  // Copy ONLY content/en + per-page shared receipts into devRoot — DELIBERATELY OMIT guides-uat-last-success.json AND active.json!
+  fs.cpSync(path.join(round.workspace, 'content/en'), path.join(fx.devRoot, 'content/en'), { recursive: true })
+  const receiptsSrcDir = path.join(round.workspace, 'generated/en/manifests/shared-pages/guides')
+  const receiptsDstDir = path.join(fx.devRoot, 'generated/en/manifests/shared-pages/guides')
+  fs.mkdirSync(receiptsDstDir, { recursive: true })
+  for (const name of fs.readdirSync(receiptsSrcDir)) {
+    if (name === 'active.json') continue
+    fs.copyFileSync(path.join(receiptsSrcDir, name), path.join(receiptsDstDir, name))
+  }
+  // Ensure neither guides-uat-last-success.json nor active.json exists on dev
+  assert.equal(fs.existsSync(path.join(fx.devRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')), false)
+  assert.equal(fs.existsSync(path.join(fx.devRoot, 'generated/en/manifests/shared-pages/guides/active.json')), false)
+  fx.devCommit = commitAll(fx.devRoot, 'publish pure-git receipts and outputs without snapshot or active.json')
+  git(fx.devRoot, 'push', 'replay', 'dev')
+
+  // Write replay UAT release envelope pinned to devCommit
+  const recordPath = path.join(fx.root, 'uat-replay-record.json')
+  writeRel(fx.root, 'uat-replay-record.json', JSON.stringify({
+    schema_version: 1,
+    observation: 'replay',
+    openUpdatePages: [],
+    release: {
+      site: 'en',
+      environment: 'uat',
+      status: 'succeeded',
+      mode: 'rebuild',
+      sourceRepository: 'zdoc',
+      sourceSha: fx.devCommit,
+      finalDeployedDigest: `sha256:${'2'.repeat(64)}`,
+      jenkinsBuildIdentity: 'vdc-jenkins/english-uat/6001',
+    },
+  }, null, 2) + '\n')
+
+  const tocControlPlane = await loadTocGuidesControlPlaneFromGit({
+    site: 'en',
+    masterRepository: fx.masterRoot,
+    masterCommit: fx.masterCommit,
+    devRepository: fx.devRoot,
+    devCommit: fx.devCommit,
+    checkOrphans: false,
+  })
+
+  const scratch = path.join(fx.root, 'promote-scratch')
+  fs.mkdirSync(scratch, { recursive: true })
+  const collected = await collectPromotionPreview({
+    master: fx.masterRoot,
+    upstream: fx.upstream.workDir,
+    dev: fx.devRoot,
+    record: recordPath,
+    controlPlaneSource: 'git-toc',
+  }, scratch)
+
+  const byPage = new Map(collected.preview.pages.map(p => [p.page, p]))
+  const currentEntry = byPage.get('promo-current')
+  assert.equal(currentEntry?.status, 'eligible', JSON.stringify(currentEntry))
+  assert.equal(currentEntry.lock.current, commitA)
+  assert.equal(currentEntry.lock.next, commitB)
+  assert.equal(currentEntry.acceptedNext, commitB)
+  // Exact 4-key inputs required by untouched core/promotion.ts
+  assert.deepEqual(Object.keys(currentEntry.inputs).sort(), ['active', 'overlay', 'receipt', 'snapshot'])
+  assert.equal(currentEntry.inputs.snapshot, tocControlPlane.tocTreeSha256)
+
+  // next and retire-in-next must be gated with coordination message
+  const nextEntry = byPage.get('promo-next')
+  assert.equal(nextEntry?.status, 'blocked')
+  assert.ok(nextEntry.reason.includes('Whole-page release channel requires coordination'), JSON.stringify(nextEntry))
+  assert.equal(byPage.get('promo-retire')?.status, 'blocked')
+  assert.ok(byPage.get('promo-retire').reason.includes('Whole-page release channel requires coordination'))
+
+  // Prepare promotion patch for eligible promo-current page
+  const previewPath = path.join(fx.root, 'promotion-preview.json')
+  fs.writeFileSync(previewPath, JSON.stringify(collected.preview, null, 2) + '\n')
+  const prepared = await preparePromotion({
+    master: fx.masterRoot,
+    upstream: fx.upstream.workDir,
+    dev: fx.devRoot,
+    record: recordPath,
+    controlPlaneSource: 'git-toc',
+    previewPath,
+    selection: ['promo-current'],
+  }, path.join(fx.root, 'prepare-scratch'))
+
+  assert.equal(prepared.result.status, 'prepared', JSON.stringify(prepared.result))
+  assert.deepEqual(prepared.result.selected, ['promo-current'])
+  assert.ok(prepared.patch.includes('shared-docs/guides/pages/promo-current/lock.yaml'))
+  assert.ok(prepared.patch.includes(`-current: ${commitA}`))
+  assert.ok(prepared.patch.includes(`+current: ${commitB}`))
+  assert.equal(prepared.patch.includes('promo-next'), false)
+  assert.equal(prepared.patch.includes('promo-retire'), false)
+})
+
+test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, selected-lifecycle, and discover.mjs work offline in git-toc mode', { timeout }, async t => {
+  const { readBatchPublicationInventory } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/adapters/updates/batch-discovery.ts'),
+  )
+  const { collectBatchPublishedDependencies } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/adapters/updates/batch-scope-published-dependencies.ts'),
+  )
+  const { BatchGitStore, batchBudget } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/adapters/updates/batch-source.ts'),
+  )
+  const { readReviewedObservation } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/adapters/updates/selected-lifecycle.ts'),
+  )
+  const { classifyLifecycle } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/core/updates/lifecycle.ts'),
+  )
+  const { tocRecordId, tocTableId } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/toc/adapters/control-plane.ts'),
+  )
+  const { findRetiredOpenPulls } = await import(
+    require('node:url').pathToFileURL(path.join(repoRoot, 'scripts/docs-workflow/shared-guides-update/discover.mjs')).href
+  )
+
+  const fx = createIsolatedReplayFixture(t, {
+    upstreamFiles: {
+      'site/en/userGuide/batch-active.md': '---\nid: batch-active.md\ntitle: Batch Active\nsummary: Active.\n---\n# Batch Active\n\nActive body.\n',
+      'site/en/userGuide/batch-retire.md': '---\nid: batch-retire.md\ntitle: Batch Retire\nsummary: Retire.\n---\n# Batch Retire\n\nRetire body.\n',
+      'site/en/userGuide/batch-deleted.md': '---\nid: batch-deleted.md\ntitle: Batch Deleted\nsummary: Deleted.\n---\n# Batch Deleted\n\nDeleted body.\n',
+    },
+    masterFiles: {
+      'toc/en/guides/index.yaml': 'sections:\n  - { group: Get Started, file: get-started.yaml, key: category:tutorials/get-started }\n',
+      'toc/en/guides/get-started.yaml': [
+        'pages:',
+        '  - batch-active',
+        '  - { page: batch-retire, channel: retire-in-next }',
+        '  - { page: batch-deleted, channel: retire-in-next }',
+        '',
+      ].join('\n'),
+      'shared-docs/guides/pages/batch-active/page.yaml': 'schema_version: 1\nsource:\n  file: site/en/userGuide/batch-active.md\npublish:\n  - manual: guides\n    path: tutorials/get-started/batch-active\n',
+      'shared-docs/guides/pages/batch-active/lock.yaml': 'schema_version: 1\ncurrent: __UPSTREAM_SHA__\nnext: __UPSTREAM_SHA__\n',
+      'shared-docs/guides/pages/batch-retire/page.yaml': 'schema_version: 1\nsource:\n  file: site/en/userGuide/batch-retire.md\npublish:\n  - manual: guides\n    path: tutorials/get-started/batch-retire\n',
+      'shared-docs/guides/pages/batch-retire/lock.yaml': 'schema_version: 1\ncurrent: __UPSTREAM_SHA__\nnext: __UPSTREAM_SHA__\n',
+      'shared-docs/guides/pages/batch-deleted/page.yaml': 'schema_version: 1\nsource:\n  file: site/en/userGuide/batch-deleted.md\npublish:\n  - manual: guides\n    path: tutorials/get-started/batch-deleted\n',
+      'shared-docs/guides/pages/batch-deleted/lock.yaml': 'schema_version: 1\ncurrent: __UPSTREAM_SHA__\nnext: __UPSTREAM_SHA__\n',
+    },
+  })
+
+  // Round 1: establish active dev baseline with batch-active & prior retire-in-next authority for batch-deleted
+  const r1 = await runFullPureGitSiteRound({ fx, site: 'en', runId: '7001', workspaceName: 'ws-batch-r1' })
+  fs.cpSync(path.join(r1.workspace, 'content/en'), path.join(fx.devRoot, 'content/en'), { recursive: true })
+  const r1Receipts = path.join(r1.workspace, 'generated/en/manifests/shared-pages/guides')
+  const devReceipts = path.join(fx.devRoot, 'generated/en/manifests/shared-pages/guides')
+  fs.mkdirSync(devReceipts, { recursive: true })
+  fs.cpSync(r1Receipts, devReceipts, { recursive: true })
+  writeRel(
+    fx.devRoot,
+    'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
+    fs.readFileSync(r1.validationSnapshotPath, 'utf8'),
+  )
+  const devBaselineSha = commitAll(fx.devRoot, 'dev round 1 baseline with retire-in-next authority for batch-deleted')
+  fx.devCommit = devBaselineSha
+  git(fx.devRoot, 'push', 'replay', 'dev')
+
+  // Round 2: remove batch-deleted from TOC and shared-docs/guides/pages/ (leaving batch-active as current and batch-retire as retire-in-next)
+  writeRel(fx.masterRoot, 'toc/en/guides/get-started.yaml', [
+    'pages:',
+    '  - batch-active',
+    '  - { page: batch-retire, channel: retire-in-next }',
+    '',
+  ].join('\n'))
+  fs.rmSync(path.join(fx.masterRoot, 'shared-docs/guides/pages/batch-deleted'), { recursive: true, force: true })
+  fx.masterCommit = commitAll(fx.masterRoot, 'remove batch-deleted from toc')
+  git(fx.masterRoot, 'push', 'replay', 'master')
+
+  const r2 = await runFullPureGitSiteRound({ fx, site: 'en', runId: '7002', workspaceName: 'ws-batch-r2' })
+  // Promote round 2 outputs + receipts + _publication.json into devRoot — DELIBERATELY REMOVE guides-uat-last-success.json AND active.json!
+  fs.rmSync(path.join(fx.devRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'), { force: true })
+  fs.rmSync(path.join(fx.devRoot, 'content/en'), { recursive: true, force: true })
+  fs.cpSync(path.join(r2.workspace, 'content/en'), path.join(fx.devRoot, 'content/en'), { recursive: true })
+  fs.rmSync(devReceipts, { recursive: true, force: true })
+  fs.mkdirSync(devReceipts, { recursive: true })
+  const r2Receipts = path.join(r2.workspace, 'generated/en/manifests/shared-pages/guides')
+  for (const name of fs.readdirSync(r2Receipts)) {
+    if (name === 'active.json') continue
+    fs.copyFileSync(path.join(r2Receipts, name), path.join(devReceipts, name))
+  }
+  // Ensure _publication.json records both retired pages cleanly (batch-retire & batch-deleted)
+  const pubJsonPath = path.join(devReceipts, '_publication.json')
+  const pubJson = fs.existsSync(pubJsonPath) ? JSON.parse(fs.readFileSync(pubJsonPath, 'utf8')) : { schema_version: 1, retired_pages: [] }
+  const retiredEntries = Array.isArray(pubJson.retired_pages) ? pubJson.retired_pages : []
+  if (!retiredEntries.some(e => e.page === 'batch-deleted')) {
+    retiredEntries.push({ page: 'batch-deleted', record: tocRecordId('en', 'batch-deleted') })
+  }
+  if (!retiredEntries.some(e => e.page === 'batch-retire')) {
+    retiredEntries.push({
+      page: 'batch-retire',
+      record: tocRecordId('en', 'batch-retire'),
+      removed_outputs: ['content/en/guides/tutorials/get-started/batch-retire.mdx'],
+    })
+  }
+  pubJson.retired_pages = retiredEntries
+  fs.writeFileSync(pubJsonPath, JSON.stringify(pubJson, null, 2) + '\n')
+  const publishedDevSha = commitAll(fx.devRoot, 'publish round 2 pure git-toc outputs without snapshot or active.json')
+  fx.devCommit = publishedDevSha
+  git(fx.devRoot, 'push', 'replay', 'dev')
+
+  // Mirror master & dev refs into one bare repository for BatchGitStore queries
+  const unifiedRepo = path.join(fx.root, 'unified.git')
+  git(fx.root, 'clone', '--bare', fx.remoteGit, unifiedRepo)
+
+  // 1. readBatchPublicationInventory in git-toc mode (zero snapshot, zero active.json)
+  const store = await BatchGitStore.open(unifiedRepo, batchBudget())
+  const invPages = ['batch-active', 'batch-retire', 'batch-deleted'].map(pageId => ({
+    pageId,
+    sourceFile: `site/en/userGuide/${pageId}.md`,
+    publish: [{ manual: 'guides', path: `tutorials/get-started/${pageId}` }],
+    current: fx.upstream.commit,
+    oldNext: fx.upstream.commit,
+    target: fx.upstream.commit,
+    active: null,
+    published: null,
+    intervals: [],
+    seedKeys: [],
+    reasons: [],
+    evidence: [],
+  }))
+  const invReasons = []
+  const invOutputs = new Map()
+  await readBatchPublicationInventory(
+    store,
+    { pins: { master: fx.masterCommit, dev: publishedDevSha, source: fx.upstream.commit }, pages: invPages, reasons: invReasons },
+    invOutputs,
+  )
+  assert.deepEqual(invReasons, [])
+  assert.equal(invPages.find(p => p.pageId === 'batch-active').published, true)
+  assert.equal(invPages.find(p => p.pageId === 'batch-active').active, true)
+  assert.equal(invPages.find(p => p.pageId === 'batch-deleted').active, false)
+  assert.equal(invPages.find(p => p.pageId === 'batch-deleted').published, false)
+
+  // 2. collectBatchPublishedDependencies in git-toc mode (snapshotOid === null)
+  const depResult = await collectBatchPublishedDependencies({
+    zdocRepository: unifiedRepo,
+    pins: { master: fx.masterCommit, dev: publishedDevSha, source: fx.upstream.commit },
+    pages: ['batch-active', 'batch-retire', 'batch-deleted'].map(pageId => ({
+      pageId,
+      sourceFile: `site/en/userGuide/${pageId}.md`,
+      current: fx.upstream.commit,
+      oldNext: fx.upstream.commit,
+      publish: [{ manual: 'guides', path: `tutorials/get-started/${pageId}` }],
+    })),
+    selectedPageIds: ['batch-active'],
+  })
+  assert.equal(depResult.snapshotOid, null)
+  assert.equal(depResult.pages.find(p => p.pageId === 'batch-active').manuals[0].publication, 'observed')
+
+  // 3. selected-lifecycle readReviewedObservation + untouched classifyLifecycle for active, retire-in-next, and TOC-deleted
+  const candidateSnapshot = JSON.parse(fs.readFileSync(r2.snapshotPath, 'utf8'))
+  const scanStart = Date.parse(candidateSnapshot.generated_at) - 5_000
+  const scanEnd = Date.parse(candidateSnapshot.generated_at) + 5_000
+  const uploadStart = scanEnd + 1_000
+  const uploadAt = scanEnd + 2_000
+  const uploadEnd = scanEnd + 3_000
+  const publishStart = uploadEnd + 1_000
+  const publishedAt = uploadEnd + 2_000
+  const publishEnd = uploadEnd + 3_000
+
+  const publicationResults = {
+    schemaVersion: 1,
+    document: 'publication-results',
+    workflow: 'fetch',
+    repository: 'zilliztech/zdoc',
+    runId: 7002,
+    runAttempt: 1,
+    selectionSha256: '1'.repeat(64),
+    mode: 'publish',
+    targetBranch: 'dev',
+    initialTargetSha: devBaselineSha,
+    finalTargetSha: publishedDevSha,
+    startedAt: new Date(publishStart).toISOString(),
+    completedAt: new Date(publishedAt).toISOString(),
+    overallStatus: 'success',
+    orchestratorFailure: null,
+    units: [{
+      unitKey: 'source/guides-en',
+      producerJobId: 9002,
+      producerCompletedAt: new Date(uploadEnd).toISOString(),
+      readyAt: new Date(uploadEnd).toISOString(),
+      sequence: 1,
+      publishStartedAt: new Date(publishStart).toISOString(),
+      publishCompletedAt: new Date(publishedAt).toISOString(),
+      baseSha: devBaselineSha,
+      resultSha: publishedDevSha,
+      commitShas: [publishedDevSha],
+      attempts: 1,
+      status: 'published',
+      failure: null,
+      reconciled: null,
+    }],
+  }
+  const pubZip = buildStoredZip({ 'publication-results.json': JSON.stringify(publicationResults) })
+  const pubZipDigest = 'sha256:' + crypto.createHash('sha256').update(pubZip).digest('hex')
+  const runObj = {
+    id: 7002,
+    run_attempt: 1,
+    workflow_id: 83360731,
+    path: '.github/workflows/fetch-docs.yml',
+    head_branch: 'master',
+    head_sha: fx.masterCommit,
+    event: 'schedule',
+    status: 'completed',
+    conclusion: 'success',
+    created_at: new Date(scanStart - 5_000).toISOString(),
+    updated_at: new Date(publishEnd).toISOString(),
+    repository: { id: 660446555 },
+    head_repository: { id: 660446555 },
+  }
+  const facts = {
+    run: runObj,
+    artifact: { id: 8001, created_at: new Date(uploadAt).toISOString() },
+    artifacts: [{
+      id: 8002,
+      name: 'publication-results-fetch-7002-1',
+      expired: false,
+      size_in_bytes: pubZip.length,
+      digest: pubZipDigest,
+      created_at: new Date(publishedAt).toISOString(),
+      workflow_run: { id: 7002, repository_id: 660446555, head_repository_id: 660446555, head_sha: fx.masterCommit, head_branch: 'master' },
+    }],
+    jobs: [
+      {
+        id: 9001,
+        run_id: 7002,
+        run_attempt: 1,
+        head_sha: fx.masterCommit,
+        name: 'produce_guides_sources / fetch',
+        status: 'completed',
+        conclusion: 'success',
+        steps: [
+          { name: 'Fetch shared guides sources', status: 'completed', conclusion: 'success', started_at: new Date(scanStart).toISOString(), completed_at: new Date(scanEnd).toISOString() },
+          { name: 'Generate selected shared Guides sources', status: 'completed', conclusion: 'success', started_at: new Date(scanEnd).toISOString(), completed_at: new Date(uploadStart).toISOString() },
+          { name: 'Run actions/upload-artifact@v6', status: 'completed', conclusion: 'success', started_at: new Date(uploadStart).toISOString(), completed_at: new Date(uploadEnd).toISOString() },
+        ],
+      },
+      {
+        id: 9002,
+        run_id: 7002,
+        run_attempt: 1,
+        head_sha: fx.masterCommit,
+        name: 'produce_guides / assemble',
+        status: 'completed',
+        conclusion: 'success',
+        steps: [],
+      },
+      {
+        id: 9003,
+        run_id: 7002,
+        run_attempt: 1,
+        head_sha: fx.masterCommit,
+        name: 'publish_ready',
+        status: 'completed',
+        conclusion: 'success',
+        steps: [
+          { name: 'Publish ready Fetch units in producer completion FIFO order', status: 'completed', conclusion: 'success', started_at: new Date(publishStart).toISOString(), completed_at: new Date(publishEnd).toISOString() },
+        ],
+      },
+    ],
+  }
+  const mockApi = {
+    get: async route => {
+      if (route === 'repos/zilliztech/zdoc/branches/dev') return { name: 'dev', commit: { sha: publishedDevSha } }
+      if (route.includes('/actions/workflows/fetch-docs.yml/runs')) return { total_count: 1, workflow_runs: [runObj] }
+      if (route.includes('/actions/workflows/fetch-guides-requested.yml/runs')) return { total_count: 0, workflow_runs: [] }
+      throw new Error(`Unexpected mockApi.get: ${route}`)
+    },
+    zip: async id => {
+      if (id === 8002) return pubZip
+      throw new Error(`Unexpected mockApi.zip: ${id}`)
+    },
+  }
+  const stageManifest = {
+    devBaselineSha,
+    files: [{ path: 'tmp/docs-tooling/en/shared-pages/guides/bundle.json' }],
+  }
+
+  // 3a. Active current page in git-toc mode
+  const activeObs = await readReviewedObservation(mockApi, facts, stageManifest, candidateSnapshot, r2.workspace, {
+    page: 'batch-active',
+    producerRepo: fx.masterRoot,
+    devRepo: fx.devRoot,
+    dev: publishedDevSha,
+  })
+  assert.equal('reason' in activeObs, false, JSON.stringify(activeObs))
+  assert.equal(activeObs.recordId, tocRecordId('en', 'batch-active'))
+  const activeClass = classifyLifecycle(
+    {
+      reasons: [],
+      generatedAt: activeObs.observedAt,
+      observedPage: 'batch-active',
+      records: [{
+        record_id: activeObs.recordId,
+        table_id: activeObs.identity.observedTableId,
+        slug: 'batch-active',
+        placement_type: 'canonical',
+        release_channel: 'current',
+        source_kind: 'shared-page',
+        shared_page: { group: 'guides', page: 'batch-active' },
+        output_paths: activeObs.outputPaths,
+      }],
+      identity: activeObs.identity,
+    },
+    'batch-active',
+    [{ manual: 'guides', path: 'tutorials/get-started/batch-active' }],
+    scanStart + 10_000,
+  )
+  assert.equal(activeClass.state, 'active')
+  assert.equal(activeClass.recordId, tocRecordId('en', 'batch-active'))
+
+  // 3b. TOC-deleted page -> retiredDeletion: true -> classifyLifecycle(..., completeCensus: true) -> record-deleted
+  const deletedObs = await readReviewedObservation(mockApi, facts, stageManifest, candidateSnapshot, r2.workspace, {
+    page: 'batch-deleted',
+    producerRepo: fx.masterRoot,
+    devRepo: fx.devRoot,
+    dev: publishedDevSha,
+  })
+  assert.equal('reason' in deletedObs, false, JSON.stringify(deletedObs))
+  assert.equal(deletedObs.retiredDeletion, true)
+  const deletedClass = classifyLifecycle(
+    {
+      reasons: [],
+      generatedAt: deletedObs.observedAt,
+      observedPage: 'batch-deleted',
+      records: [],
+      identity: deletedObs.identity,
+      completeCensus: true,
+    },
+    'batch-deleted',
+    [{ manual: 'guides', path: 'tutorials/get-started/batch-deleted' }],
+    scanStart + 10_000,
+  )
+  assert.deepEqual(deletedClass, { state: 'retire', reasons: [], retireReason: 'record-deleted' })
+
+  // 3c. retire-in-next page -> classifyLifecycle -> retire-in-next
+  const retireClass = classifyLifecycle(
+    {
+      reasons: [],
+      generatedAt: activeObs.observedAt,
+      observedPage: 'batch-retire',
+      records: [{
+        record_id: tocRecordId('en', 'batch-retire'),
+        table_id: tocTableId('en', 'get-started.yaml'),
+        slug: 'batch-retire',
+        placement_type: 'canonical',
+        release_channel: 'retire-in-next',
+        source_kind: 'shared-page',
+        shared_page: { group: 'guides', page: 'batch-retire' },
+        output_paths: ['content/en/guides/tutorials/get-started/batch-retire.mdx'],
+      }],
+      identity: { observedPage: 'batch-retire' },
+    },
+    'batch-retire',
+    [{ manual: 'guides', path: 'tutorials/get-started/batch-retire' }],
+    scanStart + 10_000,
+  )
+  assert.equal(retireClass.state, 'retire')
+  assert.equal(retireClass.retireReason, 'retire-in-next')
+
+  // 4. discover.mjs findRetiredOpenPulls against live Git trees of masterRoot + devRoot with 10-day-future clock (zero 36h STALE_OBSERVATION!)
+  const readGitTreeApi = (repoPath) => (targetRepo, route) => {
+    const repoMeta = { full_name: 'zilliztech/zdoc', id: 660446555, default_branch: 'master' }
+    if (targetRepo === 'zilliztech/zdoc' && route === '') return repoMeta
+    if (targetRepo === 'milvus-io/milvus-docs' && route === '') return { full_name: 'milvus-io/milvus-docs', id: 267273319 }
+    if (route === '/git/ref/heads/master') return { ref: 'refs/heads/master', object: { type: 'commit', sha: fx.masterCommit } }
+    if (route === '/git/ref/heads/dev') return { ref: 'refs/heads/dev', object: { type: 'commit', sha: publishedDevSha } }
+    const commitMatch = /^\/git\/commits\/([0-9a-f]{40})$/.exec(route)
+    if (commitMatch) {
+      const treeSha = git(repoPath, 'rev-parse', `${commitMatch[1]}^{tree}`)
+      return { sha: commitMatch[1], tree: { sha: treeSha } }
+    }
+    const treeMatch = /^\/git\/trees\/([0-9a-f]{40})$/.exec(route)
+    if (treeMatch) {
+      const raw = git(repoPath, 'ls-tree', '-l', treeMatch[1])
+      const entries = raw ? raw.split('\n').filter(Boolean).map(line => {
+        const [meta, entryPath] = line.split('\t')
+        const [mode, type, oid, size] = meta.trim().split(/\s+/)
+        return { path: entryPath, mode, type, sha: oid, ...(type === 'blob' ? { size: Number(size) } : {}) }
+      }) : []
+      return { sha: treeMatch[1], truncated: false, tree: entries }
+    }
+    const blobMatch = /^\/git\/blobs\/([0-9a-f]{40})$/.exec(route)
+    if (blobMatch) {
+      const buf = execFileSync('git', ['-C', repoPath, 'cat-file', 'blob', blobMatch[1]])
+      return { sha: blobMatch[1], size: buf.length, encoding: 'base64', content: buf.toString('base64') }
+    }
+    const openPrs = [
+      {
+        number: 701,
+        state: 'open',
+        draft: true,
+        base: { ref: 'master', sha: fx.masterCommit, repo: repoMeta },
+        head: { ref: `shared-update/${'a'.repeat(64)}`, sha: '9'.repeat(40), repo: repoMeta },
+        user: { id: 41898282, login: 'github-actions[bot]' },
+        changed_files: 1,
+        files: [{ filename: 'shared-docs/guides/pages/batch-retire/lock.yaml', status: 'modified' }],
+      },
+      {
+        number: 702,
+        state: 'open',
+        draft: true,
+        base: { ref: 'master', sha: fx.masterCommit, repo: repoMeta },
+        head: { ref: `shared-update/${'b'.repeat(64)}`, sha: '8'.repeat(40), repo: repoMeta },
+        user: { id: 41898282, login: 'github-actions[bot]' },
+        changed_files: 1,
+        files: [{ filename: 'shared-docs/guides/pages/batch-deleted/lock.yaml', status: 'modified' }],
+      },
+    ]
+    if (route.startsWith('/pulls?state=open')) return openPrs
+    const prMatch = /^\/pulls\/(\d+)$/.exec(route)
+    if (prMatch) return openPrs.find(p => p.number === Number(prMatch[1]))
+    const filesMatch = /^\/pulls\/(\d+)\/files/.exec(route)
+    if (filesMatch) return openPrs.find(p => p.number === Number(filesMatch[1])).files
+    throw new Error(`Unexpected GitHub route: ${targetRepo} ${route}`)
+  }
+
+  const retiredCheck = await findRetiredOpenPulls({
+    read: async (targetRepo, route) => readGitTreeApi(unifiedRepo)(targetRepo, route),
+    master: fx.masterCommit,
+    dev: publishedDevSha,
+    nowMs: Date.now() + 10 * 24 * 60 * 60 * 1000,
+    env: cleanLarkEnv({ GUIDES_TOC_SOURCE: 'git' }),
+  })
+  assert.equal(retiredCheck.controlPlaneSource, 'git-toc')
+  assert.equal(retiredCheck.hasRetiredPrs, true)
+  assert.equal(retiredCheck.pages.find(p => p.pageId === 'batch-retire')?.lifecycle.retireReason, 'retire-in-next')
+  assert.equal(retiredCheck.pages.find(p => p.pageId === 'batch-deleted')?.lifecycle.retireReason, 'record-deleted')
+})

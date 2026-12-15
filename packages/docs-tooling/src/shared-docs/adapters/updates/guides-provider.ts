@@ -28,6 +28,11 @@ import { isMilvusPagePath, milvusPageMetadata } from '../links-input'
 import type { LinkInputReader } from '../links-input'
 import { MilvusDocsReaderError } from '../reader-errors'
 import { resolvePinnedGuidesPathsFromTree } from '../guides-config'
+import { detectGuidesControlPlaneSource, GUIDES_TOC_DIR, GUIDES_TOC_INDEX_PATH, loadTocGuidesControlPlaneFromStore, tocBaseAppToken } from '../toc-guides'
+import { createTocIdFactory, loadTocGuidesControlPlaneFromGit } from '../../../toc/adapters/control-plane'
+import { toActiveState, toCompatibilitySnapshot } from '../../../toc/core/control-plane'
+import { resolveManualPublication } from '../../../manuals/registry'
+import { sharedReceiptPath } from '../../core/handoff/source-state'
 import { getHistoricalRenderView, isHistoricalRenderPoint, loadHistoricalRenderRules } from './historical-render'
 
 const toolingRoot = fileURLToPath(new URL('../../../../../../', import.meta.url))
@@ -547,7 +552,22 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
     await resolveCommit(request.devRepository, request.pins.dev)
     if (!replay && await resolveCommit(toolingRoot) !== request.pins.trustedTools) throw Error('BATCH_TOOLS_PIN_INVALID')
     const configRoot = join(temporary, 'master'), devRoot = join(temporary, 'dev')
-    await exportBatchTree(repositoryRoot, request.pins.master, ['shared-docs/guides', 'config/guides/en'], configRoot, temporary)
+    const snapshotPath = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
+    const activePath = 'generated/en/manifests/shared-pages/guides/active.json'
+    const devSnapshotProbe = await devProof.optionalFile(request.pins.dev, snapshotPath)
+    const devActiveProbe = await devProof.optionalFile(request.pins.dev, activePath)
+    const masterTocProbe = devSnapshotProbe === null
+      ? await configProof.optionalFile(request.pins.master, GUIDES_TOC_INDEX_PATH)
+      : null
+    const controlPlaneSource = detectGuidesControlPlaneSource({
+      hasDevSnapshot: devSnapshotProbe !== null,
+      hasMasterTocIndex: masterTocProbe !== null,
+    })
+    await exportBatchTree(repositoryRoot, request.pins.master, [
+      'shared-docs/guides',
+      'config/guides/en',
+      ...(controlPlaneSource === 'git-toc' ? [GUIDES_TOC_DIR, 'cloud-docs/guides/pages'] : []),
+    ], configRoot, temporary)
     const configFiles = (await reads.inventory(repositoryRoot, request.pins.master, ['shared-docs/guides', 'config/guides/en']))
       .sort((a, b) => compareUtf8(a.path, b.path))
     const proofConfig = [
@@ -570,10 +590,13 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
     })
     const configured = registry.find(p => p.pageId === request.pageId)!
     await requireOrdered(endpoints.reader, configured.current, configured.oldNext, request.pins.source)
-    const snapshotPath = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
-    const activePath = 'generated/en/manifests/shared-pages/guides/active.json'
-    await exportBatchTree(request.devRepository, request.pins.dev, ['content/en/guides', 'content/en/byoc', snapshotPath, activePath], devRoot, temporary)
-    const collected = await observeGuidesPage({repo: request.sourceRepository, dev: devRoot, pageId: request.pageId,
+    await exportBatchTree(request.devRepository, request.pins.dev, [
+      'content/en/guides',
+      'content/en/byoc',
+      ...(devSnapshotProbe ? [snapshotPath] : []),
+      ...(devActiveProbe ? [activePath] : []),
+    ], devRoot, temporary)
+    const collected = await observeGuidesPage({repo: request.sourceRepository, dev: devRoot, repositoryRoot: configRoot, pageId: request.pageId,
       current: configured.current, oldNext: configured.oldNext, target: request.pins.source,
       configuration: loaded.configuration, previousConfiguration: loaded.configuration,
       versions: {master: request.pins.master, dev: request.pins.dev, tools: {zdoc: request.pins.trustedTools}}, fetcher})
@@ -650,23 +673,93 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
       }
       images.push({role, images: contract.batchSorted(captured, contract.batchImageKey)})
     }
-    const devFiles = await reads.inventory(request.devRepository, request.pins.dev, ['content/en/guides', 'content/en/byoc', snapshotPath, activePath])
+    const devRootsToInventory = controlPlaneSource === 'git-toc'
+      ? ['content/en/guides', 'content/en/byoc']
+      : ['content/en/guides', 'content/en/byoc', snapshotPath, activePath]
+    const devFiles = await reads.inventory(request.devRepository, request.pins.dev, devRootsToInventory)
     const proofDev = [...await devProof.inventory(request.pins.dev, 'content/en/guides'), ...await devProof.inventory(request.pins.dev, 'content/en/byoc')]
     if (!equal(devFiles.filter(f => f.path.startsWith('content/en/')), contract.batchSorted(proofDev, f => f.path))) throw Error('BATCH_DEV_INVENTORY_INVALID')
-    const manifestPaths = [activePath, snapshotPath]
-    for (const path of manifestPaths) {
-      const file = devFiles.find(entry => entry.path === path)
-      if (!file || file.oid !== await devProof.regularOid(request.pins.dev, path)) throw Error('BATCH_DEV_MATERIAL_UNAVAILABLE')
-    }
     const namespaceFiles = devFiles.filter(f => /^(content\/en\/(guides|byoc))\/.+\.mdx?$/.test(f.path))
-    const devBlobs = await devProof.readVerifiedBlobs([...namespaceFiles, ...devFiles.filter(file => manifestPaths.includes(file.path))].map(file => file.oid))
-    const namespaceOutputs = []
-    for (const file of namespaceFiles) {
-      namespaceOutputs.push({manual: file.path.startsWith('content/en/guides/') ? 'guides' : 'guides-byoc', path: file.path, oid: file.oid, ref: retain(devBlobs.get(file.oid)!)})
+    let namespaceRef: BlobRef
+    if (controlPlaneSource === 'git-toc') {
+      const devBlobs = await devProof.readVerifiedBlobs(namespaceFiles.map(file => file.oid))
+      const namespaceOutputs = namespaceFiles.map(file => ({
+        manual: file.path.startsWith('content/en/guides/') ? 'guides' as const : 'guides-byoc' as const,
+        path: file.path,
+        oid: file.oid,
+        ref: retain(devBlobs.get(file.oid)!),
+      }))
+      const outputPathByStem = new Map<string, string>()
+      for (const file of namespaceOutputs) {
+        outputPathByStem.set(file.path.replace(/\.mdx?$/, ''), file.path)
+      }
+      const tocControlPlane = await loadTocGuidesControlPlaneFromStore({
+        store: configProof,
+        masterCommit: request.pins.master,
+        devStore: devProof,
+        devCommit: request.pins.dev,
+        checkOrphans: false,
+      })
+      const baseActive = toActiveState(tocControlPlane.view, { existingActive: tocControlPlane.baselineActive })
+      const activePages = []
+      for (const entry of baseActive.pages) {
+        const hasReceipt = tocControlPlane.baselineActive?.pages.some(p => p.page === entry.page)
+          || await devProof.optionalFile(request.pins.dev, sharedReceiptPath('guides', entry.page)) !== null
+        if (hasReceipt) activePages.push(entry)
+      }
+      const syntheticActive = { schema_version: 1 as const, pages: activePages }
+      const compat = toCompatibilitySnapshot(tocControlPlane.view, {
+        tocTreeSha256: tocControlPlane.tocTreeSha256,
+        generatedAt: '1970-01-01T00:00:00.000Z',
+        sourceDir: 'packages/docs-tooling/src/lark/meta/sources/guides',
+        baseAppToken: tocBaseAppToken('en'),
+        idFactory: createTocIdFactory(),
+        sourceBranch: 'dev',
+        targetsBuilt: ['zilliz.saas', 'zilliz.paas'],
+      })
+      const syntheticSnapshot = {
+        ...compat,
+        records: compat.records.map(rec => {
+          if (rec.source_kind !== 'shared-page' || !rec.shared_page) return rec
+          const tocPage = tocControlPlane.view.pagesById.get(rec.shared_page.page)
+          const resolvedOutputs = (tocPage?.publish ?? []).map(pub => {
+            const stem = `${resolveManualPublication(pub.manual, 'en').publication.contentRoot}/${pub.path}`
+            return outputPathByStem.get(stem) ?? `${stem}.mdx`
+          }).sort(compareUtf8)
+          return {
+            ...rec,
+            output_paths: resolvedOutputs.length ? resolvedOutputs : [...rec.output_paths],
+            shared_page: {
+              group: rec.shared_page.group,
+              page: rec.shared_page.page,
+              record: sharedReceiptPath('guides', rec.shared_page.page),
+              inputs_sha256: tocControlPlane.tocTreeSha256,
+            },
+          }
+        }),
+      }
+      namespaceRef = object({
+        commit: request.pins.dev,
+        activeRef: retain(canonicalBytes(syntheticActive)),
+        snapshotRef: retain(canonicalBytes(syntheticSnapshot)),
+        controlPlaneSource: 'git-toc' as const,
+        outputs: contract.batchSorted(namespaceOutputs, o => `${o.manual}:${o.path}`),
+      })
+    } else {
+      const manifestPaths = [activePath, snapshotPath]
+      for (const path of manifestPaths) {
+        const file = devFiles.find(entry => entry.path === path)
+        if (!file || file.oid !== await devProof.regularOid(request.pins.dev, path)) throw Error('BATCH_DEV_MATERIAL_UNAVAILABLE')
+      }
+      const devBlobs = await devProof.readVerifiedBlobs([...namespaceFiles, ...devFiles.filter(file => manifestPaths.includes(file.path))].map(file => file.oid))
+      const namespaceOutputs = []
+      for (const file of namespaceFiles) {
+        namespaceOutputs.push({manual: file.path.startsWith('content/en/guides/') ? 'guides' : 'guides-byoc', path: file.path, oid: file.oid, ref: retain(devBlobs.get(file.oid)!)})
+      }
+      const retainedManifest = (path: string) => retain(devBlobs.get(devFiles.find(file => file.path === path)!.oid)!)
+      namespaceRef = object({commit: request.pins.dev, activeRef: retainedManifest(activePath), snapshotRef: retainedManifest(snapshotPath),
+        outputs: contract.batchSorted(namespaceOutputs, o => `${o.manual}:${o.path}`)})
     }
-    const retainedManifest = (path: string) => retain(devBlobs.get(devFiles.find(file => file.path === path)!.oid)!)
-    const namespaceRef = object({commit: request.pins.dev, activeRef: retainedManifest(activePath), snapshotRef: retainedManifest(snapshotPath),
-      outputs: contract.batchSorted(namespaceOutputs, o => `${o.manual}:${o.path}`)})
     const configBlobs = await configProof.readVerifiedBlobs(configFiles.map(file => file.oid))
     const configRefs = []
     for (const file of configFiles) {
@@ -786,7 +879,7 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
         }
       }
     }
-    const collectHistoricalCandidate = createHistoricalCandidateCollector({repo: request.sourceRepository, dev: devRoot, pageId: request.pageId,
+    const collectHistoricalCandidate = createHistoricalCandidateCollector({repo: request.sourceRepository, dev: devRoot, repositoryRoot: configRoot, pageId: request.pageId,
       configuration: loaded.configuration, fetcher: {async fetch(url) {
         const point = historicalInventory.getStore()
         if (!point) throw Error('BATCH_SOURCE_INVENTORY_INVALID')
@@ -1121,13 +1214,42 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
   try {
     const facts = await retainedMetadata(api, scope.run.id), {run} = facts
     if (!isBatchFetchRun(run) || run.id !== scope.run.id || run.head_sha !== scope.run.head) throw Error('BATCH_RUN_BINDING_INVALID')
-    const stage = immutable(await acquireLifecycleStage(api, facts, directory, 'Ac7xbs2k1ad7bjsCXr0ccHe9nMh'))
+    const stage = immutable(await acquireLifecycleStage(api, facts, directory, ['Ac7xbs2k1ad7bjsCXr0ccHe9nMh', tocBaseAppToken('en')]))
+    const isGitTocStage = stage.snapshot.control_plane_source === 'git-toc' || stage.snapshot.base_app_token === tocBaseAppToken('en')
     const common = await acquireReviewedCommon(api, facts, pins.dev, stage), trusted = await context.facts()
     const scan = stepWindow(successfulJob(facts.jobs, 'produce_guides_sources / fetch', run), 'Fetch shared guides sources')
     if (!scan) throw Error('BASE_SCAN_ATTEMPT_UNPROVEN')
     const devStore = await BatchGitStore.open(request.devRepository, batchBudget())
-    const active = validateActiveState(JSON.parse(new TextDecoder('utf8', {fatal: true}).decode((await devStore.file(pins.dev, 'generated/en/manifests/shared-pages/guides/active.json')).bytes)))
-    const served = JSON.parse(new TextDecoder('utf8', {fatal: true}).decode((await devStore.file(pins.dev, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')).bytes))
+    let active: ReturnType<typeof validateActiveState> | null = null
+    let served: { records: { record_id: string; release_channel: string; output_paths: string[] }[] } | null = null
+    let tocControlPlane: Awaited<ReturnType<typeof loadTocGuidesControlPlaneFromGit>> | null = null
+    const currentStemOwners = new Map<string, Set<string>>()
+    if (isGitTocStage) {
+      tocControlPlane = await loadTocGuidesControlPlaneFromGit({
+        site: 'en',
+        masterRepository: toolingRoot,
+        masterCommit: pins.master,
+        devRepository: request.devRepository,
+        devCommit: pins.dev,
+        checkOrphans: false,
+      })
+      for (const tocPage of tocControlPlane.view.pages) {
+        if (tocPage.hidden || tocPage.channel !== 'current') continue
+        for (const pub of tocPage.publish) {
+          const stem = `${resolveManualPublication(pub.manual, 'en').publication.contentRoot}/${pub.path}`
+          const owners = currentStemOwners.get(stem) ?? new Set<string>()
+          owners.add(tocPage.pageId)
+          currentStemOwners.set(stem, owners)
+        }
+      }
+      const activeBlob = await devStore.optionalFile(pins.dev, 'generated/en/manifests/shared-pages/guides/active.json')
+      if (activeBlob) active = validateActiveState(JSON.parse(new TextDecoder('utf8', {fatal: true}).decode(activeBlob.bytes)))
+      const servedBlob = await devStore.optionalFile(pins.dev, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')
+      if (servedBlob) served = JSON.parse(new TextDecoder('utf8', {fatal: true}).decode(servedBlob.bytes))
+    } else {
+      active = validateActiveState(JSON.parse(new TextDecoder('utf8', {fatal: true}).decode((await devStore.file(pins.dev, 'generated/en/manifests/shared-pages/guides/active.json')).bytes)))
+      served = JSON.parse(new TextDecoder('utf8', {fatal: true}).decode((await devStore.file(pins.dev, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json')).bytes))
+    }
     const bundle = JSON.parse(await (await import('node:fs/promises')).readFile(join(stage.payload, 'tmp/docs-tooling/en/shared-pages/guides/bundle.json'), 'utf8'))
     const rows: BatchQualificationRow[] = []
     const retiredPages: { pageId: string; retireReason: 'retire-in-next' | 'record-deleted'; recordId?: string }[] = []
@@ -1139,7 +1261,7 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
       const observed = await selectedObservation(api, facts, stage.manifest, stage.snapshot, stage.payload,
         {page: page.pageId, producerRepo: toolingRoot, devRepo: request.devRepository, dev: pins.dev}, undefined, {context, grant, common})
       if (!('identity' in observed)) throw Error(observed.reason)
-      const record = observedRecord(bundle, stage.snapshot, page.pageId)
+      const record = observedRecord(bundle, stage.snapshot, page.pageId, tocControlPlane ? { tocView: tocControlPlane.view } : undefined)
       const isRetiredDeletion = 'retiredDeletion' in observed && observed.retiredDeletion === true
       const isRetiredInNext = record?.record.release_channel === 'retire-in-next'
       if (isRetiredDeletion || isRetiredInNext) {
@@ -1178,9 +1300,21 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
         context.classified(page.pageId)
         continue
       }
-      if (!record || record.record.release_channel !== 'current' || !Array.isArray(active.pages) ||
-        active.pages.filter((p: {page: string; record: string}) => p.page === page.pageId || p.record === observed.recordId).length !== 1 ||
-        !active.pages.some((p: {page: string; record: string}) => p.page === page.pageId && p.record === observed.recordId)) throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
+      if (isGitTocStage) {
+        const tocPage = tocControlPlane!.view.pagesById.get(page.pageId)
+        if (!record || record.record.release_channel !== 'current' || !tocPage || tocPage.hidden || tocPage.owner !== 'shared-docs' || tocPage.channel !== 'current') {
+          throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
+        }
+        if (active && (!Array.isArray(active.pages) ||
+          active.pages.filter((p: {page: string; record: string}) => p.page === page.pageId || p.record === observed.recordId).length !== 1 ||
+          !active.pages.some((p: {page: string; record: string}) => p.page === page.pageId && p.record === observed.recordId))) {
+          throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
+        }
+      } else {
+        if (!record || record.record.release_channel !== 'current' || !active || !Array.isArray(active.pages) ||
+          active.pages.filter((p: {page: string; record: string}) => p.page === page.pageId || p.record === observed.recordId).length !== 1 ||
+          !active.pages.some((p: {page: string; record: string}) => p.page === page.pageId && p.record === observed.recordId)) throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
+      }
       const classified = classifyLifecycle({reasons: [], records: [{record_id: record.record.record_id, table_id: record.record.table_id, slug: record.record.slug, placement_type: record.record.placement_type, release_channel: record.record.release_channel, source_kind: record.record.source_kind, shared_page: record.record.shared_page, output_paths: observed.outputPaths}],
         generatedAt: observed.observedAt, observedPage: page.pageId, identity: {}}, page.pageId, config.publish, clockMs)
       if (classified.state !== 'active' || classified.reasons.length) throw Error(classified.reasons[0] ?? 'BATCH_CLASSIFICATION_INVALID')
@@ -1191,8 +1325,16 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
       if (receipt.inputs.milvus_docs.current !== lock.current || receipt.page !== page.pageId || (receipt.channel ?? 'current') !== 'current') throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
       const outputTuples = []
       for (const output of batchSorted(record.outcome.outputs as {manual: 'guides' | 'guides-byoc'; path: string; sha256: string}[], o => `${o.manual}:${o.path}`)) {
-        const owners = served.records.filter((r: {record_id: string; release_channel: string; output_paths: string[]}) => r.release_channel === 'current' && r.output_paths?.includes(output.path))
-        if (owners.length !== 1 || owners[0].record_id !== observed.recordId) throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
+        if (isGitTocStage) {
+          const stemOwners = currentStemOwners.get(output.path.replace(/\.mdx?$/, ''))
+          if (!stemOwners || stemOwners.size !== 1 || !stemOwners.has(page.pageId)) throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
+        }
+        if (served) {
+          const owners = served.records.filter((r: {record_id: string; release_channel: string; output_paths: string[]}) => r.release_channel === 'current' && r.output_paths?.includes(output.path))
+          if (owners.length !== 1 || owners[0].record_id !== observed.recordId) throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
+        } else if (!isGitTocStage) {
+          throw Error('PUBLISHED_CURRENT_OWNER_MISMATCH')
+        }
         const blob = await devStore.file(pins.dev, output.path)
         if (rawSha256(blob.bytes) !== output.sha256) throw Error('PUBLISHED_OUTPUT_MISMATCH')
         outputTuples.push({manual: output.manual, path: output.path, oid: blob.oid, bytes: blob.bytes.length, sha256: output.sha256})
@@ -1205,7 +1347,8 @@ export async function qualifyBatchLifecycle(data: BatchQualifierRequest, issue: 
         baseline: stage.manifest.devBaselineSha, resultSha: identity.publicationResultSha, sampledDev: pins.dev, outcomeKind: record.outcome.status,
         receiptPath, receiptOid: receiptBlob.oid, receiptBytes: receiptBlob.bytes.length, receiptSha256: rawSha256(receiptBlob.bytes), outputTuples,
         bundleSha256: identity.bundleSha256, publicationSnapshotSha256: identity.publicationSnapshotSha256,
-        publishedOutputsSha256: identity.publishedOutputsSha256, classification: {state: 'active', channel: 'current', reasons: []}})
+        publishedOutputsSha256: identity.publishedOutputsSha256, classification: {state: 'active', channel: 'current', reasons: []},
+        ...(isGitTocStage ? { controlPlaneSource: 'git-toc' as const } : {})})
       context.classified(page.pageId)
     }
     await devStore.verify()

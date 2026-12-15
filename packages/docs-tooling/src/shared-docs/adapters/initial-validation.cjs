@@ -19,8 +19,11 @@ const {loadTypeScript} = require(path.join(tooling, 'scripts/lib/load-typescript
 const {parsePageConfig} = loadTypeScript(path.join(__dirname, '../core/config'))
 const {parseYaml} = loadTypeScript(path.join(__dirname, '../core/yaml'))
 const {parseLock} = loadTypeScript(path.join(__dirname, '../core/lock'))
+const {parseTocIndexYaml, parseTocSectionYaml} = loadTypeScript(path.join(__dirname, '../../toc/core/schema'))
+const {detectGuidesControlPlaneSource, GUIDES_TOC_DIR} = loadTypeScript(path.join(__dirname, './toc-guides'))
 const {DOC_HEADING_TAGS} = loadTypeScript(path.join(tooling, 'packages/docs-ui/src/shared/utils/docHeadingTags'))
 const snapshotPath = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
+const sharedManifestDir = 'generated/en/manifests/shared-pages/guides'
 const manuals = ['guides', 'guides-byoc']
 const manualRoots = {guides: 'content/en/guides', 'guides-byoc': 'content/en/byoc'}
 const pageYamlPattern = /^shared-docs\/guides\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*)\/page\.yaml$/
@@ -47,8 +50,13 @@ function devSlugAt(dev, root, relative) {
 function devSlugLocations(dev, root, cache) {
   if (!cache.has(root)) {
     const locations = new Map()
+    const baseDir = path.join(dev, root)
+    if (!fs.existsSync(baseDir)) {
+      cache.set(root, locations)
+      return locations
+    }
     const walk = prefix => {
-      for (const entry of fs.readdirSync(path.join(dev, root, prefix), {withFileTypes: true})) {
+      for (const entry of fs.readdirSync(path.join(baseDir, prefix), {withFileTypes: true})) {
         const relative = prefix ? `${prefix}/${entry.name}` : entry.name
         if (entry.isDirectory()) walk(relative)
         else if (entry.isFile() && /\.mdx?$/.test(entry.name)) {
@@ -62,11 +70,48 @@ function devSlugLocations(dev, root, cache) {
   }
   return cache.get(root)
 }
-function prepareInitialValidation({repository, dev, base, head, devSha, out}) {
+function readHeadTocSlugs(repository, head) {
+  const indexRaw = git(repository, 'show', `${head}:${GUIDES_TOC_DIR}/index.yaml`)
+  const parsedIndex = parseTocIndexYaml(indexRaw, {site: 'en', file: 'index.yaml'})
+  if ('errors' in parsedIndex) return new Set()
+  const slugs = new Set()
+  const visitNodes = nodes => {
+    for (const node of nodes || []) {
+      if (node.kind === 'page' && node.status !== 'hidden') slugs.add(node.page)
+      else if (node.kind === 'group') {
+        if (typeof node.index === 'string' && node.index) slugs.add(node.index)
+        visitNodes(node.pages)
+      }
+    }
+  }
+  const files = []
+  for (const section of parsedIndex.index.sections) {
+    if (typeof section.index === 'string' && section.index) slugs.add(section.index)
+    files.push(section.file)
+  }
+  if (parsedIndex.index.extra_sidebars?.releasesSidebar?.file) {
+    files.push(parsedIndex.index.extra_sidebars.releasesSidebar.file)
+  }
+  for (const file of files) {
+    let raw
+    try { raw = git(repository, 'show', `${head}:${GUIDES_TOC_DIR}/${file}`) } catch { continue }
+    const parsedSection = parseTocSectionYaml(file, raw, {site: 'en', file})
+    if (!('errors' in parsedSection)) visitNodes(parsedSection.section.pages)
+  }
+  return slugs
+}
+function prepareInitialValidation({repository, dev, base, head, devSha, out, source, env}) {
   for (const sha of [base, head, devSha]) if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error('Exact Git identities required')
   repository = fs.realpathSync(repository); dev = fs.realpathSync(dev); out = path.resolve(out)
   if (git(repository, 'rev-parse', 'HEAD') !== head || git(dev, 'rev-parse', 'HEAD') !== devSha) throw new Error('Checkout identity changed')
   if (inside(dev, out) || inside(out, dev) || fs.existsSync(out)) throw new Error('Fixture output must be absent and separate from dev')
+  const controlPlaneSource = detectGuidesControlPlaneSource({
+    source,
+    masterRepository: repository,
+    masterCommit: head,
+    devRoot: dev,
+    env: env ?? process.env,
+  })
   const names = execFileSync('git', ['-C', repository, 'diff', '--name-only', '-z', '--diff-filter=A', base, head, '--', 'shared-docs/guides/pages/'], {encoding: 'utf8'}).split('\0').filter(file => pageYamlPattern.test(file))
   const snapshotFile = path.join(dev, snapshotPath)
   const snapshotText = fs.existsSync(snapshotFile) ? fs.readFileSync(snapshotFile, 'utf8') : null
@@ -79,6 +124,15 @@ function prepareInitialValidation({repository, dev, base, head, devSha, out}) {
     }
     return snapshot
   }
+  let headTocSlugs = null
+  const readTocSlugs = () => {
+    if (!headTocSlugs) headTocSlugs = readHeadTocSlugs(repository, head)
+    return headTocSlugs
+  }
+  const hasDevReceipt = page => fs.existsSync(path.join(dev, sharedManifestDir, `${page}.json`))
+  const hasGuidesRecord = page => controlPlaneSource === 'git-toc'
+    ? readTocSlugs().has(page)
+    : Boolean(readSnapshot()?.records.some(record => record.slug === page))
   const betaValues = DOC_HEADING_TAGS.filter(tag => tag !== 'BYOC')
   const initial = []
   for (const file of names) {
@@ -88,7 +142,13 @@ function prepareInitialValidation({repository, dev, base, head, devSha, out}) {
     const targets = parsed.config.publish.map(target => ({...target, root: `content/en/${target.manual === 'guides' ? 'guides' : 'byoc'}`}))
     const exists = targets.map(target => ['.md', '.mdx'].some(ext => fs.existsSync(path.join(dev, target.root, target.path + ext))))
     if (exists.every(Boolean)) continue // Ordinary generation validates real existing metadata.
-    if (exists.some(Boolean) || readSnapshot()?.records.some(record => record.slug === page)) throw new Error(`Cannot fixture an existing or partially present page: ${page}`)
+    // In git-toc mode a PR may add page.yaml and register the page in toc/en/guides/*.yaml
+    // together (Design 13 §7.1 Scenario 2); determine pre-existence strictly from dev state
+    // (content files and dev receipts), never from head:toc/en/guides/.
+    const alreadyExistsOnDev = controlPlaneSource === 'git-toc'
+      ? exists.some(Boolean) || hasDevReceipt(page)
+      : exists.some(Boolean) || Boolean(readSnapshot()?.records.some(record => record.slug === page))
+    if (alreadyExistsOnDev) throw new Error(`Cannot fixture an existing or partially present page: ${page}`)
     const lock = parseLock(git(repository, 'show', `${head}:${path.posix.dirname(file)}/lock.yaml`))
     if ('errors' in lock || lock.lock.current !== lock.lock.next) throw new Error(`Initial page requires equal bot-pinned versions: ${page}`)
     initial.push({page, targets, source: parsed.config.source.file, pin: lock.lock.current})
@@ -107,8 +167,8 @@ function prepareInitialValidation({repository, dev, base, head, devSha, out}) {
       if (devSlugAt(dev, root, target.path) === page) continue // Dev already publishes the declared path.
       const locations = devSlugLocations(dev, root, locationCache).get(page) ?? []
       if (locations.length !== 1) break // No unambiguous dev location to fabricate the arrival from.
-      // Generation requires the retained record for both guides-family manuals (build-page isGuidesManual).
-      if (!readSnapshot()?.records.some(record => record.slug === page)) break
+      // Generation requires the control-plane record for both guides-family manuals (build-page isGuidesManual).
+      if (!hasGuidesRecord(page)) break
       // An occupant under either extension blocks the arrival; generation reports the collision.
       if (['.md', '.mdx'].some(ext => fs.existsSync(path.join(dev, root, target.path + ext)))) break
       moves.push({manual: target.manual, root, from: locations[0], to: target.path + path.extname(locations[0])})
@@ -117,19 +177,26 @@ function prepareInitialValidation({repository, dev, base, head, devSha, out}) {
   }
   if (!initial.length && !relocations.length) return {dev, fixture: false, initialPages: [], relocatedPages: []}
   fs.mkdirSync(out, {recursive: true})
-  fs.cpSync(path.join(dev, 'content/en'), path.join(out, 'content/en'), {recursive: true})
-  const records = readSnapshot()?.records ?? []
+  if (fs.existsSync(path.join(dev, 'content/en'))) {
+    fs.cpSync(path.join(dev, 'content/en'), path.join(out, 'content/en'), {recursive: true})
+  }
+  if (fs.existsSync(path.join(dev, sharedManifestDir))) {
+    fs.cpSync(path.join(dev, sharedManifestDir), path.join(out, sharedManifestDir), {recursive: true})
+  }
+  const records = controlPlaneSource === 'feishu-snapshot' ? (readSnapshot()?.records ?? []) : []
   for (const item of initial) {
     for (const target of item.targets) {
       const file = path.join(out, target.root, target.path + '.mdx'); fs.mkdirSync(path.dirname(file), {recursive: true})
       fs.writeFileSync(file, `---\nslug: /${item.page}\nsidebar_label: ${JSON.stringify(item.page)}\nsidebar_position: 0\n---\n`)
     }
-    records.push({record_id: `validation-only-${item.page}`, slug: item.page, placement_type: 'canonical', release_channel: 'NEXT',
-      publish_targets: item.targets.map(t => t.manual === 'guides' ? 'Zilliz.SaaS' : 'Zilliz.PaaS'),
-      output_paths: item.targets.map(t => `${t.root}/${t.path}.mdx`)})
+    if (controlPlaneSource === 'feishu-snapshot') {
+      records.push({record_id: `validation-only-${item.page}`, slug: item.page, placement_type: 'canonical', release_channel: 'NEXT',
+        publish_targets: item.targets.map(t => t.manual === 'guides' ? 'Zilliz.SaaS' : 'Zilliz.PaaS'),
+        output_paths: item.targets.map(t => `${t.root}/${t.path}.mdx`)})
+    }
   }
   // Fabricated initial-page records must reach the written snapshot even when dev carries none.
-  if (!snapshot && records.length) snapshot = {records}
+  if (controlPlaneSource === 'feishu-snapshot' && !snapshot && records.length) snapshot = {records}
   for (const {page, moves} of relocations) {
     for (const move of moves) {
       const source = path.join(out, move.root, move.from)
@@ -137,21 +204,26 @@ function prepareInitialValidation({repository, dev, base, head, devSha, out}) {
       fs.mkdirSync(path.dirname(destination), {recursive: true})
       fs.renameSync(source, destination)
       try { fs.rmdirSync(path.dirname(source)) } catch { /* Older siblings keep the directory. */ }
-      const record = records.find(entry => entry.slug === page)
-      if (record?.output_paths) {
-        const fromAbsolute = `${move.root}/${move.from.replace(/\.(md|mdx)$/, '')}`
-        const toAbsolute = `${move.root}/${move.to.replace(/\.(md|mdx)$/, '')}`
-        const retarget = value => typeof value === 'string' && value.startsWith(`${fromAbsolute}.`) ? `${toAbsolute}${value.slice(fromAbsolute.length)}` : value
-        record.output_paths = Array.isArray(record.output_paths) ? record.output_paths.map(retarget)
-          : Object.fromEntries(Object.entries(record.output_paths).map(([key, value]) => [key, retarget(value)]))
+      if (controlPlaneSource === 'feishu-snapshot') {
+        const record = records.find(entry => entry.slug === page)
+        if (record?.output_paths) {
+          const fromAbsolute = `${move.root}/${move.from.replace(/\.(md|mdx)$/, '')}`
+          const toAbsolute = `${move.root}/${move.to.replace(/\.(md|mdx)$/, '')}`
+          const retarget = value => typeof value === 'string' && value.startsWith(`${fromAbsolute}.`) ? `${toAbsolute}${value.slice(fromAbsolute.length)}` : value
+          record.output_paths = Array.isArray(record.output_paths) ? record.output_paths.map(retarget)
+            : Object.fromEntries(Object.entries(record.output_paths).map(([key, value]) => [key, retarget(value)]))
+        }
       }
     }
   }
-  fs.mkdirSync(path.dirname(path.join(out, snapshotPath)), {recursive: true})
-  fs.writeFileSync(path.join(out, snapshotPath), snapshot ? `${JSON.stringify(snapshot)}\n` : snapshotText ?? '{"records": []}\n')
+  if (controlPlaneSource === 'feishu-snapshot') {
+    fs.mkdirSync(path.dirname(path.join(out, snapshotPath)), {recursive: true})
+    fs.writeFileSync(path.join(out, snapshotPath), snapshot ? `${JSON.stringify(snapshot)}\n` : snapshotText ?? '{"records": []}\n')
+  }
   const manifest = {kind: 'shared-docs-initial-validation-fixture', publication: false, base, head, devSha, initialPages: initial,
     relocatedPages: relocations.flatMap(({page, moves}) => moves.map(move => ({page, ...move}))),
-    ...(snapshotText !== null ? {retainedSnapshotSha256: createHash('sha256').update(snapshotText).digest('hex')} : {})}
+    ...(controlPlaneSource === 'git-toc' ? {controlPlaneSource: 'git-toc'} : {}),
+    ...(snapshotText !== null && controlPlaneSource === 'feishu-snapshot' ? {retainedSnapshotSha256: createHash('sha256').update(snapshotText).digest('hex')} : {})}
   fs.writeFileSync(path.join(out, 'initial-validation.json'), JSON.stringify(manifest, null, 2) + '\n')
   return {dev: out, fixture: true, initialPages: initial.map(item => item.page), relocatedPages: relocations.map(item => item.page)}
 }

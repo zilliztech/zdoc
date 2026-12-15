@@ -428,7 +428,9 @@ const batchMasterProtectedExact = new Set([
 const batchMasterProtectedPrefixes = [
   'shared-docs/guides/',
   'config/guides/en/',
+  'toc/en/guides/',
   'packages/docs-tooling/src/shared-docs/',
+  'packages/docs-tooling/src/toc/',
   'scripts/docs-workflow/shared-guides-update/',
 ]
 // Mirror packages/docs-tooling/src/shared-docs/adapters/updates/batch-github.ts.
@@ -531,6 +533,295 @@ const pageIdPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const guidesLockPathPattern = /^shared-docs\/guides\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*)\/lock\.yaml$/
 const publishedSnapshotPath = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
 const activeStatePath = 'generated/en/manifests/shared-pages/guides/active.json'
+const publicationManifestPath = 'generated/en/manifests/shared-pages/guides/_publication.json'
+const tocGuidesDir = 'toc/en/guides'
+const tocYamlFilePattern = /^[A-Za-z0-9._-]+\.ya?ml$/
+const validTocChannels = new Set(['current', 'next', 'retire-in-next'])
+
+function tocRecordIdEn(pageId) {
+  return 'toc' + createHash('sha256').update(`guides-record:en:${pageId}`).digest('hex').slice(0, 24)
+}
+
+function stripYamlComment(line) {
+  let quote = null
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i]
+    if (quote) {
+      if (ch === '\\' && quote === '"') { i++; continue }
+      if (ch === quote) quote = null
+      continue
+    }
+    if (ch === "'" || ch === '"') { quote = ch; continue }
+    if (ch === '#' && (i === 0 || /\s/.test(line[i - 1]))) return line.slice(0, i)
+  }
+  return line
+}
+
+function unquoteYamlScalar(raw) {
+  const value = raw.trim()
+  if (value.length >= 2 && value.startsWith("'") && value.endsWith("'")) {
+    return value.slice(1, -1).replaceAll("''", "'")
+  }
+  if (value.length >= 2 && value.startsWith('"') && value.endsWith('"')) {
+    return value.slice(1, -1).replace(/\\(["\\])/g, '$1')
+  }
+  return value
+}
+
+function parseFlowMapping(raw) {
+  const text = raw.trim()
+  check(text.startsWith('{') && text.endsWith('}'), 'INVALID_MASTER_TOC_YAML')
+  const inner = text.slice(1, -1)
+  const parts = []
+  let start = 0, depth = 0, quote = null
+  for (let i = 0; i < inner.length; i++) {
+    const ch = inner[i]
+    if (quote) {
+      if (ch === '\\' && quote === '"') { i++; continue }
+      if (ch === quote) quote = null
+      continue
+    }
+    if (ch === "'" || ch === '"') { quote = ch; continue }
+    if (ch === '[' || ch === '{') { depth++; continue }
+    if (ch === ']' || ch === '}') { depth--; check(depth >= 0, 'INVALID_MASTER_TOC_YAML'); continue }
+    if (ch === ',' && depth === 0) { parts.push(inner.slice(start, i)); start = i + 1 }
+  }
+  check(depth === 0 && quote === null, 'INVALID_MASTER_TOC_YAML')
+  parts.push(inner.slice(start))
+  const out = {}
+  for (const part of parts) {
+    const trimmed = part.trim()
+    if (!trimmed) continue
+    let colon = -1, q = null
+    for (let i = 0; i < trimmed.length; i++) {
+      const ch = trimmed[i]
+      if (q) { if (ch === '\\' && q === '"') { i++; continue } if (ch === q) q = null; continue }
+      if (ch === "'" || ch === '"') { q = ch; continue }
+      if (ch === ':') { colon = i; break }
+    }
+    check(colon > 0, 'INVALID_MASTER_TOC_YAML')
+    const key = unquoteYamlScalar(trimmed.slice(0, colon))
+    const val = trimmed.slice(colon + 1).trim()
+    out[key] = val.startsWith('[') || val.startsWith('{') ? val : unquoteYamlScalar(val)
+  }
+  return out
+}
+
+function parseTocIndexSpec(text) {
+  const files = []
+  const indexPages = []
+  let inSections = false
+  let inExtraSidebars = false
+  let inReleasesSidebar = false
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = stripYamlComment(rawLine).replace(/\s+$/, '')
+    if (!line.trim()) continue
+    const indent = line.length - line.trimStart().length
+    const trimmed = line.trim()
+    if (indent === 0) {
+      inSections = trimmed === 'sections:'
+      inExtraSidebars = trimmed === 'extra_sidebars:'
+      inReleasesSidebar = false
+      continue
+    }
+    if (inSections) {
+      if (trimmed.startsWith('- {')) {
+        const map = parseFlowMapping(trimmed.slice(2))
+        check(typeof map.file === 'string' && tocYamlFilePattern.test(map.file), 'INVALID_MASTER_TOC_YAML')
+        files.push(map.file)
+        if (typeof map.index === 'string' && map.index) indexPages.push({ page: map.index, channel: map.channel || 'current' })
+      } else if (/^(?:-\s+)?file:\s*/.test(trimmed)) {
+        const file = unquoteYamlScalar(trimmed.replace(/^(?:-\s+)?file:\s*/, ''))
+        check(tocYamlFilePattern.test(file), 'INVALID_MASTER_TOC_YAML')
+        files.push(file)
+      } else if (/^(?:-\s+)?index:\s*/.test(trimmed)) {
+        const indexPage = unquoteYamlScalar(trimmed.replace(/^(?:-\s+)?index:\s*/, ''))
+        if (indexPage) indexPages.push({ page: indexPage, channel: 'current' })
+      }
+      continue
+    }
+    if (inExtraSidebars) {
+      if (trimmed === 'releasesSidebar:') { inReleasesSidebar = true; continue }
+      if (indent <= 2) { inReleasesSidebar = false; continue }
+      if (inReleasesSidebar && /^file:\s*/.test(trimmed)) {
+        const file = unquoteYamlScalar(trimmed.replace(/^file:\s*/, ''))
+        check(tocYamlFilePattern.test(file), 'INVALID_MASTER_TOC_YAML')
+        files.push(file)
+      }
+    }
+  }
+  check(files.length > 0, 'INVALID_MASTER_TOC_YAML')
+  return { files, indexPages }
+}
+
+function parseTargetsList(raw, fallback) {
+  if (raw === undefined || raw === null || raw === '') return new Set(fallback)
+  const trimmed = String(raw).trim()
+  check(trimmed.startsWith('[') && trimmed.endsWith(']'), 'INVALID_MASTER_TOC_YAML')
+  const inner = trimmed.slice(1, -1).trim()
+  check(inner.length > 0, 'INVALID_MASTER_TOC_YAML')
+  const targets = new Set()
+  for (const part of inner.split(',')) {
+    const val = unquoteYamlScalar(part.trim())
+    check(val === 'saas' || val === 'paas' || val === 'byoc', 'INVALID_MASTER_TOC_YAML')
+    targets.add(val === 'byoc' ? 'paas' : val)
+  }
+  return targets
+}
+
+/** Zero-dependency parser for toc/en/guides/*.yaml returning mounted page channels and visibility. */
+export function parseMasterTocPages(filesByName) {
+  check(filesByName instanceof Map && filesByName.has('index.yaml'), 'INVALID_MASTER_TOC_YAML')
+  const { files: referencedFiles, indexPages } = parseTocIndexSpec(filesByName.get('index.yaml'))
+  const referencedSet = new Set(['index.yaml', ...referencedFiles])
+  for (const file of referencedFiles) check(filesByName.has(file), 'TOC_INDEX_FILE_MISMATCH')
+  for (const file of filesByName.keys()) check(referencedSet.has(file), 'TOC_INDEX_FILE_MISMATCH')
+
+  const defaultTargets = ['saas', 'paas']
+  const pages = new Map()
+  const targetsByPage = new Map()
+  const recordPage = (page, channel, hidden, targets) => {
+    check(pageIdPattern.test(page), 'INVALID_MASTER_TOC_YAML')
+    check(validTocChannels.has(channel), 'INVALID_MASTER_TOC_YAML')
+    const normalizedTargets = targets instanceof Set ? targets : new Set(targets || defaultTargets)
+    const existing = pages.get(page)
+    if (existing) {
+      check(existing.channel === channel && existing.hidden === Boolean(hidden), 'CONFLICTING_MASTER_TOC_PAGE')
+      const prevTargets = targetsByPage.get(page)
+      for (const t of normalizedTargets) {
+        check(!prevTargets.has(t), 'DUPLICATE_MASTER_TOC_PAGE')
+        prevTargets.add(t)
+      }
+      return
+    }
+    pages.set(page, { channel, hidden: Boolean(hidden) })
+    targetsByPage.set(page, new Set(normalizedTargets))
+  }
+  for (const entry of indexPages) recordPage(entry.page, entry.channel, false, defaultTargets)
+
+  for (const file of referencedFiles) {
+    const text = filesByName.get(file)
+    // Stack frames: { kind: 'group' | 'page' | 'link', indent, channel, targets, page?, index?, hidden? }
+    const stack = []
+    const flushFrame = frame => {
+      if (frame.kind === 'page' && frame.page) {
+        recordPage(frame.page, frame.channel, frame.hidden, frame.targets)
+      } else if (frame.kind === 'group' && frame.index) {
+        recordPage(frame.index, frame.channel, false, frame.targets)
+      }
+    }
+    const inheritedChannel = () => {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].kind === 'group') return stack[i].channel
+      }
+      return 'current'
+    }
+    const inheritedTargets = () => {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].kind === 'group') return new Set(stack[i].targets)
+      }
+      return new Set(defaultTargets)
+    }
+    for (const rawLine of text.split(/\r?\n/)) {
+      const line = stripYamlComment(rawLine).replace(/\s+$/, '')
+      if (!line.trim()) continue
+      const indent = line.length - line.trimStart().length
+      const trimmed = line.trim()
+      if (indent === 0 && trimmed === 'pages:') continue
+
+      if (trimmed.startsWith('- ') || trimmed === '-') {
+        while (stack.length > 0 && stack[stack.length - 1].indent >= indent) {
+          flushFrame(stack.pop())
+        }
+        const rest = trimmed.slice(2).trim()
+        const parentChannel = inheritedChannel()
+        const parentTargets = inheritedTargets()
+        if (rest.startsWith('{')) {
+          const map = parseFlowMapping(rest)
+          const nodeTargets = map.targets ? parseTargetsList(map.targets, parentTargets) : parentTargets
+          if (typeof map.page === 'string' && map.page) {
+            recordPage(map.page, map.channel || parentChannel, map.status === 'hidden', nodeTargets)
+          } else if (typeof map.group === 'string' && typeof map.index === 'string' && map.index) {
+            recordPage(map.index, map.channel || parentChannel, false, nodeTargets)
+          }
+          continue
+        }
+        const kv = /^([a-zA-Z0-9_-]+):\s*(.*)$/.exec(rest)
+        if (!kv) {
+          const slug = unquoteYamlScalar(rest)
+          if (slug) recordPage(slug, parentChannel, false, parentTargets)
+          continue
+        }
+        const [, key, valRaw] = kv
+        const val = unquoteYamlScalar(valRaw)
+        if (key === 'group') {
+          stack.push({ kind: 'group', indent, channel: parentChannel, targets: parentTargets, index: null })
+        } else if (key === 'page') {
+          stack.push({ kind: 'page', indent, channel: parentChannel, targets: parentTargets, page: val, hidden: false })
+        } else if (key === 'link' || key === 'label') {
+          stack.push({ kind: 'link', indent, channel: parentChannel, targets: parentTargets })
+        } else {
+          stack.push({ kind: 'other', indent, channel: parentChannel, targets: parentTargets })
+        }
+        continue
+      }
+
+      while (stack.length > 0 && stack[stack.length - 1].indent >= indent) {
+        flushFrame(stack.pop())
+      }
+      const current = stack[stack.length - 1]
+      if (!current) continue
+      const kv = /^([a-zA-Z0-9_-]+):\s*(.*)$/.exec(trimmed)
+      if (!kv) continue
+      const [, key, valRaw] = kv
+      const val = unquoteYamlScalar(valRaw)
+      if (key === 'channel' && val) {
+        check(validTocChannels.has(val), 'INVALID_MASTER_TOC_YAML')
+        current.channel = val
+      } else if (key === 'targets' && valRaw.trim()) {
+        current.targets = parseTargetsList(valRaw.trim(), current.targets)
+      } else if (key === 'status') {
+        if (val === 'hidden') current.hidden = true
+      } else if (key === 'page' && val) {
+        current.kind = 'page'
+        current.page = val
+      } else if (key === 'index' && current.kind === 'group' && val) {
+        current.index = val
+      }
+    }
+    while (stack.length > 0) flushFrame(stack.pop())
+  }
+  return pages
+}
+
+async function readMasterTocTree(read, master) {
+  const commitObj = await read(zdoc, `/git/commits/${master}`)
+  check(sha(commitObj?.tree?.sha), 'INVALID_MASTER_COMMIT')
+  let treeSha = commitObj.tree.sha
+  for (const segment of tocGuidesDir.split('/')) {
+    const tree = await read(zdoc, `/git/trees/${treeSha}`)
+    check(tree && Array.isArray(tree.tree) && tree.truncated !== true, 'INVALID_MASTER_TREE')
+    const matches = tree.tree.filter(entry => entry?.path === segment)
+    check(matches.length === 1 && matches[0].type === 'tree' && sha(matches[0].sha), 'MASTER_TOC_MISSING')
+    treeSha = matches[0].sha
+  }
+  const tocTree = await read(zdoc, `/git/trees/${treeSha}`)
+  check(tocTree && Array.isArray(tocTree.tree) && tocTree.truncated !== true, 'INVALID_MASTER_TREE')
+  const filesByName = new Map()
+  for (const entry of tocTree.tree) {
+    if (!entry || typeof entry.path !== 'string' || !/\.ya?ml$/i.test(entry.path)) continue
+    check(tocYamlFilePattern.test(entry.path) && entry.type === 'blob' && entry.mode === '100644' && sha(entry.sha), 'INVALID_MASTER_TOC_BLOB')
+    if (entry.size !== undefined) check(positive(entry.size) && entry.size <= 256 * 1024, 'INVALID_MASTER_TOC_BLOB')
+    const blob = await read(zdoc, `/git/blobs/${entry.sha}`)
+    check(blob?.sha === entry.sha && blob.encoding === 'base64' && positive(blob.size) && blob.size <= 256 * 1024 &&
+      typeof blob.content === 'string', 'INVALID_MASTER_TOC_BLOB')
+    const bytes = Buffer.from(blob.content, 'base64')
+    const oid = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
+    check(bytes.length === blob.size && blob.sha === oid, 'INVALID_MASTER_TOC_BYTES')
+    filesByName.set(entry.path, new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+  }
+  return parseMasterTocPages(filesByName)
+}
 
 function computeGuidesUnitKey(pageIds) {
   const subjects = [...pageIds].sort().map(pageId => ({ group: 'guides', kind: 'guides-page', pageId }))
@@ -589,32 +880,96 @@ async function readDevJson(read, commit, path, maxBytes, optional = false) {
 }
 
 /** Read-only discovery of open writer-owned shared-update PRs whose pages are proven retired on dev. */
-export async function findRetiredOpenPulls({ token, read = githubReader(token), dev: expectedDev, nowMs = Date.now() } = {}) {
+export async function findRetiredOpenPulls({ token, read = githubReader(token), dev: expectedDev, master: expectedMaster, nowMs = Date.now(), env = process.env } = {}) {
   await assertRepositories(read)
   const dev = expectedDev ?? await branch(read, zdoc, 'dev')
   check(sha(dev), 'INVALID_BRANCH_REF')
-  const [snapshot, activeState, open] = await Promise.all([
-    readDevJson(read, dev, publishedSnapshotPath, 16 * 1024 * 1024, false),
-    readDevJson(read, dev, activeStatePath, 4 * 1024 * 1024, true),
-    openPulls(read),
-  ])
-  check(snapshot && typeof snapshot === 'object' && !Array.isArray(snapshot) && Array.isArray(snapshot.records), 'INVALID_DEV_SNAPSHOT')
-  const generatedMs = typeof snapshot.generated_at === 'string' ? Date.parse(snapshot.generated_at) : Number.NaN
-  check(Number.isFinite(generatedMs), 'MISSING_OBSERVATION_TIME')
-  check(generatedMs <= nowMs + lifecycleFutureSkewMs, 'FUTURE_OBSERVATION')
-  check(nowMs - generatedMs <= lifecycleMaxAgeMs, 'STALE_OBSERVATION')
-  check(snapshot.retired_shared_pages === undefined || Array.isArray(snapshot.retired_shared_pages), 'INVALID_DEV_SNAPSHOT')
-  const retiredSharedSet = new Set(
-    Array.isArray(snapshot.retired_shared_pages)
+  const rawTocSource = env?.GUIDES_TOC_SOURCE === undefined ? '' : String(env.GUIDES_TOC_SOURCE).trim()
+  if (rawTocSource !== '') check(rawTocSource === 'git' || rawTocSource === 'feishu', 'INVALID_GUIDES_TOC_SOURCE')
+
+  let controlPlaneSource = rawTocSource === 'git' ? 'git-toc' : rawTocSource === 'feishu' ? 'feishu-snapshot' : null
+  let master = expectedMaster ?? null
+  let probedSnapshotBytes
+  if (controlPlaneSource === null) {
+    probedSnapshotBytes = await readDevTreeBlob(read, dev, publishedSnapshotPath, 16 * 1024 * 1024, true)
+    if (probedSnapshotBytes !== null) {
+      controlPlaneSource = 'feishu-snapshot'
+    } else {
+      master = expectedMaster ?? await branch(read, zdoc, 'master')
+      check(sha(master), 'INVALID_BRANCH_REF')
+      const tocIndexBytes = await readDevTreeBlob(read, master, `${tocGuidesDir}/index.yaml`, 256 * 1024, true)
+      if (tocIndexBytes !== null) {
+        controlPlaneSource = 'git-toc'
+      } else {
+        throw new Error('DEV_BLOB_MISSING')
+      }
+    }
+  }
+
+  let snapshot = null
+  let tocPages = null
+  let activeState = null
+  let publicationManifest = null
+  let open = null
+
+  if (controlPlaneSource === 'git-toc') {
+    if (!master) {
+      master = await branch(read, zdoc, 'master')
+      check(sha(master), 'INVALID_BRANCH_REF')
+    }
+    const [loadedToc, pubJson, activeJson, optionalSnapshot, openList] = await Promise.all([
+      readMasterTocTree(read, master),
+      readDevJson(read, dev, publicationManifestPath, 16 * 1024 * 1024, true),
+      readDevJson(read, dev, activeStatePath, 4 * 1024 * 1024, true),
+      probedSnapshotBytes !== undefined
+        ? Promise.resolve(probedSnapshotBytes ? JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(probedSnapshotBytes)) : null)
+        : readDevJson(read, dev, publishedSnapshotPath, 16 * 1024 * 1024, true),
+      openPulls(read),
+    ])
+    tocPages = loadedToc
+    publicationManifest = pubJson
+    activeState = activeJson
+    snapshot = optionalSnapshot
+    open = openList
+  } else {
+    const [snapshotJson, activeJson, openList] = await Promise.all([
+      probedSnapshotBytes !== undefined
+        ? Promise.resolve(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(probedSnapshotBytes)))
+        : readDevJson(read, dev, publishedSnapshotPath, 16 * 1024 * 1024, false),
+      readDevJson(read, dev, activeStatePath, 4 * 1024 * 1024, true),
+      openPulls(read),
+    ])
+    snapshot = snapshotJson
+    activeState = activeJson
+    open = openList
+    check(snapshot && typeof snapshot === 'object' && !Array.isArray(snapshot) && Array.isArray(snapshot.records), 'INVALID_DEV_SNAPSHOT')
+    const generatedMs = typeof snapshot.generated_at === 'string' ? Date.parse(snapshot.generated_at) : Number.NaN
+    check(Number.isFinite(generatedMs), 'MISSING_OBSERVATION_TIME')
+    check(generatedMs <= nowMs + lifecycleFutureSkewMs, 'FUTURE_OBSERVATION')
+    check(nowMs - generatedMs <= lifecycleMaxAgeMs, 'STALE_OBSERVATION')
+    check(snapshot.retired_shared_pages === undefined || Array.isArray(snapshot.retired_shared_pages), 'INVALID_DEV_SNAPSHOT')
+  }
+
+  const retiredSharedSet = new Set([
+    ...(Array.isArray(snapshot?.retired_shared_pages)
       ? snapshot.retired_shared_pages.filter(id => typeof id === 'string' && pageIdPattern.test(id))
-      : [],
-  )
+      : []),
+    ...(Array.isArray(publicationManifest?.retired_pages)
+      ? publicationManifest.retired_pages
+          .map(entry => (entry && typeof entry === 'object' ? entry.page : null))
+          .filter(id => typeof id === 'string' && pageIdPattern.test(id))
+      : []),
+  ])
   check(activeState === null || (typeof activeState === 'object' && !Array.isArray(activeState) && Array.isArray(activeState.pages)), 'INVALID_ACTIVE_STATE')
   const activePageSet = new Set()
+  const activeRecordByPage = new Map()
   if (activeState !== null) {
     for (const entry of activeState.pages) {
       check(entry && typeof entry === 'object' && typeof entry.page === 'string' && pageIdPattern.test(entry.page), 'INVALID_ACTIVE_STATE')
       activePageSet.add(entry.page)
+      if (typeof entry.record === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(entry.record)) {
+        activeRecordByPage.set(entry.page, entry.record)
+      }
     }
   }
   const candidatePulls = []
@@ -658,7 +1013,58 @@ export async function findRetiredOpenPulls({ token, read = githubReader(token), 
       subjects,
     })
   }
-  const pages = [...referencedPageIds].sort().map(pageId => {
+  const pages = []
+  for (const pageId of [...referencedPageIds].sort()) {
+    if (controlPlaneSource === 'git-toc') {
+      const tocEntry = tocPages.get(pageId)
+      if (tocEntry && !tocEntry.hidden) {
+        if (tocEntry.channel === 'retire-in-next') {
+          pages.push({
+            pageId,
+            lifecycle: {
+              state: 'retire',
+              retireReason: 'retire-in-next',
+              recordId: activeRecordByPage.get(pageId) ?? tocRecordIdEn(pageId),
+              retainedSource: 'shared-page',
+              reasons: [],
+            },
+          })
+          continue
+        }
+        if (tocEntry.channel === 'current' || tocEntry.channel === 'next') {
+          pages.push({
+            pageId,
+            lifecycle: {
+              state: 'active',
+              channel: tocEntry.channel,
+              retainedSource: 'shared-page',
+              reasons: [],
+            },
+          })
+          continue
+        }
+      }
+      const receiptBlob = await readDevTreeBlob(read, dev, `generated/en/manifests/shared-pages/guides/${pageId}.json`, 4 * 1024 * 1024, true)
+      if (retiredSharedSet.has(pageId) && !activePageSet.has(pageId) && receiptBlob === null) {
+        pages.push({
+          pageId,
+          lifecycle: {
+            state: 'retire',
+            retireReason: 'record-deleted',
+            reasons: [],
+          },
+        })
+        continue
+      }
+      pages.push({
+        pageId,
+        lifecycle: {
+          state: 'unknown',
+          reasons: ['NO_RECORD_NOT_DELETION'],
+        },
+      })
+      continue
+    }
     const matches = snapshot.records.filter(row => row?.slug === pageId || row?.shared_page?.page === pageId)
     if (matches.length === 1 && matches[0].release_channel === 'retire-in-next') {
       const row = matches[0]
@@ -671,15 +1077,16 @@ export async function findRetiredOpenPulls({ token, read = githubReader(token), 
         typeof row.table_id === 'string' && row.table_id.length > 0 && row.table_id.length <= 128 &&
         typeof row.record_id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(row.record_id)
       if (!validIdentity) {
-        return {
+        pages.push({
           pageId,
           lifecycle: {
             state: 'unknown',
             reasons: ['RECORD_IDENTITY_MISMATCH'],
           },
-        }
+        })
+        continue
       }
-      return {
+      pages.push({
         pageId,
         lifecycle: {
           state: 'retire',
@@ -688,20 +1095,22 @@ export async function findRetiredOpenPulls({ token, read = githubReader(token), 
           retainedSource: 'shared-page',
           reasons: [],
         },
-      }
+      })
+      continue
     }
     if (matches.length === 0 && retiredSharedSet.has(pageId) && !activePageSet.has(pageId)) {
-      return {
+      pages.push({
         pageId,
         lifecycle: {
           state: 'retire',
           retireReason: 'record-deleted',
           reasons: [],
         },
-      }
+      })
+      continue
     }
     if (matches.length === 1 && ['current', 'next'].includes(matches[0].release_channel)) {
-      return {
+      pages.push({
         pageId,
         lifecycle: {
           state: 'active',
@@ -709,19 +1118,20 @@ export async function findRetiredOpenPulls({ token, read = githubReader(token), 
           retainedSource: 'shared-page',
           reasons: [],
         },
-      }
+      })
+      continue
     }
-    return {
+    pages.push({
       pageId,
       lifecycle: {
         state: 'unknown',
         reasons: ['NO_RECORD_NOT_DELETION'],
       },
-    }
-  })
+    })
+  }
   const retiredPageSet = new Set(pages.filter(p => p.lifecycle.state === 'retire').map(p => p.pageId))
   const hasRetiredPrs = candidatePulls.some(pr => pr.subjects.every(subject => retiredPageSet.has(subject.pageId)))
-  return { dev, pages, pulls: candidatePulls, hasRetiredPrs }
+  return { dev, controlPlaneSource, pages, pulls: candidatePulls, hasRetiredPrs }
 }
 
 export async function discover({ token, read = githubReader(token), page: requestedPage, sourceSha: requestedSourceSha,
@@ -779,7 +1189,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         env.GITHUB_WORKFLOW_SHA === env.GITHUB_SHA &&
         env.GITHUB_WORKFLOW_REF === zdoc + '/' + workflowPath + '@refs/heads/master' &&
         ['discover', 'preview_batch'].includes(env.GITHUB_JOB) && env.GITHUB_RUN_ATTEMPT === '1', 'RETIREMENT_DISCOVERY_CONTEXT')
-      const retired = await findRetiredOpenPulls({ token: env.GH_TOKEN })
+      const retired = await findRetiredOpenPulls({ token: env.GH_TOKEN, master: env.GITHUB_SHA, env })
       appendFileSync(env.GITHUB_OUTPUT, 'has_retired_prs=' + retired.hasRetiredPrs + '\n')
       if (retired.hasRetiredPrs) {
         appendFileSync(env.GITHUB_STEP_SUMMARY, 'Found open upstream-update PRs for retired pages.\n')

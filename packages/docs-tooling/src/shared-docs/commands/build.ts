@@ -1,7 +1,7 @@
 import { execFile as execFileCallback } from 'node:child_process'
 import { lstat, mkdir, mkdtemp, readFile, readdir, realpath, rename, rmdir, rm, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { promisify } from 'node:util'
 import { manualRegistry } from '../../manuals/registry'
 import { DOC_HEADING_TAGS } from '../../../../docs-ui/src/shared/utils/docHeadingTags'
@@ -9,7 +9,7 @@ import { groupContext, groupFile, groupManuals } from '../adapters/group-context
 import { inspectFragmentsTree, resolveGuidesSharedConfigSafe } from '../adapters/guides-config'
 import { buildPage, createBuildReader, createBuildRuntime } from '../adapters/build-page'
 import type { BuiltPage, SharedDocsInputs, FetchBuildContext } from '../adapters/build-page'
-import { createGuidesSnapshot } from '../adapters/guides-snapshot'
+import { createGuidesControlPlaneAdapter } from '../adapters/toc-guides'
 import { HttpImageFetcher } from '../adapters/images'
 import type { ImageFetcher } from '../adapters/images'
 import { RealMd2md } from '../adapters/md2md'
@@ -558,11 +558,17 @@ export async function runBuild(options: BuildOptions, write: (text: string) => v
       if (publication && !zdoc.has(manual)) zdoc.set(manual, createZdocContentReader({ checkout: dev, manualDirectory: publication.contentRoot }))
     }
     const reader = createBuildReader(repo, undefined, undefined, sharedDocs.sourceConfig.source_dir ?? 'site/en')
+    const tocRepositoryRoot = dependencies.repositoryRoot
+      ?? (basename(dirname(group.root)) === 'shared-docs' ? resolve(group.root, '../..') : undefined)
+    let guidesAdapter: ReturnType<typeof createGuidesControlPlaneAdapter> | null = null
     const runtime = createBuildRuntime({ sharedDocs, reader, fetcher: dependencies.fetcher ?? new HttpImageFetcher(imageTimeoutMs), zdoc,
-      // The Guides snapshot stays lazy: non-guides groups must not require the guides-uat file.
+      // The Guides control plane stays lazy: non-guides groups must not require guides metadata.
       guides: dependencies.fetchContext
         ? { async getRecords() { return structuredClone(dependencies.fetchContext!.records) } }
-        : { async getRecords() { return createGuidesSnapshot(dev).getRecords() } },
+        : { async getRecords() {
+            if (!guidesAdapter) guidesAdapter = createGuidesControlPlaneAdapter({ repositoryRoot: tocRepositoryRoot, devRoot: dev })
+            return guidesAdapter.getRecords()
+          } },
       fetchContext: dependencies.fetchContext, readAcceptedImage: dependencies.readAcceptedImage })
     const pages: BuiltPage[] = [], plannedLocks: string[] = [], leftoverNotices: SharedDocsError[] = []
     let failed = false

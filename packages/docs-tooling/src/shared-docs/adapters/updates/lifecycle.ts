@@ -9,6 +9,7 @@ import type { FetchProducerContext } from './trusted-fetch-producer'
 import { isBatchFetchRun } from './guides-run-metadata'
 import { selectedObservation, type SelectedPage } from './selected-lifecycle'
 import { retainedMetadata, type ReadonlyGitHub } from './github'
+import { tocBaseAppToken } from '../toc-guides'
 const require = createRequire(import.meta.url)
 const { validateGuidesStageArtifact } = require('../../../../../../scripts/docs-workflow/guides-stage-artifact.js')
 const { validateCandidateSnapshot } = require('../../../lark/sourceSnapshot.js')
@@ -49,8 +50,21 @@ export async function extractSourceZip(bytes: Uint8Array, destination: string, b
   await writeFile(zip, bytes, { flag: 'wx' })
   return Number((await exec('python3', ['-c', extract, zip, destination, ...(batch ? ['batch'] : [])], { timeout: 60_000, maxBuffer: 1024 * 1024 })).stdout.trim())
 }
+function resolveExpectedBaseAppToken(parsedSnapshot: Record<string, unknown>, expectedBase?: string | readonly string[]): string | undefined {
+  const gitTocToken = tocBaseAppToken('en')
+  const isGitToc = parsedSnapshot.control_plane_source === 'git-toc'
+  if (Array.isArray(expectedBase)) {
+    if (isGitToc) return expectedBase.includes(gitTocToken) ? gitTocToken : undefined
+    return expectedBase.find(token => token !== gitTocToken)
+  }
+  if (isGitToc && expectedBase === 'Ac7xbs2k1ad7bjsCXr0ccHe9nMh' && parsedSnapshot.base_app_token === gitTocToken) {
+    return gitTocToken
+  }
+  return typeof expectedBase === 'string' ? expectedBase : undefined
+}
+
 /** One real stage extraction for a complete measured group; no page verdicts. */
-export async function acquireLifecycleStage(api: ReadonlyGitHub, facts: Awaited<ReturnType<typeof retainedMetadata>>, directory: string, expectedBase: string) {
+export async function acquireLifecycleStage(api: ReadonlyGitHub, facts: Awaited<ReturnType<typeof retainedMetadata>>, directory: string, expectedBase: string | readonly string[]) {
   const {run, artifact} = facts
   if (artifact.size_in_bytes > 256 * 1024 * 1024) throw Error('SOURCE_ARCHIVE_OVERSIZED')
   const bytes = await api.zip(artifact.id, artifact.size_in_bytes)
@@ -58,7 +72,10 @@ export async function acquireLifecycleStage(api: ReadonlyGitHub, facts: Awaited<
   const archiveEntries = await extractSourceZip(bytes, directory, true), stage = join(directory, 'guides-source')
   const manifest = await validateGuidesStageArtifact(stage, {site: 'en', stage: 'source', masterSha: run.head_sha})
   const raw = await readFile(join(stage, 'payload', rawSnapshotPath))
-  const snapshot = validateCandidateSnapshot(JSON.parse(new TextDecoder('utf8', {fatal: true}).decode(raw)), {manual: 'guides', buildEnv: 'uat', baseAppToken: expectedBase})
+  const parsedRaw = JSON.parse(new TextDecoder('utf8', {fatal: true}).decode(raw)) as Record<string, unknown>
+  const resolvedBase = resolveExpectedBaseAppToken(parsedRaw, expectedBase)
+  if (!resolvedBase) throw Error('BASE_IDENTITY_UNPROVEN')
+  const snapshot = validateCandidateSnapshot(parsedRaw, {manual: 'guides', buildEnv: 'uat', baseAppToken: resolvedBase})
   const reasons = producerReasons(facts, manifest, snapshot, 'batch')
   const navigation = new Map(snapshot.navigation_records.map((r: any) => [r.record_id, r.table_id]))
   if (snapshot.records.some((r: any) => !r.table_id || !Object.hasOwn(snapshot.table_digests, r.table_id) || navigation.get(r.record_id) !== r.table_id)) reasons.push('TABLE_RECORD_BINDING_UNPROVEN')
@@ -79,7 +96,9 @@ export async function readLifecycle(api: ReadonlyGitHub, runId: number, director
   const stage = join(directory, 'guides-source')
   const manifest = await validateGuidesStageArtifact(stage, { site: 'en', stage: 'source', masterSha: run.head_sha })
   const raw = await readFile(join(stage, 'payload', rawSnapshotPath), 'utf8')
-  const snapshot = validateCandidateSnapshot(JSON.parse(raw), { manual: 'guides', buildEnv: 'uat', ...(expectedBase ? { baseAppToken: expectedBase } : {}) })
+  const parsedRaw = JSON.parse(raw) as Record<string, unknown>
+  const resolvedBase = resolveExpectedBaseAppToken(parsedRaw, expectedBase)
+  const snapshot = validateCandidateSnapshot(parsedRaw, { manual: 'guides', buildEnv: 'uat', ...(resolvedBase ? { baseAppToken: resolvedBase } : {}) })
   const reasons = producerReasons({ run, jobs, artifact }, manifest, snapshot)
   if (!expectedBase) reasons.push('BASE_IDENTITY_UNPROVEN')
   const navigation = new Map(snapshot.navigation_records.map((r: any) => [r.record_id, r.table_id]))

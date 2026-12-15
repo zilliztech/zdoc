@@ -110,6 +110,8 @@ export const BatchArtifactSchema = z.strictObject({id: BatchCountSchema.positive
 export const BatchSelectionArtifactSchema = BatchArtifactSchema.refine(a => a.bytes <= 1024 * 1024)
 export const BatchOutputTupleSchema = z.strictObject({manual: z.enum(['guides', 'guides-byoc']), path: RepoPathSchema,
   oid: GitShaSchema, bytes: BatchCountSchema.max(BATCH_BLOB_LIMIT), sha256: DigestSchema})
+export const BatchControlPlaneSourceSchema = z.enum(['git-toc', 'feishu-snapshot'])
+export type BatchControlPlaneSource = z.infer<typeof BatchControlPlaneSourceSchema>
 export const BatchQualificationRowSchema = z.strictObject({pageId: BatchPageIdSchema, materialDigest: DigestSchema,
   configuredTargets: BatchTargetsSchema, current: GitShaSchema, oldNext: GitShaSchema, target: GitShaSchema, observedTrackHead: GitShaSchema,
   runId: BatchCountSchema.positive(), attempt: z.literal(1), method: BatchMethodSchema, recordId: text.min(1), tableId: text.min(1),
@@ -118,7 +120,8 @@ export const BatchQualificationRowSchema = z.strictObject({pageId: BatchPageIdSc
   receiptBytes: BatchCountSchema.max(BATCH_BLOB_LIMIT), receiptSha256: DigestSchema,
   outputTuples: z.array(BatchOutputTupleSchema).min(1).refine(v => ordered(v, t => `${t.manual}:${t.path}`)),
   bundleSha256: DigestSchema, publicationSnapshotSha256: DigestSchema, publishedOutputsSha256: DigestSchema,
-  classification: z.strictObject({state: z.literal('active'), channel: z.literal('current'), reasons: z.tuple([])})})
+  classification: z.strictObject({state: z.literal('active'), channel: z.literal('current'), reasons: z.tuple([])}),
+  controlPlaneSource: BatchControlPlaneSourceSchema.optional()})
 export type BatchQualificationRow = z.infer<typeof BatchQualificationRowSchema>
 export const BatchRetiredPageSchema = z.strictObject({
   pageId: BatchPageIdSchema,
@@ -133,6 +136,7 @@ export const BatchQualificationSchema = z.strictObject({kind: z.literal('guides-
   retiredPages: z.array(BatchRetiredPageSchema).refine(v => ordered(v, r => r.pageId)).optional()})
 export type BatchQualification = z.infer<typeof BatchQualificationSchema>
 export const BatchReceiptsRootSchema = z.strictObject({base: BatchBaseSchema, scopeDigest: DigestSchema, qualifierRawSha256: DigestSchema,
+  controlPlaneSource: BatchControlPlaneSourceSchema.optional(),
   pages: z.array(z.strictObject({pageId: BatchPageIdSchema, recordId: text.min(1), receiptPath: RepoPathSchema, receiptRef: BatchBlobRefSchema,
     outputs: z.array(z.strictObject({manual: z.enum(['guides', 'guides-byoc']), path: RepoPathSchema, ref: BatchBlobRefSchema})).min(1)
       .refine(v => ordered(v, o => `${o.manual}:${o.path}`))})).min(1).refine(v => ordered(v, p => p.pageId))})
@@ -220,6 +224,7 @@ export const BatchConfigSchema = z.strictObject({pageId: BatchPageIdSchema, sour
   repository: z.literal('https://github.com/milvus-io/milvus-docs'), track: z.literal('v3.0.x'),
   registry: z.array(registryPage).min(1).refine(v => ordered(v, p => p.pageId)), files: z.array(fileRef).refine(v => ordered(v, e => e.path)), namespaceRef: BatchBlobRefSchema})
 export const BatchNamespaceSchema = z.strictObject({commit: GitShaSchema, activeRef: BatchBlobRefSchema, snapshotRef: BatchBlobRefSchema,
+  controlPlaneSource: BatchControlPlaneSourceSchema.optional(),
   outputs: z.array(z.strictObject({manual: z.enum(['guides', 'guides-byoc']), path: RepoPathSchema, oid: GitShaSchema, ref: BatchBlobRefSchema}))
     .refine(v => ordered(v, o => `${o.manual}:${o.path}`))})
 const dependencies = z.array(z.strictObject({kind: z.enum(['fragment', 'variable']), identity: text, state: z.enum(['resolved', 'unresolved']), sha256: DigestSchema.nullable()})).refine(v => ordered(v, d => `${d.kind}:${d.identity}`))

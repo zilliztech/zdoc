@@ -15,6 +15,7 @@ import {BATCH_DEPENDENCY_PAGE_BYTES, buildBatchDependencyIndex} from './batch-de
 import {restoreEdgeMatches} from './batch-restore-proof'
 import {copyEdgeMatches} from './batch-import-proof'
 import type {BatchGitHubTestSeam} from './batch-github'
+import {tocBaseAppToken} from '../toc-guides'
 
 const toolingRoot = fileURLToPath(new URL('../../../../../../', import.meta.url))
 const invalid = (): never => {throw Error('BATCH_LAUNCH_BINDING_INVALID')}
@@ -355,6 +356,8 @@ function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnTyp
     return value
   }) as Record<string, any>
   if (snapshot.schema_version !== 3 || snapshot.build_env !== 'uat' || snapshot.manual !== 'guides' || snapshot.source_branch !== 'dev' || !Array.isArray(snapshot.records) || !Array.isArray(snapshot.targets_built)) invalid()
+  const isGitTocNamespace = namespace.controlPlaneSource === 'git-toc' || snapshot.control_plane_source === 'git-toc'
+  if (isGitTocNamespace && (snapshot.control_plane_source !== 'git-toc' || snapshot.base_app_token !== tocBaseAppToken('en'))) invalid()
   const ids = new Set<string>(), records: Record<string, any>[] = []
   const outputOwners = new Map<string, Set<string>>()
   for (const record of snapshot.records) {
@@ -1648,7 +1651,11 @@ async function executeQualification(operation: QualificationOperation, publish: 
     receipts.push({pageId: row.pageId, recordId: row.recordId, receiptPath: row.receiptPath, receiptRef, outputs})
   }
   await dev.verify(); check()
-  const receiptsRoot = BatchReceiptsRootSchema.parse({base: scope.base, scopeDigest, qualifierRawSha256: qualifierRef.sha256, pages: receipts})
+  const rowControlPlaneSources = new Set(q.rows.map(row => row.controlPlaneSource).filter((v): v is 'git-toc' | 'feishu-snapshot' => v !== undefined))
+  if (rowControlPlaneSources.size > 1) invalid()
+  const receiptsControlPlaneSource = rowControlPlaneSources.size === 1 ? [...rowControlPlaneSources][0] : undefined
+  const receiptsRoot = BatchReceiptsRootSchema.parse({base: scope.base, scopeDigest, qualifierRawSha256: qualifierRef.sha256,
+    ...(receiptsControlPlaneSource === 'git-toc' ? {controlPlaneSource: 'git-toc' as const} : {}), pages: receipts})
   const closure = parseBatchCanonical(await store.readBlob(scope.closureRef), BatchClosureSchema); check()
   if (batchDigest('closure', closure) !== scope.groupSha256 || !same(closure.memberIds, scope.pages.map(p => p.pageId))) invalid()
   const dispositions = parseBatchCanonical(await store.readBlob(closure.dispositionsRef), BatchDispositionsSchema); check()

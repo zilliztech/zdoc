@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 import test from 'node:test'
-import { discover, findRetiredOpenPulls, inspectBatchWriterHistory, inspectBatchWriterScope, targetRef, workflowRestrictsWritesToWriteJob } from './discover.mjs'
+import { discover, findRetiredOpenPulls, inspectBatchWriterHistory, inspectBatchWriterScope, parseMasterTocPages, targetRef, workflowRestrictsWritesToWriteJob } from './discover.mjs'
 
 const repo = 'zilliztech/zdoc'
 const source = 'milvus-io/milvus-docs'
@@ -655,4 +657,155 @@ test('findRetiredOpenPulls reads > 1 MiB dev snapshots via Git Trees/Blobs API a
   await assert.rejects(() => findRetiredOpenPulls({ read: makeReader({ ...baseSnapshot, generated_at: undefined }).read, nowMs }), /MISSING_OBSERVATION_TIME/)
   // Corrupt active.json fails closed (INVALID_ACTIVE_STATE).
   await assert.rejects(() => findRetiredOpenPulls({ read: makeReader(baseSnapshot, { pages: 'not-an-array' }).read, nowMs }), /INVALID_ACTIVE_STATE/)
+})
+
+test('parseMasterTocPages parses real repository toc/en/guides/*.yaml files with zero external dependencies', () => {
+  const tocDir = fileURLToPath(new URL('../../../toc/en/guides/', import.meta.url))
+  const files = new Map()
+  for (const name of readdirSync(tocDir)) {
+    if (/\.ya?ml$/i.test(name)) {
+      files.set(name, readFileSync(join(tocDir, name), 'utf8'))
+    }
+  }
+  const pages = parseMasterTocPages(files)
+  assert.ok(pages.size > 100, `expected >100 real TOC pages, got ${pages.size}`)
+  assert.deepEqual(pages.get('integrate-with-gcp'), { channel: 'current', hidden: false })
+  for (const [pageId, meta] of pages) {
+    assert.match(pageId, /^[a-z0-9][a-z0-9-]*$/)
+    assert.ok(['current', 'next', 'retire-in-next'].includes(meta.channel), `unexpected channel ${meta.channel} for ${pageId}`)
+    assert.equal(typeof meta.hidden, 'boolean')
+  }
+  // Duplicate page on overlapping targets fails closed; conflicting channel across disjoint targets fails closed.
+  assert.throws(
+    () => parseMasterTocPages(new Map([
+      ['index.yaml', 'sections:\n  - { group: G, file: g.yaml, key: category:tutorials/g }\n'],
+      ['g.yaml', 'pages:\n  - { page: dup-a, targets: [saas] }\n  - { page: dup-a, targets: [saas] }\n'],
+    ])),
+    /DUPLICATE_MASTER_TOC_PAGE/,
+  )
+  assert.throws(
+    () => parseMasterTocPages(new Map([
+      ['index.yaml', 'sections:\n  - { group: G, file: g.yaml, key: category:tutorials/g }\n'],
+      ['g.yaml', 'pages:\n  - { page: conflict-a, targets: [saas], channel: current }\n  - { page: conflict-a, targets: [paas], channel: next }\n'],
+    ])),
+    /CONFLICTING_MASTER_TOC_PAGE/,
+  )
+})
+
+test('findRetiredOpenPulls operates in git-toc mode without guides-uat-last-success.json or 36-hour STALE_OBSERVATION', async () => {
+  // Use a timestamp 10 days ahead to prove git-toc does not depend on guides-uat-last-success.json freshness.
+  const nowMs = Date.parse('2026-12-25T15:00:00Z')
+  const pubPath = 'generated/en/manifests/shared-pages/guides/_publication.json'
+  const headRefRetired = `shared-update/${'b'.repeat(64)}`
+  const headRefDeleted = `shared-update/${'d'.repeat(64)}`
+  const headRefActive = `shared-update/${'e'.repeat(64)}`
+
+  const masterFiles = {
+    'toc/en/guides/index.yaml': 'sections:\n  - { group: Get Started, file: get-started.yaml, key: category:tutorials/get-started }\n',
+    'toc/en/guides/get-started.yaml': [
+      'pages:',
+      '  - active-page',
+      '  - { page: retire-ok, channel: retire-in-next }',
+      '',
+    ].join('\n'),
+  }
+  const devFiles = {
+    [pubPath]: JSON.stringify({
+      schema_version: 1,
+      retired_pages: [{ page: 'deleted-page', record: 'tocen1234567890abcdef' }],
+    }),
+    'generated/en/manifests/shared-pages/guides/active-page.json': JSON.stringify({ schema_version: 1, page: 'active-page' }),
+  }
+  const openPrs = [
+    pull(601, [file('shared-docs/guides/pages/retire-ok/lock.yaml')], headRefRetired),
+    pull(602, [file('shared-docs/guides/pages/deleted-page/lock.yaml')], headRefDeleted),
+    pull(603, [file('shared-docs/guides/pages/active-page/lock.yaml')], headRefActive),
+  ]
+
+  function makeGitTocReader({ includeStaleSnapshot = false } = {}) {
+    const devMap = { ...devFiles }
+    if (includeStaleSnapshot) {
+      devMap['packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'] = JSON.stringify({
+        schema_version: 1,
+        generated_at: '2020-01-01T00:00:00Z',
+        records: [],
+      })
+    }
+    const masterTree = buildGitTreeMock(master, masterFiles)
+    const devTree = buildGitTreeMock(dev, devMap)
+    const allTrees = new Map([...masterTree.trees, ...devTree.trees])
+    const allBlobs = new Map([...masterTree.blobs, ...devTree.blobs])
+    return async (targetRepo, route) => {
+      if (targetRepo === repo && route === '') return repository
+      if (targetRepo === source && route === '') return { full_name: source, id: 267273319 }
+      if (route === '/git/ref/heads/master') return { ref: 'refs/heads/master', object: { type: 'commit', sha: master } }
+      if (route === '/git/ref/heads/dev') return { ref: 'refs/heads/dev', object: { type: 'commit', sha: dev } }
+      if (route === `/git/commits/${master}`) return { sha: master, tree: { sha: masterTree.rootTreeSha } }
+      if (route === `/git/commits/${dev}`) return { sha: dev, tree: { sha: devTree.rootTreeSha } }
+      const treeMatch = /^\/git\/trees\/([0-9a-f]{40})$/.exec(route)
+      if (treeMatch) return allTrees.get(treeMatch[1])
+      const blobMatch = /^\/git\/blobs\/([0-9a-f]{40})$/.exec(route)
+      if (blobMatch) return allBlobs.get(blobMatch[1])
+      if (route.startsWith('/pulls?state=open')) return openPrs
+      const prMatch = /^\/pulls\/(\d+)$/.exec(route)
+      if (prMatch) return openPrs.find(p => p.number === Number(prMatch[1]))
+      const filesMatch = /^\/pulls\/(\d+)\/files/.exec(route)
+      if (filesMatch) return openPrs.find(p => p.number === Number(filesMatch[1])).files
+      throw new Error(`Unexpected read: ${targetRepo} ${route}`)
+    }
+  }
+
+  // 1. Auto-detect git-toc when dev snapshot is absent and master has toc/en/guides/index.yaml
+  const autoFound = await findRetiredOpenPulls({ read: makeGitTocReader(), master, dev, nowMs, env: {} })
+  assert.equal(autoFound.controlPlaneSource, 'git-toc')
+  assert.equal(autoFound.hasRetiredPrs, true)
+  const expectedRetireId = `toc${createHash('sha256').update('guides-record:en:retire-ok').digest('hex').slice(0, 24)}`
+  assert.deepEqual(autoFound.pages.find(p => p.pageId === 'retire-ok')?.lifecycle, {
+    state: 'retire',
+    retireReason: 'retire-in-next',
+    recordId: expectedRetireId,
+    retainedSource: 'shared-page',
+    reasons: [],
+  })
+  assert.deepEqual(autoFound.pages.find(p => p.pageId === 'deleted-page')?.lifecycle, {
+    state: 'retire',
+    retireReason: 'record-deleted',
+    reasons: [],
+  })
+  assert.equal(autoFound.pages.find(p => p.pageId === 'active-page')?.lifecycle.state, 'active')
+
+  // 2. Explicit GUIDES_TOC_SOURCE=git overrides even an old guides-uat-last-success.json without STALE_OBSERVATION
+  const explicitGit = await findRetiredOpenPulls({
+    read: makeGitTocReader({ includeStaleSnapshot: true }),
+    master,
+    dev,
+    nowMs,
+    env: { GUIDES_TOC_SOURCE: 'git' },
+  })
+  assert.equal(explicitGit.controlPlaneSource, 'git-toc')
+  assert.equal(explicitGit.hasRetiredPrs, true)
+
+  // 3. Unset GUIDES_TOC_SOURCE with snapshot present preserves feishu-snapshot default (and hits STALE_OBSERVATION on 2020 stamp)
+  await assert.rejects(
+    () => findRetiredOpenPulls({
+      read: makeGitTocReader({ includeStaleSnapshot: true }),
+      master,
+      dev,
+      nowMs,
+      env: {},
+    }),
+    /STALE_OBSERVATION/,
+  )
+
+  // 4. Invalid GUIDES_TOC_SOURCE fails closed
+  await assert.rejects(
+    () => findRetiredOpenPulls({
+      read: makeGitTocReader(),
+      master,
+      dev,
+      nowMs,
+      env: { GUIDES_TOC_SOURCE: 'invalid' },
+    }),
+    /INVALID_GUIDES_TOC_SOURCE/,
+  )
 })

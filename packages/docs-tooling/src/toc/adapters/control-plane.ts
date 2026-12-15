@@ -38,12 +38,63 @@ import {
   readTocSite,
   resolveTocSiteDir,
 } from './fs-reader.ts'
+import {
+  assertMountedPagesResolvable,
+  assertTreeSectionCompleteness,
+  buildRecordIdOverrides,
+  buildTocGuidesControlPlaneFromBlobs as buildTocGuidesControlPlaneFromBlobsBase,
+  buildTocTreeFromYamlBlobs,
+  createTocIdFactory,
+  formatDiagnosticsError,
+  frameHashEntries,
+  parsePageYamlMeta,
+  resolveGuidesControlPlaneSource,
+  resolveGuidesTocSource,
+  tocBaseAppToken,
+  tocRecordId,
+  tocTableId,
+  type BuildTocGuidesControlPlaneFromBlobsOptions,
+  type LoadedTocGuidesControlPlane,
+  type ParsedPageYamlMeta,
+} from './control-plane-blobs.ts'
 import { extractMarkdownTitleAndMeta, loadTocPageInventory } from './page-inventory.ts'
+
+export {
+  createTocIdFactory,
+  resolveGuidesControlPlaneSource,
+  resolveGuidesTocSource,
+  tocBaseAppToken,
+  tocRecordId,
+  tocTableId,
+  type BuildTocGuidesControlPlaneFromBlobsOptions,
+  type LoadedTocGuidesControlPlane,
+}
+
+function assertValidTocControlPlane(
+  tree: TocTreeDocument,
+  inventory: TocPageInventory,
+  checkOrphans: boolean,
+): void {
+  const validation = validateToc({ tree, inventory, checkOrphans })
+  if (validation.errors.length > 0) {
+    throw formatDiagnosticsError(`TOC validation failed for site "${tree.site}"`, validation.errors)
+  }
+}
+
+export function buildTocGuidesControlPlaneFromBlobs(
+  options: BuildTocGuidesControlPlaneFromBlobsOptions,
+): LoadedTocGuidesControlPlane {
+  return buildTocGuidesControlPlaneFromBlobsBase({
+    extractAnchors: collectPageAnchors,
+    detectInlineChannelDirectives: hasInlineChannelDirectives,
+    validateControlPlane: assertValidTocControlPlane,
+    ...options,
+  })
+}
 
 const requireFromControlPlane = createRequire(import.meta.url)
 
 const SHA40_RE = /^[0-9a-f]{40}$/u
-const VALID_TOC_SOURCES = new Set<GuidesTocSource>(['feishu', 'git'])
 const EN_ROOT_TOKEN = 'Tg6mwbRGDitPQ3kLUQzc44I7nth'
 const ZH_ROOT_TOKEN = 'XyeFwdx6kiK9A6kq3yIcLNdEnDd'
 
@@ -55,80 +106,8 @@ function compareCodePoints(left: string, right: string): number {
   return left < right ? -1 : left > right ? 1 : 0
 }
 
-export function resolveGuidesTocSource(env: NodeJS.ProcessEnv = process.env): GuidesTocSource {
-  const raw = env?.GUIDES_TOC_SOURCE
-  if (raw === undefined || raw === '') return 'feishu'
-  const normalized = String(raw).trim()
-  if (normalized === '') return 'feishu'
-  if (VALID_TOC_SOURCES.has(normalized as GuidesTocSource)) {
-    return normalized as GuidesTocSource
-  }
-  throw new Error(
-    `Invalid GUIDES_TOC_SOURCE value "${raw}"; expected "feishu" or "git"`,
-  )
-}
-
-export function resolveGuidesControlPlaneSource(
-  options: {
-    source?: string
-    env?: NodeJS.ProcessEnv
-    fallback?: GuidesControlPlaneSource
-  } = {},
-): GuidesControlPlaneSource {
-  const { source, env = process.env, fallback = 'feishu-snapshot' } = options
-  if (source !== undefined && source !== '') {
-    const normalized = String(source).trim()
-    if (normalized === 'git-toc' || normalized === 'git') return 'git-toc'
-    if (normalized === 'feishu-snapshot' || normalized === 'feishu') return 'feishu-snapshot'
-    throw new Error(
-      `Invalid Guides control-plane source "${source}"; expected "git-toc", "feishu-snapshot", "git", or "feishu"`,
-    )
-  }
-  const envRaw = env?.GUIDES_TOC_SOURCE
-  if (envRaw !== undefined && String(envRaw).trim() !== '') {
-    return resolveGuidesTocSource(env) === 'git' ? 'git-toc' : 'feishu-snapshot'
-  }
-  return fallback
-}
-
-/**
- * Deterministic alphanumeric synthetic record ID matching `/^[a-z0-9]+$/` (27 chars),
- * satisfying `shared-docs/adapters/updates/selected-lifecycle.ts` strict `/^[a-zA-Z0-9]+$/`.
- */
-export function tocRecordId(site: TocSite, pageId: string): string {
-  return `toc${sha256Hex(`guides-record:${site}:${pageId}`).slice(0, 24)}`
-}
-
-/**
- * Deterministic alphanumeric synthetic table ID matching `/^[a-z0-9]+$/` (24 chars),
- * satisfying `shared-docs/adapters/updates/selected-lifecycle.ts` strict `/^[a-zA-Z0-9]+$/`.
- */
-export function tocTableId(site: TocSite, sectionFile: string): string {
-  return `toctbl${sha256Hex(`guides-section:${site}:${sectionFile}`).slice(0, 18)}`
-}
-
-export function tocBaseAppToken(site: TocSite): string {
-  return site === 'zh-CN' ? 'gittoczh' : 'gittocen'
-}
-
 export function tocRootToken(site: TocSite): string {
   return site === 'zh-CN' ? ZH_ROOT_TOKEN : EN_ROOT_TOKEN
-}
-
-export function createTocIdFactory(): TocControlPlaneIdFactory {
-  return {
-    recordId: tocRecordId,
-    tableId: tocTableId,
-    digest: sha256Hex,
-  }
-}
-
-export interface LoadedTocGuidesControlPlane {
-  readonly view: TocGuidesControlPlaneView
-  readonly tocTreeSha256: string
-  readonly tree: TocTreeDocument
-  readonly inventory: TocPageInventory
-  readonly baselineActive: TocActiveSharedState | null
 }
 
 export interface LoadTocGuidesControlPlaneOptions {
@@ -231,27 +210,6 @@ async function writeAtomicExternalFile(
   return canonicalTarget
 }
 
-function formatDiagnosticsError(prefix: string, diagnostics: readonly TocDiagnostic[]): Error {
-  const lines = diagnostics.map(d => `${d.code}${d.file ? ` (${d.file})` : ''}: ${d.message}`)
-  return new Error(`${prefix}:\n- ${lines.join('\n- ')}`)
-}
-
-function frameHashEntries(entries: ReadonlyArray<readonly [string, Buffer | string]>): string {
-  const hash = createHash('sha256')
-  hash.update('zdoc-toc-tree-v1\0')
-  const sorted = [...entries].sort(([left], [right]) => compareCodePoints(left, right))
-  for (const [name, bytes] of sorted) {
-    const buf = typeof bytes === 'string' ? Buffer.from(bytes, 'utf8') : bytes
-    hash.update(name)
-    hash.update('\0')
-    hash.update(String(buf.length))
-    hash.update(':')
-    hash.update(buf)
-    hash.update('\0')
-  }
-  return hash.digest('hex')
-}
-
 export async function computeTocTreeSha256(tocRoot: string, site: TocSite): Promise<string> {
   const canonicalTocRoot = await canonicalizeExistingRootDir(tocRoot, 'TOC root')
   const dir = resolveTocSiteDir(canonicalTocRoot, site)
@@ -279,13 +237,21 @@ function runGit(
   args: readonly string[],
   options: { allowFailure?: boolean; encoding?: 'utf8' | 'buffer' } = {},
 ): { status: number; stdout: string | Buffer } {
+  const baseEnv = Object.fromEntries(
+    Object.entries(process.env).filter(
+      ([key]) => !key.startsWith('GIT_') && key !== 'VDC_JENKINS_PREVIEW_API_TOKEN',
+    ),
+  )
   try {
-    const stdout = execFileSync('git', ['-C', repository, '--no-replace-objects', ...args], {
+    const stdout = execFileSync('git', ['--no-replace-objects', '-C', repository, ...args], {
       encoding: options.encoding ?? 'utf8',
       maxBuffer: 32 * 1024 * 1024,
       stdio: ['ignore', 'pipe', 'pipe'],
       env: {
-        ...process.env,
+        ...baseEnv,
+        GIT_CONFIG_NOSYSTEM: '1',
+        GIT_CONFIG_GLOBAL: '/dev/null',
+        GIT_ALLOW_PROTOCOL: '',
         GIT_NO_LAZY_FETCH: '1',
         GIT_TERMINAL_PROMPT: '0',
         GIT_OPTIONAL_LOCKS: '0',
@@ -429,85 +395,6 @@ function readActiveLocalizedPageUrlsFromGit(repository: string, commit: string):
   return parseActiveLocalizedPageUrls(bytes.toString('utf8'))
 }
 
-function buildRecordIdOverrides(
-  site: TocSite,
-  baselineActive: TocActiveSharedState | null,
-): Map<string, string> {
-  const overrides = new Map<string, string>()
-  if (site !== 'en' || !baselineActive) return overrides
-  for (const entry of baselineActive.pages) {
-    if (typeof entry.page === 'string' && entry.page && typeof entry.record === 'string' && entry.record) {
-      overrides.set(entry.page, entry.record)
-    }
-  }
-  return overrides
-}
-
-function assertTreeSectionCompleteness(tree: TocTreeDocument): void {
-  const missing: string[] = []
-  const referenced = new Set<string>(['index.yaml'])
-  for (const section of tree.index.sections) {
-    referenced.add(section.file)
-    if (!tree.sections.has(section.file)) {
-      missing.push(section.file)
-    }
-  }
-  const releases = tree.index.extra_sidebars?.releasesSidebar
-  if (releases) {
-    referenced.add(releases.file)
-    if (!tree.extraSidebars.has(releases.file)) {
-      missing.push(releases.file)
-    }
-  }
-  const unreferenced = tree.allYamlFiles.filter(file => !referenced.has(file))
-  if (missing.length > 0 || unreferenced.length > 0) {
-    const parts: string[] = []
-    if (missing.length > 0) parts.push(`missing section YAML file(s): ${missing.join(', ')}`)
-    if (unreferenced.length > 0) parts.push(`unreferenced section YAML file(s): ${unreferenced.join(', ')}`)
-    throw new Error(`TOC_INDEX_FILE_MISMATCH: invalid TOC files for site "${tree.site}": ${parts.join('; ')}`)
-  }
-}
-
-function assertValidTocControlPlane(
-  tree: TocTreeDocument,
-  inventory: TocPageInventory,
-  checkOrphans: boolean,
-): void {
-  const validation = validateToc({ tree, inventory, checkOrphans })
-  if (validation.errors.length > 0) {
-    throw formatDiagnosticsError(`TOC validation failed for site "${tree.site}"`, validation.errors)
-  }
-}
-
-function assertMountedPagesResolvable(
-  view: TocGuidesControlPlaneView,
-  inventory: TocPageInventory,
-): void {
-  const missing: string[] = []
-  const ambiguous: string[] = []
-  for (const page of view.pages) {
-    if (page.hidden) continue
-    const meta = inventory.pages.get(page.pageId)
-    if (!meta) {
-      missing.push(page.pageId)
-      continue
-    }
-    if (meta.ambiguousOwners && meta.ambiguousOwners.length > 1) {
-      ambiguous.push(`${page.pageId} (${meta.ambiguousOwners.join(' & ')})`)
-    }
-  }
-  if (ambiguous.length > 0) {
-    throw new Error(
-      `TOC_PAGE_AMBIGUOUS_OWNER: page(s) exist in multiple Git source roots for site "${view.site}": ${ambiguous.join(', ')}`,
-    )
-  }
-  if (missing.length > 0) {
-    throw new Error(
-      `TOC_PAGE_NOT_FOUND: mounted TOC page(s) not found in inventory for site "${view.site}": ${missing.join(', ')}`,
-    )
-  }
-}
-
 export function assertZeroUnmigratedPages(view: TocGuidesControlPlaneView): void {
   if (view.unmigratedPages.length === 0) return
   const sample = view.unmigratedPages.slice(0, 15).map(page => page.pageId).join(', ')
@@ -576,58 +463,6 @@ export async function loadTocGuidesControlPlane(
   }
 }
 
-interface ParsedPageYamlMeta {
-  publish: TocPagePublishEntry[]
-  hasExplicitPublish: boolean
-  title?: string
-  unlisted: boolean
-  enSource?: { manual?: TocManual; shared_page?: string; cloud_page?: string }
-}
-
-function parsePageYamlMeta(text: string): ParsedPageYamlMeta {
-  const empty: ParsedPageYamlMeta = { publish: [], hasExplicitPublish: false, unlisted: false }
-  const parsed = parseYaml(text, 'TOC_YAML_SYNTAX_INVALID', {})
-  if ('errors' in parsed) return empty
-  const value = parsed.document.value
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return empty
-  const record = value as Record<string, unknown>
-  const publish: TocPagePublishEntry[] = []
-  let hasExplicitPublish = false
-  if (Array.isArray(record.publish)) {
-    for (const item of record.publish) {
-      if (!item || typeof item !== 'object' || Array.isArray(item)) continue
-      const entry = item as Record<string, unknown>
-      if ((entry.manual === 'guides' || entry.manual === 'guides-byoc') && typeof entry.path === 'string') {
-        publish.push({ manual: entry.manual, path: entry.path })
-        hasExplicitPublish = true
-      }
-    }
-  }
-  let title: string | undefined
-  let unlisted = record.unlisted === true
-  if (record.metadata && typeof record.metadata === 'object' && !Array.isArray(record.metadata)) {
-    const meta = record.metadata as Record<string, unknown>
-    if (typeof meta.title === 'string' && meta.title.trim()) title = meta.title.trim()
-    if (meta.unlisted === true) unlisted = true
-  }
-  let enSource: ParsedPageYamlMeta['enSource']
-  if (record.en_source && typeof record.en_source === 'object' && !Array.isArray(record.en_source)) {
-    const src = record.en_source as Record<string, unknown>
-    enSource = {
-      ...(src.manual === 'guides' || src.manual === 'guides-byoc' ? { manual: src.manual } : {}),
-      ...(typeof src.shared_page === 'string' ? { shared_page: src.shared_page } : {}),
-      ...(typeof src.cloud_page === 'string' ? { cloud_page: src.cloud_page } : {}),
-    }
-  }
-  return {
-    publish,
-    hasExplicitPublish,
-    ...(title !== undefined ? { title } : {}),
-    unlisted,
-    ...(enSource !== undefined ? { enSource } : {}),
-  }
-}
-
 function scanGitPagesFromCommit(
   repository: string,
   commit: string,
@@ -667,69 +502,14 @@ function readTocTreeFromGit(
 ): { tree: TocTreeDocument; tocTreeSha256: string } {
   const prefix = `toc/${site}/guides`
   const blobs = listGitTreeBlobs(repository, commit, prefix)
-  const yamlBlobs = blobs.filter(blob => {
+  const yamlBlobs = new Map<string, Buffer>()
+  for (const blob of blobs) {
     const rel = blob.path.slice(`${prefix}/`.length)
-    return !rel.includes('/') && /\.ya?ml$/i.test(rel)
-  })
-  const yamlFiles = yamlBlobs.map(blob => blob.path.slice(`${prefix}/`.length)).sort(compareCodePoints)
-  if (!yamlFiles.includes('index.yaml')) {
-    throw new Error(`TOC_INDEX_FILE_MISMATCH: required ${prefix}/index.yaml not found at commit ${commit}`)
+    if (rel.includes('/') || !/\.ya?ml$/i.test(rel)) continue
+    const bytes = readGitBlobIfExists(repository, commit, blob.path)
+    if (bytes) yamlBlobs.set(rel, bytes)
   }
-
-  const hashPairs: Array<readonly [string, Buffer]> = []
-  const textsByFile = new Map<string, string>()
-  for (const fileName of yamlFiles) {
-    const bytes = readGitBlobIfExists(repository, commit, `${prefix}/${fileName}`)
-    if (!bytes) continue
-    hashPairs.push([fileName, bytes])
-    textsByFile.set(fileName, bytes.toString('utf8'))
-  }
-
-  const parsedIndex = parseTocIndexYaml(textsByFile.get('index.yaml')!, { site, file: 'index.yaml' })
-  if ('errors' in parsedIndex) {
-    throw formatDiagnosticsError(`Failed to parse ${prefix}/index.yaml at ${commit}`, parsedIndex.errors)
-  }
-
-  const indexDoc = parsedIndex.index
-  const sections = new Map<string, TocSectionDocument>()
-  const extraSidebars = new Map<string, TocSectionDocument>()
-  const extraFiles = new Set<string>()
-  if (indexDoc.extra_sidebars?.releasesSidebar) {
-    extraFiles.add(indexDoc.extra_sidebars.releasesSidebar.file)
-  }
-  const sectionFiles = new Set(indexDoc.sections.map(s => s.file))
-  const errors: TocDiagnostic[] = []
-
-  for (const fileName of yamlFiles) {
-    if (fileName === 'index.yaml') continue
-    if (!sectionFiles.has(fileName) && !extraFiles.has(fileName)) continue
-    const parsedSection = parseTocSectionYaml(fileName, textsByFile.get(fileName)!, { site, file: fileName })
-    if ('errors' in parsedSection) {
-      errors.push(...parsedSection.errors)
-      continue
-    }
-    if (extraFiles.has(fileName)) {
-      extraSidebars.set(fileName, parsedSection.section)
-    } else {
-      sections.set(fileName, parsedSection.section)
-    }
-  }
-  if (errors.length > 0) {
-    throw formatDiagnosticsError(`Failed to parse TOC sections at ${commit}`, errors)
-  }
-
-  const tree: TocTreeDocument = {
-    site,
-    index: indexDoc,
-    sections,
-    extraSidebars,
-    allYamlFiles: yamlFiles,
-  }
-  assertTreeSectionCompleteness(tree)
-  return {
-    tree,
-    tocTreeSha256: frameHashEntries(hashPairs),
-  }
+  return buildTocTreeFromYamlBlobs(site, yamlBlobs, `commit ${commit}`)
 }
 
 export async function loadTocGuidesControlPlaneFromGit(

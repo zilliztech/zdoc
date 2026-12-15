@@ -104,7 +104,10 @@ export function shardWorkerEnvironment(env) {
   // Shard workers run strictly without GitHub credentials.
   check((!Object.hasOwn(env, 'GH_TOKEN') || env.GH_TOKEN === '') &&
     (!Object.hasOwn(env, 'GITHUB_TOKEN') || env.GITHUB_TOKEN === ''), 'BATCH_SHARD_CREDENTIAL_FORBIDDEN')
-  return {...fixedEnvironment, ...Object.fromEntries(contextKeys.map(key => [key, env[key]]))}
+  const rawTocSource = env.GUIDES_TOC_SOURCE === undefined ? '' : String(env.GUIDES_TOC_SOURCE).trim()
+  if (rawTocSource !== '') check(rawTocSource === 'git' || rawTocSource === 'feishu', 'BATCH_SHARD_CONTEXT')
+  return {...fixedEnvironment, ...Object.fromEntries(contextKeys.map(key => [key, env[key]])),
+    ...(rawTocSource !== '' ? {GUIDES_TOC_SOURCE: rawTocSource} : {})}
 }
 
 function runShardWorker(env, workspace) {

@@ -28,6 +28,8 @@ import { classifyPromotion, decidePromotion, previewNotices, promotionPageId, se
 import type { JenkinsUatPreview, JenkinsUatPromotionResult, PromotionEdit, PromotionNotice, PromotionPage, PromotionPageCheck, PromotionPreview, PromotionResult, PromotionViewCheck, ReplayUatRelease, UatEvidencePreview, UatEvidencePromotionResult, UatPromotionPage } from '../core/promotion'
 import { canonicalBytes, compareUtf8, parseStrictJson } from '../core/updates/canonical'
 import { guidesSnapshotPath } from './guides-snapshot'
+import { detectGuidesControlPlaneSource, GUIDES_TOC_INDEX_PATH, type GuidesControlPlaneSource } from './toc-guides'
+import { loadTocGuidesControlPlaneFromGit } from '../../toc/adapters/control-plane'
 import { detectGuidesLegacyDriftInTree, resolvePinnedGuidesPathsFromTree } from './guides-config'
 import type { JenkinsEvidenceReader } from './jenkins-promotion-evidence'
 import { exportTree, gitEnvironment, gitRead, resolveCommit } from './updates/git'
@@ -167,7 +169,7 @@ async function verifyEditableYaml(path: string, decoded: string | undefined) {
   throw new Error(`Editable ${path.split('/').at(-1)} must round-trip as UTF-8 at the pinned Git baseline`)
 }
 
-interface PromotionRepositories { master: string; upstream: string; dev: string }
+interface PromotionRepositories { master: string; upstream: string; dev: string; controlPlaneSource?: GuidesControlPlaneSource }
 export interface PromotionInputs extends PromotionRepositories { record: string }
 type LoadedConfiguration = Exclude<Awaited<ReturnType<typeof readSharedDocs>>, { errors: unknown }>
 type LoadedPage = LoadedConfiguration['pages'] extends ReadonlyMap<string, infer P> ? P : never
@@ -180,9 +182,11 @@ interface PageReplay {
   outputs: ReadonlyMap<string, string>
 }
 
+const receiptFilePattern = /^generated\/en\/manifests\/shared-pages\/guides\/([a-z0-9]+(?:-[a-z0-9]+)*)\.json$/
+
 export async function collectPromotionPreview(input: PromotionInputs, scratch: string) {
   const uat = await readReplayRecord(input.record)
-  const { baseline, pages, pageReplays, track } = await collectPinnedPromotion(input, uat, scratch)
+  const { baseline, pages, pageReplays, track, tocExpectedNextRoutes } = await collectPinnedPromotion(input, uat, scratch)
   const preview: PromotionPreview = {
     schema_version: 1,
     observation: 'replay',
@@ -192,7 +196,7 @@ export async function collectPromotionPreview(input: PromotionInputs, scratch: s
     pages,
     notices: previewNotices(pages),
   }
-  return { preview, pageReplays, devSha: baseline.dev, track }
+  return { preview, pageReplays, devSha: baseline.dev, track, tocExpectedNextRoutes }
 }
 
 async function collectPinnedPromotion(
@@ -206,10 +210,52 @@ async function collectPinnedPromotion(
   if (deployed !== uat.record.sourceSha) throw new Error('UAT sourceSha must name the exact deployed commit')
   const devHistory = new GitMilvusDocsReader(input.dev)
   if (!await devHistory.isAncestor(deployed, dev)) throw new Error('UAT sourceSha is outside the pinned dev history')
-  const [acceptedActive, currentActive, acceptedSnapshot, currentSnapshot] = await Promise.all([
-    readActive(input.dev, deployed), readActive(input.dev, dev), readSnapshot(input.dev, deployed), readSnapshot(input.dev, dev),
-  ])
-  const ids = selectedPage ? [selectedPage] : [...new Set([...acceptedActive.pages, ...currentActive.pages].map(row => row.page))].sort(compareUtf8)
+  const hasDevSnapshot = (await listTree(input.dev, deployed, [guidesSnapshotPath])).length > 0
+  const hasMasterTocIndex = hasDevSnapshot
+    ? false
+    : (await listTree(input.master, master, [GUIDES_TOC_INDEX_PATH])).length > 0
+  const controlPlaneSource = detectGuidesControlPlaneSource({
+    source: input.controlPlaneSource,
+    hasDevSnapshot,
+    hasMasterTocIndex,
+  })
+  let acceptedActive: ReturnType<typeof validateActiveState> | null = null
+  let currentActive: ReturnType<typeof validateActiveState> | null = null
+  let acceptedSnapshot: Awaited<ReturnType<typeof readSnapshot>> | null = null
+  let currentSnapshot: Awaited<ReturnType<typeof readSnapshot>> | null = null
+  let tocControlPlane: Awaited<ReturnType<typeof loadTocGuidesControlPlaneFromGit>> | null = null
+  let ids: string[]
+  if (controlPlaneSource === 'git-toc') {
+    tocControlPlane = await loadTocGuidesControlPlaneFromGit({
+      site: 'en',
+      masterRepository: input.master,
+      masterCommit: master,
+      devRepository: input.dev,
+      devCommit: deployed,
+      checkOrphans: false,
+    })
+    if (selectedPage) {
+      ids = [selectedPage]
+    } else {
+      const tocSharedPages = new Set(
+        tocControlPlane.view.pages
+          .filter(entry => !entry.hidden && entry.owner === 'shared-docs')
+          .map(entry => entry.pageId),
+      )
+      const manifestEntries = await listTree(input.dev, dev, [dirname(activePath)])
+      const devReceiptPages = new Set<string>()
+      for (const entry of manifestEntries) {
+        const match = receiptFilePattern.exec(entry.path)
+        if (match && promotionPageId(match[1])) devReceiptPages.add(match[1])
+      }
+      ids = [...tocSharedPages].filter(page => devReceiptPages.has(page)).sort(compareUtf8)
+    }
+  } else {
+    ;[acceptedActive, currentActive, acceptedSnapshot, currentSnapshot] = await Promise.all([
+      readActive(input.dev, deployed), readActive(input.dev, dev), readSnapshot(input.dev, deployed), readSnapshot(input.dev, dev),
+    ])
+    ids = selectedPage ? [selectedPage] : [...new Set([...acceptedActive.pages, ...currentActive.pages].map(row => row.page))].sort(compareUtf8)
+  }
   const pageInputs = (page: string) => `${group}/pages/${page}`
   const idsWithConfig = ids.filter(promotionPageId)
   const overlay = join(scratch, 'master')
@@ -253,10 +299,20 @@ async function collectPinnedPromotion(
     const state: Omit<PromotionPage, 'status'> = { page, targets: [] }
     try {
       if (!promotionPageId(page)) throw new Error('Unsupported Guides page ID')
-      const active = acceptedActive.pages.find(row => row.page === page)
-      const latest = currentActive.pages.find(row => row.page === page)
-      if (!active || !latest) throw new Error('Page must be active in UAT and at the current dev baseline')
-      if (JSON.stringify(active) !== JSON.stringify(latest)) throw new Error('Active page evidence changed after UAT')
+      let active: ActivePage | undefined
+      let latest: ActivePage | undefined
+      let tocPage: ReturnType<NonNullable<typeof tocControlPlane>['view']['pagesById']['get']>
+      if (controlPlaneSource === 'git-toc') {
+        tocPage = tocControlPlane!.view.pagesById.get(page)
+        if (!tocPage || tocPage.owner !== 'shared-docs' || tocPage.hidden) {
+          throw new Error('Page must be active in UAT and at the current dev baseline')
+        }
+      } else {
+        active = acceptedActive!.pages.find(row => row.page === page)
+        latest = currentActive!.pages.find(row => row.page === page)
+        if (!active || !latest) throw new Error('Page must be active in UAT and at the current dev baseline')
+        if (JSON.stringify(active) !== JSON.stringify(latest)) throw new Error('Active page evidence changed after UAT')
+      }
       if (!selectedInputs.some(file => file.path === `${pageInputs(page)}/page.yaml`)) throw new Error('Current Guides configuration is missing')
       const configuration = await readSharedDocs(join(overlay, group), overlay, [page])
       if ('errors' in configuration) throw new Error(configuration.errors.map(error => error.message).join(', '))
@@ -276,20 +332,60 @@ async function collectPinnedPromotion(
       state.acceptedNext = receipt.inputs.milvus_docs.next
       state.targets = [...receipt.outputs].sort((a, b) => compareUtf8(a.manual, b.manual))
       if (lock.lock.next !== receipt.inputs.milvus_docs.next) throw new Error('Locked next changed after UAT')
-      const accepted = activeSnapshotEvidence(acceptedSnapshot.snapshot, active)
-      const current = activeSnapshotEvidence(currentSnapshot.snapshot, latest)
-      validatePublishedReceipt(receipt, accepted.row, { snapshot: acceptedSnapshot.snapshot })
-      validateSnapshotTargets(receipt, accepted)
-      if (!receiptBytes.equals(latestReceiptBytes) || !isDeepStrictEqual(accepted, current)) {
-        throw new Error('Published page evidence changed after UAT')
-      }
-      if (receipt.channel !== null || ![undefined, null, 'CURRENT', 'current'].includes(accepted.row.release_channel as string | undefined | null)) {
-        throw new Error('Whole-page release channel requires coordination')
-      }
-      const renderTargets = receipt.inputs.fetch.render_targets?.targets
-      if (!renderTargets || loadedPage.config.publish.length !== renderTargets.length || loadedPage.config.publish.some(target =>
-        !renderTargets.some(render => render.manual === target.manual && render.path === target.path))) {
-        throw new Error('UAT outputs do not cover every configured Cloud and BYOC target')
+      if (controlPlaneSource === 'git-toc') {
+        if (!receiptBytes.equals(latestReceiptBytes)) {
+          throw new Error('Published page evidence changed after UAT')
+        }
+        if (receipt.channel !== null || tocPage!.channel !== 'current') {
+          throw new Error('Whole-page release channel requires coordination')
+        }
+        const renderTargets = receipt.inputs.fetch.render_targets?.targets
+        if (!renderTargets || loadedPage.config.publish.length !== renderTargets.length || loadedPage.config.publish.some(target =>
+          !renderTargets.some(render => render.manual === target.manual && render.path === target.path))) {
+          throw new Error('UAT outputs do not cover every configured Cloud and BYOC target')
+        }
+        if (tocPage!.publish.length !== renderTargets.length || tocPage!.publish.some(target =>
+          !renderTargets.some(render => render.manual === target.manual && render.path === target.path))) {
+          throw new Error('Guides TOC publish targets do not match receipt render targets')
+        }
+        const expectedReceiptTargets = receipt.outputs
+          .map(output => manuals.find(manual => manual.manual === output.manual)?.target)
+          .sort()
+        if (!isDeepStrictEqual([...tocPage!.publishTargets].map(target => target.trim().toLowerCase()).sort(), expectedReceiptTargets)) {
+          throw new Error('Guides TOC publication targets do not match receipt renditions')
+        }
+        if (receipt.outputs.length !== renderTargets.length || renderTargets.some(render => {
+          const manualEntry = manuals.find(manual => manual.manual === render.manual)
+          const output = receipt.outputs.find(entry => entry.manual === render.manual)
+          return !manualEntry || !output || output.path !== `${manualEntry.root}/${render.path}${render.extension}`
+        })) {
+          throw new Error('UAT receipt outputs do not match Guides TOC render targets')
+        }
+        const receiptNav = receipt.inputs.fetch.navigation
+        if (recordObject(receiptNav) && Array.isArray(receiptNav.navigationRecords)) {
+          const matchingNav = receiptNav.navigationRecords.filter(row =>
+            recordObject(row) && row.source_kind === 'shared-page' && row.slug === page
+            && recordObject(row.shared_page) && row.shared_page.group === 'guides' && row.shared_page.page === page)
+          if (matchingNav.length !== 1) {
+            throw new Error('Receipt navigation record does not match Guides TOC shared page')
+          }
+        }
+      } else {
+        const accepted = activeSnapshotEvidence(acceptedSnapshot!.snapshot, active!)
+        const current = activeSnapshotEvidence(currentSnapshot!.snapshot, latest!)
+        validatePublishedReceipt(receipt, accepted.row, { snapshot: acceptedSnapshot!.snapshot })
+        validateSnapshotTargets(receipt, accepted)
+        if (!receiptBytes.equals(latestReceiptBytes) || !isDeepStrictEqual(accepted, current)) {
+          throw new Error('Published page evidence changed after UAT')
+        }
+        if (receipt.channel !== null || ![undefined, null, 'CURRENT', 'current'].includes(accepted.row.release_channel as string | undefined | null)) {
+          throw new Error('Whole-page release channel requires coordination')
+        }
+        const renderTargets = receipt.inputs.fetch.render_targets?.targets
+        if (!renderTargets || loadedPage.config.publish.length !== renderTargets.length || loadedPage.config.publish.some(target =>
+          !renderTargets.some(render => render.manual === target.manual && render.path === target.path))) {
+          throw new Error('UAT outputs do not cover every configured Cloud and BYOC target')
+        }
       }
       const outputs = new Map<string, string>()
       for (const target of state.targets) {
@@ -314,8 +410,27 @@ async function collectPinnedPromotion(
 
       const relevant = selectedInputs.filter(file => masterGroupInputs.includes(file.path) || file.path.startsWith(pinnedGuides.fragmentsPrefix) || file.path.startsWith(`${pageInputs(page)}/`))
       const inventory = await Promise.all(relevant.map(async file => ({ path: file.path, sha256: await masterBlobSha256(file.oid) })))
-      state.inputs = { active: sha256(JSON.stringify(active)), receipt: sha256(receiptBytes),
-        overlay: sha256(JSON.stringify(inventory)), snapshot: acceptedSnapshot.sha256 }
+      if (controlPlaneSource === 'git-toc') {
+        const tocPageBindingSummary = {
+          page: tocPage!.pageId,
+          owner: tocPage!.owner,
+          channel: tocPage!.channel,
+          sectionFile: tocPage!.sectionFile,
+          recordId: tocPage!.recordId,
+          tableId: tocPage!.tableId,
+          publish: tocPage!.publish.map(entry => ({ manual: entry.manual, path: entry.path })),
+          publishTargets: [...tocPage!.publishTargets],
+        }
+        state.inputs = {
+          active: sha256(canonicalBytes(tocPageBindingSummary)),
+          receipt: sha256(receiptBytes),
+          overlay: sha256(JSON.stringify(inventory)),
+          snapshot: tocControlPlane!.tocTreeSha256,
+        }
+      } else {
+        state.inputs = { active: sha256(JSON.stringify(active)), receipt: sha256(receiptBytes),
+          overlay: sha256(JSON.stringify(inventory)), snapshot: acceptedSnapshot!.sha256 }
+      }
       const historical = receipt.inputs.zdoc.files.filter(file =>
         groupLocalInputs.includes(file.path)
         || canonicalSharedConfigInputs.includes(file.path)
@@ -345,7 +460,8 @@ async function collectPinnedPromotion(
     }
     pages.push(classifyPromotion(state))
   }
-  return { baseline: { master, dev, upstream: upstreamHead }, pages, pageReplays, track: globals.sourceConfig.track }
+  const tocExpectedNextRoutes = tocControlPlane ? new Set(tocControlPlane.view.expectedChannelRoutes.nextRoutes) : undefined
+  return { baseline: { master, dev, upstream: upstreamHead }, pages, pageReplays, track: globals.sourceConfig.track, tocExpectedNextRoutes }
 }
 
 function advanceLock(before: string, pins: PageLock) {
@@ -667,8 +783,12 @@ function createDevReaders(root: string) {
 
 async function historicalDev(repository: string, commit: string, scratch: string) {
   const root = join(scratch, 'historical-dev', commit)
-  const entries = await listTree(repository, commit, devRoots)
-  if (entries.length) await exportTree(repository, commit, devRoots, root)
+  const existingRoots = (await Promise.all(devRoots.map(async devRoot => {
+    const entries = await listTree(repository, commit, [devRoot])
+    return entries.length ? { devRoot, entries } : null
+  }))).filter((item): item is { devRoot: string; entries: TreeEntry[] } => item !== null)
+  const entries = existingRoots.flatMap(item => item.entries)
+  if (existingRoots.length) await exportTree(repository, commit, existingRoots.map(item => item.devRoot), root)
   const inventory = new Map<string, string>()
   for (const { path } of entries) inventory.set(path, sha256(await readFile(join(root, path))))
   await Promise.all(manuals.map(manual => mkdir(join(root, manual.root), { recursive: true })))
@@ -787,7 +907,7 @@ export async function previewJenkinsUatEvidence(
 
 async function evaluateMultiPageEvidence(input: PromotionRepositories, sourceSha: string, scratch: string) {
   await requireUatHistory(input)
-  const { baseline, pages, pageReplays, track } = await collectPinnedPromotion(input, { record: { sourceSha } }, scratch)
+  const { baseline, pages, pageReplays, track, tocExpectedNextRoutes } = await collectPinnedPromotion(input, { record: { sourceSha } }, scratch)
   const classified: UatPromotionPage[] = []
   const toCompare: { page: PromotionPage; replay: PageReplay }[] = []
   for (const page of pages) {
@@ -802,7 +922,7 @@ async function evaluateMultiPageEvidence(input: PromotionRepositories, sourceSha
       toCompare.push({ page, replay: pageReplays.get(page.page)! })
     }
   }
-  const comparison = toCompare.length ? await compareUatPages(input, toCompare, baseline.dev, scratch) : undefined
+  const comparison = toCompare.length ? await compareUatPages(input, toCompare, baseline.dev, scratch, tocExpectedNextRoutes) : undefined
   const evaluatedPages: UatPromotionPage[] = classified.map(page => {
     const outcome = comparison?.outcomes.get(page.page)
     if (!outcome) return page
@@ -823,7 +943,7 @@ async function compareEvidencePreview(
   try {
     if ('page' in report) {
       await requireUatHistory(input)
-      const { baseline, pages, pageReplays, track } = await collectPinnedPromotion(input, { record: { sourceSha } }, scratch, report.page)
+      const { baseline, pages, pageReplays, track, tocExpectedNextRoutes } = await collectPinnedPromotion(input, { record: { sourceSha } }, scratch, report.page)
       report.baseline = baseline
       pinnedTrack = track
       const [page] = pages
@@ -841,7 +961,7 @@ async function compareEvidencePreview(
         report.notices = [{ code: 'PROMOTE_NOTHING_TO_DO', page: report.page, message: `${report.page}: No promotion needed` }]
       } else {
         const replay = pageReplays.get(report.page)!
-        const { outcomes } = await compareUatPages(input, [{ page, replay }], baseline.dev, scratch)
+        const { outcomes } = await compareUatPages(input, [{ page, replay }], baseline.dev, scratch, tocExpectedNextRoutes)
         const outcome = outcomes.get(report.page)!
         if ('reason' in outcome) throw new Error(outcome.reason)
         report.comparison = { status: 'matched', lock: page.lock!, deployedNext: page.acceptedNext!, views: outcome.views }
@@ -921,6 +1041,7 @@ async function compareUatPages(
   candidates: readonly { page: PromotionPage; replay: PageReplay }[],
   devSha: string,
   scratch: string,
+  tocExpectedNextRoutes?: ReadonlySet<string>,
 ) {
   const devRoot = join(scratch, 'dev')
   await exportTree(input.dev, devSha, site.content.map(source => source.sourcePath), devRoot)
@@ -945,6 +1066,9 @@ async function compareUatPages(
     }
     if (checks.size) {
       gatedRoutes = await gatedEnglishGuidesRoutes(devRoot, scratch, devReaders)
+      if (tocExpectedNextRoutes) {
+        for (const route of tocExpectedNextRoutes) gatedRoutes.add(route)
+      }
       for (const [pageId, groupCheck] of [...checks]) {
         try {
           await checkDependencies(pageId, groupCheck.links, new Map([[pageId, groupCheck]]), devReaders, devRoot, gatedRoutes)
@@ -1199,7 +1323,7 @@ export async function preparePromotion(input: PromotionInputs & { previewPath: s
       selected: [], pages: [], reasons: [reason], notices: [] }
     return { result }
   }
-  const { preview, pageReplays, devSha, track } = await collectPromotionPreview(input, scratch)
+  const { preview, pageReplays, devSha, track, tocExpectedNextRoutes } = await collectPromotionPreview(input, scratch)
   const result: PromotionResult = { schema_version: 1, observation: 'replay', status: 'paused', previewSha256: sha256(bytes),
     uat: preview.uat, baseline: preview.baseline, selected: [], pages: [], reasons: [], notices: [] }
   if (!isDeepStrictEqual(prior, preview)) {
@@ -1240,6 +1364,9 @@ export async function preparePromotion(input: PromotionInputs & { previewPath: s
     // The view proof includes front matter, so the candidate keeps the same
     // route and token as the pinned dev artifact. Evaluate that basis once.
     const gatedRoutes = checks.size ? await gatedEnglishGuidesRoutes(devRoot, scratch, devReaders) : new Set<string>()
+    if (tocExpectedNextRoutes) {
+      for (const route of tocExpectedNextRoutes) gatedRoutes.add(route)
+    }
     for (const check of result.pages) {
       const groupCheck = checks.get(check.page)
       if (!groupCheck) continue

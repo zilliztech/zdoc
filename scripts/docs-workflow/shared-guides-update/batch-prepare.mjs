@@ -620,7 +620,10 @@ export function settleBatchPrepare(result, paths, ctx, plan = null) {
 export function collectorEnvironment(env) {
   check(validText(env.GH_TOKEN) && env.GH_TOKEN.length > 0, 'BATCH_PREPARE_TOKEN')
   const extra = Object.fromEntries(shardContextKeys.filter(key => env[key] !== undefined && env[key] !== '').map(key => [key, env[key]]))
-  return {...fixedEnvironment, ...Object.fromEntries(contextKeys.map(key => [key, env[key]])), ...extra, GH_TOKEN: env.GH_TOKEN}
+  const rawTocSource = env.GUIDES_TOC_SOURCE === undefined ? '' : String(env.GUIDES_TOC_SOURCE).trim()
+  if (rawTocSource !== '') check(rawTocSource === 'git' || rawTocSource === 'feishu', 'BATCH_PREPARE_CONTEXT')
+  return {...fixedEnvironment, ...Object.fromEntries(contextKeys.map(key => [key, env[key]])), ...extra,
+    ...(rawTocSource !== '' ? {GUIDES_TOC_SOURCE: rawTocSource} : {}), GH_TOKEN: env.GH_TOKEN}
 }
 
 export const batchCollectorTimeoutMs = 245 * 60000
