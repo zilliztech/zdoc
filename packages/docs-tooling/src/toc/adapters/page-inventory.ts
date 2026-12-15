@@ -13,12 +13,13 @@ import type {
   TocSite,
 } from '../core/types.ts'
 import { hasInlineChannelDirectives } from '../core/validate.ts'
-import { loadDevSnapshotRecords } from './dev-sidebar-reader.ts'
+import { loadDevSnapshotRecords, type DevSnapshotRecord } from './dev-sidebar-reader.ts'
 
 export interface LoadTocPageInventoryOptions {
   site: TocSite
   repositoryRoot?: string
   devRoot?: string
+  snapshotRecords?: readonly DevSnapshotRecord[]
 }
 
 interface ParsedFrontmatter {
@@ -167,6 +168,7 @@ interface DevScannedPage {
 async function scanDevContentTree(
   devRoot: string,
   site: TocSite,
+  providedSnapshotRecords?: readonly DevSnapshotRecord[],
 ): Promise<Map<string, DevScannedPage>> {
   const scanned = new Map<string, DevScannedPage>()
   const manuals: Array<{ manual: TocManual; subdir: string }> = [
@@ -222,10 +224,10 @@ async function scanDevContentTree(
   }
 
   // Enrich with snapshot records for any pages not present as rendered markdown in devRoot
-  const snapshotRecords = await loadDevSnapshotRecords(devRoot, site)
+  const snapshotRecords = providedSnapshotRecords ?? (await loadDevSnapshotRecords(devRoot, site))
   for (const record of snapshotRecords) {
     if (record.placement_type && record.placement_type !== 'canonical') continue
-    const pageId = record.slug?.trim()
+    const pageId = record.slug?.trim().replace(/^\/+/, '')
     if (!pageId) continue
     let existing = scanned.get(pageId)
     if (!existing) {
@@ -266,9 +268,11 @@ async function scanDevContentTree(
 export async function loadTocPageInventory(
   options: LoadTocPageInventoryOptions,
 ): Promise<TocPageInventory> {
-  const { site, repositoryRoot, devRoot } = options
+  const { site, repositoryRoot, devRoot, snapshotRecords } = options
   const pages = new Map<string, TocPageMetadata>()
-  const devPages = devRoot ? await scanDevContentTree(devRoot, site) : new Map<string, DevScannedPage>()
+  const devPages = devRoot
+    ? await scanDevContentTree(devRoot, site, snapshotRecords)
+    : new Map<string, DevScannedPage>()
 
   if (repositoryRoot) {
     const repo = resolve(repositoryRoot)

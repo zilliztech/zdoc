@@ -2463,7 +2463,8 @@
       "paths": [
         "packages/docs-tooling/src/toc/**",
         "toc/**",
-        "scripts/docs-workflow/guides-toc-shadow-compare*"
+        "scripts/docs-workflow/guides-toc-shadow-compare*",
+        "scripts/typescript-runtime-boundary.test.js"
       ],
       "focusedTests": [
         "pnpm exec vitest run packages/docs-tooling/src/toc --pool=forks --isolate --maxWorkers=1",

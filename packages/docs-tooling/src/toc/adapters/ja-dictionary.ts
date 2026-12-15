@@ -1,6 +1,6 @@
-import { existsSync } from 'node:fs'
 import { lstat, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { assertNoSymlinkedComponents } from './fs-reader.ts'
 
 export const DEFAULT_JA_SIDEBAR_LABELS_PATH = 'config/translation/ja-JP-sidebar-labels.json'
 
@@ -8,7 +8,8 @@ export async function loadJaSidebarLabelsDictionary(
   filePath: string,
 ): Promise<Record<string, string>> {
   const resolved = resolve(filePath)
-  if (!existsSync(resolved)) {
+  const state = await assertNoSymlinkedComponents(resolved, 'ja-JP sidebar labels dictionary')
+  if (state === 'absent') {
     throw new Error(`ja-JP sidebar labels dictionary not found: ${resolved}`)
   }
   const stat = await lstat(resolved)

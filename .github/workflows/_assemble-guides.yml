@@ -249,7 +249,8 @@ jobs:
           TOC_SHADOW_DEV_SHA: ${{ inputs.dev_baseline_sha }}
         run: |
           set -euo pipefail
-          shadow_snapshot=packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json
+          candidate_snapshot=packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json
+          shadow_snapshot="$candidate_snapshot"
           if [[ -f packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-effective.json ]]; then
             shadow_snapshot=packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-effective.json
           fi
@@ -257,7 +258,10 @@ jobs:
           summary_path="$RUNNER_TEMP/toc-shadow-summary-${TOC_SHADOW_SITE}.md"
           snapshot_args=()
           if [[ -f "$shadow_snapshot" ]]; then
-            snapshot_args=(--snapshot "$shadow_snapshot")
+            snapshot_args+=(--snapshot "$shadow_snapshot")
+          fi
+          if [[ -f "$candidate_snapshot" ]]; then
+            snapshot_args+=(--candidate-snapshot "$candidate_snapshot")
           fi
           node scripts/docs-workflow/guides-toc-shadow-compare.js \
             --site "$TOC_SHADOW_SITE" \
@@ -469,6 +473,7 @@ jobs:
           path: ${{ runner.temp }}/toc-shadow-diff-${{ inputs.site }}.json
           retention-days: ${{ inputs.artifact_retention_days }}
           if-no-files-found: ignore
+          overwrite: true
       - name: Create publication ready descriptor
         id: publication_ready
         if: ${{ steps.upload.outcome == 'success' && steps.reports.outcome == 'success' }}

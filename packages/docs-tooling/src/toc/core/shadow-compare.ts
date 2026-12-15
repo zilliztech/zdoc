@@ -8,8 +8,10 @@ import { checkJaSidebarLabelCoverage } from './ja-labels.ts'
 import type {
   SidebarCategoryItem,
   SidebarCustomProps,
+  SidebarHtmlItem,
   SidebarItem,
   SidebarLinkItem,
+  TocChannel,
   TocCompileResult,
   TocExpectedChannelRoutes,
   TocManual,
@@ -40,6 +42,8 @@ export type TocShadowSourceOwner =
   | 'cloud-docs'
   | 'localized-docs'
   | 'legacy-feishu'
+
+export type TocShadowGitOwner = Exclude<TocShadowSourceOwner, 'legacy-feishu'>
 
 export type TocShadowDiffKind = 'missing_in_toc' | 'extra_in_toc' | 'mismatch'
 
@@ -83,6 +87,27 @@ export interface DevContentDocMeta {
   token?: string
 }
 
+export interface SnapshotRecordOwnerInput {
+  slug?: string
+  placement_type?: string
+  release_channel?: string
+  source_kind?: string
+  doc_link?: string | null
+  shared_page?: { page?: string; page_url?: string }
+  cloud_page?: { page?: string; page_url?: string }
+  localized_page?: { page?: string; page_url?: string }
+}
+
+export interface ClassifiedSnapshotOwner {
+  owner: TocShadowSourceOwner
+  pendingFeishuCutover: boolean
+  liveSourcePage?: string
+  declaredGitHubOwner?: TocShadowGitOwner
+  declaredGitHubPage?: string
+  malformedGitHubDocLink?: boolean
+  rawDocLink?: string
+}
+
 export interface LiveSourceBinding {
   pageId: string
   owner: TocShadowSourceOwner
@@ -92,15 +117,39 @@ export interface LiveSourceBinding {
    */
   pendingFeishuCutover?: boolean
   /**
-   * Git owner implied by a GitHub repository `doc_link` URL when present on the
+   * Authoritative Git page slug recorded inside `shared_page.page`,
+   * `cloud_page.page`, or `localized_page.page`.
+   */
+  liveSourcePage?: string
+  /**
+   * Git owner implied by a canonical GitHub `doc_link` URL when present on the
    * live record, used to catch unbound Git links.
    */
-  declaredGitHubOwner?: Exclude<TocShadowSourceOwner, 'legacy-feishu'>
-}
-
-export interface SnapshotRecordOwnerInput {
-  source_kind?: string
-  doc_link?: string | null
+  declaredGitHubOwner?: TocShadowGitOwner
+  /**
+   * Page slug implied by a canonical GitHub `doc_link` URL.
+   */
+  declaredGitHubPage?: string
+  /**
+   * True when `doc_link` points to `github.com` but does not match the
+   * canonical `tree/master/{shared-docs,cloud-docs,localized-docs/zh-CN}/guides/pages/<page-id>` layout.
+   */
+  malformedGitHubDocLink?: boolean
+  rawDocLink?: string
+  /**
+   * Candidate snapshot GitHub link metadata (when comparing an assembled Fetch
+   * run's `effective` snapshot against its `candidate` snapshot) so first-activation
+   * build fallbacks to Feishu are flagged rather than masked as pre-cutover staging.
+   */
+  candidateGitHubOwner?: TocShadowGitOwner
+  candidateGitHubPage?: string
+  candidateMalformedGitHubDocLink?: boolean
+  candidateRawDocLink?: string
+  /**
+   * Set when multiple overlapping-channel canonical snapshot records for the
+   * same normalized `pageId` disagree on source owner or source page identity.
+   */
+  duplicateConflict?: string
 }
 
 export interface DevSidebarsInput {
@@ -129,6 +178,11 @@ export interface NormalizedRuntimeSidebars {
   guidesByocSidebar: SidebarItem[]
   releasesSidebar: SidebarItem[]
 }
+
+const CANONICAL_GITHUB_SOURCE_RE =
+  /^https:\/\/github\.com\/zilliztech\/zdoc\/tree\/master\/(shared-docs|cloud-docs|localized-docs\/zh-CN)\/guides\/pages\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/
+
+const ANY_GITHUB_URL_RE = /^https?:\/\/(?:www\.)?github\.com(?:\/|$)/i
 
 function makeDiff(
   axis: TocShadowAxisName,
@@ -185,16 +239,40 @@ export function normalizeSidebarItem(item: SidebarItem): SidebarItem {
       ...(customProps ? { customProps } : {}),
     }
   }
-  const normalizedCategory: SidebarCategoryItem = {
-    type: 'category',
-    label: item.label,
-    ...(item.key !== undefined ? { key: item.key } : {}),
-    ...(item.link?.type === 'doc' ? { link: { type: 'doc', id: item.link.id } } : {}),
-    ...(typeof item.collapsed === 'boolean' ? { collapsed: item.collapsed } : {}),
-    items: item.items.map(normalizeSidebarItem),
+  if (item.type === 'html') {
+    const normalizedHtml: SidebarHtmlItem = {
+      type: 'html',
+      value: item.value,
+      ...(typeof item.defaultStyle === 'boolean' ? { defaultStyle: item.defaultStyle } : {}),
+      ...(typeof item.className === 'string' && item.className.length > 0
+        ? { className: item.className }
+        : {}),
+      ...(item.key !== undefined ? { key: item.key } : {}),
+      ...(customProps ? { customProps } : {}),
+    }
+    return normalizedHtml
+  }
+  if (item.type === 'category') {
+    const childItems = Array.isArray(item.items) ? item.items.map(normalizeSidebarItem) : []
+    const normalizedCategory: SidebarCategoryItem = {
+      type: 'category',
+      label: item.label,
+      ...(item.key !== undefined ? { key: item.key } : {}),
+      ...(item.link?.type === 'doc' ? { link: { type: 'doc', id: item.link.id } } : {}),
+      ...(typeof item.collapsed === 'boolean' ? { collapsed: item.collapsed } : {}),
+      items: childItems,
+      ...(customProps ? { customProps } : {}),
+    }
+    return normalizedCategory
+  }
+  // Defensive fallback for unexpected runtime sidebar item shapes
+  const raw = item as unknown as Record<string, unknown>
+  return {
+    type: 'html',
+    value: typeof raw.value === 'string' ? raw.value : JSON.stringify(raw),
+    ...(typeof raw.key === 'string' ? { key: raw.key } : {}),
     ...(customProps ? { customProps } : {}),
   }
-  return normalizedCategory
 }
 
 export function normalizeSidebarTree(items: readonly SidebarItem[]): SidebarItem[] {
@@ -212,7 +290,7 @@ export function deriveLiveRuntimeSidebars(
   const prunedGuides = pruneEmptyCategories(devSidebars.guidesSidebar)
   const extracted = extractReleaseNotesFromSidebar(site, prunedGuides)
   let guidesTree = extracted.transformed
-  if (site === 'zh-CN' && devSidebars.toolsSidebar && devSidebars.toolsSidebar.length > 0) {
+  if (site === 'zh-CN' && devSidebars.toolsSidebar !== undefined) {
     guidesTree = spliceZhToolsSidebar(guidesTree, pruneEmptyCategories(devSidebars.toolsSidebar))
   }
   return {
@@ -226,7 +304,7 @@ function countSidebarNodes(items: readonly SidebarItem[]): number {
   let total = 0
   for (const item of items) {
     total += 1
-    if (item.type === 'category') {
+    if (item.type === 'category' && Array.isArray(item.items)) {
       total += countSidebarNodes(item.items)
     }
   }
@@ -236,10 +314,18 @@ function countSidebarNodes(items: readonly SidebarItem[]): number {
 function sidebarItemIdentity(item: SidebarItem): string {
   if (item.type === 'doc') return `doc:${item.id}`
   if (item.type === 'category') return `category:${item.key ?? item.label}`
+  if (item.type === 'html') return `html:${item.key ?? item.value}`
   return `link:${item.key ?? `${item.label}=>${item.href}`}`
 }
 
-function assignOccurrenceKeys(items: readonly SidebarItem[]): Array<{ idKey: string; item: SidebarItem; index: number }> {
+function sidebarItemDisplayLabel(item: SidebarItem): string {
+  if (item.type === 'html') return item.value
+  return item.label
+}
+
+function assignOccurrenceKeys(
+  items: readonly SidebarItem[],
+): Array<{ idKey: string; item: SidebarItem; index: number }> {
   const counts = new Map<string, number>()
   return items.map((item, index) => {
     const base = sidebarItemIdentity(item)
@@ -274,19 +360,6 @@ function compareSidebarItemFields(
     return
   }
 
-  if (expected.label !== actual.label) {
-    diffs.push(
-      makeDiff(
-        'sidebars',
-        scope,
-        `${nodePath}.label`,
-        'mismatch',
-        `Sidebar label mismatch at ${scope}:${nodePath}: expected "${expected.label}", got "${actual.label}"`,
-        { expected: expected.label, actual: actual.label },
-      ),
-    )
-  }
-
   if ((expected.key ?? null) !== (actual.key ?? null)) {
     diffs.push(
       makeDiff(
@@ -311,6 +384,61 @@ function compareSidebarItemFields(
         'mismatch',
         `Sidebar customProps mismatch at ${scope}:${nodePath}: expected ${expCustom}, got ${actCustom}`,
         { expected: expected.customProps ?? null, actual: actual.customProps ?? null },
+      ),
+    )
+  }
+
+  if (expected.type === 'html' && actual.type === 'html') {
+    if (expected.value !== actual.value) {
+      diffs.push(
+        makeDiff(
+          'sidebars',
+          scope,
+          `${nodePath}.value`,
+          'mismatch',
+          `Sidebar HTML value mismatch at ${scope}:${nodePath}: expected "${expected.value}", got "${actual.value}"`,
+          { expected: expected.value, actual: actual.value },
+        ),
+      )
+    }
+    if ((expected.className ?? null) !== (actual.className ?? null)) {
+      diffs.push(
+        makeDiff(
+          'sidebars',
+          scope,
+          `${nodePath}.className`,
+          'mismatch',
+          `Sidebar HTML className mismatch at ${scope}:${nodePath}: expected ${JSON.stringify(expected.className ?? null)}, got ${JSON.stringify(actual.className ?? null)}`,
+          { expected: expected.className ?? null, actual: actual.className ?? null },
+        ),
+      )
+    }
+    if ((expected.defaultStyle ?? null) !== (actual.defaultStyle ?? null)) {
+      diffs.push(
+        makeDiff(
+          'sidebars',
+          scope,
+          `${nodePath}.defaultStyle`,
+          'mismatch',
+          `Sidebar HTML defaultStyle mismatch at ${scope}:${nodePath}: expected ${JSON.stringify(expected.defaultStyle ?? null)}, got ${JSON.stringify(actual.defaultStyle ?? null)}`,
+          { expected: expected.defaultStyle ?? null, actual: actual.defaultStyle ?? null },
+        ),
+      )
+    }
+    return
+  }
+
+  if (expected.type === 'html' || actual.type === 'html') return
+
+  if (expected.label !== actual.label) {
+    diffs.push(
+      makeDiff(
+        'sidebars',
+        scope,
+        `${nodePath}.label`,
+        'mismatch',
+        `Sidebar label mismatch at ${scope}:${nodePath}: expected "${expected.label}", got "${actual.label}"`,
+        { expected: expected.label, actual: actual.label },
       ),
     )
   }
@@ -374,7 +502,13 @@ function compareSidebarItemFields(
         ),
       )
     }
-    compareSidebarLists(scope, nodePath, expected.items, actual.items, diffs)
+    compareSidebarLists(
+      scope,
+      nodePath,
+      Array.isArray(expected.items) ? expected.items : [],
+      Array.isArray(actual.items) ? actual.items : [],
+      diffs,
+    )
   }
 }
 
@@ -400,7 +534,7 @@ function compareSidebarLists(
           scope,
           childPath(expEntry.idKey),
           'missing_in_toc',
-          `Missing sidebar item in ${scope} at ${childPath(expEntry.idKey)} (label "${expEntry.item.label}")`,
+          `Missing sidebar item in ${scope} at ${childPath(expEntry.idKey)} (label "${sidebarItemDisplayLabel(expEntry.item)}")`,
           { expected: expEntry.item },
         ),
       )
@@ -415,7 +549,7 @@ function compareSidebarLists(
           scope,
           childPath(actEntry.idKey),
           'extra_in_toc',
-          `Extra sidebar item in ${scope} at ${childPath(actEntry.idKey)} (label "${actEntry.item.label}")`,
+          `Extra sidebar item in ${scope} at ${childPath(actEntry.idKey)} (label "${sidebarItemDisplayLabel(actEntry.item)}")`,
           { actual: actEntry.item },
         ),
       )
@@ -482,16 +616,38 @@ function pageIdFromDocId(docId: string): string {
   return parts[parts.length - 1] || docId
 }
 
+export function normalizeSnapshotSlug(slug: string | undefined): string | undefined {
+  if (typeof slug !== 'string') return undefined
+  const normalized = slug.trim().replace(/^\/+/, '')
+  return normalized.length > 0 ? normalized : undefined
+}
+
 function collectSidebarDocIds(items: readonly SidebarItem[], out = new Set<string>()): Set<string> {
   for (const item of items) {
     if (item.type === 'doc') {
       out.add(item.id)
     } else if (item.type === 'category') {
       if (item.link?.type === 'doc') out.add(item.link.id)
-      collectSidebarDocIds(item.items, out)
+      if (Array.isArray(item.items)) collectSidebarDocIds(item.items, out)
     }
   }
   return out
+}
+
+function buildDocIdToSlugMap(
+  manual: TocManual,
+  devContentDocs: readonly DevContentDocMeta[] | undefined,
+): Map<string, string> {
+  const map = new Map<string, string>()
+  for (const doc of devContentDocs ?? []) {
+    if (doc.manual !== manual) continue
+    const docId = doc.relativePath.replace(/\.mdx?$/i, '')
+    const rawSlug = normalizeSnapshotSlug(doc.slug)
+    if (rawSlug && !rawSlug.includes('/')) {
+      map.set(docId, rawSlug)
+    }
+  }
+  return map
 }
 
 interface PublishedTargetInfo {
@@ -506,19 +662,12 @@ function buildLivePublishTargetInfo(
   devContentDocs: readonly DevContentDocMeta[] | undefined,
 ): PublishedTargetInfo {
   const docIds = collectSidebarDocIds(sidebarItems)
-  const docMetaByDocId = new Map<string, DevContentDocMeta>()
-  for (const doc of devContentDocs ?? []) {
-    if (doc.manual !== manual) continue
-    const docId = doc.relativePath.replace(/\.mdx?$/i, '')
-    docMetaByDocId.set(docId, doc)
-  }
+  const contentSlugs = buildDocIdToSlugMap(manual, devContentDocs)
 
   const slugByDocId = new Map<string, string>()
   const slugs = new Set<string>()
   for (const docId of docIds) {
-    const meta = docMetaByDocId.get(docId)
-    const rawSlug = meta?.slug?.trim().replace(/^\/+/, '')
-    const slug = rawSlug && !rawSlug.includes('/') ? rawSlug : pageIdFromDocId(docId)
+    const slug = contentSlugs.get(docId) ?? pageIdFromDocId(docId)
     slugByDocId.set(docId, slug)
     slugs.add(slug)
   }
@@ -531,20 +680,20 @@ function buildActualPublishTargetInfo(
   bindings: readonly TocCompileResult['pageBindings'][number][],
 ): PublishedTargetInfo {
   const docIds = collectSidebarDocIds(sidebarItems)
-  const slugByDocId = new Map<string, string>()
+  const bindingSlugByDocId = new Map<string, string>()
   const slugs = new Set<string>()
-
-  for (const docId of docIds) {
-    slugByDocId.set(docId, pageIdFromDocId(docId))
-    slugs.add(pageIdFromDocId(docId))
-  }
 
   for (const binding of bindings) {
     if (binding.hidden || binding.target !== target) continue
     slugs.add(binding.pageId)
-    if (docIds.has(binding.docId)) {
-      slugByDocId.set(binding.docId, binding.pageId)
-    }
+    bindingSlugByDocId.set(binding.docId, binding.pageId)
+  }
+
+  const slugByDocId = new Map<string, string>()
+  for (const docId of docIds) {
+    const slug = bindingSlugByDocId.get(docId) ?? pageIdFromDocId(docId)
+    slugByDocId.set(docId, slug)
+    slugs.add(slug)
   }
 
   return { docIds, slugByDocId, slugs }
@@ -723,7 +872,10 @@ export function deriveLiveChannelRoutesFromDocuments(
 function deriveFallbackChannelRoutesFromSidebars(
   sidebars: NormalizedRuntimeSidebars,
 ): TocExpectedChannelRoutes {
-  const routeChannels = new Map<string, { hasCurrent: boolean; hasNext: boolean; hasNonNavOnlyRetire: boolean; hasRetire: boolean }>()
+  const routeChannels = new Map<
+    string,
+    { hasCurrent: boolean; hasNext: boolean; hasNonNavOnlyRetire: boolean; hasRetire: boolean }
+  >()
 
   const record = (route: string, item: SidebarItem): void => {
     const channel = item.customProps?.channel ?? 'current'
@@ -753,7 +905,7 @@ function deriveFallbackChannelRoutesFromSidebars(
         if (item.link?.type === 'doc') {
           record(normalizeRoute(`${prefix}/${pageIdFromDocId(item.link.id)}`), item)
         }
-        walk(item.items, target)
+        if (Array.isArray(item.items)) walk(item.items, target)
       }
     }
   }
@@ -867,7 +1019,7 @@ function collectNormalizedLinks(
     for (const node of nodes) {
       if (node.type === 'link') {
         raw.push({ trail: trail.join(' > '), item: node })
-      } else if (node.type === 'category') {
+      } else if (node.type === 'category' && Array.isArray(node.items)) {
         walk(node.items, [...trail, node.key ?? node.label])
       }
     }
@@ -1044,21 +1196,38 @@ export function inventoryOwnerToShadowOwner(owner: TocPageOwner): TocShadowSourc
   return owner
 }
 
-function declaredGitHubOwnerFromDocLink(
-  docLink: string | null | undefined,
-): Exclude<TocShadowSourceOwner, 'legacy-feishu'> | undefined {
-  if (typeof docLink !== 'string') return undefined
+function parseGitHubSourceLink(docLink: string | null | undefined): {
+  declaredGitHubOwner?: TocShadowGitOwner
+  declaredGitHubPage?: string
+  malformedGitHubDocLink: boolean
+  rawDocLink?: string
+} {
+  if (typeof docLink !== 'string') return { malformedGitHubDocLink: false }
   const trimmed = docLink.trim()
-  if (/^https?:\/\/github\.com\/zilliztech\/zdoc\/(?:tree|blob)\/[^/]+\/shared-docs(?:\/|$)/i.test(trimmed)) {
-    return 'shared-docs'
+  if (!ANY_GITHUB_URL_RE.test(trimmed)) return { malformedGitHubDocLink: false }
+
+  const match = CANONICAL_GITHUB_SOURCE_RE.exec(trimmed)
+  if (!match) {
+    return {
+      malformedGitHubDocLink: true,
+      rawDocLink: trimmed,
+    }
   }
-  if (/^https?:\/\/github\.com\/zilliztech\/zdoc\/(?:tree|blob)\/[^/]+\/cloud-docs(?:\/|$)/i.test(trimmed)) {
-    return 'cloud-docs'
+
+  const rootSegment = match[1]
+  const declaredGitHubOwner: TocShadowGitOwner =
+    rootSegment === 'shared-docs'
+      ? 'shared-docs'
+      : rootSegment === 'cloud-docs'
+        ? 'cloud-docs'
+        : 'localized-docs'
+
+  return {
+    declaredGitHubOwner,
+    declaredGitHubPage: match[2],
+    malformedGitHubDocLink: false,
+    rawDocLink: trimmed,
   }
-  if (/^https?:\/\/github\.com\/zilliztech\/zdoc\/(?:tree|blob)\/[^/]+\/localized-docs(?:\/|$)/i.test(trimmed)) {
-    return 'localized-docs'
-  }
-  return undefined
 }
 
 function isFeishuDocLink(docLink: string | null | undefined): boolean {
@@ -1066,30 +1235,199 @@ function isFeishuDocLink(docLink: string | null | undefined): boolean {
   return /^https?:\/\/[^/]*(?:feishu\.cn|larkoffice\.com)\//i.test(docLink.trim())
 }
 
+function extractLiveSourcePage(record: SnapshotRecordOwnerInput): string | undefined {
+  if (record.source_kind === 'shared-page') return record.shared_page?.page?.trim() || undefined
+  if (record.source_kind === 'cloud-page') return record.cloud_page?.page?.trim() || undefined
+  if (record.source_kind === 'localized-page') return record.localized_page?.page?.trim() || undefined
+  return (
+    record.shared_page?.page?.trim() ||
+    record.cloud_page?.page?.trim() ||
+    record.localized_page?.page?.trim() ||
+    undefined
+  )
+}
+
 /**
- * Pure classification of a live snapshot record into its effective source owner
- * and Phase 2 pre-cutover state.
+ * Pure classification of a live snapshot record into its effective source owner,
+ * canonical GitHub URL metadata, exact bound source page ID, and Phase 2 pre-cutover state.
  */
-export function classifySnapshotRecordOwner(record: SnapshotRecordOwnerInput): {
-  owner: TocShadowSourceOwner
-  pendingFeishuCutover: boolean
-  declaredGitHubOwner?: Exclude<TocShadowSourceOwner, 'legacy-feishu'>
-} {
-  const declaredGitHubOwner = declaredGitHubOwnerFromDocLink(record.doc_link)
+export function classifySnapshotRecordOwner(record: SnapshotRecordOwnerInput): ClassifiedSnapshotOwner {
+  const parsedGitHub = parseGitHubSourceLink(record.doc_link)
+  const liveSourcePage = extractLiveSourcePage(record)
+  const baseExtras = {
+    ...(liveSourcePage ? { liveSourcePage } : {}),
+    ...(parsedGitHub.declaredGitHubOwner ? { declaredGitHubOwner: parsedGitHub.declaredGitHubOwner } : {}),
+    ...(parsedGitHub.declaredGitHubPage ? { declaredGitHubPage: parsedGitHub.declaredGitHubPage } : {}),
+    ...(parsedGitHub.malformedGitHubDocLink ? { malformedGitHubDocLink: true } : {}),
+    ...(parsedGitHub.rawDocLink ? { rawDocLink: parsedGitHub.rawDocLink } : {}),
+  }
+
   if (record.source_kind === 'shared-page') {
-    return { owner: 'shared-docs', pendingFeishuCutover: false, ...(declaredGitHubOwner ? { declaredGitHubOwner } : {}) }
+    return { owner: 'shared-docs', pendingFeishuCutover: false, ...baseExtras }
   }
   if (record.source_kind === 'cloud-page') {
-    return { owner: 'cloud-docs', pendingFeishuCutover: false, ...(declaredGitHubOwner ? { declaredGitHubOwner } : {}) }
+    return { owner: 'cloud-docs', pendingFeishuCutover: false, ...baseExtras }
   }
   if (record.source_kind === 'localized-page') {
-    return { owner: 'localized-docs', pendingFeishuCutover: false, ...(declaredGitHubOwner ? { declaredGitHubOwner } : {}) }
+    return { owner: 'localized-docs', pendingFeishuCutover: false, ...baseExtras }
   }
   return {
     owner: 'legacy-feishu',
-    pendingFeishuCutover: !declaredGitHubOwner && isFeishuDocLink(record.doc_link),
-    ...(declaredGitHubOwner ? { declaredGitHubOwner } : {}),
+    pendingFeishuCutover:
+      !parsedGitHub.declaredGitHubOwner &&
+      !parsedGitHub.malformedGitHubDocLink &&
+      isFeishuDocLink(record.doc_link),
+    ...baseExtras,
   }
+}
+
+function normalizeRecordChannel(channel: string | undefined): TocChannel {
+  const lower = channel?.trim().toLowerCase()
+  if (lower === 'next') return 'next'
+  if (lower === 'retire-in-next') return 'retire-in-next'
+  return 'current'
+}
+
+function channelsOverlap(a: TocChannel, b: TocChannel): boolean {
+  if (a === 'current' || b === 'current') return true
+  return a === b
+}
+
+function classifiedSignature(info: ClassifiedSnapshotOwner): string {
+  return JSON.stringify({
+    owner: info.owner,
+    liveSourcePage: info.liveSourcePage ?? null,
+    declaredGitHubOwner: info.declaredGitHubOwner ?? null,
+    declaredGitHubPage: info.declaredGitHubPage ?? null,
+    malformedGitHubDocLink: info.malformedGitHubDocLink ?? false,
+  })
+}
+
+/**
+ * Group effective (and optional candidate) snapshot records by normalized slug
+ * without silent first-record-wins drops. Detects overlapping-channel conflicts
+ * and propagates candidate GitHub links to catch first-activation fallbacks.
+ */
+export function buildLiveSourceBindingsFromSnapshots(
+  effectiveRecords: readonly SnapshotRecordOwnerInput[],
+  candidateRecords?: readonly SnapshotRecordOwnerInput[],
+): LiveSourceBinding[] {
+  const effectiveByPage = new Map<
+    string,
+    Array<{ channel: TocChannel; classified: ClassifiedSnapshotOwner }>
+  >()
+  for (const record of effectiveRecords) {
+    if (record.placement_type && record.placement_type !== 'canonical') continue
+    const pageId = normalizeSnapshotSlug(record.slug)
+    if (!pageId) continue
+    const entry = {
+      channel: normalizeRecordChannel(record.release_channel),
+      classified: classifySnapshotRecordOwner(record),
+    }
+    const bucket = effectiveByPage.get(pageId)
+    if (bucket) bucket.push(entry)
+    else effectiveByPage.set(pageId, [entry])
+  }
+
+  const candidateByPage = new Map<string, ClassifiedSnapshotOwner[]>()
+  for (const record of candidateRecords ?? []) {
+    if (record.placement_type && record.placement_type !== 'canonical') continue
+    const pageId = normalizeSnapshotSlug(record.slug)
+    if (!pageId) continue
+    const classified = classifySnapshotRecordOwner(record)
+    const bucket = candidateByPage.get(pageId)
+    if (bucket) bucket.push(classified)
+    else candidateByPage.set(pageId, [classified])
+  }
+
+  const bindings: LiveSourceBinding[] = []
+  const sortedPageIds = [...effectiveByPage.keys()].sort((a, b) => a.localeCompare(b, 'en'))
+
+  for (const pageId of sortedPageIds) {
+    const entries = effectiveByPage.get(pageId)!
+    let duplicateConflict: string | undefined
+
+    if (entries.length > 1) {
+      for (let i = 0; i < entries.length && !duplicateConflict; i += 1) {
+        for (let j = i + 1; j < entries.length; j += 1) {
+          const left = entries[i]
+          const right = entries[j]
+          if (
+            channelsOverlap(left.channel, right.channel) &&
+            classifiedSignature(left.classified) !== classifiedSignature(right.classified)
+          ) {
+            duplicateConflict = `Conflicting overlapping-channel snapshot records for page "${pageId}": (${left.channel}: owner=${left.classified.owner}, sourcePage=${left.classified.liveSourcePage ?? 'none'}) vs (${right.channel}: owner=${right.classified.owner}, sourcePage=${right.classified.liveSourcePage ?? 'none'})`
+            break
+          }
+        }
+      }
+    }
+
+    // Deterministic primary selection: for a valid disjoint `retire-in-next` + `next`
+    // pair, prefer the `next` record (or a non-legacy Git record); otherwise entries[0].
+    const primary =
+      entries.find(e => e.channel === 'next') ??
+      entries.find(e => e.classified.owner !== 'legacy-feishu') ??
+      entries[0]
+
+    // Preserve any malformed GitHub URL or mismatched page ID from any record in the group
+    const malformedEntry = entries.find(e => e.classified.malformedGitHubDocLink)?.classified
+    const wrongUrlPageEntry = entries.find(
+      e => e.classified.declaredGitHubPage && e.classified.declaredGitHubPage !== pageId,
+    )?.classified
+    const wrongSourcePageEntry = entries.find(
+      e => e.classified.liveSourcePage && e.classified.liveSourcePage !== pageId,
+    )?.classified
+
+    const binding: LiveSourceBinding = {
+      pageId,
+      owner: primary.classified.owner,
+      pendingFeishuCutover: primary.classified.pendingFeishuCutover,
+      ...(wrongSourcePageEntry?.liveSourcePage
+        ? { liveSourcePage: wrongSourcePageEntry.liveSourcePage }
+        : primary.classified.liveSourcePage
+          ? { liveSourcePage: primary.classified.liveSourcePage }
+          : {}),
+      ...(primary.classified.declaredGitHubOwner
+        ? { declaredGitHubOwner: primary.classified.declaredGitHubOwner }
+        : {}),
+      ...(wrongUrlPageEntry?.declaredGitHubPage
+        ? { declaredGitHubPage: wrongUrlPageEntry.declaredGitHubPage }
+        : primary.classified.declaredGitHubPage
+          ? { declaredGitHubPage: primary.classified.declaredGitHubPage }
+          : {}),
+      ...(malformedEntry
+        ? { malformedGitHubDocLink: true, rawDocLink: malformedEntry.rawDocLink }
+        : primary.classified.rawDocLink
+          ? { rawDocLink: primary.classified.rawDocLink }
+          : {}),
+      ...(duplicateConflict ? { duplicateConflict } : {}),
+    }
+
+    // Attach candidate snapshot GitHub metadata if present
+    const candEntries = candidateByPage.get(pageId)
+    if (candEntries && candEntries.length > 0) {
+      const candMalformed = candEntries.find(c => c.malformedGitHubDocLink)
+      const candGitHub =
+        candEntries.find(c => c.declaredGitHubOwner && c.declaredGitHubPage !== pageId) ??
+        candEntries.find(c => c.declaredGitHubOwner)
+      if (candMalformed) {
+        binding.candidateMalformedGitHubDocLink = true
+        if (candMalformed.rawDocLink) binding.candidateRawDocLink = candMalformed.rawDocLink
+      }
+      if (candGitHub?.declaredGitHubOwner) {
+        binding.candidateGitHubOwner = candGitHub.declaredGitHubOwner
+        if (candGitHub.declaredGitHubPage) binding.candidateGitHubPage = candGitHub.declaredGitHubPage
+        if (candGitHub.rawDocLink && !binding.candidateRawDocLink) {
+          binding.candidateRawDocLink = candGitHub.rawDocLink
+        }
+      }
+    }
+
+    bindings.push(binding)
+  }
+
+  return bindings
 }
 
 function isValidOwnerForSite(site: TocSite, owner: TocShadowSourceOwner): boolean {
@@ -1104,6 +1442,7 @@ function compareSourceBindingsAxis(
   compiled: TocCompileResult,
   inventory: TocPageInventory,
   liveSourceBindings: readonly LiveSourceBinding[] | undefined,
+  devContentDocs: readonly DevContentDocMeta[] | undefined,
 ): { summary: TocShadowAxisSummary; diffs: TocShadowDiff[] } {
   const diffs: TocShadowDiff[] = []
   let stagedPreCutoverCount = 0
@@ -1117,16 +1456,26 @@ function compareSourceBindingsAxis(
   // Build live published pages from live normalized sidebars + explicit liveSourceBindings
   const liveByPage = new Map<string, LiveSourceBinding>()
   for (const binding of liveSourceBindings ?? []) {
-    liveByPage.set(binding.pageId, binding)
+    const normalizedId = normalizeSnapshotSlug(binding.pageId) ?? binding.pageId
+    liveByPage.set(normalizedId, { ...binding, pageId: normalizedId })
   }
+
+  const guidesSlugMap = buildDocIdToSlugMap('guides', devContentDocs)
+  const byocSlugMap = buildDocIdToSlugMap('guides-byoc', devContentDocs)
 
   const liveSidebarPageIds = new Set<string>()
   for (const docId of [
     ...collectSidebarDocIds(expectedSidebars.guidesSidebar),
     ...collectSidebarDocIds(expectedSidebars.releasesSidebar),
-    ...collectSidebarDocIds(expectedSidebars.guidesByocSidebar),
   ]) {
-    const pageId = pageIdFromDocId(docId)
+    const pageId = guidesSlugMap.get(docId) ?? pageIdFromDocId(docId)
+    liveSidebarPageIds.add(pageId)
+    if (!liveByPage.has(pageId)) {
+      liveByPage.set(pageId, { pageId, owner: 'legacy-feishu', pendingFeishuCutover: false })
+    }
+  }
+  for (const docId of collectSidebarDocIds(expectedSidebars.guidesByocSidebar)) {
+    const pageId = byocSlugMap.get(docId) ?? pageIdFromDocId(docId)
     liveSidebarPageIds.add(pageId)
     if (!liveByPage.has(pageId)) {
       liveByPage.set(pageId, { pageId, owner: 'legacy-feishu', pendingFeishuCutover: false })
@@ -1135,9 +1484,7 @@ function compareSourceBindingsAxis(
 
   // Restrict live comparison to effective published pages (plus any explicitly supplied live bindings when sidebars are empty)
   const effectiveLivePageIds =
-    liveSidebarPageIds.size > 0
-      ? liveSidebarPageIds
-      : new Set<string>(liveByPage.keys())
+    liveSidebarPageIds.size > 0 ? liveSidebarPageIds : new Set<string>(liveByPage.keys())
 
   const allPageIds = [...new Set([...effectiveLivePageIds, ...actualPages])].sort((a, b) =>
     a.localeCompare(b, 'en'),
@@ -1172,6 +1519,20 @@ function compareSourceBindingsAxis(
           'extra_in_toc',
           `Compiled TOC binds extra page "${pageId}" absent from live published pages`,
           { actual: pageMeta ? inventoryOwnerToShadowOwner(pageMeta.owner) : null },
+        ),
+      )
+      continue
+    }
+
+    if (liveBinding?.duplicateConflict) {
+      diffs.push(
+        makeDiff(
+          'source_bindings',
+          site,
+          `page:${pageId}`,
+          'mismatch',
+          liveBinding.duplicateConflict,
+          { expected: liveBinding.owner, actual: liveBinding.duplicateConflict },
         ),
       )
       continue
@@ -1220,6 +1581,20 @@ function compareSourceBindingsAxis(
       continue
     }
 
+    if (liveBinding?.malformedGitHubDocLink) {
+      diffs.push(
+        makeDiff(
+          'source_bindings',
+          site,
+          `page:${pageId}`,
+          'mismatch',
+          `Live record for "${pageId}" has a non-canonical or malformed GitHub doc_link: ${liveBinding.rawDocLink ?? '(empty)'}`,
+          { expected: `tree/master/.../guides/pages/${pageId}`, actual: liveBinding.rawDocLink ?? null },
+        ),
+      )
+      continue
+    }
+
     if (liveBinding?.declaredGitHubOwner && liveBinding.owner !== liveBinding.declaredGitHubOwner) {
       diffs.push(
         makeDiff(
@@ -1234,9 +1609,83 @@ function compareSourceBindingsAxis(
       continue
     }
 
+    if (liveBinding?.declaredGitHubPage && liveBinding.declaredGitHubPage !== pageId) {
+      diffs.push(
+        makeDiff(
+          'source_bindings',
+          site,
+          `page:${pageId}`,
+          'mismatch',
+          `Live GitHub doc_link for "${pageId}" points to different source page "${liveBinding.declaredGitHubPage}"`,
+          { expected: pageId, actual: liveBinding.declaredGitHubPage },
+        ),
+      )
+      continue
+    }
+
+    if (liveBinding?.liveSourcePage && liveBinding.liveSourcePage !== pageId) {
+      diffs.push(
+        makeDiff(
+          'source_bindings',
+          site,
+          `page:${pageId}`,
+          'mismatch',
+          `Live snapshot metadata for "${pageId}" binds to different source page "${liveBinding.liveSourcePage}"`,
+          { expected: pageId, actual: liveBinding.liveSourcePage },
+        ),
+      )
+      continue
+    }
+
+    if (liveBinding?.candidateMalformedGitHubDocLink) {
+      diffs.push(
+        makeDiff(
+          'source_bindings',
+          site,
+          `page:${pageId}`,
+          'mismatch',
+          `Live candidate snapshot record for "${pageId}" has a non-canonical or malformed GitHub doc_link: ${liveBinding.candidateRawDocLink ?? '(empty)'}`,
+          { expected: `tree/master/.../guides/pages/${pageId}`, actual: liveBinding.candidateRawDocLink ?? null },
+        ),
+      )
+      continue
+    }
+
+    if (liveBinding?.candidateGitHubPage && liveBinding.candidateGitHubPage !== pageId) {
+      diffs.push(
+        makeDiff(
+          'source_bindings',
+          site,
+          `page:${pageId}`,
+          'mismatch',
+          `Live candidate GitHub doc_link for "${pageId}" points to different source page "${liveBinding.candidateGitHubPage}"`,
+          { expected: pageId, actual: liveBinding.candidateGitHubPage },
+        ),
+      )
+      continue
+    }
+
     const liveOwner = liveBinding?.owner ?? 'legacy-feishu'
+    if (liveOwner === 'legacy-feishu' && liveBinding?.candidateGitHubOwner) {
+      diffs.push(
+        makeDiff(
+          'source_bindings',
+          site,
+          `page:${pageId}`,
+          'mismatch',
+          `Candidate snapshot declared GitHub "${liveBinding.candidateGitHubOwner}" for page "${pageId}", but effective snapshot fell back to "legacy-feishu"`,
+          { expected: liveBinding.candidateGitHubOwner, actual: liveOwner },
+        ),
+      )
+      continue
+    }
+
     if (liveOwner !== tocOwner) {
-      if (liveOwner === 'legacy-feishu' && liveBinding?.pendingFeishuCutover === true && tocOwner !== 'legacy-feishu') {
+      if (
+        liveOwner === 'legacy-feishu' &&
+        liveBinding?.pendingFeishuCutover === true &&
+        tocOwner !== 'legacy-feishu'
+      ) {
         stagedPreCutoverCount += 1
         continue
       }
@@ -1424,6 +1873,7 @@ export function compareTocShadow(input: ShadowCompareInput): TocShadowCompareRep
     compiled,
     input.inventory,
     input.liveSourceBindings,
+    input.devContentDocs,
   )
   const jaSidebarLabelsAxis = compareJaSidebarLabelsAxis(
     input.site,

@@ -86,7 +86,7 @@ export function spliceZhToolsSidebar(
   base: readonly SidebarItem[],
   toolsFragment: readonly SidebarItem[],
 ): SidebarItem[] {
-  const filtered = base.filter(item => item.label !== '工具')
+  const filtered = base.filter(item => !('label' in item) || item.label !== '工具')
   const pos = Math.min(TOOLS_NAV_POSITION, filtered.length)
   return [...filtered.slice(0, pos), ...toolsFragment, ...filtered.slice(pos)]
 }
@@ -162,9 +162,19 @@ function shortcutFromHref(href: string, target: TocTarget): string | undefined {
 
 function itemsCanMerge(saas: SidebarItem, byoc: SidebarItem): boolean {
   if (saas.type !== byoc.type) return false
-  if (saas.label !== byoc.label) return false
   if ((saas.key ?? '') !== (byoc.key ?? '')) return false
   if (JSON.stringify(saas.customProps ?? null) !== JSON.stringify(byoc.customProps ?? null)) return false
+
+  if (saas.type === 'html' && byoc.type === 'html') {
+    return (
+      saas.value === byoc.value &&
+      saas.defaultStyle === byoc.defaultStyle &&
+      saas.className === byoc.className
+    )
+  }
+
+  if (saas.type === 'html' || byoc.type === 'html') return false
+  if (saas.label !== byoc.label) return false
 
   if (saas.type === 'doc' && byoc.type === 'doc') {
     return saas.id === byoc.id
@@ -189,6 +199,7 @@ function itemsCanMerge(saas: SidebarItem, byoc: SidebarItem): boolean {
 function itemMatchIdentity(item: SidebarItem): string {
   if (item.type === 'doc') return `doc:${pageIdFromDocId(item.id)}:${item.key ?? ''}`
   if (item.type === 'category') return `category:${item.key ?? item.label}`
+  if (item.type === 'html') return `html:${item.key ?? item.value}`
   return `link:${item.key ?? item.label}`
 }
 
@@ -444,7 +455,7 @@ export function exportFeishuToToc(input: ExportFeishuInput): ExportFeishuResult 
 
   // 1. Apply runtime parity transforms (matching packages/site-config/src/sidebars/*)
   let saasRuntime = pruneEmptyCategories(input.guidesSidebar)
-  if (site === 'zh-CN' && input.toolsSidebar && input.toolsSidebar.length > 0) {
+  if (site === 'zh-CN' && input.toolsSidebar !== undefined) {
     saasRuntime = spliceZhToolsSidebar(saasRuntime, pruneEmptyCategories(input.toolsSidebar))
   }
   const byocRuntime = pruneEmptyCategories(input.guidesByocSidebar)

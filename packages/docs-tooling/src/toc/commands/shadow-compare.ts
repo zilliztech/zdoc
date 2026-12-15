@@ -27,6 +27,7 @@ export interface TocShadowCompareOptions {
   devSha?: string
   jaLabels?: string
   snapshot?: string
+  candidateSnapshot?: string
   json?: boolean
 }
 
@@ -54,6 +55,7 @@ export function parseTocShadowCompareArgs(argv: readonly string[]): TocShadowCom
   let devSha: string | undefined
   let jaLabels: string | undefined
   let snapshot: string | undefined
+  let candidateSnapshot: string | undefined
   let json = false
 
   const readValue = (index: number, flag: string): string => {
@@ -104,6 +106,9 @@ export function parseTocShadowCompareArgs(argv: readonly string[]): TocShadowCom
     } else if (arg === '--snapshot') {
       snapshot = readValue(i, '--snapshot')
       i += 1
+    } else if (arg === '--candidate-snapshot') {
+      candidateSnapshot = readValue(i, '--candidate-snapshot')
+      i += 1
     } else if (arg === '--json') {
       json = true
     } else {
@@ -130,6 +135,7 @@ export function parseTocShadowCompareArgs(argv: readonly string[]): TocShadowCom
     ...(devSha !== undefined ? { devSha } : {}),
     ...(jaLabels !== undefined ? { jaLabels } : {}),
     ...(snapshot !== undefined ? { snapshot } : {}),
+    ...(candidateSnapshot !== undefined ? { candidateSnapshot } : {}),
     ...(json ? { json } : {}),
   }
 }
@@ -149,11 +155,17 @@ export async function runTocShadowCompare(
   try {
     const repoRoot = resolve(options.repositoryRoot ?? process.cwd())
     const resolvedDevRoot = resolve(options.devRoot)
-    const forbiddenOutputDirs = await buildForbiddenShadowOutputDirs([repoRoot, resolvedDevRoot])
+    const forbiddenOutputDirs = await buildForbiddenShadowOutputDirs([
+      repoRoot,
+      resolvedDevRoot,
+      process.cwd(),
+    ])
     const sites: TocSite[] = options.site === 'all' ? ['en', 'zh-CN'] : [options.site]
 
-    if (options.site === 'all' && options.snapshot) {
-      throw new Error('--snapshot cannot be used with --site all; pass --site en or --site zh-CN')
+    if (options.site === 'all' && (options.snapshot || options.candidateSnapshot)) {
+      throw new Error(
+        '--snapshot and --candidate-snapshot cannot be used with --site all; pass --site en or --site zh-CN',
+      )
     }
 
     const reports: TocShadowCompareReport[] = []
@@ -165,6 +177,7 @@ export async function runTocShadowCompare(
         repositoryRoot: repoRoot,
         jaLabelsPath: options.jaLabels,
         snapshotPath: options.snapshot,
+        candidateSnapshotPath: options.candidateSnapshot,
         masterSha: options.masterSha ?? null,
         devBaselineSha: options.devSha ?? null,
         allowFlatFallback: options.site !== 'all',

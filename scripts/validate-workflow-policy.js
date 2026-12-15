@@ -2473,11 +2473,12 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
           shadowCompareStep?.env?.TOC_SHADOW_DEV_SHA !== '${{ inputs.dev_baseline_sha }}' ||
           /\$\{\{/.test(shadowCompareRun) ||
           !/node scripts\/docs-workflow\/guides-toc-shadow-compare\.js/.test(shadowCompareRun) ||
+          !/--candidate-snapshot "\$candidate_snapshot"/.test(shadowCompareRun) ||
           !/--report-only\b/.test(shadowCompareRun) ||
           /--fail-on-diff\b/.test(shadowCompareRun) ||
           !/\$RUNNER_TEMP\/toc-shadow-diff-\$\{TOC_SHADOW_SITE\}\.json/.test(shadowCompareRun) ||
           !/\$GITHUB_STEP_SUMMARY/.test(shadowCompareRun)) {
-        errors.push(`${file}: TOC shadow compare must run non-blocking in --report-only mode after Guides publication, write strictly to $RUNNER_TEMP, isolate inputs in env, and append to $GITHUB_STEP_SUMMARY`)
+        errors.push(`${file}: TOC shadow compare must run non-blocking in --report-only mode after Guides publication, pass --candidate-snapshot, write strictly to $RUNNER_TEMP, isolate inputs in env, and append to $GITHUB_STEP_SUMMARY`)
       }
       const shadowUploadStep = stepById.get('toc_shadow_upload')
       if (!shadowUploadStep ||
@@ -2488,8 +2489,9 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
           shadowUploadStep.with?.name !== 'toc-shadow-diff-${{ inputs.site }}' ||
           shadowUploadStep.with?.path !== '${{ runner.temp }}/toc-shadow-diff-${{ inputs.site }}.json' ||
           shadowUploadStep.with?.['retention-days'] !== '${{ inputs.artifact_retention_days }}' ||
-          shadowUploadStep.with?.['if-no-files-found'] !== 'ignore') {
-        errors.push(`${file}: TOC shadow diff report upload must run always, non-blocking, via actions/upload-artifact@v6 with if-no-files-found: ignore`)
+          shadowUploadStep.with?.['if-no-files-found'] !== 'ignore' ||
+          shadowUploadStep.with?.overwrite !== true) {
+        errors.push(`${file}: TOC shadow diff report upload must run always, non-blocking, via actions/upload-artifact@v6 with overwrite: true and if-no-files-found: ignore`)
       }
     }
 

@@ -1,14 +1,16 @@
 import { existsSync } from 'node:fs'
 import { lstat, mkdir, readdir, realpath, rename, rm, writeFile } from 'node:fs/promises'
-import { basename, dirname, join, resolve } from 'node:path'
-import type { DevContentDocMeta, LiveSourceBinding, ShadowCompareInput } from '../core/shadow-compare.ts'
-import { classifySnapshotRecordOwner } from '../core/shadow-compare.ts'
+import { tmpdir } from 'node:os'
+import { basename, dirname, join, relative, resolve } from 'node:path'
+import type { DevContentDocMeta, ShadowCompareInput } from '../core/shadow-compare.ts'
+import { buildLiveSourceBindingsFromSnapshots } from '../core/shadow-compare.ts'
 import type { TocDiagnostic, TocManual, TocSite } from '../core/types.ts'
 import {
   loadSnapshotRecordsFromFile,
   readDevSidebarBundle,
   readRegularFileContained,
   resolveSafeRootDir,
+  type DevSnapshotRecord,
 } from './dev-sidebar-reader.ts'
 import { assertNoSymlinkedComponents, readTocSite, withinPath } from './fs-reader.ts'
 import { DEFAULT_JA_SIDEBAR_LABELS_PATH, loadJaSidebarLabelsDictionary } from './ja-dictionary.ts'
@@ -55,12 +57,19 @@ export function parseChannelFrontmatter(markdown: string): {
   }
 }
 
+/**
+ * Scan rendered Markdown files under `content/<site>/{guides,byoc}`.
+ * Returns `undefined` when neither content directory exists on disk (allowing
+ * callers to fall back to sidebar-derived channel routes), and returns `[]`
+ * when content directories exist with zero matching documents.
+ */
 export async function scanDevContentDocs(
   devRoot: string,
   site: TocSite,
-): Promise<DevContentDocMeta[]> {
+): Promise<DevContentDocMeta[] | undefined> {
   const realDevRoot = await resolveSafeRootDir(devRoot, 'devRoot')
   const docs: DevContentDocMeta[] = []
+  let foundContentDir = false
   const manuals: Array<{ manual: TocManual; subdir: string }> = [
     { manual: 'guides', subdir: join('content', site, 'guides') },
     { manual: 'guides-byoc', subdir: join('content', site, 'byoc') },
@@ -74,6 +83,7 @@ export async function scanDevContentDocs(
       throw new Error(`Symbolic link is forbidden inside dev content directory: ${baseDir}`)
     }
     if (!baseStat.isDirectory()) continue
+    foundContentDir = true
 
     const walk = async (dir: string, relPrefix: string): Promise<void> => {
       const entries = await readdir(dir, { withFileTypes: true })
@@ -103,7 +113,7 @@ export async function scanDevContentDocs(
     await walk(baseDir, '')
   }
 
-  return docs
+  return foundContentDir ? docs : undefined
 }
 
 export interface LoadShadowCompareInputsOptions {
@@ -113,6 +123,7 @@ export interface LoadShadowCompareInputsOptions {
   repositoryRoot: string
   jaLabelsPath?: string
   snapshotPath?: string
+  candidateSnapshotPath?: string
   masterSha?: string | null
   devBaselineSha?: string | null
   allowFlatFallback?: boolean
@@ -121,6 +132,18 @@ export interface LoadShadowCompareInputsOptions {
 export interface LoadShadowCompareInputsResult {
   input?: ShadowCompareInput
   errors: TocDiagnostic[]
+}
+
+async function readExplicitSnapshot(
+  repoRoot: string,
+  snapshotPath: string,
+  label: string,
+): Promise<DevSnapshotRecord[]> {
+  const resolvedSnapshot = resolve(repoRoot, snapshotPath)
+  if (!existsSync(resolvedSnapshot)) {
+    throw new Error(`${label} does not exist: ${resolvedSnapshot}`)
+  }
+  return loadSnapshotRecordsFromFile(resolvedSnapshot)
 }
 
 export async function loadShadowCompareInputs(
@@ -144,30 +167,18 @@ export async function loadShadowCompareInputs(
     includeLegacyOverrides: false,
   })
 
-  let snapshotRecords = bundle.snapshotRecords
-  if (options.snapshotPath) {
-    const resolvedSnapshot = resolve(repoRoot, options.snapshotPath)
-    if (!existsSync(resolvedSnapshot)) {
-      throw new Error(`Snapshot file does not exist: ${resolvedSnapshot}`)
-    }
-    snapshotRecords = await loadSnapshotRecordsFromFile(resolvedSnapshot)
-  }
+  const snapshotRecords = options.snapshotPath
+    ? await readExplicitSnapshot(repoRoot, options.snapshotPath, 'Snapshot file')
+    : bundle.snapshotRecords
 
-  const liveSourceBindings: LiveSourceBinding[] = []
-  const seenBindingPages = new Set<string>()
-  for (const record of snapshotRecords) {
-    if (record.placement_type && record.placement_type !== 'canonical') continue
-    const pageId = record.slug?.trim()
-    if (!pageId || seenBindingPages.has(pageId)) continue
-    seenBindingPages.add(pageId)
-    const classified = classifySnapshotRecordOwner(record)
-    liveSourceBindings.push({
-      pageId,
-      owner: classified.owner,
-      pendingFeishuCutover: classified.pendingFeishuCutover,
-      ...(classified.declaredGitHubOwner ? { declaredGitHubOwner: classified.declaredGitHubOwner } : {}),
-    })
-  }
+  const candidateSnapshotRecords = options.candidateSnapshotPath
+    ? await readExplicitSnapshot(repoRoot, options.candidateSnapshotPath, 'Candidate snapshot file')
+    : undefined
+
+  const liveSourceBindings = buildLiveSourceBindingsFromSnapshots(
+    snapshotRecords,
+    candidateSnapshotRecords,
+  )
 
   const devContentDocs = await scanDevContentDocs(realDevRoot, options.site)
 
@@ -175,6 +186,7 @@ export async function loadShadowCompareInputs(
     site: options.site,
     repositoryRoot: repoRoot,
     devRoot: realDevRoot,
+    snapshotRecords,
   })
 
   const siteAnchors = await buildTocSiteAnchors({
@@ -201,7 +213,7 @@ export async function loadShadowCompareInputs(
         guidesByocSidebar: bundle.guidesByocSidebar,
         ...(bundle.toolsSidebar !== undefined ? { toolsSidebar: bundle.toolsSidebar } : {}),
       },
-      devContentDocs,
+      ...(devContentDocs !== undefined ? { devContentDocs } : {}),
       liveSourceBindings,
       siteAnchors,
       ...(jaLabels !== undefined ? { jaLabels } : {}),
@@ -233,12 +245,35 @@ export async function buildForbiddenShadowOutputDirs(roots: readonly string[]): 
   return [...dirs]
 }
 
+/**
+ * Canonicalize ONLY OS-level system temp directory root aliases (such as
+ * `/tmp` -> `/private/tmp` or `/var/folders/...` -> `/private/var/folders/...`
+ * on macOS) so caller paths inside the system temp directory do not fail
+ * ancestor symlink checks, while every component below the temp root remains
+ * strictly checked for symlinks.
+ */
+async function canonicalizeOsTempRootPrefix(resolvedPath: string): Promise<string> {
+  const candidateTempRoots = new Set<string>([resolve(tmpdir())])
+  if (process.platform === 'darwin') {
+    candidateTempRoots.add('/tmp')
+  }
+  for (const rawTempRoot of candidateTempRoots) {
+    if (!existsSync(rawTempRoot)) continue
+    if (!withinPath(rawTempRoot, resolvedPath)) continue
+    const realTempRoot = await realpath(rawTempRoot)
+    if (realTempRoot === rawTempRoot) continue
+    const rel = relative(rawTempRoot, resolvedPath)
+    return rel ? join(realTempRoot, rel) : realTempRoot
+  }
+  return resolvedPath
+}
+
 export async function assertSafeShadowOutputPath(
   filePath: string,
   forbiddenDirs: readonly string[],
   label = 'Shadow output path',
 ): Promise<string> {
-  const resolved = resolve(filePath)
+  const resolved = await canonicalizeOsTempRootPrefix(resolve(filePath))
   const state = await assertNoSymlinkedComponents(resolved, label)
   if (state === 'exists') {
     const stat = await lstat(resolved)
@@ -273,9 +308,7 @@ export async function writeShadowOutputFileAtomic(
   const realTarget = join(realParent, basename(resolved))
   for (const forbidden of forbiddenDirs) {
     if (withinPath(forbidden, realTarget)) {
-      throw new Error(
-        `${label} resolves inside protected path: ${resolved}`,
-      )
+      throw new Error(`${label} resolves inside protected path: ${resolved}`)
     }
   }
 

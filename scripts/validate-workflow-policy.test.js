@@ -4419,10 +4419,12 @@ test('Guides assembly TOC shadow compare policy enforces read-only --report-only
   const fixtures = [
     [objectMutation(w => { delete stepById(w, 'toc_shadow_compare')['continue-on-error'] }), 'TOC shadow compare must run non-blocking in --report-only mode'],
     [s => s.replace('--report-only', '--fail-on-diff'), 'TOC shadow compare must run non-blocking in --report-only mode'],
+    [s => s.replace('--candidate-snapshot "$candidate_snapshot"', '--snapshot "$candidate_snapshot"'), 'TOC shadow compare must run non-blocking in --report-only mode'],
     [s => s.replace('$RUNNER_TEMP/toc-shadow-diff-${TOC_SHADOW_SITE}.json', 'generated/${TOC_SHADOW_SITE}/toc-shadow-diff.json'), 'TOC shadow compare must run non-blocking in --report-only mode'],
     [s => s.replace('--site "$TOC_SHADOW_SITE"', '--site "${{ inputs.site }}"'), 'TOC shadow compare must run non-blocking in --report-only mode'],
     [objectMutation(w => { stepById(w, 'toc_shadow_upload').with['if-no-files-found'] = 'error' }), 'TOC shadow diff report upload must run always'],
     [objectMutation(w => { stepById(w, 'toc_shadow_upload').with.name = 'wrong-artifact-${{ inputs.site }}' }), 'TOC shadow diff report upload must run always'],
+    [objectMutation(w => { delete stepById(w, 'toc_shadow_upload').with.overwrite }), 'TOC shadow diff report upload must run always'],
   ]
   try {
     fs.cpSync('.github/workflows', directory, { recursive: true })

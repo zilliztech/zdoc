@@ -3,12 +3,18 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
+import { loadJaSidebarLabelsDictionary } from '../adapters/ja-dictionary.ts'
+import { loadTocPageInventory } from '../adapters/page-inventory.ts'
+import { parseChannelFrontmatter, scanDevContentDocs } from '../adapters/shadow-inputs.ts'
 import { parseTocShadowCompareArgs, runTocShadowCompare } from '../commands/shadow-compare.ts'
+import { exportFeishuToToc } from '../core/export-feishu.ts'
 import {
   TOC_SHADOW_DIFF_CODE,
+  buildLiveSourceBindingsFromSnapshots,
   classifySnapshotRecordOwner,
   compareTocShadow,
   deriveLiveChannelRoutesFromDocuments,
+  deriveLiveRuntimeSidebars,
   formatShadowCompareSummary,
   type DevContentDocMeta,
   type LiveSourceBinding,
@@ -795,6 +801,8 @@ describe('TOC Shadow Mode 6-axis comparison core', () => {
       owner: 'legacy-feishu',
       pendingFeishuCutover: false,
       declaredGitHubOwner: 'cloud-docs',
+      declaredGitHubPage: 'byoc-intro',
+      rawDocLink: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/byoc-intro',
     })
 
     // 1. Phase 2 pre-cutover staged Git page (doc_link still Feishu) -> 0 diffs, tracked count
@@ -1078,5 +1086,602 @@ describe('toc shadow-compare CLI & adapter safety', () => {
       () => {},
     )
     expect(failOnDiffCode).toBe(1)
+  })
+
+  it('P0-1: detects wrong GitHub URL page slug, mismatched *_page.page, malformed GitHub URL, and candidate-GitHub vs effective-Feishu first-activation fallback', () => {
+    // 1. Canonical GitHub URL pointing to wrong slug (`bar` instead of `byoc-intro`)
+    const wrongUrlFixture = buildEnFixture()
+    wrongUrlFixture.liveSourceBindings = buildLiveSourceBindingsFromSnapshots([
+      {
+        slug: 'byoc-intro',
+        placement_type: 'canonical',
+        source_kind: 'cloud-page',
+        doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/other-page',
+        cloud_page: { page: 'byoc-intro' },
+      },
+      { slug: 'quick-start', placement_type: 'canonical', source_kind: 'shared-page', shared_page: { page: 'quick-start' } },
+      { slug: 'next-preview', placement_type: 'canonical', source_kind: 'cloud-page', cloud_page: { page: 'next-preview' } },
+      { slug: 'legacy-guide', placement_type: 'canonical' },
+      { slug: 'release-notes-26', placement_type: 'canonical' },
+    ])
+    const wrongUrlReport = compareTocShadow(wrongUrlFixture)
+    expect(wrongUrlReport.axes.source_bindings.ok).toBe(false)
+    expect(wrongUrlReport.diffs).toContainEqual(
+      expect.objectContaining({
+        axis: 'source_bindings',
+        path: 'page:byoc-intro',
+        kind: 'mismatch',
+        expected: 'byoc-intro',
+        actual: 'other-page',
+      }),
+    )
+
+    // 2. cloud_page.page !== pageId
+    const wrongMetaFixture = buildEnFixture()
+    wrongMetaFixture.liveSourceBindings = buildLiveSourceBindingsFromSnapshots([
+      {
+        slug: 'byoc-intro',
+        placement_type: 'canonical',
+        source_kind: 'cloud-page',
+        doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/byoc-intro',
+        cloud_page: { page: 'wrong-meta-page' },
+      },
+      { slug: 'quick-start', placement_type: 'canonical', source_kind: 'shared-page', shared_page: { page: 'quick-start' } },
+      { slug: 'next-preview', placement_type: 'canonical', source_kind: 'cloud-page', cloud_page: { page: 'next-preview' } },
+      { slug: 'legacy-guide', placement_type: 'canonical' },
+      { slug: 'release-notes-26', placement_type: 'canonical' },
+    ])
+    const wrongMetaReport = compareTocShadow(wrongMetaFixture)
+    expect(wrongMetaReport.axes.source_bindings.ok).toBe(false)
+    expect(wrongMetaReport.diffs).toContainEqual(
+      expect.objectContaining({
+        axis: 'source_bindings',
+        path: 'page:byoc-intro',
+        kind: 'mismatch',
+        expected: 'byoc-intro',
+        actual: 'wrong-meta-page',
+      }),
+    )
+
+    // 3. Malformed / non-canonical GitHub URL (wrong branch `dev` or `blob`)
+    const malformedFixture = buildEnFixture()
+    malformedFixture.liveSourceBindings = buildLiveSourceBindingsFromSnapshots([
+      {
+        slug: 'byoc-intro',
+        placement_type: 'canonical',
+        source_kind: 'cloud-page',
+        doc_link: 'https://github.com/zilliztech/zdoc/blob/dev/cloud-docs/guides/pages/byoc-intro',
+        cloud_page: { page: 'byoc-intro' },
+      },
+      { slug: 'quick-start', placement_type: 'canonical', source_kind: 'shared-page', shared_page: { page: 'quick-start' } },
+      { slug: 'next-preview', placement_type: 'canonical', source_kind: 'cloud-page', cloud_page: { page: 'next-preview' } },
+      { slug: 'legacy-guide', placement_type: 'canonical' },
+      { slug: 'release-notes-26', placement_type: 'canonical' },
+    ])
+    const malformedReport = compareTocShadow(malformedFixture)
+    expect(malformedReport.axes.source_bindings.ok).toBe(false)
+    expect(
+      malformedReport.diffs.some(
+        d => d.axis === 'source_bindings' && d.path === 'page:byoc-intro' && /non-canonical|malformed/i.test(d.message),
+      ),
+    ).toBe(true)
+
+    // 4. First-activation fallback: candidate declared GitHub cloud-docs, effective reverted to Feishu
+    const fallbackFixture = buildEnFixture()
+    fallbackFixture.inventory.pages.get('legacy-guide')!.owner = 'cloud-docs'
+    fallbackFixture.liveSourceBindings = buildLiveSourceBindingsFromSnapshots(
+      [
+        { slug: 'byoc-intro', placement_type: 'canonical', source_kind: 'cloud-page', cloud_page: { page: 'byoc-intro' } },
+        { slug: 'quick-start', placement_type: 'canonical', source_kind: 'shared-page', shared_page: { page: 'quick-start' } },
+        { slug: 'next-preview', placement_type: 'canonical', source_kind: 'cloud-page', cloud_page: { page: 'next-preview' } },
+        {
+          slug: 'legacy-guide',
+          placement_type: 'canonical',
+          // Effective reverted to legacy Feishu doc_link
+          doc_link: 'https://zilliverse.feishu.cn/wiki/LEGACY',
+        },
+        { slug: 'release-notes-26', placement_type: 'canonical' },
+      ],
+      [
+        {
+          slug: 'legacy-guide',
+          placement_type: 'canonical',
+          // Candidate pointed to GitHub cloud-docs!
+          doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/legacy-guide',
+        },
+      ],
+    )
+    const fallbackReport = compareTocShadow(fallbackFixture)
+    expect(fallbackReport.ok).toBe(false)
+    expect(fallbackReport.axes.source_bindings.ok).toBe(false)
+    expect(fallbackReport.axes.source_bindings.staged_pre_cutover_count).toBeUndefined()
+    expect(
+      fallbackReport.diffs.some(
+        d => d.axis === 'source_bindings' && d.path === 'page:legacy-guide' && /fell back to "legacy-feishu"/i.test(d.message),
+      ),
+    ).toBe(true)
+  })
+
+  it('P1-1: handles live type: "html" sidebar-chapter-hat items cleanly without throwing', () => {
+    const fixture = buildEnFixture()
+    const getStarted = fixture.devSidebars.guidesSidebar[0]
+    if (getStarted.type !== 'category') throw new Error('expected category')
+    const guidesWithHat: SidebarItem[] = [
+      {
+        ...getStarted,
+        items: [
+          {
+            type: 'html',
+            value: '<span class="sidebar-chapter-hat">CORE CONCEPTS</span>',
+            defaultStyle: false,
+            className: 'sidebar-chapter-hat',
+          },
+          ...getStarted.items,
+        ],
+      },
+    ]
+    fixture.devSidebars = {
+      ...fixture.devSidebars,
+      guidesSidebar: guidesWithHat,
+    }
+
+    const report = compareTocShadow(fixture)
+    expect(report.ok).toBe(false)
+    expect(report.diagnostic_code).toBe(TOC_SHADOW_DIFF_CODE)
+    expect(
+      report.diffs.some(
+        d =>
+          d.axis === 'sidebars' &&
+          d.scope === 'guides' &&
+          d.kind === 'missing_in_toc' &&
+          d.path.includes('html:<span class="sidebar-chapter-hat">CORE CONCEPTS</span>'),
+      ),
+    ).toBe(true)
+  })
+
+  it('P1-2 & P2-4: normalizes leading / slugs, flags conflicting duplicate records, handles retire-in-next+next pairs, maps docId->slug via devContentDocs, and parses channel frontmatter', () => {
+    // 1. parseChannelFrontmatter direct tests
+    expect(parseChannelFrontmatter('# No frontmatter\n')).toEqual({})
+    expect(
+      parseChannelFrontmatter(
+        '---\r\ntitle: "Page"\r\nslug: /my-page\r\nchannel: NEXT\r\ntoken: "abc123"\r\n---\r\nBody\r\n',
+      ),
+    ).toEqual({
+      slug: '/my-page',
+      channel: 'next',
+      token: 'abc123',
+    })
+    expect(
+      parseChannelFrontmatter("---\nslug: plain-slug\nchannel: retire-in-next\ntoken: 'tok_single'\n---\n"),
+    ).toEqual({
+      slug: 'plain-slug',
+      channel: 'retire-in-next',
+      token: 'tok_single',
+    })
+
+    // 2. Leading `/` slug normalization + conflicting same-channel duplicates vs valid retire-in-next+next pair
+    const bindings = buildLiveSourceBindingsFromSnapshots([
+      {
+        slug: '/dup-page',
+        placement_type: 'canonical',
+        release_channel: 'current',
+        source_kind: 'cloud-page',
+        cloud_page: { page: 'dup-page' },
+      },
+      {
+        slug: 'dup-page',
+        placement_type: 'canonical',
+        release_channel: 'current',
+        source_kind: 'shared-page',
+        shared_page: { page: 'dup-page' },
+      },
+      {
+        slug: '/paired-page',
+        placement_type: 'canonical',
+        release_channel: 'retire-in-next',
+        doc_link: 'https://zilliverse.feishu.cn/wiki/OLD',
+      },
+      {
+        slug: 'paired-page',
+        placement_type: 'canonical',
+        release_channel: 'next',
+        source_kind: 'cloud-page',
+        doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/paired-page',
+        cloud_page: { page: 'paired-page' },
+      },
+    ])
+    const dupBinding = bindings.find(b => b.pageId === 'dup-page')!
+    expect(dupBinding.duplicateConflict).toMatch(/Conflicting overlapping-channel/)
+    const pairedBinding = bindings.find(b => b.pageId === 'paired-page')!
+    expect(pairedBinding.duplicateConflict).toBeUndefined()
+    expect(pairedBinding.owner).toBe('cloud-docs')
+
+    // 3. Axis 3 same-slug retire-in-next (navOnly) + next pair produces 0 gated routes on both sides
+    const pairFixture = buildEnFixture()
+    const gsSection = pairFixture.tree.sections.get('get-started.yaml')!
+    ;(pairFixture.tree.sections as Map<string, typeof gsSection>).set('get-started.yaml', {
+      ...gsSection,
+      pages: [
+        { kind: 'page', page: 'quick-start' },
+        { kind: 'page', page: 'replaced-page', channel: 'retire-in-next', nav_only: true },
+        { kind: 'page', page: 'replaced-page', channel: 'next' },
+      ],
+    })
+    pairFixture.inventory = {
+      ...pairFixture.inventory,
+      pages: new Map([
+        ...pairFixture.inventory.pages,
+        [
+          'replaced-page',
+          {
+            pageId: 'replaced-page',
+            owner: 'cloud-docs',
+            publish: [{ manual: 'guides', path: 'tutorials/get-started/replaced-page' }],
+            title: 'Replaced Page',
+            defaultLabel: 'Replaced Page',
+          },
+        ],
+      ]),
+    }
+    pairFixture.devSidebars = {
+      guidesSidebar: [
+        {
+          type: 'category',
+          label: 'Get Started',
+          key: 'category:tutorials/get-started',
+          items: [
+            { type: 'doc', id: 'tutorials/get-started/quick-start', label: 'Quickstart', key: 'doc:tutorials/get-started/quick-start' },
+            {
+              type: 'doc',
+              id: 'tutorials/get-started/replaced-page',
+              label: 'Replaced Page',
+              key: 'doc:tutorials/get-started/replaced-page',
+              customProps: { channel: 'retire-in-next', navOnly: true },
+            },
+            {
+              type: 'link',
+              href: '/docs/replaced-page',
+              label: 'Replaced Page',
+              key: 'doc:tutorials/get-started/replaced-page',
+              customProps: { channel: 'next' },
+            },
+          ],
+        },
+      ],
+      guidesByocSidebar: [
+        {
+          type: 'category',
+          label: 'Deployment',
+          key: 'category:tutorials/deployment',
+          items: [{ type: 'doc', id: 'tutorials/deployment/byoc-intro', label: 'BYOC Overview', key: 'doc:tutorials/deployment/byoc-intro' }],
+        },
+        {
+          type: 'category',
+          label: 'Get Started',
+          key: 'category:tutorials/get-started',
+          items: [{ type: 'doc', id: 'tutorials/get-started/quick-start', label: 'Quickstart', key: 'doc:tutorials/get-started/quick-start' }],
+        },
+      ],
+    }
+    pairFixture.devContentDocs = [
+      { manual: 'guides', relativePath: 'tutorials/get-started/quick-start.md', slug: '/quick-start' },
+      { manual: 'guides-byoc', relativePath: 'tutorials/get-started/quick-start.md', slug: '/quick-start' },
+      { manual: 'guides-byoc', relativePath: 'tutorials/deployment/byoc-intro.md', slug: '/byoc-intro' },
+      // Paired route stays live on both CURRENT and NEXT -> no channel gate on the file
+      { manual: 'guides', relativePath: 'tutorials/get-started/replaced-page.md', slug: '/replaced-page' },
+    ]
+    pairFixture.liveSourceBindings = [
+      { pageId: 'byoc-intro', owner: 'cloud-docs' },
+      { pageId: 'quick-start', owner: 'shared-docs' },
+      { pageId: 'replaced-page', owner: 'cloud-docs' },
+    ]
+    ;(pairFixture.tree.extraSidebars as Map<string, { schema_version: 1; file: string; pages: [] }>).set(
+      'releases.yaml',
+      { schema_version: 1, file: 'releases.yaml', pages: [] },
+    )
+    const pairReport = compareTocShadow(pairFixture)
+    expect(pairReport.axes.channel_routes).toEqual({
+      ok: true,
+      diff_count: 0,
+      expected_count: 0,
+      actual_count: 0,
+    })
+
+    // 4. devContentDocs docId -> slug mapping in source_bindings when file stem differs from slug/pageId
+    const customSlugFixture = buildEnFixture()
+    const customGs = customSlugFixture.tree.sections.get('get-started.yaml')!
+    ;(customSlugFixture.tree.sections as Map<string, typeof customGs>).set('get-started.yaml', {
+      ...customGs,
+      pages: [{ kind: 'page', page: 'custom-slug' }],
+    })
+    customSlugFixture.inventory = {
+      ...customSlugFixture.inventory,
+      pages: new Map([
+        ...customSlugFixture.inventory.pages,
+        [
+          'custom-slug',
+          {
+            pageId: 'custom-slug',
+            owner: 'cloud-docs',
+            publish: [{ manual: 'guides', path: 'tutorials/get-started/physical-file-stem' }],
+            title: 'Custom Slug',
+            defaultLabel: 'Custom Slug',
+          },
+        ],
+      ]),
+    }
+    customSlugFixture.devSidebars = {
+      guidesSidebar: [
+        {
+          type: 'category',
+          label: 'Get Started',
+          key: 'category:tutorials/get-started',
+          items: [
+            {
+              type: 'doc',
+              id: 'tutorials/get-started/physical-file-stem',
+              label: 'Custom Slug',
+              key: 'doc:tutorials/get-started/physical-file-stem',
+            },
+          ],
+        },
+      ],
+      guidesByocSidebar: [
+        {
+          type: 'category',
+          label: 'Deployment',
+          key: 'category:tutorials/deployment',
+          items: [{ type: 'doc', id: 'tutorials/deployment/byoc-intro', label: 'BYOC Overview', key: 'doc:tutorials/deployment/byoc-intro' }],
+        },
+      ],
+    }
+    customSlugFixture.devContentDocs = [
+      { manual: 'guides', relativePath: 'tutorials/get-started/physical-file-stem.md', slug: '/custom-slug' },
+      { manual: 'guides-byoc', relativePath: 'tutorials/deployment/byoc-intro.md', slug: '/byoc-intro' },
+    ]
+    customSlugFixture.liveSourceBindings = [
+      { pageId: 'byoc-intro', owner: 'cloud-docs' },
+      { pageId: 'custom-slug', owner: 'cloud-docs' },
+    ]
+    ;(customSlugFixture.tree.extraSidebars as Map<string, { schema_version: 1; file: string; pages: [] }>).set(
+      'releases.yaml',
+      { schema_version: 1, file: 'releases.yaml', pages: [] },
+    )
+    const customSlugReport = compareTocShadow(customSlugFixture)
+    expect(customSlugReport.axes.source_bindings.ok).toBe(true)
+    expect(customSlugReport.axes.publish_sets.ok).toBe(true)
+  })
+
+  it('P1-4 & P1-5 & P2-2: enforces cwd protected writes, ja-dictionary ancestor symlinks, scanDevContentDocs undefined fallback, empty zh tools.sidebar parity, --snapshot forwarding, and macOS /tmp output safety', async () => {
+    const workspace = makeTempDir('toc-shadow-hardening-')
+    const repoRoot = join(workspace, 'repo')
+    const devRoot = join(workspace, 'dev')
+    const otherCwd = join(workspace, 'other-cwd')
+    mkdirSync(otherCwd, { recursive: true })
+
+    // 1. P1-4: ja-dictionary rejects symlinked ancestor directory
+    const realDictParent = join(workspace, 'real-dict-dir')
+    mkdirSync(realDictParent, { recursive: true })
+    writeFileSync(join(realDictParent, 'ja-JP-sidebar-labels.json'), JSON.stringify({ labels: {} }))
+    const symlinkedAncestor = join(workspace, 'symlink-dict-dir')
+    symlinkSync(realDictParent, symlinkedAncestor)
+    await expect(
+      loadJaSidebarLabelsDictionary(join(symlinkedAncestor, 'ja-JP-sidebar-labels.json')),
+    ).rejects.toThrow(/must not use symlinks/)
+
+    // 2. P1-5: scanDevContentDocs returns undefined when content/<site>/{guides,byoc} do not exist, and [] when empty
+    const emptyDevRoot = join(workspace, 'empty-dev')
+    mkdirSync(emptyDevRoot, { recursive: true })
+    expect(await scanDevContentDocs(emptyDevRoot, 'en')).toBeUndefined()
+    mkdirSync(join(emptyDevRoot, 'content/en/guides'), { recursive: true })
+    expect(await scanDevContentDocs(emptyDevRoot, 'en')).toEqual([])
+
+    // 3. P1-5: empty zh-CN tools.sidebar.js ([]) still removes the thin Lark '工具' slot
+    const zhSidebars = deriveLiveRuntimeSidebars('zh-CN', {
+      guidesSidebar: [
+        {
+          type: 'category',
+          label: '从这里开始',
+          key: 'category:tutorials/get-started',
+          items: [{ type: 'doc', id: 'tutorials/get-started/quick-start', label: '快速开始' }],
+        },
+        {
+          type: 'category',
+          label: '工具',
+          key: 'category:tutorials/tools',
+          items: [{ type: 'link', href: '/reference/cli/cli/overview', label: 'Zilliz CLI' }],
+        },
+      ],
+      guidesByocSidebar: [],
+      toolsSidebar: [],
+    })
+    expect(zhSidebars.guidesSidebar.some(item => 'label' in item && item.label === '工具')).toBe(false)
+
+    const exportedEmptyTools = exportFeishuToToc({
+      site: 'zh-CN',
+      guidesSidebar: [
+        {
+          type: 'category',
+          label: '从这里开始',
+          key: 'category:tutorials/get-started',
+          items: [{ type: 'doc', id: 'tutorials/get-started/quick-start', label: '快速开始' }],
+        },
+        {
+          type: 'category',
+          label: '工具',
+          key: 'category:tutorials/tools',
+          items: [{ type: 'link', href: '/reference/cli/cli/overview', label: 'Zilliz CLI' }],
+        },
+      ],
+      guidesByocSidebar: [],
+      toolsSidebar: [],
+    })
+    expect(exportedEmptyTools.tree.index.sections.some(s => s.group === '工具')).toBe(false)
+
+    // 4. P1-2: loadTocPageInventory normalizes leading '/' slugs & uses forwarded snapshotRecords
+    const inv = await loadTocPageInventory({
+      site: 'en',
+      devRoot: emptyDevRoot,
+      snapshotRecords: [
+        {
+          slug: '/fresh-only-page',
+          title: 'Fresh Only Page',
+          placement_type: 'canonical',
+          output_paths: ['content/en/guides/tutorials/get-started/fresh-only-page.md'],
+        },
+      ],
+    })
+    expect(inv.pages.get('fresh-only-page')).toMatchObject({
+      pageId: 'fresh-only-page',
+      owner: 'dev-fallback',
+      publish: [{ manual: 'guides', path: 'tutorials/get-started/fresh-only-page' }],
+    })
+
+    // 5. CLI --snapshot & --candidate-snapshot override + P1-4 cwd protection + P2-2 OS tmpdir safety
+    mkdirSync(join(repoRoot, 'cloud-docs/guides/pages/quick-start'), { recursive: true })
+    writeFileSync(
+      join(repoRoot, 'cloud-docs/guides/pages/quick-start/page.yaml'),
+      'schema_version: 1\npublish:\n  - manual: guides\n    path: tutorials/get-started/quick-start\n',
+    )
+    writeFileSync(join(repoRoot, 'cloud-docs/guides/pages/quick-start/source.md'), '# Quickstart\n')
+    mkdirSync(join(repoRoot, 'config/translation'), { recursive: true })
+    writeFileSync(
+      join(repoRoot, 'config/translation/ja-JP-sidebar-labels.json'),
+      JSON.stringify({ schemaVersion: 1, labels: { 'category:tutorials/get-started': 'はじめに' } }),
+    )
+    mkdirSync(join(repoRoot, 'toc/en/guides'), { recursive: true })
+    writeFileSync(
+      join(repoRoot, 'toc/en/guides/index.yaml'),
+      'sections:\n  - { group: Get Started, file: get-started.yaml, key: category:tutorials/get-started }\n',
+    )
+    writeFileSync(join(repoRoot, 'toc/en/guides/get-started.yaml'), 'pages:\n  - quick-start\n')
+
+    mkdirSync(join(devRoot, 'generated/en/sidebars'), { recursive: true })
+    writeFileSync(
+      join(devRoot, 'generated/en/sidebars/guides.sidebar.js'),
+      `module.exports = ${JSON.stringify([
+        {
+          type: 'category',
+          label: 'Get Started',
+          key: 'category:tutorials/get-started',
+          items: [
+            {
+              type: 'doc',
+              id: 'tutorials/get-started/quick-start',
+              label: 'Quickstart',
+              key: 'doc:tutorials/get-started/quick-start',
+            },
+          ],
+        },
+      ])};\n`,
+    )
+    writeFileSync(join(devRoot, 'generated/en/sidebars/guides-byoc.sidebar.js'), 'module.exports = [];\n')
+    mkdirSync(join(devRoot, 'content/en/guides/tutorials/get-started'), { recursive: true })
+    writeFileSync(
+      join(devRoot, 'content/en/guides/tutorials/get-started/quick-start.md'),
+      '---\ntitle: "Quickstart"\nslug: /quick-start\n---\n',
+    )
+    // Stale devRoot snapshot claims quick-start is shared-page (would mismatch cloud-docs!)
+    mkdirSync(join(devRoot, 'packages/docs-tooling/src/lark/meta/snapshots'), { recursive: true })
+    writeFileSync(
+      join(devRoot, 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'),
+      JSON.stringify({ records: [{ slug: 'quick-start', placement_type: 'canonical', source_kind: 'shared-page' }] }),
+    )
+    // Override --snapshot has fresh cloud-page binding -> must override stale devRoot snapshot and pass!
+    const freshSnapPath = join(workspace, 'effective.json')
+    writeFileSync(
+      freshSnapPath,
+      JSON.stringify({
+        records: [
+          {
+            slug: '/quick-start',
+            placement_type: 'canonical',
+            source_kind: 'cloud-page',
+            doc_link: 'https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/quick-start',
+            cloud_page: { page: 'quick-start' },
+          },
+        ],
+      }),
+    )
+
+    // P2-2: writing via raw os.tmpdir() path succeeds even when OS temp root is a symlink (/var -> /private/var)
+    const rawTmpOut = join(tmpdir(), `toc-shadow-p2-2-${process.pid}-${Date.now()}.json`)
+    try {
+      const snapCode = await runTocShadowCompare(
+        {
+          site: 'en',
+          tocRoot: 'toc',
+          devRoot,
+          repositoryRoot: repoRoot,
+          snapshot: freshSnapPath,
+          candidateSnapshot: freshSnapPath,
+          reportOut: rawTmpOut,
+          reportOnly: false,
+        },
+        () => {},
+        () => {},
+      )
+      expect(snapCode).toBe(0)
+      expect(JSON.parse(readFileSync(rawTmpOut, 'utf8'))).toMatchObject({ ok: true, total_diffs: 0 })
+    } finally {
+      rmSync(rawTmpOut, { force: true })
+    }
+
+    // P1-4: cwd !== repositoryRoot still blocks writes into join(process.cwd(), 'generated/...')
+    const originalCwd = process.cwd()
+    try {
+      process.chdir(otherCwd)
+      let cwdErr = ''
+      const cwdGuardCode = await runTocShadowCompare(
+        {
+          site: 'en',
+          tocRoot: 'toc',
+          devRoot,
+          repositoryRoot: repoRoot,
+          snapshot: freshSnapPath,
+          reportOut: join(otherCwd, 'generated/en/sneaky.json'),
+          reportOnly: true,
+        },
+        () => {},
+        text => { cwdErr += text },
+      )
+      expect(cwdGuardCode).toBe(1)
+      expect(cwdErr).toMatch(/must not write into protected/)
+      expect(existsSync(join(otherCwd, 'generated/en/sneaky.json'))).toBe(false)
+    } finally {
+      process.chdir(originalCwd)
+    }
+
+    // P0-1 CLI: --candidate-snapshot pointing to GitHub while --snapshot reverted to Feishu fails --fail-on-diff
+    const revertedEffective = join(workspace, 'reverted-effective.json')
+    writeFileSync(
+      revertedEffective,
+      JSON.stringify({
+        records: [
+          {
+            slug: 'quick-start',
+            placement_type: 'canonical',
+            doc_link: 'https://zilliverse.feishu.cn/wiki/REVERTED',
+          },
+        ],
+      }),
+    )
+    let fallbackErr = ''
+    const fallbackCliCode = await runTocShadowCompare(
+      {
+        site: 'en',
+        tocRoot: 'toc',
+        devRoot,
+        repositoryRoot: repoRoot,
+        snapshot: revertedEffective,
+        candidateSnapshot: freshSnapPath,
+        reportOnly: false,
+      },
+      () => {},
+      text => { fallbackErr += text },
+    )
+    expect(fallbackCliCode).toBe(1)
+    expect(fallbackErr).toContain(TOC_SHADOW_DIFF_CODE)
+    expect(fallbackErr).toMatch(/fell back to "legacy-feishu"/)
   })
 })

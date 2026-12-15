@@ -128,14 +128,26 @@ pages:
     const compiled = compileToc({ tree, inventory })
 
     // Top-level order: SaaS excludes Deployment and includes Solution; BYOC starts with Deployment and excludes Solution
-    expect(compiled.guidesSidebar.map(item => item.label)).toEqual(['Get Started', 'Management', 'Solution'])
-    expect(compiled.guidesByocSidebar.map(item => item.label)).toEqual(['Deployment', 'Get Started', 'Management'])
+    expect(compiled.guidesSidebar.map(item => ('label' in item ? item.label : item.value))).toEqual([
+      'Get Started',
+      'Management',
+      'Solution',
+    ])
+    expect(compiled.guidesByocSidebar.map(item => ('label' in item ? item.label : item.value))).toEqual([
+      'Deployment',
+      'Get Started',
+      'Management',
+    ])
 
     // Empty category auto-pruning: SaaS Only Sub is present in SaaS and pruned from BYOC
     const saasGetStarted = compiled.guidesSidebar[0] as SidebarCategoryItem
     const byocGetStarted = compiled.guidesByocSidebar[1] as SidebarCategoryItem
-    expect(saasGetStarted.items.map(i => i.label)).toEqual(['Quickstart', 'SaaS Only Sub', 'Release notes'])
-    expect(byocGetStarted.items.map(i => i.label)).toEqual(['Quickstart'])
+    expect(saasGetStarted.items.map(i => ('label' in i ? i.label : i.value))).toEqual([
+      'Quickstart',
+      'SaaS Only Sub',
+      'Release notes',
+    ])
+    expect(byocGetStarted.items.map(i => ('label' in i ? i.label : i.value))).toEqual(['Quickstart'])
 
     // Release notes link omits `key` so bare "Release notes" key matches ja-JP dictionary
     const releaseLink = saasGetStarted.items[2] as SidebarLinkItem
