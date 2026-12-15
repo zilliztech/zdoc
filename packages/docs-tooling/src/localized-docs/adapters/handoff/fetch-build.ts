@@ -125,8 +125,8 @@ function sha256Bytes(bytes: Buffer | string): string {
 
 /**
  * Maps a normalized Chinese Guides `page_url` to its repository-relative output path
- * strictly inside `content/zh-CN/guides/`, rejecting Guides home, `tutorials/tools/`,
- * English, Japanese, Reference, and traversal paths.
+ * under `content/zh-CN/{guides,byoc}/`, including `tutorials/tools/`. Rejects home
+ * pages, English, Japanese, Reference, and traversal paths.
  */
 export function resolveLocalizedOutputPath(
   manual: ManualId,
