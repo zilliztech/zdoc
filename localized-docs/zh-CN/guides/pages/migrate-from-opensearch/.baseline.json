@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-from-opensearch",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "migrate-from-opensearch",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/migrate-from-opensearch.json",
+    "file_sha256": "46929411e2fdfb3eaa30314472199334d607f0f7c558c22acaf5bd2469d88114",
+    "channels": {
+      "current_sha256": "1aaeb356b45af67564c793804fd3f733e407b7751463b7e0e315a9836e2c7f7a",
+      "next_sha256": "1aaeb356b45af67564c793804fd3f733e407b7751463b7e0e315a9836e2c7f7a"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "b9ac4624d855307b0f41928b4dd522c94b4574060f0620e4fff50e4936652c11",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:01.907Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "c3ba0e6b8297f54b3973b21e9f4b0c3364cf95b276a2ab22e78269f6a6752d3b",
+      "zh_sha256": "0e5632b978ab7e7147a59229b4c2a859e01f2c17401e0f40ed235e0d1d265eb0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "d78b4bd17ef875efcbb2ac1f689fba6a71d469d2cfe6052e58980ec7ee920468",
+      "zh_sha256": "0fde5629179cf28ae5e2813319636eefed7e3c2eb62d68bd3f388a6569144ca9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "opensearch-requirements",
+      "en_sha256": "d005f872dc68b22a888bb170297a0c4181d0e2177e63c66eded5a3ade0b592c6",
+      "zh_sha256": "fb8e22887a7b0d371363dc3b3b423a5a62d83085f0aa101302d9258f875f1d3a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-cloud-requirements",
+      "en_sha256": "4829d052a3abd21a66bd9b82e787ca5b502382546028b9aa42b2528ec9ceb497",
+      "zh_sha256": "836ce5535a4ca4bb4cc2c33742ee73cf3f73769bb8777f11397e5644a467c43d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-type-mapping",
+      "en_sha256": "1e9a8a2790461c7a0c12cc63aef1a6a04cb7d797d10414017076b70f8bbecefa",
+      "zh_sha256": "68f1e59b15b558ce32bbe3f8fa4dbe15b754fce52af85265032a5fc4a7d0ae69",
+      "code_blocks": []
+    },
+    {
+      "anchor": "opensearch-specific-handling-rules",
+      "en_sha256": "325d2444221fa0c997b7e2124b2c63b37984b0e4d6b7a67ff31b4f8f8c1ed45e",
+      "zh_sha256": "6293d781b3a3e2ef71ca807187576624188f8bb380b098d99810da5c1dab0b17",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection-naming-rules",
+      "en_sha256": "a56b9dc5637c3ff4326ed54c6f28020d856fa51cb661472cbeb9368454617910",
+      "zh_sha256": "322f11119ba8521a460339141bf5b5d97013d32378cb11f5edc99bbe3164890a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "migration-considerations",
+      "en_sha256": "bc85f3f7ed49dd58efc157c68a6588a03b39b775b09fd17566181b364fdb07d3",
+      "zh_sha256": "23fe322268b5226fc4a4d87b94ede6d931a918d71f1454e67f08bf923765d706",
+      "code_blocks": []
+    }
+  ]
+}

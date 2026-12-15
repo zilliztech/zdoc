@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-lake-search-clusters",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-lake-search-clusters",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-lake-search-clusters.json",
+    "file_sha256": "fa21b94b1e750d5eb8d65147caa167eb709756f33d680f483d06b1591ea23615",
+    "channels": {
+      "current_sha256": "69549809ef273c7b9d63305ef1434b3d09d19b08644c3b185bf1515e1d0eaef5",
+      "next_sha256": "69549809ef273c7b9d63305ef1434b3d09d19b08644c3b185bf1515e1d0eaef5"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "6c418257d5e5444ccb3de327ec9d7a67488c93558438c7b7db630e3467f8e24f",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:10:59.980Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4ffd618cba98fa1e81ddc110f93a35719f4540be09e098bf5d95924344ac8d64",
+      "zh_sha256": "4b76267127a31531ae52e7d5fc6edd3a7a5f9ffd45fd830979099b512ffcae66",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-all-lake-search",
+      "en_sha256": "a66f57817bac8b9dc2eca2350fec5f41ac30efc22155705d8f6627a30be241c9",
+      "zh_sha256": "904427981d2d60f6bc18eab1442f4665f702cd8c561381dac3b68a0b49c3b43e",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "e0e7e143cdfa9beea0ca2e9cc3d733ca74b967ec90d8d2461e4d752c485699f6"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "6a62ad4afdfd0ae66cbbfdc93e1945ce53e48ef021d735af403383b9e6ae1d15"
+        }
+      ]
+    },
+    {
+      "anchor": "check-the-details-of-a-lake-search-cluster",
+      "en_sha256": "686fc29d83584c8be1389487e57c5a0e52d85f56ada4cb1d9432341a988e45a9",
+      "zh_sha256": "9ea885ea8b7870aa854451bc5b00283deba33658f56b18970eb2b931db0113e7",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "fb5ec1a49da7e9846c9cf99ee5e3ad5a42429668ce2a94bfe3a9e485d3d6d135"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "9a259dc7e3166aed09ff19d226cb1ecb0a0bcbf19e4688e30db2b847211ad7bf"
+        }
+      ]
+    },
+    {
+      "anchor": "modify-a-lake-search-cluster",
+      "en_sha256": "643ce89ab4892b4cc996dc094960d9e5dd7eeba86351b30cdaeb00242f741201",
+      "zh_sha256": "a3d4d80f7b6b80388735ab285a1196b60381d6a79edd68e8a47e049d0df6157a",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "1d04018ed58d05d7e74f9cb69be825fc5d71e6f09bb749cc63342882237a0f31"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "7c9ecf2111600000cd69d791797fcd1cd19fb82e5278c905b31860fd0e8f2726"
+        }
+      ]
+    },
+    {
+      "anchor": "configure-keep-warm-schedule",
+      "en_sha256": "610feb5aaf0f136a5a632e6aaf61ca6a315f8a9a9b21f7b744b3c604fca1a8fd",
+      "zh_sha256": "38b68780f9b693b36f56741443a11f8727f9cf37814d23639a9c72d27bc47f99",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-restful-api",
+      "en_sha256": "f9a18340596417850dfbe8213ef5b6e9497c6ed1d93c1d2cfe244b6d67a1c8a4",
+      "zh_sha256": "19cf00f12370d51963b77a09bcc7fa96eb5958f714f5b83f344c48026aad4f4b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-keep-warm-schedule",
+      "en_sha256": "184add58c464bb17095a34b9a55e83ab4d1be6b24bb1c3ffd22dbfda28f774d0",
+      "zh_sha256": "864f95300103fca25e304580d8c43c1540f284a66d1049d20d7f84694cf2a3d9",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "3067809de1cb04c3056c6cac93e011c935316434a115f941871e3cada8f673f1"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "6bf821ac490c26df1bb968ae1690c5e7a795888e308836ee540ce08e7f4a1e0d"
+        }
+      ]
+    },
+    {
+      "anchor": "view-a-keep-warm-schedule",
+      "en_sha256": "422eaac56128a494e235eb10425cbf6a99d04b90053451e51436c6de57d698a8",
+      "zh_sha256": "b6e013115ee3ca7140a50a023d2e081c7d0a288e390596a61896462b911ce72f",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "84fc137918b07bf3c65e6a682418015d6195ff147a424ca475a1036056a8af89"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "b9b4072d1423168864ec6581c7a805e274cb390e011c772e547bcf5f7c87e66b"
+        }
+      ]
+    },
+    {
+      "anchor": "update-a-keep-warm-schedule",
+      "en_sha256": "a1760d21ea8d0f91057dd6b273a0743c166f2d297f982b9d5fd75b7a63ff4520",
+      "zh_sha256": "a440e66d196d15f10291b9055bfecdb58eb2c43d2f14c61a7c44dc99fc8b8739",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "7730495dc955db52e9150fcf8a8f109362692687cefcb73e669fecbc656fd701"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "40f95ab1236440578374c0d3344202e58833be006755ac7b52a30f4bdd0f0465"
+        }
+      ]
+    },
+    {
+      "anchor": "禁用-keep-warm-scheduledisable-a-keep-warm-schedule",
+      "en_sha256": "b97ce6ad2c7eb8ce384db9461cdda88ab29d6c2d6f2ffe31d7b9707a36c007d0",
+      "zh_sha256": "8c196c7b87739244d877fd9f65b6e10711e83b77865daca900e0bc82ab3178f6",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "2b39f7a989f0c3dc0a7615a2dfb5b4fef7136c2f3e1ca8528c57b75c12829a03"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "40f95ab1236440578374c0d3344202e58833be006755ac7b52a30f4bdd0f0465"
+        }
+      ]
+    },
+    {
+      "anchor": "delete-a-keep-warm-schedule",
+      "en_sha256": "e794dbabe80644e168e34051ba46947f7a44dc43493f6f0c3f42aecd2e009de5",
+      "zh_sha256": "af5841d45f14b67fa590e775e3968938ca1bc4aa9b342292d7a902a81947b19e",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "1c37ea7482eead5c962160cbbf1a946544866c2a015706e85fa31cd5fe5b3f8a"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "40f95ab1236440578374c0d3344202e58833be006755ac7b52a30f4bdd0f0465"
+        }
+      ]
+    },
+    {
+      "anchor": "via-web-console",
+      "en_sha256": "14a66836c53edc6ae1d616521765e33dd57d233790b662c9708a5259f79147fb",
+      "zh_sha256": "e5255aced6d0842c1a2b4c655f99ab60ef67c1f1bbb65434ff90b9ef244166dc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "drop-a-lake-search-cluster",
+      "en_sha256": "28ed2ffe6e3359542e543eefda79de617503ed272d92822b957dfff77f0f5443",
+      "zh_sha256": "7db9dc8f6b90fc12617cfb1fe21e27e97fe5d28e146f857c76eae54b593058dd",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "58e1b28f48b71bc65076cf7010e3dc46b0422c4135408d375c2afdb8a581153e"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "86e62bb6787c627b57497448c859f1f859eeb2456e0e868d860aef0111712d15"
+        }
+      ]
+    }
+  ]
+}

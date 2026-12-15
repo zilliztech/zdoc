@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "scale-global-cluster",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "scale-global-cluster",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/scale-global-cluster.json",
+    "file_sha256": "137d2f1ca7cfbeb992da3f3d2dc09f07b4adb441484ff4c6995a13210fee5db5",
+    "channels": {
+      "current_sha256": "804d814a0e70f2ae60a2d9cd45356b8fed1d159f6618313fcb0cab8540c577d0",
+      "next_sha256": "804d814a0e70f2ae60a2d9cd45356b8fed1d159f6618313fcb0cab8540c577d0"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "afd86ae2d5fee6d2db4ef4322abbd1aa459c6a8976d8b9bce3eabeef52740efe",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:12:23.488Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4d70d926a8e9a17adcb03e3335f9e5b6c1a1f68bbd0b92b7c67e38a541d65cf7",
+      "zh_sha256": "5eb3226b2e263a144a1eabc61e7978e5e9908e7593d10307c95fcb763fb02d37",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "d28061ec476d1b79df7431bdcb1aada53fc738c1cba86310ae1bc87efa2ee6c9",
+      "zh_sha256": "9bc215c78dd4e71fe63fa3654179988a2642d8d73697fa921fd5806a1402189c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "scaling-behavior-overview",
+      "en_sha256": "8885d6eeb54972f736d85e5ef0827b9baaec087bd8f77a35666ca51332679a80",
+      "zh_sha256": "90e5e1e32e884628582a104f4fc61970d838cd0f78f6e1940fa5ef0952f9f034",
+      "code_blocks": []
+    },
+    {
+      "anchor": "scale-query-cus",
+      "en_sha256": "539e892d1481f86584263bf2c997ae7e32c0249bf7918ae820300f704f62af1e",
+      "zh_sha256": "75e5380d67e63da58d7f0331ddde79d74537109f03ff7b246b9f4915aae222dd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "considerations",
+      "en_sha256": "46d6df198b1bd07b64e8ebd6c3b34cd5dbe7459c4af6cc2ed26b64329f8e39bc",
+      "zh_sha256": "809330eceb48b0f863f196384dd2dce9161b97f9c5721a2a57658beee2536e45",
+      "code_blocks": []
+    },
+    {
+      "anchor": "scale-replicas",
+      "en_sha256": "508d93ee3fc2f290c42e28a357d85259f61ec89e1486f8a4a317cfc75a1127e1",
+      "zh_sha256": "aca2957d93f9164118e828e3c51beeca0ee1cdc5d36c5babd3ad678544108f6b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "considerations-1",
+      "en_sha256": "d291902bc0a406a6718b0b7e916b6a0a932ffaf6dd9dd65180788d381c7e99ad",
+      "zh_sha256": "4b1dffa4034f34f474e71695cc04c00d0be98b151ea6daddeccf474b26e21d96",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faqs",
+      "en_sha256": "4651fafcc5400f80ddab1198addc313b208fd90c1882bb87e33e53735de6a54e",
+      "zh_sha256": "0854d6d4c59ed2c56a5f8e4ffc9da6c91d6a9013969d225d9a1c8527598f65c2",
+      "code_blocks": []
+    }
+  ]
+}

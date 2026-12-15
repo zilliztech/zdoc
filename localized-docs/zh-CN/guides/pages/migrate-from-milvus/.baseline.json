@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-from-milvus",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "migrate-from-milvus",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/migrate-from-milvus.json",
+    "file_sha256": "39539a48bc3de9e02106f815e3eed28d893f17dd7a7401d34f49f67ff43b0cbd",
+    "channels": {
+      "current_sha256": "a622773f915300a3222760df985afa3b6cb6c64129becb5656b3c1324053eaec",
+      "next_sha256": "a622773f915300a3222760df985afa3b6cb6c64129becb5656b3c1324053eaec"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "528252f432c9b7aeedcedbbcfd0295f806d629532e56dd4ef5c951fa8de00d18",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:01.880Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4ab177bfe289f672b29eed02492dcb2ed04b525f8ca54f48aec8f99ce4600889",
+      "zh_sha256": "d6ae8139205b9ae3eae0ab0e6ee2a686f273f5ae9adddf6b2c4cea3fe744ac8e",
+      "code_blocks": []
+    }
+  ]
+}

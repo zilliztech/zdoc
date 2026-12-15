@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "page_id": "scheduled-scaling",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "scheduled-scaling",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/scheduled-scaling.json",
+    "file_sha256": "2730809b3059d4df7b3232204c3ea8b5f38bd981ea604428d9ebd9d3404ceec8",
+    "channels": {
+      "current_sha256": "73200b475f9575208ec719352f1249f609bbca2ff363e7de3fdfbfa2772dfc83",
+      "next_sha256": "73200b475f9575208ec719352f1249f609bbca2ff363e7de3fdfbfa2772dfc83"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "52eaaad4fe7f064b93e75e25643a81172e05f710253512c8192d58e3384519a6",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:00.648Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "6d3db1bf3a6481839cc6fcb01827573e6a30186ffa20798c3c5670428e4ca4e8",
+      "zh_sha256": "ca89498d6369a722656db0607ca0a2e8752cbc905f3701d2b37199188e54b972",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "bf649e01b64daac7cbd4a1b7522b1b07142b23ddd9c3a71480b6c0452dd96078",
+      "zh_sha256": "7154e1cfe8d598fd0f03b306af02a53c0d48075433866f3c3d91ab1fd19bee71",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-scheduled-scaling-works",
+      "en_sha256": "aa507d47ab4523efdf1819e23a38086ca8b35f1d9d5c1e137cb6a66075d23e30",
+      "zh_sha256": "5e7d42a7693a2ab68d4681a769c27ba513745edfd0a305f037d6fbabd8782864",
+      "code_blocks": []
+    },
+    {
+      "anchor": "when-to-use-scheduled-scaling",
+      "en_sha256": "272a4f0b52497b6c270599fe5f4016313f7e5eb3ffaef4fb4cf497d77843df80",
+      "zh_sha256": "8302dda17ffeac73d3b65640624986f4d17783c199b1eeac24bf3ab1b2fd77dd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "configure-scheduled-scaling-via-web-console",
+      "en_sha256": "b4b4bc06d765cdf83017bb81861c36774b36ae0bd5fa25984859f8f65d7c9f0c",
+      "zh_sha256": "b6b8e4d46d1f2c256baf46d50b59b498c99cbda7e2f9e37d457c32fa66d3e7e0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "query-cu-scheduled-scaling",
+      "en_sha256": "e8d05adf672bf07ab39ce6e64e3d891d27ba3ce120e7a0ee77d2abd9297b5991",
+      "zh_sha256": "986d5d959b7f7de93317eed7846a3f9e123477d054146b01b67574fad1a36378",
+      "code_blocks": []
+    },
+    {
+      "anchor": "replica-scheduled-scaling",
+      "en_sha256": "8c912c7fbecd081b7d6d963ecdd7f3770d8671582a7ddb152aae8884f077c866",
+      "zh_sha256": "2d837755eae19606a18deba6f5ffbb6d35e1ce0e9bae046e537a7b05f219ff32",
+      "code_blocks": []
+    },
+    {
+      "anchor": "configure-scheduled-scaling-via-restful-api",
+      "en_sha256": "e80920a7da553b85c453cf36b64243d579799b8aa15c97cfb459e79d95f28d7d",
+      "zh_sha256": "b82aa550c2ad408209a8863e3c05556c081bf2db29ac520b51d2abbe1115d9b9",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "187aeffbaaa59d09222a67c4b06110d29b6046a64ed7890968888aba127c9016"
+        }
+      ]
+    },
+    {
+      "anchor": "view-scaling-progress",
+      "en_sha256": "74915e270f06503cb801111bd179763ce2f50e2529abc76f28b572fb23b8207b",
+      "zh_sha256": "81828153a1db31d4d634c8347904cd4f298e1552c19d3e9d6e945b9da473e9b9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "31e95b0c4dafac07bfe9ac0bd97a7d38143c56bb81ed60550c6ac0c5b1cd07d9",
+      "zh_sha256": "a2fafeccb15dd3e9fb933ceea8c024dfae460d0cd96a57e6aa44848a6527a0fb",
+      "code_blocks": []
+    }
+  ]
+}

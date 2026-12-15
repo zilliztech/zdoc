@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-from-tencent-cloud",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "migrate-from-tencent-cloud",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/migrate-from-tencent-cloud.json",
+    "file_sha256": "93ef24e466410b7b2fd2d3947d2303a088d7f70ce6458b776b24268558eb627d",
+    "channels": {
+      "current_sha256": "e8e280808edf76138c2ad5e0cfec6252babcf5e2b92d059c2dd8db3de1c3a025",
+      "next_sha256": "e8e280808edf76138c2ad5e0cfec6252babcf5e2b92d059c2dd8db3de1c3a025"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "44a222c7b77fef144125bc6366614335a39ef3339669ab39038fc2280d8b753b",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:02.497Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a3545cbc324528dd347f97b9ec05ec00462b5f617ed670a374de7cd2e8beb809",
+      "zh_sha256": "1a51e7439c3001fd44b2f033d54bfc21e34e15fd4c2f8e7d346d303e1c822ee7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "d6d60054f921aabd16e4c00f4ba902147b9ea7d27d6a271042ec1d18ed92f48c",
+      "zh_sha256": "0fde5629179cf28ae5e2813319636eefed7e3c2eb62d68bd3f388a6569144ca9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tencent-cloud-requirements",
+      "en_sha256": "4a08dc902b2c8944552e77adac68620bb3331bad579766c254f2004ba73000c3",
+      "zh_sha256": "551ec42010a8f8e9f37d7c574394ad3b55dfbfea2c3ece9fe2620dc40a33fa02",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-cloud-requirements",
+      "en_sha256": "4829d052a3abd21a66bd9b82e787ca5b502382546028b9aa42b2528ec9ceb497",
+      "zh_sha256": "836ce5535a4ca4bb4cc2c33742ee73cf3f73769bb8777f11397e5644a467c43d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-type-mapping",
+      "en_sha256": "b0972293016ee36bbcb95950bfd2ddbb305ff025982d2688d9f6f6027799410e",
+      "zh_sha256": "f814b7f3b92bb1b1c5bad3a32e82482cd71cebc804013d74934afad3c391f7c2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "json",
+      "en_sha256": "c263858c8f60bf6efba0b9788fc72241c858273e040396749a615883fca7b8b7",
+      "zh_sha256": "8530ec3d58db24acc03c3b40aec009e45e90a2cacf1ab04621a8f8b600c024c3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tencent-cloud-specific-handling-rules",
+      "en_sha256": "53fe6e94fd9b447b387539957b7f97cabe5a68d1a686aa43ae915410e7501733",
+      "zh_sha256": "468a1d934102f895c8ab287498a5c7724a4e5b70ee07a2b35b2dd8fa3f6e81c7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection-naming-rules",
+      "en_sha256": "e7ba6a103ebef6558541fe8c312a52b6d365a40d8229bb35bd65958f0ec27736",
+      "zh_sha256": "08cde44622c5227051202ac11e50ec122ed1c35d3efc3029d2128ceb91f82fed",
+      "code_blocks": []
+    }
+  ]
+}

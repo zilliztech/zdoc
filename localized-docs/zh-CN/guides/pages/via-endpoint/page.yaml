@@ -1,0 +1,9 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: via-endpoint
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/migrations/migrate-from-milvus/via-endpoint
