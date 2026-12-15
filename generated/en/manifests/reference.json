@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
+  "sourceCommit": "ef64ef14748c04ff14b46918e45b15022e2f3918",
   "records": [
     {
       "manual": "cli",
@@ -6820,7 +6820,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/create-customer-managed-encryption-key-configuration-v2.mdx",
-      "sourceHash": "e6603871304ea5a8297ac6ca78ec48b07eae52d6dafb5b9a09956c0b63e7d1b6"
+      "sourceHash": "bd35db42f24bd94fab00fce34f7cdafb4062af8c5ce6fe10dc4f5a4cf9b43be4"
     },
     {
       "manual": "rest",
@@ -6830,27 +6830,27 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/delete-customer-managed-encryption-key-configuration-v2.mdx",
-      "sourceHash": "84656d6c0a9c4523dd1d858a00c52a26940c6819f5c0a38cd05d87c70b411681"
+      "sourceHash": "db6e1cfac4de50b740efdf1e2884227c2cc170353ce9376fbe781cbfe63c25cf"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/describe-customer-managed-encryption-key-v2.mdx",
-      "sourceHash": "26496d611b2cc55886a2aa304765004ea134b1a69c34f6f1068bce1e1e3bb3a4"
+      "sourceHash": "46c19aa4d5e56fd126ca76cd37b148d5e0d03ae894bdc8a18b17e1b4082c5f9d"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/list-customer-managed-encryption-keys-v2.mdx",
-      "sourceHash": "48c829540ce6ae5b96866a6e9828b30b769b61a24d4a0b227591ff74cf3e57b7"
+      "sourceHash": "492ae4058c007dda090ed26d1996aad11b7670e5b79ee5841e3cc09863c415c6"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/prepare-customer-managed-encryption-key-authorization-materials-v2.mdx",
-      "sourceHash": "59efefda8860533d7ddaf08f703207cfdc00712c4cb2fe76adf980e695639ab5"
+      "sourceHash": "b0e1a631b53e425812ddeafbe909fa14e6639daf67263cea80b08893eeb14707"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/validate-customer-managed-encryption-key-configuration-v2.mdx",
-      "sourceHash": "2d19fc8b9292ed7202cfa58aa6fe5150d28d42d6b7cbe2ba7a86d689842e2295"
+      "sourceHash": "38ba0777c49ae3bc828a994592e32fa164002620880bb1e8009e2f469b348519"
     },
     {
       "manual": "rest",

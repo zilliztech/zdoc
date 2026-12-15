@@ -16,7 +16,7 @@ vi.mock('@docusaurus/useDocusaurusContext', () => ({
       customFields: {
         planeConfig: {
           dataPlaneKeywords: {zilliz: [], milvus: []},
-          controlPlaneKeywords: {zilliz: [], milvus: []},
+          controlPlaneKeywords: {zilliz: ['customermanagedencryptionkeys'], milvus: []},
         },
       },
     },
@@ -711,5 +711,50 @@ describe('RestSpecs op-level request examples', () => {
     expect(html).toContain('curl --request GET');
     expect(html).not.toContain('regionId=');
     expect(html).not.toContain('NEW CLUSTER (REGIONID)');
+  });
+});
+
+// CD-69/CD-70: a control-plane operation must render the management-plane
+// endpoint block, the YOUR_API_KEY placeholder, and no data-plane
+// Request-Timeout header, while an equivalent data-plane operation keeps them.
+describe('RestSpecs control-plane curl shape', () => {
+  const cmekSpecs = {
+    summary: 'List Customer Managed Encryption Keys',
+    description: 'Lists accessible key configurations in a project.',
+    parameters: [
+      {name: 'Authorization', in: 'header', required: true, schema: {type: 'string'}, example: 'Bearer {{TOKEN}}'},
+      {name: 'projectId', in: 'query', required: true, schema: {type: 'string'}, example: '${PROJECT_ID}'},
+    ],
+    responses: {
+      '200': {
+        description: 'OK',
+        content: {
+          'application/json': {
+            schema: {type: 'object', properties: {code: {type: 'integer'}}},
+            examples: {'1': {summary: 'success', value: {code: 0}}},
+          },
+        },
+      },
+    },
+  };
+
+  it('renders BASE_URL, YOUR_API_KEY, and no Request-Timeout on a control-plane GET', () => {
+    const html = render(<RestSpecs specs={cmekSpecs} endpoint="/v2/customerManagedEncryptionKeys" method="get" target="zilliz" lang="en-US" />).container.innerHTML;
+    expect(html).toContain('https://api.cloud.zilliz.com');
+    expect(html).toContain('export BASE_URL="https://api.cloud.zilliz.com"');
+    expect(html).toContain('export TOKEN="YOUR_API_KEY"');
+    expect(html).toContain('--url "${BASE_URL}/v2/customerManagedEncryptionKeys?projectId=${PROJECT_ID}"');
+    expect(html).toContain('Authorization: Bearer ${TOKEN}');
+    expect(html).toContain('Content-Type: application/json');
+    expect(html).not.toContain('Request-Timeout');
+    expect(html).not.toContain('CLUSTER_ENDPOINT');
+    expect(html).not.toContain('db_admin');
+  });
+
+  it('keeps the cluster endpoint, db_admin token, and Request-Timeout on a data-plane GET', () => {
+    const html = render(<RestSpecs specs={cmekSpecs} endpoint="/v2/vectordb/entities/search" method="post" target="zilliz" lang="en-US" />).container.innerHTML;
+    expect(html).toContain('export CLUSTER_ENDPOINT=""');
+    expect(html).toContain('export TOKEN="db_admin:xxxxxxxxxxxxx"');
+    expect(html).toContain('Request-Timeout: 5');
   });
 });
