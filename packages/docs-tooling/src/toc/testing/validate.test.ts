@@ -117,7 +117,7 @@ pages:
     expect(notFound.map(e => e.page).sort()).toEqual(['ghost-index', 'ghost-page'])
   })
 
-  it('detects TOC_PAGE_AMBIGUOUS_OWNER when an EN page exists in both shared-docs and cloud-docs', () => {
+  it('detects TOC_PAGE_AMBIGUOUS_OWNER for both mounted and unmounted/unlisted EN pages in shared-docs and cloud-docs', () => {
     const tree = buildTree(
       'en',
       'sections:\n  - { group: Dev, file: dev.yaml }\n',
@@ -128,10 +128,18 @@ pages:
         owner: 'shared-docs',
         ambiguousOwners: ['shared-docs', 'cloud-docs'],
       }),
+      pageMeta('unlisted-dual-owner', {
+        owner: 'shared-docs',
+        unlisted: true,
+        ambiguousOwners: ['shared-docs', 'cloud-docs'],
+      }),
     ])
     const result = validateToc({ tree, inventory: inv })
     expect(result.ok).toBe(false)
-    expect(result.errors.some(e => e.code === 'TOC_PAGE_AMBIGUOUS_OWNER' && e.page === 'dual-owner')).toBe(true)
+    expect(result.errors.filter(e => e.code === 'TOC_PAGE_AMBIGUOUS_OWNER').map(e => e.page).sort()).toEqual([
+      'dual-owner',
+      'unlisted-dual-owner',
+    ])
   })
 
   it('detects TOC_TARGET_EXCEEDS_PAGE for explicit and inherited narrowing while allowing unconstrained shorthand inheritance', () => {
@@ -167,6 +175,33 @@ pages:
     expect(result.ok).toBe(false)
     const targetErrors = result.errors.filter(e => e.code === 'TOC_TARGET_EXCEEDS_PAGE')
     expect(targetErrors.map(e => e.page).sort()).toEqual(['saas-only-explicit-bad', 'saas-only-in-byoc-section'])
+  })
+
+  it('detects TOC_TARGET_EXCEEDS_PAGE when nested group or link targets contradict enclosing targets', () => {
+    const tree = buildTree(
+      'en',
+      'sections:\n  - { group: Solution, file: solution.yaml, targets: [saas] }\n',
+      {
+        'solution.yaml': `
+pages:
+  - group: Contradictory Group
+    targets: [paas]
+    pages:
+      - shared-page
+  - { label: Contradictory Link, link: shared-page, targets: [paas] }
+`,
+      },
+    )
+    const inv = makeInventory('en', [pageMeta('shared-page')])
+    const res = validateToc({ tree, inventory: inv })
+    expect(res.ok).toBe(false)
+    const targetErrors = res.errors.filter(e => e.code === 'TOC_TARGET_EXCEEDS_PAGE')
+    expect(targetErrors.map(e => e.message)).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('Group "Contradictory Group"'),
+        expect.stringContaining('Link "Contradictory Link"'),
+      ]),
+    )
   })
 
   it('detects TOC_ORPHAN_PAGE while exempting unlisted: true, status: hidden, releases.yaml, and dev-fallback', () => {
@@ -253,9 +288,28 @@ pages:
     expect(res.ok).toBe(false)
     const dupPages = new Set(res.errors.filter(e => e.code === 'TOC_DUPLICATE_SLUG').map(e => e.page))
     expect([...dupPages].sort()).toEqual(['dup-index', 'dup-leaf', 'hidden-conflict', 'overlap-channel'])
+
+    // Blame exact conflicting prior entry (line 4 next, not line 3 retire-in-next)
+    const preciseTree = buildTree(
+      'en',
+      'sections:\n  - { group: Management, file: management.yaml }\n',
+      {
+        'management.yaml': [
+          'pages:',
+          '  - { page: api-keys, channel: retire-in-next }',
+          '  - { page: api-keys, channel: next }',
+          '  - { page: api-keys, channel: next }',
+        ].join('\n'),
+      },
+    )
+    const preciseRes = validateToc({ tree: preciseTree, inventory: makeInventory('en', [pageMeta('api-keys')]) })
+    expect(preciseRes.ok).toBe(false)
+    const dupErr = preciseRes.errors.find(e => e.code === 'TOC_DUPLICATE_SLUG')
+    expect(dupErr?.line).toBe(4)
+    expect(dupErr?.message).toContain('management.yaml:3')
   })
 
-  it('detects TOC_LINK_TARGET_UNRESOLVED for missing target pages, wrong target manual, hidden pages, and missing anchors', () => {
+  it('detects TOC_LINK_TARGET_UNRESOLVED for missing targets, wrong manuals, hidden pages, missing/empty/malformed anchors, and accepts percent-encoded anchors', () => {
     const tree = buildTree(
       'en',
       'sections:\n  - { group: Dev, file: dev.yaml }\n',
@@ -266,8 +320,11 @@ pages:
   - { page: hidden-target, status: hidden }
   - saas-only-doc
   - { label: Valid Shortcut, link: database#overview }
+  - { label: Valid Encoded Anchor, link: "database#%E6%A6%82%E8%BF%B0" }
   - { label: Valid External, link: https://milvus.io/docs }
   - { label: Valid Cross-Manual, link: /reference/python }
+  - { label: Empty Anchor, link: "database#" }
+  - { label: Malformed Encoded Anchor, link: "database#%E0%A4%A" }
   - { label: Missing Page, link: does-not-exist }
   - { label: Missing Anchor, link: database#no-such-heading }
   - { label: Hidden Page Link, link: hidden-target }
@@ -278,8 +335,8 @@ pages:
     const inv = makeInventory('en', [
       pageMeta('database', {
         anchorsByManual: new Map([
-          ['guides', new Set(['overview', 'create-database'])],
-          ['guides-byoc', new Set(['overview'])],
+          ['guides', new Set(['overview', 'create-database', '概述'])],
+          ['guides-byoc', new Set(['overview', '概述'])],
         ]),
       }),
       pageMeta('hidden-target'),
@@ -287,8 +344,8 @@ pages:
     ])
     const siteAnchors: TocSiteAnchorIndex = {
       routes: new Map([
-        ['/docs/database', { route: '/docs/database', anchors: new Set(['overview', 'create-database']) }],
-        ['/docs/byoc/database', { route: '/docs/byoc/database', anchors: new Set(['overview']) }],
+        ['/docs/database', { route: '/docs/database', anchors: new Set(['overview', 'create-database', '概述']) }],
+        ['/docs/byoc/database', { route: '/docs/byoc/database', anchors: new Set(['overview', '概述']) }],
       ]),
     }
 
@@ -297,20 +354,25 @@ pages:
     const unresolved = res.errors.filter(e => e.code === 'TOC_LINK_TARGET_UNRESOLVED')
     expect(unresolved.map(e => e.message)).toEqual(
       expect.arrayContaining([
+        expect.stringContaining('empty anchor fragment'),
+        expect.stringContaining('malformed percent-encoded anchor'),
         expect.stringContaining('does-not-exist'),
         expect.stringContaining('#no-such-heading'),
         expect.stringContaining('hidden page "hidden-target"'),
         expect.stringContaining('saas-only-doc'),
       ]),
     )
+    expect(unresolved.some(e => e.message.includes('概述'))).toBe(false)
   })
 
-  it('detects RETIRE_IN_NEXT_WITH_NEXT_CHANNEL for prose <NextChannel> and fenced code channel directives', () => {
+  it('detects RETIRE_IN_NEXT_WITH_NEXT_CHANNEL for prose <NextChannel> and fenced code directives while ignoring inline backticks and handling CommonMark fences', () => {
     expect(hasInlineChannelDirectives('# Title\n\n<NextChannel action="include">\nNew\n</NextChannel>\n')).toBe(true)
     expect(hasInlineChannelDirectives('# Title\n\n```python\n# next-channel-next-line\nx = 1\n```\n')).toBe(true)
     expect(hasInlineChannelDirectives('# Title\n\n```js\n// current-channel-start\ny = 2\n// current-channel-end\n```\n')).toBe(true)
-    // Code example mentioning <NextChannel> or HTML comment must not trigger false positive
-    expect(hasInlineChannelDirectives('# Title\n\n```mdx\n<NextChannel action="include" />\n```\n<!-- <NextChannel> -->\n')).toBe(false)
+    // CommonMark: a fence line with trailing non-whitespace text does NOT close the fence
+    expect(hasInlineChannelDirectives('# Title\n\n```python\n``` not-a-closing-fence\n# next-channel-next-line\nx = 1\n```\n')).toBe(true)
+    // Inline backticks, code fences mentioning <NextChannel>, and HTML comments must not trigger false positive
+    expect(hasInlineChannelDirectives('# Title\n\nUse `<NextChannel action="include">` in docs.\n\n```mdx\n<NextChannel action="include" />\n```\n<!-- <NextChannel> -->\n')).toBe(false)
 
     const tree = buildTree(
       'en',

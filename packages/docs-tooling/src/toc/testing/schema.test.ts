@@ -190,8 +190,14 @@ pages:
     }
   })
 
-  it('classifies shortcut, absolute, and external links accurately', () => {
+  it('classifies shortcut, trailing-hash, absolute, and external links accurately', () => {
     expect(classifyTocLink('database')).toEqual({ kind: 'shortcut', raw: 'database', pageId: 'database' })
+    expect(classifyTocLink('database#')).toEqual({
+      kind: 'shortcut',
+      raw: 'database#',
+      pageId: 'database',
+      anchor: '',
+    })
     expect(classifyTocLink('filtered-search#iterative-filtering')).toEqual({
       kind: 'shortcut',
       raw: 'filtered-search#iterative-filtering',

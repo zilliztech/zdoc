@@ -105,7 +105,9 @@ export async function runTocValidate(
       readSites.add('zh-CN')
     }
     for (const targetSite of readSites) {
-      const readResult = await readTocSite(resolvedTocRoot, targetSite)
+      const readResult = await readTocSite(resolvedTocRoot, targetSite, {
+        allowFlatFallback: options.site !== 'all' && targetSite === options.site,
+      })
       if (sites.includes(targetSite)) {
         errors.push(...readResult.errors)
       }

@@ -1251,11 +1251,16 @@ function validateTocValidateWorkflow(workflow, source, file, errors) {
   if (detectStep?.id !== 'changes' ||
       detectStep?.env?.SOURCE_SHA !== '${{ steps.identity.outputs.source_sha }}' ||
       detectStep?.env?.BASE_SHA !== '${{ steps.identity.outputs.base_sha }}' ||
+      !detectRun.includes('if [[ -f packages/docs-tooling/src/toc/adapters/detect-changes.cjs ]]; then') ||
       !detectRun.includes('node packages/docs-tooling/src/toc/adapters/detect-changes.cjs') ||
+      !detectRun.includes("'merge-base', BASE_SHA, SOURCE_SHA") ||
+      !detectRun.includes("'toc/'") ||
+      !detectRun.includes("'packages/docs-tooling/src/toc/'") ||
+      !detectRun.includes("'config/translation/ja-JP-sidebar-labels.json'") ||
       steps.indexOf(detectStep) <= steps.indexOf(headCheckout) ||
       steps.indexOf(detectStep) >= steps.indexOf(checkStep) ||
       unchangedStep?.if !== "steps.changes.outputs.changed != 'true'") {
-    fail('must detect TOC input changes via detect-changes.cjs after checkout and short-circuit unchanged PRs cleanly')
+    fail('must detect TOC input changes via detect-changes.cjs with inline fallback after checkout and short-circuit unchanged PRs cleanly')
   }
 
   const guardedNames = ['Install pnpm', 'Set up Node.js', 'Install tooling', 'Validate TOC candidate']
@@ -1265,10 +1270,17 @@ function validateTocValidateWorkflow(workflow, source, file, errors) {
 
   if (checkStep?.['continue-on-error'] === true ||
       !checkRun.includes('pnpm exec vitest run packages/docs-tooling/src/toc --pool=forks --isolate --maxWorkers=1') ||
+      !checkRun.includes('[[ -d toc/en/guides ]]') ||
+      !checkRun.includes('[[ -d toc/zh-CN/guides ]]') ||
+      !checkRun.includes('toc/ directory exists but neither toc/en/guides nor toc/zh-CN/guides was found') ||
+      !/\bcontent\/en\/guides(?:\s|\\|$)/.test(checkRun) ||
+      !/\bcontent\/en\/byoc(?:\s|\\|$)/.test(checkRun) ||
+      !/\bcontent\/zh-CN\/guides(?:\s|\\|$)/.test(checkRun) ||
+      !/\bcontent\/zh-CN\/byoc(?:\s|\\|$)/.test(checkRun) ||
       !checkRun.includes('pnpm docs-tooling toc validate') ||
       !checkRun.includes('exit "$status"') ||
       !checkRun.includes('GITHUB_STEP_SUMMARY')) {
-    fail('must fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate with summary reporting')
+    fail('must fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate over full dev content roots with summary reporting')
   }
 }
 

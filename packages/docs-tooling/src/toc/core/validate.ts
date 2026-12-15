@@ -1,4 +1,5 @@
-import { analysisMarkdown } from '../../shared-docs/core/links/anchors.ts'
+import { markdownLines } from '../../shared-docs/core/blocks.ts'
+import { maskCodeAndCommentsWithRanges, stripBlockquotePrefix } from '../../localized-docs/core/ui-tags.ts'
 import {
   compileToc,
   deriveGroupKey,
@@ -52,38 +53,25 @@ const CHANNEL_DIRECTIVE_PATTERNS = [
 
 /**
  * Pure check for whether a Markdown source body contains either block-level
- * `<NextChannel>` tags (outside code fences/comments) or fenced-code channel
- * directives (`# current-channel-*`, `# next-channel-*`, etc.).
+ * `<NextChannel>` tags (outside inline code, code fences, and HTML comments)
+ * or fenced-code channel directives (`# current-channel-*`, `# next-channel-*`, etc.).
  */
 export function hasInlineChannelDirectives(markdown: string): boolean {
   const normalized = markdown.replace(/^\uFEFF/, '').replace(/\r\n|\r/g, '\n')
-  const masked = analysisMarkdown(normalized)
+  const { masked, fenceRanges } = maskCodeAndCommentsWithRanges(normalized)
   if (/<NextChannel(?=$|[\s/>])/.test(masked)) {
     return true
   }
 
-  // Scan inside fenced code blocks for channel directives
-  const lines = normalized.split('\n')
-  const fenceRe = /^[ \t]{0,3}(?:>[ \t]*)*(`{3,}|~{3,})/
-  let fenceChar: string | null = null
-  let fenceLen = 0
-  for (const line of lines) {
-    const match = fenceRe.exec(line)
-    if (!fenceChar) {
-      if (match) {
-        fenceChar = match[1][0]
-        fenceLen = match[1].length
+  const lines = markdownLines(normalized)
+  for (const fence of fenceRanges) {
+    const bodyEnd = fence.closed ? fence.end : fence.end + 1
+    for (let i = fence.start + 1; i < bodyEnd; i += 1) {
+      const rawLine = lines[i] ?? ''
+      const codeLine = fence.bqDepth > 0 ? stripBlockquotePrefix(rawLine, fence.bqDepth).rest : rawLine
+      if (CHANNEL_DIRECTIVE_PATTERNS.some(pattern => pattern.test(codeLine))) {
+        return true
       }
-      continue
-    }
-    if (match && match[1][0] === fenceChar && match[1].length >= fenceLen) {
-      fenceChar = null
-      fenceLen = 0
-      continue
-    }
-    const strippedLine = line.replace(/^[ \t]*(?:>[ \t]*)+/, '')
-    if (CHANNEL_DIRECTIVE_PATTERNS.some(pattern => pattern.test(strippedLine))) {
-      return true
     }
   }
   return false
@@ -182,8 +170,9 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
     }
   }
 
-  // Track mounted pages, hidden target mounts, and duplicate slug occupancy
+  // Track mounted pages, hidden target mounts, ambiguous owners, and duplicate slug occupancy
   const mountedPages = new Set<string>()
+  const reportedAmbiguousPages = new Set<string>()
   const hiddenByTargetPage = new Set<string>()
   const liveByTargetPage = new Set<string>()
   const slotsByTargetPage = new Map<string, MountSlotRecord[]>()
@@ -221,6 +210,7 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
     }
 
     if (pageMeta.ambiguousOwners && pageMeta.ambiguousOwners.length > 1) {
+      reportedAmbiguousPages.add(pageId)
       errors.push(
         tocError(
           'TOC_PAGE_AMBIGUOUS_OWNER',
@@ -288,26 +278,25 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
 
       const existing = slotsByTargetPage.get(slotKey) ?? []
       const candidate: MountSlotRecord = { pageId, target, channel, hidden, file, line }
-      let hasConflict = false
+      let conflictingPrior: MountSlotRecord | undefined
       for (const prior of existing) {
         if (prior.hidden || candidate.hidden) {
-          hasConflict = true
+          conflictingPrior = prior
           break
         }
         const priorViews = viewsForChannel(prior.channel)
         const candViews = viewsForChannel(candidate.channel)
         if (priorViews.some(view => candViews.includes(view))) {
-          hasConflict = true
+          conflictingPrior = prior
           break
         }
       }
-      if (hasConflict) {
-        const prior = existing[0]
+      if (conflictingPrior) {
         const manual = targetToManual(target)
         errors.push(
           tocError(
             'TOC_DUPLICATE_SLUG',
-            `Duplicate page ownership/slug "${pageId}" for target "${target}" (${manual}) under overlapping channel "${channel}" (previously declared in ${prior.file}${prior.line ? `:${prior.line}` : ''})`,
+            `Duplicate page ownership/slug "${pageId}" for target "${target}" (${manual}) under overlapping channel "${channel}" (previously declared in ${conflictingPrior.file}${conflictingPrior.line ? `:${conflictingPrior.line}` : ''})`,
             { site, file, page: pageId },
             line,
           ),
@@ -340,6 +329,19 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
       }
 
       if (node.kind === 'group') {
+        if (node.targets !== undefined && parentExplicitTargets !== undefined) {
+          const outsideParent = node.targets.filter(target => !parentExplicitTargets.includes(target))
+          if (outsideParent.length > 0) {
+            errors.push(
+              tocError(
+                'TOC_TARGET_EXCEEDS_PAGE',
+                `Group "${node.group}" targets [${node.targets.join(', ')}] exceed enclosing targets [${parentExplicitTargets.join(', ')}]`,
+                { site, file, ...(node.key ? { key: node.key } : {}) },
+                node.line,
+              ),
+            )
+          }
+        }
         const groupKey = deriveGroupKey(parentPath, node.group, node.key)
         const groupPath = keyToCategoryPath(groupKey)
         const nextExplicitTargets = intersectTargets(parentExplicitTargets, node.targets)
@@ -360,6 +362,19 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
       }
 
       // link node
+      if (node.targets !== undefined && parentExplicitTargets !== undefined) {
+        const outsideParent = node.targets.filter(target => !parentExplicitTargets.includes(target))
+        if (outsideParent.length > 0) {
+          errors.push(
+            tocError(
+              'TOC_TARGET_EXCEEDS_PAGE',
+              `Link "${node.label}" targets [${node.targets.join(', ')}] exceed enclosing targets [${parentExplicitTargets.join(', ')}]`,
+              { site, file, ...(node.key ? { key: node.key } : {}) },
+              node.line,
+            ),
+          )
+        }
+      }
       const linkTargets = intersectTargets(parentExplicitTargets, node.targets) ?? TOC_TARGETS
       linkChecks.push({
         file,
@@ -421,6 +436,34 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
       continue
     }
 
+    let decodedAnchor: string | undefined
+    if (parsed.anchor !== undefined) {
+      if (parsed.anchor.length === 0) {
+        errors.push(
+          tocError(
+            'TOC_LINK_TARGET_UNRESOLVED',
+            `Shortcut link "${check.link}" has an empty anchor fragment "#"`,
+            { site, file: check.file, page: targetPageId },
+            check.line,
+          ),
+        )
+        continue
+      }
+      try {
+        decodedAnchor = decodeURIComponent(parsed.anchor)
+      } catch {
+        errors.push(
+          tocError(
+            'TOC_LINK_TARGET_UNRESOLVED',
+            `Shortcut link "${check.link}" has a malformed percent-encoded anchor "#${parsed.anchor}"`,
+            { site, file: check.file, page: targetPageId },
+            check.line,
+          ),
+        )
+        continue
+      }
+    }
+
     const pageMeta = inventory.pages.get(targetPageId)
     for (const target of check.targets) {
       const manual = targetToManual(target)
@@ -453,13 +496,18 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
         continue
       }
 
-      if (parsed.anchor !== undefined) {
+      if (parsed.anchor !== undefined && decodedAnchor !== undefined) {
         const anchors = pageMeta?.anchorsByManual?.get(manual) ?? routeEntry?.anchors
-        if (anchors !== undefined && anchors !== null && !anchors.has(parsed.anchor)) {
+        if (
+          anchors !== undefined &&
+          anchors !== null &&
+          !anchors.has(decodedAnchor) &&
+          !anchors.has(parsed.anchor)
+        ) {
           errors.push(
             tocError(
               'TOC_LINK_TARGET_UNRESOLVED',
-              `Shortcut link "${check.link}" anchor "#${parsed.anchor}" does not exist in page "${targetPageId}" for target "${target}" (${manual})`,
+              `Shortcut link "${check.link}" anchor "#${decodedAnchor}" does not exist in page "${targetPageId}" for target "${target}" (${manual})`,
               { site, file: check.file, page: targetPageId },
               check.line,
             ),
@@ -469,10 +517,27 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
     }
   }
 
+  // 2b. TOC_PAGE_AMBIGUOUS_OWNER: catch ambiguous owners even on unlisted/unmounted inventory pages
+  const sortedInventoryIds = [...inventory.pages.keys()].sort((a, b) => a.localeCompare(b, 'en'))
+  for (const pageId of sortedInventoryIds) {
+    if (reportedAmbiguousPages.has(pageId)) continue
+    const pageMeta = inventory.pages.get(pageId)!
+    if (pageMeta.ambiguousOwners && pageMeta.ambiguousOwners.length > 1) {
+      reportedAmbiguousPages.add(pageId)
+      errors.push(
+        tocError(
+          'TOC_PAGE_AMBIGUOUS_OWNER',
+          `Page "${pageId}" exists in multiple source trees (${pageMeta.ambiguousOwners.join(', ')})`,
+          { site, file: 'index.yaml', page: pageId },
+          1,
+        ),
+      )
+    }
+  }
+
   // 3. TOC_ORPHAN_PAGE: Git-authored pages must be mounted in toc/ unless `unlisted: true`
   if (checkOrphans) {
-    const sortedPageIds = [...inventory.pages.keys()].sort((a, b) => a.localeCompare(b, 'en'))
-    for (const pageId of sortedPageIds) {
+    for (const pageId of sortedInventoryIds) {
       const pageMeta = inventory.pages.get(pageId)!
       if (pageMeta.owner === 'dev-fallback') continue
       if (pageMeta.unlisted) continue

@@ -1,9 +1,9 @@
 import { existsSync } from 'node:fs'
-import { lstat, readFile } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
-import vm from 'node:vm'
+import { lstat, readFile, realpath } from 'node:fs/promises'
+import { join, relative, resolve, sep } from 'node:path'
 import type { LegacyOverrideData } from '../core/export-feishu.ts'
 import type { SidebarItem, TocSite } from '../core/types.ts'
+import { assertNoSymlinkedComponents, withinPath } from './fs-reader.ts'
 
 export interface DevSnapshotRecord {
   slug?: string
@@ -25,48 +25,149 @@ export interface DevSidebarBundle {
   legacyOverrides?: LegacyOverrideData
 }
 
-async function readRegularFileSafe(filePath: string): Promise<string> {
-  const stat = await lstat(filePath)
-  if (stat.isSymbolicLink()) {
-    throw new Error(`Symbolic link is forbidden: ${filePath}`)
+async function resolveSafeRootDir(rootPath: string, label: string): Promise<string> {
+  const resolved = resolve(rootPath)
+  const state = await assertNoSymlinkedComponents(resolved, label)
+  if (state === 'absent') {
+    throw new Error(`${label} does not exist: ${resolved}`)
   }
-  if (!stat.isFile()) {
-    throw new Error(`Expected regular file: ${filePath}`)
+  const stat = await lstat(resolved)
+  if (!stat.isDirectory()) {
+    throw new Error(`${label} must be a directory: ${resolved}`)
   }
-  return readFile(filePath, 'utf8')
+  return realpath(resolved)
 }
 
-export async function loadSidebarJsFile(filePath: string): Promise<SidebarItem[]> {
-  const code = await readRegularFileSafe(filePath)
-  const moduleObj: { exports: unknown } = { exports: {} }
-  const sandbox = {
-    module: moduleObj,
-    exports: moduleObj.exports,
+async function readRegularFileContained(
+  filePath: string,
+  allowedRealRoot?: string,
+): Promise<string> {
+  const resolved = resolve(filePath)
+  if (allowedRealRoot !== undefined) {
+    const rel = relative(allowedRealRoot, resolved)
+    if (!withinPath(allowedRealRoot, resolved) || rel === '' || rel.includes('\0')) {
+      throw new Error(`Path escapes allowed root: ${resolved}`)
+    }
+    let current = allowedRealRoot
+    for (const segment of rel.split(sep)) {
+      current = join(current, segment)
+      const segStat = await lstat(current)
+      if (segStat.isSymbolicLink()) {
+        throw new Error(`Symbolic link is forbidden: ${current}`)
+      }
+      if (current !== resolved && !segStat.isDirectory()) {
+        throw new Error(`Expected directory component: ${current}`)
+      }
+    }
+  } else {
+    const state = await assertNoSymlinkedComponents(resolved, 'Sidebar file')
+    if (state === 'absent') {
+      throw new Error(`File does not exist: ${resolved}`)
+    }
   }
-  vm.runInNewContext(code, sandbox, { filename: filePath, timeout: 5000 })
-  const exported = (moduleObj.exports as { default?: unknown })?.default ?? moduleObj.exports
-  if (!Array.isArray(exported)) {
-    throw new Error(`Sidebar file did not export an array: ${filePath}`)
+
+  const stat = await lstat(resolved)
+  if (stat.isSymbolicLink()) {
+    throw new Error(`Symbolic link is forbidden: ${resolved}`)
   }
-  return exported as SidebarItem[]
+  if (!stat.isFile()) {
+    throw new Error(`Expected regular file: ${resolved}`)
+  }
+
+  const realFile = await realpath(resolved)
+  if (allowedRealRoot !== undefined && !withinPath(allowedRealRoot, realFile)) {
+    throw new Error(`Resolved file escapes allowed root: ${resolved}`)
+  }
+
+  return readFile(realFile, 'utf8')
+}
+
+/**
+ * Parse a generated Docusaurus `.sidebar.js` file strictly as static JSON data
+ * without executing arbitrary JavaScript.
+ */
+export function parseSidebarJsModuleText(raw: string, filePath: string): SidebarItem[] {
+  const stripped = raw
+    .replace(/^\uFEFF/, '')
+    .replace(/^\s*(?:(?:'use strict'|"use strict");?\s*)*/i, '')
+    .replace(/^\s*(?:module\.exports\s*=\s*|export\s+default\s+)/, '')
+    .replace(/;\s*$/, '')
+    .trim()
+
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(stripped)
+  } catch (error) {
+    throw new Error(
+      `Sidebar file must contain static JSON payload (${filePath}): ${error instanceof Error ? error.message : String(error)}`,
+    )
+  }
+
+  if (!Array.isArray(parsed)) {
+    throw new Error(`Sidebar file did not export a JSON array: ${filePath}`)
+  }
+  return parsed as SidebarItem[]
+}
+
+export async function loadSidebarJsFile(
+  filePath: string,
+  allowedRealRoot?: string,
+): Promise<SidebarItem[]> {
+  const code = await readRegularFileContained(filePath, allowedRealRoot)
+  return parseSidebarJsModuleText(code, filePath)
 }
 
 export async function loadDevSnapshotRecords(
   devRoot: string,
   site: TocSite,
 ): Promise<DevSnapshotRecord[]> {
+  const realDevRoot = await resolveSafeRootDir(devRoot, 'devRoot')
   const fileName =
     site === 'zh-CN' ? 'guides-zh-CN-uat-last-success.json' : 'guides-uat-last-success.json'
-  const filePath = join(resolve(devRoot), 'packages/docs-tooling/src/lark/meta/snapshots', fileName)
+  const filePath = join(realDevRoot, 'packages/docs-tooling/src/lark/meta/snapshots', fileName)
   if (!existsSync(filePath)) return []
-  const raw = await readRegularFileSafe(filePath)
+  const raw = await readRegularFileContained(filePath, realDevRoot)
   const parsed = JSON.parse(raw) as { records?: unknown }
   if (!parsed || !Array.isArray(parsed.records)) return []
   return parsed.records as DevSnapshotRecord[]
 }
 
+interface LegacyOverrideCategoryEntry {
+  icon?: unknown
+  collapsed?: unknown
+  customProps?: {
+    icon?: unknown
+  }
+}
+
+interface LegacyOverridesFileShape {
+  overrideCategories?: Record<string, LegacyOverrideCategoryEntry>
+  items?: Record<string, LegacyOverrideCategoryEntry>
+}
+
+function collectLegacyCategoryOverrides(
+  parsed: LegacyOverridesFileShape | null | undefined,
+  categoryIcons: Record<string, string>,
+  categoryCollapsed: Record<string, boolean>,
+): void {
+  const tables = [parsed?.overrideCategories, parsed?.items]
+  for (const table of tables) {
+    if (!table || typeof table !== 'object' || Array.isArray(table)) continue
+    for (const [key, entry] of Object.entries(table)) {
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue
+      const icon = entry.customProps?.icon ?? entry.icon
+      if (typeof icon === 'string' && icon.trim() && categoryIcons[key] === undefined) {
+        categoryIcons[key] = icon
+      }
+      if (typeof entry.collapsed === 'boolean' && categoryCollapsed[key] === undefined) {
+        categoryCollapsed[key] = entry.collapsed
+      }
+    }
+  }
+}
+
 async function loadOptionalLegacyOverrides(
-  devRoot: string,
+  realDevRoot: string,
   repositoryRoot: string | undefined,
   site: TocSite,
 ): Promise<LegacyOverrideData | undefined> {
@@ -75,37 +176,32 @@ async function loadOptionalLegacyOverrides(
   const categoryIcons: Record<string, string> = {}
   const categoryCollapsed: Record<string, boolean> = {}
 
-  const candidates = [devRoot, ...(repositoryRoot ? [repositoryRoot] : [])]
-  for (const base of candidates) {
-    const labelsPath = join(resolve(base), 'packages/docs-tooling/src/lark/meta/sidebarLables.json')
-    if (existsSync(labelsPath)) {
-      try {
-        const parsed = JSON.parse(await readRegularFileSafe(labelsPath)) as Record<string, unknown>
-        for (const [k, v] of Object.entries(parsed)) {
-          if (typeof v === 'string') sidebarLabels[k] = v
-        }
-        break
-      } catch {
-        // ignore unreadable legacy file
-      }
+  const realRoots: string[] = [realDevRoot]
+  if (repositoryRoot) {
+    try {
+      realRoots.push(await resolveSafeRootDir(repositoryRoot, 'repositoryRoot'))
+    } catch {
+      // ignore invalid optional repositoryRoot
     }
   }
 
-  for (const base of candidates) {
-    const overridesPath = join(resolve(base), 'sidebar-overrides/en/guides.json')
-    if (existsSync(overridesPath)) {
-      try {
-        const parsed = JSON.parse(await readRegularFileSafe(overridesPath)) as {
-          items?: Record<string, { icon?: string; collapsed?: boolean }>
-        }
-        for (const [k, v] of Object.entries(parsed?.items ?? {})) {
-          if (typeof v?.icon === 'string' && v.icon) categoryIcons[k] = v.icon
-          if (typeof v?.collapsed === 'boolean') categoryCollapsed[k] = v.collapsed
-        }
-        break
-      } catch {
-        // ignore unreadable legacy file
-      }
+  for (const base of realRoots) {
+    const labelsPath = join(base, 'packages/docs-tooling/src/lark/meta/sidebarLables.json')
+    if (!existsSync(labelsPath)) continue
+    const parsed = JSON.parse(await readRegularFileContained(labelsPath, base)) as Record<string, unknown>
+    for (const [k, v] of Object.entries(parsed)) {
+      if (typeof v === 'string') sidebarLabels[k] = v
+    }
+    break
+  }
+
+  for (const overrideRelPath of ['sidebar-overrides/en/guides.json', 'sidebar-overrides/en/guides-byoc.json']) {
+    for (const base of realRoots) {
+      const overridesPath = join(base, overrideRelPath)
+      if (!existsSync(overridesPath)) continue
+      const parsed = JSON.parse(await readRegularFileContained(overridesPath, base)) as LegacyOverridesFileShape
+      collectLegacyCategoryOverrides(parsed, categoryIcons, categoryCollapsed)
+      break
     }
   }
 
@@ -118,8 +214,8 @@ export async function readDevSidebarBundle(options: {
   repositoryRoot?: string
   includeLegacyOverrides?: boolean
 }): Promise<DevSidebarBundle> {
-  const resolvedDevRoot = resolve(options.devRoot)
-  const sidebarDir = join(resolvedDevRoot, 'generated', options.site, 'sidebars')
+  const realDevRoot = await resolveSafeRootDir(options.devRoot, 'devRoot')
+  const sidebarDir = join(realDevRoot, 'generated', options.site, 'sidebars')
   const guidesPath = join(sidebarDir, 'guides.sidebar.js')
   const byocPath = join(sidebarDir, 'guides-byoc.sidebar.js')
 
@@ -130,20 +226,20 @@ export async function readDevSidebarBundle(options: {
     throw new Error(`Missing guides-byoc sidebar in --dev-root: ${byocPath}`)
   }
 
-  const guidesSidebar = await loadSidebarJsFile(guidesPath)
-  const guidesByocSidebar = await loadSidebarJsFile(byocPath)
+  const guidesSidebar = await loadSidebarJsFile(guidesPath, realDevRoot)
+  const guidesByocSidebar = await loadSidebarJsFile(byocPath, realDevRoot)
 
   let toolsSidebar: SidebarItem[] | undefined
   if (options.site === 'zh-CN') {
     const toolsPath = join(sidebarDir, 'tools.sidebar.js')
     if (existsSync(toolsPath)) {
-      toolsSidebar = await loadSidebarJsFile(toolsPath)
+      toolsSidebar = await loadSidebarJsFile(toolsPath, realDevRoot)
     }
   }
 
-  const snapshotRecords = await loadDevSnapshotRecords(resolvedDevRoot, options.site)
+  const snapshotRecords = await loadDevSnapshotRecords(realDevRoot, options.site)
   const legacyOverrides = options.includeLegacyOverrides
-    ? await loadOptionalLegacyOverrides(resolvedDevRoot, options.repositoryRoot, options.site)
+    ? await loadOptionalLegacyOverrides(realDevRoot, options.repositoryRoot, options.site)
     : undefined
 
   return {

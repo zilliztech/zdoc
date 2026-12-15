@@ -64,11 +64,17 @@ export async function validateOutputDirectoryState(outPath: string): Promise<'ab
   return 'empty'
 }
 
-export function resolveTocSiteDir(tocRoot: string, site: TocSite): string {
+export function resolveTocSiteDir(
+  tocRoot: string,
+  site: TocSite,
+  options: { allowFlatFallback?: boolean } = {},
+): string {
   const resolved = resolve(tocRoot)
   const nested = join(resolved, site, 'guides')
   if (existsSync(join(nested, 'index.yaml'))) return nested
-  if (existsSync(join(resolved, 'index.yaml'))) return resolved
+  if (options.allowFlatFallback !== false && existsSync(join(resolved, 'index.yaml'))) {
+    return resolved
+  }
   return nested
 }
 
@@ -78,8 +84,12 @@ export interface ReadTocSiteResult {
   errors: TocDiagnostic[]
 }
 
-export async function readTocSite(tocRoot: string, site: TocSite): Promise<ReadTocSiteResult> {
-  const dir = resolveTocSiteDir(tocRoot, site)
+export async function readTocSite(
+  tocRoot: string,
+  site: TocSite,
+  options: { allowFlatFallback?: boolean } = {},
+): Promise<ReadTocSiteResult> {
+  const dir = resolveTocSiteDir(tocRoot, site, options)
   const errors: TocDiagnostic[] = []
 
   let dirStat

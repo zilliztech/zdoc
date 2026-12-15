@@ -851,6 +851,6 @@ export function classifyTocLink(link: string): ParsedTocLink {
     kind: 'shortcut',
     raw: link,
     pageId,
-    ...(anchor.length > 0 ? { anchor } : {}),
+    anchor,
   }
 }

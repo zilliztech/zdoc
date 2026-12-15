@@ -596,10 +596,16 @@ export function exportFeishuToToc(input: ExportFeishuInput): ExportFeishuResult 
           )
           const icon =
             saasItem.customProps?.icon ??
-            (includeLegacyOverrides && saasItem.key ? legacyOverrides?.categoryIcons?.[saasItem.key] : undefined)
+            (includeLegacyOverrides
+              ? legacyOverrides?.categoryIcons?.[saasItem.label] ??
+                (saasItem.key ? legacyOverrides?.categoryIcons?.[saasItem.key] : undefined)
+              : undefined)
           const collapsed =
             saasItem.collapsed ??
-            (includeLegacyOverrides && saasItem.key ? legacyOverrides?.categoryCollapsed?.[saasItem.key] : undefined)
+            (includeLegacyOverrides
+              ? legacyOverrides?.categoryCollapsed?.[saasItem.label] ??
+                (saasItem.key ? legacyOverrides?.categoryCollapsed?.[saasItem.key] : undefined)
+              : undefined)
           const groupNode: TocGroupNode = {
             kind: 'group',
             group: saasItem.label,
@@ -661,10 +667,16 @@ export function exportFeishuToToc(input: ExportFeishuInput): ExportFeishuResult 
         )
         const icon =
           item.customProps?.icon ??
-          (includeLegacyOverrides && item.key ? legacyOverrides?.categoryIcons?.[item.key] : undefined)
+          (includeLegacyOverrides
+            ? legacyOverrides?.categoryIcons?.[item.label] ??
+              (item.key ? legacyOverrides?.categoryIcons?.[item.key] : undefined)
+            : undefined)
         const collapsed =
           item.collapsed ??
-          (includeLegacyOverrides && item.key ? legacyOverrides?.categoryCollapsed?.[item.key] : undefined)
+          (includeLegacyOverrides
+            ? legacyOverrides?.categoryCollapsed?.[item.label] ??
+              (item.key ? legacyOverrides?.categoryCollapsed?.[item.key] : undefined)
+            : undefined)
         const groupNode: TocGroupNode = {
           kind: 'group',
           group: item.label,
@@ -709,10 +721,16 @@ export function exportFeishuToToc(input: ExportFeishuInput): ExportFeishuResult 
 
     const icon =
       primary.customProps?.icon ??
-      (includeLegacyOverrides && primary.key ? legacyOverrides?.categoryIcons?.[primary.key] : undefined)
+      (includeLegacyOverrides
+        ? legacyOverrides?.categoryIcons?.[primary.label] ??
+          (primary.key ? legacyOverrides?.categoryIcons?.[primary.key] : undefined)
+        : undefined)
     const collapsed =
       primary.collapsed ??
-      (includeLegacyOverrides && primary.key ? legacyOverrides?.categoryCollapsed?.[primary.key] : undefined)
+      (includeLegacyOverrides
+        ? legacyOverrides?.categoryCollapsed?.[primary.label] ??
+          (primary.key ? legacyOverrides?.categoryCollapsed?.[primary.key] : undefined)
+        : undefined)
 
     const sectionEntry: TocIndexSection = {
       group: primary.label,

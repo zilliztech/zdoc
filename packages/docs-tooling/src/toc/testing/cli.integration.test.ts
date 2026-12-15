@@ -5,7 +5,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { loadSidebarJsFile } from '../adapters/dev-sidebar-reader.ts'
+import { loadSidebarJsFile, parseSidebarJsModuleText, readDevSidebarBundle } from '../adapters/dev-sidebar-reader.ts'
 import { parseTocBuildArgs, runTocBuild } from '../commands/build.ts'
 import { parseTocExportFeishuArgs, runTocExportFeishu } from '../commands/export-feishu.ts'
 import { parseTocValidateArgs, runTocValidate } from '../commands/validate.ts'
@@ -271,5 +271,186 @@ describe('toc CLI commands and detect-changes integration', () => {
     const res2 = detectTocChanges({ SOURCE_SHA: tocSha, BASE_SHA: baseSha, GITHUB_OUTPUT: githubOut2 }, repo)
     expect(res2).toEqual({ changed: true, changedCount: 1, changedPaths: ['toc/en/guides/index.yaml'] })
     expect(readFileSync(githubOut2, 'utf8')).toContain('changed=true\n')
+  })
+
+  it('rejects executable JS in .sidebar.js files and rejects symlinked intermediate directories in devRoot', async () => {
+    expect(() =>
+      parseSidebarJsModuleText("module.exports = (() => { throw new Error('executed'); })()", 'evil.sidebar.js'),
+    ).toThrow(/static JSON payload/)
+    expect(() =>
+      parseSidebarJsModuleText("const fs = require('node:fs'); module.exports = []", 'evil2.sidebar.js'),
+    ).toThrow(/static JSON payload/)
+
+    // Valid strict JSON with 'use strict' banner parses cleanly
+    expect(
+      parseSidebarJsModuleText("'use strict'\n\nmodule.exports = [\n  {\"type\":\"doc\",\"id\":\"a\",\"label\":\"A\"}\n];\n", 'ok.sidebar.js'),
+    ).toEqual([{ type: 'doc', id: 'a', label: 'A' }])
+
+    // Symlinked intermediate directory inside devRoot must be rejected
+    const workspace = makeTempDir('toc-dev-symlink-')
+    const devRoot = join(workspace, 'dev')
+    const outside = join(workspace, 'outside')
+    mkdirSync(join(devRoot, 'generated/en'), { recursive: true })
+    mkdirSync(outside, { recursive: true })
+    writeFileSync(join(outside, 'guides.sidebar.js'), 'module.exports = []\n')
+    writeFileSync(join(outside, 'guides-byoc.sidebar.js'), 'module.exports = []\n')
+    symlinkSync(outside, join(devRoot, 'generated/en/sidebars'))
+
+    await expect(readDevSidebarBundle({ devRoot, site: 'en' })).rejects.toThrow(/Symbolic link is forbidden/)
+  })
+
+  it('applies real overrideCategories from guides.json and guides-byoc.json plus sidebarLables.json when --include-legacy-overrides is passed', async () => {
+    const workspace = makeTempDir('toc-legacy-overrides-')
+    const devRoot = join(workspace, 'dev')
+    const repoRoot = join(workspace, 'repo')
+    const tocOut = join(workspace, 'toc-out')
+
+    mkdirSync(join(devRoot, 'generated/en/sidebars'), { recursive: true })
+    mkdirSync(join(devRoot, 'sidebar-overrides/en'), { recursive: true })
+    mkdirSync(join(devRoot, 'packages/docs-tooling/src/lark/meta'), { recursive: true })
+    mkdirSync(join(repoRoot, 'cloud-docs/guides/pages/byoc-intro'), { recursive: true })
+    mkdirSync(join(repoRoot, 'cloud-docs/guides/pages/quick-start'), { recursive: true })
+
+    writeFileSync(
+      join(repoRoot, 'cloud-docs/guides/pages/byoc-intro/page.yaml'),
+      'schema_version: 1\npublish:\n  - manual: guides-byoc\n    path: tutorials/deployment/byoc-intro\n',
+    )
+    writeFileSync(join(repoRoot, 'cloud-docs/guides/pages/byoc-intro/source.md'), '# BYOC Overview\n')
+    writeFileSync(
+      join(repoRoot, 'cloud-docs/guides/pages/quick-start/page.yaml'),
+      'schema_version: 1\npublish:\n  - manual: guides\n    path: tutorials/get-started/quickstarts/quick-start\n  - manual: guides-byoc\n    path: tutorials/get-started/quickstarts/quick-start\n',
+    )
+    writeFileSync(join(repoRoot, 'cloud-docs/guides/pages/quick-start/source.md'), '# Quickstart\n')
+
+    writeFileSync(
+      join(devRoot, 'sidebar-overrides/en/guides.json'),
+      JSON.stringify({
+        overrideCategories: {
+          Quickstarts: { customProps: { icon: 'quickstarts' }, collapsed: true },
+        },
+      }),
+    )
+    writeFileSync(
+      join(devRoot, 'sidebar-overrides/en/guides-byoc.json'),
+      JSON.stringify({
+        overrideCategories: {
+          Deployment: { customProps: { icon: 'deploy-byoc' }, collapsed: true },
+        },
+      }),
+    )
+    writeFileSync(
+      join(devRoot, 'packages/docs-tooling/src/lark/meta/sidebarLables.json'),
+      JSON.stringify({
+        'quick-start': 'Legacy Quickstart Label',
+      }),
+    )
+
+    writeFileSync(
+      join(devRoot, 'generated/en/sidebars/guides.sidebar.js'),
+      `module.exports = ${JSON.stringify([
+        {
+          type: 'category',
+          label: 'Get Started',
+          key: 'category:tutorials/get-started',
+          items: [
+            {
+              type: 'category',
+              label: 'Quickstarts',
+              key: 'category:tutorials/get-started/quickstarts',
+              items: [
+                {
+                  type: 'doc',
+                  id: 'tutorials/get-started/quickstarts/quick-start',
+                  label: 'Quickstart',
+                  key: 'doc:tutorials/get-started/quickstarts/quick-start',
+                },
+              ],
+            },
+          ],
+        },
+      ])};\n`,
+    )
+    writeFileSync(
+      join(devRoot, 'generated/en/sidebars/guides-byoc.sidebar.js'),
+      `module.exports = ${JSON.stringify([
+        {
+          type: 'category',
+          label: 'Deployment',
+          key: 'category:tutorials/deployment',
+          items: [
+            {
+              type: 'doc',
+              id: 'tutorials/deployment/byoc-intro',
+              label: 'BYOC Overview',
+              key: 'doc:tutorials/deployment/byoc-intro',
+            },
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Get Started',
+          key: 'category:tutorials/get-started',
+          items: [
+            {
+              type: 'category',
+              label: 'Quickstarts',
+              key: 'category:tutorials/get-started/quickstarts',
+              items: [
+                {
+                  type: 'doc',
+                  id: 'tutorials/get-started/quickstarts/quick-start',
+                  label: 'Quickstart',
+                  key: 'doc:tutorials/get-started/quickstarts/quick-start',
+                },
+              ],
+            },
+          ],
+        },
+      ])};\n`,
+    )
+
+    const exitCode = await runTocExportFeishu(
+      parseTocExportFeishuArgs([
+        '--site',
+        'en',
+        '--dev-root',
+        devRoot,
+        '--out',
+        tocOut,
+        '--repository-root',
+        repoRoot,
+        '--include-legacy-overrides',
+      ]),
+      () => {},
+      () => {},
+    )
+    expect(exitCode).toBe(0)
+    const indexYaml = readFileSync(join(tocOut, 'index.yaml'), 'utf8')
+    const getStartedYaml = readFileSync(join(tocOut, 'get-started.yaml'), 'utf8')
+    expect(indexYaml).toContain('icon: deploy-byoc')
+    expect(indexYaml).toContain('collapsed: true')
+    expect(getStartedYaml).toContain('icon: quickstarts')
+    expect(getStartedYaml).toContain('collapsed: true')
+    expect(getStartedYaml).toContain('Legacy Quickstart Label')
+  })
+
+  it('refuses flat <tocRoot>/index.yaml fallback when --site all is requested', async () => {
+    const workspace = makeTempDir('toc-flat-all-')
+    const flatRoot = join(workspace, 'flat-toc')
+    mkdirSync(flatRoot, { recursive: true })
+    writeFileSync(join(flatRoot, 'index.yaml'), 'sections:\n  - { group: Get Started, file: get-started.yaml }\n')
+    writeFileSync(join(flatRoot, 'get-started.yaml'), 'pages: []\n')
+
+    let stdout = ''
+    const code = await runTocValidate(
+      parseTocValidateArgs(['--site', 'all', '--toc-root', flatRoot, '--repository-root', workspace, '--json']),
+      text => {
+        stdout += text
+      },
+    )
+    expect(code).toBe(1)
+    const report = JSON.parse(stdout)
+    expect(report.ok).toBe(false)
+    expect(report.errors.filter((e: { code: string }) => e.code === 'TOC_INDEX_FILE_MISMATCH')).toHaveLength(2)
   })
 })
