@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:26:54.881Z",
+  "generated_at": "2026-12-15T18:37:18.054Z",
   "manual": "guides",
   "target": null,
   "source_dir": "./packages/docs-tooling/src/lark/meta/sources/guides",
@@ -52,7 +52,7 @@
                 "page": "access-control-overview",
                 "page_url": "tutorials/management/access-control/access-control-overview",
                 "record": "generated/en/manifests/cloud-pages/guides/access-control-overview.json",
-                "inputs_sha256": "35d40eb1d15791494784c8b9f21215b048526f50adf29c96e33ca5161d1f26a0",
+                "inputs_sha256": "d325ee47321d886b8250b9daae2700d30a402b29a918d09e1d9d03cdd4f1ec1e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -90,7 +90,7 @@
                 "page": "zilliz-access-control-prompts",
                 "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts",
                 "record": "generated/en/manifests/cloud-pages/guides/zilliz-access-control-prompts.json",
-                "inputs_sha256": "8415c88b2ff8d7d26cf6b9403fabd3a5537a8585947c35a15de9fc44481067f7",
+                "inputs_sha256": "5bea13c44b05e6160aacb49a54e455b70b3acf4bdc30e2638bb3df1af73efce9",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -156,7 +156,7 @@
                 "page": "access-control-overview",
                 "page_url": "tutorials/management/access-control/access-control-overview",
                 "record": "generated/en/manifests/cloud-pages/guides/access-control-overview.json",
-                "inputs_sha256": "35d40eb1d15791494784c8b9f21215b048526f50adf29c96e33ca5161d1f26a0",
+                "inputs_sha256": "d325ee47321d886b8250b9daae2700d30a402b29a918d09e1d9d03cdd4f1ec1e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -194,7 +194,7 @@
                 "page": "zilliz-access-control-prompts",
                 "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts",
                 "record": "generated/en/manifests/cloud-pages/guides/zilliz-access-control-prompts.json",
-                "inputs_sha256": "8415c88b2ff8d7d26cf6b9403fabd3a5537a8585947c35a15de9fc44481067f7",
+                "inputs_sha256": "5bea13c44b05e6160aacb49a54e455b70b3acf4bdc30e2638bb3df1af73efce9",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -260,7 +260,7 @@
                 "page": "count-entities",
                 "page_url": "tutorials/development/insert-and-delete/count-entities",
                 "record": "generated/en/manifests/cloud-pages/guides/count-entities.json",
-                "inputs_sha256": "aca6106fb71cd06c3bed56dda65d4eda04019b1b0bbe107e7b44b28da621d5c9",
+                "inputs_sha256": "d98ad33c88ca5d8424c5c304ca3a9b24746890c3862fe99bac5b0efef8773f6b",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -298,7 +298,7 @@
                 "page": "register-with-zilliz-cloud",
                 "page_url": "tutorials/get-started/register-with-zilliz-cloud",
                 "record": "generated/en/manifests/cloud-pages/guides/register-with-zilliz-cloud.json",
-                "inputs_sha256": "b803d9b5ffec4a5d65bed66831b62c8742a776f3c9bfa28a8aaba8cf61491269",
+                "inputs_sha256": "e58798f71c4d5f8c753596c4b1b59ea24472d4488652903256e971836c4e669f",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -336,7 +336,7 @@
                 "page": "manage-service-accounts",
                 "page_url": "tutorials/management/access-control/manage-service-accounts",
                 "record": "generated/en/manifests/cloud-pages/guides/manage-service-accounts.json",
-                "inputs_sha256": "65cb0282c51f4b37570298d62bfe89614dc4fc5176fd6d5cd5c668d7823f62a9",
+                "inputs_sha256": "9d8b526e742280fb26bb3553bb181ad2504bc7f259476d5abb23b71cbd8a9b17",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -405,7 +405,7 @@
                 "page": "audit-logs",
                 "page_url": "tutorials/management/auditing/audit-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
-                "inputs_sha256": "2444be20926278dc33c8c2b8b493569d821441ceb2418144786ddaad63ec2c1c",
+                "inputs_sha256": "d4342cd440af29fcfafd622cb964e7d209dec6fa91bb37908e24f45ddb9053be",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -443,7 +443,7 @@
                 "page": "audit-logs-ref",
                 "page_url": "tutorials/management/auditing/audit-logs-ref",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
-                "inputs_sha256": "9e38b24d9543c7ad3707428bbcfabb0b1dc674da3eaef6fac03215cff8ea1b04",
+                "inputs_sha256": "2113d341d6c395ba43cf510e55da2f864dac1c46d233b77e83beee6eddb02dd2",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -481,7 +481,7 @@
                 "page": "audit-log-cost",
                 "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
-                "inputs_sha256": "3ad4b2790f47cb39f70d15213ab457d8a136cbeb8cc0357440e6cd4e5a18422c",
+                "inputs_sha256": "860e82e20fe1324ae24597a848b8d415bc123550a60a309d2b882f0713d9578e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -515,7 +515,7 @@
                 "page": "view-activities",
                 "page_url": "tutorials/management/auditing/view-activities",
                 "record": "generated/en/manifests/cloud-pages/guides/view-activities.json",
-                "inputs_sha256": "974b2bd0b50a4ff0096bd4bc599b7b312e6aca8b336079c28c7e11811c80e328",
+                "inputs_sha256": "34db4b631703f06261fd105ab549fab6b1476c49d39ce9fa509c4c61ebc1134e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -575,7 +575,7 @@
                 "page": "audit-logs-ref",
                 "page_url": "tutorials/management/auditing/audit-logs-ref",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
-                "inputs_sha256": "9e38b24d9543c7ad3707428bbcfabb0b1dc674da3eaef6fac03215cff8ea1b04",
+                "inputs_sha256": "2113d341d6c395ba43cf510e55da2f864dac1c46d233b77e83beee6eddb02dd2",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -613,7 +613,7 @@
                 "page": "audit-logs",
                 "page_url": "tutorials/management/auditing/audit-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
-                "inputs_sha256": "2444be20926278dc33c8c2b8b493569d821441ceb2418144786ddaad63ec2c1c",
+                "inputs_sha256": "d4342cd440af29fcfafd622cb964e7d209dec6fa91bb37908e24f45ddb9053be",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -651,7 +651,7 @@
                 "page": "audit-log-cost",
                 "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
-                "inputs_sha256": "3ad4b2790f47cb39f70d15213ab457d8a136cbeb8cc0357440e6cd4e5a18422c",
+                "inputs_sha256": "860e82e20fe1324ae24597a848b8d415bc123550a60a309d2b882f0713d9578e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -685,7 +685,7 @@
                 "page": "access-log-reference",
                 "page_url": "tutorials/management/access-logs/access-log-reference",
                 "record": "generated/en/manifests/cloud-pages/guides/access-log-reference.json",
-                "inputs_sha256": "94e51b803b2b84e820686146cf81c3b83c2100ab7399d425685e52eb7ec1a032",
+                "inputs_sha256": "d92e408cc3c6273b0ef6b0fe8e8499d9b5f108e19920b632aa7c8c5398cef31f",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -723,7 +723,7 @@
                 "page": "slow-log-reference",
                 "page_url": "tutorials/management/slow-logs/slow-log-reference",
                 "record": "generated/en/manifests/cloud-pages/guides/slow-log-reference.json",
-                "inputs_sha256": "a696b293267ff95bc14b9f66228020a33e300ee0df9663a84e0a6f9b22c77707",
+                "inputs_sha256": "fe4cc8cccb77e1944cc3a222c1271135eef79a0cd036053f6ca30b5af43ec6af",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -792,7 +792,7 @@
                 "page": "audit-logs",
                 "page_url": "tutorials/management/auditing/audit-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
-                "inputs_sha256": "2444be20926278dc33c8c2b8b493569d821441ceb2418144786ddaad63ec2c1c",
+                "inputs_sha256": "d4342cd440af29fcfafd622cb964e7d209dec6fa91bb37908e24f45ddb9053be",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -830,7 +830,7 @@
                 "page": "audit-logs-ref",
                 "page_url": "tutorials/management/auditing/audit-logs-ref",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
-                "inputs_sha256": "9e38b24d9543c7ad3707428bbcfabb0b1dc674da3eaef6fac03215cff8ea1b04",
+                "inputs_sha256": "2113d341d6c395ba43cf510e55da2f864dac1c46d233b77e83beee6eddb02dd2",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -868,7 +868,7 @@
                 "page": "audit-log-cost",
                 "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
-                "inputs_sha256": "3ad4b2790f47cb39f70d15213ab457d8a136cbeb8cc0357440e6cd4e5a18422c",
+                "inputs_sha256": "860e82e20fe1324ae24597a848b8d415bc123550a60a309d2b882f0713d9578e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -902,7 +902,7 @@
                 "page": "view-activities",
                 "page_url": "tutorials/management/auditing/view-activities",
                 "record": "generated/en/manifests/cloud-pages/guides/view-activities.json",
-                "inputs_sha256": "974b2bd0b50a4ff0096bd4bc599b7b312e6aca8b336079c28c7e11811c80e328",
+                "inputs_sha256": "34db4b631703f06261fd105ab549fab6b1476c49d39ce9fa509c4c61ebc1134e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -971,7 +971,7 @@
                 "page": "audit-logs",
                 "page_url": "tutorials/management/auditing/audit-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
-                "inputs_sha256": "2444be20926278dc33c8c2b8b493569d821441ceb2418144786ddaad63ec2c1c",
+                "inputs_sha256": "d4342cd440af29fcfafd622cb964e7d209dec6fa91bb37908e24f45ddb9053be",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1009,7 +1009,7 @@
                 "page": "audit-logs-ref",
                 "page_url": "tutorials/management/auditing/audit-logs-ref",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
-                "inputs_sha256": "9e38b24d9543c7ad3707428bbcfabb0b1dc674da3eaef6fac03215cff8ea1b04",
+                "inputs_sha256": "2113d341d6c395ba43cf510e55da2f864dac1c46d233b77e83beee6eddb02dd2",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1047,7 +1047,7 @@
                 "page": "audit-log-cost",
                 "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
-                "inputs_sha256": "3ad4b2790f47cb39f70d15213ab457d8a136cbeb8cc0357440e6cd4e5a18422c",
+                "inputs_sha256": "860e82e20fe1324ae24597a848b8d415bc123550a60a309d2b882f0713d9578e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1081,7 +1081,7 @@
                 "page": "view-activities",
                 "page_url": "tutorials/management/auditing/view-activities",
                 "record": "generated/en/manifests/cloud-pages/guides/view-activities.json",
-                "inputs_sha256": "974b2bd0b50a4ff0096bd4bc599b7b312e6aca8b336079c28c7e11811c80e328",
+                "inputs_sha256": "34db4b631703f06261fd105ab549fab6b1476c49d39ce9fa509c4c61ebc1134e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1312,7 +1312,7 @@
                 "page": "dedicated-cluster-cost",
                 "page_url": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost",
                 "record": "generated/en/manifests/cloud-pages/guides/dedicated-cluster-cost.json",
-                "inputs_sha256": "5b69d402a765901aa8963ac7efb385947b1a5e52bc41ba8af2dc020fa839a83e",
+                "inputs_sha256": "e70f0bdf1c5ca2e2e502b3f2a9ea04a5d64f1565bbc6b8a44acd91fb68498531",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1368,7 +1368,7 @@
                 "page": "access-log-overview",
                 "page_url": "tutorials/management/access-logs/access-log-overview",
                 "record": "generated/en/manifests/cloud-pages/guides/access-log-overview.json",
-                "inputs_sha256": "def7cf039b831cf3942f1a0871c8e931fb9106a06d8e202d11a8affc667771a7",
+                "inputs_sha256": "5c7a9e54afdd897ccbcfa220af4220cf103016461ce20b1a02d32ef895c9b3d7",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1403,7 +1403,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "analyzer-overview",
-                "inputs_sha256": "0f1597854fa4b7630f65e16956273b9cc9e4628f32542a797312cb124da97311",
+                "inputs_sha256": "a0ec0333f9e2d924f2d81f82760a126b8d8bf978f4576e631cfc51fdbf27a52e",
                 "record": "generated/en/manifests/shared-pages/guides/analyzer-overview.json"
               },
               "score": 86,
@@ -1426,7 +1426,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-collections",
-                "inputs_sha256": "4edf165052a3e1d8a52044ea893b8eb9066129503f707c626ea7c530f87f1e8f",
+                "inputs_sha256": "27941ee5cf706491aea74bdba0aec564e80089d9a8a8ec800c8852b0303db565",
                 "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
               },
               "score": 86,
@@ -1449,7 +1449,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "filtering-overview",
-                "inputs_sha256": "ce3e8794b4d7d3ccc58a4e51122da613787603d568cdf0731cb654709444c088",
+                "inputs_sha256": "24380c3add193819add33aeae6dff267f24fddf869136ac16d4f408b777a99f1",
                 "record": "generated/en/manifests/shared-pages/guides/filtering-overview.json"
               },
               "score": 86,
@@ -1475,7 +1475,7 @@
                 "page": "function-and-model-inference-overview",
                 "page_url": "tutorials/development/function/function-and-model-inference-overview",
                 "record": "generated/en/manifests/cloud-pages/guides/function-and-model-inference-overview.json",
-                "inputs_sha256": "3b1b07d7d55f6ad1ab73ebb97b2acd694c47761e4013be30d934c3d1bac2d18d",
+                "inputs_sha256": "09a6ea22d6f0d3ecd5734a01b5d876cd3588a57bc8089c6b8dc5e6be696d6539",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1510,7 +1510,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "80771ecd9bc53f412afd6564528ff2b6c28c08de4d960ef5bdf8c9c714bddb66",
+                "inputs_sha256": "edc8fb9d33afc24c91fe90e7c0c6909e25d8f54ae77297d1d433e8e4461faab6",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -1533,7 +1533,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "scalar-index-overview",
-                "inputs_sha256": "3f358f33b6815929307ee65b9b4300ec3c8bec6ec3e01fa2a67389f7a6598887",
+                "inputs_sha256": "c72fcc858dfd6d903a8097aa14f20ab28a7236b2d7ee1732250cd9d09110ad14",
                 "record": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json"
               },
               "score": 86,
@@ -1556,7 +1556,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "schema-explained",
-                "inputs_sha256": "2122efaaa372bd82d191174dc3793085d39c52de4d5599a23f6bbeefb8e6f27a",
+                "inputs_sha256": "8be609b9969e2b2cd0b426579beb3994c7000dc1f898cc9b4fb9309bdca64691",
                 "record": "generated/en/manifests/shared-pages/guides/schema-explained.json"
               },
               "score": 86,
@@ -1604,7 +1604,7 @@
                 "page": "audit-logs",
                 "page_url": "tutorials/management/auditing/audit-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
-                "inputs_sha256": "2444be20926278dc33c8c2b8b493569d821441ceb2418144786ddaad63ec2c1c",
+                "inputs_sha256": "d4342cd440af29fcfafd622cb964e7d209dec6fa91bb37908e24f45ddb9053be",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1642,7 +1642,7 @@
                 "page": "audit-log-cost",
                 "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
-                "inputs_sha256": "3ad4b2790f47cb39f70d15213ab457d8a136cbeb8cc0357440e6cd4e5a18422c",
+                "inputs_sha256": "860e82e20fe1324ae24597a848b8d415bc123550a60a309d2b882f0713d9578e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1676,7 +1676,7 @@
                 "page": "audit-logs-ref",
                 "page_url": "tutorials/management/auditing/audit-logs-ref",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
-                "inputs_sha256": "9e38b24d9543c7ad3707428bbcfabb0b1dc674da3eaef6fac03215cff8ea1b04",
+                "inputs_sha256": "2113d341d6c395ba43cf510e55da2f864dac1c46d233b77e83beee6eddb02dd2",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1714,7 +1714,7 @@
                 "page": "view-activities",
                 "page_url": "tutorials/management/auditing/view-activities",
                 "record": "generated/en/manifests/cloud-pages/guides/view-activities.json",
-                "inputs_sha256": "974b2bd0b50a4ff0096bd4bc599b7b312e6aca8b336079c28c7e11811c80e328",
+                "inputs_sha256": "34db4b631703f06261fd105ab549fab6b1476c49d39ce9fa509c4c61ebc1134e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1774,7 +1774,7 @@
                 "page": "audit-logs",
                 "page_url": "tutorials/management/auditing/audit-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
-                "inputs_sha256": "2444be20926278dc33c8c2b8b493569d821441ceb2418144786ddaad63ec2c1c",
+                "inputs_sha256": "d4342cd440af29fcfafd622cb964e7d209dec6fa91bb37908e24f45ddb9053be",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1812,7 +1812,7 @@
                 "page": "audit-logs-ref",
                 "page_url": "tutorials/management/auditing/audit-logs-ref",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
-                "inputs_sha256": "9e38b24d9543c7ad3707428bbcfabb0b1dc674da3eaef6fac03215cff8ea1b04",
+                "inputs_sha256": "2113d341d6c395ba43cf510e55da2f864dac1c46d233b77e83beee6eddb02dd2",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1850,7 +1850,7 @@
                 "page": "audit-log-cost",
                 "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
-                "inputs_sha256": "3ad4b2790f47cb39f70d15213ab457d8a136cbeb8cc0357440e6cd4e5a18422c",
+                "inputs_sha256": "860e82e20fe1324ae24597a848b8d415bc123550a60a309d2b882f0713d9578e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1884,7 +1884,7 @@
                 "page": "view-activities",
                 "page_url": "tutorials/management/auditing/view-activities",
                 "record": "generated/en/manifests/cloud-pages/guides/view-activities.json",
-                "inputs_sha256": "974b2bd0b50a4ff0096bd4bc599b7b312e6aca8b336079c28c7e11811c80e328",
+                "inputs_sha256": "34db4b631703f06261fd105ab549fab6b1476c49d39ce9fa509c4c61ebc1134e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1944,7 +1944,7 @@
                 "page": "audit-logs",
                 "page_url": "tutorials/management/auditing/audit-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
-                "inputs_sha256": "2444be20926278dc33c8c2b8b493569d821441ceb2418144786ddaad63ec2c1c",
+                "inputs_sha256": "d4342cd440af29fcfafd622cb964e7d209dec6fa91bb37908e24f45ddb9053be",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -1982,7 +1982,7 @@
                 "page": "audit-logs-ref",
                 "page_url": "tutorials/management/auditing/audit-logs-ref",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
-                "inputs_sha256": "9e38b24d9543c7ad3707428bbcfabb0b1dc674da3eaef6fac03215cff8ea1b04",
+                "inputs_sha256": "2113d341d6c395ba43cf510e55da2f864dac1c46d233b77e83beee6eddb02dd2",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2020,7 +2020,7 @@
                 "page": "audit-log-cost",
                 "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
-                "inputs_sha256": "3ad4b2790f47cb39f70d15213ab457d8a136cbeb8cc0357440e6cd4e5a18422c",
+                "inputs_sha256": "860e82e20fe1324ae24597a848b8d415bc123550a60a309d2b882f0713d9578e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2054,7 +2054,7 @@
                 "page": "view-activities",
                 "page_url": "tutorials/management/auditing/view-activities",
                 "record": "generated/en/manifests/cloud-pages/guides/view-activities.json",
-                "inputs_sha256": "974b2bd0b50a4ff0096bd4bc599b7b312e6aca8b336079c28c7e11811c80e328",
+                "inputs_sha256": "34db4b631703f06261fd105ab549fab6b1476c49d39ce9fa509c4c61ebc1134e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2114,7 +2114,7 @@
                 "page": "manage-api-keys",
                 "page_url": "tutorials/management/authentication/manage-api-keys",
                 "record": "generated/en/manifests/cloud-pages/guides/manage-api-keys.json",
-                "inputs_sha256": "561f36899a8102f3c542168647387dc40e7b06146721db36d0f53608bed28401",
+                "inputs_sha256": "9e6d1a76f7eca4f8657c2699ad60cac87c8579d6ab202248ba87ea250bb4b2b6",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2171,7 +2171,7 @@
                 "page": "zilliz-access-control-prompts",
                 "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts",
                 "record": "generated/en/manifests/cloud-pages/guides/zilliz-access-control-prompts.json",
-                "inputs_sha256": "8415c88b2ff8d7d26cf6b9403fabd3a5537a8585947c35a15de9fc44481067f7",
+                "inputs_sha256": "5bea13c44b05e6160aacb49a54e455b70b3acf4bdc30e2638bb3df1af73efce9",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2209,7 +2209,7 @@
                 "page": "access-control-overview",
                 "page_url": "tutorials/management/access-control/access-control-overview",
                 "record": "generated/en/manifests/cloud-pages/guides/access-control-overview.json",
-                "inputs_sha256": "35d40eb1d15791494784c8b9f21215b048526f50adf29c96e33ca5161d1f26a0",
+                "inputs_sha256": "d325ee47321d886b8250b9daae2700d30a402b29a918d09e1d9d03cdd4f1ec1e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2266,7 +2266,7 @@
                 "page": "zilliz-access-control-prompts",
                 "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts",
                 "record": "generated/en/manifests/cloud-pages/guides/zilliz-access-control-prompts.json",
-                "inputs_sha256": "8415c88b2ff8d7d26cf6b9403fabd3a5537a8585947c35a15de9fc44481067f7",
+                "inputs_sha256": "5bea13c44b05e6160aacb49a54e455b70b3acf4bdc30e2638bb3df1af73efce9",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2304,7 +2304,7 @@
                 "page": "access-control-overview",
                 "page_url": "tutorials/management/access-control/access-control-overview",
                 "record": "generated/en/manifests/cloud-pages/guides/access-control-overview.json",
-                "inputs_sha256": "35d40eb1d15791494784c8b9f21215b048526f50adf29c96e33ca5161d1f26a0",
+                "inputs_sha256": "d325ee47321d886b8250b9daae2700d30a402b29a918d09e1d9d03cdd4f1ec1e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2373,7 +2373,7 @@
                 "page": "manage-api-keys",
                 "page_url": "tutorials/management/authentication/manage-api-keys",
                 "record": "generated/en/manifests/cloud-pages/guides/manage-api-keys.json",
-                "inputs_sha256": "561f36899a8102f3c542168647387dc40e7b06146721db36d0f53608bed28401",
+                "inputs_sha256": "9e6d1a76f7eca4f8657c2699ad60cac87c8579d6ab202248ba87ea250bb4b2b6",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2430,7 +2430,7 @@
                 "page": "count-entities",
                 "page_url": "tutorials/development/insert-and-delete/count-entities",
                 "record": "generated/en/manifests/cloud-pages/guides/count-entities.json",
-                "inputs_sha256": "aca6106fb71cd06c3bed56dda65d4eda04019b1b0bbe107e7b44b28da621d5c9",
+                "inputs_sha256": "d98ad33c88ca5d8424c5c304ca3a9b24746890c3862fe99bac5b0efef8773f6b",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2465,7 +2465,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "delete-entities",
-                "inputs_sha256": "425a17be65f2d63911ddc25484341ada5f6418c50fecb16451c84f5196df04b0",
+                "inputs_sha256": "9782e731d2c64e00072fc2c4aa6ff4545e0a0ccd116e5e244ec8620de80503f8",
                 "record": "generated/en/manifests/shared-pages/guides/delete-entities.json"
               },
               "score": 86,
@@ -2519,7 +2519,7 @@
                 "page": "global-cluster-explained",
                 "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
                 "record": "generated/en/manifests/cloud-pages/guides/global-cluster-explained.json",
-                "inputs_sha256": "56208adb1c4190a7cd30399a230390abf104c01788b58c1dd8454cbe723dbed8",
+                "inputs_sha256": "d76266f2073de873be9bc8db86f9e1c7c1cd39a6667145de8feb0de9e01aaa2b",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2579,7 +2579,7 @@
                 "page": "access-log-overview",
                 "page_url": "tutorials/management/access-logs/access-log-overview",
                 "record": "generated/en/manifests/cloud-pages/guides/access-log-overview.json",
-                "inputs_sha256": "def7cf039b831cf3942f1a0871c8e931fb9106a06d8e202d11a8affc667771a7",
+                "inputs_sha256": "5c7a9e54afdd897ccbcfa220af4220cf103016461ce20b1a02d32ef895c9b3d7",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2614,7 +2614,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "analyzer-overview",
-                "inputs_sha256": "0f1597854fa4b7630f65e16956273b9cc9e4628f32542a797312cb124da97311",
+                "inputs_sha256": "a0ec0333f9e2d924f2d81f82760a126b8d8bf978f4576e631cfc51fdbf27a52e",
                 "record": "generated/en/manifests/shared-pages/guides/analyzer-overview.json"
               },
               "score": 86,
@@ -2637,7 +2637,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-collections",
-                "inputs_sha256": "4edf165052a3e1d8a52044ea893b8eb9066129503f707c626ea7c530f87f1e8f",
+                "inputs_sha256": "27941ee5cf706491aea74bdba0aec564e80089d9a8a8ec800c8852b0303db565",
                 "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
               },
               "score": 86,
@@ -2660,7 +2660,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "filtering-overview",
-                "inputs_sha256": "ce3e8794b4d7d3ccc58a4e51122da613787603d568cdf0731cb654709444c088",
+                "inputs_sha256": "24380c3add193819add33aeae6dff267f24fddf869136ac16d4f408b777a99f1",
                 "record": "generated/en/manifests/shared-pages/guides/filtering-overview.json"
               },
               "score": 86,
@@ -2686,7 +2686,7 @@
                 "page": "function-and-model-inference-overview",
                 "page_url": "tutorials/development/function/function-and-model-inference-overview",
                 "record": "generated/en/manifests/cloud-pages/guides/function-and-model-inference-overview.json",
-                "inputs_sha256": "3b1b07d7d55f6ad1ab73ebb97b2acd694c47761e4013be30d934c3d1bac2d18d",
+                "inputs_sha256": "09a6ea22d6f0d3ecd5734a01b5d876cd3588a57bc8089c6b8dc5e6be696d6539",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2721,7 +2721,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "json-field-overview",
-                "inputs_sha256": "80771ecd9bc53f412afd6564528ff2b6c28c08de4d960ef5bdf8c9c714bddb66",
+                "inputs_sha256": "edc8fb9d33afc24c91fe90e7c0c6909e25d8f54ae77297d1d433e8e4461faab6",
                 "record": "generated/en/manifests/shared-pages/guides/json-field-overview.json"
               },
               "score": 86,
@@ -2744,7 +2744,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "scalar-index-overview",
-                "inputs_sha256": "3f358f33b6815929307ee65b9b4300ec3c8bec6ec3e01fa2a67389f7a6598887",
+                "inputs_sha256": "c72fcc858dfd6d903a8097aa14f20ab28a7236b2d7ee1732250cd9d09110ad14",
                 "record": "generated/en/manifests/shared-pages/guides/scalar-index-overview.json"
               },
               "score": 86,
@@ -2767,7 +2767,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "schema-explained",
-                "inputs_sha256": "2122efaaa372bd82d191174dc3793085d39c52de4d5599a23f6bbeefb8e6f27a",
+                "inputs_sha256": "8be609b9969e2b2cd0b426579beb3994c7000dc1f898cc9b4fb9309bdca64691",
                 "record": "generated/en/manifests/shared-pages/guides/schema-explained.json"
               },
               "score": 86,
@@ -2821,7 +2821,7 @@
                 "page": "configure-slow-logs",
                 "page_url": "tutorials/management/slow-logs/configure-slow-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/configure-slow-logs.json",
-                "inputs_sha256": "54988a059b284b5298e0bc9ef7177260acc369e2318584c139cb7a2baa30fe43",
+                "inputs_sha256": "fde16a5fd16989ba4031b7b095e95c62c16bfc9340e060a2e8e12494cb216135",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2859,7 +2859,7 @@
                 "page": "configure-access-logs",
                 "page_url": "tutorials/management/access-logs/configure-access-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/configure-access-logs.json",
-                "inputs_sha256": "df0d8ed2ddf156157b42f3cbd8e59dcb77be0c28f3cb9fc70e22705cf787d447",
+                "inputs_sha256": "9aba6da84e02cc0cf49cccc6e479266fac46c17fc3a818160bd97e04859d0e1b",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2916,7 +2916,7 @@
                 "page": "slow-log-reference",
                 "page_url": "tutorials/management/slow-logs/slow-log-reference",
                 "record": "generated/en/manifests/cloud-pages/guides/slow-log-reference.json",
-                "inputs_sha256": "a696b293267ff95bc14b9f66228020a33e300ee0df9663a84e0a6f9b22c77707",
+                "inputs_sha256": "fe4cc8cccb77e1944cc3a222c1271135eef79a0cd036053f6ca30b5af43ec6af",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -2954,7 +2954,7 @@
                 "page": "access-log-reference",
                 "page_url": "tutorials/management/access-logs/access-log-reference",
                 "record": "generated/en/manifests/cloud-pages/guides/access-log-reference.json",
-                "inputs_sha256": "94e51b803b2b84e820686146cf81c3b83c2100ab7399d425685e52eb7ec1a032",
+                "inputs_sha256": "d92e408cc3c6273b0ef6b0fe8e8499d9b5f108e19920b632aa7c8c5398cef31f",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3020,7 +3020,7 @@
                 "page": "manage-collections-console",
                 "page_url": "tutorials/development/collection/collection-on-console/manage-collections-console",
                 "record": "generated/en/manifests/cloud-pages/guides/manage-collections-console.json",
-                "inputs_sha256": "ae8a7c8cf3e56f4e19703e785dca846b4f6ea7cb9b7fc1b915aaf461ee707c2f",
+                "inputs_sha256": "0537e22dc6e04208a34935d6a47132b3317a254b2ac8ce3f5a48850a97166030",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3055,7 +3055,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-collections",
-                "inputs_sha256": "4edf165052a3e1d8a52044ea893b8eb9066129503f707c626ea7c530f87f1e8f",
+                "inputs_sha256": "27941ee5cf706491aea74bdba0aec564e80089d9a8a8ec800c8852b0303db565",
                 "record": "generated/en/manifests/shared-pages/guides/manage-collections.json"
               },
               "score": 86,
@@ -3081,7 +3081,7 @@
                 "page": "import-data-on-web-ui",
                 "page_url": "tutorials/development/data-import/import-data/import-data-on-web-ui",
                 "record": "generated/en/manifests/cloud-pages/guides/import-data-on-web-ui.json",
-                "inputs_sha256": "5b8d40478fb66d81c7c82ad94fea35a8d16f187a45064efed6784fbfa4a1be9d",
+                "inputs_sha256": "f07e4ef34754585696c20da19d99d59c01ab5dca63d62d6bc31c2b5fc312f2d7",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3119,7 +3119,7 @@
                 "page": "manage-external-collections-console",
                 "page_url": "tutorials/development/collection/collection-on-console/manage-external-collections-console",
                 "record": "generated/en/manifests/cloud-pages/guides/manage-external-collections-console.json",
-                "inputs_sha256": "94a88bb3409b1b336d64e184c2764015400017aaa2202adf46007ea03cc2ff4f",
+                "inputs_sha256": "0215c8b11323f9f87e3ae742360214419db53661c928b261672cdf67f164df2f",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3154,7 +3154,7 @@
               "shared_page": {
                 "group": "guides",
                 "page": "manage-collections-sdks",
-                "inputs_sha256": "18d34303033bcd07c9e91db5e4c0d3410f2209d442794e444b28f7804eb49e21",
+                "inputs_sha256": "e0ed845ac5cdcf79010e152d1fa03fa5dda8eda291a9c571fbe82517994fbb39",
                 "record": "generated/en/manifests/shared-pages/guides/manage-collections-sdks.json"
               },
               "score": 54,
@@ -3180,7 +3180,7 @@
                 "page": "cluster-roles",
                 "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
                 "record": "generated/en/manifests/cloud-pages/guides/cluster-roles.json",
-                "inputs_sha256": "6fcfd5192ece13c82392b7b9eb39ab058f1f5c1ad6dc6e1c11d4ab76f792e548",
+                "inputs_sha256": "2d51d379a318aaccaeb12b79dd9609727c9a2810a6b66d9b12db526f9eabe322",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3218,7 +3218,7 @@
                 "page": "manage-snapshots-console",
                 "page_url": "tutorials/development/snapshots/manage-snapshots-console",
                 "record": "generated/en/manifests/cloud-pages/guides/manage-snapshots-console.json",
-                "inputs_sha256": "2c6334ea409856c4b1c745a23a1ffc1c63f5ad8695f548ccb6def379bd1dcfcb",
+                "inputs_sha256": "023e2760ce74f26e900c8a9b6af0b2979a02ca348a0625d3a6cea4608f74bbbf",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3252,7 +3252,7 @@
                 "page": "cluster-users",
                 "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users",
                 "record": "generated/en/manifests/cloud-pages/guides/cluster-users.json",
-                "inputs_sha256": "f3d82a22b3eadf4641d330e28318a6d1e209600caec46020a1ce57f26b80be5e",
+                "inputs_sha256": "2f29b6588ec7af6f5f3835543697c68d1447ffedcfd2d68e5fba6c078da7fac8",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3321,7 +3321,7 @@
                 "page": "audit-logs",
                 "page_url": "tutorials/management/auditing/audit-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
-                "inputs_sha256": "2444be20926278dc33c8c2b8b493569d821441ceb2418144786ddaad63ec2c1c",
+                "inputs_sha256": "d4342cd440af29fcfafd622cb964e7d209dec6fa91bb37908e24f45ddb9053be",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3359,7 +3359,7 @@
                 "page": "audit-logs-ref",
                 "page_url": "tutorials/management/auditing/audit-logs-ref",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
-                "inputs_sha256": "9e38b24d9543c7ad3707428bbcfabb0b1dc674da3eaef6fac03215cff8ea1b04",
+                "inputs_sha256": "2113d341d6c395ba43cf510e55da2f864dac1c46d233b77e83beee6eddb02dd2",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3397,7 +3397,7 @@
                 "page": "audit-log-cost",
                 "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
-                "inputs_sha256": "3ad4b2790f47cb39f70d15213ab457d8a136cbeb8cc0357440e6cd4e5a18422c",
+                "inputs_sha256": "860e82e20fe1324ae24597a848b8d415bc123550a60a309d2b882f0713d9578e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3431,7 +3431,7 @@
                 "page": "view-activities",
                 "page_url": "tutorials/management/auditing/view-activities",
                 "record": "generated/en/manifests/cloud-pages/guides/view-activities.json",
-                "inputs_sha256": "974b2bd0b50a4ff0096bd4bc599b7b312e6aca8b336079c28c7e11811c80e328",
+                "inputs_sha256": "34db4b631703f06261fd105ab549fab6b1476c49d39ce9fa509c4c61ebc1134e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3491,7 +3491,7 @@
                 "page": "configure-access-logs",
                 "page_url": "tutorials/management/access-logs/configure-access-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/configure-access-logs.json",
-                "inputs_sha256": "df0d8ed2ddf156157b42f3cbd8e59dcb77be0c28f3cb9fc70e22705cf787d447",
+                "inputs_sha256": "9aba6da84e02cc0cf49cccc6e479266fac46c17fc3a818160bd97e04859d0e1b",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3529,7 +3529,7 @@
                 "page": "configure-slow-logs",
                 "page_url": "tutorials/management/slow-logs/configure-slow-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/configure-slow-logs.json",
-                "inputs_sha256": "54988a059b284b5298e0bc9ef7177260acc369e2318584c139cb7a2baa30fe43",
+                "inputs_sha256": "fde16a5fd16989ba4031b7b095e95c62c16bfc9340e060a2e8e12494cb216135",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3567,7 +3567,7 @@
                 "page": "access-log-overview",
                 "page_url": "tutorials/management/access-logs/access-log-overview",
                 "record": "generated/en/manifests/cloud-pages/guides/access-log-overview.json",
-                "inputs_sha256": "def7cf039b831cf3942f1a0871c8e931fb9106a06d8e202d11a8affc667771a7",
+                "inputs_sha256": "5c7a9e54afdd897ccbcfa220af4220cf103016461ce20b1a02d32ef895c9b3d7",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3627,7 +3627,7 @@
                 "page": "audit-logs",
                 "page_url": "tutorials/management/auditing/audit-logs",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
-                "inputs_sha256": "2444be20926278dc33c8c2b8b493569d821441ceb2418144786ddaad63ec2c1c",
+                "inputs_sha256": "d4342cd440af29fcfafd622cb964e7d209dec6fa91bb37908e24f45ddb9053be",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3665,7 +3665,7 @@
                 "page": "audit-logs-ref",
                 "page_url": "tutorials/management/auditing/audit-logs-ref",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-logs-ref.json",
-                "inputs_sha256": "9e38b24d9543c7ad3707428bbcfabb0b1dc674da3eaef6fac03215cff8ea1b04",
+                "inputs_sha256": "2113d341d6c395ba43cf510e55da2f864dac1c46d233b77e83beee6eddb02dd2",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3703,7 +3703,7 @@
                 "page": "audit-log-cost",
                 "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
                 "record": "generated/en/manifests/cloud-pages/guides/audit-log-cost.json",
-                "inputs_sha256": "3ad4b2790f47cb39f70d15213ab457d8a136cbeb8cc0357440e6cd4e5a18422c",
+                "inputs_sha256": "860e82e20fe1324ae24597a848b8d415bc123550a60a309d2b882f0713d9578e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3737,7 +3737,7 @@
                 "page": "view-activities",
                 "page_url": "tutorials/management/auditing/view-activities",
                 "record": "generated/en/manifests/cloud-pages/guides/view-activities.json",
-                "inputs_sha256": "974b2bd0b50a4ff0096bd4bc599b7b312e6aca8b336079c28c7e11811c80e328",
+                "inputs_sha256": "34db4b631703f06261fd105ab549fab6b1476c49d39ce9fa509c4c61ebc1134e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3806,7 +3806,7 @@
                 "page": "manage-api-keys",
                 "page_url": "tutorials/management/authentication/manage-api-keys",
                 "record": "generated/en/manifests/cloud-pages/guides/manage-api-keys.json",
-                "inputs_sha256": "561f36899a8102f3c542168647387dc40e7b06146721db36d0f53608bed28401",
+                "inputs_sha256": "9e6d1a76f7eca4f8657c2699ad60cac87c8579d6ab202248ba87ea250bb4b2b6",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3863,7 +3863,7 @@
                 "page": "access-control-overview",
                 "page_url": "tutorials/management/access-control/access-control-overview",
                 "record": "generated/en/manifests/cloud-pages/guides/access-control-overview.json",
-                "inputs_sha256": "35d40eb1d15791494784c8b9f21215b048526f50adf29c96e33ca5161d1f26a0",
+                "inputs_sha256": "d325ee47321d886b8250b9daae2700d30a402b29a918d09e1d9d03cdd4f1ec1e",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3901,7 +3901,7 @@
                 "page": "zilliz-access-control-prompts",
                 "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts",
                 "record": "generated/en/manifests/cloud-pages/guides/zilliz-access-control-prompts.json",
-                "inputs_sha256": "8415c88b2ff8d7d26cf6b9403fabd3a5537a8585947c35a15de9fc44481067f7",
+                "inputs_sha256": "5bea13c44b05e6160aacb49a54e455b70b3acf4bdc30e2638bb3df1af73efce9",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -3967,7 +3967,7 @@
                 "page": "understand-lake-search-usage",
                 "page_url": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
                 "record": "generated/en/manifests/cloud-pages/guides/understand-lake-search-usage.json",
-                "inputs_sha256": "4f9aa0a9eaeae8f5b1af9b16bbd9467d3bcf0c242d023ca04a0e421a98058607",
+                "inputs_sha256": "f952c60d09fd9dc46cb3c40c6a414e2a7780992eda4093f1053d91af9a962390",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [
@@ -4005,7 +4005,7 @@
                 "page": "zilliz-search-prompts",
                 "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts",
                 "record": "generated/en/manifests/cloud-pages/guides/zilliz-search-prompts.json",
-                "inputs_sha256": "875ebedf798d94993c90303e16bc687a6f8ba8e243e3dfad86c92f14c028f35b",
+                "inputs_sha256": "c85e6ac17910c633c7125ce4396be2a0dcdf88f6c5b782be14ca07bded30ba36",
                 "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
                 "channel": "current",
                 "publish": [

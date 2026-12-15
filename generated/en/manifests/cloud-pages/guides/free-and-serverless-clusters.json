@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "page_id": "free-and-serverless-clusters",
-  "master_sha": "41a77d6cf5d8617947693b7f973d4d99f204ff36",
-  "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+  "master_sha": "2652f4533de954d45da6c6f863f170fac7313eea",
+  "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
   "channel": null,
   "source_sha256": "065d46209cbc841201412f3ecf6d279fc600777083843e99cca4f96cadc564df",
-  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "shared_config_sha256": "134889e93e849068b5455e2de57b74ef696402e6d9dab44897e4451bc985fb1d",
   "outputs": [
     {
       "manual": "guides",

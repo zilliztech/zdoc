@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "page_id": "subscribe-on-gcp-marketplace-private-offer",
-  "master_sha": "b5ed29811bc5a8f13602be2a33f2b928e16f6ca1",
-  "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+  "master_sha": "2652f4533de954d45da6c6f863f170fac7313eea",
+  "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
   "channel": null,
   "source_sha256": "b76fc3aad2b716278f7b1bfe3c1c41a302cafadcb5f9ee7b12b188f3238ecaa0",
-  "shared_config_sha256": "0b001cd4877f801c4c11e02372a78ea12aeddadc096bbf4f6b75c578771071c2",
+  "shared_config_sha256": "134889e93e849068b5455e2de57b74ef696402e6d9dab44897e4451bc985fb1d",
   "outputs": [
     {
       "manual": "guides",

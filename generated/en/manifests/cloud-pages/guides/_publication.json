@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "7ec168b64b3c1293064f8e2d95efd9dff513f243",
-  "dev_baseline_commit": "5891ac829dfb14bcb92218937d8d773f0c0850b8",
+  "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+  "dev_baseline_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
   "cache_eligible": true,
   "pages": [
     {
@@ -18,7 +18,7 @@
           "sha256": "4928a3bad3778936f7d6026b65f4e41c63dbe06a10294147d7bb1e00b311db87"
         }
       ],
-      "inputs_sha256": "7df0c21f2cfe80e611a193767b1758873630f155d23a7acf0d50d6d2a5e1bcd5"
+      "inputs_sha256": "2ba9c823580834c3ed8ae3e263bd856110a957098319eaeb969bf91fb0765ae8"
     },
     {
       "page_url": "tutorials/architecture/best-practices/environment-isolation",
@@ -37,7 +37,7 @@
           "sha256": "1afebbb4676f43ffa46d7559a9ec9e717f3178390033635ac07843cebd7c71ed"
         }
       ],
-      "inputs_sha256": "4af55e8fa7d5f6bb8cc8051e1510162dfb3639d1a15b0120a2d2b598292d4dcb"
+      "inputs_sha256": "da6df5967d77d0ebe719ef17631b597d3ae912f09c2aece3bbb7f918c56ba3cd"
     },
     {
       "page_url": "tutorials/architecture/best-practices/multi-stage-reranking",
@@ -56,7 +56,7 @@
           "sha256": "29b6c9945321b16cdb669ea28f293356f5288a13f681ab2fd79b688b18d3cad5"
         }
       ],
-      "inputs_sha256": "2be42d6f78399dcb13a4495b28e85c761cc3f2e5c0538fbab37aca8dbad58f24"
+      "inputs_sha256": "5c555d053bad90e11209a10cd2b9f5642a9f165250794a924027337351be2e6c"
     },
     {
       "page_url": "tutorials/architecture/best-practices/perf-benchmark-vectordb",
@@ -75,7 +75,7 @@
           "sha256": "08d73ca41e549cce1c9b40869fc662c9a003a981cbe3bd28ee999e8ad2e980ae"
         }
       ],
-      "inputs_sha256": "3fb04e710c3b264a79055d795fccd4061964882bc721c6b7323f4beddb7d9edb"
+      "inputs_sha256": "96b63a5cbd09d054645a85727da59b3f9d609b122072458259cb17bddde3761a"
     },
     {
       "page_url": "tutorials/architecture/data-resilience",
@@ -94,7 +94,7 @@
           "sha256": "281b1baf4a05f86062a3ec35e2208fa80c1b7daac161ae898441fd702095c782"
         }
       ],
-      "inputs_sha256": "a0735abf81cc117e4d30ffb70e8b74fed2918eebb326b6eb25ef961613e488f4"
+      "inputs_sha256": "6c6b4a9b6ceeb1482cfe46d221b4b04570c0f3bd94bbe8f85731284ea0587196"
     },
     {
       "page_url": "tutorials/architecture/data-security",
@@ -113,7 +113,7 @@
           "sha256": "de639d7647e754340a4d90a50d8d8f6077f3ea17fe75a4c6c046d2743d680112"
         }
       ],
-      "inputs_sha256": "14a6d95e75770e67fdb4f22cab5b7c834aa3f2021b64bca71259447367bda42b"
+      "inputs_sha256": "49240cd36658c617520c88a32736b276376cbda8018a5eb1ce195fa67f0e5e88"
     },
     {
       "page_url": "tutorials/client-libraries/install-sdks",
@@ -132,7 +132,7 @@
           "sha256": "51a4109f4bb64ac419594f1ed5d175177e80bf34c3ff7e26ddb2bc3f86ec84cd"
         }
       ],
-      "inputs_sha256": "b9f2d0c1b268aead7990310c4764358f46ff2310d05e59d1c2ac1ee052486390"
+      "inputs_sha256": "772ea14b256d20a4a68b47ac965c9f6655844e68cf06280b1977fa6c139369a7"
     },
     {
       "page_url": "tutorials/deployment/byoc-intro",
@@ -146,7 +146,7 @@
           "sha256": "e8b27a494af2032e1db272b2818acd28f3f099f9b8295826f135984fd66e14d2"
         }
       ],
-      "inputs_sha256": "9ec527302f62f2064ca17977020832d67c89c8ed4229be62a69d896e673f03f8"
+      "inputs_sha256": "2d6fc0a35a2df8585c40fc82ec402fb11da02d893250aa9a6c0ce3afba75e55b"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-aws/configure-vpc",
@@ -160,7 +160,7 @@
           "sha256": "59f4c8e4e86920b7ffc8488a6ca95f0e858fedba60fe36a516b2bd8637398cb6"
         }
       ],
-      "inputs_sha256": "758a60776497a43a181f6eb240700e0da80c58e897a5b1d3701990b4c56cec3d"
+      "inputs_sha256": "45e5bf98007885343f6d5f337b3d1b947afcb1b432459746a307fd0e50d09fee"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-aws/create-bucket-and-role",
@@ -174,7 +174,7 @@
           "sha256": "5ef5180ff118578bac744b81bf395e837584aa4d32e959118fab9ab98c060ed8"
         }
       ],
-      "inputs_sha256": "dba7c9411046dd52f8c3a875595391ac5c3258fb4c83031a610604485a2af8fa"
+      "inputs_sha256": "5f2bd6d18e719fb67a72f076dff74924db4c40ad339d691a566286f4ff1a18d6"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-aws/create-cross-account-role",
@@ -188,7 +188,7 @@
           "sha256": "7b4e8225a9fa9d1a0c25b0e1b8a0edd17b0616ea302bd1b48721c444b247ab3a"
         }
       ],
-      "inputs_sha256": "cdb94694b30d74419ba1f37146675a58362fbc439f8236712857bf9259893d7f"
+      "inputs_sha256": "5df51bfad13110e9d157397ed2d358d231d716a35ad2913b9f8d66d8c60f0716"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-aws/create-eks-role",
@@ -202,7 +202,7 @@
           "sha256": "ec34449e823857b20931330d098d97da4cca6cda238c3fc08d0d9ab58af554c6"
         }
       ],
-      "inputs_sha256": "321d4860749e1a5402605ef3dc23d0fea6eb56d3dc5fe118e8d4586576452722"
+      "inputs_sha256": "f1e487b34b7dd52936ce432cf931ff6d9c444399dbaeeb0280f0b5ee7917c1a1"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-aws/deploy-byoc-aws",
@@ -216,7 +216,7 @@
           "sha256": "2d9baa38bac265849254a38e2c1cbff26e50d18057a11d874ad37a74a1f81236"
         }
       ],
-      "inputs_sha256": "7717b288c3aaf7a7186859716e6a32ec49e5a0f595c9cdf43e49ca8c2da5bb88"
+      "inputs_sha256": "da6576a76ac42b90bdd8c0628c178a1f6e4971d00983b46f167a47bcd816191a"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-aws/enable-tiered-storage-aws",
@@ -230,7 +230,7 @@
           "sha256": "3e9fc134deb3e08918078cf4dc8e871508aecc6da3439a1903aff07402efdbb9"
         }
       ],
-      "inputs_sha256": "a57e5fd613cd7c837b5519728eb709d79786c6ca38f02c27ab0530c90d76f286"
+      "inputs_sha256": "86978976c34ab5b2158cbe3e21d1a86249f847ced182b8dfb2cd722cecb7f2bf"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-aws/permissions-in-roles",
@@ -244,7 +244,7 @@
           "sha256": "272c0cfdaaa791fd0cb7be7f2699ce8c0a554cf33bf36d70db46add6f4ffbab7"
         }
       ],
-      "inputs_sha256": "57af12205472549f4ec9e17ad0e30b0faf30dfe54717107c9566bdbb6cdfef20"
+      "inputs_sha256": "a78d88c122ac12e74df3ab54ff0946ba77e8b7542e08d6dbd89e84801bbd0bc6"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-gcp/configure-vpc-gcp",
@@ -258,7 +258,7 @@
           "sha256": "293bd854954cc72af095f38280ea1c3fd7cbeafcb7d8f6ed08595323fa36ca7b"
         }
       ],
-      "inputs_sha256": "17a0bb442f344338182270f85cde5e966d825caf4f296ed13222893b4d4e8abc"
+      "inputs_sha256": "b9d5750b31e0dcdebd730989f8799d8a708725ea7a8e04e8d5f3fdd61f589695"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-gcp/create-bucket-and-service-account",
@@ -272,7 +272,7 @@
           "sha256": "09767a9b70a2ccd73ea16ff9a243d96a7da459f2d7bee26482ad37f6846ad68d"
         }
       ],
-      "inputs_sha256": "f31c983490d2c05d492f9b75c482ebe4dae75490e705808dcd059ccbb19b7789"
+      "inputs_sha256": "665fefa7f711b3085bf86ac518e9d3d19b504bbbec5853747f1b12bbee4b351b"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-gcp/create-cross-account-sa",
@@ -286,7 +286,7 @@
           "sha256": "571294c9b686db360c27f5f64fe72d793adacf1570d0ca0449d79ee607888596"
         }
       ],
-      "inputs_sha256": "8d03c3f8cf2839e56ffb26545b7a7187123c3bceb1bf72a4e4353620279222b2"
+      "inputs_sha256": "e23b10fc4c67c9db1645cff5f816adfd6cad310aafb6a913bbea477ab04be271"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-gcp/create-gke-service-account",
@@ -300,7 +300,7 @@
           "sha256": "7fb9b38b5cc6a14374f55bfaa2659bfda8e09c6d634585b30475a4a6c18d2c67"
         }
       ],
-      "inputs_sha256": "a5252e348c8395fab5686e97dbb0ad421bba8f991852386ad36da1ea2c8031e4"
+      "inputs_sha256": "854ce85944c7b3a5b0c0999348eada1f8de9a1a919687a9257873ef324772eae"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-gcp/deploy-byoc-gcp",
@@ -314,7 +314,7 @@
           "sha256": "3de85b41fe90ec13e490cead0802af7729f5e69f169bba5143217b514ef412f6"
         }
       ],
-      "inputs_sha256": "7a638be7a8d23d52ea1aae1177ef4ab8596478160f72d2faf8dd6fbdca4ef9d1"
+      "inputs_sha256": "a4d81aea24af64baaf1b446d808f254a3abc310a06c671239ff75c5f00eaac2d"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-gcp/required-api-services-gcp",
@@ -328,7 +328,7 @@
           "sha256": "5e4c3fd61febe919f7b204a8944f355f625f16deb08fd785fd73ca5e01e8cfe2"
         }
       ],
-      "inputs_sha256": "1846b6e55fe8b8d08176bb8425d7851db0faf8005a73fbd31020add13cb9d0e3"
+      "inputs_sha256": "002e01c4451795c51b7240a74caaec9ca5b965bd885c887973fe551ed19b8c90"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-gcp/required-permissions-gcp",
@@ -342,7 +342,7 @@
           "sha256": "a0dde4d9ce69ff60cfeeb6fcd9332df53d7c609936dbfa2a30d97f685729aaca"
         }
       ],
-      "inputs_sha256": "c4629fd538281025e5f7c0330cc6e50d946f574773052e5eea2d788a88078d54"
+      "inputs_sha256": "9e672847524c3dcb22b23369a2ffa95443531f9064f4a26039c17538f529e714"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-i-aws/deploy-byoc-i-aws",
@@ -356,7 +356,7 @@
           "sha256": "62194492ec58a23d76e28e4d5d30f1fe9f4e2831539e6e13d98f410cb217e934"
         }
       ],
-      "inputs_sha256": "d001beddff05367d4fe75867d43467f980f010ea646ee24669ddf452138be7f9"
+      "inputs_sha256": "e16d453ec4db9e75ca30efbc56ed13a2573a4972f94b55e05dbb0f0cd4fcfb08"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-i-aws/remove-aws-byoc-i-project",
@@ -370,7 +370,7 @@
           "sha256": "cf4358fcb5265ae02489c5b27266f6a04e638e3254b31b8fb46a3d0c91448f4a"
         }
       ],
-      "inputs_sha256": "326989129dd00c0ef4cef40c4cbfb6cf508c7d0e70f6e69989b833cfdb3cbc27"
+      "inputs_sha256": "a052555906e8cc9c5559a32c7fe0bba73f537a401b847332a2c3b98834c91bc3"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-i-azure/deploy-byoc-i-azure",
@@ -384,7 +384,7 @@
           "sha256": "b3c86b9b9f21c83107992c15bd210cd665bee3bbfdca926f674ff26864a9490a"
         }
       ],
-      "inputs_sha256": "e6bffa601546425238b9b9b07fd1bf87493841aba6275447f261ccd6a52478c1"
+      "inputs_sha256": "df12a83fc6de99e0ad633ef3c32f6cfd9b3e86521b3ea700f4cc93eb2ee8b35b"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-i-azure/use-custom-bucket-azure",
@@ -398,7 +398,7 @@
           "sha256": "3579db4708a0aaed076859800b5cb20bb08560dd0c1abc7fe8043d17acb6b28e"
         }
       ],
-      "inputs_sha256": "daf59fdbc12664205da34b43ad30b4b7d4b2ceb426817173014f2936f9953a42"
+      "inputs_sha256": "71a19e1c74c4020a4540a1a79e206681c45130f561d2ed973df7caf53a019581"
     },
     {
       "page_url": "tutorials/deployment/deploy-byoc-i-gcp",
@@ -412,7 +412,7 @@
           "sha256": "f68222242259db2ae5112897d9fc7bfec1b06584fea7538a84155a14de242856"
         }
       ],
-      "inputs_sha256": "228c9eab2a1dcd1b3d1f153001c5ba40d17a1dc2d6142570f2cb28a431d683c0"
+      "inputs_sha256": "d98233557cdf42b0aa63c71eac1538200ea7821e4c8d5d8af97e4f127e6d2455"
     },
     {
       "page_url": "tutorials/deployment/license-usage",
@@ -426,7 +426,7 @@
           "sha256": "599dc901f21eaa356e5880e71ed2ce2e193f32e550686d909b3ab6c61e035cfd"
         }
       ],
-      "inputs_sha256": "d924d400c246da743178764fd5254eba9a7bc8e0a5d5eb701f2490a21c57b9de"
+      "inputs_sha256": "1ac80407def010098be7198d6242da58d9cf6f49d74d6e34fa0e76ee80ae57ae"
     },
     {
       "page_url": "tutorials/deployment/prepare-for-cluster-connection",
@@ -440,7 +440,7 @@
           "sha256": "2b251ece6c995272776420291300dc2719a7cc9069953db6ced1096ac49d9753"
         }
       ],
-      "inputs_sha256": "432b3fd7cfbd80d5380d6c7cf1672fb97e982322edcaea65d9bf089ed1fa1324"
+      "inputs_sha256": "d3bf9c7ef7facf48f525b8a4f68ec6f535c42e790c2b731a682eabce4fa7272e"
     },
     {
       "page_url": "tutorials/deployment/shared-responsibilities",
@@ -454,7 +454,7 @@
           "sha256": "09e1b52607b7a06f4aa7b443172db9f8b840c28609e16089186edb3a11dc2a03"
         }
       ],
-      "inputs_sha256": "a10563797a0ca3aa450e12f89e52b4f6d5d47cc06ed710cec4d4548720906fa6"
+      "inputs_sha256": "0aa10fdf5da8d85e914bb359c21dd9d2343182078eaf9c6212c086693b4601ba"
     },
     {
       "page_url": "tutorials/development/batch-jobs/anomaly-detection",
@@ -468,7 +468,7 @@
           "sha256": "1885e49f6df7cddaeb84e000fb9f7293db5c895ab134a4db8cfc679290d96ecb"
         }
       ],
-      "inputs_sha256": "d6d8424fa33f5069840697bc616548a5c92d6da088b489cf9f95677466ee7804"
+      "inputs_sha256": "c7f934a305689ae18f0c0ed615b34ce6e69b4dd91540e68150476b99a5671810"
     },
     {
       "page_url": "tutorials/development/batch-jobs/batch-jobs",
@@ -482,7 +482,7 @@
           "sha256": "b34a24a2883e4c4ea9e2db21e20e06a9529b5c5ba345d571d4a4ff2ac1426cef"
         }
       ],
-      "inputs_sha256": "6884fc6697e7b976781733c4b7cd153c56c4470764dbdcf4a3f08c15c53954db"
+      "inputs_sha256": "f0cbcd9ec44cccfe764612e3b1cfbef4cf6827e332948fd26cc95e1bd9a5a6e6"
     },
     {
       "page_url": "tutorials/development/batch-jobs/data-backfill",
@@ -496,7 +496,7 @@
           "sha256": "9d486e6a4c36bc02ad1ab1f1afb7b6a5b1f4398b440ac341e110da7f14fcad8c"
         }
       ],
-      "inputs_sha256": "23cf6bc38fa8db548a3de8700ad3c5ed2c0d9b74b14381e715148ae21052bf73"
+      "inputs_sha256": "11ba530aaac99972a967c30a3a5a6144b2a9d24f0643676295c23d6462e71649"
     },
     {
       "page_url": "tutorials/development/batch-jobs/k-means-clustering",
@@ -510,7 +510,7 @@
           "sha256": "7823e96665ab40d753530a2952e60aed28bbd3d8769e15dcb2baa457f506e593"
         }
       ],
-      "inputs_sha256": "7cc555b8d041b64f146828a71f0055f8b59c67040e62542e5d2625de15cc2e4c"
+      "inputs_sha256": "b216016fefde691c5b979fcd8a03b0a8727d6c09dec5c844333fc4ef1d0c0365"
     },
     {
       "page_url": "tutorials/development/batch-jobs/manage-batch-jobs",
@@ -524,7 +524,7 @@
           "sha256": "b50488bb357ed52155ce6dcbac18f30147511539ac002f4e259d04c995f37004"
         }
       ],
-      "inputs_sha256": "5d5deeedb78d6a812305366d4b024917fb797510e2a18891516fcdb4c372c649"
+      "inputs_sha256": "81e4f151dd6697e8c2c06d874ba30c02564db8eda8faaff92d851837cb41994a"
     },
     {
       "page_url": "tutorials/development/batch-jobs/primary-key-dedup",
@@ -538,7 +538,7 @@
           "sha256": "59fe132f19521ce61603b672224c7e143634435bbdb2c53e95c5c36075b36cc3"
         }
       ],
-      "inputs_sha256": "786488a8990217569e7bc2b51746600402a8db01c20a47dc03f0fae3a2b8e1db"
+      "inputs_sha256": "a668754057d3d00b31aa5d75c13e20704810a7a22d83f3605afeb70fb1a5e5c0"
     },
     {
       "page_url": "tutorials/development/batch-jobs/vector-similarity-dedup",
@@ -552,7 +552,7 @@
           "sha256": "31683d73c5cff398a5c40f6255da1d29dfbb19d82344088fa7331527bc632738"
         }
       ],
-      "inputs_sha256": "9e712f41c8d2f4041514fb15ac230c4bd55b3af061ff136d1047f283467c2e02"
+      "inputs_sha256": "f13bfc9169062042525885eaef2f00d8a84467d1283a86d213bec0864f13e972"
     },
     {
       "page_url": "tutorials/development/collection/collection-on-console/manage-collections-console",
@@ -571,7 +571,7 @@
           "sha256": "5c22e18aac8d81e5358791f2850f7597ca9cc027992d94c37dd7bad37605c882"
         }
       ],
-      "inputs_sha256": "ec67bdcd2af288e2154728a97cd9e88a4cf40a99bd9a43249b53e98d52cee524"
+      "inputs_sha256": "f15adbbd4e49ad72b576cee87311b33157a3a2864de3a2c522b4374eb67f885e"
     },
     {
       "page_url": "tutorials/development/collection/collection-on-console/manage-external-collections-console",
@@ -590,7 +590,7 @@
           "sha256": "fc929c126b091d761c7e058b282f5047d4f9d5e7390bc7db4e368bab3ee61aed"
         }
       ],
-      "inputs_sha256": "ba66772649f239a55cf51474bcafc23840d3adb785595eab1f44d13c230bdfe6"
+      "inputs_sha256": "bf4a63cb31caf9cf90df9861f80e6f95029460c98873dea8df01e060827a1494"
     },
     {
       "page_url": "tutorials/development/collection/external-collection/external-collection-limits",
@@ -609,7 +609,7 @@
           "sha256": "65324ed707e915c95da7285c747e6f4f386d19b59558d9d20e81ae361c8f534d"
         }
       ],
-      "inputs_sha256": "52b183fe9494c465c5dce71aa86b244895191e8cc6c2fd99aeedd6d4280344ac"
+      "inputs_sha256": "a1b33b1aff5dc9d543d95a0175c28aa7e299a585b4fe35e359c04f7a81b44dcc"
     },
     {
       "page_url": "tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source",
@@ -623,7 +623,7 @@
           "sha256": "5d3f25dce261980f29d4e92ef1a9bcbcbeb3567201af6971029cfb12e69f6df0"
         }
       ],
-      "inputs_sha256": "a6e9c559f9e17481bb632fc1d1aedb72e920aabf6df1008478b246f4e3a262c3"
+      "inputs_sha256": "53fdeeae1157bf407b6d546140b23b80fbc745ee5e50ad68a7067b9d94ee22fd"
     },
     {
       "page_url": "tutorials/development/collection/truncate-collection",
@@ -642,7 +642,7 @@
           "sha256": "3093e52f25526b0fcd07935ef05f382fde0a6c8eb991c150bf527d8746b52eaf"
         }
       ],
-      "inputs_sha256": "c169c995a253dac14b6132fc1aeaf63861e25e96180f4346c9e83078e474fa8b"
+      "inputs_sha256": "9ed1854d6d49a211dcc4f80ade12701c4211fd2f08d0c049fa4aa6b3e3024f03"
     },
     {
       "page_url": "tutorials/development/collection/use-large-topk",
@@ -656,7 +656,7 @@
           "sha256": "abf074ac49de7312939131e17748071e2886ec50bb3880a43957cf83062e3b73"
         }
       ],
-      "inputs_sha256": "eda8c13e3e20a633875bc8e77dfdb1143ed1be72626a28becd3ddaccf27b52dc"
+      "inputs_sha256": "fcd56071401c37aa631a56429f511d2b4d36725ce196c843f1e897d7163e3a30"
     },
     {
       "page_url": "tutorials/development/connect-for-lake-search",
@@ -675,7 +675,7 @@
           "sha256": "c46b17f6dbce44075ca0596f2b3bcb2452ac6733e4f1122545e90f781a5ff0f5"
         }
       ],
-      "inputs_sha256": "6a1fce52203892530e68cc129e1632124e783fe07874f5ef47d3ce739d6fed94"
+      "inputs_sha256": "728241487b91b6a1184b6bc40fea55b084e4c44c9e0815599f2b38c859359f0d"
     },
     {
       "page_url": "tutorials/development/connect-to-serving-cluster",
@@ -694,7 +694,7 @@
           "sha256": "0cd8d99da0363783b8c0b40b164a0ea9a8453aa4fbd29f66f46758165bc4e831"
         }
       ],
-      "inputs_sha256": "deb09c39d1731b3030b33911dd3d7f7b65d0626aabfb0560b8dbf0c14072a959"
+      "inputs_sha256": "5f10fdd5aceeef3c45979a9e0dd1999b6c7f3d66a9f55f1536241dc45d87ef95"
     },
     {
       "page_url": "tutorials/development/data-export/export-data-iterators",
@@ -713,7 +713,7 @@
           "sha256": "caf035773e21008321a7776b0a6033813434bf82b9517dcaad5e38b6e8069bb0"
         }
       ],
-      "inputs_sha256": "2b9d495c38c5c3d1a5719d15986f2f0a808636bea566cf97b44b3e3982948779"
+      "inputs_sha256": "210e4f8794852e1b9046ae895c52079f8dade609e8989e76964cad4504f276be"
     },
     {
       "page_url": "tutorials/development/data-import/data-import-format-options/data-import-format-options",
@@ -732,7 +732,7 @@
           "sha256": "8f2a6b3613c70c8d559902835e55a4670a3211e3a7d22c6f35661dcaea1463ee"
         }
       ],
-      "inputs_sha256": "8c2b1bfc858ac163f85aa0636674d49ea00e9cc93a872e8c2ef8c7afac459cf7"
+      "inputs_sha256": "7251ccf13a37efc89721e3741d567f8eca69230a2f1af4aa09ffb3f7d535c2fc"
     },
     {
       "page_url": "tutorials/development/data-import/data-import-format-options/data-import-json",
@@ -751,7 +751,7 @@
           "sha256": "c02788d6d65625c96e4374326fe9edcc159df321e7d2f554e6825ed8668d274f"
         }
       ],
-      "inputs_sha256": "f708b0bc56f97793025814cc2263181a869b4ac3116fdf07077dcd105fb38891"
+      "inputs_sha256": "061926c98df0e2347f1b60e88381dc6d13d2b3a60fb4471511cb88155d1eb67a"
     },
     {
       "page_url": "tutorials/development/data-import/data-import-format-options/data-import-numpy",
@@ -770,7 +770,7 @@
           "sha256": "53c535bbe96fd259c9d16661d90add427162e8c33a93c1da1914006e42a10046"
         }
       ],
-      "inputs_sha256": "02b349a4f8bba09ca9de8db3845f34f9c70cff9f61b349f613d76e4bab2d5760"
+      "inputs_sha256": "a9eb116bfb9e062cb397b22b8592cdbe3b2f4a7a43b26cb9c3521e60cfca1e21"
     },
     {
       "page_url": "tutorials/development/data-import/data-import-format-options/data-import-parquet",
@@ -789,7 +789,7 @@
           "sha256": "93ff3e98b29ddd9a59339fc851e63c4481a7b08bce2d4bf93c068745847072d2"
         }
       ],
-      "inputs_sha256": "5a23674fdf9860d1e96dce2e5b95df0a982f721516ad07b7d04ce81d07b8208a"
+      "inputs_sha256": "e4aa3342673276d636b7361546e8c613d2de28dd096d3164af053b65ef1ae491"
     },
     {
       "page_url": "tutorials/development/data-import/data-import-storage-options",
@@ -808,7 +808,7 @@
           "sha256": "e52245c221ca6dc181a5e70a013e4721ddcdffa3f0a2387046060c4671d23b2a"
         }
       ],
-      "inputs_sha256": "cd3a2a73dec99fb46d1544f17a9c64201849574815089a277b6766d752a7be7f"
+      "inputs_sha256": "2d212ce7eed927dbbf20cc5c4a617eb874a9f29cc992f8bb72ab25272b2989e1"
     },
     {
       "page_url": "tutorials/development/data-import/data-import-zero-to-hero",
@@ -827,7 +827,7 @@
           "sha256": "f217732ab23328dcecd7107f45cecabc71189e883ade8948b5367e6e567cb785"
         }
       ],
-      "inputs_sha256": "e9cdc5aecacf373be7c81254fc7e28391868ee0b313965303192bc140b56cf84"
+      "inputs_sha256": "6f708d02dbfafc7660c1c8181e026a80759db18bf2db106d9ec169bec7dc968f"
     },
     {
       "page_url": "tutorials/development/data-import/import-data/import-data",
@@ -846,7 +846,7 @@
           "sha256": "eca8e061710cfe904e3d3232ede27db98de4db9894157b390793480505775be4"
         }
       ],
-      "inputs_sha256": "639bb3ba9fb7abf79e8b0ac9e09cce44093da249f15e24061191c66a284e2f41"
+      "inputs_sha256": "51666b98f4d442bec9edc2dd3d02d597d84a7bb2119ab2c02280b067ff74da59"
     },
     {
       "page_url": "tutorials/development/data-import/import-data/import-data-on-web-ui",
@@ -865,7 +865,7 @@
           "sha256": "e4da0137cd9bb497c4f1164c48414dff0a65a48a3a72befc58f4f020ba1027b5"
         }
       ],
-      "inputs_sha256": "6c1b7c6c191428734e86e95d62955c835128bb20541418bde473aa2668d1d7de"
+      "inputs_sha256": "16c1b38bfc2c9fcfc827e89e1abfd6bb6455fbb53203c0fadb2dc858bedd4212"
     },
     {
       "page_url": "tutorials/development/data-import/import-data/import-data-via-restful-api",
@@ -884,7 +884,7 @@
           "sha256": "0e9db6529eaf2503dbc742fe598cef59df20b4b8ad71bfd91356a19ad0ac1e34"
         }
       ],
-      "inputs_sha256": "a39dd61b79e798864f59b28e3b328eabe4b3ecd6d769b9cd99c7e0fadd0e3905"
+      "inputs_sha256": "9f2b4ffe552056d11e450adc47e4ffd983587ff89c1a2ea75865868ebba6aa95"
     },
     {
       "page_url": "tutorials/development/data-import/import-data/import-data-via-sdks",
@@ -903,7 +903,7 @@
           "sha256": "9707de52b2788c1c6f572791ce955929b2e72f9a3747a3a105c676470445b293"
         }
       ],
-      "inputs_sha256": "5e200c5b2e2ab3feaaa82e21a307f8069b2f280cd869432cf80a13c0cb7f9f6e"
+      "inputs_sha256": "84c4a7a43b162da99e04564a90836cc6070312d66ee771e23e91e0697e645ca1"
     },
     {
       "page_url": "tutorials/development/data-import/prepare-data-import/prepare-data-import",
@@ -922,7 +922,7 @@
           "sha256": "56f32ade201e6fb2e1fb160b9600692e3c7e900ea2a78e8ee953ac9a4d8a034f"
         }
       ],
-      "inputs_sha256": "0b87f90e67f5c754918004162771eab5708c1c888031c7cb1846c22a1a09d56a"
+      "inputs_sha256": "9608e6d056b6f73ed84aed020b10885210cdbaded214b6111d8d9c83166a1d78"
     },
     {
       "page_url": "tutorials/development/database/database-concept",
@@ -941,7 +941,7 @@
           "sha256": "09ed8aca0513733af25c91d5cbcc3bf030ceba0a25b6990c55c9c776c54055b7"
         }
       ],
-      "inputs_sha256": "7e3a8ae4f51cf89a704128b4781d67fec5a40fe6e2d2be429655fdd37ab5d6d2"
+      "inputs_sha256": "0f68b097600672a4275686601171f8b1ce11c697f91fe68ac3575e7d5d1dbe24"
     },
     {
       "page_url": "tutorials/development/database/lake-search-database",
@@ -960,7 +960,7 @@
           "sha256": "6015593914c77cca370e841ee62af4de037f4331c1cbb301c584d1b8ece59b0b"
         }
       ],
-      "inputs_sha256": "1f7995eaf3614fc413ade6bade03b5505e8257b4a202183583cb97745cc90945"
+      "inputs_sha256": "5a026749a7a43036152d8a70b88a5ac10f9987cdea9a85a69515d696f21f1dda"
     },
     {
       "page_url": "tutorials/development/function/function-and-model-inference-overview",
@@ -979,7 +979,7 @@
           "sha256": "1565ad529c3189d536ab7c4150111d7f49fec9daaf66bf15d8fe30382cb7efb1"
         }
       ],
-      "inputs_sha256": "8eb76807cdea15114bfce29194b70eed6359736323a7939499a9d4ee3dcb71f9"
+      "inputs_sha256": "71610c5b7b885fcd9d1264f4145e038b7b3a9a3b30f85d77eb26a51a0c8b541d"
     },
     {
       "page_url": "tutorials/development/index/autoindex-explained",
@@ -998,7 +998,7 @@
           "sha256": "4e3fd9220de97ec29338d94f2d01f55d24aaa8132b19839c560ab05a1cea0a2c"
         }
       ],
-      "inputs_sha256": "5d999ad9d1271d896abca3b242fd96ed1a866cb2c4aec465030b190554d16ddc"
+      "inputs_sha256": "6539f3e5e0a342378a6431730b0cae332154887fa5bd152d12c675c849be89a6"
     },
     {
       "page_url": "tutorials/development/index/vector-index/tune-index-build-level",
@@ -1017,7 +1017,7 @@
           "sha256": "157a0a1e3a53b966ccbe923e60baa461a38b74c69a6f3401b9aadddfe3b959c8"
         }
       ],
-      "inputs_sha256": "878dc06eb9e4bf65a3defc84a30e7f662486367c262ef8de19840012d3542b2b"
+      "inputs_sha256": "08f4616dc0ad8b02de56b51f94a48c926f0846d01be4d04fc1d86bd4e2621760"
     },
     {
       "page_url": "tutorials/development/insert-and-delete/count-entities",
@@ -1036,7 +1036,7 @@
           "sha256": "726ac8811850ac3b0ed0912fd61ec76d739faee55fbaa5bd1b5d33d7cbd36552"
         }
       ],
-      "inputs_sha256": "47c70c507c52cca4d669e9af6a30f239ca948b0c56beb9fdb6695be96e4a7cba"
+      "inputs_sha256": "aaeeda04e788b42b96b7aa46eab80d28f6a0271b75dda31027d5fcd9533a83ba"
     },
     {
       "page_url": "tutorials/development/schema/schema-best-practices/schema-best-practices",
@@ -1055,7 +1055,7 @@
           "sha256": "7e39c7ddf11cac9eba5d3fa7ea31671e1b9e88f293c16ebe500b1b2316eaa6f7"
         }
       ],
-      "inputs_sha256": "af9c2b930ffa07677c2f91dc0d9004432b69abfa972e47fa470b2bb1d970e189"
+      "inputs_sha256": "fc694f845cf6b8b2e27bece7f9345eba7de0438db43e29ead629fa1eb9b7921d"
     },
     {
       "page_url": "tutorials/development/search-and-query/dql-sessions-external-collection",
@@ -1074,7 +1074,7 @@
           "sha256": "8f0f7a4fadb24f2ae28a57c18602b12a9bb4b9917b41a1600013e6b5fbcd8712"
         }
       ],
-      "inputs_sha256": "40392e3a575cd5c969a0d1623e95809c982cdaee94003c68aa8eb2fe11de2df6"
+      "inputs_sha256": "60649fbc1a622567cab2fb684c8bbb10731de9957548f863bbe43da71e8e6bd7"
     },
     {
       "page_url": "tutorials/development/search-and-query/tune-recall-rate",
@@ -1093,7 +1093,7 @@
           "sha256": "07517eb405e28bc05710e859431b5e11bf5adb95ec03685975cdd5d6ce97fff9"
         }
       ],
-      "inputs_sha256": "09492560a1fb3841155cb31f1b9483b65c3eb7c189a9c58e08c972594504ea52"
+      "inputs_sha256": "7bb22f683c78503db8b36cde703ebc9858a46306ae6985570c62e923f24f62a6"
     },
     {
       "page_url": "tutorials/development/snapshots/manage-snapshots-console",
@@ -1107,7 +1107,7 @@
           "sha256": "b722a47e5be3fd90a99274d816b05326636a87b2ff394e10b53d37229cc894a4"
         }
       ],
-      "inputs_sha256": "b68a9e8b479b022985b5388cb5d8deb16a62eccdd42392d676ba3e395f149ec9"
+      "inputs_sha256": "03bd85418813e490c47c6f94ae3c23c6c96aebc10836bd13759c7c836cb630f0"
     },
     {
       "page_url": "tutorials/development/volume/external-volume",
@@ -1126,7 +1126,7 @@
           "sha256": "e5c146e51062edc7a9e4703e266913d42f5313ed46d2137d2f6a68535c7cf32a"
         }
       ],
-      "inputs_sha256": "e37e0f1eee9444c3c5009c0b95ab951c3c04cbaca16e8b17e289c5b524888e8b"
+      "inputs_sha256": "57767c13d73a6c695394d7206ff354ecb5e4c7119eca62fa56f5aaf3d3bbff42"
     },
     {
       "page_url": "tutorials/development/volume/managed-volume",
@@ -1140,7 +1140,7 @@
           "sha256": "47ed9ce1b8ccc5a51728120f0609be8ae94483cab4a430bf2988a87958f8f991"
         }
       ],
-      "inputs_sha256": "12aa74d9855a1042f6afb4c30fdb18949ccad24737d59659e3bf8783c60d6597"
+      "inputs_sha256": "8207dd1970aff3e8df0a24bc6574f6ec7c2f0a5d5546053308067bee348284e2"
     },
     {
       "page_url": "tutorials/get-started/cloud-providers-and-regions",
@@ -1154,7 +1154,7 @@
           "sha256": "b0e2e114b0b2f6803bf93d15179d9a00081707e2a3aa5723b148aeb000d6e06b"
         }
       ],
-      "inputs_sha256": "8875ee9f6003d0a39cf2b1d27753cfaefbb5b44691825c6632f293db144f938b"
+      "inputs_sha256": "095c2fbae5563b651887412600f0d77d54fb564fdf4b57f3b3c9858c5a479d35"
     },
     {
       "page_url": "tutorials/get-started/cu-types-explained",
@@ -1173,7 +1173,7 @@
           "sha256": "a65e0ee4a86ddc05471f0144656b5eb33edbe852c59fa59a03a206943b86843c"
         }
       ],
-      "inputs_sha256": "546081017add2daf7481c26d34d76440293a7a01480590b0ebe6b94fdcbbe647"
+      "inputs_sha256": "2179b02621bf5d10906ae910e6abef1fd866413923ab045ff8976ca9a1827400"
     },
     {
       "page_url": "tutorials/get-started/feature-availability",
@@ -1187,7 +1187,7 @@
           "sha256": "aad60a966f9a414f547313c4b998d6f8b61bb376822af54afe761fd7389af4ca"
         }
       ],
-      "inputs_sha256": "7c69747e57add2c787bec8dc4d62015789b67a9ce34f52ad912611d4a0644cce"
+      "inputs_sha256": "cf726ae02798b88381466331fc4cd3385618f31277d8913af4df6840858dbc5e"
     },
     {
       "page_url": "tutorials/get-started/quickstarts/cli-and-agent-integration-guide",
@@ -1206,7 +1206,7 @@
           "sha256": "7174e2b23ac33aab7350c0d0d1444d578e3f86409034aa5a5ac470f5251ef796"
         }
       ],
-      "inputs_sha256": "147af8d7c86fc7f425fba1031d7a1c2597b9fc49ed5cbcbb6989c033d59b7ac8"
+      "inputs_sha256": "f95e64c3ed0d30d99fba09f489becf2ce96d0df16130591a9047f7147182aebe"
     },
     {
       "page_url": "tutorials/get-started/quickstarts/quick-start",
@@ -1225,7 +1225,7 @@
           "sha256": "cc8cf9c9c31297133097f158935e77baf4cbfc8ad223ac2b18cbd2ade516e293"
         }
       ],
-      "inputs_sha256": "e3e2891b3aca486d2cb68b35e31cefd2d849014b75c4d739a78e7f3a72a111bb"
+      "inputs_sha256": "18575105836b9a0c8f754984ba54cbb06a4180984408017c822332bebcb5e8d4"
     },
     {
       "page_url": "tutorials/get-started/quickstarts/quick-start-to-external-data-lake-search",
@@ -1244,7 +1244,7 @@
           "sha256": "24d7559030ffd0fe6696cec04a39311d4a05efd7f0da2bd333b10dacedeff5fe"
         }
       ],
-      "inputs_sha256": "e31b45a807e91964b5692417349d62ac0c8eb87a0bbd0181ffdd4b6e9b8482e4"
+      "inputs_sha256": "9966c39b2a0a6a285eae04afc205ef1ce601de47abf33cfe72f5f10b619ed908"
     },
     {
       "page_url": "tutorials/get-started/quickstarts/quick-start-to-lake-search",
@@ -1263,7 +1263,7 @@
           "sha256": "4a9869fd4e0b99e39b5637feb3a30b2e622dbc5b79d7b15ef68ffa80285c7c55"
         }
       ],
-      "inputs_sha256": "e19ae2c9891d464db9e15517544848079c2165fec7d2093976a1a80b0eb241c9"
+      "inputs_sha256": "39e871ea3a9ca0410cb72714d2c101edc085e5e0a540e34da1ba997fdfb594a3"
     },
     {
       "page_url": "tutorials/get-started/register-with-zilliz-cloud",
@@ -1282,7 +1282,7 @@
           "sha256": "f2f4f21ae04b716304c1ba376bd7a7dff3361dfd0dc23490490ccea392d9e5c4"
         }
       ],
-      "inputs_sha256": "7ca5fedadb5518bf640e56a358004eedb9ebf074f30addd2662ab5aeda2c11bb"
+      "inputs_sha256": "c944a59512e056a912aa5ff7b7b8083bc427f443dfd86dbe2d74db0ed6e61063"
     },
     {
       "page_url": "tutorials/get-started/select-zilliz-cloud-service-plans",
@@ -1301,7 +1301,7 @@
           "sha256": "a7938d51573d8defb170249dfefddf70c497ca57f2b34ac4647b7938bbbaa95f"
         }
       ],
-      "inputs_sha256": "459a505cc8a7f4a3f2293df37938deddc62c30d6dcc489df2af1b4480b1e35ba"
+      "inputs_sha256": "e0e27e741181e1056929f684f021faf2910487ce33270ce9e60bffad1e538fee"
     },
     {
       "page_url": "tutorials/management/access-control/access-control-overview",
@@ -1320,7 +1320,7 @@
           "sha256": "b630f1ec263299b2bd03454b50bcd39aa161cad5b2d864dd6da4f3bb5731f535"
         }
       ],
-      "inputs_sha256": "ec9eeacc400091b4211cb86c81b4283647d51a28ff4a6b1279edfc3fbf535729"
+      "inputs_sha256": "cd614424c689df00f51e6d39b8fa7b5d83b88c57790e1177077eeab9ff57adbe"
     },
     {
       "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
@@ -1339,7 +1339,7 @@
           "sha256": "b8a27b7572b0dafe054373f39f8116423c0c22ebda6060b360a911bb4eb898dd"
         }
       ],
-      "inputs_sha256": "6748050557093bfb7b8bf508dad996b8faa3c1c4790bb32257ca3092e035c4a1"
+      "inputs_sha256": "e6f60fdad9af754489ce9d850b2e05adad4d5c18c8fb4f7386bae98557e5f2ac"
     },
     {
       "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles-sdk",
@@ -1358,7 +1358,7 @@
           "sha256": "5206fd301b8c49c9c66a87fee720db1292cefa0e5d347c0fbbf75c621e62b39c"
         }
       ],
-      "inputs_sha256": "057f1ae45c1540b035a3f60579644e71b867e40a5fdee79686b70724849dde90"
+      "inputs_sha256": "c30435d4c0d3cdc0cb98793ef99f384d984d9c4ccdce92368203104ed58c4220"
     },
     {
       "page_url": "tutorials/management/access-control/manage-platform-roles",
@@ -1377,7 +1377,7 @@
           "sha256": "f5eb3dce7d09a6c7131f05d51b0f6e65df413630e4e71a340229c235773be8a1"
         }
       ],
-      "inputs_sha256": "4c734ba57315d19700b136dc7514e470a14c771b20a998bbf47bfd271533cd8b"
+      "inputs_sha256": "54d0bf9eef9eb64307158035fe3b94f201efb5f82281af9d684ad97f9ffe20e9"
     },
     {
       "page_url": "tutorials/management/access-control/manage-service-accounts",
@@ -1396,7 +1396,7 @@
           "sha256": "ced57dda60a06d3c7dba76c9f5443ee943aa4497a8a3fff8c8a2be4349d3bc73"
         }
       ],
-      "inputs_sha256": "229a010b5d2f76f031a6d39689a2f6fc5730d1d128457aae52d97218ba7fd616"
+      "inputs_sha256": "7240c316fc0d8e75d2af8df9a8b739d4d59338ef6330342c8f232952cfbd8eb2"
     },
     {
       "page_url": "tutorials/management/access-control/privilege-reference/platform-privileges",
@@ -1415,7 +1415,7 @@
           "sha256": "ab308d5a5ce3810d7aa046302339eafd02c4f5091a21f0d90ed07df7420dca7f"
         }
       ],
-      "inputs_sha256": "60639326818667bcb51d1387f72a18cb8de3b6e0a922d6352d14b0d81e20a2ad"
+      "inputs_sha256": "148d667ef8868e09088672b548720a352ebf1a831e5b46af373d4ab85ff87dbc"
     },
     {
       "page_url": "tutorials/management/access-logs/access-log-overview",
@@ -1434,7 +1434,7 @@
           "sha256": "129b61cb33ef7344add4de47556c27cfbf61aa1003a02c147d56c5d3e73f46b7"
         }
       ],
-      "inputs_sha256": "ee95f4f13e0942518060c81a187079108fa1197a863186764f35d3f410385c76"
+      "inputs_sha256": "1c405fb7ddf400c6eef71b154370375b00504f1e3656e454bc181603c401b98f"
     },
     {
       "page_url": "tutorials/management/access-logs/access-log-reference",
@@ -1453,7 +1453,7 @@
           "sha256": "664b606b106fb58694538c6fec01d293f4c496d88b8133146879c408100a20fe"
         }
       ],
-      "inputs_sha256": "1706203bb3a1cb5ecd840023d101c811a1027013e0be159d7dd58d813fb3bf1e"
+      "inputs_sha256": "69eca44aa64c9edd5fdd4d9cd23e1d2f8f9ca84943d128bbc8a2b03b05829aa6"
     },
     {
       "page_url": "tutorials/management/access-logs/configure-access-logs",
@@ -1472,7 +1472,7 @@
           "sha256": "cc4410ee8758c192cd4da89a4e1a860f27500a23da47012a6b60c7b22d8a5be3"
         }
       ],
-      "inputs_sha256": "b74104faf72c4ba2b708bc548128e0784757c13a4734a2e8ddf5aa62e75d0a52"
+      "inputs_sha256": "44a4250695c9767c6817b4a6fd2e5cde271606c47e1d1abcdec2c9ff72f22b52"
     },
     {
       "page_url": "tutorials/management/auditing/audit-logs",
@@ -1491,7 +1491,7 @@
           "sha256": "f5bb0cb862e8bea854e2a401f8867bf2e480fcf869a00ccc9fd11c81c44706b5"
         }
       ],
-      "inputs_sha256": "7f20d7a05d0ac7fe485244ee47d541cff006ce2df254924d2a48d3de9f847b25"
+      "inputs_sha256": "166ca48c32c464bf7fa1005db7b2df43761f3cb4ddfc4129db3b564b926383a9"
     },
     {
       "page_url": "tutorials/management/auditing/audit-logs-ref",
@@ -1510,7 +1510,7 @@
           "sha256": "8735f838679c40f6a1d23d5aa45f409e697e41766c54e63ac7da2eeeb206fbf2"
         }
       ],
-      "inputs_sha256": "e3bd4b4a332327e736cf008b7a45012b8e37fdc1c994113dbb5de884542cc49d"
+      "inputs_sha256": "467d54fd72bf8f9b74010133e765e50a5fa9190a1fa2636214d000d0258d3d98"
     },
     {
       "page_url": "tutorials/management/auditing/view-activities",
@@ -1529,7 +1529,7 @@
           "sha256": "022281458bbd3c51a78dd6a241d317288cff5fddff00c01ee4da027ac4822cb9"
         }
       ],
-      "inputs_sha256": "053098a6b20360f23bebb9da76f71e74ada816b4cd39f46bdca344110f706b49"
+      "inputs_sha256": "1be9d767d3709f9efe9d974de4f9da84e98deb6b1269dbbd8c53c4033b0dcd1c"
     },
     {
       "page_url": "tutorials/management/authentication/cluster-credentials",
@@ -1548,7 +1548,7 @@
           "sha256": "8635fc5d41797ffd1daada54bf0bf984a71f810c1e8467248b16b38c492d613a"
         }
       ],
-      "inputs_sha256": "326bde3af661b65c431afd2c182dc07d9447b2dadfe682408e46a8e93ffc0250"
+      "inputs_sha256": "6dab5c9e424d02ac6898d96969b23ad990e57ed00096cd7820ed055ced1057d9"
     },
     {
       "page_url": "tutorials/management/authentication/email-accounts",
@@ -1567,7 +1567,7 @@
           "sha256": "96e86d919f322ab41b6db2a3fbef21e6ee50271ac9d6c6c3ffdf881036da0a61"
         }
       ],
-      "inputs_sha256": "4c549feaa105a75aff5d52ec55b217d92aca518fd47af05aae804c2c90c7e6dc"
+      "inputs_sha256": "86b3e812512d4b74e1199f4d1101a843d3ae1226c4e9847f355dca32f804e231"
     },
     {
       "page_url": "tutorials/management/authentication/manage-api-keys",
@@ -1586,7 +1586,7 @@
           "sha256": "b444432ea0169c2b4aaa462978db2a7aa5258e9fcd2a669288858c5630e5b461"
         }
       ],
-      "inputs_sha256": "4fe2d9bbd7f4727fc782b91ba05d71db7fe38370a0c0dcbea0dabaf52652db98"
+      "inputs_sha256": "318745cd69e6fa04d8fc70c95662872a1fb1c72a5cb7da1e6e0ca6d067d9152c"
     },
     {
       "page_url": "tutorials/management/authentication/multi-factor-auth",
@@ -1605,7 +1605,7 @@
           "sha256": "7cbfb491b5d08f994c376cc61a9961bd7505bc9199fd178622189c12684a7632"
         }
       ],
-      "inputs_sha256": "57e149aa2ba3fbbf61b8f16d08ff346dfb1416280957f9b1f4d80b5e9cc470d0"
+      "inputs_sha256": "77458d3fc3f5a67ca33248244323cb923e2e67849cf9bef278c2ab6e75b0e046"
     },
     {
       "page_url": "tutorials/management/backup-and-restore/backup-to-other-regions",
@@ -1619,7 +1619,7 @@
           "sha256": "75fa45771be02d898fdab72be0b0bc21db8ce0d63b4056d12a4d28100295f450"
         }
       ],
-      "inputs_sha256": "25df83934ee9a4f59bbc31c6d8c69b6acec566fa65cadc5e0a238e11c9a787fb"
+      "inputs_sha256": "dcb04af0b16e8cdd616f1109d56d43951362c16c1316ac643b6de3a69239d762"
     },
     {
       "page_url": "tutorials/management/backup-and-restore/create-backup",
@@ -1638,7 +1638,7 @@
           "sha256": "73a2d099e8b01c0675e9fc1e114bbe46d349c0eed3dae962dd5f347b91754657"
         }
       ],
-      "inputs_sha256": "831811e18ea712b59f62884825b672ac658ad30b0fc5988786bc8b78067c6ef5"
+      "inputs_sha256": "dc10b6e2dcc3af03f89f08d67778bd46de33b0e2c77a34a52816e5cf032566a6"
     },
     {
       "page_url": "tutorials/management/backup-and-restore/export-backup-files",
@@ -1652,7 +1652,7 @@
           "sha256": "46a2c349b3e32c7d4bee3ea6b66c2ddabde2667875d22aaba1491549b9ffa10c"
         }
       ],
-      "inputs_sha256": "42c29b26ffb08dcb7bbbb5d78c6e00ce0c838bccceb788bab11ac925622a5519"
+      "inputs_sha256": "1da70f59290778e622a129de45f8e5725fe64a55e83e880ffc7ccffc93425596"
     },
     {
       "page_url": "tutorials/management/backup-and-restore/manage-backup-files",
@@ -1671,7 +1671,7 @@
           "sha256": "117d8d808efc89cbf5b904a34a51a74f5d5c2901c46aa2a41e17778d66ca272a"
         }
       ],
-      "inputs_sha256": "d88b2e77515ba077b022c4e08973c5728d56914bbfb0f97c400ef848283c8245"
+      "inputs_sha256": "d2a5700bc6c6c552a7e0ace94070786a50105f23fd5778324722f79e26c248f4"
     },
     {
       "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
@@ -1690,7 +1690,7 @@
           "sha256": "ab5e6d3c62a6187a1c9221b9da8257db8f7d090763216b174cc7d3017927be3a"
         }
       ],
-      "inputs_sha256": "3efa5a3c4c7547edaf0a1d7fa0f65a4f441bcaa45f61f2e73de9816553fe3f6f"
+      "inputs_sha256": "5a9f88e420483143a61a743670db6a3deb085771a255c7ab82cc91916654c5cd"
     },
     {
       "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
@@ -1709,7 +1709,7 @@
           "sha256": "15cea764a04b4018062a378226665b6d5b00b9c389368a53fd779ca1422d65d4"
         }
       ],
-      "inputs_sha256": "e4de621466bf01e0248ef8735797e14a97dd935ab8dd76b21db032fc4732b3a9"
+      "inputs_sha256": "6fd2655171acb11029078fe8fabf1d89201284fe05aef980d8213b7d9c2e1c85"
     },
     {
       "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
@@ -1723,7 +1723,7 @@
           "sha256": "6070b4b802d8c2a9023648fe488667b142c9fb5c144f27c5ac69786bd56bab73"
         }
       ],
-      "inputs_sha256": "07508ec4ee5b10260af70ce842a9f084dcd3c20968d341e522f137ffbc920142"
+      "inputs_sha256": "dadad21091228df938acd3f88c48230c3056c498558a8c172d416f33e15b9ccb"
     },
     {
       "page_url": "tutorials/management/billing-management/manage-invoice",
@@ -1742,7 +1742,7 @@
           "sha256": "d47985821a25d50f3a30c3e263379a780ff215f317309968c0506148e3341bd3"
         }
       ],
-      "inputs_sha256": "76057680d5565919933729acf3e5f9888de8ef6bb06ee874b287873042b1ea49"
+      "inputs_sha256": "c81c963f3c90b935185cf5550e6245eb38c8fd77f8001f4aa410c059fad54163"
     },
     {
       "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
@@ -1756,7 +1756,7 @@
           "sha256": "3c1f3042a94b26a7489138a536bc26f5cf705164ce41130568ab4df85d1b9c4c"
         }
       ],
-      "inputs_sha256": "abe1491db6dd3537343b6c231e121920f763d688f6440f4aa3c71e0295a56ead"
+      "inputs_sha256": "e1fd7066a2caa5db6c1ab47dcd5615e96bc59ae1dd202d9937adea25b923e3c8"
     },
     {
       "page_url": "tutorials/management/billing-management/payment-billing",
@@ -1775,7 +1775,7 @@
           "sha256": "d592e1e42fd5aa13b6e96f4844a0369bd7c268a1feb8ad85554ef55e4d50ad99"
         }
       ],
-      "inputs_sha256": "a2cf6dbfc7ef020d56e8f2f22b059e0d7bc620173214dc39b0051964130d54fc"
+      "inputs_sha256": "1c0d73174bb4fa63d5369f48287175ea45f5d58531c948fefcad5ad82102a944"
     },
     {
       "page_url": "tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-aws-marketplace",
@@ -1789,7 +1789,7 @@
           "sha256": "17005c7b54bfd94d5c0930e4951e1c4630d02b8ca204558fed91b6666c2a5d7d"
         }
       ],
-      "inputs_sha256": "d9b9d3be0e083f16ae14339b8cf95692aaefe8c7924d65415f254fb93b9d7217"
+      "inputs_sha256": "e2e9ee000b2fd7e3aa06d3265623042d7cd9391c11fc91abe0a25d847b522067"
     },
     {
       "page_url": "tutorials/management/billing-management/separate-billing/separate-zilliz-cloud-billing-on-azure-marketplace",
@@ -1803,7 +1803,7 @@
           "sha256": "307feb6eda633bf6727e20b26e05f23b58cd30b3e0cbf0e02e86b7df33803873"
         }
       ],
-      "inputs_sha256": "3372373f7a404fae1f3f97e722f661769cb34fbd90aa929ab1928402161c79d0"
+      "inputs_sha256": "bc39e62afa21f35962f8d8c765cbe9bebe9a33fa4350858f77a430604b7a7003"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/advance-pay",
@@ -1822,7 +1822,7 @@
           "sha256": "d92be2efc48f262a515e4b41c17549568b094f8ad35d533fa88603fe30f3d0d3"
         }
       ],
-      "inputs_sha256": "a3dd3e80c400eea0bf211ffda67153bcd59206ca1205b28249d1fb2de89f1bc6"
+      "inputs_sha256": "4f1c1c315418ef5565a4f504fafb988abc984a3466983b330add2f7274b16951"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/credits",
@@ -1841,7 +1841,7 @@
           "sha256": "eda9fa02b1f6fa397bcd0fa3c98d4f455b48563646ed895bd4e052323015fec2"
         }
       ],
-      "inputs_sha256": "8636ba8bc80ce6f00d67bb203f8b060a1a24d9ca512a22eddf877b5ded35a283"
+      "inputs_sha256": "cf31470b756d0dfba8ab7274a1ed9911d0d2b0bd3a97365f4d363e91ae9351a3"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription",
@@ -1860,7 +1860,7 @@
           "sha256": "7e4bc80a54488f9a8a177064434c1b4c78318a2f044d8488ae141a773725c9f8"
         }
       ],
-      "inputs_sha256": "5458b8fba6e872698bcaec23c27ccd11d2445c108e2af84f4532dff85f0255c5"
+      "inputs_sha256": "009ed53450827551db2554964d3372da74834b19f544cc5390c7f68638159262"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace",
@@ -1879,7 +1879,7 @@
           "sha256": "b312620f57017dc8698deb4e0e5fc2f120afa3ca5b8d6ffc5031559f2c01ec29"
         }
       ],
-      "inputs_sha256": "edc79d2446bb450fa82ec1a93eaf20bcac0baab573b274735362a00668ed9344"
+      "inputs_sha256": "81c76c3920e969da73054b167c713046790452a812826f7d97bd244fb8e40e40"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial",
@@ -1893,7 +1893,7 @@
           "sha256": "c06952219e31641888ef8769b2dcbcc4f838ff7b81bd9ecb0e5060a8bdc1f822"
         }
       ],
-      "inputs_sha256": "9415a530414b5350aede01003cc4eef77bde19f7bf860a030eb71537255b3438"
+      "inputs_sha256": "4da5aa4e2b9d2dc04db960dcc64d79de3d7748a3fa51a65a8b874b030e4c656e"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer",
@@ -1912,7 +1912,7 @@
           "sha256": "71b09ed778d06e760948a19816392937335ffc6cbc69e9bddf03cc834b04c2db"
         }
       ],
-      "inputs_sha256": "cd6367ae32271aff89a7a0c60aa620d3e13b3c37dfa26a18c3cdd8c5db52680c"
+      "inputs_sha256": "4452208ce69de3f17a9913b8b0ad2451f7720fa986b237ee4deacfb9f2428d0b"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-azure-marketplace",
@@ -1931,7 +1931,7 @@
           "sha256": "0e781f17688b559fc58166cc4c98ef61684dbacabdc3f63c7f177aaf3fbd3810"
         }
       ],
-      "inputs_sha256": "322eb04bd7ee0c96479872a5f0f126e483854b59c7dfac5dc94a5214972ead61"
+      "inputs_sha256": "8b23360f219a8804e80c42eba55ec7aa4cb92f42ae5c46a95e7616bd2de79f47"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace",
@@ -1950,7 +1950,7 @@
           "sha256": "456822cdfeff7f56ce852400f363dcc7c779f8eb0926dc0ae3a179a5727e2ada"
         }
       ],
-      "inputs_sha256": "e0c861c83fe12649c97a87b6682eaceff05b0235048d9dea1ec9638226239a5d"
+      "inputs_sha256": "fe00272736ebe730268e9c0c1627b8799d188ab0442e6ed0be37c941b8b3746f"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-gcp-marketplace-private-offer",
@@ -1969,7 +1969,7 @@
           "sha256": "b712cd58a0cd613b1f86f5998be0f7fc436c0969c6aa2479816d268a19188a03"
         }
       ],
-      "inputs_sha256": "f9ee4cdc05fbd8aa7ac50b67a2c01fd91a9002729f3b01bbef84c094187d6011"
+      "inputs_sha256": "59d4a5a7f1d12e7c93328a2b30fbc242bc4daf0adbfa47ea6b74b95ba41c4d37"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/subscribe-by-adding-credit-card",
@@ -1988,7 +1988,7 @@
           "sha256": "f402c7d0322abbd3a262f278fb817e816e90c934e02ecf09ba75a206d6e8fe82"
         }
       ],
-      "inputs_sha256": "5043dd9fef72f1269289cedb2a80d936a45866c12255ef451603f1a424498b39"
+      "inputs_sha256": "3ea145a3f1dcab688302be8cf68c7c9907a11b145a9b2b25f8f847a5af8847c4"
     },
     {
       "page_url": "tutorials/management/billing-management/understand-byoc-billing",
@@ -2002,7 +2002,7 @@
           "sha256": "0b7bdb8bc00c5d16debc87a9cb1bc228bb003b0039dbb8ee0cf402b482b8574b"
         }
       ],
-      "inputs_sha256": "a1f18ea7da890bb2550efe1b05b4c5282ba42d13ceeb117a9b58920994dbfb96"
+      "inputs_sha256": "8bbdca9df1796c615f883c8ed68aaf1fb14e2c014eec0bbcc195b83e3490a33c"
     },
     {
       "page_url": "tutorials/management/billing-management/update-billing-profile",
@@ -2021,7 +2021,7 @@
           "sha256": "6e842364dd28ffb82dfae11c2bfc0631e8a240fc0335da49d0400d5cb45047c8"
         }
       ],
-      "inputs_sha256": "05050bdf0142ae22058ac04634f72eb3342114d61885ddcd23a3b3a592561c39"
+      "inputs_sha256": "86c1f5015883129f88352be7f88b65551aae3f8308278744ab31caf81c7b52c3"
     },
     {
       "page_url": "tutorials/management/billing-management/update-payment-method",
@@ -2040,7 +2040,7 @@
           "sha256": "0dd5ae6edae4e158ba52d187d5b631689e84c756b376c2d4e80384f9ac970687"
         }
       ],
-      "inputs_sha256": "4a94f9916d29cdffe5a867a513d30f4a51b8a60ae645d4b16884fcf7eecf84fa"
+      "inputs_sha256": "a9516f0928882e1ab3549ccb9501555452d6463aa1e0e6c63a912fd12d3688d6"
     },
     {
       "page_url": "tutorials/management/billing-management/view-invoice",
@@ -2059,7 +2059,7 @@
           "sha256": "826d5ee8b0b557f35572f7654d49927164fdac82cd729106f5c9da43e962ee89"
         }
       ],
-      "inputs_sha256": "cacf9504f73c0c4f089bec3cf1fd458de2945a43ae14dd996a5e49dfe14f9218"
+      "inputs_sha256": "dd666f179f38851bc969748154f3633138d52a839db23a2035186f137ad74be0"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/connect-to-clusters",
@@ -2078,7 +2078,7 @@
           "sha256": "9d000712798c8e0ac72005da1b696c6237c479be1a40c5f6e134a354c7258887"
         }
       ],
-      "inputs_sha256": "3cdd662a4ce248a69303543db0f9b6241f206c6669cae707613aef56cdff0374"
+      "inputs_sha256": "2231be76472578f04e44683924223512a6316515a3cb3d79467b470a2c7babcb"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
@@ -2097,7 +2097,7 @@
           "sha256": "8544f553653d880bb23842fcb952b99effa33332c6c34e032372a08d51b8d904"
         }
       ],
-      "inputs_sha256": "cb3255e94cc31e24fad57d3a9fd34454e36e2abe862ef849d360785463dabbc9"
+      "inputs_sha256": "9b7f8d76c2778509a13095691a89d704ea3e9a781f1138a2d5023ea9022f8461"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
@@ -2116,7 +2116,7 @@
           "sha256": "92d326e6df7f4783c7810e14836eaa7095af741d57946d6408c4f85b107af369"
         }
       ],
-      "inputs_sha256": "d6a9f75ce3781f3cc94ce8d4a16beab0b7b87229df5ad1e6f4421dd564d4ec35"
+      "inputs_sha256": "6d6e1e3e2339ba20eb261bd41acd05a505a7aa641fc916a19976a5583eee0436"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling",
@@ -2135,7 +2135,7 @@
           "sha256": "4037c2ee8632efcd8f2266564030e02bb2253d843d2ff0c3e6c2f0aaad6344f3"
         }
       ],
-      "inputs_sha256": "a087c3a65af402c2558e4822d41685601ec2f160a6ef358e4c764edb4fa1da62"
+      "inputs_sha256": "3e06544e28075d69e17992c4cb78886f151ba1c95da6dd93b6631a289b3b24e3"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade",
@@ -2154,7 +2154,7 @@
           "sha256": "c8500e290275508f247a9855a59f1ce3ce18a61afa84a5ec3eff4e5f857a3fe5"
         }
       ],
-      "inputs_sha256": "77ae46ba2ff36649beeb79c41f45f38bdddc0188515a6969bcbe5db01c5e0969"
+      "inputs_sha256": "f548c7eec52f6085904a575228e0ca535a4ddbf1c72783f9c6b0254351e65c74"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression",
@@ -2173,7 +2173,7 @@
           "sha256": "bf26a2d90df14364e907140359b78073e2540ec54eacf330f75ea70d0641d2af"
         }
       ],
-      "inputs_sha256": "47f1bccce43a2d6c446acb7f2979f238037b2a6c1a3d801de2ec44da5a644a7d"
+      "inputs_sha256": "d2075a3b2391ca6f63e2935a17207623b9e52750763a8c0a8043b2a254903534"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling",
@@ -2192,7 +2192,7 @@
           "sha256": "922de34a8a5e22ac18b56f7432f8c64ee23974a366a2fc2efca21c41de090536"
         }
       ],
-      "inputs_sha256": "77ef36400bc0f3d972608b91bad80c352420078027c0078b029034dcc7e079fb"
+      "inputs_sha256": "f45ac0b547dc4253132e750124b15f7aee68c5fdc4b08c3c7ed1d7ca77265007"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling",
@@ -2211,7 +2211,7 @@
           "sha256": "5283e2745516f6655b8de6762dae1fa0c6b18b3010c3d7bf88956012af885bbe"
         }
       ],
-      "inputs_sha256": "744eb75e19d4ded741da0149cdb76738a4547385222eb331814927b35d2c9298"
+      "inputs_sha256": "9301af4f0c53885a4d061b355b17a4c60d283b9645ae74d64d285dd78261e4f4"
     },
     {
       "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling",
@@ -2230,7 +2230,7 @@
           "sha256": "3e56127506312fbf5daebbb6b86dcafddeebb3585f00f1b7a476818fc2a37c98"
         }
       ],
-      "inputs_sha256": "8d1a9dce82ede69f87a1f3ec27e8d2b81d134d50159b88da7f640923b3102025"
+      "inputs_sha256": "f8e818c069600c07e67a6019d713edc1240d95ea53ead75a11befa3f7dbf8bed"
     },
     {
       "page_url": "tutorials/management/clusters/free-and-serverless-clusters",
@@ -2249,7 +2249,7 @@
           "sha256": "10755d457640562e6e8a5d884f5283f8cd43622467169e06da2f3d846537e4ed"
         }
       ],
-      "inputs_sha256": "2ac5f24fb6cee0e940998874e36b067696d83faeb0496e808e072114c11b6a38"
+      "inputs_sha256": "3a12966f1a7612971ec4c9c34bbafbf663a9abff4ec14923d5c0f0fac836af83"
     },
     {
       "page_url": "tutorials/management/clusters/global-cluster/connect-to-global-cluster",
@@ -2268,7 +2268,7 @@
           "sha256": "985ede2d49daadd32cb2e7132d70db1d782538ffe935698ea703917a0fc3142b"
         }
       ],
-      "inputs_sha256": "29b9c4124f341635e9ca8dc50dae903e0dcf7743a1c5c821c639e750fe82fce6"
+      "inputs_sha256": "9009aa8855573009099f42bc7930ce4ddee078900f71688c36afd7bf0f630371"
     },
     {
       "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
@@ -2287,7 +2287,7 @@
           "sha256": "95611e126f9ff083f3f2c85fe7cce30911f2d3fa8a56594aa516a62aca99aa52"
         }
       ],
-      "inputs_sha256": "1921f4caf5840c442238fd586c31169579d106bce2fc8a837cc1bb5ef3c3f330"
+      "inputs_sha256": "79d1ac376c1ff3763fe40d2230d9bbc6f4b5969e1729614a052f8b62a1eb59a2"
     },
     {
       "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
@@ -2306,7 +2306,7 @@
           "sha256": "663edc9955e0f4e24346bf803e7ad3e9c5f65f486c31ae7c1a5743d9395eb799"
         }
       ],
-      "inputs_sha256": "c85c5a5014c36ef3c064108bd768bdeeffd0c0c0c27eed65bb6a3150885e8328"
+      "inputs_sha256": "13fbb1b63c2ea25a32259a783f22bc5d705013450d99899342a362641e175194"
     },
     {
       "page_url": "tutorials/management/clusters/global-cluster/manage-global-cluster",
@@ -2325,7 +2325,7 @@
           "sha256": "81c79b5b98a6870be3b4ee69950fbea52a5185ace08c3503a3e47fb31386f6e5"
         }
       ],
-      "inputs_sha256": "78f22c1c8d5e5183cd42265fa5dd14c08d927cc7b6b240322d0c9a21d71781fc"
+      "inputs_sha256": "8b24d82a260b05aa3edef2f8edc9159fd05e187173bef66e2904c8a18a23c500"
     },
     {
       "page_url": "tutorials/management/clusters/global-cluster/monitor-global-cluster",
@@ -2344,7 +2344,7 @@
           "sha256": "5e52f345d289e1c0904163ee6a9c58322387eca1c9707fa5ba712022e90f32f3"
         }
       ],
-      "inputs_sha256": "9f73d31c27a7964167978e8fafbd95a8c038cfe6d38fd013003c988400fbe7f9"
+      "inputs_sha256": "6bda26be5011f98814bad6a0d05140e6cfb80a56d617855f9312963f53c5fe3c"
     },
     {
       "page_url": "tutorials/management/clusters/global-cluster/scale-global-cluster",
@@ -2363,7 +2363,7 @@
           "sha256": "4474ce4389bc5d794d0963b95a8f5ff0d51ef617f584d298985f9aaf2f7821f0"
         }
       ],
-      "inputs_sha256": "768991965b07410f73f101eaaaeaf789062405ba2bc4beda8c5a8879956c14b5"
+      "inputs_sha256": "3cacc07c9e77f24101244a7c76e1c8817095f5abc518398d6d1507304d49edeb"
     },
     {
       "page_url": "tutorials/management/clusters/global-cluster/switchover-and-failover",
@@ -2382,7 +2382,7 @@
           "sha256": "da806b05e14d39cffa30955a78b38ce95748b371e26d466fa271e2fbf7e93bb7"
         }
       ],
-      "inputs_sha256": "cc5f8897e48db8fe6837c52bb63e61e264eca91b162b02092d2c05de98915f22"
+      "inputs_sha256": "bc7ac69017516801d3dde278d681d546999726362d796de2b23b488a2d4f7b05"
     },
     {
       "page_url": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster",
@@ -2401,7 +2401,7 @@
           "sha256": "9cc14d7b191d9008e91313c608b6f9e62a571e304a24ffda8a3525d2e20dbad5"
         }
       ],
-      "inputs_sha256": "cb8cafa28dbfde307f05873e884b3dd5cdbcab35ccd33d24ab8b0937d7dc0267"
+      "inputs_sha256": "c9904af2be7aa4a98df84fdbb42402a6f97ec8aa8bbbbc4f6b24839752f03b7f"
     },
     {
       "page_url": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
@@ -2420,7 +2420,7 @@
           "sha256": "5e85265077a5c46399b0c9691f52958d7b6ababea3b8e5a5720d28842a56f1f3"
         }
       ],
-      "inputs_sha256": "4f3f0c13148915b80a8949cae9e69a7e9185021bab355bd09f08c9f356149355"
+      "inputs_sha256": "f1a887a9bc5e1f7476ab1cebbd3f47ee1cc956a0ee0ef9f9c92109fff1a15ef7"
     },
     {
       "page_url": "tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters",
@@ -2439,7 +2439,7 @@
           "sha256": "32c2297925907d542f35d43e6b0252ed60681d5f0c50717ccbf7dbf2fbe98bc6"
         }
       ],
-      "inputs_sha256": "a09ad9d2b96e880bfe04795afa08c81cbb1b5229191dc084040545ae5dfaf5de"
+      "inputs_sha256": "770e8ac0f9316f40b3f22957e6b48dd336043e6df5a400c10f045b2ec17cd435"
     },
     {
       "page_url": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
@@ -2458,7 +2458,7 @@
           "sha256": "e20ecdf8216899a1e29eb6c50b07fa63f8ad23bb4e5703f5e4c65d08a74bd147"
         }
       ],
-      "inputs_sha256": "51267d70204dca2ec823d2cd9d8d35fb1dfee77d85fb117c85789a21b44c6a10"
+      "inputs_sha256": "4f499abd9b028e7de781cdd4bc9f2ef9b41f730682e90983aea6d3977cd71b94"
     },
     {
       "page_url": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
@@ -2477,7 +2477,7 @@
           "sha256": "6efc44ddf21f3488aa68d0402fa9373c2f9b3931eb5c4e090ac67aa9763a33fa"
         }
       ],
-      "inputs_sha256": "9c291848d727d4bd176c56a3604d9c7038b7389c7dfe96dac6b470ad7d22eb1f"
+      "inputs_sha256": "fb55b51f6f7d61766824070b392ae123e7e1de52004b8b18cca9427188b3a7c3"
     },
     {
       "page_url": "tutorials/management/cmek/aws-kms",
@@ -2496,7 +2496,7 @@
           "sha256": "e107887645be755cfd56d8cb7cb612ae415ca30d3978435d342925fb1b5a49db"
         }
       ],
-      "inputs_sha256": "7f2ffc003a1b1eb75fd864eacffcff586ae8659d809706a78ee34385078ebf98"
+      "inputs_sha256": "13b1071a91aa98048758567c95897fb6d1c93746dc7977f6f11d5bc842c62cb6"
     },
     {
       "page_url": "tutorials/management/cmek/azure-kms",
@@ -2515,7 +2515,7 @@
           "sha256": "6365b4eee0a8292ffa5d5f54cc2e77b540448c92c7b8f730e96dc3987a36c753"
         }
       ],
-      "inputs_sha256": "df3ce07298737c10e828ac8178ba9c6d0e35b5d80bc63ee0a679c5a3c15dc98d"
+      "inputs_sha256": "be75a7c67ceccdf95774ba99ca2c9a1617ded6150950fd5855c58429088fb8e4"
     },
     {
       "page_url": "tutorials/management/cmek/cmek",
@@ -2534,7 +2534,7 @@
           "sha256": "89e5d367665c13cada17a47c3b3e3b1efa47d15617991d31f91224b557277a65"
         }
       ],
-      "inputs_sha256": "643d18ba2d88a4813fbbcf18994ae6e8fdad17d6d10f0e849b2d1b6594575ff4"
+      "inputs_sha256": "e4dedda9d4d9a00bf0160be3013d15fe30a52f832843ff013612dcd667dbb11e"
     },
     {
       "page_url": "tutorials/management/cmek/gcp-kms",
@@ -2553,7 +2553,7 @@
           "sha256": "cb74534297dac132b84b3263e046b9657d804bcdd8f2270d98db3040a46d3aa3"
         }
       ],
-      "inputs_sha256": "bc6ccf4ef7db2dda06bee8cc7df8c5cd01972eb33a47012eb59e28a728c08ecb"
+      "inputs_sha256": "6591d5fe682a3cf2551813a3231597ac21f201f1cc90eb8b98a7e972f72dd6a3"
     },
     {
       "page_url": "tutorials/management/cost-management/analyze-cost",
@@ -2572,7 +2572,7 @@
           "sha256": "6b5bf7c8ec3f1670638b6ef78f2d508ef9599ff7eb8ac21ff08f10cbd00167ed"
         }
       ],
-      "inputs_sha256": "7ff4fa28c5848da2854690ca61a3e5e10df24ee1cc3546d0a975aa7e5f38b571"
+      "inputs_sha256": "3cde147916be8acee548055a0e7ed3b5c8f85a61c646ba9f7cf8ee8dc2570c76"
     },
     {
       "page_url": "tutorials/management/cost-management/cost-optimization",
@@ -2586,7 +2586,7 @@
           "sha256": "a714be0da82885db36832ec5e8b1d5575b447ec57a0a711c67581088408b4630"
         }
       ],
-      "inputs_sha256": "6162ee23f8a2a5788789d6ad3dcb0e99a984b5f914b1aebc302a456d8ce397e3"
+      "inputs_sha256": "76414a39c9bec2715b618914cff2847e5c67833d454afdfccef51bf92b168a2b"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/audit-log-cost",
@@ -2600,7 +2600,7 @@
           "sha256": "0fe43fe949c31bc88ca8bbfd05aa65e707172acd71ba91800bb83f73c64da75c"
         }
       ],
-      "inputs_sha256": "d3f18b930fec71f8eb0ff6aebdb78584f8e22330bfcc87637392eaa8331e949e"
+      "inputs_sha256": "8e6b368e84a928069574c542abc3166257cff778c0c1199ea061ab08d0858ae0"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
@@ -2614,7 +2614,7 @@
           "sha256": "0e7153475837d8871a33b3f55077430de07123e7f51674869dbe9e69cddc8bb2"
         }
       ],
-      "inputs_sha256": "dab064ea9c79e9d8bac13a94402c229cb345ffc590436ae1a68baa4643d7570c"
+      "inputs_sha256": "ff39166a231fdf42bf4dcd3f5c0348c9ceafa936cf6bfcc5c52caf8072874c28"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/dedicated-cluster-cost",
@@ -2628,7 +2628,7 @@
           "sha256": "35792c19ac9fde770afffeb7c5facf2dd9ff2f50469436eb0ae0e74f507f3e82"
         }
       ],
-      "inputs_sha256": "428686bba5a8504b39d1f6f54bf6e2075778739428f5ba7e9e79c265b2b8a644"
+      "inputs_sha256": "a6fb026a8919d254686771676f0ac8422995526081e161aa0981ebd5e3e85c19"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/lake-search-cost",
@@ -2642,7 +2642,7 @@
           "sha256": "38ca80b232cea85745c4d25a7a7068353dbd481467f73c8104f6f55388a9faae"
         }
       ],
-      "inputs_sha256": "3075020764e80cebfa6f148d86f9cca9002ecc30fba1d5bf127cf367087d8287"
+      "inputs_sha256": "ef6f5b60a1d6a167becc384b2ef5a56ecadcc060a9d55ad3665b985827819ebb"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/serverless-cluster-cost",
@@ -2656,7 +2656,7 @@
           "sha256": "092e3c543d5b4a2901ae22ce7d419108fe8832fcf5362cd341fd6e05e265a643"
         }
       ],
-      "inputs_sha256": "c9c946ed7ec2a1e974b825ead5e1904b851acd6f99da55223cd35698a6c540ed"
+      "inputs_sha256": "2056881e7dbe5737b6a58db9b08957e34f1e271580d11720146b8536a8beb75d"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
@@ -2670,7 +2670,7 @@
           "sha256": "e975976c609b48f24d6426623a917f3b407e519758e9b4f2deba14e73dc49ce2"
         }
       ],
-      "inputs_sha256": "fab5b5bbff13aa90301d5d89c95284cdfe4d7dd83322c7cdddc07336be5590be"
+      "inputs_sha256": "83a00e0cf57e1fd2ccb6260c3052b9c368aa75cb9e044e051c2daa2d10435873"
     },
     {
       "page_url": "tutorials/management/cost-management/understand-cost/storage-request-cost",
@@ -2684,7 +2684,7 @@
           "sha256": "8d98b0cc7e8f989a3489cc143c38b6a48f30ee710ed413618e4a073dc49e2abb"
         }
       ],
-      "inputs_sha256": "dbd9626e2e3a3829a376d63863e729ce7b262fec2f6995ba8251b28be750ed6f"
+      "inputs_sha256": "b9f8ae1a0db5bf185e84c2a1a18ad5fa79cb1989677f5ed26ad0a66b6d2ac15b"
     },
     {
       "page_url": "tutorials/management/identity-management/identity-management-overview",
@@ -2703,7 +2703,7 @@
           "sha256": "7e1d82c3374dea944f52e9f132fdc346b924562eed781b1e0066926b1b09d7b4"
         }
       ],
-      "inputs_sha256": "36d203db953665a62664a5ef3b53c6ea894f89f746869c2d30e5c68a025ce940"
+      "inputs_sha256": "5c6703968a66a601eb483f0bc00f97fe8dbf0dd0ee178752118b262e03403008"
     },
     {
       "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users",
@@ -2722,7 +2722,7 @@
           "sha256": "629e933b1664bc3a4eaea120ee3fdd81cca5a26a51ea072d5d31bd9da2712c5c"
         }
       ],
-      "inputs_sha256": "8117bfcda4307bbaa7435a3974273c728c67e86516c7646c8a657e609bd642e1"
+      "inputs_sha256": "5ad2e414dcc24b606cb704fb90a112fbb7fb390aa08106bfd1abee07529ac126"
     },
     {
       "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk",
@@ -2741,7 +2741,7 @@
           "sha256": "4846bcd7999565e221c374ef05c6d4f1efe1f1c0794de00dac1875092d313817"
         }
       ],
-      "inputs_sha256": "dbcd569f6d76eb3e2bd73e50f27b40455a99bb3636fbf0dc4b3fa3058e8575a7"
+      "inputs_sha256": "43de25dd9b85f24581ebdbed97cd95f854c522d3fb7cd50d2ebbfc82a6944bcb"
     },
     {
       "page_url": "tutorials/management/identity-management/manage-platform-users",
@@ -2760,7 +2760,7 @@
           "sha256": "f174b99021d3f810fe0b8b0b131eca25d8f6f9048a91ccf74db9927e4639a511"
         }
       ],
-      "inputs_sha256": "363ffa8f7b3a5674e755b5642451b5d4efa5a5b624dfef35542afd8569a3236e"
+      "inputs_sha256": "d71712109f6134c55d050d2996a66362a6fefe0c5da9c04e3c7527e72578cfa0"
     },
     {
       "page_url": "tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-microsoft-entra",
@@ -2779,7 +2779,7 @@
           "sha256": "de069a939bfbb2e4e0d756144ac1d9da07ec66b51f1eec746fb78ac62eabab0b"
         }
       ],
-      "inputs_sha256": "105f447e174b61ffa8651befe4897cbe9d817d62a3b22fec21100fa904e86984"
+      "inputs_sha256": "e16b259dbe702be750fc7c85b3f1b4e2317aa6903c7094985a9b28e518571b26"
     },
     {
       "page_url": "tutorials/management/identity-management/scim-provisioning/configure-scim-provisioning-with-okta",
@@ -2798,7 +2798,7 @@
           "sha256": "6426062edf11dfa0887786d98497d9520755afd1120d40d192667c130eb6fe00"
         }
       ],
-      "inputs_sha256": "06e126a8de2f5e0155c037a95024950256754338df1f1cac902059afca1350ed"
+      "inputs_sha256": "a899ddab7e2880c95c48c5de6fad51134732bf85498d2897f5cc3481e314dd61"
     },
     {
       "page_url": "tutorials/management/identity-management/scim-provisioning/scim-provisioning-overview",
@@ -2817,7 +2817,7 @@
           "sha256": "94a89aa4b660c219e4b360f826f1d30c434344901f547b93445e69b5b570ab3e"
         }
       ],
-      "inputs_sha256": "04eb707c4ab52953036bc742a176c70233368e30354877c5f0dc2e8e6c2a7839"
+      "inputs_sha256": "72e8e7e5faa6d7513e666e5db12a8b5bc18decd6c4535690dcb3d59ef0a37eec"
     },
     {
       "page_url": "tutorials/management/identity-management/scim-provisioning/view-scim-synced-groups",
@@ -2836,7 +2836,7 @@
           "sha256": "ed8953c7f5b0e38dcf1e8416603649dda2573da254d3095e828e7f4c3faf7169"
         }
       ],
-      "inputs_sha256": "43cff9f7075f486b0da1cd28b39412862b619b0dd2a229812a9b9db9433805de"
+      "inputs_sha256": "b2b9456c3c1558cb9f8215a71670ee6eaac3eb32132e2c94f3c85d9deb3a7d23"
     },
     {
       "page_url": "tutorials/management/identity-management/single-sign-on/enforce-sso-in-your-organization",
@@ -2855,7 +2855,7 @@
           "sha256": "5f9de43f2d0f7fbbd76f84ee201dcfe6f10170833b03a9167c907ba8309389fd"
         }
       ],
-      "inputs_sha256": "6aa7ca45bf64c37bd9cb01ce3cf3010ddd206c4b8f953cb8d99000ece0d18cda"
+      "inputs_sha256": "0ee937a1c611cf6f4bf8e2e612db82f8bdb5fa53af96e705e23e78120b871f5b"
     },
     {
       "page_url": "tutorials/management/identity-management/single-sign-on/openid-connect",
@@ -2874,7 +2874,7 @@
           "sha256": "a7fd386e4c2f022793b9a0bbbe11a4e226681c9f814dacb4207d6aa276a093c7"
         }
       ],
-      "inputs_sha256": "ec4182fe56659770ee413cb8fcf90c90a92e5b5c8b12ea667b4fe75bb8515e30"
+      "inputs_sha256": "c8da38bc063797daee1a7e4e5b515236812d2639094f20bb56635f11cce6ce88"
     },
     {
       "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on",
@@ -2893,7 +2893,7 @@
           "sha256": "97f06ba36266f73e453298fe646a350e76f532f07bed7b171e6e970177ba5c2f"
         }
       ],
-      "inputs_sha256": "ca56bdfd997d4f904ddfa88c7a846b8d49e991e5b68d3b9ed3d890addba679b8"
+      "inputs_sha256": "7f2d0b3038eccd4700578101f5b56cc6a259ba360cbad78c9083a67c84e38d8a"
     },
     {
       "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-google-workspace",
@@ -2912,7 +2912,7 @@
           "sha256": "94e8b1c2d3fb7b39ab86c6e78eed2e8d87fdbc8e7d397bf647843aaa5f91a2a1"
         }
       ],
-      "inputs_sha256": "86dd5d4077f8f5710230ca92e7fce61f8751a8c6bc5584bc08cfd76cb0ae4485"
+      "inputs_sha256": "42146a55cdb277acdcc780d04eaf6c945f541d84eb104bb5ace55ba079bcfbe4"
     },
     {
       "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-microsoft-entra",
@@ -2931,7 +2931,7 @@
           "sha256": "262d543dedbf1930240f2ef9918c7e2efd2aa213268f7f7ca2802c990eff91c2"
         }
       ],
-      "inputs_sha256": "db2fb134d6ed9709f1cb46520c45c4d33b8d35e5c3362b979da63c0fc51f0b5c"
+      "inputs_sha256": "0e2ef1de056a0fffae2ce514885ffe63f552e3ad0fbe8addd3b6388822199064"
     },
     {
       "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-okta",
@@ -2950,7 +2950,7 @@
           "sha256": "2fa29da9c563f037d8b300eebf0117d0cf8d3121c24ba1619b12d47404d5164d"
         }
       ],
-      "inputs_sha256": "915892428e97b423a717a6ef6b25d64afa8fc63e713dd606527f6af64c5d8c4a"
+      "inputs_sha256": "5b4c2f2f00ce000b7b3c8597e8b59e18b51e4f12be2549e8b24e82351e0b0a02"
     },
     {
       "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-other-idp",
@@ -2969,7 +2969,7 @@
           "sha256": "839ae69a71ac2d88d5505dbfd3788bf4610ded1d410e5be2c6c1bf52fc836e7d"
         }
       ],
-      "inputs_sha256": "45b3aff4ef26db923e1fc0e6099f73caa568bca59ff205ebd606453e542b33be"
+      "inputs_sha256": "4095dd395f42766313df859c449e3b60bffda7c32f447b8a01fdd0aabb09e3ff"
     },
     {
       "page_url": "tutorials/management/identity-management/single-sign-on/single-sign-on-with-ping-one",
@@ -2988,7 +2988,7 @@
           "sha256": "6784ae44b59a96ebe9542bf30a2a73ef45411b4772e3dc32a22567a8596d45aa"
         }
       ],
-      "inputs_sha256": "6f7df7dc31a209ecec4be8364eeee62c453099a9ce292edd6c33a389e7545802"
+      "inputs_sha256": "68e8f81d8755edd3b00926238f9c488756a1f4b4cd6d1c67291558981c8fdea9"
     },
     {
       "page_url": "tutorials/management/ip-allowlists/setup-console-ip-allowlist",
@@ -3007,7 +3007,7 @@
           "sha256": "93421a004741f2f2ae7c69d2d42ee2dc2b432aa7a8e202c00f95df5fed640db1"
         }
       ],
-      "inputs_sha256": "64ed7510f8a6f360f169b21cd6cc5b431da5f643491092dd86450087d2b9bf9a"
+      "inputs_sha256": "c5bc3e39f2ab058747166f640123f3ce142b7302b8e7d6d574008403f45c9741"
     },
     {
       "page_url": "tutorials/management/ip-allowlists/setup-whitelist",
@@ -3021,7 +3021,7 @@
           "sha256": "c337b70c7f35d7856d66778c1be18e9925fa48b60e9efbb96f2d6b08c57ab265"
         }
       ],
-      "inputs_sha256": "e35db9a40139c16bcecca64128e1a4ca3c01710908c7b948fcf4e40e16d2ef7f"
+      "inputs_sha256": "4d93966c8df0408fd1529711217286c21532e15e99c7fd33e7af8873f2b1718f"
     },
     {
       "page_url": "tutorials/management/limits/api-comparison",
@@ -3040,7 +3040,7 @@
           "sha256": "f67da1687b08a02a3015bc69ddc8b7bf6d972a37e9cdb22d19fdee686884cd37"
         }
       ],
-      "inputs_sha256": "074713c62347f7d2d43d774a0e4ebfa5bffdaedc6416cc36348935a4d99f051f"
+      "inputs_sha256": "f248ab855d306875089a5e696c88b64b375963363099037992fec3342dec6d1c"
     },
     {
       "page_url": "tutorials/management/limits/limits",
@@ -3059,7 +3059,7 @@
           "sha256": "5a843ca77e4f76369b49a5b8114b0559f4c260a3649c3cda688e8c3dbcc10e0a"
         }
       ],
-      "inputs_sha256": "db62a841de91c23ca01d6648d122f4d55ba040de0351d4138ff31b5c0bf32e7a"
+      "inputs_sha256": "ce88bad70d5e7a75e978d4c192e47c5fa4fabbc5d23108543be224c06f380a9c"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/manage-notification-channels",
@@ -3078,7 +3078,7 @@
           "sha256": "614740a8fefbf10bac26da747a194994a6d891e5112e2df8d6a9dbb5e54e83eb"
         }
       ],
-      "inputs_sha256": "48c90a10f29e80fbb20abc1b4bd725fc133077e6dd47c3db2f057acf21c3823f"
+      "inputs_sha256": "08c2bb3a211f1c4fec6ff4c4e8921ec104ab93f3f448c1c892fe72eee467b2cf"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/manage-organization-alerts",
@@ -3097,7 +3097,7 @@
           "sha256": "de83bff8d142889b06677d3fc9eca917f156bf21059624e78252aeed8e7c5498"
         }
       ],
-      "inputs_sha256": "a0cbd8c67d71c4eb0b3786ef0b32426b4e95deae5da5884fb7b715276e9452f0"
+      "inputs_sha256": "0353292cd1f6094a896d22b6c48635d3111fc36c3be5998f1a102f777e4d6248"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/manage-project-alerts",
@@ -3116,7 +3116,7 @@
           "sha256": "14ea65b81fa6870649f5aa2acaade453c1d69665151c7211b0c05b2c19ec8169"
         }
       ],
-      "inputs_sha256": "62840cc8b8edf461aa402e478a5eccf66431fa368560bf4985c2a747a5a9062d"
+      "inputs_sha256": "a397e37f22adae5476fcda97f4ca0c56fc46c6ae1067d6881a063d1ffa4fa124"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/metrics-alerts-reference",
@@ -3135,7 +3135,7 @@
           "sha256": "34ddff19a39d1ab6474cecc127b865af30c1bbbd25753352c06229d9f20e98a2"
         }
       ],
-      "inputs_sha256": "1821feca2deca8dd615cb469259a8fbfec16954344c11b9e063d0c56afccf9c4"
+      "inputs_sha256": "7dcb2f2030c5f51bfdb50214ac8d3f5abf5e173682b1b8e31ca969d680762e1c"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/observability-integrations/integrate-with-datadog",
@@ -3149,7 +3149,7 @@
           "sha256": "c3ed24f3b6f2722e673fd8e8924d77f382883deb69f433ccd8427981f5af9896"
         }
       ],
-      "inputs_sha256": "da45ce02d606302bdfc0c1af2e150a3dbb2eb0e0849bce34f4f7d1e13bd6d01a"
+      "inputs_sha256": "0799968bc875399ad69efbef391f3b7cfca109d44ee03d22c27da600018979bc"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/observability-integrations/integrate-with-https-endpoint",
@@ -3168,7 +3168,7 @@
           "sha256": "3aa2be4f631cf8b944dcb5dc9808bd52e27bb60c8e5aed9b781a22a3aa7e1800"
         }
       ],
-      "inputs_sha256": "922f2745eff26098687a91c124348314247a09571d88d586112b8b3691de50bc"
+      "inputs_sha256": "64dd7310872d2fa604cad2174ac04da2be99d25ae7e4680f4866725abe839a98"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/observability-integrations/prometheus-monitoring",
@@ -3187,7 +3187,7 @@
           "sha256": "8b9d71864a95a73d9249405c2dc2dd34b476297dc5427d58798c42d21d86fc07"
         }
       ],
-      "inputs_sha256": "f961cd796a70e6a6b698936e3d76492ee3adae3e5591809ad5054ad6cc9e2596"
+      "inputs_sha256": "4ba6a1ce21282683c9c1a0140e7a9a907c3b0a886c9e197a8a2aec3d37683c99"
     },
     {
       "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
@@ -3206,7 +3206,7 @@
           "sha256": "25a8a41f07acb5b993c8ccca14fed97ecf23b050a3ffcd9879dd8850371e4672"
         }
       ],
-      "inputs_sha256": "bae82cddc579aa1ca764d99ea622426736424cf869e0de17826b8ef7b0923771"
+      "inputs_sha256": "7c266f62b0d21c4965caa7a22ff1badd7f0ba8e23d54190158cb52a4cf8677d0"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters",
@@ -3225,7 +3225,7 @@
           "sha256": "2d11567f381fa02e765352d3f17c7598b1f338accbba3d5f48c554d0bc23f14e"
         }
       ],
-      "inputs_sha256": "bcb234bd187a11b32d5a1ddf2cbe7fd50203d2736f061e502612973267b802b4"
+      "inputs_sha256": "92af2c5838ec4b3b0e8d70772477eee041ee2c2718101807ef627324b1f69ab9"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-between-clusters/offline-migration",
@@ -3244,7 +3244,7 @@
           "sha256": "8e4d02263da163a40317c2a9e72d6a2a728cc91492587ed7dd14075d12ca9e46"
         }
       ],
-      "inputs_sha256": "061e5db615a318d3c11d2385274bab125069310b4f3efb5c94a498fcfcea2b34"
+      "inputs_sha256": "62937f03cdeeaf4c393c08716ed1c972a92e96e6f9e3e93160547445d8217845"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-between-clusters/zero-downtime-migration",
@@ -3258,7 +3258,7 @@
           "sha256": "edfbeb87049b29e40e253105d5688f52f9fac6c94471d6f9e6609e6275484e07"
         }
       ],
-      "inputs_sha256": "e4d74a70e15a60f7c633a3104ed5898c4f39f6030c6f78c081f0e7a382cf05ea"
+      "inputs_sha256": "8cd087c8067f639b89db6195b6be8c5f24439123e462a69903705c0a4d7155c8"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/external-migration-basics",
@@ -3272,7 +3272,7 @@
           "sha256": "8626a12e02a3a08e2e15a81ca0529e98f146c9361441f77389cf1ab53b7fa3af"
         }
       ],
-      "inputs_sha256": "ba2088adf6b03e062a181d5bb426e803d4f725d957e7d3b35fe3c9834543c316"
+      "inputs_sha256": "b7d370b8b5799389726a03860b71e85ffe401d3fb0185ff6b5a1e931769ffa83"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-chroma",
@@ -3286,7 +3286,7 @@
           "sha256": "22d6aa49eef9ac21b44d9086896f20e53bd0a7ba30cabcfbc921e030b33a3dc1"
         }
       ],
-      "inputs_sha256": "e2f77a707dbc543a925f4787f4861f26f89b21e32534b34dd78d2dc05d3e5834"
+      "inputs_sha256": "08012ec084909e304e29d36e8cf3ae33011a221f4507886a3a115b1898d821f7"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch",
@@ -3300,7 +3300,7 @@
           "sha256": "bc9c05f088ad058458e45e153f5642a63be0b345fdda3a19eb893c0bfee4ee54"
         }
       ],
-      "inputs_sha256": "db2746b3ac060936e16614079c63170897530e0ee1c8ebcaf656e54550a2862d"
+      "inputs_sha256": "b1f645669193b1377e84da53890e3aba88c79c420ecea0b27e5600e8816facf2"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch",
@@ -3314,7 +3314,7 @@
           "sha256": "46929411e2fdfb3eaa30314472199334d607f0f7c558c22acaf5bd2469d88114"
         }
       ],
-      "inputs_sha256": "96e4af41c206a6e02ca7a721d768f654fe0cbbb093fd410cd91055f9ea3b0513"
+      "inputs_sha256": "edef9207d0c3fdd5c018e021ad26b0b87f23cc6fa803adb15d34ddb21f581a5a"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector",
@@ -3328,7 +3328,7 @@
           "sha256": "d21a67530d5642cf52f0e4a52216c340e68716a93cb8dc4b22c8cefbc06446ae"
         }
       ],
-      "inputs_sha256": "5f101ba1cd06a55e5e9ec4d455365433066dcfac731bbe213643ba951c5e3e23"
+      "inputs_sha256": "dd34d01a3c83e478186328531e65a763b254398c86dafba87b7acba17f79d42e"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pinecone",
@@ -3342,7 +3342,7 @@
           "sha256": "35e5bfa7ea18def7c1812c2344bcd8aefce4a421fbbf961ccc2ee545d42963fc"
         }
       ],
-      "inputs_sha256": "b56e0d9d485a791df79381a9aaa0b87ba2048bfe88d30a2a0a83661af828d22b"
+      "inputs_sha256": "0a22b5405886e18946974386e18c78e619173c24c42f215186f42aa78d91fb11"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant",
@@ -3356,7 +3356,7 @@
           "sha256": "ffff4466ddf3ff69329cb1575da9282113ddcb41de0ff488640bfb7a7effdf6d"
         }
       ],
-      "inputs_sha256": "0f032e23a80c61edfa813dfc00768e36eeed416b82afd4e99ded068e2222bd5d"
+      "inputs_sha256": "d4158d6e51bfb10c665461c38821e8dacf0280c657afe091e368533d95379686"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud",
@@ -3370,7 +3370,7 @@
           "sha256": "93ef24e466410b7b2fd2d3947d2303a088d7f70ce6458b776b24268558eb627d"
         }
       ],
-      "inputs_sha256": "6cb1c0a55c18a30ae6c0472105ec8358baecedcb6a3f8fe9f20bf35f2ff2c6c6"
+      "inputs_sha256": "4c28ba5778857fb580ad48eec7d2eab09c24aca302f01b41ae73c6e8ca1a8af2"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips",
@@ -3384,7 +3384,7 @@
           "sha256": "a06e0001c97b3b396eaab8f6471fda69a0d352d6750be8c0006de00005d3079c"
         }
       ],
-      "inputs_sha256": "b49105e1f749f9bb3e7d04f493c987e836980136704d2515a433e8dddb6d0766"
+      "inputs_sha256": "170c30fb9db19acd55407689e1950244ba92aa64a6794597f04bd12ac7ab9de8"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus",
@@ -3403,7 +3403,7 @@
           "sha256": "ada34a2b5be29297a08d7f2a8328936d88040a48b31132beec77c469ec6a5a6e"
         }
       ],
-      "inputs_sha256": "b6a21a3e1fca1a9e978af5bd95de7ad6158c572177ba4cee2ab728b592c4e6f3"
+      "inputs_sha256": "c1ede5a65592a33454d1da9bc8cc71aa327f0c599f9e00db38a6c5b7110ab29e"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-milvus/via-backup-files",
@@ -3422,7 +3422,7 @@
           "sha256": "37ba0121feade4312a5a1db0834bb2f71bac646b9bedb03d5dcd3843506e6913"
         }
       ],
-      "inputs_sha256": "e5bdc4a0d2c90837afd5cef5ac503711d7ef2f38dd1e2d0c200bc26cd84c509c"
+      "inputs_sha256": "34dd662c36e5f352e39ff4d7bceece27a7d52ed9de909b4c04b0c8a6cd661892"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-milvus/via-endpoint",
@@ -3436,7 +3436,7 @@
           "sha256": "67919931fd14c5d3f42547241fbf3a8ef6a1da03c255ecb70477c7f29e627422"
         }
       ],
-      "inputs_sha256": "7ed64e768819be664a9d8ef9c9ebd9f83ec739f2115cdb0c38a4021a001fe5f0"
+      "inputs_sha256": "8033f3d1d1a96e447f22f842d027f26883c342c2cbcbe1498b47d1c7876318e7"
     },
     {
       "page_url": "tutorials/management/migrations/migrate-from-milvus/via-stage",
@@ -3450,7 +3450,7 @@
           "sha256": "504318ad0a5c40ff7d4a50b7c7420150e5f2bf36010314d9353f7e9d8e7f6b82"
         }
       ],
-      "inputs_sha256": "069de385d6d5e007e2511348867f73501bf86575f87293e41c9f0cc14b14a41f"
+      "inputs_sha256": "0474701a9f481381eca6962da25f87b12a9e5878c7b6d942f57b4c3bdccb3a93"
     },
     {
       "page_url": "tutorials/management/organizations/organization-settings",
@@ -3469,7 +3469,7 @@
           "sha256": "092059246abc93bb4f95f5dacbcc12c05dd72ad9f09f899ec1664030878aa681"
         }
       ],
-      "inputs_sha256": "8b11398443777f066768862a368ae8ab1eefc87749f31e1bab28ee32b629be93"
+      "inputs_sha256": "79f16531f2a98ae1fcfc94e6edd776a1d777a922ec39354556a386054f2c00b3"
     },
     {
       "page_url": "tutorials/management/organizations/use-recycle-bin",
@@ -3488,7 +3488,7 @@
           "sha256": "14041692203a2df729c96cc359dc11bcfe4108a14613af85cdc0dd30bb8bab17"
         }
       ],
-      "inputs_sha256": "dbed624b96b97780ac783b01c3cb6048b8ba4c4519be477091913d26d7151391"
+      "inputs_sha256": "4d3cff6e8fbfa048ad6e282006118e640db83d7f62ce9eff77886097cabb0c78"
     },
     {
       "page_url": "tutorials/management/private-endpoint/setup-a-private-link-aws",
@@ -3502,7 +3502,7 @@
           "sha256": "9f3d9bb55a0eff041f1206e7312893c74887fdead0c3a3241008fa99a2282d28"
         }
       ],
-      "inputs_sha256": "b6ed8d15d33614fc08562c6af752f27ad79c6f2ebcffb69bdff105c9c8ed55d6"
+      "inputs_sha256": "c80f09e5034ddb1fa0415e7a59f12235538632ea65b4b3390cbdddb9eb7f3d1a"
     },
     {
       "page_url": "tutorials/management/private-endpoint/setup-a-private-link-azure",
@@ -3516,7 +3516,7 @@
           "sha256": "fc969a96005bd17fa2bfa4f2307a6cc1bf64aab0aeeedc95d692df1e912dda58"
         }
       ],
-      "inputs_sha256": "de49e83b0372057e350bae19d638f3c13b532efa13291d76314984cfb598a69d"
+      "inputs_sha256": "68147d9035bab8f9c67665612534792cfc82765362e6f38df99d52098ff326d3"
     },
     {
       "page_url": "tutorials/management/private-endpoint/setup-a-private-link-gcp",
@@ -3530,7 +3530,7 @@
           "sha256": "10da30240424ef64746b4696e6344755d3b6c95a0a56b7d4b8bb2889ef53e638"
         }
       ],
-      "inputs_sha256": "73e486e34b1f81d53440049befaf25d5fb41127ab922d1bfd0a45fa6e18bc30e"
+      "inputs_sha256": "d2a6e2a8dbd487b821c378d34028a062e234af9dd83c36f4d6811486a41fd79f"
     },
     {
       "page_url": "tutorials/management/projects/job-center",
@@ -3549,7 +3549,7 @@
           "sha256": "5974b7c80a05a143834e49b591605c627cb2a7e06a1ed677d3ad5b96e80bc130"
         }
       ],
-      "inputs_sha256": "ff818f514ceda110c9281fa2e6eaadf0c7339c69f55deac079fbd80bc1714999"
+      "inputs_sha256": "09b0aa49e5298e0e7a321a2ed7449179ecf32eb52c6e69fdf40e5806a51ffeed"
     },
     {
       "page_url": "tutorials/management/projects/manage-projects",
@@ -3568,7 +3568,7 @@
           "sha256": "5575108faa1022844274ce01d092cf828e9180b7d47086c204a53bd32665a051"
         }
       ],
-      "inputs_sha256": "0e45563617ed44af62af153f64f380b43eb270b301e0aa7cd00182dd8b802905"
+      "inputs_sha256": "6561521b81d6eceb6b128df4494adc38c9d271c02eb04f9acc16adb652abf08b"
     },
     {
       "page_url": "tutorials/management/slow-logs/configure-slow-logs",
@@ -3587,7 +3587,7 @@
           "sha256": "721b3754a0ea6dab0111619e763a7f5efda072d56c85d599d0aaeb8149b03367"
         }
       ],
-      "inputs_sha256": "113e85b0cf910e0cbf8743d49c906b450b16c4e595da36d0e391664866f5de2d"
+      "inputs_sha256": "9daead15b0368de0bd1456c209d1519a28a6d0d0533e53e73338b447b6ecec98"
     },
     {
       "page_url": "tutorials/management/slow-logs/slow-log-reference",
@@ -3606,7 +3606,7 @@
           "sha256": "bc75df6d78ee2cfc4e37a93b319583a7fab2a6dc8ae57fac21f3583de3cee7e3"
         }
       ],
-      "inputs_sha256": "1e78a211e97d75f25228c562118fbbd2bfa6000cb893d72e14d64063c3c1f3ec"
+      "inputs_sha256": "e96ec18e8fba88872c2ad71824a890e2ed8f14d7401b7e14434e981e925adaf0"
     },
     {
       "page_url": "tutorials/solution/schema-evolution/migrate-to-a-new-embedding-model",
@@ -3620,7 +3620,7 @@
           "sha256": "b222f47f93fb411292b3eb3166e0fc3f20cf39edb52202f5ddbddf1f5c7a4fd5"
         }
       ],
-      "inputs_sha256": "0401bc2ee72590c01ef25859069cf15fa47a8be94275f726233b864f9705e525"
+      "inputs_sha256": "862e690089788b755e63f960461b2100d60fb7fc4a83b51e881c8d5d9388d57b"
     },
     {
       "page_url": "tutorials/solution/schema-evolution/schema-evolution",
@@ -3634,7 +3634,7 @@
           "sha256": "40fe2d08c5745b9d6adaa5f08a1d6171ad224c886b94a6e37623380479fc18a8"
         }
       ],
-      "inputs_sha256": "74fb9dce2090a9a77836ddb6462b421a7817b746da375899cbd2bf2d3f5133e0"
+      "inputs_sha256": "942daf4800ff200873a238c55bb2ffa0db5db9aa11c54e9aa5259598267440d9"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/agents-and-prompts",
@@ -3653,7 +3653,7 @@
           "sha256": "fc4d8c651eb96273a056c160474a605bf7e7cc892a7a4e22d19a0249bc255162"
         }
       ],
-      "inputs_sha256": "adac012f772de52ddf4b457948a7a56b00650b4d3ad599fd96cd4d9fee41c630"
+      "inputs_sha256": "72d11f5b62f6e824ab9d220b45e64790f41b454d763fc2a515bafc52214cce14"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/agent-plugins-and-extensions",
@@ -3672,7 +3672,7 @@
           "sha256": "25ec6304ec4e7247dd8e8082810f64d728c97e823a3b8794f58fc70212d8c73f"
         }
       ],
-      "inputs_sha256": "6ca7bcd30022d6091b514e07d7032a3a07010fc164325ddb0eec888a49d8a0dc"
+      "inputs_sha256": "d76928b2e1b61696ab017a88ed6641c78c964bc802940f94248244935689202d"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration",
@@ -3686,7 +3686,7 @@
           "sha256": "70858a398834c8619b64684b52e44496a543c204728e98c7bfa41b003443bb52"
         }
       ],
-      "inputs_sha256": "2f87079e83c67b446d63240a4f9ca5bb8d572c7b5eddfa863679aae859e637e6"
+      "inputs_sha256": "fd5b582cf525b2500d7b905fdfe24beaf4af702a9f323d9c42c2336ef0131368"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/indexes",
@@ -3705,7 +3705,7 @@
           "sha256": "9666dab1b0978058519a91a4fa6df794d0f8e2add141e605c05a1cf22d373b3d"
         }
       ],
-      "inputs_sha256": "a5a23e0ff61cd8617c3721e0e897985f9d2a9bf0c44538b52735c74669bedf20"
+      "inputs_sha256": "539259cd76f84d89f92681880b14e6e52605a96345625e15d830ab14f8978344"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search",
@@ -3719,7 +3719,7 @@
           "sha256": "ed38158fabcc0ff02d0781beb622a3387c3112bd31f67502833e16d6c65c29a4"
         }
       ],
-      "inputs_sha256": "512978e6e116eb616f382ae4581cb9f4e0367d9568ef61b9215ea5f110ce5002"
+      "inputs_sha256": "18e411d1046a22bdbb43f82e1725a4070ad22105bba623fd2e59aecd022e7ff7"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-access-control-prompts",
@@ -3738,7 +3738,7 @@
           "sha256": "0209fe0f6f74c8e6e7f4db50eba3b2949d96364d3666ad288dcd8616b427b18e"
         }
       ],
-      "inputs_sha256": "15feb038b7a1898d825e28c78436b183d12a1e981e880d16eb2982914bb803ee"
+      "inputs_sha256": "d2ba548847c9ef90a62c7d2a0245a1636b93bf26d73fbe47c2a9116cae15374c"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-ai-prompts",
@@ -3757,7 +3757,7 @@
           "sha256": "f13d08fd066f067fcb1e3aa526ba827334f20aa83d6a4cd08cb50215c7200728"
         }
       ],
-      "inputs_sha256": "a0060e0c407a82e2c86abe6d0ad966e5f72c578966c5925d8e511aeca6b1a0eb"
+      "inputs_sha256": "f29afff15d03b4560134ce69dffc063c56d762d33b08cb3a9ba9ede21b9f8ad1"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts",
@@ -3776,7 +3776,7 @@
           "sha256": "29a4ba6d82b3a649a8174f324332190b5fa3d9a14c069ee6204f6a8dfb66f63d"
         }
       ],
-      "inputs_sha256": "9d3f43acd0e3fe0906e6933c4c878166d1cd52459377da929a325f809d968516"
+      "inputs_sha256": "47b21188bf17ed3c87fd1c84c468d7a4ec36432243c58c4d2f535496b5e3750f"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts",
@@ -3790,7 +3790,7 @@
           "sha256": "a7a5e6160222c6177fa0ff6a8fe58e41c681abd835dd4fbfd3776833e7a4219b"
         }
       ],
-      "inputs_sha256": "48fa41325d5ba6bdd73803c14e1e30d646708f86e41057e02dfd18867674b598"
+      "inputs_sha256": "e092d2ca33a6464940bdc772783af53134dd18d26a8eed40d7e4a02cdc8ad5c6"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-import-prompts",
@@ -3809,7 +3809,7 @@
           "sha256": "bc8cadf324d5a0c174f015388ea66c7703516f196fc98f9405f47f25826874a2"
         }
       ],
-      "inputs_sha256": "2591a03b120cff5120b89907584c9c38d2e25b2d999f0bb2897f8fe19bb03c17"
+      "inputs_sha256": "b7bfed67eb1b900624a3a939ef26c8bc67aaf016b7aa8f037f1d7bc5e9a31436"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts",
@@ -3828,7 +3828,7 @@
           "sha256": "df73c2af6385db3a30105aeccb4dbdd735d1208fb45c1c84706aa20daf69e57a"
         }
       ],
-      "inputs_sha256": "6d2cd6b8af492bc4795e56e11e61d05d3ef31ea325d4dff3f17e55a2183bf03d"
+      "inputs_sha256": "9461b17b5d97b1a8ee5231f23d4cc89ff1c163cada00d509bf266c448f753687"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-migration-prompts",
@@ -3847,7 +3847,7 @@
           "sha256": "445070f1dad83d5739c5924543a9eeac093c8976492181da507a6af2d15d10f2"
         }
       ],
-      "inputs_sha256": "e7a20208ef42cf749cc60c8ad9654d6d091530241d2c856e77d58e9db6a7b4aa"
+      "inputs_sha256": "01128907869fa8fb6682022e0969bedc76cbc7a39c432bc33205462e4a9b89a6"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-pricing-prompts",
@@ -3861,7 +3861,7 @@
           "sha256": "a56e2276720cea05ff7a0dadbbd4fad9a1e132b060f9c8fe8bafe77502fba1fd"
         }
       ],
-      "inputs_sha256": "579b511d3ef291e39d4fe164e5abb6aaf44b5a5eae8f2e00bc18786c04d3cde3"
+      "inputs_sha256": "7c57a9284e040398be1580b3a079ba408fc6ad413e976a65c6a87e1ccc2e2594"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts",
@@ -3875,7 +3875,7 @@
           "sha256": "350bde303d1f7caf09031a2a7817aeaad2a04a855a6238fa9a59d95ef5b59a2c"
         }
       ],
-      "inputs_sha256": "9c9d5df4e9b774daa9237a97b38dbef68e63800be962b94fd6a738b09fc7fa23"
+      "inputs_sha256": "7edc0502e1e34a0055d0f61597cf821db9a0cfe1ff6d7de0f44e956fcb87a929"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts",
@@ -3894,7 +3894,7 @@
           "sha256": "e5bba3d97a84dae75fc5fbb23f9c970542a0edf02f60b23200d1265b5d99c23b"
         }
       ],
-      "inputs_sha256": "67f0e8f11918954322d53b74241486ce4c7ce5d055bb808de2cd05645749bd3d"
+      "inputs_sha256": "a0590d04df3b2550f026167295258d540f355147795298120715cdca59112e65"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts",
@@ -3913,7 +3913,7 @@
           "sha256": "d4f43b0b0481b848d83f2405429d8d652b606692599ec2c1e9b255ef629dc432"
         }
       ],
-      "inputs_sha256": "5dd3be9de44e02f5604149e5b4aded150e7df4ec7f566d82ba358619fc5e3da0"
+      "inputs_sha256": "3329e229a2944d8d862cbf2111d24c2204bff4fe2844e60ad99923d97ca9ea08"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-codex-plugin",
@@ -3932,7 +3932,7 @@
           "sha256": "28108a60714b08d6447cdfa2ee5e81a31f2c296772b8ef2ffa6a3197e35cd63c"
         }
       ],
-      "inputs_sha256": "ebc3616ebf77f45ba498682cad87d92f620ad6847347e07f2ec33b7945db9ff1"
+      "inputs_sha256": "ca03f19b0aa51b529e53cece55d148332e38646210869419a2d3a7a2874761aa"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-gemini-extension",
@@ -3951,7 +3951,7 @@
           "sha256": "e4cbffbd95f0d53b05b34b7674527a11dc77fd65d3c06e52abb3a3142b922fff"
         }
       ],
-      "inputs_sha256": "f88c8cbedd55f189bbd311170db3fa3080c6683f47d7745f509bd1507205258b"
+      "inputs_sha256": "c055917743b45a2769f88d08efd1a65dff84527c25e49a3a053d524638cec847"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin",
@@ -3970,7 +3970,7 @@
           "sha256": "7063b0ae904c30572dc95bf3d0a85fa9bcf8a0b1b9267dce5f39e5e870a62114"
         }
       ],
-      "inputs_sha256": "60e5f91e0aa5daf1110a70f6531d76745299140ec628e00c29a288964c042bee"
+      "inputs_sha256": "22dff505a19adca2f3417cd30157ddba33234b35dfd6030814df763707254e51"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-capabilities",
@@ -3989,7 +3989,7 @@
           "sha256": "6a0bcc7cdae6dd4fb86c936a672841f6bb7e75412b94b57ea0d58f5c3b55e620"
         }
       ],
-      "inputs_sha256": "1876f3e5a755c30e82337f589129e2a582ef34e64f435c8f315044f175a95050"
+      "inputs_sha256": "f85efdc28169add27b89535f38ccd9425e02b6167bd8227e65e7b077d2a85aab"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples",
@@ -4008,7 +4008,7 @@
           "sha256": "a275f2900c474bcd4cf96dafec7681284171aa97371e350936786084ec91d056"
         }
       ],
-      "inputs_sha256": "e9b8170abec5628476ce4b0e4801817e7fc320ab488782666331a58495fe9124"
+      "inputs_sha256": "8fcdca004f4d38e4a932ebc223ce72a5074d594dee10204f6d5894af3253d027"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup",
@@ -4027,7 +4027,7 @@
           "sha256": "fc87e5b22531b950da606596c23e3df2705afbb96e13646e76b037e51eb38f91"
         }
       ],
-      "inputs_sha256": "d6c257006253399a44cca9a4a8bdfedaedafc042f6607c854cf4338308cce19d"
+      "inputs_sha256": "a78f7f3bf2298b3d4fe2ae8a4301c8965843093580787f200e1d97d04de6921e"
     },
     {
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-skill",
@@ -4046,7 +4046,7 @@
           "sha256": "980ff09d575c1e8c30979807cd9080b555f122d03d42d0008a0475ac58e937f7"
         }
       ],
-      "inputs_sha256": "4390e32d134ea5be18253cf32d18aa4f74b0a4d6996fed45ebd1823d14ed46b3"
+      "inputs_sha256": "0fc50be7c283495ae945200b20b3378c36df89cd60213b113ecfea070da2e57e"
     },
     {
       "page_url": "tutorials/tools/terraform-provider",
@@ -4065,7 +4065,7 @@
           "sha256": "e0a30c88a5ac0b0403ff6dee158d9ffe4f2e262b75d910cd7d5d63d025ef02fd"
         }
       ],
-      "inputs_sha256": "e7ae889469e700912a6629bb1d808e199a71fba9442136319caea70dd951a106"
+      "inputs_sha256": "bb32475605ff741d175d8255614af0decb3b3d2c78db806dd6031a123d0cd8d6"
     }
   ]
 }
