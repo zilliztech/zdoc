@@ -2457,6 +2457,42 @@
         "git diff --check"
       ],
       "reason": "The Terraform upstream lane rides the shared upstream loop (design 13 section 6 P2, design 14): daily release watchdog with auto-refresh dispatch, pinned-schema reproducibility gate, and reviewed draft-PR refresh workflow. Registered in common/upstream/lanes.js and enforced by lane-contract.test.js."
+    },
+    {
+      "id": "toc-core",
+      "paths": [
+        "packages/docs-tooling/src/toc/**"
+      ],
+      "focusedTests": [
+        "pnpm exec vitest run packages/docs-tooling/src/toc --pool=forks --isolate --maxWorkers=1"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:typescript-runtime-boundary",
+        "pnpm typecheck",
+        "pnpm test:workflow-matrix",
+        "pnpm test:workflow-policy",
+        "git diff --check"
+      ],
+      "reason": "Declarative Git TOC engine (toc/{en,zh-CN}/guides/ 3-shape schema, 8 static validation error codes plus EN<->ZH and ja-JP coverage warnings, dual-target SaaS/BYOC + releasesSidebar compiler, release-channel route derivation, Feishu live-parity baseline exporter with LCS per-target merge and zh-CN tools.sidebar.js splicing, pure core boundary enforcement, and toc validate/build/export-feishu CLI commands)."
+    },
+    {
+      "id": "toc-pr-workflow",
+      "paths": [
+        ".github/workflows/toc-validate.yml"
+      ],
+      "focusedTests": [
+        "pnpm exec vitest run packages/docs-tooling/src/toc --pool=forks --isolate --maxWorkers=1"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:typescript-runtime-boundary",
+        "pnpm typecheck",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Read-only toc-validate required PR workflow (no top-level paths filter, in-job detect-changes.cjs fast-skip for unrelated PRs, immutable SHA checkout without credential persistence, toc Vitest suite and pnpm docs-tooling toc validate execution against sparse origin/dev baseline)."
     }
   ]
 }
