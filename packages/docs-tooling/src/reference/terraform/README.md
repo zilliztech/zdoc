@@ -74,8 +74,15 @@ provider schema as the capability truth.
   the 47 zh pages, the zh sidebar and the zh derivation manifest are dev-owned
   publication state — the next `fetch-docs.yml --group terraform` dispatch
   publishes them.
-- **Not started:** UAT3 L0/L1/L2 (needs the UAT3 control plane; BYOC resources
-  stay marked "not verifiable against UAT3").
+- **UAT3 L0/L1/L2 executed (2026-12-14):** the ladder ran against the UAT3
+  control plane (data-source smoke, plan-time validation probes, minimal
+  apply + destroy with describe-ruled teardown). It surfaced two
+  description↔validator gaps and the `host_address` `/v2` base-URL
+  requirement, filed upstream as
+  [zilliztech/terraform-provider-zillizcloud#250](https://github.com/zilliztech/terraform-provider-zillizcloud/issues/250).
+  The ladder is the working recipe behind the refresh PR's UAT3 validation
+  checklist; see `runbook/terraform-reference-pipeline.md`. BYOC resources
+  stay "not verifiable against UAT3".
 
 ## Pin
 
@@ -323,6 +330,7 @@ candidate-derived and do not exist on master.
 
 - The 20 upstream `docs/guides/` tutorials are not migrated; the existing
   Feishu tutorial page stays untouched and the landing links back to it.
-- No ja-JP lane (D8); no zh-CN until the P3 content pass.
-- UAT3 L0/L1/L2 validation belongs to P3; BYOC resources are marked
-  "not verifiable against UAT3" there.
+- No ja-JP lane (D8); zh-CN landed with the P3 content pass.
+- UAT3 L0/L1/L2 validation is an operator task during refresh review (see
+  `runbook/terraform-reference-pipeline.md`), never part of the build chain;
+  BYOC resources are "not verifiable against UAT3".
