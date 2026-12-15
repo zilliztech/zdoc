@@ -95,14 +95,13 @@ function collectExplicitHeadingIdsByLine(markdown: string): Map<number, string> 
 
 /**
  * Restore explicit `{#custom-id}` heading anchors that `shared-docs/core/site` `adaptPage`
- * strips and recalculates, while preserving per-channel uniqueness when collisions occur.
+ * strips and recalculates, and deduplicate emitted heading anchors against `>=4`-space
+ * indented MDX headings (which `adaptPage` passes through without adding `{#...}` suffixes).
  */
 function preserveExplicitHeadingAnchors(
   adapted: AdaptedPage,
   explicitByInputLine: ReadonlyMap<number, string>,
 ): AdaptedPage {
-  if (!explicitByInputLine.size) return adapted
-
   const outputLines = adapted.markdown.split('\n')
   const tokens = parseMdxHeadingTokens(adapted.markdown, {})
   const headingOutputIndices: number[] = []
@@ -126,7 +125,7 @@ function preserveExplicitHeadingAnchors(
       // Indented headings inside MDX JSX containers are passed through verbatim by
       // shared-docs adaptPage without an emitted `{#...}` suffix; still reserve their
       // implicit default anchor in `used` and restore any explicit ID if stripped.
-      const strippedLine = lineText.replace(/^[ \t]*(?:>[ \t]?)*[ \t]*#{1,6}[ \t]+/, '').replace(/[ \t]+#+[ \t]*$/, '')
+      const strippedLine = lineText.replace(/^[ \t]*(?:>[ \t]*)*#{1,6}[ \t]+/, '').replace(/[ \t]+#+[ \t]*$/, '')
       const implicitBase = explicitId ?? cloudAnchor(headingText(strippedLine))
       if (!implicitBase) continue
       let resolvedId = implicitBase
@@ -140,7 +139,11 @@ function preserveExplicitHeadingAnchors(
       }
       continue
     }
-    const desiredBase = explicitId ?? emittedMatch[1]
+    const strippedEmitted = lineText
+      .slice(0, emittedMatch.index)
+      .replace(/^[ \t]*(?:>[ \t]*)*#{1,6}[ \t]+/, '')
+      .replace(/[ \t]+#+[ \t]*$/, '')
+    const desiredBase = explicitId ?? (cloudAnchor(headingText(strippedEmitted)) || emittedMatch[1])
     let resolvedId = desiredBase
     for (let suffix = 1; used.has(resolvedId); suffix += 1) {
       resolvedId = `${desiredBase}-${suffix}`

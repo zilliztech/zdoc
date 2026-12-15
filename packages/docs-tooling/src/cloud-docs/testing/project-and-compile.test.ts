@@ -445,4 +445,67 @@ metadata:
       expect(brokenToFenced.errors.every(e => e.code === 'CLOUD_BROKEN_LINK')).toBe(true)
     }
   })
+
+  it('deduplicates unindented heading anchors when preceded by an indented heading without explicit IDs', async () => {
+    const group = await readCloudGroup({ root: fixturesRoot })
+    expect(group.errors).toEqual([])
+    const preprocessAdapter = createCloudPreprocessAdapter({
+      sharedConfigRoot: group.sharedConfigRoot,
+      hasFragmentsDir: group.hasFragmentsDir,
+    })
+    const adapters = createCloudCompileAdapters(preprocessAdapter)
+
+    const pageYaml = `schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/release-notes/release-notes-dup-implicit
+metadata:
+  displayed_sidebar: releasesSidebar
+`
+    const sourceMd = `---
+title: "Release Notes Duplicate Implicit"
+description: "Indented implicit heading followed by unindented duplicate."
+---
+
+# Release Notes Duplicate Implicit
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        ## Enhancements
+
+        First indented enhancements block.
+
+    </div>
+
+</Grid>
+
+## Enhancements
+
+Unindented enhancements block without explicit ID.
+
+## Enhancements
+
+Third enhancements block.
+`
+    const compiled = await compileCloudPage({
+      pageId: 'release-notes-dup-implicit',
+      pageYamlText: pageYaml,
+      sourceMdText: sourceMd,
+      variablesJsonText: group.variablesJsonText,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      adapters,
+    })
+
+    expect('errors' in compiled, 'errors' in compiled ? JSON.stringify(compiled.errors) : '').toBe(false)
+    if ('errors' in compiled) return
+
+    const mdx = compiled.outputs[0].mdx
+    expect(mdx).toContain('        ## Enhancements\n')
+    expect(mdx).toMatch(/## Enhancements\\?\{#enhancements-1\}\n/)
+    expect(mdx).toMatch(/## Enhancements\\?\{#enhancements-2\}\n/)
+    expect(mdx).not.toMatch(/## Enhancements\\?\{#enhancements\}\n/)
+    expect(mdx).not.toMatch(/## Enhancements\\?\{#enhancements-1-1\}\n/)
+  })
 })

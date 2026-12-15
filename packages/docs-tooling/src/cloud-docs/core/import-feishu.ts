@@ -10,6 +10,7 @@ import {
   type RewrittenFeishuLink,
 } from './feishu-link-rewriter.ts'
 import { extractImageReferences } from './images.ts'
+import { prepareMdxHeadingMarkdown } from './links.ts'
 import {
   diffSaasAndByocBodies,
   type SaasByocDiffFinding,
@@ -169,31 +170,13 @@ function normalizeBodyHeadingAnchors(
   options: { preserveAllExplicitAnchors?: boolean } = {},
 ): string {
   const lines = body.split('\n')
+  const liveLines = prepareMdxHeadingMarkdown(body, { stripFrontMatter: false }).split('\n')
   const out: string[] = []
-  let fenceChar: string | null = null
-  let fenceLen = 0
 
-  for (const line of lines) {
-    const fenceMatch = /^[ \t]*(`{3,}|~{3,})(.*)$/.exec(line)
-    if (!fenceChar && fenceMatch && !(fenceMatch[1][0] === '`' && fenceMatch[2].includes('`'))) {
-      fenceChar = fenceMatch[1][0]
-      fenceLen = fenceMatch[1].length
-      out.push(line)
-      continue
-    }
-    if (
-      fenceChar &&
-      fenceMatch &&
-      fenceMatch[1][0] === fenceChar &&
-      fenceMatch[1].length >= fenceLen &&
-      /^[ \t]*$/.test(fenceMatch[2])
-    ) {
-      fenceChar = null
-      fenceLen = 0
-      out.push(line)
-      continue
-    }
-    if (fenceChar) {
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i]
+    const liveLine = liveLines[i] ?? ''
+    if (!/^#{1,6}[ \t]+/.test(liveLine)) {
       out.push(line)
       continue
     }
@@ -611,7 +594,9 @@ export function importSingleFeishuPage(input: {
   if (resolvedDeprecate !== undefined) metadata.deprecate_since = resolvedDeprecate
   const resolvedNotebook = guidesShell?.notebook ?? byocShell?.notebook
   if (resolvedNotebook !== undefined) metadata.notebook = resolvedNotebook
-  const resolvedDisplayedSidebar = guidesShell?.displayedSidebar ?? byocShell?.displayedSidebar
+  const resolvedDisplayedSidebar = guidesShell
+    ? (guidesShell.displayedSidebar ?? 'default')
+    : byocShell?.displayedSidebar
   if (
     guidesShell &&
     byocShell &&

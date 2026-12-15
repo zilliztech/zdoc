@@ -449,4 +449,33 @@ Inline \`<NextChannel action="include">code</NextChannel>\` stays literal.
     expect(dupView.errors).toHaveLength(1)
     expect(dupView.errors[0].code).toBe('DUPLICATE_HEADING_ANCHOR')
   })
+
+  it('does not create phantom headings from masked comments/HTML prefixes and preserves headings after <pre> fences and indented blockquotes', () => {
+    const mdx = `# Overview
+
+<!-- note --> ## Not a Heading HTML
+
+{/* note */} ## Not a Heading MDX
+
+<code>x</code> ## Not a Heading Code
+
+{/* spaced */ }
+
+<pre>
+\`\`\`js
+## Fake Inside Pre
+</pre>
+
+## Real Heading After Pre
+
+        > ## Quoted Heading
+`
+    const view = validateProjectedChannelView(mdx, 'current')
+    expect(view.errors).toEqual([])
+    expect(view.headings.map(h => ({ level: h.level, anchor: h.anchor, text: h.text }))).toEqual([
+      { level: 1, anchor: '', text: 'Overview' },
+      { level: 2, anchor: 'real-heading-after-pre', text: 'Real Heading After Pre' },
+      { level: 2, anchor: 'quoted-heading', text: 'Quoted Heading' },
+    ])
+  })
 })

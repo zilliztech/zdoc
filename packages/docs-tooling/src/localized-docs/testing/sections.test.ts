@@ -211,4 +211,36 @@ print("zh")
       releaseMd,
     )
   })
+
+  it('does not treat prose starting with inline code or comments before # as live headings', () => {
+    const md = `# Overview
+
+\`milvus_cli\` # command note
+
+<!-- c --> ## x
+
+{/* c */} ## x
+
+- list item
+  \`flag\` # still part of list
+
+| Col | Desc |
+| --- | --- |
+| \`a\` | val |
+\`b\` # not heading | val
+
+## Real Section
+
+Body text.
+`
+    const res = parseStructuredDocument({ kind: 'zh', text: md })
+    expect('doc' in res).toBe(true)
+    if (!('doc' in res)) return
+
+    expect(res.doc.sections.map(s => ({ level: s.headingLevel, anchor: s.anchor, text: s.headingText }))).toEqual([
+      { level: 1, anchor: '__h1__', text: 'Overview' },
+      { level: 2, anchor: 'real-section', text: 'Real Section' },
+    ])
+    expect(`${res.doc.frontMatterRaw}${res.doc.leadingRaw}${res.doc.sections.map(s => s.raw).join('')}`).toBe(md)
+  })
 })

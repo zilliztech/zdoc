@@ -11,7 +11,7 @@ import {
   DEFAULT_CODE_SYNC_RULES,
   type CodeSyncRule,
 } from './code-sync.ts'
-import { parseLocalizedPageConfig, validatePageId } from './config.ts'
+import { parseLocalizedPageConfig, VALID_DISPLAYED_SIDEBARS, validatePageId } from './config.ts'
 import type { ReviewTodo } from './diff.ts'
 import {
   executeDraftEngine,
@@ -343,8 +343,18 @@ export function stripLegacyZhShell(
         ) {
           keywords = (fm.keywords as string[]).map(item => item.trim())
         }
-        if (typeof fm.displayed_sidebar === 'string' && fm.displayed_sidebar.trim()) {
-          displayedSidebar = fm.displayed_sidebar.trim()
+        if (
+          Object.hasOwn(fm, 'displayed_sidebar') &&
+          fm.displayed_sidebar !== undefined &&
+          fm.displayed_sidebar !== null
+        ) {
+          if (typeof fm.displayed_sidebar === 'string') {
+            if (fm.displayed_sidebar.trim()) {
+              displayedSidebar = fm.displayed_sidebar.trim()
+            }
+          } else {
+            displayedSidebar = String(fm.displayed_sidebar)
+          }
         }
 
         for (const key of Object.keys(fm)) {
@@ -430,6 +440,16 @@ export function stripLegacyZhShell(
   }
 }
 
+function yamlScalar(value: string): string {
+  return value.length === 0 ||
+    /^[\s-?:,[\]{}#&*!|>'"%@`\\]|\s$/.test(value) ||
+    /[\r\n\t\x00-\x1f\x7f]/.test(value) ||
+    /(:\s)|(:$)|(\s#)|#$/.test(value) ||
+    /^(?:true|false|null|~)$/i.test(value)
+    ? JSON.stringify(value)
+    : value
+}
+
 export function renderPageYaml(config: PageConfig): string {
   const lines = [
     `schema_version: ${config.schema_version}`,
@@ -466,7 +486,7 @@ export function renderPageYaml(config: PageConfig): string {
       lines.push(`  beta: ${config.metadata.beta}`)
     }
     if (config.metadata.displayed_sidebar !== undefined) {
-      lines.push(`  displayed_sidebar: ${config.metadata.displayed_sidebar}`)
+      lines.push(`  displayed_sidebar: ${yamlScalar(config.metadata.displayed_sidebar)}`)
     }
   }
   return `${lines.join('\n')}\n`
@@ -1305,8 +1325,23 @@ export async function bootstrapPageCore(
 
   // 3. Construct & strictly validate page.yaml (NEVER emits owner or feishu_record_id)
   const metadata: PageConfigMetadata = {}
-  if (strippedLegacyZh.displayedSidebar && strippedLegacyZh.displayedSidebar !== 'default') {
-    metadata.displayed_sidebar = strippedLegacyZh.displayedSidebar as DisplayedSidebar
+  if (strippedLegacyZh.displayedSidebar !== undefined) {
+    if (!VALID_DISPLAYED_SIDEBARS.includes(strippedLegacyZh.displayedSidebar as DisplayedSidebar)) {
+      return {
+        errors: [
+          localizedError(
+            'CONFIG_FIELD_INVALID',
+            `displayed_sidebar must be one of: ${VALID_DISPLAYED_SIDEBARS.join(', ')}`,
+            { file: zhLegacyFileLabel, page: pageId },
+            1,
+            { field: 'displayed_sidebar', value: strippedLegacyZh.displayedSidebar },
+          ),
+        ],
+      }
+    }
+    if (strippedLegacyZh.displayedSidebar !== 'default') {
+      metadata.displayed_sidebar = strippedLegacyZh.displayedSidebar as DisplayedSidebar
+    }
   }
   const pageConfigObj: PageConfig = {
     schema_version: 1,

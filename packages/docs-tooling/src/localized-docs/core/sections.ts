@@ -114,8 +114,26 @@ export interface ParsedDocStructure {
   sections: SectionNode[]
 }
 
-const HEADING_RE = /^[ \t]*(#{1,6})[ \t]+(.+?)[ \t]*$/
+const RAW_HEADING_PREFIX_RE = /^([ \t]*)(#{1,6})[ \t]+(.+?)[ \t]*$/
 const EXPLICIT_ANCHOR_RE = /\s*(?:\\)?\{#([A-Za-z0-9][\w.-]*)\}\s*$/
+
+/**
+ * Match a live ATX heading (including `>=4`-space indented headings inside MDX JSX containers)
+ * only when the original unmasked line starts with `[ \t]*#{1,6}[ \t]+` AND the `#` marker at
+ * that exact column remains unmasked in `maskedLine`. This prevents inline code spans or comments
+ * masked to spaces (e.g. `` `milvus_cli` # note ``, `<!-- c --> ## x`, `{/* c *\/} ## x`) from
+ * matching as bogus headings while still ignoring headings inside fenced code or multiline comments.
+ */
+function matchLiveHeading(rawLine: string, maskedLine: string): { level: number } | null {
+  const rawMatch = RAW_HEADING_PREFIX_RE.exec(rawLine)
+  if (!rawMatch) return null
+  const hashCol = rawMatch[1].length
+  const hashRun = rawMatch[2]
+  if (maskedLine.slice(hashCol, hashCol + hashRun.length) !== hashRun) {
+    return null
+  }
+  return { level: hashRun.length }
+}
 const NEXT_CHANNEL_OPEN_RE = /^<NextChannel\s+action=(?:"(include|exclude)"|'(include|exclude)')\s*>$/
 const NEXT_CHANNEL_CLOSE_RE = /^<\/NextChannel>$/
 const FRAGMENT_INCLUDE_RE = /^\{\{fragments\/[^}\n]+\}\}$/
@@ -412,9 +430,9 @@ export function parseStructuredDocument(
     }
 
     // Heading
-    const headingMatch = HEADING_RE.exec(maskedLine)
+    const headingMatch = matchLiveHeading(rawLine, maskedLine)
     if (headingMatch) {
-      const level = headingMatch[1].length
+      const level = headingMatch.level
       const rawContent = rawLine.replace(/^[ \t]*#{1,6}[ \t]+/, '').trim()
       const anchorMatch = EXPLICIT_ANCHOR_RE.exec(rawContent)
       let baseAnchor: string
@@ -561,7 +579,7 @@ export function parseStructuredDocument(
         endIdx + 1 < lines.length &&
         !fenceStartsSet.has(endIdx + 1) &&
         maskedLines[endIdx + 1].trim().includes('|') &&
-        !HEADING_RE.test(maskedLines[endIdx + 1])
+        !matchLiveHeading(lines[endIdx + 1], maskedLines[endIdx + 1] ?? '')
       ) {
         endIdx += 1
       }
@@ -594,7 +612,7 @@ export function parseStructuredDocument(
           break
         }
         if (
-          HEADING_RE.test(nextMasked) ||
+          matchLiveHeading(nextRaw, nextMasked) ||
           NEXT_CHANNEL_OPEN_RE.test(nextTrimmed) ||
           NEXT_CHANNEL_CLOSE_RE.test(nextTrimmed) ||
           JSX_CONTAINER_LINE_RE.test(nextRaw.trim()) ||
@@ -644,7 +662,7 @@ export function parseStructuredDocument(
       const nextTrimmedRaw = nextRaw.trim()
       if (!nextTrimmedRaw) break
       if (
-        HEADING_RE.test(nextMasked) ||
+        matchLiveHeading(nextRaw, nextMasked) ||
         NEXT_CHANNEL_OPEN_RE.test(nextTrimmedMasked) ||
         NEXT_CHANNEL_CLOSE_RE.test(nextTrimmedMasked) ||
         JSX_CONTAINER_LINE_RE.test(nextTrimmedRaw) ||

@@ -853,4 +853,81 @@ Regular guide.
     expect(defaultSidebarImport.pageYamlText).not.toContain('metadata:')
     expect(defaultSidebarImport.config.metadata).toBeUndefined()
   })
+
+  it('skips HTML/MDX comments when normalizing heading anchors and gives SaaS consistent displayed_sidebar precedence over BYOC', () => {
+    const saasWithoutSidebar = `---
+title: "Dual Manual Guide | Cloud"
+slug: /dual-manual-guide
+description: "Dual manual guide. | Cloud"
+---
+
+# Dual Manual Guide
+
+<!--
+## Commented HTML Heading\\{#commented-html-heading}
+-->
+
+{/*
+## Commented MDX Heading\\{#commented-mdx-heading}
+*/}
+
+## Live Heading\\{#live-heading}
+
+Body text.
+`
+    const byocWithReleasesSidebar = `---
+title: "Dual Manual Guide | BYOC"
+slug: /dual-manual-guide
+description: "Dual manual guide. | BYOC"
+displayed_sidebar: releasesSidebar
+---
+
+# Dual Manual Guide
+
+<!--
+## Commented HTML Heading\\{#commented-html-heading}
+-->
+
+{/*
+## Commented MDX Heading\\{#commented-mdx-heading}
+*/}
+
+## Live Heading\\{#live-heading}
+
+Body text.
+`
+
+    const imported = importSingleFeishuPage({
+      pageId: 'dual-manual-guide',
+      docToken: 'DualToken123',
+      manuals: [
+        {
+          manual: 'guides',
+          path: 'tutorials/get-started/dual-manual-guide',
+          rawMdx: saasWithoutSidebar,
+        },
+        {
+          manual: 'guides-byoc',
+          path: 'tutorials/get-started/dual-manual-guide',
+          rawMdx: byocWithReleasesSidebar,
+        },
+      ],
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+    })
+
+    expect('errors' in imported).toBe(false)
+    if ('errors' in imported) return
+
+    // P2-1: Commented-out headings must remain verbatim (not stripped/rewritten)
+    expect(imported.sourceMdText).toContain('## Commented HTML Heading\\{#commented-html-heading}\n')
+    expect(imported.sourceMdText).toContain('## Commented MDX Heading\\{#commented-mdx-heading}\n')
+    expect(imported.sourceMdText).toContain('## Live Heading\n')
+
+    // P2-2: Omitted SaaS displayed_sidebar resolves to 'default' (consistent SaaS precedence)
+    // while flagging a manual-review substantive-diff against BYOC's releasesSidebar
+    expect(imported.config.metadata?.displayed_sidebar).toBeUndefined()
+    expect(imported.pageYamlText).not.toContain('displayed_sidebar')
+    expect(imported.needsManualReview).toBe(true)
+    expect(imported.diffFindings.some(f => f.summary.includes('displayed_sidebar differs'))).toBe(true)
+  })
 })

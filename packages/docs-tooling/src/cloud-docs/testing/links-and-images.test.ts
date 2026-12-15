@@ -252,4 +252,74 @@ displayed_sidebar: releasesSidebar
     expect(fencedLinkErrors).toHaveLength(2)
     expect(fencedLinkErrors.every(e => e.code === 'CLOUD_BROKEN_LINK')).toBe(true)
   })
+
+  it('ignores masked comment/HTML prefixes before ## and preserves headings after JSX expressions, <pre> fences, and indented blockquotes', () => {
+    const trickyMdx = `---
+title: "Edge Cases"
+slug: /edge-cases
+---
+
+# Edge Cases
+
+<!-- note --> ## Not a Heading HTML
+
+{/* note */} ## Not a Heading MDX
+
+<code>x</code> ## Not a Heading Code
+
+<!--
+multiline
+-->## Not a Heading Multiline Close
+
+{/* spaced */ }
+
+## After Spaced MDX Comment
+
+<Admonition type="note" title={/* c */ "Note"}>
+
+## Inside Admonition With Comment Prop
+
+</Admonition>
+
+<Component title="{/*" />
+
+## After Attr Comment Opener
+
+<pre>
+\`\`\`js
+## Fake Heading Inside Pre Fence
+</pre>
+
+## After Pre With Backticks
+
+\`\`\`html
+<pre>
+\`\`\`
+
+## After Fenced Unclosed Pre
+
+        > ## Quoted Indented Heading
+
+        > \`\`\`markdown
+        > ## Fake Heading Inside Quoted Fence
+        > \`\`\`
+`
+    const anchors = collectPageAnchors(trickyMdx)
+
+    // Masked prefixes must NEVER turn into phantom headings
+    expect(anchors.has('not-a-heading-html')).toBe(false)
+    expect(anchors.has('not-a-heading-mdx')).toBe(false)
+    expect(anchors.has('not-a-heading-code')).toBe(false)
+    expect(anchors.has('not-a-heading-multiline-close')).toBe(false)
+    expect(anchors.has('fake-heading-inside-pre-fence')).toBe(false)
+    expect(anchors.has('fake-heading-inside-quoted-fence')).toBe(false)
+
+    // Real headings after valid MDX constructs and indented blockquote headings MUST be preserved
+    expect(anchors.has('after-spaced-mdx-comment')).toBe(true)
+    expect(anchors.has('inside-admonition-with-comment-prop')).toBe(true)
+    expect(anchors.has('after-attr-comment-opener')).toBe(true)
+    expect(anchors.has('after-pre-with-backticks')).toBe(true)
+    expect(anchors.has('after-fenced-unclosed-pre')).toBe(true)
+    expect(anchors.has('quoted-indented-heading')).toBe(true)
+  })
 })
