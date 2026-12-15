@@ -1,0 +1,169 @@
+name: toc validate
+run-name: toc-validate ${{ inputs.request_id || github.event.pull_request.number || inputs.pr_number }}
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number
+        required: true
+        type: string
+      source_sha:
+        description: Exact PR head to validate
+        required: true
+        type: string
+      base_sha:
+        description: Exact PR comparison base
+        required: true
+        type: string
+      request_id:
+        description: Optional caller identity for run discovery
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toc-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: toc-validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate immutable PR identities
+        id: identity
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || inputs.source_sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || inputs.base_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            test "$GITHUB_SHA" = "$SOURCE_SHA"
+          fi
+          printf 'source_sha=%s\nbase_sha=%s\n' "$SOURCE_SHA" "$BASE_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Check out exact PR head
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.identity.outputs.source_sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Detect TOC input changes
+        id: changes
+        env:
+          SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
+          BASE_SHA: ${{ steps.identity.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          if [[ -f packages/docs-tooling/src/toc/adapters/detect-changes.cjs ]]; then
+            node packages/docs-tooling/src/toc/adapters/detect-changes.cjs
+            exit 0
+          fi
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+          const { SOURCE_SHA, BASE_SHA, GITHUB_OUTPUT } = process.env;
+          const git = args => execFileSync('git', args, { stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 64 * 1024 * 1024 });
+          if (git(['rev-parse', 'HEAD']).toString('utf8').trim() !== SOURCE_SHA) {
+            throw new Error('Checked-out HEAD must equal the immutable source SHA');
+          }
+          git(['fetch', '--no-tags', 'origin', BASE_SHA]);
+          const comparisonBase = git(['merge-base', BASE_SHA, SOURCE_SHA]).toString('utf8').trim();
+          const changed = git([
+            'diff', '--no-renames', '--name-only', '-z', comparisonBase, SOURCE_SHA, '--',
+            'toc/',
+            'packages/docs-tooling/src/toc/',
+            'config/translation/ja-JP-sidebar-labels.json',
+          ]).toString('utf8').split('\0').filter(Boolean);
+          fs.appendFileSync(GITHUB_OUTPUT, `changed=${changed.length > 0}\nchanged_count=${changed.length}\n`);
+          NODE
+
+      - name: Report unchanged TOC inputs
+        if: steps.changes.outputs.changed != 'true'
+        run: echo 'No TOC inputs changed; validation passed without dependency installation.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install pnpm
+        if: steps.changes.outputs.changed == 'true'
+        uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Install tooling
+        if: steps.changes.outputs.changed == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate TOC candidate
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          status=0
+          pnpm exec vitest run packages/docs-tooling/src/toc --pool=forks --isolate --maxWorkers=1 > "$RUNNER_TEMP/toc-validation.log" 2>&1 || status=$?
+          if [[ "$status" -eq 0 && -d toc ]]; then
+            has_en=false
+            has_zh=false
+            if [[ -d toc/en/guides ]]; then has_en=true; fi
+            if [[ -d toc/zh-CN/guides ]]; then has_zh=true; fi
+            unexpected_toc_entries="$(find toc -mindepth 1 -maxdepth 2 ! -path 'toc/en' ! -path 'toc/zh-CN' ! -path 'toc/en/guides' ! -path 'toc/zh-CN/guides' -print)"
+            if [[ -n "$unexpected_toc_entries" ]]; then
+              printf 'ERROR: Unexpected entries under toc/:\n%s\n' "$unexpected_toc_entries" >> "$RUNNER_TEMP/toc-validation.log"
+              status=1
+            elif [[ (-e toc/en && ! -d toc/en/guides) || (-e toc/zh-CN && ! -d toc/zh-CN/guides) ]]; then
+              echo 'ERROR: toc/<site> exists without a valid guides/ directory.' >> "$RUNNER_TEMP/toc-validation.log"
+              status=1
+            elif [[ "$has_en" != true && "$has_zh" != true ]]; then
+              echo 'ERROR: toc/ directory exists but neither toc/en/guides nor toc/zh-CN/guides was found.' >> "$RUNNER_TEMP/toc-validation.log"
+              status=1
+            fi
+            if [[ "$status" -eq 0 ]]; then
+              dev_site_root="$RUNNER_TEMP/dev-site-root"
+              rm -rf "$dev_site_root"
+              mkdir -p "$dev_site_root"
+              git fetch --no-tags --filter=blob:none origin refs/heads/dev:refs/remotes/origin/dev >> "$RUNNER_TEMP/toc-validation.log" 2>&1 || status=$?
+              if [[ "$status" -eq 0 ]]; then
+                (
+                  set -euo pipefail
+                  git archive refs/remotes/origin/dev \
+                    content/en/guides \
+                    content/en/byoc \
+                    content/zh-CN/guides \
+                    content/zh-CN/byoc \
+                    packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json \
+                    packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json \
+                    | tar -x -C "$dev_site_root"
+                ) >> "$RUNNER_TEMP/toc-validation.log" 2>&1 || status=$?
+              fi
+              if [[ "$status" -eq 0 ]]; then
+                if [[ "$has_en" == true && "$has_zh" == true ]]; then
+                  pnpm docs-tooling toc validate --site all --toc-root toc --dev-root "$dev_site_root" >> "$RUNNER_TEMP/toc-validation.log" 2>&1 || status=$?
+                elif [[ "$has_en" == true ]]; then
+                  pnpm docs-tooling toc validate --site en --toc-root toc --dev-root "$dev_site_root" >> "$RUNNER_TEMP/toc-validation.log" 2>&1 || status=$?
+                else
+                  pnpm docs-tooling toc validate --site zh-CN --toc-root toc --dev-root "$dev_site_root" >> "$RUNNER_TEMP/toc-validation.log" 2>&1 || status=$?
+                fi
+              fi
+            fi
+          fi
+          cat "$RUNNER_TEMP/toc-validation.log"
+          node <<'NODE'
+          const fs = require('node:fs');
+          const log = fs.readFileSync(`${process.env.RUNNER_TEMP}/toc-validation.log`, 'utf8');
+          const excerpt = log.split('\n').slice(-200).join('\n').slice(-32000).replace(/```/g, '[code fence]');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `TOC validation diagnostics (last 200 lines, up to 32000 characters):\n\n\`\`\`text\n${excerpt}\n\`\`\`\n`);
+          NODE
+          exit "$status"

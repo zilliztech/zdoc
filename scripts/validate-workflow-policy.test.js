@@ -4335,3 +4335,73 @@ test('cloud-docs image-offload two-stage workflows reject isolation, permission,
     fs.rmSync(directory, { recursive: true, force: true })
   }
 })
+
+test('site-validation policy requires the toc_tests Vitest gate to stay wired into site_validation', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github/workflows')
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'toc-gate-policy-'))
+  try {
+    fs.cpSync(sourceDirectory, directory, {recursive: true})
+    const file = path.join(directory, 'site-validation.yml')
+    const source = fs.readFileSync(file, 'utf8')
+    const mutated = source.replace(
+      'pnpm exec vitest run packages/docs-tooling/src/toc --pool=forks --isolate --maxWorkers=1',
+      'echo skipped toc tests',
+    )
+    assert.notEqual(mutated, source)
+    fs.writeFileSync(file, mutated)
+    assert.ok(
+      validateWorkflowPolicies(directory).includes(
+        'site-validation.yml: toc_tests must stay gated by classify.outputs.toc_tests and wired into site_validation',
+      ),
+    )
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true})
+  }
+})
+
+test('toc PR validation workflow policy rejects permission, queue, paths-filter, SHA, and command mutations', () => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'toc-validate-policy-'))
+  const file = 'toc-validate.yml'
+  const original = fs.readFileSync(path.join('.github/workflows', file), 'utf8')
+  const objectMutation = mutate => source => {
+    const workflow = yaml.load(source)
+    mutate(workflow)
+    return yaml.dump(workflow, { lineWidth: -1, noRefs: true })
+  }
+  const step = (workflow, job, name) => workflow.jobs[job].steps.find(item => item.name === name)
+  const fixtures = [
+    [objectMutation(w => { w.permissions.contents = 'write' }), 'must remain strictly read-only'],
+    [objectMutation(w => { w.jobs.validate.permissions = { contents: 'write' } }), 'must remain strictly read-only'],
+    [objectMutation(w => { const target = step(w, 'validate', 'Validate TOC candidate'); target.env = { ...(target.env || {}), MY_SECRET: '${{ secrets.APP_SECRET }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
+    [objectMutation(w => { w.concurrency.group = 'docs-production-dev' }), 'only production dev queue owners may use docs-production-dev'],
+    [objectMutation(w => { w.concurrency.queue = 'max' }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.on.pull_request.branches = ['master', 'dev'] }), 'must target master'],
+    [objectMutation(w => { w.on.pull_request.paths = ['toc/**'] }), 'without top-level pull_request paths filters'],
+    [objectMutation(w => { w.jobs.validate.name = 'renamed-toc-job' }), 'single stable validate job'],
+    [objectMutation(w => { step(w, 'validate', 'Detect TOC input changes').run = 'echo changed=true >> "$GITHUB_OUTPUT"' }), 'detect-changes.cjs with inline fallback'],
+    [objectMutation(w => { step(w, 'validate', 'Detect TOC input changes').run = 'node packages/docs-tooling/src/toc/adapters/detect-changes.cjs' }), 'detect-changes.cjs with inline fallback'],
+    [objectMutation(w => { delete step(w, 'validate', 'Install tooling').if }), 'skip install and validation'],
+    [objectMutation(w => { step(w, 'validate', 'Check out exact PR head').with['persist-credentials'] = true }), 'exact immutable PR head'],
+    [s => s.replace('[[ -d toc/en/guides ]]', '[[ -f toc/en/guides/index.yaml ]]'), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
+    [s => s.replace('content/en/guides', 'content/en/guides/tutorials'), 'full dev content roots'],
+    [s => s.replaceAll('pnpm docs-tooling toc validate', 'echo skipped validate'), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
+    [s => s.replace('exit "$status"', 'exit 0'), 'fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate'],
+  ]
+  try {
+    fs.cpSync('.github/workflows', directory, { recursive: true })
+    for (const [mutate, expected] of fixtures) {
+      const changed = mutate(original)
+      assert.notEqual(changed, original, `${file}: ${expected} mutation must change the source`)
+      const destination = path.join(directory, file)
+      fs.writeFileSync(destination, changed)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(
+        errors.some(error => error.includes(expected)),
+        `${file}: expected "${expected}"; got:\n${errors.join('\n')}`,
+      )
+      fs.writeFileSync(destination, original)
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+})

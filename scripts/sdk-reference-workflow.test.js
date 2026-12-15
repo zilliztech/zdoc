@@ -86,6 +86,7 @@ test('every workflow that invokes docs-tooling uses its supported Node runtime',
     'shared-docs-validate.yml',
     'site-validation.yml',
     'sync-master-tooling-to-dev.yml',
+    'toc-validate.yml',
     'translate-codex.yml',
     'translate-zh-guides.yml',
   ])
