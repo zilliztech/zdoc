@@ -1,25 +1,23 @@
 ---
 title: "クロスリージョンバックアップ | Cloud"
 slug: /backup-to-other-regions
-sidebar_label: "クロスリージョンバックアップ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のクロスリージョンバックアップは、バックアップを複数のクラウドリージョンにコピーすることでデータ保護を強化します。リージョン単位の障害に対する保護を提供し、局所的な障害によるリスクを最小化することで、ディザスタリカバリ、ビジネス継続性、高可用性をサポートします。 | Cloud"
 type: origin
-token: ESVGwTkn8iLfUakSSrkc5dWJnye
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-backup-to-other-regions
+sidebar_label: "クロスリージョンバックアップ"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/backup-to-other-regions/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # クロスリージョンバックアップ
@@ -38,7 +36,7 @@ import Procedures from '@site/src/components/Procedures';
 
 Zilliz Cloud のクロスリージョンバックアップは、バックアップを複数のクラウドリージョンにコピーすることでデータ保護を強化します。リージョン単位の障害に対する保護を提供し、局所的な障害によるリスクを最小化することで、ディザスタリカバリ、ビジネス継続性、高可用性をサポートします。
 
-このガイドでは、Zilliz Cloud でクロスリージョンバックアップを使用する方法を説明します。 
+このガイドでは、Zilliz Cloud でクロスリージョンバックアップを使用する方法を説明します。
 
 ## 制限事項\{#limits}
 
@@ -156,7 +154,7 @@ curl --request POST \
 
 - **コピーされたバックアップの保持期間**: 1 か月
 
-- **単価**: 
+- **単価**:
 
     - GCP のバックアップストレージの単価は **&#36;0.02/GB per month** です。
 

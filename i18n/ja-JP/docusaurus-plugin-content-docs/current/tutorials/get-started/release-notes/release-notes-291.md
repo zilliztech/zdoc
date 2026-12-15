@@ -56,7 +56,7 @@ Zilliz Cloud では、1 つのプロジェクト内で過去のデータタス�
 
 Zilliz Cloud は、需要に基づいてクラスターの容量を動的に調整する機能であるオートスケーリングを導入しました。オートスケーリングは主に CU（Compute Unit）Capacity Threshold によってトリガーされます。Zilliz Cloud はクラスターの CU 容量を毎分監視し、2 分連続で 70%（デフォルトのしきい値）を超えると、システムが自動的にスケーリングプロセスを開始します。自動スケーリングの最大 CU サイズを設定できますが、現時点では下方向へのオートスケーリングはサポートされていません。
 
-オートスケーリングは現在プライベートプレビューであり、Dedicated（Enterprise）クラスターでのみ利用できます。この機能を有効にするには、[お問い合わせください](https://zilliz.com/contact-sales?_gl=1*y9u24o*_ga*NDAwNDA1MDY5LjE3MDkxNTcwNzU.*_ga_KKMVYG8YF2*MTcyMTcwNjA5MC4xMjQuMS4xNzIxNzA5OTk3LjAuMC4w*_ga_HT329313WV*MTcyMTcwNjA5MC4zNS4xLjE3MjE3MDk5OTcuMC4wLjA.*_ga_Q1F8R2NWDP*MTcyMTcwNjA5MC4zMy4xLjE3MjE3MDk5OTcuMC4wLjA.*_gcl_au*ODIwMjEwMjY0LjE3MTcwNjEwOTc.)。使用方法については、[オートスケーリング](./manage-cluster) を参照してください。
+オートスケーリングは現在プライベートプレビューであり、Dedicated（Enterprise）クラスターでのみ利用できます。この機能を有効にするには、[お問い合わせください](https://zilliz.com/contact-sales?_gl=1*y9u24o*_ga*NDAwNDA1MDY5LjE3MDkxNTcwNzU.*_ga_KKMVYG8YF2*MTcyMTcwNjA5MC4xMjQuMS4xNzIxNzA5OTk3LjAuMC4w*_ga_HT329313WV*MTcyMTcwNjA5MC4zNS4xLjE3MjE3MDk5OTcuMC4wLjA.*_ga_Q1F8R2NWDP*MTcyMTcwNjA5MC4zMy4xLjE3MjE3MDk5OTcuMC4wLjA.*_gcl_au*ODIwMjEwMjY0LjE3MTcwNjEwOTc.)。使用方法については、[オートスケーリング](/docs/manage-cluster) を参照してください。
 
 ### パイプライン\{#pipelines}
 

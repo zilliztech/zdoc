@@ -1,40 +1,42 @@
 ---
 title: "バックアップの作成 | Cloud"
 slug: /create-backup
-sidebar_label: "バックアップの作成"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud では、バックアップはデータのコピーであり、データ損失やシステム障害が発生した場合に、クラスター全体または特定のコレクションを復元できるようにします。 | Cloud"
 type: origin
-token: HHXewT7wTiM1zqkySjHcMNX5n9b
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-backup
+sidebar_label: "バックアップの作成"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-backup/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # バックアップの作成
 
 Zilliz Cloud では、バックアップはデータのコピーであり、データ損失やシステム障害が発生した場合に、クラスター全体または特定のコレクションを復元できるようにします。
 
+
 バックアップの作成には追加の[料金](/docs/storage-cost)が発生し、料金はバックアップが保存されるクラウドリージョンに基づいて決まります。すべてのバックアップファイルは、ソースクラスターと同じクラウドリージョンに保存されます。たとえば、`AWS us-west-2` のクラスターでは、バックアップも `AWS us-west-2` に保存されます。
 
+
 このガイドでは、**手動でバックアップを作成する**方法について説明します。バックアップの作成を自動化するには、[自動バックアップのスケジュール設定](./schedule-automatic-backups)を参照してください。
+
 
 <Admonition type="info" title="Notes">
 
 この機能は **Dedicated** クラスターでのみ利用できます。
 
 </Admonition>
+
 
 ## 制限\{#limits}
 
@@ -64,7 +66,10 @@ Zilliz Cloud では、バックアップはデータのコピーであり、デ�
 
 ## クラスターのバックアップを作成する\{#create-cluster-backup}
 
+
 クラスター全体のバックアップを作成し、後からクラスター全体または選択したコレクションを復元できます。ディザスターリカバリーのためにバックアップファイルを他のクラウドリージョンにコピーする必要がある場合は、バックアップの作成時にコピーポリシーを構成できます。詳細については、[他のリージョンへのコピー](./backup-to-other-regions)を参照してください。
+
+
 
 ### Web コンソールを使用する\{#via-web-console}
 
@@ -106,7 +111,10 @@ curl --request POST \
       }'
 ```
 
+
 以下は出力例です。バックアップジョブが生成され、[プロジェクトジョブセンター](/docs/job-center)で進行状況を確認できます。
+
+
 
 ```bash
 {
@@ -121,9 +129,12 @@ curl --request POST \
 
 ## コレクションのバックアップを作成する\{#create-collection-backup}
 
+
 クラスター内の特定のコレクションまたはコレクションのサブセットをバックアップするには、コレクションレベルのバックアップを作成します。ディザスターリカバリーのためにバックアップファイルを他のクラウドリージョンにコピーする必要がある場合は、バックアップの作成時にコピーポリシーを構成できます。詳細については、[他のリージョンへのコピー](./backup-to-other-regions)を参照してください。
 
-### Web コンソールを使用する\{#via-web-console}
+
+
+### Web コンソールを使用する\{#via-web-console-1}
 
 以下のデモでは、Web コンソールでコレクションのバックアップを作成する方法を示します。
 
@@ -145,7 +156,7 @@ curl --request POST \
 
 </Procedures>
 
-### RESTful API を使用する\{#via-restful-api}
+### RESTful API を使用する\{#via-restful-api-1}
 
 次の例では、クラスター `in01-xxxxxxxxxxxxxx` 内のコレクション `medium_articles` のバックアップを作成します。RESTful API の詳細については、[Create Backup](/reference/restful/create-backup-v2)を参照してください。
 
@@ -166,7 +177,10 @@ curl --request POST \
 }'
 ```
 
+
 以下は出力例です。バックアップジョブが生成され、[プロジェクトジョブセンター](/docs/job-center)で進行状況を確認できます。
+
+
 
 ```bash
 {
@@ -193,12 +207,13 @@ curl --request POST \
 
 これは、バックアップファイルの作成方法によって異なります。[自動バックアップ](./schedule-automatic-backups)はすべて、元のクラスターとともに削除されます。ただし、手動のクラスターバックアップは永続的に保持され、クラスターを削除しても削除されません。不要になった場合は、手動で削除する必要があります。
 
+
 ### 暗号化されたクラスターをバックアップするとどうなりますか？\{#what-will-happen-if-i-back-up-an-encrypted-cluster}
 
 暗号化されたクラスターをバックアップすると、暗号化スコープ内のすべてのデータは暗号化されたままになり、**Backup File** 列の名前の横に鍵のアイコンが表示されます。
 
 ![TiPxbigzIo8wUQxsJ9wcOP3pnAb](https://zdoc-images.s3.us-west-2.amazonaws.com/tipxbigzio8wuqxsj9wcop3pnab.png "TiPxbigzIo8wUQxsJ9wcOP3pnAb")
 
-暗号化されたバックアップを新しいクラスターに復元する場合、Zilliz Cloud はバックアップファイルに関連付けられた KMS キーを使用して、復元前にデータを復号します。そのため、暗号化の有無にかかわらず、バックアップを新しいクラスターに復元できます。
+暗号化されたバックアップを新規クラスターに復元すると、Zilliz Cloud は復元前に、バックアップファイルに関連付けられた KMS キーを使用してデータを復号します。そのため、バックアップは暗号化の有無にかかわらず新規クラスターに復元できます。
 
 詳細については、[暗号化されたバックアップからの復元](./restore-from-backup-files#restore-from-an-encrypted-backup-file)を参照してください。

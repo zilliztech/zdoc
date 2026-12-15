@@ -1,22 +1,22 @@
 ---
 title: "バックアップファイルのエクスポート | Cloud"
 slug: /export-backup-files
-sidebar_label: "バックアップファイルのエクスポート"
 beta: PRIVATE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud コンソールを使用して、バックアップファイルをオブジェクトストレージにエクスポートできます。 | Cloud"
 type: origin
-token: QUTDwkbTTiA2UlkWYDlc796ensf
-sidebar_position: 5
 displayed_sidebar: default
+token: cloud-export-backup-files
+sidebar_label: "バックアップファイルのエクスポート"
+sidebar_position: 5
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/export-backup-files/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # バックアップファイルのエクスポート
 
@@ -36,7 +36,7 @@ Zilliz Cloud コンソールを使用して、バックアップファイルを�
 
 ## 手順\{#procedure}
 
-Zilliz Cloud コンソールまたは RESTful API のいずれかを使用して、Zilliz Cloud からバックアップファイルをエクスポートできます。
+Zilliz Cloud からバックアップファイルをエクスポートするには、Zilliz Cloud コンソールまたは RESTful API を使用できます。
 
 ### Zilliz Cloud コンソールを使用したエクスポート\{#export-via-zilliz-cloud-console}
 

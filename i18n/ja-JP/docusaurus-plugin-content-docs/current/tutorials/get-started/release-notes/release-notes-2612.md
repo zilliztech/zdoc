@@ -54,7 +54,7 @@ import Grid from '@site/src/components/Grid';
 
         - **RESTful API。** 対象リージョンで利用可能なバージョンを一覧表示し、Dedicated クラスターを作成するときに、選択した `milvusVersion` と `channel` を `version` オブジェクトで渡します。
 
-        詳細については、[クラスターの作成](./create-cluster) を参照してください。
+        詳細については、[クラスターを作成](/docs/create-cluster) を参照してください。
 
         ## プラットフォーム監査ログをダウンロードして転送する\{#download-and-forward-platform-audit-logs}
 
@@ -80,7 +80,7 @@ import Grid from '@site/src/components/Grid';
 
         - **使用状況の詳細をダウンロードする。** 請求書の Query CU または Indexing CU の使用量を CSV としてエクスポートします。
 
-        詳細については、[Lake-Search クラスターの監視](./monitor-lake-search-clusters) と [Lake-Search の使用状況を理解する](./understand-lake-search-usage) を参照してください。
+        詳細については、[Lake-Search クラスターの監視](/docs/monitor-lake-search-clusters) および「Lake-Search の使用量を理解する」を参照してください。
 
         ## StructArray サブフィールドのネストされた配列とスキーマ変更（Public Preview）\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
 
@@ -118,7 +118,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - **Global クラスター へのデータのインポート。** プライマリクラスターでインポートを実行します。Zilliz Cloud はインポートされたデータをセカンダリクラスターにレプリケートします。詳細については、[Global クラスター の説明](./global-cluster-explained) を参照してください。
+        - **グローバルクラスターへのデータのインポート。** インポートはプライマリクラスターで実行します。Zilliz Cloud は、インポートされたデータをセカンダリクラスターにレプリケートします。詳細については、[グローバルクラスターの概要](/docs/global-cluster-explained) を参照してください。
 
         - **コンソールから Managed Volume にファイルをアップロードする。** ボリュームの **Files** タブで **Upload Files** をクリックし、ローカルファイルまたはフォルダーをアップロードします。詳細については、[Managed Volumes](/docs/managed-volume) を参照してください。
 

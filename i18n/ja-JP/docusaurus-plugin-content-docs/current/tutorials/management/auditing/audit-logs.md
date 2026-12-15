@@ -1,25 +1,23 @@
 ---
 title: "VectorDB 監査ログ | Cloud"
 slug: /audit-logs
-sidebar_label: "VectorDB 監査ログ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "VectorDB 監査ログを使用して、検索、クエリ、コレクション、インデックス、データへの変更など、クラスター上の操作を調査します。これらのログを、保持のためにオブジェクトストレージへ、またはログシステムでの処理のために HTTPS エンドポイントへ転送します。 | Cloud"
 type: origin
-token: FrKYwyBXKiktPzkQcFXco2qUnYd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-audit-logs
+sidebar_label: "VectorDB 監査ログ"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/audit-logs/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # VectorDB 監査ログ
@@ -38,10 +36,13 @@ VectorDB 監査ログを使用して、検索、クエリ、コレクション�
 
 - クラスターと同じプロジェクトに送信先の統合を作成していること。ログを使用する場所に応じて送信先を選択していること。
 
+
     | 送信先 | 準備するもの |
     | --- | --- |
     | オブジェクトストレージ | ログを保持するためのバケットまたはコンテナーと、そのプロジェクト統合。[Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) の設定手順に従ってください。 |
     | HTTPS エンドポイント | HTTPS でログを受け入れるサービス、およびその URL と認証設定を含む統合。サービスを準備して統合をテストするには、[Integrate with an HTTPS Endpoint](/docs/integrate-with-https-endpoint) に従ってください。 |
+
+
 
 <Admonition type="info" title="Notes">
 
@@ -51,7 +52,10 @@ VectorDB 監査ログを使用して、検索、クエリ、コレクション�
 
 ## 監査ログの転送を有効にする\{#enable-audit-log-forwarding}
 
+
 **パフォーマンスとコスト**: 監査ログはクエリと書き込みのパフォーマンスに影響し、監査ログの CU コストが発生する場合があります。有効にする前に、[監査ログのコスト](/docs/audit-log-cost) を確認してください。
+
+
 
 <Supademo id="cmwa2w2pm068rqmfqew7gz7kh" title=""  />
 

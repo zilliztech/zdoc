@@ -60,4 +60,4 @@ Rerankers が Search Pipeline に統合され、関連性に基づいて検索�
 
 現在、Zilliz Cloud のユーザーは、データがどこに存在するかに関係なく、AWS S3、Google Cloud Storage、Azure Blob Storage から、Zilliz Cloud 上の任意のベクトルデータベースインスタンスへ自身のデータを簡単にインポートまたは移行できるようになりました。
 
-詳細については、Zilliz Cloud ドキュメントの [データインポート ハンズオン](/docs/data-import-zero-to-hero) および [Zilliz 間の移行](./migrate-between-clusters) を参照してください。
+詳細については、Zilliz Cloud ドキュメントの [Data Import Hands-On](/docs/data-import-zero-to-hero) と [Zilliz to Zilliz Migrations](/docs/migrate-between-clusters) を参照してください。

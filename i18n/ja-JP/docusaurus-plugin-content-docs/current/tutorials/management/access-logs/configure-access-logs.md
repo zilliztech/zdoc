@@ -1,25 +1,22 @@
 ---
 title: "アクセスログの構成 | Cloud"
 slug: /configure-access-logs
-sidebar_label: "アクセスログの構成"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "アクセスログを使用すると、アプリケーションがデータをどのように検索し、クエリしているかを把握できます。記録する操作とフィールドを選択し、ログをオブジェクトストレージまたは HTTPS サービスに転送して分析できます。 | Cloud"
 type: origin
-token: E2X9wUPLpi3pQxkJzBpcpZ4snHg
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-configure-access-logs
+sidebar_label: "アクセスログの構成"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-access-logs/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # アクセスログの構成
@@ -36,10 +33,13 @@ import Procedures from '@site/src/components/Procedures';
 
 - **クラスターと同じプロジェクト**で、転送先の統合を準備すること：
 
+
     | 目的 | 準備するもの |
     | --- | --- |
     | バケットまたはコンテナーへのログ保存 | [Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) の統合 |
     | ログ管理システムへのログ送信 | HTTPS 経由でログを受け付けるサービスと、その URL および認証設定を備えた [HTTPS Endpoint 統合](/docs/integrate-with-https-endpoint) |
+
+
 
 ## アクセスログ転送を有効にする\{#enable-access-log-forwarding}
 

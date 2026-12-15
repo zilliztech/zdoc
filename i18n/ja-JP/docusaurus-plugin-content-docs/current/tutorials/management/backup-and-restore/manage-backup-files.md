@@ -1,36 +1,36 @@
 ---
 title: "バックアップファイルの管理 | Cloud"
 slug: /manage-backup-files
-sidebar_label: "バックアップファイルの管理"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このガイドでは、既存のバックアップファイルを表示、名前変更、削除する方法について説明します。 | Cloud"
 type: origin
-token: Ml6dwBPTfiQOY9koK24cT1Sznge
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-manage-backup-files
+sidebar_label: "バックアップファイルの管理"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-backup-files/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # バックアップファイルの管理
 
 このガイドでは、既存のバックアップファイルを表示、名前変更、削除する方法について説明します。
 
+
 <Admonition type="info" title="Notes">
 
 この機能は **Dedicated** クラスターでのみ利用できます。
 
 </Admonition>
+
 
 ## 制限\{#limits}
 
@@ -55,7 +55,7 @@ Zilliz Cloud の Web コンソールでバックアップファイルとその�
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
          --url "${BASE_URL}/v2/backups" \
          --header "Authorization: Bearer ${TOKEN}" \
@@ -73,7 +73,7 @@ Zilliz Cloud の Web コンソールでバックアップファイルとその�
     export TOKEN="YOUR_API_KEY"
     export CLUSTER_ID="your-cluster-id"
     export BACKUP_ID="your-backup-id"
-    
+
     curl --request GET \
          --url "${BASE_URL}/v2/clusters/${CLUSTER_ID}/backups/${BACKUP_ID}" \
          --header "Authorization: Bearer ${TOKEN}" \
@@ -103,7 +103,7 @@ Zilliz Cloud の Web コンソールでバックアップファイルとその�
                "description": "Sample collection",
                "status": "LOADED" // LOADED/UNLOADED
            }
-         ],     
+         ],
          "dbCollections": [
             {
               "dbName": "",
@@ -153,7 +153,7 @@ Zilliz Cloud では、バックアップの作成方法に応じて削除の扱�
 
 - **自動バックアップ** は、保持期間が終了した後、または関連付けられたクラスターが削除されたときに自動的に削除されます。また、いつでも手動で削除することもできます。
 
-### Web コンソールから\{#via-web-console}
+### Web コンソールから\{#via-web-console-1}
 
 次のデモでは、Zilliz Cloud の Web コンソールでバックアップファイルを削除する方法を示します。
 
@@ -171,7 +171,7 @@ Zilliz Cloud では、バックアップの作成方法に応じて削除の扱�
 
 </Procedures>
 
-### RESTful API 経由\{#via-restful-api}
+### RESTful API 経由\{#via-restful-api-1}
 
 次の例では、バックアップファイルを削除します。RESTful API の詳細については、[Delete Backup](/reference/restful/delete-backup-v2) を参照してください。
 

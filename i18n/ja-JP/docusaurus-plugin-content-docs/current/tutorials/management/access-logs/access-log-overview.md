@@ -1,22 +1,22 @@
 ---
 title: "Access Logs の概要 | Cloud"
 slug: /access-log-overview
-sidebar_label: "Access Logs の概要"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "アクセスログは、クラスター上の検索およびクエリのアクティビティを記録します。独自の分析ツールと組み合わせて使用することで、リクエストのパフォーマンスやアプリケーションによるデータの利用状況を把握できます。 | Cloud"
 type: origin
-token: KiCTwoFPCiVWCUkJtSecFryfn7g
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-access-log-overview
+sidebar_label: "Access Logs の概要"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/access-log-overview/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # Access Logs の概要
 

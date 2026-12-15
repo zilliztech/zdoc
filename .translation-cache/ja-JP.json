@@ -2771,14 +2771,14 @@
       "translatedAt": "2026-12-15T10:22:24.863Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2609.md": {
-      "sourceHash": "84e0585b31447a64322561e444ad731d3a0232a196eb1f0fc5d2c88a26e1fd1f",
+      "sourceHash": "994287dd62d1bddf838e9c70e82fe2aaa564ead4ca7176335eeadf9791bb0e42",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2609.md",
-      "translatedAt": "2026-12-14T18:56:50.092Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2610.md": {
-      "sourceHash": "49008a7b3e8bd4881a5accaa87675289dccd208ba0fa03f97328c6dc2d77f63e",
+      "sourceHash": "a4fc8f216d425a710d3ba9c422b6a639b8aa3d380bc93fe2ffa7ebb4d02962b7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2610.md",
-      "translatedAt": "2026-12-14T18:56:50.092Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2611.md": {
       "sourceHash": "13a111aaaf0fe2b6031583c8595ae3cfc69fbe43dd517fa25a69fac4fb447b75",
@@ -2786,14 +2786,14 @@
       "translatedAt": "2026-12-07T17:50:54.112Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2612.md": {
-      "sourceHash": "ee31ae11bf11f6d6de1becbdf42158159b60ccd09724821cc74b10c17fe06962",
+      "sourceHash": "81f72557a1cee00aeaac5a30c6adb015357edb93d1c0328bc97f775d133f13ea",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2612.md",
-      "translatedAt": "2026-12-14T18:01:30.429Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-270.md": {
-      "sourceHash": "4a506aa1a894e4b0b3ab9475d1ac4ce9c6e9201074d180bb11457059777544f0",
+      "sourceHash": "9c4c4391a3988be97881da09d7db7cb3ba7ad31cd89ea9586dd14aefaaaf4faf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-270.md",
-      "translatedAt": "2026-12-14T18:56:50.092Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-280.md": {
       "sourceHash": "d8b9f3332126d1de3bdc92492c844ebd36a3d1f56f451a8bffe817dd5fc926b4",
@@ -2806,9 +2806,9 @@
       "translatedAt": "2026-12-07T17:50:54.112Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-291.md": {
-      "sourceHash": "c6b0f082731ca717d1178f43eac8c44335314f9e4fbb69d2479b372b4931398d",
+      "sourceHash": "5f6b69037a0e309594680647be5adfa0783ce6714b55a8ec1781ae8bc4b66fc2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-291.md",
-      "translatedAt": "2026-12-14T18:56:50.092Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/get-started/select-zilliz-cloud-service-plans.md": {
       "sourceHash": "80595b87de05c942a2a91c298e8a216b242fb23b0830be2df87973c005dc74be",
@@ -2856,34 +2856,34 @@
       "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/access-logs/access-log-overview.md": {
-      "sourceHash": "583d82134e9b4272a828ab6145dbfa2d3477db4cc0324eec77f9cea2acbfaea8",
+      "sourceHash": "8831fe29483ca6217c24816f993f46e8d828d8422b57a34c69956a5799bb5474",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-logs/access-log-overview.md",
-      "translatedAt": "2026-11-26T11:42:55.972Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/management/access-logs/access-log-reference.md": {
-      "sourceHash": "d36dfaf5b8858a6dda5f7a41c22e0537211070a12b24b45e8d8006a7debbbfbe",
+      "sourceHash": "974560dbbcf053db199eb494535c0d10f9e1de256cf4e0b0dbc45b0f89309144",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-logs/access-log-reference.md",
-      "translatedAt": "2026-11-26T11:42:55.972Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/management/access-logs/configure-access-logs.md": {
-      "sourceHash": "c9e90a079acd3691017bbbfdf00f84ec78b1472cebd75a32bd41814ff0d43900",
+      "sourceHash": "80a2b757c17da8e7b917db548256e4f50953d7846cec5163218ce1772935c5fe",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/access-logs/configure-access-logs.md",
-      "translatedAt": "2026-12-09T13:17:07.701Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/management/auditing/audit-logs-ref.md": {
-      "sourceHash": "96cb429bef49f28198758e1f798b7d75eca0596a15967ac223f8f42a7f91c886",
+      "sourceHash": "c253b836358aca35098538527cef01b425a1ca107eb965db71de74831a55a0ca",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/auditing/audit-logs-ref.md",
-      "translatedAt": "2026-11-18T13:09:46.230Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/management/auditing/audit-logs.md": {
-      "sourceHash": "46f896d7043d02433d2fcbe17770a29c2b59e2e2fdb28585b256bf3551d6e8c4",
+      "sourceHash": "1e3dfb39535b7584b0a3dbf541569cc857d73e479dafd924cb24628a4c4900a4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/auditing/audit-logs.md",
-      "translatedAt": "2026-12-14T19:08:05.006Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/management/auditing/view-activities.md": {
-      "sourceHash": "7a35c2e22f816b62e50e5b9de5ab7075f7257fae3fe12b3226a3b420248c3a8f",
+      "sourceHash": "6ee27bba87fe44627f8797153c964b51cb477e0e39a612de06dda8bd3d7bb43f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/auditing/view-activities.md",
-      "translatedAt": "2026-12-09T13:17:07.701Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/management/authentication/cluster-credentials.md": {
       "sourceHash": "76ee40cb8b884bc672aa5c6566b6f7a8888861ac184c52d3a7be68a401c66cf1",
@@ -2906,24 +2906,24 @@
       "translatedAt": "2026-12-14T19:08:05.006Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md": {
-      "sourceHash": "e652380e94b6dafa886d7ea0aa2c8f046039e017d98a3fc0475ff53b048e55c0",
+      "sourceHash": "75fa45771be02d898fdab72be0b0bc21db8ce0d63b4056d12a4d28100295f450",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/backup-to-other-regions.md",
-      "translatedAt": "2026-12-14T19:08:05.006Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/create-backup.md": {
-      "sourceHash": "f52e825bc476260340444410e9cf5105c6b15f04d39586b92ea3099244f13f95",
+      "sourceHash": "ff42335e65a1d7548c8770197616f11a2245436e1bacaf3544b1883dfb9c0eef",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/create-backup.md",
-      "translatedAt": "2026-12-14T19:08:05.006Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/export-backup-files.md": {
-      "sourceHash": "d3b2cd5c99278334ddc786a9711c628345435bdaf9610cb0617bf09a47614619",
+      "sourceHash": "46a2c349b3e32c7d4bee3ea6b66c2ddabde2667875d22aaba1491549b9ffa10c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/export-backup-files.md",
-      "translatedAt": "2026-12-14T19:08:05.006Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/manage-backup-files.md": {
-      "sourceHash": "5ff7478d6eeaa738515d53ddbb148f2bf0f29abc89ad37fd61d1d4db19577b8a",
+      "sourceHash": "8305271acb8fb1d65c5c7bc3fd1365888157203eb99dbe616c25b2d62337c56c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/backup-and-restore/manage-backup-files.md",
-      "translatedAt": "2026-11-10T13:30:20.760Z"
+      "translatedAt": "2026-12-15T10:31:24.049Z"
     },
     "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
       "sourceHash": "bf42340cc638ca8483bd6ad2cd6e477e7fc416fe650392322b72a43ea49de932",

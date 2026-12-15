@@ -40,13 +40,13 @@ import Grid from '@site/src/components/Grid';
 
         - **カスタムプロジェクトロール:** 定義済みのテンプレートからロールを作成し、プラットフォーム、コンピュート、データアクセスの権限を組み合わせて、コンピュートとデータアクセスのスコープをプロジェクト内のすべてのクラスターまたは特定のクラスターに設定できます。詳細は、[プラットフォームロールの管理](/docs/manage-platform-roles) および [プラットフォームリソースの権限リファレンス](/docs/platform-privileges) を参照してください。
 
-        - **グループベースのロール割り当て:** ID プロバイダーから同期されたグループに組織ロールとプロジェクトロールを割り当てることで、チームのメンバーシップに応じてアクセスが決まります。詳細は、[SCIM 同期グループの表示](./view-scim-synced-groups) を参照してください。
+        - **グループベースのロール割り当て:** ID プロバイダーから同期されたグループに組織ロールとプロジェクトロールを割り当てることで、アクセス権がチームのメンバーシップに連動します。詳細は、[SCIM 同期グループの表示](/docs/view-scim-synced-groups) を参照してください。
 
-        - **Okta および Microsoft Entra による SCIM プロビジョニング:** ID プロバイダーからユーザー、グループ、グループメンバーシップをプロビジョニングします。SCIM が同期するのは ID のみで、ロールは Zilliz Cloud で割り当てます。詳細は、[SCIM プロビジョニングの概要](./scim-provisioning-overview)、[Okta を使用した SCIM プロビジョニングの設定](./configure-scim-provisioning-with-okta)、および [Microsoft Entra を使用した SCIM プロビジョニングの構成](./configure-scim-provisioning-with-microsoft-entra) を参照してください。
+        - **Okta および Microsoft Entra による SCIM プロビジョニング:** ID プロバイダーからユーザー、グループ、グループメンバーシップをプロビジョニングします。SCIM は ID のみを同期し、ロールは Zilliz Cloud で割り当てます。詳細は、[SCIM プロビジョニングの概要](/docs/scim-provisioning-overview)、[Okta を使用した SCIM プロビジョニングの構成](/docs/configure-scim-provisioning-with-okta)、[Microsoft Entra を使用した SCIM プロビジョニングの構成](/docs/configure-scim-provisioning-with-microsoft-entra) を参照してください。
 
         - **RESTful API によるロール管理:** ロールの一覧表示、カスタムプロジェクトロールの作成、メンバーおよびグループに対するロールの付与や取り消しをプログラムから実行できるため、自動化ワークフローでコンソールと同じモデルを利用できます。詳細は、[Role Management API Reference](/reference/restful/list-cloud-roles-v2) を参照してください。
 
-        - **Access Control ページの刷新:** Members、Groups、Project Roles の各タブに加え、組織ロールと任意のプロジェクトアクセスを 1 つのステップで設定できる Invite Member フローを備えています。詳細は、[プラットフォームユーザーの管理](./manage-platform-users) を参照してください。
+        - **刷新された Access Control ページ:** Members、Groups、Project Roles の各タブに加え、組織ロールと任意のプロジェクトアクセスを 1 ステップで設定できる Invite Member フローがあります。詳細は、[プラットフォームユーザーの管理](/docs/manage-platform-users) を参照してください。
 
         <Admonition type="info" title="Notes">
 
@@ -80,17 +80,17 @@ import Grid from '@site/src/components/Grid';
 
         - **Global クラスター:** コンソールまたは Create Global クラスター API を使用して、プライマリクラスターでオートスケーリングを構成し、プライマリクラスターと各セカンダリクラスターに異なるレプリカ数を設定します。
 
-        詳細は、[クラスターを作成する](./create-cluster) および [グローバルクラスターを作成する](./create-global-cluster) を参照してください。
+        詳細は、[クラスターの作成](/docs/create-cluster) および [Global クラスターの作成](/docs/create-global-cluster) を参照してください。
 
         ## リージョンを考慮したプロジェクトナビゲーション\{#region-aware-project-navigation}
 
         Web コンソールでプロジェクトのリソースがリージョンごとに整理されるようになり、マルチリージョンプロジェクトを扱いやすくなりました。
 
-        - **プロジェクトレベルのリージョンセレクター:** Clusters、Volumes、Backups、Lake-Search、API Playground の各ページには一度に 1 つのリージョンが表示され、選択内容はプロジェクトごとに記憶されます。
+        - **プロジェクトレベルのリージョンセレクター:** クラスター、Volumes、Backups、Lake-Search、API Playground の各ページでは、一度に 1 つのリージョンが表示され、選択内容はプロジェクトごとに保持されます。
 
         - **Project Settings ページ:** プロジェクトの情報とバインドされているすべてのリージョンを確認し、1 か所からリージョンを追加できます。刷新された Create Project ダイアログと Add Region ダイアログには、クラウドプロバイダーと各リージョンでサポートされるクラスタータイプが表示されます。
 
-        - **クラスター作成の迅速化:** Create Cluster では現在のリージョンが事前に選択されます。Business Critical プロジェクトでは、作成時に新しいリージョンを自動的に追加できます。
+        - **クラスター作成の迅速化:** Create Cluster では現在のリージョンが事前に選択されます。Business Critical プロジェクトでは、作成中に新しいリージョンを自動的に追加できます。
 
         - **マルチリージョンプロジェクトからのリージョンの削除** — Business Critical プロジェクトでは、クラスター、ボリューム、バックアップ、統合が存在しなくなったリージョンを、コンソールまたは API から削除できるようになりました。少なくとも 1 つのリージョンは残す必要があります。BYOC プロジェクトでは利用できません。
 
@@ -98,17 +98,17 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - **Lake-Search のインプレースサイズ変更** — コンソールまたは Update Lake-Search API から、既存の Lake-Search のクエリ CU 数、名前、説明、自動停止間隔を変更できるようになりました。詳細は、[Lake-Search クラスターの管理](./manage-lake-search-clusters) を参照してください。
+        - **Lake-Search のインプレースサイズ変更** — コンソールまたは Update Lake-Search API から、既存の Lake-Search のクエリ CU 数に加えて、名前、説明、自動一時停止間隔も変更できるようになりました。詳細は、[Lake-Search の管理](/docs/manage-lake-search-clusters) を参照してください。
 
         - **デフォルトプロジェクトの削除** — デフォルトプロジェクトも、クラスターやボリュームなどが存在しなくなれば、他のプロジェクトと同様に削除できるようになりました。詳細は、[プロジェクトの管理](/docs/manage-projects) を参照してください。
 
         - **コンソールでのコレクションエイリアスの管理** — コレクションリストと Overview ページにエイリアスが表示されるようになり、SDK を呼び出さずに Actions メニューからエイリアスを作成、変更、削除できます。詳細は、[コレクションの管理（コンソール）](/docs/manage-collections-console) を参照してください。
 
-        - **移行におけるソースとターゲットの選択の明確化** — クラスター間移行ウィザードで、各側で選択したプロジェクトに基づいてクラスターが絞り込まれるようになり、有効なソースクラスターとターゲットクラスターのみが表示されます。詳細は、[オフライン移行](./offline-migration) を参照してください。
+        - **移行のソースとターゲットの選択がより明確に** — クラスター間移行ウィザードで、ソース側とターゲット側それぞれで選択したプロジェクトに基づいてクラスターがフィルタリングされ、有効なソースクラスターとターゲットクラスターのみが表示されるようになりました。詳細は、[オフライン移行](/docs/offline-migration) を参照してください。
 
         - **ログ転送失敗に関するプロジェクトアラート** — Audit Log、Access Log、Slow Log の転送失敗に対するプロジェクトアラートを作成できるようになりました。転送が失敗すると、Zilliz Cloud は設定済みの受信者に通知し、問題を迅速に特定できるようにします。Audit Log の請求は自動的に一時停止され、転送が復旧すると再開されます。詳細は、[プロジェクトアラートの管理](/docs/manage-project-alerts) を参照してください。
 
-        - **BYOC 向け Lake-Search** — BYOC プロジェクトでは、Serving Clusters の下にある新しい Lake-Search エントリから、データプレーンごとに Lake-Search を有効にし、Lake-Search、外部コレクション、プロジェクトデータベースをご自身のクラウドアカウント内で使用できるようになりました。詳細は、[Lake-Search（マネージドコレクション）クイックスタート](/docs/byoc/quick-start-to-on-demand-search)、[Lake-Search のデータベース](/docs/byoc/on-demand-database)、および [外部コレクションの管理（コンソール）](/docs/byoc/manage-external-collections-console) を参照してください。
+        - **BYOC 向け Lake-Search** — BYOC プロジェクトでは、Serving Clusters の下にある新しい Lake-Search エントリから Data Plane ごとに Lake-Search を有効にし、ご自身のクラウドアカウント内で Lake-Search、外部コレクション、プロジェクトデータベースを使用できるようになりました。詳細は、[Lake-Search での検索クイックスタート](/docs/byoc/quick-start-to-on-demand-search)、[Lake-Search データベース](/docs/byoc/on-demand-database)、[外部コレクションの管理（コンソール）](/docs/byoc/manage-external-collections-console) を参照してください。
 
     </div>
 

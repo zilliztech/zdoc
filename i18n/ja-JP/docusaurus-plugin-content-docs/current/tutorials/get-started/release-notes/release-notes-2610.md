@@ -34,7 +34,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Milvus v3.0.x パブリックプレビュー\{#milvus-v30x-public-preview}
 
-        Milvus v3.0.x が、Zilliz Cloud の Dedicated クラスターでパブリックプレビューとして利用できるようになりました。このリリースでは、より柔軟なスキーマ変更、より強力なテキスト処理、クエリと検索のためのサーバー側での並べ替えと集計が導入されています。試すには、Milvus v2.6.x を実行する Dedicated クラスターをデプロイするか、既存のクラスターを使用し、クラスターの Overview ページで **Try Preview Features** を選択します。詳細は、[プレビュー機能用のクラスターのアップグレード](./manage-cluster#upgrade-cluster-for-preview-features) を参照してください。
+        Milvus v3.0.x が Zilliz Cloud の Dedicated クラスターでパブリックプレビューとして利用可能になりました。このリリースでは、より柔軟なスキーマ変更、より強力なテキスト処理、クエリと検索のためのサーバー側の並べ替えおよび集計が提供されます。試すには、Milvus v2.6.x を実行する Dedicated クラスターをデプロイするか使用したうえで、クラスターの Overview ページで **Try Preview Features** を選択します。詳細は、[プレビュー機能向けにクラスターをアップグレード](/docs/manage-cluster) を参照してください。
 
         **検索と取得**
 
@@ -78,7 +78,7 @@ import Grid from '@site/src/components/Grid';
         
         **ダウンタイムはなく、インデックスの再構築も不要です。** アップグレード中もクラスターはリクエストの処理を続けますが、ノードの再起動中に一時的なジッターが発生する場合があります。既存のインデックスとアナライザー設定は変更されずに引き継がれ、アップグレード後も Milvus v2.6.x の機能を引き続き利用できます。
         
-        **Global クラスター は対象外です。** Global Clusters は Milvus v2.6.x のままです。
+        **グローバルクラスターは含まれません。** グローバルクラスターは引き続き Milvus v2.6.x のままです。
 
         </Admonition>
 
@@ -108,7 +108,7 @@ import Grid from '@site/src/components/Grid';
 
         - **バージョン要件:** 両方のクラスターで最新の Milvus v2.6.x バージョンを実行している必要があります。
 
-        この機能はリクエストに応じて利用できます。有効にするには、[お問い合わせ](https://support.zilliz.com/hc/en-us) ください。詳細は、[Zero Downtime Migration](./zero-downtime-migration) を参照してください。
+        この機能はリクエストに応じて利用できます。有効にするには、[お問い合わせ](https://support.zilliz.com/hc/en-us) ください。詳細は、[ゼロダウンタイムマイグレーション](/docs/zero-downtime-migration) を参照してください。
 
         ## Data Backfill | ON REQUEST\{#data-backfill}
 
@@ -138,13 +138,13 @@ import Grid from '@site/src/components/Grid';
 
         ## 機能強化\{#enhancements}
 
-        - **Organization Owner を SSO の強制対象から除外するかどうかの選択** — SSO を強制する場合、**Enable SSO Enforcement** ダイアログで、Organization Owner が SSO なしでログインできるままにするかどうかを選択できるようになりました。オーナーの免除はデフォルトで有効なため、すでに SSO を強制している組織に変更はありません。すべてのメンバー（Organization Owner を含む）に SSO を必須にするには、**Allow Organization Owners to log in without SSO** をオフにします。詳細は、[組織で SSO を強制する](./enforce-sso-in-your-organization) を参照してください。
+        - **Organization Owner を SSO の強制から適用除外するかどうかを選択する** — SSO の強制を有効にすると、**Enable SSO Enforcement** ダイアログで、Organization Owner が SSO なしで引き続きログインできるかどうかを選択できるようになりました。オーナーの適用除外はデフォルトで有効になっているため、すでに SSO の強制を有効にしている組織でも変更はありません。**Allow Organization Owners to log in without SSO** をオフにすると、Organization Owner を含むすべてのメンバーに SSO が必須になります。詳細は、[組織で SSO を強制する](/docs/enforce-sso-in-your-organization) を参照してください。
 
-        - **SAML 2.0 を使用した SSO 向け Ping Identity（PingOne プラットフォーム）** — **Configure Single Sign-On (SSO)** ダイアログで、専用の **Ping Identity (SAML 2.0)** オプションを選択できるようになり、PingOne との SSO を設定するためのステップバイステップガイドも提供されます。詳細は、[PingOne (SAML 2.0)](./single-sign-on-with-ping-one) を参照してください。
+        - **Ping Identity（PingOne プラットフォーム）で SAML 2.0 を使用した SSO** — **Configure Single Sign-On (SSO)** ダイアログに、PingOne との SSO を設定するためのステップバイステップガイド付きの専用 **Ping Identity (SAML 2.0)** オプションが追加されました。詳細は、[PingOne (SAML 2.0)](/docs/single-sign-on-with-ping-one) を参照してください。
 
-        - **Lake-Search のキープウォームスケジュール** — Lake-Search を実行状態に保つ週単位の時間枠を設定します。時間枠が開始されると、Zilliz Cloud はクラスターが一時停止している場合に再開し、時間枠が終了するまで自動サスペンドを一時停止します。時間枠の終了後は、通常の自動サスペンド設定が再び適用されます。1 つのスケジュールには、組織のシステムタイムゾーンで最大 10 件のルールを保持できます。コンソールまたは Lake-Search API の `keepWarm` オブジェクトを使用して管理できます。詳細は、[Lake-Search の管理](./manage-lake-search-clusters) を参照してください。
+        - **Lake-Search の keep-warm スケジュール** — Lake-Search が実行状態を維持する週次の時間枠を設定します。時間枠が開始されると、Zilliz Cloud はクラスターがサスペンドされている場合に再開し、時間枠が終了するまで自動サスペンドを抑止します。その後、通常の自動サスペンド設定が再び適用されます。スケジュールには、組織のシステムタイムゾーンで最大 10 個のルールを保持でき、コンソールまたは Lake-Search API の `keepWarm` オブジェクトを通じて管理できます。詳細は、[Lake-Search クラスターの管理](/docs/manage-lake-search-clusters) を参照してください。
 
-        - **Milvus からの移行時にインデックス作成をスキップ** — エンドポイント経由で Milvus から移行する場合、**Advanced Settings** で個々のコレクションに対して **Skip インデックス Creation** をオンにすると、インデックスを作成せずにスキーマとデータを移行し、準備ができたらインデックスを作成してコレクションをロードできます。詳細は、[エンドポイント経由で Milvus から Zilliz Cloud へ移行する](./via-endpoint) を参照してください。
+        - **Milvus からの移行時にインデックス作成をスキップする** — エンドポイント経由で Milvus から移行する場合、**Advanced Settings** でコレクションごとに **Skip インデックス Creation** をオンにすると、インデックスを構築せずにスキーマとデータを移行できるようになりました。準備ができたら、インデックスを作成してコレクションをロードします。詳細は、[エンドポイント経由で Milvus から Zilliz Cloud に移行する](/docs/via-endpoint) を参照してください。
 
     </div>
 

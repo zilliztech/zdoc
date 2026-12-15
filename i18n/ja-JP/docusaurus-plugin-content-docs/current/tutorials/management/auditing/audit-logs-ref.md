@@ -1,22 +1,20 @@
 ---
 title: "VectorDB 監査ログ リファレンス | Cloud"
 slug: /audit-logs-ref
-sidebar_label: "VectorDB 監査ログ リファレンス"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このリファレンスでは、データベース操作を実行したユーザーを特定し、記録された結果を確認し、監査レコードを関連付ける方法を説明します。JSON、Elastic Common スキーマ（ECS）、OpenTelemetry（OTel）の出力について扱います。設定手順については、VectorDB 監査ログを参照してください。 | Cloud"
 type: origin
-token: IrxCwX9Hoi2BYckqDdjcSN7ynkh
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-audit-logs-ref
+sidebar_label: "VectorDB 監査ログ リファレンス"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/audit-logs-ref/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # VectorDB 監査ログ リファレンス
 
