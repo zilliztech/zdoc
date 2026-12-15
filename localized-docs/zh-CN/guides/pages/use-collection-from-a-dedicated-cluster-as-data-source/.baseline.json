@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "page_id": "use-collection-from-a-dedicated-cluster-as-data-source",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "use-collection-from-a-dedicated-cluster-as-data-source",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/use-collection-from-a-dedicated-cluster-as-data-source.json",
+    "file_sha256": "5d3f25dce261980f29d4e92ef1a9bcbcbeb3567201af6971029cfb12e69f6df0",
+    "channels": {
+      "current_sha256": "ea8c6d7d4c7a81b70c8be0af6fdcf9aab2d0fad60ed46c58c66305be38c59920",
+      "next_sha256": "dc612427aeac684a1abbb9cb510a7a79ec91ec9cc59f27cadce526d5385c8df1"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "10d00b09621722ee0da7fe2c8b5cbfcf1b5bd3b096498abc1c627636ed2c5e9f",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:08.386Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "839cb3ac64c92f6dfbbf9a886ecc84a49b5b2368082b2ea45c1e75f2f11b69b7",
+      "zh_sha256": "d8500b7e419ea4d6ec0236f76525bfd208f8f89370ae9f4502938ab73336bcac",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "8a3392db8e79e8d49ecc9afc12a78a79ff1bcc3ffa5f2dbb24940f99bd5f2f8d",
+      "zh_sha256": "f0a2889087d90219f6a592e00b9d9f72044bf5402b2075ab0b5254288990647e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-the-collection",
+      "en_sha256": "a7071def58b4f8d592915273c1e27f3d8fcd84c7b76be505a1936044d6a90ca9",
+      "zh_sha256": "bf6a255f90a69186152e3687be748542332085b37ccd2c9dab9e91d5d46ee7ca",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "3c771556d9e17dd92e461f9c6ab2bf8c9084bdfa3b741ef2539ce35b348b1959"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "bbb17080a109df62bf4a75c18907510ec85923ac94eac1be3869ef77af865924"
+        }
+      ]
+    },
+    {
+      "anchor": "verify-with-describe",
+      "en_sha256": "9e03a30bce88ed69a51d64fb90ed97c5019492ab70d4f94dbad05b200828a803",
+      "zh_sha256": "acb233e7d70e17cb419153975f12b4bc56cef3238dd3b45bdd15a5d78b1ad272",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "6981275e0db522d031ba4255b686ca71bc654ac868cd6d5ace6eb5db9141b7e4"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "04ef6c7493c5fe3e1bc647cedcde89a62092dfed1d2ddef1132c2a332e820ce0"
+        }
+      ]
+    },
+    {
+      "anchor": "refresh-data",
+      "en_sha256": "8f517b9a65323451364bd9c88d0e291846d87090eb2718806b98b7b96b702418",
+      "zh_sha256": "c4c5c0df43ebe935b9ee22ae74358cb0d7f61236b113cd3d68f2c2f520bea490",
+      "code_blocks": []
+    },
+    {
+      "anchor": "troubleshooting",
+      "en_sha256": "a88ba6ab8a1d7c741e19759bd7ea80766e34d1aa0c16318c2fa6c03d588a619a",
+      "zh_sha256": "9d8dbb615615b72f6c560c229f8d44c63f1197fd234ea28b8e8c6e6b631ae2bc",
+      "code_blocks": []
+    }
+  ]
+}

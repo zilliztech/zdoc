@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "page_id": "import-data-via-restful-api",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "import-data-via-restful-api",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/data-import/import-data/import-data-via-restful-api.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/import-data-via-restful-api.json",
+    "file_sha256": "5fa177e5158c96fe24f778c99610e6899d6746c18106cee6b9a05323d0d94e29",
+    "channels": {
+      "current_sha256": "f24416942578ca8bbdc9a62fe40737392ef0ae490ad9f74fb4320c9fe747ecbf",
+      "next_sha256": "f24416942578ca8bbdc9a62fe40737392ef0ae490ad9f74fb4320c9fe747ecbf"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "913fa066ea8d2a16e082c7a56da737f96c5851872e8782ced6c7a6b50fd9cb47",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:09.187Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "996d2b24a60855169197bb6bb8f1497a3faa55f2dfa6b31c39eae9a9d23d8f44",
+      "zh_sha256": "f9c52f2d9ace30505fbf18bb75cbd40ebfce57f9439a7eeaff8c25a54bbe9ba3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "44b49d5c253e597935cfbab39649ca92ce78873dc6385287eb1200feeb268011",
+      "zh_sha256": "932c2b4377ddd3c970c430f98f08ba996388058b03feb48da559c9b93af4c336",
+      "code_blocks": []
+    },
+    {
+      "anchor": "import-data-via-volume",
+      "en_sha256": "898cc03b60e69ba3cdcf1d7559f4162016f11949d250d4bb706e1b1335ecf8e0",
+      "zh_sha256": "cfe4368c2708c88fb484c174e76e9015a19c1f503c1fa7f30b6b9b78dcbf9edb",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "7dd0f5f8bfb9bf6673ccd6b6865b8e7b11cb4c4b9aa0235692b5f4e2e382f206"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "6a116b7f9e5a0b9c38f6efe79d6cd5d7e4d1a60bac4e1f7cd1571c3461c0be77"
+        }
+      ]
+    },
+    {
+      "anchor": "import-data-via-external-storage",
+      "en_sha256": "ae61131ba2939b7f365679a0c77dce19c41ccef37d747ab02f2d86336e2aa01f",
+      "zh_sha256": "16b611e6e7d6f8d6193bbe8e5cb8aa285b66d046a7ac0fa90d606cfdf7c7dc64",
+      "code_blocks": []
+    },
+    {
+      "anchor": "import-data",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "c3b2bbc1ee9b41fb2d74679bd52fcf26dcb8fcaf1c0d5d5abedcbc9523574c12",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "ed7751fae010120aaded111200dd1a7c0e0d7ccb9e0aba7d8965d3f5a3bc7f96"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "b50ba5c468a892b6ef7b99051daf098367d4113b6ab6d865f54fed1b7ab0f698"
+        }
+      ]
+    },
+    {
+      "anchor": "verify-the-result",
+      "en_sha256": "c41c7e2dffec24c63715f8e793e594f55eaa69879d46d6bb2207764a4d0cdf83",
+      "zh_sha256": "76f820abd3e6d7a1ac4a7d5e522b419a1bfc4a2ab8380fffc0a320cac44556e5",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "1618b2df638f398635eb30f6d7cb746783b789fe534fe026128e328529ffe6c8"
+        }
+      ]
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "ebb63073396e8ba126893389f1a9026390209f0517be3ca25be3734218b25c80",
+      "zh_sha256": "dbc71d4e60b91164535de5c2a90b7ab79d39c829b8c899b382ada5acc22a2ef4",
+      "code_blocks": []
+    }
+  ]
+}

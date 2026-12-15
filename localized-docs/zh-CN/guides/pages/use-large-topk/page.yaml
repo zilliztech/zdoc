@@ -1,0 +1,9 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: use-large-topk
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/development/collection/use-large-topk

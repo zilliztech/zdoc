@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "page_id": "dql-sessions-external-collection",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "dql-sessions-external-collection",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/search-and-query/dql-sessions-external-collection.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/dql-sessions-external-collection.json",
+    "file_sha256": "4c6648558425caf04720fd5866f95fa39ca241fc047b9be04f9fbcb9e5eb12af",
+    "channels": {
+      "current_sha256": "514d2a0540c7a43bdd73e1c263f71260e6df539b7926129511119e3d3ec65762",
+      "next_sha256": "514d2a0540c7a43bdd73e1c263f71260e6df539b7926129511119e3d3ec65762"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "fa14d8c9b2d9cd2d3a22ae90401dadac0d468362bcd43488b6f113665b553e8c",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:06.292Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "0552a790033b9476b1a0bf9adcd09ef363c0421479576981b5050706d9bd4b0a",
+      "zh_sha256": "dc7edc2f59c3239ff7b7557e3597bd3a0e1024a8b6b8e6aed784fc9df352c22a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "connect-to-a-project-endpoint",
+      "en_sha256": "0065dff650abb61b59427b5639b1794cedbb1dc45370e4f50a09c1e9ddc43ea0",
+      "zh_sha256": "807bddfca3a4cc0d6a88a6d8c0d1fb9457fa5136fa0e1eec0963988ad092f536",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "8880dbe1853ef1439b4ede1dba7cb6ac98f4a1bebb9f265191dd5596fe28ff92"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "e4b7953184723f2d35316b619fb68b38cf7b86d45e2aca74b8fe5c33806d6829"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "7bb98e72bde999bd21628aea1797833426f4f6046f2bb07f1bf1aadfd9f30de1"
+        }
+      ]
+    },
+    {
+      "anchor": "create-a-session",
+      "en_sha256": "d6e6470c385e141f184409ed58cef160431d515eebbbb6fef90cfb3d938af881",
+      "zh_sha256": "ef294e20f3a222a13fd7908688fef311ba88066bf6642c0fafd2f868507f9e40",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "9ff15e20264aa2851cb077450af2aa9fc9ccdf5a7143ddf5e253c0a96db8ce5a"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "646b4c8ceceea8f7c5cb0661d6f7b8a315833b48a00523c7aa4ce36b1842e0e6"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "47e8950603a6939cb0db66695d1d48e92fc8d435f97ad12d51284a00e8a853e7"
+        }
+      ]
+    },
+    {
+      "anchor": "conduct-dql-operations",
+      "en_sha256": "96bb889c1a62fb42f2d83c6fd405497a9c9a413efc02cab406b4a35d7e27e775",
+      "zh_sha256": "3badb78fca438720ac05fc5ff58cd4fe2e946509de6b2db7c5e0286116033668",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "aafb66600d0fa83f6789e8d9ca305ef39a880a8a1aea280d5b1c1015b80a4613"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": true,
+          "en_sha256": "95288c42b38ac56800bf92e02290c78d7c5094c2805498f771e3c8792ba22fac"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "aa8750ed0eb1758ce257b2a719a512da6e2ee7e0261d4ffd9b75bd1bb5b4259f"
+        }
+      ]
+    },
+    {
+      "anchor": "close-a-session",
+      "en_sha256": "a450f03dff74e3416319e010cbd95481d94f2b7581de2f8f4c6c789226892ebe",
+      "zh_sha256": "9f665996a05897d83a7c06038ab64db8f5af77b460d0ccbfe78245090bb49fc9",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "a54e0d3607d5b5791f9ddc4a10c1b67e031328e5a28a8fcc4be1c3b67b3be1c1"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "9b6369592b7f329c26885623939ea5794304937769abbcfc865a1fc0829f77ab"
+        }
+      ]
+    }
+  ]
+}
