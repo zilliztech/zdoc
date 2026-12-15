@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "access-log-overview",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "access-log-overview",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/access-logs/access-log-overview.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/access-log-overview.json",
+    "file_sha256": "8831fe29483ca6217c24816f993f46e8d828d8422b57a34c69956a5799bb5474",
+    "channels": {
+      "current_sha256": "1f26824caf0faae79b470082d56799ed2726fbe99a48222e25e900a28d5c8ad5",
+      "next_sha256": "1f26824caf0faae79b470082d56799ed2726fbe99a48222e25e900a28d5c8ad5"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "34922b37702e1dab4f69b07e558a71ec02ca27a4c7cb0fc1c43b9e46a60c666e",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:05.885Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d4f4d129fc9b45d8a880b9b69252e3ce1bf0e81aeac77c3792f17165da614496",
+      "zh_sha256": "a6b23e5bc8ec668dcac70e3b82ed1a40495ebab875a56628a1ad43abd3ffbf37",
+      "code_blocks": []
+    },
+    {
+      "anchor": "when-to-use-access-logs",
+      "en_sha256": "9353a567fbab356a8ef8e7a0b26221d76f79940aef002f2a4d79687f2a37b55e",
+      "zh_sha256": "81c9fe74df57c249ef81c635e51054ca9818ab4f8d6de0214bc528c51f14d336",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-access-logs-work",
+      "en_sha256": "01ecf4925f1bddd42c64435ddc5809218dc0936004a7c50894250eed7c17fcc9",
+      "zh_sha256": "1ddd7619c7730b19aea22dfb54a31ac4dcc6f4c095a2690c83c404b1cbf189c6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-to-consider",
+      "en_sha256": "48df21fe362697e006b3f284a3dfa7d1ab9643e6a5466d982302c1d402c9d456",
+      "zh_sha256": "dc23313a48e4e3f0a6341a821cdc19d3c4b32c4def5f8658f7eef2e8ed87643d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "billing",
+      "en_sha256": "482d51693f829cf16176372c55e86324182c07d36571a19a9eae8d0bb55cd668",
+      "zh_sha256": "cccd0b1c7f489f10565425b3d289be0b224f5754005a3b89a1a9d022b475ad55",
+      "code_blocks": []
+    },
+    {
+      "anchor": "get-started",
+      "en_sha256": "3ccb8b4e0de002d50564c18e9536d5e495605f18660b6f92519484459e0ec0ce",
+      "zh_sha256": "c1b57804719bcd93e3c2fbd1b54e4ceecf6aae70e4c092e612a99c567b8398e9",
+      "code_blocks": []
+    }
+  ]
+}

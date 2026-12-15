@@ -1,0 +1,9 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: backup-to-other-regions
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/backup-and-restore/backup-to-other-regions

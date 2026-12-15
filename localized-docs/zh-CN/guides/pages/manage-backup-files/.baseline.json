@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-backup-files",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-backup-files",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/backup-and-restore/manage-backup-files.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-backup-files.json",
+    "file_sha256": "8305271acb8fb1d65c5c7bc3fd1365888157203eb99dbe616c25b2d62337c56c",
+    "channels": {
+      "current_sha256": "438b825d55d76ab12d0d144f30a0386bde30779fed3c38dc84023a5b2ff6b8c2",
+      "next_sha256": "438b825d55d76ab12d0d144f30a0386bde30779fed3c38dc84023a5b2ff6b8c2"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "ab21a0ce364090b6580a2a79ac27f2d9b85bb73623ad32ddd506b5cca1bb10a1",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:12:23.499Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "2f11c20ee129107c58a6dec084c6c16fbcdc088f9cfbb2cf7d61185a67103804",
+      "zh_sha256": "a11ce6c8382967fa3423c036a3b804e5c0e83c6a81fc68d5ac86a9a5520954b4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits",
+      "en_sha256": "0c4f4c4c3a85fb6fb63b5671df1d1963dd06fd2d069caaaf84a800fd341f5df4",
+      "zh_sha256": "a7245ad4525b0807ec8204fc6f0aff8f7862b6c5a37e52eea5c8d0b26f0b8624",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-backup-files",
+      "en_sha256": "0245f51b6a50b8bfde074a939d5651b47703d7f6eef78b6c017a2cc990541eed",
+      "zh_sha256": "a9921d9d2f538662c47999179340f35422225d286fd2e53ccc769b32f334c7d3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-web-console",
+      "en_sha256": "88d1c3a9d2b4b57fade7f1fb6312386e58b616ddb20cc3fd7443b19fa967b03b",
+      "zh_sha256": "ad3c96720be12af72ded853f614a3989adf761e60b28d808afda135dedf80085",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-restful-api",
+      "en_sha256": "dc73608abecb842b63113f826834523cdfeedf0718293c8f40881eafc2951beb",
+      "zh_sha256": "a3dfd38f103f49f37a3109d32f680f2c9d73da3d9a04b71d8af223655273a96e",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "2412cca707cad7965470c51924d125081f33b7a15f9cf9accc6b4df136cbaff0"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "9399d031ca20df0c4f3ba0874d9a49dcc5c5ceca7883c99d7b80ddf291d261a0"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "169ec354b58847ef34a105903f84ff8addf0d5e5e67dad97bffe8e5848973c91"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "bdb676595bbe6f8cf5ee9bea2ea6fb5d6d5bb8fcc740a38b8e8465392c17c4d2"
+        }
+      ]
+    },
+    {
+      "anchor": "rename-backup-files",
+      "en_sha256": "3ad5d45c6e6a7f1afec1057c204ed0d85f13594dd796a5c8b53e34dbce6a3c4e",
+      "zh_sha256": "3c33ca5e5aa73db7e80cb42d6e14573fbed9200ce1205c96d3925d1e2bfd6961",
+      "code_blocks": []
+    },
+    {
+      "anchor": "delete-backup-files",
+      "en_sha256": "aa16e6f3be1c597dabf11add73cf3d5f274a69fa7f96251709a9e46c043bdb44",
+      "zh_sha256": "037654d8a564cd9589ac899f61be51115dac1dd9d05b8aaca68f051ac7e0b3b0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-web-console-1",
+      "en_sha256": "6b1b4e435b155ba155615774431d7456f69c3bc0632feb860984ca22fd8e80e4",
+      "zh_sha256": "139fcfb76c49cdaef2b26bb55549233182cad7b9e6342cebe45ca6d78246b6ed",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-restful-api-1",
+      "en_sha256": "52749ab2c2a08dfb75f72e8fe38c61da1cdac46346675408718be2c1fd211518",
+      "zh_sha256": "3a947ed3d70aef2ad77842d5568a011ba6328ed12ec378706512518b0b5af717",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "c4d0f3d122a70cf91234858c4f1130fcb189e28ca889e1ac7196ae94e9490b2a"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "04426f3cd40615e31095aaf8842a4802d42eef9c5cbc7a3f838e81c303d0782a"
+        }
+      ]
+    }
+  ]
+}

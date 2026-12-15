@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "page_id": "api-comparison",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "api-comparison",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/limits/api-comparison.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/api-comparison.json",
+    "file_sha256": "f889d11e9cafcfefa08b3b0e5b24d34946fa2225c018a66e76bc653cdc11f047",
+    "channels": {
+      "current_sha256": "c233f9b0c55a9023fc54e05eda43fae262dc49509e4b1ed9ada2bfaee070171e",
+      "next_sha256": "c233f9b0c55a9023fc54e05eda43fae262dc49509e4b1ed9ada2bfaee070171e"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "9e600a57df3a0422c430ded552f4346dc238856f1c4ed5ca1066fcf6c2009d98",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:06.587Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "e3df50261f7dbb1e05c24ca9f9f8f209ee678b114eddd6e481afb0826da7e7e2",
+      "zh_sha256": "83f26405498568249f5a3f37e562d489e8c022c276403d0a30fe2739ee1e821d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "scenario-specific-privileges",
+      "en_sha256": "62a34de3af91f27744ccf4cd822bed82ff24f18db9180a82601b12abc9d9d09c",
+      "zh_sha256": "3aca2243aa54b880b76e8b43a43b1393846af05930ad32431c6d5735d9870691",
+      "code_blocks": []
+    }
+  ]
+}

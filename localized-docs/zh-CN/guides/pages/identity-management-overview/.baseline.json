@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "identity-management-overview",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "identity-management-overview",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/identity-management/identity-management-overview.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/identity-management-overview.json",
+    "file_sha256": "0dca2431309de2fc5f83501e4e54b1e2d9e09a630a36fcbb35323d28a9a79876",
+    "channels": {
+      "current_sha256": "4f00f1116202aee34c6791e1bf86ab622e13b332f9421d76a141e9f19d644a58",
+      "next_sha256": "4f00f1116202aee34c6791e1bf86ab622e13b332f9421d76a141e9f19d644a58"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "26a77f7e37ca7ca3fd0db8fbbc1d8979f8c3aa1bbdb834639dda9d99bd8cf2b0",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:03.768Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "1e2ac7159c33f61093ed0537fc70344fbc1cbe5109d84b1bd3930a703630e227",
+      "zh_sha256": "cd5d35d070be4df7bff178131470a12c283a22581f5648f68a396e053e6a8a33",
+      "code_blocks": []
+    },
+    {
+      "anchor": "identity-and-access-model",
+      "en_sha256": "e66e48f61efd027d9519653f03a3794970620adc0c526941ff8f27985c799efc",
+      "zh_sha256": "d3364114beb66a87f6816618e1b85c3d1c029ce4c2902306df07193c2fa43813",
+      "code_blocks": []
+    },
+    {
+      "anchor": "principals",
+      "en_sha256": "d3ed56bf7e1e055a62733eed6a003246e1147ddb2a2a6bacabd25b16c5754932",
+      "zh_sha256": "317ada13ce84587e61d433e76a5b9d668e58823a4c0795c796186e0ee6ac553c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-principal-types-relate-to-each-other",
+      "en_sha256": "cfd1f3ba4e2d30da0e82e11f4cc003e33ca3c4a03efba07377a0a40876ffaefc",
+      "zh_sha256": "8cc8daa965dc279beab8c0befcfb1e37284e09a7b77b91f62e0dd3e715dc32c9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "service-accounts",
+      "en_sha256": "c99f458c9f5a449dcf9fa96f1b04a52e91b9f73d732c2fd7f81c82daf91ff1d1",
+      "zh_sha256": "606918432efec46c227c6f9245823311510e678758a13e4ed57cb4c75b933cd5",
+      "code_blocks": []
+    }
+  ]
+}
