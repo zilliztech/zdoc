@@ -477,5 +477,46 @@ Inline \`<NextChannel action="include">code</NextChannel>\` stays literal.
       { level: 2, anchor: 'real-heading-after-pre', text: 'Real Heading After Pre' },
       { level: 2, anchor: 'quoted-heading', text: 'Quoted Heading' },
     ])
+
+    const bodyWithThematicRules = `---
+title: "Rules"
+---
+---
+
+## Between Rules
+
+---
+
+\`\`\`foo\`\`\`
+
+## After Inline Backticks
+
+<Demo label={flag ? "<pre>" : "ok"} />
+
+## After JSX Pre Expr
+
+{/* unclosed comment
+## Fake After Unclosed Comment
+`
+    const rulesView = validateProjectedChannelView(bodyWithThematicRules, 'current')
+    expect(rulesView.errors).toEqual([])
+    expect(rulesView.headings.map(h => ({ level: h.level, anchor: h.anchor, text: h.text }))).toEqual([
+      { level: 2, anchor: 'between-rules', text: 'Between Rules' },
+      { level: 2, anchor: 'after-inline-backticks', text: 'After Inline Backticks' },
+      { level: 2, anchor: 'after-jsx-pre-expr', text: 'After JSX Pre Expr' },
+    ])
+
+    const unclosedJsxFenceView = validateProjectedChannelView(
+      `# Title
+
+<Grid>
+  <div>
+    \`\`\`md
+    ## Fake Inside Unclosed JSX Fence
+`,
+      'current',
+    )
+    expect(unclosedJsxFenceView.errors).toEqual([])
+    expect(unclosedJsxFenceView.headings.map(h => h.text)).toEqual(['Title'])
   })
 })

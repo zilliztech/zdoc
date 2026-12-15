@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { findForbiddenImageFiles, validateMarkdownImages } from '../core/images.ts'
-import { collectPageAnchors, validateInternalLinks } from '../core/links.ts'
+import { collectPageAnchors, prepareMdxHeadingMarkdown, validateInternalLinks } from '../core/links.ts'
 import type { ZdocSiteIndex } from '../core/types.ts'
 import { verifyImageUrlsReachable } from '../adapters/image-reachability.ts'
 import { buildZdocSiteIndex } from '../adapters/zdoc-site-index.ts'
@@ -321,5 +321,51 @@ multiline
     expect(anchors.has('after-pre-with-backticks')).toBe(true)
     expect(anchors.has('after-fenced-unclosed-pre')).toBe(true)
     expect(anchors.has('quoted-indented-heading')).toBe(true)
+  })
+
+  it('preserves headings after inline triple-backticks, JSX expression <pre> strings, and thematic rules, while masking unclosed MDX comments and unclosed JSX-indented fences', () => {
+    const inlineTripleBackticksMdx = `# Title
+
+\`\`\`foo\`\`\`
+
+## After Inline Triple Backticks
+
+<Demo label={flag ? "<pre>" : "ok"} />
+
+## After JSX Expr Pre String
+`
+    const anchors = collectPageAnchors(inlineTripleBackticksMdx)
+    expect(anchors.has('after-inline-triple-backticks')).toBe(true)
+    expect(anchors.has('after-jsx-expr-pre-string')).toBe(true)
+
+    const betweenRulesBody = `---
+
+## Between Rules
+
+---
+`
+    const preparedWithoutFmStrip = prepareMdxHeadingMarkdown(betweenRulesBody, { stripFrontMatter: false })
+    expect(preparedWithoutFmStrip).toContain('## Between Rules')
+
+    const unclosedCommentMdx = `# Title
+
+## Before Unclosed Comment
+
+{/* unclosed comment
+## Fake After Unclosed Comment
+`
+    const unclosedCommentAnchors = collectPageAnchors(unclosedCommentMdx)
+    expect(unclosedCommentAnchors.has('before-unclosed-comment')).toBe(true)
+    expect(unclosedCommentAnchors.has('fake-after-unclosed-comment')).toBe(false)
+
+    const unclosedJsxFenceMdx = `# Title
+
+<Grid>
+  <div>
+    \`\`\`md
+    ## Fake Inside Unclosed JSX Fence
+`
+    const unclosedJsxFenceAnchors = collectPageAnchors(unclosedJsxFenceMdx)
+    expect(unclosedJsxFenceAnchors.has('fake-inside-unclosed-jsx-fence')).toBe(false)
   })
 })

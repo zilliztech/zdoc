@@ -1,6 +1,6 @@
 import MarkdownIt from 'markdown-it'
 import { markdownLines } from '../../shared-docs/core/blocks.ts'
-import { analysisMarkdown, collectExplicitAnchors, headingText, withoutFrontMatter } from '../../shared-docs/core/links/anchors.ts'
+import { collectExplicitAnchors, headingText, withoutFrontMatter } from '../../shared-docs/core/links/anchors.ts'
 import type { DiagnosticContext, LocalizedDocsError } from './types.ts'
 import { localizedError } from './types.ts'
 import {
@@ -812,9 +812,10 @@ function maskOpaqueHtmlBlocksOutsideCode(source: string): string {
       const openTag = scanJsxOpenTag(source, i, jsCache)
       if (openTag) {
         if (OPAQUE_HTML_TAG_RE.test(openTag.tagName) && !openTag.selfClosing) {
-          const closeRe = new RegExp(`</${openTag.tagName}\\s*>`, 'i')
-          const closeMatch = closeRe.exec(source.slice(openTag.end))
-          const closeEnd = closeMatch ? openTag.end + closeMatch.index + closeMatch[0].length : source.length
+          const closeRe = new RegExp(`</${openTag.tagName}\\s*>`, 'gi')
+          closeRe.lastIndex = openTag.end
+          const closeMatch = closeRe.exec(source)
+          const closeEnd = closeMatch ? closeMatch.index + closeMatch[0].length : source.length
           opaqueRanges.push([i, closeEnd])
           i = closeEnd
           continue
@@ -853,7 +854,8 @@ export function prepareMdxHeadingMarkdown(
   const normalized = markdown.replace(/\r\n|\r/g, '\n')
   const body = options.stripFrontMatter === false ? normalized : withoutFrontMatter(normalized)
   const opaqueMasked = maskOpaqueHtmlBlocksOutsideCode(body)
-  const { fenceRanges, proseCommentRanges } = maskCodeAndCommentsWithRanges(opaqueMasked)
+  const { fenceRanges, proseCommentRanges, htmlCommentRanges, unclosedOpaqueRanges } =
+    maskCodeAndCommentsWithRanges(opaqueMasked)
   const chars = opaqueMasked.split('')
   const lineStarts = computeLineStarts(opaqueMasked)
   const lines = markdownLines(opaqueMasked)
@@ -866,8 +868,14 @@ export function prepareMdxHeadingMarkdown(
   for (const [cStart, cEnd] of proseCommentRanges) {
     maskRangePreservingNewlines(chars, cStart, cEnd)
   }
+  for (const [hStart, hEnd] of htmlCommentRanges) {
+    maskRangePreservingNewlines(chars, hStart, hEnd)
+  }
+  for (const [uStart, uEnd] of unclosedOpaqueRanges) {
+    maskRangePreservingNewlines(chars, uStart, uEnd)
+  }
 
-  const masked = analysisMarkdown(chars.join(''))
+  const masked = chars.join('')
   const rawLines = body.split('\n')
   const maskedLines = masked.split('\n')
   return maskedLines
