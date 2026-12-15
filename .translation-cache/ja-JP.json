@@ -6511,9 +6511,9 @@
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
     "content/en/reference/api/nodejs/nodejs/Client/Client-MilvusClient.md": {
-      "sourceHash": "da135fe0d1e3e453545afcb6f50eb29bfadb643c9291125218040273589aec5b",
+      "sourceHash": "7b45d62b59d7cf606bc1368c289ad5babd4f71781ea45997894c89484abdeac4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-MilvusClient.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-15T05:47:29.935Z"
     },
     "content/en/reference/api/nodejs/nodejs/Client/Client-checkCompatibility.md": {
       "sourceHash": "89304b3cbc81d6c617f7aea3d001eb4be1940f1c51dbcefa9993ff588e7fe14f",
@@ -6526,9 +6526,9 @@
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
     "content/en/reference/api/nodejs/nodejs/Client/Client-close.md": {
-      "sourceHash": "d2ca661941c6712cc9642a9801b5c731040f5868e89040b36822f65acc642c71",
+      "sourceHash": "dc19109d6ed0ff1b24d9476ca44bc0c4477bd8fed089e61740165d75b4b75a06",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-close.md",
-      "translatedAt": "2026-11-18T17:00:07.283Z"
+      "translatedAt": "2026-12-15T05:47:29.935Z"
     },
     "content/en/reference/api/nodejs/nodejs/Client/Client-closeConnection.md": {
       "sourceHash": "4136f1e749fde7ec3f1b8daab2351b59e60078be31f323834ef8de2c58469f6c",
@@ -6556,9 +6556,9 @@
       "translatedAt": "2026-11-19T02:44:12.607Z"
     },
     "content/en/reference/api/nodejs/nodejs/Client/Client-session.md": {
-      "sourceHash": "eee4712dc2c33de125e1216c3c766b53751bad3b05462c7677cba5e673c0de05",
+      "sourceHash": "270b93b1f2269def83da8fb99e7aa2ad141f39fa604b08fead6e59f4ddd2c9e4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-session.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-15T05:47:29.935Z"
     },
     "content/en/reference/api/nodejs/nodejs/Client/Client-use.md": {
       "sourceHash": "98bb8902b5e583268174ceb25a3c45a71a2b827f872babb540cacb2a3cd75b14",

@@ -251,10 +251,6 @@ new MilvusClient(config: ClientConfig)
 
     ビルド時に生成された SDK バージョンと推奨される Milvus バージョンを表す `{ version, recommendMilvus }` を返します。
 
-- `session(clusterId: string): MilvusClientSession`
-
-    対象のクラスター ID に固定された軽量な DQL セッションを作成します。このセッションはこのクライアントの接続を再利用し、`search`、`hybridSearch`、`searchIterator`、`query`、`queryIterator`、`get` リクエストに `cluster_id` を注入します。詳細は、[session()](./Client-session) を参照してください。
-
 - `createCollection(data): Promise<ResStatus>`
 
     `collection_name` と `dimension` からデフォルトのスキーマを構築し、任意でインデックスを作成してコレクションをロードする、高レベルのコレクション作成メソッドです。
