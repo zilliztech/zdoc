@@ -728,6 +728,62 @@ async function executeExplicitCommand(argv: string[], repositoryRoot: string): P
     process.exitCode = 2;
     return true;
   }
+  if (argv[0] === 'toc') {
+    if (argv[1] === 'validate') {
+      let options: import('./toc/commands/validate.ts').TocValidateOptions;
+      try {
+        const {parseTocValidateArgs} = await import('./toc/commands/validate.ts');
+        options = parseTocValidateArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runTocValidate} = await import('./toc/commands/validate.ts');
+      process.exitCode = await runTocValidate({
+        repositoryRoot,
+        ...options,
+      });
+      return true;
+    }
+    if (argv[1] === 'build') {
+      let options: import('./toc/commands/build.ts').TocBuildOptions;
+      try {
+        const {parseTocBuildArgs} = await import('./toc/commands/build.ts');
+        options = parseTocBuildArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runTocBuild} = await import('./toc/commands/build.ts');
+      process.exitCode = await runTocBuild({
+        repositoryRoot,
+        ...options,
+      });
+      return true;
+    }
+    if (argv[1] === 'export-feishu') {
+      let options: import('./toc/commands/export-feishu.ts').TocExportFeishuOptions;
+      try {
+        const {parseTocExportFeishuArgs} = await import('./toc/commands/export-feishu.ts');
+        options = parseTocExportFeishuArgs(argv.slice(2));
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 2;
+        return true;
+      }
+      const {runTocExportFeishu} = await import('./toc/commands/export-feishu.ts');
+      process.exitCode = await runTocExportFeishu({
+        repositoryRoot,
+        ...options,
+      });
+      return true;
+    }
+    process.stderr.write('Error: toc action must be validate, build, or export-feishu\n');
+    process.exitCode = 2;
+    return true;
+  }
   if (argv[0] === 'validate-publication-provider') {
     const options = parseOptions(argv.slice(1));
     const site = requiredOption(options, 'site');

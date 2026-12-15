@@ -1167,6 +1167,111 @@ function setupNodePackageManagerErrors(directory, files) {
   return errors
 }
 
+function validateTocValidateWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: toc ${message}`)
+  const jobs = workflow.jobs || {}
+  const stepsOf = job => jobs[job]?.steps || []
+  const step = (job, name) => stepsOf(job).find(item => item.name === name)
+  const run = (job, name) => String(step(job, name)?.run || '')
+  const allSteps = Object.values(jobs).flatMap(job => job.steps || [])
+
+  if (workflow.concurrency?.group !== 'toc-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}' ||
+      workflow.concurrency?.['cancel-in-progress'] !== true ||
+      workflow.concurrency?.queue !== undefined ||
+      Object.values(jobs).some(job => job.concurrency !== undefined)) {
+    fail('must use isolated per-PR and per-event concurrency without the production queue')
+  }
+
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read' }) ||
+      Object.keys(jobs).join(',') !== 'validate' ||
+      jobs.validate?.permissions !== undefined ||
+      /\bsecrets\s*[.[\])]|\btoJSON\s*\(\s*secrets\b|\bgithub\s*(?:\.\s*token|\[\s*['"]token['"]\s*\])|\bGH_TOKEN\b|\bGITHUB_TOKEN\b|git push|report-card/i.test(source)) {
+    fail('must remain strictly read-only without secrets, tokens, or writers')
+  }
+
+  if (jobs.validate?.name !== 'toc-validate' ||
+      jobs.validate?.if !== undefined ||
+      jobs.validate?.['timeout-minutes'] !== 15) {
+    fail('must define a single stable validate job with a 15-minute timeout')
+  }
+
+  const expectedTypes = ['opened', 'synchronize', 'reopened', 'ready_for_review']
+  if (Object.keys(workflow.on || {}).sort().join(',') !== 'pull_request,workflow_dispatch' ||
+      JSON.stringify(workflow.on?.pull_request?.branches) !== JSON.stringify(['master']) ||
+      workflow.on?.pull_request?.paths !== undefined ||
+      workflow.on?.pull_request?.['paths-ignore'] !== undefined ||
+      JSON.stringify(workflow.on?.pull_request?.types) !== JSON.stringify(expectedTypes)) {
+    fail('must target master without top-level pull_request paths filters (using in-job change detection for required-check safety) with workflow_dispatch')
+  }
+
+  const inputs = workflow.on?.workflow_dispatch?.inputs || {}
+  if (['pr_number', 'source_sha', 'base_sha'].some(name => inputs[name]?.type !== 'string' || inputs[name]?.required !== true) ||
+      inputs.request_id?.type !== 'string' || inputs.request_id?.required !== false ||
+      workflow['run-name'] !== 'toc-validate ${{ inputs.request_id || github.event.pull_request.number || inputs.pr_number }}') {
+    fail('dispatch must expose immutable identities and a discoverable request ID')
+  }
+
+  if (workflow.env?.GH_TOKEN !== undefined || /secrets\./.test(JSON.stringify(workflow.env || {})) ||
+      Object.values(jobs).some(job => job.env?.GH_TOKEN !== undefined || /secrets\./.test(JSON.stringify(job.env || {}))) ||
+      allSteps.some(item => /\$\{\{/.test(item.run || ''))) {
+    fail('must isolate expressions in env rather than interpolating into shell run blocks')
+  }
+
+  const identityStep = step('validate', 'Validate immutable PR identities')
+  const expectedIdentityEnv = {
+    PR_NUMBER: '${{ github.event.pull_request.number || inputs.pr_number }}',
+    SOURCE_SHA: '${{ github.event.pull_request.head.sha || inputs.source_sha }}',
+    BASE_SHA: '${{ github.event.pull_request.base.sha || inputs.base_sha }}',
+  }
+  const identityRun = run('validate', 'Validate immutable PR identities')
+  if (identityStep?.id !== 'identity' ||
+      Object.entries(expectedIdentityEnv).some(([key, value]) => identityStep.env?.[key] !== value) ||
+      !identityRun.includes('^[1-9][0-9]*$') ||
+      !identityRun.includes('^[0-9a-f]{40}$') ||
+      !identityRun.includes('test "$GITHUB_SHA" = "$SOURCE_SHA"')) {
+    fail('must validate immutable PR/SHA identities and bind dispatch to github.sha')
+  }
+
+  const checkouts = allSteps.filter(item => String(item.uses || '').startsWith('actions/checkout@'))
+  const headCheckout = step('validate', 'Check out exact PR head')
+  const steps = stepsOf('validate')
+  if (checkouts.length !== 1 ||
+      headCheckout?.uses !== 'actions/checkout@v5' ||
+      headCheckout?.with?.ref !== '${{ steps.identity.outputs.source_sha }}' ||
+      headCheckout?.with?.['persist-credentials'] !== false ||
+      steps.indexOf(headCheckout) <= steps.indexOf(identityStep)) {
+    fail('must check out exact immutable PR head after identity validation with persist-credentials disabled')
+  }
+
+  const detectStep = step('validate', 'Detect TOC input changes')
+  const detectRun = run('validate', 'Detect TOC input changes')
+  const unchangedStep = step('validate', 'Report unchanged TOC inputs')
+  const checkStep = step('validate', 'Validate TOC candidate')
+  const checkRun = run('validate', 'Validate TOC candidate')
+  if (detectStep?.id !== 'changes' ||
+      detectStep?.env?.SOURCE_SHA !== '${{ steps.identity.outputs.source_sha }}' ||
+      detectStep?.env?.BASE_SHA !== '${{ steps.identity.outputs.base_sha }}' ||
+      !detectRun.includes('node packages/docs-tooling/src/toc/adapters/detect-changes.cjs') ||
+      steps.indexOf(detectStep) <= steps.indexOf(headCheckout) ||
+      steps.indexOf(detectStep) >= steps.indexOf(checkStep) ||
+      unchangedStep?.if !== "steps.changes.outputs.changed != 'true'") {
+    fail('must detect TOC input changes via detect-changes.cjs after checkout and short-circuit unchanged PRs cleanly')
+  }
+
+  const guardedNames = ['Install pnpm', 'Set up Node.js', 'Install tooling', 'Validate TOC candidate']
+  if (guardedNames.some(name => step('validate', name)?.if !== "steps.changes.outputs.changed == 'true'")) {
+    fail('must skip install and validation when TOC inputs are unchanged')
+  }
+
+  if (checkStep?.['continue-on-error'] === true ||
+      !checkRun.includes('pnpm exec vitest run packages/docs-tooling/src/toc --pool=forks --isolate --maxWorkers=1') ||
+      !checkRun.includes('pnpm docs-tooling toc validate') ||
+      !checkRun.includes('exit "$status"') ||
+      !checkRun.includes('GITHUB_STEP_SUMMARY')) {
+    fail('must fail-closed invoke toc Vitest suite and pnpm docs-tooling toc validate with summary reporting')
+  }
+}
+
 function validateCloudDocsValidateWorkflow(workflow, source, file, errors) {
   const fail = message => errors.push(`${file}: cloud-docs ${message}`)
   const jobs = workflow.jobs || {}
@@ -1652,6 +1757,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (file === 'shared-docs-lock.yml' || file === 'shared-docs-validate.yml') validateSharedDocsWorkflow(workflow, source, file, errors)
     if (file === 'localized-docs-validate.yml') validateLocalizedDocsWorkflow(workflow, source, file, errors)
     if (file === 'cloud-docs-validate.yml') validateCloudDocsValidateWorkflow(workflow, source, file, errors)
+    if (file === 'toc-validate.yml') validateTocValidateWorkflow(workflow, source, file, errors)
     if (file === 'cloud-docs-image-offload-prepare.yml') validateCloudDocsImageOffloadPrepareWorkflow(workflow, source, file, errors)
     if (file === 'cloud-docs-image-offload.yml') validateCloudDocsImageOffloadWorkflow(workflow, source, file, errors)
     if (file === 'translate-zh-guides.yml') validateTranslateZhGuidesWorkflow(workflow, source, file, errors)
@@ -1823,6 +1929,16 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
           siteValidationJob?.env?.LOCALIZED_DOCS_TESTS_RESULT !== '${{ needs.localized_docs_tests.result }}' ||
           !siteValidationRuns.includes('"$LOCALIZED_DOCS_TESTS_RESULT"')) {
         errors.push(`${file}: localized_docs_tests must stay gated by classify.outputs.localized_docs_tests and wired into site_validation`)
+      }
+      const tocJob = workflow.jobs?.toc_tests
+      const tocRuns = (tocJob?.steps || []).map(step => String(step?.run || '').trim()).join('\n')
+      if (workflow.jobs?.classify?.outputs?.toc_tests !== '${{ steps.toc.outputs.toc_tests }}' ||
+          tocJob?.if !== "needs.classify.outputs.toc_tests == 'true'" ||
+          !/pnpm exec vitest run packages\/docs-tooling\/src\/toc --pool=forks --isolate --maxWorkers=1/.test(tocRuns) ||
+          !siteValidationNeeds.includes('toc_tests') ||
+          siteValidationJob?.env?.TOC_TESTS_RESULT !== '${{ needs.toc_tests.result }}' ||
+          !siteValidationRuns.includes('"$TOC_TESTS_RESULT"')) {
+        errors.push(`${file}: toc_tests must stay gated by classify.outputs.toc_tests and wired into site_validation`)
       }
     }
 

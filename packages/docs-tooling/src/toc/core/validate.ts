@@ -1,0 +1,548 @@
+import { analysisMarkdown } from '../../shared-docs/core/links/anchors.ts'
+import {
+  compileToc,
+  deriveGroupKey,
+  deriveSectionKey,
+  intersectTargets,
+  keyToCategoryPath,
+  resolvePagePublishTargets,
+} from './compile.ts'
+import { checkJaSidebarLabelCoverage } from './ja-labels.ts'
+import { classifyTocLink } from './schema.ts'
+import type {
+  TocChannel,
+  TocDiagnostic,
+  TocNode,
+  TocPageInventory,
+  TocSiteAnchorIndex,
+  TocTarget,
+  TocTreeDocument,
+} from './types.ts'
+import {
+  TOC_TARGETS,
+  routePrefixForTarget,
+  targetToManual,
+  tocError,
+  tocWarning,
+} from './types.ts'
+
+export interface ValidateTocInput {
+  tree: TocTreeDocument
+  inventory: TocPageInventory
+  siteAnchors?: TocSiteAnchorIndex
+  checkOrphans?: boolean
+  peerTree?: TocTreeDocument
+  jaLabels?: Readonly<Record<string, string>>
+}
+
+export interface ValidateTocResult {
+  ok: boolean
+  errors: TocDiagnostic[]
+  warnings: TocDiagnostic[]
+  mountedPages: string[]
+}
+
+const CHANNEL_DIRECTIVE_PATTERNS = [
+  /^\s*#\s*(?:next|current)-channel-(?:next-line|start|end)\s*$/,
+  /^\s*\/\/\s*(?:next|current)-channel-(?:next-line|start|end)\s*$/,
+  /^\s*\/\*\s*(?:next|current)-channel-(?:next-line|start|end)\s*\*\/\s*$/,
+  /^\s*<!--\s*(?:next|current)-channel-(?:next-line|start|end)\s*-->\s*$/,
+  /^\s*\{\/\*\s*(?:next|current)-channel-(?:next-line|start|end)\s*\*\/\}\s*$/,
+]
+
+/**
+ * Pure check for whether a Markdown source body contains either block-level
+ * `<NextChannel>` tags (outside code fences/comments) or fenced-code channel
+ * directives (`# current-channel-*`, `# next-channel-*`, etc.).
+ */
+export function hasInlineChannelDirectives(markdown: string): boolean {
+  const normalized = markdown.replace(/^\uFEFF/, '').replace(/\r\n|\r/g, '\n')
+  const masked = analysisMarkdown(normalized)
+  if (/<NextChannel(?=$|[\s/>])/.test(masked)) {
+    return true
+  }
+
+  // Scan inside fenced code blocks for channel directives
+  const lines = normalized.split('\n')
+  const fenceRe = /^[ \t]{0,3}(?:>[ \t]*)*(`{3,}|~{3,})/
+  let fenceChar: string | null = null
+  let fenceLen = 0
+  for (const line of lines) {
+    const match = fenceRe.exec(line)
+    if (!fenceChar) {
+      if (match) {
+        fenceChar = match[1][0]
+        fenceLen = match[1].length
+      }
+      continue
+    }
+    if (match && match[1][0] === fenceChar && match[1].length >= fenceLen) {
+      fenceChar = null
+      fenceLen = 0
+      continue
+    }
+    const strippedLine = line.replace(/^[ \t]*(?:>[ \t]*)+/, '')
+    if (CHANNEL_DIRECTIVE_PATTERNS.some(pattern => pattern.test(strippedLine))) {
+      return true
+    }
+  }
+  return false
+}
+
+type DeploymentView = 'current' | 'next'
+
+function viewsForChannel(channel: TocChannel): readonly DeploymentView[] {
+  if (channel === 'next') return ['next']
+  if (channel === 'retire-in-next') return ['current']
+  return ['current', 'next']
+}
+
+interface MountSlotRecord {
+  pageId: string
+  target: TocTarget
+  channel: TocChannel
+  hidden: boolean
+  file: string
+  line?: number
+}
+
+function collectTreeMountedPages(tree: TocTreeDocument): Set<string> {
+  const mounted = new Set<string>()
+  const walk = (nodes: readonly TocNode[]): void => {
+    for (const node of nodes) {
+      if (node.kind === 'page') {
+        mounted.add(node.page)
+      } else if (node.kind === 'group') {
+        if (node.index) mounted.add(node.index)
+        walk(node.pages)
+      }
+    }
+  }
+  for (const section of tree.index.sections) {
+    if (section.index) mounted.add(section.index)
+    const doc = tree.sections.get(section.file)
+    if (doc) walk(doc.pages)
+  }
+  const releasesMeta = tree.index.extra_sidebars?.releasesSidebar
+  if (releasesMeta) {
+    const doc = tree.extraSidebars.get(releasesMeta.file)
+    if (doc) walk(doc.pages)
+  }
+  return mounted
+}
+
+export function validateToc(input: ValidateTocInput): ValidateTocResult {
+  const { tree, inventory, siteAnchors, peerTree, jaLabels } = input
+  const checkOrphans = input.checkOrphans !== false
+  const site = tree.site
+  const errors: TocDiagnostic[] = []
+  const warnings: TocDiagnostic[] = []
+
+  // 1. TOC_INDEX_FILE_MISMATCH: strict 1-to-1 correspondence between index.yaml and directory *.yaml files
+  const allYamlSet = new Set(tree.allYamlFiles)
+  const referencedFiles = new Set<string>()
+  for (const section of tree.index.sections) {
+    referencedFiles.add(section.file)
+    if (!tree.sections.has(section.file) && !allYamlSet.has(section.file)) {
+      errors.push(
+        tocError(
+          'TOC_INDEX_FILE_MISMATCH',
+          `Section file "${section.file}" referenced in index.yaml does not exist`,
+          { site, file: 'index.yaml' },
+          section.line,
+        ),
+      )
+    }
+  }
+  const releasesMeta = tree.index.extra_sidebars?.releasesSidebar
+  if (releasesMeta) {
+    referencedFiles.add(releasesMeta.file)
+    if (!tree.extraSidebars.has(releasesMeta.file) && !allYamlSet.has(releasesMeta.file)) {
+      errors.push(
+        tocError(
+          'TOC_INDEX_FILE_MISMATCH',
+          `Extra sidebar file "${releasesMeta.file}" referenced in index.yaml does not exist`,
+          { site, file: 'index.yaml' },
+          releasesMeta.line,
+        ),
+      )
+    }
+  }
+  for (const yamlFile of tree.allYamlFiles) {
+    if (yamlFile === 'index.yaml') continue
+    if (!referencedFiles.has(yamlFile)) {
+      errors.push(
+        tocError(
+          'TOC_INDEX_FILE_MISMATCH',
+          `Unreferenced YAML file "${yamlFile}" is not listed in index.yaml`,
+          { site, file: yamlFile },
+          1,
+        ),
+      )
+    }
+  }
+
+  // Track mounted pages, hidden target mounts, and duplicate slug occupancy
+  const mountedPages = new Set<string>()
+  const hiddenByTargetPage = new Set<string>()
+  const liveByTargetPage = new Set<string>()
+  const slotsByTargetPage = new Map<string, MountSlotRecord[]>()
+  const linkChecks: Array<{
+    file: string
+    line?: number
+    link: string
+    label: string
+    targets: readonly TocTarget[]
+  }> = []
+
+  const registerPageMount = (params: {
+    pageId: string
+    file: string
+    line?: number
+    ownTargets: readonly TocTarget[] | undefined
+    parentExplicitTargets: readonly TocTarget[] | undefined
+    channel: TocChannel
+    hidden: boolean
+  }): void => {
+    const { pageId, file, line, ownTargets, parentExplicitTargets, channel, hidden } = params
+    mountedPages.add(pageId)
+
+    const pageMeta = inventory.pages.get(pageId)
+    if (!pageMeta) {
+      errors.push(
+        tocError(
+          'TOC_PAGE_NOT_FOUND',
+          `Page "${pageId}" does not exist in ${site} source inventory`,
+          { site, file, page: pageId },
+          line,
+        ),
+      )
+      return
+    }
+
+    if (pageMeta.ambiguousOwners && pageMeta.ambiguousOwners.length > 1) {
+      errors.push(
+        tocError(
+          'TOC_PAGE_AMBIGUOUS_OWNER',
+          `Page "${pageId}" exists in multiple source trees (${pageMeta.ambiguousOwners.join(', ')})`,
+          { site, file, page: pageId },
+          line,
+        ),
+      )
+    }
+
+    const pageTargets = resolvePagePublishTargets(pageMeta) ?? []
+
+    // Target narrowing check (TOC_TARGET_EXCEEDS_PAGE)
+    const explicitScope = ownTargets ?? parentExplicitTargets
+    if (ownTargets !== undefined && parentExplicitTargets !== undefined) {
+      const outsideParent = ownTargets.filter(target => !parentExplicitTargets.includes(target))
+      if (outsideParent.length > 0) {
+        errors.push(
+          tocError(
+            'TOC_TARGET_EXCEEDS_PAGE',
+            `Node targets [${ownTargets.join(', ')}] for page "${pageId}" exceed enclosing group targets [${parentExplicitTargets.join(', ')}]`,
+            { site, file, page: pageId },
+            line,
+          ),
+        )
+      }
+    }
+    if (explicitScope !== undefined) {
+      const exceeded = explicitScope.filter(target => !pageTargets.includes(target))
+      if (exceeded.length > 0) {
+        const declaredManuals = pageMeta.publish.map(p => p.manual).join(', ') || 'none'
+        errors.push(
+          tocError(
+            'TOC_TARGET_EXCEEDS_PAGE',
+            `Targets [${exceeded.join(', ')}] for page "${pageId}" exceed page.yaml publish targets (${declaredManuals})`,
+            { site, file, page: pageId },
+            line,
+          ),
+        )
+      }
+    }
+
+    const constrained = intersectTargets(parentExplicitTargets, ownTargets)
+    const effectiveTargets = constrained !== undefined
+      ? constrained.filter(target => pageTargets.includes(target))
+      : pageTargets
+
+    // RETIRE_IN_NEXT_WITH_NEXT_CHANNEL
+    if (!hidden && channel === 'retire-in-next' && pageMeta.hasNextChannel) {
+      errors.push(
+        tocError(
+          'RETIRE_IN_NEXT_WITH_NEXT_CHANNEL',
+          `Page "${pageId}" has effective channel "retire-in-next" but contains block-level <NextChannel> tags or channel code directives`,
+          { site, file, page: pageId },
+          line,
+        ),
+      )
+    }
+
+    // Duplicate slug / duplicate ownership check per (target, pageId)
+    for (const target of effectiveTargets) {
+      const slotKey = `${target}:${pageId}`
+      if (hidden) hiddenByTargetPage.add(slotKey)
+      else liveByTargetPage.add(slotKey)
+
+      const existing = slotsByTargetPage.get(slotKey) ?? []
+      const candidate: MountSlotRecord = { pageId, target, channel, hidden, file, line }
+      let hasConflict = false
+      for (const prior of existing) {
+        if (prior.hidden || candidate.hidden) {
+          hasConflict = true
+          break
+        }
+        const priorViews = viewsForChannel(prior.channel)
+        const candViews = viewsForChannel(candidate.channel)
+        if (priorViews.some(view => candViews.includes(view))) {
+          hasConflict = true
+          break
+        }
+      }
+      if (hasConflict) {
+        const prior = existing[0]
+        const manual = targetToManual(target)
+        errors.push(
+          tocError(
+            'TOC_DUPLICATE_SLUG',
+            `Duplicate page ownership/slug "${pageId}" for target "${target}" (${manual}) under overlapping channel "${channel}" (previously declared in ${prior.file}${prior.line ? `:${prior.line}` : ''})`,
+            { site, file, page: pageId },
+            line,
+          ),
+        )
+      }
+      existing.push(candidate)
+      slotsByTargetPage.set(slotKey, existing)
+    }
+  }
+
+  const walkNodes = (
+    nodes: readonly TocNode[],
+    file: string,
+    parentPath: string,
+    parentExplicitTargets: readonly TocTarget[] | undefined,
+    parentChannel: TocChannel,
+  ): void => {
+    for (const node of nodes) {
+      if (node.kind === 'page') {
+        registerPageMount({
+          pageId: node.page,
+          file,
+          line: node.line,
+          ownTargets: node.targets,
+          parentExplicitTargets,
+          channel: node.channel ?? parentChannel,
+          hidden: node.status === 'hidden',
+        })
+        continue
+      }
+
+      if (node.kind === 'group') {
+        const groupKey = deriveGroupKey(parentPath, node.group, node.key)
+        const groupPath = keyToCategoryPath(groupKey)
+        const nextExplicitTargets = intersectTargets(parentExplicitTargets, node.targets)
+        const channel = node.channel ?? parentChannel
+        if (node.index) {
+          registerPageMount({
+            pageId: node.index,
+            file,
+            line: node.line,
+            ownTargets: undefined,
+            parentExplicitTargets: nextExplicitTargets,
+            channel,
+            hidden: false,
+          })
+        }
+        walkNodes(node.pages, file, groupPath, nextExplicitTargets, channel)
+        continue
+      }
+
+      // link node
+      const linkTargets = intersectTargets(parentExplicitTargets, node.targets) ?? TOC_TARGETS
+      linkChecks.push({
+        file,
+        line: node.line,
+        link: node.link,
+        label: node.label,
+        targets: linkTargets,
+      })
+    }
+  }
+
+  for (const section of tree.index.sections) {
+    const sectionDoc = tree.sections.get(section.file)
+    if (!sectionDoc) continue
+    const sectionKey = deriveSectionKey(section)
+    const sectionPath = keyToCategoryPath(sectionKey)
+    if (section.index) {
+      registerPageMount({
+        pageId: section.index,
+        file: 'index.yaml',
+        line: section.line,
+        ownTargets: undefined,
+        parentExplicitTargets: section.targets,
+        channel: 'current',
+        hidden: false,
+      })
+    }
+    walkNodes(sectionDoc.pages, section.file, sectionPath, section.targets, 'current')
+  }
+
+  if (releasesMeta) {
+    const releasesDoc = tree.extraSidebars.get(releasesMeta.file)
+    if (releasesDoc) {
+      const basePath = keyToCategoryPath(releasesMeta.key ?? 'category:tutorials/get-started/release-notes')
+      walkNodes(
+        releasesDoc.pages,
+        releasesMeta.file,
+        basePath,
+        releasesMeta.targets ?? ['saas'],
+        'current',
+      )
+    }
+  }
+
+  // 2. TOC_LINK_TARGET_UNRESOLVED: resolve all in-site shortcut links & anchors
+  for (const check of linkChecks) {
+    const parsed = classifyTocLink(check.link)
+    if (parsed.kind !== 'shortcut') continue
+    const targetPageId = parsed.pageId
+    if (!targetPageId) {
+      errors.push(
+        tocError(
+          'TOC_LINK_TARGET_UNRESOLVED',
+          `Shortcut link "${check.link}" is missing a target page ID`,
+          { site, file: check.file },
+          check.line,
+        ),
+      )
+      continue
+    }
+
+    const pageMeta = inventory.pages.get(targetPageId)
+    for (const target of check.targets) {
+      const manual = targetToManual(target)
+      const route = `${routePrefixForTarget(target)}/${targetPageId}`
+      const slotKey = `${target}:${targetPageId}`
+
+      if (hiddenByTargetPage.has(slotKey) && !liveByTargetPage.has(slotKey)) {
+        errors.push(
+          tocError(
+            'TOC_LINK_TARGET_UNRESOLVED',
+            `Shortcut link "${check.link}" targets hidden page "${targetPageId}" for target "${target}" (${manual})`,
+            { site, file: check.file, page: targetPageId },
+            check.line,
+          ),
+        )
+        continue
+      }
+
+      const publishedInManual = Boolean(pageMeta?.publish.some(entry => entry.manual === manual))
+      const routeEntry = siteAnchors?.routes.get(route)
+      if (!publishedInManual && !routeEntry) {
+        errors.push(
+          tocError(
+            'TOC_LINK_TARGET_UNRESOLVED',
+            `Shortcut link "${check.link}" target page "${targetPageId}" does not exist for target "${target}" (${manual})`,
+            { site, file: check.file, page: targetPageId },
+            check.line,
+          ),
+        )
+        continue
+      }
+
+      if (parsed.anchor !== undefined) {
+        const anchors = pageMeta?.anchorsByManual?.get(manual) ?? routeEntry?.anchors
+        if (anchors !== undefined && anchors !== null && !anchors.has(parsed.anchor)) {
+          errors.push(
+            tocError(
+              'TOC_LINK_TARGET_UNRESOLVED',
+              `Shortcut link "${check.link}" anchor "#${parsed.anchor}" does not exist in page "${targetPageId}" for target "${target}" (${manual})`,
+              { site, file: check.file, page: targetPageId },
+              check.line,
+            ),
+          )
+        }
+      }
+    }
+  }
+
+  // 3. TOC_ORPHAN_PAGE: Git-authored pages must be mounted in toc/ unless `unlisted: true`
+  if (checkOrphans) {
+    const sortedPageIds = [...inventory.pages.keys()].sort((a, b) => a.localeCompare(b, 'en'))
+    for (const pageId of sortedPageIds) {
+      const pageMeta = inventory.pages.get(pageId)!
+      if (pageMeta.owner === 'dev-fallback') continue
+      if (pageMeta.unlisted) continue
+      if (!mountedPages.has(pageId)) {
+        errors.push(
+          tocError(
+            'TOC_ORPHAN_PAGE',
+            `Source page "${pageId}" (${pageMeta.owner}) is not mounted in toc/${site}/guides/ and is not marked unlisted: true`,
+            { site, file: 'index.yaml', page: pageId },
+            1,
+          ),
+        )
+      }
+    }
+  }
+
+  // 4. Non-blocking cross-locale EN <-> ZH diff report
+  if (peerTree) {
+    const peerMounted = collectTreeMountedPages(peerTree)
+    const missingInPeer = [...mountedPages].filter(id => !peerMounted.has(id)).sort((a, b) => a.localeCompare(b, 'en'))
+    const extraInPeer = [...peerMounted].filter(id => !mountedPages.has(id)).sort((a, b) => a.localeCompare(b, 'en'))
+    if (missingInPeer.length > 0) {
+      warnings.push(
+        tocWarning(
+          'TOC_CROSS_LOCALE_DIFF',
+          `${missingInPeer.length} page(s) mounted in ${site} TOC are absent from ${peerTree.site} TOC: ${missingInPeer.slice(0, 10).join(', ')}${missingInPeer.length > 10 ? ` (+${missingInPeer.length - 10} more)` : ''}`,
+          { site, file: 'index.yaml' },
+        ),
+      )
+    }
+    if (extraInPeer.length > 0) {
+      warnings.push(
+        tocWarning(
+          'TOC_CROSS_LOCALE_DIFF',
+          `${extraInPeer.length} page(s) mounted in ${peerTree.site} TOC are absent from ${site} TOC: ${extraInPeer.slice(0, 10).join(', ')}${extraInPeer.length > 10 ? ` (+${extraInPeer.length - 10} more)` : ''}`,
+          { site, file: 'index.yaml' },
+        ),
+      )
+    }
+  }
+
+  // 5. Non-blocking ja-JP sidebar label coverage warning (for EN)
+  if (site === 'en' && jaLabels) {
+    const compiled = compileToc({ tree, inventory })
+    const coverage = checkJaSidebarLabelCoverage(
+      {
+        guidesSidebar: compiled.guidesSidebar,
+        guidesByocSidebar: compiled.guidesByocSidebar,
+        releasesSidebar: compiled.releasesSidebar,
+      },
+      jaLabels,
+    )
+    const seenKeys = new Set<string>()
+    for (const gap of coverage.missing) {
+      if (seenKeys.has(gap.key)) continue
+      seenKeys.add(gap.key)
+      warnings.push(
+        tocWarning(
+          'TOC_JA_LABEL_MISSING',
+          `Missing ja-JP sidebar label for ${gap.type} key "${gap.key}" (English: "${gap.englishLabel}") in config/translation/ja-JP-sidebar-labels.json`,
+          { site: 'en', key: gap.key },
+        ),
+      )
+    }
+  }
+
+  return {
+    ok: errors.length === 0,
+    errors,
+    warnings,
+    mountedPages: [...mountedPages].sort((a, b) => a.localeCompare(b, 'en')),
+  }
+}

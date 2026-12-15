@@ -255,3 +255,13 @@ test('localizedDocs changes match exclusively localizedDocs without triggering s
     unclassifiedPaths: [],
   });
 })
+
+test('toc changes match exclusively toc without triggering shared-docs heavy suite', () => {
+  for (const file of ['packages/docs-tooling/src/toc/core/validate.ts', 'toc/en/guides/index.yaml']) {
+    assert.deepEqual(evaluateChangedPaths([file], filters), {
+      checks: ['build:en', 'build:zh-CN'],
+      matchedRules: ['toc'],
+      unclassifiedPaths: [],
+    }, file);
+  }
+})
