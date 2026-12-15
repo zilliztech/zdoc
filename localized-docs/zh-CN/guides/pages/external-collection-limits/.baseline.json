@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "external-collection-limits",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "external-collection-limits",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/external-collection-limits.json",
+    "file_sha256": "8eac282832f145ee10ff5ef6718285f946d30cc1f63219b6f22a5d5bef810005",
+    "channels": {
+      "current_sha256": "8a1b35a3847eb9a1feb410bdff5c3f76352495169a31711f9e9b308c2fb59b2d",
+      "next_sha256": "d54cdcf75ced1b2d653a5d7b9bd17980e41bc1d976cbaf3ae0405cba216a7454"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "83788952aec46c955e526a164c395923f0dd162d803737e10fba1ccb87bd52dd",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:08.412Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "512942d54de3e01e8423ff63578fe26fb7f0b70bab5000a5efd7387dd2885cca",
+      "zh_sha256": "07b121f58ca96c733f11b1e1ec8c1654b54880b8ae748bc953a3f708df94f30d",
+      "code_blocks": []
+    }
+  ]
+}

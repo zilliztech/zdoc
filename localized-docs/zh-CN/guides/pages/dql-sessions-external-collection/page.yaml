@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: dql-sessions-external-collection
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/development/search-and-query/dql-sessions-external-collection
+  - manual: guides-byoc
+    path: tutorials/development/search-and-query/dql-sessions-external-collection

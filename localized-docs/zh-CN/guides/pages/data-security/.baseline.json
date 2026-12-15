@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "page_id": "data-security",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "data-security",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/architecture/data-security.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/data-security.json",
+    "file_sha256": "ff1f287b5d85213963a66465929a97651f2ecfb4ea604de4667922da25b0a4e4",
+    "channels": {
+      "current_sha256": "aa3359434146004af14149fcad8a0d8cb4e3a678ba163c3446b0caaa1c18ca4d",
+      "next_sha256": "aa3359434146004af14149fcad8a0d8cb4e3a678ba163c3446b0caaa1c18ca4d"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "3f05fd7377870d19d4dac1498350b6db4390e6489a49001ecfbe4b47cbdf8ff9",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:02.776Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "735353e2fd49f5ffcd85415b6099f39a8a2ffb803d5f4824fd4578a5232f9f39",
+      "zh_sha256": "d586ade434a78f5780b6cca267311b30cbe398ef4bd1bdcc93987e4641e37bfd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "account-and-privacy-protection",
+      "en_sha256": "dde887ef3560b7fe9a66de10bc04156be03383f870d21af505daa581df98c12c",
+      "zh_sha256": "9dc6f4c2e3f696735ef5338f9a313250bc19444efee2829dc735816bd87d1a89",
+      "code_blocks": []
+    },
+    {
+      "anchor": "vpc-isolation-in-byoc",
+      "en_sha256": "7700eb4387762249681906a5a5dd2d7db3e4a4cf449f21748415bf74834bc925",
+      "zh_sha256": "a0bc7f4f443f3970bb70ab91db8c271a1454ca5c79f8761bdac14521859c0d15",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-isolation-residency",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "d4a7f217d8517b4cc3c0194c4b0aa7351746aa91683100f4e89230f67b34c8b6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "authentication",
+      "en_sha256": "355a5ddadf3f1a047334924a26f07eab4c8e097de89ed53d95939cb0357c42a4",
+      "zh_sha256": "96e26f3b41f6b685be74a6ddebbf3a0a942241624af6ddb9e91ffd63f5a98bf4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "access-control",
+      "en_sha256": "81b637af553840a59a66d1f5bd7ea5f5075985b94286ef68a3916bec3be99319",
+      "zh_sha256": "c73f5a7feddd5cff07a90baed5c95f0039204c99a0d217b08b5a34e7f8eed8ae",
+      "code_blocks": []
+    },
+    {
+      "anchor": "secure-network-access",
+      "en_sha256": "66ad059c316533a24d57e445f5972566179eeb523766134d56593cc2dd26566c",
+      "zh_sha256": "fac5c5b76bbf14e0f683297433ddf9bb3e8ecd9488dd15287335c4b47449dc06",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-encryption",
+      "en_sha256": "54000b4fc4164438a89aaa37069edeaed726fe294b201a5d87c2a24fe702644a",
+      "zh_sha256": "4f7cf4332c7a50ff8ad4dff199562b7f81f7b8b36d6befed86a9e3ccad3f8288",
+      "code_blocks": []
+    },
+    {
+      "anchor": "in-transit",
+      "en_sha256": "393abe2ed8a971d8b0981a42f5ac2a6f511d89d99494476365af4ef34ef6155c",
+      "zh_sha256": "84ae40575234a21900174c1ab43a38d291c4b792108f7aa61714a4c9a6a553a6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "at-rest",
+      "en_sha256": "2681da269d41ba21072e86acb955499e6c9e7941c988ae9bb1cadbe09d1a3bb9",
+      "zh_sha256": "459b7dc5ba394f21c7b5e9c56c710a0c77c3e6108b6d12ccc155ce386e1857c6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "audit-logging-and-monitoring",
+      "en_sha256": "865535fc920699cb73f4cfad6453eebfd6453ead5936e651c5a071994bddd1bd",
+      "zh_sha256": "4283f31e8e9f03e442bf5ed0e8368205c7d96161361e66e0ef985c9dd65ebd32",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-integrity-and-backup",
+      "en_sha256": "f5d0c02861d7b01970b75d85d942705018d54c2075e6cffd318f1aec64fce3bf",
+      "zh_sha256": "ed78e92655f38481973c493104cfb3b31682239bd50457c4cd139370b734f977",
+      "code_blocks": []
+    },
+    {
+      "anchor": "certificates-and-tls",
+      "en_sha256": "321250e745ca7748b4eec1db04be6964f88de70c93926268dca61570efdfacc5",
+      "zh_sha256": "9b8108d6536b9623a55dbb981221ed7d180c644c81059b0c95d9745efce136eb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "summary",
+      "en_sha256": "96597c5f5782c404d5ba94d617f923aad4fb345e0397fb2da4a01c92f848030c",
+      "zh_sha256": "a17bca2d47887e78bfeb180a833952ae973cfce3344721cf0fed0d74909e5b8c",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "page_id": "batch-jobs",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "batch-jobs",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/batch-jobs/batch-jobs.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/batch-jobs.json",
+    "file_sha256": "b34a24a2883e4c4ea9e2db21e20e06a9529b5c5ba345d571d4a4ff2ac1426cef",
+    "channels": {
+      "current_sha256": "1b69e7771b49d2c403cb706764e4fa58336273fde630cd7b90bbe0be3646e6b0",
+      "next_sha256": "1b69e7771b49d2c403cb706764e4fa58336273fde630cd7b90bbe0be3646e6b0"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "bbfcd6ea7ad7e892319eea186bdb0aa48edaffb41f15218f5332c57a5a1aa216",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:24:22.374Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a0c2be0a6d5423355d31914bd4abc72778d41af48cd2beb036fb980f8720e644",
+      "zh_sha256": "5d2e6f0470a802720a702d2c6384685fc5bed4e02805f5b8cbd360e05845faa4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "problems-you-may-encounter",
+      "en_sha256": "0ef3988ba58006fd1a4d487bedb39fdf5a76d76a77ad3617d6065f6b52f507c2",
+      "zh_sha256": "18b309b41af54a9157d21c6f26c10fb4829a380acfac2a9beddc96853c7a0a6b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "duplicate-vector-embeddings",
+      "en_sha256": "7215f27140875dd115a062e6ce2da0f40fc493ddc65463ffda5f549caaaa5392",
+      "zh_sha256": "25f0ed708bc86bb497b18b9a9a88b0606dd6731f8b4231ba64c1e9a1edcfc902",
+      "code_blocks": []
+    },
+    {
+      "anchor": "unclear-embedding-distributions",
+      "en_sha256": "bb5c1c7c005856316c6e2b925bff91ce86b7ab7631fc0b639a17e41b986aea0c",
+      "zh_sha256": "e1ee8aeaff293881567f31079fab9e7b06246fd85cde2c914f5361a0a5f53802",
+      "code_blocks": []
+    },
+    {
+      "anchor": "hidden-anomalies-in-embedding-data",
+      "en_sha256": "8aa44445b7e6581f23cc6d2b07957a45833af636d38a4f392e5dfce81a19d935",
+      "zh_sha256": "582aa37831eb386ddab49c3fad106138522e8c11d2285447425e75b7d2231786",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-a-job-type",
+      "en_sha256": "da739e9d61111524848768289693c784bb9cac8e4188789951476d435fc16e05",
+      "zh_sha256": "ed17a0877f64ad03b54bf4321df70f2c2f5f5a4176206787a0711f3eab7a3a8e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-batch-jobs-work",
+      "en_sha256": "3347c0585f01ca808e116733cab459e5a862a0fca03ca09625ed0de111395d2c",
+      "zh_sha256": "48e4dc19e8e627da0ec8022935e40f2007c9ccb693530483d85f5330eb92af61",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "f984f25c74390aa184c63d624ede2f39fc4a89c3c181a299e6b11a634fc38b61",
+      "zh_sha256": "923d594cc7b9fda0e37b78e270cfe2351556490b0aed38c7d6e436fb1740044d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "external-volume",
+      "en_sha256": "f4dc5f73ff84cf64f292de7e7a38ca137a4f8e74a5485d6fe0948a9f00fc10f9",
+      "zh_sha256": "21c3671ae3520b01fe18b58dbbdcc4683cd855d61ab0c8d397c311ae0e5eeb87",
+      "code_blocks": []
+    },
+    {
+      "anchor": "volume",
+      "en_sha256": "cadd365f3150214d047b9c449d49ae0ec6f6d106c70374058e95bbccbff887ac",
+      "zh_sha256": "5a9ed11b68c77cc320571436aba0f23fd738e257ec7bd982a34ab315c270a208",
+      "code_blocks": [
+        {
+          "lang": "json",
+          "customized_for_zh": true,
+          "en_sha256": "1144ffb4103eaefd1febd15e1ca53a1df74e178977bcefa06e99c8c4207554ed"
+        }
+      ]
+    },
+    {
+      "anchor": "volume-1",
+      "en_sha256": "17c90d5ce8759214743ece1f811d85aba3aa89134d348d28ee637f5dffe0ab8a",
+      "zh_sha256": "26d562416fa16c5a41a99a6f7f605ad8c80dd8acb138a4848c21793a1a85f3fd",
+      "code_blocks": [
+        {
+          "lang": "json",
+          "customized_for_zh": true,
+          "en_sha256": "c153556a6354aec02f5330232e9fa27d011bf77d9e251ea17d92a5e08305e18d"
+        }
+      ]
+    },
+    {
+      "anchor": "submit-and-run-a-batch-job",
+      "en_sha256": "b938846b97c2f04e421a334d3bf6189079104700d8ac1c9f63e729c16128cde9",
+      "zh_sha256": "266973293ecbf87dc165f8783505345a9de7149a0f5f20e9f24ba62782f75916",
+      "code_blocks": [
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "d80301d5951ff5d7be0b1ca8e0403561cb3b3f6b19d28cf08c1d804c29fce394"
+        }
+      ]
+    },
+    {
+      "anchor": "idempotent-submission",
+      "en_sha256": "3c784ec854bf02f64e16e50d224bcbf048fe1aa78321ef3cb20224c1adf54c9b",
+      "zh_sha256": "a4302c784bcc9f0f2aafa2863c7343831bdd16bd4dcdea33fa97224fd19adf7e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "request-payload",
+      "en_sha256": "a5191790c1b11e5301c2e19ecbcedf6bf143dc28b3e72db01f5ea518b97f521b",
+      "zh_sha256": "6e86b99d5ea9d1195444c0f30bcf3feb5a7381e64a1a9c65582202243b6f5a8a",
+      "code_blocks": [
+        {
+          "lang": "json",
+          "customized_for_zh": true,
+          "en_sha256": "af86f6ce1c774dd35c67faa894ecd7df8de57658d5c2ae818d75fd615410b703"
+        }
+      ]
+    },
+    {
+      "anchor": "submission-response",
+      "en_sha256": "48b4425f4b7042a7f827f07d00a31a099662f554497cb3f94defd13b6193c4e9",
+      "zh_sha256": "8ffcb3660d80bf801f2fa39141a250d95b17c1b99b71c3e6cb31bbf5dcb91750",
+      "code_blocks": [
+        {
+          "lang": "json",
+          "customized_for_zh": true,
+          "en_sha256": "32322a81bf479e24876ca5fa67270d66d196efda269269bb08ab3011350eb18f"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": false,
+          "en_sha256": "54bfcd9a7c37dec1fb2dba1085682a092d48c4a434787f60d2cf165cb53669e6"
+        }
+      ]
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "cb9f187254f9510402133da1d951d0a9d74b7ac7e1abe5e376fda5d0be0f857f",
+      "zh_sha256": "cfee128f7f00d8bb056d9ca6615afe6946cb927fca71e617ca0cc994bcb62554",
+      "code_blocks": []
+    }
+  ]
+}

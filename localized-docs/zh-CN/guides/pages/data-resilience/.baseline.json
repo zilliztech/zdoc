@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "page_id": "data-resilience",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "data-resilience",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/architecture/data-resilience.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/data-resilience.json",
+    "file_sha256": "de04829955432353f566dc31142990e0d5f42457637ff0dc01a3d6457ff463ff",
+    "channels": {
+      "current_sha256": "3906a2d88903aaf1c6c89cc22d120a3b23340204d1ef172c2e0b020278044147",
+      "next_sha256": "3906a2d88903aaf1c6c89cc22d120a3b23340204d1ef172c2e0b020278044147"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "aa79afec8a0dc9fa0192743eb2928800e8241e270847bb0d00758b36b37137db",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:02.843Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a7c35bf06a2e543f72dcc91ba66080f4c0c7e596217d1dac8ce003f9fafa3100",
+      "zh_sha256": "c8784f8aaceb30ab6574830bbdf7be20160eeb6549e7395e3de458f990d403eb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "core-capabilities",
+      "en_sha256": "6e9064bc068c226ce08f43e1a3ad263c94e86b8ab76b94c79318d74e544505f0",
+      "zh_sha256": "b9209cfa8cb396b7f3524c2c86efc60a84ca1fa1daa5200228c786c008cf6da6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "key-concepts",
+      "en_sha256": "c2e6433e1146e6a6367a5621a846c092ea00935b52ab03bad098461b7c35a91b",
+      "zh_sha256": "28e6a43851fc0cf9893613fc3ba34a88ff75b98c7e9b8c24748c5723be3ac4f4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "core-metrics",
+      "en_sha256": "3326aa4ee82a352f08b5ac054d6f7dab2d7062d8af8b92b3e91b835d1cd13d9c",
+      "zh_sha256": "773ea6ae63642d864b9df1746ec1bd603968535786466117b7beac46eb4e8b15",
+      "code_blocks": []
+    },
+    {
+      "anchor": "fault-tolerance-scope",
+      "en_sha256": "efb4afe3ad8183bdc780773db04953ba2c2973349095c86b8f95e797e7251d71",
+      "zh_sha256": "1e385a4bf057c2310fe54e107db6f1c355fcf31d8d8a0fb3ff1ccfdc914cfe35",
+      "code_blocks": []
+    },
+    {
+      "anchor": "resilience-architecture-tiers",
+      "en_sha256": "3d69139eb17bb918b9f4ba2dbef2d935a88ce118bdeba54aec4f2a825a487501",
+      "zh_sha256": "31a7243192d6fd3a78caa4fba7d457f3a1fc50241ebeb29fe71907c752a1d3df",
+      "code_blocks": []
+    },
+    {
+      "anchor": "high-availability-ha-tiers",
+      "en_sha256": "2966834441bfc7e10777169ef7db75448fa5b13aee7ad76303094cadda75a117",
+      "zh_sha256": "3dec5593c0394e34d20519bd22b6480a925b906c1fc1b6c6cbf550de15c57621",
+      "code_blocks": []
+    },
+    {
+      "anchor": "disaster-recovery-dr-tiers",
+      "en_sha256": "be2c6a9974813992c07ba4831cc0ba87fdc3cdb5e9b53f5bfd286e841f9ad59c",
+      "zh_sha256": "771b28123daad170b6a4bddcfa8fd1812130ab945a3a2b870f7e312a9cc2256e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "quick-selection-guide",
+      "en_sha256": "6058db37271dabb2ef642255eef914c65e7e06c167ca5249d3a40996fce344cf",
+      "zh_sha256": "089b23bf8f2accff930d7e4d51bd4edfabf0e26421cb0ae11315c95b36f2d673",
+      "code_blocks": []
+    },
+    {
+      "anchor": "business-tiering-resilience-recommendations",
+      "en_sha256": "766dd3520e47e289bf2b3860e802570e27059a2db748e4557ed382ebd5b9bd20",
+      "zh_sha256": "e1ec04f3323696299c014c710ad1fef954a6e2a7fe8899d9f057c71b996963d2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tier-1-mission-critical-workloads",
+      "en_sha256": "c6e95f7cdf1b9221eadcd4b4ac870c316402726a8a5d41d1b655ca7bb5a0b5df",
+      "zh_sha256": "bfd8c4439f0b8777f344a550915132604d2444cd47c95da14fcca2a06d37a31c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tier-2-important-business-systems",
+      "en_sha256": "e093d54553a8161f884e1f0f3b51a0974257593533782d2e63da45f1add88b94",
+      "zh_sha256": "1a2a551ae67d0c989b6db2bb8eb4a705f635e00d35a198cbad01b7f248b70187",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tier-3-general-applications",
+      "en_sha256": "359bd638eab2b89c26284ef359034cd6c3a70492bf323f46b506fbb944ddb016",
+      "zh_sha256": "013a2225b10576b74d457ae7a780f9bd8be126c41161c89d5ef5e55249a41100",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tier-4-non-critical-workloads",
+      "en_sha256": "c6d92285bf603cf0c8ffb5881edbe5257d5e848b17c3cf4c43d527559ebd0b0f",
+      "zh_sha256": "5cc8964f1efebd81504cbb86304a0eba511ca9fd49ba2f803d9729f659d6847e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cost-optimization-decision-matrix",
+      "en_sha256": "57c1e1b2503661bb557408bc854da790de34c08007285191adbb52329b6782f5",
+      "zh_sha256": "924107ea6edc6cbad2cde6b8a6b7ab2ed6bd0b4ffeec2bbf30e4c6ceb4f63fc9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "freqently-asked-questions",
+      "en_sha256": "3e27bd6782ad513d51aa0bcb07877a9c2973bc050fbfdba0fdf5b9838d5b20da",
+      "zh_sha256": "b531eb1f28314bb5ed40f22631c20ffdd2809219675e76022648780cdf5669aa",
+      "code_blocks": []
+    }
+  ]
+}

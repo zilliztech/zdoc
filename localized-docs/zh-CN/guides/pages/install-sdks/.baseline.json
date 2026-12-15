@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "page_id": "install-sdks",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "install-sdks",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/client-libraries/install-sdks.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/install-sdks.json",
+    "file_sha256": "b8a9a6d6752cbaf50fa032220e0b4b5213aaa8c91926dedb1ed5f3e00c6f3470",
+    "channels": {
+      "current_sha256": "520c98205550154505295f4ac802ddfd1d7a92c173cd5fe9338fa5cc3c182158",
+      "next_sha256": "520c98205550154505295f4ac802ddfd1d7a92c173cd5fe9338fa5cc3c182158"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "9089763d0e638306200f8a15e0c3d4d9a3b9e332d8d38ce5564372530b4caba9",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:03.420Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "9e365c6799671c81517bfe7b908c7ad6de868e1cbc3e172fd167c01f933bbf98",
+      "zh_sha256": "ec4f5145bee430026e27f750df61b913bb8dff027b0f765f62e85d764f7bea8f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "sdk-compatibility",
+      "en_sha256": "d1bf00c1ac78711322f50f1e749a5aa53d874b29bcfe817e7bc99cbecd9a78ba",
+      "zh_sha256": "1e8652541570bf356b358c19f8d32c5b0ac6b33d918f0acdbe6921688d51051b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "install-pymilvus-python-sdk",
+      "en_sha256": "69d9c3e8ecdb15ea800adf86034bb3152656444474fbd512838eebe8f641184f",
+      "zh_sha256": "b2b22234455e213d4205b1635eb769ad944645be92867a0ef8370554beba7a3e",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "04692def79edee3bcee9f17de0861696421c4308661e052b62a73fb773452ea1"
+        }
+      ]
+    },
+    {
+      "anchor": "install-nodejs-sdk",
+      "en_sha256": "b73e974bcb5c0368de504dfb900f1b1b64ef87f7268e7cab4e5877a2f12975a5",
+      "zh_sha256": "20a95cfa052a3e5c4d7cd91e3c994451dd8748d27bf9609908b7e35acb1665dd",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "ced8d4492d68c8a362192ce891826b4657d4f0944da22eeba3d16ffee8f21162"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "a3f1788fa30449b9b4bb0849e92ade10e0610631ca989d72f426d0d134d001d3"
+        }
+      ]
+    },
+    {
+      "anchor": "install-java-sdk",
+      "en_sha256": "2fa8a6348f3a09044e604252f91e28476c4b23be0d05170949e7ab904e1574e3",
+      "zh_sha256": "8d03e991c00fc96791f5e450b73260bc63bc2925fcfaf268c2e4e9cb403c880e",
+      "code_blocks": [
+        {
+          "lang": "xml",
+          "customized_for_zh": false,
+          "en_sha256": "6dbc00895fb4be75c9f1d50af22addb6a8507949ff70ff102aaf63ba99935ff0"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "4a09090adebd302024165975a881cc72e480c862dafb32052d7a1a86d6e04726"
+        }
+      ]
+    },
+    {
+      "anchor": "install-go-sdk",
+      "en_sha256": "d2249e6ded8607521a40c76f8cfe990368f7c7184d0bfa7c1c9c9d5b695b2398",
+      "zh_sha256": "61ccb140678837600c60ce61863aed90a389869fb64de9f423a99223299859a4",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "3bea612b68343b9b8cfbb132fa6d29b8ca36a6a2861690e5f826a6b37f918c9f"
+        }
+      ]
+    },
+    {
+      "anchor": "install-cpp-sdk",
+      "en_sha256": "d9bf855ec6673ac89c6f253389052ab8899da6c01faa608cdbd0a427cb4059dc",
+      "zh_sha256": "2c4eadbc8591552e7a77d142acaa532994bfa67c44b752e90a3d183198047a14",
+      "code_blocks": [
+        {
+          "lang": "shell",
+          "customized_for_zh": true,
+          "en_sha256": "ba50b34ed20e24d309268e22f3257824be8ed88fec99b6d9a15fe6f48e1f06f7"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": true,
+          "en_sha256": "ea01af1fdf15e2fe1ed43b1dd6e29c2405b3e46abdb0b8987f724be94f11a71b"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": true,
+          "en_sha256": "bd36319364dc57d89a6e14fbfb68cbe8dd7689ebce4493e0d4d84673caf07ff3"
+        }
+      ]
+    },
+    {
+      "anchor": "install-rust-sdk",
+      "en_sha256": "49fd8d1df4e77965c0761d6d885cc3c4c432d4e091ea5ee15ee7861cda9193ee",
+      "zh_sha256": "323a07d24a69c43a0ddfc7bb812143673489ed44398ad1bdd9ac064bee2a3c99",
+      "code_blocks": [
+        {
+          "lang": "shell",
+          "customized_for_zh": true,
+          "en_sha256": "f2ef0fb1579de47998329a8ddbcede43dc6fdc1bbfaa7f5557e1acc32890145e"
+        }
+      ]
+    }
+  ]
+}

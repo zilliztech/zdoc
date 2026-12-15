@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "backfill-and-schema-iteration",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "backfill-and-schema-iteration",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/backfill-and-schema-iteration.json",
+    "file_sha256": "70858a398834c8619b64684b52e44496a543c204728e98c7bfa41b003443bb52",
+    "channels": {
+      "current_sha256": "7122d41af19311a99f264e09f74bcd4fe52386995476e983673e0745dac1fdc8",
+      "next_sha256": "7122d41af19311a99f264e09f74bcd4fe52386995476e983673e0745dac1fdc8"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "6982464d2b23b43eb6cdc90d0a9195f8451d18778a5b94897ec2f44b2bf236fd",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:12.721Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "3ab912db64cded084e1fb0c440b410021ee39e36aa0ea697ce6908c047d49074",
+      "zh_sha256": "6dd52bff26c58c78be82c0c02dae012b61e5187ac93a2323b47e77fe4b271251",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prompt",
+      "en_sha256": "942834ffb3bb6d6658d636ec4934e3cec0b919356c910f6a5b8ce8e3806deed5",
+      "zh_sha256": "033780ae919375c3b5acaaaa0939dc6738435be863c4c81d8fae7a6306fb4e55",
+      "code_blocks": [
+        {
+          "lang": "sql",
+          "customized_for_zh": true,
+          "en_sha256": "5eceb7a840bf0b184904478edfee91334c659bf8e614056a5f39550f92dc112d"
+        }
+      ]
+    }
+  ]
+}

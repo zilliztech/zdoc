@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-cluster-connection-prompts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-cluster-connection-prompts",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-cluster-connection-prompts.json",
+    "file_sha256": "a7a5e6160222c6177fa0ff6a8fe58e41c681abd835dd4fbfd3776833e7a4219b",
+    "channels": {
+      "current_sha256": "31585acf09b8735cb1aba75d7ec026a8ef93d545dbda0a530abbbaecb3e77658",
+      "next_sha256": "31585acf09b8735cb1aba75d7ec026a8ef93d545dbda0a530abbbaecb3e77658"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "fb70ff371e7ab1e67e6e2351d86725035913168f045f6c2e4a126e5522c4c9d8",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:11.813Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "35dad5f48905c6a64a47f8aab6ecfd3ac380b3a89406223d36984194e2642dc1",
+      "zh_sha256": "eaa21976c583ed225aec5e505ec973eb5b59f0f7de777ee56cf8ed3084261c04",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prompt",
+      "en_sha256": "c7440b927152dd2af44037fd969fea65bf2bf8e336eb1f9cfc081a92ca14be94",
+      "zh_sha256": "612354b44edae60edc7200b5a097b0db5162bc8352bf95eb1d87972a0f6a05ea",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "4ff02a09248aabb60b18ffea9a4fb5953883983cf75f7f9cc0a5f8c530a12ebe"
+        }
+      ]
+    }
+  ]
+}

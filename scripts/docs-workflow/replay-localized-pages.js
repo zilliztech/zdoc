@@ -652,7 +652,11 @@ async function runAllReplayScenarios({ evidenceRoot = null } = {}) {
 
     // Scenario 8: Strict write-boundary isolation (checkpoint + hostile page_url rejection)
     assertStrictWriteBoundaryIsolation(fx, fx.devCommit, initialDevSha)
-    for (const forbiddenUrl of ['tutorials/tools/evil-tool', 'home', 'tutorials/home', 'index']) {
+    assert.equal(
+      localizedRouting.resolveLocalizedGuidesOutputPath('tutorials/tools/cli'),
+      'content/zh-CN/guides/tutorials/tools/cli.md',
+    )
+    for (const forbiddenUrl of ['home', 'tutorials/home', 'index']) {
       assert.throws(
         () => localizedRouting.resolveLocalizedGuidesOutputPath(forbiddenUrl),
         { code: 'OWNERSHIP_PATH_MISMATCH' },

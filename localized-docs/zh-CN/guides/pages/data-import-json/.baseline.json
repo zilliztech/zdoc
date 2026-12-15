@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "page_id": "data-import-json",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "data-import-json",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/data-import/data-import-format-options/data-import-json.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/data-import-json.json",
+    "file_sha256": "3e6ac3440565d7261bf8551782709ef2928d0870f60ed6b0314064f0f50cadc6",
+    "channels": {
+      "current_sha256": "3bcbdf8fc0d3e6571b22841a2043d1005561a3c31cb0323569873b7a4b5f00ae",
+      "next_sha256": "3bcbdf8fc0d3e6571b22841a2043d1005561a3c31cb0323569873b7a4b5f00ae"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "de5e9a6894bde348ddfa86382b44f4368a0cfa8d91bfd42a55bb45b67010175d",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:09.927Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "93137b4dff9d98a53744443436d7e87339319a9b49f4dcfdd939e058383c999f",
+      "zh_sha256": "bded8dd678dcbb61728128586ab1a31a030d83f62e776d1a67964d58c818c5e6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "directory-structure",
+      "en_sha256": "b1c91cb1f89717cae4cb6f69fa0454f59e518452147a79d643c4208b466bab6b",
+      "zh_sha256": "d485f589799556d217a00d8455031c88626bf47b9e5364d5fa4482567f2bc05c",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "1f49be3cf27e9658c03cacf50b939a09bb8cfbaa61ad0cfe606385cc021d85b3"
+        }
+      ]
+    },
+    {
+      "anchor": "import-data",
+      "en_sha256": "a6f52cb9a8dca5fcd8b298dd738d4104596e8fe685286f4aa8c78c9924dbda6e",
+      "zh_sha256": "7421ee270386b685a9df903e479716af40595118b59aecbf5b8c4ee432e1068a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "import-files-from-multiple-paths-recommended",
+      "en_sha256": "4637741b142dada7e487bf1fb6e19e2589bba942da75720ec7de8b9f581d3ef4",
+      "zh_sha256": "4e7a8a7732bbe1870aac621e85d957e29a119143a3317ab1e408bb4453f97589",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "1e915a474eb96ca40b2fa3cfdf8bff241ad19966a79089036c76693fa6488c45"
+        }
+      ]
+    },
+    {
+      "anchor": "import-files-from-a-folder",
+      "en_sha256": "e777bf912f150b26ed22eebfefdf0329d3d0795fc12e92154c19ab0b1a393296",
+      "zh_sha256": "cfcbe3e7c1f55df1455143492ea42ea20bd1e61702aa5c124b836c032263f197",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "d4d353a062ead6e0f7914ca6494ce763787e3e9d8efc5b29ee43f4225e8a8f1f"
+        }
+      ]
+    },
+    {
+      "anchor": "import-a-single-file",
+      "en_sha256": "685390981980a6c5cf5cc9600359c02b60f26f7566071e5d224d9523afd2c263",
+      "zh_sha256": "5b784a03954f91bc3949a410cd27d4209485abccbc319687ceb156098d439a74",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "e351767f83bb61e65f9bc09087eb7720aa6a82fb042c9a04503977ad5c8afb10"
+        }
+      ]
+    },
+    {
+      "anchor": "storage-paths",
+      "en_sha256": "cfebaed1c8d9b8bd35f6ae81cf528492b040596aef1e062efed816bfe36d0459",
+      "zh_sha256": "59c60f68614cccb4bdbad6fa92a21b2975fa482391eab640c3ada201286e26ff",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits",
+      "en_sha256": "552516dba93cfc8077aca7dedc638c1a28ecd46f31ab522dd4fd85e73a41af55",
+      "zh_sha256": "d438a11d64a34f31157e5645bb08bc52900be493b35b2aae692c5136c15aebc9",
+      "code_blocks": []
+    }
+  ]
+}

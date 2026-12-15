@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "page_id": "k-means-clustering",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "k-means-clustering",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/batch-jobs/k-means-clustering.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/k-means-clustering.json",
+    "file_sha256": "7823e96665ab40d753530a2952e60aed28bbd3d8769e15dcb2baa457f506e593",
+    "channels": {
+      "current_sha256": "c813dd3c93ad5a403f7370dfd27e4360586394562b5f15faf70c0fba250a5444",
+      "next_sha256": "c813dd3c93ad5a403f7370dfd27e4360586394562b5f15faf70c0fba250a5444"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "11fd3b6d29b48062eee36a3dbd74253dbb51524bc5ad3f1983d1d244f6ac05b1",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:06.992Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "04a277ccbc279c0930d2472a0c8cf9895709194fa02e9cc73cb87424f2db5eda",
+      "zh_sha256": "e187f8ca97a85639abd3fc2fa16898eb7cee86bd6a1061dba44162b095a50de8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "fac4748724c956d29c07dfc3b8a580e0b0f553458ee7b15864c58f5783ddb71d",
+      "zh_sha256": "a1fadce7b81e76d52937b5f8aa9ee46a059c238111f1c217d055dfe9c245584f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-the-number-of-clusters",
+      "en_sha256": "5a1c8987130e993d02d2964ea8f297544013ac935c564bccbdbed0b07151d9bd",
+      "zh_sha256": "c1520d8bc13087176ee8bb10abba7b8910f94332e17ea45681f804f156699636",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-a-distance-metric",
+      "en_sha256": "01a6a91388c46755460b66e56ebf7eaae04aac810eed99d7c21edcdc75d4dc3f",
+      "zh_sha256": "f7ca798b5d0571d3dcdd070cc389380e5d116b153045ce2e41f47c5f947352d1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-the-output",
+      "en_sha256": "151ff5f03a84dbf5028ac923ab5a9147e79472cbd4a1d158236177e58add9c57",
+      "zh_sha256": "f5b432f411d19729830cb48af49ee23b5b38ee53859a250fda39ee6c5ae8ffd8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "b79023aa51f5e32600cc2e06555ad086debd621d8830d59d7bffd8d8c8c17dc0",
+      "zh_sha256": "e92f99928645a9b6b06fb32bdf11dbe588e4a79dd53d55583a78467ed8edcc0c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-k-means-clustering-job",
+      "en_sha256": "fe4588dea60f33ab02300a897f26be19937f30260f05c465fb7010ff2c5d5ad6",
+      "zh_sha256": "28fde23b508c85f8d9ceaefa2f4c2861e1fc62694bfeaad1dea882f5865bb2d2",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "602ae06f377b4bbb9f97958d8163c2a5e9ffc2fe0307c7c8d0541b044a4c0f19"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "9b60c19fb7e8e086577fbb1fc53b010bd4458f03e68944407794e40448879750"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": true,
+          "en_sha256": "fd755408da10fad7f5b1941a2e7d9b49accf813d3e332dac11e21992eebbd740"
+        }
+      ]
+    },
+    {
+      "anchor": "monitor-the-job",
+      "en_sha256": "20859c195be425489d08efdf41b693e536245d8f5d72e04853042c51961e863b",
+      "zh_sha256": "574dace51faf317077b344fdac3a354a3bffd6590f4112046007fbdf17654d75",
+      "code_blocks": []
+    },
+    {
+      "anchor": "verify-the-output",
+      "en_sha256": "ecaad252e25bea4d149b2b031a3a86dec6ac2e4c9a65720afd5ac8a9a172c9ee",
+      "zh_sha256": "8007a2304a717166e24e30a083dd6cb081d0811e7180874165848140b8c37a58",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-step",
+      "en_sha256": "79f75955d4bdd94f3b2900af7c395697bc6da9a3197ecba2da99d4e0d101998d",
+      "zh_sha256": "685fa1f04d0e7dd4269b9db2808d97ca539899da71d69c417c6567636dd65a64",
+      "code_blocks": []
+    }
+  ]
+}

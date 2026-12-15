@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "cu-types-explained",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "cu-types-explained",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/get-started/cu-types-explained.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/cu-types-explained.json",
+    "file_sha256": "efbe06ca297efdc22d760cda836757fc29b9f4e5b1f2da729e1b38066b838897",
+    "channels": {
+      "current_sha256": "3a98c029fd783dd0c363e0d35cbb6e850e3743d1bd8c6445a1104c90643b40ba",
+      "next_sha256": "3a98c029fd783dd0c363e0d35cbb6e850e3743d1bd8c6445a1104c90643b40ba"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "db8d79edc463076abb3e262fecf1529ac73b3c32765162e8229c2dbf1b999db1",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:03.457Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "07fdc0fc96b83f09d66c72d2404a09f9ab7b2b4814502d1e2213b9a5c64de620",
+      "zh_sha256": "d5886c98d0a6216736e8d49f6cbd11eec4a2265aed92a5577c6fe2dc0c7930ad",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-cluster-types",
+      "en_sha256": "6326f8ff8f3a3810acbced1c1246939491d878b1d421bfa9df82ebbe279590ed",
+      "zh_sha256": "7ccaf08c1ba957f10f497ba5462b78f481c32f0448c6e4e6cf0f1ff65484fc91",
+      "code_blocks": []
+    },
+    {
+      "anchor": "performance-optimized-cluster",
+      "en_sha256": "47c928a0f026c128c2f33fce2efd20e6bc0cdf09574acda697b627522655f059",
+      "zh_sha256": "0e9cf3e9635f481fddf2606178f031f7557420b5439c7dbf34f960a09126e1ce",
+      "code_blocks": []
+    },
+    {
+      "anchor": "capacity-optimized-cluster",
+      "en_sha256": "a95bcec081dbff635483a96fe5dcccba8fe7080307029a5670497a8bc0e111ea",
+      "zh_sha256": "e9bdfeb747985e01f73dbec069a28e26046a8ddfd096d04a8000f19b59407f8a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tiered-storage-cluster",
+      "en_sha256": "3edfa533864f7503dd883a58b77efa479350875d12928aa3215ab2830202da50",
+      "zh_sha256": "963af8776aebd9666a14ce1dbf4ab105e531733fd64ff514cce27e330cba039d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "select-an-optimal-cluster-type",
+      "en_sha256": "57a3d44a609680252b7d9bd34655a5fb18296a0330d42a8e6c2b3df47d8455fc",
+      "zh_sha256": "767d13c49a9eff916c74cbb77fbaa52965250cf44a2892a564672fdfa3e9e088",
+      "code_blocks": []
+    },
+    {
+      "anchor": "assess-capacity",
+      "en_sha256": "8abb20d3c5c8668eace6a6ce09e5be7cba7f5a311605505b32ba6759dc6a0ebd",
+      "zh_sha256": "8a17f6f21accf09dfbf0f3ff6782f2c3c8f647ad7ebe5ec315eba818356a8824",
+      "code_blocks": []
+    },
+    {
+      "anchor": "evaluate-performance",
+      "en_sha256": "c58248d3fa79b1e28100f1b5e5d3644b0e31e8f6e9cac658ea9dc03dd96cce39",
+      "zh_sha256": "2eb364885a6ab047376d6543546621882a2eb00adf066e537cabc934517ac497",
+      "code_blocks": []
+    },
+    {
+      "anchor": "scenario-breakdown",
+      "en_sha256": "e9bab6f2c94cf15da0db78fd501edc40cf8c601e5fb3935167aba92044645ec2",
+      "zh_sha256": "de0babba14afc680b354a47fcd772ab2451bded07150098069889d27780e74fd",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-codex-plugin",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-codex-plugin",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-codex-plugin.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-codex-plugin.json",
+    "file_sha256": "f153c058e67c64a9be1ca226beba871c683cf48aa25ae189222e8d7e436d8f94",
+    "channels": {
+      "current_sha256": "cc4f57c10776c151580f152b068e3cd308d0dc373b5bc7e534ea6a34113e0ebc",
+      "next_sha256": "cc4f57c10776c151580f152b068e3cd308d0dc373b5bc7e534ea6a34113e0ebc"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "728d1ab9e449f915e33abf546e48fdb2e9cbfebd5812fc8c12d2342d3a34006b",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:10.442Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "6ee559d3f555bbde527dfe24820919c7c59d582913f8297644afc903f23e1f09",
+      "zh_sha256": "023c884aefa44a5cbb6263b13117ad25add70cc8fae23a71776292578b41aa0a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prerequisites",
+      "en_sha256": "ac1bf5082289f78dcc3ca463f09943539d0dd5a00fc1828cc5a257c4b3e6d229",
+      "zh_sha256": "b42f85338bf804aee43a27e65b77a1b983c607e3ec8275c7f2d67bdf24864ac9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "setup-procedure",
+      "en_sha256": "6e84275367fd7ab2711067ae9d8f324eddbb93d0daa9b77d47188952a3f234da",
+      "zh_sha256": "8c5add9f92d8d52a4e5402d05917f9ea9aff100032852daddd5ec455afb89020",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "12b4cde6baff5e2d8c6b1d2115763831c5e8418c2d5c46245416f5e3997af1cc"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "0dac29ea2b433baddbb873789f2866546a533524e43cb8e80a33dd97c42687a5"
+        }
+      ]
+    },
+    {
+      "anchor": "initial-setup",
+      "en_sha256": "732c8b9814130cb19963ecab70d41b4fc5b4fef1aa82b7aa5823964e1121b3f0",
+      "zh_sha256": "7028ec1890510fbe28974b23c6d931d9f3f515946ad5a9df59259c5dd63ce5b3",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "03f9e55a277b92fdae802b4561b703d53b60f0b7147049d08f4da9c91fd0d17a"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "641bac7dcb46874d7be1d251678e757dda1d88a5f85ab4734b1c4c7cfff2559d"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "7e0faa7b0e9fc8d3895f742224cb1ce27a8d84a808e9ccee062556a9cfde9140"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "9a7f7541aa572273d29165fe20e5e26d3865e7afd78bd723d2961add895f5f90"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "0557693bc3e9f75bbf042eb974f049eb8b4d08107eba825a6980562f2f9a9ffb"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "7a94e738e214042886e3c9eb167bfeccb7f43645962d94c1bf50ed0d0017748e"
+        }
+      ]
+    },
+    {
+      "anchor": "verification",
+      "en_sha256": "f3619f4f66bfc32a3157a496ced630d4d1cc0d16fbb871a718980144b80e631e",
+      "zh_sha256": "a9e6809bda2977da78cb523b98141646f655c51eae6044f6d8e6108ceb01de37",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "cf946ab97b48eb3adcbcdc950cb4d7710088ac71ab2612241d8578e25416d2fd"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "363e0d99c6bbc0c78191a4d17bf1398a206138c528df15baef8f21f592b1e300"
+        }
+      ]
+    },
+    {
+      "anchor": "troubleshooting",
+      "en_sha256": "44ff25d39d85e5a5a270733a58c458fb01c0f29c0c37a44b3f65e14b333e226f",
+      "zh_sha256": "1c2ae3fac75cf8b5c0388ab098ba4b37300cf469f67c98c2662b25dcffe72495",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "641bac7dcb46874d7be1d251678e757dda1d88a5f85ab4734b1c4c7cfff2559d"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "12b4cde6baff5e2d8c6b1d2115763831c5e8418c2d5c46245416f5e3997af1cc"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "5bb6b54f4f30c10e45e973b3b7fc010636238b315151b3ad6cad1ef78a3b766a"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "2e20e795f09bb42063b69d5a64451702b9b198b9df977510fe7bf2fd365d3ee4"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "2e20e795f09bb42063b69d5a64451702b9b198b9df977510fe7bf2fd365d3ee4"
+        }
+      ]
+    },
+    {
+      "anchor": "next-step",
+      "en_sha256": "1f0d194b3de37ad61dfe91e96d3f85aab622d7260b56ba0210ae28867c15b637",
+      "zh_sha256": "82f5e1f1c59712d8695fc5e098674eff619f2364ab7d8e25787842ade7bf4d45",
+      "code_blocks": []
+    }
+  ]
+}
