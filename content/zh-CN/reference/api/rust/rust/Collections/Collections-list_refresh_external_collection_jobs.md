@@ -1,22 +1,22 @@
 ---
 title: "list_refresh_external_collection_jobs() | Rust"
-slug: /rust/rust/Management-list_refresh_external_collection_jobs
+slug: /rust/rust/Collections-list_refresh_external_collection_jobs
 sidebar_label: "list_refresh_external_collection_jobs()"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "列出针对 Collection 的刷新外部 Collection 任务，或在省略 Collection 名称时列出整个 Database 的任务。 | Rust"
+description: "列出 Collection 的外部 Collection 刷新作业；省略 Collection 名称时，则列出整个 Database 的此类作业。 | Rust"
 type: origin
-token: shared-Management-list_refresh_external_collection_jobs
+token: shared-Collections-list_refresh_external_collection_jobs
 displayed_sidebar: rustSidebar
 
 ---
 
 # list_refresh_external_collection_jobs()
 
-列出针对 Collection 的刷新外部 Collection 任务，或在省略 Collection 名称时列出整个 Database 的任务。
+列出 Collection 的外部 Collection 刷新作业；省略 Collection 名称时，则列出整个 Database 的此类作业。
 
 ```rust
 pub async fn list_refresh_external_collection_jobs(&self, request: ListRefreshExternalCollectionJobsRequest) -> Result<ListRefreshExternalCollectionJobsResponse>
@@ -38,7 +38,7 @@ let request = ListRefreshExternalCollectionJobsRequest::builder()
 
 - `collection_name: String`
 
-    要列出其刷新任务的 Collection 名称。为空时，将返回 Database 中所有 Collection 的刷新任务。
+    要列出刷新作业的 Collection 的名称。为空时，将返回 Database 中所有 Collection 的刷新作业。
 
 **返回类型：**
 
@@ -46,7 +46,7 @@ let request = ListRefreshExternalCollectionJobsRequest::builder()
 
 **返回：**
 
-包含刷新任务的 **ListRefreshExternalCollectionJobsResponse**。如果操作失败，则返回 `Error`。
+**ListRefreshExternalCollectionJobsResponse** 包含刷新作业。如果操作失败，则返回 `Error`。
 
 ```rust
 ListRefreshExternalCollectionJobsResponse
@@ -57,7 +57,7 @@ ListRefreshExternalCollectionJobsResponse
 
 - `jobs()` (*&[RefreshExternalCollectionJobInfo]*)
 
-    刷新任务。请参见 [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo)。
+    刷新作业。请参见 [RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo)。
 
 ## 示例\{#example}
 

@@ -1,22 +1,22 @@
 ---
 title: "get_refresh_external_collection_progress() | Rust"
-slug: /rust/rust/Management-get_refresh_external_collection_progress
+slug: /rust/rust/Collections-get_refresh_external_collection_progress
 sidebar_label: "get_refresh_external_collection_progress()"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "检索刷新外部 Collection 作业的状态和进度。 | Rust"
+description: "获取外部 Collection 刷新作业的状态和进度。 | Rust"
 type: origin
-token: shared-Management-get_refresh_external_collection_progress
+token: shared-Collections-get_refresh_external_collection_progress
 displayed_sidebar: rustSidebar
 
 ---
 
 # get_refresh_external_collection_progress()
 
-检索刷新外部 Collection 作业的状态和进度。
+获取外部 Collection 刷新作业的状态和进度。
 
 ```rust
 pub async fn get_refresh_external_collection_progress(&self, request: GetRefreshExternalCollectionProgressRequest) -> Result<GetRefreshExternalCollectionProgressResponse>
@@ -30,11 +30,11 @@ let request = GetRefreshExternalCollectionProgressRequest::builder()
     .build()?;
 ```
 
-**参数：**
+**请求字段：**
 
 - `job_id: i64`
 
-    刷新作业的标识符，由 [RefreshExternalCollection](./Management-refresh_external_collection) 返回。该值必须大于零。
+    刷新作业的标识符，由 [RefreshExternalCollection](./Collections-refresh_external_collection) 返回。必须大于零。
 
 **返回类型：**
 
@@ -42,7 +42,7 @@ let request = GetRefreshExternalCollectionProgressRequest::builder()
 
 **返回：**
 
-包含刷新作业信息的 **GetRefreshExternalCollectionProgressResponse**。如果操作失败，则返回 `Error`。
+一个包含刷新作业信息的 **GetRefreshExternalCollectionProgressResponse**。如果操作失败，则返回 `Error`。
 
 ```rust
 GetRefreshExternalCollectionProgressResponse
@@ -53,7 +53,7 @@ GetRefreshExternalCollectionProgressResponse
 
 - `job_info()` (*&RefreshExternalCollectionJobInfo*)
 
-    刷新作业信息。请参见 [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo)。
+    刷新作业信息。请参见 [RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo)。
 
 ## 示例\{#example}
 

@@ -146,7 +146,7 @@ let request = SearchRequest::builder()
 
     - `params: HashMap<String, String>`
 
-        高亮参数，例如前置标签、后置标签和片段设置。
+        高亮参数，例如前置标签、后置标签和片段设置。下面的类型化 Highlighter 在转换时会填充这些键。
 
     **方法：**
 
@@ -162,7 +162,241 @@ let request = SearchRequest::builder()
 
         设置或返回高亮参数。
 
+    **HighlightType**
+
+    该枚举表示高亮策略。
+
+    ```rust
+    pub enum HighlightType
+    ```
+
+    **常量：**
+
+    - **Lexical**
+
+        基于词项匹配的 Lexical（BM25）高亮。这是默认策略。
+
+    - **Semantic**
+
+        基于向量嵌入相似度的 Semantic 高亮。
+
     `Highlighter` 还实现了 `From<LexicalHighlighter>` 和 `From<SemanticHighlighter>`，用于将类型化 Highlighter 转换为参数化形式。
+
+    **LexicalHighlighter**
+
+    一种类型化 Highlighter，用于为搜索结果中的文本字段配置后处理词项高亮。高亮会使用可自定义的标签标注匹配的文本范围，并可返回基于片段的摘要。它不会影响检索、过滤、排序或评分。
+
+    ```rust
+    pub struct LexicalHighlighter
+    ```
+
+    **参数：**
+
+    - `highlight_queries: Vec<HighlightQuery>`
+
+        指定基于文本的过滤条件中的哪些查询词会被高亮。每个条目都是一个 `HighlightQuery`，包含查询类型、文本字段名称和要高亮的词项。
+
+    - `highlight_search_text: bool`
+
+        是否高亮 BM25 全文搜索中使用的搜索词。该值默认为 `false`。
+
+    - `pre_tags: Vec<String>`
+
+        在返回的高亮结果中，插入到每个匹配词项前的标签。如果提供了多个标签，则标签会按匹配顺序轮换。
+
+    - `post_tags: Vec<String>`
+
+        插入到每个匹配词项后的标签，与 `pre_tags` 成对使用。如果提供了多个标签，轮换顺序与 `pre_tags` 相同。
+
+    - `fragment_offset: Option<i64>`
+
+        返回基于片段的输出时，在第一个高亮匹配项之前保留的前置上下文字符数。
+
+    - `fragment_size: Option<i64>`
+
+        每个返回片段的最大长度，单位为字符。
+
+    - `num_of_fragments: Option<i64>`
+
+        每个文本值最多返回的片段数。
+
+    **方法：**
+
+    - `new()`
+
+        创建一个使用 SDK 默认值初始化的值。
+
+    - `highlight_queries(value)` / `set_highlight_queries(value)` / `get_highlight_queries()`
+
+        设置或返回高亮查询。
+
+    - `add_highlight_query(value)`
+
+        追加一个高亮查询。
+
+    - `highlight_search_text(value)` / `set_highlight_search_text(value)` / `get_highlight_search_text()`
+
+        设置或返回是否高亮搜索词。
+
+    - `pre_tags(value)` / `set_pre_tags(value)` / `get_pre_tags()`
+
+        设置或返回前置标签。
+
+    - `add_pre_tag(value)`
+
+        追加一个前置标签。
+
+    - `post_tags(value)` / `set_post_tags(value)` / `get_post_tags()`
+
+        设置或返回后置标签。
+
+    - `add_post_tag(value)`
+
+        追加一个后置标签。
+
+    - `fragment_offset(value)` / `set_fragment_offset(value)` / `get_fragment_offset()`
+
+        设置或返回片段偏移量。
+
+    - `fragment_size(value)` / `set_fragment_size(value)` / `get_fragment_size()`
+
+        设置或返回片段大小。
+
+    - `num_of_fragments(value)` / `set_num_of_fragments(value)` / `get_num_of_fragments()`
+
+        设置或返回最大片段数量。
+
+    **HighlightQuery**
+
+    `highlight_queries` 的每个条目指定要为基于文本的过滤查询高亮的词项。
+
+    **参数：**
+
+    - `query_type: String`
+
+        要高亮其词项的过滤查询类型。
+
+    - `field: String`
+
+        查询所针对的文本字段名称。
+
+    - `text: String`
+
+        要高亮的词项。
+
+    **方法：**
+
+    - `new()`
+
+        创建一个使用 SDK 默认值初始化的值。
+
+    - `query_type(value)` / `set_query_type(value)` / `get_query_type()`
+
+        设置或返回查询类型。
+
+    - `field(value)` / `set_field(value)` / `get_field()`
+
+        设置或返回字段名称。
+
+    - `text(value)` / `set_text(value)` / `get_text()`
+
+        设置或返回要高亮的词项。
+
+    **SemanticHighlighter**
+
+    一种类型化 Highlighter，用于为搜索结果中的文本字段配置后处理语义高亮。与匹配精确词项的 Lexical 高亮不同，Semantic 高亮会根据与查询的语义相似度识别并标记相关文本 Segment。它不会影响检索、过滤、排序或评分。
+
+    ```rust
+    pub struct SemanticHighlighter
+    ```
+
+    **参数：**
+
+    - `queries: Vec<String>`
+
+        用于与文档匹配的搜索查询列表。Highlighter 使用这些查询来识别结果中语义相关的文本 Segment。
+
+    - `input_fields: Vec<String>`
+
+        要高亮的 Schema 字段。指定搜索结果中哪些文本字段会进行语义高亮处理。
+
+    - `pre_tags: Vec<String>`
+
+        在返回的高亮结果中，插入到每个匹配的 Segment 前的标签。如果提供了多个标签，则标签会按匹配顺序轮换。
+
+    - `post_tags: Vec<String>`
+
+        插入到每个匹配的 Segment 后的标签，与 `pre_tags` 成对使用。如果提供了多个标签，轮换顺序与 `pre_tags` 相同。
+
+    - `threshold: Option<f32>`
+
+        定义何为足够匹配以便进行高亮的最低置信度分数（0.0 到 1.0）。只有语义上与查询的匹配度高于此阈值的 Segment，才会返回带 `pre_tags`/`post_tags` 的高亮片段。
+
+    - `highlight_only: bool`
+
+        是否仅返回与查询语义相关的句子级片段。为 `false` 时，改为返回包含这些片段的完整段落，前提是其长度不超过模型的上下文限制。该值默认为 `true`。
+
+    - `model_deployment_id: String`
+
+        用于语义推理的已部署高亮模型的 ID。
+
+    - `max_client_batch_size: Option<i64>`
+
+        限制单个批次中处理的条目数，以控制内存用量和处理吞吐量。
+
+    **方法：**
+
+    - `new()`
+
+        创建一个使用 SDK 默认值初始化的值。
+
+    - `queries(value)` / `set_queries(value)` / `get_queries()`
+
+        设置或返回查询。
+
+    - `add_query(value)`
+
+        追加一个查询。
+
+    - `input_fields(value)` / `set_input_fields(value)` / `get_input_fields()`
+
+        设置或返回输入字段。
+
+    - `add_input_field(value)`
+
+        追加一个输入字段。
+
+    - `pre_tags(value)` / `set_pre_tags(value)` / `get_pre_tags()`
+
+        设置或返回前置标签。
+
+    - `add_pre_tag(value)`
+
+        追加一个前置标签。
+
+    - `post_tags(value)` / `set_post_tags(value)` / `get_post_tags()`
+
+        设置或返回后置标签。
+
+    - `add_post_tag(value)`
+
+        追加一个后置标签。
+
+    - `threshold(value)` / `set_threshold(value)` / `get_threshold()`
+
+        设置或返回置信度阈值。
+
+    - `highlight_only(value)` / `set_highlight_only(value)` / `get_highlight_only()`
+
+        设置或返回是否仅返回句子级片段。
+
+    - `model_deployment_id(value)` / `set_model_deployment_id(value)` / `get_model_deployment_id()`
+
+        设置或返回模型部署 ID。
+
+    - `max_client_batch_size(value)` / `set_max_client_batch_size(value)` / `get_max_client_batch_size()`
+
+        设置或返回客户端最大批次大小。
 
 - `consistency_level: Option<ConsistencyLevel>`
 

@@ -24,7 +24,7 @@ displayed_sidebar: rustSidebar
 use milvus::v2::prelude::*;
 ```
 
-prelude 会重新导出 `ClientV2`、`ConnectConfig`、`ClientTelemetry`、`MilvusClientV2Session`，以及所有公共请求对象、响应对象和类型对象。
+该 prelude 会重新导出 `ClientV2`、`ConnectConfig`、`ClientTelemetry`，以及所有公开的请求、响应和类型对象。
 
 ## 构造函数\{#constructor}
 
@@ -54,10 +54,6 @@ let client = ClientV2::new(&config).await?;
 - `pub fn telemetry(&self) -> ClientTelemetry`
 
     返回共享的客户端侧遥测管理器。请参见 [ClientTelemetry](#clienttelemetry)。
-
-- `pub fn session(&self, cluster_id: impl Into<String>) -> Result<MilvusClientV2Session>`
-
-    **仅 Zilliz Cloud 可用。** 创建一个集群范围的会话视图，绑定到给定的集群标识符。请参见 [MilvusClientV2Session](#milvusclientv2session)。
 
 - `pub async fn use_database(&self, database: impl Into<String>) -> Result<()>`
 
@@ -245,60 +241,6 @@ let resp = with_client_request_id(request_id, async {
     - **payload** (*Vec&lt;u8&gt;*)
 
         原始 JSON 回复负载。
-
-## MilvusClientV2Session\{#milvusclientv2session}
-
-**仅 Zilliz Cloud 可用。**
-
-一个集群范围的 [ClientV2](./Client-MilvusClientV2) 视图，仅公开 DQL 接口。
-
-通过 [`ClientV2::session`](./Client-MilvusClientV2) 创建后，该会话共享父客户端的通道、所选 Database、RPC 设置和缓存，并将每个 DQL 请求路由到目标全局集群标识符。它不公开 Schema、DML 或管理操作。关闭会话会将其标记为已关闭，并使后续每次调用都失败，无论使用的是该会话的哪个克隆。
-
-```rust
-let session = client.session("my-cluster-id")?;
-```
-
-`ClientV2::session` 在 `cluster_id` 为空时返回 `Error`。
-
-**参数：**
-
-| 参数 | 类型 | 说明 |
-| --- | --- | --- |
-| `cluster_id` | `String` | 每个请求都会路由到的目标全局集群标识符。全局集群连接会选择成员集群来处理请求；当常规服务器不支持集群路由时，会忽略该参数。 |
-
-**方法：**
-
-- `pub fn cluster_id(&self) -> &str`
-
-    返回目标集群标识符。
-
-- `pub async fn search(&self, request: SearchRequest) -> Result<SearchResponse>`
-
-    在目标集群中搜索向量字段。
-
-- `pub async fn hybrid_search(&self, request: HybridSearchRequest) -> Result<SearchResponse>`
-
-    在目标集群中执行结合重排序策略的多个向量搜索。
-
-- `pub async fn query(&self, request: QueryRequest) -> Result<QueryResponse>`
-
-    查询目标集群中的 Entity。
-
-- `pub async fn get(&self, request: GetRequest) -> Result<GetResponse>`
-
-    根据主键值检索目标集群中的 Entity。
-
-- `pub async fn query_iterator(&self, request: QueryIteratorRequest) -> Result<QueryIterator>`
-
-    创建一个绑定到目标集群的查询迭代器。关闭会话还会停止此迭代器的后续分页。
-
-- `pub async fn search_iterator(&self, request: SearchIteratorRequest) -> Result<SearchIterator>`
-
-    创建一个绑定到目标集群的搜索迭代器。关闭会话还会停止此迭代器的后续分页。
-
-- `pub fn close(&self)`
-
-    关闭此会话视图，但不会断开父客户端。此后对该会话的每次调用（包括在关闭前创建的克隆上的调用）都会失败并返回错误。
 
 ## 方法索引\{#method-index}
 

@@ -38,7 +38,41 @@ displayed_sidebar: rustSidebar
 
 - `get_state()` (*RestoreSnapshotStateCode*)
 
-    恢复作业的当前状态。请参见 [RestoreSnapshotStateCode](./Snapshots-RestoreSnapshotStateCode)。
+    恢复作业的当前状态。
+
+    此枚举表示快照恢复作业的状态。
+
+    ```rust
+    pub enum RestoreSnapshotStateCode {
+        Unknown,
+        Pending,
+        Executing,
+        Completed,
+        Failed,
+    }
+    ```
+
+    **常量：**
+
+    - **Unknown**
+
+        恢复状态未知。这是默认值。
+
+    - **Pending**
+
+        恢复任务已创建，但尚未开始运行。
+
+    - **Executing**
+
+        恢复任务正在运行。
+
+    - **Completed**
+
+        恢复任务已成功完成。
+
+    - **Failed**
+
+        恢复任务失败。
 
 - `get_progress()` (*i32*)
 
