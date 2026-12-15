@@ -481,7 +481,8 @@ async function generateSharedSources(options, dependencies = {}) {
   context.aliasesByToken = fetch.restoreRouting({...data, active: effectiveActive, effective_routing: true}).aliasesByToken
   const finalNavigation = createGuidesNavigationState(data.records, {routingContext: context})
   candidate.navigation_records = finalNavigation.navigationRecords; candidate.table_digests = finalNavigation.tableDigests
-  if (options.plan) options.plan.affected_tables = [...new Set([...(options.plan.affected_tables || []), ...bundle.referring_tables,
+  const isGitTocControlPlane = candidate?.control_plane_source === 'git-toc' || options.plan?.control_plane_source === 'git-toc'
+  if (options.plan && !isGitTocControlPlane) options.plan.affected_tables = [...new Set([...(options.plan.affected_tables || []), ...bundle.referring_tables,
     ...retiredTables, ...selected.map(record => record.base_table_id)])].filter(Boolean).sort()
   const notices = [...imageNotices.values()]
   const leftoverSeen = new Set()

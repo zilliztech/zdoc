@@ -321,6 +321,28 @@ async function generateLocalizedSources(options) {
   const outcomes = []
   const updatedIdentitiesByPageUrl = new Map()
 
+  const isGitTocCandidate = candidate?.control_plane_source === 'git-toc'
+  const baselineOutputPaths = new Set()
+  for (const entry of activeEntries) {
+    try {
+      const prevReceipt = localized.readLocalizedReceipt(baselineRoot, {
+        locale: 'zh-CN',
+        group: 'guides',
+        page: entry.page,
+        page_url: entry.page_url,
+      })
+      if (Array.isArray(prevReceipt.outputs) && prevReceipt.outputs.length > 0) {
+        for (const item of prevReceipt.outputs) {
+          if (item?.path) baselineOutputPaths.add(item.path)
+        }
+      } else if (prevReceipt.output?.path) {
+        baselineOutputPaths.add(prevReceipt.output.path)
+      }
+    } catch {
+      // Ignore unreadable baseline receipts here; individual outcomes handle fallbacks.
+    }
+  }
+
   for (const pageUrl of localizedUrls) {
     const route = routingContext.routesByPageUrl.get(pageUrl)
     const rawRecord = rawRecordsByPageUrl.get(pageUrl) || {}
@@ -332,6 +354,25 @@ async function generateLocalizedSources(options) {
     const navigationDigest = localized.computeLocalizedNavigationDigest({ pageUrl, channel, navigation })
     const promote = resolvePromoteForPage(options, pageUrl, page)
     const activeEntry = routingContext.activeByPageUrl.get(pageUrl) || null
+    let allowedManuals
+    if (isGitTocCandidate) {
+      const recordTargets = Array.isArray(rawRecord.publish_targets) && rawRecord.publish_targets.length > 0
+        ? rawRecord.publish_targets
+        : Array.isArray(rawRecord.targets) && rawRecord.targets.length > 0
+          ? rawRecord.targets
+          : Array.isArray(rawRecord.fields?.Targets) ? rawRecord.fields.Targets : []
+      const manuals = [...new Set(
+        recordTargets
+          .map(target => {
+            const normalized = String(target).trim().toLowerCase()
+            if (normalized === 'zilliz.paas' || normalized === 'paas') return 'guides-byoc'
+            if (normalized === 'zilliz.saas' || normalized === 'saas') return 'guides'
+            return null
+          })
+          .filter(Boolean),
+      )].sort()
+      if (manuals.length > 0) allowedManuals = manuals
+    }
 
     try {
       const pinnedDigests = localized.computePinnedLocalizedInputDigests(repositoryRoot, masterCommit, page)
@@ -345,10 +386,24 @@ async function generateLocalizedSources(options) {
         promoteExpectedEnNextSha: promote?.expectedEnNextSha ?? null,
       })
       const pinnedPageConfig = localized.readPinnedLocalizedPageConfig(repositoryRoot, masterCommit, page)
-      const outcomeIdentity = pinnedPageConfig?.publish?.length
+      const filteredPublish = pinnedPageConfig?.publish?.length
+        ? (allowedManuals
+            ? pinnedPageConfig.publish.filter(entry => allowedManuals.includes(entry.manual))
+            : pinnedPageConfig.publish)
+        : null
+      if (pinnedPageConfig?.publish?.length && allowedManuals && filteredPublish.length === 0) {
+        throw Object.assign(
+          new Error(`Localized page "${page}" targets (${allowedManuals.join(', ')}) do not match any page.yaml publish manual`),
+          { code: 'OWNERSHIP_TARGET_EMPTY' },
+        )
+      }
+      const effectivePageConfig = filteredPublish
+        ? { ...pinnedPageConfig, publish: filteredPublish }
+        : pinnedPageConfig
+      const outcomeIdentity = filteredPublish?.length
         ? {
             ...cacheIdentity,
-            publish: pinnedPageConfig.publish.map(entry => ({ manual: entry.manual, path: entry.path })),
+            publish: filteredPublish.map(entry => ({ manual: entry.manual, path: entry.path })),
           }
         : cacheIdentity
 
@@ -362,13 +417,15 @@ async function generateLocalizedSources(options) {
             page,
             page_url: pageUrl,
           })
-          const pinnedPageConfig = localized.readPinnedLocalizedPageConfig(repositoryRoot, masterCommit, page)
           const expectedMultiOutputs = localized.resolveExpectedLocalizedOutputs(
-            pinnedPageConfig,
+            effectivePageConfig,
             pageUrl,
             outputExtension,
           )
-          const expectedOutputPath = localized.resolveLocalizedGuidesOutputPath(pageUrl, outputExtension)
+          const singleManual = allowedManuals && allowedManuals.length === 1
+            ? allowedManuals[0]
+            : (effectivePageConfig?.en_source?.manual ?? 'guides')
+          const expectedOutputPath = localized.resolveLocalizedOutputPath(singleManual, pageUrl, outputExtension)
           const commonMatch =
             prevReceipt.channel === receiptChannel &&
             prevReceipt.inputs.navigation_digest === navigationDigest &&
@@ -470,6 +527,7 @@ async function generateLocalizedSources(options) {
         imageBaseUrl,
         referenceRecordId: recordId,
         outputExtension,
+        ...(allowedManuals ? { allowedManuals } : {}),
         promote,
       })
 
@@ -662,8 +720,44 @@ async function generateLocalizedSources(options) {
           ? outcome.outputs.map(item => item.path)
           : [outcome.output.path]
       }
+      if (Array.isArray(candidate.navigation_records)) {
+        for (const navRow of candidate.navigation_records) {
+          if (navRow?.placement_type !== 'canonical') continue
+          const navUrl =
+            navRow.localized_page?.page_url ||
+            navRow.page_url ||
+            (navRow.record_id && derivedCandidateUrls.get(navRow.record_id)) ||
+            localized.recordPageUrl(navRow)
+          if (navUrl !== outcome.page_url) continue
+          if (navRow.localized_page || navRow.source_kind === 'localized-page') {
+            navRow.localized_page = outcome.identity
+          }
+        }
+      }
     }
   }
+
+  const activeOutputPaths = new Set()
+  for (const outcome of outcomes) {
+    if (outcome.status === 'success' || outcome.status === 'reused') {
+      const list = Array.isArray(outcome.outputs) && outcome.outputs.length > 0
+        ? outcome.outputs
+        : (outcome.output ? [outcome.output] : [])
+      for (const item of list) {
+        if (item?.path) activeOutputPaths.add(item.path)
+      }
+    } else if (outcome.status === 'fallback') {
+      const list = Array.isArray(outcome.baseline?.outputs) && outcome.baseline.outputs.length > 0
+        ? outcome.baseline.outputs
+        : (outcome.baseline?.output ? [outcome.baseline.output] : [])
+      for (const item of list) {
+        if (item?.path) activeOutputPaths.add(item.path)
+      }
+    }
+  }
+  const supersededOutputs = [...baselineOutputPaths]
+    .filter(outputPath => !activeOutputPaths.has(outputPath))
+    .sort((left, right) => left.localeCompare(right, 'en'))
 
   const bundle = {
     schema_version: 1,
@@ -675,6 +769,7 @@ async function generateLocalizedSources(options) {
     cache_eligible: !hasFallback,
     baseline_active: baselineActive,
     effective_active: effectiveActive,
+    ...(supersededOutputs.length > 0 ? { superseded_outputs: supersededOutputs } : {}),
     outcomes,
     errors: relevantErrors,
   }
@@ -709,6 +804,14 @@ function loadLocalizedBundle(bundleRoot, expected = {}) {
   localized.validateActiveLocalizedRegistry(bundle.effective_active)
   if (bundle.baseline_active !== null) {
     localized.validateActiveLocalizedRegistry(bundle.baseline_active)
+  }
+  if (bundle.superseded_outputs !== undefined) {
+    if (!Array.isArray(bundle.superseded_outputs)) {
+      throw new Error('Localized bundle superseded_outputs must be an array')
+    }
+    for (const removedPath of bundle.superseded_outputs) {
+      localizedBundle.assertAllowedLocalizedOutputPath(removedPath, 'superseded output')
+    }
   }
 
   const files = new Map()
@@ -865,10 +968,18 @@ function validateLocalizedPayload(payloadMap, expected = {}) {
       throw new Error(`Unknown localized payload outcome status: ${String(outcome.status)}`)
     }
   }
+  if (bundle.superseded_outputs !== undefined) {
+    if (!Array.isArray(bundle.superseded_outputs)) {
+      throw new Error('Localized payload superseded_outputs must be an array')
+    }
+    for (const removedPath of bundle.superseded_outputs) {
+      localizedBundle.assertAllowedLocalizedOutputPath(removedPath, 'superseded payload output')
+    }
+  }
   return bundle
 }
 
-function reconcileGuidesSourcePublicationManifest(resolvedWorkspace, finalizedOutputs) {
+function reconcileGuidesSourcePublicationManifest(resolvedWorkspace, finalizedOutputs, supersededOutputs = []) {
   const manifestPath = path.join(resolvedWorkspace, ZH_CN_GUIDES_PUBLICATION_MANIFEST)
   if (!fs.existsSync(manifestPath)) return false
   const manifest = JSON.parse(readRegularBytes(resolvedWorkspace, ZH_CN_GUIDES_PUBLICATION_MANIFEST).toString('utf8'))
@@ -876,6 +987,9 @@ function reconcileGuidesSourcePublicationManifest(resolvedWorkspace, finalizedOu
     throw new Error(`Invalid Chinese Guides source publication manifest: ${ZH_CN_GUIDES_PUBLICATION_MANIFEST}`)
   }
   const recordsByPath = new Map(manifest.records.map(record => [record.path, { ...record }]))
+  for (const removedPath of supersededOutputs) {
+    recordsByPath.delete(removedPath)
+  }
   for (const item of finalizedOutputs) {
     const existing = recordsByPath.get(item.path)
     recordsByPath.set(item.path, {
@@ -910,11 +1024,13 @@ function reconcileGuidesSourcePublicationManifest(resolvedWorkspace, finalizedOu
 function stageLocalizedFallbacksForAssembly({ workspace, bundleRoot, masterSha = null, devBaselineSha = null }) {
   const resolvedWorkspace = path.resolve(workspace)
   const resolvedBundleRoot = path.resolve(bundleRoot || path.join(resolvedWorkspace, LOCALIZED_BUNDLE_ROOT))
-  if (!fs.existsSync(resolvedBundleRoot)) return { staged: [] }
+  if (!fs.existsSync(resolvedBundleRoot)) return { staged: [], removed: [] }
 
   const loaded = loadLocalizedBundle(resolvedBundleRoot, { masterSha, devBaselineSha })
   const { bundle, files } = loaded
   const staged = []
+  const removed = []
+  const canonicalWorkspace = fs.realpathSync(resolvedWorkspace)
   const byocStageRoot = path.join(resolvedWorkspace, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials')
   const hasByocStage = fs.existsSync(byocStageRoot)
 
@@ -928,7 +1044,7 @@ function stageLocalizedFallbacksForAssembly({ workspace, bundleRoot, masterSha =
     ) {
       throw new Error(`Refusing to overwrite externally owned Chinese Guides home: ${out.path}`)
     }
-    const manualStage = out.manual === 'guides-byoc' ? 'guides-byoc' : 'guides'
+    const manualStage = (out.manual === 'guides-byoc' || out.path.startsWith('content/zh-CN/byoc/')) ? 'guides-byoc' : 'guides'
     const stagedPath = `tmp/docs-tooling/zh-CN/${manualStage}/${out.path}`
     localizedBundle.safeWriteUnderRoot(resolvedWorkspace, stagedPath, bytes, label)
     staged.push(stagedPath)
@@ -936,12 +1052,13 @@ function stageLocalizedFallbacksForAssembly({ workspace, bundleRoot, masterSha =
 
   for (const outcome of bundle.outcomes) {
     if (outcome.status === 'success' || outcome.status === 'reused') {
-      if (Array.isArray(outcome.outputs) && outcome.outputs.length > 0) {
-        for (const out of outcome.outputs) {
-          const outputBytes = files.get(out.file)
-          if (!outputBytes) continue
-          stageManualOutput(out, outputBytes, 'staged localized publish output')
-        }
+      const outputsToStage = Array.isArray(outcome.outputs) && outcome.outputs.length > 0
+        ? outcome.outputs
+        : (outcome.output ? [outcome.output] : [])
+      for (const out of outputsToStage) {
+        const outputBytes = files.get(out.file)
+        if (!outputBytes) continue
+        stageManualOutput(out, outputBytes, 'staged localized publish output')
       }
       continue
     }
@@ -980,7 +1097,24 @@ function stageLocalizedFallbacksForAssembly({ workspace, bundleRoot, masterSha =
       }
     }
   }
-  return { staged: [...new Set(staged)].sort() }
+  for (const removedPath of bundle.superseded_outputs || []) {
+    localizedBundle.assertAllowedLocalizedOutputPath(removedPath, 'superseded localized stage output')
+    const manualStage = removedPath.startsWith('content/zh-CN/byoc/') ? 'guides-byoc' : 'guides'
+    const stagedPath = `tmp/docs-tooling/zh-CN/${manualStage}/${removedPath}`
+    const targetAbs = path.resolve(canonicalWorkspace, stagedPath)
+    if (!targetAbs.startsWith(`${canonicalWorkspace}${path.sep}`)) {
+      throw new Error(`Superseded localized stage path escapes workspace: ${stagedPath}`)
+    }
+    if (fs.existsSync(targetAbs)) {
+      const stat = fs.lstatSync(targetAbs)
+      if (stat.isSymbolicLink() || !stat.isFile()) {
+        throw new Error(`Superseded localized stage path must be a regular file: ${stagedPath}`)
+      }
+      fs.rmSync(targetAbs, { force: true })
+      removed.push(stagedPath)
+    }
+  }
+  return { staged: [...new Set(staged)].sort(), removed: [...new Set(removed)].sort() }
 }
 
 /**
@@ -1073,7 +1207,26 @@ function finalizeLocalizedPublication({ workspace, bundleRoot, candidate = null,
     }
   }
 
-  reconcileGuidesSourcePublicationManifest(resolvedWorkspace, finalizedOutputs)
+  const supersededOutputs = Array.isArray(bundle.superseded_outputs) ? bundle.superseded_outputs : []
+  const canonicalWorkspace = fs.realpathSync(resolvedWorkspace)
+  const removedPaths = []
+  for (const removedPath of supersededOutputs) {
+    assertIsolatedOutputPath(removedPath)
+    const targetAbs = path.resolve(canonicalWorkspace, removedPath)
+    if (!targetAbs.startsWith(`${canonicalWorkspace}${path.sep}`)) {
+      throw new Error(`Superseded localized output escapes workspace: ${removedPath}`)
+    }
+    if (fs.existsSync(targetAbs)) {
+      const stat = fs.lstatSync(targetAbs)
+      if (stat.isSymbolicLink() || !stat.isFile()) {
+        throw new Error(`Superseded localized output must be a regular file: ${removedPath}`)
+      }
+      fs.rmSync(targetAbs, { force: true })
+      removedPaths.push(removedPath)
+    }
+  }
+
+  reconcileGuidesSourcePublicationManifest(resolvedWorkspace, finalizedOutputs, supersededOutputs)
 
   const activeBytes = Buffer.from(`${JSON.stringify(bundle.effective_active, null, 2)}\n`, 'utf8')
   safeWriteAtomic(resolvedWorkspace, LOCALIZED_ACTIVE_PATH, activeBytes)
@@ -1113,6 +1266,7 @@ function finalizeLocalizedPublication({ workspace, bundleRoot, candidate = null,
     activePath: LOCALIZED_ACTIVE_PATH,
     receiptPaths: [...new Set(receiptPaths)].sort(),
     outputPaths: [...new Set(outputPaths)].sort(),
+    removedPaths: [...new Set(removedPaths)].sort(),
     effectiveSnapshot,
     cacheEligible: bundle.cache_eligible,
     authority,

@@ -38,7 +38,8 @@
     "zhGuides": {
       "include": [
         "content/zh-CN/guides/tutorials/tools/**",
-        "generated/zh-CN/sidebars/tools.sidebar.js"
+        "generated/zh-CN/sidebars/tools.sidebar.js",
+        "generated/zh-CN/sidebars/releases.sidebar.js"
       ],
       "checks": [
         "build:zh-CN"
@@ -88,7 +89,8 @@
         "config/reference-retirements.json"
       ],
       "exclude": [
-        "generated/zh-CN/sidebars/tools.sidebar.js"
+        "generated/zh-CN/sidebars/tools.sidebar.js",
+        "generated/zh-CN/sidebars/releases.sidebar.js"
       ],
       "checks": [
         "build:zh-CN",

@@ -340,6 +340,22 @@ async function publishGeneralCheckpointTransaction(options = {}) {
       if (emitPhase) emitPhase('restore_generated')
       const validationApply = await deps.applyCheckpointArtifact({artifactDir, targetDir: validationWorktree, site, ...(baselineDir ? {baselineDir} : {})})
       if (emitPhase) emitPhase('apply_validation', ` files=${validationApply?.copied ?? 0} deletions=${validationApply?.deletions ?? 0}`)
+      if (unit.group === 'guides' && (site || 'en') === 'en') {
+        const releasesSidebar = 'generated/en/sidebars/releases.sidebar.js'
+        const releasesPresent = fs.existsSync(path.join(validationWorktree, releasesSidebar))
+        const releasesTracked = git(validationWorktree, ['ls-files', '--error-unmatch', '--', releasesSidebar], {allowFailure: true}).status === 0
+        if (releasesPresent !== releasesTracked) {
+          if (releasesPresent) {
+            git(validationWorktree, ['add', '-N', '--', releasesSidebar])
+          } else {
+            git(validationWorktree, ['rm', '--cached', '--ignore-unmatch', '--', releasesSidebar])
+          }
+          const inventoryWriter = path.join(validationWorktree, 'scripts/build/write-localization-input-inventory.mjs')
+          if (fs.existsSync(inventoryWriter)) {
+            command(validationWorktree, process.execPath, [inventoryWriter], {environment: {...environment, ...unit.environment}})
+          }
+        }
+      }
       for (const validationCommand of unit.validationCommands) {
         const commandStarted = log ? process.hrtime.bigint() : null
         try {

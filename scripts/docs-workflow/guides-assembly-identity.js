@@ -18,6 +18,9 @@ const DESCRIPTOR_KEYS = Object.freeze([
   'schemaVersion', 'semanticSourceGraphSha256', 'navigationOwnershipSha256',
   'generatorFingerprintSha256', 'saasSidebarSha256', 'byocSidebarSha256',
 ])
+const OPTIONAL_DESCRIPTOR_KEYS = Object.freeze([
+  'releasesSidebarSha256',
+])
 const DECISION_KEYS = Object.freeze([
   'schemaVersion', 'generated_at', 'masterSha', 'devBaselineSha', 'baselineSourceSha', 'mode', 'reasons', 'tableCount',
   'semanticSourceGraphSha256', 'navigationOwnershipSha256', 'generatorFingerprintSha256',
@@ -36,6 +39,7 @@ const REASONS = Object.freeze([
   'baseline-byoc-sidebar-missing', 'baseline-byoc-sidebar-invalid',
   'semantic-source-mismatch', 'navigation-ownership-mismatch', 'generator-fingerprint-mismatch',
   'saas-sidebar-hash-mismatch', 'byoc-sidebar-hash-mismatch',
+  'baseline-releases-sidebar-missing', 'baseline-releases-sidebar-invalid', 'releases-sidebar-hash-mismatch',
 ])
 const FINGERPRINT_FILES = Object.freeze([
   'packages/docs-tooling/src/lark/index.js',
@@ -71,6 +75,19 @@ const FINGERPRINT_FILES = Object.freeze([
   'config/lark-docs.config.ts',
   'sidebar-overrides/en/guides.json',
   'sidebar-overrides/en/guides-byoc.json',
+])
+const GIT_TOC_COMPILER_FILES = Object.freeze([
+  'packages/docs-tooling/src/toc/adapters/control-plane.ts',
+  'packages/docs-tooling/src/toc/adapters/dev-sidebar-reader.ts',
+  'packages/docs-tooling/src/toc/adapters/fs-reader.ts',
+  'packages/docs-tooling/src/toc/adapters/page-inventory.ts',
+  'packages/docs-tooling/src/toc/core/channel-routes.ts',
+  'packages/docs-tooling/src/toc/core/compile.ts',
+  'packages/docs-tooling/src/toc/core/control-plane.ts',
+  'packages/docs-tooling/src/toc/core/schema.ts',
+  'packages/docs-tooling/src/toc/core/types.ts',
+  'packages/docs-tooling/src/toc/core/validate.ts',
+  'scripts/docs-workflow/guides-toc-control-plane.js',
 ])
 const SEMANTIC_FIELDS = Object.freeze([
   'record_id', 'placement_type', 'source_file', 'source_hash', 'doc_token',
@@ -324,8 +341,78 @@ function readRegularFileFact(repositoryRoot, relativePath, label, fsImpl = fs, r
   }
 }
 
-function generatorFingerprint({ repositoryRoot, masterSha, fsImpl = fs, rootIdentity = null }) {
+function resolveAssemblyTocSource({ guidesTocSource, candidateSnapshot, env = process.env } = {}) {
+  const raw = guidesTocSource !== undefined && guidesTocSource !== null
+    ? String(guidesTocSource).trim()
+    : (env?.GUIDES_TOC_SOURCE !== undefined && String(env.GUIDES_TOC_SOURCE).trim() !== ''
+      ? String(env.GUIDES_TOC_SOURCE).trim()
+      : (candidateSnapshot?.control_plane_source === 'git-toc' ? 'git' : 'feishu'))
+  if (raw === '' || raw === 'feishu') return 'feishu'
+  if (raw === 'git') return 'git'
+  throw new Error(`Invalid GUIDES_TOC_SOURCE value "${raw}"; expected "feishu" or "git"`)
+}
+
+function resolveAssemblySite({ site, baselineSaasSidebarPath } = {}) {
+  if (site === 'en' || site === 'zh-CN') return site
+  if (typeof baselineSaasSidebarPath === 'string' && baselineSaasSidebarPath.includes('/zh-CN/')) return 'zh-CN'
+  return 'en'
+}
+
+function collectTocYamlPaths(repositoryRoot, site, fsImpl, identity) {
+  const tocPrefix = `toc/${site}/guides`
+  const { target: tocDir, ancestors, ancestorMissing } = safeRepositoryPath(
+    identity.directory,
+    `${tocPrefix}/index.yaml`,
+    `TOC directory ${tocPrefix}`,
+    fsImpl,
+    identity,
+  )
+  const dirPath = path.dirname(tocDir)
+  if (ancestorMissing) {
+    throw new Error(`TOC directory must exist when GUIDES_TOC_SOURCE=git: ${tocPrefix}`)
+  }
+  verifyAncestorChain(ancestors, fsImpl)
+  const stat = fsImpl.lstatSync(dirPath)
+  if (stat.isSymbolicLink() || !stat.isDirectory()) {
+    throw new Error(`TOC directory must be a real directory: ${tocPrefix}`)
+  }
+  const found = []
+  function visit(currentAbs, currentRel) {
+    const entries = fsImpl.readdirSync(currentAbs).sort(compareCodePoints)
+    for (const name of entries) {
+      const childRel = `${currentRel}/${name}`
+      const childAbs = path.join(currentAbs, name)
+      const childStat = fsImpl.lstatSync(childAbs)
+      if (childStat.isSymbolicLink()) {
+        throw new Error(`TOC file must not be a symlink: ${childRel}`)
+      }
+      if (childStat.isDirectory()) {
+        visit(childAbs, childRel)
+        continue
+      }
+      if (childStat.isFile() && /\.ya?ml$/i.test(name)) {
+        found.push(childRel)
+      }
+    }
+  }
+  visit(dirPath, tocPrefix)
+  found.sort(compareCodePoints)
+  if (found.length === 0) {
+    throw new Error(`TOC directory contains no YAML files: ${tocPrefix}`)
+  }
+  return found
+}
+
+function generatorFingerprint({
+  repositoryRoot,
+  masterSha,
+  fsImpl = fs,
+  rootIdentity = null,
+  guidesTocSource = 'feishu',
+  site = 'en',
+}) {
   requireSha(masterSha, SHA40, 'masterSha')
+  const source = resolveAssemblyTocSource({ guidesTocSource, env: {} })
   const identity = rootIdentity || recordDirectoryIdentity(repositoryRoot, fsImpl)
   verifyDirectoryIdentity(identity, fsImpl)
   const files = FINGERPRINT_FILES.map(relativePath => {
@@ -333,13 +420,41 @@ function generatorFingerprint({ repositoryRoot, masterSha, fsImpl = fs, rootIden
     if (!fact.present || !fact.valid) throw new Error(`Generator fingerprint file must be a regular non-symlink file: ${relativePath}`)
     return { path: relativePath, bytesBase64: fact.bytes.toString('base64') }
   })
-  return hashCanonical({ fingerprintSchemaVersion: 1, masterSha, files })
+  if (source !== 'git') {
+    return hashCanonical({ fingerprintSchemaVersion: 1, masterSha, files })
+  }
+  const resolvedSite = resolveAssemblySite({ site })
+  const tocYamlPaths = collectTocYamlPaths(repositoryRoot, resolvedSite, fsImpl, identity)
+  const tocFiles = [...GIT_TOC_COMPILER_FILES, ...tocYamlPaths].map(relativePath => {
+    const fact = readRegularFileFact(repositoryRoot, relativePath, `Git TOC fingerprint file ${relativePath}`, fsImpl, identity)
+    if (!fact.present || !fact.valid) throw new Error(`Git TOC fingerprint file must be a regular non-symlink file: ${relativePath}`)
+    return { path: relativePath, bytesBase64: fact.bytes.toString('base64') }
+  })
+  return hashCanonical({
+    fingerprintSchemaVersion: 1,
+    masterSha,
+    files,
+    guidesTocSource: 'git',
+    site: resolvedSite,
+    tocFiles,
+  })
 }
 
 function validateCommittedDescriptor(value) {
-  exactKeys(value, DESCRIPTOR_KEYS, 'Guides committed descriptor')
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Guides committed descriptor must be an object')
+  const allowedKeys = new Set([...DESCRIPTOR_KEYS, ...OPTIONAL_DESCRIPTOR_KEYS])
+  const actualKeys = Object.keys(value)
+  for (const required of DESCRIPTOR_KEYS) {
+    if (!Object.hasOwn(value, required)) throw new Error('Guides committed descriptor has invalid or extra keys')
+  }
+  for (const key of actualKeys) {
+    if (!allowedKeys.has(key)) throw new Error('Guides committed descriptor has invalid or extra keys')
+  }
   if (value.schemaVersion !== 1) throw new Error('Unsupported Guides committed descriptor schemaVersion')
   for (const key of DESCRIPTOR_KEYS.filter(key => key.endsWith('Sha256'))) requireSha(value[key], SHA256, `Guides committed descriptor ${key}`)
+  if (Object.hasOwn(value, 'releasesSidebarSha256')) {
+    requireSha(value.releasesSidebarSha256, SHA256, 'Guides committed descriptor releasesSidebarSha256')
+  }
   return value
 }
 
@@ -382,9 +497,10 @@ function validateRequestedAssemblyInputs({ plan, receipt, candidateSnapshot }) {
 function decideAssembly(options) {
   const {
     candidateSnapshot, incrementalPlan, tableCount,
-    baselineDescriptorPath, baselineSaasSidebarPath, baselineByocSidebarPath,
+    baselineDescriptorPath, baselineSaasSidebarPath, baselineByocSidebarPath, baselineReleasesSidebarPath,
     repositoryRoot, baselineRoot, masterSha, devBaselineSha, baselineSourceSha,
     generatedAt = new Date().toISOString(), fsImpl = fs,
+    guidesTocSource, site, env = process.env,
   } = options || {}
   if (typeof repositoryRoot !== 'string' || !repositoryRoot) throw new Error('repositoryRoot is required')
   if (typeof baselineRoot !== 'string' || !baselineRoot) throw new Error('baselineRoot is required')
@@ -424,8 +540,17 @@ function decideAssembly(options) {
     semanticSourceGraphSha256 = hashCanonical(semanticSourceProjection(effective))
     navigationOwnershipSha256 = hashCanonical(navigationOwnershipProjection(effective))
   }
+  const resolvedTocSource = resolveAssemblyTocSource({ guidesTocSource, candidateSnapshot: effective, env })
+  const resolvedSite = resolveAssemblySite({ site, baselineSaasSidebarPath })
   const masterRootIdentity = recordDirectoryIdentity(repositoryRoot, fsImpl)
-  const generatorFingerprintSha256 = generatorFingerprint({ repositoryRoot, masterSha, fsImpl, rootIdentity: masterRootIdentity })
+  const generatorFingerprintSha256 = generatorFingerprint({
+    repositoryRoot,
+    masterSha,
+    fsImpl,
+    rootIdentity: masterRootIdentity,
+    guidesTocSource: resolvedTocSource,
+    site: resolvedSite,
+  })
   const baselineRootIdentity = recordDirectoryIdentity(baselineRoot, fsImpl)
   const descriptor = descriptorFact(baselineRoot, baselineDescriptorPath, fsImpl, baselineRootIdentity)
   const saas = readRegularFileFact(baselineRoot, baselineSaasSidebarPath, 'Baseline SaaS sidebar', fsImpl, baselineRootIdentity)
@@ -447,6 +572,17 @@ function decideAssembly(options) {
     if (generatorFingerprintSha256 !== descriptor.descriptor.generatorFingerprintSha256) reasons.push('generator-fingerprint-mismatch')
     if (saas.valid && saas.sha256 !== descriptor.descriptor.saasSidebarSha256) reasons.push('saas-sidebar-hash-mismatch')
     if (byoc.valid && byoc.sha256 !== descriptor.descriptor.byocSidebarSha256) reasons.push('byoc-sidebar-hash-mismatch')
+    const checkReleasesSidebar = resolvedTocSource === 'git' || Object.hasOwn(descriptor.descriptor, 'releasesSidebarSha256')
+    if (checkReleasesSidebar) {
+      const releasesPath = baselineReleasesSidebarPath
+        || (typeof baselineSaasSidebarPath === 'string'
+          ? baselineSaasSidebarPath.replace(/guides\.sidebar\.js$/, 'releases.sidebar.js')
+          : `generated/${resolvedSite}/sidebars/releases.sidebar.js`)
+      const releases = readRegularFileFact(baselineRoot, releasesPath, 'Baseline releases sidebar', fsImpl, baselineRootIdentity)
+      if (!releases.present) reasons.push('baseline-releases-sidebar-missing')
+      else if (!releases.valid) reasons.push('baseline-releases-sidebar-invalid')
+      else if (releases.sha256 !== descriptor.descriptor.releasesSidebarSha256) reasons.push('releases-sidebar-hash-mismatch')
+    }
   }
   const decision = {
     schemaVersion: 1,
@@ -690,8 +826,8 @@ function readJsonPath(repositoryRoot, relativePath, label) {
   try { return JSON.parse(fact.bytes.toString('utf8')) } catch (error) { throw new Error(`${label} must contain valid JSON: ${error.message}`) }
 }
 
-function parseFlags(values, required) {
-  const allowed = new Set(required)
+function parseFlags(values, required, optional = []) {
+  const allowed = new Set([...required, ...optional])
   const parsed = {}
   if (values.length % 2 !== 0) throw new Error('CLI flags require values; positional arguments are forbidden')
   for (let index = 0; index < values.length; index += 2) {
@@ -709,7 +845,11 @@ function parseFlags(values, required) {
 function main(argv = process.argv.slice(2)) {
   const [operation, ...values] = argv
   if (operation === 'decide') {
-    const args = parseFlags(values, ['repository-root', 'baseline-root', 'candidate-snapshot', 'incremental-plan', 'baseline-descriptor', 'baseline-saas-sidebar', 'baseline-byoc-sidebar', 'master-sha', 'dev-baseline-sha', 'baseline-source-sha', 'table-count', 'output'])
+    const args = parseFlags(
+      values,
+      ['repository-root', 'baseline-root', 'candidate-snapshot', 'incremental-plan', 'baseline-descriptor', 'baseline-saas-sidebar', 'baseline-byoc-sidebar', 'master-sha', 'dev-baseline-sha', 'baseline-source-sha', 'table-count', 'output'],
+      ['baseline-releases-sidebar'],
+    )
     if (!/^(0|[1-9][0-9]*)$/.test(args['table-count'])) throw new Error('--table-count must be a nonnegative decimal integer')
     const decision = decideAssembly({
       repositoryRoot: args['repository-root'],
@@ -719,6 +859,7 @@ function main(argv = process.argv.slice(2)) {
       baselineDescriptorPath: args['baseline-descriptor'],
       baselineSaasSidebarPath: args['baseline-saas-sidebar'],
       baselineByocSidebarPath: args['baseline-byoc-sidebar'],
+      ...(args['baseline-releases-sidebar'] ? { baselineReleasesSidebarPath: args['baseline-releases-sidebar'] } : {}),
       masterSha: args['master-sha'], devBaselineSha: args['dev-baseline-sha'], baselineSourceSha: args['baseline-source-sha'],
       tableCount: Number(args['table-count']),
     })
@@ -751,34 +892,58 @@ function main(argv = process.argv.slice(2)) {
     return sha256
   }
   if (operation === 'write-descriptor') {
-    const args = parseFlags(values, ['repository-root', 'decision', 'expected-master-sha', 'expected-dev-baseline-sha', 'expected-decision-sha256', 'saas-sidebar', 'byoc-sidebar', 'output'])
+    const args = parseFlags(
+      values,
+      ['repository-root', 'decision', 'expected-master-sha', 'expected-dev-baseline-sha', 'expected-decision-sha256', 'saas-sidebar', 'byoc-sidebar', 'output'],
+      ['releases-sidebar'],
+    )
     const decision = validateAssemblyDecision(readJsonPath(args['repository-root'], args.decision, 'Guides assembly decision'), {
       masterSha: args['expected-master-sha'], devBaselineSha: args['expected-dev-baseline-sha'],
     })
     const saas = readRegularFileFact(args['repository-root'], args['saas-sidebar'], 'SaaS sidebar')
     const byoc = readRegularFileFact(args['repository-root'], args['byoc-sidebar'], 'BYOC sidebar')
     if (!saas.valid || !byoc.valid) throw new Error('Descriptor sidebars must be regular non-symlink files')
+    let releasesSha256
+    if (args['releases-sidebar']) {
+      const releases = readRegularFileFact(args['repository-root'], args['releases-sidebar'], 'Releases sidebar')
+      if (releases.present) {
+        if (!releases.valid) throw new Error('Descriptor releases sidebar must be a regular non-symlink file')
+        releasesSha256 = releases.sha256
+      }
+    }
     return writeCommittedDescriptor({
       repositoryRoot: args['repository-root'], outputPath: args.output, decision,
       expectedMasterSha: args['expected-master-sha'], expectedDevBaselineSha: args['expected-dev-baseline-sha'],
       expectedDecisionSha256: args['expected-decision-sha256'],
       descriptor: {
-      schemaVersion: 1,
-      semanticSourceGraphSha256: decision.semanticSourceGraphSha256,
-      navigationOwnershipSha256: decision.navigationOwnershipSha256,
-      generatorFingerprintSha256: decision.generatorFingerprintSha256,
-      saasSidebarSha256: saas.sha256,
-      byocSidebarSha256: byoc.sha256,
+        schemaVersion: 1,
+        semanticSourceGraphSha256: decision.semanticSourceGraphSha256,
+        navigationOwnershipSha256: decision.navigationOwnershipSha256,
+        generatorFingerprintSha256: decision.generatorFingerprintSha256,
+        saasSidebarSha256: saas.sha256,
+        byocSidebarSha256: byoc.sha256,
+        ...(releasesSha256 ? { releasesSidebarSha256: releasesSha256 } : {}),
       },
     })
   }
   if (operation === 'verify-descriptor') {
-    const args = parseFlags(values, ['repository-root', 'descriptor', 'saas-sidebar', 'byoc-sidebar'])
+    const args = parseFlags(
+      values,
+      ['repository-root', 'descriptor', 'saas-sidebar', 'byoc-sidebar'],
+      ['releases-sidebar'],
+    )
     const descriptor = validateCommittedDescriptor(readJsonPath(args['repository-root'], args.descriptor, 'Guides committed descriptor'))
     const saas = readRegularFileFact(args['repository-root'], args['saas-sidebar'], 'SaaS sidebar')
     const byoc = readRegularFileFact(args['repository-root'], args['byoc-sidebar'], 'BYOC sidebar')
     if (!saas.valid || saas.sha256 !== descriptor.saasSidebarSha256) throw new Error('SaaS sidebar hash mismatch')
     if (!byoc.valid || byoc.sha256 !== descriptor.byocSidebarSha256) throw new Error('BYOC sidebar hash mismatch')
+    if (Object.hasOwn(descriptor, 'releasesSidebarSha256')) {
+      const releasesPath = args['releases-sidebar'] || args['saas-sidebar'].replace(/guides\.sidebar\.js$/, 'releases.sidebar.js')
+      const releases = readRegularFileFact(args['repository-root'], releasesPath, 'Releases sidebar')
+      if (!releases.valid || releases.sha256 !== descriptor.releasesSidebarSha256) {
+        throw new Error('Releases sidebar hash mismatch')
+      }
+    }
     return descriptor
   }
   if (operation === 'write-result') {

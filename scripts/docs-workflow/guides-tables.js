@@ -46,6 +46,7 @@ function buildGuidesTableMatrix({ site, plan, snapshot, forceFull = false }) {
   if (!SITES.has(site)) throw new Error('Guides table matrix site must be en or zh-CN')
   if (!plan || !['full', 'incremental'].includes(plan.mode)) throw new Error('Guides fetch plan mode must be full or incremental')
   if (!snapshot || snapshot.manual !== 'guides' || snapshot.schema_version !== 3 || !Array.isArray(snapshot.navigation_records)) throw new Error('Guides snapshot schema v3 navigation records are required')
+  if (snapshot.control_plane_source === 'git-toc' || plan.control_plane_source === 'git-toc') return []
   const current = currentOwnership(snapshot)
   if (typeof forceFull !== 'boolean') throw new Error('Guides table matrix forceFull must be boolean')
   if (plan.selection_mode === 'requested') {

@@ -12,7 +12,7 @@ import {
 import {publicationPreservedPaths, resolveManualPublication} from '../manuals/registry.ts';
 import type {SiteId} from '../manuals/schema.ts';
 import {atomicReplace, ownedTreeCommit, type AtomicReplaceOptions} from '../publication/atomicReplace.ts';
-import {publicationOwnedTargets} from '../publication/diagnostics.ts';
+import {optionalGuidesSidebarTargets, publicationOwnedTargets} from '../publication/diagnostics.ts';
 import {assertNotRetiredPublicationEvidence} from '../publication/retiredManifests.ts';
 import {
   captureSecureInventory,
@@ -489,7 +489,7 @@ function stagedManifestFiles(repositoryRoot: string, group: PublicationGroup): r
     const publication = resolveManualPublication(manual, group.site).publication;
     const stageRoot = manualStagePath(group.site, manual);
     const additionalOwnedPaths = group.site === 'zh-CN' && manual === 'guides'
-      ? ['generated/zh-CN/sidebars/tools.sidebar.js']
+      ? ['generated/zh-CN/sidebars/tools.sidebar.js', 'generated/zh-CN/sidebars/releases.sidebar.js']
       : [];
     const additionalStageRoots = additionalOwnedPaths
       .map(ownedPath => `${stageRoot}/${ownedPath}`)
@@ -622,11 +622,14 @@ function sourceForManifestFile(repositoryRoot: string, group: PublicationGroup, 
       );
     }
   }
-  if (group.site === 'zh-CN' && group.manuals.includes('guides') && target === 'generated/zh-CN/sidebars/tools.sidebar.js') {
+  if (group.site === 'zh-CN' && group.manuals.includes('guides')
+    && (target === 'generated/zh-CN/sidebars/tools.sidebar.js' || target === 'generated/zh-CN/sidebars/releases.sidebar.js')) {
     return resolveSecureRepositoryPath(
       repositoryRoot,
       `${manualStagePath(group.site, 'guides')}/${target}`,
-      'Staged manifest-owned Tools sidebar',
+      target === 'generated/zh-CN/sidebars/releases.sidebar.js'
+        ? 'Staged manifest-owned Releases sidebar'
+        : 'Staged manifest-owned Tools sidebar',
       {finalKind: 'file'},
     );
   }
@@ -638,7 +641,8 @@ function stageOwningManual(group: PublicationGroup, target: string): string {
     const publication = resolveManualPublication(manual, group.site).publication;
     if (target === publication.sidebarPath || target.startsWith(`${publication.contentRoot}/`)) return manual;
   }
-  if (group.site === 'zh-CN' && group.manuals.includes('guides') && target === 'generated/zh-CN/sidebars/tools.sidebar.js') return 'guides';
+  if (group.site === 'zh-CN' && group.manuals.includes('guides')
+    && (target === 'generated/zh-CN/sidebars/tools.sidebar.js' || target === 'generated/zh-CN/sidebars/releases.sidebar.js')) return 'guides';
   throw new Error(`No staged manual owns manifest file: ${target}`);
 }
 
@@ -673,7 +677,10 @@ function seedCurrentPublicationStage(
   const manifest = group.publicationManifest ? readManifestAt(baselineRoot, group.publicationManifest, group) : null;
   const targets = manifest
     ? manifest.files.filter(file => (
-        file === context.publication.sidebarPath || file.startsWith(`${context.publication.outputDir}/`)
+        file === context.publication.sidebarPath
+        || file.startsWith(`${context.publication.outputDir}/`)
+        || (group.site === 'zh-CN' && context.request.manual === 'guides'
+          && (file === 'generated/zh-CN/sidebars/tools.sidebar.js' || file === 'generated/zh-CN/sidebars/releases.sidebar.js'))
       ))
     : publicationOwnedTargets(context.request.site, context.publication);
   const liveCommit = ownedTreeCommit(context.repositoryRoot, targets);
@@ -698,6 +705,11 @@ function seedCurrentPublicationStage(
   validateStageFilesystem(sourceOutput);
   copySecureTree(sourceRoot, context.publication.outputDir, context.repositoryRoot, staged.outputPath, 'Seeded publication output');
   copyRegularPublicationFile(sourceRoot, context.stagePath, context.publication.sidebarPath);
+  for (const optionalTarget of optionalGuidesSidebarTargets(context.request.site, context.publication)) {
+    if (securePathExists(sourceRoot, optionalTarget, 'Seeded optional guides sidebar')) {
+      copyRegularPublicationFile(sourceRoot, context.stagePath, optionalTarget);
+    }
+  }
 }
 
 async function prepareManifestOwnedBaseline(
@@ -758,12 +770,16 @@ async function prepareTreeOwnedBaseline(
     const publication = resolveManualPublication(manual, group.site).publication;
     return publicationOwnedTargets(group.site, publication);
   }))].sort((left, right) => left.localeCompare(right, 'en'));
+  const optionalTargets = new Set(group.manuals.flatMap(manual => {
+    const publication = resolveManualPublication(manual, group.site).publication;
+    return optionalGuidesSidebarTargets(group.site, publication);
+  }));
   const restoreStageRelative = `${publicationGroupStagePath(group.site, groupName)}/baseline-restore`;
   removeSecureStageTree(repositoryRoot, restoreStageRelative, 'Immutable baseline restore stage');
   try {
     const restoreStage = ensureSecureDirectory(repositoryRoot, restoreStageRelative, 'Immutable baseline restore stage');
     for (const target of targets) {
-      if (!copyPublicationTarget(baselineRoot, restoreStage, target)) {
+      if (!copyPublicationTarget(baselineRoot, restoreStage, target) && !optionalTargets.has(target)) {
         copyPublicationTarget(repositoryRoot, restoreStage, target);
       }
     }

@@ -12,6 +12,7 @@ describe('site-owned publication groups', () => {
         'content/en/byoc',
         'generated/en/sidebars/guides.sidebar.js',
         'generated/en/sidebars/guides-byoc.sidebar.js',
+        'generated/en/sidebars/releases.sidebar.js',
       ],
     });
   });
@@ -26,6 +27,7 @@ describe('site-owned publication groups', () => {
         'generated/zh-CN/sidebars/guides.sidebar.js',
         'generated/zh-CN/sidebars/guides-byoc.sidebar.js',
         'generated/zh-CN/sidebars/tools.sidebar.js',
+        'generated/zh-CN/sidebars/releases.sidebar.js',
       ],
       publicationManifest: 'generated/zh-CN/manifests/guides-source-publication.json',
     });
