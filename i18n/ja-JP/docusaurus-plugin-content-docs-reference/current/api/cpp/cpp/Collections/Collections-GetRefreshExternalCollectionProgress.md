@@ -1,16 +1,16 @@
 ---
 title: "GetRefreshExternalCollectionProgress() | C++"
-slug: /cpp/cpp/Management-GetRefreshExternalCollectionProgress
+slug: /cpp/cpp/Collections-GetRefreshExternalCollectionProgress
 sidebar_label: "GetRefreshExternalCollectionProgress()"
 beta: false
 added_since: v3.0.x
 last_modified: FALSE
 deprecate_since: false
 notebook: false
-description: "この操作は、外部コレクションのリフレッシュジョブの進捗状況を取得します。ジョブの完了をポーリングし、失敗理由を確認するために使用します。 | C++"
+description: "この操作は、外部コレクションのリフレッシュジョブの進行状況を取得します。ジョブの完了をポーリングし、失敗理由を確認するために使用します。 | C++"
 type: docx
 token: X9AodAxugobD0Yxt7S9c27z9nNg
-sidebar_position: 23
+sidebar_position: 39
 keywords: 
   - Zilliz Cloud
   - Milvus とは
@@ -27,7 +27,7 @@ displayed_sidebar: cppSidebar
 
 # GetRefreshExternalCollectionProgress()
 
-この操作は、外部コレクションのリフレッシュジョブの進捗状況を取得します。ジョブの完了をポーリングし、失敗理由を確認するために使用します。
+この操作は、外部コレクションのリフレッシュジョブの進行状況を取得します。ジョブの完了をポーリングし、失敗理由を確認するために使用します。
 
 ```cpp
 Status GetRefreshExternalCollectionProgress(const GetRefreshExternalCollectionProgressRequest& request, GetRefreshExternalCollectionProgressResponse& response)
@@ -54,19 +54,19 @@ auto request = milvus::GetRefreshExternalCollectionProgressRequest()
 
 *[Status](./Client-Status)*
 
-操作が成功したかどうかを示す [Status](./Client-Status) を返します。リフレッシュジョブの情報は、レスポンスオブジェクトに含まれています。
+操作が成功したかどうかを示す [Status](./Client-Status) を返します。リフレッシュジョブ情報はレスポンスオブジェクトに格納されます。
 
 - **response** (*GetRefreshExternalCollectionProgressResponse*)
 
     - **JobInfo** (*const RefreshExternalCollectionJobInfo&*)
 
-        リフレッシュジョブの情報を取得します。以下のメンバーは `RefreshExternalCollectionJobInfo` に属します。
-        詳細は [RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo) を参照してください。
-**ERROR HANDLING:**
+        リフレッシュジョブ情報を取得します。次のメンバーは `RefreshExternalCollectionJobInfo` に属します。
+        詳細は、[RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo) を参照してください。
+**エラー処理：**
 
 - **[Status](./Client-Status)**
 
-    失敗は、返された [Status](./Client-Status) を通じて報告されます。SDK は内部例外を OK 以外の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
+    失敗は、返された [Status](./Client-Status) を介して報告されます。SDK は内部例外を非 OK の [Status](./Client-Status) に変換します。パブリック API 呼び出しは例外をスローしません。失敗の詳細については、`status.IsOk()` と `status.Message()` を確認してください。
 
 ## 例\{#example}
 
@@ -86,3 +86,4 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 ```
+

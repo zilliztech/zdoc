@@ -1,22 +1,22 @@
 ---
 title: "RefreshExternalCollectionJobInfo | C++"
-slug: /cpp/cpp/Management-RefreshExternalCollectionJobInfo
+slug: /cpp/cpp/Collections-RefreshExternalCollectionJobInfo
 sidebar_label: "RefreshExternalCollectionJobInfo"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このクラスは、`ListRefreshExternalCollectionJobs()` と `GetRefreshExternalCollectionProgress()` から返される、外部コレクションのリフレッシュジョブに関する情報を保持します。各フィールドには、対応する `Set*()` セッターがあります。 | C++"
+description: "このクラスは、`ListRefreshExternalCollectionJobs()` および `GetRefreshExternalCollectionProgress()` から返される、外部コレクションのリフレッシュジョブの情報を保持します。各フィールドには対応する `Set*()` セッターがあります。 | C++"
 type: origin
-token: shared-Management-RefreshExternalCollectionJobInfo
+token: shared-Collections-RefreshExternalCollectionJobInfo
 displayed_sidebar: cppSidebar
 
 ---
 
 # RefreshExternalCollectionJobInfo
 
-このクラスは、`ListRefreshExternalCollectionJobs()` と `GetRefreshExternalCollectionProgress()` から返される、外部コレクションのリフレッシュジョブに関する情報を保持します。各フィールドには、対応する `Set*()` セッターがあります。
+このクラスは、`ListRefreshExternalCollectionJobs()` および `GetRefreshExternalCollectionProgress()` から返される、外部コレクションのリフレッシュジョブの情報を保持します。各フィールドには対応する `Set*()` セッターがあります。
 
 **メソッド:**
 
@@ -30,11 +30,11 @@ displayed_sidebar: cppSidebar
 
 - `RefreshExternalCollectionStateCode State() const`
 
-    リフレッシュジョブの現在の状態です。[RefreshExternalCollectionStateCode](./Management-RefreshExternalCollectionStateCode) を参照してください。
+    リフレッシュジョブの現在の状態です。詳細は、[RefreshExternalCollectionStateCode](./Collections-RefreshExternalCollectionStateCode) を参照してください。
 
 - `int32_t Progress() const`
 
-    リフレッシュの進行状況をパーセント（0〜100）で示します。
+    リフレッシュの進行状況をパーセント（0～100）で示します。
 
 - `const std::string& Reason() const`
 
@@ -42,7 +42,7 @@ displayed_sidebar: cppSidebar
 
 - `const std::string& ExternalSource() const`
 
-    外部データソースです（S3 パスなど）。
+    外部データソース（例：S3 パス）です。
 
 - `uint64_t StartTime() const`
 

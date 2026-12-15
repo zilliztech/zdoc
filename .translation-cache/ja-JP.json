@@ -3746,9 +3746,9 @@
       "translatedAt": "2026-12-08T17:40:48.697Z"
     },
     "content/en/reference/api/cpp/cpp/Client/Client-Status.md": {
-      "sourceHash": "52a7d646ceaaac434b6af459d863d586efd42b580bf17b64a2a548f3a7fa4176",
+      "sourceHash": "18acd054504ea2fc71f4bf1c14db7d4e35efac24f86e1422393bfbd845f475f8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Client/Client-Status.md",
-      "translatedAt": "2026-12-10T13:45:40.651Z"
+      "translatedAt": "2026-12-15T05:52:02.357Z"
     },
     "content/en/reference/api/cpp/cpp/Client/Client-UseDatabase.md": {
       "sourceHash": "a3bed3b0667a0b1c4e017ced553a53a7a02bae2368423c5c2de8b61ff77b899f",
@@ -3895,6 +3895,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Collections/Collections-GetCollectionStats.md",
       "translatedAt": "2026-12-08T17:40:48.697Z"
     },
+    "content/en/reference/api/cpp/cpp/Collections/Collections-GetRefreshExternalCollectionProgress.md": {
+      "sourceHash": "5efe2fd5cdcdabb37bc8c600b6a93ac0cedc2c80ca0ab777e5fb177e37482105",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Collections/Collections-GetRefreshExternalCollectionProgress.md",
+      "translatedAt": "2026-12-15T05:52:02.357Z"
+    },
     "content/en/reference/api/cpp/cpp/Collections/Collections-HasCollection.md": {
       "sourceHash": "8f717dce2ae461a34fe44d35968ea0d3b18ff041099971f460c8bcf2c7a239fa",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Collections/Collections-HasCollection.md",
@@ -3909,6 +3914,26 @@
       "sourceHash": "ef4a04ba47d424c9de606fda55a3505e1df423e61be9754f12d4866d04946580",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Collections/Collections-ListCollections.md",
       "translatedAt": "2026-12-08T17:40:48.697Z"
+    },
+    "content/en/reference/api/cpp/cpp/Collections/Collections-ListRefreshExternalCollectionJobs.md": {
+      "sourceHash": "7b01817006ee5bcb178309186490aa78aafdd8245172f2c9b97e52b29a3c1f50",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Collections/Collections-ListRefreshExternalCollectionJobs.md",
+      "translatedAt": "2026-12-15T05:52:02.357Z"
+    },
+    "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollection.md": {
+      "sourceHash": "29df1775306bba3d29dce87cd7835762587db77748ca446d6659de22101fe0d1",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Collections/Collections-RefreshExternalCollection.md",
+      "translatedAt": "2026-12-15T05:52:02.357Z"
+    },
+    "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionJobInfo.md": {
+      "sourceHash": "eb6fda92ee5cb1f691472e3dae29d40be4da725f7192720a35932b41b771cc75",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionJobInfo.md",
+      "translatedAt": "2026-12-15T05:52:02.357Z"
+    },
+    "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionStateCode.md": {
+      "sourceHash": "af3777289c269c8a1b2ff3f25d8d1d031d4a0625ddb7f6dddadd0ee21da275bb",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionStateCode.md",
+      "translatedAt": "2026-12-15T05:52:02.357Z"
     },
     "content/en/reference/api/cpp/cpp/Collections/Collections-RenameCollection.md": {
       "sourceHash": "cdc6ead1e35763c4141ba5aa3d465ae4ee3babe14e17da4c2da1d665226e407a",
@@ -4105,11 +4130,6 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Management/Management-GetLoadState.md",
       "translatedAt": "2026-12-08T17:40:48.697Z"
     },
-    "content/en/reference/api/cpp/cpp/Management/Management-GetRefreshExternalCollectionProgress.md": {
-      "sourceHash": "4a5e323337d86da78d6b6cbd65a9f42a451a6341a5a78fbf37616515aa1b8f67",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Management/Management-GetRefreshExternalCollectionProgress.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
-    },
     "content/en/reference/api/cpp/cpp/Management/Management-IndexDesc.md": {
       "sourceHash": "842004fc0b42204dbf94f58a74db62a5161a5f3649c141c06d020abec75bfd9c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Management/Management-IndexDesc.md",
@@ -4145,11 +4165,6 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Management/Management-ListQuerySegments.md",
       "translatedAt": "2026-12-08T17:40:48.697Z"
     },
-    "content/en/reference/api/cpp/cpp/Management/Management-ListRefreshExternalCollectionJobs.md": {
-      "sourceHash": "6cbf64254d22e8d0b5f66a8a3641b16734c3e28a6b98de920c7d38461c92e76d",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Management/Management-ListRefreshExternalCollectionJobs.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
-    },
     "content/en/reference/api/cpp/cpp/Management/Management-LoadCollection.md": {
       "sourceHash": "6d5b87cc3290f1d82020dfe72fed95d96e8da89d39808a02839d3fccc54b8ce3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Management/Management-LoadCollection.md",
@@ -4163,21 +4178,6 @@
     "content/en/reference/api/cpp/cpp/Management/Management-Optimize.md": {
       "sourceHash": "b7b67901cbbbea7bc79c13d6026162b2b0fbeb78a614ebc95b4f3be88cfefc6e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Management/Management-Optimize.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
-    },
-    "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollection.md": {
-      "sourceHash": "c7c9938fc6134762014d990b0bcd382c6a9f1b57cb91d9798fc20af70170f4ee",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Management/Management-RefreshExternalCollection.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
-    },
-    "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionJobInfo.md": {
-      "sourceHash": "667254bad65787a096041cfd9a27c5ac5eb77195b3cc032bc05547c385f85767",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Management/Management-RefreshExternalCollectionJobInfo.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
-    },
-    "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionStateCode.md": {
-      "sourceHash": "6611579b7a8d8355286551fc76241a88d2b642e3df0b684ab54c5903fce77ed8",
-      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Management/Management-RefreshExternalCollectionStateCode.md",
       "translatedAt": "2026-12-08T17:40:48.697Z"
     },
     "content/en/reference/api/cpp/cpp/Management/Management-RefreshLoad.md": {

@@ -1,6 +1,6 @@
 ---
 title: "RefreshExternalCollectionStateCode | C++"
-slug: /cpp/cpp/Management-RefreshExternalCollectionStateCode
+slug: /cpp/cpp/Collections-RefreshExternalCollectionStateCode
 sidebar_label: "RefreshExternalCollectionStateCode"
 beta: FALSE
 added_since: FALSE
@@ -9,7 +9,7 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "この列挙型は、外部コレクションのリフレッシュジョブの状態を表します。リフレッシュジョブは `IN_PROGRESS` から `COMPLETED` または `FAILED` に遷移します。 | C++"
 type: origin
-token: shared-Management-RefreshExternalCollectionStateCode
+token: shared-Collections-RefreshExternalCollectionStateCode
 displayed_sidebar: cppSidebar
 
 ---
@@ -31,7 +31,7 @@ enum class RefreshExternalCollectionStateCode {
 
 - **PENDING**（0）
 
-    リフレッシュジョブは保留中です。
+    リフレッシュジョブは待機中です。
 
 - **IN_PROGRESS**（1）
 
