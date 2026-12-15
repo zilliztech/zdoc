@@ -290,10 +290,34 @@ async function generateCloudSources({
       continue
     }
 
+    const isGitTocCandidate = candidate.control_plane_source === 'git-toc'
+    let effectivePublish = pinnedInput.publish
+    if (isGitTocCandidate) {
+      const recordTargets = Array.isArray(record.publish_targets) && record.publish_targets.length > 0
+        ? record.publish_targets
+        : Array.isArray(record.targets) ? record.targets : []
+      const allowedManuals = new Set(
+        recordTargets
+          .map(target => (target === 'zilliz.paas' ? 'guides-byoc' : target === 'zilliz.saas' ? 'guides' : null))
+          .filter(Boolean),
+      )
+      if (allowedManuals.size > 0) {
+        effectivePublish = pinnedInput.publish.filter(entry => allowedManuals.has(entry.manual))
+        if (effectivePublish.length === 0) {
+          throw new Error(
+            `Cloud page "${pageId}" (${record.record_id}) targets (${recordTargets.join(', ')}) do not match any page.yaml publish manual`,
+          )
+        }
+      }
+    }
+    const effectivePinnedInput = effectivePublish === pinnedInput.publish
+      ? pinnedInput
+      : { ...pinnedInput, publish: effectivePublish }
+
     const { inputsSha256 } = cloudRoutingAdapter.computeCloudCacheIdentity({
       page: pageId,
       pageUrl,
-      pinnedInput,
+      pinnedInput: effectivePinnedInput,
       navigation: {
         title: nav.title,
         slug: nav.slug,
@@ -310,7 +334,7 @@ async function generateCloudSources({
       previousRecord,
       pageId,
       pageUrl,
-      publish: pinnedInput.publish,
+      publish: effectivePublish,
       inputsSha256,
     })
 
@@ -325,7 +349,7 @@ async function generateCloudSources({
         page_url: pageUrl,
         page: pageId,
         record_id: record.record_id,
-        publish: pinnedInput.publish,
+        publish: effectivePublish,
         inputs_sha256: inputsSha256,
         outputs,
         receipt: receiptRef,
@@ -335,9 +359,9 @@ async function generateCloudSources({
         page_url: pageUrl,
         page: pageId,
         record_id: record.record_id,
-        legacy_feishu_doc_token: reused.receipt.legacy_feishu_doc_token || pinnedInput.legacyFeishuDocToken || null,
+        legacy_feishu_doc_token: reused.receipt.legacy_feishu_doc_token || effectivePinnedInput.legacyFeishuDocToken || null,
         anchors: reused.anchors,
-        publish: pinnedInput.publish,
+        publish: effectivePublish,
       })
       continue
     }
@@ -349,7 +373,7 @@ async function generateCloudSources({
         devRoot: baselineRoot || workspace,
         pageId,
         pageUrl,
-        pinnedInput,
+        pinnedInput: effectivePinnedInput,
         configTexts: pinned.configTexts,
         masterSha,
         devCommit: devBaselineSha || undefined,
@@ -376,7 +400,7 @@ async function generateCloudSources({
         page_url: pageUrl,
         page: pageId,
         record_id: record.record_id,
-        publish: pinnedInput.publish,
+        publish: effectivePublish,
         inputs_sha256: inputsSha256,
         outputs,
         receipt: receiptRef,
@@ -386,9 +410,9 @@ async function generateCloudSources({
         page_url: pageUrl,
         page: pageId,
         record_id: record.record_id,
-        legacy_feishu_doc_token: buildResult.receipt.legacy_feishu_doc_token || pinnedInput.legacyFeishuDocToken || null,
+        legacy_feishu_doc_token: buildResult.receipt.legacy_feishu_doc_token || effectivePinnedInput.legacyFeishuDocToken || null,
         anchors: buildResult.anchors || {},
-        publish: pinnedInput.publish,
+        publish: effectivePublish,
       })
     } else {
       const fallback = tryLoadBaselineFallback({ baselineRoot, baselineActiveEntry: baselineEntry, pageId })
@@ -530,8 +554,30 @@ function effectiveCloudSnapshot(candidate, handoff) {
         const rec = snapshot.records[matchIndex]
         rec.output_paths = outcome.outputs.map(out => out.path).sort()
         rec.publish_targets = [...new Set(outcome.outputs.map(out => (out.manual === 'guides-byoc' ? 'zilliz.paas' : 'zilliz.saas')))].sort()
-        if (outcome.inputs_sha256 && rec.cloud_page) {
-          rec.cloud_page.inputs_sha256 = outcome.inputs_sha256
+        if (snapshot.control_plane_source === 'git-toc') {
+          rec.targets = [...rec.publish_targets]
+        }
+        if (rec.cloud_page) {
+          if (outcome.inputs_sha256) rec.cloud_page.inputs_sha256 = outcome.inputs_sha256
+          if (Array.isArray(outcome.publish) && outcome.publish.length > 0) {
+            rec.cloud_page.publish = outcome.publish.map(entry => ({ manual: entry.manual, path: entry.path }))
+          }
+        }
+        if (Array.isArray(snapshot.navigation_records)) {
+          for (const navRow of snapshot.navigation_records) {
+            if (navRow?.source_kind !== 'cloud-page' && !navRow?.cloud_page && navRow?.record_id !== outcome.record_id) continue
+            if (recordUrl(navRow, derivedCandidateUrls) === outcome.page_url || navRow.record_id === outcome.record_id) {
+              if (snapshot.control_plane_source === 'git-toc') {
+                navRow.targets = [...rec.publish_targets]
+              }
+              if (navRow.cloud_page) {
+                if (outcome.inputs_sha256) navRow.cloud_page.inputs_sha256 = outcome.inputs_sha256
+                if (Array.isArray(outcome.publish) && outcome.publish.length > 0) {
+                  navRow.cloud_page.publish = outcome.publish.map(entry => ({ manual: entry.manual, path: entry.path }))
+                }
+              }
+            }
+          }
         }
       }
       continue
@@ -592,14 +638,18 @@ function effectiveCloudSnapshot(candidate, handoff) {
 }
 
 function stageCloudOutputs({ workspace, bundleDir = path.join(workspace, CLOUD_BUNDLE_ROOT), masterSha, devBaselineSha }) {
-  if (!fs.existsSync(bundleDir)) return { staged: [] }
+  if (!fs.existsSync(bundleDir)) return { staged: [], removed: [] }
   const handoff = loadCloudBundle(bundleDir, { masterSha, devBaselineSha })
   const staged = []
+  const removed = []
+  const activeOutputs = new Set()
+  const canonicalWorkspace = fs.realpathSync(path.resolve(workspace))
   const stageIntoManualTree = (out, bytes, label) => {
     cloudBundle.assertAllowedCloudOutputPath(out.path, label)
     const manualStage = out.manual === 'guides-byoc' ? 'guides-byoc' : 'guides'
     const stagedPath = path.posix.join('tmp/docs-tooling/en', manualStage, out.path)
     cloudBundle.safeWriteUnderRoot(workspace, stagedPath, bytes, label)
+    activeOutputs.add(out.path)
     staged.push(stagedPath)
   }
   for (const outcome of handoff.bundle.outcomes || []) {
@@ -615,7 +665,30 @@ function stageCloudOutputs({ workspace, bundleDir = path.join(workspace, CLOUD_B
       }
     }
   }
-  return { staged: [...new Set(staged)].sort() }
+  // Prune superseded/moved/dropped baseline outputs from the stage so stale files
+  // cannot leak into publication or fail coverage validation when table_count == 0.
+  for (const prev of handoff.bundle.baseline_active?.pages || []) {
+    for (const out of prev.outputs || []) {
+      const diskPath = cloudReceipt.devOutputPathForTarget(out.manual, out.path)
+      if (activeOutputs.has(diskPath)) continue
+      cloudBundle.assertAllowedCloudOutputPath(diskPath, 'superseded cloud stage output')
+      const manualStage = out.manual === 'guides-byoc' ? 'guides-byoc' : 'guides'
+      const stagedPath = path.posix.join('tmp/docs-tooling/en', manualStage, diskPath)
+      const targetAbs = path.resolve(canonicalWorkspace, stagedPath)
+      if (!targetAbs.startsWith(`${canonicalWorkspace}${path.sep}`)) {
+        throw new Error(`Superseded cloud stage path escapes workspace: ${stagedPath}`)
+      }
+      if (fs.existsSync(targetAbs)) {
+        const stat = fs.lstatSync(targetAbs)
+        if (stat.isSymbolicLink() || !stat.isFile()) {
+          throw new Error(`Superseded cloud stage path must be a regular file: ${stagedPath}`)
+        }
+        fs.rmSync(targetAbs, { force: true })
+        removed.push(stagedPath)
+      }
+    }
+  }
+  return { staged: [...new Set(staged)].sort(), removed: [...new Set(removed)].sort() }
 }
 
 function stageCloudFallbacks(options) {

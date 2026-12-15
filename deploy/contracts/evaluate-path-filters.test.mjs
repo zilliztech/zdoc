@@ -96,13 +96,21 @@ test('English Tools source content and its sidebar source select both builds', (
   });
 });
 
-test('Chinese Guides-owned Tools inputs select only the Chinese build', () => {
+test('Chinese Guides-owned Tools and Releases sidebars select only the Chinese build', () => {
   assert.deepEqual(evaluateChangedPaths([
     'content/zh-CN/guides/tutorials/tools/tool.md',
     'generated/zh-CN/sidebars/tools.sidebar.js',
+    'generated/zh-CN/sidebars/releases.sidebar.js',
   ], filters), {
     checks: ['build:zh-CN'],
     matchedRules: ['zhGuides'],
+    unclassifiedPaths: [],
+  });
+  assert.deepEqual(evaluateChangedPaths([
+    'generated/en/sidebars/releases.sidebar.js',
+  ], filters), {
+    checks: ['build:en'],
+    matchedRules: ['siteOwned.en'],
     unclassifiedPaths: [],
   });
 });

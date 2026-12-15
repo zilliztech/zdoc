@@ -179,10 +179,16 @@ function anchorIdentity(input: PublicationDiagnosticsIdentity) {
   return {...identity, identitySha256: sha256(identity)};
 }
 
+export function optionalGuidesSidebarTargets(site: SiteId, publication: PublicationIdentityInput): readonly string[] {
+  if (publication.sidebarPath !== `generated/${site}/sidebars/guides.sidebar.js`) return Object.freeze([]);
+  return Object.freeze([`generated/${site}/sidebars/releases.sidebar.js`]);
+}
+
 export function publicationOwnedTargets(site: SiteId, publication: PublicationIdentityInput): readonly string[] {
   return Object.freeze([
     publication.outputDir,
     publication.sidebarPath,
+    ...optionalGuidesSidebarTargets(site, publication),
     ...localizedRestTargets(site, publication).map(target => target.outputDir),
     ...restDerivationManifestTargets(site, publication).map(target => target.manifestPath),
     ...cliDerivationManifestTargets(site, publication).map(target => target.manifestPath),

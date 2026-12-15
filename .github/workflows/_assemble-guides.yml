@@ -17,6 +17,7 @@ on:
       cache_save_required: { required: true, type: string }
       assembly_decision_sha256: { required: true, type: string }
       requested_mode: { required: false, type: boolean, default: false }
+      guides_toc_source: { required: false, type: string, default: feishu }
       artifact_retention_days: { required: false, type: number, default: 3 }
     outputs:
       status: { value: '${{ jobs.assemble.outputs.status }}' }
@@ -171,14 +172,23 @@ jobs:
           NODE
           fi
           printf 'mode=%s\nstarted_milliseconds=%s\n' "$mode" "$(node -e 'process.stdout.write(String(Date.now()))')" >> "$GITHUB_OUTPUT"
-      - name: Generate combined Guides sidebars offline
-        run: node scripts/docs-workflow/generate-guides-sidebars.js --media-manifest "$media_manifest_path"
+      - id: stage_shared_guides
+        name: Stage shared English Guides outputs for publication
+        # Runs before sidebar generation so freshly rendered shared-docs titles are staged
+        # before Git TOC sidebar compilation; stays unconditional for observe-only assembly.
         env:
-          DOCS_BUILD_ENV: uat
-          IMAGE_BED_URL: ${{ inputs.site == 'zh-CN' && vars.ZH_CN_IMAGE_BED_URL || vars.IMAGE_BED_URL }}
-          DOCS_TOOLING_SHARED_MASTER_SHA: ${{ inputs.master_sha }}
-          DOCS_TOOLING_SHARED_DEV_SHA: ${{ inputs.dev_baseline_sha }}
-          NO_UPDATE_NOTIFIER: '1'
+          GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
+          TOC_MASTER_SHA: ${{ inputs.master_sha }}
+          TOC_DEV_BASELINE_SHA: ${{ inputs.dev_baseline_sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$ZDOC_SITE" == "en" && "$GUIDES_TOC_SOURCE" == "git" && -d tmp/docs-tooling/en/shared-pages/guides ]]; then
+            node scripts/docs-workflow/guides-shared-publication.js \
+              --operation stage \
+              --workspace "$GITHUB_WORKSPACE" \
+              --master-sha "$TOC_MASTER_SHA" \
+              --dev-baseline-sha "$TOC_DEV_BASELINE_SHA"
+          fi
       - name: Stage cloud English Guides outputs for publication
         run: |
           if [[ "$ZDOC_SITE" == "en" && -d tmp/docs-tooling/en/cloud-pages/guides ]]; then
@@ -189,6 +199,17 @@ jobs:
           if [[ "$ZDOC_SITE" == "zh-CN" && -d tmp/docs-tooling/zh-CN/localized-pages/guides ]]; then
             node scripts/docs-workflow/guides-localized-sources.js --operation stage --workspace "$GITHUB_WORKSPACE" --master-sha "${{ inputs.master_sha }}" --dev-baseline-sha "${{ inputs.dev_baseline_sha }}"
           fi
+      - name: Generate combined Guides sidebars offline
+        run: node scripts/docs-workflow/generate-guides-sidebars.js --media-manifest "$media_manifest_path"
+        env:
+          DOCS_BUILD_ENV: uat
+          GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
+          DOCS_TOOLING_BASELINE_ROOT: ${{ runner.temp }}/baseline
+          DOCS_TOOLING_STAGED_ROOT: tmp/docs-tooling
+          IMAGE_BED_URL: ${{ inputs.site == 'zh-CN' && vars.ZH_CN_IMAGE_BED_URL || vars.IMAGE_BED_URL }}
+          DOCS_TOOLING_SHARED_MASTER_SHA: ${{ inputs.master_sha }}
+          DOCS_TOOLING_SHARED_DEV_SHA: ${{ inputs.dev_baseline_sha }}
+          NO_UPDATE_NOTIFIER: '1'
       - name: Normalize Chinese Guides code locale
         # Runs after every Chinese Guides overlay (table artifacts, bootstrap,
         # localized fallbacks) and before `publish-group --stage validate`, which
@@ -285,7 +306,20 @@ jobs:
             --manual guides --auditMdxStructure \
             --mdxStructureRoot "content/${{ inputs.site }}" \
             --mdxStructureReportPrefix "packages/docs-tooling/src/lark/meta/reports/guides-${{ inputs.site }}-mdx-structure-audit"
+      - id: track_git_toc_releases_sidebar
+        name: Track newly emitted English releases sidebar for build provenance
+        # Stays unconditional so the observe-only assembly interval has no workflow-level conditions.
+        env:
+          GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
+        run: |
+          set -euo pipefail
+          if [[ "$ZDOC_SITE" == "en" && "$GUIDES_TOC_SOURCE" == "git" && -f generated/en/sidebars/releases.sidebar.js ]]; then
+            git add -N -- generated/en/sidebars/releases.sidebar.js
+            node scripts/build/write-localization-input-inventory.mjs
+          fi
       - name: Validate combined guides output
+        env:
+          GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
         run: |
           [[ -n "$ZDOC_BUILD_COMMAND" ]] || { echo "Unsupported documentation site: $ZDOC_SITE" >&2; exit 2; }
           validation_snapshot=packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json
@@ -312,16 +346,26 @@ jobs:
             --table-artifacts "$table_artifacts" \
             --output packages/docs-tooling/src/lark/meta/reports/guides-requested-scope.json
       - name: Finalize Guides assembly identity
+        env:
+          GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
         run: |
           decision=packages/docs-tooling/src/lark/meta/reports/guides-assembly-decision.json
           descriptor="$assembly_descriptor_path"
           saas=generated/${{ inputs.site }}/sidebars/guides.sidebar.js
           byoc=generated/${{ inputs.site }}/sidebars/guides-byoc.sidebar.js
+          releases=generated/${{ inputs.site }}/sidebars/releases.sidebar.js
+          releases_args=()
+          if [[ -f "$releases" ]]; then
+            releases_args=(--releases-sidebar "$releases")
+          fi
           saas_equal=null
           byoc_equal=null
           if [[ "${{ steps.assembly_decision.outputs.mode }}" == reuse ]]; then
             cmp -s "$RUNNER_TEMP/baseline/$saas" "$saas" || { echo 'Observe-only SaaS sidebar divergence from exact baseline' >&2; exit 1; }
             cmp -s "$RUNNER_TEMP/baseline/$byoc" "$byoc" || { echo 'Observe-only BYOC sidebar divergence from exact baseline' >&2; exit 1; }
+            if [[ -f "$releases" || -f "$RUNNER_TEMP/baseline/$releases" ]]; then
+              cmp -s "$RUNNER_TEMP/baseline/$releases" "$releases" || { echo 'Observe-only releases sidebar divergence from exact baseline' >&2; exit 1; }
+            fi
             saas_equal=true
             byoc_equal=true
           fi
@@ -330,10 +374,10 @@ jobs:
             --expected-master-sha "${{ inputs.master_sha }}" \
             --expected-dev-baseline-sha "${{ inputs.dev_baseline_sha }}" \
             --expected-decision-sha256 "${{ inputs.assembly_decision_sha256 }}" \
-            --saas-sidebar "$saas" --byoc-sidebar "$byoc" --output "$descriptor"
+            --saas-sidebar "$saas" --byoc-sidebar "$byoc" "${releases_args[@]}" --output "$descriptor"
           node scripts/docs-workflow/guides-assembly-identity.js verify-descriptor \
             --repository-root "$GITHUB_WORKSPACE" --descriptor "$descriptor" \
-            --saas-sidebar "$saas" --byoc-sidebar "$byoc"
+            --saas-sidebar "$saas" --byoc-sidebar "$byoc" "${releases_args[@]}"
           finished_milliseconds=$(node -e 'process.stdout.write(String(Date.now()))')
           elapsed_milliseconds=$((finished_milliseconds - ${{ steps.assembly_decision.outputs.started_milliseconds }}))
           node scripts/docs-workflow/guides-assembly-identity.js write-result \

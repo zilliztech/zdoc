@@ -39,6 +39,11 @@ on:
         description: "Force a full Guides source fetch that ignores incremental planning (manual dispatch only; applies to en and zh-CN Guides)"
         type: boolean
         default: false
+      guides_toc_source:
+        description: "Guides control plane source: default (defers to vars.GUIDES_TOC_SOURCE or feishu), feishu, or git (Git-native TOC)"
+        type: choice
+        options: [default, feishu, git]
+        default: default
   schedule:
     - cron: "0 2,10,18 * * *"
 
@@ -72,6 +77,7 @@ jobs:
       run_translations: ${{ steps.refs.outputs.run_translations }}
       media_upload_mode: ${{ steps.refs.outputs.media_upload_mode }}
       force_full_fetch: ${{ steps.refs.outputs.force_full_fetch }}
+      guides_toc_source: ${{ steps.refs.outputs.guides_toc_source }}
       selected_group: ${{ steps.refs.outputs.selected_group }}
       has_translation_units: ${{ steps.translation_units.outputs.has_translation_units }}
       retention_days: ${{ steps.refs.outputs.retention_days }}
@@ -99,6 +105,8 @@ jobs:
           TOOLING_REF: ${{ github.event.inputs.tooling_ref || 'master' }}
           SOURCE_REF: ${{ github.event.inputs.source_ref || 'dev' }}
           FORCE_FULL_FETCH: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.force_full_fetch == 'true' }}
+          GUIDES_TOC_SOURCE_INPUT: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.guides_toc_source || '' }}
+          GUIDES_TOC_SOURCE_VAR: ${{ vars.GUIDES_TOC_SOURCE || '' }}
         run: |
           set -euo pipefail
           if [[ "$TARGET_BRANCH" == -* || "$TARGET_BRANCH" == *:* || "$TARGET_BRANCH" == *$'\n'* || "$TARGET_BRANCH" == *$'\r'* ]]; then
@@ -133,6 +141,11 @@ jobs:
           [[ "$tooling_sha" =~ ^[0-9a-f]{40}$ && "$source_sha" =~ ^[0-9a-f]{40}$ && "$initial_target_sha" =~ ^[0-9a-f]{40}$ ]]
           case "$SELECTED_GROUP" in all|guides|python|java|node|go|cli|rest|cpp|rust|terraform|*,*) ;; *) exit 2 ;; esac
           case "$MEDIA_UPLOAD_MODE" in write|skip) ;; *) exit 2 ;; esac
+          if [[ "$GUIDES_TOC_SOURCE_INPUT" == "default" ]]; then
+            GUIDES_TOC_SOURCE_INPUT=""
+          fi
+          guides_toc_source="${GUIDES_TOC_SOURCE_INPUT:-${GUIDES_TOC_SOURCE_VAR:-feishu}}"
+          case "$guides_toc_source" in feishu|git) ;; *) echo "Invalid guides_toc_source: $guides_toc_source" >&2; exit 2 ;; esac
           if [[ "$MEDIA_UPLOAD_MODE" == skip ]]; then
             [[ "$PUBLISH" == false && "$RUN_TRANSLATIONS" == false && "$SELECTED_GROUP" == guides ]] || {
               echo 'media_upload_mode=skip is restricted to artifact-only Guides validation' >&2
@@ -155,7 +168,7 @@ jobs:
           if [[ "$PUBLISH" == true ]]; then card_parts+=("Publish" "Verify"); fi
           [[ "$RUN_TRANSLATIONS" == true ]] && card_parts+=("Handoff")
           card_stages=$(IFS=,; echo "${card_parts[*]}")
-          printf 'tooling_sha=%s\nsource_sha=%s\nmaster_sha=%s\ndev_baseline_sha=%s\ninitial_target_sha=%s\ntarget_branch=%s\npublish=%s\nrun_translations=%s\nmedia_upload_mode=%s\nselected_group=%s\nretention_days=%s\ncard_stages=%s\nforce_full_fetch=%s\n' "$tooling_sha" "$source_sha" "$master_sha" "$dev_baseline_sha" "$initial_target_sha" "$TARGET_BRANCH" "$PUBLISH" "$RUN_TRANSLATIONS" "$MEDIA_UPLOAD_MODE" "$SELECTED_GROUP" "$RETENTION_DAYS" "$card_stages" "$FORCE_FULL_FETCH" >> "$GITHUB_OUTPUT"
+          printf 'tooling_sha=%s\nsource_sha=%s\nmaster_sha=%s\ndev_baseline_sha=%s\ninitial_target_sha=%s\ntarget_branch=%s\npublish=%s\nrun_translations=%s\nmedia_upload_mode=%s\nselected_group=%s\nretention_days=%s\ncard_stages=%s\nforce_full_fetch=%s\nguides_toc_source=%s\n' "$tooling_sha" "$source_sha" "$master_sha" "$dev_baseline_sha" "$initial_target_sha" "$TARGET_BRANCH" "$PUBLISH" "$RUN_TRANSLATIONS" "$MEDIA_UPLOAD_MODE" "$SELECTED_GROUP" "$RETENTION_DAYS" "$card_stages" "$FORCE_FULL_FETCH" "$guides_toc_source" >> "$GITHUB_OUTPUT"
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: pnpm }
@@ -293,6 +306,7 @@ jobs:
       dev_baseline_sha: ${{ needs.prepare.outputs.dev_baseline_sha }}
       media_upload_mode: ${{ needs.prepare.outputs.media_upload_mode }}
       force_full_fetch: ${{ needs.prepare.outputs.force_full_fetch == 'true' }}
+      guides_toc_source: ${{ needs.prepare.outputs.guides_toc_source }}
       artifact_retention_days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
     secrets:
       APP_ID: ${{ secrets.APP_ID }}
@@ -346,6 +360,7 @@ jobs:
       cache_version: ${{ needs.produce_guides_sources.outputs.cache_version }}
       cache_save_required: ${{ needs.produce_guides_sources.outputs.cache_save_required }}
       assembly_decision_sha256: ${{ needs.produce_guides_sources.outputs.assembly_decision_sha256 }}
+      guides_toc_source: ${{ needs.prepare.outputs.guides_toc_source }}
       artifact_retention_days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
 
   produce_zh_guides_sources:
@@ -358,6 +373,7 @@ jobs:
       dev_baseline_sha: ${{ needs.prepare.outputs.dev_baseline_sha }}
       media_upload_mode: ${{ needs.prepare.outputs.media_upload_mode }}
       force_full_fetch: ${{ needs.prepare.outputs.force_full_fetch == 'true' }}
+      guides_toc_source: ${{ needs.prepare.outputs.guides_toc_source }}
       artifact_retention_days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
     secrets:
       APP_ID: ${{ secrets.APP_ID }}
@@ -411,6 +427,7 @@ jobs:
       cache_version: ${{ needs.produce_zh_guides_sources.outputs.cache_version }}
       cache_save_required: ${{ needs.produce_zh_guides_sources.outputs.cache_save_required }}
       assembly_decision_sha256: ${{ needs.produce_zh_guides_sources.outputs.assembly_decision_sha256 }}
+      guides_toc_source: ${{ needs.prepare.outputs.guides_toc_source }}
       artifact_retention_days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
 
   produce_sdk_reference:

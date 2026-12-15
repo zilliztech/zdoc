@@ -806,6 +806,7 @@
         "scripts/docs-workflow/prepare-guides-bootstrap-stage*",
         "scripts/docs-workflow/render-guides-table*",
         "scripts/docs-workflow/restore-guides-table-artifacts*",
+        "scripts/validate-guides-coverage*",
         "scripts/validate-guides-source-contract*",
         ".github/workflows/_assemble-guides.yml",
         ".github/workflows/_fetch-guides-sources.yml",
@@ -826,6 +827,8 @@
         "node packages/docs-tooling/src/lark/larkDocScraper.test.js",
         "node --test packages/docs-tooling/src/lark/requestedGuidesFetchPlanner.test.js",
         "pnpm test:guides-workflow",
+        "pnpm test:guides-coverage",
+        "node --test scripts/validate-guides-source-contract.test.js",
         "node --test packages/docs-tooling/src/lark/guidesBaseRecordSemantics.test.js packages/docs-tooling/src/lark/guidesBasePreflight.test.js packages/docs-tooling/src/lark/sourceSnapshot.test.js packages/docs-tooling/src/lark/incrementalFetchPlanner.test.js packages/docs-tooling/src/lark/incrementalSharedReceipts.test.js packages/docs-tooling/src/lark/canonicalLinkAuditor.test.js",
         "node --test packages/docs-tooling/src/lark/mdxStructureAudit.test.js",
         "node packages/docs-tooling/src/lark/larkDocWriter.beta.test.js",
@@ -2463,14 +2466,18 @@
       "paths": [
         "packages/docs-tooling/src/toc/**",
         "toc/**",
+        "scripts/docs-workflow/guides-toc-control-plane*",
         "scripts/docs-workflow/guides-toc-shadow-compare*",
+        "scripts/docs-workflow/replay-git-toc.test.js",
         "scripts/typescript-runtime-boundary.test.js"
       ],
       "focusedTests": [
         "pnpm exec vitest run packages/docs-tooling/src/toc --pool=forks --isolate --maxWorkers=1",
-        "node --test scripts/docs-workflow/guides-toc-shadow-compare.test.js"
+        "node --test scripts/docs-workflow/guides-toc-control-plane.test.js scripts/docs-workflow/guides-toc-shadow-compare.test.js"
       ],
-      "harnesses": [],
+      "harnesses": [
+        "pnpm test:replay:git-toc"
+      ],
       "gates": [
         "pnpm test:typescript-runtime-boundary",
         "pnpm typecheck",
@@ -2478,7 +2485,7 @@
         "pnpm test:workflow-policy",
         "git diff --check"
       ],
-      "reason": "Declarative Git TOC engine, checked-in toc/{en,zh-CN}/guides/ baseline, and read-only Shadow Mode 6-axis comparison engine (3-shape schema, 8 static validation error codes plus EN<->ZH and ja-JP coverage warnings, dual-target SaaS/BYOC + releasesSidebar compiler, release-channel route derivation, Feishu live-parity exporter with LCS per-target merge and zh-CN tools.sidebar.js splicing, pure core boundary enforcement, 6-axis shadow-compare engine with TOC_SHADOW_DIFF_NONZERO diagnostics and Markdown summary formatter, guides-toc-shadow-compare.js load-typescript.js entrypoint, and toc validate/build/export-feishu/shadow-compare CLI commands)."
+      "reason": "Declarative Git TOC engine, checked-in toc/{en,zh-CN}/guides/ baseline, shared Git TOC control-plane adapter (GUIDES_TOC_SOURCE=feishu|git, deterministic alphanumeric IDs, zero-Lark fetch synthesis, staged sidebar emission, and optional releases.sidebar.js ownership), read-only Shadow Mode 6-axis comparison engine, and hermetic pure-Git Guides replay harness."
     },
     {
       "id": "toc-pr-workflow",

@@ -5,15 +5,20 @@ const fs = require('node:fs')
 const crypto = require('node:crypto')
 const path = require('node:path')
 const { spawnSync: defaultSpawnSync } = require('node:child_process')
-const { resolveBootstrapSite } = require('../../packages/site-config/src/resolve.ts')
+const { loadTypeScript } = require('../lib/load-typescript')
+const { resolveBootstrapSite } = loadTypeScript(path.resolve(__dirname, '../../packages/site-config/src/resolve.ts'))
+const { resolveGuidesTocSource } = require('./guides-toc-control-plane')
 
-function sidebarOutputs(site = resolveBootstrapSite(undefined)) {
+function sidebarOutputs(site = resolveBootstrapSite(undefined), { guidesTocSource = 'feishu' } = {}) {
   site = resolveBootstrapSite(site)
   return Object.freeze([
     `tmp/docs-tooling/${site}/guides/generated/${site}/sidebars/guides.sidebar.js`,
     `tmp/docs-tooling/${site}/guides-byoc/generated/${site}/sidebars/guides-byoc.sidebar.js`,
     ...(site === 'zh-CN'
       ? [`tmp/docs-tooling/${site}/guides/generated/${site}/sidebars/tools.sidebar.js`]
+      : []),
+    ...(guidesTocSource === 'git'
+      ? [`tmp/docs-tooling/${site}/guides/generated/${site}/sidebars/releases.sidebar.js`]
       : []),
   ])
 }
@@ -47,10 +52,28 @@ function writeChineseToolsSidebar(workspace, guidesSidebarPath, toolsSidebarPath
 }
 
 function parseArgs(argv) {
-  if (argv.length !== 2) throw new Error('Exactly one --media-manifest argument is required')
-  if (argv[0] !== '--media-manifest') throw new Error(`Unknown argument: ${argv[0]}`)
-  if (!argv[1]) throw new Error('--media-manifest requires a path')
-  return { mediaManifest: argv[1] }
+  if (!Array.isArray(argv) || argv.length === 0 || argv.length % 2 !== 0) {
+    throw new Error('Exactly one --media-manifest argument is required')
+  }
+  const allowed = new Map([
+    ['--media-manifest', 'mediaManifest'],
+    ['--baseline', 'baselineRoot'],
+    ['--dev-root', 'devRoot'],
+    ['--staged-root', 'stagedRoot'],
+    ['--toc-root', 'tocRoot'],
+  ])
+  const parsed = {}
+  for (let index = 0; index < argv.length; index += 2) {
+    const flag = argv[index]
+    const value = argv[index + 1]
+    const key = allowed.get(flag)
+    if (!key) throw new Error(`Unknown argument: ${flag}`)
+    if (!value || value.startsWith('--')) throw new Error(`${flag} requires a path`)
+    if (Object.hasOwn(parsed, key)) throw new Error(`Duplicate argument: ${flag}`)
+    parsed[key] = value
+  }
+  if (!parsed.mediaManifest) throw new Error('Exactly one --media-manifest argument is required')
+  return parsed
 }
 
 function requireRepoRelativeRegularFile(workspace, relativePath, label, fsImpl = fs) {
@@ -291,33 +314,67 @@ function verifyManifestIdentity(identity, workspace, mediaManifest, fsImpl = fs)
   if (primaryError) throw primaryError
 }
 
-function generateGuidesSidebars({ workspace, mediaManifest, site = resolveBootstrapSite(undefined), spawnSync = defaultSpawnSync, fsImpl = fs }) {
+function generateGuidesSidebars({
+  workspace,
+  mediaManifest,
+  site = undefined,
+  spawnSync = defaultSpawnSync,
+  fsImpl = fs,
+  env = process.env,
+  guidesTocSource = undefined,
+  tocRoot = undefined,
+  devRoot = undefined,
+  stagedRoot = undefined,
+  baselineRoot = undefined,
+}) {
   if (!workspace) throw new Error('workspace is required')
+  site = resolveBootstrapSite(site !== undefined ? site : env?.ZDOC_SITE)
+  const resolvedSource = guidesTocSource !== undefined
+    ? resolveGuidesTocSource({ GUIDES_TOC_SOURCE: guidesTocSource })
+    : resolveGuidesTocSource(env)
+  const effectiveTocRoot = tocRoot ?? (env?.DOCS_TOOLING_TOC_ROOT || undefined)
+  const effectiveDevRoot = devRoot ?? (env?.DOCS_TOOLING_DEV_ROOT || undefined)
+  const effectiveStagedRoot = stagedRoot ?? (env?.DOCS_TOOLING_STAGED_ROOT || undefined)
+  const effectiveBaselineRoot = baselineRoot ?? (env?.DOCS_TOOLING_BASELINE_ROOT || undefined)
   let identity
   let quarantined = []
   let primaryError = null
   let committed = false
+  const outputs = sidebarOutputs(site, { guidesTocSource: resolvedSource })
   try {
     identity = openManifestIdentity(workspace, mediaManifest, fsImpl)
-    const outputs = sidebarOutputs(site)
     quarantined = quarantineSidebarOutputs(workspace, fsImpl, outputs)
-    const args = [
-      path.join(workspace, 'packages/docs-tooling/src/lark/standalone-cli.js'),
-      'fetch-lark-docs',
-      '--manual', 'guides',
-      '--sidebarOnly',
-      '--skipSourceDown',
-      '--offline',
-      '--sidebarTargets', 'zilliz.saas,zilliz.paas',
-      '--mediaManifest', mediaManifest,
-    ]
-    const bundle = require('../../packages/docs-tooling/src/lark/sharedPageBundle')
-    if (site === 'en' && fsImpl.existsSync(path.join(workspace, bundle.ROOT))) args.push('--sharedBundle', bundle.ROOT)
-    const cloudBundle = require('../../packages/docs-tooling/src/lark/cloudPageBundle')
-    if (site === 'en' && fsImpl.existsSync(path.join(workspace, cloudBundle.ROOT))) args.push('--cloudBundle', cloudBundle.ROOT)
-    const localizedBundle = require('../../packages/docs-tooling/src/lark/localizedPageBundle')
-    if (site === 'zh-CN' && fsImpl.existsSync(path.join(workspace, localizedBundle.ROOT))) args.push('--localizedBundle', localizedBundle.ROOT)
-    const result = spawnSync(process.execPath, args, { cwd: workspace, stdio: 'inherit', env: process.env })
+    let args
+    if (resolvedSource === 'git') {
+      args = [
+        path.join(__dirname, 'guides-toc-control-plane.js'),
+        '--operation', 'write-sidebars',
+        '--site', site,
+        '--workspace', workspace,
+      ]
+      if (effectiveTocRoot) args.push('--toc-root', effectiveTocRoot)
+      if (effectiveDevRoot) args.push('--dev-root', effectiveDevRoot)
+      if (effectiveStagedRoot) args.push('--staged-root', effectiveStagedRoot)
+      if (effectiveBaselineRoot) args.push('--baseline', effectiveBaselineRoot)
+    } else {
+      args = [
+        path.join(workspace, 'packages/docs-tooling/src/lark/standalone-cli.js'),
+        'fetch-lark-docs',
+        '--manual', 'guides',
+        '--sidebarOnly',
+        '--skipSourceDown',
+        '--offline',
+        '--sidebarTargets', 'zilliz.saas,zilliz.paas',
+        '--mediaManifest', mediaManifest,
+      ]
+      const bundle = require('../../packages/docs-tooling/src/lark/sharedPageBundle')
+      if (site === 'en' && fsImpl.existsSync(path.join(workspace, bundle.ROOT))) args.push('--sharedBundle', bundle.ROOT)
+      const cloudBundle = require('../../packages/docs-tooling/src/lark/cloudPageBundle')
+      if (site === 'en' && fsImpl.existsSync(path.join(workspace, cloudBundle.ROOT))) args.push('--cloudBundle', cloudBundle.ROOT)
+      const localizedBundle = require('../../packages/docs-tooling/src/lark/localizedPageBundle')
+      if (site === 'zh-CN' && fsImpl.existsSync(path.join(workspace, localizedBundle.ROOT))) args.push('--localizedBundle', localizedBundle.ROOT)
+    }
+    const result = spawnSync(process.execPath, args, { cwd: workspace, stdio: 'inherit', env })
     if (result.error) throw new Error(`Guides sidebar generation could not spawn: ${result.error.message}`)
     if (result.signal) throw new Error(`Guides sidebar generation failed with signal ${result.signal}`)
     if (result.status !== 0) throw new Error(`Guides sidebar generation failed with status ${result.status}`)
@@ -367,13 +424,20 @@ function generateGuidesSidebars({ workspace, mediaManifest, site = resolveBootst
     }
   }
   if (primaryError) throw primaryError
-  return { outputs: [...sidebarOutputs(site)] }
+  return { outputs: [...outputs] }
 }
 
 if (require.main === module) {
   try {
-    const { mediaManifest } = parseArgs(process.argv.slice(2))
-    generateGuidesSidebars({ workspace: process.cwd(), mediaManifest })
+    const { mediaManifest, baselineRoot, devRoot, stagedRoot, tocRoot } = parseArgs(process.argv.slice(2))
+    generateGuidesSidebars({
+      workspace: process.cwd(),
+      mediaManifest,
+      ...(baselineRoot ? { baselineRoot } : {}),
+      ...(devRoot ? { devRoot } : {}),
+      ...(stagedRoot ? { stagedRoot } : {}),
+      ...(tocRoot ? { tocRoot } : {}),
+    })
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1

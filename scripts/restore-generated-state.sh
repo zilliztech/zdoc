@@ -99,6 +99,7 @@ paths=(
   "config/generated"
   "generated/en/sidebars/guides.sidebar.js"
   "generated/en/sidebars/guides-byoc.sidebar.js"
+  "generated/en/sidebars/releases.sidebar.js"
   "generated/en/sidebars/python.sidebar.js"
   "generated/en/sidebars/java.sidebar.js"
   "generated/en/sidebars/node.sidebar.js"

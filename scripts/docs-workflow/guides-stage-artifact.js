@@ -52,6 +52,7 @@ function stagePaths(site = 'en') {
   saas: [
     `tmp/docs-tooling/${site}/guides/content/${site}/guides`,
     `tmp/docs-tooling/${site}/guides/generated/${site}/sidebars/guides.sidebar.js`,
+    `tmp/docs-tooling/${site}/guides/generated/${site}/sidebars/releases.sidebar.js`,
   ],
   byoc: [
     `tmp/docs-tooling/${site}/guides-byoc/content/${site}/byoc`,

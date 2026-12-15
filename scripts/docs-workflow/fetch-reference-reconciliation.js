@@ -30,6 +30,32 @@ const MANIFEST_PATHS = Object.freeze([
 // Regenerate the inventory with the same reconcile commit instead of leaving
 // it stale for the verify stage (and for the manual repair workflow).
 const LOCALIZATION_INPUT_INVENTORY_PATH = 'deploy/contracts/localization-inputs.inventory.json'
+const GUIDES_EN_RELEASES_SIDEBAR_PATH = 'generated/en/sidebars/releases.sidebar.js'
+
+function needsGuidesLocalizationInventoryReconciliation(repositoryRoot, commitSha) {
+  const hasReleasesSidebar = git(
+    repositoryRoot,
+    ['cat-file', '-e', `${commitSha}:${GUIDES_EN_RELEASES_SIDEBAR_PATH}`],
+    {allowFailure: true},
+  ).status === 0
+  const shown = git(
+    repositoryRoot,
+    ['show', `${commitSha}:${LOCALIZATION_INPUT_INVENTORY_PATH}`],
+    {allowFailure: true},
+  )
+  if (shown.status !== 0) {
+    return hasReleasesSidebar
+  }
+  let inventory
+  try {
+    inventory = JSON.parse(shown.stdout)
+  } catch {
+    return hasReleasesSidebar
+  }
+  const inventoryHasReleasesSidebar =
+    Array.isArray(inventory?.paths) && inventory.paths.includes(GUIDES_EN_RELEASES_SIDEBAR_PATH)
+  return hasReleasesSidebar !== inventoryHasReleasesSidebar
+}
 
 function sidebarPublicationPaths(group) {
   const file = group === 'rest' ? 'restful' : group
@@ -183,10 +209,20 @@ async function reconcileFetchReferencePublication(input = {}) {
   git(repositoryRoot, ['check-ref-format', '--branch', selection.targetBranch])
   git(repositoryRoot, ['config', '--get', `remote.${remote}.url`])
 
+  const resultsByUnit = new Map(results.units.map(unit => [unit.unitKey, unit]))
+  const hasGuidesEnSuccess = selection.units.some(
+    unit =>
+      unit.site === 'en' &&
+      (unit.group === 'guides' || unit.translationSourceGroup === 'guides') &&
+      SUCCESSFUL_TERMINAL_STATUSES.has(resultsByUnit.get(unit.unitKey)?.status),
+  )
+
   const strategy = {
     async compose({latestDevSha}) {
       assertSuccessfulResultsAreAncestors(repositoryRoot, results, latestDevSha)
-      if (!plan.required) return Object.freeze({status: 'no_changes'})
+      const inventoryOnly = !plan.required && hasGuidesEnSuccess && needsGuidesLocalizationInventoryReconciliation(repositoryRoot, latestDevSha)
+      if (!plan.required && !inventoryOnly) return Object.freeze({status: 'no_changes'})
+      const publicationPaths = inventoryOnly ? [LOCALIZATION_INPUT_INVENTORY_PATH] : plan.publicationPaths
       let generationWorktree = null
       let publicationWorktree = null
       const cleanupDebt = []
@@ -196,33 +232,39 @@ async function reconcileFetchReferencePublication(input = {}) {
         await command(runCommand, generationWorktree, 'bash', [
           path.join(generationWorktree, 'scripts/restore-generated-state.sh'), '--exact', '--ref', latestDevSha,
         ], environment)
-        await command(runCommand, generationWorktree, 'pnpm', [
-          'docs-tooling', 'reference-manifest', '--source', 'content/en/reference', '--target', 'content/zh-CN/reference',
-          '--source-commit', plan.sourceCommitSha, '--authorize-checkpoint-deletions', '--write',
-        ], environment)
+        if (!inventoryOnly) {
+          await command(runCommand, generationWorktree, 'pnpm', [
+            'docs-tooling', 'reference-manifest', '--source', 'content/en/reference', '--target', 'content/zh-CN/reference',
+            '--source-commit', plan.sourceCommitSha, '--authorize-checkpoint-deletions', '--write',
+          ], environment)
+        }
         await command(runCommand, generationWorktree, 'pnpm', ['generate:localization-input-inventory'], environment)
 
         publicationWorktree = createWorktree(repositoryRoot, runnerTemp, 'fetch-reference-publication.', latestDevSha)
-        for (const relative of plan.publicationPaths) copyRegularFile(generationWorktree, publicationWorktree, relative)
+        for (const relative of publicationPaths) copyRegularFile(generationWorktree, publicationWorktree, relative)
         cleanupDebt.push(...cleanupWorktree(generationWorktree))
         generationWorktree = null
-        git(publicationWorktree, ['add', '--all', '--', ...plan.publicationPaths])
+        git(publicationWorktree, ['add', '--all', '--', ...publicationPaths])
         if (git(publicationWorktree, ['diff', '--cached', '--quiet'], {allowFailure: true}).status === 0) {
           cleanupDebt.push(...cleanupWorktree(publicationWorktree))
           publicationWorktree = null
           return Object.freeze({status: 'no_changes', cleanupDebt: Object.freeze(cleanupDebt)})
         }
         const changed = git(publicationWorktree, ['diff', '--cached', '--name-only', '-z', '--no-renames']).stdout.split('\0').filter(Boolean)
-        const allowed = new Set(plan.publicationPaths)
+        const allowed = new Set(publicationPaths)
         const unexpected = changed.filter(relative => !allowed.has(relative))
         if (unexpected.length) throw new Error(`Fetch Reference reconciliation candidate changed paths outside publicationPaths: ${unexpected.join(', ')}`)
         git(publicationWorktree, ['config', 'user.name', transactionContext.authorName || 'docs-publish-bot'])
         git(publicationWorktree, ['config', 'user.email', transactionContext.authorEmail || 'docs-publish-bot@users.noreply.github.com'])
-        git(publicationWorktree, ['commit', '-m', 'chore(i18n): reconcile Fetch Reference state',
+        const commitSubject = inventoryOnly
+          ? 'chore(i18n): reconcile Fetch localization input inventory'
+          : 'chore(i18n): reconcile Fetch Reference state'
+        git(publicationWorktree, ['commit', '-m', commitSubject,
           '-m', `sourceSha: ${plan.sourceCommitSha}`, '-m', `fetchTargetSha: ${latestDevSha}`])
         const candidateSha = git(publicationWorktree, ['rev-parse', 'HEAD']).stdout.trim()
         return Object.freeze({
           status: 'candidate', candidateSha, commitShas: Object.freeze([candidateSha]), publicationWorktree,
+          inventoryOnly,
           cleanupDebt: Object.freeze(cleanupDebt),
         })
       } catch (error) {
@@ -241,12 +283,17 @@ async function reconcileFetchReferencePublication(input = {}) {
         await command(runCommand, validationWorktree, 'bash', [
           path.join(validationWorktree, 'scripts/restore-generated-state.sh'), '--exact', '--ref', candidate.candidateSha,
         ], environment)
-        await command(runCommand, validationWorktree, 'pnpm', ['docs-tooling', 'validate-reference', '--site', 'zh-CN'], environment)
+        if (!candidate.inventoryOnly) {
+          await command(runCommand, validationWorktree, 'pnpm', ['docs-tooling', 'validate-reference', '--site', 'zh-CN'], environment)
+        }
         await command(runCommand, validationWorktree, 'pnpm', ['check:localization-input-inventory'], environment)
         cleanupDebt.push(...cleanupWorktree(validationWorktree))
         validationWorktree = null
         return Object.freeze({
-          validationReceipts: Object.freeze([{kind: 'fetch_reference_exact_candidate', candidateSha: candidate.candidateSha}]),
+          validationReceipts: Object.freeze([{
+            kind: candidate.inventoryOnly ? 'fetch_localization_inventory_exact_candidate' : 'fetch_reference_exact_candidate',
+            candidateSha: candidate.candidateSha,
+          }]),
           cleanupDebt: Object.freeze(cleanupDebt),
         })
       } catch (error) {

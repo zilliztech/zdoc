@@ -189,10 +189,22 @@ export async function buildCloudFetchPage(input: CloudFetchBuildInput): Promise<
       }
     }
 
+    const allowedManuals = new Set(input.pinnedInput.publish.map(entry => entry.manual))
+    const selectedOutputs = compiled.outputs.filter(out => allowedManuals.has(out.manual))
+    if (selectedOutputs.length === 0) {
+      return {
+        ok: false,
+        pageId: input.pageId,
+        pageUrl,
+        errors: [],
+        message: `Cloud page "${input.pageId}" has no compiled outputs matching selected manuals (${[...allowedManuals].join(', ') || 'none'})`,
+      }
+    }
+
     const customEditUrl = customEditUrlForPage(input.pageId)
     const outputs: CloudFetchBuildOutput[] = []
     const receiptOutputs = []
-    for (const out of compiled.outputs) {
+    for (const out of selectedOutputs) {
       assertAllowedCloudGuidesOutputPath(out.devOutputPath, `cloud page ${input.pageId}`)
       const finalizedMdx = finalizeCloudFetchFrontMatter(out.mdx, {
         pageId: input.pageId,
