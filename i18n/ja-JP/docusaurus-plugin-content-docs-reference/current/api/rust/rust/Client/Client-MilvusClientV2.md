@@ -24,7 +24,7 @@ displayed_sidebar: rustSidebar
 use milvus::v2::prelude::*;
 ```
 
-prelude は、`ClientV2`、`ConnectConfig`、`ClientTelemetry`、`MilvusClientV2Session`、およびすべての公開リクエスト、レスポンス、型オブジェクトを再エクスポートします。
+prelude は、`ClientV2`、`ConnectConfig`、`ClientTelemetry`、およびすべての公開リクエスト、レスポンス、型オブジェクトを再エクスポートします。
 
 ## コンストラクター\{#constructor}
 
@@ -54,10 +54,6 @@ let client = ClientV2::new(&config).await?;
 - `pub fn telemetry(&self) -> ClientTelemetry`
 
     共有クライアント側テレメトリーマネージャーを返します。[ClientTelemetry](#clienttelemetry) を参照してください。
-
-- `pub fn session(&self, cluster_id: impl Into<String>) -> Result<MilvusClientV2Session>`
-
-    **Zilliz Cloud 専用。** 指定されたクラスター識別子にバインドされたクラスタースコープのセッションビューを作成します。[MilvusClientV2Session](#milvusclientv2session) を参照してください。
 
 - `pub async fn use_database(&self, database: impl Into<String>) -> Result<()>`
 
@@ -245,60 +241,6 @@ let resp = with_client_request_id(request_id, async {
     - **payload** (*Vec&lt;u8&gt;*)
 
         生の JSON 応答ペイロード。
-
-## MilvusClientV2Session\{#milvusclientv2session}
-
-**Zilliz Cloud 専用。**
-
-DQL サーフェスのみを公開する、[ClientV2](./Client-MilvusClientV2) のクラスタースコープビューです。
-
-[`ClientV2::session`](./Client-MilvusClientV2) を介して作成されるセッションは、親クライアントのチャネル、選択されたデータベース、RPC 設定、キャッシュを共有し、すべての DQL リクエストをターゲットのグローバルクラスター識別子にルーティングします。スキーマ、DML、管理操作は公開しません。セッションを閉じると、セッションは閉じたものとしてマークされ、セッションのどのクローンが使用されていても、後続のすべての呼び出しが失敗します。
-
-```rust
-let session = client.session("my-cluster-id")?;
-```
-
-`cluster_id` が空の場合、`ClientV2::session` は `Error` を返します。
-
-**パラメーター：**
-
-| パラメーター | 型 | 説明 |
-| --- | --- | --- |
-| `cluster_id` | `String` | すべてのリクエストのルーティング先となるターゲットのグローバルクラスター識別子。グローバルクラスター接続は、リクエストを処理するメンバークラスターを選択します。通常のサーバーは、クラスタールーティングをサポートしていない場合、このパラメーターを無視します。 |
-
-**メソッド：**
-
-- `pub fn cluster_id(&self) -> &str`
-
-    ターゲットクラスター識別子を返します。
-
-- `pub async fn search(&self, request: SearchRequest) -> Result<SearchResponse>`
-
-    ターゲットクラスター内のベクトルフィールドを検索します。
-
-- `pub async fn hybrid_search(&self, request: HybridSearchRequest) -> Result<SearchResponse>`
-
-    ターゲットクラスター内で、再ランキング戦略と組み合わせた複数のベクトル検索を実行します。
-
-- `pub async fn query(&self, request: QueryRequest) -> Result<QueryResponse>`
-
-    ターゲットクラスター内のエンティティをクエリします。
-
-- `pub async fn get(&self, request: GetRequest) -> Result<GetResponse>`
-
-    ターゲットクラスター内のエンティティを主キー値で取得します。
-
-- `pub async fn query_iterator(&self, request: QueryIteratorRequest) -> Result<QueryIterator>`
-
-    ターゲットクラスターにバインドされたクエリイテレーターを作成します。セッションを閉じると、このイテレーターの後続ページも停止します。
-
-- `pub async fn search_iterator(&self, request: SearchIteratorRequest) -> Result<SearchIterator>`
-
-    ターゲットクラスターにバインドされた検索イテレーターを作成します。セッションを閉じると、このイテレーターの後続ページも停止します。
-
-- `pub fn close(&self)`
-
-    親クライアントを切断せずに、このセッションビューを閉じます。閉じる前に作成されたクローンでの呼び出しを含め、このセッションに対する後続のすべての呼び出しはエラーで失敗します。
 
 ## メソッドインデックス\{#method-index}
 

@@ -1,6 +1,6 @@
 ---
 title: "get_refresh_external_collection_progress() | Rust"
-slug: /rust/rust/Management-get_refresh_external_collection_progress
+slug: /rust/rust/Collections-get_refresh_external_collection_progress
 sidebar_label: "get_refresh_external_collection_progress()"
 beta: FALSE
 added_since: FALSE
@@ -9,7 +9,7 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "外部コレクションのリフレッシュジョブの状態と進捗を取得します。 | Rust"
 type: origin
-token: shared-Management-get_refresh_external_collection_progress
+token: shared-Collections-get_refresh_external_collection_progress
 displayed_sidebar: rustSidebar
 
 ---
@@ -34,7 +34,7 @@ let request = GetRefreshExternalCollectionProgressRequest::builder()
 
 - `job_id: i64`
 
-    リフレッシュジョブの識別子です。[RefreshExternalCollection](./Management-refresh_external_collection) から返されます。0 より大きい値である必要があります。
+    [RefreshExternalCollection](./Collections-refresh_external_collection) によって返される、リフレッシュジョブの識別子です。0 より大きい値である必要があります。
 
 **戻り値の型：**
 
@@ -42,7 +42,7 @@ let request = GetRefreshExternalCollectionProgressRequest::builder()
 
 **戻り値：**
 
-リフレッシュジョブ情報を含む **GetRefreshExternalCollectionProgressResponse** です。操作に失敗した場合は、`Error` を返します。
+リフレッシュジョブ情報を含む **GetRefreshExternalCollectionProgressResponse** です。操作が失敗した場合は、`Error` を返します。
 
 ```rust
 GetRefreshExternalCollectionProgressResponse
@@ -53,7 +53,7 @@ GetRefreshExternalCollectionProgressResponse
 
 - `job_info()` (*&RefreshExternalCollectionJobInfo*)
 
-    リフレッシュジョブ情報です。詳細は、[RefreshExternalCollectionJobInfo](./Management-RefreshExternalCollectionJobInfo) を参照してください。
+    リフレッシュジョブ情報です。詳細は [RefreshExternalCollectionJobInfo](./Collections-RefreshExternalCollectionJobInfo) を参照してください。
 
 ## 例\{#example}
 

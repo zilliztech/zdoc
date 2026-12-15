@@ -146,7 +146,7 @@ let request = SearchRequest::builder()
 
     - `params: HashMap<String, String>`
 
-        プレタグ、ポストタグ、フラグメント設定などのハイライトパラメーターです。
+        pre タグ、post タグ、フラグメント設定などのハイライトパラメーターです。変換時に、以下の型付きハイライターがこれらのキーを設定します。
 
     **メソッド：**
 
@@ -162,7 +162,241 @@ let request = SearchRequest::builder()
 
         ハイライトパラメーターを設定または返します。
 
+    **HighlightType**
+
+    この列挙型はハイライト戦略を表します。
+
+    ```rust
+    pub enum HighlightType
+    ```
+
+    **定数：**
+
+    - **Lexical**
+
+        用語の一致に基づく Lexical（BM25）ハイライトです。これがデフォルトです。
+
+    - **Semantic**
+
+        埋め込みの類似度に基づく Semantic ハイライトです。
+
     `Highlighter` は `From<LexicalHighlighter>` および `From<SemanticHighlighter>` も実装しており、型付きハイライターをパラメーター化された形式に変換できます。
+
+    **LexicalHighlighter**
+
+    検索結果のテキストフィールドに対する後処理の用語ハイライトを設定する型付きハイライターです。ハイライトは、カスタマイズ可能なタグを使用して一致したスパンに注釈を付け、フラグメントベースのスニペットを返すことができます。取得、フィルタリング、ランキング、スコアリングには影響しません。
+
+    ```rust
+    pub struct LexicalHighlighter
+    ```
+
+    **パラメーター：**
+
+    - `highlight_queries: Vec<HighlightQuery>`
+
+        テキストベースのフィルターからどのクエリ用語をハイライトするかを指定します。各エントリは、クエリタイプ、テキストフィールド名、およびハイライトする用語を持つ `HighlightQuery` です。
+
+    - `highlight_search_text: bool`
+
+        BM25 全文検索で使用された検索用語をハイライトするかどうかです。デフォルトは `false` です。
+
+    - `pre_tags: Vec<String>`
+
+        返されるハイライトで、一致した各用語の前に挿入するタグです。複数のタグを指定した場合、タグは一致した順序に従って切り替わります。
+
+    - `post_tags: Vec<String>`
+
+        一致した各用語の後ろに挿入するタグで、`pre_tags` と対になって使用されます。複数のタグを指定した場合、タグは `pre_tags` と同じ順序で切り替わります。
+
+    - `fragment_offset: Option<i64>`
+
+        フラグメントベースの出力を返す際に、最初にハイライトされた一致の前に保持する先行コンテキストの文字数です。
+
+    - `fragment_size: Option<i64>`
+
+        返される各フラグメントの最大長を文字数で指定します。
+
+    - `num_of_fragments: Option<i64>`
+
+        テキスト値ごとに返すフラグメントの最大数です。
+
+    **メソッド：**
+
+    - `new()`
+
+        SDK のデフォルト値で初期化された値を作成します。
+
+    - `highlight_queries(value)` / `set_highlight_queries(value)` / `get_highlight_queries()`
+
+        ハイライトクエリを設定または返します。
+
+    - `add_highlight_query(value)`
+
+        ハイライトクエリを 1 つ追加します。
+
+    - `highlight_search_text(value)` / `set_highlight_search_text(value)` / `get_highlight_search_text()`
+
+        検索用語がハイライトされるかどうかを設定または返します。
+
+    - `pre_tags(value)` / `set_pre_tags(value)` / `get_pre_tags()`
+
+        pre タグを設定または返します。
+
+    - `add_pre_tag(value)`
+
+        pre タグを 1 つ追加します。
+
+    - `post_tags(value)` / `set_post_tags(value)` / `get_post_tags()`
+
+        post タグを設定または返します。
+
+    - `add_post_tag(value)`
+
+        post タグを 1 つ追加します。
+
+    - `fragment_offset(value)` / `set_fragment_offset(value)` / `get_fragment_offset()`
+
+        フラグメントオフセットを設定または返します。
+
+    - `fragment_size(value)` / `set_fragment_size(value)` / `get_fragment_size()`
+
+        フラグメントサイズを設定または返します。
+
+    - `num_of_fragments(value)` / `set_num_of_fragments(value)` / `get_num_of_fragments()`
+
+        フラグメントの最大数を設定または返します。
+
+    **HighlightQuery**
+
+    `highlight_queries` の各エントリは、テキストベースのフィルタークエリに対してハイライトする用語を指定します。
+
+    **パラメーター：**
+
+    - `query_type: String`
+
+        用語がハイライトされるフィルタークエリのタイプです。
+
+    - `field: String`
+
+        クエリが対象とするテキストフィールド名です。
+
+    - `text: String`
+
+        ハイライトする用語です。
+
+    **メソッド：**
+
+    - `new()`
+
+        SDK のデフォルト値で初期化された値を作成します。
+
+    - `query_type(value)` / `set_query_type(value)` / `get_query_type()`
+
+        クエリタイプを設定または返します。
+
+    - `field(value)` / `set_field(value)` / `get_field()`
+
+        フィールド名を設定または返します。
+
+    - `text(value)` / `set_text(value)` / `get_text()`
+
+        ハイライトする用語を設定または返します。
+
+    **SemanticHighlighter**
+
+    検索結果のテキストフィールドに対する後処理のセマンティックハイライトを設定する型付きハイライターです。完全一致する用語を照合する Lexical ハイライトとは異なり、セマンティックハイライトは、クエリとのセマンティックな類似度に基づいて関連するテキストセグメントを特定してマーク付けします。取得、フィルタリング、ランキング、スコアリングには影響しません。
+
+    ```rust
+    pub struct SemanticHighlighter
+    ```
+
+    **パラメーター：**
+
+    - `queries: Vec<String>`
+
+        ドキュメントと照合する検索クエリのリストです。ハイライターはこれらのクエリを使用して、結果内のセマンティックに関連するテキストセグメントを特定します。
+
+    - `input_fields: Vec<String>`
+
+        ハイライトするスキーマフィールドです。検索結果内のどのテキストフィールドをセマンティックハイライトの対象として処理するかを指定します。
+
+    - `pre_tags: Vec<String>`
+
+        返されるハイライトで、一致した各セグメントの前に挿入するタグです。複数のタグを指定した場合、タグは一致した順序に従って切り替わります。
+
+    - `post_tags: Vec<String>`
+
+        一致した各セグメントの後ろに挿入するタグで、`pre_tags` と対になって使用されます。複数のタグを指定した場合、タグは `pre_tags` と同じ順序で切り替わります。
+
+    - `threshold: Option<f32>`
+
+        ハイライトに十分な一致であると判断する最小信頼度スコア（0.0～1.0）です。このしきい値を上回ってクエリにセマンティックに一致するセグメントのみが、`pre_tags`/`post_tags` を含むハイライト済みフラグメントを返します。
+
+    - `highlight_only: bool`
+
+        クエリにセマンティックに関連する文レベルのフラグメントのみを返すかどうかです。`false` の場合、それらのフラグメントを含む段落全体が代わりに返されます（長さがモデルのコンテキスト制限を超えない場合）。デフォルトは `true` です。
+
+    - `model_deployment_id: String`
+
+        セマンティック推論に使用されるデプロイ済みハイライトモデルの ID です。
+
+    - `max_client_batch_size: Option<i64>`
+
+        1 つのバッチで処理する項目数を制限し、メモリ使用量と処理スループットを制御します。
+
+    **メソッド：**
+
+    - `new()`
+
+        SDK のデフォルト値で初期化された値を作成します。
+
+    - `queries(value)` / `set_queries(value)` / `get_queries()`
+
+        クエリを設定または返します。
+
+    - `add_query(value)`
+
+        クエリを 1 つ追加します。
+
+    - `input_fields(value)` / `set_input_fields(value)` / `get_input_fields()`
+
+        入力フィールドを設定または返します。
+
+    - `add_input_field(value)`
+
+        入力フィールドを 1 つ追加します。
+
+    - `pre_tags(value)` / `set_pre_tags(value)` / `get_pre_tags()`
+
+        pre タグを設定または返します。
+
+    - `add_pre_tag(value)`
+
+        pre タグを 1 つ追加します。
+
+    - `post_tags(value)` / `set_post_tags(value)` / `get_post_tags()`
+
+        post タグを設定または返します。
+
+    - `add_post_tag(value)`
+
+        post タグを 1 つ追加します。
+
+    - `threshold(value)` / `set_threshold(value)` / `get_threshold()`
+
+        信頼度のしきい値を設定または返します。
+
+    - `highlight_only(value)` / `set_highlight_only(value)` / `get_highlight_only()`
+
+        文レベルのフラグメントのみを返すかどうかを設定または返します。
+
+    - `model_deployment_id(value)` / `set_model_deployment_id(value)` / `get_model_deployment_id()`
+
+        モデルデプロイメント ID を設定または返します。
+
+    - `max_client_batch_size(value)` / `set_max_client_batch_size(value)` / `get_max_client_batch_size()`
+
+        クライアントバッチの最大サイズを設定または返します。
 
 - `consistency_level: Option<ConsistencyLevel>`
 

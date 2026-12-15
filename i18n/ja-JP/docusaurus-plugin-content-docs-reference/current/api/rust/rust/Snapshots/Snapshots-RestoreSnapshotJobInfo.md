@@ -38,7 +38,41 @@ displayed_sidebar: rustSidebar
 
 - `get_state()` (*RestoreSnapshotStateCode*)
 
-    復元ジョブの現在の状態です。詳細については、[RestoreSnapshotStateCode](./Snapshots-RestoreSnapshotStateCode) を参照してください。
+    復元ジョブの現在の状態です。
+
+    この列挙型は、スナップショット復元ジョブの状態を表します。
+
+    ```rust
+    pub enum RestoreSnapshotStateCode {
+        Unknown,
+        Pending,
+        Executing,
+        Completed,
+        Failed,
+    }
+    ```
+
+    **定数:**
+
+    - **Unknown**
+
+        復元状態は不明です。これがデフォルトです。
+
+    - **Pending**
+
+        復元タスクは作成されていますが、まだ実行を開始していません。
+
+    - **Executing**
+
+        復元タスクは実行中です。
+
+    - **Completed**
+
+        復元タスクは正常に完了しました。
+
+    - **Failed**
+
+        復元タスクは失敗しました。
 
 - `get_progress()` (*i32*)
 
