@@ -1,0 +1,9 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: cloud-providers-and-regions
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/get-started/cloud-providers-and-regions

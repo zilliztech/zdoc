@@ -1,0 +1,9 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: zilliz-cluster-connection-prompts
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-cluster-connection-prompts

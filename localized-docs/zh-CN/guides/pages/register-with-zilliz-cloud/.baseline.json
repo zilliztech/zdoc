@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "register-with-zilliz-cloud",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "register-with-zilliz-cloud",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/get-started/register-with-zilliz-cloud.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/register-with-zilliz-cloud.json",
+    "file_sha256": "1e9be507dfbdc3ce531db021113cf67f17dd864b277fbc9e8c7ec1e915518ec7",
+    "channels": {
+      "current_sha256": "17a3ac07c4f86332830e6e6f0593a70231b22a8385c52626c3fe3e3b6913ee5f",
+      "next_sha256": "17a3ac07c4f86332830e6e6f0593a70231b22a8385c52626c3fe3e3b6913ee5f"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "addd63e7ac60fe64d003623a7f844ac417465e219f4600ddc18c19b684dd6b71",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:03.505Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "223ec3320fbcc4e1452626e3ea7f001d1a3b57f520df6977f63dff555cfc098c",
+      "zh_sha256": "36dda9a66c51b6d6e229240544860a56c36c9cbb0da525033e9fbf1bc8faf549",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "eda86510dfc3fdcc5565efb0f56df17df8208c9ab02acee9271ad8b32e38eb1a",
+      "zh_sha256": "068324665de72f9e4189559b914f758173dd0669ee40aae1abd5c0ea6f5105a3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "sig-up-with-a-work-email-and-password",
+      "en_sha256": "437ab0de625dba47d378726c1ba7649191f1790592c0eb32c796b20846611a8b",
+      "zh_sha256": "7413f03caae0a0c9d269268268595edff7452c06a765db8ebcc2bd9586539cf1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "start-with-free-resources",
+      "en_sha256": "3354129370bcb45c9ca9f3ae12baebc65f8375e7f0287bf033d15f74eb20591a",
+      "zh_sha256": "d6ee7ac9b963831dc46b35ddfcff8ca6894314213cd1837e1048b3cd9d48c079",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "0221597ee292ba78e4aaa0781ff7920112ac8f154d86764ff75835a272b1c2ae",
+      "zh_sha256": "20ac5bac8f1ab923bf675c7b4218d658f0759066a9acbfe350391cf02f811a35",
+      "code_blocks": []
+    },
+    {
+      "anchor": "why-did-my-registration-fail",
+      "en_sha256": "9cb5244ae6649c7d116fdd670fd45fb639a5dbda4cff4b3c2e518897b919cd59",
+      "zh_sha256": "3704282c61d9c03f897372a057446c8c1c77193a45768bcc36705229a1263e03",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "b4dc64e1cb91c7f7665935ae18081205629ee35b1c5ce3746a2cdbc9bb37dbd8",
+      "zh_sha256": "1b00e2b252823177ef418d0adf9be95c484b504dbfa634355088e4ab0ef29167",
+      "code_blocks": []
+    }
+  ]
+}

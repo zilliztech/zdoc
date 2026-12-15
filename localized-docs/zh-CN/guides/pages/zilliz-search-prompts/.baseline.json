@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-search-prompts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-search-prompts",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-search-prompts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-search-prompts.json",
+    "file_sha256": "453f72ea0912e32a68b62bd02f733a3fa9d451a1b284c986bd26babc00ca5e0a",
+    "channels": {
+      "current_sha256": "9d371303f845554ffc203cd03a13932dd7c2a9fe9c41760659e4bc958f870393",
+      "next_sha256": "9d371303f845554ffc203cd03a13932dd7c2a9fe9c41760659e4bc958f870393"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "a8f36d28646a8eb3a165715333442760e6d4f40fa7a311dac74d9b2789ac4d56",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:13.142Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "feeaa7a9e7d0b9ed99ae53542cd216fa65283324f329c105565a4d0d9fb39fa9",
+      "zh_sha256": "3948a910b20c038602c03f2c2d8a31c95453001934dad6cdda27fc2ceb4d8a3c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prompt",
+      "en_sha256": "2d66e8dd46cfcb3e2d2a2c9fe3cc20ca831ee4fbdf76b02d64e7c4725998f221",
+      "zh_sha256": "a8fbad5d7572f733877f4d4a3983212ed4f106750002574f494449b67ef7e70e",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "900bdee4b8f70647daa0b25814f904a526994254beb454cede55aa064d2bb032"
+        }
+      ]
+    }
+  ]
+}

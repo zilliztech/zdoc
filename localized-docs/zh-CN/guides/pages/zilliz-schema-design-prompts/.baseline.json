@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-schema-design-prompts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-schema-design-prompts",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-schema-design-prompts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-schema-design-prompts.json",
+    "file_sha256": "207a7e3c0f3636df6302c15d1996309736ff71642e20328e69cd6efd8526b0fe",
+    "channels": {
+      "current_sha256": "918d25c43a49654759e6dbc6beb4a8a37ddb5e7671b0b9afa725e59ad694489a",
+      "next_sha256": "918d25c43a49654759e6dbc6beb4a8a37ddb5e7671b0b9afa725e59ad694489a"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "0af0ba3e3723f5167252215973011a89a3c6cb7aaf11fc8e2a402f18da0ae154",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:11.695Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "6399e6728055fa745d4bbceadfa23d33384231474192f72d0e03ac0051ae9f4a",
+      "zh_sha256": "8fdfddf1a4143a45eed924b5ed967fd625331abf3e1f3f2325a72de6223db75b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prompt",
+      "en_sha256": "a36d6eca4440084fe4490b24731516da77bb2639a56478b10d12be297fc47a10",
+      "zh_sha256": "8b5568f3c6dbd1982009c6503fac2088f3db9a7d26600bd375efb21c47bc8877",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "04e86d5f1d1ba1c7ac06e76985d58d6a1500d7edf4f0f5aa6e59b0c1fb6bde68"
+        }
+      ]
+    }
+  ]
+}

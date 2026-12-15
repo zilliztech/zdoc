@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "page_id": "primary-key-dedup",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "primary-key-dedup",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/development/batch-jobs/primary-key-dedup.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/primary-key-dedup.json",
+    "file_sha256": "59fe132f19521ce61603b672224c7e143634435bbdb2c53e95c5c36075b36cc3",
+    "channels": {
+      "current_sha256": "e42e6c19663a83a093df0b36ae21270ee3f38ed4b4f81f0a5546b914fb0f3108",
+      "next_sha256": "e42e6c19663a83a093df0b36ae21270ee3f38ed4b4f81f0a5546b914fb0f3108"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "c63006e9af776c816333bd2e57107fbfc8c61a2bd6c4f28f4e4fa02ce704d7b2",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:06.991Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a9f70db632becc92aa69855145a1166f5f44bb080e52874271863e223e2e316b",
+      "zh_sha256": "6d25a134374eaf2cc690eacf0c7b79b8e0173eb07c01f12763bc26da584247cf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "ae48305648ac3f51809120408a653c231853d06df1df57a470bcf3c5ef1160cd",
+      "zh_sha256": "1c974034fe19c1aacc7a5d50e1acc97f8d7b711df52e942e39d4f61f23e103f7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-duplicates-are-identified",
+      "en_sha256": "cb40f4f9d6a4a7d2d8ee1126166ae895b007fc60601ee796278fcba4ac0508ea",
+      "zh_sha256": "66649020af3cb3a92761df10fe60afc5068139e1e201b340b74f9883345b8a66",
+      "code_blocks": []
+    },
+    {
+      "anchor": "which-record-is-retained",
+      "en_sha256": "5f0fb80bbd0bfdbfcb3f431970a44241fc6056378b70e7424c5710a0c6d417c1",
+      "zh_sha256": "c2249e318b4aaee8a5c49a1da53ff74a759f9260d8077984c71d05d1ba9eb6c6",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "f45ddce0cc90db1d4dce2d9962f0f8ceab659daf97cd1dbe34e5ea2b2437bb25"
+        }
+      ]
+    },
+    {
+      "anchor": "what-the-job-produces",
+      "en_sha256": "88bda1e2d68acaf5eec9b503791d5c6c2cea94d34870f013b33a16b5fe86d9be",
+      "zh_sha256": "68e1ebf5651075627d488605532ff466cee055cb7e0108b6071fb8cbd18a18df",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "855416cd248012a9c781ff1bcf3b80eccff5e274166f7a9d3c636cac5ee0e487",
+      "zh_sha256": "70dc8515966cc4db22453fd3149d3e8c70b9b1648c9c0c7d860e2fd04cf151f5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-primary-key-deduplication-job",
+      "en_sha256": "deb5039a6f060b69917e357a686e6c9b8660e60056c126adb350c33d2676b4dd",
+      "zh_sha256": "4d305d3e3e544d1080e5e56138f69137cb3c0a0e917d4440da2b82be47b47996",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "c98e12451878f624818cc53700b482f78a9db7c3d3d73a75be58e22841d999d8"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "52e438049e4800fc5276da6cc0d42e2b37554c7f44bd29722f2ba44a5c51a892"
+        },
+        {
+          "lang": "json",
+          "customized_for_zh": true,
+          "en_sha256": "7025b9c3baff5aca0ecd41d30f8b8472cb11cd92a7336a5d8c5c9f798e54a3e0"
+        }
+      ]
+    },
+    {
+      "anchor": "monitor-the-job",
+      "en_sha256": "20859c195be425489d08efdf41b693e536245d8f5d72e04853042c51961e863b",
+      "zh_sha256": "574dace51faf317077b344fdac3a354a3bffd6590f4112046007fbdf17654d75",
+      "code_blocks": []
+    },
+    {
+      "anchor": "verify-the-output",
+      "en_sha256": "4b41be1c24b9f07a01977acfbd65649b479dea7a95f680de722c333997bbb438",
+      "zh_sha256": "e34d2ff1c610475432e89b1c177fbb684dc927e33ff1b664659a6ba4df2c177d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-step",
+      "en_sha256": "2950cd0a1c580197b6fc53749cd02306132dea547b470b85d4d26eb2373b43ab",
+      "zh_sha256": "f448db6b930688441f4a72fac2a8ac1f962ae7c88730010a131cf271363f6968",
+      "code_blocks": []
+    }
+  ]
+}

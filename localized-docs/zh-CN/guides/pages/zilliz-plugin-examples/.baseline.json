@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-plugin-examples",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-plugin-examples",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-examples.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-examples.json",
+    "file_sha256": "fba2863c68ccf4d1fcd70f7d25205752c416849efe89e78ffe0c955519d5c484",
+    "channels": {
+      "current_sha256": "e0c9551ccb1c16985fc610e24ba7ce02f83539e455f0bcb8b068e45d200763fa",
+      "next_sha256": "e0c9551ccb1c16985fc610e24ba7ce02f83539e455f0bcb8b068e45d200763fa"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "b2cbb6a36b4e412e56b13da4d25f7bf1e66ce878787239413694b1cf1fbf1872",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:10.666Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "708b463723e67081de84ab80abddd9bcd68c2ad9af810eee79450b775701eaf7",
+      "zh_sha256": "a7922f5255b3896f8e38ac28ee65f79ee3158b8e6ff299080ff4c4581900ee9c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "1",
+      "en_sha256": "659d64f211e8f831a737be8578511034142d0617e2e1587fdeee6e7273c5899e",
+      "zh_sha256": "b21628fc0f01c00e05479fda27ce8cd8e4dcfb8875627b5b300139ae4a82a47b",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "ebfc5c9a445c94acb95a426e33b288bbf7a13517519b3cd43e78e9bbd81adfe5"
+        }
+      ]
+    },
+    {
+      "anchor": "2",
+      "en_sha256": "790076ecf8a0eb66c95923db0087aba1c3739e0d2d25a2e09242f71f4c2eed70",
+      "zh_sha256": "350c6bc415d041e6fe7258fa69179ef1b47def9b591a7ec15da70a191674b0c8",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "ced542424b7d3dd77d25e4eb7e991e9148bcfc0312b1884aa7af91b138f93931"
+        }
+      ]
+    },
+    {
+      "anchor": "3",
+      "en_sha256": "2be1405b57cb31050c7d55fb66b2de7ac0eb1a86678b66107779b48218f41bb9",
+      "zh_sha256": "4590bf73c7199016a4cb9945eb5b5ef8063252d45983e5c0d5ec5aab3c62cb09",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "48c45abb1d266eeb517a8a4c545217d26dad39f54f817d629b06311ecf1c3120"
+        }
+      ]
+    },
+    {
+      "anchor": "4",
+      "en_sha256": "fa36a8f4a449b90c7aafa2ae1386ba313bb6fe6cd7cb730bf144581949881f2d",
+      "zh_sha256": "3629cb00d8d0d9f430e26781be4207fbca65a5462f211b896030a3fb1650d043",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "67daa10bf56f0d3f4475b79b57d276504d7b4b6a7725a7f7dfa6f602bc2fd70c"
+        }
+      ]
+    }
+  ]
+}

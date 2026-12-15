@@ -85,6 +85,16 @@ describe('localized-docs handoff receipt & path isolation', () => {
       isAllowedLocalizedGuidesOutputPath('content/zh-CN/byoc/tutorials/delete-entities.md'),
     ).toBe(true)
 
+    for (const path of [
+      'content/zh-CN/guides/tutorials/tools/cli.md',
+      'content/zh-CN/guides/tutorials/tools/nested/tool.mdx',
+      'content/zh-CN/byoc/tutorials/tools/cli.md',
+    ]) {
+      expect(isAllowedLocalizedGuidesOutputPath(path), path).toBe(true)
+      const receipt = makeValidReceipt({ output: { path, sha256: SHA_1 } })
+      expect(validateLocalizedReceipt(receipt)).toBe(receipt)
+    }
+
     const forbiddenOutputs = [
       // Cross-site / cross-manual outputs
       'content/en/guides/tutorials/delete-entities.md',
@@ -99,11 +109,9 @@ describe('localized-docs handoff receipt & path isolation', () => {
       'content/zh-CN/guides/guides.mdx',
       'content/zh-CN/byoc/home.md',
       'content/zh-CN/byoc/byoc.mdx',
-      // Tools directory exclusion (prevents conflict with zh-CN-reference)
-      'content/zh-CN/guides/tutorials/tools/cli.md',
-      'content/zh-CN/guides/tutorials/tools/nested/tool.mdx',
-      'content/zh-CN/byoc/tutorials/tools/cli.md',
       // Unsafe / non-markdown paths
+      'content/zh-CN/byoc/tutorials/tools/../home.md',
+      'content/zh-CN/guides/tutorials/tools/cli.json',
       'content/zh-CN/guides/tutorials/delete-entities.json',
       'content/zh-CN/guides/../en/guides/delete-entities.md',
       '/content/zh-CN/guides/tutorials/delete-entities.md',

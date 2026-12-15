@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: data-import-parquet
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/development/data-import/data-import-format-options/data-import-parquet
+  - manual: guides-byoc
+    path: tutorials/development/data-import/data-import-format-options/data-import-parquet

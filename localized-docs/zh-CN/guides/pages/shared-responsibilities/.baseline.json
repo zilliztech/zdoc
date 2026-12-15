@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "shared-responsibilities",
+  "en_baseline": {
+    "manual": "guides-byoc",
+    "cloud_page": "shared-responsibilities",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/byoc/tutorials/deployment/shared-responsibilities.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/shared-responsibilities.json",
+    "file_sha256": "09e1b52607b7a06f4aa7b443172db9f8b840c28609e16089186edb3a11dc2a03",
+    "channels": {
+      "current_sha256": "92bf9ea774698a9355cb499ab0f6bc410f815ee50a9c0e75c007c9b387d10785",
+      "next_sha256": "92bf9ea774698a9355cb499ab0f6bc410f815ee50a9c0e75c007c9b387d10785"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "62411c73cef674f138aa312c72d3abf784b20257dc16ff7a8d740aa448db07a1",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:13.402Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d0893a02730a3a86c5e1ea221e71b3bfd3a440bef2cf6deff969ed877484adb4",
+      "zh_sha256": "92fc27aae92b7caba47e0379acb3fd10e08820c2016a83b60a3b595bc2985b69",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cloud-management",
+      "en_sha256": "4edc3a737cbab7bab6de157016138190f18cd503b8a37cdf8cb846cc5fd5d194",
+      "zh_sha256": "0948f65180a375e204cc33c671cba47845666c87099de0bc67310f68ecb6cc7e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "upgrade-and-security",
+      "en_sha256": "3e0ee6a2aee3cc52f65e0efcff572a7d50d583f121e18f190e3ce6147f8c805b",
+      "zh_sha256": "38f0bf0d21802a34c7b1b5598e81c30f869e7f70056b3ee91a05b04a961f29cd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "access-control",
+      "en_sha256": "f16af7757224fcb200b6a2d20fd00312262cef7e0f38b442b4ed235c44aae512",
+      "zh_sha256": "cc76e9078c6fc4e2555748bfec60e18f4da5c3dd84e9f34d1eec0d23892179a0",
+      "code_blocks": []
+    },
+    {
+      "anchor": "service-availability",
+      "en_sha256": "6ddf0bdc14ff83fc1725626f6d4932ccca5e447e0a33f554eb8cd917ce304ed5",
+      "zh_sha256": "fd2e5daf5ae1325da7e6c73a3bb741f7e0781086b83b586bfd9af8a648908014",
+      "code_blocks": []
+    },
+    {
+      "anchor": "technical-support",
+      "en_sha256": "e35c47445090dd2ee9efa15aef6d537758f0d73f14f38d6d6c51bbf015946460",
+      "zh_sha256": "ee0912aea230d9c155eb63c0861a1c49fe48696e49ee596e644a23eb60e151eb",
+      "code_blocks": []
+    }
+  ]
+}

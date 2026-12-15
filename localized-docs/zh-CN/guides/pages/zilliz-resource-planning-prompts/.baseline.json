@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-resource-planning-prompts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-resource-planning-prompts",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-resource-planning-prompts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-resource-planning-prompts.json",
+    "file_sha256": "350bde303d1f7caf09031a2a7817aeaad2a04a855a6238fa9a59d95ef5b59a2c",
+    "channels": {
+      "current_sha256": "008a1c9b55a47217c341f3326b9aae5ab53c9bb73024082de26f831cf0e02203",
+      "next_sha256": "008a1c9b55a47217c341f3326b9aae5ab53c9bb73024082de26f831cf0e02203"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "786022ef4f09bfe74e286513a403f8104e7854d6b8b94b77e80a93d5e7f39990",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:11.730Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a5f3642834320ef13837371ac1c54c4545646a004bdc2bf545a2d5ab90698cfa",
+      "zh_sha256": "7cc872343d0cc019803a99a89b25ee7fc16e13cdf5bbf8455cf2d9c1ef5f9068",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prompt",
+      "en_sha256": "47a41fb69884f9fde25ee02dca19c55cc26a4c43e22287aa39ee5e0ff6300111",
+      "zh_sha256": "25f5e167081d01a478f3c6818d09863b2a39647f67e472b007a09516e86c11c9",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "fb907d77483c3aa979caacdedd1a017dd2408211024754163fe47f03baac8a71"
+        }
+      ]
+    }
+  ]
+}
