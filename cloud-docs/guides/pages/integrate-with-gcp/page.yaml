@@ -1,0 +1,11 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/development/volume/storage-integration/integrate-with-gcp
+  - manual: guides-byoc
+    path: tutorials/development/volume/storage-integration/integrate-with-gcp
+metadata:
+  deprecate_since: false
+legacy_feishu:
+  doc_token: "INoRwFTjfiindPkaNlwc9XAgnkh"
+  migrated_from_dev_sha: "5ed92ba4159dda2cd787937b79031485dd8c90c5"
