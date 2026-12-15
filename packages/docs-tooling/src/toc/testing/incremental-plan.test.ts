@@ -1,0 +1,345 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import {
+  DEFAULT_DEV_OWNED_PATHS,
+  DEFAULT_MASTER_AUTHORITATIVE_PATHS,
+  planGuidesIncrementalPublish,
+} from '../core/incremental-plan.ts'
+
+const syncContractPath = fileURLToPath(
+  new URL('../../../../../deploy/contracts/master-tooling-sync.json', import.meta.url),
+)
+
+describe('planGuidesIncrementalPublish', () => {
+  it('keeps default ownership lists locked to deploy/contracts/master-tooling-sync.json', () => {
+    const contract = JSON.parse(readFileSync(syncContractPath, 'utf8')) as {
+      devOwnedPaths: string[]
+      masterAuthoritativePaths: string[]
+    }
+    expect(DEFAULT_DEV_OWNED_PATHS).toEqual(contract.devOwnedPaths)
+    expect(DEFAULT_MASTER_AUTHORITATIVE_PATHS).toEqual(contract.masterAuthoritativePaths)
+  })
+
+  it('returns noop when changedPaths is empty and forceBootstrap is false', () => {
+    const plan = planGuidesIncrementalPublish({ changedPaths: [] })
+    expect(plan.schemaVersion).toBe(1)
+    expect(plan.route).toBe('noop')
+    expect(plan.needsToolingSync).toBe(false)
+    expect(plan.needsGuidesPublish).toBe(false)
+    expect(plan.en.affected).toBe(false)
+    expect(plan.zh.affected).toBe(false)
+    expect(plan.forbiddenDevOwned).toEqual([])
+  })
+
+  it('forces full EN+ZH rebuild with upstream milvus repo on forceBootstrap even with empty diff', () => {
+    const plan = planGuidesIncrementalPublish({ changedPaths: [], forceBootstrap: true })
+    expect(plan.route).toBe('guides-only')
+    expect(plan.needsToolingSync).toBe(false)
+    expect(plan.needsGuidesPublish).toBe(true)
+    expect(plan.forceBootstrap).toBe(true)
+    expect(plan.en.affected).toBe(true)
+    expect(plan.en.rebuildAll).toBe(true)
+    expect(plan.en.needsUpstreamMilvusRepo).toBe(true)
+    expect(plan.zh.affected).toBe(true)
+    expect(plan.zh.rebuildAll).toBe(true)
+  })
+
+  it('classifies shared-docs/guides/pages/<id>/** as page-scoped EN Guides needing upstream milvus-docs', () => {
+    const plan = planGuidesIncrementalPublish({
+      changedPaths: [
+        'shared-docs/guides/pages/delete-entities/page.yaml',
+        'shared-docs/guides/pages/delete-entities/lock.yaml',
+        'shared-docs/guides/pages/insert-entities/variants/cloud.md',
+      ],
+    })
+    expect(plan.route).toBe('guides-only')
+    expect(plan.needsToolingSync).toBe(false)
+    expect(plan.needsGuidesPublish).toBe(true)
+    expect(plan.en.affected).toBe(true)
+    expect(plan.en.rebuildAll).toBe(false)
+    expect(plan.en.needsUpstreamMilvusRepo).toBe(true)
+    expect(plan.en.sharedPages).toEqual(['delete-entities', 'insert-entities'])
+    expect(plan.en.cloudPages).toEqual([])
+    expect(plan.zh.affected).toBe(false)
+  })
+
+  it('classifies shared-docs/guides/** outside pages/<id>/** as EN rebuildAll needing upstream milvus-docs', () => {
+    for (const file of [
+      'shared-docs/guides/source.yaml',
+      'shared-docs/guides/links.yaml',
+      'shared-docs/guides/presentation/cloud-sdk-tabs.yaml',
+      'shared-docs/guides/pages/README.md',
+    ]) {
+      const plan = planGuidesIncrementalPublish({ changedPaths: [file] })
+      expect(plan.route, file).toBe('guides-only')
+      expect(plan.en.rebuildAll, file).toBe(true)
+      expect(plan.en.needsUpstreamMilvusRepo, file).toBe(true)
+      expect(plan.en.sharedPages, file).toEqual([])
+      expect(plan.zh.affected, file).toBe(false)
+    }
+  })
+
+  it('classifies cloud-docs/guides/pages/<id>/** as page-scoped EN Guides WITHOUT upstream milvus-docs', () => {
+    const plan = planGuidesIncrementalPublish({
+      changedPaths: ['cloud-docs/guides/pages/cloud-guide/source.md'],
+    })
+    expect(plan.route).toBe('guides-only')
+    expect(plan.needsToolingSync).toBe(false)
+    expect(plan.needsGuidesPublish).toBe(true)
+    expect(plan.en.affected).toBe(true)
+    expect(plan.en.rebuildAll).toBe(false)
+    expect(plan.en.needsUpstreamMilvusRepo).toBe(false)
+    expect(plan.en.cloudPages).toEqual(['cloud-guide'])
+    expect(plan.en.sharedPages).toEqual([])
+    expect(plan.zh.affected).toBe(false)
+  })
+
+  it('classifies cloud-docs/guides/** outside pages/<id>/** as EN rebuildAll WITHOUT upstream milvus-docs', () => {
+    const plan = planGuidesIncrementalPublish({
+      changedPaths: ['cloud-docs/guides/README.md'],
+    })
+    expect(plan.route).toBe('guides-only')
+    expect(plan.en.affected).toBe(true)
+    expect(plan.en.rebuildAll).toBe(true)
+    expect(plan.en.needsUpstreamMilvusRepo).toBe(false)
+    expect(plan.zh.affected).toBe(false)
+  })
+
+  it('classifies localized-docs/zh-CN/guides/pages/<id>/** and root-level files strictly to ZH Guides', () => {
+    const single = planGuidesIncrementalPublish({
+      changedPaths: ['localized-docs/zh-CN/guides/pages/quick-start/source.md'],
+    })
+    expect(single.route).toBe('guides-only')
+    expect(single.en.affected).toBe(false)
+    expect(single.zh.affected).toBe(true)
+    expect(single.zh.rebuildAll).toBe(false)
+    expect(single.zh.localizedPages).toEqual(['quick-start'])
+
+    const root = planGuidesIncrementalPublish({
+      changedPaths: ['localized-docs/zh-CN/guides/README.md'],
+    })
+    expect(root.route).toBe('guides-only')
+    expect(root.en.affected).toBe(false)
+    expect(root.zh.affected).toBe(true)
+    expect(root.zh.rebuildAll).toBe(true)
+    expect(root.zh.localizedPages).toEqual([])
+  })
+
+  it('classifies toc/en/guides/** and toc/zh-CN/guides/** independently without forcing upstream milvus repo', () => {
+    const enToc = planGuidesIncrementalPublish({
+      changedPaths: ['toc/en/guides/management.yaml', 'toc/en/guides/index.yaml'],
+    })
+    expect(enToc.route).toBe('guides-only')
+    expect(enToc.en.affected).toBe(true)
+    expect(enToc.en.tocChanged).toBe(true)
+    expect(enToc.en.rebuildAll).toBe(false)
+    expect(enToc.en.needsUpstreamMilvusRepo).toBe(false)
+    expect(enToc.en.changedTocFiles).toEqual(['toc/en/guides/index.yaml', 'toc/en/guides/management.yaml'])
+    expect(enToc.zh.affected).toBe(false)
+
+    const zhToc = planGuidesIncrementalPublish({
+      changedPaths: ['toc/zh-CN/guides/tools.yaml'],
+    })
+    expect(zhToc.route).toBe('guides-only')
+    expect(zhToc.en.affected).toBe(false)
+    expect(zhToc.zh.affected).toBe(true)
+    expect(zhToc.zh.tocChanged).toBe(true)
+    expect(zhToc.zh.rebuildAll).toBe(false)
+    expect(zhToc.zh.changedTocFiles).toEqual(['toc/zh-CN/guides/tools.yaml'])
+  })
+
+  it('classifies config/guides/{en,zh-CN}/** and Phase 4 releases/** accurately', () => {
+    const enConfig = planGuidesIncrementalPublish({
+      changedPaths: ['config/guides/en/Variables.json'],
+    })
+    expect(enConfig.route).toBe('guides-only')
+    expect(enConfig.en.rebuildAll).toBe(true)
+    expect(enConfig.en.needsUpstreamMilvusRepo).toBe(true)
+    expect(enConfig.zh.affected).toBe(false)
+
+    const zhConfig = planGuidesIncrementalPublish({
+      changedPaths: ['config/guides/zh-CN/product-names.yaml'],
+    })
+    expect(zhConfig.route).toBe('guides-only')
+    expect(zhConfig.en.affected).toBe(false)
+    expect(zhConfig.zh.rebuildAll).toBe(true)
+
+    const releases = planGuidesIncrementalPublish({
+      changedPaths: ['releases/features/dynamic-schema-v2.yaml'],
+    })
+    expect(releases.route).toBe('guides-only')
+    expect(releases.en.affected).toBe(true)
+    expect(releases.en.rebuildAll).toBe(true)
+    expect(releases.zh.affected).toBe(true)
+    expect(releases.zh.rebuildAll).toBe(true)
+  })
+
+  it('routes production compiler kernels to mixed with exact site rebuildAll flags', () => {
+    const sharedKernel = planGuidesIncrementalPublish({
+      changedPaths: ['packages/docs-tooling/src/shared-docs/core/compile.ts'],
+    })
+    expect(sharedKernel.route).toBe('mixed')
+    expect(sharedKernel.needsToolingSync).toBe(true)
+    expect(sharedKernel.needsGuidesPublish).toBe(true)
+    expect(sharedKernel.en.rebuildAll).toBe(true)
+    expect(sharedKernel.en.needsUpstreamMilvusRepo).toBe(true)
+    expect(sharedKernel.zh.affected).toBe(false)
+    expect(sharedKernel.compilerKernelPaths).toEqual(['packages/docs-tooling/src/shared-docs/core/compile.ts'])
+
+    const cloudKernel = planGuidesIncrementalPublish({
+      changedPaths: ['packages/docs-tooling/src/cloud-docs/core/compile.ts'],
+    })
+    expect(cloudKernel.route).toBe('mixed')
+    expect(cloudKernel.en.rebuildAll).toBe(true)
+    expect(cloudKernel.en.needsUpstreamMilvusRepo).toBe(false)
+    expect(cloudKernel.zh.affected).toBe(false)
+
+    const localizedKernel = planGuidesIncrementalPublish({
+      changedPaths: ['packages/docs-tooling/src/localized-docs/core/compile.ts'],
+    })
+    expect(localizedKernel.route).toBe('mixed')
+    expect(localizedKernel.en.affected).toBe(false)
+    expect(localizedKernel.zh.rebuildAll).toBe(true)
+
+    const pubAdapterKernel = planGuidesIncrementalPublish({
+      changedPaths: ['packages/publication-adapters/src/zh-CN/normalizer.ts'],
+    })
+    expect(pubAdapterKernel.route).toBe('mixed')
+    expect(pubAdapterKernel.en.affected).toBe(false)
+    expect(pubAdapterKernel.zh.rebuildAll).toBe(true)
+
+    for (const bothKernelPath of [
+      'packages/docs-tooling/src/toc/core/compile.ts',
+      'packages/docs-tooling/src/manuals/registry.ts',
+      'packages/docs-tooling/src/markdown/accidentalMathSpans.js',
+      'packages/docs-ui/src/shared/utils/docHeadingTags.ts',
+    ]) {
+      const plan = planGuidesIncrementalPublish({ changedPaths: [bothKernelPath] })
+      expect(plan.route, bothKernelPath).toBe('mixed')
+      expect(plan.en.rebuildAll, bothKernelPath).toBe(true)
+      expect(plan.en.needsUpstreamMilvusRepo, bothKernelPath).toBe(true)
+      expect(plan.zh.rebuildAll, bothKernelPath).toBe(true)
+    }
+  })
+
+  it('keeps test-only files inside compiler kernel trees strictly tooling-only', () => {
+    const plan = planGuidesIncrementalPublish({
+      changedPaths: [
+        'packages/docs-tooling/src/shared-docs/core/compile.test.ts',
+        'packages/docs-tooling/src/shared-docs/testing/helpers.ts',
+        'packages/docs-tooling/src/cloud-docs/core/compile.spec.ts',
+        'packages/docs-tooling/src/cloud-docs/testing/fixtures/sample.md',
+        'packages/docs-tooling/src/localized-docs/testing/check.test.ts',
+        'packages/docs-tooling/src/toc/testing/incremental-plan.test.ts',
+        'packages/docs-tooling/src/manuals/registry.test.ts',
+        'packages/docs-tooling/src/markdown/accidentalMathSpans.test.js',
+        'packages/publication-adapters/src/zh-CN/normalizer.test.ts',
+        'packages/docs-ui/src/shared/utils/docHeadingTags.test.ts',
+      ],
+    })
+    expect(plan.route).toBe('tooling-only')
+    expect(plan.needsToolingSync).toBe(true)
+    expect(plan.needsGuidesPublish).toBe(false)
+    expect(plan.en.affected).toBe(false)
+    expect(plan.zh.affected).toBe(false)
+    expect(plan.compilerKernelPaths).toEqual([])
+  })
+
+  it('routes every known tooling-only blind spot strictly to tooling-only (NEVER guides-only)', () => {
+    const blindSpots = [
+      'shared-docs/node/pages/search/page.yaml',
+      'shared-docs/rust/source.yaml',
+      'shared-docs/cpp/pages/overview/lock.yaml',
+      'shared-docs/go/links.yaml',
+      'shared-docs/python/pages/connect/page.yaml',
+      'config/translation/ja-JP-sidebar-labels.json',
+      'content/en/guides/tutorials/home.md',
+      'content/en/reference/api/python/python/python.md',
+      'content/en/reference/cli/cli/Overview.md',
+      'config/reference-retirements.json',
+      'deploy/en/nginx.conf',
+      'deploy/zh-CN/nginx.conf',
+      'deploy/contracts/path-filters.json',
+      'apps/docs/docusaurus.config.ts',
+      'packages/site-config/src/sites/en.ts',
+      'packages/docs-ui/src/shared/components/Hero/index.tsx',
+      'packages/docs-tooling/src/reference/rest/meta/openapi/01-cluster.json',
+      '.github/workflows/site-validation.yml',
+      'scripts/docs-workflow/pure-git-guides-publish.js',
+      'package.json',
+      'pnpm-lock.yaml',
+    ]
+
+    for (const file of blindSpots) {
+      const plan = planGuidesIncrementalPublish({ changedPaths: [file] })
+      expect(plan.route, file).toBe('tooling-only')
+      expect(plan.needsToolingSync, file).toBe(true)
+      expect(plan.needsGuidesPublish, file).toBe(false)
+      expect(plan.en.affected, file).toBe(false)
+      expect(plan.zh.affected, file).toBe(false)
+      expect(plan.forbiddenDevOwned, file).toEqual([])
+    }
+  })
+
+  it('flags devOwnedPaths outside masterAuthoritativePaths in forbiddenDevOwned fail-closed', () => {
+    const plan = planGuidesIncrementalPublish({
+      changedPaths: [
+        'content/en/guides/tutorials/get-started/quickstart.md',
+        'content/en/guides/tutorials/home.md',
+        'generated/en/sidebars/guides.sidebar.js',
+        'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/foo.md',
+        '.translation-cache/ja-JP.json',
+        'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
+        'sidebar-overrides/en/guides.json',
+      ],
+    })
+    expect(plan.forbiddenDevOwned).toEqual([
+      '.translation-cache/ja-JP.json',
+      'content/en/guides/tutorials/get-started/quickstart.md',
+      'generated/en/sidebars/guides.sidebar.js',
+      'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/foo.md',
+      'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json',
+      'sidebar-overrides/en/guides.json',
+    ])
+    // home.md is masterAuthoritativePaths so it must NOT be flagged forbidden
+    expect(plan.toolingPaths).toEqual(['content/en/guides/tutorials/home.md'])
+  })
+
+  it('supports caller-supplied masterAuthoritativePaths and devOwnedPaths overrides', () => {
+    const plan = planGuidesIncrementalPublish({
+      changedPaths: ['custom-dev/page.md', 'custom-dev/allowed.md'],
+      devOwnedPaths: ['custom-dev'],
+      masterAuthoritativePaths: ['custom-dev/allowed.md'],
+    })
+    expect(plan.forbiddenDevOwned).toEqual(['custom-dev/page.md'])
+    expect(plan.toolingPaths).toEqual(['custom-dev/allowed.md'])
+  })
+
+  it('classifies mixed guides + tooling changes as mixed and normalizes paths deterministically', () => {
+    const plan = planGuidesIncrementalPublish({
+      changedPaths: [
+        './deploy/en/nginx.conf',
+        'cloud-docs\\guides\\pages\\cloud-guide\\source.md',
+        'cloud-docs/guides/pages/cloud-guide/source.md',
+        'localized-docs/zh-CN/guides/pages/quick-start/source.md',
+        '',
+      ],
+    })
+    expect(plan.route).toBe('mixed')
+    expect(plan.needsToolingSync).toBe(true)
+    expect(plan.needsGuidesPublish).toBe(true)
+    expect(plan.en.affected).toBe(true)
+    expect(plan.en.cloudPages).toEqual(['cloud-guide'])
+    expect(plan.en.needsUpstreamMilvusRepo).toBe(false)
+    expect(plan.zh.affected).toBe(true)
+    expect(plan.zh.localizedPages).toEqual(['quick-start'])
+    expect(plan.toolingPaths).toEqual(['deploy/en/nginx.conf'])
+    expect(plan.changedPaths).toEqual([
+      'cloud-docs/guides/pages/cloud-guide/source.md',
+      'deploy/en/nginx.conf',
+      'localized-docs/zh-CN/guides/pages/quick-start/source.md',
+    ])
+  })
+})

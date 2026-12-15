@@ -120,6 +120,7 @@ Use the smallest matching harness while developing, then expand coverage before 
 - Fetch selection, scheduler, coordinator, checkpoint publication, reconciliation, or Fetch card evidence: run `pnpm test:replay:fetch`.
 - Cloud-only Guides Fetch, mixed `cloud-docs/` + Feishu routing, localized `cloud_page`/`zh_only` modes, or zero-local-image / WP14 ownership replay: run `pnpm test:replay:cloud-pages`.
 - Git-native TOC control plane (`toc/`, `GUIDES_TOC_SOURCE=git`), zero-Lark Guides fetch synthesis, staged sidebars, optional `releases.sidebar.js`, or pure-Git assembly replay: run `pnpm test:replay:git-toc`.
+- Offline pure-Git incremental Guides planner (`toc/core/incremental-plan.ts`), incremental publisher (`scripts/docs-workflow/pure-git-guides-publish.js`), split EN/ZH checkpoints, inventory refresh, or `REMOTE_STATE_UNKNOWN` replay: run `pnpm test:replay:pure-git-publish`.
 - Recovery planner, retained Translation results/progress, legacy artifact compatibility, or `recover-translation.yml`: run `pnpm test:replay:recovery` together with the relevant focused contract test.
 - Translation FIFO publication, monitor artifact authentication, or Translation card/progress behavior: run `pnpm test:replay:translation`. This is the slower scheduled suite.
 - Cross-boundary changes spanning Fetch, Translation, recovery, shared publication contracts, or harness wiring: run `pnpm test:replay:all` and `pnpm test:workflow-policy`.
