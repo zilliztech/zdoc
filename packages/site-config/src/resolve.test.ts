@@ -366,13 +366,18 @@ describe('site-owned navigation', () => {
       'Cloud 开发指南',
       'BYOC 开发指南',
       'API 与 SDK',
-      'Zilliz CLI',
+      'Terraform 与 CLI',
       '版本说明书',
     ]);
     expect(zhCNProfile.navigation.secondaryItems.find(item => item.label === 'API 与 SDK')?.items)
       .toEqual(expect.arrayContaining([
         expect.objectContaining({label: 'Python SDK', href: '/reference/python'}),
         expect.objectContaining({label: 'RESTful API', href: '/reference/restful'}),
+      ]));
+    expect(zhCNProfile.navigation.secondaryItems.find(item => item.label === 'Terraform 与 CLI')?.items)
+      .toEqual(expect.arrayContaining([
+        expect.objectContaining({label: 'Zilliz CLI', href: '/reference/cli/cli/overview'}),
+        expect.objectContaining({label: 'Terraform Provider', href: '/reference/terraform'}),
       ]));
   });
 

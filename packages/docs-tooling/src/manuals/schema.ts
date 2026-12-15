@@ -101,15 +101,16 @@ export const ReferencePresentationSchema = z.object({
   // Root href (and prefix) for the Reference landing area.
   href: z.string().min(1),
   prefix: z.string().min(1),
-  // Standalone navbar item href when it differs from href (CLI).
+  // Navbar leaf href when it differs from href (/reference/cli has no landing
+  // route; the CLI leaf points at the Overview page instead).
   navHref: z.string().min(1).optional(),
   // Fetch/publish group order within the English source pipeline.
   groupOrder: z.number().int().positive(),
   // Presentation order within each site's Reference navigation surface.
   navOrder: z.object({en: z.number().int().positive(), 'zh-CN': z.number().int().positive()}),
-  // Whether this manual renders as a standalone navbar item rather than an
-  // entry inside the grouped "API & SDK" dropdown (CLI).
-  standalone: z.boolean(),
+  // Which secondary-navbar dropdown the manual renders in: the grouped
+  // "API & SDK" dropdown by default, or the "Terraform & CLI" dropdown (`ops`).
+  navGroup: z.enum(['api-sdk', 'ops']).optional(),
   // Landing contract mirrored by config/reference-navigation.json.
   documentIdPrefix: z.string().min(1),
   landingPage: z.string().min(1).refine(value => /\.mdx?$/u.test(value), 'Landing page must be a .md or .mdx file'),
