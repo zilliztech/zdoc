@@ -23,6 +23,7 @@ import {
   cliDerivationManifestTargets,
   terraformDerivationManifestTargets,
   localizedRestTargets,
+  optionalGuidesSidebarTargets,
   publicationDiagnosticsOwnedTargets,
   publicationOwnedTargets,
   restDerivationManifestTargets,
@@ -1420,6 +1421,12 @@ async function validatePublicationFilesystem(
   if (!securePathExists(root, sidebarPath, 'Publication sidebar artifact')) throw new Error(`Publication sidebar artifact is missing: ${publication.sidebarPath}`);
   resolveSecureRepositoryPath(root, outputPath, 'Publication content artifact', {finalKind: 'directory'});
   resolveSecureRepositoryPath(root, sidebarPath, 'Publication sidebar artifact', {finalKind: 'file'});
+  for (const optionalSidebar of optionalGuidesSidebarTargets(context.request.site, publication)) {
+    const optionalPath = resolveSecureRepositoryPath(root, optionalSidebar, 'Optional guides sidebar artifact', {allowMissing: true});
+    if (securePathExists(root, optionalPath, 'Optional guides sidebar artifact')) {
+      resolveSecureRepositoryPath(root, optionalPath, 'Optional guides sidebar artifact', {finalKind: 'file'});
+    }
+  }
   if (context.source.sourceType === 'rest') {
     const fragmentRoot = assertExistingSource(context.repositoryRoot, context.source as ManualSource);
     for (const target of restDerivationManifestTargets(context.request.site, publication)) {
@@ -1765,9 +1772,14 @@ async function defaultPublish(
   const allDerivationTargets = [...derivationTargets, ...cliDerivationTargets, ...terraformDerivationTargets];
   const localizedOutputDirs = localizedTargets.map(target => target.outputDir);
   const preservedPaths = context.publication.preservedPaths ?? [];
+  const optionalSidebars = optionalGuidesSidebarTargets(context.request.site, context.publication as ManualPublication);
+  const presentOptionalSidebars = optionalSidebars.filter(target =>
+    securePathExists(context.stagePath, target, 'Staged optional guides sidebar'),
+  );
   const ownedTargets = publicationOwnedTargets(context.request.site, context.publication as ManualPublication);
   const removalTargets = ownedTargets.filter(target => target !== context.publication.outputDir
     && target !== context.publication.sidebarPath
+    && !presentOptionalSidebars.includes(target)
     && !localizedOutputDirs.includes(target)
     && !allDerivationTargets.some(derivation => derivation.manifestPath === target)
     && !preservedPaths.includes(target));
@@ -1777,6 +1789,10 @@ async function defaultPublish(
     replacements: [
       {source: staged.outputPath, target: context.publication.outputDir},
       {source: staged.sidebarPath, target: context.publication.sidebarPath},
+      ...presentOptionalSidebars.map(target => ({
+        source: resolveSecureRepositoryPath(context.stagePath, target, 'Staged optional guides sidebar', {finalKind: 'file'}),
+        target,
+      })),
       ...preservedPaths.map(target => ({
         source: resolveSecureRepositoryPath(context.stagePath, target, 'Staged preserved publication file', {finalKind: 'file'}),
         target,

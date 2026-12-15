@@ -1,0 +1,433 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, describe, expect, it } from 'vitest'
+import {
+  assertZeroUnmigratedPages,
+  createTocIdFactory,
+  loadTocGuidesControlPlane,
+  loadTocGuidesControlPlaneFromGit,
+  resolveGuidesControlPlaneSource,
+  resolveGuidesTocSource,
+  synthesizeFetchInputs,
+  tocBaseAppToken,
+  tocRecordId,
+  tocTableId,
+  writeStagedSidebars,
+} from '../adapters/control-plane.ts'
+import {
+  toActiveState,
+  toChannelAbsentBasenames,
+  toCompatibilitySnapshot,
+  toGuidesRecords,
+  toIncrementalFetchPlan,
+  toVirtualSourceStubs,
+} from '../core/control-plane.ts'
+
+const ALPHANUMERIC_RE = /^[a-z0-9]+$/
+const createdDirs: string[] = []
+
+function makeTempDir(prefix: string): string {
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), prefix)))
+  createdDirs.push(dir)
+  return dir
+}
+
+function writeFileTree(root: string, files: Record<string, string>): void {
+  for (const [relativePath, contents] of Object.entries(files)) {
+    const abs = join(root, relativePath)
+    mkdirSync(dirname(abs), { recursive: true })
+    writeFileSync(abs, contents, 'utf8')
+  }
+}
+
+function initGitCommit(root: string, message = 'init'): string {
+  const git = (args: string[]): string =>
+    execFileSync('git', args, {
+      cwd: root,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        GIT_AUTHOR_NAME: 'Test',
+        GIT_AUTHOR_EMAIL: 'test@example.com',
+        GIT_COMMITTER_NAME: 'Test',
+        GIT_COMMITTER_EMAIL: 'test@example.com',
+      },
+    }).trim()
+  if (!existsSync(join(root, '.git'))) {
+    git(['init', '-b', 'master'])
+  }
+  git(['add', '-A'])
+  git(['commit', '-m', message])
+  return git(['rev-parse', 'HEAD'])
+}
+
+function buildEnFixture(root: string): void {
+  writeFileTree(root, {
+    'toc/en/guides/index.yaml': [
+      'sections:',
+      '  - { group: Get Started, file: get-started.yaml, key: category:tutorials/get-started }',
+      '  - { group: Manage, file: management.yaml, key: category:tutorials/management }',
+      'extra_sidebars:',
+      '  releasesSidebar:',
+      '    file: releases.yaml',
+      '    key: category:tutorials/get-started/release-notes',
+      '    label: Release notes',
+      '    targets: [saas]',
+      '',
+    ].join('\n'),
+    'toc/en/guides/get-started.yaml': [
+      'pages:',
+      '  - shared-intro',
+      '  - cloud-guide',
+      '  - { page: next-only-page, channel: next }',
+      '  - { page: retired-page, channel: retire-in-next }',
+      '  - { page: nav-only-page, channel: retire-in-next, nav_only: true }',
+      '  - { page: hidden-fallback, status: hidden }',
+      '  - { label: Release notes, link: /docs/changelogs, key: link:tutorials/get-started/release-notes }',
+      '',
+    ].join('\n'),
+    'toc/en/guides/management.yaml': [
+      'pages:',
+      '  - page: byoc-only-cloud',
+      '    targets: [paas]',
+      '',
+    ].join('\n'),
+    'toc/en/guides/releases.yaml': [
+      'pages:',
+      '  - release-notes-2604',
+      '',
+    ].join('\n'),
+    'config/guides/en/Variables.json': '{}\n',
+    'shared-docs/guides/source.yaml': [
+      'schema_version: 1',
+      'repository: https://github.com/milvus-io/milvus-docs',
+      'track: v3.0.x',
+      '',
+    ].join('\n'),
+    'shared-docs/guides/pages/shared-intro/page.yaml': [
+      'schema_version: 1',
+      'source:',
+      '  file: site/en/userGuide/shared-intro.md',
+      'publish:',
+      '  - manual: guides',
+      '    path: tutorials/get-started/shared-intro',
+      '  - manual: guides-byoc',
+      '    path: tutorials/get-started/shared-intro',
+      '',
+    ].join('\n'),
+    'shared-docs/guides/pages/shared-intro/lock.yaml': [
+      'schema_version: 1',
+      `current: ${'1'.repeat(40)}`,
+      `next: ${'1'.repeat(40)}`,
+      '',
+    ].join('\n'),
+    'cloud-docs/guides/pages/cloud-guide/page.yaml': [
+      'schema_version: 1',
+      'publish:',
+      '  - manual: guides',
+      '    path: tutorials/get-started/cloud-guide',
+      '  - manual: guides-byoc',
+      '    path: tutorials/get-started/cloud-guide',
+      '',
+    ].join('\n'),
+    'cloud-docs/guides/pages/cloud-guide/source.md': '---\ntitle: Cloud Guide\n---\n# Cloud Guide\n\n## Overview\n',
+    'cloud-docs/guides/pages/next-only-page/page.yaml': [
+      'schema_version: 1',
+      'publish:',
+      '  - manual: guides',
+      '    path: tutorials/get-started/next-only-page',
+      '',
+    ].join('\n'),
+    'cloud-docs/guides/pages/next-only-page/source.md': '---\ntitle: Next Only Page\n---\n# Next Only\n',
+    'cloud-docs/guides/pages/retired-page/page.yaml': [
+      'schema_version: 1',
+      'publish:',
+      '  - manual: guides',
+      '    path: tutorials/get-started/retired-page',
+      '',
+    ].join('\n'),
+    'cloud-docs/guides/pages/retired-page/source.md': '---\ntitle: Retired Page\n---\n# Retired\n',
+    'cloud-docs/guides/pages/nav-only-page/page.yaml': [
+      'schema_version: 1',
+      'publish:',
+      '  - manual: guides',
+      '    path: tutorials/get-started/nav-only-page',
+      '',
+    ].join('\n'),
+    'cloud-docs/guides/pages/nav-only-page/source.md': '---\ntitle: Nav Only Page\n---\n# Nav Only\n',
+    'cloud-docs/guides/pages/byoc-only-cloud/page.yaml': [
+      'schema_version: 1',
+      'publish:',
+      '  - manual: guides-byoc',
+      '    path: tutorials/management/byoc-only-cloud',
+      '',
+    ].join('\n'),
+    'cloud-docs/guides/pages/byoc-only-cloud/source.md': '---\ntitle: BYOC Only Cloud\n---\n# BYOC Only\n',
+    'cloud-docs/guides/pages/release-notes-2604/page.yaml': [
+      'schema_version: 1',
+      'publish:',
+      '  - manual: guides',
+      '    path: tutorials/get-started/release-notes/release-notes-2604',
+      '',
+    ].join('\n'),
+    'cloud-docs/guides/pages/release-notes-2604/source.md': '---\ntitle: April 2026\ndisplayed_sidebar: releasesSidebar\n---\n# April 2026\n',
+  })
+}
+
+afterEach(() => {
+  while (createdDirs.length > 0) {
+    const dir = createdDirs.pop()!
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+describe('toc control-plane', () => {
+  it('resolves GUIDES_TOC_SOURCE with feishu default and fails closed on invalid values', () => {
+    expect(resolveGuidesTocSource({})).toBe('feishu')
+    expect(resolveGuidesTocSource({ GUIDES_TOC_SOURCE: '' })).toBe('feishu')
+    expect(resolveGuidesTocSource({ GUIDES_TOC_SOURCE: 'feishu' })).toBe('feishu')
+    expect(resolveGuidesTocSource({ GUIDES_TOC_SOURCE: 'git' })).toBe('git')
+    expect(() => resolveGuidesTocSource({ GUIDES_TOC_SOURCE: 'invalid' })).toThrow(/Invalid GUIDES_TOC_SOURCE/)
+
+    expect(resolveGuidesControlPlaneSource({ env: {} })).toBe('feishu-snapshot')
+    expect(resolveGuidesControlPlaneSource({ env: { GUIDES_TOC_SOURCE: 'git' } })).toBe('git-toc')
+    expect(resolveGuidesControlPlaneSource({ source: 'feishu', env: { GUIDES_TOC_SOURCE: 'git' } })).toBe('feishu-snapshot')
+    expect(resolveGuidesControlPlaneSource({ source: 'git-toc', env: { GUIDES_TOC_SOURCE: 'feishu' } })).toBe('git-toc')
+    expect(resolveGuidesControlPlaneSource({ env: {}, fallback: 'git-toc' })).toBe('git-toc')
+    expect(() => resolveGuidesControlPlaneSource({ source: 'unknown' })).toThrow(/Invalid Guides control-plane source/)
+  })
+
+  it('produces deterministic strictly alphanumeric synthetic IDs compatible with selected-lifecycle regex', () => {
+    const recEn = tocRecordId('en', 'shared-intro')
+    const recZh = tocRecordId('zh-CN', 'shared-intro')
+    const tblEn = tocTableId('en', 'get-started.yaml')
+    const tblZh = tocTableId('zh-CN', 'get-started.yaml')
+
+    expect(recEn).toBe(tocRecordId('en', 'shared-intro'))
+    expect(recEn).not.toBe(recZh)
+    expect(recEn).toHaveLength(27)
+    expect(recEn.startsWith('toc')).toBe(true)
+    expect(ALPHANUMERIC_RE.test(recEn)).toBe(true)
+    expect(ALPHANUMERIC_RE.test(recZh)).toBe(true)
+
+    expect(tblEn).toBe(tocTableId('en', 'get-started.yaml'))
+    expect(tblEn).not.toBe(tblZh)
+    expect(tblEn).toHaveLength(24)
+    expect(tblEn.startsWith('toctbl')).toBe(true)
+    expect(ALPHANUMERIC_RE.test(tblEn)).toBe(true)
+    expect(ALPHANUMERIC_RE.test(tblZh)).toBe(true)
+
+    expect(ALPHANUMERIC_RE.test(tocBaseAppToken('en'))).toBe(true)
+    expect(ALPHANUMERIC_RE.test(tocBaseAppToken('zh-CN'))).toBe(true)
+  })
+
+  it('projects control-plane view, guides records, channel-absent basenames, active state, snapshot, plan, and virtual stubs', async () => {
+    const repo = makeTempDir('toc-cp-en-')
+    const baseline = makeTempDir('toc-cp-en-base-')
+    buildEnFixture(repo)
+    writeFileTree(baseline, {
+      'generated/en/manifests/shared-pages/guides/active.json': JSON.stringify({
+        schema_version: 1,
+        pages: [{
+          record: 'recPreservedLegacy123',
+          page: 'shared-intro',
+          feishu_token: 'docLegacy123',
+          feishu_aliases: ['docLegacy123'],
+          anchors: {},
+          activated_in: '42',
+        }],
+      }),
+    })
+
+    const loaded = await loadTocGuidesControlPlane({
+      site: 'en',
+      repositoryRoot: repo,
+      baselineActiveRoot: baseline,
+    })
+    expect(() => assertZeroUnmigratedPages(loaded.view)).not.toThrow()
+
+    const sharedPage = loaded.view.pagesById.get('shared-intro')!
+    expect(sharedPage.recordId).toBe('recPreservedLegacy123')
+    expect(sharedPage.owner).toBe('shared-docs')
+    expect(sharedPage.channel).toBe('current')
+
+    // nav_only: true on retire-in-next stays live on both deployments (effective channel === 'current')
+    expect(loaded.view.pagesById.get('nav-only-page')?.channel).toBe('current')
+    expect(loaded.view.pagesById.get('next-only-page')?.channel).toBe('next')
+    expect(loaded.view.pagesById.get('retired-page')?.channel).toBe('retire-in-next')
+
+    const guidesRecords = toGuidesRecords(loaded.view)
+    expect(guidesRecords.some(r => r.record_id === 'recPreservedLegacy123' && r.slug === 'shared-intro')).toBe(true)
+    expect(guidesRecords.some(r => r.slug === 'hidden-fallback')).toBe(false)
+
+    // Channel-absent basenames
+    expect([...toChannelAbsentBasenames(loaded.view, 'current')]).toEqual(['next-only-page'])
+    expect([...toChannelAbsentBasenames(loaded.view, 'next')]).toEqual(['retired-page'])
+
+    // Active state (default activated_in matches /^\d+$/)
+    const active = toActiveState(loaded.view)
+    expect(active.pages.map(p => p.page)).toEqual(['shared-intro'])
+    expect(active.pages[0].record).toBe('recPreservedLegacy123')
+    expect(active.pages[0].activated_in).toMatch(/^\d+$/)
+
+    // Compatibility snapshot
+    const snapshot = toCompatibilitySnapshot(loaded.view, {
+      tocTreeSha256: loaded.tocTreeSha256,
+      sourceDir: 'packages/docs-tooling/src/lark/meta/sources/guides',
+      baseAppToken: tocBaseAppToken('en'),
+      generatedAt: '2026-12-15T00:00:00.000Z',
+      idFactory: createTocIdFactory(),
+    })
+    expect(snapshot.schema_version).toBe(3)
+    expect(snapshot.control_plane_source).toBe('git-toc')
+    expect(snapshot.records.every(r => r.source_kind !== undefined && r.source_file === null && r.doc_token === null)).toBe(true)
+    expect(snapshot.records.find(r => r.slug === 'shared-intro')?.record_id).toBe('recPreservedLegacy123')
+    expect(snapshot.records.find(r => r.slug === 'release-notes-2604')?.table_name).toBe('Get Started')
+    expect(Object.keys(snapshot.table_digests).length).toBeGreaterThan(0)
+
+    const plan = toIncrementalFetchPlan({
+      tocTreeSha256: loaded.tocTreeSha256,
+      generatedAt: '2026-12-15T00:00:00.000Z',
+    })
+    expect(plan.mode).toBe('incremental')
+    expect(plan.affected_tables).toEqual([])
+    expect(plan.table_records).toEqual({})
+
+    const stubs = toVirtualSourceStubs(loaded.view, {
+      rootToken: 'Tg6mwbRGDitPQ3kLUQzc44I7nth',
+      digest: createTocIdFactory().digest,
+    })
+    const rootStub = stubs.find(s => s.fileName === 'Tg6mwbRGDitPQ3kLUQzc44I7nth.json')
+    expect(rootStub).toBeDefined()
+    expect(Array.isArray(rootStub!.payload.children)).toBe(true)
+    expect((rootStub!.payload.children as unknown[]).length).toBeGreaterThan(0)
+  })
+
+  it('fails closed in assertZeroUnmigratedPages when a mounted non-hidden page is dev-fallback', async () => {
+    const repo = makeTempDir('toc-cp-unmigrated-')
+    const dev = makeTempDir('toc-cp-unmigrated-dev-')
+    buildEnFixture(repo)
+    writeFileSync(
+      join(repo, 'toc/en/guides/get-started.yaml'),
+      'pages:\n  - shared-intro\n  - unmigrated-feishu-page\n',
+      'utf8',
+    )
+    // Present only in dev content tree (not migrated to shared-docs or cloud-docs)
+    writeFileTree(dev, {
+      'content/en/guides/tutorials/get-started/unmigrated-feishu-page.md':
+        '---\ntitle: Legacy Feishu Page\nslug: /unmigrated-feishu-page\ntoken: docLegacyFeishu1\n---\n# Legacy\n',
+    })
+
+    const loaded = await loadTocGuidesControlPlane({ site: 'en', repositoryRoot: repo, devRoot: dev })
+    expect(loaded.view.pagesById.get('unmigrated-feishu-page')?.owner).toBe('dev-fallback')
+    expect(() => assertZeroUnmigratedPages(loaded.view)).toThrow(/TOC_UNMIGRATED_PAGES.*unmigrated-feishu-page/)
+  })
+
+  it('loads control plane directly from a pinned Git commit via loadTocGuidesControlPlaneFromGit', async () => {
+    const repo = makeTempDir('toc-cp-git-')
+    buildEnFixture(repo)
+    const masterSha = initGitCommit(repo, 'seed toc')
+
+    const loaded = await loadTocGuidesControlPlaneFromGit({
+      site: 'en',
+      masterRepository: repo,
+      masterCommit: masterSha,
+    })
+    expect(loaded.view.pages.filter(p => !p.hidden).map(p => p.pageId).sort()).toEqual([
+      'byoc-only-cloud',
+      'cloud-guide',
+      'nav-only-page',
+      'next-only-page',
+      'release-notes-2604',
+      'retired-page',
+      'shared-intro',
+    ])
+    expect(loaded.tocTreeSha256).toMatch(/^[a-f0-9]{64}$/)
+  })
+
+  it('writes staged sidebars and synthesizes fetch inputs with zero Lark credentials while preserving active shared record IDs', async () => {
+    const workspace = makeTempDir('toc-cp-synth-ws-')
+    const baseline = makeTempDir('toc-cp-synth-base-')
+    buildEnFixture(workspace)
+    const masterSha = initGitCommit(workspace, 'master toc')
+
+    // Seed baseline active.json with a legacy Feishu record ID for shared-intro
+    writeFileTree(baseline, {
+      'generated/en/manifests/shared-pages/guides/active.json': JSON.stringify({
+        schema_version: 1,
+        pages: [{
+          record: 'recLegacySharedActive123',
+          page: 'shared-intro',
+          feishu_token: 'docLegacy123',
+          feishu_aliases: ['docLegacy123'],
+          anchors: {},
+          activated_in: '42',
+        }],
+      }, null, 2),
+      'generated/en/manifests/shared-pages/guides/shared-intro.json': JSON.stringify({
+        schema_version: 1,
+        group: 'guides',
+        page: 'shared-intro',
+        record: 'recLegacySharedActive123',
+        inputs: {
+          upstream_commit: '1'.repeat(40),
+          master_commit: '2'.repeat(40),
+          dev_commit: '3'.repeat(40),
+          source_files: [{ path: 'shared-docs/guides/pages/shared-intro/page.yaml', sha256: '4'.repeat(64) }],
+          navigation_digest: '5'.repeat(64),
+          image_base_url: 'https://assets.zilliz.com',
+          images: [],
+        },
+        outputs: [{ manual: 'guides', path: 'content/en/guides/tutorials/get-started/shared-intro.md', sha256: '6'.repeat(64) }],
+        fetch_run_id: '42',
+      }, null, 2),
+    })
+    const devSha = initGitCommit(baseline, 'baseline dev')
+
+    const saasOut = join(workspace, 'tmp/docs-tooling/en/guides/generated/en/sidebars/guides.sidebar.js')
+    const byocOut = join(workspace, 'tmp/docs-tooling/en/guides-byoc/generated/en/sidebars/guides-byoc.sidebar.js')
+    const releasesOut = join(workspace, 'tmp/docs-tooling/en/guides/generated/en/sidebars/releases.sidebar.js')
+
+    const sidebars = await writeStagedSidebars({
+      site: 'en',
+      workspace,
+      baselineRoot: baseline,
+    })
+    expect(existsSync(saasOut)).toBe(true)
+    expect(existsSync(byocOut)).toBe(true)
+    expect(existsSync(releasesOut)).toBe(true)
+    expect(sidebars.expectedChannelRoutes.nextRoutes).toContain('/docs/next-only-page')
+    expect(sidebars.expectedChannelRoutes.retiredRoutes).toContain('/docs/retired-page')
+    expect(sidebars.expectedChannelRoutes.retiredRoutes).not.toContain('/docs/nav-only-page')
+
+    const snapshotRel = 'packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json'
+    const planRel = 'packages/docs-tooling/src/lark/meta/reports/guides-en-incremental-fetch-plan.json'
+    const prepOut = join(workspace, 'tmp/shared-preparation.json')
+    const sourceDirRel = 'packages/docs-tooling/src/lark/meta/sources/guides'
+
+    const result = await synthesizeFetchInputs({
+      site: 'en',
+      workspace,
+      baselineRoot: baseline,
+      sourceDir: sourceDirRel,
+      rootToken: 'Tg6mwbRGDitPQ3kLUQzc44I7nth',
+      snapshotCandidatePath: snapshotRel,
+      incrementalPlanPath: planRel,
+      sharedPreparationPath: prepOut,
+      masterSha,
+      devBaselineSha: devSha,
+    })
+
+    const snapshot = JSON.parse(readFileSync(result.snapshotPath, 'utf8'))
+    const plan = JSON.parse(readFileSync(result.planPath, 'utf8'))
+    expect(snapshot.control_plane_source).toBe('git-toc')
+    expect(snapshot.records.find((r: { slug: string }) => r.slug === 'shared-intro')?.record_id).toBe('recLegacySharedActive123')
+    expect(plan.affected_tables).toEqual([])
+    expect(existsSync(join(result.sourceDir, 'Tg6mwbRGDitPQ3kLUQzc44I7nth.json'))).toBe(true)
+    expect(existsSync(prepOut)).toBe(true)
+    const preparation = JSON.parse(readFileSync(prepOut, 'utf8'))
+    expect(Object.keys(preparation.inputs)).toEqual(['recLegacySharedActive123'])
+  })
+})

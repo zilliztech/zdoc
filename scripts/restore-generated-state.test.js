@@ -31,6 +31,7 @@ const restorePaths = [
   'config/generated',
   'generated/en/sidebars/guides.sidebar.js',
   'generated/en/sidebars/guides-byoc.sidebar.js',
+  'generated/en/sidebars/releases.sidebar.js',
   ...referenceSidebars().map((sidebar) => `generated/en/sidebars/${sidebar}.sidebar.js`),
   referenceSourceManifest,
   revisionInventoryRoot,

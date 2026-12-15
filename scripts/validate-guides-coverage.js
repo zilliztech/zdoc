@@ -49,9 +49,12 @@ function collectGeneratedDocIds(outputDir, idPrefix) {
   return collectGeneratedDocInventory(outputDir, idPrefix).ids
 }
 
-function validateGuidesCoverage({ outputDir, idPrefix = 'tutorials', sidebar, ignoredGeneratedIds = [] }) {
+function validateGuidesCoverage({ outputDir, idPrefix = 'tutorials', sidebar, extraSidebars = [], ignoredGeneratedIds = [] }) {
   const { ids: generated, standaloneIds } = collectGeneratedDocInventory(outputDir, idPrefix)
-  const sidebarIds = collectSidebarIds(sidebar)
+  const combinedSidebar = Array.isArray(extraSidebars) && extraSidebars.length > 0
+    ? [...(sidebar || []), ...extraSidebars.flatMap(items => (Array.isArray(items) ? items : []))]
+    : sidebar
+  const sidebarIds = collectSidebarIds(combinedSidebar)
   const ignored = new Set(ignoredGeneratedIds)
   const missingFromSidebar = [...generated].filter(id => !ignored.has(id) && !standaloneIds.has(id) && !sidebarIds.has(id)).sort()
   const missingGeneratedFiles = [...sidebarIds].filter(id => id.startsWith(`${idPrefix}/`) && !generated.has(id)).sort()
@@ -70,17 +73,41 @@ function validateGuidesCoverage({ outputDir, idPrefix = 'tutorials', sidebar, ig
 function coverageConfigs(site) {
   if (!['en', 'zh-CN'].includes(site)) throw new Error(`Unsupported Guides site: ${site}`)
   return [
-    { outputDir: `content/${site}/guides/tutorials`, idPrefix: 'tutorials', sidebarPath: `generated/${site}/sidebars/guides.sidebar.js`, kind: 'cloud' },
+    {
+      outputDir: `content/${site}/guides/tutorials`,
+      idPrefix: 'tutorials',
+      sidebarPath: `generated/${site}/sidebars/guides.sidebar.js`,
+      optionalSidebarPaths: [`generated/${site}/sidebars/releases.sidebar.js`],
+      kind: 'cloud',
+    },
     { outputDir: `content/${site}/byoc/tutorials`, idPrefix: 'tutorials', sidebarPath: `generated/${site}/sidebars/guides-byoc.sidebar.js`, kind: 'byoc' },
   ]
 }
 
-function validateGuidesSite({ site, configs = coverageConfigs(site), loadSidebar = sidebarPath => require(path.resolve(sidebarPath)) }) {
+function loadOptionalSidebar(sidebarPath, loadSidebar, checkDiskExistence) {
+  if (checkDiskExistence && !fs.existsSync(path.resolve(sidebarPath))) return null
+  try {
+    const loaded = loadSidebar(sidebarPath)
+    return Array.isArray(loaded) ? loaded : null
+  } catch (error) {
+    if (error?.code === 'MODULE_NOT_FOUND' || error?.code === 'ENOENT') return null
+    throw error
+  }
+}
+
+function validateGuidesSite({ site, configs = coverageConfigs(site), loadSidebar }) {
+  const useDefaultLoader = typeof loadSidebar !== 'function'
+  const effectiveLoadSidebar = useDefaultLoader
+    ? sidebarPath => require(path.resolve(sidebarPath))
+    : loadSidebar
   const results = []
   for (const config of configs) {
-    const sidebar = loadSidebar(config.sidebarPath)
+    const sidebar = effectiveLoadSidebar(config.sidebarPath)
+    const extraSidebars = (config.optionalSidebarPaths || [])
+      .map(extraPath => loadOptionalSidebar(extraPath, effectiveLoadSidebar, useDefaultLoader))
+      .filter(Boolean)
     const ignoredGeneratedIds = config.kind === 'cloud' ? ['tutorials/home'] : []
-    const result = validateGuidesCoverage({ ...config, sidebar, ignoredGeneratedIds })
+    const result = validateGuidesCoverage({ ...config, sidebar, extraSidebars, ignoredGeneratedIds })
     if (site === 'zh-CN' && config.kind === 'cloud') {
       const generated = collectGeneratedDocIds(config.outputDir, config.idPrefix)
       const sidebarIds = collectSidebarIds(sidebar)

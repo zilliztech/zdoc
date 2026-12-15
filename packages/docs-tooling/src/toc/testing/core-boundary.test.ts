@@ -69,6 +69,7 @@ describe('toc core purity boundary', () => {
       expect.arrayContaining([
         'channel-routes.ts',
         'compile.ts',
+        'control-plane.ts',
         'export-feishu.ts',
         'ja-labels.ts',
         'schema.ts',

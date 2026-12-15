@@ -454,3 +454,127 @@ test('Chinese localized-page publish targets route custom paths and exclude unsu
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('git-toc snapshots include optional releases.sidebar.js for SaaS and tolerate missing Feishu media manifest', () => {
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'guides-contract-git-toc-')))
+  const prevCwd = process.cwd()
+  try {
+    const sourceDir = path.join(root, 'sources')
+    fs.mkdirSync(sourceDir, { recursive: true })
+    fs.writeFileSync(path.join(sourceDir, 'Tg6mwbRGDitPQ3kLUQzc44I7nth.json'), JSON.stringify({ children: [{ node_token: 'v1' }] }))
+
+    const cloudOutputRel = 'content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md'
+    const cloudOutputAbs = path.join(root, cloudOutputRel)
+    fs.mkdirSync(path.dirname(cloudOutputAbs), { recursive: true })
+    const outputBytes = '---\ntoken: cloud-release-notes-2604\ndisplayed_sidebar: releasesSidebar\n---\n# 2604\n'
+    fs.writeFileSync(cloudOutputAbs, outputBytes)
+    const outputSha = require('node:crypto').createHash('sha256').update(outputBytes).digest('hex')
+
+    const manifestDir = path.join(root, 'generated/en/manifests/cloud-pages/guides')
+    fs.mkdirSync(manifestDir, { recursive: true })
+    fs.writeFileSync(
+      path.join(manifestDir, 'active.json'),
+      JSON.stringify({
+        schema_version: 1,
+        locale: 'en',
+        group: 'guides',
+        pages: [{
+          page: 'release-notes-2604',
+          page_url: 'tutorials/get-started/release-notes/release-notes-2604',
+          feishu_doc_token: null,
+          feishu_aliases: [],
+          anchors: {},
+          last_seen_record_id: 'toc000000000000000000000001',
+          record: 'generated/en/manifests/cloud-pages/guides/release-notes-2604.json',
+          outputs: [{ manual: 'guides', path: 'tutorials/get-started/release-notes/release-notes-2604' }],
+        }],
+      }),
+    )
+    fs.writeFileSync(
+      path.join(manifestDir, 'release-notes-2604.json'),
+      JSON.stringify({
+        schema_version: 1,
+        page_id: 'release-notes-2604',
+        master_sha: 'a'.repeat(40),
+        dev_commit: 'b'.repeat(40),
+        channel: null,
+        source_sha256: 'c'.repeat(64),
+        shared_config_sha256: 'd'.repeat(64),
+        outputs: [{
+          manual: 'guides',
+          path: cloudOutputRel,
+          sha256: outputSha,
+          channels: {
+            current_sha256: outputSha,
+            next_sha256: outputSha,
+          },
+        }],
+      }),
+    )
+
+    const snapshotPath = path.join(root, 'snapshot.json')
+    const snapshot = {
+      schema_version: 3,
+      manual: 'guides',
+      control_plane_source: 'git-toc',
+      build_env: 'uat',
+      records: [{
+        record_id: 'toc000000000000000000000001',
+        table_id: 'toctbl000000000000000001',
+        table_name: 'Get Started',
+        placement_type: 'canonical',
+        title: 'April 2026',
+        slug: 'release-notes-2604',
+        doc_token: null,
+        source_file: null,
+        publish_targets: ['zilliz.saas'],
+        publish_status: 'Published',
+        source_kind: 'cloud-page',
+        cloud_page: {
+          group: 'guides',
+          page: 'release-notes-2604',
+          page_url: 'tutorials/get-started/release-notes/release-notes-2604',
+          record: 'generated/en/manifests/cloud-pages/guides/release-notes-2604.json',
+          publish: [{ manual: 'guides', path: 'tutorials/get-started/release-notes/release-notes-2604' }],
+        },
+      }],
+      navigation_records: [{
+        record_id: 'toc000000000000000000000001',
+        table_id: 'toctbl000000000000000001',
+        table_name: 'Get Started',
+        placement_type: 'canonical',
+        parent_record_ids: [],
+        order: 1,
+        title: 'April 2026',
+        slug: 'release-notes-2604',
+        targets: ['zilliz.saas'],
+        progress: 'Published',
+        doc_token: null,
+      }],
+    }
+    fs.writeFileSync(snapshotPath, JSON.stringify(snapshot))
+
+    const sidebarsDir = path.join(root, 'generated/en/sidebars')
+    fs.mkdirSync(sidebarsDir, { recursive: true })
+    fs.writeFileSync(path.join(sidebarsDir, 'guides.sidebar.js'), 'module.exports = []\n')
+    fs.writeFileSync(path.join(sidebarsDir, 'guides-byoc.sidebar.js'), 'module.exports = []\n')
+    fs.writeFileSync(
+      path.join(sidebarsDir, 'releases.sidebar.js'),
+      `module.exports = ${JSON.stringify([{ type: 'doc', id: 'tutorials/get-started/release-notes/release-notes-2604', label: 'April 2026' }])}\n`,
+    )
+
+    process.chdir(root)
+    const config = {
+      ...sourceContractConfig('en'),
+      sourceDir,
+      snapshotPath,
+      mediaManifestPath: path.join(root, 'missing-media-manifest.json'),
+    }
+    const results = validateGuidesSourceSite({ site: 'en', config })
+    assert.equal(results[0].checkedRecords, 1)
+    assert.equal(results[1].checkedRecords, 0)
+  } finally {
+    process.chdir(prevCwd)
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})

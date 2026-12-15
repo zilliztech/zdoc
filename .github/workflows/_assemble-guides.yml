@@ -17,6 +17,7 @@ on:
       cache_save_required: { required: true, type: string }
       assembly_decision_sha256: { required: true, type: string }
       requested_mode: { required: false, type: boolean, default: false }
+      guides_toc_source: { required: false, type: string, default: feishu }
       artifact_retention_days: { required: false, type: number, default: 3 }
     outputs:
       status: { value: '${{ jobs.assemble.outputs.status }}' }
@@ -175,10 +176,27 @@ jobs:
         run: node scripts/docs-workflow/generate-guides-sidebars.js --media-manifest "$media_manifest_path"
         env:
           DOCS_BUILD_ENV: uat
+          GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
           IMAGE_BED_URL: ${{ inputs.site == 'zh-CN' && vars.ZH_CN_IMAGE_BED_URL || vars.IMAGE_BED_URL }}
           DOCS_TOOLING_SHARED_MASTER_SHA: ${{ inputs.master_sha }}
           DOCS_TOOLING_SHARED_DEV_SHA: ${{ inputs.dev_baseline_sha }}
           NO_UPDATE_NOTIFIER: '1'
+      - id: stage_shared_guides
+        name: Stage shared English Guides outputs for publication
+        # Stays unconditional so the observe-only assembly interval has no workflow-level conditions.
+        env:
+          GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
+          TOC_MASTER_SHA: ${{ inputs.master_sha }}
+          TOC_DEV_BASELINE_SHA: ${{ inputs.dev_baseline_sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$ZDOC_SITE" == "en" && "$GUIDES_TOC_SOURCE" == "git" && -d tmp/docs-tooling/en/shared-pages/guides ]]; then
+            node scripts/docs-workflow/guides-shared-publication.js \
+              --operation stage \
+              --workspace "$GITHUB_WORKSPACE" \
+              --master-sha "$TOC_MASTER_SHA" \
+              --dev-baseline-sha "$TOC_DEV_BASELINE_SHA"
+          fi
       - name: Stage cloud English Guides outputs for publication
         run: |
           if [[ "$ZDOC_SITE" == "en" && -d tmp/docs-tooling/en/cloud-pages/guides ]]; then
@@ -285,7 +303,20 @@ jobs:
             --manual guides --auditMdxStructure \
             --mdxStructureRoot "content/${{ inputs.site }}" \
             --mdxStructureReportPrefix "packages/docs-tooling/src/lark/meta/reports/guides-${{ inputs.site }}-mdx-structure-audit"
+      - id: track_git_toc_releases_sidebar
+        name: Track newly emitted English releases sidebar for build provenance
+        # Stays unconditional so the observe-only assembly interval has no workflow-level conditions.
+        env:
+          GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
+        run: |
+          set -euo pipefail
+          if [[ "$ZDOC_SITE" == "en" && "$GUIDES_TOC_SOURCE" == "git" && -f generated/en/sidebars/releases.sidebar.js ]]; then
+            git add -N -- generated/en/sidebars/releases.sidebar.js
+            node scripts/build/write-localization-input-inventory.mjs
+          fi
       - name: Validate combined guides output
+        env:
+          GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
         run: |
           [[ -n "$ZDOC_BUILD_COMMAND" ]] || { echo "Unsupported documentation site: $ZDOC_SITE" >&2; exit 2; }
           validation_snapshot=packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json
@@ -312,6 +343,8 @@ jobs:
             --table-artifacts "$table_artifacts" \
             --output packages/docs-tooling/src/lark/meta/reports/guides-requested-scope.json
       - name: Finalize Guides assembly identity
+        env:
+          GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
         run: |
           decision=packages/docs-tooling/src/lark/meta/reports/guides-assembly-decision.json
           descriptor="$assembly_descriptor_path"

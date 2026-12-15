@@ -178,6 +178,7 @@ function createGroup(site: SiteId, group: string): PublicationGroup {
     ownedPaths: Object.freeze([
       ...ownedPaths(site, manuals),
       ...(site === 'zh-CN' && group === 'guides' ? ['generated/zh-CN/sidebars/tools.sidebar.js'] : []),
+      ...(group === 'guides' ? [`generated/${site}/sidebars/releases.sidebar.js`] : []),
       ...(group === 'rest' ? (site === 'en'
         ? ['generated/en/manifests/rest-derivation.json', 'generated/ja-JP/manifests/rest-derivation.json']
         : ['generated/zh-CN/manifests/rest-derivation.json']) : []),

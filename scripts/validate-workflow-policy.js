@@ -2493,6 +2493,43 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
           shadowUploadStep.with?.overwrite !== true) {
         errors.push(`${file}: TOC shadow diff report upload must run always, non-blocking, via actions/upload-artifact@v6 with overwrite: true and if-no-files-found: ignore`)
       }
+      const guidesTocInput = workflow.on?.workflow_call?.inputs?.guides_toc_source
+      if (!guidesTocInput || guidesTocInput.default !== 'feishu') {
+        errors.push(`${file}: guides_toc_source input must default to feishu`)
+      }
+      if (generatorStep?.env?.GUIDES_TOC_SOURCE !== '${{ inputs.guides_toc_source }}' ||
+          validationStep?.env?.GUIDES_TOC_SOURCE !== '${{ inputs.guides_toc_source }}' ||
+          finalizeStep?.env?.GUIDES_TOC_SOURCE !== '${{ inputs.guides_toc_source }}') {
+        errors.push(`${file}: Guides assembly must pass GUIDES_TOC_SOURCE via env to sidebar generation, validation, and identity finalization`)
+      }
+      const stageSharedIndex = stepIndex('Stage shared English Guides outputs for publication')
+      const cloudStageIndex = stepIndex('Stage cloud English Guides outputs for publication')
+      const stageSharedStep = steps[stageSharedIndex]
+      const stageSharedRun = String(stageSharedStep?.run || '')
+      if (stageSharedIndex < 0 ||
+          stageSharedIndex <= generateIndex ||
+          stageSharedIndex >= cloudStageIndex ||
+          stageSharedStep?.if !== undefined ||
+          stageSharedStep?.env?.GUIDES_TOC_SOURCE !== '${{ inputs.guides_toc_source }}' ||
+          stageSharedStep?.env?.TOC_MASTER_SHA !== '${{ inputs.master_sha }}' ||
+          stageSharedStep?.env?.TOC_DEV_BASELINE_SHA !== '${{ inputs.dev_baseline_sha }}' ||
+          /\$\{\{/.test(stageSharedRun) ||
+          !/\$ZDOC_SITE" == "en" && "\$GUIDES_TOC_SOURCE" == "git"/.test(stageSharedRun) ||
+          !/guides-shared-publication\.js[\s\S]*--operation stage/.test(stageSharedRun)) {
+        errors.push(`${file}: Git TOC shared English staging must stay unconditional in the observe-only interval, isolate inputs in env, guard on en+git, and invoke guides-shared-publication --operation stage`)
+      }
+      const trackReleasesIndex = stepIndex('Track newly emitted English releases sidebar for build provenance')
+      const trackReleasesStep = steps[trackReleasesIndex]
+      const trackReleasesRun = String(trackReleasesStep?.run || '')
+      if (trackReleasesIndex < 0 ||
+          trackReleasesIndex >= validateIndex ||
+          trackReleasesStep?.if !== undefined ||
+          trackReleasesStep?.env?.GUIDES_TOC_SOURCE !== '${{ inputs.guides_toc_source }}' ||
+          /\$\{\{/.test(trackReleasesRun) ||
+          !/\$ZDOC_SITE" == "en" && "\$GUIDES_TOC_SOURCE" == "git"/.test(trackReleasesRun) ||
+          !/write-localization-input-inventory\.mjs/.test(trackReleasesRun)) {
+        errors.push(`${file}: Git TOC English releases sidebar provenance tracking must precede validation, stay unconditional, isolate GUIDES_TOC_SOURCE in env, and refresh localization-inputs.inventory.json only for en+git`)
+      }
     }
 
     if (file === 'fetch-docs.yml') {
@@ -2552,6 +2589,24 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         [/produce_guides:[\s\S]*cache_version: \$\{\{ needs\.produce_guides_sources\.outputs\.cache_version \}\}[\s\S]*cache_save_required: \$\{\{ needs\.produce_guides_sources\.outputs\.cache_save_required \}\}/, 'must pass Guides cache version and save requirement into assembly'],
       ]
       for (const [pattern, message] of requiredSourcePatterns) if (!pattern.test(source)) errors.push(`${file}: ${message}`)
+      const dispatchTocInput = workflow.on?.workflow_dispatch?.inputs?.guides_toc_source
+      const prepareRefsStep = (workflow.jobs?.prepare?.steps || []).find(step => step?.id === 'refs')
+      const guidesPlumbingJobs = ['produce_guides_sources', 'produce_zh_guides_sources', 'produce_guides', 'produce_zh_guides']
+      const missingGuidesTocPlumbing = guidesPlumbingJobs.some(
+        jobName => workflow.jobs?.[jobName]?.with?.guides_toc_source !== '${{ needs.prepare.outputs.guides_toc_source }}',
+      )
+      if (!dispatchTocInput ||
+          dispatchTocInput.type !== 'choice' ||
+          dispatchTocInput.default !== 'feishu' ||
+          JSON.stringify(dispatchTocInput.options) !== JSON.stringify(['feishu', 'git']) ||
+          workflow.jobs?.prepare?.outputs?.guides_toc_source !== '${{ steps.refs.outputs.guides_toc_source }}' ||
+          prepareRefsStep?.env?.GUIDES_TOC_SOURCE_INPUT !== "${{ github.event_name == 'workflow_dispatch' && github.event.inputs.guides_toc_source || '' }}" ||
+          prepareRefsStep?.env?.GUIDES_TOC_SOURCE_VAR !== "${{ vars.GUIDES_TOC_SOURCE || '' }}" ||
+          !/guides_toc_source="\$\{GUIDES_TOC_SOURCE_INPUT:-\$\{GUIDES_TOC_SOURCE_VAR:-feishu\}\}"/.test(prepareRefsStep?.run || '') ||
+          !/case "\$guides_toc_source" in feishu\|git\)/.test(prepareRefsStep?.run || '') ||
+          missingGuidesTocPlumbing) {
+        errors.push(`${file}: guides_toc_source must default to feishu, validate feishu|git in prepare, and plumb symmetrically into en/zh-CN Guides source and assembly jobs`)
+      }
     }
 
     if (file === '_publish-content-group.yml') {
@@ -3445,6 +3500,49 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         !/--baseline-descriptor "\$assembly_descriptor_path"/.test(stepById.get('baseline_recovery')?.run || '') ||
         !/--baseline-descriptor "\$assembly_descriptor_path"/.test(decisionStep?.run || '')) {
       errors.push('_fetch-guides-sources.yml: Guides assembly descriptor must use the site-resolved $assembly_descriptor_path instead of hardcoding guides.json')
+    }
+    const fetchTocInput = guidesWorkflow.on?.workflow_call?.inputs?.guides_toc_source
+    if (!fetchTocInput || fetchTocInput.default !== 'feishu' ||
+        guidesWorkflow.jobs?.fetch?.env?.GUIDES_TOC_SOURCE !== '${{ inputs.guides_toc_source }}') {
+      errors.push('_fetch-guides-sources.yml: guides_toc_source input must default to feishu and expose GUIDES_TOC_SOURCE in job env')
+    }
+    const preSynthesizeIndex = guidesSteps.findIndex(step => step.id === 'synthesize_git_toc_pre')
+    const sharedSelectionIndex = guidesSteps.findIndex(step => step.id === 'shared_selection')
+    const postSynthesizeIndex = guidesSteps.findIndex(step => step.id === 'synthesize_git_toc')
+    const generateSharedIndex = guidesSteps.findIndex(step => step.name === 'Generate selected shared Guides sources')
+    const preSynthesizeStep = guidesSteps[preSynthesizeIndex]
+    const postSynthesizeStep = guidesSteps[postSynthesizeIndex]
+    const validSynthesizeStep = step => Boolean(
+      step &&
+      step.if === "${{ inputs.guides_toc_source == 'git' }}" &&
+      step.env?.TOC_SITE === '${{ inputs.site }}' &&
+      step.env?.TOC_MASTER_SHA === '${{ inputs.master_sha }}' &&
+      step.env?.TOC_DEV_BASELINE_SHA === '${{ inputs.dev_baseline_sha }}' &&
+      !/\$\{\{/.test(String(step.run || '')) &&
+      /guides-toc-control-plane\.js[\s\S]*--operation synthesize-fetch[\s\S]*--snapshot [\s\S]*--plan [\s\S]*--shared-preparation /.test(String(step.run || '')),
+    )
+    if (preSynthesizeIndex < 0 ||
+        preSynthesizeIndex >= sharedSelectionIndex ||
+        postSynthesizeIndex <= sourceFetchIndex ||
+        postSynthesizeIndex >= generateSharedIndex ||
+        !validSynthesizeStep(preSynthesizeStep) ||
+        !validSynthesizeStep(postSynthesizeStep)) {
+      errors.push('_fetch-guides-sources.yml: Git TOC fetch synthesis must run pre-upstream and post-source-fetch under guides_toc_source == git with env-isolated inputs')
+    }
+    const feishuOnlyStepNames = [
+      'Preflight Guides Base before source fetch',
+      'Fetch shared guides sources',
+      'Audit canonical links in fetched Guides sources',
+      'Report canonical links to table',
+    ]
+    for (const stepName of feishuOnlyStepNames) {
+      const step = guidesSteps.find(item => item.name === stepName)
+      if (!step || step.if !== "${{ inputs.guides_toc_source != 'git' }}") {
+        errors.push(`_fetch-guides-sources.yml: Feishu-only step "${stepName}" must be symmetrically gated on guides_toc_source != git`)
+      }
+    }
+    if (!/&& "\$GUIDES_TOC_SOURCE" != git/.test(tableMatrix?.run || '')) {
+      errors.push('_fetch-guides-sources.yml: table_matrix baseline recovery expansion must skip when GUIDES_TOC_SOURCE == git')
     }
   }
   const requestedGuidesSource = readWorkflow('_fetch-guides-requested-sources.yml')

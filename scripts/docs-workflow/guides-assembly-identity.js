@@ -72,6 +72,14 @@ const FINGERPRINT_FILES = Object.freeze([
   'sidebar-overrides/en/guides.json',
   'sidebar-overrides/en/guides-byoc.json',
 ])
+const GIT_TOC_COMPILER_FILES = Object.freeze([
+  'packages/docs-tooling/src/toc/adapters/control-plane.ts',
+  'packages/docs-tooling/src/toc/core/channel-routes.ts',
+  'packages/docs-tooling/src/toc/core/compile.ts',
+  'packages/docs-tooling/src/toc/core/control-plane.ts',
+  'packages/docs-tooling/src/toc/core/types.ts',
+  'packages/docs-tooling/src/toc/core/validate.ts',
+])
 const SEMANTIC_FIELDS = Object.freeze([
   'record_id', 'placement_type', 'source_file', 'source_hash', 'doc_token',
   'node_token', 'origin_node_token', 'obj_token', 'obj_type',
@@ -324,8 +332,78 @@ function readRegularFileFact(repositoryRoot, relativePath, label, fsImpl = fs, r
   }
 }
 
-function generatorFingerprint({ repositoryRoot, masterSha, fsImpl = fs, rootIdentity = null }) {
+function resolveAssemblyTocSource({ guidesTocSource, candidateSnapshot, env = process.env } = {}) {
+  const raw = guidesTocSource !== undefined && guidesTocSource !== null
+    ? String(guidesTocSource).trim()
+    : (env?.GUIDES_TOC_SOURCE !== undefined && String(env.GUIDES_TOC_SOURCE).trim() !== ''
+      ? String(env.GUIDES_TOC_SOURCE).trim()
+      : (candidateSnapshot?.control_plane_source === 'git-toc' ? 'git' : 'feishu'))
+  if (raw === '' || raw === 'feishu') return 'feishu'
+  if (raw === 'git') return 'git'
+  throw new Error(`Invalid GUIDES_TOC_SOURCE value "${raw}"; expected "feishu" or "git"`)
+}
+
+function resolveAssemblySite({ site, baselineSaasSidebarPath } = {}) {
+  if (site === 'en' || site === 'zh-CN') return site
+  if (typeof baselineSaasSidebarPath === 'string' && baselineSaasSidebarPath.includes('/zh-CN/')) return 'zh-CN'
+  return 'en'
+}
+
+function collectTocYamlPaths(repositoryRoot, site, fsImpl, identity) {
+  const tocPrefix = `toc/${site}/guides`
+  const { target: tocDir, ancestors, ancestorMissing } = safeRepositoryPath(
+    identity.directory,
+    `${tocPrefix}/index.yaml`,
+    `TOC directory ${tocPrefix}`,
+    fsImpl,
+    identity,
+  )
+  const dirPath = path.dirname(tocDir)
+  if (ancestorMissing) {
+    throw new Error(`TOC directory must exist when GUIDES_TOC_SOURCE=git: ${tocPrefix}`)
+  }
+  verifyAncestorChain(ancestors, fsImpl)
+  const stat = fsImpl.lstatSync(dirPath)
+  if (stat.isSymbolicLink() || !stat.isDirectory()) {
+    throw new Error(`TOC directory must be a real directory: ${tocPrefix}`)
+  }
+  const found = []
+  function visit(currentAbs, currentRel) {
+    const entries = fsImpl.readdirSync(currentAbs).sort(compareCodePoints)
+    for (const name of entries) {
+      const childRel = `${currentRel}/${name}`
+      const childAbs = path.join(currentAbs, name)
+      const childStat = fsImpl.lstatSync(childAbs)
+      if (childStat.isSymbolicLink()) {
+        throw new Error(`TOC file must not be a symlink: ${childRel}`)
+      }
+      if (childStat.isDirectory()) {
+        visit(childAbs, childRel)
+        continue
+      }
+      if (childStat.isFile() && /\.ya?ml$/i.test(name)) {
+        found.push(childRel)
+      }
+    }
+  }
+  visit(dirPath, tocPrefix)
+  found.sort(compareCodePoints)
+  if (found.length === 0) {
+    throw new Error(`TOC directory contains no YAML files: ${tocPrefix}`)
+  }
+  return found
+}
+
+function generatorFingerprint({
+  repositoryRoot,
+  masterSha,
+  fsImpl = fs,
+  rootIdentity = null,
+  guidesTocSource = 'feishu',
+  site = 'en',
+}) {
   requireSha(masterSha, SHA40, 'masterSha')
+  const source = resolveAssemblyTocSource({ guidesTocSource, env: {} })
   const identity = rootIdentity || recordDirectoryIdentity(repositoryRoot, fsImpl)
   verifyDirectoryIdentity(identity, fsImpl)
   const files = FINGERPRINT_FILES.map(relativePath => {
@@ -333,7 +411,24 @@ function generatorFingerprint({ repositoryRoot, masterSha, fsImpl = fs, rootIden
     if (!fact.present || !fact.valid) throw new Error(`Generator fingerprint file must be a regular non-symlink file: ${relativePath}`)
     return { path: relativePath, bytesBase64: fact.bytes.toString('base64') }
   })
-  return hashCanonical({ fingerprintSchemaVersion: 1, masterSha, files })
+  if (source !== 'git') {
+    return hashCanonical({ fingerprintSchemaVersion: 1, masterSha, files })
+  }
+  const resolvedSite = resolveAssemblySite({ site })
+  const tocYamlPaths = collectTocYamlPaths(repositoryRoot, resolvedSite, fsImpl, identity)
+  const tocFiles = [...GIT_TOC_COMPILER_FILES, ...tocYamlPaths].map(relativePath => {
+    const fact = readRegularFileFact(repositoryRoot, relativePath, `Git TOC fingerprint file ${relativePath}`, fsImpl, identity)
+    if (!fact.present || !fact.valid) throw new Error(`Git TOC fingerprint file must be a regular non-symlink file: ${relativePath}`)
+    return { path: relativePath, bytesBase64: fact.bytes.toString('base64') }
+  })
+  return hashCanonical({
+    fingerprintSchemaVersion: 1,
+    masterSha,
+    files,
+    guidesTocSource: 'git',
+    site: resolvedSite,
+    tocFiles,
+  })
 }
 
 function validateCommittedDescriptor(value) {
@@ -385,6 +480,7 @@ function decideAssembly(options) {
     baselineDescriptorPath, baselineSaasSidebarPath, baselineByocSidebarPath,
     repositoryRoot, baselineRoot, masterSha, devBaselineSha, baselineSourceSha,
     generatedAt = new Date().toISOString(), fsImpl = fs,
+    guidesTocSource, site, env = process.env,
   } = options || {}
   if (typeof repositoryRoot !== 'string' || !repositoryRoot) throw new Error('repositoryRoot is required')
   if (typeof baselineRoot !== 'string' || !baselineRoot) throw new Error('baselineRoot is required')
@@ -424,8 +520,17 @@ function decideAssembly(options) {
     semanticSourceGraphSha256 = hashCanonical(semanticSourceProjection(effective))
     navigationOwnershipSha256 = hashCanonical(navigationOwnershipProjection(effective))
   }
+  const resolvedTocSource = resolveAssemblyTocSource({ guidesTocSource, candidateSnapshot: effective, env })
+  const resolvedSite = resolveAssemblySite({ site, baselineSaasSidebarPath })
   const masterRootIdentity = recordDirectoryIdentity(repositoryRoot, fsImpl)
-  const generatorFingerprintSha256 = generatorFingerprint({ repositoryRoot, masterSha, fsImpl, rootIdentity: masterRootIdentity })
+  const generatorFingerprintSha256 = generatorFingerprint({
+    repositoryRoot,
+    masterSha,
+    fsImpl,
+    rootIdentity: masterRootIdentity,
+    guidesTocSource: resolvedTocSource,
+    site: resolvedSite,
+  })
   const baselineRootIdentity = recordDirectoryIdentity(baselineRoot, fsImpl)
   const descriptor = descriptorFact(baselineRoot, baselineDescriptorPath, fsImpl, baselineRootIdentity)
   const saas = readRegularFileFact(baselineRoot, baselineSaasSidebarPath, 'Baseline SaaS sidebar', fsImpl, baselineRootIdentity)

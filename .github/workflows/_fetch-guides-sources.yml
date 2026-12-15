@@ -9,6 +9,7 @@ on:
       media_upload_mode: { required: false, type: string, default: write }
       shared_image_timeout: { required: false, type: number, default: 120 }
       force_full_fetch: { required: false, type: boolean, default: false }
+      guides_toc_source: { required: false, type: string, default: feishu }
       artifact_retention_days: { required: false, type: number, default: 3 }
     outputs:
       status: { value: '${{ jobs.fetch.outputs.status }}' }
@@ -43,6 +44,7 @@ jobs:
       ZDOC_SITE: ${{ inputs.site }}
       DOCS_TOOLING_SHARED_MASTER_SHA: ${{ inputs.master_sha }}
       DOCS_TOOLING_SHARED_DEV_SHA: ${{ inputs.dev_baseline_sha }}
+      GUIDES_TOC_SOURCE: ${{ inputs.guides_toc_source }}
     outputs:
       status: ${{ steps.result.outputs.status }}
       artifact_name: guides-sources-${{ inputs.site }}-${{ github.run_id }}
@@ -101,7 +103,29 @@ jobs:
               cp -a "$RUNNER_TEMP/baseline/generated/zh-CN/manifests/localized-pages/guides" generated/zh-CN/manifests/localized-pages/
             fi
           fi
+      - id: synthesize_git_toc_pre
+        name: Synthesize Git TOC Guides fetch inputs (pre-upstream)
+        if: ${{ inputs.guides_toc_source == 'git' }}
+        env:
+          TOC_SITE: ${{ inputs.site }}
+          TOC_MASTER_SHA: ${{ inputs.master_sha }}
+          TOC_DEV_BASELINE_SHA: ${{ inputs.dev_baseline_sha }}
+        run: |
+          set -euo pipefail
+          node scripts/docs-workflow/guides-toc-control-plane.js \
+            --operation synthesize-fetch \
+            --site "$TOC_SITE" \
+            --workspace "$GITHUB_WORKSPACE" \
+            --baseline "$DOCS_TOOLING_SHARED_BASELINE" \
+            --source-dir "$source_dir" \
+            --root-token "$root_token" \
+            --snapshot packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json \
+            --plan "packages/docs-tooling/src/lark/meta/reports/guides-${TOC_SITE}-incremental-fetch-plan.json" \
+            --shared-preparation "$DOCS_TOOLING_SHARED_PREPARATION" \
+            --master-sha "$TOC_MASTER_SHA" \
+            --dev-baseline-sha "$TOC_DEV_BASELINE_SHA"
       - name: Preflight Guides Base before source fetch
+        if: ${{ inputs.guides_toc_source != 'git' }}
         run: node packages/docs-tooling/src/lark/standalone-cli.js fetch-lark-docs --manual guides --guidesBasePreflight --buildEnv uat
         env:
           APP_ID: ${{ secrets.APP_ID }}
@@ -255,6 +279,7 @@ jobs:
             "$source_valid" "$media_valid" "$cache_version" "$cache_state" >> "$GITHUB_OUTPUT"
           echo "[source-cache] source=$source_valid media=$media_valid version=$cache_version state=$cache_state"
       - name: Fetch shared guides sources
+        if: ${{ inputs.guides_toc_source != 'git' }}
         run: |
           if [[ "${{ inputs.force_full_fetch }}" == true ]]; then
             echo "[source-cache] force_full_fetch requested; ignoring incremental planning."
@@ -276,6 +301,27 @@ jobs:
           MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
           MODEL_ID: ${{ vars.MODEL_ID }}
           IMAGE_BED_URL: ${{ inputs.site == 'zh-CN' && vars.ZH_CN_IMAGE_BED_URL || '' }}
+      - id: synthesize_git_toc
+        name: Synthesize Git TOC Guides fetch inputs
+        if: ${{ inputs.guides_toc_source == 'git' }}
+        env:
+          TOC_SITE: ${{ inputs.site }}
+          TOC_MASTER_SHA: ${{ inputs.master_sha }}
+          TOC_DEV_BASELINE_SHA: ${{ inputs.dev_baseline_sha }}
+        run: |
+          set -euo pipefail
+          node scripts/docs-workflow/guides-toc-control-plane.js \
+            --operation synthesize-fetch \
+            --site "$TOC_SITE" \
+            --workspace "$GITHUB_WORKSPACE" \
+            --baseline "$DOCS_TOOLING_SHARED_BASELINE" \
+            --source-dir "$source_dir" \
+            --root-token "$root_token" \
+            --snapshot packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json \
+            --plan "packages/docs-tooling/src/lark/meta/reports/guides-${TOC_SITE}-incremental-fetch-plan.json" \
+            --shared-preparation "$DOCS_TOOLING_SHARED_PREPARATION" \
+            --master-sha "$TOC_MASTER_SHA" \
+            --dev-baseline-sha "$TOC_DEV_BASELINE_SHA"
       - name: Generate selected shared Guides sources
         if: ${{ inputs.site == 'en' }}
         run: |
@@ -321,6 +367,7 @@ jobs:
         env:
           IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
       - name: Audit canonical links in fetched Guides sources
+        if: ${{ inputs.guides_toc_source != 'git' }}
         run: |
           node packages/docs-tooling/src/lark/standalone-cli.js fetch-lark-docs \
             --manual guides --auditCanonicalLinks \
@@ -331,6 +378,7 @@ jobs:
           FEISHU_HOST: ${{ vars.FEISHU_HOST }}
           SPACE_ID: ${{ secrets.SPACE_ID }}
       - name: Report canonical links to table
+        if: ${{ inputs.guides_toc_source != 'git' }}
         run: |
           pnpm docs-tooling report-canonical-links \
             --site "${{ inputs.site }}" \
@@ -455,7 +503,7 @@ jobs:
             --snapshot packages/docs-tooling/src/lark/meta/reports/guides-source-snapshot-candidate.json \
             --force-full false)
           count=$(node -e 'const value=JSON.parse(process.argv[1]);process.stdout.write(String(value.length))' "$matrix")
-          if [[ "$count" == 0 && "${{ steps.baseline_recovery.outputs.required }}" == true ]]; then
+          if [[ "$count" == 0 && "${{ steps.baseline_recovery.outputs.required }}" == true && "$GUIDES_TOC_SOURCE" != git ]]; then
             echo '[guides-recovery] Empty cache delta cannot be applied to the exact dev baseline; expanding to full table render'
             matrix=$(node scripts/docs-workflow/guides-tables.js matrix \
               --site "${{ inputs.site }}" \

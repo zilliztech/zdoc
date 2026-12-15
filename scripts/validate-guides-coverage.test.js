@@ -146,3 +146,40 @@ test('Chinese coverage requires Cloud, BYOC, and reachable Tools content', () =>
     /missing generated files|coverage mismatch/i,
   )
 })
+
+test('unions optional releases.sidebar.js doc IDs and rejects missing release docs on disk', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'coverage-releases-'))
+  const cloud = path.join(root, 'cloud')
+  const byoc = path.join(root, 'byoc')
+  write(cloud, 'guide.md')
+  write(cloud, 'get-started/release-notes/release-notes-2604.md', '---\ndisplayed_sidebar: releasesSidebar\n---\n# 2604')
+  write(byoc, 'guide.md')
+  const configs = [
+    {
+      outputDir: cloud,
+      idPrefix: 'tutorials',
+      sidebarPath: 'cloud.sidebar.js',
+      optionalSidebarPaths: ['releases.sidebar.js'],
+      kind: 'cloud',
+    },
+    { outputDir: byoc, idPrefix: 'tutorials', sidebarPath: 'byoc.sidebar.js', kind: 'byoc' },
+  ]
+  const sidebars = {
+    'cloud.sidebar.js': [{ type: 'doc', id: 'tutorials/guide' }],
+    'releases.sidebar.js': [{ type: 'doc', id: 'tutorials/get-started/release-notes/release-notes-2604' }],
+    'byoc.sidebar.js': [{ type: 'doc', id: 'tutorials/guide' }],
+  }
+  const results = validateGuidesSite({ site: 'en', configs, loadSidebar: name => sidebars[name] })
+  assert.equal(results[0].generatedDocs, 2)
+  assert.equal(results[0].sidebarDocs, 2)
+
+  // Missing release doc referenced in releases.sidebar.js must fail closed
+  sidebars['releases.sidebar.js'] = [
+    { type: 'doc', id: 'tutorials/get-started/release-notes/release-notes-2604' },
+    { type: 'doc', id: 'tutorials/get-started/release-notes/release-notes-missing' },
+  ]
+  assert.throws(
+    () => validateGuidesSite({ site: 'en', configs, loadSidebar: name => sidebars[name] }),
+    /missing generated files: 1.*release-notes-missing/,
+  )
+})

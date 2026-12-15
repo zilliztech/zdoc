@@ -99,6 +99,7 @@ function collectGeneratedDocsByToken(outputDir, idPrefix) {
 
 function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir, idPrefix = 'tutorials', sidebar, activeState = null, cloudActiveState = null }) {
   if (!snapshot || snapshot.manual !== 'guides' || snapshot.schema_version !== 3 || !Array.isArray(snapshot.navigation_records)) throw new Error('Guides source contract requires a schema v3 snapshot')
+  const isGitToc = snapshot.control_plane_source === 'git-toc'
   const sourceByRecordId = new Map((snapshot.records || []).map(record => [record.record_id, record]))
   const records = snapshot.navigation_records.map(row => {
     const source = sourceByRecordId.get(row.record_id)
@@ -177,7 +178,7 @@ function validateGuidesSourceContract({ snapshot, site = 'en', target, outputDir
     const navPath = path.posix.join(idPrefix, relativeDir(record), segment)
     if (record.placement_type === 'canonical') {
       const ids = generatedIdsForRecord(record)
-      if (record.slug === 'faqs') {
+      if (!isGitToc && record.slug === 'faqs') {
         const categoryKey = `category:${navPath}`
         const category = entries.find(item => item.type === 'category' && item.key === categoryKey)
         if (!category) errors.push(`canonical ${record.record_id} missing FAQ category: ${categoryKey}`)
@@ -281,7 +282,12 @@ function sourceContractConfig(site) {
     snapshotPath: `packages/docs-tooling/src/lark/meta/snapshots/guides${chinese ? '-zh-CN' : ''}-uat-last-success.json`,
     mediaManifestPath: `packages/docs-tooling/src/lark/meta/media-cache/guides${chinese ? '-zh-CN' : ''}.json`,
     targets: [
-      { target: 'zilliz.saas', outputDir: `content/${site}/guides/tutorials`, sidebarPath: `generated/${site}/sidebars/guides.sidebar.js` },
+      {
+        target: 'zilliz.saas',
+        outputDir: `content/${site}/guides/tutorials`,
+        sidebarPath: `generated/${site}/sidebars/guides.sidebar.js`,
+        optionalSidebarPaths: [`generated/${site}/sidebars/releases.sidebar.js`],
+      },
       { target: 'zilliz.paas', outputDir: `content/${site}/byoc/tutorials`, sidebarPath: `generated/${site}/sidebars/guides-byoc.sidebar.js` },
     ],
   }
@@ -420,8 +426,24 @@ function cloudPublishedEvidence(workspace, snapshot) {
   return { receipts, active, fallbackIds }
 }
 
-function validateGuidesSourceSite({ site, config = sourceContractConfig(site), loadJson = file => JSON.parse(fs.readFileSync(file, 'utf8')), loadSidebar = file => require(path.resolve(file)) }) {
+function loadOptionalContractSidebar(sidebarPath, loadSidebar, checkDiskExistence) {
+  if (checkDiskExistence && !fs.existsSync(path.resolve(sidebarPath))) return []
+  try {
+    const loaded = loadSidebar(sidebarPath)
+    return Array.isArray(loaded) ? loaded : []
+  } catch (error) {
+    if (error?.code === 'MODULE_NOT_FOUND' || error?.code === 'ENOENT') return []
+    throw error
+  }
+}
+
+function validateGuidesSourceSite({ site, config = sourceContractConfig(site), loadJson = file => JSON.parse(fs.readFileSync(file, 'utf8')), loadSidebar }) {
+  const useDefaultSidebarLoader = typeof loadSidebar !== 'function'
+  const effectiveLoadSidebar = useDefaultSidebarLoader
+    ? file => require(path.resolve(file))
+    : loadSidebar
   const snapshot = loadJson(config.snapshotPath)
+  const isGitToc = snapshot?.control_plane_source === 'git-toc' || process.env.GUIDES_TOC_SOURCE === 'git'
   const evidence = site === 'en' ? require('../packages/docs-tooling/src/lark/sharedPagePublication').publishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), fallbackIds: new Set()}
   const cloudEvidence = site === 'en' ? cloudPublishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), active: null, fallbackIds: new Set()}
   const localizedEvidence = site === 'zh-CN' ? localizedPublishedEvidence(process.cwd(), snapshot) : {receipts: new Map(), active: null, fallbackIds: new Set()}
@@ -436,22 +458,40 @@ function validateGuidesSourceSite({ site, config = sourceContractConfig(site), l
     manual: 'guides', buildEnv: 'uat', rootToken: config.rootToken,
     sourceDir: config.sourceDir, snapshot,
   })
-  const mediaManifest = loadJson(config.mediaManifestPath)
-  if (mediaManifest.schemaVersion !== 1) throw new Error('Invalid guides media manifest schema')
-  validateEntries(mediaManifest.entries)
-  assertMediaCoverage(
-    mediaManifest.entries,
-    collectMediaReferences(config.sourceDir, sourceFilesForSnapshot(config.sourceDir, {...snapshot, records: snapshot.records.filter(record => !fallbackIds.has(record.record_id))})),
-  )
-  return config.targets.map(target => validateGuidesSourceContract({
-    snapshot,
-    site,
-    target: target.target,
-    outputDir: target.outputDir,
-    activeState: site === 'zh-CN' ? localizedEvidence.active : evidence.active,
-    cloudActiveState: site === 'en' ? cloudEvidence.active : null,
-    sidebar: loadSidebar(target.sidebarPath),
-  }))
+  let mediaManifest = null
+  if (isGitToc) {
+    try {
+      mediaManifest = loadJson(config.mediaManifestPath)
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error
+    }
+  } else {
+    mediaManifest = loadJson(config.mediaManifestPath)
+  }
+  if (mediaManifest !== null) {
+    if (mediaManifest.schemaVersion !== 1) throw new Error('Invalid guides media manifest schema')
+    validateEntries(mediaManifest.entries)
+    assertMediaCoverage(
+      mediaManifest.entries,
+      collectMediaReferences(config.sourceDir, sourceFilesForSnapshot(config.sourceDir, {...snapshot, records: snapshot.records.filter(record => !fallbackIds.has(record.record_id))})),
+    )
+  }
+  return config.targets.map(target => {
+    const baseSidebar = effectiveLoadSidebar(target.sidebarPath)
+    const extraItems = isGitToc && Array.isArray(target.optionalSidebarPaths)
+      ? target.optionalSidebarPaths.flatMap(extraPath => loadOptionalContractSidebar(extraPath, effectiveLoadSidebar, useDefaultSidebarLoader))
+      : []
+    const sidebar = extraItems.length > 0 ? [...baseSidebar, ...extraItems] : baseSidebar
+    return validateGuidesSourceContract({
+      snapshot,
+      site,
+      target: target.target,
+      outputDir: target.outputDir,
+      activeState: site === 'zh-CN' ? localizedEvidence.active : evidence.active,
+      cloudActiveState: site === 'en' ? cloudEvidence.active : null,
+      sidebar,
+    })
+  })
 }
 
 if (require.main === module) {
