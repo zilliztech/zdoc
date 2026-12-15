@@ -60,7 +60,12 @@ export const enProfile = deepFreeze(SiteProfileSchema.parse({
         icon: 'code',
         items: referenceNavigation.en.dropdown,
       },
-      referenceNavigation.en.standalone,
+      {
+        label: 'Terraform & CLI',
+        prefix: '/reference',
+        icon: 'terminal',
+        items: referenceNavigation.en.ops,
+      },
       {label: 'Releases', href: '/docs/changelogs', prefix: '/docs/changelogs', icon: 'tag'},
     ],
   },
