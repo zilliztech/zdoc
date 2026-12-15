@@ -82,27 +82,22 @@ export function referenceNavTargets(): readonly ReferenceNavTarget[] {
 export type ReferenceNavItem = Readonly<{label: string; href: string; prefix: string; icon: string}>;
 
 export function referenceNavigationFragment(): Readonly<{
-  en: {dropdown: readonly ReferenceNavItem[]; standalone: ReferenceNavItem | null};
-  'zh-CN': {dropdown: readonly ReferenceNavItem[]; standalone: ReferenceNavItem | null};
+  en: {dropdown: readonly ReferenceNavItem[]; ops: readonly ReferenceNavItem[]};
+  'zh-CN': {dropdown: readonly ReferenceNavItem[]; ops: readonly ReferenceNavItem[]};
 }> {
   const build = (site: SiteId) => {
     const ordered = orderedBy(site);
-    const dropdown = ordered
-      .filter(({presentation}) => !presentation.standalone)
-      .map(({presentation}) => ({
-        label: presentation.label[site],
-        href: presentation.href,
-        prefix: presentation.prefix,
-        icon: presentation.icon,
-      }));
-    const standalone = ordered.find(({presentation}) => presentation.standalone);
-    const standaloneItem = standalone ? {
-      label: standalone.presentation.label[site],
-      href: standalone.presentation.navHref ?? standalone.presentation.href,
-      prefix: standalone.presentation.prefix,
-      icon: standalone.presentation.icon,
-    } : null;
-    return {dropdown, standalone: standaloneItem};
+    const item = ({presentation}: PresentationManual) => ({
+      label: presentation.label[site],
+      href: presentation.navHref ?? presentation.href,
+      prefix: presentation.prefix,
+      icon: presentation.icon,
+    });
+    const inOps = ({presentation}: PresentationManual) => presentation.navGroup === 'ops';
+    return {
+      dropdown: ordered.filter(manual => !inOps(manual)).map(item),
+      ops: ordered.filter(inOps).map(item),
+    };
   };
   return {en: build('en'), 'zh-CN': build('zh-CN')};
 }
@@ -269,11 +264,11 @@ export function generateSiteConfigReferenceFragment(): string {
       lines.push(`      {label: ${quote(item.label)}, href: ${quote(item.href)}, prefix: ${quote(item.prefix)}, icon: ${quote(item.icon)}},`);
     }
     lines.push('    ],');
-    if (block.standalone) {
-      lines.push(`    standalone: {label: ${quote(block.standalone.label)}, href: ${quote(block.standalone.href)}, prefix: ${quote(block.standalone.prefix)}, icon: ${quote(block.standalone.icon)}},`);
-    } else {
-      lines.push('    standalone: null,');
+    lines.push('    ops: [');
+    for (const item of block.ops) {
+      lines.push(`      {label: ${quote(item.label)}, href: ${quote(item.href)}, prefix: ${quote(item.prefix)}, icon: ${quote(item.icon)}},`);
     }
+    lines.push('    ],');
     lines.push('  },');
   }
   lines.push('} as const;', '');
