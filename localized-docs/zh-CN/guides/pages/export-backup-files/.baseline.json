@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "page_id": "export-backup-files",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "export-backup-files",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/backup-and-restore/export-backup-files.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/export-backup-files.json",
+    "file_sha256": "46a2c349b3e32c7d4bee3ea6b66c2ddabde2667875d22aaba1491549b9ffa10c",
+    "channels": {
+      "current_sha256": "d852eb8b48ef829c2dda4de7989c927c2e716d3dc5579399d5d72b076fa5c02d",
+      "next_sha256": "d852eb8b48ef829c2dda4de7989c927c2e716d3dc5579399d5d72b076fa5c02d"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "2b3bfb7a0b7bd83fdfec09865dbb6f641552b9a08106dad7453e75af30cd9ea4",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:04.475Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4f1bc9835c53611ff8f1cc5fcff1e3cc1e740fb3a6b1997361cc990616e495dc",
+      "zh_sha256": "b05760376858b251fec139d2f5c49c47ca958763c209198f1bd112b675e0090d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "286bdff096794f4550c6358bd576b05c1dff733d10d687d30f772690dbdf26ba",
+      "zh_sha256": "b7cc26c596493ce8c4e5230a117bd1fc22053a024516c1a300aab3ca64cbf914",
+      "code_blocks": []
+    },
+    {
+      "anchor": "procedure",
+      "en_sha256": "1b113e78a4666c33f7e3e4fc93033b5b711a22b5460c812de9c10b076185e22e",
+      "zh_sha256": "4e65745142930725e1141f38d4eb98a9a8ca5b6809a2995234563d9d326bae67",
+      "code_blocks": []
+    },
+    {
+      "anchor": "export-via-zilliz-cloud-console",
+      "en_sha256": "4eb7616dc4dc853ba3127dbb9aadbc86703aa6f5213d8348e7899efd6a9ab824",
+      "zh_sha256": "93184e2dc5f00adc62bd3d843f0a09aa0a8700f9a9fc543d73592ff3e716fba2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "export-through-restful-api",
+      "en_sha256": "c8b490d877bca4c03695835fc810c4b6ce576e4035ba7eac20adfa5a4d91616f",
+      "zh_sha256": "feb7c27d4e8b83210c21e593093bfe8c13f971a111671f5804400f061f53fe9b",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "99ce60885c8552ee924b05d418836ef00fe6f641edf073420f1bfb1ca530e7c6"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "c34a7a1cfb36d83d60e4f18e7205d9486fdaba1b7153b0a5eff97e90b3419d2a"
+        }
+      ]
+    },
+    {
+      "anchor": "monitor-export-progress",
+      "en_sha256": "402590de7ce55903c4a02a37630ece0b9a3909529392cd0fbc4652256e511ed2",
+      "zh_sha256": "4958d7a63d16a351e0f07593801b6b718fbb01ba7fdf4edea675478bfda53fef",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cancel-export-job",
+      "en_sha256": "9199f6ddc15ffb80a4b71a46d75841bf09674116e453b3c0c35fe5ac8639d825",
+      "zh_sha256": "34c90d4866237b8abfc6e1d47b85a89c3f8e29f35b8ce553f0ecc0ddfa72c999",
+      "code_blocks": []
+    }
+  ]
+}

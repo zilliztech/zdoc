@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "audit-logs",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "audit-logs",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/auditing/audit-logs.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/audit-logs.json",
+    "file_sha256": "1e3dfb39535b7584b0a3dbf541569cc857d73e479dafd924cb24628a4c4900a4",
+    "channels": {
+      "current_sha256": "51d89e467228dd4432635e00d26accccdfd44d7ac8ad63a1ae26b0403493b372",
+      "next_sha256": "51d89e467228dd4432635e00d26accccdfd44d7ac8ad63a1ae26b0403493b372"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "d15b7ad4eb33c15c1a789b760cccdee62620a3d2693d6f4c29f2e00c385f2adf",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:05.127Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "08ee68b52a72de0a5a399ffed60e1706c76fe78264d0757c62b5cf19915761bb",
+      "zh_sha256": "849fe1cf625abe176ecace86236bf92d0ed646f1f150749ba63050ecae63880f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "964179f34061ef1374406a190265d8fbe49b7e7db761bcccfa06afb176e273f4",
+      "zh_sha256": "b81c50ffd0d19f4b26bdc41f19dcbb145cff1a64a84d5cfb237da3eddc896191",
+      "code_blocks": []
+    },
+    {
+      "anchor": "enable-audit-log-forwarding",
+      "en_sha256": "8862e4beed47fd0e8fb57401fb04053d4177e3baca1ebeab6de8b5162628da94",
+      "zh_sha256": "c1cc07ad5d711539c29e83f11d3e7804d0a59d08cb24e96640cd5fe54883fd41",
+      "code_blocks": []
+    },
+    {
+      "anchor": "verify-that-logs-arrive",
+      "en_sha256": "cb6cd112ad144c3cce898f4641cdf2cd946fef5b2210c4dbaf5d2802f8fb5b4e",
+      "zh_sha256": "233359bbc232154988c30df4c2878a93bbb733dd3bc4b46953a4840f156234b5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "8dea3305774e388658137fce497a604bcd7fdccb7c5564f8de89aafcb5e16363",
+      "zh_sha256": "dea2ab2e68d1f931156bb2fc60b1a32fffb128bdc335c03aa2115d2cac89d5b2",
+      "code_blocks": []
+    }
+  ]
+}

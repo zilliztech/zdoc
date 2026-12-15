@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-platform-users",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-platform-users",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/identity-management/manage-platform-users.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-platform-users.json",
+    "file_sha256": "d730a8c25ffcccd860728826dcfd64e975ae58d06b8fa1b261449f274066a2fe",
+    "channels": {
+      "current_sha256": "27fbabc603224fa78b61292759913c99136486a5e85ce5fc5a1bf89adee28721",
+      "next_sha256": "27fbabc603224fa78b61292759913c99136486a5e85ce5fc5a1bf89adee28721"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "7c88cb79edfafa775ed38d3e326b1703af0bf0d4c1147fd33e321828cd837760",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:03.776Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "17fb40c6a4d116445f8ed4b9170a0f5ace33f215be197db8c40dbfda9582cf03",
+      "zh_sha256": "c7a01352b1cc8731e956bfe0111824a18608820feca12302182a45e4ea0c0579",
+      "code_blocks": []
+    },
+    {
+      "anchor": "organization-users",
+      "en_sha256": "29b892a7a2205e996ff6002ea7c4a53b1e8e86c93f3d89557511b89ddb3795e3",
+      "zh_sha256": "259c6a4b3bf25bff67576b2a47e3015ddd387e22556dba0a73711bef70f5cba7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "invite-organization-users",
+      "en_sha256": "3c25119a6eac1286858c1aa04c33e12899399e1ce7fabf198df99f87c03e4780",
+      "zh_sha256": "e91e7b897997ba6f770f4df5dfd81f57049178c1743f197c62ad2322587af181",
+      "code_blocks": []
+    },
+    {
+      "anchor": "revoke-or-resend-an-invitation",
+      "en_sha256": "0359cfec4c8197be240117ce01bdbf1b07c9c9a0319baaef85e595fe37536dbc",
+      "zh_sha256": "99692c4fa2d48cebd0d800f85e7d337fa5925348e95582c52dcbb6eaf8e1ba05",
+      "code_blocks": []
+    },
+    {
+      "anchor": "edit-the-roles-of-organization-users",
+      "en_sha256": "0c4bb78d660cec51f63f9a383aefa3e9d5ae2bac5d77653b2a1faa37a2be1187",
+      "zh_sha256": "2b072e54ac96dce3ac07f57817d213a3005c778a1bf310249b7c1b3abd7e7c08",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-organization-user-details",
+      "en_sha256": "6c73efe39e83225ebdbb1e1f269a62e350ff2bf27b0839b1c73018b45d6f7d36",
+      "zh_sha256": "f8dc0caca838bde17eb10668db4e63531a4ad1cf454cb2de9ee64aabb16d34bf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "remove-organization-users",
+      "en_sha256": "1b62f220645e0c920e773cc1ecdb14f79e3496dcab41b6893bf1455dc0466cc5",
+      "zh_sha256": "5e485555423d5436fcc180337778a4dc322f5faa197d16be9ab5c28db6d90704",
+      "code_blocks": []
+    },
+    {
+      "anchor": "leave-an-organization",
+      "en_sha256": "c73b26dfd39c8ce5c39f223fd2cef0cdc7f6078822062756ab4f288c31ce56d8",
+      "zh_sha256": "80fbb482cf55081339dd2e7cc5d2503fa1dea50a589d3c3025f7bb58c4bad2de",
+      "code_blocks": []
+    },
+    {
+      "anchor": "project-users",
+      "en_sha256": "8bd163b726996b37f44a2b2eebbf9dd3a00cae574e575b5bd616cd17e3637589",
+      "zh_sha256": "4b33dda96b54fc9d6cfef22fb4e51d10f773f04da3e91ca204b6ef29c10edd8a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "invite-project-users",
+      "en_sha256": "626251856396845630a47a171fbd94e28bf5092a66b938319f9918a1734ccbff",
+      "zh_sha256": "dbb2ceb232bd007dd894c9a05c5450d5fca004eee2d69d7e72dc70c8ad49f72f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "edit-the-roles-of-project-users",
+      "en_sha256": "6585d869e56ca50858c9dfa2987ccc2aea4000177dd5a673106ee3449e827979",
+      "zh_sha256": "d87e23c74305417f5f45b4cdfcbdaaed7d82d8962a85ce020f96fa93c5995b6c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "remove-project-users",
+      "en_sha256": "8c96dd9a5123cce034e9b976346e6e9cbd7bc9b907f1eb80f53f2733d0ea56f3",
+      "zh_sha256": "d1a2837ca367fac5119777643f5b29fcd6bbfe3a6e312cc991cb6989ccb76f3c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "leave-a-project",
+      "en_sha256": "16832888c760f99fb7a0dacbf7ee1a03a328ff7471c6aebc3d65073f087798ec",
+      "zh_sha256": "b3990aeebc4e78a8effd278d00168cf3befd3ede78e0500eb245ccfe4f6d8f39",
+      "code_blocks": []
+    }
+  ]
+}

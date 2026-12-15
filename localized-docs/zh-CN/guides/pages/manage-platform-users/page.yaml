@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: manage-platform-users
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/identity-management/manage-platform-users
+  - manual: guides-byoc
+    path: tutorials/management/identity-management/manage-platform-users

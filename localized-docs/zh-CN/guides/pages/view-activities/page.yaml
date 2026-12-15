@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: view-activities
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/auditing/view-activities
+  - manual: guides-byoc
+    path: tutorials/management/auditing/view-activities
