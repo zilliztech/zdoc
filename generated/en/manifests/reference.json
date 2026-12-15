@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "d6bb1b6b95a7ae041938abdcf861433526f194fc",
+  "sourceCommit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
   "records": [
     {
       "manual": "cli",
@@ -965,7 +965,7 @@
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Client/Client-Status.md",
-      "sourceHash": "52a7d646ceaaac434b6af459d863d586efd42b580bf17b64a2a548f3a7fa4176"
+      "sourceHash": "18acd054504ea2fc71f4bf1c14db7d4e35efac24f86e1422393bfbd845f475f8"
     },
     {
       "manual": "cpp",
@@ -1114,6 +1114,11 @@
     },
     {
       "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-GetRefreshExternalCollectionProgress.md",
+      "sourceHash": "5efe2fd5cdcdabb37bc8c600b6a93ac0cedc2c80ca0ab777e5fb177e37482105"
+    },
+    {
+      "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-HasCollection.md",
       "sourceHash": "8f717dce2ae461a34fe44d35968ea0d3b18ff041099971f460c8bcf2c7a239fa"
     },
@@ -1126,6 +1131,26 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-ListCollections.md",
       "sourceHash": "ef4a04ba47d424c9de606fda55a3505e1df423e61be9754f12d4866d04946580"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-ListRefreshExternalCollectionJobs.md",
+      "sourceHash": "7b01817006ee5bcb178309186490aa78aafdd8245172f2c9b97e52b29a3c1f50"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollection.md",
+      "sourceHash": "29df1775306bba3d29dce87cd7835762587db77748ca446d6659de22101fe0d1"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionJobInfo.md",
+      "sourceHash": "eb6fda92ee5cb1f691472e3dae29d40be4da725f7192720a35932b41b771cc75"
+    },
+    {
+      "manual": "cpp",
+      "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-RefreshExternalCollectionStateCode.md",
+      "sourceHash": "af3777289c269c8a1b2ff3f25d8d1d031d4a0625ddb7f6dddadd0ee21da275bb"
     },
     {
       "manual": "cpp",
@@ -1324,11 +1349,6 @@
     },
     {
       "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-GetRefreshExternalCollectionProgress.md",
-      "sourceHash": "4a5e323337d86da78d6b6cbd65a9f42a451a6341a5a78fbf37616515aa1b8f67"
-    },
-    {
-      "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-IndexDesc.md",
       "sourceHash": "842004fc0b42204dbf94f58a74db62a5161a5f3649c141c06d020abec75bfd9c"
     },
@@ -1364,11 +1384,6 @@
     },
     {
       "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-ListRefreshExternalCollectionJobs.md",
-      "sourceHash": "6cbf64254d22e8d0b5f66a8a3641b16734c3e28a6b98de920c7d38461c92e76d"
-    },
-    {
-      "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-LoadCollection.md",
       "sourceHash": "6d5b87cc3290f1d82020dfe72fed95d96e8da89d39808a02839d3fccc54b8ce3"
     },
@@ -1381,21 +1396,6 @@
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-Optimize.md",
       "sourceHash": "b7b67901cbbbea7bc79c13d6026162b2b0fbeb78a614ebc95b4f3be88cfefc6e"
-    },
-    {
-      "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollection.md",
-      "sourceHash": "c7c9938fc6134762014d990b0bcd382c6a9f1b57cb91d9798fc20af70170f4ee"
-    },
-    {
-      "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionJobInfo.md",
-      "sourceHash": "667254bad65787a096041cfd9a27c5ac5eb77195b3cc032bc05547c385f85767"
-    },
-    {
-      "manual": "cpp",
-      "sourcePath": "content/en/reference/api/cpp/cpp/Management/Management-RefreshExternalCollectionStateCode.md",
-      "sourceHash": "6611579b7a8d8355286551fc76241a88d2b642e3df0b684ab54c5903fce77ed8"
     },
     {
       "manual": "cpp",
@@ -3730,7 +3730,7 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-MilvusClient.md",
-      "sourceHash": "da135fe0d1e3e453545afcb6f50eb29bfadb643c9291125218040273589aec5b"
+      "sourceHash": "7b45d62b59d7cf606bc1368c289ad5babd4f71781ea45997894c89484abdeac4"
     },
     {
       "manual": "node",
@@ -3745,7 +3745,7 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-close.md",
-      "sourceHash": "d2ca661941c6712cc9642a9801b5c731040f5868e89040b36822f65acc642c71"
+      "sourceHash": "dc19109d6ed0ff1b24d9476ca44bc0c4477bd8fed089e61740165d75b4b75a06"
     },
     {
       "manual": "node",
@@ -3775,7 +3775,7 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Client/Client-session.md",
-      "sourceHash": "eee4712dc2c33de125e1216c3c766b53751bad3b05462c7677cba5e673c0de05"
+      "sourceHash": "270b93b1f2269def83da8fb99e7aa2ad141f39fa604b08fead6e59f4ddd2c9e4"
     },
     {
       "manual": "node",
@@ -7950,7 +7950,12 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Client/Client-MilvusClientV2.md",
-      "sourceHash": "15f361830ffbcf948529a89d2ccfcb9b0620bca387a9316ddddc9dbeb6597362"
+      "sourceHash": "cb37965f280f8ffa719869022775a674cc7f3f6f429aee71d8dbfbe5da10d896"
+    },
+    {
+      "manual": "rust",
+      "sourcePath": "content/en/reference/api/rust/rust/Client/Client-MilvusClientV2Session.md",
+      "sourceHash": "87db3cd4d9d3b9ba5c4aa26174d5a431d169a33772bf11edc10a7585fcce1d86"
     },
     {
       "manual": "rust",
@@ -7996,6 +8001,11 @@
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-IndexParam.md",
       "sourceHash": "93078328e0eb718c25d3c19481272a15b28d1b412595013559b7da300423f0cf"
+    },
+    {
+      "manual": "rust",
+      "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-RefreshExternalCollectionJobInfo.md",
+      "sourceHash": "1eeeba98e742cdd25ce607f0bf2bbcb5deadf9cab385a29b899f6e95c597b567"
     },
     {
       "manual": "rust",
@@ -8114,6 +8124,11 @@
     },
     {
       "manual": "rust",
+      "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-get_refresh_external_collection_progress.md",
+      "sourceHash": "4fa18a288dcdbf080c1142883cec9e3e077d910abdc0926d55538f6ce0c3cdea"
+    },
+    {
+      "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-has_collection.md",
       "sourceHash": "1678830d6f532a1706746ea6a408d86fc5ba77e5bc09bb604bf1f7fb8a217069"
     },
@@ -8129,8 +8144,18 @@
     },
     {
       "manual": "rust",
+      "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-list_refresh_external_collection_jobs.md",
+      "sourceHash": "991c1568d86f3916ec379ffff4cd0855c46ed2314a889d1418531a43dd85860d"
+    },
+    {
+      "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-load_collection.md",
       "sourceHash": "f2223d7c53be94d419c1daae3fa74711ba10822282efb6ec161135ee979a609b"
+    },
+    {
+      "manual": "rust",
+      "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-refresh_external_collection.md",
+      "sourceHash": "86bcaffd9d1fd9ba131a3ca8947795b1b7bbee5c0e101d6ba79dee6fd7508da0"
     },
     {
       "manual": "rust",
@@ -8289,16 +8314,6 @@
     },
     {
       "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Management/Management-RefreshExternalCollectionJobInfo.md",
-      "sourceHash": "ca24a9adc67fc86997c9b70dd355dea003fe81713dc54b02436bbc197c5bfe77"
-    },
-    {
-      "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Management/Management-RefreshExternalCollectionStateCode.md",
-      "sourceHash": "f38b6fbcbd808e5b8266ad1fee6bccee02be1ff6f6cc0160a71560b683733a8d"
-    },
-    {
-      "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-alter_index_properties.md",
       "sourceHash": "88ed89c9e6fa75fa8499aabeae759a47878d9fa87d4ba1f0740e7a00c2b05e7d"
     },
@@ -8359,23 +8374,8 @@
     },
     {
       "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Management/Management-get_refresh_external_collection_progress.md",
-      "sourceHash": "76bd083e9c9d1e4d7eb3bf92cd4c5cba958d13cc9babf4c4e8e035f0bd9bef81"
-    },
-    {
-      "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Management/Management-list_indexes.md",
       "sourceHash": "4f8eb24b78c2e315cb124fe2a09ca4dec71912376ffd9d1f4ee98cf4b01c86c5"
-    },
-    {
-      "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Management/Management-list_refresh_external_collection_jobs.md",
-      "sourceHash": "c49c0253f24aef761ee185cf1fe1e6bc0d815127f4e02c853c3524e9b150c728"
-    },
-    {
-      "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Management/Management-refresh_external_collection.md",
-      "sourceHash": "5db337faefcff4cc95ffa79a6d6b5141998db384dce704dd48bbf756cd813928"
     },
     {
       "manual": "rust",
@@ -8425,12 +8425,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-RestoreSnapshotJobInfo.md",
-      "sourceHash": "3622399ded598a694c05b008d532f64ad7be07cf2da5b2bc10d8cfcc602299db"
-    },
-    {
-      "manual": "rust",
-      "sourcePath": "content/en/reference/api/rust/rust/Snapshots/Snapshots-RestoreSnapshotStateCode.md",
-      "sourceHash": "c80dcfc77673f274d183403f712f1179b960d559726d4387d35bc5ef3bcf5a45"
+      "sourceHash": "bdad64e7fb47eeaa61275440b8b8fac2c1680cd11fd0519d9ba3fcdeee6070aa"
     },
     {
       "manual": "rust",
@@ -8530,7 +8525,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-ResultRowIter.md",
-      "sourceHash": "f8c40e6b3f8c2f4bd563e688184cc71b2e5099fc02cc43ba70db50709b6961c7"
+      "sourceHash": "792facfbaf90d6781efde0ddade80d538bc40ae2890cf577f1af180a9bf0401c"
     },
     {
       "manual": "rust",
@@ -8575,7 +8570,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Vector/Vector-search.md",
-      "sourceHash": "cb0ac587b9c60caa48220efeceb10fa0994ae38218232bb913ea00400a749ab2"
+      "sourceHash": "bc2ac6b924d76aac793160407d03ee0a63c6e63609bf4d7604d1339fb6eb4aa5"
     },
     {
       "manual": "rust",
