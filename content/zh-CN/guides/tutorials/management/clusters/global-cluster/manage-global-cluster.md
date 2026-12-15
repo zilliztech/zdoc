@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文介绍如何添加和删除从集群、将全球集群转换为普通集群，以及完全删除全球集群。 | Cloud"
 type: origin
-token: NpmyweSc9icYKak5XFvcP8iAnXd
-sidebar_position: 7
+token: zh-manage-global-cluster
+sidebar_position: 37
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-global-cluster/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理全球集群
@@ -56,7 +54,7 @@ import Procedures from '@site/src/components/Procedures';
 
     <Supademo id="cmkat4dkp1h55ke4xyc8i7c9y" title=""  />
 
-    <Procedures>  
+    <Procedures>
 
     1. 进入目标全球集群的详情页面。
 
@@ -74,7 +72,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     export API_KEY="YOUR_API_KEY"
-    
+
     curl --request POST \
       --url "https://api.cloud.zilliz.com.cn/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/secondaryClusters" \
       --header "Authorization: Bearer ${API_KEY}" \
@@ -119,7 +117,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ![HoGrwE4RyhqZVNbG1WscPHVLnxl](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/HoGrwE4RyhqZVNbG1WscPHVLnxl.png)
 
-    <Procedures>  
+    <Procedures>
 
     1. 在目标全球集群下，选择要删除的从集群，进入其详情页面。
 
@@ -137,7 +135,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     export API_KEY="YOUR_API_KEY"
-    
+
     curl --request DELETE \
       --url "https://api.cloud.zilliz.com.cn/v2/globalClusters/glo-xxxxxxxxxxxxxxxx/clusters/in01-xxxxxxxxxxxxxxx" \
       --header "Authorization: Bearer ${API_KEY}" \
@@ -198,4 +196,3 @@ curl --request POST \
 ## 删除全球集群\{#drop-global-cluster}
 
 如需完全删除全球集群，请先[删除所有从集群](./manage-global-cluster#drop-secondary-cluster)，然后删除主集群。主集群删除后，全球集群将自动移除。
-

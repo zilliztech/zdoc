@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "plan-cluster-scaling",
+  "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/plan-cluster-scaling/.baseline.json",
+        "sha256": "77863103daddd5f16677cee1063a2b9409cac6f594da451e3a0cc06d91c30494"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/plan-cluster-scaling/page.yaml",
+        "sha256": "1fdf09d65b0f9d006d867523c7a02185bfca1feae1c9c816955593faf78cd236"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/plan-cluster-scaling/source.md",
+        "sha256": "98a53bc283e017dfa94f7306355926aff69262ca711ee76de65855fe1fbd67e8"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "26d8f96ea6ab10879ec700d0f841b4aec567ffcbbe8400619e96e3d4460f04a3",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
+    "sha256": "3983600a37aff4cdba1f0c2e5860ee9960bc700ec47ff605cfa520af1bc559a9"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
+      "sha256": "3983600a37aff4cdba1f0c2e5860ee9960bc700ec47ff605cfa520af1bc559a9"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
+      "sha256": "3fdb3534fb664133307b95575417d1031d1bb18bb83f33f8f450e69bea55b006"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvrzOxwUutff"
+}

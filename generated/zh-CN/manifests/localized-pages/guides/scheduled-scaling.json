@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "scheduled-scaling",
+  "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/scheduled-scaling/.baseline.json",
+        "sha256": "7482e8e14119863a8018a376d5f3bb2ad7be778e004ef75ca6de3e6393cafdff"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/scheduled-scaling/page.yaml",
+        "sha256": "3c75cb961e604596b1751fcd246ee736aba6b6bf8d82cc12eb45d3902d823ae4"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/scheduled-scaling/source.md",
+        "sha256": "52eaaad4fe7f064b93e75e25643a81172e05f710253512c8192d58e3384519a6"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "b3051a5ab16d8f9315c866e83924ff5868b04e3bdcbd23a8fc097906fe854fed",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
+    "sha256": "8705ffc132760b800139afc7c33ce7258b668b431ae79b31b76133107622c48e"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
+      "sha256": "8705ffc132760b800139afc7c33ce7258b668b431ae79b31b76133107622c48e"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
+      "sha256": "18dd51fa8976680399e1dc21147a58aac026dd932f2232bd20db49acd72f2b26"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvsD4hHGAdAJ"
+}

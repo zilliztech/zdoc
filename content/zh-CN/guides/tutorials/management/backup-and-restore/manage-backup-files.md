@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文将介绍如何查看、重命名和删除已有的备份文件。 | Cloud"
 type: origin
-token: BQjRwYOyZiDjwfkRav6cpFOTnoe
-sidebar_position: 6
+token: zh-manage-backup-files
+sidebar_position: 52
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-backup-files/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理备份文件
@@ -55,7 +53,7 @@ import Procedures from '@site/src/components/Procedures';
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
          --url "${BASE_URL}/v2/backups" \
          --header "Authorization: Bearer ${TOKEN}" \
@@ -70,7 +68,7 @@ import Procedures from '@site/src/components/Procedures';
       "data": {
         "count": 1,
         "currentPage": 1,
-        "pageSize": 10, 
+        "pageSize": 10,
         "backups": [
            {
             "projectId": "proj-a0195d6acacaf2bb985173",
@@ -103,7 +101,7 @@ import Procedures from '@site/src/components/Procedures';
     export TOKEN="YOUR_API_KEY"
     export CLUSTER_ID="your-cluster-id"
     export BACKUP_ID="your-backup-id"
-    
+
     curl --request GET \
          --url "${BASE_URL}/v2/clusters/${CLUSTER_ID}/backups/${BACKUP_ID}" \
          --header "Authorization: Bearer ${TOKEN}" \
@@ -133,7 +131,7 @@ import Procedures from '@site/src/components/Procedures';
                "description": "Sample collection",
                "status": "LOADED" // LOADED/UNLOADED
            }
-         ],     
+         ],
          "dbCollections": [
             {
               "dbName": "",
@@ -163,7 +161,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmcsvwnph0kqn9st866jrkz4c" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **备份**。
 
@@ -183,13 +181,13 @@ Zilliz Cloud 根据备份的创建方式采用不同的删除策略：
 
 - **自动备份**：在保留期结束或关联集群被删除时，系统会自动清除。您也可以手动删除。
 
-### 通过 Web 控制台\{#via-web-console}
+### 通过 Web 控制台\{#via-web-console-1}
 
 以下 Demo 展示如何在控制台中删除备份文件：
 
 <Supademo id="cmcsw3q5m03y3xk0iiyxl31dg" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **备份**。
 
@@ -201,7 +199,7 @@ Zilliz Cloud 根据备份的创建方式采用不同的删除策略：
 
 </Procedures>
 
-### 通过 RESTful API\{#via-restful-api}
+### 通过 RESTful API\{#via-restful-api-1}
 
 以下示例展示如何删除指定集群中的某个备份文件。更多 API 参数细节，请参见[删除备份](/reference/restful/delete-backup-v2)。
 
@@ -229,4 +227,3 @@ curl --request DELETE \
   }
 }
 ```
-

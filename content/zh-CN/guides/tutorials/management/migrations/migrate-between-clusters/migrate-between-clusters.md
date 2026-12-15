@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 跨集群迁移允许您在集群之间传输数据，无论它们位于同一组织内还是跨不同组织。主要使用场景包括： | Cloud"
 type: origin
-token: NzDwwYOwhiRi22kutJ2c65tVngg
-sidebar_position: 3
+token: zh-migrate-between-clusters
+sidebar_position: 66
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/migrate-between-clusters/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # Zilliz Cloud 跨集群迁移
 
@@ -29,7 +29,5 @@ Zilliz Cloud 跨集群迁移允许您在集群之间传输数据，无论它们�
 - 重新组织基础设施以优化性能。
 
 
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

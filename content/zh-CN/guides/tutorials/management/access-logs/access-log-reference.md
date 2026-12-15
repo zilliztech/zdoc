@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "要了解一次请求执行了什么操作、耗时多久、返回了哪些 Entity，可以分别查看 `action`、`params.executiontime` 和 `params.resultpks`。要启用转发或选择输出字段，请参阅配置访问日志。 | Cloud"
 type: origin
-token: I8O0wAIuZiOxyAkZ8dMcwWmMnhb
-sidebar_position: 3
+token: zh-access-log-reference
+sidebar_position: 101
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/access-log-reference/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 访问日志参考
 

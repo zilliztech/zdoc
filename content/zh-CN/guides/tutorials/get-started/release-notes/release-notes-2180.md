@@ -84,7 +84,7 @@ Zilliz Cloud 现在支持集群级别的定时扩缩容 ，让您能够根据可
 
 ![UCUgbu2QUovXonx0JpncNj9HnLd](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/ucugbu2quovxonx0jpncnj9hnld.png "UCUgbu2QUovXonx0JpncNj9HnLd")
 
-更多内容，可以参考[恢复部分集群数据](./restore-from-backup-files#restore-a-partial-cluster)。
+更多内容，可以参考[恢复部分集群数据](./restore-from-backup-files)。
 
 ## 在 Zilliz Cloud 控制台上创建 JSON Path 索引\{#create-json-path-indexes-on-zilliz-cloud-console}
 

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "api-comparison",
+  "page_url": "tutorials/management/limits/api-comparison",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/api-comparison/.baseline.json",
+        "sha256": "f07fecce45ed4d3ef45b7e237154de9734778eb7396eb88a145616dfa58df469"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/api-comparison/page.yaml",
+        "sha256": "73c507addc3b88840d12978207431e89f58298d98fa3ffa378e1d362f7aff671"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/api-comparison/source.md",
+        "sha256": "9e600a57df3a0422c430ded552f4346dc238856f1c4ed5ca1066fcf6c2009d98"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "49519baca62fb912ad6e8dbe9b6f7a15c7a261fa6f3f1a0d5ee66c62250bb3a6",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/limits/api-comparison.md",
+    "sha256": "93caf7754d93981f2bec5aa7dc5d7a7a6d129c49805d5976c1ab6247c5d58ac9"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/limits/api-comparison.md",
+      "sha256": "93caf7754d93981f2bec5aa7dc5d7a7a6d129c49805d5976c1ab6247c5d58ac9"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/limits/api-comparison.md",
+      "sha256": "8b18a8af4c579667864123723e7a20fb1d38a43a5af61538a8f78a88407cfd02"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSFLrvCcWP"
+}

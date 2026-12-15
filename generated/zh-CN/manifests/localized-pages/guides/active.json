@@ -16,6 +16,30 @@
       "last_seen_record_id": "recvmSFiko38Pn"
     },
     {
+      "page": "access-log-overview",
+      "page_url": "tutorials/management/access-logs/access-log-overview",
+      "feishu_token": "RZnCwYXGSisHlJkKanRcq6YTnbf",
+      "feishu_aliases": [
+        "RZnCwYXGSisHlJkKanRcq6YTnbf",
+        "XC92dgKtdoizHPxpTtCclEpFnXd"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFuzL2Pvn"
+    },
+    {
+      "page": "access-log-reference",
+      "page_url": "tutorials/management/access-logs/access-log-reference",
+      "feishu_token": "I8O0wAIuZiOxyAkZ8dMcwWmMnhb",
+      "feishu_aliases": [
+        "I8O0wAIuZiOxyAkZ8dMcwWmMnhb",
+        "WBFRdwf11oJK0qxBANcciHiinck"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFwlODeEy"
+    },
+    {
       "page": "add-fields-to-an-existing-collection",
       "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
       "feishu_token": "JU6ZwfYLpilJ6vkncdzcLtFLnjf",
@@ -160,6 +184,18 @@
       "last_seen_record_id": "recvtjEVpCHXZc"
     },
     {
+      "page": "api-comparison",
+      "page_url": "tutorials/management/limits/api-comparison",
+      "feishu_token": "KOD2wN5jDimhSOk1GshcUbn2nJe",
+      "feishu_aliases": [
+        "KOD2wN5jDimhSOk1GshcUbn2nJe",
+        "EF3xdGUG4ouBIAxMvGJc8bHlnQf"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFLrvCcWP"
+    },
+    {
       "page": "arabic-analyzer",
       "page_url": "tutorials/development/analyzer/built-in-analyzer/arabic-analyzer",
       "feishu_token": "B0CwwnxeRiBzu0knv5kch2EDn0d",
@@ -220,6 +256,42 @@
       "last_seen_record_id": "recvmSFIWzGouf"
     },
     {
+      "page": "audit-logs",
+      "page_url": "tutorials/management/auditing/audit-logs",
+      "feishu_token": "OUa5wlLGZiwQBTkaTRWcvSOtnce",
+      "feishu_aliases": [
+        "OUa5wlLGZiwQBTkaTRWcvSOtnce",
+        "AQ6cdzYpsoVg9IxiqNpcOq66nqh"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSGLCqARsX"
+    },
+    {
+      "page": "audit-logs-ref",
+      "page_url": "tutorials/management/auditing/audit-logs-ref",
+      "feishu_token": "Ea4Qw9ev7iLaeQkwZYIcMl8znzd",
+      "feishu_aliases": [
+        "Ea4Qw9ev7iLaeQkwZYIcMl8znzd",
+        "HPXLd5P7DoFIUox7Wpqcu7hVn3b"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFtdkU9AT"
+    },
+    {
+      "page": "auto-scaling",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling",
+      "feishu_token": "CZ2KwDHqki8aPok1p0EcJnlWnKW",
+      "feishu_aliases": [
+        "CZ2KwDHqki8aPok1p0EcJnlWnKW",
+        "FXrGdTLZ0oLAEHxnPnxcVBx0nrb"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvrzOJ8KoFxw"
+    },
+    {
       "page": "autoindex-explained",
       "page_url": "tutorials/development/index/autoindex-explained",
       "feishu_token": "YUETwzDssiTUs9kCSn4cgUYLnrd",
@@ -242,6 +314,18 @@
       "anchors": {},
       "activated_in": "49498466099",
       "last_seen_record_id": "recvmTiWZgbmHG"
+    },
+    {
+      "page": "backup-to-other-regions",
+      "page_url": "tutorials/management/backup-and-restore/backup-to-other-regions",
+      "feishu_token": "DwklwhvhBi1xiQkdaxVcbIK0ned",
+      "feishu_aliases": [
+        "DwklwhvhBi1xiQkdaxVcbIK0ned",
+        "TszpdHxlAo9Ex6xbYUYc4tNin6c"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF3LAn2VM"
     },
     {
       "page": "basic-filtering-operators",
@@ -314,6 +398,18 @@
       "anchors": {},
       "activated_in": "49498466099",
       "last_seen_record_id": "recvmzwl1mHWWB"
+    },
+    {
+      "page": "canary-upgrade",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade",
+      "feishu_token": "TzqKwQTo8iBmiYkVraHccZuCnie",
+      "feishu_aliases": [
+        "TzqKwQTo8iBmiYkVraHccZuCnie",
+        "PwFWdeALZoN3jxxjaQPcn1dTnle"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvrzOPx1tfx7"
     },
     {
       "page": "cash-recharge",
@@ -424,6 +520,30 @@
       "last_seen_record_id": "recvmSFkyN2iPv"
     },
     {
+      "page": "cluster-users",
+      "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users",
+      "feishu_token": "KKSvwII0Ni7CQ7khuiBcU1gYnQc",
+      "feishu_aliases": [
+        "KKSvwII0Ni7CQ7khuiBcU1gYnQc",
+        "COE3drwlRoLU7yxbIizcsgTPn5f"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFiQ1YHZs"
+    },
+    {
+      "page": "cluster-users-sdk",
+      "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk",
+      "feishu_token": "UX6ew8AtoillJskKRthcZyqinZb",
+      "feishu_aliases": [
+        "UX6ew8AtoillJskKRthcZyqinZb",
+        "D3vjd1qnqoeUfex4QHrcBoT3nMf"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFjng8WfD"
+    },
+    {
       "page": "cnalphanumonly-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/cnalphanumonly-filter",
       "feishu_token": "S20fwoua2ifNgPkAY9mcihIGnxc",
@@ -448,6 +568,30 @@
       "last_seen_record_id": "recvmzBPRBqAjz"
     },
     {
+      "page": "configure-access-logs",
+      "page_url": "tutorials/management/access-logs/configure-access-logs",
+      "feishu_token": "HW7Cw39BNiCpWakZVaZcdKbMn2f",
+      "feishu_aliases": [
+        "HW7Cw39BNiCpWakZVaZcdKbMn2f",
+        "RqKwdlTTjogigAxFWBDcOHkxnlc"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFvindAg3"
+    },
+    {
+      "page": "configure-slow-logs",
+      "page_url": "tutorials/management/slow-logs/configure-slow-logs",
+      "feishu_token": "GyubwgBBgiLBWDkTD87cwIspnJe",
+      "feishu_aliases": [
+        "GyubwgBBgiLBWDkTD87cwIspnJe",
+        "FlxxdPQlIofg1kxm31wcTratnOd"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvsD5YLlpNla"
+    },
+    {
       "page": "connect-for-lake-search",
       "page_url": "tutorials/development/connect-for-lake-search",
       "feishu_token": "Mj2bw4KFYikkOJkLCOtcDQn0nph",
@@ -458,6 +602,30 @@
       "anchors": {},
       "activated_in": "49498466099",
       "last_seen_record_id": "recvmzypn17K8X"
+    },
+    {
+      "page": "connect-to-clusters",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/connect-to-clusters",
+      "feishu_token": "HU31wDHCCiN9qIknZ2fcLmconNh",
+      "feishu_aliases": [
+        "HU31wDHCCiN9qIknZ2fcLmconNh",
+        "I6eydN6nsoJ3gYxrMU6c6b0en8c"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSEYFAQLrf"
+    },
+    {
+      "page": "connect-to-global-cluster",
+      "page_url": "tutorials/management/clusters/global-cluster/connect-to-global-cluster",
+      "feishu_token": "VfF8wgQEmixhpkkxEFDchYoinBv",
+      "feishu_aliases": [
+        "VfF8wgQEmixhpkkxEFDchYoinBv",
+        "JUlWdKKg7oboDzxtQ9zcviC8n1c"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSEUJBOSuU"
     },
     {
       "page": "connect-to-serving-cluster",
@@ -520,6 +688,30 @@
       "last_seen_record_id": "recvu1X5ZCf1AC"
     },
     {
+      "page": "create-backup",
+      "page_url": "tutorials/management/backup-and-restore/create-backup",
+      "feishu_token": "GFFswc3z1iQtjQkpmyScL00dnSx",
+      "feishu_aliases": [
+        "GFFswc3z1iQtjQkpmyScL00dnSx",
+        "WIwudzIxPoBMrLxFgzmcM2B6nzh"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF2wlJH44"
+    },
+    {
+      "page": "create-cluster",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
+      "feishu_token": "M3fWwcqJpimd7YkaoLucY7eBnne",
+      "feishu_aliases": [
+        "M3fWwcqJpimd7YkaoLucY7eBnne",
+        "QsPyd45mfoHXHMx0SdocoKMCn1b"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSEY4h6o9X"
+    },
+    {
       "page": "create-external-collection",
       "page_url": "tutorials/development/collection/external-collection/create-external-collection",
       "feishu_token": "Ksgpw0XJqibTvnkMlPwcHtKinBc",
@@ -530,6 +722,30 @@
       "anchors": {},
       "activated_in": "47980832414",
       "last_seen_record_id": "recvmzPysmtFPz"
+    },
+    {
+      "page": "create-global-cluster",
+      "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
+      "feishu_token": "SgDzwGKoHiV6flk3OJ9cGFaZnuf",
+      "feishu_aliases": [
+        "SgDzwGKoHiV6flk3OJ9cGFaZnuf",
+        "LS8zdR9JHo23qzxDNqjceY7Inag"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSEU6azvnO"
+    },
+    {
+      "page": "create-lake-search-cluster",
+      "page_url": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster",
+      "feishu_token": "MwLkwFEC3ioojzkBVygc5lGNnuh",
+      "feishu_aliases": [
+        "MwLkwFEC3ioojzkBVygc5lGNnuh",
+        "DVjyd0OQBoGV0GxqlNGctFz2nWc"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvnkHtVQeiNh"
     },
     {
       "page": "create-pay-as-you-go-cluster",
@@ -554,6 +770,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzPfdHyBsr"
+    },
+    {
+      "page": "cron-expression",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression",
+      "feishu_token": "Tzvkw65P7iBWjoktlQvcAE8Ynwk",
+      "feishu_aliases": [
+        "Tzvkw65P7iBWjoktlQvcAE8Ynwk",
+        "WcHrdimkloU6MjxJL5TcBHbAnPh"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvrzON13zbrb"
     },
     {
       "page": "cu-types-explained",
@@ -880,6 +1108,18 @@
       "last_seen_record_id": "recvmzHEDfNJPD"
     },
     {
+      "page": "export-backup-files",
+      "page_url": "tutorials/management/backup-and-restore/export-backup-files",
+      "feishu_token": "WXBjwo4sgiCDX8kZvBwcJrJCnyg",
+      "feishu_aliases": [
+        "WXBjwo4sgiCDX8kZvBwcJrJCnyg",
+        "Cbh1dnX1nov2BWxZsNacTwshnev"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF4XwfPQv"
+    },
+    {
       "page": "export-data-iterators",
       "page_url": "tutorials/development/data-export/export-data-iterators",
       "feishu_token": "Dv5dwe19oimjQ8kuGCxctHO8nBb",
@@ -902,6 +1142,18 @@
       "anchors": {},
       "activated_in": "49498466099",
       "last_seen_record_id": "recvmzPSRyCyjG"
+    },
+    {
+      "page": "external-migration-basics",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/external-migration-basics",
+      "feishu_token": "FD9uwJwjgi8ub4kit1EcXyEQnqs",
+      "feishu_aliases": [
+        "FD9uwJwjgi8ub4kit1EcXyEQnqs",
+        "HGf8dPPIBoDlQJxtBiqceZpMn5g"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF6Dbewy7"
     },
     {
       "page": "external-volume",
@@ -988,6 +1240,18 @@
       "last_seen_record_id": "recvmB4pS7QVzl"
     },
     {
+      "page": "free-and-serverless-clusters",
+      "page_url": "tutorials/management/clusters/free-and-serverless-clusters",
+      "feishu_token": "FDBdwGZooikBcekZgS8cOwmKnnc",
+      "feishu_aliases": [
+        "FDBdwGZooikBcekZgS8cOwmKnnc",
+        "VE2tdwmSOoB6PLxAQYgcig9anog"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "reczz28iVQsX67vC"
+    },
+    {
       "page": "full-text-search",
       "page_url": "tutorials/development/search-and-query/full-text-search",
       "feishu_token": "TO6fwkZ2jiT6FSkkgbCcyHTvn0d",
@@ -1048,6 +1312,18 @@
       "last_seen_record_id": "recvmB4dHZ3hGC"
     },
     {
+      "page": "global-cluster-explained",
+      "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
+      "feishu_token": "LdpTwpzkFinz6lkW3Jpce7QQnJd",
+      "feishu_aliases": [
+        "LdpTwpzkFinz6lkW3Jpce7QQnJd",
+        "EGiWdjYrdoTAsixtdvdci3Glndh"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSETsFpUV7"
+    },
+    {
       "page": "grouping-search",
       "page_url": "tutorials/development/search-and-query/grouping-search",
       "feishu_token": "CjZpwlRVNilNytkbHdncperpnbf",
@@ -1106,6 +1382,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzBFPamoqj"
+    },
+    {
+      "page": "identity-management-overview",
+      "page_url": "tutorials/management/identity-management/identity-management-overview",
+      "feishu_token": "S5oBwPIf6iNkSrkEyHYcvpJonSb",
+      "feishu_aliases": [
+        "S5oBwPIf6iNkSrkEyHYcvpJonSb",
+        "HGUTdl11dovVl7xWEgkc9qTAndM"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvsCZ2zVuS9N"
     },
     {
       "page": "import-data",
@@ -1360,6 +1648,18 @@
       "last_seen_record_id": "recvmB3weMQI0e"
     },
     {
+      "page": "lake-search-metrics-reference",
+      "page_url": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
+      "feishu_token": "GAnzwKQaliiKTMkTPCucTOqSnLf",
+      "feishu_aliases": [
+        "GAnzwKQaliiKTMkTPCucTOqSnLf",
+        "YVHSdxnSXoBmTXxskNScwVTInag"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "reczz28iVlaKFmZr"
+    },
+    {
       "page": "language-identifier-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/language-identifier-tokenizer",
       "feishu_token": "MC6CwYqf6iWuTTk4vLKcRni3nwf",
@@ -1382,6 +1682,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzBRrEVD7k"
+    },
+    {
+      "page": "limits",
+      "page_url": "tutorials/management/limits/limits",
+      "feishu_token": "A8UFwSbMniMl6IkpJkNc4HsHnLc",
+      "feishu_aliases": [
+        "A8UFwSbMniMl6IkpJkNc4HsHnLc",
+        "GeIyd0MSeoMReVxNVvRchaWHnWe"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFKOVOzcA"
     },
     {
       "page": "lindera-tokenizer",
@@ -1456,6 +1768,18 @@
       "last_seen_record_id": "reczz28ga02qfRDN"
     },
     {
+      "page": "manage-backup-files",
+      "page_url": "tutorials/management/backup-and-restore/manage-backup-files",
+      "feishu_token": "BQjRwYOyZiDjwfkRav6cpFOTnoe",
+      "feishu_aliases": [
+        "BQjRwYOyZiDjwfkRav6cpFOTnoe",
+        "DfUqdI0dUoIx2Ux4diVcZJOBn6e"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF5vws1uz"
+    },
+    {
       "page": "manage-batch-jobs",
       "page_url": "tutorials/development/batch-jobs/manage-batch-jobs",
       "feishu_token": "VOt1wvC7jid1sOkWeFOct55Fn0e",
@@ -1466,6 +1790,18 @@
       "anchors": {},
       "activated_in": "49498466099",
       "last_seen_record_id": "recvtjEXcw8q4Y"
+    },
+    {
+      "page": "manage-cluster",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
+      "feishu_token": "IRirwe30tilo1qkJlR7ca2MUnvn",
+      "feishu_aliases": [
+        "IRirwe30tilo1qkJlR7ca2MUnvn",
+        "Jur1dPOePodawBxfdkQc9WqknAb"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSEZizHznC"
     },
     {
       "page": "manage-collections",
@@ -1516,6 +1852,18 @@
       "last_seen_record_id": "recvmzPSINf9Yz"
     },
     {
+      "page": "manage-global-cluster",
+      "page_url": "tutorials/management/clusters/global-cluster/manage-global-cluster",
+      "feishu_token": "NpmyweSc9icYKak5XFvcP8iAnXd",
+      "feishu_aliases": [
+        "NpmyweSc9icYKak5XFvcP8iAnXd",
+        "KweedmYHPoKpJGxS1iec50xXnOe"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSEXlAda4n"
+    },
+    {
       "page": "manage-invoice",
       "page_url": "tutorials/management/billing-management/manage-invoice",
       "feishu_token": "VtUpwheHgiB0E2kZIRIcyW3Nnth",
@@ -1526,6 +1874,18 @@
       "anchors": {},
       "activated_in": "49299178836",
       "last_seen_record_id": "recvmSFBqVYToJ"
+    },
+    {
+      "page": "manage-lake-search-clusters",
+      "page_url": "tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters",
+      "feishu_token": "ETznwYhvpitgrtk4Y7dcLSv0nLc",
+      "feishu_aliases": [
+        "ETznwYhvpitgrtk4Y7dcLSv0nLc",
+        "DDkudZrrlo0L9tx7Q7OcuKlfnhb"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFRpGLfOI"
     },
     {
       "page": "manage-notification-channels",
@@ -1586,6 +1946,18 @@
       "anchors": {},
       "activated_in": "49299178836",
       "last_seen_record_id": "recvsD0ybkGHdy"
+    },
+    {
+      "page": "manage-platform-users",
+      "page_url": "tutorials/management/identity-management/manage-platform-users",
+      "feishu_token": "MFCMwKsYVi5VLUkag4HcC0yGnZd",
+      "feishu_aliases": [
+        "MFCMwKsYVi5VLUkag4HcC0yGnZd",
+        "E568dsxoaocrz7xYTnSc1SXDnbb"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvsCZj1qcN4V"
     },
     {
       "page": "manage-project-alerts",
@@ -1660,6 +2032,18 @@
       "last_seen_record_id": "recvmzPmTCj41s"
     },
     {
+      "page": "manual-scaling",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling",
+      "feishu_token": "I64FwCeMBi2DmokaO2McbxTQn9f",
+      "feishu_aliases": [
+        "I64FwCeMBi2DmokaO2McbxTQn9f",
+        "V5c6dfligowmsox0wgpcuGzgnbb"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvrzODb4XjNz"
+    },
+    {
       "page": "membership-match",
       "page_url": "tutorials/development/search-and-query/filtering/membership-match",
       "feishu_token": "R5W0wfQS3igsPnk4fgNcuvFqnjc",
@@ -1682,6 +2066,90 @@
       "anchors": {},
       "activated_in": "48455823035",
       "last_seen_record_id": "recvmSFaDmmv3B"
+    },
+    {
+      "page": "migrate-between-clusters",
+      "page_url": "tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters",
+      "feishu_token": "NzDwwYOwhiRi22kutJ2c65tVngg",
+      "feishu_aliases": [
+        "NzDwwYOwhiRi22kutJ2c65tVngg",
+        "TElvdqq18oXkLUxnIi3cOqgVnne"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFPuT9rBm"
+    },
+    {
+      "page": "migrate-from-elasticsearch",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch",
+      "feishu_token": "CJN4wlKiGi1P8Zk4BHKcF04GnLb",
+      "feishu_aliases": [
+        "CJN4wlKiGi1P8Zk4BHKcF04GnLb",
+        "KmyydLAxsoYlKzxMYM8cSNMrnnd"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF8fEoliT"
+    },
+    {
+      "page": "migrate-from-milvus",
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus",
+      "feishu_token": "Eao0wFMCxiFiiikrZgScLW3LnZe",
+      "feishu_aliases": [
+        "Eao0wFMCxiFiiikrZgScLW3LnZe",
+        "NAsSddznOopzrTxvkGAcjIqRnEu"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF62LiiA6"
+    },
+    {
+      "page": "migrate-from-opensearch",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch",
+      "feishu_token": "Cf89wr8V3iGmr3kKiqAcP4D1nPb",
+      "feishu_aliases": [
+        "Cf89wr8V3iGmr3kKiqAcP4D1nPb",
+        "VibqdoFeZo6piQxKbXhc0pXKnof"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFa27Z6Ms"
+    },
+    {
+      "page": "migrate-from-pgvector",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector",
+      "feishu_token": "QrBFw5sXmiaaYRk1YpectbZpnzg",
+      "feishu_aliases": [
+        "QrBFw5sXmiaaYRk1YpectbZpnzg",
+        "XitadwoqmomA23xcCuMc5LgknTm"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF8QSYLuv"
+    },
+    {
+      "page": "migrate-from-qdrant",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant",
+      "feishu_token": "Ii6EwCswKihb6LkI0MmcNVZZnIf",
+      "feishu_aliases": [
+        "Ii6EwCswKihb6LkI0MmcNVZZnIf",
+        "XOfBdEMB4o3mPExRPTmc8rQCnog"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF7Jidnfu"
+    },
+    {
+      "page": "migrate-from-tencent-cloud",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud",
+      "feishu_token": "WBTjw5BmvisFlLk6uGoc6q71nns",
+      "feishu_aliases": [
+        "WBTjw5BmvisFlLk6uGoc6q71nns",
+        "RtWfdKnN9oOopcxGuvmcxRVbnpd"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF9n6xgTX"
     },
     {
       "page": "migrate-to-a-new-embedding-model",
@@ -1742,6 +2210,30 @@
       "anchors": {},
       "activated_in": "49299178836",
       "last_seen_record_id": "recvmSFDtM9e5z"
+    },
+    {
+      "page": "monitor-global-cluster",
+      "page_url": "tutorials/management/clusters/global-cluster/monitor-global-cluster",
+      "feishu_token": "SQ3fw6BdJioGuKk5J2XcY7RRnid",
+      "feishu_aliases": [
+        "SQ3fw6BdJioGuKk5J2XcY7RRnid",
+        "TTtcdThpDo255bxuoBiczqPDnoc"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSEWGtVWGW"
+    },
+    {
+      "page": "monitor-lake-search-clusters",
+      "page_url": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
+      "feishu_token": "WqmOw62mJimYI9kgCOncrrM8nHD",
+      "feishu_aliases": [
+        "WqmOw62mJimYI9kgCOncrrM8nHD",
+        "CGlndFRWXoSyL8xz9cYcHbINnNf"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "reczz28iVlaKGZLY"
     },
     {
       "page": "multi-factor-auth",
@@ -1828,6 +2320,18 @@
       "last_seen_record_id": "recvmzOPkFaJSQ"
     },
     {
+      "page": "offline-migration",
+      "page_url": "tutorials/management/migrations/migrate-between-clusters/offline-migration",
+      "feishu_token": "N6tlwTPPvi0FXvkj4fccCgtTnOg",
+      "feishu_aliases": [
+        "N6tlwTPPvi0FXvkj4fccCgtTnOg",
+        "VfhBdjfjyoXnS8xBunHchlVvnhd"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFM4FQR22"
+    },
+    {
       "page": "organization-settings",
       "page_url": "tutorials/management/organizations/organization-settings",
       "feishu_token": "AkYpwsObJihszLkXBz6ca0XDnOc",
@@ -1886,6 +2390,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvthX8kAb6BD"
+    },
+    {
+      "page": "plan-cluster-scaling",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling",
+      "feishu_token": "CGA8w8CE3iHjGJkkax9cISiwnTc",
+      "feishu_aliases": [
+        "CGA8w8CE3iHjGJkkax9cISiwnTc",
+        "DlFMdq5T5oTV1WxipMGc1zaanql"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvrzOxwUutff"
     },
     {
       "page": "platform-privileges",
@@ -2103,6 +2619,18 @@
       "last_seen_record_id": "recvmzHlDIEcBu"
     },
     {
+      "page": "restore-from-backup-files",
+      "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
+      "feishu_token": "NtkswF6UEi3kB0k8XSEcOKkhnld",
+      "feishu_aliases": [
+        "NtkswF6UEi3kB0k8XSEcOKkhnld",
+        "J0XsdaQC1oaZkkxSjVHc5BqNnAe"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF4oXKE6z"
+    },
+    {
       "page": "rtree-index-type",
       "page_url": "tutorials/development/index/scalar-index/rtree-index-type",
       "feishu_token": "Od2IwGgxIi3UK8k7qIDcQBBVnDe",
@@ -2121,6 +2649,42 @@
       "anchors": {},
       "activated_in": "47616757941",
       "last_seen_record_id": "reczz28i70ruLHKb"
+    },
+    {
+      "page": "scale-global-cluster",
+      "page_url": "tutorials/management/clusters/global-cluster/scale-global-cluster",
+      "feishu_token": "ER5PwvwjIiBcG4kughjcE1GLnjh",
+      "feishu_aliases": [
+        "ER5PwvwjIiBcG4kughjcE1GLnjh",
+        "WVkedUQsFodXlwxB664c8OeBnCe"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSEW2tTeeV"
+    },
+    {
+      "page": "schedule-automatic-backups",
+      "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
+      "feishu_token": "TXyTwrfxCiStfek4hc7c2nKwnJc",
+      "feishu_aliases": [
+        "TXyTwrfxCiStfek4hc7c2nKwnJc",
+        "Q4XvdnUHNoVxFFxRQakcvbdPncc"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSF39OqCrn"
+    },
+    {
+      "page": "scheduled-scaling",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling",
+      "feishu_token": "Dm7dwQQvxib74AkgoITcfy5Wnfe",
+      "feishu_aliases": [
+        "Dm7dwQQvxib74AkgoITcfy5Wnfe",
+        "TI97d8zwdo0zXLxklTZcWYrknad"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvsD4hHGAdAJ"
     },
     {
       "page": "schema-design-hands-on",
@@ -2255,6 +2819,42 @@
       "last_seen_record_id": "recvmzPF2N8uhD"
     },
     {
+      "page": "setup-a-private-link-aws",
+      "page_url": "tutorials/management/private-endpoint/setup-a-private-link-aws",
+      "feishu_token": "EAJywEPq2iGDmNkEDDxcJDYPnsg",
+      "feishu_aliases": [
+        "EAJywEPq2iGDmNkEDDxcJDYPnsg",
+        "RtADdQv2qo7Q2kx612Rc57bFnTP"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFscbarzp"
+    },
+    {
+      "page": "setup-console-ip-allowlist",
+      "page_url": "tutorials/management/ip-allowlists/setup-console-ip-allowlist",
+      "feishu_token": "LgvSwz0qxiSMbik6BlbcSiTpn6g",
+      "feishu_aliases": [
+        "LgvSwz0qxiSMbik6BlbcSiTpn6g",
+        "XrRHdfT0moGzcaxwzOXcTEzknQh"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFqLMk6j9"
+    },
+    {
+      "page": "setup-whitelist",
+      "page_url": "tutorials/management/ip-allowlists/setup-whitelist",
+      "feishu_token": "RwEzw2l4siJB5Ake7FOcVU4knre",
+      "feishu_aliases": [
+        "RwEzw2l4siJB5Ake7FOcVU4knre",
+        "WAlfdfAg9o39PaxOURvc5hAwnqc"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFrnwzchG"
+    },
+    {
       "page": "shared-responsibilities",
       "page_url": "tutorials/get-started/shared-responsibilities",
       "feishu_token": "Im9Twy8oRiXmfMkbXbYccZVSn5b",
@@ -2291,6 +2891,18 @@
       "last_seen_record_id": "recvmzHJdxQi8b"
     },
     {
+      "page": "single-sign-on-with-okta",
+      "page_url": "tutorials/management/identity-management/single-sign-on-with-okta",
+      "feishu_token": "BRygwmdMOiyW0Ckd439cJwR6nHf",
+      "feishu_aliases": [
+        "BRygwmdMOiyW0Ckd439cJwR6nHf",
+        "AApOdJEk6oooq1xohNGcFlPTnag"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFoV9nh55"
+    },
+    {
       "page": "single-vector-search",
       "page_url": "tutorials/development/search-and-query/single-vector-search",
       "feishu_token": "HtzdwrGPZi4bvnksR75ccetInrf",
@@ -2301,6 +2913,18 @@
       "anchors": {},
       "activated_in": "47628802162",
       "last_seen_record_id": "recvmB3NRVLATc"
+    },
+    {
+      "page": "slow-log-reference",
+      "page_url": "tutorials/management/slow-logs/slow-log-reference",
+      "feishu_token": "KedTw5GSIit9AIkIbUccFNOVn0d",
+      "feishu_aliases": [
+        "KedTw5GSIit9AIkIbUccFNOVn0d",
+        "HgLIdAOS3oU84pxrPQuc75sLnAN"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvsD5YLlJ6F5"
     },
     {
       "page": "slt-sort-index-type",
@@ -2421,6 +3045,18 @@
       "anchors": {},
       "activated_in": "47654467139",
       "last_seen_record_id": "recvmzPfo5dwzo"
+    },
+    {
+      "page": "switchover-and-failover",
+      "page_url": "tutorials/management/clusters/global-cluster/switchover-and-failover",
+      "feishu_token": "GopSwoGT3iIQSOkD15tcWQ7Dn5e",
+      "feishu_aliases": [
+        "GopSwoGT3iIQSOkD15tcWQ7Dn5e",
+        "DWtqd8Bdfo7TUkxlrFFcEYdMnWh"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSEVoF8KN1"
     },
     {
       "page": "tencent-private-link",
@@ -2573,6 +3209,18 @@
       "anchors": {},
       "activated_in": "49299178836",
       "last_seen_record_id": "recvqPPe3Jp2OT"
+    },
+    {
+      "page": "understand-lake-search-usage",
+      "page_url": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
+      "feishu_token": "BvC4wjoAgiYucCkCpyQcizrWnky",
+      "feishu_aliases": [
+        "BvC4wjoAgiYucCkCpyQcizrWnky",
+        "BMkVdvyLVouxcbx2AkZclSYWnjg"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "reczz28iVlaKEdDR"
     },
     {
       "page": "update-billing-profile",
@@ -2803,6 +3451,54 @@
       "last_seen_record_id": "recvtjESaDjMf1"
     },
     {
+      "page": "via-backup-files",
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-backup-files",
+      "feishu_token": "YBlmwO9ajiU4tYklnjmc6fJPn8e",
+      "feishu_aliases": [
+        "YBlmwO9ajiU4tYklnjmc6fJPn8e",
+        "B7mKdVLsxoZyNMxZKwDcjcSlnbg"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFNp5uiT3"
+    },
+    {
+      "page": "via-endpoint",
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-endpoint",
+      "feishu_token": "PtmRwn9bQi6WAKkurfXcEXKKn9b",
+      "feishu_aliases": [
+        "PtmRwn9bQi6WAKkurfXcEXKKn9b",
+        "B4jCdKKGpoexlXxUFTwcG3zHnXf"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFMKZ2roh"
+    },
+    {
+      "page": "via-stage",
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-stage",
+      "feishu_token": "ZP6tw8jcQipDKrkY93DcYCetnJb",
+      "feishu_aliases": [
+        "ZP6tw8jcQipDKrkY93DcYCetnJb",
+        "UxkqdcjRzoIVsNxiWC8c6V2znhf"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFOc4a0Aq"
+    },
+    {
+      "page": "view-activities",
+      "page_url": "tutorials/management/auditing/view-activities",
+      "feishu_token": "DlpNwcmvpiO26VkLalmcNG2Cnbb",
+      "feishu_aliases": [
+        "DlpNwcmvpiO26VkLalmcNG2Cnbb",
+        "Yo45dREjeoKR2LxNvZ0cP8JMndz"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFtU5aCNX"
+    },
+    {
       "page": "view-cluster-metric-charts",
       "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
       "feishu_token": "S3BswPJ4NiKl9okZDoycMvbunMb",
@@ -2897,6 +3593,18 @@
       "anchors": {},
       "activated_in": "49498466099",
       "last_seen_record_id": "recvmTitoX9bN9"
+    },
+    {
+      "page": "zilliz-cloud-ips",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips",
+      "feishu_token": "J86AwNi3midzR9kqgbHcnX14ntc",
+      "feishu_aliases": [
+        "J86AwNi3midzR9kqgbHcnX14ntc",
+        "WDsTdHwiVo0RNAx6RgNcKsU0nlh"
+      ],
+      "anchors": {},
+      "activated_in": "49612936076",
+      "last_seen_record_id": "recvmSFbcFwDK7"
     },
     {
       "page": "zilliz-cluster-connection-prompts",

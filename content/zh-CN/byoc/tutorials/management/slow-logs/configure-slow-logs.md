@@ -9,17 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "要排查哪些搜索或查询耗时较长，可以为集群设置执行耗时阈值。Zilliz Cloud 会将耗时达到或超过阈值的 Search、HybridSearch 和 Query 请求记录转发到指定的 OSS 目录，供您分析。 | BYOC"
 type: origin
-token: GyubwgBBgiLBWDkTD87cwIspnJe
-sidebar_position: 1
+token: zh-configure-slow-logs
+sidebar_position: 103
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/configure-slow-logs/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 配置慢查询日志

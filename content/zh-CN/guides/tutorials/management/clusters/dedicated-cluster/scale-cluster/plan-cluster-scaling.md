@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "扩缩容可以帮助您在数据量、Collection 数量、流量或可用性要求增长时，保持 Dedicated Serving 集群健康运行。在 Zilliz Cloud 中，通常会因为两类原因进行扩缩容： | Cloud"
 type: origin
-token: CGA8w8CE3iHjGJkkax9cISiwnTc
-sidebar_position: 1
+token: zh-plan-cluster-scaling
+sidebar_position: 15
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/plan-cluster-scaling/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 规划集群扩缩容
 
@@ -165,4 +165,3 @@ Zilliz Cloud 提供两个指标，帮助您判断应该扩缩容 Query CU 还是
 - 使用独立的 Replica 设置，为高流量区域分配更多服务能力，并为低流量或备用区域配置更少 Replica。
 
 详情请参阅[全球集群扩缩容](./scale-global-cluster)。
-

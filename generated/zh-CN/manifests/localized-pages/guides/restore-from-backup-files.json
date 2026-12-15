@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "restore-from-backup-files",
+  "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/restore-from-backup-files/.baseline.json",
+        "sha256": "61ba9965da253f9ab5193c17948863e56ebf9b73e8e0dc9cc7b3cb621044b840"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/restore-from-backup-files/page.yaml",
+        "sha256": "1c13434b9b2eaf8c1e80f1d59b2d8155534ed1ad480ec7c59c3e8e4c5385514a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/restore-from-backup-files/source.md",
+        "sha256": "6ffde1522431fc037a09d9070ce788fa60e1d125c351bd728a72460d6433cb18"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "c2ff1c465d760e8755c1fd989cf1086b7120ee920657d5e3efdf3090ae4e8c49",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
+    "sha256": "5c25075f2b55eb0a2164c35fca1d8a8727d1b305bbe58623a575cecd78adc0bb"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
+      "sha256": "5c25075f2b55eb0a2164c35fca1d8a8727d1b305bbe58623a575cecd78adc0bb"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
+      "sha256": "9847acf3fa0b292f4b6697d5bfd387b77add511239950e8d2bdaec1a4b0234b9"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSF4oXKE6z"
+}

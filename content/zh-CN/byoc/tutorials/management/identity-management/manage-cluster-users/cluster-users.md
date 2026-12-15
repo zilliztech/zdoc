@@ -9,22 +9,21 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中，您可以创建集群用户并为其分配集群角色以定义权限，从而实现数据安全。 | BYOC"
 type: origin
-token: KKSvwII0Ni7CQ7khuiBcU1gYnQc
-sidebar_position: 1
+token: zh-cluster-users
+sidebar_position: 82
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cluster-users/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理集群用户（控制台）
 
-在 Zilliz Cloud 中，您可以创建集群用户并为其分配集群角色以定义权限，从而实现数据安全。 
+在 Zilliz Cloud 中，您可以创建集群用户并为其分配集群角色以定义权限，从而实现数据安全。
 
-在创建集群时，会自动生成一个名为 `db_admin` 的默认用户，该用户不可删除。除了这个默认用户之外，您还可以创建更多的集群用户以实现更精细的访问控制。 
+在创建集群时，会自动生成一个名为 `db_admin` 的默认用户，该用户不可删除。除了这个默认用户之外，您还可以创建更多的集群用户以实现更精细的访问控制。
 
 如需管理集群用户，您的角色必须为**组织管理员**、**项目管理员**或拥有 **Cluster_Admin** 权限的角色。
 
@@ -32,7 +31,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ![VpSHbBL9qoIU2txgK5QckGcfnqb](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/vpshbbl9qoiu2txgk5qckgcfnqb.png "VpSHbBL9qoIU2txgK5QckGcfnqb")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标集群的详情页面，点击 **用户** 页签。
 
@@ -62,7 +61,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ![JXGGbWgyKoWB9bxlgBOcE6ZgnOb](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/jxggbwgykowb9bxlgboce6zgnob.png "JXGGbWgyKoWB9bxlgBOcE6ZgnOb")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标集群的详情页面，点击 **用户** 页签。
 
@@ -84,7 +83,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ![drop-cluster-user-zh](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/drop-cluster-user-zh.png "drop-cluster-user-zh")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标集群的详情页面，点击 **用户** 页签。
 

@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域： | BYOC"
 type: origin
-token: GopSwoGT3iIQSOkD15tcWQ7Dn5e
-sidebar_position: 4
+token: zh-switchover-and-failover
+sidebar_position: 34
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/switchover-and-failover/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 优雅切换和强切
@@ -123,7 +121,7 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
     export globalClusterId="glo-xxxxxxxxxxxxxxxx"
-    
+
     curl --request POST \
     --url "${BASE_URL}/v2/globalClusters/${globalClusterId}/switchover" \
     --header "Authorization: Bearer ${TOKEN}" \
@@ -163,13 +161,13 @@ Zilliz Cloud 全球集群支持两种操作来更改主集群所在的区域：
 
 强切是一种紧急操作。与优雅切换不同，它不会等待数据同步完成。已提交到主集群但尚未复制到目标从集群的写入数据将会丢失。数据丢失量等于强切时的同步延迟。
 
-### 前提条件\{#before-you-start}
+### 前提条件\{#before-you-start-1}
 
 - 确认主集群不可达且处于异常（ABNORMAL）状态。
 
 - 确定要提升的从集群。如果有多个从集群可用，请选择同步延迟最低的那个（最接近主集群的最新状态）。
 
-### 操作步骤\{#procedures}
+### 操作步骤\{#procedures-1}
 
 - **通过 Web 控制台**
 

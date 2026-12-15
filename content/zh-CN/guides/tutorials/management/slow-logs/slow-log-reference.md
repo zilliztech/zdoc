@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "排查一次慢请求时，可以先看执行耗时和请求状态，再按操作、Collection 或追踪标识定位这次请求。要设置慢日志阈值和投递目录，请参阅配置慢查询日志。 | Cloud"
 type: origin
-token: KedTw5GSIit9AIkIbUccFNOVn0d
-sidebar_position: 2
+token: zh-slow-log-reference
+sidebar_position: 104
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/slow-log-reference/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 慢查询日志参考
 

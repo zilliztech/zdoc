@@ -34,7 +34,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Milvus v3.0.x 公测版上线\{#milvus-v30x-public-preview}
 
-        Milvus v3.0.x 现已面向 Zilliz Cloud Dedicated 集群开始公测（Public Preview）。本次发布带来更灵活的 Schema 变更、更强的文本处理能力，以及查询与搜索的排序和聚合能力。如需试用，请在运行 Milvus v2.6.x 的 Dedicated 集群的集群概览页点击 **升级至 Milvus v3.0.x**。更多内容，可以查看[升级集群兼容版本以试用公测版功能](./manage-cluster#upgrade-cluster-for-preview-features)。
+        Milvus v3.0.x 现已面向 Zilliz Cloud Dedicated 集群开始公测（Public Preview）。本次发布带来更灵活的 Schema 变更、更强的文本处理能力，以及查询与搜索的排序和聚合能力。如需试用，请在运行 Milvus v2.6.x 的 Dedicated 集群的集群概览页点击 **升级至 Milvus v3.0.x**。更多内容，可以查看[升级集群兼容版本以试用公测版功能](./manage-cluster)。
 
         **搜索与查询**
 
@@ -118,7 +118,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 功能增强\{#enhancements}
 
-        - **湖检索型的 Keep-warm 策略** —— 设置湖检索型保持运行的每周时间窗口。当窗口启动时，若集群处于暂停状态，Zilliz Cloud 会恢复该集群，并暂停自动挂起功能直至窗口结束，窗口结束后将重新应用常规的自动暂停设置。在您组织的系统时区下，一个定时计划最多可包含 10 条规则，您可以在控制台中或通过湖检索型 API 的 keepWarm 对象对其进行管理。详情请参考[管理湖检索型](./manage-lake-search-clusters#configure-keep-warm-schedule)。
+        - **湖检索型的 Keep-warm 策略** —— 设置湖检索型保持运行的每周时间窗口。当窗口启动时，若集群处于暂停状态，Zilliz Cloud 会恢复该集群，并暂停自动挂起功能直至窗口结束，窗口结束后将重新应用常规的自动暂停设置。在您组织的系统时区下，一个定时计划最多可包含 10 条规则，您可以在控制台中或通过湖检索型 API 的 keepWarm 对象对其进行管理。详情请参考[管理湖检索型](./manage-lake-search-clusters)。
 
         - **从 Milvus 迁移时跳过索引创建**  —— 当您通过端点从 Milvus 迁移时，您现在可以在**高级设置**中为单个 Collection 启用**跳过索引创建**，以迁移架构和数据而无需构建索引，然后在准备好时创建索引并加载集合。有关详细信息，请参阅[通过 Endpoint 从 Milvus 迁移至 Zilliz Cloud](./via-endpoint)。
 

@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "想知道谁在什么时候删除了集群，或谁更改了组织设置，可以查看平台审计日志。每条日志记录一次管理操作，包括涉及的资源、发生时间和操作者。需要离线分析或向审计人员提供记录时，可以下载筛选结果。需要持续归档或接入日志系统时，可以开启自动转发。 | BYOC"
 type: origin
-token: DlpNwcmvpiO26VkLalmcNG2Cnbb
-sidebar_position: 2
+token: zh-view-activities
+sidebar_position: 96
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/view-activities/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 

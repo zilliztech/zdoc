@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "create-lake-search-cluster",
+  "page_url": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-lake-search-cluster/.baseline.json",
+        "sha256": "128a74d0f6b56abbe1be0ad55b79c748ef326955d49541b786585628b6e328c7"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-lake-search-cluster/page.yaml",
+        "sha256": "dcbcdfd6ab897706e341dcd685279f07f9157818d29e85e851af4706bfc356f3"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-lake-search-cluster/source.md",
+        "sha256": "25755d01f323ef57200465fb545e1b17baa722497c28d91e96224ed0243651e3"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "a4af8c939ca2164334f16b2f4b0326489528b3f5bcd7d5c12511be54afed473e",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
+    "sha256": "f341ad370b081223ed8a97add95f36ebb636d3631d958f8aed0e91c901ec86c1"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
+      "sha256": "f341ad370b081223ed8a97add95f36ebb636d3631d958f8aed0e91c901ec86c1"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
+      "sha256": "d54af304e59f4fe9757ce87e26a806a26d5baa3840b45520d1ffc426a07dd2b5"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvnkHtVQeiNh"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "lake-search-metrics-reference",
+  "page_url": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/lake-search-metrics-reference/.baseline.json",
+        "sha256": "681938b06e249965e5cc73c050de531a0f9d262bbe336ff0b266e88554f54089"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/lake-search-metrics-reference/page.yaml",
+        "sha256": "386ede4332cee2e1c947a6776a4da01053897251240736b4bffe614313a7071a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/lake-search-metrics-reference/source.md",
+        "sha256": "12ec148072826c20cde31ce7403056f50a22918603d3af5870f05dd58cbbb23f"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "05d48fb712afe7cd588738955ee1bba852c8412cfe52c424fdc79682425950f3",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
+    "sha256": "0fd69aa0f128541d8d8733333a0ab8d9c6a946779cd6969f6e90ba10f0c3c558"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
+      "sha256": "0fd69aa0f128541d8d8733333a0ab8d9c6a946779cd6969f6e90ba10f0c3c558"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
+      "sha256": "71fa8dfe1dd3033f33b17c37af2907754fdbb61e8708efa625a667bc668247ab"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "reczz28iVlaKFmZr"
+}

@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文档说明从 PostgreSQL 迁移时，Zilliz Cloud 如何处理数据类型映射、Collection 命名规则及注意事项。 | Cloud"
 type: origin
-token: QrBFw5sXmiaaYRk1YpectbZpnzg
-sidebar_position: 4
+token: zh-migrate-from-pgvector
+sidebar_position: 62
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/migrate-from-pgvector/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 从 PostgreSQL 迁移至 Zilliz Cloud
 
@@ -133,4 +131,3 @@ PostgreSQL 表名称将按以下规则迁移至 Zilliz Cloud：
 | --- | --- | --- |
 | 动态字段转固定字段 | 无法将现有动态字段转换为固定类型 | 字段保持原始动态特性 |
 | 迁移过程中添加新字段 | 仅迁移 PostgreSQL 已有字段 | 无法在迁移时新增字段 |
-

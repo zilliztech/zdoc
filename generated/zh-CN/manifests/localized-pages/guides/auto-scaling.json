@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "auto-scaling",
+  "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/auto-scaling/.baseline.json",
+        "sha256": "3078ac1b9a8e2c9fed736ccb6157f417223b5ca4d34b27e131d31b041b1a4d8d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/auto-scaling/page.yaml",
+        "sha256": "0dc04c73c7c27601b3d5ee56d5d7c4167f620776edde7e631e073a0432598659"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/auto-scaling/source.md",
+        "sha256": "968fc66dde4eb622619710b6cbf1881820577ba2b03b590cda8613d222721358"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "c3415ef2da39650d4aad0c7db74f92ad29f81ff09dddfad66cc2d350e6abaa67",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
+    "sha256": "7bb08c9907a63915ec3c39555d5b91737e508326972d8afcbe4b1e340fd11af0"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
+      "sha256": "7bb08c9907a63915ec3c39555d5b91737e508326972d8afcbe4b1e340fd11af0"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
+      "sha256": "ebb8986899a85be7d893a7994d9093d6b1163785922262d9f234ddc3509caff7"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvrzOJ8KoFxw"
+}

@@ -9,18 +9,19 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文介绍了 Zilliz Cloud 平台和集群的使用限制信息。如需了解更多限制信息，可向我们提交请求。 | Cloud"
 type: origin
-token: A8UFwSbMniMl6IkpJkNc4HsHnLc
-sidebar_position: 18
+token: zh-limits
+sidebar_position: 144
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/limits/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # 使用限制
 
-本文介绍了 Zilliz Cloud 平台和集群的使用限制信息。如需了解更多限制信息，可向我们[提交请求](https://support.zilliz.com.cn/hc/zh-cn)。
+本文介绍了 Zilliz Cloud 平台和集群的使用限制信息。如需了解更多限制信息，可向我们<a href="https://support.zilliz.com.cn/hc/zh-cn">提交请求</a>。
 
 ## 组织、项目和成员\{#organizations-projects-and-members}
 
@@ -68,7 +69,7 @@ import Admonition from '@theme/Admonition';
 
 ## 集群\{#clusters}
 
-### 集群数量\{#clusters}
+### 集群数量\{#clusters-1}
 
 集群数量的限制取决于您的支付方式和集群部署方式。
 
@@ -405,7 +406,5 @@ Shard 的数量上限取决于集群部署方式和 CU 规格。
 | Private Enpoint | 10 | 每个项目最多可创建 10 个 Private Endpoint。 |
 
 
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

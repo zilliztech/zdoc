@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "connect-to-global-cluster",
+  "page_url": "tutorials/management/clusters/global-cluster/connect-to-global-cluster",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/connect-to-global-cluster/.baseline.json",
+        "sha256": "0e999ed0a96e9997cc90f1387f5d37916a87d14af6328f36ace9369627e526bb"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/connect-to-global-cluster/page.yaml",
+        "sha256": "172fadcc7381814ebfef25a41e43592464b20f99a1dccf9aa6bbd8c63566264a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/connect-to-global-cluster/source.md",
+        "sha256": "1b078160384d7807b6bb85dcb298a161b67ebd197fa1a4e5c41e584a8add55bb"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "dfacfa94ff5ba43d07d7cad00f028993f723ae406f101ffd0a34525212c9dcd1",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
+    "sha256": "2a007d3d1d8785ce06de6b04f9d939ca0cce3b5df048b04e3c12b0b4b63e5592"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
+      "sha256": "2a007d3d1d8785ce06de6b04f9d939ca0cce3b5df048b04e3c12b0b4b63e5592"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
+      "sha256": "d0c9b1cd5a0da257247e39cad73b3998316bab9cca20a117300c788f11594978"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSEUJBOSuU"
+}

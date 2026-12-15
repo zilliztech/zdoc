@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 支持为集群设置定时自动备份，帮助您在发生异常问题时及时恢复数据。自动备份适用于整个集群，不支持单独为某个 Collection 设置定时自动备份。 | Cloud"
 type: origin
-token: TXyTwrfxCiStfek4hc7c2nKwnJc
-sidebar_position: 2
+token: zh-schedule-automatic-backups
+sidebar_position: 48
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/schedule-automatic-backups/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 设置定时自动备份
@@ -157,13 +155,13 @@ curl --request POST \
 
 开启定时自动备份后，您可以查看当前的定时自动备份设置。
 
-### 通过 Web 控制台\{#via-web-console}
+### 通过 Web 控制台\{#via-web-console-1}
 
 以下 Demo 展示如何在 Zilliz Cloud 控制台中查看定时自动备份设置：
 
 <Supademo id="cmcsvlqk403trxk0ielj7k9g6" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标集群的详情页面，切换至 **备份** 页签。
 
@@ -173,7 +171,7 @@ curl --request POST \
 
 </Procedures>
 
-### 通过 RESTful API\{#via-restful-api}
+### 通过 RESTful API\{#via-restful-api-1}
 
 以下示例展示如何查询集群的定时自动备份策略。更多 API 参数细节，请参见[获取备份策略](/reference/restful/get-backup-policy-v2)。
 
@@ -215,13 +213,13 @@ curl --request GET \
 
 您也可以为集群关闭定时自动备份。
 
-### 通过 Web 控制台\{#via-web-console}
+### 通过 Web 控制台\{#via-web-console-2}
 
 以下演示展示如何通过控制台关闭自动备份：
 
 <Supademo id="cmcsvo3k30kkz9st89plxmshd" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标集群的详情页面，切换至 **备份** 页签。
 
@@ -233,7 +231,7 @@ curl --request GET \
 
 </Procedures>
 
-### 通过 RESTful API\{#via-restful-api}
+### 通过 RESTful API\{#via-restful-api-2}
 
 以下示例展示如何关闭指定集群的定时自动备份。更多 API 参数细节，请参见[创建备份策略](/reference/restful/set-backup-policy-v2)。
 

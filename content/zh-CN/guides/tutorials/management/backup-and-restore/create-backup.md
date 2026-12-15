@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中，备份指的是数据副本，用于在发生数据丢失或系统故障时恢复整个集群或集群中的部分 Collection。 | Cloud"
 type: origin
-token: GFFswc3z1iQtjQkpmyScL00dnSx
-sidebar_position: 1
+token: zh-create-backup
+sidebar_position: 47
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-backup/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 创建备份
@@ -72,7 +70,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmcsuck620is09st88znq9ysd" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **备份**。
 
@@ -119,13 +117,13 @@ curl --request POST \
 
 如需备份某个特定 Collection 或集群中的部分 Collection，请创建 Collection 级别的备份。如果您需要进行跨地域备份以实现容灾，请参见[跨地域备份](./backup-to-other-regions)。
 
-### 通过 Web 控制台\{#via-web-console}
+### 通过 Web 控制台\{#via-web-console-1}
 
 以下 Demo 展示如何通过控制台创建 Collection 备份。
 
 <Supademo id="cmcsuwoo20jn49st8cbnydkj0" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **备份**。
 
@@ -143,7 +141,7 @@ curl --request POST \
 
 </Procedures>
 
-### 通过 RESTful API\{#via-restful-api}
+### 通过 RESTful API\{#via-restful-api-1}
 
 以下示例展示如何为集群 `in01-xxxxxxxxxxxxxx` 中的 `medium_articles` Collection 创建备份。更多 API 参数细节，请参见[创建备份](/reference/restful/create-backup-v2)。
 

@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本指南介绍 Zilliz Cloud 中的两类平台用户：组织用户和项目用户，并说明如何管理它们。 | BYOC"
 type: origin
-token: MFCMwKsYVi5VLUkag4HcC0yGnZd
-sidebar_position: 3
+token: zh-manage-platform-users
+sidebar_position: 80
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-platform-users/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理平台用户

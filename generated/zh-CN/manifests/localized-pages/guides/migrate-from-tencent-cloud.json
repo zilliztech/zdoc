@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "migrate-from-tencent-cloud",
+  "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-tencent-cloud/.baseline.json",
+        "sha256": "d175fe38fb4488adcc676ae731219d0486020aedea42231e9a1b41cd5d39a5d8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-tencent-cloud/page.yaml",
+        "sha256": "4680aa45f555a78de91a388b39881b232999faad5777ec11a5a58b3244737528"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-tencent-cloud/source.md",
+        "sha256": "44a222c7b77fef144125bc6366614335a39ef3339669ab39038fc2280d8b753b"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "72be16115faf8ee3a308b0b83ae364571fef26713afe6ccc129fcd07783520bd",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud.md",
+    "sha256": "97f92a9a828a1fd887202db3a044722471d2fffeb97079ba1ddab0eb76dfa8a0"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud.md",
+      "sha256": "97f92a9a828a1fd887202db3a044722471d2fffeb97079ba1ddab0eb76dfa8a0"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSF9n6xgTX"
+}

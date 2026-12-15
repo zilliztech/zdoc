@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "访问日志记录集群上的搜索和查询活动。您可以使用自己的分析工具了解请求性能，以及应用如何使用您的数据。 | BYOC"
 type: origin
-token: RZnCwYXGSisHlJkKanRcq6YTnbf
-sidebar_position: 1
+token: zh-access-log-overview
+sidebar_position: 99
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/access-log-overview/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 访问日志概述
 
@@ -61,4 +61,3 @@ import Admonition from '@theme/Admonition';
 - [配置访问日志](./configure-access-logs)：查看前提条件，配置日志转发，并确认日志已送达。
 
 - [访问日志参考](./access-log-reference)：查阅日志字段及其含义。
-

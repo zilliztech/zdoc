@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 提供了一个备份工具，可用于从 Milvus 迁移数据至 Zilliz Cloud。借助备份工具，用户可以更轻松地完成数据迁移，无需过多关注底层细节，从而显著提升迁移效率与易用性。 | Cloud"
 type: origin
-token: ZP6tw8jcQipDKrkY93DcYCetnJb
-sidebar_position: 3
+token: zh-via-stage
+sidebar_position: 57
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/via-stage/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 通过备份工具从 Milvus 迁移至 Zilliz Cloud
@@ -86,7 +85,7 @@ Zilliz Cloud 提供了一个备份工具，可用于从 Milvus 迁移数据至 Z
           address: localhost
           port: 19530
           ...
-          
+
         # Related configuration of minio, which is responsible for data persistence for Milvus.
         minio:
           # Milvus storage configs, make them the same with milvus config
@@ -103,7 +102,7 @@ Zilliz Cloud 提供了一个备份工具，可用于从 Milvus 迁移数据至 Z
     <Admonition type="info" title="说明">
 
     如果 Milvus 实例是通过 Docker Compose 安装，`minio.bucketName` 默认为 `a-bucket`， `rootPath` 默认为 `files`。
-    
+
     如果 Milvus 实例是通过 Kubernetes 安装，`minio.bucketName` 默认为 `milvus-bucket`， `rootPath` 默认为 `file`。
 
     </Admonition>
@@ -112,7 +111,7 @@ Zilliz Cloud 提供了一个备份工具，可用于从 Milvus 迁移数据至 Z
 
     ```bash
     ./milvus-backup --config backup.yaml create -n my_backup
-    
+
     # my_backup 为备份文件的名称。该名称将会用于下一步的迁移命令。
     ```
 
@@ -120,10 +119,10 @@ Zilliz Cloud 提供了一个备份工具，可用于从 Milvus 迁移数据至 Z
 
     ```bash
     ./milvus-backup migrate --cluster_id inxx-xxxxxxxxxxxxxxx -n my_backup
-    
+
     # cluster_id 为目标 Zilliz Cloud 集群的 ID。
     # my_backup 为上一步记录的备份文件名称。
-    
+
     # 命令回显如下：
     # Successfully triggered migration with backup name: my_backup target cluster: inxx-xxxxxxxxxxxxxxx migration job id: job-xxxxxxxxxxxxxxxxxxx.
     # You can check the progress of the migration job in Zilliz Cloud console.

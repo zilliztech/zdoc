@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "create-backup",
+  "page_url": "tutorials/management/backup-and-restore/create-backup",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-backup/.baseline.json",
+        "sha256": "93b23b21e16387c46f5a5a6b937dfc918a61b6702e04f5351f2ffa0e63d4eb55"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-backup/page.yaml",
+        "sha256": "a835e635be9920fcc1e840cd097e55f2d7d67be945b1ae059bcd441b485a548f"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-backup/source.md",
+        "sha256": "d9443efe6b1517fd99f8598d0e7348d876af237f78b64cbc367a3e8efca8d209"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "6acdced37008df02d4c2b2fda451565fffa79711a023017e61c3570536b58156",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/create-backup.md",
+    "sha256": "ace52ae41b5c428be039887f73ba04225d0c26c7d7877a204a518f2f19087263"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/create-backup.md",
+      "sha256": "ace52ae41b5c428be039887f73ba04225d0c26c7d7877a204a518f2f19087263"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/create-backup.md",
+      "sha256": "ea540daf628eefb95de47edfdc12d2c6f6a64d23fac54d3cee26c82fcd92c83d"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSF2wlJH44"
+}

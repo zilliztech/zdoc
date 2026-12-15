@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文档说明腾讯云向量数据库迁移过程中 Zilliz Cloud 的数据类型映射规则、JSON 字段转换机制及 Collection 命名规范。 | Cloud"
 type: origin
-token: WBTjw5BmvisFlLk6uGoc6q71nns
-sidebar_position: 5
+token: zh-migrate-from-tencent-cloud
+sidebar_position: 63
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/migrate-from-tencent-cloud/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 从腾讯云向量数据库迁移至 Zilliz Cloud
 
@@ -96,4 +96,3 @@ Zilliz Cloud 采样 100 行数据检测 JSON 数据结构，必要时可手动�
 | 默认命名 | 目标 Collection 名称默认与源 Collection 完全一致 | 保留原始名称 |
 | 名称冲突 | 目标 Database 存在同名 Collection 时无法提交迁移任务 | 删除现有 Collection / 选择其他目标 Database / 迁移配置时重命名 Collection |
 | 特殊字符 | 需符合 Zilliz Cloud 命名规范 | 迁移前请检查 Collection 名称合法性 |
-

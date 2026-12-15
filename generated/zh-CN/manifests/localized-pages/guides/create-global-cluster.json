@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "create-global-cluster",
+  "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-global-cluster/.baseline.json",
+        "sha256": "9f96c347d105e3ba88730c5daae082b85913d640614a3620b1fb7c4a0df01f3e"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-global-cluster/page.yaml",
+        "sha256": "8e4142e553b58bcc1cf0749061558d0a096db39224adbb5bb78beaa54b7a7b9d"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/create-global-cluster/source.md",
+        "sha256": "638cc3982313dc50bb6624828b09010e35ff8a5cf2024bcdea1d98d27f636846"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "739cfafd3c0df2d7b1efa8a072d01d3296c3d3daae260aa683dce4ee48cb5d77",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
+    "sha256": "765b9404ed7bcf8734d18b6f9563999d23917a05b9d9bbac8765a2752f6f2d65"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
+      "sha256": "765b9404ed7bcf8734d18b6f9563999d23917a05b9d9bbac8765a2752f6f2d65"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md",
+      "sha256": "cfe4d449acac48f09a136f1762217fa8a25f4d06559c54fac8f3fe73abc0564a"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSEU6azvnO"
+}

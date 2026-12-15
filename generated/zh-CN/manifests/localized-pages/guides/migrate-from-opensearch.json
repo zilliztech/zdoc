@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "migrate-from-opensearch",
+  "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-opensearch/.baseline.json",
+        "sha256": "80bbdc09f75ed5f26f57dec01d3ba355a28f0439415bde0c68846255f322a002"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-opensearch/page.yaml",
+        "sha256": "a84f08756bc2bba4f6f2c029b41deeeea6759e4836f629c5e6aac3632f1f5a7b"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-opensearch/source.md",
+        "sha256": "b9ac4624d855307b0f41928b4dd522c94b4574060f0620e4fff50e4936652c11"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "1323c866bf87646b782a84421f83fec38c889bfd0b41f3af059ae6774cfe731c",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch.md",
+    "sha256": "3586816c3f2bf2a6dc3e6b03ab87057dc138f35509cb9b676bf743d828b8474c"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch.md",
+      "sha256": "3586816c3f2bf2a6dc3e6b03ab87057dc138f35509cb9b676bf743d828b8474c"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSFa27Z6Ms"
+}

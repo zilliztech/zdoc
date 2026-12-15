@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "setup-console-ip-allowlist",
+  "page_url": "tutorials/management/ip-allowlists/setup-console-ip-allowlist",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/setup-console-ip-allowlist/.baseline.json",
+        "sha256": "18dfa0fefd5189177e57e5433b2bab7c20224f15916a89583be1a85e2956f71f"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/setup-console-ip-allowlist/page.yaml",
+        "sha256": "adcc7a5b64b710122cf1d39cd9d140c24c536e2d215b9c827e6ca120d83bc938"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/setup-console-ip-allowlist/source.md",
+        "sha256": "55f13095f9a3b2311d9b5931974f3262b617ac9f901f7672adeb138e55f38cfe"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "91d0c7a754df6d2f7205f5241c02f8474ad039ee2eaf616bbe6058dc2cb6a2f0",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
+    "sha256": "770b8766f8f85b61b4820c24613c1a39fa4969258e8b0ba94cfdf1dbf82d1fb7"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
+      "sha256": "770b8766f8f85b61b4820c24613c1a39fa4969258e8b0ba94cfdf1dbf82d1fb7"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
+      "sha256": "325cf79af92f00983ff989b0336e3a92f81c76336b6cbb92b500cf6418482daf"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSFqLMk6j9"
+}

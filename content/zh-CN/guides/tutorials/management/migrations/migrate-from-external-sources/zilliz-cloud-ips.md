@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 使用一组固定的 IP 地址从您的数据源中拉取数据，并将其发送到目标集群。为了确保 Zilliz Cloud 能够执行此操作，您需要在防火墙中将这些 IP 地址添加到安全列表中： | Cloud"
 type: origin
-token: J86AwNi3midzR9kqgbHcnX14ntc
-sidebar_position: 7
+token: zh-zilliz-cloud-ips
+sidebar_position: 65
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/zilliz-cloud-ips/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # Zilliz Cloud IP
 
@@ -45,4 +43,3 @@ Zilliz Cloud 使用一组固定的 IP 地址从您的数据源中拉取数据，
 ### 亚马逊云科技\{#amazon}
 
 <RegionIps provider="amazon-cn" />
-

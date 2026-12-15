@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "在 Zilliz Cloud 中，您可以创建集群用户并为他们分配集群角色，从而定义用户权限并实现数据安全。 | BYOC"
 type: origin
-token: UX6ew8AtoillJskKRthcZyqinZb
-sidebar_position: 2
+token: zh-cluster-users-sdk
+sidebar_position: 83
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/cluster-users-sdk/source.md"
 displayed_sidebar: default
 
 ---
@@ -217,7 +218,7 @@ curl --request POST \
     "userName": "user_1",
     "password": "P@ssw0rd",
     "description": "a new user in the developers team"
-}' 
+}'
 ```
 
 </TabItem>
@@ -831,4 +832,3 @@ curl --request POST \
 ```bash
 ['root']
 ```
-

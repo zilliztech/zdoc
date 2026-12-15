@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 提供基于 Milvus 的完全托管的向量数据库解决方案，适合希望使用 Milvus 向量数据库但不想自己管理基础设施的用户。本文介绍如何通过备份文件从 Milvus 进行数据迁移。 | BYOC"
 type: origin
-token: YBlmwO9ajiU4tYklnjmc6fJPn8e
-sidebar_position: 2
+token: zh-via-backup-files
+sidebar_position: 56
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/via-backup-files/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 通过备份文件从 Milvus 迁移至 Zilliz Cloud
@@ -76,7 +74,7 @@ Zilliz Cloud 支持从 Milvus 2.x 和更高版本迁移数据。要从 Milvus 2.
       address: localhost
       port: 19530
       ...
-      
+
     # Related configuration of minio, which is responsible for data persistence for Milvus.
     minio:
       # Milvus storage configs, make them the same with milvus config
@@ -93,7 +91,7 @@ Zilliz Cloud 支持从 Milvus 2.x 和更高版本迁移数据。要从 Milvus 2.
     <Admonition type="info" title="说明">
 
     如果 Milvus 实例是通过 Docker Compose 安装，`minio.bucketName` 默认为 `a-bucket`， `rootPath` 默认为 `files`。
-    
+
     如果 Milvus 实例是通过 Kubernetes 安装，`minio.bucketName` 默认为 `milvus-bucket`， `rootPath` 默认为 `file`。
 
     </Admonition>
@@ -114,7 +112,7 @@ Zilliz Cloud 支持从 Milvus 2.x 和更高版本迁移数据。要从 Milvus 2.
 
     - 如果您将 `minio.address` 和 `minio.port` 设置为 OSS 存储，则您的备份文件已在 OSS 存储中。
 
-    - 如果您将 `minio.address` 和 `minio.port` 设置为 MinIO 存储，则可以通过 MinIO 控制台或 mc 客户端下载备份文件。 
+    - 如果您将 `minio.address` 和 `minio.port` 设置为 MinIO 存储，则可以通过 MinIO 控制台或 mc 客户端下载备份文件。
 
         - 如果从 [MinIO 控制台](https://min.io/docs/minio/kubernetes/upstream/administration/minio-console.html)下载，请先登录 MinIO 控制台，找到 `minio.address` 中指定的存储桶，选择存储桶中的文件，然后开始下载。
 
@@ -123,10 +121,10 @@ Zilliz Cloud 支持从 Milvus 2.x 和更高版本迁移数据。要从 Milvus 2.
         ```bash
         # 配置 Minio 主机
         mc alias set my_minio https://<minio_endpoint> <accessKey> <secretKey>
-        
+
         # 查询当前桶列表
         mc ls my_minio
-        
+
         # 从桶中下载文件
         mc cp --recursive my_minio/<your-bucket-path> <local_dir_path>
         ```
@@ -144,7 +142,7 @@ Zilliz Cloud 支持从 Milvus 2.x 和更高版本迁移数据。要从 Milvus 2.
 
 <Supademo id="cme9nfjc94bofh3py7kldqzx9" title="Zilliz Cloud - 通过备份文件从 Milvus 迁移" />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **数据迁移**。
 
@@ -232,5 +230,3 @@ Zilliz Cloud 支持从 Milvus 2.x 和更高版本迁移数据。要从 Milvus 2.
          <td><p>s3://&lt;bucket_name&gt;/&lt;folder_name&gt;/</p></td>
        </tr>
     </table>
-
-    

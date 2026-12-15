@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "单点登录（SSO）允许您通过使用单一登录凭证便捷地访问 Zilliz Cloud 控制台，而无需注册单独的 Zilliz Cloud 账户。SSO 功能可以简化用户访问，并通过集中身份验证来加强安全性。Zilliz Cloud 的 SSO 功能在组织层面运作，支持 SAML 2.0](https//en.wikipedia.org/wiki/SAML2.0) 协议。通过与 [Okta 集成，您可以使用 Okta 凭据登录并访问 Zilliz Cloud。 | Cloud"
 type: origin
-token: BRygwmdMOiyW0Ckd439cJwR6nHf
-sidebar_position: 5
+token: zh-single-sign-on-with-okta
+sidebar_position: 84
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/single-sign-on-with-okta/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 使用 Okta 配置 SSO
@@ -54,7 +53,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. 在弹出的 **设置 SSO** 对话框中，复制 **Zilliz Cloud Redirect URL**。该 URL 将在 Okta 控制台配置 IdP 时用到。
 
-</Procedures> 
+</Procedures>
 
 保留此页面，[接下来](./single-sign-on-with-okta#step-2-create-an-integration-in-the-okta-console)在 Okta 控制台进行配置。
 
@@ -147,4 +146,3 @@ SSO 配置完成后，可参考以下步骤验证是否生效：
 1. 打开新的浏览器窗口访问 SSO 登录 URL，您将被重定向到 Okta 登录页面。
 
 1. 通过已分配应用的用户凭证登录 Okta。如果 SSO 配置成功，您将被重定向至 Zilliz Cloud 控制台。
-

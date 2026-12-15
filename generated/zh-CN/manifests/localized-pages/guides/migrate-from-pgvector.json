@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "migrate-from-pgvector",
+  "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-pgvector/.baseline.json",
+        "sha256": "2129e43fdcdbc490b01229b5fc6592251772eec550fccc1ef47a9efc04500ed4"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-pgvector/page.yaml",
+        "sha256": "711878d283f84dbee541c42cd08a102373fe7de9f799aa873e01a2fbbd3ccd05"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-pgvector/source.md",
+        "sha256": "28455818aa2d1ac895260187a47871d5ade61a16f9f70b18ebf37e50d83b53b1"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "09816dcc142060c5449012d52259e2bbf84fce5a1b54efefe50d22f860197401",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector.md",
+    "sha256": "3001f2953988402f557a476556486dd194f64dc9f2f18896064ecf2e406c761a"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector.md",
+      "sha256": "3001f2953988402f557a476556486dd194f64dc9f2f18896064ecf2e406c761a"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSF8QSYLuv"
+}

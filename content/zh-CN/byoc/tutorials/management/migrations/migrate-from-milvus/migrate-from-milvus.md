@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Milvus 是一个开源向量数据库，以高性能和易用性著称，广泛应用于管理大规模的向量数据。 | BYOC"
 type: origin
-token: Eao0wFMCxiFiiikrZgScLW3LnZe
-sidebar_position: 1
+token: zh-migrate-from-milvus
+sidebar_position: 54
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/migrate-from-milvus/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
+import DocCardList from '@theme/DocCardList';
 
 # 从 Milvus 迁移至 Zilliz Cloud
 
@@ -27,7 +27,5 @@ Zilliz Cloud 通过提供托管的 Milvus 服务，简化了部署和维护的�
 Zilliz Cloud 提供以下方式来迁移您在 Milvus 中的数据：
 
 
-
-import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

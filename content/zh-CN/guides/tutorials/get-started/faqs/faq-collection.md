@@ -45,13 +45,13 @@ displayed_sidebar: default
 | Serverless 版集群 | 100 | 在 Serverless 版集群中，最多可创建 100 个 Collection。 |
 | Dedicated 版集群 | 每 CU：&lt;= 64<br/>每集群：&lt;= 4096 | 在 Dedicated 版集群中，每个计算单元（CU）可创建最多 64 个 Collection，并且集群中的 Collection 总数不能超过 4096。 |
 
-更多详情，请参加[使用限制](./limits#collections)。
+更多详情，请参加[使用限制](./limits)。
 
 如达到集群可创建 Collection 数量上限，请尝试以下方法：
 
 1. 为集群[扩容](./manage-cluster)。
 
-1. [删除](./manage-cluster#drop-cluster)未使用的 Collection。
+1. [删除](./manage-cluster)未使用的 Collection。
 
 1. [使用 Partition Key](./use-partition-key) 创建 Partition。
 

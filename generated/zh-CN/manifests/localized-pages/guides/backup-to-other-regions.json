@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "backup-to-other-regions",
+  "page_url": "tutorials/management/backup-and-restore/backup-to-other-regions",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/backup-to-other-regions/.baseline.json",
+        "sha256": "dcd8273af87022ac447cc8c49ac65440a563d1eaa9b4617f50e1d06b69891f40"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/backup-to-other-regions/page.yaml",
+        "sha256": "99222eba5e76cee03f77ea8b57a47897f7264484f2c2912167179df1b526fed1"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/backup-to-other-regions/source.md",
+        "sha256": "bae32c6e154a7473efb521cbcbfa7758a7703e95a276ea757a9143d3e566a4d8"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "2dd719e8c1b000f9e61d80790233eb56805e19deca1a7bebc7964e0a5a11e1b2",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md",
+    "sha256": "5336da7e7b9766d0b777155cf2634313b158b2c739db854fa94c5141eee1c65b"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md",
+      "sha256": "5336da7e7b9766d0b777155cf2634313b158b2c739db854fa94c5141eee1c65b"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSF3LAn2VM"
+}

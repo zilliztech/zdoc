@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "connect-to-clusters",
+  "page_url": "tutorials/management/clusters/dedicated-cluster/connect-to-clusters",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/connect-to-clusters/.baseline.json",
+        "sha256": "c41422a70c641b728cc51c05b7feb74b19961928f6d0f71913c0f95c8f425b4e"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/connect-to-clusters/page.yaml",
+        "sha256": "4d156d37bd4c1c3e5a7e9292df98b8ce28a18d93fe9a7e22a092cc072cccd58a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/connect-to-clusters/source.md",
+        "sha256": "3ab15dab5f56bfd36993a8b133ecf55cfa647069e1ebf663760e78e625c06a2d"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "34861c4e8f8eacfbd05796d3b9843196c1bb35c45d7a85cc17a22eb5803ffaeb",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
+    "sha256": "a0cc9932d06b179edc8290c579aef8ac600014198d7bfb37aeea2f9d39b7abd4"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
+      "sha256": "a0cc9932d06b179edc8290c579aef8ac600014198d7bfb37aeea2f9d39b7abd4"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
+      "sha256": "92d49d5c2a6c6f6c439186d978cc977943a5346bf0dcb93fbc7d43fac4800182"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSEYFAQLrf"
+}

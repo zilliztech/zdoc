@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "migrate-from-elasticsearch",
+  "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-elasticsearch/.baseline.json",
+        "sha256": "5db86b7d6bca0ee24fb9da39ef3765aa0ab87168def41f798a34582273250721"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-elasticsearch/page.yaml",
+        "sha256": "3f7e0668a7cc9328f58b6854b7f27c1d2b7dacf769e36831ef088d5f6d95e38c"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-elasticsearch/source.md",
+        "sha256": "e9fc2f8c1e1780a4f4a5c2a2ff00f65da8a18bc806a49f0eee2f81238622f4eb"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "7b69a4026e6d09c413af002fd08785b43b63392be755f9fbca799af2993fbac4",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch.md",
+    "sha256": "ce70b0aca03d29eec18fe72e8f08074672bd97b9da6e42db05529f14f1e422d8"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch.md",
+      "sha256": "ce70b0aca03d29eec18fe72e8f08074672bd97b9da6e42db05529f14f1e422d8"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSF8fEoliT"
+}

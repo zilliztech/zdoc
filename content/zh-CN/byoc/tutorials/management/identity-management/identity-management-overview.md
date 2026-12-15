@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 使用身份来表示访问其资源的人员和应用程序。身份管理控制这些身份如何被创建、邀请、同步、移除或认证。访问控制概览则决定每个身份可以访问哪些资源以及执行哪些操作。 | BYOC"
 type: origin
-token: S5oBwPIf6iNkSrkEyHYcvpJonSb
-sidebar_position: 1
+token: zh-identity-management-overview
+sidebar_position: 78
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/identity-management-overview/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 身份管理概览
 
@@ -65,4 +63,3 @@ Zilliz Cloud 中的访问控制模型围绕两个概念构建：**主体**和**�
 您可以在组织级别或项目级别创建服务账号。组织级服务账号可以被授予对指定项目的访问权限；项目级服务账号仅限于创建它的项目。
 
 有关操作说明，请参阅[管理服务账号](./manage-service-accounts)和 [API 密钥](./manage-api-keys)。
-

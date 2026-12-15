@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "自动扩缩容会在您配置的最小值和最大值范围内，自动调整 Dedicated Serving 集群。它有助于在工作负载峰值期间保护查询性能，并在流量下降时减少资源使用。 | Cloud"
 type: origin
-token: CZ2KwDHqki8aPok1p0EcJnlWnKW
-sidebar_position: 3
+token: zh-auto-scaling
+sidebar_position: 17
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/auto-scaling/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 自动扩缩容
@@ -228,4 +226,3 @@ curl --request POST \
 - Query CU × Replica 存在上限。详情请参阅 Zilliz Cloud Limits。
 
 - 缩容只有在当前数据量以及当前 Collection 和 Partition 数量都能适配目标规格时才会成功。
-

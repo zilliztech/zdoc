@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 提供多种部署方式和计费方式的集群，方便您根据需求灵活选择合适的集群。 | BYOC"
 type: origin
-token: M3fWwcqJpimd7YkaoLucY7eBnne
-sidebar_position: 1
+token: zh-create-cluster
+sidebar_position: 9
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-cluster/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 创建集群
 
@@ -88,4 +86,3 @@ Zilliz Cloud 针对 Dedicated 集群提供按量计费和包年包月两种计�
      <td><p>无需进行续订与退订管理</p></td>
    </tr>
 </table>
-

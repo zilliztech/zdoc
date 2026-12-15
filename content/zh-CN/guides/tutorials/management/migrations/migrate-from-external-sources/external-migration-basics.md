@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "外部迁移功能简化了将向量数据库和搜索系统迁移至 Zilliz Cloud 的过程。无论您是从 Qdrant 等向量数据库迁移，还是从 Elasticsearch、OpenSearch 等支持向量的搜索引擎迁移，Zilliz Cloud 均提供迁移工具，在确保数据完整性的同时最大限度降低迁移复杂度。 | Cloud"
 type: origin
-token: FD9uwJwjgi8ub4kit1EcXyEQnqs
-sidebar_position: 1
+token: zh-external-migration-basics
+sidebar_position: 59
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/external-migration-basics/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 外部迁移概述
@@ -210,7 +208,7 @@ Zilliz Cloud 支持从主流向量数据库和搜索平台迁移：
 
 <Supademo id="cmhmtjeff0dexdqxa2qqkdsds" title="Zilliz Cloud - 设置 Full Text Search" />
 
-<Procedures>  
+<Procedures>
 
 1. 完成源连接配置及迁移源和目标的选择后，进入 **检查字段映射** 页面。
 
@@ -239,4 +237,3 @@ Zilliz Cloud 支持从主流向量数据库和搜索平台迁移：
 - [从腾讯云向量数据库迁移至 Zilliz Cloud](./migrate-from-tencent-cloud)
 
 - [从 OpenSearch 迁移至 Zilliz Cloud](./migrate-from-opensearch)
-

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "access-log-reference",
+  "page_url": "tutorials/management/access-logs/access-log-reference",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/access-log-reference/.baseline.json",
+        "sha256": "2ed066c02a6ac06ee5541b7b98ec716067e71222474584676d245bffb57af33a"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/access-log-reference/page.yaml",
+        "sha256": "b90f671fdeb7bfffe8dd902ae0bf4d105c22bd2ab4face9aad03f1d1d69cbe77"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/access-log-reference/source.md",
+        "sha256": "e6e545c8e07b53aca72df9ea656a6cf8a62ec8f2482db64e9af0c5b6d2657660"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "0e4c81982d5c0689afd30ed3fac9b2a68bb4f8e78b91c6d889ff6dab5efe817b",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/access-logs/access-log-reference.md",
+    "sha256": "3780cae7d106e36e931ba54fdad15675b6083237fe578d4e05131d497c1190c4"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/access-logs/access-log-reference.md",
+      "sha256": "3780cae7d106e36e931ba54fdad15675b6083237fe578d4e05131d497c1190c4"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/access-logs/access-log-reference.md",
+      "sha256": "1eafc4dbb917277266846bae9f2fc3996eca6f396462b565acebbfe7cefd6027"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSFwlODeEy"
+}

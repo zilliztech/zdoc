@@ -9,17 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "通过访问日志，您可以了解应用如何搜索和查询数据。本文介绍如何为阿里云集群选择要记录的操作和字段，将访问日志转发到阿里云对象存储（OSS），并确认日志已送达。 | Cloud"
 type: origin
-token: HW7Cw39BNiCpWakZVaZcdKbMn2f
-sidebar_position: 2
+token: zh-configure-access-logs
+sidebar_position: 100
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/configure-access-logs/source.md"
 displayed_sidebar: default
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 配置访问日志
@@ -90,4 +87,3 @@ import Procedures from '@site/src/components/Procedures';
     - 请求是否发生在启用转发之后，且属于已勾选的**操作类型**。采样率较低时，可以执行多次请求后再检查。
 
     - 存储集成是否具有写入目标存储桶的权限，以及您查看的目录是否与配置的一致。
-

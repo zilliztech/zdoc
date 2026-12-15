@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "scale-global-cluster",
+  "page_url": "tutorials/management/clusters/global-cluster/scale-global-cluster",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/scale-global-cluster/.baseline.json",
+        "sha256": "d705613bdb74d6c917f363c7e3253874822789d3b4d1208eb93ace7104503aa1"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/scale-global-cluster/page.yaml",
+        "sha256": "1364c22665a7ff42433d086db8ab64629454754cca0abd73c27146e41da01edd"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/scale-global-cluster/source.md",
+        "sha256": "afd86ae2d5fee6d2db4ef4322abbd1aa459c6a8976d8b9bce3eabeef52740efe"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "b2986547ac44ee3857cee8ec213fa77004655c569c7efbc55c610beaac9278b6",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
+    "sha256": "f672c23b104fbf54a62bd7df879fe3e57e7120cfbad87818807f7326a39c7988"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
+      "sha256": "f672c23b104fbf54a62bd7df879fe3e57e7120cfbad87818807f7326a39c7988"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
+      "sha256": "515e9adaa77789af88be9e13684bceb43002422a8dc5633fd4b674cb21ff8542"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSEW2tTeeV"
+}

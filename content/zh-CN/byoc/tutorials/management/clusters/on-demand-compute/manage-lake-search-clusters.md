@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本指南介绍如何管理湖检索型。 | BYOC"
 type: origin
-token: ETznwYhvpitgrtk4Y7dcLSv0nLc
-sidebar_position: 3
+token: zh-manage-lake-search-clusters
+sidebar_position: 25
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-lake-search-clusters/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理湖检索型集群
@@ -33,7 +32,7 @@ import Procedures from '@site/src/components/Procedures';
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
          --url "{BASE_URL}/v2/clusters/onDemandClusters?projectId={PROJECT_ID}&regionId=ali-cn-hangzhou" \
          --header "Authorization: Bearer ${TOKEN}" \
@@ -85,7 +84,7 @@ import Procedures from '@site/src/components/Procedures';
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request GET \
          --url "${BASE_URL}/v2/clusters/onDemandClusters/in07-7d6ac8697204a6a" \
          --header "Authorization: Bearer ${TOKEN}" \
@@ -136,7 +135,7 @@ import Procedures from '@site/src/components/Procedures';
     ```bash
     export TOKEN="YOUR_API_KEY"
     export CLUSTER_ID="inxx-xxxxxxxxxxxxxxx"
-    
+
     curl --request PATCH \
          --url "https://${BASE_URL}/v2/clusters/onDemandClusters/in07-7d6ac8697204a6a" \
          --header "Authorization: Bearer ${API_KEY}" \
@@ -168,7 +167,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ![SedPwGq1Zh6eQsbqLeucm0kvnBd](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/SedPwGq1Zh6eQsbqLeucm0kvnBd.png)
 
-    <Procedures>  
+    <Procedures>
 
     1. 进入目标项目，在左侧导航栏中选择 **按量计算** → **集群**。
 
@@ -443,7 +442,7 @@ curl --request PATCH \
     ```bash
     export BASE_URL="https://api.cloud.zilliz.com.cn"
     export TOKEN="YOUR_API_KEY"
-    
+
     curl --request DELETE \
          --url "${BASE_URL}/v2/clusters/onDemandClusters/in07-7d6ac8697204a6a" \
          --header "Authorization: Bearer ${TOKEN}" \
@@ -479,4 +478,3 @@ curl --request PATCH \
     1. 点击**删除**。
 
     </Procedures>
-

@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文介绍如了集群的生命周期，以便您能够充分利用 Zilliz Cloud 控制台来管理集群。 | BYOC"
 type: origin
-token: IRirwe30tilo1qkJlR7ca2MUnvn
-sidebar_position: 5
+token: zh-manage-cluster
+sidebar_position: 13
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/manage-cluster/source.md"
 displayed_sidebar: default
 
 ---
@@ -18,9 +19,7 @@ displayed_sidebar: default
 import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 管理集群
@@ -104,7 +103,7 @@ curl --request POST \
 #         "clusterId": "inxx-xxxxxxxxxxxxxxx",
 #         "prompt": "Successfully Submitted. The cluster will not incur any computing costs when suspended. You will only be billed for the storage costs during this time."
 #     }
-# }     
+# }
 ```
 
 以下为参数说明：
@@ -180,7 +179,7 @@ curl --request POST \
 #         "clusterId": "inxx-xxxxxxxxxxxxxxx",
 #         "prompt": "successfully Submitted. Cluster is being resumed, which is expected to takes several minutes. You can access data about the creation progress and status of your cluster by DescribeCluster API. Once the cluster status is RUNNING, you may access your vector database using the SDK."
 #     }
-# }     
+# }
 ```
 
 以下为参数说明：
@@ -209,7 +208,7 @@ curl --request POST \
 
 <Supademo id="cm9us4mn102n1wbbinzd427jg" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标集群的详情页面，点击 **操作**。
 
@@ -242,7 +241,7 @@ curl --request POST \
 #         "clusterId": "inxx-xxxxxxxxxxxxxxx",
 #         "prompt": "The cluster has been deleted. If you consider this action to be an error, you have the option to restore the deleted cluster from the recycle bin within a 30-day period. Kindly note, this recovery feature does not apply to free clusters."
 #     }
-# }     
+# }
 ```
 
 以下为参数说明：
@@ -256,4 +255,3 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
-

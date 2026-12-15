@@ -54,7 +54,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 更多增强\{#enhancements}
 
-        - **在迁移过程中开启 Full-Text Search**：现在您可以在从包括 Milvus 在内的各类流行的向量数据库向 Zilliz Cloud 迁移过程中开启并配置 Milvus 提供的基于 BM25 算法的 Full-Text Search 功能。更多内容，可参考[通过 Endpoint 从 Milvus 迁移至 Zilliz Cloud](./via-endpoint#getting-started) 和 [外部迁移概述](./external-migration-basics#configure-full-text-search)。
+        - **在迁移过程中开启 Full-Text Search**：现在您可以在从包括 Milvus 在内的各类流行的向量数据库向 Zilliz Cloud 迁移过程中开启并配置 Milvus 提供的基于 BM25 算法的 Full-Text Search 功能。更多内容，可参考[通过 Endpoint 从 Milvus 迁移至 Zilliz Cloud](./via-endpoint) 和 [外部迁移概述](./external-migration-basics)。
 
         - **为告警设置间隔时间**：您可以定制告警通知的发送间隔来抵制重复告警的接收，避免告警信息产生打扰。当前，新告警发送间隔时间默认为 1 小时。更多内容，可以阅读[管理项目告警](./manage-project-alerts)。
 

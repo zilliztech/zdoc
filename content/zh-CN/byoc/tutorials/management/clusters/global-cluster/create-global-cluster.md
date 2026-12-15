@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本指南介绍如何创建全球集群。 | BYOC"
 type: origin
-token: SgDzwGKoHiV6flk3OJ9cGFaZnuf
-sidebar_position: 2
+token: zh-create-global-cluster
+sidebar_position: 32
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/create-global-cluster/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 创建全球集群
@@ -98,7 +97,7 @@ import Procedures from '@site/src/components/Procedures';
 
     ```bash
     export API_KEY="YOUR_API_KEY"
-    
+
     curl --request POST \
       --url "https://api.cloud.zilliz.com.cn/v2/globalClusters/create" \
       --header "Authorization: Bearer ${API_KEY}" \

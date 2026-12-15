@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "全球集群的扩缩容方式与普通 Dedicated 集群不同。部分资源设置由主集群统一控制，其余则由各集群独立配置。 | Cloud"
 type: origin
-token: ER5PwvwjIiBcG4kughjcE1GLnjh
-sidebar_position: 5
+token: zh-scale-global-cluster
+sidebar_position: 35
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/scale-global-cluster/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 全球集群扩缩容
 
@@ -83,7 +83,7 @@ Replica 扩缩容由各集群独立控制。全球集群中的每个集群（包
 
 - [修改集群副本数量](/reference/restful/modify-cluster-replica-v2)（通过 RESTful API）
 
-### 注意事项\{#considerations}
+### 注意事项\{#considerations-1}
 
 - [Replica 限制](./limits#replicas)与普通 Dedicated 集群相同：
 

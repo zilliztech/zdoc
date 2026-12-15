@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 全球集群允许您在同一云服务商上跨多个地域部署一个主集群和多个只读从集群。 | BYOC"
 type: origin
-token: LdpTwpzkFinz6lkW3Jpce7QQnJd
-sidebar_position: 1
+token: zh-global-cluster-explained
+sidebar_position: 31
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/global-cluster-explained/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 全球集群概览
 

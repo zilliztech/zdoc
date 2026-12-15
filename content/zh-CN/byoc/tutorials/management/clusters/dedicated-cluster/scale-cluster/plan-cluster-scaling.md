@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "扩缩容可以帮助您在数据量、Collection 数量、流量或可用性要求增长时，保持 Dedicated Serving 集群健康运行。在 Zilliz Cloud 中，通常会因为两类原因进行扩缩容： | BYOC"
 type: origin
-token: CGA8w8CE3iHjGJkkax9cISiwnTc
-sidebar_position: 1
+token: zh-plan-cluster-scaling
+sidebar_position: 15
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/plan-cluster-scaling/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 规划集群扩缩容
 
@@ -139,4 +139,3 @@ Zilliz Cloud 提供两个指标，帮助您判断应该扩缩容 Query CU 还是
 | 任务状态 | 扩缩容任务成功完成。 |
 | 集群状态 | 集群从 **Modifying** 恢复为 **Running**。 |
 | 计费或用量数据 | 任务完成后，计费切换到新配置。 |
-

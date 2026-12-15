@@ -38,13 +38,13 @@ displayed_sidebar: default
 
 集群可创建的 Collection 数量受集群的类型和 CU 数量影响。
 
-更多详情，请参加[使用限制](./limits#collections)。
+更多详情，请参加[使用限制](./limits)。
 
 如达到集群可创建 Collection 数量上限，请尝试以下方法：
 
 1. 为集群[扩容](./manage-cluster)。
 
-1. [删除](./manage-cluster#drop-cluster)未使用的 Collection。
+1. [删除](./manage-cluster)未使用的 Collection。
 
 1. [使用 Partition Key](./use-partition-key) 创建 Partition。
 

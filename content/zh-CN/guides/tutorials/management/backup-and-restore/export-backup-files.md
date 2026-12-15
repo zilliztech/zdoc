@@ -9,15 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "您可以通过 Zilliz Cloud 控制台将备份文件导出至对象存储。 | Cloud"
 type: origin
-token: WXBjwo4sgiCDX8kZvBwcJrJCnyg
-sidebar_position: 5
+token: zh-export-backup-files
+sidebar_position: 51
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/export-backup-files/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Procedures from '@site/src/components/Procedures';
 
 # 导出备份文件
@@ -130,4 +129,3 @@ curl --request POST \
 取消任务不会移除已上传至存储空间的数据。
 
 </Admonition>
-

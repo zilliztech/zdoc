@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "湖检索型用量明细可帮助你了解账单中包含的查询和索引计算用量。你可以将已有账单的用量明细下载为 CSV 文件，并结合账单查看。 | BYOC"
 type: origin
-token: BvC4wjoAgiYucCkCpyQcizrWnky
-sidebar_position: 7
+token: zh-understand-lake-search-usage
+sidebar_position: 29
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/understand-lake-search-usage/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 import Procedures from '@site/src/components/Procedures';
 

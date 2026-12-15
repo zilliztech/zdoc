@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "free-and-serverless-clusters",
+  "page_url": "tutorials/management/clusters/free-and-serverless-clusters",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/free-and-serverless-clusters/.baseline.json",
+        "sha256": "dc585d33176912e39a59e318bc718b0e0763bd1a25e48d0f4c81756a265b2fd3"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/free-and-serverless-clusters/page.yaml",
+        "sha256": "f3cabbb5d517ba98ad31a39023a14e0a3418fe7954b95850a363ae6c85cb9dc8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/free-and-serverless-clusters/source.md",
+        "sha256": "bbfbd3a9de82bf26a0a787b1b247e606785bf62e2f7a475abb7047d334e758d3"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "acaf81d5bd9baf4dab1b10a7e77d871865fcd9e6fd009d1a6cda19b63990b9a0",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/clusters/free-and-serverless-clusters.md",
+    "sha256": "e910da49e8322e48d8c8cf2501312e7478fe636238ff36764e64a19721308839"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/clusters/free-and-serverless-clusters.md",
+      "sha256": "e910da49e8322e48d8c8cf2501312e7478fe636238ff36764e64a19721308839"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/clusters/free-and-serverless-clusters.md",
+      "sha256": "1386b4c58e6c8184cafd9ed27a34b335a344b2404b9fb3fd1c3317f1ce5e5774"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "reczz28iVQsX67vC"
+}

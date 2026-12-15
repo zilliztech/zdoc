@@ -9,14 +9,14 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文介绍如何监控全球集群的状态、数据同步状态和性能。 | BYOC"
 type: origin
-token: SQ3fw6BdJioGuKk5J2XcY7RRnid
-sidebar_position: 6
+token: zh-monitor-global-cluster
+sidebar_position: 36
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/monitor-global-cluster/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
 
 # 监控全球集群
 
@@ -77,4 +77,3 @@ import Admonition from '@theme/Admonition';
 ## 集群指标与告警\{#cluster-metrics-and-alerts}
 
 全球集群中的每个集群（包括主集群和从集群）都暴露与普通 Dedicated 集群相同的指标。您可以在集群详情页查看这些指标、为这些指标创建告警，或将其导出到外部监控系统。详情请参见[指标与告警快速参考](./metrics-alerts-reference)。
-

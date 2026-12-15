@@ -100,4 +100,4 @@ displayed_sidebar: default
 
 ### 如何获取集群 URI？\{#how-to-obtain-a-cluster-uri}
 
-在 Zilliz Cloud 中，集群 URI 是指集群的 Endpoint，可用于连接集群。您可以通过 Zilliz Cloud Web 控制台获取集群 URI。详情请见[连接集群](./connect-to-clusters#connect-to-a-cluster)。
+在 Zilliz Cloud 中，集群 URI 是指集群的 Endpoint，可用于连接集群。您可以通过 Zilliz Cloud Web 控制台获取集群 URI。详情请见[连接集群](./connect-to-clusters)。

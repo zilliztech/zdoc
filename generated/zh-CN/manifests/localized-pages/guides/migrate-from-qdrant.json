@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "migrate-from-qdrant",
+  "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-qdrant/.baseline.json",
+        "sha256": "b0749d4cd9e3f13c3e3f2711b21d39885e4caa67881363595eb8c128ef6c3168"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-qdrant/page.yaml",
+        "sha256": "e8c1d144a58bd722dd5ca578b87a71d7a5e97c09d0161ccdce9e5117860152e8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/migrate-from-qdrant/source.md",
+        "sha256": "fe8f162bbb79f904553e270a081298dc7381365e9563e690526befa170e98d71"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "97cb54b98796740a48f0b4f0f4dc4255d7a40f4446137c69e2390ff7d63dbaba",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant.md",
+    "sha256": "458d079b555c8699ed3fafac32f58223cecfa31e04383bb2873963ccaaaad384"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant.md",
+      "sha256": "458d079b555c8699ed3fafac32f58223cecfa31e04383bb2873963ccaaaad384"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSF7Jidnfu"
+}

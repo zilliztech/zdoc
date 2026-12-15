@@ -9,14 +9,12 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文介绍湖检索型 Database 和集群的指标。你可以使用这些指标监控 Collection 活动、计算资源就绪情况、请求性能和资源活动。 | BYOC"
 type: origin
-token: GAnzwKQaliiKTMkTPCucTOqSnLf
-sidebar_position: 6
+token: zh-lake-search-metrics-reference
+sidebar_position: 28
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/lake-search-metrics-reference/source.md"
 displayed_sidebar: default
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # 湖检索指标参考
 

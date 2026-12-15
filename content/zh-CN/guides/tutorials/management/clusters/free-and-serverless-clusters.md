@@ -9,8 +9,9 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "本文介绍集群的基本生命周期：创建、连接和管理。 | Cloud"
 type: origin
-token: FDBdwGZooikBcekZgS8cOwmKnnc
-sidebar_position: 1
+token: zh-free-and-serverless-clusters
+sidebar_position: 7
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/free-and-serverless-clusters/source.md"
 displayed_sidebar: default
 
 ---

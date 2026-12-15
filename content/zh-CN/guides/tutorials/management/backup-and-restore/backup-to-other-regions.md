@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 的跨区域备份通过将备份复制到多个云地域来增强数据保护。它可防范区域性故障，并通过降低本地故障带来的风险，支持灾难恢复、业务连续性和高可用性。 | Cloud"
 type: origin
-token: DwklwhvhBi1xiQkdaxVcbIK0ned
-sidebar_position: 3
+token: zh-backup-to-other-regions
+sidebar_position: 49
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/backup-to-other-regions/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 跨地域备份
@@ -74,7 +72,7 @@ Zilliz Cloud 的跨区域备份通过将备份复制到多个云地域来增强�
 
 <Supademo id="cmgkgzjgk2e2ukrn9fmfc0zjb" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标集群的详情页面，切换至 **备份** 页签。
 

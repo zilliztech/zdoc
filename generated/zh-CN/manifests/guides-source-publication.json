@@ -1587,13 +1587,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-cluster.md",
-      "sha256": "517e9248abaeed8fdad791694b4012a39e2515c7f121bd52409cf5af1e5cb56b",
+      "sha256": "5bf2ecebdbce4e71a146d9a003e2775c36ad10c8fcedf93b2ddebeb309025820",
       "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
       "revisionId": "4855"
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-collection.md",
-      "sha256": "d9c212bdeb0d44355e26220913e2e73a7bf302c1f699b3804d0f0357e03a8d7f",
+      "sha256": "46a46efd10d704e0dd4ab599df05d2738075d169d83de55f172846414d74d1a7",
       "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
       "revisionId": "4855"
     },
@@ -1725,39 +1725,39 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-logs/access-log-overview.md",
-      "sha256": "992b11febba317db7fc14d23e7a1f6f8ca39d3a3b41a06d2bdac5560e2da42bc",
-      "docToken": "RZnCwYXGSisHlJkKanRcq6YTnbf",
-      "revisionId": "21"
+      "sha256": "f5223618263a96a810c46e61c9a69e7b5fc3b9fc0c5cc4cdf21608034e0c7e8f",
+      "docToken": "zh-access-log-overview",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-logs/access-log-reference.md",
-      "sha256": "17c5c40f2d1255d00ea65dfb08bb908cd6789e273d98ef8a854ff989dc45bc9e",
-      "docToken": "I8O0wAIuZiOxyAkZ8dMcwWmMnhb",
-      "revisionId": "5"
+      "sha256": "1eafc4dbb917277266846bae9f2fc3996eca6f396462b565acebbfe7cefd6027",
+      "docToken": "zh-access-log-reference",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-logs/configure-access-logs.md",
-      "sha256": "f25d0978f09173ff730d0e0b2346d794d1093458adb81ac1f6b34839a285e3ec",
-      "docToken": "HW7Cw39BNiCpWakZVaZcdKbMn2f",
-      "revisionId": "33"
+      "sha256": "0846f42138a0b99f2814937f7e3fde5a39c5c797127412c2c827d14639a2478f",
+      "docToken": "zh-configure-access-logs",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/auditing/audit-logs-ref.md",
-      "sha256": "9d4470cd9fba7e407740745aa0e1fdb7bd1b40b235f68f3a0f956bf2fa065732",
-      "docToken": "Ea4Qw9ev7iLaeQkwZYIcMl8znzd",
-      "revisionId": "3"
+      "sha256": "d3ba932b70c44a1c9c0d5806ae2ed1e0c30c84c89e18b7a8d2f6be11e9c5e225",
+      "docToken": "zh-audit-logs-ref",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/auditing/audit-logs.md",
-      "sha256": "53241741dfbca65a91dba8c35d7d3c4e72680c724c45e797c3e5c3a1a12d2395",
-      "docToken": "OUa5wlLGZiwQBTkaTRWcvSOtnce",
-      "revisionId": "17"
+      "sha256": "2416c9b5d75ba8f61c59b35593b6be020fc87046aed90227154ef3f62e89c497",
+      "docToken": "zh-audit-logs",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/auditing/view-activities.md",
-      "sha256": "57e5512fe6483e0604af97de9c1b9928d0b952799457d4f32d5e7cf56804a7ea",
-      "docToken": "DlpNwcmvpiO26VkLalmcNG2Cnbb",
-      "revisionId": "16"
+      "sha256": "ba712a639f2191e7df7618ca9b9ab6d0145d79a0b36051b4e65621d1fa28f1b9",
+      "docToken": "zh-view-activities",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/authentication/cluster-credentials.md",
@@ -1785,27 +1785,27 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "ae36e4db582616b22fbf916401c708356811392452b26be2ed0e781322925d60",
-      "docToken": "GFFswc3z1iQtjQkpmyScL00dnSx",
-      "revisionId": "853"
+      "sha256": "ea540daf628eefb95de47edfdc12d2c6f6a64d23fac54d3cee26c82fcd92c83d",
+      "docToken": "zh-create-backup",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/manage-backup-files.md",
-      "sha256": "54162314621bd048824fec8934a835db80d597b8bf1a799e05e8cbc6bb2ccec8",
-      "docToken": "BQjRwYOyZiDjwfkRav6cpFOTnoe",
-      "revisionId": "171"
+      "sha256": "5cf61c6e438def6b47b296af4b62f7854f40325068636690e886150aff4796ad",
+      "docToken": "zh-manage-backup-files",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "43ba9c7dfd25715fa7a2634870fcb9611a5eff495895f424568f710fe5fcb22f",
-      "docToken": "NtkswF6UEi3kB0k8XSEcOKkhnld",
-      "revisionId": "636"
+      "sha256": "9847acf3fa0b292f4b6697d5bfd387b77add511239950e8d2bdaec1a4b0234b9",
+      "docToken": "zh-restore-from-backup-files",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "76699600f34245f1cf2ee3b50af6e5e66eee6d6d9dfdb356fe8a49a3e3ec107c",
-      "docToken": "TXyTwrfxCiStfek4hc7c2nKwnJc",
-      "revisionId": "605"
+      "sha256": "7ed7887d847a6738766270f4b8b4df50fbb62020e9f162ef9fc2ed4d3ff93306",
+      "docToken": "zh-schedule-automatic-backups",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/manage-invoice.md",
@@ -1863,15 +1863,15 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "sha256": "bca41ff3ef2ebb8fe0fad134a08aa72c248a59afcbe80d009895dfe8c6dccfcf",
-      "docToken": "HU31wDHCCiN9qIknZ2fcLmconNh",
-      "revisionId": "421"
+      "sha256": "92d49d5c2a6c6f6c439186d978cc977943a5346bf0dcb93fbc7d43fac4800182",
+      "docToken": "zh-connect-to-clusters",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "c372894737a919b05221074c14dab0ae054e3984f040124197f8b0781a6746a5",
-      "docToken": "M3fWwcqJpimd7YkaoLucY7eBnne",
-      "revisionId": "265"
+      "sha256": "87409bbeb06916b4ecefc127b6e5e8c7d20f91378b80673cd90f14607b91c9a7",
+      "docToken": "zh-create-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
@@ -1881,123 +1881,123 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "d83fa7f0f599c71a9405d1386e01f75f30ff343041096d078639e330b420863f",
-      "docToken": "IRirwe30tilo1qkJlR7ca2MUnvn",
-      "revisionId": "3651"
+      "sha256": "afeed244b32b192f4ba7916a575dfb391aeb8b84f700960603f8a7d75e1881cb",
+      "docToken": "zh-manage-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "sha256": "2e839ae3d47909359515f902df3ef50a5ea235b61bb22dc35b82689eefda6874",
-      "docToken": "CZ2KwDHqki8aPok1p0EcJnlWnKW",
-      "revisionId": "129"
+      "sha256": "ebb8986899a85be7d893a7994d9093d6b1163785922262d9f234ddc3509caff7",
+      "docToken": "zh-auto-scaling",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md",
-      "sha256": "f2d0e83b5a2673c2b06659a5ddd6a7f1260776e2e099a3519688b04f90c050ba",
-      "docToken": "TzqKwQTo8iBmiYkVraHccZuCnie",
-      "revisionId": "23"
+      "sha256": "f6f41c7d3a05e46846a8a21373c1b9e6b8fede0194822f8e4d5b2e13cba56e4f",
+      "docToken": "zh-canary-upgrade",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md",
-      "sha256": "a0a84830cf955490d8c5eab75daceb08a6e1267c0b171a13ce502a3a176b34af",
-      "docToken": "Tzvkw65P7iBWjoktlQvcAE8Ynwk",
-      "revisionId": "36"
+      "sha256": "4acd7a8002fb09893d52e544d281c49a61f6c2b108b811ff7e7358ebdb081ec1",
+      "docToken": "zh-cron-expression",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-      "sha256": "4347f7d3992821b93c55984fd27d9da7da9f07b07e4f1ecc04dec6b0e2e9f29c",
-      "docToken": "I64FwCeMBi2DmokaO2McbxTQn9f",
-      "revisionId": "102"
+      "sha256": "35fb3865a476bf386d7979bf823dcfef23b5b5ddcefa84d42f0843de9b6a9753",
+      "docToken": "zh-manual-scaling",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
-      "sha256": "4e1b925f1ef159872e7e484980d6014af5c7b5281da07feda4d714525f2e82d7",
-      "docToken": "CGA8w8CE3iHjGJkkax9cISiwnTc",
-      "revisionId": "97"
+      "sha256": "3fdb3534fb664133307b95575417d1031d1bb18bb83f33f8f450e69bea55b006",
+      "docToken": "zh-plan-cluster-scaling",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
-      "sha256": "4a5988a133e7342324cdfbdf72b0b1bf054c7ee77fa904dc95a984f22500cf14",
-      "docToken": "Dm7dwQQvxib74AkgoITcfy5Wnfe",
-      "revisionId": "59"
+      "sha256": "18dd51fa8976680399e1dc21147a58aac026dd932f2232bd20db49acd72f2b26",
+      "docToken": "zh-scheduled-scaling",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/free-and-serverless-clusters.md",
-      "sha256": "d10ae9aa1827647fda5a8916fe9627a3e562ee2882989d37f27648c5d69141c9",
-      "docToken": "FDBdwGZooikBcekZgS8cOwmKnnc",
-      "revisionId": "73"
+      "sha256": "1386b4c58e6c8184cafd9ed27a34b335a344b2404b9fb3fd1c3317f1ce5e5774",
+      "docToken": "zh-free-and-serverless-clusters",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
-      "sha256": "ef96c55351b1a78a1423b5d872607eda5cf7b91d96e57d714d79aa934a43fe5c",
-      "docToken": "VfF8wgQEmixhpkkxEFDchYoinBv",
-      "revisionId": "300"
+      "sha256": "d0c9b1cd5a0da257247e39cad73b3998316bab9cca20a117300c788f11594978",
+      "docToken": "zh-connect-to-global-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "sha256": "1e49247d5127ef399141afaf06e008ea6ffc31362ee6e4185a65b8aa6354cb5b",
-      "docToken": "SgDzwGKoHiV6flk3OJ9cGFaZnuf",
-      "revisionId": "409"
+      "sha256": "cfe4d449acac48f09a136f1762217fa8a25f4d06559c54fac8f3fe73abc0564a",
+      "docToken": "zh-create-global-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "a1227c7b06d4a1a2ca31ef8d64c2e4e60b58cfdf0204b3e99c96f69b409c5bd7",
-      "docToken": "LdpTwpzkFinz6lkW3Jpce7QQnJd",
-      "revisionId": "488"
+      "sha256": "fd66f79ead74e6fc35d783fa0a665e478eb85cc1ab4c8a7d0ba91faec7eff95d",
+      "docToken": "zh-global-cluster-explained",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
-      "sha256": "20c18ca7acbff033c9b8463d58da2eda83b30f5a52f572a071a8d5648f2acc36",
-      "docToken": "NpmyweSc9icYKak5XFvcP8iAnXd",
-      "revisionId": "399"
+      "sha256": "09a9d104bec95f88b88e92e09b3804b98c1c6e8f5de27c31f2215d14c90ace10",
+      "docToken": "zh-manage-global-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/monitor-global-cluster.md",
-      "sha256": "af2294f5a943127b13b898d8a85522e5de172c2a76be60faa165d90d20915af4",
-      "docToken": "SQ3fw6BdJioGuKk5J2XcY7RRnid",
-      "revisionId": "177"
+      "sha256": "1e102c27f2e10d2d181765e340e8e9816a8ae24aab4c74976136395f0e197612",
+      "docToken": "zh-monitor-global-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-      "sha256": "b6978a194489abd24b05b5dbbeabe25e004e14f55e32488af3117206b035bbe5",
-      "docToken": "ER5PwvwjIiBcG4kughjcE1GLnjh",
-      "revisionId": "145"
+      "sha256": "515e9adaa77789af88be9e13684bceb43002422a8dc5633fd4b674cb21ff8542",
+      "docToken": "zh-scale-global-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "sha256": "c10de0832ddef185bd63e79814a59116b22ae22e17055897af2219af6c8dbdec",
-      "docToken": "GopSwoGT3iIQSOkD15tcWQ7Dn5e",
-      "revisionId": "348"
+      "sha256": "c5a69c17581465d10602ea6d7c6b9bbf2c0efcdac69fa577417b6a5b3ff76841",
+      "docToken": "zh-switchover-and-failover",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "sha256": "0140dddf495fe801edf3270605b612f9c3f928e6fe65babd1684c11ac9cfedf0",
-      "docToken": "MwLkwFEC3ioojzkBVygc5lGNnuh",
-      "revisionId": "80"
+      "sha256": "d54af304e59f4fe9757ce87e26a806a26d5baa3840b45520d1ffc426a07dd2b5",
+      "docToken": "zh-create-lake-search-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
-      "sha256": "05060dc3edcdde66903f5b422eb82824b50444fa2d2dfed19a39422edc878d56",
-      "docToken": "GAnzwKQaliiKTMkTPCucTOqSnLf",
-      "revisionId": "86"
+      "sha256": "71fa8dfe1dd3033f33b17c37af2907754fdbb61e8708efa625a667bc668247ab",
+      "docToken": "zh-lake-search-metrics-reference",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "sha256": "9b968b5975ff7746ffbe640e0ca74246c7893090a692f2ebb139e34d67e153e3",
-      "docToken": "ETznwYhvpitgrtk4Y7dcLSv0nLc",
-      "revisionId": "342"
+      "sha256": "23de90a770959f527eb5749c3a96912532d643ec44b190247878e1f139d7d2e3",
+      "docToken": "zh-manage-lake-search-clusters",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-      "sha256": "0664c2ef9eea1928840bc9fb6a8e5fa07c6f1360089c924ca83dab04a73937d7",
-      "docToken": "WqmOw62mJimYI9kgCOncrrM8nHD",
-      "revisionId": "109"
+      "sha256": "1543447fa5d0f5bd4b8ceb845bfbf67fe426ff3f7e52a4487e7f4e60fbdae4d6",
+      "docToken": "zh-monitor-lake-search-clusters",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-      "sha256": "f1eeea74434a2b7d2933aac64976d7b825345ba4e31cf4d88489ee2bb7d9a7ca",
-      "docToken": "BvC4wjoAgiYucCkCpyQcizrWnky",
-      "revisionId": "89"
+      "sha256": "0a624a8ab7b03ddd01d67f72b670179ab7c1fd5f51832701f18b7c7a9f711e4e",
+      "docToken": "zh-understand-lake-search-usage",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/cost-management/analyze-cost.md",
@@ -2007,27 +2007,27 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/identity-management-overview.md",
-      "sha256": "e573700889b604c8f3ea284f49663bb43b0f8446d726b5a563659b7d976a292f",
-      "docToken": "S5oBwPIf6iNkSrkEyHYcvpJonSb",
-      "revisionId": "146"
+      "sha256": "275d1bfdc4cbe770b006cf465da111916a9606e9f96691bcef6ca2fdac981774",
+      "docToken": "zh-identity-management-overview",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
-      "sha256": "e9f1d12bc7b187a50a2409ef85ebc7e4db9021299965e3072c2da686a1eb1eed",
-      "docToken": "UX6ew8AtoillJskKRthcZyqinZb",
-      "revisionId": "73"
+      "sha256": "b0704a5f7d5beb4bbccbfb7574253cee79c2f32aff607317380984d5c4e8d6b2",
+      "docToken": "zh-cluster-users-sdk",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "sha256": "f159563d28d9055fd5c4fc6791257615f5901cd9ad5683f8d061efd1fb10b89c",
-      "docToken": "KKSvwII0Ni7CQ7khuiBcU1gYnQc",
-      "revisionId": "182"
+      "sha256": "76a3c4e56c33a9ee5c7a8f6522dc15ca086ecab525af60678d1913f4dbff2775",
+      "docToken": "zh-cluster-users",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/manage-platform-users.md",
-      "sha256": "e690dc4a0e90fbd951358ef62dc25c41af3b699a7c9aeb666b5e2ee257c29af2",
-      "docToken": "MFCMwKsYVi5VLUkag4HcC0yGnZd",
-      "revisionId": "177"
+      "sha256": "4a3a88d6c29487a92839e60cf7d6dec51d231a8b5a20c7fbd83060ffe2023fc1",
+      "docToken": "zh-manage-platform-users",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/manage-service-accounts.md",
@@ -2037,27 +2037,27 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/single-sign-on-with-okta.md",
-      "sha256": "44b3492568ed9a3825f05fd932c1d7d5dba50301f265b2fb62641564f3913854",
-      "docToken": "BRygwmdMOiyW0Ckd439cJwR6nHf",
-      "revisionId": "442"
+      "sha256": "ec4bfef059b8fcb4bf6d243beb5d13a0b902c399ce0fb90a07ce9054d374100d",
+      "docToken": "zh-single-sign-on-with-okta",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-      "sha256": "e8e5b150bc2248c33caf4bd962f2260c9b7f19eb05ada13238d34debd31ee1a3",
-      "docToken": "LgvSwz0qxiSMbik6BlbcSiTpn6g",
-      "revisionId": "429"
+      "sha256": "325cf79af92f00983ff989b0336e3a92f81c76336b6cbb92b500cf6418482daf",
+      "docToken": "zh-setup-console-ip-allowlist",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/limits/api-comparison.md",
-      "sha256": "3eab12804caedc9b45ee664b4104ce07af41648f3864cf02e5182b9fb374846e",
-      "docToken": "KOD2wN5jDimhSOk1GshcUbn2nJe",
-      "revisionId": "189"
+      "sha256": "8b18a8af4c579667864123723e7a20fb1d38a43a5af61538a8f78a88407cfd02",
+      "docToken": "zh-api-comparison",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/limits/limits.md",
-      "sha256": "6f497e9204e80584920940fffb0bb4b1accd8c0997fe5fab29aa27aac3c38116",
-      "docToken": "A8UFwSbMniMl6IkpJkNc4HsHnLc",
-      "revisionId": "3920"
+      "sha256": "ef2e054d29e1fdacf5ed4f5aaebd83bb6d1bf2f6a1303da5b67868ab6315e6c1",
+      "docToken": "zh-limits",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/metrics-alerts/integrate-with-https-endpoint.md",
@@ -2103,27 +2103,27 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
-      "sha256": "ca46eb8900cd13a1024720c5d693e957ee3a792d269f616f6c7a29c3f8160eb8",
-      "docToken": "NzDwwYOwhiRi22kutJ2c65tVngg",
-      "revisionId": "61"
+      "sha256": "96177060135ecfca81ebe4ebbf1a9520d3aac651610328c3a348db7b40e80443",
+      "docToken": "zh-migrate-between-clusters",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
-      "sha256": "96ce5672a8aa0600126b421c6b60d2c01c90f9e22f79ce9a3b4d5dc0fc69d914",
-      "docToken": "N6tlwTPPvi0FXvkj4fccCgtTnOg",
-      "revisionId": "1460"
+      "sha256": "901d0ec32720476acaeb5d72f8aa3c709c7de6e5d41cf1d53df71ecf8e68d52f",
+      "docToken": "zh-offline-migration",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md",
-      "sha256": "c6fd1fad7de3be5c218c46d264cced7d79c54ac350289cf0b4faf2429c213435",
-      "docToken": "Eao0wFMCxiFiiikrZgScLW3LnZe",
-      "revisionId": "143"
+      "sha256": "501cf5153ea5d2d647f61d3b25146a00a161dec0e51fdc203ddc04bb26ce7323",
+      "docToken": "zh-migrate-from-milvus",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md",
-      "sha256": "460e3c88215e2b0bf6e2592fff21b4d64ba02f56256b6b8d34320aa38ff6b278",
-      "docToken": "YBlmwO9ajiU4tYklnjmc6fJPn8e",
-      "revisionId": "425"
+      "sha256": "3e1173e6ee30ec2190313779226d18fc11a0e2a673cc509e232a9bd5e838e1ed",
+      "docToken": "zh-via-backup-files",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/organizations/organization-settings.md",
@@ -2151,15 +2151,15 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/slow-logs/configure-slow-logs.md",
-      "sha256": "dad5900f56ac2550467ae644fd4d852f951fcc39ccc948e27c3551f3e7658875",
-      "docToken": "GyubwgBBgiLBWDkTD87cwIspnJe",
-      "revisionId": "35"
+      "sha256": "9b03067993d0439a226a64ca995028dd658cdfcdfdb09b6de453d8d87b27cf65",
+      "docToken": "zh-configure-slow-logs",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/slow-logs/slow-log-reference.md",
-      "sha256": "b289dbfb4865da7def3a9bab5ba2bf25097bf010c1a8808fc0bb3d2cca3c30b8",
-      "docToken": "KedTw5GSIit9AIkIbUccFNOVn0d",
-      "revisionId": "4"
+      "sha256": "8a569cd4f2d2c21387341ed0478d077d7552dc9350e24a437ff0ad13210cdee1",
+      "docToken": "zh-slow-log-reference",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/product-architecture/best-practices/environment-isolation.md",
@@ -3351,13 +3351,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-cluster.md",
-      "sha256": "6d506e1096a46280bff4ba8fa8f839f9ae7f7d9d7b9514eac82b3d2a74677a18",
+      "sha256": "53777d07d935b7f8e26ef35cee32c93f6b6dae211dc8d3a17a879bfa114055be",
       "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
       "revisionId": "4855"
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-collection.md",
-      "sha256": "21cd0a2bf13971622bee629142db0bacc92da4e7bc535361273919b25527c54a",
+      "sha256": "e96749fbfbad340032c2b6116eac080dc3e8d5902513826c550da4d9f82fa686",
       "docToken": "YVAzwqHdti7uHSkZL6icsY7hnpe",
       "revisionId": "4855"
     },
@@ -3453,7 +3453,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/changelogs.md",
-      "sha256": "dda94a614d18c6e912fce01c8ce1e225490a0f90380c4a0fa8269016b8b98f0c",
+      "sha256": "29d835d589c8c69e61c8052c3bcce33389a7343253369f9bd8aefdf385a01d4c",
       "docToken": "JziCwn071iCV1tkX4NZcwGSDnmc",
       "revisionId": "2262"
     },
@@ -3513,7 +3513,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2180.md",
-      "sha256": "7c2bd7890910e74af1ba12371606c7f53519eb48717527ca54fc04e773af15a4",
+      "sha256": "0e2e1d2acd21fca61aefd8bb679f4c19372d3efc98102142f4c33578b489d3d4",
       "docToken": "QxMewBHpRisntJkA1NncBNSZnQc",
       "revisionId": "698"
     },
@@ -3555,7 +3555,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2511.md",
-      "sha256": "5be2b640a116a0e4935237f3014c17f1853b215f4e51c98e073428084ec4c3b0",
+      "sha256": "c8c6ad4dbd353c30262e4ad3712b58f923d9724e475e0df0c7e61a92079865da",
       "docToken": "OzmBwYXzjiOFXlkqQxYc9Y0knWb",
       "revisionId": "653"
     },
@@ -3585,7 +3585,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2604.md",
-      "sha256": "06afa2286351184223e718b51e56ea42f9b7d07e4a407e0e5a1351b790488099",
+      "sha256": "a93e6935bec26ec87d2fa7c2035f1a704d3c8706449c4e0a939229f8c1f1bc5d",
       "docToken": "Ahgkw1upqiFne0kMJBaciMyEnac",
       "revisionId": "1241"
     },
@@ -3615,7 +3615,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2610.md",
-      "sha256": "5e209413279e5504659dcbbf4aab8311637124bbc3b5055c56d6fe86d63a0dc2",
+      "sha256": "53cc02aa00cbc0770eea9eb9fdd2a59c444f70c3305a0ce700cc0cd0a02a84db",
       "docToken": "AmAGw7C78ir35FkC0n6c6cEGnBd",
       "revisionId": "276"
     },
@@ -3699,39 +3699,39 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-logs/access-log-overview.md",
-      "sha256": "606aa3a666662997bad57b72d3b4d0780fbc3a45ca6d4f65b3cb452ecc8bdc50",
-      "docToken": "RZnCwYXGSisHlJkKanRcq6YTnbf",
-      "revisionId": "21"
+      "sha256": "871c362f38f8bc91c9fb6d9c1e76f0cf538543634b07099286d3f85ea5665816",
+      "docToken": "zh-access-log-overview",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-logs/access-log-reference.md",
-      "sha256": "614e7388f19cb3f2861c950f26cdb81115a683b30c440356db1bc76a6ec3ecc4",
-      "docToken": "I8O0wAIuZiOxyAkZ8dMcwWmMnhb",
-      "revisionId": "5"
+      "sha256": "3780cae7d106e36e931ba54fdad15675b6083237fe578d4e05131d497c1190c4",
+      "docToken": "zh-access-log-reference",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-logs/configure-access-logs.md",
-      "sha256": "4ed27877e956d247f4923384e8c2dcd26860dd441c90b0d91e28ea8bec94141e",
-      "docToken": "HW7Cw39BNiCpWakZVaZcdKbMn2f",
-      "revisionId": "33"
+      "sha256": "9b5537e33531d3d2ba4ed77d38aae3bf39c07f42acc0c42c4cca9b99e5295432",
+      "docToken": "zh-configure-access-logs",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/auditing/audit-logs-ref.md",
-      "sha256": "32c517ed35829cece563925772063f43adb33117219dc357b593a592de3b9257",
-      "docToken": "Ea4Qw9ev7iLaeQkwZYIcMl8znzd",
-      "revisionId": "3"
+      "sha256": "44ed7dda7dcbae7b40b5f488c881fe9a0288f6da3d4eac948e079c8a88ab5d0e",
+      "docToken": "zh-audit-logs-ref",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/auditing/audit-logs.md",
-      "sha256": "7e35fad346ea27caf6bb816c315c69e9082f097ac5c3e0592c1fb7aa4f503eac",
-      "docToken": "OUa5wlLGZiwQBTkaTRWcvSOtnce",
-      "revisionId": "17"
+      "sha256": "715b23ef2c5f1eb1a732a0ed3732f276934c1fb14cba9b93887f19c99a5189b9",
+      "docToken": "zh-audit-logs",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/auditing/view-activities.md",
-      "sha256": "af555c6fd16f8a989d6c71833bac6e0ec99573c5c226b97b108246ece204c7da",
-      "docToken": "DlpNwcmvpiO26VkLalmcNG2Cnbb",
-      "revisionId": "16"
+      "sha256": "ab04b76690b81498e2f441008491c4af88747114fc4c4ebd40f8724ef1e5b259",
+      "docToken": "zh-view-activities",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/authentication/cluster-credentials.md",
@@ -3759,39 +3759,39 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/backup-to-other-regions.md",
-      "sha256": "e2aaab29ca61fff7ea6330ff2b525ffa432bfbd6057c006bad436c874517dc5e",
-      "docToken": "DwklwhvhBi1xiQkdaxVcbIK0ned",
-      "revisionId": "523"
+      "sha256": "5336da7e7b9766d0b777155cf2634313b158b2c739db854fa94c5141eee1c65b",
+      "docToken": "zh-backup-to-other-regions",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/create-backup.md",
-      "sha256": "ae024072e8bb6e2761b15cbd2036ae9033349bb82953386a114ec9cd9c87c875",
-      "docToken": "GFFswc3z1iQtjQkpmyScL00dnSx",
-      "revisionId": "853"
+      "sha256": "ace52ae41b5c428be039887f73ba04225d0c26c7d7877a204a518f2f19087263",
+      "docToken": "zh-create-backup",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/export-backup-files.md",
-      "sha256": "19ea6eb08b1642be3d2d1e0fd805b3de327f131d5071dec91dff047cccd0e0c2",
-      "docToken": "WXBjwo4sgiCDX8kZvBwcJrJCnyg",
-      "revisionId": "452"
+      "sha256": "cb3b0ad049557d69da934e7683279efaa6f66f8f007c26d5561c9b5d30896b6a",
+      "docToken": "zh-export-backup-files",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/manage-backup-files.md",
-      "sha256": "e972dd209b451e43ea778ccc8e95bec7af3de1f709c07e0739e15c6d26b9bca7",
-      "docToken": "BQjRwYOyZiDjwfkRav6cpFOTnoe",
-      "revisionId": "171"
+      "sha256": "01a48aefaec4314002a546519a353d71b0cf41649bbefba0e932cf9d71d0231a",
+      "docToken": "zh-manage-backup-files",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "sha256": "adebf79609a233c85670d8b954bf4e03dff7308cad31f725f8f180de9c988c9a",
-      "docToken": "NtkswF6UEi3kB0k8XSEcOKkhnld",
-      "revisionId": "636"
+      "sha256": "5c25075f2b55eb0a2164c35fca1d8a8727d1b305bbe58623a575cecd78adc0bb",
+      "docToken": "zh-restore-from-backup-files",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "8eb0a3c692f55d1eb42d888fff129384028278cb19a84e59ab2b66a5192661d1",
-      "docToken": "TXyTwrfxCiStfek4hc7c2nKwnJc",
-      "revisionId": "605"
+      "sha256": "b860c9fceba57e95cd1feef3e489ff61fa083c90f28c7fd2e6eb622b27579424",
+      "docToken": "zh-schedule-automatic-backups",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
@@ -3873,9 +3873,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/connect-to-clusters.md",
-      "sha256": "840fad6fab1d6ef15121e3c85baef297b724e7bc39f71a1cf3e45d848a7dacc1",
-      "docToken": "HU31wDHCCiN9qIknZ2fcLmconNh",
-      "revisionId": "421"
+      "sha256": "a0cc9932d06b179edc8290c579aef8ac600014198d7bfb37aeea2f9d39b7abd4",
+      "docToken": "zh-connect-to-clusters",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster.md",
@@ -3885,9 +3885,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "efc7fb657cb2fc0233e3b2a70fd55f0c08ceeff10c9765d640dc953c79c028fb",
-      "docToken": "M3fWwcqJpimd7YkaoLucY7eBnne",
-      "revisionId": "265"
+      "sha256": "2e861f2098e56c6b926652bf99fb29b79d6872533e75e0409a747d5ac537906e",
+      "docToken": "zh-create-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
@@ -3897,123 +3897,123 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "e1ca71ad7c1cf10180b5c84cac68507b517013873e3297553a530da21f312a8d",
-      "docToken": "IRirwe30tilo1qkJlR7ca2MUnvn",
-      "revisionId": "3651"
+      "sha256": "40916f480f321545fa312d6903309c5803b49c701e9e78ae923edd98bf01dcbc",
+      "docToken": "zh-manage-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
-      "sha256": "29693a5b8dafa7b8bcb4a5993de39f224174f63258a1f3a2ac1569bc6f5b80d5",
-      "docToken": "CZ2KwDHqki8aPok1p0EcJnlWnKW",
-      "revisionId": "129"
+      "sha256": "7bb08c9907a63915ec3c39555d5b91737e508326972d8afcbe4b1e340fd11af0",
+      "docToken": "zh-auto-scaling",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md",
-      "sha256": "3e387853aa05ddd9d008f48efb585d7b191e9208e86431d5a64362a4e0deb9e9",
-      "docToken": "TzqKwQTo8iBmiYkVraHccZuCnie",
-      "revisionId": "23"
+      "sha256": "ffd16ea14e07071e5475bc5f7c95190fc08cfb4691bf170ad1f839056d38d1e0",
+      "docToken": "zh-canary-upgrade",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md",
-      "sha256": "e2b2f4db0e48530faf6b75e3d772454e579007cbf86ae9ffa9b9e3d476ecaf63",
-      "docToken": "Tzvkw65P7iBWjoktlQvcAE8Ynwk",
-      "revisionId": "36"
+      "sha256": "dd05c709cddad02c103615d5dc18df9994e584f33a1d6f1e268207fd6eea79f1",
+      "docToken": "zh-cron-expression",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
-      "sha256": "f657f11b2e0016e1743933bf74c2a018a744fd6c5cad3af17c20cdbc2c04da48",
-      "docToken": "I64FwCeMBi2DmokaO2McbxTQn9f",
-      "revisionId": "102"
+      "sha256": "69ed72b97170da90e5eb18a0af66faf7b11bd2445231482e0797df5f84c6fcbd",
+      "docToken": "zh-manual-scaling",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
-      "sha256": "90200aff19ed136ab98ec706bb05c916aed4bdc87fe43cf872ecd8282b07c4ba",
-      "docToken": "CGA8w8CE3iHjGJkkax9cISiwnTc",
-      "revisionId": "97"
+      "sha256": "3983600a37aff4cdba1f0c2e5860ee9960bc700ec47ff605cfa520af1bc559a9",
+      "docToken": "zh-plan-cluster-scaling",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling.md",
-      "sha256": "f2028b645cef596a4c3bbd471501cdb8b3ce9a16276df81e18a366d6dee3643c",
-      "docToken": "Dm7dwQQvxib74AkgoITcfy5Wnfe",
-      "revisionId": "59"
+      "sha256": "8705ffc132760b800139afc7c33ce7258b668b431ae79b31b76133107622c48e",
+      "docToken": "zh-scheduled-scaling",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/free-and-serverless-clusters.md",
-      "sha256": "7058e5ffe04352040e47802a593688d2c9553f6e9858a84159629a882eace2a4",
-      "docToken": "FDBdwGZooikBcekZgS8cOwmKnnc",
-      "revisionId": "73"
+      "sha256": "e910da49e8322e48d8c8cf2501312e7478fe636238ff36764e64a19721308839",
+      "docToken": "zh-free-and-serverless-clusters",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/connect-to-global-cluster.md",
-      "sha256": "8d9c04926d34f33ed93157d56bc0a8745cf517bfe75126dfdc49f42ac0cb8af4",
-      "docToken": "VfF8wgQEmixhpkkxEFDchYoinBv",
-      "revisionId": "300"
+      "sha256": "2a007d3d1d8785ce06de6b04f9d939ca0cce3b5df048b04e3c12b0b4b63e5592",
+      "docToken": "zh-connect-to-global-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "sha256": "4d117fa94f5ef63f466ec9b607e523035e89da3f60212d5b9a8327088ad70e05",
-      "docToken": "SgDzwGKoHiV6flk3OJ9cGFaZnuf",
-      "revisionId": "409"
+      "sha256": "765b9404ed7bcf8734d18b6f9563999d23917a05b9d9bbac8765a2752f6f2d65",
+      "docToken": "zh-create-global-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "6afe0147f514dea4b185262ce4073a108cf34cf6f0317e12d3af4848b812858c",
-      "docToken": "LdpTwpzkFinz6lkW3Jpce7QQnJd",
-      "revisionId": "488"
+      "sha256": "890da61a35628a78adea33eb5bb759a48fe11fd701df138ce72de951a3b3f1c3",
+      "docToken": "zh-global-cluster-explained",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md",
-      "sha256": "6bccd39bff0b4dd69c42128fe07e27fd054ecb47cb357253a88a895be969ca44",
-      "docToken": "NpmyweSc9icYKak5XFvcP8iAnXd",
-      "revisionId": "399"
+      "sha256": "9d50048bb27151387b160dffca781d27c39bbc527150454dac7d93ec3d51ac50",
+      "docToken": "zh-manage-global-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/monitor-global-cluster.md",
-      "sha256": "2eb984a60a7b38bfd020c1860a9273127c777380b2966657b5bcfd4a06420ab5",
-      "docToken": "SQ3fw6BdJioGuKk5J2XcY7RRnid",
-      "revisionId": "177"
+      "sha256": "162d531727bd16791bdb5510d10f2119b144162cb5108c52e5d52c6a455e59b4",
+      "docToken": "zh-monitor-global-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/scale-global-cluster.md",
-      "sha256": "cb97a66819d40677575ad30987978a585884025c33bd253a133ce5f19a313316",
-      "docToken": "ER5PwvwjIiBcG4kughjcE1GLnjh",
-      "revisionId": "145"
+      "sha256": "f672c23b104fbf54a62bd7df879fe3e57e7120cfbad87818807f7326a39c7988",
+      "docToken": "zh-scale-global-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
-      "sha256": "0b7b21daa5f299957d5a8932236f7d46d3a07a15d717e6dd40384913b5f1ac16",
-      "docToken": "GopSwoGT3iIQSOkD15tcWQ7Dn5e",
-      "revisionId": "348"
+      "sha256": "59cca2e9b92b71e563408817fbe5ee603f7bab58007a45f81cbbb5db5ea0f59b",
+      "docToken": "zh-switchover-and-failover",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
-      "sha256": "02a440b4901d19e22d65b46ace54a054b622716ec9cf9e7a79ebb59eba8c4ac1",
-      "docToken": "MwLkwFEC3ioojzkBVygc5lGNnuh",
-      "revisionId": "80"
+      "sha256": "f341ad370b081223ed8a97add95f36ebb636d3631d958f8aed0e91c901ec86c1",
+      "docToken": "zh-create-lake-search-cluster",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference.md",
-      "sha256": "e04ba319a4998e56d03ff2cc68e900be44ce81c381cf2babe63743a4d4ccfb9f",
-      "docToken": "GAnzwKQaliiKTMkTPCucTOqSnLf",
-      "revisionId": "86"
+      "sha256": "0fd69aa0f128541d8d8733333a0ab8d9c6a946779cd6969f6e90ba10f0c3c558",
+      "docToken": "zh-lake-search-metrics-reference",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters.md",
-      "sha256": "bf3b37b12304f4aaf57417525cdee4f73639472f79e8284bf2b466f6dd182cb2",
-      "docToken": "ETznwYhvpitgrtk4Y7dcLSv0nLc",
-      "revisionId": "342"
+      "sha256": "69481c02a030f697ff985313c5ef9c5f8f5393bc20944a8ff9699ecd13c5df32",
+      "docToken": "zh-manage-lake-search-clusters",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
-      "sha256": "6c1bec405da568f1c84704342a50987d62d8ee92ba72ee6d06975dbb00c9b2ea",
-      "docToken": "WqmOw62mJimYI9kgCOncrrM8nHD",
-      "revisionId": "109"
+      "sha256": "bdf0a5b8594508174346db8231676f08aed978a60c363c645367369a3fde9b32",
+      "docToken": "zh-monitor-lake-search-clusters",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
-      "sha256": "6d9c5be588ad5a909017cd71210f677535d3752bd44f443da004049fd8e5fb44",
-      "docToken": "BvC4wjoAgiYucCkCpyQcizrWnky",
-      "revisionId": "89"
+      "sha256": "cb3b1a12673921eb33bd077b5db2240ba8559c21e7e7d9dcf9e88a552db9d526",
+      "docToken": "zh-understand-lake-search-usage",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/analyze-cost.md",
@@ -4071,27 +4071,27 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/identity-management-overview.md",
-      "sha256": "0236648551c3dbdaf45aaee7cdacdf288d94488404cbe62eb6dea7b0a8a72c35",
-      "docToken": "S5oBwPIf6iNkSrkEyHYcvpJonSb",
-      "revisionId": "146"
+      "sha256": "098086a216d6606348f8394d9637cd4f4b7be2f5511c0ad417812bbac9345bbf",
+      "docToken": "zh-identity-management-overview",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk.md",
-      "sha256": "26bd23b3d91ceb3032f0d02a186dda04c558546ac8e3d97b3d563d5ec243194f",
-      "docToken": "UX6ew8AtoillJskKRthcZyqinZb",
-      "revisionId": "73"
+      "sha256": "9536022b6190fea6f3fde772e6426effdcb3e69a3a5c9fcd6e1299a1f277f891",
+      "docToken": "zh-cluster-users-sdk",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-cluster-users/cluster-users.md",
-      "sha256": "1bdeb13bc141e364a83d505dc76717b41369be58e92a98e42ec70fb622d1edc6",
-      "docToken": "KKSvwII0Ni7CQ7khuiBcU1gYnQc",
-      "revisionId": "182"
+      "sha256": "61fdf764574de4bcf713e085b8fc73c2ddc72ca3979508d0c38078ab861f67dd",
+      "docToken": "zh-cluster-users",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-platform-users.md",
-      "sha256": "1f3b7987e8c51badad66f463ef1fab6e7e0505f58026b154aa912fb4575e2d4c",
-      "docToken": "MFCMwKsYVi5VLUkag4HcC0yGnZd",
-      "revisionId": "177"
+      "sha256": "266245b6dff60509af14408a55ba6ef8faccc090f3c952920f18cad8ad5d907a",
+      "docToken": "zh-manage-platform-users",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-service-accounts.md",
@@ -4101,33 +4101,33 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/single-sign-on-with-okta.md",
-      "sha256": "247bb7c79f976b4dffe405ca2cd2a6370615babfdf4381a2c6888a8c1120b90a",
-      "docToken": "BRygwmdMOiyW0Ckd439cJwR6nHf",
-      "revisionId": "442"
+      "sha256": "c934f80b87cf0c2120b9c7fb4d65b03dbe2bb750a580d1bbb474d491066a36b0",
+      "docToken": "zh-single-sign-on-with-okta",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-console-ip-allowlist.md",
-      "sha256": "62678b399e32c807e5744c7041858209628c2d40cec700e1fad3383736e68254",
-      "docToken": "LgvSwz0qxiSMbik6BlbcSiTpn6g",
-      "revisionId": "429"
+      "sha256": "770b8766f8f85b61b4820c24613c1a39fa4969258e8b0ba94cfdf1dbf82d1fb7",
+      "docToken": "zh-setup-console-ip-allowlist",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/ip-allowlists/setup-whitelist.md",
-      "sha256": "c4e0cf7fa1281ae7263a66614632e5589325e321e2035d1338d8bae32f2965d8",
-      "docToken": "RwEzw2l4siJB5Ake7FOcVU4knre",
-      "revisionId": "138"
+      "sha256": "fd86df28fc2571c933f7518512a7c70dd7aa9451840aff646ee1866351cedc71",
+      "docToken": "zh-setup-whitelist",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/limits/api-comparison.md",
-      "sha256": "4ed636d3bcc99f8de1a150c225c90541dd15a11554eb8390216ae94a7272d181",
-      "docToken": "KOD2wN5jDimhSOk1GshcUbn2nJe",
-      "revisionId": "189"
+      "sha256": "93caf7754d93981f2bec5aa7dc5d7a7a6d129c49805d5976c1ab6247c5d58ac9",
+      "docToken": "zh-api-comparison",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/limits/limits.md",
-      "sha256": "94a7dbd29c86ac77e21291874e5eb0435c08a424db8d92dc48534e287782f482",
-      "docToken": "A8UFwSbMniMl6IkpJkNc4HsHnLc",
-      "revisionId": "3920"
+      "sha256": "f6b8e83f71b0ed90342b3a2b6835a32711c86763d9567ec581d99e971f39fe7b",
+      "docToken": "zh-limits",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/metrics-alerts/integrate-with-https-endpoint.md",
@@ -4173,81 +4173,81 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
-      "sha256": "eb44d72575d241f93212da9244ff864b9604a37e476b575cf30decfe97805abf",
-      "docToken": "NzDwwYOwhiRi22kutJ2c65tVngg",
-      "revisionId": "61"
+      "sha256": "593aea5faf267ba3eb75a691240f566547d409dbad4d7fbbecf3d1b40d186d4f",
+      "docToken": "zh-migrate-between-clusters",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-between-clusters/offline-migration.md",
-      "sha256": "590898ea1b7da43df7ede3b3cde3407a0557220a7761ecfb9b04b79d5ca43e13",
-      "docToken": "N6tlwTPPvi0FXvkj4fccCgtTnOg",
-      "revisionId": "1460"
+      "sha256": "9d0e3af51d7756933c26065f2564a58b308d6aaf2014720dacc45dffa00c06ca",
+      "docToken": "zh-offline-migration",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/external-migration-basics.md",
-      "sha256": "20759f4e95ba1a40786fa3fa21bcace7929e1e968b629cc67538cbc9aa7f2f31",
-      "docToken": "FD9uwJwjgi8ub4kit1EcXyEQnqs",
-      "revisionId": "402"
+      "sha256": "6c10d82b8bce773d295547f42f43bab6f6329f513e2616e9f24f93036848b952",
+      "docToken": "zh-external-migration-basics",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch.md",
-      "sha256": "a7cb752536f994fb3bf18a0ff5e4d584af2665722ba63dac6737dd1ca251f43b",
-      "docToken": "CJN4wlKiGi1P8Zk4BHKcF04GnLb",
-      "revisionId": "1060"
+      "sha256": "ce70b0aca03d29eec18fe72e8f08074672bd97b9da6e42db05529f14f1e422d8",
+      "docToken": "zh-migrate-from-elasticsearch",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch.md",
-      "sha256": "aa0c3d5558cc2f9ae34dd4fce5fb013f1e6203238d80dba642ce2321f32e4746",
-      "docToken": "Cf89wr8V3iGmr3kKiqAcP4D1nPb",
-      "revisionId": "337"
+      "sha256": "3586816c3f2bf2a6dc3e6b03ab87057dc138f35509cb9b676bf743d828b8474c",
+      "docToken": "zh-migrate-from-opensearch",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector.md",
-      "sha256": "6d57e8bc6c204bcc46edb8b8365a8c5b74247c1626b2d17877b9d8f4efaf6300",
-      "docToken": "QrBFw5sXmiaaYRk1YpectbZpnzg",
-      "revisionId": "598"
+      "sha256": "3001f2953988402f557a476556486dd194f64dc9f2f18896064ecf2e406c761a",
+      "docToken": "zh-migrate-from-pgvector",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant.md",
-      "sha256": "9dc4f32a9804c02d4c91ef7839e64ee484f33707e9b00522a85ffb671606c935",
-      "docToken": "Ii6EwCswKihb6LkI0MmcNVZZnIf",
-      "revisionId": "586"
+      "sha256": "458d079b555c8699ed3fafac32f58223cecfa31e04383bb2873963ccaaaad384",
+      "docToken": "zh-migrate-from-qdrant",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud.md",
-      "sha256": "5a6921c22b46baec2a580b114c0a77fa044c08a197731608b5a68f7ca9756517",
-      "docToken": "WBTjw5BmvisFlLk6uGoc6q71nns",
-      "revisionId": "368"
+      "sha256": "97f92a9a828a1fd887202db3a044722471d2fffeb97079ba1ddab0eb76dfa8a0",
+      "docToken": "zh-migrate-from-tencent-cloud",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips.md",
-      "sha256": "800d084a9b54ac2b3eef831d6c6a4f05c8efb499811a32df77a7778d03f6a337",
-      "docToken": "J86AwNi3midzR9kqgbHcnX14ntc",
-      "revisionId": "233"
+      "sha256": "7c955c84eb4b66bf37885f55a1cbf77766720668152c853aef899a691c1a5fd3",
+      "docToken": "zh-zilliz-cloud-ips",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus.md",
-      "sha256": "c3c007af21609a88023866eaa80411fa75e279e4e6d2b2cba8d169d36c82b1ec",
-      "docToken": "Eao0wFMCxiFiiikrZgScLW3LnZe",
-      "revisionId": "143"
+      "sha256": "58d001e25df896721e50465d0afcfe914fb8d52ec383aee7ac04bded158948b3",
+      "docToken": "zh-migrate-from-milvus",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md",
-      "sha256": "1720763eddd5507877d5a70f93c6d665fd0820ad5fc8e9f7b77130a30157511b",
-      "docToken": "YBlmwO9ajiU4tYklnjmc6fJPn8e",
-      "revisionId": "425"
+      "sha256": "2ba385604835ade54b6e6baf832f4981b222ea2b8fa6cb432bf486e6510ddef4",
+      "docToken": "zh-via-backup-files",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-milvus/via-endpoint.md",
-      "sha256": "a3830e277cfd4cf6935cd139418443afaa385a18eef9b7bae7979ca2b5f0cafb",
-      "docToken": "PtmRwn9bQi6WAKkurfXcEXKKn9b",
-      "revisionId": "518"
+      "sha256": "ab58d81e68ec49efb8c6e092165ee9a8764a64384cc9038591cbcafb9a4ec4f8",
+      "docToken": "zh-via-endpoint",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-milvus/via-stage.md",
-      "sha256": "42494bc7bbd2c396809639a011a7bf750ee6b1054d68750d3048703eb19da645",
-      "docToken": "ZP6tw8jcQipDKrkY93DcYCetnJb",
-      "revisionId": "628"
+      "sha256": "59021af9c55eba60353c96ae0c02143f057a58859d59d188e8d743685fd3a375",
+      "docToken": "zh-via-stage",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/organizations/organization-settings.md",
@@ -4269,9 +4269,9 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/private-endpoint/setup-a-private-link-aws.md",
-      "sha256": "022fadd58bbb43f8bd104da792760913ef4d9169a692873b20b7e778f7f82cce",
-      "docToken": "EAJywEPq2iGDmNkEDDxcJDYPnsg",
-      "revisionId": "1029"
+      "sha256": "c9c03ba526cfaad70c035a68f5c62fa55b58f2d3aa543b195f46b30dd1e3df14",
+      "docToken": "zh-setup-a-private-link-aws",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/private-endpoint/tencent-private-link.md",
@@ -4293,15 +4293,15 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/slow-logs/configure-slow-logs.md",
-      "sha256": "ba2b71ca2f3596bd8b4b57710a7ebe80403fcff99c9ad16a47aafb197a813a8c",
-      "docToken": "GyubwgBBgiLBWDkTD87cwIspnJe",
-      "revisionId": "35"
+      "sha256": "63c72975ab1497809ac36868b6600575bfa67a2c101b43ea385b19f8b51c87fe",
+      "docToken": "zh-configure-slow-logs",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/slow-logs/slow-log-reference.md",
-      "sha256": "286628f3546109530172ea98b3fb0f2439f6d134bda2c480469bd39225dc71a3",
-      "docToken": "KedTw5GSIit9AIkIbUccFNOVn0d",
-      "revisionId": "4"
+      "sha256": "6d7183973b094be501284c58526fb13ec96ccd9aa119188bf352fba79930ddb7",
+      "docToken": "zh-slow-log-reference",
+      "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/product-architecture/best-practices/environment-isolation.md",

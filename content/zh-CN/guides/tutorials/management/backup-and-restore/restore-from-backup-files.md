@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "Zilliz Cloud 提供的恢复功能可用于在发生意外删除、数据损坏或系统故障时，从备份文件中恢复数据，保障业务连续性。这是一种可靠的手段，可用于灾难恢复、撤销错误更改，或创建用于测试的集群副本，将业务中断最小化。 | Cloud"
 type: origin
-token: NtkswF6UEi3kB0k8XSEcOKkhnld
-sidebar_position: 4
+token: zh-restore-from-backup-files
+sidebar_position: 50
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/restore-from-backup-files/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 恢复备份
@@ -62,7 +60,7 @@ Zilliz Cloud 提供的恢复功能可用于在发生意外删除、数据损坏�
 
 <Supademo id="cmcswsqmt0lro9st8cllvfbnn" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **备份**。
 
@@ -188,13 +186,13 @@ curl --request GET \
 
 您也可以选择将特定的 Database 和 Collection 恢复到已有集群中。
 
-### 通过 Web 控制台\{#via-web-console}
+### 通过 Web 控制台\{#via-web-console-1}
 
 以下 Demo 展示如何在控制台中恢复指定 Database 和 Collection：
 
 <Supademo id="cmcsx430q0mhe9st81af8q8du" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标项目，在左侧导航栏中点击 **备份**。
 
@@ -212,7 +210,7 @@ curl --request GET \
 
 </Procedures>
 
-### 通过 RESTful API\{#via-restful-api}
+### 通过 RESTful API\{#via-restful-api-1}
 
 以下示例展示如何将某个备份文件中的 Collection 恢复至已有集群 `in01-3e5ad8adc38xxxx`。更多 API 参数细节，请参见[恢复 Collection 备份](/reference/restful/restore-collection-backup-v2)。
 
@@ -253,4 +251,3 @@ curl --request POST \
 **恢复备份后的集群是哪个 Milvus 版本？**
 
 恢复后集群的 Milvus 版本取决于恢复策略或您显式指定的版本。如需通过 API 指定版本，请先查询该备份的可用版本选项，再将所选版本传入恢复请求。具体操作，请参见[恢复整个集群](./restore-from-backup-files#restore-a-full-cluster)。
-

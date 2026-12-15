@@ -3,13 +3,25 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "5deda77606a01e6c2cf1af79118e15ed1a82a60b04f3be6f846ded2c23f7af26",
+  "effective_sha256": "329d125cd25dcd20d7ef2eaa1815b2c0ab19b04c837b6742d4385b34e70790e0",
   "pages": [
     {
       "page": "access-control-overview",
       "page_url": "tutorials/management/access-control/access-control-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/access-control-overview.json",
       "output_sha256": "33207d46c1bded584f6460ade3bfbdf77a65b561ebc053d35c4e18c80bd06b7d"
+    },
+    {
+      "page": "access-log-overview",
+      "page_url": "tutorials/management/access-logs/access-log-overview",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/access-log-overview.json",
+      "output_sha256": "871c362f38f8bc91c9fb6d9c1e76f0cf538543634b07099286d3f85ea5665816"
+    },
+    {
+      "page": "access-log-reference",
+      "page_url": "tutorials/management/access-logs/access-log-reference",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/access-log-reference.json",
+      "output_sha256": "3780cae7d106e36e931ba54fdad15675b6083237fe578d4e05131d497c1190c4"
     },
     {
       "page": "add-fields-to-an-existing-collection",
@@ -84,6 +96,12 @@
       "output_sha256": "c11dc9e6231c95676c3425912e41d25f2ec092f730a2a287044600e0a2b737c9"
     },
     {
+      "page": "api-comparison",
+      "page_url": "tutorials/management/limits/api-comparison",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/api-comparison.json",
+      "output_sha256": "93caf7754d93981f2bec5aa7dc5d7a7a6d129c49805d5976c1ab6247c5d58ac9"
+    },
+    {
       "page": "arabic-analyzer",
       "page_url": "tutorials/development/analyzer/built-in-analyzer/arabic-analyzer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/arabic-analyzer.json",
@@ -114,6 +132,24 @@
       "output_sha256": "9b71661822e22fbd00f83a6ad30744c318d002316589ea48dd5a56e4e08e49ca"
     },
     {
+      "page": "audit-logs",
+      "page_url": "tutorials/management/auditing/audit-logs",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/audit-logs.json",
+      "output_sha256": "715b23ef2c5f1eb1a732a0ed3732f276934c1fb14cba9b93887f19c99a5189b9"
+    },
+    {
+      "page": "audit-logs-ref",
+      "page_url": "tutorials/management/auditing/audit-logs-ref",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/audit-logs-ref.json",
+      "output_sha256": "44ed7dda7dcbae7b40b5f488c881fe9a0288f6da3d4eac948e079c8a88ab5d0e"
+    },
+    {
+      "page": "auto-scaling",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/auto-scaling.json",
+      "output_sha256": "7bb08c9907a63915ec3c39555d5b91737e508326972d8afcbe4b1e340fd11af0"
+    },
+    {
       "page": "autoindex-explained",
       "page_url": "tutorials/development/index/autoindex-explained",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/autoindex-explained.json",
@@ -124,6 +160,12 @@
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/backfill-and-schema-iteration",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/backfill-and-schema-iteration.json",
       "output_sha256": "8af270fb4197c3cb12c69a3e48eec70eafa6a11152adc4fed10c091ef4f969b3"
+    },
+    {
+      "page": "backup-to-other-regions",
+      "page_url": "tutorials/management/backup-and-restore/backup-to-other-regions",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/backup-to-other-regions.json",
+      "output_sha256": "5336da7e7b9766d0b777155cf2634313b158b2c739db854fa94c5141eee1c65b"
     },
     {
       "page": "basic-filtering-operators",
@@ -160,6 +202,12 @@
       "page_url": "tutorials/get-started/byoc-intro",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/byoc-intro.json",
       "output_sha256": "84a7e649b9d2552bcc3e63913af0d90f0eddb10b12e6870a58cc80a0712f82f7"
+    },
+    {
+      "page": "canary-upgrade",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/canary-upgrade.json",
+      "output_sha256": "ffd16ea14e07071e5475bc5f7c95190fc08cfb4691bf170ad1f839056d38d1e0"
     },
     {
       "page": "cash-recharge",
@@ -216,6 +264,18 @@
       "output_sha256": "62cbba26d88567806175f1776d213bb8d22e1b43034d94eb2cecb6f45963d7fd"
     },
     {
+      "page": "cluster-users",
+      "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-users.json",
+      "output_sha256": "61fdf764574de4bcf713e085b8fc73c2ddc72ca3979508d0c38078ab861f67dd"
+    },
+    {
+      "page": "cluster-users-sdk",
+      "page_url": "tutorials/management/identity-management/manage-cluster-users/cluster-users-sdk",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-users-sdk.json",
+      "output_sha256": "9536022b6190fea6f3fde772e6426effdcb3e69a3a5c9fcd6e1299a1f277f891"
+    },
+    {
       "page": "cnalphanumonly-filter",
       "page_url": "tutorials/development/analyzer/analyzer-filters/cnalphanumonly-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cnalphanumonly-filter.json",
@@ -228,10 +288,34 @@
       "output_sha256": "8c63c66061ae3d66f336a8b28bed8d20261ae84da3a60e59beed5fc39e693756"
     },
     {
+      "page": "configure-access-logs",
+      "page_url": "tutorials/management/access-logs/configure-access-logs",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/configure-access-logs.json",
+      "output_sha256": "9b5537e33531d3d2ba4ed77d38aae3bf39c07f42acc0c42c4cca9b99e5295432"
+    },
+    {
+      "page": "configure-slow-logs",
+      "page_url": "tutorials/management/slow-logs/configure-slow-logs",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/configure-slow-logs.json",
+      "output_sha256": "63c72975ab1497809ac36868b6600575bfa67a2c101b43ea385b19f8b51c87fe"
+    },
+    {
       "page": "connect-for-lake-search",
       "page_url": "tutorials/development/connect-for-lake-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/connect-for-lake-search.json",
       "output_sha256": "eb2be693a46df47f347782b88d8998d42825ef75a899a08ff5d5bd490b287611"
+    },
+    {
+      "page": "connect-to-clusters",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/connect-to-clusters",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/connect-to-clusters.json",
+      "output_sha256": "a0cc9932d06b179edc8290c579aef8ac600014198d7bfb37aeea2f9d39b7abd4"
+    },
+    {
+      "page": "connect-to-global-cluster",
+      "page_url": "tutorials/management/clusters/global-cluster/connect-to-global-cluster",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/connect-to-global-cluster.json",
+      "output_sha256": "2a007d3d1d8785ce06de6b04f9d939ca0cce3b5df048b04e3c12b0b4b63e5592"
     },
     {
       "page": "connect-to-serving-cluster",
@@ -264,10 +348,34 @@
       "output_sha256": "b1c9d1f7ca969658b8bd397305a39f0930559215c21fb0d46278389131209203"
     },
     {
+      "page": "create-backup",
+      "page_url": "tutorials/management/backup-and-restore/create-backup",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-backup.json",
+      "output_sha256": "ace52ae41b5c428be039887f73ba04225d0c26c7d7877a204a518f2f19087263"
+    },
+    {
+      "page": "create-cluster",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
+      "output_sha256": "2e861f2098e56c6b926652bf99fb29b79d6872533e75e0409a747d5ac537906e"
+    },
+    {
       "page": "create-external-collection",
       "page_url": "tutorials/development/collection/external-collection/create-external-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json",
       "output_sha256": "9add5724349cc56b73b70c9d87f99f1f3717537b206aa7ba9a15fb1d19542205"
+    },
+    {
+      "page": "create-global-cluster",
+      "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
+      "output_sha256": "765b9404ed7bcf8734d18b6f9563999d23917a05b9d9bbac8765a2752f6f2d65"
+    },
+    {
+      "page": "create-lake-search-cluster",
+      "page_url": "tutorials/management/clusters/on-demand-compute/create-lake-search-cluster",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-lake-search-cluster.json",
+      "output_sha256": "f341ad370b081223ed8a97add95f36ebb636d3631d958f8aed0e91c901ec86c1"
     },
     {
       "page": "create-pay-as-you-go-cluster",
@@ -280,6 +388,12 @@
       "page_url": "tutorials/development/schema/struct-array/create-struct-array",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-struct-array.json",
       "output_sha256": "d48976f6c3fd17c6c6bf7708491ad1ae4f03e6678f68e5f3e466e8f87f50c010"
+    },
+    {
+      "page": "cron-expression",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/cron-expression.json",
+      "output_sha256": "dd05c709cddad02c103615d5dc18df9994e584f33a1d6f1e268207fd6eea79f1"
     },
     {
       "page": "cu-types-explained",
@@ -444,6 +558,12 @@
       "output_sha256": "26d6e38f5413b8c1902e941c457fe02271fcdf467d91100954fdbf78d47d3d28"
     },
     {
+      "page": "export-backup-files",
+      "page_url": "tutorials/management/backup-and-restore/export-backup-files",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/export-backup-files.json",
+      "output_sha256": "cb3b0ad049557d69da934e7683279efaa6f66f8f007c26d5561c9b5d30896b6a"
+    },
+    {
       "page": "export-data-iterators",
       "page_url": "tutorials/development/data-export/export-data-iterators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/export-data-iterators.json",
@@ -454,6 +574,12 @@
       "page_url": "tutorials/development/collection/external-collection/external-collection-limits",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/external-collection-limits.json",
       "output_sha256": "40a5deee4a15a461c1439f69f0cd49a1bb9f84baaf0c900ab865e3b103c05bab"
+    },
+    {
+      "page": "external-migration-basics",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/external-migration-basics",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/external-migration-basics.json",
+      "output_sha256": "6c10d82b8bce773d295547f42f43bab6f6329f513e2616e9f24f93036848b952"
     },
     {
       "page": "external-volume",
@@ -498,6 +624,12 @@
       "output_sha256": "9271c2fe215d22dc665c4fc0224f2ad752caac1f309f60e9624edc947593fa81"
     },
     {
+      "page": "free-and-serverless-clusters",
+      "page_url": "tutorials/management/clusters/free-and-serverless-clusters",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/free-and-serverless-clusters.json",
+      "output_sha256": "e910da49e8322e48d8c8cf2501312e7478fe636238ff36764e64a19721308839"
+    },
+    {
       "page": "full-text-search",
       "page_url": "tutorials/development/search-and-query/full-text-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/full-text-search.json",
@@ -528,6 +660,12 @@
       "output_sha256": "5449bb6f4c85ac043e73692b682537d249e4319fa859263d083cfd48fe509b26"
     },
     {
+      "page": "global-cluster-explained",
+      "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
+      "output_sha256": "890da61a35628a78adea33eb5bb759a48fe11fd701df138ce72de951a3b3f1c3"
+    },
+    {
       "page": "grouping-search",
       "page_url": "tutorials/development/search-and-query/grouping-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json",
@@ -556,6 +694,12 @@
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/icu-tokenizer.json",
       "output_sha256": "b9016f6321c11fd398fa3f91abf97fd5281bd3cc22f79c0df655cdecd966ee33"
+    },
+    {
+      "page": "identity-management-overview",
+      "page_url": "tutorials/management/identity-management/identity-management-overview",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/identity-management-overview.json",
+      "output_sha256": "098086a216d6606348f8394d9637cd4f4b7be2f5511c0ad417812bbac9345bbf"
     },
     {
       "page": "import-data",
@@ -684,6 +828,12 @@
       "output_sha256": "81a65680d05ecb3c7286693539494191a35fa32bb6412801837f23f2d8c99967"
     },
     {
+      "page": "lake-search-metrics-reference",
+      "page_url": "tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/lake-search-metrics-reference.json",
+      "output_sha256": "0fd69aa0f128541d8d8733333a0ab8d9c6a946779cd6969f6e90ba10f0c3c558"
+    },
+    {
       "page": "language-identifier-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/language-identifier-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/language-identifier-tokenizer.json",
@@ -694,6 +844,12 @@
       "page_url": "tutorials/development/analyzer/analyzer-filters/length-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/length-filter.json",
       "output_sha256": "4d171474e31617a9fe3c159819bd2721b5788643a8ba885190e44af9e0252c50"
+    },
+    {
+      "page": "limits",
+      "page_url": "tutorials/management/limits/limits",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/limits.json",
+      "output_sha256": "f6b8e83f71b0ed90342b3a2b6835a32711c86763d9567ec581d99e971f39fe7b"
     },
     {
       "page": "lindera-tokenizer",
@@ -732,10 +888,22 @@
       "output_sha256": "b3f115331685082a24e438dd7dd1c87c5a9ee51c709a753bbe0662453a4bd78d"
     },
     {
+      "page": "manage-backup-files",
+      "page_url": "tutorials/management/backup-and-restore/manage-backup-files",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-backup-files.json",
+      "output_sha256": "01a48aefaec4314002a546519a353d71b0cf41649bbefba0e932cf9d71d0231a"
+    },
+    {
       "page": "manage-batch-jobs",
       "page_url": "tutorials/development/batch-jobs/manage-batch-jobs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-batch-jobs.json",
       "output_sha256": "437bdb0f5392ddc39c6155243c6796b8dfb9704ffb6d865ed01a8ce7ae943d5e"
+    },
+    {
+      "page": "manage-cluster",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
+      "output_sha256": "40916f480f321545fa312d6903309c5803b49c701e9e78ae923edd98bf01dcbc"
     },
     {
       "page": "manage-collections",
@@ -762,10 +930,22 @@
       "output_sha256": "9328b9c639519499d57d14e2bb7f4a118c068c713272d03f7c929425c57a3793"
     },
     {
+      "page": "manage-global-cluster",
+      "page_url": "tutorials/management/clusters/global-cluster/manage-global-cluster",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-global-cluster.json",
+      "output_sha256": "9d50048bb27151387b160dffca781d27c39bbc527150454dac7d93ec3d51ac50"
+    },
+    {
       "page": "manage-invoice",
       "page_url": "tutorials/management/billing-management/manage-invoice",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-invoice.json",
       "output_sha256": "9f2ad2ce2e4fd14de66de4646726837f6e67cadf1a8e3916d3d5cc3137ed2858"
+    },
+    {
+      "page": "manage-lake-search-clusters",
+      "page_url": "tutorials/management/clusters/on-demand-compute/manage-lake-search-clusters",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-lake-search-clusters.json",
+      "output_sha256": "69481c02a030f697ff985313c5ef9c5f8f5393bc20944a8ff9699ecd13c5df32"
     },
     {
       "page": "manage-notification-channels",
@@ -796,6 +976,12 @@
       "page_url": "tutorials/management/access-control/manage-platform-roles",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-platform-roles.json",
       "output_sha256": "231b023ec1f58b6ccf70ccd26054a970d8157df3193c617a657c94adbff40bd7"
+    },
+    {
+      "page": "manage-platform-users",
+      "page_url": "tutorials/management/identity-management/manage-platform-users",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-platform-users.json",
+      "output_sha256": "266245b6dff60509af14408a55ba6ef8faccc090f3c952920f18cad8ad5d907a"
     },
     {
       "page": "manage-project-alerts",
@@ -834,6 +1020,12 @@
       "output_sha256": "b3de714743183f09cd1fabb42f9dd109a406417708d3809a57158d58db9e929f"
     },
     {
+      "page": "manual-scaling",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/manual-scaling.json",
+      "output_sha256": "69ed72b97170da90e5eb18a0af66faf7b11bd2445231482e0797df5f84c6fcbd"
+    },
+    {
       "page": "membership-match",
       "page_url": "tutorials/development/search-and-query/filtering/membership-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/membership-match.json",
@@ -844,6 +1036,48 @@
       "page_url": "tutorials/management/metrics-alerts/metrics-alerts-reference",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/metrics-alerts-reference.json",
       "output_sha256": "e0b8b2514d8660247654a500e8fe9aaf6dc0b9654f977f3e51e0176db841e8f5"
+    },
+    {
+      "page": "migrate-between-clusters",
+      "page_url": "tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-between-clusters.json",
+      "output_sha256": "593aea5faf267ba3eb75a691240f566547d409dbad4d7fbbecf3d1b40d186d4f"
+    },
+    {
+      "page": "migrate-from-elasticsearch",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-elasticsearch.json",
+      "output_sha256": "ce70b0aca03d29eec18fe72e8f08074672bd97b9da6e42db05529f14f1e422d8"
+    },
+    {
+      "page": "migrate-from-milvus",
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/migrate-from-milvus",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-milvus.json",
+      "output_sha256": "58d001e25df896721e50465d0afcfe914fb8d52ec383aee7ac04bded158948b3"
+    },
+    {
+      "page": "migrate-from-opensearch",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-opensearch",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-opensearch.json",
+      "output_sha256": "3586816c3f2bf2a6dc3e6b03ab87057dc138f35509cb9b676bf743d828b8474c"
+    },
+    {
+      "page": "migrate-from-pgvector",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-pgvector",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-pgvector.json",
+      "output_sha256": "3001f2953988402f557a476556486dd194f64dc9f2f18896064ecf2e406c761a"
+    },
+    {
+      "page": "migrate-from-qdrant",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-qdrant",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-qdrant.json",
+      "output_sha256": "458d079b555c8699ed3fafac32f58223cecfa31e04383bb2873963ccaaaad384"
+    },
+    {
+      "page": "migrate-from-tencent-cloud",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/migrate-from-tencent-cloud",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/migrate-from-tencent-cloud.json",
+      "output_sha256": "97f92a9a828a1fd887202db3a044722471d2fffeb97079ba1ddab0eb76dfa8a0"
     },
     {
       "page": "migrate-to-a-new-embedding-model",
@@ -874,6 +1108,18 @@
       "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/monitor-billing-alerts.json",
       "output_sha256": "e5f2ed6ca77eea40a00b8ee5045df62e96beaceb712e953616a74fc013998329"
+    },
+    {
+      "page": "monitor-global-cluster",
+      "page_url": "tutorials/management/clusters/global-cluster/monitor-global-cluster",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/monitor-global-cluster.json",
+      "output_sha256": "162d531727bd16791bdb5510d10f2119b144162cb5108c52e5d52c6a455e59b4"
+    },
+    {
+      "page": "monitor-lake-search-clusters",
+      "page_url": "tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/monitor-lake-search-clusters.json",
+      "output_sha256": "bdf0a5b8594508174346db8231676f08aed978a60c363c645367369a3fde9b32"
     },
     {
       "page": "multi-factor-auth",
@@ -918,6 +1164,12 @@
       "output_sha256": "1dab393bcf1e4866449027ff94e6920f019148ee767c89f2f105b6a089db407e"
     },
     {
+      "page": "offline-migration",
+      "page_url": "tutorials/management/migrations/migrate-between-clusters/offline-migration",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/offline-migration.json",
+      "output_sha256": "9d0e3af51d7756933c26065f2564a58b308d6aaf2014720dacc45dffa00c06ca"
+    },
+    {
       "page": "organization-settings",
       "page_url": "tutorials/management/organizations/organization-settings",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/organization-settings.json",
@@ -946,6 +1198,12 @@
       "page_url": "tutorials/development/analyzer/analyzer-filters/pinyin-filter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/pinyin-filter.json",
       "output_sha256": "4d258f3242146adf5dbe7fe7eb46130e631575c2a21cb8b6be0c5eeabea103f6"
+    },
+    {
+      "page": "plan-cluster-scaling",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/plan-cluster-scaling.json",
+      "output_sha256": "3983600a37aff4cdba1f0c2e5860ee9960bc700ec47ff605cfa520af1bc559a9"
     },
     {
       "page": "platform-privileges",
@@ -1056,6 +1314,12 @@
       "output_sha256": "20318380f530e03a4bd29ad91b0c75fd7db2667764484a9867d3c48890a807d6"
     },
     {
+      "page": "restore-from-backup-files",
+      "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/restore-from-backup-files.json",
+      "output_sha256": "5c25075f2b55eb0a2164c35fca1d8a8727d1b305bbe58623a575cecd78adc0bb"
+    },
+    {
       "page": "rtree-index-type",
       "page_url": "tutorials/development/index/scalar-index/rtree-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/rtree-index-type.json",
@@ -1066,6 +1330,24 @@
       "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json",
       "output_sha256": "3890b7bda6597824216c20b6837c907cba505b59c683294b2b7b26b09243d0f3"
+    },
+    {
+      "page": "scale-global-cluster",
+      "page_url": "tutorials/management/clusters/global-cluster/scale-global-cluster",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/scale-global-cluster.json",
+      "output_sha256": "f672c23b104fbf54a62bd7df879fe3e57e7120cfbad87818807f7326a39c7988"
+    },
+    {
+      "page": "schedule-automatic-backups",
+      "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/schedule-automatic-backups.json",
+      "output_sha256": "b860c9fceba57e95cd1feef3e489ff61fa083c90f28c7fd2e6eb622b27579424"
+    },
+    {
+      "page": "scheduled-scaling",
+      "page_url": "tutorials/management/clusters/dedicated-cluster/scale-cluster/scheduled-scaling",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/scheduled-scaling.json",
+      "output_sha256": "8705ffc132760b800139afc7c33ce7258b668b431ae79b31b76133107622c48e"
     },
     {
       "page": "schema-design-hands-on",
@@ -1134,6 +1416,24 @@
       "output_sha256": "87115c9298b4ba29f7184287a02746a707795b34f27799426022cd1a7c93f728"
     },
     {
+      "page": "setup-a-private-link-aws",
+      "page_url": "tutorials/management/private-endpoint/setup-a-private-link-aws",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/setup-a-private-link-aws.json",
+      "output_sha256": "c9c03ba526cfaad70c035a68f5c62fa55b58f2d3aa543b195f46b30dd1e3df14"
+    },
+    {
+      "page": "setup-console-ip-allowlist",
+      "page_url": "tutorials/management/ip-allowlists/setup-console-ip-allowlist",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/setup-console-ip-allowlist.json",
+      "output_sha256": "770b8766f8f85b61b4820c24613c1a39fa4969258e8b0ba94cfdf1dbf82d1fb7"
+    },
+    {
+      "page": "setup-whitelist",
+      "page_url": "tutorials/management/ip-allowlists/setup-whitelist",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/setup-whitelist.json",
+      "output_sha256": "fd86df28fc2571c933f7518512a7c70dd7aa9451840aff646ee1866351cedc71"
+    },
+    {
       "page": "shared-responsibilities",
       "page_url": "tutorials/get-started/shared-responsibilities",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/shared-responsibilities.json",
@@ -1152,10 +1452,22 @@
       "output_sha256": "5338b87cb40f5a41ec310f704085459849dd540af0ee3a5e884a22de5af5f4c9"
     },
     {
+      "page": "single-sign-on-with-okta",
+      "page_url": "tutorials/management/identity-management/single-sign-on-with-okta",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/single-sign-on-with-okta.json",
+      "output_sha256": "c934f80b87cf0c2120b9c7fb4d65b03dbe2bb750a580d1bbb474d491066a36b0"
+    },
+    {
       "page": "single-vector-search",
       "page_url": "tutorials/development/search-and-query/single-vector-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json",
       "output_sha256": "a9009e8d131f19c713349356715989fb793923ec49c8af501fddbd743da4f507"
+    },
+    {
+      "page": "slow-log-reference",
+      "page_url": "tutorials/management/slow-logs/slow-log-reference",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/slow-log-reference.json",
+      "output_sha256": "6d7183973b094be501284c58526fb13ec96ccd9aa119188bf352fba79930ddb7"
     },
     {
       "page": "slt-sort-index-type",
@@ -1216,6 +1528,12 @@
       "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/struct-array-limits.json",
       "output_sha256": "b8383774ce6b9e30aee7f1a1e92b8d1eaadc00e2a459cbfc261478900189dc3b"
+    },
+    {
+      "page": "switchover-and-failover",
+      "page_url": "tutorials/management/clusters/global-cluster/switchover-and-failover",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/switchover-and-failover.json",
+      "output_sha256": "59cca2e9b92b71e563408817fbe5ee603f7bab58007a45f81cbbb5db5ea0f59b"
     },
     {
       "page": "tencent-private-link",
@@ -1294,6 +1612,12 @@
       "page_url": "tutorials/management/billing-management/understand-byoc-billing",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/understand-byoc-billing.json",
       "output_sha256": "8557481805f0777181bf00b04cb59561baaefaf973f84994a6235e1fdd1ad419"
+    },
+    {
+      "page": "understand-lake-search-usage",
+      "page_url": "tutorials/management/clusters/on-demand-compute/understand-lake-search-usage",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/understand-lake-search-usage.json",
+      "output_sha256": "cb3b1a12673921eb33bd077b5db2240ba8559c21e7e7d9dcf9e88a552db9d526"
     },
     {
       "page": "update-billing-profile",
@@ -1410,6 +1734,30 @@
       "output_sha256": "ca8b13be8f905a500d723d74125e05a62705915cc275bf136031ddb9d7bffa15"
     },
     {
+      "page": "via-backup-files",
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-backup-files",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/via-backup-files.json",
+      "output_sha256": "2ba385604835ade54b6e6baf832f4981b222ea2b8fa6cb432bf486e6510ddef4"
+    },
+    {
+      "page": "via-endpoint",
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-endpoint",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/via-endpoint.json",
+      "output_sha256": "ab58d81e68ec49efb8c6e092165ee9a8764a64384cc9038591cbcafb9a4ec4f8"
+    },
+    {
+      "page": "via-stage",
+      "page_url": "tutorials/management/migrations/migrate-from-milvus/via-stage",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/via-stage.json",
+      "output_sha256": "59021af9c55eba60353c96ae0c02143f057a58859d59d188e8d743685fd3a375"
+    },
+    {
+      "page": "view-activities",
+      "page_url": "tutorials/management/auditing/view-activities",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-activities.json",
+      "output_sha256": "ab04b76690b81498e2f441008491c4af88747114fc4c4ebd40f8724ef1e5b259"
+    },
+    {
       "page": "view-cluster-metric-charts",
       "page_url": "tutorials/management/metrics-alerts/view-cluster-metric-charts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-cluster-metric-charts.json",
@@ -1456,6 +1804,12 @@
       "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-base-prompts",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-base-prompts.json",
       "output_sha256": "89d57af4774220071f1d8687c96e33bcb62401c81fec1f9be699de6d6d8c6d86"
+    },
+    {
+      "page": "zilliz-cloud-ips",
+      "page_url": "tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips",
+      "receipt": "generated/zh-CN/manifests/localized-pages/guides/zilliz-cloud-ips.json",
+      "output_sha256": "7c955c84eb4b66bf37885f55a1cbf77766720668152c853aef899a691c1a5fd3"
     },
     {
       "page": "zilliz-cluster-connection-prompts",

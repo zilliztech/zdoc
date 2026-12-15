@@ -150,7 +150,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📥 [数据回填](./data-backfill)功能会基于主键，从 Parquet 文件中对现有实体的选定字段进行批量更新，支持 `coalesce`、`overwrite` 和 `replace` 模式，还附带无变更预检查功能。
 
-        - ⏱️ [湖检索型的 Keep-warm 策略](./manage-lake-search-clusters#configure-keep-warm-schedule)采用每周运行窗口机制，可在控制台中管理，也可通过 `keepWarm` API 对象进行管理。
+        - ⏱️ [湖检索型的 Keep-warm 策略](./manage-lake-search-clusters)采用每周运行窗口机制，可在控制台中管理，也可通过 `keepWarm` API 对象进行管理。
 
         - 📦 从 Milvus 迁移数据时，现在可以[跳过为每个集合创建索引的步骤](./via-endpoint)，后续再统一构建索引。
 
@@ -460,7 +460,7 @@ import Grid from '@site/src/components/Grid';
 
             - [StructArray 概述](./use-array-of-structs)
 
-        - 🔍   在[迁移时](./via-endpoint#getting-started)可以同步开启 Full-text search 能力。
+        - 🔍   在[迁移时](./via-endpoint)可以同步开启 Full-text search 能力。
 
         - ⏰   为您的集群[设置定时告警间隔时间](./manage-project-alerts)，减少冗余告警信息。
 
@@ -538,7 +538,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📅  [定时扩缩容](./scheduled-scaling)
 
-        - 🔄  从集群备份中跨数据库[恢复部分数据](./restore-from-backup-files#restore-a-partial-cluster)
+        - 🔄  从集群备份中跨数据库[恢复部分数据](./restore-from-backup-files)
 
         - ⚙️  在 Zilliz Cloud 控制台上[创建 JSON Path 索引](./json-indexing)
 

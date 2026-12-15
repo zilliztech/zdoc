@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "slow-log-reference",
+  "page_url": "tutorials/management/slow-logs/slow-log-reference",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/slow-log-reference/.baseline.json",
+        "sha256": "a0fdb1c4bb448e1e7ac8d77e578f2d6afe43287c7d49593893bc0e1fe318e82b"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/slow-log-reference/page.yaml",
+        "sha256": "3dee6cfa47794f2a90c50027a030e38c8a36918054c2486be115cf2dcfba2aaf"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/slow-log-reference/source.md",
+        "sha256": "d4497331ae7aa9243507fd4442ee31baf963bab98870f478f1fea5bc7514d41f"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "214de66a70c023e4823f9e9a580d81400f11579405e7205c71283522e1797b86",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/slow-logs/slow-log-reference.md",
+    "sha256": "6d7183973b094be501284c58526fb13ec96ccd9aa119188bf352fba79930ddb7"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/slow-logs/slow-log-reference.md",
+      "sha256": "6d7183973b094be501284c58526fb13ec96ccd9aa119188bf352fba79930ddb7"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/slow-logs/slow-log-reference.md",
+      "sha256": "8a569cd4f2d2c21387341ed0478d077d7552dc9350e24a437ff0ad13210cdee1"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvsD5YLlJ6F5"
+}

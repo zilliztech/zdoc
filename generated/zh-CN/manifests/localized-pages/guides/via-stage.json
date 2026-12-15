@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "via-stage",
+  "page_url": "tutorials/management/migrations/migrate-from-milvus/via-stage",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/via-stage/.baseline.json",
+        "sha256": "f33f0f3524f2e2b236a7338b7515f6cdf980012470736a76ed716d2d3703ff24"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/via-stage/page.yaml",
+        "sha256": "091d4911ddd22a761bf06cddb402b1880e0909aac9cef4d2516cf10df2305efa"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/via-stage/source.md",
+        "sha256": "00d5399493236a2d523506647ae1bbfe97433ee2320a7e5f5fc475be9f41360f"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "5f15e2df4d563377bd0079844256fd40275291c5afc1c3a50ba868f2939f5282",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-milvus/via-stage.md",
+    "sha256": "59021af9c55eba60353c96ae0c02143f057a58859d59d188e8d743685fd3a375"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/migrations/migrate-from-milvus/via-stage.md",
+      "sha256": "59021af9c55eba60353c96ae0c02143f057a58859d59d188e8d743685fd3a375"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvmSFOc4a0Aq"
+}

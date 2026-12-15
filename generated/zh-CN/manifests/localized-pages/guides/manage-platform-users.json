@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "group": "guides",
+  "page": "manage-platform-users",
+  "page_url": "tutorials/management/identity-management/manage-platform-users",
+  "inputs": {
+    "master_commit": "2652f4533de954d45da6c6f863f170fac7313eea",
+    "dev_commit": "dc9645304350cb6fbdb7606a0f96a2317e95c42e",
+    "source_files": [
+      {
+        "path": "config/guides/zh-CN/Variables.json",
+        "sha256": "e5509c5dcc2799c267ca4014e90270aa6fec321a11269df11b3007a987ff0cd8"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-platform-users/.baseline.json",
+        "sha256": "6d7008554d793538b02ebb1f16ed7e613cb0939b3dc11ca9fd0690c4a5ff01de"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-platform-users/page.yaml",
+        "sha256": "24f470b5a8f23aa1d8c37a87aab4a8b491afb68c6954fa6588d76e542b534978"
+      },
+      {
+        "path": "localized-docs/zh-CN/guides/pages/manage-platform-users/source.md",
+        "sha256": "7c88cb79edfafa775ed38d3e326b1703af0bf0d4c1147fd33e321828cd837760"
+      }
+    ],
+    "md2md_version": "1.3.0",
+    "navigation_digest": "1f8f2e7d70dc1f6bd4a693cb2eec3a12efb917acb741d413b114c0ea802a6859",
+    "image_base_url": "https://zdoc-images.oss-cn-hangzhou.aliyuncs.com",
+    "images": []
+  },
+  "output": {
+    "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-platform-users.md",
+    "sha256": "266245b6dff60509af14408a55ba6ef8faccc090f3c952920f18cad8ad5d907a"
+  },
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/zh-CN/guides/tutorials/management/identity-management/manage-platform-users.md",
+      "sha256": "266245b6dff60509af14408a55ba6ef8faccc090f3c952920f18cad8ad5d907a"
+    },
+    {
+      "manual": "guides-byoc",
+      "path": "content/zh-CN/byoc/tutorials/management/identity-management/manage-platform-users.md",
+      "sha256": "4a3a88d6c29487a92839e60cf7d6dec51d231a8b5a20c7fbd83060ffe2023fc1"
+    }
+  ],
+  "channel": null,
+  "fetch_run_id": "49612936076",
+  "reference_record_id": "recvsCZj1qcN4V"
+}

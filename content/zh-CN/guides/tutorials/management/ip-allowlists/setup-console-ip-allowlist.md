@@ -9,17 +9,15 @@ deprecate_since: FALSE
 notebook: FALSE
 description: "默认情况下，组织用户可以从任意 IP 地址访问组织 Web 控制台。为限制访问并提升安全性，您可以为 Web 控制台配置 IP 白名单。配置后用户只能从指定的 IP 地址访问控制台，例如公司网络的 IP 地址。 | Cloud"
 type: origin
-token: LgvSwz0qxiSMbik6BlbcSiTpn6g
-sidebar_position: 1
+token: zh-setup-console-ip-allowlist
+sidebar_position: 111
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/localized-docs/zh-CN/guides/pages/setup-console-ip-allowlist/source.md"
 displayed_sidebar: default
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # 设置控制台 IP 白名单
@@ -60,7 +58,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmin14al802xyx20i2xtxddqf" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 在左侧导航栏中，点击 **组织设置**。
 
@@ -68,7 +66,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. 输入要添加的 IP 地址，点击 **保存**。
 
-</Procedures>  
+</Procedures>
 
 ## 查看 IP 地址\{#view-ip-address}
 
@@ -78,7 +76,7 @@ import Procedures from '@site/src/components/Procedures';
 
 ![UYusbiBkUolCwoxMgVAcqzpBnHg](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/uyusbibkuolcwoxmgvacqzpbnhg.png "UYusbiBkUolCwoxMgVAcqzpBnHg")
 
-<Procedures>  
+<Procedures>
 
 1. 进入目标组织，在左侧导航栏中点击 **组织设置**。
 
@@ -96,7 +94,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <Supademo id="cmin1k7zi00011n0i5c3bc7qj" title=""  />
 
-<Procedures>  
+<Procedures>
 
 1. 在左侧导航栏中，点击 **组织设置**。
 
@@ -139,4 +137,3 @@ import Procedures from '@site/src/components/Procedures';
 1. **使用动态 IP 时应如何配置白名单？**
 
     如果您的互联网服务提供商（ISP） 会轮换 IP 地址，建议您在白名单中添加一个较小的 CIDR（例如 `/29` 或 `/28`）以覆盖您的 IP 范围。
-
