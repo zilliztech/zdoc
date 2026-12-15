@@ -65,6 +65,113 @@ StructArray Field 会为每个 Struct subfield 存储一个数组值。定义 St
 | 嵌套的 `Array`、`ArrayOfVector`、`Struct` 或 `ArrayOfStruct` | 不支持 | StructArray Field 不能包含嵌套数组、嵌套 Vector 数组、嵌套 Struct Field 或嵌套 Array-of-Struct Field。 |
 | `Array<Array>` | 支持 | 将 subfield 定义为 `DataType.ARRAY`，设置标量 `element_type` 和内层数组的 `max_capacity`。每个 Struct 元素持有一个内层数组。在子字段上设置 `nullable=True` 允许内层数组为 null，设置 `element_nullable=True` 允许内层数组中的值为 null。 |
 
+## 创建带有 StructArray Field 的 Collection \{#create-a-collection-with-a-structarray-field}
+
+要创建 StructArray Field，请先定义每个元素使用的 Struct Schema。然后添加 Array Field，并将其 element type 设置为 Struct。
+
+1. 创建 Collection Schema。
+
+1. 添加 Collection 级 Field，例如 Primary Key 和文章级 Field。
+
+1. 为 StructArray Field 内部存储的元素创建 Struct Schema。
+
+1. 向 Struct Schema 添加 Scalar 和 Vector subfield。
+
+1. 添加一个 `element_type=DataType.STRUCT` 的 Array Field。
+
+1. 将 `struct_schema` 设置为 Struct Schema。
+
+1. 设置 `max_capacity`，限制每个 Entity 可以在该 Field 中存储多少个 Struct 元素。
+
+```python
+from pymilvus import MilvusClient, DataType
+
+client = MilvusClient(
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN",
+)
+
+schema = client.create_schema(
+    auto_id=False,
+    enable_dynamic_field=False,
+)
+
+# Collection-level fields.
+schema.add_field(
+    field_name="doc_id",
+    datatype=DataType.INT64,
+    is_primary=True,
+)
+schema.add_field(
+    field_name="title",
+    datatype=DataType.VARCHAR,
+    max_length=512,
+)
+schema.add_field(
+    field_name="category",
+    datatype=DataType.VARCHAR,
+    max_length=128,
+)
+schema.add_field(
+    field_name="title_vector",
+    datatype=DataType.FLOAT_VECTOR,
+    dim=4,
+)
+
+# Struct schema used by each element in the StructArray field.
+chunk_schema = client.create_struct_field_schema()
+chunk_schema.add_field(
+    field_name="text",
+    datatype=DataType.VARCHAR,
+    max_length=65535,
+)
+chunk_schema.add_field(
+    field_name="section",
+    datatype=DataType.VARCHAR,
+    max_length=128,
+)
+chunk_schema.add_field(
+    field_name="page",
+    datatype=DataType.INT64,
+)
+chunk_schema.add_field(
+    field_name="quality_score",
+    datatype=DataType.FLOAT,
+)
+chunk_schema.add_field(
+    field_name="has_code",
+    datatype=DataType.BOOL,
+)
+
+# Vector subfield for EmbeddingList search.
+chunk_schema.add_field(
+    field_name="emb_list_vector",
+    datatype=DataType.FLOAT_VECTOR,
+    dim=4,
+)
+
+# Vector subfield for element-level search.
+chunk_schema.add_field(
+    field_name="emb",
+    datatype=DataType.FLOAT_VECTOR,
+    dim=4,
+)
+
+# Add the StructArray field.
+schema.add_field(
+    field_name="chunks",
+    datatype=DataType.ARRAY,
+    element_type=DataType.STRUCT,
+    struct_schema=chunk_schema,
+    max_capacity=1000,
+)
+
+client.create_collection(
+    collection_name="tech_articles",
+    schema=schema,
+)
+```
+
 ## 添加标量 array 子字段 \{#add-a-scalar-array-subfield}
 
 Struct subfield 可以是标量 `ARRAY`。此时每个 Struct 元素持有一个内层数组，例如每个 chunk 对应一个标签列表。定义该 subfield 时使用 `DataType.ARRAY`、标量 `element_type` 以及内层数组的 `max_capacity`。
@@ -375,113 +482,6 @@ curl --request POST \
 
 关于特定版本支持、Nullable 行为和其他限制，请参阅 [StructArray 限制](./struct-array-limits)。
 
-## 创建带有 StructArray Field 的 Collection \{#create-a-collection-with-a-structarray-field}
-
-要创建 StructArray Field，请先定义每个元素使用的 Struct Schema。然后添加 Array Field，并将其 element type 设置为 Struct。
-
-1. 创建 Collection Schema。
-
-1. 添加 Collection 级 Field，例如 Primary Key 和文章级 Field。
-
-1. 为 StructArray Field 内部存储的元素创建 Struct Schema。
-
-1. 向 Struct Schema 添加 Scalar 和 Vector subfield。
-
-1. 添加一个 `element_type=DataType.STRUCT` 的 Array Field。
-
-1. 将 `struct_schema` 设置为 Struct Schema。
-
-1. 设置 `max_capacity`，限制每个 Entity 可以在该 Field 中存储多少个 Struct 元素。
-
-```python
-from pymilvus import MilvusClient, DataType
-
-client = MilvusClient(
-    uri="YOUR_CLUSTER_ENDPOINT",
-    token="YOUR_CLUSTER_TOKEN",
-)
-
-schema = client.create_schema(
-    auto_id=False,
-    enable_dynamic_field=False,
-)
-
-# Collection-level fields.
-schema.add_field(
-    field_name="doc_id",
-    datatype=DataType.INT64,
-    is_primary=True,
-)
-schema.add_field(
-    field_name="title",
-    datatype=DataType.VARCHAR,
-    max_length=512,
-)
-schema.add_field(
-    field_name="category",
-    datatype=DataType.VARCHAR,
-    max_length=128,
-)
-schema.add_field(
-    field_name="title_vector",
-    datatype=DataType.FLOAT_VECTOR,
-    dim=4,
-)
-
-# Struct schema used by each element in the StructArray field.
-chunk_schema = client.create_struct_field_schema()
-chunk_schema.add_field(
-    field_name="text",
-    datatype=DataType.VARCHAR,
-    max_length=65535,
-)
-chunk_schema.add_field(
-    field_name="section",
-    datatype=DataType.VARCHAR,
-    max_length=128,
-)
-chunk_schema.add_field(
-    field_name="page",
-    datatype=DataType.INT64,
-)
-chunk_schema.add_field(
-    field_name="quality_score",
-    datatype=DataType.FLOAT,
-)
-chunk_schema.add_field(
-    field_name="has_code",
-    datatype=DataType.BOOL,
-)
-
-# Vector subfield for EmbeddingList search.
-chunk_schema.add_field(
-    field_name="emb_list_vector",
-    datatype=DataType.FLOAT_VECTOR,
-    dim=4,
-)
-
-# Vector subfield for element-level search.
-chunk_schema.add_field(
-    field_name="emb",
-    datatype=DataType.FLOAT_VECTOR,
-    dim=4,
-)
-
-# Add the StructArray field.
-schema.add_field(
-    field_name="chunks",
-    datatype=DataType.ARRAY,
-    element_type=DataType.STRUCT,
-    struct_schema=chunk_schema,
-    max_capacity=1000,
-)
-
-client.create_collection(
-    collection_name="tech_articles",
-    schema=schema,
-)
-```
-
 ## 理解 StructArray Field path \{#understand-structarray-field-paths}
 
 创建 StructArray Field 后，请使用 `structArray[subfield]` 路径语法引用它的 subfield。创建 Index、搜索 Vector subfield、输出 subfield 或构建 Scalar Filter 时都使用此语法。
@@ -514,6 +514,130 @@ schema.add_field(
 Nullable StructArray Field 仅在 兼容 Milvus v3.0.x 的集群 中可用。对于 Nullable StructArray Field，Entity 可以提供有效的 StructArray value，也可以将整个 Field 设为 `null`。插入有效的 StructArray value 时，所有 subfield 应同时为 null 或同时具有有效值。如果某些 subfield 为 null 而其他 subfield 为有效值，会导致错误。详情请参阅 [StructArray 限制](./struct-array-limits)。
 
 </Admonition>
+
+## 在 External Collection 中使用 StructArray 字段 | Milvus 3.0.7\{#use-a-structarray-field-in-an-external-collection}
+
+External Collection 可以包含 StructArray 字段，其元素从外部数据源中的 Struct 或 Struct 列表列读取。与 Managed Collection 不同，External Collection 中的 StructArray 字段通过 `external_field` 映射到源列，规则如下：
+
+- External Collection 中的每个 StructArray 字段都必须将 `external_field` 设置为存储 Struct 负载的源列。这适用于所有外部格式，例如 `parquet`、`lance-table`、`vortex`、`iceberg-table` 和 `milvus-table`。如果缺少此映射，Collection 创建将失败。
+- 父字段可以重命名：Zilliz Cloud 字段名可以与 `external_field` 中指明的源列名不同。
+- 子字段会选择映射源列下同名的子项。允许选择源子项的子集。不支持子字段重命名：每个子字段会读取同名的源子项。
+- 保存向量数组的子字段使用 `ArrayOfVector` 元素类型；标量子字段使用相应的数据类型。
+
+源列可以存储单个 Struct 对象，也可以存储 Struct 对象列表。Milvus 将其读入 StructArray 行的规则如下：
+
+| 源值 | StructArray 行 |
+| --- | --- |
+| 非 Null 的 Struct 对象 | 单元素数组 |
+| Null Struct 对象 | Null 行 |
+| 非 Null 的 Struct 对象列表 | 元素顺序相同的数组 |
+| 空列表 | 非 Null 的空数组 |
+| Null 列表 | Null 行 |
+
+非 Null 列表中包含 Null Struct 对象是无效的，并且会导致刷新失败。子字段的可空性遵循 [StructArray 限制](./struct-array-limits) 中描述的子字段约定：只有在子字段声明为可空时，才允许子字段值为 Null。
+
+以下示例公开了一个 `clips` StructArray 字段，该字段映射到同样名为 `clips` 的源列。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+from pymilvus import MilvusClient, DataType
+
+client = MilvusClient(
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN",
+)
+
+schema = client.create_schema()
+
+schema.add_field(
+    field_name="product_id",
+    datatype=DataType.INT64,
+    # highlight-next-line
+    external_field="id",
+)
+schema.add_field(
+    field_name="embedding",
+    datatype=DataType.FLOAT_VECTOR,
+    dim=768,
+    external_field="vector",
+)
+
+# highlight-start
+clips_schema = client.create_struct_field_schema(nullable=True, external_field="clips")
+clips_schema.add_field("score", DataType.INT64, nullable=True)
+clips_schema.add_field("tag", DataType.VARCHAR, max_length=512, nullable=True)
+schema.add_field(
+    field_name="clips",
+    datatype=DataType.ARRAY,
+    element_type=DataType.STRUCT,
+    max_capacity=1000,
+    nullable=True,
+    external_field="clips",
+    struct_schema=clips_schema,
+)
+# highlight-end
+
+schema.external_source = "s3://s3.<region-id>.amazonaws.com/<bucket>/videos/"
+schema.external_spec = '''{
+    "format": "parquet",
+    "extfs": {
+        "cloud_provider": "aws",
+        "region": "us-west-2",
+        "use_iam": "true"
+    }
+}'''
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "video_clips",
+    "schema": {
+        "fields": [
+            {"fieldName": "product_id", "dataType": "Int64", "externalField": "id"},
+            {"fieldName": "embedding", "dataType": "FloatVector", "externalField": "vector", "elementTypeParams": {"dim": "768"}}
+        ],
+        "structFields": [
+            {
+                "fieldName": "clips",
+                "externalField": "clips",
+                "nullable": true,
+                "fields": [
+                    {"fieldName": "score", "dataType": "Array", "elementDataType": "Int64", "elementNullable": true},
+                    {"fieldName": "tag", "dataType": "Array", "elementDataType": "VarChar", "elementNullable": true, "elementTypeParams": {"max_length": "512"}}
+                ]
+            }
+        ],
+        "externalSource": "s3://s3.<region-id>.amazonaws.com/<bucket>/videos/",
+        "externalSpec": "{\"format\": \"parquet\", \"extfs\": {\"cloud_provider\": \"aws\", \"region\": \"us-west-2\", \"use_iam\": \"true\"}}"
+    }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+<Admonition type="info" icon="📘" title="说明">
+
+- 在 cURL 示例中，标量子字段通过 RESTful API 声明为标量类型的 `Array`，而 `elementNullable` 声明单个 Struct 元素中是否允许使用 Null 值。
+- 子字段路径（例如 `clips[score]`）会自动解析。查询 Collection 时，StructArray 字段会以对象数组形式返回，Null 源值会返回为 `null`。
+
+</Admonition>
+
+对于 `milvus-table` External Collection，StructArray 父字段定义必须与源快照 Schema 匹配，而所选子字段可以是源子项的子集。详情请参见 [将快照数据公开为 External Collection](https://milvus.io/docs/snapshot-use-cases.md)。
+
+Collection 创建完成后，请按照 [创建 External Collection](./create-external-collection) 中的说明创建索引并刷新 Collection。如果之后要公开更多源字段，请参见 [修改 External Collection Schema](./alter-external-collection-schema)。
 
 ## 向现有 Collection 添加 StructArray Field \{#add-a-structarray-field-to-an-existing-collection}
 
