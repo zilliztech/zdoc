@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-integrations-prompts",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-integrations-prompts",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/zilliz-integrations-prompts.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-integrations-prompts.json",
+    "file_sha256": "b2cf4ac73674d2890b8da8f7158c770869aeef339c0f52a2213dbbf8dacc2887",
+    "channels": {
+      "current_sha256": "21778ef0c32b24b4656d2a09fdc7564eb2ec7d286e7f36316721d6fb419f8c5a",
+      "next_sha256": "21778ef0c32b24b4656d2a09fdc7564eb2ec7d286e7f36316721d6fb419f8c5a"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "38152bbfe1065994390f7de697c9c4aeac83151d53af674f1e3ccb6f01053e53",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:11.300Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "db70af4cdb889521156234df776a0fba0ded02dc62301763e1e3fd5ae516461e",
+      "zh_sha256": "dad003b26a673390cc8dba5cc58e0f53632f4d0ec401a2031625b617f8053a22",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prompt",
+      "en_sha256": "e4345e6e47799131a5215eea8ccbe031d6e55a194f4145d681b9b9ca1bc1268e",
+      "zh_sha256": "9f7ace5f12aae0755eca1a94e30546ef32e30ca86b5d8d73d363fbcdcae82893",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "dcdb2d50a77f058da23e69b270d3dcac746cdc3112dcfe9864380851dcd90dfc"
+        }
+      ]
+    }
+  ]
+}

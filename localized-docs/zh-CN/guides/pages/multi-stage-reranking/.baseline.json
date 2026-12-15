@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "page_id": "multi-stage-reranking",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "multi-stage-reranking",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/architecture/best-practices/multi-stage-reranking.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/multi-stage-reranking.json",
+    "file_sha256": "e8fafbe2ddcbb2b1aba8566a1918c5a77d7290ad0a0e45b7313f96c1a41797d3",
+    "channels": {
+      "current_sha256": "3e24c4fcb3850120e20d8107ddacaa9a0c836d9ed45cafd747adceff6cdd5942",
+      "next_sha256": "3e24c4fcb3850120e20d8107ddacaa9a0c836d9ed45cafd747adceff6cdd5942"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "23e32246350c9cf40de7123d9ef47afc6a6829332276ab35d8c0d7b1e8f45743",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:04.885Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "fb91620a7ecc8461c181059efc65a3d11caa8cca4851fb620e2bdef4a121ee66",
+      "zh_sha256": "a435b88535f9777343bc3c5be0d988d5b85477b69f93ea3c1a43590f04b04d4f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-multi-stage-reranking-works",
+      "en_sha256": "9046b5305dd277725029257e26349bf1d42810ed9837ad0846dac154e574771a",
+      "zh_sha256": "03e1aa031ff48b610396021390092046d7c2727be5f2d920b253cb9f254b6a33",
+      "code_blocks": []
+    },
+    {
+      "anchor": "function-chain-operations",
+      "en_sha256": "ddf2dbe0f7becedf4bcd530f6fd45c31fca81b94f7c7b77cabf07f73fb8ff2ad",
+      "zh_sha256": "ae94a88f94b786e8ef919f6a833a8440922855381eec16a81e4e44325975c608",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example-rerank-news-articles",
+      "en_sha256": "762a8fcaae1d882c5efe1522884a197c5b39549db0302ddc3e82565e68ab0730",
+      "zh_sha256": "939e3e773ae76ef19139af055ac9f195b3a55b7c014e63ae851cf65150c4ed70",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "319209d5fe7afc9dd3da8ae5b0489062f6539e79ac5a9b9560f04c5079822a5b",
+      "zh_sha256": "5f8be52d9c98e42c5fcb8609fcfef797d6211f63213f43ff6915c09acbfe48de",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-collection",
+      "en_sha256": "1eeeb6a226b55b1b334f11983f5c470befa376f5d7597f9138ca2035cc253462",
+      "zh_sha256": "21e461298b21809cf687cd5ee4ae9f58e3cea6abb3b029373bfb9bdab41e158e",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "53bb6109381c57a8753c532478f4db6280603a08ecec3fa01eb65b69e2bcc5c0"
+        }
+      ]
+    },
+    {
+      "anchor": "insert-sample-data",
+      "en_sha256": "1f9fac8c8b03ff434a1c8c97ee7ef6eaa837ce55348ac2ae2041b8e49e09f4e5",
+      "zh_sha256": "0c25024ee5b29955ad1e6ee66b9a12beeeff333d94572a4a36d718dd941ea314",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "25636c9190bdef8462969f1e6acf211902d0027a34aaeab5c99adafd6923949a"
+        }
+      ]
+    },
+    {
+      "anchor": "configure-function-chains",
+      "en_sha256": "e0deeb5975a15959b6bfd59a1888bc790ba967ec7e145235c17e410a811aee0f",
+      "zh_sha256": "db3de64e6f831df351b6160a5f45c1960dc758d0dd43b14dbeb9dcd530a02a07",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "16086963532c9a79e098554aa22947e7ea04fc39acae0991dd9ea9e940f6bb85"
+        }
+      ]
+    },
+    {
+      "anchor": "run-vector-search",
+      "en_sha256": "d9da61e178f1d122ce4e75f8b3a6771ed590ecc9aad9b6b2a7bb986b142a7368",
+      "zh_sha256": "30725ffc911ef768b6ca2d4af34c657f494b6477699c8621cdb25fafdb52bd7c",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "ab167dd7b4e91693cd26f33f4b871839abd37fec4a687f954e41fb98c5276ec6"
+        }
+      ]
+    },
+    {
+      "anchor": "understand-the-results",
+      "en_sha256": "7df35ca11de99021e84a665ba193d51e730c1d8a9d9e0902272704e4a90b51c5",
+      "zh_sha256": "8e8d9025488d0c7ba6028306e21f920678b16570089652336d124b8a18e0169e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "1-initial-segment-candidates",
+      "en_sha256": "f547e6ac264703296f3942d7c322f60d11ede0c4b53e1d845a7095864d750005",
+      "zh_sha256": "f43f1f7012e8a0507382abb165d9e08fec8f59262926bfa3030a772b15dab6a9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "2-l0-combine-similarity-and-popularity",
+      "en_sha256": "608a1ed10b0130abb8e44e19a087d2d7f066b71a4c841668366711435d915811",
+      "zh_sha256": "840d0a4a366b65f951939742a772e660396cf1af087b9198b9c2fc4401fd9b47",
+      "code_blocks": []
+    },
+    {
+      "anchor": "3-l1-incorporate-freshness",
+      "en_sha256": "ae608178ca54d416f42b2ae967e41591affefccc140ceef35bb717828bef7cd7",
+      "zh_sha256": "01dfba3d790d62d47a54b974129e48026433b97d41dcd6680396a0095e1c743f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "4-l2-sort-and-limit-global-candidates",
+      "en_sha256": "001ed118235cffba6732ca20b2986f3e8dfae1c9b71955d70f80a9835b78c286",
+      "zh_sha256": "295d5ec104a470232c6e08f95d34e03a70c041822090d061f43eabbb6baf1807",
+      "code_blocks": []
+    },
+    {
+      "anchor": "candidates-ranked-before-the-l2-limit",
+      "en_sha256": "a57279a5dee5530f282286748d034b5fd9774a605216c9b39cb22c85ee20b382",
+      "zh_sha256": "de1a5961614c4552758408c3bc396c87e9159e67846e15d70d6115f67442886d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "returned-search-results",
+      "en_sha256": "f0bbd75a036763cc84bb1942b30bb9e104614f439b0737cfdb702d7a2eaa5d97",
+      "zh_sha256": "d172d806d5f4a08589a7bea97171a4f52a0566c57629447872edf6f4bfdb37b8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "control-candidate-counts-with-limits",
+      "en_sha256": "8cb58e6678c0527693107d5044638f8c4be6a8dd740d61fc98cd9561edf818cf",
+      "zh_sha256": "a72613fe760e3c2dd8b66f8917248001680736103e04140ebb1d966ce57c0e8f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "6b6950c8b8c0e54aa475578a2ec33bf19a2319f71df149b6aec514bbf831baac",
+      "zh_sha256": "d259a2780bd46dd467529eb41d112b0b1073e53860092ddc124cb77e94eddd09",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits-and-considerations",
+      "en_sha256": "e55e1ad83e8eb3b4ad262c2820a13f15c4c1222c60678ae2b6d662665b618fcd",
+      "zh_sha256": "70699180bead44862ba6bb9e35e3bfc09fe99553d2c20089fcc849c25d367062",
+      "code_blocks": []
+    }
+  ]
+}

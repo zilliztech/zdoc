@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "page_id": "quick-start-to-lake-search",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "quick-start-to-lake-search",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/quick-start-to-lake-search.json",
+    "file_sha256": "9b89a5025926eaf8b64089062cf0fe74ca6028f087494dee735711ddf847f72f",
+    "channels": {
+      "current_sha256": "66597b45f7714b2998fee13f4871bd62b81c7d83ac2b55dacdb425fe1e8f9cab",
+      "next_sha256": "66597b45f7714b2998fee13f4871bd62b81c7d83ac2b55dacdb425fe1e8f9cab"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "9271e29f63a79404a20e1aefc9f8ca11411ddb6773798637a8c51d00199e9dfe",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:04.195Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "4df16df177bb0fc969c57e8a0dabd6017be7b7ae93faf4a671f79821d8efa8e7",
+      "zh_sha256": "e5cdd9fbafc55c44822ae5d2ff82fe519b17b231f8d6948d99ca5fda98591597",
+      "code_blocks": []
+    },
+    {
+      "anchor": "step-1-connect-to-a-project-endpoint",
+      "en_sha256": "d0d0fb32815f0a0bdcdd8c276c619e6e2c0ea34ede01eb87bfe12f89c75591b4",
+      "zh_sha256": "48bff17ec2dd704e906963440efa7c9949ca0656b198db8769efab5b7f494c9c",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "963745795e73b58652639396aec50b82471375bb0be2df70b1f99c5b635cc6b3"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "9a55a9645384958f5ba20b3e6332346baba4dc38a75590f594ac191e4f20b0c4"
+        }
+      ]
+    },
+    {
+      "anchor": "step-2-optional-create-a-database",
+      "en_sha256": "aeabb04da7466a3903662f8e179ebd92df43df40dd07adfc3f49a29f63b5bedf",
+      "zh_sha256": "5220404aab1e2959fbe63f7dc7c88808930522c12def84f44120e49ec651bba7",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "02260d679de42eb9f4f69cb73ed33e30d78b76fbdab7867bf33305c2fad58e2d"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "c25d90c2db929b607df1ef0a52967b1fd66b141a1327bbf5a9f06576767734c3"
+        }
+      ]
+    },
+    {
+      "anchor": "step-3-create-a-collection",
+      "en_sha256": "241e4505bb22eea505f12813d65aae2333ef343d85374198f1e6c7e67e083f35",
+      "zh_sha256": "20877b2d2ca237903044bed6ee247b374fb07ec19e1319a55ac24f3ed880df53",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "ada9e460527bbb47120cbf8586b564b8850ea52665058223f8b6da6804299908"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "cf39ce5c613dc4e4d6e6b96f16d890149c3fef6b13bea6276422587f2cd47c6c"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "ad4914cd1a436d078e053b5280aef39fefa3a758a036ca6027e9e587e20a2bab"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "f109e1902c7f039e70b38ae1d248370056bfa49d2e7002c933f922846bc0c539"
+        }
+      ]
+    },
+    {
+      "anchor": "step-4-create-indexes",
+      "en_sha256": "d0616f043864e33271ce956d8077e4fd76981df384faff018095fe5e60166372",
+      "zh_sha256": "f8ce6bc905d68ddbfda8c27c64c6c357cad3a9e83fbdd7ee132fde6ff61f4cf7",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "987bb6730c3bd996e6179ed2cfb5c9340b443e47aa668d4cef80bd63f6fb4518"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "009c45c223e8f04bd0025015bb63b5a51bfc9cdccd8d0ea747655011b370ba1a"
+        }
+      ]
+    },
+    {
+      "anchor": "step-5-import-data",
+      "en_sha256": "4d2dab5fc6ff29e56d063739882d693279a2aed9a6afa37733661b294eaaeceb",
+      "zh_sha256": "dd5ad10bfdb3ad2caf78de0e07238b9bae7acac226b3af2baf4cfb60d56de514",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "928581821aa133f52dcd4b8430f06cf65574f7c0fdf7b62c91f2324851693cee"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "14052e20e1389ae9008dcdfa2176e97db483a0e0544d1f28f13a4733213e19c8"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "8f6471e3dac6830d34e2d47715e2433a2cba4835ff69652c97bfcb73d6baaaee"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "9f14028327181016889c56cab78c373618aadc15dc749bbb821981e833098d10"
+        }
+      ]
+    },
+    {
+      "anchor": "step-6-create-a-lake-search-cluster",
+      "en_sha256": "f41adaa3de2826aa78e71a6798f3be4c60d04b21e918442ca1fd45fc0cfd437a",
+      "zh_sha256": "e2f3893c523c4cedefdaf5d4f4b004ec82c44a7c7e0fe743791260216fbf8476",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "6b0b08d91c0423479e8d6d579d316c68f9aeedbe0fb7d5c9ff57973303bb2be4"
+        }
+      ]
+    },
+    {
+      "anchor": "step-7-conduct-searches",
+      "en_sha256": "83ae79fd2f1666d473e0a54ffa22521dc8a3a9c9065a8d94a7d2439ab769895d",
+      "zh_sha256": "76992d98d3f4c495ae8fe87a7d7b853f62f5c12f9179cd33f9d6a55df8dcc712",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": true,
+          "en_sha256": "c7afd2bfd92acaa0ab96346a620d2d69c0eec6126dfa78c267404a93c209d2d4"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "b72f68c163e0d9f7ebdf256efacf6de0905d75f27ead576d572a670d3279f001"
+        }
+      ]
+    }
+  ]
+}

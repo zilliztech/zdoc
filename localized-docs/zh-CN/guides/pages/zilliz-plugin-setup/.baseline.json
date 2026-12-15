@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-plugin-setup",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-plugin-setup",
+    "dev_commit": "6cecd2b8a83abe1d6574b8ebc4e2b01b391dac29",
+    "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-plugin/zilliz-plugin-setup.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-plugin-setup.json",
+    "file_sha256": "5156e7abb7c27f3b5622ebb58e23d9d9f1edc84f6ca815ce6a88a604af615018",
+    "channels": {
+      "current_sha256": "aa55786a54bfba52279b2f65ecdfd4f62bb64a06627d54dfe21c28962ed55818",
+      "next_sha256": "aa55786a54bfba52279b2f65ecdfd4f62bb64a06627d54dfe21c28962ed55818"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "3a5f404152138a6594724123005b8eb1af2939f31d695eddc01d58f4d3d213fb",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-14T19:23:11.086Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "afb38fdc3c19827612bf91d03b8759b08d9b4a657f1d1f58911bf1c16a0eaf84",
+      "zh_sha256": "fbfca78d6accd87c2ec4e97fec4b9f478533ebb075261df648e33f8bdf7a5eeb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prerequisites",
+      "en_sha256": "cf4d933279bbefec6cca0445bc12c040a649c1cfa52343d3a3639a4807bcc71e",
+      "zh_sha256": "e04b883e973d2959bb85d91ea5789b91ce3f9683c13b8287161416c047338d49",
+      "code_blocks": []
+    },
+    {
+      "anchor": "setup-procedure",
+      "en_sha256": "7d45494fa930b68c534eee28574b98194f10f3a63e73ff54188c43ce782528ac",
+      "zh_sha256": "4777ea89eddbe47e64d52496a0d2a3694b47e732901d945e4d6058536f511b06",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "fc86c087efdc25ea002cb0d5b13992f3c2d91eeddef7ac2e28cef1d0b3c833d4"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "70fb466fda770e3dcc1a5aa0cfecc2e74c46c9cdba0ab36285c17e729c58e126"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "fc86c087efdc25ea002cb0d5b13992f3c2d91eeddef7ac2e28cef1d0b3c833d4"
+        }
+      ]
+    },
+    {
+      "anchor": "next-steps",
+      "en_sha256": "781f16d9e75bdda91236632b5171b744d588d0e1d7e36562c86e40bbbbcb2194",
+      "zh_sha256": "3388deb521b202cab538b47381fd6480c5a037fcaa6d3c243e6abdb7e42f2964",
+      "code_blocks": []
+    }
+  ]
+}
