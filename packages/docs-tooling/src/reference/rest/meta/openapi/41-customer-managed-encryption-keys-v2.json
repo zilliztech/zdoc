@@ -1782,6 +1782,7 @@
                         },
                         "data": {
                           "type": "object",
+                          "description": "The cloud-specific authorization materials.",
                           "properties": {
                             "iamPolicy": {
                               "type": "string",
@@ -1831,18 +1832,27 @@
                                 }
                               }
                             },
-                            "permission": {
+                            "recommendedRoles": {
                               "type": "array",
-                              "description": "GCP KMS IAM permissions required on the key.",
+                              "description": "Recommended predefined GCP roles to grant key access. This combination is guidance, not the only supported authorization method.",
                               "items": {
-                                "type": "string"
+                                "type": "string",
+                                "description": "A single recommended role name that the caller should consider granting as part of the customer managed encryption key authorization setup. Each entry identifies one role; the full set of entries describes the roles recommended for enabling access to the key.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "调用方在客户管理加密密钥授权设置中应考虑授予的单个推荐角色名称。每个条目对应一个角色；全部条目描述了为启用密钥访问而推荐的角色集合。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "顧客管理暗号化キーの認可設定の一環として、呼び出し元が付与を検討すべき単一の推奨ロール名。各エントリは 1 つのロールを表し、エントリ全体がキーへのアクセスを有効にするために推奨されるロールの集合を表します。"
+                                  }
+                                }
                               },
                               "x-i18n": {
                                 "zh-CN": {
-                                  "description": "该密钥所需的 GCP KMS IAM 权限。"
+                                  "description": "建议授予密钥访问权限的预定义 GCP 角色。此组合仅为指导建议，并非唯一支持的授权方式。"
                                 },
                                 "ja-JP": {
-                                  "description": "キーに必要な GCP KMS IAM 権限。"
+                                  "description": "キーへのアクセスを許可するために推奨される定義済み GCP ロール。この組み合わせはガイダンスであり、サポートされる唯一の認可方法ではありません。"
                                 }
                               }
                             },
@@ -1921,7 +1931,6 @@
                               }
                             }
                           },
-                          "description": "The cloud-specific authorization materials.",
                           "x-i18n": {
                             "zh-CN": {
                               "description": "云厂商特定的授权材料。"
@@ -1997,11 +2006,12 @@
                     "value": {
                       "code": 0,
                       "data": {
-                        "permission": [
-                          "cloudkms.cryptoKeyEncrypterDecrypter"
-                        ],
                         "googleCloudServiceAccount": "cmek-example@zilliz-project.iam.gserviceaccount.com",
-                        "gcpProjectId": "zilliz-project"
+                        "gcpProjectId": "zilliz-project",
+                        "recommendedRoles": [
+                          "roles/cloudkms.cryptoKeyEncrypterDecrypter",
+                          "roles/cloudkms.cryptoKeyViewer"
+                        ]
                       }
                     },
                     "x-target-response": "OPTION 1"

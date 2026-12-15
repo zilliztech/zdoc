@@ -265,7 +265,10 @@
                                             "model_input_tokens",
                                             "model_output_tokens",
                                             "model_cache_read_tokens",
-                                            "model_cache_write_tokens"
+                                            "model_cache_write_tokens",
+                                            "notebook_cu",
+                                            "spark_cu",
+                                            "ray_cu"
                                           ],
                                           "x-i18n": {
                                             "zh-CN": {
