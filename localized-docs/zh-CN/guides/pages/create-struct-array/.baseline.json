@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "create-struct-array",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
     "en_path": "content/en/guides/tutorials/development/schema/struct-array/create-struct-array.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/create-struct-array.json",
-    "file_sha256": "04f248723ea653f733e9dd7231cd968861bc9e5fd53e6f6d603d451ca80a3466",
+    "file_sha256": "a4c4ed1690f4763065151ac0cbf00edd3685ab675b6ce201b75f59ced7e0f5f4",
     "channels": {
-      "current_sha256": "386677d0e5c9b63887845dc09f1985ec3b8cf891e204baf53a336b155d8f31f9",
-      "next_sha256": "386677d0e5c9b63887845dc09f1985ec3b8cf891e204baf53a336b155d8f31f9"
+      "current_sha256": "a1c30659866714ff44aeb1fb6100e87aa75edae6d7b093260ffee450bd7be2e5",
+      "next_sha256": "a1c30659866714ff44aeb1fb6100e87aa75edae6d7b093260ffee450bd7be2e5"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "3e5880d7e4f20e986ff367764944e7980cad4a1af799c73b086224433fcecfb2",
+    "source_sha256": "36ef5c691302685ebfb8675ebcba95282f30599a9a77aee4a44c9f4fbe8488a8",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:08.376Z"
+    "updated_at": "2026-12-15T00:14:32.507Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -37,6 +37,18 @@
       "en_sha256": "011cd8c43a3f1c79a063cb637bbd570dbdfcda634b978593be42e81320ec71fd",
       "zh_sha256": "ad6ef1bcb7365293a966dab3f5f4bd4f17fe0e5aa39d0395514a9fee73b2e161",
       "code_blocks": []
+    },
+    {
+      "anchor": "create-a-collection-with-a-structarray-field",
+      "en_sha256": "92a34096382f9372a9e4150c669a7b4389915e1a0afcd9ba75d66d9427750de3",
+      "zh_sha256": "8fd86a8c4cb42f11e262e1b2f9edacbd751a8fcf3bc2778899e8728921da6899",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "7c915f4ef704052c67d259fc46d69f6bcf2d96dbb0fba20346817e78f6ae97b6"
+        }
+      ]
     },
     {
       "anchor": "add-a-scalar-array-subfield",
@@ -73,18 +85,6 @@
       ]
     },
     {
-      "anchor": "create-a-collection-with-a-structarray-field",
-      "en_sha256": "ba45192d9c90388e19da0633aa7b2d5c610339f2188f47487a1b4c77e6e50afb",
-      "zh_sha256": "8fd86a8c4cb42f11e262e1b2f9edacbd751a8fcf3bc2778899e8728921da6899",
-      "code_blocks": [
-        {
-          "lang": "python",
-          "customized_for_zh": false,
-          "en_sha256": "7c915f4ef704052c67d259fc46d69f6bcf2d96dbb0fba20346817e78f6ae97b6"
-        }
-      ]
-    },
-    {
       "anchor": "understand-structarray-field-paths",
       "en_sha256": "0f431cddf2135e2b9c5ae09b4d9341d722236b285cf33e32e0250856a0d5a01c",
       "zh_sha256": "d11d4d087c384a4f39b7902bea3fe8051c1720c7f73b2e8ab62f5c42c1fb8a50",
@@ -103,6 +103,23 @@
       ]
     },
     {
+      "anchor": "use-a-structarray-field-in-an-external-collection",
+      "en_sha256": "e8613c55350e8e04698894117ba589eedd1ebb4944167d80732f772ba6a20869",
+      "zh_sha256": "215515bf2f8f05c5a4a3a564c222db772dfe5e5671f6148cf211984895c5f2be",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "b2ad20d4e83990bef656943902052c7623e674a04677c15311eeb533b2bde388"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "93c08ce76343d52652a61b12cde897e54cb90c241ed2f5c6f2e1808fb77dad77"
+        }
+      ]
+    },
+    {
       "anchor": "add-a-structarray-field-to-an-existing-collection",
       "en_sha256": "bdf2efa1d09ad5e85032bb00f671afb54a560e41993406aef7641b5679865102",
       "zh_sha256": "52061ffa34ea6989935ef1907cec7772c959c7acd2eaaa8d4656e84f7997bda5",
@@ -116,7 +133,7 @@
     },
     {
       "anchor": "add-a-subfield-to-an-existing-structarray-field",
-      "en_sha256": "3c767139cb3dabe81ecbb643c1fed590757bab37430269f8e572ef375f0d6f40",
+      "en_sha256": "1581b66ba5cbee97d8fa739e540f55551e6fbf493c53309897af4d447c5d13b0",
       "zh_sha256": "3f2d8b6685ee1c49ca7500825f0fbece745a8f015ca9d5a1401d125858da9f61",
       "code_blocks": []
     },
