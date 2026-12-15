@@ -323,3 +323,7 @@ allow:
   # BYOC shared responsibility matrix.
   - "| Provision Milvus instance |"
   - "| Upgrade Milvus instance |"
+
+  # Google Antigravity plugin capability summary and database-role scope.
+  - "Zilliz Cloud and Milvus vector databases"
+  - "Milvus database roles"
