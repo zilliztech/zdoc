@@ -61,7 +61,7 @@ Zilliz Cloud では、Amazon Simple Storage Service（Amazon S3）と連携し�
         | **権限** | **説明** |
         | --- | --- |
         | Read only | Zilliz Cloud はバケットからファイルを読み取ることのみできます。外部コレクションの基盤となる[外部ボリューム](/docs/external-volume)に使用します。 |
-        | Read write | Zilliz Cloud はバケットに対する読み取りと書き込みの両方を行うことができます。[バックアップのエクスポート](./export-backup-files)、[監査ログの転送](./audit-logs)、[アクセスログの転送](./configure-access-logs)に使用します。 |
+        | Read write | Zilliz Cloud はバケットからの読み取りとバケットへの書き込みの両方を行うことができます。[バックアップのエクスポート](/docs/export-backup-files)、[監査ログの転送](./undefined)、または[アクセスログの転送](./undefined)に使用します。 |
 
 1. **Next** をクリックします。**Create Amazon S3 Bucket** ステップにリダイレクトされます。
 
@@ -285,7 +285,7 @@ AWS コンソールで IAM ロールを作成する前に、Zilliz Cloud コン�
 
 </Procedures>
 
-これで、この連携を使用してバックアップファイルをエクスポートしたり、監査ログを Amazon S3 バケットに転送したりできるようになりました。詳細については、[バックアップファイルのエクスポート](./export-backup-files) または [監査ログ](./audit-logs) を参照してください。
+この連携を使用して、バックアップファイルをエクスポートしたり、監査ログを Amazon S3 バケットに転送したりできるようになりました。詳細については、[バックアップファイルのエクスポート](/docs/export-backup-files) または [監査ログ](./undefined) を参照してください。
 
 ## ストレージ連携をプログラムで作成する\{#create-storage-integration-programmatically}
 

@@ -38,7 +38,7 @@ Zilliz Cloud の大幅なアップデートが一般提供開始されたこと�
 
     プライベートリンクを使用してデータベース接続を設定するには、VPC エンドポイントを Zilliz Cloud に登録してプライベートリンクを作成し、そのリンクをエンドポイントの DNS 名にマッピングする必要があります。
 
-    詳細については、[PrivateLink（AWS）を設定する](./setup-a-private-link-aws) を参照してください。
+    詳細については、[Set up a PrivateLink (AWS)](/docs/setup-a-private-link-aws) を参照してください。
 
 - 大容量ファイルからのデータインポート
 

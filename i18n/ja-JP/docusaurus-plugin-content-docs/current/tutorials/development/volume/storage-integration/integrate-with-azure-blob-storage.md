@@ -208,7 +208,7 @@ Zilliz Cloud では、[Azure Blob Storage](https://azure.microsoft.com/en-us/pro
 
 </Procedures>
 
-これで Azure Blob Storage が Zilliz Cloud と統合され、バックアップファイルをエクスポートできるようになりました。詳細については、[Export Backup Files](./export-backup-files) を参照してください。
+Azure Blob Storage と Zilliz Cloud の統合が完了し、バックアップファイルをエクスポートできるようになりました。詳細については、[Export Backup Files](/docs/export-backup-files) を参照してください。
 
 ## プログラムでストレージ統合を作成する\{#create-storage-integration-programmatically}
 

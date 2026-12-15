@@ -40,7 +40,7 @@ displayed_sidebar: default
 
 一般に、無料クラスターは 100 万個の 768 次元ベクトルを処理できます。ただし、実際の容量はスキーマによって異なります。
 
-データが無料クラスターの最大容量を超える場合は、[アップグレード](/docs/select-zilliz-cloud-service-plans)して Serverless または Dedicated のデプロイオプションを選択し、新しいクラスターを作成して、そこへ[データを移行](./offline-migration)してください。クラスターの容量の詳細については、[適切な CU の選択](/docs/cu-types-explained) を参照してください。
+データが無料クラスターの最大容量を超える場合は、[アップグレード](/docs/select-zilliz-cloud-service-plans)して Serverless または Dedicated のデプロイオプションに変更し、新しいクラスターを作成して、そこへ[データを移行](/docs/offline-migration)してください。クラスターの容量の詳細については、[適切な CU の選択](/docs/cu-types-explained) を参照してください。
 
 ### エラー "quota exceeded\[reason=disk quota exceeded, please allocate more resources" が発生した場合はどうすればよいですか？\{#what-can-i-do-if-i-receive-the-error-quota-exceededreasondisk-quota-exceeded-please-allocate-more-resources}
 
@@ -48,9 +48,9 @@ displayed_sidebar: default
 
 この問題を解決するには、以下の手順に従ってください。
 
-- 無料クラスターを使用している場合は、[アップグレード](./manage-cluster)して Serverless または Dedicated のデプロイオプションを選択してください。
+- 無料クラスターを使用している場合は、[アップグレード](/docs/manage-cluster)して Serverless または Dedicated デプロイオプションに変更してください。
 
-- Dedicated クラスターを使用している場合は、CU サイズを増やして[クラスターをスケールアップ](./auto-scaling)してください。
+- Dedicated クラスターを使用している場合は、CU サイズを増やして[クラスターをスケールアップ](/docs/auto-scaling)してください。
 
 ### Dedicated クラスターを作成した後でクラスタータイプを変更できますか？\{#can-i-change-the-cluster-type-after-my-dedicated-cluster-is-created}
 
@@ -58,7 +58,7 @@ displayed_sidebar: default
 
 1. 目的のクラスタータイプで新しいベクトルデータベースを作成します。[計算ツール](https://zilliz.com/pricing#calculator)を使用して、この新しいベクトルデータベースのクエリ CU を決定します。
 
-1. 現在のベクトルデータベースから、作成したばかりの新しいクラスターに[データを移行](./offline-migration)します。または、[お問い合わせ](https://support.zilliz.com/hc/en-us)いただければ、クラスター間のデータ移行を代行します。お問い合わせの際は、ソースクラスターとターゲットクラスターをお知らせください。
+1. 現在のベクトルデータベースから、先ほど作成した新しいクラスターへ[データを移行](/docs/offline-migration)します。または、[お問い合わせ](https://support.zilliz.com/hc/en-us)いただければ、クラスター間のデータ移行を代行します。お問い合わせの際は、移行元クラスターと移行先クラスターを指定してください。
 
 ### プロジェクトの作成後にクラウドリージョンを変更できますか？\{#can-i-change-the-cloud-region-of-my-project-after-it-is-created}
 
@@ -68,7 +68,7 @@ displayed_sidebar: default
 
 はい。ベクトルデータベースのクエリ CU をスケールダウンするには、[Zilliz Cloud コンソール](https://cloud.zilliz.com/signup) の **Summary** セクションに移動し、**Query CU** の横にある **Scale** をクリックします。スケーリングページが開き、クエリ CU の数を増減できます。ベクトルデータベースをスケールダウンする前に、新しいクエリ CU 数がデータ量とワークロード容量に対応できることを確認してください。
 
-詳細については、[クラスターのスケーリング計画](./plan-cluster-scaling) を参照してください。
+詳細については、[クラスターのスケーリング計画](/docs/plan-cluster-scaling) を参照してください。
 
 ### Zilliz Cloud に接続しようとすると接続タイムアウトエラーが発生した場合はどうすればよいですか？\{#how-can-i-deal-with-a-connection-timeout-error-when-i-attempt-to-connect-to-zilliz-cloud}
 

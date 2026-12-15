@@ -44,7 +44,7 @@ Zilliz Cloud は、シンガポールのパブリッククラウドリージョ�
 
     スケーリングと運用の柔軟性をさらに高めるため、Serverless インスタンスから Dedicated クラスターへのコレクションのシームレスな移行もサポートするようになりました。
 
-詳細は、[クラスターの管理](./manage-cluster) を参照してください。
+詳細は、[クラスターの管理](/docs/manage-cluster) を参照してください。
 
 ## RESTful API の機能強化\{#restful-api-enhancements}
 

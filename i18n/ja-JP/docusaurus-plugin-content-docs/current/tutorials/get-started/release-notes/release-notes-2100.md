@@ -88,17 +88,17 @@ Zilliz Cloud でマルチレプリカを利用できるようになり、クラ�
 
 - **可用性の強化**: マルチレプリカは、複数のアベイラビリティゾーン（AZ）にレプリカを分散することで可用性を強化します。この構成により、AZ に障害が発生した場合でもデータへの継続的なアクセスが確保され、ミッションクリティカルなアプリケーションの信頼性が向上します。
 
-現在、マルチレプリカ機能はパブリックプレビュー版で、Enterprise Plan で利用できます。詳細は、[Plan クラスター Scaling](./plan-cluster-scaling) を参照してください。
+現在、マルチレプリカ機能はパブリックプレビュー中であり、Enterprise プランで利用できます。詳細は、[クラスタースケーリングの計画](/docs/plan-cluster-scaling) を参照してください。
 
 ### Migration Service\{#migration-service}
 
 Zilliz Cloud は、包括的な Migration Service を提供するようになり、ユーザーは移行タスクを簡単に完了できます。現在、次の 3 種類の移行をサポートしています。
 
-- オープンソース Milvus から Zilliz Cloud へ移行します。移行先には、Free Plan インスタンス、Serverless インスタンス、Dedicated クラスターを指定できます。詳細は、[Migrate from Milvus to Zilliz Cloud](./migrate-from-milvus) を参照してください。
+- オープンソース Milvus から Zilliz Cloud へ移行します。移行先には、Free プランのインスタンス、Serverless インスタンス、Dedicated クラスターを指定できます。詳細は、[Milvus から Zilliz Cloud への移行](/docs/migrate-from-milvus) を参照してください。
 
-- 他のオープンソースデータベースから Zilliz Cloud へ移行します。現在は、pgvector および Elasticsearch からの移行をサポートしています。移行先には、Free Plan インスタンス、Serverless インスタンス、Dedicated クラスターを指定できます。詳細は、[Migrate from Elasticsearch to Zilliz Cloud](./migrate-from-elasticsearch) および [Migrate from pgvector to Zilliz Cloud](./migrate-from-pgvector) を参照してください。
+- 他のオープンソースデータベースから Zilliz Cloud へ移行します。現在は pgvector および Elasticsearch からの移行をサポートしています。移行先には、Free プランのインスタンス、Serverless インスタンス、Dedicated クラスターを指定できます。詳細は、[Elasticsearch から Zilliz Cloud への移行](/docs/migrate-from-elasticsearch) および [pgvector から Zilliz Cloud への移行](/docs/migrate-from-pgvector) を参照してください。
 
-- Zilliz Cloud 内でデータを移行します。組織内および組織間のデータ移行をサポートしています。詳細は、[Cross-クラスター Migrations](./offline-migration) を参照してください。
+- Zilliz Cloud 内のデータを移行します。組織内および組織間のデータ移行をサポートしています。詳細は、[クラスター間の移行](/docs/offline-migration) を参照してください。
 
 ### バックアップ/Restore/Migration/Jobs RESTful API\{#backuprestoremigrationjobs-restful-api}
 

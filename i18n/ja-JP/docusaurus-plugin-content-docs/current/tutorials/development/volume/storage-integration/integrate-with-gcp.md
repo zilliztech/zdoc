@@ -166,7 +166,7 @@ Zilliz Cloud では、[Google Cloud Storage](https://cloud.google.com/storage) �
 
 </Procedures>
 
-これで、Google Cloud Storage が Zilliz Cloud と連携され、監査ログやバックアップファイルをエクスポートできるようになりました。詳細については、[監査ログ](./audit-logs) または [バックアップファイルのエクスポート](./export-backup-files) を参照してください。
+Google Cloud Storage が Zilliz Cloud と連携され、監査ログやバックアップファイルをエクスポートできるようになりました。詳細については、[監査ログ](./undefined) または [バックアップファイルのエクスポート](/docs/export-backup-files) を参照してください。
 
 ## ストレージ連携をプログラムから作成する\{#create-storage-integration-programmatically}
 

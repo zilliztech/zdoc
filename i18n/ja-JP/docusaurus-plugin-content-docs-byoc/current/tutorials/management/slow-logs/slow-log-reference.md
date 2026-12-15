@@ -1,22 +1,20 @@
 ---
 title: "スローログ リファレンス | BYOC"
 slug: /slow-log-reference
-sidebar_label: "スローログ リファレンス"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "遅いリクエストの所要時間、結果、実行コンテキストを確認するためのリファレンスです。JSON、Elastic Common スキーマ（ECS）、OpenTelemetry（OTel）出力について説明します。しきい値と送信先を設定するには、スローログの設定を参照してください。 | BYOC"
 type: origin
-token: QvqMw06F7iI6oKkXiD4cjV33nCd
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-slow-log-reference
+sidebar_label: "スローログ リファレンス"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/slow-log-reference/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # スローログ リファレンス
 

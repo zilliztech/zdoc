@@ -32,7 +32,7 @@ import Admonition from '@theme/Admonition';
 
     今回のリリースにより、当社のプラットフォームで Google Cloud Platform（GCP）におけるデータベースのバックアップと復元がサポートされるようになりました。この最新リリースにより、ユーザーは GCP 上でデータベースを簡単にバックアップおよび復元でき、データ復旧と事業継続性を確保できます。
 
-    詳細については、[バックアップの作成](./create-backup) および [バックアップファイルからの復元](./restore-from-backup-files) を参照してください。
+    詳細については、[バックアップの作成](/docs/create-backup) と [バックアップファイルからの復元](/docs/restore-from-backup-files) を参照してください。
 
 - カスタムタイムゾーン
 
@@ -59,4 +59,3 @@ import Admonition from '@theme/Admonition';
     - Billing の UI を改善しました。
 
     - CU タイプの名称を更新しました。"High Performance" は "Performance-optimized" に、"Big Data" は "Capacity-optimized" に変更されました。
-

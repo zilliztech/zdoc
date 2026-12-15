@@ -28,8 +28,8 @@ displayed_sidebar: default
 
 ### Elasticsearch から Zilliz Cloud にデータを移行するにはどうすればよいですか？\{#how-to-migrate-data-from-elasticsearch-to-zilliz-cloud}
 
-Zilliz Cloud Web コンソールを使用すると、Elasticsearch から Zilliz Cloud へ簡単にデータを移行できます。詳細については、[Migrate from Elasticsearch](./migrate-from-elasticsearch) を参照してください。
+Zilliz Cloud の Web コンソールを使用すると、Elasticsearch から Zilliz Cloud にデータを簡単に移行できます。詳細については、[Elasticsearch からの移行](/docs/migrate-from-elasticsearch) を参照してください。
 
 ### 無料クラスターを Serverless または Dedicated クラスターにアップグレードできますか？\{#can-i-upgrade-a-free-cluster-to-a-serverless-or-dedicated-cluster}
 
-はい。詳細については、[Manage Cluster](./manage-cluster) を参照してください。
+はい。詳細については、[クラスターの管理](/docs/manage-cluster) を参照してください。

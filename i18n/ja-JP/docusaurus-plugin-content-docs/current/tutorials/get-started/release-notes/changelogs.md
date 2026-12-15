@@ -158,7 +158,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 🚚 [Zero Downtime Migration](./zero-downtime-migration) は、ダウンタイムなしで既存の Dedicated クラスターにコレクションを移行し、切り替え前に最大 7 日間、増分変更を同期します。
+        - 🚚 [Zero Downtime Migration](/docs/zero-downtime-migration) は、ダウンタイムなしで既存の Dedicated クラスターへコレクションを移行し、カットオーバー前に最大 7 日間、増分変更を同期します。
 
         - 📥 [Data Backfill](/docs/data-backfill) は、プライマリキーを使用して Parquet ファイルから既存エンティティの選択したフィールドを一括更新します。`coalesce`、`overwrite`、`replace` モードに加え、変更がないかを確認する事前チェックを備えています。
 
@@ -166,11 +166,11 @@ import Grid from '@site/src/components/Grid';
 
         - 🌍 2 つの[新しい BYOC リージョン](/docs/cloud-providers-and-regions): Google Cloud europe-west9（パリ）と AWS ap-southeast-7（タイ）。
 
-        - 🔑 SSO 強制適用で[Organization Owner を除外](./enforce-sso-in-your-organization)できるようになり、[Ping Identity (PingOne)](./single-sign-on-with-ping-one) が SAML 2.0 経由の SSO オプションに加わりました。
+        - 🔑 SSO enforcement では、[Organization Owner を除外](/docs/enforce-sso-in-your-organization)できるようになりました。また、[Ping Identity（PingOne）](/docs/single-sign-on-with-ping-one) が SAML 2.0 経由で SSO オプションに加わりました。
 
-        - ⏱️ [Lake-Search のキープウォームスケジュール](./manage-lake-search-clusters)では、毎週の稼働時間枠を維持でき、コンソールまたは `keepWarm` API オブジェクトから管理できます。
+        - ⏱️ [Lake-Search のキープウォームスケジュール](/docs/manage-lake-search-clusters) は毎週の実行時間帯を保持し、コンソールまたは `keepWarm` API オブジェクトで管理します。
 
-        - 📦 [Milvus からの移行](./via-endpoint)では、コレクションごとのインデックス作成をスキップし、後でインデックスを構築できるようになりました。
+        - 📦 [Milvus からの移行](/docs/via-endpoint) では、コレクションごとにインデックス作成をスキップし、後からインデックスを構築できるようになりました。
 
     </div>
 
@@ -218,11 +218,11 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 🔐 **強化された[アクセス制御](/docs/access-control-overview)** — 組織ロールとプロジェクトロールを分離し、カスタムプロジェクトロールを作成し、IdP と同期されたグループにロールを割り当て、[SCIM でユーザーとグループをプロビジョニング](./scim-provisioning-overview)し、API を通じてロールを管理します。
+        - 🔐 **強化された[アクセス制御](/docs/access-control-overview)** — 組織ロールとプロジェクトロールを分離し、カスタムプロジェクトロールを作成し、IdP と同期されたグループにロールを割り当て、[SCIM を使用してユーザーとグループをプロビジョニング](/docs/scim-provisioning-overview)し、API を介してロールを管理します。
 
         - 🐢 **Dedicated クラスターのスローログ** — 低速な検索、ハイブリッド検索、クエリのリクエストをキャプチャし、ログを分析用に独自のオブジェクトストレージへ配信します。
 
-        - 📈 **クラスター作成時のレプリカとオートスケーリングの構成** — Dedicated クラスターまたは Global クラスターの作成時に、[レプリカ数と Query CU](./create-cluster) のオートスケーリング範囲を設定します。
+        - 📈 **クラスター作成時にレプリカとオートスケーリングを構成** — Dedicated クラスターまたは Global クラスターの作成時に、[レプリカ数と Query CU](/docs/create-cluster) のオートスケーリング範囲を設定します。
 
         - 🌎 **リージョンを考慮したプロジェクトナビゲーション** — [プロジェクト](/docs/manage-projects)のリソースをリージョンごとに管理し、リージョンの追加と削除をより簡単にできるようにし、マルチリージョンプロジェクトでのクラスター作成を合理化します。
 
@@ -310,7 +310,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 💾 高度にカスタマイズされたバックアップサイクルを編成できるようになりました。詳細については、[自動バックアップのスケジュール](./schedule-automatic-backups)を参照してください。
+        - 💾 高度にカスタマイズされたバックアップサイクルをオーケストレーションできるようになりました。詳細については、[自動バックアップのスケジュール](/docs/schedule-automatic-backups) を参照してください。
 
     </div>
 
@@ -326,7 +326,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 💾 クラスターの復元時に互換性のある Milvus バージョンを指定できるようになりました。詳細については、[バックアップファイルからの復元](./restore-from-backup-files)と[リサイクルビンの使用](/docs/use-recycle-bin)を参照してください。
+        - 💾 クラスターを復元する際に、互換性のある Milvus バージョンを指定できるようになりました。詳細については、[バックアップファイルからの復元](/docs/restore-from-backup-files) と [リサイクルビンの使用](/docs/use-recycle-bin) を参照してください。
 
     </div>
 
@@ -438,11 +438,11 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - [🌎 Global クラスター](./global-cluster-explained)は、洗練されたプラットフォーム機能により、リージョン単位の災害復旧障害を完全にサポートするようになりました。
+        - [🌎 Global クラスター](/docs/global-cluster-explained) は、改良されたプラットフォーム機能により、リージョン単位の災害復旧における障害を完全にサポートするようになりました。
 
         - 📈 [よりきめ細かなメトリクスがコレクションレベルで利用可能になりました](/docs/metrics-alerts-reference)。
 
-        - 📋 [アクセスログ](./access-log-overview)がパブリックプレビューで利用できます。
+        - 📋 [アクセスログ](./undefined) がパブリックプレビューで利用可能になりました。
 
         - ⚙️ [メンテナンスウィンドウ](/docs/organization-settings)が再設計され、より予測可能なアップグレードスケジュールと事前通知を提供します。
 
@@ -464,7 +464,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 🔐 [SSO 強制適用](./enforce-sso-in-your-organization)により、SSO 以外の認証からのアクセスを制限します。
+        - 🔐 [SSO の適用](/docs/enforce-sso-in-your-organization) により、非 SSO 認証からのアクセスを制限します。
 
         - 👥 クラスターレベルのアクセス制御を[組織](/docs/manage-platform-roles)[および](/docs/manage-platform-roles)[プロジェクト](/docs/manage-platform-roles)レベルで構成し、きめ細かなデータアクセスを実現します。
 
@@ -530,15 +530,15 @@ import Grid from '@site/src/components/Grid';
 
         - 🤖 ホスト型モデルをプライベートプレビューで利用できます。
 
-        - 🛠️ インテリジェントな[動的レプリカオートスケーリング](./auto-scaling)。
+        - 🛠️ インテリジェントな[動的レプリカオートスケーリング](/docs/auto-scaling)。
 
-        - 📅 使い慣れた cron 設定による高度な[スケジュールスケーリング](./scheduled-scaling)。
+        - 📅 使い慣れた cron 設定を備えた高度な[スケジュールスケーリング](/docs/scheduled-scaling)。
 
-        - 🌎 [Global クラスター](./global-cluster-explained)が利用可能になりました。利用するには[お問い合わせ](https://support.zilliz.com/hc/en-us)ください。
+        - 🌎 [Global クラスター](/docs/global-cluster-explained) が利用可能になりました。利用するには、[お問い合わせ](https://support.zilliz.com/hc/en-us) ください。
 
         - ☁️ BYOC は次の機能強化により、より使いやすくなりました:
 
-            - [手動スケーリング](./manual-scaling)、[オートスケーリング](./auto-scaling)、[スケジュールスケーリング](./scheduled-scaling)などの完全なオートスケーリング機能。
+            - [手動スケーリング](/docs/manual-scaling)、[オートスケーリング](/docs/auto-scaling)、[スケジュールスケーリング](/docs/scheduled-scaling) など、オートスケーリングの全機能。
 
             - [テクニカルサポートのアクセス制御](/docs/byoc/deploy-byoc-aws#technical-support-access)
 
@@ -576,7 +576,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📦  Stage は [Volume](/docs/managed-volume) に名前が変更され、GA になりました
 
-        - [🔐  組織レベルの IP ホワイトリスト](./setup-console-ip-allowlist)が利用可能になりました
+        - [🔐  組織レベルの IP ホワイトリスト](/docs/setup-console-ip-allowlist) が利用可能になりました。
 
         - [🔐  TOTP ベースの MFA](/docs/multi-factor-auth)が利用可能になりました
 
@@ -600,7 +600,7 @@ import Grid from '@site/src/components/Grid';
 
             - [Array of Structs](./use-array-of-structs)
 
-        - 🔍  [移行](./via-endpoint#getting-started)中に全文検索機能を利用できるようになりました。
+        - 🔍  [移行](/docs/via-endpoint) 中に全文検索機能を利用できるようになりました。
 
         - ⏰  [通知間隔](/docs/manage-project-alerts)をカスタマイズして、繰り返されるアラートを抑制します。
 
@@ -636,7 +636,7 @@ import Grid from '@site/src/components/Grid';
 
         - 💾  拡張容量クラスター向けの階層型ストレージのアップグレード
 
-        - ビジネス継続性戦略のための[🔄 クロスリージョンバックアップ](./backup-to-other-regions)
+        - 事業継続戦略のための[🔄 クロスリージョンバックアップ](/docs/backup-to-other-regions)
 
         - シナリオに合わせてインデックス設定を調整できる[⚙️ インデックス構築レベル](/docs/tune-index-build-level)
 
@@ -656,11 +656,11 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 📈  構成を簡素化した[オートスケーリングのアップグレード](./auto-scaling)
+        - 📈  設定を簡素化した[オートスケーリングのアップグレード](/docs/auto-scaling)
 
-        - [📋  監査ログ](./audit-logs)が一般提供になりました
+        - [📋  監査ログ](./undefined) が一般提供になりました。
 
-        - [🔐  SSO](./single-sign-on)のエクスペリエンスが向上しました
+        - [🔐  SSO](/docs/single-sign-on) のエクスペリエンスが向上しました。
 
     </div>
 
@@ -696,9 +696,9 @@ import Grid from '@site/src/components/Grid';
 
         - 📦  移行とデータインポートのための共有ステージングレイヤーとしての [Stage](/docs/managed-volume)
 
-        - 📅  [スケジュールベースのクラスターオートスケーリング](./scheduled-scaling)
+        - 📅  [スケジュールベースのクラスターオートスケーリング](/docs/scheduled-scaling)
 
-        - クラスターの[🔄  部分復元](./restore-from-backup-files#restore-a-partial-cluster)
+        - クラスターの[🔄  部分復元](/docs/restore-from-backup-files)
 
         - Zilliz Cloud コンソールでの[⚙️  JSON インデックス](./json-indexing)設定
 
@@ -720,7 +720,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 📚  [移行ドキュメントとベストプラクティス](./migrate-between-clusters)をリファクタリング
+        - 📚  [移行ドキュメントとベストプラクティス](/docs/migrate-between-clusters) をリファクタリングしました。
 
         - [🚨  ポリシーベースのアラート](/docs/manage-project-alerts)により、きめ細かく柔軟なモニタリングを実現できます。
 
@@ -766,7 +766,7 @@ import Grid from '@site/src/components/Grid';
 
         - 🔒 BYOC-I による完全なデータ主権
 
-        - [📋  クラスターの監査ログ](./audit-logs)が利用可能になりました
+        - [📋  クラスターの監査ログ](./undefined) が利用可能になりました。
 
     </div>
 
@@ -786,7 +786,7 @@ import Grid from '@site/src/components/Grid';
 
         - [🔍  全文検索](./full-text-search)が既存のセマンティック検索機能を補完します
 
-        - [📋  クラスターの監査ログ](./audit-logs)が利用可能になりました
+        - [📋  クラスターの監査ログ](./undefined) が利用可能になりました。
 
         - セキュリティが強化された[☁️  AWS 上の BYOC](/docs/byoc/deploy-byoc-aws)
 
@@ -836,11 +836,11 @@ import Grid from '@site/src/components/Grid';
 
         - 🔄  移行元を拡張したデータ移行: 
 
-            - [Qdrant](./migrate-from-qdrant)、
+            - [Qdrant](/docs/migrate-from-qdrant)、
 
-            - [Pinecone](./migrate-from-pinecone)、および
+            - [Pinecone](/docs/migrate-from-pinecone)、および
 
-            - [Tencent Cloud](./migrate-from-tencent-cloud)
+            - [Tencent Cloud](/docs/migrate-from-tencent-cloud)
 
         - 💳  支払いプロセスを改善し、[請求書ページ](/docs/view-invoice)を再設計しました
 
@@ -862,13 +862,13 @@ import Grid from '@site/src/components/Grid';
 
         - ⚡  容量を拡張したパフォーマンス最適化クラスター
 
-        - 🔄  [マルチレプリカ](./auto-scaling)が一般提供になりました
+        - 🔄  [マルチレプリカ](/docs/auto-scaling) が一般提供になりました。
 
         - **新しいリージョン**: 🇯🇵 AWS 東京（ap-northeast-1）
 
         - [📊  Prometheus との統合](/docs/prometheus-monitoring)
 
-        - [🔑  Auth0 によるシングルサインオン（SSO）](./single-sign-on)
+        - [🔑  Auth0 によるシングルサインオン（SSO）](/docs/single-sign-on)
 
         - 🎁  AWS Marketplace を使用した無料トライアル
 
@@ -888,17 +888,17 @@ import Grid from '@site/src/components/Grid';
 
         - ☁️  Serverless クラスターが一般提供になりました
 
-        - 🔄  [マルチレプリカ](./auto-scaling)がパブリックプレビューで利用可能になりました
+        - 🔄  [マルチレプリカ](/docs/auto-scaling) がパブリックプレビューで利用可能になりました。
 
         - 📦  Zilliz Cloud にデータを移行するための移行サービス:
 
-            - [Milvus](./migrate-from-milvus)
+            - [Milvus](/docs/migrate-from-milvus)
 
-            - [Elasticsearch](./migrate-from-elasticsearch)
+            - [Elasticsearch](/docs/migrate-from-elasticsearch)
 
-            - [PostgreSQL](./migrate-from-pgvector)、および
+            - [PostgreSQL](/docs/migrate-from-pgvector)、および
 
-            - [Zilliz Cloud クラスター間](./offline-migration)
+            - [Zilliz Cloud クラスター間](/docs/offline-migration)
 
         - 🛠️  バックアップ、復元、移行、ジョブ管理用の RESTful API エンドポイント
 
@@ -922,7 +922,7 @@ import Grid from '@site/src/components/Grid';
 
         - バックアップ、復元、移行、データインポート用の[📋  一元化されたジョブ監視](/docs/job-center)
 
-        - [📈  オートスケーリング](./manage-cluster)がプライベートプレビューで利用可能になりました
+        - [📈  オートスケーリング](/docs/manage-cluster) がプライベートプレビューで利用可能になりました。
 
         - 🖼️  画像検索で強化された Pipelines
 
@@ -1000,7 +1000,7 @@ import Grid from '@site/src/components/Grid';
 
         - [📊  RESTful API によるメトリック監視](/reference/restful/query-metrics)が利用可能になりました
 
-        - 🌐  クロスクラウドの[データインポート](/docs/data-import-zero-to-hero)と[移行](./migrate-between-clusters)
+        - 🌐  クラウド間の[データインポート](/docs/data-import-zero-to-hero) と [移行](/docs/migrate-between-clusters)
 
     </div>
 
@@ -1130,9 +1130,9 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - [🔄  Zilliz Cloud クラスター間のデータ移行](./offline-migration)
+        - [🔄  Zilliz Cloud クラスター間のデータ移行](/docs/offline-migration)
 
-        - [🚀  Elasticsearch からの簡単な移行](./migrate-from-elasticsearch)
+        - [🚀  Elasticsearch からの簡単な移行](/docs/migrate-from-elasticsearch)
 
         - [📥  データインポートの機能強化](/docs/prepare-data-import)
 
@@ -1200,7 +1200,7 @@ import Grid from '@site/src/components/Grid';
 
         - [💰  料金計算ツール](https://zilliz.com/pricing#calculator)
 
-        - 💾  GCP での[バックアップと復元](./create-backup)
+        - 💾  GCP での[バックアップと復元](/docs/create-backup)
 
         - [⏰  カスタムタイムゾーン](/docs/organization-settings)
 
@@ -1224,11 +1224,11 @@ import Grid from '@site/src/components/Grid';
 
         - ☁️  Zilliz Cloud が [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio) で利用可能になりました
 
-        - [💾  バックアップと復元](./create-backup)が AWS で利用可能になりました
+        - [💾  バックアップと復元](/docs/create-backup) が AWS で利用可能になりました。
 
         - データ継続性戦略のための[🗑️  リサイクルビン](/docs/use-recycle-bin)
 
-        - 🔄  [Milvus からの移行](./migrate-from-milvus)
+        - 🔄  [Milvus からの移行](/docs/migrate-from-milvus)
 
     </div>
 
@@ -1286,7 +1286,7 @@ import Grid from '@site/src/components/Grid';
 
         - **新しいリージョン**: 🇺🇸 AWS オハイオ（us-east-2）
 
-        - 🔐  [Private Link](./setup-a-private-link-aws)が利用可能になりました
+        - 🔐  [Private Link](/docs/setup-a-private-link-aws) が利用可能になりました。
 
         - 📥  [データインポート](/docs/data-import-zero-to-hero)が利用可能になりました
 

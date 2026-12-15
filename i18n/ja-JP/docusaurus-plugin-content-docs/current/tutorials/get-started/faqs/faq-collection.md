@@ -38,15 +38,15 @@ displayed_sidebar: default
 
 ### 1つのクラスターでは何個のコレクションが許可されていますか？\{#how-many-collections-are-allowed-in-a-single-cluster}
 
-無料クラスターには最大 5 個のコレクションを作成できます。上限に達してさらにコレクションを作成する必要がある場合は、クラスターのデプロイオプションを[アップグレード](./manage-cluster)してください。
+Free クラスターでは、最大 5 個のコレクションを作成できます。上限に達していて、さらにコレクションを作成する必要がある場合は、クラスターのデプロイメントオプションを[アップグレード](/docs/manage-cluster)してください。
 
 Serverless クラスターには最大 100 個のコレクションを作成できます。
 
-Dedicated クラスターで許可されるコレクション数は、クラスターの CU サイズによって異なります。詳細については、[Zilliz Cloud Limits](./limits#collections) を参照してください。
+Dedicated クラスターで許可されるコレクション数は、クラスターの CU サイズによって異なります。詳細については、[Zilliz Cloud の制限](/docs/limits) を参照してください。
 
 ベクトルデータベースで許可されるコレクションの最大数に達した場合は、次の操作を実行できます。
 
-1. ベクトルデータベースをより多くのクエリ CU に[スケール](./manage-cluster)します。
+1. より多くのクエリ CU を使用するように、ベクトルデータベースを[スケール](/docs/manage-cluster)します。
 
 1. 使用していないコレクションを[削除](./drop-collection)します。
 
@@ -90,7 +90,7 @@ collection.set_properties(properties={"collection.ttl.seconds": 1800})
 
 ### コレクションのロードに失敗するのはなぜですか？どうすればよいですか？\{#why-do-i-fail-to-load-collections-what-can-i-do}
 
-この失敗は、クラスターのメモリ不足が原因です。クラスターをより大きい CU サイズに[スケールアップ](./auto-scaling)してみてください。
+この失敗は、クラスターのメモリ不足が原因です。クラスターをより大きい CU サイズに[スケールアップ](/docs/auto-scaling)してみてください。
 
 ### コレクションに追加できるフィールド数に制限はありますか？\{#is-there-any-limit-to-the-number-of-fields-i-can-add-in-a-collection}
 

@@ -48,11 +48,11 @@ displayed_sidebar: default
 
 ### 同僚やチームメンバーを共同作業者として招待するにはどうすればよいですか？\{#how-can-i-invite-a-colleague-or-teammate-to-collaborate}
 
-組織のオーナーであれば、組織にユーザーを招待できます。詳細な手順については、[Manage Platform Users](./manage-platform-users) を参照してください。
+組織のオーナーであれば、組織にユーザーを招待できます。詳細な手順については、[Manage Platform Users](/docs/manage-platform-users) を参照してください。
 
 組織のメンバーの場合は、組織のオーナーに連絡して他のユーザーを招待してもらってください。
 
-また、Zilliz Cloud ではプロジェクトへのユーザー招待もサポートしています。プロジェクト管理者であれば、他のユーザーをプロジェクトに招待できます。詳細な手順については、[Manage Platform Users](./manage-platform-users#project-users) を参照してください。
+また、Zilliz Cloud ではプロジェクトへのユーザー招待もサポートしています。プロジェクト管理者であれば、他のプロジェクトユーザーをプロジェクトに招待できます。詳細な手順については、[Manage Platform Users](/docs/manage-platform-users) を参照してください。
 
 ### 特定の権限やカスタム権限グループを持つロールを作成できますか？\{#can-i-create-a-role-with-specific-privileges-or-custom-privilege-groups}
 
