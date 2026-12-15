@@ -12,6 +12,7 @@
     "sharedDocsGate",
     "cloudDocs",
     "localizedDocs",
+    "toc",
     "shared"
   ],
   "rules": {
@@ -204,6 +205,16 @@
         "build:zh-CN"
       ]
     },
+    "toc": {
+      "include": [
+        "packages/docs-tooling/src/toc/**",
+        "toc/**"
+      ],
+      "checks": [
+        "build:en",
+        "build:zh-CN"
+      ]
+    },
     "shared": {
       "include": [
         ".github/actions/**",
@@ -232,6 +243,7 @@
         "packages/docs-tooling/src/shared-docs/**",
         "packages/docs-tooling/src/cloud-docs/**",
         "packages/docs-tooling/src/localized-docs/**",
+        "packages/docs-tooling/src/toc/**",
         "packages/docs-tooling/src/lark/sharedPageFetch*",
         "packages/docs-tooling/src/lark/sharedPageRenderIdentity*",
         "packages/docs-tooling/src/lark/sharedGroups*",
