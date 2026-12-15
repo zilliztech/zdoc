@@ -763,6 +763,10 @@ export async function assembleLocalizedPage(
     ...(input.metadata?.beta === undefined && input.pageConfig.metadata?.beta !== undefined
       ? { beta: input.pageConfig.metadata.beta }
       : {}),
+    ...(input.metadata?.displayed_sidebar === undefined &&
+    input.pageConfig.metadata?.displayed_sidebar !== undefined
+      ? { displayed_sidebar: input.pageConfig.metadata.displayed_sidebar }
+      : {}),
     ...(input.metadata?.title_suffix === undefined
       ? { title_suffix: manual === 'guides-byoc' ? 'BYOC' : 'Cloud' }
       : {}),

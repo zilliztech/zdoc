@@ -9,6 +9,7 @@ import { buildZdocSiteIndex } from '../zdoc-site-index'
 import { cloudAnchor, headingText } from '../../../shared-docs/core/links/anchors'
 import { compileCloudPage, customEditUrlForPage } from '../../core/compile'
 import { findForbiddenImageFiles } from '../../core/images'
+import { parseMdxHeadingTokens } from '../../core/links'
 import {
   assertAllowedCloudGuidesOutputPath,
   finalizeCloudFetchFrontMatter,
@@ -66,27 +67,30 @@ function sha256Hex(value: string): string {
   return createHash('sha256').update(value, 'utf8').digest('hex')
 }
 
-function collectHeadingAnchors(mdxList: string[]): Record<string, string> {
+export function collectHeadingAnchors(mdxList: string[]): Record<string, string> {
   const anchors: Record<string, string> = {}
   for (const mdx of mdxList) {
-    const lines = mdx.split('\n')
-    let inFence = false
-    for (const line of lines) {
-      if (/^```|^~~~/.test(line.trim())) {
-        inFence = !inFence
-        continue
-      }
-      if (inFence) continue
-      const match = /^#{1,6}\s+(.+)$/.exec(line)
-      if (!match) continue
-      const explicit = /\s*\\?\{#([a-z0-9_.:-]+)\}\s*$/i.exec(match[1])
-      const rawHeading = explicit ? match[1].slice(0, explicit.index).trim() : match[1].trim()
+    const tokens = parseMdxHeadingTokens(mdx, {})
+    const used = new Set<string>()
+    for (let index = 0; index < tokens.length; index += 1) {
+      const token = tokens[index]
+      if (token.type !== 'heading_open') continue
+      const rawContent = tokens[index + 1]?.content ?? ''
+      const level = Number(token.tag.slice(1))
+      const explicit = /\s*\\?\{#([a-z0-9_.:-]+)\}\s*$/i.exec(rawContent)
+      const rawHeading = explicit ? rawContent.slice(0, explicit.index).trim() : rawContent.trim()
       const text = headingText(rawHeading)
-      const targetSlug = explicit ? explicit[1].toLowerCase() : cloudAnchor(text)
-      if (targetSlug) {
-        if (text) anchors[text] = targetSlug
-        anchors[targetSlug] = targetSlug
+      const baseSlug = explicit ? explicit[1].toLowerCase() : cloudAnchor(text)
+      if (!baseSlug) continue
+      let targetSlug = baseSlug
+      if (level !== 1) {
+        for (let suffix = 1; used.has(targetSlug); suffix += 1) {
+          targetSlug = `${baseSlug}-${suffix}`
+        }
+        used.add(targetSlug)
       }
+      if (text && !Object.hasOwn(anchors, text)) anchors[text] = targetSlug
+      anchors[targetSlug] = targetSlug
     }
   }
   return anchors

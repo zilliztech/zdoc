@@ -548,6 +548,10 @@ export async function buildLocalizedFetchPage(
         ...(navigation.beta === undefined && extracted.pageConfig.metadata?.beta !== undefined
           ? { beta: extracted.pageConfig.metadata.beta }
           : {}),
+        ...(navigation.displayed_sidebar === undefined &&
+        extracted.pageConfig.metadata?.displayed_sidebar !== undefined
+          ? { displayed_sidebar: extracted.pageConfig.metadata.displayed_sidebar }
+          : {}),
         slug: target.slug,
         token: navigation.token ?? `zh-${input.page}`,
         custom_edit_url:

@@ -307,4 +307,205 @@ Updated prerequisites.
     expect(mdx).toMatch(/<a id="prerequisites"(?:\s*\/>|><\/a>)/)
     expect(mdx).toMatch(/## Prerequisites\s*\\?\{#prerequisites-next\\?\}/)
   })
+
+  it('compiles displayed_sidebar: releasesSidebar and 8-space indented <Grid><div> headings while validating cross-page release-notes anchor links', async () => {
+    const group = await readCloudGroup({ root: fixturesRoot })
+    expect(group.errors).toEqual([])
+    const preprocessAdapter = createCloudPreprocessAdapter({
+      sharedConfigRoot: group.sharedConfigRoot,
+      hasFragmentsDir: group.hasFragmentsDir,
+    })
+    const adapters = createCloudCompileAdapters(preprocessAdapter)
+
+    const releasePageYaml = `schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/release-notes/release-notes-2612
+metadata:
+  displayed_sidebar: releasesSidebar
+`
+    const releaseSourceMd = `---
+title: "December 2026 Release Notes"
+description: "Highlights from December 2026."
+---
+
+# December 2026 Release Notes
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-07**
+
+    </div>
+
+    <div>
+
+        ## Custom Explicit Heading{#explicit-grid-id}
+
+        Link to [Plain Indented Heading](#heading-without-explicit-id).
+
+        ## Heading Without Explicit Id
+
+        \`\`\`markdown
+        ## Ignored Inside Indented Backticks{#fake-backtick}
+        \`\`\`
+
+        ~~~markdown
+        ## Ignored Inside Indented Tildes{#fake-tilde}
+        ~~~
+
+    </div>
+
+</Grid>
+`
+    const releaseCompiled = await compileCloudPage({
+      pageId: 'release-notes-2612',
+      pageYamlText: releasePageYaml,
+      sourceMdText: releaseSourceMd,
+      variablesJsonText: group.variablesJsonText,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      adapters,
+    })
+
+    expect('errors' in releaseCompiled, 'errors' in releaseCompiled ? JSON.stringify(releaseCompiled.errors) : '').toBe(
+      false,
+    )
+    if ('errors' in releaseCompiled) return
+
+    const releaseMdx = releaseCompiled.outputs[0].mdx
+    expect(releaseMdx).toContain('displayed_sidebar: releasesSidebar')
+    expect(releaseMdx).not.toContain('displayed_sidebar: default')
+    expect(releaseMdx).toContain("import Grid from '@site/src/components/Grid';")
+    expect(releaseMdx).toMatch(/        ## Custom Explicit Heading\\\{#explicit-grid-id\}/)
+    expect(releaseMdx).toContain('        ## Heading Without Explicit Id')
+
+    // Now compile a changelogs page linking to both indented headings on release-notes-2612
+    const siteIndex = await buildZdocSiteIndex({
+      includeSharedDocs: false,
+      cloudPages: [
+        {
+          pageId: 'release-notes-2612',
+          config: releaseCompiled.config,
+          sourceMdText: releaseSourceMd,
+        },
+      ],
+    })
+    const changelogsCompiled = await compileCloudPage({
+      pageId: 'changelogs',
+      pageYamlText: `schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/release-notes/changelogs
+metadata:
+  displayed_sidebar: releasesSidebar
+`,
+      sourceMdText: `---
+title: "Changelogs"
+description: "Release history."
+---
+
+# Changelogs
+
+- [Explicit](./release-notes-2612#explicit-grid-id)
+- [Auto](./release-notes-2612#heading-without-explicit-id)
+`,
+      variablesJsonText: group.variablesJsonText,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      siteIndex,
+      adapters,
+    })
+    expect(
+      'errors' in changelogsCompiled,
+      'errors' in changelogsCompiled ? JSON.stringify(changelogsCompiled.errors) : '',
+    ).toBe(false)
+    if (!('errors' in changelogsCompiled)) {
+      expect(changelogsCompiled.outputs[0].mdx).toContain('displayed_sidebar: releasesSidebar')
+    }
+
+    // Confirm linking to a fake heading inside an indented fenced code block still fails with CLOUD_BROKEN_LINK
+    const brokenToFenced = await compileCloudPage({
+      pageId: 'changelogs',
+      pageYamlText: `schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/release-notes/changelogs
+metadata:
+  displayed_sidebar: releasesSidebar
+`,
+      sourceMdText: `# Changelogs\n\n- [Fake](./release-notes-2612#fake-backtick)\n- [Fake Tilde](./release-notes-2612#fake-tilde)\n`,
+      variablesJsonText: group.variablesJsonText,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      siteIndex,
+      adapters,
+    })
+    expect('errors' in brokenToFenced).toBe(true)
+    if ('errors' in brokenToFenced) {
+      expect(brokenToFenced.errors).toHaveLength(2)
+      expect(brokenToFenced.errors.every(e => e.code === 'CLOUD_BROKEN_LINK')).toBe(true)
+    }
+  })
+
+  it('deduplicates unindented heading anchors when preceded by an indented heading without explicit IDs', async () => {
+    const group = await readCloudGroup({ root: fixturesRoot })
+    expect(group.errors).toEqual([])
+    const preprocessAdapter = createCloudPreprocessAdapter({
+      sharedConfigRoot: group.sharedConfigRoot,
+      hasFragmentsDir: group.hasFragmentsDir,
+    })
+    const adapters = createCloudCompileAdapters(preprocessAdapter)
+
+    const pageYaml = `schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/release-notes/release-notes-dup-implicit
+metadata:
+  displayed_sidebar: releasesSidebar
+`
+    const sourceMd = `---
+title: "Release Notes Duplicate Implicit"
+description: "Indented implicit heading followed by unindented duplicate."
+---
+
+# Release Notes Duplicate Implicit
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        ## Enhancements
+
+        First indented enhancements block.
+
+    </div>
+
+</Grid>
+
+## Enhancements
+
+Unindented enhancements block without explicit ID.
+
+## Enhancements
+
+Third enhancements block.
+`
+    const compiled = await compileCloudPage({
+      pageId: 'release-notes-dup-implicit',
+      pageYamlText: pageYaml,
+      sourceMdText: sourceMd,
+      variablesJsonText: group.variablesJsonText,
+      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      adapters,
+    })
+
+    expect('errors' in compiled, 'errors' in compiled ? JSON.stringify(compiled.errors) : '').toBe(false)
+    if ('errors' in compiled) return
+
+    const mdx = compiled.outputs[0].mdx
+    expect(mdx).toContain('        ## Enhancements\n')
+    expect(mdx).toMatch(/## Enhancements\\?\{#enhancements-1\}\n/)
+    expect(mdx).toMatch(/## Enhancements\\?\{#enhancements-2\}\n/)
+    expect(mdx).not.toMatch(/## Enhancements\\?\{#enhancements\}\n/)
+    expect(mdx).not.toMatch(/## Enhancements\\?\{#enhancements-1-1\}\n/)
+  })
 })

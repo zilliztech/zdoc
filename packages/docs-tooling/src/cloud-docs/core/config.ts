@@ -4,6 +4,7 @@ import { parseVariables } from '../../shared-docs/core/variables.ts'
 import { ConfigValidation, isRepositoryPath, parseYaml } from '../../shared-docs/core/yaml.ts'
 import { detectPublishPathChanges } from './path-change-guard.ts'
 import type {
+  CloudDisplayedSidebar,
   CloudDocsError,
   CloudManual,
   CloudPageConfig,
@@ -19,6 +20,7 @@ export { detectPublishPathChanges }
 export const CLOUD_PAGE_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 export const CLOUD_RESERVED_PAGE_IDS = new Set(['active'])
 export const CLOUD_MANUALS: readonly CloudManual[] = ['guides', 'guides-byoc']
+export const CLOUD_DISPLAYED_SIDEBARS: readonly CloudDisplayedSidebar[] = ['default', 'releasesSidebar']
 
 const FORBIDDEN_TOP_LEVEL_FIELDS: Readonly<Record<string, string>> = {
   source: 'Field "source" is forbidden in cloud-docs page.yaml; content is authored directly in source.md',
@@ -40,6 +42,7 @@ const METADATA_ALLOWED_KEYS = [
   'token',
   'sidebar_position',
   'keywords',
+  'displayed_sidebar',
 ] as const
 
 const ROOT_ALLOWED_KEYS = ['schema_version', 'publish', 'metadata', 'legacy_feishu']
@@ -206,6 +209,18 @@ export function parseCloudPageConfig(
             metadata.keywords.some((item: unknown) => typeof item !== 'string' || !item.trim()))
         ) {
           check.error(['metadata', 'keywords'], 'keywords must be a nonempty list of nonempty strings', 'CONFIG_FIELD_INVALID')
+        }
+        if (Object.hasOwn(metadata, 'displayed_sidebar')) {
+          if (
+            typeof metadata.displayed_sidebar !== 'string' ||
+            !CLOUD_DISPLAYED_SIDEBARS.includes(metadata.displayed_sidebar as CloudDisplayedSidebar)
+          ) {
+            check.error(
+              ['metadata', 'displayed_sidebar'],
+              `displayed_sidebar must be one of: ${CLOUD_DISPLAYED_SIDEBARS.join(', ')}`,
+              'CONFIG_FIELD_INVALID',
+            )
+          }
         }
         if (Object.hasOwn(metadata, 'beta')) {
           const beta = metadata.beta === false ? 'FALSE' : metadata.beta

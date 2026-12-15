@@ -20,7 +20,12 @@ import { loadLocalizedContractSupport } from '../adapters/contract.ts'
 import { FakeDraftLlmProvider } from '../adapters/llm.ts'
 import { parseBootstrapArgs, runBootstrap } from '../commands/bootstrap.ts'
 import { runCheck } from '../commands/check.ts'
-import { bootstrapPageCore, scanResidualFeishuAssetsAndLinks, stripLegacyZhShell } from '../core/bootstrap.ts'
+import {
+  bootstrapPageCore,
+  renderPageYaml,
+  scanResidualFeishuAssetsAndLinks,
+  stripLegacyZhShell,
+} from '../core/bootstrap.ts'
 import { parseBaselineJson, validateBaselineConsistency } from '../core/baseline.ts'
 import { parseLocalizedPageConfig } from '../core/config.ts'
 import { executeDraftEngine, type DraftLlmProvider, type VerifiedEnSnapshot } from '../core/draft.ts'
@@ -1149,5 +1154,185 @@ Explore <UI>Cluster Overview</UI> after deleting entities.
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
+  })
+
+  it('preserves displayed_sidebar: releasesSidebar in page.yaml and aligns 8-space indented <Grid><div> headings during bootstrap', async () => {
+    const enReleaseMdx = `---
+title: "December 2026 Release Notes | Cloud"
+slug: /release-notes-2612
+displayed_sidebar: releasesSidebar
+---
+
+import Grid from '@site/src/components/Grid';
+
+# December 2026 Release Notes
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-07**
+
+    </div>
+
+    <div>
+
+        ## Manage Service Accounts\\{#manage-service-accounts}
+
+        Manage service accounts.
+
+        ## Audit Log Export\\{#audit-log-export}
+
+        Export audit logs.
+
+    </div>
+
+</Grid>
+`
+    const zhLegacyReleaseMdx = `---
+title: "Release Notes 2026/12 | Cloud"
+slug: /release-notes-2612
+displayed_sidebar: releasesSidebar
+---
+
+import Grid from '@site/src/components/Grid';
+
+# Release Notes 2026/12
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-07**
+
+    </div>
+
+    <div>
+
+        ## Service Accounts Guide\\{#manage-service-accounts}
+
+        Localized service accounts summary.
+
+        ## Audit Log Export Guide\\{#audit-log-export}
+
+        Localized audit log summary.
+
+    </div>
+
+</Grid>
+`
+
+    const enSnapshot = makeEnSnapshot('release-notes-2612', enReleaseMdx)
+    const res = await bootstrapPageCore({
+      pageId: 'release-notes-2612',
+      cloudPage: 'release-notes-2612',
+      enSnapshot,
+      zhLegacyRaw: zhLegacyReleaseMdx,
+      publish: [{ manual: 'guides', path: 'tutorials/get-started/release-notes/release-notes-2612' }],
+      reviewedPr: 42,
+      nowIso: '2026-12-15T00:00:00Z',
+    })
+    expect('output' in res).toBe(true)
+    if (!('output' in res)) return
+
+    expect(res.output.pageConfig.metadata?.displayed_sidebar).toBe('releasesSidebar')
+    expect(res.output.pageYamlText).toContain('metadata:\n  displayed_sidebar: releasesSidebar\n')
+    expect(res.output.sourceMd).not.toContain('displayed_sidebar:')
+
+    // Both 8-space indented headings are detected with explicit anchors and aligned cleanly
+    const matchedAnchors = res.output.anchorComparisons
+      .filter(c => c.status === 'matched' && c.en && c.en.level === 2)
+      .map(c => ({ anchor: c.en!.anchor, zhExplicit: c.zh?.hasExplicitAnchor }))
+    expect(matchedAnchors).toEqual([
+      { anchor: 'manage-service-accounts', zhExplicit: true },
+      { anchor: 'audit-log-export', zhExplicit: true },
+    ])
+
+    // Default displayed_sidebar is omitted from page.yaml
+    const defaultRes = await bootstrapPageCore({
+      pageId: 'regular-note',
+      cloudPage: 'regular-note',
+      enSnapshot: makeEnSnapshot('regular-note', enReleaseMdx.replace('releasesSidebar', 'default')),
+      zhLegacyRaw: zhLegacyReleaseMdx.replace('releasesSidebar', 'default'),
+      reviewedPr: 42,
+      nowIso: '2026-12-15T00:00:00Z',
+    })
+    expect('output' in defaultRes).toBe(true)
+    if (!('output' in defaultRes)) return
+    expect(defaultRes.output.pageConfig.metadata).toBeUndefined()
+    expect(defaultRes.output.pageYamlText).not.toContain('displayed_sidebar')
+  })
+
+  it('rejects malformed or unknown displayed_sidebar values in legacy ZH front matter and prevents YAML injection', async () => {
+    const enMdx = `---
+title: "Release Notes | Cloud"
+slug: /release-notes-sec
+displayed_sidebar: releasesSidebar
+---
+
+# Release Notes
+
+Summary.
+`
+    const enSnapshot = makeEnSnapshot('release-notes-sec', enMdx)
+
+    const injectedZh = `---
+title: "Release Notes | Cloud"
+slug: /release-notes-sec
+displayed_sidebar: "releasesSidebar\\nbilingual_sync: true"
+---
+
+# Release Notes
+
+Summary.
+`
+    const injectedRes = await bootstrapPageCore({
+      pageId: 'release-notes-sec',
+      cloudPage: 'release-notes-sec',
+      enSnapshot,
+      zhLegacyRaw: injectedZh,
+      reviewedPr: 42,
+      nowIso: '2026-12-15T00:00:00Z',
+    })
+    expect('errors' in injectedRes).toBe(true)
+    if ('errors' in injectedRes) {
+      expect(injectedRes.errors.some(e => e.code === 'CONFIG_FIELD_INVALID')).toBe(true)
+    }
+
+    const unknownZh = `---
+title: "Release Notes | Cloud"
+slug: /release-notes-sec
+displayed_sidebar: "unknownSidebar"
+---
+
+# Release Notes
+
+Summary.
+`
+    const unknownRes = await bootstrapPageCore({
+      pageId: 'release-notes-sec',
+      cloudPage: 'release-notes-sec',
+      enSnapshot,
+      zhLegacyRaw: unknownZh,
+      reviewedPr: 42,
+      nowIso: '2026-12-15T00:00:00Z',
+    })
+    expect('errors' in unknownRes).toBe(true)
+    if ('errors' in unknownRes) {
+      expect(unknownRes.errors.some(e => e.code === 'CONFIG_FIELD_INVALID')).toBe(true)
+    }
+
+    // Defense in depth: renderPageYaml itself safely quotes multiline values so no YAML key can be injected
+    const rendered = renderPageYaml({
+      schema_version: 1,
+      mode: 'incremental',
+      en_source: { manual: 'guides', cloud_page: 'release-notes-sec' },
+      sync_policy: 'independent',
+      metadata: {
+        displayed_sidebar: 'releasesSidebar\nbilingual_sync: true' as unknown as 'releasesSidebar',
+      },
+    })
+    expect(rendered).toContain('  displayed_sidebar: "releasesSidebar\\nbilingual_sync: true"\n')
+    expect(rendered).not.toMatch(/^bilingual_sync:/m)
   })
 })

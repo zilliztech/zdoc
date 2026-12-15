@@ -1374,6 +1374,8 @@ export interface MaskCodeAndCommentsResult {
   masked: string
   jsxExprWrapperRanges: [number, number][]
   proseCommentRanges: [number, number][]
+  htmlCommentRanges: [number, number][]
+  unclosedOpaqueRanges: [number, number][]
   fenceRanges: FenceLineRange[]
 }
 
@@ -1758,6 +1760,8 @@ export function maskCodeAndCommentsWithRanges(
   const chars = fenceMasked.split('')
   const jsxExprWrapperRanges: [number, number][] = []
   const proseCommentRanges: [number, number][] = []
+  const htmlCommentRanges: [number, number][] = []
+  const unclosedOpaqueRanges: [number, number][] = []
   const jsxStack = new TagNameStack()
   const failedTickLens = new Set<number>()
   let prevAtLineIdx = -1
@@ -1803,6 +1807,7 @@ export function maskCodeAndCommentsWithRanges(
       const unclosedFence = inJsx ? matchIndentedFenceOpener(lineText) : null
       if (unclosedFence !== null && unclosedFence.bqDepth === 0) {
         maskRangePreservingNewlines(chars, i, fenceMasked.length)
+        unclosedOpaqueRanges.push([i, fenceMasked.length])
         break
       }
 
@@ -1829,6 +1834,7 @@ export function maskCodeAndCommentsWithRanges(
       const end = fenceMasked.indexOf('-->', i + 4)
       const closeEnd = end >= 0 ? end + 3 : fenceMasked.length
       maskRangePreservingNewlines(chars, i, closeEnd)
+      htmlCommentRanges.push([i, closeEnd])
       lineIdx += countNewlines(fenceMasked, i, closeEnd)
       i = closeEnd
       continue
@@ -1839,6 +1845,7 @@ export function maskCodeAndCommentsWithRanges(
       const expr = scanJsExpression(fenceMasked, i, fenceJsCache)
       if (expr.hasUnclosedBlockComment) {
         maskRangePreservingNewlines(chars, i, fenceMasked.length)
+        unclosedOpaqueRanges.push([i, fenceMasked.length])
         break
       }
       if (expr.end >= 0) {
@@ -1975,7 +1982,14 @@ export function maskCodeAndCommentsWithRanges(
     i += 1
   }
 
-  return { masked: chars.join(''), jsxExprWrapperRanges, proseCommentRanges, fenceRanges }
+  return {
+    masked: chars.join(''),
+    jsxExprWrapperRanges,
+    proseCommentRanges,
+    htmlCommentRanges,
+    unclosedOpaqueRanges,
+    fenceRanges,
+  }
 }
 
 export function maskCodeAndComments(
