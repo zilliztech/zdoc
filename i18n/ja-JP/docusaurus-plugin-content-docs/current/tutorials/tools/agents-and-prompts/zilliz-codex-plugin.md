@@ -1,24 +1,23 @@
 ---
 title: "Zilliz Codex Plugin | Cloud"
 slug: /zilliz-codex-plugin
-sidebar_label: "Codex Plugin"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "Zilliz Codex Plugin を使用すると、OpenAI Codex が自然言語で Zilliz Cloud を操作できるようになります。インストール後、Codex は Zilliz CLI のインストールと利用、Zilliz Cloud への認証、アクティブなクラスターコンテキストの設定をサポートします。さらに、クラスター、コレクション、ベクトル、インデックス、インポート、バックアップ、ユーザー、ロール、ステータス監視などの管理を含む、一般的なクラウドおよびデータ操作を実行できます。 | Cloud"
+description: "Zilliz Codex Plugin lets OpenAI Codex operate Zilliz Cloud through natural language. After installation, Codex can help you install and use Zilliz CLI, authenticate to Zilliz Cloud, set an active cluster context, and run common cloud and data operations such as managing clusters, collections, vectors, indexes, imports, backups, users, roles, and monitoring status. | Cloud"
 type: origin
-token: HgQBwNTmGiRJ5xkp3OecH5KZn3d
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-zilliz-codex-plugin
+sidebar_label: "Zilliz Codex Plugin を使用すると、OpenAI Codex が自然言語で Zilliz Cloud を操作できるようになります。インストール後、Codex は Zilliz CLI のインストールと利用、Zilliz Cloud への認証、アクティブなクラスターコンテキストの設定をサポートします。さらに、クラスター、コレクション、ベクトル、インデックス、インポート、バックアップ、ユーザー、ロール、ステータス監視などの管理を含む、一般的なクラウドおよびデータ操作を実行できます。 | Cloud"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-codex-plugin/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 import Procedures from '@site/src/components/Procedures';
 
 # Zilliz Codex Plugin

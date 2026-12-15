@@ -1,30 +1,28 @@
 ---
 title: "Zilliz Claude Code Plugin の例 | Cloud"
 slug: /zilliz-plugin-examples
-sidebar_label: "その他の例"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "このガイドでは、自然言語を使用してインフラストラクチャをプロビジョニングし、データ操作を実行し、クラスター間でデータをバックアップおよび復元し、クラスターのセキュリティのためのアクセス制御を実装する、その他の例を紹介します。 | Cloud"
+description: "このガイドでは、自然言語を使用してインフラストラクチャをプロビジョニングし、データ操作を実行し、クラスター間でデータをバックアップおよびリストアし、クラスターのセキュリティのためにアクセス制御を実装する、さらに多くの例を紹介します。 | Cloud"
 type: origin
-token: JiHgw9rQsibSugklTvBcpS1unGe
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-zilliz-plugin-examples
+sidebar_label: "その他の例"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-plugin-examples/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # Zilliz Claude Code Plugin の例
 
-このガイドでは、自然言語を使用してインフラストラクチャをプロビジョニングし、データ操作を実行し、クラスター間でデータをバックアップおよび復元し、クラスターのセキュリティのためのアクセス制御を実装する、その他の例を紹介します。
+このガイドでは、自然言語を使用してインフラストラクチャをプロビジョニングし、データ操作を実行し、クラスター間でデータをバックアップおよびリストアし、クラスターのセキュリティのためにアクセス制御を実装する、さらに多くの例を紹介します。
 
 ## 例 1: インフラストラクチャのプロビジョニング\{#example-1-infrastructure-provisioning}
 
-**シナリオ**: 新しい Zilliz Cloud 環境をセットアップする
+**シナリオ**: 新しい Zilliz Cloud 環境をセットアップします
 
 ```plaintext
 You: "Create a serverless cluster called dev-cluster in us-east-1"
@@ -39,7 +37,7 @@ Plugin: Creates collection with schema
 
 ## 例 2: データ操作のワークフロー\{#example-2-data-operations-workflow}
 
-**シナリオ**: データを挿入して検索を実行する
+**シナリオ**: データを挿入し、検索を実行します
 
 ```plaintext
 You: "Insert 100 product vectors from my CSV file"
@@ -52,9 +50,9 @@ You: "Search for 5 similar products to vector [0.1, 0.2, ...]"
 Plugin: Executes vector search and returns results
 ```
 
-## 例 3: バックアップと復元\{#example-3-backup-and-restore}
+## 例 3: バックアップとリストア\{#example-3-backup-and-restore}
 
-**シナリオ**: 自動バックアップを設定する
+**シナリオ**: 自動バックアップをセットアップします
 
 ```plaintext
 You: "Create a backup policy for my production cluster with daily backups and 7-day retention"
@@ -69,7 +67,7 @@ Plugin: Restores from backup
 
 ## 例 4: アクセス制御\{#example-4-access-control}
 
-**シナリオ**: チームメンバー向けに RBAC を設定する
+**シナリオ**: チームメンバー向けに RBAC をセットアップします
 
 ```plaintext
 You: "Create a role called analyst with read-only access to the analytics collection"
@@ -79,4 +77,4 @@ You: "Create a user alice@company.com and assign the analyst role"
 Plugin: Creates user and assigns role
 ```
 
-その他の例については、[Zilliz CLI リファレンス](/reference/cli/cli/overview) ドキュメントを参照してください。
+その他の例については、[Zilliz CLI reference](/reference/cli/cli/overview) のドキュメントを参照してください。

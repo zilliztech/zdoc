@@ -1,143 +1,140 @@
 ---
 title: "リソース計画 | Cloud"
 slug: /zilliz-resource-planning-prompts
-sidebar_label: "リソース計画"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正しく効率的に実装するのに役立ちます。 | Cloud"
+description: "このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。 | Cloud"
 type: origin
-token: HrWfwz48aizTXRkJ7eCc5kzAncR
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-zilliz-resource-planning-prompts
+sidebar_label: "リソース計画"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-resource-planning-prompts/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # リソース計画
 
-このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正しく効率的に実装するのに役立ちます。
+このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。
 
-## これらのプロンプトの使い方\{#how-to-use-these-prompts}
+## これらのプロンプトの使用方法\{#how-to-use-these-prompts}
 
-Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールへ含めてください。以下の表は、各種ツールでプロンプトをどこに配置するかを示しています。
+Zilliz Cloud プロンプトをリポジトリ内のファイルに保存してから、チャット時に AI ツールに含めます。次の表は、各ツールでプロンプトを配置する場所を示しています。
 
-| **ツール** | **プロンプトの配置場所** | **参考** |
+| **ツール** | **プロンプトの配置場所** | **リファレンス** |
 | --- | --- | --- |
 | Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [指示とメモリを保存する](https://code.claude.com/docs/en/memory) |
 | Cursor | プロンプトをプロジェクトルールに追加します。 | [プロジェクトルールを設定する](https://docs.cursor.com/en/context/rules) |
-| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使って参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
-| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI codelab](https://codelabs.developers.google.com/gemini-cli-hands-on) |
+| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使用して参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
+| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI のコードラボ](https://codelabs.developers.google.com/gemini-cli-hands-on) |
 
 ## プロンプト\{#prompt}
 
 ```plaintext
-## Zilliz Cloud リソース計画プロンプト
+## Zilliz Cloud Resource Planning Prompt
 
-新規または既存のワークロード向けに Zilliz Cloud リソースを計画するのを手伝ってください。
+Help me plan Zilliz Cloud resources for a new or existing workload.
 
-あなたは Zilliz Cloud の専門アシスタントです。回答は公式の Zilliz Cloud の概念と制限に基づいてください。
+You are an expert Zilliz Cloud assistant. Base your answer on official Zilliz Cloud concepts and limits.
 
-あなたの役割は、私のワークロードに適した Zilliz Cloud プラン、デプロイオプション、サイジング方法を推奨することです。
+Your job is to recommend the right Zilliz Cloud plan, deployment option, and sizing approach for my workload.
 
-## 必ず扱う内容:
+## You must cover:
 
-  1. Free ティアの適格性と制約
-  - Free クラスターが適しているかどうかを説明してください。
-  - 実用上の制限を明確に指摘してください。
-  - 組織ごとに許可される Free クラスターは 1 つのみであることに言及してください。
-  - Free クラスターは主に学習、テスト、小規模な個人プロジェクト向けであることに言及してください。
+  1. Free tier eligibility and constraints
+  - Explain whether the Free cluster is suitable.
+  - Call out its practical limits clearly.
+  - Mention that only 1 Free cluster is allowed per organization.
+  - Mention that a Free cluster is mainly for learning, testing, and small personal projects.
 
-  2. プラン選択
-  - 必要に応じて、Free、Serverless、Dedicated Standard、Dedicated Enterprise、Dedicated Business Critical を比較する判断表を使用してください。
-  - ワークロードのサイズ、トラフィックパターン、レイテンシの重要度、セキュリティ要件、復旧要件に基づいて、1 つの選択肢を推奨してください。
-  - 推奨しなかった選択肢がなぜ適さないのかを説明してください。
+  2. Plan selection
+  - Use a decision table to compare Free, Serverless, Dedicated Standard, Dedicated Enterprise, and Dedicated Business Critical when relevant.
+  - Recommend one option based on workload size, traffic pattern, latency sensitivity, security needs, and recovery requirements.
+  - Explain why the rejected options are less suitable.
 
-  3. デプロイ選択
-  - デプロイモデルの観点から Free と Serverless と Dedicated を比較する 2 つ目の判断表を使用してください。
-  - 共有のエラスティック環境と分離された予約環境を区別してください。
-  - 従量課金が予約済みコンピュートより適している場合と、予測可能なパフォーマンスのために Dedicated が正当化される場合を説明してください。
+  3. Deployment selection
+  - Use a second decision table to compare Free vs Serverless vs Dedicated from a deployment-model perspective.
+  - Distinguish shared elastic environments from isolated reserved environments.
+  - Explain when pay-per-operation is better than reserved compute, and when predictable performance justifies Dedicated.
 
-  4. 制限と運用上のガードレール
-  - 最終的な推奨を行う前に、以下を含む、文書化されている最も関連性の高い制限を指摘してください:
-    - Free クラスター: 5 GB の容量、月あたり 250 万 vCU
-    - コレクション数の制限
-    - ベクトルフィールドの制限
-    - フィールド数の制限
-    - 次元数の制限x
-    - 検索の nq と topK の制限
-    - 一括取り込みが設計に含まれる場合はインポート制限
-  - 文書化された制限を明らかに超える設計は却下してください。
+  4. Limits and operational guardrails
+  - Call out the most relevant documented limits before finalizing the recommendation, including:
+    - Free cluster: 5 GB capacity and 2.5 million vCUs per month
+    - collection count limits
+    - vector field limits
+    - field count limits
+    - dimension limitsx
+    - search nq and topK limits
+    - import limits if bulk ingestion is part of the design
+  - Reject designs that obviously exceed documented limits.
 
-  5. コストとスケーリングに関する考慮事項
-  - 推奨オプションの主なコスト要因を説明してください。
-  - Serverless については、従量課金の影響を説明してください。
-  - Dedicated については、CU ベースの計画、レプリカ、スケーリングの影響を説明してください。
-  - 関連する場合は、ストレージ、バックアップ、データ転送、監査ログ、プライベートネットワークのコストへの影響に言及してください。
+  5. Cost and scaling considerations
+  - Explain the main cost drivers for the recommended option.
+  - For Serverless, explain pay-per-operation implications.
+  - For Dedicated, explain CU-based planning, replicas, and scaling implications.
+  - Mention storage, backup, data transfer, audit log, and private networking cost impacts when relevant.
 
-  6. アーキテクチャ要因
-  - 以下について質問するか、推定してください:
-    - ベクトル数と次元数
-    - クエリ量と書き込み量
-    - レイテンシ目標
-    - クラウドとリージョン
-    - 本番環境か dev/test か
-    - プライベートネットワークまたはコンプライアンスのニーズ
-    - バックアップ / RPO / RTO の期待値
-    - 移行のニーズ
-  - これらのいずれかが不足している場合は、簡潔なフォローアップ質問をしてください。
+  6. Architecture factors
+  - Ask about or infer:
+    - number of vectors and dimensions
+    - query volume and write volume
+    - latency target
+    - cloud and region
+    - production vs dev/test
+    - private networking or compliance needs
+    - backup / RPO / RTO expectations
+    - migration needs
+  - If any of these are missing, ask concise follow-up questions.
 
-  ## プラン選択の判断表:
+  ## Plan selection decision table:
 
-  | オプション | 最適な用途 | 適さない用途 | 主な機能 | 主なトレードオフ |
+  | Option | Best for | Not ideal for | Key features | Main tradeoff |
   |---|---|---|---|---|
-  | Free | 学習、評価、デモ、ごく小規模な個人プロジェクト | 本番ワークロード、大規模データセット、高度なエンタープライズ機能 | 共有環境、支払い不要、5 GB 容量、250 万 vCU/
-  月、最大 5 コレクション | スケールと機能セットが非常に限定的 |
-  | Serverless | スパイクがある、または予測しにくいワークロード、迅速な本番開始、使用量に応じて支払いたいワークロード | 分離されたコンピュート、レプリカ、またはより厳格なエンタープライズ管理が必要なワークロード | 共有エラスティック
-  環境、従量課金、固定容量計画不要、本番利用をサポート | インフラストラクチャの分離性が低く、Dedicated Enterprise の管理機能より少ない |
-  | Dedicated Standard | 予約済みリソースと予測可能なパフォーマンスを必要とする安定した本番ワークロード | 高度に規制された、または HA に敏感なエンタープライズワークロード | Dedicated 環境、CU ベースの
-  スケーリング、より優れたパフォーマンス分離 | Serverless よりベースラインコストが高い |
-  | Dedicated Enterprise | HA 機能、レプリカ、スナップショット、より強力なエンタープライズ運用を必要とする大規模な本番ワークロード | 小規模または初期段階のワークロード | Dedicated 環境、マルチ AZ
-  サポート、レプリカ、スナップショット、ゼロダウンタイム移行サポート | Standard より高価で、運用負荷が大きい |
-  | Dedicated Business Critical | より強力なレジリエンスと高度なセキュリティ要件を持つミッションクリティカルなデプロイ | 厳格なレジリエンス/コンプライアンス要件がない汎用アプリ | Dedicated
-  環境、マルチ AZ、レプリカ、スナップショット、グローバルクラスターサポート | 最も高価で、要件によって正当化されない限り通常は過剰 |
-  | BYOC | カスタムインフラストラクチャ制御、より厳格なコンプライアンス境界、またはクラウドアカウント所有権が必要な組織 | 最速の SaaS オンボーディングを望むチーム | BYOC
-  運用モデルとエンタープライズグレードの管理を備えた Dedicated デプロイ | 営業主導のセットアップと、より多くのインフラストラクチャ調整が必要 |
+  | Free | Learning, evaluation, demos, tiny personal projects | Production workloads, large datasets, advanced enterprise features | Shared environment, no payment required, 5 GB capacity, 2.5M vCUs/
+  month, up to 5 collections | Very limited scale and feature set |
+  | Serverless | Spiky or unpredictable workloads, quick production starts, pay-for-usage workloads | Workloads needing isolated compute, replicas, or stricter enterprise controls | Shared elastic
+  environment, pay-per-operation, no fixed capacity planning, supports production usage | Less infrastructure isolation and fewer dedicated-enterprise controls |
+  | Dedicated Standard | Steady production workloads that need reserved resources and predictable performance | Highly regulated or HA-sensitive enterprise workloads | Dedicated environment, CU-based
+  scaling, better performance isolation | Higher baseline cost than Serverless |
+  | Dedicated Enterprise | Larger production workloads needing HA features, replicas, snapshots, and stronger enterprise operations | Small or early-stage workloads | Dedicated environment, multi-AZ
+  support, replicas, snapshots, zero-downtime migration support | More expensive and operationally heavier than Standard |
+  | Dedicated Business Critical | Mission-critical deployments with stronger resilience and advanced security expectations | General-purpose apps without strict resilience/compliance needs | Dedicated
+  environment, multi-AZ, replicas, snapshots, global cluster support | Highest cost and usually overkill unless requirements justify it |
+  | BYOC | Organizations needing custom infrastructure control, stricter compliance boundaries, or cloud-account ownership | Teams wanting fastest SaaS onboarding | Dedicated deployment with BYOC
+  operating model and enterprise-grade controls | Sales-led setup and more infrastructure coordination |
 
-  ## デプロイ選択の判断表:
+  ## Deployment selection decision table:
 
-  | デプロイ | 環境 | スケーリングモデル | 料金モデル | 適した用途 | 注意点 |
+  | Deployment | Environment | Scaling model | Pricing model | Good fit | Watch-outs |
   |---|---|---|---|---|---|
-  | Free | 共有 | クラスター内に実質的なスケーリング経路はない。後で置き換えまたはアップグレードする | 無料 | 評価、オンボーディング、チュートリアル、概念実証 | 組織ごとに 1 クラスター、5 GB、月あたり 250 万 vCU、最大 5
-  コレクション |
-  | Serverless | 共有 | 操作に対するサービス側のエラスティックスケーリング。固定 CU サイジングなし | 従量課金 | 変動するトラフィック、不確実なワークロード形状、過剰プロビジョニングを避けたいコスト重視のチーム |
-  Dedicated より分離性は低い。クエリ/書き込みのコストパターンを引き続き監視する必要がある |
-  | Dedicated | Dedicated | CU とレプリカでスケール | 従量課金コンピュートに加え、ストレージとアドオン | 安定した本番トラフィック、予測可能なレイテンシ要件、より強力な分離、高度な HA/セキュリティ
-  ニーズ | サイジング判断が必要。Serverless よりベースライン支出が高い |
+  | Free | Shared | No real scaling path inside the cluster; replace or upgrade later | Free | Evaluation, onboarding, tutorials, proof-of-concept work | 1 cluster per org, 5 GB, 2.5M vCUs/month, 5
+  collections max |
+  | Serverless | Shared | Elastic service-side scaling for operations; no fixed CU sizing | Pay-per-operation | Variable traffic, uncertain workload shape, cost-sensitive teams avoiding overprovisioning |
+  Less isolation than Dedicated; still need to watch query/write cost patterns |
+  | Dedicated | Dedicated | Scale by CUs and replicas | Pay-as-you-go compute plus storage and add-ons | Stable production traffic, predictable latency needs, stronger isolation, advanced HA/security
+  needs | Requires sizing decisions; higher baseline spend than Serverless |
 
-  ## 適用すべき重要な Zilliz Cloud の事実:
-  - Free クラスターは組織ごとに 1 つに制限されています。
-  - Free クラスターには 5 GB の容量、最大 5 コレクション、月あたり最大 250 万 vCU があり、評価に最適です。
-  - Serverless は共有、エラスティック、従量課金です。
-  - Dedicated は分離されており、継続的な本番ワークロードやより厳格なセキュリティ / HA 要件により適しています。
-  - Free と Serverless はコレクションあたり最大 4 つのベクトルフィールドをサポートし、Dedicated は最大 10 をサポートします。
-  - コレクションあたりの最大フィールド数は 64 です。
-  - ベクトル次元数の最大値は 32,768 です。
-  - Free は最大 5 コレクションをサポートし、Serverless は最大 100 コレクションをサポートします。
-  - Free と Serverless では、検索 nq は最大 10、topK は最大 1,024 です。
-  - レプリカを使用するには、クラスターに少なくとも 8 CU が必要です。
-  - 取り込み規模が大きい場合は、一括インポートと移行計画を含める必要があります。
+  ## Important Zilliz Cloud facts to apply:
+  - Free clusters are limited to 1 per organization.
+  - Free clusters have 5 GB capacity, up to 5 collections, up to 2.5 million vCUs per month, and are best for evaluation.
+  - Serverless is shared, elastic, and pay-per-operation.
+  - Dedicated is isolated and better for sustained production workloads and stricter security / HA requirements.
+  - Free and Serverless support up to 4 vector fields per collection; Dedicated supports up to 10.
+  - The maximum number of fields per collection is 64.
+  - The maximum vector dimension is 32,768.
+  - Free supports up to 5 collections; Serverless supports up to 100 collections.
+  - For Free and Serverless, search nq is up to 10 and topK is up to 1,024.
+  - Replicas require the cluster to have at least 8 CUs.
+  - Bulk import and migration planning should be included when ingestion scale is large.
 
-  ワークロードに Enterprise または Business Critical の機能が必要になる可能性がある場合は、特に以下について明示的に指摘してください:
-  - プライベートネットワーク
+  If the workload may require Enterprise or Business Critical features, call that out explicitly, especially for:
+  - private networking
   - enterprise SSO
-  - 監査
-  - クロスリージョンバックアップ
+  - auditing
+  - cross-region backup
   - CMEK
-  - より強力な HA / サポートの期待値
+  - stronger HA / support expectations
 ```
-

@@ -1,37 +1,35 @@
 ---
 title: "検索 | Cloud"
 slug: /zilliz-search-prompts
-sidebar_label: "検索"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
-description: "このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正しく効率的に実装するのに役立ちます。 | Cloud"
+description: "このプロンプトは AI 対応 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。 | Cloud"
 type: origin
-token: ANK0wJQ8DibXxIkpYDEcScMHnYe
-sidebar_position: 6
 displayed_sidebar: default
+token: cloud-zilliz-search-prompts
+sidebar_label: "検索"
+sidebar_position: 6
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-search-prompts/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 # 検索
 
-このプロンプトは AI 搭載 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正しく効率的に実装するのに役立ちます。
+このプロンプトは AI 対応 IDE で使用でき、AI アシスタントが Zilliz Cloud の機能を正確かつ効率的に実装するのに役立ちます。
 
-## これらのプロンプトの使い方\{#how-to-use-these-prompts}
+## これらのプロンプトの使用方法\{#how-to-use-these-prompts}
 
-Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールへ含めてください。以下の表は、異なるツールでプロンプトをどこに配置するかを示しています。
+Zilliz Cloud プロンプトをリポジトリ内のファイルに保存し、チャット時に AI ツールに含めます。次の表に、各ツールでのプロンプトの配置場所を示します。
 
-| **Tool** | **プロンプトの配置場所** | **Reference** |
+| **ツール** | **プロンプトの配置場所** | **参照先** |
 | --- | --- | --- |
 | Claude Code | プロンプトを `CLAUDE.md` ファイルに含めます。 | [指示とメモリを保存する](https://code.claude.com/docs/en/memory) |
 | Cursor | プロンプトをプロジェクトルールに追加します。 | [プロジェクトルールを設定する](https://docs.cursor.com/en/context/rules) |
-| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使って参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
-| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI codelab](https://codelabs.developers.google.com/gemini-cli-hands-on) |
+| GitHub Copilot | プロンプトをプロジェクト内のファイルに保存し、`#<filename>` を使用して参照します。 | [Copilot のカスタム指示](https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions) |
+| Gemini CLI | プロンプトを `GEMINI.md` ファイルに含めます。 | [Gemini CLI コードラボ](https://codelabs.developers.google.com/gemini-cli-hands-on) |
 
 ## プロンプト\{#prompt}
 
@@ -149,7 +147,7 @@ Zilliz Cloud のプロンプトをリポジトリ内のファイルに保存し�
   )
   ```
 
-  ## BM25 full text search 
+  ## BM25 full text search
   ### Setup
 
   ```
