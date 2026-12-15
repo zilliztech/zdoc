@@ -1,0 +1,10 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/release-notes/release-notes-2604
+metadata:
+  deprecate_since: false
+  displayed_sidebar: releasesSidebar
+legacy_feishu:
+  doc_token: "N2XtwwchPi79M7kW1UjcnjC4nzc"
+  migrated_from_dev_sha: "5ed92ba4159dda2cd787937b79031485dd8c90c5"
