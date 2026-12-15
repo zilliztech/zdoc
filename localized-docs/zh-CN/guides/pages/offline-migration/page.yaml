@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: offline-migration
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/migrations/migrate-between-clusters/offline-migration
+  - manual: guides-byoc
+    path: tutorials/management/migrations/migrate-between-clusters/offline-migration

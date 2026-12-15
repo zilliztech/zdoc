@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "page_id": "create-lake-search-cluster",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "create-lake-search-cluster",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/on-demand-compute/create-lake-search-cluster.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/create-lake-search-cluster.json",
+    "file_sha256": "379dd98390d5f148f231987339c5e106abe2bfc847050fcafc1c5af18e006c9a",
+    "channels": {
+      "current_sha256": "bb154587e493da601d4eee3cdc61fa797d12d3473b2f4e82474a56251402fea0",
+      "next_sha256": "bb154587e493da601d4eee3cdc61fa797d12d3473b2f4e82474a56251402fea0"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "25755d01f323ef57200465fb545e1b17baa722497c28d91e96224ed0243651e3",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:10:58.735Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "c1f725f16f7886a97dbd49a3167c737f15a3a7836d350a68f57c2a2df0c052a2",
+      "zh_sha256": "190383ef8c56a5d7016301a3a3dae8c8cafdf1a5573bd4a45363583b8642988a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limitations",
+      "en_sha256": "dc040823eeb5e03e6c231335acc13debc55643815006a78e8e31366f9ecee12d",
+      "zh_sha256": "0d85eac927b5bd89340eb51e2931ae44db002f6db7015c2cb2685b14d9fdba86",
+      "code_blocks": []
+    },
+    {
+      "anchor": "create-a-lake-search-cluster",
+      "en_sha256": "61cbdcf9d53ee1a2aeae36baeb2f32a7615b30b433eee92583efcc019e0ac52e",
+      "zh_sha256": "30788afe3c42ed5121a9b623f83ab1f118467b2f82185cd2e26a7bc74b0ec8a6",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "f95a9e8d0f76de2f521b7bd5c4155e2485bb64abdc43b284ef4127779ef65f1a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "canary-upgrade",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "canary-upgrade",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/canary-upgrade.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/canary-upgrade.json",
+    "file_sha256": "22d4ebd4dcf935cd7808117fb2f022efe4761ca2bba9a830016335b3c5a82c60",
+    "channels": {
+      "current_sha256": "640b8398d8555a3c559949edec9daf746a51c1cd4b6ec90bef02861d3acacade",
+      "next_sha256": "640b8398d8555a3c559949edec9daf746a51c1cd4b6ec90bef02861d3acacade"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "fe33c087d5c6ee94eb808157a5ed724d8328073746ea8d10a92d449562af9725",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:10:58.109Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "eef3da854cc688a3bdcec9f0e5e28befa90741ffcc9e30580d9ad7a1f79f4655",
+      "zh_sha256": "c88a43a72345bb30901809179d129247f9ece79cf41c93116426174c841c66eb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "why-canary-upgrade-matters",
+      "en_sha256": "72966015368c4722d4cb290e5fe37313222660da374c707c266c7a6910fd53b5",
+      "zh_sha256": "edd4626c8b394ccda92d1abb8de7feac08a7e3889526a1a98fbbcef9dbb0935e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "how-it-works",
+      "en_sha256": "5723fe0c3ed59d3b61930b81d4ce329e8a5d1d80a6c695d9071f99ea7c57480b",
+      "zh_sha256": "1bac572d320d6bf054b1fcfaa5d0dd4a20c4f2f7502eed9b385d785817327e60",
+      "code_blocks": []
+    },
+    {
+      "anchor": "canary-upgrade-and-cloud-native-storage",
+      "en_sha256": "e720e58399d95db55140dd64796f641e7fc52cbb403a1b269965178215ad4e2b",
+      "zh_sha256": "6f520d0dde6932868192c065c20e9f925b3c2fdc5a2eeb5e2f13d3e101477045",
+      "code_blocks": []
+    },
+    {
+      "anchor": "what-you-may-notice-during-scaling",
+      "en_sha256": "911ba9a3c5aef01aafa5a0f58fb9879004a2c27932c6aec7a19cb39c7eb9244b",
+      "zh_sha256": "6199ef45b5edaad2da8e51465b289cfaa1eedb1636b7d780c211fa04a904328d",
+      "code_blocks": []
+    }
+  ]
+}

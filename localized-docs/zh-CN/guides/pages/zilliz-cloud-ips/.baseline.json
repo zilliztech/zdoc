@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-cloud-ips",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "zilliz-cloud-ips",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/zilliz-cloud-ips.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/zilliz-cloud-ips.json",
+    "file_sha256": "a06e0001c97b3b396eaab8f6471fda69a0d352d6750be8c0006de00005d3079c",
+    "channels": {
+      "current_sha256": "6113e18a05c9373c9951bc2db1abcf32ac836f9efa4a09a7dfd1b363f306891e",
+      "next_sha256": "6113e18a05c9373c9951bc2db1abcf32ac836f9efa4a09a7dfd1b363f306891e"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "0036c359bab83b74129f33218d61990a88c6515bd99344ef546370eeae9de94e",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:03.162Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "fb868c9efa4e4e61f76482ef3d1b3b3d3991afd76cb15fbe427187c4b8779c3f",
+      "zh_sha256": "af48e6d7830a9a410ca44cb8775e36d1008fc1ff0aba6fb2b052cba1b43b1c67",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-cloud-service-ip-addresses",
+      "en_sha256": "f59d40f8259dc802af27da1deaff74fb9fefc4e72c2dd70ca8c60704c7db2750",
+      "zh_sha256": "9c152e7540d18906acc27c6f516143bd8b97ba4c9b1c59722f94680fe072d79d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "target-cluster-region-ip-addresses",
+      "en_sha256": "f6bfdc38a21e0388f4769a6cf063267e21256fa2fbc85cbc449211198fa82d13",
+      "zh_sha256": "fcc085b28da204dccf5470913eb29c5056528cb90434454e30af5e8295ff4a2d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "aliyun",
+      "en_sha256": "f66eee9fc9c853985e9058b1aaaf0854d9881c4cb7b082034395123c4e019a85",
+      "zh_sha256": "247789f5543e248bd774a3f3f62143fddfd9fc2e291dd4826c13f027700cbaad",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tencent-cloud",
+      "en_sha256": "2a3a1538f2feedd7b3873bbdd7c6cc0f8a1ed4ef31f10bd6246cdd4141116b61",
+      "zh_sha256": "890dd623cdd9a0d5543aa8b88ef3c8dc09944814d1660e4b077cd37e5c1187bf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "amazon",
+      "en_sha256": "92865a32d91e416e7a8b1e07af4500cfaf929468af4ee1220d8021668d5bfe20",
+      "zh_sha256": "ac2c588e5066dc73674bb2f2e2d46e460101501f7e49a8f0cb9647e82d6baf8b",
+      "code_blocks": []
+    }
+  ]
+}

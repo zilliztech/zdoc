@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "page_id": "switchover-and-failover",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "switchover-and-failover",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/global-cluster/switchover-and-failover.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/switchover-and-failover.json",
+    "file_sha256": "326c6caafe66c7cab6c9b0bb008485db303dc586ec1a3e89471edd1a8ac19a56",
+    "channels": {
+      "current_sha256": "0f7f5011e3aae063a631708061447f69dc7a664df8fc8870843d931967f7413a",
+      "next_sha256": "0f7f5011e3aae063a631708061447f69dc7a664df8fc8870843d931967f7413a"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "1d58a9f8795c0ca2f8c918ba503f4d1e3753043130ce8876f2bddfcc933ac409",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:12:23.498Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "2db15a6725656b7dc6fac3f4b6cda237be6530192e35a1ad842620e1a0834c97",
+      "zh_sha256": "298724fa9192f459ab190bc0c8a5e1316d7792fa842b267f86b326b44421a8f5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "d91b6fadaab369d01e50cce246b353f474abfa53bb4ddf8238dd8cb05592ddcd",
+      "zh_sha256": "c265ca31f01e1bc830a4e2d4aa73f1a36ab1a5df566189274e33b90d3c507ecd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "switchover-vs-failover",
+      "en_sha256": "55576e276293fc4632d09bf95b78a556e8444bd5de95876573a4bf9df5df32fa",
+      "zh_sha256": "9d4db472e1d980c48e58a05bfb9bc9d21267b917827989262d9490120c6c2e4d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cluster-status-transitions",
+      "en_sha256": "afc7f8847670a53544b69dc27ac81c53f91197b15f1f5d2d4c5c6b06a5981309",
+      "zh_sha256": "5f61ee4c242bf50e78d8c30951be5d60e8ccabc2edf8b7fa30fd6f7d858ff11c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "perform-a-switchover",
+      "en_sha256": "49dc780372d13dcd7fe7485d1823b362e1acbe135896a5998dadffd8b81d6fa3",
+      "zh_sha256": "5272023eeb9b2d6cafa120404ae641112f991ab89c2c79e7234d45ca314a2990",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "69b06635e7ff45cf4d01ff9b3b1e38881f39f29e26c8307a649b6dec58e49f9e",
+      "zh_sha256": "cd3619a880a1e1caa402d3df21111686c6439e1930c61e98a7fa35650e136ae2",
+      "code_blocks": []
+    },
+    {
+      "anchor": "procedures",
+      "en_sha256": "1524be9516239ae5b43c878f9b5c09c9e946420676fa5b69d02b7500ce1cc90c",
+      "zh_sha256": "9b16c62f954ba64f9e6336bedc134f9fab74d83216009f6e719bd632d18793c2",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "a5fae396321863c427d000091f59f3a86acfbdc0540d5ff9a5ffb83746451d61"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "94d2178a4add88147e228d0a63b45c54904f73a1fa94599d7115176bc2eb3dd6"
+        }
+      ]
+    },
+    {
+      "anchor": "after-the-switchover",
+      "en_sha256": "4ab72730cd92d06866b2af474150af166bd1e161c875cf6e20ee66af68159629",
+      "zh_sha256": "64b19ae35349e8526a03534700cbe988171824dccbf1f99af0555b7675a24fcb",
+      "code_blocks": []
+    },
+    {
+      "anchor": "perform-a-failover",
+      "en_sha256": "195b872fa26c999b575b56497db99698c2b497c58aa93f008928bdbe34fb657f",
+      "zh_sha256": "364a4f16f8447a6ea30d308ddb573f15befd248faf24a5e993969f04cc100521",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start-1",
+      "en_sha256": "11b503561be2891304bf77505f6a520f773e5841254f092eee3618116eda34ba",
+      "zh_sha256": "c9a475a210c93fff8c8f428dbc0bc18b715f92da7a5b7dd7d8b33f5a40d81976",
+      "code_blocks": []
+    },
+    {
+      "anchor": "procedures-1",
+      "en_sha256": "28cebfadcd7645ba7dc9d58bd7533889c644c952dcd770bc459e55f90ea09921",
+      "zh_sha256": "4b309988b4c0565fba6d8823c2bd5738bf5a5807f7d6457cb89b6936035e036c",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "baaa5fbb412fdef6d468b6b968816bc3442e89c5e2c83110778966712c84b5ce"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "94d2178a4add88147e228d0a63b45c54904f73a1fa94599d7115176bc2eb3dd6"
+        }
+      ]
+    },
+    {
+      "anchor": "after-the-failover",
+      "en_sha256": "adb003d3120ef1a381762db220496f85e27c08229c8f7a4d794867e0ec15fc70",
+      "zh_sha256": "d6db0ed6743fa63f7fdab9a167aba9801fb86d84084001eb3cd1cc57377d4aec",
+      "code_blocks": []
+    },
+    {
+      "anchor": "routing-behavior",
+      "en_sha256": "37abe4e9885f4c15432dbe66fb37625dbf8a39e1953cb97c03ad651e52390b65",
+      "zh_sha256": "bbfc7875d5a1f450a7d0857d6d550787d34e97da8f70723bb4d72986d5919302",
+      "code_blocks": []
+    },
+    {
+      "anchor": "impact-on-in-progress-tasks",
+      "en_sha256": "4e2786594edc64ab48f98c9cfa1d5ba3d75772e54ebd6306f88b973044497699",
+      "zh_sha256": "16315a6a45064adfe72ff6159bab3ee3b346ae6d80a90dfad00897776e2a1678",
+      "code_blocks": []
+    }
+  ]
+}

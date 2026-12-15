@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-from-elasticsearch",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "migrate-from-elasticsearch",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/migrate-from-elasticsearch.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/migrate-from-elasticsearch.json",
+    "file_sha256": "bc9c05f088ad058458e45e153f5642a63be0b345fdda3a19eb893c0bfee4ee54",
+    "channels": {
+      "current_sha256": "8be5dd6220e52c45e30e3b57d54c2fde5fe7192c23a2d2e8a63aa39a3aadf8d1",
+      "next_sha256": "8be5dd6220e52c45e30e3b57d54c2fde5fe7192c23a2d2e8a63aa39a3aadf8d1"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "e9fc2f8c1e1780a4f4a5c2a2ff00f65da8a18bc806a49f0eee2f81238622f4eb",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:01.882Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "ae7a19f18ea5d099c2be4178540bdf58c10f375c3b915a6f90e17a2ba0bd7386",
+      "zh_sha256": "7b8a27e804ddc8bdf702baaab55bb12c78ba55d078d8dada577aaadf86386270",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "8a480228826ac94d2407e6e18dcadcf9e769a44faa5f5ef3fe814bb746d16627",
+      "zh_sha256": "0fde5629179cf28ae5e2813319636eefed7e3c2eb62d68bd3f388a6569144ca9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "elasticsearch-requirements",
+      "en_sha256": "724fbffc424a7a437dfacf7f72b24307b1fc9b7f7b9398c9f429d31b4dfe6bac",
+      "zh_sha256": "454edc9a0d582640341c33187e1cdcbe757b7bd0811aee5f1a214a5d7b341aa8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-cloud-requirements",
+      "en_sha256": "4829d052a3abd21a66bd9b82e787ca5b502382546028b9aa42b2528ec9ceb497",
+      "zh_sha256": "836ce5535a4ca4bb4cc2c33742ee73cf3f73769bb8777f11397e5644a467c43d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "data-type-mapping",
+      "en_sha256": "09512fae8e70e9c7c2070433217345d9566bb3c1c7ce6e53036a6115ec006cc3",
+      "zh_sha256": "ae609e23f75a6deb35560a67913ac51f3a5e8910967545935313b21826db01df",
+      "code_blocks": []
+    },
+    {
+      "anchor": "elasticsearch-specific-handling-rules",
+      "en_sha256": "499dec6fb3a7dc6abb7537cbd14f7e3df878d5e8adf4f6f93456ded2c4d9fc06",
+      "zh_sha256": "d5e5a6cc131024c273f781a88a9f094c9d9984b16a27042a979edd976dc74110",
+      "code_blocks": []
+    },
+    {
+      "anchor": "collection-naming-rules",
+      "en_sha256": "7a8b6f2aacd928df8ac41aaf94f14b122edd504b890b2ab76a92dc6eb39a8906",
+      "zh_sha256": "f74bd4919d7be6e5e9122e07172ea3271b8c1da53445b18a242769c93ffb3d72",
+      "code_blocks": []
+    },
+    {
+      "anchor": "migration-considerations",
+      "en_sha256": "a83dd94038d9e025349bd6aea0c219b7d652d6a5e46b269b4c29796866e74e35",
+      "zh_sha256": "3368f70376c71906c77fad7da9f1884d40922a59e0736527c533a423531ee9d9",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "monitor-lake-search-clusters",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "monitor-lake-search-clusters",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/on-demand-compute/monitor-lake-search-clusters.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/monitor-lake-search-clusters.json",
+    "file_sha256": "b804e0b6fe05681374f0c1f71e9ffd33ef393af8b698e3d2981793c5fb8b7bd8",
+    "channels": {
+      "current_sha256": "1af943b8aa989353689d58e09418d63a80465ecc9693353e7ff8b72894663521",
+      "next_sha256": "1af943b8aa989353689d58e09418d63a80465ecc9693353e7ff8b72894663521"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "881184a3c5c623f56a455f94accad03f310fba4f31dc8217bbcdfc0b61357e2a",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:00.597Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "42c43439f1d19a137eb1b12c8f8b6e28d52c0e67cc9ced527394e5016f72dc9c",
+      "zh_sha256": "30d1f0026ddc31f0c864064263c622e9df2bc5cfb6eeae3cee1ba056fd1f01f8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "view-cluster-activity",
+      "en_sha256": "a7e5276919b65dfe2052b38cd970988389103d29f64062d41588b62120bf08e8",
+      "zh_sha256": "4d29974cab810505e6cb5a667f2fe914033e240aa4681bbba4b68132d08a029f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "inspect-a-request",
+      "en_sha256": "4c1eabb13e4370e1e11dd2045659b82bbb094168cf44f331212208d1c0f34f13",
+      "zh_sha256": "02b19db3aaf75eaf31f4fe2c02c356d5bd3ca6141e98a53fb3d957128916d981",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-request-phases",
+      "en_sha256": "6542f9542036c8f29bdaf9e2203c06fa4c75ec62817a94635c11184508cc01c0",
+      "zh_sha256": "28e103bc479093bd3ae7ccdf9c49543f6d7d3aefc271efcfb35da723664c7959",
+      "code_blocks": []
+    },
+    {
+      "anchor": "inspect-a-run",
+      "en_sha256": "503b9794ed19909f7acb66093aa8c6183e083392d6fbee94a59109f1d1c82db0",
+      "zh_sha256": "9622d5fa8cbf96df8e5d44188c197d45e998de3680bde5c0c837ece8efda355c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "interpret-readiness-and-missing-data",
+      "en_sha256": "c7591abaa28902a1a3e67d41020b912f47b17ade9e31c5cc2461de636fd6c5e2",
+      "zh_sha256": "d3993382d269e0b0a778eb4b11808ccaea971bb5f33b5d5109406b8ea23479a2",
+      "code_blocks": []
+    }
+  ]
+}

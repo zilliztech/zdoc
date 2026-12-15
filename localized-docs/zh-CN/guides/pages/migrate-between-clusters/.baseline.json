@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "page_id": "migrate-between-clusters",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "migrate-between-clusters",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/migrations/migrate-between-clusters/migrate-between-clusters.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/migrate-between-clusters.json",
+    "file_sha256": "982721f9fd829a425ea93f065c67ea320f2de9f54b56459ba7be61334bd66697",
+    "channels": {
+      "current_sha256": "ef8c9e576fd2a43af2b738ce67d2737e321b1d6e071eab7ae3c1633390eba04d",
+      "next_sha256": "ef8c9e576fd2a43af2b738ce67d2737e321b1d6e071eab7ae3c1633390eba04d"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "9278d51ce037f977d1c199db603ed8734d0d63069fa7f3baade1e19a055b5c8b",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:01.307Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "51c445058ca892343b273d378a903f933ad2552a51cb9baaea14c8671cf44f54",
+      "zh_sha256": "6f61415ecf0d322b55f981c49621c511401aa90de62fd3f7a71e995e18309154",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "page_id": "via-backup-files",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "via-backup-files",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-backup-files.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/via-backup-files.json",
+    "file_sha256": "03118a2c4d34f39b1c82a62798926ad03e2b52e7a0bd22a787fe57dbb94586b6",
+    "channels": {
+      "current_sha256": "0e1f8300d06ed8c7619763b3bc923b003ccc22e1fed7536e84fa8ecc34b89873",
+      "next_sha256": "0e1f8300d06ed8c7619763b3bc923b003ccc22e1fed7536e84fa8ecc34b89873"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "6a9afe40899df5d5156521e2ba91fc421dd83a133a8e54091006f531ab30aec6",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:02.528Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "32c64d0f8bb660889f9be135e8a202f7d4635db5e0193fe7ec6cf24ea20aa345",
+      "zh_sha256": "c660db05012847df68d7af00bf4246eba23b172ec66df4a9fe4b731f58abd219",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "620c158aa744afe91491b559397f7ce5486d34d71e7e60e3945f36c5fdeec103",
+      "zh_sha256": "b40df7bd6e737333d2036e9042fb6a513439d2c07d50506d47c06a9f0412bb5f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "prepare-migration-data",
+      "en_sha256": "b7d505d92f3519b39e49895711f8ae44a7dbcc297353c5cfe9ec39125fae5828",
+      "zh_sha256": "d409b8cfa0b8487d8dba412e8f0c9b6f72308de4cad80b55214d2c89d9c01ff5",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": false,
+          "en_sha256": "742aff5ad362c75683b4bed09258f85b86ca3028a2abc1d8560a6cb8e96c9e1a"
+        },
+        {
+          "lang": "yaml",
+          "customized_for_zh": false,
+          "en_sha256": "a10177e5eed70ebea8e87c1dff1135dcc4172430b26f982b322a6f816a70ad93"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "12c5c14b91409527db761813b2128289c2915dae56c6f6c47c6f7535b9bdcf56"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "b6ebb98af92810137dc0994155d687d04923a1524902de1badd8be35499e77c4"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "ddd82037f325d0efa46a4a61d2b0c625ebb16b075af62b1090c1493d94c216fe"
+        },
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "c18918cf4f862595c85d297b76d20cd5b9a19488e69f562997f074c5ef41eb6c"
+        }
+      ]
+    },
+    {
+      "anchor": "migrate-data-to-zilliz-cloud",
+      "en_sha256": "9c27c9d32d63f1840c34c418989e7fa4149fa5a3cc8030387280dd019b76c939",
+      "zh_sha256": "0bb6fd3ccf9075e6a159a15ed8aba0c8dae7b0c95770905ea75aae023d3e1fbe",
+      "code_blocks": []
+    },
+    {
+      "anchor": "monitor-the-migration-process",
+      "en_sha256": "55d84b6be7b8dc53acc08e7fe0767d8c75d08789982b1e07c2d705e4b2963ae1",
+      "zh_sha256": "ad2f4278be41e11330eb53593d7fb1e06e45feaffe4ed2da7545cfce3c8fdd3a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "post-migration",
+      "en_sha256": "061892c518ac7f1b2fc0e5d48aa0064ccd7cf55654336f86bf57adb0e636d8fb",
+      "zh_sha256": "49541d0a6533fe9ddd3451e76fa772d3e46448cf3f2fc4f59510378b2b57be86",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cancel-migration-job",
+      "en_sha256": "afb49753265e493e3b8965610134117d476955d292c9f7d2773623482d60f7c3",
+      "zh_sha256": "007f0d618635506595acba3a1d8a6de0df177e5f233e7c1fb2a31e3537da159b",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "0ff56372006d55cee853b154659957d2cca18036dd8d728866cdaceffb2a591a",
+      "zh_sha256": "4c5160799e78c2a9a2e2af979820db7a5f1ad3d4b123569f0f7bf174e3f86832",
+      "code_blocks": []
+    }
+  ]
+}

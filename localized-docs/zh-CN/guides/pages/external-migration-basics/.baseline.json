@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "page_id": "external-migration-basics",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "external-migration-basics",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/migrations/migrate-from-external-sources/external-migration-basics.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/external-migration-basics.json",
+    "file_sha256": "8626a12e02a3a08e2e15a81ca0529e98f146c9361441f77389cf1ab53b7fa3af",
+    "channels": {
+      "current_sha256": "776176ce953e5158cb22db9b552b068e211db7a827d0983aa3029f9dc471b750",
+      "next_sha256": "776176ce953e5158cb22db9b552b068e211db7a827d0983aa3029f9dc471b750"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "09bc4bc0cbf23b41a3035fe43f2d7eec38baca6e8ccd39f3147eb11ac4e7537f",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:01.253Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "a89c964f013a2dd40ec6ca6dc8763e4e910a2020ac088ede1c616e920953371c",
+      "zh_sha256": "f26093a737100427c941b23d2eb41c12d938d380adb58a3a0bdbe3e82541d741",
+      "code_blocks": []
+    },
+    {
+      "anchor": "supported-data-sources",
+      "en_sha256": "ad944b6ac5032d6422a9b9e91e8e2665f5d4f651b33dd7f61b0a2be38be0aae5",
+      "zh_sha256": "c6f62eb4acdd2dc417720c5b588576838dd09fb19bcc1cdfd2f6f75ec5bddb88",
+      "code_blocks": []
+    },
+    {
+      "anchor": "core-capabilities",
+      "en_sha256": "2c354802d3c71beeb8da3261a8f926a0deb85e2a0d96bc977d9fbd9e3d4523df",
+      "zh_sha256": "61084048eafe4bc6af691f28ff74abc69cb95c9a09fbbc1f909ec6940d1fe4b4",
+      "code_blocks": []
+    },
+    {
+      "anchor": "migration-process",
+      "en_sha256": "7f83a6107a309d3d719d79c3f98b1498847bc6b16c93a1887862ed81f82d6748",
+      "zh_sha256": "c3369fa9df6378f80b1063ae88e894c69836d6a54b9b9d702c90bf23a8c96c74",
+      "code_blocks": []
+    },
+    {
+      "anchor": "phase-1-connect-and-configure",
+      "en_sha256": "7a975d3a583692ad4681420f3e2ad1340b206f249783aa19d50848e61ab3b013",
+      "zh_sha256": "ffe468ca7cdfa52393b5d47a166a64cc5e3761e7e366fbc1b3dded175db6c5ea",
+      "code_blocks": []
+    },
+    {
+      "anchor": "phase-2-review-mappings",
+      "en_sha256": "a08a87c8b316afaead814e12bace96a51038ef11a6d5232904bf83f81eebf137",
+      "zh_sha256": "78c054984643e0a08561b417b1edae69f7e60bbdb9a2cb335102b60ac05ea959",
+      "code_blocks": []
+    },
+    {
+      "anchor": "schema-mapping",
+      "en_sha256": "18eea12d3a85dd70e197e9386b6e8f4d87eda841d7e038970cfb7dc3a462c265",
+      "zh_sha256": "f94b48ab371e866e0e9d252f918b35c4e6cddc045919a4706e6502ad3d683588",
+      "code_blocks": []
+    },
+    {
+      "anchor": "shard-setting",
+      "en_sha256": "ecdc26e3fcebf162a634331b437749b163033fd1018e3db14ef374850656fa56",
+      "zh_sha256": "eb3fc2110e5ef3ab166f4b3a3678bacf406adf8a61d59be8088018ff387c1479",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index-settings",
+      "en_sha256": "7fe072b0b31ce174a1bce57906d46ef4b1d262db1cd95616c45642d97cba9f62",
+      "zh_sha256": "1048076d8208ff446a324f77c490474903fdb62fb77f4d87d9d3379ac289a951",
+      "code_blocks": []
+    },
+    {
+      "anchor": "phase-3-migrate-and-verify",
+      "en_sha256": "3495265107f8ddbe988dec2f8c2505cca1975a486e5a45ceaefff1965dd56b86",
+      "zh_sha256": "8d42a15eabd265eb1cfd92096574bd5ce0bfbf14647e65e6286b5a73973e361c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "post-migration",
+      "en_sha256": "8ee4e1c966ff3df327d23fa2f10c362bc65421592e541a4df0c2fc9df96199aa",
+      "zh_sha256": "145daa6cf1862f18e0546605f5eb143f3ee5c27f0fee6dc244668ff2e0357533",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limitations",
+      "en_sha256": "9da7586f125d91039c8e5dc109aa2df281e65302f0bf661198f629a27a121dc6",
+      "zh_sha256": "b927911a6b359969dc969dd2bc2e85cb0892424f8aef0f71758e44a7056068ee",
+      "code_blocks": []
+    },
+    {
+      "anchor": "getting-started",
+      "en_sha256": "157eccf7522912cf7ccb5c4d03426c7a5036655127203cccafea8ddb8f77ad8e",
+      "zh_sha256": "1cd0679278ee0034798c1e21b8f6fd7e08fb776cbe9175706f374ef102dbeced",
+      "code_blocks": []
+    },
+    {
+      "anchor": "access-migration-portal",
+      "en_sha256": "7f616df1feab49c1285006fac49870f8d814ef308ddf35031c95b9aa25abcd79",
+      "zh_sha256": "64fd3ca6efee7440d4d167ec3b15c519783b60b5eccf1cf18000c55c7aa292a9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "configure-full-text-search",
+      "en_sha256": "59eb0b61fb0c91b34e1c8ea5d556d1a530fa236c3ccd52fff904b5136cc3eb37",
+      "zh_sha256": "e0fe0b579ee5028b17e6bf4383a82dca537eb329d4ed3c2ae7ec767c53a79284",
+      "code_blocks": []
+    },
+    {
+      "anchor": "platform-specific-migration-guides",
+      "en_sha256": "d079baa0f3d43fa94a79dc9ef05492a99c358ee0a8263247f4f0b0eed9a0f5ac",
+      "zh_sha256": "d4b731463c0ab9997b539c0be29413bc8b111eb17892a44d2ada5586f8b9c893",
+      "code_blocks": []
+    }
+  ]
+}

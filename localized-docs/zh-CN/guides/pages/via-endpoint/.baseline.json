@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "via-endpoint",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "via-endpoint",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/migrations/migrate-from-milvus/via-endpoint.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/via-endpoint.json",
+    "file_sha256": "67919931fd14c5d3f42547241fbf3a8ef6a1da03c255ecb70477c7f29e627422",
+    "channels": {
+      "current_sha256": "cbe3830a1de487720cd8a5c8ce5c07391679dabe2bf329c3b31ef920af9533d2",
+      "next_sha256": "cbe3830a1de487720cd8a5c8ce5c07391679dabe2bf329c3b31ef920af9533d2"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "113034ed51aa786d0a0c5a36f11d2bdbdf14d7ce0c878d4e1d00664dd79304fb",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:03.144Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "72ee603a8bf92c3cdfe0118cdd812553c56cf4bad52ccdd3dd00a1b27a9300e8",
+      "zh_sha256": "6f05fed4122940c7b5d1f98ead8f0cbe7388dbc99af0dd997730fbffdb762301",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "9464c42b12c5e40ae45945d5e5e82e2fe5a17b18a0e8bcd5f6138060df6a5ab3",
+      "zh_sha256": "f594eddbf18b8a7f7457e438261e9e18189fcca8967a2b81e6604e412cad4a41",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-requirements",
+      "en_sha256": "e66ea76aa3dfd83ce5de26df52a1290863263a5cc84cc1a582ebef927a590e4f",
+      "zh_sha256": "450812eef00f4cf01e3c0f6ebebebf835e903bbf0ee931e8d7039b4cba324dd6",
+      "code_blocks": []
+    },
+    {
+      "anchor": "zilliz-cloud-requirements",
+      "en_sha256": "4829d052a3abd21a66bd9b82e787ca5b502382546028b9aa42b2528ec9ceb497",
+      "zh_sha256": "836ce5535a4ca4bb4cc2c33742ee73cf3f73769bb8777f11397e5644a467c43d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "getting-started",
+      "en_sha256": "5a50563cdfcf83e17d87570bbbf431b6ef676a648ef9658feef0cb54aab69efc",
+      "zh_sha256": "8cf3b905e85362c4202f884d3aa98d59cdd13ee09cad02b8ad556839addd9a61",
+      "code_blocks": []
+    },
+    {
+      "anchor": "index-settings",
+      "en_sha256": "130833001b6064de0fa144de1ec5bc4a54b299456bd5445304dd6e48cf8cff26",
+      "zh_sha256": "d346f004b21f8073b5a7deb366b94f7d3d9d423a4206276f8d8f79d9e7876780",
+      "code_blocks": []
+    },
+    {
+      "anchor": "monitor-the-migration-process",
+      "en_sha256": "154f215e62af180822415c2b30e46792d5e74d9b1988cefb2dbf9c1a4c9fda49",
+      "zh_sha256": "436f57322d0e7724c46c2cab69a5428a00b977a37ecc297a17fe10e87a083a57",
+      "code_blocks": []
+    },
+    {
+      "anchor": "post-migration",
+      "en_sha256": "ccc0404a2b9aca4e49c2d2527a9829b0e7e0d53c788fe856698b3706cc6c8d30",
+      "zh_sha256": "4cea67314d517dbd24a306948a4cdc19b799320816e10b4b5fa91a6dcee9b343",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cancel-migration-job",
+      "en_sha256": "1e426831c6836d6740f5ce0f96f318d11c0601ec30ae6914cb79ea29a424da74",
+      "zh_sha256": "d0b088ac785795cdaa2a587a67050f37739fd7482b21b953078559637997ff30",
+      "code_blocks": []
+    }
+  ]
+}

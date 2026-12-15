@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "page_id": "auto-scaling",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "auto-scaling",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/auto-scaling.json",
+    "file_sha256": "295d94e2ca82d838e4904f0d1404449a578bb8dad1920bc6c1c8a74025d68d40",
+    "channels": {
+      "current_sha256": "5d2e71ba10eefb9322d7415cf1059e2915fa8145c8da5f654f333f9d4734b743",
+      "next_sha256": "5d2e71ba10eefb9322d7415cf1059e2915fa8145c8da5f654f333f9d4734b743"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "968fc66dde4eb622619710b6cbf1881820577ba2b03b590cda8613d222721358",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:10:58.119Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "be12ff9ff6fbf941cfaa5836eba27f6ba8dc6cc15aa9b1525152127e24caa960",
+      "zh_sha256": "355a122cf7587399bcbf6ac0037afa850c94e2568195c112050191319f3ebbaf",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-auto-scaling-behavior",
+      "en_sha256": "38ba3d491bdefad24d0b1a1100a14acc24176c0010eb62a177d450851c4036ba",
+      "zh_sha256": "bf7b897906cad87ec03b5ba2bebb40df7396a3afcc4111dc2092631aa83d1193",
+      "code_blocks": []
+    },
+    {
+      "anchor": "calculate-the-target-size",
+      "en_sha256": "3597adff112fba2a02edcd79d9d077a290ac0e67856160d4c4954a771dd28960",
+      "zh_sha256": "254c174b0cd42f09869be810df439cca74ac997efb72a7f66375adf368d9b5c8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "avoid-scaling-oscillation",
+      "en_sha256": "7bd9583063d19350c1d11e102f19f477f3314937f1048f2a7ded4d747ed9165b",
+      "zh_sha256": "0d1b01003565a35abd9ea1da868845729d148e003e1941c16b83dd333f293fd5",
+      "code_blocks": []
+    },
+    {
+      "anchor": "handle-query-cu-and-replica-conflicts",
+      "en_sha256": "d37175a2a6e319ad51afe680ace3aa55e1efd5067f7a2244690cf17e61c6cb70",
+      "zh_sha256": "d045e11f24fa3be5781465ba7af5af79bb889fc30de69dd9b8fa8aa84243b851",
+      "code_blocks": []
+    },
+    {
+      "anchor": "set-the-scaling-range",
+      "en_sha256": "24d3028b6f0f133c22a5d1e2f9ffc9af385917b5f9abdc41dec91b49ef1b5726",
+      "zh_sha256": "c892b6d8e3dec998757cd2af1cd90d151793056fae4a36b3b7a652a6b5c3f76f",
+      "code_blocks": []
+    },
+    {
+      "anchor": "configure-auto-scaling",
+      "en_sha256": "96c6e554a8d1187513ab10436f0b7546f88612498299535885b5c6e85b47667e",
+      "zh_sha256": "2ce2f57d52d71a1d510f8d0562639c5d86465f5c197a314caaed6a3bfcaba4e9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-web-console",
+      "en_sha256": "ca0595794325fbd9826513aa6ea491ccb4908a13ebf8017701325c643bc61193",
+      "zh_sha256": "232f6c33855faebc27b4f890639d920cd243c62705827985f27fde26c266dd61",
+      "code_blocks": []
+    },
+    {
+      "anchor": "via-restful-api",
+      "en_sha256": "d71a4b63f405003694b2943a8026eda54931713f526eb1dbb30ee6b24f4f788c",
+      "zh_sha256": "a501c3cfec3da3dba2fd4b0df95e87868631225acdbe60d5648c438f5cb6fe7b",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "0a0a8b08e409934d9b8d128b6aa9c77e65ee21ffebab1ff35c8ff8fcbc44d484"
+        }
+      ]
+    },
+    {
+      "anchor": "view-scaling-progress",
+      "en_sha256": "74915e270f06503cb801111bd179763ce2f50e2529abc76f28b572fb23b8207b",
+      "zh_sha256": "81828153a1db31d4d634c8347904cd4f298e1552c19d3e9d6e945b9da473e9b9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "troubleshoot-auto-scaling",
+      "en_sha256": "833bd831a1dc23bdf732cfec8967a9e090f0cdcd662daf490c6ba03bbd1580ba",
+      "zh_sha256": "c27a5d7c75d799f47dca5262f9663f494fefcfd6371bbe73bd30dfff0113c209",
+      "code_blocks": []
+    },
+    {
+      "anchor": "limits-and-considerations",
+      "en_sha256": "ce6aa5a4fb812d65656aa729a4ba5412dbd4dbfc0d948eebb843dde42d412bc0",
+      "zh_sha256": "2ad45610f2677d880476f3e9ef319e04669da560982fa2da06dfb83c48c386d2",
+      "code_blocks": []
+    }
+  ]
+}

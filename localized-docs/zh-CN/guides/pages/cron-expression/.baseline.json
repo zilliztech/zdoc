@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "cron-expression",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "cron-expression",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/cron-expression.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/cron-expression.json",
+    "file_sha256": "ca80b6853e3a7b1e1124fd8fb6b6b6e6a666b3ea3a7e7a48cac78915bf0a36bc",
+    "channels": {
+      "current_sha256": "0ba422f83fc27c16f4027dd4cd02a8bc82f32185b1f9bd9cbf08ba453683fa8f",
+      "next_sha256": "0ba422f83fc27c16f4027dd4cd02a8bc82f32185b1f9bd9cbf08ba453683fa8f"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "2e05093733e23da0bd2aea00b7c2c5f6d5183db9b1a14fbba59140e7747db43d",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:10:58.777Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "9e8b83983b32bbde7affad15020db05656e9c7d32dc2363fda599dd558751ba4",
+      "zh_sha256": "a1791f4134babe90a0f490740461c9a7437ea4e46496a57c37d8fd711528ec6c",
+      "code_blocks": [
+        {
+          "lang": "plaintext",
+          "customized_for_zh": true,
+          "en_sha256": "d9d6c75c41f836753edd3c51c1d867d3d51ea4ffd8b231e905e324c95befac9d"
+        }
+      ]
+    },
+    {
+      "anchor": "supported-operators",
+      "en_sha256": "b292517eb2a0ba4b3d001761302c7dabeb1508816d2ef9dc6b57b552f720b56d",
+      "zh_sha256": "fd4d150db92a41cd4a443f4e71dd5557ef2b47295efc7c6b4429da66b7a86900",
+      "code_blocks": []
+    },
+    {
+      "anchor": "common-cron-templates",
+      "en_sha256": "9cd27e64c34336ce03771469783232d9f9fd6f89ffe86fcc87958388d1c3d5a4",
+      "zh_sha256": "77dc61d2d95075a469c6d08600fd9faf1d3fbde8a71818104bade84cb7b75543",
+      "code_blocks": []
+    },
+    {
+      "anchor": "example-schedules",
+      "en_sha256": "227f5b6b89672d7e6208d276cccf0b3408c3cd7f36e8c551eb39caf65aa3d357",
+      "zh_sha256": "0be55149b1fb41639d5e282d2145829c75fc3375382f5ce99ceee806c9ef639a",
+      "code_blocks": []
+    }
+  ]
+}

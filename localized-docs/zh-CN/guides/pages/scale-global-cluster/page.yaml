@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: scale-global-cluster
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/clusters/global-cluster/scale-global-cluster
+  - manual: guides-byoc
+    path: tutorials/management/clusters/global-cluster/scale-global-cluster
