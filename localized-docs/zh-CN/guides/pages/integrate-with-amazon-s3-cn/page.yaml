@@ -1,0 +1,7 @@
+schema_version: 1
+mode: zh_only
+publish:
+  - manual: guides
+    path: tutorials/development/volume/storage-integration/integrate-with-amazon-s3-cn
+  - manual: guides-byoc
+    path: tutorials/development/volume/storage-integration/integrate-with-amazon-s3-cn
