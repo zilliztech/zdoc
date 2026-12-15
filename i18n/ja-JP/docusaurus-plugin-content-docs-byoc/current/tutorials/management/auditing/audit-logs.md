@@ -1,25 +1,23 @@
 ---
 title: "VectorDB 監査ログ | BYOC"
 slug: /audit-logs
-sidebar_label: "VectorDB 監査ログ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "VectorDB 監査ログを使用して、検索、クエリ、コレクション、インデックス、データの変更など、クラスター上の操作を調査します。これらのログをオブジェクトストレージに転送して保持するか、HTTPS エンドポイントに転送してログシステムで処理します。 | BYOC"
 type: origin
-token: FrKYwyBXKiktPzkQcFXco2qUnYd
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-audit-logs
+sidebar_label: "VectorDB 監査ログ"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/audit-logs/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # VectorDB 監査ログ
@@ -38,10 +36,13 @@ VectorDB 監査ログを使用して、検索、クエリ、コレクション�
 
 - **クラスターと同じプロジェクト**内に転送先の連携を作成すること。ログを使用する場所に応じて転送先を選択します。
 
+
+
     | 転送先 | 準備するもの |
     | --- | --- |
     | オブジェクトストレージ | ログを保持するためのバケットまたはコンテナーと、そのプロジェクト連携。セットアップ手順については、[Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、[Azure Blob Storage](./integrate-with-azure-blob-storage) を参照してください。 |
     | HTTPS エンドポイント | HTTPS 経由でログを受け付けるサービス、およびその URL と認証設定を指定した連携。サービスを準備して連携をテストするには、[Integrate with an HTTPS Endpoint](/docs/byoc/integrate-with-https-endpoint) の手順に従ってください。 |
+
 
 <Admonition type="info" title="Notes">
 
@@ -51,7 +52,10 @@ VectorDB 監査ログを使用して、検索、クエリ、コレクション�
 
 ## 監査ログの転送を有効にする\{#enable-audit-log-forwarding}
 
+
+
 **パフォーマンスとコスト：** 監査ログはクエリと書き込みのパフォーマンスに影響を与える可能性があり、監査ログの CU コストが発生します。有効化する前に、[Audit Logs Cost](/docs/byoc/audit-log-cost) を確認してください。
+
 
 <Supademo id="cmwa2w2pm068rqmfqew7gz7kh" title=""  />
 

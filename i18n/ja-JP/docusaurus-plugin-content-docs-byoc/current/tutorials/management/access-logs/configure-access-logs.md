@@ -1,25 +1,22 @@
 ---
 title: "アクセスログを設定する | BYOC"
 slug: /configure-access-logs
-sidebar_label: "アクセスログを設定する"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "アクセスログを使用すると、アプリケーションによるデータの検索およびクエリの実行方法を把握できます。記録する操作とフィールドを選択し、ログをオブジェクトストレージまたは HTTPS サービスに転送して分析します。 | BYOC"
 type: origin
-token: E2X9wUPLpi3pQxkJzBpcpZ4snHg
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-configure-access-logs
+sidebar_label: "アクセスログを設定する"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/configure-access-logs/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # アクセスログを設定する
@@ -36,10 +33,13 @@ import Procedures from '@site/src/components/Procedures';
 
 - **クラスターと同じプロジェクト内**で、転送先の統合を準備していること：
 
+
+
     | 実現したいこと | 準備するもの |
     | --- | --- |
     | ログをバケットまたはコンテナに保存する | [Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) との統合。 |
     | ログをログ管理システムに送信する | HTTPS 経由でログを受け付けるサービスと、URL と認証設定を含む [HTTPS Endpoint 統合](/docs/byoc/integrate-with-https-endpoint) です。 |
+
 
 ## アクセスログ転送を有効にする\{#enable-access-log-forwarding}
 

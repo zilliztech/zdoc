@@ -18,35 +18,35 @@ displayed_sidebar: default
 
 ## 目次
 
-- [頻繁な insert および delete 操作中に、cluster の CU capacity と storage usage が一時的に増加するのはなぜですか？](#why-does-the-clusters-cu-capacity-and-storage-usage-increase-temporarily-during-frequent-insert-and-delete-operations)
-- [cluster の memory quota を使い切ってしまい、その結果データを insert できない場合はどうすればよいですか？](#what-can-i-do-if-my-cluster-memory-quota-has-been-exhausted-and-i-cannot-insert-data-as-a-result)
-- [collection を drop しても memory consumption が減少しないのはなぜですか？](#why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection)
+- [頻繁な挿入および削除操作中に、クラスターの CU 容量とストレージ使用量が一時的に増加するのはなぜですか？](#why-does-the-clusters-cu-capacity-and-storage-usage-increase-temporarily-during-frequent-insert-and-delete-operations)
+- [クラスターのメモリクォータを使い果たし、その結果データを挿入できなくなった場合、どうすればよいですか？](#what-can-i-do-if-my-cluster-memory-quota-has-been-exhausted-and-i-cannot-insert-data-as-a-result)
+- [コレクションを削除してもメモリ消費量が減少しないのはなぜですか？](#why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection)
 
 ## FAQs
 
 
 
 
-### 頻繁な insert および delete 操作中に、cluster の CU capacity と storage usage が一時的に増加するのはなぜですか？\{#why-does-the-clusters-cu-capacity-and-storage-usage-increase-temporarily-during-frequent-insert-and-delete-operations}
+### 頻繁な挿入および削除操作中に、クラスターの CU 容量とストレージ使用量が一時的に増加するのはなぜですか？\{#why-does-the-clusters-cu-capacity-and-storage-usage-increase-temporarily-during-frequent-insert-and-delete-operations}
 
-頻繁な insert および delete 操作は、内部プロセスである *[compaction](https://milvus.io/blog/2022-2-21-compact.md)* を引き起こします。
+頻繁な挿入および削除操作によって、*[Compaction](https://milvus.io/blog/2022-2-21-compact.md)* と呼ばれる内部プロセスがトリガーされます。
 
-- **insert の場合**: compaction は小さな segment をより大きなものに結合し、search performance を大幅に向上させることがあります。
+- **挿入の場合**: Compaction は小さなセグメントをより大きなセグメントに統合するため、検索パフォーマンスが大幅に向上する可能性があります。
 
-- **delete の場合**: データは即座には削除されません。代わりに削除対象としてマークされ、compaction 後にのみ削除されます。
+- **削除の場合**: データは直ちに削除されるのではなく、削除対象としてマークされ、Compaction が完了した後にのみ削除されます。
 
-compaction 中には新しい segment が一時的に作成されるため、storage usage と CU capacity が短期間増加することがあります。garbage collection (GC) が発生すると、古い segment が削除され、storage と CU capacity の両方が想定されるレベルまで戻ります。
+Compaction 中は新しいセグメントが一時的に作成されるため、ストレージ使用量と CU 容量が短期間増加する可能性があります。ガベージコレクション（GC）が実行されると古いセグメントが削除され、ストレージと CU 容量の両方が想定されるレベルに戻ります。
 
 この挙動は正常であり、システム performance に影響はありません。
 
-### cluster の memory quota を使い切ってしまい、その結果データを insert できない場合はどうすればよいですか？\{#what-can-i-do-if-my-cluster-memory-quota-has-been-exhausted-and-i-cannot-insert-data-as-a-result}
+### クラスターのメモリクォータを使い果たし、その結果データを挿入できなくなった場合、どうすればよいですか？\{#what-can-i-do-if-my-cluster-memory-quota-has-been-exhausted-and-i-cannot-insert-data-as-a-result}
 
 次の 2 つの方法を試すことができます。
 
-1. cluster をより大きな CU サイズに [scale up](./manage-cluster) します。CU サイズが大きい cluster ほど、より多くのデータを処理できます。
+1. クラスターをより大きな CU サイズに[スケールアップ](/docs/byoc/manage-cluster)します。CU サイズが大きいクラスターは、より多くのデータを処理できます。
 
-1. あまり使用しない load 済み collection を release して、memory usage を節約します。
+1. メモリ使用量を節約するために、頻繁に使用されていないロード済みコレクションを解放します。
 
-### collection を drop しても memory consumption が減少しないのはなぜですか？\{#why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection}
+### コレクションを削除してもメモリ消費量が減少しないのはなぜですか？\{#why-doesnt-the-memory-consumption-decrease-even-if-i-dropped-a-collection}
 
-drop された collection 内のデータは 24 時間後にクリーンアップされます。24 時間経過しても memory consumption が減少しない場合は、[リクエストを送信してください](https://support.zilliz.com/hc/en-us)。
+削除されたコレクション内のデータは、24 時間後にクリーンアップされます。24 時間経過してもメモリ消費量が減少しない場合は、[リクエストを送信](https://support.zilliz.com/hc/en-us)してください。

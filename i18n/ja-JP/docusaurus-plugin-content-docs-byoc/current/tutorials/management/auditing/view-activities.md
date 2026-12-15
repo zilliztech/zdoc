@@ -1,25 +1,22 @@
 ---
 title: "プラットフォーム監査ログ | BYOC"
 slug: /view-activities
-sidebar_label: "プラットフォーム監査ログ"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "プラットフォーム監査ログには、クラスターの作成、再開、削除、組織ユーザーの管理、統合の設定など、Zilliz Cloud リソースおよび組織設定に対する管理操作が記録されます。各ログでは、操作内容、その発生時刻、および操作を実行したユーザーまたはシステムを特定できます。これらの記録を使用して、変更を調査し、管理アクティビティを確認できます。 | BYOC"
 type: origin
-token: PynkwpI6Qi7zL9kiTBfchREknOc
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-view-activities
+sidebar_label: "プラットフォーム監査ログ"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/view-activities/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # プラットフォーム監査ログ
@@ -88,7 +85,10 @@ import Procedures from '@site/src/components/Procedures';
 
     - **オブジェクトストレージ:** アーカイブまたは後での処理のためにログファイルを保存するには、バケットまたはコンテナを使用します。ログの書き込みに必要なアクセス権を備えた [Amazon S3](./integrate-with-aws-s3)、[Google Cloud Storage](./integrate-with-gcp)、または [Azure Blob Storage](./integrate-with-azure-blob-storage) 統合を作成します。
 
+
+
     - **HTTPS エンドポイント:** ログを処理システムに取り込むための受信サービスを使用します。サービスの HTTPS URL と認証情報を準備し、[Integrate with an HTTPS Endpoint](/docs/byoc/integrate-with-https-endpoint) に従ってください。統合を作成すると Zilliz Cloud が既存の受信側に接続されますが、そのサービスは作成されず、転送も開始されません。
+
 
 ### 転送の設定\{#configure-forwarding}
 

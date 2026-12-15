@@ -1,25 +1,23 @@
 ---
 title: "バックアップファイルからのリストア | BYOC"
 slug: /restore-from-backup-files
-sidebar_label: "バックアップファイルからのリストア"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud のリストア機能では、偶発的なデータ損失、破損、システム障害が発生した場合にバックアップファイルからデータを復旧でき、ビジネスの継続性を確保できます。インシデントからの復旧、意図しない変更の取り消し、テスト用クラスターのクローン作成を最小限の中断で行うための信頼性の高い方法です。 | BYOC"
 type: origin
-token: Dd6jwYIGiiz6HWkEPJqcpMA3n6g
-sidebar_position: 4
 displayed_sidebar: default
+token: cloud-restore-from-backup-files
+sidebar_label: "バックアップファイルからのリストア"
+sidebar_position: 4
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/restore-from-backup-files/source.md"
 
 ---
 
 import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # バックアップファイルからのリストア
@@ -27,6 +25,7 @@ import Procedures from '@site/src/components/Procedures';
 Zilliz Cloud のリストア機能では、偶発的なデータ損失、破損、システム障害が発生した場合にバックアップファイルからデータを復旧でき、ビジネスの継続性を確保できます。インシデントからの復旧、意図しない変更の取り消し、テスト用クラスターのクローン作成を最小限の中断で行うための信頼性の高い方法です。
 
 このガイドでは、バックアップファイルからクラスター全体またはクラスターの一部をリストアする方法について説明します。
+
 
 ## 制限事項\{#limits}
 
@@ -46,7 +45,10 @@ Zilliz Cloud のリストア機能では、偶発的なデータ損失、破損�
 
     - 元のバージョンは、バックアップがサポート対象のリストア期間内にあり、互換性要件を満たしている場合にのみ使用できます。
 
+
+
 - CMEK で保存時の暗号化を有効にするかどうかを選択します。詳細については、[カスタマー管理の暗号化キー](/docs/byoc/cmek) を参照してください。
+
 
 リストア後、`db_admin` ユーザーに対して**新しいパスワード**が生成されます。このパスワードを使用して、リストアされたクラスターに接続します。
 
@@ -72,7 +74,7 @@ Zilliz Cloud のリストア機能では、偶発的なデータ損失、破損�
 
 ### RESTful API を使用する\{#via-restful-api}
 
-次の例では、既存のバックアップファイルからクラスター全体を、`Dedicated-01-backup` という名前の新しいクラスターにリストアします。RESTful API の詳細については、[Restore Cluster Backup](/reference/restful/restore-cluster-backup-v2) を参照してください。
+The following example restores a full クラスター for an existing backup file to a new クラスター named `Dedicated-01-backup`. For details about the RESTful API, see [Restore Cluster Backup](/reference/restful/restore-cluster-backup-v2).
 
 ```bash
 export API_KEY="YOUR_API_KEY"
@@ -123,7 +125,10 @@ curl --request POST \
    </tr>
 </table>
 
+
+
 出力例は次のとおりです。リストアジョブが生成され、[プロジェクトのジョブセンター](/docs/byoc/job-center) で進捗を確認できます。
+
 
 ```bash
 {
@@ -182,7 +187,7 @@ curl --request GET \
 
 特定のデータベースとコレクションのみを**既存のクラスター**にリストアすることもできます。
 
-### Web コンソールを使用する\{#via-web-console}
+### Web コンソールを使用する\{#via-web-console-1}
 
 次のデモでは、Zilliz Cloud Web コンソールでクラスター内の特定のデータベースとコレクションをリストアする方法を示します。
 
@@ -202,7 +207,7 @@ curl --request GET \
 
 </Procedures>
 
-### RESTful API を使用する\{#via-restful-api}
+### RESTful API を使用する\{#via-restful-api-1}
 
 次の例では、バックアップファイルからコレクションを既存のクラスター `inxx-xxxxxxxxxxxxxxx` にリストアします。RESTful API の詳細については、[Restore コレクション Backup](/reference/restful/restore-collection-backup-v2) を参照してください。
 
@@ -227,7 +232,10 @@ curl --request POST \
 }'
 ```
 
+
+
 出力例は次のとおりです。リストアジョブが生成され、[プロジェクトのジョブセンター](/docs/byoc/job-center) で進捗を確認できます。
+
 
 ```bash
 {
@@ -237,6 +245,7 @@ curl --request POST \
   }
 }
 ```
+
 
 ## FAQ\{#faq}
 

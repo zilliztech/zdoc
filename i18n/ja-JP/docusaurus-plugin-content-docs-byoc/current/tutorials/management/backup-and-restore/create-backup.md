@@ -1,32 +1,31 @@
 ---
 title: "バックアップの作成 | BYOC"
 slug: /create-backup
-sidebar_label: "バックアップの作成"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "Zilliz Cloud では、バックアップとは、データ損失やシステム障害が発生した際にクラスター全体または特定のコレクションを復元できるようにするデータのコピーです。 | BYOC"
 type: origin
-token: HHXewT7wTiM1zqkySjHcMNX5n9b
-sidebar_position: 1
 displayed_sidebar: default
+token: cloud-create-backup
+sidebar_label: "バックアップの作成"
+sidebar_position: 1
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/create-backup/source.md"
 
 ---
 
-import Admonition from '@theme/Admonition';
-
-
 import Supademo from '@site/src/components/Supademo';
-
 import Procedures from '@site/src/components/Procedures';
 
 # バックアップの作成
 
 Zilliz Cloud では、バックアップとは、データ損失やシステム障害が発生した際にクラスター全体または特定のコレクションを復元できるようにするデータのコピーです。
 
+
 このガイドでは、**バックアップを手動で作成する方法**について説明します。バックアップの作成を自動化する場合は、[自動バックアップのスケジュール](./schedule-automatic-backups) を参照してください。
+
 
 ## 制限事項\{#limits}
 
@@ -56,7 +55,10 @@ Zilliz Cloud では、バックアップとは、データ損失やシステム�
 
 ## クラスターバックアップの作成\{#create-cluster-backup}
 
-クラスター全体のバックアップを作成し、後でクラスター全体または選択したコレクションを復元できます。
+
+
+クラスター全体のバックアップを作成し、後からクラスター全体または選択したコレクションを復元できます。
+
 
 ### Web コンソールを使用する場合\{#via-web-console}
 
@@ -98,7 +100,10 @@ curl --request POST \
       }'
 ```
 
+
+
 以下は出力例です。バックアップジョブが生成され、進捗状況は[プロジェクトのジョブセンター](/docs/byoc/job-center) で確認できます。
+
 
 ```bash
 {
@@ -113,9 +118,12 @@ curl --request POST \
 
 ## コレクションバックアップの作成\{#create-collection-backup}
 
+
+
 クラスター内の特定のコレクションまたは一部のコレクションをバックアップするには、コレクションレベルのバックアップを作成します。
 
-### Web コンソールを使用する場合\{#via-web-console}
+
+### Web コンソールを使用する場合\{#via-web-console-1}
 
 以下のデモでは、Web コンソールでコレクションバックアップを作成する方法を説明します。
 
@@ -137,7 +145,7 @@ curl --request POST \
 
 </Procedures>
 
-### RESTful API を使用する場合\{#via-restful-api}
+### RESTful API を使用する場合\{#via-restful-api-1}
 
 次の例では、クラスター `in01-xxxxxxxxxxxxxx` 内のコレクション `medium_articles` のバックアップを作成します。RESTful API の詳細については、[Create Backup](/reference/restful/create-backup-v2) を参照してください。
 
@@ -158,7 +166,10 @@ curl --request POST \
 }'
 ```
 
+
+
 以下は出力例です。バックアップジョブが生成され、進捗状況は[プロジェクトのジョブセンター](/docs/byoc/job-center) で確認できます。
+
 
 ```bash
 {

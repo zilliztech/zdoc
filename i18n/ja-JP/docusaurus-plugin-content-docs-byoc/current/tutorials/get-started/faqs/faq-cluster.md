@@ -36,7 +36,7 @@ displayed_sidebar: default
 
 この問題に対処するには、以下の手順に従ってください。
 
-このような場合は、クエリ CU を増やして [ベクトルデータベースをスケールアップ](./auto-scaling) することをお勧めします。
+その場合は、クエリ CU を増やして[ベクトルデータベースをスケールアップ](/docs/byoc/auto-scaling)することをおすすめします。
 
 ### ベクトルデータベースのクエリ CU をスケールダウンするにはどうすればよいですか？\{#how-can-i-scale-down-the-query-cus-of-my-vector-database}
 

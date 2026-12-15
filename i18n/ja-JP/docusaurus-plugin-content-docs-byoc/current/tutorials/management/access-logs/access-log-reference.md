@@ -1,22 +1,20 @@
 ---
 title: "アクセスログリファレンス | BYOC"
 slug: /access-log-reference
-sidebar_label: "アクセスログリファレンス"
 beta: PUBLIC
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このリファレンスでは、アクセスログの操作を特定し、その実行時間を確認し、結果を検査できます。JSON、Elastic Common スキーマ（ECS）、OpenTelemetry（OTel）の出力を扱います。転送を有効化してフィールドを選択する方法については、アクセスログの構成を参照してください。 | BYOC"
 type: origin
-token: XWjpwaGdTi3PM9kST46cU7mpnLg
-sidebar_position: 3
 displayed_sidebar: default
+token: cloud-access-log-reference
+sidebar_label: "アクセスログリファレンス"
+sidebar_position: 3
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/access-log-reference/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # アクセスログリファレンス
 

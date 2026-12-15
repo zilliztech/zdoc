@@ -37,11 +37,11 @@ displayed_sidebar: default
 
 ### 1つのクラスターでは何個のコレクションが許可されていますか？\{#how-many-collections-are-allowed-in-a-single-cluster}
 
-クラスターで許可されるコレクション数は、クラスターの CU サイズによって異なります。詳細については、[Zilliz Cloud Limits](./limits#collections) を参照してください。
+クラスターで許可されるコレクション数は、クラスターの CU サイズによって異なります。詳細については、[Zilliz Cloud Limits](/docs/byoc/limits) を参照してください。
 
 ベクトルデータベースで許可されているコレクションの最大数に達した場合は、次の操作を実行できます。
 
-1. より多くのクエリ CU を使用するように、ベクトルデータベースを[スケール](./manage-cluster)します。
+1. ベクトルデータベースをより多くのクエリ CU に[スケール](/docs/byoc/manage-cluster)します。
 
 1. 使用していないコレクションを[削除](./drop-collection)します。
 
@@ -85,7 +85,7 @@ collection.set_properties(properties={"collection.ttl.seconds": 1800})
 
 ### コレクションのロードに失敗するのはなぜですか？どうすればよいですか？\{#why-do-i-fail-to-load-collections-what-can-i-do}
 
-この失敗は、クラスターのメモリ不足が原因です。クラスターをより大きい CU サイズに[スケールアップ](./auto-scaling)してみてください。
+この失敗は、クラスターのメモリ不足が原因です。クラスターをより大きい CU サイズに[スケールアップ](/docs/byoc/auto-scaling)してみてください。
 
 ### コレクションに追加できる field 数に制限はありますか？\{#is-there-any-limit-to-the-number-of-fields-i-can-add-in-a-collection}
 

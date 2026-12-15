@@ -1,22 +1,20 @@
 ---
 title: "VectorDB 監査ログリファレンス | BYOC"
 slug: /audit-logs-ref
-sidebar_label: "VectorDB 監査ログリファレンス"
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
-deprecate_since: FALSE
+deprecate_since: false
 notebook: FALSE
 description: "このリファレンスを使用すると、データベース操作を実行したユーザーを特定し、記録された結果を確認し、監査レコードを相互に関連付けられます。JSON、Elastic Common Schema（ECS）スキーマ、OpenTelemetry（OTel）の出力を扱います。セットアップ手順については、VectorDB 監査ログを参照してください。 | BYOC"
 type: origin
-token: IrxCwX9Hoi2BYckqDdjcSN7ynkh
-sidebar_position: 2
 displayed_sidebar: default
+token: cloud-audit-logs-ref
+sidebar_label: "VectorDB 監査ログリファレンス"
+sidebar_position: 2
+custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/audit-logs-ref/source.md"
 
 ---
-
-import Admonition from '@theme/Admonition';
-
 
 # VectorDB 監査ログリファレンス
 
