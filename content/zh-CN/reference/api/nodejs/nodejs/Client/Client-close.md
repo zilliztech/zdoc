@@ -25,9 +25,17 @@ displayed_sidebar: nodeSidebar
 
 ---
 
+import Admonition from '@theme/Admonition';
+
 # close()
 
 此操作会关闭 `MilvusClientSession` 实例，并阻止后续会话请求。
+
+<Admonition type="info" icon="📘" title="Notes">
+
+此操作仅适用于 Zilliz Cloud。
+
+</Admonition>
 
 ```javascript
 session.close(): void

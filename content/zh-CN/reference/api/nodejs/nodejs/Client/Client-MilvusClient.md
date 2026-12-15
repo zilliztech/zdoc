@@ -50,7 +50,7 @@ new MilvusClient(config: ClientConfig)
     Milvus 实例的地址。例如：
 
     ```javascript
-    https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530
+    https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
     ```
 
 - **configOrAddress** （*ClientConfig*）
@@ -62,7 +62,7 @@ new MilvusClient(config: ClientConfig)
         集群 Endpoint。例如：
 
         ```javascript
-        https://{cluster-id}.{region}.vectordb.zilliz.com.cn:19530
+        https://{cluster-id}.{region}.vectordb.zillizcloud.com:19530
         ```
 
     - **__SKIP_CONNECT__** (*boolean*)
@@ -250,10 +250,6 @@ new MilvusClient(config: ClientConfig)
 - `static get sdkInfo`
 
     返回 `{ version, recommendMilvus }`，即构建时生成的 SDK 版本和推荐的 Milvus 版本。
-
-- `session(clusterId: string): MilvusClientSession`
-
-    创建一个固定到目标集群 ID 的轻量级 DQL 会话。该会话会复用此客户端的连接，并将 `cluster_id` 注入 `search`、`hybridSearch`、`searchIterator`、`query`、`queryIterator` 和 `get` 请求。请参见 [session()](./Client-session)。
 
 - `createCollection(data): Promise<ResStatus>`
 
