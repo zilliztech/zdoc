@@ -1,0 +1,194 @@
+# Terraform reference pipeline
+
+Operator reference for the generated Terraform provider reference: the daily
+upstream loop (`watchdog → dispatch → refresh → Draft PR`), how to review and
+absorb a refresh PR (including the UAT3 validation checklist it carries), and
+how to stop the loop. Fragment contract, generator, skeleton projection, and
+parity gate details live in
+[`packages/docs-tooling/src/reference/terraform/README.md`](../packages/docs-tooling/src/reference/terraform/README.md);
+the shared loop contract is design 14 (`design/14-shared-cloud-reference-upstream-loop.md`
+in the design repository) and design 13 §4/§6. The dispatch-plan reasons are
+the shared closed vocabulary documented in
+[CLI reference pipeline § Plan reasons](cli-reference-pipeline.md#plan-reasons).
+
+## What runs on its own
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| `terraform-upstream-drift-watchdog.yml` | daily `31 5 * * *` UTC (disjoint from REST `17 4` and CLI `43 4`) + manual | Compares the newest **stable** `zilliztech/terraform-provider-zillizcloud` release with the lock's pin, writes a dispatch plan, dispatches one refresh run on drift, and re-extracts the pinned schema to prove the committed skeleton is reproducible. |
+| `terraform-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Re-resolves the target release through the checksum-anchored offline extraction, rewrites the lock + skeleton together, and opens **one Draft PR** against `master`. |
+
+"Automatic" ends at the Draft PR: nothing merges and no fragment changes
+without a reviewed PR. Drift is data, not a job failure (design 14 §3.3) — a
+green watchdog with drift in its step summary is the normal new-release
+signal; a **red** watchdog means the scan, the dispatch, or the skeleton
+reproducibility gate failed.
+
+Two lane specifics worth knowing before reading the evidence:
+
+- The terraform CLI (pinned `1.15.8`, wrapper off) is the extraction toolchain
+  (design 13 D9): the watchdog and refresh workflows install it; the build
+  chain never does. Local extraction therefore needs a terraform binary even
+  though generation does not.
+- The refresh PR is authored by `github-actions[bot]` (built-in
+  `GITHUB_TOKEN`), so it triggers no `pull_request` workflows on its own; the
+  refresh workflow dispatches site-validation, shared-docs-validate, and
+  localized-docs-validate explicitly after creating the PR. A green validation
+  on such a PR comes from those dispatched runs.
+
+## Reading the daily evidence
+
+The watchdog uploads `terraform-upstream-drift-<run_id>` (14 days) and appends
+the same `.md` files to the step summary:
+
+- `watchdog-report.json` / `.md` — report v2 with `lane: "terraform"`; drift
+  is `{kind: "new-release", from, to}`. Release candidates (`v0.6.48-rc1`) are
+  report info only and never dispatch (design 13 D10: stable only). Tag
+  listing truncation is surfaced as report data — verify a target release
+  exists before trusting a plan built on a truncated scan.
+- `dispatch-plan.json` / `.md` — shared plan v2 and reason vocabulary
+  (`drift-with-no-open-refresh-pr`, `no-drift`, `open-refresh-pr`,
+  `recent-refresh-failure`, `already-refreshed-at-target`,
+  `unverified-no-token`, `dispatch-failed`).
+- `skeleton-verify.md` — the reproducibility gate's evidence: the pinned
+  release is downloaded (~30 MB), both checksum anchors are verified
+  (SHA256SUMS file against the lock, platform zip against the SUMS entry), and
+  `terraform providers schema -json` runs offline through a `dev_overrides`
+  config; the committed skeleton must match byte-for-byte.
+
+## Reviewing and absorbing a refresh PR
+
+The PR moves exactly two files in one commit —
+`meta/upstream/terraform-upstream-lock.json` and
+`meta/upstream/terraform-upstream-skeleton.json` — and its body **is**
+`refresh-plan.md` from the run artifact: the skeleton diff plus, when
+resources were added or changed, the UAT3 validation checklist. Absorption is
+not a rubber-stamp merge; work through:
+
+1. **Read the diff section** (`+added / ~changed / -removed` for resources and
+   data sources). It decides everything below.
+2. **Update fragments to the new schema.** The refresh PR moved only the lock
+   and the skeleton; the fragment reconciliation is the reviewer's job.
+   Bootstrap candidate fragments from the new schema
+   (`packages/docs-tooling/src/reference/terraform/scripts/bootstrap-from-schema.mjs`
+   with the release's `providers schema -json` and the provider source at the
+   new tag), then reconcile `meta/resources/*.json` and
+   `meta/data-sources/*.json` against the skeleton. The bootstrap script does
+   **not** stamp release-channel gates: re-apply `nextChannel` on every new or
+   regenerated fragment before publishing, or a refresh silently turns a
+   NEXT-staged page CURRENT. Run `node scripts/generate-reference-presentation.js`
+   if a landing gate changed.
+3. **Feed the zh overlay in the same PR.** Schema `MarkdownDescription`
+   strings are the zh translation keys (verbatim English). Any changed
+   description requires the matching entry in `meta/i18n/zh-CN.json` in the
+   same change; otherwise zh generation fails closed with
+   `TERRAFORM_TRANSLATION_INCOMPLETE`. That failure is the designed guardrail,
+   not a build bug — do not weaken the keying, add the keys.
+4. **Gate the schema face**: `node scripts/verify-terraform-schema-parity.mjs`
+   (add `--schema <providers schema -json>` to re-derive the skeleton first, so
+   a stale baseline cannot pass), then `pnpm test:terraform-publication-contract`
+   and `pnpm test:terraform-upstream`, and `git diff --check`.
+
+### The description↔validator drift class
+
+Pages mirror schema descriptions, and a description can lag the provider's own
+Go validators — the fragment and the page then "match the schema" while
+misdocumenting accepted values. The 2026-12-14 L1 probes found three such
+cases (filed upstream as
+[zilliztech/terraform-provider-zillizcloud#250](https://github.com/zilliztech/terraform-provider-zillizcloud/issues/250):
+`cu_type` documents 3 values where the validator accepts 4 (+`Extended-capacity`);
+`plan` documents 3 where the validator accepts 5 (+`Free`, +`BusinessCritical`);
+`host_address` does not document the `/v2` base-URL suffix requirement). When a
+refresh touches an attribute with an enum description, spot-check the
+description against the validator (`stringvalidator.OneOf` in the provider
+source at the pinned tag) before trusting either side; a mismatch is an
+upstream issue, not a local fragment edit.
+
+## UAT3 validation checklist (behavior-level probes)
+
+The refresh PR renders three checkboxes when resources are added or changed;
+the 2026-12-14 run is the working recipe (design 13 §4.4.1). BYOC-class
+resources stay **not verifiable** in UAT3 — the org's non-BYOC rejection
+(`Error[87016]`) is the boundary proof, so they get schema comparison and
+upstream examples only.
+
+Ladder:
+
+- **L0** — data-source smoke: `terraform plan` reads only (project, regions,
+  cluster versions), cross-checked against raw REST probes. GET-only, no
+  lifecycle.
+- **L1** — plan-time validation probes: a missing required attribute (the
+  rejection must name exactly the documented required set) and an
+  out-of-enum value (the rejection must list the accepted set). This is where
+  description↔validator drift surfaces.
+- **L2** — minimal apply + destroy in a UAT3 window.
+
+Hard rules, learned from that run:
+
+- **Credentials**: use only the `ZILLIZ_UAT3_API_KEY` / `ZILLIZ_UAT3_PROJECT` /
+  `ZILLIZ_UAT3_CONTROL_PLANE` trio from the repository `.env`, injected via
+  `TF_VAR_*`. Never print values; never fall back to `ZILLIZ_PROD_*` /
+  `ZILLIZ_CN_PROD_*`. Record pre-existing resources before any apply and never
+  touch them.
+- **`host_address` needs the full base URL including `/v2`.** The provider
+  assigns the override directly as its base URL (default templates already end
+  in `/v2`); a bare host makes every endpoint 404 with an empty body, which
+  reads like an auth failure but is a URL-shape failure (upstream #250,
+  finding 3).
+- **L2 teardown is ruled by `describe`, not by the destroy command.** The
+  provider's destroy returns in ~1 second (API acceptance) while the server
+  tears the cluster down asynchronously (~6 minutes, `DELETING` → not-found).
+  Acceptance = describe reaches its terminal state **and** the list count is
+  zero. Any cleanup/verification script that trusts the destroy exit code
+  alone will race the teardown.
+- **Hygiene**: keep probe workspaces plan-only where possible; after an apply,
+  delete the terraform state files (they hold plaintext credentials) and scrub
+  credentials from logs. The `rest_probe.py` helper from the
+  `control-plane-verify` skill scrubs by default.
+
+## Stopping and rearming
+
+- **Stop dispatching, keep planning**: set the repository variable
+  `TERRAFORM_UPSTREAM_AUTO_REFRESH_DISABLED` to any value. The dispatch plan
+  is still computed and uploaded; a notice explains the suppression.
+- **Stop everything**: disable the watchdog workflow. The refresh workflow is
+  dispatch-only and cannot start on its own.
+- **Tokens**: the scan uses `TERRAFORM_UPSTREAM_GITHUB_TOKEN`; the watchdog's
+  dispatch step rides the shared `REST_UPSTREAM_REFRESH_PAT` (the job itself
+  holds only `contents: read`). Without the PAT the plan stays unverified
+  (`unverified-no-token`) and nothing is dispatched.
+- **Single flight**: an open `terraform-upstream-refresh/zillizcloud-provider-<7-40 hex>`
+  branch blocks the next dispatch (`open-refresh-pr`). Merge or close it to
+  rearm.
+
+## Running one refresh by hand
+
+Use this when a dispatch was skipped, the kill switch was on, or a release
+needs an immediate bump:
+
+```bash
+gh workflow run terraform-upstream-refresh.yml \
+  -f source=zillizcloud-provider \
+  -f release=0.6.48 \
+  -f base_ref=master \
+  -f draft_pr=true
+```
+
+`release` empty means the newest stable release; `base_ref` must be `master`
+and `source` must equal the lock's source id — the workflow validates both
+before any download. The gate refuses when an open refresh PR already exists.
+
+## When the watchdog fails
+
+1. Read `gh run view <run_id> --log-failed` for the failing step.
+2. **Scan failure** (`TERRAFORM_UPSTREAM_LOCK_INVALID` on a malformed lock, an
+   API/token failure, no stable release tags): real errors — fix the cause and
+   re-run; do not "fix" the report.
+3. **Reproducibility-gate failure**: the committed skeleton is not
+   byte-identical to the re-extracted pinned schema (`TERRAFORM_SKELETON_STALE`
+   family). Re-run locally with
+   `node packages/docs-tooling/src/reference/terraform/upstream/verifyTerraformSkeleton.js --lock packages/docs-tooling/src/reference/terraform/meta/upstream/terraform-upstream-lock.json --out tmp/tf-verify`,
+   then move the baseline only through a reviewed refresh (the lock and the
+   skeleton must move together). Never hand-edit the skeleton.
+4. **Dispatch failure**: the plan still uploads and names the reason; check
+   the PAT and re-run after fixing.
