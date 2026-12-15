@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-cluster",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manage-cluster",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-cluster.json",
+    "file_sha256": "7b5854acea9604df08fe570f683b964574deaaa51836be5fc80ec37e6af3f81e",
+    "channels": {
+      "current_sha256": "62f23d85c6ba40558c67a37084558038b60c05c5796c4b19bacd83f6d0710af4",
+      "next_sha256": "17069f074cfd76d60d8617585b62bd71838d25949fbf097da483332afdac3965"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "e6153583dda3df4e0c0cec1a95db0f41b1d0de012953d3655a285f9d482fe1a1",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:10:59.367Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "aab1b280781f66d8b54a4d88a35842d6c4105081f4572c5742ffccaeec4cb426",
+      "zh_sha256": "681749dbcf1b9d43512d09b7ade313eff5203d17db80caf1ae44e5d29fa9f835",
+      "code_blocks": []
+    },
+    {
+      "anchor": "rename-cluster",
+      "en_sha256": "72e0a8d02fc10f41ec0bd1efc1f723c4063cd2721cea315333f0a61e39418076",
+      "zh_sha256": "b9ede658cdb1d52a06a9850903051868105db883c895ebd7dd8c3861017c191c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "edit-description",
+      "en_sha256": "9e40dda08ef7694cd90d25a3d16a1633a4f2eb4f298a9ec8c351eebeec2fc981",
+      "zh_sha256": "c28369c4d66a2c7ddcdf520ba4e2eb8ce7a8baf09205d786fa057428dd7402e1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "suspend-cluster",
+      "en_sha256": "d7c6dc1dab40f1e61854568e7f6348af17aaa688ea04f68c8f53b9647211ad46",
+      "zh_sha256": "864c657f6225651cb330d533f32ef321623373b6cb839880380ce3e283d509da",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "58c92097678a5b552fc4da29556e61edd0ef2bd851164b971a4f42a45b30dcda"
+        }
+      ]
+    },
+    {
+      "anchor": "resume-cluster",
+      "en_sha256": "a0378ab57be87ffa3d18137d555e50cec91d5dd8aed2444cbd192bad6239621b",
+      "zh_sha256": "e55da95fb8c654b472508df7ec2940846bfcd31d4b82a96f592a357f9d1bd7cc",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "627554b698cd31a7b2c9372b3bd4f9abe23b2114ce85df645ddb7307af775607"
+        }
+      ]
+    },
+    {
+      "anchor": "upgrade-deployment-option",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "d74df84805030d42662bc7e7b5c56ad4466a41d335f594b6ab14f97cd34e1f92",
+      "code_blocks": []
+    },
+    {
+      "anchor": "upgrade-cluster-for-preview-features",
+      "en_sha256": "35aa55deb912518d2f1769c00fbed55b8d84c3d1666aa12c9273adabff60a42c",
+      "zh_sha256": "619f262ed37331be0dabd2b4e3ae37fe79ee3448364a57c44ed67352e4e7718d",
+      "code_blocks": []
+    },
+    {
+      "anchor": "convert-to-a-global-cluster",
+      "en_sha256": "a632cb6e83a89532e59d4997171d60e76d461f726a4124d82a3d9c2db21ef58f",
+      "zh_sha256": "8d139ab556d095e9d9952c60fa420de4174acbf0641bf6eac2f11d753d0f4891",
+      "code_blocks": []
+    },
+    {
+      "anchor": "drop-cluster",
+      "en_sha256": "d080a756bcffe20e259358f273e67ec3cb0bd5789db109bf4fc57b769352b3f6",
+      "zh_sha256": "d49de5a3ec1b4f17395fce1e4bc83c3c5c4f217bad1dbc61340f636e932ecdd8",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": true,
+          "en_sha256": "529d003a71ca821c8fe1e70501d5371c9f0e9c467a41807ed782af92cec737b6"
+        }
+      ]
+    }
+  ]
+}

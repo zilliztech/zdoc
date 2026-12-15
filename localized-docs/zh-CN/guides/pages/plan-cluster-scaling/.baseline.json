@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "page_id": "plan-cluster-scaling",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "plan-cluster-scaling",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/plan-cluster-scaling.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/plan-cluster-scaling.json",
+    "file_sha256": "020d900bbddeafc0eff8b0d9f763090467628eb905100e620b87fc3966a612d1",
+    "channels": {
+      "current_sha256": "e99cc8b3f07705d3a64f432c1193f9f560370362d98afc8e22b1fb2c237e8d55",
+      "next_sha256": "e99cc8b3f07705d3a64f432c1193f9f560370362d98afc8e22b1fb2c237e8d55"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "98a53bc283e017dfa94f7306355926aff69262ca711ee76de65855fe1fbd67e8",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:00.602Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "d2eaa2af387bef29bc54edd719dc5a3352978d1417433c2c68490fa3477f6080",
+      "zh_sha256": "8922ce469a75c15c9ec37f9ec0c0824efa9d419988312eda9bf3717204238a31",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-what-to-scale",
+      "en_sha256": "37d161708c6376981a0075d3fa7cbfeb8d7f79df789139967aee5efcd623fce7",
+      "zh_sha256": "164fda89fe985dc1d61d0dca823f5e6515810736d2e87ffd8ae7aaba468dbce8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "identify-scaling-signals",
+      "en_sha256": "5194cf4c6570c17497f425c1797e9484826247d6cbed720889cc859b3ed81eff",
+      "zh_sha256": "a3cdef1cfe1156dfd3a3f4d1dbb05b25ebb1625fb892113ae49bed351da827d3",
+      "code_blocks": []
+    },
+    {
+      "anchor": "use-metrics-to-guide-scaling",
+      "en_sha256": "d76eed7e5758980efd13bed24cfb6f7d36b6b1b35ad9fb67881536012f92de42",
+      "zh_sha256": "7fac7bb13bfc0ecce0d240e3fe4cdc2b4cedc4c45a0582595c070459b8cf6dbc",
+      "code_blocks": []
+    },
+    {
+      "anchor": "choose-a-scaling-method",
+      "en_sha256": "d19eaca5a0a62e2f137d35edc0e781123a52fb5e17eb7504753167291c13af35",
+      "zh_sha256": "576d3744781796246dc48c4c640d61443a841e5f90326aa3dac0d8cda151bbbd",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-scaling-behavior",
+      "en_sha256": "74d9eef9b505bf413c72f2d60199fd8ed6f4d9eb45068233502aa84f198699bc",
+      "zh_sha256": "50e62fadc1eaff21d22f6acbdd3ed38a0f45687555afe5e186e9b39359043b23",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-billing-during-scaling",
+      "en_sha256": "1036a24f383a6aded0268460fdc8e5b4ba8ff2613f2b698f595d11b90f300352",
+      "zh_sha256": "4e30055e2961d234a232db12b712879da612c174fce904848df94c400ae782b1",
+      "code_blocks": []
+    },
+    {
+      "anchor": "review-limits-and-requirements",
+      "en_sha256": "66ac76c366b8bd51240dfdcac7aac611a7b5320eaefb4e94fa84ab9e8a6a50fc",
+      "zh_sha256": "8a4b875b754b9bb147c659ed3a4db494fd73709a952ff9def74eec44ef26bf3c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "validate-scaling-results",
+      "en_sha256": "dfc288b8ef0994e80e04084fd105ed9631e76aff6097c06c4b4dc207e34517a7",
+      "zh_sha256": "84173810038ace776319d342b659380a6839a381b065d31b06850c3513b90a14",
+      "code_blocks": []
+    },
+    {
+      "anchor": "plan-global-cluster-scaling",
+      "en_sha256": "0e244cea1519a1b59d3dbb2ced71e6ab5c8568b012627a7ad48faafb8039e681",
+      "zh_sha256": "51ba86cea5fe1cbc89d289af76fe5767d0b4e23e015929031fbcb1d38b16133f",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "understand-lake-search-usage",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "understand-lake-search-usage",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/on-demand-compute/understand-lake-search-usage.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/understand-lake-search-usage.json",
+    "file_sha256": "9c7409decf8e0432f5a0347fe8a0b3a54497f94763b7cb3c607deb2f6ad3bcf0",
+    "channels": {
+      "current_sha256": "6ee0a86540b0805779ec112929cbc16e12c064e317bde31cfc7915d68f345989",
+      "next_sha256": "6ee0a86540b0805779ec112929cbc16e12c064e317bde31cfc7915d68f345989"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "54a5fab02469ebdf42ae67fb96439d62e94d432db80b69d13b780e196467331a",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:01.255Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "b58a7dd88aef67e4ef298647923b84d89947b2e3506086498149a9b0b99f5913",
+      "zh_sha256": "5874fc3ea5e5b8e8f3a081b3737525c63ee93f078abc3109f8cb2be0cdfbb8be",
+      "code_blocks": []
+    },
+    {
+      "anchor": "lake-search-compute-usage",
+      "en_sha256": "27758b431918810539e3e37e4c3d393b1650f46344dd8c007d6674eb708a1d08",
+      "zh_sha256": "eaa9cd1b3a5b6f85a7d4be1fbad0988c91fcff008f8953fbbb45e79358be5239",
+      "code_blocks": []
+    },
+    {
+      "anchor": "download-usage-details",
+      "en_sha256": "afaf3ea7f529c958f397b90d3b62dc98dc25958c1d7293d621e7c74bebc810bc",
+      "zh_sha256": "db9273245f131eb6d78962ccbe50cb6d2732d85c0fcec29bdb5b72443099d974",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-query-cu-usage",
+      "en_sha256": "dd2778a0373282fa2722b43e56f54c62b4ec1c7ca00c9900cbcda2e82edc15d6",
+      "zh_sha256": "736e660b82b2dde1c55a97b4a1100bd059eddab309384d9a411cefed2aae6c94",
+      "code_blocks": []
+    },
+    {
+      "anchor": "understand-indexing-cu-usage",
+      "en_sha256": "a30a9421da95397dd9d4b156f6b8992785f4abcbdc1e7b1f4b74774ebaf3fc74",
+      "zh_sha256": "dce86bc395d3bd7009a14a95206aa071169a726e8fdfbeee788e5cfde9743f0a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "troubleshoot-downloads",
+      "en_sha256": "66e8955a639008ff3922571f72c49fb90ebae803682a0a21036726e8859f5d2a",
+      "zh_sha256": "b9ca7312cce1764de05cb3db1ce1a01d5ab53d5ce13043f9d81c029da174c0d8",
+      "code_blocks": []
+    }
+  ]
+}

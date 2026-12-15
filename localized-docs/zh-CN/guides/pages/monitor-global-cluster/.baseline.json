@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "page_id": "monitor-global-cluster",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "monitor-global-cluster",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/global-cluster/monitor-global-cluster.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/monitor-global-cluster.json",
+    "file_sha256": "b01d437f78d5ba44e8518d8eeff4413455bba93c31e817145385406810a93a15",
+    "channels": {
+      "current_sha256": "b3e5253ec722eb72d1ae501eea290b62b4870810e06cfa1ea33b820e78fcf1e5",
+      "next_sha256": "b3e5253ec722eb72d1ae501eea290b62b4870810e06cfa1ea33b820e78fcf1e5"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "c1cd53a54af514945674cd0313b7a7ddfda43114db0f86ddc11a5fd278b7f7d5",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:11:00.021Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "ded04194f9ec3c464db4af2666c9767ff0cdbc73cf0b2bb2ee81ecca1ab45452",
+      "zh_sha256": "3e6c7046cc9938dafba7e83723c87999bceb483c55fd447121c68f0f80e70779",
+      "code_blocks": []
+    },
+    {
+      "anchor": "global-topology",
+      "en_sha256": "0e1e7789081efad32da04bb5d768709a4763d975dae9fad1a5316d8dafca8e00",
+      "zh_sha256": "caf131d9c83c2f02a2c847cc4b48a3ae93042f85e66fa872846bf2f3520a92ff",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cluster-status",
+      "en_sha256": "c4c4dfd4c1b63a6961106076ddb044ccf120086cdbe90926e625deabcfefb212",
+      "zh_sha256": "4e4d590a8b6e3e09082aa22b54eb1b1c749a11e70e33e5feb50e9c5300879bc7",
+      "code_blocks": []
+    },
+    {
+      "anchor": "synchronization-lag",
+      "en_sha256": "b262732df81f4438058a7b7f1ee5fc23f63d799c956712f05f45ff6dd55b9e56",
+      "zh_sha256": "a91d8b16d1860f0a471038da201d144b9d82c9cabaeed9d87af969749bb64085",
+      "code_blocks": []
+    },
+    {
+      "anchor": "cluster-metrics-and-alerts",
+      "en_sha256": "efb177a2f03cff15cc6b4fbfdff3df5040d603a4f027e7f612ccb6b2bbd09bba",
+      "zh_sha256": "91f23942b36923d8b31eb1bf85dea41f9500feded25b36b418bb191a31704456",
+      "code_blocks": []
+    }
+  ]
+}

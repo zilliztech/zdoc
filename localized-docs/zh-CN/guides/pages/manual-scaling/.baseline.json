@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "page_id": "manual-scaling",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "manual-scaling",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/manual-scaling.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/manual-scaling.json",
+    "file_sha256": "49f00b2f6e0472e529bd737ef04451a61ec836312a26997dc0a21b616c92291e",
+    "channels": {
+      "current_sha256": "5b88c5ea337a994679860529d42d6f3dbe9b1259b5c313f396a8e598e4e555c4",
+      "next_sha256": "5b88c5ea337a994679860529d42d6f3dbe9b1259b5c313f396a8e598e4e555c4"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "e0891a59906b791e4a77387c7eea67e41f6822ca939d3b85986c8c65d8fb37dc",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:10:59.969Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "46a935e0875bc0ecd1d049ddba9600e211c7ff7788e23bd8e70718e1ae5faea2",
+      "zh_sha256": "862f67d8183c220e5ff935e1174f57c17f7a6ad811a27eb79834efee4130b0ae",
+      "code_blocks": []
+    },
+    {
+      "anchor": "before-you-start",
+      "en_sha256": "2d26e705f712c7156e7897ae94790076f6674a71985ca6c8d367c4f9eb3e1ea9",
+      "zh_sha256": "b636736b13aeb2f16adb1b25d7e1030a970725c0c1ae772bccd0d7f2b1799bb9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manual-scaling-via-web-console",
+      "en_sha256": "980ff8eae53952826da4980329e5d98d5c9135f700c0d9bebb8d4a16ae7da0b6",
+      "zh_sha256": "8640a2a49b6d12026f62a209ef7f800fa368c08701e40e11f6e6c20f232f4e24",
+      "code_blocks": []
+    },
+    {
+      "anchor": "scale-query-cu-manually",
+      "en_sha256": "35c8dca9c98b3420c371d4dc17484de378eb1c7ac1d6cbccf905acb8c8e4c4ba",
+      "zh_sha256": "01946ef3c447dbb5fba82ebb3596786a8f2a66eb7ea781a0ac1b645a8b3adeff",
+      "code_blocks": []
+    },
+    {
+      "anchor": "scale-replica-manually",
+      "en_sha256": "ad08efaadb77c28d3b34f4c86c50af56285e8af046576fc2868ccb994f018eba",
+      "zh_sha256": "3829060ebe61796f5b104506e7a32db65c7f0187ba4743fd253f0c4a1eb9b401",
+      "code_blocks": []
+    },
+    {
+      "anchor": "manual-scaling-via-restful-api",
+      "en_sha256": "5d98478799b869e8bbdd6ab07e0c0469f423a5b15a7e6af21523673831ce5cde",
+      "zh_sha256": "701ff9023bd8590fb05fc6d08e25abb1ebdafb78f69601bc306b662be53afd57",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "e3d855f1a59d6128ccf7e6405a4b89fc4371e4b37bf4121e20e334b0d41efa3b"
+        }
+      ]
+    },
+    {
+      "anchor": "view-scaling-progress",
+      "en_sha256": "b2f69c2891351ac4afb8b9b6cd3b03bb3ec4e3c4c9076398d0d1c7bdf073e9aa",
+      "zh_sha256": "1d5124f11b1eb66f0a5d85e48d62fb110b0fc55558e809b820311a6c4290c9f8",
+      "code_blocks": []
+    },
+    {
+      "anchor": "faq",
+      "en_sha256": "968d661eca06c17b94c6bce5127f6c05d13cd38f3d100af69cb97b4e0186da88",
+      "zh_sha256": "be07361f5dc50f6932235953f4dbc6b9c419fa313313fea2ea5d19aab699bd2b",
+      "code_blocks": []
+    }
+  ]
+}

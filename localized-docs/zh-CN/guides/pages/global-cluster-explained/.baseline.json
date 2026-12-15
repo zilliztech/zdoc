@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "page_id": "global-cluster-explained",
+  "en_baseline": {
+    "manual": "guides",
+    "cloud_page": "global-cluster-explained",
+    "dev_commit": "d1fe50db634d8b30b0654113ea01b4077f09f775",
+    "en_path": "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
+    "manifest_path": "generated/en/manifests/cloud-pages/guides/global-cluster-explained.json",
+    "file_sha256": "744c11f662ef65c51d6bf7f3768f85a6b9a51cf2bad741b7118ef2126eeac44a",
+    "channels": {
+      "current_sha256": "8d01d689fe9762e01c87a4f6e3a1cc696ffd83f99726fc866287460056371546",
+      "next_sha256": "2df89a012f3a81725240580fb7939ffdc1d35927b0c3dfaf0c805149587586e8"
+    }
+  },
+  "zh_reviewed": {
+    "source_sha256": "2862ce738e38257399325b3c57565f413b30de1dfe7afe98fabf5d811c86b389",
+    "reviewed_pr": 1,
+    "updated_at": "2026-12-15T11:10:59.354Z"
+  },
+  "last_notified_en_sha": null,
+  "sections": [
+    {
+      "anchor": "__h1__",
+      "en_sha256": "968281abb11932c45a628a518c2c329be6c1f02f66f309e68e319aa2435c5e8c",
+      "zh_sha256": "d7d6e23630cd979fd1c9c07c97985d36c08e3de5383dc8837177a56835fdd1ac",
+      "code_blocks": []
+    },
+    {
+      "anchor": "overview",
+      "en_sha256": "f5821e1d300c7bd71d85ffb5fa254723fce2d6166a11e135926bce26427d878b",
+      "zh_sha256": "c0c5fc87fadaa367ceb6d071231ccd412ae01bbbed00686aee9e516bc8ab1487",
+      "code_blocks": []
+    },
+    {
+      "anchor": "typical-use-cases",
+      "en_sha256": "dfa37149f521cb56c0244030f5249923415e6ccdf12f15e931a36372583f7d42",
+      "zh_sha256": "676b8bfa0a3179ca5f4d96b3fbd930cddf313ce05f4af080130c2d0849134151",
+      "code_blocks": []
+    },
+    {
+      "anchor": "switchover-and-failover",
+      "en_sha256": "ba8f409cf5ea34439fb425ba988700de424b20eb57290f6314e03e40cd34b201",
+      "zh_sha256": "0ec2c444455c6997630f93047873f724bd672ac1a1e6070c95ff73469091774a",
+      "code_blocks": []
+    },
+    {
+      "anchor": "billing",
+      "en_sha256": "233c98adc0a509306d1b27e68c275aa767f8b95d4a34e48b0dd70917fea957bf",
+      "zh_sha256": "9d9523d29b385d9e8e58e5845932a850fe8b2efe3c8d39d591c3b30c8113545e",
+      "code_blocks": []
+    },
+    {
+      "anchor": "considerations",
+      "en_sha256": "c1ca8ee614fa96b15a1aa0c39f535f4a410655b1e689b9b5240f737595f21f5f",
+      "zh_sha256": "32444325aaf1a66ec4765742addd31df1e24d460792c8e2971acb2c552789792",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+schema_version: 1
+mode: incremental
+en_source:
+  manual: guides
+  cloud_page: lake-search-metrics-reference
+sync_policy: independent
+publish:
+  - manual: guides
+    path: tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference
+  - manual: guides-byoc
+    path: tutorials/management/clusters/on-demand-compute/lake-search-metrics-reference
